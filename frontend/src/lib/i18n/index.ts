@@ -4,7 +4,7 @@ import en from './locales/en/common.json'
 import ja from './locales/ja/common.json'
 
 export const DEFAULT_LOCALE = 'ja'
-export const LOCALES = ['en']
+const LOCALES = ['en']
 
 export const getLocale = (path: string): string | undefined => {
   const first = path.split(/[/?#]/)[1] ?? ''

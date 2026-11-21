@@ -1,7 +1,7 @@
 import cx from 'utils/functions/cx'
 import style from './Tabs.module.scss'
 
-export interface TabItem<T extends string> {
+interface TabItem<T extends string> {
   key: T
   label: string
 }

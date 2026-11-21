@@ -14,7 +14,6 @@ import IconTrash from 'components/parts/Icon/Trash'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import CommentDeleteModal from 'components/widgets/Modal/CommentDelete'
-import style from './Thread.module.scss'
 import CommentInfo from '../Info'
 import CommentUpdate from '../Update'
 
@@ -92,7 +91,7 @@ export default function CommentThread(props: Props): React.JSX.Element {
   ]
 
   return (
-    <HStack gap="4" align="start" className={style.reply}>
+    <HStack gap="4" align="start">
       <AvatarLink size="s" src={author.avatar} ulid={author.ulid} title={author.nickname} />
       <VStack gap="4" className="w_full">
         {!isEdit ? <CommentInfo comment={reply} /> : <CommentUpdate value={commentText} loading={loading} onChange={handleComment} onSubmit={handleUpdate} onCancel={handleEditToggle} />}

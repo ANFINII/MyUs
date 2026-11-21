@@ -22,7 +22,7 @@ const shouldRetry = (failureCount: number, error: ApiError): boolean => {
   return error.status >= 500 && failureCount < MAX_RETRY
 }
 
-export const createQueryClient = (): QueryClient => {
+const createQueryClient = (): QueryClient => {
   return new QueryClient({
     defaultOptions: {
       queries: {

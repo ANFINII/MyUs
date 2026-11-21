@@ -2,7 +2,7 @@ import { Author } from 'types/internal/user'
 import { useDatetime } from 'components/hooks/useDatetime'
 import style from './Info.module.scss'
 
-export interface Props {
+interface Props {
   comment: {
     author: Author
     created: Date

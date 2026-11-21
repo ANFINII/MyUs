@@ -25,7 +25,7 @@ import ReplyInput from '../ReplyInput'
 import CommentThread from '../Thread'
 import CommentUpdate from '../Update'
 
-export interface Props {
+interface Props {
   comment: Comment
   user: UserMe
   setFormState: Dispatch<SetStateAction<MediaDetailState>>

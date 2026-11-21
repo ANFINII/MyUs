@@ -1,6 +1,6 @@
 import { Currency } from 'utils/constants/enum'
 
-export const priceDigits = (currency: Currency): number => new Intl.NumberFormat('en', { style: 'currency', currency }).resolvedOptions().maximumFractionDigits ?? 0
+const priceDigits = (currency: Currency): number => new Intl.NumberFormat('en', { style: 'currency', currency }).resolvedOptions().maximumFractionDigits ?? 0
 
 export const formatPrice = (amount: number, currency: Currency, locale: string): string => {
   const format = new Intl.NumberFormat(locale, { style: 'currency', currency })

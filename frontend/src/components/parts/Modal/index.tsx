@@ -4,7 +4,7 @@ import Button from 'components/parts/Button'
 import IconCross from 'components/parts/Icon/Cross'
 import style from './Modal.module.scss'
 
-export interface Action {
+interface Action {
   name: string
   color?: 'blue' | 'white' | 'red'
   loading?: boolean
@@ -12,7 +12,7 @@ export interface Action {
   onClick: () => void
 }
 
-export interface Props {
+interface Props {
   open: boolean
   onClose: () => void
   title: string

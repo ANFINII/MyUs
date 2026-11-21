@@ -6,7 +6,7 @@ export interface LyricLine {
   text: string
 }
 
-export interface ParsedLyric {
+interface ParsedLyric {
   isSynced: boolean
   lines: LyricLine[]
 }
