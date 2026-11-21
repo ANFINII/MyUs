@@ -10,26 +10,20 @@
     font-size: 13px;
   }
 
-  .label {
-    flex-shrink: 0;
-    font-weight: 700;
-    color: rgb(10, 115, 120);
-  }
-
   .title {
     flex: 1;
     min-width: 0;
     font-weight: 700;
     text-overflow: ellipsis;
     white-space: nowrap;
-    color: rgb(7, 11, 43);
+    color: rgb(30, 110, 220);
     overflow: hidden;
   }
 
   .position {
     flex-shrink: 0;
     font-variant-numeric: tabular-nums;
-    color: rgb(130, 134, 155);
+    color: rgb(60, 66, 90);
   }
 
   .links {
