@@ -46,7 +46,8 @@ export default function AudioCard(props: Props): React.JSX.Element {
   return (
     <Card className={style.card}>
       <div className={cx(style.thumbnail_box, isCurrent && style.current)} onMouseEnter={handleDuration} onClick={handlePlay}>
-        <ExImage src={image || channel.avatar} width="195" height="195" className={style.thumbnail} />
+        <ExImage src={image || channel.avatar} className={style.backdrop} />
+        <ExImage src={image || channel.avatar} width="176" height="176" className={style.thumbnail} />
         <span className={style.play} />
         {duration > 0 && <span className={style.duration}>{formatTime(duration)}</span>}
       </div>

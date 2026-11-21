@@ -19,7 +19,7 @@ export default function ImageCard(props: Props): React.JSX.Element {
     <Card className={style.card}>
       <div className={style.thumbnail_box}>
         <Link href={href}>
-          <ExImage src={image} width="312" height="195" className={style.thumbnail} />
+          <ExImage src={image} width="312" height="176" className={style.thumbnail} />
         </Link>
         {badge && <span className={style.badge}>{badge}</span>}
       </div>

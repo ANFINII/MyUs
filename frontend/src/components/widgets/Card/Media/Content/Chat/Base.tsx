@@ -1,12 +1,9 @@
 import { Chat } from 'types/internal/media/output'
-import cx from 'utils/functions/cx'
 import { useDatetime } from 'components/hooks/useDatetime'
 import IconCaret from 'components/parts/Icon/Caret'
 import IconChat from 'components/parts/Icon/Chat'
 import IconHand from 'components/parts/Icon/Hand'
 import IconPerson from 'components/parts/Icon/Person'
-import HStack from 'components/parts/Stack/Horizontal'
-import VStack from 'components/parts/Stack/Vertical'
 import style from '../ContentBase.module.scss'
 
 interface Props {
@@ -21,38 +18,30 @@ export default function CardChatMediaContentBase(props: Props): React.JSX.Elemen
   const { formatTimeAgo } = useDatetime()
 
   return (
-    <VStack className={style.content_base}>
+    <div className={style.content_base}>
       <div title={title} className={style.media_title}>
         {title}
       </div>
-
-      <VStack gap="2" className={style.content}>
-        <div className={cx(style.font, style.nickname)}>{name}</div>
-
-        <HStack gap="4">
-          <div className={style.font}>
-            <IconCaret size="14" className={style.margin} />
-            {read}
-          </div>
-          <div className={style.font}>
-            <IconHand size="14" type="off" className={style.margin} />
-            {like}
-          </div>
-        </HStack>
-
-        <HStack gap="4">
-          <div className={style.font}>
-            <IconPerson size="14" type="base" className={style.margin} />
-            {joined}
-          </div>
-          <div className={style.font}>
-            <IconChat size="14" className={style.margin} />
-            {thread}
-          </div>
-        </HStack>
-
-        <time className={style.font}>{formatTimeAgo(created)}</time>
-      </VStack>
-    </VStack>
+      <div className={style.channel}>{name}</div>
+      <div className={style.stats}>
+        <span className={style.stat}>
+          <IconCaret size="14" />
+          {read}
+        </span>
+        <span className={style.stat}>
+          <IconHand size="14" type="off" />
+          {like}
+        </span>
+        <span className={style.stat}>
+          <IconPerson size="14" type="base" />
+          {joined}
+        </span>
+        <span className={style.stat}>
+          <IconChat size="14" />
+          {thread}
+        </span>
+        <time className={style.time}>{formatTimeAgo(created)}</time>
+      </div>
+    </div>
   )
 }

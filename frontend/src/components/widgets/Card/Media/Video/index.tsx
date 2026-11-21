@@ -50,14 +50,14 @@ export default function VideoCard(props: Props): React.JSX.Element {
   return (
     <Card className={style.card}>
       <div className="video video_auto" onClick={handleClick} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
-        <Suspense fallback={<ExImage src={image} width="312" height="195" />}>
+        <Suspense fallback={<ExImage src={image} width="312" height="176" />}>
           <VideoJS
             onReady={handlePlayerReady}
             options={{
               src: convert,
               poster: image,
               width: 312,
-              height: 195,
+              height: 176,
               muted: true,
               controls: false,
               autoplay: false,
