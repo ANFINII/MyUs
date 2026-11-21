@@ -16,7 +16,7 @@ export default function CardChatMediaContent(props: Props): React.JSX.Element {
   const { avatar, ownerUlid, name } = channel
 
   return (
-    <HStack gap="10" align="start" className={style.content}>
+    <HStack gap="6" align="start" className={style.content}>
       <AvatarLink src={avatar} ulid={ownerUlid} title={name} className={style.avatar} />
       <Link href={href} className={style.main}>
         <CardChatMediaContentBase media={media} />

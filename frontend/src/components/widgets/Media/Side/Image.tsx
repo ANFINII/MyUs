@@ -17,9 +17,11 @@ export default function MediaSideImage(props: Props): React.JSX.Element {
   return (
     <section>
       <Link href={href} className={style.link}>
-        <HStack gap="4">
-          <ExImage src={src} width="192" height="100" className={style.thumbnail} />
-          <CardMediaContentBase media={media} />
+        <HStack gap="6" align="start">
+          <ExImage src={src} width="192" height="108" className={style.thumbnail} />
+          <div className={style.info}>
+            <CardMediaContentBase media={media} />
+          </div>
         </HStack>
       </Link>
     </section>
