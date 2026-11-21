@@ -27,7 +27,14 @@ export default function BlogToc(props: Props): React.JSX.Element {
     const container = scrollRef.current
     const button = container?.querySelector<HTMLElement>(`[data-toc-id="${id}"]`)
     if (!container || !button) return
-    container.scrollTo({ top: button.offsetTop - (container.clientHeight - button.offsetHeight) / 2, behavior: 'smooth' })
+    const margin = button.offsetHeight
+    const top = button.offsetTop - margin
+    const bottom = button.offsetTop + button.offsetHeight + margin
+    if (top < container.scrollTop) {
+      container.scrollTo({ top, behavior: 'smooth' })
+    } else if (bottom > container.scrollTop + container.clientHeight) {
+      container.scrollTo({ top: bottom - container.clientHeight, behavior: 'smooth' })
+    }
   }
 
   useEffect(() => {
