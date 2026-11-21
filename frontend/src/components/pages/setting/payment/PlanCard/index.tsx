@@ -10,7 +10,7 @@ export interface Plan {
   features: PlanFeature[]
 }
 
-export interface PlanFeature {
+interface PlanFeature {
   key: 'individualAds' | 'hideGlobalAds' | 'paidContent' | 'longHires' | 'playlist' | 'series' | 'basic' | 'withAds'
   count?: number
 }

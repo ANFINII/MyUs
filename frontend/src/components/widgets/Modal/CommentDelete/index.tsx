@@ -6,7 +6,7 @@ import Modal from 'components/parts/Modal'
 import HStack from 'components/parts/Stack/Horizontal'
 import style from './CommentDelete.module.scss'
 
-export interface Props {
+interface Props {
   open: boolean
   onClose: () => void
   onAction: () => void

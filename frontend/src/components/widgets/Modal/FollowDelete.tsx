@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import Modal from 'components/parts/Modal'
 import ProfileInfo from 'components/widgets/ProfileInfo'
 
-export interface Props {
+interface Props {
   open: boolean
   onClose: () => void
   onAction: () => void

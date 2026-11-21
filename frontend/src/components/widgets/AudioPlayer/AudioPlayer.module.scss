@@ -23,15 +23,8 @@
     width: 2.5em;
     text-align: left;
     text-indent: -9999px;
-    border-right: 0 solid rgb(0, 135, 180);
-    border-right-color: rgba(255, 255, 255, 0.1);
     z-index: 2;
     cursor: pointer;
-
-    &:hover,
-    &:focus {
-      background: rgb(0, 135, 180);
-    }
 
     .icon {
       display: block;
@@ -89,10 +82,6 @@
     z-index: 2;
     user-select: none;
     cursor: pointer;
-
-    &:focus-visible {
-      background: rgba(255, 255, 255, 0.15);
-    }
 
     @media (hover: hover) {
       &:hover {
@@ -181,16 +170,9 @@
     width: 2.5em;
     text-align: left;
     text-indent: -9999px;
-    border-left: 0 solid rgb(0, 135, 180);
-    border-left-color: rgba(0, 0, 0, 0.25);
     border-radius: 10px;
     z-index: 100;
     cursor: pointer;
-
-    &:hover,
-    &:focus {
-      background: rgb(0, 135, 180);
-    }
 
     .volume_button {
       width: 100%;
@@ -269,11 +251,6 @@
   &.volume_inline {
     .volume {
       width: 10em;
-
-      &:hover,
-      &:focus {
-        background: none;
-      }
 
       .volume_button {
         width: 2.5em;

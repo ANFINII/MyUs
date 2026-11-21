@@ -6,7 +6,7 @@ export interface TocHeading {
   text: string
 }
 
-export interface TocArticle {
+interface TocArticle {
   richtext: string
   paidText: string
   headings: TocHeading[]

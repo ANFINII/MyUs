@@ -32,7 +32,7 @@ export default function BlogDetail(props: Props): React.JSX.Element {
   return (
     <Main metaTitle="Blog" toast={toast}>
       <MediaDetail publish={publish}>
-        <div className={style.blog_body}>
+        <div className={style.media_detail}>
           <div className={style.main}>
             <h1 className={style.title}>{other.title}</h1>
             {article.headings.length > 0 && <BlogTocMobile headings={article.headings} className={style.mobile_toc} />}

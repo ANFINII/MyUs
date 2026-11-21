@@ -2,7 +2,7 @@ import cx from 'utils/functions/cx'
 import IconCross from 'components/parts/Icon/Cross'
 import style from './Toast.module.scss'
 
-export interface Props {
+interface Props {
   content?: string
   isError?: boolean
   isToast?: boolean

@@ -55,7 +55,7 @@ import PageLayout from 'components/layout/PageLayout'
 type PageImport = () => Promise<{ default: () => React.JSX.Element }>
 type PageLoader<TPath extends string> = (load: PageLoad<ResolveParams<TPath>>) => Promise<unknown>
 
-export interface RouterContext {
+interface RouterContext {
   queryClient: QueryClient
 }
 

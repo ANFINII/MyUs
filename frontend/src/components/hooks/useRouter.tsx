@@ -5,7 +5,7 @@ import { getLocale } from 'lib/i18n'
 
 type Url = string | { pathname: string; query?: ParsedUrlQueryInput }
 
-export interface OutProps {
+interface OutProps {
   pathname: string
   query: ParsedUrlQuery
   locale?: string

@@ -41,7 +41,7 @@ export default function Main(props: Props): React.JSX.Element {
             </div>
             {button && <div className={style.button}>{button}</div>}
           </div>
-          {size ? <div className={cx(style.content, style[size])}>{children}</div> : children}
+          {content}
           {isFooter && <Footer />}
         </>
       )}

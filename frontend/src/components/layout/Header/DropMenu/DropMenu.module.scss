@@ -1,12 +1,5 @@
 @use 'styles/global/mixin/scrollbar';
 
-.drop_open {
-  display: block;
-  margin: 0;
-  transition: all 0.01s;
-  cursor: pointer;
-}
-
 .drop_menu {
   position: fixed;
   top: 3.5em;
