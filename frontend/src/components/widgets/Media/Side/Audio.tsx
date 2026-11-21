@@ -17,11 +17,13 @@ export default function MediaSideAudio(props: Props): React.JSX.Element {
   return (
     <section>
       <Link href={href} className={style.link}>
-        <HStack gap="4">
+        <HStack gap="6" align="start">
           <div className={style.thumbnail_box}>
-            <ExImage src={image || channel.avatar} width="100" height="100" className={style.square} />
+            <ExImage src={image || channel.avatar} width="108" height="108" className={style.square} />
           </div>
-          <CardMediaContentBase media={item} />
+          <div className={style.info}>
+            <CardMediaContentBase media={item} />
+          </div>
         </HStack>
       </Link>
     </section>

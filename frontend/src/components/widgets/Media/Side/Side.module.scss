@@ -4,9 +4,11 @@
 }
 
 .thumbnail {
+  flex-shrink: 0;
   min-width: 192px;
-  border: 1px solid rgb(220, 220, 220);
-  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid rgb(230, 235, 245);
+  border-radius: 10px;
 }
 
 .thumbnail_box {
@@ -14,14 +16,19 @@
   justify-content: center;
   flex-shrink: 0;
   width: 192px;
-  height: 100px;
-  border-radius: 6px;
+  height: 108px;
+  border-radius: 10px;
   background: rgb(30, 30, 30);
   overflow: hidden;
 }
 
 .square {
-  width: 100px;
-  height: 100px;
+  width: 108px;
+  height: 108px;
   object-fit: cover;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
 }
