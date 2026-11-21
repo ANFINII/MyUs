@@ -70,6 +70,10 @@
       content: '';
       background: rgb(226, 229, 238);
     }
+
+    li:last-child .item::after {
+      display: none;
+    }
   }
 
   .item {
