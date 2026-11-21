@@ -10,8 +10,8 @@
     position: relative;
     display: flex;
     justify-content: center;
-    height: 195px;
-    border-radius: 6px 6px 0 0;
+    height: 176px;
+    border-radius: 9px 9px 0 0;
     background: rgb(30, 30, 30);
     overflow: hidden;
     cursor: pointer;
@@ -64,10 +64,24 @@
     transition: opacity 0.2s, background-color 0.1s;
   }
 
-  .thumbnail {
-    width: 195px;
-    height: 195px;
+  .backdrop {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    bottom: -20px;
+    left: -20px;
+    width: calc(100% + 40px);
+    height: calc(100% + 40px);
     object-fit: cover;
+    filter: blur(18px) brightness(0.75);
+  }
+
+  .thumbnail {
+    position: relative;
+    width: 176px;
+    height: 176px;
+    object-fit: cover;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
   }
 
   .duration {
