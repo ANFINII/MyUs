@@ -843,7 +843,7 @@ def get_hires_url(user_id: int, ulid: str) -> Result[str, AccessError]:
 
 
 @Result.shield_exception()
-def get_picture_original_urls(user_id: int, ulid: str) -> Result[list[str], AccessError]:
+def get_picture_url(user_id: int, ulid: str) -> Result[list[str], AccessError]:
     repo = injector.get(PictureInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid), SortOption(), PageOption(limit=1))
     if ids_ret.is_err:

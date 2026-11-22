@@ -18,7 +18,7 @@ from myus.usecase.dto.message import MessageDTO
 from myus.usecase.dto.user import AuthorDTO, MediaUserDTO
 from myus.usecase.media.core import create_video, create_audio, create_blog, create_comic, create_picture, create_chat
 from myus.usecase.media.core import get_home, get_videos, get_audios, get_blogs, get_comics, get_pictures, get_chats
-from myus.usecase.media.core import get_video_detail, get_audio_detail, get_hires_url, get_blog_detail, get_comic_detail, get_picture_detail, get_picture_original_urls, get_chat_detail
+from myus.usecase.media.core import get_video_detail, get_audio_detail, get_hires_url, get_blog_detail, get_comic_detail, get_picture_detail, get_picture_url, get_chat_detail
 from myus.usecase.media.core import increment_media_read
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
@@ -29,7 +29,7 @@ from .schema.channel import ChannelOut
 from .schema.comment import CommentOut, ReplyOut
 from .schema.common import ErrorOut, ErrorType, Limit, Offset
 from .schema.media.input import VideoIn, AudioIn, BlogIn, ComicIn, PictureIn, ChatIn, MediaReadIn
-from .schema.media.output import HomeOut, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut, MediaCreateOut, MediaReadOut, HiresOut, HiresUrlOut, PictureImageOut, PictureOriginalUrlOut, HashtagOut
+from .schema.media.output import HomeOut, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut, MediaCreateOut, MediaReadOut, HiresOut, HiresUrlOut, PictureImageOut, PictureUrlOut, HashtagOut
 from .schema.media.output import VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut
 from .schema.media.output import VideoDetailOut, AudioDetailOut, BlogDetailOut, ComicDetailOut, PictureDetailOut, ChatDetailOut
 from .schema.media.output import VideoDetailsOut, AudioDetailsOut, BlogDetailsOut, ComicDetailsOut, PictureDetailsOut, ChatDetailsOut
@@ -682,8 +682,8 @@ class PictureAPI:
 
 
     @staticmethod
-    @router.get("/{ulid}/original", response={200: PictureOriginalUrlOut, 400: ErrorOut, 500: ErrorOut})
-    def original(request: HttpRequest, ulid: str):
+    @router.get("/{ulid}/url", response={200: PictureUrlOut, 400: ErrorOut, 500: ErrorOut})
+    def url(request: HttpRequest, ulid: str):
         log.info("request", ulid=ulid)
 
         user_id_ret = auth_check(request)
@@ -694,7 +694,7 @@ class PictureAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        urls_ret = get_picture_original_urls(user_id, ulid)
+        urls_ret = get_picture_url(user_id, ulid)
         if urls_ret.is_err:
             message = urls_ret.err_value.message
             match urls_ret.err_value:
@@ -708,7 +708,7 @@ class PictureAPI:
                     assert_never(urls_ret.err_value)
 
         urls = urls_ret.ok_value
-        return 200, PictureOriginalUrlOut(urls=urls)
+        return 200, PictureUrlOut(urls=urls)
 
 class ChatAPI:
     """ChatAPI"""
