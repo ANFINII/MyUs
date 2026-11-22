@@ -18,8 +18,6 @@ from ...common.logger import log
 class VideoConvert:
     video: str
     convert: str
-    scene: str
-    scene_interval: int
 
 
 def convert_video(video_path: str) -> VideoConvert:
@@ -34,7 +32,7 @@ def convert_video(video_path: str) -> VideoConvert:
                 shutil.copyfileobj(src, dst)
 
             output_dir = os.path.join(tmp_dir, "output")
-            stats = encode_video(convert_path=convert_path, output_dir=output_dir)
+            encode_video(convert_path=convert_path, output_dir=output_dir)
             for name in os.listdir(output_dir):
                 save_path = os.path.join(video_dir, name)
                 if default_storage.exists(save_path):
@@ -42,16 +40,13 @@ def convert_video(video_path: str) -> VideoConvert:
                 with open(os.path.join(output_dir, name), "rb") as f:
                     default_storage.save(save_path, File(f))
 
-        scene_path = stats.get("scene_path")
         return VideoConvert(
             video=os.path.join(video_dir, f"{video_name}_master.m3u8"),
             convert=os.path.join(video_dir, f"{video_name}_convert.mp4"),
-            scene=os.path.join(video_dir, os.path.basename(scene_path)) if scene_path else "",
-            scene_interval=int(stats.get("scene_interval", 0)) if scene_path else 0,
         )
     except Exception as e:
         log.error("encode failed", exc=e, video_path=video_path)
-        return VideoConvert(video="", convert="", scene="", scene_interval=0)
+        return VideoConvert(video="", convert="")
 
 
 def encode_video(convert_path: str, output_dir: str, save_log: bool = True) -> dict[str, Any]:

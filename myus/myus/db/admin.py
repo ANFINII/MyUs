@@ -212,7 +212,7 @@ class VideoAdmin(ImportExportModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "title", "content", "image", "video", "convert", "scene", "scene_interval", "like", "read", "publish", "publish_at")}),
+        ("編集項目", {"fields": ("channel", "title", "content", "image", "video", "convert", "like", "read", "publish", "publish_at")}),
         ("確認項目", {"fields": ("total_like", "comment_count", "created", "updated")})
     ]
 

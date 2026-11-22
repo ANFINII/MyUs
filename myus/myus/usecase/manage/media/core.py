@@ -63,7 +63,6 @@ def get_manage_videos(user_id: int, search: str, channel_ulid: str = "", limit: 
         image=create_url(o.image),
         video=create_url(o.video),
         convert=create_url(o.convert),
-        scene=create_url(o.scene),
     ) for o in objs]
 
     return Result.ok((data, total))
@@ -91,7 +90,6 @@ def get_manage_video(user_id: int, ulid: str) -> Result[VideoData, FindError]:
         image=create_url(obj.image),
         video=create_url(obj.video),
         convert=create_url(obj.convert),
-        scene=create_url(obj.scene),
     ))
 
 
@@ -129,7 +127,7 @@ def update_manage_video(user_id: int, ulid: str, input: VideoUpdateDTO, image: U
         if obj.encode_status != EncodeStatus.FAILED:
             log.warning("not encode failed", ulid=ulid)
             return Result.err(ValidationError("error.saveFailed"))
-        update_data = replace(update_data, video=save_upload(video, MediaUpload.VIDEO, obj.channel.ulid), convert="", scene="", scene_interval=0, encode_status=EncodeStatus.ENCODING)
+        update_data = replace(update_data, video=save_upload(video, MediaUpload.VIDEO, obj.channel.ulid), convert="", encode_status=EncodeStatus.ENCODING)
 
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:

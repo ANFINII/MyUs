@@ -577,12 +577,9 @@ class VideoConverter:
 
         duration = float(metadata.get('format', {}).get('duration', 0) or 0)
         try:
-            scene = await self._create_scene_file(input_path, output_dir, base_name, duration)
+            await self._create_scene_file(input_path, output_dir, base_name, duration)
         except (OSError, ValueError, asyncio.TimeoutError) as e:
             log.error("generate failed", exc=e)
-            scene = None
-        conversion_stats['scene_path'] = scene[0] if scene is not None else None
-        conversion_stats['scene_interval'] = scene[1] if scene is not None else 0
 
         return conversion_stats
 
@@ -592,11 +589,11 @@ class VideoConverter:
         output_dir: str,
         base_name: str,
         duration: float
-    ) -> tuple[str, int] | None:
+    ) -> None:
         """シークバーに出す場面の画像を、横に並べた1枚の画像にする"""
 
         if duration <= 0:
-            return None
+            return
 
         interval = max(1, math.ceil(duration / self.SCENE_MAX_COUNT))
         count = min(self.SCENE_MAX_COUNT, math.ceil(duration / interval))
@@ -626,10 +623,8 @@ class VideoConverter:
             await process.wait()
             raise
 
-        if process.returncode != 0 or not os.path.exists(scene_path):
-            return None
-
-        return scene_path, interval
+        if process.returncode != 0:
+            log.warning("generate failed", scene_path=scene_path, returncode=process.returncode)
 
     async def _create_mp4_file(
         self,
