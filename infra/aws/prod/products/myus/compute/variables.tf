@@ -72,7 +72,8 @@ locals {
 
   # media variables
   media = data.terraform_remote_state.media.outputs.media
-  hires = data.terraform_remote_state.media.outputs.hires
+  hires   = data.terraform_remote_state.media.outputs.hires
+  picture = data.terraform_remote_state.media.outputs.picture
 
   compose_version = "v5.6.1"
 }
