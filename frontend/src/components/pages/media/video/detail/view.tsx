@@ -4,6 +4,7 @@ import { globalAdvertisesQuery } from 'lib/query/options'
 import { Advertise } from 'types/internal/advertise'
 import { VideoDetailOut } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
+import { SKIP_SECONDS } from 'utils/functions/media/common'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Divide from 'components/parts/Divide'
@@ -52,6 +53,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
                     preload: 'auto',
                     controlBar: {
                       playToggle: true,
+                      skipButtons: { backward: SKIP_SECONDS, forward: SKIP_SECONDS },
                       currentTimeDisplay: true,
                       timeDivider: true,
                       durationDisplay: true,

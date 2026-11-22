@@ -1,6 +1,8 @@
 import { CommentType } from 'utils/constants/enum'
 import { assertUnexpected } from 'utils/functions/common'
 
+export const SKIP_SECONDS = 10
+
 export const formatCount = (count: number): string => new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(count)
 
 const VOLUME_KEY = 'media_volume'

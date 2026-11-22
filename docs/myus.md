@@ -197,6 +197,7 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 - 動画ファイル、変換済みファイル
 - サムネイル画像
 - 変換の状態（`encode_status`。`Encoding`・`Done`・`Failed`）
+- 詳細のプレーヤーには、再生ボタンの横に10秒戻すボタンと10秒送るボタンを出す。video.js の `controlBar.skipButtons` を使い、秒数はオーディオのプレーヤーと同じ `SKIP_SECONDS`
 - 検索対応
 
 動画は変換前（`Encoding`）のまま保存し、worker（`encode_videos`。docker-compose の `myus_encoder`）が古い順に ffmpeg で HLS に変換する。元の動画を一時フォルダに取り出して変換し、できた `.m3u8`・`.ts`・`.mp4` を保存先に上げて `Done` にする。続けて3回失敗したら壊れたファイルとみなして `Failed` にし、それ以上は試さない。公開の一覧・詳細には `Done` の動画だけを出す。`Failed` の動画は、管理画面の一覧に「変換できませんでした」と出し、編集で動画のファイルを上げ直すと `Encoding` に戻る。

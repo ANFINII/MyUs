@@ -3,13 +3,12 @@ import { useTranslation } from 'react-i18next'
 import { RepeatMode } from 'types/internal/media/common'
 import cx from 'utils/functions/cx'
 import { formatTime } from 'utils/functions/datetime'
-import { gainVolume, getVolume, saveVolume } from 'utils/functions/media/common'
+import { SKIP_SECONDS, gainVolume, getVolume, saveVolume } from 'utils/functions/media/common'
 import IconRepeat from 'components/parts/Icon/Repeat'
 import IconSkip from 'components/parts/Icon/Skip'
 import style from './AudioPlayer.module.scss'
 
 const PLAY_EVENT = 'audioplayer:play'
-const SKIP_SECONDS = 10
 
 interface Props {
   src: string
