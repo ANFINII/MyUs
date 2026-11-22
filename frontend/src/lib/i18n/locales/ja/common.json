@@ -762,7 +762,11 @@
     "normalSpeed": "標準",
     "autoQuality": "自動",
     "back": "戻る",
-    "qualityLoading": "品質オプションを読み込み中..."
+    "qualityLoading": "品質オプションを読み込み中...",
+    "skipSeconds": "{{count}}秒",
+    "resumeMessage": "前回は {{time}} まで見ました",
+    "resumePlay": "続きから再生",
+    "close": "閉じる"
   },
   "advertise": {
     "title": "広告表示",

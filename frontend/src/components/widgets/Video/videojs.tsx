@@ -1,8 +1,10 @@
 import { useRef, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import videojs from 'video.js'
-import { getVolume, saveVolume } from 'utils/functions/media/common'
+import { formatTime } from 'utils/functions/datetime'
+import { SKIP_SECONDS, getVolume, saveVolume } from 'utils/functions/media/common'
 import { PLAYBACK_RATES, MENU_DELAY_MS, SPEED_MENU, QUALITY_MENU, STANDARD_SPEED, MENU_UPDATE_DELAY_MS, AUTO_QUALITY } from './constants'
+import { addResume, addScenePreview, addSkipControl, videoHotkeys } from './control'
 import { PlayerOptions, Player, ExtendedPlayer, Component } from './type'
 import 'videojs-hls-quality-selector'
 
@@ -17,11 +19,14 @@ interface MenuLabels {
 
 interface Props {
   options: PlayerOptions
+  ulid?: string
+  scene?: string
+  sceneInterval?: number
   onReady?: (player: Player) => void
 }
 
 export default function VideoJS(props: Props): React.JSX.Element {
-  const { options, onReady } = props
+  const { options, ulid, scene = '', sceneInterval = 0, onReady } = props
 
   const { t } = useTranslation()
   const videoRef = useRef<HTMLDivElement>(null)
@@ -38,6 +43,9 @@ export default function VideoJS(props: Props): React.JSX.Element {
 
       // オプションが適切な構造を持つことを確認
       const playerOptions = { controls: true, fluid: true, ...options }
+      if (ulid !== undefined) {
+        Object.assign(playerOptions, { userActions: { hotkeys: videoHotkeys, doubleClick: false } })
+      }
       if ('src' in playerOptions && !playerOptions.sources) {
         const src = playerOptions.src as string
         const isHLSSource = src.includes('.m3u8')
@@ -66,6 +74,15 @@ export default function VideoJS(props: Props): React.JSX.Element {
         playerWithOptions.options_.playbackRates = PLAYBACK_RATES
         player.volume(getVolume())
         player.on('volumechange', () => saveVolume(player.volume() ?? getVolume()))
+        if (ulid !== undefined) {
+          addSkipControl(player, t('video.skipSeconds', { count: SKIP_SECONDS }))
+          addResume(player, ulid, {
+            message: (time) => t('video.resumeMessage', { time: formatTime(time) }),
+            play: t('video.resumePlay'),
+            close: t('video.close'),
+          })
+        }
+        if (scene !== '' && sceneInterval > 0) addScenePreview(player, scene, sceneInterval)
 
         // HLSストリームの品質レベルが読み込まれるのを待つ
         const initializeQualitySelector = (): void => {
@@ -99,7 +116,7 @@ export default function VideoJS(props: Props): React.JSX.Element {
       if (options.autoplay !== undefined) player.autoplay(options.autoplay)
       if (options.sources) player.src(options.sources)
     }
-  }, [options, onReady, t])
+  }, [options, ulid, scene, sceneInterval, onReady, t])
 
   // カスタム設定メニューを作成する関数
   const createSettingsMenu = (player: ExtendedPlayer, labels: MenuLabels, showQuality: boolean = true): void => {
