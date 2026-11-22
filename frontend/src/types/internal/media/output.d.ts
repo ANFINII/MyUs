@@ -111,7 +111,7 @@ export interface Picture extends Media {
   product: Product | null
 }
 
-export interface PictureOriginalUrlOut {
+export interface PictureUrlOut {
   urls: string[]
 }
 

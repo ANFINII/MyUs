@@ -2,7 +2,7 @@ import { SyntheticEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { PictureDetailOut } from 'types/internal/media/output'
-import { getPictureOriginalUrl } from 'api/internal/media/detail'
+import { getPictureUrl } from 'api/internal/media/download'
 import { FetchError, MediaPath } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { downloadUrl } from 'utils/functions/file'
@@ -47,7 +47,7 @@ export default function PictureDetail(props: Props): React.JSX.Element {
 
   const handleDownload = async () => {
     handleLoading(true)
-    const ret = await getPictureOriginalUrl(other.ulid)
+    const ret = await getPictureUrl(other.ulid)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Get), true)
@@ -90,7 +90,9 @@ export default function PictureDetail(props: Props): React.JSX.Element {
             <Button color="green" size="s" name={t('media.picture.originalDownload')} loading={loading} onClick={handleDownload} />
           </section>
         )}
-        {product !== null && !isOwner && !isPurchased && <Paywall title={t('media.picture.originalTitle')} label={saleLabel} notice={t('media.picture.originalNotice')} product={product} handleToast={handleToast} />}
+        {product !== null && !isOwner && !isPurchased && (
+          <Paywall title={t('media.picture.originalTitle')} label={saleLabel} notice={t('media.picture.originalNotice')} product={product} handleToast={handleToast} />
+        )}
         <Divide />
         <MediaDetailCommon media={{ mediaPath: MediaPath.Picture, ...other }} list={list} series={series} handleToast={handleToast} />
       </MediaDetail>

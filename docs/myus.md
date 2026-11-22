@@ -261,7 +261,7 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
   - 買った人が商用で使ってよいかを、投稿者が `is_commercial` で決める。著作権の扱いは投稿者に任せる
   - 購入した人がいるときは、販売をやめることも、投稿を削除することもできない
   - 詳細 `GET /media/picture/{ulid}` は、`images`・`is_commercial`・`product`・`is_purchased` を返す。原寸の場所は返さない
-  - ダウンロード `GET /media/picture/{ulid}/original`・`get_picture_original_urls`：投稿者と購入した人にだけ、全部の原寸の5分だけ使える URL を返す。販売していなければ `error.pictureNotForSale`、購入していなければ `error.pictureNotPurchased`
+  - ダウンロード `GET /media/picture/{ulid}/url`・`get_picture_url`：投稿者と購入した人にだけ、全部の原寸の5分だけ使える URL を返す。販売していなければ `error.pictureNotForSale`、購入していなければ `error.pictureNotPurchased`
   - URL には、タブで開かずに保存されるよう、ダウンロードとして渡す指定 `response-content-disposition` を付ける。ハイレゾの URL も同じ関数 `create_download_url` で作る
 - 作成・編集画面では、漫画のページと同じ部品 `widgets/ImageListEditor` で5枚まで足す・外す・並べ替える。販売の入力は漫画と同じ `widgets/SaleInput` に、商用の可否の切り替えを入れる。原寸をまとめて送るので、作成と編集の送信だけタイムアウトを30分 `LARGE_UPLOAD_TIMEOUT_MS` にする
 - 詳細画面では、選んだ1枚を大きく出し、2枚以上なら下にサムネイルを並べる。選んだ画像の幅・高さ・ファイルの大きさ・形式を出す。画像の上では右クリックのメニューとドラッグを止める。画面に出しているのは縮めた画像なので、保存されても原寸は取れない

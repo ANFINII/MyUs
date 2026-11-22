@@ -20,7 +20,7 @@ class HiresUrlOut(BaseModel):
     url: str
 
 
-class PictureOriginalUrlOut(BaseModel):
+class PictureUrlOut(BaseModel):
     urls: list[str]
 
 
