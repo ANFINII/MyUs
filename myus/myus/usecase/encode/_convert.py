@@ -24,7 +24,7 @@ def save_encoded_video_data(video_id: int, result: VideoConvert) -> Result[None,
         return Result.ok(None)
 
     video = videos[0]
-    save_ret = repo.bulk_save([replace(video, video=result.video, convert=result.convert, encode_status=EncodeStatus.DONE)])
+    save_ret = repo.bulk_save([replace(video, video=result.video, convert=result.convert, scene=result.scene, scene_interval=result.scene_interval, encode_status=EncodeStatus.DONE)])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 

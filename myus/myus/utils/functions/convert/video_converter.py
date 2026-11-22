@@ -1,4 +1,5 @@
 import asyncio
+import math
 import multiprocessing
 import os
 import platform
@@ -47,6 +48,11 @@ class VideoConverter:
     ENCODER_CHECK_TIMEOUT = 5
     PROBE_TIMEOUT = 60
     MP4_TIMEOUT = 600
+    SCENE_TIMEOUT = 600
+    SCENE_COLUMNS = 10
+    SCENE_MAX_COUNT = 100
+    SCENE_WIDTH = 160
+    SCENE_HEIGHT = 90
 
     # 最適化プロファイル（品質と速度のバランス調整）
     PROFILES = {
@@ -569,7 +575,61 @@ class VideoConverter:
             log.error("generate failed", exc=e)
             conversion_stats['mp4_path'] = None
 
+        duration = float(metadata.get('format', {}).get('duration', 0) or 0)
+        try:
+            scene = await self._create_scene_file(input_path, output_dir, base_name, duration)
+        except (OSError, ValueError, asyncio.TimeoutError) as e:
+            log.error("generate failed", exc=e)
+            scene = None
+        conversion_stats['scene_path'] = scene[0] if scene is not None else None
+        conversion_stats['scene_interval'] = scene[1] if scene is not None else 0
+
         return conversion_stats
+
+    async def _create_scene_file(
+        self,
+        input_path: str,
+        output_dir: str,
+        base_name: str,
+        duration: float
+    ) -> tuple[str, int] | None:
+        """シークバーに出す場面の画像を、横に並べた1枚の画像にする"""
+
+        if duration <= 0:
+            return None
+
+        interval = max(1, math.ceil(duration / self.SCENE_MAX_COUNT))
+        count = min(self.SCENE_MAX_COUNT, math.ceil(duration / interval))
+        rows = math.ceil(count / self.SCENE_COLUMNS)
+        scene_path = os.path.join(output_dir, f"{base_name}_scene.jpg")
+        size = f"{self.SCENE_WIDTH}:{self.SCENE_HEIGHT}"
+        cmd = [
+            self.ffmpeg_path,
+            '-protocol_whitelist', 'file',
+            '-i', input_path,
+            '-y',
+            '-vf', f"fps=1/{interval},scale={size}:force_original_aspect_ratio=decrease,pad={size}:(ow-iw)/2:(oh-ih)/2,tile={self.SCENE_COLUMNS}x{rows}",
+            '-frames:v', '1',
+            '-q:v', '5',
+            scene_path
+        ]
+
+        process = await asyncio.create_subprocess_exec(
+            *cmd,
+            stdout=asyncio.subprocess.DEVNULL,
+            stderr=asyncio.subprocess.DEVNULL
+        )
+        try:
+            await asyncio.wait_for(process.wait(), timeout=self.SCENE_TIMEOUT)
+        except asyncio.TimeoutError:
+            process.kill()
+            await process.wait()
+            raise
+
+        if process.returncode != 0 or not os.path.exists(scene_path):
+            return None
+
+        return scene_path, interval
 
     async def _create_mp4_file(
         self,

@@ -67,6 +67,8 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile, video
         image=save_upload(image, ImageUpload.VIDEO, channel.ulid),
         video=video_path,
         convert="",
+        scene="",
+        scene_interval=0,
         encode_status=EncodeStatus.ENCODING,
         read=0,
         like=0,
@@ -497,6 +499,7 @@ def get_videos(search: str, id: int = 0, channel_id: int = 0, owner_id: int = 0,
         image=create_url(o.image),
         video=create_url(o.video),
         convert=create_url(o.convert),
+        scene=create_url(o.scene),
     ) for o in objs]
 
     return Result.ok((data, total))
@@ -708,6 +711,8 @@ def get_video_detail(user_id: int | None, ulid: str, publish: bool = True) -> Re
         image=create_url(obj.image),
         video=create_url(obj.video),
         convert=create_url(obj.convert),
+        scene=create_url(obj.scene),
+        scene_interval=obj.scene_interval,
         comments=comments,
         hashtags=obj.hashtags,
         read=obj.read,

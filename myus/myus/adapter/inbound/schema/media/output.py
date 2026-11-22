@@ -61,6 +61,8 @@ class VideoOut(MediaOut):
     image: str
     video: str
     convert: str
+    scene: str
+    scene_interval: int
     encode_status: EncodeStatus
 
 
@@ -163,6 +165,8 @@ class VideoDetailOut(MediaDetailOut):
     image: str
     video: str
     convert: str
+    scene: str
+    scene_interval: int
     comments: list[CommentOut]
 
 

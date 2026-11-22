@@ -29,7 +29,7 @@ def encode_videos(limit: int) -> Result[int, FatalError]:
     videos = videos_ret.ok_value
     encoded_count = 0
     for video in videos:
-        result = VideoConvert(video="", convert="")
+        result = VideoConvert(video="", convert="", scene="", scene_interval=0)
         for attempt in range(1, ENCODE_RETRY_COUNT + 1):
             result = convert_video(video.video)
             if result.video != "":

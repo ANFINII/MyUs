@@ -52,6 +52,8 @@ class VideoDetailDTO(MediaDetailDTO):
     image: str
     video: str
     convert: str
+    scene: str
+    scene_interval: int
     comments: list[CommentDTO]
 
 
