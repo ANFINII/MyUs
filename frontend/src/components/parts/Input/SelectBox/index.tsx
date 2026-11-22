@@ -1,5 +1,5 @@
 import { ChangeEvent } from 'react'
-import { Option } from 'types/internal/other'
+import { Option } from 'types/internal/common'
 import cx from 'utils/functions/cx'
 import Select from 'components/parts/Select'
 import style from './SelectBox.module.scss'

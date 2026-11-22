@@ -1,6 +1,6 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { ErrorOut } from 'types/internal/other'
+import { ErrorOut } from 'types/internal/common'
 import { SeriesCreateOut, SeriesDetail, SeriesIn, SeriesList, SeriesUpdateIn } from 'types/internal/series'
 import { apiManageSeries, apiManageSeriesList } from 'api/uri'
 import { camelSnake } from 'utils/functions/convertCase'

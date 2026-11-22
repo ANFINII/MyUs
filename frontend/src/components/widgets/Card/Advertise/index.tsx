@@ -1,5 +1,7 @@
+import { useTranslation } from 'react-i18next'
 import { Advertise } from 'types/internal/advertise'
 import { postAdvertiseRead } from 'api/internal/advertise'
+import { formatCount } from 'utils/functions/media'
 import { isHttpsUrl } from 'utils/functions/validation'
 import ExImage from 'components/parts/ExImage'
 import IconCaret from 'components/parts/Icon/Caret'
@@ -14,6 +16,8 @@ interface Props {
 export default function AdvertiseCard(props: Props): React.JSX.Element {
   const { item } = props
   const { ulid, url, title, image, video, read } = item
+
+  const { i18n } = useTranslation()
 
   const handleRead = () => postAdvertiseRead(ulid)
 
@@ -32,7 +36,7 @@ export default function AdvertiseCard(props: Props): React.JSX.Element {
             </div>
             <div className={style.font}>
               <IconCaret size="14" className={style.margin} />
-              {read}
+              {formatCount(read, i18n.language)}
             </div>
           </VStack>
         </HStack>

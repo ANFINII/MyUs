@@ -1,7 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { Channel, ChannelCreateOut, ChannelIn, SubscribeIn, SubscribeOut } from 'types/internal/channel'
-import { ErrorOut } from 'types/internal/other'
+import { ErrorOut } from 'types/internal/common'
 import { apiChannel, apiChannelCreate, apiChannelUser, apiChannelSubscribe } from 'api/uri'
 import { camelSnake } from 'utils/functions/convertCase'
 

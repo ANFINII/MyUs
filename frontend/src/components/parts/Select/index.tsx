@@ -1,5 +1,5 @@
 import { ChangeEvent } from 'react'
-import { Option } from 'types/internal/other'
+import { Option } from 'types/internal/common'
 
 interface Props {
   id?: string
