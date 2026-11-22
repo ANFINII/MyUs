@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { TocHeading } from 'types/internal/other'
+import { TocHeading } from 'types/internal/media/common'
 import cx from 'utils/functions/cx'
 import style from './BlogToc.module.scss'
 

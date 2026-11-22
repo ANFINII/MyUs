@@ -1,6 +1,6 @@
 import { KeyboardEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { LyricLine } from 'types/internal/other'
+import { LyricLine } from 'types/internal/media/common'
 import cx from 'utils/functions/cx'
 import { buildLyric, formatLyricTime, parseLyricTime, toLyricRows } from 'utils/functions/media'
 import Button from 'components/parts/Button'

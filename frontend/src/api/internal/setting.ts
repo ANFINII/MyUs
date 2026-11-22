@@ -1,6 +1,6 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { ErrorOut } from 'types/internal/other'
+import { ErrorOut } from 'types/internal/common'
 import { ProfileOut, ProfileIn, MypageOut, MypageIn, UserNotificationOut, UserNotificationIn } from 'types/internal/user'
 import { apiSettingProfile, apiSettingMypage, apiSettingNotification } from 'api/uri'
 import { camelSnake } from 'utils/functions/convertCase'

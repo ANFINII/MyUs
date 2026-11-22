@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { RepeatMode } from 'types/internal/other'
+import { RepeatMode } from 'types/internal/media/common'
 import cx from 'utils/functions/cx'
 import { formatTime } from 'utils/functions/datetime'
 import { gainVolume, getVolume, saveVolume } from 'utils/functions/media'

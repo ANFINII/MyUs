@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
+import { ToastType, MetaType } from 'types/internal/common'
 import { Search } from 'types/internal/media/output'
-import { ToastType, MetaType } from 'types/internal/other'
 import cx from 'utils/functions/cx'
 import { useUser } from 'components/hooks/useUser'
 import Footer from 'components/layout/Footer'

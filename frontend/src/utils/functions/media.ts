@@ -1,5 +1,5 @@
+import { LyricLine, ParsedLyric, TocArticle, TocHeading } from 'types/internal/media/common'
 import { Hires } from 'types/internal/media/output'
-import { LyricLine, ParsedLyric, TocArticle, TocHeading } from 'types/internal/other'
 
 export const formatCount = (count: number, locale: string): string => new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 }).format(count)
 

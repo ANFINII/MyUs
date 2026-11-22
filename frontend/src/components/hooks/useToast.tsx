@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { isTranslationKey } from 'lib/i18n'
-import { ToastType } from 'types/internal/other'
+import { ToastType } from 'types/internal/common'
 
 interface OutProps {
   toast: ToastType

@@ -1,6 +1,6 @@
 import { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Option } from 'types/internal/other'
+import { Option } from 'types/internal/common'
 import { useRouter } from 'components/hooks/useRouter'
 import Button from 'components/parts/Button'
 import SelectBox from 'components/parts/Input/SelectBox'
