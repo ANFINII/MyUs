@@ -1,3 +1,28 @@
+@mixin play-icon($size) {
+  content: '';
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  margin: (-$size * 0.5) 0 0 (-$size * 0.25);
+  border: ($size * 0.5) solid transparent;
+  border-right: none;
+  border-left-color: currentColor;
+  background: none;
+  filter: drop-shadow(1px 1px 0 rgb(0, 0, 0));
+}
+
+@mixin pause-icon($size) {
+  content: '';
+  top: 50%;
+  left: 50%;
+  width: $size * 0.75;
+  height: $size * 0.75;
+  margin: (-$size * 0.375) 0 0 (-$size * 0.375);
+  background: linear-gradient(90deg, currentColor 0 40%, transparent 40% 60%, currentColor 60% 100%);
+  filter: drop-shadow(1px 1px 0 rgb(0, 0, 0));
+}
+
 @mixin icon($svg, $size: 22px) {
   content: '';
   -webkit-mask: url("data:image/svg+xml;utf8,#{$svg}") center / $size $size no-repeat;
@@ -6,11 +31,9 @@
 }
 
 $svg-head: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'>";
-$icon-play: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M8 5.6v12.8a.8.8 0 0 0 1.2.7l10.1-6.4a.8.8 0 0 0 0-1.4L9.2 4.9A.8.8 0 0 0 8 5.6Z'/></svg>";
-$icon-pause: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='6.5' y='5' width='4' height='14' rx='1.2'/><rect x='13.5' y='5' width='4' height='14' rx='1.2'/></svg>";
 $icon-replay: "#{$svg-head}<path d='M5.2 9.5A7.5 7.5 0 1 1 4.6 13'/><path d='M4.5 5.2v4.6h4.6'/></svg>";
-$icon-back: "#{$svg-head}<path d='M5.2 9.5A7.5 7.5 0 1 1 4.6 13'/><path d='M4.5 5.2v4.6h4.6'/><text x='12.4' y='15.6' text-anchor='middle' font-size='7.4' font-weight='700' font-family='sans-serif' fill='black' stroke='none'>10</text></svg>";
-$icon-forward: "#{$svg-head}<path d='M18.8 9.5A7.5 7.5 0 1 0 19.4 13'/><path d='M19.5 5.2v4.6h-4.6'/><text x='11.6' y='15.6' text-anchor='middle' font-size='7.4' font-weight='700' font-family='sans-serif' fill='black' stroke='none'>10</text></svg>";
+$icon-back: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill-rule='evenodd' d='M8 3a5 5 0 1 1-4.546 2.914.5.5 0 0 0-.908-.417A6 6 0 1 0 8 2v1z'/><path d='M8 4.466V.534a.25.25 0 0 0-.41-.192L5.23 2.308a.25.25 0 0 0 0 .384l2.36 1.966A.25.25 0 0 0 8 4.466z'/></svg>";
+$icon-forward: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill-rule='evenodd' d='M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z'/><path d='M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z'/></svg>";
 $icon-volume-high: "#{$svg-head}<path d='M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z' fill='black' stroke='none'/><path d='M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4'/></svg>";
 $icon-volume-low: "#{$svg-head}<path d='M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z' fill='black' stroke='none'/><path d='M15.5 9.2a4 4 0 0 1 0 5.6'/></svg>";
 $icon-volume-mute: "#{$svg-head}<path d='M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z' fill='black' stroke='none'/><path d='M16 9.5l5 5M21 9.5l-5 5'/></svg>";
@@ -92,36 +115,42 @@ $menu: rgba(10, 15, 25, 0.8);
   }
 
   .vjs-play-control .vjs-icon-placeholder::before {
-    @include icon($icon-play);
+    @include play-icon(16px);
   }
 
   .vjs-play-control.vjs-playing .vjs-icon-placeholder::before {
-    @include icon($icon-pause);
+    @include pause-icon(16px);
   }
 
   .vjs-play-control.vjs-ended .vjs-icon-placeholder::before {
     @include icon($icon-replay);
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border: none;
   }
 
   .vjs-skip-backward-10 .vjs-icon-placeholder::before {
-    @include icon($icon-back, 24px);
+    @include icon($icon-back, 20px);
   }
 
   .vjs-skip-forward-10 .vjs-icon-placeholder::before {
-    @include icon($icon-forward, 24px);
+    @include icon($icon-forward, 20px);
   }
 
   .vjs-mute-control .vjs-icon-placeholder::before {
-    @include icon($icon-volume-high);
+    @include icon($icon-volume-high, 25px);
   }
 
   .vjs-mute-control.vjs-vol-1 .vjs-icon-placeholder::before,
   .vjs-mute-control.vjs-vol-2 .vjs-icon-placeholder::before {
-    @include icon($icon-volume-low);
+    @include icon($icon-volume-low, 25px);
   }
 
   .vjs-mute-control.vjs-vol-0 .vjs-icon-placeholder::before {
-    @include icon($icon-volume-mute);
+    @include icon($icon-volume-mute, 25px);
   }
 
   .vjs-fullscreen-control .vjs-icon-placeholder::before {
@@ -143,15 +172,13 @@ $menu: rgba(10, 15, 25, 0.8);
     flex: none;
     width: auto;
     min-width: 0;
+    height: 40px;
     padding: 0;
     font-size: 13px;
     font-variant-numeric: tabular-nums;
     line-height: 40px;
   }
 
-  .vjs-time-control.vjs-current-time {
-    margin-left: 5px;
-  }
 
   .vjs-time-control.vjs-time-divider {
     padding: 0 5px;
@@ -256,6 +283,9 @@ $menu: rgba(10, 15, 25, 0.8);
 
 // 音量
 .video-js .vjs-volume-panel {
+  align-items: center;
+  height: 40px;
+
   .vjs-volume-control.vjs-volume-horizontal {
     height: 40px;
   }
@@ -289,8 +319,7 @@ $menu: rgba(10, 15, 25, 0.8);
   transition: background-color 0.2s, transform 0.2s;
 
   .vjs-icon-placeholder::before {
-    @include icon($icon-play, 30px);
-    left: 5%;
+    @include play-icon(30px);
   }
 
   &:hover,
