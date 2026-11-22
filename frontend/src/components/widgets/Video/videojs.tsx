@@ -1,7 +1,7 @@
 import { useRef, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import videojs from 'video.js'
-import { getVolume, saveVolume } from 'utils/functions/volume'
+import { getVolume, saveVolume } from 'utils/functions/media'
 import { PLAYBACK_RATES, MENU_DELAY_MS, SPEED_MENU, QUALITY_MENU, STANDARD_SPEED, MENU_UPDATE_DELAY_MS, AUTO_QUALITY } from './constants'
 import { PlayerOptions, Player, ExtendedPlayer, Component } from './type'
 import 'videojs-hls-quality-selector'

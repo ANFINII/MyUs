@@ -1,7 +1,7 @@
 import { KeyboardEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import cx from 'utils/functions/cx'
-import { buildLyric, formatLyricTime, LyricLine, parseLyricTime, toLyricRows } from 'utils/functions/lyric'
+import { buildLyric, formatLyricTime, LyricLine, parseLyricTime, toLyricRows } from 'utils/functions/media'
 import Button from 'components/parts/Button'
 import IconCross from 'components/parts/Icon/Cross'
 import IconPlus from 'components/parts/Icon/Plus'

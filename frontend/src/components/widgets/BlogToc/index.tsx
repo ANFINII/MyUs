@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import cx from 'utils/functions/cx'
-import { TocHeading } from 'utils/functions/toc'
+import { TocHeading } from 'utils/functions/media'
 import style from './BlogToc.module.scss'
 
 interface Props {
