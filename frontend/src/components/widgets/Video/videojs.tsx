@@ -21,12 +21,11 @@ interface Props {
   options: PlayerOptions
   ulid?: string
   scene?: string
-  sceneInterval?: number
   onReady?: (player: Player) => void
 }
 
 export default function VideoJS(props: Props): React.JSX.Element {
-  const { options, ulid, scene = '', sceneInterval = 0, onReady } = props
+  const { options, ulid, scene = '', onReady } = props
 
   const { t } = useTranslation()
   const videoRef = useRef<HTMLDivElement>(null)
@@ -82,7 +81,7 @@ export default function VideoJS(props: Props): React.JSX.Element {
             close: t('video.close'),
           })
         }
-        if (scene !== '' && sceneInterval > 0) addScenePreview(player, scene, sceneInterval)
+        if (scene !== '') addScenePreview(player, scene)
 
         // HLSストリームの品質レベルが読み込まれるのを待つ
         const initializeQualitySelector = (): void => {
@@ -116,7 +115,7 @@ export default function VideoJS(props: Props): React.JSX.Element {
       if (options.autoplay !== undefined) player.autoplay(options.autoplay)
       if (options.sources) player.src(options.sources)
     }
-  }, [options, ulid, scene, sceneInterval, onReady, t])
+  }, [options, ulid, scene, onReady, t])
 
   // カスタム設定メニューを作成する関数
   const createSettingsMenu = (player: ExtendedPlayer, labels: MenuLabels, showQuality: boolean = true): void => {

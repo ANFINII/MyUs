@@ -5,6 +5,7 @@ import { Advertise } from 'types/internal/advertise'
 import { VideoDetailOut } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
 import { SKIP_SECONDS } from 'utils/functions/media/common'
+import { sceneUrl } from 'utils/functions/media/video'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Divide from 'components/parts/Divide'
@@ -22,7 +23,7 @@ interface Props {
 export default function VideoDetail(props: Props): React.JSX.Element {
   const { data } = props
   const { detail, list, series } = data
-  const { image, video, scene, sceneInterval, publish, ...other } = detail
+  const { image, video, publish, ...other } = detail
 
   const { toast, handleToast } = useToast()
   const globalAdvertises = useQuery(globalAdvertisesQuery())
@@ -45,8 +46,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
               <Suspense fallback={<ExImage src={image} />}>
                 <VideoJS
                   ulid={other.ulid}
-                  scene={scene}
-                  sceneInterval={sceneInterval}
+                  scene={sceneUrl(video)}
                   options={{
                     src: video,
                     poster: image,

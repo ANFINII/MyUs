@@ -1,5 +1,7 @@
 const RESUME_KEY = 'video_resume'
 const RESUME_MAX_COUNT = 50
+const SCENE_MAX_COUNT = 100
+const MASTER_SUFFIX = '_master.m3u8'
 
 const readResumeTimes = (): Record<string, number> => {
   try {
@@ -39,3 +41,9 @@ export const clearResumeTime = (ulid: string): void => {
   delete times[ulid]
   writeResumeTimes(times)
 }
+
+export const sceneUrl = (video: string): string => (video.endsWith(MASTER_SUFFIX) ? video.slice(0, -MASTER_SUFFIX.length) + '_scene.jpg' : '')
+
+export const sceneInterval = (duration: number): number => Math.max(1, Math.ceil(duration / SCENE_MAX_COUNT))
+
+export const sceneCount = (duration: number): number => Math.min(SCENE_MAX_COUNT, Math.ceil(duration / sceneInterval(duration)))
