@@ -868,7 +868,7 @@ def update_manage_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_
     for url in input.images:
         images.append(url_images[url] if url != "" else uploaded_images.pop(0))
 
-    update_data = replace(obj, title=input.title, content=input.content, image=images[0].image, commercial_use=input.commercial_use, images=images, publish=input.publish, publish_at=input.publish_at)
+    update_data = replace(obj, title=input.title, content=input.content, image=images[0].image, is_commercial=input.is_commercial, images=images, publish=input.publish, publish_at=input.publish_at)
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)

@@ -113,7 +113,7 @@ class PictureUpdateIn(BaseModel):
     title: Title
     content: str
     price: int
-    commercial_use: bool
+    is_commercial: bool
     publish: bool
     publish_at: datetime
     images: list[str]

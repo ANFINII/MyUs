@@ -91,7 +91,7 @@ class ComicDetailDTO(MediaDetailDTO):
 @dataclass(frozen=True, slots=True)
 class PictureDetailDTO(MediaDetailDTO):
     image: str
-    commercial_use: bool
+    is_commercial: bool
     is_purchased: bool
     images: list[PictureImageData]
     comments: list[CommentDTO]
@@ -222,7 +222,7 @@ class PictureUpdateDTO:
     title: str
     content: str
     price: int
-    commercial_use: bool
+    is_commercial: bool
     publish: bool
     publish_at: datetime
     images: list[str]
