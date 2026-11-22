@@ -5,6 +5,13 @@ output "hires" {
   }
 }
 
+output "comic" {
+  value = {
+    bucket_name = aws_s3_bucket.comic.bucket
+    bucket_arn  = aws_s3_bucket.comic.arn
+  }
+}
+
 output "picture" {
   value = {
     bucket_name = aws_s3_bucket.picture.bucket

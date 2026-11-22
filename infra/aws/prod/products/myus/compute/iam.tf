@@ -54,6 +54,7 @@ data "aws_iam_policy_document" "api" {
       local.media.bucket_arn,
       local.hires.bucket_arn,
       local.picture.bucket_arn,
+      local.comic.bucket_arn,
     ]
   }
 
@@ -68,6 +69,7 @@ data "aws_iam_policy_document" "api" {
       "${local.media.bucket_arn}/*",
       "${local.hires.bucket_arn}/*",
       "${local.picture.bucket_arn}/*",
+      "${local.comic.bucket_arn}/*",
     ]
   }
 }

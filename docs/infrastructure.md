@@ -12,7 +12,7 @@
 | バックエンド | Django 6.1 + django-ninja。ASGI で HTTP と WebSocket（Channels）を処理する。本番は uvicorn で動かす。daphne は受け取ったファイルを丸ごとメモリに載せるので、大きいファイルを上げるとメモリの上限を超える。uvicorn は少しずつ渡し、Django がディスクの一時ファイルに書く。docker-compose では `runserver`（daphne が入っているので ASGI で動く）で `myus_backend:8000` を起動している |
 | DB | MySQL 8.4（docker-compose のコンテナ） |
 | キャッシュ・Channel Layer | Redis 7（docker-compose のコンテナ） |
-| メディア | 開発は `MEDIA_ROOT`（ローカルディスク）、本番（`config/settings/prod.py`）は `django-storages` で S3 に保存し、CloudFront の `MEDIA_DOMAIN` から配信する。接続先は `AWS_STORAGE_BUCKET_NAME`・`AWS_S3_REGION_NAME`・`MEDIA_DOMAIN`（S3 へは EC2 のロールで書くのでキーは要らない）。販売するハイレゾの FLAC は、配信しない別のバケット（`HIRES_BUCKET_NAME`）に置き、5分だけ使える署名付き URL で渡す（`STORAGES["private"]`）。販売する画像の原寸も、配信しない別のバケット（`PICTURE_BUCKET_NAME`）に置き、同じく5分だけ使える署名付き URL で渡す。動画は ffmpeg で HLS に変換し、worker は元の動画を一時フォルダに取り出して変換した結果を保存先に上げる（`myus/myus/utils/functions/convert/`） |
+| メディア | 開発は `MEDIA_ROOT`（ローカルディスク）、本番（`config/settings/prod.py`）は `django-storages` で S3 に保存し、CloudFront の `MEDIA_DOMAIN` から配信する。接続先は `AWS_STORAGE_BUCKET_NAME`・`AWS_S3_REGION_NAME`・`MEDIA_DOMAIN`（S3 へは EC2 のロールで書くのでキーは要らない）。販売するハイレゾの FLAC は、配信しない別のバケット（`HIRES_BUCKET_NAME`）に置き、5分だけ使える署名付き URL で渡す（`STORAGES["private"]`）。販売する画像の原寸も、配信しない別のバケット（`PICTURE_BUCKET_NAME`）に置き、同じく5分だけ使える署名付き URL で渡す。漫画のページも配信しない別のバケット（`COMIC_BUCKET_NAME`）に置き、1時間だけ使える署名付き URL で渡す。動画は ffmpeg で HLS に変換し、worker は元の動画を一時フォルダに取り出して変換した結果を保存先に上げる（`myus/myus/utils/functions/convert/`） |
 | 決済 | Stripe（webhook あり） |
 | 非同期処理 | 決済の webhook は記録だけして、`myus_worker`（`process_payment_events`）が DB を定期的に読んで反映する。動画の HLS 変換とオーディオの MP3 への変換・音の大きさの測定は、API がファイルを変換前（`encode_status` が `Encoding`）のまま保存し、`myus_encoder`（`encode_videos`）が DB を定期的に読んで、1回のループで動画とオーディオの両方を処理する |
 | メール | 開発は `console.EmailBackend`（送信されない）。本番（`config/settings/prod.py`）は SMTP で送る。接続先は `EMAIL_HOST`・`EMAIL_PORT`・`EMAIL_HOST_USER`・`EMAIL_HOST_PASSWORD`、送信元は `EMAIL_FROM` |
@@ -280,6 +280,7 @@ flowchart LR
         S3[(S3<br/>myus-prod-media)]
         S3_HIRES[(S3<br/>myus-prod-hires<br/>配信しない)]
         S3_PICTURE[(S3<br/>myus-prod-picture<br/>配信しない)]
+        S3_COMIC[(S3<br/>myus-prod-comic<br/>配信しない)]
         SSM[SSM Parameter Store<br/>/myus/prod/]
 
         subgraph vpc[VPC 10.0.0.0/16]
@@ -314,6 +315,8 @@ flowchart LR
     User -->|署名付き URL で取得| S3_HIRES
     backend -->|画像の原寸の保存・署名付き URL| S3_PICTURE
     User -->|署名付き URL で取得| S3_PICTURE
+    backend -->|漫画のページの保存・署名付き URL| S3_COMIC
+    User -->|署名付き URL で取得| S3_COMIC
     encoder -->|元のファイルを取り出し・変換結果を置く| S3
     ec2 -.デプロイのときに読む.-> SSM
     ec2 -->|0.0.0.0/0| NAT --> Internet
