@@ -1,4 +1,5 @@
 import { ParsedUrlQuery } from 'querystring'
+import { Channel } from 'types/internal/channel'
 import { MediaHome } from 'types/internal/media/output'
 import { HomeSort } from 'utils/constants/enum'
 
@@ -47,3 +48,7 @@ export const mediaCount = (media: MediaHome): number => {
 }
 
 export const pathMediaName = (pathname: string): string => capitalize(pathname.split('/')[2] ?? '')
+
+export const selectChannelUlid = (channels: Channel[], ulid?: string): string => {
+  return (channels.find((c) => c.ulid === ulid) ?? channels.find((c) => c.isDefault))?.ulid ?? ''
+}

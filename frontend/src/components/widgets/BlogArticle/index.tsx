@@ -1,6 +1,6 @@
 import { MouseEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { addHeadingLinks, decorateCodeBlocks } from 'utils/functions/media'
+import { addHeadingLinks, decorateCodeBlocks } from 'utils/functions/media/blog'
 import Alert from 'components/parts/Alert'
 import FormatHtml from 'components/parts/FormatHtml'
 import LightBoxOverlay from 'components/widgets/LightBox/Overlay'

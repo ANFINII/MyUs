@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { formatCount } from 'utils/functions/media'
+import { formatCount } from 'utils/functions/media/common'
 import IconCaret from 'components/parts/Icon/Caret'
 import style from './Read.module.scss'
 

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { BlogDetailOut } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
-import { buildToc } from 'utils/functions/media'
+import { buildToc } from 'utils/functions/media/blog'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Divide from 'components/parts/Divide'

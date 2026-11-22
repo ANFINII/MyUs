@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Media } from 'types/internal/media/output'
-import { formatCount } from 'utils/functions/media'
+import { formatCount } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
 import IconCaret from 'components/parts/Icon/Caret'
 import IconHand from 'components/parts/Icon/Hand'
