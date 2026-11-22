@@ -12,7 +12,7 @@
 | バックエンド | Django 6.1 + django-ninja。ASGI で HTTP と WebSocket（Channels）を処理する。本番は uvicorn で動かす。daphne は受け取ったファイルを丸ごとメモリに載せるので、大きいファイルを上げるとメモリの上限を超える。uvicorn は少しずつ渡し、Django がディスクの一時ファイルに書く。docker-compose では `runserver`（daphne が入っているので ASGI で動く）で `myus_backend:8000` を起動している |
 | DB | MySQL 8.4（docker-compose のコンテナ） |
 | キャッシュ・Channel Layer | Redis 7（docker-compose のコンテナ） |
-| メディア | 開発は `MEDIA_ROOT`（ローカルディスク）、本番（`config/settings/prod.py`）は `django-storages` で S3 に保存し、CloudFront の `MEDIA_DOMAIN` から配信する。接続先は `AWS_STORAGE_BUCKET_NAME`・`AWS_S3_REGION_NAME`・`MEDIA_DOMAIN`（S3 へは EC2 のロールで書くのでキーは要らない）。販売するハイレゾの FLAC は、配信しない別のバケット（`HIRES_BUCKET_NAME`）に置き、5分だけ使える署名付き URL で渡す（`STORAGES["private"]`）。販売する画像の原寸も、配信しない別のバケット（`PICTURE_BUCKET_NAME`）に置き、同じく5分だけ使える署名付き URL で渡す。漫画のページも配信しない別のバケット（`COMIC_BUCKET_NAME`）に置き、1時間だけ使える署名付き URL で渡す。動画は ffmpeg で HLS に変換し、worker は元の動画を一時フォルダに取り出して変換した結果を保存先に上げる（`myus/myus/utils/functions/convert/`） |
+| メディア | 開発は `MEDIA_ROOT`（ローカルディスク）、本番（`config/settings/prod.py`）は `django-storages` で S3 に保存し、CloudFront の `MEDIA_DOMAIN` から配信する。接続先は `AWS_STORAGE_BUCKET_NAME`・`AWS_S3_REGION_NAME`・`MEDIA_DOMAIN`（S3 へは EC2 のロールで書くのでキーは要らない）。販売するハイレゾの FLAC は、配信しない別のバケット（`HIRES_BUCKET_NAME`）に置き、5分だけ使える署名付き URL で渡す（`STORAGES["private"]`）。画像の投稿の画像は、変換せずに配信しない別のバケット（`PICTURE_BUCKET_NAME`）に置き、1時間だけ使える署名付き URL で見せる。原寸を買った人にも同じファイルを渡す。一覧のサムネイルだけは縮めて公開のバケットに置く。漫画のページも配信しない別のバケット（`COMIC_BUCKET_NAME`）に置き、1時間だけ使える署名付き URL で渡す。動画は ffmpeg で HLS に変換し、worker は元の動画を一時フォルダに取り出して変換した結果を保存先に上げる（`myus/myus/utils/functions/convert/`） |
 | 決済 | Stripe（webhook あり） |
 | 非同期処理 | 決済の webhook は記録だけして、`myus_worker`（`process_payment_events`）が DB を定期的に読んで反映する。動画の HLS 変換とオーディオの MP3 への変換・音の大きさの測定は、API がファイルを変換前（`encode_status` が `Encoding`）のまま保存し、`myus_encoder`（`encode_videos`）が DB を定期的に読んで、1回のループで動画とオーディオの両方を処理する |
 | メール | 開発は `console.EmailBackend`（送信されない）。本番（`config/settings/prod.py`）は SMTP で送る。接続先は `EMAIL_HOST`・`EMAIL_PORT`・`EMAIL_HOST_USER`・`EMAIL_HOST_PASSWORD`、送信元は `EMAIL_FROM` |
@@ -67,7 +67,7 @@ flowchart LR
 | 用途 | サービス | 内容 |
 |---|---|---|
 | API・WebSocket | **EC2 t4g.small**（ARM, 2vCPU / 2GB） | 今の docker-compose をほぼそのまま使う。`backend`（uvicorn。HTTP+WS）、`worker`（決済のイベントの反映）、`encoder`（動画の HLS 変換・オーディオの MP3 変換）、`redis` の 4 コンテナ |
-| API の入口 | **CloudFront** + **ACM** | TLS 終端。WebSocket にも対応している。ALB（月 $20 以上）を使わずに HTTPS 化できる。オリジンは CloudFront の **VPC オリジン**で、プライベートサブネットの EC2 に直接つなぐ。VPC オリジンは無料。WebSocket も VPC オリジンを通る（2026 年 5 月から）。EC2 の SG の 80 番は、CloudFront のマネージドプレフィックスリストからだけ許可する。CloudFront → EC2 は HTTP（80 番）になる（EC2 に証明書を置かないため）。暗号化が要るようになったら ALB か EC2 側の TLS を足す |
+| API の入口 | **CloudFront** + **ACM** | TLS 終端。WebSocket にも対応している。ALB（月 $20 以上）を使わずに HTTPS 化できる。オリジンは CloudFront の **VPC オリジン**で、プライベートサブネットの EC2 に直接つなぐ。VPC オリジンは無料。WebSocket も VPC オリジンを通る（2026 年 5 月から）。EC2 の SG の 80 番は、CloudFront のマネージドプレフィックスリストからだけ許可する。オリジンの応答を待つのは60秒。この60秒にアップロードを送る時間は入らず、送り終えてから返事が来るまでだけを数える。2026-11-23 に、30MB を104秒かけて送っても返事が届くことを確かめた。CloudFront → EC2 は HTTP（80 番）になる（EC2 に証明書を置かないため）。暗号化が要るようになったら ALB か EC2 側の TLS を足す |
 | ネットワーク | **VPC**・**NAT インスタンス**・**S3 の Gateway エンドポイント** | EC2 は外から入る経路のない `app` サブネットに置き、パブリック IP を持たない。外への通信（Stripe API・SES の SMTP・ECR・SSM・CloudWatch・Docker Hub・dnf・GitHub）は、パブリックサブネットの NAT インスタンス（fck-nat の AMI・t4g.nano）を通る。NAT Gateway は月 $45 以上かかるので使わない。S3 への通信と ECR のイメージの層は、無料の Gateway エンドポイントで NAT を通らずに S3 に行く。NAT インスタンスは 1 台なので、止まると EC2 から外に出られなくなる（API は CloudFront から届くので受け付けは続く）。RDS は外への経路のない `datastore` サブネットに置く |
 | DB | **RDS for MySQL db.t4g.micro**（シングル AZ, gp3 20GB） | 自動バックアップ（7 日）とパッチ適用を任せる。パスワードは Terraform の ephemeral な `random_password` で作り、RDS（`password_wo`）と SSM の `/myus/prod/MYSQL_PASSWORD`（`value_wo`）に同じ値を入れる。state には残らない |
 | キャッシュ・Channel Layer | EC2 上の **Redis コンテナ** | フェーズ 1 では ElastiCache を使わずにコストを抑える |
@@ -313,7 +313,7 @@ flowchart LR
     backend -->|アップロード| S3
     backend -->|ハイレゾの保存・署名付き URL| S3_HIRES
     User -->|署名付き URL で取得| S3_HIRES
-    backend -->|画像の原寸の保存・署名付き URL| S3_PICTURE
+    backend -->|画像の保存・署名付き URL| S3_PICTURE
     User -->|署名付き URL で取得| S3_PICTURE
     backend -->|漫画のページの保存・署名付き URL| S3_COMIC
     User -->|署名付き URL で取得| S3_COMIC
