@@ -1,4 +1,4 @@
-import { camelSnake } from 'utils/functions/convertCase'
+import { camelSnake } from 'utils/functions/convert'
 import { isMeasurementId } from 'utils/functions/validation'
 
 declare global {

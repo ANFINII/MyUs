@@ -14,7 +14,7 @@ import {
   apiWithdrawal,
 } from 'api/uri'
 import { Locale } from 'utils/constants/enum'
-import { camelSnake } from 'utils/functions/convertCase'
+import { camelSnake } from 'utils/functions/convert'
 
 export const postLogin = async (request: LoginIn): Promise<ApiOut<void>> => {
   return await apiOut(apiClient('json').post(apiLogin, request))
