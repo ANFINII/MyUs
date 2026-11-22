@@ -7,55 +7,8 @@
   }
 }
 
-.media_detail {
-  background: rgb(0, 0, 0);
-
-  .contents {
-    width: 72%;
-    margin: 0 auto;
-    cursor: pointer;
-
-    img {
-      width: 100%;
-    }
-  }
-}
-
-.thumbnails {
-  display: flex;
-  gap: 10px;
-  padding: 10px 0;
-  list-style: none;
-  overflow-x: auto;
-
-  .thumbnail {
-    width: 80px;
-    height: 80px;
-    padding: 0;
-    border: 1px solid transparent;
-    border-radius: 5px;
-    background: rgb(0, 0, 0);
-    overflow: hidden;
-    opacity: 0.6;
-    cursor: pointer;
-
-    &.active {
-      border-color: rgb(40, 140, 220);
-      opacity: 1;
-    }
-
-    .thumbnail_image {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-  }
-}
-
 .image_label {
-  display: flex;
-  gap: 10px;
-  margin: 0 0 15px 0;
+  margin: 10px 0 15px 0;
   font-size: 13px;
   color: rgb(120, 120, 120);
 }

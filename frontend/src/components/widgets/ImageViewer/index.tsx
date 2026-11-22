@@ -4,21 +4,30 @@ import ExImage from 'components/parts/ExImage'
 import IconChevront from 'components/parts/Icon/Chevront'
 import IconFullscreen from 'components/parts/Icon/Fullscreen'
 import HStack from 'components/parts/Stack/Horizontal'
-import style from './ComicViewer.module.scss'
+import style from './ImageViewer.module.scss'
 
 interface Props {
   pages: string[]
+  onPage?: (page: number) => void
 }
 
-export default function ComicViewer(props: Props): React.JSX.Element {
-  const { pages } = props
+export default function ImageViewer(props: Props): React.JSX.Element {
+  const { pages, onPage } = props
 
   const viewerRef = useRef<HTMLDivElement>(null)
   const [page, setPage] = useState<number>(0)
   const [isFull, setIsFull] = useState<boolean>(false)
 
-  const handlePrev = useCallback(() => setPage((p) => Math.max(p - 1, 0)), [])
-  const handleNext = useCallback(() => setPage((p) => Math.min(p + 1, pages.length - 1)), [pages.length])
+  const handlePage = useCallback(
+    (next: number) => {
+      setPage(next)
+      onPage?.(next)
+    },
+    [onPage],
+  )
+
+  const handlePrev = useCallback(() => handlePage(Math.max(page - 1, 0)), [handlePage, page])
+  const handleNext = useCallback(() => handlePage(Math.min(page + 1, pages.length - 1)), [handlePage, page, pages.length])
 
   const handleFull = useCallback(() => {
     const viewer = viewerRef.current
@@ -73,7 +82,7 @@ export default function ComicViewer(props: Props): React.JSX.Element {
         </p>
         <div className={style.thumbnails}>
           {pages.map((src, index) => (
-            <div key={src} className={cx(style.thumbnail, index === page && style.active)} onClick={() => setPage(index)}>
+            <div key={src} className={cx(style.thumbnail, index === page && style.active)} onClick={() => handlePage(index)}>
               <ExImage src={src} />
             </div>
           ))}
