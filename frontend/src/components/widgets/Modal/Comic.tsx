@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import Modal from 'components/parts/Modal'
-import ComicViewer from 'components/widgets/ComicViewer'
+import ImageViewer from 'components/widgets/ImageViewer'
 
 interface Props {
   open: boolean
@@ -15,7 +15,7 @@ export default function ComicModal(props: Props): React.JSX.Element {
 
   return (
     <Modal open={open} onClose={onClose} title={t('manage.button.preview')} size="l">
-      <ComicViewer pages={pages} />
+      <ImageViewer pages={pages} />
     </Modal>
   )
 }

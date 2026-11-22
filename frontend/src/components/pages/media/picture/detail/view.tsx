@@ -4,7 +4,6 @@ import { errorMessage } from 'lib/error'
 import { PictureDetailOut } from 'types/internal/media/output'
 import { getPictureUrl } from 'api/internal/media/download'
 import { FetchError, MediaPath } from 'utils/constants/enum'
-import cx from 'utils/functions/cx'
 import { downloadUrl } from 'utils/functions/file'
 import { pictureImageLabel } from 'utils/functions/media/picture'
 import { useLoading } from 'components/hooks/useLoading'
@@ -13,8 +12,7 @@ import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import Divide from 'components/parts/Divide'
-import ExImage from 'components/parts/ExImage'
-import LightBox from 'components/widgets/LightBox'
+import ImageViewer from 'components/widgets/ImageViewer'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
 import Paywall from 'components/widgets/Paywall'
@@ -38,12 +36,12 @@ export default function PictureDetail(props: Props): React.JSX.Element {
   const [index, setIndex] = useState<number>(0)
 
   const current = images[index]
+  const pages = images.length > 0 ? images.map((item) => item.image) : [image]
   const isOwner = user.isActive && user.ulid === other.channel.ownerUlid
   const commercialLabel = isCommercial ? t('media.picture.commercialAllowed') : t('media.picture.commercialNotAllowed')
   const saleLabel = t('media.picture.saleLabel', { count: images.length, commercial: commercialLabel })
 
   const handleProtect = (e: SyntheticEvent) => e.preventDefault()
-  const handleImage = (i: number) => () => setIndex(i)
 
   const handleDownload = async () => {
     handleLoading(true)
@@ -60,29 +58,9 @@ export default function PictureDetail(props: Props): React.JSX.Element {
     <Main metaTitle="Picture" toast={toast}>
       <MediaDetail publish={publish}>
         <div className={style.viewer} onContextMenu={handleProtect} onDragStart={handleProtect}>
-          <div className={style.media_detail}>
-            <div className={style.contents}>
-              <LightBox src={current?.image ?? image} title={other.title} />
-            </div>
-          </div>
-          {images.length > 1 && (
-            <ul className={style.thumbnails}>
-              {images.map((item, i) => (
-                <li key={item.image}>
-                  <button type="button" className={cx(style.thumbnail, i === index && style.active)} onClick={handleImage(i)}>
-                    <ExImage src={item.image} className={style.thumbnail_image} />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
+          <ImageViewer pages={pages} onPage={setIndex} />
         </div>
-        {current !== undefined && current.width > 0 && (
-          <p className={style.image_label}>
-            <span>{`${index + 1} / ${images.length}`}</span>
-            <span>{pictureImageLabel(current)}</span>
-          </p>
-        )}
+        {current !== undefined && current.width > 0 && <p className={style.image_label}>{pictureImageLabel(current)}</p>}
         {product !== null && (isOwner || isPurchased) && (
           <section className={style.original}>
             <p className={style.original_title}>{t('media.picture.originalTitle')}</p>
