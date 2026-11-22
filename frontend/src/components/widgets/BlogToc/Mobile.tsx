@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
+import { TocHeading } from 'types/internal/other'
 import cx from 'utils/functions/cx'
-import { TocHeading } from 'utils/functions/media'
 import style from './Mobile.module.scss'
 
 interface Props {

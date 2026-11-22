@@ -1,20 +1,9 @@
 import { Hires } from 'types/internal/media/output'
+import { LyricLine, ParsedLyric, TocArticle, TocHeading } from 'types/internal/other'
 
 export const formatCount = (count: number, locale: string): string => new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 }).format(count)
 
 const HEADING = 'h1, h2, h3'
-
-export interface TocHeading {
-  id: string
-  level: number
-  text: string
-}
-
-interface TocArticle {
-  richtext: string
-  paidText: string
-  headings: TocHeading[]
-}
 
 export const buildToc = (richtext: string, paidText: string): TocArticle => {
   const headings: TocHeading[] = []
@@ -73,16 +62,6 @@ export const addHeadingLinks = (html: string, linkLabel: string): string => {
 
 const TIME_TAG = /\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]/g
 const TIME_INPUT = /^\[?(\d{1,2}):([0-5]\d)(?:[.:](\d{1,3}))?\]?$/
-
-export interface LyricLine {
-  time: number
-  text: string
-}
-
-interface ParsedLyric {
-  isSynced: boolean
-  lines: LyricLine[]
-}
 
 const toSeconds = (minutes: string, seconds: string, fraction: string | undefined): number => Number(minutes) * 60 + Number(seconds) + (fraction ? Number(`0.${fraction}`) : 0)
 
