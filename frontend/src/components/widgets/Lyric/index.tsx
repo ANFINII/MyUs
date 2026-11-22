@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import cx from 'utils/functions/cx'
-import { activeLyricIndex, parseLyric } from 'utils/functions/media'
+import { activeLyricIndex, parseLyric } from 'utils/functions/media/audio'
 import style from './Lyric.module.scss'
 
 const LOOKAHEAD_SECONDS = 0.15

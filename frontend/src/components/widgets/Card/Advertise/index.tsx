@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Advertise } from 'types/internal/advertise'
 import { postAdvertiseRead } from 'api/internal/advertise'
-import { formatCount } from 'utils/functions/media'
+import { formatCount } from 'utils/functions/media/common'
 import { isHttpsUrl } from 'utils/functions/validation'
 import ExImage from 'components/parts/ExImage'
 import IconCaret from 'components/parts/Icon/Caret'
