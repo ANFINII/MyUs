@@ -57,6 +57,7 @@ class Environment:
     media_domain: str = ""
     hires_bucket_name: str = ""
     picture_bucket_name: str = ""
+    comic_bucket_name: str = ""
 
 
 def load_env(env_path: Path) -> None:

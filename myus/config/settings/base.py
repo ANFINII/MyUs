@@ -182,10 +182,12 @@ MEDIA_ROOT = os.path.join(BASE_DIR, "media")
 MEDIA_BASE_URL = f"{DOMAIN_URL}{MEDIA_URL}"
 
 PRIVATE_URL_EXPIRE = 300
+COMIC_URL_EXPIRE = 3600
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "private": {"BACKEND": "config.storages.SignedFileSystemStorage", "OPTIONS": {"location": os.path.join(BASE_DIR, "private")}},
     "picture": {"BACKEND": "config.storages.SignedFileSystemStorage", "OPTIONS": {"location": os.path.join(BASE_DIR, "private")}},
+    "comic": {"BACKEND": "config.storages.SignedFileSystemStorage", "OPTIONS": {"location": os.path.join(BASE_DIR, "private")}},
     "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
 }
 

@@ -11,7 +11,7 @@ from ninja import UploadedFile
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
 from django.core.files.uploadedfile import TemporaryUploadedFile
-from .file import advertise_image_path, advertise_video_path, audios_path, avatar_path, comic_path, file_extension, hires_path, image_path, picture_original_path, picture_storage, private_storage, video_path
+from .file import advertise_image_path, advertise_video_path, audios_path, avatar_path, comic_path, comic_storage, file_extension, hires_path, image_path, picture_original_path, picture_storage, private_storage, video_path
 from ..common.logger import log
 from ..common.result import Result, ValidationError
 from ..constants.upload import HIRES_EXTENSIONS, HIRES_FORMATS, HIRES_MAX_SIZE, IMAGE_EXTENSIONS, IMAGE_FORMATS, IMAGE_MAX_SIZE, AUDIO_EXTENSIONS, AUDIO_FORMATS, AUDIO_MAX_SIZE, VIDEO_EXTENSIONS, VIDEO_FORMATS, VIDEO_MAX_SIZE, PICTURE_IMAGE_MAX_SIDE, PICTURE_IMAGE_QUALITY, PictureUploadData, UploadRuleData
@@ -133,6 +133,8 @@ def save_upload(file: UploadedFile, upload_type: UploadType, ulid: str) -> str:
     filename = file.name or "upload"
     extension = file_extension(filename)
     match upload_type:
+        case ImageUpload.COMIC_PAGE:
+            return comic_storage().save(comic_path(ulid, extension), file)
         case ImageUpload.PICTURE_ORIGINAL:
             return picture_storage().save(picture_original_path(ulid, extension), file)
         case ImageUpload():
@@ -183,8 +185,6 @@ def image_upload_path(upload_type: ImageUpload, ulid: str, extension: str) -> st
             return avatar_path(upload_type, ulid, extension)
         case ImageUpload.VIDEO | ImageUpload.AUDIO | ImageUpload.BLOG | ImageUpload.COMIC | ImageUpload.PICTURE:
             return image_path(upload_type, ulid, extension)
-        case ImageUpload.COMIC_PAGE:
-            return comic_path(ulid, extension)
         case ImageUpload.ADVERTISE:
             return advertise_image_path(ulid, extension)
         case _:
