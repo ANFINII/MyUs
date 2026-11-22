@@ -15,6 +15,10 @@ const DOUBLE_TAP_MS = 300
 const VOLUME_STEP = 0.1
 const RESUME_MIN_SECONDS = 10
 const RESUME_SAVE_SECONDS = 5
+const SCENE_COLUMNS = 10
+const SCENE_MAX_COUNT = 100
+const SCENE_WIDTH = 160
+const SCENE_HEIGHT = 90
 const IGNORE_SELECTOR = '.vjs-control-bar, .vjs-settings-menu, .vjs-speed-submenu, .vjs-quality-submenu, .vjs-resume, .vjs-big-play-button'
 
 const flashSkip = (player: Player, direction: SkipDirection): void => {
@@ -137,4 +141,27 @@ export const addResume = (player: Player, ulid: string, labels: ResumeLabels): v
     if (current >= RESUME_MIN_SECONDS) saveResumeTime(ulid, current)
   })
   player.on('ended', () => clearResumeTime(ulid))
+}
+
+export const addScenePreview = (player: Player, scene: string, interval: number): void => {
+  const el = player.el()
+  const progress = el.querySelector('.vjs-progress-control') as HTMLElement | null
+  const mouseDisplay = progress?.querySelector('.vjs-mouse-display')
+  if (!progress || !mouseDisplay) return
+
+  const preview = document.createElement('div')
+  preview.className = 'vjs-scene-preview'
+  preview.style.backgroundImage = `url("${scene}")`
+  mouseDisplay.appendChild(preview)
+
+  progress.addEventListener('mousemove', (e) => {
+    const rect = progress.getBoundingClientRect()
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
+    const duration = player.duration() ?? 0
+    const count = Math.min(SCENE_MAX_COUNT, Math.ceil(duration / interval))
+    const index = Math.max(0, Math.min(count - 1, Math.floor((ratio * duration) / interval)))
+    const x = (index % SCENE_COLUMNS) * SCENE_WIDTH
+    const y = Math.floor(index / SCENE_COLUMNS) * SCENE_HEIGHT
+    preview.style.backgroundPosition = `-${x}px -${y}px`
+  })
 }

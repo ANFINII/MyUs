@@ -213,6 +213,10 @@ $menu: rgba(10, 15, 25, 0.8);
 
   .vjs-play-progress {
     background: $progress;
+
+    .vjs-time-tooltip {
+      display: none;
+    }
   }
 
   &:hover .vjs-progress-holder {
@@ -222,6 +226,21 @@ $menu: rgba(10, 15, 25, 0.8);
   .vjs-mouse-display {
     width: 2px;
     background: rgba(255, 255, 255, 0.6);
+  }
+
+  .vjs-scene-preview {
+    position: absolute;
+    left: 50%;
+    bottom: 40px;
+    width: 160px;
+    height: 90px;
+    border: 2px solid rgb(255, 255, 255);
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    background-color: rgb(0, 0, 0);
+    background-repeat: no-repeat;
+    transform: translateX(-50%);
+    pointer-events: none;
   }
 
   .vjs-time-tooltip {
