@@ -446,7 +446,7 @@
       "price": "Price ({{currency}})",
       "paidText": "Paid section",
       "freePages": "Free pages",
-      "commercialUse": "Allow buyers to use it commercially",
+      "commercial": "Allow buyers to use it commercially",
       "salePlanHint": "To sell, you need the Standard plan or higher.",
       "saleSellerHint": "To sell, register an account to receive your earnings.",
       "saleSetting": "Go to plans",

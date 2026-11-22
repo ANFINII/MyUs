@@ -106,7 +106,7 @@ export interface PictureImage {
 
 export interface Picture extends Media {
   image: string
-  commercialUse: boolean
+  isCommercial: boolean
   images: PictureImage[]
   product: Product | null
 }
@@ -200,7 +200,7 @@ export interface ComicDetail extends MediaDetail {
 
 export interface PictureDetail extends MediaDetail {
   image: string
-  commercialUse: boolean
+  isCommercial: boolean
   isPurchased: boolean
   images: PictureImage[]
   comments: Comment[]

@@ -440,7 +440,7 @@
       "price": "値段（{{currency}}）",
       "paidText": "有料部分",
       "freePages": "無料で読めるページ数",
-      "commercialUse": "買った人の商用での利用を認める",
+      "commercial": "買った人の商用での利用を認める",
       "salePlanHint": "販売するには、Standard 以上のプランが必要です。",
       "saleSellerHint": "販売するには、売上を受け取る口座の登録が必要です。",
       "saleSetting": "料金プランへ",

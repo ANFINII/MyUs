@@ -29,7 +29,7 @@ interface Props {
 export default function PictureDetail(props: Props): React.JSX.Element {
   const { data } = props
   const { detail, list, series } = data
-  const { image, commercialUse, isPurchased, images, product, publish, ...other } = detail
+  const { image, isCommercial, isPurchased, images, product, publish, ...other } = detail
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -39,7 +39,7 @@ export default function PictureDetail(props: Props): React.JSX.Element {
 
   const current = images[index]
   const isOwner = user.isActive && user.ulid === other.channel.ownerUlid
-  const commercialLabel = commercialUse ? t('media.picture.commercialAllowed') : t('media.picture.commercialNotAllowed')
+  const commercialLabel = isCommercial ? t('media.picture.commercialAllowed') : t('media.picture.commercialNotAllowed')
   const saleLabel = t('media.picture.saleLabel', { count: images.length, commercial: commercialLabel })
 
   const handleProtect = (e: SyntheticEvent) => e.preventDefault()

@@ -38,7 +38,7 @@ interface Props {
 
 export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const { channels, categories, seller, data } = props
-  const { categoryUlid, title, content, commercialUse, publish, publishAt } = data
+  const { categoryUlid, title, content, isCommercial, publish, publishAt } = data
   const price = data.product?.price.amount ?? 0
   const currency = data.product?.price.currency ?? seller.currency
 
@@ -49,7 +49,7 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const { toast, handleToast } = useToast()
   const [isSale, setIsSale] = useState<boolean>(data.product !== null)
   const [images, setImages] = useState<ImageItem[]>(data.images.map((image) => ({ key: image.image, src: image.image, file: null })))
-  const [values, setValues] = useState<Omit<PictureUpdateIn, 'images'>>({ categoryUlid, title, content, price, commercialUse, publish, publishAt: datetimeISO(publishAt) })
+  const [values, setValues] = useState<Omit<PictureUpdateIn, 'images'>>({ categoryUlid, title, content, price, isCommercial, publish, publishAt: datetimeISO(publishAt) })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -60,7 +60,7 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleSale = () => setIsSale(!isSale)
   const handlePrice = (price: number) => setValues({ ...values, price })
-  const handleCommercialUse = () => setValues({ ...values, commercialUse: !values.commercialUse })
+  const handleCommercial = () => setValues({ ...values, isCommercial: !values.isCommercial })
   const handlePublish = () => setValues({ ...values, publish: !values.publish })
   const handlePublishAt = (publishAt: string) => setValues({ ...values, publishAt: datetimeISO(publishAt) })
 
@@ -72,7 +72,7 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
       handleToast(priceError, true)
       return
     }
-    const sale = isSale ? values : { ...values, price: 0, commercialUse: false }
+    const sale = isSale ? values : { ...values, price: 0, isCommercial: false }
     const newImages = images.flatMap((image) => (image.file === null ? [] : [image.file]))
     const request = { ...sale, images: images.map((image) => (image.file === null ? image.src : '')), newImages }
     handleLoading(true)
@@ -112,7 +112,7 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
             onSale={handleSale}
             onPrice={handlePrice}
           >
-            <ToggleCard label={t('manage.form.commercialUse')} isActive={values.commercialUse} onClick={handleCommercialUse} />
+            <ToggleCard label={t('manage.form.commercial')} isActive={values.isCommercial} onClick={handleCommercial} />
           </SaleInput>
         </VStack>
       </form>

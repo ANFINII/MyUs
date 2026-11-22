@@ -89,7 +89,7 @@ export interface ImageItem {
 
 export interface PictureUpdateIn extends MediaUpdateIn {
   price: number
-  commercialUse: boolean
+  isCommercial: boolean
   images: string[]
   newImages?: File[]
 }

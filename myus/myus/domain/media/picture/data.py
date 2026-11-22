@@ -22,7 +22,7 @@ class PictureData:
     title: str
     content: str
     image: str
-    commercial_use: bool
+    is_commercial: bool
     read: int
     like: int
     publish: bool

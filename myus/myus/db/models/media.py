@@ -166,21 +166,21 @@ class ComicPage(models.Model):
 # Picture
 class Picture(models.Model, MediaModel):
     """Picture"""
-    id             = models.BigAutoField(primary_key=True)
-    ulid           = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
-    channel        = models.ForeignKey(Channel, on_delete=models.CASCADE, related_name="pictures")
-    title          = models.CharField(max_length=100)
-    content        = models.TextField()
-    image          = models.ImageField(upload_to=image_upload, max_length=255, blank=True)
-    commercial_use = models.BooleanField()
-    category       = models.ManyToManyField(Category, blank=True)
-    hashtag        = models.ManyToManyField(HashTag, through=PictureHashtag, blank=True)
-    like           = models.ManyToManyField(User, related_name="picture_like", blank=True)
-    read           = models.IntegerField(default=0)
-    publish        = models.BooleanField(default=True)
-    publish_at     = models.DateTimeField(default=timezone.now)
-    created        = models.DateTimeField(auto_now_add=True)
-    updated        = models.DateTimeField(auto_now=True)
+    id            = models.BigAutoField(primary_key=True)
+    ulid          = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    channel       = models.ForeignKey(Channel, on_delete=models.CASCADE, related_name="pictures")
+    title         = models.CharField(max_length=100)
+    content       = models.TextField()
+    image         = models.ImageField(upload_to=image_upload, max_length=255, blank=True)
+    is_commercial = models.BooleanField()
+    category      = models.ManyToManyField(Category, blank=True)
+    hashtag       = models.ManyToManyField(HashTag, through=PictureHashtag, blank=True)
+    like          = models.ManyToManyField(User, related_name="picture_like", blank=True)
+    read          = models.IntegerField(default=0)
+    publish       = models.BooleanField(default=True)
+    publish_at    = models.DateTimeField(default=timezone.now)
+    created       = models.DateTimeField(auto_now_add=True)
+    updated       = models.DateTimeField(auto_now=True)
 
     class Meta:
         db_table = "picture"
