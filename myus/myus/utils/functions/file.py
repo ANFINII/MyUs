@@ -34,7 +34,7 @@ def comic_path(ulid: str, extension: str) -> str:
     return f"comics/channel_{ulid}/{new_ulid()}{extension}"
 
 
-def picture_original_path(ulid: str, extension: str) -> str:
+def picture_path(ulid: str, extension: str) -> str:
     return f"pictures/channel_{ulid}/{new_ulid()}{extension}"
 
 
@@ -113,3 +113,7 @@ def comic_storage() -> Storage:
 
 def create_comic_page_url(path: str) -> str:
     return comic_storage().url(path)
+
+
+def create_picture_image_url(path: str) -> str:
+    return picture_storage().url(path)

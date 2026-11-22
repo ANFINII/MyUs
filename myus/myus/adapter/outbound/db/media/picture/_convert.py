@@ -42,7 +42,6 @@ def image_data(obj: PictureImage) -> PictureImageData:
     return PictureImageData(
         id=obj.id,
         image=obj.image.name or "",
-        original=obj.original.name or "",
         width=obj.width,
         height=obj.height,
         format=obj.format,
@@ -69,7 +68,6 @@ def marshal_image_data(data: PictureImageData, picture_id: int, sequence: int) -
         id=data.id if data.id != 0 else None,
         picture_id=picture_id,
         image=data.image,
-        original=data.original,
         width=data.width,
         height=data.height,
         format=data.format,

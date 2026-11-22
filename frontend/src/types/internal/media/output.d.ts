@@ -102,7 +102,8 @@ export interface Comic extends Media {
 }
 
 export interface PictureImage {
-  image: string
+  path: string
+  url: string
   width: number
   height: number
   format: string

@@ -195,8 +195,7 @@ class PictureImage(models.Model):
     """PictureImage"""
     id       = models.BigAutoField(primary_key=True)
     picture  = models.ForeignKey(Picture, on_delete=models.CASCADE, related_name="images")
-    image    = models.ImageField(max_length=255)
-    original = models.FileField(storage=picture_storage, max_length=255, blank=True)
+    image    = models.ImageField(storage=picture_storage, max_length=255)
     width    = models.IntegerField()
     height   = models.IntegerField()
     format   = models.CharField(max_length=10)

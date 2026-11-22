@@ -24,7 +24,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.media import HomeSort
 from myus.utils.functions.common import create_url, get_client_ip
-from myus.utils.functions.file import create_comic_page_url
+from myus.utils.functions.file import create_comic_page_url, create_picture_image_url
 from .auth import auth_check
 from .schema.channel import ChannelOut
 from .schema.comment import CommentOut, ReplyOut
@@ -984,7 +984,7 @@ def convert_pictures(objs: list[PictureData]) -> list[PictureOut]:
 
 
 def convert_picture_images(objs: list[PictureImageData]) -> list[PictureImageOut]:
-    return [PictureImageOut(image=x.image, width=x.width, height=x.height, format=x.format) for x in objs]
+    return [PictureImageOut(path=x.image, url=create_picture_image_url(x.image), width=x.width, height=x.height, format=x.format) for x in objs]
 
 
 def convert_chats(objs: list[ChatData]) -> list[ChatOut]:

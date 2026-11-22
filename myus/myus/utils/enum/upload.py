@@ -11,7 +11,6 @@ class ImageUpload(str, Enum):
     COMIC = "comic"
     COMIC_PAGE = "comic_page"
     PICTURE = "picture"
-    PICTURE_ORIGINAL = "picture_original"
     ADVERTISE = "advertise"
 
 
