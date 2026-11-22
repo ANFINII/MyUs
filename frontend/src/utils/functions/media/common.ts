@@ -1,3 +1,6 @@
+import { CommentType } from 'utils/constants/enum'
+import { assertUnexpected } from 'utils/functions/common'
+
 export const formatCount = (count: number, locale: string): string => new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 }).format(count)
 
 const VOLUME_KEY = 'media_volume'
@@ -23,3 +26,20 @@ export const saveVolume = (volume: number): void => {
 }
 
 export const gainVolume = (volume: number, gain: number): number => volume * Math.pow(10, gain / 20)
+
+export const commentTypeNameEnum = (typeName: string) => {
+  switch (typeName) {
+    case CommentType.Video:
+      return CommentType.Video
+    case CommentType.Audio:
+      return CommentType.Audio
+    case CommentType.Blog:
+      return CommentType.Blog
+    case CommentType.Comic:
+      return CommentType.Comic
+    case CommentType.Picture:
+      return CommentType.Picture
+    default:
+      return assertUnexpected(typeName)
+  }
+}
