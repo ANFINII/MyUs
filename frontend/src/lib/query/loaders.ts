@@ -56,8 +56,7 @@ import {
 } from 'lib/query/options'
 import { postMediaRead } from 'api/internal/media/read'
 import { MediaType } from 'utils/constants/enum'
-import { selectChannelUlid } from 'utils/functions/channel'
-import { homeParams, pageParams, searchParams } from 'utils/functions/common'
+import { homeParams, pageParams, searchParams, selectChannelUlid } from 'utils/functions/common'
 
 export interface PageLoad<TParams> {
   queryClient: QueryClient
