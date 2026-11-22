@@ -1,3 +1,4 @@
+import { formatCount } from 'utils/functions/media/common'
 import IconHand from 'components/parts/Icon/Hand'
 import style from './Like.module.scss'
 
@@ -23,7 +24,7 @@ export default function CountLike(props: Props): React.JSX.Element {
           <IconHand size={size} type={isLike ? 'on' : 'off'} className={isLike ? style.on : style.off} />
         </div>
       )}
-      <span>{count}</span>
+      <span>{formatCount(count)}</span>
     </div>
   )
 }
