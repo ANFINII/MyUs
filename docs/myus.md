@@ -85,7 +85,7 @@ Comic
   └─ ページ順序管理
 
 Picture
-  └─ PictureImage 1回の投稿に10枚まで。縮めた画像・原寸・幅・高さ・ファイルの大きさ・形式
+  └─ PictureImage 1回の投稿に5枚まで。縮めた画像・原寸・幅・高さ・ファイルの大きさ・形式
 Chat
 
 Series (チャンネルの同じ種類の投稿をまとめる。メディアとは独立)
@@ -250,7 +250,7 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
   - 値段は 300〜5,000。ドルは 3.00〜50.00。範囲の外は `error.comicPriceRange`
 
 #### Picture（画像）
-- 1回の投稿に10枚まで上げられる。1枚は20MBまで。行は `PictureImage` に持ち、1枚目の縮めた画像を `Picture.image` に入れて一覧のカードに出す
+- 1回の投稿に5枚まで上げられる。1枚は20MBまで。行は `PictureImage` に持ち、1枚目の縮めた画像を `Picture.image` に入れて一覧のカードに出す
 - アップロードのときに Pillow で原寸の幅・高さ・形式を読み、ファイルの大きさと一緒に保存する。詳細画面で1枚ずつ出す
 - 画面に出すのは、長い辺を 2048px に縮めた画像だけにする。縮めた画像は公開の保存先に置き、作り直すので写真の位置などの EXIF は残らない。動く GIF は縮めずにそのまま使う
 - 原寸は変換せずに、配信しない保存先 `STORAGES["picture"]` に置く。開発は `myus/private` の `pictures/`、本番は別の S3 のバケット `PICTURE_BUCKET_NAME`
@@ -263,7 +263,7 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
   - 詳細 `GET /media/picture/{ulid}` は、`images`・`commercial_use`・`product`・`is_purchased` を返す。原寸の場所は返さない
   - ダウンロード `GET /media/picture/{ulid}/original`・`get_picture_original_urls`：投稿者と購入した人にだけ、全部の原寸の5分だけ使える URL を返す。販売していなければ `error.pictureNotForSale`、購入していなければ `error.pictureNotPurchased`
   - URL には、タブで開かずに保存されるよう、ダウンロードとして渡す指定 `response-content-disposition` を付ける。ハイレゾの URL も同じ関数 `create_download_url` で作る
-- 作成・編集画面では、漫画のページと同じ部品 `widgets/ImageListEditor` で10枚まで足す・外す・並べ替える。販売の入力は漫画と同じ `widgets/SaleInput` に、商用の可否の切り替えを入れる。原寸をまとめて送るので、作成と編集の送信だけタイムアウトを30分 `LARGE_UPLOAD_TIMEOUT_MS` にする
+- 作成・編集画面では、漫画のページと同じ部品 `widgets/ImageListEditor` で5枚まで足す・外す・並べ替える。販売の入力は漫画と同じ `widgets/SaleInput` に、商用の可否の切り替えを入れる。原寸をまとめて送るので、作成と編集の送信だけタイムアウトを30分 `LARGE_UPLOAD_TIMEOUT_MS` にする
 - 詳細画面では、選んだ1枚を大きく出し、2枚以上なら下にサムネイルを並べる。選んだ画像の幅・高さ・ファイルの大きさ・形式を出す。画像の上では右クリックのメニューとドラッグを止める。画面に出しているのは縮めた画像なので、保存されても原寸は取れない
 - 販売していれば、投稿者と購入した人には「原寸をダウンロード」、ほかの人には購入の枠 `widgets/Paywall` を出す。どちらにも枚数と商用の可否を出す。ダウンロードは全部の原寸を、少しずつ間を空けて続けて落とす
 

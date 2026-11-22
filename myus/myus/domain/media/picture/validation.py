@@ -3,7 +3,7 @@ from .data import PictureData
 from ..common import MEDIA_TITLE_MAX
 
 
-PICTURE_IMAGE_MAX_COUNT = 10
+PICTURE_IMAGE_MAX_COUNT = 5
 
 
 def validate(obj: PictureData) -> Result[None, ValidationError]:
