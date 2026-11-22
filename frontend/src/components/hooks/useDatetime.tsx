@@ -1,5 +1,10 @@
 import { useTranslation } from 'react-i18next'
 
+const MINUTE_MS = 60 * 1000
+const HOUR_MS = 60 * MINUTE_MS
+const DAY_MS = 24 * HOUR_MS
+const MONTH_DAYS = 30
+
 interface OutProps {
   formatDatetime: (datetime: Date) => string
   formatDate: (datetime: Date) => string
@@ -31,7 +36,12 @@ export function useDatetime(): OutProps {
   const formatTimeAgo = (datetime: Date): string => {
     const now = new Date()
     const date = new Date(datetime)
-    const diff = (now.getFullYear() - date.getFullYear()) * 12 + (now.getMonth() - date.getMonth())
+    const elapsed = now.getTime() - date.getTime()
+    if (elapsed < MINUTE_MS) return t('datetime.now')
+    if (elapsed < HOUR_MS) return t('datetime.ago', { time: t('datetime.minute', { count: Math.floor(elapsed / MINUTE_MS) }) })
+    if (elapsed < DAY_MS) return t('datetime.ago', { time: t('datetime.hour', { count: Math.floor(elapsed / HOUR_MS) }) })
+    if (elapsed < MONTH_DAYS * DAY_MS) return t('datetime.ago', { time: t('datetime.day', { count: Math.floor(elapsed / DAY_MS) }) })
+    const diff = Math.max((now.getFullYear() - date.getFullYear()) * 12 + (now.getMonth() - date.getMonth()), 1)
     const year = Math.floor(diff / 12)
     const month = diff % 12
     const yearText = year > 0 ? t('datetime.year', { count: year }) : ''

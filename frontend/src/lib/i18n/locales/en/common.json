@@ -274,6 +274,13 @@
     "year_other": "{{count}} years",
     "month_one": "{{count}} month",
     "month_other": "{{count}} months",
+    "day_one": "{{count}} day",
+    "day_other": "{{count}} days",
+    "hour_one": "{{count}} hour",
+    "hour_other": "{{count}} hours",
+    "minute_one": "{{count}} minute",
+    "minute_other": "{{count}} minutes",
+    "now": "just now",
     "separator": " ",
     "ago": "{{time}} ago"
   },
