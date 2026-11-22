@@ -44,6 +44,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
             ) : (
               <Suspense fallback={<ExImage src={image} />}>
                 <VideoJS
+                  ulid={other.ulid}
                   options={{
                     src: video,
                     poster: image,
@@ -69,7 +70,6 @@ export default function VideoDetail(props: Props): React.JSX.Element {
                     loadingSpinner: true,
                     bigPlayButton: true,
                     errorDisplay: true,
-                    userActions: { hotkeys: true },
                   }}
                 />
               </Suspense>

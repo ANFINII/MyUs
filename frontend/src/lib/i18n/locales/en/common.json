@@ -773,7 +773,11 @@
     "normalSpeed": "Normal",
     "autoQuality": "Auto",
     "back": "Back",
-    "qualityLoading": "Loading quality options..."
+    "qualityLoading": "Loading quality options...",
+    "skipSeconds": "{{count}}s",
+    "resumeMessage": "You stopped at {{time}} last time",
+    "resumePlay": "Resume",
+    "close": "Close"
   },
   "advertise": {
     "title": "Ads",
