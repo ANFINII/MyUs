@@ -81,12 +81,10 @@ export default function ImageListEditor(props: Props): React.JSX.Element {
         ))}
       </ul>
       <input ref={inputEl} type="file" accept="image/*" multiple hidden onChange={handleAdd} />
-      {items.length < max && (
-        <div>
-          <Button color="white" size="s" name={addLabel} onClick={handleAddClick} />
-        </div>
-      )}
-      <p className={style.hint}>{hint}</p>
+      <div className={style.add}>
+        {items.length < max && <Button color="white" size="s" name={addLabel} onClick={handleAddClick} />}
+        <p className={style.hint}>{hint}</p>
+      </div>
     </div>
   )
 }

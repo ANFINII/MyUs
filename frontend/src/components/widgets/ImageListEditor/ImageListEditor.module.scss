@@ -100,9 +100,16 @@
     }
   }
 
-  .hint {
-    margin: 0;
-    font-size: 12px;
-    color: rgb(120, 120, 120);
+  .add {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+
+    .hint {
+      margin: 0;
+      font-size: 12px;
+      color: rgb(120, 120, 120);
+    }
   }
 }
