@@ -71,7 +71,7 @@ locals {
   acm = data.terraform_remote_state.acm.outputs.acm
 
   # media variables
-  media = data.terraform_remote_state.media.outputs.media
+  media   = data.terraform_remote_state.media.outputs.media
   hires   = data.terraform_remote_state.media.outputs.hires
   picture = data.terraform_remote_state.media.outputs.picture
 
