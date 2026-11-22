@@ -4,7 +4,7 @@ from django.db import models
 from django.utils import timezone
 from myus.utils.constants.choice import ENCODE_STATUS_CHOICES
 from myus.utils.enum.media import EncodeStatus
-from myus.utils.functions.file import audio_upload, comic_upload, hires_upload, image_upload, private_storage, video_upload
+from myus.utils.functions.file import audio_upload, comic_upload, hires_upload, image_upload, picture_storage, private_storage, video_upload
 from .base import MediaModel
 from .channel import Channel
 from .hashtag import HashTag, VideoHashtag, AudioHashtag, BlogHashtag, ComicHashtag, PictureHashtag, ChatHashtag
@@ -166,20 +166,21 @@ class ComicPage(models.Model):
 # Picture
 class Picture(models.Model, MediaModel):
     """Picture"""
-    id         = models.BigAutoField(primary_key=True)
-    ulid       = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
-    channel    = models.ForeignKey(Channel, on_delete=models.CASCADE, related_name="pictures")
-    title      = models.CharField(max_length=100)
-    content    = models.TextField()
-    image      = models.ImageField(upload_to=image_upload, max_length=255, blank=True)
-    category   = models.ManyToManyField(Category, blank=True)
-    hashtag    = models.ManyToManyField(HashTag, through=PictureHashtag, blank=True)
-    like       = models.ManyToManyField(User, related_name="picture_like", blank=True)
-    read       = models.IntegerField(default=0)
-    publish    = models.BooleanField(default=True)
-    publish_at = models.DateTimeField(default=timezone.now)
-    created    = models.DateTimeField(auto_now_add=True)
-    updated    = models.DateTimeField(auto_now=True)
+    id             = models.BigAutoField(primary_key=True)
+    ulid           = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    channel        = models.ForeignKey(Channel, on_delete=models.CASCADE, related_name="pictures")
+    title          = models.CharField(max_length=100)
+    content        = models.TextField()
+    image          = models.ImageField(upload_to=image_upload, max_length=255, blank=True)
+    commercial_use = models.BooleanField()
+    category       = models.ManyToManyField(Category, blank=True)
+    hashtag        = models.ManyToManyField(HashTag, through=PictureHashtag, blank=True)
+    like           = models.ManyToManyField(User, related_name="picture_like", blank=True)
+    read           = models.IntegerField(default=0)
+    publish        = models.BooleanField(default=True)
+    publish_at     = models.DateTimeField(default=timezone.now)
+    created        = models.DateTimeField(auto_now_add=True)
+    updated        = models.DateTimeField(auto_now=True)
 
     class Meta:
         db_table = "picture"
@@ -187,6 +188,26 @@ class Picture(models.Model, MediaModel):
         indexes = [
             models.Index(fields=["channel", "publish"], name="picture_channel_publish_idx"),
             models.Index(fields=["publish", "-created"], name="picture_publish_created_idx"),
+        ]
+
+
+class PictureImage(models.Model):
+    """PictureImage"""
+    id       = models.BigAutoField(primary_key=True)
+    picture  = models.ForeignKey(Picture, on_delete=models.CASCADE, related_name="images")
+    image    = models.ImageField(max_length=255)
+    original = models.FileField(storage=picture_storage, max_length=255, blank=True)
+    width    = models.IntegerField()
+    height   = models.IntegerField()
+    size     = models.IntegerField()
+    format   = models.CharField(max_length=10)
+    sequence = models.IntegerField()
+
+    class Meta:
+        db_table = "picture_image"
+        verbose_name_plural = "05 PictureImage"
+        constraints = [
+            models.UniqueConstraint(fields=["picture", "sequence"], name="picture_image_sequence_uniq"),
         ]
 
 

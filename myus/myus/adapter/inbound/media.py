@@ -9,7 +9,7 @@ from myus.domain.media.blog.data import BlogData
 from myus.domain.media.chat.data import ChatData
 from myus.domain.media.comic.data import ComicData
 from myus.domain.media.common import MEDIA_PAGE_SIZE
-from myus.domain.media.picture.data import PictureData
+from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.video.data import VideoData
 from myus.domain.payment.product.data import ProductData
 from myus.usecase.dto.comment import CommentDTO, ReplyDTO
@@ -18,7 +18,7 @@ from myus.usecase.dto.message import MessageDTO
 from myus.usecase.dto.user import AuthorDTO, MediaUserDTO
 from myus.usecase.media.core import create_video, create_audio, create_blog, create_comic, create_picture, create_chat
 from myus.usecase.media.core import get_home, get_videos, get_audios, get_blogs, get_comics, get_pictures, get_chats
-from myus.usecase.media.core import get_video_detail, get_audio_detail, get_hires_url, get_blog_detail, get_comic_detail, get_picture_detail, get_chat_detail
+from myus.usecase.media.core import get_video_detail, get_audio_detail, get_hires_url, get_blog_detail, get_comic_detail, get_picture_detail, get_picture_original_urls, get_chat_detail
 from myus.usecase.media.core import increment_media_read
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
@@ -29,7 +29,7 @@ from .schema.channel import ChannelOut
 from .schema.comment import CommentOut, ReplyOut
 from .schema.common import ErrorOut, ErrorType, Limit, Offset
 from .schema.media.input import VideoIn, AudioIn, BlogIn, ComicIn, PictureIn, ChatIn, MediaReadIn
-from .schema.media.output import HomeOut, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut, MediaCreateOut, MediaReadOut, HiresOut, HiresUrlOut, HashtagOut
+from .schema.media.output import HomeOut, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut, MediaCreateOut, MediaReadOut, HiresOut, HiresUrlOut, PictureImageOut, PictureOriginalUrlOut, HashtagOut
 from .schema.media.output import VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut
 from .schema.media.output import VideoDetailOut, AudioDetailOut, BlogDetailOut, ComicDetailOut, PictureDetailOut, ChatDetailOut
 from .schema.media.output import VideoDetailsOut, AudioDetailsOut, BlogDetailsOut, ComicDetailsOut, PictureDetailsOut, ChatDetailsOut
@@ -572,8 +572,8 @@ class PictureAPI:
 
     @staticmethod
     @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: PictureIn = Form(...), image: UploadedFile = File(...)):
-        log.info("request", input=input, image=image)
+    def create(request: HttpRequest, input: PictureIn = Form(...), images: list[UploadedFile] = File(...)):
+        log.info("request", input=input, images=images)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -584,7 +584,7 @@ class PictureAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = PictureCreateDTO(**input.model_dump())
-        obj_ret = create_picture(user_id=user_id, input=dto, image=image)
+        obj_ret = create_picture(user_id=user_id, input=dto, images=images)
         if obj_ret.is_err:
             message = obj_ret.err_value.message
             match obj_ret.err_value:
@@ -660,7 +660,11 @@ class PictureAPI:
                 title=obj.title,
                 content=obj.content,
                 image=obj.image,
+                commercial_use=obj.commercial_use,
+                is_purchased=obj.is_purchased,
+                images=convert_picture_images(obj.images),
                 comments=convert_comments(obj.comments),
+                product=convert_product(obj.product),
                 hashtags=convert_hashtags(obj.hashtags),
                 read=obj.read,
                 like=obj.like,
@@ -676,6 +680,35 @@ class PictureAPI:
 
         return 200, data
 
+
+    @staticmethod
+    @router.get("/{ulid}/original", response={200: PictureOriginalUrlOut, 400: ErrorOut, 500: ErrorOut})
+    def original(request: HttpRequest, ulid: str):
+        log.info("request", ulid=ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        urls_ret = get_picture_original_urls(user_id, ulid)
+        if urls_ret.is_err:
+            message = urls_ret.err_value.message
+            match urls_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(urls_ret.err_value)
+
+        urls = urls_ret.ok_value
+        return 200, PictureOriginalUrlOut(urls=urls)
 
 class ChatAPI:
     """ChatAPI"""
@@ -933,6 +966,8 @@ def convert_pictures(objs: list[PictureData]) -> list[PictureOut]:
             title=x.title,
             content=x.content,
             image=x.image,
+            commercial_use=x.commercial_use,
+            images=convert_picture_images(x.images),
             read=x.read,
             like=x.like,
             publish=x.publish,
@@ -941,9 +976,14 @@ def convert_pictures(objs: list[PictureData]) -> list[PictureOut]:
             updated=x.updated,
             channel=convert_channel(x.channel),
             category_ulid=x.category_ulid,
+            product=None,
         ) for x in objs
     ]
     return data
+
+
+def convert_picture_images(objs: list[PictureImageData]) -> list[PictureImageOut]:
+    return [PictureImageOut(image=x.image, width=x.width, height=x.height, size=x.size, format=x.format) for x in objs]
 
 
 def convert_chats(objs: list[ChatData]) -> list[ChatOut]:

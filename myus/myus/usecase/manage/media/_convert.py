@@ -122,7 +122,7 @@ def save_comic_data(data: ComicData, category_data: CategoryData, product: Produ
 
 
 @Result.shield_exception()
-def save_picture_data(data: PictureData, category_data: CategoryData) -> Result[None, FatalError]:
+def save_picture_data(data: PictureData, category_data: CategoryData, product: ProductData | None) -> Result[None, FatalError]:
     repo = injector.get(PictureInterface)
     category_repo = injector.get(CategoryInterface)
     save_ret = repo.bulk_save([data])
@@ -132,6 +132,10 @@ def save_picture_data(data: PictureData, category_data: CategoryData) -> Result[
     category_ret = category_repo.bulk_save(MediaType.PICTURE, data.id, [category_data])
     if category_ret.is_err:
         return Result.err(category_ret.err_value)
+
+    product_ret = save_product_data(product) if product is not None else delete_products_data(ProductType.PICTURE, [data.id])
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
 
     return Result.ok(None)
 
@@ -253,6 +257,10 @@ def delete_comic_data(ids: list[int]) -> Result[None, FatalError]:
 
 @Result.shield_exception()
 def delete_picture_data(ids: list[int]) -> Result[None, FatalError]:
+    product_ret = delete_products_data(ProductType.PICTURE, ids)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
     repo = injector.get(PictureInterface)
     delete_ret = repo.bulk_delete(ids)
     if delete_ret.is_err:

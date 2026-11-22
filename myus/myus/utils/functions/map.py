@@ -60,5 +60,7 @@ def product_media_type(product_type: ProductType) -> MediaType:
             return MediaType.AUDIO
         case ProductType.COMIC:
             return MediaType.COMIC
+        case ProductType.PICTURE:
+            return MediaType.PICTURE
         case _:
             assert_never(product_type)

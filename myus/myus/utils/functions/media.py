@@ -4,15 +4,17 @@ import shutil
 import subprocess
 import tempfile
 from collections.abc import Callable
+from io import BytesIO
 from typing import TypeVar, assert_never
-from PIL import Image, UnidentifiedImageError
+from PIL import Image, ImageOps, UnidentifiedImageError
 from ninja import UploadedFile
+from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
 from django.core.files.uploadedfile import TemporaryUploadedFile
-from .file import advertise_image_path, advertise_video_path, audios_path, avatar_path, comic_path, file_extension, hires_path, image_path, private_storage, video_path
+from .file import advertise_image_path, advertise_video_path, audios_path, avatar_path, comic_path, file_extension, hires_path, image_path, picture_original_path, picture_storage, private_storage, video_path
 from ..common.logger import log
 from ..common.result import Result, ValidationError
-from ..constants.upload import HIRES_EXTENSIONS, HIRES_FORMATS, HIRES_MAX_SIZE, IMAGE_EXTENSIONS, IMAGE_FORMATS, IMAGE_MAX_SIZE, AUDIO_EXTENSIONS, AUDIO_FORMATS, AUDIO_MAX_SIZE, VIDEO_EXTENSIONS, VIDEO_FORMATS, VIDEO_MAX_SIZE, UploadRuleData
+from ..constants.upload import HIRES_EXTENSIONS, HIRES_FORMATS, HIRES_MAX_SIZE, IMAGE_EXTENSIONS, IMAGE_FORMATS, IMAGE_MAX_SIZE, AUDIO_EXTENSIONS, AUDIO_FORMATS, AUDIO_MAX_SIZE, VIDEO_EXTENSIONS, VIDEO_FORMATS, VIDEO_MAX_SIZE, PICTURE_IMAGE_MAX_SIDE, PICTURE_IMAGE_QUALITY, PictureUploadData, UploadRuleData
 from ..enum.upload import ImageUpload, MediaUpload
 
 
@@ -131,6 +133,8 @@ def save_upload(file: UploadedFile, upload_type: UploadType, ulid: str) -> str:
     filename = file.name or "upload"
     extension = file_extension(filename)
     match upload_type:
+        case ImageUpload.PICTURE_ORIGINAL:
+            return picture_storage().save(picture_original_path(ulid, extension), file)
         case ImageUpload():
             path = image_upload_path(upload_type, ulid, extension)
         case MediaUpload.VIDEO:
@@ -144,6 +148,33 @@ def save_upload(file: UploadedFile, upload_type: UploadType, ulid: str) -> str:
         case _:
             assert_never(upload_type)
     return default_storage.save(path, file)
+
+
+def save_picture_upload(file: UploadedFile, ulid: str) -> PictureUploadData:
+    extension = file_extension(file.name or "upload")
+    with Image.open(file) as image:
+        image_format = image.format or ""
+        if getattr(image, "is_animated", False):
+            width, height = image.size
+            file.seek(0)
+            content = ContentFile(file.read())
+        else:
+            resized = ImageOps.exif_transpose(image)
+            width, height = resized.size
+            resized.thumbnail((PICTURE_IMAGE_MAX_SIDE, PICTURE_IMAGE_MAX_SIDE))
+            content = ContentFile(encode_image(resized, image_format))
+    file.seek(0)
+    original = save_upload(file, ImageUpload.PICTURE_ORIGINAL, ulid)
+    path = default_storage.save(image_path(ImageUpload.PICTURE, ulid, extension), content)
+    return PictureUploadData(image=path, original=original, width=width, height=height, size=file.size or 0, format=image_format)
+
+
+def encode_image(image: Image.Image, image_format: str) -> bytes:
+    buffer = BytesIO()
+    if image_format == "JPEG" and image.mode not in ("RGB", "L"):
+        image = image.convert("RGB")
+    image.save(buffer, format=image_format, quality=PICTURE_IMAGE_QUALITY)
+    return buffer.getvalue()
 
 
 def image_upload_path(upload_type: ImageUpload, ulid: str, extension: str) -> str:

@@ -1,5 +1,6 @@
 from pathlib import Path
 from typing import Any
+from storages.backends.s3 import S3Storage
 from django.core.files.storage import Storage, storages
 from .common import new_ulid
 from ..enum.upload import ImageUpload, MediaUpload
@@ -31,6 +32,10 @@ def hires_path(ulid: str) -> str:
 
 def comic_path(ulid: str, extension: str) -> str:
     return f"comics/channel_{ulid}/{new_ulid()}{extension}"
+
+
+def picture_original_path(ulid: str, extension: str) -> str:
+    return f"pictures/channel_{ulid}/{new_ulid()}{extension}"
 
 
 def advertise_image_path(ulid: str, extension: str) -> str:
@@ -89,3 +94,14 @@ def advertise_video_upload(obj: Any, filename: str) -> str:
 
 def private_storage() -> Storage:
     return storages["private"]
+
+
+def picture_storage() -> Storage:
+    return storages["picture"]
+
+
+def create_download_url(storage: Storage, name: str) -> str:
+    if isinstance(storage, S3Storage):
+        url: str = storage.url(name, parameters={"ResponseContentDisposition": f'attachment; filename="{Path(name).name}"'})
+        return url
+    return storage.url(name)

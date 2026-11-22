@@ -585,13 +585,14 @@ class ManagePictureAPI:
                 case _:
                     assert_never(picture_ret.err_value)
 
-        picture = picture_ret.ok_value
-        return 200, convert_pictures([picture])[0]
+        picture, product = picture_ret.ok_value
+        picture_out = convert_pictures([picture])[0]
+        return 200, picture_out.model_copy(update={"product": convert_product(product)})
 
     @staticmethod
     @router.put("/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def put(request: HttpRequest, ulid: str, input: PictureUpdateIn = Form(...), image: UploadedFile | None = File(None)):
-        log.info("request", ulid=ulid, input=input, image=image)
+    def put(request: HttpRequest, ulid: str, input: PictureUpdateIn = Form(...), new_images: UploadedFiles | None = File(None)):
+        log.info("request", ulid=ulid, input=input, new_images=new_images)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -602,7 +603,7 @@ class ManagePictureAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = PictureUpdateDTO(**input.model_dump())
-        update_ret = update_manage_picture(user_id, ulid, dto, image)
+        update_ret = update_manage_picture(user_id, ulid, dto, new_images or [])
         if update_ret.is_err:
             message = update_ret.err_value.message
             match update_ret.err_value:
@@ -636,6 +637,8 @@ class ManagePictureAPI:
         if delete_ret.is_err:
             message = delete_ret.err_value.message
             match delete_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
                 case NotFoundError():
                     return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case FatalError():

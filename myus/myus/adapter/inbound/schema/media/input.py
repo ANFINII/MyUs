@@ -112,8 +112,11 @@ class PictureUpdateIn(BaseModel):
     category_ulid: str
     title: Title
     content: str
+    price: int
+    commercial_use: bool
     publish: bool
     publish_at: datetime
+    images: list[str]
 
 
 class ChatUpdateIn(BaseModel):

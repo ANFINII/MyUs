@@ -10,7 +10,7 @@ from myus.domain.media.chat.interface import ChatInterface
 from myus.domain.media.comic.data import ComicData
 from myus.domain.media.comic.interface import ComicInterface
 from myus.domain.media.common import SortType
-from myus.domain.media.picture.data import PictureData
+from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.picture.interface import PictureInterface
 from myus.domain.media.video.data import VideoData
 from myus.domain.media.video.interface import VideoInterface
@@ -20,6 +20,7 @@ from myus.domain.payment.product.interface import ProductInterface
 from myus.domain.subscribe.interface import FilterOption, PageOption, SortOption, SubscribeInterface
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
+from myus.utils.constants.upload import PictureUploadData
 from myus.utils.enum.access_log import AccessType
 from myus.utils.enum.media import HomeSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
@@ -231,3 +232,15 @@ def create_views_notification_data(owner_id: int, object_type: NotificationObjec
         return Result.err(create_ret.err_value)
 
     return Result.ok(None)
+
+
+def convert_picture_upload(data: PictureUploadData) -> PictureImageData:
+    return PictureImageData(
+        id=0,
+        image=data.image,
+        original=data.original,
+        width=data.width,
+        height=data.height,
+        size=data.size,
+        format=data.format,
+    )

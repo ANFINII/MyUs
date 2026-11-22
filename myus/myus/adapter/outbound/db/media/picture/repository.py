@@ -1,22 +1,25 @@
-from django.db.models import Count, F
+from django.db import transaction
+from django.db.models import Count, Prefetch, F
 from django.db.models.query import QuerySet
-from myus.db.models.media import Picture
+from myus.db.models.media import Picture, PictureImage
 from myus.domain.media.common import FilterOption, PageOption, SortOption
-from myus.domain.media.picture.data import PictureData
+from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.picture.interface import PictureInterface
 from myus.domain.media.picture.validation import validate
 from myus.utils.common.result import FatalError, Result
-from ._convert import convert_data, marshal_data
+from ._convert import convert_data, marshal_data, marshal_image_data
 from ..common import filter_queryset, get_ids_queryset
 from ...common import get_save_new_ids, sort_ids
 
 
-PICTURE_FIELDS = ["channel_id", "title", "content", "image", "publish", "publish_at", "updated"]
+PICTURE_FIELDS = ["channel_id", "title", "content", "image", "commercial_use", "publish", "publish_at", "updated"]
+PICTURE_IMAGE_FIELDS = ["sequence"]
 
 
 class PictureRepository(PictureInterface):
     def queryset(self) -> QuerySet[Picture]:
-        return Picture.objects.select_related("channel", "channel__owner").prefetch_related("hashtag", "category").annotate(like_count=Count("like"))
+        images_prefetch = Prefetch("images", queryset=PictureImage.objects.order_by("sequence"))
+        return Picture.objects.select_related("channel", "channel__owner").prefetch_related("hashtag", "category", images_prefetch).annotate(like_count=Count("like"))
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
@@ -42,7 +45,11 @@ class PictureRepository(PictureInterface):
             return Result.err(FatalError(f"Invalid Data: {errors}"))
 
         models = [marshal_data(o) for o in objs]
-        new_ids = get_save_new_ids(models, PICTURE_FIELDS)
+
+        with transaction.atomic():
+            new_ids = get_save_new_ids(models, PICTURE_FIELDS)
+            for obj, model in zip(objs, models):
+                save_images(model.id, obj.images)
 
         return Result.ok(new_ids)
 
@@ -65,3 +72,13 @@ class PictureRepository(PictureInterface):
         Picture.objects.filter(id=media_id).update(read=F("read") + 1)
         read = Picture.objects.filter(id=media_id).values_list("read", flat=True).first()
         return Result.ok(read if read is not None else 0)
+
+
+def save_images(picture_id: int, images: list[PictureImageData]) -> None:
+    kept_ids = [i.id for i in images if i.id != 0]
+    PictureImage.objects.filter(picture_id=picture_id).exclude(id__in=kept_ids).delete()
+    PictureImage.objects.filter(picture_id=picture_id).update(sequence=-F("sequence") - 1)
+
+    models = [marshal_image_data(image, picture_id, seq) for seq, image in enumerate(images)]
+    get_save_new_ids([m for m in models if m.id is not None], PICTURE_IMAGE_FIELDS)
+    PictureImage.objects.bulk_create([m for m in models if m.id is None])
