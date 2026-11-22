@@ -1,5 +1,5 @@
 import { AxiosInstance, AxiosResponse, AxiosError } from 'axios'
-import { snakeCamel } from 'utils/functions/convertCase'
+import { snakeCamel } from 'utils/functions/convert'
 import { retryWithRefresh } from './refresh'
 
 export const axiosInterceptor = (client: AxiosInstance) => {

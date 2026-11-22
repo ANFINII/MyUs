@@ -3,7 +3,7 @@ import { ApiOut, apiOut } from 'lib/error'
 import { ErrorOut } from 'types/internal/common'
 import { PlaylistCreateOut, PlaylistDetailOut, PlaylistIn, PlaylistList, PlaylistAudioIn, PlaylistUpdateIn } from 'types/internal/playlist'
 import { apiPlaylist, apiPlaylistAudio, apiPlaylistAudioDelete, apiPlaylists, apiUserPlaylists } from 'api/uri'
-import { camelSnake } from 'utils/functions/convertCase'
+import { camelSnake } from 'utils/functions/convert'
 
 export const getPlaylists = async (): Promise<ApiOut<PlaylistList>> => {
   return await apiOut(apiClient('json').get(apiPlaylists))

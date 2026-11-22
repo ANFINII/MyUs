@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent } from 'react'
 import { API_URL } from 'lib/config'
 import { ChatMessage, ChatReply } from 'types/internal/message'
 import { WsCommand } from 'utils/constants/enum'
-import { snakeCamel } from 'utils/functions/convertCase'
+import { snakeCamel } from 'utils/functions/convert'
 
 const RECONNECT_BASE_MS = 1000
 const RECONNECT_MAX_MS = 30000

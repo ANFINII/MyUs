@@ -3,7 +3,7 @@ import { ApiOut, apiOut } from 'lib/error'
 import { ErrorOut } from 'types/internal/common'
 import { SeriesCreateOut, SeriesDetail, SeriesIn, SeriesList, SeriesUpdateIn } from 'types/internal/series'
 import { apiManageSeries, apiManageSeriesList } from 'api/uri'
-import { camelSnake } from 'utils/functions/convertCase'
+import { camelSnake } from 'utils/functions/convert'
 
 export const getManageSeriesList = async (channelUlid: string): Promise<ApiOut<SeriesList>> => {
   return await apiOut(apiClient('json').get(apiManageSeriesList, { params: camelSnake({ channelUlid }) }))

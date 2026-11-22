@@ -20,7 +20,7 @@ import {
   apiUserPageMedia,
   apiUserPageAdvertise,
 } from 'api/uri'
-import { camelSnake } from 'utils/functions/convertCase'
+import { camelSnake } from 'utils/functions/convert'
 
 export const getUser = async (): Promise<ApiOut<UserMe>> => {
   return await apiOut(apiClient('json').get(apiUser))
