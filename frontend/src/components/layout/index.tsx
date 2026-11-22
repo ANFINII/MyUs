@@ -1,5 +1,6 @@
 import { usePageLoading } from 'components/hooks/usePageLoading'
 import Header from 'components/layout/Header'
+import ScrollDebug from 'components/layout/ScrollDebug'
 import SearchTagBar from 'components/layout/SearchTagBar'
 import SideBar from 'components/layout/SideBar'
 import MiniPlayer from 'components/widgets/MiniPlayer'
@@ -21,6 +22,7 @@ export default function Layout(props: Props): React.JSX.Element {
       <SearchTagBar />
       {children}
       <MiniPlayer />
+      <ScrollDebug />
     </div>
   )
 }
