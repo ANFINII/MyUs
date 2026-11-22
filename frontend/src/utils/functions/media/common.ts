@@ -1,4 +1,4 @@
-export const formatCount = (count: number, locale: string): string => new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 }).format(count)
+export const formatCount = (count: number): string => new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(count)
 
 const VOLUME_KEY = 'media_volume'
 const DEFAULT_VOLUME = 0.5

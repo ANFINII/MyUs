@@ -1,4 +1,3 @@
-import { useTranslation } from 'react-i18next'
 import { Advertise } from 'types/internal/advertise'
 import { postAdvertiseRead } from 'api/internal/advertise'
 import { formatCount } from 'utils/functions/media/common'
@@ -17,8 +16,6 @@ export default function AdvertiseCard(props: Props): React.JSX.Element {
   const { item } = props
   const { ulid, url, title, image, video, read } = item
 
-  const { i18n } = useTranslation()
-
   const handleRead = () => postAdvertiseRead(ulid)
 
   return (
@@ -36,7 +33,7 @@ export default function AdvertiseCard(props: Props): React.JSX.Element {
             </div>
             <div className={style.font}>
               <IconCaret size="14" className={style.margin} />
-              {formatCount(read, i18n.language)}
+              {formatCount(read)}
             </div>
           </VStack>
         </HStack>

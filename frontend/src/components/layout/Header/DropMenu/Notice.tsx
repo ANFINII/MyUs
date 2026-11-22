@@ -6,6 +6,7 @@ import { Notification, NotificationOut } from 'types/internal/user'
 import { postNotificationConfirmed, postNotificationDeleted } from 'api/internal/user'
 import { FetchError, MediaPath, MediaType, NotificationType } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
+import { formatCount } from 'utils/functions/media/common'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import AvatarLink from 'components/parts/Avatar/Link'
@@ -37,7 +38,7 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const queryClient = useQueryClient()
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const { toast, handleToast } = useToast()
 
   const updateNotifications = (update: (prev: NotificationOut) => NotificationOut): void => {
@@ -53,7 +54,7 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
     const thresholds = [10000, 100000, 1000000, 10000000, 100000000, 1000000000]
     const threshold = thresholds.findLast((limit) => read >= limit)
     if (threshold === undefined) return undefined
-    const count = new Intl.NumberFormat(i18n.language, { notation: 'compact' }).format(threshold)
+    const count = formatCount(threshold)
     const message = t('noticeMenu.views', { title, count })
     return (
       <div className={style.content} title={message}>
