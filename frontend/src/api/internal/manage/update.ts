@@ -4,7 +4,7 @@ import { AdvertiseUpdateIn } from 'types/internal/advertise'
 import { ErrorOut } from 'types/internal/common'
 import { VideoUpdateIn, AudioUpdateIn, HiresIn, BlogUpdateIn, ComicUpdateIn, PictureUpdateIn, ChatUpdateIn } from 'types/internal/media/input'
 import { apiManageVideo, apiManageAudio, apiManageHires, apiManageBlog, apiManageComic, apiManagePicture, apiManageChat, apiManageAdvertise } from 'api/uri'
-import { camelSnake } from 'utils/functions/convertCase'
+import { camelSnake } from 'utils/functions/convert'
 
 export const putManageVideo = async (ulid: string, request: VideoUpdateIn): Promise<ApiOut<ErrorOut>> => {
   return await apiOut(apiClient('form').put(apiManageVideo(ulid), camelSnake(request)))

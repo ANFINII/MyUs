@@ -3,7 +3,7 @@ import { ApiOut, apiOut } from 'lib/error'
 import { MediaReadIn } from 'types/internal/media/input'
 import { MediaReadOut } from 'types/internal/media/output'
 import { apiMediaRead } from 'api/uri'
-import { camelSnake } from 'utils/functions/convertCase'
+import { camelSnake } from 'utils/functions/convert'
 
 export const postMediaRead = async (request: MediaReadIn): Promise<ApiOut<MediaReadOut>> => {
   return await apiOut(apiClient('json').post(apiMediaRead, camelSnake(request)))

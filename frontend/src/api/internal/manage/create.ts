@@ -4,7 +4,7 @@ import { AdvertiseIn } from 'types/internal/advertise'
 import { VideoIn, AudioIn, BlogIn, ComicIn, PictureIn, ChatIn } from 'types/internal/media/input'
 import { MediaCreateOut } from 'types/internal/media/output'
 import { apiManageAdvertises, apiVideos, apiAudios, apiBlogs, apiComics, apiPictures, apiChats } from 'api/uri'
-import { camelSnake } from 'utils/functions/convertCase'
+import { camelSnake } from 'utils/functions/convert'
 
 export const postVideoCreate = async (request: VideoIn): Promise<ApiOut<MediaCreateOut>> => {
   return await apiOut(apiClient('form').post(apiVideos, camelSnake(request)))

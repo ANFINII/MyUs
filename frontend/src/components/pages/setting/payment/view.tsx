@@ -7,7 +7,7 @@ import { PaymentPlanOut, PaymentSellerOut, PaymentSubscriptionOut } from 'types/
 import { MypageOut } from 'types/internal/user'
 import { postPaymentCancelRevoke, postPaymentCheckout, postPaymentMethod, postPaymentSellerOnboard } from 'api/internal/payment'
 import { FetchError } from 'utils/constants/enum'
-import { toLocale } from 'utils/functions/convertEnum'
+import { toLocale } from 'utils/functions/convert'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
