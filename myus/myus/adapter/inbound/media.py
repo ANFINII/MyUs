@@ -24,12 +24,13 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.media import HomeSort
 from myus.utils.functions.common import create_url, get_client_ip
+from myus.utils.functions.file import create_comic_page_url
 from .auth import auth_check
 from .schema.channel import ChannelOut
 from .schema.comment import CommentOut, ReplyOut
 from .schema.common import ErrorOut, ErrorType, Limit, Offset
 from .schema.media.input import VideoIn, AudioIn, BlogIn, ComicIn, PictureIn, ChatIn, MediaReadIn
-from .schema.media.output import HomeOut, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut, MediaCreateOut, MediaReadOut, HiresOut, HiresUrlOut, PictureImageOut, PictureUrlOut, HashtagOut
+from .schema.media.output import HomeOut, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut, MediaCreateOut, MediaReadOut, HiresOut, HiresUrlOut, ComicPageOut, PictureImageOut, PictureUrlOut, HashtagOut
 from .schema.media.output import VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut
 from .schema.media.output import VideoDetailOut, AudioDetailOut, BlogDetailOut, ComicDetailOut, PictureDetailOut, ChatDetailOut
 from .schema.media.output import VideoDetailsOut, AudioDetailsOut, BlogDetailsOut, ComicDetailsOut, PictureDetailsOut, ChatDetailsOut
@@ -943,8 +944,8 @@ def convert_comics(objs: list[ComicData]) -> list[ComicOut]:
             title=x.title,
             content=x.content,
             image=x.image,
-            pages=x.pages,
             free_pages=x.free_pages,
+            pages=[ComicPageOut(path=p, url=create_comic_page_url(p)) for p in x.pages],
             read=x.read,
             like=x.like,
             publish=x.publish,

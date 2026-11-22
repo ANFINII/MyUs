@@ -89,10 +89,15 @@ export interface Blog extends Media {
   product: Product | null
 }
 
+export interface ComicPage {
+  path: string
+  url: string
+}
+
 export interface Comic extends Media {
   image: string
-  pages: string[]
   freePages: number
+  pages: ComicPage[]
   product: Product | null
 }
 

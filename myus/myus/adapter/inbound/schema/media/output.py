@@ -87,10 +87,15 @@ class BlogOut(MediaOut):
     product: ProductOut | None
 
 
+class ComicPageOut(BaseModel):
+    path: str
+    url: str
+
+
 class ComicOut(MediaOut):
     image: str
-    pages: list[str]
     free_pages: int
+    pages: list[ComicPageOut]
     product: ProductOut | None
 
 

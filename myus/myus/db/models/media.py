@@ -4,7 +4,7 @@ from django.db import models
 from django.utils import timezone
 from myus.utils.constants.choice import ENCODE_STATUS_CHOICES
 from myus.utils.enum.media import EncodeStatus
-from myus.utils.functions.file import audio_upload, comic_upload, hires_upload, image_upload, picture_storage, private_storage, video_upload
+from myus.utils.functions.file import audio_upload, comic_storage, comic_upload, hires_upload, image_upload, picture_storage, private_storage, video_upload
 from .base import MediaModel
 from .channel import Channel
 from .hashtag import HashTag, VideoHashtag, AudioHashtag, BlogHashtag, ComicHashtag, PictureHashtag, ChatHashtag
@@ -152,7 +152,7 @@ class ComicPage(models.Model):
     """ComicPage"""
     id    = models.BigAutoField(primary_key=True)
     comic = models.ForeignKey(Comic, on_delete=models.CASCADE, related_name="comic")
-    image = models.ImageField(upload_to=comic_upload, max_length=255, blank=True)
+    image = models.ImageField(upload_to=comic_upload, storage=comic_storage, max_length=255, blank=True)
     sequence = models.IntegerField(default=0)
 
     class Meta:

@@ -52,7 +52,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isSale, setIsSale] = useState<boolean>(data.product !== null)
   const [previewCover, setPreviewCover] = useState<string>('')
-  const [pages, setPages] = useState<ImageItem[]>(data.pages.map((src) => ({ key: src, src, file: null })))
+  const [pages, setPages] = useState<ImageItem[]>(data.pages.map((page) => ({ key: page.path, src: page.url, file: null })))
   const [values, setValues] = useState<Omit<ComicUpdateIn, 'pages'>>({ categoryUlid, title, content, price, publish, publishAt: datetimeISO(publishAt), freePages })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
@@ -89,7 +89,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
     }
     const sale = isSale ? values : { ...values, price: 0, freePages: 0 }
     const newPages = pages.flatMap((page) => (page.file === null ? [] : [page.file]))
-    const request = { ...sale, pages: pages.map((page) => (page.file === null ? page.src : '')), newPages }
+    const request = { ...sale, pages: pages.map((page) => (page.file === null ? page.key : '')), newPages }
     handleLoading(true)
     const ret = await putManageComic(data.ulid, request)
     handleLoading(false)

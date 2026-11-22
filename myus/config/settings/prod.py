@@ -72,6 +72,16 @@ STORAGES = {
             "file_overwrite": False,
         },
     },
+    "comic": {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "bucket_name": env.comic_bucket_name,
+            "region_name": env.aws_s3_region_name,
+            "querystring_auth": True,
+            "querystring_expire": COMIC_URL_EXPIRE,
+            "file_overwrite": False,
+        },
+    },
     "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
 }
 MEDIA_BASE_URL = f"https://{env.media_domain}/"

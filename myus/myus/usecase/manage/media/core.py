@@ -590,10 +590,7 @@ def get_manage_comics(user_id: int, search: str, channel_ulid: str = "", limit: 
 
     objs = objs_ret.ok_value
 
-    data = [replace(o,
-        image=create_url(o.image),
-        pages=[create_url(p) for p in o.pages],
-    ) for o in objs]
+    data = [replace(o, image=create_url(o.image), pages=[]) for o in objs]
     return Result.ok((data, total))
 
 
@@ -620,7 +617,7 @@ def get_manage_comic(user_id: int, ulid: str) -> Result[tuple[ComicData, Product
         return Result.err(product_ret.err_value)
 
     product = product_ret.ok_value
-    data = replace(obj, image=create_url(obj.image), pages=[create_url(p) for p in obj.pages])
+    data = replace(obj, image=create_url(obj.image))
     return Result.ok((data, product))
 
 
@@ -651,10 +648,10 @@ def update_manage_comic(user_id: int, ulid: str, input: ComicUpdateDTO, image: U
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
 
-    url_paths = {create_url(p): p for p in obj.pages}
-    kept_urls = [url for url in input.pages if url != ""]
-    is_kept_valid = len(set(kept_urls)) == len(kept_urls) and all(url in url_paths for url in kept_urls)
-    if not is_kept_valid or len(input.pages) - len(kept_urls) != len(new_pages):
+    current_paths = set(obj.pages)
+    kept_paths = [path for path in input.pages if path != ""]
+    is_kept_valid = len(set(kept_paths)) == len(kept_paths) and all(path in current_paths for path in kept_paths)
+    if not is_kept_valid or len(input.pages) - len(kept_paths) != len(new_pages):
         log.warning("pages mismatch", ulid=ulid, user_id=user_id)
         return Result.err(ValidationError("error.saveFailed"))
 
@@ -692,8 +689,8 @@ def update_manage_comic(user_id: int, ulid: str, input: ComicUpdateDTO, image: U
 
     new_paths = [save_upload(p, ImageUpload.COMIC_PAGE, obj.channel.ulid) for p in new_pages]
     page_paths: list[str] = []
-    for url in input.pages:
-        page_paths.append(url_paths[url] if url != "" else new_paths.pop(0))
+    for path in input.pages:
+        page_paths.append(path if path != "" else new_paths.pop(0))
 
     update_data = replace(obj, title=input.title, content=input.content, pages=page_paths, free_pages=input.free_pages, publish=input.publish, publish_at=input.publish_at)
     if image is not None:

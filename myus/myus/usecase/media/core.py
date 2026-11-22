@@ -24,7 +24,7 @@ from myus.utils.enum.notification import NotificationObjectType, NotificationTyp
 from myus.utils.enum.payment import ProductType
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
-from myus.utils.functions.file import create_download_url, picture_storage, private_storage
+from myus.utils.functions.file import create_comic_page_url, create_download_url, picture_storage, private_storage
 from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.media import save_picture_upload, save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
@@ -1034,7 +1034,7 @@ def get_comic_detail(user_id: int | None, ulid: str, publish: bool = True) -> Re
         image=create_url(obj.image),
         page_count=len(obj.pages),
         is_purchased=is_purchased,
-        pages=[create_url(p) for p in pages],
+        pages=[create_comic_page_url(p) for p in pages],
         comments=comments,
         product=product,
         hashtags=obj.hashtags,

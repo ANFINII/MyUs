@@ -105,3 +105,11 @@ def create_download_url(storage: Storage, name: str) -> str:
         url: str = storage.url(name, parameters={"ResponseContentDisposition": f'attachment; filename="{Path(name).name}"'})
         return url
     return storage.url(name)
+
+
+def comic_storage() -> Storage:
+    return storages["comic"]
+
+
+def create_comic_page_url(path: str) -> str:
+    return comic_storage().url(path)
