@@ -438,7 +438,7 @@
       "pageRemove": "Remove",
       "pageHint": "Drag or use the arrows to reorder. The cover is not counted as a page.",
       "imageAdd": "Add images",
-      "imageHint": "Drag or use the arrows to reorder. The first image is shown in lists. You can upload up to 5 images.",
+      "imageHint": "Drag or use the arrows to reorder. The first image becomes the thumbnail. You can upload up to 5 images.",
       "video": "Video",
       "audio": "Audio",
       "richtext": "Body",
