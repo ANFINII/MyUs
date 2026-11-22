@@ -168,7 +168,7 @@ def save_picture_upload(file: UploadedFile, ulid: str) -> PictureUploadData:
     file.seek(0)
     original = save_upload(file, ImageUpload.PICTURE_ORIGINAL, ulid)
     path = default_storage.save(image_path(ImageUpload.PICTURE, ulid, extension), content)
-    return PictureUploadData(image=path, original=original, width=width, height=height, size=file.size or 0, format=image_format)
+    return PictureUploadData(image=path, original=original, width=width, height=height, format=image_format)
 
 
 def encode_image(image: Image.Image, image_format: str) -> bytes:

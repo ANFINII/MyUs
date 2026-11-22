@@ -103,7 +103,6 @@ class PictureImageOut(BaseModel):
     image: str
     width: int
     height: int
-    size: int
     format: str
 
 

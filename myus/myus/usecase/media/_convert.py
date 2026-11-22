@@ -241,6 +241,5 @@ def convert_picture_upload(data: PictureUploadData) -> PictureImageData:
         original=data.original,
         width=data.width,
         height=data.height,
-        size=data.size,
         format=data.format,
     )
