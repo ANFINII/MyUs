@@ -105,7 +105,6 @@ export interface PictureImage {
   image: string
   width: number
   height: number
-  size: number
   format: string
 }
 

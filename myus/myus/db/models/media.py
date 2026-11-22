@@ -199,7 +199,6 @@ class PictureImage(models.Model):
     original = models.FileField(storage=picture_storage, max_length=255, blank=True)
     width    = models.IntegerField()
     height   = models.IntegerField()
-    size     = models.IntegerField()
     format   = models.CharField(max_length=10)
     sequence = models.IntegerField()
 

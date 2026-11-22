@@ -984,7 +984,7 @@ def convert_pictures(objs: list[PictureData]) -> list[PictureOut]:
 
 
 def convert_picture_images(objs: list[PictureImageData]) -> list[PictureImageOut]:
-    return [PictureImageOut(image=x.image, width=x.width, height=x.height, size=x.size, format=x.format) for x in objs]
+    return [PictureImageOut(image=x.image, width=x.width, height=x.height, format=x.format) for x in objs]
 
 
 def convert_chats(objs: list[ChatData]) -> list[ChatOut]:
