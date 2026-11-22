@@ -380,6 +380,41 @@ aws ssm start-session --profile myus-prod --target "$(aws ec2 describe-instances
 
 3. 流したら、その PR に「本番に流した」と日時をコメントで残す。どの SQL を流したかの記録は PR で持つ
 
+### 本番の DB を読む
+
+RDS は外への経路がないサブネットにあり、3306 番に入れるのは API の EC2 だけなので、手元から直接はつなげない。TablePlus などで読むときは、Session Manager のポート転送で EC2 を通す。
+
+- 手元で使うのは、`SELECT` と `SHOW VIEW` だけを許した読むだけのユーザー `myus_readonly`。書き込みは DB の側で止まる
+- パスワードは database のスタックが作り、`/myus/prod/readonly/MYSQL_PASSWORD` に置く。デプロイは `/myus/prod/` の直下だけを読むので、アプリのコンテナには入らない
+- ポート転送は Mac の launchd で常に動かし、切れたら10秒あとにつなぎ直す。Session Manager は使われないと20分で切れるが、つなぎ直すので TablePlus はいつでも `127.0.0.1:13306` につなげる。スクリプトと設定は `infra/aws/prod/products/myus/database/tunnel/` にある
+
+最初に1回だけ、手元で次を行う。
+
+1. launchd にポート転送を置く
+
+   ```bash
+   mkdir -p ~/.local/bin ~/Library/LaunchAgents
+   cp infra/aws/prod/products/myus/database/tunnel/db-tunnel.sh ~/.local/bin/myus-db-tunnel
+   chmod +x ~/.local/bin/myus-db-tunnel
+   sed "s|__HOME__|$HOME|g" infra/aws/prod/products/myus/database/tunnel/media.myus.db-tunnel.plist > ~/Library/LaunchAgents/media.myus.db-tunnel.plist
+   launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/media.myus.db-tunnel.plist
+   ```
+
+2. database のスタックを apply したあと、ポート転送を通して読むだけのユーザーを作る。親のユーザーのパスワードは `/myus/prod/MYSQL_PASSWORD` から読む。パスワードを SSM の命令の履歴に残さないよう、EC2 の上では流さない
+
+   ```sql
+   CREATE USER 'myus_readonly'@'%' IDENTIFIED BY '<readonly のパスワード>';
+   GRANT SELECT, SHOW VIEW ON `myus`.* TO 'myus_readonly'@'%';
+   ```
+
+3. TablePlus に MySQL の接続を作る。Host は `127.0.0.1`、Port は `13306`、User は `myus_readonly`、Database は `myus`、Over SSH は使わない。パスワードは次で出す
+
+   ```bash
+   aws ssm get-parameter --profile myus-prod --name /myus/prod/readonly/MYSQL_PASSWORD --with-decryption --query Parameter.Value --output text
+   ```
+
+止めるときは `launchctl bootout "gui/$(id -u)/media.myus.db-tunnel"`、ログは `~/Library/Logs/myus-db-tunnel.log` にある。
+
 ### 監視の流れ
 
 CloudFront のメトリクスは us-east-1 にしか無く、アラームの通知先は同じリージョンの SNS でないといけないので、SNS のトピックを東京と us-east-1 の 2 つ作っている。どちらも同じメールアドレスに送る。
