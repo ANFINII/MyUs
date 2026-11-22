@@ -68,7 +68,7 @@ STORAGES = {
             "bucket_name": env.picture_bucket_name,
             "region_name": env.aws_s3_region_name,
             "querystring_auth": True,
-            "querystring_expire": PRIVATE_URL_EXPIRE,
+            "querystring_expire": PICTURE_URL_EXPIRE,
             "file_overwrite": False,
         },
     },

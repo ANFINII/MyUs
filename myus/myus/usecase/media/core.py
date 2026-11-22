@@ -26,7 +26,7 @@ from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.file import create_comic_page_url, create_download_url, picture_storage, private_storage
 from myus.utils.functions.map import comment_type_no_map
-from myus.utils.functions.media import save_picture_upload, save_upload, validate_uploads
+from myus.utils.functions.media import save_picture_thumbnail, save_picture_upload, save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from ._convert import get_media_repository, home_sort_type, get_media_user_data, create_video_data, create_audio_data, create_blog_data, create_comic_data, create_picture_data, create_chat_data, save_read_data, convert_picture_upload
 from ..category._convert import get_category_data
@@ -319,12 +319,13 @@ def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedF
         return Result.err(ForbiddenError("error.createFailed"))
 
     picture_images = [convert_picture_upload(save_picture_upload(i, channel.ulid)) for i in images]
+    thumbnail = save_picture_thumbnail(picture_images[0].image, channel.ulid) if len(picture_images) > 0 else ""
     new_data = PictureData(
         id=0,
         ulid="",
         title=input.title,
         content=input.content,
-        image=picture_images[0].image if len(picture_images) > 0 else "",
+        image=thumbnail,
         is_commercial=False,
         read=0,
         like=0,
@@ -880,7 +881,7 @@ def get_picture_url(user_id: int, ulid: str) -> Result[list[str], AccessError]:
             return Result.err(ForbiddenError("error.pictureNotPurchased"))
 
     storage = picture_storage()
-    return Result.ok([create_download_url(storage, i.original) for i in obj.images if i.original != ""])
+    return Result.ok([create_download_url(storage, i.image) for i in obj.images])
 
 
 @Result.shield_exception()
@@ -1117,7 +1118,7 @@ def get_picture_detail(user_id: int | None, ulid: str, publish: bool = True) -> 
         image=create_url(obj.image),
         is_commercial=obj.is_commercial,
         is_purchased=is_purchased,
-        images=[replace(i, image=create_url(i.image), original="") for i in obj.images],
+        images=obj.images,
         comments=comments,
         product=product,
         hashtags=obj.hashtags,

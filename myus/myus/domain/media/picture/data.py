@@ -8,7 +8,6 @@ from ...hashtag.data import HashtagData
 class PictureImageData:
     id: int
     image: str
-    original: str
     width: int
     height: int
     format: str

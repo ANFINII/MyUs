@@ -28,7 +28,7 @@ from myus.utils.enum.payment import ProductType
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.convert.audio_converter import probe_audio
-from myus.utils.functions.media import probe_upload, save_picture_upload, save_upload, validate_uploads
+from myus.utils.functions.media import probe_upload, save_picture_thumbnail, save_picture_upload, save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from ._convert import save_video_data, save_audio_data, save_hires_data, save_blog_data, save_comic_data, save_picture_data, save_chat_data, delete_video_data, delete_audio_data, delete_hires_data, delete_blog_data, delete_comic_data, delete_picture_data, delete_chat_data
 from ...category._convert import get_category_data
@@ -762,7 +762,7 @@ def get_manage_pictures(user_id: int, search: str, channel_ulid: str = "", limit
 
     objs = objs_ret.ok_value
 
-    data = [replace(o, image=create_url(o.image)) for o in objs]
+    data = [replace(o, image=create_url(o.image), images=[]) for o in objs]
     return Result.ok((data, total))
 
 
@@ -789,8 +789,7 @@ def get_manage_picture(user_id: int, ulid: str) -> Result[tuple[PictureData, Pro
         return Result.err(product_ret.err_value)
 
     product = product_ret.ok_value
-    images = [replace(i, image=create_url(i.image), original="") for i in obj.images]
-    data = replace(obj, image=create_url(obj.image), images=images)
+    data = replace(obj, image=create_url(obj.image))
     return Result.ok((data, product))
 
 
@@ -821,10 +820,10 @@ def update_manage_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
 
-    url_images = {create_url(i.image): i for i in obj.images}
-    kept_urls = [url for url in input.images if url != ""]
-    is_kept_valid = len(set(kept_urls)) == len(kept_urls) and all(url in url_images for url in kept_urls)
-    if not is_kept_valid or len(input.images) - len(kept_urls) != len(new_images):
+    current_images = {i.image: i for i in obj.images}
+    kept_paths = [path for path in input.images if path != ""]
+    is_kept_valid = len(set(kept_paths)) == len(kept_paths) and all(path in current_images for path in kept_paths)
+    if not is_kept_valid or len(input.images) - len(kept_paths) != len(new_images):
         log.warning("images mismatch", ulid=ulid, user_id=user_id)
         return Result.err(ValidationError("error.saveFailed"))
 
@@ -862,10 +861,12 @@ def update_manage_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_
 
     uploaded_images = [convert_picture_upload(save_picture_upload(i, obj.channel.ulid)) for i in new_images]
     images: list[PictureImageData] = []
-    for url in input.images:
-        images.append(url_images[url] if url != "" else uploaded_images.pop(0))
+    for path in input.images:
+        images.append(current_images[path] if path != "" else uploaded_images.pop(0))
 
-    update_data = replace(obj, title=input.title, content=input.content, image=images[0].image, is_commercial=input.is_commercial, images=images, publish=input.publish, publish_at=input.publish_at)
+    is_first_changed = len(obj.images) == 0 or images[0].image != obj.images[0].image
+    thumbnail = save_picture_thumbnail(images[0].image, obj.channel.ulid) if is_first_changed else obj.image
+    update_data = replace(obj, title=input.title, content=input.content, image=thumbnail, is_commercial=input.is_commercial, images=images, publish=input.publish, publish_at=input.publish_at)
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)

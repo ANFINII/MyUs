@@ -100,7 +100,8 @@ class ComicOut(MediaOut):
 
 
 class PictureImageOut(BaseModel):
-    image: str
+    path: str
+    url: str
     width: int
     height: int
     format: str

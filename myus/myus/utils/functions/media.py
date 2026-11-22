@@ -3,6 +3,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import zlib
 from collections.abc import Callable
 from io import BytesIO
 from typing import TypeVar, assert_never
@@ -11,16 +12,26 @@ from ninja import UploadedFile
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
 from django.core.files.uploadedfile import TemporaryUploadedFile
-from .file import advertise_image_path, advertise_video_path, audios_path, avatar_path, comic_path, comic_storage, file_extension, hires_path, image_path, picture_original_path, picture_storage, private_storage, video_path
+from .file import advertise_image_path, advertise_video_path, audios_path, avatar_path, comic_path, comic_storage, file_extension, hires_path, image_path, picture_path, picture_storage, private_storage, video_path
 from ..common.logger import log
 from ..common.result import Result, ValidationError
-from ..constants.upload import HIRES_EXTENSIONS, HIRES_FORMATS, HIRES_MAX_SIZE, IMAGE_EXTENSIONS, IMAGE_FORMATS, IMAGE_MAX_SIZE, AUDIO_EXTENSIONS, AUDIO_FORMATS, AUDIO_MAX_SIZE, VIDEO_EXTENSIONS, VIDEO_FORMATS, VIDEO_MAX_SIZE, PICTURE_IMAGE_MAX_SIDE, PICTURE_IMAGE_QUALITY, PictureUploadData, UploadRuleData
+from ..constants.upload import HIRES_EXTENSIONS, HIRES_FORMATS, HIRES_MAX_SIZE, IMAGE_EXTENSIONS, IMAGE_FORMATS, IMAGE_MAX_SIZE, AUDIO_EXTENSIONS, AUDIO_FORMATS, AUDIO_MAX_SIZE, VIDEO_EXTENSIONS, VIDEO_FORMATS, VIDEO_MAX_SIZE, PICTURE_THUMBNAIL_MAX_SIDE, PICTURE_THUMBNAIL_QUALITY, PictureUploadData, UploadRuleData
 from ..enum.upload import ImageUpload, MediaUpload
 
 
 type UploadType = ImageUpload | MediaUpload
 
 PROBE_TIMEOUT = 60
+EXIF_ORIENTATION = 0x0112
+EXIF_ROTATED_ORIENTATIONS = {5, 6, 7, 8}
+JPEG_SOS = 0xDA
+JPEG_APP0 = 0xE0
+JPEG_APP1 = 0xE1
+JPEG_METADATA_MARKERS = {0xE1, 0xED}
+PNG_METADATA_CHUNKS = {b"eXIf", b"tEXt", b"iTXt", b"zTXt"}
+WEBP_METADATA_CHUNKS = {b"EXIF", b"XMP "}
+WEBP_EXIF_FLAG = 0x08
+WEBP_XMP_FLAG = 0x04
 
 T = TypeVar("T")
 
@@ -135,8 +146,6 @@ def save_upload(file: UploadedFile, upload_type: UploadType, ulid: str) -> str:
     match upload_type:
         case ImageUpload.COMIC_PAGE:
             return comic_storage().save(comic_path(ulid, extension), file)
-        case ImageUpload.PICTURE_ORIGINAL:
-            return picture_storage().save(picture_original_path(ulid, extension), file)
         case ImageUpload():
             path = image_upload_path(upload_type, ulid, extension)
         case MediaUpload.VIDEO:
@@ -156,27 +165,112 @@ def save_picture_upload(file: UploadedFile, ulid: str) -> PictureUploadData:
     extension = file_extension(file.name or "upload")
     with Image.open(file) as image:
         image_format = image.format or ""
-        if getattr(image, "is_animated", False):
-            width, height = image.size
-            file.seek(0)
-            content = ContentFile(file.read())
-        else:
-            resized = ImageOps.exif_transpose(image)
-            width, height = resized.size
-            resized.thumbnail((PICTURE_IMAGE_MAX_SIDE, PICTURE_IMAGE_MAX_SIDE))
-            content = ContentFile(encode_image(resized, image_format))
+        orientation = image.getexif().get(EXIF_ORIENTATION, 1)
+        width, height = image.size
+    if orientation in EXIF_ROTATED_ORIENTATIONS:
+        width, height = height, width
     file.seek(0)
-    original = save_upload(file, ImageUpload.PICTURE_ORIGINAL, ulid)
-    path = default_storage.save(image_path(ImageUpload.PICTURE, ulid, extension), content)
-    return PictureUploadData(image=path, original=original, width=width, height=height, format=image_format)
+    content = ContentFile(remove_image_metadata(file.read(), image_format, orientation))
+    path = picture_storage().save(picture_path(ulid, extension), content)
+    return PictureUploadData(image=path, width=width, height=height, format=image_format)
+
+
+def save_picture_thumbnail(path: str, ulid: str) -> str:
+    with picture_storage().open(path) as file, Image.open(file) as image:
+        image_format = image.format or ""
+        thumbnail = ImageOps.exif_transpose(image)
+        thumbnail.thumbnail((PICTURE_THUMBNAIL_MAX_SIDE, PICTURE_THUMBNAIL_MAX_SIDE))
+        content = ContentFile(encode_image(thumbnail, image_format))
+    return default_storage.save(image_path(ImageUpload.PICTURE, ulid, file_extension(path)), content)
 
 
 def encode_image(image: Image.Image, image_format: str) -> bytes:
     buffer = BytesIO()
     if image_format == "JPEG" and image.mode not in ("RGB", "L"):
         image = image.convert("RGB")
-    image.save(buffer, format=image_format, quality=PICTURE_IMAGE_QUALITY)
+    image.save(buffer, format=image_format, quality=PICTURE_THUMBNAIL_QUALITY)
     return buffer.getvalue()
+
+
+def remove_image_metadata(data: bytes, image_format: str, orientation: int) -> bytes:
+    match image_format:
+        case "JPEG":
+            return remove_jpeg_metadata(data, orientation)
+        case "PNG":
+            return remove_png_metadata(data, orientation)
+        case "WEBP":
+            return remove_webp_metadata(data, orientation)
+        case _:
+            return data
+
+
+def orientation_exif(orientation: int) -> bytes:
+    exif = Image.Exif()
+    exif[EXIF_ORIENTATION] = orientation
+    return exif.tobytes()
+
+
+def remove_jpeg_metadata(data: bytes, orientation: int) -> bytes:
+    segments: list[bytes] = []
+    i = 2
+    while i + 4 <= len(data) and data[i] == 0xFF:
+        marker = data[i + 1]
+        if marker == JPEG_SOS:
+            break
+        end = i + 2 + int.from_bytes(data[i + 2:i + 4], "big")
+        if marker not in JPEG_METADATA_MARKERS:
+            segments.append(data[i:end])
+        i = end
+    if orientation != 1:
+        exif = orientation_exif(orientation)
+        app0 = 1 if len(segments) > 0 and segments[0][1] == JPEG_APP0 else 0
+        segments.insert(app0, bytes([0xFF, JPEG_APP1]) + (len(exif) + 2).to_bytes(2, "big") + exif)
+    return data[:2] + b"".join(segments) + data[i:]
+
+
+def png_chunk(chunk_type: bytes, body: bytes) -> bytes:
+    return len(body).to_bytes(4, "big") + chunk_type + body + zlib.crc32(chunk_type + body).to_bytes(4, "big")
+
+
+def remove_png_metadata(data: bytes, orientation: int) -> bytes:
+    chunks: list[bytes] = []
+    i = 8
+    while i + 8 <= len(data):
+        length = int.from_bytes(data[i:i + 4], "big")
+        chunk_type = data[i + 4:i + 8]
+        end = i + 12 + length
+        if chunk_type == b"IDAT" and orientation != 1 and not any(c[4:8] == b"eXIf" for c in chunks):
+            chunks.append(png_chunk(b"eXIf", orientation_exif(orientation)[6:]))
+        if chunk_type not in PNG_METADATA_CHUNKS:
+            chunks.append(data[i:end])
+        i = end
+    return data[:8] + b"".join(chunks)
+
+
+def webp_chunk(fourcc: bytes, body: bytes) -> bytes:
+    return fourcc + len(body).to_bytes(4, "little") + body + (b"\x00" if len(body) % 2 == 1 else b"")
+
+
+def remove_webp_metadata(data: bytes, orientation: int) -> bytes:
+    chunks: list[bytes] = []
+    i = 12
+    while i + 8 <= len(data):
+        fourcc = data[i:i + 4]
+        length = int.from_bytes(data[i + 4:i + 8], "little")
+        body = data[i + 8:i + 8 + length]
+        i += 8 + length + length % 2
+        if fourcc in WEBP_METADATA_CHUNKS:
+            continue
+        if fourcc == b"VP8X":
+            flags = body[0] & ~(WEBP_EXIF_FLAG | WEBP_XMP_FLAG)
+            if orientation != 1:
+                flags |= WEBP_EXIF_FLAG
+            body = bytes([flags]) + body[1:]
+        chunks.append(webp_chunk(fourcc, body))
+    if orientation != 1 and any(c[:4] == b"VP8X" for c in chunks):
+        chunks.append(webp_chunk(b"EXIF", orientation_exif(orientation)[6:]))
+    payload = b"WEBP" + b"".join(chunks)
+    return b"RIFF" + len(payload).to_bytes(4, "little") + payload
 
 
 def image_upload_path(upload_type: ImageUpload, ulid: str, extension: str) -> str:
