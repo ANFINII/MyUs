@@ -24,11 +24,11 @@ from myus.utils.enum.notification import NotificationObjectType, NotificationTyp
 from myus.utils.enum.payment import ProductType
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
-from myus.utils.functions.file import private_storage
+from myus.utils.functions.file import create_download_url, picture_storage, private_storage
 from myus.utils.functions.map import comment_type_no_map
-from myus.utils.functions.media import save_upload, validate_uploads
+from myus.utils.functions.media import save_picture_upload, save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
-from ._convert import get_media_repository, home_sort_type, get_media_user_data, create_video_data, create_audio_data, create_blog_data, create_comic_data, create_picture_data, create_chat_data, save_read_data
+from ._convert import get_media_repository, home_sort_type, get_media_user_data, create_video_data, create_audio_data, create_blog_data, create_comic_data, create_picture_data, create_chat_data, save_read_data, convert_picture_upload
 from ..category._convert import get_category_data
 from ..channel.core import get_channel_data
 from ..comment._convert import get_comments_data
@@ -301,8 +301,8 @@ def create_comic(user_id: int, input: ComicCreateDTO, image: UploadedFile, pages
 
 
 @Result.shield_exception()
-def create_picture(user_id: int, input: PictureCreateDTO, image: UploadedFile) -> Result[MediaCreateDTO, WriteError]:
-    upload_ret = validate_uploads([(image, ImageUpload.PICTURE)])
+def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedFile]) -> Result[MediaCreateDTO, WriteError]:
+    upload_ret = validate_uploads([(i, ImageUpload.PICTURE) for i in images])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
 
@@ -318,20 +318,23 @@ def create_picture(user_id: int, input: PictureCreateDTO, image: UploadedFile) -
         log.warning("owner mismatch", channel_ulid=channel.ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.createFailed"))
 
+    picture_images = [convert_picture_upload(save_picture_upload(i, channel.ulid)) for i in images]
     new_data = PictureData(
         id=0,
         ulid="",
         title=input.title,
         content=input.content,
-        image=save_upload(image, ImageUpload.PICTURE, channel.ulid),
+        image=picture_images[0].image if len(picture_images) > 0 else "",
+        is_commercial=False,
         read=0,
         like=0,
         publish=input.publish,
         publish_at=input.publish_at,
         created=datetime.min,
         updated=datetime.min,
-        channel=channel,
         category_ulid="",
+        channel=channel,
+        images=picture_images,
         hashtags=[],
     )
 
@@ -619,7 +622,7 @@ def get_pictures(search: str, id: int = 0, channel_id: int = 0, owner_id: int = 
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    data = [replace(o, image=create_url(o.image)) for o in objs]
+    data = [replace(o, image=create_url(o.image), images=[]) for o in objs]
     return Result.ok((data, total))
 
 
@@ -836,7 +839,48 @@ def get_hires_url(user_id: int, ulid: str) -> Result[str, AccessError]:
             log.warning("not purchased", ulid=ulid, user_id=user_id)
             return Result.err(ForbiddenError("error.hiresNotPurchased"))
 
-    return Result.ok(private_storage().url(hires.file))
+    return Result.ok(create_download_url(private_storage(), hires.file))
+
+
+@Result.shield_exception()
+def get_picture_original_urls(user_id: int, ulid: str) -> Result[list[str], AccessError]:
+    repo = injector.get(PictureInterface)
+    ids_ret = repo.get_ids(FilterOption(ulid=ulid), SortOption(), PageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    if len(ids) == 0:
+        log.info("not found", ulid=ulid)
+        return Result.err(NotFoundError("error.mediaNotFound"))
+
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    obj = objs[0]
+    if user_id != obj.channel.owner_id:
+        product_ret = get_product_data(ProductType.PICTURE, obj.id)
+        if product_ret.is_err:
+            return Result.err(product_ret.err_value)
+
+        product = product_ret.ok_value
+        if product is None:
+            log.info("not for sale", ulid=ulid)
+            return Result.err(NotFoundError("error.pictureNotForSale"))
+
+        purchase_ids_ret = get_purchase_ids_data([product.id], user_id)
+        if purchase_ids_ret.is_err:
+            return Result.err(purchase_ids_ret.err_value)
+
+        purchase_ids = purchase_ids_ret.ok_value
+        if len(purchase_ids) == 0:
+            log.warning("not purchased", ulid=ulid, user_id=user_id)
+            return Result.err(ForbiddenError("error.pictureNotPurchased"))
+
+    storage = picture_storage()
+    return Result.ok([create_download_url(storage, i.original) for i in obj.images if i.original != ""])
 
 
 @Result.shield_exception()
@@ -1050,13 +1094,32 @@ def get_picture_detail(user_id: int | None, ulid: str, publish: bool = True) -> 
         return Result.err(series_ret.err_value)
 
     series = series_ret.ok_value
+    product_ret = get_product_data(ProductType.PICTURE, obj.id)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    product = product_ret.ok_value
+    is_owner = user_id == obj.channel.owner_id
+    is_purchased = False
+    if user_id is not None and product is not None and not is_owner:
+        purchase_ids_ret = get_purchase_ids_data([product.id], user_id)
+        if purchase_ids_ret.is_err:
+            return Result.err(purchase_ids_ret.err_value)
+
+        purchase_ids = purchase_ids_ret.ok_value
+        is_purchased = len(purchase_ids) > 0
+
     data =PictureDetailDTO(
         id=obj.id,
         ulid=obj.ulid,
         title=obj.title,
         content=obj.content,
         image=create_url(obj.image),
+        is_commercial=obj.is_commercial,
+        is_purchased=is_purchased,
+        images=[replace(i, image=create_url(i.image), original="") for i in obj.images],
         comments=comments,
+        product=product,
         hashtags=obj.hashtags,
         read=obj.read,
         like=obj.like,

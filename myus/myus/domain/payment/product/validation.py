@@ -10,6 +10,8 @@ HIRES_PRICE_MIN = 300
 HIRES_PRICE_MAX = 5000
 COMIC_PRICE_MIN = 300
 COMIC_PRICE_MAX = 5000
+PICTURE_PRICE_MIN = 300
+PICTURE_PRICE_MAX = 5000
 
 
 def price_range(product_type: ProductType) -> tuple[int, int]:
@@ -20,6 +22,8 @@ def price_range(product_type: ProductType) -> tuple[int, int]:
             return HIRES_PRICE_MIN, HIRES_PRICE_MAX
         case ProductType.COMIC:
             return COMIC_PRICE_MIN, COMIC_PRICE_MAX
+        case ProductType.PICTURE:
+            return PICTURE_PRICE_MIN, PICTURE_PRICE_MAX
         case _:
             assert_never(product_type)
 
@@ -32,6 +36,8 @@ def price_range_error(product_type: ProductType) -> str:
             return "error.hiresPriceRange"
         case ProductType.COMIC:
             return "error.comicPriceRange"
+        case ProductType.PICTURE:
+            return "error.picturePriceRange"
         case _:
             assert_never(product_type)
 

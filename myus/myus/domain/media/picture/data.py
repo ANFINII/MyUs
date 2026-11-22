@@ -5,12 +5,24 @@ from ...hashtag.data import HashtagData
 
 
 @dataclass(frozen=True, slots=True)
+class PictureImageData:
+    id: int
+    image: str
+    original: str
+    width: int
+    height: int
+    size: int
+    format: str
+
+
+@dataclass(frozen=True, slots=True)
 class PictureData:
     id: int
     ulid: str
     title: str
     content: str
     image: str
+    is_commercial: bool
     read: int
     like: int
     publish: bool
@@ -19,4 +31,5 @@ class PictureData:
     updated: datetime
     category_ulid: str
     channel: ChannelData
+    images: list[PictureImageData]
     hashtags: list[HashtagData]

@@ -263,7 +263,7 @@ class PictureAdmin(ImportExportModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "title", "content", "image", "like", "read", "publish", "publish_at")}),
+        ("編集項目", {"fields": ("channel", "title", "content", "image", "is_commercial", "like", "read", "publish", "publish_at")}),
         ("確認項目", {"fields": ("total_like", "comment_count", "created", "updated")})
     ]
 

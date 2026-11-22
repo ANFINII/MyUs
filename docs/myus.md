@@ -85,6 +85,7 @@ Comic
   └─ ページ順序管理
 
 Picture
+  └─ PictureImage 1回の投稿に5枚まで。縮めた画像・原寸・幅・高さ・ファイルの大きさ・形式
 Chat
 
 Series (チャンネルの同じ種類の投稿をまとめる。メディアとは独立)
@@ -111,7 +112,7 @@ PaymentCustomer
   └─ PaymentTransaction
        ├─ PaymentLedgerEntry
        └─ Purchase (誰がどの商品を買ったか)
-Product (売る物の種類と ID・値段。記事の有料部分・オーディオのハイレゾ)
+Product (売る物の種類と ID・値段。記事の有料部分・オーディオのハイレゾ・漫画・画像の原寸)
   └─ Purchase
 PaymentSeller (商品を売る人の受け取り口座)
 PaymentPayout
@@ -249,8 +250,19 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
   - 値段は 300〜5,000。ドルは 3.00〜50.00。範囲の外は `error.comicPriceRange`
 
 #### Picture（画像）
-- 画像ファイル
-- シンプルな画像投稿機能
+- 1回の投稿に5枚まで上げられる。1枚は20MBまで。行は `PictureImage` に持ち、1枚目の縮めた画像を `Picture.image` に入れて一覧のカードに出す
+- アップロードのときに Pillow で原寸の幅・高さ・形式を読み、ファイルの大きさと一緒に保存する。詳細画面で1枚ずつ出す
+- 画面に出すのは、長い辺を 2048px に縮めた画像だけにする。縮めた画像は公開の保存先に置き、作り直すので写真の位置などの EXIF は残らない。動く GIF は縮めずにそのまま使う
+- 原寸は変換せずに、配信しない保存先 `STORAGES["picture"]` に置く。開発は `myus/private` の `pictures/`、本番は別の S3 のバケット `PICTURE_BUCKET_NAME`
+- 画像の並べ替え・追加・削除は漫画のページと同じ形にする。編集では `PUT /manage/media/picture/{ulid}` に、残す画像の URL と新しい画像の目印の空の文字を並べた `images` と、新しい画像のファイル `new_images` を送る。残す画像の行は消さずに並びだけ変える
+- 原寸の販売。値段を付けると `Product` を作り、買った人は投稿の全部の原寸をダウンロードできる。見るのは誰でも全部できる
+  - 値段は 300〜5,000。ドルは 3.00〜50.00。範囲の外は `error.picturePriceRange`
+  - 売れる人の条件と通貨の決め方は漫画と同じ。値段は作成のあと、編集画面で付ける
+  - 買った人が商用で使ってよいかを、投稿者が `is_commercial` で決める。著作権の扱いは投稿者に任せる
+  - 購入した人がいるときは、販売をやめることも、投稿を削除することもできない
+  - 詳細 `GET /media/picture/{ulid}` は、`images`・`is_commercial`・`product`・`is_purchased` を返す。原寸の場所は返さない
+  - ダウンロード `GET /media/picture/{ulid}/original`・`get_picture_original_urls`：投稿者と購入した人にだけ、全部の原寸の5分だけ使える URL を返す。販売していなければ `error.pictureNotForSale`、購入していなければ `error.pictureNotPurchased`
+  - URL には、タブで開かずに保存されるよう、ダウンロードとして渡す指定 `response-content-disposition` を付ける。ハイレゾの URL も同じ関数 `create_download_url` で作る
 
 #### Blog（ブログ）
 - リッチテキスト
@@ -264,8 +276,8 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
   - 買う：`POST /payment/checkout/product` に `product.ulid` を送る（「Product」の節）
 
 #### Product
-- 売る物の共通の表。売る人（`seller`）・種類（`product_type`：`Blog`・`Hires`）・売る物の ID（`object_id`：記事の id・オーディオの id）・値段（`price`・`currency`）を持つ。種類と売る物の ID の組で一意。行があれば販売中
-- 売る物の中身は種類ごとの表に置く。記事の有料部分は `Blog.paid_text`、ハイレゾのファイルは `Hires.file`
+- 売る物の共通の表。売る人（`seller`）・種類（`product_type`：`Blog`・`Hires`・`Comic`・`Picture`）・売る物の ID（`object_id`：記事の id・オーディオの id・漫画の id・画像の id）・値段（`price`・`currency`）を持つ。種類と売る物の ID の組で一意。行があれば販売中
+- 売る物の中身は種類ごとの表に置く。記事の有料部分は `Blog.paid_text`、ハイレゾのファイルは `Hires.file`、画像の原寸は `PictureImage.original`
 - 売る物を増やすときは、`ProductType` に値を足し、`product_media_type`（`utils/functions/map.py`）と値段の範囲（`domain/payment/product/validation.py`）に1か所ずつ足す。表・checkout・webhook は変えない
 - 買う（`POST /payment/checkout/product`・`create_product_checkout`）：`Product` があり、売る物が公開中で、自分が売る物でなく、まだ買っておらず、売る人の口座が使えるときだけ決済の画面を作る。Stripe の destination charge で、売上は売る人の口座に送り、MyUs は利用料として値段の 15%（`PLATFORM_FEE_RATE`）を取る。決済が終わると売る物の詳細に戻る
 - 決済の `product_code` は `Product` の ulid。webhook はこの ulid で `Product` を引いて `Purchase` を作る

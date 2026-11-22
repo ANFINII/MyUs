@@ -20,6 +20,10 @@ class HiresUrlOut(BaseModel):
     url: str
 
 
+class PictureOriginalUrlOut(BaseModel):
+    urls: list[str]
+
+
 class MediaOut(BaseModel):
     ulid: str
     title: str
@@ -90,8 +94,19 @@ class ComicOut(MediaOut):
     product: ProductOut | None
 
 
+class PictureImageOut(BaseModel):
+    image: str
+    width: int
+    height: int
+    size: int
+    format: str
+
+
 class PictureOut(MediaOut):
     image: str
+    is_commercial: bool
+    images: list[PictureImageOut]
+    product: ProductOut | None
 
 
 class ChatOut(MediaOut):
@@ -178,7 +193,11 @@ class ComicDetailOut(MediaDetailOut):
 
 class PictureDetailOut(MediaDetailOut):
     image: str
+    is_commercial: bool
+    is_purchased: bool
+    images: list[PictureImageOut]
     comments: list[CommentOut]
+    product: ProductOut | None
 
 
 class ChatDetailOut(MediaDetailOut):

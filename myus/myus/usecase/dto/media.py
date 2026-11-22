@@ -6,7 +6,7 @@ from myus.domain.media.audio.data import AudioData, HiresData
 from myus.domain.media.blog.data import BlogData
 from myus.domain.media.chat.data import ChatData
 from myus.domain.media.comic.data import ComicData
-from myus.domain.media.picture.data import PictureData
+from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.video.data import VideoData
 from myus.domain.payment.product.data import ProductData
 from .comment import CommentDTO
@@ -91,7 +91,11 @@ class ComicDetailDTO(MediaDetailDTO):
 @dataclass(frozen=True, slots=True)
 class PictureDetailDTO(MediaDetailDTO):
     image: str
+    is_commercial: bool
+    is_purchased: bool
+    images: list[PictureImageData]
     comments: list[CommentDTO]
+    product: ProductData | None
 
 
 @dataclass(frozen=True, slots=True)
@@ -217,8 +221,11 @@ class PictureUpdateDTO:
     category_ulid: str
     title: str
     content: str
+    price: int
+    is_commercial: bool
     publish: bool
     publish_at: datetime
+    images: list[str]
 
 
 @dataclass(frozen=True, slots=True)

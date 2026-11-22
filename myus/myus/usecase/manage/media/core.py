@@ -11,7 +11,7 @@ from myus.domain.media.chat.interface import ChatInterface
 from myus.domain.media.comic.data import ComicData
 from myus.domain.media.comic.interface import ComicInterface
 from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, SortOption
-from myus.domain.media.picture.data import PictureData
+from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.picture.interface import PictureInterface
 from myus.domain.media.video.data import VideoData
 from myus.domain.media.video.interface import VideoInterface
@@ -28,10 +28,11 @@ from myus.utils.enum.payment import ProductType
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.convert.audio_converter import probe_audio
-from myus.utils.functions.media import probe_upload, save_upload, validate_uploads
+from myus.utils.functions.media import probe_upload, save_picture_upload, save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from ._convert import save_video_data, save_audio_data, save_hires_data, save_blog_data, save_comic_data, save_picture_data, save_chat_data, delete_video_data, delete_audio_data, delete_hires_data, delete_blog_data, delete_comic_data, delete_picture_data, delete_chat_data
 from ...category._convert import get_category_data
+from ...media._convert import convert_picture_upload
 from ...dto.media import VideoUpdateDTO, AudioUpdateDTO, BlogUpdateDTO, ComicUpdateDTO, PictureUpdateDTO, ChatUpdateDTO
 from ...notification._convert import create_publish_notification_data
 from ...payment._convert import get_product_data, get_product_purchase_ids_data, get_purchase_ids_data, get_seller_currency_data
@@ -769,7 +770,7 @@ def get_manage_pictures(user_id: int, search: str, channel_ulid: str = "", limit
 
 
 @Result.shield_exception()
-def get_manage_picture(user_id: int, ulid: str) -> Result[PictureData, FindError]:
+def get_manage_picture(user_id: int, ulid: str) -> Result[tuple[PictureData, ProductData | None], FindError]:
     repo = injector.get(PictureInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid, owner_id=user_id), SortOption(), PageOption())
     if ids_ret.is_err:
@@ -786,12 +787,19 @@ def get_manage_picture(user_id: int, ulid: str) -> Result[PictureData, FindError
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    return Result.ok(replace(obj, image=create_url(obj.image)))
+    product_ret = get_product_data(ProductType.PICTURE, obj.id)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    product = product_ret.ok_value
+    images = [replace(i, image=create_url(i.image), original="") for i in obj.images]
+    data = replace(obj, image=create_url(obj.image), images=images)
+    return Result.ok((data, product))
 
 
 @Result.shield_exception()
-def update_manage_picture(user_id: int, ulid: str, input: PictureUpdateDTO, image: UploadedFile | None = None) -> Result[None, WriteError]:
-    upload_ret = validate_uploads([(image, ImageUpload.PICTURE)])
+def update_manage_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_images: list[UploadedFile]) -> Result[None, WriteError]:
+    upload_ret = validate_uploads([(i, ImageUpload.PICTURE) for i in new_images])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
 
@@ -816,17 +824,58 @@ def update_manage_picture(user_id: int, ulid: str, input: PictureUpdateDTO, imag
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
 
-    update_data = replace(obj, title=input.title, content=input.content, publish=input.publish, publish_at=input.publish_at)
-    if image is not None:
-        update_data = replace(update_data, image=save_upload(image, ImageUpload.PICTURE, obj.channel.ulid))
+    url_images = {create_url(i.image): i for i in obj.images}
+    kept_urls = [url for url in input.images if url != ""]
+    is_kept_valid = len(set(kept_urls)) == len(kept_urls) and all(url in url_images for url in kept_urls)
+    if not is_kept_valid or len(input.images) - len(kept_urls) != len(new_images):
+        log.warning("images mismatch", ulid=ulid, user_id=user_id)
+        return Result.err(ValidationError("error.saveFailed"))
 
+    product_ret = get_product_data(ProductType.PICTURE, obj.id)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    product = product_ret.ok_value
+    if input.price == 0 and product is not None:
+        purchase_ids_ret = get_purchase_ids_data([product.id])
+        if purchase_ids_ret.is_err:
+            return Result.err(purchase_ids_ret.err_value)
+
+        purchase_ids = purchase_ids_ret.ok_value
+        if len(purchase_ids) > 0:
+            log.warning("purchased", ulid=ulid, user_id=user_id)
+            return Result.err(ValidationError("error.saleStopPurchased"))
+
+    save_product = product if input.price > 0 else None
+    is_price_changed = product is None or input.price != product.price.amount
+    if input.price > 0 and is_price_changed:
+        currency_ret = get_seller_currency_data(user_id)
+        if currency_ret.is_err:
+            return Result.err(currency_ret.err_value)
+
+        currency = currency_ret.ok_value
+        save_product = ProductData(
+            id=product.id if product is not None else 0,
+            ulid=product.ulid if product is not None else "",
+            seller_id=user_id,
+            product_type=ProductType.PICTURE,
+            object_id=obj.id,
+            price=Money(amount=input.price, currency=currency),
+        )
+
+    uploaded_images = [convert_picture_upload(save_picture_upload(i, obj.channel.ulid)) for i in new_images]
+    images: list[PictureImageData] = []
+    for url in input.images:
+        images.append(url_images[url] if url != "" else uploaded_images.pop(0))
+
+    update_data = replace(obj, title=input.title, content=input.content, image=images[0].image, is_commercial=input.is_commercial, images=images, publish=input.publish, publish_at=input.publish_at)
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)
 
     category_data = category_data_ret.ok_value
 
-    save_ret = atomic_result(lambda: save_picture_data(update_data, category_data))
+    save_ret = atomic_result(lambda: save_picture_data(update_data, category_data, save_product))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -839,7 +888,7 @@ def update_manage_picture(user_id: int, ulid: str, input: PictureUpdateDTO, imag
 
 
 @Result.shield_exception()
-def delete_manage_picture(user_id: int, ulids: list[str]) -> Result[None, FindError]:
+def delete_manage_picture(user_id: int, ulids: list[str]) -> Result[None, InputError]:
     repo = injector.get(PictureInterface)
     ids_ret = repo.get_ids(FilterOption(ulids=ulids, owner_id=user_id), SortOption(), PageOption(limit=len(ulids)))
     if ids_ret.is_err:
@@ -849,6 +898,15 @@ def delete_manage_picture(user_id: int, ulids: list[str]) -> Result[None, FindEr
     if len(delete_ids) != len(set(ulids)):
         log.warning("not found or owner mismatch", ulids=ulids, user_id=user_id)
         return Result.err(NotFoundError("error.deleteFailed"))
+
+    purchase_ids_ret = get_product_purchase_ids_data(ProductType.PICTURE, delete_ids)
+    if purchase_ids_ret.is_err:
+        return Result.err(purchase_ids_ret.err_value)
+
+    purchase_ids = purchase_ids_ret.ok_value
+    if len(purchase_ids) > 0:
+        log.warning("purchased", ulids=ulids, user_id=user_id)
+        return Result.err(ValidationError("error.deletePurchased"))
 
     delete_ret = atomic_result(lambda: delete_picture_data(delete_ids))
     if delete_ret.is_err:

@@ -56,6 +56,7 @@ class Environment:
     aws_s3_region_name: str = "ap-northeast-1"
     media_domain: str = ""
     hires_bucket_name: str = ""
+    picture_bucket_name: str = ""
 
 
 def load_env(env_path: Path) -> None:
