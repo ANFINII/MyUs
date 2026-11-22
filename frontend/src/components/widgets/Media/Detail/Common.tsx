@@ -20,7 +20,7 @@ interface Props {
     mediaUser: MediaUser
     mediaPath: MediaPath
   }
-  list: Video[] | Audio[] | Blog[] | Picture[]
+  list: Video[] | Audio[] | Blog[] | Comic[] | Picture[]
   series: MediaSeries<Video | Audio | Blog | Comic | Picture>
   handleToast: (content: string, isError: boolean) => void
 }

@@ -27,7 +27,7 @@ export const putManageComic = async (ulid: string, request: ComicUpdateIn): Prom
 }
 
 export const putManagePicture = async (ulid: string, request: PictureUpdateIn): Promise<ApiOut<ErrorOut>> => {
-  return await apiOut(apiClient('form').put(apiManagePicture(ulid), camelSnake(request)))
+  return await apiOut(apiClient('form', LARGE_UPLOAD_TIMEOUT_MS).put(apiManagePicture(ulid), camelSnake(request)))
 }
 
 export const putManageChat = async (ulid: string, request: ChatUpdateIn): Promise<ApiOut<ErrorOut>> => {

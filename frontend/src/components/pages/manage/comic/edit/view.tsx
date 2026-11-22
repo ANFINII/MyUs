@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { Category } from 'types/internal/category'
 import { Channel } from 'types/internal/channel'
-import { ComicPageItem, ComicUpdateIn } from 'types/internal/media/input'
+import { ComicUpdateIn, ImageItem } from 'types/internal/media/input'
 import { Comic } from 'types/internal/media/output'
 import { PaymentSellerOut } from 'types/internal/payment'
 import { putManageComic } from 'api/internal/manage/update'
@@ -26,9 +26,9 @@ import Textarea from 'components/parts/Input/Textarea'
 import ToggleCard from 'components/parts/Input/ToggleCard'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
-import ComicPageEditor from 'components/widgets/ComicPageEditor'
+import ImageListEditor from 'components/widgets/ImageListEditor'
 import ComicModal from 'components/widgets/Modal/Comic'
-import PaidPagesInput from 'components/widgets/PaidPagesInput'
+import SaleInput from 'components/widgets/SaleInput'
 import style from '../../Form.module.scss'
 
 interface Props {
@@ -52,7 +52,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isSale, setIsSale] = useState<boolean>(data.product !== null)
   const [previewCover, setPreviewCover] = useState<string>('')
-  const [pages, setPages] = useState<ComicPageItem[]>(data.pages.map((src) => ({ key: src, src, file: null })))
+  const [pages, setPages] = useState<ImageItem[]>(data.pages.map((src) => ({ key: src, src, file: null })))
   const [values, setValues] = useState<Omit<ComicUpdateIn, 'pages'>>({ categoryUlid, title, content, price, publish, publishAt: datetimeISO(publishAt), freePages })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
@@ -65,7 +65,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
   const handleFile = (file: File) => setValues({ ...values, image: file })
   const handleSale = () => setIsSale(!isSale)
   const handlePrice = (price: number) => setValues({ ...values, price })
-  const handleFreePages = (freePages: number) => setValues({ ...values, freePages })
+  const handleFreePages = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, freePages: Number(e.target.value) })
   const handlePublish = () => setValues({ ...values, publish: !values.publish })
   const handlePublishAt = (publishAt: string) => setValues({ ...values, publishAt: datetimeISO(publishAt) })
 
@@ -119,18 +119,18 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} value={values.title} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" className={style.content} value={values.content} required error={error} onChange={handleText} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" required error={error} onChange={handleFile} />
-          <ComicPageEditor label={t('manage.form.pages')} pages={pages} required error={error} onChange={setPages} />
-          <PaidPagesInput
+          <ImageListEditor label={t('manage.form.pages')} addLabel={t('manage.form.pageAdd')} hint={t('manage.form.pageHint')} items={pages} required error={error} onChange={setPages} />
+          <SaleInput
             isSale={isSale}
             price={values.price}
-            freePages={values.freePages}
             currency={currency}
             isAvailable={seller.isAvailable || data.product !== null}
             isEnabled={seller.isEnabled || data.product !== null}
             onSale={handleSale}
             onPrice={handlePrice}
-            onFreePages={handleFreePages}
-          />
+          >
+            <Input label={t('manage.form.freePages')} type="number" name="freePages" value={String(values.freePages)} onChange={handleFreePages} />
+          </SaleInput>
         </VStack>
       </form>
       <ComicModal open={isModal} onClose={handleModal} pages={[previewCover, ...pages.map((page) => page.src)]} />

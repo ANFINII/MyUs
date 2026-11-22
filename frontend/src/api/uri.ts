@@ -71,6 +71,7 @@ export const apiComic = (ulid: string) => base + `/media/comic/${ulid}`
 
 export const apiPictures = base + '/media/picture'
 export const apiPicture = (ulid: string) => base + `/media/picture/${ulid}`
+export const apiPictureOriginal = (ulid: string) => base + `/media/picture/${ulid}/original`
 
 export const apiChats = base + '/media/chat'
 export const apiChat = (ulid: string) => base + `/media/chat/${ulid}`

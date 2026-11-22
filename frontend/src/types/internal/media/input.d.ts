@@ -34,7 +34,7 @@ export interface ComicIn extends MediaIn {
 }
 
 export interface PictureIn extends MediaIn {
-  image?: File
+  images?: File[]
 }
 
 export interface ChatIn extends MediaIn {
@@ -81,14 +81,17 @@ export interface ComicUpdateIn extends MediaUpdateIn {
   newPages?: File[]
 }
 
-export interface ComicPageItem {
+export interface ImageItem {
   key: string
   src: string
   file: File | null
 }
 
 export interface PictureUpdateIn extends MediaUpdateIn {
-  image?: File
+  price: number
+  commercialUse: boolean
+  images: string[]
+  newImages?: File[]
 }
 
 export interface ChatUpdateIn extends MediaUpdateIn {

@@ -15,6 +15,8 @@ const BLOG_PRICE_MIN = 300
 const BLOG_PRICE_MAX = 50000
 const COMIC_PRICE_MIN = 300
 const COMIC_PRICE_MAX = 5000
+const PICTURE_PRICE_MIN = 300
+const PICTURE_PRICE_MAX = 5000
 
 export const paidTextError = (paidText: string, price: number): string => {
   if (price < BLOG_PRICE_MIN || price > BLOG_PRICE_MAX) return 'error.priceRange'
@@ -25,5 +27,10 @@ export const paidTextError = (paidText: string, price: number): string => {
 export const paidPagesError = (price: number, pageCount: number, freePages: number): string => {
   if (price < COMIC_PRICE_MIN || price > COMIC_PRICE_MAX) return 'error.comicPriceRange'
   if (freePages < 0 || freePages >= pageCount) return 'error.freePagesRange'
+  return ''
+}
+
+export const picturePriceError = (price: number): string => {
+  if (price < PICTURE_PRICE_MIN || price > PICTURE_PRICE_MAX) return 'error.picturePriceRange'
   return ''
 }

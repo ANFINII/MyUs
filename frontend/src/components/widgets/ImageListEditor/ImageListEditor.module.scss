@@ -13,7 +13,7 @@
     }
   }
 
-  .pages {
+  .items {
     display: grid;
     gap: 10px;
     grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
@@ -30,7 +30,7 @@
     }
   }
 
-  .page {
+  .item {
     position: relative;
     display: flex;
     flex-direction: column;

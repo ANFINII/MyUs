@@ -1,7 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { VideoDetailOut, AudioDetailOut, HiresUrlOut, BlogDetailOut, ComicDetailOut, PictureDetailOut, ChatDetailOut } from 'types/internal/media/output'
-import { apiVideo, apiAudio, apiHires, apiBlog, apiComic, apiPicture, apiChat } from 'api/uri'
+import { VideoDetailOut, AudioDetailOut, HiresUrlOut, BlogDetailOut, ComicDetailOut, PictureDetailOut, PictureOriginalUrlOut, ChatDetailOut } from 'types/internal/media/output'
+import { apiVideo, apiAudio, apiHires, apiBlog, apiComic, apiPicture, apiPictureOriginal, apiChat } from 'api/uri'
 
 export const getVideo = async (ulid: string): Promise<ApiOut<VideoDetailOut>> => {
   return await apiOut(apiClient('json').get(apiVideo(ulid)))
@@ -25,6 +25,10 @@ export const getComic = async (ulid: string): Promise<ApiOut<ComicDetailOut>> =>
 
 export const getPicture = async (ulid: string): Promise<ApiOut<PictureDetailOut>> => {
   return await apiOut(apiClient('json').get(apiPicture(ulid)))
+}
+
+export const getPictureOriginalUrl = async (ulid: string): Promise<ApiOut<PictureOriginalUrlOut>> => {
+  return await apiOut(apiClient('json').get(apiPictureOriginal(ulid)))
 }
 
 export const getChat = async (ulid: string): Promise<ApiOut<ChatDetailOut>> => {

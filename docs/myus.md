@@ -245,7 +245,7 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 - メイン画像
 - ComicPageによる複数ページ管理
 - ページ順序制御
-- 作成・編集画面のページのエディタ（`widgets/ComicPageEditor`）で、ページを足す・外す・並べ替える。編集では `PUT /manage/media/comic/{ulid}` に、残すページの URL と新しいページの目印（空の文字）を並べた `pages` と、新しいページのファイル `new_pages` を送る。外したページの行は消し、残すページの行は消さずに並びだけ変える。行を作り直すと、django_cleanup が残すページのファイルまで消すため
+- 作成・編集画面のページのエディタ（`widgets/ImageListEditor`。画像と同じ部品）で、ページを足す・外す・並べ替える。編集では `PUT /manage/media/comic/{ulid}` に、残すページの URL と新しいページの目印（空の文字）を並べた `pages` と、新しいページのファイル `new_pages` を送る。外したページの行は消し、残すページの行は消さずに並びだけ変える。行を作り直すと、django_cleanup が残すページのファイルまで消すため
 - 販売するときは、投稿者が決めたページ数までを試し読みにし、その先は購入した人と投稿者だけに URL を返す
   - 値段は 300〜5,000。ドルは 3.00〜50.00。範囲の外は `error.comicPriceRange`
 
@@ -263,6 +263,9 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
   - 詳細 `GET /media/picture/{ulid}` は、`images`・`commercial_use`・`product`・`is_purchased` を返す。原寸の場所は返さない
   - ダウンロード `GET /media/picture/{ulid}/original`・`get_picture_original_urls`：投稿者と購入した人にだけ、全部の原寸の5分だけ使える URL を返す。販売していなければ `error.pictureNotForSale`、購入していなければ `error.pictureNotPurchased`
   - URL には、タブで開かずに保存されるよう、ダウンロードとして渡す指定 `response-content-disposition` を付ける。ハイレゾの URL も同じ関数 `create_download_url` で作る
+- 作成・編集画面では、漫画のページと同じ部品 `widgets/ImageListEditor` で10枚まで足す・外す・並べ替える。販売の入力は漫画と同じ `widgets/SaleInput` に、商用の可否の切り替えを入れる。原寸をまとめて送るので、作成と編集の送信だけタイムアウトを30分 `LARGE_UPLOAD_TIMEOUT_MS` にする
+- 詳細画面では、選んだ1枚を大きく出し、2枚以上なら下にサムネイルを並べる。選んだ画像の幅・高さ・ファイルの大きさ・形式を出す。画像の上では右クリックのメニューとドラッグを止める。画面に出しているのは縮めた画像なので、保存されても原寸は取れない
+- 販売していれば、投稿者と購入した人には「原寸をダウンロード」、ほかの人には購入の枠 `widgets/Paywall` を出す。どちらにも枚数と商用の可否を出す。ダウンロードは全部の原寸を、少しずつ間を空けて続けて落とす
 
 #### Blog（ブログ）
 - リッチテキスト
