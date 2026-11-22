@@ -53,6 +53,7 @@ data "aws_iam_policy_document" "api" {
     resources = [
       local.media.bucket_arn,
       local.hires.bucket_arn,
+      local.picture.bucket_arn,
     ]
   }
 
@@ -66,6 +67,7 @@ data "aws_iam_policy_document" "api" {
     resources = [
       "${local.media.bucket_arn}/*",
       "${local.hires.bucket_arn}/*",
+      "${local.picture.bucket_arn}/*",
     ]
   }
 }
