@@ -9,17 +9,16 @@ import SellerHint from 'components/widgets/SellerHint'
 interface Props {
   isSale: boolean
   price: number
-  freePages: number
   currency: Currency
   isAvailable: boolean
   isEnabled: boolean
+  children?: React.ReactNode
   onSale: () => void
   onPrice: (price: number) => void
-  onFreePages: (freePages: number) => void
 }
 
-export default function PaidPagesInput(props: Props): React.JSX.Element {
-  const { isSale, price, freePages, currency, isAvailable, isEnabled, onSale, onPrice, onFreePages } = props
+export default function SaleInput(props: Props): React.JSX.Element {
+  const { isSale, price, currency, isAvailable, isEnabled, children, onSale, onPrice } = props
 
   const { t } = useTranslation()
   const [text, setText] = useState<string>(priceText(price, currency))
@@ -31,8 +30,6 @@ export default function PaidPagesInput(props: Props): React.JSX.Element {
     onPrice(priceAmount(e.target.value, currency))
   }
 
-  const handleFreePages = (e: ChangeEvent<HTMLInputElement>) => onFreePages(Number(e.target.value))
-
   return (
     <>
       <ToggleCard label={t('manage.form.sale')} isActive={isSale} disable={!isSellable} onClick={isSellable ? onSale : undefined} />
@@ -40,7 +37,7 @@ export default function PaidPagesInput(props: Props): React.JSX.Element {
       {isSale && (
         <>
           <Input label={t('manage.form.price', { currency })} type="number" name="price" value={text} onChange={handlePrice} />
-          <Input label={t('manage.form.freePages')} type="number" name="freePages" value={String(freePages)} onChange={handleFreePages} />
+          {children}
         </>
       )}
     </>

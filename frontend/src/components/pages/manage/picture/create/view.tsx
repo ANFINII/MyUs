@@ -3,11 +3,12 @@ import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { Category } from 'types/internal/category'
 import { Channel } from 'types/internal/channel'
-import { PictureIn } from 'types/internal/media/input'
+import { ImageItem, PictureIn } from 'types/internal/media/input'
 import { postPictureCreate } from 'api/internal/manage/create'
 import { FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeLocal, datetimeISO } from 'utils/functions/datetime'
+import { PICTURE_IMAGE_MAX } from 'utils/functions/media/picture'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
@@ -16,11 +17,11 @@ import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
 import DatePicker from 'components/parts/Input/DatePicker'
-import InputFile from 'components/parts/Input/File'
 import SelectBox from 'components/parts/Input/SelectBox'
 import Textarea from 'components/parts/Input/Textarea'
 import ToggleCard from 'components/parts/Input/ToggleCard'
 import VStack from 'components/parts/Stack/Vertical'
+import ImageListEditor from 'components/widgets/ImageListEditor'
 import style from '../../Form.module.scss'
 
 interface Props {
@@ -38,6 +39,7 @@ export default function PictureCreate(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const { toast, handleToast } = useToast()
+  const [images, setImages] = useState<ImageItem[]>([])
   const [values, setValues] = useState<PictureIn>({ channelUlid, categoryUlid: '', publish: true, publishAt: datetimeISO(), title: '', content: '' })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
@@ -46,15 +48,15 @@ export default function PictureCreate(props: Props): React.JSX.Element {
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleFile = (file: File) => setValues({ ...values, image: file })
   const handlePublish = () => setValues({ ...values, publish: !values.publish })
   const handlePublishAt = (publishAt: string) => setValues({ ...values, publishAt: datetimeISO(publishAt) })
 
   const handleForm = async () => {
-    const { channelUlid, categoryUlid, title, content, image } = values
-    if (!validate({ channelUlid, categoryUlid, title, content, image })) return
+    const { channelUlid, categoryUlid, title, content } = values
+    const files = images.flatMap((image) => (image.file === null ? [] : [image.file]))
+    if (!validate({ channelUlid, categoryUlid, title, content, images: files })) return
     handleLoading(true)
-    const ret = await postPictureCreate(values)
+    const ret = await postPictureCreate({ ...values, images: files })
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
@@ -80,7 +82,7 @@ export default function PictureCreate(props: Props): React.JSX.Element {
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" className={style.content} required error={error} onChange={handleText} />
-          <InputFile label={t('manage.form.image')} accept="image/*" required error={error} onChange={handleFile} />
+          <ImageListEditor label={t('manage.form.image')} addLabel={t('manage.form.imageAdd')} hint={t('manage.form.imageHint')} items={images} max={PICTURE_IMAGE_MAX} required error={error} onChange={setImages} />
         </VStack>
       </form>
     </Main>

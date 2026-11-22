@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { Category } from 'types/internal/category'
 import { Channel } from 'types/internal/channel'
-import { ComicIn, ComicPageItem } from 'types/internal/media/input'
+import { ComicIn, ImageItem } from 'types/internal/media/input'
 import { postComicCreate } from 'api/internal/manage/create'
 import { FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
@@ -23,7 +23,7 @@ import Textarea from 'components/parts/Input/Textarea'
 import ToggleCard from 'components/parts/Input/ToggleCard'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
-import ComicPageEditor from 'components/widgets/ComicPageEditor'
+import ImageListEditor from 'components/widgets/ImageListEditor'
 import ComicModal from 'components/widgets/Modal/Comic'
 import style from '../../Form.module.scss'
 
@@ -44,7 +44,7 @@ export default function ComicCreate(props: Props): React.JSX.Element {
   const { toast, handleToast } = useToast()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [previewCover, setPreviewCover] = useState<string>('')
-  const [pages, setPages] = useState<ComicPageItem[]>([])
+  const [pages, setPages] = useState<ImageItem[]>([])
   const [values, setValues] = useState<ComicIn>({ channelUlid, categoryUlid: '', publish: true, publishAt: datetimeISO(), title: '', content: '' })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
@@ -99,7 +99,7 @@ export default function ComicCreate(props: Props): React.JSX.Element {
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" className={style.content} required error={error} onChange={handleText} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" required error={error} onChange={handleFile} />
-          <ComicPageEditor label={t('manage.form.pages')} pages={pages} required error={error} onChange={setPages} />
+          <ImageListEditor label={t('manage.form.pages')} addLabel={t('manage.form.pageAdd')} hint={t('manage.form.pageHint')} items={pages} required error={error} onChange={setPages} />
         </VStack>
       </form>
       <ComicModal open={isModal} onClose={handleModal} pages={[previewCover, ...pages.map((page) => page.src)].filter((src) => src !== '')} />

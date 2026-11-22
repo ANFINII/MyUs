@@ -1,5 +1,5 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { categoriesQuery, channelsQuery, managePictureQuery } from 'lib/query/options'
+import { categoriesQuery, channelsQuery, managePictureQuery, paymentSellerQuery } from 'lib/query/options'
 import { useRouter } from 'components/hooks/useRouter'
 import ManagePictureEdit from './view'
 
@@ -9,7 +9,8 @@ export default function ManagePictureEditPage(): React.JSX.Element {
 
   const { data: channels } = useSuspenseQuery(channelsQuery())
   const { data: categories } = useSuspenseQuery(categoriesQuery())
+  const { data: seller } = useSuspenseQuery(paymentSellerQuery())
   const { data } = useSuspenseQuery(managePictureQuery(ulid))
 
-  return <ManagePictureEdit channels={channels} categories={categories} data={data} />
+  return <ManagePictureEdit channels={channels} categories={categories} seller={seller} data={data} />
 }

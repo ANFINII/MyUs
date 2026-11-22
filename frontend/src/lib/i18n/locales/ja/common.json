@@ -431,6 +431,8 @@
       "pageNext": "後ろに移す",
       "pageRemove": "外す",
       "pageHint": "ドラッグか矢印で並べ替えられます。表紙はページに入りません。",
+      "imageAdd": "画像を追加",
+      "imageHint": "ドラッグか矢印で並べ替えられます。1枚目が一覧に出る画像になります。5枚まで上げられます。",
       "video": "動画",
       "audio": "オーディオ",
       "richtext": "本文",
@@ -438,6 +440,7 @@
       "price": "値段（{{currency}}）",
       "paidText": "有料部分",
       "freePages": "無料で読めるページ数",
+      "commercial": "買った人の商用での利用を認める",
       "salePlanHint": "販売するには、Standard 以上のプランが必要です。",
       "saleSellerHint": "販売するには、売上を受け取る口座の登録が必要です。",
       "saleSetting": "料金プランへ",
@@ -1033,6 +1036,14 @@
     "comic": {
       "paywallTitle": "この続きを読むには",
       "paywallNotice": "購入後、読めるようになるまで少し時間がかかる場合があります。"
+    },
+    "picture": {
+      "originalTitle": "原寸の画像",
+      "originalDownload": "原寸をダウンロード",
+      "originalNotice": "購入後、ダウンロードできるようになるまで少し時間がかかる場合があります。",
+      "saleLabel": "{{count}}枚 / {{commercial}}",
+      "commercialAllowed": "商用での利用ができます",
+      "commercialNotAllowed": "個人での利用に限ります"
     },
     "userpage": {
       "info": "情報",

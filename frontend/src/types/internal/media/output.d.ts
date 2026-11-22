@@ -96,8 +96,23 @@ export interface Comic extends Media {
   product: Product | null
 }
 
+export interface PictureImage {
+  image: string
+  width: number
+  height: number
+  size: number
+  format: string
+}
+
 export interface Picture extends Media {
   image: string
+  isCommercial: boolean
+  images: PictureImage[]
+  product: Product | null
+}
+
+export interface PictureOriginalUrlOut {
+  urls: string[]
 }
 
 export interface Chat extends Media {
@@ -185,7 +200,11 @@ export interface ComicDetail extends MediaDetail {
 
 export interface PictureDetail extends MediaDetail {
   image: string
+  isCommercial: boolean
+  isPurchased: boolean
+  images: PictureImage[]
   comments: Comment[]
+  product: Product | null
 }
 
 export interface ChatDetail extends MediaDetail {

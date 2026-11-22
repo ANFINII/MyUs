@@ -437,6 +437,8 @@
       "pageNext": "Move later",
       "pageRemove": "Remove",
       "pageHint": "Drag or use the arrows to reorder. The cover is not counted as a page.",
+      "imageAdd": "Add images",
+      "imageHint": "Drag or use the arrows to reorder. The first image is shown in lists. You can upload up to 5 images.",
       "video": "Video",
       "audio": "Audio",
       "richtext": "Body",
@@ -444,6 +446,7 @@
       "price": "Price ({{currency}})",
       "paidText": "Paid section",
       "freePages": "Free pages",
+      "commercial": "Allow buyers to use it commercially",
       "salePlanHint": "To sell, you need the Standard plan or higher.",
       "saleSellerHint": "To sell, register an account to receive your earnings.",
       "saleSetting": "Go to plans",
@@ -1045,6 +1048,15 @@
     "comic": {
       "paywallTitle": "Read the rest of this comic",
       "paywallNotice": "It may take a moment before you can read it after purchase."
+    },
+    "picture": {
+      "originalTitle": "Original images",
+      "originalDownload": "Download originals",
+      "originalNotice": "It may take a moment before you can download them after purchase.",
+      "saleLabel_one": "{{count}} image / {{commercial}}",
+      "saleLabel_other": "{{count}} images / {{commercial}}",
+      "commercialAllowed": "Commercial use is allowed",
+      "commercialNotAllowed": "Personal use only"
     },
     "userpage": {
       "info": "Info",

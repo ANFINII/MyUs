@@ -1,4 +1,4 @@
-import { apiClient } from 'lib/axios/internal'
+import { LARGE_UPLOAD_TIMEOUT_MS, apiClient } from 'lib/axios/internal'
 import { apiOut, ApiOut } from 'lib/error'
 import { AdvertiseIn } from 'types/internal/advertise'
 import { VideoIn, AudioIn, BlogIn, ComicIn, PictureIn, ChatIn } from 'types/internal/media/input'
@@ -23,7 +23,7 @@ export const postComicCreate = async (request: ComicIn): Promise<ApiOut<MediaCre
 }
 
 export const postPictureCreate = async (request: PictureIn): Promise<ApiOut<MediaCreateOut>> => {
-  return await apiOut(apiClient('form').post(apiPictures, camelSnake(request)))
+  return await apiOut(apiClient('form', LARGE_UPLOAD_TIMEOUT_MS).post(apiPictures, camelSnake(request)))
 }
 
 export const postChatCreate = async (request: ChatIn): Promise<ApiOut<MediaCreateOut>> => {

@@ -3,12 +3,15 @@ import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { Category } from 'types/internal/category'
 import { Channel } from 'types/internal/channel'
-import { PictureUpdateIn } from 'types/internal/media/input'
+import { ImageItem, PictureUpdateIn } from 'types/internal/media/input'
 import { Picture } from 'types/internal/media/output'
+import { PaymentSellerOut } from 'types/internal/payment'
 import { putManagePicture } from 'api/internal/manage/update'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeLocal, datetimeISO } from 'utils/functions/datetime'
+import { PICTURE_IMAGE_MAX } from 'utils/functions/media/picture'
+import { picturePriceError } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
@@ -17,30 +20,36 @@ import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
 import DatePicker from 'components/parts/Input/DatePicker'
-import InputFile from 'components/parts/Input/File'
 import SelectBox from 'components/parts/Input/SelectBox'
 import Textarea from 'components/parts/Input/Textarea'
 import ToggleCard from 'components/parts/Input/ToggleCard'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
+import ImageListEditor from 'components/widgets/ImageListEditor'
+import SaleInput from 'components/widgets/SaleInput'
 import style from '../../Form.module.scss'
 
 interface Props {
   channels: Channel[]
   categories: Category[]
+  seller: PaymentSellerOut
   data: Picture
 }
 
 export default function ManagePictureEdit(props: Props): React.JSX.Element {
-  const { channels, categories, data } = props
-  const { categoryUlid, title, content, publish, publishAt } = data
+  const { channels, categories, seller, data } = props
+  const { categoryUlid, title, content, isCommercial, publish, publishAt } = data
+  const price = data.product?.price.amount ?? 0
+  const currency = data.product?.price.currency ?? seller.currency
 
   const router = useRouter()
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const { toast, handleToast } = useToast()
-  const [values, setValues] = useState<PictureUpdateIn>({ categoryUlid, title, content, publish, publishAt: datetimeISO(publishAt) })
+  const [isSale, setIsSale] = useState<boolean>(data.product !== null)
+  const [images, setImages] = useState<ImageItem[]>(data.images.map((image) => ({ key: image.image, src: image.image, file: null })))
+  const [values, setValues] = useState<Omit<PictureUpdateIn, 'images'>>({ categoryUlid, title, content, price, isCommercial, publish, publishAt: datetimeISO(publishAt) })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -49,15 +58,25 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleFile = (file: File) => setValues({ ...values, image: file })
+  const handleSale = () => setIsSale(!isSale)
+  const handlePrice = (price: number) => setValues({ ...values, price })
+  const handleCommercial = () => setValues({ ...values, isCommercial: !values.isCommercial })
   const handlePublish = () => setValues({ ...values, publish: !values.publish })
   const handlePublishAt = (publishAt: string) => setValues({ ...values, publishAt: datetimeISO(publishAt) })
 
   const handleForm = async () => {
     const { categoryUlid, title, content } = values
-    if (!validate({ categoryUlid, title, content })) return
+    if (!validate({ categoryUlid, title, content, images })) return
+    const priceError = isSale ? picturePriceError(values.price) : ''
+    if (priceError !== '') {
+      handleToast(priceError, true)
+      return
+    }
+    const sale = isSale ? values : { ...values, price: 0, isCommercial: false }
+    const newImages = images.flatMap((image) => (image.file === null ? [] : [image.file]))
+    const request = { ...sale, images: images.map((image) => (image.file === null ? image.src : '')), newImages }
     handleLoading(true)
-    const ret = await putManagePicture(data.ulid, values)
+    const ret = await putManagePicture(data.ulid, request)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Put), true)
@@ -83,7 +102,18 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} value={values.title} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" className={style.content} value={values.content} required error={error} onChange={handleText} />
-          <InputFile label={t('manage.form.image')} accept="image/*" required error={error} onChange={handleFile} />
+          <ImageListEditor label={t('manage.form.image')} addLabel={t('manage.form.imageAdd')} hint={t('manage.form.imageHint')} items={images} max={PICTURE_IMAGE_MAX} required error={error} onChange={setImages} />
+          <SaleInput
+            isSale={isSale}
+            price={values.price}
+            currency={currency}
+            isAvailable={seller.isAvailable || data.product !== null}
+            isEnabled={seller.isEnabled || data.product !== null}
+            onSale={handleSale}
+            onPrice={handlePrice}
+          >
+            <ToggleCard label={t('manage.form.commercial')} isActive={values.isCommercial} onClick={handleCommercial} />
+          </SaleInput>
         </VStack>
       </form>
     </Main>
