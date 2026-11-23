@@ -434,6 +434,7 @@
       "imageAdd": "画像を追加",
       "imageHint": "ドラッグか矢印で並べ替えられます。1枚目がサムネイルになります。5枚まで上げられます。",
       "video": "動画",
+      "captions": "字幕",
       "audio": "オーディオ",
       "richtext": "本文",
       "sale": "有料で販売する",
@@ -763,6 +764,7 @@
     "autoQuality": "自動",
     "back": "戻る",
     "settings": "設定",
+    "captions": "字幕",
     "resumeMessage": "前回は {{time}} まで見ました",
     "resumePlay": "続きから再生",
     "close": "閉じる"

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import {
   AirPlayButton,
   BufferingIndicator,
+  CaptionsButton,
   Container,
   Controls,
   ErrorDialog,
@@ -24,6 +25,8 @@ import {
 import {
   AirPlayEnterIcon,
   AirPlayExitIcon,
+  CaptionsOffIcon,
+  CaptionsOnIcon,
   FullscreenEnterIcon,
   FullscreenExitIcon,
   PipEnterIcon,
@@ -50,13 +53,14 @@ interface Props {
   poster: string
   ulid: string
   scene: string
+  captions: string
   autoPlay: boolean
 }
 
 export default function VideoSkin(props: Props): React.JSX.Element {
-  const { src, poster, ulid, scene, autoPlay } = props
+  const { src, poster, ulid, scene, captions, autoPlay } = props
 
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const store = usePlayer()
   const duration = usePlayer((s) => s.duration)
   const [resumeTime, setResumeTime] = useState<number>(0)
@@ -112,7 +116,9 @@ export default function VideoSkin(props: Props): React.JSX.Element {
         onTimeUpdate={handleTimeUpdate}
         onPause={handlePause}
         onEnded={handleEnded}
-      />
+      >
+        {captions !== '' && <track kind="subtitles" src={captions} srcLang={i18n.language} label={t('video.captions')} />}
+      </HlsJsVideo>
 
       <BufferingIndicator className={style.buffering} />
 
@@ -210,6 +216,12 @@ export default function VideoSkin(props: Props): React.JSX.Element {
               </span>
               <span className={style.spacer} />
               <VideoButtonTooltip>
+                <CaptionsButton
+                  className={style.button}
+                  render={(props, state) => <button {...props}>{state.subtitlesShowing ? <CaptionsOnIcon /> : <CaptionsOffIcon />}</button>}
+                />
+              </VideoButtonTooltip>
+              <VideoButtonTooltip>
                 <AirPlayButton
                   className={style.button}
                   render={(props, state) => <button {...props}>{state.state === 'connected' ? <AirPlayExitIcon /> : <AirPlayEnterIcon />}</button>}
@@ -244,6 +256,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
       <Hotkey keys="m" action="toggleMuted" />
       <Hotkey keys="f" action="toggleFullscreen" />
       <Hotkey keys="i" action="togglePictureInPicture" />
+      <Hotkey keys="c" action="toggleSubtitles" />
 
       <Gesture type="tap" action="togglePaused" pointer="mouse" />
       <Gesture type="tap" action="toggleControls" pointer="touch" />

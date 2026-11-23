@@ -52,6 +52,7 @@ class VideoDetailDTO(MediaDetailDTO):
     image: str
     video: str
     convert: str
+    captions: str
     comments: list[CommentDTO]
 
 

@@ -59,6 +59,7 @@ export interface Video extends Media {
   image: string
   video: string
   convert: string
+  captions: string
   encodeStatus: EncodeStatus
 }
 
@@ -170,6 +171,7 @@ export interface VideoDetail extends MediaDetail {
   image: string
   video: string
   convert: string
+  captions: string
   comments: Comment[]
 }
 

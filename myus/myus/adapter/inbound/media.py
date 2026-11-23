@@ -79,8 +79,9 @@ class VideoAPI:
         input: VideoIn = Form(...),
         image: UploadedFile = File(...),
         video: UploadedFile = File(...),
+        captions: UploadedFile | None = File(None),
     ):
-        log.info("request", input=input, image=image, video=video)
+        log.info("request", input=input, image=image, video=video, captions=captions)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -91,7 +92,7 @@ class VideoAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = VideoCreateDTO(**input.model_dump())
-        obj_ret = create_video(user_id=user_id, input=dto, image=image, video=video)
+        obj_ret = create_video(user_id=user_id, input=dto, image=image, video=video, captions=captions)
         if obj_ret.is_err:
             message = obj_ret.err_value.message
             match obj_ret.err_value:
@@ -169,6 +170,7 @@ class VideoAPI:
                 image=obj.image,
                 video=obj.video,
                 convert=obj.convert,
+                captions=obj.captions,
                 comments=convert_comments(obj.comments),
                 hashtags=convert_hashtags(obj.hashtags),
                 read=obj.read,
@@ -859,6 +861,7 @@ def convert_videos(objs: list[VideoData]) -> list[VideoOut]:
             image=x.image,
             video=x.video,
             convert=x.convert,
+            captions=x.captions,
             encode_status=x.encode_status,
             read=x.read,
             like=x.like,
