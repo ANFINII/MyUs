@@ -5,7 +5,7 @@ import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { PaymentPlanOut, PaymentSellerOut, PaymentSubscriptionOut } from 'types/internal/payment'
 import { MypageOut } from 'types/internal/user'
-import { postPaymentCancelRevoke, postPaymentCheckout, postPaymentMethod, postPaymentSellerOnboard } from 'api/internal/payment'
+import { postPaymentCancelRevoke, postPaymentMethod, postPaymentSellerOnboard } from 'api/internal/payment'
 import { FetchError } from 'utils/constants/enum'
 import { toLocale } from 'utils/functions/convert'
 import { useLoading } from 'components/hooks/useLoading'
@@ -37,7 +37,6 @@ export default function Payment(props: Props): React.JSX.Element {
   const { toast, handleToast } = useToast()
   const [isMethodLoading, setIsMethodLoading] = useState<boolean>(false)
   const [isSellerLoading, setIsSellerLoading] = useState<boolean>(false)
-  const [selectedPlan, setSelectedPlan] = useState<string>('')
   const [isModal, setIsModal] = useState<boolean>(false)
 
   const currentPlan = mypage.plan
@@ -54,18 +53,6 @@ export default function Payment(props: Props): React.JSX.Element {
 
   const handleChange = () => router.push('/setting/payment/change')
   const handleModal = () => setIsModal(!isModal)
-
-  const handlePurchase = async (plan: string) => {
-    setSelectedPlan(plan)
-    const locale = toLocale(router.locale)
-    const ret = await postPaymentCheckout({ plan, locale })
-    if (ret.isErr()) {
-      setSelectedPlan('')
-      handleToast(errorMessage(ret.error, FetchError.Post), true)
-      return
-    }
-    router.push(ret.value.url)
-  }
 
   const handleMethod = async () => {
     setIsMethodLoading(true)
@@ -116,9 +103,6 @@ export default function Payment(props: Props): React.JSX.Element {
               plan={plan}
               price={priceMap.get(plan.name)}
               active={currentPlan === plan.name}
-              disabled={isPaid}
-              loading={selectedPlan === plan.name}
-              onPurchase={handlePurchase}
             />
           ))}
         </div>
@@ -147,10 +131,10 @@ export default function Payment(props: Props): React.JSX.Element {
           </div>
         )}
 
-        {isPaid && !isCanceled && (
+        {!isCanceled && (
           <div className={style.actions}>
             <Button color="green" name={t('setting.payment.change')} onClick={handleChange} />
-            <Button color="blue" name={t('setting.payment.method')} loading={isMethodLoading} onClick={handleMethod} />
+            {isPaid && <Button color="blue" name={t('setting.payment.method')} loading={isMethodLoading} onClick={handleMethod} />}
           </div>
         )}
 

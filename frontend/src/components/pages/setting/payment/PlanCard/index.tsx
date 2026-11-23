@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next'
 import { Money } from 'types/internal/payment'
 import cx from 'utils/functions/cx'
 import { formatPrice } from 'utils/functions/price'
-import Button from 'components/parts/Button'
 import style from './PlanCard.module.scss'
 
 export interface Plan {
@@ -22,15 +21,11 @@ interface Props {
   price?: Money
   active: boolean
   current?: boolean
-  showPurchase?: boolean
-  disabled?: boolean
-  loading?: boolean
   onClick?: () => void
-  onPurchase?: (plan: string) => void
 }
 
 export default function PlanCard(props: Props): React.JSX.Element {
-  const { plan, price, active, onClick, onPurchase, current = false, showPurchase = true, disabled = false, loading = false } = props
+  const { plan, price, active, onClick, current = false } = props
   const { name, features } = plan
 
   const cardFeatures = features.filter((feature) => !feature.isDetailOnly)
@@ -38,7 +33,6 @@ export default function PlanCard(props: Props): React.JSX.Element {
   const { t, i18n } = useTranslation()
 
   const handleClick = current ? undefined : onClick
-  const handlePurchase = () => onPurchase?.(name)
 
   return (
     <div className={cx(style.plan, active && style.active, handleClick && style.clickable, current && style.current)} onClick={handleClick}>
@@ -59,7 +53,6 @@ export default function PlanCard(props: Props): React.JSX.Element {
           </li>
         ))}
       </ul>
-      {showPurchase && name !== 'Free' && <Button color="purple" size="l" name={t('setting.payment.purchase')} disabled={disabled} loading={loading} onClick={handlePurchase} />}
     </div>
   )
 }
