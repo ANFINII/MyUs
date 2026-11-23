@@ -610,7 +610,7 @@
       "checkoutCancelMessage": "You have not been charged.",
       "seller": {
         "title": "Sell your content",
-        "description": "To sell your content, register an account to receive your earnings. What you can sell depends on your plan. A 15% system fee is deducted from sales.",
+        "description": "To sell, register an account to receive your earnings.",
         "pending": "Your account registration is not finished. Please continue.",
         "enabled": "Your account is registered. You can sell your content.",
         "register": "Register account",
