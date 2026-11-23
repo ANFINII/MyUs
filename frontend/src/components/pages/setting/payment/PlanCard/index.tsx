@@ -11,8 +11,10 @@ export interface Plan {
 }
 
 interface PlanFeature {
-  key: 'individualAds' | 'hideGlobalAds' | 'paidContent' | 'longHires' | 'playlist' | 'series' | 'basic' | 'withAds'
+  key: 'individualAds' | 'hideGlobalAds' | 'paidContent' | 'longHires' | 'playlist' | 'series' | 'basic' | 'withAds' | 'videoUpload'
   count?: number
+  value?: string
+  isDetailOnly?: boolean
 }
 
 interface Props {
@@ -30,6 +32,8 @@ interface Props {
 export default function PlanCard(props: Props): React.JSX.Element {
   const { plan, price, active, onClick, onPurchase, current = false, showPurchase = true, disabled = false, loading = false } = props
   const { name, features } = plan
+
+  const cardFeatures = features.filter((feature) => !feature.isDetailOnly)
 
   const { t, i18n } = useTranslation()
 
@@ -49,9 +53,9 @@ export default function PlanCard(props: Props): React.JSX.Element {
         </div>
       )}
       <ul className={style.features}>
-        {features.map((feature) => (
+        {cardFeatures.map((feature) => (
           <li key={feature.key} className={style.feature}>
-            {t(`setting.payment.features.${feature.key}`, { count: feature.count })}
+            {t(`setting.payment.features.${feature.key}`)}
           </li>
         ))}
       </ul>

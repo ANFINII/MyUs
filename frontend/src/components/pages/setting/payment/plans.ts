@@ -3,18 +3,41 @@ import { Plan } from './PlanCard'
 export const plans: Plan[] = [
   {
     name: 'Basic',
-    features: [{ key: 'series' }, { key: 'playlist' }, { key: 'individualAds', count: 1 }],
+    features: [
+      { key: 'basic', isDetailOnly: true },
+      { key: 'videoUpload', value: '10GB', isDetailOnly: true },
+      { key: 'series' },
+      { key: 'playlist' },
+      { key: 'individualAds', count: 1 },
+    ],
   },
   {
     name: 'Standard',
-    features: [{ key: 'series' }, { key: 'playlist' }, { key: 'individualAds', count: 2 }, { key: 'hideGlobalAds' }, { key: 'paidContent' }],
+    features: [
+      { key: 'basic', isDetailOnly: true },
+      { key: 'videoUpload', value: '20GB', isDetailOnly: true },
+      { key: 'series' },
+      { key: 'playlist' },
+      { key: 'individualAds', count: 2 },
+      { key: 'hideGlobalAds' },
+      { key: 'paidContent' },
+    ],
   },
   {
     name: 'Premium',
-    features: [{ key: 'series' }, { key: 'playlist' }, { key: 'individualAds', count: 3 }, { key: 'hideGlobalAds' }, { key: 'paidContent' }, { key: 'longHires' }],
+    features: [
+      { key: 'basic', isDetailOnly: true },
+      { key: 'videoUpload', value: '30GB', isDetailOnly: true },
+      { key: 'series' },
+      { key: 'playlist' },
+      { key: 'individualAds', count: 3 },
+      { key: 'hideGlobalAds' },
+      { key: 'paidContent' },
+      { key: 'longHires', isDetailOnly: true },
+    ],
   },
   {
     name: 'Free',
-    features: [{ key: 'basic' }, { key: 'withAds' }],
+    features: [{ key: 'basic' }, { key: 'withAds' }, { key: 'videoUpload', value: '5GB', isDetailOnly: true }],
   },
 ]
