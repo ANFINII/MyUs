@@ -1,6 +1,7 @@
 import { SyntheticEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
+  AirPlayButton,
   BufferingIndicator,
   Container,
   Controls,
@@ -9,20 +10,34 @@ import {
   Gesture,
   Hotkey,
   MuteButton,
+  PiPButton,
   PlayButton,
   SeekButton,
   SeekIndicator,
   Slider,
   Time,
   TimeSlider,
+  Tooltip,
+  VolumeIndicator,
   VolumeSlider,
 } from '@videojs/react'
-import { FullscreenEnterIcon, FullscreenExitIcon, VolumeHighIcon, VolumeLowIcon, VolumeOffIcon } from '@videojs/react/icons'
+import {
+  AirPlayEnterIcon,
+  AirPlayExitIcon,
+  FullscreenEnterIcon,
+  FullscreenExitIcon,
+  PipEnterIcon,
+  PipExitIcon,
+  VolumeHighIcon,
+  VolumeLowIcon,
+  VolumeOffIcon,
+} from '@videojs/react/icons'
 import { HlsJsVideo } from '@videojs/react/media/hlsjs-video'
 import { formatTime } from 'utils/functions/datetime'
 import { SKIP_SECONDS, getVolume, saveVolume } from 'utils/functions/media/common'
 import { clearResumeTime, getResumeTime, saveResumeTime, sceneThumbnails } from 'utils/functions/media/video'
 import IconSkip from 'components/parts/Icon/Skip'
+import VideoButtonTooltip from './ButtonTooltip'
 import VideoSettingsMenu from './SettingsMenu'
 import style from './Video.module.scss'
 import { usePlayer } from './player'
@@ -103,6 +118,12 @@ export default function VideoSkin(props: Props): React.JSX.Element {
 
       <PlayButton className={style.big_play} render={(props) => <button {...props} />} />
 
+      <VolumeIndicator.Root className={style.volume_indicator} aria-hidden="true">
+        <VolumeIndicator.Fill className={style.volume_indicator_fill}>
+          <VolumeIndicator.Value />
+        </VolumeIndicator.Fill>
+      </VolumeIndicator.Root>
+
       <SeekIndicator.Root className={style.seek_indicator} aria-hidden="true">
         <SeekIndicator.Value />
       </SeekIndicator.Root>
@@ -136,55 +157,79 @@ export default function VideoSkin(props: Props): React.JSX.Element {
             </TimeSlider.Preview>
           </TimeSlider.Root>
 
-          <Controls.Group className={style.row}>
-            <PlayButton className={style.play} render={(props) => <button {...props} />} />
-            <SeekButton
-              seconds={-SKIP_SECONDS}
-              className={style.button}
-              render={(props) => (
-                <button {...props}>
-                  <IconSkip size="20" type="back" />
-                </button>
-              )}
-            />
-            <SeekButton
-              seconds={SKIP_SECONDS}
-              className={style.button}
-              render={(props) => (
-                <button {...props}>
-                  <IconSkip size="20" type="forward" />
-                </button>
-              )}
-            />
-            <div className={style.volume}>
-              <MuteButton
-                className={style.button}
-                render={(props, state) => (
-                  <button {...props}>
-                    {state.volumeLevel === 'off' && <VolumeOffIcon />}
-                    {(state.volumeLevel === 'low' || state.volumeLevel === 'medium') && <VolumeLowIcon />}
-                    {state.volumeLevel === 'high' && <VolumeHighIcon />}
-                  </button>
-                )}
-              />
-              <VolumeSlider.Root className={style.volume_slider}>
-                <VolumeSlider.Track className={style.volume_track}>
-                  <VolumeSlider.Fill className={style.volume_fill} />
-                </VolumeSlider.Track>
-              </VolumeSlider.Root>
-            </div>
-            <span className={style.time}>
-              <Time.Value type="current" />
-              <span>/</span>
-              <Time.Value type="duration" />
-            </span>
-            <span className={style.spacer} />
-            <VideoSettingsMenu />
-            <FullscreenButton
-              className={style.button}
-              render={(props, state) => <button {...props}>{state.fullscreen ? <FullscreenExitIcon /> : <FullscreenEnterIcon />}</button>}
-            />
-          </Controls.Group>
+          <Tooltip.Provider>
+            <Controls.Group className={style.row}>
+              <VideoButtonTooltip>
+                <PlayButton className={style.play} render={(props) => <button {...props} />} />
+              </VideoButtonTooltip>
+              <VideoButtonTooltip>
+                <SeekButton
+                  seconds={-SKIP_SECONDS}
+                  className={style.button}
+                  render={(props) => (
+                    <button {...props}>
+                      <IconSkip size="20" type="back" />
+                    </button>
+                  )}
+                />
+              </VideoButtonTooltip>
+              <VideoButtonTooltip>
+                <SeekButton
+                  seconds={SKIP_SECONDS}
+                  className={style.button}
+                  render={(props) => (
+                    <button {...props}>
+                      <IconSkip size="20" type="forward" />
+                    </button>
+                  )}
+                />
+              </VideoButtonTooltip>
+              <div className={style.volume}>
+                <VideoButtonTooltip>
+                  <MuteButton
+                    className={style.button}
+                    render={(props, state) => (
+                      <button {...props}>
+                        {state.volumeLevel === 'off' && <VolumeOffIcon />}
+                        {(state.volumeLevel === 'low' || state.volumeLevel === 'medium') && <VolumeLowIcon />}
+                        {state.volumeLevel === 'high' && <VolumeHighIcon />}
+                      </button>
+                    )}
+                  />
+                </VideoButtonTooltip>
+                <VolumeSlider.Root className={style.volume_slider}>
+                  <VolumeSlider.Track className={style.volume_track}>
+                    <VolumeSlider.Fill className={style.volume_fill} />
+                  </VolumeSlider.Track>
+                </VolumeSlider.Root>
+              </div>
+              <span className={style.time}>
+                <Time.Value type="current" />
+                <span>/</span>
+                <Time.Value type="duration" />
+              </span>
+              <span className={style.spacer} />
+              <VideoButtonTooltip>
+                <AirPlayButton
+                  className={style.button}
+                  render={(props, state) => <button {...props}>{state.state === 'connected' ? <AirPlayExitIcon /> : <AirPlayEnterIcon />}</button>}
+                />
+              </VideoButtonTooltip>
+              <VideoButtonTooltip>
+                <PiPButton
+                  className={style.button}
+                  render={(props, state) => <button {...props}>{state.pip ? <PipExitIcon /> : <PipEnterIcon />}</button>}
+                />
+              </VideoButtonTooltip>
+              <VideoSettingsMenu />
+              <VideoButtonTooltip>
+                <FullscreenButton
+                  className={style.button}
+                  render={(props, state) => <button {...props}>{state.fullscreen ? <FullscreenExitIcon /> : <FullscreenEnterIcon />}</button>}
+                />
+              </VideoButtonTooltip>
+            </Controls.Group>
+          </Tooltip.Provider>
         </Controls.Content>
       </Controls.Root>
 
@@ -198,6 +243,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
       <Hotkey keys="ArrowDown" action="volumeStep" value={-0.1} />
       <Hotkey keys="m" action="toggleMuted" />
       <Hotkey keys="f" action="toggleFullscreen" />
+      <Hotkey keys="i" action="togglePictureInPicture" />
 
       <Gesture type="tap" action="togglePaused" pointer="mouse" />
       <Gesture type="tap" action="toggleControls" pointer="touch" />
