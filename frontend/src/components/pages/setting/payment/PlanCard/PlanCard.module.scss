@@ -22,6 +22,14 @@
     cursor: default;
   }
 
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+
   .name {
     display: flex;
     align-items: center;
