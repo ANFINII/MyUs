@@ -14,6 +14,7 @@ import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import Link from 'components/parts/Link'
+import CurrencyNotice from './CurrencyNotice'
 import CurrentBanner from './CurrentBanner'
 import style from './Payment.module.scss'
 import PlanCard from './PlanCard'
@@ -111,18 +112,7 @@ export default function Payment(props: Props): React.JSX.Element {
           {t('setting.payment.detail.open')}
         </button>
 
-        <p className={style.currency}>
-          {isPaid ? (
-            t('setting.payment.currencyBySubscription')
-          ) : (
-            <>
-              {t('setting.payment.currencyByCountry')}
-              <Link href="/setting/profile/edit" className={style.currency_link}>
-                {t('setting.payment.changeCountry')}
-              </Link>
-            </>
-          )}
-        </p>
+        <CurrencyNotice isPaid={isPaid} />
 
         {isCanceled && (
           <div className={style.actions}>
