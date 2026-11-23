@@ -112,7 +112,7 @@ export default function Payment(props: Props): React.JSX.Element {
           {t('setting.payment.detail.open')}
         </button>
 
-        <CurrencyNotice isPaid={isPaid} />
+        {!isPaid && <CurrencyNotice isPaid={isPaid} />}
 
         {isCanceled && (
           <div className={style.actions}>
