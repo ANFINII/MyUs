@@ -1,9 +1,17 @@
+import shutil
 from pathlib import Path
 from typing import Any
 from storages.backends.s3 import S3Storage
+from django.conf import settings
+from django.core import signing
 from django.core.files.storage import Storage, storages
 from .common import new_ulid
+from ..constants.upload import UPLOAD_TOKEN_EXPIRE, UPLOAD_URL_EXPIRE, MultipartUploadData, UploadPartData
 from ..enum.upload import ImageUpload, MediaUpload
+
+
+UPLOAD_TOKEN_SALT = "upload"
+UPLOAD_PART_SALT = "upload_part"
 
 
 def file_extension(filename: str) -> str:
@@ -117,3 +125,90 @@ def create_comic_page_url(path: str) -> str:
 
 def create_picture_image_url(path: str) -> str:
     return picture_storage().url(path)
+
+
+def multipart_dir(upload_id: str) -> Path:
+    return Path(settings.MEDIA_ROOT) / ".multipart" / upload_id
+
+
+def start_multipart_upload(path: str, content_type: str) -> str:
+    storage = storages["default"]
+    if isinstance(storage, S3Storage):
+        ret = storage.connection.meta.client.create_multipart_upload(Bucket=storage.bucket_name, Key=path, ContentType=content_type)
+        s3_upload_id: str = ret["UploadId"]
+        return s3_upload_id
+    upload_id = new_ulid()
+    multipart_dir(upload_id).mkdir(parents=True)
+    return upload_id
+
+
+def create_upload_part_url(path: str, upload_id: str, part_number: int) -> str:
+    storage = storages["default"]
+    if isinstance(storage, S3Storage):
+        params = {"Bucket": storage.bucket_name, "Key": path, "UploadId": upload_id, "PartNumber": part_number}
+        url: str = storage.connection.meta.client.generate_presigned_url("upload_part", Params=params, ExpiresIn=UPLOAD_URL_EXPIRE)
+        return url
+    token = signing.dumps([upload_id, part_number], salt=UPLOAD_PART_SALT)
+    return f"{settings.DOMAIN_URL}/upload/{token}"
+
+
+def complete_multipart_upload(path: str, upload_id: str, parts: list[UploadPartData]) -> None:
+    storage = storages["default"]
+    if isinstance(storage, S3Storage):
+        multipart = {"Parts": [{"PartNumber": p.part_number, "ETag": p.etag} for p in parts]}
+        storage.connection.meta.client.complete_multipart_upload(Bucket=storage.bucket_name, Key=path, UploadId=upload_id, MultipartUpload=multipart)
+        return
+    part_dir = multipart_dir(upload_id)
+    target = Path(storage.path(path))
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("wb") as out:
+        for part in sorted(parts, key=lambda p: p.part_number):
+            with (part_dir / str(part.part_number)).open("rb") as f:
+                shutil.copyfileobj(f, out)
+    shutil.rmtree(part_dir)
+
+
+def abort_multipart_upload(path: str, upload_id: str) -> None:
+    storage = storages["default"]
+    if isinstance(storage, S3Storage):
+        storage.connection.meta.client.abort_multipart_upload(Bucket=storage.bucket_name, Key=path, UploadId=upload_id)
+        return
+    shutil.rmtree(multipart_dir(upload_id), ignore_errors=True)
+
+
+def create_stored_file_source(path: str) -> str:
+    storage = storages["default"]
+    if isinstance(storage, S3Storage):
+        params = {"Bucket": storage.bucket_name, "Key": path}
+        url: str = storage.connection.meta.client.generate_presigned_url("get_object", Params=params, ExpiresIn=UPLOAD_URL_EXPIRE)
+        return url
+    return storage.path(path)
+
+
+def create_upload_token(data: MultipartUploadData) -> str:
+    return signing.dumps([data.path, data.upload_id, data.user_id], salt=UPLOAD_TOKEN_SALT)
+
+
+def read_upload_token(token: str) -> MultipartUploadData | None:
+    try:
+        path, upload_id, user_id = signing.loads(token, salt=UPLOAD_TOKEN_SALT, max_age=UPLOAD_TOKEN_EXPIRE)
+    except (signing.BadSignature, TypeError, ValueError):
+        return None
+    return MultipartUploadData(path=path, upload_id=upload_id, user_id=user_id)
+
+
+def get_uploaded_path(token: str, user_id: int) -> str:
+    data = read_upload_token(token)
+    if data is None or data.user_id != user_id:
+        return ""
+    if not storages["default"].exists(data.path):
+        return ""
+    return data.path
+
+
+def stored_file_size(path: str) -> int:
+    return storages["default"].size(path)
+
+
+def delete_stored_file(path: str) -> None:
+    storages["default"].delete(path)

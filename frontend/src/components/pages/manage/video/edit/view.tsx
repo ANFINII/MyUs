@@ -6,6 +6,7 @@ import { Channel } from 'types/internal/channel'
 import { VideoUpdateIn } from 'types/internal/media/input'
 import { Video } from 'types/internal/media/output'
 import { putManageVideo } from 'api/internal/manage/update'
+import { uploadVideo } from 'api/internal/manage/upload'
 import { EncodeStatus, Fetch, FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeLocal, datetimeISO } from 'utils/functions/datetime'
@@ -41,7 +42,10 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const { toast, handleToast } = useToast()
-  const [values, setValues] = useState<VideoUpdateIn>({ categoryUlid, title, content, publish, publishAt: datetimeISO(publishAt) })
+  const [values, setValues] = useState<VideoUpdateIn>({ categoryUlid, title, content, publish, publishAt: datetimeISO(publishAt), videoUpload: '' })
+  const [video, setVideo] = useState<File>()
+  const [isUploading, setIsUploading] = useState<boolean>(false)
+  const [percent, setPercent] = useState<number>(0)
 
   const isEncodeFailed = data.encodeStatus === EncodeStatus.Failed
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
@@ -52,15 +56,27 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleFile = (file: File) => setValues({ ...values, image: file })
-  const handleMovie = (file: File) => setValues({ ...values, video: file })
+  const handleMovie = (file: File) => setVideo(file)
   const handlePublish = () => setValues({ ...values, publish: !values.publish })
   const handlePublishAt = (publishAt: string) => setValues({ ...values, publishAt: datetimeISO(publishAt) })
 
   const handleForm = async () => {
-    const { categoryUlid, title, content, video } = values
+    const { categoryUlid, title, content } = values
     if (!validate(isEncodeFailed ? { categoryUlid, title, content, video } : { categoryUlid, title, content })) return
+    let videoUpload = ''
+    if (isEncodeFailed && video !== undefined) {
+      setPercent(0)
+      setIsUploading(true)
+      const uploadRet = await uploadVideo(video, data.channel.ulid, setPercent)
+      setIsUploading(false)
+      if (uploadRet.isErr()) {
+        handleToast(errorMessage(uploadRet.error, FetchError.Put), true)
+        return
+      }
+      videoUpload = uploadRet.value
+    }
     handleLoading(true)
-    const ret = await putManageVideo(data.ulid, values)
+    const ret = await putManageVideo(data.ulid, { ...values, videoUpload })
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Put), true)
@@ -71,7 +87,7 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      <Button color="green" size="s" name={t('manage.button.save')} loading={loading} onClick={handleForm} />
+      <Button color="green" size="s" name={isUploading ? t('manage.button.uploading', { percent }) : t('manage.button.save')} disabled={isUploading} loading={loading} onClick={handleForm} />
       <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
     </HStack>
   )

@@ -57,6 +57,9 @@ export const apiChannelSeries = (ulid: string) => base + `/media/series/channel/
 export const apiHome = base + '/media/home'
 
 export const apiVideos = base + '/media/video'
+export const apiVideoUpload = base + '/media/video/upload'
+export const apiVideoUploadPart = base + '/media/video/upload/part'
+export const apiVideoUploadComplete = base + '/media/video/upload/complete'
 export const apiVideo = (ulid: string) => base + `/media/video/${ulid}`
 
 export const apiAudios = base + '/media/audio'

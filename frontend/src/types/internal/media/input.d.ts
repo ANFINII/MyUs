@@ -11,7 +11,29 @@ export interface MediaIn {
 
 export interface VideoIn extends MediaIn {
   image?: File
-  video?: File
+  videoUpload: string
+}
+
+export interface VideoUploadIn {
+  channelUlid: string
+  filename: string
+  contentType: string
+  size: number
+}
+
+export interface VideoUploadPartIn {
+  token: string
+  partNumbers: number[]
+}
+
+export interface UploadPartIn {
+  partNumber: number
+  etag: string
+}
+
+export interface VideoUploadCompleteIn {
+  token: string
+  parts: UploadPartIn[]
 }
 
 export interface AudioIn extends MediaIn {
@@ -51,7 +73,7 @@ export interface MediaUpdateIn {
 
 export interface VideoUpdateIn extends MediaUpdateIn {
   image?: File
-  video?: File
+  videoUpload: string
 }
 
 export interface AudioUpdateIn extends MediaUpdateIn {

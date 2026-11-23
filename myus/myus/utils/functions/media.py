@@ -12,7 +12,7 @@ from ninja import UploadedFile
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
 from django.core.files.uploadedfile import TemporaryUploadedFile
-from .file import advertise_image_path, advertise_video_path, audios_path, avatar_path, comic_path, comic_storage, file_extension, hires_path, image_path, picture_path, picture_storage, private_storage, video_path
+from .file import advertise_image_path, advertise_video_path, audios_path, avatar_path, comic_path, comic_storage, create_stored_file_source, file_extension, hires_path, image_path, picture_path, picture_storage, private_storage, video_path
 from ..common.logger import log
 from ..common.result import Result, ValidationError
 from ..constants.upload import HIRES_EXTENSIONS, HIRES_FORMATS, HIRES_MAX_SIZE, IMAGE_EXTENSIONS, IMAGE_FORMATS, IMAGE_MAX_SIZE, AUDIO_EXTENSIONS, AUDIO_FORMATS, AUDIO_MAX_SIZE, VIDEO_EXTENSIONS, VIDEO_FORMATS, VIDEO_MAX_SIZE, PICTURE_THUMBNAIL_MAX_SIDE, PICTURE_THUMBNAIL_QUALITY, PictureUploadData, UploadRuleData
@@ -22,6 +22,8 @@ from ..enum.upload import ImageUpload, MediaUpload
 type UploadType = ImageUpload | MediaUpload
 
 PROBE_TIMEOUT = 60
+PROBE_LOCAL_PROTOCOLS = "file"
+PROBE_URL_PROTOCOLS = "file,http,https,tcp,tls,crypto"
 EXIF_ORIENTATION = 0x0112
 EXIF_ROTATED_ORIENTATIONS = {5, 6, 7, 8}
 JPEG_SOS = 0xDA
@@ -119,23 +121,30 @@ def is_media(file: UploadedFile, upload_type: MediaUpload) -> bool:
     return len(formats) > 0 and formats <= media_formats(upload_type)
 
 
-def probe_formats(path: str) -> set[str]:
+def is_stored_media(path: str, upload_type: MediaUpload) -> bool:
+    source = create_stored_file_source(path)
+    protocols = PROBE_URL_PROTOCOLS if source.startswith(("http://", "https://")) else PROBE_LOCAL_PROTOCOLS
+    formats = probe_formats(source, protocols)
+    return len(formats) > 0 and formats <= media_formats(upload_type)
+
+
+def probe_formats(path: str, protocols: str = PROBE_LOCAL_PROTOCOLS) -> set[str]:
     ffprobe_path = shutil.which("ffprobe") or "ffprobe"
-    cmd = [ffprobe_path, "-v", "error", "-protocol_whitelist", "file", "-show_entries", "format=format_name", "-of", "json", path]
+    cmd = [ffprobe_path, "-v", "error", "-protocol_whitelist", protocols, "-show_entries", "format=format_name", "-of", "json", path]
     try:
         result = subprocess.run(cmd, capture_output=True, text=True, timeout=PROBE_TIMEOUT)
     except (OSError, subprocess.TimeoutExpired) as e:
-        log.error("ffprobe failed", exc=e, path=path)
+        log.error("ffprobe failed", exc=e, path=path.split("?")[0])
         return set()
 
     if result.returncode != 0:
-        log.warning("ffprobe rejected", path=path, stderr=result.stderr)
+        log.warning("ffprobe rejected", path=path.split("?")[0], stderr=result.stderr)
         return set()
 
     try:
         format_name: str = json.loads(result.stdout)["format"]["format_name"]
     except (json.JSONDecodeError, KeyError, TypeError) as e:
-        log.warning("ffprobe output invalid", exc=e, path=path)
+        log.warning("ffprobe output invalid", exc=e, path=path.split("?")[0])
         return set()
     return set(format_name.split(","))
 

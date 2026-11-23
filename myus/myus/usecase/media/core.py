@@ -1,3 +1,4 @@
+import math
 from dataclasses import replace
 from datetime import datetime
 from ninja import UploadedFile
@@ -18,21 +19,22 @@ from myus.domain.media.video.interface import VideoInterface
 from myus.domain.payment.data import Money
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
-from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, ValidationError, WriteError
+from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, ValidateError, ValidationError, WriteError
+from myus.utils.constants.upload import UPLOAD_MAX_PART_COUNT, UPLOAD_MAX_PART_URLS, UPLOAD_PART_SIZE, MultipartUploadData
 from myus.utils.enum.media import CommentType, EncodeStatus, HomeSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.payment import ProductType
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
-from myus.utils.functions.file import create_comic_page_url, create_download_url, picture_storage, private_storage
+from myus.utils.functions.file import complete_multipart_upload, create_comic_page_url, create_download_url, create_upload_part_url, create_upload_token, delete_stored_file, file_extension, get_uploaded_path, picture_storage, private_storage, read_upload_token, start_multipart_upload, stored_file_size, video_path
 from myus.utils.functions.map import comment_type_no_map
-from myus.utils.functions.media import save_picture_thumbnail, save_picture_upload, save_upload, validate_uploads
+from myus.utils.functions.media import is_stored_media, save_picture_thumbnail, save_picture_upload, save_upload, upload_rule, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from ._convert import get_media_repository, home_sort_type, get_media_user_data, create_video_data, create_audio_data, create_blog_data, create_comic_data, create_picture_data, create_chat_data, save_read_data, convert_picture_upload
 from ..category._convert import get_category_data
 from ..channel.core import get_channel_data
 from ..comment._convert import get_comments_data
-from ..dto.media import MediaCreateDTO, HomeDTO, VideoDetailDTO, AudioDetailDTO, BlogDetailDTO, ComicDetailDTO, PictureDetailDTO, ChatDetailDTO, VideoCreateDTO, AudioCreateDTO, BlogCreateDTO, ComicCreateDTO, PictureCreateDTO, ChatCreateDTO
+from ..dto.media import MediaCreateDTO, HomeDTO, VideoDetailDTO, AudioDetailDTO, BlogDetailDTO, ComicDetailDTO, PictureDetailDTO, ChatDetailDTO, VideoCreateDTO, AudioCreateDTO, BlogCreateDTO, ComicCreateDTO, PictureCreateDTO, ChatCreateDTO, VideoUploadDTO, VideoUploadStartDTO, VideoUploadPartDTO, VideoUploadCompleteDTO
 from ..message._convert import get_messages_data
 from ..notification._convert import create_notification_data
 from ..payment._convert import get_product_data, get_product_purchase_ids_data, get_purchase_ids_data, get_seller_currency_data
@@ -40,10 +42,15 @@ from ..series._convert import get_media_series_data
 
 
 @Result.shield_exception()
-def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile, video: UploadedFile) -> Result[MediaCreateDTO, WriteError]:
-    upload_ret = validate_uploads([(video, MediaUpload.VIDEO), (image, ImageUpload.VIDEO)])
+def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Result[MediaCreateDTO, WriteError]:
+    upload_ret = validate_uploads([(image, ImageUpload.VIDEO)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
+
+    uploaded_path = get_uploaded_path(input.video_upload, user_id)
+    if uploaded_path == "":
+        log.warning("upload not found", user_id=user_id)
+        return Result.err(ValidationError("error.uploadFailed"))
 
     channel_ret = get_channel_data(input.channel_ulid)
     if channel_ret.is_err:
@@ -57,15 +64,13 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile, video
         log.warning("owner mismatch", channel_ulid=channel.ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.createFailed"))
 
-    video_path = save_upload(video, MediaUpload.VIDEO, channel.ulid)
-
     new_data = VideoData(
         id=0,
         ulid="",
         title=input.title,
         content=input.content,
         image=save_upload(image, ImageUpload.VIDEO, channel.ulid),
-        video=video_path,
+        video=uploaded_path,
         convert="",
         encode_status=EncodeStatus.ENCODING,
         read=0,
@@ -99,6 +104,73 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile, video
     obj = objs[0]
 
     return Result.ok(MediaCreateDTO(ulid=obj.ulid))
+
+
+@Result.shield_exception()
+def start_video_upload(user_id: int, input: VideoUploadDTO) -> Result[VideoUploadStartDTO, WriteError]:
+    rule = upload_rule(MediaUpload.VIDEO)
+    extension = file_extension(input.filename)
+    if extension not in rule.extensions or not input.content_type.startswith(rule.content_type_prefix):
+        log.warning("unsupported type", extension=extension, content_type=input.content_type)
+        return Result.err(ValidationError("error.fileTypeInvalid"))
+
+    if input.size <= 0 or input.size > rule.max_size:
+        log.warning("too large", size=input.size)
+        return Result.err(ValidationError("error.fileTooLarge"))
+
+    channel_ret = get_channel_data(input.channel_ulid)
+    if channel_ret.is_err:
+        return Result.err(channel_ret.err_value)
+
+    channel = channel_ret.ok_value
+    if channel is None:
+        return Result.err(NotFoundError("error.channelNotFound"))
+
+    if channel.owner_id != user_id:
+        log.warning("owner mismatch", channel_ulid=channel.ulid, user_id=user_id)
+        return Result.err(ForbiddenError("error.uploadFailed"))
+
+    path = video_path(MediaUpload.VIDEO, channel.ulid, extension)
+    upload_id = start_multipart_upload(path, input.content_type)
+    token = create_upload_token(MultipartUploadData(path=path, upload_id=upload_id, user_id=user_id))
+    part_count = math.ceil(input.size / UPLOAD_PART_SIZE)
+    return Result.ok(VideoUploadStartDTO(token=token, part_size=UPLOAD_PART_SIZE, part_count=part_count))
+
+
+@Result.shield_exception()
+def get_video_upload_part_urls(user_id: int, input: VideoUploadPartDTO) -> Result[list[str], ValidateError]:
+    data = read_upload_token(input.token)
+    if data is None or data.user_id != user_id:
+        log.warning("invalid token", user_id=user_id)
+        return Result.err(ValidationError("error.uploadFailed"))
+
+    if len(input.part_numbers) == 0 or len(input.part_numbers) > UPLOAD_MAX_PART_URLS or any(n < 1 or n > UPLOAD_MAX_PART_COUNT for n in input.part_numbers):
+        log.warning("invalid part numbers", user_id=user_id, count=len(input.part_numbers))
+        return Result.err(ValidationError("error.uploadFailed"))
+
+    return Result.ok([create_upload_part_url(data.path, data.upload_id, n) for n in input.part_numbers])
+
+
+@Result.shield_exception()
+def complete_video_upload(user_id: int, input: VideoUploadCompleteDTO) -> Result[None, ValidateError]:
+    data = read_upload_token(input.token)
+    if data is None or data.user_id != user_id:
+        log.warning("invalid token", user_id=user_id)
+        return Result.err(ValidationError("error.uploadFailed"))
+
+    complete_multipart_upload(data.path, data.upload_id, input.parts)
+    rule = upload_rule(MediaUpload.VIDEO)
+    if stored_file_size(data.path) > rule.max_size:
+        log.warning("too large", path=data.path)
+        delete_stored_file(data.path)
+        return Result.err(ValidationError("error.fileTooLarge"))
+
+    if not is_stored_media(data.path, MediaUpload.VIDEO):
+        log.warning("unsupported format", path=data.path)
+        delete_stored_file(data.path)
+        return Result.err(ValidationError("error.fileTypeInvalid"))
+
+    return Result.ok(None)
 
 
 @Result.shield_exception()

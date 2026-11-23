@@ -5,6 +5,7 @@ import { Category } from 'types/internal/category'
 import { Channel } from 'types/internal/channel'
 import { VideoIn } from 'types/internal/media/input'
 import { postVideoCreate } from 'api/internal/manage/create'
+import { uploadVideo } from 'api/internal/manage/upload'
 import { FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeLocal, datetimeISO } from 'utils/functions/datetime'
@@ -38,7 +39,10 @@ export default function VideoCreate(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const { toast, handleToast } = useToast()
-  const [values, setValues] = useState<VideoIn>({ channelUlid, categoryUlid: '', publish: true, publishAt: datetimeISO(), title: '', content: '' })
+  const [values, setValues] = useState<VideoIn>({ channelUlid, categoryUlid: '', publish: true, publishAt: datetimeISO(), title: '', content: '', videoUpload: '' })
+  const [video, setVideo] = useState<File>()
+  const [isUploading, setIsUploading] = useState<boolean>(false)
+  const [percent, setPercent] = useState<number>(0)
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -47,15 +51,23 @@ export default function VideoCreate(props: Props): React.JSX.Element {
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleFile = (file: File) => setValues({ ...values, image: file })
-  const handleMovie = (file: File) => setValues({ ...values, video: file })
+  const handleMovie = (file: File) => setVideo(file)
   const handlePublish = () => setValues({ ...values, publish: !values.publish })
   const handlePublishAt = (publishAt: string) => setValues({ ...values, publishAt: datetimeISO(publishAt) })
 
   const handleForm = async () => {
-    const { channelUlid, categoryUlid, title, content, image, video } = values
-    if (!validate({ channelUlid, categoryUlid, title, content, image, video })) return
+    const { channelUlid, categoryUlid, title, content, image } = values
+    if (!validate({ channelUlid, categoryUlid, title, content, image, video }) || video === undefined) return
+    setPercent(0)
+    setIsUploading(true)
+    const uploadRet = await uploadVideo(video, channelUlid, setPercent)
+    setIsUploading(false)
+    if (uploadRet.isErr()) {
+      handleToast(errorMessage(uploadRet.error, FetchError.Post), true)
+      return
+    }
     handleLoading(true)
-    const ret = await postVideoCreate(values)
+    const ret = await postVideoCreate({ ...values, videoUpload: uploadRet.value })
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
@@ -71,7 +83,7 @@ export default function VideoCreate(props: Props): React.JSX.Element {
       size="l"
       toast={toast}
       isFooter={false}
-      button={<Button color="green" size="s" name={t('manage.button.create')} loading={loading} onClick={handleForm} />}
+      button={<Button color="green" size="s" name={isUploading ? t('manage.button.uploading', { percent }) : t('manage.button.create')} disabled={isUploading} loading={loading} onClick={handleForm} />}
     >
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">

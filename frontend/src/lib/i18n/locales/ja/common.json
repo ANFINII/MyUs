@@ -81,6 +81,7 @@
     "deleteFailed": "削除に失敗しました",
     "fileTypeInvalid": "対応していないファイル形式です",
     "fileTooLarge": "ファイルサイズが大きすぎます",
+    "uploadFailed": "アップロードに失敗しました",
     "searchTagLimit": "検索タグは20個までです",
     "checkoutFailed": "決済セッションの作成に失敗しました",
     "cancelFailed": "解約処理に失敗しました。時間をおいて再度お試しください",
@@ -380,7 +381,8 @@
       "new": "新規作成",
       "create": "作成する",
       "save": "保存する",
-      "preview": "プレビュー"
+      "preview": "プレビュー",
+      "uploading": "アップロード中 {{percent}}%"
     },
     "deleteModal": {
       "title": "データの削除",

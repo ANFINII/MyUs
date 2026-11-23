@@ -9,6 +9,7 @@ from myus.domain.media.comic.data import ComicData
 from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.video.data import VideoData
 from myus.domain.payment.product.data import ProductData
+from myus.utils.constants.upload import UploadPartData
 from .comment import CommentDTO
 from .message import MessageDTO
 from .series import MediaSeriesDTO
@@ -114,6 +115,34 @@ class VideoCreateDTO:
     publish_at: datetime
     title: str
     content: str
+    video_upload: str
+
+
+@dataclass(frozen=True, slots=True)
+class VideoUploadDTO:
+    channel_ulid: str
+    filename: str
+    content_type: str
+    size: int
+
+
+@dataclass(frozen=True, slots=True)
+class VideoUploadStartDTO:
+    token: str
+    part_size: int
+    part_count: int
+
+
+@dataclass(frozen=True, slots=True)
+class VideoUploadPartDTO:
+    token: str
+    part_numbers: list[int]
+
+
+@dataclass(frozen=True, slots=True)
+class VideoUploadCompleteDTO:
+    token: str
+    parts: list[UploadPartData]
 
 
 @dataclass(frozen=True, slots=True)
@@ -179,6 +208,7 @@ class VideoUpdateDTO:
     content: str
     publish: bool
     publish_at: datetime
+    video_upload: str
 
 
 @dataclass(frozen=True, slots=True)

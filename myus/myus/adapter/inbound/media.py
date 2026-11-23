@@ -13,15 +13,17 @@ from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.video.data import VideoData
 from myus.domain.payment.product.data import ProductData
 from myus.usecase.dto.comment import CommentDTO, ReplyDTO
-from myus.usecase.dto.media import VideoCreateDTO, AudioCreateDTO, BlogCreateDTO, ComicCreateDTO, PictureCreateDTO, ChatCreateDTO
+from myus.usecase.dto.media import VideoCreateDTO, AudioCreateDTO, BlogCreateDTO, ComicCreateDTO, PictureCreateDTO, ChatCreateDTO, VideoUploadDTO, VideoUploadPartDTO, VideoUploadCompleteDTO
 from myus.usecase.dto.message import MessageDTO
 from myus.usecase.dto.user import AuthorDTO, MediaUserDTO
 from myus.usecase.media.core import create_video, create_audio, create_blog, create_comic, create_picture, create_chat
 from myus.usecase.media.core import get_home, get_videos, get_audios, get_blogs, get_comics, get_pictures, get_chats
 from myus.usecase.media.core import get_video_detail, get_audio_detail, get_hires_url, get_blog_detail, get_comic_detail, get_picture_detail, get_picture_url, get_chat_detail
 from myus.usecase.media.core import increment_media_read
+from myus.usecase.media.core import start_video_upload, get_video_upload_part_urls, complete_video_upload
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
+from myus.utils.constants.upload import UploadPartData
 from myus.utils.enum.media import HomeSort
 from myus.utils.functions.common import create_url, get_client_ip
 from myus.utils.functions.file import create_comic_page_url, create_picture_image_url
@@ -29,8 +31,8 @@ from .auth import auth_check
 from .schema.channel import ChannelOut
 from .schema.comment import CommentOut, ReplyOut
 from .schema.common import ErrorOut, ErrorType, Limit, Offset
-from .schema.media.input import VideoIn, AudioIn, BlogIn, ComicIn, PictureIn, ChatIn, MediaReadIn
-from .schema.media.output import HomeOut, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut, MediaCreateOut, MediaReadOut, HiresOut, HiresUrlOut, ComicPageOut, PictureImageOut, PictureUrlOut, HashtagOut
+from .schema.media.input import VideoIn, AudioIn, BlogIn, ComicIn, PictureIn, ChatIn, MediaReadIn, VideoUploadIn, VideoUploadPartIn, VideoUploadCompleteIn
+from .schema.media.output import HomeOut, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut, MediaCreateOut, VideoUploadOut, VideoUploadPartOut, MediaReadOut, HiresOut, HiresUrlOut, ComicPageOut, PictureImageOut, PictureUrlOut, HashtagOut
 from .schema.media.output import VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut
 from .schema.media.output import VideoDetailOut, AudioDetailOut, BlogDetailOut, ComicDetailOut, PictureDetailOut, ChatDetailOut
 from .schema.media.output import VideoDetailsOut, AudioDetailsOut, BlogDetailsOut, ComicDetailsOut, PictureDetailsOut, ChatDetailsOut
@@ -78,9 +80,8 @@ class VideoAPI:
         request: HttpRequest,
         input: VideoIn = Form(...),
         image: UploadedFile = File(...),
-        video: UploadedFile = File(...),
     ):
-        log.info("request", input=input, image=image, video=video)
+        log.info("request", input=input, image=image)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -91,7 +92,7 @@ class VideoAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = VideoCreateDTO(**input.model_dump())
-        obj_ret = create_video(user_id=user_id, input=dto, image=image, video=video)
+        obj_ret = create_video(user_id=user_id, input=dto, image=image)
         if obj_ret.is_err:
             message = obj_ret.err_value.message
             match obj_ret.err_value:
@@ -109,6 +110,94 @@ class VideoAPI:
         obj = obj_ret.ok_value
         data = MediaCreateOut(ulid=obj.ulid)
         return 200, data
+
+    @staticmethod
+    @router.post("/upload", response={200: VideoUploadOut, 400: ErrorOut, 500: ErrorOut})
+    def upload(request: HttpRequest, input: VideoUploadIn):
+        log.info("request", input=input)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        dto = VideoUploadDTO(**input.model_dump())
+        ret = start_video_upload(user_id, dto)
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        upload = ret.ok_value
+        return 200, VideoUploadOut(token=upload.token, part_size=upload.part_size, part_count=upload.part_count)
+
+    @staticmethod
+    @router.post("/upload/part", response={200: VideoUploadPartOut, 400: ErrorOut, 500: ErrorOut})
+    def upload_part(request: HttpRequest, input: VideoUploadPartIn):
+        log.info("request", part_numbers=input.part_numbers)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        dto = VideoUploadPartDTO(token=input.token, part_numbers=input.part_numbers)
+        ret = get_video_upload_part_urls(user_id, dto)
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        urls = ret.ok_value
+        return 200, VideoUploadPartOut(urls=urls)
+
+    @staticmethod
+    @router.post("/upload/complete", response={200: None, 400: ErrorOut, 500: ErrorOut})
+    def upload_complete(request: HttpRequest, input: VideoUploadCompleteIn):
+        log.info("request", part_count=len(input.parts))
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        parts = [UploadPartData(part_number=p.part_number, etag=p.etag) for p in input.parts]
+        dto = VideoUploadCompleteDTO(token=input.token, parts=parts)
+        ret = complete_video_upload(user_id, dto)
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        return 200, None
 
     @staticmethod
     @router.get("", response={200: VideoListOut, 500: ErrorOut})
