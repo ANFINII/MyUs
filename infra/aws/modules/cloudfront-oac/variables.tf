@@ -40,6 +40,12 @@ variable "is_spa" {
   default     = false
 }
 
+variable "cors_allowed_origins" {
+  description = "ブラウザから署名付き URL で S3 に PUT してよいオリジン。空のときは CORS を付けない"
+  type        = list(string)
+  default     = []
+}
+
 variable "noncurrent_version_expiration_days" {
   description = "上書き・削除された古いバージョンを残す日数"
   type        = number
