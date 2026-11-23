@@ -624,6 +624,7 @@
         "playlist": "Create playlists",
         "series": "Create series",
         "basic": "Basic features",
+        "mediaPost": "Post all media",
         "withAds": "Includes ads",
         "videoUpload": "Video upload"
       },
@@ -631,7 +632,8 @@
         "open": "Compare plans in detail",
         "title": "Plan comparison",
         "name": {
-          "basic": "Basic features & posting all media",
+          "basic": "Basic features",
+          "mediaPost": "Post all media",
           "videoUpload": "Video upload",
           "series": "Series",
           "playlist": "Playlists",
@@ -641,7 +643,8 @@
           "longHires": "Sell Hi-Res over 1 hour"
         },
         "description": {
-          "basic": "Post videos, audio, blogs, comics, pictures, and chats, comment, follow, and more. Available on the Free plan too.",
+          "basic": "Comments, follows, likes, notifications, and more. Available on the Free plan too.",
+          "mediaPost": "Post videos, audio, blogs, comics, pictures, and chats. Available on the Free plan too.",
           "videoUpload": "The maximum file size you can upload for one video.",
           "series": "Group posts of the same type in a channel into a series, so viewers can watch them in your order.",
           "playlist": "Collect your favorite audio into playlists and play them in a row.",

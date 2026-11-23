@@ -5,6 +5,7 @@ export const plans: Plan[] = [
     name: 'Basic',
     features: [
       { key: 'basic', isDetailOnly: true },
+      { key: 'mediaPost', isDetailOnly: true },
       { key: 'videoUpload', value: '10GB', isDetailOnly: true },
       { key: 'series' },
       { key: 'playlist' },
@@ -15,6 +16,7 @@ export const plans: Plan[] = [
     name: 'Standard',
     features: [
       { key: 'basic', isDetailOnly: true },
+      { key: 'mediaPost', isDetailOnly: true },
       { key: 'videoUpload', value: '20GB', isDetailOnly: true },
       { key: 'series' },
       { key: 'playlist' },
@@ -27,6 +29,7 @@ export const plans: Plan[] = [
     name: 'Premium',
     features: [
       { key: 'basic', isDetailOnly: true },
+      { key: 'mediaPost', isDetailOnly: true },
       { key: 'videoUpload', value: '30GB', isDetailOnly: true },
       { key: 'series' },
       { key: 'playlist' },
@@ -38,6 +41,6 @@ export const plans: Plan[] = [
   },
   {
     name: 'Free',
-    features: [{ key: 'basic' }, { key: 'withAds' }, { key: 'videoUpload', value: '5GB', isDetailOnly: true }],
+    features: [{ key: 'basic' }, { key: 'mediaPost', isDetailOnly: true }, { key: 'withAds' }, { key: 'videoUpload', value: '5GB', isDetailOnly: true }],
   },
 ]
