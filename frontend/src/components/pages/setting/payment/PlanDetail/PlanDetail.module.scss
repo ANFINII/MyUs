@@ -1,0 +1,55 @@
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  .table_box {
+    overflow-x: auto;
+  }
+
+  .table {
+    width: 100%;
+    min-width: 480px;
+    font-size: 13px;
+    text-align: center;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: 10px;
+      border-bottom: 1px solid rgb(230, 230, 230);
+    }
+
+    thead th {
+      font-weight: bold;
+    }
+
+    tbody th {
+      font-weight: normal;
+      text-align: left;
+    }
+  }
+
+  .notes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    font-size: 13px;
+
+    .note {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+
+      dt {
+        font-weight: bold;
+      }
+
+      dd {
+        margin: 0;
+        color: rgb(100, 100, 100);
+      }
+    }
+  }
+}

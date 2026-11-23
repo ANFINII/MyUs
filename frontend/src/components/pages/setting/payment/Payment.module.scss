@@ -17,6 +17,20 @@
     gap: 12px;
   }
 
+  .detail_button {
+    align-self: center;
+    padding: 0;
+    font-size: 13px;
+    color: rgb(30, 90, 180);
+    border: none;
+    background: none;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
   .currency {
     display: flex;
     flex-wrap: wrap;
