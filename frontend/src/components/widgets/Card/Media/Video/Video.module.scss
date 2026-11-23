@@ -1,4 +1,13 @@
 .card {
   width: 312px;
   cursor: pointer;
+
+  .video {
+    display: block;
+    width: 312px;
+    height: 176px;
+    object-fit: cover;
+    border-radius: 9px 9px 0 0;
+    background: rgb(0, 0, 0);
+  }
 }

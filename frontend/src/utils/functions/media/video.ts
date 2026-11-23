@@ -1,6 +1,11 @@
+import { SceneThumbnail } from 'types/internal/media/common'
+
 const RESUME_KEY = 'video_resume'
 const RESUME_MAX_COUNT = 50
 const SCENE_MAX_COUNT = 100
+const SCENE_COLUMNS = 10
+const SCENE_WIDTH = 160
+const SCENE_HEIGHT = 90
 const MASTER_SUFFIX = '_master.m3u8'
 
 const readResumeTimes = (): Record<string, number> => {
@@ -47,3 +52,16 @@ export const sceneUrl = (video: string): string => (video.endsWith(MASTER_SUFFIX
 export const sceneInterval = (duration: number): number => Math.max(1, Math.ceil(duration / SCENE_MAX_COUNT))
 
 export const sceneCount = (duration: number): number => Math.min(SCENE_MAX_COUNT, Math.ceil(duration / sceneInterval(duration)))
+
+export const sceneThumbnails = (scene: string, duration: number): SceneThumbnail[] => {
+  if (scene === '' || duration <= 0) return []
+  const interval = sceneInterval(duration)
+  return Array.from({ length: sceneCount(duration) }, (_, index) => ({
+    url: scene,
+    startTime: index * interval,
+    endTime: (index + 1) * interval,
+    width: SCENE_WIDTH,
+    height: SCENE_HEIGHT,
+    coords: { x: (index % SCENE_COLUMNS) * SCENE_WIDTH, y: Math.floor(index / SCENE_COLUMNS) * SCENE_HEIGHT },
+  }))
+}

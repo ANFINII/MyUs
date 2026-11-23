@@ -4,7 +4,6 @@ import { globalAdvertisesQuery } from 'lib/query/options'
 import { Advertise } from 'types/internal/advertise'
 import { VideoDetailOut } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
-import { SKIP_SECONDS } from 'utils/functions/media/common'
 import { sceneUrl } from 'utils/functions/media/video'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
@@ -14,7 +13,7 @@ import AdvertiseVideo from 'components/widgets/AdvertiseVideo'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
 
-const VideoJS = lazy(() => import('components/widgets/Video/videojs'))
+const VideoPlayer = lazy(() => import('components/widgets/Video'))
 
 interface Props {
   data: VideoDetailOut
@@ -44,36 +43,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
               <AdvertiseVideo item={advertise} onEnd={handleAdvertiseEnd} />
             ) : (
               <Suspense fallback={<ExImage src={image} />}>
-                <VideoJS
-                  ulid={other.ulid}
-                  scene={sceneUrl(video)}
-                  options={{
-                    src: video,
-                    poster: image,
-                    autoplay: isAutoplay,
-                    controls: true,
-                    loop: false,
-                    preload: 'auto',
-                    controlBar: {
-                      playToggle: true,
-                      skipButtons: { backward: SKIP_SECONDS, forward: SKIP_SECONDS },
-                      currentTimeDisplay: true,
-                      timeDivider: true,
-                      durationDisplay: true,
-                      remainingTimeDisplay: false,
-                      customControlSpacer: true,
-                      chaptersButton: false,
-                      descriptionsButton: false,
-                      subsCapsButton: false,
-                      audioTrackButton: false,
-                      fullscreenToggle: true,
-                    },
-                    playbackRates: [0.5, 0.75, 1, 1.25, 1.5, 2],
-                    loadingSpinner: true,
-                    bigPlayButton: true,
-                    errorDisplay: true,
-                  }}
-                />
+                <VideoPlayer src={video} poster={image} ulid={other.ulid} scene={sceneUrl(video)} autoPlay={isAutoplay} />
               </Suspense>
             )}
           </div>

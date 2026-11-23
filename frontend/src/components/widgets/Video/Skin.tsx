@@ -1,0 +1,215 @@
+import { SyntheticEvent, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import {
+  BufferingIndicator,
+  Container,
+  Controls,
+  ErrorDialog,
+  FullscreenButton,
+  Gesture,
+  Hotkey,
+  MuteButton,
+  PlayButton,
+  SeekButton,
+  SeekIndicator,
+  Slider,
+  Time,
+  TimeSlider,
+  VolumeSlider,
+} from '@videojs/react'
+import { FullscreenEnterIcon, FullscreenExitIcon, VolumeHighIcon, VolumeLowIcon, VolumeOffIcon } from '@videojs/react/icons'
+import { HlsJsVideo } from '@videojs/react/media/hlsjs-video'
+import { formatTime } from 'utils/functions/datetime'
+import { SKIP_SECONDS, getVolume, saveVolume } from 'utils/functions/media/common'
+import { clearResumeTime, getResumeTime, saveResumeTime, sceneThumbnails } from 'utils/functions/media/video'
+import IconSkip from 'components/parts/Icon/Skip'
+import VideoSettingsMenu from './SettingsMenu'
+import style from './Video.module.scss'
+import { usePlayer } from './player'
+
+const RESUME_MIN_SECONDS = 10
+const RESUME_SAVE_SECONDS = 5
+
+interface Props {
+  src: string
+  poster: string
+  ulid: string
+  scene: string
+  autoPlay: boolean
+}
+
+export default function VideoSkin(props: Props): React.JSX.Element {
+  const { src, poster, ulid, scene, autoPlay } = props
+
+  const { t } = useTranslation()
+  const store = usePlayer()
+  const duration = usePlayer((s) => s.duration)
+  const [resumeTime, setResumeTime] = useState<number>(0)
+  const savedTimeRef = useRef<number>(0)
+
+  const thumbnails = sceneThumbnails(scene, duration)
+
+  const handleLoadedMetadata = (e: SyntheticEvent<HTMLVideoElement>) => {
+    const media = e.currentTarget
+    media.volume = getVolume()
+    const time = getResumeTime(ulid)
+    if (time >= RESUME_MIN_SECONDS && time <= media.duration - RESUME_MIN_SECONDS) setResumeTime(time)
+  }
+
+  const handleVolumeChange = (e: SyntheticEvent<HTMLVideoElement>) => saveVolume(e.currentTarget.volume)
+
+  const handleTimeUpdate = (e: SyntheticEvent<HTMLVideoElement>) => {
+    const current = e.currentTarget.currentTime
+    if (resumeTime > 0 && current >= resumeTime) setResumeTime(0)
+    if (Math.abs(current - savedTimeRef.current) < RESUME_SAVE_SECONDS) return
+    savedTimeRef.current = current
+    if (current >= RESUME_MIN_SECONDS) saveResumeTime(ulid, current)
+  }
+
+  const handlePause = (e: SyntheticEvent<HTMLVideoElement>) => {
+    const current = e.currentTarget.currentTime
+    if (current >= RESUME_MIN_SECONDS) saveResumeTime(ulid, current)
+  }
+
+  const handleEnded = () => clearResumeTime(ulid)
+
+  const handleResume = async () => {
+    const time = resumeTime
+    setResumeTime(0)
+    await store.seek(time)
+    await store.play()
+  }
+
+  const handleResumeClose = () => setResumeTime(0)
+
+  return (
+    <Container className={style.player}>
+      <HlsJsVideo
+        src={src}
+        poster={poster}
+        autoPlay={autoPlay}
+        preload="auto"
+        playsInline
+        crossOrigin="anonymous"
+        className={style.media}
+        onLoadedMetadata={handleLoadedMetadata}
+        onVolumeChange={handleVolumeChange}
+        onTimeUpdate={handleTimeUpdate}
+        onPause={handlePause}
+        onEnded={handleEnded}
+      />
+
+      <BufferingIndicator className={style.buffering} />
+
+      <PlayButton className={style.big_play} render={(props) => <button {...props} />} />
+
+      <SeekIndicator.Root className={style.seek_indicator} aria-hidden="true">
+        <SeekIndicator.Value />
+      </SeekIndicator.Root>
+
+      {resumeTime > 0 && (
+        <div className={style.resume}>
+          <span>{t('video.resumeMessage', { time: formatTime(resumeTime) })}</span>
+          <button type="button" className={style.resume_play} onClick={handleResume}>
+            {t('video.resumePlay')}
+          </button>
+          <button type="button" className={style.resume_close} aria-label={t('video.close')} onClick={handleResumeClose}>
+            ×
+          </button>
+        </div>
+      )}
+
+      <Controls.Root>
+        <Controls.Content className={style.content}>
+          <TimeSlider.Root className={style.time_slider}>
+            <TimeSlider.Track className={style.track}>
+              <TimeSlider.Buffer className={style.buffer} />
+              <TimeSlider.Fill className={style.fill} />
+            </TimeSlider.Track>
+            <TimeSlider.Preview className={style.preview}>
+              {thumbnails.length > 0 && (
+                <Slider.Thumbnail.Root thumbnails={thumbnails} className={style.thumbnail}>
+                  <Slider.Thumbnail.Image crossOrigin="anonymous" />
+                </Slider.Thumbnail.Root>
+              )}
+              <TimeSlider.Value type="pointer" className={style.pointer_time} />
+            </TimeSlider.Preview>
+          </TimeSlider.Root>
+
+          <Controls.Group className={style.row}>
+            <PlayButton className={style.play} render={(props) => <button {...props} />} />
+            <SeekButton
+              seconds={-SKIP_SECONDS}
+              className={style.button}
+              render={(props) => (
+                <button {...props}>
+                  <IconSkip size="20" type="back" />
+                </button>
+              )}
+            />
+            <SeekButton
+              seconds={SKIP_SECONDS}
+              className={style.button}
+              render={(props) => (
+                <button {...props}>
+                  <IconSkip size="20" type="forward" />
+                </button>
+              )}
+            />
+            <div className={style.volume}>
+              <MuteButton
+                className={style.button}
+                render={(props, state) => (
+                  <button {...props}>
+                    {state.volumeLevel === 'off' && <VolumeOffIcon />}
+                    {(state.volumeLevel === 'low' || state.volumeLevel === 'medium') && <VolumeLowIcon />}
+                    {state.volumeLevel === 'high' && <VolumeHighIcon />}
+                  </button>
+                )}
+              />
+              <VolumeSlider.Root className={style.volume_slider}>
+                <VolumeSlider.Track className={style.volume_track}>
+                  <VolumeSlider.Fill className={style.volume_fill} />
+                </VolumeSlider.Track>
+              </VolumeSlider.Root>
+            </div>
+            <span className={style.time}>
+              <Time.Value type="current" />
+              <span>/</span>
+              <Time.Value type="duration" />
+            </span>
+            <span className={style.spacer} />
+            <VideoSettingsMenu />
+            <FullscreenButton
+              className={style.button}
+              render={(props, state) => <button {...props}>{state.fullscreen ? <FullscreenExitIcon /> : <FullscreenEnterIcon />}</button>}
+            />
+          </Controls.Group>
+        </Controls.Content>
+      </Controls.Root>
+
+      <Hotkey keys="Space" action="togglePaused" />
+      <Hotkey keys="k" action="togglePaused" />
+      <Hotkey keys="ArrowLeft" action="seekStep" value={-SKIP_SECONDS} />
+      <Hotkey keys="j" action="seekStep" value={-SKIP_SECONDS} />
+      <Hotkey keys="ArrowRight" action="seekStep" value={SKIP_SECONDS} />
+      <Hotkey keys="l" action="seekStep" value={SKIP_SECONDS} />
+      <Hotkey keys="ArrowUp" action="volumeStep" value={0.1} />
+      <Hotkey keys="ArrowDown" action="volumeStep" value={-0.1} />
+      <Hotkey keys="m" action="toggleMuted" />
+      <Hotkey keys="f" action="toggleFullscreen" />
+
+      <Gesture type="tap" action="togglePaused" pointer="mouse" />
+      <Gesture type="tap" action="toggleControls" pointer="touch" />
+      <Gesture type="doubletap" action="seekStep" value={-SKIP_SECONDS} region="left" />
+      <Gesture type="doubletap" action="seekStep" value={SKIP_SECONDS} region="right" />
+
+      <ErrorDialog.Root>
+        <ErrorDialog.Popup className={style.error}>
+          <ErrorDialog.Title />
+          <ErrorDialog.Description />
+        </ErrorDialog.Popup>
+      </ErrorDialog.Root>
+    </Container>
+  )
+}
