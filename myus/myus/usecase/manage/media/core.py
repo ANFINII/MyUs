@@ -27,6 +27,7 @@ from myus.utils.enum.notification import NotificationObjectType, NotificationTyp
 from myus.utils.enum.payment import ProductType
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
+from myus.utils.functions.file import get_uploaded_path
 from myus.utils.functions.convert.audio_converter import probe_audio
 from myus.utils.functions.media import probe_upload, save_picture_thumbnail, save_picture_upload, save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
@@ -94,8 +95,8 @@ def get_manage_video(user_id: int, ulid: str) -> Result[VideoData, FindError]:
 
 
 @Result.shield_exception()
-def update_manage_video(user_id: int, ulid: str, input: VideoUpdateDTO, image: UploadedFile | None = None, video: UploadedFile | None = None) -> Result[None, WriteError]:
-    upload_ret = validate_uploads([(image, ImageUpload.VIDEO), (video, MediaUpload.VIDEO)])
+def update_manage_video(user_id: int, ulid: str, input: VideoUpdateDTO, image: UploadedFile | None = None) -> Result[None, WriteError]:
+    upload_ret = validate_uploads([(image, ImageUpload.VIDEO)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
 
@@ -123,11 +124,15 @@ def update_manage_video(user_id: int, ulid: str, input: VideoUpdateDTO, image: U
     update_data = replace(obj, title=input.title, content=input.content, publish=input.publish, publish_at=input.publish_at)
     if image is not None:
         update_data = replace(update_data, image=save_upload(image, ImageUpload.VIDEO, obj.channel.ulid))
-    if video is not None:
+    if input.video_upload != "":
         if obj.encode_status != EncodeStatus.FAILED:
             log.warning("not encode failed", ulid=ulid)
             return Result.err(ValidationError("error.saveFailed"))
-        update_data = replace(update_data, video=save_upload(video, MediaUpload.VIDEO, obj.channel.ulid), convert="", encode_status=EncodeStatus.ENCODING)
+        uploaded_path = get_uploaded_path(input.video_upload, user_id)
+        if uploaded_path == "":
+            log.warning("upload not found", ulid=ulid, user_id=user_id)
+            return Result.err(ValidationError("error.uploadFailed"))
+        update_data = replace(update_data, video=uploaded_path, convert="", encode_status=EncodeStatus.ENCODING)
 
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:

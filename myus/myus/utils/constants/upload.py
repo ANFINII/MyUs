@@ -15,6 +15,11 @@ PICTURE_THUMBNAIL_QUALITY = 90
 VIDEO_MAX_SIZE = 5 * 1024 * 1024 * 1024
 AUDIO_MAX_SIZE = 500 * 1024 * 1024
 HIRES_MAX_SIZE = 1024 * 1024 * 1024
+UPLOAD_PART_SIZE = 100 * 1024 * 1024
+UPLOAD_MAX_PART_COUNT = 10000
+UPLOAD_MAX_PART_URLS = 50
+UPLOAD_URL_EXPIRE = 60 * 60
+UPLOAD_TOKEN_EXPIRE = 24 * 60 * 60
 
 
 @dataclass(frozen=True, slots=True)
@@ -30,3 +35,16 @@ class PictureUploadData:
     width: int
     height: int
     format: str
+
+
+@dataclass(frozen=True, slots=True)
+class MultipartUploadData:
+    path: str
+    upload_id: str
+    user_id: int
+
+
+@dataclass(frozen=True, slots=True)
+class UploadPartData:
+    part_number: int
+    etag: str

@@ -4,11 +4,15 @@ from myus.utils.enum.user import PlanName
 from .data import Money
 
 
+GB = 1024 * 1024 * 1024
+
+
 @dataclass(frozen=True, slots=True)
 class Plan:
     name: str
     prices: list[Money]
     max_advertise: int
+    max_video_size: int
     is_playlist: bool
     is_series: bool
     is_hide_global_advertise: bool
@@ -22,6 +26,7 @@ PLANS = [
         name=PlanName.FREE,
         prices=[Money(amount=0, currency=Currency.JPY), Money(amount=0, currency=Currency.USD)],
         max_advertise=0,
+        max_video_size=5 * GB,
         is_playlist=False,
         is_series=False,
         is_hide_global_advertise=False,
@@ -33,6 +38,7 @@ PLANS = [
         name=PlanName.BASIC,
         prices=[Money(amount=550, currency=Currency.JPY), Money(amount=400, currency=Currency.USD)],
         max_advertise=1,
+        max_video_size=10 * GB,
         is_playlist=True,
         is_series=True,
         is_hide_global_advertise=False,
@@ -44,6 +50,7 @@ PLANS = [
         name=PlanName.STANDARD,
         prices=[Money(amount=1100, currency=Currency.JPY), Money(amount=800, currency=Currency.USD)],
         max_advertise=2,
+        max_video_size=20 * GB,
         is_playlist=True,
         is_series=True,
         is_hide_global_advertise=True,
@@ -55,6 +62,7 @@ PLANS = [
         name=PlanName.PREMIUM,
         prices=[Money(amount=1650, currency=Currency.JPY), Money(amount=1200, currency=Currency.USD)],
         max_advertise=3,
+        max_video_size=30 * GB,
         is_playlist=True,
         is_series=True,
         is_hide_global_advertise=True,
@@ -66,6 +74,7 @@ PLANS = [
         name=PlanName.ULTIMATE,
         prices=[Money(amount=3300, currency=Currency.JPY), Money(amount=2400, currency=Currency.USD)],
         max_advertise=4,
+        max_video_size=30 * GB,
         is_playlist=True,
         is_series=True,
         is_hide_global_advertise=True,

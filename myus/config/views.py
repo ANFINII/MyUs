@@ -1,3 +1,4 @@
+import hashlib
 import mimetypes
 import re
 from pathlib import Path
@@ -5,7 +6,13 @@ from django.conf import settings
 from django.core import signing
 from django.core.files.storage import storages
 from django.http import FileResponse, HttpRequest, HttpResponse, HttpResponseBase
+from django.views.decorators.csrf import csrf_exempt
 from config.storages import PRIVATE_URL_SALT
+from myus.utils.constants.upload import UPLOAD_URL_EXPIRE
+from myus.utils.functions.file import UPLOAD_PART_SALT, multipart_dir
+
+
+UPLOAD_CHUNK_SIZE = 1024 * 1024
 
 
 def serve_media(request: HttpRequest, path: str) -> HttpResponseBase:
@@ -62,6 +69,33 @@ def serve_private(request: HttpRequest, token: str) -> HttpResponseBase:
         return HttpResponse(status=404)
 
     return FileResponse(storage.open(name, "rb"), as_attachment=True, filename=Path(name).name)
+
+
+@csrf_exempt
+def upload_part(request: HttpRequest, token: str) -> HttpResponseBase:
+    """署名付きURLで分割のアップロードの1つを受け取る"""
+
+    if request.method != "PUT":
+        return HttpResponse(status=405)
+
+    try:
+        upload_id, part_number = signing.loads(token, salt=UPLOAD_PART_SALT, max_age=UPLOAD_URL_EXPIRE)
+    except signing.BadSignature:
+        return HttpResponse(status=403)
+
+    part_dir = multipart_dir(upload_id)
+    if not part_dir.is_dir():
+        return HttpResponse(status=404)
+
+    digest = hashlib.md5(usedforsecurity=False)
+    with (part_dir / str(part_number)).open("wb") as f:
+        while chunk := request.read(UPLOAD_CHUNK_SIZE):
+            f.write(chunk)
+            digest.update(chunk)
+
+    response = HttpResponse(status=200)
+    response["ETag"] = f'"{digest.hexdigest()}"'
+    return response
 
 
 def _parse_range(header: str, file_size: int) -> tuple[int, int] | None:

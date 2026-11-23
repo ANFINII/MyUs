@@ -11,6 +11,29 @@ class VideoIn(BaseModel):
     publish_at: datetime
     title: Title
     content: str
+    video_upload: str
+
+
+class VideoUploadIn(BaseModel):
+    channel_ulid: str
+    filename: str
+    content_type: str
+    size: int
+
+
+class VideoUploadPartIn(BaseModel):
+    token: str
+    part_numbers: list[int]
+
+
+class UploadPartIn(BaseModel):
+    part_number: int
+    etag: str
+
+
+class VideoUploadCompleteIn(BaseModel):
+    token: str
+    parts: list[UploadPartIn]
 
 
 class AudioIn(BaseModel):
@@ -70,6 +93,7 @@ class VideoUpdateIn(BaseModel):
     content: str
     publish: bool
     publish_at: datetime
+    video_upload: str
 
 
 class AudioUpdateIn(BaseModel):

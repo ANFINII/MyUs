@@ -213,6 +213,16 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
   - 続きから再生：見た位置を5秒ごとと一時停止のときにブラウザに保存し、次に開いたときに知らせを出す。10秒より前と、終わりの10秒は保存しない。最後まで見たら消す。保存は動画50本まで。保存する関数は `utils/functions/media/video.ts` にある
 - 検索対応
 
+動画のファイルは API を通さず、ブラウザから保存先に分けて直接上げる。API の CloudFront の待ち時間と、1回で S3 に送れる 5GB の上限を超えるため。
+
+1. `POST /media/video/upload`：持ち主・拡張子と、大きさがプランの上限を超えないかを確かめ、分割のアップロードを始める。保存先と ID を署名した札（`token`）・1つの大きさ・数を返す
+2. `POST /media/video/upload/part`：番号ごとに、1時間だけ使える PUT の URL を返す。EC2 のロールの鍵が数時間で切れるので、FE は送る直前に10個ずつ取る
+3. FE は 100MB ずつ3つ並べて PUT し、返ってきた `ETag` を集める。送った量をボタンに出す
+4. `POST /media/video/upload/complete`：分割をまとめ、本当の大きさと ffprobe で中身を確かめる。だめなら消して `error.fileTooLarge`・`error.fileTypeInvalid`
+5. 作成と編集の API には、ファイルの代わりに札を `video_upload` で渡す。札の持ち主と、保存先にファイルがあるかを確かめる
+
+本番は S3 のマルチパートのアップロード。開発は、DEBUG のときだけの `upload_part` が `MEDIA_ROOT/.multipart/` に部分を受け取り、終えるときにつなげる。処理は `utils/functions/file.py` の `start_multipart_upload` などで、`S3Storage` かどうかで分ける。途中でやめた分割は、S3 の設定で7日で消える。
+
 動画は変換前（`Encoding`）のまま保存し、worker（`encode_videos`。docker-compose の `myus_encoder`）が古い順に ffmpeg で HLS に変換する。元の動画を一時フォルダに取り出して変換し、できた `.m3u8`・`.ts`・`.mp4` を保存先に上げて `Done` にする。続けて3回失敗したら壊れたファイルとみなして `Failed` にし、それ以上は試さない。公開の一覧・詳細には `Done` の動画だけを出す。`Failed` の動画は、管理画面の一覧に「変換できませんでした」と出し、編集で動画のファイルを上げ直すと `Encoding` に戻る。
 
 変換のときに、進み具合のバーの上に出す場面の画像も `_create_scene_file` で作る。一定の間隔で場面を取り、160×90 の画像を横10列に並べた1枚の JPEG にして、動画と同じ場所に `{名前}_scene.jpg` で置く。場面は100枚までで、間隔は動画の長さを100で割って切り上げた秒数、短い動画は1秒。DB には持たず、FE が動画の URL から画像の場所を、動画の長さから間隔を決める。間隔の決め方を変えるときは FE の `sceneInterval` も合わせる。作れなかったときは変換を止めず、画像なしで終える
@@ -353,7 +363,7 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 
 #### 料金プラン（`myus/domain/payment/plan.py`）
 - テーブルではなくコードの定数（Free・Basic・Standard・Premium・Ultimate）
-- 値段（通貨ごとの `Money`。円とドル）、広告表示上限など。Stripe の Price の ID は環境変数（`STRIPE_PRICE_ID_*`）
+- 値段（通貨ごとの `Money`。円とドル）、広告表示上限、動画のアップロードの上限 `max_video_size` など。動画の上限は Free 5GB・Basic 10GB・Standard 20GB・Premium と Ultimate 30GB で、`usecase/payment/_convert.py` の `get_video_max_size_data` で取る。Stripe の Price の ID は環境変数（`STRIPE_PRICE_ID_*`）
 
 #### Category / HashTag
 - カテゴリーは日本語と英語の名前を持つ。ハッシュタグは入力された名前だけ
