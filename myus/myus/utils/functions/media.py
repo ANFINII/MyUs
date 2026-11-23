@@ -15,7 +15,7 @@ from django.core.files.uploadedfile import TemporaryUploadedFile
 from .file import advertise_image_path, advertise_video_path, audios_path, avatar_path, comic_path, comic_storage, file_extension, hires_path, image_path, picture_path, picture_storage, private_storage, video_path
 from ..common.logger import log
 from ..common.result import Result, ValidationError
-from ..constants.upload import CAPTIONS_EXTENSIONS, CAPTIONS_FORMATS, CAPTIONS_MAX_SIZE, HIRES_EXTENSIONS, HIRES_FORMATS, HIRES_MAX_SIZE, IMAGE_EXTENSIONS, IMAGE_FORMATS, IMAGE_MAX_SIZE, AUDIO_EXTENSIONS, AUDIO_FORMATS, AUDIO_MAX_SIZE, VIDEO_EXTENSIONS, VIDEO_FORMATS, VIDEO_MAX_SIZE, PICTURE_THUMBNAIL_MAX_SIDE, PICTURE_THUMBNAIL_QUALITY, PictureUploadData, UploadRuleData
+from ..constants.upload import HIRES_EXTENSIONS, HIRES_FORMATS, HIRES_MAX_SIZE, IMAGE_EXTENSIONS, IMAGE_FORMATS, IMAGE_MAX_SIZE, AUDIO_EXTENSIONS, AUDIO_FORMATS, AUDIO_MAX_SIZE, VIDEO_EXTENSIONS, VIDEO_FORMATS, VIDEO_MAX_SIZE, PICTURE_THUMBNAIL_MAX_SIDE, PICTURE_THUMBNAIL_QUALITY, PictureUploadData, UploadRuleData
 from ..enum.upload import ImageUpload, MediaUpload
 
 
@@ -46,8 +46,6 @@ def upload_rule(upload_type: UploadType) -> UploadRuleData:
             return UploadRuleData(extensions=AUDIO_EXTENSIONS, content_type_prefix="audio/", max_size=AUDIO_MAX_SIZE)
         case MediaUpload.HIRES:
             return UploadRuleData(extensions=HIRES_EXTENSIONS, content_type_prefix="audio/", max_size=HIRES_MAX_SIZE)
-        case MediaUpload.CAPTIONS:
-            return UploadRuleData(extensions=CAPTIONS_EXTENSIONS, content_type_prefix="text/vtt", max_size=CAPTIONS_MAX_SIZE)
         case _:
             assert_never(upload_type)
 
@@ -99,8 +97,6 @@ def media_formats(upload_type: MediaUpload) -> set[str]:
             return AUDIO_FORMATS
         case MediaUpload.HIRES:
             return HIRES_FORMATS
-        case MediaUpload.CAPTIONS:
-            return CAPTIONS_FORMATS
         case _:
             assert_never(upload_type)
 
@@ -160,8 +156,6 @@ def save_upload(file: UploadedFile, upload_type: UploadType, ulid: str) -> str:
             path = audios_path(ulid, extension)
         case MediaUpload.HIRES:
             return private_storage().save(hires_path(ulid), file)
-        case MediaUpload.CAPTIONS:
-            path = video_path(upload_type, ulid, extension)
         case _:
             assert_never(upload_type)
     return default_storage.save(path, file)

@@ -48,7 +48,6 @@ export default function VideoCreate(props: Props): React.JSX.Element {
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleFile = (file: File) => setValues({ ...values, image: file })
   const handleMovie = (file: File) => setValues({ ...values, video: file })
-  const handleCaptions = (file: File) => setValues({ ...values, captions: file })
   const handlePublish = () => setValues({ ...values, publish: !values.publish })
   const handlePublishAt = (publishAt: string) => setValues({ ...values, publishAt: datetimeISO(publishAt) })
 
@@ -84,7 +83,6 @@ export default function VideoCreate(props: Props): React.JSX.Element {
           <Textarea label={t('manage.form.content')} name="content" className={style.content} required error={error} onChange={handleText} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" required error={error} onChange={handleFile} />
           <InputFile label={t('manage.form.video')} accept="video/*" required error={error} onChange={handleMovie} />
-          <InputFile label={t('manage.form.captions')} accept=".vtt,text/vtt" onChange={handleCaptions} />
         </VStack>
       </form>
     </Main>

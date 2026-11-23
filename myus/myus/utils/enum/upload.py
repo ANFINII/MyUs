@@ -18,5 +18,4 @@ class MediaUpload(str, Enum):
     VIDEO = "video"
     AUDIO = "audio"
     HIRES = "hires"
-    CAPTIONS = "captions"
     ADVERTISE = "advertise"

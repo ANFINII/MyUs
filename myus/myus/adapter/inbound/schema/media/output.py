@@ -61,7 +61,6 @@ class VideoOut(MediaOut):
     image: str
     video: str
     convert: str
-    captions: str
     encode_status: EncodeStatus
 
 
@@ -164,7 +163,6 @@ class VideoDetailOut(MediaDetailOut):
     image: str
     video: str
     convert: str
-    captions: str
     comments: list[CommentOut]
 
 

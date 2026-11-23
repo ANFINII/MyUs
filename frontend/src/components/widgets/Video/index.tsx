@@ -8,19 +8,18 @@ interface Props {
   poster: string
   ulid: string
   scene: string
-  captions: string
   autoPlay: boolean
 }
 
 export default function VideoPlayer(props: Props): React.JSX.Element {
-  const { src, poster, ulid, scene, captions, autoPlay } = props
+  const { src, poster, ulid, scene, autoPlay } = props
 
   const { i18n } = useTranslation()
 
   return (
     <I18nProvider locale={i18n.language}>
       <Player defaultPlaybackRates={[2, 1.75, 1.5, 1.25, 1, 0.75, 0.5]}>
-        <VideoSkin src={src} poster={poster} ulid={ulid} scene={scene} captions={captions} autoPlay={autoPlay} />
+        <VideoSkin src={src} poster={poster} ulid={ulid} scene={scene} autoPlay={autoPlay} />
       </Player>
     </I18nProvider>
   )
