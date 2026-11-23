@@ -19,6 +19,7 @@ class Plan:
     is_paid_content: bool
     is_long_hires: bool
     description: str
+    max_playlist: int | None
 
 
 PLANS = [
@@ -33,6 +34,7 @@ PLANS = [
         is_paid_content=False,
         is_long_hires=False,
         description="・有料プランを解約します\n・アップロード機能\n・コメント機能\n・フォロー機能など",
+        max_playlist=0,
     ),
     Plan(
         name=PlanName.BASIC,
@@ -45,6 +47,7 @@ PLANS = [
         is_paid_content=False,
         is_long_hires=False,
         description="・シリーズ作成\n・プレイリスト作成 2つ\n・個別広告表示 1つ",
+        max_playlist=2,
     ),
     Plan(
         name=PlanName.STANDARD,
@@ -57,6 +60,7 @@ PLANS = [
         is_paid_content=True,
         is_long_hires=False,
         description="・シリーズ作成\n・プレイリスト作成\n・個別広告表示 2つ\n・全体広告非表示\n・有料記事・オーディオの販売",
+        max_playlist=None,
     ),
     Plan(
         name=PlanName.PREMIUM,
@@ -69,6 +73,7 @@ PLANS = [
         is_paid_content=True,
         is_long_hires=True,
         description="・シリーズ作成\n・プレイリスト作成\n・個別広告表示 3つ\n・全体広告非表示\n・有料記事・オーディオの販売\n・1時間以上のハイレゾの販売",
+        max_playlist=None,
     ),
     Plan(
         name=PlanName.ULTIMATE,
@@ -81,6 +86,7 @@ PLANS = [
         is_paid_content=True,
         is_long_hires=True,
         description="・シリーズ作成\n・プレイリスト作成\n・個別広告表示 4つ\n・全体広告非表示\n・有料記事・オーディオの販売\n・1時間以上のハイレゾの販売",
+        max_playlist=None,
     ),
 ]
 

@@ -8,7 +8,7 @@ export const plans: Plan[] = [
       { key: 'mediaPost', isDetailOnly: true },
       { key: 'videoUpload', value: '10GB', isDetailOnly: true },
       { key: 'series' },
-      { key: 'playlist' },
+      { key: 'playlist', count: 2 },
       { key: 'individualAds', count: 1 },
     ],
   },
