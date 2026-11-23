@@ -12,7 +12,7 @@
 | フロントエンド | React 19 / TypeScript / Vite / TanStack Router / TanStack Query / React Compiler |
 | データベース・キャッシュ | MySQL 8.4 / Redis 7 |
 | 決済 | Stripe |
-| メディア | ffmpeg（HLS 変換） / video.js / Tiptap |
+| メディア | ffmpeg（HLS 変換） / video.js 10 / Tiptap |
 | 開発環境 | Docker Compose / uv / pnpm |
 | 静的解析・テスト | mypy / ruff / pytest / ESLint / Vitest |
 | CI・配信 | GitHub Actions / S3 + CloudFront |

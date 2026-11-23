@@ -34,6 +34,8 @@
     "@tiptap/pm": "^3.32.0",
     "@tiptap/react": "^3.32.0",
     "@tiptap/starter-kit": "^3.32.0",
+    "@videojs/hlsjs-video": "10.3.0",
+    "@videojs/react": "10.3.0",
     "axios": "^1.20.0",
     "babel-plugin-react-compiler": "^1.0.0",
     "i18next": "^26.5.2",
@@ -42,9 +44,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-i18next": "^17.1.0",
-    "sass-embedded": "^1.105.2",
-    "video.js": "^8.24.2",
-    "videojs-hls-quality-selector": "^2.0.0"
+    "sass-embedded": "^1.105.2"
   },
   "devDependencies": {
     "@babel/core": "^8.0.7",

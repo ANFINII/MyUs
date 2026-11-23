@@ -21,3 +21,12 @@ export interface ParsedLyric {
   isSynced: boolean
   lines: LyricLine[]
 }
+
+export interface SceneThumbnail {
+  url: string
+  startTime: number
+  endTime: number
+  width: number
+  height: number
+  coords: { x: number; y: number }
+}
