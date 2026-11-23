@@ -626,6 +626,26 @@
         "series": "Create series",
         "basic": "Basic features",
         "withAds": "Includes ads"
+      },
+      "detail": {
+        "open": "Compare plans in detail",
+        "title": "Plan comparison",
+        "name": {
+          "series": "Series",
+          "playlist": "Playlists",
+          "individualAds": "Channel ads",
+          "hideGlobalAds": "Hide site-wide ads",
+          "paidContent": "Sell content",
+          "longHires": "Sell Hi-Res over 1 hour"
+        },
+        "description": {
+          "series": "Group posts of the same type in a channel into a series, so viewers can watch them in your order.",
+          "playlist": "Collect your favorite audio into playlists and play them in a row.",
+          "individualAds": "Create ads shown on your own posts. The number you can show depends on your plan.",
+          "hideGlobalAds": "Site-wide ads and the ads played before videos are no longer shown.",
+          "paidContent": "Sell paid parts of blogs, comics, pictures, and Hi-Res audio. You need to register a payout account, and 15% of sales is charged as a system fee.",
+          "longHires": "Also sell Hi-Res audio that is 1 hour or longer. On Standard, you can sell only tracks under 1 hour."
+        }
       }
     }
   },
