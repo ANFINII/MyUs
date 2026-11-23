@@ -40,8 +40,8 @@ from ..series._convert import get_media_series_data
 
 
 @Result.shield_exception()
-def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile, video: UploadedFile) -> Result[MediaCreateDTO, WriteError]:
-    upload_ret = validate_uploads([(video, MediaUpload.VIDEO), (image, ImageUpload.VIDEO)])
+def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile, video: UploadedFile, captions: UploadedFile | None = None) -> Result[MediaCreateDTO, WriteError]:
+    upload_ret = validate_uploads([(video, MediaUpload.VIDEO), (image, ImageUpload.VIDEO), (captions, MediaUpload.CAPTIONS)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
 
@@ -67,6 +67,7 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile, video
         image=save_upload(image, ImageUpload.VIDEO, channel.ulid),
         video=video_path,
         convert="",
+        captions=save_upload(captions, MediaUpload.CAPTIONS, channel.ulid) if captions is not None else "",
         encode_status=EncodeStatus.ENCODING,
         read=0,
         like=0,
@@ -497,6 +498,7 @@ def get_videos(search: str, id: int = 0, channel_id: int = 0, owner_id: int = 0,
         image=create_url(o.image),
         video=create_url(o.video),
         convert=create_url(o.convert),
+        captions=create_url(o.captions),
     ) for o in objs]
 
     return Result.ok((data, total))
@@ -708,6 +710,7 @@ def get_video_detail(user_id: int | None, ulid: str, publish: bool = True) -> Re
         image=create_url(obj.image),
         video=create_url(obj.video),
         convert=create_url(obj.convert),
+        captions=create_url(obj.captions),
         comments=comments,
         hashtags=obj.hashtags,
         read=obj.read,

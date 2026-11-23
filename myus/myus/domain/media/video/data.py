@@ -14,6 +14,7 @@ class VideoData:
     image: str
     video: str
     convert: str
+    captions: str
     encode_status: EncodeStatus
     read: int
     like: int

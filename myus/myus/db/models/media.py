@@ -23,6 +23,7 @@ class Video(models.Model, MediaModel):
     image         = models.ImageField(upload_to=image_upload, max_length=255, blank=True)
     video         = models.FileField(upload_to=video_upload, max_length=255, blank=True)
     convert       = models.FileField(upload_to=video_upload, max_length=255, blank=True)
+    captions      = models.FileField(upload_to=video_upload, max_length=255, blank=True)
     encode_status = models.CharField(max_length=10, choices=ENCODE_STATUS_CHOICES, default=EncodeStatus.ENCODING)
     category      = models.ManyToManyField(Category, blank=True)
     hashtag       = models.ManyToManyField(HashTag, through=VideoHashtag, blank=True)
