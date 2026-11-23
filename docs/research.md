@@ -201,6 +201,23 @@
 - YouTube で15分を超える動画、自分で作ったサムネイル、ライブ配信などを使うには、SMS か音声で届くコードでの確認が要る。目的は、1人で大量のアカウントを作るスパムを防ぐことと、アカウントを取り戻すときの本人確認
 - X は、本物かどうかの印をお金で買えるようにして、信頼が落ちた
 
+## アップロードの上限
+
+調べた日：2026-11-23。確かめ方：YouTube の公式のヘルプ。
+
+- YouTube の1本の上限は、256GB と12時間のどちらか短い方。誰でも同じ
+- 長さは、電話番号を確かめていないアカウントは15分まで。SMS か音声で届くコードで確かめると、15分を超える動画を上げられる
+- 解像度は、おすすめの一覧に 8K の 7680×4320 まである。4K・8K・HDR を上げるのに、アカウントの条件は書いていない。4K と 8K の間の解像度は、2022年から再生しなくなった
+- 1日に上げられる本数の上限は、ヘルプに書いていない
+- YouTube Premium やチャンネルの規模で、上げられる大きさ・長さ・解像度は変わらない。変わるのは電話番号の確認の有無だけ
+- MyUs は今、動画は5GB・1080p まで、全員同じ。YouTube はお金ではなく本人確認で長さの上限を外している
+
+出典：
+
+- [Upload videos longer than 15 minutes - YouTube Help](https://support.google.com/youtube/answer/71673)
+- [Video resolution & aspect ratios - YouTube Help](https://support.google.com/youtube/answer/6375112)
+- [Upload High Dynamic Range videos - YouTube Help](https://support.google.com/youtube/answer/7126552)
+
 ## 投稿の決まり
 
 調べた日：2026-11-15 と 2026-11-17。確かめ方：知識。
