@@ -215,7 +215,7 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 
 動画のファイルは API を通さず、ブラウザから保存先に分けて直接上げる。API の CloudFront の待ち時間と、1回で S3 に送れる 5GB の上限を超えるため。
 
-1. `POST /media/video/upload`：持ち主・拡張子・大きさを確かめ、分割のアップロードを始める。保存先と ID を署名した札（`token`）・1つの大きさ・数を返す
+1. `POST /media/video/upload`：持ち主・拡張子と、大きさがプランの上限を超えないかを確かめ、分割のアップロードを始める。保存先と ID を署名した札（`token`）・1つの大きさ・数を返す
 2. `POST /media/video/upload/part`：番号ごとに、1時間だけ使える PUT の URL を返す。EC2 のロールの鍵が数時間で切れるので、FE は送る直前に10個ずつ取る
 3. FE は 100MB ずつ3つ並べて PUT し、返ってきた `ETag` を集める。送った量をボタンに出す
 4. `POST /media/video/upload/complete`：分割をまとめ、本当の大きさと ffprobe で中身を確かめる。だめなら消して `error.fileTooLarge`・`error.fileTypeInvalid`
@@ -363,7 +363,7 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 
 #### 料金プラン（`myus/domain/payment/plan.py`）
 - テーブルではなくコードの定数（Free・Basic・Standard・Premium・Ultimate）
-- 値段（通貨ごとの `Money`。円とドル）、広告表示上限など。Stripe の Price の ID は環境変数（`STRIPE_PRICE_ID_*`）
+- 値段（通貨ごとの `Money`。円とドル）、広告表示上限、動画のアップロードの上限 `max_video_size` など。動画の上限は Free 5GB・Basic 10GB・Standard 20GB・Premium と Ultimate 30GB で、`usecase/payment/_convert.py` の `get_video_max_size_data` で取る。Stripe の Price の ID は環境変数（`STRIPE_PRICE_ID_*`）
 
 #### Category / HashTag
 - カテゴリーは日本語と英語の名前を持つ。ハッシュタグは入力された名前だけ

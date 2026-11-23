@@ -153,6 +153,17 @@ def get_payment_seller_data(user_id: int) -> Result[PaymentSellerData | None, Fa
 
 
 @Result.shield_exception()
+def get_video_max_size_data(user_id: int) -> Result[int, FatalError]:
+    user_ret = get_user_data(user_id=user_id)
+    if user_ret.is_err:
+        return Result.err(user_ret.err_value)
+
+    user = user_ret.ok_value
+    plan = get_plan(user.user_plan.plan) if user is not None else None
+    return Result.ok(plan.max_video_size if plan is not None else 0)
+
+
+@Result.shield_exception()
 def get_seller_currency_data(user_id: int) -> Result[Currency, AccessError]:
     user_ret = get_user_data(user_id=user_id)
     if user_ret.is_err:

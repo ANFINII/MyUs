@@ -37,7 +37,7 @@ from ..comment._convert import get_comments_data
 from ..dto.media import MediaCreateDTO, HomeDTO, VideoDetailDTO, AudioDetailDTO, BlogDetailDTO, ComicDetailDTO, PictureDetailDTO, ChatDetailDTO, VideoCreateDTO, AudioCreateDTO, BlogCreateDTO, ComicCreateDTO, PictureCreateDTO, ChatCreateDTO, VideoUploadDTO, VideoUploadStartDTO, VideoUploadPartDTO, VideoUploadCompleteDTO
 from ..message._convert import get_messages_data
 from ..notification._convert import create_notification_data
-from ..payment._convert import get_product_data, get_product_purchase_ids_data, get_purchase_ids_data, get_seller_currency_data
+from ..payment._convert import get_video_max_size_data, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data, get_seller_currency_data
 from ..series._convert import get_media_series_data
 
 
@@ -114,8 +114,13 @@ def start_video_upload(user_id: int, input: VideoUploadDTO) -> Result[VideoUploa
         log.warning("unsupported type", extension=extension, content_type=input.content_type)
         return Result.err(ValidationError("error.fileTypeInvalid"))
 
-    if input.size <= 0 or input.size > rule.max_size:
-        log.warning("too large", size=input.size)
+    max_size_ret = get_video_max_size_data(user_id)
+    if max_size_ret.is_err:
+        return Result.err(max_size_ret.err_value)
+
+    max_size = max_size_ret.ok_value
+    if input.size <= 0 or input.size > max_size:
+        log.warning("too large", size=input.size, max_size=max_size)
         return Result.err(ValidationError("error.fileTooLarge"))
 
     channel_ret = get_channel_data(input.channel_ulid)
@@ -158,10 +163,14 @@ def complete_video_upload(user_id: int, input: VideoUploadCompleteDTO) -> Result
         log.warning("invalid token", user_id=user_id)
         return Result.err(ValidationError("error.uploadFailed"))
 
+    max_size_ret = get_video_max_size_data(user_id)
+    if max_size_ret.is_err:
+        return Result.err(max_size_ret.err_value)
+
+    max_size = max_size_ret.ok_value
     complete_multipart_upload(data.path, data.upload_id, input.parts)
-    rule = upload_rule(MediaUpload.VIDEO)
-    if stored_file_size(data.path) > rule.max_size:
-        log.warning("too large", path=data.path)
+    if stored_file_size(data.path) > max_size:
+        log.warning("too large", path=data.path, max_size=max_size)
         delete_stored_file(data.path)
         return Result.err(ValidationError("error.fileTooLarge"))
 
