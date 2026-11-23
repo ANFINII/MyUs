@@ -26,6 +26,7 @@ export default function VideoSettingsMenu(): React.JSX.Element {
       </Menu.Trigger>
       <Menu.Popup className={style.menu}>
         <Menu.Content className={style.menu_content}>
+          <div className={style.menu_title}>{t('video.settings')}</div>
           {hasPlaybackRate && (
             <Menu.Root>
               <Menu.Trigger
