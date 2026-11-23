@@ -440,7 +440,6 @@
       "imageAdd": "Add images",
       "imageHint": "Drag or use the arrows to reorder. The first image becomes the thumbnail. You can upload up to 5 images.",
       "video": "Video",
-      "captions": "Captions",
       "audio": "Audio",
       "richtext": "Body",
       "sale": "Sell this",
@@ -775,7 +774,6 @@
     "autoQuality": "Auto",
     "back": "Back",
     "settings": "Settings",
-    "captions": "Captions",
     "resumeMessage": "You stopped at {{time}} last time",
     "resumePlay": "Resume",
     "close": "Close"

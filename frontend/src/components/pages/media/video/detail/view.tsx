@@ -22,7 +22,7 @@ interface Props {
 export default function VideoDetail(props: Props): React.JSX.Element {
   const { data } = props
   const { detail, list, series } = data
-  const { image, video, captions, publish, ...other } = detail
+  const { image, video, publish, ...other } = detail
 
   const { toast, handleToast } = useToast()
   const globalAdvertises = useQuery(globalAdvertisesQuery())
@@ -43,7 +43,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
               <AdvertiseVideo item={advertise} onEnd={handleAdvertiseEnd} />
             ) : (
               <Suspense fallback={<ExImage src={image} />}>
-                <VideoPlayer src={video} poster={image} ulid={other.ulid} scene={sceneUrl(video)} captions={captions} autoPlay={isAutoplay} />
+                <VideoPlayer src={video} poster={image} ulid={other.ulid} scene={sceneUrl(video)} autoPlay={isAutoplay} />
               </Suspense>
             )}
           </div>

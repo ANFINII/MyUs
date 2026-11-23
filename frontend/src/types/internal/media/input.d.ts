@@ -12,7 +12,6 @@ export interface MediaIn {
 export interface VideoIn extends MediaIn {
   image?: File
   video?: File
-  captions?: File
 }
 
 export interface AudioIn extends MediaIn {
@@ -53,7 +52,6 @@ export interface MediaUpdateIn {
 export interface VideoUpdateIn extends MediaUpdateIn {
   image?: File
   video?: File
-  captions?: File
 }
 
 export interface AudioUpdateIn extends MediaUpdateIn {

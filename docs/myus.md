@@ -209,7 +209,6 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
   - ↑ ↓ と M で音量を変えたときは、上の真ん中に `VolumeIndicator` で音量を出す
   - ピクチャーインピクチャーは `PiPButton` と I のキー。使えないブラウザではボタンを出さない
   - AirPlay は `AirPlayButton`。Safari で近くに端末があるときだけボタンが出る
-  - 字幕は、管理画面の作成と編集で WebVTT の `.vtt` を上げる。`captions` に持ち、字幕がある動画だけ `<track>` を入れて `CaptionsButton` と C のキーで出し入れする。操作の帯が出ている間は、字幕を帯の上にずらす
   - 進み具合のバーにカーソルを乗せると、その位置の時刻と場面の画像を出す。場面の画像は変換のときに作るタイル画像で、場所は動画の URL の `_master.m3u8` を `_scene.jpg` にしたもの。何秒ごとの場面かは動画の長さから BE と同じ決め方で計算する。`utils/functions/media/video.ts` の `sceneUrl`・`sceneInterval`・`sceneThumbnails`。画像を読み込めない動画は時刻だけ
   - 続きから再生：見た位置を5秒ごとと一時停止のときにブラウザに保存し、次に開いたときに知らせを出す。10秒より前と、終わりの10秒は保存しない。最後まで見たら消す。保存は動画50本まで。保存する関数は `utils/functions/media/video.ts` にある
 - 検索対応
