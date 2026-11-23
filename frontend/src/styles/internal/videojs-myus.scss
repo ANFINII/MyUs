@@ -17,6 +17,7 @@
   left: 50%;
   width: $size;
   height: $size;
+  border: none;
   background: linear-gradient(90deg, currentColor 0 35%, transparent 35% 65%, currentColor 65% 100%);
   transform: translate(-50%, -50%);
 }
