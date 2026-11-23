@@ -156,8 +156,10 @@ export default function Payment(props: Props): React.JSX.Element {
 
         {(seller.isAvailable || seller.isRegistered) && (
           <section className={style.seller}>
-            <h2 className={style.seller_title}>{t('setting.payment.seller.title')}</h2>
-            <p className={style.seller_notice}>{sellerNotice}</p>
+            <div className={style.seller_text}>
+              <h2 className={style.seller_title}>{t('setting.payment.seller.title')}</h2>
+              <p className={style.seller_notice}>{sellerNotice}</p>
+            </div>
             {!seller.isEnabled && (
               <Button
                 color="blue"
