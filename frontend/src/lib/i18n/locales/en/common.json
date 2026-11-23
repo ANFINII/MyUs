@@ -43,7 +43,7 @@
     "channelNotFound": "Channel not found",
     "mediaNotFound": "Media not found",
     "commentNotFound": "Comment not found",
-    "subscriptionNotFound": "No active subscription found",
+    "subscriptionNotFound": "We couldn't find your paid plan",
     "advertiseNotFound": "Advertisement not found",
     "playlistNotFound": "Playlist not found",
     "playlistPlanRequired": "Playlists are available on paid plans",
