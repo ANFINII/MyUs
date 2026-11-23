@@ -127,7 +127,7 @@ class PictureOut(MediaOut):
 class ChatOut(MediaOut):
     thread: int
     joined: int
-    period: datetime
+    period: datetime | None
 
 
 class VideoListOut(BaseModel):
@@ -218,7 +218,7 @@ class PictureDetailOut(MediaDetailOut):
 class ChatDetailOut(MediaDetailOut):
     thread: int
     joined: int
-    period: datetime
+    period: datetime | None
     messages: list[MessageOut]
 
 

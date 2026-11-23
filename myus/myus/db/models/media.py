@@ -221,7 +221,7 @@ class Chat(models.Model):
     hashtag    = models.ManyToManyField(HashTag, through=ChatHashtag, blank=True)
     like       = models.ManyToManyField(User, related_name="chat_like", blank=True)
     read       = models.IntegerField(default=0)
-    period     = models.DateField()
+    period     = models.DateField(blank=True, null=True)
     publish    = models.BooleanField(default=True)
     publish_at = models.DateTimeField(default=timezone.now)
     created    = models.DateTimeField(auto_now_add=True)

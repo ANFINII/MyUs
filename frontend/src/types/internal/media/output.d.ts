@@ -124,7 +124,7 @@ export interface Chat extends Media {
   read: number
   joined: number
   thread: number
-  period: Date
+  period: Date | null
 }
 
 export interface MediaHome {
@@ -216,7 +216,7 @@ export interface ChatDetail extends MediaDetail {
   read: number
   joined: number
   thread: number
-  period: Date
+  period: Date | null
   messages: ChatMessage[]
 }
 

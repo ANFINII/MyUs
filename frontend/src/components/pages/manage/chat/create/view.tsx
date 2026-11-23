@@ -50,8 +50,8 @@ export default function ChatCreate(props: Props): React.JSX.Element {
   const handlePublishAt = (publishAt: string) => setValues({ ...values, publishAt: datetimeISO(publishAt) })
 
   const handleForm = async () => {
-    const { channelUlid, categoryUlid, title, content, period } = values
-    if (!validate({ channelUlid, categoryUlid, title, content, period })) return
+    const { channelUlid, categoryUlid, title, content } = values
+    if (!validate({ channelUlid, categoryUlid, title, content })) return
     handleLoading(true)
     const ret = await postChatCreate(values)
     handleLoading(false)
@@ -79,7 +79,7 @@ export default function ChatCreate(props: Props): React.JSX.Element {
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" className={style.content} required error={error} onChange={handleText} />
-          <DatePicker label={t('manage.form.period')} name="period" value={values.period} required error={error} onChange={handlePeriod} />
+          <DatePicker label={t('manage.form.period')} name="period" value={values.period} onChange={handlePeriod} />
         </VStack>
       </form>
     </Main>

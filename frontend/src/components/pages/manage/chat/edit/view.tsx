@@ -41,7 +41,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   const { error, validate } = useRequired()
   const { toast, handleToast } = useToast()
   const { formatDate } = useDatetime()
-  const [values, setValues] = useState<ChatUpdateIn>({ categoryUlid, title, content, publish, publishAt: datetimeISO(publishAt), period: formatDate(period) })
+  const [values, setValues] = useState<ChatUpdateIn>({ categoryUlid, title, content, publish, publishAt: datetimeISO(publishAt), period: period !== null ? formatDate(period) : '' })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -55,8 +55,8 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   const handlePublishAt = (publishAt: string) => setValues({ ...values, publishAt: datetimeISO(publishAt) })
 
   const handleForm = async () => {
-    const { categoryUlid, title, content, period } = values
-    if (!validate({ categoryUlid, title, content, period })) return
+    const { categoryUlid, title, content } = values
+    if (!validate({ categoryUlid, title, content })) return
     handleLoading(true)
     const ret = await putManageChat(data.ulid, values)
     handleLoading(false)
@@ -84,7 +84,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} value={values.title} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" className={style.content} value={values.content} required error={error} onChange={handleText} />
-          <DatePicker label={t('manage.form.period')} name="period" value={values.period} required error={error} onChange={handlePeriod} />
+          <DatePicker label={t('manage.form.period')} name="period" value={values.period} onChange={handlePeriod} />
         </VStack>
       </form>
     </Main>

@@ -146,9 +146,9 @@ export default function ManageChats(props: Props): React.JSX.Element {
       key: 'period',
       header: t('manage.table.deadline'),
       sortable: true,
-      sortValue: (c) => new Date(c.period).getTime(),
+      sortValue: (c) => (c.period !== null ? new Date(c.period).getTime() : Infinity),
       className: style.datetime,
-      cell: (c) => formatDate(c.period),
+      cell: (c) => (c.period !== null ? formatDate(c.period) : '-'),
     },
     {
       key: 'created',

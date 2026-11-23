@@ -732,7 +732,8 @@
     "replyCount": "返信 {{count}} 件",
     "thread": "スレッド",
     "loginRequired": "ログインが必要です",
-    "period": "期間 {{datetime}}"
+    "period": "期間 {{datetime}}",
+    "noPeriod": "期間 無期限"
   },
   "modal": {
     "subscribeDelete": {

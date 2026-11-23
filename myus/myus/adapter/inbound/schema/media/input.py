@@ -1,7 +1,7 @@
-from datetime import date, datetime
+from datetime import datetime
 from pydantic import BaseModel
 from myus.utils.enum.media import MediaType
-from ..common import Title
+from ..common import OptionalDate, Title
 
 
 class VideoIn(BaseModel):
@@ -84,7 +84,7 @@ class ChatIn(BaseModel):
     publish_at: datetime
     title: Title
     content: str
-    period: date
+    period: OptionalDate
 
 
 class VideoUpdateIn(BaseModel):
@@ -147,7 +147,7 @@ class ChatUpdateIn(BaseModel):
     category_ulid: str
     title: Title
     content: str
-    period: date
+    period: OptionalDate
     publish: bool
     publish_at: datetime
 
