@@ -61,6 +61,30 @@ def check_playlist_plan_data(user_id: int) -> Result[None, AccessError]:
 
 
 @Result.shield_exception()
+def check_playlist_limit_data(user_id: int) -> Result[None, AccessError]:
+    user_ret = get_user_data(user_id=user_id)
+    if user_ret.is_err:
+        return Result.err(user_ret.err_value)
+
+    user = user_ret.ok_value
+    plan = get_plan(user.user_plan.plan) if user is not None else None
+    if plan is None or plan.max_playlist is None:
+        return Result.ok(None)
+
+    repo = injector.get(PlaylistInterface)
+    ids_ret = repo.get_ids(FilterOption(author_id=user_id), SortOption(), PageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    if len(ids) >= plan.max_playlist:
+        log.info("playlist limit", user_id=user_id, count=len(ids))
+        return Result.err(ForbiddenError("error.playlistLimit"))
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
 def get_own_playlist_data(user_id: int, ulid: str, error: str) -> Result[PlaylistData, AccessError]:
     playlist_ret = get_playlist_data(ulid)
     if playlist_ret.is_err:
