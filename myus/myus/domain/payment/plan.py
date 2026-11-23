@@ -72,7 +72,7 @@ PLANS = [
         is_hide_global_advertise=True,
         is_paid_content=True,
         is_long_hires=True,
-        description="・シリーズ作成\n・プレイリスト作成\n・個別広告表示 3つ\n・全体広告非表示\n・有料記事・オーディオの販売\n・1時間以上のハイレゾの販売",
+        description="・シリーズ作成\n・プレイリスト作成\n・個別広告表示 3つ\n・全体広告非表示\n・有料記事・オーディオの販売\n・1時間以上のハイレゾの投稿",
         max_playlist=None,
     ),
     Plan(
@@ -85,7 +85,7 @@ PLANS = [
         is_hide_global_advertise=True,
         is_paid_content=True,
         is_long_hires=True,
-        description="・シリーズ作成\n・プレイリスト作成\n・個別広告表示 4つ\n・全体広告非表示\n・有料記事・オーディオの販売\n・1時間以上のハイレゾの販売",
+        description="・シリーズ作成\n・プレイリスト作成\n・個別広告表示 4つ\n・全体広告非表示\n・有料記事・オーディオの販売\n・1時間以上のハイレゾの投稿",
         max_playlist=None,
     ),
 ]
