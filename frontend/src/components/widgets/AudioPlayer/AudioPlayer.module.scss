@@ -21,13 +21,8 @@
     position: relative;
     flex-shrink: 0;
     width: 2.5em;
-    padding: 0;
-    font: inherit;
     text-align: left;
     text-indent: -9999px;
-    color: inherit;
-    border: none;
-    background: none;
     z-index: 2;
     cursor: pointer;
 
@@ -38,7 +33,7 @@
   }
 
   // 再生アイコン（三角形）
-  .playpause[data-paused] .icon {
+  &:not(.playing) .playpause .icon {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -51,7 +46,7 @@
   }
 
   // 一時停止アイコン（二本線）
-  .playpause:not([data-paused]) .icon {
+  &.playing .playpause .icon {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -84,11 +79,6 @@
     align-items: center;
     flex-shrink: 0;
     width: 2.5em;
-    padding: 0;
-    font: inherit;
-    color: inherit;
-    border: none;
-    background: none;
     z-index: 2;
     user-select: none;
     cursor: pointer;
@@ -141,14 +131,12 @@
     }
 
     .bar_loaded {
-      width: var(--media-slider-buffer);
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.3);
       z-index: 1;
     }
 
     .bar_played {
-      width: var(--media-slider-fill);
       border-radius: 10px;
       box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.5);
       background: linear-gradient(to right, rgb(50, 150, 255) 50%, rgb(255, 0, 130));
