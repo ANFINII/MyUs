@@ -87,7 +87,7 @@
     "cancelFailed": "解約処理に失敗しました。時間をおいて再度お試しください",
     "cancellationNotScheduled": "解約の予定はありません",
     "cancellationRevokeFailed": "解約の取り消しに失敗しました。時間をおいて再度お試しください",
-    "paymentMethodFailed": "支払い方法の変更画面を開けませんでした。時間をおいて再度お試しください",
+    "paymentMethodFailed": "支払方法の変更画面を開けませんでした。時間をおいて再度お試しください",
     "planChangeFailed": "プランの変更に失敗しました。時間をおいて再度お試しください",
     "sellerOnboardFailed": "口座の登録を始められませんでした。時間をおいて再度お試しください",
     "planChangeSame": "今のプランと同じです",
@@ -591,7 +591,7 @@
       "cancelScheduled": "{{periodEnd}} に解約されます",
       "revoke": "解約を取り消す",
       "revoked": "解約を取り消しました",
-      "method": "支払い方法を変更",
+      "method": "支払方法を変更",
       "pastDue": "お支払いに失敗しています。支払い方法をご確認ください",
       "changed": "プランを変更しました",
       "changeTitle": "プラン変更",
@@ -605,26 +605,31 @@
       "checkoutCancelMessage": "料金は請求されていません。",
       "seller": {
         "title": "コンテンツの販売",
-        "description": "コンテンツを販売するには、売上を受け取る口座の登録が必要です。販売できるものは、料金プランによって変わります。売上の15%をシステム利用料としていただきます。",
+        "description": "販売するには、売上を受け取る口座の登録が必要です。",
         "pending": "口座の登録が終わっていません。続きから登録してください。",
         "enabled": "口座の登録が完了しています。コンテンツを販売できます。",
         "register": "口座を登録",
         "continue": "登録を続ける"
       },
       "features": {
-        "individualAds": "個別広告表示 {{count}}つ",
+        "individualAds": "個別広告表示",
         "hideGlobalAds": "全体広告 非表示",
-        "paidContent": "ブログ・漫画・ハイレゾの販売",
+        "paidContent": "コンテンツ販売",
         "longHires": "1時間以上のハイレゾの販売",
         "playlist": "プレイリスト作成",
         "series": "シリーズ作成",
         "basic": "基本機能",
-        "withAds": "広告あり"
+        "mediaPost": "各種メディア投稿",
+        "withAds": "広告あり",
+        "videoUpload": "動画のアップロード"
       },
       "detail": {
         "open": "プランの違いを詳しく見る",
         "title": "プランの違い",
         "name": {
+          "basic": "基本機能",
+          "mediaPost": "各種メディア投稿",
+          "videoUpload": "動画のアップロード",
           "series": "シリーズ作成",
           "playlist": "プレイリスト作成",
           "individualAds": "個別広告",
@@ -633,6 +638,9 @@
           "longHires": "1時間以上のハイレゾの販売"
         },
         "description": {
+          "basic": "コメント・フォロー・いいね・通知など。Free プランでも使えます。",
+          "mediaPost": "動画・オーディオ・ブログ・漫画・画像・チャットを投稿できます。Free プランでも使えます。",
+          "videoUpload": "1本の動画で上げられるファイルの大きさの上限です。",
           "series": "チャンネルの同じ種類の投稿をシリーズにまとめ、決めた順で続けて見てもらえます。",
           "playlist": "好きなオーディオを集めてプレイリストを作り、続けて再生できます。",
           "individualAds": "自分の投稿に出す広告を作れます。表示できる数はプランで変わります。",

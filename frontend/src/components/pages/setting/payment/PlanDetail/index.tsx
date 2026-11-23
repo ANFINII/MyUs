@@ -3,9 +3,9 @@ import Modal from 'components/parts/Modal'
 import style from './PlanDetail.module.scss'
 import { Plan } from '../PlanCard'
 
-type FeatureKey = Exclude<Plan['features'][number]['key'], 'basic' | 'withAds'>
+type FeatureKey = Exclude<Plan['features'][number]['key'], 'withAds'>
 
-const FEATURE_KEYS: FeatureKey[] = ['series', 'playlist', 'individualAds', 'hideGlobalAds', 'paidContent', 'longHires']
+const FEATURE_KEYS: FeatureKey[] = ['basic', 'mediaPost', 'videoUpload', 'series', 'playlist', 'individualAds', 'hideGlobalAds', 'paidContent', 'longHires']
 
 interface Props {
   open: boolean
@@ -21,6 +21,7 @@ export default function PlanDetail(props: Props): React.JSX.Element {
   const cellValue = (plan: Plan, key: FeatureKey): string => {
     const feature = plan.features.find((f) => f.key === key)
     if (feature === undefined) return '—'
+    if (feature.value !== undefined) return feature.value
     return feature.count !== undefined ? String(feature.count) : '✓'
   }
 

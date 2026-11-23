@@ -5,17 +5,20 @@ import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { PaymentPlanOut } from 'types/internal/payment'
 import { MypageOut } from 'types/internal/user'
-import { postPaymentCancel, postPaymentChange } from 'api/internal/payment'
+import { postPaymentCancel, postPaymentChange, postPaymentCheckout } from 'api/internal/payment'
 import { FetchError } from 'utils/constants/enum'
+import { toLocale } from 'utils/functions/convert'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import Modal from 'components/parts/Modal'
-import style from './Change.module.scss'
+import CurrencyNotice from '../CurrencyNotice'
 import CurrentBanner from '../CurrentBanner'
+import style from '../Payment.module.scss'
 import PlanCard from '../PlanCard'
+import PlanDetail from '../PlanDetail'
 import { plans } from '../plans'
 
 interface Props {
@@ -31,16 +34,30 @@ export default function PaymentChange(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
   const { toast, handleToast } = useToast()
-  const [isModal, setIsModal] = useState<boolean>(false)
+  const [isCancelModal, setIsCancelModal] = useState<boolean>(false)
+  const [isDetailModal, setIsDetailModal] = useState<boolean>(false)
   const [isCancelLoading, setIsCancelLoading] = useState<boolean>(false)
   const [activeName, setActiveName] = useState<string>('')
 
   const currentPlanName = mypage.plan
+  const isPaid = currentPlanName !== 'Free'
   const changeable = plans.filter((plan) => plan.name !== 'Free')
+  const comparePlans = [...plans.filter((plan) => plan.name === 'Free'), ...changeable]
   const isChanged = activeName !== '' && activeName !== currentPlanName
   const priceMap = new Map(planPrices.map((p) => [p.name, p.price]))
 
   const handleBack = () => router.push('/setting/payment')
+
+  const handleCheckout = async () => {
+    handleLoading(true)
+    const ret = await postPaymentCheckout({ plan: activeName, locale: toLocale(router.locale) })
+    if (ret.isErr()) {
+      handleLoading(false)
+      handleToast(errorMessage(ret.error, FetchError.Post), true)
+      return
+    }
+    router.push(ret.value.url)
+  }
 
   const handleSubmit = async () => {
     handleLoading(true)
@@ -55,7 +72,8 @@ export default function PaymentChange(props: Props): React.JSX.Element {
     await queryClient.invalidateQueries({ queryKey: queryKeys.settingMypage })
   }
 
-  const handleModal = () => setIsModal(!isModal)
+  const handleCancelModal = () => setIsCancelModal(!isCancelModal)
+  const handleDetailModal = () => setIsDetailModal(!isDetailModal)
 
   const handleCancelSubmit = async () => {
     setIsCancelLoading(true)
@@ -65,7 +83,7 @@ export default function PaymentChange(props: Props): React.JSX.Element {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
       return
     }
-    setIsModal(false)
+    setIsCancelModal(false)
     await queryClient.invalidateQueries({ queryKey: queryKeys.settingMypage })
     await queryClient.invalidateQueries({ queryKey: queryKeys.paymentSubscription })
     router.push('/setting/payment')
@@ -73,7 +91,7 @@ export default function PaymentChange(props: Props): React.JSX.Element {
 
   return (
     <Main metaTitle={t('setting.payment.changeTitle')} size="m" toast={toast}>
-      <div className={style.change}>
+      <div className={style.payment}>
         <CurrentBanner planName={currentPlanName} notice="" />
 
         <div className={style.plans}>
@@ -85,26 +103,34 @@ export default function PaymentChange(props: Props): React.JSX.Element {
               active={activeName === plan.name}
               onClick={() => setActiveName(plan.name)}
               current={plan.name === currentPlanName}
-              showPurchase={false}
             />
           ))}
         </div>
 
-        <p className={style.currency}>{t('setting.payment.currencyBySubscription')}</p>
+        <button type="button" className={style.detail_button} onClick={handleDetailModal}>
+          {t('setting.payment.detail.open')}
+        </button>
+
+        <CurrencyNotice isPaid={isPaid} />
 
         <div className={style.actions}>
-          <Button color="green" name={t('setting.button.change')} disabled={!isChanged} loading={loading} onClick={handleSubmit} />
+          {isPaid ? (
+            <Button color="green" name={t('setting.button.change')} disabled={!isChanged} loading={loading} onClick={handleSubmit} />
+          ) : (
+            <Button color="purple" name={t('setting.payment.purchase')} disabled={!isChanged} loading={loading} onClick={handleCheckout} />
+          )}
           <Button color="blue" name={t('setting.button.cancel')} onClick={handleBack} />
-          <Button color="red" name={t('setting.payment.cancel')} onClick={handleModal} />
+          {isPaid && <Button color="red" name={t('setting.payment.cancel')} onClick={handleCancelModal} />}
         </div>
       </div>
 
+      <PlanDetail open={isDetailModal} plans={comparePlans} onClose={handleDetailModal} />
       <Modal
-        open={isModal}
-        onClose={handleModal}
+        open={isCancelModal}
+        onClose={handleCancelModal}
         title={t('setting.payment.cancelTitle')}
         actions={[
-          { name: t('setting.button.cancel'), color: 'white', onClick: handleModal, disabled: isCancelLoading },
+          { name: t('setting.button.cancel'), color: 'white', onClick: handleCancelModal, disabled: isCancelLoading },
           { name: t('setting.payment.cancel'), color: 'red', onClick: handleCancelSubmit, loading: isCancelLoading },
         ]}
       >

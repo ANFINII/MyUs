@@ -13,6 +13,7 @@
     font-size: 13px;
     text-align: center;
     border-collapse: collapse;
+    table-layout: fixed;
 
     th,
     td {
@@ -22,6 +23,10 @@
 
     thead th {
       font-weight: bold;
+
+      &:first-child {
+        width: 40%;
+      }
     }
 
     tbody th {

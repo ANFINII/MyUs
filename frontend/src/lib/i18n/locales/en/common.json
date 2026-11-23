@@ -612,27 +612,31 @@
       "checkoutCancelMessage": "You have not been charged.",
       "seller": {
         "title": "Sell your content",
-        "description": "To sell your content, register an account to receive your earnings. What you can sell depends on your plan. A 15% system fee is deducted from sales.",
+        "description": "To sell, register an account to receive your earnings.",
         "pending": "Your account registration is not finished. Please continue.",
         "enabled": "Your account is registered. You can sell your content.",
         "register": "Register account",
         "continue": "Continue registration"
       },
       "features": {
-        "individualAds_one": "{{count}} custom ad slot",
-        "individualAds_other": "{{count}} custom ad slots",
+        "individualAds": "Custom ads",
         "hideGlobalAds": "No site-wide ads",
-        "paidContent": "Sell blogs, comics, and hi-res audio",
+        "paidContent": "Content sales",
         "longHires": "Sell hi-res audio of 1 hour or longer",
         "playlist": "Create playlists",
         "series": "Create series",
         "basic": "Basic features",
-        "withAds": "Includes ads"
+        "mediaPost": "Post all media",
+        "withAds": "Includes ads",
+        "videoUpload": "Video upload"
       },
       "detail": {
         "open": "Compare plans in detail",
         "title": "Plan comparison",
         "name": {
+          "basic": "Basic features",
+          "mediaPost": "Post all media",
+          "videoUpload": "Video upload",
           "series": "Series",
           "playlist": "Playlists",
           "individualAds": "Channel ads",
@@ -641,6 +645,9 @@
           "longHires": "Sell Hi-Res over 1 hour"
         },
         "description": {
+          "basic": "Comments, follows, likes, notifications, and more. Available on the Free plan too.",
+          "mediaPost": "Post videos, audio, blogs, comics, pictures, and chats. Available on the Free plan too.",
+          "videoUpload": "The maximum file size you can upload for one video.",
           "series": "Group posts of the same type in a channel into a series, so viewers can watch them in your order.",
           "playlist": "Collect your favorite audio into playlists and play them in a row.",
           "individualAds": "Create ads shown on your own posts. The number you can show depends on your plan.",
