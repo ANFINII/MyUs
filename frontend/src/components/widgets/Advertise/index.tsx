@@ -13,19 +13,20 @@ interface Props {
   userUlid: string
   channelName: string
   isLarge?: boolean
+  isVideoOnly?: boolean
   isAutoPlay?: boolean
   className?: string
 }
 
 export default function Advertise(props: Props): React.JSX.Element {
-  const { userUlid, channelName, isLarge = false, isAutoPlay = true, className } = props
+  const { userUlid, channelName, isLarge = false, isVideoOnly = false, isAutoPlay = true, className } = props
 
   const { t } = useTranslation()
   const [isGlobalOpen, setIsGlobalOpen] = useState<boolean | null>(null)
   const advertises = useQuery({ queryKey: queryKeys.userAdvertises(userUlid), queryFn: () => toQuery(getUserAdvertises(userUlid)), enabled: userUlid !== '' })
   const globalAdvertises = useQuery(globalAdvertisesQuery())
   const items = advertises.data?.items ?? []
-  const globalItems = globalAdvertises.data?.items ?? []
+  const globalItems = (globalAdvertises.data?.items ?? []).filter((item) => !isVideoOnly || item.video !== '')
   const isAdvertise = globalAdvertises.data?.isAdvertise ?? true
   const isOpen = isGlobalOpen ?? isAdvertise
 

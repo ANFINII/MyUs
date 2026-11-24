@@ -10,6 +10,7 @@ export interface MediaIn {
 }
 
 export interface VideoIn extends MediaIn {
+  isAdvertise: boolean
   image?: File
   videoUpload: string
 }
@@ -72,6 +73,7 @@ export interface MediaUpdateIn {
 }
 
 export interface VideoUpdateIn extends MediaUpdateIn {
+  isAdvertise: boolean
   image?: File
   videoUpload: string
 }

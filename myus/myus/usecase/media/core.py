@@ -37,7 +37,7 @@ from ..comment._convert import get_comments_data
 from ..dto.media import MediaCreateDTO, HomeDTO, VideoDetailDTO, AudioDetailDTO, BlogDetailDTO, ComicDetailDTO, PictureDetailDTO, ChatDetailDTO, VideoCreateDTO, AudioCreateDTO, BlogCreateDTO, ComicCreateDTO, PictureCreateDTO, ChatCreateDTO, VideoUploadDTO, VideoUploadStartDTO, VideoUploadPartDTO, VideoUploadCompleteDTO
 from ..message._convert import get_messages_data
 from ..notification._convert import create_notification_data
-from ..payment._convert import get_video_max_size_data, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data, get_seller_currency_data
+from ..payment._convert import get_video_max_size_data, get_video_advertise_off_data, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data, get_seller_currency_data
 from ..series._convert import get_media_series_data
 
 
@@ -64,6 +64,11 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Re
         log.warning("owner mismatch", channel_ulid=channel.ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.createFailed"))
 
+    advertise_off_ret = get_video_advertise_off_data(user_id)
+    if advertise_off_ret.is_err:
+        return Result.err(advertise_off_ret.err_value)
+
+    is_advertise_off = advertise_off_ret.ok_value
     new_data = VideoData(
         id=0,
         ulid="",
@@ -73,6 +78,7 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Re
         video=uploaded_path,
         convert="",
         encode_status=EncodeStatus.ENCODING,
+        is_advertise=input.is_advertise or not is_advertise_off,
         read=0,
         like=0,
         publish=input.publish,
@@ -757,6 +763,11 @@ def get_video_detail(user_id: int | None, ulid: str, publish: bool = True) -> Re
     objs = objs_ret.ok_value
     obj = objs[0]
 
+    advertise_off_ret = get_video_advertise_off_data(obj.channel.owner_id)
+    if advertise_off_ret.is_err:
+        return Result.err(advertise_off_ret.err_value)
+
+    is_advertise_off = advertise_off_ret.ok_value
     type_no = comment_type_no_map(CommentType.VIDEO)
     comments_ret = get_comments_data(type_no=type_no, object_id=obj.id, user_id=user_id)
     if comments_ret.is_err:
@@ -789,6 +800,7 @@ def get_video_detail(user_id: int | None, ulid: str, publish: bool = True) -> Re
         image=create_url(obj.image),
         video=create_url(obj.video),
         convert=create_url(obj.convert),
+        is_advertise=obj.is_advertise or not is_advertise_off,
         comments=comments,
         hashtags=obj.hashtags,
         read=obj.read,

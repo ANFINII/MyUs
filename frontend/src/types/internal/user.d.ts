@@ -8,6 +8,7 @@ export interface UserMe {
   playerColor: PlayerColor
   isActive: boolean
   isStaff: boolean
+  isVideoAdvertiseOff: boolean
 }
 
 export interface Author {

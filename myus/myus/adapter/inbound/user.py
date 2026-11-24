@@ -1,6 +1,7 @@
 from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
+from myus.domain.payment.plan import get_plan
 from myus.usecase.channel.core import get_channel_data, get_user_channels
 from myus.usecase.dto.user import SearchTagDTO
 from myus.usecase.follow.core import get_followers, get_follows, upsert_follow
@@ -51,6 +52,7 @@ class UserAPI:
 
         user = user_data.user
         custom = user_data.custom
+        plan = get_plan(user_data.user_plan.plan)
 
         data = UserOut(
             avatar=create_url(str(user.avatar)),
@@ -60,6 +62,7 @@ class UserAPI:
             player_color=custom.player_color,
             is_active=user.is_active,
             is_staff=user.is_staff,
+            is_video_advertise_off=plan is not None and plan.is_video_advertise_off,
         )
 
         return 200, data

@@ -4,7 +4,7 @@ import { Currency } from 'utils/constants/enum'
 import { priceAmount, priceText } from 'utils/functions/price'
 import Input from 'components/parts/Input'
 import ToggleCard from 'components/parts/Input/ToggleCard'
-import SellerHint from 'components/widgets/SellerHint'
+import PlanHint from 'components/widgets/PlanHint'
 
 interface Props {
   isSale: boolean
@@ -33,7 +33,7 @@ export default function SaleInput(props: Props): React.JSX.Element {
   return (
     <>
       <ToggleCard label={t('manage.form.sale')} isActive={isSale} disable={!isSellable} onClick={isSellable ? onSale : undefined} />
-      {!isSellable && <SellerHint isAvailable={isAvailable} />}
+      {!isSellable && <PlanHint text={isAvailable ? t('manage.form.saleSellerHint') : t('manage.form.salePlanHint')} />}
       {isSale && (
         <>
           <Input label={t('manage.form.price', { currency })} type="number" name="price" value={text} onChange={handlePrice} />

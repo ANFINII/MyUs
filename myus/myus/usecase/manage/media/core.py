@@ -36,7 +36,7 @@ from ...category._convert import get_category_data
 from ...media._convert import convert_picture_upload
 from ...dto.media import VideoUpdateDTO, AudioUpdateDTO, BlogUpdateDTO, ComicUpdateDTO, PictureUpdateDTO, ChatUpdateDTO
 from ...notification._convert import create_publish_notification_data
-from ...payment._convert import get_product_data, get_product_purchase_ids_data, get_purchase_ids_data, get_seller_currency_data
+from ...payment._convert import get_video_advertise_off_data, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data, get_seller_currency_data
 from ...user.core import get_user_data
 
 
@@ -121,7 +121,12 @@ def update_manage_video(user_id: int, ulid: str, input: VideoUpdateDTO, image: U
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
 
-    update_data = replace(obj, title=input.title, content=input.content, publish=input.publish, publish_at=input.publish_at)
+    advertise_off_ret = get_video_advertise_off_data(user_id)
+    if advertise_off_ret.is_err:
+        return Result.err(advertise_off_ret.err_value)
+
+    is_advertise_off = advertise_off_ret.ok_value
+    update_data = replace(obj, title=input.title, content=input.content, publish=input.publish, publish_at=input.publish_at, is_advertise=input.is_advertise or not is_advertise_off)
     if image is not None:
         update_data = replace(update_data, image=save_upload(image, ImageUpload.VIDEO, obj.channel.ulid))
     if input.video_upload != "":

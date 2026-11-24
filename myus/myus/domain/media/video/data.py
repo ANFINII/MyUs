@@ -15,6 +15,7 @@ class VideoData:
     video: str
     convert: str
     encode_status: EncodeStatus
+    is_advertise: bool
     read: int
     like: int
     publish: bool

@@ -60,6 +60,7 @@ export interface Video extends Media {
   video: string
   convert: string
   encodeStatus: EncodeStatus
+  isAdvertise: boolean
 }
 
 export interface Hires {
@@ -170,6 +171,7 @@ export interface VideoDetail extends MediaDetail {
   image: string
   video: string
   convert: string
+  isAdvertise: boolean
   comments: Comment[]
 }
 

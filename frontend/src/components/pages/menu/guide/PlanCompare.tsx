@@ -4,7 +4,7 @@ import style from './PlanCompare.module.scss'
 
 type FeatureKey = Exclude<Plan['features'][number]['key'], 'withAds'>
 
-const FEATURE_KEYS: FeatureKey[] = ['basic', 'mediaPost', 'videoUpload', 'series', 'playlist', 'individualAds', 'hideGlobalAds', 'paidContent', 'paidChat', 'longHires']
+const FEATURE_KEYS: FeatureKey[] = ['basic', 'mediaPost', 'videoUpload', 'series', 'playlist', 'individualAds', 'hideGlobalAds', 'videoAdsOff', 'paidContent', 'paidChat', 'longHires']
 
 interface Props {
   plans: Plan[]
