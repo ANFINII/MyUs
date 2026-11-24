@@ -29,7 +29,7 @@ export interface Advertise {
   video: string
   read: number
   type: AdvertiseType
-  period: string | null
+  period?: string
   publish: boolean
   created: Date
   updated: Date

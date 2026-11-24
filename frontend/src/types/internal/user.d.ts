@@ -70,8 +70,8 @@ export interface MypageOut {
   followingCount: number
   measurementId: string
   plan: string
-  planStartDate: string | null
-  planEndDate: string | null
+  planStartDate?: string
+  planEndDate?: string
   isAdvertise: boolean
   content: string
 }
@@ -133,7 +133,7 @@ export interface ContentObject {
   title: string
   text: string
   read: number
-  mediaType: MediaType | null
+  mediaType?: MediaType
   mediaUlid: string
   threadUlid: string
 }

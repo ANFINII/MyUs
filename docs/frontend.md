@@ -5,6 +5,10 @@
 - any型は使用しない
 - すべての関数の引数・戻り値に型を定義する
 - `undefined`/`null`の可能性がある値は`?.`や`??`でチェックする
+- 型の項目で、無いかもしれないものは`| null`ではなく省略形の`?:`で書く。例：`product?: Product`
+- API のレスポンスの`null`の項目は、`lib/axios`のレスポンスの変換`snakeCamel`で取り除くので、受け取ると`undefined`になる。有るかどうかは`!== undefined`で判定する
+- BE の入力の型には初期値を付けないので、値が無いことを伝える項目は`null`で送る。FE の型は`?:`のままにし、`api/`の関数で`?? null`にして送る。例：`camelSnake({ ...request, period: request.period ?? null })`
+- `useState`の型引数の`| null`は、この決まりに含めない
 - console.logは使用しない（エラーはサイレント処理またはUI通知）
 - ISO で決まっているコードは、enum の値を ISO の書き方にする（`Country.Jp = 'JP'`・`Locale.Ja = 'ja'`）。値は BE と同じにする
 

@@ -106,7 +106,7 @@ export interface ComicUpdateIn extends MediaUpdateIn {
 export interface ImageItem {
   key: string
   src: string
-  file: File | null
+  file?: File
 }
 
 export interface PictureUpdateIn extends MediaUpdateIn {

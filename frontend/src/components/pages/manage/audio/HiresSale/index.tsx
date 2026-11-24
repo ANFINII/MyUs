@@ -24,8 +24,8 @@ import style from './HiresSale.module.scss'
 interface Props {
   ulid: string
   seller: PaymentSellerOut
-  hires: Hires | null
-  product: Product | null
+  hires?: Hires
+  product?: Product
   handleToast: (content: string, isError: boolean) => void
 }
 
@@ -37,12 +37,12 @@ export default function HiresSale(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const currency = product?.price.currency ?? seller.currency
   const [file, setFile] = useState<File | null>(null)
-  const [fileHires, setFileHires] = useState<Hires | null>(null)
+  const [fileHires, setFileHires] = useState<Hires | undefined>(undefined)
   const [text, setText] = useState<string>(priceText(product?.price.amount ?? 0, currency))
-  const [isSale, setIsSale] = useState<boolean>(hires !== null)
+  const [isSale, setIsSale] = useState<boolean>(hires !== undefined)
 
-  const isAvailable = seller.isAvailable || hires !== null
-  const isEnabled = seller.isEnabled || hires !== null
+  const isAvailable = seller.isAvailable || hires !== undefined
+  const isEnabled = seller.isEnabled || hires !== undefined
   const isSellable = isAvailable && isEnabled
   const selectedHires = file === null ? hires : fileHires
 
@@ -91,17 +91,17 @@ export default function HiresSale(props: Props): React.JSX.Element {
 
   return (
     <>
-      <ToggleCard label={t('manage.form.sale')} isActive={isSale} disable={!isSellable || hires !== null} onClick={isSellable && hires === null ? handleSale : undefined} />
+      <ToggleCard label={t('manage.form.sale')} isActive={isSale} disable={!isSellable || hires !== undefined} onClick={isSellable && hires === undefined ? handleSale : undefined} />
       {!isSellable && <SellerHint isAvailable={isAvailable} />}
       {isSale && (
         <VStack gap="4" className={style.hires}>
           <p className={style.hires_title}>{t('manage.hires.title')}</p>
           <InputFile label={t('manage.hires.file')} accept=".flac,audio/flac" onChange={handleFile} />
-          <p className={style.hires_note}>{selectedHires === null ? t('manage.hires.fileHint') : hiresLabel(selectedHires)}</p>
+          <p className={style.hires_note}>{selectedHires === undefined ? t('manage.hires.fileHint') : hiresLabel(selectedHires)}</p>
           <Input label={t('manage.form.price', { currency })} type="number" name="hiresPrice" value={text} onChange={handlePrice} />
           <HStack gap="4">
             <Button color="green" size="s" name={t('manage.button.save')} loading={loading} onClick={handleSave} />
-            {hires !== null && <Button color="red" size="s" name={t('manage.hires.stop')} loading={loading} onClick={handleStop} />}
+            {hires !== undefined && <Button color="red" size="s" name={t('manage.hires.stop')} loading={loading} onClick={handleStop} />}
           </HStack>
         </VStack>
       )}
