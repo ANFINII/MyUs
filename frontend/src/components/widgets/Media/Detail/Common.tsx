@@ -13,7 +13,7 @@ interface Props {
     content: string
     read: number
     like: number
-    created: Date
+    publishAt: Date
     comments: Comment[]
     hashtags: Hashtag[]
     channel: Channel
