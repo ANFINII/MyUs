@@ -8,6 +8,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError
 from myus.utils.functions.common import get_client_ip
 from .auth import auth_check
+from .media import convert_author
 from .schema.advertise import AdvertiseListOut, AdvertiseOut, AdvertiseReadOut
 from .schema.common import ErrorOut, ErrorType
 
@@ -73,7 +74,6 @@ def convert_advertises(objs: list[AdvertiseData], author_map: dict[int, AuthorDT
             title=o.title,
             url=o.url,
             content=o.content,
-            author_name=author_map[o.author_id].nickname if o.author_id in author_map else "",
             image=o.image,
             video=o.video,
             read=o.read,
@@ -82,6 +82,7 @@ def convert_advertises(objs: list[AdvertiseData], author_map: dict[int, AuthorDT
             publish=o.publish,
             created=o.created,
             updated=o.updated,
+            author=convert_author(author_map[o.author_id]) if o.author_id in author_map else None,
         )
         for o in objs
     ]

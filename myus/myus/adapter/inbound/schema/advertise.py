@@ -2,6 +2,7 @@ from datetime import date, datetime
 from pydantic import BaseModel
 from myus.utils.enum.advertise import AdvertiseType
 from .common import Title, Url
+from .user import AuthorOut
 
 
 class AdvertiseIn(BaseModel):
@@ -25,7 +26,6 @@ class AdvertiseOut(BaseModel):
     title: str
     url: str
     content: str
-    author_name: str
     image: str
     video: str
     read: int
@@ -34,6 +34,7 @@ class AdvertiseOut(BaseModel):
     publish: bool
     created: datetime
     updated: datetime
+    author: AuthorOut | None
 
 
 class AdvertiseListOut(BaseModel):
