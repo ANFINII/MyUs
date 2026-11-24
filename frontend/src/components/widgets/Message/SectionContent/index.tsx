@@ -33,8 +33,9 @@ export default function SectionContent(props: Props): React.JSX.Element {
   return (
     <div className={cx(style.content, isContent && style.active)}>
       <div className={style.header}>
-        <button type="button" aria-label={t('action.close')} title={t('action.close')} className={style.close} onClick={onClose}>
-          <IconCross size="20" />
+        <button type="button" className={style.close} onClick={onClose}>
+          {t('action.close')}
+          <IconCross size="14" />
         </button>
       </div>
       <div className={style.body}>
@@ -45,7 +46,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
               <Divide />
             </>
           )}
-          <HStack gap="4">
+          <HStack gap="4" justify="between">
             <ProfileInfo avatar={channel.avatar} ulid={channel.ownerUlid} name={channel.name} countLabel={t('count.subscribers')} count={subscribeCount} />
             <div className={style.subscribe}>
               <SubscribeButton isSubscribe={mediaUser.isSubscribe} disabled={isFollowDisable} onModal={onModal} onSubscribe={onSubscribe} />
