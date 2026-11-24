@@ -1,19 +1,61 @@
 .lyric {
-  position: relative;
-  height: 200px;
-  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  height: 245px;
   border-radius: 10px;
   background: rgb(20, 20, 20);
-  scrollbar-width: none;
-  overflow-y: auto;
+  overflow: hidden;
   transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 
-  &::-webkit-scrollbar {
-    display: none;
+  &.expand {
+    height: 565px;
   }
 
-  &.expand {
-    height: 520px;
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 5px 10px 5px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+    .title {
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .expand_button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 35px;
+      height: 35px;
+      padding: 0;
+      color: rgb(255, 255, 255);
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background 0.2s;
+      cursor: pointer;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+    }
+  }
+
+  .body {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    padding: 20px;
+    scrollbar-width: none;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
   }
 
   .line {

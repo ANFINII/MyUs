@@ -1047,6 +1047,7 @@
       "count": "{{count}}件"
     },
     "audio": {
+      "lyric": "歌詞",
       "hiresTitle": "ハイレゾ音源",
       "hiresDownload": "ハイレゾをダウンロード",
       "hiresNotice": "購入後、ダウンロードできるようになるまで少し時間がかかる場合があります。"
