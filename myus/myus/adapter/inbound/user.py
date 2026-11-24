@@ -475,4 +475,4 @@ class UserAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         advertises = advertises_ret.ok_value
-        return 200, AdvertiseListOut(items=convert_advertises(advertises), total=len(advertises))
+        return 200, AdvertiseListOut(items=convert_advertises(advertises, {}), total=len(advertises))

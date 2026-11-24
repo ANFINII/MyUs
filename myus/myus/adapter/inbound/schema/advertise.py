@@ -25,6 +25,7 @@ class AdvertiseOut(BaseModel):
     title: str
     url: str
     content: str
+    author_name: str
     image: str
     video: str
     read: int

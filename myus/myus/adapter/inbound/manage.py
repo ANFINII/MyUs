@@ -782,7 +782,7 @@ class ManageAdvertiseAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs, total = advertises_ret.ok_value
-        return 200, AdvertiseListOut(items=convert_advertises(objs), total=total)
+        return 200, AdvertiseListOut(items=convert_advertises(objs, {}), total=total)
 
     @staticmethod
     @router.get("/{ulid}", response={200: AdvertiseOut, 400: ErrorOut, 500: ErrorOut})
@@ -809,7 +809,7 @@ class ManageAdvertiseAPI:
                     assert_never(advertise_ret.err_value)
 
         advertise = advertise_ret.ok_value
-        return 200, convert_advertises([advertise])[0]
+        return 200, convert_advertises([advertise], {})[0]
 
     @staticmethod
     @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})

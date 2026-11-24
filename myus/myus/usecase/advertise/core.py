@@ -11,6 +11,8 @@ from myus.utils.enum.advertise import AdvertiseType
 from myus.utils.functions.common import create_url
 from myus.utils.functions.transaction import atomic_result
 from ._convert import is_active, save_read_data
+from ..dto.user import AuthorDTO
+from ..user._convert import get_author_map_data
 from ..user.core import get_user_data
 
 
@@ -58,7 +60,7 @@ def get_user_advertises(user_ulid: str) -> Result[list[AdvertiseData], FatalErro
 
 
 @Result.shield_exception()
-def get_global_advertises(user_id: int | None) -> Result[list[AdvertiseData], FatalError]:
+def get_global_advertises(user_id: int | None) -> Result[tuple[list[AdvertiseData], dict[int, AuthorDTO]], FatalError]:
     if user_id is not None:
         user_ret = get_user_data(user_id=user_id)
         if user_ret.is_err:
@@ -67,7 +69,7 @@ def get_global_advertises(user_id: int | None) -> Result[list[AdvertiseData], Fa
         user = user_ret.ok_value
         plan = get_plan(user.user_plan.plan) if user is not None else None
         if user is not None and plan is not None and plan.is_hide_global_advertise and not user.mypage.is_advertise:
-            return Result.ok([])
+            return Result.ok(([], {}))
 
     today = timezone.localdate()
     repo = injector.get(AdvertiseInterface)
@@ -77,7 +79,7 @@ def get_global_advertises(user_id: int | None) -> Result[list[AdvertiseData], Fa
 
     ids = ids_ret.ok_value
     if len(ids) == 0:
-        return Result.ok([])
+        return Result.ok(([], {}))
 
     objs_ret = repo.bulk_get(ids)
     if objs_ret.is_err:
@@ -85,7 +87,13 @@ def get_global_advertises(user_id: int | None) -> Result[list[AdvertiseData], Fa
 
     objs = objs_ret.ok_value
     picked = random.sample(objs, min(GLOBAL_ADVERTISE_LIMIT, len(objs)))
-    return Result.ok([replace(a, image=create_url(a.image), video=create_url(a.video)) for a in picked])
+    author_map_ret = get_author_map_data(list({a.author_id for a in picked}))
+    if author_map_ret.is_err:
+        return Result.err(author_map_ret.err_value)
+
+    author_map = author_map_ret.ok_value
+    data = [replace(a, image=create_url(a.image), video=create_url(a.video)) for a in picked]
+    return Result.ok((data, author_map))
 
 
 @Result.shield_exception()
