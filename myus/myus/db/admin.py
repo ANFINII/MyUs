@@ -60,17 +60,17 @@ class MyPageInline(admin.StackedInline):
         return False
 
 
-class UserNotificationInline(admin.TabularInline):
-    model = UserNotification
-    verbose_name = "通知設定"
+class UserCustomInline(admin.TabularInline):
+    model = UserCustom
+    verbose_name = "カスタム設定"
 
     def has_delete_permission(self, request, obj=None):
         return False
 
 
-class UserCustomInline(admin.TabularInline):
-    model = UserCustom
-    verbose_name = "カスタム設定"
+class UserNotificationInline(admin.TabularInline):
+    model = UserNotification
+    verbose_name = "通知設定"
 
     def has_delete_permission(self, request, obj=None):
         return False
@@ -123,7 +123,7 @@ class UserAdmin(ImportExportModelAdmin):
     search_fields = ("email", "username", "nickname")
     ordering = ("id",)
     readonly_fields = ("last_login", "date_joined")
-    inlines = [ProfileInline, MyPageInline, UserNotificationInline, UserCustomInline, SearchTagInline]
+    inlines = [ProfileInline, MyPageInline, UserCustomInline, UserNotificationInline, SearchTagInline]
 
     # 詳細画面
     fieldsets = [

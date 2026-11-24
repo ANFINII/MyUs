@@ -204,6 +204,10 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             measurement_id="",
             is_advertise=False,
         ),
+        custom=UserCustomData(
+            player_color=PlayerColor.CYAN,
+            bar_color=BarColor.SKY,
+        ),
         notification=UserNotificationData(
             is_video=False,
             is_audio=False,
@@ -215,10 +219,6 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             is_reply=True,
             is_like=True,
             is_views=True,
-        ),
-        custom=UserCustomData(
-            player_color=PlayerColor.CYAN,
-            bar_color=BarColor.SKY,
         ),
         user_plan=UserPlanData(
             plan=PlanName.FREE,

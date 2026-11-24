@@ -9,8 +9,8 @@ class UserAllData:
     user: UserData
     profile: ProfileData
     mypage: MyPageData
-    notification: UserNotificationData
     custom: UserCustomData
+    notification: UserNotificationData
     user_plan: UserPlanData
 
 
@@ -55,6 +55,12 @@ class MyPageData:
 
 
 @dataclass(frozen=True, slots=True)
+class UserCustomData:
+    player_color: PlayerColor
+    bar_color: BarColor
+
+
+@dataclass(frozen=True, slots=True)
 class UserNotificationData:
     is_video: bool
     is_audio: bool
@@ -66,12 +72,6 @@ class UserNotificationData:
     is_reply: bool
     is_like: bool
     is_views: bool
-
-
-@dataclass(frozen=True, slots=True)
-class UserCustomData:
-    player_color: PlayerColor
-    bar_color: BarColor
 
 
 @dataclass(frozen=True, slots=True)

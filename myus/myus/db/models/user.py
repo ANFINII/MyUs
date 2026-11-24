@@ -105,6 +105,18 @@ class MyPage(models.Model):
         verbose_name_plural = "001 MyPage"
 
 
+class UserCustom(models.Model):
+    """UserCustom"""
+    id           = models.BigAutoField(primary_key=True)
+    user         = models.OneToOneField(User, on_delete=models.CASCADE, related_name="custom")
+    player_color = models.CharField(max_length=20, choices=PLAYER_COLOR_CHOICES)
+    bar_color    = models.CharField(max_length=20, choices=BAR_COLOR_CHOICES)
+
+    class Meta:
+        db_table = "user_custom"
+        verbose_name_plural = "001 カスタム設定"
+
+
 class UserNotification(models.Model):
     """UserNotification"""
     id         = models.BigAutoField(primary_key=True)
@@ -123,18 +135,6 @@ class UserNotification(models.Model):
     class Meta:
         db_table = "user_notification"
         verbose_name_plural = "001 通知設定"
-
-
-class UserCustom(models.Model):
-    """UserCustom"""
-    id           = models.BigAutoField(primary_key=True)
-    user         = models.OneToOneField(User, on_delete=models.CASCADE, related_name="custom")
-    player_color = models.CharField(max_length=20, choices=PLAYER_COLOR_CHOICES)
-    bar_color    = models.CharField(max_length=20, choices=BAR_COLOR_CHOICES)
-
-    class Meta:
-        db_table = "user_custom"
-        verbose_name_plural = "001 カスタム設定"
 
 
 class UserPlan(models.Model):

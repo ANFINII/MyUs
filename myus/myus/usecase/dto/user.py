@@ -83,6 +83,12 @@ class SettingMyPageDTO:
 
 
 @dataclass(frozen=True, slots=True)
+class SettingCustomDTO:
+    player_color: PlayerColor
+    bar_color: BarColor
+
+
+@dataclass(frozen=True, slots=True)
 class SettingNotificationDTO:
     is_video: bool
     is_audio: bool
@@ -94,12 +100,6 @@ class SettingNotificationDTO:
     is_reply: bool
     is_like: bool
     is_views: bool
-
-
-@dataclass(frozen=True, slots=True)
-class SettingCustomDTO:
-    player_color: PlayerColor
-    bar_color: BarColor
 
 
 @dataclass(frozen=True, slots=True)

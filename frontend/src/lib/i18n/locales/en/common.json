@@ -577,11 +577,6 @@
       "description": "Description",
       "submit": "Create"
     },
-    "notification": {
-      "title": "Notification settings",
-      "description": "Choose notifications, such as new posts from users you follow",
-      "item": "{{name}} notifications"
-    },
     "custom": {
       "title": "Custom settings",
       "description": "Set how things look for you, such as the player color and the video progress bar color",
@@ -608,6 +603,11 @@
         "Cyan": "Bright teal",
         "Aurora": "Header gradient"
       }
+    },
+    "notification": {
+      "title": "Notification settings",
+      "description": "Choose notifications, such as new posts from users you follow",
+      "item": "{{name}} notifications"
     },
     "payment": {
       "title": "Plans",

@@ -156,6 +156,14 @@ export interface NotificationOut {
   items: Notification[]
 }
 
+export interface UserCustom {
+  playerColor: PlayerColor
+  barColor: BarColor
+}
+
+export type UserCustomIn = UserCustom
+export type UserCustomOut = UserCustom
+
 export interface UserNotification {
   isVideo: boolean
   isAudio: boolean
@@ -171,11 +179,3 @@ export interface UserNotification {
 
 export type UserNotificationIn = UserNotification
 export type UserNotificationOut = UserNotification
-
-export interface UserCustom {
-  playerColor: PlayerColor
-  barColor: BarColor
-}
-
-export type UserCustomIn = UserCustom
-export type UserCustomOut = UserCustom

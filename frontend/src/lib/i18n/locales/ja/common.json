@@ -570,11 +570,6 @@
       "description": "説明",
       "submit": "作成"
     },
-    "notification": {
-      "title": "通知設定",
-      "description": "フォローしているユーザーの投稿通知などを設定",
-      "item": "{{name}}通知"
-    },
     "custom": {
       "title": "カスタム設定",
       "description": "プレイヤーの色や動画の再生バーの色など、自分の見え方を設定",
@@ -601,6 +596,11 @@
         "Cyan": "明るい青緑",
         "Aurora": "ヘッダーのグラデーション"
       }
+    },
+    "notification": {
+      "title": "通知設定",
+      "description": "フォローしているユーザーの投稿通知などを設定",
+      "item": "{{name}}通知"
     },
     "payment": {
       "title": "料金プラン",

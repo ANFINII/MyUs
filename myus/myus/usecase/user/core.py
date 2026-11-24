@@ -136,6 +136,29 @@ def update_mypage(user_id: int, input: SettingMyPageDTO, banner_file: UploadedFi
 
 
 @Result.shield_exception()
+def update_custom(user_id: int, input: SettingCustomDTO) -> Result[None, FindError]:
+    data_ret = get_user_data(user_id)
+    if data_ret.is_err:
+        return Result.err(data_ret.err_value)
+
+    data = data_ret.ok_value
+    if data is None:
+        return Result.err(NotFoundError("error.saveFailed"))
+
+    custom = UserCustomData(
+        player_color=input.player_color,
+        bar_color=input.bar_color,
+    )
+
+    save_data = replace(data, custom=custom)
+    save_ret = save_user_data(save_data)
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
 def update_notification(user_id: int, input: SettingNotificationDTO) -> Result[None, FindError]:
     data_ret = get_user_data(user_id)
     if data_ret.is_err:
@@ -159,29 +182,6 @@ def update_notification(user_id: int, input: SettingNotificationDTO) -> Result[N
     )
 
     save_data = replace(data, notification=notification)
-    save_ret = save_user_data(save_data)
-    if save_ret.is_err:
-        return Result.err(save_ret.err_value)
-
-    return Result.ok(None)
-
-
-@Result.shield_exception()
-def update_custom(user_id: int, input: SettingCustomDTO) -> Result[None, FindError]:
-    data_ret = get_user_data(user_id)
-    if data_ret.is_err:
-        return Result.err(data_ret.err_value)
-
-    data = data_ret.ok_value
-    if data is None:
-        return Result.err(NotFoundError("error.saveFailed"))
-
-    custom = UserCustomData(
-        player_color=input.player_color,
-        bar_color=input.bar_color,
-    )
-
-    save_data = replace(data, custom=custom)
     save_ret = save_user_data(save_data)
     if save_ret.is_err:
         return Result.err(save_ret.err_value)

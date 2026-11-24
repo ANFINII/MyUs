@@ -31,6 +31,11 @@ class SettingMyPageIn(BaseModel):
     is_advertise: bool
 
 
+class SettingCustomIn(BaseModel):
+    player_color: PlayerColor
+    bar_color: BarColor
+
+
 class SettingNotificationIn(BaseModel):
     is_video: bool
     is_audio: bool
@@ -42,11 +47,6 @@ class SettingNotificationIn(BaseModel):
     is_reply: bool
     is_like: bool
     is_views: bool
-
-
-class SettingCustomIn(BaseModel):
-    player_color: PlayerColor
-    bar_color: BarColor
 
 
 class SettingProfileOut(BaseModel):
@@ -84,6 +84,11 @@ class SettingMyPageOut(BaseModel):
     is_advertise: bool
 
 
+class SettingCustomOut(BaseModel):
+    player_color: PlayerColor
+    bar_color: BarColor
+
+
 class SettingNotificationOut(BaseModel):
     is_video: bool
     is_audio: bool
@@ -95,8 +100,3 @@ class SettingNotificationOut(BaseModel):
     is_reply: bool
     is_like: bool
     is_views: bool
-
-
-class SettingCustomOut(BaseModel):
-    player_color: PlayerColor
-    bar_color: BarColor

@@ -22,8 +22,8 @@ api.add_router("/user", UserAPI().router, tags=["user"])
 
 api.add_router("/setting/profile", SettingProfileAPI().router, tags=["Setting"])
 api.add_router("/setting/mypage", SettingMyPageAPI().router, tags=["Setting"])
-api.add_router("/setting/notification", SettingNotificationAPI().router, tags=["Setting"])
 api.add_router("/setting/custom", SettingCustomAPI().router, tags=["Setting"])
+api.add_router("/setting/notification", SettingNotificationAPI().router, tags=["Setting"])
 api.add_router("/payment", PaymentAPI().router, tags=["Payment"])
 
 api.add_router("/manage/media/video", ManageVideoAPI().router, tags=["Manage Video"])

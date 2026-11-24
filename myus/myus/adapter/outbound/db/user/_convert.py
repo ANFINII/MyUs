@@ -12,16 +12,16 @@ from myus.utils.enum.user import PlayerColor, BarColor
 def convert_data(user: User) -> UserAllData:
     assert hasattr(user, "profile"), "Profile is required"
     assert hasattr(user, "mypage"), "Mypage is required"
-    assert hasattr(user, "notification"), "Notification is required"
     assert hasattr(user, "custom"), "Custom is required"
+    assert hasattr(user, "notification"), "Notification is required"
     assert hasattr(user, "user_plan"), "User plan is required"
 
     return UserAllData(
         user=user_data(user),
         profile=profile_data(user.profile),
         mypage=mypage_data(user.mypage),
-        notification=user_notification_data(user.notification),
         custom=user_custom_data(user.custom),
+        notification=user_notification_data(user.notification),
         user_plan=user_plan_data(user.user_plan),
     )
 
@@ -69,6 +69,12 @@ def mypage_data(mypage: MyPage) -> MyPageData:
     )
 
 
+def user_custom_data(user_custom: UserCustom) -> UserCustomData:
+    return UserCustomData(
+        player_color=PlayerColor(user_custom.player_color),
+        bar_color=BarColor(user_custom.bar_color),
+    )
+
 def user_notification_data(user_notification: UserNotification) -> UserNotificationData:
     return UserNotificationData(
         is_video=user_notification.is_video,
@@ -83,12 +89,6 @@ def user_notification_data(user_notification: UserNotification) -> UserNotificat
         is_views=user_notification.is_views,
     )
 
-
-def user_custom_data(user_custom: UserCustom) -> UserCustomData:
-    return UserCustomData(
-        player_color=PlayerColor(user_custom.player_color),
-        bar_color=BarColor(user_custom.bar_color),
-    )
 
 
 def user_plan_data(user_plan: UserPlan) -> UserPlanData:
@@ -145,6 +145,14 @@ def marshal_mypage_data(user: User, data: UserAllData) -> MyPage:
     )
 
 
+def marshal_user_custom_data(user: User, data: UserAllData) -> UserCustom:
+    custom = data.custom
+    return UserCustom(
+        user=user,
+        player_color=custom.player_color,
+        bar_color=custom.bar_color,
+    )
+
 def marshal_user_notification_data(user: User, data: UserAllData) -> UserNotification:
     notification = data.notification
     return UserNotification(
@@ -161,14 +169,6 @@ def marshal_user_notification_data(user: User, data: UserAllData) -> UserNotific
         is_views=notification.is_views,
     )
 
-
-def marshal_user_custom_data(user: User, data: UserAllData) -> UserCustom:
-    custom = data.custom
-    return UserCustom(
-        user=user,
-        player_color=custom.player_color,
-        bar_color=custom.bar_color,
-    )
 
 
 def marshal_user_plan_data(user: User, data: UserAllData) -> UserPlan:

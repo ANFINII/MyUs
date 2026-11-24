@@ -316,7 +316,7 @@ return Result.ok(new_ids)
 - 実行: `uv run pytest`（`tests/`。CIでも実行する）
 - テスト用DBは`--nomigrations`でモデルから直接作る（マイグレーションはgit管理外のため）。DBを作る権限のあるユーザーで実行する
 - 共通のfixtureは`tests/conftest.py`
-  - `make_user`: User・Profile・MyPage・UserNotification・UserCustom・UserPlanをまとめて作る
+  - `make_user`: User・Profile・MyPage・UserCustom・UserNotification・UserPlanをまとめて作る
   - `fake_payment`: `PaymentInterface`を`tests/fakes.py`の`FakePayment`に差し替える（Stripeを呼ばない。テストごとに元に戻る）
 - `PaymentEvent`の`content`（`PaymentEventContent`）と集約のイベント（`SUBSCRIPTION_EVENT_CLASSES`など）の形は、`tests/schema_compatibility/payment_event/*.json`・`es_event/*.json`に保存したJSONスキーマと比べて検査する（`test_schema_compatibility.py`）。比べる処理は`myus/utils/functions/schema_compatibility.py`、確かめるイベントの一覧は`export_event_schema`の`event_schemas`
   - 過去のイベントを読めなくなる変更（項目の削除・型の変更・必須の項目の追加・enumの値の削除）はテストが落ちる
