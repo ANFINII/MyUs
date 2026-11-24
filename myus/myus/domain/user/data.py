@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from datetime import date, datetime
 from myus.utils.enum.i18n import Country
-from myus.utils.enum.user import PlayerColor, BarColor
+from myus.utils.enum.user import BarColor, PlayerColor
 
 
 @dataclass(frozen=True, slots=True)
@@ -55,9 +55,9 @@ class MyPageData:
 
 @dataclass(frozen=True, slots=True)
 class UserCustomData:
-    player_color: PlayerColor
-    bar_color: BarColor
     is_advertise: bool
+    bar_color: BarColor
+    player_color: PlayerColor
 
 
 @dataclass(frozen=True, slots=True)

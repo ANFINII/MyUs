@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from myus.utils.enum.i18n import Country
-from myus.utils.enum.user import GenderType, PlayerColor, BarColor
+from myus.utils.enum.user import GenderType, BarColor, PlayerColor
 
 
 @dataclass(frozen=True, slots=True)
@@ -83,9 +83,9 @@ class SettingMyPageDTO:
 
 @dataclass(frozen=True, slots=True)
 class SettingCustomDTO:
-    player_color: PlayerColor
-    bar_color: BarColor
     is_advertise: bool
+    bar_color: BarColor
+    player_color: PlayerColor
 
 
 @dataclass(frozen=True, slots=True)

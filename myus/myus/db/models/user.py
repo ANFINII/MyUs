@@ -3,7 +3,7 @@ from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
 from django.core.validators import RegexValidator
 from django.db import models
 from django.utils import timezone
-from myus.utils.constants.choice import COUNTRY_CHOICES, GENDER_CHOICES, PLAN_CHOICES, PLAYER_COLOR_CHOICES, BAR_COLOR_CHOICES
+from myus.utils.constants.choice import COUNTRY_CHOICES, GENDER_CHOICES, PLAN_CHOICES, BAR_COLOR_CHOICES, PLAYER_COLOR_CHOICES
 from myus.utils.enum.i18n import Country
 from myus.utils.enum.user import PlanName
 from myus.utils.functions.file import avatar_upload
@@ -108,9 +108,9 @@ class UserCustom(models.Model):
     """UserCustom"""
     id           = models.BigAutoField(primary_key=True)
     user         = models.OneToOneField(User, on_delete=models.CASCADE, related_name="custom")
-    player_color = models.CharField(max_length=20, choices=PLAYER_COLOR_CHOICES)
-    bar_color    = models.CharField(max_length=20, choices=BAR_COLOR_CHOICES)
     is_advertise = models.BooleanField()
+    bar_color    = models.CharField(max_length=20, choices=BAR_COLOR_CHOICES)
+    player_color = models.CharField(max_length=20, choices=PLAYER_COLOR_CHOICES)
 
     class Meta:
         db_table = "user_custom"

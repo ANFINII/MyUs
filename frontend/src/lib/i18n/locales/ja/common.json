@@ -571,10 +571,15 @@
     },
     "custom": {
       "title": "カスタム設定",
-      "description": "プレイヤーの色、動画の再生バーの色、全体広告の自動再生など、自分の見え方を設定",
-      "playerColor": "プレイヤーの色",
-      "barColor": "動画の再生バーの色",
+      "description": "全体広告の自動再生、再生バーの色、プレイヤーの色など、自分の見え方を設定",
       "advertise": "全体広告",
+      "barColor": "再生バーの色",
+      "playerColor": "プレイヤーの色",
+      "barColors": {
+        "Default": "デフォルト",
+        "Cyan": "明るい青緑",
+        "Aurora": "ヘッダーのグラデーション"
+      },
       "playerColors": {
         "Default": "デフォルト",
         "Red": "赤",
@@ -588,11 +593,6 @@
         "White": "白",
         "Gray": "灰色",
         "Black": "黒"
-      },
-      "barColors": {
-        "Default": "デフォルト",
-        "Cyan": "明るい青緑",
-        "Aurora": "ヘッダーのグラデーション"
       }
     },
     "notification": {

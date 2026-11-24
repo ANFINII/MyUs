@@ -578,10 +578,15 @@
     },
     "custom": {
       "title": "Custom settings",
-      "description": "Set how things look for you, such as the player color, the video progress bar color and site-wide ad autoplay",
-      "playerColor": "Player color",
-      "barColor": "Video progress bar color",
+      "description": "Set how things look for you, such as site-wide ad autoplay, the progress bar color and the player color",
       "advertise": "Site-wide ads",
+      "barColor": "Progress bar color",
+      "playerColor": "Player color",
+      "barColors": {
+        "Default": "Default",
+        "Cyan": "Bright teal",
+        "Aurora": "Header gradient"
+      },
       "playerColors": {
         "Default": "Default",
         "Red": "Red",
@@ -595,11 +600,6 @@
         "White": "White",
         "Gray": "Gray",
         "Black": "Black"
-      },
-      "barColors": {
-        "Default": "Default",
-        "Cyan": "Bright teal",
-        "Aurora": "Header gradient"
       }
     },
     "notification": {

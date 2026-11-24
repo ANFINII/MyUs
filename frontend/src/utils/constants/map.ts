@@ -8,6 +8,12 @@ export const mediaTypeMap: Record<string, MediaType> = {
   Picture: MediaType.Picture,
 }
 
+export const barColorMap: Record<BarColor, string> = {
+  [BarColor.Default]: 'rgb(50, 150, 255)',
+  [BarColor.Cyan]: 'rgb(20, 150, 195)',
+  [BarColor.Aurora]: 'linear-gradient(60deg, rgb(0, 0, 50) 0%, rgb(10, 115, 120) 60%, rgb(255, 0, 130) 100%)',
+}
+
 export const playerColorMap: Record<PlayerColor, string> = {
   [PlayerColor.Default]: 'rgb(20, 150, 195)',
   [PlayerColor.Red]: 'rgb(200, 40, 60)',
@@ -21,10 +27,4 @@ export const playerColorMap: Record<PlayerColor, string> = {
   [PlayerColor.White]: 'rgb(245, 245, 245)',
   [PlayerColor.Gray]: 'rgb(90, 95, 105)',
   [PlayerColor.Black]: 'rgb(20, 20, 20)',
-}
-
-export const barColorMap: Record<BarColor, string> = {
-  [BarColor.Default]: 'rgb(50, 150, 255)',
-  [BarColor.Cyan]: 'rgb(20, 150, 195)',
-  [BarColor.Aurora]: 'linear-gradient(60deg, rgb(0, 0, 50) 0%, rgb(10, 115, 120) 60%, rgb(255, 0, 130) 100%)',
 }

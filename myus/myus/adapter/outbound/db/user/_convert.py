@@ -6,7 +6,7 @@ from myus.db.models.user import MyPage, Profile, User, UserCustom, UserNotificat
 from myus.domain.user.data import MyPageData, ProfileData, UserAllData, UserCustomData, UserData, UserNotificationData, UserPlanData
 from myus.utils.enum.i18n import Country
 from myus.utils.enum.media import MediaType
-from myus.utils.enum.user import PlayerColor, BarColor
+from myus.utils.enum.user import BarColor, PlayerColor
 
 
 def convert_data(user: User) -> UserAllData:
@@ -70,9 +70,9 @@ def mypage_data(mypage: MyPage) -> MyPageData:
 
 def user_custom_data(user_custom: UserCustom) -> UserCustomData:
     return UserCustomData(
-        player_color=PlayerColor(user_custom.player_color),
-        bar_color=BarColor(user_custom.bar_color),
         is_advertise=user_custom.is_advertise,
+        bar_color=BarColor(user_custom.bar_color),
+        player_color=PlayerColor(user_custom.player_color),
     )
 
 def user_notification_data(user_notification: UserNotification) -> UserNotificationData:
@@ -148,9 +148,9 @@ def marshal_user_custom_data(user: User, data: UserAllData) -> UserCustom:
     custom = data.custom
     return UserCustom(
         user=user,
-        player_color=custom.player_color,
-        bar_color=custom.bar_color,
         is_advertise=custom.is_advertise,
+        bar_color=custom.bar_color,
+        player_color=custom.player_color,
     )
 
 def marshal_user_notification_data(user: User, data: UserAllData) -> UserNotification:

@@ -12,7 +12,7 @@ export interface UserContextType {
 
 export const UserContext = createContext<UserContextType | undefined>(undefined)
 
-const initUser = { avatar: '', ulid: '', nickname: '', playerColor: PlayerColor.Default, barColor: BarColor.Default, isActive: false, isStaff: false }
+const initUser = { avatar: '', ulid: '', nickname: '', barColor: BarColor.Default, playerColor: PlayerColor.Default, isActive: false, isStaff: false }
 
 interface Props {
   children: React.ReactNode

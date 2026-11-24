@@ -158,6 +158,7 @@ export const routeTree = rootRoute.addChildren([
   page('/setting/mypage/edit', () => import('components/pages/setting/mypage/edit'), settingMypageLoader),
   page('/setting/mypage/channel/create', () => import('components/pages/setting/mypage/channel/create')),
   page('/setting/custom', () => import('components/pages/setting/custom'), settingCustomLoader),
+  page('/setting/custom/edit', () => import('components/pages/setting/custom/edit'), settingCustomLoader),
   page('/setting/notification', () => import('components/pages/setting/notification'), settingNotificationLoader),
   page('/setting/password/change', () => import('components/pages/setting/password/change'), settingPasswordLoader),
   page('/setting/password/change-done', () => import('components/pages/setting/password/change-done'), settingPasswordLoader),

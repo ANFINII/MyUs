@@ -56,8 +56,8 @@ class UserAPI:
             avatar=create_url(str(user.avatar)),
             ulid=str(user.ulid),
             nickname=user.nickname,
-            player_color=custom.player_color,
             bar_color=custom.bar_color,
+            player_color=custom.player_color,
             is_active=user.is_active,
             is_staff=user.is_staff,
         )
