@@ -39,7 +39,7 @@ export default function VideoCreate(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const { toast, handleToast } = useToast()
-  const [values, setValues] = useState<VideoIn>({ channelUlid, categoryUlid: '', publish: true, publishAt: datetimeISO(), title: '', content: '', videoUpload: '' })
+  const [values, setValues] = useState<VideoIn>({ channelUlid, categoryUlid: '', publish: true, publishAt: datetimeISO(), isAdvertise: true, title: '', content: '', videoUpload: '' })
   const [video, setVideo] = useState<File>()
   const [isUploading, setIsUploading] = useState<boolean>(false)
   const [percent, setPercent] = useState<number>(0)
@@ -54,6 +54,7 @@ export default function VideoCreate(props: Props): React.JSX.Element {
   const handleMovie = (file: File) => setVideo(file)
   const handlePublish = () => setValues({ ...values, publish: !values.publish })
   const handlePublishAt = (publishAt: string) => setValues({ ...values, publishAt: datetimeISO(publishAt) })
+  const handleAdvertise = () => setValues({ ...values, isAdvertise: !values.isAdvertise })
 
   const handleForm = async () => {
     const { channelUlid, categoryUlid, title, content, image } = values
@@ -89,6 +90,7 @@ export default function VideoCreate(props: Props): React.JSX.Element {
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.publish} onClick={handlePublish} />
           <DatePicker label={t('manage.form.publishAt')} name="publishAt" value={datetimeLocal(values.publishAt)} onChange={handlePublishAt} isTime />
+          <ToggleCard label={t('manage.form.advertise')} isActive={values.isAdvertise} onClick={handleAdvertise} />
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={values.channelUlid} options={channelOptions} onChange={handleSelect} />
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} required error={error} onChange={handleInput} />

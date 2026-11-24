@@ -421,6 +421,7 @@
     "form": {
       "publish": "公開する",
       "publishAt": "公開日時",
+      "advertise": "全体広告を入れる",
       "channel": "チャンネル",
       "category": "カテゴリー",
       "unselected": "未選択",

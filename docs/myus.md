@@ -220,6 +220,7 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 - 動画ファイル、変換済みファイル
 - サムネイル画像
 - 変換の状態（`encode_status`。`Encoding`・`Done`・`Failed`）
+- 全体広告を入れるか `is_advertise`。投稿者が投稿と編集の画面で決める。入れないときは、本編の前に全体広告を流さない
 - 詳細のプレーヤーは video.js 10 の `@videojs/react` で組む。部品は `widgets/Video/` にあり、`player.ts` で `createPlayer` から `Player` と `usePlayer` を作り、`Skin.tsx` に見た目と操作、`SettingsMenu.tsx` に速度と画質のメニューを置く。本番の HLS は MPEG-TS なので、再生には `HlsJsVideo` を使う
 - 一覧のカードは `<video>` をそのまま使い、カーソルを乗せたら音を消して再生し、外したら最初に戻す
 - 再生ボタンの横に10秒戻すボタンと10秒送るボタンを出す。`SeekButton` を使い、秒数はオーディオのプレーヤーと同じ `SKIP_SECONDS`

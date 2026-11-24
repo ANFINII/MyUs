@@ -19,6 +19,7 @@ class VideoData:
     like: int
     publish: bool
     publish_at: datetime
+    is_advertise: bool
     created: datetime
     updated: datetime
     category_ulid: str

@@ -35,14 +35,14 @@ interface Props {
 
 export default function ManageVideoEdit(props: Props): React.JSX.Element {
   const { channels, categories, data } = props
-  const { categoryUlid, title, content, publish, publishAt } = data
+  const { categoryUlid, title, content, publish, publishAt, isAdvertise } = data
 
   const router = useRouter()
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const { toast, handleToast } = useToast()
-  const [values, setValues] = useState<VideoUpdateIn>({ categoryUlid, title, content, publish, publishAt: datetimeISO(publishAt), videoUpload: '' })
+  const [values, setValues] = useState<VideoUpdateIn>({ categoryUlid, title, content, publish, publishAt: datetimeISO(publishAt), isAdvertise, videoUpload: '' })
   const [video, setVideo] = useState<File>()
   const [isUploading, setIsUploading] = useState<boolean>(false)
   const [percent, setPercent] = useState<number>(0)
@@ -59,6 +59,7 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
   const handleMovie = (file: File) => setVideo(file)
   const handlePublish = () => setValues({ ...values, publish: !values.publish })
   const handlePublishAt = (publishAt: string) => setValues({ ...values, publishAt: datetimeISO(publishAt) })
+  const handleAdvertise = () => setValues({ ...values, isAdvertise: !values.isAdvertise })
 
   const handleForm = async () => {
     const { categoryUlid, title, content } = values
@@ -99,6 +100,7 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
           {isEncodeFailed && <Alert type="error">{t('manage.video.encodeFailedNotice')}</Alert>}
           <ToggleCard label={t('manage.form.publish')} isActive={values.publish} onClick={handlePublish} />
           <DatePicker label={t('manage.form.publishAt')} name="publishAt" value={datetimeLocal(values.publishAt)} onChange={handlePublishAt} isTime />
+          <ToggleCard label={t('manage.form.advertise')} isActive={values.isAdvertise} onClick={handleAdvertise} />
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={data.channel.ulid} options={channelOptions} disabled />
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} value={values.title} required error={error} onChange={handleInput} />

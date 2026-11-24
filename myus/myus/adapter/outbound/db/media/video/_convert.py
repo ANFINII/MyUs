@@ -22,6 +22,7 @@ def convert_data(obj: Video) -> VideoData:
         like=obj.like_count,
         publish=obj.publish,
         publish_at=obj.publish_at,
+        is_advertise=obj.is_advertise,
         created=obj.created,
         updated=obj.updated,
         category_ulid=category.ulid if category is not None else "",
@@ -54,4 +55,5 @@ def marshal_data(data: VideoData) -> Video:
         read=data.read,
         publish=data.publish,
         publish_at=data.publish_at,
+        is_advertise=data.is_advertise,
     )

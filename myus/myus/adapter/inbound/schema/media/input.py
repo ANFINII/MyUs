@@ -9,6 +9,7 @@ class VideoIn(BaseModel):
     category_ulid: str
     publish: bool
     publish_at: datetime
+    is_advertise: bool
     title: Title
     content: str
     video_upload: str
@@ -93,6 +94,7 @@ class VideoUpdateIn(BaseModel):
     content: str
     publish: bool
     publish_at: datetime
+    is_advertise: bool
     video_upload: str
 
 

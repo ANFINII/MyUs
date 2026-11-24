@@ -427,6 +427,7 @@
     "form": {
       "publish": "Publish",
       "publishAt": "Publish at",
+      "advertise": "Show site-wide ads",
       "channel": "Channel",
       "category": "Category",
       "unselected": "Not selected",

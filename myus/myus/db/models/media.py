@@ -30,6 +30,7 @@ class Video(models.Model, MediaModel):
     read          = models.IntegerField(default=0)
     publish       = models.BooleanField(default=True)
     publish_at    = models.DateTimeField(default=timezone.now)
+    is_advertise  = models.BooleanField()
     created       = models.DateTimeField(auto_now_add=True)
     updated       = models.DateTimeField(auto_now=True)
 
