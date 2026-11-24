@@ -3,6 +3,7 @@ import { Advertise } from 'types/internal/advertise'
 import { postAdvertiseRead } from 'api/internal/advertise'
 import cx from 'utils/functions/cx'
 import { isHttpsUrl } from 'utils/functions/validation'
+import Button from 'components/parts/Button'
 import ExImage from 'components/parts/ExImage'
 import IconCross from 'components/parts/Icon/Cross'
 import IconExpand from 'components/parts/Icon/Expand'
@@ -25,6 +26,12 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
   const href = isHttpsUrl(url) ? url : undefined
 
   const handleRead = () => postAdvertiseRead(ulid)
+
+  const handleDetail = () => {
+    if (!href) return
+    handleRead()
+    window.open(href, '_blank', 'noopener,noreferrer')
+  }
 
   const text = (
     <div className={style.text}>
@@ -51,9 +58,7 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
       {isOpen ? (
         <div className={style.footer}>
           {text}
-          <a href={href} target="_blank" rel="noopener noreferrer" className={style.detail} onClick={handleRead}>
-            {t('advertise.detail')}
-          </a>
+          <Button color="blue" name={t('advertise.detail')} disabled={!href} className={style.detail} onClick={handleDetail} />
         </div>
       ) : (
         <a href={href} target="_blank" rel="noopener noreferrer" className={cx(style.footer, style.compact)} onClick={handleRead}>

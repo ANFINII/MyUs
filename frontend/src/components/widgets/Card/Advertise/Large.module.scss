@@ -108,20 +108,6 @@
   }
 
   .detail {
-    display: flex;
-    align-items: center;
     flex-shrink: 0;
-    height: 40px;
-    padding: 0 15px;
-    font-size: 13px;
-    font-weight: 500;
-    text-decoration: none;
-    color: rgb(255, 255, 255);
-    border-radius: 20px;
-    background: rgb(0, 100, 255);
-
-    &:hover {
-      background: rgb(0, 80, 205);
-    }
   }
 }
