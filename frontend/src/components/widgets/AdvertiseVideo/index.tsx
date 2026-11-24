@@ -1,4 +1,4 @@
-import { MouseEvent, SyntheticEvent, useState } from 'react'
+import { MouseEvent, SyntheticEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Advertise } from 'types/internal/advertise'
 import { postAdvertiseRead } from 'api/internal/advertise'
@@ -18,7 +18,21 @@ export default function AdvertiseVideo(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
   const [remain, setRemain] = useState<number>(SKIP_SECONDS)
-  const [isMuted, setIsMuted] = useState<boolean>(true)
+  const [isMuted, setIsMuted] = useState<boolean>(false)
+  const startedRef = useRef<boolean>(false)
+
+  const handleCanPlay = async (e: SyntheticEvent<HTMLVideoElement>) => {
+    if (startedRef.current) return
+    startedRef.current = true
+    const element = e.currentTarget
+    try {
+      await element.play()
+    } catch {
+      element.muted = true
+      setIsMuted(true)
+      element.play()?.catch(() => {})
+    }
+  }
 
   const handleTime = (e: SyntheticEvent<HTMLVideoElement>) => setRemain(Math.max(SKIP_SECONDS - Math.floor(e.currentTarget.currentTime), 0))
   const handlePlay = (e: MouseEvent<HTMLVideoElement>) => e.currentTarget.paused && e.currentTarget.play()
@@ -27,7 +41,7 @@ export default function AdvertiseVideo(props: Props): React.JSX.Element {
 
   return (
     <div className={style.advertise}>
-      <video src={video} poster={image} autoPlay muted={isMuted} playsInline className={style.video} onClick={handlePlay} onTimeUpdate={handleTime} onEnded={onEnd} onError={onEnd} />
+      <video src={video} poster={image} muted={isMuted} playsInline className={style.video} onCanPlay={handleCanPlay} onClick={handlePlay} onTimeUpdate={handleTime} onEnded={onEnd} onError={onEnd} />
       <span className={style.badge}>{t('advertise.badge')}</span>
       <a href={isHttpsUrl(url) ? url : undefined} target="_blank" rel="noopener noreferrer" className={style.link} onClick={handleRead}>
         {title}

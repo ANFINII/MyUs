@@ -14,11 +14,12 @@ interface Props {
   name: string
   label: string
   isOpen: boolean
+  isAutoPlay: boolean
   onToggle: () => void
 }
 
 export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
-  const { item, name, label, isOpen, onToggle } = props
+  const { item, name, label, isOpen, isAutoPlay, onToggle } = props
   const { ulid, url, title, image, video } = item
 
   const { t } = useTranslation()
@@ -52,7 +53,7 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
       </div>
       {isOpen && (
         <div className={style.media}>
-          {video ? <video src={video} poster={image} preload="metadata" autoPlay muted controls playsInline className={style.image} /> : <ExImage src={image} className={style.image} />}
+          {video ? <video src={video} poster={image} preload="metadata" autoPlay={isAutoPlay} muted controls playsInline className={style.image} /> : <ExImage src={image} className={style.image} />}
         </div>
       )}
       {isOpen ? (
