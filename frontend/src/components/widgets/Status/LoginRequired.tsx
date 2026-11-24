@@ -17,7 +17,7 @@ export default function LoginRequired(props: Props): React.JSX.Element {
   const handleLogin = () => router.push('/account/login')
 
   return (
-    <div className={cx(style.login_required, className)}>
+    <div className={cx(style.message, className)}>
       <p>{t('status.loginRequired')}</p>
       <Button name={t('status.login')} color="blue" onClick={handleLogin} />
     </div>
