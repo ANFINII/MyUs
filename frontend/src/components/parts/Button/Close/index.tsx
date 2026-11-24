@@ -3,15 +3,15 @@ import cx from 'utils/functions/cx'
 import IconCross from 'components/parts/Icon/Cross'
 import style from './Close.module.scss'
 
-type CloseSize = 'xs' | 's' | 'm' | 'l' | 'xl'
-type CloseWeight = 'thin' | 'regular'
+type Size = 'xs' | 's' | 'm' | 'l' | 'xl'
+type Weight = 'thin' | 'regular'
 
-const ICON_SIZE: Record<CloseSize, string> = { xs: '10', s: '12', m: '14', l: '16', xl: '28' }
+const ICON_SIZE: Record<Size, string> = { xs: '10', s: '12', m: '14', l: '16', xl: '28' }
 
 interface Props {
   title?: string
-  size?: CloseSize
-  weight?: CloseWeight
+  size?: Size
+  weight?: Weight
   isDark?: boolean
   className?: string
   onClick: (e: MouseEvent<HTMLButtonElement>) => void
