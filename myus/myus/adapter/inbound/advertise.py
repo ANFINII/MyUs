@@ -3,10 +3,12 @@ from ninja import Router
 from django.http import HttpRequest
 from myus.domain.advertise.data import AdvertiseData
 from myus.usecase.advertise.core import get_global_advertises, get_user_advertises, increment_advertise_read
+from myus.usecase.dto.user import AuthorDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError
 from myus.utils.functions.common import get_client_ip
 from .auth import auth_check
+from .media import convert_author
 from .schema.advertise import AdvertiseListOut, AdvertiseOut, AdvertiseReadOut
 from .schema.common import ErrorOut, ErrorType
 
@@ -30,8 +32,8 @@ class AdvertiseAPI:
         if ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        objs = ret.ok_value
-        return 200, AdvertiseListOut(items=convert_advertises(objs), total=len(objs))
+        objs, author_map = ret.ok_value
+        return 200, AdvertiseListOut(items=convert_advertises(objs, author_map), total=len(objs))
 
     @staticmethod
     @router.get("/user/{user_ulid}", response={200: AdvertiseListOut, 500: ErrorOut})
@@ -43,7 +45,7 @@ class AdvertiseAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs = ret.ok_value
-        return 200, AdvertiseListOut(items=convert_advertises(objs), total=len(objs))
+        return 200, AdvertiseListOut(items=convert_advertises(objs, {}), total=len(objs))
 
     @staticmethod
     @router.post("/{ulid}/read", response={200: AdvertiseReadOut, 400: ErrorOut, 500: ErrorOut})
@@ -65,7 +67,7 @@ class AdvertiseAPI:
         return 200, AdvertiseReadOut(read=read)
 
 
-def convert_advertises(objs: list[AdvertiseData]) -> list[AdvertiseOut]:
+def convert_advertises(objs: list[AdvertiseData], author_map: dict[int, AuthorDTO]) -> list[AdvertiseOut]:
     return [
         AdvertiseOut(
             ulid=o.ulid,
@@ -80,6 +82,7 @@ def convert_advertises(objs: list[AdvertiseData]) -> list[AdvertiseOut]:
             publish=o.publish,
             created=o.created,
             updated=o.updated,
+            author=convert_author(author_map[o.author_id]) if o.author_id in author_map else None,
         )
         for o in objs
     ]
