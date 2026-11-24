@@ -12,44 +12,36 @@
   cursor: pointer;
 
   svg path {
-    stroke: currentColor;
-    stroke-linejoin: round;
+    stroke-width: 1.56px;
+  }
+
+  &.xs {
+    width: 18px;
+    height: 18px;
   }
 
   &.s {
-    width: 18px;
-    height: 18px;
-
-    svg path {
-      stroke-width: 1.5;
-    }
+    width: 20px;
+    height: 20px;
   }
 
   &.m {
-    width: 22px;
-    height: 22px;
-
-    svg path {
-      stroke-width: 0.8;
-    }
+    width: 33px;
+    height: 33px;
   }
 
   &.l {
     width: 24px;
     height: 24px;
-
-    svg path {
-      stroke-width: 0.6;
-    }
   }
 
   &.xl {
     width: 40px;
     height: 40px;
+  }
 
-    svg path {
-      stroke-width: 0;
-    }
+  &.thin svg path {
+    stroke-width: 1px;
   }
 
   &:hover {
