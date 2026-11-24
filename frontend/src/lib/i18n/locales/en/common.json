@@ -293,6 +293,7 @@
     "search": "Search...",
     "file": "Choose a file...",
     "date": "Select a date",
+    "clear": "Clear date",
     "prefecture": "Prefecture"
   },
   "table": {

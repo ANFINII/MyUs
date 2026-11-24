@@ -807,7 +807,7 @@ class ChatAPI:
 
     @staticmethod
     @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: ChatIn = Form(...)):
+    def create(request: HttpRequest, input: ChatIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
