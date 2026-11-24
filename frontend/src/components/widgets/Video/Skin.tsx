@@ -1,4 +1,4 @@
-import { SyntheticEvent, useRef, useState } from 'react'
+import { SyntheticEvent, useCallback, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   AirPlayButton,
@@ -66,6 +66,13 @@ export default function VideoSkin(props: Props): React.JSX.Element {
 
   const thumbnails = sceneThumbnails(scene, duration)
 
+  const handleContainer = useCallback(
+    (el: HTMLDivElement | null) => {
+      if (el && !isAdvertise) el.focus({ preventScroll: true })
+    },
+    [isAdvertise],
+  )
+
   const handleLoadedMetadata = (e: SyntheticEvent<HTMLVideoElement>) => {
     const media = e.currentTarget
     media.volume = getVolume()
@@ -101,7 +108,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const handleResumeClose = () => setResumeTime(0)
 
   return (
-    <Container className={style.player}>
+    <Container ref={handleContainer} className={style.player}>
       <HlsJsVideo
         src={src}
         poster={poster}
