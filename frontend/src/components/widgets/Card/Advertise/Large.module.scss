@@ -1,0 +1,107 @@
+.large {
+  border: 1px solid rgb(225, 230, 240);
+  border-radius: 10px;
+  background: rgb(255, 255, 255);
+  box-shadow: 0 2px 10px rgba(20, 30, 60, 0.1);
+  overflow: hidden;
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 5px 5px 10px;
+  }
+
+  .label {
+    padding: 0 6px;
+    font-size: 11px;
+    line-height: 18px;
+    color: rgb(95, 105, 120);
+    border: 1px solid rgb(180, 190, 205);
+    border-radius: 4px;
+  }
+
+  .close {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 30px;
+    padding: 0 10px;
+    font-size: 12px;
+    color: rgb(95, 105, 120);
+    border: none;
+    border-radius: 5px;
+    background: none;
+    cursor: pointer;
+
+    &:hover {
+      background: rgb(240, 240, 245);
+    }
+  }
+
+  .media {
+    display: block;
+  }
+
+  .image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: rgb(230, 235, 240);
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.45;
+    word-break: auto-phrase;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    color: rgb(5, 10, 40);
+    overflow: hidden;
+  }
+
+  .name {
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: rgb(35, 40, 60);
+    overflow: hidden;
+  }
+
+  .detail {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    height: 40px;
+    padding: 0 15px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+    border-radius: 20px;
+    background: rgb(0, 100, 255);
+
+    &:hover {
+      background: rgb(0, 80, 205);
+    }
+  }
+}
