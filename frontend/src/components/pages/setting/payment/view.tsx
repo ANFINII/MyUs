@@ -7,6 +7,7 @@ import { PaymentPlanOut, PaymentSellerOut, PaymentSubscriptionOut } from 'types/
 import { MypageOut } from 'types/internal/user'
 import { postPaymentCancelRevoke, postPaymentMethod, postPaymentSellerOnboard } from 'api/internal/payment'
 import { FetchError } from 'utils/constants/enum'
+import { plans } from 'utils/constants/plan'
 import { toLocale } from 'utils/functions/convert'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
@@ -14,12 +15,11 @@ import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import Link from 'components/parts/Link'
+import PlanDetail from 'components/widgets/PlanDetail'
 import CurrencyNotice from './CurrencyNotice'
 import CurrentBanner from './CurrentBanner'
 import style from './Payment.module.scss'
 import PlanCard from './PlanCard'
-import PlanDetail from './PlanDetail'
-import { plans } from './plans'
 
 interface Props {
   mypage: MypageOut
