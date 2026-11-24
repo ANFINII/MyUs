@@ -5,7 +5,11 @@ import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { Advertise, AdvertiseList } from 'types/internal/advertise'
 import { deleteManageAdvertises } from 'api/internal/manage/delete'
-import { FetchError } from 'utils/constants/enum'
+import { postPaymentAdvertiseCheckout } from 'api/internal/payment'
+import { AdvertiseStatus, AdvertiseType, FetchError } from 'utils/constants/enum'
+import { isAdvertiseRunning } from 'utils/functions/advertise'
+import { toLocale } from 'utils/functions/convert'
+import { formatPrice } from 'utils/functions/price'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { usePagination } from 'components/hooks/usePagination'
@@ -25,14 +29,12 @@ interface Props {
   page: number
 }
 
-const ADVERTISE_LIMIT = 5
-
 export default function ManageAdvertises(props: Props): React.JSX.Element {
   const { data, page } = props
   const { items, total } = data
 
   const router = useRouter()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const queryClient = useQueryClient()
   const { loading, handleLoading } = useLoading()
   const { toast, handleToast } = useToast()
@@ -44,6 +46,24 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
   const handleModal = () => setIsModal(!isModal)
   const handleEdit = (advertise: Advertise) => router.push(`/manage/advertise/${advertise.ulid}`)
   const handleCreate = () => router.push('/manage/advertise/create')
+
+  const handlePay = async (advertise: Advertise) => {
+    handleLoading(true)
+    const ret = await postPaymentAdvertiseCheckout({ advertiseUlid: advertise.ulid, locale: toLocale(router.locale) })
+    if (ret.isErr()) {
+      handleLoading(false)
+      handleToast(errorMessage(ret.error, FetchError.Post), true)
+      return
+    }
+    router.push(ret.value.url)
+  }
+
+  const statusCell = (advertise: Advertise): React.ReactNode => {
+    if (advertise.status === AdvertiseStatus.Pending) {
+      return <Button color="green" size="s" name={t('manage.advertise.payShort')} loading={loading} onClick={() => handlePay(advertise)} />
+    }
+    return isAdvertiseRunning(advertise) ? t('manage.advertise.statusActive') : t('manage.advertise.statusEnded')
+  }
 
   const handleDeleteSubmit = async () => {
     const ulids = Array.from(selectedKeys)
@@ -60,8 +80,6 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
     handleModal()
     await queryClient.invalidateQueries({ queryKey: queryKeys.manageAdvertiseAll })
   }
-
-  const isLimitReached = total >= ADVERTISE_LIMIT
 
   const columns: Column<Advertise>[] = [
     {
@@ -81,6 +99,13 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
           {a.title}
         </a>
       ),
+    },
+    {
+      key: 'type',
+      header: t('manage.table.type'),
+      align: 'center',
+      className: style.normal,
+      cell: (a) => (a.type === AdvertiseType.All ? t('manage.advertise.allShort') : t('manage.advertise.oneShort')),
     },
     {
       key: 'url',
@@ -104,6 +129,21 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
       align: 'center',
       className: style.normal,
       cell: (a) => a.period ?? '-',
+    },
+    {
+      key: 'status',
+      header: t('manage.table.status'),
+      align: 'center',
+      className: style.normal,
+      cell: statusCell,
+    },
+    {
+      key: 'price',
+      header: t('manage.table.price'),
+      align: 'right',
+      className: style.normal,
+      cellClass: style.number,
+      cell: (a) => (a.type === AdvertiseType.All ? formatPrice(a.price.amount, a.price.currency, i18n.language) : '-'),
     },
     {
       key: 'publish',
@@ -131,7 +171,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
 
   const button = (
     <ManageHeader count={selectedKeys.size} onModal={handleModal}>
-      <Button color="green" size="s" name={t('manage.button.new')} disabled={isLimitReached} onClick={handleCreate} />
+      <Button color="green" size="s" name={t('manage.button.new')} onClick={handleCreate} />
     </ManageHeader>
   )
 

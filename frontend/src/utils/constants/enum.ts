@@ -247,6 +247,18 @@ export enum AdvertiseType {
   One = 'One',
 }
 
+export enum AdvertiseStatus {
+  Pending = 'Pending',
+  Active = 'Active',
+}
+
+export enum AdvertiseFormat {
+  Image = 'Image',
+  Short = 'Short',
+  Long = 'Long',
+  Extended = 'Extended',
+}
+
 export enum CommentType {
   Video = 'Video',
   Audio = 'Audio',

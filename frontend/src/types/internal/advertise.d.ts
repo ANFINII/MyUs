@@ -1,12 +1,15 @@
+import { Money } from 'types/internal/payment'
 import { Author } from 'types/internal/user'
-import { AdvertiseType } from 'utils/constants/enum'
+import { AdvertiseFormat, AdvertiseStatus, AdvertiseType } from 'utils/constants/enum'
 
 export interface AdvertiseIn {
   title: string
   url: string
   content: string
   publish: boolean
-  period: string
+  type: AdvertiseType
+  weeks: number
+  period?: string
   image?: File
   video?: File
 }
@@ -16,7 +19,7 @@ export interface AdvertiseUpdateIn {
   url: string
   content: string
   publish: boolean
-  period: string
+  period?: string
   image?: File
   video?: File
 }
@@ -30,10 +33,14 @@ export interface Advertise {
   video: string
   read: number
   type: AdvertiseType
-  period?: string
+  status: AdvertiseStatus
+  format: AdvertiseFormat
+  weeks: number
   publish: boolean
   created: Date
   updated: Date
+  price: Money
+  period?: string
   author: Author | null
 }
 
@@ -47,4 +54,15 @@ export interface AdvertiseSearchParams {
   search?: string
   limit?: number
   offset?: number
+}
+
+export interface AdvertisePriceParams {
+  weeks: number
+  format: AdvertiseFormat
+}
+
+export interface AdvertisePrice {
+  rate: number
+  weekly: Money
+  price: Money
 }
