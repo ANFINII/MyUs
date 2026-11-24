@@ -123,10 +123,14 @@ export const pictureLoader = ({ queryClient, params }: PageLoad<{ ulid: string }
 
 export const chatLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
   postMediaRead({ ulid: params.ulid, mediaType: MediaType.Chat })
-  return queryClient.query(chatQuery(params.ulid))
+  const advertises = queryClient.query(globalAdvertisesQuery()).catch(noop)
+  return Promise.all([queryClient.query(chatQuery(params.ulid)), advertises])
 }
 
-export const chatThreadLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => queryClient.query(chatQuery(params.ulid))
+export const chatThreadLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
+  const advertises = queryClient.query(globalAdvertisesQuery()).catch(noop)
+  return Promise.all([queryClient.query(chatQuery(params.ulid)), advertises])
+}
 export const playlistsLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(playlistsQuery())
 export const playlistLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => queryClient.query(playlistQuery(params.ulid))
 
