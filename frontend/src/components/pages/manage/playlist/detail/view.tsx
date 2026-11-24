@@ -16,9 +16,9 @@ import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import AvatarLink from 'components/parts/Avatar/Link'
 import Button from 'components/parts/Button'
+import ButtonClose from 'components/parts/Button/Close'
 import ExImage from 'components/parts/ExImage'
 import IconArrow from 'components/parts/Icon/Arrow'
-import IconCross from 'components/parts/Icon/Cross'
 import IconGrip from 'components/parts/Icon/Grip'
 import IconPlaylist from 'components/parts/Icon/Playlist'
 import Input from 'components/parts/Input'
@@ -61,6 +61,7 @@ export default function PlaylistDetail(props: Props): React.JSX.Element {
   const thumbnailOptions = [{ label: t('playlist.thumbnailAuto'), value: '' }, ...editAudios.map((m) => ({ label: m.title, value: m.ulid }))]
 
   const handleModal = () => setIsModal(!isModal)
+  const handleBack = () => router.push('/manage/playlist')
   const handlePlay = (index: number) => play(audios, index)
   const handlePlayShuffle = () => playShuffle(audios)
   const handleStop = (e: React.MouseEvent) => e.stopPropagation()
@@ -104,12 +105,13 @@ export default function PlaylistDetail(props: Props): React.JSX.Element {
       {isEdit ? (
         <>
           <Button name={t('action.save')} color="green" size="s" loading={loading} disabled={editTitle.trim() === ''} onClick={handleSave} />
+          <Button name={t('action.delete')} color="red" size="s" disabled={loading} onClick={handleModal} />
           <Button name={t('action.cancel')} color="blue" size="s" disabled={loading} onClick={handleEdit} />
         </>
       ) : (
         <>
           <Button name={t('action.edit')} color="blue" size="s" onClick={handleEdit} />
-          <Button name={t('action.delete')} color="red" size="s" onClick={handleModal} />
+          <Button name={t('status.back')} color="blue" size="s" onClick={handleBack} />
         </>
       )}
     </HStack>
@@ -162,9 +164,7 @@ export default function PlaylistDetail(props: Props): React.JSX.Element {
                 <div className={style.item_title}>{audio.title}</div>
                 <div className={style.item_channel}>{audio.channel.name}</div>
               </div>
-              <button type="button" title={t('action.delete')} className={style.remove} onClick={() => handleRemove(index)}>
-                <IconCross size="18" />
-              </button>
+              <ButtonClose title={t('action.delete')} onClick={() => handleRemove(index)} />
             </li>
           ))}
         </ul>

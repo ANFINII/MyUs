@@ -75,19 +75,6 @@
     border-radius: 8px;
     background: rgb(240, 240, 240);
   }
-
-  .remove {
-    display: flex;
-    padding: 4px;
-    color: rgb(150, 150, 150);
-    border: none;
-    background: none;
-    cursor: pointer;
-
-    &:hover {
-      color: rgb(220, 50, 50);
-    }
-  }
 }
 
 .empty.empty {

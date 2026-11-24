@@ -13,7 +13,7 @@ import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
-import IconCross from 'components/parts/Icon/Cross'
+import ButtonClose from 'components/parts/Button/Close'
 import IconGrip from 'components/parts/Icon/Grip'
 import Input from 'components/parts/Input'
 import SelectBox from 'components/parts/Input/SelectBox'
@@ -119,9 +119,7 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
                     <span className={style.index}>{index + 1}</span>
                     <span className={style.title}>{item.title}</span>
                     {!item.publish && <span className={style.private}>{t('manage.series.private')}</span>}
-                    <button type="button" title={t('action.delete')} className={style.remove} onClick={() => handleRemove(index)}>
-                      <IconCross size="18" />
-                    </button>
+                    <ButtonClose title={t('action.delete')} onClick={() => handleRemove(index)} />
                   </li>
                 ))}
               </ol>
