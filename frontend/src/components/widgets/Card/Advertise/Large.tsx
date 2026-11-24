@@ -32,9 +32,9 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
           <IconCross size="14" />
         </button>
       </div>
-      <a href={href} target="_blank" rel="noopener noreferrer" className={style.media} onClick={handleRead}>
+      <div className={style.media}>
         {video ? <video src={video} poster={image} preload="metadata" muted playsInline className={style.image} /> : <ExImage src={image} className={style.image} />}
-      </a>
+      </div>
       <div className={style.footer}>
         <div className={style.text}>
           <span title={title} className={style.title}>
