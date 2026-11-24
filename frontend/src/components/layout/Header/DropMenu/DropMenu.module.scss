@@ -108,6 +108,10 @@
     visibility: hidden;
     align-self: center;
 
+    &:hover {
+      background: rgb(255, 215, 170);
+    }
+
     svg {
       float: none;
       margin: 0;
