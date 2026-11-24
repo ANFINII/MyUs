@@ -114,6 +114,7 @@ export const routeTree = rootRoute.addChildren([
   page('/menu/follow', () => import('components/pages/menu/follow'), followsLoader),
   page('/menu/follower', () => import('components/pages/menu/follower'), followersLoader),
   page('/menu/knowledge', () => import('components/pages/menu/knowledge')),
+  page('/menu/guide', () => import('components/pages/menu/guide')),
   page('/menu/userpolicy', () => import('components/pages/menu/userpolicy')),
   page('/menu/privacy', () => import('components/pages/menu/privacy')),
   page('/menu/commerce', () => import('components/pages/menu/commerce')),

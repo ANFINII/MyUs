@@ -1063,6 +1063,407 @@
       "manage": {
         "label": "Manage posts",
         "content": "Edit, hide, or delete your posts. You can also manage series and ads."
+      },
+      "guide": "Read the full guide"
+    },
+    "guide": {
+      "title": "User Guide",
+      "eyebrow": "USER GUIDE",
+      "heading": "MyUs User Guide",
+      "lead": "You write a song, and you want to draw its cover. You draw the cover, and you want to turn the story behind it into a comic. MyUs is a place to keep all of that creative work together in one channel. With video, audio, blogs, comics, pictures, and chat, you can share whatever you come up with, in the form it came to you.",
+      "points": {
+        "p1": "Six media in one place",
+        "p2": "Connect stories with series",
+        "p3": "Feedback fuels your next work"
+      },
+      "expand": "Expand all",
+      "collapse": "Collapse all",
+      "back": "Back to Features",
+      "start": {
+        "nav": "Getting started",
+        "eyebrow": "GETTING STARTED",
+        "title": "Your first post",
+        "lead": "When you sign up, a channel is created for you. All that's left is to upload your work.",
+        "steps": {
+          "signup": {
+            "title": "Create an account",
+            "text": "Enter your email address and we'll send you a sign-up link. Open it to finish signing up.",
+            "link": "Sign up"
+          },
+          "mypage": {
+            "title": "Set up your page",
+            "text": "Add an avatar, a banner, and a bio. They appear on your user page, so they are the first thing visitors see.",
+            "link": "Go to My Page"
+          },
+          "post": {
+            "title": "Post your work",
+            "text": "Choose a media type from the cloud icon at the top right. Add a title, description, category, and hashtags, then post.",
+            "link": "Go to Manage"
+          },
+          "deliver": {
+            "title": "Collect and share",
+            "text": "Put ongoing works into a series in story order. For people who love your work, you can offer ways to enjoy it more deeply.",
+            "link": "See plans"
+          }
+        }
+      },
+      "media": {
+        "nav": "Six media",
+        "eyebrow": "6 MEDIA",
+        "title": "Six media",
+        "lead": "Every media type supports likes, comments, view counts, categories, hashtags, and public or private posts.",
+        "detailView": "Detail page",
+        "listView": "List",
+        "howto": "How to use",
+        "spec": "Specs",
+        "video": {
+          "label": "Video",
+          "tag": "Watch",
+          "lead": "Post videos for your viewers. In the list, videos play when you hover over them, and on the detail page you can control playback with the keyboard or a double tap.",
+          "facts": {
+            "f1": {
+              "value": "30GB",
+              "label": "Max per video"
+            },
+            "f2": {
+              "value": "0.5–2x",
+              "label": "Playback speed"
+            },
+            "f3": {
+              "value": "50",
+              "label": "Videos resumed"
+            }
+          },
+          "howto": {
+            "h1": "In Manage, open Video and choose a video file and a thumbnail.",
+            "h2": "Large files are sent in parts, so uploads rarely stop midway.",
+            "h3": "After upload, the video is converted for smooth playback and then published."
+          },
+          "spec": {
+            "s1": "← → skip 10 seconds, Space plays or pauses, ↑ ↓ change the volume, M mutes, F goes full screen, and I opens picture-in-picture.",
+            "s2": "Double-click the left or right side, or double-tap on a phone, to skip back or forward 10 seconds.",
+            "s3": "Hover over the progress bar to see a small preview of that scene.",
+            "s4": "You can choose the quality, and AirPlay is supported.",
+            "s5": "The size limit depends on your plan. Free allows 5GB."
+          }
+        },
+        "audio": {
+          "label": "Audio",
+          "tag": "Listen",
+          "lead": "Post songs and audiobooks. Playback continues in the mini player as you move between pages, and lyrics light up in time with the music.",
+          "facts": {
+            "f1": {
+              "value": "24bit",
+              "label": "Hi-res"
+            },
+            "f2": {
+              "value": "-14 LUFS",
+              "label": "Even loudness"
+            },
+            "f3": {
+              "value": "200",
+              "label": "Songs per playlist"
+            }
+          },
+          "howto": {
+            "h1": "In Manage, open Audio and choose an audio file and a cover image.",
+            "h2": "Use Add lyric timing to record a time for each line while the song plays.",
+            "h3": "To offer hi-res audio, upload a 24bit FLAC on the edit page and set a price."
+          },
+          "spec": {
+            "s1": "MP3 files are used as is. WAV, FLAC, AAC, and others are converted to 320kbps MP3 for playback.",
+            "s2": "Audio below 192kbps is not accepted.",
+            "s3": "Click a cover in the list to play it in the mini player. When it ends, the next song in the same list plays.",
+            "s4": "Click a timed lyric line to play from there.",
+            "s5": "Hi-res supports 48kHz to 192kHz. Tracks of an hour or longer need Premium or above."
+          }
+        },
+        "blog": {
+          "label": "Blog",
+          "tag": "Read",
+          "lead": "Write novels, travel stories, or notes on how you make things. Add headings and images, and make the rest of an article paid if you like.",
+          "facts": {
+            "f1": {
+              "value": "2",
+              "label": "Free and paid parts"
+            },
+            "f2": {
+              "value": "TOC",
+              "label": "From headings"
+            },
+            "f3": {
+              "value": "Images",
+              "label": "In the article"
+            }
+          },
+          "howto": {
+            "h1": "In Manage, open Blog and write in the editor. You can use headings, bold, lists, images, and more.",
+            "h2": "Write the part you want to make paid in the paid section, and set a price."
+          },
+          "spec": {
+            "s1": "The paid part is shown only to the author and to people who have it.",
+            "s2": "Everyone else sees a box for getting it.",
+            "s3": "Paid parts are available on Standard and above."
+          }
+        },
+        "comic": {
+          "label": "Comic",
+          "tag": "Read",
+          "lead": "Upload a comic page by page and post it one episode at a time. Make the first few pages a free preview and offer the rest.",
+          "facts": {
+            "f1": {
+              "value": "Pages",
+              "label": "Reorder freely"
+            },
+            "f2": {
+              "value": "Preview",
+              "label": "Choose the pages"
+            },
+            "f3": {
+              "value": "1 hour",
+              "label": "URL lifetime"
+            }
+          },
+          "howto": {
+            "h1": "In Manage, open Comic and choose a cover and page images.",
+            "h2": "You can add, remove, and reorder pages later.",
+            "h3": "To make it paid, choose how many pages to preview and set a price."
+          },
+          "spec": {
+            "s1": "Pages other than the cover are stored where they can't be opened directly.",
+            "s2": "Page URLs expire after an hour, so they can't be read if they leak.",
+            "s3": "Put episodes into a series so readers can follow them in order."
+          }
+        },
+        "picture": {
+          "label": "Picture",
+          "tag": "Watch",
+          "lead": "Show photos and illustrations at the quality you uploaded them. When you offer the originals, you can also decide whether commercial use is allowed.",
+          "facts": {
+            "f1": {
+              "value": "5",
+              "label": "Images per post"
+            },
+            "f2": {
+              "value": "20MB",
+              "label": "Max per image"
+            },
+            "f3": {
+              "value": "Original",
+              "label": "Not converted"
+            }
+          },
+          "howto": {
+            "h1": "In Manage, open Picture and choose up to 5 images.",
+            "h2": "Set a price on the edit page to offer the originals.",
+            "h3": "Use the switch to choose whether commercial use is allowed."
+          },
+          "spec": {
+            "s1": "Images are stored as is without resizing. Only data such as the shooting location is removed.",
+            "s2": "On the detail page you can switch between images and see their width, height, and format.",
+            "s3": "People who get them can download all the images at once."
+          }
+        },
+        "chat": {
+          "label": "Chat",
+          "tag": "Talk",
+          "lead": "Open a room for a topic and talk with people around the world. Like a message board, you can split conversations into threads.",
+          "facts": {
+            "f1": {
+              "value": "Instant",
+              "label": "Real time"
+            },
+            "f2": {
+              "value": "Threads",
+              "label": "Split topics"
+            },
+            "f3": {
+              "value": "Deadline",
+              "label": "For posting"
+            }
+          },
+          "howto": {
+            "h1": "In Manage, open Chat and write a topic and description to open a room.",
+            "h2": "You can set a deadline for posting. Without one, there is no deadline.",
+            "h3": "Reply to a message to start a thread."
+          },
+          "spec": {
+            "s1": "Messages reach everyone in the room right away.",
+            "s2": "You can write messages with bold, lists, and more.",
+            "s3": "After the deadline, the room can still be read but not posted to."
+          }
+        }
+      },
+      "collect": {
+        "nav": "Collect",
+        "eyebrow": "COLLECT",
+        "title": "Collect",
+        "lead": "Instead of scattering your works, group them so viewers can follow along easily.",
+        "detail": "How to use and specs",
+        "channel": {
+          "who": "Creators",
+          "title": "Channel",
+          "text": "Where your works live. You can have several channels and keep each activity separate.",
+          "items": {
+            "i1": "Your first channel is created when you sign up.",
+            "i2": "Create new channels from My Page.",
+            "i3": "Viewers can subscribe to channels they like."
+          }
+        },
+        "series": {
+          "who": "Creators, Basic and above",
+          "title": "Series",
+          "text": "Group posts of the same type in a channel in the order you choose. Great for serialized comics or the songs on an album.",
+          "items": {
+            "i1": "On the Series page in Manage, you can create, rename, add posts, and reorder.",
+            "i2": "A post can belong to only one series.",
+            "i3": "Posts in the same series appear in order beside the detail page.",
+            "i4": "Series also appear in the Series tab of your user page.",
+            "i5": "Series you made stay visible after you cancel."
+          }
+        },
+        "playlist": {
+          "who": "Viewers, Basic and above",
+          "title": "Playlist",
+          "text": "Collect and arrange your favorite audio. Make it public to share it on your user page.",
+          "items": {
+            "i1": "Add songs with the + on the audio detail page, or the + that appears when you hover over a card. You can create a new playlist on the spot.",
+            "i2": "A playlist holds up to 200 songs. Each song can be added once.",
+            "i3": "Play all to hear them in order in the mini player.",
+            "i4": "Basic allows 2 playlists, and Standard and above have no limit.",
+            "i5": "After you cancel, you can still view, play, and delete them."
+          }
+        }
+      },
+      "support": {
+        "nav": "Support",
+        "eyebrow": "SUPPORT",
+        "title": "Turn love into strength for creators",
+        "lead": "Offer ways for fans to enjoy your work more deeply, right on the work's page without going to another site. The support you receive helps you make your next work.",
+        "share": "The share of support that goes to the creator. MyUs covers the card processing fees.",
+        "creator": "Creator 85%",
+        "platform": "MyUs 15%",
+        "table": {
+          "what": "What you can offer",
+          "media": "Media",
+          "can": "What supporters get",
+          "price": "Price"
+        },
+        "rows": {
+          "blog": {
+            "what": "The rest of an article",
+            "can": "Read the paid part",
+            "price": "¥300–50,000 or $3.00–500.00"
+          },
+          "hires": {
+            "what": "Hi-res audio",
+            "can": "Download a 24bit FLAC",
+            "price": "¥300–5,000 or $3.00–50.00"
+          },
+          "comic": {
+            "what": "All comic pages",
+            "can": "Read past the preview",
+            "price": "¥300–5,000 or $3.00–50.00"
+          },
+          "picture": {
+            "what": "Original images",
+            "can": "Download all images",
+            "price": "¥300–5,000 or $3.00–50.00"
+          }
+        },
+        "begin": {
+          "title": "How to start",
+          "items": {
+            "i1": "Switch to Standard or above.",
+            "i2": "Register an account to receive payouts from Selling content on the plans page.",
+            "i3": "Set a price on the create or edit page of a post."
+          }
+        },
+        "currency": {
+          "title": "Currency and prices",
+          "items": {
+            "i1": "The currency depends on the country or region in your profile. Japan uses yen, and everywhere else uses US dollars.",
+            "i2": "If you downgrade your plan, works that already have a price stay available."
+          }
+        },
+        "after": {
+          "title": "Once someone has it",
+          "items": {
+            "i1": "If even one person has a work, you can't make it free or delete it. This keeps it available to the people who have it.",
+            "i2": "For pictures, the creator decides whether supporters may use them commercially."
+          }
+        }
+      },
+      "connect": {
+        "nav": "Connect",
+        "eyebrow": "CONNECT",
+        "title": "Connect",
+        "lead": "Features that help people find your work and send you their reactions.",
+        "items": {
+          "follow": {
+            "title": "Follow",
+            "text": "Follow people you like to get notified of their new posts. See who you follow and your followers from the side menu."
+          },
+          "subscribe": {
+            "title": "Subscribe",
+            "text": "Subscribe to a channel rather than a person, to follow one activity at a time."
+          },
+          "comment": {
+            "title": "Comments and likes",
+            "text": "Comment on works and reply to comments. You can like both works and comments."
+          },
+          "notice": {
+            "title": "Notifications",
+            "text": "See posts, follows, likes, replies, and view counts together under the bell at the top right. Choose what you receive in notification settings."
+          },
+          "searchTag": {
+            "title": "Search tags",
+            "text": "Save up to 20 words you search often. Search in one click from the tag bar, and reorder them as you like."
+          },
+          "advertise": {
+            "title": "Ads",
+            "text": "Show your other works or announcements as ads beside your own detail pages. How many depends on your plan."
+          }
+        }
+      },
+      "plan": {
+        "nav": "Plans",
+        "eyebrow": "PLANS",
+        "title": "Plans",
+        "lead": "Basic features such as posting, comments, and follows are available on the Free plan.",
+        "note": "See the monthly price in your currency on the plans page. Paid plans renew automatically every month, and you can cancel anytime.",
+        "link": "See plans"
+      },
+      "faq": {
+        "nav": "FAQ",
+        "eyebrow": "FAQ",
+        "title": "FAQ",
+        "items": {
+          "encode": {
+            "q": "My video or audio doesn't show up in the list right away",
+            "a": "After upload, it is converted for smooth playback. Once that finishes, it appears in the list and on the detail page. Check the progress in the Conversion status column of the list in Manage."
+          },
+          "bitrate": {
+            "q": "My audio was marked as low bitrate",
+            "a": "Audio below 192kbps isn't accepted because conversion can't improve its sound. Upload the original source, such as WAV or FLAC, or a file with a higher bitrate."
+          },
+          "loudness": {
+            "q": "Doesn't the volume vary from song to song?",
+            "a": "We measure each song's loudness on upload and lower the volume of songs that are too loud during playback. The file itself is not changed."
+          },
+          "picture": {
+            "q": "Are my images resized or compressed?",
+            "a": "Images are stored as uploaded, without conversion. Only data such as the shooting location is removed. Only the list thumbnail is resized so it loads quickly."
+          },
+          "resume": {
+            "q": "Can I continue a video where I left off?",
+            "a": "Your browser remembers where you stopped, and the next time you open the video, you're asked whether to continue. Up to 50 videos are remembered."
+          },
+          "cancel": {
+            "q": "If I cancel, are my series and playlists deleted?",
+            "a": "No. They stay visible and playable. To create or edit them again, switch back to a paid plan."
+          }
+        }
       }
     },
     "channel": {
