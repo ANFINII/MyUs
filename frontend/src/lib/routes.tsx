@@ -1,5 +1,5 @@
 import { QueryClient } from '@tanstack/react-query'
-import { AsyncRouteComponent, createRootRouteWithContext, createRoute, lazyRouteComponent, redirect, ResolveParams } from '@tanstack/react-router'
+import { AsyncRouteComponent, createRootRouteWithContext, createRoute, lazyRouteComponent, ResolveParams } from '@tanstack/react-router'
 import {
   blogLoader,
   blogsLoader,
@@ -79,25 +79,14 @@ const page = <TPath extends string>(path: TPath, load: PageImport, loader?: Page
   })
 }
 
-const moved = <TPath extends string>(path: TPath, to: (params: ResolveParams<TPath>) => string) => {
-  return createRoute({
-    getParentRoute: () => rootRoute,
-    path,
-    beforeLoad: ({ params }) => {
-      throw redirect({ href: to(params as ResolveParams<TPath>), replace: true })
-    },
-  })
-}
-
 export const routeTree = rootRoute.addChildren([
   page('/', () => import('components/pages/home'), homeLoader),
   page('/userpage/$ulid', () => import('components/pages/userpage'), userPageLoader),
+  page('/userpage/playlist/$ulid', () => import('components/pages/userpage/playlist'), playlistLoader),
   page('/media/video', () => import('components/pages/media/video'), videosLoader),
   page('/media/video/$ulid', () => import('components/pages/media/video/detail'), videoLoader),
   page('/media/audio', () => import('components/pages/media/audio'), audiosLoader),
   page('/media/audio/$ulid', () => import('components/pages/media/audio/detail'), audioLoader),
-  moved('/media/music', () => '/media/audio'),
-  moved('/media/music/$ulid', (params) => `/media/audio/${params.ulid}`),
   page('/media/blog', () => import('components/pages/media/blog'), blogsLoader),
   page('/media/blog/$ulid', () => import('components/pages/media/blog/detail'), blogLoader),
   page('/media/comic', () => import('components/pages/media/comic'), comicsLoader),
@@ -151,9 +140,7 @@ export const routeTree = rootRoute.addChildren([
   page('/manage/series', () => import('components/pages/manage/series'), manageSeriesListLoader),
   page('/manage/series/$ulid', () => import('components/pages/manage/series/edit'), manageSeriesLoader),
   page('/manage/playlist', () => import('components/pages/manage/playlist'), playlistsLoader),
-  page('/manage/playlist/$ulid', () => import('components/pages/manage/playlist/detail'), playlistLoader),
-  moved('/menu/playlist', () => '/manage/playlist'),
-  moved('/menu/playlist/$ulid', (params) => `/manage/playlist/${params.ulid}`),
+  page('/manage/playlist/$ulid', () => import('components/pages/manage/playlist/edit'), playlistLoader),
 
   page('/setting/profile', () => import('components/pages/setting/profile'), settingProfileLoader),
   page('/setting/profile/edit', () => import('components/pages/setting/profile/edit'), settingProfileLoader),

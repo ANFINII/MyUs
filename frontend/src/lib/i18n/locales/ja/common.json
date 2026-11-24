@@ -355,9 +355,7 @@
       "search": "タイトルで検索",
       "posts": "投稿",
       "private": "非公開",
-      "empty": "投稿はまだありません。上から足してください",
-      "deleteTitle": "シリーズの削除",
-      "deleteConfirm": "「{{title}}」を削除しますか？投稿は消えません"
+      "empty": "投稿はまだありません。上から足してください"
     },
     "lyric": {
       "open": "歌詞の時刻を付ける",
@@ -727,8 +725,6 @@
     "playAll": "すべて再生",
     "playShuffle": "シャッフル再生",
     "emptyAudio": "オーディオはまだありません",
-    "deleteTitle": "プレイリストの削除",
-    "deleteConfirm": "「{{title}}」を削除しますか？",
     "add": "プレイリストに追加",
     "public": "公開",
     "private": "非公開",
