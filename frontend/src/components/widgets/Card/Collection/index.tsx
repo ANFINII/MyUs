@@ -26,7 +26,9 @@ export default function CollectionCard(props: Props): React.JSX.Element {
           <div title={title} className={style.title}>
             {title}
           </div>
-          <div className={style.sub}>{sub}</div>
+          <div title={sub} className={style.sub}>
+            {sub}
+          </div>
         </div>
       </Link>
     </Card>

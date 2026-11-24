@@ -58,7 +58,11 @@
   }
 
   .sub {
+    height: 20px;
     font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     color: rgb(40, 70, 150);
+    overflow: hidden;
   }
 }
