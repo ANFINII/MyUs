@@ -15,38 +15,12 @@
     z-index: 60;
   }
 
-  .header {
-    display: flex;
-    justify-content: flex-end;
-    flex-shrink: 0;
-    padding: 10px 15px 0;
-  }
-
-  .close {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    height: 30px;
-    padding: 0 10px;
-    font-size: 12px;
-    color: rgb(95, 105, 120);
-    border: none;
-    border-radius: 5px;
-    background: none;
-    transition: background 0.2s;
-    cursor: pointer;
-
-    &:hover {
-      background: rgb(240, 240, 245);
-    }
-  }
-
   .body {
     display: flex;
     align-items: flex-start;
     flex: 1;
     min-height: 0;
-    padding: 10px 20px 20px;
+    padding: 20px;
     overflow-y: auto;
     @include scrollbar.scrollbar;
   }
@@ -114,7 +88,13 @@
   .content {
     .body {
       flex-direction: column;
-      gap: 10px;
+      align-items: stretch;
+      gap: 20px;
+      padding: 15px 10px;
+    }
+
+    .left {
+      flex: none;
     }
 
     .right {

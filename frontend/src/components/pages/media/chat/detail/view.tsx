@@ -279,7 +279,6 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                   onLike={handleLike}
                   onSubscribe={handleSubscribe}
                   onContentExpand={handleContentExpand}
-                  onClose={handleContent}
                 />
                 <SectionMain
                   messageAreaRef={messageAreaRef}

@@ -8,7 +8,6 @@ import CountLike from 'components/parts/Count/Like'
 import Divide from 'components/parts/Divide'
 import IconCaret from 'components/parts/Icon/Caret'
 import IconChat from 'components/parts/Icon/Chat'
-import IconCross from 'components/parts/Icon/Cross'
 import IconPerson from 'components/parts/Icon/Person'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
@@ -30,11 +29,10 @@ interface Props {
   onLike: () => void
   onSubscribe: () => void
   onContentExpand: () => void
-  onClose: () => void
 }
 
 export default function SectionContent(props: Props): React.JSX.Element {
-  const { detail, user, subscribeCount, isContent, isContentExpand, isFollowDisable, onModal, onLike, onSubscribe, onContentExpand, onClose } = props
+  const { detail, user, subscribeCount, isContent, isContentExpand, isFollowDisable, onModal, onLike, onSubscribe, onContentExpand } = props
   const { title, content, read, joined, thread, like, period, channel, hashtags, mediaUser } = detail
 
   const { t } = useTranslation()
@@ -42,12 +40,6 @@ export default function SectionContent(props: Props): React.JSX.Element {
 
   return (
     <div className={cx(style.content, isContent && style.active)}>
-      <div className={style.header}>
-        <button type="button" className={style.close} onClick={onClose}>
-          {t('action.close')}
-          <IconCross size="14" />
-        </button>
-      </div>
       <div className={style.body}>
         <div className={style.left}>
           <VStack gap="4">

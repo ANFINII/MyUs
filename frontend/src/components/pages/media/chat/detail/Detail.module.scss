@@ -1,6 +1,6 @@
 .chat_section {
   height: calc(100dvh - 82px);
-  margin: -16px;
+  margin: -20px;
   overflow-y: hidden;
 }
 
@@ -28,4 +28,11 @@
 
 .series {
   margin: 8px;
+}
+
+@media screen and (max-width: 668px) {
+  .chat_section {
+    height: calc(100dvh - 138px);
+    margin: -12px;
+  }
 }
