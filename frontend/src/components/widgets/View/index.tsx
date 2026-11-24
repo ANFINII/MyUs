@@ -17,20 +17,14 @@ interface Props {
 export default function View(props: Props): React.JSX.Element {
   const { isView, onView, size = 'm', color = 'light', gap = '2', content, children } = props
 
-  const label = (
-    <label className={cx(style.view, isView && style.active, style[size], style[color])} onClick={onView}>
-      <div className={style.icon}>
-        <IconCaret size="16" type={isView ? 'down' : 'right'} />
-      </div>
-      <p className="us_none">{content}</p>
-    </label>
-  )
-
-  if (children === undefined) return label
-
   return (
     <VStack gap={gap}>
-      {label}
+      <label className={cx(style.view, isView && style.active, style[size], style[color])} onClick={onView}>
+        <div className={style.icon}>
+          <IconCaret size="16" type={isView ? 'down' : 'right'} />
+        </div>
+        <p className="us_none">{content}</p>
+      </label>
       {children}
     </VStack>
   )
