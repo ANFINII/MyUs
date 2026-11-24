@@ -24,8 +24,6 @@ import {
 import {
   AirPlayEnterIcon,
   AirPlayExitIcon,
-  FullscreenEnterIcon,
-  FullscreenExitIcon,
   PipEnterIcon,
   PipExitIcon,
   VolumeHighIcon,
@@ -36,6 +34,8 @@ import { HlsJsVideo } from '@videojs/react/media/hlsjs-video'
 import { formatTime } from 'utils/functions/datetime'
 import { SKIP_SECONDS, getVolume, saveVolume } from 'utils/functions/media/common'
 import { clearResumeTime, getResumeTime, saveResumeTime, sceneThumbnails } from 'utils/functions/media/video'
+import IconCollapse from 'components/parts/Icon/Collapse'
+import IconExpand from 'components/parts/Icon/Expand'
 import IconSkip from 'components/parts/Icon/Skip'
 import VideoButtonTooltip from './ButtonTooltip'
 import VideoSettingsMenu from './SettingsMenu'
@@ -225,7 +225,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
               <VideoButtonTooltip>
                 <FullscreenButton
                   className={style.button}
-                  render={(props, state) => <button {...props}>{state.fullscreen ? <FullscreenExitIcon /> : <FullscreenEnterIcon />}</button>}
+                  render={(props, state) => <button {...props}>{state.fullscreen ? <IconCollapse size="20" /> : <IconExpand size="20" />}</button>}
                 />
               </VideoButtonTooltip>
             </Controls.Group>

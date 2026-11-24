@@ -2,8 +2,8 @@ import { useState, useCallback, useEffect, useRef } from 'react'
 import cx from 'utils/functions/cx'
 import ExImage from 'components/parts/ExImage'
 import IconChevront from 'components/parts/Icon/Chevront'
-import IconFullscreenEnter from 'components/parts/Icon/FullscreenEnter'
-import IconFullscreenExit from 'components/parts/Icon/FullscreenExit'
+import IconCollapse from 'components/parts/Icon/Collapse'
+import IconExpand from 'components/parts/Icon/Expand'
 import HStack from 'components/parts/Stack/Horizontal'
 import style from './ImageViewer.module.scss'
 
@@ -89,7 +89,7 @@ export default function ImageViewer(props: Props): React.JSX.Element {
           ))}
         </div>
         <div className={style.full_icon} onClick={handleFull}>
-          {isFull ? <IconFullscreenExit size="1.2em" /> : <IconFullscreenEnter size="1.2em" />}
+          {isFull ? <IconCollapse size="1.2em" /> : <IconExpand size="1.2em" />}
         </div>
       </div>
     </div>
