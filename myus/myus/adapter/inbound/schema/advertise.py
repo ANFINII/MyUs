@@ -1,7 +1,7 @@
 from datetime import date, datetime
 from pydantic import BaseModel
 from myus.utils.enum.advertise import AdvertiseType, AdvertiseStatus, AdvertiseFormat
-from .common import Title, Url
+from .common import FormDate, Title, Url
 from .payment import MoneyOut
 from .user import AuthorOut
 
@@ -13,7 +13,7 @@ class AdvertiseIn(BaseModel):
     publish: bool
     type: AdvertiseType
     weeks: int
-    period: date | None
+    period: FormDate
 
 
 class AdvertiseUpdateIn(BaseModel):
@@ -21,7 +21,7 @@ class AdvertiseUpdateIn(BaseModel):
     url: Url
     content: str
     publish: bool
-    period: date | None
+    period: FormDate
 
 
 class AdvertiseOut(BaseModel):
