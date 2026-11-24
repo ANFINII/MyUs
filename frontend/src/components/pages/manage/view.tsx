@@ -22,7 +22,7 @@ const menus = [
   { label: 'Series', icon: <IconList size="2em" />, path: 'series' },
   { label: 'Playlist', icon: <IconPlaylist size="2em" />, path: 'playlist' },
   { label: 'Advertise', icon: <IconAdvertise size="2em" />, path: 'advertise' },
-]
+] as const
 
 export default function Manage(): React.JSX.Element {
   const router = useRouter()
@@ -35,6 +35,7 @@ export default function Manage(): React.JSX.Element {
           <button key={menu.label} type="button" className={style.card} onClick={() => router.push(`/manage/${menu.path}`)}>
             <div className={style.icon}>{menu.icon}</div>
             <span className={style.label}>{menu.label}</span>
+            <span className={style.description}>{t(`manage.menu.${menu.path}`)}</span>
           </button>
         ))}
       </div>

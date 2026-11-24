@@ -353,6 +353,17 @@
   },
   "manage": {
     "title": "Manage posts",
+    "menu": {
+      "video": "Videos and encoding status",
+      "audio": "Tracks, lyrics, and hi-res sales",
+      "blog": "Articles and paid sections",
+      "comic": "Comic pages and sales",
+      "picture": "Pictures and original-size sales",
+      "chat": "Chats and threads",
+      "series": "Group posts in order",
+      "playlist": "Line up posts to play in a row",
+      "advertise": "Ads and display periods"
+    },
     "series": {
       "mediaType": "Type",
       "count": "Posts",
