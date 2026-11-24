@@ -9,7 +9,7 @@ from ..enum.user import GenderType, PlanName, BarColor, PlayerColor
 GENDER_CHOICES = ((GenderType.MALE, "男性"), (GenderType.FEMALE, "女性"), (GenderType.SECRET, "秘密"))
 ADVERTISE_TYPE_CHOICES = ((AdvertiseType.ALL, "全体"), (AdvertiseType.ONE, "個別"))
 ADVERTISE_STATUS_CHOICES = ((AdvertiseStatus.PENDING, "支払い待ち"), (AdvertiseStatus.ACTIVE, "支払い済み"))
-ADVERTISE_FORMAT_CHOICES = ((AdvertiseFormat.IMAGE, "画像だけ"), (AdvertiseFormat.SHORT, "15秒まで"), (AdvertiseFormat.LONG, "30秒まで"))
+ADVERTISE_FORMAT_CHOICES = ((AdvertiseFormat.IMAGE, "画像だけ"), (AdvertiseFormat.SHORT, "15秒まで"), (AdvertiseFormat.LONG, "30秒まで"), (AdvertiseFormat.EXTENDED, "5分まで"))
 
 PLAN_CHOICES = [(p, p) for p in PlanName]
 BAR_COLOR_CHOICES = [(c, c) for c in BarColor]

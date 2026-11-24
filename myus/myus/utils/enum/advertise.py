@@ -15,3 +15,4 @@ class AdvertiseFormat(str, Enum):
     IMAGE = "Image"
     SHORT = "Short"
     LONG = "Long"
+    EXTENDED = "Extended"

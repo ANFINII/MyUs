@@ -7,6 +7,7 @@ from ..payment.data import Money
 
 ACTIVE_USER_DAYS = 30
 ADVERTISE_SHORT_SECONDS = 15
+ADVERTISE_LONG_SECONDS = 30
 
 
 @dataclass(frozen=True, slots=True)
@@ -27,7 +28,9 @@ def advertise_format(duration: float) -> AdvertiseFormat:
         return AdvertiseFormat.IMAGE
     if duration <= ADVERTISE_SHORT_SECONDS:
         return AdvertiseFormat.SHORT
-    return AdvertiseFormat.LONG
+    if duration <= ADVERTISE_LONG_SECONDS:
+        return AdvertiseFormat.LONG
+    return AdvertiseFormat.EXTENDED
 
 
 def format_rate(format: AdvertiseFormat) -> int:
@@ -38,6 +41,8 @@ def format_rate(format: AdvertiseFormat) -> int:
             return 150
         case AdvertiseFormat.LONG:
             return 200
+        case AdvertiseFormat.EXTENDED:
+            return 300
         case _:
             assert_never(format)
 
