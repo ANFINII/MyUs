@@ -3,13 +3,13 @@ import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import { globalAdvertisesQuery } from 'lib/query/options'
 import { SubscribeIn } from 'types/internal/channel'
-import { ChatDetailOut } from 'types/internal/media/output'
+import { ChatDetailOut, Hashtag } from 'types/internal/media/output'
 import { ChatMessage, ChatReply, MessageCreateIn, MessageUpdateIn } from 'types/internal/message'
 import { LikeMediaIn } from 'types/internal/user'
 import { postSubscribeChannel } from 'api/internal/channel'
 import { postMessage, getReplies, putMessage, deleteMessage } from 'api/internal/message'
 import { postLikeMedia } from 'api/internal/user'
-import { FetchError, MediaPath, MediaType } from 'utils/constants/enum'
+import { FetchError, MediaType } from 'utils/constants/enum'
 import { useChatWebSocket } from 'components/hooks/useChatWebSocket'
 import { useLoading } from 'components/hooks/useLoading'
 import { useNavResize } from 'components/hooks/useNavResize'
@@ -19,7 +19,6 @@ import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import MediaDetail from 'components/widgets/Media/Detail'
-import MediaDetailSeries from 'components/widgets/Media/Series'
 import SectionContent from 'components/widgets/Message/SectionContent'
 import SectionHeader from 'components/widgets/Message/SectionHeader'
 import SectionMain from 'components/widgets/Message/SectionMain'
@@ -40,6 +39,7 @@ interface ChatDetailState {
   subscribeCount: number
   isLike: boolean
   isSubscribe: boolean
+  hashtags: Hashtag[]
 }
 
 interface Props {
@@ -63,6 +63,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     subscribeCount: detail.channel.count,
     isLike: detail.mediaUser.isLike,
     isSubscribe: detail.mediaUser.isSubscribe,
+    hashtags: detail.hashtags,
   }
 
   const router = useRouter()
@@ -79,12 +80,13 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const [isContentExpand, setIsContentExpand] = useState<boolean>(false)
   const [formState, setFormState] = useState<ChatDetailState>(initFormState)
 
-  const { messages, replies, message, reply, selectedUlid, joined, thread, likeCount, subscribeCount, isLike, isSubscribe } = formState
+  const { messages, replies, message, reply, selectedUlid, joined, thread, likeCount, subscribeCount, isLike, isSubscribe, hashtags } = formState
   const selectedMessage = messages.find((m) => m.ulid === selectedUlid) ?? null
   const isPeriod = !!detail.period && new Date(detail.period) < new Date()
   const isDisabled = isPeriod || !user.isActive
+  const isOwner = user.isActive && user.ulid === detail.channel.ownerUlid
   const isFollowDisable = !user.isActive || user.ulid === detail.channel.ownerUlid
-  const headerDetail = { ...detail, joined, thread, like: likeCount, mediaUser: { ...detail.mediaUser, isLike, isSubscribe } }
+  const headerDetail = { ...detail, joined, thread, like: likeCount, hashtags, mediaUser: { ...detail.mediaUser, isLike, isSubscribe } }
 
   const scrollToBottom = useCallback(() => {
     if (messageAreaRef.current) {
@@ -181,6 +183,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const handleContentExpand = () => setIsContentExpand(!isContentExpand)
   const handleMessage = (value: string) => setFormState((prev) => ({ ...prev, message: value }))
   const handleReply = (value: string) => setFormState((prev) => ({ ...prev, reply: value }))
+  const handleHashtags = (hashtags: Hashtag[]) => setFormState((prev) => ({ ...prev, hashtags }))
 
   const handleThread = async (message: ChatMessage | null = null) => {
     const chatUlid = String(router.query.ulid ?? '')
@@ -262,9 +265,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
       <MediaDetail publish={detail.publish}>
         <div className={style.chat_section}>
           <div className={style.body_row}>
-            <SectionNav navRef={navRef} list={list} onNav={handleNav} onResize={handleResize}>
-              <MediaDetailSeries series={series} ulid={detail.ulid} mediaPath={MediaPath.Chat} className={style.series} />
-            </SectionNav>
+            <SectionNav navRef={navRef} list={list} onNav={handleNav} onResize={handleResize} />
             <div className={style.main_area}>
               <div className={style.main_column}>
                 <SectionHeader detail={headerDetail} onContent={handleContent} />
@@ -300,14 +301,18 @@ export default function ChatDetail(props: Props): React.JSX.Element {
               <SectionContent
                 detail={headerDetail}
                 user={user}
+                series={series}
                 subscribeCount={subscribeCount}
                 isContent={isContent}
                 isContentExpand={isContentExpand}
                 isFollowDisable={isFollowDisable}
+                isOwner={isOwner}
                 onModal={handleModal}
                 onLike={handleLike}
                 onSubscribe={handleSubscribe}
                 onContentExpand={handleContentExpand}
+                onHashtags={handleHashtags}
+                onToast={handleToast}
               />
             </div>
           </div>

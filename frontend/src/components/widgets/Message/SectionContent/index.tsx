@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { ChatDetail } from 'types/internal/media/output'
+import { Chat, ChatDetail, Hashtag, MediaSeries } from 'types/internal/media/output'
 import { UserMe } from 'types/internal/user'
 import { MediaPath } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
@@ -13,6 +13,7 @@ import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import Advertise from 'components/widgets/Advertise'
 import Hashtags from 'components/widgets/Media/Hashtags'
+import MediaDetailSeries from 'components/widgets/Media/Series'
 import ProfileInfo from 'components/widgets/ProfileInfo'
 import SubscribeButton from 'components/widgets/SubscribeButton'
 import View from 'components/widgets/View'
@@ -21,19 +22,23 @@ import style from './SectionContent.module.scss'
 interface Props {
   detail: ChatDetail
   user: UserMe
+  series: MediaSeries<Chat>
   subscribeCount: number
   isContent: boolean
   isContentExpand: boolean
   isFollowDisable: boolean
+  isOwner: boolean
   onModal: () => void
   onLike: () => void
   onSubscribe: () => void
   onContentExpand: () => void
+  onHashtags: (hashtags: Hashtag[]) => void
+  onToast: (content: string, isError: boolean) => void
 }
 
 export default function SectionContent(props: Props): React.JSX.Element {
-  const { detail, user, subscribeCount, isContent, isContentExpand, isFollowDisable, onModal, onLike, onSubscribe, onContentExpand } = props
-  const { title, content, read, joined, thread, like, period, channel, hashtags, mediaUser } = detail
+  const { detail, user, series, subscribeCount, isContent, isContentExpand, isFollowDisable, isOwner, onModal, onLike, onSubscribe, onContentExpand, onHashtags, onToast } = props
+  const { ulid, title, content, read, joined, thread, like, created, period, channel, hashtags, mediaUser } = detail
 
   const { t } = useTranslation()
   const { formatDatetime } = useDatetime()
@@ -46,6 +51,11 @@ export default function SectionContent(props: Props): React.JSX.Element {
             <h2 title={title} className={style.title}>
               {title}
             </h2>
+            <HStack gap="4" className={style.dates}>
+              <time>{formatDatetime(created)}</time>
+              <span>・</span>
+              <span>{period ? t('message.period', { datetime: formatDatetime(period) }) : t('message.noPeriod')}</span>
+            </HStack>
             <HStack gap="4" className={style.counts}>
               <HStack gap="2">
                 <IconCaret size="14" />
@@ -61,8 +71,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
               </HStack>
               <CountLike isLike={mediaUser.isLike} disable={!user.isActive} size="14" count={like} onClick={onLike} />
             </HStack>
-            <time className={style.period}>{period ? t('message.period', { datetime: formatDatetime(period) }) : t('message.noPeriod')}</time>
-            {hashtags.length > 0 && <Hashtags hashtags={hashtags} mediaPath={MediaPath.Chat} />}
+            <Hashtags hashtags={hashtags} mediaPath={MediaPath.Chat} mediaUlid={ulid} isOwner={isOwner} onUpdate={onHashtags} onToast={onToast} />
           </VStack>
           <Divide />
           <HStack gap="4" justify="between">
@@ -81,6 +90,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
         </div>
         <div className={style.right}>
           <Advertise userUlid={channel.ownerUlid} channelName={channel.name} isLarge />
+          <MediaDetailSeries series={series} ulid={ulid} mediaPath={MediaPath.Chat} className={style.series} />
         </div>
       </div>
     </div>

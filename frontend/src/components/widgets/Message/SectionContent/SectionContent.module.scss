@@ -41,14 +41,15 @@
       overflow-wrap: anywhere;
     }
 
+    .dates {
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: rgb(120, 120, 120);
+    }
+
     .counts {
       font-size: 14px;
       color: rgb(100, 100, 100);
-    }
-
-    .period {
-      font-size: 14px;
-      color: rgb(120, 120, 120);
     }
   }
 
@@ -59,6 +60,10 @@
 
     &:empty {
       display: none;
+    }
+
+    .series {
+      margin-top: 16px;
     }
   }
 
