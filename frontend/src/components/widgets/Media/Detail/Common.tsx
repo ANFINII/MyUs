@@ -14,6 +14,7 @@ interface Props {
     read: number
     like: number
     publishAt: Date
+    categoryUlid: string
     comments: Comment[]
     hashtags: Hashtag[]
     channel: Channel
@@ -31,7 +32,7 @@ export default function MediaDetailCommon(props: Props): React.JSX.Element {
   return (
     <div className={style.media_detail}>
       <MediaDetailLeft key={media.ulid} media={media} handleToast={handleToast} />
-      <MediaDetailRight ulid={media.ulid} list={list} series={series} mediaPath={media.mediaPath} userUlid={media.channel.ownerUlid} channelName={media.channel.name} />
+      <MediaDetailRight ulid={media.ulid} list={list} series={series} mediaPath={media.mediaPath} userUlid={media.channel.ownerUlid} channelName={media.channel.name} categoryUlid={media.categoryUlid} />
     </div>
   )
 }

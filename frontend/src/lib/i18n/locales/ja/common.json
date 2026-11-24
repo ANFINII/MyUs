@@ -230,6 +230,16 @@
     "RE": "レユニオン",
     "RU": "ロシア"
   },
+  "region": {
+    "tohoku": "北海道・東北",
+    "kanto": "関東",
+    "chubu": "中部",
+    "kinki": "近畿",
+    "chugoku": "中国",
+    "shikoku": "四国",
+    "kyushu": "九州・沖縄",
+    "overseas": "海外"
+  },
   "prefecture": {
     "hokkaido": "北海道",
     "aomori": "青森県",
@@ -489,6 +499,9 @@
       "formatShort": "15秒までの動画",
       "formatLong": "30秒までの動画",
       "formatExtended": "5分までの動画",
+      "categories": "カテゴリー",
+      "regions": "地域",
+      "targetNote": "選んだカテゴリーのメディアを見ている人と、選んだ地域の人に出やすくなります。選ばなければ、どこにも寄せずに出ます。料金は変わりません。",
       "rate": "×{{rate}}",
       "total": "お支払い額",
       "paid": "支払った額",

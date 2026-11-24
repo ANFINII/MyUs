@@ -30,7 +30,7 @@ export const queryKeys = {
   userPageSeries: (ulid: string, channelUlid: string) => ['userpage', ulid, 'series', channelUlid] as const,
   userPagePlaylists: (ulid: string) => ['userpage', ulid, 'playlist'] as const,
   userPageAdvertise: (ulid: string, params: SearchParams) => ['userpage', ulid, 'advertise', params] as const,
-  globalAdvertises: ['advertise', 'global'] as const,
+  globalAdvertises: (categoryUlid: string) => ['advertise', 'global', categoryUlid] as const,
   userAdvertises: (userUlid: string) => ['advertise', 'user', userUlid] as const,
 
   settingProfile: ['setting', 'profile'] as const,

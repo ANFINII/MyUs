@@ -51,6 +51,7 @@ export interface MediaDetail {
   publishAt: Date
   created: Date
   updated: Date
+  categoryUlid: string
   channel: Channel
   hashtags: Hashtag[]
   mediaUser: MediaUser

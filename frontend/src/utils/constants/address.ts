@@ -1,3 +1,5 @@
+import { Region } from 'utils/constants/enum'
+
 export const prefectures = [
   { key: 'hokkaido', value: '北海道' },
   { key: 'aomori', value: '青森県' },
@@ -46,4 +48,15 @@ export const prefectures = [
   { key: 'miyazaki', value: '宮崎県' },
   { key: 'kagoshima', value: '鹿児島県' },
   { key: 'okinawa', value: '沖縄県' },
+] as const
+
+export const regionList = [
+  { key: 'tohoku', value: Region.Tohoku },
+  { key: 'kanto', value: Region.Kanto },
+  { key: 'chubu', value: Region.Chubu },
+  { key: 'kinki', value: Region.Kinki },
+  { key: 'chugoku', value: Region.Chugoku },
+  { key: 'shikoku', value: Region.Shikoku },
+  { key: 'kyushu', value: Region.Kyushu },
+  { key: 'overseas', value: Region.Overseas },
 ] as const

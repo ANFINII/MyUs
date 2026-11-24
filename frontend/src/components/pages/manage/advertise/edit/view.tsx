@@ -2,9 +2,10 @@ import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { Advertise, AdvertiseUpdateIn } from 'types/internal/advertise'
+import { Category } from 'types/internal/category'
 import { putManageAdvertise } from 'api/internal/manage/update'
 import { postPaymentAdvertiseCheckout } from 'api/internal/payment'
-import { AdvertiseStatus, AdvertiseType, Fetch, FetchError } from 'utils/constants/enum'
+import { AdvertiseStatus, AdvertiseType, Fetch, FetchError, Region } from 'utils/constants/enum'
 import { isAdvertiseVideoLong } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
 import { videoDuration } from 'utils/functions/file'
@@ -22,22 +23,24 @@ import ToggleCard from 'components/parts/Input/ToggleCard'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import PriceSummary from '../PriceSummary'
+import TargetSelect from '../TargetSelect'
 import TypeSelect from '../TypeSelect'
 
 interface Props {
   data: Advertise
+  categories: Category[]
 }
 
 export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
-  const { data } = props
-  const { title, url, content, publish, type, status, format, weeks, price, period } = data
+  const { data, categories } = props
+  const { title, url, content, publish, type, status, format, weeks, categoryUlids, regions, price, period } = data
 
   const router = useRouter()
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const { toast, handleToast } = useToast()
-  const [values, setValues] = useState<AdvertiseUpdateIn>({ title, url, content, publish, period: period ?? '' })
+  const [values, setValues] = useState<AdvertiseUpdateIn>({ title, url, content, publish, categoryUlids, regions, period: period ?? '' })
   const [isVideoLong, setIsVideoLong] = useState<boolean>(false)
 
   const isAll = type === AdvertiseType.All
@@ -49,6 +52,8 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handlePeriod = (period: string) => setValues({ ...values, period })
   const handleImage = (file: File) => setValues({ ...values, image: file })
+  const handleCategories = (categoryUlids: string[]) => setValues({ ...values, categoryUlids })
+  const handleRegions = (regions: Region[]) => setValues({ ...values, regions })
 
   const handleVideo = async (file: File) => {
     setValues((prev) => ({ ...prev, video: file }))
@@ -104,13 +109,16 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
           <InputFile label={t('manage.form.image')} accept="image/*" required error={error} onChange={handleImage} />
           <InputFile label={t(isAll ? 'manage.advertise.videoAll' : 'manage.advertise.videoOne')} accept="video/*" error={isVideoLong ? t('error.advertiseVideoLength') : undefined} onChange={handleVideo} />
           {isAll ? (
-            <PriceSummary
-              weeks={weeks}
-              format={format}
-              totalLabel={isPending ? t('manage.advertise.total') : t('manage.advertise.paid')}
-              total={price}
-              notes={isPending ? [t('manage.advertise.pendingNote')] : [t('error.advertiseFormatExceeded')]}
-            />
+            <>
+              <TargetSelect categories={categories} categoryUlids={values.categoryUlids} regions={values.regions} onCategories={handleCategories} onRegions={handleRegions} />
+              <PriceSummary
+                weeks={weeks}
+                format={format}
+                totalLabel={isPending ? t('manage.advertise.total') : t('manage.advertise.paid')}
+                total={price}
+                notes={isPending ? [t('manage.advertise.pendingNote')] : [t('error.advertiseFormatExceeded')]}
+              />
+            </>
           ) : (
             <DatePicker label={t('manage.form.displayPeriod')} name="period" value={values.period ?? ''} required error={error} onChange={handlePeriod} />
           )}

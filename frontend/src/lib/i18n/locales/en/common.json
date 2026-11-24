@@ -230,6 +230,16 @@
     "YE": "Yemen",
     "ZW": "Zimbabwe"
   },
+  "region": {
+    "tohoku": "Hokkaido & Tohoku",
+    "kanto": "Kanto",
+    "chubu": "Chubu",
+    "kinki": "Kinki",
+    "chugoku": "Chugoku",
+    "shikoku": "Shikoku",
+    "kyushu": "Kyushu & Okinawa",
+    "overseas": "Overseas"
+  },
   "prefecture": {
     "hokkaido": "Hokkaido",
     "aomori": "Aomori",
@@ -495,6 +505,9 @@
       "formatShort": "Video up to 15 seconds",
       "formatLong": "Video up to 30 seconds",
       "formatExtended": "Video up to 5 minutes",
+      "categories": "Categories",
+      "regions": "Regions",
+      "targetNote": "Your ad is shown more often to people viewing media in the selected categories and to people in the selected regions. If you select none, it is shown evenly. The price does not change.",
       "rate": "×{{rate}}",
       "total": "Total",
       "paid": "Amount paid",

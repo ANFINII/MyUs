@@ -259,6 +259,17 @@ export enum AdvertiseFormat {
   Extended = 'Extended',
 }
 
+export enum Region {
+  Tohoku = 'Tohoku',
+  Kanto = 'Kanto',
+  Chubu = 'Chubu',
+  Kinki = 'Kinki',
+  Chugoku = 'Chugoku',
+  Shikoku = 'Shikoku',
+  Kyushu = 'Kyushu',
+  Overseas = 'Overseas',
+}
+
 export enum CommentType {
   Video = 'Video',
   Audio = 'Audio',

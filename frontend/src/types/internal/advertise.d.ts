@@ -1,6 +1,6 @@
 import { Money } from 'types/internal/payment'
 import { Author } from 'types/internal/user'
-import { AdvertiseFormat, AdvertiseStatus, AdvertiseType } from 'utils/constants/enum'
+import { AdvertiseFormat, AdvertiseStatus, AdvertiseType, Region } from 'utils/constants/enum'
 
 export interface AdvertiseIn {
   title: string
@@ -9,6 +9,8 @@ export interface AdvertiseIn {
   publish: boolean
   type: AdvertiseType
   weeks: number
+  categoryUlids: string[]
+  regions: Region[]
   period?: string
   image?: File
   video?: File
@@ -19,6 +21,8 @@ export interface AdvertiseUpdateIn {
   url: string
   content: string
   publish: boolean
+  categoryUlids: string[]
+  regions: Region[]
   period?: string
   image?: File
   video?: File
@@ -39,6 +43,8 @@ export interface Advertise {
   publish: boolean
   created: Date
   updated: Date
+  categoryUlids: string[]
+  regions: Region[]
   price: Money
   period?: string
   author: Author | null
