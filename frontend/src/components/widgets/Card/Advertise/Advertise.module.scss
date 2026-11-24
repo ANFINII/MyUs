@@ -17,11 +17,14 @@
     .title {
       display: -webkit-box;
       -webkit-box-orient: vertical;
+      height: 2.9em;
       font-size: 14px;
-      word-break: break-all;
+      font-weight: 500;
+      line-height: 1.45;
+      word-break: auto-phrase;
       -webkit-line-clamp: 2;
       line-clamp: 2;
-      color: rgb(3, 3, 3);
+      color: rgb(5, 10, 40);
       overflow: hidden;
     }
 
