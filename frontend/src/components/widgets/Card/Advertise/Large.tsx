@@ -30,9 +30,8 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
     <article className={style.large}>
       <div className={style.header}>
         <span className={style.label}>{label}</span>
-        <button type="button" className={style.toggle} onClick={onToggle}>
-          {isOpen ? t('advertise.close') : t('advertise.expand')}
-          {isOpen ? <IconCross size="14" /> : <IconExpand size="14" />}
+        <button type="button" aria-label={isOpen ? t('advertise.close') : t('advertise.expand')} title={isOpen ? t('advertise.close') : t('advertise.expand')} className={style.toggle} onClick={onToggle}>
+          {isOpen ? <IconCross size="20" /> : <IconExpand size="20" />}
         </button>
       </div>
       {isOpen && (
@@ -41,16 +40,22 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
         </div>
       )}
       <div className={cx(style.footer, !isOpen && style.compact)}>
-        {!isOpen && <ExImage src={image} className={style.thumbnail} />}
+        {!isOpen && (
+          <a href={href} target="_blank" rel="noopener noreferrer" className={style.thumbnail} onClick={handleRead}>
+            <ExImage src={image} />
+          </a>
+        )}
         <div className={style.text}>
           <span title={title} className={style.title}>
             {title}
           </span>
           {name !== '' && <span className={style.name}>{name}</span>}
         </div>
-        <a href={href} target="_blank" rel="noopener noreferrer" className={style.detail} onClick={handleRead}>
-          {t('advertise.detail')}
-        </a>
+        {isOpen && (
+          <a href={href} target="_blank" rel="noopener noreferrer" className={style.detail} onClick={handleRead}>
+            {t('advertise.detail')}
+          </a>
+        )}
       </div>
     </article>
   )
