@@ -1,4 +1,3 @@
-/* メッセージアイテム */
 .message_item {
   position: relative;
   display: flex;
@@ -51,6 +50,10 @@
         font-size: 11px;
         color: rgb(120, 120, 120);
       }
+    }
+
+    .message_edit {
+      margin-top: 12px;
     }
 
     .message_text {
