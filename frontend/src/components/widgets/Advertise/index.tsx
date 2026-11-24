@@ -21,13 +21,15 @@ export default function Advertise(props: Props): React.JSX.Element {
   const { userUlid, channelName, isLarge = false, isAutoPlay = true, className } = props
 
   const { t } = useTranslation()
-  const [isGlobalOpen, setIsGlobalOpen] = useState<boolean>(true)
+  const [isGlobalOpen, setIsGlobalOpen] = useState<boolean | null>(null)
   const advertises = useQuery({ queryKey: queryKeys.userAdvertises(userUlid), queryFn: () => toQuery(getUserAdvertises(userUlid)), enabled: userUlid !== '' })
   const globalAdvertises = useQuery(globalAdvertisesQuery())
   const items = advertises.data?.items ?? []
   const globalItems = globalAdvertises.data?.items ?? []
+  const isAdvertise = globalAdvertises.data?.isAdvertise ?? true
+  const isOpen = isGlobalOpen ?? isAdvertise
 
-  const handleGlobalOpen = () => setIsGlobalOpen(!isGlobalOpen)
+  const handleGlobalOpen = () => setIsGlobalOpen(!isOpen)
 
   if (items.length === 0 && globalItems.length === 0) return <></>
 
@@ -35,7 +37,7 @@ export default function Advertise(props: Props): React.JSX.Element {
     <VStack gap="8" className={className}>
       {globalItems.map((item) =>
         isLarge ? (
-          <AdvertiseLargeCard key={item.ulid} item={item} name={item.author?.nickname ?? ''} label={t('advertise.globalLabel')} isOpen={isGlobalOpen} isAutoPlay={isAutoPlay} onToggle={handleGlobalOpen} />
+          <AdvertiseLargeCard key={item.ulid} item={item} name={item.author?.nickname ?? ''} label={t('advertise.globalLabel')} isOpen={isOpen} isAutoPlay={isAutoPlay && isAdvertise} onToggle={handleGlobalOpen} />
         ) : (
           <AdvertiseCard key={item.ulid} item={item} name={item.author?.nickname} label={t('advertise.globalLabel')} />
         ),
