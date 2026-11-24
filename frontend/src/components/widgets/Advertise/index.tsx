@@ -9,11 +9,12 @@ import AdvertiseCard from 'components/widgets/Card/Advertise'
 
 interface Props {
   userUlid: string
+  channelName: string
   className?: string
 }
 
 export default function Advertise(props: Props): React.JSX.Element {
-  const { userUlid, className } = props
+  const { userUlid, channelName, className } = props
 
   const { t } = useTranslation()
   const advertises = useQuery({ queryKey: queryKeys.userAdvertises(userUlid), queryFn: () => toQuery(getUserAdvertises(userUlid)), enabled: userUlid !== '' })
@@ -26,10 +27,10 @@ export default function Advertise(props: Props): React.JSX.Element {
   return (
     <VStack gap="4" className={className}>
       {items.map((item) => (
-        <AdvertiseCard key={item.ulid} item={item} label={t('advertise.channelLabel')} />
+        <AdvertiseCard key={item.ulid} item={item} name={channelName} label={t('advertise.channelLabel')} />
       ))}
       {globalItems.map((item) => (
-        <AdvertiseCard key={item.ulid} item={item} label={t('advertise.globalLabel')} />
+        <AdvertiseCard key={item.ulid} item={item} name={item.authorName} label={t('advertise.globalLabel')} />
       ))}
     </VStack>
   )

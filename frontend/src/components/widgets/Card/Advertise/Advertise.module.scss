@@ -28,6 +28,14 @@
       overflow: hidden;
     }
 
+    .name {
+      font-size: 12px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: rgb(35, 40, 60);
+      overflow: hidden;
+    }
+
     .font {
       height: 16px;
       font-size: 13px;

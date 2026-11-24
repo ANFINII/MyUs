@@ -51,7 +51,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
           </div>
         </VStack>
       </div>
-      <Advertise userUlid={channel.ownerUlid} className={style.advertise} />
+      <Advertise userUlid={channel.ownerUlid} channelName={channel.name} className={style.advertise} />
     </div>
   )
 }

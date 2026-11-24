@@ -11,11 +11,12 @@ import style from './Advertise.module.scss'
 
 interface Props {
   item: Advertise
+  name?: string
   label?: string
 }
 
 export default function AdvertiseCard(props: Props): React.JSX.Element {
-  const { item, label = '' } = props
+  const { item, name = '', label = '' } = props
   const { ulid, url, title, image, video, read } = item
 
   const handleRead = () => postAdvertiseRead(ulid)
@@ -33,6 +34,7 @@ export default function AdvertiseCard(props: Props): React.JSX.Element {
             <div title={title} className={style.title}>
               {title}
             </div>
+            {name !== '' && <div className={style.name}>{name}</div>}
             <div className={style.font}>
               <IconCaret size="14" className={style.margin} />
               {formatCount(read)}

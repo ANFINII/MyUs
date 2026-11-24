@@ -25,6 +25,7 @@ export interface Advertise {
   title: string
   url: string
   content: string
+  authorName: string
   image: string
   video: string
   read: number
