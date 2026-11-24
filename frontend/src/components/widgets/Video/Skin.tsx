@@ -161,6 +161,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
               <TimeSlider.Buffer className={style.buffer} />
               <TimeSlider.Fill className={style.fill} />
             </TimeSlider.Track>
+            <TimeSlider.Thumb className={style.thumb} />
             <TimeSlider.Preview className={style.preview}>
               {thumbnails.length > 0 && (
                 <Slider.Thumbnail.Root thumbnails={thumbnails} className={style.thumbnail}>
