@@ -50,7 +50,7 @@
   cursor: grab;
 
   &:hover {
-    background: rgb(245, 245, 245);
+    background: rgb(235, 243, 255);
   }
 
   &.dragging {
@@ -92,6 +92,13 @@
   .item_channel {
     font-size: 12px;
     color: rgb(120, 120, 120);
+  }
+
+  .remove {
+    &:hover {
+      color: rgb(0, 105, 255);
+      background: rgb(215, 230, 255);
+    }
   }
 }
 
