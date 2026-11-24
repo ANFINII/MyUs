@@ -1,14 +1,14 @@
 .lyric {
   display: flex;
   flex-direction: column;
-  height: 245px;
+  max-height: 245px;
   border-radius: 10px;
   background: rgb(20, 20, 20);
   overflow: hidden;
-  transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 
   &.expand {
-    height: 565px;
+    max-height: 565px;
   }
 
   .header {
@@ -34,13 +34,13 @@
       padding: 0;
       color: rgb(255, 255, 255);
       border: 0;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.1);
+      border-radius: 5px;
+      background: transparent;
       transition: background 0.2s;
       cursor: pointer;
 
       &:hover {
-        background: rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.1);
       }
     }
   }
