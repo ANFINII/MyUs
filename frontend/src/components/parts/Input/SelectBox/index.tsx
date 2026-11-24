@@ -10,8 +10,8 @@ interface Props {
   name?: string
   placeholder?: string
   error?: string
-  size?: 's' | 'm'
   className?: string
+  size?: 's' | 'm'
   options: Option[]
   required?: boolean
   disabled?: boolean
@@ -19,7 +19,7 @@ interface Props {
 }
 
 export default function SelectBox(props: Props): React.JSX.Element {
-  const { label, value, error, size = 'm', className, required = false, ...rest } = props
+  const { label, value, error, className, size = 'm', required = false, ...rest } = props
 
   const isError = !!error || (error === '' && required && !value)
 
