@@ -10,9 +10,9 @@ import { formatCount } from 'utils/functions/media/common'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import AvatarLink from 'components/parts/Avatar/Link'
+import ButtonClose from 'components/parts/Button/Close'
 import IconBell from 'components/parts/Icon/Bell'
 import IconCircle from 'components/parts/Icon/Circle'
-import IconCross from 'components/parts/Icon/Cross'
 import NavItem from 'components/parts/NavItem'
 import Toast from 'components/parts/Toast'
 import style from './DropMenu.module.scss'
@@ -133,9 +133,7 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
                     )}
                     {typeName === NotificationType.Views && <>{readNotification(read, title)}</>}
                   </div>
-                  <span title={t('noticeMenu.close')} className={style.close} onClick={handleDelete(notification)}>
-                    <IconCross size="18" className={style.close_icon} />
-                  </span>
+                  <ButtonClose title={t('noticeMenu.close')} size="s" className={style.close} onClick={handleDelete(notification)} />
                 </div>
               </NavItem>
             )

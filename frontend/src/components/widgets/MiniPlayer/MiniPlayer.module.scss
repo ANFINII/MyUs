@@ -40,21 +40,42 @@
 
   .button {
     display: flex;
-    padding: 4px;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    padding: 0;
     color: rgb(220, 220, 220);
     border: none;
+    border-radius: 4px;
     background: none;
+    transition: background 0.2s, color 0.2s;
     cursor: pointer;
+
+    &:hover {
+      color: rgb(255, 255, 255);
+      background: rgba(255, 255, 255, 0.1);
+    }
 
     &.active {
       color: rgb(80, 200, 120);
+    }
+
+    svg path {
+      stroke: currentColor;
+      stroke-linejoin: round;
+      stroke-width: 0.2px;
+      vector-effect: non-scaling-stroke;
+    }
+
+    &.shuffle svg path {
+      stroke-width: 0.25px;
     }
   }
 
   .close {
     flex-shrink: 0;
-    color: rgb(220, 220, 220);
-    cursor: pointer;
   }
 }
 
@@ -101,11 +122,8 @@
     }
 
     .button {
-      justify-content: center;
-      align-items: center;
       width: 40px;
       height: 40px;
-      padding: 0;
     }
 
     .shuffle {
@@ -123,6 +141,11 @@
     .close {
       grid-area: close;
       margin: 0 10px;
+    }
+
+    .close.close {
+      width: 40px;
+      height: 40px;
     }
 
     .player {

@@ -72,6 +72,7 @@
 
   .tag_item {
     display: flex;
+    align-items: center;
     gap: 2px;
     font-size: 14px;
     white-space: nowrap;
@@ -110,14 +111,8 @@
   }
 
   .delete_button {
-    display: flex;
-    align-items: center;
-    margin: 0 -2px;
-    color: rgb(160, 160, 160);
-    cursor: pointer;
-
     &:hover {
-      color: rgb(0, 100, 255);
+      background: rgb(220, 220, 220);
     }
   }
 }

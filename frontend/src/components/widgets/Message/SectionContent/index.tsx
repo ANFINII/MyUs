@@ -4,11 +4,11 @@ import { UserMe } from 'types/internal/user'
 import { MediaPath } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { useDatetime } from 'components/hooks/useDatetime'
+import ButtonClose from 'components/parts/Button/Close'
 import CountLike from 'components/parts/Count/Like'
 import Divide from 'components/parts/Divide'
 import IconCaret from 'components/parts/Icon/Caret'
 import IconChat from 'components/parts/Icon/Chat'
-import IconCross from 'components/parts/Icon/Cross'
 import IconPerson from 'components/parts/Icon/Person'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
@@ -51,9 +51,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
         <h2 title={title} className={style.title}>
           {title}
         </h2>
-        <button type="button" className={style.close} onClick={onClose}>
-          <IconCross size="25" />
-        </button>
+        <ButtonClose onClick={onClose} />
       </div>
       <div className={style.body}>
         <div className={style.left}>

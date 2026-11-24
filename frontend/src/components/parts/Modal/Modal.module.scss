@@ -46,33 +46,13 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 12px 16px 16px;
+    padding: 16px 7px 16px 16px;
     border-bottom: 1px solid rgb(225, 230, 240);
 
     .title {
       font-size: 18px;
       font-weight: 500;
       white-space: nowrap;
-    }
-
-    .close {
-      display: flex;
-      padding: 4px;
-      color: rgb(150, 150, 150);
-      border: none;
-      border-radius: 4px;
-      background: transparent;
-      transition: background-color 0.2s, color 0.2s;
-      cursor: pointer;
-
-      &:hover {
-        color: rgb(100, 100, 100);
-        background: rgb(245, 245, 245);
-      }
-
-      &:active {
-        background: rgb(230, 230, 230);
-      }
     }
   }
 

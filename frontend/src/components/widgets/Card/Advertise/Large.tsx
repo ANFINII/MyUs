@@ -5,8 +5,8 @@ import { postAdvertiseRead } from 'api/internal/advertise'
 import cx from 'utils/functions/cx'
 import { isHttpsUrl } from 'utils/functions/validation'
 import Button from 'components/parts/Button'
+import ButtonClose from 'components/parts/Button/Close'
 import ExImage from 'components/parts/ExImage'
-import IconCross from 'components/parts/Icon/Cross'
 import IconExpand from 'components/parts/Icon/Expand'
 import style from './Large.module.scss'
 
@@ -50,9 +50,13 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
     <article className={style.large}>
       <div className={style.header}>
         <span className={style.label}>{label}</span>
-        <button type="button" aria-label={isOpen ? t('advertise.close') : t('advertise.expand')} title={isOpen ? t('advertise.close') : t('advertise.expand')} className={style.toggle} onClick={onToggle}>
-          {isOpen ? <IconCross size="20" /> : <IconExpand size="20" />}
-        </button>
+        {isOpen ? (
+          <ButtonClose title={t('advertise.close')} onClick={onToggle} />
+        ) : (
+          <button type="button" aria-label={t('advertise.expand')} title={t('advertise.expand')} className={style.expand} onClick={onToggle}>
+            <IconExpand size="14" />
+          </button>
+        )}
       </div>
       {isOpen && (
         <div className={style.media}>

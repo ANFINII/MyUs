@@ -1,0 +1,60 @@
+.close {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 4px;
+  color: rgb(150, 150, 150);
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  transition: background 0.2s, color 0.2s;
+  cursor: pointer;
+
+  svg path {
+    stroke-width: 1.56px;
+  }
+
+  &.xs {
+    width: 20px;
+    height: 20px;
+  }
+
+  &.s {
+    width: 24px;
+    height: 24px;
+  }
+
+  &.m {
+    width: 32px;
+    height: 32px;
+  }
+
+  &.l {
+    width: 34px;
+    height: 34px;
+  }
+
+  &.xl {
+    width: 40px;
+    height: 40px;
+  }
+
+  &.thin svg path {
+    stroke-width: 1.2px;
+  }
+
+  &:hover {
+    color: rgb(100, 100, 100);
+    background: rgb(245, 245, 245);
+  }
+
+  &.dark {
+    color: rgb(220, 220, 220);
+
+    &:hover {
+      color: rgb(255, 255, 255);
+      background: rgba(255, 255, 255, 0.1);
+    }
+  }
+}

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import cx from 'utils/functions/cx'
 import Button from 'components/parts/Button'
-import IconCross from 'components/parts/Icon/Cross'
+import ButtonClose from 'components/parts/Button/Close'
 import style from './Modal.module.scss'
 
 interface Action {
@@ -48,9 +48,7 @@ export default function Modal(props: Props): React.JSX.Element {
       <div className={cx(style.container, style[size])}>
         <header className={style.header}>
           <h2 className={style.title}>{title}</h2>
-          <button className={style.close} onClick={onClose}>
-            <IconCross size="25" />
-          </button>
+          <ButtonClose onClick={onClose} />
         </header>
         <div className={style.content}>{children}</div>
         {actions && (

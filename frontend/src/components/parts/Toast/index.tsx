@@ -1,5 +1,5 @@
 import cx from 'utils/functions/cx'
-import IconCross from 'components/parts/Icon/Cross'
+import ButtonClose from 'components/parts/Button/Close'
 import style from './Toast.module.scss'
 
 interface Props {
@@ -18,9 +18,7 @@ export default function Toast(props: Props): React.JSX.Element {
     <div className={cx(style.cover, isToast && style.active)}>
       <div className={cx(style.toast, isError && style.error)}>
         <span className={style.content}>{content}</span>
-        <span className={style.cross} onClick={handleClose}>
-          <IconCross size="22" />
-        </span>
+        <ButtonClose size="xs" isDark className={style.cross} onClick={handleClose} />
       </div>
     </div>
   )

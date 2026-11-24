@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next'
 import cx from 'utils/functions/cx'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
 import { useRouter } from 'components/hooks/useRouter'
+import ButtonClose from 'components/parts/Button/Close'
 import ExImage from 'components/parts/ExImage'
 import IconChevront from 'components/parts/Icon/Chevront'
-import IconCross from 'components/parts/Icon/Cross'
 import IconShuffle from 'components/parts/Icon/Shuffle'
 import AudioPlayer from 'components/widgets/AudioPlayer'
 import style from './MiniPlayer.module.scss'
@@ -34,16 +34,16 @@ export default function MiniPlayer(): React.JSX.Element {
         <span className={style.channel}>{current.channel.name}</span>
       </div>
       <button type="button" title={t('player.shuffle')} className={cx(style.button, style.shuffle, isShuffle && style.active)} onClick={toggleShuffle}>
-        <IconShuffle size="1.1em" />
+        <IconShuffle size="15" />
       </button>
       <button type="button" className={cx(style.button, style.prev)} onClick={prev}>
-        <IconChevront width="1.2em" height="1.2em" type="left" />
+        <IconChevront width="16" height="16" type="left" />
       </button>
       <AudioPlayer key={current.ulid} src={current.audio} gain={current.gain} autoPlay isVolumeInline audioRef={audioRef} repeat={repeat} onEnded={next} onRepeat={toggleRepeat} className={style.player} />
       <button type="button" className={cx(style.button, style.next)} onClick={next}>
-        <IconChevront width="1.2em" height="1.2em" type="right" />
+        <IconChevront width="16" height="16" type="right" />
       </button>
-      <IconCross size="1.2em" className={style.close} onClick={close} />
+      <ButtonClose size="l" weight="thin" isDark className={style.close} onClick={close} />
     </div>
   )
 }
