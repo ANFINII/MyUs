@@ -28,12 +28,12 @@ export default function UserPagePlaylist(props: Props): React.JSX.Element {
   const { current, play, playShuffle } = useAudioPlayer()
   const { toast, handleToast } = useToast()
 
-  const handleBack = () => router.push(`/userpage/${author.ulid}`)
+  const handleUserPage = () => router.push(`/userpage/${author.ulid}`)
   const handlePlay = (index: number) => play(audios, index)
   const handlePlayShuffle = () => playShuffle(audios)
   const handleStop = (e: React.MouseEvent) => e.stopPropagation()
 
-  const button = <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
+  const button = <Button color="purple" size="s" name={t('setting.mypage.userpage')} onClick={handleUserPage} />
 
   return (
     <Main title="Playlist" type="table" toast={toast} isFooter={false} button={button}>
