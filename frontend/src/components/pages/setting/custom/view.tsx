@@ -4,17 +4,16 @@ import { UserCustomOut } from 'types/internal/user'
 import { getSettingCustom, putSettingCustom } from 'api/internal/setting'
 import { BarColor, Fetch, FetchError, PlayerColor } from 'utils/constants/enum'
 import { barColorMap, playerColorMap } from 'utils/constants/map'
-import cx from 'utils/functions/cx'
 import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
+import ColorSelect from 'components/parts/Input/ColorSelect'
 import Toggle from 'components/parts/Input/Toggle'
 import HStack from 'components/parts/Stack/Horizontal'
 import Table from 'components/parts/Table'
 import TableRow from 'components/parts/Table/Row'
-import style from './Custom.module.scss'
 
 interface Props {
   userCustom: UserCustomOut
@@ -29,8 +28,11 @@ export default function SettingCustom(props: Props): React.JSX.Element {
   const { toast, handleToast } = useToast()
   const [values, setValues] = useState<UserCustomOut>(userCustom)
 
-  const handlePlayerColor = (playerColor: PlayerColor) => () => setValues((prev) => ({ ...prev, playerColor }))
-  const handleBarColor = (barColor: BarColor) => () => setValues((prev) => ({ ...prev, barColor }))
+  const playerColorOptions = Object.values(PlayerColor).map((color) => ({ value: color, label: t(`setting.custom.playerColors.${color}`), color: playerColorMap[color] }))
+  const barColorOptions = Object.values(BarColor).map((color) => ({ value: color, label: t(`setting.custom.barColors.${color}`), color: barColorMap[color] }))
+
+  const handlePlayerColor = (playerColor: PlayerColor) => setValues((prev) => ({ ...prev, playerColor }))
+  const handleBarColor = (barColor: BarColor) => setValues((prev) => ({ ...prev, barColor }))
   const handleAdvertise = () => setValues((prev) => ({ ...prev, isAdvertise: !prev.isAdvertise }))
 
   const handleSubmit = async () => {
@@ -66,40 +68,10 @@ export default function SettingCustom(props: Props): React.JSX.Element {
           {t('setting.custom.description')}
         </TableRow>
         <TableRow isIndent label={t('setting.custom.playerColor')}>
-          <div className={style.colors}>
-            <div className={style.swatches}>
-              {Object.values(PlayerColor).map((color) => (
-                <button
-                  key={color}
-                  type="button"
-                  aria-label={t(`setting.custom.playerColors.${color}`)}
-                  title={t(`setting.custom.playerColors.${color}`)}
-                  className={cx(style.swatch, values.playerColor === color && style.active)}
-                  style={{ background: playerColorMap[color] }}
-                  onClick={handlePlayerColor(color)}
-                />
-              ))}
-            </div>
-            <span className={style.name}>{t(`setting.custom.playerColors.${values.playerColor}`)}</span>
-          </div>
+          <ColorSelect options={playerColorOptions} value={values.playerColor} onChange={handlePlayerColor} />
         </TableRow>
         <TableRow isIndent label={t('setting.custom.barColor')}>
-          <div className={style.colors}>
-            <div className={style.swatches}>
-              {Object.values(BarColor).map((color) => (
-                <button
-                  key={color}
-                  type="button"
-                  aria-label={t(`setting.custom.barColors.${color}`)}
-                  title={t(`setting.custom.barColors.${color}`)}
-                  className={cx(style.swatch, values.barColor === color && style.active)}
-                  style={{ background: barColorMap[color] }}
-                  onClick={handleBarColor(color)}
-                />
-              ))}
-            </div>
-            <span className={style.name}>{t(`setting.custom.barColors.${values.barColor}`)}</span>
-          </div>
+          <ColorSelect options={barColorOptions} value={values.barColor} onChange={handleBarColor} />
         </TableRow>
         <TableRow isIndent label={t('setting.custom.advertise')}>
           {values.plan === 'Free' ? <Toggle isActive={values.isAdvertise} disable /> : <Toggle isActive={values.isAdvertise} onClick={handleAdvertise} />}
