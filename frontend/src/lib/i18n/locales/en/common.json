@@ -954,7 +954,7 @@
       },
       "price": {
         "label": "Price",
-        "content": "Prices of paid plans are shown on the plans page, and prices of paid content are shown on each content page (tax included)."
+        "content": "Prices of paid plans are shown on the plans page, and prices of paid content are shown on each content page. All prices include tax."
       },
       "extraFee": {
         "label": "Additional fees",
@@ -962,7 +962,7 @@
       },
       "payment": {
         "label": "Payment method",
-        "content": "Credit card (payments are processed by Stripe)"
+        "content": "Credit card. Payments are processed by Stripe."
       },
       "paymentTiming": {
         "label": "Payment timing",
