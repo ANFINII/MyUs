@@ -240,7 +240,7 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
   - 音質は 24bit で、サンプリングレートは 48kHz〜192kHz。アップロードのときに ffprobe で読んで保存し、決まりは `domain/media/audio/validation.py` の `validate_hires` が保存の前に確かめる
   - ハイレゾはオーディオの集約の中に置く（`AudioData.hires: HiresData | None`）。オーディオの Repository が一緒に取り、`bulk_save` でハイレゾの作成・更新・削除まで行う。`hires` を `None` にして保存すると、ハイレゾの行も消える
   - 値段は 300〜5,000。ドルは 3.00〜50.00。値段は `Product` に持つ
-  - 長さが1時間以上のハイレゾを売れるのは Premium 以上のプランで、`Plan.is_long_hires` で決める。アップロードのときに ffprobe で長さを読み、`HIRES_LONG_SECONDS` 以上でプランが足りなければ `error.hiresLongPlanRequired` にする。長さは保存しないので、プランを下げても、上げてあるハイレゾはそのまま売れる
+  - 長さが1時間以上のハイレゾを投稿できるのは Premium 以上のプランで、`Plan.is_long_hires` で決める。アップロードのときに ffprobe で長さを読み、`HIRES_LONG_SECONDS` 以上でプランが足りなければ `error.hiresLongPlanRequired` にする。長さは保存しないので、プランを下げても、上げてあるハイレゾはそのまま売れる
   - 購入した人がいるときは、販売をやめることも、曲を削除することもできない（`error.saleStopPurchased`・`error.deletePurchased`）
   - ファイルは変換せずに、公開しない置き場（`STORAGES["private"]`）に置く。開発は `myus/private`、本番は別の S3 のバケット
   - 詳細（`GET /media/audio/{ulid}`）は、`hires`（サンプリングレート・ビット深度。売っていなければ null）・`product`（`ulid`・`price`）・`is_purchased` を返す。ファイルの場所は返さない

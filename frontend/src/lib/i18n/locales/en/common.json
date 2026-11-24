@@ -63,7 +63,7 @@
     "hiresNotPurchased": "You have not bought the hi-res audio of this song",
     "hiresInvalid": "Choose a 24-bit FLAC file at 48kHz to 192kHz",
     "hiresPriceRange": "Enter a price between 300 and 5,000. For USD, enter 3.00 to 50.00",
-    "hiresLongPlanRequired": "Hi-res audio of 1 hour or longer can be sold on the Premium plan or higher",
+    "hiresLongPlanRequired": "Hi-res audio of 1 hour or longer can be posted on the Premium plan or higher",
     "comicPriceRange": "Enter a price between 300 and 5,000. For USD, enter 3.00 to 50.00",
     "picturePriceRange": "Enter a price between 300 and 5,000. For USD, enter 3.00 to 50.00",
     "pictureNotForSale": "This picture is not for sale",
@@ -623,7 +623,7 @@
         "individualAds": "Custom ads",
         "hideGlobalAds": "No site-wide ads",
         "paidContent": "Content sales",
-        "longHires": "Sell hi-res audio of 1 hour or longer",
+        "longHires": "Post hi-res audio of 1 hour or longer",
         "playlist": "Create playlists",
         "series": "Create series",
         "basic": "Basic features",
@@ -643,7 +643,7 @@
           "individualAds": "Channel ads",
           "hideGlobalAds": "Hide site-wide ads",
           "paidContent": "Sell content",
-          "longHires": "Sell Hi-Res over 1 hour"
+          "longHires": "Post Hi-Res over 1 hour"
         },
         "description": {
           "basic": "Comments, follows, likes, notifications, and more. Available on the Free plan too.",
@@ -654,7 +654,7 @@
           "individualAds": "Create ads shown on your own posts. The number you can show depends on your plan.",
           "hideGlobalAds": "Site-wide ads and the ads played before videos are no longer shown.",
           "paidContent": "Sell paid parts of blogs, comics, pictures, and Hi-Res audio. You need to register a payout account, and 15% of sales is charged as a system fee.",
-          "longHires": "Also sell Hi-Res audio that is 1 hour or longer. On Standard, you can sell only tracks under 1 hour."
+          "longHires": "Also post and sell Hi-Res audio that is 1 hour or longer. On Standard, you can post only tracks under 1 hour."
         }
       }
     }
