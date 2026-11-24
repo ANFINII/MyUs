@@ -353,6 +353,17 @@
   },
   "manage": {
     "title": "Manage posts",
+    "menu": {
+      "video": "Manage videos",
+      "audio": "Manage audio",
+      "blog": "Manage blogs",
+      "comic": "Manage comics",
+      "picture": "Manage pictures",
+      "chat": "Manage chats",
+      "series": "Group posts",
+      "playlist": "Group audio",
+      "advertise": "Manage ads"
+    },
     "series": {
       "mediaType": "Type",
       "count": "Posts",

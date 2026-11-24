@@ -348,6 +348,17 @@
   },
   "manage": {
     "title": "投稿管理",
+    "menu": {
+      "video": "動画の投稿管理",
+      "audio": "オーディオの投稿管理",
+      "blog": "ブログの投稿管理",
+      "comic": "漫画の投稿管理",
+      "picture": "画像の投稿管理",
+      "chat": "チャットの投稿管理",
+      "series": "投稿をまとめる",
+      "playlist": "オーディオをまとめる",
+      "advertise": "広告の投稿管理"
+    },
     "series": {
       "mediaType": "種類",
       "count": "投稿数",
