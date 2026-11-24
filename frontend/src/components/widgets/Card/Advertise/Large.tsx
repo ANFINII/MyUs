@@ -26,6 +26,15 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
 
   const handleRead = () => postAdvertiseRead(ulid)
 
+  const text = (
+    <div className={style.text}>
+      <span title={title} className={style.title}>
+        {title}
+      </span>
+      {name !== '' && <span className={style.name}>{name}</span>}
+    </div>
+  )
+
   return (
     <article className={style.large}>
       <div className={style.header}>
@@ -39,24 +48,19 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
           {video ? <video src={video} poster={image} preload="metadata" autoPlay muted controls playsInline className={style.image} /> : <ExImage src={image} className={style.image} />}
         </div>
       )}
-      <div className={cx(style.footer, !isOpen && style.compact)}>
-        {!isOpen && (
-          <a href={href} target="_blank" rel="noopener noreferrer" className={style.thumbnail} onClick={handleRead}>
-            <ExImage src={image} />
-          </a>
-        )}
-        <div className={style.text}>
-          <span title={title} className={style.title}>
-            {title}
-          </span>
-          {name !== '' && <span className={style.name}>{name}</span>}
-        </div>
-        {isOpen && (
+      {isOpen ? (
+        <div className={style.footer}>
+          {text}
           <a href={href} target="_blank" rel="noopener noreferrer" className={style.detail} onClick={handleRead}>
             {t('advertise.detail')}
           </a>
-        )}
-      </div>
+        </div>
+      ) : (
+        <a href={href} target="_blank" rel="noopener noreferrer" className={cx(style.footer, style.compact)} onClick={handleRead}>
+          <ExImage src={image} className={style.thumbnail} />
+          {text}
+        </a>
+      )}
     </article>
   )
 }
