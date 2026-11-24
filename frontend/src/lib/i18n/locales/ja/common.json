@@ -403,7 +403,7 @@
       "publish": "公開",
       "deadline": "期限",
       "displayPeriod": "表示期限",
-      "created": "投稿日時",
+      "publishAt": "公開日時",
       "createdAt": "作成日時",
       "updated": "更新日時",
       "audioCount": "曲数"
