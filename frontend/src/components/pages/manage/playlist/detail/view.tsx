@@ -96,7 +96,7 @@ export default function PlaylistDetail(props: Props): React.JSX.Element {
     handleLoading(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Delete), true)
     await queryClient.invalidateQueries({ queryKey: queryKeys.mediaPlaylists })
-    router.push('/menu/playlist')
+    router.push('/manage/playlist')
   }
 
   const button = isOwner && (
@@ -142,7 +142,7 @@ export default function PlaylistDetail(props: Props): React.JSX.Element {
             <div className={style.actions}>
               <Button name={t('playlist.playAll')} color="blue" size="s" disabled={audios.length === 0} onClick={() => handlePlay(0)} />
               <Button name={t('playlist.playShuffle')} color="purple" size="s" disabled={audios.length === 0} onClick={handlePlayShuffle} />
-              {publish && <ShareButton path={`/menu/playlist/${ulid}`} handleToast={handleToast} />}
+              {publish && <ShareButton path={`/manage/playlist/${ulid}`} handleToast={handleToast} />}
             </div>
           )}
         </div>

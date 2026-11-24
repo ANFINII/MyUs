@@ -42,7 +42,7 @@ export default function Playlists(props: Props): React.JSX.Element {
     const ret = await postPlaylist({ title, publish: isPublish, audioUlid: '' })
     handleLoading(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
-    router.push(`/menu/playlist/${ret.value.ulid}`)
+    router.push(`/manage/playlist/${ret.value.ulid}`)
   }
 
   const button = <Button name={t('playlist.new')} color="green" size="s" onClick={handleModal} />
