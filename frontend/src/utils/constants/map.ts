@@ -10,10 +10,17 @@ export const mediaTypeMap: Record<string, MediaType> = {
 
 export const playerColorMap: Record<PlayerColor, string> = {
   [PlayerColor.Default]: 'rgb(20, 150, 195)',
-  [PlayerColor.Black]: 'rgb(20, 20, 20)',
+  [PlayerColor.Red]: 'rgb(200, 40, 60)',
+  [PlayerColor.Orange]: 'rgb(230, 110, 20)',
+  [PlayerColor.Yellow]: 'rgb(245, 200, 30)',
+  [PlayerColor.Green]: 'rgb(30, 150, 90)',
   [PlayerColor.Blue]: 'rgb(30, 90, 200)',
-  [PlayerColor.Purple]: 'rgb(90, 50, 160)',
-  [PlayerColor.Sky]: 'rgb(50, 150, 255)',
+  [PlayerColor.Purple]: 'rgb(130, 55, 175)',
+  [PlayerColor.Pink]: 'rgb(235, 140, 170)',
+  [PlayerColor.Gold]: 'rgb(190, 145, 40)',
+  [PlayerColor.White]: 'rgb(245, 245, 245)',
+  [PlayerColor.Gray]: 'rgb(90, 95, 105)',
+  [PlayerColor.Black]: 'rgb(20, 20, 20)',
 }
 
 export const barColorMap: Record<BarColor, string> = {

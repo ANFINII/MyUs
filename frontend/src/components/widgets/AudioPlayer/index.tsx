@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RepeatMode } from 'types/internal/media/common'
+import { PlayerColor } from 'utils/constants/enum'
 import { playerColorMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
 import { formatTime } from 'utils/functions/datetime'
@@ -186,7 +187,7 @@ export default function AudioPlayer(props: Props): React.JSX.Element {
 
   return (
     <div
-      className={cx(style.player, isPlaying && style.playing, isMuted && style.muted, isVolumeInline && style.volume_inline, isVolumeOpen && style.volume_open, className)}
+      className={cx(style.player, isPlaying && style.playing, isMuted && style.muted, isVolumeInline && style.volume_inline, isVolumeOpen && style.volume_open, [PlayerColor.Yellow, PlayerColor.White].includes(user.playerColor) && style.light, className)}
       style={{ '--player-color': playerColorMap[user.playerColor] } as React.CSSProperties}
     >
       <div className={style.playpause} onClick={handlePlayPause}>

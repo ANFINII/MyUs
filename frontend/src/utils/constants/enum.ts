@@ -27,10 +27,17 @@ export enum GenderType {
 
 export enum PlayerColor {
   Default = 'Default',
-  Black = 'Black',
+  Red = 'Red',
+  Orange = 'Orange',
+  Yellow = 'Yellow',
+  Green = 'Green',
   Blue = 'Blue',
   Purple = 'Purple',
-  Sky = 'Sky',
+  Pink = 'Pink',
+  Gold = 'Gold',
+  White = 'White',
+  Gray = 'Gray',
+  Black = 'Black',
 }
 
 export enum BarColor {

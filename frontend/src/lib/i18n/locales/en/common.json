@@ -584,10 +584,17 @@
       "advertise": "Site-wide ads",
       "playerColors": {
         "Default": "Default",
-        "Black": "Black",
+        "Red": "Red",
+        "Orange": "Orange",
+        "Yellow": "Yellow",
+        "Green": "Green",
         "Blue": "Blue",
         "Purple": "Purple",
-        "Sky": "Sky blue"
+        "Pink": "Pink",
+        "Gold": "Gold",
+        "White": "White",
+        "Gray": "Gray",
+        "Black": "Black"
       },
       "barColors": {
         "Default": "Default",

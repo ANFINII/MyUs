@@ -321,4 +321,47 @@
     border-radius: 0 0.938em 0 0;
     transform: rotate(45deg);
   }
+
+  &.light {
+    text-shadow: none;
+    color: rgb(60, 60, 60);
+    border-color: rgba(0, 0, 0, 0.1);
+
+    .playpause .icon,
+    .volume_button .icon {
+      filter: none;
+    }
+
+    .bar,
+    .volume_adjust > div {
+      background: rgb(215, 220, 230);
+    }
+
+    .bar .bar_loaded {
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    &:not(.playing) .playpause .icon {
+      border-left-color: rgb(60, 60, 60);
+    }
+
+    &.playing .playpause .icon {
+      &::before,
+      &::after {
+        background: rgb(60, 60, 60);
+      }
+    }
+
+    .volume_button .icon {
+      background: rgb(60, 60, 60);
+
+      &::before {
+        border-right-color: rgb(60, 60, 60);
+      }
+    }
+
+    &:not(.muted) .volume_button .icon::after {
+      border-color: rgb(60, 60, 60);
+    }
+  }
 }

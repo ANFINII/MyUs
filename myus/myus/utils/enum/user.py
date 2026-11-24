@@ -17,10 +17,17 @@ class PlanName(str, Enum):
 
 class PlayerColor(str, Enum):
     DEFAULT = "Default"
-    BLACK = "Black"
+    RED = "Red"
+    ORANGE = "Orange"
+    YELLOW = "Yellow"
+    GREEN = "Green"
     BLUE = "Blue"
     PURPLE = "Purple"
-    SKY = "Sky"
+    PINK = "Pink"
+    GOLD = "Gold"
+    WHITE = "White"
+    GRAY = "Gray"
+    BLACK = "Black"
 
 
 class BarColor(str, Enum):

@@ -577,10 +577,17 @@
       "advertise": "全体広告",
       "playerColors": {
         "Default": "デフォルト",
-        "Black": "黒",
+        "Red": "赤",
+        "Orange": "オレンジ",
+        "Yellow": "黄色",
+        "Green": "緑",
         "Blue": "青",
         "Purple": "紫",
-        "Sky": "空の青"
+        "Pink": "ピンク",
+        "Gold": "ゴールド",
+        "White": "白",
+        "Gray": "灰色",
+        "Black": "黒"
       },
       "barColors": {
         "Default": "デフォルト",
