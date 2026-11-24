@@ -26,7 +26,7 @@ export default function MediaDetailRight(props: Props): React.JSX.Element {
     <div className={style.media_detail_right}>
       <Advertise userUlid={userUlid} className={style.advertise} />
       <MediaDetailSeries series={series} ulid={ulid} mediaPath={mediaPath} className={style.series} />
-      <VStack gap="4">
+      <VStack gap="4" className={style.list}>
         {list.map((media) =>
           isAudioMedia(media) ? (
             <MediaSideAudio key={media.ulid} href={`/media/${mediaPath}/${media.ulid}`} item={media} />
