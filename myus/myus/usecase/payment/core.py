@@ -1,6 +1,7 @@
 from dataclasses import replace
 from datetime import datetime, timezone
 from typing import assert_never
+from myus.domain.advertise.interface import AdvertiseInterface, FilterOption as AdvertiseFilterOption, PageOption as AdvertisePageOption, SortOption as AdvertiseSortOption
 from myus.domain.payment.customer.interface import PaymentCustomerInterface
 from myus.domain.payment.data import Money
 from myus.domain.payment.event.data import PaymentEventData
@@ -17,6 +18,7 @@ from myus.domain.payment.transaction.interface import TransactionInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, CommandError, ConflictError, FatalError, FindError, ForbiddenError, HistoryCorruptedError, InputError, NotFoundError, Result, ValidationError
+from myus.utils.enum.advertise import AdvertiseType, AdvertiseStatus
 from myus.utils.enum.i18n import Locale
 from myus.utils.enum.payment import CancelError, PaymentProvider, PaymentType, SubscriptionStatus
 from myus.utils.enum.user import PlanName
@@ -24,6 +26,7 @@ from myus.utils.functions.common import create_frontend_url
 from myus.utils.functions.map import country_currency, product_media_type
 from myus.utils.functions.transaction import atomic_result
 from ._convert import get_purchase_ids_data, get_payment_repository, get_payment_seller_data, save_payment_seller_data, get_active_subscription_data, save_payment_event_data, save_provider_subscription_data, save_cancellation_request_data, save_cancellation_failure_data, save_processed_payment_event_data, save_failed_payment_event_data, save_payment_projection_data, save_subscription_projection_data, PAYMENT_EVENT_MAX_ATTEMPTS, PLATFORM_FEE_RATE
+from ..advertise._convert import get_advertise_price_data
 from ..dto.ledger import LedgerRowDTO
 from ..dto.plan import PlanPriceDTO
 from ..dto.seller import SellerDTO
@@ -173,6 +176,66 @@ def create_product_checkout(user_id: int, product_ulid: str, locale: Locale) -> 
     checkout = checkout_ret.ok_value
     return Result.ok(checkout)
 
+
+
+@Result.shield_exception()
+def create_advertise_checkout(user_id: int, advertise_ulid: str, locale: Locale) -> Result[CheckoutResult, InputError]:
+    user_ret = get_user_data(user_id=user_id)
+    if user_ret.is_err:
+        return Result.err(user_ret.err_value)
+
+    user = user_ret.ok_value
+    if user is None:
+        return Result.err(NotFoundError("error.userNotFound"))
+
+    repo = injector.get(AdvertiseInterface)
+    ids_ret = repo.get_ids(AdvertiseFilterOption(ulid=advertise_ulid, owner_id=user_id), AdvertiseSortOption(), AdvertisePageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    if len(ids) == 0:
+        log.warning("not found", advertise_ulid=advertise_ulid, user_id=user_id)
+        return Result.err(NotFoundError("error.advertiseNotFound"))
+
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    obj = objs[0]
+    if obj.type != AdvertiseType.ALL or obj.status != AdvertiseStatus.PENDING:
+        log.warning("not pending", advertise_ulid=advertise_ulid, type=obj.type.value, status=obj.status.value)
+        return Result.err(ValidationError("error.advertiseAlreadyPaid"))
+
+    price_ret = get_advertise_price_data(obj.weeks, obj.format, obj.price.currency)
+    if price_ret.is_err:
+        return Result.err(price_ret.err_value)
+
+    advertise_price = price_ret.ok_value
+    save_ret = repo.bulk_save([replace(obj, price=advertise_price.price)])
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    advertise_url = f"{create_frontend_url(locale)}/manage/advertise"
+    data = CheckoutData(
+        product_code=obj.ulid,
+        description=obj.title,
+        price=advertise_price.price,
+        payment_type=PaymentType.ONE_TIME,
+        customer=CustomerData(user_ulid=user.user.ulid, email=user.user.email),
+        redirect=RedirectUrlsData(success_url=advertise_url, cancel_url=advertise_url),
+        marketplace=MarketplaceData(seller_id="", application_fee=Money(amount=0, currency=advertise_price.price.currency)),
+        locale=locale,
+    )
+
+    payment_repo = get_payment_repository(CHECKOUT_PROVIDER)
+    checkout_ret = payment_repo.create_checkout(data)
+    if checkout_ret.is_err:
+        return Result.err(checkout_ret.err_value)
+
+    checkout = checkout_ret.ok_value
+    return Result.ok(checkout)
 
 @Result.shield_exception()
 def verify_webhook(provider: PaymentProvider, payload: bytes, signature: str) -> Result[WebhookVerifyResult, FatalError]:

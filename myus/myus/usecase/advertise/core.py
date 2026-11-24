@@ -7,7 +7,7 @@ from myus.domain.payment.plan import get_plan
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, NotFoundError, Result
-from myus.utils.enum.advertise import AdvertiseType
+from myus.utils.enum.advertise import AdvertiseType, AdvertiseStatus
 from myus.utils.functions.common import create_url
 from myus.utils.functions.transaction import atomic_result
 from ._convert import is_active, save_read_data
@@ -74,7 +74,7 @@ def get_global_advertises(user_id: int | None) -> Result[tuple[list[AdvertiseDat
 
     today = timezone.localdate()
     repo = injector.get(AdvertiseInterface)
-    ids_ret = repo.get_ids(FilterOption(publish=True, advertise_type=AdvertiseType.ALL, period=today), SortOption(), PageOption())
+    ids_ret = repo.get_ids(FilterOption(publish=True, advertise_type=AdvertiseType.ALL, status=AdvertiseStatus.ACTIVE, period=today), SortOption(), PageOption())
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 

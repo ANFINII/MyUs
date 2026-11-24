@@ -1,7 +1,9 @@
 from django_ulid.models import ulid
 from myus.db.models.common import Advertise
 from myus.domain.advertise.data import AdvertiseData
-from myus.utils.enum.advertise import AdvertiseType
+from myus.domain.payment.data import Money
+from myus.utils.enum.advertise import AdvertiseType, AdvertiseStatus, AdvertiseFormat
+from myus.utils.enum.i18n import Currency
 
 
 def convert_data(obj: Advertise) -> AdvertiseData:
@@ -16,10 +18,14 @@ def convert_data(obj: Advertise) -> AdvertiseData:
         video=obj.video.name or "",
         read=obj.read,
         type=AdvertiseType(obj.type),
-        period=obj.period,
+        status=AdvertiseStatus(obj.status),
+        format=AdvertiseFormat(obj.format),
+        weeks=obj.weeks,
         publish=obj.publish,
         created=obj.created,
         updated=obj.updated,
+        price=Money(amount=obj.price, currency=Currency(obj.currency)),
+        period=obj.period,
     )
 
 
@@ -35,6 +41,11 @@ def marshal_data(data: AdvertiseData) -> Advertise:
         video=data.video,
         read=data.read,
         type=data.type,
+        status=data.status,
+        format=data.format,
+        weeks=data.weeks,
+        price=data.price.amount,
+        currency=data.price.currency,
         period=data.period,
         publish=data.publish,
     )

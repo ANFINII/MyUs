@@ -412,9 +412,26 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 
 #### Advertise
 - 広告コンテンツ管理
-- 画像/動画対応
+- 画像/動画対応。動画は30秒まで
 - 表示期間設定
-- 全体/個別配信設定
+- 全体/個別配信設定。`type` が `All` のものが全体広告、`One` のものが個別広告
+- 全体広告は有料で、誰でも投稿管理の広告の画面から申し込める。掲載期間は1週間・2週間・4週間から選ぶ。作ると支払い待ち `Pending` になり、払うと支払い済み `Active` になって、払った日から掲載が始まる。審査はない
+- 全体広告の料金は `domain/advertise/price.py` の定数で決める。料金 = 直近30日に使った人の数の段で決まる1週間の値段 × 週の数 × 形式の倍率。使った人の数は、`AccessLog` の直近30日の IP アドレスの数で数える
+
+| 直近30日に使った人 | 1週間の値段 |
+|---|---|
+| 1,000人まで | 300円・$2 |
+| 10,000人まで | 1,000円・$7 |
+| それより多い | 3,000円・$20 |
+
+| 形式 | 倍率 |
+|---|---|
+| 画像だけ `Image` | 1倍 |
+| 15秒までの動画 `Short` | 1.5倍 |
+| 30秒までの動画 `Long` | 2倍 |
+
+- 作成の画面は `GET /payment/advertise/price` で見積もりを出す。支払いの `POST /payment/checkout/advertise` は、送られた額を使わずにサーバーで計算し直し、払う額を広告の `price`・`currency` に残す
+- 払ったあとは、動画を長い形式に替えられない。支払い待ちのうちは、替えると料金を計算し直す
 
 ### 決済システム
 
@@ -496,6 +513,7 @@ flowchart TB
 | `charge.refunded` | `RefundIssued` | 返金（`Refund`）・取引の状態 |
 | `payout.paid` | `PayoutPaid` | 入金・明細と入金の紐づけ |
 | `checkout.session.completed`（単発の決済で支払い済みのときだけ） | `PurchaseSucceeded` | 取引・売上（`Sale`）・決済手数料（`Fee`）・送金（`Transfer`）・購入（`Purchase`） |
+| `checkout.session.completed` の、送金の無い全体広告の支払い | `PurchaseSucceeded` | 取引・売上（`Sale`）・決済手数料（`Fee`）・全体広告の掲載の開始 |
 
 売上を作るのは `invoice.paid` だけにする（`payment_intent.succeeded` からも作ると二重に数えてしまうため）。
 

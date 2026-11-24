@@ -1,12 +1,14 @@
 from dataclasses import replace
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import assert_never
+from django.utils.timezone import localdate
+from myus.domain.advertise.interface import AdvertiseInterface, FilterOption as AdvertiseFilterOption, PageOption as AdvertisePageOption, SortOption as AdvertiseSortOption
 from myus.domain.es.interface import EventStoreInterface
 from myus.domain.es.projection.data import ProjectionProgressData
 from myus.domain.es.projection.interface import FilterOption as ProjectionProgressFilterOption, PageOption as ProjectionProgressPageOption, ProjectionProgressInterface, SortOption as ProjectionProgressSortOption
 from myus.domain.payment.customer.data import PaymentCustomerData
 from myus.domain.payment.customer.interface import FilterOption as PaymentCustomerFilterOption, PageOption as PaymentCustomerPageOption, SortOption as PaymentCustomerSortOption, PaymentCustomerInterface
-from myus.domain.payment.event.data import BalanceData, PaymentEventData, PaymentFailedContent, PaymentPaidContent, PayoutContent, ProviderSubscriptionData, PurchasePaidContent, RefundContent
+from myus.domain.payment.event.data import AdvertisePaidContent, BalanceData, PaymentEventData, PaymentFailedContent, PaymentPaidContent, PayoutContent, ProviderSubscriptionData, PurchasePaidContent, RefundContent
 from myus.domain.payment.event.interface import FilterOption as PaymentEventFilterOption, PageOption as PaymentEventPageOption, SortOption as PaymentEventSortOption, PaymentEventInterface
 from myus.domain.payment.ledger.data import LedgerEntryData
 from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
@@ -32,6 +34,7 @@ from myus.domain.user.data import UserAllData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, CommandError, FatalError, ForbiddenError, HistoryError, Result
+from myus.utils.enum.advertise import AdvertiseStatus
 from myus.utils.enum.es import ProjectorName
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.payment import CancelError, LedgerEntryType, PaymentProvider, PaymentStatus, ProductType, SubscriptionStatus
@@ -103,6 +106,8 @@ def apply_payment_event(event: PaymentEventData) -> Result[None, CommandError]:
             ret = save_payout_data(event, payout)
         case PurchasePaidContent() as purchase:
             ret = save_purchase_data(event, purchase)
+        case AdvertisePaidContent() as advertise:
+            ret = save_advertise_paid_data(event, advertise)
         case _:
             assert_never(event.content)
 
@@ -697,6 +702,79 @@ def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContent) -
     log.info("recorded", external_id=event.external_id, amount=purchase.balance.amount, product_code=purchase.product_code)
     return Result.ok(None)
 
+
+
+@Result.shield_exception()
+def save_advertise_paid_data(event: PaymentEventData, paid: AdvertisePaidContent) -> Result[None, FatalError]:
+    user_ret = get_user_data(ulid=paid.user_ulid)
+    if user_ret.is_err:
+        return Result.err(user_ret.err_value)
+
+    user = user_ret.ok_value
+    if user is None:
+        log.error("not found", external_id=event.external_id, user_ulid=paid.user_ulid)
+        return Result.err(FatalError("Advertise user not found"))
+
+    customer_ret = save_payment_customer_data(user.user.id, event.provider, paid.customer_id)
+    if customer_ret.is_err:
+        return Result.err(customer_ret.err_value)
+
+    customer_id = customer_ret.ok_value
+    transaction_ret = get_transaction_data(event)
+    if transaction_ret.is_err:
+        return Result.err(transaction_ret.err_value)
+
+    payment_transaction = transaction_ret.ok_value
+    if payment_transaction is None:
+        transaction = TransactionData(
+            id=0,
+            payment_customer_id=customer_id,
+            subscription_id=0,
+            external_id=event.external_id,
+            currency=paid.balance.currency,
+            tax_rate=TAX_RATE,
+            receipt_number=paid.receipt_number,
+            status=PaymentStatus.CAPTURED,
+            paid_at=paid.balance.occurred_at,
+            last_event_at=event.occurred_at,
+        )
+        save_ret = save_transaction_data(transaction)
+        if save_ret.is_err:
+            return Result.err(save_ret.err_value)
+
+        transaction_id = save_ret.ok_value
+        payment_transaction = replace(transaction, id=transaction_id)
+
+    sale_ret = save_ledger_entry_data(payment_transaction.id, event.id, LedgerEntryType.SALE, [paid.balance])
+    if sale_ret.is_err:
+        return Result.err(sale_ret.err_value)
+
+    repo = injector.get(AdvertiseInterface)
+    ids_ret = repo.get_ids(AdvertiseFilterOption(ulid=paid.advertise_ulid, owner_id=user.user.id), AdvertiseSortOption(), AdvertisePageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    if len(ids) == 0:
+        log.error("not found", external_id=event.external_id, advertise_ulid=paid.advertise_ulid)
+        return Result.ok(None)
+
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    obj = objs[0]
+    if obj.status == AdvertiseStatus.ACTIVE:
+        return Result.ok(None)
+
+    period = localdate(paid.balance.occurred_at) + timedelta(days=obj.weeks * 7 - 1)
+    advertise_ret = repo.bulk_save([replace(obj, status=AdvertiseStatus.ACTIVE, period=period)])
+    if advertise_ret.is_err:
+        return Result.err(advertise_ret.err_value)
+
+    log.info("recorded", external_id=event.external_id, amount=paid.balance.amount, advertise_ulid=paid.advertise_ulid)
+    return Result.ok(None)
 
 @Result.shield_exception()
 def record_refund(event: PaymentEventData, refund: RefundContent) -> Result[None, FatalError]:

@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from datetime import date, datetime
-from myus.utils.enum.advertise import AdvertiseType
+from myus.utils.enum.advertise import AdvertiseType, AdvertiseStatus, AdvertiseFormat
+from ..payment.data import Money
 
 
 @dataclass(frozen=True, slots=True)
@@ -15,7 +16,11 @@ class AdvertiseData:
     video: str
     read: int
     type: AdvertiseType
-    period: date | None
+    status: AdvertiseStatus
+    format: AdvertiseFormat
+    weeks: int
     publish: bool
     created: datetime
     updated: datetime
+    price: Money
+    period: date | None

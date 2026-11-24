@@ -1,16 +1,18 @@
 import pytest
 import threading
 from collections.abc import Callable
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from io import StringIO
 from django.core.management import call_command
 from django.db import connection
+from myus.db.models.common import Advertise
 from myus.db.models.payment import PaymentEvent, PaymentLedgerEntry, PaymentPayout, PaymentTransaction, Product, Purchase, Subscription
 from myus.db.models.user import User, UserPlan
-from myus.domain.payment.event.data import BalanceData, PaymentEventContent, PaymentEventData, PaymentFailedContent, PaymentPaidContent, PayoutContent, PurchasePaidContent, RefundContent
+from myus.domain.payment.event.data import AdvertisePaidContent, BalanceData, PaymentEventContent, PaymentEventData, PaymentFailedContent, PaymentPaidContent, PayoutContent, PurchasePaidContent, RefundContent
 from myus.usecase.payment._convert import PAYMENT_EVENT_MAX_ATTEMPTS
 from myus.usecase.payment.core import export_ledger, process_payment_events, receive_payment_event, replay_payment_events, requeue_payment_events
 from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.advertise import AdvertiseType, AdvertiseStatus, AdvertiseFormat
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.payment import LedgerEntryType, PaymentProvider, PaymentStatus, PayoutStatus, ProductType, SubscriptionStatus, WebhookEventType
 from myus.utils.enum.user import PlanName
@@ -82,10 +84,37 @@ def purchase_paid(user: User, product_code: str) -> PurchasePaidContent:
     )
 
 
+def advertise_paid(user: User, advertise_ulid: str) -> AdvertisePaidContent:
+    return AdvertisePaidContent(
+        customer_id="cus_advertiser",
+        user_ulid=user.ulid,
+        advertise_ulid=advertise_ulid,
+        receipt_number="",
+        balance=balance("txn_a1", 600, 40),
+    )
+
+
 def make_product(seller: User, product_type: ProductType) -> Product:
     created = Product.objects.create(seller=seller, product_type=product_type, object_id=1, price=500, currency=Currency.JPY)
     product: Product = Product.objects.get(id=created.id)
     return product
+
+
+def make_advertise(author: User) -> Advertise:
+    created = Advertise.objects.create(
+        author=author,
+        title="広告",
+        url="https://example.com",
+        content="広告",
+        type=AdvertiseType.ALL,
+        status=AdvertiseStatus.PENDING,
+        format=AdvertiseFormat.LONG,
+        weeks=2,
+        price=600,
+        currency=Currency.JPY,
+    )
+    advertise: Advertise = Advertise.objects.get(id=created.id)
+    return advertise
 
 
 def user_plan(user: User) -> UserPlan:
@@ -413,3 +442,44 @@ def test_refund_deletes_purchase(make_user: Callable[[str], User]) -> None:
 
     assert not Purchase.objects.exists()
     assert transaction_status("pi_p1") == PaymentStatus.REFUNDED
+
+
+@pytest.mark.django_db
+def test_advertise_payment_starts_period(make_user: Callable[[str], User]) -> None:
+    user = make_user("alice")
+    advertise = make_advertise(user)
+
+    assert send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_a1", "evt_1", advertise_paid(user, advertise.ulid))
+
+    advertise.refresh_from_db()
+    assert advertise.status == AdvertiseStatus.ACTIVE
+    assert advertise.period == date(2026, 10, 14)
+    assert ledger(LedgerEntryType.SALE) == [("txn_a1", 600, 54)]
+    assert transaction_status("pi_a1") == PaymentStatus.CAPTURED
+
+
+@pytest.mark.django_db
+def test_advertise_replay_keeps_period(make_user: Callable[[str], User]) -> None:
+    user = make_user("alice")
+    advertise = make_advertise(user)
+    send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_a1", "evt_1", advertise_paid(user, advertise.ulid))
+
+    ret = replay_payment_events()
+
+    assert ret.is_ok, ret
+    advertise.refresh_from_db()
+    assert advertise.period == date(2026, 10, 14)
+    assert ledger(LedgerEntryType.SALE) == [("txn_a1", 600, 54)]
+
+
+@pytest.mark.django_db
+def test_advertise_payment_of_other_user_is_not_applied(make_user: Callable[[str], User]) -> None:
+    owner = make_user("bob")
+    user = make_user("alice")
+    advertise = make_advertise(owner)
+
+    assert send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_a1", "evt_1", advertise_paid(user, advertise.ulid))
+
+    advertise.refresh_from_db()
+    assert advertise.status == AdvertiseStatus.PENDING
+    assert payment_event("evt_1").last_error == ""

@@ -3,7 +3,7 @@ from ninja import File, Form, Router, UploadedFile
 from django.http import HttpRequest
 from myus.domain.advertise.interface import ADVERTISE_PAGE_SIZE, PageOption
 from myus.domain.media.common import MEDIA_PAGE_SIZE
-from myus.usecase.dto.advertise import AdvertiseDTO
+from myus.usecase.dto.advertise import AdvertiseCreateDTO, AdvertiseUpdateDTO
 from myus.usecase.dto.media import VideoUpdateDTO, AudioUpdateDTO, BlogUpdateDTO, ComicUpdateDTO, PictureUpdateDTO, ChatUpdateDTO
 from myus.usecase.manage.advertise.core import get_manage_advertises, get_manage_advertise, create_manage_advertise, update_manage_advertise, delete_manage_advertise
 from myus.usecase.manage.media.core import (
@@ -824,7 +824,7 @@ class ManageAdvertiseAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        dto = AdvertiseDTO(**input.model_dump())
+        dto = AdvertiseCreateDTO(**input.model_dump())
         create_ret = create_manage_advertise(user_id, dto, image, video)
         if create_ret.is_err:
             message = create_ret.err_value.message
@@ -854,7 +854,7 @@ class ManageAdvertiseAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        dto = AdvertiseDTO(**input.model_dump())
+        dto = AdvertiseUpdateDTO(**input.model_dump())
         update_ret = update_manage_advertise(user_id, ulid, dto, image, video)
         if update_ret.is_err:
             message = update_ret.err_value.message
