@@ -1,10 +1,22 @@
 .content {
+  position: relative;
   width: 100%;
   padding: 10px 12px;
+
+  .avatar {
+    position: relative;
+    z-index: 1;
+  }
 
   .main {
     flex: 1;
     min-width: 0;
     text-decoration: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
   }
 }
