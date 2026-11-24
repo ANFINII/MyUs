@@ -1,9 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+import { FullscreenEnterIcon, FullscreenExitIcon } from '@videojs/react/icons'
 import cx from 'utils/functions/cx'
 import { activeLyricIndex, parseLyric } from 'utils/functions/media/audio'
-import IconFullscreen from 'components/parts/Icon/Fullscreen'
-import IconFullscreenExit from 'components/parts/Icon/FullscreenExit'
 import style from './Lyric.module.scss'
 
 const LOOKAHEAD_SECONDS = 0.15
@@ -59,7 +58,7 @@ export default function Lyric(props: Props): React.JSX.Element {
         <div className={style.header}>
           <span className={style.title}>{t('media.audio.lyric')}</span>
           <button type="button" aria-label={isExpand ? t('view.collapse') : t('view.expand')} title={isExpand ? t('view.collapse') : t('view.expand')} className={style.expand_button} onClick={onExpand}>
-            {isExpand ? <IconFullscreenExit size="15" /> : <IconFullscreen size="15" />}
+            {isExpand ? <FullscreenExitIcon width="20" height="20" /> : <FullscreenEnterIcon width="20" height="20" />}
           </button>
         </div>
       )}
