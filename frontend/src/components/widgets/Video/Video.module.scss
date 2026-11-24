@@ -2,6 +2,7 @@
   position: relative;
   display: block;
   width: 100%;
+  container: player / inline-size;
   font-size: 13px;
   color: rgb(255, 255, 255);
   background: rgb(0, 0, 0);
@@ -512,6 +513,12 @@
   z-index: 4;
 
   &:not([data-open]) {
+    display: none;
+  }
+}
+
+@container player (max-width: 500px) {
+  .optional {
     display: none;
   }
 }

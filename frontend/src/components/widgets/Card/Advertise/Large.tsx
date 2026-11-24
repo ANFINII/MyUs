@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Advertise } from 'types/internal/advertise'
 import { postAdvertiseRead } from 'api/internal/advertise'
@@ -8,6 +9,8 @@ import ExImage from 'components/parts/ExImage'
 import IconCross from 'components/parts/Icon/Cross'
 import IconExpand from 'components/parts/Icon/Expand'
 import style from './Large.module.scss'
+
+const VideoPlayer = lazy(() => import('components/widgets/Video'))
 
 interface Props {
   item: Advertise
@@ -53,7 +56,13 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
       </div>
       {isOpen && (
         <div className={style.media}>
-          {video ? <video src={video} poster={image} preload="metadata" autoPlay={isAutoPlay} muted controls playsInline className={style.image} /> : <ExImage src={image} className={style.image} />}
+          {video ? (
+            <Suspense fallback={<ExImage src={image} className={style.image} />}>
+              <VideoPlayer src={video} poster={image} ulid={ulid} scene="" autoPlay={isAutoPlay} isAdvertise />
+            </Suspense>
+          ) : (
+            <ExImage src={image} className={style.image} />
+          )}
         </div>
       )}
       {isOpen ? (

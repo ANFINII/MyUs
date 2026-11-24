@@ -31,6 +31,7 @@ import {
   VolumeOffIcon,
 } from '@videojs/react/icons'
 import { HlsJsVideo } from '@videojs/react/media/hlsjs-video'
+import cx from 'utils/functions/cx'
 import { formatTime } from 'utils/functions/datetime'
 import { SKIP_SECONDS, getVolume, saveVolume } from 'utils/functions/media/common'
 import { clearResumeTime, getResumeTime, saveResumeTime, sceneThumbnails } from 'utils/functions/media/video'
@@ -51,10 +52,11 @@ interface Props {
   ulid: string
   scene: string
   autoPlay: boolean
+  isAdvertise: boolean
 }
 
 export default function VideoSkin(props: Props): React.JSX.Element {
-  const { src, poster, ulid, scene, autoPlay } = props
+  const { src, poster, ulid, scene, autoPlay, isAdvertise } = props
 
   const { t } = useTranslation()
   const store = usePlayer()
@@ -67,6 +69,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const handleLoadedMetadata = (e: SyntheticEvent<HTMLVideoElement>) => {
     const media = e.currentTarget
     media.volume = getVolume()
+    if (isAdvertise) return
     const time = getResumeTime(ulid)
     if (time >= RESUME_MIN_SECONDS && time <= media.duration - RESUME_MIN_SECONDS) setResumeTime(time)
   }
@@ -103,15 +106,16 @@ export default function VideoSkin(props: Props): React.JSX.Element {
         src={src}
         poster={poster}
         autoPlay={autoPlay}
+        muted={isAdvertise}
         preload="auto"
         playsInline
         crossOrigin="anonymous"
         className={style.media}
         onLoadedMetadata={handleLoadedMetadata}
         onVolumeChange={handleVolumeChange}
-        onTimeUpdate={handleTimeUpdate}
-        onPause={handlePause}
-        onEnded={handleEnded}
+        onTimeUpdate={isAdvertise ? undefined : handleTimeUpdate}
+        onPause={isAdvertise ? undefined : handlePause}
+        onEnded={isAdvertise ? undefined : handleEnded}
       />
 
       <BufferingIndicator className={style.buffering} />
@@ -165,7 +169,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
               <VideoButtonTooltip>
                 <SeekButton
                   seconds={-SKIP_SECONDS}
-                  className={style.button}
+                  className={cx(style.button, style.optional)}
                   render={(props) => (
                     <button {...props}>
                       <IconSkip size="20" type="back" />
@@ -176,7 +180,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
               <VideoButtonTooltip>
                 <SeekButton
                   seconds={SKIP_SECONDS}
-                  className={style.button}
+                  className={cx(style.button, style.optional)}
                   render={(props) => (
                     <button {...props}>
                       <IconSkip size="20" type="forward" />
@@ -211,13 +215,13 @@ export default function VideoSkin(props: Props): React.JSX.Element {
               <span className={style.spacer} />
               <VideoButtonTooltip>
                 <AirPlayButton
-                  className={style.button}
+                  className={cx(style.button, style.optional)}
                   render={(props, state) => <button {...props}>{state.state === 'connected' ? <AirPlayExitIcon /> : <AirPlayEnterIcon />}</button>}
                 />
               </VideoButtonTooltip>
               <VideoButtonTooltip>
                 <PiPButton
-                  className={style.button}
+                  className={cx(style.button, style.optional)}
                   render={(props, state) => <button {...props}>{state.pip ? <PipExitIcon /> : <PipEnterIcon />}</button>}
                 />
               </VideoButtonTooltip>
@@ -233,17 +237,21 @@ export default function VideoSkin(props: Props): React.JSX.Element {
         </Controls.Content>
       </Controls.Root>
 
-      <Hotkey keys="Space" action="togglePaused" />
-      <Hotkey keys="k" action="togglePaused" />
-      <Hotkey keys="ArrowLeft" action="seekStep" value={-SKIP_SECONDS} />
-      <Hotkey keys="j" action="seekStep" value={-SKIP_SECONDS} />
-      <Hotkey keys="ArrowRight" action="seekStep" value={SKIP_SECONDS} />
-      <Hotkey keys="l" action="seekStep" value={SKIP_SECONDS} />
-      <Hotkey keys="ArrowUp" action="volumeStep" value={0.1} />
-      <Hotkey keys="ArrowDown" action="volumeStep" value={-0.1} />
-      <Hotkey keys="m" action="toggleMuted" />
-      <Hotkey keys="f" action="toggleFullscreen" />
-      <Hotkey keys="i" action="togglePictureInPicture" />
+      {!isAdvertise && (
+        <>
+          <Hotkey keys="Space" action="togglePaused" />
+          <Hotkey keys="k" action="togglePaused" />
+          <Hotkey keys="ArrowLeft" action="seekStep" value={-SKIP_SECONDS} />
+          <Hotkey keys="j" action="seekStep" value={-SKIP_SECONDS} />
+          <Hotkey keys="ArrowRight" action="seekStep" value={SKIP_SECONDS} />
+          <Hotkey keys="l" action="seekStep" value={SKIP_SECONDS} />
+          <Hotkey keys="ArrowUp" action="volumeStep" value={0.1} />
+          <Hotkey keys="ArrowDown" action="volumeStep" value={-0.1} />
+          <Hotkey keys="m" action="toggleMuted" />
+          <Hotkey keys="f" action="toggleFullscreen" />
+          <Hotkey keys="i" action="togglePictureInPicture" />
+        </>
+      )}
 
       <Gesture type="tap" action="togglePaused" pointer="mouse" />
       <Gesture type="tap" action="toggleControls" pointer="touch" />
