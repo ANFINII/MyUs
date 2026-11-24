@@ -13,6 +13,7 @@ import { usePagination } from 'components/hooks/usePagination'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
+import Button from 'components/parts/Button'
 import { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
 import IconArrow from 'components/parts/Icon/Arrow'
@@ -45,6 +46,7 @@ export default function ManageComics(props: Props): React.JSX.Element {
   const handleModal = () => setIsModal(!isModal)
   const handleEdit = (comic: Comic) => router.push(`/manage/comic/${comic.ulid}`)
 
+  const handleCreate = () => router.push('/manage/comic/create')
   const handleChannel = (e: ChangeEvent<HTMLSelectElement>) => {
     router.push({ pathname: router.pathname, query: { ...router.query, channel: e.target.value, page: 1 } })
   }
@@ -149,7 +151,11 @@ export default function ManageComics(props: Props): React.JSX.Element {
     },
   ]
 
-  const button = <ManageHeader count={selectedKeys.size} ulid={channelUlid} options={channelOptions} onModal={handleModal} onChange={handleChannel} />
+  const button = (
+    <ManageHeader count={selectedKeys.size} ulid={channelUlid} options={channelOptions} onModal={handleModal} onChange={handleChannel}>
+      <Button color="green" size="s" name={t('manage.button.new')} onClick={handleCreate} />
+    </ManageHeader>
+  )
 
   return (
     <Main title="Comic" type="table" toast={toast} isFooter={false} button={button}>

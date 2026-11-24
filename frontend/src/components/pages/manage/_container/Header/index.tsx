@@ -31,7 +31,7 @@ export default function ManageHeader(props: Props): React.JSX.Element {
       )}
       <Button color="blue" size="s" name={t('manage.title')} onClick={() => router.push('/manage')} />
       {children}
-      {options && onChange && <SelectBox value={ulid} options={options} className={style.select_box} onChange={onChange} />}
+      {options && onChange && <SelectBox value={ulid} options={options} size="s" className={style.select_box} onChange={onChange} />}
     </div>
   )
 }

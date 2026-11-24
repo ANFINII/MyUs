@@ -53,6 +53,16 @@
     }
   }
 
+  &.s {
+    .select_box {
+      .select {
+        height: 28px;
+        padding: 4px 20px 4px 8px;
+        font-size: 12px;
+      }
+    }
+  }
+
   .error_text {
     padding-top: 4px;
     font-size: 12px;
