@@ -93,14 +93,14 @@ export default function VideoCreate(props: Props): React.JSX.Element {
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.publish} onClick={handlePublish} />
           <DatePicker label={t('manage.form.publishAt')} name="publishAt" value={datetimeLocal(values.publishAt)} onChange={handlePublishAt} isTime />
-          <ToggleCard label={t('manage.form.advertise')} isActive={values.isAdvertise || !user.isVideoAdvertiseOff} disable={!user.isVideoAdvertiseOff} onClick={user.isVideoAdvertiseOff ? handleAdvertise : undefined} />
-          {!user.isVideoAdvertiseOff && <PlanHint text={t('manage.form.advertisePlanHint')} />}
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={values.channelUlid} options={channelOptions} onChange={handleSelect} />
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" className={style.content} required error={error} onChange={handleText} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" required error={error} onChange={handleFile} />
           <InputFile label={t('manage.form.video')} accept="video/*" required error={error} onChange={handleMovie} />
+          <ToggleCard label={t('manage.form.advertise')} isActive={values.isAdvertise || !user.isVideoAdvertiseOff} disable={!user.isVideoAdvertiseOff} onClick={user.isVideoAdvertiseOff ? handleAdvertise : undefined} />
+          {!user.isVideoAdvertiseOff && <PlanHint text={t('manage.form.advertisePlanHint')} />}
         </VStack>
       </form>
     </Main>
