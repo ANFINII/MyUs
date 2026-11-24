@@ -1,11 +1,19 @@
 .chat_section {
   height: calc(100dvh - 82px);
-  margin: -16px;
+  margin: -20px;
   overflow-y: hidden;
 }
 
 .body_row {
+  position: relative;
   display: flex;
+  height: 100%;
+}
+
+.main_area {
+  display: flex;
+  flex: 1;
+  min-width: 0;
   height: 100%;
 }
 
@@ -26,6 +34,9 @@
   min-height: 0;
 }
 
-.series {
-  margin: 8px;
+@media screen and (max-width: 668px) {
+  .chat_section {
+    height: calc(100dvh - 138px);
+    margin: -12px;
+  }
 }
