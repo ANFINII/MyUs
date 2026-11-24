@@ -216,6 +216,7 @@ class Purchase(models.Model):
     user        = models.ForeignKey(User, on_delete=models.PROTECT, related_name="purchases")
     product     = models.ForeignKey(Product, on_delete=models.PROTECT, related_name="purchases")
     transaction = models.ForeignKey(PaymentTransaction, on_delete=models.PROTECT, related_name="purchases")
+    expires_at  = models.DateTimeField(blank=True, null=True)
     created     = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -225,5 +226,5 @@ class Purchase(models.Model):
         db_table = "purchase"
         verbose_name_plural = "001 Purchase"
         constraints = [
-            models.UniqueConstraint(fields=["user", "product"], name="purchase_user_product_uniq"),
+            models.UniqueConstraint(fields=["transaction"], name="purchase_transaction_uniq"),
         ]

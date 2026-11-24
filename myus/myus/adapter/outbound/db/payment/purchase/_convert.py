@@ -8,6 +8,7 @@ def convert_data(obj: Purchase) -> PurchaseData:
         user_id=obj.user_id,
         product_id=obj.product_id,
         transaction_id=obj.transaction_id,
+        expires_at=obj.expires_at,
     )
 
 
@@ -17,4 +18,5 @@ def marshal_data(data: PurchaseData) -> Purchase:
         user_id=data.user_id,
         product_id=data.product_id,
         transaction_id=data.transaction_id,
+        expires_at=data.expires_at,
     )

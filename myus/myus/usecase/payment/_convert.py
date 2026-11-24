@@ -250,7 +250,8 @@ def get_purchase_ids_data(product_ids: list[int], user_id: int = 0) -> Result[li
         return Result.ok([])
 
     repo = injector.get(PurchaseInterface)
-    ids_ret = repo.get_ids(PurchaseFilterOption(user_id=user_id, product_ids=product_ids), PurchaseSortOption(), PurchasePageOption(limit=1))
+    active_at = datetime.now(timezone.utc) if user_id != 0 else None
+    ids_ret = repo.get_ids(PurchaseFilterOption(user_id=user_id, product_ids=product_ids, active_at=active_at), PurchaseSortOption(), PurchasePageOption(limit=1))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -670,14 +671,15 @@ def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContent) -
         log.error("not found", external_id=event.external_id, product_code=purchase.product_code)
         return Result.ok(None)
 
-    purchase_ids_ret = get_purchase_ids_data(product_ids, user.user.id)
+    repo = injector.get(PurchaseInterface)
+    purchase_ids_ret = repo.get_ids(PurchaseFilterOption(transaction_id=payment_transaction.id), PurchaseSortOption(), PurchasePageOption(limit=1))
     if purchase_ids_ret.is_err:
         return Result.err(purchase_ids_ret.err_value)
 
     purchase_ids = purchase_ids_ret.ok_value
     if len(purchase_ids) == 0:
-        repo = injector.get(PurchaseInterface)
-        purchase_save_ret = repo.bulk_save([PurchaseData(id=0, user_id=user.user.id, product_id=product_ids[0], transaction_id=payment_transaction.id)])
+        purchase_data = PurchaseData(id=0, user_id=user.user.id, product_id=product_ids[0], transaction_id=payment_transaction.id, expires_at=None)
+        purchase_save_ret = repo.bulk_save([purchase_data])
         if purchase_save_ret.is_err:
             return Result.err(purchase_save_ret.err_value)
 
