@@ -1,4 +1,4 @@
-import { Plan } from './PlanCard'
+import { Plan } from 'types/internal/payment'
 
 export const plans: Plan[] = [
   {

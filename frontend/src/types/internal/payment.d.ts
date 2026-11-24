@@ -66,3 +66,15 @@ export interface PaymentCancelOut {
   canceledAt: string
   periodEnd: string
 }
+
+export interface Plan {
+  name: string
+  features: PlanFeature[]
+}
+
+export interface PlanFeature {
+  key: 'individualAds' | 'hideGlobalAds' | 'paidContent' | 'longHires' | 'playlist' | 'series' | 'basic' | 'mediaPost' | 'withAds' | 'videoUpload'
+  count?: number
+  value?: string
+  isDetailOnly?: boolean
+}

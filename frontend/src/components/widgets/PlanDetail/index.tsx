@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
+import { Plan } from 'types/internal/payment'
 import Modal from 'components/parts/Modal'
 import style from './PlanDetail.module.scss'
-import { Plan } from '../PlanCard'
 
 type FeatureKey = Exclude<Plan['features'][number]['key'], 'withAds'>
 
