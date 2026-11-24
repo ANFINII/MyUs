@@ -130,48 +130,52 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
 
   return (
     <div className={style.media_detail_left}>
-      <VStack gap="4">
-        <h1 title={title}>{title}</h1>
+      <section className={style.head}>
+        <VStack gap="4">
+          <h1 title={title}>{title}</h1>
 
-        <time className={style.media_detail_aria_1}>{formatDatetime(created)}</time>
+          <time className={style.media_detail_aria_1}>{formatDatetime(created)}</time>
 
-        <div className={style.media_detail_aria_2}>
-          <CountRead read={read} />
-          <CountLike isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
-        </div>
-
-        <Hashtags hashtags={hashtags} mediaPath={media.mediaPath} mediaUlid={media.ulid} isOwner={isOwner} onUpdate={handleHashtags} onToast={handleToast} />
-      </VStack>
-
-      <Divide />
-
-      <div>
-        <HStack gap="4" justify="between">
-          <ProfileInfo avatar={channel.avatar} ulid={channel.ownerUlid} name={channel.name} countLabel={t('count.subscribers')} count={subscribeCount} />
-          <div className={style.content_detail_p2}>
-            <SubscribeButton isSubscribe={isSubscribe} disabled={isFollowDisable} onSubscribe={handleSubscribe} onModal={handleModal} />
+          <div className={style.media_detail_aria_2}>
+            <CountRead read={read} />
+            <CountLike isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
           </div>
-        </HStack>
-        <div className={style.content_detail_p1}>
-          <VStack gap="2">
-            <View isView={isContentView} onView={handleContentView} content={isContentView ? t('view.collapse') : t('view.expand')} />
-            <div className={cx(style.content_detail_aria, isContentView && style.active)}>
-              <p>{content}</p>
-            </div>
-          </VStack>
-        </div>
-      </div>
-      <Divide />
 
-      <CommentInput user={user} count={comments.length} loading={loading} value={text} onChange={handleComment} onClick={handleMediaComment} />
-      <VStack gap="6">
-        <View isView={isCommentView} onView={handleCommentView} content={isCommentView ? t('view.collapse') : t('view.expand')} />
-        <VStack gap="10" className={cx(style.comment_aria, isCommentView && style.active)}>
-          {comments.map((comment) => (
-            <CommentContent key={comment.ulid} comment={comment} user={user} setFormState={setFormState} handleToast={handleToast} />
-          ))}
+          <Hashtags hashtags={hashtags} mediaPath={media.mediaPath} mediaUlid={media.ulid} isOwner={isOwner} onUpdate={handleHashtags} onToast={handleToast} />
         </VStack>
-      </VStack>
+
+        <Divide />
+
+        <div>
+          <HStack gap="4" justify="between">
+            <ProfileInfo avatar={channel.avatar} ulid={channel.ownerUlid} name={channel.name} countLabel={t('count.subscribers')} count={subscribeCount} />
+            <div className={style.content_detail_p2}>
+              <SubscribeButton isSubscribe={isSubscribe} disabled={isFollowDisable} onSubscribe={handleSubscribe} onModal={handleModal} />
+            </div>
+          </HStack>
+          <div className={style.content_detail_p1}>
+            <VStack gap="2">
+              <View isView={isContentView} onView={handleContentView} content={isContentView ? t('view.collapse') : t('view.expand')} />
+              <div className={cx(style.content_detail_aria, isContentView && style.active)}>
+                <p>{content}</p>
+              </div>
+            </VStack>
+          </div>
+        </div>
+      </section>
+
+      <section className={style.comment}>
+        <Divide className={style.comment_divide} />
+        <CommentInput user={user} count={comments.length} loading={loading} value={text} onChange={handleComment} onClick={handleMediaComment} />
+        <VStack gap="6">
+          <View isView={isCommentView} onView={handleCommentView} content={isCommentView ? t('view.collapse') : t('view.expand')} />
+          <VStack gap="10" className={cx(style.comment_aria, isCommentView && style.active)}>
+            {comments.map((comment) => (
+              <CommentContent key={comment.ulid} comment={comment} user={user} setFormState={setFormState} handleToast={handleToast} />
+            ))}
+          </VStack>
+        </VStack>
+      </section>
       <SubscribeDeleteModal open={isModal} onClose={handleModal} loading={loading} onAction={handleSubscribe} channel={channel} followerCount={subscribeCount} />
     </div>
   )
