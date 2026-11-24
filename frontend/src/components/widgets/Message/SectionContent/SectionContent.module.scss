@@ -5,14 +5,14 @@
 
   &.active {
     position: absolute;
-    top: 0;
+    top: 55px;
     left: 0;
     display: flex;
     flex-direction: column;
     width: 100%;
-    height: 100%;
+    height: calc(100% - 55px);
     background: rgb(255, 255, 255);
-    z-index: 60;
+    z-index: 70;
   }
 
   .body {

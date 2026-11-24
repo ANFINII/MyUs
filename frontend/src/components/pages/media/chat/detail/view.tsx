@@ -265,49 +265,51 @@ export default function ChatDetail(props: Props): React.JSX.Element {
             <SectionNav navRef={navRef} list={list} onNav={handleNav} onResize={handleResize}>
               <MediaDetailSeries series={series} ulid={detail.ulid} mediaPath={MediaPath.Chat} className={style.series} />
             </SectionNav>
-            <div className={style.main_column}>
-              <SectionHeader detail={headerDetail} onContent={handleContent} />
-              <div className={style.main_body}>
-                <SectionContent
-                  detail={headerDetail}
-                  user={user}
-                  subscribeCount={subscribeCount}
-                  isContent={isContent}
-                  isContentExpand={isContentExpand}
-                  isFollowDisable={isFollowDisable}
-                  onModal={handleModal}
-                  onLike={handleLike}
-                  onSubscribe={handleSubscribe}
-                  onContentExpand={handleContentExpand}
-                />
-                <SectionMain
-                  messageAreaRef={messageAreaRef}
-                  messages={messages}
-                  message={message}
-                  user={user}
-                  isDisabled={isDisabled}
-                  onThread={handleThread}
-                  onChange={handleMessage}
-                  onSubmit={handleMessageSubmit}
-                  onEdit={handleEditMessage}
-                  onDelete={handleDeleteMessage}
-                />
+            <div className={style.main_area}>
+              <div className={style.main_column}>
+                <SectionHeader detail={headerDetail} onContent={handleContent} />
+                <div className={style.main_body}>
+                  <SectionMain
+                    messageAreaRef={messageAreaRef}
+                    messages={messages}
+                    message={message}
+                    user={user}
+                    isDisabled={isDisabled}
+                    onThread={handleThread}
+                    onChange={handleMessage}
+                    onSubmit={handleMessageSubmit}
+                    onEdit={handleEditMessage}
+                    onDelete={handleDeleteMessage}
+                  />
+                </div>
               </div>
+              <SectionThread
+                threadRef={threadRef}
+                selectedMessage={selectedMessage}
+                replies={selectedMessage ? (replies[selectedMessage.ulid] ?? []) : []}
+                reply={reply}
+                user={user}
+                isDisabled={isDisabled}
+                onClose={() => handleThread()}
+                onResize={handleThreadResize}
+                onChange={handleReply}
+                onSubmit={handleReplySubmit}
+                onEdit={handleEditMessage}
+                onDelete={handleDeleteMessage}
+              />
+              <SectionContent
+                detail={headerDetail}
+                user={user}
+                subscribeCount={subscribeCount}
+                isContent={isContent}
+                isContentExpand={isContentExpand}
+                isFollowDisable={isFollowDisable}
+                onModal={handleModal}
+                onLike={handleLike}
+                onSubscribe={handleSubscribe}
+                onContentExpand={handleContentExpand}
+              />
             </div>
-            <SectionThread
-              threadRef={threadRef}
-              selectedMessage={selectedMessage}
-              replies={selectedMessage ? (replies[selectedMessage.ulid] ?? []) : []}
-              reply={reply}
-              user={user}
-              isDisabled={isDisabled}
-              onClose={() => handleThread()}
-              onResize={handleThreadResize}
-              onChange={handleReply}
-              onSubmit={handleReplySubmit}
-              onEdit={handleEditMessage}
-              onDelete={handleDeleteMessage}
-            />
           </div>
         </div>
       </MediaDetail>
