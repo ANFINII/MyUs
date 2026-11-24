@@ -3,7 +3,7 @@ from config.settings.base import *
 
 DEBUG = True
 ALLOWED_HOSTS = ["*"]
-INTERNAL_IPS = ["127.0.0.1", "https://my-us.vercel.app/"]
+INTERNAL_IPS = ["127.0.0.1"]
 
 # Add Application
 INSTALLED_APPS += [
