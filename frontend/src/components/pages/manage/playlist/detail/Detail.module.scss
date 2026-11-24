@@ -166,19 +166,6 @@
       color: rgb(0, 105, 255);
     }
   }
-
-  .remove {
-    display: flex;
-    padding: 4px;
-    color: rgb(150, 150, 150);
-    border: none;
-    background: none;
-    cursor: pointer;
-
-    &:hover {
-      color: rgb(220, 50, 50);
-    }
-  }
 }
 
 @media screen and (max-width: 668px) {

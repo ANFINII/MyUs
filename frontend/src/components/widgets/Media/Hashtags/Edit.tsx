@@ -7,7 +7,7 @@ import { MediaPath, MediaType } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { useDragSort } from 'components/hooks/useDragSort'
 import Button from 'components/parts/Button'
-import IconCross from 'components/parts/Icon/Cross'
+import ButtonClose from 'components/parts/Button/Close'
 import IconGrip from 'components/parts/Icon/Grip'
 import Input from 'components/parts/Input'
 import Spinner from 'components/parts/Spinner'
@@ -127,9 +127,7 @@ export default function HashtagsEdit(props: Props): React.JSX.Element {
               <IconGrip size="12" />
             </span>
             <span>#{tag.name}</span>
-            <span className={style.delete_button} onClick={() => handleDelete(index)}>
-              <IconCross size="14" />
-            </span>
+            <ButtonClose title={t('action.delete')} size="xs" onClick={() => handleDelete(index)} />
           </span>
         ))}
       </HStack>

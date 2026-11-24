@@ -103,17 +103,6 @@
     }
   }
 
-  .delete_button {
-    display: inline-flex;
-    align-items: center;
-    color: rgb(160, 160, 160);
-    cursor: pointer;
-
-    &:hover {
-      color: rgb(220, 60, 60);
-    }
-  }
-
   .edit_actions {
     justify-content: flex-end;
   }

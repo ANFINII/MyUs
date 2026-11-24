@@ -5,9 +5,9 @@ import cx from 'utils/functions/cx'
 import { previewUrl } from 'utils/functions/file'
 import { useDragSort } from 'components/hooks/useDragSort'
 import Button from 'components/parts/Button'
+import ButtonClose from 'components/parts/Button/Close'
 import ExImage from 'components/parts/ExImage'
 import IconChevront from 'components/parts/Icon/Chevront'
-import IconCross from 'components/parts/Icon/Cross'
 import style from './ImageListEditor.module.scss'
 
 interface Props {
@@ -73,9 +73,7 @@ export default function ImageListEditor(props: Props): React.JSX.Element {
               <button type="button" className={style.action} title={t('manage.form.pageNext')} disabled={index === items.length - 1} onClick={handleMove(index, 1)}>
                 <IconChevront width="14" height="14" type="right" />
               </button>
-              <button type="button" className={style.action} title={t('manage.form.pageRemove')} onClick={handleRemove(index)}>
-                <IconCross size="14" />
-              </button>
+              <ButtonClose title={t('manage.form.pageRemove')} size="s" onClick={handleRemove(index)} />
             </div>
           </li>
         ))}
