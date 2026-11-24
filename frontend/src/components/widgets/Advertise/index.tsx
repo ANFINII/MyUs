@@ -13,11 +13,12 @@ interface Props {
   userUlid: string
   channelName: string
   isLarge?: boolean
+  isAutoPlay?: boolean
   className?: string
 }
 
 export default function Advertise(props: Props): React.JSX.Element {
-  const { userUlid, channelName, isLarge = false, className } = props
+  const { userUlid, channelName, isLarge = false, isAutoPlay = true, className } = props
 
   const { t } = useTranslation()
   const [isGlobalOpen, setIsGlobalOpen] = useState<boolean>(true)
@@ -34,7 +35,7 @@ export default function Advertise(props: Props): React.JSX.Element {
     <VStack gap="8" className={className}>
       {globalItems.map((item) =>
         isLarge ? (
-          <AdvertiseLargeCard key={item.ulid} item={item} name={item.author?.nickname ?? ''} label={t('advertise.globalLabel')} isOpen={isGlobalOpen} onToggle={handleGlobalOpen} />
+          <AdvertiseLargeCard key={item.ulid} item={item} name={item.author?.nickname ?? ''} label={t('advertise.globalLabel')} isOpen={isGlobalOpen} isAutoPlay={isAutoPlay} onToggle={handleGlobalOpen} />
         ) : (
           <AdvertiseCard key={item.ulid} item={item} name={item.author?.nickname} label={t('advertise.globalLabel')} />
         ),
