@@ -89,6 +89,7 @@
     .full_icon {
       position: absolute;
       right: 12px;
+      display: flex;
       color: rgba(0, 0, 0, 0.4);
       transition: color 0.2s;
       cursor: pointer;
