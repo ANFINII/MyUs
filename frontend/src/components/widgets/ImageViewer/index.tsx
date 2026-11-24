@@ -89,7 +89,7 @@ export default function ImageViewer(props: Props): React.JSX.Element {
           ))}
         </div>
         <div className={style.full_icon} onClick={handleFull}>
-          {isFull ? <IconCollapse size="1.2em" /> : <IconExpand size="1.2em" />}
+          {isFull ? <IconCollapse size="20" /> : <IconExpand size="20" />}
         </div>
       </div>
     </div>
