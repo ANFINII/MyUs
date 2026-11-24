@@ -60,7 +60,7 @@ export interface PictureIn extends MediaIn {
 }
 
 export interface ChatIn extends MediaIn {
-  period?: string
+  period: string | null
 }
 
 export interface MediaUpdateIn {
@@ -117,7 +117,7 @@ export interface PictureUpdateIn extends MediaUpdateIn {
 }
 
 export interface ChatUpdateIn extends MediaUpdateIn {
-  period?: string
+  period: string | null
 }
 
 export interface MediaReadIn {
