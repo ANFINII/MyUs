@@ -1,12 +1,10 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { plans } from 'utils/constants/plan'
 import Main from 'components/layout/Main'
-import Button from 'components/parts/Button'
 import Link from 'components/parts/Link'
-import PlanDetail from 'components/widgets/PlanDetail'
 import style from './Guide.module.scss'
 import MediaGuide from './MediaGuide'
+import PlanCompare from './PlanCompare'
 import GuideSection from './Section'
 
 const NAV_KEYS = ['start', 'media', 'collect', 'support', 'connect', 'plan', 'faq'] as const
@@ -22,6 +20,7 @@ const SUPPORT_ROWS = [
   { key: 'hires', media: 'audio' },
   { key: 'comic', media: 'comic' },
   { key: 'picture', media: 'picture' },
+  { key: 'chat', media: 'chat' },
 ] as const
 const SUPPORT_NOTES = ['begin', 'currency', 'after'] as const
 const CONNECT_KEYS = ['follow', 'subscribe', 'comment', 'notice', 'searchTag', 'advertise'] as const
@@ -30,11 +29,9 @@ const HERO_IMAGES = ['audio_list', 'picture_detail', 'video_list'] as const
 
 export default function Guide(): React.JSX.Element {
   const { t } = useTranslation()
-  const [isModal, setIsModal] = useState<boolean>(false)
 
   const comparePlans = [...plans.filter((plan) => plan.name === 'Free'), ...plans.filter((plan) => plan.name !== 'Free')]
 
-  const handleModal = () => setIsModal(!isModal)
   const handleNav = (key: string) => () => document.getElementById(key)?.scrollIntoView({ behavior: 'smooth' })
 
   return (
@@ -167,8 +164,8 @@ export default function Guide(): React.JSX.Element {
       </GuideSection>
 
       <GuideSection id="plan" eyebrow={t('menu.guide.plan.eyebrow')} title={t('menu.guide.plan.title')} lead={t('menu.guide.plan.lead')}>
+        <PlanCompare plans={comparePlans} />
         <div className={style.plan}>
-          <Button name={t('setting.payment.detail.open')} onClick={handleModal} />
           <Link href="/setting/payment" className={style.plan_link}>
             {t('menu.guide.plan.link')}
           </Link>
@@ -190,7 +187,6 @@ export default function Guide(): React.JSX.Element {
       <div className={style.back}>
         <Link href="/menu/knowledge">{t('menu.guide.back')}</Link>
       </div>
-      <PlanDetail open={isModal} plans={comparePlans} onClose={handleModal} />
     </Main>
   )
 }

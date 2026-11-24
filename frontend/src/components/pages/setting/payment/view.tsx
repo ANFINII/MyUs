@@ -15,7 +15,6 @@ import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import Link from 'components/parts/Link'
-import PlanDetail from 'components/widgets/PlanDetail'
 import CurrencyNotice from './CurrencyNotice'
 import CurrentBanner from './CurrentBanner'
 import style from './Payment.module.scss'
@@ -38,11 +37,9 @@ export default function Payment(props: Props): React.JSX.Element {
   const { toast, handleToast } = useToast()
   const [isMethodLoading, setIsMethodLoading] = useState<boolean>(false)
   const [isSellerLoading, setIsSellerLoading] = useState<boolean>(false)
-  const [isModal, setIsModal] = useState<boolean>(false)
 
   const currentPlan = mypage.plan
   const purchasable = plans.filter((plan) => plan.name !== 'Free')
-  const comparePlans = [...plans.filter((plan) => plan.name === 'Free'), ...purchasable]
   const priceMap = new Map(planPrices.map((p) => [p.name, p.price]))
   const isPaid = currentPlan !== 'Free'
   const isCanceled = isPaid && subscription.isCanceled
@@ -53,7 +50,6 @@ export default function Payment(props: Props): React.JSX.Element {
   const sellerNotice = seller.isEnabled ? t('setting.payment.seller.enabled') : sellerPending
 
   const handleChange = () => router.push('/setting/payment/change')
-  const handleModal = () => setIsModal(!isModal)
 
   const handleMethod = async () => {
     setIsMethodLoading(true)
@@ -108,9 +104,9 @@ export default function Payment(props: Props): React.JSX.Element {
           ))}
         </div>
 
-        <button type="button" className={style.detail_button} onClick={handleModal}>
+        <Link href="/menu/guide#plan" className={style.detail_link}>
           {t('setting.payment.detail.open')}
-        </button>
+        </Link>
 
         {!isPaid && <CurrencyNotice isPaid={isPaid} />}
 
@@ -160,7 +156,6 @@ export default function Payment(props: Props): React.JSX.Element {
           </nav>
         </footer>
       </div>
-      <PlanDetail open={isModal} plans={comparePlans} onClose={handleModal} />
     </Main>
   )
 }
