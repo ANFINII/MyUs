@@ -23,6 +23,7 @@ export const plans: Plan[] = [
       { key: 'individualAds', count: 2 },
       { key: 'hideGlobalAds' },
       { key: 'paidContent' },
+      { key: 'paidChat', isDetailOnly: true },
     ],
   },
   {
@@ -36,6 +37,7 @@ export const plans: Plan[] = [
       { key: 'individualAds', count: 3 },
       { key: 'hideGlobalAds' },
       { key: 'paidContent' },
+      { key: 'paidChat', isDetailOnly: true },
       { key: 'longHires', isDetailOnly: true },
     ],
   },

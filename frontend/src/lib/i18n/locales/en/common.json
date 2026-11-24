@@ -651,6 +651,7 @@
         "individualAds": "Custom ads",
         "hideGlobalAds": "No site-wide ads",
         "paidContent": "Content sales",
+        "paidChat": "Paid chat",
         "longHires": "Post hi-res audio of 1 hour or longer",
         "playlist": "Create playlists",
         "series": "Create series",
@@ -661,7 +662,6 @@
       },
       "detail": {
         "open": "Detailed plan comparison",
-        "title": "Plan comparison",
         "name": {
           "basic": "Basic features",
           "mediaPost": "Post all media",
@@ -671,6 +671,7 @@
           "individualAds": "Channel ads",
           "hideGlobalAds": "Hide site-wide ads",
           "paidContent": "Sell content",
+          "paidChat": "Paid chat",
           "longHires": "Post Hi-Res over 1 hour"
         },
         "description": {
@@ -682,6 +683,7 @@
           "individualAds": "Create ads shown on your own posts. The number you can show depends on your plan.",
           "hideGlobalAds": "Site-wide ads and the ads played before videos are no longer shown.",
           "paidContent": "Sell paid parts of blogs, comics, pictures, and Hi-Res audio. You need to register a payout account, and 15% of sales is charged as a system fee.",
+          "paidChat": "Open chats that require a paid ticket to join. Buyers can join until the chat's period ends. For chats without a period, buyers can join for 30 days after purchase. You decide when sales close. You need to register a payout account, and 15% of sales is charged as a system fee.",
           "longHires": "Also post and sell Hi-Res audio that is 1 hour or longer. On Standard, you can post only tracks under 1 hour."
         }
       }
@@ -1268,7 +1270,7 @@
         "chat": {
           "label": "Chat",
           "tag": "Talk",
-          "lead": "Open a room for a topic and talk with people around the world. Like a message board, you can split conversations into threads.",
+          "lead": "Open a room for a topic and talk with people around the world. Like a message board, you can split conversations into threads. You can also make joining paid and host Q&A sessions or meetups.",
           "facts": {
             "f1": {
               "value": "Instant",
@@ -1286,12 +1288,14 @@
           "howto": {
             "h1": "In Manage, open Chat and write a topic and description to open a room.",
             "h2": "You can set a deadline for posting. Without one, there is no deadline.",
-            "h3": "Reply to a message to start a thread."
+            "h3": "Reply to a message to start a thread.",
+            "h4": "To make it paid, set a price and when sales close. Paid chats are available on Standard and above."
           },
           "spec": {
             "s1": "Messages reach everyone in the room right away.",
             "s2": "You can write messages with bold, lists, and more.",
-            "s3": "After the deadline, the room can still be read but not posted to."
+            "s3": "After the deadline, the room can still be read but not posted to.",
+            "s4": "Only buyers and the creator can join a paid chat. Buyers can join until the chat's period ends. For chats without a period, buyers can join for 30 days after purchase."
           }
         }
       },
@@ -1370,6 +1374,11 @@
             "what": "Original images",
             "can": "Download all images",
             "price": "¥300–5,000 or $3.00–50.00"
+          },
+          "chat": {
+            "what": "Joining a chat",
+            "can": "Join until the period ends, or 30 days if there is none",
+            "price": "Set by the creator"
           }
         },
         "begin": {
