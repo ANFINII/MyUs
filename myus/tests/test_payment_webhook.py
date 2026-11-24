@@ -112,6 +112,7 @@ def make_advertise(author: User) -> Advertise:
         weeks=2,
         price=600,
         currency=Currency.JPY,
+        regions=[],
     )
     advertise: Advertise = Advertise.objects.get(id=created.id)
     return advertise

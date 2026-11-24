@@ -42,6 +42,7 @@ class MediaDetailDTO:
     publish: bool
     created: datetime
     updated: datetime
+    category_ulid: str
     channel: ChannelData
     mediaUser: MediaUserDTO
     hashtags: list[HashtagData]

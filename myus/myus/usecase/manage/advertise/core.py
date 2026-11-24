@@ -144,6 +144,8 @@ def create_manage_advertise(user_id: int, input: AdvertiseCreateDTO, image: Uplo
         publish=input.publish,
         created=datetime.min,
         updated=datetime.min,
+        category_ulids=input.category_ulids if is_all else [],
+        regions=input.regions if is_all else [],
         price=price,
         period=None if is_all else input.period,
     )
@@ -226,6 +228,8 @@ def update_manage_advertise(user_id: int, ulid: str, input: AdvertiseUpdateDTO, 
         content=input.content,
         format=format,
         publish=input.publish,
+        category_ulids=input.category_ulids if obj.type == AdvertiseType.ALL else [],
+        regions=input.regions if obj.type == AdvertiseType.ALL else [],
         price=price,
         period=input.period if obj.type == AdvertiseType.ONE else obj.period,
     )

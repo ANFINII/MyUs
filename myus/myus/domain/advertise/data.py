@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from datetime import date, datetime
 from myus.utils.enum.advertise import AdvertiseType, AdvertiseStatus, AdvertiseFormat
+from myus.utils.enum.i18n import Region
 from ..payment.data import Money
 
 
@@ -22,5 +23,7 @@ class AdvertiseData:
     publish: bool
     created: datetime
     updated: datetime
+    category_ulids: list[str]
+    regions: list[Region]
     price: Money
     period: date | None

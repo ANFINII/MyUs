@@ -356,7 +356,7 @@ class AdvertiseAdmin(ImportExportModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("author", "title", "url", "content", "image", "video", "type", "status", "format", "weeks", "price", "currency", "period", "publish")}),
+        ("編集項目", {"fields": ("author", "title", "url", "content", "image", "video", "type", "status", "format", "weeks", "price", "currency", "category", "regions", "period", "publish")}),
         ("確認項目", {"fields": ("read", "created", "updated")})
     ]
 

@@ -62,6 +62,7 @@ class MediaDetailOut(BaseModel):
     publish: bool
     created: datetime
     updated: datetime
+    category_ulid: str
     channel: ChannelOut
     mediaUser: MediaUserOut
     hashtags: list[HashtagOut]

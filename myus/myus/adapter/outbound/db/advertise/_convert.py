@@ -3,7 +3,7 @@ from myus.db.models.common import Advertise
 from myus.domain.advertise.data import AdvertiseData
 from myus.domain.payment.data import Money
 from myus.utils.enum.advertise import AdvertiseType, AdvertiseStatus, AdvertiseFormat
-from myus.utils.enum.i18n import Currency
+from myus.utils.enum.i18n import Currency, Region
 
 
 def convert_data(obj: Advertise) -> AdvertiseData:
@@ -24,6 +24,8 @@ def convert_data(obj: Advertise) -> AdvertiseData:
         publish=obj.publish,
         created=obj.created,
         updated=obj.updated,
+        category_ulids=[c.ulid for c in obj.category.all()],
+        regions=[Region(r) for r in obj.regions],
         price=Money(amount=obj.price, currency=Currency(obj.currency)),
         period=obj.period,
     )
@@ -46,6 +48,7 @@ def marshal_data(data: AdvertiseData) -> Advertise:
         weeks=data.weeks,
         price=data.price.amount,
         currency=data.price.currency,
+        regions=[r.value for r in data.regions],
         period=data.period,
         publish=data.publish,
     )

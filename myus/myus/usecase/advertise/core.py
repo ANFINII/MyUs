@@ -9,6 +9,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, NotFoundError, Result
 from myus.utils.enum.advertise import AdvertiseType, AdvertiseStatus
 from myus.utils.functions.common import create_url
+from myus.utils.functions.map import prefecture_region
 from myus.utils.functions.transaction import atomic_result
 from ._convert import is_active, save_read_data
 from ..dto.user import AuthorDTO
@@ -17,6 +18,7 @@ from ..user.core import get_user_data
 
 
 GLOBAL_ADVERTISE_LIMIT = 1
+GLOBAL_ADVERTISE_MATCH_WEIGHT = 2
 
 
 @Result.shield_exception()
@@ -60,8 +62,9 @@ def get_user_advertises(user_ulid: str) -> Result[list[AdvertiseData], FatalErro
 
 
 @Result.shield_exception()
-def get_global_advertises(user_id: int | None) -> Result[tuple[list[AdvertiseData], dict[int, AuthorDTO], bool], FatalError]:
+def get_global_advertises(user_id: int | None, category_ulid: str) -> Result[tuple[list[AdvertiseData], dict[int, AuthorDTO], bool], FatalError]:
     is_advertise = True
+    region = None
     if user_id is not None:
         user_ret = get_user_data(user_id=user_id)
         if user_ret.is_err:
@@ -71,6 +74,8 @@ def get_global_advertises(user_id: int | None) -> Result[tuple[list[AdvertiseDat
         plan = get_plan(user.user_plan.plan) if user is not None else None
         if user is not None and plan is not None and plan.is_hide_global_advertise and not user.custom.is_advertise:
             is_advertise = False
+        if user is not None:
+            region = prefecture_region(user.profile.country, user.profile.prefecture)
 
     today = timezone.localdate()
     repo = injector.get(AdvertiseInterface)
@@ -87,7 +92,8 @@ def get_global_advertises(user_id: int | None) -> Result[tuple[list[AdvertiseDat
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    picked = random.sample(objs, min(GLOBAL_ADVERTISE_LIMIT, len(objs)))
+    weights = {a.id: GLOBAL_ADVERTISE_MATCH_WEIGHT ** ((category_ulid in a.category_ulids) + (region in a.regions)) for a in objs}
+    picked = sorted(objs, key=lambda a: random.random() ** (1 / weights[a.id]), reverse=True)[:GLOBAL_ADVERTISE_LIMIT]
     author_map_ret = get_author_map_data(list({a.author_id for a in picked}))
     if author_map_ret.is_err:
         return Result.err(author_map_ret.err_value)
