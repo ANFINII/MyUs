@@ -5,12 +5,12 @@
 }
 
 .body_row {
+  position: relative;
   display: flex;
   height: 100%;
 }
 
 .main_area {
-  position: relative;
   display: flex;
   flex: 1;
   min-width: 0;

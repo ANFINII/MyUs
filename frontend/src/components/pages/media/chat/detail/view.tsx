@@ -298,24 +298,24 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                 onEdit={handleEditMessage}
                 onDelete={handleDeleteMessage}
               />
-              <SectionContent
-                detail={headerDetail}
-                user={user}
-                series={series}
-                subscribeCount={subscribeCount}
-                isContent={isContent}
-                isContentExpand={isContentExpand}
-                isFollowDisable={isFollowDisable}
-                isOwner={isOwner}
-                onModal={handleModal}
-                onLike={handleLike}
-                onSubscribe={handleSubscribe}
-                onContentExpand={handleContentExpand}
-                onHashtags={handleHashtags}
-                onToast={handleToast}
-                onClose={handleContent}
-              />
             </div>
+            <SectionContent
+              detail={headerDetail}
+              user={user}
+              series={series}
+              subscribeCount={subscribeCount}
+              isContent={isContent}
+              isContentExpand={isContentExpand}
+              isFollowDisable={isFollowDisable}
+              isOwner={isOwner}
+              onModal={handleModal}
+              onLike={handleLike}
+              onSubscribe={handleSubscribe}
+              onContentExpand={handleContentExpand}
+              onHashtags={handleHashtags}
+              onToast={handleToast}
+              onClose={handleContent}
+            />
           </div>
         </div>
       </MediaDetail>

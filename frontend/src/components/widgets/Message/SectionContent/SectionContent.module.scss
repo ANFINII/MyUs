@@ -6,10 +6,10 @@
   &.active {
     position: absolute;
     top: 60px;
-    left: 20px;
+    left: 72px;
     display: flex;
     flex-direction: column;
-    width: calc(100% - 40px);
+    width: calc(100% - 92px);
     height: calc(100% - 60px);
     border: 1px solid rgb(225, 230, 240);
     border-bottom: none;
@@ -127,8 +127,8 @@
 @media screen and (max-width: 668px) {
   .content {
     &.active {
-      left: 10px;
-      width: calc(100% - 20px);
+      left: 62px;
+      width: calc(100% - 72px);
     }
 
     .body {
