@@ -22,6 +22,7 @@ import InputFile from 'components/parts/Input/File'
 import SelectBox from 'components/parts/Input/SelectBox'
 import Textarea from 'components/parts/Input/Textarea'
 import ToggleCard from 'components/parts/Input/ToggleCard'
+import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import style from '../../Form.module.scss'
 import LyricEditor from '../LyricEditor'
@@ -48,6 +49,7 @@ export default function AudioCreate(props: Props): React.JSX.Element {
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
 
+  const handleBack = () => router.push('/manage/audio')
   const handleModal = () => setIsModal(!isModal)
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
@@ -79,15 +81,15 @@ export default function AudioCreate(props: Props): React.JSX.Element {
     router.push({ pathname: '/manage/audio', query: { channel: channelUlid } })
   }
 
+  const button = (
+    <HStack gap="4">
+      <Button color="green" size="s" name={t('manage.button.create')} loading={loading} onClick={handleForm} />
+      <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
+    </HStack>
+  )
+
   return (
-    <Main
-      title="Audio"
-      type="table"
-      size="l"
-      toast={toast}
-      isFooter={false}
-      button={<Button color="green" size="s" name={t('manage.button.create')} loading={loading} onClick={handleForm} />}
-    >
+    <Main title="Audio" type="table" size="l" toast={toast} isFooter={false} button={button}>
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.publish} onClick={handlePublish} />

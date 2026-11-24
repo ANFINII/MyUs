@@ -50,6 +50,7 @@ export default function ComicCreate(props: Props): React.JSX.Element {
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
 
+  const handleBack = () => router.push('/manage/comic')
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
@@ -85,6 +86,7 @@ export default function ComicCreate(props: Props): React.JSX.Element {
     <HStack gap="4">
       <Button color="purple" size="s" name={t('manage.button.preview')} onClick={handleModal} />
       <Button color="green" size="s" name={t('manage.button.create')} loading={loading} onClick={handleForm} />
+      <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
     </HStack>
   )
 
