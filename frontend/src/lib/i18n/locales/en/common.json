@@ -360,9 +360,7 @@
       "search": "Search by title",
       "posts": "Posts",
       "private": "Private",
-      "empty": "No posts yet. Add one above",
-      "deleteTitle": "Delete series",
-      "deleteConfirm": "Delete \"{{title}}\"? Posts will not be deleted"
+      "empty": "No posts yet. Add one above"
     },
     "lyric": {
       "open": "Sync lyrics",
@@ -733,8 +731,6 @@
     "playAll": "Play all",
     "playShuffle": "Shuffle",
     "emptyAudio": "No audio yet",
-    "deleteTitle": "Delete playlist",
-    "deleteConfirm": "Delete \"{{title}}\"?",
     "add": "Add to playlist",
     "public": "Public",
     "private": "Private",

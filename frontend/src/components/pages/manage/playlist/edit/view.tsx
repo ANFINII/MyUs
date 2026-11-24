@@ -1,0 +1,108 @@
+import { ChangeEvent, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useQueryClient } from '@tanstack/react-query'
+import { errorMessage } from 'lib/error'
+import { queryKeys } from 'lib/query/keys'
+import { Audio } from 'types/internal/media/output'
+import { PlaylistDetailOut } from 'types/internal/playlist'
+import { putPlaylist } from 'api/internal/playlist'
+import { Fetch, FetchError } from 'utils/constants/enum'
+import cx from 'utils/functions/cx'
+import { useDragSort } from 'components/hooks/useDragSort'
+import { useLoading } from 'components/hooks/useLoading'
+import { useRouter } from 'components/hooks/useRouter'
+import { useToast } from 'components/hooks/useToast'
+import Main from 'components/layout/Main'
+import Button from 'components/parts/Button'
+import ButtonClose from 'components/parts/Button/Close'
+import ExImage from 'components/parts/ExImage'
+import IconGrip from 'components/parts/Icon/Grip'
+import IconPlaylist from 'components/parts/Icon/Playlist'
+import Input from 'components/parts/Input'
+import CheckBox from 'components/parts/Input/CheckBox'
+import SelectBox from 'components/parts/Input/SelectBox'
+import Textarea from 'components/parts/Input/Textarea'
+import HStack from 'components/parts/Stack/Horizontal'
+import Empty from 'components/widgets/Status/Empty'
+import style from './Edit.module.scss'
+
+interface Props {
+  data: PlaylistDetailOut
+}
+
+export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
+  const { data } = props
+  const { ulid, title, description, thumbnailUlid, publish, audios } = data
+
+  const router = useRouter()
+  const queryClient = useQueryClient()
+  const { t } = useTranslation()
+  const { loading, handleLoading } = useLoading()
+  const { toast, handleToast } = useToast()
+  const [isPublish, setIsPublish] = useState<boolean>(publish)
+  const [editTitle, setEditTitle] = useState<string>(title)
+  const [editDescription, setEditDescription] = useState<string>(description)
+  const [editThumbnail, setEditThumbnail] = useState<string>(thumbnailUlid)
+  const [editAudios, setEditAudios] = useState<Audio[]>(audios)
+  const { dragIndex, dragOverIndex, dragItem } = useDragSort(editAudios, setEditAudios)
+
+  const thumbnailAudio = editAudios.find((m) => m.ulid === editThumbnail) ?? editAudios[0]
+  const thumbnailImage = thumbnailAudio ? thumbnailAudio.image || thumbnailAudio.channel.avatar : ''
+  const thumbnailOptions = [{ label: t('playlist.thumbnailAuto'), value: '' }, ...editAudios.map((m) => ({ label: m.title, value: m.ulid }))]
+
+  const handleBack = () => router.push('/manage/playlist')
+  const handleTitle = (e: ChangeEvent<HTMLInputElement>) => setEditTitle(e.target.value)
+  const handleDescription = (e: ChangeEvent<HTMLTextAreaElement>) => setEditDescription(e.target.value)
+  const handleThumbnail = (e: ChangeEvent<HTMLSelectElement>) => setEditThumbnail(e.target.value)
+  const handlePublish = (e: ChangeEvent<HTMLInputElement>) => setIsPublish(e.target.checked)
+  const handleRemove = (index: number) => setEditAudios(editAudios.filter((_, i) => i !== index))
+
+  const handleSave = async () => {
+    handleLoading(true)
+    const thumbnail = editAudios.some((m) => m.ulid === editThumbnail) ? editThumbnail : ''
+    const ret = await putPlaylist(ulid, { title: editTitle, description: editDescription, thumbnailUlid: thumbnail, publish: isPublish, audioUlids: editAudios.map((m) => m.ulid) })
+    handleLoading(false)
+    if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Put), true)
+    await queryClient.invalidateQueries({ queryKey: queryKeys.mediaPlaylists })
+    handleToast(Fetch.Save, false)
+  }
+
+  const button = (
+    <HStack gap="4">
+      <Button color="green" size="s" name={t('manage.button.save')} loading={loading} disabled={editTitle.trim() === ''} onClick={handleSave} />
+      <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
+    </HStack>
+  )
+
+  return (
+    <Main title="Playlist" type="table" toast={toast} isFooter={false} button={button}>
+      <section className={style.header}>
+        <div className={style.thumbnail_box}>{thumbnailImage ? <ExImage src={thumbnailImage} className={style.thumbnail} /> : <IconPlaylist size="48" className={style.icon} />}</div>
+        <div className={style.form}>
+          <Input label={t('playlist.newTitle')} value={editTitle} maxLength={100} onChange={handleTitle} />
+          <Textarea label={t('playlist.description')} value={editDescription} onChange={handleDescription} />
+          <SelectBox label={t('playlist.thumbnail')} value={editThumbnail} options={thumbnailOptions} onChange={handleThumbnail} />
+          <CheckBox label={t('playlist.publish')} id="playlist_publish_edit" checked={isPublish} onChange={handlePublish} />
+        </div>
+      </section>
+
+      {editAudios.length > 0 ? (
+        <ul className={style.list}>
+          {editAudios.map((audio, index) => (
+            <li key={audio.ulid} className={cx(style.item, dragIndex === index && style.dragging, dragOverIndex === index && style.drag_over)} {...dragItem(index)}>
+              <IconGrip size="14" className={style.grip} />
+              <ExImage src={audio.image || audio.channel.avatar} className={style.item_thumbnail} />
+              <div className={style.item_text}>
+                <div className={style.item_title}>{audio.title}</div>
+                <div className={style.item_channel}>{audio.channel.name}</div>
+              </div>
+              <ButtonClose title={t('action.delete')} onClick={() => handleRemove(index)} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <Empty content={t('playlist.emptyAudio')} />
+      )}
+    </Main>
+  )
+}
