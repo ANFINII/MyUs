@@ -46,8 +46,8 @@ git worktree remove "${WT}"
 本体のチェックアウトで、ローカルのブランチを調べる。
 
 - `git branch --format='%(refname:short)'` - ローカルのブランチの一覧
-- ブランチごとに `gh pr list --head <branch> --state merged --json number,headRefOid` - マージ済みの PR と、その PR の最後のコミット
-- `git rev-parse <branch>` - ローカルのブランチの先頭のコミット
+- `git for-each-ref --format='%(refname:short) %(objectname)' refs/heads` - ローカルのブランチと、その先頭のコミット
+- `gh pr list --state merged --limit 3000 --json number,headRefName,headRefOid` - マージ済みの PR と、その PR の最後のコミット。ブランチが多いので、1本ずつ聞かずにまとめて取り、手元で `headRefName` で突き合わせる
 
 次の4つを満たすブランチだけ消す。
 
