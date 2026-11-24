@@ -25,7 +25,7 @@ export default function BackError(props: Props): React.JSX.Element {
   return (
     <div className={style.message}>
       <p>{content}</p>
-      <Button name={t('status.back')} color="blue" onClick={handleBack} />
+      <Button name={t('status.back')} className={style.button} onClick={handleBack} />
     </div>
   )
 }
