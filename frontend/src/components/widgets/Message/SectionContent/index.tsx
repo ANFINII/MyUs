@@ -4,7 +4,6 @@ import { MediaPath } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import Divide from 'components/parts/Divide'
 import HStack from 'components/parts/Stack/Horizontal'
-import VStack from 'components/parts/Stack/Vertical'
 import Advertise from 'components/widgets/Advertise'
 import Hashtags from 'components/widgets/Media/Hashtags'
 import ProfileInfo from 'components/widgets/ProfileInfo'
@@ -44,12 +43,11 @@ export default function SectionContent(props: Props): React.JSX.Element {
         </div>
       </HStack>
       <div className={style.content_detail}>
-        <VStack gap="2">
-          <View isView={isContentExpand} onView={onContentExpand} content={isContentExpand ? t('view.collapse') : t('view.expand')} />
+        <View isView={isContentExpand} onView={onContentExpand} content={isContentExpand ? t('view.collapse') : t('view.expand')}>
           <div className={cx(style.content_body, isContentExpand && style.active)}>
             <p>{content}</p>
           </div>
-        </VStack>
+        </View>
       </div>
       <Advertise userUlid={channel.ownerUlid} channelName={channel.name} className={style.advertise} />
     </div>

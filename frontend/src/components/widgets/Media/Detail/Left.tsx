@@ -154,12 +154,11 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
             </div>
           </HStack>
           <div className={style.content_detail_p1}>
-            <VStack gap="2">
-              <View isView={isContentView} onView={handleContentView} content={isContentView ? t('view.collapse') : t('view.expand')} />
+            <View isView={isContentView} onView={handleContentView} content={isContentView ? t('view.collapse') : t('view.expand')}>
               <div className={cx(style.content_detail_aria, isContentView && style.active)}>
                 <p>{content}</p>
               </div>
-            </VStack>
+            </View>
           </div>
         </div>
       </section>
@@ -167,14 +166,13 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
       <section className={style.comment}>
         <Divide className={style.comment_divide} />
         <CommentInput user={user} count={comments.length} loading={loading} value={text} onChange={handleComment} onClick={handleMediaComment} />
-        <VStack gap="6">
-          <View isView={isCommentView} onView={handleCommentView} content={isCommentView ? t('view.collapse') : t('view.expand')} />
+        <View isView={isCommentView} onView={handleCommentView} gap="6" content={isCommentView ? t('view.collapse') : t('view.expand')}>
           <VStack gap="10" className={cx(style.comment_aria, isCommentView && style.active)}>
             {comments.map((comment) => (
               <CommentContent key={comment.ulid} comment={comment} user={user} setFormState={setFormState} handleToast={handleToast} />
             ))}
           </VStack>
-        </VStack>
+        </View>
       </section>
       <SubscribeDeleteModal open={isModal} onClose={handleModal} loading={loading} onAction={handleSubscribe} channel={channel} followerCount={subscribeCount} />
     </div>
