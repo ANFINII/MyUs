@@ -98,10 +98,9 @@ export default function AudioDetail(props: Props): React.JSX.Element {
           <Paywall title={t('media.audio.hiresTitle')} label={hiresLabel(hires)} notice={t('media.audio.hiresNotice')} product={product} handleToast={handleToast} />
         )}
         {lyric && (
-          <VStack gap="2">
-            <View isView={isLyricView} onView={handleLyricView} content={isLyricView ? t('view.collapse') : t('view.expand')} />
+          <View isView={isLyricView} onView={handleLyricView} content={isLyricView ? t('view.collapse') : t('view.expand')}>
             <Lyric lyric={lyric} currentTime={currentTime} isExpand={isLyricView} onSeek={handleSeek} />
-          </VStack>
+          </View>
         )}
         <Divide />
         <MediaDetailCommon media={{ mediaPath: MediaPath.Audio, ...other }} list={list} series={series} handleToast={handleToast} />
