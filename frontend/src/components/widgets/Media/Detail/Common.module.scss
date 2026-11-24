@@ -30,24 +30,8 @@
     color: rgb(100, 100, 100);
   }
 
-  /* コンテンツ説明 */
-  .content_detail_aria {
-    height: 104px;
-    padding: 10px 15px;
-    border-radius: 10px;
-    background: rgb(240, 240, 240);
-    overflow-y: scroll;
-
-    &.active {
-      height: fit-content;
-      min-height: 104px;
-    }
-  }
-
   .content_detail_p1 {
     margin: 10px 0 0 56px;
-    font-size: 14px;
-    white-space: pre-wrap;
   }
 
   .content_detail_p2 {

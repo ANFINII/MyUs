@@ -56,8 +56,8 @@ export default function Lyric(props: Props): React.JSX.Element {
     <div className={cx(style.lyric, isSynced && style.synced, isExpand && style.expand, className)}>
       {onExpand && (
         <div className={style.header}>
-          <span className={style.title}>{t('media.audio.lyric')}</span>
-          <ButtonExpand title={isExpand ? t('view.collapse') : t('view.expand')} size="l" isExpand={isExpand} isDark onClick={onExpand} />
+          <span className={style.title}>{t('manage.form.lyric')}</span>
+          <ButtonExpand title={isExpand ? t('action.collapse') : t('action.expand')} size="l" isExpand={isExpand} isDark onClick={onExpand} />
         </div>
       )}
       <div ref={boxRef} className={style.body} onWheel={handleUserScroll} onTouchMove={handleUserScroll}>
