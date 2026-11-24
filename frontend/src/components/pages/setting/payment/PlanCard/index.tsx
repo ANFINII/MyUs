@@ -1,20 +1,8 @@
 import { useTranslation } from 'react-i18next'
-import { Money } from 'types/internal/payment'
+import { Money, Plan } from 'types/internal/payment'
 import cx from 'utils/functions/cx'
 import { formatPrice } from 'utils/functions/price'
 import style from './PlanCard.module.scss'
-
-export interface Plan {
-  name: string
-  features: PlanFeature[]
-}
-
-interface PlanFeature {
-  key: 'individualAds' | 'hideGlobalAds' | 'videoAdsOff' | 'paidContent' | 'longHires' | 'playlist' | 'series' | 'basic' | 'mediaPost' | 'withAds' | 'videoUpload'
-  count?: number
-  value?: string
-  isDetailOnly?: boolean
-}
 
 interface Props {
   plan: Plan

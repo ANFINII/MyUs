@@ -1,0 +1,192 @@
+import { useTranslation } from 'react-i18next'
+import { plans } from 'utils/constants/plan'
+import Main from 'components/layout/Main'
+import Link from 'components/parts/Link'
+import style from './Guide.module.scss'
+import MediaGuide from './MediaGuide'
+import PlanCompare from './PlanCompare'
+import GuideSection from './Section'
+
+const NAV_KEYS = ['start', 'media', 'collect', 'support', 'connect', 'plan', 'faq'] as const
+const STEPS = [
+  { key: 'signup', href: '/account/signup' },
+  { key: 'mypage', href: '/setting/mypage' },
+  { key: 'post', href: '/manage' },
+  { key: 'deliver', href: '/setting/payment' },
+] as const
+const COLLECT_KEYS = ['channel', 'series', 'playlist'] as const
+const SUPPORT_ROWS = [
+  { key: 'blog', media: 'blog' },
+  { key: 'hires', media: 'audio' },
+  { key: 'comic', media: 'comic' },
+  { key: 'picture', media: 'picture' },
+  { key: 'chat', media: 'chat' },
+] as const
+const SUPPORT_NOTES = ['begin', 'currency', 'after'] as const
+const CONNECT_KEYS = ['follow', 'subscribe', 'comment', 'notice', 'searchTag', 'advertise'] as const
+const FAQ_KEYS = ['encode', 'bitrate', 'loudness', 'picture', 'resume', 'cancel'] as const
+const HERO_IMAGES = ['audio_list', 'picture_detail', 'video_list'] as const
+
+export default function Guide(): React.JSX.Element {
+  const { t } = useTranslation()
+
+  const comparePlans = [...plans.filter((plan) => plan.name === 'Free'), ...plans.filter((plan) => plan.name !== 'Free')]
+
+  const handleNav = (key: string) => () => document.getElementById(key)?.scrollIntoView({ behavior: 'smooth' })
+
+  return (
+    <Main metaTitle={t('menu.guide.title')} size="l" isFooter>
+      <header className={style.hero} data-origin="My Idea Know Us">
+        <div className={style.hero_text}>
+          <div className={style.eyebrow}>{t('menu.guide.eyebrow')}</div>
+          <h1>{t('menu.guide.heading')}</h1>
+          <p>{t('menu.guide.lead')}</p>
+          <div className={style.points}>
+            {Object.values(t('menu.guide.points', { returnObjects: true })).map((point) => (
+              <span key={point}>{point}</span>
+            ))}
+          </div>
+        </div>
+        <div className={style.collage} aria-hidden="true">
+          {HERO_IMAGES.map((name) => (
+            <img key={name} src={`/image/guide/${name}.jpg`} alt="" />
+          ))}
+        </div>
+      </header>
+
+      <nav className={style.nav}>
+        {NAV_KEYS.map((key) => (
+          <button key={key} type="button" onClick={handleNav(key)}>
+            {t(`menu.guide.${key}.nav`)}
+          </button>
+        ))}
+      </nav>
+
+      <GuideSection id="start" eyebrow={t('menu.guide.start.eyebrow')} title={t('menu.guide.start.title')} lead={t('menu.guide.start.lead')}>
+        <ol className={style.steps}>
+          {STEPS.map(({ key, href }) => (
+            <li key={key} className={style.step}>
+              <h3>{t(`menu.guide.start.steps.${key}.title`)}</h3>
+              <p>{t(`menu.guide.start.steps.${key}.text`)}</p>
+              <Link href={href} className={style.step_link}>
+                {t(`menu.guide.start.steps.${key}.link`)}
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </GuideSection>
+
+      <GuideSection id="media" eyebrow={t('menu.guide.media.eyebrow')} title={t('menu.guide.media.title')} lead={t('menu.guide.media.lead')} isExpand>
+        <MediaGuide />
+      </GuideSection>
+
+      <GuideSection id="collect" eyebrow={t('menu.guide.collect.eyebrow')} title={t('menu.guide.collect.title')} lead={t('menu.guide.collect.lead')} isExpand>
+        <div className={style.collect}>
+          {COLLECT_KEYS.map((key) => (
+            <div key={key} className={style.card}>
+              <div className={style.who}>{t(`menu.guide.collect.${key}.who`)}</div>
+              <h3>{t(`menu.guide.collect.${key}.title`)}</h3>
+              <p>{t(`menu.guide.collect.${key}.text`)}</p>
+              <details className={style.details}>
+                <summary>{t('menu.guide.collect.detail')}</summary>
+                <ul>
+                  {Object.values(t(`menu.guide.collect.${key}.items`, { returnObjects: true })).map((text) => (
+                    <li key={text}>{text}</li>
+                  ))}
+                </ul>
+              </details>
+            </div>
+          ))}
+        </div>
+      </GuideSection>
+
+      <GuideSection id="support" eyebrow={t('menu.guide.support.eyebrow')} title={t('menu.guide.support.title')} lead={t('menu.guide.support.lead')} isExpand>
+        <div className={style.support}>
+          <div className={style.share}>
+            <div className={style.share_rate}>
+              85<small>%</small>
+            </div>
+            <p>{t('menu.guide.support.share')}</p>
+            <div className={style.meter}>
+              <span />
+            </div>
+            <div className={style.meter_label}>
+              <span>{t('menu.guide.support.creator')}</span>
+              <span>{t('menu.guide.support.platform')}</span>
+            </div>
+          </div>
+          <div className={style.support_body}>
+            <div className={style.table_box}>
+              <table className={style.table}>
+                <thead>
+                  <tr>
+                    <th>{t('menu.guide.support.table.what')}</th>
+                    <th>{t('menu.guide.support.table.media')}</th>
+                    <th>{t('menu.guide.support.table.can')}</th>
+                    <th>{t('menu.guide.support.table.price')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {SUPPORT_ROWS.map(({ key, media }) => (
+                    <tr key={key}>
+                      <td>{t(`menu.guide.support.rows.${key}.what`)}</td>
+                      <td>{t(`menu.guide.media.${media}.label`)}</td>
+                      <td>{t(`menu.guide.support.rows.${key}.can`)}</td>
+                      <td>{t(`menu.guide.support.rows.${key}.price`)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {SUPPORT_NOTES.map((key) => (
+              <details key={key} className={style.details}>
+                <summary>{t(`menu.guide.support.${key}.title`)}</summary>
+                <ul>
+                  {Object.values(t(`menu.guide.support.${key}.items`, { returnObjects: true })).map((text) => (
+                    <li key={text}>{text}</li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </div>
+        </div>
+      </GuideSection>
+
+      <GuideSection id="connect" eyebrow={t('menu.guide.connect.eyebrow')} title={t('menu.guide.connect.title')} lead={t('menu.guide.connect.lead')}>
+        <div className={style.connect}>
+          {CONNECT_KEYS.map((key) => (
+            <div key={key} className={style.connect_item}>
+              <h3>{t(`menu.guide.connect.items.${key}.title`)}</h3>
+              <p>{t(`menu.guide.connect.items.${key}.text`)}</p>
+            </div>
+          ))}
+        </div>
+      </GuideSection>
+
+      <GuideSection id="plan" eyebrow={t('menu.guide.plan.eyebrow')} title={t('menu.guide.plan.title')} lead={t('menu.guide.plan.lead')}>
+        <PlanCompare plans={comparePlans} />
+        <div className={style.plan}>
+          <Link href="/setting/payment" className={style.plan_link}>
+            {t('menu.guide.plan.link')}
+          </Link>
+        </div>
+        <p className={style.note}>{t('menu.guide.plan.note')}</p>
+      </GuideSection>
+
+      <GuideSection id="faq" eyebrow={t('menu.guide.faq.eyebrow')} title={t('menu.guide.faq.title')} isExpand>
+        <div className={style.faq}>
+          {FAQ_KEYS.map((key) => (
+            <details key={key} className={style.details}>
+              <summary>{t(`menu.guide.faq.items.${key}.q`)}</summary>
+              <p>{t(`menu.guide.faq.items.${key}.a`)}</p>
+            </details>
+          ))}
+        </div>
+      </GuideSection>
+
+      <div className={style.back}>
+        <Link href="/menu/knowledge">{t('menu.guide.back')}</Link>
+      </div>
+    </Main>
+  )
+}

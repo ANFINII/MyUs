@@ -4,7 +4,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { SeriesDetail, SeriesItem } from 'types/internal/series'
-import { deleteManageSeries, putManageSeries } from 'api/internal/manage/series'
+import { putManageSeries } from 'api/internal/manage/series'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { useDragSort } from 'components/hooks/useDragSort'
@@ -13,13 +13,12 @@ import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
-import IconCross from 'components/parts/Icon/Cross'
+import ButtonClose from 'components/parts/Button/Close'
 import IconGrip from 'components/parts/Icon/Grip'
 import Input from 'components/parts/Input'
 import SelectBox from 'components/parts/Input/SelectBox'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
-import DeleteModal from 'components/widgets/Modal/Delete'
 import Empty from 'components/widgets/Status/Empty'
 import style from './Edit.module.scss'
 
@@ -35,7 +34,6 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
   const { toast, handleToast } = useToast()
-  const [isModal, setIsModal] = useState<boolean>(false)
   const [title, setTitle] = useState<string>(data.title)
   const [items, setItems] = useState<SeriesItem[]>(data.items)
   const [candidates, setCandidates] = useState<SeriesItem[]>(data.candidates)
@@ -48,7 +46,6 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
   const selected = filtered.find((c) => c.ulid === selectedUlid) ?? filtered[0]
   const candidateOptions = filtered.map((c) => ({ label: c.title, value: c.ulid }))
 
-  const handleModal = () => setIsModal(!isModal)
   const handleBack = () => router.push({ pathname: '/manage/series', query: { channel: data.channelUlid } })
   const handleTitle = (e: ChangeEvent<HTMLInputElement>) => setTitle(e.target.value)
   const handleSearch = (e: ChangeEvent<HTMLInputElement>) => setSearch(e.target.value)
@@ -77,19 +74,9 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
     handleToast(Fetch.Save, false)
   }
 
-  const handleDelete = async () => {
-    handleLoading(true)
-    const ret = await deleteManageSeries(data.ulid)
-    handleLoading(false)
-    if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Delete), true)
-    await queryClient.invalidateQueries({ queryKey: queryKeys.manageSeriesAll })
-    handleBack()
-  }
-
   const button = (
     <HStack gap="4">
       <Button color="green" size="s" name={t('manage.button.save')} loading={loading} disabled={title.trim() === ''} onClick={handleSave} />
-      <Button color="red" size="s" name={t('action.delete')} disabled={loading} onClick={handleModal} />
       <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
     </HStack>
   )
@@ -119,9 +106,7 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
                     <span className={style.index}>{index + 1}</span>
                     <span className={style.title}>{item.title}</span>
                     {!item.publish && <span className={style.private}>{t('manage.series.private')}</span>}
-                    <button type="button" title={t('action.delete')} className={style.remove} onClick={() => handleRemove(index)}>
-                      <IconCross size="18" />
-                    </button>
+                    <ButtonClose title={t('action.delete')} onClick={() => handleRemove(index)} />
                   </li>
                 ))}
               </ol>
@@ -132,7 +117,6 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
         </VStack>
       </form>
 
-      <DeleteModal open={isModal} title={t('manage.series.deleteTitle')} content={t('manage.series.deleteConfirm', { title: data.title })} loading={loading} onClose={handleModal} onAction={handleDelete} />
     </Main>
   )
 }

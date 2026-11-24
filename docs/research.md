@@ -167,6 +167,33 @@
 | 長さ | 飛ばせない広告は15秒まで、6秒だけの短い広告もある。飛ばせる広告は上限がないが、効果が出やすいのは15〜30秒 |
 | 広告をなくす | YouTube Premium に入ると広告が出ない |
 
+### YouTube の動画の前の広告
+
+調べた日：2026-11-24。確かめ方：YouTube の公式のヘルプと、ニュースの記事。
+
+| 項目 | 今の決まり |
+|---|---|
+| 流す所 | 本編の前・途中・後。8分以上の動画だけ、途中に広告を入れられる |
+| 飛ばせる広告 | 5秒たつと飛ばせる。長さの上限はない |
+| 飛ばせない広告 | 15秒ほどまで。6秒だけの短い広告もある。長い動画の途中では、2本続けて流すこともある |
+| 投稿者が決められること | 新しく上げる動画では、本編の前と後に広告を入れるかの入り切りだけ。前に流すか後に流すか、飛ばせるかどうかは選べなくなった |
+| 途中の広告 | 8分以上の動画で入り切りでき、入れる所を自分で決めるか自動にするかを選べる。自動の枠は、自分で決めた枠に足される |
+| 収益化していない投稿者 | YouTube は、収益化していない投稿者の動画にも広告を流すことがある。投稿者には払わず、止めることもできない |
+| 流れる種類の決まり方 | 投稿者ではなく YouTube が自動で選ぶ。広告主が広告ごとに形を決めて入札し、選ばれた広告の形で流れる。飛ばせない広告の長さは地域の基準で15秒か20秒で、テレビだけ30秒もある |
+| 広告をなくす | YouTube Premium に入ると広告が出ない |
+
+- MyUs と比べると、投稿者が動画ごとに全体広告を入れるかを決められる形は、YouTube の「本編の前と後の広告の入り切り」に近い
+- MyUs は今、動画のある全体広告を本編の前に1本流し、5秒で飛ばせる。途中や後には流さない
+
+出典：
+- [YouTube advertising formats - YouTube Help](https://support.google.com/youtube/answer/2467968)
+- [Turn off ads for individual videos - YouTube Help](https://support.google.com/youtube/answer/6332943)
+- [Manage mid-roll ad breaks in long videos - YouTube Help](https://support.google.com/youtube/answer/6175006)
+- [YouTube removing individual ad controls for new videos - Search Engine Land](https://searchengineland.com/youtube-removing-individual-ad-controls-new-videos-431710)
+- [YouTube will run ads on smaller creators' videos without paying them - Engadget](https://www.engadget.com/youtube-ads-on-small-creator-videos-111043478.html)
+- [Changes to the YouTube Partner Programme - YouTube Help](https://support.google.com/youtube/answer/12843009)
+- [About video ad formats - YouTube Help](https://support.google.com/youtube/answer/2375464)
+
 ### 単価
 
 相手を絞るほど単価が上がり、長いほど高くなる。人の多い地域や、広告を出したい会社が多い分野も高くなる。

@@ -14,7 +14,7 @@ interface Props<T> {
     keys: Set<string>
     onChange: (keys: Set<string>) => void
   }
-  pagination: {
+  pagination?: {
     current: number
     total: number
     onChange: (page: number) => void
@@ -42,7 +42,7 @@ export default function ManageTable<T>(props: Props<T>): React.JSX.Element {
           selectable
           selectedKeys={selection.keys}
           onSelection={selection.onChange}
-          footer={<Pagination currentPage={pagination.current} totalPages={pagination.total} onChange={pagination.onChange} />}
+          footer={pagination && <Pagination currentPage={pagination.current} totalPages={pagination.total} onChange={pagination.onChange} />}
         />
       </div>
       <DeleteModal

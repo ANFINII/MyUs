@@ -1,4 +1,4 @@
-import { Plan } from './PlanCard'
+import { Plan } from 'types/internal/payment'
 
 export const plans: Plan[] = [
   {
@@ -24,6 +24,7 @@ export const plans: Plan[] = [
       { key: 'hideGlobalAds' },
       { key: 'videoAdsOff' },
       { key: 'paidContent' },
+      { key: 'paidChat', isDetailOnly: true },
     ],
   },
   {
@@ -38,6 +39,7 @@ export const plans: Plan[] = [
       { key: 'hideGlobalAds' },
       { key: 'videoAdsOff' },
       { key: 'paidContent' },
+      { key: 'paidChat', isDetailOnly: true },
       { key: 'longHires', isDetailOnly: true },
     ],
   },

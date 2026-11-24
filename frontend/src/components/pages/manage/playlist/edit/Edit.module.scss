@@ -23,55 +23,13 @@
   .icon {
     color: rgb(120, 120, 120);
   }
-}
-
-.info {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-  flex: 1;
-  min-width: 0;
-
-  .heading {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .title {
-    margin: 0;
-    font-size: 20px;
-    word-break: break-all;
-  }
-
-  .description {
-    margin: 0;
-    font-size: 13px;
-    white-space: pre-wrap;
-    word-break: break-all;
-    color: rgb(80, 80, 80);
-  }
-
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    font-size: 13px;
-    color: rgb(120, 120, 120);
-  }
 
   .form {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    flex: 1;
     max-width: 400px;
-  }
-
-  .actions {
-    display: flex;
-    gap: 8px;
   }
 }
 
@@ -89,18 +47,10 @@
   gap: 12px;
   padding: 6px 8px;
   border-bottom: 1px solid rgb(235, 235, 235);
-  cursor: pointer;
+  cursor: grab;
 
   &:hover {
     background: rgb(245, 245, 245);
-  }
-
-  &.current {
-    background: rgb(235, 243, 255);
-  }
-
-  &.editable {
-    cursor: grab;
   }
 
   &.dragging {
@@ -109,14 +59,6 @@
 
   &.drag_over {
     border-top: 2px solid rgb(40, 130, 255);
-  }
-
-  .index {
-    width: 32px;
-    font-size: 13px;
-    font-variant-numeric: tabular-nums;
-    text-align: center;
-    color: rgb(120, 120, 120);
   }
 
   .grip {
@@ -150,34 +92,6 @@
   .item_channel {
     font-size: 12px;
     color: rgb(120, 120, 120);
-  }
-
-  .detail {
-    display: flex;
-    flex-shrink: 0;
-    padding: 0 8px;
-  }
-
-  .detail_link {
-    display: inline-flex;
-    color: rgb(50, 110, 200);
-
-    &:hover {
-      color: rgb(0, 105, 255);
-    }
-  }
-
-  .remove {
-    display: flex;
-    padding: 4px;
-    color: rgb(150, 150, 150);
-    border: none;
-    background: none;
-    cursor: pointer;
-
-    &:hover {
-      color: rgb(220, 50, 50);
-    }
   }
 }
 

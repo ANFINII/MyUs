@@ -4,7 +4,7 @@ import { LyricLine } from 'types/internal/media/common'
 import cx from 'utils/functions/cx'
 import { buildLyric, formatLyricTime, parseLyricTime, toLyricRows } from 'utils/functions/media/audio'
 import Button from 'components/parts/Button'
-import IconCross from 'components/parts/Icon/Cross'
+import ButtonClose from 'components/parts/Button/Close'
 import IconPlus from 'components/parts/Icon/Plus'
 import Modal from 'components/parts/Modal'
 import AudioPlayer from 'components/widgets/AudioPlayer'
@@ -150,9 +150,7 @@ export default function LyricEditor(props: Props): React.JSX.Element {
                   <button type="button" title={t('manage.lyric.addRow')} className={style.icon} onClick={() => handleAddRow(index)}>
                     <IconPlus size="14" />
                   </button>
-                  <button type="button" title={t('manage.lyric.deleteRow')} className={cx(style.icon, style.delete)} onClick={() => handleDeleteRow(index)}>
-                    <IconCross size="16" />
-                  </button>
+                  <ButtonClose title={t('manage.lyric.deleteRow')} size="s" onClick={() => handleDeleteRow(index)} />
                 </span>
               </li>
             ))}

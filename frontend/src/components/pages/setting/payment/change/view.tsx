@@ -7,19 +7,19 @@ import { PaymentPlanOut } from 'types/internal/payment'
 import { MypageOut } from 'types/internal/user'
 import { postPaymentCancel, postPaymentChange, postPaymentCheckout } from 'api/internal/payment'
 import { FetchError } from 'utils/constants/enum'
+import { plans } from 'utils/constants/plan'
 import { toLocale } from 'utils/functions/convert'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
+import Link from 'components/parts/Link'
 import Modal from 'components/parts/Modal'
 import CurrencyNotice from '../CurrencyNotice'
 import CurrentBanner from '../CurrentBanner'
 import style from '../Payment.module.scss'
 import PlanCard from '../PlanCard'
-import PlanDetail from '../PlanDetail'
-import { plans } from '../plans'
 
 interface Props {
   mypage: MypageOut
@@ -35,14 +35,12 @@ export default function PaymentChange(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { toast, handleToast } = useToast()
   const [isCancelModal, setIsCancelModal] = useState<boolean>(false)
-  const [isDetailModal, setIsDetailModal] = useState<boolean>(false)
   const [isCancelLoading, setIsCancelLoading] = useState<boolean>(false)
   const [activeName, setActiveName] = useState<string>('')
 
   const currentPlanName = mypage.plan
   const isPaid = currentPlanName !== 'Free'
   const changeable = plans.filter((plan) => plan.name !== 'Free')
-  const comparePlans = [...plans.filter((plan) => plan.name === 'Free'), ...changeable]
   const isChanged = activeName !== '' && activeName !== currentPlanName
   const priceMap = new Map(planPrices.map((p) => [p.name, p.price]))
 
@@ -73,7 +71,6 @@ export default function PaymentChange(props: Props): React.JSX.Element {
   }
 
   const handleCancelModal = () => setIsCancelModal(!isCancelModal)
-  const handleDetailModal = () => setIsDetailModal(!isDetailModal)
 
   const handleCancelSubmit = async () => {
     setIsCancelLoading(true)
@@ -107,9 +104,9 @@ export default function PaymentChange(props: Props): React.JSX.Element {
           ))}
         </div>
 
-        <button type="button" className={style.detail_button} onClick={handleDetailModal}>
+        <Link href="/menu/guide#plan" className={style.detail_link}>
           {t('setting.payment.detail.open')}
-        </button>
+        </Link>
 
         <CurrencyNotice isPaid={isPaid} />
 
@@ -124,7 +121,6 @@ export default function PaymentChange(props: Props): React.JSX.Element {
         </div>
       </div>
 
-      <PlanDetail open={isDetailModal} plans={comparePlans} onClose={handleDetailModal} />
       <Modal
         open={isCancelModal}
         onClose={handleCancelModal}

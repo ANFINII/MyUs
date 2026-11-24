@@ -9,7 +9,6 @@ import IconGlobe from 'components/parts/Icon/Globe'
 import IconGrid from 'components/parts/Icon/Grid'
 import IconHouse from 'components/parts/Icon/House'
 import IconPerson from 'components/parts/Icon/Person'
-import IconPlaylist from 'components/parts/Icon/Playlist'
 import NavItem from 'components/parts/NavItem'
 import style from './SideMenu.module.scss'
 
@@ -40,7 +39,6 @@ export default function SideMenu(props: Props): React.JSX.Element {
           <NavItem label={t('sideMenu.home')} icon={<IconHouse size="1.5em" />} className={style.item} onClick={handleClick('/')} />
           <NavItem label={t('sideMenu.follow')} icon={<IconPerson size="1.5em" type="check" />} className={style.item} onClick={handleClick('/menu/follow')} />
           <NavItem label={t('sideMenu.channel')} icon={<IconGrid size="1.5em" />} className={style.item} onClick={handleClick('/menu/channel')} />
-          <NavItem label={t('sideMenu.playlist')} icon={<IconPlaylist size="1.5em" />} className={style.item} onClick={handleClick('/menu/playlist')} />
         </ul>
 
         <ul className={style.footer}>

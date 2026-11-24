@@ -1,6 +1,5 @@
 export const loginPages = [
   { path: '/menu/channel', title: 'Channel' },
-  { path: '/menu/playlist', title: 'Playlist' },
   { path: '/menu/follow', title: 'Follow' },
   { path: '/menu/follower', title: 'Follower' },
   { path: '/manage/video', title: 'Video' },
@@ -11,6 +10,7 @@ export const loginPages = [
   { path: '/manage/chat', title: 'Chat' },
   { path: '/manage/series', title: 'Series' },
   { path: '/manage/advertise', title: 'Advertise' },
+  { path: '/manage/playlist', title: 'Playlist' },
   { path: '/manage', titleKey: 'manage.title' },
   { path: '/setting/profile', titleKey: 'setting.profile.title' },
   { path: '/setting/mypage', titleKey: 'setting.mypage.title' },
