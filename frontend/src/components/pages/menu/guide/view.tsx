@@ -178,10 +178,6 @@ export default function Guide(): React.JSX.Element {
           ))}
         </div>
       </GuideSection>
-
-      <div className={style.back}>
-        <Link href="/menu/knowledge">{t('menu.guide.back')}</Link>
-      </div>
     </Main>
   )
 }
