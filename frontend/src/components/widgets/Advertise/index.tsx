@@ -8,7 +8,6 @@ import { getUserAdvertises } from 'api/internal/advertise'
 import VStack from 'components/parts/Stack/Vertical'
 import AdvertiseCard from 'components/widgets/Card/Advertise'
 import AdvertiseLargeCard from 'components/widgets/Card/Advertise/Large'
-import style from './Advertise.module.scss'
 
 interface Props {
   userUlid: string
@@ -32,19 +31,12 @@ export default function Advertise(props: Props): React.JSX.Element {
   if (items.length === 0 && globalItems.length === 0) return <></>
 
   return (
-    <VStack gap="4" className={className}>
+    <VStack gap="8" className={className}>
       {globalItems.map((item) =>
-        isLarge && isGlobalOpen ? (
-          <AdvertiseLargeCard key={item.ulid} item={item} name={item.author?.nickname ?? ''} label={t('advertise.globalLabel')} onClose={handleGlobalOpen} />
+        isLarge ? (
+          <AdvertiseLargeCard key={item.ulid} item={item} name={item.author?.nickname ?? ''} label={t('advertise.globalLabel')} isOpen={isGlobalOpen} onToggle={handleGlobalOpen} />
         ) : (
-          <div key={item.ulid} className={style.global}>
-            <AdvertiseCard item={item} name={item.author?.nickname} label={t('advertise.globalLabel')} />
-            {isLarge && (
-              <button type="button" className={style.expand} onClick={handleGlobalOpen}>
-                {t('advertise.expand')}
-              </button>
-            )}
-          </div>
+          <AdvertiseCard key={item.ulid} item={item} name={item.author?.nickname} label={t('advertise.globalLabel')} />
         ),
       )}
       {items.map((item) => (

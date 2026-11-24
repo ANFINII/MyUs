@@ -1,20 +1,24 @@
 import { useTranslation } from 'react-i18next'
 import { Advertise } from 'types/internal/advertise'
 import { postAdvertiseRead } from 'api/internal/advertise'
+import cx from 'utils/functions/cx'
 import { isHttpsUrl } from 'utils/functions/validation'
+import Button from 'components/parts/Button'
 import ExImage from 'components/parts/ExImage'
 import IconCross from 'components/parts/Icon/Cross'
+import IconExpand from 'components/parts/Icon/Expand'
 import style from './Large.module.scss'
 
 interface Props {
   item: Advertise
   name: string
   label: string
-  onClose: () => void
+  isOpen: boolean
+  onToggle: () => void
 }
 
 export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
-  const { item, name, label, onClose } = props
+  const { item, name, label, isOpen, onToggle } = props
   const { ulid, url, title, image, video } = item
 
   const { t } = useTranslation()
@@ -23,29 +27,45 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
 
   const handleRead = () => postAdvertiseRead(ulid)
 
+  const handleDetail = () => {
+    if (!href) return
+    handleRead()
+    window.open(href, '_blank', 'noopener,noreferrer')
+  }
+
+  const text = (
+    <div className={style.text}>
+      <span title={title} className={style.title}>
+        {title}
+      </span>
+      {name !== '' && <span className={style.name}>{name}</span>}
+    </div>
+  )
+
   return (
     <article className={style.large}>
       <div className={style.header}>
         <span className={style.label}>{label}</span>
-        <button type="button" className={style.close} onClick={onClose}>
-          {t('advertise.close')}
-          <IconCross size="14" />
+        <button type="button" aria-label={isOpen ? t('advertise.close') : t('advertise.expand')} title={isOpen ? t('advertise.close') : t('advertise.expand')} className={style.toggle} onClick={onToggle}>
+          {isOpen ? <IconCross size="20" /> : <IconExpand size="20" />}
         </button>
       </div>
-      <a href={href} target="_blank" rel="noopener noreferrer" className={style.media} onClick={handleRead}>
-        {video ? <video src={video} poster={image} preload="metadata" muted playsInline className={style.image} /> : <ExImage src={image} className={style.image} />}
-      </a>
-      <div className={style.footer}>
-        <div className={style.text}>
-          <span title={title} className={style.title}>
-            {title}
-          </span>
-          {name !== '' && <span className={style.name}>{name}</span>}
+      {isOpen && (
+        <div className={style.media}>
+          {video ? <video src={video} poster={image} preload="metadata" autoPlay muted controls playsInline className={style.image} /> : <ExImage src={image} className={style.image} />}
         </div>
-        <a href={href} target="_blank" rel="noopener noreferrer" className={style.detail} onClick={handleRead}>
-          {t('advertise.detail')}
+      )}
+      {isOpen ? (
+        <div className={style.footer}>
+          {text}
+          <Button color="blue" name={t('advertise.detail')} disabled={!href} className={style.detail} onClick={handleDetail} />
+        </div>
+      ) : (
+        <a href={href} target="_blank" rel="noopener noreferrer" className={cx(style.footer, style.compact)} onClick={handleRead}>
+          <ExImage src={image} className={style.thumbnail} />
+          {text}
         </a>
-      </div>
+      )}
     </article>
   )
 }

@@ -23,7 +23,7 @@
         color: rgba(255, 255, 255, 0.4);
 
         &:hover {
-          color: rgb(0, 100, 255);
+          background: rgba(255, 255, 255, 0.1);
         }
       }
 
@@ -90,12 +90,17 @@
       position: absolute;
       right: 12px;
       display: flex;
-      color: rgba(0, 0, 0, 0.4);
-      transition: color 0.2s;
+      justify-content: center;
+      align-items: center;
+      width: 30px;
+      height: 30px;
+      color: rgb(95, 105, 120);
+      border-radius: 5px;
+      transition: background 0.2s;
       cursor: pointer;
 
       &:hover {
-        color: rgb(0, 100, 255);
+        background: rgb(240, 240, 245);
       }
     }
 

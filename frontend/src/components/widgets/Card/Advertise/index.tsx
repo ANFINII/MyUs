@@ -22,7 +22,8 @@ export default function AdvertiseCard(props: Props): React.JSX.Element {
   const handleRead = () => postAdvertiseRead(ulid)
 
   return (
-    <article className={cx(style.card, label !== '' && style.labeled)}>
+    <article className={cx(style.card, label !== '' && style.framed)}>
+      {label !== '' && <span className={style.label}>{label}</span>}
       <a href={isHttpsUrl(url) ? url : undefined} target="_blank" rel="noopener noreferrer" className={style.link} onClick={handleRead}>
         <HStack gap="4">
           {video ? (
@@ -40,7 +41,6 @@ export default function AdvertiseCard(props: Props): React.JSX.Element {
               {formatCount(read)}
             </div>
           </VStack>
-          {label !== '' && <span className={style.label}>{label}</span>}
         </HStack>
       </a>
     </article>
