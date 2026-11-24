@@ -87,14 +87,14 @@ export default function AudioDetail(props: Props): React.JSX.Element {
             </HStack>
           </VStack>
         </div>
-        {hires !== undefined && product !== undefined && (isOwner || isPurchased) && (
+        {hires && product && (isOwner || isPurchased) && (
           <section className={style.hires}>
             <p className={style.hires_title}>{t('media.audio.hiresTitle')}</p>
             <p className={style.hires_label}>{hiresLabel(hires)}</p>
             <Button color="green" size="s" name={t('media.audio.hiresDownload')} loading={loading} onClick={handleDownload} />
           </section>
         )}
-        {hires !== undefined && product !== undefined && !isOwner && !isPurchased && (
+        {hires && product && !isOwner && !isPurchased && (
           <Paywall title={t('media.audio.hiresTitle')} label={hiresLabel(hires)} notice={t('media.audio.hiresNotice')} product={product} handleToast={handleToast} />
         )}
         {lyric && (

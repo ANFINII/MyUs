@@ -69,7 +69,7 @@ export default function ComicCreate(props: Props): React.JSX.Element {
 
   const handleForm = async () => {
     const { channelUlid, categoryUlid, title, content, image } = values
-    const files = pages.flatMap((page) => (page.file === undefined ? [] : [page.file]))
+    const files = pages.flatMap((page) => (page.file ? [page.file] : []))
     if (!validate({ channelUlid, categoryUlid, title, content, image, pages: files })) return
     handleLoading(true)
     const ret = await postComicCreate({ ...values, pages: files })

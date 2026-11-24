@@ -38,16 +38,26 @@ BE は、値が無いときに`null`を返す。FE は受け取った直後に�
 
 そのため、`detail.product`を読むと`undefined`になり、型の`product?: Product`と合う。
 
-**有るかどうかは`undefined`と比べる**
+**有るかどうかは短く書く**
 
-`null`と比べると、`undefined`は`null`ではないので、値が有ると間違えて判定する。
+無いときの値は`undefined`なので、`!`や`&&`で短く判定する。`null`と比べると、`undefined`は`null`ではないので、値が有ると間違えて判定する。
 
 ```typescript
 // よい
-if (product !== undefined) { ... }
+if (!product) return
+{product && <Paywall product={product} />}
+const isSale = !!product
 
 // だめ
+if (product === undefined) return
 if (product !== null) { ... }
+```
+
+ただし、数値・文字列・真偽値の項目は`0`・`''`・`false`も値として有りうる。短く書くと、それらも「無い」と判定してしまうので、`undefined`と比べる。
+
+```typescript
+// count?: number のとき。0 も値として扱いたい
+if (count !== undefined) { ... }
 ```
 
 **BE に「値が無い」を送るときは`null`にする**

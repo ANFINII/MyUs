@@ -53,7 +53,7 @@ export default function PictureCreate(props: Props): React.JSX.Element {
 
   const handleForm = async () => {
     const { channelUlid, categoryUlid, title, content } = values
-    const files = images.flatMap((image) => (image.file === undefined ? [] : [image.file]))
+    const files = images.flatMap((image) => (image.file ? [image.file] : []))
     if (!validate({ channelUlid, categoryUlid, title, content, images: files })) return
     handleLoading(true)
     const ret = await postPictureCreate({ ...values, images: files })

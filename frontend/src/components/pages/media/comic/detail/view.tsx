@@ -21,13 +21,13 @@ export default function ComicDetail(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { toast, handleToast } = useToast()
 
-  const isLocked = product !== undefined && pages.length < pageCount && !isPurchased
+  const isLocked = !!product && pages.length < pageCount && !isPurchased
 
   return (
     <Main metaTitle="Comic" toast={toast}>
       <MediaDetail publish={publish}>
         <ImageViewer pages={[image, ...pages]} />
-        {isLocked && product !== undefined && <Paywall title={t('media.comic.paywallTitle')} notice={t('media.comic.paywallNotice')} product={product} handleToast={handleToast} />}
+        {isLocked && product && <Paywall title={t('media.comic.paywallTitle')} notice={t('media.comic.paywallNotice')} product={product} handleToast={handleToast} />}
         <Divide />
         <MediaDetailCommon media={{ mediaPath: MediaPath.Comic, ...other }} list={list} series={series} handleToast={handleToast} />
       </MediaDetail>

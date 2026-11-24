@@ -61,14 +61,14 @@ export default function PictureDetail(props: Props): React.JSX.Element {
           <ImageViewer pages={pages} onPage={setIndex} />
         </div>
         {current !== undefined && current.width > 0 && <p className={style.image_label}>{pictureImageLabel(current)}</p>}
-        {product !== undefined && (isOwner || isPurchased) && (
+        {product && (isOwner || isPurchased) && (
           <section className={style.original}>
             <p className={style.original_title}>{t('media.picture.originalTitle')}</p>
             <p className={style.original_label}>{saleLabel}</p>
             <Button color="green" size="s" name={t('media.picture.originalDownload')} loading={loading} onClick={handleDownload} />
           </section>
         )}
-        {product !== undefined && !isOwner && !isPurchased && (
+        {product && !isOwner && !isPurchased && (
           <Paywall title={t('media.picture.originalTitle')} label={saleLabel} notice={t('media.picture.originalNotice')} product={product} handleToast={handleToast} />
         )}
         <Divide />

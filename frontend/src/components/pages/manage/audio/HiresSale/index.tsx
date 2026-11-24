@@ -39,10 +39,10 @@ export default function HiresSale(props: Props): React.JSX.Element {
   const [file, setFile] = useState<File | null>(null)
   const [fileHires, setFileHires] = useState<Hires | undefined>(undefined)
   const [text, setText] = useState<string>(priceText(product?.price.amount ?? 0, currency))
-  const [isSale, setIsSale] = useState<boolean>(hires !== undefined)
+  const [isSale, setIsSale] = useState<boolean>(!!hires)
 
-  const isAvailable = seller.isAvailable || hires !== undefined
-  const isEnabled = seller.isEnabled || hires !== undefined
+  const isAvailable = seller.isAvailable || !!hires
+  const isEnabled = seller.isEnabled || !!hires
   const isSellable = isAvailable && isEnabled
   const selectedHires = file === null ? hires : fileHires
 
@@ -91,17 +91,17 @@ export default function HiresSale(props: Props): React.JSX.Element {
 
   return (
     <>
-      <ToggleCard label={t('manage.form.sale')} isActive={isSale} disable={!isSellable || hires !== undefined} onClick={isSellable && hires === undefined ? handleSale : undefined} />
+      <ToggleCard label={t('manage.form.sale')} isActive={isSale} disable={!isSellable || !!hires} onClick={isSellable && !hires ? handleSale : undefined} />
       {!isSellable && <SellerHint isAvailable={isAvailable} />}
       {isSale && (
         <VStack gap="4" className={style.hires}>
           <p className={style.hires_title}>{t('manage.hires.title')}</p>
           <InputFile label={t('manage.hires.file')} accept=".flac,audio/flac" onChange={handleFile} />
-          <p className={style.hires_note}>{selectedHires === undefined ? t('manage.hires.fileHint') : hiresLabel(selectedHires)}</p>
+          <p className={style.hires_note}>{selectedHires ? hiresLabel(selectedHires) : t('manage.hires.fileHint')}</p>
           <Input label={t('manage.form.price', { currency })} type="number" name="hiresPrice" value={text} onChange={handlePrice} />
           <HStack gap="4">
             <Button color="green" size="s" name={t('manage.button.save')} loading={loading} onClick={handleSave} />
-            {hires !== undefined && <Button color="red" size="s" name={t('manage.hires.stop')} loading={loading} onClick={handleStop} />}
+            {hires && <Button color="red" size="s" name={t('manage.hires.stop')} loading={loading} onClick={handleStop} />}
           </HStack>
         </VStack>
       )}

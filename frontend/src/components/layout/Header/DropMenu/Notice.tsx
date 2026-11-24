@@ -66,7 +66,7 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
   const handleClick = (notification: Notification) => async () => {
     const { ulid, contentObject, userFrom, isConfirmed } = notification
     const { mediaType, mediaUlid, threadUlid } = contentObject
-    if (mediaType === undefined) handleRouter(`/userpage/${userFrom.ulid}`)
+    if (!mediaType) handleRouter(`/userpage/${userFrom.ulid}`)
     else if (threadUlid) handleRouter(`/media/${mediaPaths[mediaType]}/${mediaUlid}/thread/${threadUlid}`)
     else handleRouter(`/media/${mediaPaths[mediaType]}/${mediaUlid}`)
     const ret = await postNotificationConfirmed(ulid)
