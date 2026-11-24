@@ -8,6 +8,7 @@ import CountLike from 'components/parts/Count/Like'
 import Divide from 'components/parts/Divide'
 import IconCaret from 'components/parts/Icon/Caret'
 import IconChat from 'components/parts/Icon/Chat'
+import IconCross from 'components/parts/Icon/Cross'
 import IconPerson from 'components/parts/Icon/Person'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
@@ -34,10 +35,11 @@ interface Props {
   onContentExpand: () => void
   onHashtags: (hashtags: Hashtag[]) => void
   onToast: (content: string, isError: boolean) => void
+  onClose: () => void
 }
 
 export default function SectionContent(props: Props): React.JSX.Element {
-  const { detail, user, series, subscribeCount, isContent, isContentExpand, isFollowDisable, isOwner, onModal, onLike, onSubscribe, onContentExpand, onHashtags, onToast } = props
+  const { detail, user, series, subscribeCount, isContent, isContentExpand, isFollowDisable, isOwner, onModal, onLike, onSubscribe, onContentExpand, onHashtags, onToast, onClose } = props
   const { ulid, title, content, read, joined, thread, like, created, period, channel, hashtags, mediaUser } = detail
 
   const { t } = useTranslation()
@@ -45,12 +47,17 @@ export default function SectionContent(props: Props): React.JSX.Element {
 
   return (
     <div className={cx(style.content, isContent && style.active)}>
+      <div className={style.header}>
+        <h2 title={title} className={style.title}>
+          {title}
+        </h2>
+        <button type="button" className={style.close} onClick={onClose}>
+          <IconCross size="25" />
+        </button>
+      </div>
       <div className={style.body}>
         <div className={style.left}>
           <VStack gap="4">
-            <h2 title={title} className={style.title}>
-              {title}
-            </h2>
             <HStack gap="4" className={style.dates}>
               <time>{formatDatetime(created)}</time>
               <span>・</span>

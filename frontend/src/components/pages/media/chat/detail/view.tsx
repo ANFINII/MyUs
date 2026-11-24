@@ -313,6 +313,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                 onContentExpand={handleContentExpand}
                 onHashtags={handleHashtags}
                 onToast={handleToast}
+                onClose={handleContent}
               />
             </div>
           </div>

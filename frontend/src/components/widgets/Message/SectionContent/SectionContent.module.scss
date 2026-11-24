@@ -20,6 +20,43 @@
     z-index: 70;
   }
 
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 10px;
+    padding: 15px 15px 15px 20px;
+    border-bottom: 1px solid rgb(225, 230, 240);
+
+    .title {
+      min-width: 0;
+      margin: 0;
+      font-size: 18px;
+      font-weight: 500;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .close {
+      display: flex;
+      flex-shrink: 0;
+      padding: 5px;
+      color: rgb(150, 150, 150);
+      border: none;
+      border-radius: 5px;
+      background: transparent;
+      transition: background-color 0.2s, color 0.2s;
+      cursor: pointer;
+
+      &:hover {
+        color: rgb(100, 100, 100);
+        background: rgb(245, 245, 245);
+      }
+    }
+  }
+
   .body {
     display: flex;
     align-items: flex-start;
@@ -33,13 +70,6 @@
   .left {
     flex: 1;
     min-width: 0;
-
-    .title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 500;
-      overflow-wrap: anywhere;
-    }
 
     .dates {
       flex-wrap: wrap;
