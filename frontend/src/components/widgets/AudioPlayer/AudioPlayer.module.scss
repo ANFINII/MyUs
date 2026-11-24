@@ -82,12 +82,6 @@
     z-index: 2;
     user-select: none;
     cursor: pointer;
-
-    @media (hover: hover) {
-      &:hover {
-        background: rgba(255, 255, 255, 0.15);
-      }
-    }
   }
 
   .repeat {
