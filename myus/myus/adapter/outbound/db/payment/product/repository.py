@@ -8,7 +8,7 @@ from ._convert import convert_data, marshal_data
 from ...common import get_save_new_ids, page_queryset, sort_ids
 
 
-PRODUCT_FIELDS = ["seller_id", "product_type", "object_id", "price", "currency"]
+PRODUCT_FIELDS = ["seller_id", "product_type", "object_id", "price", "currency", "access_days"]
 
 
 class ProductRepository(ProductInterface):

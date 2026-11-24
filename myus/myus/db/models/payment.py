@@ -198,6 +198,7 @@ class Product(models.Model):
     object_id    = models.BigIntegerField()
     price        = models.IntegerField()
     currency     = models.CharField(max_length=3, choices=CURRENCY_CHOICES)
+    access_days  = models.IntegerField(blank=True, null=True)
 
     def __str__(self):
         return f"{self.product_type}:{self.object_id}"
@@ -216,6 +217,7 @@ class Purchase(models.Model):
     user        = models.ForeignKey(User, on_delete=models.PROTECT, related_name="purchases")
     product     = models.ForeignKey(Product, on_delete=models.PROTECT, related_name="purchases")
     transaction = models.ForeignKey(PaymentTransaction, on_delete=models.PROTECT, related_name="purchases")
+    expires_at  = models.DateTimeField(blank=True, null=True)
     created     = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -225,5 +227,5 @@ class Purchase(models.Model):
         db_table = "purchase"
         verbose_name_plural = "001 Purchase"
         constraints = [
-            models.UniqueConstraint(fields=["user", "product"], name="purchase_user_product_uniq"),
+            models.UniqueConstraint(fields=["transaction"], name="purchase_transaction_uniq"),
         ]

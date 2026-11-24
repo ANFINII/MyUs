@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
+from datetime import datetime
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
 from .data import PurchaseData
@@ -14,6 +15,7 @@ class FilterOption:
     user_id: int = 0
     product_ids: list[int] = field(default_factory=list)
     transaction_id: int = 0
+    active_at: datetime | None = None
 
 
 @dataclass(frozen=True, slots=True)

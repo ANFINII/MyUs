@@ -8,7 +8,7 @@ from ._convert import convert_data, marshal_data
 from ...common import get_save_new_ids, page_queryset, sort_ids
 
 
-PURCHASE_FIELDS = ["user_id", "product_id", "transaction_id"]
+PURCHASE_FIELDS = ["user_id", "product_id", "transaction_id", "expires_at"]
 
 
 class PurchaseRepository(PurchaseInterface):
@@ -21,6 +21,8 @@ class PurchaseRepository(PurchaseInterface):
             q_list.append(Q(product_id__in=filter.product_ids))
         if filter.transaction_id != 0:
             q_list.append(Q(transaction_id=filter.transaction_id))
+        if filter.active_at is not None:
+            q_list.append(Q(expires_at__isnull=True) | Q(expires_at__gt=filter.active_at))
 
         field_name = sort.sort_type.name.lower()
         order_by_key = field_name if sort.is_asc else f"-{field_name}"
