@@ -110,15 +110,7 @@
   }
 
   .delete_button {
-    display: flex;
-    align-items: center;
-    margin: 0 -2px;
-    color: rgb(160, 160, 160);
-    cursor: pointer;
-
-    &:hover {
-      color: rgb(0, 100, 255);
-    }
+    margin: -4px -2px;
   }
 }
 

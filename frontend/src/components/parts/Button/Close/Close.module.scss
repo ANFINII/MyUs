@@ -3,15 +3,33 @@
   justify-content: center;
   align-items: center;
   flex-shrink: 0;
-  width: 28px;
-  height: 28px;
-  padding: 0;
+  padding: 4px;
   color: rgb(95, 105, 120);
   border: none;
   border-radius: 4px;
   background: transparent;
   transition: background 0.2s;
   cursor: pointer;
+
+  &.s {
+    width: 26px;
+    height: 26px;
+  }
+
+  &.m {
+    width: 28px;
+    height: 28px;
+  }
+
+  &.l {
+    width: 33px;
+    height: 33px;
+  }
+
+  &.xl {
+    width: 40px;
+    height: 40px;
+  }
 
   &:hover {
     background: rgb(240, 240, 245);

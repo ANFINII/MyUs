@@ -51,7 +51,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
         <h2 title={title} className={style.title}>
           {title}
         </h2>
-        <ButtonClose onClick={onClose} />
+        <ButtonClose size="l" onClick={onClose} />
       </div>
       <div className={style.body}>
         <div className={style.left}>

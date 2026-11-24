@@ -107,6 +107,11 @@
   .close {
     visibility: hidden;
     align-self: flex-start;
+
+    svg {
+      float: none;
+      margin: 0;
+    }
   }
 
   &:hover .close,

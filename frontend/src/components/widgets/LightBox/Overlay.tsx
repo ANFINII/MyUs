@@ -17,7 +17,7 @@ export default function LightBoxOverlay(props: Props): React.JSX.Element {
         <div>
           <ExImage src={src} title={title} onClick={(e) => e.stopPropagation()} />
           <div className={style.cross}>
-            <ButtonClose isDark onClick={onClose} />
+            <ButtonClose size="xl" isDark onClick={onClose} />
           </div>
         </div>
       </div>
