@@ -1,14 +1,14 @@
 .lyric {
   display: flex;
   flex-direction: column;
-  height: 245px;
+  max-height: 245px;
   border-radius: 10px;
   background: rgb(20, 20, 20);
   overflow: hidden;
-  transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 
   &.expand {
-    height: 565px;
+    max-height: 565px;
   }
 
   .header {
