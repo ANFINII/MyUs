@@ -1,4 +1,4 @@
-import { StackGap } from 'types/internal/common'
+import { ComponentProps } from 'react'
 import cx from 'utils/functions/cx'
 import IconCaret from 'components/parts/Icon/Caret'
 import VStack from 'components/parts/Stack/Vertical'
@@ -9,7 +9,7 @@ interface Props {
   onView: () => void
   size?: 's' | 'm' | 'l'
   color?: 'light' | 'grey'
-  gap?: StackGap
+  gap?: ComponentProps<typeof VStack>['gap']
   content: string
   children?: React.ReactNode
 }
