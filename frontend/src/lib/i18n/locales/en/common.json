@@ -941,20 +941,12 @@
     "commerce": {
       "title": "Specified Commercial Transactions Act",
       "seller": {
-        "label": "Seller",
-        "content": "As we are a sole proprietor, this will be disclosed without delay upon request."
-      },
-      "representative": {
-        "label": "Representative",
-        "content": "As we are a sole proprietor, this will be disclosed without delay upon request."
-      },
-      "address": {
-        "label": "Address",
-        "content": "As we are a sole proprietor, this will be disclosed without delay upon request."
-      },
-      "phone": {
-        "label": "Phone",
-        "content": "As we are a sole proprietor, this will be disclosed without delay upon request."
+        "label": "Business information",
+        "seller": "Seller",
+        "representative": "Representative",
+        "address": "Address",
+        "phone": "Phone",
+        "content": "As we are a sole proprietor, the items above will be disclosed without delay upon request."
       },
       "email": {
         "label": "Email",
