@@ -36,7 +36,7 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
       </div>
       {isOpen && (
         <div className={style.media}>
-          {video ? <video src={video} poster={image} preload="metadata" autoPlay muted playsInline className={style.image} /> : <ExImage src={image} className={style.image} />}
+          {video ? <video src={video} poster={image} preload="metadata" autoPlay muted controls playsInline className={style.image} /> : <ExImage src={image} className={style.image} />}
         </div>
       )}
       <div className={cx(style.footer, !isOpen && style.compact)}>

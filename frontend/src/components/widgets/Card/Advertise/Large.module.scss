@@ -54,9 +54,10 @@
   .thumbnail {
     display: block;
     flex-shrink: 0;
-    width: 120px;
-    aspect-ratio: 16 / 9;
-    border-radius: 5px;
+    width: 192px;
+    height: 108px;
+    border: 1px solid rgb(220, 220, 220);
+    border-radius: 6px;
     background: rgb(230, 235, 240);
     overflow: hidden;
 
