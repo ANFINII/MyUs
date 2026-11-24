@@ -1,20 +1,23 @@
 import { useTranslation } from 'react-i18next'
 import { Advertise } from 'types/internal/advertise'
 import { postAdvertiseRead } from 'api/internal/advertise'
+import cx from 'utils/functions/cx'
 import { isHttpsUrl } from 'utils/functions/validation'
 import ExImage from 'components/parts/ExImage'
 import IconCross from 'components/parts/Icon/Cross'
+import IconExpand from 'components/parts/Icon/Expand'
 import style from './Large.module.scss'
 
 interface Props {
   item: Advertise
   name: string
   label: string
-  onClose: () => void
+  isOpen: boolean
+  onToggle: () => void
 }
 
 export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
-  const { item, name, label, onClose } = props
+  const { item, name, label, isOpen, onToggle } = props
   const { ulid, url, title, image, video } = item
 
   const { t } = useTranslation()
@@ -27,15 +30,18 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
     <article className={style.large}>
       <div className={style.header}>
         <span className={style.label}>{label}</span>
-        <button type="button" className={style.close} onClick={onClose}>
-          {t('advertise.close')}
-          <IconCross size="14" />
+        <button type="button" className={style.toggle} onClick={onToggle}>
+          {isOpen ? t('advertise.close') : t('advertise.expand')}
+          {isOpen ? <IconCross size="14" /> : <IconExpand size="14" />}
         </button>
       </div>
-      <div className={style.media}>
-        {video ? <video src={video} poster={image} preload="metadata" autoPlay muted playsInline className={style.image} /> : <ExImage src={image} className={style.image} />}
-      </div>
-      <div className={style.footer}>
+      {isOpen && (
+        <div className={style.media}>
+          {video ? <video src={video} poster={image} preload="metadata" autoPlay muted playsInline className={style.image} /> : <ExImage src={image} className={style.image} />}
+        </div>
+      )}
+      <div className={cx(style.footer, !isOpen && style.compact)}>
+        {!isOpen && <ExImage src={image} className={style.thumbnail} />}
         <div className={style.text}>
           <span title={title} className={style.title}>
             {title}
