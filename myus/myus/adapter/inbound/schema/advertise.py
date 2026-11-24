@@ -38,8 +38,9 @@ class AdvertiseOut(BaseModel):
 
 
 class AdvertiseListOut(BaseModel):
-    items: list[AdvertiseOut]
     total: int
+    is_advertise: bool
+    items: list[AdvertiseOut]
 
 
 class AdvertiseReadOut(BaseModel):

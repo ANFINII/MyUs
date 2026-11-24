@@ -32,8 +32,8 @@ class AdvertiseAPI:
         if ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        objs, author_map = ret.ok_value
-        return 200, AdvertiseListOut(items=convert_advertises(objs, author_map), total=len(objs))
+        objs, author_map, is_advertise = ret.ok_value
+        return 200, AdvertiseListOut(total=len(objs), is_advertise=is_advertise, items=convert_advertises(objs, author_map))
 
     @staticmethod
     @router.get("/user/{user_ulid}", response={200: AdvertiseListOut, 500: ErrorOut})
@@ -45,7 +45,7 @@ class AdvertiseAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs = ret.ok_value
-        return 200, AdvertiseListOut(items=convert_advertises(objs, {}), total=len(objs))
+        return 200, AdvertiseListOut(total=len(objs), is_advertise=True, items=convert_advertises(objs, {}))
 
     @staticmethod
     @router.post("/{ulid}/read", response={200: AdvertiseReadOut, 400: ErrorOut, 500: ErrorOut})
