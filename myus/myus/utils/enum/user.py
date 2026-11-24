@@ -16,7 +16,7 @@ class PlanName(str, Enum):
 
 
 class PlayerColor(str, Enum):
-    CYAN = "Cyan"
+    DEFAULT = "Default"
     TEAL = "Teal"
     OCEAN = "Ocean"
     TURQUOISE = "Turquoise"
@@ -33,6 +33,6 @@ class PlayerColor(str, Enum):
 
 
 class BarColor(str, Enum):
-    SKY = "Sky"
+    DEFAULT = "Default"
     CYAN = "Cyan"
     AURORA = "Aurora"

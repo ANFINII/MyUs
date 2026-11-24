@@ -204,8 +204,8 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             measurement_id="",
         ),
         custom=UserCustomData(
-            player_color=PlayerColor.CYAN,
-            bar_color=BarColor.SKY,
+            player_color=PlayerColor.DEFAULT,
+            bar_color=BarColor.DEFAULT,
             is_advertise=False,
         ),
         notification=UserNotificationData(

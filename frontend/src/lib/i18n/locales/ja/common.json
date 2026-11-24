@@ -576,7 +576,7 @@
       "barColor": "動画の再生バーの色",
       "advertise": "全体広告",
       "playerColors": {
-        "Cyan": "明るい青緑",
+        "Default": "デフォルト",
         "Teal": "青緑",
         "Ocean": "青寄りの青緑",
         "Turquoise": "緑寄りの青緑",
@@ -592,7 +592,7 @@
         "Cobalt": "濃い青"
       },
       "barColors": {
-        "Sky": "空の青",
+        "Default": "デフォルト",
         "Cyan": "明るい青緑",
         "Aurora": "ヘッダーのグラデーション"
       }

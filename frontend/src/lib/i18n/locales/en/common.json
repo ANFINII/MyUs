@@ -583,7 +583,7 @@
       "barColor": "Video progress bar color",
       "advertise": "Site-wide ads",
       "playerColors": {
-        "Cyan": "Bright teal",
+        "Default": "Default",
         "Teal": "Teal",
         "Ocean": "Ocean",
         "Turquoise": "Turquoise",
@@ -599,7 +599,7 @@
         "Cobalt": "Cobalt"
       },
       "barColors": {
-        "Sky": "Sky blue",
+        "Default": "Default",
         "Cyan": "Bright teal",
         "Aurora": "Header gradient"
       }

@@ -9,7 +9,7 @@ export const mediaTypeMap: Record<string, MediaType> = {
 }
 
 export const playerColorMap: Record<PlayerColor, string> = {
-  [PlayerColor.Cyan]: 'rgb(20, 150, 195)',
+  [PlayerColor.Default]: 'rgb(20, 150, 195)',
   [PlayerColor.Teal]: 'rgb(0, 135, 180)',
   [PlayerColor.Ocean]: 'rgb(0, 120, 190)',
   [PlayerColor.Turquoise]: 'rgb(0, 140, 160)',
@@ -26,7 +26,7 @@ export const playerColorMap: Record<PlayerColor, string> = {
 }
 
 export const barColorMap: Record<BarColor, string> = {
-  [BarColor.Sky]: 'rgb(50, 150, 255)',
+  [BarColor.Default]: 'rgb(50, 150, 255)',
   [BarColor.Cyan]: 'rgb(20, 150, 195)',
   [BarColor.Aurora]: 'linear-gradient(60deg, rgb(0, 0, 50) 0%, rgb(10, 115, 120) 60%, rgb(255, 0, 130) 100%)',
 }

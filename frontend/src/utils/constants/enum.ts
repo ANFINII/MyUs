@@ -26,7 +26,7 @@ export enum GenderType {
 }
 
 export enum PlayerColor {
-  Cyan = 'Cyan',
+  Default = 'Default',
   Teal = 'Teal',
   Ocean = 'Ocean',
   Turquoise = 'Turquoise',
@@ -43,7 +43,7 @@ export enum PlayerColor {
 }
 
 export enum BarColor {
-  Sky = 'Sky',
+  Default = 'Default',
   Cyan = 'Cyan',
   Aurora = 'Aurora',
 }
