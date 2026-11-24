@@ -5,9 +5,8 @@ import { postAdvertiseRead } from 'api/internal/advertise'
 import cx from 'utils/functions/cx'
 import { isHttpsUrl } from 'utils/functions/validation'
 import Button from 'components/parts/Button'
-import ButtonClose from 'components/parts/Button/Close'
+import ButtonExpand from 'components/parts/Button/Expand'
 import ExImage from 'components/parts/ExImage'
-import IconExpand from 'components/parts/Icon/Expand'
 import style from './Large.module.scss'
 
 const VideoPlayer = lazy(() => import('components/widgets/Video'))
@@ -50,13 +49,7 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
     <article className={style.large}>
       <div className={style.header}>
         <span className={style.label}>{label}</span>
-        {isOpen ? (
-          <ButtonClose title={t('advertise.close')} size="s" onClick={onToggle} />
-        ) : (
-          <button type="button" aria-label={t('advertise.expand')} title={t('advertise.expand')} className={style.expand} onClick={onToggle}>
-            <IconExpand size="12" />
-          </button>
-        )}
+        <ButtonExpand title={isOpen ? t('advertise.collapse') : t('advertise.expand')} isExpand={isOpen} onClick={onToggle} />
       </div>
       {isOpen && (
         <div className={style.media}>

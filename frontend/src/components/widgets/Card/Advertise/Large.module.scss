@@ -21,27 +21,6 @@
     border-radius: 4px;
   }
 
-  .expand {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-shrink: 0;
-    width: 24px;
-    height: 24px;
-    padding: 4px;
-    color: rgb(150, 150, 150);
-    border: none;
-    border-radius: 4px;
-    background: transparent;
-    transition: background 0.2s, color 0.2s;
-    cursor: pointer;
-
-    &:hover {
-      color: rgb(100, 100, 100);
-      background: rgb(245, 245, 245);
-    }
-  }
-
   .media {
     display: block;
   }
