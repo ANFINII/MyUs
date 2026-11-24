@@ -124,7 +124,6 @@ def update_mypage(user_id: int, input: SettingMyPageDTO, banner_file: UploadedFi
         email=input.email,
         content=input.content,
         measurement_id=input.measurement_id,
-        is_advertise=input.is_advertise,
     )
 
     save_data = replace(data, mypage=mypage)
@@ -148,6 +147,7 @@ def update_custom(user_id: int, input: SettingCustomDTO) -> Result[None, FindErr
     custom = UserCustomData(
         player_color=input.player_color,
         bar_color=input.bar_color,
+        is_advertise=input.is_advertise,
     )
 
     save_data = replace(data, custom=custom)

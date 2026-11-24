@@ -65,7 +65,6 @@ def mypage_data(mypage: MyPage) -> MyPageData:
         follower_count=mypage.follower_count,
         following_count=mypage.following_count,
         measurement_id=mypage.measurement_id,
-        is_advertise=mypage.is_advertise,
     )
 
 
@@ -73,6 +72,7 @@ def user_custom_data(user_custom: UserCustom) -> UserCustomData:
     return UserCustomData(
         player_color=PlayerColor(user_custom.player_color),
         bar_color=BarColor(user_custom.bar_color),
+        is_advertise=user_custom.is_advertise,
     )
 
 def user_notification_data(user_notification: UserNotification) -> UserNotificationData:
@@ -141,7 +141,6 @@ def marshal_mypage_data(user: User, data: UserAllData) -> MyPage:
         follower_count=mypage.follower_count,
         following_count=mypage.following_count,
         measurement_id=mypage.measurement_id,
-        is_advertise=mypage.is_advertise,
     )
 
 
@@ -151,6 +150,7 @@ def marshal_user_custom_data(user: User, data: UserAllData) -> UserCustom:
         user=user,
         player_color=custom.player_color,
         bar_color=custom.bar_color,
+        is_advertise=custom.is_advertise,
     )
 
 def marshal_user_notification_data(user: User, data: UserAllData) -> UserNotification:

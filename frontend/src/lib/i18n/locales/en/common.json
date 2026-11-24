@@ -561,7 +561,6 @@
       "following": "Following",
       "followers": "Followers",
       "plan": "Plan",
-      "advertise": "Site-wide ads",
       "measurementId": "GA4 measurement ID",
       "content": "About",
       "createChannel": "Create channel",
@@ -579,9 +578,10 @@
     },
     "custom": {
       "title": "Custom settings",
-      "description": "Set how things look for you, such as the player color and the video progress bar color",
+      "description": "Set how things look for you, such as the player color, the video progress bar color and site-wide ad autoplay",
       "playerColor": "Player color",
       "barColor": "Video progress bar color",
+      "advertise": "Site-wide ads",
       "playerColors": {
         "Cyan": "Bright teal",
         "Teal": "Teal",

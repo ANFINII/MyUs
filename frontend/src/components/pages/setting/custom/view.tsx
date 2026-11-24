@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { UserCustom, UserCustomOut } from 'types/internal/user'
+import { UserCustomOut } from 'types/internal/user'
 import { getSettingCustom, putSettingCustom } from 'api/internal/setting'
 import { BarColor, Fetch, FetchError, PlayerColor } from 'utils/constants/enum'
 import { barColorMap, playerColorMap } from 'utils/constants/map'
@@ -10,6 +10,7 @@ import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
+import Toggle from 'components/parts/Input/Toggle'
 import HStack from 'components/parts/Stack/Horizontal'
 import Table from 'components/parts/Table'
 import TableRow from 'components/parts/Table/Row'
@@ -26,10 +27,11 @@ export default function SettingCustom(props: Props): React.JSX.Element {
   const { updateUser } = useUser()
   const { loading, handleLoading } = useLoading()
   const { toast, handleToast } = useToast()
-  const [values, setValues] = useState<UserCustom>(userCustom)
+  const [values, setValues] = useState<UserCustomOut>(userCustom)
 
   const handlePlayerColor = (playerColor: PlayerColor) => () => setValues((prev) => ({ ...prev, playerColor }))
   const handleBarColor = (barColor: BarColor) => () => setValues((prev) => ({ ...prev, barColor }))
+  const handleAdvertise = () => setValues((prev) => ({ ...prev, isAdvertise: !prev.isAdvertise }))
 
   const handleSubmit = async () => {
     handleLoading(true)
@@ -98,6 +100,9 @@ export default function SettingCustom(props: Props): React.JSX.Element {
             </div>
             <span className={style.name}>{t(`setting.custom.barColors.${values.barColor}`)}</span>
           </div>
+        </TableRow>
+        <TableRow isIndent label={t('setting.custom.advertise')}>
+          {values.plan === 'Free' ? <Toggle isActive={values.isAdvertise} disable /> : <Toggle isActive={values.isAdvertise} onClick={handleAdvertise} />}
         </TableRow>
       </Table>
     </Main>

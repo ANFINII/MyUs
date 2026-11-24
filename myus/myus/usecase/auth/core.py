@@ -202,11 +202,11 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             follower_count=0,
             following_count=0,
             measurement_id="",
-            is_advertise=False,
         ),
         custom=UserCustomData(
             player_color=PlayerColor.CYAN,
             bar_color=BarColor.SKY,
+            is_advertise=False,
         ),
         notification=UserNotificationData(
             is_video=False,

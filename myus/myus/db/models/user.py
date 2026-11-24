@@ -98,7 +98,6 @@ class MyPage(models.Model):
     follower_count  = models.IntegerField(verbose_name="follower", default=0)
     following_count = models.IntegerField(verbose_name="follow", default=0)
     measurement_id  = models.CharField(max_length=20, blank=True)
-    is_advertise    = models.BooleanField(default=True)
 
     class Meta:
         db_table = "user_mypage"
@@ -111,6 +110,7 @@ class UserCustom(models.Model):
     user         = models.OneToOneField(User, on_delete=models.CASCADE, related_name="custom")
     player_color = models.CharField(max_length=20, choices=PLAYER_COLOR_CHOICES)
     bar_color    = models.CharField(max_length=20, choices=BAR_COLOR_CHOICES)
+    is_advertise = models.BooleanField()
 
     class Meta:
         db_table = "user_custom"

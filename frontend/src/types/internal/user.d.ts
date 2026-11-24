@@ -74,7 +74,6 @@ export interface MypageOut {
   plan: string
   planStartDate?: string
   planEndDate?: string
-  isAdvertise: boolean
   content: string
 }
 
@@ -82,7 +81,6 @@ export interface MypageIn {
   bannerFile?: File
   email: string
   measurementId: string
-  isAdvertise: boolean
   content: string
 }
 
@@ -159,10 +157,17 @@ export interface NotificationOut {
 export interface UserCustom {
   playerColor: PlayerColor
   barColor: BarColor
+  isAdvertise: boolean
 }
 
 export type UserCustomIn = UserCustom
-export type UserCustomOut = UserCustom
+
+export interface UserCustomOut {
+  playerColor: PlayerColor
+  barColor: BarColor
+  plan: string
+  isAdvertise: boolean
+}
 
 export interface UserNotification {
   isVideo: boolean

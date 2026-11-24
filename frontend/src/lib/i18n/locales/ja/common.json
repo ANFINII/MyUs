@@ -554,7 +554,6 @@
       "following": "フォロー数",
       "followers": "フォロワー数",
       "plan": "料金プラン",
-      "advertise": "全体広告",
       "measurementId": "GA4 測定ID",
       "content": "内容",
       "createChannel": "チャンネル作成",
@@ -572,9 +571,10 @@
     },
     "custom": {
       "title": "カスタム設定",
-      "description": "プレイヤーの色や動画の再生バーの色など、自分の見え方を設定",
+      "description": "プレイヤーの色、動画の再生バーの色、全体広告の自動再生など、自分の見え方を設定",
       "playerColor": "プレイヤーの色",
       "barColor": "動画の再生バーの色",
+      "advertise": "全体広告",
       "playerColors": {
         "Cyan": "明るい青緑",
         "Teal": "青緑",

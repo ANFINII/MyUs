@@ -138,7 +138,6 @@ class SettingMyPageAPI:
             plan=user_plan.plan,
             plan_start_date=user_plan.start_date,
             plan_end_date=user_plan.end_date,
-            is_advertise=mypage.is_advertise,
         )
 
         return 200, data
@@ -206,6 +205,8 @@ class SettingCustomAPI:
         data = SettingCustomOut(
             player_color=custom.player_color,
             bar_color=custom.bar_color,
+            plan=user_data.user_plan.plan,
+            is_advertise=custom.is_advertise,
         )
 
         return 200, data

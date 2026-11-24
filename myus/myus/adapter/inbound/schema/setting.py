@@ -28,12 +28,12 @@ class SettingMyPageIn(BaseModel):
     email: Annotated[str, Field(max_length=255)]
     measurement_id: Annotated[str, Field(max_length=20)]
     content: str
-    is_advertise: bool
 
 
 class SettingCustomIn(BaseModel):
     player_color: PlayerColor
     bar_color: BarColor
+    is_advertise: bool
 
 
 class SettingNotificationIn(BaseModel):
@@ -81,12 +81,13 @@ class SettingMyPageOut(BaseModel):
     plan: str
     plan_start_date: date | None
     plan_end_date: date | None
-    is_advertise: bool
 
 
 class SettingCustomOut(BaseModel):
     player_color: PlayerColor
     bar_color: BarColor
+    plan: str
+    is_advertise: bool
 
 
 class SettingNotificationOut(BaseModel):

@@ -51,13 +51,13 @@ class MyPageData:
     follower_count: int
     following_count: int
     measurement_id: str
-    is_advertise: bool
 
 
 @dataclass(frozen=True, slots=True)
 class UserCustomData:
     player_color: PlayerColor
     bar_color: BarColor
+    is_advertise: bool
 
 
 @dataclass(frozen=True, slots=True)

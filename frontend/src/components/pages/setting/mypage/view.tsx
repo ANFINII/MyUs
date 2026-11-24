@@ -8,7 +8,6 @@ import Button from 'components/parts/Button'
 import IconPerson from 'components/parts/Icon/Person'
 import IconPicture from 'components/parts/Icon/Picture'
 import SelectBox from 'components/parts/Input/SelectBox'
-import Toggle from 'components/parts/Input/Toggle'
 import HStack from 'components/parts/Stack/Horizontal'
 import Table from 'components/parts/Table'
 import TableRow from 'components/parts/Table/Row'
@@ -70,9 +69,6 @@ export default function SettingMyPage(props: Props): React.JSX.Element {
         </TableRow>
         <TableRow isIndent label={t('setting.mypage.plan')}>
           {mypage.plan}
-        </TableRow>
-        <TableRow isIndent label={t('setting.mypage.advertise')}>
-          <Toggle isActive={mypage.isAdvertise} disable />
         </TableRow>
         <TableRow isIndent label={t('setting.mypage.measurementId')}>
           {mypage.measurementId}

@@ -79,13 +79,13 @@ class SettingMyPageDTO:
     email: str
     measurement_id: str
     content: str
-    is_advertise: bool
 
 
 @dataclass(frozen=True, slots=True)
 class SettingCustomDTO:
     player_color: PlayerColor
     bar_color: BarColor
+    is_advertise: bool
 
 
 @dataclass(frozen=True, slots=True)

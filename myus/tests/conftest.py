@@ -20,7 +20,7 @@ def make_user(db: None) -> Callable[[str], User]:
         user.save()
         Profile.objects.create(user=user, last_name="last", first_name="first", birthday=date(2000, 1, 1))
         MyPage.objects.create(user=user, content="")
-        UserCustom.objects.create(user=user, player_color=PlayerColor.CYAN, bar_color=BarColor.SKY)
+        UserCustom.objects.create(user=user, player_color=PlayerColor.CYAN, bar_color=BarColor.SKY, is_advertise=True)
         UserNotification.objects.create(user=user)
         UserPlan.objects.create(user=user)
         saved_user: User = User.objects.get(id=user.id)
