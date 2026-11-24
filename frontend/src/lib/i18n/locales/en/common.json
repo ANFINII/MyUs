@@ -1058,6 +1058,7 @@
       "count_other": "{{count}} posts"
     },
     "audio": {
+      "lyric": "Lyrics",
       "hiresTitle": "Hi-res audio",
       "hiresDownload": "Download hi-res audio",
       "hiresNotice": "It may take a moment before you can download it after purchase."

@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import cx from 'utils/functions/cx'
 import { activeLyricIndex, parseLyric } from 'utils/functions/media/audio'
+import IconFullscreen from 'components/parts/Icon/Fullscreen'
 import style from './Lyric.module.scss'
 
 const LOOKAHEAD_SECONDS = 0.15
@@ -15,11 +17,13 @@ interface Props {
   isExpand: boolean
   className?: string
   onSeek: (time: number) => void
+  onExpand?: () => void
 }
 
 export default function Lyric(props: Props): React.JSX.Element {
-  const { lyric, currentTime, isExpand, className, onSeek } = props
+  const { lyric, currentTime, isExpand, className, onSeek, onExpand } = props
 
+  const { t } = useTranslation()
   const boxRef = useRef<HTMLDivElement>(null)
   const frameRef = useRef<number>(0)
   const userScrollRef = useRef<number>(0)
@@ -49,17 +53,27 @@ export default function Lyric(props: Props): React.JSX.Element {
   }, [activeIndex, isExpand, isSynced])
 
   return (
-    <div ref={boxRef} className={cx(style.lyric, isSynced && style.synced, isExpand && style.expand, className)} onWheel={handleUserScroll} onTouchMove={handleUserScroll}>
-      {lines.map((line, index) => (
-        <p
-          key={`${index}-${line.time}`}
-          data-index={index}
-          className={cx(style.line, index === activeIndex && style.active, index < activeIndex && style.passed)}
-          onClick={isSynced ? () => onSeek(line.time) : undefined}
-        >
-          {line.text || ' '}
-        </p>
-      ))}
+    <div className={cx(style.lyric, isSynced && style.synced, isExpand && style.expand, className)}>
+      {onExpand && (
+        <div className={style.header}>
+          <span className={style.title}>{t('media.audio.lyric')}</span>
+          <button type="button" aria-label={isExpand ? t('view.collapse') : t('view.expand')} title={isExpand ? t('view.collapse') : t('view.expand')} className={style.expand_button} onClick={onExpand}>
+            <IconFullscreen size="15" type={isExpand ? 'exit' : 'enter'} />
+          </button>
+        </div>
+      )}
+      <div ref={boxRef} className={style.body} onWheel={handleUserScroll} onTouchMove={handleUserScroll}>
+        {lines.map((line, index) => (
+          <p
+            key={`${index}-${line.time}`}
+            data-index={index}
+            className={cx(style.line, index === activeIndex && style.active, index < activeIndex && style.passed)}
+            onClick={isSynced ? () => onSeek(line.time) : undefined}
+          >
+            {line.text || ' '}
+          </p>
+        ))}
+      </div>
     </div>
   )
 }

@@ -23,7 +23,6 @@ import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
 import Paywall from 'components/widgets/Paywall'
 import PlaylistAdd from 'components/widgets/PlaylistAdd'
-import View from 'components/widgets/View'
 import style from './Detail.module.scss'
 
 interface Props {
@@ -98,9 +97,7 @@ export default function AudioDetail(props: Props): React.JSX.Element {
           <Paywall title={t('media.audio.hiresTitle')} label={hiresLabel(hires)} notice={t('media.audio.hiresNotice')} product={product} handleToast={handleToast} />
         )}
         {lyric && (
-          <View isView={isLyricView} onView={handleLyricView} content={isLyricView ? t('view.collapse') : t('view.expand')}>
-            <Lyric lyric={lyric} currentTime={currentTime} isExpand={isLyricView} onSeek={handleSeek} />
-          </View>
+          <Lyric lyric={lyric} currentTime={currentTime} isExpand={isLyricView} onSeek={handleSeek} onExpand={handleLyricView} />
         )}
         <Divide />
         <MediaDetailCommon media={{ mediaPath: MediaPath.Audio, ...other }} list={list} series={series} handleToast={handleToast} />
