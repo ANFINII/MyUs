@@ -1,4 +1,4 @@
-import { MediaType } from 'utils/constants/enum'
+import { BarColor, MediaType, PlayerColor } from 'utils/constants/enum'
 
 export const mediaTypeMap: Record<string, MediaType> = {
   Video: MediaType.Video,
@@ -6,4 +6,25 @@ export const mediaTypeMap: Record<string, MediaType> = {
   Blog: MediaType.Blog,
   Comic: MediaType.Comic,
   Picture: MediaType.Picture,
+}
+
+export const playerColorMap: Record<PlayerColor, string> = {
+  [PlayerColor.Default]: 'rgb(20, 150, 195)',
+  [PlayerColor.Red]: 'rgb(200, 40, 60)',
+  [PlayerColor.Orange]: 'rgb(230, 110, 20)',
+  [PlayerColor.Yellow]: 'rgb(245, 200, 30)',
+  [PlayerColor.Green]: 'rgb(30, 150, 90)',
+  [PlayerColor.Blue]: 'rgb(30, 90, 200)',
+  [PlayerColor.Purple]: 'rgb(130, 55, 175)',
+  [PlayerColor.Pink]: 'rgb(235, 140, 170)',
+  [PlayerColor.Gold]: 'rgb(190, 145, 40)',
+  [PlayerColor.White]: 'rgb(245, 245, 245)',
+  [PlayerColor.Gray]: 'rgb(90, 95, 105)',
+  [PlayerColor.Black]: 'rgb(20, 20, 20)',
+}
+
+export const barColorMap: Record<BarColor, string> = {
+  [BarColor.Default]: 'rgb(50, 150, 255)',
+  [BarColor.Cyan]: 'rgb(20, 150, 195)',
+  [BarColor.Aurora]: 'linear-gradient(60deg, rgb(0, 0, 50) 0%, rgb(10, 115, 120) 60%, rgb(255, 0, 130) 100%)',
 }

@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from myus.utils.enum.i18n import Country
-from myus.utils.enum.user import GenderType
+from myus.utils.enum.user import GenderType, PlayerColor, BarColor
 
 
 @dataclass(frozen=True, slots=True)
@@ -79,6 +79,12 @@ class SettingMyPageDTO:
     email: str
     measurement_id: str
     content: str
+
+
+@dataclass(frozen=True, slots=True)
+class SettingCustomDTO:
+    player_color: PlayerColor
+    bar_color: BarColor
     is_advertise: bool
 
 

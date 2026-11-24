@@ -5,9 +5,9 @@
   height: 2.5em;
   text-shadow: 1px 1px 0 rgb(0, 0, 0);
   color: rgb(255, 255, 255);
-  border: 1px solid rgb(20, 150, 195);
+  border: 1px solid var(--player-color);
   border-radius: 5px;
-  background: rgb(20, 150, 195);
+  background: var(--player-color);
   z-index: 40;
   -webkit-tap-highlight-color: transparent;
 
@@ -212,7 +212,7 @@
       height: 6.25em;
       border-radius: 5px;
       box-shadow: -1px -1px 1px rgba(0, 0, 0, 0.15), 1px -1px 1px rgba(0, 0, 0, 0.15);
-      background: rgb(20, 150, 195);
+      background: var(--player-color);
       opacity: 0;
       pointer-events: none;
       touch-action: none;
@@ -320,5 +320,48 @@
     border-width: 0.25em 0.25em 0 0;
     border-radius: 0 0.938em 0 0;
     transform: rotate(45deg);
+  }
+
+  &.light {
+    text-shadow: none;
+    color: rgb(60, 60, 60);
+    border-color: rgba(0, 0, 0, 0.1);
+
+    .playpause .icon,
+    .volume_button .icon {
+      filter: none;
+    }
+
+    .bar,
+    .volume_adjust > div {
+      background: rgb(215, 220, 230);
+    }
+
+    .bar .bar_loaded {
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    &:not(.playing) .playpause .icon {
+      border-left-color: rgb(60, 60, 60);
+    }
+
+    &.playing .playpause .icon {
+      &::before,
+      &::after {
+        background: rgb(60, 60, 60);
+      }
+    }
+
+    .volume_button .icon {
+      background: rgb(60, 60, 60);
+
+      &::before {
+        border-right-color: rgb(60, 60, 60);
+      }
+    }
+
+    &:not(.muted) .volume_button .icon::after {
+      border-color: rgb(60, 60, 60);
+    }
   }
 }

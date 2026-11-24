@@ -4,7 +4,7 @@ from typing import assert_never
 from django.conf import settings
 from django.contrib.auth.hashers import check_password, make_password
 from myus.domain.payment.provider.data import CancelFailedData, CancelSuccessData
-from myus.domain.user.data import MyPageData, ProfileData, UserAllData, UserData, UserNotificationData, UserPlanData
+from myus.domain.user.data import MyPageData, ProfileData, UserAllData, UserCustomData, UserData, UserNotificationData, UserPlanData
 from myus.domain.user.interface import FilterOption, PageOption, SortOption, UserInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
@@ -12,7 +12,7 @@ from myus.utils.common.result import FatalError, NotFoundError, Result, Validate
 from myus.utils.constants.auth import LOGIN_FAILURE_LIMIT
 from myus.utils.enum.i18n import Locale
 from myus.utils.enum.payment import CancelError
-from myus.utils.enum.user import PlanName
+from myus.utils.enum.user import PlanName, PlayerColor, BarColor
 from myus.utils.functions.auth import add_failure, clear_failures, get_failure_count
 from myus.utils.functions.common import create_frontend_url
 from myus.utils.functions.mail import send_template_mail
@@ -202,6 +202,10 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             follower_count=0,
             following_count=0,
             measurement_id="",
+        ),
+        custom=UserCustomData(
+            player_color=PlayerColor.DEFAULT,
+            bar_color=BarColor.DEFAULT,
             is_advertise=False,
         ),
         notification=UserNotificationData(

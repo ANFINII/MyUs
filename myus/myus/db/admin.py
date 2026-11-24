@@ -7,7 +7,7 @@ from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.db.models import Count
 from .models import Notification, AccessLog, Comment, Message, Follow, Advertise, ComicPage
-from .models import User, Profile, MyPage, SearchTag, HashTag, Category, NgWord, UserNotification
+from .models import User, Profile, MyPage, SearchTag, HashTag, Category, NgWord, UserNotification, UserCustom
 from .models import Video, Audio, Blog, Comic, Picture, Chat
 
 
@@ -53,8 +53,17 @@ class ProfileInline(admin.StackedInline):
 
 class MyPageInline(admin.StackedInline):
     model = MyPage
-    readonly_fields = ("follower_count", "following_count", "measurement_id", "is_advertise")
+    readonly_fields = ("follower_count", "following_count", "measurement_id")
     verbose_name = "マイページ情報"
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+class UserCustomInline(admin.TabularInline):
+    model = UserCustom
+    readonly_fields = ("is_advertise",)
+    verbose_name = "カスタム設定"
 
     def has_delete_permission(self, request, obj=None):
         return False
@@ -115,7 +124,7 @@ class UserAdmin(ImportExportModelAdmin):
     search_fields = ("email", "username", "nickname")
     ordering = ("id",)
     readonly_fields = ("last_login", "date_joined")
-    inlines = [ProfileInline, MyPageInline, UserNotificationInline, SearchTagInline]
+    inlines = [ProfileInline, MyPageInline, UserCustomInline, UserNotificationInline, SearchTagInline]
 
     # 詳細画面
     fieldsets = [

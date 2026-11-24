@@ -2,7 +2,7 @@ from datetime import date
 from typing import Annotated
 from pydantic import BaseModel, Field
 from myus.utils.enum.i18n import Country
-from myus.utils.enum.user import GenderType
+from myus.utils.enum.user import GenderType, PlayerColor, BarColor
 
 
 class SettingProfileIn(BaseModel):
@@ -28,6 +28,11 @@ class SettingMyPageIn(BaseModel):
     email: Annotated[str, Field(max_length=255)]
     measurement_id: Annotated[str, Field(max_length=20)]
     content: str
+
+
+class SettingCustomIn(BaseModel):
+    player_color: PlayerColor
+    bar_color: BarColor
     is_advertise: bool
 
 
@@ -76,6 +81,12 @@ class SettingMyPageOut(BaseModel):
     plan: str
     plan_start_date: date | None
     plan_end_date: date | None
+
+
+class SettingCustomOut(BaseModel):
+    player_color: PlayerColor
+    bar_color: BarColor
+    plan: str
     is_advertise: bool
 
 

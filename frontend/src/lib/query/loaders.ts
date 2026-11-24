@@ -39,6 +39,7 @@ import {
   pictureQuery,
   picturesQuery,
   settingMypageQuery,
+  settingCustomQuery,
   settingNotificationQuery,
   settingProfileQuery,
   signupQuery,
@@ -161,6 +162,7 @@ export const followersLoader = ({ queryClient, search }: PageLoad<object>) => qu
 
 export const settingProfileLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(settingProfileQuery())
 export const settingMypageLoader = ({ queryClient }: PageLoad<object>) => Promise.all([queryClient.query(settingMypageQuery()), queryClient.query(channelsQuery())])
+export const settingCustomLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(settingCustomQuery())
 export const settingNotificationLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(settingNotificationQuery())
 export const settingPasswordLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(userQuery())
 export const settingPaymentLoader = ({ queryClient }: PageLoad<object>) =>

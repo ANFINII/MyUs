@@ -1,9 +1,11 @@
-import { Country, GenderType, MediaType, NotificationObjectType, NotificationType } from 'utils/constants/enum'
+import { BarColor, Country, GenderType, MediaType, NotificationObjectType, NotificationType, PlayerColor } from 'utils/constants/enum'
 
 export interface UserMe {
   avatar: string
   ulid: string
   nickname: string
+  playerColor: PlayerColor
+  barColor: BarColor
   isActive: boolean
   isStaff: boolean
 }
@@ -72,7 +74,6 @@ export interface MypageOut {
   plan: string
   planStartDate?: string
   planEndDate?: string
-  isAdvertise: boolean
   content: string
 }
 
@@ -80,7 +81,6 @@ export interface MypageIn {
   bannerFile?: File
   email: string
   measurementId: string
-  isAdvertise: boolean
   content: string
 }
 
@@ -152,6 +152,21 @@ export interface Notification {
 export interface NotificationOut {
   count: number
   items: Notification[]
+}
+
+export interface UserCustom {
+  playerColor: PlayerColor
+  barColor: BarColor
+  isAdvertise: boolean
+}
+
+export type UserCustomIn = UserCustom
+
+export interface UserCustomOut {
+  playerColor: PlayerColor
+  barColor: BarColor
+  plan: string
+  isAdvertise: boolean
 }
 
 export interface UserNotification {

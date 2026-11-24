@@ -331,6 +331,7 @@
   "profileMenu": {
     "account": "Account",
     "mypage": "My page",
+    "custom": "Custom",
     "payment": "Plans",
     "withdrawal": "Delete account",
     "login": "Log in",
@@ -560,7 +561,6 @@
       "following": "Following",
       "followers": "Followers",
       "plan": "Plan",
-      "advertise": "Site-wide ads",
       "measurementId": "GA4 measurement ID",
       "content": "About",
       "createChannel": "Create channel",
@@ -575,6 +575,32 @@
       "name": "Channel name",
       "description": "Description",
       "submit": "Create"
+    },
+    "custom": {
+      "title": "Custom settings",
+      "description": "Set how things look for you, such as the player color, the video progress bar color and site-wide ad autoplay",
+      "playerColor": "Player color",
+      "barColor": "Video progress bar color",
+      "advertise": "Site-wide ads",
+      "playerColors": {
+        "Default": "Default",
+        "Red": "Red",
+        "Orange": "Orange",
+        "Yellow": "Yellow",
+        "Green": "Green",
+        "Blue": "Blue",
+        "Purple": "Purple",
+        "Pink": "Pink",
+        "Gold": "Gold",
+        "White": "White",
+        "Gray": "Gray",
+        "Black": "Black"
+      },
+      "barColors": {
+        "Default": "Default",
+        "Cyan": "Bright teal",
+        "Aurora": "Header gradient"
+      }
     },
     "notification": {
       "title": "Notification settings",

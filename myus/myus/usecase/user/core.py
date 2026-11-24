@@ -3,7 +3,7 @@ from dataclasses import replace
 from ninja import UploadedFile
 from myus.domain.comment.interface import CommentInterface, FilterOption as CommentFilterOption, PageOption as CommentPageOption, SortOption as CommentSortOption
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
-from myus.domain.user.data import ProfileData, UserAllData, UserNotificationData
+from myus.domain.user.data import ProfileData, UserAllData, UserCustomData, UserNotificationData
 from myus.domain.user.interface import FilterOption, PageOption, SortOption, UserInterface
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, FindError, InputError, NotFoundError, Result, ValidationError
@@ -13,7 +13,7 @@ from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.media import save_upload, validate_uploads
 from myus.utils.functions.validation import has_birthday, has_email, has_number, has_password, has_username, has_weak_password
 from ._convert import save_user_data
-from ..dto.user import LikeDTO, SettingMyPageDTO, SettingNotificationDTO, SettingProfileDTO, SignupDTO
+from ..dto.user import LikeDTO, SettingCustomDTO, SettingMyPageDTO, SettingNotificationDTO, SettingProfileDTO, SignupDTO
 from ..media._convert import get_media_repository
 from ..notification._convert import create_notification_data, delete_notification_data
 
@@ -124,10 +124,33 @@ def update_mypage(user_id: int, input: SettingMyPageDTO, banner_file: UploadedFi
         email=input.email,
         content=input.content,
         measurement_id=input.measurement_id,
-        is_advertise=input.is_advertise,
     )
 
     save_data = replace(data, mypage=mypage)
+    save_ret = save_user_data(save_data)
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
+def update_custom(user_id: int, input: SettingCustomDTO) -> Result[None, FindError]:
+    data_ret = get_user_data(user_id)
+    if data_ret.is_err:
+        return Result.err(data_ret.err_value)
+
+    data = data_ret.ok_value
+    if data is None:
+        return Result.err(NotFoundError("error.saveFailed"))
+
+    custom = UserCustomData(
+        player_color=input.player_color,
+        bar_color=input.bar_color,
+        is_advertise=input.is_advertise,
+    )
+
+    save_data = replace(data, custom=custom)
     save_ret = save_user_data(save_data)
     if save_ret.is_err:
         return Result.err(save_ret.err_value)

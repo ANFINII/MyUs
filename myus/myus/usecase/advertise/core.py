@@ -69,7 +69,7 @@ def get_global_advertises(user_id: int | None) -> Result[tuple[list[AdvertiseDat
 
         user = user_ret.ok_value
         plan = get_plan(user.user_plan.plan) if user is not None else None
-        if user is not None and plan is not None and plan.is_hide_global_advertise and not user.mypage.is_advertise:
+        if user is not None and plan is not None and plan.is_hide_global_advertise and not user.custom.is_advertise:
             is_advertise = False
 
     today = timezone.localdate()

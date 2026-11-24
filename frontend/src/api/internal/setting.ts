@@ -1,8 +1,8 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { ErrorOut } from 'types/internal/common'
-import { ProfileOut, ProfileIn, MypageOut, MypageIn, UserNotificationOut, UserNotificationIn } from 'types/internal/user'
-import { apiSettingProfile, apiSettingMypage, apiSettingNotification } from 'api/uri'
+import { ProfileOut, ProfileIn, MypageOut, MypageIn, UserCustomOut, UserCustomIn, UserNotificationOut, UserNotificationIn } from 'types/internal/user'
+import { apiSettingProfile, apiSettingMypage, apiSettingCustom, apiSettingNotification } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const getSettingProfile = async (): Promise<ApiOut<ProfileOut>> => {
@@ -19,6 +19,14 @@ export const getSettingMypage = async (): Promise<ApiOut<MypageOut>> => {
 
 export const putSettingMypage = async (request: MypageIn): Promise<ApiOut<ErrorOut>> => {
   return await apiOut(apiClient('form').put(apiSettingMypage, camelSnake(request)))
+}
+
+export const getSettingCustom = async (): Promise<ApiOut<UserCustomOut>> => {
+  return await apiOut(apiClient('json').get(apiSettingCustom))
+}
+
+export const putSettingCustom = async (request: UserCustomIn): Promise<ApiOut<void>> => {
+  return await apiOut(apiClient('json').put(apiSettingCustom, camelSnake(request)))
 }
 
 export const getSettingNotification = async (): Promise<ApiOut<UserNotificationOut>> => {

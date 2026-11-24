@@ -31,10 +31,12 @@ import {
   VolumeOffIcon,
 } from '@videojs/react/icons'
 import { HlsJsVideo } from '@videojs/react/media/hlsjs-video'
+import { barColorMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
 import { formatTime } from 'utils/functions/datetime'
 import { SKIP_SECONDS, getVolume, saveVolume } from 'utils/functions/media/common'
 import { clearResumeTime, getResumeTime, saveResumeTime, sceneThumbnails } from 'utils/functions/media/video'
+import { useUser } from 'components/hooks/useUser'
 import IconCollapse from 'components/parts/Icon/Collapse'
 import IconExpand from 'components/parts/Icon/Expand'
 import IconSkip from 'components/parts/Icon/Skip'
@@ -59,6 +61,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const { src, poster, ulid, scene, autoPlay, isAdvertise } = props
 
   const { t } = useTranslation()
+  const { user } = useUser()
   const store = usePlayer()
   const duration = usePlayer((s) => s.duration)
   const [resumeTime, setResumeTime] = useState<number>(0)
@@ -108,7 +111,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const handleResumeClose = () => setResumeTime(0)
 
   return (
-    <Container ref={handleContainer} className={style.player}>
+    <Container ref={handleContainer} className={style.player} style={{ '--bar-color': barColorMap[user.barColor] } as React.CSSProperties}>
       <HlsJsVideo
         src={src}
         poster={poster}

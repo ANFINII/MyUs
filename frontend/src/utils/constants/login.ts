@@ -14,6 +14,7 @@ export const loginPages = [
   { path: '/manage', titleKey: 'manage.title' },
   { path: '/setting/profile', titleKey: 'setting.profile.title' },
   { path: '/setting/mypage', titleKey: 'setting.mypage.title' },
+  { path: '/setting/custom', titleKey: 'setting.custom.title' },
   { path: '/setting/notification', titleKey: 'setting.notification.title' },
   { path: '/setting/password', titleKey: 'setting.password.title' },
   { path: '/setting/payment', titleKey: 'setting.payment.title' },

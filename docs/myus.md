@@ -59,6 +59,7 @@ MyUsは「My Idea Know Us」を由来とする総合メディアプラットフ�
 User
   ├─ Profile (個人情報)
   ├─ MyPage (公開情報)
+  ├─ UserCustom
   ├─ UserNotification
   ├─ UserPlan
   └─ Channel
@@ -165,8 +166,13 @@ Advertise
 - 公開プロフィール情報
 - バナー画像
 - フォロワー/フォロー数カウント
-- 広告表示設定
 - GA4 の測定ID
+
+#### UserCustom
+- 見る人ごとの見え方の好み。設定の画面は `/setting/custom`
+- 音声プレイヤーの色 `player_color`
+- 動画の再生バーの色 `bar_color`
+- 全体広告を自動で再生するか `is_advertise`。無料のプランでは切り替えられない
 
 #### UserNotification
 - メディアタイプ別通知設定

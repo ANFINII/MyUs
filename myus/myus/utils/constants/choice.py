@@ -3,13 +3,15 @@ from ..enum.es import ProjectorName
 from ..enum.i18n import Country, Currency
 from ..enum.media import EncodeStatus, MediaType
 from ..enum.payment import PaymentProvider, ProductType, SubscriptionStatus, PaymentStatus, LedgerEntryType, PayoutStatus, WebhookEventType
-from ..enum.user import GenderType, PlanName
+from ..enum.user import GenderType, PlanName, PlayerColor, BarColor
 
 
 GENDER_CHOICES = ((GenderType.MALE, "男性"), (GenderType.FEMALE, "女性"), (GenderType.SECRET, "秘密"))
 ADVERTISE_TYPE_CHOICES = ((AdvertiseType.ALL, "全体"), (AdvertiseType.ONE, "個別"))
 
 PLAN_CHOICES = [(p, p) for p in PlanName]
+PLAYER_COLOR_CHOICES = [(c, c) for c in PlayerColor]
+BAR_COLOR_CHOICES = [(c, c) for c in BarColor]
 CURRENCY_CHOICES = [(c, c) for c in Currency]
 COUNTRY_CHOICES = [(c, c) for c in Country]
 ENCODE_STATUS_CHOICES = [(s, s) for s in EncodeStatus]

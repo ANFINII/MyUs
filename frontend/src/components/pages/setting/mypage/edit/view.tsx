@@ -20,7 +20,6 @@ import Input from 'components/parts/Input'
 import InputImage from 'components/parts/Input/Image'
 import SelectBox from 'components/parts/Input/SelectBox'
 import Textarea from 'components/parts/Input/Textarea'
-import Toggle from 'components/parts/Input/Toggle'
 import HStack from 'components/parts/Stack/Horizontal'
 import Table from 'components/parts/Table'
 import TableRow from 'components/parts/Table/Row'
@@ -54,7 +53,6 @@ export default function SettingMyPageEdit(props: Props): React.JSX.Element {
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
 
   const handleBack = () => router.push('/setting/mypage')
-  const handleToggle = () => setMypageValues({ ...mypageValues, isAdvertise: !mypageValues.isAdvertise })
   const handleMypageInput = (e: ChangeEvent<HTMLInputElement>) => setMypageValues({ ...mypageValues, [e.target.name]: e.target.value })
   const handleMypageText = (e: ChangeEvent<HTMLTextAreaElement>) => setMypageValues({ ...mypageValues, [e.target.name]: e.target.value })
 
@@ -160,9 +158,6 @@ export default function SettingMyPageEdit(props: Props): React.JSX.Element {
         </TableRow>
         <TableRow isIndent label={t('setting.mypage.plan')}>
           {mypageValues.plan}
-        </TableRow>
-        <TableRow isIndent label={t('setting.mypage.advertise')}>
-          {mypageValues.plan === 'Free' ? <Toggle isActive={mypageValues.isAdvertise} disable /> : <Toggle isActive={mypageValues.isAdvertise} onClick={handleToggle} />}
         </TableRow>
         <TableRow label={t('setting.mypage.measurementId')}>
           <Input name="measurementId" value={mypageValues.measurementId} placeholder="G-XXXXXXXXXX" maxLength={20} onChange={handleMypageInput} />

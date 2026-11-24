@@ -326,6 +326,7 @@
   "profileMenu": {
     "account": "アカウント",
     "mypage": "マイページ",
+    "custom": "カスタム",
     "payment": "料金プラン",
     "withdrawal": "退会処理",
     "login": "ログイン",
@@ -553,7 +554,6 @@
       "following": "フォロー数",
       "followers": "フォロワー数",
       "plan": "料金プラン",
-      "advertise": "全体広告",
       "measurementId": "GA4 測定ID",
       "content": "内容",
       "createChannel": "チャンネル作成",
@@ -568,6 +568,32 @@
       "name": "チャンネル名",
       "description": "説明",
       "submit": "作成"
+    },
+    "custom": {
+      "title": "カスタム設定",
+      "description": "プレイヤーの色、動画の再生バーの色、全体広告の自動再生など、自分の見え方を設定",
+      "playerColor": "プレイヤーの色",
+      "barColor": "動画の再生バーの色",
+      "advertise": "全体広告",
+      "playerColors": {
+        "Default": "デフォルト",
+        "Red": "赤",
+        "Orange": "オレンジ",
+        "Yellow": "黄色",
+        "Green": "緑",
+        "Blue": "青",
+        "Purple": "紫",
+        "Pink": "ピンク",
+        "Gold": "ゴールド",
+        "White": "白",
+        "Gray": "灰色",
+        "Black": "黒"
+      },
+      "barColors": {
+        "Default": "デフォルト",
+        "Cyan": "明るい青緑",
+        "Aurora": "ヘッダーのグラデーション"
+      }
     },
     "notification": {
       "title": "通知設定",
