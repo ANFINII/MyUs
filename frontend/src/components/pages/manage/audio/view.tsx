@@ -150,12 +150,12 @@ export default function ManageAudios(props: Props): React.JSX.Element {
       ),
     },
     {
-      key: 'created',
-      header: t('manage.table.created'),
+      key: 'publishAt',
+      header: t('manage.table.publishAt'),
       sortable: true,
-      sortValue: (m) => new Date(m.created).getTime(),
+      sortValue: (m) => new Date(m.publishAt).getTime(),
       className: style.datetime,
-      cell: (m) => formatDatetime(m.created),
+      cell: (m) => formatDatetime(m.publishAt),
     },
   ]
 

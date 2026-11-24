@@ -409,7 +409,7 @@
       "publish": "Public",
       "deadline": "Ends",
       "displayPeriod": "Display until",
-      "created": "Posted",
+      "publishAt": "Publish at",
       "createdAt": "Created",
       "updated": "Updated",
       "audioCount": "Tracks"

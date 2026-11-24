@@ -142,12 +142,12 @@ export default function ManageBlogs(props: Props): React.JSX.Element {
       ),
     },
     {
-      key: 'created',
-      header: t('manage.table.created'),
+      key: 'publishAt',
+      header: t('manage.table.publishAt'),
       sortable: true,
-      sortValue: (b) => new Date(b.created).getTime(),
+      sortValue: (b) => new Date(b.publishAt).getTime(),
       className: style.datetime,
-      cell: (b) => formatDatetime(b.created),
+      cell: (b) => formatDatetime(b.publishAt),
     },
   ]
 
