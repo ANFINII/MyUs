@@ -16,6 +16,7 @@ class Plan:
     is_playlist: bool
     is_series: bool
     is_hide_global_advertise: bool
+    is_video_advertise_off: bool
     is_paid_content: bool
     is_long_hires: bool
     description: str
@@ -31,6 +32,7 @@ PLANS = [
         is_playlist=False,
         is_series=False,
         is_hide_global_advertise=False,
+        is_video_advertise_off=False,
         is_paid_content=False,
         is_long_hires=False,
         description="・有料プランを解約します\n・アップロード機能\n・コメント機能\n・フォロー機能など",
@@ -44,6 +46,7 @@ PLANS = [
         is_playlist=True,
         is_series=True,
         is_hide_global_advertise=False,
+        is_video_advertise_off=False,
         is_paid_content=False,
         is_long_hires=False,
         description="・シリーズ作成\n・プレイリスト作成 2つ\n・個別広告表示 1つ",
@@ -57,9 +60,10 @@ PLANS = [
         is_playlist=True,
         is_series=True,
         is_hide_global_advertise=True,
+        is_video_advertise_off=True,
         is_paid_content=True,
         is_long_hires=False,
-        description="・シリーズ作成\n・プレイリスト作成\n・個別広告表示 2つ\n・全体広告非表示\n・有料記事・オーディオの販売",
+        description="・シリーズ作成\n・プレイリスト作成\n・個別広告表示 2つ\n・全体広告非表示\n・動画の広告を外す\n・有料記事・オーディオの販売",
         max_playlist=None,
     ),
     Plan(
@@ -70,9 +74,10 @@ PLANS = [
         is_playlist=True,
         is_series=True,
         is_hide_global_advertise=True,
+        is_video_advertise_off=True,
         is_paid_content=True,
         is_long_hires=True,
-        description="・シリーズ作成\n・プレイリスト作成\n・個別広告表示 3つ\n・全体広告非表示\n・有料記事・オーディオの販売\n・1時間以上のハイレゾの投稿",
+        description="・シリーズ作成\n・プレイリスト作成\n・個別広告表示 3つ\n・全体広告非表示\n・動画の広告を外す\n・有料記事・オーディオの販売\n・1時間以上のハイレゾの投稿",
         max_playlist=None,
     ),
     Plan(
@@ -83,9 +88,10 @@ PLANS = [
         is_playlist=True,
         is_series=True,
         is_hide_global_advertise=True,
+        is_video_advertise_off=True,
         is_paid_content=True,
         is_long_hires=True,
-        description="・シリーズ作成\n・プレイリスト作成\n・個別広告表示 4つ\n・全体広告非表示\n・有料記事・オーディオの販売\n・1時間以上のハイレゾの投稿",
+        description="・シリーズ作成\n・プレイリスト作成\n・個別広告表示 4つ\n・全体広告非表示\n・動画の広告を外す\n・有料記事・オーディオの販売\n・1時間以上のハイレゾの投稿",
         max_playlist=None,
     ),
 ]

@@ -5,7 +5,7 @@ import { Plan } from '../PlanCard'
 
 type FeatureKey = Exclude<Plan['features'][number]['key'], 'withAds'>
 
-const FEATURE_KEYS: FeatureKey[] = ['basic', 'mediaPost', 'videoUpload', 'series', 'playlist', 'individualAds', 'hideGlobalAds', 'paidContent', 'longHires']
+const FEATURE_KEYS: FeatureKey[] = ['basic', 'mediaPost', 'videoUpload', 'series', 'playlist', 'individualAds', 'hideGlobalAds', 'videoAdsOff', 'paidContent', 'longHires']
 
 interface Props {
   open: boolean

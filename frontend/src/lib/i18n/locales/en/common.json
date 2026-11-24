@@ -428,6 +428,7 @@
       "publish": "Publish",
       "publishAt": "Publish at",
       "advertise": "Show site-wide ads",
+      "advertisePlanHint": "A Standard plan or higher is required to turn off ads on your videos.",
       "channel": "Channel",
       "category": "Category",
       "unselected": "Not selected",
@@ -650,6 +651,7 @@
       "features": {
         "individualAds": "Custom ads",
         "hideGlobalAds": "No site-wide ads",
+        "videoAdsOff": "Turn off video ads",
         "paidContent": "Content sales",
         "longHires": "Post hi-res audio of 1 hour or longer",
         "playlist": "Create playlists",
@@ -670,6 +672,7 @@
           "playlist": "Playlists",
           "individualAds": "Channel ads",
           "hideGlobalAds": "Hide site-wide ads",
+          "videoAdsOff": "Turn off video ads",
           "paidContent": "Sell content",
           "longHires": "Post Hi-Res over 1 hour"
         },
@@ -681,6 +684,7 @@
           "playlist": "Collect your favorite audio into playlists and play them in a row. The Basic plan allows up to 2 playlists, and Standard and above have no limit.",
           "individualAds": "Create ads shown on your own posts. The number you can show depends on your plan.",
           "hideGlobalAds": "Site-wide ads and the ads played before videos are no longer shown.",
+          "videoAdsOff": "Turn off the ads that play on your videos. On the Basic plan and below, ads always play before the video and every 10 minutes.",
           "paidContent": "Sell paid parts of blogs, comics, pictures, and Hi-Res audio. You need to register a payout account, and 15% of sales is charged as a system fee.",
           "longHires": "Also post and sell Hi-Res audio that is 1 hour or longer. On Standard, you can post only tracks under 1 hour."
         }

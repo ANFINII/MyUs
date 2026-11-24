@@ -13,6 +13,7 @@ import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
+import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
@@ -22,6 +23,7 @@ import SelectBox from 'components/parts/Input/SelectBox'
 import Textarea from 'components/parts/Input/Textarea'
 import ToggleCard from 'components/parts/Input/ToggleCard'
 import VStack from 'components/parts/Stack/Vertical'
+import PlanHint from 'components/widgets/PlanHint'
 import style from '../../Form.module.scss'
 
 interface Props {
@@ -36,6 +38,7 @@ export default function VideoCreate(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t } = useTranslation()
+  const { user } = useUser()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const { toast, handleToast } = useToast()
@@ -90,7 +93,8 @@ export default function VideoCreate(props: Props): React.JSX.Element {
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.publish} onClick={handlePublish} />
           <DatePicker label={t('manage.form.publishAt')} name="publishAt" value={datetimeLocal(values.publishAt)} onChange={handlePublishAt} isTime />
-          <ToggleCard label={t('manage.form.advertise')} isActive={values.isAdvertise} onClick={handleAdvertise} />
+          <ToggleCard label={t('manage.form.advertise')} isActive={values.isAdvertise || !user.isVideoAdvertiseOff} disable={!user.isVideoAdvertiseOff} onClick={user.isVideoAdvertiseOff ? handleAdvertise : undefined} />
+          {!user.isVideoAdvertiseOff && <PlanHint text={t('manage.form.advertisePlanHint')} />}
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={values.channelUlid} options={channelOptions} onChange={handleSelect} />
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} required error={error} onChange={handleInput} />

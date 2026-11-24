@@ -1,21 +1,21 @@
 import { useTranslation } from 'react-i18next'
 import IconInfo from 'components/parts/Icon/Info'
 import Link from 'components/parts/Link'
-import style from './SellerHint.module.scss'
+import style from './PlanHint.module.scss'
 
 interface Props {
-  isAvailable: boolean
+  text: string
 }
 
-export default function SellerHint(props: Props): React.JSX.Element {
-  const { isAvailable } = props
+export default function PlanHint(props: Props): React.JSX.Element {
+  const { text } = props
 
   const { t } = useTranslation()
 
   return (
     <div className={style.hint}>
       <IconInfo size="14" className={style.hint_icon} />
-      <span>{isAvailable ? t('manage.form.saleSellerHint') : t('manage.form.salePlanHint')}</span>
+      <span>{text}</span>
       <Link href="/setting/payment" className={style.hint_link}>
         {t('manage.form.saleSetting')}
       </Link>

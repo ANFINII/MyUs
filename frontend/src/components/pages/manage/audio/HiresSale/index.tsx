@@ -18,7 +18,7 @@ import InputFile from 'components/parts/Input/File'
 import ToggleCard from 'components/parts/Input/ToggleCard'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
-import SellerHint from 'components/widgets/SellerHint'
+import PlanHint from 'components/widgets/PlanHint'
 import style from './HiresSale.module.scss'
 
 interface Props {
@@ -92,7 +92,7 @@ export default function HiresSale(props: Props): React.JSX.Element {
   return (
     <>
       <ToggleCard label={t('manage.form.sale')} isActive={isSale} disable={!isSellable || !!hires} onClick={isSellable && !hires ? handleSale : undefined} />
-      {!isSellable && <SellerHint isAvailable={isAvailable} />}
+      {!isSellable && <PlanHint text={isAvailable ? t('manage.form.saleSellerHint') : t('manage.form.salePlanHint')} />}
       {isSale && (
         <VStack gap="4" className={style.hires}>
           <p className={style.hires_title}>{t('manage.hires.title')}</p>

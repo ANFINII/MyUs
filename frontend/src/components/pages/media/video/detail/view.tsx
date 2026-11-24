@@ -26,13 +26,16 @@ export default function VideoDetail(props: Props): React.JSX.Element {
 
   const { toast, handleToast } = useToast()
   const globalAdvertises = useQuery(globalAdvertisesQuery())
-  const [advertise, setAdvertise] = useState<Advertise | null>(detail.isAdvertise && globalAdvertises.data?.isAdvertise ? (globalAdvertises.data.items.find((item) => item.video !== '') ?? null) : null)
+  const videoAdvertise = detail.isAdvertise && globalAdvertises.data?.isAdvertise ? (globalAdvertises.data.items.find((item) => item.video !== '') ?? null) : null
+  const [advertise, setAdvertise] = useState<Advertise | null>(videoAdvertise)
   const [isAutoplay, setIsAutoplay] = useState<boolean>(false)
 
   const handleAdvertiseEnd = () => {
     setAdvertise(null)
     setIsAutoplay(true)
   }
+
+  const renderBreak = videoAdvertise ? (onEnd: () => void) => <AdvertiseVideo item={videoAdvertise} onEnd={onEnd} /> : undefined
 
   return (
     <Main metaTitle="Video" toast={toast}>
@@ -43,7 +46,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
               <AdvertiseVideo item={advertise} onEnd={handleAdvertiseEnd} />
             ) : (
               <Suspense fallback={<ExImage src={image} />}>
-                <VideoPlayer src={video} poster={image} ulid={other.ulid} scene={sceneUrl(video)} autoPlay={isAutoplay} />
+                <VideoPlayer src={video} poster={image} ulid={other.ulid} scene={sceneUrl(video)} autoPlay={isAutoplay} renderBreak={renderBreak} />
               </Suspense>
             )}
           </div>

@@ -47,6 +47,8 @@ import { usePlayer } from './player'
 
 const RESUME_MIN_SECONDS = 10
 const RESUME_SAVE_SECONDS = 5
+const ADVERTISE_BREAK_SECONDS = 600
+const ADVERTISE_BREAK_END_SECONDS = 10
 
 interface Props {
   src: string
@@ -55,17 +57,20 @@ interface Props {
   scene: string
   autoPlay: boolean
   isAdvertise: boolean
+  renderBreak?: (onEnd: () => void) => React.ReactNode
 }
 
 export default function VideoSkin(props: Props): React.JSX.Element {
-  const { src, poster, ulid, scene, autoPlay, isAdvertise } = props
+  const { src, poster, ulid, scene, autoPlay, isAdvertise, renderBreak } = props
 
   const { t } = useTranslation()
   const { user } = useUser()
   const store = usePlayer()
   const duration = usePlayer((s) => s.duration)
   const [resumeTime, setResumeTime] = useState<number>(0)
+  const [isBreak, setIsBreak] = useState<boolean>(false)
   const savedTimeRef = useRef<number>(0)
+  const nextBreakRef = useRef<number>(ADVERTISE_BREAK_SECONDS)
 
   const thumbnails = sceneThumbnails(scene, duration)
 
@@ -87,8 +92,14 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const handleVolumeChange = (e: SyntheticEvent<HTMLVideoElement>) => saveVolume(e.currentTarget.volume)
 
   const handleTimeUpdate = (e: SyntheticEvent<HTMLVideoElement>) => {
-    const current = e.currentTarget.currentTime
+    const media = e.currentTarget
+    const current = media.currentTime
     if (resumeTime > 0 && current >= resumeTime) setResumeTime(0)
+    if (renderBreak && current >= nextBreakRef.current && current < media.duration - ADVERTISE_BREAK_END_SECONDS) {
+      nextBreakRef.current = (Math.floor(current / ADVERTISE_BREAK_SECONDS) + 1) * ADVERTISE_BREAK_SECONDS
+      media.pause()
+      setIsBreak(true)
+    }
     if (Math.abs(current - savedTimeRef.current) < RESUME_SAVE_SECONDS) return
     savedTimeRef.current = current
     if (current >= RESUME_MIN_SECONDS) saveResumeTime(ulid, current)
@@ -104,11 +115,17 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const handleResume = async () => {
     const time = resumeTime
     setResumeTime(0)
+    nextBreakRef.current = (Math.floor(time / ADVERTISE_BREAK_SECONDS) + 1) * ADVERTISE_BREAK_SECONDS
     await store.seek(time)
     await store.play()
   }
 
   const handleResumeClose = () => setResumeTime(0)
+
+  const handleBreakEnd = async () => {
+    setIsBreak(false)
+    await store.play()
+  }
 
   return (
     <Container ref={handleContainer} className={style.player} style={{ '--bar-color': barColorMap[user.barColor] } as React.CSSProperties}>
@@ -129,6 +146,8 @@ export default function VideoSkin(props: Props): React.JSX.Element {
       />
 
       <BufferingIndicator className={style.buffering} />
+
+      {isBreak && renderBreak && <div className={style.break}>{renderBreak(handleBreakEnd)}</div>}
 
       <PlayButton className={style.big_play} render={(props) => <button {...props} />} />
 
