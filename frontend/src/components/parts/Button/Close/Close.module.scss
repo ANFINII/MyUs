@@ -16,23 +16,23 @@
   }
 
   &.xs {
-    width: 18px;
-    height: 18px;
-  }
-
-  &.s {
     width: 20px;
     height: 20px;
   }
 
+  &.s {
+    width: 24px;
+    height: 24px;
+  }
+
   &.m {
-    width: 33px;
-    height: 33px;
+    width: 32px;
+    height: 32px;
   }
 
   &.l {
-    width: 24px;
-    height: 24px;
+    width: 34px;
+    height: 34px;
   }
 
   &.xl {
@@ -41,7 +41,7 @@
   }
 
   &.thin svg path {
-    stroke-width: 1px;
+    stroke-width: 1.2px;
   }
 
   &:hover {

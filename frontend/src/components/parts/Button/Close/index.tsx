@@ -6,7 +6,7 @@ import style from './Close.module.scss'
 type CloseSize = 'xs' | 's' | 'm' | 'l' | 'xl'
 type CloseWeight = 'thin' | 'regular'
 
-const ICON_SIZE: Record<CloseSize, string> = { xs: '10', s: '12', m: '14', l: '16', xl: '32' }
+const ICON_SIZE: Record<CloseSize, string> = { xs: '10', s: '12', m: '14', l: '16', xl: '28' }
 
 interface Props {
   title?: string

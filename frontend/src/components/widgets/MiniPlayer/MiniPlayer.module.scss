@@ -43,8 +43,8 @@
     justify-content: center;
     align-items: center;
     flex-shrink: 0;
-    width: 24px;
-    height: 24px;
+    width: 34px;
+    height: 34px;
     padding: 0;
     color: rgb(220, 220, 220);
     border: none;
@@ -60,6 +60,17 @@
 
     &.active {
       color: rgb(80, 200, 120);
+    }
+
+    svg path {
+      stroke: currentColor;
+      stroke-linejoin: round;
+      stroke-width: 0.2px;
+      vector-effect: non-scaling-stroke;
+    }
+
+    &.shuffle svg path {
+      stroke-width: 0.25px;
     }
   }
 
