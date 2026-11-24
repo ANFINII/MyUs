@@ -36,4 +36,27 @@
       margin: 0 8px 3px 0;
     }
   }
+
+  .label {
+    align-self: flex-start;
+    flex-shrink: 0;
+    padding: 0 6px;
+    font-size: 11px;
+    line-height: 18px;
+    color: rgb(95, 105, 120);
+    border: 1px solid rgb(180, 190, 205);
+    border-radius: 4px;
+  }
+
+  &.labeled {
+    .thumbnail {
+      width: 96px;
+      min-width: 96px;
+      height: 54px;
+    }
+
+    .content {
+      flex: 1;
+    }
+  }
 }

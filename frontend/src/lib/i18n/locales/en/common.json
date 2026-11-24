@@ -811,10 +811,9 @@
     "close": "Close"
   },
   "advertise": {
-    "title": "Ads",
-    "channel": "Channel ads",
-    "global": "MyUs ads",
     "badge": "Ad",
+    "globalLabel": "PR",
+    "channelLabel": "CH PR",
     "skipIn": "You can skip in {{count}}s",
     "skip": "Skip ad",
     "mute": "Mute",
