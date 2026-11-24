@@ -3,13 +3,13 @@ import { useRouter } from 'components/hooks/useRouter'
 
 interface Props {
   href: string
-  isNewTab?: boolean
   className?: string
+  isNewTab?: boolean
   children: React.ReactNode
 }
 
 export default function Link(props: Props): React.JSX.Element {
-  const { href, isNewTab = false, className, children } = props
+  const { href, className, isNewTab = false, children } = props
 
   const router = useRouter()
   const fullHref = router.locale && href.startsWith('/') ? `/${router.locale}${href}` : href
