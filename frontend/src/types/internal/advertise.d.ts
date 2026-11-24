@@ -38,8 +38,9 @@ export interface Advertise {
 }
 
 export interface AdvertiseList {
-  items: Advertise[]
   total: number
+  isAdvertise: boolean
+  items: Advertise[]
 }
 
 export interface AdvertiseSearchParams {

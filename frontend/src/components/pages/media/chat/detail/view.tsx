@@ -75,7 +75,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const messageAreaRef = useRef<HTMLDivElement>(null)
   const globalAdvertises = useQuery(globalAdvertisesQuery())
   const [isModal, setIsModal] = useState<boolean>(false)
-  const [isContent, setIsContent] = useState<boolean>((globalAdvertises.data?.items.length ?? 0) > 0)
+  const [isContent, setIsContent] = useState<boolean>(!!globalAdvertises.data?.isAdvertise && globalAdvertises.data.items.length > 0)
   const [isContentExpand, setIsContentExpand] = useState<boolean>(false)
   const [formState, setFormState] = useState<ChatDetailState>(initFormState)
 
