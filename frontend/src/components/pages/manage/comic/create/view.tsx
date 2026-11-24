@@ -86,7 +86,7 @@ export default function ComicCreate(props: Props): React.JSX.Element {
     <HStack gap="4">
       <Button color="purple" size="s" name={t('manage.button.preview')} onClick={handleModal} />
       <Button color="green" size="s" name={t('manage.button.create')} loading={loading} onClick={handleForm} />
-      <Button color="blue" size="s" name={t('action.cancel')} onClick={handleBack} />
+      <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
     </HStack>
   )
 

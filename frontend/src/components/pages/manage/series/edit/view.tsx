@@ -77,7 +77,7 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
   const button = (
     <HStack gap="4">
       <Button color="green" size="s" name={t('manage.button.save')} loading={loading} disabled={title.trim() === ''} onClick={handleSave} />
-      <Button color="blue" size="s" name={t('action.cancel')} onClick={handleBack} />
+      <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
     </HStack>
   )
 
