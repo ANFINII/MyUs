@@ -48,6 +48,7 @@ export interface MediaDetail {
   read: number
   like: number
   publish: boolean
+  publishAt: Date
   created: Date
   updated: Date
   channel: Channel

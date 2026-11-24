@@ -40,6 +40,7 @@ class MediaDetailDTO:
     read: int
     like: int
     publish: bool
+    publish_at: datetime
     created: datetime
     updated: datetime
     channel: ChannelData

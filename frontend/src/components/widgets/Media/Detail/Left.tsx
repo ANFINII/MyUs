@@ -48,7 +48,7 @@ interface Props {
     content: string
     read: number
     like: number
-    created: Date
+    publishAt: Date
     comments: Comment[]
     hashtags: Hashtag[]
     channel: Channel
@@ -60,7 +60,7 @@ interface Props {
 
 export default function MediaDetailLeft(props: Props): React.JSX.Element {
   const { media, handleToast } = props
-  const { title, content, read, created, channel, mediaUser } = media
+  const { title, content, read, publishAt, channel, mediaUser } = media
 
   const initFormState = {
     isLike: mediaUser.isLike,
@@ -135,7 +135,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
         <VStack gap="4">
           <h1 title={title}>{title}</h1>
 
-          <time className={style.media_detail_aria_1}>{formatDatetime(created)}</time>
+          <time className={style.media_detail_aria_1}>{formatDatetime(publishAt)}</time>
 
           <div className={style.media_detail_aria_2}>
             <CountRead read={read} />
