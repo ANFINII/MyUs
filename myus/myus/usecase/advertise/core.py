@@ -60,7 +60,8 @@ def get_user_advertises(user_ulid: str) -> Result[list[AdvertiseData], FatalErro
 
 
 @Result.shield_exception()
-def get_global_advertises(user_id: int | None) -> Result[tuple[list[AdvertiseData], dict[int, AuthorDTO]], FatalError]:
+def get_global_advertises(user_id: int | None) -> Result[tuple[list[AdvertiseData], dict[int, AuthorDTO], bool], FatalError]:
+    is_advertise = True
     if user_id is not None:
         user_ret = get_user_data(user_id=user_id)
         if user_ret.is_err:
@@ -69,7 +70,7 @@ def get_global_advertises(user_id: int | None) -> Result[tuple[list[AdvertiseDat
         user = user_ret.ok_value
         plan = get_plan(user.user_plan.plan) if user is not None else None
         if user is not None and plan is not None and plan.is_hide_global_advertise and not user.mypage.is_advertise:
-            return Result.ok(([], {}))
+            is_advertise = False
 
     today = timezone.localdate()
     repo = injector.get(AdvertiseInterface)
@@ -79,7 +80,7 @@ def get_global_advertises(user_id: int | None) -> Result[tuple[list[AdvertiseDat
 
     ids = ids_ret.ok_value
     if len(ids) == 0:
-        return Result.ok(([], {}))
+        return Result.ok(([], {}, is_advertise))
 
     objs_ret = repo.bulk_get(ids)
     if objs_ret.is_err:
@@ -93,7 +94,7 @@ def get_global_advertises(user_id: int | None) -> Result[tuple[list[AdvertiseDat
 
     author_map = author_map_ret.ok_value
     data = [replace(a, image=create_url(a.image), video=create_url(a.video)) for a in picked]
-    return Result.ok((data, author_map))
+    return Result.ok((data, author_map, is_advertise))
 
 
 @Result.shield_exception()
