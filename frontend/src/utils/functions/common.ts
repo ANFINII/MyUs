@@ -6,6 +6,8 @@ import { HomeSort } from 'utils/constants/enum'
 export const PAGE_SIZE = 50
 export const MEDIA_TITLE_MAX = 100
 
+export const searchPathname = (pathname: string): string => pathname.match(/^\/media\/[^/]+/)?.[0] ?? pathname
+
 export const searchParams = (query: ParsedUrlQuery): { search?: string } => ({
   search: typeof query.search === 'string' && query.search ? query.search : undefined,
 })

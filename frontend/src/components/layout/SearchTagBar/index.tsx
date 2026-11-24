@@ -4,8 +4,10 @@ import { errorMessage } from 'lib/error'
 import { SearchTagOut } from 'types/internal/user'
 import { getSearchTag, putSearchTag } from 'api/internal/user'
 import { FetchError } from 'utils/constants/enum'
+import { searchPathname } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { useDragSort } from 'components/hooks/useDragSort'
+import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import ButtonClose from 'components/parts/Button/Close'
@@ -19,6 +21,7 @@ import Toast from 'components/parts/Toast'
 import styles from './SearchTagBar.module.scss'
 
 export default function SearchTagBar(): React.JSX.Element {
+  const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
   const { toast, handleToast } = useToast()
@@ -121,7 +124,7 @@ export default function SearchTagBar(): React.JSX.Element {
                       </div>
                     ))
                   : visibleTags.map((tag) => (
-                      <Link key={tag.sequence} href={`?search=${encodeURIComponent(tag.name)}`}>
+                      <Link key={tag.sequence} href={`${searchPathname(router.pathname)}?search=${encodeURIComponent(tag.name)}`}>
                         {tag.name}
                       </Link>
                     ))}
