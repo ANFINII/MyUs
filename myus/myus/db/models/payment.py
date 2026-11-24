@@ -198,7 +198,6 @@ class Product(models.Model):
     object_id    = models.BigIntegerField()
     price        = models.IntegerField()
     currency     = models.CharField(max_length=3, choices=CURRENCY_CHOICES)
-    access_days  = models.IntegerField(blank=True, null=True)
 
     def __str__(self):
         return f"{self.product_type}:{self.object_id}"

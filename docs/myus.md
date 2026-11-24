@@ -310,7 +310,7 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
   - 買う：`POST /payment/checkout/product` に `product.ulid` を送る（「Product」の節）
 
 #### Product
-- 売る物の共通の表。売る人（`seller`）・種類（`product_type`：`Blog`・`Hires`・`Comic`・`Picture`）・売る物の ID（`object_id`：記事の id・オーディオの id・漫画の id・画像の id）・値段（`price`・`currency`）・使える日数（`access_days`）を持つ。種類と売る物の ID の組で一意。行があれば販売中。`access_days` が空なら、買ったものはずっと使える
+- 売る物の共通の表。売る人（`seller`）・種類（`product_type`：`Blog`・`Hires`・`Comic`・`Picture`）・売る物の ID（`object_id`：記事の id・オーディオの id・漫画の id・画像の id）・値段（`price`・`currency`）を持つ。種類と売る物の ID の組で一意。行があれば販売中
 - 売る物の中身は種類ごとの表に置く。記事の有料部分は `Blog.paid_text`、ハイレゾのファイルは `Hires.file`、画像は `PictureImage.image`
 - 売る物を増やすときは、`ProductType` に値を足し、`product_media_type`（`utils/functions/map.py`）と値段の範囲（`domain/payment/product/validation.py`）に1か所ずつ足す。表・checkout・webhook は変えない
 - 買う（`POST /payment/checkout/product`・`create_product_checkout`）：`Product` があり、売る物が公開中で、自分が売る物でなく、今使える購入が無く、売る人の口座が使えるときだけ決済の画面を作る。Stripe の destination charge で、売上は売る人の口座に送り、MyUs は利用料として値段の 15%（`PLATFORM_FEE_RATE`）を取る。決済が終わると売る物の詳細に戻る
@@ -318,7 +318,7 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 
 #### Purchase
 - 誰がどの `Product` を、どの取引で買ったか。`Product` に FK（PROTECT）を張る。取引で一意。`checkout.session.completed` の反映で作り、返金されたら消す
-- 使える期限（`expires_at`）は、`Product.access_days` があれば支払った日時にその日数を足して決める。空ならずっと使える
+- 使える期限（`expires_at`）が空なら、買ったものはずっと使える。期限を入れるのは、期限つきで売る物だけ
 - 同じ人が同じ商品を何度も買える。期限が切れたら買い直せる。webhook の二重の反映は、取引ごとに1つの購入で防ぐ
 - その人が今使えるかを確かめるとき（`get_purchase_ids_data` に `user_id` を渡したとき）は、期限が切れていない購入だけを見る。販売をやめる・削除するときの「買った人がいるか」は、期限に関係なく、一度でも買われていれば止める
 

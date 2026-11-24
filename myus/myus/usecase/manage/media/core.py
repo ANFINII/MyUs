@@ -371,7 +371,6 @@ def update_manage_hires(user_id: int, ulid: str, price: int, hires: UploadedFile
         product_type=ProductType.HIRES,
         object_id=obj.id,
         price=Money(amount=price, currency=currency),
-        access_days=None,
     )
     save_ret = atomic_result(lambda: save_hires_data(replace(obj, hires=save_data), save_product))
     if save_ret.is_err:
@@ -524,7 +523,6 @@ def update_manage_blog(user_id: int, ulid: str, input: BlogUpdateDTO, image: Upl
             product_type=ProductType.BLOG,
             object_id=obj.id,
             price=Money(amount=input.price, currency=currency),
-            access_days=None,
         )
 
     update_data = replace(obj, title=input.title, content=input.content, richtext=input.richtext, paid_text=input.paid_text, publish=input.publish, publish_at=input.publish_at, is_promotion=input.is_promotion)
@@ -692,7 +690,6 @@ def update_manage_comic(user_id: int, ulid: str, input: ComicUpdateDTO, image: U
             product_type=ProductType.COMIC,
             object_id=obj.id,
             price=Money(amount=input.price, currency=currency),
-            access_days=None,
         )
 
     new_paths = [save_upload(p, ImageUpload.COMIC_PAGE, obj.channel.ulid) for p in new_pages]
@@ -865,7 +862,6 @@ def update_manage_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_
             product_type=ProductType.PICTURE,
             object_id=obj.id,
             price=Money(amount=input.price, currency=currency),
-            access_days=None,
         )
 
     uploaded_images = [convert_picture_upload(save_picture_upload(i, obj.channel.ulid)) for i in new_images]

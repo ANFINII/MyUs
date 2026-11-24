@@ -14,7 +14,6 @@ def convert_data(obj: Product) -> ProductData:
         product_type=ProductType(obj.product_type),
         object_id=obj.object_id,
         price=Money(amount=obj.price, currency=Currency(obj.currency)),
-        access_days=obj.access_days,
     )
 
 
@@ -27,5 +26,4 @@ def marshal_data(data: ProductData) -> Product:
         object_id=data.object_id,
         price=data.price.amount,
         currency=data.price.currency,
-        access_days=data.access_days,
     )

@@ -11,4 +11,3 @@ class ProductData:
     product_type: ProductType
     object_id: int
     price: Money
-    access_days: int | None
