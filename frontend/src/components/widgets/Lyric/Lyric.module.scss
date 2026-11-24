@@ -24,25 +24,6 @@
       font-weight: 700;
       color: rgba(255, 255, 255, 0.7);
     }
-
-    .expand_button {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 35px;
-      height: 35px;
-      padding: 0;
-      color: rgb(255, 255, 255);
-      border: 0;
-      border-radius: 5px;
-      background: transparent;
-      transition: background 0.2s;
-      cursor: pointer;
-
-      &:hover {
-        background: rgba(255, 255, 255, 0.1);
-      }
-    }
   }
 
   .body {

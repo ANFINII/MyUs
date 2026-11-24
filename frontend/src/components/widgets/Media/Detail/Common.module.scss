@@ -33,6 +33,9 @@
   /* コンテンツ説明 */
   .content_detail_aria {
     height: 104px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    background: rgb(240, 240, 240);
     overflow-y: scroll;
 
     &.active {
@@ -42,12 +45,9 @@
   }
 
   .content_detail_p1 {
-    padding: 10px 15px;
     margin: 10px 0 0 56px;
     font-size: 14px;
     white-space: pre-wrap;
-    border-radius: 10px;
-    background: rgb(240, 240, 240);
   }
 
   .content_detail_p2 {

@@ -2,8 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import cx from 'utils/functions/cx'
 import { activeLyricIndex, parseLyric } from 'utils/functions/media/audio'
-import IconCollapse from 'components/parts/Icon/Collapse'
-import IconExpand from 'components/parts/Icon/Expand'
+import ButtonExpand from 'components/parts/Button/Expand'
 import style from './Lyric.module.scss'
 
 const LOOKAHEAD_SECONDS = 0.15
@@ -58,9 +57,7 @@ export default function Lyric(props: Props): React.JSX.Element {
       {onExpand && (
         <div className={style.header}>
           <span className={style.title}>{t('media.audio.lyric')}</span>
-          <button type="button" aria-label={isExpand ? t('view.collapse') : t('view.expand')} title={isExpand ? t('view.collapse') : t('view.expand')} className={style.expand_button} onClick={onExpand}>
-            {isExpand ? <IconCollapse size="20" /> : <IconExpand size="20" />}
-          </button>
+          <ButtonExpand title={isExpand ? t('view.collapse') : t('view.expand')} size="l" isExpand={isExpand} isDark onClick={onExpand} />
         </div>
       )}
       <div ref={boxRef} className={style.body} onWheel={handleUserScroll} onTouchMove={handleUserScroll}>
