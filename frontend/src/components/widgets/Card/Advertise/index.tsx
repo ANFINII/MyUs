@@ -1,5 +1,6 @@
 import { Advertise } from 'types/internal/advertise'
 import { postAdvertiseRead } from 'api/internal/advertise'
+import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
 import { isHttpsUrl } from 'utils/functions/validation'
 import ExImage from 'components/parts/ExImage'
@@ -10,16 +11,18 @@ import style from './Advertise.module.scss'
 
 interface Props {
   item: Advertise
+  name?: string
+  label?: string
 }
 
 export default function AdvertiseCard(props: Props): React.JSX.Element {
-  const { item } = props
+  const { item, name = '', label = '' } = props
   const { ulid, url, title, image, video, read } = item
 
   const handleRead = () => postAdvertiseRead(ulid)
 
   return (
-    <article className={style.card}>
+    <article className={cx(style.card, label !== '' && style.labeled)}>
       <a href={isHttpsUrl(url) ? url : undefined} target="_blank" rel="noopener noreferrer" className={style.link} onClick={handleRead}>
         <HStack gap="4">
           {video ? (
@@ -31,11 +34,13 @@ export default function AdvertiseCard(props: Props): React.JSX.Element {
             <div title={title} className={style.title}>
               {title}
             </div>
+            {name !== '' && <div className={style.name}>{name}</div>}
             <div className={style.font}>
               <IconCaret size="14" className={style.margin} />
               {formatCount(read)}
             </div>
           </VStack>
+          {label !== '' && <span className={style.label}>{label}</span>}
         </HStack>
       </a>
     </article>

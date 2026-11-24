@@ -17,11 +17,22 @@
     .title {
       display: -webkit-box;
       -webkit-box-orient: vertical;
+      height: 2.9em;
       font-size: 14px;
-      word-break: break-all;
+      font-weight: 500;
+      line-height: 1.45;
+      word-break: auto-phrase;
       -webkit-line-clamp: 2;
       line-clamp: 2;
-      color: rgb(3, 3, 3);
+      color: rgb(5, 10, 40);
+      overflow: hidden;
+    }
+
+    .name {
+      font-size: 12px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: rgb(35, 40, 60);
       overflow: hidden;
     }
 
@@ -34,6 +45,23 @@
 
     .margin {
       margin: 0 8px 3px 0;
+    }
+  }
+
+  .label {
+    align-self: flex-start;
+    flex-shrink: 0;
+    padding: 0 6px;
+    font-size: 11px;
+    line-height: 18px;
+    color: rgb(95, 105, 120);
+    border: 1px solid rgb(180, 190, 205);
+    border-radius: 4px;
+  }
+
+  &.labeled {
+    .content {
+      flex: 1;
     }
   }
 }

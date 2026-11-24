@@ -1,3 +1,4 @@
+import { Author } from 'types/internal/user'
 import { AdvertiseType } from 'utils/constants/enum'
 
 export interface AdvertiseIn {
@@ -33,6 +34,7 @@ export interface Advertise {
   publish: boolean
   created: Date
   updated: Date
+  author: Author | null
 }
 
 export interface AdvertiseList {
