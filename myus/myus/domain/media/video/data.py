@@ -15,11 +15,11 @@ class VideoData:
     video: str
     convert: str
     encode_status: EncodeStatus
+    is_advertise: bool
     read: int
     like: int
     publish: bool
     publish_at: datetime
-    is_advertise: bool
     created: datetime
     updated: datetime
     category_ulid: str
