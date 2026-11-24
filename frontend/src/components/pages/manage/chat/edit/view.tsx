@@ -71,7 +71,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   const button = (
     <HStack gap="4">
       <Button color="green" size="s" name={t('manage.button.save')} loading={loading} onClick={handleForm} />
-      <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
+      <Button color="blue" size="s" name={t('action.cancel')} onClick={handleBack} />
     </HStack>
   )
 
