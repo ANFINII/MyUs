@@ -31,7 +31,7 @@ export default function Advertise(props: Props): React.JSX.Element {
   if (items.length === 0 && globalItems.length === 0) return <></>
 
   return (
-    <VStack gap="4" className={className}>
+    <VStack gap="10" className={className}>
       {globalItems.map((item) =>
         isLarge ? (
           <AdvertiseLargeCard key={item.ulid} item={item} name={item.author?.nickname ?? ''} label={t('advertise.globalLabel')} isOpen={isGlobalOpen} onToggle={handleGlobalOpen} />
