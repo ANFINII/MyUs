@@ -27,19 +27,10 @@ export enum GenderType {
 
 export enum PlayerColor {
   Default = 'Default',
-  Teal = 'Teal',
-  Ocean = 'Ocean',
-  Turquoise = 'Turquoise',
-  DeepTeal = 'DeepTeal',
-  TealGradient = 'TealGradient',
-  Jade = 'Jade',
   Black = 'Black',
-  Aurora = 'Aurora',
-  AuroraReverse = 'AuroraReverse',
   Blue = 'Blue',
   Purple = 'Purple',
   Sky = 'Sky',
-  Cobalt = 'Cobalt',
 }
 
 export enum BarColor {

@@ -5,10 +5,9 @@
   height: 2.5em;
   text-shadow: 1px 1px 0 rgb(0, 0, 0);
   color: rgb(255, 255, 255);
-  border: 1px solid transparent;
+  border: 1px solid var(--player-color);
   border-radius: 5px;
   background: var(--player-color);
-  background-origin: border-box;
   z-index: 40;
   -webkit-tap-highlight-color: transparent;
 

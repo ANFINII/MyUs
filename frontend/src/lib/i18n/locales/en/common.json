@@ -584,19 +584,10 @@
       "advertise": "Site-wide ads",
       "playerColors": {
         "Default": "Default",
-        "Teal": "Teal",
-        "Ocean": "Ocean",
-        "Turquoise": "Turquoise",
-        "DeepTeal": "Deep teal",
-        "TealGradient": "Teal gradient",
-        "Jade": "Header teal",
         "Black": "Black",
-        "Aurora": "Header gradient",
-        "AuroraReverse": "Reversed header gradient",
         "Blue": "Blue",
         "Purple": "Purple",
-        "Sky": "Sky blue",
-        "Cobalt": "Cobalt"
+        "Sky": "Sky blue"
       },
       "barColors": {
         "Default": "Default",

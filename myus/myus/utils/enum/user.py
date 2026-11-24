@@ -17,19 +17,10 @@ class PlanName(str, Enum):
 
 class PlayerColor(str, Enum):
     DEFAULT = "Default"
-    TEAL = "Teal"
-    OCEAN = "Ocean"
-    TURQUOISE = "Turquoise"
-    DEEP_TEAL = "DeepTeal"
-    TEAL_GRADIENT = "TealGradient"
-    JADE = "Jade"
     BLACK = "Black"
-    AURORA = "Aurora"
-    AURORA_REVERSE = "AuroraReverse"
     BLUE = "Blue"
     PURPLE = "Purple"
     SKY = "Sky"
-    COBALT = "Cobalt"
 
 
 class BarColor(str, Enum):

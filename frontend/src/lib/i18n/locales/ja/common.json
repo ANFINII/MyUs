@@ -577,19 +577,10 @@
       "advertise": "全体広告",
       "playerColors": {
         "Default": "デフォルト",
-        "Teal": "青緑",
-        "Ocean": "青寄りの青緑",
-        "Turquoise": "緑寄りの青緑",
-        "DeepTeal": "深い青緑",
-        "TealGradient": "青緑のグラデーション",
-        "Jade": "ヘッダーの青緑",
         "Black": "黒",
-        "Aurora": "ヘッダーのグラデーション",
-        "AuroraReverse": "ヘッダーのグラデーションの逆",
         "Blue": "青",
         "Purple": "紫",
-        "Sky": "空の青",
-        "Cobalt": "濃い青"
+        "Sky": "空の青"
       },
       "barColors": {
         "Default": "デフォルト",
