@@ -1,12 +1,15 @@
 from typing import Annotated
 from pydantic import BaseModel, Field
 from myus.utils.enum.media import MediaType
+from myus.utils.enum.user import PlayerColor, BarColor
 
 
 class UserOut(BaseModel):
     avatar: str
     ulid: str
     nickname: str
+    player_color: PlayerColor
+    bar_color: BarColor
     is_active: bool
     is_staff: bool
 

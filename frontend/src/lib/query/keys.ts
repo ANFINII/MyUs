@@ -36,6 +36,7 @@ export const queryKeys = {
   settingProfile: ['setting', 'profile'] as const,
   settingMypage: ['setting', 'mypage'] as const,
   settingNotification: ['setting', 'notification'] as const,
+  settingCustom: ['setting', 'custom'] as const,
   paymentSubscription: ['payment', 'subscription'] as const,
   paymentPlans: ['payment', 'plans'] as const,
   paymentSeller: ['payment', 'seller'] as const,

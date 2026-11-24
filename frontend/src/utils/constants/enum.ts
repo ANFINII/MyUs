@@ -25,6 +25,29 @@ export enum GenderType {
   Secret = 'Secret',
 }
 
+export enum PlayerColor {
+  Cyan = 'Cyan',
+  Teal = 'Teal',
+  Ocean = 'Ocean',
+  Turquoise = 'Turquoise',
+  DeepTeal = 'DeepTeal',
+  TealGradient = 'TealGradient',
+  Jade = 'Jade',
+  Black = 'Black',
+  Aurora = 'Aurora',
+  AuroraReverse = 'AuroraReverse',
+  Blue = 'Blue',
+  Purple = 'Purple',
+  Sky = 'Sky',
+  Cobalt = 'Cobalt',
+}
+
+export enum BarColor {
+  Sky = 'Sky',
+  Cyan = 'Cyan',
+  Aurora = 'Aurora',
+}
+
 export enum Currency {
   Jpy = 'JPY',
   Usd = 'USD',

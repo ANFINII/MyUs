@@ -1,10 +1,11 @@
 import pytest
 from collections.abc import Callable
 from datetime import date
-from myus.db.models.user import MyPage, Profile, User, UserNotification, UserPlan
+from myus.db.models.user import MyPage, Profile, User, UserCustom, UserNotification, UserPlan
 from myus.domain.payment.provider.interface import PaymentInterface
 from myus.injectors.container import injector
 from myus.utils.enum.payment import PaymentProvider
+from myus.utils.enum.user import PlayerColor, BarColor
 from tests.fakes import FakePayment
 
 
@@ -20,6 +21,7 @@ def make_user(db: None) -> Callable[[str], User]:
         Profile.objects.create(user=user, last_name="last", first_name="first", birthday=date(2000, 1, 1))
         MyPage.objects.create(user=user, content="")
         UserNotification.objects.create(user=user)
+        UserCustom.objects.create(user=user, player_color=PlayerColor.CYAN, bar_color=BarColor.SKY)
         UserPlan.objects.create(user=user)
         saved_user: User = User.objects.get(id=user.id)
         return saved_user

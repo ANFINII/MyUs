@@ -331,6 +331,7 @@
   "profileMenu": {
     "account": "Account",
     "mypage": "My page",
+    "custom": "Custom",
     "payment": "Plans",
     "withdrawal": "Delete account",
     "login": "Log in",
@@ -580,6 +581,33 @@
       "title": "Notification settings",
       "description": "Choose notifications, such as new posts from users you follow",
       "item": "{{name}} notifications"
+    },
+    "custom": {
+      "title": "Custom settings",
+      "description": "Set how things look for you, such as the player color and the video progress bar color",
+      "playerColor": "Player color",
+      "barColor": "Video progress bar color",
+      "playerColors": {
+        "Cyan": "Bright teal",
+        "Teal": "Teal",
+        "Ocean": "Ocean",
+        "Turquoise": "Turquoise",
+        "DeepTeal": "Deep teal",
+        "TealGradient": "Teal gradient",
+        "Jade": "Header teal",
+        "Black": "Black",
+        "Aurora": "Header gradient",
+        "AuroraReverse": "Reversed header gradient",
+        "Blue": "Blue",
+        "Purple": "Purple",
+        "Sky": "Sky blue",
+        "Cobalt": "Cobalt"
+      },
+      "barColors": {
+        "Sky": "Sky blue",
+        "Cyan": "Bright teal",
+        "Aurora": "Header gradient"
+      }
     },
     "payment": {
       "title": "Plans",

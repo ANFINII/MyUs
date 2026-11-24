@@ -1,0 +1,35 @@
+.colors {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.swatch {
+  width: 40px;
+  height: 25px;
+  padding: 0;
+  border: 2px solid rgb(255, 255, 255);
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px rgb(210, 215, 225);
+  transition: box-shadow 0.2s;
+  cursor: pointer;
+
+  &:hover {
+    box-shadow: 0 0 0 1px rgb(140, 150, 170);
+  }
+
+  &.active {
+    box-shadow: 0 0 0 2px rgb(0, 100, 255);
+  }
+}
+
+.name {
+  font-size: 13px;
+  color: rgb(100, 100, 100);
+}

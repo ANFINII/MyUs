@@ -1,9 +1,11 @@
 import { useRef, useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RepeatMode } from 'types/internal/media/common'
+import { playerColorMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
 import { formatTime } from 'utils/functions/datetime'
 import { SKIP_SECONDS, gainVolume, getVolume, saveVolume } from 'utils/functions/media/common'
+import { useUser } from 'components/hooks/useUser'
 import IconRepeat from 'components/parts/Icon/Repeat'
 import IconSkip from 'components/parts/Icon/Skip'
 import style from './AudioPlayer.module.scss'
@@ -28,6 +30,7 @@ export default function AudioPlayer(props: Props): React.JSX.Element {
   const { src, gain = 0, playbackRate = 1, autoPlay = false, isVolumeInline = false, repeat = 'off', audioRef: sharedAudioRef, className, onEnded, onRepeat, onTimeUpdate } = props
 
   const { t } = useTranslation()
+  const { user } = useUser()
   const audioRef = useRef<HTMLAudioElement>(null)
   const barRef = useRef<HTMLDivElement>(null)
   const volumeTrackRef = useRef<HTMLDivElement>(null)
@@ -182,7 +185,10 @@ export default function AudioPlayer(props: Props): React.JSX.Element {
   const playedPercent = duration ? (currentTime / duration) * 100 : 0
 
   return (
-    <div className={cx(style.player, isPlaying && style.playing, isMuted && style.muted, isVolumeInline && style.volume_inline, isVolumeOpen && style.volume_open, className)}>
+    <div
+      className={cx(style.player, isPlaying && style.playing, isMuted && style.muted, isVolumeInline && style.volume_inline, isVolumeOpen && style.volume_open, className)}
+      style={{ '--player-color': playerColorMap[user.playerColor] } as React.CSSProperties}
+    >
       <div className={style.playpause} onClick={handlePlayPause}>
         <span className={style.icon} />
       </div>

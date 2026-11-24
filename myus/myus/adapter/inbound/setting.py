@@ -1,15 +1,15 @@
 from typing import assert_never
 from ninja import File, Form, Router, UploadedFile
 from django.http import HttpRequest
-from myus.usecase.dto.user import SettingMyPageDTO, SettingNotificationDTO, SettingProfileDTO
-from myus.usecase.user.core import get_user_data, update_mypage, update_notification, update_profile
+from myus.usecase.dto.user import SettingCustomDTO, SettingMyPageDTO, SettingNotificationDTO, SettingProfileDTO
+from myus.usecase.user.core import get_user_data, update_custom, update_mypage, update_notification, update_profile
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError, ValidationError
 from myus.utils.functions.common import create_url
 from myus.utils.functions.validation import has_birthday, has_email, has_number, has_phone, has_postal_code, has_username
 from .auth import auth_check
 from .schema.common import ErrorOut, ErrorType, SuccessOut
-from .schema.setting import SettingMyPageIn, SettingMyPageOut, SettingNotificationIn, SettingNotificationOut, SettingProfileIn, SettingProfileOut
+from .schema.setting import SettingCustomIn, SettingCustomOut, SettingMyPageIn, SettingMyPageOut, SettingNotificationIn, SettingNotificationOut, SettingProfileIn, SettingProfileOut
 
 
 class SettingProfileAPI:
@@ -233,6 +233,69 @@ class SettingNotificationAPI:
 
         dto = SettingNotificationDTO(**input.model_dump())
         update_ret = update_notification(user_id, dto)
+        if update_ret.is_err:
+            message = update_ret.err_value.message
+            match update_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(update_ret.err_value)
+
+        return 200, SuccessOut(message="OK")
+
+
+class SettingCustomAPI:
+    """カスタム設定API"""
+
+    router = Router()
+
+    @staticmethod
+    @router.get("", response={200: SettingCustomOut, 400: ErrorOut, 500: ErrorOut})
+    def get(request: HttpRequest):
+        log.info("request")
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        user_data_ret = get_user_data(user_id=user_id)
+        if user_data_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_data = user_data_ret.ok_value
+        if user_data is None:
+            return 400, ErrorOut(type=ErrorType.NOT_FOUND, message="error.userNotFound")
+
+        custom = user_data.custom
+
+        data = SettingCustomOut(
+            player_color=custom.player_color,
+            bar_color=custom.bar_color,
+        )
+
+        return 200, data
+
+    @staticmethod
+    @router.put("", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
+    def put(request: HttpRequest, input: SettingCustomIn):
+        log.info("request", input=input)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        dto = SettingCustomDTO(**input.model_dump())
+        update_ret = update_custom(user_id, dto)
         if update_ret.is_err:
             message = update_ret.err_value.message
             match update_ret.err_value:

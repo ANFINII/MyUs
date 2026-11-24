@@ -33,6 +33,7 @@ export const apiUserPageAdvertise = (ulid: string) => base + `/user/userpage/${u
 export const apiSettingProfile = base + '/setting/profile'
 export const apiSettingMypage = base + '/setting/mypage'
 export const apiSettingNotification = base + '/setting/notification'
+export const apiSettingCustom = base + '/setting/custom'
 
 // Payment
 export const apiPaymentSubscription = base + '/payment/subscription'

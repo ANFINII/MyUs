@@ -1,9 +1,11 @@
-import { Country, GenderType, MediaType, NotificationObjectType, NotificationType } from 'utils/constants/enum'
+import { BarColor, Country, GenderType, MediaType, NotificationObjectType, NotificationType, PlayerColor } from 'utils/constants/enum'
 
 export interface UserMe {
   avatar: string
   ulid: string
   nickname: string
+  playerColor: PlayerColor
+  barColor: BarColor
   isActive: boolean
   isStaff: boolean
 }
@@ -169,3 +171,11 @@ export interface UserNotification {
 
 export type UserNotificationIn = UserNotification
 export type UserNotificationOut = UserNotification
+
+export interface UserCustom {
+  playerColor: PlayerColor
+  barColor: BarColor
+}
+
+export type UserCustomIn = UserCustom
+export type UserCustomOut = UserCustom

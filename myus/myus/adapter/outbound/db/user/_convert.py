@@ -2,16 +2,18 @@ from typing import assert_never
 from django_ulid.models import ulid
 from django.contrib.auth.hashers import make_password
 from myus.db.models.media import Video, Audio, Blog, Comic, Picture, Chat
-from myus.db.models.user import MyPage, Profile, User, UserNotification, UserPlan
-from myus.domain.user.data import MyPageData, ProfileData, UserAllData, UserData, UserNotificationData, UserPlanData
+from myus.db.models.user import MyPage, Profile, User, UserCustom, UserNotification, UserPlan
+from myus.domain.user.data import MyPageData, ProfileData, UserAllData, UserCustomData, UserData, UserNotificationData, UserPlanData
 from myus.utils.enum.i18n import Country
 from myus.utils.enum.media import MediaType
+from myus.utils.enum.user import PlayerColor, BarColor
 
 
 def convert_data(user: User) -> UserAllData:
     assert hasattr(user, "profile"), "Profile is required"
     assert hasattr(user, "mypage"), "Mypage is required"
     assert hasattr(user, "notification"), "Notification is required"
+    assert hasattr(user, "custom"), "Custom is required"
     assert hasattr(user, "user_plan"), "User plan is required"
 
     return UserAllData(
@@ -19,6 +21,7 @@ def convert_data(user: User) -> UserAllData:
         profile=profile_data(user.profile),
         mypage=mypage_data(user.mypage),
         notification=user_notification_data(user.notification),
+        custom=user_custom_data(user.custom),
         user_plan=user_plan_data(user.user_plan),
     )
 
@@ -78,6 +81,13 @@ def user_notification_data(user_notification: UserNotification) -> UserNotificat
         is_reply=user_notification.is_reply,
         is_like=user_notification.is_like,
         is_views=user_notification.is_views,
+    )
+
+
+def user_custom_data(user_custom: UserCustom) -> UserCustomData:
+    return UserCustomData(
+        player_color=PlayerColor(user_custom.player_color),
+        bar_color=BarColor(user_custom.bar_color),
     )
 
 
@@ -149,6 +159,15 @@ def marshal_user_notification_data(user: User, data: UserAllData) -> UserNotific
         is_reply=notification.is_reply,
         is_like=notification.is_like,
         is_views=notification.is_views,
+    )
+
+
+def marshal_user_custom_data(user: User, data: UserAllData) -> UserCustom:
+    custom = data.custom
+    return UserCustom(
+        user=user,
+        player_color=custom.player_color,
+        bar_color=custom.bar_color,
     )
 
 

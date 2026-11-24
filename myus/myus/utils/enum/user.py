@@ -13,3 +13,26 @@ class PlanName(str, Enum):
     STANDARD = "Standard"
     PREMIUM = "Premium"
     ULTIMATE = "Ultimate"
+
+
+class PlayerColor(str, Enum):
+    CYAN = "Cyan"
+    TEAL = "Teal"
+    OCEAN = "Ocean"
+    TURQUOISE = "Turquoise"
+    DEEP_TEAL = "DeepTeal"
+    TEAL_GRADIENT = "TealGradient"
+    JADE = "Jade"
+    BLACK = "Black"
+    AURORA = "Aurora"
+    AURORA_REVERSE = "AuroraReverse"
+    BLUE = "Blue"
+    PURPLE = "Purple"
+    SKY = "Sky"
+    COBALT = "Cobalt"
+
+
+class BarColor(str, Enum):
+    SKY = "Sky"
+    CYAN = "Cyan"
+    AURORA = "Aurora"

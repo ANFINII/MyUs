@@ -2,6 +2,7 @@ import { useState, createContext, useEffect, useCallback } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { UserMe } from 'types/internal/user'
 import { getUser } from 'api/internal/user'
+import { BarColor, PlayerColor } from 'utils/constants/enum'
 
 export interface UserContextType {
   user: UserMe
@@ -11,7 +12,7 @@ export interface UserContextType {
 
 export const UserContext = createContext<UserContextType | undefined>(undefined)
 
-const initUser = { avatar: '', ulid: '', nickname: '', isActive: false, isStaff: false }
+const initUser = { avatar: '', ulid: '', nickname: '', playerColor: PlayerColor.Cyan, barColor: BarColor.Sky, isActive: false, isStaff: false }
 
 interface Props {
   children: React.ReactNode

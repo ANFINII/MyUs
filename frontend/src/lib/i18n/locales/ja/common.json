@@ -326,6 +326,7 @@
   "profileMenu": {
     "account": "アカウント",
     "mypage": "マイページ",
+    "custom": "カスタム",
     "payment": "料金プラン",
     "withdrawal": "退会処理",
     "login": "ログイン",
@@ -573,6 +574,33 @@
       "title": "通知設定",
       "description": "フォローしているユーザーの投稿通知などを設定",
       "item": "{{name}}通知"
+    },
+    "custom": {
+      "title": "カスタム設定",
+      "description": "プレイヤーの色や動画の再生バーの色など、自分の見え方を設定",
+      "playerColor": "プレイヤーの色",
+      "barColor": "動画の再生バーの色",
+      "playerColors": {
+        "Cyan": "明るい青緑",
+        "Teal": "青緑",
+        "Ocean": "青寄りの青緑",
+        "Turquoise": "緑寄りの青緑",
+        "DeepTeal": "深い青緑",
+        "TealGradient": "青緑のグラデーション",
+        "Jade": "ヘッダーの青緑",
+        "Black": "黒",
+        "Aurora": "ヘッダーのグラデーション",
+        "AuroraReverse": "ヘッダーのグラデーションの逆",
+        "Blue": "青",
+        "Purple": "紫",
+        "Sky": "空の青",
+        "Cobalt": "濃い青"
+      },
+      "barColors": {
+        "Sky": "空の青",
+        "Cyan": "明るい青緑",
+        "Aurora": "ヘッダーのグラデーション"
+      }
     },
     "payment": {
       "title": "料金プラン",

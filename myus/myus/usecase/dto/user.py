@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from myus.utils.enum.i18n import Country
-from myus.utils.enum.user import GenderType
+from myus.utils.enum.user import GenderType, PlayerColor, BarColor
 
 
 @dataclass(frozen=True, slots=True)
@@ -94,6 +94,12 @@ class SettingNotificationDTO:
     is_reply: bool
     is_like: bool
     is_views: bool
+
+
+@dataclass(frozen=True, slots=True)
+class SettingCustomDTO:
+    player_color: PlayerColor
+    bar_color: BarColor
 
 
 @dataclass(frozen=True, slots=True)
