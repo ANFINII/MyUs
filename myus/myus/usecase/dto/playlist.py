@@ -8,6 +8,7 @@ from .user import AuthorDTO
 class PlaylistDTO:
     ulid: str
     title: str
+    description: str
     image: str
     publish: bool
     count: int

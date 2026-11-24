@@ -226,6 +226,7 @@ def convert_playlists(objs: list[PlaylistDTO]) -> list[PlaylistOut]:
         PlaylistOut(
             ulid=x.ulid,
             title=x.title,
+            description=x.description,
             image=x.image,
             publish=x.publish,
             count=x.count,

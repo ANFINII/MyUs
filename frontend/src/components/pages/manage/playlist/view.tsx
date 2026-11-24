@@ -95,6 +95,12 @@ export default function Playlists(props: Props): React.JSX.Element {
       ),
     },
     {
+      key: 'description',
+      header: t('playlist.description'),
+      className: style.content,
+      cell: (p) => p.description,
+    },
+    {
       key: 'count',
       header: t('manage.table.audioCount'),
       align: 'right',
