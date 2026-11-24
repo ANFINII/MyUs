@@ -5,7 +5,7 @@ import style from './Close.module.scss'
 
 type CloseSize = 's' | 'm' | 'l' | 'xl'
 
-const ICON_SIZE: Record<CloseSize, string> = { s: '18', m: '20', l: '25', xl: '32' }
+const ICON_SIZE: Record<CloseSize, string> = { s: '16', m: '20', l: '24', xl: '32' }
 
 interface Props {
   title?: string
@@ -20,7 +20,7 @@ export default function ButtonClose(props: Props): React.JSX.Element {
 
   return (
     <button type="button" aria-label={title} title={title} className={cx(style.close, style[size], isDark && style.dark, className)} onClick={onClick}>
-      <IconCross size={ICON_SIZE[size]} />
+      <IconCross size={ICON_SIZE[size]} type="large" />
     </button>
   )
 }

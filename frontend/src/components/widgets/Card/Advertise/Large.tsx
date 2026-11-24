@@ -48,7 +48,7 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
       <div className={style.header}>
         <span className={style.label}>{label}</span>
         <button type="button" aria-label={isOpen ? t('advertise.close') : t('advertise.expand')} title={isOpen ? t('advertise.close') : t('advertise.expand')} className={style.toggle} onClick={onToggle}>
-          {isOpen ? <IconCross size="20" /> : <IconExpand size="20" />}
+          {isOpen ? <IconCross size="20" type="large" /> : <IconExpand size="20" />}
         </button>
       </div>
       {isOpen && (
