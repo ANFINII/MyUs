@@ -14,9 +14,11 @@ import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
+import IconArrow from 'components/parts/Icon/Arrow'
 import Input from 'components/parts/Input'
 import CheckBox from 'components/parts/Input/CheckBox'
 import Toggle from 'components/parts/Input/Toggle'
+import Link from 'components/parts/Link'
 import Modal from 'components/parts/Modal'
 import style from '../Media.module.scss'
 import ManageHeader from '../_container/Header'
@@ -101,6 +103,18 @@ export default function Playlists(props: Props): React.JSX.Element {
       className: style.normal,
       cellClass: style.number,
       cell: (p) => p.count,
+    },
+    {
+      key: 'detail',
+      header: t('manage.table.detail'),
+      align: 'center',
+      className: style.narrow,
+      cellClass: style.detail,
+      cell: (p) => (
+        <Link href={`/userpage/playlist/${p.ulid}`} className={style.detail_link}>
+          <IconArrow size="16" type="external" />
+        </Link>
+      ),
     },
     {
       key: 'publish',
