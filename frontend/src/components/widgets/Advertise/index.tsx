@@ -30,7 +30,7 @@ export default function Advertise(props: Props): React.JSX.Element {
         <AdvertiseCard key={item.ulid} item={item} name={channelName} label={t('advertise.channelLabel')} />
       ))}
       {globalItems.map((item) => (
-        <AdvertiseCard key={item.ulid} item={item} name={item.authorName} label={t('advertise.globalLabel')} />
+        <AdvertiseCard key={item.ulid} item={item} name={item.author?.nickname} label={t('advertise.globalLabel')} />
       ))}
     </VStack>
   )
