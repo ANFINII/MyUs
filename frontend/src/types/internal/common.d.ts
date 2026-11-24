@@ -21,3 +21,5 @@ export interface ToastType {
   isToast?: boolean
   setIsToast?: React.Dispatch<React.SetStateAction<boolean>>
 }
+
+export type StackGap = '0' | '0.5' | '1' | '2' | '2.5' | '3' | '4' | '5' | '6' | '8' | '10' | '12'

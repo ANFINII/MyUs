@@ -1,7 +1,6 @@
+import { StackGap } from 'types/internal/common'
 import cx from 'utils/functions/cx'
 import style from './Vertical.module.scss'
-
-type StackGap = '0' | '0.5' | '1' | '2' | '2.5' | '3' | '4' | '5' | '6' | '8' | '10' | '12'
 
 interface Props {
   align?: 'start' | 'center' | 'end' | 'baseline' | 'stretch'
