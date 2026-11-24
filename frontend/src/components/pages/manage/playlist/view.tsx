@@ -38,9 +38,9 @@ export default function Playlists(props: Props): React.JSX.Element {
   const { toast, handleToast } = useToast()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isDeleteModal, setIsDeleteModal] = useState<boolean>(false)
-  const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
   const [isPublish, setIsPublish] = useState<boolean>(false)
   const [title, setTitle] = useState<string>('')
+  const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
 
   const handleModal = () => setIsModal(!isModal)
   const handleDeleteModal = () => setIsDeleteModal(!isDeleteModal)

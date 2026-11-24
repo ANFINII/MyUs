@@ -48,10 +48,10 @@ export default function PlaylistDetail(props: Props): React.JSX.Element {
   const { toast, handleToast } = useToast()
   const [isEdit, setIsEdit] = useState<boolean>(false)
   const [isModal, setIsModal] = useState<boolean>(false)
+  const [isEditPublish, setIsEditPublish] = useState<boolean>(publish)
   const [editTitle, setEditTitle] = useState<string>(title)
   const [editDescription, setEditDescription] = useState<string>(description)
   const [editThumbnail, setEditThumbnail] = useState<string>(thumbnailUlid)
-  const [isEditPublish, setIsEditPublish] = useState<boolean>(publish)
   const [editAudios, setEditAudios] = useState<Audio[]>(audios)
   const { dragIndex, dragOverIndex, dragItem } = useDragSort(editAudios, setEditAudios)
 
