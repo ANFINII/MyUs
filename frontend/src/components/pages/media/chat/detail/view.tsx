@@ -1,5 +1,7 @@
 import { useState, useRef, useEffect, useCallback, FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useQuery } from '@tanstack/react-query'
+import { globalAdvertisesQuery } from 'lib/query/options'
 import { SubscribeIn } from 'types/internal/channel'
 import { ChatDetailOut } from 'types/internal/media/output'
 import { ChatMessage, ChatReply, MessageCreateIn, MessageUpdateIn } from 'types/internal/message'
@@ -71,8 +73,9 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const { navRef, handleNav, handleResize } = useNavResize()
   const { threadRef, resetThreadWidth, handleThreadResize } = useThreadResize()
   const messageAreaRef = useRef<HTMLDivElement>(null)
+  const globalAdvertises = useQuery(globalAdvertisesQuery())
   const [isModal, setIsModal] = useState<boolean>(false)
-  const [isContent, setIsContent] = useState<boolean>(false)
+  const [isContent, setIsContent] = useState<boolean>((globalAdvertises.data?.items.length ?? 0) > 0)
   const [isContentExpand, setIsContentExpand] = useState<boolean>(false)
   const [formState, setFormState] = useState<ChatDetailState>(initFormState)
 
@@ -263,17 +266,20 @@ export default function ChatDetail(props: Props): React.JSX.Element {
               <MediaDetailSeries series={series} ulid={detail.ulid} mediaPath={MediaPath.Chat} className={style.series} />
             </SectionNav>
             <div className={style.main_column}>
-              <SectionHeader detail={headerDetail} user={user} onContent={handleContent} onLike={handleLike} />
+              <SectionHeader detail={headerDetail} onContent={handleContent} />
               <div className={style.main_body}>
                 <SectionContent
                   detail={headerDetail}
+                  user={user}
                   subscribeCount={subscribeCount}
                   isContent={isContent}
                   isContentExpand={isContentExpand}
                   isFollowDisable={isFollowDisable}
                   onModal={handleModal}
+                  onLike={handleLike}
                   onSubscribe={handleSubscribe}
                   onContentExpand={handleContentExpand}
+                  onClose={handleContent}
                 />
                 <SectionMain
                   messageAreaRef={messageAreaRef}
