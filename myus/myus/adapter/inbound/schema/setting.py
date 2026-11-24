@@ -2,7 +2,7 @@ from datetime import date
 from typing import Annotated
 from pydantic import BaseModel, Field
 from myus.utils.enum.i18n import Country
-from myus.utils.enum.user import GenderType, PlayerColor, BarColor
+from myus.utils.enum.user import GenderType, BarColor, PlayerColor
 
 
 class SettingProfileIn(BaseModel):
@@ -31,9 +31,9 @@ class SettingMyPageIn(BaseModel):
 
 
 class SettingCustomIn(BaseModel):
-    player_color: PlayerColor
-    bar_color: BarColor
     is_advertise: bool
+    bar_color: BarColor
+    player_color: PlayerColor
 
 
 class SettingNotificationIn(BaseModel):
@@ -84,10 +84,10 @@ class SettingMyPageOut(BaseModel):
 
 
 class SettingCustomOut(BaseModel):
-    player_color: PlayerColor
-    bar_color: BarColor
     plan: str
     is_advertise: bool
+    bar_color: BarColor
+    player_color: PlayerColor
 
 
 class SettingNotificationOut(BaseModel):

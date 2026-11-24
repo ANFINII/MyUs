@@ -4,8 +4,8 @@ export interface UserMe {
   avatar: string
   ulid: string
   nickname: string
-  playerColor: PlayerColor
   barColor: BarColor
+  playerColor: PlayerColor
   isActive: boolean
   isStaff: boolean
 }
@@ -155,18 +155,18 @@ export interface NotificationOut {
 }
 
 export interface UserCustom {
-  playerColor: PlayerColor
-  barColor: BarColor
   isAdvertise: boolean
+  barColor: BarColor
+  playerColor: PlayerColor
 }
 
 export type UserCustomIn = UserCustom
 
 export interface UserCustomOut {
-  playerColor: PlayerColor
-  barColor: BarColor
   plan: string
   isAdvertise: boolean
+  barColor: BarColor
+  playerColor: PlayerColor
 }
 
 export interface UserNotification {

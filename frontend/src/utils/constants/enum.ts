@@ -25,6 +25,12 @@ export enum GenderType {
   Secret = 'Secret',
 }
 
+export enum BarColor {
+  Default = 'Default',
+  Cyan = 'Cyan',
+  Aurora = 'Aurora',
+}
+
 export enum PlayerColor {
   Default = 'Default',
   Red = 'Red',
@@ -38,12 +44,6 @@ export enum PlayerColor {
   White = 'White',
   Gray = 'Gray',
   Black = 'Black',
-}
-
-export enum BarColor {
-  Default = 'Default',
-  Cyan = 'Cyan',
-  Aurora = 'Aurora',
 }
 
 export enum Currency {

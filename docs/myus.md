@@ -170,9 +170,9 @@ Advertise
 
 #### UserCustom
 - 見る人ごとの見え方の好み。設定の画面は `/setting/custom`
-- 音声プレイヤーの色 `player_color`
-- 動画の再生バーの色 `bar_color`
 - 全体広告を自動で再生するか `is_advertise`。無料のプランでは切り替えられない
+- 再生バーの色 `bar_color`
+- 音声プレイヤーの色 `player_color`
 
 #### UserNotification
 - メディアタイプ別通知設定

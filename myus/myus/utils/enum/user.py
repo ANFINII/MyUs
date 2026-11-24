@@ -15,6 +15,12 @@ class PlanName(str, Enum):
     ULTIMATE = "Ultimate"
 
 
+class BarColor(str, Enum):
+    DEFAULT = "Default"
+    CYAN = "Cyan"
+    AURORA = "Aurora"
+
+
 class PlayerColor(str, Enum):
     DEFAULT = "Default"
     RED = "Red"
@@ -28,9 +34,3 @@ class PlayerColor(str, Enum):
     WHITE = "White"
     GRAY = "Gray"
     BLACK = "Black"
-
-
-class BarColor(str, Enum):
-    DEFAULT = "Default"
-    CYAN = "Cyan"
-    AURORA = "Aurora"
