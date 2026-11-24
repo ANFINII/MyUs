@@ -73,8 +73,8 @@ export interface Audio extends Media {
   gain: number
   encodeStatus: EncodeStatus
   lyric: string
-  hires: Hires | null
-  product: Product | null
+  hires?: Hires
+  product?: Product
 }
 
 export interface HiresUrlOut {
@@ -86,7 +86,7 @@ export interface Blog extends Media {
   paidText: string
   isPromotion: boolean
   image: string
-  product: Product | null
+  product?: Product
 }
 
 export interface ComicPage {
@@ -98,7 +98,7 @@ export interface Comic extends Media {
   image: string
   freePages: number
   pages: ComicPage[]
-  product: Product | null
+  product?: Product
 }
 
 export interface PictureImage {
@@ -113,7 +113,7 @@ export interface Picture extends Media {
   image: string
   isCommercial: boolean
   images: PictureImage[]
-  product: Product | null
+  product?: Product
 }
 
 export interface PictureUrlOut {
@@ -124,7 +124,7 @@ export interface Chat extends Media {
   read: number
   joined: number
   thread: number
-  period: Date
+  period?: Date
 }
 
 export interface MediaHome {
@@ -180,8 +180,8 @@ export interface AudioDetail extends MediaDetail {
   lyric: string
   isPurchased: boolean
   comments: Comment[]
-  hires: Hires | null
-  product: Product | null
+  hires?: Hires
+  product?: Product
 }
 
 export interface BlogDetail extends MediaDetail {
@@ -191,7 +191,7 @@ export interface BlogDetail extends MediaDetail {
   isPromotion: boolean
   image: string
   comments: Comment[]
-  product: Product | null
+  product?: Product
 }
 
 export interface ComicDetail extends MediaDetail {
@@ -200,7 +200,7 @@ export interface ComicDetail extends MediaDetail {
   isPurchased: boolean
   pages: string[]
   comments: Comment[]
-  product: Product | null
+  product?: Product
 }
 
 export interface PictureDetail extends MediaDetail {
@@ -209,14 +209,14 @@ export interface PictureDetail extends MediaDetail {
   isPurchased: boolean
   images: PictureImage[]
   comments: Comment[]
-  product: Product | null
+  product?: Product
 }
 
 export interface ChatDetail extends MediaDetail {
   read: number
   joined: number
   thread: number
-  period: Date
+  period?: Date
   messages: ChatMessage[]
 }
 

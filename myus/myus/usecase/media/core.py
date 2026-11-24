@@ -460,7 +460,7 @@ def create_chat(user_id: int, input: ChatCreateDTO) -> Result[MediaCreateDTO, Wr
         log.warning("owner mismatch", channel_ulid=channel.ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.createFailed"))
 
-    if timezone.localdate(input.publish_at) > input.period:
+    if input.period is not None and timezone.localdate(input.publish_at) > input.period:
         return Result.err(ValidationError("error.publishAtAfterPeriod"))
 
     new_data = ChatData(

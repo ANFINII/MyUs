@@ -50,9 +50,9 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
   const { error, validate } = useRequired()
   const { toast, handleToast } = useToast()
   const [isModal, setIsModal] = useState<boolean>(false)
-  const [isSale, setIsSale] = useState<boolean>(data.product !== null)
+  const [isSale, setIsSale] = useState<boolean>(!!data.product)
   const [previewCover, setPreviewCover] = useState<string>('')
-  const [pages, setPages] = useState<ImageItem[]>(data.pages.map((page) => ({ key: page.path, src: page.url, file: null })))
+  const [pages, setPages] = useState<ImageItem[]>(data.pages.map((page) => ({ key: page.path, src: page.url })))
   const [values, setValues] = useState<Omit<ComicUpdateIn, 'pages'>>({ categoryUlid, title, content, price, publish, publishAt: datetimeISO(publishAt), freePages })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
@@ -88,8 +88,8 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
       return
     }
     const sale = isSale ? values : { ...values, price: 0, freePages: 0 }
-    const newPages = pages.flatMap((page) => (page.file === null ? [] : [page.file]))
-    const request = { ...sale, pages: pages.map((page) => (page.file === null ? page.key : '')), newPages }
+    const newPages = pages.flatMap((page) => (page.file ? [page.file] : []))
+    const request = { ...sale, pages: pages.map((page) => (page.file ? '' : page.key)), newPages }
     handleLoading(true)
     const ret = await putManageComic(data.ulid, request)
     handleLoading(false)
@@ -124,8 +124,8 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
             isSale={isSale}
             price={values.price}
             currency={currency}
-            isAvailable={seller.isAvailable || data.product !== null}
-            isEnabled={seller.isEnabled || data.product !== null}
+            isAvailable={seller.isAvailable || !!data.product}
+            isEnabled={seller.isEnabled || !!data.product}
             onSale={handleSale}
             onPrice={handlePrice}
           >

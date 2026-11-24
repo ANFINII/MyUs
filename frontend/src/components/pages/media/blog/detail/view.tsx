@@ -26,7 +26,7 @@ export default function BlogDetail(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { toast, handleToast } = useToast()
 
-  const isLocked = product !== null && paidText === '' && !isPurchased
+  const isLocked = !!product && paidText === '' && !isPurchased
   const article = buildToc(richtext, paidText)
 
   return (
@@ -37,7 +37,7 @@ export default function BlogDetail(props: Props): React.JSX.Element {
             <h1 className={style.title}>{other.title}</h1>
             {article.headings.length > 0 && <BlogTocMobile headings={article.headings} className={style.mobile_toc} />}
             <BlogArticle richtext={article.richtext} paidText={article.paidText} isPromotion={isPromotion} />
-            {isLocked && product !== null && <Paywall title={t('media.blog.paywallTitle')} notice={t('media.blog.paywallNotice')} product={product} handleToast={handleToast} />}
+            {isLocked && product && <Paywall title={t('media.blog.paywallTitle')} notice={t('media.blog.paywallNotice')} product={product} handleToast={handleToast} />}
             <MediaSeriesPager
               series={series}
               ulid={other.ulid}

@@ -12,7 +12,7 @@ class ChatData:
     content: str
     read: int
     like: int
-    period: date
+    period: date | None
     publish: bool
     publish_at: datetime
     created: datetime

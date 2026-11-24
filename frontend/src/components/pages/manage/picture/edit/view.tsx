@@ -47,8 +47,8 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const { toast, handleToast } = useToast()
-  const [isSale, setIsSale] = useState<boolean>(data.product !== null)
-  const [images, setImages] = useState<ImageItem[]>(data.images.map((image) => ({ key: image.path, src: image.url, file: null })))
+  const [isSale, setIsSale] = useState<boolean>(!!data.product)
+  const [images, setImages] = useState<ImageItem[]>(data.images.map((image) => ({ key: image.path, src: image.url })))
   const [values, setValues] = useState<Omit<PictureUpdateIn, 'images'>>({ categoryUlid, title, content, price, isCommercial, publish, publishAt: datetimeISO(publishAt) })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
@@ -73,8 +73,8 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
       return
     }
     const sale = isSale ? values : { ...values, price: 0, isCommercial: false }
-    const newImages = images.flatMap((image) => (image.file === null ? [] : [image.file]))
-    const request = { ...sale, images: images.map((image) => (image.file === null ? image.key : '')), newImages }
+    const newImages = images.flatMap((image) => (image.file ? [image.file] : []))
+    const request = { ...sale, images: images.map((image) => (image.file ? '' : image.key)), newImages }
     handleLoading(true)
     const ret = await putManagePicture(data.ulid, request)
     handleLoading(false)
@@ -107,8 +107,8 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
             isSale={isSale}
             price={values.price}
             currency={currency}
-            isAvailable={seller.isAvailable || data.product !== null}
-            isEnabled={seller.isEnabled || data.product !== null}
+            isAvailable={seller.isAvailable || !!data.product}
+            isEnabled={seller.isEnabled || !!data.product}
             onSale={handleSale}
             onPrice={handlePrice}
           >

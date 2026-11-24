@@ -8,6 +8,74 @@
 - console.logは使用しない（エラーはサイレント処理またはUI通知）
 - ISO で決まっているコードは、enum の値を ISO の書き方にする（`Country.Jp = 'JP'`・`Locale.Ja = 'ja'`）。値は BE と同じにする
 
+### 無いかもしれない値
+
+FE では、値が無いことを`undefined`の1つで表す。`null`は使わない。
+
+**型は`?:`で書く**
+
+あるときと無いときがある項目は、`| null`を付けずに`?`を付ける。無いときの値は`undefined`になる。
+
+```typescript
+// よい
+product?: Product
+
+// だめ
+product: Product | null
+```
+
+**BE から届いた`null`は自動で消える**
+
+BE は、値が無いときに`null`を返す。FE は受け取った直後に、`lib/axios`の中で項目の名前を変える`snakeCamel`を通す。このとき、値が`null`の項目は取り除く。
+
+```typescript
+// BE から届いた値
+{ "title": "記事", "product": null }
+
+// FE が受け取った後の値。product の項目が無くなる
+{ title: '記事' }
+```
+
+そのため、`detail.product`を読むと`undefined`になり、型の`product?: Product`と合う。
+
+**有るかどうかは短く書く**
+
+無いときの値は`undefined`なので、`!`や`&&`で短く判定する。`null`と比べると、`undefined`は`null`ではないので、値が有ると間違えて判定する。
+
+```typescript
+// よい
+if (!product) return
+{product && <Paywall product={product} />}
+const isSale = !!product
+
+// だめ
+if (product === undefined) return
+if (product !== null) { ... }
+```
+
+ただし、数値・文字列・真偽値の項目は`0`・`''`・`false`も値として有りうる。短く書くと、それらも「無い」と判定してしまうので、`undefined`と比べる。
+
+```typescript
+// count?: number のとき。0 も値として扱いたい
+if (count !== undefined) { ... }
+```
+
+**BE に「値が無い」を送るときは`null`にする**
+
+BE の入力の型には初期値を付けないので、項目を送らないと BE はエラーにする。値が無いことを伝えたい項目は、`null`を入れて送る。FE の型は`?:`のままにし、`api/`の関数の中で`?? null`にする。
+
+```typescript
+// FE の型
+period?: string
+
+// api/ の関数。period が無いときは null を送る
+camelSnake({ ...request, period: request.period ?? null })
+```
+
+**`useState`は対象外**
+
+`useState<User | null>(null)`のように、画面の状態の型引数に書く`| null`は、この決まりに含めない。
+
 ## React
 
 - 関数コンポーネントのみ使用

@@ -69,10 +69,11 @@ interface Props {
   minDate?: string
   maxDate?: string
   onChange?: (date: string) => void
+  onClear?: () => void
 }
 
 export default function DatePicker(props: Props): React.JSX.Element {
-  const { label, value, placeholder, error, className, required = false, isTime = false, minDate, maxDate, onChange } = props
+  const { label, value, placeholder, error, className, required = false, isTime = false, minDate, maxDate, onChange, onClear } = props
 
   const { t, i18n } = useTranslation()
   const locale = i18n.language
@@ -149,6 +150,11 @@ export default function DatePicker(props: Props): React.JSX.Element {
     onChange?.(`${isoDate(selected ?? today)}T${e.target.value}`)
   }
 
+  const handleClear = () => {
+    onClear?.()
+    setIsOpen(false)
+  }
+
   const displayText = (date: Date): string => {
     if (locale !== 'ja') return displayFormat.format(date)
     return isTime ? `${isoDate(date)} ${isoTime(date)}` : isoDate(date)
@@ -212,6 +218,11 @@ export default function DatePicker(props: Props): React.JSX.Element {
               })}
             </div>
             {isTime && <input type="time" value={selected ? isoTime(selected) : ''} onChange={handleTime} className={style.time} />}
+            {onClear && selected && (
+              <button type="button" onClick={handleClear} className={style.clear}>
+                {t('input.clear')}
+              </button>
+            )}
           </div>
         )}
       </div>

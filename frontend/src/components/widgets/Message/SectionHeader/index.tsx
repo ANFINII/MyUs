@@ -48,7 +48,7 @@ export default function SectionHeader(props: Props): React.JSX.Element {
             <CountLike isLike={detail.mediaUser.isLike} disable={!user.isActive} size="14" count={detail.like} onClick={onLike} />
           </HStack>
           <HStack gap="4" className="rgb100">
-            <time>{t('message.period', { datetime: formatDatetime(detail.period) })}</time>
+            <time>{detail.period ? t('message.period', { datetime: formatDatetime(detail.period) }) : t('message.noPeriod')}</time>
           </HStack>
         </HStack>
       </div>

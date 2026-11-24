@@ -103,7 +103,7 @@ class PictureDetailDTO(MediaDetailDTO):
 class ChatDetailDTO(MediaDetailDTO):
     thread: int
     joined: int
-    period: date
+    period: date | None
     messages: list[MessageDTO]
 
 
@@ -198,7 +198,7 @@ class ChatCreateDTO:
     publish_at: datetime
     title: str
     content: str
-    period: date
+    period: date | None
 
 
 @dataclass(frozen=True, slots=True)
@@ -263,6 +263,6 @@ class ChatUpdateDTO:
     category_ulid: str
     title: str
     content: str
-    period: date
+    period: date | None
     publish: bool
     publish_at: datetime

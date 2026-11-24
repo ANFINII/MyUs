@@ -807,7 +807,7 @@ class ChatAPI:
 
     @staticmethod
     @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: ChatIn = Form(...)):
+    def create(request: HttpRequest, input: ChatIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
@@ -896,7 +896,7 @@ class ChatAPI:
                 content=obj.content,
                 thread=obj.thread,
                 joined=obj.joined,
-                period=datetime.combine(obj.period, time()),
+                period=datetime.combine(obj.period, time()) if obj.period is not None else None,
                 messages=convert_messages(obj.messages),
                 hashtags=convert_hashtags(obj.hashtags),
                 read=obj.read,
@@ -1084,7 +1084,7 @@ def convert_chats(objs: list[ChatData]) -> list[ChatOut]:
             content=x.content,
             thread=x.thread_count,
             joined=x.joined_count,
-            period=datetime.combine(x.period, time()),
+            period=datetime.combine(x.period, time()) if x.period is not None else None,
             read=x.read,
             like=x.like,
             publish=x.publish,

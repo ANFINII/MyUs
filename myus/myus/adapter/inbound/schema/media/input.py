@@ -84,7 +84,7 @@ class ChatIn(BaseModel):
     publish_at: datetime
     title: Title
     content: str
-    period: date
+    period: date | None
 
 
 class VideoUpdateIn(BaseModel):
@@ -147,7 +147,7 @@ class ChatUpdateIn(BaseModel):
     category_ulid: str
     title: Title
     content: str
-    period: date
+    period: date | None
     publish: bool
     publish_at: datetime
 

@@ -78,7 +78,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
 
   const { messages, replies, message, reply, selectedUlid, joined, thread, likeCount, subscribeCount, isLike, isSubscribe } = formState
   const selectedMessage = messages.find((m) => m.ulid === selectedUlid) ?? null
-  const isPeriod = new Date(detail.period) < new Date()
+  const isPeriod = !!detail.period && new Date(detail.period) < new Date()
   const isDisabled = isPeriod || !user.isActive
   const isFollowDisable = !user.isActive || user.ulid === detail.channel.ownerUlid
   const headerDetail = { ...detail, joined, thread, like: likeCount, mediaUser: { ...detail.mediaUser, isLike, isSubscribe } }

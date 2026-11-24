@@ -288,6 +288,7 @@
     "search": "検索...",
     "file": "ファイル選択...",
     "date": "日付を選択",
+    "clear": "日付を消す",
     "prefecture": "都道府県"
   },
   "table": {
@@ -732,7 +733,8 @@
     "replyCount": "返信 {{count}} 件",
     "thread": "スレッド",
     "loginRequired": "ログインが必要です",
-    "period": "期間 {{datetime}}"
+    "period": "期間 {{datetime}}",
+    "noPeriod": "期間 無期限"
   },
   "modal": {
     "subscribeDelete": {
