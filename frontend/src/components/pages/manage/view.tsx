@@ -12,21 +12,21 @@ import IconPlaylist from 'components/parts/Icon/Playlist'
 import IconVideo from 'components/parts/Icon/Video'
 import style from './Manage.module.scss'
 
-const menus = [
-  { label: 'Video', icon: <IconVideo size="2em" />, path: 'video' },
-  { label: 'Audio', icon: <IconAudio size="2em" />, path: 'audio' },
-  { label: 'Blog', icon: <IconBlog size="2em" />, path: 'blog' },
-  { label: 'Comic', icon: <IconComic size="2em" />, path: 'comic' },
-  { label: 'Picture', icon: <IconPicture size="2em" />, path: 'picture' },
-  { label: 'Chat', icon: <IconChat size="2em" />, path: 'chat' },
-  { label: 'Series', icon: <IconList size="2em" />, path: 'series' },
-  { label: 'Playlist', icon: <IconPlaylist size="2em" />, path: 'playlist' },
-  { label: 'Advertise', icon: <IconAdvertise size="2em" />, path: 'advertise' },
-] as const
-
 export default function Manage(): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
+
+  const menus = [
+    { label: 'Video', icon: <IconVideo size="2em" />, path: 'video', description: t('manage.menu.video') },
+    { label: 'Audio', icon: <IconAudio size="2em" />, path: 'audio', description: t('manage.menu.audio') },
+    { label: 'Blog', icon: <IconBlog size="2em" />, path: 'blog', description: t('manage.menu.blog') },
+    { label: 'Comic', icon: <IconComic size="2em" />, path: 'comic', description: t('manage.menu.comic') },
+    { label: 'Picture', icon: <IconPicture size="2em" />, path: 'picture', description: t('manage.menu.picture') },
+    { label: 'Chat', icon: <IconChat size="2em" />, path: 'chat', description: t('manage.menu.chat') },
+    { label: 'Series', icon: <IconList size="2em" />, path: 'series', description: t('manage.menu.series') },
+    { label: 'Playlist', icon: <IconPlaylist size="2em" />, path: 'playlist', description: t('manage.menu.playlist') },
+    { label: 'Advertise', icon: <IconAdvertise size="2em" />, path: 'advertise', description: t('manage.menu.advertise') },
+  ]
 
   return (
     <Main title={t('manage.title')} type="table" isFooter={false}>
@@ -35,7 +35,7 @@ export default function Manage(): React.JSX.Element {
           <button key={menu.label} type="button" className={style.card} onClick={() => router.push(`/manage/${menu.path}`)}>
             <div className={style.icon}>{menu.icon}</div>
             <span className={style.label}>{menu.label}</span>
-            <span className={style.description}>{t(`manage.menu.${menu.path}`)}</span>
+            <span className={style.description}>{menu.description}</span>
           </button>
         ))}
       </div>
