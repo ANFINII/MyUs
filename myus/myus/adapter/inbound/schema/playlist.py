@@ -25,6 +25,7 @@ class PlaylistAudioIn(BaseModel):
 class PlaylistOut(BaseModel):
     ulid: str
     title: str
+    description: str
     image: str
     publish: bool
     count: int

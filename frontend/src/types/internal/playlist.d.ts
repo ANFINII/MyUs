@@ -22,6 +22,7 @@ export interface PlaylistAudioIn {
 export interface Playlist {
   ulid: string
   title: string
+  description: string
   image: string
   publish: boolean
   count: number
