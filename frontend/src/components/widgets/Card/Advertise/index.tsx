@@ -1,5 +1,6 @@
 import { Advertise } from 'types/internal/advertise'
 import { postAdvertiseRead } from 'api/internal/advertise'
+import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
 import { isHttpsUrl } from 'utils/functions/validation'
 import ExImage from 'components/parts/ExImage'
@@ -21,7 +22,7 @@ export default function AdvertiseCard(props: Props): React.JSX.Element {
   const handleRead = () => postAdvertiseRead(ulid)
 
   return (
-    <article className={style.card}>
+    <article className={cx(style.card, label !== '' && style.framed)}>
       {label !== '' && <span className={style.label}>{label}</span>}
       <a href={isHttpsUrl(url) ? url : undefined} target="_blank" rel="noopener noreferrer" className={style.link} onClick={handleRead}>
         <HStack gap="4">
