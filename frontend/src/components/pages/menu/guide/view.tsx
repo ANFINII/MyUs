@@ -165,11 +165,6 @@ export default function Guide(): React.JSX.Element {
 
       <GuideSection id="plan" eyebrow={t('menu.guide.plan.eyebrow')} title={t('menu.guide.plan.title')} lead={t('menu.guide.plan.lead')}>
         <PlanCompare plans={comparePlans} />
-        <div className={style.plan}>
-          <Link href="/setting/payment" className={style.plan_link}>
-            {t('menu.guide.plan.link')}
-          </Link>
-        </div>
         <p className={style.note}>{t('menu.guide.plan.note')}</p>
       </GuideSection>
 
