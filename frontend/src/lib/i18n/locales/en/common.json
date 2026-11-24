@@ -668,7 +668,9 @@
     "update": "Update",
     "add": "Add",
     "copy": "Copy link",
-    "reply": "Reply"
+    "reply": "Reply",
+    "expand": "Expand",
+    "collapse": "Collapse"
   },
   "view": {
     "expand": "Show more",
@@ -815,8 +817,6 @@
     "badge": "Ad",
     "globalLabel": "PR",
     "channelLabel": "CH PR",
-    "expand": "Expand",
-    "collapse": "Collapse",
     "detail": "Learn more",
     "skipIn": "You can skip in {{count}}s",
     "skip": "Skip ad",
@@ -1059,7 +1059,6 @@
       "count_other": "{{count}} posts"
     },
     "audio": {
-      "lyric": "Lyrics",
       "hiresTitle": "Hi-res audio",
       "hiresDownload": "Download hi-res audio",
       "hiresNotice": "It may take a moment before you can download it after purchase."

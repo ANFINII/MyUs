@@ -23,6 +23,7 @@ import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import CommentContent from 'components/widgets/Comment/Content'
 import CommentInput from 'components/widgets/Comment/Input'
+import MediaDescription from 'components/widgets/Media/Description'
 import Hashtags from 'components/widgets/Media/Hashtags'
 import SubscribeDeleteModal from 'components/widgets/Modal/SubscribeDelete'
 import ProfileInfo from 'components/widgets/ProfileInfo'
@@ -153,13 +154,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
               <SubscribeButton isSubscribe={isSubscribe} disabled={isFollowDisable} onSubscribe={handleSubscribe} onModal={handleModal} />
             </div>
           </HStack>
-          <div className={style.content_detail_p1}>
-            <View isView={isContentView} onView={handleContentView} content={isContentView ? t('view.collapse') : t('view.expand')}>
-              <div className={cx(style.content_detail_aria, isContentView && style.active)}>
-                <p>{content}</p>
-              </div>
-            </View>
-          </div>
+          <MediaDescription content={content} isExpand={isContentView} className={style.content_detail_p1} onExpand={handleContentView} />
         </div>
       </section>
 

@@ -13,11 +13,11 @@ import IconPerson from 'components/parts/Icon/Person'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import Advertise from 'components/widgets/Advertise'
+import MediaDescription from 'components/widgets/Media/Description'
 import Hashtags from 'components/widgets/Media/Hashtags'
 import MediaDetailSeries from 'components/widgets/Media/Series'
 import ProfileInfo from 'components/widgets/ProfileInfo'
 import SubscribeButton from 'components/widgets/SubscribeButton'
-import View from 'components/widgets/View'
 import style from './SectionContent.module.scss'
 
 interface Props {
@@ -85,13 +85,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
               <SubscribeButton isSubscribe={mediaUser.isSubscribe} disabled={isFollowDisable} onModal={onModal} onSubscribe={onSubscribe} />
             </div>
           </HStack>
-          <div className={style.content_detail}>
-            <View isView={isContentExpand} onView={onContentExpand} content={isContentExpand ? t('view.collapse') : t('view.expand')}>
-              <div className={cx(style.content_body, isContentExpand && style.active)}>
-                <p>{content}</p>
-              </div>
-            </View>
-          </div>
+          <MediaDescription content={content} isExpand={isContentExpand} className={style.content_detail} onExpand={onContentExpand} />
         </div>
         <div className={style.right}>
           <Advertise userUlid={channel.ownerUlid} channelName={channel.name} isLarge />

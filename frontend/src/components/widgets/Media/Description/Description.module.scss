@@ -1,0 +1,47 @@
+.description {
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  background: rgb(240, 240, 240);
+  overflow: hidden;
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 5px 10px 5px 20px;
+    border-bottom: 1px solid rgb(225, 225, 225);
+
+    .title {
+      font-size: 13px;
+      font-weight: 700;
+      color: rgb(100, 100, 100);
+    }
+  }
+
+  .body {
+    padding: 15px 20px;
+  }
+
+  .content {
+    max-height: 96px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 24px;
+    white-space: pre-wrap;
+    scrollbar-width: none;
+    overflow-y: auto;
+    transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &.expand {
+    .content {
+      max-height: 384px;
+    }
+  }
+}

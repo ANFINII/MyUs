@@ -92,22 +92,6 @@
 
   .content_detail {
     margin: 10px 0 0 56px;
-    font-size: 14px;
-    white-space: pre-wrap;
-
-    .content_body {
-      height: 104px;
-      padding: 10px 15px;
-      border-radius: 10px;
-      background: rgb(240, 240, 240);
-      overflow-y: scroll;
-      @include scrollbar.scrollbar;
-
-      &.active {
-        height: fit-content;
-        min-height: 104px;
-      }
-    }
   }
 }
 
