@@ -541,11 +541,6 @@
   flex-direction: column;
 }
 
-.back {
-  padding: 40px 0;
-  text-align: center;
-}
-
 @media screen and (max-width: 880px) {
   .hero {
     grid-template-columns: 1fr;
