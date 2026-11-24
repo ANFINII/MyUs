@@ -15,7 +15,7 @@ export default function PlaylistCard(props: Props): React.JSX.Element {
 
   return (
     <CollectionCard
-      href={`/menu/playlist/${ulid}`}
+      href={`/manage/playlist/${ulid}`}
       image={image}
       icon={<IconPlaylist size="48" />}
       count={t('playlist.count', { count })}

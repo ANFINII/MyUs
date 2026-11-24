@@ -8,6 +8,7 @@ import IconChat from 'components/parts/Icon/Chat'
 import IconComic from 'components/parts/Icon/Comic'
 import IconList from 'components/parts/Icon/List'
 import IconPicture from 'components/parts/Icon/Picture'
+import IconPlaylist from 'components/parts/Icon/Playlist'
 import IconVideo from 'components/parts/Icon/Video'
 import style from './Manage.module.scss'
 
@@ -20,6 +21,7 @@ const menus = [
   { label: 'Chat', icon: <IconChat size="2em" />, path: 'chat' },
   { label: 'Advertise', icon: <IconAdvertise size="2em" />, path: 'advertise' },
   { label: 'Series', icon: <IconList size="2em" />, path: 'series' },
+  { label: 'Playlist', icon: <IconPlaylist size="2em" />, path: 'playlist' },
 ]
 
 export default function Manage(): React.JSX.Element {

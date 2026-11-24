@@ -109,8 +109,6 @@ export const routeTree = rootRoute.addChildren([
   page('/media/chat/$ulid/thread/$messageUlid', () => import('components/pages/media/chat/detail'), chatThreadLoader),
 
   page('/menu/channel', () => import('components/pages/menu/channel'), subscribeChannelsLoader),
-  page('/menu/playlist', () => import('components/pages/menu/playlist'), playlistsLoader),
-  page('/menu/playlist/$ulid', () => import('components/pages/menu/playlist/detail'), playlistLoader),
   page('/menu/follow', () => import('components/pages/menu/follow'), followsLoader),
   page('/menu/follower', () => import('components/pages/menu/follower'), followersLoader),
   page('/menu/knowledge', () => import('components/pages/menu/knowledge')),
@@ -152,6 +150,10 @@ export const routeTree = rootRoute.addChildren([
   page('/manage/advertise/$ulid', () => import('components/pages/manage/advertise/edit'), manageAdvertiseLoader),
   page('/manage/series', () => import('components/pages/manage/series'), manageSeriesListLoader),
   page('/manage/series/$ulid', () => import('components/pages/manage/series/edit'), manageSeriesLoader),
+  page('/manage/playlist', () => import('components/pages/manage/playlist'), playlistsLoader),
+  page('/manage/playlist/$ulid', () => import('components/pages/manage/playlist/detail'), playlistLoader),
+  moved('/menu/playlist', () => '/manage/playlist'),
+  moved('/menu/playlist/$ulid', (params) => `/manage/playlist/${params.ulid}`),
 
   page('/setting/profile', () => import('components/pages/setting/profile'), settingProfileLoader),
   page('/setting/profile/edit', () => import('components/pages/setting/profile/edit'), settingProfileLoader),
