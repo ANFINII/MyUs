@@ -412,7 +412,9 @@
       "deadline": "Ends",
       "displayPeriod": "Display until",
       "created": "Posted",
-      "createdAt": "Created"
+      "createdAt": "Created",
+      "updated": "Updated",
+      "audioCount": "Tracks"
     },
     "encode": {
       "encoding": "Converting",

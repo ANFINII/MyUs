@@ -406,7 +406,9 @@
       "deadline": "期限",
       "displayPeriod": "表示期限",
       "created": "投稿日時",
-      "createdAt": "作成日時"
+      "createdAt": "作成日時",
+      "updated": "更新日時",
+      "audioCount": "曲数"
     },
     "encode": {
       "encoding": "変換中",
