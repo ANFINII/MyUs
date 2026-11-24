@@ -48,7 +48,7 @@ export default function Modal(props: Props): React.JSX.Element {
       <div className={cx(style.container, style[size])}>
         <header className={style.header}>
           <h2 className={style.title}>{title}</h2>
-          <ButtonClose size="l" onClick={onClose} />
+          <ButtonClose onClick={onClose} />
         </header>
         <div className={style.content}>{children}</div>
         {actions && (

@@ -34,16 +34,16 @@ export default function MiniPlayer(): React.JSX.Element {
         <span className={style.channel}>{current.channel.name}</span>
       </div>
       <button type="button" title={t('player.shuffle')} className={cx(style.button, style.shuffle, isShuffle && style.active)} onClick={toggleShuffle}>
-        <IconShuffle size="20" />
+        <IconShuffle size="16" />
       </button>
       <button type="button" className={cx(style.button, style.prev)} onClick={prev}>
-        <IconChevront width="20" height="20" type="left" />
+        <IconChevront width="16" height="16" type="left" />
       </button>
       <AudioPlayer key={current.ulid} src={current.audio} gain={current.gain} autoPlay isVolumeInline audioRef={audioRef} repeat={repeat} onEnded={next} onRepeat={toggleRepeat} className={style.player} />
       <button type="button" className={cx(style.button, style.next)} onClick={next}>
-        <IconChevront width="20" height="20" type="right" />
+        <IconChevront width="16" height="16" type="right" />
       </button>
-      <ButtonClose isDark className={style.close} onClick={close} />
+      <ButtonClose size="l" isDark className={style.close} onClick={close} />
     </div>
   )
 }

@@ -36,7 +36,7 @@ export default function SectionThread(props: Props): React.JSX.Element {
       <div className={style.thread_resize} onMouseDown={onResize} />
       <div className={style.thread_header}>
         <h2>{t('message.thread')}</h2>
-        <ButtonClose size="l" className={style.thread_close} onClick={onClose} />
+        <ButtonClose className={style.thread_close} onClick={onClose} />
       </div>
       <div className={style.thread_area}>
         {selectedMessage && (
