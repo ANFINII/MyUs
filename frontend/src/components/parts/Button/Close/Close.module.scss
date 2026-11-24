@@ -1,0 +1,27 @@
+.close {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: rgb(95, 105, 120);
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  transition: background 0.2s;
+  cursor: pointer;
+
+  &:hover {
+    background: rgb(240, 240, 245);
+  }
+
+  &.dark {
+    color: rgb(255, 255, 255);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  }
+}

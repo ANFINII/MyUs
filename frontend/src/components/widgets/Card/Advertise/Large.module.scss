@@ -25,13 +25,14 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
     padding: 0;
     color: rgb(95, 105, 120);
     border: none;
-    border-radius: 5px;
+    border-radius: 4px;
     background: none;
+    transition: background 0.2s;
     cursor: pointer;
 
     &:hover {

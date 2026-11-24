@@ -1,5 +1,5 @@
+import ButtonClose from 'components/parts/Button/Close'
 import ExImage from 'components/parts/ExImage'
-import IconCross from 'components/parts/Icon/Cross'
 import style from './LightBox.module.scss'
 
 interface Props {
@@ -17,7 +17,7 @@ export default function LightBoxOverlay(props: Props): React.JSX.Element {
         <div>
           <ExImage src={src} title={title} onClick={(e) => e.stopPropagation()} />
           <div className={style.cross}>
-            <IconCross size="2em" type="large" onClick={onClose} />
+            <ButtonClose isDark onClick={onClose} />
           </div>
         </div>
       </div>

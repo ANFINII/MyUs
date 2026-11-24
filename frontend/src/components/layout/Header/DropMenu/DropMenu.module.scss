@@ -105,24 +105,8 @@
   }
 
   .close {
-    display: flex;
     visibility: hidden;
-    justify-content: center;
-    align-items: center;
     align-self: flex-start;
-    width: 24px;
-    padding-top: 6px;
-    cursor: pointer;
-
-    .close_icon {
-      float: none;
-      margin: 0;
-      fill: rgb(120, 120, 120);
-    }
-
-    &:hover .close_icon {
-      fill: rgb(0, 100, 255);
-    }
   }
 
   &:hover .close,

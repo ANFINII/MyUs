@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next'
 import cx from 'utils/functions/cx'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
 import { useRouter } from 'components/hooks/useRouter'
+import ButtonClose from 'components/parts/Button/Close'
 import ExImage from 'components/parts/ExImage'
 import IconChevront from 'components/parts/Icon/Chevront'
-import IconCross from 'components/parts/Icon/Cross'
 import IconShuffle from 'components/parts/Icon/Shuffle'
 import AudioPlayer from 'components/widgets/AudioPlayer'
 import style from './MiniPlayer.module.scss'
@@ -43,7 +43,7 @@ export default function MiniPlayer(): React.JSX.Element {
       <button type="button" className={cx(style.button, style.next)} onClick={next}>
         <IconChevront width="1.2em" height="1.2em" type="right" />
       </button>
-      <IconCross size="1.2em" className={style.close} onClick={close} />
+      <ButtonClose isDark className={style.close} onClick={close} />
     </div>
   )
 }

@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { ChatMessage, ChatReply } from 'types/internal/message'
 import { UserMe } from 'types/internal/user'
 import cx from 'utils/functions/cx'
+import ButtonClose from 'components/parts/Button/Close'
 import Divide from 'components/parts/Divide'
-import IconCross from 'components/parts/Icon/Cross'
 import style from './SectionThread.module.scss'
 import ChatEditor from '../ChatEditor'
 import MessageItem from '../MessageItem'
@@ -36,7 +36,7 @@ export default function SectionThread(props: Props): React.JSX.Element {
       <div className={style.thread_resize} onMouseDown={onResize} />
       <div className={style.thread_header}>
         <h2>{t('message.thread')}</h2>
-        <IconCross size="27" onClick={onClose} className={style.thread_close} />
+        <ButtonClose className={style.thread_close} onClick={onClose} />
       </div>
       <div className={style.thread_area}>
         {selectedMessage && (
