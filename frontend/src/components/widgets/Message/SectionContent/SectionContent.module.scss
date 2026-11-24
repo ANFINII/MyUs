@@ -45,7 +45,8 @@
     align-items: flex-start;
     flex: 1;
     min-height: 0;
-    padding: 16px;
+    padding: 16px 7px 16px 16px;
+    scrollbar-gutter: stable;
     overflow-y: auto;
     @include scrollbar.scrollbar;
   }
@@ -90,9 +91,12 @@
   }
 
   .content_detail {
+    padding: 10px 15px;
     margin: 10px 0 0 56px;
     font-size: 14px;
     white-space: pre-wrap;
+    border-radius: 10px;
+    background: rgb(240, 240, 240);
 
     .content_body {
       height: 104px;
