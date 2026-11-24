@@ -42,6 +42,10 @@
       &:hover {
         background: rgba(255, 255, 255, 0.2);
       }
+
+      .flip {
+        transform: scaleX(-1);
+      }
     }
   }
 

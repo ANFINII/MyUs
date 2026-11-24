@@ -225,7 +225,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
               <VideoButtonTooltip>
                 <FullscreenButton
                   className={style.button}
-                  render={(props, state) => <button {...props}>{state.fullscreen ? <FullscreenExitIcon /> : <FullscreenEnterIcon />}</button>}
+                  render={(props, state) => <button {...props}>{state.fullscreen ? <FullscreenExitIcon className={style.flip} /> : <FullscreenEnterIcon className={style.flip} />}</button>}
                 />
               </VideoButtonTooltip>
             </Controls.Group>
