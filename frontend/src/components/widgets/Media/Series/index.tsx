@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Blog, Chat, Comic, MediaSeries, Audio, Picture, Video } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
+import { formatCount } from 'utils/functions/media/common'
 import ExImage from 'components/parts/ExImage'
 import Link from 'components/parts/Link'
 import style from './Series.module.scss'
@@ -41,6 +42,7 @@ export default function MediaDetailSeries(props: Props): React.JSX.Element {
               <span className={style.index}>{i + 1}</span>
               <ExImage src={thumbnail(item)} className={style.thumbnail} />
               <span className={style.item_title}>{item.title}</span>
+              <span className={style.read}>{formatCount(item.read)}</span>
             </Link>
           </li>
         ))}
