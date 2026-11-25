@@ -69,19 +69,85 @@
 }
 
 .list {
-  display: flex;
-  flex-direction: column;
-  padding: 0;
   margin: 24px 0 40px;
-  list-style: none;
+
+  ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
 }
 
-.item {
+.row {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 6px 8px;
+  padding: 8px 12px;
   border-bottom: 1px solid rgb(235, 235, 235);
+
+  .index {
+    width: 32px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    color: rgb(120, 120, 120);
+  }
+
+  .columns {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+  }
+
+  .duration,
+  .read,
+  .date {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: rgb(120, 120, 120);
+  }
+
+  .duration {
+    width: 50px;
+    text-align: right;
+  }
+
+  .read {
+    width: 50px;
+  }
+
+  .date {
+    width: 80px;
+  }
+}
+
+.list_header {
+  .index,
+  .header_title,
+  .header_detail,
+  .duration,
+  .read,
+  .date {
+    font-size: 12px;
+    color: rgb(150, 150, 150);
+  }
+
+  .header_title {
+    flex: 1;
+    padding-left: 52px;
+  }
+
+  .header_detail {
+    flex-shrink: 0;
+    width: 32px;
+    text-align: center;
+  }
+}
+
+.item {
   cursor: pointer;
 
   &:hover {
@@ -90,14 +156,6 @@
 
   &.current {
     background: rgb(235, 243, 255);
-  }
-
-  .index {
-    width: 32px;
-    font-size: 13px;
-    font-variant-numeric: tabular-nums;
-    text-align: center;
-    color: rgb(120, 120, 120);
   }
 
   .item_thumbnail {
@@ -131,8 +189,9 @@
 
   .detail {
     display: flex;
+    justify-content: center;
     flex-shrink: 0;
-    padding: 0 8px;
+    width: 32px;
   }
 
   .detail_link {

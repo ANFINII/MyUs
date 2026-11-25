@@ -1,8 +1,12 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PlaylistDetailOut } from 'types/internal/playlist'
 import { UserPageTab } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
+import { formatTime } from 'utils/functions/datetime'
+import { formatCount } from 'utils/functions/media/common'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
+import { useDatetime } from 'components/hooks/useDatetime'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
@@ -28,11 +32,19 @@ export default function UserPagePlaylist(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { current, play, playShuffle } = useAudioPlayer()
   const { toast, handleToast } = useToast()
+  const { formatNumericDate } = useDatetime()
+  const [durations, setDurations] = useState<Record<string, string>>({})
 
   const handleUserPage = () => router.push({ pathname: `/userpage/${author.ulid}`, query: { tab: UserPageTab.Playlist } })
   const handlePlay = (index: number) => play(audios, index)
   const handlePlayShuffle = () => playShuffle(audios)
   const handleStop = (e: React.MouseEvent) => e.stopPropagation()
+
+  const handleDuration = (audioUlid: string, e: React.SyntheticEvent<HTMLAudioElement>) => {
+    const { duration } = e.currentTarget
+    if (!isFinite(duration)) return
+    setDurations((prev) => ({ ...prev, [audioUlid]: formatTime(duration) }))
+  }
 
   const button = <Button color="purple" size="s" name={t('setting.mypage.userpage')} onClick={handleUserPage} />
 
@@ -59,23 +71,41 @@ export default function UserPagePlaylist(props: Props): React.JSX.Element {
       </section>
 
       {audios.length > 0 ? (
-        <ul className={style.list}>
-          {audios.map((audio, index) => (
-            <li key={audio.ulid} className={cx(style.item, current?.ulid === audio.ulid && style.current)} onClick={() => handlePlay(index)}>
-              <span className={style.index}>{String(index + 1).padStart(3, '0')}</span>
-              <ExImage src={audio.image || audio.channel.avatar} className={style.item_thumbnail} />
-              <div className={style.item_text}>
-                <div className={style.item_title}>{audio.title}</div>
-                <div className={style.item_channel}>{audio.channel.name}</div>
-              </div>
-              <span className={style.detail} onClick={handleStop}>
-                <Link href={`/media/audio/${audio.ulid}`} className={style.detail_link}>
-                  <IconArrow size="16" type="external" />
-                </Link>
-              </span>
-            </li>
-          ))}
-        </ul>
+        <div className={style.list}>
+          <div className={cx(style.row, style.list_header)}>
+            <span className={style.index}>#</span>
+            <span className={style.header_title}>{t('playlist.title')}</span>
+            <div className={style.columns}>
+              <span className={style.read}>{t('playlist.play')}</span>
+              <span className={style.date}>{t('playlist.publishDate')}</span>
+              <span className={style.duration}>{t('playlist.duration')}</span>
+              <span className={style.header_detail}>{t('playlist.detail')}</span>
+            </div>
+          </div>
+          <ul>
+            {audios.map((audio, index) => (
+              <li key={audio.ulid} className={cx(style.row, style.item, current?.ulid === audio.ulid && style.current)} onClick={() => handlePlay(index)}>
+                <span className={style.index}>{String(index + 1).padStart(3, '0')}</span>
+                <ExImage src={audio.image || audio.channel.avatar} className={style.item_thumbnail} />
+                <div className={style.item_text}>
+                  <div className={style.item_title}>{audio.title}</div>
+                  <div className={style.item_channel}>{audio.channel.name}</div>
+                </div>
+                <div className={style.columns}>
+                  <span className={style.read}>{formatCount(audio.read)}</span>
+                  <time className={style.date}>{formatNumericDate(audio.publishAt)}</time>
+                  <span className={style.duration}>{durations[audio.ulid]}</span>
+                  <span className={style.detail} onClick={handleStop}>
+                    <Link href={`/media/audio/${audio.ulid}`} className={style.detail_link}>
+                      <IconArrow size="16" type="external" />
+                    </Link>
+                  </span>
+                </div>
+                <audio src={audio.audio} preload="metadata" onLoadedMetadata={(e) => handleDuration(audio.ulid, e)} hidden />
+              </li>
+            ))}
+          </ul>
+        </div>
       ) : (
         <Empty content={t('playlist.emptyAudio')} />
       )}
