@@ -3,13 +3,14 @@ from datetime import datetime
 from ninja import UploadedFile
 from myus.domain.advertise.data import AdvertiseData
 from myus.domain.advertise.interface import ADVERTISE_PAGE_SIZE, AdvertiseInterface, FilterOption, PageOption, SortOption
-from myus.domain.advertise.price import advertise_format, format_rate
+from myus.domain.advertise.price import advertise_format, format_rate, regions_price
 from myus.domain.advertise.validation import ADVERTISE_VIDEO_MAX_SECONDS, ADVERTISE_WEEKS
 from myus.domain.payment.data import Money
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, InputError, NotFoundError, Result, ValidationError
 from myus.utils.enum.advertise import AdvertiseType, AdvertiseStatus, AdvertiseFormat
+from myus.utils.enum.i18n import Region
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.map import country_currency
@@ -119,7 +120,7 @@ def create_manage_advertise(user_id: int, input: AdvertiseCreateDTO, image: Uplo
     format = advertise_format(duration)
     price = Money(amount=0, currency=currency)
     if is_all:
-        price_ret = get_advertise_price_data(input.weeks, format, currency)
+        price_ret = get_advertise_price_data(input.weeks, format, input.regions, currency)
         if price_ret.is_err:
             return Result.err(price_ret.err_value)
 
@@ -143,7 +144,6 @@ def create_manage_advertise(user_id: int, input: AdvertiseCreateDTO, image: Uplo
         publish=input.publish,
         created=datetime.min,
         updated=datetime.min,
-        category_ulids=input.category_ulids if is_all else [],
         regions=input.regions if is_all else [],
         price=price,
         period=None if is_all else input.period,
@@ -202,6 +202,11 @@ def update_manage_advertise(user_id: int, ulid: str, input: AdvertiseUpdateDTO, 
         log.info("format exceeded", ulid=ulid, format=format.value, paid_format=obj.format.value)
         return Result.err(ValidationError("error.advertiseFormatExceeded"))
 
+    currency = obj.price.currency
+    if obj.type == AdvertiseType.ALL and obj.status == AdvertiseStatus.ACTIVE and regions_price(input.regions, currency).amount > regions_price(obj.regions, currency).amount:
+        log.info("regions exceeded", ulid=ulid, regions=[r.value for r in input.regions], paid_regions=[r.value for r in obj.regions])
+        return Result.err(ValidationError("error.advertiseRegionsExceeded"))
+
     user_ret = get_user_data(user_id=user_id)
     if user_ret.is_err:
         return Result.err(user_ret.err_value)
@@ -213,7 +218,7 @@ def update_manage_advertise(user_id: int, ulid: str, input: AdvertiseUpdateDTO, 
 
     price = obj.price
     if obj.type == AdvertiseType.ALL and obj.status == AdvertiseStatus.PENDING:
-        price_ret = get_advertise_price_data(obj.weeks, format, obj.price.currency)
+        price_ret = get_advertise_price_data(obj.weeks, format, input.regions, currency)
         if price_ret.is_err:
             return Result.err(price_ret.err_value)
 
@@ -226,7 +231,6 @@ def update_manage_advertise(user_id: int, ulid: str, input: AdvertiseUpdateDTO, 
         content=input.content,
         format=format,
         publish=input.publish,
-        category_ulids=input.category_ulids if obj.type == AdvertiseType.ALL else [],
         regions=input.regions if obj.type == AdvertiseType.ALL else [],
         price=price,
         period=input.period if obj.type == AdvertiseType.ONE else obj.period,
@@ -263,9 +267,12 @@ def delete_manage_advertise(user_id: int, ulids: list[str]) -> Result[None, Find
 
 
 @Result.shield_exception()
-def get_manage_advertise_price(user_id: int, weeks: int, format: AdvertiseFormat) -> Result[AdvertisePriceDTO, InputError]:
+def get_manage_advertise_price(user_id: int, weeks: int, format: AdvertiseFormat, regions: list[Region]) -> Result[AdvertisePriceDTO, InputError]:
     if weeks not in ADVERTISE_WEEKS:
         return Result.err(ValidationError("error.advertiseWeeks"))
+
+    if len(regions) == 0:
+        return Result.err(ValidationError("error.advertiseRegions"))
 
     user_ret = get_user_data(user_id=user_id)
     if user_ret.is_err:
@@ -277,7 +284,7 @@ def get_manage_advertise_price(user_id: int, weeks: int, format: AdvertiseFormat
         return Result.err(NotFoundError("error.userNotFound"))
 
     currency = country_currency(user.profile.country)
-    price_ret = get_advertise_price_data(weeks, format, currency)
+    price_ret = get_advertise_price_data(weeks, format, regions, currency)
     if price_ret.is_err:
         return Result.err(price_ret.err_value)
 

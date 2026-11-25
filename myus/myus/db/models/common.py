@@ -3,7 +3,6 @@ from django.db import models
 from myus.utils.constants.choice import ADVERTISE_TYPE_CHOICES, ADVERTISE_STATUS_CHOICES, ADVERTISE_FORMAT_CHOICES, CURRENCY_CHOICES
 from myus.utils.enum.advertise import AdvertiseType
 from myus.utils.functions.file import advertise_image_upload, advertise_video_upload
-from .master import Category
 from .user import User
 
 
@@ -29,7 +28,6 @@ class Advertise(models.Model):
     id       = models.BigAutoField(primary_key=True)
     ulid     = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
     author   = models.ForeignKey(User, on_delete=models.CASCADE)
-    category = models.ManyToManyField(Category, blank=True)
     title    = models.CharField(max_length=100)
     url      = models.URLField(max_length=500)
     content  = models.TextField()

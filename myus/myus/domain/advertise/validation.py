@@ -11,6 +11,9 @@ def validate(obj: AdvertiseData) -> Result[None, ValidationError]:
     if obj.type == AdvertiseType.ALL and obj.weeks not in ADVERTISE_WEEKS:
         return Result.err(ValidationError("error.advertiseWeeks"))
 
+    if obj.type == AdvertiseType.ALL and len(obj.regions) == 0:
+        return Result.err(ValidationError("error.advertiseRegions"))
+
     if obj.type == AdvertiseType.ALL and obj.price.amount <= 0:
         return Result.err(ValidationError("error.advertisePrice"))
 

@@ -13,7 +13,7 @@ from myus.usecase.payment._convert import PAYMENT_EVENT_MAX_ATTEMPTS
 from myus.usecase.payment.core import export_ledger, process_payment_events, receive_payment_event, replay_payment_events, requeue_payment_events
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.advertise import AdvertiseType, AdvertiseStatus, AdvertiseFormat
-from myus.utils.enum.i18n import Currency
+from myus.utils.enum.i18n import Currency, Region
 from myus.utils.enum.payment import LedgerEntryType, PaymentProvider, PaymentStatus, PayoutStatus, ProductType, SubscriptionStatus, WebhookEventType
 from myus.utils.enum.user import PlanName
 from tests.fakes import provider_subscription
@@ -112,7 +112,7 @@ def make_advertise(author: User) -> Advertise:
         weeks=2,
         price=600,
         currency=Currency.JPY,
-        regions=[],
+        regions=[Region.KANTO.value],
     )
     advertise: Advertise = Advertise.objects.get(id=created.id)
     return advertise

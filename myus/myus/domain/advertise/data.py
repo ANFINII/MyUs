@@ -23,7 +23,6 @@ class AdvertiseData:
     publish: bool
     created: datetime
     updated: datetime
-    category_ulids: list[str]
     regions: list[Region]
     price: Money
     period: date | None

@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 from typing import assert_never
-from ninja import Router
+from ninja import Query, Router
 from django.http import HttpRequest
 from myus.domain.payment.provider.data import CancelFailedData, CancelSuccessData, CheckoutCreatedData, CheckoutFailedData, PaymentMethodSessionCreatedData, PaymentMethodSessionFailedData, PlanChangeFailedData, PlanChangeSuccessData, RevokeFailedData, RevokeSuccessData, SellerOnboardCreatedData, SellerOnboardFailedData, WebhookVerifiedData, WebhookVerifyFailedData
 from myus.usecase.manage.advertise.core import get_manage_advertise_price
@@ -8,6 +8,7 @@ from myus.usecase.payment.core import cancel_subscription, change_plan, create_a
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.advertise import AdvertiseFormat
+from myus.utils.enum.i18n import Region
 from myus.utils.enum.payment import PaymentProvider, SubscriptionStatus, WebhookVerifyError
 from .auth import auth_check
 from .schema.advertise import AdvertisePriceOut
@@ -138,8 +139,8 @@ class PaymentAPI:
 
     @staticmethod
     @router.get("/advertise/price", response={200: AdvertisePriceOut, 400: ErrorOut, 500: ErrorOut})
-    def advertise_price(request: HttpRequest, weeks: int, format: AdvertiseFormat):
-        log.info("request", weeks=weeks, format=format.value)
+    def advertise_price(request: HttpRequest, weeks: int, format: AdvertiseFormat, regions: Query[list[Region]]):
+        log.info("request", weeks=weeks, format=format.value, regions=[r.value for r in regions])
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -149,7 +150,7 @@ class PaymentAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        price_ret = get_manage_advertise_price(user_id, weeks, format)
+        price_ret = get_manage_advertise_price(user_id, weeks, format, regions)
         if price_ret.is_err:
             message = price_ret.err_value.message
             match price_ret.err_value:

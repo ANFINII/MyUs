@@ -14,7 +14,6 @@ class AdvertiseIn(BaseModel):
     publish: bool
     type: AdvertiseType
     weeks: int
-    category_ulids: list[str] = []
     regions: list[Region] = []
     period: FormDate
 
@@ -24,7 +23,6 @@ class AdvertiseUpdateIn(BaseModel):
     url: Url
     content: str
     publish: bool
-    category_ulids: list[str] = []
     regions: list[Region] = []
     period: FormDate
 
@@ -44,7 +42,6 @@ class AdvertiseOut(BaseModel):
     publish: bool
     created: datetime
     updated: datetime
-    category_ulids: list[str]
     regions: list[Region]
     price: MoneyOut
     period: date | None

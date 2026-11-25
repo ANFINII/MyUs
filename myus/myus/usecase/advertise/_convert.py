@@ -7,7 +7,7 @@ from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.access_log import AccessType
 from myus.utils.enum.advertise import AdvertiseType, AdvertiseFormat
-from myus.utils.enum.i18n import Currency
+from myus.utils.enum.i18n import Currency, Region
 from ..access_log._convert import get_active_user_count_data, save_access_data
 from ..dto.advertise import AdvertisePriceDTO
 
@@ -40,7 +40,7 @@ def is_active(ad: AdvertiseData, today: date) -> bool:
 
 
 @Result.shield_exception()
-def get_advertise_price_data(weeks: int, format: AdvertiseFormat, currency: Currency) -> Result[AdvertisePriceDTO, FatalError]:
+def get_advertise_price_data(weeks: int, format: AdvertiseFormat, regions: list[Region], currency: Currency) -> Result[AdvertisePriceDTO, FatalError]:
     count_ret = get_active_user_count_data(timezone.now() - timedelta(days=ACTIVE_USER_DAYS))
     if count_ret.is_err:
         return Result.err(count_ret.err_value)
@@ -48,6 +48,6 @@ def get_advertise_price_data(weeks: int, format: AdvertiseFormat, currency: Curr
     active_users = count_ret.ok_value
     return Result.ok(AdvertisePriceDTO(
         rate=format_rate(format),
-        weekly=weekly_price(active_users, currency),
-        price=advertise_price(active_users, weeks, format, currency),
+        weekly=weekly_price(active_users, regions, currency),
+        price=advertise_price(active_users, weeks, format, regions, currency),
     ))

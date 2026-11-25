@@ -24,7 +24,6 @@ def convert_data(obj: Advertise) -> AdvertiseData:
         publish=obj.publish,
         created=obj.created,
         updated=obj.updated,
-        category_ulids=[c.ulid for c in obj.category.all()],
         regions=[Region(r) for r in obj.regions],
         price=Money(amount=obj.price, currency=Currency(obj.currency)),
         period=obj.period,

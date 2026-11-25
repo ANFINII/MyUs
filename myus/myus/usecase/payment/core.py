@@ -208,7 +208,7 @@ def create_advertise_checkout(user_id: int, advertise_ulid: str, locale: Locale)
         log.warning("not pending", advertise_ulid=advertise_ulid, type=obj.type.value, status=obj.status.value)
         return Result.err(ValidationError("error.advertiseAlreadyPaid"))
 
-    price_ret = get_advertise_price_data(obj.weeks, obj.format, obj.price.currency)
+    price_ret = get_advertise_price_data(obj.weeks, obj.format, obj.regions, obj.price.currency)
     if price_ret.is_err:
         return Result.err(price_ret.err_value)
 

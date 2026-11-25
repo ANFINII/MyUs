@@ -1,7 +1,6 @@
 from django.db.models import F, Q
 from django.db.models.query import QuerySet
 from myus.db.models.common import Advertise
-from myus.db.models.master import Category
 from myus.domain.advertise.data import AdvertiseData
 from myus.domain.advertise.interface import AdvertiseInterface, FilterOption, PageOption, SortOption
 from myus.domain.advertise.validation import validate
@@ -36,7 +35,7 @@ def _filter_q_list(filter: FilterOption) -> list[Q]:
 
 class AdvertiseRepository(AdvertiseInterface):
     def queryset(self) -> QuerySet[Advertise]:
-        return Advertise.objects.prefetch_related("category")
+        return Advertise.objects.all()
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
@@ -67,11 +66,6 @@ class AdvertiseRepository(AdvertiseInterface):
 
         models = [marshal_data(o) for o in objs]
         new_ids = get_save_new_ids(models, ADVERTISE_FIELDS)
-
-        ulids = {u for o in objs for u in o.category_ulids}
-        category_map = dict(Category.objects.filter(ulid__in=ulids).values_list("ulid", "id"))
-        for model, obj in zip(models, objs):
-            model.category.set([category_map[u] for u in obj.category_ulids if u in category_map])
 
         return Result.ok(new_ids)
 

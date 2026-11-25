@@ -13,7 +13,6 @@ class AdvertiseCreateDTO:
     publish: bool
     type: AdvertiseType
     weeks: int
-    category_ulids: list[str]
     regions: list[Region]
     period: date | None
 
@@ -24,7 +23,6 @@ class AdvertiseUpdateDTO:
     url: str
     content: str
     publish: bool
-    category_ulids: list[str]
     regions: list[Region]
     period: date | None
 
