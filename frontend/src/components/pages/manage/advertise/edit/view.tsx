@@ -2,10 +2,11 @@ import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { Advertise, AdvertiseUpdateIn } from 'types/internal/advertise'
+import { Money } from 'types/internal/payment'
 import { putManageAdvertise } from 'api/internal/manage/update'
-import { postPaymentAdvertiseCheckout } from 'api/internal/payment'
-import { AdvertiseStatus, AdvertiseType, Fetch, FetchError, Region } from 'utils/constants/enum'
-import { isAdvertiseVideoLong } from 'utils/functions/advertise'
+import { getPaymentAdvertisePrice, postPaymentAdvertiseCheckout } from 'api/internal/payment'
+import { AdvertiseFormat, AdvertiseStatus, AdvertiseType, Fetch, FetchError, Region } from 'utils/constants/enum'
+import { advertiseFormat, isAdvertiseVideoLong } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
 import { videoDuration } from 'utils/functions/file'
 import { useLoading } from 'components/hooks/useLoading'
@@ -40,6 +41,8 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const { toast, handleToast } = useToast()
   const [values, setValues] = useState<AdvertiseUpdateIn>({ title, url, content, publish, regions, period: period ?? '' })
   const [isVideoLong, setIsVideoLong] = useState<boolean>(false)
+  const [estimateFormat, setEstimateFormat] = useState<AdvertiseFormat>(format)
+  const [estimate, setEstimate] = useState<Money>(price)
 
   const isAll = type === AdvertiseType.All
   const isPending = status === AdvertiseStatus.Pending
@@ -50,16 +53,54 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handlePeriod = (period: string) => setValues({ ...values, period })
   const handleImage = (file: File) => setValues({ ...values, image: file })
-  const handleRegions = (regions: Region[]) => setValues({ ...values, regions })
+
+  const handlePrice = async (format: AdvertiseFormat, regions: Region[]) => {
+    const ret = await getPaymentAdvertisePrice({ weeks, format, regions })
+    if (ret.isErr()) {
+      handleToast(errorMessage(ret.error, FetchError.Get), true)
+      return
+    }
+    setEstimate(ret.value.price)
+  }
+
+  const handleRegions = async (regions: Region[]) => {
+    setValues({ ...values, regions })
+    if (isPending) await handlePrice(estimateFormat, regions)
+  }
 
   const handleVideo = async (file: File) => {
     setValues((prev) => ({ ...prev, video: file }))
     const duration = await videoDuration(file)
-    setIsVideoLong(isAdvertiseVideoLong(duration))
+    const isLong = isAdvertiseVideoLong(duration)
+    setIsVideoLong(isLong)
+    if (!isPending || isLong) return
+    const nextFormat = advertiseFormat(duration)
+    setEstimateFormat(nextFormat)
+    await handlePrice(nextFormat, values.regions)
+  }
+
+  const handleSave = async (): Promise<boolean> => {
+    const { title, url, content, period } = values
+    if (!validate(isAll ? { title, url, content } : { title, url, content, period })) return false
+    if (isVideoLong) {
+      handleToast('error.advertiseVideoLength', true)
+      return false
+    }
+    const ret = await putManageAdvertise(data.ulid, { ...values, period: isAll ? undefined : period })
+    if (ret.isErr()) {
+      handleToast(errorMessage(ret.error, FetchError.Put), true)
+      return false
+    }
+    return true
   }
 
   const handlePay = async () => {
     handleLoading(true)
+    const isSaved = await handleSave()
+    if (!isSaved) {
+      handleLoading(false)
+      return
+    }
     const ret = await postPaymentAdvertiseCheckout({ advertiseUlid: data.ulid, locale: toLocale(router.locale) })
     if (ret.isErr()) {
       handleLoading(false)
@@ -70,20 +111,10 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   }
 
   const handleForm = async () => {
-    const { title, url, content, period } = values
-    if (!validate(isAll ? { title, url, content } : { title, url, content, period })) return
-    if (isVideoLong) {
-      handleToast('error.advertiseVideoLength', true)
-      return
-    }
     handleLoading(true)
-    const ret = await putManageAdvertise(data.ulid, { ...values, period: isAll ? undefined : period })
+    const isSaved = await handleSave()
     handleLoading(false)
-    if (ret.isErr()) {
-      handleToast(errorMessage(ret.error, FetchError.Put), true)
-      return
-    }
-    handleToast(Fetch.Save, false)
+    if (isSaved) handleToast(Fetch.Save, false)
   }
 
   const button = (
@@ -110,9 +141,9 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
               <RegionSelect regions={values.regions} onChange={handleRegions} />
               <PriceSummary
                 weeks={weeks}
-                format={format}
+                format={estimateFormat}
                 totalLabel={isPending ? t('manage.advertise.total') : t('manage.advertise.paid')}
-                total={price}
+                total={estimate}
                 notes={isPending ? [t('manage.advertise.pendingNote')] : [t('error.advertiseFormatExceeded'), t('error.advertiseRegionsExceeded')]}
               />
             </>
