@@ -1,5 +1,6 @@
 import { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { searchPathname } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { useRouter } from 'components/hooks/useRouter'
 import IconSearch from 'components/parts/Icon/Search'
@@ -22,7 +23,7 @@ export default function Search(props: Props): React.JSX.Element {
 
   const handleSearch = () => {
     const query = value ? { search: value } : {}
-    router.push({ pathname: router.pathname, query })
+    router.push({ pathname: searchPathname(router.pathname), query })
     onSearch?.()
   }
 
