@@ -1,22 +1,20 @@
 import { Advertise, AdvertisePriceParams } from 'types/internal/advertise'
-import { AdvertiseFormat, AdvertiseStatus, AdvertiseType } from 'utils/constants/enum'
+import { AdvertiseFormat, AdvertiseStatus } from 'utils/constants/enum'
 import { datetimeLocal } from 'utils/functions/datetime'
 
 const ADVERTISE_WEEKS_MIN = 1
 export const ADVERTISE_WEEKS = [ADVERTISE_WEEKS_MIN, 2, 4]
 export const ADVERTISE_LIMIT = 5
 export const ADVERTISE_PRICE_PARAMS: AdvertisePriceParams = { weeks: ADVERTISE_WEEKS_MIN, format: AdvertiseFormat.Image }
-const ADVERTISE_ONE_VIDEO_MAX_SECONDS = 30
-const ADVERTISE_ALL_VIDEO_MAX_SECONDS = 300
+const ADVERTISE_VIDEO_MAX_SECONDS = 300
 
 export const advertiseFormat = (duration: number): AdvertiseFormat => {
   if (duration <= 0) return AdvertiseFormat.Image
   return AdvertiseFormat.Video
 }
 
-export const isAdvertiseVideoLong = (duration: number, type: AdvertiseType): boolean => {
-  const maxSeconds = type === AdvertiseType.All ? ADVERTISE_ALL_VIDEO_MAX_SECONDS : ADVERTISE_ONE_VIDEO_MAX_SECONDS
-  return duration <= 0 || duration > maxSeconds
+export const isAdvertiseVideoLong = (duration: number): boolean => {
+  return duration <= 0 || duration > ADVERTISE_VIDEO_MAX_SECONDS
 }
 
 export const isAdvertiseRunning = (advertise: Advertise): boolean => {

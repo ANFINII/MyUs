@@ -58,7 +58,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const handleVideo = async (file: File) => {
     setValues((prev) => ({ ...prev, video: file }))
     const duration = await videoDuration(file)
-    setIsVideoLong(isAdvertiseVideoLong(duration, type))
+    setIsVideoLong(isAdvertiseVideoLong(duration))
   }
 
   const handlePay = async () => {
@@ -107,7 +107,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
           <Input label={t('manage.form.url')} name="url" type="url" maxLength={500} value={values.url} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" value={values.content} required error={error} onChange={handleText} />
           <InputFile label={t('manage.form.image')} accept="image/*" required error={error} onChange={handleImage} />
-          <InputFile label={t(isAll ? 'manage.advertise.videoAll' : 'manage.advertise.videoOne')} accept="video/*" error={isVideoLong ? t('error.advertiseVideoLength') : undefined} onChange={handleVideo} />
+          <InputFile label={t('manage.advertise.video')} accept="video/*" error={isVideoLong ? t('error.advertiseVideoLength') : undefined} onChange={handleVideo} />
           {isAll ? (
             <>
               <TargetSelect categories={categories} categoryUlids={values.categoryUlids} regions={values.regions} onCategories={handleCategories} onRegions={handleRegions} />

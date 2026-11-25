@@ -49,7 +49,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const [estimate, setEstimate] = useState<AdvertisePrice>(price)
 
   const isAll = values.type === AdvertiseType.All
-  const isVideoLong = values.video !== undefined && isAdvertiseVideoLong(duration, values.type)
+  const isVideoLong = values.video !== undefined && isAdvertiseVideoLong(duration)
   const weekOptions = ADVERTISE_WEEKS.map((weeks) => ({ label: t('manage.advertise.weeksOption', { count: weeks }), value: String(weeks) }))
 
   const handlePrice = async (weeks: number, format: AdvertiseFormat) => {
@@ -72,7 +72,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
 
   const handleType = async (type: AdvertiseType) => {
     setValues({ ...values, type })
-    if (type === AdvertiseType.All && !isAdvertiseVideoLong(duration, type)) await handlePrice(values.weeks, format)
+    if (type === AdvertiseType.All && !isAdvertiseVideoLong(duration)) await handlePrice(values.weeks, format)
   }
 
   const handleWeeks = async (e: ChangeEvent<HTMLSelectElement>) => {
@@ -87,7 +87,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
     const nextFormat = advertiseFormat(nextDuration)
     setDuration(nextDuration)
     setFormat(nextFormat)
-    if (isAll && !isAdvertiseVideoLong(nextDuration, values.type)) await handlePrice(values.weeks, nextFormat)
+    if (isAll && !isAdvertiseVideoLong(nextDuration)) await handlePrice(values.weeks, nextFormat)
   }
 
   const handleForm = async () => {
@@ -135,7 +135,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
           <Input label={t('manage.form.url')} name="url" type="url" maxLength={500} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" required error={error} onChange={handleText} />
           <InputFile label={t('manage.form.image')} accept="image/*" required error={error} onChange={handleImage} />
-          <InputFile label={t(isAll ? 'manage.advertise.videoAll' : 'manage.advertise.videoOne')} accept="video/*" error={isVideoLong ? t('error.advertiseVideoLength') : undefined} onChange={handleVideo} />
+          <InputFile label={t('manage.advertise.video')} accept="video/*" error={isVideoLong ? t('error.advertiseVideoLength') : undefined} onChange={handleVideo} />
           {isAll ? (
             <>
               <TargetSelect categories={categories} categoryUlids={values.categoryUlids} regions={values.regions} onCategories={handleCategories} onRegions={handleRegions} />
