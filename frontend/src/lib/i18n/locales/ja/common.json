@@ -715,7 +715,7 @@
   "count": {
     "subscribers": "登録者数",
     "followers": "フォロワー数：{{count}}",
-    "following": "フォロー数　：{{count}}",
+    "following": "フォロー数：{{count}}",
     "subscriberCount": "登録者数：{{count}}"
   },
   "subscribe": {
