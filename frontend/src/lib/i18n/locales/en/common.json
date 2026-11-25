@@ -319,7 +319,7 @@
     "home": "Home",
     "follow": "Following",
     "channel": "Channels",
-    "knowledge": "Features",
+    "overview": "Features",
     "userpolicy": "Terms of Service",
     "privacy": "Privacy Policy"
   },
@@ -1025,7 +1025,7 @@
         "content": "The latest versions of Google Chrome, Safari, Microsoft Edge, and Firefox"
       }
     },
-    "knowledge": {
+    "overview": {
       "title": "Features",
       "myus": {
         "label": "MyUs",
@@ -1049,11 +1049,11 @@
       },
       "picture": {
         "label": "Picture",
-        "content": "Post photos and illustrations."
+        "content": "Post photos and illustrations. You can also sell the original images."
       },
       "chat": {
         "label": "Chat",
-        "content": "Talk with people from all over the world. You can also use it like a message board."
+        "content": "Post chats and talk with people from all over the world. You can also charge for joining."
       },
       "channel": {
         "label": "Channels",
