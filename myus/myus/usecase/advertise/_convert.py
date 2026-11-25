@@ -2,7 +2,7 @@ from datetime import date, timedelta
 from django.utils import timezone
 from myus.domain.advertise.data import AdvertiseData
 from myus.domain.advertise.interface import AdvertiseInterface
-from myus.domain.advertise.price import ACTIVE_USER_DAYS, advertise_price, format_rate, weekly_price
+from myus.domain.advertise.price import ACTIVE_USER_DAYS, advertise_price, advertise_used_days, format_rate, weekly_price
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.access_log import AccessType
@@ -41,10 +41,7 @@ def is_active(ad: AdvertiseData, today: date) -> bool:
 
 def advertise_pace(ad: AdvertiseData, today: date) -> float:
     weekly = max(ad.price.amount / max(ad.weeks, 1), 1)
-    days = 1
-    if ad.period is not None and ad.weeks > 0:
-        start = ad.period - timedelta(days=ad.weeks * 7 - 1)
-        days = max((today - start).days + 1, 1)
+    days = advertise_used_days(ad.weeks, ad.period, today) if ad.period is not None and ad.weeks > 0 else 1
     return ad.impression / (weekly * days)
 
 

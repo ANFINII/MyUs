@@ -9,6 +9,7 @@ class AdvertiseType(str, Enum):
 class AdvertiseStatus(str, Enum):
     PENDING = "Pending"
     ACTIVE = "Active"
+    CANCELED = "Canceled"
 
 
 class AdvertiseFormat(str, Enum):

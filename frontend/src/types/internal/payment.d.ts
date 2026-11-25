@@ -40,6 +40,14 @@ export interface PaymentAdvertiseCheckoutIn {
   locale: Locale
 }
 
+export interface PaymentAdvertiseCancelIn {
+  advertiseUlid: string
+}
+
+export interface PaymentAdvertiseCancelOut {
+  refund: Money
+}
+
 export interface PaymentChangeIn {
   plan: string
 }

@@ -1,14 +1,17 @@
 import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
+import { queryKeys } from 'lib/query/keys'
 import { Advertise, AdvertiseUpdateIn } from 'types/internal/advertise'
 import { Money } from 'types/internal/payment'
 import { putManageAdvertise } from 'api/internal/manage/update'
-import { getPaymentAdvertisePrice, postPaymentAdvertiseCheckout } from 'api/internal/payment'
+import { getPaymentAdvertisePrice, postPaymentAdvertiseCancel, postPaymentAdvertiseCheckout } from 'api/internal/payment'
 import { AdvertiseFormat, AdvertiseStatus, AdvertiseType, Fetch, FetchError, Region } from 'utils/constants/enum'
-import { advertiseFormat, isAdvertiseVideoLong } from 'utils/functions/advertise'
+import { advertiseFormat, advertiseRefund, isAdvertiseVideoLong } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
 import { videoDuration } from 'utils/functions/file'
+import { formatPrice } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
@@ -20,6 +23,7 @@ import DatePicker from 'components/parts/Input/DatePicker'
 import InputFile from 'components/parts/Input/File'
 import Textarea from 'components/parts/Input/Textarea'
 import ToggleCard from 'components/parts/Input/ToggleCard'
+import Modal from 'components/parts/Modal'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import PriceSummary from '../PriceSummary'
@@ -35,7 +39,8 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const { title, url, content, publish, type, status, format, weeks, regions, price, period } = data
 
   const router = useRouter()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const queryClient = useQueryClient()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const { toast, handleToast } = useToast()
@@ -43,11 +48,14 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const [isVideoLong, setIsVideoLong] = useState<boolean>(false)
   const [estimateFormat, setEstimateFormat] = useState<AdvertiseFormat>(format)
   const [estimate, setEstimate] = useState<Money>(price)
+  const [isModal, setIsModal] = useState<boolean>(false)
 
   const isAll = type === AdvertiseType.All
   const isPending = status === AdvertiseStatus.Pending
+  const refund = advertiseRefund(data)
 
   const handleBack = () => router.push('/manage/advertise')
+  const handleModal = () => setIsModal(!isModal)
   const handlePublish = () => setValues({ ...values, publish: !values.publish })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
@@ -110,6 +118,19 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
     router.push(ret.value.url)
   }
 
+  const handleCancel = async () => {
+    handleLoading(true)
+    const ret = await postPaymentAdvertiseCancel({ advertiseUlid: data.ulid })
+    handleLoading(false)
+    if (ret.isErr()) {
+      handleModal()
+      handleToast(errorMessage(ret.error, FetchError.Post), true)
+      return
+    }
+    await queryClient.invalidateQueries({ queryKey: queryKeys.manageAdvertiseAll })
+    router.push('/manage/advertise')
+  }
+
   const handleForm = async () => {
     handleLoading(true)
     const isSaved = await handleSave()
@@ -120,6 +141,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const button = (
     <HStack gap="4">
       {isPending && <Button color="green" size="s" name={t('manage.advertise.payShort')} loading={loading} onClick={handlePay} />}
+      {refund && <Button color="red" size="s" name={t('manage.advertise.cancel')} loading={loading} onClick={handleModal} />}
       <Button color="green" size="s" name={t('manage.button.save')} loading={loading} onClick={handleForm} />
       <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
     </HStack>
@@ -144,7 +166,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
                 format={estimateFormat}
                 totalLabel={isPending ? t('manage.advertise.total') : t('manage.advertise.paid')}
                 total={estimate}
-                notes={isPending ? [t('manage.advertise.pendingNote')] : [t('error.advertiseFormatExceeded'), t('error.advertiseRegionsExceeded')]}
+                notes={isPending ? [t('manage.advertise.pendingNote')] : [t('error.advertiseFormatExceeded'), t('error.advertiseRegionsExceeded'), t('manage.advertise.cancelNote')]}
               />
             </>
           ) : (
@@ -152,6 +174,19 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
           )}
         </VStack>
       </form>
+      {refund && (
+        <Modal
+          open={isModal}
+          onClose={handleModal}
+          title={t('manage.advertise.cancel')}
+          actions={[
+            { name: t('manage.advertise.cancel'), color: 'red', loading, onClick: handleCancel },
+            { name: t('status.back'), color: 'white', onClick: handleModal },
+          ]}
+        >
+          <div>{t('manage.advertise.cancelConfirm', { price: formatPrice(refund.amount, refund.currency, i18n.language) })}</div>
+        </Modal>
+      )}
     </Main>
   )
 }

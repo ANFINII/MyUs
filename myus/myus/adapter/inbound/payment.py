@@ -2,18 +2,18 @@ from datetime import datetime, timezone
 from typing import assert_never
 from ninja import Query, Router
 from django.http import HttpRequest
-from myus.domain.payment.provider.data import CancelFailedData, CancelSuccessData, CheckoutCreatedData, CheckoutFailedData, PaymentMethodSessionCreatedData, PaymentMethodSessionFailedData, PlanChangeFailedData, PlanChangeSuccessData, RevokeFailedData, RevokeSuccessData, SellerOnboardCreatedData, SellerOnboardFailedData, WebhookVerifiedData, WebhookVerifyFailedData
+from myus.domain.payment.provider.data import CancelFailedData, CancelSuccessData, CheckoutCreatedData, CheckoutFailedData, PaymentMethodSessionCreatedData, PaymentMethodSessionFailedData, PlanChangeFailedData, PlanChangeSuccessData, RefundFailedData, RefundSuccessData, RevokeFailedData, RevokeSuccessData, SellerOnboardCreatedData, SellerOnboardFailedData, WebhookVerifiedData, WebhookVerifyFailedData
 from myus.usecase.manage.advertise.core import get_manage_advertise_price
-from myus.usecase.payment.core import cancel_subscription, change_plan, create_advertise_checkout, create_checkout, create_payment_method_session, create_product_checkout, get_plan_prices, get_seller, get_subscription, onboard_seller, receive_payment_event, revoke_cancellation, verify_webhook
+from myus.usecase.payment.core import cancel_advertise, cancel_subscription, change_plan, create_advertise_checkout, create_checkout, create_payment_method_session, create_product_checkout, get_plan_prices, get_seller, get_subscription, onboard_seller, receive_payment_event, revoke_cancellation, verify_webhook
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.advertise import AdvertiseFormat
 from myus.utils.enum.i18n import Region
-from myus.utils.enum.payment import PaymentProvider, SubscriptionStatus, WebhookVerifyError
+from myus.utils.enum.payment import PaymentProvider, RefundError, SubscriptionStatus, WebhookVerifyError
 from .auth import auth_check
 from .schema.advertise import AdvertisePriceOut
 from .schema.common import ErrorOut, ErrorType
-from .schema.payment import MoneyOut, PaymentAdvertiseCheckoutIn, PaymentCancelOut, PaymentChangeIn, PaymentCheckoutIn, PaymentCheckoutOut, PaymentMethodIn, PaymentMethodOut, PaymentPlanOut, PaymentProductCheckoutIn, PaymentSellerOnboardIn, PaymentSellerOnboardOut, PaymentSellerOut, PaymentSubscriptionOut, PaymentWebhookOut
+from .schema.payment import MoneyOut, PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentAdvertiseCheckoutIn, PaymentCancelOut, PaymentChangeIn, PaymentCheckoutIn, PaymentCheckoutOut, PaymentMethodIn, PaymentMethodOut, PaymentPlanOut, PaymentProductCheckoutIn, PaymentSellerOnboardIn, PaymentSellerOnboardOut, PaymentSellerOut, PaymentSubscriptionOut, PaymentWebhookOut
 
 
 class PaymentAPI:
@@ -203,6 +203,43 @@ class PaymentAPI:
             case CheckoutFailedData(error=error, message=message):
                 log.error("checkout failed", error=error.value, message=message)
                 return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.checkoutFailed")
+
+    @staticmethod
+    @router.post("/advertise/cancel", response={200: PaymentAdvertiseCancelOut, 400: ErrorOut, 500: ErrorOut})
+    def cancel_advertise(request: HttpRequest, input: PaymentAdvertiseCancelIn):
+        log.info("request", advertise_ulid=input.advertise_ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        cancel_ret = cancel_advertise(user_id, input.advertise_ulid)
+        if cancel_ret.is_err:
+            message = cancel_ret.err_value.message
+            match cancel_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(cancel_ret.err_value)
+
+        refund = cancel_ret.ok_value
+        match refund:
+            case RefundSuccessData(amount=amount):
+                return 200, PaymentAdvertiseCancelOut(refund=MoneyOut(amount=amount.amount, currency=amount.currency))
+            case RefundFailedData(error=RefundError.NETWORK_ERROR, message=message):
+                log.error("refund result unknown", message=message)
+                return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.advertiseCancelUnknown")
+            case RefundFailedData(error=error, message=message):
+                log.error("refund failed", error=error.value, message=message)
+                return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.advertiseCancelFailed")
 
     @staticmethod
     @router.post("/webhook", response={200: PaymentWebhookOut, 400: ErrorOut, 500: ErrorOut})

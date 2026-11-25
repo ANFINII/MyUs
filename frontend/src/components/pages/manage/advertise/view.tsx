@@ -62,6 +62,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
     if (advertise.status === AdvertiseStatus.Pending) {
       return <Button color="green" size="s" name={t('manage.advertise.payShort')} loading={loading} onClick={() => handlePay(advertise)} />
     }
+    if (advertise.status === AdvertiseStatus.Canceled) return t('manage.advertise.statusCanceled')
     return isAdvertiseRunning(advertise) ? t('manage.advertise.statusActive') : t('manage.advertise.statusEnded')
   }
 

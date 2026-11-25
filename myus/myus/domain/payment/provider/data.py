@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from datetime import datetime
 from myus.utils.enum.i18n import Country, Locale
-from myus.utils.enum.payment import CancelError, CheckoutError, PaymentMethodSessionError, PaymentProvider, PaymentType, PlanChangeError, RevokeError, SellerOnboardError, SellerStatusError, WebhookVerifyError
+from myus.utils.enum.payment import CancelError, CheckoutError, PaymentMethodSessionError, PaymentProvider, PaymentType, PlanChangeError, RefundError, RevokeError, SellerOnboardError, SellerStatusError, WebhookVerifyError
 from ..data import Money
 from ..event.data import PaymentEventData, ProviderSubscriptionData
 
@@ -84,6 +84,20 @@ class CancelFailedData:
 
 
 type CancelResult = CancelSuccessData | CancelFailedData
+
+
+@dataclass(frozen=True, slots=True)
+class RefundSuccessData:
+    amount: Money
+
+
+@dataclass(frozen=True, slots=True)
+class RefundFailedData:
+    error: RefundError
+    message: str
+
+
+type RefundResult = RefundSuccessData | RefundFailedData
 
 
 @dataclass(frozen=True, slots=True)

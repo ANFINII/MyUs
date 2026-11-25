@@ -769,7 +769,7 @@ def save_advertise_paid_data(event: PaymentEventData, paid: AdvertisePaidContent
         return Result.ok(None)
 
     period = localdate(paid.balance.occurred_at) + timedelta(days=obj.weeks * 7 - 1)
-    advertise_ret = repo.bulk_save([replace(obj, status=AdvertiseStatus.ACTIVE, period=period)])
+    advertise_ret = repo.bulk_save([replace(obj, transaction_id=payment_transaction.id, status=AdvertiseStatus.ACTIVE, period=period)])
     if advertise_ret.is_err:
         return Result.err(advertise_ret.err_value)
 

@@ -2,7 +2,7 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from myus.domain.payment.data import Money
 from myus.domain.payment.event.data import ProviderSubscriptionData
-from myus.domain.payment.provider.data import CancelResult, CancelSuccessData, CheckoutData, CheckoutResult, PaymentMethodSessionResult, PlanChangeResult, RevokeResult, SellerOnboardData, SellerOnboardResult, SellerStatusResult, WebhookVerifyResult
+from myus.domain.payment.provider.data import CancelResult, CancelSuccessData, CheckoutData, CheckoutResult, PaymentMethodSessionResult, PlanChangeResult, RefundResult, RefundSuccessData, RevokeResult, SellerOnboardData, SellerOnboardResult, SellerStatusResult, WebhookVerifyResult
 from myus.domain.payment.provider.interface import PaymentInterface
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.i18n import Currency, Locale
@@ -14,6 +14,7 @@ class FakePayment(PaymentInterface):
         self.subscriptions: dict[str, ProviderSubscriptionData] = {}
         self.canceled_ids: list[str] = []
         self.idempotency_keys: list[str] = []
+        self.refunds: list[tuple[str, int]] = []
         self.cancel_result: CancelResult = CancelSuccessData(
             canceled_at=datetime(2026, 10, 15, tzinfo=timezone.utc),
             period_end=datetime(2026, 11, 1, tzinfo=timezone.utc),
@@ -34,6 +35,11 @@ class FakePayment(PaymentInterface):
 
     def revoke_cancellation(self, external_id: str) -> Result[RevokeResult, FatalError]:
         raise NotImplementedError
+
+    def refund_payment(self, external_id: str, amount: int, idempotency_key: str) -> Result[RefundResult, FatalError]:
+        self.refunds.append((external_id, amount))
+        self.idempotency_keys.append(idempotency_key)
+        return Result.ok(RefundSuccessData(amount=Money(amount=amount, currency=Currency.JPY)))
 
     def change_plan(self, external_id: str, product_code: str) -> Result[PlanChangeResult, FatalError]:
         raise NotImplementedError
