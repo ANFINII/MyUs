@@ -1,5 +1,5 @@
 from dataclasses import replace
-from datetime import timedelta
+from datetime import datetime, timedelta
 from django.utils import timezone
 from myus.domain.access_log.data import AccessLogData
 from myus.domain.access_log.interface import AccessLogInterface, FilterOption, PageOption, SortOption
@@ -41,3 +41,19 @@ def save_access_data(ip_address: str, access_type: AccessType, type_id: int) -> 
         return Result.err(save_ret.err_value)
 
     return Result.ok(True)
+
+
+@Result.shield_exception()
+def get_active_user_count_data(updated_from: datetime) -> Result[int, FatalError]:
+    repo = injector.get(AccessLogInterface)
+    ids_ret = repo.get_ids(FilterOption(updated_from=updated_from), SortOption(), PageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    access_logs_ret = repo.bulk_get(ids)
+    if access_logs_ret.is_err:
+        return Result.err(access_logs_ret.err_value)
+
+    access_logs = access_logs_ret.ok_value
+    return Result.ok(len({a.ip_address for a in access_logs}))

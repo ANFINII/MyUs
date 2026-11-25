@@ -10,6 +10,17 @@ class Currency(str, Enum):
     KRW = "KRW"
 
 
+class Region(str, Enum):
+    TOHOKU = "Tohoku"
+    KANTO = "Kanto"
+    CHUBU = "Chubu"
+    KINKI = "Kinki"
+    CHUGOKU = "Chugoku"
+    SHIKOKU = "Shikoku"
+    KYUSHU = "Kyushu"
+    OVERSEAS = "Overseas"
+
+
 class Locale(str, Enum):
     JA = "ja"
     EN = "en"

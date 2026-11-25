@@ -14,6 +14,7 @@
 | `domain/<ドメイン>/<集約>/` | Event Sourcing の集約。`state.py`・`event.py`・`decide.py`・`apply.py` に分ける |
 | `domain/media/common.py` | メディアに共通の検索の条件と定数。`MEDIA_PAGE_SIZE`・`MEDIA_TITLE_MAX` など |
 | `domain/payment/plan.py` | 料金プラン。表ではなくコードの定数で持つ |
+| `domain/advertise/price.py` | 全体広告の料金表。料金プランと同じく、表ではなくコードの定数で持つ |
 
 - `validation.py` は、確かめるルールがないドメインには作らない
 - 集約は今は `domain/payment/subscription/` だけ。`aggregate/aggregate.py` のような1つのファイルや、いろいろな型を混ぜた `data.py` にしない

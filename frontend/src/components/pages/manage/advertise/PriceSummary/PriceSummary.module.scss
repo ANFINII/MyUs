@@ -1,0 +1,72 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  .label {
+    font-size: 14px;
+    color: rgb(50, 50, 50);
+  }
+
+  .summary {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    border: 1px solid rgb(220, 220, 220);
+    border-radius: 5px;
+    background: rgb(250, 250, 250);
+  }
+
+  .rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+    color: rgb(80, 80, 80);
+
+    dd {
+      margin: 0;
+      color: rgb(50, 50, 50);
+    }
+  }
+
+  .rate {
+    margin-left: 6px;
+    color: rgb(150, 100, 10);
+  }
+
+  .total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding-top: 10px;
+    font-size: 14px;
+    color: rgb(50, 50, 50);
+    border-top: 1px solid rgb(220, 220, 220);
+  }
+
+  .total_price {
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .notes {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0;
+    margin: 0;
+    font-size: 12px;
+    list-style: none;
+    color: rgb(120, 120, 120);
+  }
+}

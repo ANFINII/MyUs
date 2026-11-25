@@ -2,6 +2,7 @@ import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Channel } from 'types/internal/channel'
 import { MypageOut } from 'types/internal/user'
+import cx from 'utils/functions/cx'
 import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
@@ -74,7 +75,7 @@ export default function SettingMyPage(props: Props): React.JSX.Element {
           {mypage.measurementId}
         </TableRow>
         <TableRow isIndent label={t('setting.mypage.bio')}>
-          <div className="pv_4 ws_wrap">{mypage.bio}</div>
+          <div className={cx('pv_4 ws_wrap', style.text_scroll)}>{mypage.bio}</div>
         </TableRow>
       </Table>
 
@@ -101,7 +102,7 @@ export default function SettingMyPage(props: Props): React.JSX.Element {
               {channel.name}
             </TableRow>
             <TableRow isIndent label={t('setting.mypage.description')}>
-              <div className="pv_4 ws_wrap">{channel.description}</div>
+              <div className={cx('pv_4 ws_wrap', style.text_scroll)}>{channel.description}</div>
             </TableRow>
           </>
         )}

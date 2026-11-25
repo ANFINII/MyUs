@@ -13,7 +13,7 @@ from stripe.params.checkout import (
 )
 from django.conf import settings
 from myus.domain.payment.data import Money
-from myus.domain.payment.event.data import BalanceData, PaymentEventContent, PaymentEventData, PaymentPaidContent, PayoutContent, ProviderSubscriptionData, PurchasePaidContent
+from myus.domain.payment.event.data import AdvertisePaidContent, BalanceData, PaymentEventContent, PaymentEventData, PaymentPaidContent, PayoutContent, ProviderSubscriptionData, PurchasePaidContent
 from myus.domain.payment.provider.data import CheckoutData, CheckoutFailedData
 from myus.utils.enum.i18n import Currency, Locale
 from myus.utils.enum.payment import CheckoutError, PaymentProvider, PaymentType, PayoutStatus, SubscriptionStatus, WebhookEventType
@@ -253,6 +253,17 @@ def convert_stripe_purchase(session: stripe.checkout.Session, payment_intent: st
         transfer_balance=convert_stripe_balance(transfer_balance),
     )
 
+
+
+def convert_stripe_advertise(session: stripe.checkout.Session, payment_intent: stripe.PaymentIntent, charge: stripe.Charge, balance: stripe.BalanceTransaction) -> AdvertisePaidContent:
+    metadata = payment_intent.metadata
+    return AdvertisePaidContent(
+        customer_id=stripe_id(session.customer),
+        user_ulid=session.client_reference_id or "",
+        advertise_ulid=str(metadata["product_code"]) if "product_code" in metadata else "",
+        receipt_number=charge.receipt_number or "",
+        balance=convert_stripe_balance(balance),
+    )
 
 def convert_stripe_payout(payout: stripe.Payout, balance_external_ids: list[str]) -> PayoutContent:
     return PayoutContent(

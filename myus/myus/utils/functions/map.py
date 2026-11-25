@@ -1,5 +1,5 @@
 from typing import assert_never
-from ..enum.i18n import Country, Currency, Locale
+from ..enum.i18n import Country, Currency, Locale, Region
 from ..enum.media import CommentType, CommentTypeNo, MediaType
 from ..enum.payment import PaymentStatus, ProductType
 
@@ -64,3 +64,26 @@ def product_media_type(product_type: ProductType) -> MediaType:
             return MediaType.PICTURE
         case _:
             assert_never(product_type)
+
+
+def prefecture_region(country: Country, prefecture: str) -> Region | None:
+    if country != Country.JP:
+        return Region.OVERSEAS
+
+    match prefecture:
+        case "北海道" | "青森県" | "岩手県" | "宮城県" | "秋田県" | "山形県" | "福島県":
+            return Region.TOHOKU
+        case "茨城県" | "栃木県" | "群馬県" | "埼玉県" | "千葉県" | "東京都" | "神奈川県":
+            return Region.KANTO
+        case "新潟県" | "富山県" | "石川県" | "福井県" | "山梨県" | "長野県" | "岐阜県" | "静岡県" | "愛知県":
+            return Region.CHUBU
+        case "三重県" | "滋賀県" | "京都府" | "大阪府" | "兵庫県" | "奈良県" | "和歌山県":
+            return Region.KINKI
+        case "鳥取県" | "島根県" | "岡山県" | "広島県" | "山口県":
+            return Region.CHUGOKU
+        case "徳島県" | "香川県" | "愛媛県" | "高知県":
+            return Region.SHIKOKU
+        case "福岡県" | "佐賀県" | "長崎県" | "熊本県" | "大分県" | "宮崎県" | "鹿児島県" | "沖縄県":
+            return Region.KYUSHU
+        case _:
+            return None

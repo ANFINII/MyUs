@@ -3,12 +3,13 @@ from django.db.models.query import QuerySet
 from myus.db.models.common import Advertise
 from myus.domain.advertise.data import AdvertiseData
 from myus.domain.advertise.interface import AdvertiseInterface, FilterOption, PageOption, SortOption
+from myus.domain.advertise.validation import validate
 from myus.utils.common.result import FatalError, Result
 from ._convert import convert_data, marshal_data
 from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
-ADVERTISE_FIELDS = ["author_id", "title", "url", "content", "image", "video", "type", "period", "publish", "updated"]
+ADVERTISE_FIELDS = ["author_id", "title", "url", "content", "image", "video", "type", "status", "format", "weeks", "price", "currency", "regions", "period", "publish", "updated"]
 
 
 def _filter_q_list(filter: FilterOption) -> list[Q]:
@@ -25,6 +26,8 @@ def _filter_q_list(filter: FilterOption) -> list[Q]:
         q_list.append(Q(title__icontains=filter.search))
     if filter.advertise_type is not None:
         q_list.append(Q(type=filter.advertise_type))
+    if filter.status is not None:
+        q_list.append(Q(status=filter.status))
     if filter.period is not None:
         q_list.append(Q(period__isnull=True) | Q(period__gte=filter.period))
     return q_list
@@ -56,6 +59,10 @@ class AdvertiseRepository(AdvertiseInterface):
     def bulk_save(self, objs: list[AdvertiseData]) -> Result[list[int], FatalError]:
         if len(objs) == 0:
             return Result.ok([])
+
+        errors = [ret.err_value.message for obj in objs if (ret := validate(obj)).is_err]
+        if len(errors) > 0:
+            return Result.err(FatalError(f"Invalid Data: {errors}"))
 
         models = [marshal_data(o) for o in objs]
         new_ids = get_save_new_ids(models, ADVERTISE_FIELDS)

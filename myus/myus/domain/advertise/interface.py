@@ -3,7 +3,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
-from myus.utils.enum.advertise import AdvertiseType
+from myus.utils.enum.advertise import AdvertiseType, AdvertiseStatus
 from .data import AdvertiseData
 
 
@@ -23,6 +23,7 @@ class FilterOption:
     owner_id: int = 0
     search: str = ""
     advertise_type: AdvertiseType | None = None
+    status: AdvertiseStatus | None = None
     period: date | None = None
 
 

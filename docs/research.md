@@ -194,6 +194,26 @@
 - [Changes to the YouTube Partner Programme - YouTube Help](https://support.google.com/youtube/answer/12843009)
 - [About video ad formats - YouTube Help](https://support.google.com/youtube/answer/2375464)
 
+### YouTube の広告の値段と長さ
+
+調べた日：2026-11-25。確かめ方：Google 広告の公式のヘルプ。
+
+| 広告の種類 | 長さ | 広告主が払う時 |
+|---|---|---|
+| 飛ばせる広告 | 上限なし | 30秒見られたとき。30秒より短い広告は最後まで見られたとき。クリックされたときも払う |
+| 飛ばせない広告 | 15秒か20秒まで | 1,000回出るごとに払う |
+| 6秒だけの短い広告 | 6秒 | 1,000回出るごとに払う |
+
+- 飛ばせる広告は、5秒で飛ばされたら広告主は払わない
+- 5分の広告でも30秒の広告でも、払う条件は「30秒見られたか」で同じ。長さで値段は変わらない
+- 長さで変わるのは飛ばせるかどうかだけで、見る人に無理に見せるのは短い広告に限っている
+- MyUs の全体広告は1週間いくらの決まった値段で、見られた回数では払わない。そのため YouTube に近づけて、動画の長さで倍率を分けず、画像だけと動画の2つにした
+
+出典：
+- [About skippable in-stream ads - Google Ads Help](https://support.google.com/google-ads/answer/6055025?hl=en)
+- [About YouTube's cost-per-view (CPV) bidding - Google Ads Help](https://support.google.com/google-ads/answer/2472735?hl=en-EN)
+- [About video ad formats - Google Ads Help](https://support.google.com/google-ads/answer/2375464?hl=en)
+
 ### 単価
 
 相手を絞るほど単価が上がり、長いほど高くなる。人の多い地域や、広告を出したい会社が多い分野も高くなる。

@@ -7,8 +7,10 @@ from myus.domain.payment.plan import get_plan
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, NotFoundError, Result
-from myus.utils.enum.advertise import AdvertiseType
+from myus.utils.enum.advertise import AdvertiseType, AdvertiseStatus
+from myus.utils.enum.i18n import Region
 from myus.utils.functions.common import create_url
+from myus.utils.functions.map import prefecture_region
 from myus.utils.functions.transaction import atomic_result
 from ._convert import is_active, save_read_data
 from ..dto.user import AuthorDTO
@@ -62,6 +64,7 @@ def get_user_advertises(user_ulid: str) -> Result[list[AdvertiseData], FatalErro
 @Result.shield_exception()
 def get_global_advertises(user_id: int | None) -> Result[tuple[list[AdvertiseData], dict[int, AuthorDTO], bool], FatalError]:
     is_advertise = True
+    region = None
     if user_id is not None:
         user_ret = get_user_data(user_id=user_id)
         if user_ret.is_err:
@@ -71,10 +74,12 @@ def get_global_advertises(user_id: int | None) -> Result[tuple[list[AdvertiseDat
         plan = get_plan(user.user_plan.plan) if user is not None else None
         if user is not None and plan is not None and plan.is_hide_global_advertise and not user.custom.is_advertise:
             is_advertise = False
+        if user is not None:
+            region = prefecture_region(user.profile.country, user.profile.prefecture)
 
     today = timezone.localdate()
     repo = injector.get(AdvertiseInterface)
-    ids_ret = repo.get_ids(FilterOption(publish=True, advertise_type=AdvertiseType.ALL, period=today), SortOption(), PageOption())
+    ids_ret = repo.get_ids(FilterOption(publish=True, advertise_type=AdvertiseType.ALL, status=AdvertiseStatus.ACTIVE, period=today), SortOption(), PageOption())
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -87,7 +92,8 @@ def get_global_advertises(user_id: int | None) -> Result[tuple[list[AdvertiseDat
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    picked = random.sample(objs, min(GLOBAL_ADVERTISE_LIMIT, len(objs)))
+    targets = [a for a in objs if region in a.regions] if region is not None else [a for a in objs if set(a.regions) == set(Region)]
+    picked = random.sample(targets, min(GLOBAL_ADVERTISE_LIMIT, len(targets)))
     author_map_ret = get_author_map_data(list({a.author_id for a in picked}))
     if author_map_ret.is_err:
         return Result.err(author_map_ret.err_value)

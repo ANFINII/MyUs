@@ -1,0 +1,88 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  .label {
+    font-size: 14px;
+    color: rgb(50, 50, 50);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 15px;
+    border: 1px solid rgb(200, 200, 200);
+    border-radius: 5px;
+    background: rgb(255, 255, 255);
+    transition: border-color 0.2s, background 0.2s;
+
+    &.clickable {
+      cursor: pointer;
+    }
+
+    &.active {
+      border-color: rgb(40, 130, 250);
+      background: rgb(245, 250, 255);
+    }
+
+    &.disable {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .name {
+    font-size: 15px;
+    font-weight: 600;
+    color: rgb(0, 70, 175);
+  }
+
+  .badge {
+    padding: 2px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+    color: rgb(80, 80, 80);
+    border-radius: 10px;
+    background: rgb(240, 240, 240);
+
+    &.paid {
+      color: rgb(150, 100, 10);
+      background: rgb(255, 245, 220);
+    }
+  }
+
+  .description {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgb(100, 100, 100);
+  }
+
+  .from {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgb(50, 50, 50);
+  }
+
+  @media screen and (max-width: 668px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+}
