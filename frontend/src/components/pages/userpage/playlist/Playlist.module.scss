@@ -82,7 +82,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 6px 8px;
+  padding: 8px 12px;
   border-bottom: 1px solid rgb(235, 235, 235);
 
   .index {
@@ -91,6 +91,13 @@
     font-variant-numeric: tabular-nums;
     text-align: center;
     color: rgb(120, 120, 120);
+  }
+
+  .columns {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
   }
 
   .duration,
@@ -109,7 +116,7 @@
   }
 
   .read {
-    width: 70px;
+    width: 50px;
   }
 
   .date {
@@ -182,8 +189,9 @@
 
   .detail {
     display: flex;
+    justify-content: center;
     flex-shrink: 0;
-    padding: 0 8px;
+    width: 32px;
   }
 
   .detail_link {

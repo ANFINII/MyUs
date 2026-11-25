@@ -75,10 +75,12 @@ export default function UserPagePlaylist(props: Props): React.JSX.Element {
           <div className={cx(style.row, style.list_header)}>
             <span className={style.index}>#</span>
             <span className={style.header_title}>{t('playlist.title')}</span>
-            <span className={style.read}>{t('playlist.play')}</span>
-            <span className={style.date}>{t('playlist.publishDate')}</span>
-            <span className={style.duration}>{t('playlist.duration')}</span>
-            <span className={style.header_detail}>{t('playlist.detail')}</span>
+            <div className={style.columns}>
+              <span className={style.read}>{t('playlist.play')}</span>
+              <span className={style.date}>{t('playlist.publishDate')}</span>
+              <span className={style.duration}>{t('playlist.duration')}</span>
+              <span className={style.header_detail}>{t('playlist.detail')}</span>
+            </div>
           </div>
           <ul>
             {audios.map((audio, index) => (
@@ -89,15 +91,17 @@ export default function UserPagePlaylist(props: Props): React.JSX.Element {
                   <div className={style.item_title}>{audio.title}</div>
                   <div className={style.item_channel}>{audio.channel.name}</div>
                 </div>
-                <span className={style.read}>{formatCount(audio.read)}</span>
-                <time className={style.date}>{formatNumericDate(audio.publishAt)}</time>
-                <span className={style.duration}>{durations[audio.ulid]}</span>
+                <div className={style.columns}>
+                  <span className={style.read}>{formatCount(audio.read)}</span>
+                  <time className={style.date}>{formatNumericDate(audio.publishAt)}</time>
+                  <span className={style.duration}>{durations[audio.ulid]}</span>
+                  <span className={style.detail} onClick={handleStop}>
+                    <Link href={`/media/audio/${audio.ulid}`} className={style.detail_link}>
+                      <IconArrow size="16" type="external" />
+                    </Link>
+                  </span>
+                </div>
                 <audio src={audio.audio} preload="metadata" onLoadedMetadata={(e) => handleDuration(audio.ulid, e)} hidden />
-                <span className={style.detail} onClick={handleStop}>
-                  <Link href={`/media/audio/${audio.ulid}`} className={style.detail_link}>
-                    <IconArrow size="16" type="external" />
-                  </Link>
-                </span>
               </li>
             ))}
           </ul>
