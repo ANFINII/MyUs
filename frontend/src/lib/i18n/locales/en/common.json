@@ -1355,19 +1355,8 @@
           "role": "Collect favorite songs"
         },
         "nest": {
-          "comic": "Series \"Seeds of Stars\"",
-          "album": "Album \"Morning Forest\"",
-          "episode": "Episode {{count}}",
-          "track": "Track {{count}}",
-          "single": "Standalone work",
           "collector": "Collected by viewers",
-          "note": "Songs from other people's channels can be gathered into one and played in a row.",
-          "tracks": {
-            "t1": "Song of the Aurora",
-            "t2": "Song of the Pug",
-            "t3": "Song of the Husky",
-            "t4": "Song of Yosemite"
-          }
+          "note": "Songs from other people's channels can be gathered into one and played in a row."
         }
       },
       "support": {

@@ -449,8 +449,18 @@
 
   .nest {
     display: grid;
-    grid-template-columns: 1.6fr 1fr;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
     gap: 15px;
+  }
+
+  .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid rgb(230, 235, 245);
+    border-radius: 8px;
+    background: rgb(255, 255, 255);
   }
 
   .nest_label {
@@ -478,34 +488,9 @@
 
   .nest_series {
     padding: 12px;
-    margin-bottom: 12px;
     border: 1px dashed rgb(150, 170, 220);
     border-radius: 10px;
     background: rgb(240, 245, 255);
-  }
-
-  .tiles {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-
-    figure {
-      margin: 0;
-    }
-
-    img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      border-radius: 6px;
-    }
-
-    figcaption {
-      margin-top: 3px;
-      font-size: 11px;
-      color: rgb(110, 115, 140);
-    }
   }
 
   .nest_playlist {
@@ -515,39 +500,6 @@
 
     .nest_label b {
       color: rgb(20, 160, 150);
-    }
-
-    ol {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 0;
-      margin: 0;
-      list-style: none;
-    }
-
-    li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-
-      img {
-        width: 65px;
-        aspect-ratio: 16 / 9;
-        object-fit: cover;
-        border-radius: 4px;
-      }
-
-      span {
-        display: flex;
-        flex-direction: column;
-        font-size: 13px;
-      }
-
-      small {
-        font-size: 11px;
-        color: rgb(110, 115, 140);
-      }
     }
 
     p {
