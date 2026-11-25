@@ -15,12 +15,9 @@
   }
 
   blockquote {
-    padding: 5px 15px;
+    padding-left: 15px;
     margin-left: 0;
-    color: rgb(80, 85, 110);
-    border-left: 4px solid rgb(10, 115, 120);
-    border-radius: 0 5px 5px 0;
-    background: rgb(245, 245, 250);
+    border-left: 4px solid rgb(220, 220, 225);
   }
 
   pre {
@@ -115,17 +112,9 @@
     li p {
       margin: 0;
     }
-
-    li::marker {
-      font-weight: 700;
-      color: rgb(10, 115, 120);
-    }
   }
 
   blockquote {
-    padding: 16px 20px;
-    border-radius: 0 8px 8px 0;
-
     p:last-child {
       margin-bottom: 0;
     }
