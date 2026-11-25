@@ -18,11 +18,12 @@ export const COLORS = [
 
 interface Props {
   value: string
+  title: string
   onChange: (color: string) => void
 }
 
 export default function ColorMenu(props: Props): React.JSX.Element {
-  const { value, onChange } = props
+  const { value, title, onChange } = props
 
   const { t } = useTranslation()
 
@@ -41,7 +42,7 @@ export default function ColorMenu(props: Props): React.JSX.Element {
 
   return (
     <div className={style.color_menu}>
-      <button type="button" className={style.button} title={t('textEditor.lineColor')} onClick={handleMenu}>
+      <button type="button" className={style.button} title={title} onClick={handleMenu}>
         <span className={style.swatch} style={{ background: value }} />
         <span className={style.arrow}>▾</span>
       </button>
