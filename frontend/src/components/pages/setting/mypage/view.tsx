@@ -79,7 +79,7 @@ export default function SettingMyPage(props: Props): React.JSX.Element {
       </Table>
 
       <HStack gap="8" justify="between" className={style.channel_area}>
-        <SelectBox value={channelUlid} options={channelOptions} onChange={handleSelectChannel} className={style.channel} />
+        <SelectBox value={channelUlid} options={channelOptions} className={style.channel} size="s" onChange={handleSelectChannel} />
         <Button color="green" size="s" name={t('setting.mypage.createChannel')} onClick={handleCreateChannel} />
       </HStack>
 
