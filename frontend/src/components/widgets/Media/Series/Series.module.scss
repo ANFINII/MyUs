@@ -80,4 +80,30 @@
     white-space: nowrap;
     overflow: hidden;
   }
+
+  .duration,
+  .read,
+  .date {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: rgb(120, 120, 120);
+  }
+
+  .duration {
+    width: 40px;
+    text-align: right;
+  }
+
+  .read {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    width: 55px;
+  }
+
+  .date {
+    width: 70px;
+  }
 }
