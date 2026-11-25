@@ -1,3 +1,5 @@
+@use 'styles/global/mixin/tiptap';
+
 .message_item {
   position: relative;
   display: flex;
@@ -12,19 +14,6 @@
 
   &:hover {
     background: rgb(235, 245, 255);
-
-    .message_content .message_text pre,
-    .message_content .message_text > code {
-      background: rgba(240, 240, 242, 0.5);
-    }
-
-    .message_content .message_text blockquote {
-      border-left-color: rgba(200, 200, 200, 0.5);
-    }
-
-    .message_content .message_text pre code {
-      background: none;
-    }
   }
 
   .message_content {
@@ -66,55 +55,7 @@
         margin-top: 0.5em;
       }
 
-      p {
-        padding: 0;
-        margin: 0;
-      }
-
-      ul {
-        padding-left: 1.5em;
-        list-style-type: disc;
-      }
-
-      ol {
-        padding-left: 1.5em;
-        list-style-type: decimal;
-      }
-
-      blockquote {
-        padding-left: 16px;
-        margin-left: 0;
-        border-left: 4px solid rgb(204, 204, 204);
-      }
-
-      pre {
-        padding: 5px 10px;
-        margin-top: 5px;
-        margin-bottom: 5px;
-        font-family: monospace;
-        white-space: pre-wrap;
-        border-radius: 3px;
-        background: rgb(240, 240, 242);
-
-        code {
-          padding: 0;
-          font-size: 0.9em;
-          color: inherit;
-          background: none;
-        }
-      }
-
-      code {
-        padding: 0.2em 0.4em;
-        font-size: 0.85em;
-        border-radius: 3px;
-        background: rgb(240, 240, 242);
-      }
-
-      a {
-        text-decoration: underline;
-        color: rgb(0, 102, 204);
-      }
+      @include tiptap.tiptap;
     }
 
     .message_thread_row {
