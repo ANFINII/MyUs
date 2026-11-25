@@ -12,7 +12,6 @@ import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
-import Divide from 'components/parts/Divide'
 import ExImage from 'components/parts/ExImage'
 import SpeedControl from 'components/parts/SpeedControl'
 import HStack from 'components/parts/Stack/Horizontal'
@@ -99,7 +98,6 @@ export default function AudioDetail(props: Props): React.JSX.Element {
         {lyric && (
           <Lyric lyric={lyric} currentTime={currentTime} isExpand={isLyricView} onSeek={handleSeek} onExpand={handleLyricView} />
         )}
-        <Divide />
         <MediaDetailCommon media={{ mediaPath: MediaPath.Audio, ...other }} list={list} series={series} handleToast={handleToast} />
       </MediaDetail>
     </Main>

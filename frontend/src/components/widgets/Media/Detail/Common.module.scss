@@ -72,6 +72,10 @@
 }
 
 @media screen and (max-width: 668px) {
+  .divide {
+    display: none;
+  }
+
   .media_detail {
     flex-direction: column;
     gap: 10px;
