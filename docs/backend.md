@@ -227,7 +227,7 @@ if ret.is_err:
 - `@dataclass(frozen=True, slots=True)`
 - サフィックス: `DTO`
 - 入力は`XxxDTO`にする（`SignupDTO`・`SettingProfileDTO`・`SearchTagDTO`）。項目はschemaの`XxxIn`と同じ名前にする
-- 作成と更新で項目が違い、両方の入力があるときだけ`XxxCreateDTO`・`XxxUpdateDTO`に分ける（`VideoCreateDTO`・`VideoUpdateDTO`）。作成と更新で項目が同じなら1つの`XxxDTO`にする（`AdvertiseDTO`・`ChannelDTO`）
+- 作成と更新で項目が違い、両方の入力があるときだけ`XxxCreateDTO`・`XxxUpdateDTO`に分ける（`VideoCreateDTO`・`VideoUpdateDTO`・`AdvertiseCreateDTO`・`AdvertiseUpdateDTO`）。作成と更新で項目が同じなら1つの`XxxDTO`にする（`ChannelDTO`）
 - `XxxDTO`がすでに出力などに使われているときは、`XxxCreateDTO`のように付けて分ける（`CommentDTO`があるので`CommentCreateDTO`）
 - usecaseはschema（`XxxIn`）を受け取らない。adapterで`dto = VideoCreateDTO(**input.model_dump())`と組み替えて渡す
 - 項目が1つだけなら、DTOを作らず値で渡す

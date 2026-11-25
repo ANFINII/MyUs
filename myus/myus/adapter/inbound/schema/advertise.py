@@ -1,7 +1,9 @@
 from datetime import date, datetime
 from pydantic import BaseModel
-from myus.utils.enum.advertise import AdvertiseType
-from .common import Title, Url
+from myus.utils.enum.advertise import AdvertiseType, AdvertiseStatus, AdvertiseFormat
+from myus.utils.enum.i18n import Region
+from .common import FormDate, Title, Url
+from .payment import MoneyOut
 from .user import AuthorOut
 
 
@@ -10,7 +12,10 @@ class AdvertiseIn(BaseModel):
     url: Url
     content: str
     publish: bool
-    period: date
+    type: AdvertiseType
+    weeks: int
+    regions: list[Region] = []
+    period: FormDate
 
 
 class AdvertiseUpdateIn(BaseModel):
@@ -18,7 +23,8 @@ class AdvertiseUpdateIn(BaseModel):
     url: Url
     content: str
     publish: bool
-    period: date
+    regions: list[Region] = []
+    period: FormDate
 
 
 class AdvertiseOut(BaseModel):
@@ -30,10 +36,15 @@ class AdvertiseOut(BaseModel):
     video: str
     read: int
     type: AdvertiseType
-    period: date | None
+    status: AdvertiseStatus
+    format: AdvertiseFormat
+    weeks: int
     publish: bool
     created: datetime
     updated: datetime
+    regions: list[Region]
+    price: MoneyOut
+    period: date | None
     author: AuthorOut | None
 
 
@@ -45,3 +56,9 @@ class AdvertiseListOut(BaseModel):
 
 class AdvertiseReadOut(BaseModel):
     read: int
+
+
+class AdvertisePriceOut(BaseModel):
+    rate: int
+    weekly: MoneyOut
+    price: MoneyOut

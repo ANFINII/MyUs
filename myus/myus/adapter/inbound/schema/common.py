@@ -1,6 +1,7 @@
+from datetime import date
 from enum import StrEnum
 from typing import Annotated
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, BeforeValidator, Field
 
 
 class ErrorType(StrEnum):
@@ -29,3 +30,10 @@ Limit = Annotated[int, Field(ge=1, le=MAX_LIMIT)]
 Offset = Annotated[int, Field(ge=0, le=MAX_OFFSET)]
 Title = Annotated[str, Field(max_length=TITLE_MAX_LENGTH)]
 Url = Annotated[str, Field(max_length=URL_MAX_LENGTH)]
+
+
+def empty_none(value: object) -> object:
+    return None if value == "" else value
+
+
+FormDate = Annotated[date | None, BeforeValidator(empty_none)]

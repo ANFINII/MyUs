@@ -1,0 +1,79 @@
+{
+  "$defs": {
+    "BalanceData": {
+      "properties": {
+        "amount": {
+          "title": "Amount",
+          "type": "integer"
+        },
+        "currency": {
+          "$ref": "#/$defs/Currency"
+        },
+        "external_id": {
+          "title": "External Id",
+          "type": "string"
+        },
+        "fee": {
+          "title": "Fee",
+          "type": "integer"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "external_id",
+        "amount",
+        "fee",
+        "currency",
+        "occurred_at"
+      ],
+      "title": "BalanceData",
+      "type": "object"
+    },
+    "Currency": {
+      "enum": [
+        "JPY",
+        "USD",
+        "EUR",
+        "GBP",
+        "CNY",
+        "KRW"
+      ],
+      "title": "Currency",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "advertise_ulid": {
+      "title": "Advertise Ulid",
+      "type": "string"
+    },
+    "balance": {
+      "$ref": "#/$defs/BalanceData"
+    },
+    "customer_id": {
+      "title": "Customer Id",
+      "type": "string"
+    },
+    "receipt_number": {
+      "title": "Receipt Number",
+      "type": "string"
+    },
+    "user_ulid": {
+      "title": "User Ulid",
+      "type": "string"
+    }
+  },
+  "required": [
+    "customer_id",
+    "user_ulid",
+    "advertise_ulid",
+    "receipt_number",
+    "balance"
+  ],
+  "title": "AdvertisePaidContent",
+  "type": "object"
+}

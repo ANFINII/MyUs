@@ -348,7 +348,7 @@ class NotificationAdmin(ImportExportModelAdmin):
 
 @admin.register(Advertise)
 class AdvertiseAdmin(ImportExportModelAdmin):
-    list_display = ("id", "author", "title", "url", "read", "type", "period", "publish", "created", "updated")
+    list_display = ("id", "author", "title", "url", "read", "type", "status", "period", "publish", "created", "updated")
     list_select_related = ("author",)
     search_fields = ("title", "author__nickname", "created")
     ordering = ("author", "created")
@@ -356,7 +356,7 @@ class AdvertiseAdmin(ImportExportModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("author", "title", "url", "content", "image", "video", "type", "period", "publish")}),
+        ("編集項目", {"fields": ("author", "title", "url", "content", "image", "video", "type", "status", "format", "weeks", "price", "currency", "regions", "period", "publish")}),
         ("確認項目", {"fields": ("read", "created", "updated")})
     ]
 

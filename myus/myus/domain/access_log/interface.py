@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
+from datetime import datetime
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.access_log import AccessType
@@ -15,6 +16,7 @@ class FilterOption:
     ip_address: str = ""
     type: AccessType | None = None
     type_id: int = 0
+    updated_from: datetime | None = None
 
 
 @dataclass(frozen=True, slots=True)

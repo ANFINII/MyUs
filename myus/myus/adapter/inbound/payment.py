@@ -1,15 +1,19 @@
 from datetime import datetime, timezone
 from typing import assert_never
-from ninja import Router
+from ninja import Query, Router
 from django.http import HttpRequest
 from myus.domain.payment.provider.data import CancelFailedData, CancelSuccessData, CheckoutCreatedData, CheckoutFailedData, PaymentMethodSessionCreatedData, PaymentMethodSessionFailedData, PlanChangeFailedData, PlanChangeSuccessData, RevokeFailedData, RevokeSuccessData, SellerOnboardCreatedData, SellerOnboardFailedData, WebhookVerifiedData, WebhookVerifyFailedData
-from myus.usecase.payment.core import cancel_subscription, change_plan, create_checkout, create_payment_method_session, create_product_checkout, get_plan_prices, get_seller, get_subscription, onboard_seller, receive_payment_event, revoke_cancellation, verify_webhook
+from myus.usecase.manage.advertise.core import get_manage_advertise_price
+from myus.usecase.payment.core import cancel_subscription, change_plan, create_advertise_checkout, create_checkout, create_payment_method_session, create_product_checkout, get_plan_prices, get_seller, get_subscription, onboard_seller, receive_payment_event, revoke_cancellation, verify_webhook
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
+from myus.utils.enum.advertise import AdvertiseFormat
+from myus.utils.enum.i18n import Region
 from myus.utils.enum.payment import PaymentProvider, SubscriptionStatus, WebhookVerifyError
 from .auth import auth_check
+from .schema.advertise import AdvertisePriceOut
 from .schema.common import ErrorOut, ErrorType
-from .schema.payment import MoneyOut, PaymentCancelOut, PaymentChangeIn, PaymentCheckoutIn, PaymentCheckoutOut, PaymentMethodIn, PaymentMethodOut, PaymentPlanOut, PaymentProductCheckoutIn, PaymentSellerOnboardIn, PaymentSellerOnboardOut, PaymentSellerOut, PaymentSubscriptionOut, PaymentWebhookOut
+from .schema.payment import MoneyOut, PaymentAdvertiseCheckoutIn, PaymentCancelOut, PaymentChangeIn, PaymentCheckoutIn, PaymentCheckoutOut, PaymentMethodIn, PaymentMethodOut, PaymentPlanOut, PaymentProductCheckoutIn, PaymentSellerOnboardIn, PaymentSellerOnboardOut, PaymentSellerOut, PaymentSubscriptionOut, PaymentWebhookOut
 
 
 class PaymentAPI:
@@ -113,6 +117,73 @@ class PaymentAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         checkout_ret = create_product_checkout(user_id, input.product_ulid, input.locale)
+        if checkout_ret.is_err:
+            message = checkout_ret.err_value.message
+            match checkout_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(checkout_ret.err_value)
+
+        checkout = checkout_ret.ok_value
+        match checkout:
+            case CheckoutCreatedData(session=session):
+                return 200, PaymentCheckoutOut(url=session.redirect_url)
+            case CheckoutFailedData(error=error, message=message):
+                log.error("checkout failed", error=error.value, message=message)
+                return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.checkoutFailed")
+
+    @staticmethod
+    @router.get("/advertise/price", response={200: AdvertisePriceOut, 400: ErrorOut, 500: ErrorOut})
+    def advertise_price(request: HttpRequest, weeks: int, format: AdvertiseFormat, regions: Query[list[Region]]):
+        log.info("request", weeks=weeks, format=format.value, regions=[r.value for r in regions])
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        price_ret = get_manage_advertise_price(user_id, weeks, format, regions)
+        if price_ret.is_err:
+            message = price_ret.err_value.message
+            match price_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(price_ret.err_value)
+
+        price = price_ret.ok_value
+        return 200, AdvertisePriceOut(
+            rate=price.rate,
+            weekly=MoneyOut(amount=price.weekly.amount, currency=price.weekly.currency),
+            price=MoneyOut(amount=price.price.amount, currency=price.price.currency),
+        )
+
+    @staticmethod
+    @router.post("/checkout/advertise", response={200: PaymentCheckoutOut, 400: ErrorOut, 500: ErrorOut})
+    def checkout_advertise(request: HttpRequest, input: PaymentAdvertiseCheckoutIn):
+        log.info("request", advertise_ulid=input.advertise_ulid, locale=input.locale.value)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        checkout_ret = create_advertise_checkout(user_id, input.advertise_ulid, input.locale)
         if checkout_ret.is_err:
             message = checkout_ret.err_value.message
             match checkout_ret.err_value:

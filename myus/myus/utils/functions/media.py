@@ -149,6 +149,18 @@ def probe_formats(path: str, protocols: str = PROBE_LOCAL_PROTOCOLS) -> set[str]
     return set(format_name.split(","))
 
 
+
+def probe_duration(path: str) -> float:
+    ffprobe_path = shutil.which("ffprobe") or "ffprobe"
+    cmd = [ffprobe_path, "-v", "error", "-protocol_whitelist", PROBE_LOCAL_PROTOCOLS, "-show_entries", "format=duration", "-of", "json", path]
+    try:
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=PROBE_TIMEOUT)
+        duration = float(json.loads(result.stdout)["format"]["duration"])
+    except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError, KeyError, TypeError, ValueError) as e:
+        log.warning("ffprobe output invalid", exc=e, path=path)
+        return 0.0
+    return duration
+
 def save_upload(file: UploadedFile, upload_type: UploadType, ulid: str) -> str:
     filename = file.name or "upload"
     extension = file_extension(filename)

@@ -13,6 +13,11 @@ class PaymentProductCheckoutIn(BaseModel):
     locale: Locale
 
 
+class PaymentAdvertiseCheckoutIn(BaseModel):
+    advertise_ulid: str
+    locale: Locale
+
+
 class PaymentChangeIn(BaseModel):
     plan: str
 
