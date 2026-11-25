@@ -24,7 +24,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
   const { image, video, publish, ...other } = detail
 
   const { toast, handleToast } = useToast()
-  const globalAdvertises = useQuery(globalAdvertisesQuery())
+  const globalAdvertises = useQuery(globalAdvertisesQuery(true))
   const videoAdvertise = detail.isAdvertise && globalAdvertises.data?.isAdvertise ? (globalAdvertises.data.items.find((item) => item.video !== '') ?? null) : null
   const [advertise, setAdvertise] = useState<Advertise | null>(videoAdvertise)
   const [isAutoplay, setIsAutoplay] = useState<boolean>(false)

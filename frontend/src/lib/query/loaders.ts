@@ -100,7 +100,7 @@ export const chatsLoader = ({ queryClient, search }: PageLoad<object>) => queryC
 
 export const videoLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
   postMediaRead({ ulid: params.ulid, mediaType: MediaType.Video })
-  const advertises = queryClient.query(globalAdvertisesQuery()).catch(noop)
+  const advertises = queryClient.query(globalAdvertisesQuery(true)).catch(noop)
   return Promise.all([queryClient.query(videoQuery(params.ulid)), advertises])
 }
 
@@ -126,12 +126,12 @@ export const pictureLoader = ({ queryClient, params }: PageLoad<{ ulid: string }
 
 export const chatLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
   postMediaRead({ ulid: params.ulid, mediaType: MediaType.Chat })
-  const advertises = queryClient.query(globalAdvertisesQuery()).catch(noop)
+  const advertises = queryClient.query(globalAdvertisesQuery(false)).catch(noop)
   return Promise.all([queryClient.query(chatQuery(params.ulid)), advertises])
 }
 
 export const chatThreadLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
-  const advertises = queryClient.query(globalAdvertisesQuery()).catch(noop)
+  const advertises = queryClient.query(globalAdvertisesQuery(false)).catch(noop)
   return Promise.all([queryClient.query(chatQuery(params.ulid)), advertises])
 }
 export const playlistsLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(playlistsQuery())

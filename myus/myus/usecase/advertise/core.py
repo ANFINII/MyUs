@@ -62,7 +62,7 @@ def get_user_advertises(user_ulid: str) -> Result[list[AdvertiseData], FatalErro
 
 
 @Result.shield_exception()
-def get_global_advertises(user_id: int | None) -> Result[tuple[list[AdvertiseData], dict[int, AuthorDTO], bool], FatalError]:
+def get_global_advertises(user_id: int | None, is_video: bool) -> Result[tuple[list[AdvertiseData], dict[int, AuthorDTO], bool], FatalError]:
     is_advertise = True
     region = None
     if user_id is not None:
@@ -93,6 +93,8 @@ def get_global_advertises(user_id: int | None) -> Result[tuple[list[AdvertiseDat
 
     objs = objs_ret.ok_value
     targets = [a for a in objs if region in a.regions] if region is not None else [a for a in objs if set(a.regions) == set(Region)]
+    if is_video:
+        targets = [a for a in targets if a.video != ""]
     picked = random.sample(targets, min(GLOBAL_ADVERTISE_LIMIT, len(targets)))
     author_map_ret = get_author_map_data(list({a.author_id for a in picked}))
     if author_map_ret.is_err:
