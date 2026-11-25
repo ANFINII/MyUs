@@ -320,6 +320,7 @@
     "follow": "Following",
     "channel": "Channels",
     "overview": "Features",
+    "guide": "User Guide",
     "userpolicy": "Terms of Service",
     "privacy": "Privacy Policy"
   },
@@ -1078,8 +1079,7 @@
       "manage": {
         "label": "Manage posts",
         "content": "Edit, hide, or delete your posts. You can also manage series and ads."
-      },
-      "guide": "Read the full guide"
+      }
     },
     "guide": {
       "title": "User Guide",
