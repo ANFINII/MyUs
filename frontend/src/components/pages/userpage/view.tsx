@@ -57,7 +57,8 @@ export default function Userpage(props: Props): React.JSX.Element {
   const { toast, handleToast } = useToast()
   const search = useSearch(mediaCount(media))
   const [isModal, setIsModal] = useState<boolean>(false)
-  const [isContentView, setIsContentView] = useState<boolean>(false)
+  const [isBioView, setIsBioView] = useState<boolean>(false)
+  const [isDescriptionView, setIsDescriptionView] = useState<boolean>(false)
   const [isFollow, setIsFollow] = useState<boolean>(userPage.isFollow)
   const [followerCount, setFollowerCount] = useState<number>(userPage.followerCount)
 
@@ -88,7 +89,9 @@ export default function Userpage(props: Props): React.JSX.Element {
 
   const handleModal = () => setIsModal(!isModal)
 
-  const handleContentView = () => setIsContentView(!isContentView)
+  const handleBioView = () => setIsBioView(!isBioView)
+
+  const handleDescriptionView = () => setIsDescriptionView(!isDescriptionView)
 
   const handleFollow = async () => {
     if (isFollow && !isModal) {
@@ -145,7 +148,6 @@ export default function Userpage(props: Props): React.JSX.Element {
             <FollowButton isFollow={isFollow} disabled={isSelf || !user.isActive} onClick={handleFollow} />
           </span>
         </div>
-        {bio && <MediaDescription content={bio} isExpand={isContentView} className={style.description} onExpand={handleContentView} />}
 
         <div className={style.sticky}>
           {isChannelTab && (
@@ -179,11 +181,8 @@ export default function Userpage(props: Props): React.JSX.Element {
                   <dt>{t('media.userpage.joined')}</dt>
                   <dd>{formattedDate}</dd>
                 </div>
-                <div>
-                  <dt>{t('media.userpage.bio')}</dt>
-                  <dd>{bio}</dd>
-                </div>
               </dl>
+              <MediaDescription content={bio} isExpand={isBioView} title={t('media.userpage.bio')} className={style.description} onExpand={handleBioView} />
             </section>
 
             <section className={style.info_card}>
@@ -197,12 +196,13 @@ export default function Userpage(props: Props): React.JSX.Element {
                   </div>
                 </div>
               )}
-              <dl className={style.info_list}>
-                <div>
-                  <dt>{t('media.userpage.description')}</dt>
-                  <dd>{selectedChannel?.description}</dd>
-                </div>
-              </dl>
+              <MediaDescription
+                content={selectedChannel?.description ?? ''}
+                isExpand={isDescriptionView}
+                title={t('media.userpage.description')}
+                className={style.description}
+                onExpand={handleDescriptionView}
+              />
             </section>
           </div>
         )}

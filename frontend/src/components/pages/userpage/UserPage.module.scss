@@ -63,10 +63,6 @@
     }
   }
 
-  .description {
-    margin: 15px 10px 0;
-  }
-
   .sticky {
     position: sticky;
     top: -20px;
@@ -137,7 +133,6 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
-    max-height: 400px;
     padding: 20px;
     border: 1px solid rgb(230, 230, 230);
     border-radius: 10px;
@@ -195,16 +190,6 @@
       padding: 10px 20px;
       margin: 0 -20px;
       border-top: 1px solid rgb(240, 240, 240);
-
-      &:last-child {
-        flex-shrink: 1;
-        grid-template-rows: minmax(0, 1fr);
-        min-height: 0;
-
-        dd {
-          overflow-y: auto;
-        }
-      }
     }
 
     dt {
@@ -220,6 +205,10 @@
       white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
+  }
+
+  .description {
+    margin-top: 10px;
   }
 }
 
@@ -244,10 +233,6 @@
         height: 70px;
         border: 3px solid rgb(255, 255, 255);
       }
-    }
-
-    .description {
-      margin: 12px 0 0;
     }
 
     .sticky {
