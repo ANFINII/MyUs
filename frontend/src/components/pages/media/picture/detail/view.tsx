@@ -11,7 +11,6 @@ import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
-import Divide from 'components/parts/Divide'
 import ImageViewer from 'components/widgets/ImageViewer'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
@@ -71,7 +70,6 @@ export default function PictureDetail(props: Props): React.JSX.Element {
         {product && !isOwner && !isPurchased && (
           <Paywall title={t('media.picture.originalTitle')} label={saleLabel} notice={t('media.picture.originalNotice')} product={product} handleToast={handleToast} />
         )}
-        <Divide />
         <MediaDetailCommon media={{ mediaPath: MediaPath.Picture, ...other }} list={list} series={series} handleToast={handleToast} />
       </MediaDetail>
     </Main>

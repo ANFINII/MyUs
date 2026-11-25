@@ -4,7 +4,6 @@ import { MediaPath } from 'utils/constants/enum'
 import { buildToc } from 'utils/functions/media/blog'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
-import Divide from 'components/parts/Divide'
 import BlogArticle from 'components/widgets/BlogArticle'
 import BlogToc from 'components/widgets/BlogToc'
 import BlogTocMobile from 'components/widgets/BlogToc/Mobile'
@@ -49,7 +48,6 @@ export default function BlogDetail(props: Props): React.JSX.Element {
           </div>
           <aside className={style.side}>{article.headings.length > 0 && <BlogToc headings={article.headings} className={style.toc} />}</aside>
         </div>
-        <Divide />
         <MediaDetailCommon media={{ mediaPath: MediaPath.Blog, ...other }} list={list} series={series} handleToast={handleToast} />
       </MediaDetail>
     </Main>

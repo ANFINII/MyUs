@@ -7,7 +7,6 @@ import { MediaPath } from 'utils/constants/enum'
 import { sceneUrl } from 'utils/functions/media/video'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
-import Divide from 'components/parts/Divide'
 import ExImage from 'components/parts/ExImage'
 import AdvertiseVideo from 'components/widgets/AdvertiseVideo'
 import MediaDetail from 'components/widgets/Media/Detail'
@@ -51,7 +50,6 @@ export default function VideoDetail(props: Props): React.JSX.Element {
             )}
           </div>
         </div>
-        <Divide />
         <MediaDetailCommon media={{ mediaPath: MediaPath.Video, ...other }} list={list} series={series} handleToast={handleToast} />
       </MediaDetail>
     </Main>

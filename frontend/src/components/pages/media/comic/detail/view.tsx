@@ -3,7 +3,6 @@ import { ComicDetailOut } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
-import Divide from 'components/parts/Divide'
 import ImageViewer from 'components/widgets/ImageViewer'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
@@ -28,7 +27,6 @@ export default function ComicDetail(props: Props): React.JSX.Element {
       <MediaDetail publish={publish}>
         <ImageViewer pages={[image, ...pages]} />
         {isLocked && product && <Paywall title={t('media.comic.paywallTitle')} notice={t('media.comic.paywallNotice')} product={product} handleToast={handleToast} />}
-        <Divide />
         <MediaDetailCommon media={{ mediaPath: MediaPath.Comic, ...other }} list={list} series={series} handleToast={handleToast} />
       </MediaDetail>
     </Main>
