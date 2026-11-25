@@ -71,11 +71,11 @@ export default function Userpage(props: Props): React.JSX.Element {
     .filter((group) => group.items.length > 0)
 
   const tabItems = [
-    { key: UserPageTab.Info, label: t('media.userpage.info'), icon: <IconInfo size="22" type="line" /> },
-    { key: UserPageTab.Posts, label: t('media.userpage.posts'), icon: <IconGrid size="22" /> },
-    { key: UserPageTab.Series, label: t('media.userpage.series'), icon: <IconList size="22" /> },
-    { key: UserPageTab.Playlist, label: t('media.userpage.playlist'), icon: <IconPlaylist size="22" /> },
-    { key: UserPageTab.Advertise, label: t('media.userpage.advertise'), icon: <IconAdvertise size="22" /> },
+    { key: UserPageTab.Info, label: t('media.userpage.info'), icon: <IconInfo size="18" type="line" /> },
+    { key: UserPageTab.Posts, label: t('media.userpage.posts'), icon: <IconGrid size="18" /> },
+    { key: UserPageTab.Series, label: t('media.userpage.series'), icon: <IconList size="18" /> },
+    { key: UserPageTab.Playlist, label: t('media.userpage.playlist'), icon: <IconPlaylist size="18" /> },
+    { key: UserPageTab.Advertise, label: t('media.userpage.advertise'), icon: <IconAdvertise size="18" /> },
   ]
 
   const tabSearch: Record<UserPageTab, Search | undefined> = {
@@ -148,7 +148,6 @@ export default function Userpage(props: Props): React.JSX.Element {
         {bio && <MediaDescription content={bio} isExpand={isContentView} className={style.description} onExpand={handleContentView} />}
 
         <div className={style.sticky}>
-          <Tabs items={tabItems} selected={selectedTab} onSelect={handleTab} />
           {isChannelTab && (
             <div className={style.channel_bar}>
               <span className={style.channel_label}>{t('media.userpage.channel')}</span>
@@ -162,6 +161,7 @@ export default function Userpage(props: Props): React.JSX.Element {
               </div>
             </div>
           )}
+          <Tabs items={tabItems} selected={selectedTab} onSelect={handleTab} />
         </div>
       </div>
 

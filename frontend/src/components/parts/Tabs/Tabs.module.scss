@@ -33,6 +33,10 @@
       height: auto;
       padding: 10px 30px 8px;
 
+      &:hover {
+        background: rgb(240, 240, 240);
+      }
+
       &.active {
         color: rgb(40, 130, 255);
       }
