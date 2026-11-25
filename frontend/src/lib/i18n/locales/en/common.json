@@ -52,6 +52,9 @@
     "advertiseFormatExceeded": "You can't add a video to a site-wide ad paid for as image only",
     "advertiseRegions": "Select at least one region",
     "advertiseRegionsExceeded": "A paid site-wide ad can't be changed to regions that cost more than the ones you paid for",
+    "advertiseCancelExpired": "A site-wide ad can't be canceled more than 3 days after it starts running",
+    "advertiseCancelFailed": "The refund failed. Please try again later",
+    "advertiseCancelUnknown": "We couldn't confirm the refund. Please check the status in the list later",
     "advertiseAlreadyPaid": "This site-wide ad has already been paid for",
     "playlistNotFound": "Playlist not found",
     "playlistPlanRequired": "Playlists are available on paid plans",
@@ -531,7 +534,11 @@
       "payShort": "Pay",
       "statusPending": "Awaiting payment",
       "statusActive": "Running",
-      "statusEnded": "Ended"
+      "statusEnded": "Ended",
+      "statusCanceled": "Canceled",
+      "cancel": "Stop the ad",
+      "cancelConfirm": "The ad will stop and {{price}} will be refunded. This is the amount paid minus the days already used.",
+      "cancelNote": "Within 3 days after the ad starts running, you can stop it and get a refund for the remaining days."
     }
   },
   "account": {

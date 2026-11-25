@@ -9,7 +9,7 @@ from ._convert import convert_data, marshal_data
 from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
-ADVERTISE_FIELDS = ["author_id", "title", "url", "content", "image", "video", "type", "status", "format", "weeks", "price", "currency", "regions", "period", "publish", "updated"]
+ADVERTISE_FIELDS = ["author_id", "transaction_id", "title", "url", "content", "image", "video", "type", "status", "format", "weeks", "price", "currency", "regions", "period", "publish", "updated"]
 
 
 def _filter_q_list(filter: FilterOption) -> list[Q]:

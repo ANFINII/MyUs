@@ -10,6 +10,7 @@ class AdvertiseData:
     id: int
     ulid: str
     author_id: int
+    transaction_id: int
     title: str
     url: str
     content: str

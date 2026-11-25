@@ -2,14 +2,15 @@ import stripe
 from datetime import datetime, timezone
 from typing import Any, assert_never
 from django.conf import settings
+from myus.domain.payment.data import Money
 from myus.domain.payment.event.data import PaymentEventContent, PaymentFailedContent, ProviderSubscriptionData, RefundContent
-from myus.domain.payment.provider.data import CancelFailedData, CancelResult, CancelSuccessData, CheckoutCreatedData, CheckoutData, CheckoutFailedData, CheckoutResult, CheckoutSessionData, PaymentMethodSessionCreatedData, PaymentMethodSessionFailedData, PaymentMethodSessionResult, PlanChangeFailedData, PlanChangeResult, PlanChangeSuccessData, RevokeFailedData, RevokeResult, RevokeSuccessData, SellerOnboardCreatedData, SellerOnboardData, SellerOnboardFailedData, SellerOnboardResult, SellerStatusFailedData, SellerStatusResult, SellerStatusSuccessData, WebhookVerifiedData, WebhookVerifyFailedData, WebhookVerifyResult
+from myus.domain.payment.provider.data import CancelFailedData, CancelResult, CancelSuccessData, CheckoutCreatedData, CheckoutData, CheckoutFailedData, CheckoutResult, CheckoutSessionData, PaymentMethodSessionCreatedData, PaymentMethodSessionFailedData, PaymentMethodSessionResult, PlanChangeFailedData, PlanChangeResult, PlanChangeSuccessData, RefundFailedData, RefundResult, RefundSuccessData, RevokeFailedData, RevokeResult, RevokeSuccessData, SellerOnboardCreatedData, SellerOnboardData, SellerOnboardFailedData, SellerOnboardResult, SellerStatusFailedData, SellerStatusResult, SellerStatusSuccessData, WebhookVerifiedData, WebhookVerifyFailedData, WebhookVerifyResult
 from myus.domain.payment.provider.interface import PaymentInterface
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.i18n import Locale
-from myus.utils.enum.payment import CancelError, CheckoutError, PaymentMethodSessionError, PaymentProvider, PlanChangeError, RevokeError, SellerOnboardError, SellerStatusError, WebhookEventType, WebhookVerifyError
-from ._convert import convert_stripe_advertise, convert_stripe_balance, convert_stripe_event, convert_stripe_paid, convert_stripe_params, convert_stripe_payout, convert_stripe_purchase, convert_stripe_subscription, stripe_id, stripe_locale, stripe_period_end, stripe_price_id
+from myus.utils.enum.payment import CancelError, CheckoutError, PaymentMethodSessionError, PaymentProvider, PlanChangeError, RefundError, RevokeError, SellerOnboardError, SellerStatusError, WebhookEventType, WebhookVerifyError
+from ._convert import convert_stripe_advertise, convert_stripe_balance, convert_stripe_event, convert_stripe_paid, convert_stripe_params, convert_stripe_payout, convert_stripe_purchase, convert_stripe_subscription, stripe_currency, stripe_id, stripe_locale, stripe_period_end, stripe_price_id
 from ._type import stripe_event_type
 
 
@@ -99,6 +100,23 @@ class StripeProvider(PaymentInterface):
             return Result.ok(RevokeFailedData(error=RevokeError.PROVIDER_REJECTED, message=str(e)))
 
         return Result.ok(RevokeSuccessData(subscription=convert_stripe_subscription(subscription)))
+
+    @Result.shield_exception()
+    def refund_payment(self, external_id: str, amount: int, idempotency_key: str) -> Result[RefundResult, FatalError]:
+        stripe.api_key = settings.STRIPE_SECRET_KEY
+        try:
+            refund = stripe.Refund.create(payment_intent=external_id, amount=amount, idempotency_key=idempotency_key)
+        except stripe.InvalidRequestError as e:
+            log.warning("not found", external_id=external_id, exc=e)
+            return Result.ok(RefundFailedData(error=RefundError.NOT_FOUND, message=str(e)))
+        except stripe.APIConnectionError as e:
+            log.error("network error", exc=e)
+            return Result.ok(RefundFailedData(error=RefundError.NETWORK_ERROR, message=str(e)))
+        except stripe.StripeError as e:
+            log.error("api error", exc=e)
+            return Result.ok(RefundFailedData(error=RefundError.PROVIDER_REJECTED, message=str(e)))
+
+        return Result.ok(RefundSuccessData(amount=Money(amount=refund.amount, currency=stripe_currency(refund.currency))))
 
     @Result.shield_exception()
     def change_plan(self, external_id: str, product_code: str) -> Result[PlanChangeResult, FatalError]:

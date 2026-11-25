@@ -131,6 +131,7 @@ def create_manage_advertise(user_id: int, input: AdvertiseCreateDTO, image: Uplo
         id=0,
         ulid="",
         author_id=user_id,
+        transaction_id=0,
         title=input.title,
         url=input.url,
         content=input.content,

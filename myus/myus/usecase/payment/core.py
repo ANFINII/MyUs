@@ -1,6 +1,8 @@
 from dataclasses import replace
 from datetime import datetime, timezone
 from typing import assert_never
+from django.utils.timezone import localdate
+from myus.domain.advertise.price import ADVERTISE_CANCEL_DAYS, advertise_refund, advertise_used_days
 from myus.domain.advertise.interface import AdvertiseInterface, FilterOption as AdvertiseFilterOption, PageOption as AdvertisePageOption, SortOption as AdvertiseSortOption
 from myus.domain.payment.customer.interface import PaymentCustomerInterface
 from myus.domain.payment.data import Money
@@ -10,7 +12,7 @@ from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilt
 from myus.domain.payment.payout.interface import PayoutInterface
 from myus.domain.payment.plan import PLANS, get_plan, plan_price
 from myus.domain.payment.product.interface import FilterOption as ProductFilterOption, PageOption as ProductPageOption, ProductInterface, SortOption as ProductSortOption
-from myus.domain.payment.provider.data import CancelResult, CancelSuccessData, CancelFailedData, CheckoutData, CheckoutResult, CustomerData, MarketplaceData, PaymentMethodSessionResult, PlanChangeResult, PlanChangeSuccessData, RedirectUrlsData, RevokeResult, RevokeSuccessData, SellerOnboardCreatedData, SellerOnboardData, SellerOnboardResult, SellerStatusFailedData, SellerStatusSuccessData, WebhookVerifyResult
+from myus.domain.payment.provider.data import CancelResult, CancelSuccessData, CancelFailedData, CheckoutData, CheckoutResult, CustomerData, MarketplaceData, PaymentMethodSessionResult, PlanChangeResult, PlanChangeSuccessData, RedirectUrlsData, RefundFailedData, RefundResult, RevokeResult, RevokeSuccessData, SellerOnboardCreatedData, SellerOnboardData, SellerOnboardResult, SellerStatusFailedData, SellerStatusSuccessData, WebhookVerifyResult
 from myus.domain.payment.seller.data import PaymentSellerData
 from myus.domain.payment.subscription.data import SubscriptionData
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
@@ -20,7 +22,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, CommandError, ConflictError, FatalError, FindError, ForbiddenError, HistoryCorruptedError, InputError, NotFoundError, Result, ValidationError
 from myus.utils.enum.advertise import AdvertiseType, AdvertiseStatus
 from myus.utils.enum.i18n import Locale
-from myus.utils.enum.payment import CancelError, PaymentProvider, PaymentType, SubscriptionStatus
+from myus.utils.enum.payment import CancelError, PaymentProvider, PaymentType, RefundError, SubscriptionStatus
 from myus.utils.enum.user import PlanName
 from myus.utils.functions.common import create_frontend_url
 from myus.utils.functions.map import country_currency, product_media_type
@@ -236,6 +238,65 @@ def create_advertise_checkout(user_id: int, advertise_ulid: str, locale: Locale)
 
     checkout = checkout_ret.ok_value
     return Result.ok(checkout)
+
+
+@Result.shield_exception()
+def cancel_advertise(user_id: int, advertise_ulid: str) -> Result[RefundResult, InputError]:
+    repo = injector.get(AdvertiseInterface)
+    ids_ret = repo.get_ids(AdvertiseFilterOption(ulid=advertise_ulid, owner_id=user_id), AdvertiseSortOption(), AdvertisePageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    if len(ids) == 0:
+        log.warning("not found", advertise_ulid=advertise_ulid, user_id=user_id)
+        return Result.err(NotFoundError("error.advertiseNotFound"))
+
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    obj = objs[0]
+    if obj.type != AdvertiseType.ALL or obj.status != AdvertiseStatus.ACTIVE or obj.transaction_id == 0 or obj.period is None:
+        log.info("not cancelable", advertise_ulid=advertise_ulid, type=obj.type.value, status=obj.status.value, transaction_id=obj.transaction_id)
+        return Result.err(ValidationError("error.advertiseCancelExpired"))
+
+    used_days = advertise_used_days(obj.weeks, obj.period, localdate())
+    if used_days > ADVERTISE_CANCEL_DAYS:
+        log.info("cancel expired", advertise_ulid=advertise_ulid, used_days=used_days)
+        return Result.err(ValidationError("error.advertiseCancelExpired"))
+
+    transaction_repo = injector.get(TransactionInterface)
+    transactions_ret = transaction_repo.bulk_get([obj.transaction_id])
+    if transactions_ret.is_err:
+        return Result.err(transactions_ret.err_value)
+
+    transactions = transactions_ret.ok_value
+    if len(transactions) == 0:
+        log.error("transaction not found", advertise_ulid=advertise_ulid, transaction_id=obj.transaction_id)
+        return Result.err(NotFoundError("error.advertiseNotFound"))
+
+    refund = advertise_refund(obj.price, obj.weeks, used_days)
+    payment_repo = get_payment_repository(CHECKOUT_PROVIDER)
+    refund_ret = payment_repo.refund_payment(transactions[0].external_id, refund.amount, f"advertise-cancel-{obj.ulid}")
+    if refund_ret.is_err:
+        return Result.err(refund_ret.err_value)
+
+    refund_result = refund_ret.ok_value
+    if isinstance(refund_result, RefundFailedData):
+        if refund_result.error == RefundError.NETWORK_ERROR:
+            log.warning("refund result unknown", advertise_ulid=advertise_ulid)
+        return Result.ok(refund_result)
+
+    save_ret = repo.bulk_save([replace(obj, status=AdvertiseStatus.CANCELED)])
+    if save_ret.is_err:
+        log.error("refunded but not canceled", advertise_ulid=advertise_ulid, error=str(save_ret.err_value))
+        return Result.err(save_ret.err_value)
+
+    log.info("canceled", advertise_ulid=advertise_ulid, used_days=used_days, refund=refund.amount)
+    return Result.ok(refund_result)
+
 
 @Result.shield_exception()
 def verify_webhook(provider: PaymentProvider, payload: bytes, signature: str) -> Result[WebhookVerifyResult, FatalError]:

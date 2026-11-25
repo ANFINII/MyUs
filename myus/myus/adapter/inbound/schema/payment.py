@@ -18,6 +18,10 @@ class PaymentAdvertiseCheckoutIn(BaseModel):
     locale: Locale
 
 
+class PaymentAdvertiseCancelIn(BaseModel):
+    advertise_ulid: str
+
+
 class PaymentChangeIn(BaseModel):
     plan: str
 
@@ -67,6 +71,10 @@ class PaymentSubscriptionOut(BaseModel):
 class MoneyOut(BaseModel):
     amount: int
     currency: Currency
+
+
+class PaymentAdvertiseCancelOut(BaseModel):
+    refund: MoneyOut
 
 
 class ProductOut(BaseModel):

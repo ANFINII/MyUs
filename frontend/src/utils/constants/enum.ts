@@ -258,6 +258,7 @@ export enum AdvertiseType {
 export enum AdvertiseStatus {
   Pending = 'Pending',
   Active = 'Active',
+  Canceled = 'Canceled',
 }
 
 export enum AdvertiseFormat {
