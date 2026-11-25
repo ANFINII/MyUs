@@ -86,6 +86,7 @@
     "salePeriodRequired": "期間を決めたチャットを販売するときは、販売の締め切りを入力してください",
     "salePeriodAfterPeriod": "販売の締め切りは期間の終わりより前にしてください",
     "salePeriodShortened": "購入した人がいるため、販売の締め切りを早められません",
+    "periodShortened": "購入した人がいるため、期間は延ばすことしかできません",
     "saleClosed": "販売の締め切りを過ぎています",
     "planNotFound": "プランが見つかりません",
     "alreadySubscribed": "すでに有料プランを契約しています",
@@ -368,7 +369,8 @@
     "follow": "{{nickname}}にフォローされました",
     "like": "{{text}}が{{nickname}}にいいねされました",
     "reply": "{{nickname}}から返信がありました {{text}}",
-    "views": "{{title}}が{{count}}回閲覧されました"
+    "views": "{{title}}が{{count}}回閲覧されました",
+    "extend": "{{title}}の参加できる期間が延びました"
   },
   "searchTag": {
     "done": "完了",
@@ -858,7 +860,8 @@
     "thread": "スレッド",
     "loginRequired": "ログインが必要です",
     "period": "期間 {{datetime}}",
-    "noPeriod": "期間 無期限"
+    "noPeriod": "期間 無期限",
+    "expiresAt": "参加できる期限 {{datetime}}"
   },
   "modal": {
     "subscribeDelete": {

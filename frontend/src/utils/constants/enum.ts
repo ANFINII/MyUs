@@ -236,6 +236,7 @@ export enum NotificationType {
   Like = 'Like',
   Reply = 'Reply',
   Views = 'Views',
+  Extend = 'Extend',
 }
 
 export enum NotificationObjectType {

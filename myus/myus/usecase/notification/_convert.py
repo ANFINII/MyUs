@@ -146,5 +146,6 @@ def get_enabled_types(setting: UserNotificationData) -> tuple[NotificationTypeNo
         NotificationTypeNo.LIKE: setting.is_like,
         NotificationTypeNo.REPLY: setting.is_reply,
         NotificationTypeNo.VIEWS: setting.is_views,
+        NotificationTypeNo.EXTEND: setting.is_chat,
     }
     return tuple(type_no for type_no, is_enabled in enabled.items() if is_enabled)

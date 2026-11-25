@@ -132,6 +132,11 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
                       </div>
                     )}
                     {typeName === NotificationType.Views && <>{readNotification(read, title)}</>}
+                    {typeName === NotificationType.Extend && (
+                      <div className={style.content} title={t('noticeMenu.extend', { title })}>
+                        {t('noticeMenu.extend', { title })}
+                      </div>
+                    )}
                   </div>
                   <ButtonClose title={t('noticeMenu.close')} size="s" className={style.close} onClick={handleDelete(notification)} />
                 </div>

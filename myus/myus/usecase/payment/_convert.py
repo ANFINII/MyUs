@@ -1,5 +1,5 @@
 from dataclasses import replace
-from datetime import datetime, time, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from typing import assert_never
 from django.utils.timezone import localdate, make_aware
 from myus.domain.advertise.interface import AdvertiseInterface, FilterOption as AdvertiseFilterOption, PageOption as AdvertisePageOption, SortOption as AdvertiseSortOption
@@ -343,7 +343,50 @@ def get_purchase_expires_at_data(product: ProductData, paid_at: datetime) -> Res
     if period is None:
         return Result.ok(paid_at + timedelta(days=CHAT_PURCHASE_DAYS))
 
-    return Result.ok(make_aware(datetime.combine(period + timedelta(days=1), time())))
+    return Result.ok(chat_period_expires_at(period))
+
+
+def chat_period_expires_at(period: date) -> datetime:
+    return make_aware(datetime.combine(period + timedelta(days=1), time()))
+
+
+@Result.shield_exception()
+def get_active_purchase_data(product_id: int, user_id: int) -> Result[PurchaseData | None, FatalError]:
+    repo = injector.get(PurchaseInterface)
+    ids_ret = repo.get_ids(PurchaseFilterOption(user_id=user_id, product_ids=[product_id], active_at=datetime.now(timezone.utc)), PurchaseSortOption(is_asc=False), PurchasePageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(objs[0] if len(objs) > 0 else None)
+
+
+@Result.shield_exception()
+def extend_chat_purchase_data(product_id: int, period: date, extended_period: date) -> Result[list[int], FatalError]:
+    repo = injector.get(PurchaseInterface)
+    ids_ret = repo.get_ids(PurchaseFilterOption(product_ids=[product_id]), PurchaseSortOption(), PurchasePageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    expires_at = chat_period_expires_at(period)
+    extended_expires_at = chat_period_expires_at(extended_period)
+    purchases = [replace(o, expires_at=extended_expires_at) for o in objs if o.expires_at == expires_at]
+    save_ret = repo.bulk_save(purchases)
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(list({p.user_id for p in purchases}))
 
 
 @Result.shield_exception()

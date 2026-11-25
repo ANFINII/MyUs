@@ -1,4 +1,5 @@
 from dataclasses import replace
+from datetime import date
 from myus.domain.category.data import CategoryData
 from myus.domain.category.interface import CategoryInterface
 from myus.domain.media.audio.data import AudioData
@@ -21,7 +22,7 @@ from myus.utils.enum.notification import NotificationObjectType
 from myus.utils.enum.payment import ProductType
 from ...comment._convert import delete_comments_data
 from ...notification._convert import delete_notification_data
-from ...payment._convert import delete_products_data, save_product_data
+from ...payment._convert import delete_products_data, extend_chat_purchase_data, save_product_data
 from ...series._convert import delete_series_media_data
 
 
@@ -141,7 +142,7 @@ def save_picture_data(data: PictureData, category_data: CategoryData, product: P
 
 
 @Result.shield_exception()
-def save_chat_data(data: ChatData, category_data: CategoryData, product: ProductData | None) -> Result[None, FatalError]:
+def save_chat_data(data: ChatData, category_data: CategoryData, product: ProductData | None, extend_period: date | None) -> Result[list[int], FatalError]:
     repo = injector.get(ChatInterface)
     category_repo = injector.get(CategoryInterface)
     save_ret = repo.bulk_save([data])
@@ -156,7 +157,15 @@ def save_chat_data(data: ChatData, category_data: CategoryData, product: Product
     if product_ret.is_err:
         return Result.err(product_ret.err_value)
 
-    return Result.ok(None)
+    if product is None or extend_period is None or data.period is None:
+        return Result.ok([])
+
+    extend_ret = extend_chat_purchase_data(product.id, extend_period, data.period)
+    if extend_ret.is_err:
+        return Result.err(extend_ret.err_value)
+
+    user_ids = extend_ret.ok_value
+    return Result.ok(user_ids)
 
 
 @Result.shield_exception()

@@ -86,6 +86,7 @@
     "salePeriodRequired": "To sell a chat with a period, enter when sales close",
     "salePeriodAfterPeriod": "Set the sales close date before the end of the period",
     "salePeriodShortened": "You cannot move the sales close date earlier because someone has bought it",
+    "periodShortened": "Someone has bought it, so you can only extend the period",
     "saleClosed": "Sales for this have closed",
     "planNotFound": "Plan not found",
     "alreadySubscribed": "You already have a paid plan",
@@ -373,7 +374,8 @@
     "follow": "{{nickname}} followed you",
     "like": "{{nickname}} liked {{text}}",
     "reply": "{{nickname}} replied: {{text}}",
-    "views": "{{title}} reached {{count}} views"
+    "views": "{{title}} reached {{count}} views",
+    "extend": "You can now join {{title}} for longer"
   },
   "searchTag": {
     "done": "Done",
@@ -869,7 +871,8 @@
     "thread": "Thread",
     "loginRequired": "Log in to post",
     "period": "Ends {{datetime}}",
-    "noPeriod": "No end date"
+    "noPeriod": "No end date",
+    "expiresAt": "You can join until {{datetime}}"
   },
   "modal": {
     "subscribeDelete": {

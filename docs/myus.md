@@ -359,8 +359,10 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
   - 販売の締め切り `sale_period` は投稿者が決める。期間 `period` があるときは必須で `error.salePeriodRequired`、期間より前の日にする。期間より前かは `domain/media/chat/validation.py` が確かめる。締め切りを過ぎると買えない `error.saleClosed`
   - 買った人は、期間の終わりまで参加できる。期間が無ければ、買ってから30日。期限が切れたら買い直せる。期限は `Purchase.expires_at` に持つ
   - 購入した人がいるときは、販売をやめることも、販売の締め切りを早めることも、チャットを削除することもできない。`error.saleStopPurchased`・`error.salePeriodShortened`・`error.deletePurchased`
+  - 購入した人がいるときは、期間は延ばすことしかできない。早める・外す・期間の無いチャットに付けるのは `error.periodShortened`。期間の無いチャットの購入は買ってから30日なので、延長は無い
+  - 期間を延ばすと、前の期間の終わりを期限にしている購入の `expires_at` を、新しい期間の終わりまで延ばす。チャットの保存と同じトランザクションで行う `extend_chat_purchase_data`。延びた人には、投稿者から通知 `Extend` を送る。通知設定はチャットの通知 `is_chat` に従う
   - 参加できるのは、期限内の購入がある人と投稿者だけ。判定は `get_chat_joinable_data`。読む・書き込む・WebSocket でつなぐのすべてで確かめる
-    - 詳細 `GET /media/chat/{ulid}` は、`product`・`is_purchased`・`sale_period` を返す。参加できない人には、題名・説明など外側だけ返し、`messages` を空にする
+    - 詳細 `GET /media/chat/{ulid}` は、`product`・`is_purchased`・`sale_period` と、買った人には参加できる期限 `expires_at` を返す。期限はチャットの詳細の欄に出す。参加できない人には、題名・説明など外側だけ返し、`messages` を空にする
     - スレッドの返信 `GET /message/{message_ulid}`・メッセージの作成・編集は、参加できない人には `error.chatNotPurchased` を返す。自分のメッセージの削除は、期限が切れてもできる
     - WebSocket `ws/chat/detail/<ulid>` は、Cookie の `access_token` でユーザーを確かめ、参加できない人の接続を閉じる
   - 詳細画面では、参加できない人にはメッセージの欄の代わりに購入の枠 `widgets/Paywall` を出し、WebSocket につながない。販売の締め切りがあれば枠に出す。締め切りを過ぎたら、購入のボタンの代わりに「販売は終わりました」と出す。締め切りの日は、日付をそのまま取り出して今日の日付と比べ、見る人の時差でずれないようにする
