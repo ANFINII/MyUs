@@ -2,120 +2,121 @@
   user-select: none;
 
   &.full {
-    position: relative;
+    display: flex;
+    flex-direction: column;
     background: rgb(0, 0, 0);
 
-    .header {
-      position: absolute;
-      top: 0;
-      right: 0;
-      left: 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 60px;
-      padding: 0 15px 0 20px;
-      box-sizing: border-box;
-      background: rgba(0, 0, 0, 0.5);
-      transition: opacity 0.3s;
-
-      .counter {
-        font-size: 13px;
-        color: rgba(255, 255, 255, 0.7);
-      }
-
-      .close {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 45px;
-        height: 45px;
-        color: rgb(255, 255, 255);
-        border-radius: 50%;
-        transition: background 0.2s;
-        cursor: pointer;
-
-        &:hover {
-          background: rgba(255, 255, 255, 0.15);
-        }
-      }
+    .display {
+      flex: 1;
     }
 
-    .display {
-      justify-content: center;
-      height: 100dvh;
-
-      .prev,
-      .next {
-        position: absolute;
-        top: 50%;
-        flex: none;
-        align-self: auto;
-        width: 55px;
-        min-width: 0;
-        height: 55px;
-        color: rgb(255, 255, 255);
-        border-radius: 50%;
-        background: rgba(0, 0, 0, 0.5);
-        transform: translateY(-50%);
-        transition: opacity 0.3s, background 0.2s;
-
-        &:hover {
-          color: rgb(255, 255, 255);
-          background: rgba(0, 0, 0, 0.7);
-        }
-      }
-
-      .prev {
-        left: 20px;
-      }
-
-      .next {
-        right: 20px;
-      }
-
-      .page {
-        img {
-          max-width: 100vw;
-          max-height: 100dvh;
-        }
-      }
+    .page img {
+      max-height: calc(100dvh - 60px);
     }
 
     .footer {
-      position: absolute;
-      bottom: 20px;
-      left: 50%;
-      padding: 10px;
-      margin: 0;
-      border-radius: 10px;
-      background: rgba(0, 0, 0, 0.5);
-      transform: translateX(-50%);
-      transition: opacity 0.3s;
+      .counter {
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      .full_icon {
+        color: rgba(255, 255, 255, 0.4);
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.1);
+        }
+      }
 
       .thumbnail {
         border-color: transparent;
       }
 
       .active {
-        border-color: rgb(255, 255, 255);
+        border-color: rgb(0, 120, 255);
       }
     }
 
-    &.idle {
-      cursor: none;
-
-      .header,
-      .footer {
-        opacity: 0;
-        pointer-events: none;
-      }
+    &.fill {
+      position: relative;
 
       .display {
+        justify-content: center;
+        height: 100dvh;
+
         .prev,
         .next {
+          position: absolute;
+          top: 50%;
+          flex: none;
+          align-self: auto;
+          width: 55px;
+          min-width: 0;
+          height: 55px;
+          color: rgb(255, 255, 255);
+          border-radius: 50%;
+          background: rgba(0, 0, 0, 0.5);
+          transform: translateY(-50%);
+          transition: opacity 0.3s, background 0.2s;
+
+          &:hover {
+            color: rgb(255, 255, 255);
+            background: rgba(0, 0, 0, 0.7);
+          }
+        }
+
+        .prev {
+          left: 20px;
+        }
+
+        .next {
+          right: 20px;
+        }
+
+        .page {
+          img {
+            max-width: 100vw;
+            max-height: 100dvh;
+          }
+        }
+      }
+
+      .footer {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 60px;
+        margin: 0;
+        background: rgba(0, 0, 0, 0.5);
+        transition: opacity 0.3s;
+
+        .counter {
+          color: rgba(255, 255, 255, 0.7);
+        }
+
+        .full_icon {
+          color: rgba(255, 255, 255, 0.7);
+        }
+
+        .active {
+          border-color: rgb(255, 255, 255);
+        }
+      }
+
+      &.idle {
+        cursor: none;
+
+        .footer {
           opacity: 0;
           pointer-events: none;
+        }
+
+        .display {
+          .prev,
+          .next {
+            opacity: 0;
+            pointer-events: none;
+          }
         }
       }
     }
@@ -146,6 +147,10 @@
 
     .page {
       flex: 0 1 auto;
+
+      &.zoom {
+        cursor: zoom-in;
+      }
 
       img {
         display: block;

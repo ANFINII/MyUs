@@ -57,7 +57,7 @@ export default function PictureDetail(props: Props): React.JSX.Element {
     <Main metaTitle="Picture" toast={toast}>
       <MediaDetail publish={publish}>
         <div className={style.viewer} onContextMenu={handleProtect} onDragStart={handleProtect}>
-          <ImageViewer pages={pages} onPage={setIndex} />
+          <ImageViewer pages={pages} isFillScreen onPage={setIndex} />
         </div>
         {current !== undefined && current.width > 0 && <p className={style.image_label}>{pictureImageLabel(current)}</p>}
         {product && (isOwner || isPurchased) && (

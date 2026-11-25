@@ -2,7 +2,7 @@ import { useState, useCallback, useEffect, useRef } from 'react'
 import cx from 'utils/functions/cx'
 import ExImage from 'components/parts/ExImage'
 import IconChevront from 'components/parts/Icon/Chevront'
-import IconCross from 'components/parts/Icon/Cross'
+import IconCollapse from 'components/parts/Icon/Collapse'
 import IconExpand from 'components/parts/Icon/Expand'
 import HStack from 'components/parts/Stack/Horizontal'
 import style from './ImageViewer.module.scss'
@@ -11,11 +11,12 @@ const IDLE_MS = 2500
 
 interface Props {
   pages: string[]
+  isFillScreen?: boolean
   onPage?: (page: number) => void
 }
 
 export default function ImageViewer(props: Props): React.JSX.Element {
-  const { pages, onPage } = props
+  const { pages, isFillScreen = false, onPage } = props
 
   const viewerRef = useRef<HTMLDivElement>(null)
   const idleRef = useRef<number>(0)
@@ -66,7 +67,7 @@ export default function ImageViewer(props: Props): React.JSX.Element {
     const handleChange = () => {
       const isFullscreen = !!document.fullscreenElement
       setIsFull(isFullscreen)
-      if (isFullscreen) {
+      if (isFullscreen && isFillScreen) {
         handleIdle()
         return
       }
@@ -78,35 +79,21 @@ export default function ImageViewer(props: Props): React.JSX.Element {
       document.removeEventListener('fullscreenchange', handleChange)
       window.clearTimeout(idleRef.current)
     }
-  }, [handleIdle])
+  }, [isFillScreen, handleIdle])
 
   if (pages.length === 0) return <></>
 
-  const counter = (
-    <p className={style.counter}>
-      <HStack gap="1">
-        <span>{page + 1}</span>
-        <span>/</span>
-        <span>{pages.length}</span>
-      </HStack>
-    </p>
-  )
-
   return (
-    <div ref={viewerRef} className={cx(style.viewer, isFull && style.full, isIdle && style.idle)} onMouseMove={isFull ? handleIdle : undefined}>
-      {isFull && (
-        <div className={style.header}>
-          {counter}
-          <div className={style.close} onClick={handleFull}>
-            <IconCross size="22" type="line" />
-          </div>
-        </div>
-      )}
+    <div
+      ref={viewerRef}
+      className={cx(style.viewer, isFull && style.full, isFillScreen && style.fill, isIdle && style.idle)}
+      onMouseMove={isFull && isFillScreen ? handleIdle : undefined}
+    >
       <div className={style.display}>
         <div className={style.prev} onClick={handlePrev}>
           <IconChevront width="32" height="32" type="left" />
         </div>
-        <div className={style.page}>
+        <div className={cx(style.page, isFillScreen && !isFull && style.zoom)} onClick={isFillScreen && !isFull ? handleFull : undefined}>
           <ExImage src={pages[page]} />
         </div>
         <div className={style.next} onClick={handleNext}>
@@ -114,7 +101,13 @@ export default function ImageViewer(props: Props): React.JSX.Element {
         </div>
       </div>
       <div className={style.footer}>
-        {!isFull && counter}
+        <p className={style.counter}>
+          <HStack gap="1">
+            <span>{page + 1}</span>
+            <span>/</span>
+            <span>{pages.length}</span>
+          </HStack>
+        </p>
         <div className={style.thumbnails}>
           {pages.map((src, index) => (
             <div key={src} className={cx(style.thumbnail, index === page && style.active)} onClick={() => handlePage(index)}>
@@ -122,11 +115,9 @@ export default function ImageViewer(props: Props): React.JSX.Element {
             </div>
           ))}
         </div>
-        {!isFull && (
-          <div className={style.full_icon} onClick={handleFull}>
-            <IconExpand size="20" />
-          </div>
-        )}
+        <div className={style.full_icon} onClick={handleFull}>
+          {isFull ? <IconCollapse size="20" /> : <IconExpand size="20" />}
+        </div>
       </div>
     </div>
   )
