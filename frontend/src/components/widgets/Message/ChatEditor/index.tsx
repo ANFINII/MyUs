@@ -21,6 +21,7 @@ const toolbarConfig: ToolbarConfig = {
   color: false,
   superscript: false,
   subscript: false,
+  line: false,
   image: false,
 }
 
