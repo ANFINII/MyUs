@@ -40,14 +40,13 @@ class ProfileData:
     prefecture: str
     city: str
     street: str
-    introduction: str
 
 
 @dataclass(frozen=True, slots=True)
 class MyPageData:
     banner: str
     email: str
-    content: str
+    bio: str
     follower_count: int
     following_count: int
     measurement_id: str

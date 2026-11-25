@@ -547,8 +547,7 @@
       "addressNotFound": "住所が取得できませんでした!",
       "address": "住所",
       "city": "市区町村",
-      "street": "町名番地",
-      "introduction": "自己紹介"
+      "street": "町名番地"
     },
     "password": {
       "title": "パスワード変更",
@@ -568,7 +567,7 @@
       "followers": "フォロワー数",
       "plan": "料金プラン",
       "measurementId": "GA4 測定ID",
-      "content": "内容",
+      "bio": "自己紹介",
       "createChannel": "チャンネル作成",
       "avatar": "アバター",
       "avatarImage": "アバター画像",
@@ -1580,7 +1579,7 @@
       "ownerInfo": "オーナー情報",
       "email": "メール",
       "joined": "登録日",
-      "content": "内容",
+      "bio": "自己紹介",
       "channelInfo": "チャンネル情報",
       "subscriber": "登録者数 {{count}}",
       "description": "説明"

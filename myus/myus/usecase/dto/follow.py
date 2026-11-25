@@ -6,7 +6,7 @@ class FollowUserDTO:
     ulid: str
     avatar: str
     nickname: str
-    introduction: str
+    bio: str
     follower_count: int
     following_count: int
 

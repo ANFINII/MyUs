@@ -138,7 +138,7 @@ class UserAPI:
                 ulid=x.ulid,
                 avatar=x.avatar,
                 nickname=x.nickname,
-                introduction=x.introduction,
+                bio=x.bio,
                 follower_count=x.follower_count,
                 following_count=x.following_count,
             )
@@ -170,7 +170,7 @@ class UserAPI:
                 ulid=x.ulid,
                 avatar=x.avatar,
                 nickname=x.nickname,
-                introduction=x.introduction,
+                bio=x.bio,
                 follower_count=x.follower_count,
                 following_count=x.following_count,
             )
@@ -401,7 +401,7 @@ class UserAPI:
             banner=create_url(user.mypage.banner),
             nickname=user.user.nickname,
             email=user.mypage.email,
-            content=user.mypage.content,
+            bio=user.mypage.bio,
             measurement_id=user.mypage.measurement_id,
             date_joined=user.user.date_joined,
             follower_count=user.mypage.follower_count,

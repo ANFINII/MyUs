@@ -15,9 +15,9 @@ from ..common import get_save_new_ids, page_queryset, sort_ids
 USER_FIELDS = ["avatar", "username", "nickname", "email", "password", "is_active"]
 PROFILE_FIELDS = [
     "last_name", "first_name", "birthday", "gender", "phone",
-    "country", "postal_code", "prefecture", "city", "street", "introduction",
+    "country", "postal_code", "prefecture", "city", "street",
 ]
-MYPAGE_FIELDS = ["banner", "email", "content", "measurement_id"]
+MYPAGE_FIELDS = ["banner", "email", "bio", "measurement_id"]
 CUSTOM_FIELDS = ["is_advertise", "bar_color", "player_color"]
 NOTIFICATION_FIELDS = [
     "is_video", "is_audio", "is_blog", "is_comic", "is_picture",

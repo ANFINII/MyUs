@@ -73,8 +73,8 @@ export default function SettingMyPage(props: Props): React.JSX.Element {
         <TableRow isIndent label={t('setting.mypage.measurementId')}>
           {mypage.measurementId}
         </TableRow>
-        <TableRow isIndent label={t('setting.mypage.content')}>
-          <div className="pv_4 ws_wrap">{mypage.content}</div>
+        <TableRow isIndent label={t('setting.mypage.bio')}>
+          <div className="pv_4 ws_wrap">{mypage.bio}</div>
         </TableRow>
       </Table>
 

@@ -71,14 +71,13 @@ class SettingProfileDTO:
     prefecture: str
     city: str
     street: str
-    introduction: str
 
 
 @dataclass(frozen=True, slots=True)
 class SettingMyPageDTO:
     email: str
     measurement_id: str
-    content: str
+    bio: str
 
 
 @dataclass(frozen=True, slots=True)

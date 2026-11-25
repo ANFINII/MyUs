@@ -555,8 +555,7 @@
       "addressNotFound": "Couldn't find an address!",
       "address": "Address",
       "city": "City",
-      "street": "Street address",
-      "introduction": "Bio"
+      "street": "Street address"
     },
     "password": {
       "title": "Change password",
@@ -576,7 +575,7 @@
       "followers": "Followers",
       "plan": "Plan",
       "measurementId": "GA4 measurement ID",
-      "content": "About",
+      "bio": "Bio",
       "createChannel": "Create channel",
       "avatar": "Avatar",
       "avatarImage": "Avatar",
@@ -1594,7 +1593,7 @@
       "ownerInfo": "Owner info",
       "email": "Email",
       "joined": "Joined",
-      "content": "About",
+      "bio": "Bio",
       "channelInfo": "Channel info",
       "subscriber_one": "{{count}} subscriber",
       "subscriber_other": "{{count}} subscribers",
