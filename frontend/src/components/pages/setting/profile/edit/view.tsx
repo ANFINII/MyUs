@@ -20,7 +20,6 @@ import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
 import Radio from 'components/parts/Input/Radio'
 import SelectBox from 'components/parts/Input/SelectBox'
-import Textarea from 'components/parts/Input/Textarea'
 import HStack from 'components/parts/Stack/Horizontal'
 import Table from 'components/parts/Table'
 import TableRow from 'components/parts/Table/Row'
@@ -56,7 +55,6 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
   }
 
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleNumberSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: Number(e.target.value) })
 
@@ -156,9 +154,6 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
             <Input name="city" value={values.city} placeholder={t('setting.profile.city')} maxLength={255} onChange={handleInput} />
             <Input name="street" value={values.street} placeholder={t('setting.profile.street')} maxLength={255} onChange={handleInput} />
           </HStack>
-        </TableRow>
-        <TableRow label={t('setting.profile.introduction')}>
-          <Textarea name="introduction" defaultValue={values.introduction} onChange={handleText} />
         </TableRow>
       </Table>
     </Main>

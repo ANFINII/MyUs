@@ -41,7 +41,6 @@ export interface ProfileOut {
   prefecture: string
   city: string
   street: string
-  introduction: string
 }
 
 export interface ProfileIn {
@@ -61,7 +60,6 @@ export interface ProfileIn {
   prefecture: string
   city: string
   street: string
-  introduction: string
 }
 
 export interface MypageOut {
@@ -75,14 +73,14 @@ export interface MypageOut {
   plan: string
   planStartDate?: string
   planEndDate?: string
-  content: string
+  introduction: string
 }
 
 export interface MypageIn {
   bannerFile?: File
   email: string
   measurementId: string
-  content: string
+  introduction: string
 }
 
 export interface Follow {

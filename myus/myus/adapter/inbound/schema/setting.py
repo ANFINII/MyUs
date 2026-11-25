@@ -21,13 +21,12 @@ class SettingProfileIn(BaseModel):
     prefecture: Annotated[str, Field(max_length=255)]
     city: Annotated[str, Field(max_length=255)]
     street: Annotated[str, Field(max_length=255)]
-    introduction: str
 
 
 class SettingMyPageIn(BaseModel):
     email: Annotated[str, Field(max_length=255)]
     measurement_id: Annotated[str, Field(max_length=20)]
-    content: str
+    introduction: str
 
 
 class SettingCustomIn(BaseModel):
@@ -66,7 +65,6 @@ class SettingProfileOut(BaseModel):
     prefecture: str
     city: str
     street: str
-    introduction: str
 
 
 class SettingMyPageOut(BaseModel):
@@ -74,7 +72,7 @@ class SettingMyPageOut(BaseModel):
     ulid: str
     nickname: str
     email: str
-    content: str
+    introduction: str
     follower_count: int
     following_count: int
     measurement_id: str

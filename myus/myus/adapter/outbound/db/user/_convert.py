@@ -53,7 +53,6 @@ def profile_data(profile: Profile) -> ProfileData:
         prefecture=profile.prefecture,
         city=profile.city,
         street=profile.street,
-        introduction=profile.introduction,
     )
 
 
@@ -61,7 +60,7 @@ def mypage_data(mypage: MyPage) -> MyPageData:
     return MyPageData(
         banner=mypage.banner.name or "",
         email=mypage.email,
-        content=mypage.content,
+        introduction=mypage.introduction,
         follower_count=mypage.follower_count,
         following_count=mypage.following_count,
         measurement_id=mypage.measurement_id,
@@ -127,7 +126,6 @@ def marshal_profile_data(user: User, data: UserAllData) -> Profile:
         prefecture=profile.prefecture,
         city=profile.city,
         street=profile.street,
-        introduction=profile.introduction,
     )
 
 
@@ -137,7 +135,7 @@ def marshal_mypage_data(user: User, data: UserAllData) -> MyPage:
         user=user,
         banner=mypage.banner,
         email=mypage.email,
-        content=mypage.content,
+        introduction=mypage.introduction,
         follower_count=mypage.follower_count,
         following_count=mypage.following_count,
         measurement_id=mypage.measurement_id,

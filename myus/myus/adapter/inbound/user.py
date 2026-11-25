@@ -401,7 +401,7 @@ class UserAPI:
             banner=create_url(user.mypage.banner),
             nickname=user.user.nickname,
             email=user.mypage.email,
-            content=user.mypage.content,
+            introduction=user.mypage.introduction,
             measurement_id=user.mypage.measurement_id,
             date_joined=user.user.date_joined,
             follower_count=user.mypage.follower_count,

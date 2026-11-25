@@ -79,9 +79,6 @@ export default function SettingProfile(props: Props): React.JSX.Element {
           {profile.city}
           {profile.street}
         </TableRow>
-        <TableRow isIndent label={t('setting.profile.introduction')}>
-          <div className="pv_4 ws_wrap">{profile.introduction}</div>
-        </TableRow>
       </Table>
     </Main>
   )

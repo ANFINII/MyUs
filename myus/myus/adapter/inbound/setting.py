@@ -58,7 +58,6 @@ class SettingProfileAPI:
             prefecture=profile.prefecture,
             city=profile.city,
             street=profile.street,
-            introduction=profile.introduction,
         )
 
         return 200, data
@@ -131,7 +130,7 @@ class SettingMyPageAPI:
             ulid=user_data.user.ulid,
             nickname=user_data.user.nickname,
             email=mypage.email,
-            content=mypage.content,
+            introduction=mypage.introduction,
             follower_count=mypage.follower_count,
             following_count=mypage.following_count,
             measurement_id=mypage.measurement_id,

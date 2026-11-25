@@ -6,7 +6,7 @@ export interface UserPage {
   banner: string
   nickname: string
   email: string
-  content: string
+  introduction: string
   measurementId: string
   dateJoined: string
   followerCount: number

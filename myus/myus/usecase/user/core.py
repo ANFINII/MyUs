@@ -91,7 +91,6 @@ def update_profile(user_id: int, input: SettingProfileDTO, avatar_file: Uploaded
         prefecture=input.prefecture,
         city=input.city,
         street=input.street,
-        introduction=input.introduction,
     )
 
     save_data = replace(data, user=user, profile=profile)
@@ -122,7 +121,7 @@ def update_mypage(user_id: int, input: SettingMyPageDTO, banner_file: UploadedFi
         data.mypage,
         banner=banner,
         email=input.email,
-        content=input.content,
+        introduction=input.introduction,
         measurement_id=input.measurement_id,
     )
 

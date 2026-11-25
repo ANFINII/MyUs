@@ -193,12 +193,11 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             prefecture="",
             city="",
             street="",
-            introduction="",
         ),
         mypage=MyPageData(
             banner="",
             email="",
-            content="",
+            introduction="",
             follower_count=0,
             following_count=0,
             measurement_id="",

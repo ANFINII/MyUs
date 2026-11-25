@@ -57,7 +57,7 @@ interface Props {
 
 export default function Userpage(props: Props): React.JSX.Element {
   const { userPage, ulid, channelUlid, media, series, playlists, advertises } = props
-  const { avatar, banner, nickname, email, content, dateJoined, channels } = userPage
+  const { avatar, banner, nickname, email, introduction, dateJoined, channels } = userPage
 
   const router = useRouter()
   const { t, i18n } = useTranslation()
@@ -153,7 +153,7 @@ export default function Userpage(props: Props): React.JSX.Element {
             <FollowButton isFollow={isFollow} disabled={isSelf || !user.isActive} onClick={handleFollow} />
           </span>
         </div>
-        {content && <MediaDescription content={content} isExpand={isContentView} className={style.description} onExpand={handleContentView} />}
+        {introduction && <MediaDescription content={introduction} isExpand={isContentView} className={style.description} onExpand={handleContentView} />}
 
         <div className={style.sticky}>
           <Tabs items={tabItems} selected={selectedTab} onSelect={handleTab} />
@@ -188,8 +188,8 @@ export default function Userpage(props: Props): React.JSX.Element {
                   <dd>{formattedDate}</dd>
                 </div>
                 <div>
-                  <dt>{t('media.userpage.content')}</dt>
-                  <dd>{content}</dd>
+                  <dt>{t('media.userpage.introduction')}</dt>
+                  <dd>{introduction}</dd>
                 </div>
               </dl>
             </section>
