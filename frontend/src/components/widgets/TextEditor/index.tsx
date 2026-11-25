@@ -6,7 +6,8 @@ import Subscript from '@tiptap/extension-subscript'
 import Superscript from '@tiptap/extension-superscript'
 import TextAlign from '@tiptap/extension-text-align'
 import { TextStyle } from '@tiptap/extension-text-style'
-import { EditorContent, useEditor } from '@tiptap/react'
+import Underline from '@tiptap/extension-underline'
+import { EditorContent, Extension, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import cx from 'utils/functions/cx'
 import VStack from 'components/parts/Stack/Vertical'
@@ -26,8 +27,58 @@ const RoundedImage = Image.extend({
   },
 })
 
+const StyledUnderline = Underline.extend({
+  addAttributes() {
+    return {
+      lineStyle: {
+        default: '',
+        parseHTML: (element: HTMLElement) => element.style.textDecorationStyle,
+        renderHTML: (attributes: { lineStyle: string }) => (attributes.lineStyle ? { style: `text-decoration-style: ${attributes.lineStyle}` } : {}),
+      },
+      lineColor: {
+        default: '',
+        parseHTML: (element: HTMLElement) => element.style.textDecorationColor,
+        renderHTML: (attributes: { lineColor: string }) => (attributes.lineColor ? { style: `text-decoration-color: ${attributes.lineColor}` } : {}),
+      },
+    }
+  },
+})
+
+const BlockLine = Extension.create({
+  name: 'blockLine',
+  addGlobalAttributes() {
+    return [
+      {
+        types: ['heading', 'paragraph', 'horizontalRule'],
+        attributes: {
+          linePlace: {
+            default: '',
+            keepOnSplit: false,
+            parseHTML: (element: HTMLElement) => element.getAttribute('data-line-place') ?? '',
+            renderHTML: (attributes) => (attributes.linePlace ? { 'data-line-place': attributes.linePlace } : {}),
+          },
+          lineStyle: {
+            default: '',
+            keepOnSplit: false,
+            parseHTML: (element: HTMLElement) => element.getAttribute('data-line-style') ?? '',
+            renderHTML: (attributes) => (attributes.lineStyle ? { 'data-line-style': attributes.lineStyle } : {}),
+          },
+          lineColor: {
+            default: '',
+            keepOnSplit: false,
+            parseHTML: (element: HTMLElement) => element.style.getPropertyValue('--line-color'),
+            renderHTML: (attributes) => (attributes.lineColor ? { style: `--line-color: ${attributes.lineColor}` } : {}),
+          },
+        },
+      },
+    ]
+  },
+})
+
 const extensions = [
-  StarterKit.configure({ heading: { levels: [1, 2, 3, 4, 5] }, link: { openOnClick: false } }),
+  StarterKit.configure({ heading: { levels: [1, 2, 3, 4, 5] }, link: { openOnClick: false }, underline: false }),
+  StyledUnderline,
+  BlockLine,
   TextStyle,
   Color,
   Highlight.configure({ multicolor: true }),

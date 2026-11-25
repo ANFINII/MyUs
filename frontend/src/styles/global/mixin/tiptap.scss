@@ -88,27 +88,11 @@
   }
 
   h2 {
-    position: relative;
-    padding-bottom: 12px;
     font-size: 24px;
-    border-bottom: 1px solid rgb(228, 230, 240);
-
-    &::after {
-      position: absolute;
-      bottom: -1px;
-      left: 0;
-      width: 72px;
-      height: 3px;
-      content: '';
-      border-radius: 2px;
-      background: linear-gradient(to right, rgb(10, 115, 120), rgb(255, 0, 130));
-    }
   }
 
   h3 {
-    padding-left: 14px;
     font-size: 19px;
-    border-left: 4px solid rgb(255, 0, 130);
   }
 
   h4 {
@@ -180,6 +164,82 @@
     margin: 3em 0;
     border: none;
     background: rgb(228, 230, 240);
+
+    &[data-line-style] {
+      height: 0;
+      border-top: 2px solid var(--line-color);
+      background: none;
+    }
+
+    &[data-line-style='double'] {
+      border-top: 4px double var(--line-color);
+    }
+
+    &[data-line-style='dotted'] {
+      border-top-style: dotted;
+    }
+
+    &[data-line-style='dashed'] {
+      border-top-style: dashed;
+    }
+  }
+
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    &[data-line-place='bottom'] {
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--line-color);
+
+      &[data-line-style='double'] {
+        border-bottom: 4px double var(--line-color);
+      }
+
+      &[data-line-style='dotted'] {
+        border-bottom-style: dotted;
+      }
+
+      &[data-line-style='dashed'] {
+        border-bottom-style: dashed;
+      }
+
+      &[data-line-style='accent'] {
+        position: relative;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgb(230, 230, 240);
+
+        &::after {
+          position: absolute;
+          bottom: -1px;
+          left: 0;
+          width: 70px;
+          height: 3px;
+          content: '';
+          border-radius: 2px;
+          background: var(--line-color);
+        }
+      }
+    }
+
+    &[data-line-place='left'] {
+      padding-left: 15px;
+      border-left: 4px solid var(--line-color);
+
+      &[data-line-style='double'] {
+        border-left: 6px double var(--line-color);
+      }
+
+      &[data-line-style='dotted'] {
+        border-left-style: dotted;
+      }
+
+      &[data-line-style='dashed'] {
+        border-left-style: dashed;
+      }
+    }
   }
 
   img {

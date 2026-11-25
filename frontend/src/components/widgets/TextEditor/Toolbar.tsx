@@ -10,6 +10,7 @@ import IconCodeBlock from './Icon/CodeBlock'
 import IconColor from './Icon/Color'
 import IconImage from './Icon/Image'
 import IconItalic from './Icon/Italic'
+import IconLine from './Icon/Line'
 import IconLink from './Icon/Link'
 import IconOrderedList from './Icon/OrderedList'
 import IconStrike from './Icon/Strike'
@@ -17,8 +18,10 @@ import IconSubscript from './Icon/Subscript'
 import IconSuperscript from './Icon/Superscript'
 import IconUnderline from './Icon/Underline'
 import ImageInput, { ImageValues, MAX_WIDTH } from './ImageInput'
+import LineInput, { LineValues } from './LineInput'
 import LinkInput from './LinkInput'
 import style from './TextEditor.module.scss'
+import UnderlineInput, { UnderlineValues } from './UnderlineInput'
 
 export interface ToolbarConfig {
   heading?: boolean
@@ -34,6 +37,7 @@ export interface ToolbarConfig {
   bulletList?: boolean
   codeBlock?: boolean
   blockquote?: boolean
+  line?: boolean
   link?: boolean
   image?: boolean
 }
@@ -62,6 +66,7 @@ export default function Toolbar(props: Props): React.JSX.Element {
     bulletList: true,
     codeBlock: true,
     blockquote: true,
+    line: true,
     link: true,
     image: true,
     ...toolbarConfig,
@@ -71,6 +76,8 @@ export default function Toolbar(props: Props): React.JSX.Element {
   const [align, setAlign] = useState<string>('left')
   const [color, setColor] = useState<string>('rgb(0, 0, 0)')
   const [isLinkInput, setIsLinkInput] = useState<boolean>(false)
+  const [isUnderlineInput, setIsUnderlineInput] = useState<boolean>(false)
+  const [isLineInput, setIsLineInput] = useState<boolean>(false)
   const [imageSrc, setImageSrc] = useState<string>('')
   const [imageWidth, setImageWidth] = useState<number>(MAX_WIDTH)
 
@@ -124,6 +131,50 @@ export default function Toolbar(props: Props): React.JSX.Element {
     const value = e.target.value
     setColor(value)
     editor.chain().focus().setColor(value).run()
+  }
+
+  const blockType = () => (editor.isActive('heading') ? 'heading' : 'paragraph')
+  const isLine = !!editor.getAttributes(blockType()).lineStyle
+
+  const handleUnderline = () => {
+    if (editor.isActive('underline')) {
+      editor.chain().focus().unsetUnderline().run()
+      return
+    }
+    setIsUnderlineInput((prev) => !prev)
+  }
+
+  const handleUnderlineSubmit = (values: UnderlineValues) => {
+    editor.chain().focus().setMark('underline', values).run()
+    setIsUnderlineInput(false)
+  }
+
+  const handleUnderlineCancel = () => {
+    setIsUnderlineInput(false)
+    editor.commands.focus()
+  }
+
+  const handleLine = () => setIsLineInput((prev) => !prev)
+
+  const handleLineSubmit = (values: LineValues) => {
+    const { linePlace, ...attrs } = values
+    const chain = editor.chain().focus()
+    if (linePlace === 'divider') {
+      chain.insertContent({ type: 'horizontalRule', attrs }).run()
+    } else {
+      chain.updateAttributes(blockType(), values).run()
+    }
+    setIsLineInput(false)
+  }
+
+  const handleLineRemove = () => {
+    editor.chain().focus().updateAttributes(blockType(), { linePlace: '', lineStyle: '', lineColor: '' }).run()
+    setIsLineInput(false)
+  }
+
+  const handleLineCancel = () => {
+    setIsLineInput(false)
+    editor.commands.focus()
   }
 
   const handleLink = () => {
@@ -187,7 +238,7 @@ export default function Toolbar(props: Props): React.JSX.Element {
 
   const showFormatting = config.bold || config.italic || config.underline || config.strike || config.color || config.superscript || config.subscript
   const showLists = config.orderedList || config.bulletList
-  const showBlocks = config.codeBlock || config.blockquote || config.link || config.image
+  const showBlocks = config.codeBlock || config.blockquote || config.line || config.link || config.image
 
   return (
     <div>
@@ -219,9 +270,9 @@ export default function Toolbar(props: Props): React.JSX.Element {
             {config.underline && (
               <button
                 type="button"
-                className={btnClass(editor.isActive('underline'))}
+                className={btnClass(editor.isActive('underline') || isUnderlineInput)}
                 title={t('textEditor.underline')}
-                onClick={() => editor.chain().focus().toggleUnderline().run()}
+                onClick={handleUnderline}
               >
                 <IconUnderline className={style.icon} />
               </button>
@@ -307,6 +358,11 @@ export default function Toolbar(props: Props): React.JSX.Element {
                 <IconBlockquote className={style.icon} />
               </button>
             )}
+            {config.line && (
+              <button type="button" className={btnClass(isLine || isLineInput)} title={t('textEditor.line')} onClick={handleLine}>
+                <IconLine className={style.icon} />
+              </button>
+            )}
             {config.link && (
               <button type="button" className={btnClass(editor.isActive('link') || isLinkInput)} title={t('textEditor.link')} onClick={handleLink}>
                 <IconLink className={style.icon_link} />
@@ -324,6 +380,8 @@ export default function Toolbar(props: Props): React.JSX.Element {
         )}
       </div>
 
+      {config.underline && isUnderlineInput && <UnderlineInput onSubmit={handleUnderlineSubmit} onCancel={handleUnderlineCancel} />}
+      {config.line && isLineInput && <LineInput isLine={isLine} onSubmit={handleLineSubmit} onRemove={handleLineRemove} onCancel={handleLineCancel} />}
       {config.link && isLinkInput && <LinkInput onSubmit={handleLinkSubmit} onCancel={handleLinkCancel} />}
       {config.image && imageSrc && <ImageInput values={{ width: imageWidth, rounded: '' }} onSubmit={handleImageSubmit} onCancel={handleImageCancel} />}
       {config.image && !imageSrc && selectedImage && (
