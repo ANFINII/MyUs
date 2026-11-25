@@ -149,7 +149,9 @@ class ChatUpdateIn(BaseModel):
     category_ulid: str
     title: Title
     content: str
+    price: int
     period: date | None
+    sale_period: date | None
     publish: bool
     publish_at: datetime
 

@@ -19,6 +19,7 @@ class Plan:
     is_video_advertise_off: bool
     is_paid_content: bool
     is_long_hires: bool
+    is_high_price: bool
     description: str
     max_playlist: int | None
 
@@ -35,6 +36,7 @@ PLANS = [
         is_video_advertise_off=False,
         is_paid_content=False,
         is_long_hires=False,
+        is_high_price=False,
         description="・有料プランを解約します\n・アップロード機能\n・コメント機能\n・フォロー機能など",
         max_playlist=0,
     ),
@@ -49,6 +51,7 @@ PLANS = [
         is_video_advertise_off=False,
         is_paid_content=False,
         is_long_hires=False,
+        is_high_price=False,
         description="・シリーズ作成\n・プレイリスト作成 2つ\n・個別広告表示 1つ",
         max_playlist=2,
     ),
@@ -63,6 +66,7 @@ PLANS = [
         is_video_advertise_off=True,
         is_paid_content=True,
         is_long_hires=False,
+        is_high_price=False,
         description="・シリーズ作成\n・プレイリスト作成\n・個別広告表示 2つ\n・全体広告非表示\n・動画の広告を外す\n・有料記事・オーディオの販売",
         max_playlist=None,
     ),
@@ -77,7 +81,8 @@ PLANS = [
         is_video_advertise_off=True,
         is_paid_content=True,
         is_long_hires=True,
-        description="・シリーズ作成\n・プレイリスト作成\n・個別広告表示 3つ\n・全体広告非表示\n・動画の広告を外す\n・有料記事・オーディオの販売\n・1時間以上のハイレゾの投稿",
+        is_high_price=True,
+        description="・シリーズ作成\n・プレイリスト作成\n・個別広告表示 3つ\n・全体広告非表示\n・動画の広告を外す\n・有料記事・オーディオの販売\n・1時間以上のハイレゾの投稿\n・有料記事と有料チャットを5万円まで販売",
         max_playlist=None,
     ),
     Plan(
@@ -91,7 +96,8 @@ PLANS = [
         is_video_advertise_off=True,
         is_paid_content=True,
         is_long_hires=True,
-        description="・シリーズ作成\n・プレイリスト作成\n・個別広告表示 4つ\n・全体広告非表示\n・動画の広告を外す\n・有料記事・オーディオの販売\n・1時間以上のハイレゾの投稿",
+        is_high_price=True,
+        description="・シリーズ作成\n・プレイリスト作成\n・個別広告表示 4つ\n・全体広告非表示\n・動画の広告を外す\n・有料記事・オーディオの販売\n・1時間以上のハイレゾの投稿\n・有料記事と有料チャットを5万円まで販売",
         max_playlist=None,
     ),
 ]

@@ -1,11 +1,14 @@
 import pytest
 import threading
 from collections.abc import Callable
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from io import StringIO
 from django.core.management import call_command
 from django.db import connection
+from myus.db.models.channel import Channel
 from myus.db.models.common import Advertise
+from myus.db.models.media import Chat
 from myus.db.models.payment import PaymentEvent, PaymentLedgerEntry, PaymentPayout, PaymentTransaction, Product, Purchase, Subscription
 from myus.db.models.user import User, UserPlan
 from myus.domain.payment.event.data import AdvertisePaidContent, BalanceData, PaymentEventContent, PaymentEventData, PaymentFailedContent, PaymentPaidContent, PayoutContent, PurchasePaidContent, RefundContent
@@ -96,6 +99,14 @@ def advertise_paid(user: User, advertise_ulid: str) -> AdvertisePaidContent:
 
 def make_product(seller: User, product_type: ProductType) -> Product:
     created = Product.objects.create(seller=seller, product_type=product_type, object_id=1, price=500, currency=Currency.JPY)
+    product: Product = Product.objects.get(id=created.id)
+    return product
+
+
+def make_chat_product(seller: User, period: date | None) -> Product:
+    channel = Channel.objects.create(owner=seller, name="channel")
+    chat = Chat.objects.create(channel=channel, title="チャット", content="チャット", period=period)
+    created = Product.objects.create(seller=seller, product_type=ProductType.CHAT, object_id=chat.id, price=500, currency=Currency.JPY)
     product: Product = Product.objects.get(id=created.id)
     return product
 
@@ -422,6 +433,42 @@ def test_purchase_is_recorded_by_product_ulid(make_user: Callable[[str], User], 
 
     assert list(Purchase.objects.values_list("user_id", "product_id")) == [(buyer.id, product.id)]
     assert ledger(LedgerEntryType.SALE) == [("txn_p1", 500, 45)]
+
+
+@pytest.mark.django_db
+def test_chat_purchase_expires_at_end_of_period(make_user: Callable[[str], User]) -> None:
+    seller = make_user("bob")
+    buyer = make_user("alice")
+    product = make_chat_product(seller, date(2026, 10, 20))
+
+    assert send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_p1", "evt_1", purchase_paid(buyer, product.ulid))
+
+    purchase: Purchase = Purchase.objects.get(product=product)
+    assert purchase.expires_at == datetime(2026, 10, 21, tzinfo=ZoneInfo("Asia/Tokyo"))
+
+
+@pytest.mark.django_db
+def test_chat_purchase_without_period_expires_in_30_days(make_user: Callable[[str], User]) -> None:
+    seller = make_user("bob")
+    buyer = make_user("alice")
+    product = make_chat_product(seller, None)
+
+    assert send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_p1", "evt_1", purchase_paid(buyer, product.ulid))
+
+    purchase: Purchase = Purchase.objects.get(product=product)
+    assert purchase.expires_at == datetime(2026, 10, 1, tzinfo=timezone.utc) + timedelta(days=30)
+
+
+@pytest.mark.django_db
+def test_purchase_of_other_product_does_not_expire(make_user: Callable[[str], User]) -> None:
+    seller = make_user("bob")
+    buyer = make_user("alice")
+    product = make_product(seller, ProductType.BLOG)
+
+    assert send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_p1", "evt_1", purchase_paid(buyer, product.ulid))
+
+    purchase: Purchase = Purchase.objects.get(product=product)
+    assert purchase.expires_at is None
 
 
 @pytest.mark.django_db

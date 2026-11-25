@@ -4,6 +4,7 @@ from typing import assert_never
 from django.utils.timezone import localdate
 from myus.domain.advertise.price import ADVERTISE_CANCEL_DAYS, advertise_refund, advertise_used_days
 from myus.domain.advertise.interface import AdvertiseInterface, FilterOption as AdvertiseFilterOption, PageOption as AdvertisePageOption, SortOption as AdvertiseSortOption
+from myus.domain.media.chat.data import ChatData
 from myus.domain.payment.customer.interface import PaymentCustomerInterface
 from myus.domain.payment.data import Money
 from myus.domain.payment.event.data import PaymentEventData
@@ -139,6 +140,10 @@ def create_product_checkout(user_id: int, product_ulid: str, locale: Locale) -> 
     if product.seller_id == user_id:
         log.warning("own content", product_ulid=product_ulid, user_id=user_id)
         return Result.err(ValidationError("error.purchaseOwnContent"))
+
+    if isinstance(obj, ChatData) and obj.sale_period is not None and localdate() > obj.sale_period:
+        log.info("sale closed", product_ulid=product_ulid)
+        return Result.err(ValidationError("error.saleClosed"))
 
     purchase_ids_ret = get_purchase_ids_data([product.id], user_id)
     if purchase_ids_ret.is_err:

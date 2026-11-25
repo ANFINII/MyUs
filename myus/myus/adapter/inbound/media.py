@@ -902,8 +902,11 @@ class ChatAPI:
                 content=obj.content,
                 thread=obj.thread,
                 joined=obj.joined,
+                is_purchased=obj.is_purchased,
                 period=datetime.combine(obj.period, time()) if obj.period is not None else None,
+                sale_period=datetime.combine(obj.sale_period, time()) if obj.sale_period is not None else None,
                 messages=convert_messages(obj.messages),
+                product=convert_product(obj.product),
                 hashtags=convert_hashtags(obj.hashtags),
                 read=obj.read,
                 like=obj.like,
@@ -1093,6 +1096,7 @@ def convert_chats(objs: list[ChatData]) -> list[ChatOut]:
             thread=x.thread_count,
             joined=x.joined_count,
             period=datetime.combine(x.period, time()) if x.period is not None else None,
+            sale_period=datetime.combine(x.sale_period, time()) if x.sale_period is not None else None,
             read=x.read,
             like=x.like,
             publish=x.publish,
@@ -1101,6 +1105,7 @@ def convert_chats(objs: list[ChatData]) -> list[ChatOut]:
             updated=x.updated,
             channel=convert_channel(x.channel),
             category_ulid=x.category_ulid,
+            product=None,
         ) for x in objs
     ]
     return data

@@ -6,12 +6,16 @@ from .data import ProductData
 
 BLOG_PRICE_MIN = 300
 BLOG_PRICE_MAX = 50000
+BLOG_STANDARD_PRICE_MAX = 5000
 HIRES_PRICE_MIN = 300
 HIRES_PRICE_MAX = 5000
 COMIC_PRICE_MIN = 300
 COMIC_PRICE_MAX = 5000
 PICTURE_PRICE_MIN = 300
 PICTURE_PRICE_MAX = 5000
+CHAT_PRICE_MIN = 500
+CHAT_PRICE_MAX = 50000
+CHAT_STANDARD_PRICE_MAX = 10000
 
 
 def price_range(product_type: ProductType) -> tuple[int, int]:
@@ -24,6 +28,21 @@ def price_range(product_type: ProductType) -> tuple[int, int]:
             return COMIC_PRICE_MIN, COMIC_PRICE_MAX
         case ProductType.PICTURE:
             return PICTURE_PRICE_MIN, PICTURE_PRICE_MAX
+        case ProductType.CHAT:
+            return CHAT_PRICE_MIN, CHAT_PRICE_MAX
+        case _:
+            assert_never(product_type)
+
+
+def standard_price_max(product_type: ProductType) -> int:
+    match product_type:
+        case ProductType.BLOG:
+            return BLOG_STANDARD_PRICE_MAX
+        case ProductType.CHAT:
+            return CHAT_STANDARD_PRICE_MAX
+        case ProductType.HIRES | ProductType.COMIC | ProductType.PICTURE:
+            _, price_max = price_range(product_type)
+            return price_max
         case _:
             assert_never(product_type)
 
@@ -38,6 +57,8 @@ def price_range_error(product_type: ProductType) -> str:
             return "error.comicPriceRange"
         case ProductType.PICTURE:
             return "error.picturePriceRange"
+        case ProductType.CHAT:
+            return "error.chatPriceRange"
         case _:
             assert_never(product_type)
 

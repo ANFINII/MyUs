@@ -306,7 +306,7 @@ class ChatAdmin(ImportExportModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "title", "content", "like", "read", "period", "publish", "publish_at")}),
+        ("編集項目", {"fields": ("channel", "title", "content", "like", "read", "period", "sale_period", "publish", "publish_at")}),
         ("確認項目", {"fields": ("total_like", "thread_count", "joined_count", "created", "updated")})
     ]
 

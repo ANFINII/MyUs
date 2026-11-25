@@ -19,6 +19,7 @@ from myus.domain.message.interface import FilterOption as MessageFilterOption, M
 from myus.domain.payment.data import Money
 from myus.domain.payment.plan import get_plan
 from myus.domain.payment.product.data import ProductData
+from myus.domain.payment.product.validation import standard_price_max
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, ForbiddenError, InputError, NotFoundError, Result, ValidationError, WriteError
@@ -36,7 +37,7 @@ from ...category._convert import get_category_data
 from ...media._convert import convert_picture_upload
 from ...dto.media import VideoUpdateDTO, AudioUpdateDTO, BlogUpdateDTO, ComicUpdateDTO, PictureUpdateDTO, ChatUpdateDTO
 from ...notification._convert import create_publish_notification_data
-from ...payment._convert import get_video_advertise_off_data, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data, get_seller_currency_data
+from ...payment._convert import get_video_advertise_off_data, get_high_price_data, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data, get_seller_currency_data
 from ...user.core import get_user_data
 
 
@@ -521,6 +522,16 @@ def update_manage_blog(user_id: int, ulid: str, input: BlogUpdateDTO, image: Upl
             return Result.err(currency_ret.err_value)
 
         currency = currency_ret.ok_value
+        if (product is None or input.price != product.price.amount) and input.price > standard_price_max(ProductType.BLOG):
+            high_price_ret = get_high_price_data(user_id)
+            if high_price_ret.is_err:
+                return Result.err(high_price_ret.err_value)
+
+            is_high_price = high_price_ret.ok_value
+            if not is_high_price:
+                log.info("plan required", user_id=user_id, price=input.price)
+                return Result.err(ForbiddenError("error.highPricePlanRequired"))
+
         save_product = ProductData(
             id=product.id if product is not None else 0,
             ulid=product.ulid if product is not None else "",
@@ -946,7 +957,7 @@ def get_manage_chats(user_id: int, search: str, channel_ulid: str = "", limit: i
 
 
 @Result.shield_exception()
-def get_manage_chat(user_id: int, ulid: str) -> Result[ChatData, FindError]:
+def get_manage_chat(user_id: int, ulid: str) -> Result[tuple[ChatData, ProductData | None], FindError]:
     repo = injector.get(ChatInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid, owner_id=user_id), SortOption(), PageOption())
     if ids_ret.is_err:
@@ -962,7 +973,13 @@ def get_manage_chat(user_id: int, ulid: str) -> Result[ChatData, FindError]:
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    return Result.ok(objs[0])
+    obj = objs[0]
+    product_ret = get_product_data(ProductType.CHAT, obj.id)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    product = product_ret.ok_value
+    return Result.ok((obj, product))
 
 
 @Result.shield_exception()
@@ -991,14 +1008,67 @@ def update_manage_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[
     if input.period is not None and timezone.localdate(input.publish_at) > input.period:
         return Result.err(ValidationError("error.publishAtAfterPeriod"))
 
-    update_data = replace(obj, title=input.title, content=input.content, period=input.period, publish=input.publish, publish_at=input.publish_at)
+    product_ret = get_product_data(ProductType.CHAT, obj.id)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    product = product_ret.ok_value
+    purchase_ids: list[int] = []
+    if product is not None:
+        purchase_ids_ret = get_purchase_ids_data([product.id])
+        if purchase_ids_ret.is_err:
+            return Result.err(purchase_ids_ret.err_value)
+
+        purchase_ids = purchase_ids_ret.ok_value
+
+    if input.price == 0 and len(purchase_ids) > 0:
+        log.warning("purchased", ulid=ulid, user_id=user_id)
+        return Result.err(ValidationError("error.saleStopPurchased"))
+
+    sale_period = input.sale_period if input.price > 0 else None
+    if input.price > 0 and input.period is not None and sale_period is None:
+        return Result.err(ValidationError("error.salePeriodRequired"))
+
+    is_sale_period_shortened = sale_period is not None and (obj.sale_period is None or sale_period < obj.sale_period)
+    if len(purchase_ids) > 0 and is_sale_period_shortened:
+        log.warning("purchased", ulid=ulid, user_id=user_id)
+        return Result.err(ValidationError("error.salePeriodShortened"))
+
+    save_product = product if input.price > 0 else None
+    is_price_changed = product is None or input.price != product.price.amount
+    if input.price > 0 and is_price_changed:
+        currency_ret = get_seller_currency_data(user_id)
+        if currency_ret.is_err:
+            return Result.err(currency_ret.err_value)
+
+        currency = currency_ret.ok_value
+        if input.price > standard_price_max(ProductType.CHAT):
+            high_price_ret = get_high_price_data(user_id)
+            if high_price_ret.is_err:
+                return Result.err(high_price_ret.err_value)
+
+            is_high_price = high_price_ret.ok_value
+            if not is_high_price:
+                log.info("plan required", user_id=user_id, price=input.price)
+                return Result.err(ForbiddenError("error.highPricePlanRequired"))
+
+        save_product = ProductData(
+            id=product.id if product is not None else 0,
+            ulid=product.ulid if product is not None else "",
+            seller_id=user_id,
+            product_type=ProductType.CHAT,
+            object_id=obj.id,
+            price=Money(amount=input.price, currency=currency),
+        )
+
+    update_data = replace(obj, title=input.title, content=input.content, period=input.period, sale_period=sale_period, publish=input.publish, publish_at=input.publish_at)
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)
 
     category_data = category_data_ret.ok_value
 
-    save_ret = atomic_result(lambda: save_chat_data(update_data, category_data))
+    save_ret = atomic_result(lambda: save_chat_data(update_data, category_data, save_product))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -1011,7 +1081,7 @@ def update_manage_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[
 
 
 @Result.shield_exception()
-def delete_manage_chat(user_id: int, ulids: list[str]) -> Result[None, FindError]:
+def delete_manage_chat(user_id: int, ulids: list[str]) -> Result[None, InputError]:
     repo = injector.get(ChatInterface)
     ids_ret = repo.get_ids(FilterOption(ulids=ulids, owner_id=user_id), SortOption(), PageOption(limit=len(ulids)))
     if ids_ret.is_err:
@@ -1021,6 +1091,15 @@ def delete_manage_chat(user_id: int, ulids: list[str]) -> Result[None, FindError
     if len(delete_ids) != len(set(ulids)):
         log.warning("not found or owner mismatch", ulids=ulids, user_id=user_id)
         return Result.err(NotFoundError("error.deleteFailed"))
+
+    purchase_ids_ret = get_product_purchase_ids_data(ProductType.CHAT, delete_ids)
+    if purchase_ids_ret.is_err:
+        return Result.err(purchase_ids_ret.err_value)
+
+    purchase_ids = purchase_ids_ret.ok_value
+    if len(purchase_ids) > 0:
+        log.warning("purchased", ulids=ulids, user_id=user_id)
+        return Result.err(ValidationError("error.deletePurchased"))
 
     message_repo = injector.get(MessageInterface)
     reply_ids_ret = message_repo.get_ids(MessageFilterOption(chat_ids=delete_ids, is_parent=False), MessageSortOption(), MessagePageOption())

@@ -69,6 +69,33 @@
 - [note 公式ヘルプ：有料ラインの設定](https://www.help-note.com/hc/ja/articles/360008882894)
 - [note で売る方法の解説](https://atsoho.com/blog/side-job-note-how-to-sell)
 
+## 有料記事と有料コミュニティの値段
+
+調べた日：2026-11-25。確かめ方：公式ヘルプ、運営会社の発表を紹介した記事、解説記事。
+
+| サービス | 形 | 設定できる値段 | よくある値段 |
+|---|---|---|---|
+| note の有料記事 | 1本ずつ | 100〜50,000円。プレミアム会員は100,000円まで | 500円以下が約65%。よく売れている上位20%の平均は、読み物が983円、実用のノウハウが1,842円 |
+| note のメンバーシップ | 月額 | 100〜50,000円。プレミアム会員は100,000円まで | 分からなかった |
+| オンラインサロン | 月額 | サービスによる | 月1,000〜5,000円が多い。趣味・エンタメは980〜3,000円、ビジネス・投資は高め。入りたい人が払ってよい額の平均は約2,190円 |
+| Discord のサーバーのサブスクリプション | 月額 | $2.99〜$199.99 | 公式のひな形は $4.99。例は $2.99〜$9.99 |
+| Substack・Ghost のニュースレター | 月額 | Substack は $5 から | $5〜$8 が多く、中央値は $7 |
+
+- note は、高い値段を付けられるのをプレミアム会員に限っている
+- MyUs では、ブログは Standard が5,000円まで、Premium 以上が50,000円まで、有料チャットは Standard が10,000円まで、Premium 以上が50,000円までにした。よく売れる値段は Standard で余裕をもって付けられるようにし、それより高い値段を Premium 以上にした
+- 有料チャットは1回払いで期間の終わりまで参加できるので、月額のコミュニティより少し高めの範囲にした
+
+出典：
+
+- [note、有料コンテンツの動向分析結果を公開 - マナミナ](https://manamina.valuesccg.com/articles/4766)
+- [note有料記事・マガジンの平均価格は？200コンテンツを調査 - note](https://note.com/niko_book1990/n/n86f15f4f16e6)
+- [価格の設定とお支払い方法について - note ヘルプ](https://www.help-note.com/hc/ja/articles/360011270114)
+- [オンラインサロンの販売価格の相場と設定方法 - FANTS](https://biz.fants.jp/magazine/contents/5012/)
+- [オンラインサロンに関する調査 - PR TIMES](https://prtimes.jp/main/html/rd/p/000000032.000048988.html)
+- [Server Subs 104: Price your Subscription - Discord](https://pax.discord.com/creators/server-subs-104-price-your-subscription)
+- [Discord server subscriptions now available with $2.99 - $199.99 - TweakTown](https://www.tweaktown.com/news/89720/discord-server-subscriptions-now-available-with-2-99-199-sub-options/index.html)
+- [1,486 newsletters on Ghost charge exactly the platform's $5 default - PPC Land](https://ppc.land/1-486-newsletters-on-ghost-charge-exactly-the-platforms-5-default/)
+
 ## ハイレゾ音源
 
 調べた日：2026-11-19。確かめ方：知識。今の値段が載ったページは見つからなかった。

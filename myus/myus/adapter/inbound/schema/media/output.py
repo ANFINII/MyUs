@@ -130,6 +130,8 @@ class ChatOut(MediaOut):
     thread: int
     joined: int
     period: datetime | None
+    sale_period: datetime | None
+    product: ProductOut | None
 
 
 class VideoListOut(BaseModel):
@@ -221,8 +223,11 @@ class PictureDetailOut(MediaDetailOut):
 class ChatDetailOut(MediaDetailOut):
     thread: int
     joined: int
+    is_purchased: bool
     period: datetime | None
+    sale_period: datetime | None
     messages: list[MessageOut]
+    product: ProductOut | None
 
 
 class VideoSeriesOut(BaseModel):

@@ -17,6 +17,7 @@ from myus.domain.media.picture.interface import PictureInterface
 from myus.domain.media.video.data import VideoData
 from myus.domain.media.video.interface import VideoInterface
 from myus.domain.payment.data import Money
+from myus.domain.payment.product.validation import standard_price_max
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, ValidateError, ValidationError, WriteError
@@ -37,7 +38,7 @@ from ..comment._convert import get_comments_data
 from ..dto.media import MediaCreateDTO, HomeDTO, VideoDetailDTO, AudioDetailDTO, BlogDetailDTO, ComicDetailDTO, PictureDetailDTO, ChatDetailDTO, VideoCreateDTO, AudioCreateDTO, BlogCreateDTO, ComicCreateDTO, PictureCreateDTO, ChatCreateDTO, VideoUploadDTO, VideoUploadStartDTO, VideoUploadPartDTO, VideoUploadCompleteDTO
 from ..message._convert import get_messages_data
 from ..notification._convert import create_notification_data
-from ..payment._convert import get_video_max_size_data, get_video_advertise_off_data, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data, get_seller_currency_data
+from ..payment._convert import get_video_max_size_data, get_video_advertise_off_data, get_chat_joinable_data, get_high_price_data, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data, get_seller_currency_data
 from ..series._convert import get_media_series_data
 
 
@@ -276,6 +277,16 @@ def create_blog(user_id: int, input: BlogCreateDTO, image: UploadedFile) -> Resu
             return Result.err(currency_ret.err_value)
 
         currency = currency_ret.ok_value
+        if input.price > standard_price_max(ProductType.BLOG):
+            high_price_ret = get_high_price_data(user_id)
+            if high_price_ret.is_err:
+                return Result.err(high_price_ret.err_value)
+
+            is_high_price = high_price_ret.ok_value
+            if not is_high_price:
+                log.info("plan required", user_id=user_id, price=input.price)
+                return Result.err(ForbiddenError("error.highPricePlanRequired"))
+
         price = Money(amount=input.price, currency=currency)
 
     new_data = BlogData(
@@ -477,6 +488,7 @@ def create_chat(user_id: int, input: ChatCreateDTO) -> Result[MediaCreateDTO, Wr
         read=0,
         like=0,
         period=input.period,
+        sale_period=None,
         publish=input.publish,
         publish_at=input.publish_at,
         created=datetime.min,
@@ -1251,12 +1263,29 @@ def get_chat_detail(user_id: int | None, ulid: str, publish: bool = True) -> Res
 
     objs = objs_ret.ok_value
     obj = objs[0]
+    product_ret = get_product_data(ProductType.CHAT, obj.id)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
 
-    messages_ret = get_messages_data(chat_id=obj.id)
-    if messages_ret.is_err:
-        return Result.err(messages_ret.err_value)
+    product = product_ret.ok_value
+    is_owner = user_id == obj.channel.owner_id
+    is_purchased = False
+    if user_id is not None and product is not None and not is_owner:
+        purchase_ids_ret = get_purchase_ids_data([product.id], user_id)
+        if purchase_ids_ret.is_err:
+            return Result.err(purchase_ids_ret.err_value)
 
-    messages = messages_ret.ok_value
+        purchase_ids = purchase_ids_ret.ok_value
+        is_purchased = len(purchase_ids) > 0
+
+    messages = []
+    if product is None or is_owner or is_purchased:
+        messages_ret = get_messages_data(chat_id=obj.id)
+        if messages_ret.is_err:
+            return Result.err(messages_ret.err_value)
+
+        messages = messages_ret.ok_value
+
     is_like = False
     if user_id is not None:
         like_ret = repo.is_liked(obj.id, user_id)
@@ -1280,13 +1309,16 @@ def get_chat_detail(user_id: int | None, ulid: str, publish: bool = True) -> Res
         ulid=obj.ulid,
         title=obj.title,
         content=obj.content,
+        is_purchased=is_purchased,
         messages=messages,
+        product=product,
         hashtags=obj.hashtags,
         read=obj.read,
         like=obj.like,
         thread=obj.thread_count,
         joined=obj.joined_count,
         period=obj.period,
+        sale_period=obj.sale_period,
         publish=obj.publish,
         publish_at=obj.publish_at,
         created=obj.created,
@@ -1300,14 +1332,27 @@ def get_chat_detail(user_id: int | None, ulid: str, publish: bool = True) -> Res
 
 
 @Result.shield_exception()
-def is_public_chat(ulid: str) -> Result[bool, FatalError]:
+def is_joinable_chat(user_id: int | None, ulid: str) -> Result[bool, FatalError]:
     repo = injector.get(ChatInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid, publish=True), SortOption(), PageOption(limit=1))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
-    return Result.ok(len(ids) > 0)
+    if len(ids) == 0:
+        return Result.ok(False)
+
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    joinable_ret = get_chat_joinable_data(objs[0], user_id)
+    if joinable_ret.is_err:
+        return Result.err(joinable_ret.err_value)
+
+    is_joinable = joinable_ret.ok_value
+    return Result.ok(is_joinable)
 
 
 @Result.shield_exception()
