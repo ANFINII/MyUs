@@ -201,6 +201,14 @@ export enum HomeSort {
   Latest = 'Latest',
 }
 
+export enum UserPageTab {
+  Info = 'info',
+  Posts = 'posts',
+  Series = 'series',
+  Playlist = 'playlist',
+  Advertise = 'advertise',
+}
+
 export enum EncodeStatus {
   Encoding = 'Encoding',
   Done = 'Done',

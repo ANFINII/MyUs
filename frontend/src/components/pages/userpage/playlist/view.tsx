@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { PlaylistDetailOut } from 'types/internal/playlist'
+import { UserPageTab } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
 import { useRouter } from 'components/hooks/useRouter'
@@ -28,7 +29,7 @@ export default function UserPagePlaylist(props: Props): React.JSX.Element {
   const { current, play, playShuffle } = useAudioPlayer()
   const { toast, handleToast } = useToast()
 
-  const handleUserPage = () => router.push(`/userpage/${author.ulid}`)
+  const handleUserPage = () => router.push({ pathname: `/userpage/${author.ulid}`, query: { tab: UserPageTab.Playlist } })
   const handlePlay = (index: number) => play(audios, index)
   const handlePlayShuffle = () => playShuffle(audios)
   const handleStop = (e: React.MouseEvent) => e.stopPropagation()
