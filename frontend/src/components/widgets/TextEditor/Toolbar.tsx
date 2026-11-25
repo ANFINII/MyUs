@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Editor, useEditorState } from '@tiptap/react'
 import cx from 'utils/functions/cx'
 import Select from 'components/parts/Select'
+import ColorInput from './ColorInput'
 import IconBlockquote from './Icon/Blockquote'
 import IconBold from './Icon/Bold'
 import IconBulletList from './Icon/BulletList'
@@ -75,6 +76,7 @@ export default function Toolbar(props: Props): React.JSX.Element {
   const [heading, setHeading] = useState<string>('0')
   const [align, setAlign] = useState<string>('left')
   const [color, setColor] = useState<string>('rgb(0, 0, 0)')
+  const [isColorInput, setIsColorInput] = useState<boolean>(false)
   const [isLinkInput, setIsLinkInput] = useState<boolean>(false)
   const [isUnderlineInput, setIsUnderlineInput] = useState<boolean>(false)
   const [isLineInput, setIsLineInput] = useState<boolean>(false)
@@ -127,10 +129,24 @@ export default function Toolbar(props: Props): React.JSX.Element {
     editor.chain().focus().setTextAlign(value).run()
   }
 
-  const handleColor = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value
+  const isColor = !!editor.getAttributes('textStyle').color
+
+  const handleColor = () => {
+    if (isColor) {
+      editor.chain().focus().unsetColor().run()
+      return
+    }
+    setIsColorInput((prev) => !prev)
+  }
+
+  const handleColorSubmit = (value: string) => {
     setColor(value)
     editor.chain().focus().setColor(value).run()
+  }
+
+  const handleColorCancel = () => {
+    setIsColorInput(false)
+    editor.commands.focus()
   }
 
   const blockType = () => (editor.isActive('heading') ? 'heading' : 'paragraph')
@@ -146,7 +162,6 @@ export default function Toolbar(props: Props): React.JSX.Element {
 
   const handleUnderlineSubmit = (values: UnderlineValues) => {
     editor.chain().focus().setMark('underline', values).run()
-    setIsUnderlineInput(false)
   }
 
   const handleUnderlineCancel = () => {
@@ -164,7 +179,6 @@ export default function Toolbar(props: Props): React.JSX.Element {
     } else {
       chain.updateAttributes(blockType(), values).run()
     }
-    setIsLineInput(false)
   }
 
   const handleLineRemove = () => {
@@ -283,10 +297,9 @@ export default function Toolbar(props: Props): React.JSX.Element {
               </button>
             )}
             {config.color && (
-              <label className={style.color_label} title={t('textEditor.color')}>
+              <button type="button" className={btnClass(isColor || isColorInput)} title={t('textEditor.color')} onClick={handleColor}>
                 <IconColor className={style.icon} color={color} />
-                <input type="color" className={style.color_input} onChange={handleColor} />
-              </label>
+              </button>
             )}
             {config.superscript && (
               <button
@@ -380,6 +393,7 @@ export default function Toolbar(props: Props): React.JSX.Element {
         )}
       </div>
 
+      {config.color && isColorInput && <ColorInput onSubmit={handleColorSubmit} onCancel={handleColorCancel} />}
       {config.underline && isUnderlineInput && <UnderlineInput onSubmit={handleUnderlineSubmit} onCancel={handleUnderlineCancel} />}
       {config.line && isLineInput && <LineInput isLine={isLine} onSubmit={handleLineSubmit} onRemove={handleLineRemove} onCancel={handleLineCancel} />}
       {config.link && isLinkInput && <LinkInput onSubmit={handleLinkSubmit} onCancel={handleLinkCancel} />}

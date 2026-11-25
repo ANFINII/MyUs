@@ -38,7 +38,7 @@ export default function UnderlineInput(props: Props): React.JSX.Element {
       <span className={style.unit}>{t('textEditor.lineStyle')}</span>
       <Select value={lineStyle} options={lineStyleOptions} className={style.select} onChange={handleLineStyle} />
       <span className={style.unit}>{t('textEditor.lineColor')}</span>
-      <ColorMenu value={lineColor} onChange={setLineColor} />
+      <ColorMenu value={lineColor} title={t('textEditor.lineColor')} onChange={setLineColor} />
       <button type="button" className={style.submit} onClick={handleSubmit}>
         {t('textEditor.apply')}
       </button>
