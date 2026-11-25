@@ -137,6 +137,7 @@ def create_manage_advertise(user_id: int, input: AdvertiseCreateDTO, image: Uplo
         image=save_upload(image, ImageUpload.ADVERTISE, user.user.ulid),
         video=save_upload(video, MediaUpload.ADVERTISE, user.user.ulid) if video is not None else "",
         read=0,
+        impression=0,
         type=input.type,
         status=AdvertiseStatus.PENDING if is_all else AdvertiseStatus.ACTIVE,
         format=format,

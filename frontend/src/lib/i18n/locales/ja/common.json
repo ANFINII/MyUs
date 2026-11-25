@@ -427,6 +427,8 @@
       "encodeStatus": "変換状態",
       "play": "再生",
       "view": "閲覧",
+      "impression": "表示回数",
+      "click": "クリック数",
       "thread": "スレッド",
       "joined": "参加",
       "like": "いいね",

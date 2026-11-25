@@ -106,6 +106,7 @@ def make_advertise(author: User) -> Advertise:
         title="広告",
         url="https://example.com",
         content="広告",
+        impression=0,
         type=AdvertiseType.ALL,
         status=AdvertiseStatus.PENDING,
         format=AdvertiseFormat.VIDEO,

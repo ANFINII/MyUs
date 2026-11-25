@@ -78,6 +78,7 @@ def convert_advertises(objs: list[AdvertiseData], author_map: dict[int, AuthorDT
             image=o.image,
             video=o.video,
             read=o.read,
+            impression=o.impression,
             type=o.type,
             status=o.status,
             format=o.format,

@@ -434,6 +434,8 @@
       "encodeStatus": "Conversion status",
       "play": "Plays",
       "view": "Views",
+      "impression": "Impressions",
+      "click": "Clicks",
       "thread": "Threads",
       "joined": "Members",
       "like": "Likes",
