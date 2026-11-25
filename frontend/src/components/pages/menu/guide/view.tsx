@@ -42,19 +42,14 @@ export default function Guide(): React.JSX.Element {
   const handleNav = (key: NavKey) => () => document.getElementById(key)?.scrollIntoView({ behavior: 'smooth' })
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target.id)
-        const key = NAV_KEYS.find((k) => visible.includes(k))
-        if (key) setActive(key)
-      },
-      { rootMargin: '-20% 0px -70% 0px' },
-    )
-    NAV_KEYS.forEach((key) => {
-      const element = document.getElementById(key)
-      if (element) observer.observe(element)
-    })
-    return () => observer.disconnect()
+    const handleScroll = (e: Event) => {
+      const scroller = e.target instanceof HTMLElement ? e.target : document.documentElement
+      const isBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 5
+      const passed = NAV_KEYS.filter((key) => (document.getElementById(key)?.getBoundingClientRect().top ?? Infinity) < window.innerHeight * 0.3)
+      setActive(isBottom ? 'faq' : (passed.at(-1) ?? 'start'))
+    }
+    document.addEventListener('scroll', handleScroll, true)
+    return () => document.removeEventListener('scroll', handleScroll, true)
   }, [])
 
   return (
