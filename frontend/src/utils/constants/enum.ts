@@ -255,6 +255,27 @@ export enum AdvertiseType {
   One = 'One',
 }
 
+export enum AdvertiseStatus {
+  Pending = 'Pending',
+  Active = 'Active',
+}
+
+export enum AdvertiseFormat {
+  Image = 'Image',
+  Video = 'Video',
+}
+
+export enum Region {
+  Tohoku = 'Tohoku',
+  Kanto = 'Kanto',
+  Chubu = 'Chubu',
+  Kinki = 'Kinki',
+  Chugoku = 'Chugoku',
+  Shikoku = 'Shikoku',
+  Kyushu = 'Kyushu',
+  Overseas = 'Overseas',
+}
+
 export enum CommentType {
   Video = 'Video',
   Audio = 'Audio',

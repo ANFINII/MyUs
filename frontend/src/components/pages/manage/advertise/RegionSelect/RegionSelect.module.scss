@@ -1,0 +1,28 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  .label {
+    margin: 0;
+    font-size: 14px;
+    color: rgb(50, 50, 50);
+  }
+
+  .items {
+    display: grid;
+    gap: 5px 10px;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 10px 15px;
+    border: 1px solid rgb(200, 200, 200);
+    border-radius: 5px;
+    background: rgb(255, 255, 255);
+  }
+
+  .note {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgb(100, 100, 100);
+  }
+}

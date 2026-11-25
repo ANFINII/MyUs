@@ -1,4 +1,4 @@
-import { AdvertiseSearchParams } from 'types/internal/advertise'
+import { AdvertisePriceParams, AdvertiseSearchParams } from 'types/internal/advertise'
 import { SearchParams } from 'types/internal/media/output'
 
 // invalidateQueries で前方一致させるため、配列の先頭から粒度が細かくなるように定義する
@@ -40,6 +40,7 @@ export const queryKeys = {
   paymentSubscription: ['payment', 'subscription'] as const,
   paymentPlans: ['payment', 'plans'] as const,
   paymentSeller: ['payment', 'seller'] as const,
+  paymentAdvertisePrice: (params: AdvertisePriceParams) => ['payment', 'advertisePrice', params] as const,
 
   subscribeChannels: ['subscribe', 'channels'] as const,
   follows: (params: SearchParams) => ['follow', params] as const,

@@ -33,6 +33,7 @@ import {
   audioQuery,
   audiosQuery,
   passwordResetQuery,
+  paymentAdvertisePriceQuery,
   paymentPlansQuery,
   paymentSellerQuery,
   paymentSubscriptionQuery,
@@ -57,6 +58,7 @@ import {
 } from 'lib/query/options'
 import { postMediaRead } from 'api/internal/media/read'
 import { MediaType } from 'utils/constants/enum'
+import { ADVERTISE_PRICE_PARAMS } from 'utils/functions/advertise'
 import { homeParams, pageParams, searchParams, selectChannelUlid } from 'utils/functions/common'
 
 export interface PageLoad<TParams> {
@@ -177,6 +179,8 @@ export const manageLoader = ({ queryClient }: PageLoad<object>) => queryClient.q
 export const manageCreateLoader = ({ queryClient }: PageLoad<object>) => Promise.all([queryClient.query(channelsQuery()), queryClient.query(categoriesQuery())])
 export const manageBlogCreateLoader = ({ queryClient }: PageLoad<object>) =>
   Promise.all([queryClient.query(channelsQuery()), queryClient.query(categoriesQuery()), queryClient.query(paymentSellerQuery())])
+export const manageAdvertiseCreateLoader = ({ queryClient }: PageLoad<object>) =>
+  Promise.all([queryClient.query(manageAdvertisesQuery({})), queryClient.query(paymentAdvertisePriceQuery(ADVERTISE_PRICE_PARAMS))])
 
 export const manageVideosLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageVideosQuery(await manageListParams(queryClient, search)))
 export const manageAudiosLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageAudiosQuery(await manageListParams(queryClient, search)))

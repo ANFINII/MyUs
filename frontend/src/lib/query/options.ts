@@ -1,7 +1,7 @@
 import { queryOptions } from '@tanstack/react-query'
 import { toQuery } from 'lib/query/client'
 import { queryKeys } from 'lib/query/keys'
-import { AdvertiseSearchParams } from 'types/internal/advertise'
+import { AdvertisePriceParams, AdvertiseSearchParams } from 'types/internal/advertise'
 import { SearchParams } from 'types/internal/media/output'
 import { getGlobalAdvertises } from 'api/internal/advertise'
 import { getPasswordResetVerify, getSignupVerify } from 'api/internal/auth'
@@ -26,7 +26,7 @@ import {
 import { getManageSeries, getManageSeriesList } from 'api/internal/manage/series'
 import { getBlog, getChat, getComic, getAudio, getPicture, getVideo } from 'api/internal/media/detail'
 import { getBlogs, getChats, getComics, getHome, getAudios, getPictures, getVideos } from 'api/internal/media/list'
-import { getPaymentPlans, getPaymentSeller, getPaymentSubscription } from 'api/internal/payment'
+import { getPaymentAdvertisePrice, getPaymentPlans, getPaymentSeller, getPaymentSubscription } from 'api/internal/payment'
 import { getPlaylist, getPlaylists, getUserPlaylists } from 'api/internal/playlist'
 import { getChannelSeries } from 'api/internal/series'
 import { getSettingCustom, getSettingMypage, getSettingNotification, getSettingProfile } from 'api/internal/setting'
@@ -79,6 +79,8 @@ export const settingNotificationQuery = () => queryOptions({ queryKey: queryKeys
 export const paymentSubscriptionQuery = () => queryOptions({ queryKey: queryKeys.paymentSubscription, queryFn: () => toQuery(getPaymentSubscription()), refetchOnMount: false })
 export const paymentPlansQuery = () => queryOptions({ queryKey: queryKeys.paymentPlans, queryFn: () => toQuery(getPaymentPlans()), refetchOnMount: false })
 export const paymentSellerQuery = () => queryOptions({ queryKey: queryKeys.paymentSeller, queryFn: () => toQuery(getPaymentSeller()), refetchOnMount: false })
+export const paymentAdvertisePriceQuery = (params: AdvertisePriceParams) =>
+  queryOptions({ queryKey: queryKeys.paymentAdvertisePrice(params), queryFn: () => toQuery(getPaymentAdvertisePrice(params)), refetchOnMount: false })
 
 export const manageVideosQuery = (params: SearchParams) =>
   queryOptions({ queryKey: queryKeys.manageVideos(params), queryFn: () => toQuery(getManageVideos(params)), refetchOnMount: false })

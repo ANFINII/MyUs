@@ -35,5 +35,5 @@ export const putManageChat = async (ulid: string, request: ChatUpdateIn): Promis
 }
 
 export const putManageAdvertise = async (ulid: string, request: AdvertiseUpdateIn): Promise<ApiOut<ErrorOut>> => {
-  return await apiOut(apiClient('form').put(apiManageAdvertise(ulid), camelSnake(request)))
+  return await apiOut(apiClient('form').put(apiManageAdvertise(ulid), camelSnake({ ...request, period: request.period ?? null })))
 }

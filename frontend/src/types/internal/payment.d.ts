@@ -35,6 +35,11 @@ export interface PaymentProductCheckoutIn {
   locale: Locale
 }
 
+export interface PaymentAdvertiseCheckoutIn {
+  advertiseUlid: string
+  locale: Locale
+}
+
 export interface PaymentChangeIn {
   plan: string
 }
