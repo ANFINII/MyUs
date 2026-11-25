@@ -81,27 +81,13 @@
     overflow: hidden;
   }
 
-  .columns {
-    display: flex;
-    align-items: center;
-    gap: 16px;
+  .read {
     flex-shrink: 0;
-  }
-
-  .read,
-  .date {
-    flex-shrink: 0;
+    width: 35px;
     font-size: 12px;
     font-variant-numeric: tabular-nums;
+    text-align: right;
     white-space: nowrap;
     color: rgb(120, 120, 120);
-  }
-
-  .read {
-    width: 35px;
-  }
-
-  .date {
-    width: 70px;
   }
 }

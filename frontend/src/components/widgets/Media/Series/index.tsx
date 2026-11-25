@@ -3,7 +3,6 @@ import { Blog, Chat, Comic, MediaSeries, Audio, Picture, Video } from 'types/int
 import { MediaPath } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
-import { useDatetime } from 'components/hooks/useDatetime'
 import ExImage from 'components/parts/ExImage'
 import Link from 'components/parts/Link'
 import style from './Series.module.scss'
@@ -24,7 +23,6 @@ export default function MediaDetailSeries(props: Props): React.JSX.Element {
   const { title, items } = series
 
   const { t } = useTranslation()
-  const { formatNumericDate } = useDatetime()
 
   if (items.length === 0) return <></>
 
@@ -44,10 +42,7 @@ export default function MediaDetailSeries(props: Props): React.JSX.Element {
               <span className={style.index}>{i + 1}</span>
               <ExImage src={thumbnail(item)} className={style.thumbnail} />
               <span className={style.item_title}>{item.title}</span>
-              <span className={style.columns}>
-                <span className={style.read}>{formatCount(item.read)}</span>
-                <time className={style.date}>{formatNumericDate(item.publishAt)}</time>
-              </span>
+              <span className={style.read}>{formatCount(item.read)}</span>
             </Link>
           </li>
         ))}
