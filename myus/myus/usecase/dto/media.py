@@ -105,8 +105,11 @@ class PictureDetailDTO(MediaDetailDTO):
 class ChatDetailDTO(MediaDetailDTO):
     thread: int
     joined: int
+    is_purchased: bool
     period: date | None
+    sale_period: date | None
     messages: list[MessageDTO]
+    product: ProductData | None
 
 
 @dataclass(frozen=True, slots=True)
@@ -267,6 +270,8 @@ class ChatUpdateDTO:
     category_ulid: str
     title: str
     content: str
+    price: int
     period: date | None
+    sale_period: date | None
     publish: bool
     publish_at: datetime

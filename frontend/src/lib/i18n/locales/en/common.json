@@ -43,6 +43,7 @@
     "channelNotFound": "Channel not found",
     "mediaNotFound": "Media not found",
     "commentNotFound": "Comment not found",
+    "messageNotFound": "Message not found",
     "subscriptionNotFound": "We couldn't find your paid plan",
     "advertiseNotFound": "Advertisement not found",
     "periodRequired": "Please choose a period",
@@ -75,10 +76,17 @@
     "hiresInvalid": "Choose a 24-bit FLAC file at 48kHz to 192kHz",
     "hiresPriceRange": "Enter a price between 300 and 5,000. For USD, enter 3.00 to 50.00",
     "hiresLongPlanRequired": "Hi-res audio of 1 hour or longer can be posted on the Premium plan or higher",
+    "highPricePlanRequired": "Prices above ¥5,000 for blogs and ¥10,000 for paid chats are available on the Premium plan or higher",
     "comicPriceRange": "Enter a price between 300 and 5,000. For USD, enter 3.00 to 50.00",
     "picturePriceRange": "Enter a price between 300 and 5,000. For USD, enter 3.00 to 50.00",
     "pictureNotForSale": "This picture is not for sale",
     "pictureNotPurchased": "You have not bought this picture",
+    "chatPriceRange": "Enter a price between 500 and 50,000. For USD, enter 5.00 to 500.00",
+    "chatNotPurchased": "You need to buy this chat to join",
+    "salePeriodRequired": "To sell a chat with a period, enter when sales close",
+    "salePeriodAfterPeriod": "Set the sales close date before the end of the period",
+    "salePeriodShortened": "You cannot move the sales close date earlier because someone has bought it",
+    "saleClosed": "Sales for this have closed",
     "planNotFound": "Plan not found",
     "alreadySubscribed": "You already have a paid plan",
     "followSelf": "You cannot follow yourself",
@@ -498,6 +506,7 @@
       "promotion": "Contains promotion",
       "url": "Link URL",
       "period": "Period",
+      "salePeriod": "Sales close",
       "displayPeriod": "Display until"
     },
     "advertise": {
@@ -763,8 +772,8 @@
           "individualAds": "Create ads shown on your own posts. The number you can show depends on your plan.",
           "hideGlobalAds": "Site-wide ads and the ads played before videos are no longer shown.",
           "videoAdsOff": "On the Standard plan or higher, you can turn off the ads that play on each of your videos. On the Basic plan and below, this setting is not available, and ads play before the video and every 10 minutes.",
-          "paidContent": "Sell Hi-Res audio, paid parts of blogs, comics, and pictures. You need to register a payout account, and 15% of sales is charged as a system fee.",
-          "paidChat": "Open chats that require a paid ticket to join. Buyers can join until the chat's period ends. For chats without a period, buyers can join for 30 days after purchase. You decide when sales close. You need to register a payout account, and 15% of sales is charged as a system fee.",
+          "paidContent": "Sell Hi-Res audio, paid parts of blogs, comics, and pictures. Blog prices go up to ¥5,000 on Standard and ¥50,000 on Premium or higher. You need to register a payout account, and 15% of sales is charged as a system fee.",
+          "paidChat": "Open chats that require a paid ticket to join. Buyers can join until the chat's period ends. For chats without a period, buyers can join for 30 days after purchase. You decide when sales close. Prices go up to ¥10,000 on Standard and ¥50,000 on Premium or higher. You need to register a payout account, and 15% of sales is charged as a system fee.",
           "longHires": "Also post and sell Hi-Res audio that is 1 hour or longer. On Standard, you can post only tracks under 1 hour."
         }
       }
@@ -1489,7 +1498,7 @@
           "blog": {
             "what": "The rest of an article",
             "can": "Read the paid part",
-            "price": "¥300–50,000"
+            "price": "Standard: ¥300–5,000. Premium or higher: ¥300–50,000"
           },
           "hires": {
             "what": "Hi-res audio",
@@ -1509,7 +1518,7 @@
           "chat": {
             "what": "Joining a chat",
             "can": "Join until the period ends, or 30 days if there is none",
-            "price": "¥500–200,000"
+            "price": "Standard: ¥500–10,000. Premium or higher: ¥500–50,000"
           }
         },
         "begin": {
@@ -1665,6 +1674,11 @@
       "saleLabel_other": "{{count}} images / {{commercial}}",
       "commercialAllowed": "Commercial use is allowed",
       "commercialNotAllowed": "Personal use only"
+    },
+    "chat": {
+      "paywallTitle": "Join this chat",
+      "paywallNotice": "It may take a moment before you can join after purchase.",
+      "salePeriod": "Sales close {{date}}"
     },
     "userpage": {
       "info": "Info",

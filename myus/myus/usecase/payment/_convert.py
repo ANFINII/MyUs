@@ -1,11 +1,13 @@
 from dataclasses import replace
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, time, timedelta, timezone
 from typing import assert_never
-from django.utils.timezone import localdate
+from django.utils.timezone import localdate, make_aware
 from myus.domain.advertise.interface import AdvertiseInterface, FilterOption as AdvertiseFilterOption, PageOption as AdvertisePageOption, SortOption as AdvertiseSortOption
 from myus.domain.es.interface import EventStoreInterface
 from myus.domain.es.projection.data import ProjectionProgressData
 from myus.domain.es.projection.interface import FilterOption as ProjectionProgressFilterOption, PageOption as ProjectionProgressPageOption, ProjectionProgressInterface, SortOption as ProjectionProgressSortOption
+from myus.domain.media.chat.data import ChatData
+from myus.domain.media.chat.interface import ChatInterface
 from myus.domain.payment.customer.data import PaymentCustomerData
 from myus.domain.payment.customer.interface import FilterOption as PaymentCustomerFilterOption, PageOption as PaymentCustomerPageOption, SortOption as PaymentCustomerSortOption, PaymentCustomerInterface
 from myus.domain.payment.event.data import AdvertisePaidContent, BalanceData, PaymentEventData, PaymentFailedContent, PaymentPaidContent, PayoutContent, ProviderSubscriptionData, PurchasePaidContent, RefundContent
@@ -48,6 +50,7 @@ from ..user.core import get_user_data
 
 TAX_RATE = 10
 PLATFORM_FEE_RATE = 15
+CHAT_PURCHASE_DAYS = 30
 REPLAY_BATCH_SIZE = 100
 PAYMENT_EVENT_MAX_ATTEMPTS = 30
 
@@ -180,6 +183,17 @@ def get_video_advertise_off_data(user_id: int) -> Result[bool, FatalError]:
 
 
 @Result.shield_exception()
+def get_high_price_data(user_id: int) -> Result[bool, FatalError]:
+    user_ret = get_user_data(user_id=user_id)
+    if user_ret.is_err:
+        return Result.err(user_ret.err_value)
+
+    user = user_ret.ok_value
+    plan = get_plan(user.user_plan.plan) if user is not None else None
+    return Result.ok(plan.is_high_price if plan is not None else False)
+
+
+@Result.shield_exception()
 def get_seller_currency_data(user_id: int) -> Result[Currency, AccessError]:
     user_ret = get_user_data(user_id=user_id)
     if user_ret.is_err:
@@ -288,6 +302,48 @@ def get_product_purchase_ids_data(product_type: ProductType, object_ids: list[in
 
     purchase_ids = purchase_ids_ret.ok_value
     return Result.ok(purchase_ids)
+
+
+@Result.shield_exception()
+def get_chat_joinable_data(chat: ChatData, user_id: int | None) -> Result[bool, FatalError]:
+    product_ret = get_product_data(ProductType.CHAT, chat.id)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    product = product_ret.ok_value
+    if product is None or user_id == chat.channel.owner_id:
+        return Result.ok(True)
+
+    if user_id is None:
+        return Result.ok(False)
+
+    purchase_ids_ret = get_purchase_ids_data([product.id], user_id)
+    if purchase_ids_ret.is_err:
+        return Result.err(purchase_ids_ret.err_value)
+
+    purchase_ids = purchase_ids_ret.ok_value
+    return Result.ok(len(purchase_ids) > 0)
+
+
+@Result.shield_exception()
+def get_purchase_expires_at_data(product: ProductData, paid_at: datetime) -> Result[datetime | None, FatalError]:
+    if product.product_type != ProductType.CHAT:
+        return Result.ok(None)
+
+    repo = injector.get(ChatInterface)
+    chats_ret = repo.bulk_get([product.object_id])
+    if chats_ret.is_err:
+        return Result.err(chats_ret.err_value)
+
+    chats = chats_ret.ok_value
+    if len(chats) == 0:
+        log.error("not found", chat_id=product.object_id)
+
+    period = chats[0].period if len(chats) > 0 else None
+    if period is None:
+        return Result.ok(paid_at + timedelta(days=CHAT_PURCHASE_DAYS))
+
+    return Result.ok(make_aware(datetime.combine(period + timedelta(days=1), time())))
 
 
 @Result.shield_exception()
@@ -694,7 +750,17 @@ def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContent) -
 
     purchase_ids = purchase_ids_ret.ok_value
     if len(purchase_ids) == 0:
-        purchase_data = PurchaseData(id=0, user_id=user.user.id, product_id=product_ids[0], transaction_id=payment_transaction.id, expires_at=None)
+        products_ret = product_repo.bulk_get(product_ids)
+        if products_ret.is_err:
+            return Result.err(products_ret.err_value)
+
+        products = products_ret.ok_value
+        expires_at_ret = get_purchase_expires_at_data(products[0], payment_transaction.paid_at)
+        if expires_at_ret.is_err:
+            return Result.err(expires_at_ret.err_value)
+
+        expires_at = expires_at_ret.ok_value
+        purchase_data = PurchaseData(id=0, user_id=user.user.id, product_id=product_ids[0], transaction_id=payment_transaction.id, expires_at=expires_at)
         purchase_save_ret = repo.bulk_save([purchase_data])
         if purchase_save_ret.is_err:
             return Result.err(purchase_save_ret.err_value)

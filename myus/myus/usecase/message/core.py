@@ -6,17 +6,45 @@ from myus.domain.message.data import MessageData
 from myus.domain.message.interface import FilterOption, MessageInterface, PageOption, SortOption
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
-from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result
+from myus.utils.common.result import AccessError, ForbiddenError, NotFoundError, Result
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.functions.transaction import atomic_result
 from ._convert import get_message_data, save_message_data, delete_message_data
 from ..dto.message import MessageDTO, MessageReplyDTO
 from ..notification._convert import create_notification_data
+from ..payment._convert import get_chat_joinable_data
 from ..user._convert import get_author_data, get_author_map_data
 
 
 @Result.shield_exception()
-def get_replies(message_ulid: str) -> Result[list[MessageReplyDTO], FatalError]:
+def get_replies(user_id: int, message_ulid: str) -> Result[list[MessageReplyDTO], AccessError]:
+    message_ret = get_message_data(message_ulid)
+    if message_ret.is_err:
+        return Result.err(message_ret.err_value)
+
+    message = message_ret.ok_value
+    if message is None:
+        return Result.err(NotFoundError("error.messageNotFound"))
+
+    chat_repo = injector.get(ChatInterface)
+    chats_ret = chat_repo.bulk_get([message.chat_id])
+    if chats_ret.is_err:
+        return Result.err(chats_ret.err_value)
+
+    chats = chats_ret.ok_value
+    if len(chats) == 0:
+        log.error("not found", chat_id=message.chat_id)
+        return Result.err(NotFoundError("error.messageNotFound"))
+
+    joinable_ret = get_chat_joinable_data(chats[0], user_id)
+    if joinable_ret.is_err:
+        return Result.err(joinable_ret.err_value)
+
+    is_joinable = joinable_ret.ok_value
+    if not is_joinable:
+        log.warning("not joinable", message_ulid=message_ulid, user_id=user_id)
+        return Result.err(ForbiddenError("error.chatNotPurchased"))
+
     repo = injector.get(MessageInterface)
     ids_ret = repo.get_ids(FilterOption(parent_ulid=message_ulid, is_parent=False), SortOption(is_asc=True), PageOption())
     if ids_ret.is_err:
@@ -48,7 +76,7 @@ def get_replies(message_ulid: str) -> Result[list[MessageReplyDTO], FatalError]:
 
 
 @Result.shield_exception()
-def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str) -> Result[MessageDTO, FindError]:
+def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str) -> Result[MessageDTO, AccessError]:
     chat_repo = injector.get(ChatInterface)
     chat_ids_ret = chat_repo.get_ids(MediaFilterOption(ulid=chat_ulid, publish=True), MediaSortOption(), MediaPageOption())
     if chat_ids_ret.is_err:
@@ -58,6 +86,20 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str) ->
     if len(chat_ids) == 0:
         log.warning("not found", chat_ulid=chat_ulid)
         return Result.err(NotFoundError("error.messageCreateFailed"))
+
+    chats_ret = chat_repo.bulk_get(chat_ids)
+    if chats_ret.is_err:
+        return Result.err(chats_ret.err_value)
+
+    chats = chats_ret.ok_value
+    joinable_ret = get_chat_joinable_data(chats[0], user_id)
+    if joinable_ret.is_err:
+        return Result.err(joinable_ret.err_value)
+
+    is_joinable = joinable_ret.ok_value
+    if not is_joinable:
+        log.warning("not joinable", chat_ulid=chat_ulid, user_id=user_id)
+        return Result.err(ForbiddenError("error.chatNotPurchased"))
 
     repo = injector.get(MessageInterface)
 
@@ -149,6 +191,15 @@ def update_message(user_id: int, message_ulid: str, text: str) -> Result[str, Ac
     if len(chats) == 0:
         log.error("not found", chat_id=message.chat_id)
         return Result.err(NotFoundError("error.messageUpdateFailed"))
+
+    joinable_ret = get_chat_joinable_data(chats[0], user_id)
+    if joinable_ret.is_err:
+        return Result.err(joinable_ret.err_value)
+
+    is_joinable = joinable_ret.ok_value
+    if not is_joinable:
+        log.warning("not joinable", message_ulid=message_ulid, user_id=user_id)
+        return Result.err(ForbiddenError("error.chatNotPurchased"))
 
     save_ret = save_message_data(replace(message, text=text))
     if save_ret.is_err:

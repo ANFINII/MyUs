@@ -127,6 +127,8 @@ export interface Chat extends Media {
   joined: number
   thread: number
   period?: Date
+  salePeriod?: Date
+  product?: Product
 }
 
 export interface MediaHome {
@@ -219,8 +221,11 @@ export interface ChatDetail extends MediaDetail {
   read: number
   joined: number
   thread: number
+  isPurchased: boolean
   period?: Date
+  salePeriod?: Date
   messages: ChatMessage[]
+  product?: Product
 }
 
 export interface MediaSeries<T> {

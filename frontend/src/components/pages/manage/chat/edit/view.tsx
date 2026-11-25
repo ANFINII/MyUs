@@ -5,11 +5,12 @@ import { Category } from 'types/internal/category'
 import { Channel } from 'types/internal/channel'
 import { ChatUpdateIn } from 'types/internal/media/input'
 import { Chat } from 'types/internal/media/output'
+import { PaymentSellerOut } from 'types/internal/payment'
 import { putManageChat } from 'api/internal/manage/update'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeLocal, datetimeISO } from 'utils/functions/datetime'
-import { useDatetime } from 'components/hooks/useDatetime'
+import { chatPriceError } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
@@ -23,25 +24,39 @@ import Textarea from 'components/parts/Input/Textarea'
 import ToggleCard from 'components/parts/Input/ToggleCard'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
+import SaleInput from 'components/widgets/SaleInput'
 import style from '../../Form.module.scss'
 
 interface Props {
   channels: Channel[]
   categories: Category[]
+  seller: PaymentSellerOut
   data: Chat
 }
 
 export default function ManageChatEdit(props: Props): React.JSX.Element {
-  const { channels, categories, data } = props
-  const { categoryUlid, title, content, publish, publishAt, period } = data
+  const { channels, categories, seller, data } = props
+  const { categoryUlid, title, content, publish, publishAt, period, salePeriod } = data
+  const price = data.product?.price.amount ?? 0
+  const currency = data.product?.price.currency ?? seller.currency
 
   const router = useRouter()
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const { toast, handleToast } = useToast()
-  const { formatDate } = useDatetime()
-  const [values, setValues] = useState<ChatUpdateIn>({ categoryUlid, title, content, publish, publishAt: datetimeISO(publishAt), period: period && formatDate(period) })
+  const [isSale, setIsSale] = useState<boolean>(!!data.product)
+
+  const [values, setValues] = useState<ChatUpdateIn>({
+    categoryUlid,
+    title,
+    content,
+    price,
+    publish,
+    publishAt: datetimeISO(publishAt),
+    period: period && datetimeLocal(period).slice(0, 10),
+    salePeriod: salePeriod && datetimeLocal(salePeriod).slice(0, 10),
+  })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -52,14 +67,24 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handlePeriod = (period: string) => setValues({ ...values, period })
   const handlePeriodClear = () => setValues({ ...values, period: undefined })
+  const handleSale = () => setIsSale(!isSale)
+  const handlePrice = (price: number) => setValues({ ...values, price })
+  const handleSalePeriod = (salePeriod: string) => setValues({ ...values, salePeriod })
+  const handleSalePeriodClear = () => setValues({ ...values, salePeriod: undefined })
   const handlePublish = () => setValues({ ...values, publish: !values.publish })
   const handlePublishAt = (publishAt: string) => setValues({ ...values, publishAt: datetimeISO(publishAt) })
 
   const handleForm = async () => {
     const { categoryUlid, title, content } = values
     if (!validate({ categoryUlid, title, content })) return
+    const priceError = isSale ? chatPriceError(values.price, values.period, values.salePeriod) : ''
+    if (priceError !== '') {
+      handleToast(priceError, true)
+      return
+    }
+    const request = isSale ? values : { ...values, price: 0, salePeriod: undefined }
     handleLoading(true)
-    const ret = await putManageChat(data.ulid, values)
+    const ret = await putManageChat(data.ulid, request)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Put), true)
@@ -86,6 +111,17 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} value={values.title} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" className={style.content} value={values.content} required error={error} onChange={handleText} />
           <DatePicker label={t('manage.form.period')} name="period" value={values.period} onChange={handlePeriod} onClear={handlePeriodClear} />
+          <SaleInput
+            isSale={isSale}
+            price={values.price}
+            currency={currency}
+            isAvailable={seller.isAvailable || !!data.product}
+            isEnabled={seller.isEnabled || !!data.product}
+            onSale={handleSale}
+            onPrice={handlePrice}
+          >
+            <DatePicker label={t('manage.form.salePeriod')} name="salePeriod" value={values.salePeriod} maxDate={values.period} onChange={handleSalePeriod} onClear={handleSalePeriodClear} />
+          </SaleInput>
         </VStack>
       </form>
     </Main>

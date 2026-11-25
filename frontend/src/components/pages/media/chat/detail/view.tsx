@@ -11,6 +11,7 @@ import { postMessage, getReplies, putMessage, deleteMessage } from 'api/internal
 import { postLikeMedia } from 'api/internal/user'
 import { FetchError, MediaType } from 'utils/constants/enum'
 import { useChatWebSocket } from 'components/hooks/useChatWebSocket'
+import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { useNavResize } from 'components/hooks/useNavResize'
 import { useRouter } from 'components/hooks/useRouter'
@@ -25,6 +26,7 @@ import SectionMain from 'components/widgets/Message/SectionMain'
 import SectionNav from 'components/widgets/Message/SectionNav'
 import SectionThread from 'components/widgets/Message/SectionThread'
 import SubscribeDeleteModal from 'components/widgets/Modal/SubscribeDelete'
+import Paywall from 'components/widgets/Paywall'
 import style from './Detail.module.scss'
 
 interface ChatDetailState {
@@ -50,6 +52,7 @@ interface Props {
 export default function ChatDetail(props: Props): React.JSX.Element {
   const { data, threadUlid } = props
   const { detail, list, series } = data
+  const { isPurchased, salePeriod, product } = detail
 
   const initFormState = {
     messages: detail.messages,
@@ -70,6 +73,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { user } = useUser()
   const { toast, handleToast } = useToast()
+  const { formatNumericDate } = useDatetime()
   const { loading, handleLoading } = useLoading()
   const { navRef, handleNav, handleResize } = useNavResize()
   const { threadRef, resetThreadWidth, handleThreadResize } = useThreadResize()
@@ -85,6 +89,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const isPeriod = !!detail.period && new Date(detail.period) < new Date()
   const isDisabled = isPeriod || !user.isActive
   const isOwner = user.isActive && user.ulid === detail.channel.ownerUlid
+  const isLocked = !!product && !isOwner && !isPurchased
   const isFollowDisable = !user.isActive || user.ulid === detail.channel.ownerUlid
   const headerDetail = { ...detail, joined, thread, like: likeCount, hashtags, mediaUser: { ...detail.mediaUser, isLike, isSubscribe } }
 
@@ -170,7 +175,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   }
 
   useChatWebSocket({
-    ulid: String(router.query.ulid ?? ''),
+    ulid: isLocked ? undefined : String(router.query.ulid ?? ''),
     onCreateMessage: handleWsCreateMessage,
     onCreateReply: handleWsCreateReply,
     onUpdateMessage: handleWsUpdateMessage,
@@ -270,18 +275,30 @@ export default function ChatDetail(props: Props): React.JSX.Element {
               <div className={style.main_column}>
                 <SectionHeader detail={headerDetail} onContent={handleContent} />
                 <div className={style.main_body}>
-                  <SectionMain
-                    messageAreaRef={messageAreaRef}
-                    messages={messages}
-                    message={message}
-                    user={user}
-                    isDisabled={isDisabled}
-                    onThread={handleThread}
-                    onChange={handleMessage}
-                    onSubmit={handleMessageSubmit}
-                    onEdit={handleEditMessage}
-                    onDelete={handleDeleteMessage}
-                  />
+                  {isLocked && product ? (
+                    <div className={style.paywall_area}>
+                      <Paywall
+                        title={t('media.chat.paywallTitle')}
+                        label={salePeriod && t('media.chat.salePeriod', { date: formatNumericDate(salePeriod) })}
+                        notice={t('media.chat.paywallNotice')}
+                        product={product}
+                        handleToast={handleToast}
+                      />
+                    </div>
+                  ) : (
+                    <SectionMain
+                      messageAreaRef={messageAreaRef}
+                      messages={messages}
+                      message={message}
+                      user={user}
+                      isDisabled={isDisabled}
+                      onThread={handleThread}
+                      onChange={handleMessage}
+                      onSubmit={handleMessageSubmit}
+                      onEdit={handleEditMessage}
+                      onDelete={handleDeleteMessage}
+                    />
+                  )}
                 </div>
               </div>
               <SectionThread

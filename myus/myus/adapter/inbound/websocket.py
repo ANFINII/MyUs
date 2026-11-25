@@ -2,7 +2,8 @@ import json
 from asgiref.sync import async_to_sync
 from channels.generic.websocket import WebsocketConsumer
 from django.urls import path
-from myus.usecase.media.core import is_public_chat
+from myus.usecase.auth.core import verify_token
+from myus.usecase.media.core import is_joinable_chat
 from myus.utils.common.logger import log
 
 
@@ -11,14 +12,21 @@ class ChatConsumer(WebsocketConsumer):
         ulid = self.scope["url_route"]["kwargs"]["ulid"]
         self.room_group_name = f"chat_detail_{ulid}"
 
-        ret = is_public_chat(ulid)
-        if ret.is_err:
+        token = self.scope["cookies"].get("access_token", "")
+        user_id_ret = verify_token(token, "access")
+        if user_id_ret.is_err:
             self.close()
             return
 
-        is_public = ret.ok_value
-        if not is_public:
-            log.warning("not found", ulid=ulid)
+        user_id = user_id_ret.ok_value
+        joinable_ret = is_joinable_chat(user_id, ulid)
+        if joinable_ret.is_err:
+            self.close()
+            return
+
+        is_joinable = joinable_ret.ok_value
+        if not is_joinable:
+            log.warning("not joinable", ulid=ulid, user_id=user_id)
             self.close()
             return
 

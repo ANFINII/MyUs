@@ -332,25 +332,38 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 - 有料部分（`paid_text`）と値段。有料部分があれば `Product` を作り、値段はそこに持つ。有料部分を空にすると `Product` を消す
   - 付けられるのは Standard 以上のプラン（`Plan.is_paid_content`）で、売り手の口座の登録が済んでいる人だけ。有料部分か値段を変えるときだけ確かめるので、プランを下げても、付けてある有料部分はそのまま売れ、ほかの項目の編集もできる
   - 値段は 300〜50,000 で、通貨は付けたときの投稿者の国/地域から決める（円か米ドル。ドルはセント）。値段の範囲は `domain/payment/product/validation.py` が確かめる。有料部分と値段の組み合わせの誤りは FE で出す
+  - Standard で付けられるのは 5,000 まで。超える値段は Premium 以上のプラン `Plan.is_high_price` だけが付けられ、足りなければ `error.highPricePlanRequired` にする。境の値は `standard_price_max`。値段を変えるときだけ確かめるので、プランを下げても、付けてある値段のまま売れる
   - 購入した人がいるときは、有料部分を空にすることも、記事を削除することもできない（`error.saleStopPurchased`・`error.deletePurchased`）
   - 詳細（`GET /media/blog/{ulid}`）は、投稿者本人と買った人にだけ `paid_text` を返す。ほかの人には空にして、`product`（`ulid`・`price`。売っていなければ null）と `is_purchased` を返す。一覧には有料部分を入れない
   - 買う：`POST /payment/checkout/product` に `product.ulid` を送る（「Product」の節）
 
 #### Product
-- 売る物の共通の表。売る人（`seller`）・種類（`product_type`：`Blog`・`Hires`・`Comic`・`Picture`）・売る物の ID（`object_id`：記事の id・オーディオの id・漫画の id・画像の id）・値段（`price`・`currency`）を持つ。種類と売る物の ID の組で一意。行があれば販売中
+- 売る物の共通の表。売る人（`seller`）・種類（`product_type`：`Blog`・`Hires`・`Comic`・`Picture`・`Chat`）・売る物の ID（`object_id`：記事の id・オーディオの id・漫画の id・画像の id・チャットの id）・値段（`price`・`currency`）を持つ。種類と売る物の ID の組で一意。行があれば販売中
 - 売る物の中身は種類ごとの表に置く。記事の有料部分は `Blog.paid_text`、ハイレゾのファイルは `Hires.file`、画像は `PictureImage.image`
 - 売る物を増やすときは、`ProductType` に値を足し、`product_media_type`（`utils/functions/map.py`）と値段の範囲（`domain/payment/product/validation.py`）に1か所ずつ足す。表・checkout・webhook は変えない
-- 買う（`POST /payment/checkout/product`・`create_product_checkout`）：`Product` があり、売る物が公開中で、自分が売る物でなく、今使える購入が無く、売る人の口座が使えるときだけ決済の画面を作る。Stripe の destination charge で、売上は売る人の口座に送り、MyUs は利用料として値段の 15%（`PLATFORM_FEE_RATE`）を取る。決済が終わると売る物の詳細に戻る
+- 買う（`POST /payment/checkout/product`・`create_product_checkout`）：`Product` があり、売る物が公開中で、自分が売る物でなく、チャットなら販売の締め切りを過ぎておらず、今使える購入が無く、売る人の口座が使えるときだけ決済の画面を作る。Stripe の destination charge で、売上は売る人の口座に送り、MyUs は利用料として値段の 15%（`PLATFORM_FEE_RATE`）を取る。決済が終わると売る物の詳細に戻る
 - 決済の `product_code` は `Product` の ulid。webhook はこの ulid で `Product` を引いて `Purchase` を作る
 
 #### Purchase
 - 誰がどの `Product` を、どの取引で買ったか。`Product` に FK（PROTECT）を張る。取引で一意。`checkout.session.completed` の反映で作り、返金されたら消す
-- 使える期限（`expires_at`）が空なら、買ったものはずっと使える。期限を入れるのは、期限つきで売る物だけ
+- 使える期限（`expires_at`）が空なら、買ったものはずっと使える。期限を入れるのは、期限つきで売る物だけで、今は有料チャットだけ
+- 有料チャットの期限は、webhook で購入を作るときに `get_purchase_expires_at_data` で決める。チャットに期間 `period` があれば、その日の終わり、つまり次の日の0時。期間が無ければ、支払った日時から30日 `CHAT_PURCHASE_DAYS`
 - 同じ人が同じ商品を何度も買える。期限が切れたら買い直せる。webhook の二重の反映は、取引ごとに1つの購入で防ぐ
 - その人が今使えるかを確かめるとき（`get_purchase_ids_data` に `user_id` を渡したとき）は、期限が切れていない購入だけを見る。販売をやめる・削除するときの「買った人がいるか」は、期限に関係なく、一度でも買われていれば止める
 
 #### Chat（チャット）
 - 有効期限設定。空のときは無期限で、期限を過ぎると書き込めなくなる
+- 有料チャット。チャットへの参加を有料コンテンツとして売る。値段を付けると `Product` を作り、行があれば有料。チャットに有料の印のカラムは持たない
+  - 付けられるのは Standard 以上のプランで、売り手の口座の登録が済んでいる人だけ。売れる人の条件と通貨の決め方は漫画と同じ。値段は作成のあと、編集画面で付ける
+  - 値段は 500〜50,000。ドルは 5.00〜500.00。範囲の外は `error.chatPriceRange`。Standard で付けられるのは 10,000 まで。超える値段は Premium 以上のプラン `Plan.is_high_price` だけで、足りなければ `error.highPricePlanRequired`
+  - 販売の締め切り `sale_period` は投稿者が決める。期間 `period` があるときは必須で `error.salePeriodRequired`、期間より前の日にする。期間より前かは `domain/media/chat/validation.py` が確かめる。締め切りを過ぎると買えない `error.saleClosed`
+  - 買った人は、期間の終わりまで参加できる。期間が無ければ、買ってから30日。期限が切れたら買い直せる。期限は `Purchase.expires_at` に持つ
+  - 購入した人がいるときは、販売をやめることも、販売の締め切りを早めることも、チャットを削除することもできない。`error.saleStopPurchased`・`error.salePeriodShortened`・`error.deletePurchased`
+  - 参加できるのは、期限内の購入がある人と投稿者だけ。判定は `get_chat_joinable_data`。読む・書き込む・WebSocket でつなぐのすべてで確かめる
+    - 詳細 `GET /media/chat/{ulid}` は、`product`・`is_purchased`・`sale_period` を返す。参加できない人には、題名・説明など外側だけ返し、`messages` を空にする
+    - スレッドの返信 `GET /message/{message_ulid}`・メッセージの作成・編集は、参加できない人には `error.chatNotPurchased` を返す。自分のメッセージの削除は、期限が切れてもできる
+    - WebSocket `ws/chat/detail/<ulid>` は、Cookie の `access_token` でユーザーを確かめ、参加できない人の接続を閉じる
+  - 詳細画面では、参加できない人にはメッセージの欄の代わりに購入の枠 `widgets/Paywall` を出し、WebSocket につながない。販売の締め切りがあれば枠に出す
 - リアルタイム通信対応
 - スレッド数、参加者数カウント
 - スコア計算機能

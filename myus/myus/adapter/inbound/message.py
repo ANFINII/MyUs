@@ -33,6 +33,8 @@ class MessageAPI:
         if message_ret.is_err:
             message = message_ret.err_value.message
             match message_ret.err_value:
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
                 case NotFoundError():
                     return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case FatalError():
@@ -72,9 +74,18 @@ class MessageAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        replies_ret = get_replies(message_ulid)
+        replies_ret = get_replies(user_id, message_ulid)
         if replies_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+            message = replies_ret.err_value.message
+            match replies_ret.err_value:
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(replies_ret.err_value)
 
         replies = replies_ret.ok_value
         data = [

@@ -213,20 +213,21 @@ class PictureImage(models.Model):
 # Chat
 class Chat(models.Model):
     """Chat"""
-    id         = models.BigAutoField(primary_key=True)
-    ulid       = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
-    channel    = models.ForeignKey(Channel, on_delete=models.CASCADE, related_name="chats")
-    title      = models.CharField(max_length=100)
-    content    = models.TextField()
-    category   = models.ManyToManyField(Category, blank=True)
-    hashtag    = models.ManyToManyField(HashTag, through=ChatHashtag, blank=True)
-    like       = models.ManyToManyField(User, related_name="chat_like", blank=True)
-    read       = models.IntegerField(default=0)
-    period     = models.DateField(blank=True, null=True)
-    publish    = models.BooleanField(default=True)
-    publish_at = models.DateTimeField(default=timezone.now)
-    created    = models.DateTimeField(auto_now_add=True)
-    updated    = models.DateTimeField(auto_now=True)
+    id          = models.BigAutoField(primary_key=True)
+    ulid        = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    channel     = models.ForeignKey(Channel, on_delete=models.CASCADE, related_name="chats")
+    title       = models.CharField(max_length=100)
+    content     = models.TextField()
+    category    = models.ManyToManyField(Category, blank=True)
+    hashtag     = models.ManyToManyField(HashTag, through=ChatHashtag, blank=True)
+    like        = models.ManyToManyField(User, related_name="chat_like", blank=True)
+    read        = models.IntegerField(default=0)
+    period      = models.DateField(blank=True, null=True)
+    sale_period = models.DateField(blank=True, null=True)
+    publish     = models.BooleanField(default=True)
+    publish_at  = models.DateTimeField(default=timezone.now)
+    created     = models.DateTimeField(auto_now_add=True)
+    updated     = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return self.title

@@ -34,6 +34,12 @@
   min-height: 0;
 }
 
+.paywall_area {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
 @media screen and (max-width: 668px) {
   .chat_section {
     height: calc(100dvh - 138px);

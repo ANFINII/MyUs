@@ -1,5 +1,5 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { categoriesQuery, channelsQuery, manageChatQuery } from 'lib/query/options'
+import { categoriesQuery, channelsQuery, manageChatQuery, paymentSellerQuery } from 'lib/query/options'
 import { useRouter } from 'components/hooks/useRouter'
 import ManageChatEdit from './view'
 
@@ -9,7 +9,8 @@ export default function ManageChatEditPage(): React.JSX.Element {
 
   const { data: channels } = useSuspenseQuery(channelsQuery())
   const { data: categories } = useSuspenseQuery(categoriesQuery())
+  const { data: seller } = useSuspenseQuery(paymentSellerQuery())
   const { data } = useSuspenseQuery(manageChatQuery(ulid))
 
-  return <ManageChatEdit channels={channels} categories={categories} data={data} />
+  return <ManageChatEdit channels={channels} categories={categories} seller={seller} data={data} />
 }
