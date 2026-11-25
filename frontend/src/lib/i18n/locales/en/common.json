@@ -1158,8 +1158,7 @@
             "s1": "← → skip 10 seconds, Space plays or pauses, ↑ ↓ change the volume, M mutes, F goes full screen, and I opens picture-in-picture.",
             "s2": "Double-click the left or right side, or double-tap on a phone, to skip back or forward 10 seconds.",
             "s3": "Hover over the progress bar to see a small preview of that scene.",
-            "s4": "You can choose the quality, and AirPlay is supported.",
-            "s5": "The size limit depends on your plan. Free allows 5GB."
+            "s4": "You can choose the quality, and AirPlay is supported."
           }
         },
         "audio": {
@@ -1190,7 +1189,7 @@
             "s2": "Audio below 192kbps is not accepted.",
             "s3": "Click a cover in the list to play it in the mini player. When it ends, the next song in the same list plays.",
             "s4": "Click a timed lyric line to play from there.",
-            "s5": "Hi-res supports 48kHz to 192kHz. Tracks of an hour or longer need Premium or above."
+            "s5": "Hi-res supports 48kHz to 192kHz."
           }
         },
         "blog": {
@@ -1217,8 +1216,7 @@
           },
           "spec": {
             "s1": "The paid part is shown only to the author and to people who have it.",
-            "s2": "Everyone else sees a box for getting it.",
-            "s3": "Paid parts are available on Standard and above."
+            "s2": "Everyone else sees a box for getting it."
           }
         },
         "comic": {
@@ -1301,7 +1299,7 @@
             "h1": "In Manage, open Chat and write a topic and description to open a room.",
             "h2": "You can set a deadline for posting. Without one, there is no deadline.",
             "h3": "Reply to a message to start a thread.",
-            "h4": "To make it paid, set a price and when sales close. Paid chats are available on Standard and above."
+            "h4": "To make it paid, set a price and when sales close."
           },
           "spec": {
             "s1": "Messages reach everyone in the room right away.",
@@ -1329,7 +1327,7 @@
           "role": "Where your works live"
         },
         "series": {
-          "who": "Creators, Basic and above",
+          "who": "Creators",
           "title": "Series",
           "text": "Line up a serialized comic or the songs of an album in the order you choose. The next parts appear in order beside the detail page.",
           "items": {
@@ -1342,14 +1340,13 @@
           "role": "Connect what continues"
         },
         "playlist": {
-          "who": "Viewers, Basic and above",
+          "who": "Viewers",
           "title": "Playlist",
           "text": "Viewers collect their favorite audio and play it back to back. Make it public to show it on their user page.",
           "items": {
             "i1": "Add songs with the + on the audio detail page, or the + that appears when you hover over a card. You can create a new playlist on the spot.",
             "i2": "A playlist holds up to 200 songs. Each song can be added once.",
             "i3": "Play all to hear them in order in the mini player.",
-            "i4": "Basic allows 2 playlists, and Standard and above have no limit.",
             "i5": "After you cancel, you can still view, play, and delete them."
           },
           "role": "Collect favorite songs"
@@ -1403,7 +1400,6 @@
         "begin": {
           "title": "How to start",
           "items": {
-            "i1": "Switch to Standard or above.",
             "i2": "Register an account to receive payouts from Selling content on the plans page.",
             "i3": "Set a price on the create or edit page of a post."
           }
@@ -1424,7 +1420,7 @@
         },
         "advertise": {
           "title": "Running a site-wide ad",
-          "text": "Anyone can apply for a site-wide ad, whatever their plan. It appears across the site and before videos, and is shown more often to people in the categories and regions you choose.",
+          "text": "Anyone can apply for a site-wide ad. It appears across the site and before videos, and is shown more often to people in the categories and regions you choose.",
           "price": "From ¥300 per week, based on the number of active users, the number of weeks, and the video length.",
           "note": "The fee for a site-wide ad is paid to MyUs and is separate from the 85% that creators receive."
         }
@@ -1457,7 +1453,7 @@
           },
           "advertise": {
             "title": "Ads",
-            "text": "Show your other works or announcements as ads beside your own detail pages. How many depends on your plan."
+            "text": "Show your other works or announcements as ads beside your own detail pages."
           }
         }
       },
