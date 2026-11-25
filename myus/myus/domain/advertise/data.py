@@ -16,6 +16,7 @@ class AdvertiseData:
     image: str
     video: str
     read: int
+    impression: int
     type: AdvertiseType
     status: AdvertiseStatus
     format: AdvertiseFormat

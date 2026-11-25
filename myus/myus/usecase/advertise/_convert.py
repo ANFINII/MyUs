@@ -39,6 +39,15 @@ def is_active(ad: AdvertiseData, today: date) -> bool:
     return ad.period >= today
 
 
+def advertise_pace(ad: AdvertiseData, today: date) -> float:
+    weekly = max(ad.price.amount / max(ad.weeks, 1), 1)
+    days = 1
+    if ad.period is not None and ad.weeks > 0:
+        start = ad.period - timedelta(days=ad.weeks * 7 - 1)
+        days = max((today - start).days + 1, 1)
+    return ad.impression / (weekly * days)
+
+
 @Result.shield_exception()
 def get_advertise_price_data(weeks: int, format: AdvertiseFormat, regions: list[Region], currency: Currency) -> Result[AdvertisePriceDTO, FatalError]:
     count_ret = get_active_user_count_data(timezone.now() - timedelta(days=ACTIVE_USER_DAYS))

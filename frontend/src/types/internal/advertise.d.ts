@@ -34,6 +34,7 @@ export interface Advertise {
   image: string
   video: string
   read: number
+  impression: number
   type: AdvertiseType
   status: AdvertiseStatus
   format: AdvertiseFormat

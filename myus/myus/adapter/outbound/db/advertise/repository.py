@@ -83,3 +83,9 @@ class AdvertiseRepository(AdvertiseInterface):
         Advertise.objects.filter(id=media_id).update(read=F("read") + 1)
         read = Advertise.objects.filter(id=media_id).values_list("read", flat=True).first()
         return Result.ok(read if read is not None else 0)
+
+    @Result.shield_exception()
+    def save_impression(self, media_id: int) -> Result[int, FatalError]:
+        Advertise.objects.filter(id=media_id).update(impression=F("impression") + 1)
+        impression = Advertise.objects.filter(id=media_id).values_list("impression", flat=True).first()
+        return Result.ok(impression if impression is not None else 0)

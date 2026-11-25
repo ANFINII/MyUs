@@ -12,7 +12,7 @@ from myus.utils.enum.i18n import Region
 from myus.utils.functions.common import create_url
 from myus.utils.functions.map import prefecture_region
 from myus.utils.functions.transaction import atomic_result
-from ._convert import is_active, save_read_data
+from ._convert import advertise_pace, is_active, save_read_data
 from ..dto.user import AuthorDTO
 from ..user._convert import get_author_map_data
 from ..user.core import get_user_data
@@ -95,7 +95,12 @@ def get_global_advertises(user_id: int | None, is_video: bool) -> Result[tuple[l
     targets = [a for a in objs if region in a.regions] if region is not None else [a for a in objs if set(a.regions) == set(Region)]
     if is_video:
         targets = [a for a in targets if a.video != ""]
-    picked = random.sample(targets, min(GLOBAL_ADVERTISE_LIMIT, len(targets)))
+    picked = sorted(targets, key=lambda a: (advertise_pace(a, today), random.random()))[:GLOBAL_ADVERTISE_LIMIT]
+    if is_advertise:
+        for a in picked:
+            impression_ret = repo.save_impression(a.id)
+            if impression_ret.is_err:
+                return Result.err(impression_ret.err_value)
     author_map_ret = get_author_map_data(list({a.author_id for a in picked}))
     if author_map_ret.is_err:
         return Result.err(author_map_ret.err_value)
