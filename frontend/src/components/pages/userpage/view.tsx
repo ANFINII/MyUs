@@ -182,7 +182,9 @@ export default function Userpage(props: Props): React.JSX.Element {
                   <dd>{formattedDate}</dd>
                 </div>
               </dl>
-              <MediaDescription content={bio} isExpand={isBioView} title={t('media.userpage.bio')} className={style.description} onExpand={handleBioView} />
+              <div className={style.info_description}>
+                <MediaDescription content={bio} isExpand={isBioView} title={t('media.userpage.bio')} onExpand={handleBioView} />
+              </div>
             </section>
 
             <section className={style.info_card}>
@@ -196,13 +198,14 @@ export default function Userpage(props: Props): React.JSX.Element {
                   </div>
                 </div>
               )}
-              <MediaDescription
-                content={selectedChannel?.description ?? ''}
-                isExpand={isDescriptionView}
-                title={t('media.userpage.description')}
-                className={style.description}
-                onExpand={handleDescriptionView}
-              />
+              <div className={style.info_description}>
+                <MediaDescription
+                  content={selectedChannel?.description ?? ''}
+                  isExpand={isDescriptionView}
+                  title={t('media.userpage.description')}
+                  onExpand={handleDescriptionView}
+                />
+              </div>
             </section>
           </div>
         )}

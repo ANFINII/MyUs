@@ -130,8 +130,10 @@
   gap: 20px;
 
   .info_card {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    row-gap: 0;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
     min-width: 0;
     padding: 20px;
     border: 1px solid rgb(230, 230, 230);
@@ -207,8 +209,11 @@
     }
   }
 
-  .description {
-    margin-top: 10px;
+  .info_description {
+    grid-row: 3;
+    padding: 10px 20px 0;
+    margin: 0 -20px;
+    border-top: 1px solid rgb(240, 240, 240);
   }
 }
 
@@ -250,6 +255,8 @@
     gap: 15px;
 
     .info_card {
+      display: flex;
+      flex-direction: column;
       padding: 15px;
     }
 
@@ -258,6 +265,11 @@
         padding: 10px 15px;
         margin: 0 -15px;
       }
+    }
+
+    .info_description {
+      padding: 10px 15px 0;
+      margin: 0 -15px;
     }
   }
 }
