@@ -21,15 +21,15 @@ class AdvertiseAPI:
 
     @staticmethod
     @router.get("/global", response={200: AdvertiseListOut, 500: ErrorOut})
-    def list_global(request: HttpRequest):
-        log.info("request")
+    def list_global(request: HttpRequest, is_video: bool):
+        log.info("request", is_video=is_video)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        ret = get_global_advertises(user_id)
+        ret = get_global_advertises(user_id, is_video)
         if ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
