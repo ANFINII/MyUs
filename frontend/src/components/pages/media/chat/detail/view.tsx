@@ -10,6 +10,7 @@ import { postSubscribeChannel } from 'api/internal/channel'
 import { postMessage, getReplies, putMessage, deleteMessage } from 'api/internal/message'
 import { postLikeMedia } from 'api/internal/user'
 import { FetchError, MediaType } from 'utils/constants/enum'
+import { datetimeLocal } from 'utils/functions/datetime'
 import { useChatWebSocket } from 'components/hooks/useChatWebSocket'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
@@ -90,6 +91,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const isDisabled = isPeriod || !user.isActive
   const isOwner = user.isActive && user.ulid === detail.channel.ownerUlid
   const isLocked = !!product && !isOwner && !isPurchased
+  const isSaleClosed = !!salePeriod && new Date(salePeriod).toISOString().slice(0, 10) < datetimeLocal(new Date()).slice(0, 10)
   const isFollowDisable = !user.isActive || user.ulid === detail.channel.ownerUlid
   const headerDetail = { ...detail, joined, thread, like: likeCount, hashtags, mediaUser: { ...detail.mediaUser, isLike, isSubscribe } }
 
@@ -282,6 +284,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                         label={salePeriod && t('media.chat.salePeriod', { date: formatNumericDate(salePeriod) })}
                         notice={t('media.chat.paywallNotice')}
                         product={product}
+                        isSaleClosed={isSaleClosed}
                         handleToast={handleToast}
                       />
                     </div>
