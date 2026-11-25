@@ -314,7 +314,7 @@
     "home": "ホーム",
     "follow": "フォロー",
     "channel": "チャンネル",
-    "knowledge": "機能概要",
+    "overview": "機能概要",
     "userpolicy": "利用規約",
     "privacy": "プライバシーポリシー"
   },
@@ -1015,7 +1015,7 @@
         "content": "最新版の Google Chrome・Safari・Microsoft Edge・Firefox"
       }
     },
-    "knowledge": {
+    "overview": {
       "title": "機能概要",
       "myus": {
         "label": "MyUs",
@@ -1039,11 +1039,11 @@
       },
       "picture": {
         "label": "Picture",
-        "content": "写真やイラストを投稿できる機能です。"
+        "content": "写真やイラストを投稿できる機能です。原寸の画像を販売することもできます。"
       },
       "chat": {
         "label": "Chat",
-        "content": "世界中の人と話せる機能です。掲示板のように使うこともできます。"
+        "content": "チャットを投稿して、世界中の人と話せる機能です。参加を有料にすることもできます。"
       },
       "channel": {
         "label": "チャンネル",
