@@ -4,7 +4,7 @@ from ninja import UploadedFile
 from myus.domain.advertise.data import AdvertiseData
 from myus.domain.advertise.interface import ADVERTISE_PAGE_SIZE, AdvertiseInterface, FilterOption, PageOption, SortOption
 from myus.domain.advertise.price import advertise_format, format_rate
-from myus.domain.advertise.validation import ADVERTISE_ALL_VIDEO_MAX_SECONDS, ADVERTISE_ONE_VIDEO_MAX_SECONDS, ADVERTISE_WEEKS
+from myus.domain.advertise.validation import ADVERTISE_VIDEO_MAX_SECONDS, ADVERTISE_WEEKS
 from myus.domain.payment.data import Money
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
@@ -90,8 +90,7 @@ def create_manage_advertise(user_id: int, input: AdvertiseCreateDTO, image: Uplo
         return Result.err(upload_ret.err_value)
 
     duration = probe_upload(video, probe_duration) if video is not None else 0.0
-    max_seconds = ADVERTISE_ALL_VIDEO_MAX_SECONDS if input.type == AdvertiseType.ALL else ADVERTISE_ONE_VIDEO_MAX_SECONDS
-    if video is not None and not 0 < duration <= max_seconds:
+    if video is not None and not 0 < duration <= ADVERTISE_VIDEO_MAX_SECONDS:
         log.info("video too long", user_id=user_id, duration=duration)
         return Result.err(ValidationError("error.advertiseVideoLength"))
 
@@ -194,8 +193,7 @@ def update_manage_advertise(user_id: int, ulid: str, input: AdvertiseUpdateDTO, 
         return Result.err(ValidationError("error.periodRequired"))
 
     duration = probe_upload(video, probe_duration) if video is not None else 0.0
-    max_seconds = ADVERTISE_ALL_VIDEO_MAX_SECONDS if obj.type == AdvertiseType.ALL else ADVERTISE_ONE_VIDEO_MAX_SECONDS
-    if video is not None and not 0 < duration <= max_seconds:
+    if video is not None and not 0 < duration <= ADVERTISE_VIDEO_MAX_SECONDS:
         log.info("video too long", ulid=ulid, duration=duration)
         return Result.err(ValidationError("error.advertiseVideoLength"))
 

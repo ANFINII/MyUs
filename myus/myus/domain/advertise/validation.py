@@ -4,8 +4,7 @@ from .data import AdvertiseData
 
 
 ADVERTISE_WEEKS = [1, 2, 4]
-ADVERTISE_ONE_VIDEO_MAX_SECONDS = 30
-ADVERTISE_ALL_VIDEO_MAX_SECONDS = 300
+ADVERTISE_VIDEO_MAX_SECONDS = 300
 
 
 def validate(obj: AdvertiseData) -> Result[None, ValidationError]:
