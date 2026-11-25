@@ -192,7 +192,8 @@
       grid-template-columns: 80px 1fr;
       gap: 10px;
       flex-shrink: 0;
-      padding: 10px 0;
+      padding: 10px 20px;
+      margin: 0 -20px;
       border-top: 1px solid rgb(240, 240, 240);
 
       &:last-child {
@@ -265,6 +266,13 @@
 
     .info_card {
       padding: 15px;
+    }
+
+    .info_list {
+      div {
+        padding: 10px 15px;
+        margin: 0 -15px;
+      }
     }
   }
 }
