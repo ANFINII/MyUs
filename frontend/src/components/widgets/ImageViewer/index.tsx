@@ -2,10 +2,12 @@ import { useState, useCallback, useEffect, useRef } from 'react'
 import cx from 'utils/functions/cx'
 import ExImage from 'components/parts/ExImage'
 import IconChevront from 'components/parts/Icon/Chevront'
-import IconCollapse from 'components/parts/Icon/Collapse'
+import IconCross from 'components/parts/Icon/Cross'
 import IconExpand from 'components/parts/Icon/Expand'
 import HStack from 'components/parts/Stack/Horizontal'
 import style from './ImageViewer.module.scss'
+
+const IDLE_MS = 2500
 
 interface Props {
   pages: string[]
@@ -16,8 +18,10 @@ export default function ImageViewer(props: Props): React.JSX.Element {
   const { pages, onPage } = props
 
   const viewerRef = useRef<HTMLDivElement>(null)
+  const idleRef = useRef<number>(0)
   const [page, setPage] = useState<number>(0)
   const [isFull, setIsFull] = useState<boolean>(false)
+  const [isIdle, setIsIdle] = useState<boolean>(false)
 
   const handlePage = useCallback(
     (next: number) => {
@@ -40,6 +44,12 @@ export default function ImageViewer(props: Props): React.JSX.Element {
     }
   }, [])
 
+  const handleIdle = useCallback(() => {
+    setIsIdle(false)
+    window.clearTimeout(idleRef.current)
+    idleRef.current = window.setTimeout(() => setIsIdle(true), IDLE_MS)
+  }, [])
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement
@@ -53,15 +63,45 @@ export default function ImageViewer(props: Props): React.JSX.Element {
   }, [handlePrev, handleNext, isFull])
 
   useEffect(() => {
-    const handleChange = () => setIsFull(!!document.fullscreenElement)
+    const handleChange = () => {
+      const isFullscreen = !!document.fullscreenElement
+      setIsFull(isFullscreen)
+      if (isFullscreen) {
+        handleIdle()
+        return
+      }
+      window.clearTimeout(idleRef.current)
+      setIsIdle(false)
+    }
     document.addEventListener('fullscreenchange', handleChange)
-    return () => document.removeEventListener('fullscreenchange', handleChange)
-  }, [])
+    return () => {
+      document.removeEventListener('fullscreenchange', handleChange)
+      window.clearTimeout(idleRef.current)
+    }
+  }, [handleIdle])
 
   if (pages.length === 0) return <></>
 
+  const counter = (
+    <p className={style.counter}>
+      <HStack gap="1">
+        <span>{page + 1}</span>
+        <span>/</span>
+        <span>{pages.length}</span>
+      </HStack>
+    </p>
+  )
+
   return (
-    <div ref={viewerRef} className={cx(style.viewer, isFull && style.full)}>
+    <div ref={viewerRef} className={cx(style.viewer, isFull && style.full, isIdle && style.idle)} onMouseMove={isFull ? handleIdle : undefined}>
+      {isFull && (
+        <div className={style.header}>
+          {counter}
+          <div className={style.close} onClick={handleFull}>
+            <IconCross size="22" type="line" />
+          </div>
+        </div>
+      )}
       <div className={style.display}>
         <div className={style.prev} onClick={handlePrev}>
           <IconChevront width="32" height="32" type="left" />
@@ -74,13 +114,7 @@ export default function ImageViewer(props: Props): React.JSX.Element {
         </div>
       </div>
       <div className={style.footer}>
-        <p className={style.counter}>
-          <HStack gap="1">
-            <span>{page + 1}</span>
-            <span>/</span>
-            <span>{pages.length}</span>
-          </HStack>
-        </p>
+        {!isFull && counter}
         <div className={style.thumbnails}>
           {pages.map((src, index) => (
             <div key={src} className={cx(style.thumbnail, index === page && style.active)} onClick={() => handlePage(index)}>
@@ -88,9 +122,11 @@ export default function ImageViewer(props: Props): React.JSX.Element {
             </div>
           ))}
         </div>
-        <div className={style.full_icon} onClick={handleFull}>
-          {isFull ? <IconCollapse size="20" /> : <IconExpand size="20" />}
-        </div>
+        {!isFull && (
+          <div className={style.full_icon} onClick={handleFull}>
+            <IconExpand size="20" />
+          </div>
+        )}
       </div>
     </div>
   )
