@@ -1640,6 +1640,7 @@
   },
   "media": {
     "purchase": "Buy",
+    "saleClosed": "Sales have ended",
     "series": {
       "label": "Series",
       "count_one": "{{count}} post",

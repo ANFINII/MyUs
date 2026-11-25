@@ -17,11 +17,12 @@ interface Props {
   label?: string
   notice: string
   product: Product
+  isSaleClosed?: boolean
   handleToast: (content: string, isError: boolean) => void
 }
 
 export default function Paywall(props: Props): React.JSX.Element {
-  const { title, label, notice, product, handleToast } = props
+  const { title, label, notice, product, isSaleClosed = false, handleToast } = props
 
   const router = useRouter()
   const { t, i18n } = useTranslation()
@@ -45,7 +46,13 @@ export default function Paywall(props: Props): React.JSX.Element {
       <p className={style.paywall_title}>{title}</p>
       {label && <p className={style.paywall_label}>{label}</p>}
       <p className={style.paywall_price}>{formatPrice(product.price.amount, product.price.currency, i18n.language)}</p>
-      {user.isActive ? <Button color="green" name={t('media.purchase')} loading={loading} onClick={handlePurchase} /> : <LoginRequired />}
+      {isSaleClosed ? (
+        <p className={style.paywall_label}>{t('media.saleClosed')}</p>
+      ) : user.isActive ? (
+        <Button color="green" name={t('media.purchase')} loading={loading} onClick={handlePurchase} />
+      ) : (
+        <LoginRequired />
+      )}
       <p className={style.paywall_notice}>{notice}</p>
     </section>
   )

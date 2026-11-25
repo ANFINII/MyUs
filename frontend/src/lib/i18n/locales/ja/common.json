@@ -1629,6 +1629,7 @@
   },
   "media": {
     "purchase": "購入する",
+    "saleClosed": "販売は終わりました",
     "series": {
       "label": "シリーズ",
       "count": "{{count}}件"
