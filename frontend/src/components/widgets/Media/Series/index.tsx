@@ -56,9 +56,11 @@ export default function MediaDetailSeries(props: Props): React.JSX.Element {
               <span className={style.index}>{i + 1}</span>
               <ExImage src={thumbnail(item)} className={style.thumbnail} />
               <span className={style.item_title}>{item.title}</span>
-              <span className={style.read}>{formatCount(item.read)}</span>
-              <time className={style.date}>{formatNumericDate(item.publishAt)}</time>
-              {isDuration && <span className={style.duration}>{durations[item.ulid]}</span>}
+              <span className={style.columns}>
+                <span className={style.read}>{formatCount(item.read)}</span>
+                <time className={style.date}>{formatNumericDate(item.publishAt)}</time>
+                {isDuration && <span className={style.duration}>{durations[item.ulid]}</span>}
+              </span>
               {mediaPath === MediaPath.Video && <video src={source(item)} preload="metadata" onLoadedMetadata={(e) => handleDuration(item.ulid, e)} hidden />}
               {mediaPath === MediaPath.Audio && <audio src={source(item)} preload="metadata" onLoadedMetadata={(e) => handleDuration(item.ulid, e)} hidden />}
             </Link>

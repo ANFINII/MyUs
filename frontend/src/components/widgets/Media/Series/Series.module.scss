@@ -42,7 +42,7 @@
   .item {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
     padding: 6px 12px;
     text-decoration: none;
     color: rgb(30, 30, 30);
@@ -81,6 +81,13 @@
     overflow: hidden;
   }
 
+  .columns {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
   .duration,
   .read,
   .date {
@@ -97,7 +104,7 @@
   }
 
   .read {
-    width: 55px;
+    width: 35px;
   }
 
   .date {
