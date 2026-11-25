@@ -2,7 +2,6 @@ import Card from 'components/parts/Card'
 import ExImage from 'components/parts/ExImage'
 import Link from 'components/parts/Link'
 import HStack from 'components/parts/Stack/Horizontal'
-import VStack from 'components/parts/Stack/Vertical'
 import style from './Profile.module.scss'
 
 interface Props {
@@ -19,18 +18,20 @@ export default function ProfileCard(props: Props): React.JSX.Element {
   return (
     <Card className={style.card}>
       <Link href={href} className={style.box}>
-        <HStack gap="5">
+        <HStack gap="6">
           <ExImage src={avatar} title={name} className={style.image} />
-          <VStack gap="1" className="fs_12">
-            <span title={name}>{name}</span>
-            {counts.map((count) => (
-              <span key={count}>{count}</span>
-            ))}
-          </VStack>
+          <div className={style.info}>
+            <span title={name} className={style.name}>
+              {name}
+            </span>
+            <div className={style.counts}>
+              {counts.map((count) => (
+                <span key={count}>{count}</span>
+              ))}
+            </div>
+          </div>
         </HStack>
-        <div title={description} className={style.description}>
-          {description}
-        </div>
+        <div className={style.description}>{description}</div>
       </Link>
     </Card>
   )
