@@ -8,6 +8,7 @@ import IconFile from 'components/parts/Icon/File'
 import IconGlobe from 'components/parts/Icon/Globe'
 import IconGrid from 'components/parts/Icon/Grid'
 import IconHouse from 'components/parts/Icon/House'
+import IconInfo from 'components/parts/Icon/Info'
 import IconPerson from 'components/parts/Icon/Person'
 import NavItem from 'components/parts/NavItem'
 import style from './SideMenu.module.scss'
@@ -43,6 +44,7 @@ export default function SideMenu(props: Props): React.JSX.Element {
 
         <ul className={style.footer}>
           <NavItem label={t('sideMenu.overview')} icon={<IconGlobe size="1.5em" />} className={style.item} onClick={handleClick('/menu/overview')} />
+          <NavItem label={t('sideMenu.guide')} icon={<IconInfo size="1.5em" />} className={style.item} onClick={handleClick('/menu/guide')} />
           <NavItem label={t('sideMenu.userpolicy')} icon={<IconFile size="1.5em" type="earmark" />} className={style.item} onClick={handleClick('/menu/userpolicy')} />
           <NavItem label={t('sideMenu.privacy')} icon={<IconDocument size="1.5em" />} className={style.item} onClick={handleClick('/menu/privacy')} />
         </ul>
