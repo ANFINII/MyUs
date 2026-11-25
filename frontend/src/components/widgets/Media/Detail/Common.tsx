@@ -2,7 +2,6 @@ import { Channel } from 'types/internal/channel'
 import { Comment } from 'types/internal/comment'
 import { Hashtag, MediaSeries, MediaUser, Video, Audio, Blog, Comic, Picture } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
-import Divide from 'components/parts/Divide'
 import style from './Common.module.scss'
 import MediaDetailLeft from './Left'
 import MediaDetailRight from './Right'
@@ -30,12 +29,9 @@ export default function MediaDetailCommon(props: Props): React.JSX.Element {
   const { media, list, series, handleToast } = props
 
   return (
-    <>
-      <Divide className={style.divide} />
-      <div className={style.media_detail}>
-        <MediaDetailLeft key={media.ulid} media={media} handleToast={handleToast} />
-        <MediaDetailRight ulid={media.ulid} list={list} series={series} mediaPath={media.mediaPath} userUlid={media.channel.ownerUlid} channelName={media.channel.name} />
-      </div>
-    </>
+    <div className={style.media_detail}>
+      <MediaDetailLeft key={media.ulid} media={media} handleToast={handleToast} />
+      <MediaDetailRight ulid={media.ulid} list={list} series={series} mediaPath={media.mediaPath} userUlid={media.channel.ownerUlid} channelName={media.channel.name} />
+    </div>
   )
 }
