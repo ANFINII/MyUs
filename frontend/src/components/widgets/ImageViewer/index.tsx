@@ -7,17 +7,22 @@ import IconExpand from 'components/parts/Icon/Expand'
 import HStack from 'components/parts/Stack/Horizontal'
 import style from './ImageViewer.module.scss'
 
+const IDLE_MS = 2500
+
 interface Props {
   pages: string[]
+  isFillScreen?: boolean
   onPage?: (page: number) => void
 }
 
 export default function ImageViewer(props: Props): React.JSX.Element {
-  const { pages, onPage } = props
+  const { pages, isFillScreen = false, onPage } = props
 
   const viewerRef = useRef<HTMLDivElement>(null)
+  const idleRef = useRef<number>(0)
   const [page, setPage] = useState<number>(0)
   const [isFull, setIsFull] = useState<boolean>(false)
+  const [isIdle, setIsIdle] = useState<boolean>(false)
 
   const handlePage = useCallback(
     (next: number) => {
@@ -40,6 +45,12 @@ export default function ImageViewer(props: Props): React.JSX.Element {
     }
   }, [])
 
+  const handleIdle = useCallback(() => {
+    setIsIdle(false)
+    window.clearTimeout(idleRef.current)
+    idleRef.current = window.setTimeout(() => setIsIdle(true), IDLE_MS)
+  }, [])
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement
@@ -53,20 +64,36 @@ export default function ImageViewer(props: Props): React.JSX.Element {
   }, [handlePrev, handleNext, isFull])
 
   useEffect(() => {
-    const handleChange = () => setIsFull(!!document.fullscreenElement)
+    const handleChange = () => {
+      const isFullscreen = !!document.fullscreenElement
+      setIsFull(isFullscreen)
+      if (isFullscreen && isFillScreen) {
+        handleIdle()
+        return
+      }
+      window.clearTimeout(idleRef.current)
+      setIsIdle(false)
+    }
     document.addEventListener('fullscreenchange', handleChange)
-    return () => document.removeEventListener('fullscreenchange', handleChange)
-  }, [])
+    return () => {
+      document.removeEventListener('fullscreenchange', handleChange)
+      window.clearTimeout(idleRef.current)
+    }
+  }, [isFillScreen, handleIdle])
 
   if (pages.length === 0) return <></>
 
   return (
-    <div ref={viewerRef} className={cx(style.viewer, isFull && style.full)}>
+    <div
+      ref={viewerRef}
+      className={cx(style.viewer, isFull && style.full, isFillScreen && style.fill, isIdle && style.idle)}
+      onMouseMove={isFull && isFillScreen ? handleIdle : undefined}
+    >
       <div className={style.display}>
         <div className={style.prev} onClick={handlePrev}>
           <IconChevront width="32" height="32" type="left" />
         </div>
-        <div className={style.page}>
+        <div className={cx(style.page, isFillScreen && !isFull && style.zoom)} onClick={isFillScreen && !isFull ? handleFull : undefined}>
           <ExImage src={pages[page]} />
         </div>
         <div className={style.next} onClick={handleNext}>
