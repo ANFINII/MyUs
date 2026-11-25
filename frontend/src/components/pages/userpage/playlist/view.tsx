@@ -14,7 +14,6 @@ import AvatarLink from 'components/parts/Avatar/Link'
 import Button from 'components/parts/Button'
 import ExImage from 'components/parts/ExImage'
 import IconArrow from 'components/parts/Icon/Arrow'
-import IconCaret from 'components/parts/Icon/Caret'
 import IconPlaylist from 'components/parts/Icon/Playlist'
 import Link from 'components/parts/Link'
 import ShareButton from 'components/widgets/ShareButton'
@@ -72,30 +71,41 @@ export default function UserPagePlaylist(props: Props): React.JSX.Element {
       </section>
 
       {audios.length > 0 ? (
-        <ul className={style.list}>
-          {audios.map((audio, index) => (
-            <li key={audio.ulid} className={cx(style.item, current?.ulid === audio.ulid && style.current)} onClick={() => handlePlay(index)}>
-              <span className={style.index}>{String(index + 1).padStart(3, '0')}</span>
-              <ExImage src={audio.image || audio.channel.avatar} className={style.item_thumbnail} />
-              <div className={style.item_text}>
-                <div className={style.item_title}>{audio.title}</div>
-                <div className={style.item_channel}>{audio.channel.name}</div>
-              </div>
-              <span className={style.read}>
-                <IconCaret size="14" />
-                {formatCount(audio.read)}
-              </span>
-              <time className={style.date}>{formatNumericDate(audio.publishAt)}</time>
-              <span className={style.duration}>{durations[audio.ulid]}</span>
-              <audio src={audio.audio} preload="metadata" onLoadedMetadata={(e) => handleDuration(audio.ulid, e)} hidden />
-              <span className={style.detail} onClick={handleStop}>
-                <Link href={`/media/audio/${audio.ulid}`} className={style.detail_link}>
-                  <IconArrow size="16" type="external" />
-                </Link>
-              </span>
-            </li>
-          ))}
-        </ul>
+        <div className={style.list}>
+          <div className={cx(style.row, style.list_header)}>
+            <span className={style.index}>#</span>
+            <span className={style.header_title}>{t('playlist.title')}</span>
+            <div className={style.columns}>
+              <span className={style.read}>{t('playlist.play')}</span>
+              <span className={style.date}>{t('playlist.publishDate')}</span>
+              <span className={style.duration}>{t('playlist.duration')}</span>
+              <span className={style.header_detail}>{t('playlist.detail')}</span>
+            </div>
+          </div>
+          <ul>
+            {audios.map((audio, index) => (
+              <li key={audio.ulid} className={cx(style.row, style.item, current?.ulid === audio.ulid && style.current)} onClick={() => handlePlay(index)}>
+                <span className={style.index}>{String(index + 1).padStart(3, '0')}</span>
+                <ExImage src={audio.image || audio.channel.avatar} className={style.item_thumbnail} />
+                <div className={style.item_text}>
+                  <div className={style.item_title}>{audio.title}</div>
+                  <div className={style.item_channel}>{audio.channel.name}</div>
+                </div>
+                <div className={style.columns}>
+                  <span className={style.read}>{formatCount(audio.read)}</span>
+                  <time className={style.date}>{formatNumericDate(audio.publishAt)}</time>
+                  <span className={style.duration}>{durations[audio.ulid]}</span>
+                  <span className={style.detail} onClick={handleStop}>
+                    <Link href={`/media/audio/${audio.ulid}`} className={style.detail_link}>
+                      <IconArrow size="16" type="external" />
+                    </Link>
+                  </span>
+                </div>
+                <audio src={audio.audio} preload="metadata" onLoadedMetadata={(e) => handleDuration(audio.ulid, e)} hidden />
+              </li>
+            ))}
+          </ul>
+        </div>
       ) : (
         <Empty content={t('playlist.emptyAudio')} />
       )}
