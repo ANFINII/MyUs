@@ -33,7 +33,7 @@ export default function UserPagePlaylist(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { current, play, playShuffle } = useAudioPlayer()
   const { toast, handleToast } = useToast()
-  const { formatTimeAgo } = useDatetime()
+  const { formatNumericDate } = useDatetime()
   const [durations, setDurations] = useState<Record<string, string>>({})
 
   const handleUserPage = () => router.push({ pathname: `/userpage/${author.ulid}`, query: { tab: UserPageTab.Playlist } })
@@ -79,15 +79,13 @@ export default function UserPagePlaylist(props: Props): React.JSX.Element {
               <ExImage src={audio.image || audio.channel.avatar} className={style.item_thumbnail} />
               <div className={style.item_text}>
                 <div className={style.item_title}>{audio.title}</div>
-                <div className={style.item_meta}>
-                  <span className={style.item_channel}>{audio.channel.name}</span>
-                  <span className={style.stat}>
-                    <IconCaret size="14" />
-                    {formatCount(audio.read)}
-                  </span>
-                  <time>{formatTimeAgo(audio.publishAt)}</time>
-                </div>
+                <div className={style.item_channel}>{audio.channel.name}</div>
               </div>
+              <span className={style.read}>
+                <IconCaret size="14" />
+                {formatCount(audio.read)}
+              </span>
+              <time className={style.date}>{formatNumericDate(audio.publishAt)}</time>
               <span className={style.duration}>{durations[audio.ulid]}</span>
               <audio src={audio.audio} preload="metadata" onLoadedMetadata={(e) => handleDuration(audio.ulid, e)} hidden />
               <span className={style.detail} onClick={handleStop}>
