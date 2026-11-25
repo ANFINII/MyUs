@@ -254,9 +254,7 @@ export enum AdvertiseStatus {
 
 export enum AdvertiseFormat {
   Image = 'Image',
-  Short = 'Short',
-  Long = 'Long',
-  Extended = 'Extended',
+  Video = 'Video',
 }
 
 export enum Region {

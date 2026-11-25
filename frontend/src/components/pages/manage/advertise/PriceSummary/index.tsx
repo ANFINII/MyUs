@@ -6,9 +6,7 @@ import style from './PriceSummary.module.scss'
 
 const formatKeys = {
   [AdvertiseFormat.Image]: 'manage.advertise.formatImage',
-  [AdvertiseFormat.Short]: 'manage.advertise.formatShort',
-  [AdvertiseFormat.Long]: 'manage.advertise.formatLong',
-  [AdvertiseFormat.Extended]: 'manage.advertise.formatExtended',
+  [AdvertiseFormat.Video]: 'manage.advertise.formatVideo',
 } as const
 
 interface Props {
