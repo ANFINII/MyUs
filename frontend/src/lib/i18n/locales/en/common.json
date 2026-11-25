@@ -399,7 +399,7 @@
       "open": "Sync lyrics",
       "hint": "Play the song, pick a line and press \"Record time\" to stamp it and move on. You can also type a time like 01:23.45 directly. \"Apply\" puts the lyrics back into the form; save to keep them",
       "apply": "Apply",
-    "remove": "Remove",
+      "remove": "Remove",
       "record": "Record time",
       "time": "Time (e.g. 01:23.45)",
       "placeholder": "Type lyrics",
@@ -1021,12 +1021,30 @@
         "p6": "After a refund, the buyer can no longer use the content. The earnings sent to the poster are also reversed."
       },
       "article8": {
-        "title": "Article 8. Disclaimer",
+        "title": "Article 8. Paid Chat",
+        "p1": "Users who have registered an account to receive earnings can make joining a chat paid. Whether you can do so depends on your plan.",
+        "p2": "The poster sets the price and the sales deadline. The chat cannot be bought after the deadline.",
+        "p3": "Buyers can join the chat until the end of its period. For a chat without a period, buyers can join for 30 days after buying.",
+        "p4": "At the time of payment, the sale price minus 15% is sent to the poster. The operator pays the payment processing fees.",
+        "p5": "Refunds are not accepted after purchase. However, we will refund it if you cannot join because of a defect."
+      },
+      "article9": {
+        "title": "Article 9. Site-wide Ads",
+        "p1": "Site-wide ads are paid ads shown across the Service. You can apply from the ads page in post management.",
+        "p2": "The price depends on the selected regions, the number of weeks, whether the ad has a video, and the number of people using the Service. It is shown on the application page.",
+        "p3": "You pay when you apply, and the ad starts running on the day you pay.",
+        "p4": "Within 3 days after the ad starts running, you can stop it. We refund the amount paid minus the days already used. No refund is given after 3 days.",
+        "p5": "The ad is shown to people in the selected regions. The number of impressions is not guaranteed.",
+        "p6": "Ads shall follow the prohibited acts in Article 4. The operator may stop an ad that violates them without notice, and no refund is given in that case.",
+        "p7": "The operator is not responsible for the content of the ad's link or for any dealings between the advertiser and people who see the ad."
+      },
+      "article10": {
+        "title": "Article 10. Disclaimer",
         "p1": "The operator is not responsible for the content of posts.",
         "p2": "The Service may be stopped without notice for maintenance, failures, and other reasons."
       },
-      "article9": {
-        "title": "Article 9. Changes and Governing Law",
+      "article11": {
+        "title": "Article 11. Changes and Governing Law",
         "p1": "The operator may change these Terms. Changed Terms take effect when they are posted on this page.",
         "p2": "These Terms shall be governed by and construed in accordance with the laws of Japan. The district court having jurisdiction over the operator's address shall have exclusive agreed jurisdiction as the court of first instance for any dispute concerning the Service."
       }
@@ -1096,7 +1114,7 @@
       },
       "price": {
         "label": "Price",
-        "content": "Prices of paid plans are shown on the plans page, and prices of paid content are shown on each content page. All prices include tax."
+        "content": "Prices of paid plans are shown on the plans page, prices of paid content and paid chats are shown on each page, and prices of site-wide ads are shown on the application page. All prices include tax."
       },
       "extraFee": {
         "label": "Additional fees",
@@ -1108,15 +1126,15 @@
       },
       "paymentTiming": {
         "label": "Payment timing",
-        "content": "Paid plans are charged when you subscribe and then renewed and charged automatically every month. Paid content is charged at the time of purchase."
+        "content": "Paid plans are charged when you subscribe and then renewed and charged automatically every month. Paid content and paid chats are charged at the time of purchase. Site-wide ads are charged when you apply."
       },
       "delivery": {
         "label": "Delivery",
-        "content": "Available immediately after payment is completed. It may take a moment to be reflected."
+        "content": "Available immediately after payment is completed. Site-wide ads start running on the day you pay. It may take a moment to be reflected."
       },
       "cancel": {
         "label": "Cancellation and refunds",
-        "content": "Paid plans can be canceled at any time and used until the end of the period you have paid for. No prorated refund is given. Due to the nature of digital content, paid content cannot be returned or refunded after purchase. However, if it cannot be used because of a defect, we will refund it after you contact us."
+        "content": "Paid plans can be canceled at any time and used until the end of the period you have paid for. No prorated refund is given. Due to the nature of digital content, paid content and paid chats cannot be returned or refunded after purchase. However, if they cannot be used because of a defect, we will refund them after you contact us. Site-wide ads can be stopped within 3 days after they start running, and we refund the amount paid minus the days already used. No refund is given after 3 days or when the ad is stopped for violating the Terms."
       },
       "environment": {
         "label": "System requirements",
