@@ -8,11 +8,12 @@ interface Props {
   title: string
   lead?: string
   isExpand?: boolean
+  action?: React.ReactNode
   children: React.ReactNode
 }
 
 export default function GuideSection(props: Props): React.JSX.Element {
-  const { id, eyebrow, title, lead, isExpand = false, children } = props
+  const { id, eyebrow, title, lead, isExpand = false, action, children } = props
 
   const { t } = useTranslation()
   const [isOpen, setIsOpen] = useState<boolean>(false)
@@ -35,6 +36,7 @@ export default function GuideSection(props: Props): React.JSX.Element {
           </h2>
           {lead && <p className={style.section_lead}>{lead}</p>}
         </div>
+        {action}
         {isExpand && (
           <button type="button" className={style.expand} onClick={handleExpand}>
             {isOpen ? t('menu.guide.collapse') : t('menu.guide.expand')}

@@ -689,15 +689,15 @@
           "longHires": "Post Hi-Res over 1 hour"
         },
         "description": {
-          "basic": "Comments, follows, likes, notifications, and more. Available on the Free plan too.",
-          "mediaPost": "Post videos, audio, blogs, comics, pictures, and chats. Available on the Free plan too.",
+          "basic": "Comments, follows, likes, notifications, and more.",
+          "mediaPost": "Post videos, audio, blogs, comics, pictures, and chats.",
           "videoUpload": "The maximum file size you can upload for one video.",
           "series": "Group posts of the same type in a channel into a series, so viewers can watch them in your order.",
           "playlist": "Collect your favorite audio into playlists and play them in a row. The Basic plan allows up to 2 playlists, and Standard and above have no limit.",
           "individualAds": "Create ads shown on your own posts. The number you can show depends on your plan.",
           "hideGlobalAds": "Site-wide ads and the ads played before videos are no longer shown.",
           "videoAdsOff": "On the Standard plan or higher, you can turn off the ads that play on each of your videos. On the Basic plan and below, this setting is not available, and ads play before the video and every 10 minutes.",
-          "paidContent": "Sell paid parts of blogs, comics, pictures, and Hi-Res audio. You need to register a payout account, and 15% of sales is charged as a system fee.",
+          "paidContent": "Sell Hi-Res audio, paid parts of blogs, comics, and pictures. You need to register a payout account, and 15% of sales is charged as a system fee.",
           "paidChat": "Open chats that require a paid ticket to join. Buyers can join until the chat's period ends. For chats without a period, buyers can join for 30 days after purchase. You decide when sales close. You need to register a payout account, and 15% of sales is charged as a system fee.",
           "longHires": "Also post and sell Hi-Res audio that is 1 hour or longer. On Standard, you can post only tracks under 1 hour."
         }
@@ -1085,7 +1085,7 @@
       "title": "User Guide",
       "eyebrow": "USER GUIDE",
       "heading": "MyUs User Guide",
-      "lead": "You write a song, and you want to draw its cover. You draw the cover, and you want to turn the story behind it into a comic. MyUs is a place to keep all of that creative work together in one channel. With video, audio, blogs, comics, pictures, and chat, you can share whatever you come up with, in the form it came to you.",
+      "lead": "Release your animated music video as a Video. Put the song on Audio so people can listen again and again. Write the behind-the-scenes story on a Blog, and unfold the story inside the MV as a Comic. Turn the best scene into a single illustration on Picture. Then talk through theories with your viewers on Chat. One work, six ways to enjoy it. With MyUs, all of it comes together in one channel!",
       "points": {
         "p1": "Six media in one place",
         "p2": "Connect stories with series",
@@ -1093,6 +1093,7 @@
       },
       "expand": "Expand all",
       "collapse": "Collapse all",
+      "toc": "Contents",
       "start": {
         "nav": "Getting started",
         "eyebrow": "GETTING STARTED",
@@ -1167,12 +1168,12 @@
           "lead": "Post songs and audiobooks. Playback continues in the mini player as you move between pages, and lyrics light up in time with the music.",
           "facts": {
             "f1": {
-              "value": "24bit",
-              "label": "Hi-res"
+              "value": "Up to 320kbps",
+              "label": "Played as MP3"
             },
             "f2": {
-              "value": "-14 LUFS",
-              "label": "Even loudness"
+              "value": "Hi-res",
+              "label": "Sold as 24-bit, 48–192 kHz"
             },
             "f3": {
               "value": "200",
@@ -1313,41 +1314,59 @@
       "collect": {
         "nav": "Collect",
         "eyebrow": "COLLECT",
-        "title": "Collect",
-        "lead": "Instead of scattering your works, group them so viewers can follow along easily.",
+        "title": "Organize your works",
+        "lead": "Organize and share your works with channels, series, and playlists.",
         "detail": "How to use and specs",
         "channel": {
           "who": "Creators",
           "title": "Channel",
-          "text": "Where your works live. You can have several channels and keep each activity separate.",
+          "text": "Keep a separate channel for each activity. Viewers can subscribe to channels they like.",
           "items": {
             "i1": "Your first channel is created when you sign up.",
             "i2": "Create new channels from My Page.",
             "i3": "Viewers can subscribe to channels they like."
-          }
+          },
+          "role": "Where your works live"
         },
         "series": {
           "who": "Creators, Basic and above",
           "title": "Series",
-          "text": "Group posts of the same type in a channel in the order you choose. Great for serialized comics or the songs on an album.",
+          "text": "Line up a serialized comic or the songs of an album in the order you choose. The next parts appear in order beside the detail page.",
           "items": {
             "i1": "On the Series page in Manage, you can create, rename, add posts, and reorder.",
             "i2": "A post can belong to only one series.",
             "i3": "Posts in the same series appear in order beside the detail page.",
             "i4": "Series also appear in the Series tab of your user page.",
             "i5": "Series you made stay visible after you cancel."
-          }
+          },
+          "role": "Connect what continues"
         },
         "playlist": {
           "who": "Viewers, Basic and above",
           "title": "Playlist",
-          "text": "Collect and arrange your favorite audio. Make it public to share it on your user page.",
+          "text": "Viewers collect their favorite audio and play it back to back. Make it public to show it on their user page.",
           "items": {
             "i1": "Add songs with the + on the audio detail page, or the + that appears when you hover over a card. You can create a new playlist on the spot.",
             "i2": "A playlist holds up to 200 songs. Each song can be added once.",
             "i3": "Play all to hear them in order in the mini player.",
             "i4": "Basic allows 2 playlists, and Standard and above have no limit.",
             "i5": "After you cancel, you can still view, play, and delete them."
+          },
+          "role": "Collect favorite songs"
+        },
+        "nest": {
+          "comic": "Series \"Seeds of Stars\"",
+          "album": "Album \"Morning Forest\"",
+          "episode": "Episode {{count}}",
+          "track": "Track {{count}}",
+          "single": "Standalone work",
+          "collector": "Collected by viewers",
+          "note": "Songs from other people's channels can be gathered into one and played in a row.",
+          "tracks": {
+            "t1": "Song of the Aurora",
+            "t2": "Song of the Pug",
+            "t3": "Song of the Husky",
+            "t4": "Song of Yosemite"
           }
         }
       },
@@ -1356,7 +1375,7 @@
         "eyebrow": "SUPPORT",
         "title": "Turn love into strength for creators",
         "lead": "Offer ways for fans to enjoy your work more deeply, right on the work's page without going to another site. The support you receive helps you make your next work.",
-        "share": "The share of support that goes to the creator. MyUs covers the card processing fees.",
+        "share": "85% of every support goes to the creator. MyUs covers the card processing fees, so nothing more is taken out.",
         "creator": "Creator 85%",
         "platform": "MyUs 15%",
         "table": {
@@ -1369,27 +1388,27 @@
           "blog": {
             "what": "The rest of an article",
             "can": "Read the paid part",
-            "price": "¥300–50,000 or $3.00–500.00"
+            "price": "¥300–50,000"
           },
           "hires": {
             "what": "Hi-res audio",
             "can": "Download a 24bit FLAC",
-            "price": "¥300–5,000 or $3.00–50.00"
+            "price": "¥300–5,000"
           },
           "comic": {
             "what": "All comic pages",
             "can": "Read past the preview",
-            "price": "¥300–5,000 or $3.00–50.00"
+            "price": "¥300–5,000"
           },
           "picture": {
             "what": "Original images",
             "can": "Download all images",
-            "price": "¥300–5,000 or $3.00–50.00"
+            "price": "¥300–5,000"
           },
           "chat": {
             "what": "Joining a chat",
             "can": "Join until the period ends, or 30 days if there is none",
-            "price": "Set by the creator"
+            "price": "¥500–200,000"
           }
         },
         "begin": {
@@ -1403,7 +1422,7 @@
         "currency": {
           "title": "Currency and prices",
           "items": {
-            "i1": "The currency depends on the country or region in your profile. Japan uses yen, and everywhere else uses US dollars.",
+            "i1": "Prices are set in yen. Buyers outside Japan see the amount converted into their local currency at the current exchange rate on the payment screen, and pay in that currency. The conversion fee is included in their payment.",
             "i2": "If you downgrade your plan, works that already have a price stay available."
           }
         },
@@ -1413,6 +1432,12 @@
             "i1": "If even one person has a work, you can't make it free or delete it. This keeps it available to the people who have it.",
             "i2": "For pictures, the creator decides whether supporters may use them commercially."
           }
+        },
+        "advertise": {
+          "title": "Running a site-wide ad",
+          "text": "Anyone can apply for a site-wide ad, whatever their plan. It appears across the site and before videos, and is shown more often to people in the categories and regions you choose.",
+          "price": "From ¥300 per week, based on the number of active users, the number of weeks, and the video length.",
+          "note": "The fee for a site-wide ad is paid to MyUs and is separate from the 85% that creators receive."
         }
       },
       "connect": {
@@ -1451,8 +1476,14 @@
         "nav": "Plans",
         "eyebrow": "PLANS",
         "title": "Plans",
-        "lead": "Basic features such as posting, comments, and follows are available on the Free plan.",
-        "note": "See the monthly price in your currency on the plans page. Paid plans renew automatically every month, and you can cancel anytime."
+        "lead": "Basic features such as posting, comments, and follows are available on the Free plan. Paid plans renew automatically every month, and you can cancel anytime. From outside Japan, you pay in your local currency at the current exchange rate.",
+        "groups": {
+          "post": "Posting",
+          "advertise": "Ads",
+          "sale": "Selling"
+        },
+        "link": "See monthly prices on the plans page",
+        "groupDetail": "About {{group}} features"
       },
       "faq": {
         "nav": "FAQ",
