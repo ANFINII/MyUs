@@ -2,7 +2,6 @@ import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { AdvertiseIn, AdvertiseList, AdvertisePrice } from 'types/internal/advertise'
-import { Category } from 'types/internal/category'
 import { postAdvertiseCreate } from 'api/internal/manage/create'
 import { getPaymentAdvertisePrice, postPaymentAdvertiseCheckout } from 'api/internal/payment'
 import { AdvertiseFormat, AdvertiseType, FetchError, Region } from 'utils/constants/enum'
@@ -24,17 +23,16 @@ import ToggleCard from 'components/parts/Input/ToggleCard'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import PriceSummary from '../PriceSummary'
-import TargetSelect from '../TargetSelect'
+import RegionSelect from '../RegionSelect'
 import TypeSelect from '../TypeSelect'
 
 interface Props {
   advertises: AdvertiseList
   price: AdvertisePrice
-  categories: Category[]
 }
 
 export default function AdvertiseCreate(props: Props): React.JSX.Element {
-  const { advertises, price, categories } = props
+  const { advertises, price } = props
 
   const isOneLimit = advertises.items.filter((a) => a.type === AdvertiseType.One).length >= ADVERTISE_LIMIT
 
@@ -43,7 +41,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const { toast, handleToast } = useToast()
-  const [values, setValues] = useState<AdvertiseIn>({ title: '', url: '', content: '', publish: true, type: isOneLimit ? AdvertiseType.All : AdvertiseType.One, weeks: ADVERTISE_PRICE_PARAMS.weeks, categoryUlids: [], regions: [], period: '' })
+  const [values, setValues] = useState<AdvertiseIn>({ title: '', url: '', content: '', publish: true, type: isOneLimit ? AdvertiseType.All : AdvertiseType.One, weeks: ADVERTISE_PRICE_PARAMS.weeks, regions: ADVERTISE_PRICE_PARAMS.regions, period: '' })
   const [format, setFormat] = useState<AdvertiseFormat>(AdvertiseFormat.Image)
   const [duration, setDuration] = useState<number>(0)
   const [estimate, setEstimate] = useState<AdvertisePrice>(price)
@@ -52,8 +50,8 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const isVideoLong = values.video !== undefined && isAdvertiseVideoLong(duration)
   const weekOptions = ADVERTISE_WEEKS.map((weeks) => ({ label: t('manage.advertise.weeksOption', { count: weeks }), value: String(weeks) }))
 
-  const handlePrice = async (weeks: number, format: AdvertiseFormat) => {
-    const ret = await getPaymentAdvertisePrice({ weeks, format })
+  const handlePrice = async (weeks: number, format: AdvertiseFormat, regions: Region[]) => {
+    const ret = await getPaymentAdvertisePrice({ weeks, format, regions })
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Get), true)
       return
@@ -67,18 +65,21 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handlePeriod = (period: string) => setValues({ ...values, period })
   const handleImage = (file: File) => setValues({ ...values, image: file })
-  const handleCategories = (categoryUlids: string[]) => setValues({ ...values, categoryUlids })
-  const handleRegions = (regions: Region[]) => setValues({ ...values, regions })
 
   const handleType = async (type: AdvertiseType) => {
     setValues({ ...values, type })
-    if (type === AdvertiseType.All && !isAdvertiseVideoLong(duration)) await handlePrice(values.weeks, format)
+    if (type === AdvertiseType.All && !isAdvertiseVideoLong(duration)) await handlePrice(values.weeks, format, values.regions)
   }
 
   const handleWeeks = async (e: ChangeEvent<HTMLSelectElement>) => {
     const weeks = Number(e.target.value)
     setValues({ ...values, weeks })
-    await handlePrice(weeks, format)
+    await handlePrice(weeks, format, values.regions)
+  }
+
+  const handleRegions = async (regions: Region[]) => {
+    setValues({ ...values, regions })
+    await handlePrice(values.weeks, format, regions)
   }
 
   const handleVideo = async (file: File) => {
@@ -87,7 +88,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
     const nextFormat = advertiseFormat(nextDuration)
     setDuration(nextDuration)
     setFormat(nextFormat)
-    if (isAll && !isAdvertiseVideoLong(nextDuration)) await handlePrice(values.weeks, nextFormat)
+    if (isAll && !isAdvertiseVideoLong(nextDuration)) await handlePrice(values.weeks, nextFormat, values.regions)
   }
 
   const handleForm = async () => {
@@ -138,7 +139,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
           <InputFile label={t('manage.advertise.video')} accept="video/*" error={isVideoLong ? t('error.advertiseVideoLength') : undefined} onChange={handleVideo} />
           {isAll ? (
             <>
-              <TargetSelect categories={categories} categoryUlids={values.categoryUlids} regions={values.regions} onCategories={handleCategories} onRegions={handleRegions} />
+              <RegionSelect regions={values.regions} onChange={handleRegions} />
               <SelectBox label={t('manage.advertise.weeks')} name="weeks" value={String(values.weeks)} options={weekOptions} onChange={handleWeeks} />
               <PriceSummary
                 weeks={values.weeks}

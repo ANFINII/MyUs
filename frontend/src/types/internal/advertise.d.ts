@@ -9,7 +9,6 @@ export interface AdvertiseIn {
   publish: boolean
   type: AdvertiseType
   weeks: number
-  categoryUlids: string[]
   regions: Region[]
   period?: string
   image?: File
@@ -21,7 +20,6 @@ export interface AdvertiseUpdateIn {
   url: string
   content: string
   publish: boolean
-  categoryUlids: string[]
   regions: Region[]
   period?: string
   image?: File
@@ -43,7 +41,6 @@ export interface Advertise {
   publish: boolean
   created: Date
   updated: Date
-  categoryUlids: string[]
   regions: Region[]
   price: Money
   period?: string
@@ -65,6 +62,7 @@ export interface AdvertiseSearchParams {
 export interface AdvertisePriceParams {
   weeks: number
   format: AdvertiseFormat
+  regions: Region[]
 }
 
 export interface AdvertisePrice {

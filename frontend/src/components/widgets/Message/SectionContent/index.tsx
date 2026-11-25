@@ -88,7 +88,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
           <MediaDescription content={content} isExpand={isContentExpand} className={style.content_detail} onExpand={onContentExpand} />
         </div>
         <div className={style.right}>
-          <Advertise userUlid={channel.ownerUlid} channelName={channel.name} categoryUlid={detail.categoryUlid} isLarge />
+          <Advertise userUlid={channel.ownerUlid} channelName={channel.name} isLarge />
           <MediaDetailSeries series={series} ulid={ulid} mediaPath={MediaPath.Chat} className={style.series} />
         </div>
       </div>
