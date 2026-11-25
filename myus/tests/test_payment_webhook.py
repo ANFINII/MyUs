@@ -108,7 +108,7 @@ def make_advertise(author: User) -> Advertise:
         content="広告",
         type=AdvertiseType.ALL,
         status=AdvertiseStatus.PENDING,
-        format=AdvertiseFormat.LONG,
+        format=AdvertiseFormat.VIDEO,
         weeks=2,
         price=600,
         currency=Currency.JPY,

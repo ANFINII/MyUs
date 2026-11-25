@@ -13,6 +13,4 @@ class AdvertiseStatus(str, Enum):
 
 class AdvertiseFormat(str, Enum):
     IMAGE = "Image"
-    SHORT = "Short"
-    LONG = "Long"
-    EXTENDED = "Extended"
+    VIDEO = "Video"
