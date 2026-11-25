@@ -9,7 +9,7 @@ class UserPageOut(BaseModel):
     banner: str
     nickname: str
     email: str
-    introduction: str
+    bio: str
     measurement_id: str
     date_joined: datetime
     follower_count: int

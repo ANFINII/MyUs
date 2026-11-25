@@ -46,7 +46,7 @@ class ProfileData:
 class MyPageData:
     banner: str
     email: str
-    introduction: str
+    bio: str
     follower_count: int
     following_count: int
     measurement_id: str

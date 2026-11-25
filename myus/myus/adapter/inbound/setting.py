@@ -130,7 +130,7 @@ class SettingMyPageAPI:
             ulid=user_data.user.ulid,
             nickname=user_data.user.nickname,
             email=mypage.email,
-            introduction=mypage.introduction,
+            bio=mypage.bio,
             follower_count=mypage.follower_count,
             following_count=mypage.following_count,
             measurement_id=mypage.measurement_id,

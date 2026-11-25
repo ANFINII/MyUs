@@ -60,7 +60,7 @@ def mypage_data(mypage: MyPage) -> MyPageData:
     return MyPageData(
         banner=mypage.banner.name or "",
         email=mypage.email,
-        introduction=mypage.introduction,
+        bio=mypage.bio,
         follower_count=mypage.follower_count,
         following_count=mypage.following_count,
         measurement_id=mypage.measurement_id,
@@ -135,7 +135,7 @@ def marshal_mypage_data(user: User, data: UserAllData) -> MyPage:
         user=user,
         banner=mypage.banner,
         email=mypage.email,
-        introduction=mypage.introduction,
+        bio=mypage.bio,
         follower_count=mypage.follower_count,
         following_count=mypage.following_count,
         measurement_id=mypage.measurement_id,

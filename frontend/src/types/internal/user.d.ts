@@ -73,21 +73,21 @@ export interface MypageOut {
   plan: string
   planStartDate?: string
   planEndDate?: string
-  introduction: string
+  bio: string
 }
 
 export interface MypageIn {
   bannerFile?: File
   email: string
   measurementId: string
-  introduction: string
+  bio: string
 }
 
 export interface Follow {
   avatar: string
   ulid: string
   nickname: string
-  introduction: string
+  bio: string
   followerCount: number
   followingCount: number
 }

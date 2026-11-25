@@ -17,7 +17,7 @@ PROFILE_FIELDS = [
     "last_name", "first_name", "birthday", "gender", "phone",
     "country", "postal_code", "prefecture", "city", "street",
 ]
-MYPAGE_FIELDS = ["banner", "email", "introduction", "measurement_id"]
+MYPAGE_FIELDS = ["banner", "email", "bio", "measurement_id"]
 CUSTOM_FIELDS = ["is_advertise", "bar_color", "player_color"]
 NOTIFICATION_FIELDS = [
     "is_video", "is_audio", "is_blog", "is_comic", "is_picture",

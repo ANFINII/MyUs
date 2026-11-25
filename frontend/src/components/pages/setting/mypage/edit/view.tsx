@@ -162,8 +162,8 @@ export default function SettingMyPageEdit(props: Props): React.JSX.Element {
         <TableRow label={t('setting.mypage.measurementId')}>
           <Input name="measurementId" value={mypageValues.measurementId} placeholder="G-XXXXXXXXXX" maxLength={20} onChange={handleMypageInput} />
         </TableRow>
-        <TableRow label={t('setting.mypage.introduction')}>
-          <Textarea name="introduction" defaultValue={mypageValues.introduction} onChange={handleMypageText} />
+        <TableRow label={t('setting.mypage.bio')}>
+          <Textarea name="bio" defaultValue={mypageValues.bio} onChange={handleMypageText} />
         </TableRow>
       </Table>
 

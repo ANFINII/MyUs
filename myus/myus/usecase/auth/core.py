@@ -197,7 +197,7 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
         mypage=MyPageData(
             banner="",
             email="",
-            introduction="",
+            bio="",
             follower_count=0,
             following_count=0,
             measurement_id="",

@@ -77,7 +77,7 @@ class SettingProfileDTO:
 class SettingMyPageDTO:
     email: str
     measurement_id: str
-    introduction: str
+    bio: str
 
 
 @dataclass(frozen=True, slots=True)

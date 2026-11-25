@@ -567,7 +567,7 @@
       "followers": "フォロワー数",
       "plan": "料金プラン",
       "measurementId": "GA4 測定ID",
-      "introduction": "自己紹介",
+      "bio": "自己紹介",
       "createChannel": "チャンネル作成",
       "avatar": "アバター",
       "avatarImage": "アバター画像",
@@ -1579,7 +1579,7 @@
       "ownerInfo": "オーナー情報",
       "email": "メール",
       "joined": "登録日",
-      "introduction": "自己紹介",
+      "bio": "自己紹介",
       "channelInfo": "チャンネル情報",
       "subscriber": "登録者数 {{count}}",
       "description": "説明"
