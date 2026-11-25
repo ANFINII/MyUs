@@ -3,7 +3,9 @@
     position: relative;
     width: 100%;
     padding-top: 16%;
+    margin: 0;
     border-radius: 15px;
+    background: rgb(200, 215, 240);
     overflow: hidden;
 
     img {
@@ -16,69 +18,130 @@
     }
   }
 
-  .author {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    margin: 10px;
+  .profile {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 15px;
+    padding: 0 10px;
+    margin-top: 15px;
 
     .avatar {
-      flex-shrink: 0;
+      position: relative;
       width: 80px;
       height: 80px;
+      object-fit: cover;
       border-radius: 50%;
       background: rgb(200, 200, 200);
     }
 
     .author_info {
+      min-width: 0;
+    }
+
+    .nickname {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 700;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .count {
       display: flex;
-      flex-direction: column;
-
-      .nickname {
-        height: 30px;
-        margin-top: 2px;
-        font-size: 20px;
-        white-space: nowrap;
-      }
-
-      .follower,
-      .following {
-        height: 22px;
-        font-size: 14px;
-        white-space: nowrap;
-      }
+      flex-wrap: wrap;
+      gap: 4px 15px;
+      font-size: 13px;
+      color: rgb(110, 110, 110);
     }
 
     .follow_button {
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-
       button {
         width: 122px;
-        margin-top: 4px;
       }
     }
   }
 
-  .hr {
-    margin: 0 0 16px 0;
+  .description {
+    margin: 15px 10px 0;
+  }
+
+  .sticky {
+    position: sticky;
+    top: -20px;
+    margin: 15px 0 20px;
+    border-bottom: 1px solid rgb(230, 230, 230);
+    background: rgb(255, 255, 255);
+    z-index: 10;
+  }
+
+  .channel_bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-top: 1px solid rgb(240, 240, 240);
+
+    .channel_label {
+      flex-shrink: 0;
+      font-size: 12px;
+      color: rgb(120, 120, 120);
+    }
+
+    .channels {
+      display: flex;
+      gap: 6px;
+      min-width: 0;
+      scrollbar-width: none;
+      overflow-x: auto;
+
+      a {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+        height: 30px;
+        padding: 0 12px 0 3px;
+        font-size: 13px;
+        white-space: nowrap;
+        color: rgb(60, 60, 60);
+        border: 1px solid rgb(220, 220, 220);
+        border-radius: 15px;
+        cursor: pointer;
+
+        &.active {
+          color: rgb(255, 255, 255);
+          border-color: rgb(40, 45, 60);
+          background: rgb(40, 45, 60);
+        }
+      }
+
+      .channel_avatar {
+        width: 22px;
+        height: 22px;
+        object-fit: cover;
+        border-radius: 50%;
+        background: rgb(200, 215, 240);
+      }
+    }
   }
 }
 
-.channel {
-  flex-shrink: 0;
-  width: 200px;
-  margin: 10px;
-}
-
 .information {
-  .section {
-    margin-bottom: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+
+  .info_card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid rgb(230, 230, 230);
+    border-radius: 10px;
 
     h2 {
-      margin-bottom: 12px;
-      font-size: 18px;
+      margin: 0 0 10px;
+      font-size: 16px;
     }
   }
 
@@ -86,12 +149,12 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    margin: 12px 0;
+    margin: 5px 0 10px;
 
-    .channel_avatar {
+    .channel_info_avatar {
       flex-shrink: 0;
-      width: 64px;
-      height: 64px;
+      width: 50px;
+      height: 50px;
       object-fit: cover;
       border-radius: 50%;
       background: rgb(200, 200, 200);
@@ -102,26 +165,87 @@
       flex-direction: column;
 
       .channel_name {
-        font-size: 16px;
+        font-size: 15px;
+        font-weight: 600;
       }
 
       .channel_count {
-        font-size: 14px;
-        color: rgb(100, 100, 100);
+        font-size: 13px;
+        color: rgb(120, 120, 120);
       }
     }
   }
 
-  .info_label {
-    margin: 24px 0 8px 0;
-  }
-
-  .info_content {
+  .info_list {
     margin: 0;
+
+    div {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid rgb(240, 240, 240);
+    }
+
+    dt {
+      font-size: 13px;
+      color: rgb(120, 120, 120);
+    }
+
+    dd {
+      min-width: 0;
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+@media screen and (max-width: 668px) {
+  .userpage {
+    .banner {
+      width: auto;
+      padding-top: 33%;
+      margin: -12px -12px 0;
+      border-radius: 0;
+    }
+
+    .profile {
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 0;
+      margin-top: -35px;
+
+      .avatar {
+        grid-column: 1 / -1;
+        width: 70px;
+        height: 70px;
+        border: 3px solid rgb(255, 255, 255);
+      }
+    }
+
+    .description {
+      margin: 12px 0 0;
+    }
+
+    .sticky {
+      top: -12px;
+      margin: 12px -12px 15px;
+    }
+
+    .channel_bar {
+      padding: 8px 12px;
+    }
   }
 
-  .info_item {
-    margin: 4px 0;
-    font-size: 14px;
+  .information {
+    grid-template-columns: 1fr;
+    gap: 15px;
+
+    .info_card {
+      padding: 15px;
+    }
   }
 }

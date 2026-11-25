@@ -4,6 +4,7 @@ import style from './Tabs.module.scss'
 interface TabItem<T extends string> {
   key: T
   label: string
+  icon?: React.ReactNode
 }
 
 interface Props<T extends string> {
@@ -15,11 +16,13 @@ interface Props<T extends string> {
 export default function Tabs<T extends string>(props: Props<T>): React.JSX.Element {
   const { items, selected, onSelect } = props
 
+  const isIcon = items.some((item) => item.icon)
+
   return (
-    <div className={style.tabs}>
+    <div className={cx(style.tabs, isIcon && style.icon)}>
       {items.map((item) => (
-        <a key={item.key} className={cx(selected === item.key && style.active)} onClick={() => onSelect(item.key)}>
-          {item.label}
+        <a key={item.key} title={item.label} aria-label={item.label} className={cx(selected === item.key && style.active)} onClick={() => onSelect(item.key)}>
+          {item.icon ?? item.label}
         </a>
       ))}
     </div>

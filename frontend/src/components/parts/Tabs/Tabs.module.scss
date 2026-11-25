@@ -11,6 +11,7 @@
     padding: 0 24px;
     font-size: 14px;
     text-decoration: none;
+    white-space: nowrap;
     color: rgb(150, 150, 150);
     border-bottom: 2px solid transparent;
     transition: all 20ms 0s ease;
@@ -24,6 +25,37 @@
     &.active {
       color: rgb(50, 50, 50);
       border-bottom: 2px solid rgb(40, 130, 255);
+    }
+  }
+
+  &.icon {
+    a {
+      height: auto;
+      padding: 10px 30px 8px;
+
+      &.active {
+        color: rgb(40, 130, 255);
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 668px) {
+  .tabs {
+    justify-content: flex-start;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    a {
+      flex: 1 0 auto;
+      padding: 0 10px;
+    }
+
+    &.icon {
+      a {
+        padding: 10px 0 8px;
+      }
     }
   }
 }
