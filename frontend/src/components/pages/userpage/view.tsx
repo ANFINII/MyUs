@@ -8,7 +8,7 @@ import { Playlist } from 'types/internal/playlist'
 import { ChannelSeries } from 'types/internal/series'
 import { UserPage, UserPageMedia } from 'types/internal/userpage'
 import { postFollow } from 'api/internal/user'
-import { FetchError, MediaType } from 'utils/constants/enum'
+import { FetchError, MediaType, UserPageTab } from 'utils/constants/enum'
 import { mediaCount } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { useRouter } from 'components/hooks/useRouter'
@@ -37,14 +37,6 @@ import FollowDeleteModal from 'components/widgets/Modal/FollowDelete'
 import Empty from 'components/widgets/Status/Empty'
 import style from './UserPage.module.scss'
 
-const enum TabKey {
-  Info = 'info',
-  Posts = 'posts',
-  Series = 'series',
-  Playlist = 'playlist',
-  Advertise = 'advertise',
-}
-
 interface Props {
   userPage: UserPage
   ulid: string
@@ -67,31 +59,31 @@ export default function Userpage(props: Props): React.JSX.Element {
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isContentView, setIsContentView] = useState<boolean>(false)
   const [isFollow, setIsFollow] = useState<boolean>(userPage.isFollow)
-  const [selectedTab, setSelectedTab] = useState<TabKey>(search.name ? TabKey.Posts : TabKey.Info)
   const [followerCount, setFollowerCount] = useState<number>(userPage.followerCount)
 
   const isSelf = user.isActive && user.nickname === nickname
+  const selectedTab = Object.values(UserPageTab).find((value) => value === router.query.tab) ?? (search.name ? UserPageTab.Posts : UserPageTab.Info)
+  const isChannelTab = [UserPageTab.Info, UserPageTab.Posts, UserPageTab.Series].includes(selectedTab)
   const formattedDate = new Date(dateJoined).toLocaleDateString(i18n.language, { year: 'numeric', month: 'long', day: 'numeric' })
-  const isChannelTab = [TabKey.Info, TabKey.Posts, TabKey.Series].includes(selectedTab)
   const selectedChannel = channels.find((c) => c.ulid === channelUlid)
   const seriesGroups = Object.values(MediaType)
     .map((mediaType) => ({ mediaType, items: series.filter((s) => s.mediaType === mediaType) }))
     .filter((group) => group.items.length > 0)
 
   const tabItems = [
-    { key: TabKey.Info, label: t('media.userpage.info'), icon: <IconInfo size="22" type="line" /> },
-    { key: TabKey.Posts, label: t('media.userpage.posts'), icon: <IconGrid size="22" /> },
-    { key: TabKey.Series, label: t('media.userpage.series'), icon: <IconList size="22" /> },
-    { key: TabKey.Playlist, label: t('media.userpage.playlist'), icon: <IconPlaylist size="22" /> },
-    { key: TabKey.Advertise, label: t('media.userpage.advertise'), icon: <IconAdvertise size="22" /> },
+    { key: UserPageTab.Info, label: t('media.userpage.info'), icon: <IconInfo size="22" type="line" /> },
+    { key: UserPageTab.Posts, label: t('media.userpage.posts'), icon: <IconGrid size="22" /> },
+    { key: UserPageTab.Series, label: t('media.userpage.series'), icon: <IconList size="22" /> },
+    { key: UserPageTab.Playlist, label: t('media.userpage.playlist'), icon: <IconPlaylist size="22" /> },
+    { key: UserPageTab.Advertise, label: t('media.userpage.advertise'), icon: <IconAdvertise size="22" /> },
   ]
 
-  const tabSearch: Record<TabKey, Search | undefined> = {
-    [TabKey.Info]: undefined,
-    [TabKey.Posts]: search,
-    [TabKey.Series]: undefined,
-    [TabKey.Playlist]: undefined,
-    [TabKey.Advertise]: { ...search, count: advertises.length },
+  const tabSearch: Record<UserPageTab, Search | undefined> = {
+    [UserPageTab.Info]: undefined,
+    [UserPageTab.Posts]: search,
+    [UserPageTab.Series]: undefined,
+    [UserPageTab.Playlist]: undefined,
+    [UserPageTab.Advertise]: { ...search, count: advertises.length },
   }
 
   const handleModal = () => setIsModal(!isModal)
@@ -114,8 +106,8 @@ export default function Userpage(props: Props): React.JSX.Element {
     if (isModal) handleModal()
   }
 
-  const handleTab = (key: TabKey) => {
-    setSelectedTab(key)
+  const handleTab = (key: UserPageTab) => {
+    router.replace({ pathname: `/userpage/${ulid}`, query: { search: router.query.search, channel: router.query.channel, tab: key } })
     trackUserPageEvent('select_content', { contentType: 'tab', itemId: key })
   }
 
@@ -128,7 +120,7 @@ export default function Userpage(props: Props): React.JSX.Element {
 
   const handleChannel = (value: string) => {
     trackUserPageEvent('select_content', { contentType: 'channel', itemId: value })
-    router.replace({ pathname: `/userpage/${ulid}`, query: { channel: value } })
+    router.replace({ pathname: `/userpage/${ulid}`, query: { channel: value, tab: router.query.tab } })
   }
 
   return (
@@ -174,7 +166,7 @@ export default function Userpage(props: Props): React.JSX.Element {
       </div>
 
       <div onClick={handleContentClick}>
-        {selectedTab === TabKey.Info && (
+        {selectedTab === UserPageTab.Info && (
           <div className={style.information}>
             <section className={style.info_card}>
               <h2>{t('media.userpage.ownerInfo')}</h2>
@@ -215,9 +207,9 @@ export default function Userpage(props: Props): React.JSX.Element {
           </div>
         )}
 
-        {selectedTab === TabKey.Posts && <MediaIndexList media={media} />}
+        {selectedTab === UserPageTab.Posts && <MediaIndexList media={media} />}
 
-        {selectedTab === TabKey.Series &&
+        {selectedTab === UserPageTab.Series &&
           (seriesGroups.length === 0 ? (
             <Empty content={t('media.userpage.seriesEmpty')} />
           ) : (
@@ -233,10 +225,10 @@ export default function Userpage(props: Props): React.JSX.Element {
             ))
           ))}
 
-        {selectedTab === TabKey.Playlist &&
+        {selectedTab === UserPageTab.Playlist &&
           (playlists.length === 0 ? <Empty content={t('media.userpage.playlistEmpty')} /> : <CardList items={playlists} Content={PlaylistCard} />)}
 
-        {selectedTab === TabKey.Advertise &&
+        {selectedTab === UserPageTab.Advertise &&
           (advertises.length === 0 ? (
             <Empty content={t('media.userpage.advertiseEmpty')} />
           ) : (
