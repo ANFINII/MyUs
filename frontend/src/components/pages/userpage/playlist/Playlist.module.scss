@@ -124,8 +124,32 @@
     font-size: 14px;
   }
 
-  .item_channel {
+  .item_meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-size: 12px;
+    white-space: nowrap;
+    color: rgb(120, 120, 120);
+  }
+
+  .item_channel {
+    min-width: 0;
+  }
+
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .duration {
+    flex-shrink: 0;
+    width: 50px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
     color: rgb(120, 120, 120);
   }
 
