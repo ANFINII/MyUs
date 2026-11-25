@@ -88,7 +88,6 @@
     flex-shrink: 0;
   }
 
-  .duration,
   .read,
   .date {
     flex-shrink: 0;
@@ -96,11 +95,6 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     color: rgb(120, 120, 120);
-  }
-
-  .duration {
-    width: 40px;
-    text-align: right;
   }
 
   .read {
