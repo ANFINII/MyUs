@@ -114,14 +114,14 @@ export default function ManageVideos(props: Props): React.JSX.Element {
       cell: (v) => v.viewCount,
     },
     {
-      key: 'like',
+      key: 'likeCount',
       header: t('manage.table.like'),
       align: 'right',
       sortable: true,
-      sortValue: (v) => v.like,
+      sortValue: (v) => v.likeCount,
       className: style.normal,
       cellClass: style.number,
-      cell: (v) => v.like,
+      cell: (v) => v.likeCount,
     },
     {
       key: 'detail',

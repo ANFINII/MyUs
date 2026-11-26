@@ -13,7 +13,7 @@ interface Props {
     title: string
     content: string
     viewCount: number
-    like: number
+    likeCount: number
     publishedAt: Date
     comments: Comment[]
     hashtags: Hashtag[]

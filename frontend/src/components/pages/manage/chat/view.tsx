@@ -110,14 +110,14 @@ export default function ManageChats(props: Props): React.JSX.Element {
       cell: (c) => c.joined,
     },
     {
-      key: 'like',
+      key: 'likeCount',
       header: t('manage.table.like'),
       align: 'right',
       sortable: true,
-      sortValue: (c) => c.like,
+      sortValue: (c) => c.likeCount,
       className: style.normal,
       cellClass: style.number,
-      cell: (c) => c.like,
+      cell: (c) => c.likeCount,
     },
     {
       key: 'detail',

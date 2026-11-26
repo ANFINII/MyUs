@@ -114,14 +114,14 @@ export default function ManageAudios(props: Props): React.JSX.Element {
       cell: (m) => m.viewCount,
     },
     {
-      key: 'like',
+      key: 'likeCount',
       header: t('manage.table.like'),
       align: 'right',
       sortable: true,
-      sortValue: (m) => m.like,
+      sortValue: (m) => m.likeCount,
       className: style.normal,
       cellClass: style.number,
-      cell: (m) => m.like,
+      cell: (m) => m.likeCount,
     },
     {
       key: 'detail',

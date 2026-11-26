@@ -20,7 +20,7 @@ def convert_data(obj: Audio) -> AudioData:
         gain=obj.gain,
         encode_status=EncodeStatus(obj.encode_status),
         view_count=obj.view_count,
-        like=obj.like_count,
+        like_count=obj.like_count,
         category_ulid=category.ulid if category is not None else "",
         is_published=obj.is_published,
         published_at=obj.published_at,
