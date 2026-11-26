@@ -6,7 +6,7 @@ from .data import PaymentSellerData
 
 
 class SortType(Enum):
-    CREATED = auto()
+    CREATED_AT = auto()
 
 
 @dataclass(frozen=True, slots=True)
@@ -18,7 +18,7 @@ class FilterOption:
 @dataclass(frozen=True, slots=True)
 class SortOption:
     is_asc: bool = True
-    sort_type: SortType = SortType.CREATED
+    sort_type: SortType = SortType.CREATED_AT
 
 
 @dataclass(frozen=True, slots=True)

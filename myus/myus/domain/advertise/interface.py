@@ -12,7 +12,7 @@ ADVERTISE_PAGE_SIZE = 50
 
 class SortType(Enum):
     ID = auto()
-    CREATED = auto()
+    CREATED_AT = auto()
 
 
 @dataclass(frozen=True, slots=True)

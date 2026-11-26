@@ -41,11 +41,11 @@ class MediaOut(BaseModel):
     content: str
     read: int
     like: int
+    category_ulid: str
     is_published: bool
     published_at: datetime
-    created: datetime
-    updated: datetime
-    category_ulid: str
+    created_at: datetime
+    updated_at: datetime
     channel: ChannelOut
 
 
@@ -57,8 +57,8 @@ class MediaDetailOut(BaseModel):
     like: int
     is_published: bool
     published_at: datetime
-    created: datetime
-    updated: datetime
+    created_at: datetime
+    updated_at: datetime
     channel: ChannelOut
     mediaUser: MediaUserOut
     hashtags: list[HashtagOut]

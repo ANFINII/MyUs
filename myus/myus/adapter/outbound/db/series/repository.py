@@ -10,7 +10,7 @@ from ._convert import convert_data, marshal_data
 from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
-SERIES_FIELDS = ["channel_id", "media_type", "title", "updated"]
+SERIES_FIELDS = ["channel_id", "media_type", "title", "updated_at"]
 
 
 class SeriesRepository(SeriesInterface):

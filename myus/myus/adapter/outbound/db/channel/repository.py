@@ -8,7 +8,7 @@ from ._convert import convert_data, marshal_data
 from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
-CHANNEL_FIELDS = ["owner_id", "avatar", "name", "description", "is_default", "updated"]
+CHANNEL_FIELDS = ["owner_id", "avatar", "name", "description", "is_default", "updated_at"]
 
 
 class ChannelRepository(ChannelInterface):

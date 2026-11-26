@@ -65,8 +65,8 @@ def create_comment(user_id: int, input: CommentCreateDTO) -> Result[CommentDTO, 
         like_count=0,
         text=input.text,
         deleted_at=None,
-        created=datetime.min,
-        updated=datetime.min,
+        created_at=datetime.min,
+        updated_at=datetime.min,
     )
 
     new_ids_ret = repo.bulk_save([new_comment])
@@ -92,8 +92,8 @@ def create_comment(user_id: int, input: CommentCreateDTO) -> Result[CommentDTO, 
         like_count=comment.like_count,
         text=comment.text,
         is_comment_like=False,
-        created=comment.created,
-        updated=comment.updated,
+        created_at=comment.created_at,
+        updated_at=comment.updated_at,
         author=author,
         replys=[],
     )

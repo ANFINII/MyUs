@@ -13,14 +13,14 @@ interface Props {
   onAction: () => void
   message: {
     author: Author
-    created: Date
+    createdAt: Date
     text: string
   }
 }
 
 export default function MessageDeleteModal(props: Props): React.JSX.Element {
   const { open, onClose, onAction, message } = props
-  const { author, created, text } = message
+  const { author, createdAt, text } = message
 
   const { t } = useTranslation()
   const { formatDatetime } = useDatetime()
@@ -41,7 +41,7 @@ export default function MessageDeleteModal(props: Props): React.JSX.Element {
         <div>
           <div className={style.message_info}>
             <span className="mr_4">{author.nickname}</span>
-            <time>{formatDatetime(created)}</time>
+            <time>{formatDatetime(createdAt)}</time>
           </div>
           <p className={style.text} dangerouslySetInnerHTML={{ __html: sanitizeHtml(text) }} />
         </div>

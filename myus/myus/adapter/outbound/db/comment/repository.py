@@ -8,7 +8,7 @@ from ._convert import convert_data, marshal_data
 from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
-COMMENT_FIELDS = ["author_id", "parent_id", "type_no", "type_name", "object_id", "text", "deleted_at", "updated"]
+COMMENT_FIELDS = ["author_id", "parent_id", "type_no", "type_name", "object_id", "text", "deleted_at", "updated_at"]
 
 
 class CommentRepository(CommentInterface):

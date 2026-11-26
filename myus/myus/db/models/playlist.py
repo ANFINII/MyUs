@@ -13,8 +13,8 @@ class Playlist(models.Model):
     description  = models.TextField(blank=True, default="")
     image        = models.ImageField(max_length=255, blank=True)
     is_published = models.BooleanField()
-    created      = models.DateTimeField(auto_now_add=True)
-    updated      = models.DateTimeField(auto_now=True)
+    created_at   = models.DateTimeField(auto_now_add=True)
+    updated_at   = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return self.title
@@ -22,7 +22,7 @@ class Playlist(models.Model):
     class Meta:
         db_table = "playlist"
         verbose_name_plural = "02 Playlist"
-        indexes = [models.Index(fields=["author", "-updated"], name="playlist_author_updated_idx")]
+        indexes = [models.Index(fields=["author", "-updated_at"], name="playlist_author_updated_idx")]
 
 
 class PlaylistAudio(models.Model):

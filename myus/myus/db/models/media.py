@@ -30,15 +30,15 @@ class Video(models.Model, MediaModel):
     read          = models.IntegerField(default=0)
     is_published  = models.BooleanField()
     published_at  = models.DateTimeField()
-    created       = models.DateTimeField(auto_now_add=True)
-    updated       = models.DateTimeField(auto_now=True)
+    created_at    = models.DateTimeField(auto_now_add=True)
+    updated_at    = models.DateTimeField(auto_now=True)
 
     class Meta:
         db_table = "video"
         verbose_name_plural = "01 Video"
         indexes = [
             models.Index(fields=["channel", "is_published"], name="video_channel_publish_idx"),
-            models.Index(fields=["is_published", "-created"], name="video_publish_created_idx"),
+            models.Index(fields=["is_published", "-created_at"], name="video_publish_created_idx"),
         ]
 
 
@@ -62,15 +62,15 @@ class Audio(models.Model, MediaModel):
     read          = models.IntegerField(default=0)
     is_published  = models.BooleanField()
     published_at  = models.DateTimeField()
-    created       = models.DateTimeField(auto_now_add=True)
-    updated       = models.DateTimeField(auto_now=True)
+    created_at    = models.DateTimeField(auto_now_add=True)
+    updated_at    = models.DateTimeField(auto_now=True)
 
     class Meta:
         db_table = "audio"
         verbose_name_plural = "02 Audio"
         indexes = [
             models.Index(fields=["channel", "is_published"], name="audio_channel_publish_idx"),
-            models.Index(fields=["is_published", "-created"], name="audio_publish_created_idx"),
+            models.Index(fields=["is_published", "-created_at"], name="audio_publish_created_idx"),
         ]
 
 
@@ -108,15 +108,15 @@ class Blog(models.Model, MediaModel):
     is_published = models.BooleanField()
     published_at = models.DateTimeField()
     is_promotion = models.BooleanField()
-    created      = models.DateTimeField(auto_now_add=True)
-    updated      = models.DateTimeField(auto_now=True)
+    created_at   = models.DateTimeField(auto_now_add=True)
+    updated_at   = models.DateTimeField(auto_now=True)
 
     class Meta:
         db_table = "blog"
         verbose_name_plural = "03 Blog"
         indexes = [
             models.Index(fields=["channel", "is_published"], name="blog_channel_publish_idx"),
-            models.Index(fields=["is_published", "-created"], name="blog_publish_created_idx"),
+            models.Index(fields=["is_published", "-created_at"], name="blog_publish_created_idx"),
         ]
 
 
@@ -136,23 +136,23 @@ class Comic(models.Model, MediaModel):
     read         = models.IntegerField(default=0)
     is_published = models.BooleanField()
     published_at = models.DateTimeField()
-    created      = models.DateTimeField(auto_now_add=True)
-    updated      = models.DateTimeField(auto_now=True)
+    created_at   = models.DateTimeField(auto_now_add=True)
+    updated_at   = models.DateTimeField(auto_now=True)
 
     class Meta:
         db_table = "comic"
         verbose_name_plural = "04 Comic"
         indexes = [
             models.Index(fields=["channel", "is_published"], name="comic_channel_publish_idx"),
-            models.Index(fields=["is_published", "-created"], name="comic_publish_created_idx"),
+            models.Index(fields=["is_published", "-created_at"], name="comic_publish_created_idx"),
         ]
 
 
 class ComicPage(models.Model):
     """ComicPage"""
-    id    = models.BigAutoField(primary_key=True)
-    comic = models.ForeignKey(Comic, on_delete=models.CASCADE, related_name="comic")
-    image = models.ImageField(upload_to=comic_upload, storage=comic_storage, max_length=255, blank=True)
+    id       = models.BigAutoField(primary_key=True)
+    comic    = models.ForeignKey(Comic, on_delete=models.CASCADE, related_name="comic")
+    image    = models.ImageField(upload_to=comic_upload, storage=comic_storage, max_length=255, blank=True)
     sequence = models.IntegerField()
 
     class Meta:
@@ -179,15 +179,15 @@ class Picture(models.Model, MediaModel):
     read          = models.IntegerField(default=0)
     is_published  = models.BooleanField()
     published_at  = models.DateTimeField()
-    created       = models.DateTimeField(auto_now_add=True)
-    updated       = models.DateTimeField(auto_now=True)
+    created_at    = models.DateTimeField(auto_now_add=True)
+    updated_at    = models.DateTimeField(auto_now=True)
 
     class Meta:
         db_table = "picture"
         verbose_name_plural = "05 Picture"
         indexes = [
             models.Index(fields=["channel", "is_published"], name="picture_channel_publish_idx"),
-            models.Index(fields=["is_published", "-created"], name="picture_publish_created_idx"),
+            models.Index(fields=["is_published", "-created_at"], name="picture_publish_created_idx"),
         ]
 
 
@@ -225,8 +225,8 @@ class Chat(models.Model):
     sale_period  = models.DateField(blank=True, null=True)
     is_published = models.BooleanField()
     published_at = models.DateTimeField()
-    created      = models.DateTimeField(auto_now_add=True)
-    updated      = models.DateTimeField(auto_now=True)
+    created_at   = models.DateTimeField(auto_now_add=True)
+    updated_at   = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return self.title
@@ -251,5 +251,5 @@ class Chat(models.Model):
         verbose_name_plural = "06 Chat"
         indexes = [
             models.Index(fields=["channel", "is_published"], name="chat_channel_publish_idx"),
-            models.Index(fields=["is_published", "-created"], name="chat_publish_created_idx"),
+            models.Index(fields=["is_published", "-created_at"], name="chat_publish_created_idx"),
         ]

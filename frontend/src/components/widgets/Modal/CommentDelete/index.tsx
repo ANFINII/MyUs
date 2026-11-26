@@ -13,14 +13,14 @@ interface Props {
   loading?: boolean
   comment: {
     author: Author
-    created: Date
+    createdAt: Date
     text: string
   }
 }
 
 export default function CommentDeleteModal(props: Props): React.JSX.Element {
   const { open, onClose, onAction, loading, comment } = props
-  const { author, created, text } = comment
+  const { author, createdAt, text } = comment
 
   const { t } = useTranslation()
   const { formatDatetime } = useDatetime()
@@ -41,7 +41,7 @@ export default function CommentDeleteModal(props: Props): React.JSX.Element {
         <div>
           <div className={style.comment_info}>
             <span className="mr_4">{author.nickname}</span>
-            <time>{formatDatetime(created)}</time>
+            <time>{formatDatetime(createdAt)}</time>
           </div>
           <p className={style.text}>{text}</p>
         </div>

@@ -10,8 +10,8 @@ class ReplyDTO:
     like_count: int
     text: str
     is_comment_like: bool
-    created: datetime
-    updated: datetime
+    created_at: datetime
+    updated_at: datetime
     author: AuthorDTO
 
 
@@ -21,8 +21,8 @@ class CommentDTO:
     like_count: int
     text: str
     is_comment_like: bool
-    created: datetime
-    updated: datetime
+    created_at: datetime
+    updated_at: datetime
     author: AuthorDTO
     replys: list[ReplyDTO]
 

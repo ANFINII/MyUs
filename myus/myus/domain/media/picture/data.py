@@ -23,11 +23,11 @@ class PictureData:
     is_commercial: bool
     read: int
     like: int
+    category_ulid: str
     is_published: bool
     published_at: datetime
-    created: datetime
-    updated: datetime
-    category_ulid: str
+    created_at: datetime
+    updated_at: datetime
     channel: ChannelData
     images: list[PictureImageData]
     hashtags: list[HashtagData]

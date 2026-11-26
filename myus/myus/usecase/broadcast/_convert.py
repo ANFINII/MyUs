@@ -17,8 +17,8 @@ class AuthorPayload:
 class MessagePayload:
     ulid: str
     text: str
-    created: str
-    updated: str
+    created_at: str
+    updated_at: str
     author: AuthorPayload
 
 
@@ -47,8 +47,8 @@ def build_message_payload(data: MessageDTO) -> MessagePayload:
     return MessagePayload(
         ulid=data.ulid,
         text=data.text,
-        created=data.created.isoformat(),
-        updated=data.updated.isoformat(),
+        created_at=data.created_at.isoformat(),
+        updated_at=data.updated_at.isoformat(),
         author=AuthorPayload(
             avatar=data.author.avatar,
             ulid=data.author.ulid,

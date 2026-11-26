@@ -8,7 +8,7 @@ from ._convert import convert_data, marshal_data
 from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
-MEDIA_VIEW_FIELDS = ["media_type", "category_id", "region", "created"]
+MEDIA_VIEW_FIELDS = ["media_type", "category_id", "region", "created_at"]
 
 
 class MediaViewRepository(MediaViewInterface):

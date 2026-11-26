@@ -137,12 +137,12 @@ export default function Playlists(props: Props): React.JSX.Element {
       ),
     },
     {
-      key: 'updated',
-      header: t('manage.table.updated'),
+      key: 'updatedAt',
+      header: t('manage.table.updatedAt'),
       sortable: true,
-      sortValue: (p) => new Date(p.updated).getTime(),
+      sortValue: (p) => new Date(p.updatedAt).getTime(),
       className: style.datetime,
-      cell: (p) => formatDatetime(new Date(p.updated)),
+      cell: (p) => formatDatetime(new Date(p.updatedAt)),
     },
   ]
 

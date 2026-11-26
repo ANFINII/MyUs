@@ -12,9 +12,9 @@ def convert_data(obj: Playlist) -> PlaylistData:
         description=obj.description,
         image=str(obj.image),
         is_published=obj.is_published,
+        created_at=obj.created_at,
+        updated_at=obj.updated_at,
         audio_ids=[pm.audio_id for pm in obj.playlist_audios.all()],
-        created=obj.created,
-        updated=obj.updated,
     )
 
 

@@ -67,7 +67,7 @@ def filter_queryset(qs: QuerySet[T], filter: FilterOption) -> QuerySet[T]:
 def score_expression(sort: SortOption, is_recommend: bool) -> CombinedExpression:
     like_count = Count("like", distinct=True)
     if is_recommend:
-        days_since = DaysSince(F("created"), Now(), output_field=FloatField())
+        days_since = DaysSince(F("created_at"), Now(), output_field=FloatField())
         return like_count * 1000.0 / (F("read") + 1) / days_since
 
     base = F("read") + like_count * 10 + F("read") * like_count / (F("read") + 1) * 20

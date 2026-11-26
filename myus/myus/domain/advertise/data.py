@@ -18,13 +18,13 @@ class AdvertiseData:
     video: str
     read: int
     impression: int
+    weeks: int
+    price: Money
     type: AdvertiseType
     status: AdvertiseStatus
     format: AdvertiseFormat
-    weeks: int
     is_published: bool
-    created: datetime
-    updated: datetime
-    regions: list[Region]
-    price: Money
     period: date | None
+    created_at: datetime
+    updated_at: datetime
+    regions: list[Region]

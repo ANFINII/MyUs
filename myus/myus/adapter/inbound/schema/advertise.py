@@ -22,8 +22,8 @@ class AdvertiseUpdateIn(BaseModel):
     title: Title
     url: Url
     content: str
-    is_published: bool
     regions: list[Region] = []
+    is_published: bool
     period: FormDate
 
 
@@ -36,16 +36,16 @@ class AdvertiseOut(BaseModel):
     video: str
     read: int
     impression: int
+    weeks: int
+    price: MoneyOut
     type: AdvertiseType
     status: AdvertiseStatus
     format: AdvertiseFormat
-    weeks: int
     is_published: bool
-    created: datetime
-    updated: datetime
-    regions: list[Region]
-    price: MoneyOut
     period: date | None
+    created_at: datetime
+    updated_at: datetime
+    regions: list[Region]
     author: AuthorOut | None
 
 

@@ -12,8 +12,8 @@ class PlaylistDTO:
     image: str
     is_published: bool
     count: int
+    updated_at: datetime
     audio_ulids: list[str]
-    updated: datetime
 
 
 @dataclass(frozen=True, slots=True)
@@ -25,7 +25,7 @@ class PlaylistDetailDTO:
     thumbnail_ulid: str
     is_published: bool
     is_owner: bool
-    updated: datetime
+    updated_at: datetime
     author: AuthorDTO
     audios: list[AudioData]
 

@@ -19,16 +19,16 @@ def convert_data(obj: Advertise) -> AdvertiseData:
         video=obj.video.name or "",
         read=obj.read,
         impression=obj.impression,
+        weeks=obj.weeks,
+        price=Money(amount=obj.price, currency=Currency(obj.currency)),
         type=AdvertiseType(obj.type),
         status=AdvertiseStatus(obj.status),
         format=AdvertiseFormat(obj.format),
-        weeks=obj.weeks,
         is_published=obj.is_published,
-        created=obj.created,
-        updated=obj.updated,
-        regions=[Region(r) for r in obj.regions],
-        price=Money(amount=obj.price, currency=Currency(obj.currency)),
         period=obj.period,
+        created_at=obj.created_at,
+        updated_at=obj.updated_at,
+        regions=[Region(r) for r in obj.regions],
     )
 
 
@@ -52,6 +52,6 @@ def marshal_data(data: AdvertiseData) -> Advertise:
         price=data.price.amount,
         currency=data.price.currency,
         regions=[r.value for r in data.regions],
-        period=data.period,
         is_published=data.is_published,
+        period=data.period,
     )

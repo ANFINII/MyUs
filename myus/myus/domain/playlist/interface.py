@@ -6,7 +6,7 @@ from .data import PlaylistData
 
 
 class SortType(Enum):
-    UPDATED = auto()
+    UPDATED_AT = auto()
 
 
 @dataclass(frozen=True, slots=True)
@@ -19,7 +19,7 @@ class FilterOption:
 @dataclass(frozen=True, slots=True)
 class SortOption:
     is_asc: bool = False
-    sort_type: SortType = SortType.UPDATED
+    sort_type: SortType = SortType.UPDATED_AT
 
 
 @dataclass(frozen=True, slots=True)

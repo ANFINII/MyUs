@@ -615,7 +615,7 @@ def save_subscription_data(state: SubscriptionState) -> Result[None, FatalError]
     if user_plan_ret.is_err:
         return Result.err(user_plan_ret.err_value)
 
-    log.info("updated", external_id=detail.external_id, status=status.value)
+    log.info("updated_at", external_id=detail.external_id, status=status.value)
     return Result.ok(None)
 
 

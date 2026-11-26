@@ -12,7 +12,7 @@ class AccessLog(models.Model):
     ip_address = models.GenericIPAddressField()
     type       = models.CharField(max_length=10)
     type_id    = models.BigIntegerField()
-    updated    = models.DateTimeField(auto_now=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return str(self.ip_address)
@@ -29,7 +29,7 @@ class MediaView(models.Model):
     media_type = models.CharField(max_length=10)
     category   = models.ForeignKey(Category, on_delete=models.SET_NULL, blank=True, null=True)
     region     = models.CharField(max_length=10, blank=True, null=True)
-    created    = models.DateTimeField()
+    created_at = models.DateTimeField()
 
     def __str__(self):
         return str(self.media_type)
@@ -37,7 +37,7 @@ class MediaView(models.Model):
     class Meta:
         db_table = "media_view"
         verbose_name_plural = "002 Media View"
-        indexes = [models.Index(fields=["created"], name="media_view_created_idx")]
+        indexes = [models.Index(fields=["created_at"], name="media_view_created_idx")]
 
 
 class Advertise(models.Model):
@@ -62,8 +62,8 @@ class Advertise(models.Model):
     regions        = models.JSONField()
     period         = models.DateField(blank=True, null=True)
     is_published   = models.BooleanField()
-    created        = models.DateTimeField(auto_now_add=True)
-    updated        = models.DateTimeField(auto_now=True)
+    created_at     = models.DateTimeField(auto_now_add=True)
+    updated_at     = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return self.title

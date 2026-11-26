@@ -4,8 +4,8 @@ export interface Message {
   ulid: string
   replyCount: number
   text: string
-  created: Date
-  updated: Date
+  createdAt: Date
+  updatedAt: Date
   author: Author
 }
 

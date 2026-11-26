@@ -139,16 +139,16 @@ def create_manage_advertise(user_id: int, input: AdvertiseCreateDTO, image: Uplo
         video=save_upload(video, MediaUpload.ADVERTISE, user.user.ulid) if video is not None else "",
         read=0,
         impression=0,
+        weeks=input.weeks if is_all else 0,
+        price=price,
         type=input.type,
         status=AdvertiseStatus.PENDING if is_all else AdvertiseStatus.ACTIVE,
         format=format,
-        weeks=input.weeks if is_all else 0,
         is_published=input.is_published,
-        created=datetime.min,
-        updated=datetime.min,
-        regions=input.regions if is_all else [],
-        price=price,
         period=None if is_all else input.period,
+        created_at=datetime.min,
+        updated_at=datetime.min,
+        regions=input.regions if is_all else [],
     )
 
     new_ids_ret = repo.bulk_save([new_data])
@@ -232,9 +232,9 @@ def update_manage_advertise(user_id: int, ulid: str, input: AdvertiseUpdateDTO, 
         url=input.url,
         content=input.content,
         format=format,
-        is_published=input.is_published,
-        regions=input.regions if obj.type == AdvertiseType.ALL else [],
         price=price,
+        regions=input.regions if obj.type == AdvertiseType.ALL else [],
+        is_published=input.is_published,
         period=input.period if obj.type == AdvertiseType.ONE else obj.period,
     )
     if image is not None:

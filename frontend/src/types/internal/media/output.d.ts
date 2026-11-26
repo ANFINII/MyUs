@@ -29,11 +29,11 @@ export interface Media {
   content: string
   read: number
   like: number
+  categoryUlid: string
   isPublished: boolean
   publishedAt: Date
-  created: Date
-  updated: Date
-  categoryUlid: string
+  createdAt: Date
+  updatedAt: Date
   channel: Channel
 }
 
@@ -45,8 +45,8 @@ export interface MediaDetail {
   like: number
   isPublished: boolean
   publishedAt: Date
-  created: Date
-  updated: Date
+  createdAt: Date
+  updatedAt: Date
   channel: Channel
   hashtags: Hashtag[]
   mediaUser: MediaUser

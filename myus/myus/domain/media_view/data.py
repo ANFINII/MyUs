@@ -9,5 +9,5 @@ class MediaViewData:
     id: int
     media_type: MediaType
     category_id: int
-    created: datetime
     region: Region | None
+    created_at: datetime

@@ -8,7 +8,7 @@ from ._convert import convert_data, marshal_data
 from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
-ACCESS_LOG_FIELDS = ["ip_address", "type", "type_id", "updated"]
+ACCESS_LOG_FIELDS = ["ip_address", "type", "type_id", "updated_at"]
 
 
 class AccessLogRepository(AccessLogInterface):

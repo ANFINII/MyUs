@@ -20,8 +20,8 @@ class ReplyOut(BaseModel):
     like_count: int
     text: str
     is_comment_like: bool
-    created: datetime
-    updated: datetime
+    created_at: datetime
+    updated_at: datetime
     author: AuthorOut
 
 
@@ -30,7 +30,7 @@ class CommentOut(BaseModel):
     like_count: int
     text: str
     is_comment_like: bool
-    created: datetime
-    updated: datetime
+    created_at: datetime
+    updated_at: datetime
     author: AuthorOut
     replys: list[ReplyOut]

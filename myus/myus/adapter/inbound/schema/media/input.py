@@ -50,6 +50,7 @@ class AudioIn(BaseModel):
 class BlogIn(BaseModel):
     channel_ulid: str
     category_ulid: str
+    is_promotion: bool
     is_published: bool
     published_at: datetime
     title: Title
@@ -57,7 +58,6 @@ class BlogIn(BaseModel):
     richtext: str
     paid_text: str
     price: int
-    is_promotion: bool
 
 
 class ComicIn(BaseModel):

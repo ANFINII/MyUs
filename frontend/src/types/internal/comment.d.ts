@@ -6,8 +6,8 @@ export interface Comment {
   likeCount: number
   text: string
   isCommentLike: boolean
-  created: Date
-  updated: Date
+  createdAt: Date
+  updatedAt: Date
   author: Author
   replys: Reply[]
 }
@@ -17,8 +17,8 @@ export interface Reply {
   likeCount: number
   text: string
   isCommentLike: boolean
-  created: Date
-  updated: Date
+  createdAt: Date
+  updatedAt: Date
   author: Author
 }
 

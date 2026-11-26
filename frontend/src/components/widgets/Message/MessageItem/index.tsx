@@ -81,7 +81,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
       <div className={style.message_content}>
         <div className={style.message_meta}>
           <p>{message.author.nickname}</p>
-          <time>{formatDatetime(message.created)}</time>
+          <time>{formatDatetime(message.createdAt)}</time>
         </div>
         {isEdit ? (
           <div className={style.message_edit}>

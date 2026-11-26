@@ -12,7 +12,7 @@ class EsEvent(models.Model):
     event_type     = models.CharField(max_length=100)
     payload        = models.TextField()
     occurred_at    = models.DateTimeField()
-    created        = models.DateTimeField(auto_now_add=True)
+    created_at     = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"{self.aggregate_type}:{self.aggregate_id}:{self.seq}:{self.event_type}"
@@ -31,7 +31,7 @@ class EsOutbox(models.Model):
     aggregate_type = models.CharField(max_length=50)
     aggregate_id   = models.CharField(max_length=255)
     seq            = models.PositiveIntegerField()
-    created        = models.DateTimeField(auto_now_add=True)
+    created_at     = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"{self.aggregate_type}:{self.aggregate_id}:{self.seq}"

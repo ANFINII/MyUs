@@ -457,7 +457,7 @@
       "displayPeriod": "表示期限",
       "publishedAt": "公開日時",
       "createdAt": "作成日時",
-      "updated": "更新日時",
+      "updatedAt": "更新日時",
       "audioCount": "曲数",
       "type": "種類",
       "status": "状態",
