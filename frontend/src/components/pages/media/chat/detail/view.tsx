@@ -125,26 +125,26 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     return ![...prev.messages, ...replies].some((m) => m.author.ulid === authorUlid)
   }
 
-  const handleWsCreateMessage = (newMessage: Message) => {
+  const handleWsCreateMessage = (message: Message) => {
     setFormState((prev) => {
-      if (prev.messages.some((m) => m.ulid === newMessage.ulid)) return prev
-      const joined = isNewAuthor(prev, newMessage.author.ulid) ? prev.joined + 1 : prev.joined
-      return { ...prev, messages: [...prev.messages, newMessage], joined, thread: prev.thread + 1 }
+      if (prev.messages.some((m) => m.ulid === message.ulid)) return prev
+      const joined = isNewAuthor(prev, message.author.ulid) ? prev.joined + 1 : prev.joined
+      return { ...prev, messages: [...prev.messages, message], joined, thread: prev.thread + 1 }
     })
   }
 
-  const handleWsCreateReply = (newReply: MessageReply) => {
+  const handleWsCreateReply = (reply: MessageReply) => {
     setFormState((prev) => {
-      const existing = prev.replies[newReply.parentUlid] ?? []
-      if (existing.some((r) => r.ulid === newReply.ulid)) return prev
-      const joined = isNewAuthor(prev, newReply.author.ulid) ? prev.joined + 1 : prev.joined
+      const existing = prev.replies[reply.parentUlid] ?? []
+      if (existing.some((r) => r.ulid === reply.ulid)) return prev
+      const joined = isNewAuthor(prev, reply.author.ulid) ? prev.joined + 1 : prev.joined
       return {
         ...prev,
         joined,
-        messages: prev.messages.map((m) => (m.ulid === newReply.parentUlid ? { ...m, replyCount: m.replyCount + 1 } : m)),
+        messages: prev.messages.map((m) => (m.ulid === reply.parentUlid ? { ...m, replyCount: m.replyCount + 1 } : m)),
         replies: {
           ...prev.replies,
-          [newReply.parentUlid]: [...existing, newReply],
+          [reply.parentUlid]: [...existing, reply],
         },
       }
     })
