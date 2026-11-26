@@ -71,8 +71,8 @@ export interface MypageOut {
   followingCount: number
   measurementId: string
   plan: string
-  planStartedAt?: string
-  planEndsAt?: string
+  planStartedAt?: Date
+  planEndsAt?: Date
   bio: string
 }
 

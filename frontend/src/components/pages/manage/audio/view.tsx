@@ -7,6 +7,7 @@ import { Channel } from 'types/internal/channel'
 import { Audio, AudioList } from 'types/internal/media/output'
 import { deleteManageAudios } from 'api/internal/manage/delete'
 import { EncodeStatus, FetchError } from 'utils/constants/enum'
+import { toDate } from 'utils/functions/datetime'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { usePagination } from 'components/hooks/usePagination'
@@ -153,7 +154,7 @@ export default function ManageAudios(props: Props): React.JSX.Element {
       key: 'publishedAt',
       header: t('manage.table.publishedAt'),
       sortable: true,
-      sortValue: (m) => new Date(m.publishedAt).getTime(),
+      sortValue: (m) => toDate(m.publishedAt).getTime(),
       className: style.datetime,
       cell: (m) => formatDatetime(m.publishedAt),
     },

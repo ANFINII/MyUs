@@ -7,6 +7,7 @@ import { getPaymentAdvertisePrice, postPaymentAdvertiseCheckout } from 'api/inte
 import { AdvertiseFormat, AdvertiseType, FetchError, Region } from 'utils/constants/enum'
 import { ADVERTISE_LIMIT, ADVERTISE_PRICE_PARAMS, ADVERTISE_WEEKS, advertiseFormat, isAdvertiseVideoLong } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
+import { dateLocal, toDate } from 'utils/functions/datetime'
 import { videoDuration } from 'utils/functions/file'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
@@ -41,7 +42,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const [values, setValues] = useState<AdvertiseIn>({ title: '', url: '', content: '', isPublished: true, type: isOneLimit ? AdvertiseType.All : AdvertiseType.One, weeks: ADVERTISE_PRICE_PARAMS.weeks, regions: ADVERTISE_PRICE_PARAMS.regions, endsOn: '' })
+  const [values, setValues] = useState<AdvertiseIn>({ title: '', url: '', content: '', isPublished: true, type: isOneLimit ? AdvertiseType.All : AdvertiseType.One, weeks: ADVERTISE_PRICE_PARAMS.weeks, regions: ADVERTISE_PRICE_PARAMS.regions })
   const [format, setFormat] = useState<AdvertiseFormat>(AdvertiseFormat.Image)
   const [duration, setDuration] = useState<number>(0)
   const [estimate, setEstimate] = useState<AdvertisePrice>(price)
@@ -63,7 +64,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleEndsOn = (endsOn: string) => setValues({ ...values, endsOn })
+  const handleEndsOn = (endsOn: string) => setValues({ ...values, endsOn: toDate(endsOn) })
   const handleImage = (file: File) => setValues({ ...values, image: file })
 
   const handleType = async (type: AdvertiseType) => {
@@ -152,7 +153,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
               />
             </>
           ) : (
-            <DatePicker label={t('manage.form.period')} name="endsOn" value={values.endsOn ?? ''} required error={error} onChange={handleEndsOn} />
+            <DatePicker label={t('manage.form.period')} name="endsOn" value={values.endsOn ? dateLocal(values.endsOn) : ''} required error={error} onChange={handleEndsOn} />
           )}
         </VStack>
       </form>

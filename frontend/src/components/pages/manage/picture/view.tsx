@@ -7,6 +7,7 @@ import { Channel } from 'types/internal/channel'
 import { Picture, PictureList } from 'types/internal/media/output'
 import { deleteManagePictures } from 'api/internal/manage/delete'
 import { FetchError } from 'utils/constants/enum'
+import { toDate } from 'utils/functions/datetime'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { usePagination } from 'components/hooks/usePagination'
@@ -145,7 +146,7 @@ export default function ManagePictures(props: Props): React.JSX.Element {
       key: 'publishedAt',
       header: t('manage.table.publishedAt'),
       sortable: true,
-      sortValue: (p) => new Date(p.publishedAt).getTime(),
+      sortValue: (p) => toDate(p.publishedAt).getTime(),
       className: style.datetime,
       cell: (p) => formatDatetime(p.publishedAt),
     },

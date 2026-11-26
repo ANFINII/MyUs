@@ -2,7 +2,7 @@ import { Locale } from 'utils/constants/enum'
 
 const convertKeys = (value: unknown, convert: (key: string) => string, isOmitNull: boolean): unknown => {
   if (Array.isArray(value)) return value.map((v) => convertKeys(v, convert, isOmitNull))
-  if (value === null || typeof value !== 'object' || value instanceof File) return value
+  if (value === null || typeof value !== 'object' || value instanceof File || value instanceof Date) return value
   const entries = Object.entries(value).filter(([, v]) => !isOmitNull || v !== null)
   return Object.fromEntries(entries.map(([key, v]) => [convert(key), convertKeys(v, convert, isOmitNull)]))
 }

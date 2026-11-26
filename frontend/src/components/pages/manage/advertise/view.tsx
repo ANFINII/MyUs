@@ -9,7 +9,7 @@ import { postPaymentAdvertiseCheckout } from 'api/internal/payment'
 import { AdvertiseStatus, AdvertiseType, FetchError } from 'utils/constants/enum'
 import { isAdvertiseRunning } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
-import { datetimeLocal } from 'utils/functions/datetime'
+import { dateLocal, toDate } from 'utils/functions/datetime'
 import { formatPrice } from 'utils/functions/price'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
@@ -140,7 +140,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
       header: t('manage.table.displayPeriod'),
       align: 'center',
       className: style.normal,
-      cell: (a) => (a.endsOn ? datetimeLocal(a.endsOn).slice(0, 10) : '-'),
+      cell: (a) => (a.endsOn ? dateLocal(a.endsOn) : '-'),
     },
     {
       key: 'status',
@@ -175,7 +175,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
       key: 'createdAt',
       header: t('manage.table.createdAt'),
       sortable: true,
-      sortValue: (a) => new Date(a.createdAt).getTime(),
+      sortValue: (a) => toDate(a.createdAt).getTime(),
       className: style.datetime,
       cell: (a) => formatDatetime(a.createdAt),
     },

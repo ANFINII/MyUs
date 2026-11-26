@@ -9,6 +9,7 @@ import { postPaymentCancelRevoke, postPaymentMethod, postPaymentSellerOnboard } 
 import { FetchError } from 'utils/constants/enum'
 import { plans } from 'utils/constants/plan'
 import { toLocale } from 'utils/functions/convert'
+import { toDate } from 'utils/functions/datetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
@@ -44,7 +45,7 @@ export default function Payment(props: Props): React.JSX.Element {
   const isPaid = currentPlan !== 'Free'
   const isCanceled = isPaid && subscription.isCanceled
   const isPastDue = isPaid && subscription.isPastDue
-  const cancelNotice = isCanceled ? t('setting.payment.cancelScheduled', { periodEnd: new Date(subscription.periodEndsAt).toLocaleDateString(i18n.language) }) : ''
+  const cancelNotice = isCanceled ? t('setting.payment.cancelScheduled', { periodEnd: toDate(subscription.periodEndsAt).toLocaleDateString(i18n.language) }) : ''
   const notice = isPastDue ? t('setting.payment.pastDue') : cancelNotice
   const sellerPending = seller.isRegistered ? t('setting.payment.seller.pending') : t('setting.payment.seller.description')
   const sellerNotice = seller.isEnabled ? t('setting.payment.seller.enabled') : sellerPending

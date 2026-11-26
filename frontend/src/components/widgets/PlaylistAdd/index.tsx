@@ -6,6 +6,7 @@ import { Playlist } from 'types/internal/playlist'
 import { deletePlaylistAudio, getPlaylists, postPlaylist, postPlaylistAudio } from 'api/internal/playlist'
 import { FetchError } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
+import { toDate } from 'utils/functions/datetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { useUser } from 'components/hooks/useUser'
 import Button from 'components/parts/Button'
@@ -79,7 +80,7 @@ export default function PlaylistAdd(props: Props): React.JSX.Element {
     const ret = await postPlaylist({ title, isPublished, audioUlid })
     handleLoading(false)
     if (ret.isErr()) return handleError(errorMessage(ret.error, FetchError.Post))
-    const playlist = { ulid: ret.value.ulid, title, description: '', isPublished, count: 1, image: '', updatedAt: '', audioUlids: [audioUlid] }
+    const playlist = { ulid: ret.value.ulid, title, description: '', isPublished, count: 1, image: '', updatedAt: toDate(), audioUlids: [audioUlid] }
     setPlaylists((prev) => [playlist, ...prev])
     setSelectedUlid(playlist.ulid)
     setTitle('')

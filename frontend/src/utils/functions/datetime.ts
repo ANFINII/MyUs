@@ -29,17 +29,28 @@ export const selectDate = () => {
   return { years, months, days }
 }
 
-export const datetimeLocal = (datetime: Date | string | 'day'): string => {
-  const date = datetime === 'day' ? new Date() : new Date(datetime)
-  const offset = date.getTimezoneOffset() * 60 * 1000
-  const local = new Date(date.getTime() - offset).toISOString()
-  return datetime === 'day' ? local.slice(0, 10) : local.slice(0, 16)
+export const toDate = (value: Date | string = new Date()): Date => {
+  return new Date(value)
 }
 
-export const datetimeISO = (datetime: Date | string | 'hour' = new Date()): string => {
-  const date = datetime === 'hour' ? new Date() : new Date(datetime)
-  if (datetime === 'hour') date.setMinutes(0, 0, 0)
-  return date.toISOString()
+export const datetimeLocal = (datetime: Date | string): string => {
+  const date = new Date(datetime)
+  const offset = date.getTimezoneOffset() * 60 * 1000
+  return new Date(date.getTime() - offset).toISOString().slice(0, 16)
+}
+
+export const dateLocal = (datetime: Date | string = new Date()): string => {
+  return datetimeLocal(datetime).slice(0, 10)
+}
+
+export const datetimeISO = (datetime: Date | string = new Date()): string => {
+  return new Date(datetime).toISOString()
+}
+
+export const datetimeHour = (): Date => {
+  const date = new Date()
+  date.setMinutes(0, 0, 0)
+  return date
 }
 
 export const formatTime = (seconds: number): string => {
