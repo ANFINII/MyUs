@@ -22,6 +22,17 @@
     }
   }
 
+  .password_reset {
+    font-size: 14px;
+    color: rgb(0, 130, 255);
+    cursor: pointer;
+  }
+
+  .name_group {
+    display: flex;
+    gap: 4px;
+  }
+
   .title {
     margin: 40px 0;
     font-size: 24px;

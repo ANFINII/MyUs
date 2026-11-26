@@ -1,13 +1,14 @@
 import { useTranslation } from 'react-i18next'
 import Main from 'components/layout/Main'
 import Divide from 'components/parts/Divide'
+import style from '../Menu.module.scss'
 
 export default function Privacy(): React.JSX.Element {
   const { t } = useTranslation()
 
   return (
     <Main title={t('menu.privacy.title')} type="table" size="l" isFooter={false}>
-      <article className="article_userpolicy">
+      <article className={style.legal}>
         <h2>{t('menu.privacy.collect.title')}</h2>
         <p>{t('menu.privacy.collect.p1')}</p>
         <p>{t('menu.privacy.collect.p2')}</p>
