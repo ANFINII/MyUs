@@ -32,7 +32,7 @@ export function ToastProvider(props: Props): React.JSX.Element {
   }
 
   const toast = { content, isError, isToast, setIsToast }
-
   const value = { toast, handleToast }
+
   return <ToastContext.Provider value={value}>{children}</ToastContext.Provider>
 }
