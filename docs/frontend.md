@@ -127,12 +127,12 @@ export default function Alert(props: Props): React.JSX.Element {
 
 ## 日付と日時の型
 
-型の日付と日時は、出力も入力も `Date` にする。API にはそのまま渡し、入力欄 `DatePicker` に渡すときだけ、日時は `datetimeLocal(x)`、日付は `dateLocal(x)` で文字列に直す。今日の日付は `dateLocal()`、分を切り捨てた今の日時は `datetimeHour()` で作る。入力欄から届いた文字列は `new Date(x)` にする。
+型の日付と日時は、出力も入力も `Date` にする。API にはそのまま渡し、入力欄 `DatePicker` に渡すときだけ、日時は `datetimeLocal(x)`、日付は `dateLocal(x)` で文字列に直す。今日の日付は `dateLocal()`、分を切り捨てた今の日時は `datetimeHour()` で作る。入力欄から届いた文字列は `toDate(x)` にし、今の日時は `toDate()` で作る。`new Date` は年月日を別々に渡して組み立てるときだけ使う。
 
 ```typescript
 // よい例
 endsOn?: Date
-const handleEndsOn = (endsOn: string) => setValues({ ...values, endsOn: new Date(endsOn) })
+const handleEndsOn = (endsOn: string) => setValues({ ...values, endsOn: toDate(endsOn) })
 
 // だめな例
 endsOn?: string
@@ -154,7 +154,7 @@ const [values, setValues] = useState<VideoIn>({ ...values, publishedAt: new Date
 編集の画面では、公開日時を過ぎていたら入力欄を `disabled` にする。
 
 ```tsx
-const isPublishedAtEdit = new Date(publishedAt) > new Date()
+const isPublishedAtEdit = toDate(publishedAt) > toDate()
 <DatePicker value={datetimeLocal(values.publishedAt)} minDate={dateLocal()} disabled={!isPublishedAtEdit} onChange={handlePublishedAt} isTime />
 ```
 

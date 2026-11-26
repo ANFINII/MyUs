@@ -11,6 +11,7 @@ import { UserpageMedia, UserpageOut } from 'types/internal/userpage'
 import { MediaType, UserpageTab } from 'utils/constants/enum'
 import { mediaCount } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
+import { toDate } from 'utils/functions/datetime'
 import { useRouter } from 'components/hooks/useRouter'
 import { useSearch } from 'components/hooks/useSearch'
 import { useUser } from 'components/hooks/useUser'
@@ -62,7 +63,7 @@ export default function Userpage(props: Props): React.JSX.Element {
 
   const isSelf = user.isActive && user.nickname === nickname
   const selectedTab = Object.values(UserpageTab).find((value) => value === router.query.tab) ?? (search.name ? UserpageTab.Posts : UserpageTab.Info)
-  const formattedDate = new Date(joinedAt).toLocaleDateString(i18n.language, { year: 'numeric', month: 'long', day: 'numeric' })
+  const formattedDate = toDate(joinedAt).toLocaleDateString(i18n.language, { year: 'numeric', month: 'long', day: 'numeric' })
   const selectedChannel = userChannels.find((c) => c.ulid === channelUlid)
   const isSubscribe = !!selectedChannel && subscribeChannelUlids.includes(selectedChannel.ulid)
   const seriesGroups = Object.values(MediaType)

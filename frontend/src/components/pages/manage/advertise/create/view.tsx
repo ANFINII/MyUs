@@ -7,7 +7,7 @@ import { getPaymentAdvertisePrice, postPaymentAdvertiseCheckout } from 'api/inte
 import { AdvertiseFormat, AdvertiseType, FetchError, Region } from 'utils/constants/enum'
 import { ADVERTISE_LIMIT, ADVERTISE_PRICE_PARAMS, ADVERTISE_WEEKS, advertiseFormat, isAdvertiseVideoLong } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
-import { dateLocal } from 'utils/functions/datetime'
+import { dateLocal, toDate } from 'utils/functions/datetime'
 import { videoDuration } from 'utils/functions/file'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
@@ -64,7 +64,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleEndsOn = (endsOn: string) => setValues({ ...values, endsOn: new Date(endsOn) })
+  const handleEndsOn = (endsOn: string) => setValues({ ...values, endsOn: toDate(endsOn) })
   const handleImage = (file: File) => setValues({ ...values, image: file })
 
   const handleType = async (type: AdvertiseType) => {

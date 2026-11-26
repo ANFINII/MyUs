@@ -9,7 +9,7 @@ import { putManageVideo } from 'api/internal/manage/update'
 import { uploadVideo } from 'api/internal/manage/upload'
 import { EncodeStatus, Fetch, FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
-import { dateLocal, datetimeLocal } from 'utils/functions/datetime'
+import { dateLocal, datetimeLocal, toDate } from 'utils/functions/datetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
@@ -53,7 +53,7 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
   const isEncodeFailed = data.encodeStatus === EncodeStatus.Failed
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
-  const isPublishedAtEdit = new Date(publishedAt) > new Date()
+  const isPublishedAtEdit = toDate(publishedAt) > toDate()
 
   const handleBack = () => router.push('/manage/video')
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
@@ -62,7 +62,7 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
   const handleFile = (file: File) => setValues({ ...values, image: file })
   const handleMovie = (file: File) => setVideo(file)
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: new Date(publishedAt) })
+  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: toDate(publishedAt) })
   const handleAdvertise = () => setValues({ ...values, isAdvertise: !values.isAdvertise })
 
   const handleForm = async () => {

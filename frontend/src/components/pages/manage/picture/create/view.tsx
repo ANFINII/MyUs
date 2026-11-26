@@ -7,7 +7,7 @@ import { ImageItem, PictureIn } from 'types/internal/media/input'
 import { postPictureCreate } from 'api/internal/manage/create'
 import { FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
-import { dateLocal, datetimeHour, datetimeLocal } from 'utils/functions/datetime'
+import { dateLocal, datetimeHour, datetimeLocal, toDate } from 'utils/functions/datetime'
 import { PICTURE_IMAGE_MAX } from 'utils/functions/media/picture'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
@@ -51,7 +51,7 @@ export default function PictureCreate(props: Props): React.JSX.Element {
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: new Date(publishedAt) })
+  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: toDate(publishedAt) })
 
   const handleForm = async () => {
     const { channelUlid, categoryUlid, title, content } = values

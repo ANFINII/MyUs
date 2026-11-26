@@ -10,7 +10,7 @@ import { getPaymentAdvertisePrice, postPaymentAdvertiseCancel, postPaymentAdvert
 import { AdvertiseFormat, AdvertiseStatus, AdvertiseType, Fetch, FetchError, Region } from 'utils/constants/enum'
 import { advertiseFormat, advertiseRefund, isAdvertiseVideoLong } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
-import { dateLocal } from 'utils/functions/datetime'
+import { dateLocal, toDate } from 'utils/functions/datetime'
 import { videoDuration } from 'utils/functions/file'
 import { formatPrice } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
@@ -60,7 +60,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleEndsOn = (endsOn: string) => setValues({ ...values, endsOn: new Date(endsOn) })
+  const handleEndsOn = (endsOn: string) => setValues({ ...values, endsOn: toDate(endsOn) })
   const handleImage = (file: File) => setValues({ ...values, image: file })
 
   const handlePrice = async (format: AdvertiseFormat, regions: Region[]) => {

@@ -7,6 +7,7 @@ import { Channel } from 'types/internal/channel'
 import { Chat, ChatList } from 'types/internal/media/output'
 import { deleteManageChats } from 'api/internal/manage/delete'
 import { FetchError } from 'utils/constants/enum'
+import { toDate } from 'utils/functions/datetime'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { usePagination } from 'components/hooks/usePagination'
@@ -148,7 +149,7 @@ export default function ManageChats(props: Props): React.JSX.Element {
       key: 'endsOn',
       header: t('manage.table.deadline'),
       sortable: true,
-      sortValue: (c) => (c.endsOn ? new Date(c.endsOn).getTime() : Infinity),
+      sortValue: (c) => (c.endsOn ? toDate(c.endsOn).getTime() : Infinity),
       className: style.datetime,
       cell: (c) => (c.endsOn ? formatDate(c.endsOn) : '-'),
     },
@@ -156,7 +157,7 @@ export default function ManageChats(props: Props): React.JSX.Element {
       key: 'publishedAt',
       header: t('manage.table.publishedAt'),
       sortable: true,
-      sortValue: (c) => new Date(c.publishedAt).getTime(),
+      sortValue: (c) => toDate(c.publishedAt).getTime(),
       className: style.datetime,
       cell: (c) => formatDatetime(c.publishedAt),
     },

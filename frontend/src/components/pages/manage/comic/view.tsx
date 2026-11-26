@@ -7,6 +7,7 @@ import { Channel } from 'types/internal/channel'
 import { Comic, ComicList } from 'types/internal/media/output'
 import { deleteManageComics } from 'api/internal/manage/delete'
 import { FetchError } from 'utils/constants/enum'
+import { toDate } from 'utils/functions/datetime'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { usePagination } from 'components/hooks/usePagination'
@@ -145,7 +146,7 @@ export default function ManageComics(props: Props): React.JSX.Element {
       key: 'publishedAt',
       header: t('manage.table.publishedAt'),
       sortable: true,
-      sortValue: (c) => new Date(c.publishedAt).getTime(),
+      sortValue: (c) => toDate(c.publishedAt).getTime(),
       className: style.datetime,
       cell: (c) => formatDatetime(c.publishedAt),
     },

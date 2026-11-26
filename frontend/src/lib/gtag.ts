@@ -1,4 +1,5 @@
 import { camelSnake } from 'utils/functions/convert'
+import { toDate } from 'utils/functions/datetime'
 import { isMeasurementId } from 'utils/functions/validation'
 
 declare global {
@@ -18,7 +19,7 @@ const gtag: (...args: unknown[]) => void = function() {
 const loadGtag = (measurementId: string): void => {
   if (window.userDataLayer) return
   window.userDataLayer = []
-  gtag('js', new Date())
+  gtag('js', toDate())
   const script = document.createElement('script')
   script.async = true
   script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}&l=userDataLayer`

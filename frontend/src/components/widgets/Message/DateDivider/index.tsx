@@ -1,3 +1,4 @@
+import { toDate } from 'utils/functions/datetime'
 import { useDatetime } from 'components/hooks/useDatetime'
 import Divide from 'components/parts/Divide'
 
@@ -13,8 +14,8 @@ export default function DateDivider(props: Props): React.JSX.Element {
 
   if (prevCreatedAt === undefined) return <></>
 
-  const currentDate = new Date(createdAt).toDateString()
-  const prevDate = new Date(prevCreatedAt).toDateString()
+  const currentDate = toDate(createdAt).toDateString()
+  const prevDate = toDate(prevCreatedAt).toDateString()
 
   if (currentDate === prevDate) return <></>
 

@@ -2,7 +2,7 @@ import { Advertise, AdvertisePriceParams } from 'types/internal/advertise'
 import { Money } from 'types/internal/payment'
 import { regionList } from 'utils/constants/address'
 import { AdvertiseFormat, AdvertiseStatus, AdvertiseType } from 'utils/constants/enum'
-import { dateLocal } from 'utils/functions/datetime'
+import { dateLocal, toDate } from 'utils/functions/datetime'
 
 const ADVERTISE_WEEKS_MIN = 1
 export const ADVERTISE_WEEKS = [ADVERTISE_WEEKS_MIN, 2, 4]
@@ -32,8 +32,8 @@ export const advertiseRefund = (advertise: Advertise): Money | null => {
   const { type, status, weeks, price, endsOn } = advertise
   if (type !== AdvertiseType.All || status !== AdvertiseStatus.Active || !endsOn || weeks === 0) return null
   const days = weeks * 7
-  const start = new Date(endsOn).getTime() - (days - 1) * DAY_MS
-  const today = new Date(dateLocal()).getTime()
+  const start = toDate(endsOn).getTime() - (days - 1) * DAY_MS
+  const today = toDate(dateLocal()).getTime()
   const usedDays = Math.max(Math.floor((today - start) / DAY_MS) + 1, 1)
   if (usedDays > ADVERTISE_CANCEL_DAYS) return null
   return { amount: Math.floor((price.amount * (days - usedDays)) / days), currency: price.currency }

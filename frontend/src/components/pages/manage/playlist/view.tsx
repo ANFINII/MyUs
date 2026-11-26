@@ -6,6 +6,7 @@ import { queryKeys } from 'lib/query/keys'
 import { Playlist, PlaylistList } from 'types/internal/playlist'
 import { deletePlaylist, postPlaylist } from 'api/internal/playlist'
 import { FetchError } from 'utils/constants/enum'
+import { toDate } from 'utils/functions/datetime'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
@@ -140,9 +141,9 @@ export default function Playlists(props: Props): React.JSX.Element {
       key: 'updatedAt',
       header: t('manage.table.updatedAt'),
       sortable: true,
-      sortValue: (p) => new Date(p.updatedAt).getTime(),
+      sortValue: (p) => toDate(p.updatedAt).getTime(),
       className: style.datetime,
-      cell: (p) => formatDatetime(new Date(p.updatedAt)),
+      cell: (p) => formatDatetime(p.updatedAt),
     },
   ]
 
