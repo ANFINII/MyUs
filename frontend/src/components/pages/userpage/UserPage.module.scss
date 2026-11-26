@@ -67,6 +67,7 @@
     position: sticky;
     top: -20px;
     margin: 15px 0 20px;
+    border-top: 1px solid rgb(230, 230, 230);
     border-bottom: 1px solid rgb(230, 230, 230);
     background: rgb(255, 255, 255);
     z-index: 10;
@@ -255,7 +256,6 @@
     .sticky {
       top: -12px;
       margin: 15px -12px;
-      border-top: 1px solid rgb(230, 230, 230);
     }
 
     .channel_bar {

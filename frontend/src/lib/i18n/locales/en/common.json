@@ -1696,7 +1696,7 @@
       "follower_one": "{{count}} follower",
       "follower_other": "{{count}} followers",
       "following": "{{count}} following",
-      "channel": "Channel",
+      "channel": "CH",
       "ownerInfo": "Owner info",
       "email": "Email",
       "joined": "Joined",
