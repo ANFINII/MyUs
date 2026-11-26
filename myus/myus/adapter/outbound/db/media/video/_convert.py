@@ -8,7 +8,7 @@ from myus.utils.enum.media import EncodeStatus
 
 def convert_data(obj: Video) -> VideoData:
     assert hasattr(obj, "like_count"), "like_count is required"
-    category = next(iter(obj.category.all()), None)
+    category = obj.category
     return VideoData(
         id=obj.id,
         ulid=obj.ulid,

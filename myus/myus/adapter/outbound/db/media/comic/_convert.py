@@ -7,7 +7,7 @@ from myus.domain.media.comic.data import ComicData
 
 def convert_data(obj: Comic) -> ComicData:
     assert hasattr(obj, "like_count"), "like_count is required"
-    category = next(iter(obj.category.all()), None)
+    category = obj.category
     return ComicData(
         id=obj.id,
         ulid=obj.ulid,

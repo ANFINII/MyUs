@@ -17,7 +17,7 @@ VIDEO_FIELDS = ["channel_id", "title", "content", "image", "video", "convert", "
 
 class VideoRepository(VideoInterface):
     def queryset(self) -> QuerySet[Video]:
-        return Video.objects.select_related("channel", "channel__owner").prefetch_related("hashtag", "category").annotate(like_count=Count("like"))
+        return Video.objects.select_related("channel", "channel__owner", "category").prefetch_related("hashtag").annotate(like_count=Count("like"))
 
     def filter_video_queryset(self, filter: FilterOption) -> QuerySet[Video]:
         qs = Video.objects.all()

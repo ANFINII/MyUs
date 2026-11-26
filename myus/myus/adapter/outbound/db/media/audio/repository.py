@@ -19,7 +19,7 @@ HIRES_FIELDS = ["audio_id", "file", "sample_rate", "bit_depth"]
 
 class AudioRepository(AudioInterface):
     def queryset(self) -> QuerySet[Audio]:
-        return Audio.objects.select_related("channel", "channel__owner", "hires").prefetch_related("hashtag", "category").annotate(like_count=Count("like"))
+        return Audio.objects.select_related("channel", "channel__owner", "category", "hires").prefetch_related("hashtag").annotate(like_count=Count("like"))
 
     def filter_audio_queryset(self, filter: FilterOption) -> QuerySet[Audio]:
         qs = Audio.objects.all()

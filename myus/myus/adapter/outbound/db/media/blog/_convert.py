@@ -7,7 +7,7 @@ from myus.domain.media.blog.data import BlogData
 
 def convert_data(obj: Blog) -> BlogData:
     assert hasattr(obj, "like_count"), "like_count is required"
-    category = next(iter(obj.category.all()), None)
+    category = obj.category
     return BlogData(
         id=obj.id,
         ulid=obj.ulid,

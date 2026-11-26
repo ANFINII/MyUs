@@ -16,7 +16,7 @@ CHAT_FIELDS = ["channel_id", "title", "content", "ends_on", "sale_ends_on", "is_
 
 class ChatRepository(ChatInterface):
     def queryset(self) -> QuerySet[Chat]:
-        return Chat.objects.select_related("channel", "channel__owner").prefetch_related("hashtag", "category").annotate(
+        return Chat.objects.select_related("channel", "channel__owner", "category").prefetch_related("hashtag").annotate(
             like_count=Count("like", distinct=True),
             thread_total=Count("message", distinct=True, filter=Q(message__parent__isnull=True)),
             joined_total=Count("message__author", distinct=True),

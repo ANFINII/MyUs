@@ -19,7 +19,7 @@ PICTURE_IMAGE_FIELDS = ["sequence"]
 class PictureRepository(PictureInterface):
     def queryset(self) -> QuerySet[Picture]:
         images_prefetch = Prefetch("images", queryset=PictureImage.objects.order_by("sequence"))
-        return Picture.objects.select_related("channel", "channel__owner").prefetch_related("hashtag", "category", images_prefetch).annotate(like_count=Count("like"))
+        return Picture.objects.select_related("channel", "channel__owner", "category").prefetch_related("hashtag", images_prefetch).annotate(like_count=Count("like"))
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:

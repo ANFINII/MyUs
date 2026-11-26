@@ -9,7 +9,7 @@ def convert_data(obj: Chat) -> ChatData:
     assert hasattr(obj, "like_count"), "like_count is required"
     assert hasattr(obj, "thread_total"), "thread_total is required"
     assert hasattr(obj, "joined_total"), "joined_total is required"
-    category = next(iter(obj.category.all()), None)
+    category = obj.category
     return ChatData(
         id=obj.id,
         ulid=obj.ulid,

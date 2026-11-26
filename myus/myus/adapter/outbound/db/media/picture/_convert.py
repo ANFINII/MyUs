@@ -7,7 +7,7 @@ from myus.domain.media.picture.data import PictureData, PictureImageData
 
 def convert_data(obj: Picture) -> PictureData:
     assert hasattr(obj, "like_count"), "like_count is required"
-    category = next(iter(obj.category.all()), None)
+    category = obj.category
     return PictureData(
         id=obj.id,
         ulid=obj.ulid,
