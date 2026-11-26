@@ -139,6 +139,24 @@
       margin: 0 0 10px;
       font-size: 16px;
     }
+
+    .info_header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 10px;
+
+      h2 {
+        margin: 0;
+      }
+
+      .subscribe_button {
+        button {
+          width: 122px;
+        }
+      }
+    }
   }
 
   .channel_info {
@@ -169,14 +187,6 @@
       .channel_count {
         font-size: 13px;
         color: rgb(120, 120, 120);
-      }
-    }
-
-    .subscribe_button {
-      margin-left: auto;
-
-      button {
-        width: 122px;
       }
     }
   }
