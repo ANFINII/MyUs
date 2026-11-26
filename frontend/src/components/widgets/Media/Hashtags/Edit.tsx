@@ -1,7 +1,6 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { HashtagOut } from 'types/internal/hashtag'
-import { Hashtag } from 'types/internal/media/output'
+import { Hashtag } from 'types/internal/hashtag'
 import { putMediaHashtags } from 'api/internal/hashtag'
 import { MediaPath, MediaType } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
@@ -34,7 +33,7 @@ const isValidName = (name: string): boolean => name.length > 0 && name.length <=
 
 interface Props {
   hashtags: Hashtag[]
-  master: HashtagOut[]
+  master: Hashtag[]
   isMasterLoading: boolean
   mediaPath: MediaPath
   mediaUlid: string
@@ -61,7 +60,7 @@ export default function HashtagsEdit(props: Props): React.JSX.Element {
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setInputTag(e.target.value)
   const handleDelete = (index: number) => setEditTags(editTags.filter((_, i) => i !== index))
 
-  const handleAddMaster = (item: HashtagOut) => {
+  const handleAddMaster = (item: Hashtag) => {
     setEditTags([...editTags, { ulid: item.ulid, name: item.name }])
     setInputTag('')
   }
