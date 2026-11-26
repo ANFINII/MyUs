@@ -12,8 +12,8 @@ interface Props {
   onClose: () => void
   onAction: () => void
   message: {
-    createdAt: Date
     author: Author
+    createdAt: Date
     text: string
   }
 }

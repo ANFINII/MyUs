@@ -4,8 +4,8 @@ import style from './Info.module.scss'
 
 interface Props {
   comment: {
-    createdAt: Date
     author: Author
+    createdAt: Date
     text: string
   }
 }
