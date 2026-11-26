@@ -31,12 +31,12 @@ interface Props {
 
 export default function HiresSale(props: Props): React.JSX.Element {
   const { ulid, seller, hires, product } = props
+  const currency = product?.price.currency ?? seller.currency
 
   const queryClient = useQueryClient()
   const { t } = useTranslation()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
-  const currency = product?.price.currency ?? seller.currency
   const [text, setText] = useState<string>(priceText(product?.price.amount ?? 0, currency))
   const [isSale, setIsSale] = useState<boolean>(!!hires)
   const [file, setFile] = useState<File | null>(null)

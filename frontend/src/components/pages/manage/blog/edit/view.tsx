@@ -41,7 +41,6 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
   const { channels, categories, seller, data } = props
   const { categoryUlid, title, content, richtext, paidText, isPublished, publishedAt, isPromotion } = data
   const price = data.product?.price.amount ?? 0
-  const currency = data.product?.price.currency ?? seller.currency
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -52,6 +51,7 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
   const [isSale, setIsSale] = useState<boolean>(paidText !== '')
   const [values, setValues] = useState<BlogUpdateIn>({ categoryUlid, title, content, richtext, paidText, price, isPublished, isPromotion, publishedAt })
 
+  const currency = data.product?.price.currency ?? seller.currency
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
   const isPublishedAtEdit = toDate(publishedAt) > toDate()

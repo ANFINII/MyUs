@@ -53,26 +53,6 @@ export default function Toolbar(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
 
-  const config = {
-    heading: true,
-    align: true,
-    bold: true,
-    italic: true,
-    underline: true,
-    strike: true,
-    color: true,
-    superscript: true,
-    subscript: true,
-    orderedList: true,
-    bulletList: true,
-    codeBlock: true,
-    blockquote: true,
-    line: true,
-    link: true,
-    image: true,
-    ...toolbarConfig,
-  }
-
   const [heading, setHeading] = useState<string>('0')
   const [align, setAlign] = useState<string>('left')
   const [color, setColor] = useState<string>('rgb(0, 0, 0)')
@@ -94,6 +74,25 @@ export default function Toolbar(props: Props): React.JSX.Element {
 
   const fileRef = useRef<HTMLInputElement>(null)
 
+  const config = {
+    heading: true,
+    align: true,
+    bold: true,
+    italic: true,
+    underline: true,
+    strike: true,
+    color: true,
+    superscript: true,
+    subscript: true,
+    orderedList: true,
+    bulletList: true,
+    codeBlock: true,
+    blockquote: true,
+    line: true,
+    link: true,
+    image: true,
+    ...toolbarConfig,
+  }
   const headingOptions = [
     { label: 'Normal', value: '0' },
     { label: 'Heading 1', value: '1' },
