@@ -1,7 +1,7 @@
 import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Plan } from 'types/internal/payment'
-import style from './PlanCompare.module.scss'
+import style from './Guide.module.scss'
 
 type FeatureKey = Exclude<Plan['features'][number]['key'], 'withAds'>
 type GroupKey = 'post' | 'advertise' | 'sale'
@@ -29,7 +29,7 @@ export default function PlanCompare(props: Props): React.JSX.Element {
   }
 
   return (
-    <div className={style.detail}>
+    <div className={style.plan}>
       <div className={style.table_box}>
         <table className={style.table}>
           <thead>
