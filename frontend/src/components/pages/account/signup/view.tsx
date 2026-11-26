@@ -45,9 +45,9 @@ export default function Signup(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t } = useTranslation()
-  const { message, handleError } = useApiError()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
+  const { message, handleError } = useApiError()
   const [values, setValues] = useState<SignupIn>({ ...initSignup, token, email, country: router.locale === 'en' ? Country.Us : Country.Jp })
 
   const { years, months, days } = selectDate()

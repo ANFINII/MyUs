@@ -35,8 +35,8 @@ export default function SettingMyPageEdit(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t } = useTranslation()
-  const { message, handleError } = useApiError()
   const { loading, handleLoading } = useLoading()
+  const { message, handleError } = useApiError()
   const [bannerFile, setBannerFile] = useState<File>()
   const [bannerPreview, setBannerPreview] = useState<string>()
   const [mypageValues, setMypageValues] = useState<MypageOut>(mypage)

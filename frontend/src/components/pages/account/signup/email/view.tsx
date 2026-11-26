@@ -19,10 +19,10 @@ import style from '../../Account.module.scss'
 export default function SignupEmail(): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
-  const { message, handleError } = useApiError()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
+  const { message, handleError } = useApiError()
   const [email, setEmail] = useState<string>('')
 
   const handleBack = () => router.push('/account/login')

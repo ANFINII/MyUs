@@ -127,7 +127,7 @@ export default function Alert(props: Props): React.JSX.Element {
 
 ## hooks の並び
 
-コンポーネントの頭で呼ぶ hooks は、`useRouter` → `useQueryClient` → `useTranslation` → `useUser` → `useToast` → `useLoading` → `useRequired` の順に並べる。ほかの hooks は `useUser` と `useToast` の間に置く。使わないものは飛ばす。
+コンポーネントの頭で呼ぶ hooks は、`useRouter` → `useQueryClient` → `useTranslation` → `useUser` → `useToast` → `useLoading` → `useRequired` → `useApiError` の順に並べる。ほかの hooks は `useUser` と `useToast` の間に置く。使わないものは飛ばす。
 
 よい例
 
@@ -140,6 +140,7 @@ const { formatDatetime } = useDatetime()
 const { handleToast } = useToast()
 const { loading, handleLoading } = useLoading()
 const { error, validate } = useRequired()
+const { message, handleError } = useApiError()
 ```
 
 だめな例
