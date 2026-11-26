@@ -11,7 +11,7 @@ export default function CardIndexList(props: Props): React.JSX.Element {
   return (
     <article className={style.card_list}>
       <h2>{title}</h2>
-      {children}
+      <div className={style.cards}>{children}</div>
     </article>
   )
 }
