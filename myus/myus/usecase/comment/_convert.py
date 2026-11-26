@@ -1,4 +1,5 @@
 from dataclasses import replace
+from django.utils import timezone
 from myus.domain.comment.data import CommentData
 from myus.domain.comment.interface import CommentInterface, FilterOption, PageOption, SortOption
 from myus.injectors.container import injector
@@ -44,7 +45,7 @@ def save_comment_data(data: CommentData) -> Result[None, FatalError]:
 @Result.shield_exception()
 def delete_comment_data(data: CommentData) -> Result[None, FatalError]:
     repo = injector.get(CommentInterface)
-    save_ret = repo.bulk_save([replace(data, is_deleted=True)])
+    save_ret = repo.bulk_save([replace(data, deleted_at=timezone.now())])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -85,7 +86,7 @@ def delete_comments_data(type_no: CommentTypeNo, object_ids: list[int]) -> Resul
         return Result.err(comments_ret.err_value)
 
     comments = comments_ret.ok_value
-    save_ret = repo.bulk_save([replace(c, is_deleted=True) for c in comments])
+    save_ret = repo.bulk_save([replace(c, deleted_at=timezone.now()) for c in comments])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 

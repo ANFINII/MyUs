@@ -67,11 +67,21 @@ uid = models.ForeignKey(User, ...)
 ```python
 # よい例
 is_published = models.BooleanField()
-is_deleted = models.BooleanField()
+is_active = models.BooleanField()
 
 # だめな例
 publish = models.BooleanField()
 is_publish = models.BooleanField()
+```
+
+日時を持てば分かるものは、真偽値を持たず `_at` が空かどうかで表す。
+
+```python
+# よい例
+deleted_at = models.DateTimeField(blank=True, null=True)
+
+# だめな例
+is_deleted = models.BooleanField()
 ```
 
 ### 日時と日付
