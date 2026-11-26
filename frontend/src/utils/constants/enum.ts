@@ -201,7 +201,7 @@ export enum HomeSort {
   Latest = 'Latest',
 }
 
-export enum UserPageTab {
+export enum UserpageTab {
   Info = 'info',
   Posts = 'posts',
   Series = 'series',

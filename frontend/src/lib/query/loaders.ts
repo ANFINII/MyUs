@@ -1,6 +1,6 @@
 import { noop, QueryClient } from '@tanstack/react-query'
 import { redirect } from '@tanstack/react-router'
-import { trackUserPageView } from 'lib/gtag'
+import { trackUserpageView } from 'lib/gtag'
 import {
   blogQuery,
   blogsQuery,
@@ -45,11 +45,11 @@ import {
   settingProfileQuery,
   signupQuery,
   subscribeChannelsQuery,
-  userPageAdvertisesQuery,
-  userPageMediaQuery,
-  userPagePlaylistsQuery,
-  userPageSeriesListQuery,
-  userPageQuery,
+  userpageAdvertisesQuery,
+  userpageMediaQuery,
+  userpagePlaylistsQuery,
+  userpageSeriesListQuery,
+  userpageQuery,
   userQuery,
   videoQuery,
   videosQuery,
@@ -141,25 +141,25 @@ export const seriesLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>
 export const playlistsLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(playlistsQuery())
 export const playlistLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => queryClient.query(playlistQuery(params.ulid))
 
-export const userPageLoader = ({ queryClient, params, search }: PageLoad<{ ulid: string }>) => {
+export const userpageLoader = ({ queryClient, params, search }: PageLoad<{ ulid: string }>) => {
   const query = searchParams(search)
-  const userPage = queryClient.query(userPageQuery(params.ulid))
-  userPage.then((data) => trackUserPageView(params.ulid, data.measurementId, `${data.nickname} - MyUs`)).catch(noop)
-  const media = userPage
+  const userpage = queryClient.query(userpageQuery(params.ulid))
+  userpage.then((data) => trackUserpageView(params.ulid, data.measurementId, `${data.nickname} - MyUs`)).catch(noop)
+  const media = userpage
     .then((data) => {
       const channelUlid = selectChannelUlid(data.channels, search.channel)
-      return channelUlid ? queryClient.query(userPageMediaQuery(params.ulid, channelUlid, query)) : undefined
+      return channelUlid ? queryClient.query(userpageMediaQuery(params.ulid, channelUlid, query)) : undefined
     })
     .catch(noop)
-  const series = userPage
+  const series = userpage
     .then((data) => {
       const channelUlid = selectChannelUlid(data.channels, search.channel)
-      return channelUlid ? queryClient.query(userPageSeriesListQuery(params.ulid, channelUlid)) : undefined
+      return channelUlid ? queryClient.query(userpageSeriesListQuery(params.ulid, channelUlid)) : undefined
     })
     .catch(noop)
-  const playlists = queryClient.query(userPagePlaylistsQuery(params.ulid)).catch(noop)
-  const advertises = queryClient.query(userPageAdvertisesQuery(params.ulid, query)).catch(noop)
-  return Promise.all([userPage, media, series, playlists, advertises])
+  const playlists = queryClient.query(userpagePlaylistsQuery(params.ulid)).catch(noop)
+  const advertises = queryClient.query(userpageAdvertisesQuery(params.ulid, query)).catch(noop)
+  return Promise.all([userpage, media, series, playlists, advertises])
 }
 
 export const subscribeChannelsLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(subscribeChannelsQuery())

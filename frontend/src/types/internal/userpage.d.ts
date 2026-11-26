@@ -1,7 +1,7 @@
 import { Channel } from 'types/internal/channel'
 import { Video, Audio, Blog, Comic, Picture, Chat } from 'types/internal/media/output'
 
-export interface UserPage {
+export interface UserpageOut {
   avatar: string
   banner: string
   nickname: string
@@ -16,7 +16,7 @@ export interface UserPage {
   channels: Channel[]
 }
 
-export interface UserPageMedia {
+export interface UserpageMedia {
   videos: Video[]
   audios: Audio[]
   blogs: Blog[]

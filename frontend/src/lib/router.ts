@@ -1,5 +1,5 @@
 import { createRouter, LocationRewrite } from '@tanstack/react-router'
-import { leaveUserPage } from 'lib/gtag'
+import { leaveUserpage } from 'lib/gtag'
 import { getLocale } from 'lib/i18n'
 import { queryClient } from 'lib/query/client'
 import { routeTree } from 'lib/routes'
@@ -57,7 +57,7 @@ router.subscribe('onBeforeNavigate', ({ fromLocation, toLocation, pathChanged })
 
 router.history.block({
   blockerFn: ({ nextLocation }) => {
-    leaveUserPage(nextLocation.pathname)
+    leaveUserpage(nextLocation.pathname)
     return false
   },
   enableBeforeUnload: false,

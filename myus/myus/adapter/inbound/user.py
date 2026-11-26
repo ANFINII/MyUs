@@ -22,7 +22,7 @@ from .schema.common import ErrorOut, ErrorType, SuccessOut
 from .schema.follow import FollowIn, FollowOut, FollowUserOut
 from .schema.notification import NotificationContentOut, NotificationIn, NotificationItemOut, NotificationOut, NotificationUserOut
 from .schema.user import LikeCommentIn, LikeMediaIn, LikeOut, SearchTagIn, SearchTagOut, UserOut
-from .schema.userpage import UserPageMediaOut, UserPageOut
+from .schema.userpage import UserpageMediaOut, UserpageOut
 
 
 class UserAPI:
@@ -367,7 +367,7 @@ class UserAPI:
         return 200, SuccessOut(message="OK")
 
     @staticmethod
-    @router.get("/userpage/{ulid}", response={200: UserPageOut, 400: ErrorOut, 500: ErrorOut})
+    @router.get("/userpage/{ulid}", response={200: UserpageOut, 400: ErrorOut, 500: ErrorOut})
     def get_userpage(request: HttpRequest, ulid: str):
         log.info("request", ulid=ulid)
 
@@ -404,7 +404,7 @@ class UserAPI:
             subscribe_channels = subscribe_ret.ok_value
             subscribe_channel_ulids = [c.ulid for c in subscribe_channels if c.owner_id == user.user.id]
 
-        data = UserPageOut(
+        data = UserpageOut(
             avatar=create_url(user.user.avatar),
             banner=create_url(user.mypage.banner),
             nickname=user.user.nickname,
@@ -433,7 +433,7 @@ class UserAPI:
         return 200, data
 
     @staticmethod
-    @router.get("/userpage/{ulid}/media", response={200: UserPageMediaOut, 400: ErrorOut, 500: ErrorOut})
+    @router.get("/userpage/{ulid}/media", response={200: UserpageMediaOut, 400: ErrorOut, 500: ErrorOut})
     def get_userpage_media(request: HttpRequest, ulid: str, channel_ulid: str = "", search: str = ""):
         log.info("request", ulid=ulid, channel_ulid=channel_ulid, search=search)
 
@@ -461,7 +461,7 @@ class UserAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         media = media_ret.ok_value
-        data = UserPageMediaOut(
+        data = UserpageMediaOut(
             videos=convert_videos(media.videos),
             audios=convert_audios(media.audios),
             blogs=convert_blogs(media.blogs),

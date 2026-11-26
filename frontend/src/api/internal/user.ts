@@ -4,7 +4,7 @@ import { AdvertiseList } from 'types/internal/advertise'
 import { ErrorOut } from 'types/internal/common'
 import { SearchParams } from 'types/internal/media/output'
 import { Follow, FollowIn, FollowOut, LikeCommentIn, LikeMediaIn, LikeOut, NotificationOut, SearchTagIn, SearchTagOut, UserMe } from 'types/internal/user'
-import { UserPage, UserPageMedia } from 'types/internal/userpage'
+import { UserpageMedia, UserpageOut } from 'types/internal/userpage'
 import {
   apiFollow,
   apiFollower,
@@ -16,9 +16,9 @@ import {
   apiNotificationDeleted,
   apiSearchTag,
   apiUser,
-  apiUserPage,
-  apiUserPageMedia,
-  apiUserPageAdvertise,
+  apiUserpage,
+  apiUserpageMedia,
+  apiUserpageAdvertise,
 } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
@@ -26,16 +26,16 @@ export const getUser = async (): Promise<ApiOut<UserMe>> => {
   return await apiOut(apiClient('json').get(apiUser))
 }
 
-export const getUserPage = async (ulid: string): Promise<ApiOut<UserPage>> => {
-  return await apiOut(apiClient('json').get(apiUserPage(ulid)))
+export const getUserpage = async (ulid: string): Promise<ApiOut<UserpageOut>> => {
+  return await apiOut(apiClient('json').get(apiUserpage(ulid)))
 }
 
-export const getUserPageMedia = async (ulid: string, channelUlid: string, params: SearchParams): Promise<ApiOut<UserPageMedia>> => {
-  return await apiOut(apiClient('json').get(apiUserPageMedia(ulid, channelUlid), { params }))
+export const getUserpageMedia = async (ulid: string, channelUlid: string, params: SearchParams): Promise<ApiOut<UserpageMedia>> => {
+  return await apiOut(apiClient('json').get(apiUserpageMedia(ulid, channelUlid), { params }))
 }
 
-export const getUserPageAdvertises = async (ulid: string, params: SearchParams): Promise<ApiOut<AdvertiseList>> => {
-  return await apiOut(apiClient('json').get(apiUserPageAdvertise(ulid), { params }))
+export const getUserpageAdvertises = async (ulid: string, params: SearchParams): Promise<ApiOut<AdvertiseList>> => {
+  return await apiOut(apiClient('json').get(apiUserpageAdvertise(ulid), { params }))
 }
 
 export const getSearchTag = async (): Promise<ApiOut<SearchTagOut[]>> => {

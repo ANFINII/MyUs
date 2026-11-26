@@ -4,7 +4,7 @@ from .channel import ChannelOut
 from .media.output import VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut
 
 
-class UserPageOut(BaseModel):
+class UserpageOut(BaseModel):
     avatar: str
     banner: str
     nickname: str
@@ -19,7 +19,7 @@ class UserPageOut(BaseModel):
     channels: list[ChannelOut]
 
 
-class UserPageMediaOut(BaseModel):
+class UserpageMediaOut(BaseModel):
     videos: list[VideoOut]
     audios: list[AudioOut]
     blogs: list[BlogOut]

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PlaylistDetailOut } from 'types/internal/playlist'
-import { UserPageTab } from 'utils/constants/enum'
+import { UserpageTab } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { formatTime } from 'utils/functions/datetime'
 import { formatCount } from 'utils/functions/media/common'
@@ -23,7 +23,7 @@ interface Props {
   data: PlaylistDetailOut
 }
 
-export default function UserPagePlaylist(props: Props): React.JSX.Element {
+export default function UserpagePlaylist(props: Props): React.JSX.Element {
   const { data } = props
   const { ulid, title, description, image, publish, author, audios } = data
 
@@ -33,7 +33,7 @@ export default function UserPagePlaylist(props: Props): React.JSX.Element {
   const { formatNumericDate } = useDatetime()
   const [durations, setDurations] = useState<Record<string, string>>({})
 
-  const handleUserPage = () => router.push({ pathname: `/userpage/${author.ulid}`, query: { tab: UserPageTab.Playlist } })
+  const handleUserpage = () => router.push({ pathname: `/userpage/${author.ulid}`, query: { tab: UserpageTab.Playlist } })
   const handlePlay = (index: number) => play(audios, index)
   const handlePlayShuffle = () => playShuffle(audios)
   const handleStop = (e: React.MouseEvent) => e.stopPropagation()
@@ -44,7 +44,7 @@ export default function UserPagePlaylist(props: Props): React.JSX.Element {
     setDurations((prev) => ({ ...prev, [audioUlid]: formatTime(duration) }))
   }
 
-  const button = <Button color="purple" size="s" name={t('setting.mypage.userpage')} onClick={handleUserPage} />
+  const button = <Button color="purple" size="s" name={t('setting.mypage.userpage')} onClick={handleUserpage} />
 
   return (
     <Main title="Playlist" type="table" isFooter={false} button={button}>

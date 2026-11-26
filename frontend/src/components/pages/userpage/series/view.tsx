@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { ChannelSeriesDetail } from 'types/internal/series'
-import { UserPageTab } from 'utils/constants/enum'
+import { UserpageTab } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -18,7 +18,7 @@ interface Props {
   data: ChannelSeriesDetail
 }
 
-export default function UserPageSeries(props: Props): React.JSX.Element {
+export default function UserpageSeries(props: Props): React.JSX.Element {
   const { data } = props
   const { ulid, title, mediaType, channel, items } = data
 
@@ -29,9 +29,9 @@ export default function UserPageSeries(props: Props): React.JSX.Element {
   const mediaPath = mediaType.toLowerCase()
   const image = items[0]?.image ?? channel.avatar
 
-  const handleUserPage = () => router.push({ pathname: `/userpage/${channel.ownerUlid}`, query: { channel: channel.ulid, tab: UserPageTab.Series } })
+  const handleUserpage = () => router.push({ pathname: `/userpage/${channel.ownerUlid}`, query: { channel: channel.ulid, tab: UserpageTab.Series } })
 
-  const button = <Button color="purple" size="s" name={t('setting.mypage.userpage')} onClick={handleUserPage} />
+  const button = <Button color="purple" size="s" name={t('setting.mypage.userpage')} onClick={handleUserpage} />
 
   return (
     <Main title="Series" type="table" isFooter={false} button={button}>
