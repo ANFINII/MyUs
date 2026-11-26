@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChatMessage } from 'types/internal/message'
-import { UserMe } from 'types/internal/user'
 import cx from 'utils/functions/cx'
 import { sanitizeHtml } from 'utils/functions/sanitize'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useRouter } from 'components/hooks/useRouter'
+import { useUser } from 'components/hooks/useUser'
 import ActionButton from 'components/parts/Action/Button'
 import AvatarLink from 'components/parts/Avatar/Link'
 import IconEdit from 'components/parts/Icon/Edit'
@@ -17,7 +17,6 @@ import style from './MessageItem.module.scss'
 import ChatEditor from '../ChatEditor'
 
 interface Props {
-  user?: UserMe
   message: ChatMessage
   isDisabled?: boolean
   onThread?: (message: ChatMessage) => void
@@ -26,11 +25,12 @@ interface Props {
 }
 
 export default function MessageItem(props: Props): React.JSX.Element {
-  const { user, message, isDisabled = false, onThread, onEdit, onDelete } = props
+  const { message, isDisabled = false, onThread, onEdit, onDelete } = props
 
   const router = useRouter()
   const { t } = useTranslation()
   const { formatDatetime } = useDatetime()
+  const { user } = useUser()
   const [isMenu, setIsMenu] = useState<boolean>(false)
   const [isEdit, setIsEdit] = useState<boolean>(false)
   const [isModal, setIsModal] = useState<boolean>(false)
@@ -38,7 +38,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
 
   const chatUlid = String(router.query.ulid ?? '')
   const threadPath = `/media/chat/${chatUlid}/thread/${message.ulid}`
-  const isOwner = user !== undefined && message.author.ulid === user.ulid
+  const isOwner = message.author.ulid === user.ulid
 
   const handleMenu = () => setIsMenu(!isMenu)
   const handleModal = () => setIsModal(!isModal)

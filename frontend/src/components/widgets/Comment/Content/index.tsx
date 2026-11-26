@@ -1,7 +1,7 @@
 import { useState, SetStateAction, ChangeEvent, Dispatch } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Reply, Comment, CommnetIn } from 'types/internal/comment'
-import { LikeCommentIn, UserMe } from 'types/internal/user'
+import { LikeCommentIn } from 'types/internal/user'
 import { postComment, putComment, deleteComment } from 'api/internal/comment'
 import { postLikeComment } from 'api/internal/user'
 import { FetchError } from 'utils/constants/enum'
@@ -11,6 +11,7 @@ import { commentTypeNameEnum } from 'utils/functions/media/common'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
+import { useUser } from 'components/hooks/useUser'
 import ActionButton from 'components/parts/Action/Button'
 import AvatarLink from 'components/parts/Avatar/Link'
 import CountLike from 'components/parts/Count/Like'
@@ -28,19 +29,18 @@ import CommentUpdate from '../Update'
 
 interface Props {
   comment: Comment
-  user: UserMe
   setFormState: Dispatch<SetStateAction<MediaDetailState>>
 }
 
 export default function CommentContent(props: Props): React.JSX.Element {
-  const { comment, user, setFormState } = props
+  const { comment, setFormState } = props
   const { ulid, author, text } = comment
-  const { isActive } = user
 
   const router = useRouter()
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
   const { handleToast } = useToast()
+  const { user } = useUser()
   const [isMenu, setIsMenu] = useState<boolean>(false)
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isEdit, setIsEdit] = useState<boolean>(false)
@@ -138,11 +138,11 @@ export default function CommentContent(props: Props): React.JSX.Element {
           <VStack gap="4" className="w_full">
             {!isEdit ? <CommentInfo comment={comment} /> : <CommentUpdate value={commentText} loading={loading} onChange={handleComment} onSubmit={handleUpdate} onCancel={handleEditToggle} />}
             <HStack gap="4" className="fs_12">
-              <CountLike isLike={isLike} disable={!isActive} count={likeCount} onClick={handleLike} />
+              <CountLike isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
               <View isView={isReplyView} onView={handleReplyView} size="s" color="grey" content={t('action.reply')} />
               <View isView={isThreadView} onView={handleThreadView} size="s" color="grey" content={t('comment.thread', { count: replys.length })} />
             </HStack>
-            <ReplyInput user={user} value={replyText} open={isReplyView} loading={loading} onChange={handleReply} onSubmit={handleMediaReply} onCancel={handleReplyCancel} />
+            <ReplyInput value={replyText} open={isReplyView} loading={loading} onChange={handleReply} onSubmit={handleMediaReply} onCancel={handleReplyCancel} />
           </VStack>
         </HStack>
         <ActionButton open={isMenu} onMenu={handleMenu} size="s" isRound disabled={disabled} actionItems={actionItems} />
@@ -152,7 +152,7 @@ export default function CommentContent(props: Props): React.JSX.Element {
       {isThreadView && (
         <VStack gap="5" className={cx(replys.length > 0 && 'mt_10 ml_50')}>
           {replys.map((reply) => (
-            <CommentThread key={reply.ulid} reply={reply} user={user} setReplys={setReplys} />
+            <CommentThread key={reply.ulid} reply={reply} setReplys={setReplys} />
           ))}
         </VStack>
       )}

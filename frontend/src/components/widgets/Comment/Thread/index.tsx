@@ -1,12 +1,13 @@
 import { ChangeEvent, SetStateAction, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Reply } from 'types/internal/comment'
-import { LikeCommentIn, UserMe } from 'types/internal/user'
+import { LikeCommentIn } from 'types/internal/user'
 import { putComment, deleteComment } from 'api/internal/comment'
 import { postLikeComment } from 'api/internal/user'
 import { FetchError } from 'utils/constants/enum'
 import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
+import { useUser } from 'components/hooks/useUser'
 import ActionButton from 'components/parts/Action/Button'
 import AvatarLink from 'components/parts/Avatar/Link'
 import CountLike from 'components/parts/Count/Like'
@@ -20,18 +21,17 @@ import CommentUpdate from '../Update'
 
 interface Props {
   reply: Reply
-  user: UserMe
   setReplys: (value: SetStateAction<Reply[]>) => void
 }
 
 export default function CommentThread(props: Props): React.JSX.Element {
-  const { reply, user, setReplys } = props
+  const { reply, setReplys } = props
   const { ulid, author, text } = reply
-  const { isActive } = user
 
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
   const { handleToast } = useToast()
+  const { user } = useUser()
   const [isMenu, setIsMenu] = useState<boolean>(false)
   const [isEdit, setIsEdit] = useState<boolean>(false)
   const [isModal, setIsModal] = useState<boolean>(false)
@@ -97,7 +97,7 @@ export default function CommentThread(props: Props): React.JSX.Element {
       <VStack gap="4" className="w_full">
         {!isEdit ? <CommentInfo comment={reply} /> : <CommentUpdate value={commentText} loading={loading} onChange={handleComment} onSubmit={handleUpdate} onCancel={handleEditToggle} />}
         <div className="fs_12">
-          <CountLike isLike={isLike} disable={!isActive} count={likeCount} onClick={handleLike} />
+          <CountLike isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
         </div>
       </VStack>
       <ActionButton open={isMenu} onMenu={handleMenu} isRound disabled={disabled} actionItems={actionItems} />

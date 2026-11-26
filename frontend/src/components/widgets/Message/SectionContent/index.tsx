@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next'
 import { SubscribeOut } from 'types/internal/channel'
 import { Chat, ChatDetail, Hashtag, MediaSeries } from 'types/internal/media/output'
-import { UserMe } from 'types/internal/user'
 import { MediaPath } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { useDatetime } from 'components/hooks/useDatetime'
+import { useUser } from 'components/hooks/useUser'
 import ButtonClose from 'components/parts/Button/Close'
 import CountLike from 'components/parts/Count/Like'
 import Divide from 'components/parts/Divide'
@@ -23,7 +23,6 @@ import style from './SectionContent.module.scss'
 
 interface Props {
   detail: ChatDetail
-  user: UserMe
   series: MediaSeries<Chat>
   subscribeCount: number
   isContent: boolean
@@ -38,11 +37,12 @@ interface Props {
 }
 
 export default function SectionContent(props: Props): React.JSX.Element {
-  const { detail, user, series, subscribeCount, isContent, isContentExpand, isFollowDisable, isOwner, onLike, onSubscribe, onContentExpand, onHashtags, onClose } = props
+  const { detail, series, subscribeCount, isContent, isContentExpand, isFollowDisable, isOwner, onLike, onSubscribe, onContentExpand, onHashtags, onClose } = props
   const { ulid, title, content, read, joined, thread, like, publishAt, period, expiresAt, channel, hashtags, mediaUser } = detail
 
   const { t } = useTranslation()
   const { formatDatetime } = useDatetime()
+  const { user } = useUser()
 
   return (
     <div className={cx(style.content, isContent && style.active)}>
