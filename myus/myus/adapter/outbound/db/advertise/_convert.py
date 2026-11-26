@@ -23,10 +23,10 @@ def convert_data(obj: Advertise) -> AdvertiseData:
         status=AdvertiseStatus(obj.status),
         format=AdvertiseFormat(obj.format),
         weeks=obj.weeks,
-        regions=[Region(r) for r in obj.regions],
         is_published=obj.is_published,
         created_at=obj.created_at,
         updated_at=obj.updated_at,
+        regions=[Region(r) for r in obj.regions],
         price=Money(amount=obj.price, currency=Currency(obj.currency)),
         period=obj.period,
     )
