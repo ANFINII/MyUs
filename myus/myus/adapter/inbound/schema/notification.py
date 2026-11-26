@@ -17,7 +17,7 @@ class NotificationContentOut(BaseModel):
     ulid: str
     title: str
     text: str
-    read: int
+    view_count: int
     media_type: MediaType | None
     media_ulid: str
     thread_ulid: str

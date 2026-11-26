@@ -47,7 +47,7 @@ interface Props {
     ulid: string
     title: string
     content: string
-    read: number
+    viewCount: number
     like: number
     publishedAt: Date
     comments: Comment[]
@@ -60,7 +60,7 @@ interface Props {
 
 export default function MediaDetailLeft(props: Props): React.JSX.Element {
   const { media } = props
-  const { title, content, read, publishedAt, channel, mediaUser } = media
+  const { title, content, viewCount, publishedAt, channel, mediaUser } = media
 
   const initFormState = {
     isLike: mediaUser.isLike,
@@ -129,7 +129,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
           <time className={style.media_detail_aria_1}>{formatDatetime(publishedAt)}</time>
 
           <div className={style.media_detail_aria_2}>
-            <CountRead read={read} />
+            <CountRead viewCount={viewCount} />
             <CountLike isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
           </div>
 

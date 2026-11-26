@@ -12,7 +12,7 @@ from myus.utils.enum.i18n import Region
 from myus.utils.functions.common import create_url
 from myus.utils.functions.map import prefecture_region
 from myus.utils.functions.transaction import atomic_result
-from ._convert import advertise_pace, is_active, save_read_data
+from ._convert import advertise_pace, is_active, save_view_count_data
 from ..dto.user import AuthorDTO
 from ..user._convert import get_author_map_data
 from ..user.core import get_user_data
@@ -128,9 +128,9 @@ def increment_advertise_read(ulid: str, ip_address: str) -> Result[int, FindErro
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    read_ret = atomic_result(lambda: save_read_data(obj.id, obj.read, ip_address))
+    read_ret = atomic_result(lambda: save_view_count_data(obj.id, obj.view_count, ip_address))
     if read_ret.is_err:
         return Result.err(read_ret.err_value)
 
-    read = read_ret.ok_value
-    return Result.ok(read)
+    view_count = read_ret.ok_value
+    return Result.ok(view_count)

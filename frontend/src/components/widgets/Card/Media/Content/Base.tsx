@@ -13,7 +13,7 @@ interface Props {
 
 export default function CardMediaContentBase(props: Props): React.JSX.Element {
   const { media, isSide } = props
-  const { title, read, like, createdAt, channel } = media
+  const { title, viewCount, like, createdAt, channel } = media
   const { name } = channel
 
   const { formatTimeAgo } = useDatetime()
@@ -27,7 +27,7 @@ export default function CardMediaContentBase(props: Props): React.JSX.Element {
       <div className={style.stats}>
         <span className={style.stat}>
           <IconCaret size="14" />
-          {formatCount(read)}
+          {formatCount(viewCount)}
         </span>
         <span className={style.stat}>
           <IconHand size="14" type="off" />

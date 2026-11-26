@@ -16,7 +16,7 @@ def convert_data(obj: Comic) -> ComicData:
         image=obj.image.name or "",
         pages=[p.image.name for p in obj.comic.all() if p.image.name],
         free_pages=obj.free_pages,
-        read=obj.read,
+        view_count=obj.view_count,
         like=obj.like_count,
         category_ulid=category.ulid if category is not None else "",
         is_published=obj.is_published,
@@ -47,7 +47,7 @@ def marshal_data(data: ComicData) -> Comic:
         content=data.content,
         image=data.image,
         free_pages=data.free_pages,
-        read=data.read,
+        view_count=data.view_count,
         is_published=data.is_published,
         published_at=data.published_at,
     )

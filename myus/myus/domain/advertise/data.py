@@ -16,7 +16,7 @@ class AdvertiseData:
     content: str
     image: str
     video: str
-    read: int
+    view_count: int
     impression: int
     weeks: int
     price: Money

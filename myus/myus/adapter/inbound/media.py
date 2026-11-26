@@ -261,7 +261,7 @@ class VideoAPI:
                 is_advertise=obj.is_advertise,
                 comments=convert_comments(obj.comments),
                 hashtags=convert_hashtags(obj.hashtags),
-                read=obj.read,
+                view_count=obj.view_count,
                 like=obj.like,
                 is_published=obj.is_published,
                 published_at=obj.published_at,
@@ -380,7 +380,7 @@ class AudioAPI:
                 hires=convert_hires(obj.hires),
                 product=convert_product(obj.product),
                 hashtags=convert_hashtags(obj.hashtags),
-                read=obj.read,
+                view_count=obj.view_count,
                 like=obj.like,
                 is_published=obj.is_published,
                 published_at=obj.published_at,
@@ -527,7 +527,7 @@ class BlogAPI:
                 comments=convert_comments(obj.comments),
                 product=convert_product(obj.product),
                 hashtags=convert_hashtags(obj.hashtags),
-                read=obj.read,
+                view_count=obj.view_count,
                 like=obj.like,
                 is_published=obj.is_published,
                 published_at=obj.published_at,
@@ -644,7 +644,7 @@ class ComicAPI:
                 comments=convert_comments(obj.comments),
                 product=convert_product(obj.product),
                 hashtags=convert_hashtags(obj.hashtags),
-                read=obj.read,
+                view_count=obj.view_count,
                 like=obj.like,
                 is_published=obj.is_published,
                 published_at=obj.published_at,
@@ -761,7 +761,7 @@ class PictureAPI:
                 comments=convert_comments(obj.comments),
                 product=convert_product(obj.product),
                 hashtags=convert_hashtags(obj.hashtags),
-                read=obj.read,
+                view_count=obj.view_count,
                 like=obj.like,
                 is_published=obj.is_published,
                 published_at=obj.published_at,
@@ -909,7 +909,7 @@ class ChatAPI:
                 messages=convert_messages(obj.messages),
                 product=convert_product(obj.product),
                 hashtags=convert_hashtags(obj.hashtags),
-                read=obj.read,
+                view_count=obj.view_count,
                 like=obj.like,
                 is_published=obj.is_published,
                 published_at=obj.published_at,
@@ -951,8 +951,8 @@ class MediaReadAPI:
                 case _:
                     assert_never(ret.err_value)
 
-        read = ret.ok_value
-        return 200, MediaReadOut(read=read)
+        view_count = ret.ok_value
+        return 200, MediaReadOut(view_count=view_count)
 
 
 def convert_videos(objs: list[VideoData]) -> list[VideoOut]:
@@ -966,7 +966,7 @@ def convert_videos(objs: list[VideoData]) -> list[VideoOut]:
             convert=x.convert,
             encode_status=x.encode_status,
             is_advertise=x.is_advertise,
-            read=x.read,
+            view_count=x.view_count,
             like=x.like,
             category_ulid=x.category_ulid,
             is_published=x.is_published,
@@ -990,7 +990,7 @@ def convert_audios(objs: list[AudioData]) -> list[AudioOut]:
             audio=x.audio,
             gain=x.gain,
             encode_status=x.encode_status,
-            read=x.read,
+            view_count=x.view_count,
             like=x.like,
             category_ulid=x.category_ulid,
             is_published=x.is_published,
@@ -1029,7 +1029,7 @@ def convert_blogs(objs: list[BlogData]) -> list[BlogOut]:
             richtext=x.richtext,
             paid_text="",
             is_promotion=x.is_promotion,
-            read=x.read,
+            view_count=x.view_count,
             like=x.like,
             category_ulid=x.category_ulid,
             is_published=x.is_published,
@@ -1052,7 +1052,7 @@ def convert_comics(objs: list[ComicData]) -> list[ComicOut]:
             image=x.image,
             free_pages=x.free_pages,
             pages=[ComicPageOut(path=p, url=create_comic_page_url(p)) for p in x.pages],
-            read=x.read,
+            view_count=x.view_count,
             like=x.like,
             category_ulid=x.category_ulid,
             is_published=x.is_published,
@@ -1075,7 +1075,7 @@ def convert_pictures(objs: list[PictureData]) -> list[PictureOut]:
             image=x.image,
             is_commercial=x.is_commercial,
             images=convert_picture_images(x.images),
-            read=x.read,
+            view_count=x.view_count,
             like=x.like,
             category_ulid=x.category_ulid,
             is_published=x.is_published,
@@ -1103,7 +1103,7 @@ def convert_chats(objs: list[ChatData]) -> list[ChatOut]:
             joined=x.joined_count,
             ends_on=x.ends_on,
             sale_ends_on=x.sale_ends_on,
-            read=x.read,
+            view_count=x.view_count,
             like=x.like,
             category_ulid=x.category_ulid,
             is_published=x.is_published,

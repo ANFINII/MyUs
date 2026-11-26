@@ -79,10 +79,10 @@ class AdvertiseRepository(AdvertiseInterface):
         return Result.ok(Advertise.objects.filter(*_filter_q_list(filter)).count())
 
     @Result.shield_exception()
-    def save_read(self, media_id: int) -> Result[int, FatalError]:
-        Advertise.objects.filter(id=media_id).update(read=F("read") + 1)
-        read = Advertise.objects.filter(id=media_id).values_list("read", flat=True).first()
-        return Result.ok(read if read is not None else 0)
+    def save_view_count(self, media_id: int) -> Result[int, FatalError]:
+        Advertise.objects.filter(id=media_id).update(view_count=F("view_count") + 1)
+        view_count = Advertise.objects.filter(id=media_id).values_list("view_count", flat=True).first()
+        return Result.ok(view_count if view_count is not None else 0)
 
     @Result.shield_exception()
     def save_impression(self, media_id: int) -> Result[int, FatalError]:

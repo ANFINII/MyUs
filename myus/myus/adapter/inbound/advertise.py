@@ -64,8 +64,8 @@ class AdvertiseAPI:
                 case _:
                     assert_never(ret.err_value)
 
-        read = ret.ok_value
-        return 200, AdvertiseReadOut(read=read)
+        view_count = ret.ok_value
+        return 200, AdvertiseReadOut(view_count=view_count)
 
 
 def convert_advertises(objs: list[AdvertiseData], author_map: dict[int, AuthorDTO]) -> list[AdvertiseOut]:
@@ -77,7 +77,7 @@ def convert_advertises(objs: list[AdvertiseData], author_map: dict[int, AuthorDT
             content=o.content,
             image=o.image,
             video=o.video,
-            read=o.read,
+            view_count=o.view_count,
             impression=o.impression,
             weeks=o.weeks,
             price=MoneyOut(amount=o.price.amount, currency=o.price.currency),

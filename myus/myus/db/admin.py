@@ -211,7 +211,7 @@ class NgWordAdmin(ImportExportModelAdmin):
 
 @admin.register(Video)
 class VideoAdmin(ImportExportModelAdmin):
-    list_display = ("id", "channel", "title", "read", "total_like", "comment_count", "score", "is_published", "created_at", "updated_at")
+    list_display = ("id", "channel", "title", "view_count", "total_like", "comment_count", "score", "is_published", "created_at", "updated_at")
     list_select_related = ("channel",)
     search_fields = ("title", "channel__owner__nickname", "created_at")
     ordering = ("channel", "-created_at")
@@ -221,14 +221,14 @@ class VideoAdmin(ImportExportModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "title", "content", "image", "video", "convert", "like", "read", "is_published", "published_at")}),
+        ("編集項目", {"fields": ("channel", "title", "content", "image", "video", "convert", "like", "view_count", "is_published", "published_at")}),
         ("確認項目", {"fields": ("total_like", "comment_count", "created_at", "updated_at")})
     ]
 
 
 @admin.register(Audio)
 class AudioAdmin(ImportExportModelAdmin):
-    list_display = ("id", "channel", "title", "read", "total_like", "comment_count", "is_published", "created_at", "updated_at")
+    list_display = ("id", "channel", "title", "view_count", "total_like", "comment_count", "is_published", "created_at", "updated_at")
     list_select_related = ("channel",)
     search_fields = ("title", "channel__owner__nickname", "created_at")
     ordering = ("channel", "-created_at")
@@ -238,14 +238,14 @@ class AudioAdmin(ImportExportModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "title", "content", "lyric", "audio", "like", "read", "is_published", "published_at")}),
+        ("編集項目", {"fields": ("channel", "title", "content", "lyric", "audio", "like", "view_count", "is_published", "published_at")}),
         ("確認項目", {"fields": ("total_like", "comment_count", "created_at", "updated_at")})
     ]
 
 
 @admin.register(Comic)
 class ComicAdmin(ImportExportModelAdmin):
-    list_display = ("id", "channel", "title", "read", "total_like", "comment_count", "is_published", "created_at", "updated_at")
+    list_display = ("id", "channel", "title", "view_count", "total_like", "comment_count", "is_published", "created_at", "updated_at")
     list_select_related = ("channel",)
     search_fields = ("title", "channel__owner__nickname", "created_at")
     ordering = ("channel", "-created_at")
@@ -255,14 +255,14 @@ class ComicAdmin(ImportExportModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "title", "content", "image", "like", "read", "is_published", "published_at")}),
+        ("編集項目", {"fields": ("channel", "title", "content", "image", "like", "view_count", "is_published", "published_at")}),
         ("確認項目", {"fields": ("total_like", "comment_count", "created_at", "updated_at")})
     ]
 
 
 @admin.register(Picture)
 class PictureAdmin(ImportExportModelAdmin):
-    list_display = ("id", "channel", "title", "read", "total_like", "comment_count", "is_published", "created_at", "updated_at")
+    list_display = ("id", "channel", "title", "view_count", "total_like", "comment_count", "is_published", "created_at", "updated_at")
     list_select_related = ("channel",)
     search_fields = ("title", "channel__owner__nickname", "created_at")
     ordering = ("channel", "-created_at")
@@ -272,14 +272,14 @@ class PictureAdmin(ImportExportModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "title", "content", "image", "is_commercial", "like", "read", "is_published", "published_at")}),
+        ("編集項目", {"fields": ("channel", "title", "content", "image", "is_commercial", "like", "view_count", "is_published", "published_at")}),
         ("確認項目", {"fields": ("total_like", "comment_count", "created_at", "updated_at")})
     ]
 
 
 @admin.register(Blog)
 class BlogAdmin(ImportExportModelAdmin):
-    list_display = ("id", "channel", "title", "read", "total_like", "comment_count", "is_published", "created_at", "updated_at")
+    list_display = ("id", "channel", "title", "view_count", "total_like", "comment_count", "is_published", "created_at", "updated_at")
     list_select_related = ("channel",)
     search_fields = ("title", "channel__owner__nickname", "created_at")
     ordering = ("channel", "-created_at")
@@ -289,14 +289,14 @@ class BlogAdmin(ImportExportModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "title", "content", "richtext", "image", "like", "read", "is_published", "published_at", "is_promotion")}),
+        ("編集項目", {"fields": ("channel", "title", "content", "richtext", "image", "like", "view_count", "is_published", "published_at", "is_promotion")}),
         ("確認項目", {"fields": ("total_like", "comment_count", "created_at", "updated_at")})
     ]
 
 
 @admin.register(Chat)
 class ChatAdmin(ImportExportModelAdmin):
-    list_display = ("id", "channel", "title", "read", "total_like", "thread_count", "joined_count", "ends_on", "is_published", "created_at", "updated_at")
+    list_display = ("id", "channel", "title", "view_count", "total_like", "thread_count", "joined_count", "ends_on", "is_published", "created_at", "updated_at")
     list_select_related = ("channel",)
     search_fields = ("title", "channel__owner__nickname", "created_at")
     ordering = ("channel", "-created_at")
@@ -306,7 +306,7 @@ class ChatAdmin(ImportExportModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "title", "content", "like", "read", "ends_on", "sale_ends_on", "is_published", "published_at")}),
+        ("編集項目", {"fields": ("channel", "title", "content", "like", "view_count", "ends_on", "sale_ends_on", "is_published", "published_at")}),
         ("確認項目", {"fields": ("total_like", "thread_count", "joined_count", "created_at", "updated_at")})
     ]
 
@@ -348,16 +348,16 @@ class NotificationAdmin(ImportExportModelAdmin):
 
 @admin.register(Advertise)
 class AdvertiseAdmin(ImportExportModelAdmin):
-    list_display = ("id", "author", "title", "url", "read", "impression", "type", "status", "ends_on", "is_published", "created_at", "updated_at")
+    list_display = ("id", "author", "title", "url", "view_count", "impression", "type", "status", "ends_on", "is_published", "created_at", "updated_at")
     list_select_related = ("author",)
     search_fields = ("title", "author__nickname", "created_at")
     ordering = ("author", "created_at")
-    readonly_fields = ("read", "impression", "created_at", "updated_at")
+    readonly_fields = ("view_count", "impression", "created_at", "updated_at")
 
     # 詳細画面
     fieldsets = [
         ("編集項目", {"fields": ("author", "title", "url", "content", "image", "video", "type", "status", "format", "weeks", "price", "currency", "regions", "ends_on", "is_published")}),
-        ("確認項目", {"fields": ("read", "impression", "created_at", "updated_at")})
+        ("確認項目", {"fields": ("view_count", "impression", "created_at", "updated_at")})
     ]
 
 

@@ -17,7 +17,7 @@ interface Props {
 
 export default function AdvertiseCard(props: Props): React.JSX.Element {
   const { item, name = '', label = '' } = props
-  const { ulid, url, title, image, video, read } = item
+  const { ulid, url, title, image, video, viewCount } = item
 
   const handleRead = () => postAdvertiseRead(ulid)
 
@@ -38,7 +38,7 @@ export default function AdvertiseCard(props: Props): React.JSX.Element {
             {name !== '' && <div className={style.name}>{name}</div>}
             <div className={style.font}>
               <IconCaret size="14" className={style.margin} />
-              {formatCount(read)}
+              {formatCount(viewCount)}
             </div>
           </VStack>
         </HStack>

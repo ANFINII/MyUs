@@ -32,7 +32,7 @@ from myus.utils.functions.file import complete_multipart_upload, create_comic_pa
 from myus.utils.functions.map import comment_type_no_map, prefecture_region
 from myus.utils.functions.media import is_stored_media, save_picture_thumbnail, save_picture_upload, save_upload, upload_rule, validate_uploads
 from myus.utils.functions.transaction import atomic_result
-from ._convert import get_media_repository, home_sort_type, get_media_user_data, create_video_data, create_audio_data, create_blog_data, create_comic_data, create_picture_data, create_chat_data, save_read_data, convert_picture_upload
+from ._convert import get_media_repository, home_sort_type, get_media_user_data, create_video_data, create_audio_data, create_blog_data, create_comic_data, create_picture_data, create_chat_data, save_view_count_data, convert_picture_upload
 from ..category._convert import get_category_data
 from ..channel.core import get_channel_data
 from ..comment._convert import get_comments_data
@@ -86,7 +86,7 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Re
         convert="",
         encode_status=EncodeStatus.ENCODING,
         is_advertise=input.is_advertise or not is_advertise_off,
-        read=0,
+        view_count=0,
         like=0,
         category_ulid="",
         is_published=input.is_published,
@@ -228,7 +228,7 @@ def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, image
         audio=audio_path,
         gain=0.0,
         encode_status=EncodeStatus.ENCODING,
-        read=0,
+        view_count=0,
         like=0,
         category_ulid="",
         is_published=input.is_published,
@@ -312,7 +312,7 @@ def create_blog(user_id: int, input: BlogCreateDTO, image: UploadedFile) -> Resu
         paid_text=input.paid_text,
         is_promotion=input.is_promotion,
         image=save_upload(image, ImageUpload.BLOG, channel.ulid),
-        read=0,
+        view_count=0,
         like=0,
         category_ulid="",
         is_published=input.is_published,
@@ -379,7 +379,7 @@ def create_comic(user_id: int, input: ComicCreateDTO, image: UploadedFile, pages
         image=save_upload(image, ImageUpload.COMIC, channel.ulid),
         pages=[save_upload(p, ImageUpload.COMIC_PAGE, channel.ulid) for p in pages],
         free_pages=0,
-        read=0,
+        view_count=0,
         like=0,
         category_ulid="",
         is_published=input.is_published,
@@ -447,7 +447,7 @@ def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedF
         content=input.content,
         image=thumbnail,
         is_commercial=False,
-        read=0,
+        view_count=0,
         like=0,
         category_ulid="",
         is_published=input.is_published,
@@ -511,7 +511,7 @@ def create_chat(user_id: int, input: ChatCreateDTO) -> Result[MediaCreateDTO, Wr
         ulid="",
         title=input.title,
         content=input.content,
-        read=0,
+        view_count=0,
         like=0,
         ends_on=input.ends_on,
         sale_ends_on=None,
@@ -839,7 +839,7 @@ def get_video_detail(user_id: int | None, ulid: str, is_published: bool = True) 
         video=create_url(obj.video),
         convert=create_url(obj.convert),
         is_advertise=obj.is_advertise or not is_advertise_off,
-        read=obj.read,
+        view_count=obj.view_count,
         like=obj.like,
         is_published=obj.is_published,
         published_at=obj.published_at,
@@ -921,7 +921,7 @@ def get_audio_detail(user_id: int | None, ulid: str, is_published: bool = True) 
         image=create_url(obj.image),
         audio=create_url(obj.audio),
         gain=obj.gain,
-        read=obj.read,
+        view_count=obj.view_count,
         like=obj.like,
         is_purchased=is_purchased,
         is_published=obj.is_published,
@@ -1084,7 +1084,7 @@ def get_blog_detail(user_id: int | None, ulid: str, is_published: bool = True) -
         paid_text=obj.paid_text if is_owner or is_purchased else "",
         is_promotion=obj.is_promotion,
         image=create_url(obj.image),
-        read=obj.read,
+        view_count=obj.view_count,
         like=obj.like,
         is_purchased=is_purchased,
         is_published=obj.is_published,
@@ -1169,7 +1169,7 @@ def get_comic_detail(user_id: int | None, ulid: str, is_published: bool = True) 
         image=create_url(obj.image),
         page_count=len(obj.pages),
         pages=[create_comic_page_url(p) for p in pages],
-        read=obj.read,
+        view_count=obj.view_count,
         like=obj.like,
         is_purchased=is_purchased,
         is_published=obj.is_published,
@@ -1252,7 +1252,7 @@ def get_picture_detail(user_id: int | None, ulid: str, is_published: bool = True
         content=obj.content,
         image=create_url(obj.image),
         is_commercial=obj.is_commercial,
-        read=obj.read,
+        view_count=obj.view_count,
         like=obj.like,
         is_purchased=is_purchased,
         is_published=obj.is_published,
@@ -1341,7 +1341,7 @@ def get_chat_detail(user_id: int | None, ulid: str, is_published: bool = True) -
         ends_on=obj.ends_on,
         sale_ends_on=obj.sale_ends_on,
         expires_at=purchase.expires_at if purchase is not None else None,
-        read=obj.read,
+        view_count=obj.view_count,
         like=obj.like,
         is_purchased=is_purchased,
         is_published=obj.is_published,
@@ -1411,9 +1411,9 @@ def increment_media_read(user_id: int | None, media_type: MediaType, ulid: str, 
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    read_ret = atomic_result(lambda: save_read_data(media_type, obj.id, obj.read, obj.channel.owner_id, ip_address, obj.category_ulid, region))
+    read_ret = atomic_result(lambda: save_view_count_data(media_type, obj.id, obj.view_count, obj.channel.owner_id, ip_address, obj.category_ulid, region))
     if read_ret.is_err:
         return Result.err(read_ret.err_value)
 
-    read = read_ret.ok_value
-    return Result.ok(read)
+    view_count = read_ret.ok_value
+    return Result.ok(view_count)

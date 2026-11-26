@@ -131,7 +131,7 @@ export interface ContentObject {
   ulid: string
   title: string
   text: string
-  read: number
+  viewCount: number
   mediaType?: MediaType
   mediaUlid: string
   threadUlid: string

@@ -130,7 +130,7 @@ def media_image(media: MediaDataType) -> str:
 
 
 def convert_series_item(media: MediaDataType) -> SeriesItemDTO:
-    return SeriesItemDTO(ulid=media.ulid, title=media.title, image=create_url(media_image(media)), read=media.read, is_published=media.is_published, published_at=media.published_at)
+    return SeriesItemDTO(ulid=media.ulid, title=media.title, image=create_url(media_image(media)), view_count=media.view_count, is_published=media.is_published, published_at=media.published_at)
 
 
 @Result.shield_exception()

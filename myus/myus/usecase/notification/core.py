@@ -57,7 +57,7 @@ def get_notification(user_id: int) -> Result[NotificationDTO, FatalError]:
                 ulid=o.content.ulid,
                 title=o.content.title,
                 text=o.content.text,
-                read=o.content.read,
+                view_count=o.content.view_count,
                 media_type=o.content.media_type,
                 media_ulid=o.content.media_ulid,
                 thread_ulid=o.content.thread_ulid,

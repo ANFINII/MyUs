@@ -19,7 +19,7 @@ class SeriesItemDTO:
     ulid: str
     title: str
     image: str
-    read: int
+    view_count: int
     is_published: bool
     published_at: datetime
 

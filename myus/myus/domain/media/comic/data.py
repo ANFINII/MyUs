@@ -13,7 +13,7 @@ class ComicData:
     image: str
     pages: list[str]
     free_pages: int
-    read: int
+    view_count: int
     like: int
     category_ulid: str
     is_published: bool

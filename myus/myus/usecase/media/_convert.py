@@ -222,7 +222,7 @@ def save_media_view_data(media_type: MediaType, category_ulid: str, region: Regi
 
 
 @Result.shield_exception()
-def save_read_data(media_type: MediaType, media_id: int, read: int, owner_id: int, ip_address: str, category_ulid: str, region: Region | None) -> Result[int, FatalError]:
+def save_view_count_data(media_type: MediaType, media_id: int, view_count: int, owner_id: int, ip_address: str, category_ulid: str, region: Region | None) -> Result[int, FatalError]:
     repo = get_media_repository(media_type)
     access_ret = save_access_data(ip_address, AccessType(media_type.value), media_id)
     if access_ret.is_err:
@@ -230,9 +230,9 @@ def save_read_data(media_type: MediaType, media_id: int, read: int, owner_id: in
 
     is_accessed = access_ret.ok_value
     if not is_accessed:
-        return Result.ok(read)
+        return Result.ok(view_count)
 
-    read_ret = repo.save_read(media_id)
+    read_ret = repo.save_view_count(media_id)
     if read_ret.is_err:
         return Result.err(read_ret.err_value)
 

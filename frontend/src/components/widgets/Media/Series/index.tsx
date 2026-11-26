@@ -44,7 +44,7 @@ export default function MediaDetailSeries(props: Props): React.JSX.Element {
               <span className={style.index}>{i + 1}</span>
               <ExImage src={thumbnail(item)} className={style.thumbnail} />
               <span className={style.item_title}>{item.title}</span>
-              <span className={style.read}>{formatCount(item.read)}</span>
+              <span className={style.read}>{formatCount(item.viewCount)}</span>
             </Link>
           </li>
         ))}

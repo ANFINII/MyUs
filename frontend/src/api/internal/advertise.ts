@@ -12,6 +12,6 @@ export const getUserAdvertises = async (userUlid: string): Promise<ApiOut<Advert
   return await apiOut(apiClient('json').get(apiAdvertiseUser(userUlid)))
 }
 
-export const postAdvertiseRead = async (ulid: string): Promise<ApiOut<{ read: number }>> => {
+export const postAdvertiseRead = async (ulid: string): Promise<ApiOut<{ viewCount: number }>> => {
   return await apiOut(apiClient('json').post(apiAdvertiseRead(ulid)))
 }

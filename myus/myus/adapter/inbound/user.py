@@ -315,7 +315,7 @@ class UserAPI:
                         ulid=item.content_object.ulid,
                         title=item.content_object.title,
                         text=item.content_object.text,
-                        read=item.content_object.read,
+                        view_count=item.content_object.view_count,
                         media_type=item.content_object.media_type,
                         media_ulid=item.content_object.media_ulid,
                         thread_ulid=item.content_object.thread_ulid,
