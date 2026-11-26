@@ -61,7 +61,7 @@ export default function UserpageSeries(props: Props): React.JSX.Element {
             <span className={style.index}>#</span>
             <span className={style.header_title}>{t('playlist.title')}</span>
             <div className={style.columns}>
-              <span className={style.read}>{t('manage.table.view')}</span>
+              <span className={style.view}>{t('manage.table.view')}</span>
               <span className={style.date}>{t('playlist.publishDate')}</span>
             </div>
           </div>
@@ -76,7 +76,7 @@ export default function UserpageSeries(props: Props): React.JSX.Element {
                     <div className={style.item_channel}>{channel.name}</div>
                   </div>
                   <div className={style.columns}>
-                    <span className={style.read}>{formatCount(item.viewCount)}</span>
+                    <span className={style.view}>{formatCount(item.viewCount)}</span>
                     <time className={style.date}>{formatNumericDate(item.publishedAt)}</time>
                   </div>
                 </Link>
