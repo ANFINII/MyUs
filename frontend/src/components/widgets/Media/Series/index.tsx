@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Blog, Chat, Comic, MediaSeries, Audio, Picture, Video } from 'types/internal/media/output'
-import { MediaPath, UserPageTab } from 'utils/constants/enum'
+import { MediaPath, UserpageTab } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
 import ExImage from 'components/parts/ExImage'
@@ -33,7 +33,7 @@ export default function MediaDetailSeries(props: Props): React.JSX.Element {
   return (
     <section className={cx(style.series, className)}>
       <div className={style.header}>
-        <Link href={`/userpage/${userUlid}?channel=${channelUlid}&tab=${UserPageTab.Series}`} className={style.label}>{t('media.series.label')}</Link>
+        <Link href={`/userpage/${userUlid}?channel=${channelUlid}&tab=${UserpageTab.Series}`} className={style.label}>{t('media.series.label')}</Link>
         <Link href={`/userpage/series/${seriesUlid}`} className={style.title}>{title}</Link>
         <span className={style.position}>{`${index + 1} / ${items.length}`}</span>
       </div>

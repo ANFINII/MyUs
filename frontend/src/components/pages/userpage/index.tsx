@@ -1,28 +1,28 @@
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query'
-import { userPageAdvertisesQuery, userPageMediaQuery, userPagePlaylistsQuery, userPageQuery, userPageSeriesListQuery } from 'lib/query/options'
-import { UserPageMedia } from 'types/internal/userpage'
+import { userpageAdvertisesQuery, userpageMediaQuery, userpagePlaylistsQuery, userpageQuery, userpageSeriesListQuery } from 'lib/query/options'
+import { UserpageMedia } from 'types/internal/userpage'
 import { searchParams, selectChannelUlid } from 'utils/functions/common'
 import { useRouter } from 'components/hooks/useRouter'
 import Userpage from './view'
 
-const initMedia: UserPageMedia = { videos: [], audios: [], blogs: [], comics: [], pictures: [], chats: [] }
+const initMedia: UserpageMedia = { videos: [], audios: [], blogs: [], comics: [], pictures: [], chats: [] }
 
 export default function UserpagePage(): React.JSX.Element {
   const router = useRouter()
   const params = searchParams(router.query)
   const ulid = String(router.query.ulid ?? '')
   const queryChannel = String(router.query.channel ?? '')
-  const { data } = useSuspenseQuery(userPageQuery(ulid))
+  const { data } = useSuspenseQuery(userpageQuery(ulid))
   const channelUlid = selectChannelUlid(data.channels, queryChannel)
-  const media = useQuery({ ...userPageMediaQuery(ulid, channelUlid, params), enabled: channelUlid !== '' })
-  const series = useQuery({ ...userPageSeriesListQuery(ulid, channelUlid), enabled: channelUlid !== '' })
-  const playlists = useQuery(userPagePlaylistsQuery(ulid))
-  const advertises = useQuery(userPageAdvertisesQuery(ulid, params))
+  const media = useQuery({ ...userpageMediaQuery(ulid, channelUlid, params), enabled: channelUlid !== '' })
+  const series = useQuery({ ...userpageSeriesListQuery(ulid, channelUlid), enabled: channelUlid !== '' })
+  const playlists = useQuery(userpagePlaylistsQuery(ulid))
+  const advertises = useQuery(userpageAdvertisesQuery(ulid, params))
 
   return (
     <Userpage
       key={`${ulid}${params.search ?? ''}`}
-      userPage={data}
+      userpage={data}
       ulid={ulid}
       channelUlid={channelUlid}
       media={media.data ?? initMedia}

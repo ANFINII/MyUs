@@ -25,7 +25,7 @@ const loadGtag = (measurementId: string): void => {
   document.head.appendChild(script)
 }
 
-export const trackUserPageView = (ulid: string, measurementId: string, title: string): void => {
+export const trackUserpageView = (ulid: string, measurementId: string, title: string): void => {
   if (!import.meta.env.PROD || !isMeasurementId(measurementId)) return
   loadGtag(measurementId)
   if (!configured.has(measurementId)) {
@@ -37,12 +37,12 @@ export const trackUserPageView = (ulid: string, measurementId: string, title: st
   gtag('event', 'page_view', camelSnake({ sendTo: measurementId, pageLocation: window.location.href, pageTitle: title }))
 }
 
-export const trackUserPageEvent = (name: string, params: Record<string, string>): void => {
+export const trackUserpageEvent = (name: string, params: Record<string, string>): void => {
   if (current.measurementId === '') return
   gtag('event', name, camelSnake({ ...params, sendTo: current.measurementId }))
 }
 
-export const leaveUserPage = (pathname: string): void => {
+export const leaveUserpage = (pathname: string): void => {
   if (current.measurementId === '' || pathname.endsWith(`/userpage/${current.ulid}`)) return
   window[`ga-disable-${current.measurementId}`] = true
   current = { ulid: '', measurementId: '' }

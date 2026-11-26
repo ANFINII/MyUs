@@ -48,7 +48,7 @@ import {
   settingProfileLoader,
   signupLoader,
   subscribeChannelsLoader,
-  userPageLoader,
+  userpageLoader,
   videoLoader,
   videosLoader,
   withdrawalLoader,
@@ -83,7 +83,7 @@ const page = <TPath extends string>(path: TPath, load: PageImport, loader?: Page
 
 export const routeTree = rootRoute.addChildren([
   page('/', () => import('components/pages/home'), homeLoader),
-  page('/userpage/$ulid', () => import('components/pages/userpage'), userPageLoader, ['search', 'channel']),
+  page('/userpage/$ulid', () => import('components/pages/userpage'), userpageLoader, ['search', 'channel']),
   page('/userpage/series/$ulid', () => import('components/pages/userpage/series'), seriesLoader),
   page('/userpage/playlist/$ulid', () => import('components/pages/userpage/playlist'), playlistLoader),
   page('/media/video', () => import('components/pages/media/video'), videosLoader),

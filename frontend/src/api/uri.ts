@@ -24,10 +24,10 @@ export const apiLikeComment = base + '/user/like/comment'
 export const apiNotification = base + '/user/notification'
 export const apiNotificationConfirmed = base + '/user/notification/confirmed'
 export const apiNotificationDeleted = base + '/user/notification/deleted'
-export const apiUserPage = (ulid: string) => base + `/user/userpage/${ulid}`
-export const apiUserPageMedia = (ulid: string, channelUlid: string) => base + `/user/userpage/${ulid}/media?channel_ulid=${channelUlid}`
+export const apiUserpage = (ulid: string) => base + `/user/userpage/${ulid}`
+export const apiUserpageMedia = (ulid: string, channelUlid: string) => base + `/user/userpage/${ulid}/media?channel_ulid=${channelUlid}`
 export const apiUserPlaylists = (ulid: string) => base + `/media/playlist/user/${ulid}`
-export const apiUserPageAdvertise = (ulid: string) => base + `/user/userpage/${ulid}/advertise`
+export const apiUserpageAdvertise = (ulid: string) => base + `/user/userpage/${ulid}/advertise`
 
 // Setting
 export const apiSettingProfile = base + '/setting/profile'

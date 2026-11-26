@@ -1,14 +1,14 @@
 import { MouseEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { trackUserPageEvent } from 'lib/gtag'
+import { trackUserpageEvent } from 'lib/gtag'
 import { Advertise } from 'types/internal/advertise'
 import { Channel, SubscribeOut } from 'types/internal/channel'
 import { Search } from 'types/internal/media/output'
 import { Playlist } from 'types/internal/playlist'
 import { ChannelSeries } from 'types/internal/series'
 import { FollowOut } from 'types/internal/user'
-import { UserPage, UserPageMedia } from 'types/internal/userpage'
-import { MediaType, UserPageTab } from 'utils/constants/enum'
+import { UserpageMedia, UserpageOut } from 'types/internal/userpage'
+import { MediaType, UserpageTab } from 'utils/constants/enum'
 import { mediaCount } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { useRouter } from 'components/hooks/useRouter'
@@ -33,21 +33,21 @@ import PlaylistCard from 'components/widgets/Card/Playlist'
 import SeriesCard from 'components/widgets/Card/Series'
 import MediaDescription from 'components/widgets/Media/Description'
 import Empty from 'components/widgets/Status/Empty'
-import style from './UserPage.module.scss'
+import style from './Userpage.module.scss'
 
 interface Props {
-  userPage: UserPage
+  userpage: UserpageOut
   ulid: string
   channelUlid: string
-  media: UserPageMedia
+  media: UserpageMedia
   series: ChannelSeries[]
   playlists: Playlist[]
   advertises: Advertise[]
 }
 
 export default function Userpage(props: Props): React.JSX.Element {
-  const { userPage, ulid, channelUlid, media, series, playlists, advertises } = props
-  const { avatar, banner, nickname, email, bio, dateJoined, channels } = userPage
+  const { userpage, ulid, channelUlid, media, series, playlists, advertises } = props
+  const { avatar, banner, nickname, email, bio, dateJoined, channels } = userpage
 
   const router = useRouter()
   const { t, i18n } = useTranslation()
@@ -55,13 +55,13 @@ export default function Userpage(props: Props): React.JSX.Element {
   const search = useSearch(mediaCount(media))
   const [isBioView, setIsBioView] = useState<boolean>(false)
   const [isDescriptionView, setIsDescriptionView] = useState<boolean>(false)
-  const [isFollow, setIsFollow] = useState<boolean>(userPage.isFollow)
-  const [followerCount, setFollowerCount] = useState<number>(userPage.followerCount)
+  const [isFollow, setIsFollow] = useState<boolean>(userpage.isFollow)
+  const [followerCount, setFollowerCount] = useState<number>(userpage.followerCount)
   const [userChannels, setUserChannels] = useState<Channel[]>(channels)
-  const [subscribeChannelUlids, setSubscribeChannelUlids] = useState<string[]>(userPage.subscribeChannelUlids)
+  const [subscribeChannelUlids, setSubscribeChannelUlids] = useState<string[]>(userpage.subscribeChannelUlids)
 
   const isSelf = user.isActive && user.nickname === nickname
-  const selectedTab = Object.values(UserPageTab).find((value) => value === router.query.tab) ?? (search.name ? UserPageTab.Posts : UserPageTab.Info)
+  const selectedTab = Object.values(UserpageTab).find((value) => value === router.query.tab) ?? (search.name ? UserpageTab.Posts : UserpageTab.Info)
   const formattedDate = new Date(dateJoined).toLocaleDateString(i18n.language, { year: 'numeric', month: 'long', day: 'numeric' })
   const selectedChannel = userChannels.find((c) => c.ulid === channelUlid)
   const isSubscribe = !!selectedChannel && subscribeChannelUlids.includes(selectedChannel.ulid)
@@ -70,19 +70,19 @@ export default function Userpage(props: Props): React.JSX.Element {
     .filter((group) => group.items.length > 0)
 
   const tabItems = [
-    { key: UserPageTab.Info, label: t('media.userpage.info'), icon: <IconInfo size="18" type="line" /> },
-    { key: UserPageTab.Posts, label: t('media.userpage.posts'), icon: <IconGrid size="18" /> },
-    { key: UserPageTab.Series, label: t('media.userpage.series'), icon: <IconList size="18" /> },
-    { key: UserPageTab.Playlist, label: t('media.userpage.playlist'), icon: <IconPlaylist size="18" /> },
-    { key: UserPageTab.Advertise, label: t('media.userpage.advertise'), icon: <IconAdvertise size="18" /> },
+    { key: UserpageTab.Info, label: t('media.userpage.info'), icon: <IconInfo size="18" type="line" /> },
+    { key: UserpageTab.Posts, label: t('media.userpage.posts'), icon: <IconGrid size="18" /> },
+    { key: UserpageTab.Series, label: t('media.userpage.series'), icon: <IconList size="18" /> },
+    { key: UserpageTab.Playlist, label: t('media.userpage.playlist'), icon: <IconPlaylist size="18" /> },
+    { key: UserpageTab.Advertise, label: t('media.userpage.advertise'), icon: <IconAdvertise size="18" /> },
   ]
 
-  const tabSearch: Record<UserPageTab, Search | undefined> = {
-    [UserPageTab.Info]: undefined,
-    [UserPageTab.Posts]: search,
-    [UserPageTab.Series]: undefined,
-    [UserPageTab.Playlist]: undefined,
-    [UserPageTab.Advertise]: { ...search, count: advertises.length },
+  const tabSearch: Record<UserpageTab, Search | undefined> = {
+    [UserpageTab.Info]: undefined,
+    [UserpageTab.Posts]: search,
+    [UserpageTab.Series]: undefined,
+    [UserpageTab.Playlist]: undefined,
+    [UserpageTab.Advertise]: { ...search, count: advertises.length },
   }
 
   const handleBioView = () => setIsBioView(!isBioView)
@@ -92,30 +92,30 @@ export default function Userpage(props: Props): React.JSX.Element {
   const handleFollow = (data: FollowOut) => {
     setIsFollow(data.isFollow)
     setFollowerCount(data.followerCount)
-    trackUserPageEvent(data.isFollow ? 'follow' : 'unfollow', { contentType: 'user', itemId: ulid })
+    trackUserpageEvent(data.isFollow ? 'follow' : 'unfollow', { contentType: 'user', itemId: ulid })
   }
 
   const handleSubscribe = (data: SubscribeOut) => {
     if (!selectedChannel) return
     setSubscribeChannelUlids((prev) => (data.isSubscribe ? [...prev, selectedChannel.ulid] : prev.filter((u) => u !== selectedChannel.ulid)))
     setUserChannels((prev) => prev.map((c) => (c.ulid === selectedChannel.ulid ? { ...c, count: data.count } : c)))
-    trackUserPageEvent(data.isSubscribe ? 'subscribe' : 'unsubscribe', { contentType: 'channel', itemId: selectedChannel.ulid })
+    trackUserpageEvent(data.isSubscribe ? 'subscribe' : 'unsubscribe', { contentType: 'channel', itemId: selectedChannel.ulid })
   }
 
-  const handleTab = (key: UserPageTab) => {
+  const handleTab = (key: UserpageTab) => {
     router.replace({ pathname: `/userpage/${ulid}`, query: { search: router.query.search, channel: router.query.channel, tab: key } })
-    trackUserPageEvent('select_content', { contentType: 'tab', itemId: key })
+    trackUserpageEvent('select_content', { contentType: 'tab', itemId: key })
   }
 
   const handleContentClick = (e: MouseEvent<HTMLDivElement>) => {
     if (!(e.target instanceof Element)) return
     const href = e.target.closest('a')?.getAttribute('href')
     if (!href) return
-    trackUserPageEvent('select_content', { contentType: selectedTab, itemId: href })
+    trackUserpageEvent('select_content', { contentType: selectedTab, itemId: href })
   }
 
   const handleChannel = (value: string) => {
-    trackUserPageEvent('select_content', { contentType: 'channel', itemId: value })
+    trackUserpageEvent('select_content', { contentType: 'channel', itemId: value })
     router.replace({ pathname: `/userpage/${ulid}`, query: { channel: value, tab: router.query.tab } })
   }
 
@@ -134,7 +134,7 @@ export default function Userpage(props: Props): React.JSX.Element {
             </p>
             <div className={style.count}>
               <span>{t('media.userpage.follower', { count: followerCount })}</span>
-              <span>{t('media.userpage.following', { count: userPage.followingCount })}</span>
+              <span>{t('media.userpage.following', { count: userpage.followingCount })}</span>
             </div>
           </div>
           <span className={style.follow_button}>
@@ -167,7 +167,7 @@ export default function Userpage(props: Props): React.JSX.Element {
       </div>
 
       <div onClick={handleContentClick}>
-        {selectedTab === UserPageTab.Info && (
+        {selectedTab === UserpageTab.Info && (
           <div className={style.information}>
             <section className={style.info_card}>
               <h2>{t('media.userpage.ownerInfo')}</h2>
@@ -218,9 +218,9 @@ export default function Userpage(props: Props): React.JSX.Element {
           </div>
         )}
 
-        {selectedTab === UserPageTab.Posts && <MediaIndexList media={media} />}
+        {selectedTab === UserpageTab.Posts && <MediaIndexList media={media} />}
 
-        {selectedTab === UserPageTab.Series &&
+        {selectedTab === UserpageTab.Series &&
           (seriesGroups.length === 0 ? (
             <Empty content={t('media.userpage.seriesEmpty')} />
           ) : (
@@ -233,10 +233,10 @@ export default function Userpage(props: Props): React.JSX.Element {
             ))
           ))}
 
-        {selectedTab === UserPageTab.Playlist &&
+        {selectedTab === UserpageTab.Playlist &&
           (playlists.length === 0 ? <Empty content={t('media.userpage.playlistEmpty')} /> : <CardList items={playlists} Content={PlaylistCard} />)}
 
-        {selectedTab === UserPageTab.Advertise &&
+        {selectedTab === UserpageTab.Advertise &&
           (advertises.length === 0 ? (
             <Empty content={t('media.userpage.advertiseEmpty')} />
           ) : (
