@@ -40,7 +40,7 @@ class MediaDetailDTO:
     read: int
     like: int
     is_published: bool
-    publish_at: datetime
+    published_at: datetime
     created: datetime
     updated: datetime
     channel: ChannelData
@@ -118,7 +118,7 @@ class VideoCreateDTO:
     channel_ulid: str
     category_ulid: str
     is_published: bool
-    publish_at: datetime
+    published_at: datetime
     is_advertise: bool
     title: str
     content: str
@@ -157,7 +157,7 @@ class AudioCreateDTO:
     channel_ulid: str
     category_ulid: str
     is_published: bool
-    publish_at: datetime
+    published_at: datetime
     title: str
     content: str
     lyric: str
@@ -168,7 +168,7 @@ class BlogCreateDTO:
     channel_ulid: str
     category_ulid: str
     is_published: bool
-    publish_at: datetime
+    published_at: datetime
     title: str
     content: str
     richtext: str
@@ -182,7 +182,7 @@ class ComicCreateDTO:
     channel_ulid: str
     category_ulid: str
     is_published: bool
-    publish_at: datetime
+    published_at: datetime
     title: str
     content: str
 
@@ -192,7 +192,7 @@ class PictureCreateDTO:
     channel_ulid: str
     category_ulid: str
     is_published: bool
-    publish_at: datetime
+    published_at: datetime
     title: str
     content: str
 
@@ -202,7 +202,7 @@ class ChatCreateDTO:
     channel_ulid: str
     category_ulid: str
     is_published: bool
-    publish_at: datetime
+    published_at: datetime
     title: str
     content: str
     period: date | None
@@ -214,7 +214,7 @@ class VideoUpdateDTO:
     title: str
     content: str
     is_published: bool
-    publish_at: datetime
+    published_at: datetime
     is_advertise: bool
     video_upload: str
 
@@ -226,7 +226,7 @@ class AudioUpdateDTO:
     content: str
     lyric: str
     is_published: bool
-    publish_at: datetime
+    published_at: datetime
 
 
 @dataclass(frozen=True, slots=True)
@@ -239,7 +239,7 @@ class BlogUpdateDTO:
     price: int
     is_promotion: bool
     is_published: bool
-    publish_at: datetime
+    published_at: datetime
 
 
 @dataclass(frozen=True, slots=True)
@@ -249,7 +249,7 @@ class ComicUpdateDTO:
     content: str
     price: int
     is_published: bool
-    publish_at: datetime
+    published_at: datetime
     pages: list[str]
     free_pages: int
 
@@ -262,7 +262,7 @@ class PictureUpdateDTO:
     price: int
     is_commercial: bool
     is_published: bool
-    publish_at: datetime
+    published_at: datetime
     images: list[str]
 
 
@@ -275,4 +275,4 @@ class ChatUpdateDTO:
     period: date | None
     sale_period: date | None
     is_published: bool
-    publish_at: datetime
+    published_at: datetime

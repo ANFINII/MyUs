@@ -12,7 +12,7 @@ from ..common import filter_queryset, get_ids_queryset
 from ...common import get_save_new_ids, sort_ids
 
 
-PICTURE_FIELDS = ["channel_id", "title", "content", "image", "is_commercial", "is_published", "publish_at", "updated"]
+PICTURE_FIELDS = ["channel_id", "title", "content", "image", "is_commercial", "is_published", "published_at", "updated"]
 PICTURE_IMAGE_FIELDS = ["sequence"]
 
 

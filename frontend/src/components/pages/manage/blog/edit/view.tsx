@@ -39,7 +39,7 @@ interface Props {
 
 export default function ManageBlogEdit(props: Props): React.JSX.Element {
   const { channels, categories, seller, data } = props
-  const { categoryUlid, title, content, richtext, paidText, isPublished, publishAt, isPromotion } = data
+  const { categoryUlid, title, content, richtext, paidText, isPublished, publishedAt, isPromotion } = data
   const price = data.product?.price.amount ?? 0
   const currency = data.product?.price.currency ?? seller.currency
 
@@ -50,11 +50,11 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
   const { error, validate } = useRequired()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isSale, setIsSale] = useState<boolean>(paidText !== '')
-  const [values, setValues] = useState<BlogUpdateIn>({ categoryUlid, title, content, richtext, paidText, price, isPublished, isPromotion, publishAt: datetimeISO(publishAt) })
+  const [values, setValues] = useState<BlogUpdateIn>({ categoryUlid, title, content, richtext, paidText, price, isPublished, isPromotion, publishedAt: datetimeISO(publishedAt) })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
-  const isPublishAtEdit = new Date(publishAt) > new Date()
+  const isPublishedAtEdit = new Date(publishedAt) > new Date()
 
   const handleBack = () => router.push('/manage/blog')
   const handleModal = () => setIsModal(!isModal)
@@ -64,7 +64,7 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
   const handleFile = (file: File) => setValues({ ...values, image: file })
   const handlePromotion = () => setValues({ ...values, isPromotion: !values.isPromotion })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handlePublishAt = (publishAt: string) => setValues({ ...values, publishAt: datetimeISO(publishAt) })
+  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: datetimeISO(publishedAt) })
   const handleSale = () => setIsSale(!isSale)
   const handlePaidText = (paidText: string) => setValues({ ...values, paidText })
   const handlePrice = (price: number) => setValues({ ...values, price })
@@ -106,7 +106,7 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
       <form method="POST" action="">
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
-          <DatePicker label={t('manage.form.publishAt')} name="publishAt" value={datetimeLocal(values.publishAt)} onChange={handlePublishAt} minDate={datetimeLocal('day')} disabled={!isPublishAtEdit} isTime />
+          <DatePicker label={t('manage.form.publishedAt')} name="publishedAt" value={datetimeLocal(values.publishedAt)} onChange={handlePublishedAt} minDate={datetimeLocal('day')} disabled={!isPublishedAtEdit} isTime />
           <ToggleCard label={t('manage.form.promotion')} isActive={values.isPromotion} onClick={handlePromotion} />
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={data.channel.ulid} options={channelOptions} disabled />
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />

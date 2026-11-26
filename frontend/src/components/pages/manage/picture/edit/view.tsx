@@ -38,7 +38,7 @@ interface Props {
 
 export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const { channels, categories, seller, data } = props
-  const { categoryUlid, title, content, isCommercial, isPublished, publishAt } = data
+  const { categoryUlid, title, content, isCommercial, isPublished, publishedAt } = data
   const price = data.product?.price.amount ?? 0
   const currency = data.product?.price.currency ?? seller.currency
 
@@ -49,11 +49,11 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const { error, validate } = useRequired()
   const [isSale, setIsSale] = useState<boolean>(!!data.product)
   const [images, setImages] = useState<ImageItem[]>(data.images.map((image) => ({ key: image.path, src: image.url })))
-  const [values, setValues] = useState<Omit<PictureUpdateIn, 'images'>>({ categoryUlid, title, content, price, isCommercial, isPublished, publishAt: datetimeISO(publishAt) })
+  const [values, setValues] = useState<Omit<PictureUpdateIn, 'images'>>({ categoryUlid, title, content, price, isCommercial, isPublished, publishedAt: datetimeISO(publishedAt) })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
-  const isPublishAtEdit = new Date(publishAt) > new Date()
+  const isPublishedAtEdit = new Date(publishedAt) > new Date()
 
   const handleBack = () => router.push('/manage/picture')
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
@@ -63,7 +63,7 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleCommercial = () => setValues({ ...values, isCommercial: !values.isCommercial })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handlePublishAt = (publishAt: string) => setValues({ ...values, publishAt: datetimeISO(publishAt) })
+  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: datetimeISO(publishedAt) })
 
   const handleForm = async () => {
     const { categoryUlid, title, content } = values
@@ -98,7 +98,7 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
-          <DatePicker label={t('manage.form.publishAt')} name="publishAt" value={datetimeLocal(values.publishAt)} onChange={handlePublishAt} minDate={datetimeLocal('day')} disabled={!isPublishAtEdit} isTime />
+          <DatePicker label={t('manage.form.publishedAt')} name="publishedAt" value={datetimeLocal(values.publishedAt)} onChange={handlePublishedAt} minDate={datetimeLocal('day')} disabled={!isPublishedAtEdit} isTime />
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={data.channel.ulid} options={channelOptions} disabled />
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} value={values.title} required error={error} onChange={handleInput} />

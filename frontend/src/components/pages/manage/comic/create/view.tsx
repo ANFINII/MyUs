@@ -45,7 +45,7 @@ export default function ComicCreate(props: Props): React.JSX.Element {
   const [isModal, setIsModal] = useState<boolean>(false)
   const [previewCover, setPreviewCover] = useState<string>('')
   const [pages, setPages] = useState<ImageItem[]>([])
-  const [values, setValues] = useState<ComicIn>({ channelUlid, categoryUlid: '', isPublished: true, publishAt: datetimeISO('hour'), title: '', content: '' })
+  const [values, setValues] = useState<ComicIn>({ channelUlid, categoryUlid: '', isPublished: true, publishedAt: datetimeISO('hour'), title: '', content: '' })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -56,7 +56,7 @@ export default function ComicCreate(props: Props): React.JSX.Element {
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleFile = (file: File) => setValues({ ...values, image: file })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handlePublishAt = (publishAt: string) => setValues({ ...values, publishAt: datetimeISO(publishAt) })
+  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: datetimeISO(publishedAt) })
 
   const handleModal = () => {
     if (isModal) {
@@ -95,7 +95,7 @@ export default function ComicCreate(props: Props): React.JSX.Element {
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
-          <DatePicker label={t('manage.form.publishAt')} name="publishAt" value={datetimeLocal(values.publishAt)} onChange={handlePublishAt} minDate={datetimeLocal('day')} isTime />
+          <DatePicker label={t('manage.form.publishedAt')} name="publishedAt" value={datetimeLocal(values.publishedAt)} onChange={handlePublishedAt} minDate={datetimeLocal('day')} isTime />
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={values.channelUlid} options={channelOptions} onChange={handleSelect} />
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} required error={error} onChange={handleInput} />

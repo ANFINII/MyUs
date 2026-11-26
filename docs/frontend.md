@@ -131,18 +131,18 @@ export default function Alert(props: Props): React.JSX.Element {
 
 ```tsx
 // よい例
-const [values, setValues] = useState<VideoIn>({ ...values, publishAt: datetimeISO('hour') })
-<DatePicker value={datetimeLocal(values.publishAt)} minDate={datetimeLocal('day')} onChange={handlePublishAt} isTime />
+const [values, setValues] = useState<VideoIn>({ ...values, publishedAt: datetimeISO('hour') })
+<DatePicker value={datetimeLocal(values.publishedAt)} minDate={datetimeLocal('day')} onChange={handlePublishedAt} isTime />
 
 // だめな例
-const [values, setValues] = useState<VideoIn>({ ...values, publishAt: datetimeISO() })
+const [values, setValues] = useState<VideoIn>({ ...values, publishedAt: datetimeISO() })
 ```
 
 編集の画面では、公開日時を過ぎていたら入力欄を `disabled` にする。
 
 ```tsx
-const isPublishAtEdit = new Date(publishAt) > new Date()
-<DatePicker value={datetimeLocal(values.publishAt)} minDate={datetimeLocal('day')} disabled={!isPublishAtEdit} onChange={handlePublishAt} isTime />
+const isPublishedAtEdit = new Date(publishedAt) > new Date()
+<DatePicker value={datetimeLocal(values.publishedAt)} minDate={datetimeLocal('day')} disabled={!isPublishedAtEdit} onChange={handlePublishedAt} isTime />
 ```
 
 ## hooks の並び

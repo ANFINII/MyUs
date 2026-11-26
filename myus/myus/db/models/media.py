@@ -30,7 +30,7 @@ class Video(models.Model, MediaModel):
     like          = models.ManyToManyField(User, related_name="video_like", blank=True)
     read          = models.IntegerField(default=0)
     is_published  = models.BooleanField(default=True)
-    publish_at    = models.DateTimeField(default=timezone.now)
+    published_at  = models.DateTimeField(default=timezone.now)
     created       = models.DateTimeField(auto_now_add=True)
     updated       = models.DateTimeField(auto_now=True)
 
@@ -62,7 +62,7 @@ class Audio(models.Model, MediaModel):
     like          = models.ManyToManyField(User, related_name="audio_like", blank=True)
     read          = models.IntegerField(default=0)
     is_published  = models.BooleanField(default=True)
-    publish_at    = models.DateTimeField(default=timezone.now)
+    published_at  = models.DateTimeField(default=timezone.now)
     created       = models.DateTimeField(auto_now_add=True)
     updated       = models.DateTimeField(auto_now=True)
 
@@ -107,7 +107,7 @@ class Blog(models.Model, MediaModel):
     like         = models.ManyToManyField(User, related_name="blog_like", blank=True)
     read         = models.IntegerField(default=0)
     is_published = models.BooleanField(default=True)
-    publish_at   = models.DateTimeField(default=timezone.now)
+    published_at = models.DateTimeField(default=timezone.now)
     is_promotion = models.BooleanField(default=False)
     created      = models.DateTimeField(auto_now_add=True)
     updated      = models.DateTimeField(auto_now=True)
@@ -136,7 +136,7 @@ class Comic(models.Model, MediaModel):
     like         = models.ManyToManyField(User, related_name="comic_like", blank=True)
     read         = models.IntegerField(default=0)
     is_published = models.BooleanField(default=True)
-    publish_at   = models.DateTimeField(default=timezone.now)
+    published_at = models.DateTimeField(default=timezone.now)
     created      = models.DateTimeField(auto_now_add=True)
     updated      = models.DateTimeField(auto_now=True)
 
@@ -179,7 +179,7 @@ class Picture(models.Model, MediaModel):
     like          = models.ManyToManyField(User, related_name="picture_like", blank=True)
     read          = models.IntegerField(default=0)
     is_published  = models.BooleanField(default=True)
-    publish_at    = models.DateTimeField(default=timezone.now)
+    published_at  = models.DateTimeField(default=timezone.now)
     created       = models.DateTimeField(auto_now_add=True)
     updated       = models.DateTimeField(auto_now=True)
 
@@ -225,7 +225,7 @@ class Chat(models.Model):
     period       = models.DateField(blank=True, null=True)
     sale_period  = models.DateField(blank=True, null=True)
     is_published = models.BooleanField(default=True)
-    publish_at   = models.DateTimeField(default=timezone.now)
+    published_at = models.DateTimeField(default=timezone.now)
     created      = models.DateTimeField(auto_now_add=True)
     updated      = models.DateTimeField(auto_now=True)
 

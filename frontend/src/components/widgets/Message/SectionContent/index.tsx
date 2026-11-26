@@ -40,7 +40,7 @@ interface Props {
 
 export default function SectionContent(props: Props): React.JSX.Element {
   const { detail, series, subscribeCount, isContent, isContentExpand, isFollowDisable, isOwner, onLike, onSubscribe, onContentExpand, onHashtags, onClose } = props
-  const { ulid, title, content, read, joined, thread, like, publishAt, period, expiresAt, channel, hashtags, mediaUser } = detail
+  const { ulid, title, content, read, joined, thread, like, publishedAt, period, expiresAt, channel, hashtags, mediaUser } = detail
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -58,7 +58,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
         <div className={style.left}>
           <VStack gap="4">
             <HStack gap="4" className={style.dates}>
-              <time>{formatDatetime(publishAt)}</time>
+              <time>{formatDatetime(publishedAt)}</time>
               <span>・</span>
               <span>{period ? t('message.period', { datetime: formatDatetime(period) }) : t('message.noPeriod')}</span>
               {expiresAt && (

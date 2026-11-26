@@ -31,7 +31,7 @@ export interface SeriesItem {
   image: string
   read: number
   isPublished: boolean
-  publishAt: Date
+  publishedAt: Date
 }
 
 export interface SeriesDetail {

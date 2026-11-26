@@ -142,12 +142,12 @@ export default function ManagePictures(props: Props): React.JSX.Element {
       ),
     },
     {
-      key: 'publishAt',
-      header: t('manage.table.publishAt'),
+      key: 'publishedAt',
+      header: t('manage.table.publishedAt'),
       sortable: true,
-      sortValue: (p) => new Date(p.publishAt).getTime(),
+      sortValue: (p) => new Date(p.publishedAt).getTime(),
       className: style.datetime,
-      cell: (p) => formatDatetime(p.publishAt),
+      cell: (p) => formatDatetime(p.publishedAt),
     },
   ]
 

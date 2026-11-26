@@ -4,7 +4,7 @@ export interface MediaIn {
   channelUlid: string
   categoryUlid: string
   isPublished: boolean
-  publishAt: string
+  publishedAt: string
   title: string
   content: string
 }
@@ -69,7 +69,7 @@ export interface MediaUpdateIn {
   title: string
   content: string
   isPublished: boolean
-  publishAt: string
+  publishedAt: string
 }
 
 export interface VideoUpdateIn extends MediaUpdateIn {

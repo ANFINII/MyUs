@@ -35,7 +35,7 @@ class SeriesItemOut(BaseModel):
     image: str
     read: int
     is_published: bool
-    publish_at: datetime
+    published_at: datetime
 
 
 class SeriesDetailOut(BaseModel):

@@ -21,7 +21,7 @@ class SeriesItemDTO:
     image: str
     read: int
     is_published: bool
-    publish_at: datetime
+    published_at: datetime
 
 
 @dataclass(frozen=True, slots=True)

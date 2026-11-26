@@ -150,12 +150,12 @@ export default function ManageVideos(props: Props): React.JSX.Element {
       ),
     },
     {
-      key: 'publishAt',
-      header: t('manage.table.publishAt'),
+      key: 'publishedAt',
+      header: t('manage.table.publishedAt'),
       sortable: true,
-      sortValue: (v) => new Date(v.publishAt).getTime(),
+      sortValue: (v) => new Date(v.publishedAt).getTime(),
       className: style.datetime,
-      cell: (v) => formatDatetime(v.publishAt),
+      cell: (v) => formatDatetime(v.publishedAt),
     },
   ]
 
