@@ -208,7 +208,7 @@ def convert_series(obj: SeriesDTO) -> SeriesOut:
 
 
 def convert_series_items(objs: list[SeriesItemDTO]) -> list[SeriesItemOut]:
-    data = [SeriesItemOut(ulid=x.ulid, title=x.title, image=x.image, read=x.read, publish=x.publish, publish_at=x.publish_at) for x in objs]
+    data = [SeriesItemOut(ulid=x.ulid, title=x.title, image=x.image, read=x.read, is_published=x.is_published, publish_at=x.publish_at) for x in objs]
     return data
 
 

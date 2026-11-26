@@ -6,7 +6,7 @@ export interface AdvertiseIn {
   title: string
   url: string
   content: string
-  publish: boolean
+  isPublished: boolean
   type: AdvertiseType
   weeks: number
   regions: Region[]
@@ -19,7 +19,7 @@ export interface AdvertiseUpdateIn {
   title: string
   url: string
   content: string
-  publish: boolean
+  isPublished: boolean
   regions: Region[]
   period?: string
   image?: File
@@ -39,7 +39,7 @@ export interface Advertise {
   status: AdvertiseStatus
   format: AdvertiseFormat
   weeks: number
-  publish: boolean
+  isPublished: boolean
   created: Date
   updated: Date
   regions: Region[]

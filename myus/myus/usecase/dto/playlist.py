@@ -10,7 +10,7 @@ class PlaylistDTO:
     title: str
     description: str
     image: str
-    publish: bool
+    is_published: bool
     count: int
     audio_ulids: list[str]
     updated: datetime
@@ -23,7 +23,7 @@ class PlaylistDetailDTO:
     description: str
     image: str
     thumbnail_ulid: str
-    publish: bool
+    is_published: bool
     is_owner: bool
     updated: datetime
     author: AuthorDTO
@@ -33,7 +33,7 @@ class PlaylistDetailDTO:
 @dataclass(frozen=True, slots=True)
 class PlaylistCreateDTO:
     title: str
-    publish: bool
+    is_published: bool
     audio_ulid: str
 
 
@@ -42,5 +42,5 @@ class PlaylistUpdateDTO:
     title: str
     description: str
     thumbnail_ulid: str
-    publish: bool
+    is_published: bool
     audio_ulids: list[str]

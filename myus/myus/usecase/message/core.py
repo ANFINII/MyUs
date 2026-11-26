@@ -78,7 +78,7 @@ def get_replies(user_id: int, message_ulid: str) -> Result[list[MessageDTO], Acc
 @Result.shield_exception()
 def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str) -> Result[MessageDTO, AccessError]:
     chat_repo = injector.get(ChatInterface)
-    chat_ids_ret = chat_repo.get_ids(MediaFilterOption(ulid=chat_ulid, publish=True), MediaSortOption(), MediaPageOption())
+    chat_ids_ret = chat_repo.get_ids(MediaFilterOption(ulid=chat_ulid, is_published=True), MediaSortOption(), MediaPageOption())
     if chat_ids_ret.is_err:
         return Result.err(chat_ids_ret.err_value)
 

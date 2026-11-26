@@ -3,7 +3,7 @@ import { Author } from 'types/internal/user'
 
 export interface PlaylistIn {
   title: string
-  publish: boolean
+  isPublished: boolean
   audioUlid: string
 }
 
@@ -11,7 +11,7 @@ export interface PlaylistUpdateIn {
   title: string
   description: string
   thumbnailUlid: string
-  publish: boolean
+  isPublished: boolean
   audioUlids: string[]
 }
 
@@ -24,7 +24,7 @@ export interface Playlist {
   title: string
   description: string
   image: string
-  publish: boolean
+  isPublished: boolean
   count: number
   audioUlids: string[]
   updated: string
@@ -40,7 +40,7 @@ export interface PlaylistDetailOut {
   description: string
   image: string
   thumbnailUlid: string
-  publish: boolean
+  isPublished: boolean
   isOwner: boolean
   updated: string
   author: Author

@@ -43,7 +43,7 @@ export default function VideoCreate(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const [values, setValues] = useState<VideoIn>({ channelUlid, categoryUlid: '', publish: true, publishAt: datetimeISO(), isAdvertise: true, title: '', content: '', videoUpload: '' })
+  const [values, setValues] = useState<VideoIn>({ channelUlid, categoryUlid: '', isPublished: true, publishAt: datetimeISO(), isAdvertise: true, title: '', content: '', videoUpload: '' })
   const [video, setVideo] = useState<File>()
   const [isUploading, setIsUploading] = useState<boolean>(false)
   const [percent, setPercent] = useState<number>(0)
@@ -57,7 +57,7 @@ export default function VideoCreate(props: Props): React.JSX.Element {
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleFile = (file: File) => setValues({ ...values, image: file })
   const handleMovie = (file: File) => setVideo(file)
-  const handlePublish = () => setValues({ ...values, publish: !values.publish })
+  const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishAt = (publishAt: string) => setValues({ ...values, publishAt: datetimeISO(publishAt) })
   const handleAdvertise = () => setValues({ ...values, isAdvertise: !values.isAdvertise })
 
@@ -93,7 +93,7 @@ export default function VideoCreate(props: Props): React.JSX.Element {
     <Main title="Video" type="table" size="l" isFooter={false} button={button}>
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
-          <ToggleCard label={t('manage.form.publish')} isActive={values.publish} onClick={handlePublish} />
+          <ToggleCard label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
           <DatePicker label={t('manage.form.publishAt')} name="publishAt" value={datetimeLocal(values.publishAt)} onChange={handlePublishAt} isTime />
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={values.channelUlid} options={channelOptions} onChange={handleSelect} />
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />

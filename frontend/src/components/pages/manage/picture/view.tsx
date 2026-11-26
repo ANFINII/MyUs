@@ -128,16 +128,16 @@ export default function ManagePictures(props: Props): React.JSX.Element {
       ),
     },
     {
-      key: 'publish',
+      key: 'isPublished',
       header: t('manage.table.publish'),
       align: 'center',
       sortable: true,
-      sortValue: (p) => (p.publish ? 1 : 0),
+      sortValue: (p) => (p.isPublished ? 1 : 0),
       className: style.narrow,
       cellClass: style.publish,
       cell: (p) => (
         <div className={style.publish_inner}>
-          <Toggle isActive={p.publish} disable />
+          <Toggle isActive={p.isPublished} disable />
         </div>
       ),
     },

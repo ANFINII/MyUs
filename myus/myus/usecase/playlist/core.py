@@ -28,7 +28,7 @@ def get_user_playlists(user_ulid: str) -> Result[list[PlaylistDTO], FindError]:
         log.info("not found", user_ulid=user_ulid)
         return Result.err(NotFoundError("error.userNotFound"))
 
-    playlists_ret = get_playlists_data(FilterOption(author_id=user.user.id, publish=True), None)
+    playlists_ret = get_playlists_data(FilterOption(author_id=user.user.id, is_published=True), None)
     if playlists_ret.is_err:
         return Result.err(playlists_ret.err_value)
 
@@ -44,7 +44,7 @@ def get_playlist(user_id: int | None, ulid: str) -> Result[PlaylistDetailDTO, Fi
 
     playlist = playlist_ret.ok_value
     is_owner = playlist is not None and playlist.author_id == user_id
-    if playlist is None or (not is_owner and not playlist.publish):
+    if playlist is None or (not is_owner and not playlist.is_published):
         log.info("not found", ulid=ulid, user_id=user_id)
         return Result.err(NotFoundError("error.playlistNotFound"))
 
@@ -68,7 +68,7 @@ def get_playlist(user_id: int | None, ulid: str) -> Result[PlaylistDetailDTO, Fi
         description=playlist.description,
         image=playlist_image(audios, playlist.image),
         thumbnail_ulid=thumbnail_ulids[0] if len(thumbnail_ulids) > 0 else "",
-        publish=playlist.publish,
+        is_published=playlist.is_published,
         is_owner=is_owner,
         updated=playlist.updated,
         author=author,
@@ -100,7 +100,7 @@ def create_playlist(user_id: int, input: PlaylistCreateDTO) -> Result[str, Acces
         audio_ids = [audio.id]
 
     repo = injector.get(PlaylistInterface)
-    new_data = PlaylistData(id=0, ulid="", author_id=user_id, title=input.title, description="", image="", publish=input.publish, audio_ids=audio_ids, created=datetime.min, updated=datetime.min)
+    new_data = PlaylistData(id=0, ulid="", author_id=user_id, title=input.title, description="", image="", is_published=input.is_published, audio_ids=audio_ids, created=datetime.min, updated=datetime.min)
     save_ret = repo.bulk_save([new_data])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
@@ -144,7 +144,7 @@ def update_playlist(user_id: int, ulid: str, input: PlaylistUpdateDTO) -> Result
     new_audio_ids = keep_hidden_audio_ids(playlist.audio_ids, audio_ids, hidden_ids)
     image = audio_image(thumbnail) if thumbnail is not None and thumbnail.id in audio_ids else ""
     repo = injector.get(PlaylistInterface)
-    new_playlist = replace(playlist, title=input.title, description=input.description, image=image, publish=input.publish, audio_ids=new_audio_ids)
+    new_playlist = replace(playlist, title=input.title, description=input.description, image=image, is_published=input.is_published, audio_ids=new_audio_ids)
     save_ret = repo.bulk_save([new_playlist])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)

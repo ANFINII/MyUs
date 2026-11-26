@@ -31,7 +31,7 @@ interface Props {
 export default function AudioDetail(props: Props): React.JSX.Element {
   const { data } = props
   const { detail, list, series } = data
-  const { image, audio, gain, lyric, publish, isPurchased, hires, product, ...other } = detail
+  const { image, audio, gain, lyric, isPublished, isPurchased, hires, product, ...other } = detail
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -70,7 +70,7 @@ export default function AudioDetail(props: Props): React.JSX.Element {
 
   return (
     <Main metaTitle="Audio">
-      <MediaDetail publish={publish}>
+      <MediaDetail isPublished={isPublished}>
         <div className={style.media_detail_audio}>
           <div className={style.thumbnail_box}>
             <ExImage src={image || other.channel.avatar} className={style.thumbnail} />

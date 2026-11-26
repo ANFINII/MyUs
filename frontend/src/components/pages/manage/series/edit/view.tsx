@@ -105,7 +105,7 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
                     <IconGrip size="14" className={style.grip} />
                     <span className={style.index}>{index + 1}</span>
                     <span className={style.title}>{item.title}</span>
-                    {!item.publish && <span className={style.private}>{t('manage.series.private')}</span>}
+                    {!item.isPublished && <span className={style.private}>{t('manage.series.private')}</span>}
                     <ButtonClose title={t('action.delete')} onClick={() => handleRemove(index)} />
                   </li>
                 ))}

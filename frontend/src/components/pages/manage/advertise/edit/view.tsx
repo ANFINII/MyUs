@@ -36,7 +36,7 @@ interface Props {
 
 export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const { data } = props
-  const { title, url, content, publish, type, status, format, weeks, regions, price, period } = data
+  const { title, url, content, isPublished, type, status, format, weeks, regions, price, period } = data
 
   const router = useRouter()
   const queryClient = useQueryClient()
@@ -44,7 +44,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const [values, setValues] = useState<AdvertiseUpdateIn>({ title, url, content, publish, regions, period: period ?? '' })
+  const [values, setValues] = useState<AdvertiseUpdateIn>({ title, url, content, isPublished, regions, period: period ?? '' })
   const [isVideoLong, setIsVideoLong] = useState<boolean>(false)
   const [estimateFormat, setEstimateFormat] = useState<AdvertiseFormat>(format)
   const [estimate, setEstimate] = useState<Money>(price)
@@ -56,7 +56,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
 
   const handleBack = () => router.push('/manage/advertise')
   const handleModal = () => setIsModal(!isModal)
-  const handlePublish = () => setValues({ ...values, publish: !values.publish })
+  const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handlePeriod = (period: string) => setValues({ ...values, period })
@@ -152,7 +152,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
           <TypeSelect type={type} />
-          <ToggleCard label={t('manage.form.publish')} isActive={values.publish} onClick={handlePublish} />
+          <ToggleCard label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
           <Input label={t('manage.form.title')} name="title" maxLength={100} value={values.title} required error={error} onChange={handleInput} />
           <Input label={t('manage.form.url')} name="url" type="url" maxLength={500} value={values.url} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" value={values.content} required error={error} onChange={handleText} />

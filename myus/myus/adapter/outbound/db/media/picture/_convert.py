@@ -17,7 +17,7 @@ def convert_data(obj: Picture) -> PictureData:
         is_commercial=obj.is_commercial,
         read=obj.read,
         like=obj.like_count,
-        publish=obj.publish,
+        is_published=obj.is_published,
         publish_at=obj.publish_at,
         created=obj.created,
         updated=obj.updated,
@@ -58,7 +58,7 @@ def marshal_data(data: PictureData) -> Picture:
         image=data.image,
         is_commercial=data.is_commercial,
         read=data.read,
-        publish=data.publish,
+        is_published=data.is_published,
         publish_at=data.publish_at,
     )
 

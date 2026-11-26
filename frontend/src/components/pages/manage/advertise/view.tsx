@@ -157,16 +157,16 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
       cell: (a) => (a.type === AdvertiseType.All ? formatPrice(a.price.amount, a.price.currency, i18n.language) : '-'),
     },
     {
-      key: 'publish',
+      key: 'isPublished',
       header: t('manage.table.publish'),
       align: 'center',
       sortable: true,
-      sortValue: (a) => (a.publish ? 1 : 0),
+      sortValue: (a) => (a.isPublished ? 1 : 0),
       className: style.narrow,
       cellClass: style.publish,
       cell: (a) => (
         <div className={style.publish_inner}>
-          <Toggle isActive={a.publish} disable />
+          <Toggle isActive={a.isPublished} disable />
         </div>
       ),
     },

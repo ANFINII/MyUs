@@ -83,7 +83,7 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Re
         is_advertise=input.is_advertise or not is_advertise_off,
         read=0,
         like=0,
-        publish=input.publish,
+        is_published=input.is_published,
         publish_at=input.publish_at,
         created=datetime.min,
         updated=datetime.min,
@@ -221,7 +221,7 @@ def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, image
         encode_status=EncodeStatus.ENCODING,
         read=0,
         like=0,
-        publish=input.publish,
+        is_published=input.is_published,
         publish_at=input.publish_at,
         created=datetime.min,
         updated=datetime.min,
@@ -301,7 +301,7 @@ def create_blog(user_id: int, input: BlogCreateDTO, image: UploadedFile) -> Resu
         image=save_upload(image, ImageUpload.BLOG, channel.ulid),
         read=0,
         like=0,
-        publish=input.publish,
+        is_published=input.is_published,
         publish_at=input.publish_at,
         created=datetime.min,
         updated=datetime.min,
@@ -328,7 +328,7 @@ def create_blog(user_id: int, input: BlogCreateDTO, image: UploadedFile) -> Resu
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    if input.publish:
+    if input.is_published:
         notification_ret = create_notification_data(channel.owner_id, 0, NotificationTypeNo.BLOG, obj.id, NotificationObjectType.BLOG)
         if notification_ret.is_err:
             log.error("create failed", error=notification_ret.err_value.message, object_type=NotificationObjectType.BLOG.value, object_id=obj.id)
@@ -364,7 +364,7 @@ def create_comic(user_id: int, input: ComicCreateDTO, image: UploadedFile, pages
         free_pages=0,
         read=0,
         like=0,
-        publish=input.publish,
+        is_published=input.is_published,
         publish_at=input.publish_at,
         created=datetime.min,
         updated=datetime.min,
@@ -391,7 +391,7 @@ def create_comic(user_id: int, input: ComicCreateDTO, image: UploadedFile, pages
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    if input.publish:
+    if input.is_published:
         notification_ret = create_notification_data(channel.owner_id, 0, NotificationTypeNo.COMIC, obj.id, NotificationObjectType.COMIC)
         if notification_ret.is_err:
             log.error("create failed", error=notification_ret.err_value.message, object_type=NotificationObjectType.COMIC.value, object_id=obj.id)
@@ -428,7 +428,7 @@ def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedF
         is_commercial=False,
         read=0,
         like=0,
-        publish=input.publish,
+        is_published=input.is_published,
         publish_at=input.publish_at,
         created=datetime.min,
         updated=datetime.min,
@@ -456,7 +456,7 @@ def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedF
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    if input.publish:
+    if input.is_published:
         notification_ret = create_notification_data(channel.owner_id, 0, NotificationTypeNo.PICTURE, obj.id, NotificationObjectType.PICTURE)
         if notification_ret.is_err:
             log.error("create failed", error=notification_ret.err_value.message, object_type=NotificationObjectType.PICTURE.value, object_id=obj.id)
@@ -490,7 +490,7 @@ def create_chat(user_id: int, input: ChatCreateDTO) -> Result[MediaCreateDTO, Wr
         like=0,
         period=input.period,
         sale_period=None,
-        publish=input.publish,
+        is_published=input.is_published,
         publish_at=input.publish_at,
         created=datetime.min,
         updated=datetime.min,
@@ -519,7 +519,7 @@ def create_chat(user_id: int, input: ChatCreateDTO) -> Result[MediaCreateDTO, Wr
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    if input.publish:
+    if input.is_published:
         notification_ret = create_notification_data(channel.owner_id, 0, NotificationTypeNo.CHAT, obj.id, NotificationObjectType.CHAT)
         if notification_ret.is_err:
             log.error("create failed", error=notification_ret.err_value.message, object_type=NotificationObjectType.CHAT.value, object_id=obj.id)
@@ -571,7 +571,7 @@ def get_videos(search: str, id: int = 0, channel_id: int = 0, owner_id: int = 0,
     if media_ids is not None and len(media_ids) == 0:
         return Result.ok(([], 0))
 
-    filter = FilterOption(exclude_id=id, ids=media_ids or [], search=search, publish=True, owner_id=owner_id, channel_id=channel_id, is_recommend=is_recommend)
+    filter = FilterOption(exclude_id=id, ids=media_ids or [], search=search, is_published=True, owner_id=owner_id, channel_id=channel_id, is_recommend=is_recommend)
     sort = SortOption(sort_type=sort_type, user_id=user_id)
     count_ret = repo.count(filter)
     if count_ret.is_err:
@@ -608,7 +608,7 @@ def get_audios(search: str, id: int = 0, channel_id: int = 0, owner_id: int = 0,
     if media_ids is not None and len(media_ids) == 0:
         return Result.ok(([], 0))
 
-    filter = FilterOption(exclude_id=id, ids=media_ids or [], search=search, publish=True, owner_id=owner_id, channel_id=channel_id, is_recommend=is_recommend)
+    filter = FilterOption(exclude_id=id, ids=media_ids or [], search=search, is_published=True, owner_id=owner_id, channel_id=channel_id, is_recommend=is_recommend)
     sort = SortOption(sort_type=sort_type, user_id=user_id)
     count_ret = repo.count(filter)
     if count_ret.is_err:
@@ -639,7 +639,7 @@ def get_blogs(search: str, id: int = 0, channel_id: int = 0, owner_id: int = 0, 
     if media_ids is not None and len(media_ids) == 0:
         return Result.ok(([], 0))
 
-    filter = FilterOption(exclude_id=id, ids=media_ids or [], search=search, publish=True, owner_id=owner_id, channel_id=channel_id, is_recommend=is_recommend)
+    filter = FilterOption(exclude_id=id, ids=media_ids or [], search=search, is_published=True, owner_id=owner_id, channel_id=channel_id, is_recommend=is_recommend)
     sort = SortOption(sort_type=sort_type, user_id=user_id)
     count_ret = repo.count(filter)
     if count_ret.is_err:
@@ -670,7 +670,7 @@ def get_comics(search: str, id: int = 0, channel_id: int = 0, owner_id: int = 0,
     if media_ids is not None and len(media_ids) == 0:
         return Result.ok(([], 0))
 
-    filter = FilterOption(exclude_id=id, ids=media_ids or [], search=search, publish=True, owner_id=owner_id, channel_id=channel_id, is_recommend=is_recommend)
+    filter = FilterOption(exclude_id=id, ids=media_ids or [], search=search, is_published=True, owner_id=owner_id, channel_id=channel_id, is_recommend=is_recommend)
     sort = SortOption(sort_type=sort_type, user_id=user_id)
     count_ret = repo.count(filter)
     if count_ret.is_err:
@@ -702,7 +702,7 @@ def get_pictures(search: str, id: int = 0, channel_id: int = 0, owner_id: int = 
     if media_ids is not None and len(media_ids) == 0:
         return Result.ok(([], 0))
 
-    filter = FilterOption(exclude_id=id, ids=media_ids or [], search=search, publish=True, owner_id=owner_id, channel_id=channel_id, is_recommend=is_recommend)
+    filter = FilterOption(exclude_id=id, ids=media_ids or [], search=search, is_published=True, owner_id=owner_id, channel_id=channel_id, is_recommend=is_recommend)
     sort = SortOption(sort_type=sort_type, user_id=user_id)
     count_ret = repo.count(filter)
     if count_ret.is_err:
@@ -733,7 +733,7 @@ def get_chats(search: str, id: int = 0, channel_id: int = 0, owner_id: int = 0, 
     if media_ids is not None and len(media_ids) == 0:
         return Result.ok(([], 0))
 
-    filter = FilterOption(exclude_id=id, ids=media_ids or [], search=search, publish=True, owner_id=owner_id, channel_id=channel_id, is_recommend=is_recommend)
+    filter = FilterOption(exclude_id=id, ids=media_ids or [], search=search, is_published=True, owner_id=owner_id, channel_id=channel_id, is_recommend=is_recommend)
     sort = SortOption(sort_type=sort_type, user_id=user_id)
     count_ret = repo.count(filter)
     if count_ret.is_err:
@@ -758,9 +758,9 @@ def get_chats(search: str, id: int = 0, channel_id: int = 0, owner_id: int = 0, 
 
 
 @Result.shield_exception()
-def get_video_detail(user_id: int | None, ulid: str, publish: bool = True) -> Result[VideoDetailDTO, FindError]:
+def get_video_detail(user_id: int | None, ulid: str, is_published: bool = True) -> Result[VideoDetailDTO, FindError]:
     repo = injector.get(VideoInterface)
-    ids_ret = repo.get_ids(FilterOption(ulid=ulid, publish=publish), SortOption(), PageOption(limit=1))
+    ids_ret = repo.get_ids(FilterOption(ulid=ulid, is_published=is_published), SortOption(), PageOption(limit=1))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -818,7 +818,7 @@ def get_video_detail(user_id: int | None, ulid: str, publish: bool = True) -> Re
         hashtags=obj.hashtags,
         read=obj.read,
         like=obj.like,
-        publish=obj.publish,
+        is_published=obj.is_published,
         publish_at=obj.publish_at,
         created=obj.created,
         updated=obj.updated,
@@ -831,9 +831,9 @@ def get_video_detail(user_id: int | None, ulid: str, publish: bool = True) -> Re
 
 
 @Result.shield_exception()
-def get_audio_detail(user_id: int | None, ulid: str, publish: bool = True) -> Result[AudioDetailDTO, FindError]:
+def get_audio_detail(user_id: int | None, ulid: str, is_published: bool = True) -> Result[AudioDetailDTO, FindError]:
     repo = injector.get(AudioInterface)
-    ids_ret = repo.get_ids(FilterOption(ulid=ulid, publish=publish), SortOption(), PageOption(limit=1))
+    ids_ret = repo.get_ids(FilterOption(ulid=ulid, is_published=is_published), SortOption(), PageOption(limit=1))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -903,7 +903,7 @@ def get_audio_detail(user_id: int | None, ulid: str, publish: bool = True) -> Re
         hashtags=obj.hashtags,
         read=obj.read,
         like=obj.like,
-        publish=obj.publish,
+        is_published=obj.is_published,
         publish_at=obj.publish_at,
         created=obj.created,
         updated=obj.updated,
@@ -993,9 +993,9 @@ def get_picture_url(user_id: int, ulid: str) -> Result[list[str], AccessError]:
 
 
 @Result.shield_exception()
-def get_blog_detail(user_id: int | None, ulid: str, publish: bool = True) -> Result[BlogDetailDTO, FindError]:
+def get_blog_detail(user_id: int | None, ulid: str, is_published: bool = True) -> Result[BlogDetailDTO, FindError]:
     repo = injector.get(BlogInterface)
-    ids_ret = repo.get_ids(FilterOption(ulid=ulid, publish=publish), SortOption(), PageOption(limit=1))
+    ids_ret = repo.get_ids(FilterOption(ulid=ulid, is_published=is_published), SortOption(), PageOption(limit=1))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -1065,7 +1065,7 @@ def get_blog_detail(user_id: int | None, ulid: str, publish: bool = True) -> Res
         hashtags=obj.hashtags,
         read=obj.read,
         like=obj.like,
-        publish=obj.publish,
+        is_published=obj.is_published,
         publish_at=obj.publish_at,
         created=obj.created,
         updated=obj.updated,
@@ -1078,9 +1078,9 @@ def get_blog_detail(user_id: int | None, ulid: str, publish: bool = True) -> Res
 
 
 @Result.shield_exception()
-def get_comic_detail(user_id: int | None, ulid: str, publish: bool = True) -> Result[ComicDetailDTO, FindError]:
+def get_comic_detail(user_id: int | None, ulid: str, is_published: bool = True) -> Result[ComicDetailDTO, FindError]:
     repo = injector.get(ComicInterface)
-    ids_ret = repo.get_ids(FilterOption(ulid=ulid, publish=publish), SortOption(), PageOption(limit=1))
+    ids_ret = repo.get_ids(FilterOption(ulid=ulid, is_published=is_published), SortOption(), PageOption(limit=1))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -1150,7 +1150,7 @@ def get_comic_detail(user_id: int | None, ulid: str, publish: bool = True) -> Re
         hashtags=obj.hashtags,
         read=obj.read,
         like=obj.like,
-        publish=obj.publish,
+        is_published=obj.is_published,
         publish_at=obj.publish_at,
         created=obj.created,
         updated=obj.updated,
@@ -1163,9 +1163,9 @@ def get_comic_detail(user_id: int | None, ulid: str, publish: bool = True) -> Re
 
 
 @Result.shield_exception()
-def get_picture_detail(user_id: int | None, ulid: str, publish: bool = True) -> Result[PictureDetailDTO, FindError]:
+def get_picture_detail(user_id: int | None, ulid: str, is_published: bool = True) -> Result[PictureDetailDTO, FindError]:
     repo = injector.get(PictureInterface)
-    ids_ret = repo.get_ids(FilterOption(ulid=ulid, publish=publish), SortOption(), PageOption(limit=1))
+    ids_ret = repo.get_ids(FilterOption(ulid=ulid, is_published=is_published), SortOption(), PageOption(limit=1))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -1234,7 +1234,7 @@ def get_picture_detail(user_id: int | None, ulid: str, publish: bool = True) -> 
         hashtags=obj.hashtags,
         read=obj.read,
         like=obj.like,
-        publish=obj.publish,
+        is_published=obj.is_published,
         publish_at=obj.publish_at,
         created=obj.created,
         updated=obj.updated,
@@ -1247,9 +1247,9 @@ def get_picture_detail(user_id: int | None, ulid: str, publish: bool = True) -> 
 
 
 @Result.shield_exception()
-def get_chat_detail(user_id: int | None, ulid: str, publish: bool = True) -> Result[ChatDetailDTO, FindError]:
+def get_chat_detail(user_id: int | None, ulid: str, is_published: bool = True) -> Result[ChatDetailDTO, FindError]:
     repo = injector.get(ChatInterface)
-    ids_ret = repo.get_ids(FilterOption(ulid=ulid, publish=publish), SortOption(), PageOption(limit=1))
+    ids_ret = repo.get_ids(FilterOption(ulid=ulid, is_published=is_published), SortOption(), PageOption(limit=1))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -1322,7 +1322,7 @@ def get_chat_detail(user_id: int | None, ulid: str, publish: bool = True) -> Res
         period=obj.period,
         sale_period=obj.sale_period,
         expires_at=purchase.expires_at if purchase is not None else None,
-        publish=obj.publish,
+        is_published=obj.is_published,
         publish_at=obj.publish_at,
         created=obj.created,
         updated=obj.updated,
@@ -1337,7 +1337,7 @@ def get_chat_detail(user_id: int | None, ulid: str, publish: bool = True) -> Res
 @Result.shield_exception()
 def is_joinable_chat(user_id: int | None, ulid: str) -> Result[bool, FatalError]:
     repo = injector.get(ChatInterface)
-    ids_ret = repo.get_ids(FilterOption(ulid=ulid, publish=True), SortOption(), PageOption(limit=1))
+    ids_ret = repo.get_ids(FilterOption(ulid=ulid, is_published=True), SortOption(), PageOption(limit=1))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -1371,7 +1371,7 @@ def increment_media_read(user_id: int | None, media_type: MediaType, ulid: str, 
             region = prefecture_region(user.profile.country, user.profile.prefecture)
 
     repo = get_media_repository(media_type)
-    ids_ret = repo.get_ids(FilterOption(ulid=ulid, publish=True), SortOption(), PageOption(limit=1))
+    ids_ret = repo.get_ids(FilterOption(ulid=ulid, is_published=True), SortOption(), PageOption(limit=1))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 

@@ -36,7 +36,7 @@ interface Props {
 
 export default function ManageChatEdit(props: Props): React.JSX.Element {
   const { channels, categories, seller, data } = props
-  const { categoryUlid, title, content, publish, publishAt, period, salePeriod } = data
+  const { categoryUlid, title, content, isPublished, publishAt, period, salePeriod } = data
   const price = data.product?.price.amount ?? 0
   const currency = data.product?.price.currency ?? seller.currency
 
@@ -52,7 +52,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
     title,
     content,
     price,
-    publish,
+    isPublished,
     publishAt: datetimeISO(publishAt),
     period: period && datetimeLocal(period).slice(0, 10),
     salePeriod: salePeriod && datetimeLocal(salePeriod).slice(0, 10),
@@ -71,7 +71,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleSalePeriod = (salePeriod: string) => setValues({ ...values, salePeriod })
   const handleSalePeriodClear = () => setValues({ ...values, salePeriod: undefined })
-  const handlePublish = () => setValues({ ...values, publish: !values.publish })
+  const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishAt = (publishAt: string) => setValues({ ...values, publishAt: datetimeISO(publishAt) })
 
   const handleForm = async () => {
@@ -104,7 +104,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
     <Main title="Chat" type="table" size="l" isFooter={false} button={button}>
       <form method="POST" action="">
         <VStack gap="8">
-          <ToggleCard label={t('manage.form.publish')} isActive={values.publish} onClick={handlePublish} />
+          <ToggleCard label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
           <DatePicker label={t('manage.form.publishAt')} name="publishAt" value={datetimeLocal(values.publishAt)} onChange={handlePublishAt} isTime />
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={data.channel.ulid} options={channelOptions} disabled />
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />

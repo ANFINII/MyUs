@@ -13,7 +13,7 @@ class SortType(Enum):
 class FilterOption:
     ulid: str = ""
     author_id: int = 0
-    publish: bool | None = None
+    is_published: bool | None = None
 
 
 @dataclass(frozen=True, slots=True)

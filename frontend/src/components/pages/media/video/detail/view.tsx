@@ -21,7 +21,7 @@ interface Props {
 export default function VideoDetail(props: Props): React.JSX.Element {
   const { data } = props
   const { detail, list, series } = data
-  const { image, video, publish, ...other } = detail
+  const { image, video, isPublished, ...other } = detail
 
   const globalAdvertises = useQuery(globalAdvertisesQuery(true))
   const videoAdvertise = detail.isAdvertise && globalAdvertises.data?.isAdvertise ? (globalAdvertises.data.items.find((item) => item.video !== '') ?? null) : null
@@ -37,7 +37,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
 
   return (
     <Main metaTitle="Video">
-      <MediaDetail publish={publish}>
+      <MediaDetail isPublished={isPublished}>
         <div className={style.media_detail_video}>
           <div className={style.contents}>
             {advertise !== null ? (

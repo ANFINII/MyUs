@@ -20,7 +20,7 @@ class SeriesItemDTO:
     title: str
     image: str
     read: int
-    publish: bool
+    is_published: bool
     publish_at: datetime
 
 
