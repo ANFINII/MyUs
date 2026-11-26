@@ -147,5 +147,4 @@ MyUs でよく使うプロパティは、次の分類に入れる。同じ分類
 ## レスポンシブ
 
 - メディアクエリはコンポーネント単位でSCSSファイル内に記述
-- デスクトップを基本にし、`max-width`で狭い画面向けに上書きする（例：`@media screen and (max-width: 668px)`）
-
+- デスクトップを基本にし、`max-width`で狭い画面向けに上書きする（例：`@media screen and (max-width: 760px)`）
