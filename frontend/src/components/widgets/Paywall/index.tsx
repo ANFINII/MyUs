@@ -7,6 +7,7 @@ import { toLocale } from 'utils/functions/convert'
 import { formatPrice } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
+import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import Button from 'components/parts/Button'
 import LoginRequired from 'components/widgets/Status/LoginRequired'
@@ -18,16 +19,16 @@ interface Props {
   notice: string
   product: Product
   isSaleClosed?: boolean
-  onToast: (content: string, isError: boolean) => void
 }
 
 export default function Paywall(props: Props): React.JSX.Element {
-  const { title, label, notice, product, isSaleClosed = false, onToast } = props
+  const { title, label, notice, product, isSaleClosed = false } = props
 
   const router = useRouter()
   const { t, i18n } = useTranslation()
   const { user } = useUser()
   const { loading, handleLoading } = useLoading()
+  const { handleToast } = useToast()
 
   const handlePurchase = async () => {
     handleLoading(true)
@@ -35,7 +36,7 @@ export default function Paywall(props: Props): React.JSX.Element {
     const ret = await postPaymentProductCheckout({ productUlid: product.ulid, locale })
     if (ret.isErr()) {
       handleLoading(false)
-      onToast(errorMessage(ret.error, FetchError.Post), true)
+      handleToast(errorMessage(ret.error, FetchError.Post), true)
       return
     }
     router.push(ret.value.url)

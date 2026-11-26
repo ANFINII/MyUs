@@ -8,7 +8,6 @@ import { formatCount } from 'utils/functions/media/common'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useRouter } from 'components/hooks/useRouter'
-import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import AvatarLink from 'components/parts/Avatar/Link'
 import Button from 'components/parts/Button'
@@ -31,7 +30,6 @@ export default function UserPagePlaylist(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
   const { current, play, playShuffle } = useAudioPlayer()
-  const { handleToast } = useToast()
   const { formatNumericDate } = useDatetime()
   const [durations, setDurations] = useState<Record<string, string>>({})
 
@@ -65,7 +63,7 @@ export default function UserPagePlaylist(props: Props): React.JSX.Element {
           <div className={style.actions}>
             <Button name={t('playlist.playAll')} color="blue" size="s" disabled={audios.length === 0} onClick={() => handlePlay(0)} />
             <Button name={t('playlist.playShuffle')} color="purple" size="s" disabled={audios.length === 0} onClick={handlePlayShuffle} />
-            {publish && <ShareButton path={`/userpage/playlist/${ulid}`} onToast={handleToast} />}
+            {publish && <ShareButton path={`/userpage/playlist/${ulid}`} />}
           </div>
         </div>
       </section>

@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { ComicDetailOut } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
-import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import ImageViewer from 'components/widgets/ImageViewer'
 import MediaDetail from 'components/widgets/Media/Detail'
@@ -18,7 +17,6 @@ export default function ComicDetail(props: Props): React.JSX.Element {
   const { image, pageCount, isPurchased, pages, product, publish, ...other } = detail
 
   const { t } = useTranslation()
-  const { handleToast } = useToast()
 
   const isLocked = !!product && pages.length < pageCount && !isPurchased
 
@@ -26,8 +24,8 @@ export default function ComicDetail(props: Props): React.JSX.Element {
     <Main metaTitle="Comic">
       <MediaDetail publish={publish}>
         <ImageViewer pages={[image, ...pages]} />
-        {isLocked && product && <Paywall title={t('media.comic.paywallTitle')} notice={t('media.comic.paywallNotice')} product={product} onToast={handleToast} />}
-        <MediaDetailCommon media={{ mediaPath: MediaPath.Comic, ...other }} list={list} series={series} onToast={handleToast} />
+        {isLocked && product && <Paywall title={t('media.comic.paywallTitle')} notice={t('media.comic.paywallNotice')} product={product} />}
+        <MediaDetailCommon media={{ mediaPath: MediaPath.Comic, ...other }} list={list} series={series} />
       </MediaDetail>
     </Main>
   )

@@ -13,7 +13,6 @@ import { mediaCount } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { useRouter } from 'components/hooks/useRouter'
 import { useSearch } from 'components/hooks/useSearch'
-import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import ExImage from 'components/parts/ExImage'
@@ -53,7 +52,6 @@ export default function Userpage(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t, i18n } = useTranslation()
   const { user } = useUser()
-  const { handleToast } = useToast()
   const search = useSearch(mediaCount(media))
   const [isBioView, setIsBioView] = useState<boolean>(false)
   const [isDescriptionView, setIsDescriptionView] = useState<boolean>(false)
@@ -148,7 +146,6 @@ export default function Userpage(props: Props): React.JSX.Element {
               nickname={nickname}
               followerCount={followerCount}
               onFollow={handleFollow}
-              onToast={handleToast}
             />
           </span>
         </div>
@@ -205,7 +202,6 @@ export default function Userpage(props: Props): React.JSX.Element {
                       count={selectedChannel.count}
                       channel={selectedChannel}
                       onSubscribe={handleSubscribe}
-                      onToast={handleToast}
                     />
                   </span>
                 </div>

@@ -5,6 +5,7 @@ import { Hashtag } from 'types/internal/media/output'
 import { getHashtags } from 'api/internal/hashtag'
 import { MediaPath } from 'utils/constants/enum'
 import { useRouter } from 'components/hooks/useRouter'
+import { useToast } from 'components/hooks/useToast'
 import IconEdit from 'components/parts/Icon/Edit'
 import HStack from 'components/parts/Stack/Horizontal'
 import HashtagsEdit from './Edit'
@@ -16,14 +17,14 @@ interface Props {
   mediaUlid?: string
   isOwner?: boolean
   onUpdate?: (hashtags: Hashtag[]) => void
-  onToast?: (content: string, isError: boolean) => void
 }
 
 export default function Hashtags(props: Props): React.JSX.Element {
-  const { hashtags, mediaPath, mediaUlid, isOwner = false, onUpdate, onToast } = props
+  const { hashtags, mediaPath, mediaUlid, isOwner = false, onUpdate } = props
 
   const router = useRouter()
   const { t } = useTranslation()
+  const { handleToast } = useToast()
   const [isEdit, setIsEdit] = useState<boolean>(false)
   const [isMasterLoading, setIsMasterLoading] = useState<boolean>(false)
   const [master, setMaster] = useState<HashtagOut[]>([])
@@ -40,7 +41,7 @@ export default function Hashtags(props: Props): React.JSX.Element {
     const ret = await getHashtags()
     setIsMasterLoading(false)
     if (ret.isErr()) {
-      onToast?.(t('hashtag.fetchError'), true)
+      handleToast(t('hashtag.fetchError'), true)
       return
     }
     setMaster(ret.value)
@@ -63,7 +64,6 @@ export default function Hashtags(props: Props): React.JSX.Element {
         mediaUlid={mediaUlid}
         onSave={handleSave}
         onCancel={handleCancel}
-        onToast={onToast}
       />
     )
   }

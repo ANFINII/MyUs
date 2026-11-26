@@ -5,7 +5,6 @@ import { Advertise } from 'types/internal/advertise'
 import { VideoDetailOut } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
 import { sceneUrl } from 'utils/functions/media/video'
-import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import ExImage from 'components/parts/ExImage'
 import AdvertiseVideo from 'components/widgets/AdvertiseVideo'
@@ -24,7 +23,6 @@ export default function VideoDetail(props: Props): React.JSX.Element {
   const { detail, list, series } = data
   const { image, video, publish, ...other } = detail
 
-  const { handleToast } = useToast()
   const globalAdvertises = useQuery(globalAdvertisesQuery(true))
   const videoAdvertise = detail.isAdvertise && globalAdvertises.data?.isAdvertise ? (globalAdvertises.data.items.find((item) => item.video !== '') ?? null) : null
   const [advertise, setAdvertise] = useState<Advertise | null>(videoAdvertise)
@@ -51,7 +49,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
             )}
           </div>
         </div>
-        <MediaDetailCommon media={{ mediaPath: MediaPath.Video, ...other }} list={list} series={series} onToast={handleToast} />
+        <MediaDetailCommon media={{ mediaPath: MediaPath.Video, ...other }} list={list} series={series} />
       </MediaDetail>
     </Main>
   )

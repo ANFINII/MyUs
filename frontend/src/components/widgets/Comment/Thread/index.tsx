@@ -6,6 +6,7 @@ import { putComment, deleteComment } from 'api/internal/comment'
 import { postLikeComment } from 'api/internal/user'
 import { FetchError } from 'utils/constants/enum'
 import { useLoading } from 'components/hooks/useLoading'
+import { useToast } from 'components/hooks/useToast'
 import ActionButton from 'components/parts/Action/Button'
 import AvatarLink from 'components/parts/Avatar/Link'
 import CountLike from 'components/parts/Count/Like'
@@ -21,16 +22,16 @@ interface Props {
   reply: Reply
   user: UserMe
   setReplys: (value: SetStateAction<Reply[]>) => void
-  onToast: (content: string, isError: boolean) => void
 }
 
 export default function CommentThread(props: Props): React.JSX.Element {
-  const { reply, user, setReplys, onToast } = props
+  const { reply, user, setReplys } = props
   const { ulid, author, text } = reply
   const { isActive } = user
 
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
+  const { handleToast } = useToast()
   const [isMenu, setIsMenu] = useState<boolean>(false)
   const [isEdit, setIsEdit] = useState<boolean>(false)
   const [isModal, setIsModal] = useState<boolean>(false)
@@ -47,7 +48,7 @@ export default function CommentThread(props: Props): React.JSX.Element {
   const handleLike = async () => {
     const request: LikeCommentIn = { ulid }
     const ret = await postLikeComment(request)
-    if (ret.isErr()) return onToast(FetchError.Post, true)
+    if (ret.isErr()) return handleToast(FetchError.Post, true)
     const data = ret.value
     setIsLike(data.isLike)
     setLikeCount(data.likeCount)
@@ -63,7 +64,7 @@ export default function CommentThread(props: Props): React.JSX.Element {
     const text = commentText
     const ret = await putComment(ulid, { text })
     if (ret.isErr()) {
-      onToast(FetchError.Put, true)
+      handleToast(FetchError.Put, true)
       handleLoading(false)
       return
     }
@@ -77,7 +78,7 @@ export default function CommentThread(props: Props): React.JSX.Element {
     const ret = await deleteComment(ulid)
     if (ret.isErr()) {
       handleLoading(false)
-      onToast(FetchError.Delete, true)
+      handleToast(FetchError.Delete, true)
       return
     }
     setReplys((prev) => prev.filter((c) => c.ulid !== ulid))

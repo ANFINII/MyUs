@@ -14,6 +14,7 @@ import { commentTypeNameEnum } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
+import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import CountLike from 'components/parts/Count/Like'
 import CountRead from 'components/parts/Count/Read'
@@ -53,11 +54,10 @@ interface Props {
     mediaUser: MediaUser
     mediaPath: MediaPath
   }
-  onToast: (content: string, isError: boolean) => void
 }
 
 export default function MediaDetailLeft(props: Props): React.JSX.Element {
-  const { media, onToast } = props
+  const { media } = props
   const { title, content, read, publishAt, channel, mediaUser } = media
 
   const initFormState = {
@@ -75,6 +75,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
   const { user } = useUser()
   const { loading, handleLoading } = useLoading()
   const { formatDatetime } = useDatetime()
+  const { handleToast } = useToast()
   const [isContentView, setIsContentView] = useState<boolean>(false)
   const [isCommentView, setIsCommentView] = useState<boolean>(false)
   const [formState, setFormState] = useState<MediaDetailState>(initFormState)
@@ -94,7 +95,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
     if (!mediaType) return
     const request: LikeMediaIn = { ulid, mediaType }
     const ret = await postLikeMedia(request)
-    if (ret.isErr()) return onToast(FetchError.Post, true)
+    if (ret.isErr()) return handleToast(FetchError.Post, true)
     const data = ret.value
     setFormState((prev) => ({ ...prev, ...data }))
   }
@@ -109,7 +110,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
     const ret = await postComment(request)
     if (ret.isErr()) {
       handleLoading(false)
-      onToast(FetchError.Post, true)
+      handleToast(FetchError.Post, true)
       return
     }
     const data = ret.value
@@ -130,7 +131,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
             <CountLike isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
           </div>
 
-          <Hashtags hashtags={hashtags} mediaPath={media.mediaPath} mediaUlid={media.ulid} isOwner={isOwner} onUpdate={handleHashtags} onToast={onToast} />
+          <Hashtags hashtags={hashtags} mediaPath={media.mediaPath} mediaUlid={media.ulid} isOwner={isOwner} onUpdate={handleHashtags} />
         </VStack>
 
         <Divide />
@@ -139,7 +140,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
           <HStack gap="4" justify="between">
             <ProfileInfo avatar={channel.avatar} ulid={channel.ownerUlid} name={channel.name} countLabel={t('count.subscribers')} count={subscribeCount} />
             <div className={style.content_detail_p2}>
-              <SubscribeButton isSubscribe={isSubscribe} disabled={isFollowDisable} count={subscribeCount} channel={channel} onSubscribe={handleSubscribe} onToast={onToast} />
+              <SubscribeButton isSubscribe={isSubscribe} disabled={isFollowDisable} count={subscribeCount} channel={channel} onSubscribe={handleSubscribe} />
             </div>
           </HStack>
           <MediaDescription content={content} isExpand={isContentView} className={style.content_detail_p1} onExpand={handleContentView} />
@@ -152,7 +153,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
         <View isView={isCommentView} onView={handleCommentView} gap="6" content={isCommentView ? t('view.collapse') : t('view.expand')}>
           <VStack gap="10" className={cx(style.comment_aria, isCommentView && style.active)}>
             {comments.map((comment) => (
-              <CommentContent key={comment.ulid} comment={comment} user={user} setFormState={setFormState} onToast={onToast} />
+              <CommentContent key={comment.ulid} comment={comment} user={user} setFormState={setFormState} />
             ))}
           </VStack>
         </View>

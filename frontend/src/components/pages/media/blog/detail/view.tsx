@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next'
 import { BlogDetailOut } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
 import { buildToc } from 'utils/functions/media/blog'
-import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import BlogArticle from 'components/widgets/BlogArticle'
 import BlogToc from 'components/widgets/BlogToc'
@@ -23,7 +22,6 @@ export default function BlogDetail(props: Props): React.JSX.Element {
   const { publish, richtext, paidText, product, isPurchased, isPromotion, ...other } = detail
 
   const { t } = useTranslation()
-  const { handleToast } = useToast()
 
   const isLocked = !!product && paidText === '' && !isPurchased
   const article = buildToc(richtext, paidText)
@@ -36,7 +34,7 @@ export default function BlogDetail(props: Props): React.JSX.Element {
             <h1 className={style.title}>{other.title}</h1>
             {article.headings.length > 0 && <BlogTocMobile headings={article.headings} className={style.mobile_toc} />}
             <BlogArticle richtext={article.richtext} paidText={article.paidText} isPromotion={isPromotion} />
-            {isLocked && product && <Paywall title={t('media.blog.paywallTitle')} notice={t('media.blog.paywallNotice')} product={product} onToast={handleToast} />}
+            {isLocked && product && <Paywall title={t('media.blog.paywallTitle')} notice={t('media.blog.paywallNotice')} product={product} />}
             <MediaSeriesPager
               series={series}
               ulid={other.ulid}
@@ -48,7 +46,7 @@ export default function BlogDetail(props: Props): React.JSX.Element {
           </div>
           <aside className={style.side}>{article.headings.length > 0 && <BlogToc headings={article.headings} className={style.toc} />}</aside>
         </div>
-        <MediaDetailCommon media={{ mediaPath: MediaPath.Blog, ...other }} list={list} series={series} onToast={handleToast} />
+        <MediaDetailCommon media={{ mediaPath: MediaPath.Blog, ...other }} list={list} series={series} />
       </MediaDetail>
     </Main>
   )

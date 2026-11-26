@@ -22,15 +22,14 @@ interface Props {
   }
   list: Video[] | Audio[] | Blog[] | Comic[] | Picture[]
   series: MediaSeries<Video | Audio | Blog | Comic | Picture>
-  onToast: (content: string, isError: boolean) => void
 }
 
 export default function MediaDetailCommon(props: Props): React.JSX.Element {
-  const { media, list, series, onToast } = props
+  const { media, list, series } = props
 
   return (
     <div className={style.media_detail}>
-      <MediaDetailLeft key={media.ulid} media={media} onToast={onToast} />
+      <MediaDetailLeft key={media.ulid} media={media} />
       <MediaDetailRight ulid={media.ulid} list={list} series={series} mediaPath={media.mediaPath} userUlid={media.channel.ownerUlid} channelName={media.channel.name} />
     </div>
   )
