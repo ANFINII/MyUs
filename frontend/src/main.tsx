@@ -7,7 +7,6 @@ import { reloadOnPreloadError, watchVersion } from 'lib/version'
 import 'styles/global/reset.scss'
 import 'styles/global/style.scss'
 import 'styles/global/index.scss'
-import 'styles/global/main_other.scss'
 import 'styles/internal/userpolicy.scss'
 import 'styles/internal/registration.scss'
 
