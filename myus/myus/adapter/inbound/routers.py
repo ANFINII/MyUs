@@ -10,6 +10,7 @@ from .media import HomeAPI, VideoAPI, AudioAPI, BlogAPI, ComicAPI, PictureAPI, C
 from .message import MessageAPI
 from .payment import PaymentAPI
 from .playlist import PlaylistAPI
+from .relation import ManageRelationAPI, RelationAPI
 from .series import ManageSeriesAPI, SeriesAPI
 from .setting import SettingCustomAPI, SettingMyPageAPI, SettingNotificationAPI, SettingProfileAPI
 from .user import UserAPI
@@ -33,6 +34,7 @@ api.add_router("/manage/media/comic", ManageComicAPI().router, tags=["Manage Com
 api.add_router("/manage/media/picture", ManagePictureAPI().router, tags=["Manage Picture"])
 api.add_router("/manage/media/chat", ManageChatAPI().router, tags=["Manage Chat"])
 api.add_router("/manage/series", ManageSeriesAPI().router, tags=["Manage Series"])
+api.add_router("/manage/relation", ManageRelationAPI().router, tags=["Manage Relation"])
 api.add_router("/manage/advertise", ManageAdvertiseAPI().router, tags=["Manage Advertise"])
 
 api.add_router("/channel", ChannelAPI().router, tags=["Channel"])
@@ -44,6 +46,7 @@ api.add_router("/media/comic", ComicAPI().router, tags=["Media Comic"])
 api.add_router("/media/picture", PictureAPI().router, tags=["Media Picture"])
 api.add_router("/media/chat", ChatAPI().router, tags=["Media Chat"])
 api.add_router("/media/series", SeriesAPI().router, tags=["Media Series"])
+api.add_router("/media/relation", RelationAPI().router, tags=["Media Relation"])
 api.add_router("/media/playlist", PlaylistAPI().router, tags=["Media Playlist"])
 api.add_router("/media/read", MediaReadAPI().router, tags=["Media Read"])
 

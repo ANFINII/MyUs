@@ -39,6 +39,7 @@ MyUsは「My Idea Know Us」を由来とする総合メディアプラットフ�
 - 料金プラン管理
 - プレイリスト（オーディオを集めて並べる）
 - シリーズ（チャンネルの同じ種類の投稿をまとめる）
+- 親作品と派生作品。元にした作品を選んでつなぐ
 - 個別広告の掲載（数はプランで決まる）
 - コンテンツの販売（売上を受け取る口座の登録。Stripe Connect）
 
@@ -108,6 +109,8 @@ Chat
 
 Series (チャンネルの同じ種類の投稿をまとめる。メディアとは独立)
   └─ SeriesMedia (media_type・object_id・並び順)
+
+MediaRelation 親作品と派生作品をつなぐ。親と子それぞれの種類と ID
 
 【Interaction System】
 Comment
@@ -379,6 +382,16 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 - 作る・名前を変える・消す・投稿を足す/外す/並べ替えるのは投稿管理のシリーズの画面（`/manage/series`）
 - 詳細の API の `series` に、同じシリーズの公開中の投稿を、決めた並び順で返す
 - ユーザーページの「シリーズ」のタブに、選んでいるチャンネルのシリーズを出す（`GET /media/series/channel/{channel_ulid}`）。公開中の投稿が無いシリーズは出さず、押すと公開中の1本目の詳細へ
+
+#### MediaRelation 親作品と派生作品
+- 派生作品の作り手が、元にした作品を親作品として選んでつなぐ。種類をまたいでつなげ、6種類すべてで使える。有料チャットは今は親にも子にもできない
+- メディアのテーブルには持たず、中間テーブル `MediaRelation` の `parent_type`・`parent_id`・`child_type`・`child_id` でつなぐ。投稿を消すと、親としても子としても外す
+- 親は1つの作品に10個まで。`domain/relation/validation.py` の `RELATION_PARENT_MAX_COUNT`
+- 親に選べるのは、公開中で、子より先に作った作品だけ。先に作ったものだけにすることで、A が B の親で B が A の親のような輪ができない
+- 親の作り手の承認は要らない。つながれたら親の作り手に `Derive` の通知を送る。通知の設定は、いいねの通知と同じ項目を使う
+- 親の作り手は、自分の作品から派生作品を外せる。`DELETE /manage/relation/{media_type}/{ulid}/children/{child_type}/{child_ulid}`
+- 子の作り手は、親をまとめて入れ替える。`GET`・`PUT /manage/relation/{media_type}/{ulid}`
+- 詳細に出す親の一覧と派生作品の数は `GET /media/relation/{media_type}/{ulid}`、派生作品の一覧はホームと同じ形で `GET /media/relation/{media_type}/{ulid}/children` が返す。どちらも公開中の作品だけで、有料チャットは出さない
 
 ### インタラクションシステム
 
