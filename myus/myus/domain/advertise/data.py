@@ -22,8 +22,8 @@ class AdvertiseData:
     status: AdvertiseStatus
     format: AdvertiseFormat
     weeks: int
-    is_published: bool
     regions: list[Region]
+    is_published: bool
     created_at: datetime
     updated_at: datetime
     price: Money

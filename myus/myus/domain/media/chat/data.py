@@ -14,11 +14,11 @@ class ChatData:
     like: int
     period: date | None
     sale_period: date | None
-    is_published: bool
-    published_at: datetime
     thread_count: int
     joined_count: int
     category_ulid: str
+    is_published: bool
+    published_at: datetime
     created_at: datetime
     updated_at: datetime
     channel: ChannelData

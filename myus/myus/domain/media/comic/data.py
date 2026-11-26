@@ -15,9 +15,9 @@ class ComicData:
     free_pages: int
     read: int
     like: int
+    category_ulid: str
     is_published: bool
     published_at: datetime
-    category_ulid: str
     created_at: datetime
     updated_at: datetime
     channel: ChannelData

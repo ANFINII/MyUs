@@ -18,9 +18,9 @@ def convert_data(obj: Comic) -> ComicData:
         free_pages=obj.free_pages,
         read=obj.read,
         like=obj.like_count,
+        category_ulid=category.ulid if category is not None else "",
         is_published=obj.is_published,
         published_at=obj.published_at,
-        category_ulid=category.ulid if category is not None else "",
         created_at=obj.created_at,
         updated_at=obj.updated_at,
         channel=ChannelData(

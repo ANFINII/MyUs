@@ -32,7 +32,7 @@
 
 - `@dataclass(frozen=True, slots=True)` にし、名前は `Data` で終える。入力や結果の型も `SellerOnboardData`・`CheckoutCreatedData` のように `Data` で終える。`Data` を付けないのは、`db/models/` の Django のモデルだけ
 - フィールドに初期値を付けない
-- フィールドは、値の項目を先に、ほかの Data を持つ項目を後に、`None` になりうる項目をさらに後に並べる。`created_at`・`updated_at` は、値の項目の後ろ、ほかの Data を持つ項目の前に置く。作るときの引数も同じ順にする
+- フィールドは、値の項目を先に、ほかの Data を持つ項目を後に、`None` になりうる項目をさらに後に並べる。`created_at`・`updated_at` は、値の項目の後ろ、ほかの Data を持つ項目の前に置く。`is_published`・`published_at` は、その直前にまとめる。作るときの引数も同じ順にする
 - メソッドを持たない。ルールは `validation.py` に、判断は集約の `decide.py` に書く
 
 ## Interface

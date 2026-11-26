@@ -969,12 +969,12 @@ def convert_videos(objs: list[VideoData]) -> list[VideoOut]:
             is_advertise=x.is_advertise,
             read=x.read,
             like=x.like,
+            category_ulid=x.category_ulid,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,
             updated_at=x.updated_at,
             channel=convert_channel(x.channel),
-            category_ulid=x.category_ulid,
         ) for x in objs
     ]
     return data
@@ -993,12 +993,12 @@ def convert_audios(objs: list[AudioData]) -> list[AudioOut]:
             encode_status=x.encode_status,
             read=x.read,
             like=x.like,
+            category_ulid=x.category_ulid,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,
             updated_at=x.updated_at,
             channel=convert_channel(x.channel),
-            category_ulid=x.category_ulid,
             hires=None,
             product=None,
         ) for x in objs
@@ -1032,12 +1032,12 @@ def convert_blogs(objs: list[BlogData]) -> list[BlogOut]:
             is_promotion=x.is_promotion,
             read=x.read,
             like=x.like,
+            category_ulid=x.category_ulid,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,
             updated_at=x.updated_at,
             channel=convert_channel(x.channel),
-            category_ulid=x.category_ulid,
             product=None,
         ) for x in objs
     ]
@@ -1055,12 +1055,12 @@ def convert_comics(objs: list[ComicData]) -> list[ComicOut]:
             pages=[ComicPageOut(path=p, url=create_comic_page_url(p)) for p in x.pages],
             read=x.read,
             like=x.like,
+            category_ulid=x.category_ulid,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,
             updated_at=x.updated_at,
             channel=convert_channel(x.channel),
-            category_ulid=x.category_ulid,
             product=None,
         ) for x in objs
     ]
@@ -1078,12 +1078,12 @@ def convert_pictures(objs: list[PictureData]) -> list[PictureOut]:
             images=convert_picture_images(x.images),
             read=x.read,
             like=x.like,
+            category_ulid=x.category_ulid,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,
             updated_at=x.updated_at,
             channel=convert_channel(x.channel),
-            category_ulid=x.category_ulid,
             product=None,
         ) for x in objs
     ]
@@ -1106,12 +1106,12 @@ def convert_chats(objs: list[ChatData]) -> list[ChatOut]:
             sale_period=datetime.combine(x.sale_period, time()) if x.sale_period is not None else None,
             read=x.read,
             like=x.like,
+            category_ulid=x.category_ulid,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,
             updated_at=x.updated_at,
             channel=convert_channel(x.channel),
-            category_ulid=x.category_ulid,
             product=None,
         ) for x in objs
     ]

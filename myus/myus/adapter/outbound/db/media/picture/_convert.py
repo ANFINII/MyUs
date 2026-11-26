@@ -17,9 +17,9 @@ def convert_data(obj: Picture) -> PictureData:
         is_commercial=obj.is_commercial,
         read=obj.read,
         like=obj.like_count,
+        category_ulid=category.ulid if category is not None else "",
         is_published=obj.is_published,
         published_at=obj.published_at,
-        category_ulid=category.ulid if category is not None else "",
         created_at=obj.created_at,
         updated_at=obj.updated_at,
         channel=ChannelData(

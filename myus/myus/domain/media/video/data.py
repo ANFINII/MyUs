@@ -18,9 +18,9 @@ class VideoData:
     is_advertise: bool
     read: int
     like: int
+    category_ulid: str
     is_published: bool
     published_at: datetime
-    category_ulid: str
     created_at: datetime
     updated_at: datetime
     channel: ChannelData

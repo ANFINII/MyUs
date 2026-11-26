@@ -15,10 +15,10 @@ class BlogData:
     image: str
     read: int
     like: int
-    is_published: bool
-    published_at: datetime
     is_promotion: bool
     category_ulid: str
+    is_published: bool
+    published_at: datetime
     created_at: datetime
     updated_at: datetime
     channel: ChannelData

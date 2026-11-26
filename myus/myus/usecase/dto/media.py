@@ -167,6 +167,7 @@ class AudioCreateDTO:
 class BlogCreateDTO:
     channel_ulid: str
     category_ulid: str
+    is_promotion: bool
     is_published: bool
     published_at: datetime
     title: str
@@ -174,7 +175,6 @@ class BlogCreateDTO:
     richtext: str
     paid_text: str
     price: int
-    is_promotion: bool
 
 
 @dataclass(frozen=True, slots=True)

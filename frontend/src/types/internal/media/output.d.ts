@@ -29,9 +29,9 @@ export interface Media {
   content: string
   read: number
   like: number
+  categoryUlid: string
   isPublished: boolean
   publishedAt: Date
-  categoryUlid: string
   createdAt: Date
   updatedAt: Date
   channel: Channel
