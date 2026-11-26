@@ -12,10 +12,10 @@ type MediaItem = Video | Audio | Blog | Comic | Picture
 const isAudioMedia = (media: MediaItem): media is Audio => 'audio' in media
 
 interface Props {
+  ulid: string
   list: Video[] | Audio[] | Blog[] | Comic[] | Picture[]
   series: MediaSeries<MediaItem>
   mediaPath: MediaPath
-  ulid: string
   userUlid: string
   channel: {
     ulid: string
@@ -24,7 +24,7 @@ interface Props {
 }
 
 export default function MediaDetailRight(props: Props): React.JSX.Element {
-  const { list, series, mediaPath, ulid, userUlid, channel } = props
+  const { ulid, list, series, mediaPath, userUlid, channel } = props
 
   return (
     <div className={style.media_detail_right}>
