@@ -180,7 +180,7 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             nickname=input.nickname,
             is_active=True,
             is_staff=False,
-            date_joined=datetime.now(UTC),
+            date_joined=datetime.now(),
         ),
         profile=ProfileData(
             last_name=input.last_name,
