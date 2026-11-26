@@ -13,6 +13,6 @@ class CommentData:
     type_name: str
     like_count: int
     text: str
+    deleted_at: datetime | None
     created: datetime
     updated: datetime
-    deleted_at: datetime | None

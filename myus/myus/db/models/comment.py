@@ -15,9 +15,9 @@ class Comment(models.Model):
     object_id  = models.PositiveBigIntegerField()
     text       = models.TextField()
     like       = models.ManyToManyField(User, related_name="comment_like", blank=True)
+    deleted_at = models.DateTimeField(blank=True, null=True)
     created    = models.DateTimeField(auto_now_add=True)
     updated    = models.DateTimeField(auto_now=True)
-    deleted_at = models.DateTimeField(blank=True, null=True)
 
     def __str__(self):
         return str(self.id)
