@@ -4,7 +4,8 @@ import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { Notification, NotificationOut } from 'types/internal/user'
 import { postNotificationConfirmed, postNotificationDeleted } from 'api/internal/user'
-import { FetchError, MediaPath, MediaType, NotificationType } from 'utils/constants/enum'
+import { FetchError, NotificationType } from 'utils/constants/enum'
+import { mediaPathMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
 import { useRouter } from 'components/hooks/useRouter'
@@ -23,14 +24,6 @@ interface Props {
 }
 
 const mediaObjs = [NotificationType.Video, NotificationType.Audio, NotificationType.Blog, NotificationType.Comic, NotificationType.Picture, NotificationType.Chat]
-const mediaPaths: Record<MediaType, MediaPath> = {
-  [MediaType.Video]: MediaPath.Video,
-  [MediaType.Audio]: MediaPath.Audio,
-  [MediaType.Blog]: MediaPath.Blog,
-  [MediaType.Comic]: MediaPath.Comic,
-  [MediaType.Picture]: MediaPath.Picture,
-  [MediaType.Chat]: MediaPath.Chat,
-}
 
 export default function DropMenuNotice(props: Props): React.JSX.Element {
   const { open, notifications, onClose } = props
@@ -66,8 +59,8 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
     const { ulid, contentObject, userFrom, isConfirmed } = notification
     const { mediaType, mediaUlid, threadUlid } = contentObject
     if (!mediaType) handleRouter(`/userpage/${userFrom.ulid}`)
-    else if (threadUlid) handleRouter(`/media/${mediaPaths[mediaType]}/${mediaUlid}/thread/${threadUlid}`)
-    else handleRouter(`/media/${mediaPaths[mediaType]}/${mediaUlid}`)
+    else if (threadUlid) handleRouter(`/media/${mediaPathMap[mediaType]}/${mediaUlid}/thread/${threadUlid}`)
+    else handleRouter(`/media/${mediaPathMap[mediaType]}/${mediaUlid}`)
     const ret = await postNotificationConfirmed(ulid)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
@@ -133,6 +126,11 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
                   {typeName === NotificationType.Extend && (
                     <div className={style.content} title={t('noticeMenu.extend', { title })}>
                       {t('noticeMenu.extend', { title })}
+                    </div>
+                  )}
+                  {typeName === NotificationType.Derive && (
+                    <div className={style.content} title={t('noticeMenu.derive', { nickname, title })}>
+                      {t('noticeMenu.derive', { nickname, title })}
                     </div>
                   )}
                 </div>

@@ -1,0 +1,53 @@
+.parent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 0 10px;
+  font-size: 14px;
+
+  .label {
+    color: rgb(120, 120, 120);
+  }
+
+  .title {
+    font-weight: bold;
+    color: rgb(0, 130, 255);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.remove_list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  .remove_row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 10px;
+    border-radius: 5px;
+
+    &:hover {
+      background: rgb(245, 245, 250);
+    }
+  }
+
+  .media_type {
+    width: 60px;
+    font-size: 12px;
+    color: rgb(120, 120, 120);
+  }
+
+  .remove_title {
+    flex: 1;
+    font-size: 14px;
+    color: rgb(60, 60, 60);
+  }
+}

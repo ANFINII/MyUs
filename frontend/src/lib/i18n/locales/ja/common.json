@@ -374,7 +374,8 @@
     "like": "{{text}}が{{nickname}}にいいねされました",
     "reply": "{{nickname}}から返信がありました {{text}}",
     "views": "{{title}}が{{count}}回閲覧されました",
-    "extend": "{{title}}の参加できる期間が延びました"
+    "extend": "{{title}}の参加できる期間が延びました",
+    "derive": "{{nickname}}の{{title}}で、元の作品に選ばれました"
   },
   "searchTag": {
     "done": "完了",
@@ -1641,6 +1642,18 @@
       "label": "シリーズ",
       "count": "{{count}}件",
       "empty": "公開している投稿はありません"
+    },
+    "relation": {
+      "parents": "元の作品",
+      "children": "派生作品 {{count}}件",
+      "title": "派生作品",
+      "none": "公開している派生作品はありません",
+      "select": "元の作品を選ぶ",
+      "placeholder": "作品の名前で検索",
+      "search": "検索",
+      "empty": "候補なし",
+      "remove": "外す",
+      "removeList": "派生作品を外す"
     },
     "audio": {
       "hiresTitle": "ハイレゾ音源",

@@ -18,6 +18,7 @@ import Advertise from 'components/widgets/Advertise'
 import SubscribeButton from 'components/widgets/Button/Subscribe'
 import MediaDescription from 'components/widgets/Media/Description'
 import Hashtags from 'components/widgets/Media/Hashtags'
+import MediaRelation from 'components/widgets/Media/Relation'
 import MediaDetailSeries from 'components/widgets/Media/Series'
 import ProfileInfo from 'components/widgets/ProfileInfo'
 import style from './SectionContent.module.scss'
@@ -83,6 +84,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
               <CountLike isLike={mediaUser.isLike} disable={!user.isActive} size="14" count={like} onClick={onLike} />
             </HStack>
             <Hashtags hashtags={hashtags} mediaPath={MediaPath.Chat} mediaUlid={ulid} isOwner={isOwner} onUpdate={onHashtags} />
+            <MediaRelation mediaPath={MediaPath.Chat} mediaUlid={ulid} isOwner={isOwner} />
           </VStack>
           <Divide />
           <HStack gap="4" justify="between">

@@ -24,7 +24,7 @@ export const pageParams = (query: ParsedUrlQuery): { search?: string; limit: num
   return { search, limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE, page }
 }
 
-const capitalize = (str: string): string => {
+export const capitalize = (str: string): string => {
   if (!str) return str
   return str.charAt(0).toUpperCase() + str.slice(1)
 }
