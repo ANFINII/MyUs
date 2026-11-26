@@ -1,13 +1,14 @@
 import { useTranslation } from 'react-i18next'
 import Main from 'components/layout/Main'
 import Divide from 'components/parts/Divide'
+import style from '../Menu.module.scss'
 
 export default function UserPolicy(): React.JSX.Element {
   const { t } = useTranslation()
 
   return (
     <Main title={t('menu.userpolicy.title')} type="table" size="l" isFooter={false}>
-      <article className="article_userpolicy">
+      <article className={style.legal}>
         <p>{t('menu.userpolicy.intro.p1')}</p>
         <Divide />
 

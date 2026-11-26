@@ -67,7 +67,7 @@ export default function Login(): React.JSX.Element {
           <VStack gap="8">
             <Input type="text" name="username" placeholder={t('account.login.username')} required error={error} onChange={handleInput} />
             <Password name="password" placeholder={t('account.form.password')} error={error} onChange={handleInput} />
-            <p className="password_reset" onClick={handleReset}>
+            <p className={style.password_reset} onClick={handleReset}>
               {t('account.login.reset')}
             </p>
           </VStack>

@@ -7,7 +7,6 @@
 - `pages/`ではグローバルCSS（`styles/`配下）を利用してよい
   - `styles/global/`：全体のスタイル（`reset.scss`・`style.scss` など）と mixin（`mixin/scrollbar.scss`・`mixin/tiptap.scss`・`mixin/select.scss`）
     - ブログの本文の見た目は `tiptap.article` の1つにまとめる。入力画面の `TextEditor`、プレビューと詳細画面の `BlogArticle` の両方がこれを使い、書いている間と公開したあとの見た目をそろえる。チャットは入力欄の `ChatEditor`、送ったあとの `MessageItem` の両方が `tiptap.tiptap` だけを使う。引用・コード・リンクの色は `tiptap.tiptap` に置き、ブログとチャットでそろえる。文字の大きさと余白はそれぞれで決める
-  - `styles/internal/`：特定の画面・ライブラリ向け（`registration.scss` など）
 - ネスト構文で記述する。子要素は親クラスの中にネストし、5階層までにする。`&:hover`・`&.active` のように `&` で始まるものは階層に数えない
 - インラインスタイルは使用しない。ただし、再生位置のバーの幅のように値が連続して変わるものだけは `style` で渡してよい
 - 動的スタイルはクラスの切り替え（`cx()`。`utils/functions/cx.ts`）で対応

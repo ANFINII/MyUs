@@ -86,7 +86,7 @@ export default function Signup(props: Props): React.JSX.Element {
           <VStack gap="8">
             <VStack gap="4">
               <p>{t('account.signup.name')}</p>
-              <div className="name_group">
+              <div className={style.name_group}>
                 <Input name="lastName" placeholder={t('account.signup.lastName')} maxLength={30} required error={error} onChange={handleInput} />
                 <Input name="firstName" placeholder={t('account.signup.firstName')} maxLength={30} required error={error} onChange={handleInput} />
               </div>
