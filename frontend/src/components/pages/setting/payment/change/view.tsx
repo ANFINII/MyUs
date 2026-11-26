@@ -33,7 +33,7 @@ export default function PaymentChange(props: Props): React.JSX.Element {
   const queryClient = useQueryClient()
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const [isCancelModal, setIsCancelModal] = useState<boolean>(false)
   const [isCancelLoading, setIsCancelLoading] = useState<boolean>(false)
   const [activeName, setActiveName] = useState<string>('')
@@ -87,7 +87,7 @@ export default function PaymentChange(props: Props): React.JSX.Element {
   }
 
   return (
-    <Main metaTitle={t('setting.payment.changeTitle')} size="m" toast={toast}>
+    <Main metaTitle={t('setting.payment.changeTitle')} size="m">
       <div className={style.payment}>
         <CurrentBanner planName={currentPlanName} notice="" />
 

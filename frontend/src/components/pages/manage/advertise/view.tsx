@@ -37,7 +37,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
   const { t, i18n } = useTranslation()
   const queryClient = useQueryClient()
   const { loading, handleLoading } = useLoading()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
   const { formatDatetime } = useDatetime()
   const [isModal, setIsModal] = useState<boolean>(false)
@@ -187,7 +187,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
   )
 
   return (
-    <Main title="Advertise" type="table" toast={toast} isFooter={false} button={button}>
+    <Main title="Advertise" type="table" isFooter={false} button={button}>
       <ManageTable
         table={{ datas: items, columns, rowKey: (a) => a.ulid }}
         selection={{ keys: selectedKeys, onChange: setSelectedKeys }}

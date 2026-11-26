@@ -31,7 +31,7 @@ export default function UserPagePlaylist(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
   const { current, play, playShuffle } = useAudioPlayer()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const { formatNumericDate } = useDatetime()
   const [durations, setDurations] = useState<Record<string, string>>({})
 
@@ -49,7 +49,7 @@ export default function UserPagePlaylist(props: Props): React.JSX.Element {
   const button = <Button color="purple" size="s" name={t('setting.mypage.userpage')} onClick={handleUserPage} />
 
   return (
-    <Main title="Playlist" type="table" toast={toast} isFooter={false} button={button}>
+    <Main title="Playlist" type="table" isFooter={false} button={button}>
       <section className={style.header}>
         <div className={style.thumbnail_box}>{image ? <ExImage src={image} className={style.thumbnail} /> : <IconPlaylist size="48" className={style.icon} />}</div>
         <div className={style.info}>

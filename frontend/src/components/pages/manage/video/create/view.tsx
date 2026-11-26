@@ -42,7 +42,7 @@ export default function VideoCreate(props: Props): React.JSX.Element {
   const { user } = useUser()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const [values, setValues] = useState<VideoIn>({ channelUlid, categoryUlid: '', publish: true, publishAt: datetimeISO(), isAdvertise: true, title: '', content: '', videoUpload: '' })
   const [video, setVideo] = useState<File>()
   const [isUploading, setIsUploading] = useState<boolean>(false)
@@ -90,7 +90,7 @@ export default function VideoCreate(props: Props): React.JSX.Element {
   )
 
   return (
-    <Main title="Video" type="table" size="l" toast={toast} isFooter={false} button={button}>
+    <Main title="Video" type="table" size="l" isFooter={false} button={button}>
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.publish} onClick={handlePublish} />

@@ -23,7 +23,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
   const { detail, list, series } = data
   const { image, video, publish, ...other } = detail
 
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const globalAdvertises = useQuery(globalAdvertisesQuery(true))
   const videoAdvertise = detail.isAdvertise && globalAdvertises.data?.isAdvertise ? (globalAdvertises.data.items.find((item) => item.video !== '') ?? null) : null
   const [advertise, setAdvertise] = useState<Advertise | null>(videoAdvertise)
@@ -37,7 +37,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
   const renderBreak = videoAdvertise ? (onEnd: () => void) => <AdvertiseVideo item={videoAdvertise} onEnd={onEnd} /> : undefined
 
   return (
-    <Main metaTitle="Video" toast={toast}>
+    <Main metaTitle="Video">
       <MediaDetail publish={publish}>
         <div className="media_detail_video">
           <div className="media_detail_contents">

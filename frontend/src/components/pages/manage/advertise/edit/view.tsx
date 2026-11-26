@@ -43,7 +43,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const queryClient = useQueryClient()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const [values, setValues] = useState<AdvertiseUpdateIn>({ title, url, content, publish, regions, period: period ?? '' })
   const [isVideoLong, setIsVideoLong] = useState<boolean>(false)
   const [estimateFormat, setEstimateFormat] = useState<AdvertiseFormat>(format)
@@ -148,7 +148,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   )
 
   return (
-    <Main title="Advertise" type="table" size="l" toast={toast} isFooter={false} button={button}>
+    <Main title="Advertise" type="table" size="l" isFooter={false} button={button}>
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
           <TypeSelect type={type} />

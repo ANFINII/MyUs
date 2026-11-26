@@ -25,7 +25,7 @@ export default function Login(): React.JSX.Element {
   const { updateUser } = useUser()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const { message, handleError } = useApiError({ handleToast })
   const [values, setValues] = useState<LoginIn>({ username: '', password: '' })
 
@@ -54,7 +54,7 @@ export default function Login(): React.JSX.Element {
   }
 
   return (
-    <Main title={t('status.login')} size="s" toast={toast} isFooter>
+    <Main title={t('status.login')} size="s" isFooter>
       <article className={style.account}>
         <form method="POST" action="" className={style.form} onSubmit={handleSubmit}>
           <h1 className={style.title}>{t('welcome')}</h1>
