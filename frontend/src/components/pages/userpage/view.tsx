@@ -1,4 +1,4 @@
-import { Fragment, MouseEvent, useState } from 'react'
+import { MouseEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { trackUserPageEvent } from 'lib/gtag'
@@ -16,7 +16,6 @@ import { useSearch } from 'components/hooks/useSearch'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
-import Divide from 'components/parts/Divide'
 import ExImage from 'components/parts/ExImage'
 import IconAdvertise from 'components/parts/Icon/Advertise'
 import IconGrid from 'components/parts/Icon/Grid'
@@ -213,15 +212,12 @@ export default function Userpage(props: Props): React.JSX.Element {
           (seriesGroups.length === 0 ? (
             <Empty content={t('media.userpage.seriesEmpty')} />
           ) : (
-            seriesGroups.map(({ mediaType, items }, index) => (
-              <Fragment key={mediaType}>
-                {index > 0 && <Divide />}
-                <CardIndexList title={mediaType}>
-                  {items.map((item) => (
-                    <SeriesCard key={item.ulid} item={item} />
-                  ))}
-                </CardIndexList>
-              </Fragment>
+            seriesGroups.map(({ mediaType, items }) => (
+              <CardIndexList key={mediaType} title={mediaType}>
+                {items.map((item) => (
+                  <SeriesCard key={item.ulid} item={item} />
+                ))}
+              </CardIndexList>
             ))
           ))}
 
