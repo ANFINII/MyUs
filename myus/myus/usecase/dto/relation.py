@@ -11,7 +11,7 @@ class RelationMediaDTO:
 
 
 @dataclass(frozen=True, slots=True)
-class MediaRelationDTO:
+class RelationDetailDTO:
     count: int
     parents: list[RelationMediaDTO]
 

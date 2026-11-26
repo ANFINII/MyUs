@@ -24,7 +24,7 @@ class RelationParentListOut(BaseModel):
     items: list[RelationMediaOut]
 
 
-class MediaRelationOut(BaseModel):
+class RelationDetailOut(BaseModel):
     count: int
     parents: list[RelationMediaOut]
 
