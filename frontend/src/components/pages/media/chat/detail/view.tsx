@@ -85,11 +85,11 @@ export default function ChatDetail(props: Props): React.JSX.Element {
 
   const { messages, replies, message, reply, selectedUlid, joined, thread, likeCount, subscribeCount, isLike, isSubscribe, hashtags } = formState
   const selectedMessage = messages.find((m) => m.ulid === selectedUlid) ?? null
-  const isPeriod = !!detail.endsOn && new Date(`${detail.endsOn}T00:00`) < new Date()
+  const isPeriod = !!detail.endsOn && datetimeLocal(detail.endsOn).slice(0, 10) <= datetimeLocal('day')
   const isDisabled = isPeriod || !user.isActive
   const isOwner = user.isActive && user.ulid === detail.channel.ownerUlid
   const isLocked = !!product && !isOwner && !isPurchased
-  const isSaleClosed = !!saleEndsOn && saleEndsOn < datetimeLocal(new Date()).slice(0, 10)
+  const isSaleClosed = !!saleEndsOn && datetimeLocal(saleEndsOn).slice(0, 10) < datetimeLocal('day')
   const isFollowDisable = !user.isActive || user.ulid === detail.channel.ownerUlid
   const headerDetail = { ...detail, joined, thread, like: likeCount, hashtags, mediaUser: { ...detail.mediaUser, isLike, isSubscribe } }
 
@@ -270,7 +270,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                     <div className={style.paywall_area}>
                       <Paywall
                         title={t('media.chat.paywallTitle')}
-                        label={saleEndsOn && t('media.chat.salePeriod', { date: formatNumericDate(new Date(saleEndsOn)) })}
+                        label={saleEndsOn && t('media.chat.salePeriod', { date: formatNumericDate(saleEndsOn) })}
                         notice={t('media.chat.paywallNotice')}
                         product={product}
                         isSaleClosed={isSaleClosed}

@@ -150,7 +150,7 @@ export default function ManageChats(props: Props): React.JSX.Element {
       sortable: true,
       sortValue: (c) => (c.endsOn ? new Date(c.endsOn).getTime() : Infinity),
       className: style.datetime,
-      cell: (c) => (c.endsOn ? formatDate(new Date(c.endsOn)) : '-'),
+      cell: (c) => (c.endsOn ? formatDate(c.endsOn) : '-'),
     },
     {
       key: 'publishedAt',

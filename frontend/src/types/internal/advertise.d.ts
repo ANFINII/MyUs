@@ -41,7 +41,7 @@ export interface Advertise {
   status: AdvertiseStatus
   format: AdvertiseFormat
   isPublished: boolean
-  endsOn?: string
+  endsOn?: Date
   createdAt: Date
   updatedAt: Date
   regions: Region[]

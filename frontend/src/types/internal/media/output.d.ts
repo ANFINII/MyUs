@@ -122,8 +122,8 @@ export interface Chat extends Media {
   read: number
   joined: number
   thread: number
-  endsOn?: string
-  saleEndsOn?: string
+  endsOn?: Date
+  saleEndsOn?: Date
   product?: Product
 }
 
@@ -218,8 +218,8 @@ export interface ChatDetail extends MediaDetail {
   joined: number
   thread: number
   isPurchased: boolean
-  endsOn?: string
-  saleEndsOn?: string
+  endsOn?: Date
+  saleEndsOn?: Date
   expiresAt?: Date
   messages: Message[]
   product?: Product

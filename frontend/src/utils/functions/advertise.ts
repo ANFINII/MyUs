@@ -25,7 +25,7 @@ export const isAdvertiseVideoLong = (duration: number): boolean => {
 export const isAdvertiseRunning = (advertise: Advertise): boolean => {
   if (advertise.status !== AdvertiseStatus.Active) return false
   if (!advertise.endsOn) return true
-  return advertise.endsOn >= datetimeLocal(new Date()).slice(0, 10)
+  return datetimeLocal(advertise.endsOn).slice(0, 10) >= datetimeLocal('day')
 }
 
 export const advertiseRefund = (advertise: Advertise): Money | null => {

@@ -54,8 +54,8 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
     price,
     isPublished,
     publishedAt: datetimeISO(publishedAt),
-    endsOn,
-    saleEndsOn,
+    endsOn: endsOn && datetimeLocal(endsOn).slice(0, 10),
+    saleEndsOn: saleEndsOn && datetimeLocal(saleEndsOn).slice(0, 10),
   })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))

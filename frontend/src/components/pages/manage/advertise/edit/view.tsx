@@ -10,6 +10,7 @@ import { getPaymentAdvertisePrice, postPaymentAdvertiseCancel, postPaymentAdvert
 import { AdvertiseFormat, AdvertiseStatus, AdvertiseType, Fetch, FetchError, Region } from 'utils/constants/enum'
 import { advertiseFormat, advertiseRefund, isAdvertiseVideoLong } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
+import { datetimeLocal } from 'utils/functions/datetime'
 import { videoDuration } from 'utils/functions/file'
 import { formatPrice } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
@@ -44,7 +45,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const [values, setValues] = useState<AdvertiseUpdateIn>({ title, url, content, isPublished, regions, endsOn: endsOn ?? '' })
+  const [values, setValues] = useState<AdvertiseUpdateIn>({ title, url, content, isPublished, regions, endsOn: endsOn ? datetimeLocal(endsOn).slice(0, 10) : '' })
   const [isVideoLong, setIsVideoLong] = useState<boolean>(false)
   const [estimateFormat, setEstimateFormat] = useState<AdvertiseFormat>(format)
   const [estimate, setEstimate] = useState<Money>(price)

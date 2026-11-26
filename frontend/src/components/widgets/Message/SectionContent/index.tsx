@@ -60,7 +60,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
             <HStack gap="4" className={style.dates}>
               <time>{formatDatetime(publishedAt)}</time>
               <span>・</span>
-              <span>{endsOn ? t('message.period', { datetime: formatNumericDate(new Date(endsOn)) }) : t('message.noPeriod')}</span>
+              <span>{endsOn ? t('message.period', { datetime: formatNumericDate(endsOn) }) : t('message.noPeriod')}</span>
               {expiresAt && (
                 <>
                   <span>・</span>
