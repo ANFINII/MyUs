@@ -198,20 +198,6 @@ const [items, setItems] = useState<Item[]>([])
 const [user, setUser] = useState<User | null>(null)
 ```
 
-- 画面の主な値 `const [values, setValues] = useState<XxxIn>` は、hooks の一番下に置く
-
-```typescript
-// よい例
-const [video, setVideo] = useState<File>()
-const [percent, setPercent] = useState<number>(0)
-const [values, setValues] = useState<VideoIn>({ channelUlid, title: '', content: '' })
-
-// だめな例
-const [values, setValues] = useState<VideoIn>({ channelUlid, title: '', content: '' })
-const [video, setVideo] = useState<File>()
-const [percent, setPercent] = useState<number>(0)
-```
-
 ## インポート順序
 
 `eslint.config.mjs` の `import/order` で決まっていて、`pnpm check` で検出する。

@@ -42,10 +42,10 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
+  const [values, setValues] = useState<AdvertiseIn>({ title: '', url: '', content: '', isPublished: true, type: isOneLimit ? AdvertiseType.All : AdvertiseType.One, weeks: ADVERTISE_PRICE_PARAMS.weeks, regions: ADVERTISE_PRICE_PARAMS.regions })
+  const [format, setFormat] = useState<AdvertiseFormat>(AdvertiseFormat.Image)
   const [duration, setDuration] = useState<number>(0)
   const [estimate, setEstimate] = useState<AdvertisePrice>(price)
-  const [format, setFormat] = useState<AdvertiseFormat>(AdvertiseFormat.Image)
-  const [values, setValues] = useState<AdvertiseIn>({ title: '', url: '', content: '', isPublished: true, type: isOneLimit ? AdvertiseType.All : AdvertiseType.One, weeks: ADVERTISE_PRICE_PARAMS.weeks, regions: ADVERTISE_PRICE_PARAMS.regions })
 
   const isAll = values.type === AdvertiseType.All
   const isVideoLong = values.video !== undefined && isAdvertiseVideoLong(duration)
