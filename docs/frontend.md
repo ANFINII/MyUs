@@ -189,7 +189,7 @@ const { user } = useUser()
 
 ## hooks の前後の変数
 
-hooks が使う変数は hooks の上に、hooks が使わない変数は hooks の下に置く。hooks の結果を使い、それを別の hooks に渡す変数だけは、その間に置く。
+hooks が使う変数は hooks の上に、hooks が使わない変数は hooks の下に置く。`price` と `currency` のように組になっている変数は、片方だけ hooks が使っていても離さず一緒に置く。hooks の結果を使い、それを別の hooks に渡す変数だけは、その間に置く。
 
 ```typescript
 // よい例

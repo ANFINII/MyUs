@@ -42,6 +42,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
   const { channels, categories, seller, data } = props
   const { categoryUlid, title, content, isPublished, publishedAt, freePages } = data
   const price = data.product?.price.amount ?? 0
+  const currency = data.product?.price.currency ?? seller.currency
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -54,7 +55,6 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
   const [pages, setPages] = useState<ImageItem[]>(data.pages.map((page) => ({ key: page.path, src: page.url })))
   const [values, setValues] = useState<Omit<ComicUpdateIn, 'pages'>>({ categoryUlid, title, content, price, isPublished, publishedAt, freePages })
 
-  const currency = data.product?.price.currency ?? seller.currency
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
   const isPublishedAtEdit = toDate(publishedAt) > toDate()

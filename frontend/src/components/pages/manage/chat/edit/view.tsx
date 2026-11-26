@@ -38,6 +38,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   const { channels, categories, seller, data } = props
   const { categoryUlid, title, content, isPublished, publishedAt, endsOn, saleEndsOn } = data
   const price = data.product?.price.amount ?? 0
+  const currency = data.product?.price.currency ?? seller.currency
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -57,7 +58,6 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
     saleEndsOn,
   })
 
-  const currency = data.product?.price.currency ?? seller.currency
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
   const isPublishedAtEdit = toDate(publishedAt) > toDate()
