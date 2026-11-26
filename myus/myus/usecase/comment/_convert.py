@@ -135,20 +135,20 @@ def get_comments_data(type_no: CommentTypeNo, object_id: int, user_id: int | Non
     data = [
         CommentDTO(
             ulid=c.ulid,
+            like_count=c.like_count,
             text=c.text,
+            is_comment_like=c.id in liked_ids,
             created=c.created,
             updated=c.updated,
-            is_comment_like=c.id in liked_ids,
-            like_count=c.like_count,
             author=author_map[c.author_id],
             replys=[
                 ReplyDTO(
                     ulid=r.ulid,
+                    like_count=r.like_count,
                     text=r.text,
+                    is_comment_like=r.id in liked_ids,
                     created=r.created,
                     updated=r.updated,
-                    is_comment_like=r.id in liked_ids,
-                    like_count=r.like_count,
                     author=author_map[r.author_id],
                 )
                 for r in reply_map.get(c.id, [])

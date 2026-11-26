@@ -3,22 +3,22 @@ import { CommentType } from 'utils/constants/enum'
 
 export interface Comment {
   ulid: string
+  likeCount: number
   text: string
+  isCommentLike: boolean
   created: Date
   updated: Date
-  isCommentLike: boolean
-  likeCount: number
   author: Author
   replys: Reply[]
 }
 
 export interface Reply {
   ulid: string
+  likeCount: number
   text: string
+  isCommentLike: boolean
   created: Date
   updated: Date
-  isCommentLike: boolean
-  likeCount: number
   author: Author
 }
 

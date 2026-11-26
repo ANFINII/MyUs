@@ -17,20 +17,20 @@ class CommentUpdateIn(BaseModel):
 
 class ReplyOut(BaseModel):
     ulid: str
+    like_count: int
     text: str
+    is_comment_like: bool
     created: datetime
     updated: datetime
-    is_comment_like: bool
-    like_count: int
     author: AuthorOut
 
 
 class CommentOut(BaseModel):
     ulid: str
+    like_count: int
     text: str
+    is_comment_like: bool
     created: datetime
     updated: datetime
-    is_comment_like: bool
-    like_count: int
     author: AuthorOut
     replys: list[ReplyOut]

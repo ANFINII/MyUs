@@ -10,14 +10,14 @@ def convert_data(obj: Comment) -> CommentData:
         ulid=obj.ulid,
         author_id=obj.author_id,
         parent_id=obj.parent_id,
+        object_id=obj.object_id,
         type_no=obj.type_no,
         type_name=obj.type_name,
-        object_id=obj.object_id,
+        like_count=obj.like_count,
         text=obj.text,
         deleted=obj.deleted,
         created=obj.created,
         updated=obj.updated,
-        like_count=obj.like_count,
     )
 
 
@@ -27,9 +27,9 @@ def marshal_data(data: CommentData) -> Comment:
         ulid=data.ulid if data.ulid else ulid.new(),
         author_id=data.author_id,
         parent_id=data.parent_id,
+        object_id=data.object_id,
         type_no=data.type_no,
         type_name=data.type_name,
-        object_id=data.object_id,
         text=data.text,
         deleted=data.deleted,
     )
