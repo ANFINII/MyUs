@@ -138,7 +138,7 @@ flowchart LR
 
 [database.md](database.md) の決まりに合わせて、今のモデルの名前を直す。一気に直さず、下の項目ごとに1つずつ PR にする。列の名前を変えるときは、Data・DTO・Out・FE の型の項目も同じ PR で同じ名前にし、本番に流す `ALTER TABLE ... RENAME` の SQL を PR に書く。インデックスの名前は列の名前で決まるので、最後に直す。
 
-- 日時: `created`・`updated` を `created_at`・`updated_at` に、`publish_at` を `published_at` にする。日時なのに `_date` の `start_date`・`end_date`、過去分詞でない `arrival_at`・`current_period_end`・`date_joined` も直す
+- 日時: `created`・`updated` を `created_at`・`updated_at` に、`publish_at` を `published_at` にする。日時なのに `_date` の `start_date`・`end_date`、過去分詞でない `arrival_at`・`current_period_end`・`date_joined` も直す。あわせて、モデル・Data・DTO・Out・FE の型で `created_at`・`updated_at` を一番最後に移す
 - 日付: `birthday` を `born_on`、チャットの `period` を `ends_on`、`sale_period` を `sale_ends_on` にする
 - 件数: `read` を `view_count`、メディアの Data の `like` を `like_count`、チャンネルの `count` を `subscriber_count`、チャットの `thread`・`joined` を `thread_count`・`joined_count` にする
 - テーブル名を繰り返す列: `product` の `product_type` を `type` にする
