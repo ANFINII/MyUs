@@ -30,8 +30,8 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
   const queryClient = useQueryClient()
   const { t } = useTranslation()
   const { updateUser } = useUser()
-  const { loading, handleLoading } = useLoading()
   const { handleToast } = useToast()
+  const { loading, handleLoading } = useLoading()
   const [values, setValues] = useState<UserCustomOut>(userCustom)
 
   const barColorOptions = Object.values(BarColor).map((color) => ({ value: color, label: t(`setting.custom.barColors.${color}`), color: barColorMap[color] }))

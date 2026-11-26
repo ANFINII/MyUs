@@ -29,8 +29,8 @@ export default function MessageItem(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t } = useTranslation()
-  const { formatDatetime } = useDatetime()
   const { user } = useUser()
+  const { formatDatetime } = useDatetime()
   const [isMenu, setIsMenu] = useState<boolean>(false)
   const [isEdit, setIsEdit] = useState<boolean>(false)
   const [isModal, setIsModal] = useState<boolean>(false)

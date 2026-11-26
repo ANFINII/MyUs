@@ -43,9 +43,9 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t } = useTranslation()
+  const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { handleToast } = useToast()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [audioUrl, setAudioUrl] = useState<string>('')
   const [values, setValues] = useState<AudioUpdateIn>({ categoryUlid, title, content, lyric, publish, publishAt: datetimeISO(publishAt) })

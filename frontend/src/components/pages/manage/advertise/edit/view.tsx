@@ -39,11 +39,11 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const { title, url, content, publish, type, status, format, weeks, regions, price, period } = data
 
   const router = useRouter()
-  const { t, i18n } = useTranslation()
   const queryClient = useQueryClient()
+  const { t, i18n } = useTranslation()
+  const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { handleToast } = useToast()
   const [values, setValues] = useState<AdvertiseUpdateIn>({ title, url, content, publish, regions, period: period ?? '' })
   const [isVideoLong, setIsVideoLong] = useState<boolean>(false)
   const [estimateFormat, setEstimateFormat] = useState<AdvertiseFormat>(format)

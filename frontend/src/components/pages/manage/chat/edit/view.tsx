@@ -42,9 +42,9 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t } = useTranslation()
+  const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { handleToast } = useToast()
   const [isSale, setIsSale] = useState<boolean>(!!data.product)
 
   const [values, setValues] = useState<ChatUpdateIn>({

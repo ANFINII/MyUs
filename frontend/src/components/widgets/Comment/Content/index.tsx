@@ -38,9 +38,9 @@ export default function CommentContent(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t } = useTranslation()
-  const { loading, handleLoading } = useLoading()
-  const { handleToast } = useToast()
   const { user } = useUser()
+  const { handleToast } = useToast()
+  const { loading, handleLoading } = useLoading()
   const [isMenu, setIsMenu] = useState<boolean>(false)
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isEdit, setIsEdit] = useState<boolean>(false)

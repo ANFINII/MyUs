@@ -19,12 +19,12 @@ import style from '../Account.module.scss'
 
 export default function Login(): React.JSX.Element {
   const router = useRouter()
-  const { t } = useTranslation()
   const queryClient = useQueryClient()
+  const { t } = useTranslation()
   const { updateUser } = useUser()
+  const { message, handleError } = useApiError()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { message, handleError } = useApiError()
   const [values, setValues] = useState<LoginIn>({ username: '', password: '' })
 
   const handleProfile = () => router.push('/setting/profile')

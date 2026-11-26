@@ -41,8 +41,8 @@ export default function SectionContent(props: Props): React.JSX.Element {
   const { ulid, title, content, read, joined, thread, like, publishAt, period, expiresAt, channel, hashtags, mediaUser } = detail
 
   const { t } = useTranslation()
-  const { formatDatetime } = useDatetime()
   const { user } = useUser()
+  const { formatDatetime } = useDatetime()
 
   return (
     <div className={cx(style.content, isContent && style.active)}>

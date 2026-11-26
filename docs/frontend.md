@@ -125,6 +125,33 @@ export default function Alert(props: Props): React.JSX.Element {
 | イベントハンドラー | `handle${Event}` | `handleSubmit` |
 | boolean変数 | `is${State}` | `isLoading`, `isOpen` |
 
+## hooks の並び
+
+コンポーネントの頭で呼ぶ hooks は、`useRouter` → `useQueryClient` → `useTranslation` → `useUser` → `useToast` → `useLoading` → `useRequired` の順に並べる。ほかの hooks は `useUser` と `useToast` の間に置く。使わないものは飛ばす。
+
+よい例
+
+```typescript
+const router = useRouter()
+const queryClient = useQueryClient()
+const { t } = useTranslation()
+const { user } = useUser()
+const { formatDatetime } = useDatetime()
+const { handleToast } = useToast()
+const { loading, handleLoading } = useLoading()
+const { error, validate } = useRequired()
+```
+
+だめな例
+
+```typescript
+const router = useRouter()
+const { t } = useTranslation()
+const { loading, handleLoading } = useLoading()
+const { handleToast } = useToast()
+const { user } = useUser()
+```
+
 ## useState
 
 - 必ず型引数を指定する

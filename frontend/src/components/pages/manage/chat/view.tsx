@@ -33,10 +33,10 @@ export default function ManageChats(props: Props): React.JSX.Element {
   const { items, total } = data
 
   const router = useRouter()
-  const { t } = useTranslation()
   const queryClient = useQueryClient()
-  const { loading, handleLoading } = useLoading()
+  const { t } = useTranslation()
   const { handleToast } = useToast()
+  const { loading, handleLoading } = useLoading()
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
   const { formatDate, formatDatetime } = useDatetime()
   const [isModal, setIsModal] = useState<boolean>(false)

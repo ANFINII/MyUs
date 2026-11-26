@@ -34,10 +34,10 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
   const { items, total } = data
 
   const router = useRouter()
-  const { t, i18n } = useTranslation()
   const queryClient = useQueryClient()
-  const { loading, handleLoading } = useLoading()
+  const { t, i18n } = useTranslation()
   const { handleToast } = useToast()
+  const { loading, handleLoading } = useLoading()
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
   const { formatDatetime } = useDatetime()
   const [isModal, setIsModal] = useState<boolean>(false)
