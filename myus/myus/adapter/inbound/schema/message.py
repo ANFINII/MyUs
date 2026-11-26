@@ -15,8 +15,8 @@ class MessageUpdateIn(BaseModel):
 
 class MessageOut(BaseModel):
     ulid: str
-    text: str
     reply_count: int
+    text: str
     created: datetime
     updated: datetime
     author: AuthorOut

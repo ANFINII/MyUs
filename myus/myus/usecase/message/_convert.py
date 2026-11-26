@@ -84,8 +84,8 @@ def get_messages_data(chat_id: int) -> Result[list[MessageDTO], FatalError]:
     data = [
         MessageDTO(
             ulid=m.ulid,
-            text=m.text,
             reply_count=m.reply_count,
+            text=m.text,
             created=m.created,
             updated=m.updated,
             author=author_map[m.author_id],

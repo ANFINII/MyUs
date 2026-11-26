@@ -8,12 +8,12 @@ from ._convert import convert_data, marshal_data
 from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
-MESSAGE_FIELDS = ["author_id", "chat_id", "parent_id", "text", "updated"]
+MESSAGE_FIELDS = ["author_id", "parent_id", "chat_id", "text", "updated"]
 
 
 class MessageRepository(MessageInterface):
     def queryset(self) -> QuerySet[Message]:
-        qs: QuerySet[Message] = Message.objects.select_related("author", "chat", "parent").annotate(reply_count=Count("reply"))
+        qs: QuerySet[Message] = Message.objects.select_related("author", "chat").annotate(reply_count=Count("reply"))
         return qs
 
     @Result.shield_exception()

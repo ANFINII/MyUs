@@ -7,10 +7,9 @@ class MessageData:
     id: int
     ulid: str
     author_id: int
-    chat_id: int
     parent_id: int | None
-    parent_ulid: str
-    text: str
+    chat_id: int
     reply_count: int
+    text: str
     created: datetime
     updated: datetime

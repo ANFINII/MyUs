@@ -8,11 +8,10 @@ def convert_data(obj: Message) -> MessageData:
         id=obj.id,
         ulid=obj.ulid,
         author_id=obj.author_id,
-        chat_id=obj.chat_id,
         parent_id=obj.parent_id,
-        parent_ulid=obj.parent.ulid if obj.parent else "",
-        text=obj.text,
+        chat_id=obj.chat_id,
         reply_count=getattr(obj, "reply_count", 0),
+        text=obj.text,
         created=obj.created,
         updated=obj.updated,
     )
@@ -23,7 +22,7 @@ def marshal_data(data: MessageData) -> Message:
         id=data.id if data.id != 0 else None,
         ulid=data.ulid if data.ulid else ulid.new(),
         author_id=data.author_id,
-        chat_id=data.chat_id,
         parent_id=data.parent_id,
+        chat_id=data.chat_id,
         text=data.text,
     )

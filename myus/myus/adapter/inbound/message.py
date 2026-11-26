@@ -46,8 +46,8 @@ class MessageAPI:
         obj = message_ret.ok_value
         data = MessageOut(
             ulid=obj.ulid,
-            text=obj.text,
             reply_count=0,
+            text=obj.text,
             created=obj.created,
             updated=obj.updated,
             author=AuthorOut(
