@@ -47,9 +47,9 @@ class MypageData:
     banner: str
     email: str
     bio: str
+    measurement_id: str
     follower_count: int
     following_count: int
-    measurement_id: str
 
 
 @dataclass(frozen=True, slots=True)

@@ -93,9 +93,9 @@ class UserMypage(models.Model):
     banner          = models.ImageField(upload_to=avatar_upload, max_length=255, default=img, blank=True)
     email           = models.EmailField(max_length=255, blank=True)
     bio             = models.TextField()
+    measurement_id  = models.CharField(max_length=20, blank=True)
     follower_count  = models.IntegerField(verbose_name="follower", default=0)
     following_count = models.IntegerField(verbose_name="follow", default=0)
-    measurement_id  = models.CharField(max_length=20, blank=True)
 
     class Meta:
         db_table = "user_mypage"

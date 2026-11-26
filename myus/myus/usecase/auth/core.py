@@ -198,9 +198,9 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             banner="",
             email="",
             bio="",
+            measurement_id="",
             follower_count=0,
             following_count=0,
-            measurement_id="",
         ),
         custom=UserCustomData(
             is_advertise=False,
