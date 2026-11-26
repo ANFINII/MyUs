@@ -21,7 +21,7 @@ def convert_data(obj: Audio) -> AudioData:
         encode_status=EncodeStatus(obj.encode_status),
         read=obj.read,
         like=obj.like_count,
-        is_publish=obj.is_publish,
+        is_published=obj.is_published,
         publish_at=obj.publish_at,
         created=obj.created,
         updated=obj.updated,
@@ -64,7 +64,7 @@ def marshal_data(data: AudioData) -> Audio:
         gain=data.gain,
         encode_status=data.encode_status,
         read=data.read,
-        is_publish=data.is_publish,
+        is_published=data.is_published,
         publish_at=data.publish_at,
     )
 

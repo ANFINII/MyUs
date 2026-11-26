@@ -136,16 +136,16 @@ export default function ManageAudios(props: Props): React.JSX.Element {
         ),
     },
     {
-      key: 'isPublish',
+      key: 'isPublished',
       header: t('manage.table.publish'),
       align: 'center',
       sortable: true,
-      sortValue: (m) => (m.isPublish ? 1 : 0),
+      sortValue: (m) => (m.isPublished ? 1 : 0),
       className: style.narrow,
       cellClass: style.publish,
       cell: (m) => (
         <div className={style.publish_inner}>
-          <Toggle isActive={m.isPublish} disable />
+          <Toggle isActive={m.isPublished} disable />
         </div>
       ),
     },

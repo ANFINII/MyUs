@@ -40,19 +40,19 @@ export default function Playlists(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isDeleteModal, setIsDeleteModal] = useState<boolean>(false)
-  const [isPublish, setIsPublish] = useState<boolean>(false)
+  const [isPublished, setIsPublished] = useState<boolean>(false)
   const [title, setTitle] = useState<string>('')
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
 
   const handleModal = () => setIsModal(!isModal)
   const handleDeleteModal = () => setIsDeleteModal(!isDeleteModal)
   const handleEdit = (ulid: string) => router.push(`/manage/playlist/${ulid}`)
-  const handlePublish = (e: ChangeEvent<HTMLInputElement>) => setIsPublish(e.target.checked)
+  const handlePublish = (e: ChangeEvent<HTMLInputElement>) => setIsPublished(e.target.checked)
   const handleTitle = (e: ChangeEvent<HTMLInputElement>) => setTitle(e.target.value)
 
   const handleCreate = async () => {
     handleLoading(true)
-    const ret = await postPlaylist({ title, isPublish, audioUlid: '' })
+    const ret = await postPlaylist({ title, isPublished, audioUlid: '' })
     handleLoading(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     router.push(`/manage/playlist/${ret.value.ulid}`)
@@ -123,16 +123,16 @@ export default function Playlists(props: Props): React.JSX.Element {
       ),
     },
     {
-      key: 'isPublish',
+      key: 'isPublished',
       header: t('manage.table.publish'),
       align: 'center',
       sortable: true,
-      sortValue: (p) => (p.isPublish ? 1 : 0),
+      sortValue: (p) => (p.isPublished ? 1 : 0),
       className: style.narrow,
       cellClass: style.publish,
       cell: (p) => (
         <div className={style.publish_inner}>
-          <Toggle isActive={p.isPublish} disable />
+          <Toggle isActive={p.isPublished} disable />
         </div>
       ),
     },
@@ -171,7 +171,7 @@ export default function Playlists(props: Props): React.JSX.Element {
       >
         <div className={style.form}>
           <Input label={t('playlist.newTitle')} value={title} maxLength={100} onChange={handleTitle} />
-          <CheckBox label={t('playlist.publish')} id="playlist_publish_new" checked={isPublish} onChange={handlePublish} />
+          <CheckBox label={t('playlist.publish')} id="playlist_publish_new" checked={isPublished} onChange={handlePublish} />
         </div>
       </Modal>
     </Main>

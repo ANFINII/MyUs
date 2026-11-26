@@ -62,15 +62,16 @@ uid = models.ForeignKey(User, ...)
 
 ### 真偽値
 
-`is_` で始める。`is_` で言えないときだけ `has_` にする。
+`is_` で始める。`is_` で言えないときだけ `has_` にする。`is_` の後ろは形容詞か過去分詞にする。
 
 ```python
 # よい例
-is_publish = models.BooleanField()
+is_published = models.BooleanField()
 is_deleted = models.BooleanField()
 
 # だめな例
 publish = models.BooleanField()
+is_publish = models.BooleanField()
 ```
 
 ### 日時と日付
@@ -132,7 +133,7 @@ view_count = models.IntegerField(default=0)
 
 `ix_テーブル名_列の言葉` にし、30文字までにする。
 
-- 列はフィールド名で書き、`_id`・`_at`・`_no` を外す。`is_` は外さない
+- 列はフィールド名で書き、`_id`・`_at`・`_no`・`is_` を外す
 - `-created_at` も `-` を付けずに書く
 - 同じ言葉で始まる列は1つにまとめる
 - テーブル名と同じ言葉の列は書かない
@@ -140,8 +141,8 @@ view_count = models.IntegerField(default=0)
 
 ```python
 # よい例
-models.Index(fields=["channel", "is_publish"], name="ix_picture_channel_is_publish")
-models.Index(fields=["is_publish", "-created_at"], name="ix_picture_is_publish_created")
+models.Index(fields=["channel", "is_published"], name="ix_picture_channel_published")
+models.Index(fields=["is_published", "-created_at"], name="ix_picture_published_created")
 models.Index(fields=["child_type", "child_id"], name="ix_media_relation_child")
 models.Index(fields=["playlist", "sequence"], name="ix_playlist_audio_sequence")
 models.Index(fields=["external_id", "occurred_at"], name="ix_payment_event_external")

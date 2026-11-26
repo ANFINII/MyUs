@@ -28,9 +28,9 @@ def get_relations_data(filter: FilterOption) -> Result[list[RelationData], Fatal
 
 
 @Result.shield_exception()
-def get_relation_media_data(media_type: MediaType, ulid: str, is_publish: bool | None) -> Result[MediaDataType | None, FatalError]:
+def get_relation_media_data(media_type: MediaType, ulid: str, is_published: bool | None) -> Result[MediaDataType | None, FatalError]:
     repo = get_media_repository(media_type)
-    ids_ret = repo.get_ids(MediaFilterOption(ulid=ulid, is_publish=is_publish), MediaSortOption(), MediaPageOption(limit=1))
+    ids_ret = repo.get_ids(MediaFilterOption(ulid=ulid, is_published=is_published), MediaSortOption(), MediaPageOption(limit=1))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 

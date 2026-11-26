@@ -31,7 +31,7 @@ export default function PlaylistAdd(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isSaving, setIsSaving] = useState<boolean>(false)
-  const [isPublish, setIsPublish] = useState<boolean>(false)
+  const [isPublished, setIsPublished] = useState<boolean>(false)
   const [title, setTitle] = useState<string>('')
   const [error, setError] = useState<string>('')
   const [selectedUlid, setSelectedUlid] = useState<string>('')
@@ -43,7 +43,7 @@ export default function PlaylistAdd(props: Props): React.JSX.Element {
 
   const handleError = (content: string) => setError(isTranslationKey(i18n, content) ? t(content) : content)
   const handleTitle = (e: ChangeEvent<HTMLInputElement>) => setTitle(e.target.value)
-  const handlePublish = (e: ChangeEvent<HTMLInputElement>) => setIsPublish(e.target.checked)
+  const handlePublish = (e: ChangeEvent<HTMLInputElement>) => setIsPublished(e.target.checked)
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setSelectedUlid(e.target.value)
 
   const handleModal = async () => {
@@ -76,14 +76,14 @@ export default function PlaylistAdd(props: Props): React.JSX.Element {
 
   const handleCreate = async () => {
     handleLoading(true)
-    const ret = await postPlaylist({ title, isPublish, audioUlid })
+    const ret = await postPlaylist({ title, isPublished, audioUlid })
     handleLoading(false)
     if (ret.isErr()) return handleError(errorMessage(ret.error, FetchError.Post))
-    const playlist = { ulid: ret.value.ulid, title, description: '', isPublish, count: 1, image: '', audioUlids: [audioUlid], updated: '' }
+    const playlist = { ulid: ret.value.ulid, title, description: '', isPublished, count: 1, image: '', audioUlids: [audioUlid], updated: '' }
     setPlaylists((prev) => [playlist, ...prev])
     setSelectedUlid(playlist.ulid)
     setTitle('')
-    setIsPublish(false)
+    setIsPublished(false)
   }
 
   return (
@@ -110,7 +110,7 @@ export default function PlaylistAdd(props: Props): React.JSX.Element {
             <div className={style.create}>
               <Input label={t('playlist.newTitle')} value={title} maxLength={100} onChange={handleTitle} />
               <div className={style.create_actions}>
-                <CheckBox label={t('playlist.publish')} id={`playlist_publish_${audioUlid}`} checked={isPublish} onChange={handlePublish} />
+                <CheckBox label={t('playlist.publish')} id={`playlist_publish_${audioUlid}`} checked={isPublished} onChange={handlePublish} />
                 <Button name={t('playlist.create')} color="green" size="s" loading={loading} disabled={title.trim() === ''} onClick={handleCreate} />
               </div>
             </div>

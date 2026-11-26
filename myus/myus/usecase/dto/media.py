@@ -39,7 +39,7 @@ class MediaDetailDTO:
     content: str
     read: int
     like: int
-    is_publish: bool
+    is_published: bool
     publish_at: datetime
     created: datetime
     updated: datetime
@@ -117,7 +117,7 @@ class ChatDetailDTO(MediaDetailDTO):
 class VideoCreateDTO:
     channel_ulid: str
     category_ulid: str
-    is_publish: bool
+    is_published: bool
     publish_at: datetime
     is_advertise: bool
     title: str
@@ -156,7 +156,7 @@ class VideoUploadCompleteDTO:
 class AudioCreateDTO:
     channel_ulid: str
     category_ulid: str
-    is_publish: bool
+    is_published: bool
     publish_at: datetime
     title: str
     content: str
@@ -167,7 +167,7 @@ class AudioCreateDTO:
 class BlogCreateDTO:
     channel_ulid: str
     category_ulid: str
-    is_publish: bool
+    is_published: bool
     publish_at: datetime
     title: str
     content: str
@@ -181,7 +181,7 @@ class BlogCreateDTO:
 class ComicCreateDTO:
     channel_ulid: str
     category_ulid: str
-    is_publish: bool
+    is_published: bool
     publish_at: datetime
     title: str
     content: str
@@ -191,7 +191,7 @@ class ComicCreateDTO:
 class PictureCreateDTO:
     channel_ulid: str
     category_ulid: str
-    is_publish: bool
+    is_published: bool
     publish_at: datetime
     title: str
     content: str
@@ -201,7 +201,7 @@ class PictureCreateDTO:
 class ChatCreateDTO:
     channel_ulid: str
     category_ulid: str
-    is_publish: bool
+    is_published: bool
     publish_at: datetime
     title: str
     content: str
@@ -213,7 +213,7 @@ class VideoUpdateDTO:
     category_ulid: str
     title: str
     content: str
-    is_publish: bool
+    is_published: bool
     publish_at: datetime
     is_advertise: bool
     video_upload: str
@@ -225,7 +225,7 @@ class AudioUpdateDTO:
     title: str
     content: str
     lyric: str
-    is_publish: bool
+    is_published: bool
     publish_at: datetime
 
 
@@ -238,7 +238,7 @@ class BlogUpdateDTO:
     paid_text: str
     price: int
     is_promotion: bool
-    is_publish: bool
+    is_published: bool
     publish_at: datetime
 
 
@@ -248,7 +248,7 @@ class ComicUpdateDTO:
     title: str
     content: str
     price: int
-    is_publish: bool
+    is_published: bool
     publish_at: datetime
     pages: list[str]
     free_pages: int
@@ -261,7 +261,7 @@ class PictureUpdateDTO:
     content: str
     price: int
     is_commercial: bool
-    is_publish: bool
+    is_published: bool
     publish_at: datetime
     images: list[str]
 
@@ -274,5 +274,5 @@ class ChatUpdateDTO:
     price: int
     period: date | None
     sale_period: date | None
-    is_publish: bool
+    is_published: bool
     publish_at: datetime

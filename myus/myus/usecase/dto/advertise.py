@@ -10,7 +10,7 @@ class AdvertiseCreateDTO:
     title: str
     url: str
     content: str
-    is_publish: bool
+    is_published: bool
     type: AdvertiseType
     weeks: int
     regions: list[Region]
@@ -22,7 +22,7 @@ class AdvertiseUpdateDTO:
     title: str
     url: str
     content: str
-    is_publish: bool
+    is_published: bool
     regions: list[Region]
     period: date | None
 

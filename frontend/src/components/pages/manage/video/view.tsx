@@ -136,16 +136,16 @@ export default function ManageVideos(props: Props): React.JSX.Element {
         ),
     },
     {
-      key: 'isPublish',
+      key: 'isPublished',
       header: t('manage.table.publish'),
       align: 'center',
       sortable: true,
-      sortValue: (v) => (v.isPublish ? 1 : 0),
+      sortValue: (v) => (v.isPublished ? 1 : 0),
       className: style.narrow,
       cellClass: style.publish,
       cell: (v) => (
         <div className={style.publish_inner}>
-          <Toggle isActive={v.isPublish} disable />
+          <Toggle isActive={v.isPublished} disable />
         </div>
       ),
     },

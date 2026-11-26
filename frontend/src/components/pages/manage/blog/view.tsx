@@ -128,16 +128,16 @@ export default function ManageBlogs(props: Props): React.JSX.Element {
       ),
     },
     {
-      key: 'isPublish',
+      key: 'isPublished',
       header: t('manage.table.publish'),
       align: 'center',
       sortable: true,
-      sortValue: (b) => (b.isPublish ? 1 : 0),
+      sortValue: (b) => (b.isPublished ? 1 : 0),
       className: style.narrow,
       cellClass: style.publish,
       cell: (b) => (
         <div className={style.publish_inner}>
-          <Toggle isActive={b.isPublish} disable />
+          <Toggle isActive={b.isPublished} disable />
         </div>
       ),
     },

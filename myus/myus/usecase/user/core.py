@@ -192,7 +192,7 @@ def update_notification(user_id: int, input: SettingNotificationDTO) -> Result[N
 def like_media(user_id: int, media_type: MediaType, ulid: str) -> Result[LikeDTO, FindError]:
     repo = injector.get(UserInterface)
     media_repo = get_media_repository(media_type)
-    ids_ret = media_repo.get_ids(MediaFilterOption(ulid=ulid, is_publish=True), MediaSortOption(), MediaPageOption())
+    ids_ret = media_repo.get_ids(MediaFilterOption(ulid=ulid, is_published=True), MediaSortOption(), MediaPageOption())
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 

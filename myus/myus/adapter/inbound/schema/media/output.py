@@ -41,7 +41,7 @@ class MediaOut(BaseModel):
     content: str
     read: int
     like: int
-    is_publish: bool
+    is_published: bool
     publish_at: datetime
     created: datetime
     updated: datetime
@@ -55,7 +55,7 @@ class MediaDetailOut(BaseModel):
     content: str
     read: int
     like: int
-    is_publish: bool
+    is_published: bool
     publish_at: datetime
     created: datetime
     updated: datetime

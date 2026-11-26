@@ -32,14 +32,14 @@ interface Props {
 
 export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
   const { data } = props
-  const { ulid, title, description, thumbnailUlid, isPublish, audios } = data
+  const { ulid, title, description, thumbnailUlid, isPublished, audios } = data
 
   const router = useRouter()
   const queryClient = useQueryClient()
   const { t } = useTranslation()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
-  const [editIsPublish, setEditIsPublish] = useState<boolean>(isPublish)
+  const [editIsPublished, setEditIsPublished] = useState<boolean>(isPublished)
   const [editTitle, setEditTitle] = useState<string>(title)
   const [editDescription, setEditDescription] = useState<string>(description)
   const [editThumbnail, setEditThumbnail] = useState<string>(thumbnailUlid)
@@ -54,13 +54,13 @@ export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
   const handleTitle = (e: ChangeEvent<HTMLInputElement>) => setEditTitle(e.target.value)
   const handleDescription = (e: ChangeEvent<HTMLTextAreaElement>) => setEditDescription(e.target.value)
   const handleThumbnail = (e: ChangeEvent<HTMLSelectElement>) => setEditThumbnail(e.target.value)
-  const handlePublish = (e: ChangeEvent<HTMLInputElement>) => setEditIsPublish(e.target.checked)
+  const handlePublish = (e: ChangeEvent<HTMLInputElement>) => setEditIsPublished(e.target.checked)
   const handleRemove = (index: number) => setEditAudios(editAudios.filter((_, i) => i !== index))
 
   const handleSave = async () => {
     handleLoading(true)
     const thumbnail = editAudios.some((m) => m.ulid === editThumbnail) ? editThumbnail : ''
-    const ret = await putPlaylist(ulid, { title: editTitle, description: editDescription, thumbnailUlid: thumbnail, isPublish: editIsPublish, audioUlids: editAudios.map((m) => m.ulid) })
+    const ret = await putPlaylist(ulid, { title: editTitle, description: editDescription, thumbnailUlid: thumbnail, isPublished: editIsPublished, audioUlids: editAudios.map((m) => m.ulid) })
     handleLoading(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Put), true)
     await queryClient.invalidateQueries({ queryKey: queryKeys.mediaPlaylists })
@@ -82,7 +82,7 @@ export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
           <Input label={t('playlist.newTitle')} value={editTitle} maxLength={100} onChange={handleTitle} />
           <Textarea label={t('playlist.description')} value={editDescription} onChange={handleDescription} />
           <SelectBox label={t('playlist.thumbnail')} value={editThumbnail} options={thumbnailOptions} onChange={handleThumbnail} />
-          <CheckBox label={t('playlist.publish')} id="playlist_publish_edit" checked={editIsPublish} onChange={handlePublish} />
+          <CheckBox label={t('playlist.publish')} id="playlist_publish_edit" checked={editIsPublished} onChange={handlePublish} />
         </div>
       </section>
 

@@ -130,7 +130,7 @@ def media_image(media: MediaDataType) -> str:
 
 
 def convert_series_item(media: MediaDataType) -> SeriesItemDTO:
-    return SeriesItemDTO(ulid=media.ulid, title=media.title, image=create_url(media_image(media)), read=media.read, is_publish=media.is_publish, publish_at=media.publish_at)
+    return SeriesItemDTO(ulid=media.ulid, title=media.title, image=create_url(media_image(media)), read=media.read, is_published=media.is_published, publish_at=media.publish_at)
 
 
 @Result.shield_exception()
@@ -139,7 +139,7 @@ def get_published_media_data(media_type: MediaType, media_ids: list[int]) -> Res
         return Result.ok([])
 
     repo = get_media_repository(media_type)
-    ids_ret = repo.get_ids(MediaFilterOption(ids=media_ids, is_publish=True), MediaSortOption(), MediaPageOption(limit=0))
+    ids_ret = repo.get_ids(MediaFilterOption(ids=media_ids, is_published=True), MediaSortOption(), MediaPageOption(limit=0))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 

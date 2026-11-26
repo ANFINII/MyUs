@@ -30,7 +30,7 @@ export interface SeriesItem {
   title: string
   image: string
   read: number
-  isPublish: boolean
+  isPublished: boolean
   publishAt: Date
 }
 

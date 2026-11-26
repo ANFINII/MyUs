@@ -19,7 +19,7 @@ interface Props {
 export default function BlogDetail(props: Props): React.JSX.Element {
   const { data } = props
   const { detail, list, series } = data
-  const { isPublish, richtext, paidText, product, isPurchased, isPromotion, ...other } = detail
+  const { isPublished, richtext, paidText, product, isPurchased, isPromotion, ...other } = detail
 
   const { t } = useTranslation()
 
@@ -28,7 +28,7 @@ export default function BlogDetail(props: Props): React.JSX.Element {
 
   return (
     <Main metaTitle="Blog">
-      <MediaDetail isPublish={isPublish}>
+      <MediaDetail isPublished={isPublished}>
         <div className={style.media_detail}>
           <div className={style.main}>
             <h1 className={style.title}>{other.title}</h1>

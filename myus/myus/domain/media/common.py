@@ -19,7 +19,7 @@ class FilterOption:
     ids: list[int] = field(default_factory=list)
     ulids: list[str] = field(default_factory=list)
     exclude_id: int = 0
-    is_publish: bool | None = None
+    is_published: bool | None = None
     owner_id: int = 0
     channel_id: int = 0
     channel_ulid: str = ""

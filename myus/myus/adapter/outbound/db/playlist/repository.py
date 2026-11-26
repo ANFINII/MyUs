@@ -10,7 +10,7 @@ from ._convert import convert_data, marshal_data
 from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
-PLAYLIST_FIELDS = ["author_id", "title", "description", "image", "is_publish", "updated"]
+PLAYLIST_FIELDS = ["author_id", "title", "description", "image", "is_published", "updated"]
 
 
 class PlaylistRepository(PlaylistInterface):
@@ -24,8 +24,8 @@ class PlaylistRepository(PlaylistInterface):
             q_list.append(Q(ulid=filter.ulid))
         if filter.author_id:
             q_list.append(Q(author_id=filter.author_id))
-        if filter.is_publish is not None:
-            q_list.append(Q(is_publish=filter.is_publish))
+        if filter.is_published is not None:
+            q_list.append(Q(is_published=filter.is_published))
 
         field_name = sort.sort_type.name.lower()
         order_by_key = field_name if sort.is_asc else f"-{field_name}"

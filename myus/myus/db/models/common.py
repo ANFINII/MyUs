@@ -62,7 +62,7 @@ class Advertise(models.Model):
     currency       = models.CharField(choices=CURRENCY_CHOICES, max_length=3)
     regions        = models.JSONField()
     period         = models.DateField(blank=True, null=True)
-    is_publish     = models.BooleanField(default=True)
+    is_published   = models.BooleanField(default=True)
     created        = models.DateTimeField(auto_now_add=True)
     updated        = models.DateTimeField(auto_now=True)
 
@@ -72,4 +72,4 @@ class Advertise(models.Model):
     class Meta:
         db_table = "advertise"
         verbose_name_plural = "12 広告設定"
-        indexes = [models.Index(fields=["author", "is_publish", "type"], name="advertise_author_pub_type_idx")]
+        indexes = [models.Index(fields=["author", "is_published", "type"], name="advertise_author_pub_type_idx")]

@@ -25,7 +25,7 @@ interface Props {
 
 export default function UserpagePlaylist(props: Props): React.JSX.Element {
   const { data } = props
-  const { ulid, title, description, image, isPublish, author, audios } = data
+  const { ulid, title, description, image, isPublished, author, audios } = data
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -55,7 +55,7 @@ export default function UserpagePlaylist(props: Props): React.JSX.Element {
             <div className={style.meta}>
               <AvatarLink size="s" src={author.avatar} ulid={author.ulid} title={author.nickname} />
               <span>{t('playlist.count', { count: audios.length })}</span>
-              <span>{isPublish ? t('playlist.public') : t('playlist.private')}</span>
+              <span>{isPublished ? t('playlist.public') : t('playlist.private')}</span>
             </div>
             <h2 className={style.title}>{title}</h2>
             {description && <p className={style.description}>{description}</p>}
@@ -63,7 +63,7 @@ export default function UserpagePlaylist(props: Props): React.JSX.Element {
           <div className={style.actions}>
             <Button name={t('playlist.playAll')} color="blue" size="s" disabled={audios.length === 0} onClick={() => handlePlay(0)} />
             <Button name={t('playlist.playShuffle')} color="purple" size="s" disabled={audios.length === 0} onClick={handlePlayShuffle} />
-            {isPublish && <ShareButton path={`/userpage/playlist/${ulid}`} />}
+            {isPublished && <ShareButton path={`/userpage/playlist/${ulid}`} />}
           </div>
         </div>
       </section>

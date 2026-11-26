@@ -14,7 +14,7 @@ class ChatData:
     like: int
     period: date | None
     sale_period: date | None
-    is_publish: bool
+    is_published: bool
     publish_at: datetime
     created: datetime
     updated: datetime

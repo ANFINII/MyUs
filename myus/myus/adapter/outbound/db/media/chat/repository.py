@@ -11,7 +11,7 @@ from ..common import filter_queryset, get_ids_queryset
 from ...common import get_save_new_ids, sort_ids
 
 
-CHAT_FIELDS = ["channel_id", "title", "content", "period", "sale_period", "is_publish", "publish_at", "updated"]
+CHAT_FIELDS = ["channel_id", "title", "content", "period", "sale_period", "is_published", "publish_at", "updated"]
 
 
 class ChatRepository(ChatInterface):

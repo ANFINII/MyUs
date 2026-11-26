@@ -9,7 +9,7 @@ from ._convert import convert_data, marshal_data
 from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
-ADVERTISE_FIELDS = ["author_id", "transaction_id", "title", "url", "content", "image", "video", "type", "status", "format", "weeks", "price", "currency", "regions", "period", "is_publish", "updated"]
+ADVERTISE_FIELDS = ["author_id", "transaction_id", "title", "url", "content", "image", "video", "type", "status", "format", "weeks", "price", "currency", "regions", "period", "is_published", "updated"]
 
 
 def _filter_q_list(filter: FilterOption) -> list[Q]:
@@ -18,8 +18,8 @@ def _filter_q_list(filter: FilterOption) -> list[Q]:
         q_list.append(Q(ulid=filter.ulid))
     if len(filter.ulids) > 0:
         q_list.append(Q(ulid__in=filter.ulids))
-    if filter.is_publish is not None:
-        q_list.append(Q(is_publish=filter.is_publish))
+    if filter.is_published is not None:
+        q_list.append(Q(is_published=filter.is_published))
     if filter.owner_id:
         q_list.append(Q(author_id=filter.owner_id))
     if filter.search:
