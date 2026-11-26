@@ -45,4 +45,18 @@
   .time {
     margin-left: auto;
   }
+
+  &.side {
+    height: 100%;
+
+    .media_title {
+      height: auto;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+    }
+
+    .channel {
+      margin-top: auto;
+    }
+  }
 }

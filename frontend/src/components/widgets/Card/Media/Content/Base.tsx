@@ -1,4 +1,5 @@
 import { Media } from 'types/internal/media/output'
+import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
 import IconCaret from 'components/parts/Icon/Caret'
@@ -7,17 +8,18 @@ import style from './ContentBase.module.scss'
 
 interface Props {
   media: Media
+  isSide?: boolean
 }
 
 export default function CardMediaContentBase(props: Props): React.JSX.Element {
-  const { media } = props
+  const { media, isSide } = props
   const { title, read, like, created, channel } = media
   const { name } = channel
 
   const { formatTimeAgo } = useDatetime()
 
   return (
-    <div className={style.content_base}>
+    <div className={cx(style.content_base, isSide && style.side)}>
       <div title={title} className={style.media_title}>
         {title}
       </div>

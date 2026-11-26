@@ -22,7 +22,7 @@ export default function MediaSideAudio(props: Props): React.JSX.Element {
             <ExImage src={image || channel.avatar} width="108" height="108" className={style.square} />
           </div>
           <div className={style.info}>
-            <CardMediaContentBase media={item} />
+            <CardMediaContentBase media={item} isSide />
           </div>
         </HStack>
       </Link>
