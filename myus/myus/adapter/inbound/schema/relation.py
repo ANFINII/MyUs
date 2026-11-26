@@ -20,11 +20,11 @@ class RelationMediaOut(BaseModel):
     title: str
 
 
-class RelationParentListOut(BaseModel):
+class RelationParentsOut(BaseModel):
     items: list[RelationMediaOut]
 
 
-class RelationDetailOut(BaseModel):
+class RelationOut(BaseModel):
     count: int
     parents: list[RelationMediaOut]
 

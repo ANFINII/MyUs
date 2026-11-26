@@ -10,7 +10,7 @@ from .auth import auth_check
 from .media import convert_videos, convert_audios, convert_blogs, convert_comics, convert_pictures, convert_chats
 from .schema.common import ErrorOut, ErrorType, SuccessOut
 from .schema.media.output import HomeOut
-from .schema.relation import RelationDetailOut, RelationChildrenOut, RelationIn, RelationMediaOut, RelationParentListOut
+from .schema.relation import RelationOut, RelationChildrenOut, RelationIn, RelationMediaOut, RelationParentsOut
 
 
 class RelationAPI:
@@ -19,7 +19,7 @@ class RelationAPI:
     router = Router()
 
     @staticmethod
-    @router.get("/{media_type}/{ulid}", response={200: RelationDetailOut, 400: ErrorOut, 500: ErrorOut})
+    @router.get("/{media_type}/{ulid}", response={200: RelationOut, 400: ErrorOut, 500: ErrorOut})
     def get(request: HttpRequest, media_type: MediaType, ulid: str):
         log.info("request", media_type=media_type, ulid=ulid)
 
@@ -35,7 +35,7 @@ class RelationAPI:
                     assert_never(ret.err_value)
 
         obj = ret.ok_value
-        return 200, RelationDetailOut(count=obj.count, parents=convert_relation_medias(obj.parents))
+        return 200, RelationOut(count=obj.count, parents=convert_relation_medias(obj.parents))
 
     @staticmethod
     @router.get("/{media_type}/{ulid}/children", response={200: RelationChildrenOut, 400: ErrorOut, 500: ErrorOut})
@@ -81,7 +81,7 @@ class ManageRelationAPI:
     router = Router()
 
     @staticmethod
-    @router.get("/{media_type}/{ulid}", response={200: RelationParentListOut, 400: ErrorOut, 500: ErrorOut})
+    @router.get("/{media_type}/{ulid}", response={200: RelationParentsOut, 400: ErrorOut, 500: ErrorOut})
     def get(request: HttpRequest, media_type: MediaType, ulid: str):
         log.info("request", media_type=media_type, ulid=ulid)
 
@@ -107,7 +107,7 @@ class ManageRelationAPI:
                     assert_never(ret.err_value)
 
         objs = ret.ok_value
-        return 200, RelationParentListOut(items=convert_relation_medias(objs))
+        return 200, RelationParentsOut(items=convert_relation_medias(objs))
 
     @staticmethod
     @router.put("/{media_type}/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
