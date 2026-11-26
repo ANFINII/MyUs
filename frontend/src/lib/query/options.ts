@@ -56,9 +56,9 @@ export const comicQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.m
 export const pictureQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaPicture(ulid), queryFn: () => toQuery(getPicture(ulid)), refetchOnMount: false })
 export const chatQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaChat(ulid), queryFn: () => toQuery(getChat(ulid)), refetchOnMount: false })
 
+export const seriesQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaSeries(ulid), queryFn: () => toQuery(getSeries(ulid)), refetchOnMount: false })
 export const playlistsQuery = () => queryOptions({ queryKey: queryKeys.mediaPlaylists, queryFn: () => toQuery(getPlaylists()), refetchOnMount: false })
 export const playlistQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaPlaylist(ulid), queryFn: () => toQuery(getPlaylist(ulid)), refetchOnMount: false })
-export const seriesQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaSeries(ulid), queryFn: () => toQuery(getSeries(ulid)), refetchOnMount: false })
 
 export const userPageQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.userPage(ulid), queryFn: () => toQuery(getUserPage(ulid)), refetchOnMount: false })
 export const userPageMediaQuery = (ulid: string, channelUlid: string, params: SearchParams) =>
