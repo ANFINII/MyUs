@@ -6,7 +6,7 @@ from .data import PayoutData
 
 
 class SortType(Enum):
-    ARRIVAL_AT = auto()
+    ARRIVES_AT = auto()
 
 
 @dataclass(frozen=True, slots=True)
@@ -18,7 +18,7 @@ class FilterOption:
 @dataclass(frozen=True, slots=True)
 class SortOption:
     is_asc: bool = True
-    sort_type: SortType = SortType.ARRIVAL_AT
+    sort_type: SortType = SortType.ARRIVES_AT
 
 
 @dataclass(frozen=True, slots=True)

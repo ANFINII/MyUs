@@ -74,7 +74,7 @@ type WebhookVerifyResult = WebhookVerifiedData | WebhookVerifyFailedData
 @dataclass(frozen=True, slots=True)
 class CancelSuccessData:
     canceled_at: datetime
-    period_end: datetime
+    period_ends_at: datetime
 
 
 @dataclass(frozen=True, slots=True)

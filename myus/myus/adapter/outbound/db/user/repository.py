@@ -23,7 +23,7 @@ NOTIFICATION_FIELDS = [
     "is_video", "is_audio", "is_blog", "is_comic", "is_picture",
     "is_chat", "is_follow", "is_reply", "is_like", "is_views",
 ]
-USER_PLAN_FIELDS = ["plan", "is_paid", "start_date", "end_date"]
+USER_PLAN_FIELDS = ["plan", "is_paid", "started_at", "ends_at"]
 
 
 class UserRepository(UserInterface):

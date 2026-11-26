@@ -11,7 +11,7 @@ class UserpageOut(BaseModel):
     email: str
     bio: str
     measurement_id: str
-    date_joined: datetime
+    joined_at: datetime
     follower_count: int
     following_count: int
     is_follow: bool

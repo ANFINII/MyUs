@@ -738,7 +738,7 @@ def export_ledger(start: datetime, end: datetime) -> Result[list[LedgerRowDTO], 
             transaction_external_id=transaction.external_id,
             receipt_number=transaction.receipt_number,
             payout_external_id=payout.external_id if payout is not None else "",
-            payout_arrival_at=payout.arrival_at if payout is not None else None,
+            payout_arrives_at=payout.arrives_at if payout is not None else None,
         ))
 
     return Result.ok(rows)

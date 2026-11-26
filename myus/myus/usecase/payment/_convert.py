@@ -603,7 +603,7 @@ def save_subscription_data(state: SubscriptionState) -> Result[None, FatalError]
         price=detail.price,
         status=status,
         started_at=detail.started_at,
-        current_period_end=detail.current_period_end,
+        period_ends_at=detail.current_period_end,
         canceled_at=detail.canceled_at,
         last_event_at=state.last_occurred_at,
     )
@@ -628,8 +628,8 @@ def save_user_plan_data(user: UserAllData, state: SubscriptionState) -> Result[N
                 user.user_plan,
                 plan=detail.product_code,
                 is_paid=True,
-                start_date=detail.started_at,
-                end_date=detail.current_period_end,
+                started_at=detail.started_at,
+                ends_at=detail.current_period_end,
             )
         case EndedSubscription():
             repo = injector.get(SubscriptionInterface)
@@ -647,7 +647,7 @@ def save_user_plan_data(user: UserAllData, state: SubscriptionState) -> Result[N
             if len(active_subscriptions) > 0:
                 return Result.ok(None)
 
-            user_plan = replace(user.user_plan, plan=PlanName.FREE, is_paid=False, end_date=detail.current_period_end)
+            user_plan = replace(user.user_plan, plan=PlanName.FREE, is_paid=False, ends_at=detail.current_period_end)
         case IncompleteSubscription():
             return Result.ok(None)
         case _:
@@ -946,7 +946,7 @@ def save_payout_data(event: PaymentEventData, payout: PayoutContent) -> Result[N
         amount=payout.amount,
         currency=payout.currency,
         status=payout.status,
-        arrival_at=payout.arrival_at,
+        arrives_at=payout.arrival_at,
         last_event_at=event.occurred_at,
     )
     save_ret = repo.bulk_save([data])

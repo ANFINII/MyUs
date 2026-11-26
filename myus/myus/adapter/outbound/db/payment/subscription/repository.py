@@ -8,7 +8,7 @@ from ._convert import convert_data, marshal_data
 from ...common import get_save_new_ids, page_queryset, sort_ids
 
 
-SUBSCRIPTION_FIELDS = ["payment_customer_id", "seller_id", "external_id", "product_code", "price_amount", "price_currency", "status", "started_at", "current_period_end", "canceled_at", "last_event_at"]
+SUBSCRIPTION_FIELDS = ["payment_customer_id", "seller_id", "external_id", "product_code", "price_amount", "price_currency", "status", "started_at", "period_ends_at", "canceled_at", "last_event_at"]
 
 
 class SubscriptionRepository(SubscriptionInterface):

@@ -8,7 +8,7 @@ from ._convert import convert_data, marshal_data
 from ...common import get_save_new_ids, page_queryset, sort_ids
 
 
-PAYOUT_FIELDS = ["provider", "external_id", "amount", "currency", "status", "arrival_at", "last_event_at"]
+PAYOUT_FIELDS = ["provider", "external_id", "amount", "currency", "status", "arrives_at", "last_event_at"]
 
 
 class PayoutRepository(PayoutInterface):

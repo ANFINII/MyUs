@@ -123,13 +123,13 @@ class UserAdmin(ImportExportModelAdmin):
     list_display = ("id", "email", "username", "nickname")
     search_fields = ("email", "username", "nickname")
     ordering = ("id",)
-    readonly_fields = ("last_login", "date_joined")
+    readonly_fields = ("last_login", "joined_at")
     inlines = [UserProfileInline, UserMypageInline, UserCustomInline, UserNotificationInline, SearchTagInline]
 
     # 詳細画面
     fieldsets = [
         ("アカウント情報", {"fields": ("avatar", "email", "username", "nickname")}),
-        ("権限情報", {"fields": ("is_active", "is_staff", "last_login", "date_joined")}),
+        ("権限情報", {"fields": ("is_active", "is_staff", "last_login", "joined_at")}),
     ]
 
 

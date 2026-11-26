@@ -411,7 +411,7 @@ class UserAPI:
             email=user.mypage.email,
             bio=user.mypage.bio,
             measurement_id=user.mypage.measurement_id,
-            date_joined=user.user.date_joined,
+            joined_at=user.user.joined_at,
             follower_count=user.mypage.follower_count,
             following_count=user.mypage.following_count,
             is_follow=is_follow,

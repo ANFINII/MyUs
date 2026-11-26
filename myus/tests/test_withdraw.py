@@ -52,7 +52,7 @@ def test_active_subscription_is_canceled_before_withdraw(make_user: Callable[[st
 
     assert fake_payment.canceled_ids == ["sub_1"]
     assert not is_active(user)
-    assert Subscription.objects.get(external_id="sub_1").current_period_end == datetime(2026, 11, 1, tzinfo=timezone.utc)
+    assert Subscription.objects.get(external_id="sub_1").period_ends_at == datetime(2026, 11, 1, tzinfo=timezone.utc)
 
 
 @pytest.mark.django_db

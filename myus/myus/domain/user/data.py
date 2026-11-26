@@ -25,7 +25,7 @@ class UserData:
     nickname: str
     is_active: bool
     is_staff: bool
-    date_joined: datetime
+    joined_at: datetime
 
 
 @dataclass(frozen=True, slots=True)
@@ -77,5 +77,5 @@ class UserNotificationData:
 class UserPlanData:
     plan: str
     is_paid: bool
-    start_date: date | None
-    end_date: date | None
+    started_at: date | None
+    ends_at: date | None

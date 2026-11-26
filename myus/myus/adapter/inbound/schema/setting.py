@@ -77,8 +77,8 @@ class SettingMypageOut(BaseModel):
     following_count: int
     measurement_id: str
     plan: str
-    plan_start_date: date | None
-    plan_end_date: date | None
+    plan_started_at: date | None
+    plan_ends_at: date | None
 
 
 class SettingCustomOut(BaseModel):
