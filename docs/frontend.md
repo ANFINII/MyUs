@@ -148,7 +148,7 @@ const [values, setValues] = useState<VideoIn>({ ...values, publishedAt: datetime
 <DatePicker value={datetimeLocal(values.publishedAt)} minDate={dateLocal()} onChange={handlePublishedAt} isTime />
 
 // だめな例
-const [values, setValues] = useState<VideoIn>({ ...values, publishedAt: new Date() })
+const [values, setValues] = useState<VideoIn>({ ...values, publishedAt: toDate() })
 ```
 
 編集の画面では、公開日時を過ぎていたら入力欄を `disabled` にする。
