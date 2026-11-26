@@ -39,6 +39,16 @@ export const datetimeISO = (datetime: Date | string = new Date()): string => {
   return new Date(datetime).toISOString()
 }
 
+export const datetimeHourISO = (datetime: Date | string = new Date()): string => {
+  const date = new Date(datetime)
+  date.setMinutes(0, 0, 0)
+  return date.toISOString()
+}
+
+export const dateLocal = (datetime: Date | string = new Date()): string => {
+  return datetimeLocal(datetime).slice(0, 10)
+}
+
 export const formatTime = (seconds: number): string => {
   if (!isFinite(seconds)) return '00:00'
   const mins = Math.floor(seconds / 60)

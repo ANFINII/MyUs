@@ -30,7 +30,7 @@ from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.file import get_uploaded_path
 from myus.utils.functions.convert.audio_converter import probe_audio
-from myus.utils.functions.media import probe_upload, save_picture_thumbnail, save_picture_upload, save_upload, validate_uploads
+from myus.utils.functions.media import probe_upload, save_picture_thumbnail, save_picture_upload, save_upload, update_publish_at, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from ._convert import save_video_data, save_audio_data, save_hires_data, save_blog_data, save_comic_data, save_picture_data, save_chat_data, delete_video_data, delete_audio_data, delete_hires_data, delete_blog_data, delete_comic_data, delete_picture_data, delete_chat_data
 from ...category._convert import get_category_data
@@ -122,12 +122,18 @@ def update_manage_video(user_id: int, ulid: str, input: VideoUpdateDTO, image: U
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
 
+    publish_at_ret = update_publish_at(obj.publish_at, input.publish_at)
+    if publish_at_ret.is_err:
+        return Result.err(publish_at_ret.err_value)
+
+    publish_at = publish_at_ret.ok_value
+
     advertise_off_ret = get_video_advertise_off_data(user_id)
     if advertise_off_ret.is_err:
         return Result.err(advertise_off_ret.err_value)
 
     is_advertise_off = advertise_off_ret.ok_value
-    update_data = replace(obj, title=input.title, content=input.content, is_published=input.is_published, publish_at=input.publish_at, is_advertise=input.is_advertise or not is_advertise_off)
+    update_data = replace(obj, title=input.title, content=input.content, is_published=input.is_published, publish_at=publish_at, is_advertise=input.is_advertise or not is_advertise_off)
     if image is not None:
         update_data = replace(update_data, image=save_upload(image, ImageUpload.VIDEO, obj.channel.ulid))
     if input.video_upload != "":
@@ -254,7 +260,13 @@ def update_manage_audio(user_id: int, ulid: str, input: AudioUpdateDTO, image: U
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
 
-    update_data = replace(obj, title=input.title, content=input.content, lyric=input.lyric, is_published=input.is_published, publish_at=input.publish_at)
+    publish_at_ret = update_publish_at(obj.publish_at, input.publish_at)
+    if publish_at_ret.is_err:
+        return Result.err(publish_at_ret.err_value)
+
+    publish_at = publish_at_ret.ok_value
+
+    update_data = replace(obj, title=input.title, content=input.content, lyric=input.lyric, is_published=input.is_published, publish_at=publish_at)
     if image is not None:
         update_data = replace(update_data, image=save_upload(image, ImageUpload.AUDIO, obj.channel.ulid))
     if audio is not None:
@@ -499,6 +511,12 @@ def update_manage_blog(user_id: int, ulid: str, input: BlogUpdateDTO, image: Upl
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
 
+    publish_at_ret = update_publish_at(obj.publish_at, input.publish_at)
+    if publish_at_ret.is_err:
+        return Result.err(publish_at_ret.err_value)
+
+    publish_at = publish_at_ret.ok_value
+
     product_ret = get_product_data(ProductType.BLOG, obj.id)
     if product_ret.is_err:
         return Result.err(product_ret.err_value)
@@ -541,7 +559,7 @@ def update_manage_blog(user_id: int, ulid: str, input: BlogUpdateDTO, image: Upl
             price=Money(amount=input.price, currency=currency),
         )
 
-    update_data = replace(obj, title=input.title, content=input.content, richtext=input.richtext, paid_text=input.paid_text, is_published=input.is_published, publish_at=input.publish_at, is_promotion=input.is_promotion)
+    update_data = replace(obj, title=input.title, content=input.content, richtext=input.richtext, paid_text=input.paid_text, is_published=input.is_published, publish_at=publish_at, is_promotion=input.is_promotion)
     if image is not None:
         update_data = replace(update_data, image=save_upload(image, ImageUpload.BLOG, obj.channel.ulid))
 
@@ -669,6 +687,12 @@ def update_manage_comic(user_id: int, ulid: str, input: ComicUpdateDTO, image: U
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
 
+    publish_at_ret = update_publish_at(obj.publish_at, input.publish_at)
+    if publish_at_ret.is_err:
+        return Result.err(publish_at_ret.err_value)
+
+    publish_at = publish_at_ret.ok_value
+
     current_paths = set(obj.pages)
     kept_paths = [path for path in input.pages if path != ""]
     is_kept_valid = len(set(kept_paths)) == len(kept_paths) and all(path in current_paths for path in kept_paths)
@@ -713,7 +737,7 @@ def update_manage_comic(user_id: int, ulid: str, input: ComicUpdateDTO, image: U
     for path in input.pages:
         page_paths.append(path if path != "" else new_paths.pop(0))
 
-    update_data = replace(obj, title=input.title, content=input.content, pages=page_paths, free_pages=input.free_pages, is_published=input.is_published, publish_at=input.publish_at)
+    update_data = replace(obj, title=input.title, content=input.content, pages=page_paths, free_pages=input.free_pages, is_published=input.is_published, publish_at=publish_at)
     if image is not None:
         update_data = replace(update_data, image=save_upload(image, ImageUpload.COMIC, obj.channel.ulid))
 
@@ -841,6 +865,12 @@ def update_manage_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
 
+    publish_at_ret = update_publish_at(obj.publish_at, input.publish_at)
+    if publish_at_ret.is_err:
+        return Result.err(publish_at_ret.err_value)
+
+    publish_at = publish_at_ret.ok_value
+
     current_images = {i.image: i for i in obj.images}
     kept_paths = [path for path in input.images if path != ""]
     is_kept_valid = len(set(kept_paths)) == len(kept_paths) and all(path in current_images for path in kept_paths)
@@ -887,7 +917,7 @@ def update_manage_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_
 
     is_first_changed = len(obj.images) == 0 or images[0].image != obj.images[0].image
     thumbnail = save_picture_thumbnail(images[0].image, obj.channel.ulid) if is_first_changed else obj.image
-    update_data = replace(obj, title=input.title, content=input.content, image=thumbnail, is_commercial=input.is_commercial, images=images, is_published=input.is_published, publish_at=input.publish_at)
+    update_data = replace(obj, title=input.title, content=input.content, image=thumbnail, is_commercial=input.is_commercial, images=images, is_published=input.is_published, publish_at=publish_at)
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)
@@ -1005,7 +1035,13 @@ def update_manage_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
 
-    if input.period is not None and timezone.localdate(input.publish_at) > input.period:
+    publish_at_ret = update_publish_at(obj.publish_at, input.publish_at)
+    if publish_at_ret.is_err:
+        return Result.err(publish_at_ret.err_value)
+
+    publish_at = publish_at_ret.ok_value
+
+    if input.period is not None and timezone.localdate(publish_at) > input.period:
         return Result.err(ValidationError("error.publishAtAfterPeriod"))
 
     product_ret = get_product_data(ProductType.CHAT, obj.id)
@@ -1066,7 +1102,7 @@ def update_manage_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[
             price=Money(amount=input.price, currency=currency),
         )
 
-    update_data = replace(obj, title=input.title, content=input.content, period=input.period, sale_period=sale_period, is_published=input.is_published, publish_at=input.publish_at)
+    update_data = replace(obj, title=input.title, content=input.content, period=input.period, sale_period=sale_period, is_published=input.is_published, publish_at=publish_at)
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)

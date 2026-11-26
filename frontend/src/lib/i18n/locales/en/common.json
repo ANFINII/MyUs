@@ -118,7 +118,8 @@
     "planChangeSame": "This is your current plan",
     "planChangeToFree": "To switch to the free plan, please cancel your subscription",
     "planNotAvailable": "This plan is not available",
-    "publishAtAfterPeriod": "Set the publish date on or before the end of the period"
+    "publishAtAfterPeriod": "Set the publish date on or before the end of the period",
+    "publishAtPassed": "The publish date has passed and can no longer be changed"
   },
   "gender": {
     "Male": "Male",

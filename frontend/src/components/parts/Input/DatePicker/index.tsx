@@ -65,6 +65,7 @@ interface Props {
   error?: string
   className?: string
   required?: boolean
+  disabled?: boolean
   isTime?: boolean
   minDate?: string
   maxDate?: string
@@ -73,7 +74,7 @@ interface Props {
 }
 
 export default function DatePicker(props: Props): React.JSX.Element {
-  const { label, value, placeholder, error, className, required = false, isTime = false, minDate, maxDate, onChange, onClear } = props
+  const { label, value, placeholder, error, className, required = false, disabled = false, isTime = false, minDate, maxDate, onChange, onClear } = props
 
   const { t, i18n } = useTranslation()
   const locale = i18n.language
@@ -169,7 +170,7 @@ export default function DatePicker(props: Props): React.JSX.Element {
         </label>
       )}
       <div className={style.field}>
-        <button id={label} type="button" onClick={handleToggle} className={cx(style.input, !selected && style.placeholder, isOpen && style.active, isError && style.error)}>
+        <button id={label} type="button" disabled={disabled} onClick={handleToggle} className={cx(style.input, !selected && style.placeholder, isOpen && style.active, isError && style.error)}>
           {selected ? displayText(selected) : placeholderText}
         </button>
         <IconCalendar size="16" className={style.icon} />
