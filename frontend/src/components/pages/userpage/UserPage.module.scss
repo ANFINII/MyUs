@@ -49,10 +49,6 @@
     .follow_button {
       display: flex;
       align-self: center;
-
-      button {
-        width: 122px;
-      }
     }
   }
 
@@ -135,6 +131,7 @@
 
     h2 {
       flex-shrink: 0;
+      padding-bottom: 10px;
       font-size: 16px;
     }
   }
@@ -172,10 +169,6 @@
 
     .subscribe_button {
       margin-left: auto;
-
-      button {
-        width: 122px;
-      }
     }
   }
 
@@ -230,7 +223,6 @@
       align-items: start;
       gap: 10px;
       padding: 0;
-      margin-top: 0;
 
       .avatar {
         width: 60px;
@@ -240,24 +232,14 @@
       }
 
       .nickname {
-        margin: 10px 0 0px 0;
+        margin: 11px 0 0 0;
         font-size: 16px;
-      }
-
-      .follow_button {
-        button {
-          width: 100px;
-        }
       }
     }
 
     .sticky {
       top: -12px;
       margin: 15px -12px;
-    }
-
-    .channel_bar {
-      padding: 8px 12px;
     }
   }
 

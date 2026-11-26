@@ -1,21 +1,47 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { errorMessage } from 'lib/error'
+import { FollowOut } from 'types/internal/user'
+import { postFollow } from 'api/internal/user'
+import { FetchError } from 'utils/constants/enum'
 import Button from 'components/parts/Button'
+import FollowDeleteModal from 'components/widgets/Modal/FollowDelete'
+import style from './FollowButton.module.scss'
 
 interface Props {
   isFollow: boolean
   disabled: boolean
-  onClick: () => void
+  ulid: string
+  avatar: string
+  nickname: string
+  followerCount: number
+  onFollow: (data: FollowOut) => void
+  handleToast: (content: string, isError: boolean) => void
 }
 
 export default function FollowButton(props: Props): React.JSX.Element {
-  const { isFollow, disabled, onClick } = props
+  const { isFollow, disabled, ulid, avatar, nickname, followerCount, onFollow, handleToast } = props
 
   const { t } = useTranslation()
+  const [isModal, setIsModal] = useState<boolean>(false)
+
+  const handleModal = () => setIsModal(!isModal)
+
+  const handleFollow = async () => {
+    const ret = await postFollow({ ulid, isFollow: !isFollow })
+    if (ret.isErr()) {
+      handleToast(errorMessage(ret.error, FetchError.Post), true)
+      return
+    }
+    onFollow(ret.value)
+    if (isModal) handleModal()
+  }
 
   return (
     <>
-      {isFollow && <Button color="white" name={t('follow.following')} onClick={onClick} />}
-      {!isFollow && <Button color="green" name={t('follow.follow')} disabled={disabled} onClick={onClick} />}
+      {isFollow && <Button color="white" className={style.button} name={t('follow.following')} onClick={handleModal} />}
+      {!isFollow && <Button color="green" className={style.button} name={t('follow.follow')} disabled={disabled} onClick={handleFollow} />}
+      <FollowDeleteModal open={isModal} onClose={handleModal} onAction={handleFollow} avatar={avatar} ulid={ulid} nickname={nickname} followerCount={followerCount} />
     </>
   )
 }

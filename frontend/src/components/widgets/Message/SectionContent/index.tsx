@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { SubscribeOut } from 'types/internal/channel'
 import { Chat, ChatDetail, Hashtag, MediaSeries } from 'types/internal/media/output'
 import { UserMe } from 'types/internal/user'
 import { MediaPath } from 'utils/constants/enum'
@@ -29,9 +30,8 @@ interface Props {
   isContentExpand: boolean
   isFollowDisable: boolean
   isOwner: boolean
-  onModal: () => void
   onLike: () => void
-  onSubscribe: () => void
+  onSubscribe: (data: SubscribeOut) => void
   onContentExpand: () => void
   onHashtags: (hashtags: Hashtag[]) => void
   onToast: (content: string, isError: boolean) => void
@@ -39,7 +39,7 @@ interface Props {
 }
 
 export default function SectionContent(props: Props): React.JSX.Element {
-  const { detail, user, series, subscribeCount, isContent, isContentExpand, isFollowDisable, isOwner, onModal, onLike, onSubscribe, onContentExpand, onHashtags, onToast, onClose } = props
+  const { detail, user, series, subscribeCount, isContent, isContentExpand, isFollowDisable, isOwner, onLike, onSubscribe, onContentExpand, onHashtags, onToast, onClose } = props
   const { ulid, title, content, read, joined, thread, like, publishAt, period, expiresAt, channel, hashtags, mediaUser } = detail
 
   const { t } = useTranslation()
@@ -88,7 +88,14 @@ export default function SectionContent(props: Props): React.JSX.Element {
           <HStack gap="4" justify="between">
             <ProfileInfo avatar={channel.avatar} ulid={channel.ownerUlid} name={channel.name} countLabel={t('count.subscribers')} count={subscribeCount} />
             <div className={style.subscribe}>
-              <SubscribeButton isSubscribe={mediaUser.isSubscribe} disabled={isFollowDisable} onModal={onModal} onSubscribe={onSubscribe} />
+              <SubscribeButton
+                isSubscribe={mediaUser.isSubscribe}
+                disabled={isFollowDisable}
+                count={subscribeCount}
+                channel={channel}
+                onSubscribe={onSubscribe}
+                handleToast={onToast}
+              />
             </div>
           </HStack>
           <MediaDescription content={content} isExpand={isContentExpand} className={style.content_detail} onExpand={onContentExpand} />

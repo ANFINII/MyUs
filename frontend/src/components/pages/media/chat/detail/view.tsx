@@ -2,11 +2,10 @@ import { useState, useRef, useEffect, useCallback, FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import { globalAdvertisesQuery } from 'lib/query/options'
-import { SubscribeIn } from 'types/internal/channel'
+import { SubscribeOut } from 'types/internal/channel'
 import { ChatDetailOut, Hashtag } from 'types/internal/media/output'
 import { ChatMessage, ChatReply, MessageCreateIn, MessageUpdateIn } from 'types/internal/message'
 import { LikeMediaIn } from 'types/internal/user'
-import { postSubscribeChannel } from 'api/internal/channel'
 import { postMessage, getReplies, putMessage, deleteMessage } from 'api/internal/message'
 import { postLikeMedia } from 'api/internal/user'
 import { FetchError, MediaType } from 'utils/constants/enum'
@@ -26,7 +25,6 @@ import SectionHeader from 'components/widgets/Message/SectionHeader'
 import SectionMain from 'components/widgets/Message/SectionMain'
 import SectionNav from 'components/widgets/Message/SectionNav'
 import SectionThread from 'components/widgets/Message/SectionThread'
-import SubscribeDeleteModal from 'components/widgets/Modal/SubscribeDelete'
 import Paywall from 'components/widgets/Paywall'
 import style from './Detail.module.scss'
 
@@ -80,7 +78,6 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const { threadRef, resetThreadWidth, handleThreadResize } = useThreadResize()
   const messageAreaRef = useRef<HTMLDivElement>(null)
   const globalAdvertises = useQuery(globalAdvertisesQuery(false))
-  const [isModal, setIsModal] = useState<boolean>(false)
   const [isContent, setIsContent] = useState<boolean>(!!globalAdvertises.data?.isAdvertise && globalAdvertises.data.items.length > 0)
   const [isContentExpand, setIsContentExpand] = useState<boolean>(false)
   const [formState, setFormState] = useState<ChatDetailState>(initFormState)
@@ -185,7 +182,6 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     scrollToBottom,
   })
 
-  const handleModal = () => setIsModal(!isModal)
   const handleContent = () => setIsContent(!isContent)
   const handleContentExpand = () => setIsContentExpand(!isContentExpand)
   const handleMessage = (value: string) => setFormState((prev) => ({ ...prev, message: value }))
@@ -257,15 +253,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     setFormState((prev) => ({ ...prev, ...data }))
   }
 
-  const handleSubscribe = async () => {
-    const request: SubscribeIn = { channelUlid: detail.channel.ulid, isSubscribe: !isSubscribe }
-    const ret = await postSubscribeChannel(request)
-    if (ret.isErr()) return handleToast(FetchError.Post, true)
-    const data = ret.value
-    setFormState((prev) => ({ ...prev, isSubscribe: data.isSubscribe, subscribeCount: data.count }))
-    if (isSubscribe) handleModal()
-    handleToast(isSubscribe ? t('subscribe.unsubscribedToast') : t('subscribe.subscribedToast'), false)
-  }
+  const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, isSubscribe: data.isSubscribe, subscribeCount: data.count }))
 
   return (
     <Main metaTitle="Chat" toast={toast}>
@@ -328,7 +316,6 @@ export default function ChatDetail(props: Props): React.JSX.Element {
               isContentExpand={isContentExpand}
               isFollowDisable={isFollowDisable}
               isOwner={isOwner}
-              onModal={handleModal}
               onLike={handleLike}
               onSubscribe={handleSubscribe}
               onContentExpand={handleContentExpand}
@@ -339,7 +326,6 @@ export default function ChatDetail(props: Props): React.JSX.Element {
           </div>
         </div>
       </MediaDetail>
-      <SubscribeDeleteModal open={isModal} onClose={handleModal} loading={false} onAction={handleSubscribe} channel={detail.channel} followerCount={subscribeCount} />
     </Main>
   )
 }
