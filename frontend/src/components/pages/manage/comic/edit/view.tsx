@@ -9,7 +9,7 @@ import { PaymentSellerOut } from 'types/internal/payment'
 import { putManageComic } from 'api/internal/manage/update'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
-import { datetimeLocal, datetimeISO } from 'utils/functions/datetime'
+import { datetimeLocal } from 'utils/functions/datetime'
 import { previewUrl } from 'utils/functions/file'
 import { paidPagesError } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
@@ -53,7 +53,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
   const [isSale, setIsSale] = useState<boolean>(!!data.product)
   const [previewCover, setPreviewCover] = useState<string>('')
   const [pages, setPages] = useState<ImageItem[]>(data.pages.map((page) => ({ key: page.path, src: page.url })))
-  const [values, setValues] = useState<Omit<ComicUpdateIn, 'pages'>>({ categoryUlid, title, content, price, isPublished, publishedAt: datetimeISO(publishedAt), freePages })
+  const [values, setValues] = useState<Omit<ComicUpdateIn, 'pages'>>({ categoryUlid, title, content, price, isPublished, publishedAt, freePages })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -68,7 +68,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleFreePages = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, freePages: Number(e.target.value) })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: datetimeISO(publishedAt) })
+  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: new Date(publishedAt) })
 
   const handleModal = () => {
     if (isModal) {

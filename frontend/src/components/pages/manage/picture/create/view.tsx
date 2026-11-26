@@ -41,7 +41,7 @@ export default function PictureCreate(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [images, setImages] = useState<ImageItem[]>([])
-  const [values, setValues] = useState<PictureIn>({ channelUlid, categoryUlid: '', isPublished: true, publishedAt: datetimeISO('hour'), title: '', content: '' })
+  const [values, setValues] = useState<PictureIn>({ channelUlid, categoryUlid: '', isPublished: true, publishedAt: new Date(datetimeISO('hour')), title: '', content: '' })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -51,7 +51,7 @@ export default function PictureCreate(props: Props): React.JSX.Element {
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: datetimeISO(publishedAt) })
+  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: new Date(publishedAt) })
 
   const handleForm = async () => {
     const { channelUlid, categoryUlid, title, content } = values

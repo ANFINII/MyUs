@@ -44,7 +44,7 @@ export default function AudioCreate(props: Props): React.JSX.Element {
   const { error, validate } = useRequired()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [audioUrl, setAudioUrl] = useState<string>('')
-  const [values, setValues] = useState<AudioIn>({ channelUlid, categoryUlid: '', isPublished: true, publishedAt: datetimeISO('hour'), title: '', content: '', lyric: '' })
+  const [values, setValues] = useState<AudioIn>({ channelUlid, categoryUlid: '', isPublished: true, publishedAt: new Date(datetimeISO('hour')), title: '', content: '', lyric: '' })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -56,7 +56,7 @@ export default function AudioCreate(props: Props): React.JSX.Element {
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleImage = (file: File) => setValues({ ...values, image: file })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: datetimeISO(publishedAt) })
+  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: new Date(publishedAt) })
 
   const handleFile = (file: File) => {
     setValues({ ...values, audio: file })

@@ -45,7 +45,7 @@ export default function ComicCreate(props: Props): React.JSX.Element {
   const [isModal, setIsModal] = useState<boolean>(false)
   const [previewCover, setPreviewCover] = useState<string>('')
   const [pages, setPages] = useState<ImageItem[]>([])
-  const [values, setValues] = useState<ComicIn>({ channelUlid, categoryUlid: '', isPublished: true, publishedAt: datetimeISO('hour'), title: '', content: '' })
+  const [values, setValues] = useState<ComicIn>({ channelUlid, categoryUlid: '', isPublished: true, publishedAt: new Date(datetimeISO('hour')), title: '', content: '' })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -56,7 +56,7 @@ export default function ComicCreate(props: Props): React.JSX.Element {
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleFile = (file: File) => setValues({ ...values, image: file })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: datetimeISO(publishedAt) })
+  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: new Date(publishedAt) })
 
   const handleModal = () => {
     if (isModal) {

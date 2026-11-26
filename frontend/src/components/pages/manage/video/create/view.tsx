@@ -43,7 +43,7 @@ export default function VideoCreate(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const [values, setValues] = useState<VideoIn>({ channelUlid, categoryUlid: '', isPublished: true, publishedAt: datetimeISO('hour'), isAdvertise: true, title: '', content: '', videoUpload: '' })
+  const [values, setValues] = useState<VideoIn>({ channelUlid, categoryUlid: '', isPublished: true, publishedAt: new Date(datetimeISO('hour')), isAdvertise: true, title: '', content: '', videoUpload: '' })
   const [video, setVideo] = useState<File>()
   const [isUploading, setIsUploading] = useState<boolean>(false)
   const [percent, setPercent] = useState<number>(0)
@@ -58,7 +58,7 @@ export default function VideoCreate(props: Props): React.JSX.Element {
   const handleFile = (file: File) => setValues({ ...values, image: file })
   const handleMovie = (file: File) => setVideo(file)
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: datetimeISO(publishedAt) })
+  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: new Date(publishedAt) })
   const handleAdvertise = () => setValues({ ...values, isAdvertise: !values.isAdvertise })
 
   const handleForm = async () => {

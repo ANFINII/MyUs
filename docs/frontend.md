@@ -125,17 +125,30 @@ export default function Alert(props: Props): React.JSX.Element {
 | イベントハンドラー | `handle${Event}` | `handleSubmit` |
 | boolean変数 | `is${State}` | `isLoading`, `isOpen` |
 
+## 日付と日時の型
+
+型の日付と日時は、出力も入力も `Date` にする。入力欄 `DatePicker` に渡すときと、API に送るときに文字列に直す。日付は `datetimeLocal(x).slice(0, 10)`、日時は `datetimeISO(x)` で直す。
+
+```typescript
+// よい例
+endsOn?: Date
+return await apiOut(apiClient('json').post(apiChats, camelSnake({ ...request, publishedAt: datetimeISO(request.publishedAt), endsOn: request.endsOn ? datetimeLocal(request.endsOn).slice(0, 10) : null })))
+
+// だめな例
+endsOn?: string
+```
+
 ## 公開日時の入力
 
 作る画面の初期値は、今の時刻の分を切り捨てたものにする。日付は今日より前を選べなくし、時刻は制限しない。
 
 ```tsx
 // よい例
-const [values, setValues] = useState<VideoIn>({ ...values, publishedAt: datetimeISO('hour') })
+const [values, setValues] = useState<VideoIn>({ ...values, publishedAt: new Date(datetimeISO('hour')) })
 <DatePicker value={datetimeLocal(values.publishedAt)} minDate={datetimeLocal('day')} onChange={handlePublishedAt} isTime />
 
 // だめな例
-const [values, setValues] = useState<VideoIn>({ ...values, publishedAt: datetimeISO() })
+const [values, setValues] = useState<VideoIn>({ ...values, publishedAt: new Date() })
 ```
 
 編集の画面では、公開日時を過ぎていたら入力欄を `disabled` にする。

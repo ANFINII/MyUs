@@ -38,7 +38,7 @@ export default function ChatCreate(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const [values, setValues] = useState<ChatIn>({ channelUlid, categoryUlid: '', isPublished: true, publishedAt: datetimeISO('hour'), title: '', content: '' })
+  const [values, setValues] = useState<ChatIn>({ channelUlid, categoryUlid: '', isPublished: true, publishedAt: new Date(datetimeISO('hour')), title: '', content: '' })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -47,10 +47,10 @@ export default function ChatCreate(props: Props): React.JSX.Element {
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleEndsOn = (endsOn: string) => setValues({ ...values, endsOn })
+  const handleEndsOn = (endsOn: string) => setValues({ ...values, endsOn: new Date(endsOn) })
   const handleEndsOnClear = () => setValues({ ...values, endsOn: undefined })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: datetimeISO(publishedAt) })
+  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: new Date(publishedAt) })
 
   const handleForm = async () => {
     const { channelUlid, categoryUlid, title, content } = values
@@ -82,7 +82,7 @@ export default function ChatCreate(props: Props): React.JSX.Element {
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" className={style.content} required error={error} onChange={handleText} />
-          <DatePicker label={t('manage.form.period')} name="endsOn" value={values.endsOn} onChange={handleEndsOn} onClear={handleEndsOnClear} />
+          <DatePicker label={t('manage.form.period')} name="endsOn" value={values.endsOn && datetimeLocal(values.endsOn).slice(0, 10)} onChange={handleEndsOn} onClear={handleEndsOnClear} />
         </VStack>
       </form>
     </Main>

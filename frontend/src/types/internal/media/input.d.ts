@@ -4,7 +4,7 @@ export interface MediaIn {
   channelUlid: string
   categoryUlid: string
   isPublished: boolean
-  publishedAt: string
+  publishedAt: Date
   title: string
   content: string
 }
@@ -61,7 +61,7 @@ export interface PictureIn extends MediaIn {
 }
 
 export interface ChatIn extends MediaIn {
-  endsOn?: string
+  endsOn?: Date
 }
 
 export interface MediaUpdateIn {
@@ -69,7 +69,7 @@ export interface MediaUpdateIn {
   title: string
   content: string
   isPublished: boolean
-  publishedAt: string
+  publishedAt: Date
 }
 
 export interface VideoUpdateIn extends MediaUpdateIn {
@@ -120,8 +120,8 @@ export interface PictureUpdateIn extends MediaUpdateIn {
 
 export interface ChatUpdateIn extends MediaUpdateIn {
   price: number
-  endsOn?: string
-  saleEndsOn?: string
+  endsOn?: Date
+  saleEndsOn?: Date
 }
 
 export interface MediaReadIn {

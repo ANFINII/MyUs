@@ -9,7 +9,7 @@ import { PaymentSellerOut } from 'types/internal/payment'
 import { putManageChat } from 'api/internal/manage/update'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
-import { datetimeLocal, datetimeISO } from 'utils/functions/datetime'
+import { datetimeLocal } from 'utils/functions/datetime'
 import { chatPriceError } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
@@ -53,9 +53,9 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
     content,
     price,
     isPublished,
-    publishedAt: datetimeISO(publishedAt),
-    endsOn: endsOn && datetimeLocal(endsOn).slice(0, 10),
-    saleEndsOn: saleEndsOn && datetimeLocal(saleEndsOn).slice(0, 10),
+    publishedAt,
+    endsOn,
+    saleEndsOn,
   })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
@@ -66,14 +66,14 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleEndsOn = (endsOn: string) => setValues({ ...values, endsOn })
+  const handleEndsOn = (endsOn: string) => setValues({ ...values, endsOn: new Date(endsOn) })
   const handleEndsOnClear = () => setValues({ ...values, endsOn: undefined })
   const handleSale = () => setIsSale(!isSale)
   const handlePrice = (price: number) => setValues({ ...values, price })
-  const handleSaleEndsOn = (saleEndsOn: string) => setValues({ ...values, saleEndsOn })
+  const handleSaleEndsOn = (saleEndsOn: string) => setValues({ ...values, saleEndsOn: new Date(saleEndsOn) })
   const handleSaleEndsOnClear = () => setValues({ ...values, saleEndsOn: undefined })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: datetimeISO(publishedAt) })
+  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: new Date(publishedAt) })
 
   const handleForm = async () => {
     const { categoryUlid, title, content } = values
@@ -111,7 +111,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} value={values.title} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" className={style.content} value={values.content} required error={error} onChange={handleText} />
-          <DatePicker label={t('manage.form.period')} name="endsOn" value={values.endsOn} onChange={handleEndsOn} onClear={handleEndsOnClear} />
+          <DatePicker label={t('manage.form.period')} name="endsOn" value={values.endsOn && datetimeLocal(values.endsOn).slice(0, 10)} onChange={handleEndsOn} onClear={handleEndsOnClear} />
           <SaleInput
             isSale={isSale}
             price={values.price}
@@ -121,7 +121,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
             onSale={handleSale}
             onPrice={handlePrice}
           >
-            <DatePicker label={t('manage.form.salePeriod')} name="saleEndsOn" value={values.saleEndsOn} maxDate={values.endsOn} onChange={handleSaleEndsOn} onClear={handleSaleEndsOnClear} />
+            <DatePicker label={t('manage.form.salePeriod')} name="saleEndsOn" value={values.saleEndsOn && datetimeLocal(values.saleEndsOn).slice(0, 10)} maxDate={values.endsOn && datetimeLocal(values.endsOn).slice(0, 10)} onChange={handleSaleEndsOn} onClear={handleSaleEndsOnClear} />
           </SaleInput>
         </VStack>
       </form>

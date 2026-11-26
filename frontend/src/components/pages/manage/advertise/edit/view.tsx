@@ -45,7 +45,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const [values, setValues] = useState<AdvertiseUpdateIn>({ title, url, content, isPublished, regions, endsOn: endsOn ? datetimeLocal(endsOn).slice(0, 10) : '' })
+  const [values, setValues] = useState<AdvertiseUpdateIn>({ title, url, content, isPublished, regions, endsOn })
   const [isVideoLong, setIsVideoLong] = useState<boolean>(false)
   const [estimateFormat, setEstimateFormat] = useState<AdvertiseFormat>(format)
   const [estimate, setEstimate] = useState<Money>(price)
@@ -60,7 +60,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleEndsOn = (endsOn: string) => setValues({ ...values, endsOn })
+  const handleEndsOn = (endsOn: string) => setValues({ ...values, endsOn: new Date(endsOn) })
   const handleImage = (file: File) => setValues({ ...values, image: file })
 
   const handlePrice = async (format: AdvertiseFormat, regions: Region[]) => {
@@ -171,7 +171,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
               />
             </>
           ) : (
-            <DatePicker label={t('manage.form.displayPeriod')} name="endsOn" value={values.endsOn ?? ''} required error={error} onChange={handleEndsOn} />
+            <DatePicker label={t('manage.form.displayPeriod')} name="endsOn" value={values.endsOn ? datetimeLocal(values.endsOn).slice(0, 10) : ''} required error={error} onChange={handleEndsOn} />
           )}
         </VStack>
       </form>
