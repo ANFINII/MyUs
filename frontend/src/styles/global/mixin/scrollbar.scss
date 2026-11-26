@@ -26,21 +26,16 @@
     background: rgb(130, 130, 130);
   }
 
-  /* スクロールバー firefox */
   * {
-    scrollbar-width: thin; /* 細さ */
-    scrollbar-color: rgb(255, 255, 255) rgba(255, 255, 255, 0); /* つまみの色 軌道の色 */
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255, 255, 255) rgba(255, 255, 255, 0);
   }
 
   *:hover {
-    scrollbar-color: rgb(180, 180, 180) rgba(255, 255, 255, 0); /* つまみの色 軌道の色 */
+    scrollbar-color: rgb(180, 180, 180) rgba(255, 255, 255, 0);
   }
 
   *:active {
-    scrollbar-color: rgb(120, 120, 120) rgba(255, 255, 255, 0); /* つまみの色 軌道の色 */
-  }
-
-  * {
-    box-sizing: border-box;
+    scrollbar-color: rgb(120, 120, 120) rgba(255, 255, 255, 0);
   }
 }
