@@ -10,14 +10,14 @@ from myus.utils.common.result import AccessError, ForbiddenError, NotFoundError,
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.functions.transaction import atomic_result
 from ._convert import get_message_data, save_message_data, delete_message_data
-from ..dto.message import MessageDTO, MessageReplyDTO
+from ..dto.message import MessageDTO
 from ..notification._convert import create_notification_data
 from ..payment._convert import get_chat_joinable_data
 from ..user._convert import get_author_data, get_author_map_data
 
 
 @Result.shield_exception()
-def get_replies(user_id: int, message_ulid: str) -> Result[list[MessageReplyDTO], AccessError]:
+def get_replies(user_id: int, message_ulid: str) -> Result[list[MessageDTO], AccessError]:
     message_ret = get_message_data(message_ulid)
     if message_ret.is_err:
         return Result.err(message_ret.err_value)
@@ -62,10 +62,10 @@ def get_replies(user_id: int, message_ulid: str) -> Result[list[MessageReplyDTO]
 
     author_map = author_map_ret.ok_value
     data = [
-        MessageReplyDTO(
+        MessageDTO(
             ulid=m.ulid,
-            parent_id=m.parent_ulid,
             text=m.text,
+            reply_count=m.reply_count,
             created=m.created,
             updated=m.updated,
             author=author_map[m.author_id],

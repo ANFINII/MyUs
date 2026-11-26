@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChatMessage } from 'types/internal/message'
+import { Message } from 'types/internal/message'
 import cx from 'utils/functions/cx'
 import { sanitizeHtml } from 'utils/functions/sanitize'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -17,9 +17,9 @@ import style from './MessageItem.module.scss'
 import ChatEditor from '../ChatEditor'
 
 interface Props {
-  message: ChatMessage
+  message: Message
   isDisabled?: boolean
-  onThread?: (message: ChatMessage) => void
+  onThread?: (message: Message) => void
   onEdit?: (ulid: string, text: string) => void
   onDelete?: (ulid: string) => void
 }

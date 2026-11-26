@@ -6,8 +6,9 @@ from myus.usecase.message.core import create_message, delete_message, get_replie
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from .auth import auth_check
+from .media import convert_messages
 from .schema.common import ErrorOut, ErrorType, SuccessOut
-from .schema.message import MessageOut, MessageReplyOut, MessageCreateIn, MessageUpdateIn
+from .schema.message import MessageOut, MessageCreateIn, MessageUpdateIn
 from .schema.user import AuthorOut
 
 
@@ -62,7 +63,7 @@ class MessageAPI:
         return 200, data
 
     @staticmethod
-    @router.get("/{message_ulid}", response={200: list[MessageReplyOut], 400: ErrorOut, 500: ErrorOut})
+    @router.get("/{message_ulid}", response={200: list[MessageOut], 400: ErrorOut, 500: ErrorOut})
     def get(request: HttpRequest, message_ulid: str):
         log.info("request", message_ulid=message_ulid)
 
@@ -88,21 +89,7 @@ class MessageAPI:
                     assert_never(replies_ret.err_value)
 
         replies = replies_ret.ok_value
-        data = [
-            MessageReplyOut(
-                ulid=r.ulid,
-                text=r.text,
-                created=r.created,
-                updated=r.updated,
-                author=AuthorOut(
-                    avatar=r.author.avatar,
-                    ulid=r.author.ulid,
-                    nickname=r.author.nickname,
-                    follower_count=r.author.follower_count,
-                ),
-            )
-            for r in replies
-        ]
+        data = convert_messages(replies)
 
         return 200, data
 

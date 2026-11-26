@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import { globalAdvertisesQuery } from 'lib/query/options'
 import { SubscribeOut } from 'types/internal/channel'
 import { ChatDetailOut, Hashtag } from 'types/internal/media/output'
-import { ChatMessage, ChatReply, MessageCreateIn, MessageUpdateIn } from 'types/internal/message'
+import { Message, MessageReply, MessageCreateIn, MessageUpdateIn } from 'types/internal/message'
 import { LikeMediaIn } from 'types/internal/user'
 import { postMessage, getReplies, putMessage, deleteMessage } from 'api/internal/message'
 import { postLikeMedia } from 'api/internal/user'
@@ -29,8 +29,8 @@ import Paywall from 'components/widgets/Paywall'
 import style from './Detail.module.scss'
 
 interface ChatDetailState {
-  messages: ChatMessage[]
-  replies: Record<string, ChatReply[]>
+  messages: Message[]
+  replies: Record<string, MessageReply[]>
   message: string
   reply: string
   selectedUlid: string
@@ -125,7 +125,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     return ![...prev.messages, ...replies].some((m) => m.author.ulid === authorUlid)
   }
 
-  const handleWsCreateMessage = (newMessage: ChatMessage) => {
+  const handleWsCreateMessage = (newMessage: Message) => {
     setFormState((prev) => {
       if (prev.messages.some((m) => m.ulid === newMessage.ulid)) return prev
       const joined = isNewAuthor(prev, newMessage.author.ulid) ? prev.joined + 1 : prev.joined
@@ -133,7 +133,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     })
   }
 
-  const handleWsCreateReply = (newReply: ChatReply) => {
+  const handleWsCreateReply = (newReply: MessageReply) => {
     setFormState((prev) => {
       const existing = prev.replies[newReply.parentUlid] ?? []
       if (existing.some((r) => r.ulid === newReply.ulid)) return prev
@@ -188,7 +188,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const handleReply = (value: string) => setFormState((prev) => ({ ...prev, reply: value }))
   const handleHashtags = (hashtags: Hashtag[]) => setFormState((prev) => ({ ...prev, hashtags }))
 
-  const handleThread = async (message: ChatMessage | null = null) => {
+  const handleThread = async (message: Message | null = null) => {
     const chatUlid = String(router.query.ulid ?? '')
     if (message !== null && message.ulid !== selectedUlid) {
       const ret = await getReplies(message.ulid)

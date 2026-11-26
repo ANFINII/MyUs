@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent } from 'react'
 import { API_URL } from 'lib/config'
-import { ChatMessage, ChatReply } from 'types/internal/message'
+import { Message, MessageReply } from 'types/internal/message'
 import { WsCommand } from 'utils/constants/enum'
 import { snakeCamel } from 'utils/functions/convert'
 
@@ -8,15 +8,15 @@ const RECONNECT_BASE_MS = 1000
 const RECONNECT_MAX_MS = 30000
 
 type ChatEvent =
-  | { command: WsCommand.CreateMessage; message: Omit<ChatMessage, 'replyCount'> }
-  | { command: WsCommand.CreateReplyMessage; message: Omit<ChatReply, 'replyCount'> }
+  | { command: WsCommand.CreateMessage; message: Omit<Message, 'replyCount'> }
+  | { command: WsCommand.CreateReplyMessage; message: Omit<MessageReply, 'replyCount'> }
   | { command: WsCommand.UpdateMessage; message: { ulid: string; text: string } }
   | { command: WsCommand.DeleteMessage; message: { ulid: string } }
 
 interface Props {
   ulid: string | undefined
-  onCreateMessage: (message: ChatMessage) => void
-  onCreateReply: (reply: ChatReply) => void
+  onCreateMessage: (message: Message) => void
+  onCreateReply: (reply: MessageReply) => void
   onUpdateMessage: (ulid: string, text: string) => void
   onDeleteMessage: (ulid: string) => void
   scrollToBottom: () => void

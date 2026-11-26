@@ -1,18 +1,15 @@
 import { Author } from 'types/internal/user'
 
-export interface ChatReplyOut {
+export interface Message {
   ulid: string
   text: string
+  replyCount: number
   created: Date
   updated: Date
   author: Author
 }
 
-export interface ChatMessage extends ChatReplyOut {
-  replyCount: number
-}
-
-export interface ChatReply extends ChatMessage {
+export interface MessageReply extends Message {
   parentUlid: string
 }
 

@@ -1,6 +1,6 @@
 import { Channel } from 'types/internal/channel'
 import { Comment } from 'types/internal/comment'
-import { ChatMessage } from 'types/internal/message'
+import { Message } from 'types/internal/message'
 import { Product } from 'types/internal/payment'
 import { EncodeStatus, HomeSort } from 'utils/constants/enum'
 
@@ -225,7 +225,7 @@ export interface ChatDetail extends MediaDetail {
   period?: Date
   salePeriod?: Date
   expiresAt?: Date
-  messages: ChatMessage[]
+  messages: Message[]
   product?: Product
 }
 
