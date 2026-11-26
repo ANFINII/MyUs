@@ -7,22 +7,22 @@ from .user import AuthorDTO
 @dataclass(frozen=True, slots=True)
 class ReplyDTO:
     ulid: str
+    like_count: int
     text: str
+    is_comment_like: bool
     created: datetime
     updated: datetime
-    is_comment_like: bool
-    like_count: int
     author: AuthorDTO
 
 
 @dataclass(frozen=True, slots=True)
 class CommentDTO:
     ulid: str
+    like_count: int
     text: str
+    is_comment_like: bool
     created: datetime
     updated: datetime
-    is_comment_like: bool
-    like_count: int
     author: AuthorDTO
     replys: list[ReplyDTO]
 

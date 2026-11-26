@@ -1122,11 +1122,11 @@ def convert_comments(objs: list[CommentDTO]) -> list[CommentOut]:
     data = [
         CommentOut(
             ulid=x.ulid,
+            like_count=x.like_count,
             text=x.text,
+            is_comment_like=x.is_comment_like,
             created=x.created,
             updated=x.updated,
-            is_comment_like=x.is_comment_like,
-            like_count=x.like_count,
             author=convert_author(x.author),
             replys=convert_replys(x.replys),
         ) for x in objs
@@ -1138,11 +1138,11 @@ def convert_replys(objs: list[ReplyDTO]) -> list[ReplyOut]:
     data = [
         ReplyOut(
             ulid=x.ulid,
+            like_count=x.like_count,
             text=x.text,
+            is_comment_like=x.is_comment_like,
             created=x.created,
             updated=x.updated,
-            is_comment_like=x.is_comment_like,
-            like_count=x.like_count,
             author=convert_author(x.author),
         ) for x in objs
     ]
