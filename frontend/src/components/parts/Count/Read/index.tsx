@@ -3,18 +3,18 @@ import IconCaret from 'components/parts/Icon/Caret'
 import style from './Read.module.scss'
 
 interface Props {
-  read?: number
+  viewCount?: number
 }
 
 export default function CountRead(props: Props): React.JSX.Element {
-  const { read } = props
+  const { viewCount } = props
 
   return (
     <div className={style.count}>
       <div className={style.icon}>
         <IconCaret size="16" />
       </div>
-      <span>{read === undefined ? '' : formatCount(read)}</span>
+      <span>{viewCount === undefined ? '' : formatCount(viewCount)}</span>
     </div>
   )
 }

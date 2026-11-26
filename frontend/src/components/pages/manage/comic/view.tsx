@@ -97,14 +97,14 @@ export default function ManageComics(props: Props): React.JSX.Element {
       cell: (c) => c.content,
     },
     {
-      key: 'read',
+      key: 'viewCount',
       header: t('manage.table.view'),
       align: 'right',
       sortable: true,
-      sortValue: (c) => c.read,
+      sortValue: (c) => c.viewCount,
       className: style.normal,
       cellClass: style.number,
-      cell: (c) => c.read,
+      cell: (c) => c.viewCount,
     },
     {
       key: 'like',

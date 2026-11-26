@@ -42,9 +42,9 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
     onClose()
   }
 
-  const readNotification = (read: number, title: string) => {
+  const readNotification = (viewCount: number, title: string) => {
     const thresholds = [10000, 100000, 1000000, 10000000, 100000000, 1000000000]
-    const threshold = thresholds.findLast((limit) => read >= limit)
+    const threshold = thresholds.findLast((limit) => viewCount >= limit)
     if (threshold === undefined) return undefined
     const count = formatCount(threshold)
     const message = t('noticeMenu.views', { title, count })
@@ -93,7 +93,7 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
         {notifications?.items?.map((notification) => {
           const { ulid, typeName, userFrom, contentObject, isConfirmed } = notification
           const { avatar, nickname } = userFrom
-          const { title, text, read } = contentObject
+          const { title, text, viewCount } = contentObject
           return (
             <NavItem key={ulid}>
               <div className={style.notice_item}>
@@ -122,7 +122,7 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
                       {text}
                     </div>
                   )}
-                  {typeName === NotificationType.Views && <>{readNotification(read, title)}</>}
+                  {typeName === NotificationType.Views && <>{readNotification(viewCount, title)}</>}
                   {typeName === NotificationType.Extend && (
                     <div className={style.content} title={t('noticeMenu.extend', { title })}>
                       {t('noticeMenu.extend', { title })}

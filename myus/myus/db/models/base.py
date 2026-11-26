@@ -8,7 +8,7 @@ from .comment import Comment
 class MediaModel:
     id: int
     title: str
-    read: int
+    view_count: int
     like: Any
 
     def __str__(self) -> str:
@@ -26,4 +26,4 @@ class MediaModel:
         return objs.count()
 
     def score(self) -> int:
-        return int(self.read + self.like.count()*10 + self.read*self.like.count()/(self.read+1)*20)
+        return int(self.view_count + self.like.count()*10 + self.view_count*self.like.count()/(self.view_count+1)*20)

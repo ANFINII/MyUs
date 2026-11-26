@@ -29,7 +29,7 @@ export interface SeriesItem {
   ulid: string
   title: string
   image: string
-  read: number
+  viewCount: number
   isPublished: boolean
   publishedAt: Date
 }

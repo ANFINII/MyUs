@@ -126,14 +126,14 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
       cell: (a) => a.impression,
     },
     {
-      key: 'read',
+      key: 'viewCount',
       header: t('manage.table.click'),
       align: 'right',
       sortable: true,
-      sortValue: (a) => a.read,
+      sortValue: (a) => a.viewCount,
       className: style.normal,
       cellClass: style.number,
-      cell: (a) => a.read,
+      cell: (a) => a.viewCount,
     },
     {
       key: 'endsOn',

@@ -104,14 +104,14 @@ export default function ManageAudios(props: Props): React.JSX.Element {
       cell: (m) => <ManageEncodeStatus status={m.encodeStatus} />,
     },
     {
-      key: 'read',
+      key: 'viewCount',
       header: t('manage.table.play'),
       align: 'right',
       sortable: true,
-      sortValue: (m) => m.read,
+      sortValue: (m) => m.viewCount,
       className: style.normal,
       cellClass: style.number,
-      cell: (m) => m.read,
+      cell: (m) => m.viewCount,
     },
     {
       key: 'like',

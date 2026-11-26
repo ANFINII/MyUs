@@ -24,7 +24,7 @@ class VideoUploadPartOut(BaseModel):
 
 
 class MediaReadOut(BaseModel):
-    read: int
+    view_count: int
 
 
 class HiresUrlOut(BaseModel):
@@ -39,7 +39,7 @@ class MediaOut(BaseModel):
     ulid: str
     title: str
     content: str
-    read: int
+    view_count: int
     like: int
     category_ulid: str
     is_published: bool
@@ -53,7 +53,7 @@ class MediaDetailOut(BaseModel):
     ulid: str
     title: str
     content: str
-    read: int
+    view_count: int
     like: int
     is_published: bool
     published_at: datetime

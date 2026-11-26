@@ -104,14 +104,14 @@ export default function ManageVideos(props: Props): React.JSX.Element {
       cell: (v) => <ManageEncodeStatus status={v.encodeStatus} />,
     },
     {
-      key: 'read',
+      key: 'viewCount',
       header: t('manage.table.play'),
       align: 'right',
       sortable: true,
-      sortValue: (v) => v.read,
+      sortValue: (v) => v.viewCount,
       className: style.normal,
       cellClass: style.number,
-      cell: (v) => v.read,
+      cell: (v) => v.viewCount,
     },
     {
       key: 'like',

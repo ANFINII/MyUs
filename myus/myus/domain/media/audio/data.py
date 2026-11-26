@@ -24,7 +24,7 @@ class AudioData:
     audio: str
     gain: float
     encode_status: EncodeStatus
-    read: int
+    view_count: int
     like: int
     category_ulid: str
     is_published: bool

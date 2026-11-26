@@ -13,7 +13,7 @@ from ..dto.advertise import AdvertisePriceDTO
 
 
 @Result.shield_exception()
-def save_read_data(advertise_id: int, read: int, ip_address: str) -> Result[int, FatalError]:
+def save_view_count_data(advertise_id: int, view_count: int, ip_address: str) -> Result[int, FatalError]:
     repo = injector.get(AdvertiseInterface)
     access_ret = save_access_data(ip_address, AccessType.ADVERTISE, advertise_id)
     if access_ret.is_err:
@@ -21,9 +21,9 @@ def save_read_data(advertise_id: int, read: int, ip_address: str) -> Result[int,
 
     is_accessed = access_ret.ok_value
     if not is_accessed:
-        return Result.ok(read)
+        return Result.ok(view_count)
 
-    read_ret = repo.save_read(advertise_id)
+    read_ret = repo.save_view_count(advertise_id)
     if read_ret.is_err:
         return Result.err(read_ret.err_value)
 

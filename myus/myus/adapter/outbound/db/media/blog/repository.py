@@ -61,7 +61,7 @@ class BlogRepository(BlogInterface):
         return Result.ok(Blog.objects.filter(id=media_id, like__id=user_id).exists())
 
     @Result.shield_exception()
-    def save_read(self, media_id: int) -> Result[int, FatalError]:
-        Blog.objects.filter(id=media_id).update(read=F("read") + 1)
-        read = Blog.objects.filter(id=media_id).values_list("read", flat=True).first()
-        return Result.ok(read if read is not None else 0)
+    def save_view_count(self, media_id: int) -> Result[int, FatalError]:
+        Blog.objects.filter(id=media_id).update(view_count=F("view_count") + 1)
+        view_count = Blog.objects.filter(id=media_id).values_list("view_count", flat=True).first()
+        return Result.ok(view_count if view_count is not None else 0)

@@ -19,7 +19,7 @@ def convert_data(obj: Video) -> VideoData:
         convert=obj.convert.name or "",
         encode_status=EncodeStatus(obj.encode_status),
         is_advertise=obj.is_advertise,
-        read=obj.read,
+        view_count=obj.view_count,
         like=obj.like_count,
         category_ulid=category.ulid if category is not None else "",
         is_published=obj.is_published,
@@ -53,7 +53,7 @@ def marshal_data(data: VideoData) -> Video:
         convert=data.convert,
         encode_status=data.encode_status,
         is_advertise=data.is_advertise,
-        read=data.read,
+        view_count=data.view_count,
         is_published=data.is_published,
         published_at=data.published_at,
     )

@@ -76,7 +76,7 @@ export default function UserpageSeries(props: Props): React.JSX.Element {
                     <div className={style.item_channel}>{channel.name}</div>
                   </div>
                   <div className={style.columns}>
-                    <span className={style.read}>{formatCount(item.read)}</span>
+                    <span className={style.read}>{formatCount(item.viewCount)}</span>
                     <time className={style.date}>{formatNumericDate(item.publishedAt)}</time>
                   </div>
                 </Link>

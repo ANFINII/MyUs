@@ -137,7 +137,7 @@ def create_manage_advertise(user_id: int, input: AdvertiseCreateDTO, image: Uplo
         content=input.content,
         image=save_upload(image, ImageUpload.ADVERTISE, user.user.ulid),
         video=save_upload(video, MediaUpload.ADVERTISE, user.user.ulid) if video is not None else "",
-        read=0,
+        view_count=0,
         impression=0,
         weeks=input.weeks if is_all else 0,
         price=price,

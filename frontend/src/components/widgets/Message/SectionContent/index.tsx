@@ -40,7 +40,7 @@ interface Props {
 
 export default function SectionContent(props: Props): React.JSX.Element {
   const { detail, series, subscribeCount, isContent, isContentExpand, isFollowDisable, isOwner, onLike, onSubscribe, onContentExpand, onHashtags, onClose } = props
-  const { ulid, title, content, read, joined, thread, like, publishedAt, endsOn, expiresAt, channel, hashtags, mediaUser } = detail
+  const { ulid, title, content, viewCount, joined, thread, like, publishedAt, endsOn, expiresAt, channel, hashtags, mediaUser } = detail
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -71,7 +71,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
             <HStack gap="4" className={style.counts}>
               <HStack gap="2">
                 <IconCaret size="14" />
-                <span>{read.toLocaleString()}</span>
+                <span>{viewCount.toLocaleString()}</span>
               </HStack>
               <HStack gap="2">
                 <IconPerson size="14" type="base" />

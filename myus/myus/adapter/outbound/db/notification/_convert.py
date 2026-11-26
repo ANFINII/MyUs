@@ -47,7 +47,7 @@ def get_content(object_type: NotificationObjectType, obj: Any | None, comment_me
         ulid=str(getattr(obj, "ulid", "")),
         title=str(getattr(obj, "title", "")),
         text=strip_tags(str(getattr(obj, "text", getattr(obj, "content", "")))),
-        read=int(getattr(obj, "read", 0)),
+        view_count=int(getattr(obj, "view_count", 0)),
         media_type=media_type,
         media_ulid=media_ulid,
         thread_ulid=thread_ulid,

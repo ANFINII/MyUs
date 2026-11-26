@@ -34,7 +34,7 @@ class AdvertiseOut(BaseModel):
     content: str
     image: str
     video: str
-    read: int
+    view_count: int
     impression: int
     weeks: int
     price: MoneyOut
@@ -56,7 +56,7 @@ class AdvertiseListOut(BaseModel):
 
 
 class AdvertiseReadOut(BaseModel):
-    read: int
+    view_count: int
 
 
 class AdvertisePriceOut(BaseModel):

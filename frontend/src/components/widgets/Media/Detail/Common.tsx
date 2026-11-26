@@ -12,7 +12,7 @@ interface Props {
     ulid: string
     title: string
     content: string
-    read: number
+    viewCount: number
     like: number
     publishedAt: Date
     comments: Comment[]

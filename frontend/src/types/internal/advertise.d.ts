@@ -33,7 +33,7 @@ export interface Advertise {
   content: string
   image: string
   video: string
-  read: number
+  viewCount: number
   impression: number
   weeks: number
   price: Money

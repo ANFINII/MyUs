@@ -15,7 +15,7 @@ def convert_data(obj: Picture) -> PictureData:
         content=obj.content,
         image=obj.image.name or "",
         is_commercial=obj.is_commercial,
-        read=obj.read,
+        view_count=obj.view_count,
         like=obj.like_count,
         category_ulid=category.ulid if category is not None else "",
         is_published=obj.is_published,
@@ -57,7 +57,7 @@ def marshal_data(data: PictureData) -> Picture:
         content=data.content,
         image=data.image,
         is_commercial=data.is_commercial,
-        read=data.read,
+        view_count=data.view_count,
         is_published=data.is_published,
         published_at=data.published_at,
     )

@@ -27,7 +27,7 @@ class Video(models.Model, MediaModel):
     category      = models.ManyToManyField(Category, blank=True)
     hashtag       = models.ManyToManyField(Hashtag, through=VideoHashtag, blank=True)
     like          = models.ManyToManyField(User, related_name="video_like", blank=True)
-    read          = models.IntegerField(default=0)
+    view_count    = models.IntegerField(default=0)
     is_published  = models.BooleanField()
     published_at  = models.DateTimeField()
     created_at    = models.DateTimeField(auto_now_add=True)
@@ -59,7 +59,7 @@ class Audio(models.Model, MediaModel):
     category      = models.ManyToManyField(Category, blank=True)
     hashtag       = models.ManyToManyField(Hashtag, through=AudioHashtag, blank=True)
     like          = models.ManyToManyField(User, related_name="audio_like", blank=True)
-    read          = models.IntegerField(default=0)
+    view_count    = models.IntegerField(default=0)
     is_published  = models.BooleanField()
     published_at  = models.DateTimeField()
     created_at    = models.DateTimeField(auto_now_add=True)
@@ -104,7 +104,7 @@ class Blog(models.Model, MediaModel):
     category     = models.ManyToManyField(Category, blank=True)
     hashtag      = models.ManyToManyField(Hashtag, through=BlogHashtag, blank=True)
     like         = models.ManyToManyField(User, related_name="blog_like", blank=True)
-    read         = models.IntegerField(default=0)
+    view_count   = models.IntegerField(default=0)
     is_published = models.BooleanField()
     published_at = models.DateTimeField()
     is_promotion = models.BooleanField()
@@ -133,7 +133,7 @@ class Comic(models.Model, MediaModel):
     category     = models.ManyToManyField(Category, blank=True)
     hashtag      = models.ManyToManyField(Hashtag, through=ComicHashtag, blank=True)
     like         = models.ManyToManyField(User, related_name="comic_like", blank=True)
-    read         = models.IntegerField(default=0)
+    view_count   = models.IntegerField(default=0)
     is_published = models.BooleanField()
     published_at = models.DateTimeField()
     created_at   = models.DateTimeField(auto_now_add=True)
@@ -176,7 +176,7 @@ class Picture(models.Model, MediaModel):
     category      = models.ManyToManyField(Category, blank=True)
     hashtag       = models.ManyToManyField(Hashtag, through=PictureHashtag, blank=True)
     like          = models.ManyToManyField(User, related_name="picture_like", blank=True)
-    read          = models.IntegerField(default=0)
+    view_count    = models.IntegerField(default=0)
     is_published  = models.BooleanField()
     published_at  = models.DateTimeField()
     created_at    = models.DateTimeField(auto_now_add=True)
@@ -220,7 +220,7 @@ class Chat(models.Model):
     category     = models.ManyToManyField(Category, blank=True)
     hashtag      = models.ManyToManyField(Hashtag, through=ChatHashtag, blank=True)
     like         = models.ManyToManyField(User, related_name="chat_like", blank=True)
-    read         = models.IntegerField(default=0)
+    view_count   = models.IntegerField(default=0)
     ends_on      = models.DateField(blank=True, null=True)
     sale_ends_on = models.DateField(blank=True, null=True)
     is_published = models.BooleanField()
@@ -244,7 +244,7 @@ class Chat(models.Model):
         return self.message.values_list("author").distinct().count()
 
     def score(self):
-        return int(self.read + self.like.count()*10 + self.read*self.like.count()/(self.read+1)*20)
+        return int(self.view_count + self.like.count()*10 + self.view_count*self.like.count()/(self.view_count+1)*20)
 
     class Meta:
         db_table = "chat"

@@ -51,7 +51,7 @@ class Advertise(models.Model):
     content        = models.TextField()
     image          = models.ImageField(upload_to=advertise_image_upload, max_length=255, blank=True)
     video          = models.FileField(upload_to=advertise_video_upload, max_length=255, blank=True)
-    read           = models.IntegerField(default=0)
+    view_count     = models.IntegerField(default=0)
     impression     = models.IntegerField()
     type           = models.CharField(choices=ADVERTISE_TYPE_CHOICES, max_length=3)
     status         = models.CharField(choices=ADVERTISE_STATUS_CHOICES, max_length=10)

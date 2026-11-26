@@ -30,5 +30,5 @@ class ChatInterface(ABC):
         ...
 
     @abstractmethod
-    def save_read(self, media_id: int) -> Result[int, FatalError]:
+    def save_view_count(self, media_id: int) -> Result[int, FatalError]:
         ...

@@ -10,7 +10,7 @@ class ChatData:
     ulid: str
     title: str
     content: str
-    read: int
+    view_count: int
     like: int
     ends_on: date | None
     sale_ends_on: date | None

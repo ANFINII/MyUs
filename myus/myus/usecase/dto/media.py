@@ -37,7 +37,7 @@ class MediaDetailDTO:
     ulid: str
     title: str
     content: str
-    read: int
+    view_count: int
     like: int
     is_published: bool
     published_at: datetime

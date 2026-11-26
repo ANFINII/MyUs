@@ -21,7 +21,7 @@ class PictureData:
     content: str
     image: str
     is_commercial: bool
-    read: int
+    view_count: int
     like: int
     category_ulid: str
     is_published: bool

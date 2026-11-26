@@ -27,7 +27,7 @@ export interface Media {
   ulid: string
   title: string
   content: string
-  read: number
+  viewCount: number
   like: number
   categoryUlid: string
   isPublished: boolean
@@ -41,7 +41,7 @@ export interface MediaDetail {
   ulid: string
   title: string
   content: string
-  read: number
+  viewCount: number
   like: number
   isPublished: boolean
   publishedAt: Date
@@ -119,7 +119,7 @@ export interface PictureUrlOut {
 }
 
 export interface Chat extends Media {
-  read: number
+  viewCount: number
   joined: number
   thread: number
   endsOn?: Date
@@ -214,7 +214,7 @@ export interface PictureDetail extends MediaDetail {
 }
 
 export interface ChatDetail extends MediaDetail {
-  read: number
+  viewCount: number
   joined: number
   thread: number
   isPurchased: boolean
@@ -282,5 +282,5 @@ export interface VideoUploadPartOut {
 }
 
 export interface MediaReadOut {
-  read: number
+  viewCount: number
 }
