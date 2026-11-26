@@ -47,8 +47,8 @@ export default function HashtagsEdit(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { handleToast } = useToast()
   const [isLoading, setIsLoading] = useState<boolean>(false)
-  const [editTags, setEditTags] = useState<Hashtag[]>([...hashtags])
   const [inputTag, setInputTag] = useState<string>('')
+  const [editTags, setEditTags] = useState<Hashtag[]>([...hashtags])
   const { dragIndex, dragOverIndex, dragItem } = useDragSort(editTags, setEditTags)
 
   const isLimit = editTags.length >= HASHTAG_MAX_COUNT

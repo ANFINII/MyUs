@@ -32,11 +32,11 @@ export function AudioPlayerProvider(props: Props): React.JSX.Element {
   const { children } = props
 
   const audioRef = useRef<HTMLAudioElement>(null)
-  const [original, setOriginal] = useState<Audio[]>([])
-  const [queue, setQueue] = useState<Audio[]>([])
   const [index, setIndex] = useState<number>(0)
   const [isShuffle, setIsShuffle] = useState<boolean>(false)
   const [repeat, setRepeat] = useState<RepeatMode>('off')
+  const [original, setOriginal] = useState<Audio[]>([])
+  const [queue, setQueue] = useState<Audio[]>([])
 
   const current = queue[index]
 

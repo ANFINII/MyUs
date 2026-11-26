@@ -198,6 +198,23 @@ const [items, setItems] = useState<Item[]>([])
 const [user, setUser] = useState<User | null>(null)
 ```
 
+- useState は、ほかの hooks の下に置く。その中では、数・真偽値・文字列・enum などの値の型を先に、オブジェクトの型をその下に置く。同じ型どうしは近くにまとめる。`avatarFile`・`avatarPreview` のように組になっているものは、型が違っても離さず今の並びのまま置く。画面の主な値 `const [values, setValues] = useState<XxxIn>` は一番下に置く
+
+```typescript
+// よい例
+const { error, validate } = useRequired()
+const [isUploading, setIsUploading] = useState<boolean>(false)
+const [percent, setPercent] = useState<number>(0)
+const [video, setVideo] = useState<File>()
+const [values, setValues] = useState<VideoIn>({ channelUlid, title: '', content: '' })
+
+// だめな例
+const [values, setValues] = useState<VideoIn>({ channelUlid, title: '', content: '' })
+const [video, setVideo] = useState<File>()
+const [isUploading, setIsUploading] = useState<boolean>(false)
+const [percent, setPercent] = useState<number>(0)
+```
+
 ## インポート順序
 
 `eslint.config.mjs` の `import/order` で決まっていて、`pnpm check` で検出する。

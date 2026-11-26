@@ -25,9 +25,9 @@ export default function LyricEditor(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
   const audioRef = useRef<HTMLAudioElement>(null)
-  const [rows, setRows] = useState<LyricLine[]>(toLyricRows(initLyric))
   const [selected, setSelected] = useState<number>(0)
   const [currentTime, setCurrentTime] = useState<number>(0)
+  const [rows, setRows] = useState<LyricLine[]>(toLyricRows(initLyric))
 
   const lyric = buildLyric(rows)
 

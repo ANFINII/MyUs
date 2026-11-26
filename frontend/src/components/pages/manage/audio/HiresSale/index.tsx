@@ -37,10 +37,10 @@ export default function HiresSale(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const currency = product?.price.currency ?? seller.currency
-  const [file, setFile] = useState<File | null>(null)
-  const [fileHires, setFileHires] = useState<Hires | undefined>(undefined)
   const [text, setText] = useState<string>(priceText(product?.price.amount ?? 0, currency))
   const [isSale, setIsSale] = useState<boolean>(!!hires)
+  const [file, setFile] = useState<File | null>(null)
+  const [fileHires, setFileHires] = useState<Hires | undefined>(undefined)
 
   const isAvailable = seller.isAvailable || !!hires
   const isEnabled = seller.isEnabled || !!hires

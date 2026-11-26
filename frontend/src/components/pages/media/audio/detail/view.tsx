@@ -39,9 +39,9 @@ export default function AudioDetail(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const [speed, setSpeed] = useState<number>(1)
+  const [currentTime, setCurrentTime] = useState<number>(0)
   const [isLyricView, setIsLyricView] = useState<boolean>(false)
   const [repeat, setRepeat] = useState<RepeatMode>('off')
-  const [currentTime, setCurrentTime] = useState<number>(0)
   const audioRef = useRef<HTMLAudioElement>(null)
 
   const isOwner = user.isActive && user.ulid === other.channel.ownerUlid
