@@ -52,7 +52,7 @@ export default function Playlists(props: Props): React.JSX.Element {
 
   const handleCreate = async () => {
     handleLoading(true)
-    const ret = await postPlaylist({ title, isPublish: isPublish, audioUlid: '' })
+    const ret = await postPlaylist({ title, isPublish, audioUlid: '' })
     handleLoading(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     router.push(`/manage/playlist/${ret.value.ulid}`)
