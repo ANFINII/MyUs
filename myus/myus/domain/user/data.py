@@ -77,5 +77,5 @@ class UserNotificationData:
 class UserPlanData:
     plan: str
     is_paid: bool
-    started_at: date | None
-    ends_at: date | None
+    started_at: datetime | None
+    ends_at: datetime | None

@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import datetime
 from typing import Annotated
 from pydantic import BaseModel, Field
 from myus.utils.enum.i18n import Country
@@ -77,8 +77,8 @@ class SettingMypageOut(BaseModel):
     following_count: int
     measurement_id: str
     plan: str
-    plan_started_at: date | None
-    plan_ends_at: date | None
+    plan_started_at: datetime | None
+    plan_ends_at: datetime | None
 
 
 class SettingCustomOut(BaseModel):
