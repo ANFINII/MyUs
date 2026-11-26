@@ -1,6 +1,6 @@
 import { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { UserMe } from 'types/internal/user'
+import { useUser } from 'components/hooks/useUser'
 import AvatarLink from 'components/parts/Avatar/Link'
 import Button from 'components/parts/Button'
 import TextareaLine from 'components/parts/Input/Textarea/Line'
@@ -8,7 +8,6 @@ import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 
 interface Props {
-  user: UserMe
   count: number
   loading?: boolean
   value?: string
@@ -17,9 +16,10 @@ interface Props {
 }
 
 export default function CommentInput(props: Props): React.JSX.Element {
-  const { user, count, loading, value, onChange, onClick } = props
+  const { count, loading, value, onChange, onClick } = props
 
   const { t } = useTranslation()
+  const { user } = useUser()
 
   const handleSubmit = () => {
     if (loading || !value?.trim()) return

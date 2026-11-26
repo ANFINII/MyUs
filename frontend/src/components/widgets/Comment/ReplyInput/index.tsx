@@ -1,6 +1,6 @@
 import { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { UserMe } from 'types/internal/user'
+import { useUser } from 'components/hooks/useUser'
 import AvatarLink from 'components/parts/Avatar/Link'
 import Button from 'components/parts/Button'
 import TextareaLine from 'components/parts/Input/Textarea/Line'
@@ -8,7 +8,6 @@ import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 
 interface Props {
-  user: UserMe
   value: string
   open: boolean
   loading?: boolean
@@ -18,9 +17,10 @@ interface Props {
 }
 
 export default function ReplyInput(props: Props): React.JSX.Element {
-  const { user, value, open, loading, onChange, onSubmit, onCancel } = props
+  const { value, open, loading, onChange, onSubmit, onCancel } = props
 
   const { t } = useTranslation()
+  const { user } = useUser()
 
   const handleSubmit = () => {
     if (loading || value.trim() === '') return

@@ -280,7 +280,6 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                       messageAreaRef={messageAreaRef}
                       messages={messages}
                       message={message}
-                      user={user}
                       isDisabled={isDisabled}
                       onThread={handleThread}
                       onChange={handleMessage}
@@ -296,7 +295,6 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                 selectedMessage={selectedMessage}
                 replies={selectedMessage ? (replies[selectedMessage.ulid] ?? []) : []}
                 reply={reply}
-                user={user}
                 isDisabled={isDisabled}
                 onClose={() => handleThread()}
                 onResize={handleThreadResize}
@@ -308,7 +306,6 @@ export default function ChatDetail(props: Props): React.JSX.Element {
             </div>
             <SectionContent
               detail={headerDetail}
-              user={user}
               series={series}
               subscribeCount={subscribeCount}
               isContent={isContent}
