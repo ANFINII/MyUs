@@ -13,6 +13,7 @@ class NotificationType(str, Enum):
     REPLY = "Reply"
     VIEWS = "Views"
     EXTEND = "Extend"
+    DERIVE = "Derive"
 
 
 class NotificationTypeNo(int, Enum):
@@ -27,6 +28,7 @@ class NotificationTypeNo(int, Enum):
     REPLY = 9
     VIEWS = 10
     EXTEND = 11
+    DERIVE = 12
 
 
 class NotificationObjectType(str, Enum):

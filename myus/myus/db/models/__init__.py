@@ -8,6 +8,7 @@ from .message import *
 from .notification import *
 from .payment import *
 from .playlist import *
+from .relation import *
 from .series import *
 from .subscribe import *
 from .user import *

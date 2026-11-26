@@ -28,6 +28,7 @@ from myus.adapter.outbound.db.payment.seller.repository import PaymentSellerRepo
 from myus.adapter.outbound.db.payment.subscription.repository import SubscriptionRepository
 from myus.adapter.outbound.db.payment.transaction.repository import TransactionRepository
 from myus.adapter.outbound.db.playlist.repository import PlaylistRepository
+from myus.adapter.outbound.db.relation.repository import RelationRepository
 from myus.adapter.outbound.db.search_tag.repository import SearchTagRepository
 from myus.adapter.outbound.db.series.repository import SeriesRepository
 from myus.adapter.outbound.db.subscribe.repository import SubscribeRepository
@@ -64,6 +65,7 @@ from myus.domain.payment.subscription.event import SUBSCRIPTION_EVENT_CLASSES
 from myus.domain.payment.subscription.interface import SubscriptionInterface
 from myus.domain.payment.transaction.interface import TransactionInterface
 from myus.domain.playlist.interface import PlaylistInterface
+from myus.domain.relation.interface import RelationInterface
 from myus.domain.search_tag.interface import SearchTagInterface
 from myus.domain.series.interface import SeriesInterface
 from myus.domain.subscribe.interface import SubscribeInterface
@@ -149,6 +151,12 @@ class SeriesModule(Module):
     @provider
     def provide_series_repository(self) -> SeriesInterface:
         return SeriesRepository()
+
+
+class RelationModule(Module):
+    @provider
+    def provide_relation_repository(self) -> RelationInterface:
+        return RelationRepository()
 
 
 class SearchTagModule(Module):
