@@ -61,7 +61,7 @@ export interface PictureIn extends MediaIn {
 }
 
 export interface ChatIn extends MediaIn {
-  period?: string
+  endsOn?: string
 }
 
 export interface MediaUpdateIn {
@@ -120,8 +120,8 @@ export interface PictureUpdateIn extends MediaUpdateIn {
 
 export interface ChatUpdateIn extends MediaUpdateIn {
   price: number
-  period?: string
-  salePeriod?: string
+  endsOn?: string
+  saleEndsOn?: string
 }
 
 export interface MediaReadIn {

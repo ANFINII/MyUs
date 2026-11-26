@@ -47,8 +47,8 @@ export default function ChatCreate(props: Props): React.JSX.Element {
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handlePeriod = (period: string) => setValues({ ...values, period })
-  const handlePeriodClear = () => setValues({ ...values, period: undefined })
+  const handleEndsOn = (endsOn: string) => setValues({ ...values, endsOn })
+  const handleEndsOnClear = () => setValues({ ...values, endsOn: undefined })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: datetimeISO(publishedAt) })
 
@@ -82,7 +82,7 @@ export default function ChatCreate(props: Props): React.JSX.Element {
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" className={style.content} required error={error} onChange={handleText} />
-          <DatePicker label={t('manage.form.period')} name="period" value={values.period} onChange={handlePeriod} onClear={handlePeriodClear} />
+          <DatePicker label={t('manage.form.period')} name="endsOn" value={values.endsOn} onChange={handleEndsOn} onClear={handleEndsOnClear} />
         </VStack>
       </form>
     </Main>

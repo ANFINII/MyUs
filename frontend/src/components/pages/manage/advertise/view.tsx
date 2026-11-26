@@ -9,6 +9,7 @@ import { postPaymentAdvertiseCheckout } from 'api/internal/payment'
 import { AdvertiseStatus, AdvertiseType, FetchError } from 'utils/constants/enum'
 import { isAdvertiseRunning } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
+import { datetimeLocal } from 'utils/functions/datetime'
 import { formatPrice } from 'utils/functions/price'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
@@ -135,11 +136,11 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
       cell: (a) => a.read,
     },
     {
-      key: 'period',
+      key: 'endsOn',
       header: t('manage.table.displayPeriod'),
       align: 'center',
       className: style.normal,
-      cell: (a) => a.period ?? '-',
+      cell: (a) => (a.endsOn ? datetimeLocal(a.endsOn).slice(0, 10) : '-'),
     },
     {
       key: 'status',

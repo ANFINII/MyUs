@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 from pydantic import BaseModel
 from myus.utils.enum.media import EncodeStatus
 from ..channel import ChannelOut
@@ -125,8 +125,8 @@ class PictureOut(MediaOut):
 class ChatOut(MediaOut):
     thread: int
     joined: int
-    period: datetime | None
-    sale_period: datetime | None
+    ends_on: date | None
+    sale_ends_on: date | None
     product: ProductOut | None
 
 
@@ -220,8 +220,8 @@ class ChatDetailOut(MediaDetailOut):
     thread: int
     joined: int
     is_purchased: bool
-    period: datetime | None
-    sale_period: datetime | None
+    ends_on: date | None
+    sale_ends_on: date | None
     expires_at: datetime | None
     messages: list[MessageOut]
     product: ProductOut | None

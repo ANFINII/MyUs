@@ -1042,7 +1042,7 @@ def update_manage_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[
 
     published_at = published_at_ret.ok_value
 
-    if input.period is not None and timezone.localdate(published_at) > input.period:
+    if input.ends_on is not None and timezone.localdate(published_at) > input.ends_on:
         return Result.err(ValidationError("error.publishedAtAfterPeriod"))
 
     product_ret = get_product_data(ProductType.CHAT, obj.id)
@@ -1062,17 +1062,17 @@ def update_manage_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[
         log.warning("purchased", ulid=ulid, user_id=user_id)
         return Result.err(ValidationError("error.saleStopPurchased"))
 
-    sale_period = input.sale_period if input.price > 0 else None
-    if input.price > 0 and input.period is not None and sale_period is None:
+    sale_ends_on = input.sale_ends_on if input.price > 0 else None
+    if input.price > 0 and input.ends_on is not None and sale_ends_on is None:
         return Result.err(ValidationError("error.salePeriodRequired"))
 
-    is_sale_period_shortened = sale_period is not None and (obj.sale_period is None or sale_period < obj.sale_period)
+    is_sale_period_shortened = sale_ends_on is not None and (obj.sale_ends_on is None or sale_ends_on < obj.sale_ends_on)
     if len(purchase_ids) > 0 and is_sale_period_shortened:
         log.warning("purchased", ulid=ulid, user_id=user_id)
         return Result.err(ValidationError("error.salePeriodShortened"))
 
-    is_period_extended = obj.period is not None and input.period is not None and input.period > obj.period
-    if len(purchase_ids) > 0 and input.period != obj.period and not is_period_extended:
+    is_period_extended = obj.ends_on is not None and input.ends_on is not None and input.ends_on > obj.ends_on
+    if len(purchase_ids) > 0 and input.ends_on != obj.ends_on and not is_period_extended:
         log.warning("purchased", ulid=ulid, user_id=user_id)
         return Result.err(ValidationError("error.periodShortened"))
 
@@ -1103,14 +1103,14 @@ def update_manage_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[
             price=Money(amount=input.price, currency=currency),
         )
 
-    update_data = replace(obj, title=input.title, content=input.content, period=input.period, sale_period=sale_period, is_published=input.is_published, published_at=published_at)
+    update_data = replace(obj, title=input.title, content=input.content, ends_on=input.ends_on, sale_ends_on=sale_ends_on, is_published=input.is_published, published_at=published_at)
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)
 
     category_data = category_data_ret.ok_value
 
-    extend_period = obj.period if len(purchase_ids) > 0 and is_period_extended else None
+    extend_period = obj.ends_on if len(purchase_ids) > 0 and is_period_extended else None
     save_ret = atomic_result(lambda: save_chat_data(update_data, category_data, save_product, extend_period))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)

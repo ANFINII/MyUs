@@ -37,9 +37,9 @@ export const picturePriceError = (price: number): string => {
   return ''
 }
 
-export const chatPriceError = (price: number, period?: string, salePeriod?: string): string => {
+export const chatPriceError = (price: number, endsOn?: string, saleEndsOn?: string): string => {
   if (price < CHAT_PRICE_MIN || price > CHAT_PRICE_MAX) return 'error.chatPriceRange'
-  if (period && !salePeriod) return 'error.salePeriodRequired'
-  if (period && salePeriod && salePeriod >= period) return 'error.salePeriodAfterPeriod'
+  if (endsOn && !saleEndsOn) return 'error.salePeriodRequired'
+  if (endsOn && saleEndsOn && saleEndsOn >= endsOn) return 'error.salePeriodAfterPeriod'
   return ''
 }

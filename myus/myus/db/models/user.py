@@ -71,7 +71,7 @@ class UserProfile(models.Model):
     user         = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile")
     last_name    = models.CharField(max_length=50)
     first_name   = models.CharField(max_length=50)
-    birthday     = models.DateField()
+    born_on      = models.DateField()
     gender       = models.CharField(choices=GENDER_CHOICES, max_length=6)
     phone        = models.CharField(validators=[phone_no], max_length=15, blank=True)
     country      = models.CharField(max_length=255, choices=COUNTRY_CHOICES)

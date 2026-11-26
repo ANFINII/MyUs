@@ -12,8 +12,8 @@ class ChatData:
     content: str
     read: int
     like: int
-    period: date | None
-    sale_period: date | None
+    ends_on: date | None
+    sale_ends_on: date | None
     thread_count: int
     joined_count: int
     category_ulid: str

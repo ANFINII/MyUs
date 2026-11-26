@@ -60,7 +60,7 @@ class Advertise(models.Model):
     price          = models.IntegerField()
     currency       = models.CharField(choices=CURRENCY_CHOICES, max_length=3)
     regions        = models.JSONField()
-    period         = models.DateField(blank=True, null=True)
+    ends_on        = models.DateField(blank=True, null=True)
     is_published   = models.BooleanField()
     created_at     = models.DateTimeField(auto_now_add=True)
     updated_at     = models.DateTimeField(auto_now=True)

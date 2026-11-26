@@ -24,7 +24,7 @@ class FilterOption:
     search: str = ""
     advertise_type: AdvertiseType | None = None
     status: AdvertiseStatus | None = None
-    period: date | None = None
+    ends_on: date | None = None
 
 
 @dataclass(frozen=True, slots=True)

@@ -7,7 +7,7 @@ def validate(obj: ChatData) -> Result[None, ValidationError]:
     if len(obj.title) > MEDIA_TITLE_MAX:
         return Result.err(ValidationError("error.titleLength"))
 
-    if obj.period is not None and obj.sale_period is not None and obj.sale_period >= obj.period:
+    if obj.ends_on is not None and obj.sale_ends_on is not None and obj.sale_ends_on >= obj.ends_on:
         return Result.err(ValidationError("error.salePeriodAfterPeriod"))
 
     return Result.ok(None)

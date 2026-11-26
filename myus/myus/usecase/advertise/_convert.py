@@ -34,14 +34,14 @@ def save_read_data(advertise_id: int, read: int, ip_address: str) -> Result[int,
 def is_active(ad: AdvertiseData, today: date) -> bool:
     if ad.type != AdvertiseType.ONE:
         return False
-    if ad.period is None:
+    if ad.ends_on is None:
         return True
-    return ad.period >= today
+    return ad.ends_on >= today
 
 
 def advertise_pace(ad: AdvertiseData, today: date) -> float:
     weekly = max(ad.price.amount / max(ad.weeks, 1), 1)
-    days = advertise_used_days(ad.weeks, ad.period, today) if ad.period is not None and ad.weeks > 0 else 1
+    days = advertise_used_days(ad.weeks, ad.ends_on, today) if ad.ends_on is not None and ad.weeks > 0 else 1
     return ad.impression / (weekly * days)
 
 

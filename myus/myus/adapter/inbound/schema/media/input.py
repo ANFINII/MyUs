@@ -85,7 +85,7 @@ class ChatIn(BaseModel):
     published_at: datetime
     title: Title
     content: str
-    period: date | None
+    ends_on: date | None
 
 
 class VideoUpdateIn(BaseModel):
@@ -150,8 +150,8 @@ class ChatUpdateIn(BaseModel):
     title: Title
     content: str
     price: int
-    period: date | None
-    sale_period: date | None
+    ends_on: date | None
+    sale_ends_on: date | None
     is_published: bool
     published_at: datetime
 

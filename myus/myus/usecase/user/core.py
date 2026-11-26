@@ -84,7 +84,7 @@ def update_profile(user_id: int, input: SettingProfileDTO, avatar_file: Uploaded
         last_name=input.last_name,
         first_name=input.first_name,
         gender=input.gender,
-        birthday=datetime.date(year=input.year, month=input.month, day=input.day),
+        born_on=datetime.date(year=input.year, month=input.month, day=input.day),
         phone=input.phone,
         country=input.country,
         postal_code=input.postal_code,

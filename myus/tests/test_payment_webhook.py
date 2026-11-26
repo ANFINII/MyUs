@@ -105,7 +105,7 @@ def make_product(seller: User, product_type: ProductType) -> Product:
 
 def make_chat_product(seller: User, period: date | None) -> Product:
     channel = Channel.objects.create(owner=seller, name="channel", is_default=False)
-    chat = Chat.objects.create(channel=channel, title="チャット", content="チャット", period=period, is_published=True, published_at=datetime.now(timezone.utc))
+    chat = Chat.objects.create(channel=channel, title="チャット", content="チャット", ends_on=period, is_published=True, published_at=datetime.now(timezone.utc))
     created = Product.objects.create(seller=seller, product_type=ProductType.CHAT, object_id=chat.id, price=500, currency=Currency.JPY)
     product: Product = Product.objects.get(id=created.id)
     return product
@@ -504,7 +504,7 @@ def test_advertise_payment_starts_period(make_user: Callable[[str], User]) -> No
 
     advertise.refresh_from_db()
     assert advertise.status == AdvertiseStatus.ACTIVE
-    assert advertise.period == date(2026, 10, 14)
+    assert advertise.ends_on == date(2026, 10, 14)
     assert ledger(LedgerEntryType.SALE) == [("txn_a1", 600, 54)]
     assert transaction_status("pi_a1") == PaymentStatus.CAPTURED
 
@@ -519,7 +519,7 @@ def test_advertise_replay_keeps_period(make_user: Callable[[str], User]) -> None
 
     assert ret.is_ok, ret
     advertise.refresh_from_db()
-    assert advertise.period == date(2026, 10, 14)
+    assert advertise.ends_on == date(2026, 10, 14)
     assert ledger(LedgerEntryType.SALE) == [("txn_a1", 600, 54)]
 
 

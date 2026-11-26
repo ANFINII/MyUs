@@ -354,7 +354,7 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 #### Purchase
 - 誰がどの `Product` を、どの取引で買ったか。`Product` に FK（PROTECT）を張る。取引で一意。`checkout.session.completed` の反映で作り、返金されたら消す
 - 使える期限（`expires_at`）が空なら、買ったものはずっと使える。期限を入れるのは、期限つきで売る物だけで、今は有料チャットだけ
-- 有料チャットの期限は、webhook で購入を作るときに `get_purchase_expires_at_data` で決める。チャットに期間 `period` があれば、その日の終わり、つまり次の日の0時。期間が無ければ、支払った日時から30日 `CHAT_PURCHASE_DAYS`
+- 有料チャットの期限は、webhook で購入を作るときに `get_purchase_expires_at_data` で決める。チャットに期間の終わり `ends_on` があれば、その日の終わり、つまり次の日の0時。期間が無ければ、支払った日時から30日 `CHAT_PURCHASE_DAYS`
 - 同じ人が同じ商品を何度も買える。期限が切れたら買い直せる。webhook の二重の反映は、取引ごとに1つの購入で防ぐ
 - その人が今使えるかを確かめるとき（`get_purchase_ids_data` に `user_id` を渡したとき）は、期限が切れていない購入だけを見る。販売をやめる・削除するときの「買った人がいるか」は、期限に関係なく、一度でも買われていれば止める
 
@@ -363,13 +363,13 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 - 有料チャット。チャットへの参加を有料コンテンツとして売る。値段を付けると `Product` を作り、行があれば有料。チャットに有料の印のカラムは持たない
   - 付けられるのは Standard 以上のプランで、売り手の口座の登録が済んでいる人だけ。売れる人の条件と通貨の決め方は漫画と同じ。値段は作成のあと、編集画面で付ける
   - 値段は 500〜50,000。ドルは 5.00〜500.00。範囲の外は `error.chatPriceRange`。Standard で付けられるのは 10,000 まで。超える値段は Premium 以上のプラン `Plan.is_high_price` だけで、足りなければ `error.highPricePlanRequired`
-  - 販売の締め切り `sale_period` は投稿者が決める。期間 `period` があるときは必須で `error.salePeriodRequired`、期間より前の日にする。期間より前かは `domain/media/chat/validation.py` が確かめる。締め切りを過ぎると買えない `error.saleClosed`
+  - 販売の締め切り `sale_ends_on` は投稿者が決める。期間の終わり `ends_on` があるときは必須で `error.salePeriodRequired`、期間より前の日にする。期間より前かは `domain/media/chat/validation.py` が確かめる。締め切りを過ぎると買えない `error.saleClosed`
   - 買った人は、期間の終わりまで参加できる。期間が無ければ、買ってから30日。期限が切れたら買い直せる。期限は `Purchase.expires_at` に持つ
   - 購入した人がいるときは、販売をやめることも、販売の締め切りを早めることも、チャットを削除することもできない。`error.saleStopPurchased`・`error.salePeriodShortened`・`error.deletePurchased`
   - 購入した人がいるときは、期間は延ばすことしかできない。早める・外す・期間の無いチャットに付けるのは `error.periodShortened`。期間の無いチャットの購入は買ってから30日なので、延長は無い
   - 期間を延ばすと、前の期間の終わりを期限にしている購入の `expires_at` を、新しい期間の終わりまで延ばす。チャットの保存と同じトランザクションで行う `extend_chat_purchase_data`。延びた人には、投稿者から通知 `Extend` を送る。通知設定はチャットの通知 `is_chat` に従う
   - 参加できるのは、期限内の購入がある人と投稿者だけ。判定は `get_chat_joinable_data`。読む・書き込む・WebSocket でつなぐのすべてで確かめる
-    - 詳細 `GET /media/chat/{ulid}` は、`product`・`is_purchased`・`sale_period` と、買った人には参加できる期限 `expires_at` を返す。期限はチャットの詳細の欄に出す。参加できない人には、題名・説明など外側だけ返し、`messages` を空にする
+    - 詳細 `GET /media/chat/{ulid}` は、`product`・`is_purchased`・`sale_ends_on` と、買った人には参加できる期限 `expires_at` を返す。期限はチャットの詳細の欄に出す。参加できない人には、題名・説明など外側だけ返し、`messages` を空にする
     - スレッドの返信 `GET /message/{message_ulid}`・メッセージの作成・編集は、参加できない人には `error.chatNotPurchased` を返す。自分のメッセージの削除は、期限が切れてもできる
     - WebSocket `ws/chat/detail/<ulid>` は、Cookie の `access_token` でユーザーを確かめ、参加できない人の接続を閉じる
   - 詳細画面では、参加できない人にはメッセージの欄の代わりに購入の枠 `widgets/Paywall` を出し、WebSocket につながない。販売の締め切りがあれば枠に出す。締め切りを過ぎたら、購入のボタンの代わりに「販売は終わりました」と出す。締め切りの日は、日付をそのまま取り出して今日の日付と比べ、見る人の時差でずれないようにする
@@ -543,7 +543,7 @@ flowchart TB
 | イベントの形 | 保存した JSON スキーマと比べ、過去のイベントを読めなくなる変更を検査する |
 
 #### 通貨
-- 円とドルに対応する。ユーザーの国/地域（`Profile.country`）で決め、日本は円、それ以外はドル（`utils/functions/map.py` の `country_currency`）
+- 円とドルに対応する。ユーザーの国/地域（`UserProfile.country`）で決め、日本は円、それ以外はドル（`utils/functions/map.py` の `country_currency`）
 - 契約中は契約の通貨を使う。国/地域を変えても、契約中のプランの請求の通貨は変わらない。契約が無ければ国/地域で決める
 - 値段は `domain/payment/plan.py` の `Plan.prices`（通貨ごとの `Money`。金額は最小単位で、$4.00 は 400）。FE は `GET /payment/plans` から受け取り、値段を直書きしない
 - ドルの値段は、円の値段を為替で換算してきりのよい額にそろえた決まった値（550円 → $4.00・1,100円 → $8.00・1,650円 → $12.00・3,300円 → $24.00）。為替が大きく動いたら見直す。Stripe の Price の金額を変えても、契約中の人の金額は変わらず、新しく契約する人から変わる。Stripe の Adaptive Pricing（請求のたびに為替で換算）は、値段が毎月変わり、画面に正確な金額を出せないので使わない

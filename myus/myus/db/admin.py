@@ -296,7 +296,7 @@ class BlogAdmin(ImportExportModelAdmin):
 
 @admin.register(Chat)
 class ChatAdmin(ImportExportModelAdmin):
-    list_display = ("id", "channel", "title", "read", "total_like", "thread_count", "joined_count", "period", "is_published", "created_at", "updated_at")
+    list_display = ("id", "channel", "title", "read", "total_like", "thread_count", "joined_count", "ends_on", "is_published", "created_at", "updated_at")
     list_select_related = ("channel",)
     search_fields = ("title", "channel__owner__nickname", "created_at")
     ordering = ("channel", "-created_at")
@@ -306,7 +306,7 @@ class ChatAdmin(ImportExportModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "title", "content", "like", "read", "period", "sale_period", "is_published", "published_at")}),
+        ("編集項目", {"fields": ("channel", "title", "content", "like", "read", "ends_on", "sale_ends_on", "is_published", "published_at")}),
         ("確認項目", {"fields": ("total_like", "thread_count", "joined_count", "created_at", "updated_at")})
     ]
 
@@ -348,7 +348,7 @@ class NotificationAdmin(ImportExportModelAdmin):
 
 @admin.register(Advertise)
 class AdvertiseAdmin(ImportExportModelAdmin):
-    list_display = ("id", "author", "title", "url", "read", "impression", "type", "status", "period", "is_published", "created_at", "updated_at")
+    list_display = ("id", "author", "title", "url", "read", "impression", "type", "status", "ends_on", "is_published", "created_at", "updated_at")
     list_select_related = ("author",)
     search_fields = ("title", "author__nickname", "created_at")
     ordering = ("author", "created_at")
@@ -356,7 +356,7 @@ class AdvertiseAdmin(ImportExportModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("author", "title", "url", "content", "image", "video", "type", "status", "format", "weeks", "price", "currency", "regions", "period", "is_published")}),
+        ("編集項目", {"fields": ("author", "title", "url", "content", "image", "video", "type", "status", "format", "weeks", "price", "currency", "regions", "ends_on", "is_published")}),
         ("確認項目", {"fields": ("read", "impression", "created_at", "updated_at")})
     ]
 

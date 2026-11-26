@@ -186,7 +186,7 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             last_name=input.last_name,
             first_name=input.first_name,
             gender=input.gender,
-            birthday=date(year=input.year, month=input.month, day=input.day),
+            born_on=date(year=input.year, month=input.month, day=input.day),
             phone="",
             country=input.country,
             postal_code="",

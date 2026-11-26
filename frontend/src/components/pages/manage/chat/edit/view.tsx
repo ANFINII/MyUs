@@ -36,7 +36,7 @@ interface Props {
 
 export default function ManageChatEdit(props: Props): React.JSX.Element {
   const { channels, categories, seller, data } = props
-  const { categoryUlid, title, content, isPublished, publishedAt, period, salePeriod } = data
+  const { categoryUlid, title, content, isPublished, publishedAt, endsOn, saleEndsOn } = data
   const price = data.product?.price.amount ?? 0
   const currency = data.product?.price.currency ?? seller.currency
 
@@ -54,8 +54,8 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
     price,
     isPublished,
     publishedAt: datetimeISO(publishedAt),
-    period: period && datetimeLocal(period).slice(0, 10),
-    salePeriod: salePeriod && datetimeLocal(salePeriod).slice(0, 10),
+    endsOn: endsOn && datetimeLocal(endsOn).slice(0, 10),
+    saleEndsOn: saleEndsOn && datetimeLocal(saleEndsOn).slice(0, 10),
   })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
@@ -66,24 +66,24 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handlePeriod = (period: string) => setValues({ ...values, period })
-  const handlePeriodClear = () => setValues({ ...values, period: undefined })
+  const handleEndsOn = (endsOn: string) => setValues({ ...values, endsOn })
+  const handleEndsOnClear = () => setValues({ ...values, endsOn: undefined })
   const handleSale = () => setIsSale(!isSale)
   const handlePrice = (price: number) => setValues({ ...values, price })
-  const handleSalePeriod = (salePeriod: string) => setValues({ ...values, salePeriod })
-  const handleSalePeriodClear = () => setValues({ ...values, salePeriod: undefined })
+  const handleSaleEndsOn = (saleEndsOn: string) => setValues({ ...values, saleEndsOn })
+  const handleSaleEndsOnClear = () => setValues({ ...values, saleEndsOn: undefined })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: datetimeISO(publishedAt) })
 
   const handleForm = async () => {
     const { categoryUlid, title, content } = values
     if (!validate({ categoryUlid, title, content })) return
-    const priceError = isSale ? chatPriceError(values.price, values.period, values.salePeriod) : ''
+    const priceError = isSale ? chatPriceError(values.price, values.endsOn, values.saleEndsOn) : ''
     if (priceError !== '') {
       handleToast(priceError, true)
       return
     }
-    const request = isSale ? values : { ...values, price: 0, salePeriod: undefined }
+    const request = isSale ? values : { ...values, price: 0, saleEndsOn: undefined }
     handleLoading(true)
     const ret = await putManageChat(data.ulid, request)
     handleLoading(false)
@@ -111,7 +111,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} value={values.title} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" className={style.content} value={values.content} required error={error} onChange={handleText} />
-          <DatePicker label={t('manage.form.period')} name="period" value={values.period} onChange={handlePeriod} onClear={handlePeriodClear} />
+          <DatePicker label={t('manage.form.period')} name="endsOn" value={values.endsOn} onChange={handleEndsOn} onClear={handleEndsOnClear} />
           <SaleInput
             isSale={isSale}
             price={values.price}
@@ -121,7 +121,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
             onSale={handleSale}
             onPrice={handlePrice}
           >
-            <DatePicker label={t('manage.form.salePeriod')} name="salePeriod" value={values.salePeriod} maxDate={values.period} onChange={handleSalePeriod} onClear={handleSalePeriodClear} />
+            <DatePicker label={t('manage.form.salePeriod')} name="saleEndsOn" value={values.saleEndsOn} maxDate={values.endsOn} onChange={handleSaleEndsOn} onClear={handleSaleEndsOnClear} />
           </SaleInput>
         </VStack>
       </form>

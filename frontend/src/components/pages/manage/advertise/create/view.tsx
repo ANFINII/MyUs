@@ -41,7 +41,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const [values, setValues] = useState<AdvertiseIn>({ title: '', url: '', content: '', isPublished: true, type: isOneLimit ? AdvertiseType.All : AdvertiseType.One, weeks: ADVERTISE_PRICE_PARAMS.weeks, regions: ADVERTISE_PRICE_PARAMS.regions, period: '' })
+  const [values, setValues] = useState<AdvertiseIn>({ title: '', url: '', content: '', isPublished: true, type: isOneLimit ? AdvertiseType.All : AdvertiseType.One, weeks: ADVERTISE_PRICE_PARAMS.weeks, regions: ADVERTISE_PRICE_PARAMS.regions, endsOn: '' })
   const [format, setFormat] = useState<AdvertiseFormat>(AdvertiseFormat.Image)
   const [duration, setDuration] = useState<number>(0)
   const [estimate, setEstimate] = useState<AdvertisePrice>(price)
@@ -63,7 +63,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handlePeriod = (period: string) => setValues({ ...values, period })
+  const handleEndsOn = (endsOn: string) => setValues({ ...values, endsOn })
   const handleImage = (file: File) => setValues({ ...values, image: file })
 
   const handleType = async (type: AdvertiseType) => {
@@ -92,14 +92,14 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   }
 
   const handleForm = async () => {
-    const { title, url, content, image, period } = values
-    if (!validate(isAll ? { title, url, content, image } : { title, url, content, image, period })) return
+    const { title, url, content, image, endsOn } = values
+    if (!validate(isAll ? { title, url, content, image } : { title, url, content, image, endsOn })) return
     if (isVideoLong) {
       handleToast('error.advertiseVideoLength', true)
       return
     }
     handleLoading(true)
-    const ret = await postAdvertiseCreate({ ...values, period: isAll ? undefined : period })
+    const ret = await postAdvertiseCreate({ ...values, endsOn: isAll ? undefined : endsOn })
     if (ret.isErr()) {
       handleLoading(false)
       handleToast(errorMessage(ret.error, FetchError.Post), true)
@@ -152,7 +152,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
               />
             </>
           ) : (
-            <DatePicker label={t('manage.form.period')} name="period" value={values.period ?? ''} required error={error} onChange={handlePeriod} />
+            <DatePicker label={t('manage.form.period')} name="endsOn" value={values.endsOn ?? ''} required error={error} onChange={handleEndsOn} />
           )}
         </VStack>
       </form>

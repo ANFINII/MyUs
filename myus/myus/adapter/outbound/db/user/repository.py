@@ -14,7 +14,7 @@ from ..common import get_save_new_ids, page_queryset, sort_ids
 
 USER_FIELDS = ["avatar", "username", "nickname", "email", "password", "is_active"]
 PROFILE_FIELDS = [
-    "last_name", "first_name", "birthday", "gender", "phone",
+    "last_name", "first_name", "born_on", "gender", "phone",
     "country", "postal_code", "prefecture", "city", "street",
 ]
 MYPAGE_FIELDS = ["banner", "email", "bio", "measurement_id"]

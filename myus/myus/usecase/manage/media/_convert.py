@@ -158,10 +158,10 @@ def save_chat_data(data: ChatData, category_data: CategoryData, product: Product
     if product_ret.is_err:
         return Result.err(product_ret.err_value)
 
-    if product is None or extend_period is None or data.period is None:
+    if product is None or extend_period is None or data.ends_on is None:
         return Result.ok([])
 
-    extend_ret = extend_chat_purchase_data(product.id, extend_period, data.period)
+    extend_ret = extend_chat_purchase_data(product.id, extend_period, data.ends_on)
     if extend_ret.is_err:
         return Result.err(extend_ret.err_value)
 

@@ -10,6 +10,7 @@ import { getPaymentAdvertisePrice, postPaymentAdvertiseCancel, postPaymentAdvert
 import { AdvertiseFormat, AdvertiseStatus, AdvertiseType, Fetch, FetchError, Region } from 'utils/constants/enum'
 import { advertiseFormat, advertiseRefund, isAdvertiseVideoLong } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
+import { datetimeLocal } from 'utils/functions/datetime'
 import { videoDuration } from 'utils/functions/file'
 import { formatPrice } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
@@ -36,7 +37,7 @@ interface Props {
 
 export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const { data } = props
-  const { title, url, content, isPublished, type, status, format, weeks, regions, price, period } = data
+  const { title, url, content, isPublished, type, status, format, weeks, regions, price, endsOn } = data
 
   const router = useRouter()
   const queryClient = useQueryClient()
@@ -44,7 +45,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const [values, setValues] = useState<AdvertiseUpdateIn>({ title, url, content, isPublished, regions, period: period ?? '' })
+  const [values, setValues] = useState<AdvertiseUpdateIn>({ title, url, content, isPublished, regions, endsOn: endsOn ? datetimeLocal(endsOn).slice(0, 10) : '' })
   const [isVideoLong, setIsVideoLong] = useState<boolean>(false)
   const [estimateFormat, setEstimateFormat] = useState<AdvertiseFormat>(format)
   const [estimate, setEstimate] = useState<Money>(price)
@@ -59,7 +60,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handlePeriod = (period: string) => setValues({ ...values, period })
+  const handleEndsOn = (endsOn: string) => setValues({ ...values, endsOn })
   const handleImage = (file: File) => setValues({ ...values, image: file })
 
   const handlePrice = async (format: AdvertiseFormat, regions: Region[]) => {
@@ -88,13 +89,13 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   }
 
   const handleSave = async (): Promise<boolean> => {
-    const { title, url, content, period } = values
-    if (!validate(isAll ? { title, url, content } : { title, url, content, period })) return false
+    const { title, url, content, endsOn } = values
+    if (!validate(isAll ? { title, url, content } : { title, url, content, endsOn })) return false
     if (isVideoLong) {
       handleToast('error.advertiseVideoLength', true)
       return false
     }
-    const ret = await putManageAdvertise(data.ulid, { ...values, period: isAll ? undefined : period })
+    const ret = await putManageAdvertise(data.ulid, { ...values, endsOn: isAll ? undefined : endsOn })
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Put), true)
       return false
@@ -170,7 +171,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
               />
             </>
           ) : (
-            <DatePicker label={t('manage.form.displayPeriod')} name="period" value={values.period ?? ''} required error={error} onChange={handlePeriod} />
+            <DatePicker label={t('manage.form.displayPeriod')} name="endsOn" value={values.endsOn ?? ''} required error={error} onChange={handleEndsOn} />
           )}
         </VStack>
       </form>

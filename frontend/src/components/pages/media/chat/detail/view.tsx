@@ -52,7 +52,7 @@ interface Props {
 export default function ChatDetail(props: Props): React.JSX.Element {
   const { data, threadUlid } = props
   const { detail, list, series } = data
-  const { isPurchased, salePeriod, product } = detail
+  const { isPurchased, saleEndsOn, product } = detail
 
   const initFormState = {
     messages: detail.messages,
@@ -85,11 +85,11 @@ export default function ChatDetail(props: Props): React.JSX.Element {
 
   const { messages, replies, message, reply, selectedUlid, joined, thread, likeCount, subscribeCount, isLike, isSubscribe, hashtags } = formState
   const selectedMessage = messages.find((m) => m.ulid === selectedUlid) ?? null
-  const isPeriod = !!detail.period && new Date(detail.period) < new Date()
+  const isPeriod = !!detail.endsOn && datetimeLocal(detail.endsOn).slice(0, 10) <= datetimeLocal('day')
   const isDisabled = isPeriod || !user.isActive
   const isOwner = user.isActive && user.ulid === detail.channel.ownerUlid
   const isLocked = !!product && !isOwner && !isPurchased
-  const isSaleClosed = !!salePeriod && new Date(salePeriod).toISOString().slice(0, 10) < datetimeLocal(new Date()).slice(0, 10)
+  const isSaleClosed = !!saleEndsOn && datetimeLocal(saleEndsOn).slice(0, 10) < datetimeLocal('day')
   const isFollowDisable = !user.isActive || user.ulid === detail.channel.ownerUlid
   const headerDetail = { ...detail, joined, thread, like: likeCount, hashtags, mediaUser: { ...detail.mediaUser, isLike, isSubscribe } }
 
@@ -270,7 +270,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                     <div className={style.paywall_area}>
                       <Paywall
                         title={t('media.chat.paywallTitle')}
-                        label={salePeriod && t('media.chat.salePeriod', { date: formatNumericDate(salePeriod) })}
+                        label={saleEndsOn && t('media.chat.salePeriod', { date: formatNumericDate(saleEndsOn) })}
                         notice={t('media.chat.paywallNotice')}
                         product={product}
                         isSaleClosed={isSaleClosed}

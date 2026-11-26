@@ -33,7 +33,7 @@ class ProfileData:
     last_name: str
     first_name: str
     gender: str
-    birthday: date
+    born_on: date
     phone: str
     country: Country
     postal_code: str
