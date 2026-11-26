@@ -1,16 +1,14 @@
 import { MouseEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { errorMessage } from 'lib/error'
 import { trackUserPageEvent } from 'lib/gtag'
 import { Advertise } from 'types/internal/advertise'
-import { Channel } from 'types/internal/channel'
+import { Channel, SubscribeOut } from 'types/internal/channel'
 import { Search } from 'types/internal/media/output'
 import { Playlist } from 'types/internal/playlist'
 import { ChannelSeries } from 'types/internal/series'
+import { FollowOut } from 'types/internal/user'
 import { UserPage, UserPageMedia } from 'types/internal/userpage'
-import { postSubscribeChannel } from 'api/internal/channel'
-import { postFollow } from 'api/internal/user'
-import { FetchError, MediaType, UserPageTab } from 'utils/constants/enum'
+import { MediaType, UserPageTab } from 'utils/constants/enum'
 import { mediaCount } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { useRouter } from 'components/hooks/useRouter'
@@ -34,8 +32,6 @@ import PlaylistCard from 'components/widgets/Card/Playlist'
 import SeriesCard from 'components/widgets/Card/Series'
 import FollowButton from 'components/widgets/FollowButton'
 import MediaDescription from 'components/widgets/Media/Description'
-import FollowDeleteModal from 'components/widgets/Modal/FollowDelete'
-import SubscribeDeleteModal from 'components/widgets/Modal/SubscribeDelete'
 import Empty from 'components/widgets/Status/Empty'
 import SubscribeButton from 'components/widgets/SubscribeButton'
 import style from './UserPage.module.scss'
@@ -59,8 +55,6 @@ export default function Userpage(props: Props): React.JSX.Element {
   const { user } = useUser()
   const { toast, handleToast } = useToast()
   const search = useSearch(mediaCount(media))
-  const [isFollowModal, setIsFollowModal] = useState<boolean>(false)
-  const [isSubscribeModal, setIsSubscribeModal] = useState<boolean>(false)
   const [isBioView, setIsBioView] = useState<boolean>(false)
   const [isDescriptionView, setIsDescriptionView] = useState<boolean>(false)
   const [isFollow, setIsFollow] = useState<boolean>(userPage.isFollow)
@@ -93,43 +87,21 @@ export default function Userpage(props: Props): React.JSX.Element {
     [UserPageTab.Advertise]: { ...search, count: advertises.length },
   }
 
-  const handleFollowModal = () => setIsFollowModal(!isFollowModal)
-
-  const handleSubscribeModal = () => setIsSubscribeModal(!isSubscribeModal)
-
   const handleBioView = () => setIsBioView(!isBioView)
 
   const handleDescriptionView = () => setIsDescriptionView(!isDescriptionView)
 
-  const handleFollow = async () => {
-    if (isFollow && !isFollowModal) {
-      handleFollowModal()
-      return
-    }
-    const ret = await postFollow({ ulid, isFollow: !isFollow })
-    if (ret.isErr()) {
-      handleToast(errorMessage(ret.error, FetchError.Post), true)
-      return
-    }
-    setIsFollow(ret.value.isFollow)
-    setFollowerCount(ret.value.followerCount)
-    trackUserPageEvent(ret.value.isFollow ? 'follow' : 'unfollow', { contentType: 'user', itemId: ulid })
-    if (isFollowModal) handleFollowModal()
+  const handleFollow = (data: FollowOut) => {
+    setIsFollow(data.isFollow)
+    setFollowerCount(data.followerCount)
+    trackUserPageEvent(data.isFollow ? 'follow' : 'unfollow', { contentType: 'user', itemId: ulid })
   }
 
-  const handleSubscribe = async () => {
+  const handleSubscribe = (data: SubscribeOut) => {
     if (!selectedChannel) return
-    const ret = await postSubscribeChannel({ channelUlid: selectedChannel.ulid, isSubscribe: !isSubscribe })
-    if (ret.isErr()) {
-      handleToast(errorMessage(ret.error, FetchError.Post), true)
-      return
-    }
-    const data = ret.value
     setSubscribeChannelUlids((prev) => (data.isSubscribe ? [...prev, selectedChannel.ulid] : prev.filter((u) => u !== selectedChannel.ulid)))
     setUserChannels((prev) => prev.map((c) => (c.ulid === selectedChannel.ulid ? { ...c, count: data.count } : c)))
     trackUserPageEvent(data.isSubscribe ? 'subscribe' : 'unsubscribe', { contentType: 'channel', itemId: selectedChannel.ulid })
-    if (isSubscribeModal) handleSubscribeModal()
-    handleToast(data.isSubscribe ? t('subscribe.subscribedToast') : t('subscribe.unsubscribedToast'), false)
   }
 
   const handleTab = (key: UserPageTab) => {
@@ -168,7 +140,16 @@ export default function Userpage(props: Props): React.JSX.Element {
             </div>
           </div>
           <span className={style.follow_button}>
-            <FollowButton isFollow={isFollow} disabled={isSelf || !user.isActive} onClick={handleFollow} />
+            <FollowButton
+              isFollow={isFollow}
+              disabled={isSelf || !user.isActive}
+              ulid={ulid}
+              avatar={avatar}
+              nickname={nickname}
+              followerCount={followerCount}
+              onFollow={handleFollow}
+              handleToast={handleToast}
+            />
           </span>
         </div>
 
@@ -218,7 +199,14 @@ export default function Userpage(props: Props): React.JSX.Element {
                     <span className={style.channel_count}>{t('media.userpage.subscriber', { count: selectedChannel.count })}</span>
                   </div>
                   <span className={style.subscribe_button}>
-                    <SubscribeButton isSubscribe={isSubscribe} disabled={isSelf || !user.isActive} onSubscribe={handleSubscribe} onModal={handleSubscribeModal} />
+                    <SubscribeButton
+                      isSubscribe={isSubscribe}
+                      disabled={isSelf || !user.isActive}
+                      count={selectedChannel.count}
+                      channel={selectedChannel}
+                      onSubscribe={handleSubscribe}
+                      handleToast={handleToast}
+                    />
                   </span>
                 </div>
               )}
@@ -263,10 +251,6 @@ export default function Userpage(props: Props): React.JSX.Element {
             </VStack>
           ))}
       </div>
-      <FollowDeleteModal open={isFollowModal} onClose={handleFollowModal} onAction={handleFollow} avatar={avatar} ulid={ulid} nickname={nickname} followerCount={followerCount} />
-      {selectedChannel && (
-        <SubscribeDeleteModal open={isSubscribeModal} onClose={handleSubscribeModal} onAction={handleSubscribe} channel={selectedChannel} followerCount={selectedChannel.count} />
-      )}
     </Main>
   )
 }

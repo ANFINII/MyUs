@@ -1,10 +1,9 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Channel, SubscribeIn } from 'types/internal/channel'
+import { Channel, SubscribeOut } from 'types/internal/channel'
 import { Comment, CommnetIn } from 'types/internal/comment'
 import { Hashtag, MediaUser } from 'types/internal/media/output'
 import { LikeMediaIn } from 'types/internal/user'
-import { postSubscribeChannel } from 'api/internal/channel'
 import { postComment } from 'api/internal/comment'
 import { postLikeMedia } from 'api/internal/user'
 import { FetchError, MediaPath } from 'utils/constants/enum'
@@ -25,7 +24,6 @@ import CommentContent from 'components/widgets/Comment/Content'
 import CommentInput from 'components/widgets/Comment/Input'
 import MediaDescription from 'components/widgets/Media/Description'
 import Hashtags from 'components/widgets/Media/Hashtags'
-import SubscribeDeleteModal from 'components/widgets/Modal/SubscribeDelete'
 import ProfileInfo from 'components/widgets/ProfileInfo'
 import SubscribeButton from 'components/widgets/SubscribeButton'
 import View from 'components/widgets/View'
@@ -77,7 +75,6 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
   const { user } = useUser()
   const { loading, handleLoading } = useLoading()
   const { formatDatetime } = useDatetime()
-  const [isModal, setIsModal] = useState<boolean>(false)
   const [isContentView, setIsContentView] = useState<boolean>(false)
   const [isCommentView, setIsCommentView] = useState<boolean>(false)
   const [formState, setFormState] = useState<MediaDetailState>(initFormState)
@@ -85,7 +82,6 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
   const { isLike, isSubscribe, likeCount, subscribeCount, text, comments, hashtags } = formState
   const isOwner = user.isActive && user.ulid === channel.ownerUlid
   const isFollowDisable = !user.isActive || user.ulid === channel.ownerUlid
-  const handleModal = () => setIsModal(!isModal)
   const handleContentView = () => setIsContentView(!isContentView)
   const handleCommentView = () => setIsCommentView(!isCommentView)
   const handleHashtags = (hashtags: Hashtag[]) => setFormState((prev) => ({ ...prev, hashtags }))
@@ -103,15 +99,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
     setFormState((prev) => ({ ...prev, ...data }))
   }
 
-  const handleSubscribe = async () => {
-    const request: SubscribeIn = { channelUlid: channel.ulid, isSubscribe: !isSubscribe }
-    const ret = await postSubscribeChannel(request)
-    if (ret.isErr()) return handleToast(FetchError.Post, true)
-    const data = ret.value
-    setFormState((prev) => ({ ...prev, isSubscribe: data.isSubscribe, subscribeCount: data.count }))
-    if (isSubscribe) handleModal()
-    handleToast(isSubscribe ? t('subscribe.unsubscribedToast') : t('subscribe.subscribedToast'), false)
-  }
+  const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, isSubscribe: data.isSubscribe, subscribeCount: data.count }))
 
   const handleMediaComment = async () => {
     handleLoading(true)
@@ -151,7 +139,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
           <HStack gap="4" justify="between">
             <ProfileInfo avatar={channel.avatar} ulid={channel.ownerUlid} name={channel.name} countLabel={t('count.subscribers')} count={subscribeCount} />
             <div className={style.content_detail_p2}>
-              <SubscribeButton isSubscribe={isSubscribe} disabled={isFollowDisable} onSubscribe={handleSubscribe} onModal={handleModal} />
+              <SubscribeButton isSubscribe={isSubscribe} disabled={isFollowDisable} count={subscribeCount} channel={channel} onSubscribe={handleSubscribe} handleToast={handleToast} />
             </div>
           </HStack>
           <MediaDescription content={content} isExpand={isContentView} className={style.content_detail_p1} onExpand={handleContentView} />
@@ -169,7 +157,6 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
           </VStack>
         </View>
       </section>
-      <SubscribeDeleteModal open={isModal} onClose={handleModal} loading={loading} onAction={handleSubscribe} channel={channel} followerCount={subscribeCount} />
     </div>
   )
 }
