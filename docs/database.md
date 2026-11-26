@@ -62,7 +62,7 @@ uid = models.ForeignKey(User, ...)
 
 ### 真偽値
 
-`is_`・`has_`・`can_` で始める。
+`is_` で始める。`is_` で言えないときだけ `has_` にする。
 
 ```python
 # よい例
