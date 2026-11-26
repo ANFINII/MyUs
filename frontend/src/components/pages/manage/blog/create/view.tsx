@@ -44,9 +44,9 @@ export default function BlogCreate(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t } = useTranslation()
+  const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { handleToast } = useToast()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isSale, setIsSale] = useState<boolean>(false)
   const [values, setValues] = useState<BlogIn>({ ...initBlog, channelUlid, publishAt: datetimeISO() })

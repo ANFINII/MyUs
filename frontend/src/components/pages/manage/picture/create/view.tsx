@@ -37,9 +37,9 @@ export default function PictureCreate(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t } = useTranslation()
+  const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { handleToast } = useToast()
   const [images, setImages] = useState<ImageItem[]>([])
   const [values, setValues] = useState<PictureIn>({ channelUlid, categoryUlid: '', publish: true, publishAt: datetimeISO(), title: '', content: '' })
 

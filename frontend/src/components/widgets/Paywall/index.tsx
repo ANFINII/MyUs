@@ -27,8 +27,8 @@ export default function Paywall(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t, i18n } = useTranslation()
   const { user } = useUser()
-  const { loading, handleLoading } = useLoading()
   const { handleToast } = useToast()
+  const { loading, handleLoading } = useLoading()
 
   const handlePurchase = async () => {
     handleLoading(true)

@@ -44,9 +44,9 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t } = useTranslation()
+  const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { handleToast } = useToast()
   const [isSale, setIsSale] = useState<boolean>(!!data.product)
   const [images, setImages] = useState<ImageItem[]>(data.images.map((image) => ({ key: image.path, src: image.url })))
   const [values, setValues] = useState<Omit<PictureUpdateIn, 'images'>>({ categoryUlid, title, content, price, isCommercial, publish, publishAt: datetimeISO(publishAt) })

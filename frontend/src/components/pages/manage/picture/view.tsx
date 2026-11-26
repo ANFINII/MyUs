@@ -34,12 +34,12 @@ export default function ManagePictures(props: Props): React.JSX.Element {
   const { items, total } = data
 
   const router = useRouter()
-  const { t } = useTranslation()
   const queryClient = useQueryClient()
-  const { loading, handleLoading } = useLoading()
+  const { t } = useTranslation()
   const { handleToast } = useToast()
-  const { currentPage, totalPages, handlePage } = usePagination(total, page)
+  const { loading, handleLoading } = useLoading()
   const { formatDatetime } = useDatetime()
+  const { currentPage, totalPages, handlePage } = usePagination(total, page)
   const [isModal, setIsModal] = useState<boolean>(false)
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
 

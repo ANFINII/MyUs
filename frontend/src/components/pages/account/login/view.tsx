@@ -19,8 +19,8 @@ import style from '../Account.module.scss'
 
 export default function Login(): React.JSX.Element {
   const router = useRouter()
-  const { t } = useTranslation()
   const queryClient = useQueryClient()
+  const { t } = useTranslation()
   const { updateUser } = useUser()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()

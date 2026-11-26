@@ -17,9 +17,9 @@ import style from '../../Setting.module.scss'
 export default function PasswordChange(): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
+  const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { handleToast } = useToast()
   const [values, setValues] = useState<PasswordChangeIn>({ oldPassword: '', password1: '', password2: '' })
 
   const handleBack = () => router.push('/setting/profile')

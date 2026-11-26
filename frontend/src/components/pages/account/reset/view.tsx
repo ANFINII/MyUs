@@ -18,9 +18,9 @@ import style from '../Account.module.scss'
 export default function Reset(): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
+  const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { handleToast } = useToast()
   const { message, handleError } = useApiError()
   const [email, setEmail] = useState<string>('')
 

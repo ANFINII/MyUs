@@ -20,8 +20,8 @@ export default function SettingNotification(props: Props): React.JSX.Element {
   const { userNotification } = props
 
   const { t } = useTranslation()
-  const { loading, handleLoading } = useLoading()
   const { handleToast } = useToast()
+  const { loading, handleLoading } = useLoading()
   const [values, setValues] = useState<UserNotification>(userNotification)
 
   const handleToggle = (key: keyof UserNotification) => setValues((prev) => ({ ...prev, [key]: !prev[key] }))

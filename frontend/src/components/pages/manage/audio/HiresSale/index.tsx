@@ -32,8 +32,8 @@ interface Props {
 export default function HiresSale(props: Props): React.JSX.Element {
   const { ulid, seller, hires, product } = props
 
-  const { t } = useTranslation()
   const queryClient = useQueryClient()
+  const { t } = useTranslation()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const currency = product?.price.currency ?? seller.currency

@@ -33,8 +33,8 @@ export default function Payment(props: Props): React.JSX.Element {
   const router = useRouter()
   const queryClient = useQueryClient()
   const { t, i18n } = useTranslation()
-  const { loading, handleLoading } = useLoading()
   const { handleToast } = useToast()
+  const { loading, handleLoading } = useLoading()
   const [isMethodLoading, setIsMethodLoading] = useState<boolean>(false)
   const [isSellerLoading, setIsSellerLoading] = useState<boolean>(false)
 
