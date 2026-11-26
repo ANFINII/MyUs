@@ -24,15 +24,15 @@ export const isAdvertiseVideoLong = (duration: number): boolean => {
 
 export const isAdvertiseRunning = (advertise: Advertise): boolean => {
   if (advertise.status !== AdvertiseStatus.Active) return false
-  if (!advertise.period) return true
-  return advertise.period >= datetimeLocal(new Date()).slice(0, 10)
+  if (!advertise.endsOn) return true
+  return advertise.endsOn >= datetimeLocal(new Date()).slice(0, 10)
 }
 
 export const advertiseRefund = (advertise: Advertise): Money | null => {
-  const { type, status, weeks, price, period } = advertise
-  if (type !== AdvertiseType.All || status !== AdvertiseStatus.Active || !period || weeks === 0) return null
+  const { type, status, weeks, price, endsOn } = advertise
+  if (type !== AdvertiseType.All || status !== AdvertiseStatus.Active || !endsOn || weeks === 0) return null
   const days = weeks * 7
-  const start = new Date(period).getTime() - (days - 1) * DAY_MS
+  const start = new Date(endsOn).getTime() - (days - 1) * DAY_MS
   const today = new Date(datetimeLocal(new Date()).slice(0, 10)).getTime()
   const usedDays = Math.max(Math.floor((today - start) / DAY_MS) + 1, 1)
   if (usedDays > ADVERTISE_CANCEL_DAYS) return null

@@ -141,7 +141,7 @@ def create_product_checkout(user_id: int, product_ulid: str, locale: Locale) -> 
         log.warning("own content", product_ulid=product_ulid, user_id=user_id)
         return Result.err(ValidationError("error.purchaseOwnContent"))
 
-    if isinstance(obj, ChatData) and obj.sale_period is not None and localdate() > obj.sale_period:
+    if isinstance(obj, ChatData) and obj.sale_ends_on is not None and localdate() > obj.sale_ends_on:
         log.info("sale closed", product_ulid=product_ulid)
         return Result.err(ValidationError("error.saleClosed"))
 
@@ -263,11 +263,11 @@ def cancel_advertise(user_id: int, advertise_ulid: str) -> Result[RefundResult, 
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    if obj.type != AdvertiseType.ALL or obj.status != AdvertiseStatus.ACTIVE or obj.transaction_id == 0 or obj.period is None:
+    if obj.type != AdvertiseType.ALL or obj.status != AdvertiseStatus.ACTIVE or obj.transaction_id == 0 or obj.ends_on is None:
         log.info("not cancelable", advertise_ulid=advertise_ulid, type=obj.type.value, status=obj.status.value, transaction_id=obj.transaction_id)
         return Result.err(ValidationError("error.advertiseCancelExpired"))
 
-    used_days = advertise_used_days(obj.weeks, obj.period, localdate())
+    used_days = advertise_used_days(obj.weeks, obj.ends_on, localdate())
     if used_days > ADVERTISE_CANCEL_DAYS:
         log.info("cancel expired", advertise_ulid=advertise_ulid, used_days=used_days)
         return Result.err(ValidationError("error.advertiseCancelExpired"))

@@ -14,7 +14,7 @@ class AdvertiseCreateDTO:
     type: AdvertiseType
     weeks: int
     regions: list[Region]
-    period: date | None
+    ends_on: date | None
 
 
 @dataclass(frozen=True, slots=True)
@@ -24,7 +24,7 @@ class AdvertiseUpdateDTO:
     content: str
     regions: list[Region]
     is_published: bool
-    period: date | None
+    ends_on: date | None
 
 
 @dataclass(frozen=True, slots=True)

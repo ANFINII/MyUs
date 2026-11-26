@@ -19,7 +19,7 @@ def make_user(db: None) -> Callable[[str], User]:
         user = User.objects.create_user(email=f"{name}@example.com", username=name, nickname=name, password=PASSWORD)
         user.is_active = True
         user.save()
-        UserProfile.objects.create(user=user, last_name="last", first_name="first", birthday=date(2000, 1, 1), country=Country.JP)
+        UserProfile.objects.create(user=user, last_name="last", first_name="first", born_on=date(2000, 1, 1), country=Country.JP)
         UserMypage.objects.create(user=user, bio="")
         UserCustom.objects.create(user=user, is_advertise=True, bar_color=BarColor.DEFAULT, player_color=PlayerColor.DEFAULT)
         UserNotification.objects.create(user=user)

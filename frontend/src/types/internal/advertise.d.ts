@@ -10,7 +10,7 @@ export interface AdvertiseIn {
   type: AdvertiseType
   weeks: number
   regions: Region[]
-  period?: string
+  endsOn?: string
   image?: File
   video?: File
 }
@@ -21,7 +21,7 @@ export interface AdvertiseUpdateIn {
   content: string
   regions: Region[]
   isPublished: boolean
-  period?: string
+  endsOn?: string
   image?: File
   video?: File
 }
@@ -41,7 +41,7 @@ export interface Advertise {
   status: AdvertiseStatus
   format: AdvertiseFormat
   isPublished: boolean
-  period?: string
+  endsOn?: string
   createdAt: Date
   updatedAt: Date
   regions: Region[]

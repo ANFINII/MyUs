@@ -27,9 +27,9 @@ export const postPictureCreate = async (request: PictureIn): Promise<ApiOut<Medi
 }
 
 export const postChatCreate = async (request: ChatIn): Promise<ApiOut<MediaCreateOut>> => {
-  return await apiOut(apiClient('json').post(apiChats, camelSnake({ ...request, period: request.period ?? null })))
+  return await apiOut(apiClient('json').post(apiChats, camelSnake({ ...request, endsOn: request.endsOn ?? null })))
 }
 
 export const postAdvertiseCreate = async (request: AdvertiseIn): Promise<ApiOut<MediaCreateOut>> => {
-  return await apiOut(apiClient('form').post(apiManageAdvertises, camelSnake({ ...request, period: request.period ?? null })))
+  return await apiOut(apiClient('form').post(apiManageAdvertises, camelSnake({ ...request, endsOn: request.endsOn ?? null })))
 }

@@ -1,4 +1,3 @@
-from datetime import datetime, time
 from typing import assert_never
 from ninja import File, Form, Router, UploadedFile
 from django.http import HttpRequest
@@ -904,8 +903,8 @@ class ChatAPI:
                 thread=obj.thread,
                 joined=obj.joined,
                 is_purchased=obj.is_purchased,
-                period=datetime.combine(obj.period, time()) if obj.period is not None else None,
-                sale_period=datetime.combine(obj.sale_period, time()) if obj.sale_period is not None else None,
+                ends_on=obj.ends_on,
+                sale_ends_on=obj.sale_ends_on,
                 expires_at=obj.expires_at,
                 messages=convert_messages(obj.messages),
                 product=convert_product(obj.product),
@@ -1102,8 +1101,8 @@ def convert_chats(objs: list[ChatData]) -> list[ChatOut]:
             content=x.content,
             thread=x.thread_count,
             joined=x.joined_count,
-            period=datetime.combine(x.period, time()) if x.period is not None else None,
-            sale_period=datetime.combine(x.sale_period, time()) if x.sale_period is not None else None,
+            ends_on=x.ends_on,
+            sale_ends_on=x.sale_ends_on,
             read=x.read,
             like=x.like,
             category_ulid=x.category_ulid,

@@ -31,9 +31,9 @@ export const putManagePicture = async (ulid: string, request: PictureUpdateIn): 
 }
 
 export const putManageChat = async (ulid: string, request: ChatUpdateIn): Promise<ApiOut<ErrorOut>> => {
-  return await apiOut(apiClient('json').put(apiManageChat(ulid), camelSnake({ ...request, period: request.period ?? null, salePeriod: request.salePeriod ?? null })))
+  return await apiOut(apiClient('json').put(apiManageChat(ulid), camelSnake({ ...request, endsOn: request.endsOn ?? null, saleEndsOn: request.saleEndsOn ?? null })))
 }
 
 export const putManageAdvertise = async (ulid: string, request: AdvertiseUpdateIn): Promise<ApiOut<ErrorOut>> => {
-  return await apiOut(apiClient('form').put(apiManageAdvertise(ulid), camelSnake({ ...request, period: request.period ?? null })))
+  return await apiOut(apiClient('form').put(apiManageAdvertise(ulid), camelSnake({ ...request, endsOn: request.endsOn ?? null })))
 }

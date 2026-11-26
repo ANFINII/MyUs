@@ -503,7 +503,7 @@ def create_chat(user_id: int, input: ChatCreateDTO) -> Result[MediaCreateDTO, Wr
         log.warning("owner mismatch", channel_ulid=channel.ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.createFailed"))
 
-    if input.period is not None and timezone.localdate(input.published_at) > input.period:
+    if input.ends_on is not None and timezone.localdate(input.published_at) > input.ends_on:
         return Result.err(ValidationError("error.publishedAtAfterPeriod"))
 
     new_data = ChatData(
@@ -513,8 +513,8 @@ def create_chat(user_id: int, input: ChatCreateDTO) -> Result[MediaCreateDTO, Wr
         content=input.content,
         read=0,
         like=0,
-        period=input.period,
-        sale_period=None,
+        ends_on=input.ends_on,
+        sale_ends_on=None,
         thread_count=0,
         joined_count=0,
         category_ulid="",
@@ -1338,8 +1338,8 @@ def get_chat_detail(user_id: int | None, ulid: str, is_published: bool = True) -
         content=obj.content,
         thread=obj.thread_count,
         joined=obj.joined_count,
-        period=obj.period,
-        sale_period=obj.sale_period,
+        ends_on=obj.ends_on,
+        sale_ends_on=obj.sale_ends_on,
         expires_at=purchase.expires_at if purchase is not None else None,
         read=obj.read,
         like=obj.like,

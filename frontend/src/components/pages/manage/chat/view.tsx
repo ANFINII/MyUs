@@ -145,12 +145,12 @@ export default function ManageChats(props: Props): React.JSX.Element {
       ),
     },
     {
-      key: 'period',
+      key: 'endsOn',
       header: t('manage.table.deadline'),
       sortable: true,
-      sortValue: (c) => (c.period ? new Date(c.period).getTime() : Infinity),
+      sortValue: (c) => (c.endsOn ? new Date(c.endsOn).getTime() : Infinity),
       className: style.datetime,
-      cell: (c) => (c.period ? formatDate(c.period) : '-'),
+      cell: (c) => (c.endsOn ? formatDate(new Date(c.endsOn)) : '-'),
     },
     {
       key: 'publishedAt',

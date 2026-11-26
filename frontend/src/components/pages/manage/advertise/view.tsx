@@ -135,11 +135,11 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
       cell: (a) => a.read,
     },
     {
-      key: 'period',
+      key: 'endsOn',
       header: t('manage.table.displayPeriod'),
       align: 'center',
       className: style.normal,
-      cell: (a) => a.period ?? '-',
+      cell: (a) => a.endsOn ?? '-',
     },
     {
       key: 'status',

@@ -79,7 +79,7 @@ def get_global_advertises(user_id: int | None, is_video: bool) -> Result[tuple[l
 
     today = timezone.localdate()
     repo = injector.get(AdvertiseInterface)
-    ids_ret = repo.get_ids(FilterOption(is_published=True, advertise_type=AdvertiseType.ALL, status=AdvertiseStatus.ACTIVE, period=today), SortOption(), PageOption())
+    ids_ret = repo.get_ids(FilterOption(is_published=True, advertise_type=AdvertiseType.ALL, status=AdvertiseStatus.ACTIVE, ends_on=today), SortOption(), PageOption())
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 

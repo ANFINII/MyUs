@@ -85,7 +85,7 @@ def convert_advertises(objs: list[AdvertiseData], author_map: dict[int, AuthorDT
             status=o.status,
             format=o.format,
             is_published=o.is_published,
-            period=o.period,
+            ends_on=o.ends_on,
             created_at=o.created_at,
             updated_at=o.updated_at,
             regions=o.regions,

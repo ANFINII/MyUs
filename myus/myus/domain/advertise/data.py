@@ -24,7 +24,7 @@ class AdvertiseData:
     status: AdvertiseStatus
     format: AdvertiseFormat
     is_published: bool
-    period: date | None
+    ends_on: date | None
     created_at: datetime
     updated_at: datetime
     regions: list[Region]

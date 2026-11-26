@@ -80,7 +80,7 @@ def create_manage_advertise(user_id: int, input: AdvertiseCreateDTO, image: Uplo
     if has_url(input.url):
         return Result.err(ValidationError("error.urlInvalid"))
 
-    if input.type == AdvertiseType.ONE and input.period is None:
+    if input.type == AdvertiseType.ONE and input.ends_on is None:
         return Result.err(ValidationError("error.periodRequired"))
 
     if input.type == AdvertiseType.ALL and input.weeks not in ADVERTISE_WEEKS:
@@ -145,7 +145,7 @@ def create_manage_advertise(user_id: int, input: AdvertiseCreateDTO, image: Uplo
         status=AdvertiseStatus.PENDING if is_all else AdvertiseStatus.ACTIVE,
         format=format,
         is_published=input.is_published,
-        period=None if is_all else input.period,
+        ends_on=None if is_all else input.ends_on,
         created_at=datetime.min,
         updated_at=datetime.min,
         regions=input.regions if is_all else [],
@@ -191,7 +191,7 @@ def update_manage_advertise(user_id: int, ulid: str, input: AdvertiseUpdateDTO, 
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    if obj.type == AdvertiseType.ONE and input.period is None:
+    if obj.type == AdvertiseType.ONE and input.ends_on is None:
         return Result.err(ValidationError("error.periodRequired"))
 
     duration = probe_upload(video, probe_duration) if video is not None else 0.0
@@ -235,7 +235,7 @@ def update_manage_advertise(user_id: int, ulid: str, input: AdvertiseUpdateDTO, 
         price=price,
         regions=input.regions if obj.type == AdvertiseType.ALL else [],
         is_published=input.is_published,
-        period=input.period if obj.type == AdvertiseType.ONE else obj.period,
+        ends_on=input.ends_on if obj.type == AdvertiseType.ONE else obj.ends_on,
     )
     if image is not None:
         update_data = replace(update_data, image=save_upload(image, ImageUpload.ADVERTISE, user.user.ulid))

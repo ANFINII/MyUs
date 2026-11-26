@@ -339,7 +339,7 @@ def get_purchase_expires_at_data(product: ProductData, paid_at: datetime) -> Res
     if len(chats) == 0:
         log.error("not found", chat_id=product.object_id)
 
-    period = chats[0].period if len(chats) > 0 else None
+    period = chats[0].ends_on if len(chats) > 0 else None
     if period is None:
         return Result.ok(paid_at + timedelta(days=CHAT_PURCHASE_DAYS))
 
@@ -878,7 +878,7 @@ def save_advertise_paid_data(event: PaymentEventData, paid: AdvertisePaidContent
         return Result.ok(None)
 
     period = localdate(paid.balance.occurred_at) + timedelta(days=obj.weeks * 7 - 1)
-    advertise_ret = repo.bulk_save([replace(obj, transaction_id=payment_transaction.id, status=AdvertiseStatus.ACTIVE, period=period)])
+    advertise_ret = repo.bulk_save([replace(obj, transaction_id=payment_transaction.id, status=AdvertiseStatus.ACTIVE, ends_on=period)])
     if advertise_ret.is_err:
         return Result.err(advertise_ret.err_value)
 
