@@ -12,6 +12,7 @@ export interface UserPage {
   followerCount: number
   followingCount: number
   isFollow: boolean
+  subscribeChannelUlids: string[]
   channels: Channel[]
 }
 

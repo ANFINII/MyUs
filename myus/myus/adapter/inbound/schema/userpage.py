@@ -15,6 +15,7 @@ class UserPageOut(BaseModel):
     follower_count: int
     following_count: int
     is_follow: bool
+    subscribe_channel_ulids: list[str]
     channels: list[ChannelOut]
 
 

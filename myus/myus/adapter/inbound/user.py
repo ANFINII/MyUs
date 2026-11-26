@@ -7,6 +7,7 @@ from myus.usecase.dto.user import SearchTagDTO
 from myus.usecase.follow.core import get_followers, get_follows, upsert_follow
 from myus.usecase.notification.core import get_notification, notification_confirm, notification_delete
 from myus.usecase.search_tag.core import get_search_tag_data, update_search_tags
+from myus.usecase.subscribe.core import get_subscribe_channels
 from myus.usecase.user.core import get_user_data, like_comment, like_media
 from myus.usecase.userpage.core import get_userpage_advertises, get_userpage_media, is_following
 from myus.utils.common.logger import log
@@ -389,12 +390,19 @@ class UserAPI:
 
         user_id = user_id_ret.ok_value
         is_follow = False
+        subscribe_channel_ulids: list[str] = []
         if user_id is not None:
             follow_ret = is_following(user_id, user.user.id)
             if follow_ret.is_err:
                 return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
             is_follow = follow_ret.ok_value
+            subscribe_ret = get_subscribe_channels(user_id)
+            if subscribe_ret.is_err:
+                return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+            subscribe_channels = subscribe_ret.ok_value
+            subscribe_channel_ulids = [c.ulid for c in subscribe_channels if c.owner_id == user.user.id]
 
         data = UserPageOut(
             avatar=create_url(user.user.avatar),
@@ -407,6 +415,7 @@ class UserAPI:
             follower_count=user.mypage.follower_count,
             following_count=user.mypage.following_count,
             is_follow=is_follow,
+            subscribe_channel_ulids=subscribe_channel_ulids,
             channels=[
                 ChannelOut(
                     ulid=str(c.ulid),
