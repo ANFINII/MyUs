@@ -29,8 +29,8 @@ class PlaylistOut(BaseModel):
     image: str
     is_published: bool
     count: int
-    audio_ulids: list[str]
     updated_at: datetime
+    audio_ulids: list[str]
 
 
 class PlaylistListOut(BaseModel):

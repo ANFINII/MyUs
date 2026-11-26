@@ -12,8 +12,8 @@ class PlaylistDTO:
     image: str
     is_published: bool
     count: int
-    audio_ulids: list[str]
     updated_at: datetime
+    audio_ulids: list[str]
 
 
 @dataclass(frozen=True, slots=True)

@@ -26,8 +26,8 @@ export interface Playlist {
   image: string
   isPublished: boolean
   count: number
-  audioUlids: string[]
   updatedAt: string
+  audioUlids: string[]
 }
 
 export interface PlaylistList {
