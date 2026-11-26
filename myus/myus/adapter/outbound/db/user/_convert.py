@@ -2,8 +2,8 @@ from typing import assert_never
 from django_ulid.models import ulid
 from django.contrib.auth.hashers import make_password
 from myus.db.models.media import Video, Audio, Blog, Comic, Picture, Chat
-from myus.db.models.user import MyPage, Profile, User, UserCustom, UserNotification, UserPlan
-from myus.domain.user.data import MyPageData, ProfileData, UserAllData, UserCustomData, UserData, UserNotificationData, UserPlanData
+from myus.db.models.user import Mypage, Profile, User, UserCustom, UserNotification, UserPlan
+from myus.domain.user.data import MypageData, ProfileData, UserAllData, UserCustomData, UserData, UserNotificationData, UserPlanData
 from myus.utils.enum.i18n import Country
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.user import BarColor, PlayerColor
@@ -56,8 +56,8 @@ def profile_data(profile: Profile) -> ProfileData:
     )
 
 
-def mypage_data(mypage: MyPage) -> MyPageData:
-    return MyPageData(
+def mypage_data(mypage: Mypage) -> MypageData:
+    return MypageData(
         banner=mypage.banner.name or "",
         email=mypage.email,
         bio=mypage.bio,
@@ -129,9 +129,9 @@ def marshal_profile_data(user: User, data: UserAllData) -> Profile:
     )
 
 
-def marshal_mypage_data(user: User, data: UserAllData) -> MyPage:
+def marshal_mypage_data(user: User, data: UserAllData) -> Mypage:
     mypage = data.mypage
-    return MyPage(
+    return Mypage(
         user=user,
         banner=mypage.banner,
         email=mypage.email,

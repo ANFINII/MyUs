@@ -23,7 +23,7 @@ class SettingProfileIn(BaseModel):
     street: Annotated[str, Field(max_length=255)]
 
 
-class SettingMyPageIn(BaseModel):
+class SettingMypageIn(BaseModel):
     email: Annotated[str, Field(max_length=255)]
     measurement_id: Annotated[str, Field(max_length=20)]
     bio: str
@@ -67,7 +67,7 @@ class SettingProfileOut(BaseModel):
     street: str
 
 
-class SettingMyPageOut(BaseModel):
+class SettingMypageOut(BaseModel):
     banner: str
     ulid: str
     nickname: str

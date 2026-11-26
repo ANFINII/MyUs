@@ -4,7 +4,7 @@ from typing import assert_never
 from django.conf import settings
 from django.contrib.auth.hashers import check_password, make_password
 from myus.domain.payment.provider.data import CancelFailedData, CancelSuccessData
-from myus.domain.user.data import MyPageData, ProfileData, UserAllData, UserCustomData, UserData, UserNotificationData, UserPlanData
+from myus.domain.user.data import MypageData, ProfileData, UserAllData, UserCustomData, UserData, UserNotificationData, UserPlanData
 from myus.domain.user.interface import FilterOption, PageOption, SortOption, UserInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
@@ -194,7 +194,7 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             city="",
             street="",
         ),
-        mypage=MyPageData(
+        mypage=MypageData(
             banner="",
             email="",
             bio="",

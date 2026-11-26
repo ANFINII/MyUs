@@ -1,7 +1,7 @@
 import pytest
 from collections.abc import Callable
 from datetime import date
-from myus.db.models.user import MyPage, Profile, User, UserCustom, UserNotification, UserPlan
+from myus.db.models.user import Mypage, Profile, User, UserCustom, UserNotification, UserPlan
 from myus.domain.payment.provider.interface import PaymentInterface
 from myus.injectors.container import injector
 from myus.utils.enum.payment import PaymentProvider
@@ -19,7 +19,7 @@ def make_user(db: None) -> Callable[[str], User]:
         user.is_active = True
         user.save()
         Profile.objects.create(user=user, last_name="last", first_name="first", birthday=date(2000, 1, 1))
-        MyPage.objects.create(user=user, bio="")
+        Mypage.objects.create(user=user, bio="")
         UserCustom.objects.create(user=user, is_advertise=True, bar_color=BarColor.DEFAULT, player_color=PlayerColor.DEFAULT)
         UserNotification.objects.create(user=user)
         UserPlan.objects.create(user=user)
