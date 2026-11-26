@@ -64,7 +64,6 @@ export default function Userpage(props: Props): React.JSX.Element {
 
   const isSelf = user.isActive && user.nickname === nickname
   const selectedTab = Object.values(UserPageTab).find((value) => value === router.query.tab) ?? (search.name ? UserPageTab.Posts : UserPageTab.Info)
-  const isChannelTab = [UserPageTab.Info, UserPageTab.Posts, UserPageTab.Series].includes(selectedTab)
   const formattedDate = new Date(dateJoined).toLocaleDateString(i18n.language, { year: 'numeric', month: 'long', day: 'numeric' })
   const selectedChannel = channels.find((c) => c.ulid === channelUlid)
   const seriesGroups = Object.values(MediaType)
@@ -150,19 +149,17 @@ export default function Userpage(props: Props): React.JSX.Element {
         </div>
 
         <div className={style.sticky}>
-          {isChannelTab && (
-            <div className={style.channel_bar}>
-              <span className={style.channel_label}>{t('media.userpage.channel')}</span>
-              <div className={style.channels}>
-                {channels.map((c) => (
-                  <a key={c.ulid} className={cx(c.ulid === channelUlid && style.active)} onClick={() => handleChannel(c.ulid)}>
-                    <ExImage src={c.avatar} title={c.name} className={style.channel_avatar} />
-                    {c.name}
-                  </a>
-                ))}
-              </div>
+          <div className={style.channel_bar}>
+            <span className={style.channel_label}>{t('media.userpage.channel')}</span>
+            <div className={style.channels}>
+              {channels.map((c) => (
+                <a key={c.ulid} className={cx(c.ulid === channelUlid && style.active)} onClick={() => handleChannel(c.ulid)}>
+                  <ExImage src={c.avatar} title={c.name} className={style.channel_avatar} />
+                  {c.name}
+                </a>
+              ))}
             </div>
-          )}
+          </div>
           <Tabs items={tabItems} selected={selectedTab} onSelect={handleTab} />
         </div>
       </div>
