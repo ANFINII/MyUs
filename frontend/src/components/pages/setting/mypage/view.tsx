@@ -20,7 +20,7 @@ interface Props {
   mypage: MypageOut
 }
 
-export default function SettingMyPage(props: Props): React.JSX.Element {
+export default function SettingMypage(props: Props): React.JSX.Element {
   const { channels, mypage } = props
 
   const router = useRouter()

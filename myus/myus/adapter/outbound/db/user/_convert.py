@@ -3,7 +3,7 @@ from django_ulid.models import ulid
 from django.contrib.auth.hashers import make_password
 from myus.db.models.media import Video, Audio, Blog, Comic, Picture, Chat
 from myus.db.models.user import MyPage, Profile, User, UserCustom, UserNotification, UserPlan
-from myus.domain.user.data import MyPageData, ProfileData, UserAllData, UserCustomData, UserData, UserNotificationData, UserPlanData
+from myus.domain.user.data import MypageData, ProfileData, UserAllData, UserCustomData, UserData, UserNotificationData, UserPlanData
 from myus.utils.enum.i18n import Country
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.user import BarColor, PlayerColor
@@ -56,8 +56,8 @@ def profile_data(profile: Profile) -> ProfileData:
     )
 
 
-def mypage_data(mypage: MyPage) -> MyPageData:
-    return MyPageData(
+def mypage_data(mypage: MyPage) -> MypageData:
+    return MypageData(
         banner=mypage.banner.name or "",
         email=mypage.email,
         bio=mypage.bio,

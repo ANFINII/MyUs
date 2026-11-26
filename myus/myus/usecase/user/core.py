@@ -13,7 +13,7 @@ from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.media import save_upload, validate_uploads
 from myus.utils.functions.validation import has_birthday, has_email, has_number, has_password, has_username, has_weak_password
 from ._convert import save_user_data
-from ..dto.user import LikeDTO, SettingCustomDTO, SettingMyPageDTO, SettingNotificationDTO, SettingProfileDTO, SignupDTO
+from ..dto.user import LikeDTO, SettingCustomDTO, SettingMypageDTO, SettingNotificationDTO, SettingProfileDTO, SignupDTO
 from ..media._convert import get_media_repository
 from ..notification._convert import create_notification_data, delete_notification_data
 
@@ -102,7 +102,7 @@ def update_profile(user_id: int, input: SettingProfileDTO, avatar_file: Uploaded
 
 
 @Result.shield_exception()
-def update_mypage(user_id: int, input: SettingMyPageDTO, banner_file: UploadedFile) -> Result[None, InputError]:
+def update_mypage(user_id: int, input: SettingMypageDTO, banner_file: UploadedFile) -> Result[None, InputError]:
     upload_ret = validate_uploads([(banner_file, ImageUpload.USER)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
