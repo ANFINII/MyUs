@@ -79,8 +79,8 @@ export interface MypageOut {
 export interface MypageIn {
   bannerFile?: File
   email: string
-  measurementId: string
   bio: string
+  measurementId: string
 }
 
 export interface Follow {

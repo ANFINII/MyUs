@@ -25,8 +25,8 @@ class SettingProfileIn(BaseModel):
 
 class SettingMypageIn(BaseModel):
     email: Annotated[str, Field(max_length=255)]
-    measurement_id: Annotated[str, Field(max_length=20)]
     bio: str
+    measurement_id: Annotated[str, Field(max_length=20)]
 
 
 class SettingCustomIn(BaseModel):
