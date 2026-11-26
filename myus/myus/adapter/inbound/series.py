@@ -1,14 +1,14 @@
 from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
-from myus.usecase.dto.series import ChannelSeriesDetailDTO, ChannelSeriesItemDTO, SeriesCreateDTO, SeriesDetailDTO, SeriesItemDTO, SeriesUpdateDTO
+from myus.usecase.dto.series import SeriesCreateDTO, SeriesDetailDTO, SeriesDTO, SeriesItemDTO, SeriesUpdateDTO
 from myus.usecase.series.core import create_manage_series, get_series_list, get_series, delete_manage_series, get_manage_series, get_manage_series_list, update_manage_series
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from .auth import auth_check
 from .media import convert_channel
 from .schema.common import ErrorOut, ErrorType, SuccessOut
-from .schema.series import ChannelSeriesDetailOut, ChannelSeriesItemOut, ChannelSeriesListOut, ChannelSeriesOut, SeriesCreateOut, SeriesDetailOut, SeriesIn, SeriesItemOut, SeriesListOut, SeriesOut, SeriesUpdateIn
+from .schema.series import SeriesCreateOut, SeriesDetailOut, SeriesIn, SeriesItemOut, SeriesListOut, SeriesOut, SeriesUpdateIn
 
 
 class SeriesAPI:
@@ -17,7 +17,7 @@ class SeriesAPI:
     router = Router()
 
     @staticmethod
-    @router.get("/channel/{channel_ulid}", response={200: ChannelSeriesListOut, 400: ErrorOut, 500: ErrorOut})
+    @router.get("/channel/{channel_ulid}", response={200: SeriesListOut, 400: ErrorOut, 500: ErrorOut})
     def list(request: HttpRequest, channel_ulid: str):
         log.info("request", channel_ulid=channel_ulid)
 
@@ -33,10 +33,10 @@ class SeriesAPI:
                     assert_never(ret.err_value)
 
         objs = ret.ok_value
-        return 200, ChannelSeriesListOut(items=[ChannelSeriesOut(ulid=o.ulid, title=o.title, media_type=o.media_type, count=o.count, media_ulid=o.media_ulid, image=o.image) for o in objs])
+        return 200, SeriesListOut(items=[convert_series(o) for o in objs])
 
     @staticmethod
-    @router.get("/{ulid}", response={200: ChannelSeriesDetailOut, 400: ErrorOut, 500: ErrorOut})
+    @router.get("/{ulid}", response={200: SeriesDetailOut, 400: ErrorOut, 500: ErrorOut})
     def get(request: HttpRequest, ulid: str):
         log.info("request", ulid=ulid)
 
@@ -52,7 +52,7 @@ class SeriesAPI:
                     assert_never(ret.err_value)
 
         obj = ret.ok_value
-        return 200, convert_channel_series_detail(obj)
+        return 200, convert_series_detail(obj)
 
 
 class ManageSeriesAPI:
@@ -85,7 +85,7 @@ class ManageSeriesAPI:
                     assert_never(ret.err_value)
 
         objs = ret.ok_value
-        return 200, SeriesListOut(items=[SeriesOut(ulid=o.ulid, title=o.title, media_type=o.media_type, count=o.count) for o in objs])
+        return 200, SeriesListOut(items=[convert_series(o) for o in objs])
 
     @staticmethod
     @router.post("", response={200: SeriesCreateOut, 400: ErrorOut, 500: ErrorOut})
@@ -202,24 +202,13 @@ class ManageSeriesAPI:
         return 200, SuccessOut(message="OK")
 
 
-def convert_channel_series_detail(obj: ChannelSeriesDetailDTO) -> ChannelSeriesDetailOut:
-    data = ChannelSeriesDetailOut(
-        ulid=obj.ulid,
-        title=obj.title,
-        media_type=obj.media_type,
-        channel=convert_channel(obj.channel),
-        items=[convert_channel_series_item(x) for x in obj.items],
-    )
-    return data
-
-
-def convert_channel_series_item(obj: ChannelSeriesItemDTO) -> ChannelSeriesItemOut:
-    data = ChannelSeriesItemOut(ulid=obj.ulid, title=obj.title, image=obj.image, read=obj.read, publish_at=obj.publish_at)
+def convert_series(obj: SeriesDTO) -> SeriesOut:
+    data = SeriesOut(ulid=obj.ulid, title=obj.title, media_type=obj.media_type, count=obj.count, media_ulid=obj.media_ulid, image=obj.image)
     return data
 
 
 def convert_series_items(objs: list[SeriesItemDTO]) -> list[SeriesItemOut]:
-    data = [SeriesItemOut(ulid=x.ulid, title=x.title, publish=x.publish) for x in objs]
+    data = [SeriesItemOut(ulid=x.ulid, title=x.title, image=x.image, read=x.read, publish=x.publish, publish_at=x.publish_at) for x in objs]
     return data
 
 
@@ -228,7 +217,7 @@ def convert_series_detail(obj: SeriesDetailDTO) -> SeriesDetailOut:
         ulid=obj.ulid,
         title=obj.title,
         media_type=obj.media_type,
-        channel_ulid=obj.channel_ulid,
+        channel=convert_channel(obj.channel),
         items=convert_series_items(obj.items),
         candidates=convert_series_items(obj.candidates),
     )

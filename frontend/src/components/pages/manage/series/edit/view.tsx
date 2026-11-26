@@ -46,7 +46,7 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
   const selected = filtered.find((c) => c.ulid === selectedUlid) ?? filtered[0]
   const candidateOptions = filtered.map((c) => ({ label: c.title, value: c.ulid }))
 
-  const handleBack = () => router.push({ pathname: '/manage/series', query: { channel: data.channelUlid } })
+  const handleBack = () => router.push({ pathname: '/manage/series', query: { channel: data.channel.ulid } })
   const handleTitle = (e: ChangeEvent<HTMLInputElement>) => setTitle(e.target.value)
   const handleSearch = (e: ChangeEvent<HTMLInputElement>) => setSearch(e.target.value)
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setSelectedUlid(e.target.value)

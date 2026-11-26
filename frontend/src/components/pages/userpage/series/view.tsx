@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { ChannelSeriesDetail } from 'types/internal/series'
+import { SeriesDetail } from 'types/internal/series'
 import { UserpageTab } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
@@ -15,7 +15,7 @@ import Empty from 'components/widgets/Status/Empty'
 import style from '../Collection.module.scss'
 
 interface Props {
-  data: ChannelSeriesDetail
+  data: SeriesDetail
 }
 
 export default function UserpageSeries(props: Props): React.JSX.Element {
@@ -27,7 +27,7 @@ export default function UserpageSeries(props: Props): React.JSX.Element {
   const { formatNumericDate } = useDatetime()
 
   const mediaPath = mediaType.toLowerCase()
-  const image = items[0]?.image ?? channel.avatar
+  const image = items[0]?.image || channel.avatar
 
   const handleUserpage = () => router.push({ pathname: `/userpage/${channel.ownerUlid}`, query: { channel: channel.ulid, tab: UserpageTab.Series } })
 
@@ -70,7 +70,7 @@ export default function UserpageSeries(props: Props): React.JSX.Element {
               <li key={item.ulid}>
                 <Link href={`/media/${mediaPath}/${item.ulid}`} className={cx(style.row, style.item)}>
                   <span className={style.index}>{String(index + 1).padStart(3, '0')}</span>
-                  <ExImage src={item.image} className={style.item_thumbnail} />
+                  <ExImage src={item.image || channel.avatar} className={style.item_thumbnail} />
                   <div className={style.item_text}>
                     <div className={style.item_title}>{item.title}</div>
                     <div className={style.item_channel}>{channel.name}</div>
