@@ -2,7 +2,7 @@ from django.db import transaction
 from django.db.models import Q
 from django.db.models.query import QuerySet
 from myus.db.models.comment import Comment
-from myus.db.models.user import User, UserCustom, UserMypage, UserNotification, UserPlan, UserProfile
+from myus.db.models.user import User, UserProfile, UserMypage, UserCustom, UserNotification, UserPlan
 from myus.domain.user.data import UserAllData
 from myus.domain.user.interface import FilterOption, PageOption, SortOption, UserInterface
 from myus.domain.user.validation import validate

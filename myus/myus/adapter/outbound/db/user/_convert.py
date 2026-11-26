@@ -2,7 +2,7 @@ from typing import assert_never
 from django_ulid.models import ulid
 from django.contrib.auth.hashers import make_password
 from myus.db.models.media import Video, Audio, Blog, Comic, Picture, Chat
-from myus.db.models.user import User, UserCustom, UserMypage, UserNotification, UserPlan, UserProfile
+from myus.db.models.user import User, UserProfile, UserMypage, UserCustom, UserNotification, UserPlan
 from myus.domain.user.data import MypageData, ProfileData, UserAllData, UserCustomData, UserData, UserNotificationData, UserPlanData
 from myus.utils.enum.i18n import Country
 from myus.utils.enum.media import MediaType
