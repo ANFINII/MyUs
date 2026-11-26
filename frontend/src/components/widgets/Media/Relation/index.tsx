@@ -20,13 +20,13 @@ interface Props {
 
 export default function MediaRelation(props: Props): React.JSX.Element {
   const { mediaPath, mediaUlid, isOwner } = props
+  const mediaType = capitalize(mediaPath)
 
   const queryClient = useQueryClient()
   const { t } = useTranslation()
   const [isEdit, setIsEdit] = useState<boolean>(false)
-
-  const mediaType = capitalize(mediaPath)
   const { data } = useQuery(relationQuery(mediaType, mediaUlid))
+
   const parents = data?.parents ?? []
   const count = data?.count ?? 0
 

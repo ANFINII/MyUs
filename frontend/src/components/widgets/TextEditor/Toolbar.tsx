@@ -52,6 +52,24 @@ export default function Toolbar(props: Props): React.JSX.Element {
   const { editor, toolbarConfig } = props
 
   const { t } = useTranslation()
+  const fileRef = useRef<HTMLInputElement>(null)
+  const [heading, setHeading] = useState<string>('0')
+  const [align, setAlign] = useState<string>('left')
+  const [color, setColor] = useState<string>('rgb(0, 0, 0)')
+  const [imageSrc, setImageSrc] = useState<string>('')
+  const [isColorInput, setIsColorInput] = useState<boolean>(false)
+  const [isLinkInput, setIsLinkInput] = useState<boolean>(false)
+  const [isUnderlineInput, setIsUnderlineInput] = useState<boolean>(false)
+  const [isLineInput, setIsLineInput] = useState<boolean>(false)
+  const [imageWidth, setImageWidth] = useState<number>(MAX_WIDTH)
+  const selectedImage = useEditorState({
+    editor,
+    selector: ({ editor: e }): ImageValues | null => {
+      if (!e.isActive('image')) return null
+      const { width, rounded } = e.getAttributes('image')
+      return { width: Number(width) || undefined, rounded: String(rounded ?? '') }
+    },
+  })
 
   const config = {
     heading: true,
@@ -72,27 +90,6 @@ export default function Toolbar(props: Props): React.JSX.Element {
     image: true,
     ...toolbarConfig,
   }
-
-  const [heading, setHeading] = useState<string>('0')
-  const [align, setAlign] = useState<string>('left')
-  const [color, setColor] = useState<string>('rgb(0, 0, 0)')
-  const [imageSrc, setImageSrc] = useState<string>('')
-  const [isColorInput, setIsColorInput] = useState<boolean>(false)
-  const [isLinkInput, setIsLinkInput] = useState<boolean>(false)
-  const [isUnderlineInput, setIsUnderlineInput] = useState<boolean>(false)
-  const [isLineInput, setIsLineInput] = useState<boolean>(false)
-  const [imageWidth, setImageWidth] = useState<number>(MAX_WIDTH)
-
-  const selectedImage = useEditorState({
-    editor,
-    selector: ({ editor: e }): ImageValues | null => {
-      if (!e.isActive('image')) return null
-      const { width, rounded } = e.getAttributes('image')
-      return { width: Number(width) || undefined, rounded: String(rounded ?? '') }
-    },
-  })
-
-  const fileRef = useRef<HTMLInputElement>(null)
 
   const headingOptions = [
     { label: 'Normal', value: '0' },
@@ -282,12 +279,7 @@ export default function Toolbar(props: Props): React.JSX.Element {
               </button>
             )}
             {config.underline && (
-              <button
-                type="button"
-                className={btnClass(editor.isActive('underline') || isUnderlineInput)}
-                title={t('textEditor.underline')}
-                onClick={handleUnderline}
-              >
+              <button type="button" className={btnClass(editor.isActive('underline') || isUnderlineInput)} title={t('textEditor.underline')} onClick={handleUnderline}>
                 <IconUnderline className={style.icon} />
               </button>
             )}

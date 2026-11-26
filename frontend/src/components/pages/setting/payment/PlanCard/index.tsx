@@ -16,9 +16,9 @@ export default function PlanCard(props: Props): React.JSX.Element {
   const { plan, price, active, onClick, current = false } = props
   const { name, features } = plan
 
-  const cardFeatures = features.filter((feature) => !feature.isDetailOnly)
-
   const { t, i18n } = useTranslation()
+
+  const cardFeatures = features.filter((feature) => !feature.isDetailOnly)
 
   const handleClick = current ? undefined : onClick
 

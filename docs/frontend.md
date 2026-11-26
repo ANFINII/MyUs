@@ -187,6 +187,26 @@ const { handleToast } = useToast()
 const { user } = useUser()
 ```
 
+## hooks の前後の変数
+
+hooks が使う変数は hooks の上に、hooks が使わない変数は hooks の下に置く。`price` と `currency` のように組になっている変数は、片方だけ hooks が使っていても離さず一緒に置く。hooks の結果を使い、それを別の hooks に渡す変数だけは、その間に置く。`useSuspenseQuery` で取る画面の主な `data` は、hooks の一番下に置く。`data` を使う hooks だけは、その下に置いてよい。
+
+```typescript
+// よい例
+const { product, seller } = props
+const currency = product?.price.currency ?? seller.currency
+
+const { t } = useTranslation()
+const [text, setText] = useState<string>(priceText(0, currency))
+
+const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
+
+// だめな例
+const { t } = useTranslation()
+const currency = product?.price.currency ?? seller.currency
+const [text, setText] = useState<string>(priceText(0, currency))
+```
+
 ## useState
 
 - 必ず型引数を指定する

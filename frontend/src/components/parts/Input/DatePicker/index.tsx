@@ -91,14 +91,12 @@ export default function DatePicker(props: Props): React.JSX.Element {
     const fmt = new Intl.DateTimeFormat(locale, { weekday: 'short' })
     return Array.from({ length: 7 }, (_, i) => fmt.format(new Date(2024, 0, 7 + i)))
   }, [locale])
-  const placeholderText = placeholder ?? t('input.date')
 
   const [isOpen, setIsOpen] = useState<boolean>(false)
   const [isBelow, setIsBelow] = useState<boolean>(false)
   const [viewYear, setViewYear] = useState<number>((selected ?? today).getFullYear())
   const [viewMonth, setViewMonth] = useState<number>((selected ?? today).getMonth())
 
-  const isError = !!error || (error === '' && required && !selected)
   const cells = useMemo(() => buildMonthGrid(viewYear, viewMonth, min, max), [viewYear, viewMonth, min, max])
 
   useEffect(() => {
@@ -109,6 +107,9 @@ export default function DatePicker(props: Props): React.JSX.Element {
     document.addEventListener('mousedown', handleClickOutside)
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [isOpen])
+
+  const placeholderText = placeholder ?? t('input.date')
+  const isError = !!error || (error === '' && required && !selected)
 
   const handleToggle = () => {
     if (!isOpen) {

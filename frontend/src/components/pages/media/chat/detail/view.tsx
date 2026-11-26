@@ -84,14 +84,6 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const [formState, setFormState] = useState<ChatDetailState>(initFormState)
 
   const { messages, replies, message, reply, selectedUlid, joined, thread, likeCount, subscribeCount, isLike, isSubscribe, hashtags } = formState
-  const selectedMessage = messages.find((m) => m.ulid === selectedUlid) ?? null
-  const isPeriod = !!detail.endsOn && dateLocal(detail.endsOn) <= dateLocal()
-  const isDisabled = isPeriod || !user.isActive
-  const isOwner = user.isActive && user.ulid === detail.channel.ownerUlid
-  const isLocked = !!product && !isOwner && !isPurchased
-  const isSaleClosed = !!saleEndsOn && dateLocal(saleEndsOn) < dateLocal()
-  const isFollowDisable = !user.isActive || user.ulid === detail.channel.ownerUlid
-  const headerDetail = { ...detail, joined, thread, like: likeCount, hashtags, mediaUser: { ...detail.mediaUser, isLike, isSubscribe } }
 
   const scrollToBottom = useCallback(() => {
     if (messageAreaRef.current) {
@@ -120,6 +112,15 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     }
     fetchReplies()
   }, [threadUlid, messages])
+
+  const selectedMessage = messages.find((m) => m.ulid === selectedUlid) ?? null
+  const isPeriod = !!detail.endsOn && dateLocal(detail.endsOn) <= dateLocal()
+  const isDisabled = isPeriod || !user.isActive
+  const isOwner = user.isActive && user.ulid === detail.channel.ownerUlid
+  const isLocked = !!product && !isOwner && !isPurchased
+  const isSaleClosed = !!saleEndsOn && dateLocal(saleEndsOn) < dateLocal()
+  const isFollowDisable = !user.isActive || user.ulid === detail.channel.ownerUlid
+  const headerDetail = { ...detail, joined, thread, like: likeCount, hashtags, mediaUser: { ...detail.mediaUser, isLike, isSubscribe } }
 
   const isNewAuthor = (prev: ChatDetailState, authorUlid: string): boolean => {
     const replies = Object.values(prev.replies).flat()
