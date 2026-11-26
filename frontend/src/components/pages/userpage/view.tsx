@@ -158,7 +158,7 @@ export default function Userpage(props: Props): React.JSX.Element {
 
         <div className={style.profile}>
           <ExImage src={avatar} title={nickname} className={style.avatar} />
-          <div className={style.author_info}>
+          <div>
             <p className={style.nickname} title={nickname}>
               {nickname}
             </p>
