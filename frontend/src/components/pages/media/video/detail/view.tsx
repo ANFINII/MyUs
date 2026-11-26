@@ -11,6 +11,7 @@ import ExImage from 'components/parts/ExImage'
 import AdvertiseVideo from 'components/widgets/AdvertiseVideo'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
+import style from './Detail.module.scss'
 
 const VideoPlayer = lazy(() => import('components/widgets/Video'))
 
@@ -39,8 +40,8 @@ export default function VideoDetail(props: Props): React.JSX.Element {
   return (
     <Main metaTitle="Video">
       <MediaDetail publish={publish}>
-        <div className="media_detail_video">
-          <div className="media_detail_contents">
+        <div className={style.media_detail_video}>
+          <div className={style.contents}>
             {advertise !== null ? (
               <AdvertiseVideo item={advertise} onEnd={handleAdvertiseEnd} />
             ) : (
