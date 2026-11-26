@@ -14,22 +14,22 @@ class RelationIn(BaseModel):
     parents: Annotated[list[RelationParentIn], Field(max_length=RELATION_PARENT_MAX_COUNT)]
 
 
-class RelationMediaOut(BaseModel):
+class RelationItemOut(BaseModel):
     media_type: MediaType
     ulid: str
     title: str
 
 
-class RelationParentListOut(BaseModel):
-    items: list[RelationMediaOut]
+class RelationParentsOut(BaseModel):
+    items: list[RelationItemOut]
 
 
-class MediaRelationOut(BaseModel):
+class RelationOut(BaseModel):
     count: int
-    parents: list[RelationMediaOut]
+    parents: list[RelationItemOut]
 
 
 class RelationChildrenOut(BaseModel):
     is_owner: bool
-    parent: RelationMediaOut
+    parent: RelationItemOut
     children: HomeOut

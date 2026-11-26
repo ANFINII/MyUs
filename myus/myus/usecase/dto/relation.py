@@ -4,22 +4,22 @@ from .media import HomeDTO
 
 
 @dataclass(frozen=True, slots=True)
-class RelationMediaDTO:
+class RelationItemDTO:
     media_type: MediaType
     ulid: str
     title: str
 
 
 @dataclass(frozen=True, slots=True)
-class MediaRelationDTO:
+class RelationDTO:
     count: int
-    parents: list[RelationMediaDTO]
+    parents: list[RelationItemDTO]
 
 
 @dataclass(frozen=True, slots=True)
 class RelationChildrenDTO:
     is_owner: bool
-    parent: RelationMediaDTO
+    parent: RelationItemDTO
     children: HomeDTO
 
 

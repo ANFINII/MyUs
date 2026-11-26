@@ -5,7 +5,7 @@ from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.payment import ProductType
-from ..dto.relation import RelationMediaDTO
+from ..dto.relation import RelationItemDTO
 from ..media._convert import get_media_repository
 from ..payment._convert import get_products_data
 from ..series._convert import MediaDataType, get_published_media_data
@@ -72,20 +72,20 @@ def get_relation_medias_data(media_type: MediaType, media_ids: list[int]) -> Res
 
 
 @Result.shield_exception()
-def get_parents_data(child_type: MediaType, child_id: int) -> Result[list[RelationMediaDTO], FatalError]:
+def get_parents_data(child_type: MediaType, child_id: int) -> Result[list[RelationItemDTO], FatalError]:
     relations_ret = get_relations_data(FilterOption(child_type=child_type, child_ids=[child_id]))
     if relations_ret.is_err:
         return Result.err(relations_ret.err_value)
 
     relations = relations_ret.ok_value
-    data: list[RelationMediaDTO] = []
+    data: list[RelationItemDTO] = []
     for media_type in MediaType:
         medias_ret = get_relation_medias_data(media_type, [r.parent_id for r in relations if r.parent_type == media_type])
         if medias_ret.is_err:
             return Result.err(medias_ret.err_value)
 
         medias = medias_ret.ok_value
-        data += [RelationMediaDTO(media_type=media_type, ulid=m.ulid, title=m.title) for m in medias]
+        data += [RelationItemDTO(media_type=media_type, ulid=m.ulid, title=m.title) for m in medias]
 
     return Result.ok(data)
 
