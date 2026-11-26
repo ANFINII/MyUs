@@ -16,8 +16,9 @@ class UserManager(BaseUserManager["User"]):
             raise ValueError("Users must have an username")
         elif not nickname:
             raise ValueError("Users must have an nickname")
-        user: User = self.model(email=self.normalize_email(email), username=username, nickname=nickname, is_active=False, is_staff=False, date_joined=timezone.now())
+        user: User = self.model(email=self.normalize_email(email), username=username, nickname=nickname)
         user.set_password(password)
+        user.is_active=False
         user.save(using=self._db)
         return user
 
