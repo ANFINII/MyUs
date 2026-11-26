@@ -48,11 +48,12 @@ import {
   userPageAdvertisesQuery,
   userPageMediaQuery,
   userPagePlaylistsQuery,
-  userPageSeriesQuery,
+  userPageSeriesListQuery,
   userPageQuery,
   userQuery,
   videoQuery,
   videosQuery,
+  seriesQuery,
   playlistQuery,
   playlistsQuery,
 } from 'lib/query/options'
@@ -134,6 +135,9 @@ export const chatThreadLoader = ({ queryClient, params }: PageLoad<{ ulid: strin
   const advertises = queryClient.query(globalAdvertisesQuery(false)).catch(noop)
   return Promise.all([queryClient.query(chatQuery(params.ulid)), advertises])
 }
+
+export const seriesLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => queryClient.query(seriesQuery(params.ulid))
+
 export const playlistsLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(playlistsQuery())
 export const playlistLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => queryClient.query(playlistQuery(params.ulid))
 
@@ -150,7 +154,7 @@ export const userPageLoader = ({ queryClient, params, search }: PageLoad<{ ulid:
   const series = userPage
     .then((data) => {
       const channelUlid = selectChannelUlid(data.channels, search.channel)
-      return channelUlid ? queryClient.query(userPageSeriesQuery(params.ulid, channelUlid)) : undefined
+      return channelUlid ? queryClient.query(userPageSeriesListQuery(params.ulid, channelUlid)) : undefined
     })
     .catch(noop)
   const playlists = queryClient.query(userPagePlaylistsQuery(params.ulid)).catch(noop)

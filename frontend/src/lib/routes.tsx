@@ -37,6 +37,7 @@ import {
   passwordResetLoader,
   pictureLoader,
   picturesLoader,
+  seriesLoader,
   playlistLoader,
   playlistsLoader,
   settingMypageLoader,
@@ -83,6 +84,7 @@ const page = <TPath extends string>(path: TPath, load: PageImport, loader?: Page
 export const routeTree = rootRoute.addChildren([
   page('/', () => import('components/pages/home'), homeLoader),
   page('/userpage/$ulid', () => import('components/pages/userpage'), userPageLoader, ['search', 'channel']),
+  page('/userpage/series/$ulid', () => import('components/pages/userpage/series'), seriesLoader),
   page('/userpage/playlist/$ulid', () => import('components/pages/userpage/playlist'), playlistLoader),
   page('/media/video', () => import('components/pages/media/video'), videosLoader),
   page('/media/video/$ulid', () => import('components/pages/media/video/detail'), videoLoader),

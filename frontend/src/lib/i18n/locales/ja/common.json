@@ -57,10 +57,11 @@
     "advertiseCancelFailed": "返金できませんでした。時間をおいてもう一度お試しください",
     "advertiseCancelUnknown": "返金できたか確かめられませんでした。しばらくしてから一覧で状態を確かめてください",
     "advertiseAlreadyPaid": "この全体広告は支払い済みです",
+    "seriesNotFound": "シリーズが見つかりません",
+    "seriesPlanRequired": "シリーズは有料プランで作成できます",
     "playlistNotFound": "プレイリストが見つかりません",
     "playlistPlanRequired": "プレイリストは有料プランで作成できます",
     "playlistLimit": "Basic プランで作成できるプレイリストは2つまでです",
-    "seriesPlanRequired": "シリーズは有料プランで作成できます",
     "paidContentPlanRequired": "コンテンツの販売は Standard プラン以上でできます",
     "priceRange": "値段は 300〜50,000 で入力してください。ドルは 3.00〜500.00 です",
     "paidTextRequired": "値段を付けるときは有料部分を入力してください",
@@ -1638,7 +1639,8 @@
     "saleClosed": "販売は終わりました",
     "series": {
       "label": "シリーズ",
-      "count": "{{count}}件"
+      "count": "{{count}}件",
+      "empty": "公開している投稿はありません"
     },
     "audio": {
       "hiresTitle": "ハイレゾ音源",

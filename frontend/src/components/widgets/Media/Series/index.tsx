@@ -22,7 +22,7 @@ interface Props {
 
 export default function MediaDetailSeries(props: Props): React.JSX.Element {
   const { series, mediaPath, ulid, userUlid, channelUlid, className } = props
-  const { title, items } = series
+  const { ulid: seriesUlid, title, items } = series
 
   const { t } = useTranslation()
 
@@ -32,11 +32,11 @@ export default function MediaDetailSeries(props: Props): React.JSX.Element {
 
   return (
     <section className={cx(style.series, className)}>
-      <Link href={`/userpage/${userUlid}?channel=${channelUlid}&tab=${UserPageTab.Series}`} className={style.header}>
-        <span className={style.label}>{t('media.series.label')}</span>
-        <span className={style.title}>{title}</span>
+      <div className={style.header}>
+        <Link href={`/userpage/${userUlid}?channel=${channelUlid}&tab=${UserPageTab.Series}`} className={style.label}>{t('media.series.label')}</Link>
+        <Link href={`/userpage/series/${seriesUlid}`} className={style.title}>{title}</Link>
         <span className={style.position}>{`${index + 1} / ${items.length}`}</span>
-      </Link>
+      </div>
       <ol className={style.list}>
         {items.map((item, i) => (
           <li key={item.ulid}>

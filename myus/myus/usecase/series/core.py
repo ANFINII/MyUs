@@ -1,4 +1,5 @@
 from dataclasses import replace
+from myus.domain.channel.interface import ChannelInterface
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.series.data import SeriesData
 from myus.domain.series.interface import FilterOption, SeriesInterface
@@ -8,12 +9,12 @@ from myus.utils.common.result import AccessError, FindError, ForbiddenError, Not
 from myus.utils.functions.common import create_url
 from ._convert import check_series_plan_data, get_own_series_data, get_published_media_data, get_series_items_data, get_series_list_data, media_image
 from ..channel.core import get_channel_data
-from ..dto.series import ChannelSeriesDTO, SeriesCreateDTO, SeriesDetailDTO, SeriesDTO, SeriesUpdateDTO
+from ..dto.series import ChannelSeriesDetailDTO, ChannelSeriesDTO, ChannelSeriesItemDTO, SeriesCreateDTO, SeriesDetailDTO, SeriesDTO, SeriesUpdateDTO
 from ..media._convert import get_media_repository
 
 
 @Result.shield_exception()
-def get_channel_series(channel_ulid: str) -> Result[list[ChannelSeriesDTO], FindError]:
+def get_series_list(channel_ulid: str) -> Result[list[ChannelSeriesDTO], FindError]:
     channel_ret = get_channel_data(channel_ulid)
     if channel_ret.is_err:
         return Result.err(channel_ret.err_value)
@@ -43,6 +44,38 @@ def get_channel_series(channel_ulid: str) -> Result[list[ChannelSeriesDTO], Find
         data.append(ChannelSeriesDTO(ulid=series.ulid, title=series.title, media_type=series.media_type, count=len(medias), media_ulid=first.ulid, image=create_url(image)))
 
     return Result.ok(data)
+
+
+@Result.shield_exception()
+def get_series(ulid: str) -> Result[ChannelSeriesDetailDTO, FindError]:
+    series_ret = get_series_list_data(FilterOption(ulid=ulid))
+    if series_ret.is_err:
+        return Result.err(series_ret.err_value)
+
+    series_list = series_ret.ok_value
+    if len(series_list) == 0:
+        log.info("not found", ulid=ulid)
+        return Result.err(NotFoundError("error.seriesNotFound"))
+
+    series = series_list[0]
+    channel_repo = injector.get(ChannelInterface)
+    channels_ret = channel_repo.bulk_get([series.channel_id])
+    if channels_ret.is_err:
+        return Result.err(channels_ret.err_value)
+
+    channels = channels_ret.ok_value
+    if len(channels) == 0:
+        log.error("not found", ulid=ulid, channel_id=series.channel_id)
+        return Result.err(NotFoundError("error.channelNotFound"))
+
+    channel = channels[0]
+    medias_ret = get_published_media_data(series.media_type, series.media_ids)
+    if medias_ret.is_err:
+        return Result.err(medias_ret.err_value)
+
+    medias = medias_ret.ok_value
+    items = [ChannelSeriesItemDTO(ulid=m.ulid, title=m.title, image=create_url(media_image(m) or channel.avatar), read=m.read, publish_at=m.publish_at) for m in medias]
+    return Result.ok(ChannelSeriesDetailDTO(ulid=series.ulid, title=series.title, media_type=series.media_type, channel=channel, items=items))
 
 
 @Result.shield_exception()

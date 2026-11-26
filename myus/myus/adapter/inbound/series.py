@@ -1,13 +1,14 @@
 from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
-from myus.usecase.dto.series import SeriesCreateDTO, SeriesDetailDTO, SeriesItemDTO, SeriesUpdateDTO
-from myus.usecase.series.core import create_manage_series, get_channel_series, delete_manage_series, get_manage_series, get_manage_series_list, update_manage_series
+from myus.usecase.dto.series import ChannelSeriesDetailDTO, ChannelSeriesItemDTO, SeriesCreateDTO, SeriesDetailDTO, SeriesItemDTO, SeriesUpdateDTO
+from myus.usecase.series.core import create_manage_series, get_series_list, get_series, delete_manage_series, get_manage_series, get_manage_series_list, update_manage_series
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from .auth import auth_check
+from .media import convert_channel
 from .schema.common import ErrorOut, ErrorType, SuccessOut
-from .schema.series import ChannelSeriesListOut, ChannelSeriesOut, SeriesCreateOut, SeriesDetailOut, SeriesIn, SeriesItemOut, SeriesListOut, SeriesOut, SeriesUpdateIn
+from .schema.series import ChannelSeriesDetailOut, ChannelSeriesItemOut, ChannelSeriesListOut, ChannelSeriesOut, SeriesCreateOut, SeriesDetailOut, SeriesIn, SeriesItemOut, SeriesListOut, SeriesOut, SeriesUpdateIn
 
 
 class SeriesAPI:
@@ -17,10 +18,10 @@ class SeriesAPI:
 
     @staticmethod
     @router.get("/channel/{channel_ulid}", response={200: ChannelSeriesListOut, 400: ErrorOut, 500: ErrorOut})
-    def list_channel(request: HttpRequest, channel_ulid: str):
+    def list(request: HttpRequest, channel_ulid: str):
         log.info("request", channel_ulid=channel_ulid)
 
-        ret = get_channel_series(channel_ulid)
+        ret = get_series_list(channel_ulid)
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:
@@ -33,6 +34,25 @@ class SeriesAPI:
 
         objs = ret.ok_value
         return 200, ChannelSeriesListOut(items=[ChannelSeriesOut(ulid=o.ulid, title=o.title, media_type=o.media_type, count=o.count, media_ulid=o.media_ulid, image=o.image) for o in objs])
+
+    @staticmethod
+    @router.get("/{ulid}", response={200: ChannelSeriesDetailOut, 400: ErrorOut, 500: ErrorOut})
+    def get(request: HttpRequest, ulid: str):
+        log.info("request", ulid=ulid)
+
+        ret = get_series(ulid)
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        obj = ret.ok_value
+        return 200, convert_channel_series_detail(obj)
 
 
 class ManageSeriesAPI:
@@ -180,6 +200,22 @@ class ManageSeriesAPI:
                     assert_never(ret.err_value)
 
         return 200, SuccessOut(message="OK")
+
+
+def convert_channel_series_detail(obj: ChannelSeriesDetailDTO) -> ChannelSeriesDetailOut:
+    data = ChannelSeriesDetailOut(
+        ulid=obj.ulid,
+        title=obj.title,
+        media_type=obj.media_type,
+        channel=convert_channel(obj.channel),
+        items=[convert_channel_series_item(x) for x in obj.items],
+    )
+    return data
+
+
+def convert_channel_series_item(obj: ChannelSeriesItemDTO) -> ChannelSeriesItemOut:
+    data = ChannelSeriesItemOut(ulid=obj.ulid, title=obj.title, image=obj.image, read=obj.read, publish_at=obj.publish_at)
+    return data
 
 
 def convert_series_items(objs: list[SeriesItemDTO]) -> list[SeriesItemOut]:

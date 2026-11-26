@@ -1,5 +1,7 @@
+from datetime import datetime
 from pydantic import BaseModel
 from myus.utils.enum.media import MediaType
+from .channel import ChannelOut
 from .common import Title
 
 
@@ -36,6 +38,22 @@ class ChannelSeriesOut(BaseModel):
 
 class ChannelSeriesListOut(BaseModel):
     items: list[ChannelSeriesOut]
+
+
+class ChannelSeriesItemOut(BaseModel):
+    ulid: str
+    title: str
+    image: str
+    read: int
+    publish_at: datetime
+
+
+class ChannelSeriesDetailOut(BaseModel):
+    ulid: str
+    title: str
+    media_type: MediaType
+    channel: ChannelOut
+    items: list[ChannelSeriesItemOut]
 
 
 class SeriesItemOut(BaseModel):

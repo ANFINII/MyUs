@@ -55,7 +55,6 @@ export const apiChannelCreate = base + '/channel'
 export const apiChannelUser = base + '/channel/user'
 export const apiChannelSubscribe = base + '/channel/subscribe'
 export const apiChannel = (ulid: string) => base + `/channel/${ulid}`
-export const apiChannelSeries = (ulid: string) => base + `/media/series/channel/${ulid}`
 
 // Media
 export const apiHome = base + '/media/home'
@@ -92,6 +91,9 @@ export const apiComment = (ulid: string) => base + `/media/comment/${ulid}`
 
 export const apiMessages = base + '/media/message'
 export const apiMessage = (ulid: string) => base + `/media/message/${ulid}`
+
+export const apiSeriesList = (ulid: string) => base + `/media/series/channel/${ulid}`
+export const apiSeries = (ulid: string) => base + `/media/series/${ulid}`
 
 export const apiPlaylists = base + '/media/playlist'
 export const apiPlaylist = (ulid: string) => base + `/media/playlist/${ulid}`

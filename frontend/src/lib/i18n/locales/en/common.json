@@ -57,10 +57,11 @@
     "advertiseCancelFailed": "The refund failed. Please try again later",
     "advertiseCancelUnknown": "We couldn't confirm the refund. Please check the status in the list later",
     "advertiseAlreadyPaid": "This site-wide ad has already been paid for",
+    "seriesNotFound": "Series not found",
+    "seriesPlanRequired": "Series are available on paid plans",
     "playlistNotFound": "Playlist not found",
     "playlistPlanRequired": "Playlists are available on paid plans",
     "playlistLimit": "You can create up to 2 playlists on the Basic plan",
-    "seriesPlanRequired": "Series are available on paid plans",
     "paidContentPlanRequired": "Selling content is available on the Standard plan or higher",
     "priceRange": "Enter a price between 300 and 50,000. For USD, enter 3.00 to 500.00",
     "paidTextRequired": "Enter the paid section when you set a price",
@@ -1650,7 +1651,8 @@
     "series": {
       "label": "Series",
       "count_one": "{{count}} post",
-      "count_other": "{{count}} posts"
+      "count_other": "{{count}} posts",
+      "empty": "No published posts"
     },
     "audio": {
       "hiresTitle": "Hi-res audio",

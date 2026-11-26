@@ -17,7 +17,7 @@ import IconPlaylist from 'components/parts/Icon/Playlist'
 import Link from 'components/parts/Link'
 import ShareButton from 'components/widgets/Button/Share'
 import Empty from 'components/widgets/Status/Empty'
-import style from './Playlist.module.scss'
+import style from '../Collection.module.scss'
 
 interface Props {
   data: PlaylistDetailOut
