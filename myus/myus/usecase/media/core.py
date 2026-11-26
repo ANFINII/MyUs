@@ -28,7 +28,7 @@ from myus.utils.enum.payment import ProductType
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.file import complete_multipart_upload, create_comic_page_url, create_download_url, create_upload_part_url, create_upload_token, delete_stored_file, file_extension, get_uploaded_path, picture_storage, private_storage, read_upload_token, start_multipart_upload, stored_file_size, video_path
-from myus.utils.functions.map import comment_type_no_map
+from myus.utils.functions.map import comment_type_no_map, prefecture_region
 from myus.utils.functions.media import is_stored_media, save_picture_thumbnail, save_picture_upload, save_upload, upload_rule, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from ._convert import get_media_repository, home_sort_type, get_media_user_data, create_video_data, create_audio_data, create_blog_data, create_comic_data, create_picture_data, create_chat_data, save_read_data, convert_picture_upload
@@ -40,6 +40,7 @@ from ..message._convert import get_messages_data
 from ..notification._convert import create_notification_data
 from ..payment._convert import get_video_max_size_data, get_video_advertise_off_data, get_chat_joinable_data, get_active_purchase_data, get_high_price_data, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data, get_seller_currency_data
 from ..series._convert import get_media_series_data
+from ..user.core import get_user_data
 
 
 @Result.shield_exception()
@@ -1358,7 +1359,17 @@ def is_joinable_chat(user_id: int | None, ulid: str) -> Result[bool, FatalError]
 
 
 @Result.shield_exception()
-def increment_media_read(media_type: MediaType, ulid: str, ip_address: str) -> Result[int, FindError]:
+def increment_media_read(user_id: int | None, media_type: MediaType, ulid: str, ip_address: str) -> Result[int, FindError]:
+    region = None
+    if user_id is not None:
+        user_ret = get_user_data(user_id=user_id)
+        if user_ret.is_err:
+            return Result.err(user_ret.err_value)
+
+        user = user_ret.ok_value
+        if user is not None:
+            region = prefecture_region(user.profile.country, user.profile.prefecture)
+
     repo = get_media_repository(media_type)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid, publish=True), SortOption(), PageOption(limit=1))
     if ids_ret.is_err:
@@ -1375,7 +1386,7 @@ def increment_media_read(media_type: MediaType, ulid: str, ip_address: str) -> R
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    read_ret = atomic_result(lambda: save_read_data(media_type, obj.id, obj.read, obj.channel.owner_id, ip_address))
+    read_ret = atomic_result(lambda: save_read_data(media_type, obj.id, obj.read, obj.channel.owner_id, ip_address, obj.category_ulid, region))
     if read_ret.is_err:
         return Result.err(read_ret.err_value)
 
