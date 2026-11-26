@@ -76,19 +76,22 @@ is_publish = models.BooleanField()
 
 ### 日時と日付
 
-日時は `_at`、日付は `_date` で終える。日時の前は動詞の過去分詞にし、これから来る時刻は現在形にする。
+日時は `_at`、日付は `_on` で終える。前は動詞の過去分詞にし、これから来る日時と日付は現在形にする。
 
 ```python
 # よい例
 created_at = models.DateTimeField(auto_now_add=True)
 published_at = models.DateTimeField()
 expires_at = models.DateTimeField()
-birth_date = models.DateField()
+born_on = models.DateField()
+ends_on = models.DateField()
 
 # だめな例
 created = models.DateTimeField(auto_now_add=True)
 publish_at = models.DateTimeField()
 start_date = models.DateTimeField()
+birthday = models.DateField()
+period = models.DateField()
 ```
 
 ### 件数
