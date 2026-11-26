@@ -38,7 +38,7 @@ from ..comment._convert import get_comments_data
 from ..dto.media import MediaCreateDTO, HomeDTO, VideoDetailDTO, AudioDetailDTO, BlogDetailDTO, ComicDetailDTO, PictureDetailDTO, ChatDetailDTO, VideoCreateDTO, AudioCreateDTO, BlogCreateDTO, ComicCreateDTO, PictureCreateDTO, ChatCreateDTO, VideoUploadDTO, VideoUploadStartDTO, VideoUploadPartDTO, VideoUploadCompleteDTO
 from ..message._convert import get_messages_data
 from ..notification._convert import create_notification_data
-from ..payment._convert import get_video_max_size_data, get_video_advertise_off_data, get_chat_joinable_data, get_high_price_data, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data, get_seller_currency_data
+from ..payment._convert import get_video_max_size_data, get_video_advertise_off_data, get_chat_joinable_data, get_active_purchase_data, get_high_price_data, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data, get_seller_currency_data
 from ..series._convert import get_media_series_data
 
 
@@ -1269,14 +1269,15 @@ def get_chat_detail(user_id: int | None, ulid: str, publish: bool = True) -> Res
 
     product = product_ret.ok_value
     is_owner = user_id == obj.channel.owner_id
-    is_purchased = False
+    purchase = None
     if user_id is not None and product is not None and not is_owner:
-        purchase_ids_ret = get_purchase_ids_data([product.id], user_id)
-        if purchase_ids_ret.is_err:
-            return Result.err(purchase_ids_ret.err_value)
+        purchase_ret = get_active_purchase_data(product.id, user_id)
+        if purchase_ret.is_err:
+            return Result.err(purchase_ret.err_value)
 
-        purchase_ids = purchase_ids_ret.ok_value
-        is_purchased = len(purchase_ids) > 0
+        purchase = purchase_ret.ok_value
+
+    is_purchased = purchase is not None
 
     messages = []
     if product is None or is_owner or is_purchased:
@@ -1319,6 +1320,7 @@ def get_chat_detail(user_id: int | None, ulid: str, publish: bool = True) -> Res
         joined=obj.joined_count,
         period=obj.period,
         sale_period=obj.sale_period,
+        expires_at=purchase.expires_at if purchase is not None else None,
         publish=obj.publish,
         publish_at=obj.publish_at,
         created=obj.created,

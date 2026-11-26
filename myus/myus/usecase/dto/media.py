@@ -108,6 +108,7 @@ class ChatDetailDTO(MediaDetailDTO):
     is_purchased: bool
     period: date | None
     sale_period: date | None
+    expires_at: datetime | None
     messages: list[MessageDTO]
     product: ProductData | None
 

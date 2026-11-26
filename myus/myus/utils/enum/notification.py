@@ -12,6 +12,7 @@ class NotificationType(str, Enum):
     LIKE = "Like"
     REPLY = "Reply"
     VIEWS = "Views"
+    EXTEND = "Extend"
 
 
 class NotificationTypeNo(int, Enum):
@@ -25,6 +26,7 @@ class NotificationTypeNo(int, Enum):
     LIKE = 8
     REPLY = 9
     VIEWS = 10
+    EXTEND = 11
 
 
 class NotificationObjectType(str, Enum):

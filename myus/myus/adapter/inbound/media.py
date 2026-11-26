@@ -905,6 +905,7 @@ class ChatAPI:
                 is_purchased=obj.is_purchased,
                 period=datetime.combine(obj.period, time()) if obj.period is not None else None,
                 sale_period=datetime.combine(obj.sale_period, time()) if obj.sale_period is not None else None,
+                expires_at=obj.expires_at,
                 messages=convert_messages(obj.messages),
                 product=convert_product(obj.product),
                 hashtags=convert_hashtags(obj.hashtags),

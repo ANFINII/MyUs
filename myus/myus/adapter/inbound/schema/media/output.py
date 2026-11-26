@@ -226,6 +226,7 @@ class ChatDetailOut(MediaDetailOut):
     is_purchased: bool
     period: datetime | None
     sale_period: datetime | None
+    expires_at: datetime | None
     messages: list[MessageOut]
     product: ProductOut | None
 

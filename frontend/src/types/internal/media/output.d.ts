@@ -224,6 +224,7 @@ export interface ChatDetail extends MediaDetail {
   isPurchased: boolean
   period?: Date
   salePeriod?: Date
+  expiresAt?: Date
   messages: ChatMessage[]
   product?: Product
 }

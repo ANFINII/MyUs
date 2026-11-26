@@ -36,7 +36,7 @@ from ._convert import save_video_data, save_audio_data, save_hires_data, save_bl
 from ...category._convert import get_category_data
 from ...media._convert import convert_picture_upload
 from ...dto.media import VideoUpdateDTO, AudioUpdateDTO, BlogUpdateDTO, ComicUpdateDTO, PictureUpdateDTO, ChatUpdateDTO
-from ...notification._convert import create_publish_notification_data
+from ...notification._convert import create_notification_data, create_publish_notification_data
 from ...payment._convert import get_video_advertise_off_data, get_high_price_data, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data, get_seller_currency_data
 from ...user.core import get_user_data
 
@@ -1034,6 +1034,11 @@ def update_manage_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[
         log.warning("purchased", ulid=ulid, user_id=user_id)
         return Result.err(ValidationError("error.salePeriodShortened"))
 
+    is_period_extended = obj.period is not None and input.period is not None and input.period > obj.period
+    if len(purchase_ids) > 0 and input.period != obj.period and not is_period_extended:
+        log.warning("purchased", ulid=ulid, user_id=user_id)
+        return Result.err(ValidationError("error.periodShortened"))
+
     save_product = product if input.price > 0 else None
     is_price_changed = product is None or input.price != product.price.amount
     if input.price > 0 and is_price_changed:
@@ -1068,9 +1073,16 @@ def update_manage_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[
 
     category_data = category_data_ret.ok_value
 
-    save_ret = atomic_result(lambda: save_chat_data(update_data, category_data, save_product))
+    extend_period = obj.period if len(purchase_ids) > 0 and is_period_extended else None
+    save_ret = atomic_result(lambda: save_chat_data(update_data, category_data, save_product, extend_period))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
+
+    extended_user_ids = save_ret.ok_value
+    for extended_user_id in extended_user_ids:
+        extend_notification_ret = create_notification_data(user_id, extended_user_id, NotificationTypeNo.EXTEND, obj.id, NotificationObjectType.CHAT)
+        if extend_notification_ret.is_err:
+            return Result.err(extend_notification_ret.err_value)
 
     if not obj.publish and input.publish:
         notification_ret = create_publish_notification_data(user_id, NotificationTypeNo.CHAT, obj.id, NotificationObjectType.CHAT)
