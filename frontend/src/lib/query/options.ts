@@ -57,6 +57,7 @@ export const pictureQuery = (ulid: string) => queryOptions({ queryKey: queryKeys
 export const chatQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaChat(ulid), queryFn: () => toQuery(getChat(ulid)), refetchOnMount: false })
 
 export const seriesQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaSeries(ulid), queryFn: () => toQuery(getSeries(ulid)), refetchOnMount: false })
+
 export const playlistsQuery = () => queryOptions({ queryKey: queryKeys.mediaPlaylists, queryFn: () => toQuery(getPlaylists()), refetchOnMount: false })
 export const playlistQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaPlaylist(ulid), queryFn: () => toQuery(getPlaylist(ulid)), refetchOnMount: false })
 

@@ -135,7 +135,9 @@ export const chatThreadLoader = ({ queryClient, params }: PageLoad<{ ulid: strin
   const advertises = queryClient.query(globalAdvertisesQuery(false)).catch(noop)
   return Promise.all([queryClient.query(chatQuery(params.ulid)), advertises])
 }
+
 export const seriesLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => queryClient.query(seriesQuery(params.ulid))
+
 export const playlistsLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(playlistsQuery())
 export const playlistLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => queryClient.query(playlistQuery(params.ulid))
 
