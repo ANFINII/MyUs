@@ -52,7 +52,7 @@ export default function Toolbar(props: Props): React.JSX.Element {
   const { editor, toolbarConfig } = props
 
   const { t } = useTranslation()
-
+  const fileRef = useRef<HTMLInputElement>(null)
   const [heading, setHeading] = useState<string>('0')
   const [align, setAlign] = useState<string>('left')
   const [color, setColor] = useState<string>('rgb(0, 0, 0)')
@@ -62,7 +62,6 @@ export default function Toolbar(props: Props): React.JSX.Element {
   const [isUnderlineInput, setIsUnderlineInput] = useState<boolean>(false)
   const [isLineInput, setIsLineInput] = useState<boolean>(false)
   const [imageWidth, setImageWidth] = useState<number>(MAX_WIDTH)
-
   const selectedImage = useEditorState({
     editor,
     selector: ({ editor: e }): ImageValues | null => {
@@ -71,8 +70,6 @@ export default function Toolbar(props: Props): React.JSX.Element {
       return { width: Number(width) || undefined, rounded: String(rounded ?? '') }
     },
   })
-
-  const fileRef = useRef<HTMLInputElement>(null)
 
   const config = {
     heading: true,
@@ -93,6 +90,7 @@ export default function Toolbar(props: Props): React.JSX.Element {
     image: true,
     ...toolbarConfig,
   }
+
   const headingOptions = [
     { label: 'Normal', value: '0' },
     { label: 'Heading 1', value: '1' },
@@ -281,12 +279,7 @@ export default function Toolbar(props: Props): React.JSX.Element {
               </button>
             )}
             {config.underline && (
-              <button
-                type="button"
-                className={btnClass(editor.isActive('underline') || isUnderlineInput)}
-                title={t('textEditor.underline')}
-                onClick={handleUnderline}
-              >
+              <button type="button" className={btnClass(editor.isActive('underline') || isUnderlineInput)} title={t('textEditor.underline')} onClick={handleUnderline}>
                 <IconUnderline className={style.icon} />
               </button>
             )}

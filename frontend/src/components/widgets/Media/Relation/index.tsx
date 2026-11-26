@@ -25,8 +25,8 @@ export default function MediaRelation(props: Props): React.JSX.Element {
   const queryClient = useQueryClient()
   const { t } = useTranslation()
   const [isEdit, setIsEdit] = useState<boolean>(false)
-
   const { data } = useQuery(relationQuery(mediaType, mediaUlid))
+
   const parents = data?.parents ?? []
   const count = data?.count ?? 0
 
