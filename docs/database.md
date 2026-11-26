@@ -96,10 +96,10 @@ start_date = models.DateTimeField()
 
 ```python
 # よい例
-view_count = models.IntegerField(default=0)
+view_count = models.IntegerField()
 
 # だめな例
-read = models.IntegerField(default=0)
+read = models.IntegerField()
 ```
 
 ### テーブル名を繰り返さない
@@ -113,6 +113,20 @@ class Product(models.Model):
 class Product(models.Model):
     product_type = models.CharField(...)
 ```
+
+## 初期値
+
+モデルに `default` を付けない。既にある行に入れる値はマイグレーションに書く。
+
+```python
+# よい例
+view_count = models.IntegerField()
+
+# だめな例
+view_count = models.IntegerField(default=0)
+```
+
+あとから列を足すときだけ、一時的に `default` を付けてよい。バックフィルのコマンドで本番まで値を入れたら、後の PR で `default` を消す。
 
 ## インデックス
 
