@@ -54,7 +54,7 @@ class Audio(models.Model, MediaModel):
     lyric         = models.TextField()
     image         = models.ImageField(upload_to=image_upload, max_length=255, blank=True)
     audio         = models.FileField(upload_to=audio_upload, max_length=255, blank=True)
-    gain          = models.FloatField()
+    gain          = models.FloatField(default=0)
     encode_status = models.CharField(max_length=10, choices=ENCODE_STATUS_CHOICES)
     category      = models.ManyToManyField(Category, blank=True)
     hashtag       = models.ManyToManyField(Hashtag, through=AudioHashtag, blank=True)
