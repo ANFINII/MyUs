@@ -3,6 +3,7 @@ from django.db import models
 from myus.utils.constants.choice import ADVERTISE_TYPE_CHOICES, ADVERTISE_STATUS_CHOICES, ADVERTISE_FORMAT_CHOICES, CURRENCY_CHOICES
 from myus.utils.enum.advertise import AdvertiseType
 from myus.utils.functions.file import advertise_image_upload, advertise_video_upload
+from .master import Category
 from .user import User
 
 
@@ -21,6 +22,23 @@ class AccessLog(models.Model):
         db_table = "access_log"
         verbose_name_plural = "002 Access Log"
         indexes = [models.Index(fields=["ip_address", "type", "type_id"], name="ip_address_type_idx")]
+
+
+class MediaView(models.Model):
+    """MediaView"""
+    id         = models.BigAutoField(primary_key=True)
+    media_type = models.CharField(max_length=10)
+    category   = models.ForeignKey(Category, on_delete=models.SET_NULL, blank=True, null=True)
+    region     = models.CharField(max_length=10, blank=True, null=True)
+    created    = models.DateTimeField()
+
+    def __str__(self):
+        return str(self.media_type)
+
+    class Meta:
+        db_table = "media_view"
+        verbose_name_plural = "002 Media View"
+        indexes = [models.Index(fields=["created"], name="media_view_created_idx")]
 
 
 class Advertise(models.Model):

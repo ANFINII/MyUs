@@ -1,4 +1,5 @@
 from typing import assert_never
+from django.utils import timezone
 from myus.domain.category.data import CategoryData
 from myus.domain.category.interface import CategoryInterface
 from myus.domain.media.audio.data import AudioData
@@ -14,6 +15,8 @@ from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.picture.interface import PictureInterface
 from myus.domain.media.video.data import VideoData
 from myus.domain.media.video.interface import VideoInterface
+from myus.domain.media_view.data import MediaViewData
+from myus.domain.media_view.interface import MediaViewInterface
 from myus.domain.payment.data import Money
 from myus.domain.payment.product.data import ProductData
 from myus.domain.payment.product.interface import ProductInterface
@@ -22,10 +25,12 @@ from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.constants.upload import PictureUploadData
 from myus.utils.enum.access_log import AccessType
+from myus.utils.enum.i18n import Region
 from myus.utils.enum.media import HomeSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.payment import ProductType
 from ..access_log._convert import save_access_data
+from ..category._convert import get_category_data
 from ..dto.user import MediaUserDTO
 from ..notification._convert import create_notification_data, delete_notification_data
 
@@ -198,7 +203,26 @@ def create_chat_data(data: ChatData, category_data: CategoryData) -> Result[int,
 
 
 @Result.shield_exception()
-def save_read_data(media_type: MediaType, media_id: int, read: int, owner_id: int, ip_address: str) -> Result[int, FatalError]:
+def save_media_view_data(media_type: MediaType, category_ulid: str, region: Region | None) -> Result[None, FatalError]:
+    category_id = 0
+    if category_ulid != "":
+        category_ret = get_category_data(category_ulid)
+        if category_ret.is_err:
+            return Result.err(category_ret.err_value)
+
+        category = category_ret.ok_value
+        category_id = category.id
+
+    repo = injector.get(MediaViewInterface)
+    save_ret = repo.bulk_save([MediaViewData(id=0, media_type=media_type, category_id=category_id, created=timezone.now(), region=region)])
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
+def save_read_data(media_type: MediaType, media_id: int, read: int, owner_id: int, ip_address: str, category_ulid: str, region: Region | None) -> Result[int, FatalError]:
     repo = get_media_repository(media_type)
     access_ret = save_access_data(ip_address, AccessType(media_type.value), media_id)
     if access_ret.is_err:
@@ -213,6 +237,10 @@ def save_read_data(media_type: MediaType, media_id: int, read: int, owner_id: in
         return Result.err(read_ret.err_value)
 
     new_read = read_ret.ok_value
+    view_ret = save_media_view_data(media_type, category_ulid, region)
+    if view_ret.is_err:
+        return Result.err(view_ret.err_value)
+
     if new_read in VIEWS_THRESHOLDS:
         notification_ret = create_views_notification_data(owner_id, NotificationObjectType(media_type.value), media_id)
         if notification_ret.is_err:

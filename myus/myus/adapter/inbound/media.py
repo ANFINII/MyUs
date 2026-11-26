@@ -935,7 +935,12 @@ class MediaReadAPI:
     def post(request: HttpRequest, input: MediaReadIn):
         log.info("request", input=input)
 
-        ret = increment_media_read(input.media_type, input.ulid, get_client_ip(request))
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        ret = increment_media_read(user_id, input.media_type, input.ulid, get_client_ip(request))
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:
