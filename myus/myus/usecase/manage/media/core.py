@@ -13,6 +13,7 @@ from myus.domain.media.comic.interface import ComicInterface
 from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, SortOption
 from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.picture.interface import PictureInterface
+from myus.domain.media.validation import update_publish_at
 from myus.domain.media.video.data import VideoData
 from myus.domain.media.video.interface import VideoInterface
 from myus.domain.message.interface import FilterOption as MessageFilterOption, MessageInterface, PageOption as MessagePageOption, SortOption as MessageSortOption
@@ -30,7 +31,7 @@ from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.file import get_uploaded_path
 from myus.utils.functions.convert.audio_converter import probe_audio
-from myus.utils.functions.media import probe_upload, save_picture_thumbnail, save_picture_upload, save_upload, update_publish_at, validate_uploads
+from myus.utils.functions.media import probe_upload, save_picture_thumbnail, save_picture_upload, save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from ._convert import save_video_data, save_audio_data, save_hires_data, save_blog_data, save_comic_data, save_picture_data, save_chat_data, delete_video_data, delete_audio_data, delete_hires_data, delete_blog_data, delete_comic_data, delete_picture_data, delete_chat_data
 from ...category._convert import get_category_data
@@ -122,7 +123,7 @@ def update_manage_video(user_id: int, ulid: str, input: VideoUpdateDTO, image: U
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
 
-    publish_at_ret = update_publish_at(obj.publish_at, input.publish_at)
+    publish_at_ret = update_publish_at(obj.publish_at, input.publish_at, timezone.localtime())
     if publish_at_ret.is_err:
         return Result.err(publish_at_ret.err_value)
 
@@ -260,7 +261,7 @@ def update_manage_audio(user_id: int, ulid: str, input: AudioUpdateDTO, image: U
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
 
-    publish_at_ret = update_publish_at(obj.publish_at, input.publish_at)
+    publish_at_ret = update_publish_at(obj.publish_at, input.publish_at, timezone.localtime())
     if publish_at_ret.is_err:
         return Result.err(publish_at_ret.err_value)
 
@@ -511,7 +512,7 @@ def update_manage_blog(user_id: int, ulid: str, input: BlogUpdateDTO, image: Upl
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
 
-    publish_at_ret = update_publish_at(obj.publish_at, input.publish_at)
+    publish_at_ret = update_publish_at(obj.publish_at, input.publish_at, timezone.localtime())
     if publish_at_ret.is_err:
         return Result.err(publish_at_ret.err_value)
 
@@ -687,7 +688,7 @@ def update_manage_comic(user_id: int, ulid: str, input: ComicUpdateDTO, image: U
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
 
-    publish_at_ret = update_publish_at(obj.publish_at, input.publish_at)
+    publish_at_ret = update_publish_at(obj.publish_at, input.publish_at, timezone.localtime())
     if publish_at_ret.is_err:
         return Result.err(publish_at_ret.err_value)
 
@@ -865,7 +866,7 @@ def update_manage_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
 
-    publish_at_ret = update_publish_at(obj.publish_at, input.publish_at)
+    publish_at_ret = update_publish_at(obj.publish_at, input.publish_at, timezone.localtime())
     if publish_at_ret.is_err:
         return Result.err(publish_at_ret.err_value)
 
@@ -1035,7 +1036,7 @@ def update_manage_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
 
-    publish_at_ret = update_publish_at(obj.publish_at, input.publish_at)
+    publish_at_ret = update_publish_at(obj.publish_at, input.publish_at, timezone.localtime())
     if publish_at_ret.is_err:
         return Result.err(publish_at_ret.err_value)
 

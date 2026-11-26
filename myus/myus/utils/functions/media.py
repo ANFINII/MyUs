@@ -5,7 +5,6 @@ import subprocess
 import tempfile
 import zlib
 from collections.abc import Callable
-from datetime import datetime
 from io import BytesIO
 from typing import TypeVar, assert_never
 from PIL import Image, ImageOps, UnidentifiedImageError
@@ -13,7 +12,6 @@ from ninja import UploadedFile
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
 from django.core.files.uploadedfile import TemporaryUploadedFile
-from django.utils import timezone
 from .file import advertise_image_path, advertise_video_path, audios_path, avatar_path, comic_path, comic_storage, create_stored_file_source, file_extension, hires_path, image_path, picture_path, picture_storage, private_storage, video_path
 from ..common.logger import log
 from ..common.result import Result, ValidationError
@@ -307,23 +305,3 @@ def image_upload_path(upload_type: ImageUpload, ulid: str, extension: str) -> st
         case _:
             assert False, f"未対応のUploadType: {upload_type}"
 
-
-def validate_publish_at(publish_at: datetime) -> Result[None, ValidationError]:
-    if timezone.localdate(publish_at) < timezone.localdate():
-        return Result.err(ValidationError("error.publishAtPast"))
-
-    return Result.ok(None)
-
-
-def update_publish_at(old: datetime, new: datetime) -> Result[datetime, ValidationError]:
-    if old > timezone.now():
-        validate_ret = validate_publish_at(new)
-        if validate_ret.is_err:
-            return Result.err(validate_ret.err_value)
-
-        return Result.ok(new)
-
-    if new.replace(second=0, microsecond=0) != old.replace(second=0, microsecond=0):
-        return Result.err(ValidationError("error.publishAtPassed"))
-
-    return Result.ok(old)
