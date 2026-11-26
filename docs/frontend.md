@@ -198,7 +198,7 @@ const [items, setItems] = useState<Item[]>([])
 const [user, setUser] = useState<User | null>(null)
 ```
 
-- useState は、ほかの hooks の下に置く。その中では、数・真偽値・文字列・enum などの値の型を先に、オブジェクトの型をその下に置く。同じ型どうしは近くにまとめる。画面の主な値 `const [values, setValues] = useState<XxxIn>` は一番下に置く
+- useState は、ほかの hooks の下に置く。その中では、数・真偽値・文字列・enum などの値の型を先に、オブジェクトの型をその下に置く。同じ型どうしは近くにまとめる。`avatarFile`・`avatarPreview` のように組になっているものは、型が違っても離さず今の並びのまま置く。画面の主な値 `const [values, setValues] = useState<XxxIn>` は一番下に置く
 
 ```typescript
 // よい例

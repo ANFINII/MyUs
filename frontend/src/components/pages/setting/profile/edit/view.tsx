@@ -39,8 +39,8 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const { message, setMessage, handleError } = useApiError()
-  const [avatarPreview, setAvatarPreview] = useState<string>()
   const [avatarFile, setAvatarFile] = useState<File>()
+  const [avatarPreview, setAvatarPreview] = useState<string>()
   const [values, setValues] = useState<ProfileOut>(profile)
 
   const { years, months, days } = selectDate()
