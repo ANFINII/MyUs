@@ -180,7 +180,7 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             nickname=input.nickname,
             is_active=True,
             is_staff=False,
-            date_joined=datetime.now(),
+            joined_at=datetime.now(),
         ),
         profile=ProfileData(
             last_name=input.last_name,
@@ -222,8 +222,8 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
         user_plan=UserPlanData(
             plan=PlanName.FREE,
             is_paid=False,
-            start_date=None,
-            end_date=None,
+            started_at=None,
+            ends_at=None,
         ),
     )
 

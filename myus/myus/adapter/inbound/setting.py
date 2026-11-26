@@ -135,8 +135,8 @@ class SettingMypageAPI:
             following_count=mypage.following_count,
             measurement_id=mypage.measurement_id,
             plan=user_plan.plan,
-            plan_start_date=user_plan.start_date,
-            plan_end_date=user_plan.end_date,
+            plan_started_at=user_plan.started_at,
+            plan_ends_at=user_plan.ends_at,
         )
 
         return 200, data

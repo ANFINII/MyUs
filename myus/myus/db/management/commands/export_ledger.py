@@ -40,5 +40,5 @@ class Command(BaseCommand):
                 row.transaction_external_id,
                 row.receipt_number,
                 row.payout_external_id,
-                timezone.localtime(row.payout_arrival_at).strftime("%Y-%m-%d") if row.payout_arrival_at is not None else "",
+                timezone.localtime(row.payout_arrives_at).strftime("%Y-%m-%d") if row.payout_arrives_at is not None else "",
             ])

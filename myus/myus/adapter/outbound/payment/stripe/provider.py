@@ -81,7 +81,7 @@ class StripeProvider(PaymentInterface):
 
         return Result.ok(CancelSuccessData(
             canceled_at=datetime.now(timezone.utc),
-            period_end=stripe_period_end(subscription),
+            period_ends_at=stripe_period_end(subscription),
         ))
 
     @Result.shield_exception()

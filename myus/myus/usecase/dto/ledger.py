@@ -15,4 +15,4 @@ class LedgerRowDTO:
     transaction_external_id: str
     receipt_number: str
     payout_external_id: str
-    payout_arrival_at: datetime | None
+    payout_arrives_at: datetime | None

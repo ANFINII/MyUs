@@ -59,13 +59,13 @@ class PaymentWebhookOut(BaseModel):
 
 class PaymentCancelOut(BaseModel):
     canceled_at: datetime
-    period_end: datetime
+    period_ends_at: datetime
 
 
 class PaymentSubscriptionOut(BaseModel):
     is_canceled: bool
     is_past_due: bool
-    period_end: datetime
+    period_ends_at: datetime
 
 
 class MoneyOut(BaseModel):

@@ -12,7 +12,7 @@ def convert_data(obj: PaymentPayout) -> PayoutData:
         amount=obj.amount,
         currency=Currency(obj.currency),
         status=PayoutStatus(obj.status),
-        arrival_at=obj.arrival_at,
+        arrives_at=obj.arrives_at,
         last_event_at=obj.last_event_at,
     )
 
@@ -25,6 +25,6 @@ def marshal_data(data: PayoutData) -> PaymentPayout:
         amount=data.amount,
         currency=data.currency,
         status=data.status,
-        arrival_at=data.arrival_at,
+        arrives_at=data.arrives_at,
         last_event_at=data.last_event_at,
     )

@@ -38,11 +38,11 @@ class PaymentAPI:
 
         subscription = subscription_ret.ok_value
         if subscription is None:
-            return 200, PaymentSubscriptionOut(is_canceled=False, is_past_due=False, period_end=datetime.min.replace(tzinfo=timezone.utc))
+            return 200, PaymentSubscriptionOut(is_canceled=False, is_past_due=False, period_ends_at=datetime.min.replace(tzinfo=timezone.utc))
 
         is_canceled = subscription.canceled_at != datetime.min.replace(tzinfo=timezone.utc)
         is_past_due = subscription.status == SubscriptionStatus.PAST_DUE
-        return 200, PaymentSubscriptionOut(is_canceled=is_canceled, is_past_due=is_past_due, period_end=subscription.current_period_end)
+        return 200, PaymentSubscriptionOut(is_canceled=is_canceled, is_past_due=is_past_due, period_ends_at=subscription.period_ends_at)
 
     @staticmethod
     @router.get("/plans", response={200: list[PaymentPlanOut], 400: ErrorOut, 500: ErrorOut})
@@ -296,8 +296,8 @@ class PaymentAPI:
 
         cancellation = cancel_ret.ok_value
         match cancellation:
-            case CancelSuccessData(canceled_at=canceled_at, period_end=period_end):
-                return 200, PaymentCancelOut(canceled_at=canceled_at, period_end=period_end)
+            case CancelSuccessData(canceled_at=canceled_at, period_ends_at=period_ends_at):
+                return 200, PaymentCancelOut(canceled_at=canceled_at, period_ends_at=period_ends_at)
             case CancelFailedData(error=error, message=message):
                 log.error("cancel failed", error=error.value, message=message)
                 return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.cancelFailed")

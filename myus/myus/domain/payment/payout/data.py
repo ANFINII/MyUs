@@ -12,5 +12,5 @@ class PayoutData:
     amount: int
     currency: Currency
     status: PayoutStatus
-    arrival_at: datetime
+    arrives_at: datetime
     last_event_at: datetime

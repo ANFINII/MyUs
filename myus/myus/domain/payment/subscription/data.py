@@ -14,6 +14,6 @@ class SubscriptionData:
     price: Money
     status: SubscriptionStatus
     started_at: datetime
-    current_period_end: datetime
+    period_ends_at: datetime
     canceled_at: datetime
     last_event_at: datetime

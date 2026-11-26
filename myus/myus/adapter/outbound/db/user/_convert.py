@@ -37,7 +37,7 @@ def user_data(user: User) -> UserData:
         nickname=user.nickname,
         is_active=user.is_active,
         is_staff=user.is_staff,
-        date_joined=user.date_joined,
+        joined_at=user.joined_at,
     )
 
 
@@ -94,8 +94,8 @@ def user_plan_data(user_plan: UserPlan) -> UserPlanData:
     return UserPlanData(
         plan=user_plan.plan,
         is_paid=user_plan.is_paid,
-        start_date=user_plan.start_date,
-        end_date=user_plan.end_date,
+        started_at=user_plan.started_at,
+        ends_at=user_plan.ends_at,
     )
 
 
@@ -175,8 +175,8 @@ def marshal_user_plan_data(user: User, data: UserAllData) -> UserPlan:
         user=user,
         plan=user_plan.plan,
         is_paid=user_plan.is_paid,
-        start_date=user_plan.start_date,
-        end_date=user_plan.end_date,
+        started_at=user_plan.started_at,
+        ends_at=user_plan.ends_at,
     )
 
 

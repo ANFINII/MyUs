@@ -17,7 +17,7 @@ class FakePayment(PaymentInterface):
         self.refunds: list[tuple[str, int]] = []
         self.cancel_result: CancelResult = CancelSuccessData(
             canceled_at=datetime(2026, 10, 15, tzinfo=timezone.utc),
-            period_end=datetime(2026, 11, 1, tzinfo=timezone.utc),
+            period_ends_at=datetime(2026, 11, 1, tzinfo=timezone.utc),
         )
 
     def create_checkout(self, input: CheckoutData) -> Result[CheckoutResult, FatalError]:
@@ -30,7 +30,7 @@ class FakePayment(PaymentInterface):
         self.canceled_ids.append(external_id)
         self.idempotency_keys.append(idempotency_key)
         if isinstance(self.cancel_result, CancelSuccessData) and external_id in self.subscriptions:
-            self.subscriptions[external_id] = replace(self.subscriptions[external_id], canceled_at=self.cancel_result.canceled_at, current_period_end=self.cancel_result.period_end)
+            self.subscriptions[external_id] = replace(self.subscriptions[external_id], canceled_at=self.cancel_result.canceled_at, current_period_end=self.cancel_result.period_ends_at)
         return Result.ok(self.cancel_result)
 
     def revoke_cancellation(self, external_id: str) -> Result[RevokeResult, FatalError]:

@@ -47,7 +47,7 @@ interface Props {
 
 export default function Userpage(props: Props): React.JSX.Element {
   const { userpage, ulid, channelUlid, media, series, playlists, advertises } = props
-  const { avatar, banner, nickname, email, bio, dateJoined, channels } = userpage
+  const { avatar, banner, nickname, email, bio, joinedAt, channels } = userpage
 
   const router = useRouter()
   const { t, i18n } = useTranslation()
@@ -62,7 +62,7 @@ export default function Userpage(props: Props): React.JSX.Element {
 
   const isSelf = user.isActive && user.nickname === nickname
   const selectedTab = Object.values(UserpageTab).find((value) => value === router.query.tab) ?? (search.name ? UserpageTab.Posts : UserpageTab.Info)
-  const formattedDate = new Date(dateJoined).toLocaleDateString(i18n.language, { year: 'numeric', month: 'long', day: 'numeric' })
+  const formattedDate = new Date(joinedAt).toLocaleDateString(i18n.language, { year: 'numeric', month: 'long', day: 'numeric' })
   const selectedChannel = userChannels.find((c) => c.ulid === channelUlid)
   const isSubscribe = !!selectedChannel && subscribeChannelUlids.includes(selectedChannel.ulid)
   const seriesGroups = Object.values(MediaType)

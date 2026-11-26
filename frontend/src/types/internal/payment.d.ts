@@ -13,7 +13,7 @@ export interface Product {
 export interface PaymentSubscriptionOut {
   isCanceled: boolean
   isPastDue: boolean
-  periodEnd: string
+  periodEndsAt: string
 }
 
 export interface PaymentPlanOut {
@@ -77,7 +77,7 @@ export interface PaymentSellerOnboardOut {
 
 export interface PaymentCancelOut {
   canceledAt: string
-  periodEnd: string
+  periodEndsAt: string
 }
 
 export interface Plan {
