@@ -4,6 +4,7 @@ from django.core.validators import RegexValidator
 from django.db import models
 from django.utils import timezone
 from myus.utils.constants.choice import COUNTRY_CHOICES, GENDER_CHOICES, PLAN_CHOICES, BAR_COLOR_CHOICES, PLAYER_COLOR_CHOICES
+from myus.utils.enum.user import PlanName
 from myus.utils.functions.file import avatar_upload
 
 
@@ -37,9 +38,9 @@ class User(AbstractBaseUser):
     username    = models.CharField(max_length=20, unique=True)
     nickname    = models.CharField(max_length=80, unique=True)
     is_active   = models.BooleanField()
-    is_staff    = models.BooleanField()
+    is_staff    = models.BooleanField(default=False)
     last_login  = models.DateTimeField(auto_now_add=True)
-    date_joined = models.DateTimeField()
+    date_joined = models.DateTimeField(default=timezone.now)
 
     objects = UserManager()
 
@@ -91,8 +92,8 @@ class UserMypage(models.Model):
     banner          = models.ImageField(upload_to=avatar_upload, max_length=255, default=img, blank=True)
     email           = models.EmailField(max_length=255, blank=True)
     bio             = models.TextField()
-    follower_count  = models.IntegerField(verbose_name="follower")
-    following_count = models.IntegerField(verbose_name="follow")
+    follower_count  = models.IntegerField(verbose_name="follower", default=0)
+    following_count = models.IntegerField(verbose_name="follow", default=0)
     measurement_id  = models.CharField(max_length=20, blank=True)
 
     class Meta:
@@ -137,8 +138,8 @@ class UserPlan(models.Model):
     """UserPlan"""
     id           = models.BigAutoField(primary_key=True)
     user         = models.OneToOneField(User, on_delete=models.CASCADE, related_name="user_plan")
-    plan         = models.CharField(max_length=30, choices=PLAN_CHOICES)
-    is_paid      = models.BooleanField()
+    plan         = models.CharField(max_length=30, choices=PLAN_CHOICES, default=PlanName.FREE)
+    is_paid      = models.BooleanField(default=False)
     start_date   = models.DateTimeField(blank=True, null=True)
     end_date     = models.DateTimeField(blank=True, null=True)
 

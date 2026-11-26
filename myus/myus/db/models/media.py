@@ -2,6 +2,7 @@ from django_ulid.models import ulid
 from django.contrib import admin
 from django.db import models
 from myus.utils.constants.choice import ENCODE_STATUS_CHOICES
+from myus.utils.enum.media import EncodeStatus
 from myus.utils.functions.file import audio_upload, comic_storage, comic_upload, hires_upload, image_upload, picture_storage, private_storage, video_upload
 from .base import MediaModel
 from .channel import Channel
@@ -21,12 +22,12 @@ class Video(models.Model, MediaModel):
     image         = models.ImageField(upload_to=image_upload, max_length=255, blank=True)
     video         = models.FileField(upload_to=video_upload, max_length=255, blank=True)
     convert       = models.FileField(upload_to=video_upload, max_length=255, blank=True)
-    encode_status = models.CharField(max_length=10, choices=ENCODE_STATUS_CHOICES)
+    encode_status = models.CharField(max_length=10, choices=ENCODE_STATUS_CHOICES, default=EncodeStatus.ENCODING)
     is_advertise  = models.BooleanField()
     category      = models.ManyToManyField(Category, blank=True)
     hashtag       = models.ManyToManyField(Hashtag, through=VideoHashtag, blank=True)
     like          = models.ManyToManyField(User, related_name="video_like", blank=True)
-    read          = models.IntegerField()
+    read          = models.IntegerField(default=0)
     is_published  = models.BooleanField()
     published_at  = models.DateTimeField()
     created       = models.DateTimeField(auto_now_add=True)
@@ -58,7 +59,7 @@ class Audio(models.Model, MediaModel):
     category      = models.ManyToManyField(Category, blank=True)
     hashtag       = models.ManyToManyField(Hashtag, through=AudioHashtag, blank=True)
     like          = models.ManyToManyField(User, related_name="audio_like", blank=True)
-    read          = models.IntegerField()
+    read          = models.IntegerField(default=0)
     is_published  = models.BooleanField()
     published_at  = models.DateTimeField()
     created       = models.DateTimeField(auto_now_add=True)
@@ -103,7 +104,7 @@ class Blog(models.Model, MediaModel):
     category     = models.ManyToManyField(Category, blank=True)
     hashtag      = models.ManyToManyField(Hashtag, through=BlogHashtag, blank=True)
     like         = models.ManyToManyField(User, related_name="blog_like", blank=True)
-    read         = models.IntegerField()
+    read         = models.IntegerField(default=0)
     is_published = models.BooleanField()
     published_at = models.DateTimeField()
     is_promotion = models.BooleanField()
@@ -132,7 +133,7 @@ class Comic(models.Model, MediaModel):
     category     = models.ManyToManyField(Category, blank=True)
     hashtag      = models.ManyToManyField(Hashtag, through=ComicHashtag, blank=True)
     like         = models.ManyToManyField(User, related_name="comic_like", blank=True)
-    read         = models.IntegerField()
+    read         = models.IntegerField(default=0)
     is_published = models.BooleanField()
     published_at = models.DateTimeField()
     created      = models.DateTimeField(auto_now_add=True)
@@ -175,7 +176,7 @@ class Picture(models.Model, MediaModel):
     category      = models.ManyToManyField(Category, blank=True)
     hashtag       = models.ManyToManyField(Hashtag, through=PictureHashtag, blank=True)
     like          = models.ManyToManyField(User, related_name="picture_like", blank=True)
-    read          = models.IntegerField()
+    read          = models.IntegerField(default=0)
     is_published  = models.BooleanField()
     published_at  = models.DateTimeField()
     created       = models.DateTimeField(auto_now_add=True)
@@ -219,7 +220,7 @@ class Chat(models.Model):
     category     = models.ManyToManyField(Category, blank=True)
     hashtag      = models.ManyToManyField(Hashtag, through=ChatHashtag, blank=True)
     like         = models.ManyToManyField(User, related_name="chat_like", blank=True)
-    read         = models.IntegerField()
+    read         = models.IntegerField(default=0)
     period       = models.DateField(blank=True, null=True)
     sale_period  = models.DateField(blank=True, null=True)
     is_published = models.BooleanField()

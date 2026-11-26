@@ -2,6 +2,7 @@ import datetime
 from django_ulid.models import ulid
 from django.db import models
 from myus.utils.constants.choice import CURRENCY_CHOICES, PROVIDER_CHOICES, PRODUCT_TYPE_CHOICES, PAYMENT_STATUS_CHOICES, LEDGER_ENTRY_TYPE_CHOICES, PAYOUT_STATUS_CHOICES, SUBSCRIPTION_STATUS_CHOICES, WEBHOOK_EVENT_TYPE_CHOICES
+from myus.utils.enum.payment import SubscriptionStatus, PaymentStatus, PayoutStatus
 from .user import User
 
 DATETIME_MIN = datetime.datetime.min.replace(tzinfo=datetime.timezone.utc)
@@ -17,8 +18,8 @@ class PaymentEvent(models.Model):
     payload      = models.TextField(blank=True)
     content      = models.TextField(blank=True)
     occurred_at  = models.DateTimeField()
-    processed_at = models.DateTimeField()
-    attempts     = models.PositiveIntegerField()
+    processed_at = models.DateTimeField(default=DATETIME_MIN)
+    attempts     = models.PositiveIntegerField(default=0)
     last_error   = models.TextField(blank=True)
     created      = models.DateTimeField(auto_now_add=True)
 
@@ -63,7 +64,7 @@ class PaymentSeller(models.Model):
     user        = models.ForeignKey(User, on_delete=models.PROTECT, related_name="payment_sellers")
     provider    = models.CharField(max_length=20, choices=PROVIDER_CHOICES)
     external_id = models.CharField(max_length=255)
-    is_enabled  = models.BooleanField()
+    is_enabled  = models.BooleanField(default=False)
     created     = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -87,11 +88,11 @@ class Subscription(models.Model):
     product_code       = models.CharField(max_length=30)
     price_amount       = models.IntegerField()
     price_currency     = models.CharField(max_length=3, choices=CURRENCY_CHOICES)
-    status             = models.CharField(max_length=20, choices=SUBSCRIPTION_STATUS_CHOICES)
+    status             = models.CharField(max_length=20, choices=SUBSCRIPTION_STATUS_CHOICES, default=SubscriptionStatus.INCOMPLETE)
     started_at         = models.DateTimeField()
     current_period_end = models.DateTimeField()
-    canceled_at        = models.DateTimeField()
-    last_event_at      = models.DateTimeField()
+    canceled_at        = models.DateTimeField(default=DATETIME_MIN)
+    last_event_at      = models.DateTimeField(default=DATETIME_MIN)
 
     def __str__(self):
         return f"{self.payment_customer_id}:{self.product_code}:{self.status}"
@@ -116,9 +117,9 @@ class PaymentTransaction(models.Model):
     currency         = models.CharField(max_length=3, choices=CURRENCY_CHOICES)
     tax_rate         = models.IntegerField()
     receipt_number   = models.CharField(max_length=30, blank=True)
-    status           = models.CharField(max_length=20, choices=PAYMENT_STATUS_CHOICES)
-    paid_at          = models.DateTimeField()
-    last_event_at    = models.DateTimeField()
+    status           = models.CharField(max_length=20, choices=PAYMENT_STATUS_CHOICES, default=PaymentStatus.PENDING)
+    paid_at          = models.DateTimeField(default=DATETIME_MIN)
+    last_event_at    = models.DateTimeField(default=DATETIME_MIN)
 
     def __str__(self):
         return f"{self.payment_customer_id}:{self.external_id}:{self.status}"
@@ -142,9 +143,9 @@ class PaymentPayout(models.Model):
     external_id   = models.CharField(max_length=255)
     amount        = models.IntegerField()
     currency      = models.CharField(max_length=3, choices=CURRENCY_CHOICES)
-    status        = models.CharField(max_length=20, choices=PAYOUT_STATUS_CHOICES)
+    status        = models.CharField(max_length=20, choices=PAYOUT_STATUS_CHOICES, default=PayoutStatus.PENDING)
     arrival_at    = models.DateTimeField()
-    last_event_at = models.DateTimeField()
+    last_event_at = models.DateTimeField(default=DATETIME_MIN)
 
     def __str__(self):
         return f"{self.provider}:{self.external_id}:{self.status}"

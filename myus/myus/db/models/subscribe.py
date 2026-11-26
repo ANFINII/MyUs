@@ -8,7 +8,7 @@ class Subscribe(models.Model):
     id           = models.BigAutoField(primary_key=True)
     user         = models.ForeignKey(User, on_delete=models.CASCADE)
     channel      = models.ForeignKey(Channel, on_delete=models.CASCADE)
-    is_subscribe = models.BooleanField()
+    is_subscribe = models.BooleanField(default=True)
     created      = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

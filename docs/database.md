@@ -149,17 +149,21 @@ class Product(models.Model):
 
 ## 初期値
 
-モデルに `default` を付けない。既にある行に入れる値はマイグレーションに書く。
+作るときに必ず同じ値で始まるものだけ `default` を付ける。数の 0、最初の状態、まだ起きていない日時の印などで、作る人が決めるものには付けない。
 
 ```python
 # よい例
-view_count = models.IntegerField()
+view_count = models.IntegerField(default=0)
+status = models.CharField(max_length=20, choices=PAYMENT_STATUS_CHOICES, default=PaymentStatus.PENDING)
+is_published = models.BooleanField()
+published_at = models.DateTimeField()
 
 # だめな例
-view_count = models.IntegerField(default=0)
+is_published = models.BooleanField(default=True)
+published_at = models.DateTimeField(default=timezone.now)
 ```
 
-あとから列を足すときだけ、一時的に `default` を付けてよい。バックフィルのコマンドで本番まで値を入れたら、後の PR で `default` を消す。
+既にある行に入れる値はマイグレーションに書く。あとから列を足すときだけ、作る人が決める列にも一時的に `default` を付けてよい。バックフィルのコマンドで本番まで値を入れたら、後の PR で `default` を消す。
 
 ## インデックス
 
