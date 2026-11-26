@@ -51,7 +51,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
             )}
           </div>
         </div>
-        <MediaDetailCommon media={{ mediaPath: MediaPath.Video, ...other }} list={list} series={series} handleToast={handleToast} />
+        <MediaDetailCommon media={{ mediaPath: MediaPath.Video, ...other }} list={list} series={series} onToast={handleToast} />
       </MediaDetail>
     </Main>
   )

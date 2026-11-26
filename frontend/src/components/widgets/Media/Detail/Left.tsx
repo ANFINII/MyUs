@@ -53,11 +53,11 @@ interface Props {
     mediaUser: MediaUser
     mediaPath: MediaPath
   }
-  handleToast: (content: string, isError: boolean) => void
+  onToast: (content: string, isError: boolean) => void
 }
 
 export default function MediaDetailLeft(props: Props): React.JSX.Element {
-  const { media, handleToast } = props
+  const { media, onToast } = props
   const { title, content, read, publishAt, channel, mediaUser } = media
 
   const initFormState = {
@@ -94,7 +94,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
     if (!mediaType) return
     const request: LikeMediaIn = { ulid, mediaType }
     const ret = await postLikeMedia(request)
-    if (ret.isErr()) return handleToast(FetchError.Post, true)
+    if (ret.isErr()) return onToast(FetchError.Post, true)
     const data = ret.value
     setFormState((prev) => ({ ...prev, ...data }))
   }
@@ -109,7 +109,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
     const ret = await postComment(request)
     if (ret.isErr()) {
       handleLoading(false)
-      handleToast(FetchError.Post, true)
+      onToast(FetchError.Post, true)
       return
     }
     const data = ret.value
@@ -130,7 +130,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
             <CountLike isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
           </div>
 
-          <Hashtags hashtags={hashtags} mediaPath={media.mediaPath} mediaUlid={media.ulid} isOwner={isOwner} onUpdate={handleHashtags} onToast={handleToast} />
+          <Hashtags hashtags={hashtags} mediaPath={media.mediaPath} mediaUlid={media.ulid} isOwner={isOwner} onUpdate={handleHashtags} onToast={onToast} />
         </VStack>
 
         <Divide />
@@ -139,7 +139,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
           <HStack gap="4" justify="between">
             <ProfileInfo avatar={channel.avatar} ulid={channel.ownerUlid} name={channel.name} countLabel={t('count.subscribers')} count={subscribeCount} />
             <div className={style.content_detail_p2}>
-              <SubscribeButton isSubscribe={isSubscribe} disabled={isFollowDisable} count={subscribeCount} channel={channel} onSubscribe={handleSubscribe} handleToast={handleToast} />
+              <SubscribeButton isSubscribe={isSubscribe} disabled={isFollowDisable} count={subscribeCount} channel={channel} onSubscribe={handleSubscribe} onToast={onToast} />
             </div>
           </HStack>
           <MediaDescription content={content} isExpand={isContentView} className={style.content_detail_p1} onExpand={handleContentView} />
@@ -152,7 +152,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
         <View isView={isCommentView} onView={handleCommentView} gap="6" content={isCommentView ? t('view.collapse') : t('view.expand')}>
           <VStack gap="10" className={cx(style.comment_aria, isCommentView && style.active)}>
             {comments.map((comment) => (
-              <CommentContent key={comment.ulid} comment={comment} user={user} setFormState={setFormState} handleToast={handleToast} />
+              <CommentContent key={comment.ulid} comment={comment} user={user} setFormState={setFormState} onToast={onToast} />
             ))}
           </VStack>
         </View>

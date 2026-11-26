@@ -7,7 +7,6 @@ import { useApiError } from 'components/hooks/useApiError'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
-import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Alert from 'components/parts/Alert'
 import Button from 'components/parts/Button'
@@ -28,8 +27,7 @@ export default function ResetConfirm(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { handleToast } = useToast()
-  const { message, setMessage, handleError } = useApiError({ handleToast })
+  const { message, setMessage, handleError } = useApiError()
   const [values, setValues] = useState<PasswordResetIn>({ token, password1: '', password2: '' })
 
   const handleBack = () => router.push('/account/login')

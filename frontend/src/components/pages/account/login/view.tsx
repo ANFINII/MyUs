@@ -8,7 +8,6 @@ import { useApiError } from 'components/hooks/useApiError'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
-import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import Alert from 'components/parts/Alert'
@@ -25,8 +24,7 @@ export default function Login(): React.JSX.Element {
   const { updateUser } = useUser()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { handleToast } = useToast()
-  const { message, handleError } = useApiError({ handleToast })
+  const { message, handleError } = useApiError()
   const [values, setValues] = useState<LoginIn>({ username: '', password: '' })
 
   const handleProfile = () => router.push('/setting/profile')

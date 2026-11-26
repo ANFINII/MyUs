@@ -148,7 +148,7 @@ export default function Userpage(props: Props): React.JSX.Element {
               nickname={nickname}
               followerCount={followerCount}
               onFollow={handleFollow}
-              handleToast={handleToast}
+              onToast={handleToast}
             />
           </span>
         </div>
@@ -205,7 +205,7 @@ export default function Userpage(props: Props): React.JSX.Element {
                       count={selectedChannel.count}
                       channel={selectedChannel}
                       onSubscribe={handleSubscribe}
-                      handleToast={handleToast}
+                      onToast={handleToast}
                     />
                   </span>
                 </div>

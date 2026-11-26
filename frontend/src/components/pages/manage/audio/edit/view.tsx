@@ -110,7 +110,7 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
           </div>
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" onChange={handleImage} />
           <InputFile label={t('manage.form.audio')} accept="audio/*" onChange={handleFile} />
-          <HiresSale ulid={data.ulid} seller={seller} hires={data.hires} product={data.product} handleToast={handleToast} />
+          <HiresSale ulid={data.ulid} seller={seller} hires={data.hires} product={data.product} onToast={handleToast} />
         </VStack>
       </form>
       {isModal && <LyricEditor src={audioUrl || data.audio} lyric={values.lyric} onClose={handleModal} onApply={handleLyric} />}

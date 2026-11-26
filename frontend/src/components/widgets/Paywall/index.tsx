@@ -18,11 +18,11 @@ interface Props {
   notice: string
   product: Product
   isSaleClosed?: boolean
-  handleToast: (content: string, isError: boolean) => void
+  onToast: (content: string, isError: boolean) => void
 }
 
 export default function Paywall(props: Props): React.JSX.Element {
-  const { title, label, notice, product, isSaleClosed = false, handleToast } = props
+  const { title, label, notice, product, isSaleClosed = false, onToast } = props
 
   const router = useRouter()
   const { t, i18n } = useTranslation()
@@ -35,7 +35,7 @@ export default function Paywall(props: Props): React.JSX.Element {
     const ret = await postPaymentProductCheckout({ productUlid: product.ulid, locale })
     if (ret.isErr()) {
       handleLoading(false)
-      handleToast(errorMessage(ret.error, FetchError.Post), true)
+      onToast(errorMessage(ret.error, FetchError.Post), true)
       return
     }
     router.push(ret.value.url)

@@ -94,7 +94,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
                 count={subscribeCount}
                 channel={channel}
                 onSubscribe={onSubscribe}
-                handleToast={onToast}
+                onToast={onToast}
               />
             </div>
           </HStack>

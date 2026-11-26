@@ -5,11 +5,11 @@ import IconShare from 'components/parts/Icon/Share'
 
 interface Props {
   path: string
-  handleToast: (content: string, isError: boolean) => void
+  onToast: (content: string, isError: boolean) => void
 }
 
 export default function ShareButton(props: Props): React.JSX.Element {
-  const { path, handleToast } = props
+  const { path, onToast } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -17,9 +17,9 @@ export default function ShareButton(props: Props): React.JSX.Element {
   const handleShare = async () => {
     try {
       await navigator.clipboard.writeText(router.buildUrl(path))
-      handleToast('share.copied', false)
+      onToast('share.copied', false)
     } catch {
-      handleToast('share.failed', true)
+      onToast('share.failed', true)
     }
   }
 

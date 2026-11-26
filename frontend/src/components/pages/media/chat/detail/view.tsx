@@ -273,7 +273,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                         notice={t('media.chat.paywallNotice')}
                         product={product}
                         isSaleClosed={isSaleClosed}
-                        handleToast={handleToast}
+                        onToast={handleToast}
                       />
                     </div>
                   ) : (
