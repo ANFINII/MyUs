@@ -127,12 +127,12 @@ export default function Alert(props: Props): React.JSX.Element {
 
 ## 日付と日時の型
 
-型の日付と日時は、出力も入力も `Date` にする。入力欄 `DatePicker` に渡すときと、API に送るときに文字列に直す。日付は `datetimeLocal(x).slice(0, 10)`、日時は `datetimeISO(x)` で直す。
+型の日付と日時は、出力も入力も `Date` にする。API にはそのまま渡し、入力欄 `DatePicker` に渡すときだけ `datetimeLocal(x)` で文字列に直す。入力欄から届いた文字列は `new Date(x)` にする。
 
 ```typescript
 // よい例
 endsOn?: Date
-return await apiOut(apiClient('json').post(apiChats, camelSnake({ ...request, publishedAt: datetimeISO(request.publishedAt), endsOn: request.endsOn ? datetimeLocal(request.endsOn).slice(0, 10) : null })))
+const handleEndsOn = (endsOn: string) => setValues({ ...values, endsOn: new Date(endsOn) })
 
 // だめな例
 endsOn?: string
