@@ -28,7 +28,7 @@ export default function ResetConfirm(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const { message, setMessage, handleError } = useApiError({ handleToast })
   const [values, setValues] = useState<PasswordResetIn>({ token, password1: '', password2: '' })
 
@@ -56,7 +56,7 @@ export default function ResetConfirm(props: Props): React.JSX.Element {
   }
 
   return (
-    <Main metaTitle={t('account.reset.confirmTitle')} size="s" toast={toast} isFooter>
+    <Main metaTitle={t('account.reset.confirmTitle')} size="s" isFooter>
       <article className={style.account}>
         <form method="POST" action="" className={style.form} onSubmit={handleSubmit}>
           <h1 className={style.title}>{t('account.reset.confirmTitle')}</h1>

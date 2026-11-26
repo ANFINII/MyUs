@@ -46,7 +46,7 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const [isSale, setIsSale] = useState<boolean>(!!data.product)
   const [images, setImages] = useState<ImageItem[]>(data.images.map((image) => ({ key: image.path, src: image.url })))
   const [values, setValues] = useState<Omit<PictureUpdateIn, 'images'>>({ categoryUlid, title, content, price, isCommercial, publish, publishAt: datetimeISO(publishAt) })
@@ -93,7 +93,7 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
   )
 
   return (
-    <Main title="Picture" type="table" size="l" toast={toast} isFooter={false} button={button}>
+    <Main title="Picture" type="table" size="l" isFooter={false} button={button}>
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.publish} onClick={handlePublish} />

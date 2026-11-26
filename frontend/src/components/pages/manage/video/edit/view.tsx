@@ -44,7 +44,7 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
   const { user } = useUser()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const [values, setValues] = useState<VideoUpdateIn>({ categoryUlid, title, content, publish, publishAt: datetimeISO(publishAt), isAdvertise, videoUpload: '' })
   const [video, setVideo] = useState<File>()
   const [isUploading, setIsUploading] = useState<boolean>(false)
@@ -97,7 +97,7 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
   )
 
   return (
-    <Main title="Video" type="table" size="l" toast={toast} isFooter={false} button={button}>
+    <Main title="Video" type="table" size="l" isFooter={false} button={button}>
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
           {isEncodeFailed && <Alert type="error">{t('manage.video.encodeFailedNotice')}</Alert>}

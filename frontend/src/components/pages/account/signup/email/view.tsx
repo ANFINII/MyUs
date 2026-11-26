@@ -21,7 +21,7 @@ export default function SignupEmail(): React.JSX.Element {
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const { message, handleError } = useApiError({ handleToast })
   const [email, setEmail] = useState<string>('')
 
@@ -44,7 +44,7 @@ export default function SignupEmail(): React.JSX.Element {
   }
 
   return (
-    <Main metaTitle={t('account.signup.title')} size="s" toast={toast} isFooter>
+    <Main metaTitle={t('account.signup.title')} size="s" isFooter>
       <article className={style.account}>
         <form method="POST" action="" className={style.form} onSubmit={handleSubmit}>
           <h1 className={style.signup_title}>{t('account.signup.title')}</h1>

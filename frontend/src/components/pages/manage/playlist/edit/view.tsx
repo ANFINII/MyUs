@@ -38,7 +38,7 @@ export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
   const queryClient = useQueryClient()
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const [isPublish, setIsPublish] = useState<boolean>(publish)
   const [editTitle, setEditTitle] = useState<string>(title)
   const [editDescription, setEditDescription] = useState<string>(description)
@@ -75,7 +75,7 @@ export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
   )
 
   return (
-    <Main title="Playlist" type="table" toast={toast} isFooter={false} button={button}>
+    <Main title="Playlist" type="table" isFooter={false} button={button}>
       <section className={style.header}>
         <div className={style.thumbnail_box}>{thumbnailImage ? <ExImage src={thumbnailImage} className={style.thumbnail} /> : <IconPlaylist size="48" className={style.icon} />}</div>
         <div className={style.form}>

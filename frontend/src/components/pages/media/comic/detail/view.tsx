@@ -18,12 +18,12 @@ export default function ComicDetail(props: Props): React.JSX.Element {
   const { image, pageCount, isPurchased, pages, product, publish, ...other } = detail
 
   const { t } = useTranslation()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
 
   const isLocked = !!product && pages.length < pageCount && !isPurchased
 
   return (
-    <Main metaTitle="Comic" toast={toast}>
+    <Main metaTitle="Comic">
       <MediaDetail publish={publish}>
         <ImageViewer pages={[image, ...pages]} />
         {isLocked && product && <Paywall title={t('media.comic.paywallTitle')} notice={t('media.comic.paywallNotice')} product={product} handleToast={handleToast} />}

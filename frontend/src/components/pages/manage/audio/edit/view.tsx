@@ -45,7 +45,7 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [audioUrl, setAudioUrl] = useState<string>('')
   const [values, setValues] = useState<AudioUpdateIn>({ categoryUlid, title, content, lyric, publish, publishAt: datetimeISO(publishAt) })
@@ -93,7 +93,7 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
   )
 
   return (
-    <Main title="Audio" type="table" size="l" toast={toast} isFooter={false} button={button}>
+    <Main title="Audio" type="table" size="l" isFooter={false} button={button}>
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.publish} onClick={handlePublish} />

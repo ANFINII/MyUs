@@ -34,7 +34,7 @@ export default function Payment(props: Props): React.JSX.Element {
   const queryClient = useQueryClient()
   const { t, i18n } = useTranslation()
   const { loading, handleLoading } = useLoading()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const [isMethodLoading, setIsMethodLoading] = useState<boolean>(false)
   const [isSellerLoading, setIsSellerLoading] = useState<boolean>(false)
 
@@ -89,7 +89,7 @@ export default function Payment(props: Props): React.JSX.Element {
   }
 
   return (
-    <Main metaTitle={t('setting.payment.title')} size="m" toast={toast}>
+    <Main metaTitle={t('setting.payment.title')} size="m">
       <div className={style.payment}>
         <CurrentBanner planName={currentPlan} notice={notice} />
 

@@ -33,7 +33,7 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
   const queryClient = useQueryClient()
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const [title, setTitle] = useState<string>(data.title)
   const [items, setItems] = useState<SeriesItem[]>(data.items)
   const [candidates, setCandidates] = useState<SeriesItem[]>(data.candidates)
@@ -82,7 +82,7 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
   )
 
   return (
-    <Main title="Series" type="table" size="l" toast={toast} isFooter={false} button={button}>
+    <Main title="Series" type="table" size="l" isFooter={false} button={button}>
       <form>
         <VStack gap="8">
           <SelectBox label={t('manage.series.mediaType')} value={data.mediaType} options={mediaTypeOptions} disabled />

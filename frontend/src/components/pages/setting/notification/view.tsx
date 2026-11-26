@@ -21,7 +21,7 @@ export default function SettingNotification(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const [values, setValues] = useState<UserNotification>(userNotification)
 
   const handleToggle = (key: keyof UserNotification) => setValues((prev) => ({ ...prev, [key]: !prev[key] }))
@@ -54,7 +54,7 @@ export default function SettingNotification(props: Props): React.JSX.Element {
   )
 
   return (
-    <Main title={t('setting.notification.title')} type="table" size="l" toast={toast} button={button}>
+    <Main title={t('setting.notification.title')} type="table" size="l" button={button}>
       <Table>
         <TableRow isIndent label={t('setting.notification.title')}>
           {t('setting.notification.description')}

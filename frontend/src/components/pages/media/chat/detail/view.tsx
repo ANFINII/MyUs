@@ -71,7 +71,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const { formatNumericDate } = useDatetime()
   const { loading, handleLoading } = useLoading()
   const { navRef, handleNav, handleResize } = useNavResize()
@@ -256,7 +256,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, isSubscribe: data.isSubscribe, subscribeCount: data.count }))
 
   return (
-    <Main metaTitle="Chat" toast={toast}>
+    <Main metaTitle="Chat">
       <MediaDetail publish={detail.publish}>
         <div className={style.chat_section}>
           <div className={style.body_row}>

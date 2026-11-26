@@ -36,7 +36,7 @@ export default function AudioDetail(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const [speed, setSpeed] = useState<number>(1)
   const [isLyricView, setIsLyricView] = useState<boolean>(false)
@@ -69,7 +69,7 @@ export default function AudioDetail(props: Props): React.JSX.Element {
   }
 
   return (
-    <Main metaTitle="Audio" toast={toast}>
+    <Main metaTitle="Audio">
       <MediaDetail publish={publish}>
         <div className={style.media_detail_audio}>
           <div className={style.thumbnail_box}>

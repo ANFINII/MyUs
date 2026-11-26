@@ -39,7 +39,7 @@ export default function PictureCreate(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const [images, setImages] = useState<ImageItem[]>([])
   const [values, setValues] = useState<PictureIn>({ channelUlid, categoryUlid: '', publish: true, publishAt: datetimeISO(), title: '', content: '' })
 
@@ -75,7 +75,7 @@ export default function PictureCreate(props: Props): React.JSX.Element {
   )
 
   return (
-    <Main title="Picture" type="table" size="l" toast={toast} isFooter={false} button={button}>
+    <Main title="Picture" type="table" size="l" isFooter={false} button={button}>
       <form method="POST" action="">
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.publish} onClick={handlePublish} />
