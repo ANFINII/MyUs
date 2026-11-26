@@ -12,14 +12,23 @@ export default function UserpagePage(): React.JSX.Element {
   const params = searchParams(router.query)
   const ulid = String(router.query.ulid ?? '')
   const queryChannel = String(router.query.channel ?? '')
-  const { data: userPage } = useSuspenseQuery(userPageQuery(ulid))
-  const channelUlid = selectChannelUlid(userPage.channels, queryChannel)
+  const { data } = useSuspenseQuery(userPageQuery(ulid))
+  const channelUlid = selectChannelUlid(data.channels, queryChannel)
   const media = useQuery({ ...userPageMediaQuery(ulid, channelUlid, params), enabled: channelUlid !== '' })
   const series = useQuery({ ...userPageSeriesQuery(ulid, channelUlid), enabled: channelUlid !== '' })
   const playlists = useQuery(userPagePlaylistsQuery(ulid))
   const advertises = useQuery(userPageAdvertisesQuery(ulid, params))
 
   return (
-    <Userpage key={`${ulid}${params.search ?? ''}`} userPage={userPage} ulid={ulid} channelUlid={channelUlid} media={media.data ?? initMedia} series={series.data?.items ?? []} playlists={playlists.data?.items ?? []} advertises={advertises.data?.items ?? []} />
+    <Userpage
+      key={`${ulid}${params.search ?? ''}`}
+      userPage={data}
+      ulid={ulid}
+      channelUlid={channelUlid}
+      media={media.data ?? initMedia}
+      series={series.data?.items ?? []}
+      playlists={playlists.data?.items ?? []}
+      advertises={advertises.data?.items ?? []}
+    />
   )
 }
