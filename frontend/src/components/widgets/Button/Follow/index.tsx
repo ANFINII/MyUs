@@ -4,6 +4,7 @@ import { errorMessage } from 'lib/error'
 import { FollowOut } from 'types/internal/user'
 import { postFollow } from 'api/internal/user'
 import { FetchError } from 'utils/constants/enum'
+import { useToast } from 'components/hooks/useToast'
 import Button from 'components/parts/Button'
 import FollowDeleteModal from 'components/widgets/Modal/FollowDelete'
 import style from './Follow.module.scss'
@@ -16,13 +17,13 @@ interface Props {
   nickname: string
   followerCount: number
   onFollow: (data: FollowOut) => void
-  onToast: (content: string, isError: boolean) => void
 }
 
 export default function FollowButton(props: Props): React.JSX.Element {
-  const { isFollow, disabled, ulid, avatar, nickname, followerCount, onFollow, onToast } = props
+  const { isFollow, disabled, ulid, avatar, nickname, followerCount, onFollow } = props
 
   const { t } = useTranslation()
+  const { handleToast } = useToast()
   const [isModal, setIsModal] = useState<boolean>(false)
 
   const handleModal = () => setIsModal(!isModal)
@@ -30,7 +31,7 @@ export default function FollowButton(props: Props): React.JSX.Element {
   const handleFollow = async () => {
     const ret = await postFollow({ ulid, isFollow: !isFollow })
     if (ret.isErr()) {
-      onToast(errorMessage(ret.error, FetchError.Post), true)
+      handleToast(errorMessage(ret.error, FetchError.Post), true)
       return
     }
     onFollow(ret.value)

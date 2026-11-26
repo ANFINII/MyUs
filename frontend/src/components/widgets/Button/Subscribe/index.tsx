@@ -4,6 +4,7 @@ import { errorMessage } from 'lib/error'
 import { Channel, SubscribeOut } from 'types/internal/channel'
 import { postSubscribeChannel } from 'api/internal/channel'
 import { FetchError } from 'utils/constants/enum'
+import { useToast } from 'components/hooks/useToast'
 import Button from 'components/parts/Button'
 import SubscribeDeleteModal from 'components/widgets/Modal/SubscribeDelete'
 import style from './Subscribe.module.scss'
@@ -14,13 +15,13 @@ interface Props {
   count: number
   channel: Channel
   onSubscribe: (data: SubscribeOut) => void
-  onToast: (content: string, isError: boolean) => void
 }
 
 export default function SubscribeButton(props: Props): React.JSX.Element {
-  const { isSubscribe, disabled, count, channel, onSubscribe, onToast } = props
+  const { isSubscribe, disabled, count, channel, onSubscribe } = props
 
   const { t } = useTranslation()
+  const { handleToast } = useToast()
   const [isModal, setIsModal] = useState<boolean>(false)
 
   const handleModal = () => setIsModal(!isModal)
@@ -28,13 +29,13 @@ export default function SubscribeButton(props: Props): React.JSX.Element {
   const handleSubscribe = async () => {
     const ret = await postSubscribeChannel({ channelUlid: channel.ulid, isSubscribe: !isSubscribe })
     if (ret.isErr()) {
-      onToast(errorMessage(ret.error, FetchError.Post), true)
+      handleToast(errorMessage(ret.error, FetchError.Post), true)
       return
     }
     const data = ret.value
     onSubscribe(data)
     if (isModal) handleModal()
-    onToast(data.isSubscribe ? t('subscribe.subscribedToast') : t('subscribe.unsubscribedToast'), false)
+    handleToast(data.isSubscribe ? t('subscribe.subscribedToast') : t('subscribe.unsubscribedToast'), false)
   }
 
   return (

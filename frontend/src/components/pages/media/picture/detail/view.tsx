@@ -68,9 +68,9 @@ export default function PictureDetail(props: Props): React.JSX.Element {
           </section>
         )}
         {product && !isOwner && !isPurchased && (
-          <Paywall title={t('media.picture.originalTitle')} label={saleLabel} notice={t('media.picture.originalNotice')} product={product} onToast={handleToast} />
+          <Paywall title={t('media.picture.originalTitle')} label={saleLabel} notice={t('media.picture.originalNotice')} product={product} />
         )}
-        <MediaDetailCommon media={{ mediaPath: MediaPath.Picture, ...other }} list={list} series={series} onToast={handleToast} />
+        <MediaDetailCommon media={{ mediaPath: MediaPath.Picture, ...other }} list={list} series={series} />
       </MediaDetail>
     </Main>
   )

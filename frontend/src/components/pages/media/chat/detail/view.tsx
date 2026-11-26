@@ -273,7 +273,6 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                         notice={t('media.chat.paywallNotice')}
                         product={product}
                         isSaleClosed={isSaleClosed}
-                        onToast={handleToast}
                       />
                     </div>
                   ) : (
@@ -320,7 +319,6 @@ export default function ChatDetail(props: Props): React.JSX.Element {
               onSubscribe={handleSubscribe}
               onContentExpand={handleContentExpand}
               onHashtags={handleHashtags}
-              onToast={handleToast}
               onClose={handleContent}
             />
           </div>

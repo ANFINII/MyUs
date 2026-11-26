@@ -34,12 +34,11 @@ interface Props {
   onSubscribe: (data: SubscribeOut) => void
   onContentExpand: () => void
   onHashtags: (hashtags: Hashtag[]) => void
-  onToast: (content: string, isError: boolean) => void
   onClose: () => void
 }
 
 export default function SectionContent(props: Props): React.JSX.Element {
-  const { detail, user, series, subscribeCount, isContent, isContentExpand, isFollowDisable, isOwner, onLike, onSubscribe, onContentExpand, onHashtags, onToast, onClose } = props
+  const { detail, user, series, subscribeCount, isContent, isContentExpand, isFollowDisable, isOwner, onLike, onSubscribe, onContentExpand, onHashtags, onClose } = props
   const { ulid, title, content, read, joined, thread, like, publishAt, period, expiresAt, channel, hashtags, mediaUser } = detail
 
   const { t } = useTranslation()
@@ -82,7 +81,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
               </HStack>
               <CountLike isLike={mediaUser.isLike} disable={!user.isActive} size="14" count={like} onClick={onLike} />
             </HStack>
-            <Hashtags hashtags={hashtags} mediaPath={MediaPath.Chat} mediaUlid={ulid} isOwner={isOwner} onUpdate={onHashtags} onToast={onToast} />
+            <Hashtags hashtags={hashtags} mediaPath={MediaPath.Chat} mediaUlid={ulid} isOwner={isOwner} onUpdate={onHashtags} />
           </VStack>
           <Divide />
           <HStack gap="4" justify="between">
@@ -94,7 +93,6 @@ export default function SectionContent(props: Props): React.JSX.Element {
                 count={subscribeCount}
                 channel={channel}
                 onSubscribe={onSubscribe}
-                onToast={onToast}
               />
             </div>
           </HStack>

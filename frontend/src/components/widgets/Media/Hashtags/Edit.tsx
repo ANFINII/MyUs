@@ -6,6 +6,7 @@ import { putMediaHashtags } from 'api/internal/hashtag'
 import { MediaPath, MediaType } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { useDragSort } from 'components/hooks/useDragSort'
+import { useToast } from 'components/hooks/useToast'
 import Button from 'components/parts/Button'
 import ButtonClose from 'components/parts/Button/Close'
 import IconGrip from 'components/parts/Icon/Grip'
@@ -39,13 +40,13 @@ interface Props {
   mediaUlid: string
   onSave: (hashtags: Hashtag[]) => void
   onCancel: () => void
-  onToast?: (content: string, isError: boolean) => void
 }
 
 export default function HashtagsEdit(props: Props): React.JSX.Element {
-  const { hashtags, master, isMasterLoading, mediaPath, mediaUlid, onSave, onCancel, onToast } = props
+  const { hashtags, master, isMasterLoading, mediaPath, mediaUlid, onSave, onCancel } = props
 
   const { t } = useTranslation()
+  const { handleToast } = useToast()
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [editTags, setEditTags] = useState<Hashtag[]>([...hashtags])
   const [inputTag, setInputTag] = useState<string>('')
@@ -79,11 +80,11 @@ export default function HashtagsEdit(props: Props): React.JSX.Element {
     })
     setIsLoading(false)
     if (ret.isErr()) {
-      onToast?.(t('hashtag.saveError'), true)
+      handleToast(t('hashtag.saveError'), true)
       return
     }
     onSave(ret.value)
-    onToast?.(t('hashtag.saved'), false)
+    handleToast(t('hashtag.saved'), false)
   }
 
   return (

@@ -10,6 +10,7 @@ import cx from 'utils/functions/cx'
 import { commentTypeNameEnum } from 'utils/functions/media/common'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
+import { useToast } from 'components/hooks/useToast'
 import ActionButton from 'components/parts/Action/Button'
 import AvatarLink from 'components/parts/Avatar/Link'
 import CountLike from 'components/parts/Count/Like'
@@ -29,17 +30,17 @@ interface Props {
   comment: Comment
   user: UserMe
   setFormState: Dispatch<SetStateAction<MediaDetailState>>
-  onToast: (content: string, isError: boolean) => void
 }
 
 export default function CommentContent(props: Props): React.JSX.Element {
-  const { comment, user, setFormState, onToast } = props
+  const { comment, user, setFormState } = props
   const { ulid, author, text } = comment
   const { isActive } = user
 
   const router = useRouter()
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
+  const { handleToast } = useToast()
   const [isMenu, setIsMenu] = useState<boolean>(false)
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isEdit, setIsEdit] = useState<boolean>(false)
@@ -63,7 +64,7 @@ export default function CommentContent(props: Props): React.JSX.Element {
   const handleLike = async () => {
     const request: LikeCommentIn = { ulid }
     const ret = await postLikeComment(request)
-    if (ret.isErr()) return onToast(FetchError.Post, true)
+    if (ret.isErr()) return handleToast(FetchError.Post, true)
     const data = ret.value
     setIsLike(data.isLike)
     setLikeCount(data.likeCount)
@@ -84,7 +85,7 @@ export default function CommentContent(props: Props): React.JSX.Element {
     const ret = await postComment(request)
     if (ret.isErr()) {
       handleLoading(false)
-      onToast(FetchError.Post, true)
+      handleToast(FetchError.Post, true)
       return
     }
     setReplys([ret.value, ...replys])
@@ -97,7 +98,7 @@ export default function CommentContent(props: Props): React.JSX.Element {
     const text = commentText
     const ret = await putComment(ulid, { text })
     if (ret.isErr()) {
-      onToast(FetchError.Put, true)
+      handleToast(FetchError.Put, true)
       handleLoading(false)
       return
     }
@@ -111,7 +112,7 @@ export default function CommentContent(props: Props): React.JSX.Element {
     const ret = await deleteComment(ulid)
     if (ret.isErr()) {
       handleLoading(false)
-      onToast(FetchError.Delete, true)
+      handleToast(FetchError.Delete, true)
       return
     }
     handleLoading(false)
@@ -151,7 +152,7 @@ export default function CommentContent(props: Props): React.JSX.Element {
       {isThreadView && (
         <VStack gap="5" className={cx(replys.length > 0 && 'mt_10 ml_50')}>
           {replys.map((reply) => (
-            <CommentThread key={reply.ulid} reply={reply} user={user} setReplys={setReplys} onToast={onToast} />
+            <CommentThread key={reply.ulid} reply={reply} user={user} setReplys={setReplys} />
           ))}
         </VStack>
       )}

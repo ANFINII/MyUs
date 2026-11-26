@@ -12,6 +12,7 @@ import { Fetch, FetchError } from 'utils/constants/enum'
 import { flacHires, hiresError, hiresLabel } from 'utils/functions/media/audio'
 import { priceAmount, priceText } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
+import { useToast } from 'components/hooks/useToast'
 import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
 import InputFile from 'components/parts/Input/File'
@@ -26,14 +27,14 @@ interface Props {
   seller: PaymentSellerOut
   hires?: Hires
   product?: Product
-  onToast: (content: string, isError: boolean) => void
 }
 
 export default function HiresSale(props: Props): React.JSX.Element {
-  const { ulid, seller, hires, product, onToast } = props
+  const { ulid, seller, hires, product } = props
 
   const { t } = useTranslation()
   const queryClient = useQueryClient()
+  const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const currency = product?.price.currency ?? seller.currency
   const [file, setFile] = useState<File | null>(null)
@@ -58,7 +59,7 @@ export default function HiresSale(props: Props): React.JSX.Element {
     const price = priceAmount(text, currency)
     const error = hiresError(selectedHires, price)
     if (error) {
-      onToast(error, true)
+      handleToast(error, true)
       return
     }
     const request: HiresIn = file === null ? { price } : { price, hires: file }
@@ -66,12 +67,12 @@ export default function HiresSale(props: Props): React.JSX.Element {
     const ret = await putManageHires(ulid, request)
     handleLoading(false)
     if (ret.isErr()) {
-      onToast(errorMessage(ret.error, FetchError.Put), true)
+      handleToast(errorMessage(ret.error, FetchError.Put), true)
       return
     }
     setFile(null)
     await queryClient.invalidateQueries({ queryKey: queryKeys.manageAudio(ulid) })
-    onToast(Fetch.Save, false)
+    handleToast(Fetch.Save, false)
   }
 
   const handleStop = async () => {
@@ -79,14 +80,14 @@ export default function HiresSale(props: Props): React.JSX.Element {
     const ret = await deleteManageHires(ulid)
     handleLoading(false)
     if (ret.isErr()) {
-      onToast(errorMessage(ret.error, FetchError.Delete), true)
+      handleToast(errorMessage(ret.error, FetchError.Delete), true)
       return
     }
     setFile(null)
     setText('')
     setIsSale(false)
     await queryClient.invalidateQueries({ queryKey: queryKeys.manageAudio(ulid) })
-    onToast(Fetch.Delete, false)
+    handleToast(Fetch.Delete, false)
   }
 
   return (
