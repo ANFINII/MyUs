@@ -10,7 +10,7 @@ from myus.utils.enum.notification import NotificationObjectType, NotificationTyp
 from myus.utils.functions.transaction import atomic_result
 from ._convert import get_children_ids_data, get_paid_chat_ids_data, get_parents_data, get_relation_media_data, get_relations_data, save_relation_data
 from ..dto.media import HomeDTO
-from ..dto.relation import RelationDTO, RelationChildrenDTO, RelationMediaDTO, RelationParentDTO
+from ..dto.relation import RelationDTO, RelationChildrenDTO, RelationItemDTO, RelationParentDTO
 from ..media.core import get_videos, get_audios, get_blogs, get_comics, get_pictures, get_chats
 from ..notification._convert import create_notification_data
 
@@ -95,13 +95,13 @@ def get_relation_children(user_id: int | None, media_type: MediaType, ulid: str)
     chats, _ = chats_ret.ok_value
     return Result.ok(RelationChildrenDTO(
         is_owner=user_id == media.channel.owner_id,
-        parent=RelationMediaDTO(media_type=media_type, ulid=media.ulid, title=media.title),
+        parent=RelationItemDTO(media_type=media_type, ulid=media.ulid, title=media.title),
         children=HomeDTO(videos=videos, audios=audios, blogs=blogs, comics=comics, pictures=pictures, chats=chats),
     ))
 
 
 @Result.shield_exception()
-def get_manage_relation(user_id: int, media_type: MediaType, ulid: str) -> Result[list[RelationMediaDTO], AccessError]:
+def get_manage_relation(user_id: int, media_type: MediaType, ulid: str) -> Result[list[RelationItemDTO], AccessError]:
     media_ret = get_relation_media_data(media_type, ulid, None)
     if media_ret.is_err:
         return Result.err(media_ret.err_value)
