@@ -100,6 +100,9 @@ export const apiPlaylist = (ulid: string) => base + `/media/playlist/${ulid}`
 export const apiPlaylistAudio = (ulid: string) => base + `/media/playlist/${ulid}/audio`
 export const apiPlaylistAudioDelete = (ulid: string, audioUlid: string) => base + `/media/playlist/${ulid}/audio/${audioUlid}`
 
+export const apiRelation = (mediaType: string, ulid: string) => base + `/media/relation/${mediaType}/${ulid}`
+export const apiRelationChildren = (mediaType: string, ulid: string) => base + `/media/relation/${mediaType}/${ulid}/children`
+
 // Manage
 export const apiManageVideos = base + '/manage/media/video'
 export const apiManageVideo = (ulid: string) => base + `/manage/media/video/${ulid}`
@@ -122,6 +125,9 @@ export const apiManageChat = (ulid: string) => base + `/manage/media/chat/${ulid
 
 export const apiManageSeriesList = base + '/manage/series'
 export const apiManageSeries = (ulid: string) => base + `/manage/series/${ulid}`
+
+export const apiManageRelation = (mediaType: string, ulid: string) => base + `/manage/relation/${mediaType}/${ulid}`
+export const apiManageRelationChild = (mediaType: string, ulid: string, childType: string, childUlid: string) => base + `/manage/relation/${mediaType}/${ulid}/children/${childType}/${childUlid}`
 
 export const apiManageAdvertises = base + '/manage/advertise'
 export const apiManageAdvertise = (ulid: string) => base + `/manage/advertise/${ulid}`

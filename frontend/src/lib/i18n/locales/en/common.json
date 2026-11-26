@@ -379,7 +379,8 @@
     "like": "{{nickname}} liked {{text}}",
     "reply": "{{nickname}} replied: {{text}}",
     "views": "{{title}} reached {{count}} views",
-    "extend": "You can now join {{title}} for longer"
+    "extend": "You can now join {{title}} for longer",
+    "derive": "{{nickname}} chose your work as an original for {{title}}"
   },
   "searchTag": {
     "done": "Done",
@@ -1653,6 +1654,19 @@
       "count_one": "{{count}} post",
       "count_other": "{{count}} posts",
       "empty": "No published posts"
+    },
+    "relation": {
+      "parents": "Original works",
+      "children_one": "{{count}} derivative work",
+      "children_other": "{{count}} derivative works",
+      "title": "Derivative works",
+      "none": "No published derivative works",
+      "select": "Choose original works",
+      "placeholder": "Search by title",
+      "search": "Search",
+      "empty": "No results",
+      "remove": "Remove",
+      "removeList": "Remove derivative works"
     },
     "audio": {
       "hiresTitle": "Hi-res audio",

@@ -1,0 +1,106 @@
+.relation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 10px;
+  font-size: 14px;
+
+  .parents {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 10px;
+  }
+
+  .label {
+    color: rgb(120, 120, 120);
+  }
+
+  .parent,
+  .children {
+    color: rgb(0, 130, 255);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .edit_button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: rgb(130, 130, 130);
+    cursor: pointer;
+
+    &:hover {
+      color: rgb(0, 130, 255);
+    }
+  }
+}
+
+.edit_area {
+  padding: 10px;
+  border: 1px solid rgb(220, 220, 220);
+  border-radius: 5px;
+
+  .input {
+    flex: 1;
+  }
+
+  .candidate_list {
+    max-height: 180px;
+    padding: 5px;
+    border: 1px solid rgb(220, 220, 220);
+    border-radius: 5px;
+    background: rgb(250, 250, 250);
+    overflow-y: auto;
+  }
+
+  .candidate_row {
+    padding: 0 5px;
+    border-radius: 5px;
+
+    &:hover {
+      background: rgb(235, 240, 250);
+    }
+  }
+
+  .candidate_name {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    color: rgb(60, 60, 60);
+  }
+
+  .media_type {
+    font-size: 11px;
+    color: rgb(120, 120, 120);
+  }
+
+  .empty {
+    padding: 5px;
+    font-size: 12px;
+    color: rgb(150, 150, 150);
+  }
+
+  .loading {
+    padding: 5px;
+  }
+
+  .edit_chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 10px;
+    font-size: 13px;
+    color: rgb(60, 60, 60);
+    border: 1px solid rgb(180, 200, 230);
+    border-radius: 10px;
+    background: rgb(240, 245, 255);
+  }
+
+  .edit_actions {
+    justify-content: flex-end;
+  }
+}

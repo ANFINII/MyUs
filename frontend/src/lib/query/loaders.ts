@@ -56,11 +56,12 @@ import {
   seriesQuery,
   playlistQuery,
   playlistsQuery,
+  relationChildrenQuery,
 } from 'lib/query/options'
 import { postMediaRead } from 'api/internal/media/read'
 import { MediaType } from 'utils/constants/enum'
 import { ADVERTISE_PRICE_PARAMS } from 'utils/functions/advertise'
-import { homeParams, pageParams, searchParams, selectChannelUlid } from 'utils/functions/common'
+import { capitalize, homeParams, pageParams, searchParams, selectChannelUlid } from 'utils/functions/common'
 
 export interface PageLoad<TParams> {
   queryClient: QueryClient
@@ -140,6 +141,8 @@ export const seriesLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>
 
 export const playlistsLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(playlistsQuery())
 export const playlistLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => queryClient.query(playlistQuery(params.ulid))
+
+export const relationChildrenLoader = ({ queryClient, params }: PageLoad<{ type: string; ulid: string }>) => queryClient.query(relationChildrenQuery(capitalize(params.type), params.ulid))
 
 export const userpageLoader = ({ queryClient, params, search }: PageLoad<{ ulid: string }>) => {
   const query = searchParams(search)

@@ -18,6 +18,8 @@ export const queryKeys = {
   mediaSeries: (ulid: string) => ['media', 'series', ulid] as const,
   mediaPlaylists: ['media', 'playlist'] as const,
   mediaPlaylist: (ulid: string) => ['media', 'playlist', ulid] as const,
+  mediaRelation: (mediaType: string, ulid: string) => ['media', 'relation', mediaType, ulid] as const,
+  mediaRelationChildren: (mediaType: string, ulid: string) => ['media', 'relation', mediaType, ulid, 'children'] as const,
   mediaBlogs: (params: SearchParams) => ['media', 'blog', params] as const,
   mediaBlog: (ulid: string) => ['media', 'blog', ulid] as const,
   mediaComics: (params: SearchParams) => ['media', 'comic', params] as const,

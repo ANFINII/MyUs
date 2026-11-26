@@ -28,6 +28,7 @@ import { getBlog, getChat, getComic, getAudio, getPicture, getVideo } from 'api/
 import { getBlogs, getChats, getComics, getHome, getAudios, getPictures, getVideos } from 'api/internal/media/list'
 import { getPaymentAdvertisePrice, getPaymentPlans, getPaymentSeller, getPaymentSubscription } from 'api/internal/payment'
 import { getPlaylist, getPlaylists, getUserPlaylists } from 'api/internal/playlist'
+import { getRelation, getRelationChildren } from 'api/internal/relation'
 import { getSeries, getSeriesList } from 'api/internal/series'
 import { getSettingCustom, getSettingMypage, getSettingNotification, getSettingProfile } from 'api/internal/setting'
 import { getFollow, getFollower, getUser, getUserpage, getUserpageAdvertises, getUserpageMedia } from 'api/internal/user'
@@ -60,6 +61,10 @@ export const seriesQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.
 
 export const playlistsQuery = () => queryOptions({ queryKey: queryKeys.mediaPlaylists, queryFn: () => toQuery(getPlaylists()), refetchOnMount: false })
 export const playlistQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaPlaylist(ulid), queryFn: () => toQuery(getPlaylist(ulid)), refetchOnMount: false })
+
+export const relationQuery = (mediaType: string, ulid: string) => queryOptions({ queryKey: queryKeys.mediaRelation(mediaType, ulid), queryFn: () => toQuery(getRelation(mediaType, ulid)) })
+export const relationChildrenQuery = (mediaType: string, ulid: string) =>
+  queryOptions({ queryKey: queryKeys.mediaRelationChildren(mediaType, ulid), queryFn: () => toQuery(getRelationChildren(mediaType, ulid)), refetchOnMount: false })
 
 export const userpageQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.userpage(ulid), queryFn: () => toQuery(getUserpage(ulid)), refetchOnMount: false })
 export const userpageMediaQuery = (ulid: string, channelUlid: string, params: SearchParams) =>

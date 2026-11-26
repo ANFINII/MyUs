@@ -1,4 +1,6 @@
-import { CommentType } from 'utils/constants/enum'
+import { MediaHome } from 'types/internal/media/output'
+import { RelationItem } from 'types/internal/relation'
+import { CommentType, MediaType } from 'utils/constants/enum'
 import { assertUnexpected } from 'utils/functions/common'
 
 export const SKIP_SECONDS = 10
@@ -44,4 +46,17 @@ export const commentTypeNameEnum = (typeName: string) => {
     default:
       return assertUnexpected(typeName)
   }
+}
+
+export const relationItems = (media: MediaHome): RelationItem[] => {
+  const { videos, audios, blogs, comics, pictures, chats } = media
+  const items = (mediaType: MediaType, list: { ulid: string; title: string }[]) => list.map((m) => ({ mediaType, ulid: m.ulid, title: m.title }))
+  return [
+    ...items(MediaType.Video, videos),
+    ...items(MediaType.Audio, audios),
+    ...items(MediaType.Blog, blogs),
+    ...items(MediaType.Comic, comics),
+    ...items(MediaType.Picture, pictures),
+    ...items(MediaType.Chat, chats),
+  ]
 }

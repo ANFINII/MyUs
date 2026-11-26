@@ -1,0 +1,80 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useQueryClient } from '@tanstack/react-query'
+import { errorMessage } from 'lib/error'
+import { queryKeys } from 'lib/query/keys'
+import { RelationChildren, RelationItem } from 'types/internal/relation'
+import { deleteManageRelationChild } from 'api/internal/manage/relation'
+import { Fetch, FetchError } from 'utils/constants/enum'
+import { mediaPathMap } from 'utils/constants/map'
+import { relationItems } from 'utils/functions/media/common'
+import { useToast } from 'components/hooks/useToast'
+import Main from 'components/layout/Main'
+import Button from 'components/parts/Button'
+import Divide from 'components/parts/Divide'
+import Link from 'components/parts/Link'
+import MediaIndexList from 'components/widgets/Card/MediaIndexList'
+import Empty from 'components/widgets/Status/Empty'
+import style from './Relation.module.scss'
+
+interface Props {
+  data: RelationChildren
+}
+
+export default function MediaRelationChildren(props: Props): React.JSX.Element {
+  const { data } = props
+  const { isOwner, parent, children } = data
+
+  const queryClient = useQueryClient()
+  const { t } = useTranslation()
+  const { handleToast } = useToast()
+  const [isRemove, setIsRemove] = useState<boolean>(false)
+
+  const items = relationItems(children)
+
+  const handleRemove = () => setIsRemove(!isRemove)
+
+  const handleDelete = (item: RelationItem) => async () => {
+    const ret = await deleteManageRelationChild(parent.mediaType, parent.ulid, item.mediaType, item.ulid)
+    if (ret.isErr()) {
+      handleToast(errorMessage(ret.error, FetchError.Delete), true)
+      return
+    }
+    const keep = <T extends { ulid: string }>(list: T[]): T[] => list.filter((m) => m.ulid !== item.ulid)
+    queryClient.setQueryData<RelationChildren>(queryKeys.mediaRelationChildren(parent.mediaType, parent.ulid), (prev) => {
+      if (!prev) return prev
+      const { videos, audios, blogs, comics, pictures, chats } = prev.children
+      return { ...prev, children: { videos: keep(videos), audios: keep(audios), blogs: keep(blogs), comics: keep(comics), pictures: keep(pictures), chats: keep(chats) } }
+    })
+    handleToast(Fetch.Delete, false)
+  }
+
+  const button = isOwner && items.length > 0 ? <Button color={isRemove ? 'blue' : 'red'} size="s" name={isRemove ? t('status.back') : t('media.relation.removeList')} onClick={handleRemove} /> : undefined
+
+  return (
+    <Main title={t('media.relation.title')} button={button}>
+      <div className={style.parent}>
+        <span className={style.label}>{t('media.relation.parents')}</span>
+        <Link href={`/media/${mediaPathMap[parent.mediaType]}/${parent.ulid}`} className={style.title}>
+          {parent.title}
+        </Link>
+      </div>
+      <Divide />
+      {items.length === 0 ? (
+        <Empty content={t('media.relation.none')} />
+      ) : isRemove ? (
+        <ul className={style.remove_list}>
+          {items.map((item) => (
+            <li key={item.ulid} className={style.remove_row}>
+              <span className={style.media_type}>{item.mediaType}</span>
+              <span className={style.remove_title}>{item.title}</span>
+              <Button color="red" size="s" name={t('media.relation.remove')} onClick={handleDelete(item)} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <MediaIndexList media={children} />
+      )}
+    </Main>
+  )
+}

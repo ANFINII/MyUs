@@ -27,6 +27,7 @@ import CommentContent from 'components/widgets/Comment/Content'
 import CommentInput from 'components/widgets/Comment/Input'
 import MediaDescription from 'components/widgets/Media/Description'
 import Hashtags from 'components/widgets/Media/Hashtags'
+import MediaRelation from 'components/widgets/Media/Relation'
 import ProfileInfo from 'components/widgets/ProfileInfo'
 import View from 'components/widgets/View'
 import style from './Common.module.scss'
@@ -133,6 +134,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
           </div>
 
           <Hashtags hashtags={hashtags} mediaPath={media.mediaPath} mediaUlid={media.ulid} isOwner={isOwner} onUpdate={handleHashtags} />
+          <MediaRelation mediaPath={media.mediaPath} mediaUlid={media.ulid} isOwner={isOwner} />
         </VStack>
 
         <Divide />

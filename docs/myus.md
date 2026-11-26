@@ -394,6 +394,8 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 - 親の作り手は、自分の作品から派生作品を外せる。`DELETE /manage/relation/{media_type}/{ulid}/children/{child_type}/{child_ulid}`
 - 子の作り手は、親をまとめて入れ替える。`GET`・`PUT /manage/relation/{media_type}/{ulid}`
 - 詳細に出す親の一覧と派生作品の数は `GET /media/relation/{media_type}/{ulid}`、派生作品の一覧はホームと同じ形で `GET /media/relation/{media_type}/{ulid}/children` が返す。どちらも公開中の作品だけで、有料チャットは出さない
+- 画面では、詳細のハッシュタグの下に、元の作品へのリンクと「派生作品 N件」を出す。持ち主には編集のアイコンを出し、ハッシュタグと同じくその場で元の作品を検索して選び、保存する。検索はホームの検索を使う
+- 「派生作品 N件」を押すと `/media/{種類}/{ulid}/relation` に移り、ホームと同じカードの並びで派生作品を出す。親の作り手には、派生作品を外す一覧に切り替えるボタンを出す
 
 ### インタラクションシステム
 
