@@ -5,7 +5,7 @@ import { Advertise } from 'types/internal/advertise'
 import { Channel, SubscribeOut } from 'types/internal/channel'
 import { Search } from 'types/internal/media/output'
 import { Playlist } from 'types/internal/playlist'
-import { ChannelSeries } from 'types/internal/series'
+import { Series } from 'types/internal/series'
 import { FollowOut } from 'types/internal/user'
 import { UserpageMedia, UserpageOut } from 'types/internal/userpage'
 import { MediaType, UserpageTab } from 'utils/constants/enum'
@@ -40,7 +40,7 @@ interface Props {
   ulid: string
   channelUlid: string
   media: UserpageMedia
-  series: ChannelSeries[]
+  series: Series[]
   playlists: Playlist[]
   advertises: Advertise[]
 }

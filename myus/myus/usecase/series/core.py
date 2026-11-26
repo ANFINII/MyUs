@@ -7,14 +7,14 @@ from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FindError, ForbiddenError, NotFoundError, Result
 from myus.utils.functions.common import create_url
-from ._convert import check_series_plan_data, get_own_series_data, get_published_media_data, get_series_items_data, get_series_list_data, media_image
+from ._convert import check_series_plan_data, convert_series_item, get_own_series_data, get_published_media_data, get_series_items_data, get_series_list_data, media_image
 from ..channel.core import get_channel_data
-from ..dto.series import ChannelSeriesDetailDTO, ChannelSeriesDTO, ChannelSeriesItemDTO, SeriesCreateDTO, SeriesDetailDTO, SeriesDTO, SeriesUpdateDTO
+from ..dto.series import SeriesCreateDTO, SeriesDetailDTO, SeriesDTO, SeriesUpdateDTO
 from ..media._convert import get_media_repository
 
 
 @Result.shield_exception()
-def get_series_list(channel_ulid: str) -> Result[list[ChannelSeriesDTO], FindError]:
+def get_series_list(channel_ulid: str) -> Result[list[SeriesDTO], FindError]:
     channel_ret = get_channel_data(channel_ulid)
     if channel_ret.is_err:
         return Result.err(channel_ret.err_value)
@@ -29,7 +29,7 @@ def get_series_list(channel_ulid: str) -> Result[list[ChannelSeriesDTO], FindErr
         return Result.err(series_ret.err_value)
 
     series_list = series_ret.ok_value
-    data: list[ChannelSeriesDTO] = []
+    data: list[SeriesDTO] = []
     for series in series_list:
         medias_ret = get_published_media_data(series.media_type, series.media_ids)
         if medias_ret.is_err:
@@ -41,13 +41,13 @@ def get_series_list(channel_ulid: str) -> Result[list[ChannelSeriesDTO], FindErr
 
         first = medias[0]
         image = media_image(first) or channel.avatar
-        data.append(ChannelSeriesDTO(ulid=series.ulid, title=series.title, media_type=series.media_type, count=len(medias), media_ulid=first.ulid, image=create_url(image)))
+        data.append(SeriesDTO(ulid=series.ulid, title=series.title, media_type=series.media_type, count=len(medias), media_ulid=first.ulid, image=create_url(image)))
 
     return Result.ok(data)
 
 
 @Result.shield_exception()
-def get_series(ulid: str) -> Result[ChannelSeriesDetailDTO, FindError]:
+def get_series(ulid: str) -> Result[SeriesDetailDTO, FindError]:
     series_ret = get_series_list_data(FilterOption(ulid=ulid))
     if series_ret.is_err:
         return Result.err(series_ret.err_value)
@@ -74,8 +74,8 @@ def get_series(ulid: str) -> Result[ChannelSeriesDetailDTO, FindError]:
         return Result.err(medias_ret.err_value)
 
     medias = medias_ret.ok_value
-    items = [ChannelSeriesItemDTO(ulid=m.ulid, title=m.title, image=create_url(media_image(m) or channel.avatar), read=m.read, publish_at=m.publish_at) for m in medias]
-    return Result.ok(ChannelSeriesDetailDTO(ulid=series.ulid, title=series.title, media_type=series.media_type, channel=channel, items=items))
+    items = [convert_series_item(m) for m in medias]
+    return Result.ok(SeriesDetailDTO(ulid=series.ulid, title=series.title, media_type=series.media_type, channel=channel, items=items, candidates=[]))
 
 
 @Result.shield_exception()
@@ -94,7 +94,7 @@ def get_manage_series_list(user_id: int, channel_ulid: str) -> Result[list[Serie
         return Result.err(series_ret.err_value)
 
     series_list = series_ret.ok_value
-    return Result.ok([SeriesDTO(ulid=s.ulid, title=s.title, media_type=s.media_type, count=len(s.media_ids)) for s in series_list])
+    return Result.ok([SeriesDTO(ulid=s.ulid, title=s.title, media_type=s.media_type, count=len(s.media_ids), media_ulid="", image="") for s in series_list])
 
 
 @Result.shield_exception()
@@ -160,7 +160,7 @@ def get_manage_series(user_id: int, ulid: str) -> Result[SeriesDetailDTO, Access
         return Result.err(candidates_ret.err_value)
 
     candidates = candidates_ret.ok_value
-    return Result.ok(SeriesDetailDTO(ulid=series.ulid, title=series.title, media_type=series.media_type, channel_ulid=channel.ulid, items=items, candidates=candidates))
+    return Result.ok(SeriesDetailDTO(ulid=series.ulid, title=series.title, media_type=series.media_type, channel=channel, items=items, candidates=candidates))
 
 
 @Result.shield_exception()

@@ -15,6 +15,7 @@ from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, ForbiddenError, NotFoundError, Result
 from myus.utils.enum.media import MediaType
+from myus.utils.functions.common import create_url
 from ..dto.series import MediaSeriesDTO, SeriesItemDTO
 from ..media._convert import get_media_repository
 from ..user.core import get_user_data
@@ -87,7 +88,7 @@ def get_series_items_data(media_type: MediaType, media_ids: list[int]) -> Result
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    return Result.ok([SeriesItemDTO(ulid=o.ulid, title=o.title, publish=o.publish) for o in objs])
+    return Result.ok([convert_series_item(o) for o in objs])
 
 
 @Result.shield_exception()
@@ -126,6 +127,10 @@ def delete_series_media_data(media_type: MediaType, media_ids: list[int]) -> Res
 
 def media_image(media: MediaDataType) -> str:
     return media.image if not isinstance(media, ChatData) else ""
+
+
+def convert_series_item(media: MediaDataType) -> SeriesItemDTO:
+    return SeriesItemDTO(ulid=media.ulid, title=media.title, image=create_url(media_image(media)), read=media.read, publish=media.publish, publish_at=media.publish_at)
 
 
 @Result.shield_exception()

@@ -10,13 +10,18 @@ class SeriesDTO:
     title: str
     media_type: MediaType
     count: int
+    media_ulid: str
+    image: str
 
 
 @dataclass(frozen=True, slots=True)
 class SeriesItemDTO:
     ulid: str
     title: str
+    image: str
+    read: int
     publish: bool
+    publish_at: datetime
 
 
 @dataclass(frozen=True, slots=True)
@@ -24,37 +29,9 @@ class SeriesDetailDTO:
     ulid: str
     title: str
     media_type: MediaType
-    channel_ulid: str
+    channel: ChannelData
     items: list[SeriesItemDTO]
     candidates: list[SeriesItemDTO]
-
-
-@dataclass(frozen=True, slots=True)
-class ChannelSeriesDTO:
-    ulid: str
-    title: str
-    media_type: MediaType
-    count: int
-    media_ulid: str
-    image: str
-
-
-@dataclass(frozen=True, slots=True)
-class ChannelSeriesItemDTO:
-    ulid: str
-    title: str
-    image: str
-    read: int
-    publish_at: datetime
-
-
-@dataclass(frozen=True, slots=True)
-class ChannelSeriesDetailDTO:
-    ulid: str
-    title: str
-    media_type: MediaType
-    channel: ChannelData
-    items: list[ChannelSeriesItemDTO]
 
 
 @dataclass(frozen=True, slots=True)

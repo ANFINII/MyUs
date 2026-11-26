@@ -17,52 +17,28 @@ export interface Series {
   title: string
   mediaType: MediaType
   count: number
+  mediaUlid: string
+  image: string
 }
 
 export interface SeriesList {
   items: Series[]
 }
 
-export interface ChannelSeries {
-  ulid: string
-  title: string
-  mediaType: MediaType
-  count: number
-  mediaUlid: string
-  image: string
-}
-
-export interface ChannelSeriesList {
-  items: ChannelSeries[]
-}
-
-export interface ChannelSeriesItem {
+export interface SeriesItem {
   ulid: string
   title: string
   image: string
   read: number
-  publishAt: Date
-}
-
-export interface ChannelSeriesDetail {
-  ulid: string
-  title: string
-  mediaType: MediaType
-  channel: Channel
-  items: ChannelSeriesItem[]
-}
-
-export interface SeriesItem {
-  ulid: string
-  title: string
   publish: boolean
+  publishAt: Date
 }
 
 export interface SeriesDetail {
   ulid: string
   title: string
   mediaType: MediaType
-  channelUlid: string
+  channel: Channel
   items: SeriesItem[]
   candidates: SeriesItem[]
 }

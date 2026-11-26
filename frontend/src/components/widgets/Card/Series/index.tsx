@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next'
-import { ChannelSeries } from 'types/internal/series'
+import { Series } from 'types/internal/series'
 import CollectionCard from 'components/widgets/Card/Collection'
 
 interface Props {
-  item: ChannelSeries
+  item: Series
 }
 
 export default function SeriesCard(props: Props): React.JSX.Element {

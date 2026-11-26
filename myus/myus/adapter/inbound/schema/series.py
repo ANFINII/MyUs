@@ -21,52 +21,28 @@ class SeriesOut(BaseModel):
     title: str
     media_type: MediaType
     count: int
+    media_ulid: str
+    image: str
 
 
 class SeriesListOut(BaseModel):
     items: list[SeriesOut]
 
 
-class ChannelSeriesOut(BaseModel):
-    ulid: str
-    title: str
-    media_type: MediaType
-    count: int
-    media_ulid: str
-    image: str
-
-
-class ChannelSeriesListOut(BaseModel):
-    items: list[ChannelSeriesOut]
-
-
-class ChannelSeriesItemOut(BaseModel):
+class SeriesItemOut(BaseModel):
     ulid: str
     title: str
     image: str
     read: int
-    publish_at: datetime
-
-
-class ChannelSeriesDetailOut(BaseModel):
-    ulid: str
-    title: str
-    media_type: MediaType
-    channel: ChannelOut
-    items: list[ChannelSeriesItemOut]
-
-
-class SeriesItemOut(BaseModel):
-    ulid: str
-    title: str
     publish: bool
+    publish_at: datetime
 
 
 class SeriesDetailOut(BaseModel):
     ulid: str
     title: str
     media_type: MediaType
-    channel_ulid: str
+    channel: ChannelOut
     items: list[SeriesItemOut]
     candidates: list[SeriesItemOut]
 
