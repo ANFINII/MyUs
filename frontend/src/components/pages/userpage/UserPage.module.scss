@@ -18,8 +18,7 @@
     grid-template-columns: auto 1fr auto;
     align-items: center;
     gap: 15px;
-    padding: 0 10px;
-    margin-top: 15px;
+    padding: 12px 12px 0 12px;
 
     .avatar {
       position: relative;
@@ -72,7 +71,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 10px;
+    padding: 8px;
     border-bottom: 1px solid rgb(240, 240, 240);
 
     .channel_label {
