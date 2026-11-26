@@ -99,7 +99,7 @@ export default function Userpage(props: Props): React.JSX.Element {
   const handleSubscribe = (data: SubscribeOut) => {
     if (!selectedChannel) return
     setSubscribeChannelUlids((prev) => (data.isSubscribe ? [...prev, selectedChannel.ulid] : prev.filter((u) => u !== selectedChannel.ulid)))
-    setUserChannels((prev) => prev.map((c) => (c.ulid === selectedChannel.ulid ? { ...c, count: data.count } : c)))
+    setUserChannels((prev) => prev.map((c) => (c.ulid === selectedChannel.ulid ? { ...c, subscriberCount: data.subscriberCount } : c)))
     trackUserpageEvent(data.isSubscribe ? 'subscribe' : 'unsubscribe', { contentType: 'channel', itemId: selectedChannel.ulid })
   }
 
@@ -194,13 +194,13 @@ export default function Userpage(props: Props): React.JSX.Element {
                   <ExImage src={selectedChannel.avatar} title={selectedChannel.name} className={style.channel_info_avatar} />
                   <div className={style.channel_detail}>
                     <span className={style.channel_name}>{selectedChannel.name}</span>
-                    <span className={style.channel_count}>{t('media.userpage.subscriber', { count: selectedChannel.count })}</span>
+                    <span className={style.channel_count}>{t('media.userpage.subscriber', { count: selectedChannel.subscriberCount })}</span>
                   </div>
                   <span className={style.subscribe_button}>
                     <SubscribeButton
                       isSubscribe={isSubscribe}
                       disabled={isSelf || !user.isActive}
-                      count={selectedChannel.count}
+                      count={selectedChannel.subscriberCount}
                       channel={selectedChannel}
                       onSubscribe={handleSubscribe}
                     />

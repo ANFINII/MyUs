@@ -31,7 +31,7 @@ def convert_data(obj: Picture) -> PictureData:
             name=obj.channel.name,
             description=obj.channel.description,
             is_default=obj.channel.is_default,
-            count=obj.channel.count,
+            subscriber_count=obj.channel.subscriber_count,
         ),
         images=[image_data(i) for i in obj.images.all()],
         hashtags=[HashtagData(id=t.id, ulid=t.ulid, name=t.name) for t in obj.hashtag.all()],

@@ -63,7 +63,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     joined: detail.joined,
     thread: detail.thread,
     likeCount: detail.likeCount,
-    subscribeCount: detail.channel.count,
+    subscribeCount: detail.channel.subscriberCount,
     isLike: detail.mediaUser.isLike,
     isSubscribe: detail.mediaUser.isSubscribe,
     hashtags: detail.hashtags,
@@ -255,7 +255,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     setFormState((prev) => ({ ...prev, ...data }))
   }
 
-  const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, isSubscribe: data.isSubscribe, subscribeCount: data.count }))
+  const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, isSubscribe: data.isSubscribe, subscribeCount: data.subscriberCount }))
 
   return (
     <Main metaTitle="Chat">

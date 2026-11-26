@@ -66,7 +66,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
     isLike: mediaUser.isLike,
     isSubscribe: mediaUser.isSubscribe,
     likeCount: media.likeCount,
-    subscribeCount: channel.count,
+    subscribeCount: channel.subscriberCount,
     text: '',
     comments: media.comments,
     hashtags: media.hashtags,
@@ -102,7 +102,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
     setFormState((prev) => ({ ...prev, ...data }))
   }
 
-  const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, isSubscribe: data.isSubscribe, subscribeCount: data.count }))
+  const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, isSubscribe: data.isSubscribe, subscribeCount: data.subscriberCount }))
 
   const handleMediaComment = async () => {
     handleLoading(true)

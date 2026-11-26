@@ -13,7 +13,7 @@ def convert_data(obj: Channel) -> ChannelData:
         name=obj.name,
         description=obj.description,
         is_default=obj.is_default,
-        count=obj.count,
+        subscriber_count=obj.subscriber_count,
     )
 
 
@@ -26,5 +26,5 @@ def marshal_data(data: ChannelData) -> Channel:
         name=data.name,
         description=data.description,
         is_default=data.is_default,
-        count=data.count,
+        subscriber_count=data.subscriber_count,
     )

@@ -33,7 +33,7 @@ def convert_data(obj: Blog) -> BlogData:
             name=obj.channel.name,
             description=obj.channel.description,
             is_default=obj.channel.is_default,
-            count=obj.channel.count,
+            subscriber_count=obj.channel.subscriber_count,
         ),
         hashtags=[HashtagData(id=t.id, ulid=t.ulid, name=t.name) for t in obj.hashtag.all()],
     )

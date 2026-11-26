@@ -8,4 +8,4 @@ class SubscribeIn(BaseModel):
 
 class SubscribeOut(BaseModel):
     is_subscribe: bool
-    count: int
+    subscriber_count: int

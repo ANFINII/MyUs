@@ -52,6 +52,6 @@ class ChannelRepository(ChannelInterface):
         return Result.ok(new_ids)
 
     @Result.shield_exception()
-    def save_count(self, id: int, count: int) -> Result[None, FatalError]:
-        Channel.objects.filter(id=id).update(count=count)
+    def save_subscriber_count(self, id: int, subscriber_count: int) -> Result[None, FatalError]:
+        Channel.objects.filter(id=id).update(subscriber_count=subscriber_count)
         return Result.ok(None)

@@ -11,4 +11,4 @@ class ChannelData:
     name: str
     description: str
     is_default: bool
-    count: int
+    subscriber_count: int
