@@ -127,7 +127,7 @@ export default function Alert(props: Props): React.JSX.Element {
 
 ## 日付と日時の型
 
-型の日付と日時は、出力も入力も `Date` にする。API にはそのまま渡し、入力欄 `DatePicker` に渡すときだけ `datetimeLocal(x)` で文字列に直す。入力欄から届いた文字列は `new Date(x)` にする。
+型の日付と日時は、出力も入力も `Date` にする。API にはそのまま渡し、入力欄 `DatePicker` に渡すときだけ、日時は `datetimeLocal(x)`、日付は `dateLocal(x)` で文字列に直す。今日の日付は `dateLocal()`、分を切り捨てた今の日時は `datetimeHour()` で作る。入力欄から届いた文字列は `new Date(x)` にする。
 
 ```typescript
 // よい例
@@ -144,8 +144,8 @@ endsOn?: string
 
 ```tsx
 // よい例
-const [values, setValues] = useState<VideoIn>({ ...values, publishedAt: new Date(datetimeISO('hour')) })
-<DatePicker value={datetimeLocal(values.publishedAt)} minDate={datetimeLocal('day')} onChange={handlePublishedAt} isTime />
+const [values, setValues] = useState<VideoIn>({ ...values, publishedAt: datetimeHour() })
+<DatePicker value={datetimeLocal(values.publishedAt)} minDate={dateLocal()} onChange={handlePublishedAt} isTime />
 
 // だめな例
 const [values, setValues] = useState<VideoIn>({ ...values, publishedAt: new Date() })
@@ -155,7 +155,7 @@ const [values, setValues] = useState<VideoIn>({ ...values, publishedAt: new Date
 
 ```tsx
 const isPublishedAtEdit = new Date(publishedAt) > new Date()
-<DatePicker value={datetimeLocal(values.publishedAt)} minDate={datetimeLocal('day')} disabled={!isPublishedAtEdit} onChange={handlePublishedAt} isTime />
+<DatePicker value={datetimeLocal(values.publishedAt)} minDate={dateLocal()} disabled={!isPublishedAtEdit} onChange={handlePublishedAt} isTime />
 ```
 
 ## hooks の並び

@@ -10,7 +10,7 @@ import { LikeMediaIn } from 'types/internal/user'
 import { postMessage, getReplies, putMessage, deleteMessage } from 'api/internal/message'
 import { postLikeMedia } from 'api/internal/user'
 import { FetchError, MediaType } from 'utils/constants/enum'
-import { datetimeLocal } from 'utils/functions/datetime'
+import { dateLocal } from 'utils/functions/datetime'
 import { useChatWebSocket } from 'components/hooks/useChatWebSocket'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
@@ -85,11 +85,11 @@ export default function ChatDetail(props: Props): React.JSX.Element {
 
   const { messages, replies, message, reply, selectedUlid, joined, thread, likeCount, subscribeCount, isLike, isSubscribe, hashtags } = formState
   const selectedMessage = messages.find((m) => m.ulid === selectedUlid) ?? null
-  const isPeriod = !!detail.endsOn && datetimeLocal(detail.endsOn).slice(0, 10) <= datetimeLocal('day')
+  const isPeriod = !!detail.endsOn && dateLocal(detail.endsOn) <= dateLocal()
   const isDisabled = isPeriod || !user.isActive
   const isOwner = user.isActive && user.ulid === detail.channel.ownerUlid
   const isLocked = !!product && !isOwner && !isPurchased
-  const isSaleClosed = !!saleEndsOn && datetimeLocal(saleEndsOn).slice(0, 10) < datetimeLocal('day')
+  const isSaleClosed = !!saleEndsOn && dateLocal(saleEndsOn) < dateLocal()
   const isFollowDisable = !user.isActive || user.ulid === detail.channel.ownerUlid
   const headerDetail = { ...detail, joined, thread, like: likeCount, hashtags, mediaUser: { ...detail.mediaUser, isLike, isSubscribe } }
 

@@ -7,7 +7,7 @@ import { getPaymentAdvertisePrice, postPaymentAdvertiseCheckout } from 'api/inte
 import { AdvertiseFormat, AdvertiseType, FetchError, Region } from 'utils/constants/enum'
 import { ADVERTISE_LIMIT, ADVERTISE_PRICE_PARAMS, ADVERTISE_WEEKS, advertiseFormat, isAdvertiseVideoLong } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
-import { datetimeLocal } from 'utils/functions/datetime'
+import { dateLocal } from 'utils/functions/datetime'
 import { videoDuration } from 'utils/functions/file'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
@@ -153,7 +153,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
               />
             </>
           ) : (
-            <DatePicker label={t('manage.form.period')} name="endsOn" value={values.endsOn ? datetimeLocal(values.endsOn).slice(0, 10) : ''} required error={error} onChange={handleEndsOn} />
+            <DatePicker label={t('manage.form.period')} name="endsOn" value={values.endsOn ? dateLocal(values.endsOn) : ''} required error={error} onChange={handleEndsOn} />
           )}
         </VStack>
       </form>

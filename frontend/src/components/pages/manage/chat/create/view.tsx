@@ -7,7 +7,7 @@ import { ChatIn } from 'types/internal/media/input'
 import { postChatCreate } from 'api/internal/manage/create'
 import { FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
-import { datetimeLocal, datetimeISO } from 'utils/functions/datetime'
+import { dateLocal, datetimeHour, datetimeLocal } from 'utils/functions/datetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
@@ -38,7 +38,7 @@ export default function ChatCreate(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const [values, setValues] = useState<ChatIn>({ channelUlid, categoryUlid: '', isPublished: true, publishedAt: new Date(datetimeISO('hour')), title: '', content: '' })
+  const [values, setValues] = useState<ChatIn>({ channelUlid, categoryUlid: '', isPublished: true, publishedAt: datetimeHour(), title: '', content: '' })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -77,12 +77,12 @@ export default function ChatCreate(props: Props): React.JSX.Element {
       <form method="POST" action="">
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
-          <DatePicker label={t('manage.form.publishedAt')} name="publishedAt" value={datetimeLocal(values.publishedAt)} onChange={handlePublishedAt} minDate={datetimeLocal('day')} isTime />
+          <DatePicker label={t('manage.form.publishedAt')} name="publishedAt" value={datetimeLocal(values.publishedAt)} onChange={handlePublishedAt} minDate={dateLocal()} isTime />
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={values.channelUlid} options={channelOptions} onChange={handleSelect} />
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" className={style.content} required error={error} onChange={handleText} />
-          <DatePicker label={t('manage.form.period')} name="endsOn" value={values.endsOn && datetimeLocal(values.endsOn).slice(0, 10)} onChange={handleEndsOn} onClear={handleEndsOnClear} />
+          <DatePicker label={t('manage.form.period')} name="endsOn" value={values.endsOn && dateLocal(values.endsOn)} onChange={handleEndsOn} onClear={handleEndsOnClear} />
         </VStack>
       </form>
     </Main>

@@ -9,7 +9,7 @@ import { PaymentSellerOut } from 'types/internal/payment'
 import { putManageChat } from 'api/internal/manage/update'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
-import { datetimeLocal } from 'utils/functions/datetime'
+import { dateLocal, datetimeLocal } from 'utils/functions/datetime'
 import { chatPriceError } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
@@ -106,12 +106,12 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
       <form method="POST" action="">
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
-          <DatePicker label={t('manage.form.publishedAt')} name="publishedAt" value={datetimeLocal(values.publishedAt)} onChange={handlePublishedAt} minDate={datetimeLocal('day')} disabled={!isPublishedAtEdit} isTime />
+          <DatePicker label={t('manage.form.publishedAt')} name="publishedAt" value={datetimeLocal(values.publishedAt)} onChange={handlePublishedAt} minDate={dateLocal()} disabled={!isPublishedAtEdit} isTime />
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={data.channel.ulid} options={channelOptions} disabled />
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} value={values.title} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" className={style.content} value={values.content} required error={error} onChange={handleText} />
-          <DatePicker label={t('manage.form.period')} name="endsOn" value={values.endsOn && datetimeLocal(values.endsOn).slice(0, 10)} onChange={handleEndsOn} onClear={handleEndsOnClear} />
+          <DatePicker label={t('manage.form.period')} name="endsOn" value={values.endsOn && dateLocal(values.endsOn)} onChange={handleEndsOn} onClear={handleEndsOnClear} />
           <SaleInput
             isSale={isSale}
             price={values.price}
@@ -121,7 +121,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
             onSale={handleSale}
             onPrice={handlePrice}
           >
-            <DatePicker label={t('manage.form.salePeriod')} name="saleEndsOn" value={values.saleEndsOn && datetimeLocal(values.saleEndsOn).slice(0, 10)} maxDate={values.endsOn && datetimeLocal(values.endsOn).slice(0, 10)} onChange={handleSaleEndsOn} onClear={handleSaleEndsOnClear} />
+            <DatePicker label={t('manage.form.salePeriod')} name="saleEndsOn" value={values.saleEndsOn && dateLocal(values.saleEndsOn)} maxDate={values.endsOn && dateLocal(values.endsOn)} onChange={handleSaleEndsOn} onClear={handleSaleEndsOnClear} />
           </SaleInput>
         </VStack>
       </form>

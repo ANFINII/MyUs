@@ -10,7 +10,7 @@ import { getPaymentAdvertisePrice, postPaymentAdvertiseCancel, postPaymentAdvert
 import { AdvertiseFormat, AdvertiseStatus, AdvertiseType, Fetch, FetchError, Region } from 'utils/constants/enum'
 import { advertiseFormat, advertiseRefund, isAdvertiseVideoLong } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
-import { datetimeLocal } from 'utils/functions/datetime'
+import { dateLocal } from 'utils/functions/datetime'
 import { videoDuration } from 'utils/functions/file'
 import { formatPrice } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
@@ -171,7 +171,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
               />
             </>
           ) : (
-            <DatePicker label={t('manage.form.displayPeriod')} name="endsOn" value={values.endsOn ? datetimeLocal(values.endsOn).slice(0, 10) : ''} required error={error} onChange={handleEndsOn} />
+            <DatePicker label={t('manage.form.displayPeriod')} name="endsOn" value={values.endsOn ? dateLocal(values.endsOn) : ''} required error={error} onChange={handleEndsOn} />
           )}
         </VStack>
       </form>
