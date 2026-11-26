@@ -1,7 +1,7 @@
 from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
-from myus.usecase.dto.relation import RelationMediaDTO, RelationParentDTO
+from myus.usecase.dto.relation import RelationItemDTO, RelationParentDTO
 from myus.usecase.relation.core import get_media_relation, get_relation_children, get_manage_relation, update_manage_relation, delete_manage_relation
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
@@ -10,7 +10,7 @@ from .auth import auth_check
 from .media import convert_videos, convert_audios, convert_blogs, convert_comics, convert_pictures, convert_chats
 from .schema.common import ErrorOut, ErrorType, SuccessOut
 from .schema.media.output import HomeOut
-from .schema.relation import MediaRelationOut, RelationChildrenOut, RelationIn, RelationMediaOut, RelationParentListOut
+from .schema.relation import RelationOut, RelationChildrenOut, RelationIn, RelationItemOut, RelationParentsOut
 
 
 class RelationAPI:
@@ -19,7 +19,7 @@ class RelationAPI:
     router = Router()
 
     @staticmethod
-    @router.get("/{media_type}/{ulid}", response={200: MediaRelationOut, 400: ErrorOut, 500: ErrorOut})
+    @router.get("/{media_type}/{ulid}", response={200: RelationOut, 400: ErrorOut, 500: ErrorOut})
     def get(request: HttpRequest, media_type: MediaType, ulid: str):
         log.info("request", media_type=media_type, ulid=ulid)
 
@@ -35,7 +35,7 @@ class RelationAPI:
                     assert_never(ret.err_value)
 
         obj = ret.ok_value
-        return 200, MediaRelationOut(count=obj.count, parents=convert_relation_medias(obj.parents))
+        return 200, RelationOut(count=obj.count, parents=convert_relation_items(obj.parents))
 
     @staticmethod
     @router.get("/{media_type}/{ulid}/children", response={200: RelationChildrenOut, 400: ErrorOut, 500: ErrorOut})
@@ -61,7 +61,7 @@ class RelationAPI:
         obj = ret.ok_value
         data = RelationChildrenOut(
             is_owner=obj.is_owner,
-            parent=RelationMediaOut(media_type=obj.parent.media_type, ulid=obj.parent.ulid, title=obj.parent.title),
+            parent=RelationItemOut(media_type=obj.parent.media_type, ulid=obj.parent.ulid, title=obj.parent.title),
             children=HomeOut(
                 videos=convert_videos(obj.children.videos),
                 audios=convert_audios(obj.children.audios),
@@ -81,7 +81,7 @@ class ManageRelationAPI:
     router = Router()
 
     @staticmethod
-    @router.get("/{media_type}/{ulid}", response={200: RelationParentListOut, 400: ErrorOut, 500: ErrorOut})
+    @router.get("/{media_type}/{ulid}", response={200: RelationParentsOut, 400: ErrorOut, 500: ErrorOut})
     def get(request: HttpRequest, media_type: MediaType, ulid: str):
         log.info("request", media_type=media_type, ulid=ulid)
 
@@ -107,7 +107,7 @@ class ManageRelationAPI:
                     assert_never(ret.err_value)
 
         objs = ret.ok_value
-        return 200, RelationParentListOut(items=convert_relation_medias(objs))
+        return 200, RelationParentsOut(items=convert_relation_items(objs))
 
     @staticmethod
     @router.put("/{media_type}/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
@@ -169,6 +169,6 @@ class ManageRelationAPI:
         return 200, SuccessOut(message="OK")
 
 
-def convert_relation_medias(objs: list[RelationMediaDTO]) -> list[RelationMediaOut]:
-    data = [RelationMediaOut(media_type=x.media_type, ulid=x.ulid, title=x.title) for x in objs]
+def convert_relation_items(objs: list[RelationItemDTO]) -> list[RelationItemOut]:
+    data = [RelationItemOut(media_type=x.media_type, ulid=x.ulid, title=x.title) for x in objs]
     return data

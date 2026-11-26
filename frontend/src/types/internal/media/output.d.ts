@@ -1,5 +1,6 @@
 import { Channel } from 'types/internal/channel'
 import { Comment } from 'types/internal/comment'
+import { Hashtag } from 'types/internal/hashtag'
 import { Message } from 'types/internal/message'
 import { Product } from 'types/internal/payment'
 import { EncodeStatus, HomeSort } from 'utils/constants/enum'
@@ -34,11 +35,6 @@ export interface Media {
   updated: Date
   categoryUlid: string
   channel: Channel
-}
-
-export interface Hashtag {
-  ulid: string
-  name: string
 }
 
 export interface MediaDetail {

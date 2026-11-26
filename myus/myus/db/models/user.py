@@ -86,8 +86,8 @@ class Profile(models.Model):
         verbose_name_plural = "001 Profile"
 
 
-class MyPage(models.Model):
-    """MyPage"""
+class Mypage(models.Model):
+    """Mypage"""
     img             = "../static/img/MyUs_banner.png"
     id              = models.BigAutoField(primary_key=True)
     user            = models.OneToOneField(User, on_delete=models.CASCADE)
@@ -100,7 +100,7 @@ class MyPage(models.Model):
 
     class Meta:
         db_table = "user_mypage"
-        verbose_name_plural = "001 MyPage"
+        verbose_name_plural = "001 Mypage"
 
 
 class UserCustom(models.Model):

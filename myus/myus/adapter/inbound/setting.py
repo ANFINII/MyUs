@@ -1,7 +1,7 @@
 from typing import assert_never
 from ninja import File, Form, Router, UploadedFile
 from django.http import HttpRequest
-from myus.usecase.dto.user import SettingCustomDTO, SettingMyPageDTO, SettingNotificationDTO, SettingProfileDTO
+from myus.usecase.dto.user import SettingCustomDTO, SettingMypageDTO, SettingNotificationDTO, SettingProfileDTO
 from myus.usecase.user.core import get_user_data, update_custom, update_mypage, update_notification, update_profile
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError, ValidationError
@@ -9,7 +9,7 @@ from myus.utils.functions.common import create_url
 from myus.utils.functions.validation import has_birthday, has_email, has_number, has_phone, has_postal_code, has_username
 from .auth import auth_check
 from .schema.common import ErrorOut, ErrorType, SuccessOut
-from .schema.setting import SettingCustomIn, SettingCustomOut, SettingMyPageIn, SettingMyPageOut, SettingNotificationIn, SettingNotificationOut, SettingProfileIn, SettingProfileOut
+from .schema.setting import SettingCustomIn, SettingCustomOut, SettingMypageIn, SettingMypageOut, SettingNotificationIn, SettingNotificationOut, SettingProfileIn, SettingProfileOut
 
 
 class SettingProfileAPI:
@@ -96,13 +96,13 @@ class SettingProfileAPI:
         return 200, SuccessOut(message="OK")
 
 
-class SettingMyPageAPI:
+class SettingMypageAPI:
     """マイページ設定API"""
 
     router = Router()
 
     @staticmethod
-    @router.get("", response={200: SettingMyPageOut, 400: ErrorOut, 500: ErrorOut})
+    @router.get("", response={200: SettingMypageOut, 400: ErrorOut, 500: ErrorOut})
     def get(request: HttpRequest):
         log.info("request")
 
@@ -125,7 +125,7 @@ class SettingMyPageAPI:
         mypage = user_data.mypage
         user_plan = user_data.user_plan
 
-        data = SettingMyPageOut(
+        data = SettingMypageOut(
             banner=create_url(str(mypage.banner)),
             ulid=user_data.user.ulid,
             nickname=user_data.user.nickname,
@@ -143,7 +143,7 @@ class SettingMyPageAPI:
 
     @staticmethod
     @router.put("", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def put(request: HttpRequest, input: SettingMyPageIn = Form(...), banner_file: UploadedFile = File(None)):
+    def put(request: HttpRequest, input: SettingMypageIn = Form(...), banner_file: UploadedFile = File(None)):
         log.info("request")
 
         user_id_ret = auth_check(request)
@@ -154,7 +154,7 @@ class SettingMyPageAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        dto = SettingMyPageDTO(**input.model_dump())
+        dto = SettingMypageDTO(**input.model_dump())
         update_ret = update_mypage(user_id, dto, banner_file)
         if update_ret.is_err:
             message = update_ret.err_value.message

@@ -57,7 +57,7 @@ def advertise_video_path(ulid: str, extension: str) -> str:
 def avatar_upload(obj: Any, filename: str) -> str:
     type_map: dict[str, ImageUpload] = {
         "User": ImageUpload.USER,
-        "MyPage": ImageUpload.USER,
+        "Mypage": ImageUpload.USER,
         "Channel": ImageUpload.CHANNEL,
     }
     upload_type = type_map[type(obj).__name__]
