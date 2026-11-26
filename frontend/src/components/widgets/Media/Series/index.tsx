@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Blog, Chat, Comic, MediaSeries, Audio, Picture, Video } from 'types/internal/media/output'
-import { MediaPath } from 'utils/constants/enum'
+import { MediaPath, UserPageTab } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
 import ExImage from 'components/parts/ExImage'
@@ -15,11 +15,13 @@ interface Props {
   series: MediaSeries<MediaItem>
   ulid: string
   mediaPath: MediaPath
+  userUlid: string
+  channelUlid: string
   className?: string
 }
 
 export default function MediaDetailSeries(props: Props): React.JSX.Element {
-  const { series, ulid, mediaPath, className } = props
+  const { series, ulid, mediaPath, userUlid, channelUlid, className } = props
   const { title, items } = series
 
   const { t } = useTranslation()
@@ -30,11 +32,11 @@ export default function MediaDetailSeries(props: Props): React.JSX.Element {
 
   return (
     <section className={cx(style.series, className)}>
-      <div className={style.header}>
+      <Link href={`/userpage/${userUlid}?channel=${channelUlid}&tab=${UserPageTab.Series}`} className={style.header}>
         <span className={style.label}>{t('media.series.label')}</span>
         <span className={style.title}>{title}</span>
         <span className={style.position}>{`${index + 1} / ${items.length}`}</span>
-      </div>
+      </Link>
       <ol className={style.list}>
         {items.map((item, i) => (
           <li key={item.ulid}>

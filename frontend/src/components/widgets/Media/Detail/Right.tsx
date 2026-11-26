@@ -17,16 +17,17 @@ interface Props {
   series: MediaSeries<MediaItem>
   mediaPath: MediaPath
   userUlid: string
+  channelUlid: string
   channelName: string
 }
 
 export default function MediaDetailRight(props: Props): React.JSX.Element {
-  const { ulid, list, series, mediaPath, userUlid, channelName } = props
+  const { ulid, list, series, mediaPath, userUlid, channelUlid, channelName } = props
 
   return (
     <div className={style.media_detail_right}>
       <Advertise userUlid={userUlid} channelName={channelName} isLarge isVideoOnly={mediaPath === MediaPath.Video} isAutoPlay={mediaPath !== MediaPath.Video} className={style.advertise} />
-      <MediaDetailSeries series={series} ulid={ulid} mediaPath={mediaPath} className={style.series} />
+      <MediaDetailSeries series={series} ulid={ulid} mediaPath={mediaPath} userUlid={userUlid} channelUlid={channelUlid} className={style.series} />
       <VStack gap="4" className={style.list}>
         {list.map((media) =>
           isAudioMedia(media) ? (
