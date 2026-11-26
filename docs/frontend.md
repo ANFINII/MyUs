@@ -141,8 +141,8 @@ const [values, setValues] = useState<VideoIn>({ ...values, publishAt: datetimeIS
 編集の画面では、公開日時を過ぎていたら入力欄を `disabled` にする。
 
 ```tsx
-const isPublishAtPassed = new Date(publishAt) <= new Date()
-<DatePicker value={datetimeLocal(values.publishAt)} minDate={datetimeLocal('day')} disabled={isPublishAtPassed} onChange={handlePublishAt} isTime />
+const isPublishAtEnabled = new Date(publishAt) > new Date()
+<DatePicker value={datetimeLocal(values.publishAt)} minDate={datetimeLocal('day')} disabled={!isPublishAtEnabled} onChange={handlePublishAt} isTime />
 ```
 
 ## hooks の並び
