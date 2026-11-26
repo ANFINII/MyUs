@@ -153,12 +153,12 @@ export default function ManageChats(props: Props): React.JSX.Element {
       cell: (c) => (c.period ? formatDate(c.period) : '-'),
     },
     {
-      key: 'publishAt',
-      header: t('manage.table.publishAt'),
+      key: 'publishedAt',
+      header: t('manage.table.publishedAt'),
       sortable: true,
-      sortValue: (c) => new Date(c.publishAt).getTime(),
+      sortValue: (c) => new Date(c.publishedAt).getTime(),
       className: style.datetime,
-      cell: (c) => formatDatetime(c.publishAt),
+      cell: (c) => formatDatetime(c.publishedAt),
     },
   ]
 

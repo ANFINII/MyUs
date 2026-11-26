@@ -39,7 +39,7 @@ interface Props {
 
 export default function ManageAudioEdit(props: Props): React.JSX.Element {
   const { channels, categories, seller, data } = props
-  const { categoryUlid, title, content, lyric, isPublished, publishAt } = data
+  const { categoryUlid, title, content, lyric, isPublished, publishedAt } = data
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -48,11 +48,11 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
   const { error, validate } = useRequired()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [audioUrl, setAudioUrl] = useState<string>('')
-  const [values, setValues] = useState<AudioUpdateIn>({ categoryUlid, title, content, lyric, isPublished, publishAt: datetimeISO(publishAt) })
+  const [values, setValues] = useState<AudioUpdateIn>({ categoryUlid, title, content, lyric, isPublished, publishedAt: datetimeISO(publishedAt) })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
-  const isPublishAtEdit = new Date(publishAt) > new Date()
+  const isPublishedAtEdit = new Date(publishedAt) > new Date()
 
   const handleBack = () => router.push('/manage/audio')
   const handleModal = () => setIsModal(!isModal)
@@ -61,7 +61,7 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleImage = (file: File) => setValues({ ...values, image: file })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handlePublishAt = (publishAt: string) => setValues({ ...values, publishAt: datetimeISO(publishAt) })
+  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: datetimeISO(publishedAt) })
 
   const handleFile = (file: File) => {
     setValues({ ...values, audio: file })
@@ -98,7 +98,7 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
-          <DatePicker label={t('manage.form.publishAt')} name="publishAt" value={datetimeLocal(values.publishAt)} onChange={handlePublishAt} minDate={datetimeLocal('day')} disabled={!isPublishAtEdit} isTime />
+          <DatePicker label={t('manage.form.publishedAt')} name="publishedAt" value={datetimeLocal(values.publishedAt)} onChange={handlePublishedAt} minDate={datetimeLocal('day')} disabled={!isPublishedAtEdit} isTime />
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={data.channel.ulid} options={channelOptions} disabled />
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} value={values.title} required error={error} onChange={handleInput} />

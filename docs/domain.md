@@ -17,7 +17,7 @@
 | `domain/advertise/price.py` | 全体広告の料金表。料金プランと同じく、表ではなくコードの定数で持つ |
 
 - `validation.py` は、確かめるルールがないドメインには作らない
-- 保存する前の値や今の日時が要るルールは、`validate` とは別の関数にして引数で受け取り、usecase から呼ぶ。今の日時は usecase が `timezone.localtime()` で渡す。メディアに共通のものは `domain/media/validation.py` に置く。公開日時の `validate_publish_at`・`update_publish_at` など
+- 保存する前の値や今の日時が要るルールは、`validate` とは別の関数にして引数で受け取り、usecase から呼ぶ。今の日時は usecase が `timezone.localtime()` で渡す。メディアに共通のものは `domain/media/validation.py` に置く。公開日時の `validate_published_at`・`update_published_at` など
 - 集約は今は `domain/payment/subscription/` だけ。`aggregate/aggregate.py` のような1つのファイルや、いろいろな型を混ぜた `data.py` にしない
 - 外部サービスとやりとりする実装は domain に置かず、`adapter/outbound/<外の相手>/` に置く。domain には Interface と、やりとりする Data だけを置く。決済は `domain/payment/provider/` の Interface を `adapter/outbound/payment/stripe/` が実装する
 - DB に触れない処理、たとえばキャッシュには Interface を作らず、`utils/functions` の関数にする

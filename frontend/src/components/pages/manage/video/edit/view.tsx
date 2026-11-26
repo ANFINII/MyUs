@@ -37,7 +37,7 @@ interface Props {
 
 export default function ManageVideoEdit(props: Props): React.JSX.Element {
   const { channels, categories, data } = props
-  const { categoryUlid, title, content, isPublished, publishAt, isAdvertise } = data
+  const { categoryUlid, title, content, isPublished, publishedAt, isAdvertise } = data
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -45,7 +45,7 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const [values, setValues] = useState<VideoUpdateIn>({ categoryUlid, title, content, isPublished, publishAt: datetimeISO(publishAt), isAdvertise, videoUpload: '' })
+  const [values, setValues] = useState<VideoUpdateIn>({ categoryUlid, title, content, isPublished, publishedAt: datetimeISO(publishedAt), isAdvertise, videoUpload: '' })
   const [video, setVideo] = useState<File>()
   const [isUploading, setIsUploading] = useState<boolean>(false)
   const [percent, setPercent] = useState<number>(0)
@@ -53,7 +53,7 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
   const isEncodeFailed = data.encodeStatus === EncodeStatus.Failed
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
-  const isPublishAtEdit = new Date(publishAt) > new Date()
+  const isPublishedAtEdit = new Date(publishedAt) > new Date()
 
   const handleBack = () => router.push('/manage/video')
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
@@ -62,7 +62,7 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
   const handleFile = (file: File) => setValues({ ...values, image: file })
   const handleMovie = (file: File) => setVideo(file)
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handlePublishAt = (publishAt: string) => setValues({ ...values, publishAt: datetimeISO(publishAt) })
+  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: datetimeISO(publishedAt) })
   const handleAdvertise = () => setValues({ ...values, isAdvertise: !values.isAdvertise })
 
   const handleForm = async () => {
@@ -103,7 +103,7 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
         <VStack gap="8">
           {isEncodeFailed && <Alert type="error">{t('manage.video.encodeFailedNotice')}</Alert>}
           <ToggleCard label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
-          <DatePicker label={t('manage.form.publishAt')} name="publishAt" value={datetimeLocal(values.publishAt)} onChange={handlePublishAt} minDate={datetimeLocal('day')} disabled={!isPublishAtEdit} isTime />
+          <DatePicker label={t('manage.form.publishedAt')} name="publishedAt" value={datetimeLocal(values.publishedAt)} onChange={handlePublishedAt} minDate={datetimeLocal('day')} disabled={!isPublishedAtEdit} isTime />
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={data.channel.ulid} options={channelOptions} disabled />
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} value={values.title} required error={error} onChange={handleInput} />

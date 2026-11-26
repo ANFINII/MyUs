@@ -24,7 +24,7 @@ class PictureData:
     read: int
     like: int
     is_published: bool
-    publish_at: datetime
+    published_at: datetime
     created: datetime
     updated: datetime
     category_ulid: str

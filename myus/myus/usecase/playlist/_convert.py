@@ -15,7 +15,7 @@ from ..user.core import get_user_data
 
 
 def is_visible_audio(audio: AudioData, user_id: int | None) -> bool:
-    is_public = audio.is_published and audio.publish_at <= timezone.now()
+    is_public = audio.is_published and audio.published_at <= timezone.now()
     return is_public or audio.channel.owner_id == user_id
 
 

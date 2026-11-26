@@ -15,7 +15,7 @@ class ChatData:
     period: date | None
     sale_period: date | None
     is_published: bool
-    publish_at: datetime
+    published_at: datetime
     created: datetime
     updated: datetime
     thread_count: int

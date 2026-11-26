@@ -142,12 +142,12 @@ export default function ManageComics(props: Props): React.JSX.Element {
       ),
     },
     {
-      key: 'publishAt',
-      header: t('manage.table.publishAt'),
+      key: 'publishedAt',
+      header: t('manage.table.publishedAt'),
       sortable: true,
-      sortValue: (c) => new Date(c.publishAt).getTime(),
+      sortValue: (c) => new Date(c.publishedAt).getTime(),
       className: style.datetime,
-      cell: (c) => formatDatetime(c.publishAt),
+      cell: (c) => formatDatetime(c.publishedAt),
     },
   ]
 

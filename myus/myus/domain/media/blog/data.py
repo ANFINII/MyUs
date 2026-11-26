@@ -16,7 +16,7 @@ class BlogData:
     read: int
     like: int
     is_published: bool
-    publish_at: datetime
+    published_at: datetime
     is_promotion: bool
     created: datetime
     updated: datetime

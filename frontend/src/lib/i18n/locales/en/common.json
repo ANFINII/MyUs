@@ -118,9 +118,9 @@
     "planChangeSame": "This is your current plan",
     "planChangeToFree": "To switch to the free plan, please cancel your subscription",
     "planNotAvailable": "This plan is not available",
-    "publishAtPast": "The publish date cannot be before today",
-    "publishAtAfterPeriod": "Set the publish date on or before the end of the period",
-    "publishAtPassed": "The publish date has passed and can no longer be changed"
+    "publishedAtPast": "The publish date cannot be before today",
+    "publishedAtAfterPeriod": "Set the publish date on or before the end of the period",
+    "publishedAtPassed": "The publish date has passed and can no longer be changed"
   },
   "gender": {
     "Male": "Male",
@@ -462,7 +462,7 @@
       "publish": "Public",
       "deadline": "Ends",
       "displayPeriod": "Display until",
-      "publishAt": "Publish at",
+      "publishedAt": "Publish at",
       "createdAt": "Created",
       "updated": "Updated",
       "audioCount": "Tracks",
@@ -481,7 +481,7 @@
     },
     "form": {
       "publish": "Publish",
-      "publishAt": "Publish at",
+      "publishedAt": "Publish at",
       "advertise": "Show site-wide ads",
       "advertisePlanHint": "A Standard plan or higher is required to turn off ads on your videos.",
       "channel": "Channel",

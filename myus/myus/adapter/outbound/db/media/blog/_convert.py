@@ -19,7 +19,7 @@ def convert_data(obj: Blog) -> BlogData:
         read=obj.read,
         like=obj.like_count,
         is_published=obj.is_published,
-        publish_at=obj.publish_at,
+        published_at=obj.published_at,
         is_promotion=obj.is_promotion,
         created=obj.created,
         updated=obj.updated,
@@ -51,6 +51,6 @@ def marshal_data(data: BlogData) -> Blog:
         image=data.image,
         read=data.read,
         is_published=data.is_published,
-        publish_at=data.publish_at,
+        published_at=data.published_at,
         is_promotion=data.is_promotion,
     )

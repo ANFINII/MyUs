@@ -30,7 +30,7 @@ export interface Media {
   read: number
   like: number
   isPublished: boolean
-  publishAt: Date
+  publishedAt: Date
   created: Date
   updated: Date
   categoryUlid: string
@@ -44,7 +44,7 @@ export interface MediaDetail {
   read: number
   like: number
   isPublished: boolean
-  publishAt: Date
+  publishedAt: Date
   created: Date
   updated: Date
   channel: Channel

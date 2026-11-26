@@ -39,7 +39,7 @@ def filter_q_list(filter: FilterOption) -> list[Q]:
     if filter.is_published is not None:
         q_list.append(Q(is_published=filter.is_published))
     if filter.is_published:
-        q_list.append(Q(publish_at__lte=Now()))
+        q_list.append(Q(published_at__lte=Now()))
     if filter.owner_id:
         q_list.append(Q(channel__owner_id=filter.owner_id))
     if filter.channel_id:
