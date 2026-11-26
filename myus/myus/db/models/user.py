@@ -4,8 +4,6 @@ from django.core.validators import RegexValidator
 from django.db import models
 from django.utils import timezone
 from myus.utils.constants.choice import COUNTRY_CHOICES, GENDER_CHOICES, PLAN_CHOICES, BAR_COLOR_CHOICES, PLAYER_COLOR_CHOICES
-from myus.utils.enum.i18n import Country
-from myus.utils.enum.user import PlanName
 from myus.utils.functions.file import avatar_upload
 
 
@@ -17,9 +15,8 @@ class UserManager(BaseUserManager["User"]):
             raise ValueError("Users must have an username")
         elif not nickname:
             raise ValueError("Users must have an nickname")
-        user: User = self.model(email=self.normalize_email(email), username=username, nickname=nickname)
+        user: User = self.model(email=self.normalize_email(email), username=username, nickname=nickname, is_active=False, is_staff=False, date_joined=timezone.now())
         user.set_password(password)
-        user.is_active=False
         user.save(using=self._db)
         return user
 
@@ -39,10 +36,10 @@ class User(AbstractBaseUser):
     email       = models.EmailField(max_length=255, unique=True)
     username    = models.CharField(max_length=20, unique=True)
     nickname    = models.CharField(max_length=80, unique=True)
-    is_active   = models.BooleanField(default=True)
-    is_staff    = models.BooleanField(default=False)
+    is_active   = models.BooleanField()
+    is_staff    = models.BooleanField()
     last_login  = models.DateTimeField(auto_now_add=True)
-    date_joined = models.DateTimeField(default=timezone.now)
+    date_joined = models.DateTimeField()
 
     objects = UserManager()
 
@@ -75,7 +72,7 @@ class UserProfile(models.Model):
     birthday     = models.DateField()
     gender       = models.CharField(choices=GENDER_CHOICES, max_length=6)
     phone        = models.CharField(validators=[phone_no], max_length=15, blank=True)
-    country      = models.CharField(max_length=255, choices=COUNTRY_CHOICES, default=Country.JP)
+    country      = models.CharField(max_length=255, choices=COUNTRY_CHOICES)
     postal_code  = models.CharField(max_length=255, blank=True)
     prefecture   = models.CharField(max_length=255, blank=True)
     city         = models.CharField(max_length=255, blank=True)
@@ -94,8 +91,8 @@ class UserMypage(models.Model):
     banner          = models.ImageField(upload_to=avatar_upload, max_length=255, default=img, blank=True)
     email           = models.EmailField(max_length=255, blank=True)
     bio             = models.TextField()
-    follower_count  = models.IntegerField(verbose_name="follower", default=0)
-    following_count = models.IntegerField(verbose_name="follow", default=0)
+    follower_count  = models.IntegerField(verbose_name="follower")
+    following_count = models.IntegerField(verbose_name="follow")
     measurement_id  = models.CharField(max_length=20, blank=True)
 
     class Meta:
@@ -120,16 +117,16 @@ class UserNotification(models.Model):
     """UserNotification"""
     id         = models.BigAutoField(primary_key=True)
     user       = models.OneToOneField(User, on_delete=models.CASCADE, related_name="notification")
-    is_video   = models.BooleanField(default=False)
-    is_audio   = models.BooleanField(default=False)
-    is_blog    = models.BooleanField(default=False)
-    is_comic   = models.BooleanField(default=False)
-    is_picture = models.BooleanField(default=False)
-    is_chat    = models.BooleanField(default=False)
-    is_follow  = models.BooleanField(default=True)
-    is_reply   = models.BooleanField(default=True)
-    is_like    = models.BooleanField(default=True)
-    is_views   = models.BooleanField(default=True)
+    is_video   = models.BooleanField()
+    is_audio   = models.BooleanField()
+    is_blog    = models.BooleanField()
+    is_comic   = models.BooleanField()
+    is_picture = models.BooleanField()
+    is_chat    = models.BooleanField()
+    is_follow  = models.BooleanField()
+    is_reply   = models.BooleanField()
+    is_like    = models.BooleanField()
+    is_views   = models.BooleanField()
 
     class Meta:
         db_table = "user_notification"
@@ -140,8 +137,8 @@ class UserPlan(models.Model):
     """UserPlan"""
     id           = models.BigAutoField(primary_key=True)
     user         = models.OneToOneField(User, on_delete=models.CASCADE, related_name="user_plan")
-    plan         = models.CharField(max_length=30, choices=PLAN_CHOICES, default=PlanName.FREE)
-    is_paid      = models.BooleanField(default=False)
+    plan         = models.CharField(max_length=30, choices=PLAN_CHOICES)
+    is_paid      = models.BooleanField()
     start_date   = models.DateTimeField(blank=True, null=True)
     end_date     = models.DateTimeField(blank=True, null=True)
 

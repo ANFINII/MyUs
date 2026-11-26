@@ -1,7 +1,6 @@
 from django_ulid.models import ulid
 from django.db import models
 from myus.utils.constants.choice import ADVERTISE_TYPE_CHOICES, ADVERTISE_STATUS_CHOICES, ADVERTISE_FORMAT_CHOICES, CURRENCY_CHOICES
-from myus.utils.enum.advertise import AdvertiseType
 from myus.utils.functions.file import advertise_image_upload, advertise_video_upload
 from .master import Category
 from .user import User
@@ -52,9 +51,9 @@ class Advertise(models.Model):
     content        = models.TextField()
     image          = models.ImageField(upload_to=advertise_image_upload, max_length=255, blank=True)
     video          = models.FileField(upload_to=advertise_video_upload, max_length=255, blank=True)
-    read           = models.IntegerField(default=0)
+    read           = models.IntegerField()
     impression     = models.IntegerField()
-    type           = models.CharField(choices=ADVERTISE_TYPE_CHOICES, max_length=3, default=AdvertiseType.ONE)
+    type           = models.CharField(choices=ADVERTISE_TYPE_CHOICES, max_length=3)
     status         = models.CharField(choices=ADVERTISE_STATUS_CHOICES, max_length=10)
     format         = models.CharField(choices=ADVERTISE_FORMAT_CHOICES, max_length=10)
     weeks          = models.IntegerField()
@@ -62,7 +61,7 @@ class Advertise(models.Model):
     currency       = models.CharField(choices=CURRENCY_CHOICES, max_length=3)
     regions        = models.JSONField()
     period         = models.DateField(blank=True, null=True)
-    is_published   = models.BooleanField(default=True)
+    is_published   = models.BooleanField()
     created        = models.DateTimeField(auto_now_add=True)
     updated        = models.DateTimeField(auto_now=True)
 

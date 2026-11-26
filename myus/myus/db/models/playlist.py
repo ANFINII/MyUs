@@ -10,9 +10,9 @@ class Playlist(models.Model):
     ulid         = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
     author       = models.ForeignKey(User, on_delete=models.CASCADE, related_name="playlists")
     title        = models.CharField(max_length=100)
-    description  = models.TextField(blank=True, default="")
+    description  = models.TextField(blank=True)
     image        = models.ImageField(max_length=255, blank=True)
-    is_published = models.BooleanField(default=False)
+    is_published = models.BooleanField()
     created      = models.DateTimeField(auto_now_add=True)
     updated      = models.DateTimeField(auto_now=True)
 

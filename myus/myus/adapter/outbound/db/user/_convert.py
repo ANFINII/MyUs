@@ -109,6 +109,8 @@ def marshal_user_data(data: UserData) -> User:
         username=data.username,
         nickname=data.nickname,
         is_active=data.is_active,
+        is_staff=data.is_staff,
+        date_joined=data.date_joined,
     )
 
 

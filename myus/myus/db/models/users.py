@@ -7,7 +7,7 @@ class SearchTag(models.Model):
     """SearchTag"""
     id       = models.BigAutoField(primary_key=True)
     author   = models.ForeignKey(User, on_delete=models.CASCADE)
-    sequence = models.IntegerField(validators=[MinValueValidator(1), MaxValueValidator(20)], default=20)
+    sequence = models.IntegerField(validators=[MinValueValidator(1), MaxValueValidator(20)])
     name     = models.CharField(max_length=30)
 
     def __str__(self):
@@ -24,7 +24,7 @@ class Follow(models.Model):
     id        = models.BigAutoField(primary_key=True)
     follower  = models.ForeignKey(User, on_delete=models.CASCADE, related_name="follower")
     following = models.ForeignKey(User, on_delete=models.CASCADE, related_name="following")
-    is_follow = models.BooleanField(default=True)
+    is_follow = models.BooleanField()
     created   = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

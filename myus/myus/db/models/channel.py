@@ -13,8 +13,8 @@ class Channel(models.Model):
     avatar      = models.ImageField(upload_to=avatar_upload, max_length=255, default=img, blank=True)
     name        = models.CharField(max_length=100)
     description = models.TextField(blank=True)
-    is_default  = models.BooleanField(default=False)
-    count       = models.IntegerField(default=0)
+    is_default  = models.BooleanField()
+    count       = models.IntegerField()
     created     = models.DateTimeField(auto_now_add=True)
     updated     = models.DateTimeField(auto_now=True)
 
