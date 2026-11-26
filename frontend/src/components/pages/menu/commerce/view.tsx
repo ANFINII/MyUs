@@ -1,7 +1,5 @@
-import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
 import Main from 'components/layout/Main'
-import Divide from 'components/parts/Divide'
 import style from '../Menu.module.scss'
 
 const sellerItems = ['seller', 'representative', 'address', 'phone'] as const
@@ -13,19 +11,20 @@ export default function Commerce(): React.JSX.Element {
   return (
     <Main title={t('menu.commerce.title')} type="table" size="l" isFooter={false}>
       <article className={style.legal}>
-        <h2>{t('menu.commerce.seller.label')}</h2>
-        <ul>
-          {sellerItems.map((item) => (
-            <li key={item}>{t(`menu.commerce.seller.${item}`)}</li>
-          ))}
-        </ul>
-        <p>{t('menu.commerce.seller.content')}</p>
+        <section>
+          <h2>{t('menu.commerce.seller.label')}</h2>
+          <ul>
+            {sellerItems.map((item) => (
+              <li key={item}>{t(`menu.commerce.seller.${item}`)}</li>
+            ))}
+          </ul>
+          <p>{t('menu.commerce.seller.content')}</p>
+        </section>
         {items.map((item) => (
-          <Fragment key={item}>
-            <Divide />
+          <section key={item}>
             <h2>{t(`menu.commerce.${item}.label`)}</h2>
             <p>{t(`menu.commerce.${item}.content`)}</p>
-          </Fragment>
+          </section>
         ))}
       </article>
     </Main>
