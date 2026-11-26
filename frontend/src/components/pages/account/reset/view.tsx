@@ -21,7 +21,7 @@ export default function Reset(): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const { handleToast } = useToast()
-  const { message, handleError } = useApiError({ onToast: handleToast })
+  const { message, handleError } = useApiError()
   const [email, setEmail] = useState<string>('')
 
   const handleBack = () => router.push('/account/login')

@@ -7,7 +7,6 @@ import { useApiError } from 'components/hooks/useApiError'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
-import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import Alert from 'components/parts/Alert'
@@ -22,8 +21,7 @@ export default function WithdrawalConfirm(): React.JSX.Element {
   const { resetUser } = useUser()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { handleToast } = useToast()
-  const { message, handleError } = useApiError({ onToast: handleToast })
+  const { message, handleError } = useApiError()
   const [values, setValues] = useState<WithdrawalIn>({ password: '' })
 
   const handleBack = () => router.push('/account/withdrawal')

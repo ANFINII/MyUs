@@ -10,7 +10,6 @@ import { isMeasurementId } from 'utils/functions/validation'
 import { useApiError } from 'components/hooks/useApiError'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
-import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Alert from 'components/parts/Alert'
 import Button from 'components/parts/Button'
@@ -37,8 +36,7 @@ export default function SettingMyPageEdit(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
-  const { handleToast } = useToast()
-  const { message, handleError } = useApiError({ onToast: handleToast })
+  const { message, handleError } = useApiError()
   const [bannerFile, setBannerFile] = useState<File>()
   const [bannerPreview, setBannerPreview] = useState<string>()
   const [mypageValues, setMypageValues] = useState<MypageOut>(mypage)
