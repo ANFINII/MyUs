@@ -2,7 +2,7 @@ import { lazy, Suspense, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { globalAdvertisesQuery } from 'lib/query/options'
 import { Advertise } from 'types/internal/advertise'
-import { VideoDetailsOut } from 'types/internal/media/output'
+import { VideoDetails } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
 import { sceneUrl } from 'utils/functions/media/video'
 import Main from 'components/layout/Main'
@@ -15,7 +15,7 @@ import style from './Detail.module.scss'
 const VideoPlayer = lazy(() => import('components/widgets/Video'))
 
 interface Props {
-  data: VideoDetailsOut
+  data: VideoDetails
 }
 
 export default function VideoDetail(props: Props): React.JSX.Element {

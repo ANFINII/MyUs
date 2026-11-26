@@ -231,37 +231,37 @@ export interface MediaSeries<T> {
   items: T[]
 }
 
-export interface VideoDetailsOut {
+export interface VideoDetails {
   detail: VideoDetail
   list: Video[]
   series: MediaSeries<Video>
 }
 
-export interface AudioDetailsOut {
+export interface AudioDetails {
   detail: AudioDetail
   list: Audio[]
   series: MediaSeries<Audio>
 }
 
-export interface BlogDetailsOut {
+export interface BlogDetails {
   detail: BlogDetail
   list: Blog[]
   series: MediaSeries<Blog>
 }
 
-export interface ComicDetailsOut {
+export interface ComicDetails {
   detail: ComicDetail
   list: Comic[]
   series: MediaSeries<Comic>
 }
 
-export interface PictureDetailsOut {
+export interface PictureDetails {
   detail: PictureDetail
   list: Picture[]
   series: MediaSeries<Picture>
 }
 
-export interface ChatDetailsOut {
+export interface ChatDetails {
   detail: ChatDetail
   list: Chat[]
   series: MediaSeries<Chat>
