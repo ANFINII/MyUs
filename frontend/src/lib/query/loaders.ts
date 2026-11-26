@@ -54,9 +54,9 @@ import {
   videoQuery,
   videosQuery,
   seriesQuery,
-  relationChildrenQuery,
   playlistQuery,
   playlistsQuery,
+  relationChildrenQuery,
 } from 'lib/query/options'
 import { postMediaRead } from 'api/internal/media/read'
 import { MediaType } from 'utils/constants/enum'
@@ -139,10 +139,10 @@ export const chatThreadLoader = ({ queryClient, params }: PageLoad<{ ulid: strin
 
 export const seriesLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => queryClient.query(seriesQuery(params.ulid))
 
-export const relationChildrenLoader = ({ queryClient, params }: PageLoad<{ type: string; ulid: string }>) => queryClient.query(relationChildrenQuery(capitalize(params.type), params.ulid))
-
 export const playlistsLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(playlistsQuery())
 export const playlistLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => queryClient.query(playlistQuery(params.ulid))
+
+export const relationChildrenLoader = ({ queryClient, params }: PageLoad<{ type: string; ulid: string }>) => queryClient.query(relationChildrenQuery(capitalize(params.type), params.ulid))
 
 export const userpageLoader = ({ queryClient, params, search }: PageLoad<{ ulid: string }>) => {
   const query = searchParams(search)

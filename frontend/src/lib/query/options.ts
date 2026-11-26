@@ -59,12 +59,12 @@ export const chatQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.me
 
 export const seriesQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaSeries(ulid), queryFn: () => toQuery(getSeries(ulid)), refetchOnMount: false })
 
+export const playlistsQuery = () => queryOptions({ queryKey: queryKeys.mediaPlaylists, queryFn: () => toQuery(getPlaylists()), refetchOnMount: false })
+export const playlistQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaPlaylist(ulid), queryFn: () => toQuery(getPlaylist(ulid)), refetchOnMount: false })
+
 export const relationQuery = (mediaType: string, ulid: string) => queryOptions({ queryKey: queryKeys.mediaRelation(mediaType, ulid), queryFn: () => toQuery(getRelation(mediaType, ulid)) })
 export const relationChildrenQuery = (mediaType: string, ulid: string) =>
   queryOptions({ queryKey: queryKeys.mediaRelationChildren(mediaType, ulid), queryFn: () => toQuery(getRelationChildren(mediaType, ulid)), refetchOnMount: false })
-
-export const playlistsQuery = () => queryOptions({ queryKey: queryKeys.mediaPlaylists, queryFn: () => toQuery(getPlaylists()), refetchOnMount: false })
-export const playlistQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaPlaylist(ulid), queryFn: () => toQuery(getPlaylist(ulid)), refetchOnMount: false })
 
 export const userpageQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.userpage(ulid), queryFn: () => toQuery(getUserpage(ulid)), refetchOnMount: false })
 export const userpageMediaQuery = (ulid: string, channelUlid: string, params: SearchParams) =>

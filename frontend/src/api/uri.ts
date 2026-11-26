@@ -95,13 +95,13 @@ export const apiMessage = (ulid: string) => base + `/media/message/${ulid}`
 export const apiSeriesList = (ulid: string) => base + `/media/series/channel/${ulid}`
 export const apiSeries = (ulid: string) => base + `/media/series/${ulid}`
 
-export const apiRelation = (mediaType: string, ulid: string) => base + `/media/relation/${mediaType}/${ulid}`
-export const apiRelationChildren = (mediaType: string, ulid: string) => base + `/media/relation/${mediaType}/${ulid}/children`
-
 export const apiPlaylists = base + '/media/playlist'
 export const apiPlaylist = (ulid: string) => base + `/media/playlist/${ulid}`
 export const apiPlaylistAudio = (ulid: string) => base + `/media/playlist/${ulid}/audio`
 export const apiPlaylistAudioDelete = (ulid: string, audioUlid: string) => base + `/media/playlist/${ulid}/audio/${audioUlid}`
+
+export const apiRelation = (mediaType: string, ulid: string) => base + `/media/relation/${mediaType}/${ulid}`
+export const apiRelationChildren = (mediaType: string, ulid: string) => base + `/media/relation/${mediaType}/${ulid}/children`
 
 // Manage
 export const apiManageVideos = base + '/manage/media/video'
