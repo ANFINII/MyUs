@@ -12,7 +12,7 @@ class Playlist(models.Model):
     title        = models.CharField(max_length=100)
     description  = models.TextField(blank=True, default="")
     image        = models.ImageField(max_length=255, blank=True)
-    is_published = models.BooleanField(default=False)
+    is_published = models.BooleanField()
     created      = models.DateTimeField(auto_now_add=True)
     updated      = models.DateTimeField(auto_now=True)
 
