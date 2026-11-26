@@ -50,7 +50,7 @@
       display: flex;
       align-self: center;
 
-      button {
+      > button {
         width: 122px;
       }
     }
@@ -174,7 +174,7 @@
     .subscribe_button {
       margin-left: auto;
 
-      button {
+      > button {
         width: 122px;
       }
     }
