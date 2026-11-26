@@ -2,7 +2,7 @@ import { ChangeEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { RepeatMode } from 'types/internal/media/common'
-import { AudioDetailOut } from 'types/internal/media/output'
+import { AudioDetails } from 'types/internal/media/output'
 import { getHiresUrl } from 'api/internal/media/download'
 import { FetchError, MediaPath } from 'utils/constants/enum'
 import { hiresLabel } from 'utils/functions/media/audio'
@@ -25,7 +25,7 @@ import PlaylistAdd from 'components/widgets/PlaylistAdd'
 import style from './Detail.module.scss'
 
 interface Props {
-  data: AudioDetailOut
+  data: AudioDetails
 }
 
 export default function AudioDetail(props: Props): React.JSX.Element {

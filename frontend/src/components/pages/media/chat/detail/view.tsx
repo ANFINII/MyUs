@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import { globalAdvertisesQuery } from 'lib/query/options'
 import { SubscribeOut } from 'types/internal/channel'
 import { Hashtag } from 'types/internal/hashtag'
-import { ChatDetailOut } from 'types/internal/media/output'
+import { ChatDetails } from 'types/internal/media/output'
 import { Message, MessageReply, MessageCreateIn, MessageUpdateIn } from 'types/internal/message'
 import { LikeMediaIn } from 'types/internal/user'
 import { postMessage, getReplies, putMessage, deleteMessage } from 'api/internal/message'
@@ -45,7 +45,7 @@ interface ChatDetailState {
 }
 
 interface Props {
-  data: ChatDetailOut
+  data: ChatDetails
   threadUlid: string
 }
 
