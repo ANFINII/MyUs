@@ -17,7 +17,7 @@ export default function MediaSideAudio(props: Props): React.JSX.Element {
   return (
     <section>
       <Link href={href} className={style.link}>
-        <HStack gap="6" align="start">
+        <HStack gap="6" align="stretch">
           <div className={style.thumbnail_box}>
             <ExImage src={image || channel.avatar} width="108" height="108" className={style.square} />
           </div>
