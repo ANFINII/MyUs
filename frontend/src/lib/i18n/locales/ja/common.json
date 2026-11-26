@@ -60,6 +60,7 @@
     "playlistNotFound": "プレイリストが見つかりません",
     "playlistPlanRequired": "プレイリストは有料プランで作成できます",
     "playlistLimit": "Basic プランで作成できるプレイリストは2つまでです",
+    "seriesNotFound": "シリーズが見つかりません",
     "seriesPlanRequired": "シリーズは有料プランで作成できます",
     "paidContentPlanRequired": "コンテンツの販売は Standard プラン以上でできます",
     "priceRange": "値段は 300〜50,000 で入力してください。ドルは 3.00〜500.00 です",
@@ -1638,7 +1639,8 @@
     "saleClosed": "販売は終わりました",
     "series": {
       "label": "シリーズ",
-      "count": "{{count}}件"
+      "count": "{{count}}件",
+      "empty": "公開している投稿はありません"
     },
     "audio": {
       "hiresTitle": "ハイレゾ音源",

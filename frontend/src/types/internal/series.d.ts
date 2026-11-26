@@ -1,3 +1,4 @@
+import { Channel } from 'types/internal/channel'
 import { MediaType } from 'utils/constants/enum'
 
 export interface SeriesIn {
@@ -33,6 +34,22 @@ export interface ChannelSeries {
 
 export interface ChannelSeriesList {
   items: ChannelSeries[]
+}
+
+export interface ChannelSeriesItem {
+  ulid: string
+  title: string
+  image: string
+  read: number
+  publishAt: Date
+}
+
+export interface ChannelSeriesDetail {
+  ulid: string
+  title: string
+  mediaType: MediaType
+  channel: Channel
+  items: ChannelSeriesItem[]
 }
 
 export interface SeriesItem {
