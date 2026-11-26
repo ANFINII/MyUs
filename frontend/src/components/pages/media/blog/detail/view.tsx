@@ -37,8 +37,8 @@ export default function BlogDetail(props: Props): React.JSX.Element {
             {isLocked && product && <Paywall title={t('media.blog.paywallTitle')} notice={t('media.blog.paywallNotice')} product={product} />}
             <MediaSeriesPager
               series={series}
-              ulid={other.ulid}
               mediaPath={MediaPath.Blog}
+              ulid={other.ulid}
               prevLabel={t('media.blog.prevArticle')}
               nextLabel={t('media.blog.nextArticle')}
               className={style.pager}

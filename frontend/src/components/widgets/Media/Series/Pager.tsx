@@ -9,15 +9,15 @@ type MediaItem = Video | Audio | Blog | Comic | Picture
 
 interface Props {
   series: MediaSeries<MediaItem>
-  ulid: string
   mediaPath: MediaPath
+  ulid: string
   prevLabel: string
   nextLabel: string
   className?: string
 }
 
 export default function MediaSeriesPager(props: Props): React.JSX.Element {
-  const { series, ulid, mediaPath, prevLabel, nextLabel, className } = props
+  const { series, mediaPath, ulid, prevLabel, nextLabel, className } = props
   const { title, items } = series
 
   const { t } = useTranslation()
