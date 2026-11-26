@@ -43,7 +43,7 @@ export default function VideoCreate(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const [values, setValues] = useState<VideoIn>({ channelUlid, categoryUlid: '', isPublished: true, publishAt: datetimeISO(), isAdvertise: true, title: '', content: '', videoUpload: '' })
+  const [values, setValues] = useState<VideoIn>({ channelUlid, categoryUlid: '', isPublished: true, publishAt: datetimeISO('hour'), isAdvertise: true, title: '', content: '', videoUpload: '' })
   const [video, setVideo] = useState<File>()
   const [isUploading, setIsUploading] = useState<boolean>(false)
   const [percent, setPercent] = useState<number>(0)
@@ -94,7 +94,7 @@ export default function VideoCreate(props: Props): React.JSX.Element {
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
-          <DatePicker label={t('manage.form.publishAt')} name="publishAt" value={datetimeLocal(values.publishAt)} onChange={handlePublishAt} isTime />
+          <DatePicker label={t('manage.form.publishAt')} name="publishAt" value={datetimeLocal(values.publishAt)} onChange={handlePublishAt} minDate={datetimeLocal('day')} isTime />
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={values.channelUlid} options={channelOptions} onChange={handleSelect} />
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} required error={error} onChange={handleInput} />

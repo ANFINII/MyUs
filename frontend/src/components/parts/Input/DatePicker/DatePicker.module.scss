@@ -35,6 +35,10 @@
         color: rgb(150, 150, 150);
       }
 
+      &:disabled {
+        background: rgb(240, 240, 240);
+      }
+
       &.error {
         color: rgb(0, 0, 0);
         background: rgb(255, 240, 240);

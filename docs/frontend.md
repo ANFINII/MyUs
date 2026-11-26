@@ -125,6 +125,26 @@ export default function Alert(props: Props): React.JSX.Element {
 | イベントハンドラー | `handle${Event}` | `handleSubmit` |
 | boolean変数 | `is${State}` | `isLoading`, `isOpen` |
 
+## 公開日時の入力
+
+作る画面の初期値は、今の時刻の分を切り捨てたものにする。日付は今日より前を選べなくし、時刻は制限しない。
+
+```tsx
+// よい例
+const [values, setValues] = useState<VideoIn>({ ...values, publishAt: datetimeISO('hour') })
+<DatePicker value={datetimeLocal(values.publishAt)} minDate={datetimeLocal('day')} onChange={handlePublishAt} isTime />
+
+// だめな例
+const [values, setValues] = useState<VideoIn>({ ...values, publishAt: datetimeISO() })
+```
+
+編集の画面では、公開日時を過ぎていたら入力欄を `disabled` にする。
+
+```tsx
+const isPublishAtEdit = new Date(publishAt) > new Date()
+<DatePicker value={datetimeLocal(values.publishAt)} minDate={datetimeLocal('day')} disabled={!isPublishAtEdit} onChange={handlePublishAt} isTime />
+```
+
 ## hooks の並び
 
 コンポーネントの頭で呼ぶ hooks は、`useRouter` → `useQueryClient` → `useTranslation` → `useUser` → `useToast` → `useLoading` → `useRequired` → `useApiError` の順に並べる。`useDatetime` などのほかの hooks は `useUser` と `useToast` の間に置く。`usePagination(total, page)` のように引数を取る hooks は、一番下に置く。使わないものは飛ばす。

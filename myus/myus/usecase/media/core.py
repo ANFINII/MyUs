@@ -14,6 +14,7 @@ from myus.domain.media.comic.interface import ComicInterface
 from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, SortOption, SortType
 from myus.domain.media.picture.data import PictureData
 from myus.domain.media.picture.interface import PictureInterface
+from myus.domain.media.validation import validate_publish_at
 from myus.domain.media.video.data import VideoData
 from myus.domain.media.video.interface import VideoInterface
 from myus.domain.payment.data import Money
@@ -45,6 +46,10 @@ from ..user.core import get_user_data
 
 @Result.shield_exception()
 def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Result[MediaCreateDTO, WriteError]:
+    publish_at_ret = validate_publish_at(input.publish_at, timezone.localtime())
+    if publish_at_ret.is_err:
+        return Result.err(publish_at_ret.err_value)
+
     upload_ret = validate_uploads([(image, ImageUpload.VIDEO)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
@@ -192,6 +197,10 @@ def complete_video_upload(user_id: int, input: VideoUploadCompleteDTO) -> Result
 
 @Result.shield_exception()
 def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, image: UploadedFile | None = None) -> Result[MediaCreateDTO, WriteError]:
+    publish_at_ret = validate_publish_at(input.publish_at, timezone.localtime())
+    if publish_at_ret.is_err:
+        return Result.err(publish_at_ret.err_value)
+
     upload_ret = validate_uploads([(audio, MediaUpload.AUDIO), (image, ImageUpload.AUDIO)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
@@ -255,6 +264,10 @@ def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, image
 
 @Result.shield_exception()
 def create_blog(user_id: int, input: BlogCreateDTO, image: UploadedFile) -> Result[MediaCreateDTO, WriteError]:
+    publish_at_ret = validate_publish_at(input.publish_at, timezone.localtime())
+    if publish_at_ret.is_err:
+        return Result.err(publish_at_ret.err_value)
+
     upload_ret = validate_uploads([(image, ImageUpload.BLOG)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
@@ -338,6 +351,10 @@ def create_blog(user_id: int, input: BlogCreateDTO, image: UploadedFile) -> Resu
 
 @Result.shield_exception()
 def create_comic(user_id: int, input: ComicCreateDTO, image: UploadedFile, pages: list[UploadedFile]) -> Result[MediaCreateDTO, WriteError]:
+    publish_at_ret = validate_publish_at(input.publish_at, timezone.localtime())
+    if publish_at_ret.is_err:
+        return Result.err(publish_at_ret.err_value)
+
     upload_ret = validate_uploads([(image, ImageUpload.COMIC), *[(p, ImageUpload.COMIC_PAGE) for p in pages]])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
@@ -401,6 +418,10 @@ def create_comic(user_id: int, input: ComicCreateDTO, image: UploadedFile, pages
 
 @Result.shield_exception()
 def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedFile]) -> Result[MediaCreateDTO, WriteError]:
+    publish_at_ret = validate_publish_at(input.publish_at, timezone.localtime())
+    if publish_at_ret.is_err:
+        return Result.err(publish_at_ret.err_value)
+
     upload_ret = validate_uploads([(i, ImageUpload.PICTURE) for i in images])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
@@ -466,6 +487,10 @@ def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedF
 
 @Result.shield_exception()
 def create_chat(user_id: int, input: ChatCreateDTO) -> Result[MediaCreateDTO, WriteError]:
+    publish_at_ret = validate_publish_at(input.publish_at, timezone.localtime())
+    if publish_at_ret.is_err:
+        return Result.err(publish_at_ret.err_value)
+
     channel_ret = get_channel_data(input.channel_ulid)
     if channel_ret.is_err:
         return Result.err(channel_ret.err_value)
