@@ -4,16 +4,6 @@ from .user import AuthorDTO
 
 
 @dataclass(frozen=True, slots=True)
-class MessageReplyDTO:
-    ulid: str
-    parent_id: str
-    text: str
-    created: datetime
-    updated: datetime
-    author: AuthorDTO
-
-
-@dataclass(frozen=True, slots=True)
 class MessageDTO:
     ulid: str
     text: str

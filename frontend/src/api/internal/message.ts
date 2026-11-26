@@ -1,14 +1,14 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { ChatMessage, ChatReplyOut, MessageCreateIn, MessageUpdateIn } from 'types/internal/message'
+import { Message, MessageCreateIn, MessageUpdateIn } from 'types/internal/message'
 import { apiMessages, apiMessage } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
-export const postMessage = async (request: MessageCreateIn): Promise<ApiOut<ChatMessage>> => {
+export const postMessage = async (request: MessageCreateIn): Promise<ApiOut<Message>> => {
   return await apiOut(apiClient('json').post(apiMessages, camelSnake(request)))
 }
 
-export const getReplies = async (ulid: string): Promise<ApiOut<ChatReplyOut[]>> => {
+export const getReplies = async (ulid: string): Promise<ApiOut<Message[]>> => {
   return await apiOut(apiClient('json').get(apiMessage(ulid)))
 }
 

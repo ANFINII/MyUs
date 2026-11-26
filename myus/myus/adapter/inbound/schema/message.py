@@ -13,14 +13,6 @@ class MessageUpdateIn(BaseModel):
     text: str
 
 
-class MessageReplyOut(BaseModel):
-    ulid: str
-    text: str
-    created: datetime
-    updated: datetime
-    author: AuthorOut
-
-
 class MessageOut(BaseModel):
     ulid: str
     text: str

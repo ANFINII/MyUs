@@ -5,7 +5,7 @@ import { globalAdvertisesQuery } from 'lib/query/options'
 import { SubscribeOut } from 'types/internal/channel'
 import { Hashtag } from 'types/internal/hashtag'
 import { ChatDetailOut } from 'types/internal/media/output'
-import { ChatMessage, ChatReply, MessageCreateIn, MessageUpdateIn } from 'types/internal/message'
+import { Message, MessageReply, MessageCreateIn, MessageUpdateIn } from 'types/internal/message'
 import { LikeMediaIn } from 'types/internal/user'
 import { postMessage, getReplies, putMessage, deleteMessage } from 'api/internal/message'
 import { postLikeMedia } from 'api/internal/user'
@@ -30,8 +30,8 @@ import Paywall from 'components/widgets/Paywall'
 import style from './Detail.module.scss'
 
 interface ChatDetailState {
-  messages: ChatMessage[]
-  replies: Record<string, ChatReply[]>
+  messages: Message[]
+  replies: Record<string, MessageReply[]>
   message: string
   reply: string
   selectedUlid: string
@@ -126,26 +126,26 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     return ![...prev.messages, ...replies].some((m) => m.author.ulid === authorUlid)
   }
 
-  const handleWsCreateMessage = (newMessage: ChatMessage) => {
+  const handleWsCreateMessage = (message: Message) => {
     setFormState((prev) => {
-      if (prev.messages.some((m) => m.ulid === newMessage.ulid)) return prev
-      const joined = isNewAuthor(prev, newMessage.author.ulid) ? prev.joined + 1 : prev.joined
-      return { ...prev, messages: [...prev.messages, newMessage], joined, thread: prev.thread + 1 }
+      if (prev.messages.some((m) => m.ulid === message.ulid)) return prev
+      const joined = isNewAuthor(prev, message.author.ulid) ? prev.joined + 1 : prev.joined
+      return { ...prev, messages: [...prev.messages, message], joined, thread: prev.thread + 1 }
     })
   }
 
-  const handleWsCreateReply = (newReply: ChatReply) => {
+  const handleWsCreateReply = (reply: MessageReply) => {
     setFormState((prev) => {
-      const existing = prev.replies[newReply.parentUlid] ?? []
-      if (existing.some((r) => r.ulid === newReply.ulid)) return prev
-      const joined = isNewAuthor(prev, newReply.author.ulid) ? prev.joined + 1 : prev.joined
+      const existing = prev.replies[reply.parentUlid] ?? []
+      if (existing.some((r) => r.ulid === reply.ulid)) return prev
+      const joined = isNewAuthor(prev, reply.author.ulid) ? prev.joined + 1 : prev.joined
       return {
         ...prev,
         joined,
-        messages: prev.messages.map((m) => (m.ulid === newReply.parentUlid ? { ...m, replyCount: m.replyCount + 1 } : m)),
+        messages: prev.messages.map((m) => (m.ulid === reply.parentUlid ? { ...m, replyCount: m.replyCount + 1 } : m)),
         replies: {
           ...prev.replies,
-          [newReply.parentUlid]: [...existing, newReply],
+          [reply.parentUlid]: [...existing, reply],
         },
       }
     })
@@ -189,7 +189,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const handleReply = (value: string) => setFormState((prev) => ({ ...prev, reply: value }))
   const handleHashtags = (hashtags: Hashtag[]) => setFormState((prev) => ({ ...prev, hashtags }))
 
-  const handleThread = async (message: ChatMessage | null = null) => {
+  const handleThread = async (message: Message | null = null) => {
     const chatUlid = String(router.query.ulid ?? '')
     if (message !== null && message.ulid !== selectedUlid) {
       const ret = await getReplies(message.ulid)

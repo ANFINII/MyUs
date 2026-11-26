@@ -1,6 +1,6 @@
 import { RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChatMessage } from 'types/internal/message'
+import { Message } from 'types/internal/message'
 import style from './SectionMain.module.scss'
 import ChatEditor from '../ChatEditor'
 import DateDivider from '../DateDivider'
@@ -8,10 +8,10 @@ import MessageItem from '../MessageItem'
 
 interface Props {
   messageAreaRef: RefObject<HTMLDivElement | null>
-  messages: ChatMessage[]
+  messages: Message[]
   message: string
   isDisabled: boolean
-  onThread: (message: ChatMessage) => void
+  onThread: (message: Message) => void
   onChange: (value: string) => void
   onSubmit: (e: React.SubmitEvent) => void
   onEdit: (ulid: string, text: string) => void

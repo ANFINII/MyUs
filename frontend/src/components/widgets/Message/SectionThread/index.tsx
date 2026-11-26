@@ -1,6 +1,6 @@
 import { MouseEvent, RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChatMessage, ChatReply } from 'types/internal/message'
+import { Message, MessageReply } from 'types/internal/message'
 import cx from 'utils/functions/cx'
 import ButtonClose from 'components/parts/Button/Close'
 import Divide from 'components/parts/Divide'
@@ -9,8 +9,8 @@ import ChatEditor from '../ChatEditor'
 import MessageItem from '../MessageItem'
 
 interface Props {
-  selectedMessage: ChatMessage | null
-  replies: ChatReply[]
+  selectedMessage: Message | null
+  replies: MessageReply[]
   reply: string
   isDisabled: boolean
   threadRef: RefObject<HTMLDivElement | null>
