@@ -8,12 +8,14 @@
 - ルールファイル: [docs/backend.md](docs/backend.md)
 - domain: [docs/domain.md](docs/domain.md)
 - DB の命名: [docs/database.md](docs/database.md)
+- 並び順: [docs/order.md](docs/order.md)
 - 対象: Python/Djangoコード
 - 確認後: `uv run mypy myus config tests` と `uv run ruff check myus config tests --extend-ignore I` でリンターチェックを実行（ruff の `I`（import の並べ替え）は `docs/backend.md` の import の決まりと合わないため除く）
 
 ### フロントエンド（frontend/）
 - ルールファイル: [docs/frontend.md](docs/frontend.md)
 - CSS/SCSS: [docs/css.md](docs/css.md)
+- 並び順: [docs/order.md](docs/order.md)
 - 対象: TypeScript/React（Vite + TanStack Router）コード
 - 確認後: `pnpm check` でリンター・型チェックを実行
 

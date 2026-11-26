@@ -1,0 +1,116 @@
+# 並び順の規約
+
+並び順には意味があるので、名前の a〜z の順にしない。項目や定義を足すときも末尾に足さず、決まりの位置に入れる。
+
+## 型の項目
+
+Data・DTO・In・Out・FE の型の項目は、次の順に並べる。作るときの引数も同じ順にする。FE のコンポーネントの Props は対象外。
+
+1. ID: `id` → `ulid` → つながりの ID。`author_id`・`parent_id`・`object_id` など
+2. 値: 意味の近いものを並べる。区分・数・本文・金額などで、`Money` も値として扱う
+3. 状態と日時: 公開の状態と公開日時 `is_published`・`published_at`、掲載の状態と期間 `is_published`・`ends_on` など。`None` になりうる値 `deleted_at` もここ
+4. `created_at` → `updated_at`
+5. オブジェクトとリスト。`list[int]` のような値のリストもここ
+6. `None` になりうるオブジェクト
+
+```python
+# よい例
+class ChatData:
+    id: int
+    ulid: str
+    title: str
+    content: str
+    read: int
+    like: int
+    category_ulid: str
+    is_published: bool
+    published_at: datetime
+    created_at: datetime
+    updated_at: datetime
+    channel: ChannelData
+    hashtags: list[HashtagData]
+
+class CommentData:
+    id: int
+    ulid: str
+    author_id: int
+    parent_id: int | None
+    object_id: int
+    like_count: int
+    text: str
+    deleted_at: datetime | None
+    created_at: datetime
+    updated_at: datetime
+
+# だめな例
+class ChatData:
+    id: int
+    ulid: str
+    channel: ChannelData
+    created_at: datetime
+    title: str
+    category_ulid: str
+```
+
+## モデルの列
+
+型の項目と同じ順にする。ただし `created_at`・`updated_at` は必ず一番最後に置く。`=` の位置はそろえ、名前の長さが変わったら同じクラスの列を全部そろえ直す。
+
+```python
+# よい例
+class Comment(models.Model):
+    text       = models.TextField()
+    deleted_at = models.DateTimeField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+# だめな例
+class Comment(models.Model):
+    created_at = models.DateTimeField(auto_now_add=True)
+    text = models.TextField()
+    updated_at = models.DateTimeField(auto_now=True)
+    deleted_at = models.DateTimeField(blank=True, null=True)
+```
+
+## hooks
+
+FE の hooks と useState の並びは [frontend.md](frontend.md) の「hooks の並び」と「useState」に従う。
+
+## 時間の流れがあるもの
+
+文言のキー・エラー・関数・docs の箇条など、時間の流れがあるものは起きる順に並べる。
+
+```json
+// よい例
+"publishedAtPast": "公開日時は今日より前の日付にできません",
+"publishedAtAfterPeriod": "公開日時は期間の終わりより前にしてください",
+"publishedAtPassed": "公開日時を過ぎたので、公開日時は変えられません"
+
+// だめな例
+"publishedAtPassed": "公開日時を過ぎたので、公開日時は変えられません",
+"publishedAtPast": "公開日時は今日より前の日付にできません"
+```
+
+## 決まった並び
+
+- ユーザーのモデル: `User` → `UserProfile` → `UserMypage` → `UserCustom` → `UserNotification` → `UserPlan`
+- メディア: `MediaType` の定義の順。`Video` → `Audio` → `Blog` → `Comic` → `Picture` → `Chat`
+- 定義: 汎用のもの → 一覧 → 詳細。`lib/query/options.ts` などでは `user` を先頭に置く
+- 変換の関数: `convert` 系 → `marshal` 系 → それ以外
+- import: [backend.md](backend.md) と [frontend.md](frontend.md) の「インポート」に従う
+
+## 同じ形は近くに
+
+同じ型・同じ意味のものは近くにまとめる。
+
+```typescript
+// よい例
+const [isUploading, setIsUploading] = useState<boolean>(false)
+const [isModal, setIsModal] = useState<boolean>(false)
+const [percent, setPercent] = useState<number>(0)
+
+// だめな例
+const [isUploading, setIsUploading] = useState<boolean>(false)
+const [percent, setPercent] = useState<number>(0)
+const [isModal, setIsModal] = useState<boolean>(false)
+```

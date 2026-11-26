@@ -44,22 +44,7 @@ class Profile(models.Model):
 
 ### 並び
 
-モデルの列では、`created_at`・`updated_at` を必ず一番最後に置く。型の項目の並びは domain.md の決まりに従う。
-
-```python
-# よい例
-class Comment(models.Model):
-    text = models.TextField()
-    deleted_at = models.DateTimeField(blank=True, null=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-# だめな例
-class Comment(models.Model):
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-    deleted_at = models.DateTimeField(blank=True, null=True)
-```
+[order.md](order.md) の「モデルの列」に従う。
 
 ### 主キー
 
