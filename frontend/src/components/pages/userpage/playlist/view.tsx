@@ -16,7 +16,7 @@ import ExImage from 'components/parts/ExImage'
 import IconArrow from 'components/parts/Icon/Arrow'
 import IconPlaylist from 'components/parts/Icon/Playlist'
 import Link from 'components/parts/Link'
-import ShareButton from 'components/widgets/ShareButton'
+import ShareButton from 'components/widgets/Button/Share'
 import Empty from 'components/widgets/Status/Empty'
 import style from './Playlist.module.scss'
 

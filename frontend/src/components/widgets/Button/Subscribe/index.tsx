@@ -6,7 +6,7 @@ import { postSubscribeChannel } from 'api/internal/channel'
 import { FetchError } from 'utils/constants/enum'
 import Button from 'components/parts/Button'
 import SubscribeDeleteModal from 'components/widgets/Modal/SubscribeDelete'
-import style from './SubscribeButton.module.scss'
+import style from './Subscribe.module.scss'
 
 interface Props {
   isSubscribe: boolean

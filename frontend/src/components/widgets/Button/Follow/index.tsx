@@ -6,7 +6,7 @@ import { postFollow } from 'api/internal/user'
 import { FetchError } from 'utils/constants/enum'
 import Button from 'components/parts/Button'
 import FollowDeleteModal from 'components/widgets/Modal/FollowDelete'
-import style from './FollowButton.module.scss'
+import style from './Follow.module.scss'
 
 interface Props {
   isFollow: boolean

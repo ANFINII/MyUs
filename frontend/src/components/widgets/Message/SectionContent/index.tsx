@@ -14,11 +14,11 @@ import IconPerson from 'components/parts/Icon/Person'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import Advertise from 'components/widgets/Advertise'
+import SubscribeButton from 'components/widgets/Button/Subscribe'
 import MediaDescription from 'components/widgets/Media/Description'
 import Hashtags from 'components/widgets/Media/Hashtags'
 import MediaDetailSeries from 'components/widgets/Media/Series'
 import ProfileInfo from 'components/widgets/ProfileInfo'
-import SubscribeButton from 'components/widgets/SubscribeButton'
 import style from './SectionContent.module.scss'
 
 interface Props {
