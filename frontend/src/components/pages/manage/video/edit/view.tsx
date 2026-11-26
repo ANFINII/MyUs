@@ -45,10 +45,10 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const [values, setValues] = useState<VideoUpdateIn>({ categoryUlid, title, content, isPublished, publishedAt, isAdvertise, videoUpload: '' })
   const [video, setVideo] = useState<File>()
   const [isUploading, setIsUploading] = useState<boolean>(false)
   const [percent, setPercent] = useState<number>(0)
+  const [values, setValues] = useState<VideoUpdateIn>({ categoryUlid, title, content, isPublished, publishedAt, isAdvertise, videoUpload: '' })
 
   const isEncodeFailed = data.encodeStatus === EncodeStatus.Failed
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
