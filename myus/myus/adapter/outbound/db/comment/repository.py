@@ -8,7 +8,7 @@ from ._convert import convert_data, marshal_data
 from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
-COMMENT_FIELDS = ["author_id", "parent_id", "type_no", "type_name", "object_id", "text", "is_deleted", "updated"]
+COMMENT_FIELDS = ["author_id", "parent_id", "type_no", "type_name", "object_id", "text", "updated", "deleted_at"]
 
 
 class CommentRepository(CommentInterface):
@@ -33,7 +33,7 @@ class CommentRepository(CommentInterface):
 
         field_name = sort.sort_type.name.lower()
         order_by_key = field_name if sort.is_asc else f"-{field_name}"
-        qs = Comment.objects.filter(is_deleted=False, *q_list).order_by(order_by_key)
+        qs = Comment.objects.filter(deleted_at__isnull=True, *q_list).order_by(order_by_key)
         qs = page_queryset(qs, page)
 
         return Result.ok(list(qs.values_list("id", flat=True)))
