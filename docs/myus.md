@@ -58,8 +58,8 @@ MyUsは「My Idea Know Us」を由来とする総合メディアプラットフ�
 ```
 【User System】
 User
-  ├─ Profile (個人情報)
-  ├─ Mypage (公開情報)
+  ├─ UserProfile (個人情報)
+  ├─ UserMypage (公開情報)
   ├─ UserCustom
   ├─ UserNotification
   ├─ UserPlan
@@ -142,7 +142,7 @@ EsProjectionProgress (Projector が反映した集約のイベントの位置)
 
 【Master & Others】
 Category
-HashTag
+Hashtag
 NgWord
 SearchTag (ユーザー検索タグ)
 AccessLog
@@ -160,13 +160,13 @@ Advertise
 - アバター画像
 - アクティブ状態、スタッフ権限
 
-#### Profile
+#### UserProfile
 - 個人情報
 - 連絡先
 - 住所情報
 - 自己紹介文
 
-#### Mypage
+#### UserMypage
 - 公開プロフィール情報
 - バナー画像
 - フォロワー/フォロー数カウント
@@ -428,7 +428,7 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 - テーブルではなくコードの定数（Free・Basic・Standard・Premium・Ultimate）
 - 値段（通貨ごとの `Money`。円とドル）、広告表示上限、動画のアップロードの上限 `max_video_size` など。動画の上限は Free 5GB・Basic 10GB・Standard 20GB・Premium と Ultimate 30GB で、`usecase/payment/_convert.py` の `get_video_max_size_data` で取る。Stripe の Price の ID は環境変数（`STRIPE_PRICE_ID_*`）
 
-#### Category / HashTag
+#### Category / Hashtag
 - カテゴリーは日本語と英語の名前を持つ。ハッシュタグは入力された名前だけ
 - メディアコンテンツとの多対多関連
 

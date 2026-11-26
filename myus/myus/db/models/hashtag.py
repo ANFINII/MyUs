@@ -2,8 +2,8 @@ from django_ulid.models import ulid
 from django.db import models
 
 
-class HashTag(models.Model):
-    """HashTag"""
+class Hashtag(models.Model):
+    """Hashtag"""
     id   = models.BigAutoField(primary_key=True)
     ulid = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
     name = models.CharField(max_length=30, unique=True)
@@ -20,7 +20,7 @@ class VideoHashtag(models.Model):
     """VideoHashtag"""
     id       = models.BigAutoField(primary_key=True)
     video    = models.ForeignKey("Video", on_delete=models.CASCADE, related_name="video_hashtags")
-    hashtag  = models.ForeignKey(HashTag, on_delete=models.CASCADE, related_name="video_hashtags")
+    hashtag  = models.ForeignKey(Hashtag, on_delete=models.CASCADE, related_name="video_hashtags")
     sequence = models.PositiveIntegerField()
 
     class Meta:
@@ -35,7 +35,7 @@ class AudioHashtag(models.Model):
     """AudioHashtag"""
     id       = models.BigAutoField(primary_key=True)
     audio    = models.ForeignKey("Audio", on_delete=models.CASCADE, related_name="audio_hashtags")
-    hashtag  = models.ForeignKey(HashTag, on_delete=models.CASCADE, related_name="audio_hashtags")
+    hashtag  = models.ForeignKey(Hashtag, on_delete=models.CASCADE, related_name="audio_hashtags")
     sequence = models.PositiveIntegerField()
 
     class Meta:
@@ -50,7 +50,7 @@ class BlogHashtag(models.Model):
     """BlogHashtag"""
     id       = models.BigAutoField(primary_key=True)
     blog     = models.ForeignKey("Blog", on_delete=models.CASCADE, related_name="blog_hashtags")
-    hashtag  = models.ForeignKey(HashTag, on_delete=models.CASCADE, related_name="blog_hashtags")
+    hashtag  = models.ForeignKey(Hashtag, on_delete=models.CASCADE, related_name="blog_hashtags")
     sequence = models.PositiveIntegerField()
 
     class Meta:
@@ -65,7 +65,7 @@ class ComicHashtag(models.Model):
     """ComicHashtag"""
     id       = models.BigAutoField(primary_key=True)
     comic    = models.ForeignKey("Comic", on_delete=models.CASCADE, related_name="comic_hashtags")
-    hashtag  = models.ForeignKey(HashTag, on_delete=models.CASCADE, related_name="comic_hashtags")
+    hashtag  = models.ForeignKey(Hashtag, on_delete=models.CASCADE, related_name="comic_hashtags")
     sequence = models.PositiveIntegerField()
 
     class Meta:
@@ -80,7 +80,7 @@ class PictureHashtag(models.Model):
     """PictureHashtag"""
     id       = models.BigAutoField(primary_key=True)
     picture  = models.ForeignKey("Picture", on_delete=models.CASCADE, related_name="picture_hashtags")
-    hashtag  = models.ForeignKey(HashTag, on_delete=models.CASCADE, related_name="picture_hashtags")
+    hashtag  = models.ForeignKey(Hashtag, on_delete=models.CASCADE, related_name="picture_hashtags")
     sequence = models.PositiveIntegerField()
 
     class Meta:
@@ -95,7 +95,7 @@ class ChatHashtag(models.Model):
     """ChatHashtag"""
     id       = models.BigAutoField(primary_key=True)
     chat     = models.ForeignKey("Chat", on_delete=models.CASCADE, related_name="chat_hashtags")
-    hashtag  = models.ForeignKey(HashTag, on_delete=models.CASCADE, related_name="chat_hashtags")
+    hashtag  = models.ForeignKey(Hashtag, on_delete=models.CASCADE, related_name="chat_hashtags")
     sequence = models.PositiveIntegerField()
 
     class Meta:

@@ -14,7 +14,7 @@ class SearchTag(models.Model):
         return self.name
 
     class Meta:
-        db_table = "searchtag"
+        db_table = "search_tag"
         verbose_name_plural = "08 検索タグ"
         indexes = [models.Index(fields=["author", "sequence"], name="searchtag_author_seq_idx")]
 

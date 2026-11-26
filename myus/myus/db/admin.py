@@ -7,7 +7,7 @@ from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.db.models import Count
 from .models import Notification, AccessLog, Comment, Message, Follow, Advertise, ComicPage
-from .models import User, Profile, Mypage, SearchTag, HashTag, Category, NgWord, UserNotification, UserCustom
+from .models import User, UserProfile, UserMypage, SearchTag, Hashtag, Category, NgWord, UserNotification, UserCustom
 from .models import Video, Audio, Blog, Comic, Picture, Chat
 
 
@@ -43,7 +43,7 @@ admin.site.disable_action("delete_selected")
 
 
 class ProfileInline(admin.StackedInline):
-    model = Profile
+    model = UserProfile
     readonly_fields = ("country",)
     verbose_name = "プロファイル情報"
 
@@ -52,7 +52,7 @@ class ProfileInline(admin.StackedInline):
 
 
 class MypageInline(admin.StackedInline):
-    model = Mypage
+    model = UserMypage
     readonly_fields = ("follower_count", "following_count", "measurement_id")
     verbose_name = "マイページ情報"
 
@@ -166,7 +166,7 @@ class SearchTagAdmin(ImportExportModelAdmin):
         super(SearchTagAdmin, self).save_model(request, obj, form, change)
 
 
-@admin.register(HashTag)
+@admin.register(Hashtag)
 class HashTagAdmin(ImportExportModelAdmin):
     list_display = ("id", "ulid", "name")
     list_editable = ("name",)
