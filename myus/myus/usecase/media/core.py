@@ -29,7 +29,7 @@ from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.file import complete_multipart_upload, create_comic_page_url, create_download_url, create_upload_part_url, create_upload_token, delete_stored_file, file_extension, get_uploaded_path, picture_storage, private_storage, read_upload_token, start_multipart_upload, stored_file_size, video_path
 from myus.utils.functions.map import comment_type_no_map, prefecture_region
-from myus.utils.functions.media import create_publish_at, is_stored_media, save_picture_thumbnail, save_picture_upload, save_upload, upload_rule, validate_uploads
+from myus.utils.functions.media import is_stored_media, save_picture_thumbnail, save_picture_upload, save_upload, upload_rule, validate_publish_at, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from ._convert import get_media_repository, home_sort_type, get_media_user_data, create_video_data, create_audio_data, create_blog_data, create_comic_data, create_picture_data, create_chat_data, save_read_data, convert_picture_upload
 from ..category._convert import get_category_data
@@ -45,6 +45,10 @@ from ..user.core import get_user_data
 
 @Result.shield_exception()
 def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Result[MediaCreateDTO, WriteError]:
+    publish_at_ret = validate_publish_at(input.publish_at)
+    if publish_at_ret.is_err:
+        return Result.err(publish_at_ret.err_value)
+
     upload_ret = validate_uploads([(image, ImageUpload.VIDEO)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
@@ -84,7 +88,7 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Re
         read=0,
         like=0,
         is_published=input.is_published,
-        publish_at=create_publish_at(input.publish_at),
+        publish_at=input.publish_at,
         created=datetime.min,
         updated=datetime.min,
         channel=channel,
@@ -192,6 +196,10 @@ def complete_video_upload(user_id: int, input: VideoUploadCompleteDTO) -> Result
 
 @Result.shield_exception()
 def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, image: UploadedFile | None = None) -> Result[MediaCreateDTO, WriteError]:
+    publish_at_ret = validate_publish_at(input.publish_at)
+    if publish_at_ret.is_err:
+        return Result.err(publish_at_ret.err_value)
+
     upload_ret = validate_uploads([(audio, MediaUpload.AUDIO), (image, ImageUpload.AUDIO)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
@@ -222,7 +230,7 @@ def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, image
         read=0,
         like=0,
         is_published=input.is_published,
-        publish_at=create_publish_at(input.publish_at),
+        publish_at=input.publish_at,
         created=datetime.min,
         updated=datetime.min,
         channel=channel,
@@ -255,6 +263,10 @@ def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, image
 
 @Result.shield_exception()
 def create_blog(user_id: int, input: BlogCreateDTO, image: UploadedFile) -> Result[MediaCreateDTO, WriteError]:
+    publish_at_ret = validate_publish_at(input.publish_at)
+    if publish_at_ret.is_err:
+        return Result.err(publish_at_ret.err_value)
+
     upload_ret = validate_uploads([(image, ImageUpload.BLOG)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
@@ -302,7 +314,7 @@ def create_blog(user_id: int, input: BlogCreateDTO, image: UploadedFile) -> Resu
         read=0,
         like=0,
         is_published=input.is_published,
-        publish_at=create_publish_at(input.publish_at),
+        publish_at=input.publish_at,
         created=datetime.min,
         updated=datetime.min,
         channel=channel,
@@ -338,6 +350,10 @@ def create_blog(user_id: int, input: BlogCreateDTO, image: UploadedFile) -> Resu
 
 @Result.shield_exception()
 def create_comic(user_id: int, input: ComicCreateDTO, image: UploadedFile, pages: list[UploadedFile]) -> Result[MediaCreateDTO, WriteError]:
+    publish_at_ret = validate_publish_at(input.publish_at)
+    if publish_at_ret.is_err:
+        return Result.err(publish_at_ret.err_value)
+
     upload_ret = validate_uploads([(image, ImageUpload.COMIC), *[(p, ImageUpload.COMIC_PAGE) for p in pages]])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
@@ -365,7 +381,7 @@ def create_comic(user_id: int, input: ComicCreateDTO, image: UploadedFile, pages
         read=0,
         like=0,
         is_published=input.is_published,
-        publish_at=create_publish_at(input.publish_at),
+        publish_at=input.publish_at,
         created=datetime.min,
         updated=datetime.min,
         channel=channel,
@@ -401,6 +417,10 @@ def create_comic(user_id: int, input: ComicCreateDTO, image: UploadedFile, pages
 
 @Result.shield_exception()
 def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedFile]) -> Result[MediaCreateDTO, WriteError]:
+    publish_at_ret = validate_publish_at(input.publish_at)
+    if publish_at_ret.is_err:
+        return Result.err(publish_at_ret.err_value)
+
     upload_ret = validate_uploads([(i, ImageUpload.PICTURE) for i in images])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
@@ -429,7 +449,7 @@ def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedF
         read=0,
         like=0,
         is_published=input.is_published,
-        publish_at=create_publish_at(input.publish_at),
+        publish_at=input.publish_at,
         created=datetime.min,
         updated=datetime.min,
         category_ulid="",
@@ -466,6 +486,10 @@ def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedF
 
 @Result.shield_exception()
 def create_chat(user_id: int, input: ChatCreateDTO) -> Result[MediaCreateDTO, WriteError]:
+    publish_at_ret = validate_publish_at(input.publish_at)
+    if publish_at_ret.is_err:
+        return Result.err(publish_at_ret.err_value)
+
     channel_ret = get_channel_data(input.channel_ulid)
     if channel_ret.is_err:
         return Result.err(channel_ret.err_value)
@@ -478,8 +502,7 @@ def create_chat(user_id: int, input: ChatCreateDTO) -> Result[MediaCreateDTO, Wr
         log.warning("owner mismatch", channel_ulid=channel.ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.createFailed"))
 
-    publish_at = create_publish_at(input.publish_at)
-    if input.period is not None and timezone.localdate(publish_at) > input.period:
+    if input.period is not None and timezone.localdate(input.publish_at) > input.period:
         return Result.err(ValidationError("error.publishAtAfterPeriod"))
 
     new_data = ChatData(
@@ -492,7 +515,7 @@ def create_chat(user_id: int, input: ChatCreateDTO) -> Result[MediaCreateDTO, Wr
         period=input.period,
         sale_period=None,
         is_published=input.is_published,
-        publish_at=publish_at,
+        publish_at=input.publish_at,
         created=datetime.min,
         updated=datetime.min,
         thread_count=0,

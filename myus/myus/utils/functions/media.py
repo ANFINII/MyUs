@@ -308,14 +308,20 @@ def image_upload_path(upload_type: ImageUpload, ulid: str, extension: str) -> st
             assert False, f"未対応のUploadType: {upload_type}"
 
 
-def create_publish_at(publish_at: datetime) -> datetime:
-    return max(publish_at, timezone.now())
+def validate_publish_at(publish_at: datetime) -> Result[None, ValidationError]:
+    if timezone.localdate(publish_at) < timezone.localdate():
+        return Result.err(ValidationError("error.publishAtPast"))
+
+    return Result.ok(None)
 
 
 def update_publish_at(old: datetime, new: datetime) -> Result[datetime, ValidationError]:
-    now = timezone.now()
-    if old > now:
-        return Result.ok(max(new, now))
+    if old > timezone.now():
+        validate_ret = validate_publish_at(new)
+        if validate_ret.is_err:
+            return Result.err(validate_ret.err_value)
+
+        return Result.ok(new)
 
     if new.replace(second=0, microsecond=0) != old.replace(second=0, microsecond=0):
         return Result.err(ValidationError("error.publishAtPassed"))
