@@ -18,7 +18,7 @@ def convert_data(obj: Blog) -> BlogData:
         image=obj.image.name or "",
         read=obj.read,
         like=obj.like_count,
-        publish=obj.publish,
+        is_publish=obj.is_publish,
         publish_at=obj.publish_at,
         is_promotion=obj.is_promotion,
         created=obj.created,
@@ -50,7 +50,7 @@ def marshal_data(data: BlogData) -> Blog:
         paid_text=data.paid_text,
         image=data.image,
         read=data.read,
-        publish=data.publish,
+        is_publish=data.is_publish,
         publish_at=data.publish_at,
         is_promotion=data.is_promotion,
     )

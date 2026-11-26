@@ -23,7 +23,7 @@ def convert_data(obj: Advertise) -> AdvertiseData:
         status=AdvertiseStatus(obj.status),
         format=AdvertiseFormat(obj.format),
         weeks=obj.weeks,
-        publish=obj.publish,
+        is_publish=obj.is_publish,
         created=obj.created,
         updated=obj.updated,
         regions=[Region(r) for r in obj.regions],
@@ -53,5 +53,5 @@ def marshal_data(data: AdvertiseData) -> Advertise:
         currency=data.price.currency,
         regions=[r.value for r in data.regions],
         period=data.period,
-        publish=data.publish,
+        is_publish=data.is_publish,
     )

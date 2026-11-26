@@ -34,7 +34,7 @@ class SeriesItemOut(BaseModel):
     title: str
     image: str
     read: int
-    publish: bool
+    is_publish: bool
     publish_at: datetime
 
 

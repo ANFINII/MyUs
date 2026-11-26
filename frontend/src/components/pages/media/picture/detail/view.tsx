@@ -26,7 +26,7 @@ interface Props {
 export default function PictureDetail(props: Props): React.JSX.Element {
   const { data } = props
   const { detail, list, series } = data
-  const { image, isCommercial, isPurchased, images, product, publish, ...other } = detail
+  const { image, isCommercial, isPurchased, images, product, isPublish, ...other } = detail
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -55,7 +55,7 @@ export default function PictureDetail(props: Props): React.JSX.Element {
 
   return (
     <Main metaTitle="Picture">
-      <MediaDetail publish={publish}>
+      <MediaDetail isPublish={isPublish}>
         <div className={style.viewer} onContextMenu={handleProtect} onDragStart={handleProtect}>
           <ImageViewer pages={pages} isFillScreen onPage={setIndex} />
         </div>

@@ -18,7 +18,7 @@ class VideoData:
     is_advertise: bool
     read: int
     like: int
-    publish: bool
+    is_publish: bool
     publish_at: datetime
     created: datetime
     updated: datetime

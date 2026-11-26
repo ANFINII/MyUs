@@ -15,7 +15,7 @@ class BlogData:
     image: str
     read: int
     like: int
-    publish: bool
+    is_publish: bool
     publish_at: datetime
     is_promotion: bool
     created: datetime

@@ -6,18 +6,18 @@ from .user import User
 
 class Comment(models.Model):
     """Comment"""
-    id        = models.BigAutoField(primary_key=True)
-    ulid      = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
-    author    = models.ForeignKey(User, on_delete=models.CASCADE)
-    parent    = models.ForeignKey("self", on_delete=models.CASCADE, related_name="reply", null=True)
-    type_no   = models.IntegerField()
-    type_name = models.CharField(max_length=7)
-    object_id = models.PositiveBigIntegerField()
-    text      = models.TextField()
-    like      = models.ManyToManyField(User, related_name="comment_like", blank=True)
-    deleted   = models.BooleanField(default=False)
-    created   = models.DateTimeField(auto_now_add=True)
-    updated   = models.DateTimeField(auto_now=True)
+    id         = models.BigAutoField(primary_key=True)
+    ulid       = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    author     = models.ForeignKey(User, on_delete=models.CASCADE)
+    parent     = models.ForeignKey("self", on_delete=models.CASCADE, related_name="reply", null=True)
+    type_no    = models.IntegerField()
+    type_name  = models.CharField(max_length=7)
+    object_id  = models.PositiveBigIntegerField()
+    text       = models.TextField()
+    like       = models.ManyToManyField(User, related_name="comment_like", blank=True)
+    is_deleted = models.BooleanField(default=False)
+    created    = models.DateTimeField(auto_now_add=True)
+    updated    = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return str(self.id)

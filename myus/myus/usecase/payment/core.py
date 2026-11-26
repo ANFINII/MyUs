@@ -132,7 +132,7 @@ def create_product_checkout(user_id: int, product_ulid: str, locale: Locale) -> 
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    if len(objs) == 0 or not objs[0].publish:
+    if len(objs) == 0 or not objs[0].is_publish:
         log.info("not found", product_ulid=product_ulid)
         return Result.err(NotFoundError("error.mediaNotFound"))
 

@@ -13,7 +13,7 @@ from ..common import filter_queryset, get_ids_queryset
 from ...common import get_save_new_ids, sort_ids
 
 
-AUDIO_FIELDS = ["channel_id", "title", "content", "lyric", "image", "audio", "gain", "encode_status", "publish", "publish_at", "updated"]
+AUDIO_FIELDS = ["channel_id", "title", "content", "lyric", "image", "audio", "gain", "encode_status", "is_publish", "publish_at", "updated"]
 HIRES_FIELDS = ["audio_id", "file", "sample_rate", "bit_depth"]
 
 
@@ -23,7 +23,7 @@ class AudioRepository(AudioInterface):
 
     def filter_audio_queryset(self, filter: FilterOption) -> QuerySet[Audio]:
         qs = Audio.objects.all()
-        if filter.publish:
+        if filter.is_publish:
             qs = qs.filter(encode_status=EncodeStatus.DONE)
         if filter.encode_status is not None:
             qs = qs.filter(encode_status=filter.encode_status)

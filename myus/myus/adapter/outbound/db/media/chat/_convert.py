@@ -19,7 +19,7 @@ def convert_data(obj: Chat) -> ChatData:
         like=obj.like_count,
         period=obj.period,
         sale_period=obj.sale_period,
-        publish=obj.publish,
+        is_publish=obj.is_publish,
         publish_at=obj.publish_at,
         created=obj.created,
         updated=obj.updated,
@@ -51,6 +51,6 @@ def marshal_data(data: ChatData) -> Chat:
         read=data.read,
         period=data.period,
         sale_period=data.sale_period,
-        publish=data.publish,
+        is_publish=data.is_publish,
         publish_at=data.publish_at,
     )

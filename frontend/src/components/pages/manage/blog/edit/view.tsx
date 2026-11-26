@@ -39,7 +39,7 @@ interface Props {
 
 export default function ManageBlogEdit(props: Props): React.JSX.Element {
   const { channels, categories, seller, data } = props
-  const { categoryUlid, title, content, richtext, paidText, publish, publishAt, isPromotion } = data
+  const { categoryUlid, title, content, richtext, paidText, isPublish, publishAt, isPromotion } = data
   const price = data.product?.price.amount ?? 0
   const currency = data.product?.price.currency ?? seller.currency
 
@@ -50,7 +50,7 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
   const { error, validate } = useRequired()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isSale, setIsSale] = useState<boolean>(paidText !== '')
-  const [values, setValues] = useState<BlogUpdateIn>({ categoryUlid, title, content, richtext, paidText, price, publish, isPromotion, publishAt: datetimeISO(publishAt) })
+  const [values, setValues] = useState<BlogUpdateIn>({ categoryUlid, title, content, richtext, paidText, price, isPublish, isPromotion, publishAt: datetimeISO(publishAt) })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -62,7 +62,7 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleFile = (file: File) => setValues({ ...values, image: file })
   const handlePromotion = () => setValues({ ...values, isPromotion: !values.isPromotion })
-  const handlePublish = () => setValues({ ...values, publish: !values.publish })
+  const handlePublish = () => setValues({ ...values, isPublish: !values.isPublish })
   const handlePublishAt = (publishAt: string) => setValues({ ...values, publishAt: datetimeISO(publishAt) })
   const handleSale = () => setIsSale(!isSale)
   const handlePaidText = (paidText: string) => setValues({ ...values, paidText })
@@ -104,7 +104,7 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
     <Main title="Blog" type="table" size="l" isFooter={false} button={button}>
       <form method="POST" action="">
         <VStack gap="8">
-          <ToggleCard label={t('manage.form.publish')} isActive={values.publish} onClick={handlePublish} />
+          <ToggleCard label={t('manage.form.publish')} isActive={values.isPublish} onClick={handlePublish} />
           <DatePicker label={t('manage.form.publishAt')} name="publishAt" value={datetimeLocal(values.publishAt)} onChange={handlePublishAt} isTime />
           <ToggleCard label={t('manage.form.promotion')} isActive={values.isPromotion} onClick={handlePromotion} />
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={data.channel.ulid} options={channelOptions} disabled />

@@ -29,7 +29,7 @@ class Video(models.Model, MediaModel):
     hashtag       = models.ManyToManyField(Hashtag, through=VideoHashtag, blank=True)
     like          = models.ManyToManyField(User, related_name="video_like", blank=True)
     read          = models.IntegerField(default=0)
-    publish       = models.BooleanField(default=True)
+    is_publish    = models.BooleanField(default=True)
     publish_at    = models.DateTimeField(default=timezone.now)
     created       = models.DateTimeField(auto_now_add=True)
     updated       = models.DateTimeField(auto_now=True)
@@ -38,8 +38,8 @@ class Video(models.Model, MediaModel):
         db_table = "video"
         verbose_name_plural = "01 Video"
         indexes = [
-            models.Index(fields=["channel", "publish"], name="video_channel_publish_idx"),
-            models.Index(fields=["publish", "-created"], name="video_publish_created_idx"),
+            models.Index(fields=["channel", "is_publish"], name="video_channel_publish_idx"),
+            models.Index(fields=["is_publish", "-created"], name="video_publish_created_idx"),
         ]
 
 
@@ -61,7 +61,7 @@ class Audio(models.Model, MediaModel):
     hashtag       = models.ManyToManyField(Hashtag, through=AudioHashtag, blank=True)
     like          = models.ManyToManyField(User, related_name="audio_like", blank=True)
     read          = models.IntegerField(default=0)
-    publish       = models.BooleanField(default=True)
+    is_publish    = models.BooleanField(default=True)
     publish_at    = models.DateTimeField(default=timezone.now)
     created       = models.DateTimeField(auto_now_add=True)
     updated       = models.DateTimeField(auto_now=True)
@@ -70,8 +70,8 @@ class Audio(models.Model, MediaModel):
         db_table = "audio"
         verbose_name_plural = "02 Audio"
         indexes = [
-            models.Index(fields=["channel", "publish"], name="audio_channel_publish_idx"),
-            models.Index(fields=["publish", "-created"], name="audio_publish_created_idx"),
+            models.Index(fields=["channel", "is_publish"], name="audio_channel_publish_idx"),
+            models.Index(fields=["is_publish", "-created"], name="audio_publish_created_idx"),
         ]
 
 
@@ -106,7 +106,7 @@ class Blog(models.Model, MediaModel):
     hashtag      = models.ManyToManyField(Hashtag, through=BlogHashtag, blank=True)
     like         = models.ManyToManyField(User, related_name="blog_like", blank=True)
     read         = models.IntegerField(default=0)
-    publish      = models.BooleanField(default=True)
+    is_publish   = models.BooleanField(default=True)
     publish_at   = models.DateTimeField(default=timezone.now)
     is_promotion = models.BooleanField(default=False)
     created      = models.DateTimeField(auto_now_add=True)
@@ -116,8 +116,8 @@ class Blog(models.Model, MediaModel):
         db_table = "blog"
         verbose_name_plural = "03 Blog"
         indexes = [
-            models.Index(fields=["channel", "publish"], name="blog_channel_publish_idx"),
-            models.Index(fields=["publish", "-created"], name="blog_publish_created_idx"),
+            models.Index(fields=["channel", "is_publish"], name="blog_channel_publish_idx"),
+            models.Index(fields=["is_publish", "-created"], name="blog_publish_created_idx"),
         ]
 
 
@@ -135,7 +135,7 @@ class Comic(models.Model, MediaModel):
     hashtag    = models.ManyToManyField(Hashtag, through=ComicHashtag, blank=True)
     like       = models.ManyToManyField(User, related_name="comic_like", blank=True)
     read       = models.IntegerField(default=0)
-    publish    = models.BooleanField(default=True)
+    is_publish = models.BooleanField(default=True)
     publish_at = models.DateTimeField(default=timezone.now)
     created    = models.DateTimeField(auto_now_add=True)
     updated    = models.DateTimeField(auto_now=True)
@@ -144,8 +144,8 @@ class Comic(models.Model, MediaModel):
         db_table = "comic"
         verbose_name_plural = "04 Comic"
         indexes = [
-            models.Index(fields=["channel", "publish"], name="comic_channel_publish_idx"),
-            models.Index(fields=["publish", "-created"], name="comic_publish_created_idx"),
+            models.Index(fields=["channel", "is_publish"], name="comic_channel_publish_idx"),
+            models.Index(fields=["is_publish", "-created"], name="comic_publish_created_idx"),
         ]
 
 
@@ -178,7 +178,7 @@ class Picture(models.Model, MediaModel):
     hashtag       = models.ManyToManyField(Hashtag, through=PictureHashtag, blank=True)
     like          = models.ManyToManyField(User, related_name="picture_like", blank=True)
     read          = models.IntegerField(default=0)
-    publish       = models.BooleanField(default=True)
+    is_publish    = models.BooleanField(default=True)
     publish_at    = models.DateTimeField(default=timezone.now)
     created       = models.DateTimeField(auto_now_add=True)
     updated       = models.DateTimeField(auto_now=True)
@@ -187,8 +187,8 @@ class Picture(models.Model, MediaModel):
         db_table = "picture"
         verbose_name_plural = "05 Picture"
         indexes = [
-            models.Index(fields=["channel", "publish"], name="picture_channel_publish_idx"),
-            models.Index(fields=["publish", "-created"], name="picture_publish_created_idx"),
+            models.Index(fields=["channel", "is_publish"], name="picture_channel_publish_idx"),
+            models.Index(fields=["is_publish", "-created"], name="picture_publish_created_idx"),
         ]
 
 
@@ -224,7 +224,7 @@ class Chat(models.Model):
     read        = models.IntegerField(default=0)
     period      = models.DateField(blank=True, null=True)
     sale_period = models.DateField(blank=True, null=True)
-    publish     = models.BooleanField(default=True)
+    is_publish  = models.BooleanField(default=True)
     publish_at  = models.DateTimeField(default=timezone.now)
     created     = models.DateTimeField(auto_now_add=True)
     updated     = models.DateTimeField(auto_now=True)
@@ -251,6 +251,6 @@ class Chat(models.Model):
         db_table = "chat"
         verbose_name_plural = "06 Chat"
         indexes = [
-            models.Index(fields=["channel", "publish"], name="chat_channel_publish_idx"),
-            models.Index(fields=["publish", "-created"], name="chat_publish_created_idx"),
+            models.Index(fields=["channel", "is_publish"], name="chat_channel_publish_idx"),
+            models.Index(fields=["is_publish", "-created"], name="chat_publish_created_idx"),
         ]

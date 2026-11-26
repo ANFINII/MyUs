@@ -11,7 +11,7 @@ class AdvertiseIn(BaseModel):
     title: Title
     url: Url
     content: str
-    publish: bool
+    is_publish: bool
     type: AdvertiseType
     weeks: int
     regions: list[Region] = []
@@ -22,7 +22,7 @@ class AdvertiseUpdateIn(BaseModel):
     title: Title
     url: Url
     content: str
-    publish: bool
+    is_publish: bool
     regions: list[Region] = []
     period: FormDate
 
@@ -40,7 +40,7 @@ class AdvertiseOut(BaseModel):
     status: AdvertiseStatus
     format: AdvertiseFormat
     weeks: int
-    publish: bool
+    is_publish: bool
     created: datetime
     updated: datetime
     regions: list[Region]

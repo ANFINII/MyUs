@@ -227,7 +227,7 @@ class VideoAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        detail_ret = get_video_detail(user_id=user_id, ulid=ulid, publish=True)
+        detail_ret = get_video_detail(user_id=user_id, ulid=ulid, is_publish=True)
         if detail_ret.is_err:
             message = detail_ret.err_value.message
             match detail_ret.err_value:
@@ -264,7 +264,7 @@ class VideoAPI:
                 hashtags=convert_hashtags(obj.hashtags),
                 read=obj.read,
                 like=obj.like,
-                publish=obj.publish,
+                is_publish=obj.is_publish,
                 publish_at=obj.publish_at,
                 created=obj.created,
                 updated=obj.updated,
@@ -343,7 +343,7 @@ class AudioAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        detail_ret = get_audio_detail(user_id=user_id, ulid=ulid, publish=True)
+        detail_ret = get_audio_detail(user_id=user_id, ulid=ulid, is_publish=True)
         if detail_ret.is_err:
             message = detail_ret.err_value.message
             match detail_ret.err_value:
@@ -383,7 +383,7 @@ class AudioAPI:
                 hashtags=convert_hashtags(obj.hashtags),
                 read=obj.read,
                 like=obj.like,
-                publish=obj.publish,
+                is_publish=obj.is_publish,
                 publish_at=obj.publish_at,
                 created=obj.created,
                 updated=obj.updated,
@@ -491,7 +491,7 @@ class BlogAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        detail_ret = get_blog_detail(user_id=user_id, ulid=ulid, publish=True)
+        detail_ret = get_blog_detail(user_id=user_id, ulid=ulid, is_publish=True)
         if detail_ret.is_err:
             message = detail_ret.err_value.message
             match detail_ret.err_value:
@@ -530,7 +530,7 @@ class BlogAPI:
                 hashtags=convert_hashtags(obj.hashtags),
                 read=obj.read,
                 like=obj.like,
-                publish=obj.publish,
+                is_publish=obj.is_publish,
                 publish_at=obj.publish_at,
                 created=obj.created,
                 updated=obj.updated,
@@ -609,7 +609,7 @@ class ComicAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        detail_ret = get_comic_detail(user_id=user_id, ulid=ulid, publish=True)
+        detail_ret = get_comic_detail(user_id=user_id, ulid=ulid, is_publish=True)
         if detail_ret.is_err:
             message = detail_ret.err_value.message
             match detail_ret.err_value:
@@ -647,7 +647,7 @@ class ComicAPI:
                 hashtags=convert_hashtags(obj.hashtags),
                 read=obj.read,
                 like=obj.like,
-                publish=obj.publish,
+                is_publish=obj.is_publish,
                 publish_at=obj.publish_at,
                 created=obj.created,
                 updated=obj.updated,
@@ -726,7 +726,7 @@ class PictureAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        detail_ret = get_picture_detail(user_id=user_id, ulid=ulid, publish=True)
+        detail_ret = get_picture_detail(user_id=user_id, ulid=ulid, is_publish=True)
         if detail_ret.is_err:
             message = detail_ret.err_value.message
             match detail_ret.err_value:
@@ -764,7 +764,7 @@ class PictureAPI:
                 hashtags=convert_hashtags(obj.hashtags),
                 read=obj.read,
                 like=obj.like,
-                publish=obj.publish,
+                is_publish=obj.is_publish,
                 publish_at=obj.publish_at,
                 created=obj.created,
                 updated=obj.updated,
@@ -872,7 +872,7 @@ class ChatAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        detail_ret = get_chat_detail(user_id=user_id, ulid=ulid, publish=True)
+        detail_ret = get_chat_detail(user_id=user_id, ulid=ulid, is_publish=True)
         if detail_ret.is_err:
             message = detail_ret.err_value.message
             match detail_ret.err_value:
@@ -912,7 +912,7 @@ class ChatAPI:
                 hashtags=convert_hashtags(obj.hashtags),
                 read=obj.read,
                 like=obj.like,
-                publish=obj.publish,
+                is_publish=obj.is_publish,
                 publish_at=obj.publish_at,
                 created=obj.created,
                 updated=obj.updated,
@@ -969,7 +969,7 @@ def convert_videos(objs: list[VideoData]) -> list[VideoOut]:
             is_advertise=x.is_advertise,
             read=x.read,
             like=x.like,
-            publish=x.publish,
+            is_publish=x.is_publish,
             publish_at=x.publish_at,
             created=x.created,
             updated=x.updated,
@@ -993,7 +993,7 @@ def convert_audios(objs: list[AudioData]) -> list[AudioOut]:
             encode_status=x.encode_status,
             read=x.read,
             like=x.like,
-            publish=x.publish,
+            is_publish=x.is_publish,
             publish_at=x.publish_at,
             created=x.created,
             updated=x.updated,
@@ -1032,7 +1032,7 @@ def convert_blogs(objs: list[BlogData]) -> list[BlogOut]:
             is_promotion=x.is_promotion,
             read=x.read,
             like=x.like,
-            publish=x.publish,
+            is_publish=x.is_publish,
             publish_at=x.publish_at,
             created=x.created,
             updated=x.updated,
@@ -1055,7 +1055,7 @@ def convert_comics(objs: list[ComicData]) -> list[ComicOut]:
             pages=[ComicPageOut(path=p, url=create_comic_page_url(p)) for p in x.pages],
             read=x.read,
             like=x.like,
-            publish=x.publish,
+            is_publish=x.is_publish,
             publish_at=x.publish_at,
             created=x.created,
             updated=x.updated,
@@ -1078,7 +1078,7 @@ def convert_pictures(objs: list[PictureData]) -> list[PictureOut]:
             images=convert_picture_images(x.images),
             read=x.read,
             like=x.like,
-            publish=x.publish,
+            is_publish=x.is_publish,
             publish_at=x.publish_at,
             created=x.created,
             updated=x.updated,
@@ -1106,7 +1106,7 @@ def convert_chats(objs: list[ChatData]) -> list[ChatOut]:
             sale_period=datetime.combine(x.sale_period, time()) if x.sale_period is not None else None,
             read=x.read,
             like=x.like,
-            publish=x.publish,
+            is_publish=x.is_publish,
             publish_at=x.publish_at,
             created=x.created,
             updated=x.updated,

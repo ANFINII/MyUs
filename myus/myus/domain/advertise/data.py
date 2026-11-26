@@ -22,7 +22,7 @@ class AdvertiseData:
     status: AdvertiseStatus
     format: AdvertiseFormat
     weeks: int
-    publish: bool
+    is_publish: bool
     created: datetime
     updated: datetime
     regions: list[Region]

@@ -131,16 +131,16 @@ export default function ManageChats(props: Props): React.JSX.Element {
       ),
     },
     {
-      key: 'publish',
+      key: 'isPublish',
       header: t('manage.table.publish'),
       align: 'center',
       sortable: true,
-      sortValue: (c) => (c.publish ? 1 : 0),
+      sortValue: (c) => (c.isPublish ? 1 : 0),
       className: style.narrow,
       cellClass: style.publish,
       cell: (c) => (
         <div className={style.publish_inner}>
-          <Toggle isActive={c.publish} disable />
+          <Toggle isActive={c.isPublish} disable />
         </div>
       ),
     },

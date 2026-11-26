@@ -26,7 +26,7 @@ class AudioData:
     encode_status: EncodeStatus
     read: int
     like: int
-    publish: bool
+    is_publish: bool
     publish_at: datetime
     created: datetime
     updated: datetime

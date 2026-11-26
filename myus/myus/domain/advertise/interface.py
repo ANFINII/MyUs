@@ -19,7 +19,7 @@ class SortType(Enum):
 class FilterOption:
     ulid: str = ""
     ulids: list[str] = field(default_factory=list)
-    publish: bool | None = None
+    is_publish: bool | None = None
     owner_id: int = 0
     search: str = ""
     advertise_type: AdvertiseType | None = None

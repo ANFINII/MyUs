@@ -10,7 +10,7 @@ class PlaylistData:
     title: str
     description: str
     image: str
-    publish: bool
+    is_publish: bool
     audio_ids: list[int]
     created: datetime
     updated: datetime

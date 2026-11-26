@@ -6,7 +6,7 @@ from .user import AuthorOut
 
 class PlaylistIn(BaseModel):
     title: str
-    publish: bool
+    is_publish: bool
     audio_ulid: str
 
 
@@ -14,7 +14,7 @@ class PlaylistUpdateIn(BaseModel):
     title: str
     description: str
     thumbnail_ulid: str
-    publish: bool
+    is_publish: bool
     audio_ulids: list[str]
 
 
@@ -27,7 +27,7 @@ class PlaylistOut(BaseModel):
     title: str
     description: str
     image: str
-    publish: bool
+    is_publish: bool
     count: int
     audio_ulids: list[str]
     updated: datetime
@@ -43,7 +43,7 @@ class PlaylistDetailOut(BaseModel):
     description: str
     image: str
     thumbnail_ulid: str
-    publish: bool
+    is_publish: bool
     is_owner: bool
     updated: datetime
     author: AuthorOut

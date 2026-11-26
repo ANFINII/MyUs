@@ -15,7 +15,7 @@ class ComicData:
     free_pages: int
     read: int
     like: int
-    publish: bool
+    is_publish: bool
     publish_at: datetime
     created: datetime
     updated: datetime

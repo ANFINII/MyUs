@@ -12,7 +12,7 @@ from ..common import filter_queryset, get_ids_queryset
 from ...common import get_save_new_ids, sort_ids
 
 
-VIDEO_FIELDS = ["channel_id", "title", "content", "image", "video", "convert", "encode_status", "is_advertise", "publish", "publish_at", "updated"]
+VIDEO_FIELDS = ["channel_id", "title", "content", "image", "video", "convert", "encode_status", "is_advertise", "is_publish", "publish_at", "updated"]
 
 
 class VideoRepository(VideoInterface):
@@ -21,7 +21,7 @@ class VideoRepository(VideoInterface):
 
     def filter_video_queryset(self, filter: FilterOption) -> QuerySet[Video]:
         qs = Video.objects.all()
-        if filter.publish:
+        if filter.is_publish:
             qs = qs.filter(encode_status=EncodeStatus.DONE)
         if filter.encode_status is not None:
             qs = qs.filter(encode_status=filter.encode_status)

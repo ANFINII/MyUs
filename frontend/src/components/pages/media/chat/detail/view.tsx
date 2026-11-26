@@ -258,7 +258,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
 
   return (
     <Main metaTitle="Chat">
-      <MediaDetail publish={detail.publish}>
+      <MediaDetail isPublish={detail.isPublish}>
         <div className={style.chat_section}>
           <div className={style.body_row}>
             <SectionNav navRef={navRef} list={list} onNav={handleNav} onResize={handleResize} />

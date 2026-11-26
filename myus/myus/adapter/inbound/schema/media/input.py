@@ -7,7 +7,7 @@ from ..common import Title
 class VideoIn(BaseModel):
     channel_ulid: str
     category_ulid: str
-    publish: bool
+    is_publish: bool
     publish_at: datetime
     is_advertise: bool
     title: Title
@@ -40,7 +40,7 @@ class VideoUploadCompleteIn(BaseModel):
 class AudioIn(BaseModel):
     channel_ulid: str
     category_ulid: str
-    publish: bool
+    is_publish: bool
     publish_at: datetime
     title: Title
     content: str
@@ -50,7 +50,7 @@ class AudioIn(BaseModel):
 class BlogIn(BaseModel):
     channel_ulid: str
     category_ulid: str
-    publish: bool
+    is_publish: bool
     publish_at: datetime
     title: Title
     content: str
@@ -63,7 +63,7 @@ class BlogIn(BaseModel):
 class ComicIn(BaseModel):
     channel_ulid: str
     category_ulid: str
-    publish: bool
+    is_publish: bool
     publish_at: datetime
     title: Title
     content: str
@@ -72,7 +72,7 @@ class ComicIn(BaseModel):
 class PictureIn(BaseModel):
     channel_ulid: str
     category_ulid: str
-    publish: bool
+    is_publish: bool
     publish_at: datetime
     title: Title
     content: str
@@ -81,7 +81,7 @@ class PictureIn(BaseModel):
 class ChatIn(BaseModel):
     channel_ulid: str
     category_ulid: str
-    publish: bool
+    is_publish: bool
     publish_at: datetime
     title: Title
     content: str
@@ -92,7 +92,7 @@ class VideoUpdateIn(BaseModel):
     category_ulid: str
     title: Title
     content: str
-    publish: bool
+    is_publish: bool
     publish_at: datetime
     is_advertise: bool
     video_upload: str
@@ -103,7 +103,7 @@ class AudioUpdateIn(BaseModel):
     title: Title
     content: str
     lyric: str
-    publish: bool
+    is_publish: bool
     publish_at: datetime
 
 
@@ -119,7 +119,7 @@ class BlogUpdateIn(BaseModel):
     paid_text: str
     price: int
     is_promotion: bool
-    publish: bool
+    is_publish: bool
     publish_at: datetime
 
 
@@ -128,7 +128,7 @@ class ComicUpdateIn(BaseModel):
     title: Title
     content: str
     price: int
-    publish: bool
+    is_publish: bool
     publish_at: datetime
     pages: list[str]
     free_pages: int
@@ -140,7 +140,7 @@ class PictureUpdateIn(BaseModel):
     content: str
     price: int
     is_commercial: bool
-    publish: bool
+    is_publish: bool
     publish_at: datetime
     images: list[str]
 
@@ -152,7 +152,7 @@ class ChatUpdateIn(BaseModel):
     price: int
     period: date | None
     sale_period: date | None
-    publish: bool
+    is_publish: bool
     publish_at: datetime
 
 

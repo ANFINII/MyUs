@@ -29,7 +29,7 @@ export interface Media {
   content: string
   read: number
   like: number
-  publish: boolean
+  isPublish: boolean
   publishAt: Date
   created: Date
   updated: Date
@@ -43,7 +43,7 @@ export interface MediaDetail {
   content: string
   read: number
   like: number
-  publish: boolean
+  isPublish: boolean
   publishAt: Date
   created: Date
   updated: Date

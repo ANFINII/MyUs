@@ -21,7 +21,7 @@ from ..user._convert import get_author_data
 def create_comment(user_id: int, input: CommentCreateDTO) -> Result[CommentDTO, FindError]:
     repo = injector.get(CommentInterface)
     media_repo = get_media_repository(MediaType(input.type_name.value))
-    media_ids_ret = media_repo.get_ids(MediaFilterOption(ulid=input.object_ulid, publish=True), MediaSortOption(), MediaPageOption())
+    media_ids_ret = media_repo.get_ids(MediaFilterOption(ulid=input.object_ulid, is_publish=True), MediaSortOption(), MediaPageOption())
     if media_ids_ret.is_err:
         return Result.err(media_ids_ret.err_value)
 
@@ -64,7 +64,7 @@ def create_comment(user_id: int, input: CommentCreateDTO) -> Result[CommentDTO, 
         type_name=input.type_name,
         like_count=0,
         text=input.text,
-        deleted=False,
+        is_deleted=False,
         created=datetime.min,
         updated=datetime.min,
     )
