@@ -42,6 +42,25 @@ class Profile(models.Model):
 
 ## 列
 
+### 並び
+
+`created_at`・`updated_at` は必ず一番最後に置く。
+
+```python
+# よい例
+class Comment(models.Model):
+    text = models.TextField()
+    deleted_at = models.DateTimeField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+# だめな例
+class Comment(models.Model):
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    deleted_at = models.DateTimeField(blank=True, null=True)
+```
+
 ### 主キー
 
 `id` にする。外に見せる ID は `ulid` にする。
