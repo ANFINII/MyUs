@@ -35,10 +35,10 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const [title, setTitle] = useState<string>(data.title)
-  const [items, setItems] = useState<SeriesItem[]>(data.items)
-  const [candidates, setCandidates] = useState<SeriesItem[]>(data.candidates)
   const [search, setSearch] = useState<string>('')
   const [selectedUlid, setSelectedUlid] = useState<string>('')
+  const [items, setItems] = useState<SeriesItem[]>(data.items)
+  const [candidates, setCandidates] = useState<SeriesItem[]>(data.candidates)
   const { dragIndex, dragOverIndex, dragItem } = useDragSort(items, setItems)
 
   const mediaTypeOptions = [{ label: data.mediaType, value: data.mediaType }]

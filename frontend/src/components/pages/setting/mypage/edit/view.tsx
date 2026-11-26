@@ -37,12 +37,12 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
   const { message, handleError } = useApiError()
-  const [bannerFile, setBannerFile] = useState<File>()
   const [bannerPreview, setBannerPreview] = useState<string>()
-  const [mypageValues, setMypageValues] = useState<MypageOut>(mypage)
+  const [channelUlid, setChannelUlid] = useState<string>(channels.find((c) => c.isDefault)!.ulid)
+  const [bannerFile, setBannerFile] = useState<File>()
   const [avatarFiles, setAvatarFiles] = useState<Record<string, File>>({})
   const [avatarPreviews, setAvatarPreviews] = useState<Record<string, string>>({})
-  const [channelUlid, setChannelUlid] = useState<string>(channels.find((c) => c.isDefault)!.ulid)
+  const [mypageValues, setMypageValues] = useState<MypageOut>(mypage)
   const [channelValues, setChannelValues] = useState<Record<string, Channel>>(Object.fromEntries(channels.map((c) => [c.ulid, c])))
 
   const channel = channelValues[channelUlid]!

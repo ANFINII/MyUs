@@ -76,11 +76,11 @@ export default function Toolbar(props: Props): React.JSX.Element {
   const [heading, setHeading] = useState<string>('0')
   const [align, setAlign] = useState<string>('left')
   const [color, setColor] = useState<string>('rgb(0, 0, 0)')
+  const [imageSrc, setImageSrc] = useState<string>('')
   const [isColorInput, setIsColorInput] = useState<boolean>(false)
   const [isLinkInput, setIsLinkInput] = useState<boolean>(false)
   const [isUnderlineInput, setIsUnderlineInput] = useState<boolean>(false)
   const [isLineInput, setIsLineInput] = useState<boolean>(false)
-  const [imageSrc, setImageSrc] = useState<string>('')
   const [imageWidth, setImageWidth] = useState<number>(MAX_WIDTH)
 
   const selectedImage = useEditorState({

@@ -45,11 +45,11 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const [values, setValues] = useState<AdvertiseUpdateIn>({ title, url, content, isPublished, regions, endsOn })
   const [isVideoLong, setIsVideoLong] = useState<boolean>(false)
+  const [isModal, setIsModal] = useState<boolean>(false)
   const [estimateFormat, setEstimateFormat] = useState<AdvertiseFormat>(format)
   const [estimate, setEstimate] = useState<Money>(price)
-  const [isModal, setIsModal] = useState<boolean>(false)
+  const [values, setValues] = useState<AdvertiseUpdateIn>({ title, url, content, isPublished, regions, endsOn })
 
   const isAll = type === AdvertiseType.All
   const isPending = status === AdvertiseStatus.Pending

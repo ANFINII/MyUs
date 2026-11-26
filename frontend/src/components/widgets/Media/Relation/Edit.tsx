@@ -32,8 +32,8 @@ export default function MediaRelationEdit(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [isSearching, setIsSearching] = useState<boolean>(false)
-  const [editParents, setEditParents] = useState<RelationItem[]>([...parents])
   const [search, setSearch] = useState<string>('')
+  const [editParents, setEditParents] = useState<RelationItem[]>([...parents])
   const [candidates, setCandidates] = useState<RelationItem[]>([])
 
   const isLimit = editParents.length >= RELATION_PARENT_MAX_COUNT
