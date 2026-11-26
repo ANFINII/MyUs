@@ -54,7 +54,7 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
-  const isPublishAtEnabled = new Date(publishAt) > new Date()
+  const isPublishAtEdit = new Date(publishAt) > new Date()
 
   const handleBack = () => router.push('/manage/blog')
   const handleModal = () => setIsModal(!isModal)
@@ -106,7 +106,7 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
       <form method="POST" action="">
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
-          <DatePicker label={t('manage.form.publishAt')} name="publishAt" value={datetimeLocal(values.publishAt)} onChange={handlePublishAt} minDate={datetimeLocal('day')} disabled={!isPublishAtEnabled} isTime />
+          <DatePicker label={t('manage.form.publishAt')} name="publishAt" value={datetimeLocal(values.publishAt)} onChange={handlePublishAt} minDate={datetimeLocal('day')} disabled={!isPublishAtEdit} isTime />
           <ToggleCard label={t('manage.form.promotion')} isActive={values.isPromotion} onClick={handlePromotion} />
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={data.channel.ulid} options={channelOptions} disabled />
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
