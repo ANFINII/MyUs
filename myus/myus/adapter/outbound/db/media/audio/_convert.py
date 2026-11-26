@@ -24,6 +24,8 @@ def convert_data(obj: Audio) -> AudioData:
         is_published=obj.is_published,
         published_at=obj.published_at,
         category_ulid=category.ulid if category is not None else "",
+        created_at=obj.created_at,
+        updated_at=obj.updated_at,
         channel=ChannelData(
             id=obj.channel.id,
             ulid=obj.channel.ulid,
@@ -37,8 +39,6 @@ def convert_data(obj: Audio) -> AudioData:
         ),
         hashtags=[HashtagData(id=t.id, ulid=t.ulid, name=t.name) for t in obj.hashtag.all()],
         hires=hires_data(obj.hires) if hasattr(obj, "hires") else None,
-        created_at=obj.created_at,
-        updated_at=obj.updated_at,
     )
 
 

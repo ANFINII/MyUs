@@ -24,6 +24,8 @@ def convert_data(obj: Chat) -> ChatData:
         thread_count=obj.thread_total,
         joined_count=obj.joined_total,
         category_ulid=category.ulid if category is not None else "",
+        created_at=obj.created_at,
+        updated_at=obj.updated_at,
         channel=ChannelData(
             id=obj.channel.id,
             ulid=obj.channel.ulid,
@@ -36,8 +38,6 @@ def convert_data(obj: Chat) -> ChatData:
             count=obj.channel.count,
         ),
         hashtags=[HashtagData(id=t.id, ulid=t.ulid, name=t.name) for t in obj.hashtag.all()],
-        created_at=obj.created_at,
-        updated_at=obj.updated_at,
     )
 
 

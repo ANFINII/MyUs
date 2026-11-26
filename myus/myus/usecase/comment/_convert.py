@@ -139,6 +139,8 @@ def get_comments_data(type_no: CommentTypeNo, object_id: int, user_id: int | Non
             like_count=c.like_count,
             text=c.text,
             is_comment_like=c.id in liked_ids,
+            created_at=c.created_at,
+            updated_at=c.updated_at,
             author=author_map[c.author_id],
             replys=[
                 ReplyDTO(
@@ -146,14 +148,12 @@ def get_comments_data(type_no: CommentTypeNo, object_id: int, user_id: int | Non
                     like_count=r.like_count,
                     text=r.text,
                     is_comment_like=r.id in liked_ids,
-                    author=author_map[r.author_id],
                     created_at=r.created_at,
                     updated_at=r.updated_at,
+                    author=author_map[r.author_id],
                 )
                 for r in reply_map.get(c.id, [])
             ],
-            created_at=c.created_at,
-            updated_at=c.updated_at,
         ) for c in comments
     ]
     return Result.ok(data)

@@ -26,8 +26,8 @@ class PictureData:
     is_published: bool
     published_at: datetime
     category_ulid: str
+    created_at: datetime
+    updated_at: datetime
     channel: ChannelData
     images: list[PictureImageData]
     hashtags: list[HashtagData]
-    created_at: datetime
-    updated_at: datetime

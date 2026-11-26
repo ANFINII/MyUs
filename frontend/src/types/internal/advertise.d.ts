@@ -41,11 +41,11 @@ export interface Advertise {
   weeks: number
   isPublished: boolean
   regions: Region[]
+  createdAt: Date
+  updatedAt: Date
   price: Money
   period?: string
   author: Author | null
-  createdAt: Date
-  updatedAt: Date
 }
 
 export interface AdvertiseList {

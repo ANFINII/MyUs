@@ -24,7 +24,7 @@ class AdvertiseData:
     weeks: int
     is_published: bool
     regions: list[Region]
-    price: Money
-    period: date | None
     created_at: datetime
     updated_at: datetime
+    price: Money
+    period: date | None

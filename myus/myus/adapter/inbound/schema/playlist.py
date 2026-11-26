@@ -45,9 +45,9 @@ class PlaylistDetailOut(BaseModel):
     thumbnail_ulid: str
     is_published: bool
     is_owner: bool
+    updated_at: datetime
     author: AuthorOut
     audios: list[AudioOut]
-    updated_at: datetime
 
 
 class PlaylistCreateOut(BaseModel):

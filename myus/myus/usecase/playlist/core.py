@@ -70,9 +70,9 @@ def get_playlist(user_id: int | None, ulid: str) -> Result[PlaylistDetailDTO, Fi
         thumbnail_ulid=thumbnail_ulids[0] if len(thumbnail_ulids) > 0 else "",
         is_published=playlist.is_published,
         is_owner=is_owner,
+        updated_at=playlist.updated_at,
         author=author,
         audios=audio_urls(audios),
-        updated_at=playlist.updated_at,
     ))
 
 

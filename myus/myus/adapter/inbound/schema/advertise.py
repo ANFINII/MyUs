@@ -42,11 +42,11 @@ class AdvertiseOut(BaseModel):
     weeks: int
     is_published: bool
     regions: list[Region]
+    created_at: datetime
+    updated_at: datetime
     price: MoneyOut
     period: date | None
     author: AuthorOut | None
-    created_at: datetime
-    updated_at: datetime
 
 
 class AdvertiseListOut(BaseModel):

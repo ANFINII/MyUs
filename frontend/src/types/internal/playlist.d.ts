@@ -42,9 +42,9 @@ export interface PlaylistDetailOut {
   thumbnailUlid: string
   isPublished: boolean
   isOwner: boolean
+  updatedAt: string
   author: Author
   audios: Audio[]
-  updatedAt: string
 }
 
 export interface PlaylistCreateOut {

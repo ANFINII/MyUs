@@ -4,9 +4,9 @@ export interface Message {
   ulid: string
   replyCount: number
   text: string
-  author: Author
   createdAt: Date
   updatedAt: Date
+  author: Author
 }
 
 export interface MessageReply extends Message {

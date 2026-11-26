@@ -29,8 +29,8 @@ class AudioData:
     is_published: bool
     published_at: datetime
     category_ulid: str
+    created_at: datetime
+    updated_at: datetime
     channel: ChannelData
     hashtags: list[HashtagData]
     hires: HiresData | None
-    created_at: datetime
-    updated_at: datetime

@@ -1125,10 +1125,10 @@ def convert_comments(objs: list[CommentDTO]) -> list[CommentOut]:
             like_count=x.like_count,
             text=x.text,
             is_comment_like=x.is_comment_like,
-            author=convert_author(x.author),
-            replys=convert_replys(x.replys),
             created_at=x.created_at,
             updated_at=x.updated_at,
+            author=convert_author(x.author),
+            replys=convert_replys(x.replys),
         ) for x in objs
     ]
     return data
@@ -1141,9 +1141,9 @@ def convert_replys(objs: list[ReplyDTO]) -> list[ReplyOut]:
             like_count=x.like_count,
             text=x.text,
             is_comment_like=x.is_comment_like,
-            author=convert_author(x.author),
             created_at=x.created_at,
             updated_at=x.updated_at,
+            author=convert_author(x.author),
         ) for x in objs
     ]
     return data
@@ -1155,9 +1155,9 @@ def convert_messages(objs: list[MessageDTO]) -> list[MessageOut]:
             ulid=m.ulid,
             reply_count=m.reply_count,
             text=m.text,
-            author=convert_author(m.author),
             created_at=m.created_at,
             updated_at=m.updated_at,
+            author=convert_author(m.author),
         ) for m in objs
     ]
     return data

@@ -246,8 +246,8 @@ def convert_playlist_detail(obj: PlaylistDetailDTO) -> PlaylistDetailOut:
         thumbnail_ulid=obj.thumbnail_ulid,
         is_published=obj.is_published,
         is_owner=obj.is_owner,
+        updated_at=obj.updated_at,
         author=convert_author(obj.author),
         audios=convert_audios(obj.audios),
-        updated_at=obj.updated_at,
     )
     return data

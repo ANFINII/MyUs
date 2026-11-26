@@ -44,7 +44,7 @@ class Profile(models.Model):
 
 ### 並び
 
-`created_at`・`updated_at` は必ず一番最後に置く。
+モデルの列では、`created_at`・`updated_at` を必ず一番最後に置く。型の項目の並びは domain.md の決まりに従う。
 
 ```python
 # よい例

@@ -19,7 +19,7 @@ class BlogData:
     published_at: datetime
     is_promotion: bool
     category_ulid: str
-    channel: ChannelData
-    hashtags: list[HashtagData]
     created_at: datetime
     updated_at: datetime
+    channel: ChannelData
+    hashtags: list[HashtagData]

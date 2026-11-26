@@ -19,7 +19,7 @@ class ChatData:
     thread_count: int
     joined_count: int
     category_ulid: str
-    channel: ChannelData
-    hashtags: list[HashtagData]
     created_at: datetime
     updated_at: datetime
+    channel: ChannelData
+    hashtags: list[HashtagData]

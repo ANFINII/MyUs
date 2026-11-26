@@ -8,6 +8,6 @@ class MessageDTO:
     ulid: str
     reply_count: int
     text: str
-    author: AuthorDTO
     created_at: datetime
     updated_at: datetime
+    author: AuthorDTO

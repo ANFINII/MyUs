@@ -10,9 +10,9 @@ class ReplyDTO:
     like_count: int
     text: str
     is_comment_like: bool
-    author: AuthorDTO
     created_at: datetime
     updated_at: datetime
+    author: AuthorDTO
 
 
 @dataclass(frozen=True, slots=True)
@@ -21,10 +21,10 @@ class CommentDTO:
     like_count: int
     text: str
     is_comment_like: bool
-    author: AuthorDTO
-    replys: list[ReplyDTO]
     created_at: datetime
     updated_at: datetime
+    author: AuthorDTO
+    replys: list[ReplyDTO]
 
 
 @dataclass(frozen=True, slots=True)

@@ -12,9 +12,9 @@ interface Props {
   onAction: () => void
   loading?: boolean
   comment: {
+    createdAt: Date
     author: Author
     text: string
-    createdAt: Date
   }
 }
 

@@ -92,10 +92,10 @@ def create_comment(user_id: int, input: CommentCreateDTO) -> Result[CommentDTO, 
         like_count=comment.like_count,
         text=comment.text,
         is_comment_like=False,
-        author=author,
-        replys=[],
         created_at=comment.created_at,
         updated_at=comment.updated_at,
+        author=author,
+        replys=[],
     )
 
     return Result.ok(data)

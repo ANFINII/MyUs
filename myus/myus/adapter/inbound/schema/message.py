@@ -17,6 +17,6 @@ class MessageOut(BaseModel):
     ulid: str
     reply_count: int
     text: str
-    author: AuthorOut
     created_at: datetime
     updated_at: datetime
+    author: AuthorOut
