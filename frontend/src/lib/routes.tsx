@@ -70,19 +70,19 @@ const lazyPage = (load: PageImport) => {
   return component
 }
 
-const page = <TPath extends string>(path: TPath, load: PageImport, loader?: PageLoader<TPath>) => {
+const page = <TPath extends string>(path: TPath, load: PageImport, loader?: PageLoader<TPath>, depKeys?: string[]) => {
   return createRoute({
     getParentRoute: () => rootRoute,
     path,
     component: lazyPage(load),
-    loaderDeps: ({ search }) => search,
+    loaderDeps: ({ search }) => (depKeys ? Object.fromEntries(Object.entries(search).filter(([key]) => depKeys.includes(key))) : search),
     loader: ({ context, params, deps }) => loader?.({ queryClient: context.queryClient, params: params as ResolveParams<TPath>, search: deps }),
   })
 }
 
 export const routeTree = rootRoute.addChildren([
   page('/', () => import('components/pages/home'), homeLoader),
-  page('/userpage/$ulid', () => import('components/pages/userpage'), userPageLoader),
+  page('/userpage/$ulid', () => import('components/pages/userpage'), userPageLoader, ['search', 'channel']),
   page('/userpage/playlist/$ulid', () => import('components/pages/userpage/playlist'), playlistLoader),
   page('/media/video', () => import('components/pages/media/video'), videosLoader),
   page('/media/video/$ulid', () => import('components/pages/media/video/detail'), videoLoader),
