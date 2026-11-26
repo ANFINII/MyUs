@@ -171,12 +171,12 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
       ),
     },
     {
-      key: 'created',
+      key: 'createdAt',
       header: t('manage.table.createdAt'),
       sortable: true,
-      sortValue: (a) => new Date(a.created).getTime(),
+      sortValue: (a) => new Date(a.createdAt).getTime(),
       className: style.datetime,
-      cell: (a) => formatDatetime(a.created),
+      cell: (a) => formatDatetime(a.createdAt),
     },
   ]
 

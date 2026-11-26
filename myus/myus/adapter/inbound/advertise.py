@@ -84,12 +84,12 @@ def convert_advertises(objs: list[AdvertiseData], author_map: dict[int, AuthorDT
             format=o.format,
             weeks=o.weeks,
             is_published=o.is_published,
-            created=o.created,
-            updated=o.updated,
             regions=o.regions,
             price=MoneyOut(amount=o.price.amount, currency=o.price.currency),
             period=o.period,
             author=convert_author(author_map[o.author_id]) if o.author_id in author_map else None,
+            created_at=o.created_at,
+            updated_at=o.updated_at,
         )
         for o in objs
     ]

@@ -25,9 +25,9 @@ class PictureData:
     like: int
     is_published: bool
     published_at: datetime
-    created: datetime
-    updated: datetime
     category_ulid: str
     channel: ChannelData
     images: list[PictureImageData]
     hashtags: list[HashtagData]
+    created_at: datetime
+    updated_at: datetime

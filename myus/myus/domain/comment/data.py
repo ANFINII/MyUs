@@ -14,5 +14,5 @@ class CommentData:
     like_count: int
     text: str
     deleted_at: datetime | None
-    created: datetime
-    updated: datetime
+    created_at: datetime
+    updated_at: datetime

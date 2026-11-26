@@ -21,8 +21,6 @@ def convert_data(obj: Blog) -> BlogData:
         is_published=obj.is_published,
         published_at=obj.published_at,
         is_promotion=obj.is_promotion,
-        created=obj.created,
-        updated=obj.updated,
         category_ulid=category.ulid if category is not None else "",
         channel=ChannelData(
             id=obj.channel.id,
@@ -36,6 +34,8 @@ def convert_data(obj: Blog) -> BlogData:
             count=obj.channel.count,
         ),
         hashtags=[HashtagData(id=t.id, ulid=t.ulid, name=t.name) for t in obj.hashtag.all()],
+        created_at=obj.created_at,
+        updated_at=obj.updated_at,
     )
 
 

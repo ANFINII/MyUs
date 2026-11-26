@@ -9,7 +9,7 @@ class MediaRelation(models.Model):
     parent_id   = models.PositiveBigIntegerField()
     child_type  = models.CharField(max_length=7, choices=MEDIA_TYPE_CHOICES)
     child_id    = models.PositiveBigIntegerField()
-    created     = models.DateTimeField(auto_now_add=True)
+    created_at     = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         db_table = "media_relation"

@@ -70,9 +70,9 @@ def get_playlist(user_id: int | None, ulid: str) -> Result[PlaylistDetailDTO, Fi
         thumbnail_ulid=thumbnail_ulids[0] if len(thumbnail_ulids) > 0 else "",
         is_published=playlist.is_published,
         is_owner=is_owner,
-        updated=playlist.updated,
         author=author,
         audios=audio_urls(audios),
+        updated_at=playlist.updated_at,
     ))
 
 
@@ -100,7 +100,7 @@ def create_playlist(user_id: int, input: PlaylistCreateDTO) -> Result[str, Acces
         audio_ids = [audio.id]
 
     repo = injector.get(PlaylistInterface)
-    new_data = PlaylistData(id=0, ulid="", author_id=user_id, title=input.title, description="", image="", is_published=input.is_published, audio_ids=audio_ids, created=datetime.min, updated=datetime.min)
+    new_data = PlaylistData(id=0, ulid="", author_id=user_id, title=input.title, description="", image="", is_published=input.is_published, audio_ids=audio_ids, created_at=datetime.min, updated_at=datetime.min)
     save_ret = repo.bulk_save([new_data])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)

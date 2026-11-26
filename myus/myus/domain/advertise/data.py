@@ -23,8 +23,8 @@ class AdvertiseData:
     format: AdvertiseFormat
     weeks: int
     is_published: bool
-    created: datetime
-    updated: datetime
     regions: list[Region]
     price: Money
     period: date | None
+    created_at: datetime
+    updated_at: datetime

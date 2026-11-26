@@ -27,7 +27,7 @@ export interface Playlist {
   isPublished: boolean
   count: number
   audioUlids: string[]
-  updated: string
+  updatedAt: string
 }
 
 export interface PlaylistList {
@@ -42,9 +42,9 @@ export interface PlaylistDetailOut {
   thumbnailUlid: string
   isPublished: boolean
   isOwner: boolean
-  updated: string
   author: Author
   audios: Audio[]
+  updatedAt: string
 }
 
 export interface PlaylistCreateOut {

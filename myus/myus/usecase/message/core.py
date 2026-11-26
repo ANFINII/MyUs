@@ -66,9 +66,9 @@ def get_replies(user_id: int, message_ulid: str) -> Result[list[MessageDTO], Acc
             ulid=m.ulid,
             reply_count=m.reply_count,
             text=m.text,
-            created=m.created,
-            updated=m.updated,
             author=author_map[m.author_id],
+            created_at=m.created_at,
+            updated_at=m.updated_at,
         ) for m in messages
     ]
 
@@ -128,8 +128,8 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str) ->
         chat_id=chat_ids[0],
         reply_count=0,
         text=text,
-        created=datetime.min,
-        updated=datetime.min,
+        created_at=datetime.min,
+        updated_at=datetime.min,
     )
 
     new_ids_ret = repo.bulk_save([new_message])
@@ -160,9 +160,9 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str) ->
         ulid=message.ulid,
         reply_count=0,
         text=message.text,
-        created=message.created,
-        updated=message.updated,
         author=author,
+        created_at=message.created_at,
+        updated_at=message.updated_at,
     )
     return Result.ok(data)
 

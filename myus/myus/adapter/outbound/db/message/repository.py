@@ -8,7 +8,7 @@ from ._convert import convert_data, marshal_data
 from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
-MESSAGE_FIELDS = ["author_id", "parent_id", "chat_id", "text", "updated"]
+MESSAGE_FIELDS = ["author_id", "parent_id", "chat_id", "text", "updated_at"]
 
 
 class MessageRepository(MessageInterface):

@@ -17,7 +17,7 @@ class Notification(models.Model):
     object_type = models.CharField(max_length=7)
     confirmed   = models.ManyToManyField(User, related_name="confirmed", blank=True)
     deleted     = models.ManyToManyField(User, related_name="deleted", blank=True)
-    created     = models.DateTimeField(auto_now_add=True)
+    created_at     = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return str(self.type_name)
@@ -43,5 +43,5 @@ class Notification(models.Model):
         indexes = [
             models.Index(fields=["user_from", "user_to"], name="notification_from_to_idx"),
             models.Index(fields=["type_no", "object_id"], name="notification_type_object_idx"),
-            models.Index(fields=["user_to", "-created"], name="notification_to_created_idx"),
+            models.Index(fields=["user_to", "-created_at"], name="notification_to_created_idx"),
         ]

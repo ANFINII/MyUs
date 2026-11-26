@@ -47,8 +47,6 @@ class CommentAPI:
             like_count=comment.like_count,
             text=comment.text,
             is_comment_like=comment.is_comment_like,
-            created=comment.created,
-            updated=comment.updated,
             author=AuthorOut(
                 avatar=comment.author.avatar,
                 ulid=comment.author.ulid,
@@ -56,6 +54,8 @@ class CommentAPI:
                 follower_count=comment.author.follower_count,
             ),
             replys=[],
+            created_at=comment.created_at,
+            updated_at=comment.updated_at,
         )
 
         return 200, data

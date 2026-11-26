@@ -12,8 +12,8 @@ def convert_data(obj: Message) -> MessageData:
         chat_id=obj.chat_id,
         reply_count=getattr(obj, "reply_count", 0),
         text=obj.text,
-        created=obj.created,
-        updated=obj.updated,
+        created_at=obj.created_at,
+        updated_at=obj.updated_at,
     )
 
 

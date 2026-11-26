@@ -16,8 +16,8 @@ def convert_data(obj: Comment) -> CommentData:
         like_count=obj.like_count,
         text=obj.text,
         deleted_at=obj.deleted_at,
-        created=obj.created,
-        updated=obj.updated,
+        created_at=obj.created_at,
+        updated_at=obj.updated_at,
     )
 
 

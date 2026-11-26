@@ -11,5 +11,5 @@ class MessageData:
     chat_id: int
     reply_count: int
     text: str
-    created: datetime
-    updated: datetime
+    created_at: datetime
+    updated_at: datetime

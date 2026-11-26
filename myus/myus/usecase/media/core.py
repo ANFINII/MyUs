@@ -90,11 +90,11 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Re
         like=0,
         is_published=input.is_published,
         published_at=input.published_at,
-        created=datetime.min,
-        updated=datetime.min,
         channel=channel,
         category_ulid="",
         hashtags=[],
+        created_at=datetime.min,
+        updated_at=datetime.min,
     )
 
     repo = injector.get(VideoInterface)
@@ -232,12 +232,12 @@ def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, image
         like=0,
         is_published=input.is_published,
         published_at=input.published_at,
-        created=datetime.min,
-        updated=datetime.min,
         channel=channel,
         category_ulid="",
         hashtags=[],
         hires=None,
+        created_at=datetime.min,
+        updated_at=datetime.min,
     )
 
     repo = injector.get(AudioInterface)
@@ -316,11 +316,11 @@ def create_blog(user_id: int, input: BlogCreateDTO, image: UploadedFile) -> Resu
         like=0,
         is_published=input.is_published,
         published_at=input.published_at,
-        created=datetime.min,
-        updated=datetime.min,
         channel=channel,
         category_ulid="",
         hashtags=[],
+        created_at=datetime.min,
+        updated_at=datetime.min,
     )
 
     repo = injector.get(BlogInterface)
@@ -383,11 +383,11 @@ def create_comic(user_id: int, input: ComicCreateDTO, image: UploadedFile, pages
         like=0,
         is_published=input.is_published,
         published_at=input.published_at,
-        created=datetime.min,
-        updated=datetime.min,
         channel=channel,
         category_ulid="",
         hashtags=[],
+        created_at=datetime.min,
+        updated_at=datetime.min,
     )
 
     repo = injector.get(ComicInterface)
@@ -451,12 +451,12 @@ def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedF
         like=0,
         is_published=input.is_published,
         published_at=input.published_at,
-        created=datetime.min,
-        updated=datetime.min,
         category_ulid="",
         channel=channel,
         images=picture_images,
         hashtags=[],
+        created_at=datetime.min,
+        updated_at=datetime.min,
     )
 
     repo = injector.get(PictureInterface)
@@ -517,13 +517,13 @@ def create_chat(user_id: int, input: ChatCreateDTO) -> Result[MediaCreateDTO, Wr
         sale_period=None,
         is_published=input.is_published,
         published_at=input.published_at,
-        created=datetime.min,
-        updated=datetime.min,
         thread_count=0,
         joined_count=0,
         channel=channel,
         category_ulid="",
         hashtags=[],
+        created_at=datetime.min,
+        updated_at=datetime.min,
     )
 
     repo = injector.get(ChatInterface)
@@ -845,11 +845,11 @@ def get_video_detail(user_id: int | None, ulid: str, is_published: bool = True) 
         like=obj.like,
         is_published=obj.is_published,
         published_at=obj.published_at,
-        created=obj.created,
-        updated=obj.updated,
         channel=obj.channel,
         mediaUser=media_user,
         series=series,
+        created_at=obj.created_at,
+        updated_at=obj.updated_at,
     )
 
     return Result.ok(data)
@@ -930,11 +930,11 @@ def get_audio_detail(user_id: int | None, ulid: str, is_published: bool = True) 
         like=obj.like,
         is_published=obj.is_published,
         published_at=obj.published_at,
-        created=obj.created,
-        updated=obj.updated,
         channel=obj.channel,
         mediaUser=media_user,
         series=series,
+        created_at=obj.created_at,
+        updated_at=obj.updated_at,
     )
 
     return Result.ok(data)
@@ -1092,11 +1092,11 @@ def get_blog_detail(user_id: int | None, ulid: str, is_published: bool = True) -
         like=obj.like,
         is_published=obj.is_published,
         published_at=obj.published_at,
-        created=obj.created,
-        updated=obj.updated,
         channel=obj.channel,
         mediaUser=media_user,
         series=series,
+        created_at=obj.created_at,
+        updated_at=obj.updated_at,
     )
 
     return Result.ok(data)
@@ -1177,11 +1177,11 @@ def get_comic_detail(user_id: int | None, ulid: str, is_published: bool = True) 
         like=obj.like,
         is_published=obj.is_published,
         published_at=obj.published_at,
-        created=obj.created,
-        updated=obj.updated,
         channel=obj.channel,
         mediaUser=media_user,
         series=series,
+        created_at=obj.created_at,
+        updated_at=obj.updated_at,
     )
 
     return Result.ok(data)
@@ -1261,11 +1261,11 @@ def get_picture_detail(user_id: int | None, ulid: str, is_published: bool = True
         like=obj.like,
         is_published=obj.is_published,
         published_at=obj.published_at,
-        created=obj.created,
-        updated=obj.updated,
         channel=obj.channel,
         mediaUser=media_user,
         series=series,
+        created_at=obj.created_at,
+        updated_at=obj.updated_at,
     )
 
     return Result.ok(data)
@@ -1349,11 +1349,11 @@ def get_chat_detail(user_id: int | None, ulid: str, is_published: bool = True) -
         expires_at=purchase.expires_at if purchase is not None else None,
         is_published=obj.is_published,
         published_at=obj.published_at,
-        created=obj.created,
-        updated=obj.updated,
         channel=obj.channel,
         mediaUser=media_user,
         series=series,
+        created_at=obj.created_at,
+        updated_at=obj.updated_at,
     )
 
     return Result.ok(data)

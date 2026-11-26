@@ -9,4 +9,4 @@ class AccessLogData:
     ip_address: str
     type: AccessType
     type_id: int
-    updated: datetime
+    updated_at: datetime

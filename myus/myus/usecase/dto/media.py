@@ -41,12 +41,12 @@ class MediaDetailDTO:
     like: int
     is_published: bool
     published_at: datetime
-    created: datetime
-    updated: datetime
     channel: ChannelData
     mediaUser: MediaUserDTO
     hashtags: list[HashtagData]
     series: MediaSeriesDTO
+    created_at: datetime
+    updated_at: datetime
 
 
 @dataclass(frozen=True, slots=True)

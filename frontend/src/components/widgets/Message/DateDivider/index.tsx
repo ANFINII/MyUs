@@ -2,21 +2,21 @@ import { useDatetime } from 'components/hooks/useDatetime'
 import Divide from 'components/parts/Divide'
 
 interface Props {
-  created: Date
-  prevCreated?: Date
+  createdAt: Date
+  prevCreatedAt?: Date
 }
 
 export default function DateDivider(props: Props): React.JSX.Element {
-  const { created, prevCreated } = props
+  const { createdAt, prevCreatedAt } = props
 
   const { formatDate } = useDatetime()
 
-  if (prevCreated === undefined) return <></>
+  if (prevCreatedAt === undefined) return <></>
 
-  const currentDate = new Date(created).toDateString()
-  const prevDate = new Date(prevCreated).toDateString()
+  const currentDate = new Date(createdAt).toDateString()
+  const prevDate = new Date(prevCreatedAt).toDateString()
 
   if (currentDate === prevDate) return <></>
 
-  return <Divide label={formatDate(created)} height="thin" marginV="mv_8" marginH="mh_12" />
+  return <Divide label={formatDate(createdAt)} height="thin" marginV="mv_8" marginH="mh_12" />
 }

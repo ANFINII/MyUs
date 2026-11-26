@@ -41,12 +41,12 @@ class AdvertiseOut(BaseModel):
     format: AdvertiseFormat
     weeks: int
     is_published: bool
-    created: datetime
-    updated: datetime
     regions: list[Region]
     price: MoneyOut
     period: date | None
     author: AuthorOut | None
+    created_at: datetime
+    updated_at: datetime
 
 
 class AdvertiseListOut(BaseModel):

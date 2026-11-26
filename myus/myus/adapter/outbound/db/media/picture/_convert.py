@@ -19,8 +19,6 @@ def convert_data(obj: Picture) -> PictureData:
         like=obj.like_count,
         is_published=obj.is_published,
         published_at=obj.published_at,
-        created=obj.created,
-        updated=obj.updated,
         category_ulid=category.ulid if category is not None else "",
         channel=ChannelData(
             id=obj.channel.id,
@@ -35,6 +33,8 @@ def convert_data(obj: Picture) -> PictureData:
         ),
         images=[image_data(i) for i in obj.images.all()],
         hashtags=[HashtagData(id=t.id, ulid=t.ulid, name=t.name) for t in obj.hashtag.all()],
+        created_at=obj.created_at,
+        updated_at=obj.updated_at,
     )
 
 

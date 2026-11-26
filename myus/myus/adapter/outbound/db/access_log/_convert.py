@@ -9,7 +9,7 @@ def convert_data(obj: AccessLog) -> AccessLogData:
         ip_address=obj.ip_address,
         type=AccessType(obj.type),
         type_id=obj.type_id,
-        updated=obj.updated,
+        updated_at=obj.updated_at,
     )
 
 
@@ -19,5 +19,5 @@ def marshal_data(data: AccessLogData) -> AccessLog:
         ip_address=data.ip_address,
         type=data.type.value,
         type_id=data.type_id,
-        updated=data.updated,
+        updated_at=data.updated_at,
     )

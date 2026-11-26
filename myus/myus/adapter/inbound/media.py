@@ -266,10 +266,10 @@ class VideoAPI:
                 like=obj.like,
                 is_published=obj.is_published,
                 published_at=obj.published_at,
-                created=obj.created,
-                updated=obj.updated,
                 channel=convert_channel(obj.channel),
                 mediaUser=convert_media_user(obj.mediaUser),
+                created_at=obj.created_at,
+                updated_at=obj.updated_at,
             ),
             list=convert_videos(objs),
             series=VideoSeriesOut(ulid=obj.series.ulid, title=obj.series.title, items=convert_videos(series_objs)),
@@ -385,10 +385,10 @@ class AudioAPI:
                 like=obj.like,
                 is_published=obj.is_published,
                 published_at=obj.published_at,
-                created=obj.created,
-                updated=obj.updated,
                 channel=convert_channel(obj.channel),
                 mediaUser=convert_media_user(obj.mediaUser),
+                created_at=obj.created_at,
+                updated_at=obj.updated_at,
             ),
             list=convert_audios(objs),
             series=AudioSeriesOut(ulid=obj.series.ulid, title=obj.series.title, items=convert_audios(series_objs)),
@@ -532,10 +532,10 @@ class BlogAPI:
                 like=obj.like,
                 is_published=obj.is_published,
                 published_at=obj.published_at,
-                created=obj.created,
-                updated=obj.updated,
                 channel=convert_channel(obj.channel),
                 mediaUser=convert_media_user(obj.mediaUser),
+                created_at=obj.created_at,
+                updated_at=obj.updated_at,
             ),
             list=convert_blogs(objs),
             series=BlogSeriesOut(ulid=obj.series.ulid, title=obj.series.title, items=convert_blogs(series_objs)),
@@ -649,10 +649,10 @@ class ComicAPI:
                 like=obj.like,
                 is_published=obj.is_published,
                 published_at=obj.published_at,
-                created=obj.created,
-                updated=obj.updated,
                 channel=convert_channel(obj.channel),
                 mediaUser=convert_media_user(obj.mediaUser),
+                created_at=obj.created_at,
+                updated_at=obj.updated_at,
             ),
             list=convert_comics(objs),
             series=ComicSeriesOut(ulid=obj.series.ulid, title=obj.series.title, items=convert_comics(series_objs)),
@@ -766,10 +766,10 @@ class PictureAPI:
                 like=obj.like,
                 is_published=obj.is_published,
                 published_at=obj.published_at,
-                created=obj.created,
-                updated=obj.updated,
                 channel=convert_channel(obj.channel),
                 mediaUser=convert_media_user(obj.mediaUser),
+                created_at=obj.created_at,
+                updated_at=obj.updated_at,
             ),
             list=convert_pictures(objs),
             series=PictureSeriesOut(ulid=obj.series.ulid, title=obj.series.title, items=convert_pictures(series_objs)),
@@ -914,10 +914,10 @@ class ChatAPI:
                 like=obj.like,
                 is_published=obj.is_published,
                 published_at=obj.published_at,
-                created=obj.created,
-                updated=obj.updated,
                 channel=convert_channel(obj.channel),
                 mediaUser=convert_media_user(obj.mediaUser),
+                created_at=obj.created_at,
+                updated_at=obj.updated_at,
             ),
             list=convert_chats(objs),
             series=ChatSeriesOut(ulid=obj.series.ulid, title=obj.series.title, items=convert_chats(series_objs)),
@@ -971,10 +971,10 @@ def convert_videos(objs: list[VideoData]) -> list[VideoOut]:
             like=x.like,
             is_published=x.is_published,
             published_at=x.published_at,
-            created=x.created,
-            updated=x.updated,
             channel=convert_channel(x.channel),
             category_ulid=x.category_ulid,
+            created_at=x.created_at,
+            updated_at=x.updated_at,
         ) for x in objs
     ]
     return data
@@ -995,12 +995,12 @@ def convert_audios(objs: list[AudioData]) -> list[AudioOut]:
             like=x.like,
             is_published=x.is_published,
             published_at=x.published_at,
-            created=x.created,
-            updated=x.updated,
             channel=convert_channel(x.channel),
             category_ulid=x.category_ulid,
             hires=None,
             product=None,
+            created_at=x.created_at,
+            updated_at=x.updated_at,
         ) for x in objs
     ]
     return data
@@ -1034,11 +1034,11 @@ def convert_blogs(objs: list[BlogData]) -> list[BlogOut]:
             like=x.like,
             is_published=x.is_published,
             published_at=x.published_at,
-            created=x.created,
-            updated=x.updated,
             channel=convert_channel(x.channel),
             category_ulid=x.category_ulid,
             product=None,
+            created_at=x.created_at,
+            updated_at=x.updated_at,
         ) for x in objs
     ]
     return data
@@ -1057,11 +1057,11 @@ def convert_comics(objs: list[ComicData]) -> list[ComicOut]:
             like=x.like,
             is_published=x.is_published,
             published_at=x.published_at,
-            created=x.created,
-            updated=x.updated,
             channel=convert_channel(x.channel),
             category_ulid=x.category_ulid,
             product=None,
+            created_at=x.created_at,
+            updated_at=x.updated_at,
         ) for x in objs
     ]
     return data
@@ -1080,11 +1080,11 @@ def convert_pictures(objs: list[PictureData]) -> list[PictureOut]:
             like=x.like,
             is_published=x.is_published,
             published_at=x.published_at,
-            created=x.created,
-            updated=x.updated,
             channel=convert_channel(x.channel),
             category_ulid=x.category_ulid,
             product=None,
+            created_at=x.created_at,
+            updated_at=x.updated_at,
         ) for x in objs
     ]
     return data
@@ -1108,11 +1108,11 @@ def convert_chats(objs: list[ChatData]) -> list[ChatOut]:
             like=x.like,
             is_published=x.is_published,
             published_at=x.published_at,
-            created=x.created,
-            updated=x.updated,
             channel=convert_channel(x.channel),
             category_ulid=x.category_ulid,
             product=None,
+            created_at=x.created_at,
+            updated_at=x.updated_at,
         ) for x in objs
     ]
     return data
@@ -1125,10 +1125,10 @@ def convert_comments(objs: list[CommentDTO]) -> list[CommentOut]:
             like_count=x.like_count,
             text=x.text,
             is_comment_like=x.is_comment_like,
-            created=x.created,
-            updated=x.updated,
             author=convert_author(x.author),
             replys=convert_replys(x.replys),
+            created_at=x.created_at,
+            updated_at=x.updated_at,
         ) for x in objs
     ]
     return data
@@ -1141,9 +1141,9 @@ def convert_replys(objs: list[ReplyDTO]) -> list[ReplyOut]:
             like_count=x.like_count,
             text=x.text,
             is_comment_like=x.is_comment_like,
-            created=x.created,
-            updated=x.updated,
             author=convert_author(x.author),
+            created_at=x.created_at,
+            updated_at=x.updated_at,
         ) for x in objs
     ]
     return data
@@ -1155,9 +1155,9 @@ def convert_messages(objs: list[MessageDTO]) -> list[MessageOut]:
             ulid=m.ulid,
             reply_count=m.reply_count,
             text=m.text,
-            created=m.created,
-            updated=m.updated,
             author=convert_author(m.author),
+            created_at=m.created_at,
+            updated_at=m.updated_at,
         ) for m in objs
     ]
     return data

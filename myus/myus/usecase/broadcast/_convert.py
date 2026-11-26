@@ -17,9 +17,9 @@ class AuthorPayload:
 class MessagePayload:
     ulid: str
     text: str
-    created: str
-    updated: str
     author: AuthorPayload
+    created_at: str
+    updated_at: str
 
 
 def send_to_group(group_name: str, command: str, message: dict[str, object]) -> None:
@@ -47,12 +47,12 @@ def build_message_payload(data: MessageDTO) -> MessagePayload:
     return MessagePayload(
         ulid=data.ulid,
         text=data.text,
-        created=data.created.isoformat(),
-        updated=data.updated.isoformat(),
         author=AuthorPayload(
             avatar=data.author.avatar,
             ulid=data.author.ulid,
             nickname=data.author.nickname,
             follower_count=data.author.follower_count,
         ),
+        created_at=data.created_at.isoformat(),
+        updated_at=data.updated_at.isoformat(),
     )

@@ -16,10 +16,10 @@ class ChatData:
     sale_period: date | None
     is_published: bool
     published_at: datetime
-    created: datetime
-    updated: datetime
     thread_count: int
     joined_count: int
     category_ulid: str
     channel: ChannelData
     hashtags: list[HashtagData]
+    created_at: datetime
+    updated_at: datetime

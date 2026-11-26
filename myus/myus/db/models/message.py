@@ -18,8 +18,8 @@ class Message(models.Model):
     chat    = models.ForeignKey(Chat, on_delete=models.CASCADE, related_name="message")
     parent  = models.ForeignKey("self", on_delete=models.CASCADE, related_name="reply", null=True)
     text    = models.TextField()
-    created = models.DateTimeField(auto_now_add=True)
-    updated = models.DateTimeField(auto_now=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
     objects = MessageManager()
 

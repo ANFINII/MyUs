@@ -30,7 +30,7 @@ class PlaylistOut(BaseModel):
     is_published: bool
     count: int
     audio_ulids: list[str]
-    updated: datetime
+    updated_at: datetime
 
 
 class PlaylistListOut(BaseModel):
@@ -45,9 +45,9 @@ class PlaylistDetailOut(BaseModel):
     thumbnail_ulid: str
     is_published: bool
     is_owner: bool
-    updated: datetime
     author: AuthorOut
     audios: list[AudioOut]
+    updated_at: datetime
 
 
 class PlaylistCreateOut(BaseModel):

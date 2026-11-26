@@ -40,12 +40,12 @@ export interface Advertise {
   format: AdvertiseFormat
   weeks: number
   isPublished: boolean
-  created: Date
-  updated: Date
   regions: Region[]
   price: Money
   period?: string
   author: Author | null
+  createdAt: Date
+  updatedAt: Date
 }
 
 export interface AdvertiseList {

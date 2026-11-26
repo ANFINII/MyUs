@@ -231,7 +231,7 @@ def convert_playlists(objs: list[PlaylistDTO]) -> list[PlaylistOut]:
             is_published=x.is_published,
             count=x.count,
             audio_ulids=x.audio_ulids,
-            updated=x.updated,
+            updated_at=x.updated_at,
         ) for x in objs
     ]
     return data
@@ -246,8 +246,8 @@ def convert_playlist_detail(obj: PlaylistDetailDTO) -> PlaylistDetailOut:
         thumbnail_ulid=obj.thumbnail_ulid,
         is_published=obj.is_published,
         is_owner=obj.is_owner,
-        updated=obj.updated,
         author=convert_author(obj.author),
         audios=convert_audios(obj.audios),
+        updated_at=obj.updated_at,
     )
     return data

@@ -9,7 +9,7 @@ MEDIA_TITLE_MAX = 100
 
 class SortType(Enum):
     ID = auto()
-    CREATED = auto()
+    CREATED_AT = auto()
     SCORE = auto()
 
 

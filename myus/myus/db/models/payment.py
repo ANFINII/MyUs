@@ -21,7 +21,7 @@ class PaymentEvent(models.Model):
     processed_at = models.DateTimeField(default=DATETIME_MIN)
     attempts     = models.PositiveIntegerField(default=0)
     last_error   = models.TextField(blank=True)
-    created      = models.DateTimeField(auto_now_add=True)
+    created_at      = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"{self.provider}:{self.event_id}:{self.event_type}"
@@ -44,7 +44,7 @@ class PaymentCustomer(models.Model):
     user        = models.ForeignKey(User, on_delete=models.PROTECT, related_name="payment_customers")
     provider    = models.CharField(max_length=20, choices=PROVIDER_CHOICES)
     external_id = models.CharField(max_length=255)
-    created     = models.DateTimeField(auto_now_add=True)
+    created_at     = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"{self.user_id}:{self.provider}:{self.external_id}"
@@ -65,7 +65,7 @@ class PaymentSeller(models.Model):
     provider    = models.CharField(max_length=20, choices=PROVIDER_CHOICES)
     external_id = models.CharField(max_length=255)
     is_enabled  = models.BooleanField(default=False)
-    created     = models.DateTimeField(auto_now_add=True)
+    created_at     = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"{self.user_id}:{self.provider}:{self.external_id}"
@@ -172,7 +172,7 @@ class PaymentLedgerEntry(models.Model):
     amount      = models.IntegerField()
     tax_amount  = models.IntegerField()
     occurred_at = models.DateTimeField()
-    created     = models.DateTimeField(auto_now_add=True)
+    created_at     = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"{self.transaction_id}:{self.entry_type}:{self.amount}"
@@ -216,7 +216,7 @@ class Purchase(models.Model):
     product     = models.ForeignKey(Product, on_delete=models.PROTECT, related_name="purchases")
     transaction = models.ForeignKey(PaymentTransaction, on_delete=models.PROTECT, related_name="purchases")
     expires_at  = models.DateTimeField(blank=True, null=True)
-    created     = models.DateTimeField(auto_now_add=True)
+    created_at     = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"{self.user_id}:{self.product_id}"

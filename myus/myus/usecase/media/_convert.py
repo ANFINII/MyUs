@@ -63,7 +63,7 @@ def home_sort_type(sort: HomeSort) -> SortType:
         case HomeSort.RECOMMEND | HomeSort.TRENDING:
             return SortType.SCORE
         case HomeSort.LATEST:
-            return SortType.CREATED
+            return SortType.CREATED_AT
         case _:
             assert_never(sort)
 
@@ -214,7 +214,7 @@ def save_media_view_data(media_type: MediaType, category_ulid: str, region: Regi
         category_id = category.id
 
     repo = injector.get(MediaViewInterface)
-    save_ret = repo.bulk_save([MediaViewData(id=0, media_type=media_type, category_id=category_id, created=timezone.now(), region=region)])
+    save_ret = repo.bulk_save([MediaViewData(id=0, media_type=media_type, category_id=category_id, region=region, created_at=timezone.now())])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 

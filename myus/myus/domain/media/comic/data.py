@@ -17,8 +17,8 @@ class ComicData:
     like: int
     is_published: bool
     published_at: datetime
-    created: datetime
-    updated: datetime
     category_ulid: str
     channel: ChannelData
     hashtags: list[HashtagData]
+    created_at: datetime
+    updated_at: datetime

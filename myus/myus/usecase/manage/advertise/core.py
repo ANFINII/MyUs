@@ -144,11 +144,11 @@ def create_manage_advertise(user_id: int, input: AdvertiseCreateDTO, image: Uplo
         format=format,
         weeks=input.weeks if is_all else 0,
         is_published=input.is_published,
-        created=datetime.min,
-        updated=datetime.min,
         regions=input.regions if is_all else [],
         price=price,
         period=None if is_all else input.period,
+        created_at=datetime.min,
+        updated_at=datetime.min,
     )
 
     new_ids_ret = repo.bulk_save([new_data])

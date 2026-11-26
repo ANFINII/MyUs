@@ -59,7 +59,7 @@ class NotificationRepository(NotificationInterface):
         if filter.user_to_id:
             q_list.append(Q(user_to_id=filter.user_to_id))
         if filter.receiver_id:
-            following = Follow.objects.filter(follower_id=filter.receiver_id, following_id=OuterRef("user_from_id"), is_follow=True, created__lt=OuterRef("created"))
+            following = Follow.objects.filter(follower_id=filter.receiver_id, following_id=OuterRef("user_from_id"), is_follow=True, created_at__lt=OuterRef("created_at"))
             q_list.append(Q(user_to_id=filter.receiver_id) | Q(Exists(following), user_to__isnull=True))
         if filter.enabled_types:
             q_list.append(Q(type_no__in=filter.enabled_types))

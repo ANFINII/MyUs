@@ -12,5 +12,5 @@ class PlaylistData:
     image: str
     is_published: bool
     audio_ids: list[int]
-    created: datetime
-    updated: datetime
+    created_at: datetime
+    updated_at: datetime

@@ -13,7 +13,7 @@ interface Props {
 
 export default function CardMediaContentBase(props: Props): React.JSX.Element {
   const { media, isSide } = props
-  const { title, read, like, created, channel } = media
+  const { title, read, like, createdAt, channel } = media
   const { name } = channel
 
   const { formatTimeAgo } = useDatetime()
@@ -33,7 +33,7 @@ export default function CardMediaContentBase(props: Props): React.JSX.Element {
           <IconHand size="14" type="off" />
           {formatCount(like)}
         </span>
-        <time className={style.time}>{formatTimeAgo(created)}</time>
+        <time className={style.time}>{formatTimeAgo(createdAt)}</time>
       </div>
     </div>
   )
