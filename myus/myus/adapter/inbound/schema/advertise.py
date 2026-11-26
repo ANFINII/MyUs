@@ -36,16 +36,16 @@ class AdvertiseOut(BaseModel):
     video: str
     read: int
     impression: int
+    weeks: int
+    price: MoneyOut
     type: AdvertiseType
     status: AdvertiseStatus
     format: AdvertiseFormat
-    weeks: int
-    price: MoneyOut
-    regions: list[Region]
     is_published: bool
     period: date | None
     created_at: datetime
     updated_at: datetime
+    regions: list[Region]
     author: AuthorOut | None
 
 

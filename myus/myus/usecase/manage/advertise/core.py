@@ -139,16 +139,16 @@ def create_manage_advertise(user_id: int, input: AdvertiseCreateDTO, image: Uplo
         video=save_upload(video, MediaUpload.ADVERTISE, user.user.ulid) if video is not None else "",
         read=0,
         impression=0,
+        weeks=input.weeks if is_all else 0,
+        price=price,
         type=input.type,
         status=AdvertiseStatus.PENDING if is_all else AdvertiseStatus.ACTIVE,
         format=format,
-        weeks=input.weeks if is_all else 0,
-        price=price,
-        regions=input.regions if is_all else [],
         is_published=input.is_published,
         period=None if is_all else input.period,
         created_at=datetime.min,
         updated_at=datetime.min,
+        regions=input.regions if is_all else [],
     )
 
     new_ids_ret = repo.bulk_save([new_data])

@@ -19,16 +19,16 @@ def convert_data(obj: Advertise) -> AdvertiseData:
         video=obj.video.name or "",
         read=obj.read,
         impression=obj.impression,
+        weeks=obj.weeks,
+        price=Money(amount=obj.price, currency=Currency(obj.currency)),
         type=AdvertiseType(obj.type),
         status=AdvertiseStatus(obj.status),
         format=AdvertiseFormat(obj.format),
-        weeks=obj.weeks,
-        price=Money(amount=obj.price, currency=Currency(obj.currency)),
-        regions=[Region(r) for r in obj.regions],
         is_published=obj.is_published,
         period=obj.period,
         created_at=obj.created_at,
         updated_at=obj.updated_at,
+        regions=[Region(r) for r in obj.regions],
     )
 
 

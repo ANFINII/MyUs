@@ -35,16 +35,16 @@ export interface Advertise {
   video: string
   read: number
   impression: number
+  weeks: number
+  price: Money
   type: AdvertiseType
   status: AdvertiseStatus
   format: AdvertiseFormat
-  weeks: number
-  price: Money
-  regions: Region[]
   isPublished: boolean
   period?: string
   createdAt: Date
   updatedAt: Date
+  regions: Region[]
   author: Author | null
 }
 
