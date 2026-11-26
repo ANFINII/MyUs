@@ -1,0 +1,175 @@
+# DB の命名規約
+
+モデルのフィールド名が列名になる。Data・DTO・Out・FE の型の項目も列と同じ名前にする。
+
+## 共通
+
+- 英小文字・数字・`_` のスネークケースで、英字で始める
+- 単語の間は `_` で区切る
+
+```python
+# よい例
+db_table = "search_tag"
+
+# だめな例
+db_table = "searchtag"
+```
+
+- 略語は「略語」の表にあるものだけ使う
+
+## テーブル
+
+- 単数形にする
+- `db_table` はクラス名をスネークケースにした名前にする
+- `t_`・`m_` のような接頭辞は付けない
+- 中間テーブルは、持ち主のテーブル名と中身のテーブル名をつなぐ
+
+```python
+# よい例
+class PaymentLedgerEntry(models.Model):
+    class Meta:
+        db_table = "payment_ledger_entry"
+
+db_table = "video_hashtag"
+
+# だめな例
+db_table = "videos"
+
+class Profile(models.Model):
+    class Meta:
+        db_table = "user_profile"
+```
+
+## 列
+
+### 主キー
+
+`id` にする。外に見せる ID は `ulid` にする。
+
+### 外部キー
+
+参照先のテーブル名にする。役割があるときは役割の名詞にする。外部キーではない ID の列も `_id` で終える。
+
+```python
+# よい例
+channel = models.ForeignKey(Channel, ...)
+author = models.ForeignKey(User, ...)
+object_id = models.PositiveBigIntegerField()
+
+# だめな例
+uid = models.ForeignKey(User, ...)
+```
+
+### 真偽値
+
+`is_` で始める。`is_` で言えないときだけ `has_` にする。
+
+```python
+# よい例
+is_publish = models.BooleanField()
+is_deleted = models.BooleanField()
+
+# だめな例
+publish = models.BooleanField()
+```
+
+### 日時と日付
+
+日時は `_at`、日付は `_date` で終える。日時の前は動詞の過去分詞にし、これから来る時刻は現在形にする。
+
+```python
+# よい例
+created_at = models.DateTimeField(auto_now_add=True)
+published_at = models.DateTimeField()
+expires_at = models.DateTimeField()
+birth_date = models.DateField()
+
+# だめな例
+created = models.DateTimeField(auto_now_add=True)
+publish_at = models.DateTimeField()
+start_date = models.DateTimeField()
+```
+
+### 件数
+
+`_count` で終える。`free_pages`・`impression`・`attempts` のように、名前で何の数か分かるものは付けなくてよい。
+
+```python
+# よい例
+view_count = models.IntegerField()
+
+# だめな例
+read = models.IntegerField()
+```
+
+### テーブル名を繰り返さない
+
+```python
+# よい例
+class Product(models.Model):
+    type = models.CharField(...)
+
+# だめな例
+class Product(models.Model):
+    product_type = models.CharField(...)
+```
+
+## 初期値
+
+モデルに `default` を付けない。既にある行に入れる値はマイグレーションに書く。
+
+```python
+# よい例
+view_count = models.IntegerField()
+
+# だめな例
+view_count = models.IntegerField(default=0)
+```
+
+あとから列を足すときだけ、一時的に `default` を付けてよい。バックフィルのコマンドで本番まで値を入れたら、後の PR で `default` を消す。
+
+## インデックス
+
+`ix_テーブル名_列の言葉` にし、30文字までにする。
+
+- 列はフィールド名で書き、`_id`・`_at`・`_no` を外す。`is_` は外さない
+- `-created_at` も `-` を付けずに書く
+- 同じ言葉で始まる列は1つにまとめる
+- テーブル名と同じ言葉の列は書かない
+- 30文字を超えるときは、後ろの列から外す。それでも超えるときは、テーブル名を略語で縮める
+
+```python
+# よい例
+models.Index(fields=["channel", "is_publish"], name="ix_picture_channel_is_publish")
+models.Index(fields=["is_publish", "-created_at"], name="ix_picture_is_publish_created")
+models.Index(fields=["child_type", "child_id"], name="ix_media_relation_child")
+models.Index(fields=["playlist", "sequence"], name="ix_playlist_audio_sequence")
+models.Index(fields=["external_id", "occurred_at"], name="ix_payment_event_external")
+models.Index(fields=["external_id"], name="ix_payment_tx_external")
+
+# だめな例
+models.Index(fields=["parent"], name="comment_parent_idx")
+```
+
+## 一意制約
+
+`uq_テーブル名_列名` にする。列名は縮めない。
+
+```python
+# よい例
+models.UniqueConstraint(fields=["playlist", "audio"], name="uq_playlist_audio_playlist_id_audio_id")
+
+# だめな例
+models.UniqueConstraint(fields=["playlist", "audio"], name="playlist_audio_uniq")
+```
+
+## 略語
+
+| 略語 | 元の言葉 | 使ってよい所 |
+|---|---|---|
+| `es` | event sourcing | どこでも |
+| `ng` | no good | どこでも |
+| `ip` | internet protocol | どこでも |
+| `hires` | high resolution | どこでも |
+| `tx` | transaction | インデックスの名前だけ |
+| `ledger` | ledger entry | インデックスの名前だけ |

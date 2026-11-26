@@ -56,6 +56,7 @@
 | 定数 | UPPER_SNAKE_CASE | `MAX_FILE_SIZE` |
 | プライベート | 先頭に`_` | `_internal_method()` |
 | Django Model | 単数形 | `User`, `Video` |
+| テーブル・列・インデックス | [database.md](database.md) の決まり | `created_at`・`is_publish`・`ix_comment_parent` |
 | 複数のドメイン・ファイルで共通に使う部品 | `common.py` | `domain/media/common.py`（`FilterOption`・`SortOption`・`PageOption` など）・`adapter/outbound/db/common.py`（`get_save_new_ids`・`page_queryset`）・`utils/functions/common.py` |
 
 ### `_data` の付く関数
