@@ -63,17 +63,17 @@ export interface ProfileIn {
 }
 
 export interface MypageOut {
-  banner: string
   ulid: string
+  banner: string
   nickname: string
   email: string
+  bio: string
+  measurementId: string
   followerCount: number
   followingCount: number
-  measurementId: string
   plan: string
   planStartedAt?: Date
   planEndsAt?: Date
-  bio: string
 }
 
 export interface MypageIn {

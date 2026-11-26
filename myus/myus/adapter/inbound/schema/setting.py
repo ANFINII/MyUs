@@ -68,14 +68,14 @@ class SettingProfileOut(BaseModel):
 
 
 class SettingMypageOut(BaseModel):
-    banner: str
     ulid: str
+    banner: str
     nickname: str
     email: str
     bio: str
+    measurement_id: str
     follower_count: int
     following_count: int
-    measurement_id: str
     plan: str
     plan_started_at: datetime | None
     plan_ends_at: datetime | None

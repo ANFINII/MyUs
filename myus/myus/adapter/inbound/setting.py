@@ -126,14 +126,14 @@ class SettingMypageAPI:
         user_plan = user_data.user_plan
 
         data = SettingMypageOut(
-            banner=create_url(str(mypage.banner)),
             ulid=user_data.user.ulid,
+            banner=create_url(str(mypage.banner)),
             nickname=user_data.user.nickname,
             email=mypage.email,
             bio=mypage.bio,
+            measurement_id=mypage.measurement_id,
             follower_count=mypage.follower_count,
             following_count=mypage.following_count,
-            measurement_id=mypage.measurement_id,
             plan=user_plan.plan,
             plan_started_at=user_plan.started_at,
             plan_ends_at=user_plan.ends_at,
