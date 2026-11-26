@@ -134,6 +134,20 @@ flowchart LR
 
 - `db/models/` の `users.py`・`common.py`・`master.py` をモデルごとのファイルに分ける
 
+## DB の命名
+
+[database.md](database.md) の決まりに合わせて、今のモデルの名前を直す。一気に直さず、下の項目ごとに1つずつ PR にする。列の名前を変えるときは、Data・DTO・Out・FE の型の項目も同じ PR で同じ名前にし、本番に流す `ALTER TABLE ... RENAME` の SQL を PR に書く。インデックスの名前は列の名前で決まるので、最後に直す。
+
+- テーブル名: `searchtag` を `search_tag` にする。クラス名とテーブル名が違う `Profile` と `user_profile`、`Mypage` と `user_mypage`、`HashTag` と `hashtag` をそろえる
+- 真偽値: メディア6つ・広告・プレイリストの `publish` 8か所を `is_publish` に、コメントの `deleted` を `is_deleted` にする
+- 日時: `created`・`updated` を `created_at`・`updated_at` に、`publish_at` を `published_at` にする。日時なのに `_date` の `start_date`・`end_date`、過去分詞でない `arrival_at`・`current_period_end`・`date_joined` も直す
+- 日付: `period`・`sale_period`・`birthday` を `_date` で終える名前にする
+- 件数: `read` を `view_count`、メディアの Data の `like` を `like_count`、チャンネルの `count` を `subscriber_count`、チャットの `thread`・`joined` を `thread_count`・`joined_count` にする
+- テーブル名を繰り返す列: `product` の `product_type` を `type` にする
+- 外部キー: 通知の `user_from`・`user_to` を役割の名詞にする
+- 閲覧の記録: `MediaView` が何の記録か分かる名前にする。案は `ViewLog` で、テーブルは `view_log`
+- インデックスと一意制約: 名前をすべて `ix_`・`uq_` の形にする
+
 ## 動画の視聴
 
 まだ作っていない。形を決めてから始める。
