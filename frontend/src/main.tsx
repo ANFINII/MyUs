@@ -4,9 +4,9 @@ import { RouterProvider } from '@tanstack/react-router'
 import { loadGtm } from 'lib/gtm'
 import { router } from 'lib/router'
 import { reloadOnPreloadError, watchVersion } from 'lib/version'
-import 'styles/global/reset.scss'
-import 'styles/global/style.scss'
-import 'styles/global/index.scss'
+import 'styles/reset.scss'
+import 'styles/style.scss'
+import 'styles/index.scss'
 
 watchVersion()
 reloadOnPreloadError()
