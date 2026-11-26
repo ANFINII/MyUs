@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { HashtagOut } from 'types/internal/hashtag'
-import { Hashtag } from 'types/internal/media/output'
+import { Hashtag } from 'types/internal/hashtag'
 import { getHashtags } from 'api/internal/hashtag'
 import { MediaPath } from 'utils/constants/enum'
 import { useRouter } from 'components/hooks/useRouter'
@@ -27,7 +26,7 @@ export default function Hashtags(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const [isEdit, setIsEdit] = useState<boolean>(false)
   const [isMasterLoading, setIsMasterLoading] = useState<boolean>(false)
-  const [master, setMaster] = useState<HashtagOut[]>([])
+  const [master, setMaster] = useState<Hashtag[]>([])
 
   const canEdit = isOwner && mediaUlid !== undefined
 

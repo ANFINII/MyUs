@@ -1,11 +1,6 @@
 import { MediaType } from 'utils/constants/enum'
 
-export interface HashtagItem {
-  ulid: string
-  name: string
-}
-
-export interface HashtagOut {
+export interface Hashtag {
   ulid: string
   name: string
 }
@@ -13,5 +8,5 @@ export interface HashtagOut {
 export interface MediaHashtagsUpdateIn {
   mediaType: MediaType
   mediaUlid: string
-  hashtags: HashtagItem[]
+  hashtags: Hashtag[]
 }

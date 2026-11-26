@@ -3,6 +3,7 @@ from pydantic import BaseModel
 from myus.utils.enum.media import EncodeStatus
 from ..channel import ChannelOut
 from ..comment import CommentOut
+from ..hashtag import HashtagOut
 from ..message import MessageOut
 from ..payment import ProductOut
 from ..user import MediaUserOut
@@ -46,11 +47,6 @@ class MediaOut(BaseModel):
     updated: datetime
     category_ulid: str
     channel: ChannelOut
-
-
-class HashtagOut(BaseModel):
-    ulid: str
-    name: str
 
 
 class MediaDetailOut(BaseModel):
