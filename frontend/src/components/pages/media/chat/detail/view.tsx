@@ -62,7 +62,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     selectedUlid: '',
     joined: detail.joined,
     thread: detail.thread,
-    likeCount: detail.like,
+    likeCount: detail.likeCount,
     subscribeCount: detail.channel.count,
     isLike: detail.mediaUser.isLike,
     isSubscribe: detail.mediaUser.isSubscribe,
@@ -120,7 +120,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const isLocked = !!product && !isOwner && !isPurchased
   const isSaleClosed = !!saleEndsOn && dateLocal(saleEndsOn) < dateLocal()
   const isFollowDisable = !user.isActive || user.ulid === detail.channel.ownerUlid
-  const headerDetail = { ...detail, joined, thread, like: likeCount, hashtags, mediaUser: { ...detail.mediaUser, isLike, isSubscribe } }
+  const headerDetail = { ...detail, joined, thread, likeCount, hashtags, mediaUser: { ...detail.mediaUser, isLike, isSubscribe } }
 
   const isNewAuthor = (prev: ChatDetailState, authorUlid: string): boolean => {
     const replies = Object.values(prev.replies).flat()

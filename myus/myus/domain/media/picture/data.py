@@ -22,7 +22,7 @@ class PictureData:
     image: str
     is_commercial: bool
     view_count: int
-    like: int
+    like_count: int
     category_ulid: str
     is_published: bool
     published_at: datetime

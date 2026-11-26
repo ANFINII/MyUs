@@ -107,14 +107,14 @@ export default function ManageBlogs(props: Props): React.JSX.Element {
       cell: (b) => b.viewCount,
     },
     {
-      key: 'like',
+      key: 'likeCount',
       header: t('manage.table.like'),
       align: 'right',
       sortable: true,
-      sortValue: (b) => b.like,
+      sortValue: (b) => b.likeCount,
       className: style.normal,
       cellClass: style.number,
-      cell: (b) => b.like,
+      cell: (b) => b.likeCount,
     },
     {
       key: 'detail',

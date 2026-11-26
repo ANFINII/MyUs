@@ -16,7 +16,7 @@ def convert_data(obj: Chat) -> ChatData:
         title=obj.title,
         content=obj.content,
         view_count=obj.view_count,
-        like=obj.like_count,
+        like_count=obj.like_count,
         ends_on=obj.ends_on,
         sale_ends_on=obj.sale_ends_on,
         thread_count=obj.thread_total,

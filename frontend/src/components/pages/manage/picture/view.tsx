@@ -107,14 +107,14 @@ export default function ManagePictures(props: Props): React.JSX.Element {
       cell: (p) => p.viewCount,
     },
     {
-      key: 'like',
+      key: 'likeCount',
       header: t('manage.table.like'),
       align: 'right',
       sortable: true,
-      sortValue: (p) => p.like,
+      sortValue: (p) => p.likeCount,
       className: style.normal,
       cellClass: style.number,
-      cell: (p) => p.like,
+      cell: (p) => p.likeCount,
     },
     {
       key: 'detail',
