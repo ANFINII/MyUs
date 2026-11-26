@@ -64,7 +64,7 @@ def create_comment(user_id: int, input: CommentCreateDTO) -> Result[CommentDTO, 
         type_name=input.type_name,
         like_count=0,
         text=input.text,
-        is_deleted=False,
+        deleted_at=None,
         created=datetime.min,
         updated=datetime.min,
     )

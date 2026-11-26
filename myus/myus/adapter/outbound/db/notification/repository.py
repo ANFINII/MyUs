@@ -106,7 +106,7 @@ class NotificationRepository(NotificationInterface):
                 case NotificationObjectType.FOLLOW:
                     content_map.update({f"{object_type.value}:{o.id}": o for o in Follow.objects.filter(id__in=obj_ids)})
                 case NotificationObjectType.COMMENT:
-                    comments = list(Comment.objects.filter(id__in=obj_ids, is_deleted=False))
+                    comments = list(Comment.objects.filter(id__in=obj_ids, deleted_at__isnull=True))
                     comment_media_ulids.update(get_comment_media_ulids(comments))
                     content_map.update({f"{object_type.value}:{o.id}": o for o in comments if o.id in comment_media_ulids})
                 case NotificationObjectType.MESSAGE:
