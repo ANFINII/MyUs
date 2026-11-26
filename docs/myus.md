@@ -59,7 +59,7 @@ MyUsは「My Idea Know Us」を由来とする総合メディアプラットフ�
 【User System】
 User
   ├─ Profile (個人情報)
-  ├─ MyPage (公開情報)
+  ├─ Mypage (公開情報)
   ├─ UserCustom
   ├─ UserNotification
   ├─ UserPlan
@@ -166,7 +166,7 @@ Advertise
 - 住所情報
 - 自己紹介文
 
-#### MyPage
+#### Mypage
 - 公開プロフィール情報
 - バナー画像
 - フォロワー/フォロー数カウント

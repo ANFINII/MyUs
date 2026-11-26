@@ -2,7 +2,7 @@ from django.db import transaction
 from django.db.models import Q
 from django.db.models.query import QuerySet
 from myus.db.models.comment import Comment
-from myus.db.models.user import MyPage, Profile, User, UserCustom, UserNotification, UserPlan
+from myus.db.models.user import Mypage, Profile, User, UserCustom, UserNotification, UserPlan
 from myus.domain.user.data import UserAllData
 from myus.domain.user.interface import FilterOption, PageOption, SortOption, UserInterface
 from myus.domain.user.validation import validate
@@ -78,7 +78,7 @@ class UserRepository(UserInterface):
                 update_conflicts=True,
                 update_fields=PROFILE_FIELDS,
             )
-            MyPage.objects.bulk_create(
+            Mypage.objects.bulk_create(
                 [marshal_mypage_data(user, o) for user, o in zip(models, objs)],
                 update_conflicts=True,
                 update_fields=MYPAGE_FIELDS,
@@ -136,7 +136,7 @@ class UserRepository(UserInterface):
     @Result.shield_exception()
     def save_follow_count(self, follower_id: int, following_id: int, follower_count: int, following_count: int) -> Result[None, FatalError]:
         with transaction.atomic():
-            MyPage.objects.filter(user_id=follower_id).update(following_count=following_count)
-            MyPage.objects.filter(user_id=following_id).update(follower_count=follower_count)
+            Mypage.objects.filter(user_id=follower_id).update(following_count=following_count)
+            Mypage.objects.filter(user_id=following_id).update(follower_count=follower_count)
 
         return Result.ok(None)
