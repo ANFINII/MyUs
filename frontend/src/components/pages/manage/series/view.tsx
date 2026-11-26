@@ -36,7 +36,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
   const queryClient = useQueryClient()
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isDeleteModal, setIsDeleteModal] = useState<boolean>(false)
   const [mediaType, setMediaType] = useState<MediaType>(MediaType.Video)
@@ -116,7 +116,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
   )
 
   return (
-    <Main title="Series" type="table" toast={toast} isFooter={false} button={button}>
+    <Main title="Series" type="table" isFooter={false} button={button}>
       <ManageTable
         table={{ datas: data.items, columns, rowKey: (s) => s.ulid }}
         selection={{ keys: selectedKeys, onChange: setSelectedKeys }}

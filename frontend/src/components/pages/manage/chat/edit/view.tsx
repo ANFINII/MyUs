@@ -44,7 +44,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const [isSale, setIsSale] = useState<boolean>(!!data.product)
 
   const [values, setValues] = useState<ChatUpdateIn>({
@@ -101,7 +101,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   )
 
   return (
-    <Main title="Chat" type="table" size="l" toast={toast} isFooter={false} button={button}>
+    <Main title="Chat" type="table" size="l" isFooter={false} button={button}>
       <form method="POST" action="">
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.publish} onClick={handlePublish} />

@@ -38,7 +38,7 @@ export default function ManageVideos(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const { loading, handleLoading } = useLoading()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
   const { formatDatetime } = useDatetime()
   const [isModal, setIsModal] = useState<boolean>(false)
@@ -166,7 +166,7 @@ export default function ManageVideos(props: Props): React.JSX.Element {
   )
 
   return (
-    <Main title="Video" type="table" toast={toast} isFooter={false} button={button}>
+    <Main title="Video" type="table" isFooter={false} button={button}>
       <ManageTable
         table={{ datas: items, columns, rowKey: (v) => v.ulid }}
         selection={{ keys: selectedKeys, onChange: setSelectedKeys }}

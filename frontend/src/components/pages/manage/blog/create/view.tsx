@@ -46,7 +46,7 @@ export default function BlogCreate(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isSale, setIsSale] = useState<boolean>(false)
   const [values, setValues] = useState<BlogIn>({ ...initBlog, channelUlid, publishAt: datetimeISO() })
@@ -100,7 +100,7 @@ export default function BlogCreate(props: Props): React.JSX.Element {
   )
 
   return (
-    <Main title="Blog" type="table" size="l" toast={toast} isFooter={false} button={button}>
+    <Main title="Blog" type="table" size="l" isFooter={false} button={button}>
       <form method="POST" action="">
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.publish} onClick={handlePublish} />

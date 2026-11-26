@@ -14,7 +14,6 @@ import ButtonClose from 'components/parts/Button/Close'
 import IconBell from 'components/parts/Icon/Bell'
 import IconCircle from 'components/parts/Icon/Circle'
 import NavItem from 'components/parts/NavItem'
-import Toast from 'components/parts/Toast'
 import style from './DropMenu.module.scss'
 
 interface Props {
@@ -39,7 +38,7 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
   const router = useRouter()
   const queryClient = useQueryClient()
   const { t } = useTranslation()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
 
   const updateNotifications = (update: (prev: NotificationOut) => NotificationOut): void => {
     queryClient.setQueryData<NotificationOut>(queryKeys.notification, (prev) => prev && update(prev))
@@ -95,57 +94,54 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
   }
 
   return (
-    <>
-      <nav className={cx(style.drop_menu, style.drop_menu_notice, open && style.active)}>
-        <ul>
-          <NavItem label={t('noticeMenu.setting')} icon={<IconBell size="1.5em" />} className={style.item} onClick={() => handleRouter('/setting/notification')} />
-          {notifications?.items?.map((notification) => {
-            const { ulid, typeName, userFrom, contentObject, isConfirmed } = notification
-            const { avatar, nickname } = userFrom
-            const { title, text, read } = contentObject
-            return (
-              <NavItem key={ulid}>
-                <div className={style.notice_item}>
-                  <div className={style.avatar}>
-                    <AvatarLink src={avatar} ulid={userFrom.ulid} title={nickname} size="s" />
-                    <IconCircle size="6" className={isConfirmed ? style.hidden : style.circle} />
-                  </div>
-                  <div className={style.anker} onClick={handleClick(notification)}>
-                    {mediaObjs.includes(typeName) && (
-                      <div className={style.content} title={t('noticeMenu.post', { nickname, title })}>
-                        {title}
-                      </div>
-                    )}
-                    {typeName === NotificationType.Follow && (
-                      <div className={style.content} title={t('noticeMenu.follow', { nickname })}>
-                        {t('noticeMenu.follow', { nickname })}
-                      </div>
-                    )}
-                    {typeName === NotificationType.Like && (
-                      <div className={style.content} title={t('noticeMenu.like', { text, nickname })}>
-                        {t('noticeMenu.like', { text, nickname })}
-                      </div>
-                    )}
-                    {typeName === NotificationType.Reply && (
-                      <div className={style.content} title={t('noticeMenu.reply', { nickname, text })}>
-                        {text}
-                      </div>
-                    )}
-                    {typeName === NotificationType.Views && <>{readNotification(read, title)}</>}
-                    {typeName === NotificationType.Extend && (
-                      <div className={style.content} title={t('noticeMenu.extend', { title })}>
-                        {t('noticeMenu.extend', { title })}
-                      </div>
-                    )}
-                  </div>
-                  <ButtonClose title={t('noticeMenu.close')} size="s" className={style.close} onClick={handleDelete(notification)} />
+    <nav className={cx(style.drop_menu, style.drop_menu_notice, open && style.active)}>
+      <ul>
+        <NavItem label={t('noticeMenu.setting')} icon={<IconBell size="1.5em" />} className={style.item} onClick={() => handleRouter('/setting/notification')} />
+        {notifications?.items?.map((notification) => {
+          const { ulid, typeName, userFrom, contentObject, isConfirmed } = notification
+          const { avatar, nickname } = userFrom
+          const { title, text, read } = contentObject
+          return (
+            <NavItem key={ulid}>
+              <div className={style.notice_item}>
+                <div className={style.avatar}>
+                  <AvatarLink src={avatar} ulid={userFrom.ulid} title={nickname} size="s" />
+                  <IconCircle size="6" className={isConfirmed ? style.hidden : style.circle} />
                 </div>
-              </NavItem>
-            )
-          })}
-        </ul>
-      </nav>
-      <Toast {...toast} />
-    </>
+                <div className={style.anker} onClick={handleClick(notification)}>
+                  {mediaObjs.includes(typeName) && (
+                    <div className={style.content} title={t('noticeMenu.post', { nickname, title })}>
+                      {title}
+                    </div>
+                  )}
+                  {typeName === NotificationType.Follow && (
+                    <div className={style.content} title={t('noticeMenu.follow', { nickname })}>
+                      {t('noticeMenu.follow', { nickname })}
+                    </div>
+                  )}
+                  {typeName === NotificationType.Like && (
+                    <div className={style.content} title={t('noticeMenu.like', { text, nickname })}>
+                      {t('noticeMenu.like', { text, nickname })}
+                    </div>
+                  )}
+                  {typeName === NotificationType.Reply && (
+                    <div className={style.content} title={t('noticeMenu.reply', { nickname, text })}>
+                      {text}
+                    </div>
+                  )}
+                  {typeName === NotificationType.Views && <>{readNotification(read, title)}</>}
+                  {typeName === NotificationType.Extend && (
+                    <div className={style.content} title={t('noticeMenu.extend', { title })}>
+                      {t('noticeMenu.extend', { title })}
+                    </div>
+                  )}
+                </div>
+                <ButtonClose title={t('noticeMenu.close')} size="s" className={style.close} onClick={handleDelete(notification)} />
+              </div>
+            </NavItem>
+          )
+        })}
+      </ul>
+    </nav>
   )
 }

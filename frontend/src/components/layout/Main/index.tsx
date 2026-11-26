@@ -1,11 +1,10 @@
 import { useTranslation } from 'react-i18next'
-import { ToastType, MetaType } from 'types/internal/common'
+import { MetaType } from 'types/internal/common'
 import { Search } from 'types/internal/media/output'
 import cx from 'utils/functions/cx'
 import { useUser } from 'components/hooks/useUser'
 import Footer from 'components/layout/Footer'
 import Meta from 'components/layout/Head/Meta'
-import Toast from 'components/parts/Toast'
 import style from './Main.module.scss'
 
 interface Props {
@@ -15,14 +14,13 @@ interface Props {
   type?: 'defalt' | 'table'
   size?: 's' | 'm' | 'l'
   search?: Search
-  toast?: ToastType
   isFooter?: boolean
   button?: React.ReactNode
   children: React.ReactNode
 }
 
 export default function Main(props: Props): React.JSX.Element {
-  const { title, metaTitle, meta, type = 'defalt', size, search, toast, isFooter = type === 'table', button, children } = props
+  const { title, metaTitle, meta, type = 'defalt', size, search, isFooter = type === 'table', button, children } = props
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -56,7 +54,6 @@ export default function Main(props: Props): React.JSX.Element {
           {isFooter && <Footer />}
         </>
       )}
-      <Toast {...toast} />
     </main>
   )
 }

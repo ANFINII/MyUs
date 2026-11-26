@@ -36,7 +36,7 @@ export default function ManageChats(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const { loading, handleLoading } = useLoading()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
   const { formatDate, formatDatetime } = useDatetime()
   const [isModal, setIsModal] = useState<boolean>(false)
@@ -169,7 +169,7 @@ export default function ManageChats(props: Props): React.JSX.Element {
   )
 
   return (
-    <Main title="Chat" type="table" toast={toast} isFooter={false} button={button}>
+    <Main title="Chat" type="table" isFooter={false} button={button}>
       <ManageTable
         table={{ datas: items, columns, rowKey: (c) => c.ulid }}
         selection={{ keys: selectedKeys, onChange: setSelectedKeys }}

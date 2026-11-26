@@ -37,7 +37,7 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
   const { updateUser } = useUser()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const { message, setMessage, handleError } = useApiError({ handleToast })
   const [avatarFile, setAvatarFile] = useState<File>()
   const [avatarPreview, setAvatarPreview] = useState<string>()
@@ -95,7 +95,7 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
   )
 
   return (
-    <Main title={t('setting.profile.title')} type="table" size="l" toast={toast} button={button}>
+    <Main title={t('setting.profile.title')} type="table" size="l" button={button}>
       {message && (
         <Alert type="error" isPlain className="mb_8">{message}</Alert>
       )}

@@ -31,7 +31,7 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { updateUser } = useUser()
   const { loading, handleLoading } = useLoading()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const [values, setValues] = useState<UserCustomOut>(userCustom)
 
   const barColorOptions = Object.values(BarColor).map((color) => ({ value: color, label: t(`setting.custom.barColors.${color}`), color: barColorMap[color] }))
@@ -64,7 +64,7 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
   )
 
   return (
-    <Main title={t('setting.custom.title')} type="table" size="l" toast={toast} button={button}>
+    <Main title={t('setting.custom.title')} type="table" size="l" button={button}>
       <Table>
         <TableRow isIndent label={t('setting.custom.title')}>
           {t('setting.custom.description')}

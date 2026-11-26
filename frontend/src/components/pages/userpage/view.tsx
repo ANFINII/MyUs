@@ -53,7 +53,7 @@ export default function Userpage(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t, i18n } = useTranslation()
   const { user } = useUser()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const search = useSearch(mediaCount(media))
   const [isBioView, setIsBioView] = useState<boolean>(false)
   const [isDescriptionView, setIsDescriptionView] = useState<boolean>(false)
@@ -122,7 +122,7 @@ export default function Userpage(props: Props): React.JSX.Element {
   }
 
   return (
-    <Main metaTitle={`${nickname} - MyUs`} search={tabSearch[selectedTab]} toast={toast}>
+    <Main metaTitle={`${nickname} - MyUs`} search={tabSearch[selectedTab]}>
       <div className={style.userpage}>
         <figure className={style.banner}>
           <ExImage src={banner} title={nickname} />

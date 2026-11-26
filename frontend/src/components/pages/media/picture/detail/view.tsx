@@ -30,7 +30,7 @@ export default function PictureDetail(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
   const { user } = useUser()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const [index, setIndex] = useState<number>(0)
 
@@ -54,7 +54,7 @@ export default function PictureDetail(props: Props): React.JSX.Element {
   }
 
   return (
-    <Main metaTitle="Picture" toast={toast}>
+    <Main metaTitle="Picture">
       <MediaDetail publish={publish}>
         <div className={style.viewer} onContextMenu={handleProtect} onDragStart={handleProtect}>
           <ImageViewer pages={pages} isFillScreen onPage={setIndex} />

@@ -23,13 +23,13 @@ export default function BlogDetail(props: Props): React.JSX.Element {
   const { publish, richtext, paidText, product, isPurchased, isPromotion, ...other } = detail
 
   const { t } = useTranslation()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
 
   const isLocked = !!product && paidText === '' && !isPurchased
   const article = buildToc(richtext, paidText)
 
   return (
-    <Main metaTitle="Blog" toast={toast}>
+    <Main metaTitle="Blog">
       <MediaDetail publish={publish}>
         <div className={style.media_detail}>
           <div className={style.main}>

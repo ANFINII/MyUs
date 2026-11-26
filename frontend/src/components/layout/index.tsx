@@ -1,7 +1,9 @@
 import { usePageLoading } from 'components/hooks/usePageLoading'
+import { useToast } from 'components/hooks/useToast'
 import Header from 'components/layout/Header'
 import SearchTagBar from 'components/layout/SearchTagBar'
 import SideBar from 'components/layout/SideBar'
+import Toast from 'components/parts/Toast'
 import MiniPlayer from 'components/widgets/MiniPlayer'
 import style from './Layout.module.scss'
 
@@ -13,6 +15,7 @@ export default function Layout(props: Props): React.JSX.Element {
   const { children } = props
 
   const { loading } = usePageLoading()
+  const { toast } = useToast()
 
   return (
     <div className={style.layout}>
@@ -21,6 +24,7 @@ export default function Layout(props: Props): React.JSX.Element {
       <SearchTagBar />
       {children}
       <MiniPlayer />
+      <Toast {...toast} />
     </div>
   )
 }

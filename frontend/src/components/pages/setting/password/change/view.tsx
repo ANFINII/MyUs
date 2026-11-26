@@ -19,7 +19,7 @@ export default function PasswordChange(): React.JSX.Element {
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const [values, setValues] = useState<PasswordChangeIn>({ oldPassword: '', password1: '', password2: '' })
 
   const handleBack = () => router.push('/setting/profile')
@@ -44,7 +44,7 @@ export default function PasswordChange(): React.JSX.Element {
   }
 
   return (
-    <Main title={t('setting.password.title')} size="s" toast={toast} isFooter>
+    <Main title={t('setting.password.title')} size="s" isFooter>
       <article className={style.article_pass}>
         <form method="POST" action="" className={style.form_account}>
           <VStack gap="8">

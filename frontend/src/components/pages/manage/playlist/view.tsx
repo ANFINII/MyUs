@@ -37,7 +37,7 @@ export default function Playlists(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { formatDatetime } = useDatetime()
   const { loading, handleLoading } = useLoading()
-  const { toast, handleToast } = useToast()
+  const { handleToast } = useToast()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isDeleteModal, setIsDeleteModal] = useState<boolean>(false)
   const [isPublish, setIsPublish] = useState<boolean>(false)
@@ -153,7 +153,7 @@ export default function Playlists(props: Props): React.JSX.Element {
   )
 
   return (
-    <Main title="Playlist" type="table" toast={toast} isFooter={false} button={button}>
+    <Main title="Playlist" type="table" isFooter={false} button={button}>
       <ManageTable
         table={{ datas: items, columns, rowKey: (p) => p.ulid }}
         selection={{ keys: selectedKeys, onChange: setSelectedKeys }}
