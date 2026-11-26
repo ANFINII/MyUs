@@ -17,7 +17,7 @@ class Notification(models.Model):
     object_type = models.CharField(max_length=7)
     confirmed   = models.ManyToManyField(User, related_name="confirmed", blank=True)
     deleted     = models.ManyToManyField(User, related_name="deleted", blank=True)
-    created_at     = models.DateTimeField(auto_now_add=True)
+    created_at  = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return str(self.type_name)

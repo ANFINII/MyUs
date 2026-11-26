@@ -30,8 +30,8 @@ class Video(models.Model, MediaModel):
     read          = models.IntegerField(default=0)
     is_published  = models.BooleanField()
     published_at  = models.DateTimeField()
-    created_at       = models.DateTimeField(auto_now_add=True)
-    updated_at       = models.DateTimeField(auto_now=True)
+    created_at    = models.DateTimeField(auto_now_add=True)
+    updated_at    = models.DateTimeField(auto_now=True)
 
     class Meta:
         db_table = "video"
@@ -62,8 +62,8 @@ class Audio(models.Model, MediaModel):
     read          = models.IntegerField(default=0)
     is_published  = models.BooleanField()
     published_at  = models.DateTimeField()
-    created_at       = models.DateTimeField(auto_now_add=True)
-    updated_at       = models.DateTimeField(auto_now=True)
+    created_at    = models.DateTimeField(auto_now_add=True)
+    updated_at    = models.DateTimeField(auto_now=True)
 
     class Meta:
         db_table = "audio"
@@ -108,8 +108,8 @@ class Blog(models.Model, MediaModel):
     is_published = models.BooleanField()
     published_at = models.DateTimeField()
     is_promotion = models.BooleanField()
-    created_at      = models.DateTimeField(auto_now_add=True)
-    updated_at      = models.DateTimeField(auto_now=True)
+    created_at   = models.DateTimeField(auto_now_add=True)
+    updated_at   = models.DateTimeField(auto_now=True)
 
     class Meta:
         db_table = "blog"
@@ -136,8 +136,8 @@ class Comic(models.Model, MediaModel):
     read         = models.IntegerField(default=0)
     is_published = models.BooleanField()
     published_at = models.DateTimeField()
-    created_at      = models.DateTimeField(auto_now_add=True)
-    updated_at      = models.DateTimeField(auto_now=True)
+    created_at   = models.DateTimeField(auto_now_add=True)
+    updated_at   = models.DateTimeField(auto_now=True)
 
     class Meta:
         db_table = "comic"
@@ -150,9 +150,9 @@ class Comic(models.Model, MediaModel):
 
 class ComicPage(models.Model):
     """ComicPage"""
-    id    = models.BigAutoField(primary_key=True)
-    comic = models.ForeignKey(Comic, on_delete=models.CASCADE, related_name="comic")
-    image = models.ImageField(upload_to=comic_upload, storage=comic_storage, max_length=255, blank=True)
+    id       = models.BigAutoField(primary_key=True)
+    comic    = models.ForeignKey(Comic, on_delete=models.CASCADE, related_name="comic")
+    image    = models.ImageField(upload_to=comic_upload, storage=comic_storage, max_length=255, blank=True)
     sequence = models.IntegerField()
 
     class Meta:
@@ -179,8 +179,8 @@ class Picture(models.Model, MediaModel):
     read          = models.IntegerField(default=0)
     is_published  = models.BooleanField()
     published_at  = models.DateTimeField()
-    created_at       = models.DateTimeField(auto_now_add=True)
-    updated_at       = models.DateTimeField(auto_now=True)
+    created_at    = models.DateTimeField(auto_now_add=True)
+    updated_at    = models.DateTimeField(auto_now=True)
 
     class Meta:
         db_table = "picture"
@@ -225,8 +225,8 @@ class Chat(models.Model):
     sale_period  = models.DateField(blank=True, null=True)
     is_published = models.BooleanField()
     published_at = models.DateTimeField()
-    created_at      = models.DateTimeField(auto_now_add=True)
-    updated_at      = models.DateTimeField(auto_now=True)
+    created_at   = models.DateTimeField(auto_now_add=True)
+    updated_at   = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return self.title
