@@ -22,8 +22,8 @@ class AdvertiseUpdateDTO:
     title: str
     url: str
     content: str
-    is_published: bool
     regions: list[Region]
+    is_published: bool
     period: date | None
 
 

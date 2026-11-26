@@ -19,8 +19,8 @@ export interface AdvertiseUpdateIn {
   title: string
   url: string
   content: string
-  isPublished: boolean
   regions: Region[]
+  isPublished: boolean
   period?: string
   image?: File
   video?: File
@@ -39,12 +39,12 @@ export interface Advertise {
   status: AdvertiseStatus
   format: AdvertiseFormat
   weeks: number
+  price: Money
+  regions: Region[]
   isPublished: boolean
+  period?: string
   createdAt: Date
   updatedAt: Date
-  regions: Region[]
-  price: Money
-  period?: string
   author: Author | null
 }
 
