@@ -1,12 +1,12 @@
 from typing import assert_never
 from django_ulid.models import ulid
 from django.db.models import Model
-from myus.db.models.hashtag import HashTag, VideoHashtag, AudioHashtag, BlogHashtag, ComicHashtag, PictureHashtag, ChatHashtag
+from myus.db.models.hashtag import Hashtag, VideoHashtag, AudioHashtag, BlogHashtag, ComicHashtag, PictureHashtag, ChatHashtag
 from myus.domain.hashtag.data import HashtagData
 from myus.utils.enum.media import MediaType
 
 
-def convert_data(obj: HashTag) -> HashtagData:
+def convert_data(obj: Hashtag) -> HashtagData:
     return HashtagData(
         id=obj.id,
         ulid=obj.ulid,
@@ -14,8 +14,8 @@ def convert_data(obj: HashTag) -> HashtagData:
     )
 
 
-def marshal_data(data: HashtagData) -> HashTag:
-    return HashTag(
+def marshal_data(data: HashtagData) -> Hashtag:
+    return Hashtag(
         id=data.id if data.id != 0 else None,
         ulid=data.ulid if data.ulid else ulid.new(),
         name=data.name,

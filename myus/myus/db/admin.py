@@ -7,7 +7,7 @@ from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.db.models import Count
 from .models import Notification, AccessLog, Comment, Message, Follow, Advertise, ComicPage
-from .models import User, Profile, Mypage, SearchTag, HashTag, Category, NgWord, UserNotification, UserCustom
+from .models import User, UserProfile, UserMypage, UserCustom, UserNotification, SearchTag, Hashtag, Category, NgWord
 from .models import Video, Audio, Blog, Comic, Picture, Chat
 
 
@@ -42,8 +42,8 @@ admin.site.unregister(Group)
 admin.site.disable_action("delete_selected")
 
 
-class ProfileInline(admin.StackedInline):
-    model = Profile
+class UserProfileInline(admin.StackedInline):
+    model = UserProfile
     readonly_fields = ("country",)
     verbose_name = "プロファイル情報"
 
@@ -51,8 +51,8 @@ class ProfileInline(admin.StackedInline):
         return False
 
 
-class MypageInline(admin.StackedInline):
-    model = Mypage
+class UserMypageInline(admin.StackedInline):
+    model = UserMypage
     readonly_fields = ("follower_count", "following_count", "measurement_id")
     verbose_name = "マイページ情報"
 
@@ -124,7 +124,7 @@ class UserAdmin(ImportExportModelAdmin):
     search_fields = ("email", "username", "nickname")
     ordering = ("id",)
     readonly_fields = ("last_login", "date_joined")
-    inlines = [ProfileInline, MypageInline, UserCustomInline, UserNotificationInline, SearchTagInline]
+    inlines = [UserProfileInline, UserMypageInline, UserCustomInline, UserNotificationInline, SearchTagInline]
 
     # 詳細画面
     fieldsets = [
@@ -166,8 +166,8 @@ class SearchTagAdmin(ImportExportModelAdmin):
         super(SearchTagAdmin, self).save_model(request, obj, form, change)
 
 
-@admin.register(HashTag)
-class HashTagAdmin(ImportExportModelAdmin):
+@admin.register(Hashtag)
+class HashtagAdmin(ImportExportModelAdmin):
     list_display = ("id", "ulid", "name")
     list_editable = ("name",)
     search_fields = ("ulid", "name")

@@ -1,7 +1,7 @@
 from django.db import transaction
 from django.db.models import Q
 from django.db.models.query import QuerySet
-from myus.db.models.hashtag import HashTag
+from myus.db.models.hashtag import Hashtag
 from myus.domain.hashtag.data import HashtagData
 from myus.domain.hashtag.interface import FilterOption, HashtagInterface, PageOption, SortOption
 from myus.domain.hashtag.validation import validate, validate_count
@@ -12,8 +12,8 @@ from ..common import page_queryset, sort_ids
 
 
 class HashtagRepository(HashtagInterface):
-    def queryset(self) -> QuerySet[HashTag]:
-        return HashTag.objects.all()
+    def queryset(self) -> QuerySet[Hashtag]:
+        return Hashtag.objects.all()
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
@@ -25,7 +25,7 @@ class HashtagRepository(HashtagInterface):
 
         field_name = sort.sort_type.name.lower()
         order_by_key = field_name if sort.is_asc else f"-{field_name}"
-        qs = HashTag.objects.filter(*q_list).order_by(order_by_key)
+        qs = Hashtag.objects.filter(*q_list).order_by(order_by_key)
         qs = page_queryset(qs, page)
 
         return Result.ok(list(qs.values_list("id", flat=True)))
@@ -46,7 +46,7 @@ class HashtagRepository(HashtagInterface):
                 hashtag_ids: list[int] = []
             else:
                 names = [o.name for o in objs]
-                existing_map = {h.name: h.id for h in HashTag.objects.filter(name__in=names)}
+                existing_map = {h.name: h.id for h in Hashtag.objects.filter(name__in=names)}
                 errors = [ret.err_value.message for ret in [validate_count(objs)] if ret.is_err]
                 errors += [ret.err_value.message for obj in objs if obj.name not in existing_map and (ret := validate(obj)).is_err]
                 if len(errors) > 0:

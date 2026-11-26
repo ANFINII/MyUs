@@ -64,12 +64,12 @@ class User(AbstractBaseUser):
         verbose_name_plural = "001 User"
 
 
-class Profile(models.Model):
-    """Profile"""
+class UserProfile(models.Model):
+    """UserProfile"""
     id           = models.BigAutoField(primary_key=True)
     message      = "電話番号は090-1234-5678の形式で入力する必要があります。最大15桁まで入力できます"
     phone_no     = RegexValidator(regex=r"\d{2,4}-?\d{2,4}-?\d{3,4}", message=message)
-    user         = models.OneToOneField(User, on_delete=models.CASCADE)
+    user         = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile")
     last_name    = models.CharField(max_length=50)
     first_name   = models.CharField(max_length=50)
     birthday     = models.DateField()
@@ -86,11 +86,11 @@ class Profile(models.Model):
         verbose_name_plural = "001 Profile"
 
 
-class Mypage(models.Model):
-    """Mypage"""
+class UserMypage(models.Model):
+    """UserMypage"""
     img             = "../static/img/MyUs_banner.png"
     id              = models.BigAutoField(primary_key=True)
-    user            = models.OneToOneField(User, on_delete=models.CASCADE)
+    user            = models.OneToOneField(User, on_delete=models.CASCADE, related_name="mypage")
     banner          = models.ImageField(upload_to=avatar_upload, max_length=255, default=img, blank=True)
     email           = models.EmailField(max_length=255, blank=True)
     bio             = models.TextField()

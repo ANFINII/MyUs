@@ -2,7 +2,7 @@ from typing import assert_never
 from django_ulid.models import ulid
 from django.contrib.auth.hashers import make_password
 from myus.db.models.media import Video, Audio, Blog, Comic, Picture, Chat
-from myus.db.models.user import Mypage, Profile, User, UserCustom, UserNotification, UserPlan
+from myus.db.models.user import User, UserProfile, UserMypage, UserCustom, UserNotification, UserPlan
 from myus.domain.user.data import MypageData, ProfileData, UserAllData, UserCustomData, UserData, UserNotificationData, UserPlanData
 from myus.utils.enum.i18n import Country
 from myus.utils.enum.media import MediaType
@@ -10,8 +10,8 @@ from myus.utils.enum.user import BarColor, PlayerColor
 
 
 def convert_data(user: User) -> UserAllData:
-    assert hasattr(user, "profile"), "Profile is required"
-    assert hasattr(user, "mypage"), "Mypage is required"
+    assert hasattr(user, "profile"), "UserProfile is required"
+    assert hasattr(user, "mypage"), "UserMypage is required"
     assert hasattr(user, "custom"), "Custom is required"
     assert hasattr(user, "notification"), "Notification is required"
     assert hasattr(user, "user_plan"), "User plan is required"
@@ -41,7 +41,7 @@ def user_data(user: User) -> UserData:
     )
 
 
-def profile_data(profile: Profile) -> ProfileData:
+def profile_data(profile: UserProfile) -> ProfileData:
     return ProfileData(
         last_name=profile.last_name,
         first_name=profile.first_name,
@@ -56,7 +56,7 @@ def profile_data(profile: Profile) -> ProfileData:
     )
 
 
-def mypage_data(mypage: Mypage) -> MypageData:
+def mypage_data(mypage: UserMypage) -> MypageData:
     return MypageData(
         banner=mypage.banner.name or "",
         email=mypage.email,
@@ -112,9 +112,9 @@ def marshal_user_data(data: UserData) -> User:
     )
 
 
-def marshal_profile_data(user: User, data: UserAllData) -> Profile:
+def marshal_profile_data(user: User, data: UserAllData) -> UserProfile:
     profile = data.profile
-    return Profile(
+    return UserProfile(
         user=user,
         last_name=profile.last_name,
         first_name=profile.first_name,
@@ -129,9 +129,9 @@ def marshal_profile_data(user: User, data: UserAllData) -> Profile:
     )
 
 
-def marshal_mypage_data(user: User, data: UserAllData) -> Mypage:
+def marshal_mypage_data(user: User, data: UserAllData) -> UserMypage:
     mypage = data.mypage
-    return Mypage(
+    return UserMypage(
         user=user,
         banner=mypage.banner,
         email=mypage.email,

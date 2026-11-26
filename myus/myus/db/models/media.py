@@ -7,7 +7,7 @@ from myus.utils.enum.media import EncodeStatus
 from myus.utils.functions.file import audio_upload, comic_storage, comic_upload, hires_upload, image_upload, picture_storage, private_storage, video_upload
 from .base import MediaModel
 from .channel import Channel
-from .hashtag import HashTag, VideoHashtag, AudioHashtag, BlogHashtag, ComicHashtag, PictureHashtag, ChatHashtag
+from .hashtag import Hashtag, VideoHashtag, AudioHashtag, BlogHashtag, ComicHashtag, PictureHashtag, ChatHashtag
 from .master import Category
 from .user import User
 
@@ -26,7 +26,7 @@ class Video(models.Model, MediaModel):
     encode_status = models.CharField(max_length=10, choices=ENCODE_STATUS_CHOICES, default=EncodeStatus.ENCODING)
     is_advertise  = models.BooleanField()
     category      = models.ManyToManyField(Category, blank=True)
-    hashtag       = models.ManyToManyField(HashTag, through=VideoHashtag, blank=True)
+    hashtag       = models.ManyToManyField(Hashtag, through=VideoHashtag, blank=True)
     like          = models.ManyToManyField(User, related_name="video_like", blank=True)
     read          = models.IntegerField(default=0)
     publish       = models.BooleanField(default=True)
@@ -58,7 +58,7 @@ class Audio(models.Model, MediaModel):
     gain          = models.FloatField(default=0)
     encode_status = models.CharField(max_length=10, choices=ENCODE_STATUS_CHOICES)
     category      = models.ManyToManyField(Category, blank=True)
-    hashtag       = models.ManyToManyField(HashTag, through=AudioHashtag, blank=True)
+    hashtag       = models.ManyToManyField(Hashtag, through=AudioHashtag, blank=True)
     like          = models.ManyToManyField(User, related_name="audio_like", blank=True)
     read          = models.IntegerField(default=0)
     publish       = models.BooleanField(default=True)
@@ -103,7 +103,7 @@ class Blog(models.Model, MediaModel):
     paid_text    = models.TextField(blank=True)
     image        = models.ImageField(upload_to=image_upload, max_length=255, blank=True)
     category     = models.ManyToManyField(Category, blank=True)
-    hashtag      = models.ManyToManyField(HashTag, through=BlogHashtag, blank=True)
+    hashtag      = models.ManyToManyField(Hashtag, through=BlogHashtag, blank=True)
     like         = models.ManyToManyField(User, related_name="blog_like", blank=True)
     read         = models.IntegerField(default=0)
     publish      = models.BooleanField(default=True)
@@ -132,7 +132,7 @@ class Comic(models.Model, MediaModel):
     image      = models.ImageField(upload_to=image_upload, max_length=255, blank=True)
     free_pages = models.IntegerField()
     category   = models.ManyToManyField(Category, blank=True)
-    hashtag    = models.ManyToManyField(HashTag, through=ComicHashtag, blank=True)
+    hashtag    = models.ManyToManyField(Hashtag, through=ComicHashtag, blank=True)
     like       = models.ManyToManyField(User, related_name="comic_like", blank=True)
     read       = models.IntegerField(default=0)
     publish    = models.BooleanField(default=True)
@@ -175,7 +175,7 @@ class Picture(models.Model, MediaModel):
     image         = models.ImageField(upload_to=image_upload, max_length=255, blank=True)
     is_commercial = models.BooleanField()
     category      = models.ManyToManyField(Category, blank=True)
-    hashtag       = models.ManyToManyField(HashTag, through=PictureHashtag, blank=True)
+    hashtag       = models.ManyToManyField(Hashtag, through=PictureHashtag, blank=True)
     like          = models.ManyToManyField(User, related_name="picture_like", blank=True)
     read          = models.IntegerField(default=0)
     publish       = models.BooleanField(default=True)
@@ -219,7 +219,7 @@ class Chat(models.Model):
     title       = models.CharField(max_length=100)
     content     = models.TextField()
     category    = models.ManyToManyField(Category, blank=True)
-    hashtag     = models.ManyToManyField(HashTag, through=ChatHashtag, blank=True)
+    hashtag     = models.ManyToManyField(Hashtag, through=ChatHashtag, blank=True)
     like        = models.ManyToManyField(User, related_name="chat_like", blank=True)
     read        = models.IntegerField(default=0)
     period      = models.DateField(blank=True, null=True)
