@@ -12,22 +12,31 @@ type MediaItem = Video | Audio | Blog | Comic | Picture
 const isAudioMedia = (media: MediaItem): media is Audio => 'audio' in media
 
 interface Props {
-  ulid: string
   list: Video[] | Audio[] | Blog[] | Comic[] | Picture[]
   series: MediaSeries<MediaItem>
   mediaPath: MediaPath
+  ulid: string
   userUlid: string
-  channelUlid: string
-  channelName: string
+  channel: {
+    ulid: string
+    name: string
+  }
 }
 
 export default function MediaDetailRight(props: Props): React.JSX.Element {
-  const { ulid, list, series, mediaPath, userUlid, channelUlid, channelName } = props
+  const { list, series, mediaPath, ulid, userUlid, channel } = props
 
   return (
     <div className={style.media_detail_right}>
-      <Advertise userUlid={userUlid} channelName={channelName} isLarge isVideoOnly={mediaPath === MediaPath.Video} isAutoPlay={mediaPath !== MediaPath.Video} className={style.advertise} />
-      <MediaDetailSeries series={series} ulid={ulid} mediaPath={mediaPath} userUlid={userUlid} channelUlid={channelUlid} className={style.series} />
+      <Advertise
+        userUlid={userUlid}
+        channelName={channel.name}
+        isLarge
+        isVideoOnly={mediaPath === MediaPath.Video}
+        isAutoPlay={mediaPath !== MediaPath.Video}
+        className={style.advertise}
+      />
+      <MediaDetailSeries series={series} mediaPath={mediaPath} ulid={ulid} userUlid={userUlid} channelUlid={channel.ulid} className={style.series} />
       <VStack gap="4" className={style.list}>
         {list.map((media) =>
           isAudioMedia(media) ? (

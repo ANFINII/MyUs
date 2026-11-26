@@ -13,15 +13,15 @@ const thumbnail = (item: MediaItem): string => ('image' in item && item.image) |
 
 interface Props {
   series: MediaSeries<MediaItem>
-  ulid: string
   mediaPath: MediaPath
+  ulid: string
   userUlid: string
   channelUlid: string
   className?: string
 }
 
 export default function MediaDetailSeries(props: Props): React.JSX.Element {
-  const { series, ulid, mediaPath, userUlid, channelUlid, className } = props
+  const { series, mediaPath, ulid, userUlid, channelUlid, className } = props
   const { title, items } = series
 
   const { t } = useTranslation()
