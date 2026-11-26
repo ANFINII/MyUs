@@ -48,7 +48,7 @@ import {
   userPageAdvertisesQuery,
   userPageMediaQuery,
   userPagePlaylistsQuery,
-  userPageSeriesQuery,
+  userPageSeriesListQuery,
   userPageQuery,
   userQuery,
   videoQuery,
@@ -152,7 +152,7 @@ export const userPageLoader = ({ queryClient, params, search }: PageLoad<{ ulid:
   const series = userPage
     .then((data) => {
       const channelUlid = selectChannelUlid(data.channels, search.channel)
-      return channelUlid ? queryClient.query(userPageSeriesQuery(params.ulid, channelUlid)) : undefined
+      return channelUlid ? queryClient.query(userPageSeriesListQuery(params.ulid, channelUlid)) : undefined
     })
     .catch(noop)
   const playlists = queryClient.query(userPagePlaylistsQuery(params.ulid)).catch(noop)

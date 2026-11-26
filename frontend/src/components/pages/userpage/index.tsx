@@ -1,5 +1,5 @@
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query'
-import { userPageAdvertisesQuery, userPageMediaQuery, userPagePlaylistsQuery, userPageQuery, userPageSeriesQuery } from 'lib/query/options'
+import { userPageAdvertisesQuery, userPageMediaQuery, userPagePlaylistsQuery, userPageQuery, userPageSeriesListQuery } from 'lib/query/options'
 import { UserPageMedia } from 'types/internal/userpage'
 import { searchParams, selectChannelUlid } from 'utils/functions/common'
 import { useRouter } from 'components/hooks/useRouter'
@@ -15,7 +15,7 @@ export default function UserpagePage(): React.JSX.Element {
   const { data } = useSuspenseQuery(userPageQuery(ulid))
   const channelUlid = selectChannelUlid(data.channels, queryChannel)
   const media = useQuery({ ...userPageMediaQuery(ulid, channelUlid, params), enabled: channelUlid !== '' })
-  const series = useQuery({ ...userPageSeriesQuery(ulid, channelUlid), enabled: channelUlid !== '' })
+  const series = useQuery({ ...userPageSeriesListQuery(ulid, channelUlid), enabled: channelUlid !== '' })
   const playlists = useQuery(userPagePlaylistsQuery(ulid))
   const advertises = useQuery(userPageAdvertisesQuery(ulid, params))
 

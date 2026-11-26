@@ -14,7 +14,7 @@ from ..media._convert import get_media_repository
 
 
 @Result.shield_exception()
-def get_channel_series(channel_ulid: str) -> Result[list[ChannelSeriesDTO], FindError]:
+def get_series_list(channel_ulid: str) -> Result[list[ChannelSeriesDTO], FindError]:
     channel_ret = get_channel_data(channel_ulid)
     if channel_ret.is_err:
         return Result.err(channel_ret.err_value)
@@ -47,7 +47,7 @@ def get_channel_series(channel_ulid: str) -> Result[list[ChannelSeriesDTO], Find
 
 
 @Result.shield_exception()
-def get_channel_series_detail(ulid: str) -> Result[ChannelSeriesDetailDTO, FindError]:
+def get_series(ulid: str) -> Result[ChannelSeriesDetailDTO, FindError]:
     series_ret = get_series_list_data(FilterOption(ulid=ulid))
     if series_ret.is_err:
         return Result.err(series_ret.err_value)

@@ -2,7 +2,7 @@ from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
 from myus.usecase.dto.series import ChannelSeriesDetailDTO, ChannelSeriesItemDTO, SeriesCreateDTO, SeriesDetailDTO, SeriesItemDTO, SeriesUpdateDTO
-from myus.usecase.series.core import create_manage_series, get_channel_series, get_channel_series_detail, delete_manage_series, get_manage_series, get_manage_series_list, update_manage_series
+from myus.usecase.series.core import create_manage_series, get_series_list, get_series, delete_manage_series, get_manage_series, get_manage_series_list, update_manage_series
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from .auth import auth_check
@@ -18,10 +18,10 @@ class SeriesAPI:
 
     @staticmethod
     @router.get("/channel/{channel_ulid}", response={200: ChannelSeriesListOut, 400: ErrorOut, 500: ErrorOut})
-    def list_channel(request: HttpRequest, channel_ulid: str):
+    def list(request: HttpRequest, channel_ulid: str):
         log.info("request", channel_ulid=channel_ulid)
 
-        ret = get_channel_series(channel_ulid)
+        ret = get_series_list(channel_ulid)
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:
@@ -40,7 +40,7 @@ class SeriesAPI:
     def get(request: HttpRequest, ulid: str):
         log.info("request", ulid=ulid)
 
-        ret = get_channel_series_detail(ulid)
+        ret = get_series(ulid)
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:
