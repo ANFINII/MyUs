@@ -37,10 +37,10 @@ export default function ManageAudios(props: Props): React.JSX.Element {
   const router = useRouter()
   const queryClient = useQueryClient()
   const { t } = useTranslation()
+  const { formatDatetime } = useDatetime()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
-  const { formatDatetime } = useDatetime()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
 
