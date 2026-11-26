@@ -64,8 +64,8 @@ def get_replies(user_id: int, message_ulid: str) -> Result[list[MessageDTO], Acc
     data = [
         MessageDTO(
             ulid=m.ulid,
-            text=m.text,
             reply_count=m.reply_count,
+            text=m.text,
             created=m.created,
             updated=m.updated,
             author=author_map[m.author_id],
@@ -124,11 +124,10 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str) ->
         id=0,
         ulid="",
         author_id=user_id,
-        chat_id=chat_ids[0],
         parent_id=parent_id,
-        parent_ulid=parent_ulid,
-        text=text,
+        chat_id=chat_ids[0],
         reply_count=0,
+        text=text,
         created=datetime.min,
         updated=datetime.min,
     )
@@ -159,8 +158,8 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str) ->
 
     data = MessageDTO(
         ulid=message.ulid,
-        text=message.text,
         reply_count=0,
+        text=message.text,
         created=message.created,
         updated=message.updated,
         author=author,

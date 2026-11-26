@@ -2,8 +2,8 @@ import { Author } from 'types/internal/user'
 
 export interface Message {
   ulid: string
-  text: string
   replyCount: number
+  text: string
   created: Date
   updated: Date
   author: Author

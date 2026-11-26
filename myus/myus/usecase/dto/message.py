@@ -6,8 +6,8 @@ from .user import AuthorDTO
 @dataclass(frozen=True, slots=True)
 class MessageDTO:
     ulid: str
-    text: str
     reply_count: int
+    text: str
     created: datetime
     updated: datetime
     author: AuthorDTO
