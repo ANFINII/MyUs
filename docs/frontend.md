@@ -131,8 +131,8 @@ export default function Alert(props: Props): React.JSX.Element {
 
 ```tsx
 // よい例
-const [values, setValues] = useState<VideoIn>({ ...values, publishAt: datetimeHourISO() })
-<DatePicker value={datetimeLocal(values.publishAt)} minDate={dateLocal()} onChange={handlePublishAt} isTime />
+const [values, setValues] = useState<VideoIn>({ ...values, publishAt: datetimeISO('hour') })
+<DatePicker value={datetimeLocal(values.publishAt)} minDate={datetimeLocal('day')} onChange={handlePublishAt} isTime />
 
 // だめな例
 const [values, setValues] = useState<VideoIn>({ ...values, publishAt: datetimeISO() })
@@ -142,7 +142,7 @@ const [values, setValues] = useState<VideoIn>({ ...values, publishAt: datetimeIS
 
 ```tsx
 const isPublishAtPassed = new Date(publishAt) <= new Date()
-<DatePicker value={datetimeLocal(values.publishAt)} minDate={dateLocal()} disabled={isPublishAtPassed} onChange={handlePublishAt} isTime />
+<DatePicker value={datetimeLocal(values.publishAt)} minDate={datetimeLocal('day')} disabled={isPublishAtPassed} onChange={handlePublishAt} isTime />
 ```
 
 ## hooks の並び
