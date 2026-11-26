@@ -135,6 +135,7 @@
 
     h2 {
       flex-shrink: 0;
+      padding-bottom: 10px;
       font-size: 16px;
     }
   }
@@ -268,19 +269,16 @@
     .info_card {
       display: flex;
       flex-direction: column;
-      padding: 15px;
     }
 
-    .info_list {
-      div {
-        padding: 10px 15px;
-        margin: 0 -15px;
-      }
-    }
+    // .info_list {
+    //   div {
+    //     padding: 10px 15px;
+    //   }
+    // }
 
-    .info_description {
-      padding: 10px 15px 0;
-      margin: 0 -15px;
-    }
+    // .info_description {
+    //   padding: 10px 15px 0;
+    // }
   }
 }
