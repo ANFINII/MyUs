@@ -29,7 +29,7 @@ export default function ResetConfirm(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const { handleToast } = useToast()
-  const { message, setMessage, handleError } = useApiError({ handleToast })
+  const { message, setMessage, handleError } = useApiError({ onToast: handleToast })
   const [values, setValues] = useState<PasswordResetIn>({ token, password1: '', password2: '' })
 
   const handleBack = () => router.push('/account/login')

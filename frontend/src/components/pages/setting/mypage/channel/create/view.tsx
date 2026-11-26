@@ -29,7 +29,7 @@ export default function ChannelCreate(): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const { handleToast } = useToast()
-  const { message, handleError } = useApiError({ handleToast })
+  const { message, handleError } = useApiError({ onToast: handleToast })
   const [avatarFile, setAvatarFile] = useState<File>()
   const [avatarPreview, setAvatarPreview] = useState<string>()
   const [values, setValues] = useState<ChannelIn>(initChannel)

@@ -14,11 +14,11 @@ interface Props {
   count: number
   channel: Channel
   onSubscribe: (data: SubscribeOut) => void
-  handleToast: (content: string, isError: boolean) => void
+  onToast: (content: string, isError: boolean) => void
 }
 
 export default function SubscribeButton(props: Props): React.JSX.Element {
-  const { isSubscribe, disabled, count, channel, onSubscribe, handleToast } = props
+  const { isSubscribe, disabled, count, channel, onSubscribe, onToast } = props
 
   const { t } = useTranslation()
   const [isModal, setIsModal] = useState<boolean>(false)
@@ -28,13 +28,13 @@ export default function SubscribeButton(props: Props): React.JSX.Element {
   const handleSubscribe = async () => {
     const ret = await postSubscribeChannel({ channelUlid: channel.ulid, isSubscribe: !isSubscribe })
     if (ret.isErr()) {
-      handleToast(errorMessage(ret.error, FetchError.Post), true)
+      onToast(errorMessage(ret.error, FetchError.Post), true)
       return
     }
     const data = ret.value
     onSubscribe(data)
     if (isModal) handleModal()
-    handleToast(data.isSubscribe ? t('subscribe.subscribedToast') : t('subscribe.unsubscribedToast'), false)
+    onToast(data.isSubscribe ? t('subscribe.subscribedToast') : t('subscribe.unsubscribedToast'), false)
   }
 
   return (

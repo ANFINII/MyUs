@@ -26,7 +26,7 @@ export default function Login(): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const { handleToast } = useToast()
-  const { message, handleError } = useApiError({ handleToast })
+  const { message, handleError } = useApiError({ onToast: handleToast })
   const [values, setValues] = useState<LoginIn>({ username: '', password: '' })
 
   const handleProfile = () => router.push('/setting/profile')

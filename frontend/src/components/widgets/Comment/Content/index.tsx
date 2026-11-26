@@ -29,11 +29,11 @@ interface Props {
   comment: Comment
   user: UserMe
   setFormState: Dispatch<SetStateAction<MediaDetailState>>
-  handleToast: (content: string, isError: boolean) => void
+  onToast: (content: string, isError: boolean) => void
 }
 
 export default function CommentContent(props: Props): React.JSX.Element {
-  const { comment, user, setFormState, handleToast } = props
+  const { comment, user, setFormState, onToast } = props
   const { ulid, author, text } = comment
   const { isActive } = user
 
@@ -63,7 +63,7 @@ export default function CommentContent(props: Props): React.JSX.Element {
   const handleLike = async () => {
     const request: LikeCommentIn = { ulid }
     const ret = await postLikeComment(request)
-    if (ret.isErr()) return handleToast(FetchError.Post, true)
+    if (ret.isErr()) return onToast(FetchError.Post, true)
     const data = ret.value
     setIsLike(data.isLike)
     setLikeCount(data.likeCount)
@@ -84,7 +84,7 @@ export default function CommentContent(props: Props): React.JSX.Element {
     const ret = await postComment(request)
     if (ret.isErr()) {
       handleLoading(false)
-      handleToast(FetchError.Post, true)
+      onToast(FetchError.Post, true)
       return
     }
     setReplys([ret.value, ...replys])
@@ -97,7 +97,7 @@ export default function CommentContent(props: Props): React.JSX.Element {
     const text = commentText
     const ret = await putComment(ulid, { text })
     if (ret.isErr()) {
-      handleToast(FetchError.Put, true)
+      onToast(FetchError.Put, true)
       handleLoading(false)
       return
     }
@@ -111,7 +111,7 @@ export default function CommentContent(props: Props): React.JSX.Element {
     const ret = await deleteComment(ulid)
     if (ret.isErr()) {
       handleLoading(false)
-      handleToast(FetchError.Delete, true)
+      onToast(FetchError.Delete, true)
       return
     }
     handleLoading(false)
@@ -151,7 +151,7 @@ export default function CommentContent(props: Props): React.JSX.Element {
       {isThreadView && (
         <VStack gap="5" className={cx(replys.length > 0 && 'mt_10 ml_50')}>
           {replys.map((reply) => (
-            <CommentThread key={reply.ulid} reply={reply} user={user} setReplys={setReplys} handleToast={handleToast} />
+            <CommentThread key={reply.ulid} reply={reply} user={user} setReplys={setReplys} onToast={onToast} />
           ))}
         </VStack>
       )}

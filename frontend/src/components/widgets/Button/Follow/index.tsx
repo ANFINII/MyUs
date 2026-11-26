@@ -16,11 +16,11 @@ interface Props {
   nickname: string
   followerCount: number
   onFollow: (data: FollowOut) => void
-  handleToast: (content: string, isError: boolean) => void
+  onToast: (content: string, isError: boolean) => void
 }
 
 export default function FollowButton(props: Props): React.JSX.Element {
-  const { isFollow, disabled, ulid, avatar, nickname, followerCount, onFollow, handleToast } = props
+  const { isFollow, disabled, ulid, avatar, nickname, followerCount, onFollow, onToast } = props
 
   const { t } = useTranslation()
   const [isModal, setIsModal] = useState<boolean>(false)
@@ -30,7 +30,7 @@ export default function FollowButton(props: Props): React.JSX.Element {
   const handleFollow = async () => {
     const ret = await postFollow({ ulid, isFollow: !isFollow })
     if (ret.isErr()) {
-      handleToast(errorMessage(ret.error, FetchError.Post), true)
+      onToast(errorMessage(ret.error, FetchError.Post), true)
       return
     }
     onFollow(ret.value)

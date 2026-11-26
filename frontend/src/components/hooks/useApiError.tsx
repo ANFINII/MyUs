@@ -9,11 +9,11 @@ interface OutProps {
 }
 
 interface Props {
-  handleToast: (content: string, isError: boolean) => void
+  onToast: (content: string, isError: boolean) => void
 }
 
 export function useApiError(props: Props): OutProps {
-  const { handleToast } = props
+  const { onToast } = props
 
   const { t, i18n } = useTranslation()
   const [message, setMessage] = useState<string>('')
@@ -22,7 +22,7 @@ export function useApiError(props: Props): OutProps {
     if (errorMessage) {
       setMessage(isTranslationKey(i18n, errorMessage) ? t(errorMessage) : errorMessage)
     } else {
-      handleToast(content, true)
+      onToast(content, true)
     }
   }
   return { message, setMessage, handleError }

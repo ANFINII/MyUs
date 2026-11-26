@@ -23,7 +23,7 @@ export default function WithdrawalConfirm(): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const { handleToast } = useToast()
-  const { message, handleError } = useApiError({ handleToast })
+  const { message, handleError } = useApiError({ onToast: handleToast })
   const [values, setValues] = useState<WithdrawalIn>({ password: '' })
 
   const handleBack = () => router.push('/account/withdrawal')

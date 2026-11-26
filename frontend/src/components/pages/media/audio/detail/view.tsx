@@ -93,12 +93,12 @@ export default function AudioDetail(props: Props): React.JSX.Element {
           </section>
         )}
         {hires && product && !isOwner && !isPurchased && (
-          <Paywall title={t('media.audio.hiresTitle')} label={hiresLabel(hires)} notice={t('media.audio.hiresNotice')} product={product} handleToast={handleToast} />
+          <Paywall title={t('media.audio.hiresTitle')} label={hiresLabel(hires)} notice={t('media.audio.hiresNotice')} product={product} onToast={handleToast} />
         )}
         {lyric && (
           <Lyric lyric={lyric} currentTime={currentTime} isExpand={isLyricView} onSeek={handleSeek} onExpand={handleLyricView} />
         )}
-        <MediaDetailCommon media={{ mediaPath: MediaPath.Audio, ...other }} list={list} series={series} handleToast={handleToast} />
+        <MediaDetailCommon media={{ mediaPath: MediaPath.Audio, ...other }} list={list} series={series} onToast={handleToast} />
       </MediaDetail>
     </Main>
   )

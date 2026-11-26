@@ -38,7 +38,7 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const { handleToast } = useToast()
-  const { message, setMessage, handleError } = useApiError({ handleToast })
+  const { message, setMessage, handleError } = useApiError({ onToast: handleToast })
   const [avatarFile, setAvatarFile] = useState<File>()
   const [avatarPreview, setAvatarPreview] = useState<string>()
   const [values, setValues] = useState<ProfileOut>(profile)

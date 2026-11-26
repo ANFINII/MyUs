@@ -22,7 +22,7 @@ export default function SignupEmail(): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const { handleToast } = useToast()
-  const { message, handleError } = useApiError({ handleToast })
+  const { message, handleError } = useApiError({ onToast: handleToast })
   const [email, setEmail] = useState<string>('')
 
   const handleBack = () => router.push('/account/login')

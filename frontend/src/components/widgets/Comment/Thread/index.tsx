@@ -21,11 +21,11 @@ interface Props {
   reply: Reply
   user: UserMe
   setReplys: (value: SetStateAction<Reply[]>) => void
-  handleToast: (content: string, isError: boolean) => void
+  onToast: (content: string, isError: boolean) => void
 }
 
 export default function CommentThread(props: Props): React.JSX.Element {
-  const { reply, user, setReplys, handleToast } = props
+  const { reply, user, setReplys, onToast } = props
   const { ulid, author, text } = reply
   const { isActive } = user
 
@@ -47,7 +47,7 @@ export default function CommentThread(props: Props): React.JSX.Element {
   const handleLike = async () => {
     const request: LikeCommentIn = { ulid }
     const ret = await postLikeComment(request)
-    if (ret.isErr()) return handleToast(FetchError.Post, true)
+    if (ret.isErr()) return onToast(FetchError.Post, true)
     const data = ret.value
     setIsLike(data.isLike)
     setLikeCount(data.likeCount)
@@ -63,7 +63,7 @@ export default function CommentThread(props: Props): React.JSX.Element {
     const text = commentText
     const ret = await putComment(ulid, { text })
     if (ret.isErr()) {
-      handleToast(FetchError.Put, true)
+      onToast(FetchError.Put, true)
       handleLoading(false)
       return
     }
@@ -77,7 +77,7 @@ export default function CommentThread(props: Props): React.JSX.Element {
     const ret = await deleteComment(ulid)
     if (ret.isErr()) {
       handleLoading(false)
-      handleToast(FetchError.Delete, true)
+      onToast(FetchError.Delete, true)
       return
     }
     setReplys((prev) => prev.filter((c) => c.ulid !== ulid))
