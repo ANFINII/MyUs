@@ -17,7 +17,7 @@ def convert_data(obj: Comic) -> ComicData:
         pages=[p.image.name for p in obj.comic.all() if p.image.name],
         free_pages=obj.free_pages,
         view_count=obj.view_count,
-        like=obj.like_count,
+        like_count=obj.like_count,
         is_published=obj.is_published,
         published_at=obj.published_at,
         created_at=obj.created_at,

@@ -29,7 +29,7 @@ export interface Media {
   title: string
   content: string
   viewCount: number
-  like: number
+  likeCount: number
   isPublished: boolean
   publishedAt: Date
   createdAt: Date
@@ -42,7 +42,7 @@ export interface MediaDetail {
   title: string
   content: string
   viewCount: number
-  like: number
+  likeCount: number
   isPublished: boolean
   publishedAt: Date
   createdAt: Date

@@ -15,7 +15,7 @@ class BlogData:
     paid_text: str
     image: str
     view_count: int
-    like: int
+    like_count: int
     is_promotion: bool
     is_published: bool
     published_at: datetime

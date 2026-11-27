@@ -17,7 +17,7 @@ def convert_data(obj: Blog) -> BlogData:
         paid_text=obj.paid_text,
         image=obj.image.name or "",
         view_count=obj.view_count,
-        like=obj.like_count,
+        like_count=obj.like_count,
         is_promotion=obj.is_promotion,
         is_published=obj.is_published,
         published_at=obj.published_at,

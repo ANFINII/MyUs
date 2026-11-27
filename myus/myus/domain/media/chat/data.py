@@ -12,7 +12,7 @@ class ChatData:
     title: str
     content: str
     view_count: int
-    like: int
+    like_count: int
     ends_on: date | None
     sale_ends_on: date | None
     thread_count: int

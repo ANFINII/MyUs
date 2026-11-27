@@ -41,7 +41,7 @@ class MediaOut(BaseModel):
     title: str
     content: str
     view_count: int
-    like: int
+    like_count: int
     is_published: bool
     published_at: datetime
     created_at: datetime
@@ -54,7 +54,7 @@ class MediaDetailOut(BaseModel):
     title: str
     content: str
     view_count: int
-    like: int
+    like_count: int
     is_published: bool
     published_at: datetime
     created_at: datetime

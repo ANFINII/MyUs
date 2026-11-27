@@ -48,7 +48,7 @@ interface Props {
     title: string
     content: string
     viewCount: number
-    like: number
+    likeCount: number
     publishedAt: Date
     comments: Comment[]
     hashtags: Hashtag[]
@@ -65,7 +65,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
   const initFormState = {
     isLike: mediaUser.isLike,
     isSubscribe: mediaUser.isSubscribe,
-    likeCount: media.like,
+    likeCount: media.likeCount,
     subscribeCount: channel.count,
     text: '',
     comments: media.comments,

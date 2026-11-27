@@ -40,7 +40,7 @@ interface Props {
 
 export default function SectionContent(props: Props): React.JSX.Element {
   const { detail, series, subscribeCount, isContent, isContentExpand, isFollowDisable, isOwner, onLike, onSubscribe, onContentExpand, onHashtags, onClose } = props
-  const { ulid, title, content, viewCount, joined, thread, like, publishedAt, endsOn, expiresAt, channel, hashtags, mediaUser } = detail
+  const { ulid, title, content, viewCount, joined, thread, likeCount, publishedAt, endsOn, expiresAt, channel, hashtags, mediaUser } = detail
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -81,7 +81,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
                 <IconChat size="14" />
                 <span>{thread.toLocaleString()}</span>
               </HStack>
-              <CountLike isLike={mediaUser.isLike} disable={!user.isActive} size="14" count={like} onClick={onLike} />
+              <CountLike isLike={mediaUser.isLike} disable={!user.isActive} size="14" count={likeCount} onClick={onLike} />
             </HStack>
             <Hashtags hashtags={hashtags} mediaPath={MediaPath.Chat} mediaUlid={ulid} isOwner={isOwner} onUpdate={onHashtags} />
             <MediaRelation mediaPath={MediaPath.Chat} mediaUlid={ulid} isOwner={isOwner} />

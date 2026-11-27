@@ -20,7 +20,7 @@ def convert_data(obj: Video) -> VideoData:
         encode_status=EncodeStatus(obj.encode_status),
         is_advertise=obj.is_advertise,
         view_count=obj.view_count,
-        like=obj.like_count,
+        like_count=obj.like_count,
         is_published=obj.is_published,
         published_at=obj.published_at,
         created_at=obj.created_at,
