@@ -16,7 +16,7 @@ from myus.adapter.outbound.db.media.picture.repository import PictureRepository
 from myus.adapter.outbound.db.media.video.repository import VideoRepository
 from myus.adapter.outbound.db.view_log.repository import ViewLogRepository
 from myus.adapter.outbound.db.message.repository import MessageRepository
-from myus.adapter.outbound.db.message_reaction.repository import MessageReactionRepository
+from myus.adapter.outbound.db.message.reaction.repository import MessageReactionRepository
 from myus.adapter.outbound.db.ng_word.repository import NgWordRepository
 from myus.adapter.outbound.db.notification.repository import NotificationRepository
 from myus.adapter.outbound.db.payment.customer.repository import PaymentCustomerRepository
@@ -52,7 +52,7 @@ from myus.domain.media.picture.interface import PictureInterface
 from myus.domain.media.video.interface import VideoInterface
 from myus.domain.view_log.interface import ViewLogInterface
 from myus.domain.message.interface import MessageInterface
-from myus.domain.message_reaction.interface import MessageReactionInterface
+from myus.domain.message.reaction.interface import MessageReactionInterface
 from myus.domain.ng_word.interface import NgWordInterface
 from myus.domain.notification.interface import NotificationInterface
 from myus.domain.payment.customer.interface import PaymentCustomerInterface

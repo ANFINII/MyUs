@@ -1,5 +1,5 @@
 from myus.db.models.message import MessageReaction
-from myus.domain.message_reaction.data import MessageReactionData
+from myus.domain.message.reaction.data import MessageReactionData
 from myus.utils.enum.message import ReactionEmoji
 
 
