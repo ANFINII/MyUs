@@ -203,7 +203,7 @@ def create_ad_checkout(user_id: int, ad_ulid: str, locale: Locale) -> Result[Che
     ids = ids_ret.ok_value
     if len(ids) == 0:
         log.warning("not found", ad_ulid=ad_ulid, user_id=user_id)
-        return Result.err(NotFoundError("error.advertiseNotFound"))
+        return Result.err(NotFoundError("error.adNotFound"))
 
     objs_ret = repo.bulk_get(ids)
     if objs_ret.is_err:
@@ -213,7 +213,7 @@ def create_ad_checkout(user_id: int, ad_ulid: str, locale: Locale) -> Result[Che
     obj = objs[0]
     if obj.type != AdType.ALL or obj.status != AdStatus.PENDING:
         log.warning("not pending", ad_ulid=ad_ulid, type=obj.type.value, status=obj.status.value)
-        return Result.err(ValidationError("error.advertiseAlreadyPaid"))
+        return Result.err(ValidationError("error.adAlreadyPaid"))
 
     price_ret = get_ad_price_data(obj.weeks, obj.format, obj.regions, obj.price.currency)
     if price_ret.is_err:
@@ -255,7 +255,7 @@ def cancel_ad(user_id: int, ad_ulid: str) -> Result[RefundResult, InputError]:
     ids = ids_ret.ok_value
     if len(ids) == 0:
         log.warning("not found", ad_ulid=ad_ulid, user_id=user_id)
-        return Result.err(NotFoundError("error.advertiseNotFound"))
+        return Result.err(NotFoundError("error.adNotFound"))
 
     objs_ret = repo.bulk_get(ids)
     if objs_ret.is_err:
@@ -265,12 +265,12 @@ def cancel_ad(user_id: int, ad_ulid: str) -> Result[RefundResult, InputError]:
     obj = objs[0]
     if obj.type != AdType.ALL or obj.status != AdStatus.ACTIVE or obj.transaction_id == 0 or obj.ends_on is None:
         log.info("not cancelable", ad_ulid=ad_ulid, type=obj.type.value, status=obj.status.value, transaction_id=obj.transaction_id)
-        return Result.err(ValidationError("error.advertiseCancelExpired"))
+        return Result.err(ValidationError("error.adCancelExpired"))
 
     used_days = ad_used_days(obj.weeks, obj.ends_on, localdate())
     if used_days > AD_CANCEL_DAYS:
         log.info("cancel expired", ad_ulid=ad_ulid, used_days=used_days)
-        return Result.err(ValidationError("error.advertiseCancelExpired"))
+        return Result.err(ValidationError("error.adCancelExpired"))
 
     transaction_repo = injector.get(TransactionInterface)
     transactions_ret = transaction_repo.bulk_get([obj.transaction_id])
@@ -280,7 +280,7 @@ def cancel_ad(user_id: int, ad_ulid: str) -> Result[RefundResult, InputError]:
     transactions = transactions_ret.ok_value
     if len(transactions) == 0:
         log.error("transaction not found", ad_ulid=ad_ulid, transaction_id=obj.transaction_id)
-        return Result.err(NotFoundError("error.advertiseNotFound"))
+        return Result.err(NotFoundError("error.adNotFound"))
 
     refund = ad_refund(obj.price, obj.weeks, used_days)
     payment_repo = get_payment_repository(CHECKOUT_PROVIDER)

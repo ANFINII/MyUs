@@ -9,12 +9,12 @@ AD_VIDEO_MAX_SECONDS = 300
 
 def validate(obj: AdvertiseData) -> Result[None, ValidationError]:
     if obj.type == AdType.ALL and obj.weeks not in AD_WEEKS:
-        return Result.err(ValidationError("error.advertiseWeeks"))
+        return Result.err(ValidationError("error.adWeeks"))
 
     if obj.type == AdType.ALL and len(obj.regions) == 0:
-        return Result.err(ValidationError("error.advertiseRegions"))
+        return Result.err(ValidationError("error.adRegions"))
 
     if obj.type == AdType.ALL and obj.price.amount <= 0:
-        return Result.err(ValidationError("error.advertisePrice"))
+        return Result.err(ValidationError("error.adPrice"))
 
     return Result.ok(None)
