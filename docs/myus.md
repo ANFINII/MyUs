@@ -146,7 +146,7 @@ Hashtag
 NgWord
 SearchTag (ユーザー検索タグ)
 AccessLog
-MediaView
+ViewLog
 Advertise
 ※ 料金プランはテーブルではなく `myus/domain/payment/plan.py` の定数
 ```
@@ -447,7 +447,7 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 - IPアドレス記録
 - アクセス対象の記録
 
-#### MediaView
+#### ViewLog
 - メディアの閲覧を1回ごとに1行で残す。メディアの種類・カテゴリー・見た人の地方・日時を持つ
 - 残すのは、メディアの閲覧数 `view_count` を足したときだけ。同じ IP アドレスから続けて見ても、`AccessLog` で間を空けたものしか数えない
 - 地方は、ログインしている人のプロフィールの国と都道府県から決める。ログインしていない人とプロフィールが空の人は空

@@ -14,7 +14,7 @@ from myus.adapter.outbound.db.media.chat.repository import ChatRepository
 from myus.adapter.outbound.db.media.comic.repository import ComicRepository
 from myus.adapter.outbound.db.media.picture.repository import PictureRepository
 from myus.adapter.outbound.db.media.video.repository import VideoRepository
-from myus.adapter.outbound.db.media_view.repository import MediaViewRepository
+from myus.adapter.outbound.db.view_log.repository import ViewLogRepository
 from myus.adapter.outbound.db.message.repository import MessageRepository
 from myus.adapter.outbound.db.ng_word.repository import NgWordRepository
 from myus.adapter.outbound.db.notification.repository import NotificationRepository
@@ -49,7 +49,7 @@ from myus.domain.media.chat.interface import ChatInterface
 from myus.domain.media.comic.interface import ComicInterface
 from myus.domain.media.picture.interface import PictureInterface
 from myus.domain.media.video.interface import VideoInterface
-from myus.domain.media_view.interface import MediaViewInterface
+from myus.domain.view_log.interface import ViewLogInterface
 from myus.domain.message.interface import MessageInterface
 from myus.domain.ng_word.interface import NgWordInterface
 from myus.domain.notification.interface import NotificationInterface
@@ -177,10 +177,10 @@ class AccessLogModule(Module):
         return AccessLogRepository()
 
 
-class MediaViewModule(Module):
+class ViewLogModule(Module):
     @provider
-    def provide_media_view_repository(self) -> MediaViewInterface:
-        return MediaViewRepository()
+    def provide_view_log_repository(self) -> ViewLogInterface:
+        return ViewLogRepository()
 
 
 class FollowModule(Module):
