@@ -188,7 +188,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const handleContentExpand = () => setIsContentExpand(!isContentExpand)
   const handleMessage = (value: string) => setFormState((prev) => ({ ...prev, message: value }))
   const handleReply = (value: string) => setFormState((prev) => ({ ...prev, reply: value }))
-  const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, isSubscribe: data.isSubscribe, subscriberCount: data.subscriberCount }))
+  const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, ...data }))
   const handleHashtags = (hashtags: Hashtag[]) => setFormState((prev) => ({ ...prev, hashtags }))
 
   const handleThread = async (message: Message | null = null) => {
@@ -315,8 +315,8 @@ export default function ChatDetail(props: Props): React.JSX.Element {
               isOwner={isOwner}
               onLike={handleLike}
               onSubscribe={handleSubscribe}
-              onContentExpand={handleContentExpand}
               onHashtags={handleHashtags}
+              onContentExpand={handleContentExpand}
               onClose={handleContent}
             />
           </div>

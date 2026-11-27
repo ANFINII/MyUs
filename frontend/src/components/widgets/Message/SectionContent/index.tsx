@@ -33,13 +33,13 @@ interface Props {
   isOwner: boolean
   onLike: () => void
   onSubscribe: (data: SubscribeOut) => void
-  onContentExpand: () => void
   onHashtags: (hashtags: Hashtag[]) => void
+  onContentExpand: () => void
   onClose: () => void
 }
 
 export default function SectionContent(props: Props): React.JSX.Element {
-  const { detail, series, subscriberCount, isContent, isContentExpand, isFollowDisable, isOwner, onLike, onSubscribe, onContentExpand, onHashtags, onClose } = props
+  const { detail, series, subscriberCount, isContent, isContentExpand, isFollowDisable, isOwner, onLike, onSubscribe, onHashtags, onContentExpand, onClose } = props
   const { ulid, title, content, viewCount, joined, thread, likeCount, publishedAt, endsOn, expiresAt, channel, hashtags, mediaUser } = detail
 
   const { t } = useTranslation()
@@ -90,13 +90,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
           <HStack gap="4" justify="between">
             <ProfileInfo avatar={channel.avatar} ulid={channel.ownerUlid} name={channel.name} countLabel={t('count.subscribers')} count={subscriberCount} />
             <div className={style.subscribe}>
-              <SubscribeButton
-                isSubscribe={mediaUser.isSubscribe}
-                disabled={isFollowDisable}
-                count={subscriberCount}
-                channel={channel}
-                onSubscribe={onSubscribe}
-              />
+              <SubscribeButton isSubscribe={mediaUser.isSubscribe} disabled={isFollowDisable} count={subscriberCount} channel={channel} onSubscribe={onSubscribe} />
             </div>
           </HStack>
           <MediaDescription content={content} isExpand={isContentExpand} className={style.content_detail} onExpand={onContentExpand} />

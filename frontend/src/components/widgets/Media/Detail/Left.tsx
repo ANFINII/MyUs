@@ -102,7 +102,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
     setFormState((prev) => ({ ...prev, ...data }))
   }
 
-  const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, isSubscribe: data.isSubscribe, subscriberCount: data.subscriberCount }))
+  const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, ...data }))
 
   const handleMediaComment = async () => {
     handleLoading(true)
