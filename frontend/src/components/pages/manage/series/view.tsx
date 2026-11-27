@@ -154,8 +154,8 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
         title={t('manage.button.new')}
         size="s"
         actions={[
-          { name: t('action.cancel'), color: 'white', disabled: loading, onClick: handleModal },
           { name: t('manage.button.create'), color: 'blue', loading, disabled: title.trim() === '', onClick: handleCreate },
+          { name: t('action.cancel'), color: 'white', disabled: loading, onClick: handleModal },
         ]}
       >
         <div className={style.form}>

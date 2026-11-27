@@ -166,8 +166,8 @@ export default function Playlists(props: Props): React.JSX.Element {
         title={t('playlist.new')}
         size="s"
         actions={[
-          { name: t('action.cancel'), color: 'white', disabled: loading, onClick: handleModal },
           { name: t('playlist.createOnly'), color: 'blue', loading, disabled: title.trim() === '', onClick: handleCreate },
+          { name: t('action.cancel'), color: 'white', disabled: loading, onClick: handleModal },
         ]}
       >
         <div className={style.form}>
