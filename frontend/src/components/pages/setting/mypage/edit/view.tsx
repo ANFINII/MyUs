@@ -142,9 +142,6 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
             onChange={handleBanner}
           />
         </TableRow>
-        <TableRow isIndent label={t('setting.mypage.nickname')}>
-          {mypageValues.nickname}
-        </TableRow>
         <TableRow label={t('setting.mypage.email')}>
           <Input name="email" value={mypageValues.email} maxLength={120} onChange={handleMypageInput} />
         </TableRow>
