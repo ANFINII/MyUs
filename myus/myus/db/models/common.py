@@ -1,6 +1,6 @@
 from django_ulid.models import ulid
 from django.db import models
-from myus.utils.constants.choice import AD_TYPE_CHOICES, AD_STATUS_CHOICES, AD_FORMAT_CHOICES, CURRENCY_CHOICES
+from myus.utils.constants.choice import AD_TYPE_CHOICES, AD_FORMAT_CHOICES, AD_STATUS_CHOICES, CURRENCY_CHOICES
 from myus.utils.functions.file import ad_image_upload, ad_video_upload
 from .master import Category
 from .user import User
@@ -26,8 +26,8 @@ class AccessLog(models.Model):
 class ViewLog(models.Model):
     """ViewLog"""
     id         = models.BigAutoField(primary_key=True)
-    media_type = models.CharField(max_length=10)
     category   = models.ForeignKey(Category, on_delete=models.SET_NULL, blank=True, null=True)
+    media_type = models.CharField(max_length=10)
     region     = models.CharField(max_length=10, blank=True, null=True)
     created_at = models.DateTimeField()
 
@@ -51,17 +51,17 @@ class Advertise(models.Model):
     content        = models.TextField()
     image          = models.ImageField(upload_to=ad_image_upload, max_length=255, blank=True)
     video          = models.FileField(upload_to=ad_video_upload, max_length=255, blank=True)
-    view_count     = models.IntegerField(default=0)
-    impression     = models.IntegerField()
     type           = models.CharField(choices=AD_TYPE_CHOICES, max_length=3)
-    status         = models.CharField(choices=AD_STATUS_CHOICES, max_length=10)
     format         = models.CharField(choices=AD_FORMAT_CHOICES, max_length=10)
-    weeks          = models.IntegerField()
-    price          = models.IntegerField()
+    status         = models.CharField(choices=AD_STATUS_CHOICES, max_length=10)
     currency       = models.CharField(choices=CURRENCY_CHOICES, max_length=3)
+    price          = models.IntegerField()
+    weeks          = models.IntegerField()
+    impression     = models.IntegerField()
+    view_count     = models.IntegerField(default=0)
+    is_published   = models.BooleanField()
     regions        = models.JSONField()
     ends_on        = models.DateField(blank=True, null=True)
-    is_published   = models.BooleanField()
     created_at     = models.DateTimeField(auto_now_add=True)
     updated_at     = models.DateTimeField(auto_now=True)
 

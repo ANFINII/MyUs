@@ -6,11 +6,11 @@ class EsEvent(models.Model):
     """EsEvent"""
     id             = models.BigAutoField(primary_key=True)
     event_id       = models.UUIDField(unique=True)
+    event_type     = models.CharField(max_length=100)
     aggregate_type = models.CharField(max_length=50)
     aggregate_id   = models.CharField(max_length=255)
-    seq            = models.PositiveIntegerField()
-    event_type     = models.CharField(max_length=100)
     payload        = models.TextField()
+    seq            = models.PositiveIntegerField()
     occurred_at    = models.DateTimeField()
     created_at     = models.DateTimeField(auto_now_add=True)
 
