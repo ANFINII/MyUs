@@ -3,6 +3,7 @@
   border-radius: 5px;
   overflow-x: auto;
   overscroll-behavior-x: none;
+  isolation: isolate;
 
   table {
     min-width: 100%;
