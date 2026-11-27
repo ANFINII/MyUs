@@ -46,7 +46,7 @@ export const topSpace = (element: HTMLElement): number => {
 
 export const bottomSpace = (element: HTMLElement): number => {
   const area = scrollArea(element)
-  const footer = area?.querySelector('footer')
+  const footer = area?.querySelector(':scope > footer')
   const bottom = footer ? footer.getBoundingClientRect().top : (area?.getBoundingClientRect().bottom ?? window.innerHeight)
   return bottom - element.getBoundingClientRect().bottom
 }
