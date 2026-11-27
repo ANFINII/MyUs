@@ -6,11 +6,11 @@ export interface AdvertiseIn {
   title: string
   url: string
   content: string
-  isPublished: boolean
   type: AdType
   weeks: number
-  regions: Region[]
+  isPublished: boolean
   endsOn?: Date
+  regions: Region[]
   image?: File
   video?: File
 }
@@ -19,9 +19,9 @@ export interface AdvertiseUpdateIn {
   title: string
   url: string
   content: string
-  regions: Region[]
   isPublished: boolean
   endsOn?: Date
+  regions: Region[]
   image?: File
   video?: File
 }
@@ -33,13 +33,13 @@ export interface Advertise {
   content: string
   image: string
   video: string
-  viewCount: number
-  impression: number
-  weeks: number
-  price: Money
   type: AdType
-  status: AdStatus
   format: AdFormat
+  status: AdStatus
+  price: Money
+  weeks: number
+  impression: number
+  viewCount: number
   isPublished: boolean
   endsOn?: Date
   createdAt: Date

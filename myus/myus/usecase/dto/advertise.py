@@ -10,11 +10,11 @@ class AdvertiseCreateDTO:
     title: str
     url: str
     content: str
-    is_published: bool
     type: AdType
     weeks: int
-    regions: list[Region]
+    is_published: bool
     ends_on: date | None
+    regions: list[Region]
 
 
 @dataclass(frozen=True, slots=True)
@@ -22,9 +22,9 @@ class AdvertiseUpdateDTO:
     title: str
     url: str
     content: str
-    regions: list[Region]
     is_published: bool
     ends_on: date | None
+    regions: list[Region]
 
 
 @dataclass(frozen=True, slots=True)
