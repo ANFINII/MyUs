@@ -110,13 +110,10 @@
     color: rgb(120, 120, 120);
   }
 
-  .duration {
-    width: 50px;
-    text-align: right;
-  }
-
+  .duration,
   .view {
     width: 50px;
+    text-align: right;
   }
 
   .date {
@@ -143,7 +140,7 @@
   .header_detail {
     flex-shrink: 0;
     width: 32px;
-    text-align: center;
+    text-align: right;
   }
 }
 
@@ -191,7 +188,7 @@
 
   .detail {
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
     flex-shrink: 0;
     width: 32px;
   }
