@@ -89,10 +89,11 @@ export default function ChatEditor(props: Props): React.JSX.Element {
   const handleUpdate = useCallback(({ editor: e }: { editor: Editor }) => {
     if (suppressRef.current) return
     const { state } = e
+    const link = state.schema.marks.link
     const tr = state.tr
     const hrefs: string[] = []
     state.doc.descendants((node, pos) => {
-      const mark = node.marks.find((m) => m.type === state.schema.marks.link)
+      const mark = node.marks.find((m) => m.type === link)
       if (!node.isText || !mark) return
       const href = String(mark.attrs.href)
       const from = tr.mapping.map(pos)
@@ -104,9 +105,9 @@ export default function ChatEditor(props: Props): React.JSX.Element {
         tr.replaceWith(from, to, state.schema.text(shortUrl(href), node.marks))
       }
     })
-    if (tr.docChanged) {
+    if (link && tr.docChanged) {
       suppressRef.current = true
-      e.view.dispatch(tr.removeStoredMark(state.schema.marks.link).setMeta('preventAutolink', true))
+      e.view.dispatch(tr.removeStoredMark(link).setMeta('preventAutolink', true))
       suppressRef.current = false
     }
     const attachedHrefs = messageLinkHrefs(valueRef.current)
