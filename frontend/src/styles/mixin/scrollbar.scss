@@ -39,3 +39,12 @@
     scrollbar-color: rgb(120, 120, 120) rgba(255, 255, 255, 0);
   }
 }
+
+@mixin scrolling {
+  scrollbar-width: none;
+
+  &.shown {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(190, 190, 190) transparent;
+  }
+}

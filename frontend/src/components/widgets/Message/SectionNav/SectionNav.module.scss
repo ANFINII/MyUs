@@ -27,7 +27,8 @@
   .nav_area {
     flex: 1;
     overflow-y: auto;
-    @include scrollbar.scrollbar;
+    overscroll-behavior: none;
+    @include scrollbar.scrolling;
 
     .nav_item {
       display: flex;
