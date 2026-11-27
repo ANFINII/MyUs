@@ -862,7 +862,6 @@
   "message": {
     "detail": "詳細",
     "replyCount": "返信 {{count}} 件",
-    "lastReply": "最終の返信 {{datetime}}",
     "thread": "スレッド",
     "loginRequired": "ログインが必要です",
     "period": "期間 {{datetime}}",

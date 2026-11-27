@@ -16,7 +16,6 @@ class MessageDTO:
     ulid: str
     reply_count: int
     text: str
-    last_replied_at: datetime | None
     created_at: datetime
     updated_at: datetime
     author: AuthorDTO

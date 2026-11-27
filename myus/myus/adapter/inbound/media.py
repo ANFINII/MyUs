@@ -1156,7 +1156,6 @@ def convert_messages(objs: list[MessageDTO]) -> list[MessageOut]:
             ulid=m.ulid,
             reply_count=m.reply_count,
             text=m.text,
-            last_replied_at=m.last_replied_at,
             created_at=m.created_at,
             updated_at=m.updated_at,
             author=convert_author(m.author),

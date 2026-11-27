@@ -137,7 +137,6 @@ def get_messages_data(chat_id: int, user_id: int | None) -> Result[list[MessageD
                 ulid=m.ulid,
                 reply_count=m.reply_count,
                 text=m.text,
-                last_replied_at=message_replies[0].created_at if len(message_replies) > 0 else None,
                 created_at=m.created_at,
                 updated_at=m.updated_at,
                 author=author_map[m.author_id],

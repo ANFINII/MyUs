@@ -38,7 +38,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
-  const { formatDatetime, formatTime } = useDatetime()
+  const { formatTime } = useDatetime()
   const pickerRef = useRef<HTMLDivElement>(null)
   const pickerTriggerRef = useRef<HTMLButtonElement>(null)
   const [isMenu, setIsMenu] = useState<boolean>(false)
@@ -121,13 +121,13 @@ export default function MessageItem(props: Props): React.JSX.Element {
         )}
         {onThread && !isEdit && message.replyCount > 0 && (
           <button type="button" className={style.message_thread} onClick={() => onThread(message)}>
+            <span className={style.message_thread_label}>{t('message.thread')}</span>
             <span className={style.message_thread_avatars}>
               {message.replyAuthors.slice(0, REPLY_AUTHOR_MAX).map((a) => (
                 <Avatar key={a.ulid} src={a.avatar} title={a.nickname} size="20" className={style.message_thread_avatar} />
               ))}
             </span>
             <span className={style.message_thread_count}>{t('message.replyCount', { count: message.replyCount })}</span>
-            {message.lastRepliedAt && <span className={style.message_thread_time}>{t('message.lastReply', { datetime: formatDatetime(message.lastRepliedAt) })}</span>}
           </button>
         )}
       </div>

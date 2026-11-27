@@ -11,7 +11,6 @@ export interface Message {
   ulid: string
   replyCount: number
   text: string
-  lastRepliedAt?: Date
   createdAt: Date
   updatedAt: Date
   author: Author
