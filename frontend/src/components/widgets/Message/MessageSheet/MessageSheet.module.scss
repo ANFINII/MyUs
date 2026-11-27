@@ -1,0 +1,82 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 85;
+}
+
+.sheet {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 10px 0 calc(15px + env(safe-area-inset-bottom));
+  border-radius: 15px 15px 0 0;
+  background: rgb(255, 255, 255);
+  z-index: 85;
+
+  .handle {
+    width: 40px;
+    height: 4px;
+    margin: 0 auto 10px;
+    border-radius: 2px;
+    background: rgb(210, 210, 210);
+  }
+
+  .emoji_list {
+    display: grid;
+    justify-content: space-between;
+    gap: 10px 0;
+    grid-template-columns: repeat(7, 40px);
+    padding: 0 15px 10px;
+
+    button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      font-size: 20px;
+      border: none;
+      border-radius: 50%;
+      background: rgb(245, 245, 245);
+    }
+
+    .more {
+      color: rgb(110, 110, 110);
+    }
+  }
+
+  .action_list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid rgb(235, 235, 235);
+
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      height: 45px;
+      padding: 0 20px;
+      font-size: 15px;
+      text-align: left;
+      color: rgb(50, 50, 50);
+      border: none;
+      background: none;
+
+      .icon {
+        display: flex;
+        color: rgb(110, 110, 110);
+      }
+
+      &.danger {
+        color: rgb(200, 30, 45);
+
+        .icon {
+          color: rgb(200, 30, 45);
+        }
+      }
+    }
+  }
+}

@@ -875,6 +875,7 @@
     "replyCount_one": "{{count}} reply",
     "replyCount_other": "{{count}} replies",
     "thread": "Thread",
+    "threadReply": "Reply in thread",
     "loginRequired": "Log in to post",
     "period": "Ends {{datetime}}",
     "noPeriod": "No end date",

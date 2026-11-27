@@ -246,6 +246,17 @@
   }
 }
 
+@media (hover: none) {
+  .message_item {
+    -webkit-touch-callout: none;
+    user-select: none;
+
+    .message_action {
+      display: none;
+    }
+  }
+}
+
 @keyframes message_focus {
   0%,
   50% {
