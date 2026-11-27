@@ -74,6 +74,20 @@ export const removeMessageLinks = (html: string, hrefs: string[]): string => {
   return doc.body.innerHTML
 }
 
+export const appendMessageLinks = (html: string, hrefs: string[]): string => {
+  if (hrefs.length === 0) return html
+  const doc = new DOMParser().parseFromString(html, 'text/html')
+  hrefs.forEach((href) => {
+    const p = doc.createElement('p')
+    const a = doc.createElement('a')
+    a.setAttribute('href', href)
+    a.textContent = href
+    p.appendChild(a)
+    doc.body.appendChild(p)
+  })
+  return doc.body.innerHTML
+}
+
 export const messageText = (html: string): string => new DOMParser().parseFromString(html, 'text/html').body.textContent ?? ''
 
 export const messageFirstLine = (html: string): string => {

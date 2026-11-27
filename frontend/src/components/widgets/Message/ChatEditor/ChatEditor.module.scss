@@ -45,6 +45,17 @@
 
   .links {
     padding: 0 10px;
+
+    .link {
+      position: relative;
+      max-width: 480px;
+
+      .link_close {
+        position: absolute;
+        top: 10px;
+        right: 5px;
+      }
+    }
   }
 
   .actions {

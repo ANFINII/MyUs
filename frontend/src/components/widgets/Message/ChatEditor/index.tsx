@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import Placeholder from '@tiptap/extension-placeholder'
-import { EditorContent, useEditor } from '@tiptap/react'
+import { Editor, EditorContent, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import cx from 'utils/functions/cx'
+import { appendMessageLinks, messageLinkHrefs, removeMessageLinks } from 'utils/functions/media/chat'
 import { useMessageLinks } from 'components/hooks/useMessageLinks'
 import { useRecording } from 'components/hooks/useRecording'
 import Button from 'components/parts/Button'
+import ButtonClose from 'components/parts/Button/Close'
 import IconMic from 'components/parts/Icon/Mic'
 import HStack from 'components/parts/Stack/Horizontal'
 import Toolbar, { ToolbarConfig } from 'components/widgets/TextEditor/Toolbar'
@@ -40,9 +42,14 @@ export default function ChatEditor(props: Props): React.JSX.Element {
   const { value, disabled = false, placeholder, onChange, onCancel, onSave } = props
 
   const { t } = useTranslation()
+  const valueRef = useRef(value)
   const onChangeRef = useRef(onChange)
   const onSaveRef = useRef(onSave)
   const suppressRef = useRef(false)
+
+  useEffect(() => {
+    valueRef.current = value
+  }, [value])
 
   useEffect(() => {
     onChangeRef.current = onChange
@@ -65,16 +72,25 @@ export default function ChatEditor(props: Props): React.JSX.Element {
     return false
   }, [])
 
-  const handleUpdate = useCallback(({ editor: e }: { editor: { getHTML: () => string } }) => {
+  const handleUpdate = useCallback(({ editor: e }: { editor: Editor }) => {
     if (suppressRef.current) return
-    onChangeRef.current?.(e.getHTML())
+    const html = e.getHTML()
+    const hrefs = messageLinkHrefs(html)
+    const text = removeMessageLinks(html, hrefs)
+    if (hrefs.length > 0) {
+      suppressRef.current = true
+      e.commands.setContent(text, { emitUpdate: false })
+      suppressRef.current = false
+    }
+    const attachedHrefs = messageLinkHrefs(valueRef.current)
+    onChangeRef.current?.(appendMessageLinks(text, [...new Set([...attachedHrefs, ...hrefs])]))
   }, [])
 
   const extensions = [...baseExtensions, Placeholder.configure({ placeholder, showOnlyWhenEditable: false })]
 
   const editor = useEditor({
     extensions,
-    content: value || '',
+    content: removeMessageLinks(value, messageLinkHrefs(value)),
     immediatelyRender: false,
     editable: !disabled,
     editorProps: { handleKeyDown },
@@ -84,7 +100,7 @@ export default function ChatEditor(props: Props): React.JSX.Element {
   useEffect(() => {
     if (!editor) return
     const current = editor.getHTML()
-    const next = value || ''
+    const next = removeMessageLinks(value, messageLinkHrefs(value))
     if (current === next) return
 
     suppressRef.current = true
@@ -107,6 +123,8 @@ export default function ChatEditor(props: Props): React.JSX.Element {
   const { isRecording, isSpeaking, isSupported, handleToggle } = useRecording({ onResult: handleSpeechResult })
   const { links, handleLinkClick } = useMessageLinks(value)
 
+  const handleLinkRemove = (href: string) => onChange?.(removeMessageLinks(value, [href]))
+
   const isEmpty = value.replace(/<[^>]*>/g, '').trim().length === 0
 
   return (
@@ -120,7 +138,10 @@ export default function ChatEditor(props: Props): React.JSX.Element {
       {links.length > 0 && (
         <div className={style.links} onClick={handleLinkClick}>
           {links.map((l) => (
-            <MessageLink key={l.href} href={l.href} link={l.link} />
+            <div key={l.href} className={style.link}>
+              <MessageLink href={l.href} link={l.link} />
+              <ButtonClose title={t('action.delete')} size="s" className={style.link_close} onClick={() => handleLinkRemove(l.href)} />
+            </div>
           ))}
         </div>
       )}
