@@ -30,18 +30,19 @@ class UserManager(BaseUserManager["User"]):
 
 class User(AbstractBaseUser):
     """User"""
-    img        = "../static/img/user_icon.png"
-    id         = models.BigAutoField(primary_key=True)
-    ulid       = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
-    avatar     = models.ImageField(upload_to=avatar_upload, max_length=255, default=img, blank=True)
-    password   = models.CharField(max_length=255)
-    email      = models.EmailField(max_length=255, unique=True)
-    username   = models.CharField(max_length=20, unique=True)
-    nickname   = models.CharField(max_length=80, unique=True)
-    is_active  = models.BooleanField(default=True)
-    is_staff   = models.BooleanField(default=False)
-    last_login = models.DateTimeField(auto_now_add=True)
-    joined_at  = models.DateTimeField(default=timezone.now)
+    img       = "../static/img/user_icon.png"
+    id        = models.BigAutoField(primary_key=True)
+    ulid      = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    avatar    = models.ImageField(upload_to=avatar_upload, max_length=255, default=img, blank=True)
+    password  = models.CharField(max_length=255)
+    email     = models.EmailField(max_length=255, unique=True)
+    username  = models.CharField(max_length=20, unique=True)
+    nickname  = models.CharField(max_length=80, unique=True)
+    is_active = models.BooleanField(default=True)
+    is_staff  = models.BooleanField(default=False)
+    joined_at = models.DateTimeField(default=timezone.now)
+
+    last_login = None
 
     objects = UserManager()
 
