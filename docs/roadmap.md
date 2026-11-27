@@ -139,7 +139,6 @@ flowchart LR
 [database.md](database.md) の決まりに合わせて、今のモデルの名前を直す。一気に直さず、下の項目ごとに1つずつ PR にする。列の名前を変えるときは、Data・DTO・Out・FE の型の項目も同じ PR で同じ名前にし、本番に流す `ALTER TABLE ... RENAME` の SQL を PR に書く。インデックスの名前は列の名前で決まるので、最後に直す。
 
 - 外部キー: 通知の `user_from`・`user_to` を役割の名詞にする
-- インデックスと一意制約: 名前をすべて `ix_`・`uq_` の形にする
 - 略語: `Advertise`・`ADVERTISE` を `Ads`・`ADS` に略す。どこまで略すかの決まりはあとで決める
 
 ## 動画の視聴

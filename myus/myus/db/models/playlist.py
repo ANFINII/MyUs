@@ -22,7 +22,7 @@ class Playlist(models.Model):
     class Meta:
         db_table = "playlist"
         verbose_name_plural = "02 Playlist"
-        indexes = [models.Index(fields=["author", "-updated_at"], name="playlist_author_updated_idx")]
+        indexes = [models.Index(fields=["author", "-updated_at"], name="ix_playlist_author_updated")]
 
 
 class PlaylistAudio(models.Model):
@@ -35,5 +35,5 @@ class PlaylistAudio(models.Model):
     class Meta:
         db_table = "playlist_audio"
         verbose_name_plural = "02 PlaylistAudio"
-        constraints = [models.UniqueConstraint(fields=["playlist", "audio"], name="playlist_audio_uniq")]
-        indexes = [models.Index(fields=["playlist", "sequence"], name="playlist_audio_seq_idx")]
+        constraints = [models.UniqueConstraint(fields=["playlist", "audio"], name="uq_playlist_audio_playlist_id_audio_id")]
+        indexes = [models.Index(fields=["playlist", "sequence"], name="ix_playlist_audio_sequence")]

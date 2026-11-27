@@ -20,7 +20,7 @@ class Series(models.Model):
     class Meta:
         db_table = "series"
         verbose_name_plural = "07 Series"
-        indexes = [models.Index(fields=["channel", "media_type"], name="series_channel_type_idx")]
+        indexes = [models.Index(fields=["channel", "media_type"], name="ix_series_channel_media_type")]
 
 
 class SeriesMedia(models.Model):
@@ -34,5 +34,5 @@ class SeriesMedia(models.Model):
     class Meta:
         db_table = "series_media"
         verbose_name_plural = "07 SeriesMedia"
-        constraints = [models.UniqueConstraint(fields=["media_type", "object_id"], name="series_media_object_uniq")]
-        indexes = [models.Index(fields=["series", "sequence"], name="series_media_seq_idx")]
+        constraints = [models.UniqueConstraint(fields=["media_type", "object_id"], name="uq_series_media_type_object_id")]
+        indexes = [models.Index(fields=["series", "sequence"], name="ix_series_media_sequence")]

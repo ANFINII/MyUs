@@ -175,14 +175,22 @@ models.Index(fields=["parent"], name="comment_parent_idx")
 
 ## 一意制約
 
-`uq_テーブル名_列名` にする。列名は縮めない。
+`uq_テーブル名_列名` にする。
+
+- 列名は縮めない
+- 同じ言葉で始まる列は1つにまとめる
+- テーブル名の最後の言葉と最初の列名の頭の言葉が同じときは、1つにする
 
 ```python
 # よい例
 models.UniqueConstraint(fields=["playlist", "audio"], name="uq_playlist_audio_playlist_id_audio_id")
+models.UniqueConstraint(fields=["media_type", "object_id"], name="uq_series_media_type_object_id")
+models.UniqueConstraint(fields=["aggregate_type", "aggregate_id", "seq"], name="uq_es_event_aggregate_seq")
 
 # だめな例
 models.UniqueConstraint(fields=["playlist", "audio"], name="playlist_audio_uniq")
+models.UniqueConstraint(fields=["media_type", "object_id"], name="uq_series_media_media_type_object_id")
+models.UniqueConstraint(fields=["aggregate_type", "aggregate_id", "seq"], name="uq_es_event_aggregate_type_aggregate_id_seq")
 ```
 
 ## 略語

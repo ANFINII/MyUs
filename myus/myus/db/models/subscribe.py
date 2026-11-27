@@ -18,9 +18,9 @@ class Subscribe(models.Model):
         db_table = "subscribe"
         verbose_name_plural = "11 チャンネル登録"
         indexes = [
-            models.Index(fields=["user"], name="subscribe_user_idx"),
-            models.Index(fields=["channel"], name="subscribe_channel_idx"),
+            models.Index(fields=["user"], name="ix_subscribe_user"),
+            models.Index(fields=["channel"], name="ix_subscribe_channel"),
         ]
         constraints = [
-            models.UniqueConstraint(fields=["user", "channel"], name="subscribe_user_channel_uniq"),
+            models.UniqueConstraint(fields=["user", "channel"], name="uq_subscribe_user_id_channel_id"),
         ]

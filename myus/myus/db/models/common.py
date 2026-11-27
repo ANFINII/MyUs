@@ -20,7 +20,7 @@ class AccessLog(models.Model):
     class Meta:
         db_table = "access_log"
         verbose_name_plural = "002 Access Log"
-        indexes = [models.Index(fields=["ip_address", "type", "type_id"], name="ip_address_type_idx")]
+        indexes = [models.Index(fields=["ip_address", "type", "type_id"], name="ix_access_log_ip_address_type")]
 
 
 class ViewLog(models.Model):
@@ -37,7 +37,7 @@ class ViewLog(models.Model):
     class Meta:
         db_table = "view_log"
         verbose_name_plural = "002 View Log"
-        indexes = [models.Index(fields=["created_at"], name="media_view_created_idx")]
+        indexes = [models.Index(fields=["created_at"], name="ix_view_log_created")]
 
 
 class Advertise(models.Model):
@@ -71,4 +71,4 @@ class Advertise(models.Model):
     class Meta:
         db_table = "advertise"
         verbose_name_plural = "12 広告設定"
-        indexes = [models.Index(fields=["author", "is_published", "type"], name="advertise_author_pub_type_idx")]
+        indexes = [models.Index(fields=["author", "is_published", "type"], name="ix_advertise_author_published")]

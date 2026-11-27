@@ -41,7 +41,7 @@ class Notification(models.Model):
         db_table = "notification"
         verbose_name_plural = "11 通知確認"
         indexes = [
-            models.Index(fields=["user_from", "user_to"], name="notification_from_to_idx"),
-            models.Index(fields=["type_no", "object_id"], name="notification_type_object_idx"),
-            models.Index(fields=["user_to", "-created_at"], name="notification_to_created_idx"),
+            models.Index(fields=["user_from", "user_to"], name="ix_notification_user"),
+            models.Index(fields=["type_no", "object_id"], name="ix_notification_type_object"),
+            models.Index(fields=["user_to", "-created_at"], name="ix_notification_user_to"),
         ]
