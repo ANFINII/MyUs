@@ -1,6 +1,7 @@
 import { RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Message } from 'types/internal/message'
+import { ReactionEmoji } from 'utils/constants/enum'
 import style from './SectionMain.module.scss'
 import ChatEditor from '../ChatEditor'
 import DateDivider from '../DateDivider'
@@ -16,10 +17,11 @@ interface Props {
   onSubmit: (e: React.SubmitEvent) => void
   onEdit: (ulid: string, text: string) => void
   onDelete: (ulid: string) => void
+  onReaction: (ulid: string, emoji: ReactionEmoji) => void
 }
 
 export default function SectionMain(props: Props): React.JSX.Element {
-  const { messageAreaRef, messages, message, isDisabled, onThread, onChange, onSubmit, onEdit, onDelete } = props
+  const { messageAreaRef, messages, message, isDisabled, onThread, onChange, onSubmit, onEdit, onDelete, onReaction } = props
 
   const { t } = useTranslation()
 
@@ -28,7 +30,7 @@ export default function SectionMain(props: Props): React.JSX.Element {
       {messages.map((msg, index) => (
         <div key={msg.ulid}>
           <DateDivider createdAt={msg.createdAt} prevCreatedAt={index > 0 ? messages[index - 1]?.createdAt : undefined} />
-          <MessageItem message={msg} isDisabled={isDisabled} onThread={onThread} onEdit={onEdit} onDelete={onDelete} />
+          <MessageItem message={msg} isDisabled={isDisabled} onThread={onThread} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} />
         </div>
       ))}
       <footer className={style.chat_footer}>

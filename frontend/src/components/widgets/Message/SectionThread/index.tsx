@@ -1,6 +1,7 @@
 import { MouseEvent, RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Message, MessageReply } from 'types/internal/message'
+import { ReactionEmoji } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import ButtonClose from 'components/parts/Button/Close'
 import Divide from 'components/parts/Divide'
@@ -20,10 +21,11 @@ interface Props {
   onSubmit: (e: React.SubmitEvent) => void
   onEdit: (ulid: string, text: string) => void
   onDelete: (ulid: string) => void
+  onReaction: (ulid: string, emoji: ReactionEmoji) => void
 }
 
 export default function SectionThread(props: Props): React.JSX.Element {
-  const { selectedMessage, replies, reply, isDisabled, threadRef, onClose, onResize, onChange, onSubmit, onEdit, onDelete } = props
+  const { selectedMessage, replies, reply, isDisabled, threadRef, onClose, onResize, onChange, onSubmit, onEdit, onDelete, onReaction } = props
 
   const { t } = useTranslation()
 
@@ -39,12 +41,12 @@ export default function SectionThread(props: Props): React.JSX.Element {
       <div className={style.thread_area}>
         {selectedMessage && (
           <>
-            <MessageItem message={selectedMessage} isDisabled={isDisabled} onEdit={onEdit} onDelete={onDelete} />
+            <MessageItem message={selectedMessage} isDisabled={isDisabled} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} />
             <Divide label={t('action.reply')} position="left" height="thin" marginV="mv_8" marginH="mh_8" />
           </>
         )}
         {replies.map((r) => (
-          <MessageItem key={r.ulid} message={r} isDisabled={isDisabled} onEdit={onEdit} onDelete={onDelete} />
+          <MessageItem key={r.ulid} message={r} isDisabled={isDisabled} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} />
         ))}
         <footer className={style.thread_footer}>
           <form onSubmit={onSubmit}>

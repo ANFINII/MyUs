@@ -1,4 +1,11 @@
 import { Author } from 'types/internal/user'
+import { ReactionEmoji } from 'utils/constants/enum'
+
+export interface MessageReaction {
+  emoji: ReactionEmoji
+  reactionCount: number
+  isReacted: boolean
+}
 
 export interface Message {
   ulid: string
@@ -7,6 +14,7 @@ export interface Message {
   createdAt: Date
   updatedAt: Date
   author: Author
+  reactions: MessageReaction[]
 }
 
 export interface MessageReply extends Message {
@@ -21,4 +29,8 @@ export interface MessageCreateIn {
 
 export interface MessageUpdateIn {
   text: string
+}
+
+export interface MessageReactionIn {
+  emoji: ReactionEmoji
 }

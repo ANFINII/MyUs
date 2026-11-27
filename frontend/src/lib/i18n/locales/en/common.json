@@ -879,7 +879,8 @@
     "loginRequired": "Log in to post",
     "period": "Ends {{datetime}}",
     "noPeriod": "No end date",
-    "expiresAt": "You can join until {{datetime}}"
+    "expiresAt": "You can join until {{datetime}}",
+    "addReaction": "Add reaction"
   },
   "modal": {
     "subscribeDelete": {

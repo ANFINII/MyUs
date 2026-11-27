@@ -292,4 +292,14 @@ export enum WsCommand {
   CreateReplyMessage = 'create_reply_message',
   UpdateMessage = 'update_message',
   DeleteMessage = 'delete_message',
+  ToggleReaction = 'toggle_reaction',
+}
+
+export enum ReactionEmoji {
+  ThumbsUp = 'ThumbsUp',
+  Heart = 'Heart',
+  Laugh = 'Laugh',
+  Party = 'Party',
+  Surprise = 'Surprise',
+  Pray = 'Pray',
 }
