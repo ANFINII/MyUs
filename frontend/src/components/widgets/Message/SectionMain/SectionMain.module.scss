@@ -7,6 +7,10 @@
   margin: 0;
   overflow-y: scroll;
 
+  > div:last-of-type {
+    margin-bottom: 10px;
+  }
+
   .chat_footer {
     position: sticky;
     bottom: 0;

@@ -111,7 +111,7 @@
       gap: 5px;
       width: fit-content;
       padding: 5px 10px 5px 5px;
-      margin: 5px 0 0 -5px;
+      margin: 4px 0 0 -4px;
       border: none;
       border-radius: 5px;
       box-shadow: inset 0 0 0 1px rgb(225, 225, 225);
@@ -182,6 +182,17 @@
       cursor: pointer;
     }
 
+    .message_menu {
+      top: 40px;
+      right: -5px;
+      margin-right: 0;
+
+      &.up {
+        top: auto;
+        bottom: 40px;
+      }
+    }
+
     .message_reaction_picker {
       position: absolute;
       top: 45px;
@@ -212,6 +223,11 @@
         &:hover {
           background: rgb(240, 240, 240);
         }
+      }
+
+      &.up {
+        top: auto;
+        bottom: 45px;
       }
     }
 

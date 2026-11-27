@@ -4,6 +4,7 @@ import { Message } from 'types/internal/message'
 import { ReactionEmoji } from 'utils/constants/enum'
 import { reactionEmojiMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
+import { bottomSpace } from 'utils/functions/media/chat'
 import { sanitizeHtml } from 'utils/functions/sanitize'
 import { useClickOutside } from 'components/hooks/useClickOutside'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -22,6 +23,7 @@ import style from './MessageItem.module.scss'
 import ChatEditor from '../ChatEditor'
 
 const REPLY_AUTHOR_MAX = 3
+const POPUP_HEIGHT = 120
 
 interface Props {
   message: Message
@@ -39,10 +41,13 @@ export default function MessageItem(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { user } = useUser()
   const { formatTime } = useDatetime()
+  const actionRef = useRef<HTMLDivElement>(null)
   const pickerRef = useRef<HTMLDivElement>(null)
   const pickerTriggerRef = useRef<HTMLButtonElement>(null)
   const [isMenu, setIsMenu] = useState<boolean>(false)
+  const [isMenuUp, setIsMenuUp] = useState<boolean>(false)
   const [isPicker, setIsPicker] = useState<boolean>(false)
+  const [isPickerUp, setIsPickerUp] = useState<boolean>(false)
   const [isEdit, setIsEdit] = useState<boolean>(false)
   const [isModal, setIsModal] = useState<boolean>(false)
   const [editText, setEditText] = useState<string>(message.text)
@@ -53,8 +58,16 @@ export default function MessageItem(props: Props): React.JSX.Element {
   const threadPath = `/media/chat/${chatUlid}/thread/${message.ulid}`
   const isOwner = message.author.ulid === user.ulid
 
-  const handleMenu = () => setIsMenu(!isMenu)
-  const handlePicker = () => setIsPicker(!isPicker)
+  const isPopupUp = (): boolean => !!actionRef.current && bottomSpace(actionRef.current) < POPUP_HEIGHT
+
+  const handleMenu = () => {
+    if (!isMenu) setIsMenuUp(isPopupUp())
+    setIsMenu(!isMenu)
+  }
+  const handlePicker = () => {
+    if (!isPicker) setIsPickerUp(isPopupUp())
+    setIsPicker(!isPicker)
+  }
   const handleModal = () => setIsModal(!isModal)
 
   const handleEditStart = () => {
@@ -131,7 +144,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
           </button>
         )}
       </div>
-      <div className={cx(style.message_action, (isMenu || isPicker) && style.visible)}>
+      <div ref={actionRef} className={cx(style.message_action, (isMenu || isPicker) && style.visible)}>
         {onThread && !isEdit && (
           <button type="button" className={style.message_action_button} title={t('message.thread')} onClick={() => onThread(message)}>
             <IconChat size="16" />
@@ -142,9 +155,9 @@ export default function MessageItem(props: Props): React.JSX.Element {
             <IconSmile size="16" />
           </button>
         )}
-        <ActionButton open={isMenu} onMenu={handleMenu} actionItems={actionItems} />
+        <ActionButton open={isMenu} onMenu={handleMenu} listClassName={cx(style.message_menu, isMenuUp && style.up)} actionItems={actionItems} />
         {isPicker && (
-          <div ref={pickerRef} className={style.message_reaction_picker}>
+          <div ref={pickerRef} className={cx(style.message_reaction_picker, isPickerUp && style.up)}>
             {Object.values(ReactionEmoji).map((emoji) => (
               <button key={emoji} type="button" onClick={() => handleReaction(emoji)}>
                 {reactionEmojiMap[emoji]}
