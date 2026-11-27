@@ -1,5 +1,10 @@
 /* z-indexは10~100の10段階とします。 */
 /* 全体のデザイン */
+html,
+body {
+  overflow: hidden;
+}
+
 body {
   font-family: 'Noto Sans JP', Roboto, -apple-system, sans-serif;
 }
