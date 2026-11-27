@@ -93,7 +93,7 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      <Button color="green" size="s" name={isUploading ? t('manage.button.uploading', { percent }) : t('manage.button.save')} disabled={isUploading} loading={loading} onClick={handleForm} />
+      <Button color="green" size="s" name={isUploading ? t('manage.button.uploading', { percent }) : t('action.save')} disabled={isUploading} loading={loading} onClick={handleForm} />
       <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
     </HStack>
   )

@@ -48,7 +48,7 @@ export default function SettingNotification(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      <Button color="green" size="s" name={t('setting.button.save')} loading={loading} onClick={handleSubmit} />
+      <Button color="green" size="s" name={t('action.save')} loading={loading} onClick={handleSubmit} />
       <Button color="blue" size="s" name={t('setting.button.reset')} onClick={handleReset} />
     </HStack>
   )

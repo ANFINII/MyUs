@@ -67,7 +67,7 @@ export default function ChatCreate(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      <Button color="green" size="s" name={t('manage.button.create')} loading={loading} onClick={handleForm} />
+      <Button color="green" size="s" name={t('action.create')} loading={loading} onClick={handleForm} />
       <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
     </HStack>
   )

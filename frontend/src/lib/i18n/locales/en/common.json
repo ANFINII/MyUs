@@ -435,8 +435,6 @@
     },
     "button": {
       "new": "New",
-      "create": "Create",
-      "save": "Save",
       "preview": "Preview",
       "uploading": "Uploading {{percent}}%"
     },
@@ -608,8 +606,6 @@
   "setting": {
     "button": {
       "edit": "Edit",
-      "register": "Save",
-      "save": "Save",
       "reset": "Reset",
       "change": "Change",
       "cancel": "Cancel"
@@ -667,8 +663,7 @@
       "title": "Create channel",
       "avatar": "Avatar",
       "name": "Channel name",
-      "description": "Description",
-      "submit": "Create"
+      "description": "Description"
     },
     "custom": {
       "title": "Custom settings",
@@ -789,6 +784,7 @@
     "edit": "Edit",
     "delete": "Delete",
     "cancel": "Cancel",
+    "create": "Create",
     "save": "Save",
     "update": "Update",
     "add": "Add",
@@ -824,7 +820,6 @@
   },
   "playlist": {
     "select": "Playlist",
-    "createOnly": "Create",
     "count_one": "{{count}} song",
     "count_other": "{{count}} songs",
     "title": "Title",

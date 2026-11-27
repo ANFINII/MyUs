@@ -143,7 +143,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
     <HStack gap="4">
       {isPending && <Button color="green" size="s" name={t('manage.advertise.payShort')} loading={loading} onClick={handlePay} />}
       {refund && <Button color="red" size="s" name={t('manage.advertise.cancel')} loading={loading} onClick={handleModal} />}
-      <Button color="green" size="s" name={t('manage.button.save')} loading={loading} onClick={handleForm} />
+      <Button color="green" size="s" name={t('action.save')} loading={loading} onClick={handleForm} />
       <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
     </HStack>
   )

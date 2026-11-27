@@ -166,7 +166,7 @@ export default function Playlists(props: Props): React.JSX.Element {
         title={t('manage.button.new')}
         size="s"
         actions={[
-          { name: t('playlist.createOnly'), color: 'blue', loading, disabled: title.trim() === '', onClick: handleCreate },
+          { name: t('action.create'), color: 'blue', loading, disabled: title.trim() === '', onClick: handleCreate },
           { name: t('action.cancel'), color: 'white', disabled: loading, onClick: handleModal },
         ]}
       >
