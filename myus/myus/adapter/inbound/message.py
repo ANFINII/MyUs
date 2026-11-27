@@ -48,7 +48,6 @@ class MessageAPI:
             ulid=obj.ulid,
             reply_count=0,
             text=obj.text,
-            last_replied_at=None,
             created_at=obj.created_at,
             updated_at=obj.updated_at,
             author=AuthorOut(
@@ -58,7 +57,6 @@ class MessageAPI:
                 follower_count=obj.author.follower_count,
             ),
             reactions=[],
-            reply_authors=[],
         )
 
         broadcast_create_message(input.chat_ulid, obj, input.parent_ulid)

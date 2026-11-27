@@ -10,18 +10,15 @@ import { useDatetime } from 'components/hooks/useDatetime'
 import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
 import ActionButton from 'components/parts/Action/Button'
-import Avatar from 'components/parts/Avatar'
 import AvatarLink from 'components/parts/Avatar/Link'
-import IconChat from 'components/parts/Icon/Chat'
 import IconEdit from 'components/parts/Icon/Edit'
 import IconLink from 'components/parts/Icon/Link'
 import IconSmile from 'components/parts/Icon/Smile'
 import IconTrash from 'components/parts/Icon/Trash'
+import HStack from 'components/parts/Stack/Horizontal'
 import MessageDeleteModal from 'components/widgets/Modal/MessageDelete'
 import style from './MessageItem.module.scss'
 import ChatEditor from '../ChatEditor'
-
-const REPLY_AUTHOR_MAX = 3
 
 interface Props {
   message: Message
@@ -38,7 +35,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
-  const { formatDatetime, formatTime } = useDatetime()
+  const { formatDatetime } = useDatetime()
   const pickerRef = useRef<HTMLDivElement>(null)
   const pickerTriggerRef = useRef<HTMLButtonElement>(null)
   const [isMenu, setIsMenu] = useState<boolean>(false)
@@ -100,7 +97,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
       <div className={style.message_content}>
         <div className={style.message_meta}>
           <p>{message.author.nickname}</p>
-          <time>{formatTime(message.createdAt)}</time>
+          <time>{formatDatetime(message.createdAt)}</time>
         </div>
         {isEdit ? (
           <div className={style.message_edit}>
@@ -119,26 +116,20 @@ export default function MessageItem(props: Props): React.JSX.Element {
             ))}
           </div>
         )}
-        {onThread && !isEdit && message.replyCount > 0 && (
-          <button type="button" className={style.message_thread} onClick={() => onThread(message)}>
-            <span className={style.message_thread_avatars}>
-              {message.replyAuthors.slice(0, REPLY_AUTHOR_MAX).map((a) => (
-                <Avatar key={a.ulid} src={a.avatar} title={a.nickname} size="20" className={style.message_thread_avatar} />
-              ))}
+        {onThread && !isEdit && (
+          <div className={style.message_thread_row}>
+            <span className={style.message_thread_link} onClick={() => onThread(message)}>
+              {t('message.showThread')}
             </span>
-            <span className={style.message_thread_count}>{t('message.replyCount', { count: message.replyCount })}</span>
-            {message.lastRepliedAt && <span className={style.message_thread_time}>{t('message.lastReply', { datetime: formatDatetime(message.lastRepliedAt) })}</span>}
-          </button>
+            <HStack gap="1" className={style.message_thread_count}>
+              <span>{t('message.replyCount', { count: message.replyCount })}</span>
+            </HStack>
+          </div>
         )}
       </div>
       <div className={cx(style.message_action, (isMenu || isPicker) && style.visible)}>
-        {onThread && !isEdit && (
-          <button type="button" className={style.message_action_button} title={t('message.thread')} onClick={() => onThread(message)}>
-            <IconChat size="16" />
-          </button>
-        )}
         {onReaction && !isDisabled && (
-          <button ref={pickerTriggerRef} type="button" className={style.message_action_button} title={t('message.addReaction')} onClick={handlePicker}>
+          <button ref={pickerTriggerRef} type="button" className={style.message_reaction_add} title={t('message.addReaction')} onClick={handlePicker}>
             <IconSmile size="16" />
           </button>
         )}

@@ -74,12 +74,10 @@ def get_replies(user_id: int, message_ulid: str) -> Result[list[MessageDTO], Acc
             ulid=m.ulid,
             reply_count=m.reply_count,
             text=m.text,
-            last_replied_at=None,
             created_at=m.created_at,
             updated_at=m.updated_at,
             author=author_map[m.author_id],
             reactions=reaction_map[m.id],
-            reply_authors=[],
         ) for m in messages
     ]
 
@@ -171,12 +169,10 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str) ->
         ulid=message.ulid,
         reply_count=0,
         text=message.text,
-        last_replied_at=None,
         created_at=message.created_at,
         updated_at=message.updated_at,
         author=author,
         reactions=[],
-        reply_authors=[],
     )
     return Result.ok(data)
 

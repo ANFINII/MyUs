@@ -8,8 +8,8 @@ const RECONNECT_BASE_MS = 1000
 const RECONNECT_MAX_MS = 30000
 
 type ChatEvent =
-  | { command: WsCommand.CreateMessage; message: Omit<Message, 'replyCount' | 'replyAuthors'> }
-  | { command: WsCommand.CreateReplyMessage; message: Omit<MessageReply, 'replyCount' | 'replyAuthors'> }
+  | { command: WsCommand.CreateMessage; message: Omit<Message, 'replyCount'> }
+  | { command: WsCommand.CreateReplyMessage; message: Omit<MessageReply, 'replyCount'> }
   | { command: WsCommand.UpdateMessage; message: { ulid: string; text: string } }
   | { command: WsCommand.DeleteMessage; message: { ulid: string } }
   | { command: WsCommand.ToggleReaction; message: MessageReaction & { ulid: string; userUlid: string } }
@@ -30,12 +30,12 @@ export function useChatWebSocket(props: Props): void {
   const handleChatEvent = useEffectEvent((data: ChatEvent) => {
     switch (data.command) {
       case WsCommand.CreateMessage: {
-        onCreateMessage({ ...data.message, replyCount: 0, replyAuthors: [] })
+        onCreateMessage({ ...data.message, replyCount: 0 })
         scrollToBottom()
         break
       }
       case WsCommand.CreateReplyMessage: {
-        onCreateReply({ ...data.message, replyCount: 0, replyAuthors: [] })
+        onCreateReply({ ...data.message, replyCount: 0 })
         break
       }
       case WsCommand.UpdateMessage: {
