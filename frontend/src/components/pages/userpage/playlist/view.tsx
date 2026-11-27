@@ -75,7 +75,7 @@ export default function UserpagePlaylist(props: Props): React.JSX.Element {
             <span className={style.header_title}>{t('playlist.title')}</span>
             <div className={style.columns}>
               <span className={style.duration}>{t('playlist.duration')}</span>
-              <span className={style.view}>{t('playlist.play')}</span>
+              <span className={style.view}>{t('manage.table.view')}</span>
               <span className={style.header_detail}>{t('playlist.detail')}</span>
               <span className={style.date}>{t('playlist.publishDate')}</span>
             </div>

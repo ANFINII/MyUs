@@ -105,7 +105,7 @@ export default function ManageVideos(props: Props): React.JSX.Element {
     },
     {
       key: 'viewCount',
-      header: t('manage.table.play'),
+      header: t('manage.table.view'),
       align: 'right',
       sortable: true,
       sortValue: (v) => v.viewCount,
