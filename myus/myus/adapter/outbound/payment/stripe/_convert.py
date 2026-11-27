@@ -29,10 +29,10 @@ def convert_stripe_event(event: stripe.Event, event_type: WebhookEventType, payl
         external_id=external_id,
         payload=payload.decode(),
         content=content,
+        last_error="",
+        attempts=0,
         occurred_at=stripe_datetime(event.created),
         processed_at=datetime.min.replace(tzinfo=timezone.utc),
-        attempts=0,
-        last_error="",
     )
 
 
@@ -186,8 +186,8 @@ def convert_stripe_subscription(subscription: stripe.Subscription) -> ProviderSu
         customer_id=customer if isinstance(customer, str) else customer.id,
         user_ulid=stripe_metadata(subscription, "user_ulid"),
         product_code=stripe_metadata(subscription, "product_code"),
-        price=stripe_price(subscription),
         status=stripe_subscription_status(subscription.status),
+        price=stripe_price(subscription),
         started_at=stripe_datetime(subscription.start_date),
         period_ends_at=stripe_period_end(subscription),
         canceled_at=stripe_datetime(subscription.canceled_at),

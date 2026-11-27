@@ -12,8 +12,8 @@ def convert_data(obj: Channel) -> ChannelData:
         avatar=obj.avatar.name or "",
         name=obj.name,
         description=obj.description,
-        is_default=obj.is_default,
         subscriber_count=obj.subscriber_count,
+        is_default=obj.is_default,
     )
 
 
@@ -25,6 +25,6 @@ def marshal_data(data: ChannelData) -> Channel:
         avatar=data.avatar,
         name=data.name,
         description=data.description,
-        is_default=data.is_default,
         subscriber_count=data.subscriber_count,
+        is_default=data.is_default,
     )

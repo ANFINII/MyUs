@@ -12,9 +12,9 @@ class ChannelOut(BaseModel):
     owner_ulid: str
     avatar: str
     name: str
-    is_default: bool
     description: str
     subscriber_count: int
+    is_default: bool
 
 
 class ChannelCreateOut(BaseModel):

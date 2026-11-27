@@ -3,9 +3,9 @@ export interface Channel {
   ownerUlid: string
   avatar: string
   name: string
-  isDefault: boolean
   description: string
   subscriberCount: number
+  isDefault: boolean
 }
 
 export interface ChannelIn {

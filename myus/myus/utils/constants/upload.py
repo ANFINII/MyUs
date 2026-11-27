@@ -32,9 +32,9 @@ class UploadRuleData:
 @dataclass(frozen=True, slots=True)
 class PictureUploadData:
     image: str
+    format: str
     width: int
     height: int
-    format: str
 
 
 @dataclass(frozen=True, slots=True)

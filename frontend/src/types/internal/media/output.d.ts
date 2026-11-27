@@ -83,8 +83,8 @@ export interface HiresUrlOut {
 export interface Blog extends Media {
   richtext: string
   paidText: string
-  isPromotion: boolean
   image: string
+  isPromotion: boolean
   product?: Product
 }
 
@@ -103,9 +103,9 @@ export interface Comic extends Media {
 export interface PictureImage {
   path: string
   url: string
+  format: string
   width: number
   height: number
-  format: string
 }
 
 export interface Picture extends Media {
@@ -188,9 +188,9 @@ export interface AudioDetail extends MediaDetail {
 export interface BlogDetail extends MediaDetail {
   richtext: string
   paidText: string
-  isPurchased: boolean
-  isPromotion: boolean
   image: string
+  isPromotion: boolean
+  isPurchased: boolean
   comments: Comment[]
   product?: Product
 }

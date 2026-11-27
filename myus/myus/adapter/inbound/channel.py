@@ -43,8 +43,8 @@ class ChannelAPI:
                 avatar=create_url(c.avatar),
                 name=c.name,
                 description=c.description,
-                is_default=c.is_default,
                 subscriber_count=c.subscriber_count,
+                is_default=c.is_default,
             )
             for c in channels
         ]
@@ -76,8 +76,8 @@ class ChannelAPI:
                 avatar=create_url(c.avatar),
                 name=c.name,
                 description=c.description,
-                is_default=c.is_default,
                 subscriber_count=c.subscriber_count,
+                is_default=c.is_default,
             )
             for c in channels
         ]

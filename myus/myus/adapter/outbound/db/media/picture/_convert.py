@@ -29,8 +29,8 @@ def convert_data(obj: Picture) -> PictureData:
             avatar=obj.channel.avatar.name or "",
             name=obj.channel.name,
             description=obj.channel.description,
-            is_default=obj.channel.is_default,
             subscriber_count=obj.channel.subscriber_count,
+            is_default=obj.channel.is_default,
         ),
         category=CategoryData(
             id=obj.category.id,
@@ -47,9 +47,9 @@ def image_data(obj: PictureImage) -> PictureImageData:
     return PictureImageData(
         id=obj.id,
         image=obj.image.name or "",
+        format=obj.format,
         width=obj.width,
         height=obj.height,
-        format=obj.format,
     )
 
 
@@ -74,8 +74,8 @@ def marshal_image_data(data: PictureImageData, picture_id: int, sequence: int) -
         id=data.id if data.id != 0 else None,
         picture_id=picture_id,
         image=data.image,
+        format=data.format,
         width=data.width,
         height=data.height,
-        format=data.format,
         sequence=sequence,
     )

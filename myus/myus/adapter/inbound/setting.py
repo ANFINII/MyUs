@@ -203,9 +203,9 @@ class SettingCustomAPI:
 
         data = SettingCustomOut(
             plan=user_data.user_plan.plan,
-            is_ad_shown=custom.is_ad_shown,
             bar_color=custom.bar_color,
             player_color=custom.player_color,
+            is_ad_shown=custom.is_ad_shown,
         )
 
         return 200, data

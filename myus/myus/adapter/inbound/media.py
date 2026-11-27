@@ -523,9 +523,9 @@ class BlogAPI:
                 content=obj.content,
                 richtext=obj.richtext,
                 paid_text=obj.paid_text,
-                is_purchased=obj.is_purchased,
-                is_promotion=obj.is_promotion,
                 image=obj.image,
+                is_promotion=obj.is_promotion,
+                is_purchased=obj.is_purchased,
                 comments=convert_comments(obj.comments),
                 product=convert_product(obj.product),
                 hashtags=convert_hashtags(obj.hashtags),
@@ -1180,9 +1180,9 @@ def convert_channel(obj: ChannelData) -> ChannelOut:
         owner_ulid=obj.owner_ulid,
         avatar=create_url(obj.avatar),
         name=obj.name,
-        is_default=obj.is_default,
         description=obj.description,
         subscriber_count=obj.subscriber_count,
+        is_default=obj.is_default,
     )
     return data
 
