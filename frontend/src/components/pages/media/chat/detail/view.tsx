@@ -38,7 +38,7 @@ interface ChatDetailState {
   joined: number
   thread: number
   likeCount: number
-  subscribeCount: number
+  subscriberCount: number
   isLike: boolean
   isSubscribe: boolean
   hashtags: Hashtag[]
@@ -63,7 +63,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     joined: detail.joined,
     thread: detail.thread,
     likeCount: detail.likeCount,
-    subscribeCount: detail.channel.subscriberCount,
+    subscriberCount: detail.channel.subscriberCount,
     isLike: detail.mediaUser.isLike,
     isSubscribe: detail.mediaUser.isSubscribe,
     hashtags: detail.hashtags,
@@ -83,7 +83,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const [isContentExpand, setIsContentExpand] = useState<boolean>(false)
   const [formState, setFormState] = useState<ChatDetailState>(initFormState)
 
-  const { messages, replies, message, reply, selectedUlid, joined, thread, likeCount, subscribeCount, isLike, isSubscribe, hashtags } = formState
+  const { messages, replies, message, reply, selectedUlid, joined, thread, likeCount, subscriberCount, isLike, isSubscribe, hashtags } = formState
 
   const scrollToBottom = useCallback(() => {
     if (messageAreaRef.current) {
@@ -255,7 +255,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     setFormState((prev) => ({ ...prev, ...data }))
   }
 
-  const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, isSubscribe: data.isSubscribe, subscribeCount: data.subscriberCount }))
+  const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, isSubscribe: data.isSubscribe, subscriberCount: data.subscriberCount }))
 
   return (
     <Main metaTitle="Chat">
@@ -309,7 +309,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
             <SectionContent
               detail={headerDetail}
               series={series}
-              subscribeCount={subscribeCount}
+              subscriberCount={subscriberCount}
               isContent={isContent}
               isContentExpand={isContentExpand}
               isFollowDisable={isFollowDisable}

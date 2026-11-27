@@ -36,7 +36,7 @@ export interface MediaDetailState {
   isLike: boolean
   isSubscribe: boolean
   likeCount: number
-  subscribeCount: number
+  subscriberCount: number
   text: string
   comments: Comment[]
   hashtags: Hashtag[]
@@ -66,7 +66,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
     isLike: mediaUser.isLike,
     isSubscribe: mediaUser.isSubscribe,
     likeCount: media.likeCount,
-    subscribeCount: channel.subscriberCount,
+    subscriberCount: channel.subscriberCount,
     text: '',
     comments: media.comments,
     hashtags: media.hashtags,
@@ -82,7 +82,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
   const [isCommentView, setIsCommentView] = useState<boolean>(false)
   const [formState, setFormState] = useState<MediaDetailState>(initFormState)
 
-  const { isLike, isSubscribe, likeCount, subscribeCount, text, comments, hashtags } = formState
+  const { isLike, isSubscribe, likeCount, subscriberCount, text, comments, hashtags } = formState
   const isOwner = user.isActive && user.ulid === channel.ownerUlid
   const isFollowDisable = !user.isActive || user.ulid === channel.ownerUlid
   const handleContentView = () => setIsContentView(!isContentView)
@@ -102,7 +102,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
     setFormState((prev) => ({ ...prev, ...data }))
   }
 
-  const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, isSubscribe: data.isSubscribe, subscribeCount: data.subscriberCount }))
+  const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, isSubscribe: data.isSubscribe, subscriberCount: data.subscriberCount }))
 
   const handleMediaComment = async () => {
     handleLoading(true)
@@ -141,9 +141,9 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
 
         <div>
           <HStack gap="4" justify="between">
-            <ProfileInfo avatar={channel.avatar} ulid={channel.ownerUlid} name={channel.name} countLabel={t('count.subscribers')} count={subscribeCount} />
+            <ProfileInfo avatar={channel.avatar} ulid={channel.ownerUlid} name={channel.name} countLabel={t('count.subscribers')} count={subscriberCount} />
             <div className={style.content_detail_p2}>
-              <SubscribeButton isSubscribe={isSubscribe} disabled={isFollowDisable} count={subscribeCount} channel={channel} onSubscribe={handleSubscribe} />
+              <SubscribeButton isSubscribe={isSubscribe} disabled={isFollowDisable} count={subscriberCount} channel={channel} onSubscribe={handleSubscribe} />
             </div>
           </HStack>
           <MediaDescription content={content} isExpand={isContentView} className={style.content_detail_p1} onExpand={handleContentView} />

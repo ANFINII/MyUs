@@ -26,7 +26,7 @@ import style from './SectionContent.module.scss'
 interface Props {
   detail: ChatDetail
   series: MediaSeries<Chat>
-  subscribeCount: number
+  subscriberCount: number
   isContent: boolean
   isContentExpand: boolean
   isFollowDisable: boolean
@@ -39,7 +39,7 @@ interface Props {
 }
 
 export default function SectionContent(props: Props): React.JSX.Element {
-  const { detail, series, subscribeCount, isContent, isContentExpand, isFollowDisable, isOwner, onLike, onSubscribe, onContentExpand, onHashtags, onClose } = props
+  const { detail, series, subscriberCount, isContent, isContentExpand, isFollowDisable, isOwner, onLike, onSubscribe, onContentExpand, onHashtags, onClose } = props
   const { ulid, title, content, viewCount, joined, thread, likeCount, publishedAt, endsOn, expiresAt, channel, hashtags, mediaUser } = detail
 
   const { t } = useTranslation()
@@ -88,12 +88,12 @@ export default function SectionContent(props: Props): React.JSX.Element {
           </VStack>
           <Divide />
           <HStack gap="4" justify="between">
-            <ProfileInfo avatar={channel.avatar} ulid={channel.ownerUlid} name={channel.name} countLabel={t('count.subscribers')} count={subscribeCount} />
+            <ProfileInfo avatar={channel.avatar} ulid={channel.ownerUlid} name={channel.name} countLabel={t('count.subscribers')} count={subscriberCount} />
             <div className={style.subscribe}>
               <SubscribeButton
                 isSubscribe={mediaUser.isSubscribe}
                 disabled={isFollowDisable}
-                count={subscribeCount}
+                count={subscriberCount}
                 channel={channel}
                 onSubscribe={onSubscribe}
               />
