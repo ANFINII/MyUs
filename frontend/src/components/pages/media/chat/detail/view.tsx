@@ -5,11 +5,11 @@ import { globalAdsQuery } from 'lib/query/options'
 import { SubscribeOut } from 'types/internal/channel'
 import { Hashtag } from 'types/internal/hashtag'
 import { ChatDetails } from 'types/internal/media/output'
-import { Message, MessageReply, MessageCreateIn, MessageUpdateIn } from 'types/internal/message'
+import { Message, MessageReply, MessageCreateIn, MessageUpdateIn, MessageReaction, MessageReactionIn } from 'types/internal/message'
 import { LikeMediaIn } from 'types/internal/user'
-import { postMessage, getReplies, putMessage, deleteMessage } from 'api/internal/message'
+import { postMessage, getReplies, putMessage, deleteMessage, postMessageReaction } from 'api/internal/message'
 import { postLikeMedia } from 'api/internal/user'
-import { FetchError, MediaType } from 'utils/constants/enum'
+import { FetchError, MediaType, ReactionEmoji } from 'utils/constants/enum'
 import { dateLocal } from 'utils/functions/datetime'
 import { useChatWebSocket } from 'components/hooks/useChatWebSocket'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -127,6 +127,16 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     return ![...prev.messages, ...replies].some((m) => m.author.ulid === authorUlid)
   }
 
+  const toggleReaction = <T extends Message>(message: T, userUlid: string, reaction: MessageReaction): T => {
+    const emojis = Object.values(ReactionEmoji)
+    const current = message.reactions.find((r) => r.emoji === reaction.emoji)
+    const next = { ...reaction, isReacted: userUlid === user.ulid ? reaction.isReacted : (current?.isReacted ?? false) }
+    const reactions = [...message.reactions.filter((r) => r.emoji !== reaction.emoji), next]
+      .filter((r) => r.reactionCount > 0)
+      .sort((a, b) => emojis.indexOf(a.emoji) - emojis.indexOf(b.emoji))
+    return { ...message, reactions }
+  }
+
   const handleWsCreateMessage = (message: Message) => {
     setFormState((prev) => {
       if (prev.messages.some((m) => m.ulid === message.ulid)) return prev
@@ -175,12 +185,21 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     })
   }
 
+  const handleWsToggleReaction = (ulid: string, userUlid: string, reaction: MessageReaction) => {
+    setFormState((prev) => ({
+      ...prev,
+      messages: prev.messages.map((m) => (m.ulid === ulid ? toggleReaction(m, userUlid, reaction) : m)),
+      replies: Object.fromEntries(Object.entries(prev.replies).map(([key, list]) => [key, list.map((r) => (r.ulid === ulid ? toggleReaction(r, userUlid, reaction) : r))])),
+    }))
+  }
+
   useChatWebSocket({
     ulid: isLocked ? undefined : String(router.query.ulid ?? ''),
     onCreateMessage: handleWsCreateMessage,
     onCreateReply: handleWsCreateReply,
     onUpdateMessage: handleWsUpdateMessage,
     onDeleteMessage: handleWsDeleteMessage,
+    onToggleReaction: handleWsToggleReaction,
     scrollToBottom,
   })
 
@@ -223,6 +242,13 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const handleDeleteMessage = async (ulid: string) => {
     const ret = await deleteMessage(ulid)
     if (ret.isErr()) return handleToast(FetchError.Delete, true)
+  }
+
+  const handleReaction = async (ulid: string, emoji: ReactionEmoji) => {
+    const request: MessageReactionIn = { emoji }
+    const ret = await postMessageReaction(ulid, request)
+    if (ret.isErr()) return handleToast(FetchError.Post, true)
+    handleWsToggleReaction(ulid, user.ulid, ret.value)
   }
 
   const handleMessageSubmit = async (e: FormEvent) => {
@@ -287,6 +313,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                       onSubmit={handleMessageSubmit}
                       onEdit={handleEditMessage}
                       onDelete={handleDeleteMessage}
+                      onReaction={handleReaction}
                     />
                   )}
                 </div>
@@ -303,6 +330,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                 onSubmit={handleReplySubmit}
                 onEdit={handleEditMessage}
                 onDelete={handleDeleteMessage}
+                onReaction={handleReaction}
               />
             </div>
             <SectionContent

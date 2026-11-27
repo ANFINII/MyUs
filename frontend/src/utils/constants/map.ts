@@ -1,4 +1,4 @@
-import { BarColor, MediaPath, MediaType, PlayerColor } from 'utils/constants/enum'
+import { BarColor, MediaPath, MediaType, PlayerColor, ReactionEmoji } from 'utils/constants/enum'
 
 export const mediaTypeMap: Record<string, MediaType> = {
   Video: MediaType.Video,
@@ -36,4 +36,25 @@ export const playerColorMap: Record<PlayerColor, string> = {
   [PlayerColor.White]: 'rgb(245, 245, 245)',
   [PlayerColor.Gray]: 'rgb(90, 95, 105)',
   [PlayerColor.Black]: 'rgb(20, 20, 20)',
+}
+
+export const reactionEmojiMap: Record<ReactionEmoji, string> = {
+  [ReactionEmoji.ThumbsUp]: '👍',
+  [ReactionEmoji.Clap]: '👏',
+  [ReactionEmoji.Hands]: '🙌',
+  [ReactionEmoji.Pray]: '🙏',
+  [ReactionEmoji.Ok]: '👌',
+  [ReactionEmoji.Muscle]: '💪',
+  [ReactionEmoji.Heart]: '❤️',
+  [ReactionEmoji.Party]: '🎉',
+  [ReactionEmoji.Fire]: '🔥',
+  [ReactionEmoji.Sparkles]: '✨',
+  [ReactionEmoji.Hundred]: '💯',
+  [ReactionEmoji.Eyes]: '👀',
+  [ReactionEmoji.Laugh]: '😂',
+  [ReactionEmoji.Surprise]: '😮',
+  [ReactionEmoji.HeartEyes]: '😍',
+  [ReactionEmoji.Pleading]: '🥺',
+  [ReactionEmoji.Cry]: '😢',
+  [ReactionEmoji.Thinking]: '🤔',
 }

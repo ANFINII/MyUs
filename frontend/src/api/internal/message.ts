@@ -1,7 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { Message, MessageCreateIn, MessageUpdateIn } from 'types/internal/message'
-import { apiMessages, apiMessage } from 'api/uri'
+import { Message, MessageCreateIn, MessageUpdateIn, MessageReaction, MessageReactionIn } from 'types/internal/message'
+import { apiMessages, apiMessage, apiMessageReaction } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const postMessage = async (request: MessageCreateIn): Promise<ApiOut<Message>> => {
@@ -18,4 +18,8 @@ export const putMessage = async (ulid: string, request: MessageUpdateIn): Promis
 
 export const deleteMessage = async (ulid: string): Promise<ApiOut<void>> => {
   return await apiOut(apiClient('json').delete(apiMessage(ulid)))
+}
+
+export const postMessageReaction = async (ulid: string, request: MessageReactionIn): Promise<ApiOut<MessageReaction>> => {
+  return await apiOut(apiClient('json').post(apiMessageReaction(ulid), camelSnake(request)))
 }

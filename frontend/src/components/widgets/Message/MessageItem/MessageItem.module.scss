@@ -58,6 +58,49 @@
       @include tiptap.tiptap;
     }
 
+    .message_reaction_row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    .message_reaction {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      height: 25px;
+      padding: 0 8px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1;
+      color: rgb(80, 80, 80);
+      border: none;
+      border-radius: 15px;
+      background: rgb(240, 240, 240);
+      transition: background 0.1s;
+      cursor: pointer;
+
+      span {
+        display: flex;
+        align-items: center;
+      }
+
+      &:hover {
+        background: rgb(230, 230, 230);
+      }
+
+      &.active {
+        color: rgb(20, 100, 180);
+        border: 1px solid rgb(150, 190, 230);
+        background: rgb(230, 240, 250);
+
+        &:hover {
+          background: rgb(220, 235, 250);
+        }
+      }
+    }
+
     .message_thread_row {
       display: flex;
       align-items: center;
@@ -94,6 +137,10 @@
     position: absolute;
     top: 4px;
     right: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px;
     border: 1px solid rgb(210, 210, 210);
     border-radius: 5px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
@@ -103,6 +150,55 @@
 
     button {
       border-radius: 5px;
+
+      &:hover {
+        background: rgb(240, 240, 240);
+      }
+    }
+
+    .message_reaction_add {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 30px;
+      height: 30px;
+      color: rgb(100, 100, 100);
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    .message_reaction_picker {
+      position: absolute;
+      top: 45px;
+      right: 0;
+      display: grid;
+      grid-template-columns: repeat(6, 30px);
+      gap: 5px;
+      padding: 5px;
+      border: 1px solid rgb(210, 210, 210);
+      border-radius: 5px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      background: rgb(255, 255, 255);
+      z-index: 10;
+
+      button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 30px;
+        height: 30px;
+        font-size: 18px;
+        line-height: 1;
+        border: none;
+        border-radius: 5px;
+        background: none;
+        cursor: pointer;
+
+        &:hover {
+          background: rgb(240, 240, 240);
+        }
+      }
     }
 
     &.visible {

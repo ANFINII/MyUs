@@ -1,8 +1,11 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Message } from 'types/internal/message'
+import { ReactionEmoji } from 'utils/constants/enum'
+import { reactionEmojiMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
 import { sanitizeHtml } from 'utils/functions/sanitize'
+import { useClickOutside } from 'components/hooks/useClickOutside'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
@@ -10,6 +13,7 @@ import ActionButton from 'components/parts/Action/Button'
 import AvatarLink from 'components/parts/Avatar/Link'
 import IconEdit from 'components/parts/Icon/Edit'
 import IconLink from 'components/parts/Icon/Link'
+import IconSmile from 'components/parts/Icon/Smile'
 import IconTrash from 'components/parts/Icon/Trash'
 import HStack from 'components/parts/Stack/Horizontal'
 import MessageDeleteModal from 'components/widgets/Modal/MessageDelete'
@@ -22,25 +26,32 @@ interface Props {
   onThread?: (message: Message) => void
   onEdit?: (ulid: string, text: string) => void
   onDelete?: (ulid: string) => void
+  onReaction?: (ulid: string, emoji: ReactionEmoji) => void
 }
 
 export default function MessageItem(props: Props): React.JSX.Element {
-  const { message, isDisabled = false, onThread, onEdit, onDelete } = props
+  const { message, isDisabled = false, onThread, onEdit, onDelete, onReaction } = props
 
   const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
   const { formatDatetime } = useDatetime()
+  const pickerRef = useRef<HTMLDivElement>(null)
+  const pickerTriggerRef = useRef<HTMLButtonElement>(null)
   const [isMenu, setIsMenu] = useState<boolean>(false)
+  const [isPicker, setIsPicker] = useState<boolean>(false)
   const [isEdit, setIsEdit] = useState<boolean>(false)
   const [isModal, setIsModal] = useState<boolean>(false)
   const [editText, setEditText] = useState<string>(message.text)
+
+  useClickOutside({ actionRef: pickerRef, triggerRef: pickerTriggerRef, isActive: isPicker, onClick: () => setIsPicker(false) })
 
   const chatUlid = String(router.query.ulid ?? '')
   const threadPath = `/media/chat/${chatUlid}/thread/${message.ulid}`
   const isOwner = message.author.ulid === user.ulid
 
   const handleMenu = () => setIsMenu(!isMenu)
+  const handlePicker = () => setIsPicker(!isPicker)
   const handleModal = () => setIsModal(!isModal)
 
   const handleEditStart = () => {
@@ -59,6 +70,11 @@ export default function MessageItem(props: Props): React.JSX.Element {
   const handleDelete = () => {
     onDelete?.(message.ulid)
     setIsModal(false)
+  }
+
+  const handleReaction = (emoji: ReactionEmoji) => {
+    onReaction?.(message.ulid, emoji)
+    setIsPicker(false)
   }
 
   const handleCopyLink = () => {
@@ -90,6 +106,16 @@ export default function MessageItem(props: Props): React.JSX.Element {
         ) : (
           <div className={style.message_text} dangerouslySetInnerHTML={{ __html: sanitizeHtml(message.text) }} />
         )}
+        {!isEdit && message.reactions.length > 0 && (
+          <div className={style.message_reaction_row}>
+            {message.reactions.map((r) => (
+              <button key={r.emoji} type="button" className={cx(style.message_reaction, r.isReacted && style.active)} disabled={isDisabled} onClick={() => handleReaction(r.emoji)}>
+                <span>{reactionEmojiMap[r.emoji]}</span>
+                <span>{r.reactionCount}</span>
+              </button>
+            ))}
+          </div>
+        )}
         {onThread && !isEdit && (
           <div className={style.message_thread_row}>
             <span className={style.message_thread_link} onClick={() => onThread(message)}>
@@ -101,8 +127,22 @@ export default function MessageItem(props: Props): React.JSX.Element {
           </div>
         )}
       </div>
-      <div className={cx(style.message_action, isMenu && style.visible)}>
+      <div className={cx(style.message_action, (isMenu || isPicker) && style.visible)}>
+        {onReaction && !isDisabled && (
+          <button ref={pickerTriggerRef} type="button" className={style.message_reaction_add} title={t('message.addReaction')} onClick={handlePicker}>
+            <IconSmile size="16" />
+          </button>
+        )}
         <ActionButton open={isMenu} onMenu={handleMenu} actionItems={actionItems} />
+        {isPicker && (
+          <div ref={pickerRef} className={style.message_reaction_picker}>
+            {Object.values(ReactionEmoji).map((emoji) => (
+              <button key={emoji} type="button" onClick={() => handleReaction(emoji)}>
+                {reactionEmojiMap[emoji]}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
       <MessageDeleteModal open={isModal} onClose={handleModal} onAction={handleDelete} message={message} />
     </div>
