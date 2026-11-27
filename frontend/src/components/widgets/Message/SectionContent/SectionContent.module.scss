@@ -53,7 +53,7 @@
 
   .left {
     flex: 1;
-    min-width: 0;
+    min-width: 280px;
 
     .dates {
       flex-wrap: wrap;
@@ -68,13 +68,9 @@
   }
 
   .right {
-    flex-shrink: 0;
-    width: 450px;
+    flex: 0 1 450px;
+    min-width: 0;
     margin-left: 20px;
-
-    &:empty {
-      display: none;
-    }
 
     .series {
       margin-top: 16px;
@@ -112,11 +108,17 @@
 
     .left {
       flex: none;
+      min-width: 0;
     }
 
     .right {
+      flex: none;
       width: 100%;
       margin-left: 0;
+
+      &:empty {
+        display: none;
+      }
     }
   }
 }
