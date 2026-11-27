@@ -9,6 +9,7 @@
   transition: background 0.1s;
 
   > :first-child {
+    display: flex;
     flex-shrink: 0;
   }
 
@@ -21,8 +22,10 @@
     min-width: 0;
 
     .message_meta {
-      min-height: 20px;
-      margin: -3px 0 0 0;
+      display: flex;
+      align-items: baseline;
+      height: 20px;
+      line-height: 20px;
       white-space: nowrap;
 
       p {
@@ -47,7 +50,7 @@
 
     .message_text {
       font-size: 14px;
-      line-height: 1.42;
+      line-height: 20px;
       overflow-wrap: break-word;
       overflow: hidden;
 
@@ -91,12 +94,12 @@
       }
 
       &.active {
-        color: rgb(20, 110, 110);
-        border: 1px solid rgb(100, 185, 185);
-        background: rgb(215, 240, 240);
+        color: rgb(20, 100, 180);
+        border: 1px solid rgb(150, 190, 230);
+        background: rgb(230, 240, 250);
 
         &:hover {
-          background: rgb(205, 235, 235);
+          background: rgb(220, 235, 250);
         }
       }
     }
@@ -104,10 +107,10 @@
     .message_thread {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 5px;
       width: fit-content;
-      margin-top: 5px;
-      padding: 4px 8px 4px 4px;
+      margin: 5px 0 0 -5px;
+      padding: 5px 10px 5px 5px;
       border: none;
       border-radius: 5px;
       background: none;
@@ -122,6 +125,7 @@
     .message_thread_avatars {
       display: flex;
       gap: 5px;
+      margin-right: 5px;
     }
 
     .message_thread_avatar {
