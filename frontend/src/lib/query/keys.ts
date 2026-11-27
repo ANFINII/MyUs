@@ -28,6 +28,7 @@ export const queryKeys = {
   mediaPicture: (ulid: string) => ['media', 'picture', ulid] as const,
   mediaChats: (params: SearchParams) => ['media', 'chat', params] as const,
   mediaChat: (ulid: string) => ['media', 'chat', ulid] as const,
+  messageLinks: (ulids: string[]) => ['message', 'link', ulids] as const,
   userpage: (ulid: string) => ['userpage', ulid] as const,
   userpageMedia: (ulid: string, channelUlid: string, params: SearchParams) => ['userpage', ulid, 'media', channelUlid, params] as const,
   userpageSeriesList: (ulid: string, channelUlid: string) => ['userpage', ulid, 'series', channelUlid] as const,

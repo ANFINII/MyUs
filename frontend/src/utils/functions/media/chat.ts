@@ -46,3 +46,20 @@ export const bottomSpace = (element: HTMLElement): number => {
 }
 
 export const messageElementId = (ulid: string): string => `message_${ulid}`
+
+const MESSAGE_LINK_MAX = 5
+const MESSAGE_LINK_PATTERN = /\/media\/chat\/[^/]+\/(?:message|thread\/[^/]+)\/([^/]+)$/
+
+export const messageLinkUlid = (href: string): string => {
+  const url = new URL(href, window.location.origin)
+  if (url.origin !== window.location.origin) return ''
+  return url.pathname.match(MESSAGE_LINK_PATTERN)?.[1] ?? ''
+}
+
+export const messageLinkHrefs = (html: string): string[] => {
+  const doc = new DOMParser().parseFromString(html, 'text/html')
+  const hrefs = Array.from(doc.querySelectorAll('a'), (a) => a.getAttribute('href') ?? '').filter((href) => messageLinkUlid(href))
+  return [...new Set(hrefs)].slice(0, MESSAGE_LINK_MAX)
+}
+
+export const messageText = (html: string): string => new DOMParser().parseFromString(html, 'text/html').body.textContent ?? ''

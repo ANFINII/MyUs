@@ -867,7 +867,8 @@
     "period": "期間 {{datetime}}",
     "noPeriod": "期間 無期限",
     "expiresAt": "参加できる期限 {{datetime}}",
-    "addReaction": "リアクションを付ける"
+    "addReaction": "リアクションを付ける",
+    "linkNotJoined": "参加者だけが見られるメッセージです"
   },
   "modal": {
     "subscribeDelete": {
