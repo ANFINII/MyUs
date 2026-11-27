@@ -2,7 +2,7 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from typing import assert_never
 from django.utils.timezone import localdate
-from myus.domain.advertise.price import ADS_CANCEL_DAYS, advertise_refund, advertise_used_days
+from myus.domain.advertise.price import AD_CANCEL_DAYS, ad_refund, ad_used_days
 from myus.domain.advertise.interface import AdvertiseInterface, FilterOption as AdvertiseFilterOption, PageOption as AdvertisePageOption, SortOption as AdvertiseSortOption
 from myus.domain.media.chat.data import ChatData
 from myus.domain.payment.customer.interface import PaymentCustomerInterface
@@ -21,7 +21,7 @@ from myus.domain.payment.transaction.interface import TransactionInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, CommandError, ConflictError, FatalError, FindError, ForbiddenError, HistoryCorruptedError, InputError, NotFoundError, Result, ValidationError
-from myus.utils.enum.advertise import AdsType, AdsStatus
+from myus.utils.enum.advertise import AdType, AdStatus
 from myus.utils.enum.i18n import Locale
 from myus.utils.enum.payment import CancelError, PaymentProvider, PaymentType, RefundError, SubscriptionStatus
 from myus.utils.enum.user import PlanName
@@ -29,7 +29,7 @@ from myus.utils.functions.common import create_frontend_url
 from myus.utils.functions.map import country_currency, product_media_type
 from myus.utils.functions.transaction import atomic_result
 from ._convert import get_purchase_ids_data, get_payment_repository, get_payment_seller_data, save_payment_seller_data, get_active_subscription_data, save_payment_event_data, save_provider_subscription_data, save_cancellation_request_data, save_cancellation_failure_data, save_processed_payment_event_data, save_failed_payment_event_data, save_payment_projection_data, save_subscription_projection_data, PAYMENT_EVENT_MAX_ATTEMPTS, PLATFORM_FEE_RATE
-from ..advertise._convert import get_advertise_price_data
+from ..advertise._convert import get_ad_price_data
 from ..dto.ledger import LedgerRowDTO
 from ..dto.plan import PlanPriceDTO
 from ..dto.seller import SellerDTO
@@ -186,7 +186,7 @@ def create_product_checkout(user_id: int, product_ulid: str, locale: Locale) -> 
 
 
 @Result.shield_exception()
-def create_advertise_checkout(user_id: int, advertise_ulid: str, locale: Locale) -> Result[CheckoutResult, InputError]:
+def create_ad_checkout(user_id: int, ad_ulid: str, locale: Locale) -> Result[CheckoutResult, InputError]:
     user_ret = get_user_data(user_id=user_id)
     if user_ret.is_err:
         return Result.err(user_ret.err_value)
@@ -196,13 +196,13 @@ def create_advertise_checkout(user_id: int, advertise_ulid: str, locale: Locale)
         return Result.err(NotFoundError("error.userNotFound"))
 
     repo = injector.get(AdvertiseInterface)
-    ids_ret = repo.get_ids(AdvertiseFilterOption(ulid=advertise_ulid, owner_id=user_id), AdvertiseSortOption(), AdvertisePageOption(limit=1))
+    ids_ret = repo.get_ids(AdvertiseFilterOption(ulid=ad_ulid, owner_id=user_id), AdvertiseSortOption(), AdvertisePageOption(limit=1))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
     if len(ids) == 0:
-        log.warning("not found", advertise_ulid=advertise_ulid, user_id=user_id)
+        log.warning("not found", ad_ulid=ad_ulid, user_id=user_id)
         return Result.err(NotFoundError("error.advertiseNotFound"))
 
     objs_ret = repo.bulk_get(ids)
@@ -211,28 +211,28 @@ def create_advertise_checkout(user_id: int, advertise_ulid: str, locale: Locale)
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    if obj.type != AdsType.ALL or obj.status != AdsStatus.PENDING:
-        log.warning("not pending", advertise_ulid=advertise_ulid, type=obj.type.value, status=obj.status.value)
+    if obj.type != AdType.ALL or obj.status != AdStatus.PENDING:
+        log.warning("not pending", ad_ulid=ad_ulid, type=obj.type.value, status=obj.status.value)
         return Result.err(ValidationError("error.advertiseAlreadyPaid"))
 
-    price_ret = get_advertise_price_data(obj.weeks, obj.format, obj.regions, obj.price.currency)
+    price_ret = get_ad_price_data(obj.weeks, obj.format, obj.regions, obj.price.currency)
     if price_ret.is_err:
         return Result.err(price_ret.err_value)
 
-    advertise_price = price_ret.ok_value
-    save_ret = repo.bulk_save([replace(obj, price=advertise_price.price)])
+    ad_price = price_ret.ok_value
+    save_ret = repo.bulk_save([replace(obj, price=ad_price.price)])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
-    advertise_url = f"{create_frontend_url(locale)}/manage/advertise"
+    ad_url = f"{create_frontend_url(locale)}/manage/advertise"
     data = CheckoutData(
         product_code=obj.ulid,
         description=obj.title,
-        price=advertise_price.price,
+        price=ad_price.price,
         payment_type=PaymentType.ONE_TIME,
         customer=CustomerData(user_ulid=user.user.ulid, email=user.user.email),
-        redirect=RedirectUrlsData(success_url=advertise_url, cancel_url=advertise_url),
-        marketplace=MarketplaceData(seller_id="", application_fee=Money(amount=0, currency=advertise_price.price.currency)),
+        redirect=RedirectUrlsData(success_url=ad_url, cancel_url=ad_url),
+        marketplace=MarketplaceData(seller_id="", application_fee=Money(amount=0, currency=ad_price.price.currency)),
         locale=locale,
     )
 
@@ -246,15 +246,15 @@ def create_advertise_checkout(user_id: int, advertise_ulid: str, locale: Locale)
 
 
 @Result.shield_exception()
-def cancel_advertise(user_id: int, advertise_ulid: str) -> Result[RefundResult, InputError]:
+def cancel_ad(user_id: int, ad_ulid: str) -> Result[RefundResult, InputError]:
     repo = injector.get(AdvertiseInterface)
-    ids_ret = repo.get_ids(AdvertiseFilterOption(ulid=advertise_ulid, owner_id=user_id), AdvertiseSortOption(), AdvertisePageOption(limit=1))
+    ids_ret = repo.get_ids(AdvertiseFilterOption(ulid=ad_ulid, owner_id=user_id), AdvertiseSortOption(), AdvertisePageOption(limit=1))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
     if len(ids) == 0:
-        log.warning("not found", advertise_ulid=advertise_ulid, user_id=user_id)
+        log.warning("not found", ad_ulid=ad_ulid, user_id=user_id)
         return Result.err(NotFoundError("error.advertiseNotFound"))
 
     objs_ret = repo.bulk_get(ids)
@@ -263,13 +263,13 @@ def cancel_advertise(user_id: int, advertise_ulid: str) -> Result[RefundResult, 
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    if obj.type != AdsType.ALL or obj.status != AdsStatus.ACTIVE or obj.transaction_id == 0 or obj.ends_on is None:
-        log.info("not cancelable", advertise_ulid=advertise_ulid, type=obj.type.value, status=obj.status.value, transaction_id=obj.transaction_id)
+    if obj.type != AdType.ALL or obj.status != AdStatus.ACTIVE or obj.transaction_id == 0 or obj.ends_on is None:
+        log.info("not cancelable", ad_ulid=ad_ulid, type=obj.type.value, status=obj.status.value, transaction_id=obj.transaction_id)
         return Result.err(ValidationError("error.advertiseCancelExpired"))
 
-    used_days = advertise_used_days(obj.weeks, obj.ends_on, localdate())
-    if used_days > ADS_CANCEL_DAYS:
-        log.info("cancel expired", advertise_ulid=advertise_ulid, used_days=used_days)
+    used_days = ad_used_days(obj.weeks, obj.ends_on, localdate())
+    if used_days > AD_CANCEL_DAYS:
+        log.info("cancel expired", ad_ulid=ad_ulid, used_days=used_days)
         return Result.err(ValidationError("error.advertiseCancelExpired"))
 
     transaction_repo = injector.get(TransactionInterface)
@@ -279,10 +279,10 @@ def cancel_advertise(user_id: int, advertise_ulid: str) -> Result[RefundResult, 
 
     transactions = transactions_ret.ok_value
     if len(transactions) == 0:
-        log.error("transaction not found", advertise_ulid=advertise_ulid, transaction_id=obj.transaction_id)
+        log.error("transaction not found", ad_ulid=ad_ulid, transaction_id=obj.transaction_id)
         return Result.err(NotFoundError("error.advertiseNotFound"))
 
-    refund = advertise_refund(obj.price, obj.weeks, used_days)
+    refund = ad_refund(obj.price, obj.weeks, used_days)
     payment_repo = get_payment_repository(CHECKOUT_PROVIDER)
     refund_ret = payment_repo.refund_payment(transactions[0].external_id, refund.amount, f"advertise-cancel-{obj.ulid}")
     if refund_ret.is_err:
@@ -291,15 +291,15 @@ def cancel_advertise(user_id: int, advertise_ulid: str) -> Result[RefundResult, 
     refund_result = refund_ret.ok_value
     if isinstance(refund_result, RefundFailedData):
         if refund_result.error == RefundError.NETWORK_ERROR:
-            log.warning("refund result unknown", advertise_ulid=advertise_ulid)
+            log.warning("refund result unknown", ad_ulid=ad_ulid)
         return Result.ok(refund_result)
 
-    save_ret = repo.bulk_save([replace(obj, status=AdsStatus.CANCELED)])
+    save_ret = repo.bulk_save([replace(obj, status=AdStatus.CANCELED)])
     if save_ret.is_err:
-        log.error("refunded but not canceled", advertise_ulid=advertise_ulid, error=str(save_ret.err_value))
+        log.error("refunded but not canceled", ad_ulid=ad_ulid, error=str(save_ret.err_value))
         return Result.err(save_ret.err_value)
 
-    log.info("canceled", advertise_ulid=advertise_ulid, used_days=used_days, refund=refund.amount)
+    log.info("canceled", ad_ulid=ad_ulid, used_days=used_days, refund=refund.amount)
     return Result.ok(refund_result)
 
 

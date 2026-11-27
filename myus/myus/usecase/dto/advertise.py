@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from datetime import date
 from myus.domain.payment.data import Money
-from myus.utils.enum.advertise import AdsType
+from myus.utils.enum.advertise import AdType
 from myus.utils.enum.i18n import Region
 
 
@@ -11,7 +11,7 @@ class AdvertiseCreateDTO:
     url: str
     content: str
     is_published: bool
-    type: AdsType
+    type: AdType
     weeks: int
     regions: list[Region]
     ends_on: date | None

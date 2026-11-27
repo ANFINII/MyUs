@@ -10,7 +10,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.i18n import Locale
 from myus.utils.enum.payment import CancelError, CheckoutError, PaymentMethodSessionError, PaymentProvider, PlanChangeError, RefundError, RevokeError, SellerOnboardError, SellerStatusError, WebhookEventType, WebhookVerifyError
-from ._convert import convert_stripe_advertise, convert_stripe_balance, convert_stripe_event, convert_stripe_paid, convert_stripe_params, convert_stripe_payout, convert_stripe_purchase, convert_stripe_subscription, stripe_currency, stripe_id, stripe_locale, stripe_period_end, stripe_price_id
+from ._convert import convert_stripe_ad, convert_stripe_balance, convert_stripe_event, convert_stripe_paid, convert_stripe_params, convert_stripe_payout, convert_stripe_purchase, convert_stripe_subscription, stripe_currency, stripe_id, stripe_locale, stripe_period_end, stripe_price_id
 from ._type import stripe_event_type
 
 
@@ -274,7 +274,7 @@ def stripe_event_content(event_type: WebhookEventType, obj: dict[str, Any]) -> t
 
             transfer = charge.transfer
             if transfer is None:
-                return payment_intent.id, convert_stripe_advertise(session, payment_intent, charge, charge.balance_transaction)
+                return payment_intent.id, convert_stripe_ad(session, payment_intent, charge, charge.balance_transaction)
 
             if not isinstance(transfer, stripe.Transfer) or not isinstance(transfer.balance_transaction, stripe.BalanceTransaction):
                 raise ValueError(f"transfer missing payment_intent={payment_intent.id}")

@@ -252,18 +252,18 @@ export enum NotificationObjectType {
   Message = 'Message',
 }
 
-export enum AdsType {
+export enum AdType {
   All = 'All',
   One = 'One',
 }
 
-export enum AdsStatus {
+export enum AdStatus {
   Pending = 'Pending',
   Active = 'Active',
   Canceled = 'Canceled',
 }
 
-export enum AdsFormat {
+export enum AdFormat {
   Image = 'Image',
   Video = 'Video',
 }

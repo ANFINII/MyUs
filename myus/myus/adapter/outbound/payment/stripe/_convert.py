@@ -255,7 +255,7 @@ def convert_stripe_purchase(session: stripe.checkout.Session, payment_intent: st
 
 
 
-def convert_stripe_advertise(session: stripe.checkout.Session, payment_intent: stripe.PaymentIntent, charge: stripe.Charge, balance: stripe.BalanceTransaction) -> AdvertisePaidContent:
+def convert_stripe_ad(session: stripe.checkout.Session, payment_intent: stripe.PaymentIntent, charge: stripe.Charge, balance: stripe.BalanceTransaction) -> AdvertisePaidContent:
     metadata = payment_intent.metadata
     return AdvertisePaidContent(
         customer_id=stripe_id(session.customer),
