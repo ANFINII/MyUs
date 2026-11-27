@@ -894,7 +894,7 @@
     }
   },
   "hashtag": {
-    "select": "#タグを付ける",
+    "select": "#タグ",
     "placeholder": "タグ名",
     "new": "(新規)",
     "empty": "候補なし",
