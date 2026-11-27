@@ -40,6 +40,15 @@
       margin-top: 0.5em;
     }
 
+    a {
+      display: inline-block;
+      max-width: 300px;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      vertical-align: bottom;
+      overflow: hidden;
+    }
+
     @include tiptap.tiptap;
   }
 
