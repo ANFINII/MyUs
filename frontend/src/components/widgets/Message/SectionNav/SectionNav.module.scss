@@ -87,7 +87,7 @@
   }
 }
 
-@container (width < 100px) {
+@container (max-width: 99px) {
   .nav_area {
     scrollbar-width: none;
 
