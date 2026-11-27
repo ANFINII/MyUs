@@ -17,10 +17,10 @@ class PaymentEvent(models.Model):
     external_id  = models.CharField(max_length=255)
     payload      = models.TextField(blank=True)
     content      = models.TextField(blank=True)
+    last_error   = models.TextField(blank=True)
+    attempts     = models.PositiveIntegerField(default=0)
     occurred_at  = models.DateTimeField()
     processed_at = models.DateTimeField(default=DATETIME_MIN)
-    attempts     = models.PositiveIntegerField(default=0)
-    last_error   = models.TextField(blank=True)
     created_at   = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -114,9 +114,9 @@ class PaymentTransaction(models.Model):
     payment_customer = models.ForeignKey(PaymentCustomer, on_delete=models.PROTECT, related_name="payment_transactions")
     subscription     = models.ForeignKey(Subscription, on_delete=models.PROTECT, related_name="payment_transactions", null=True, blank=True)
     external_id      = models.CharField(max_length=255)
+    receipt_number   = models.CharField(max_length=30, blank=True)
     currency         = models.CharField(max_length=3, choices=CURRENCY_CHOICES)
     tax_rate         = models.IntegerField()
-    receipt_number   = models.CharField(max_length=30, blank=True)
     status           = models.CharField(max_length=20, choices=PAYMENT_STATUS_CHOICES, default=PaymentStatus.PENDING)
     paid_at          = models.DateTimeField(default=DATETIME_MIN)
     last_event_at    = models.DateTimeField(default=DATETIME_MIN)

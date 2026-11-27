@@ -102,12 +102,12 @@ class Blog(models.Model, MediaModel):
     richtext     = models.TextField()
     paid_text    = models.TextField(blank=True)
     image        = models.ImageField(upload_to=image_upload, max_length=255, blank=True)
+    is_promotion = models.BooleanField()
     view_count   = models.IntegerField(default=0)
     like         = models.ManyToManyField(User, related_name="blog_like", blank=True)
     hashtag      = models.ManyToManyField(Hashtag, through=BlogHashtag, blank=True)
     is_published = models.BooleanField()
     published_at = models.DateTimeField()
-    is_promotion = models.BooleanField()
     created_at   = models.DateTimeField(auto_now_add=True)
     updated_at   = models.DateTimeField(auto_now=True)
 
@@ -196,9 +196,9 @@ class PictureImage(models.Model):
     id       = models.BigAutoField(primary_key=True)
     picture  = models.ForeignKey(Picture, on_delete=models.CASCADE, related_name="images")
     image    = models.ImageField(storage=picture_storage, max_length=255)
+    format   = models.CharField(max_length=10)
     width    = models.IntegerField()
     height   = models.IntegerField()
-    format   = models.CharField(max_length=10)
     sequence = models.IntegerField()
 
     class Meta:

@@ -54,22 +54,38 @@ class ChatData:
 
 ## モデルの列
 
-型の項目と同じ順にする。ただし `created_at`・`updated_at` は必ず一番最後に置く。数 `view_count` の後ろに、いいね `like`・ハッシュタグ `hashtag` などの ManyToMany を置き、その後ろに状態と日時を置く。`=` の位置はそろえ、名前の長さが変わったら同じクラスの列を全部そろえ直す。
+ID → 関係 → 値 → 数 → ManyToMany → 状態 → 日時 → `created_at`・`updated_at` の順にする。`created_at`・`updated_at` は必ず一番最後に置く。`=` の位置はそろえ、名前の長さが変わったら同じクラスの列を全部そろえ直す。
+
+- 関係: 外部キーと、`transaction_id`・`type_no` と `object_id` のように別のテーブルを指す列
+- 値: 文字・文章・ファイル・種類など
+- 数: 数・金額・回数・順番。値段と通貨のように組になる値は離さない
+- 状態: `is_` で始まる真偽値と `status`
+- メディアは、種類ごとの列を値の位置にまとめ、その後ろを `view_count`・`like`・`hashtag`・`is_published`・`published_at` にする
 
 ```python
 # よい例
-class Comment(models.Model):
-    text       = models.TextField()
-    deleted_at = models.DateTimeField(blank=True, null=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+class PaymentEvent(models.Model):
+    id           = models.BigAutoField(primary_key=True)
+    provider     = models.CharField(max_length=20, choices=PROVIDER_CHOICES)
+    event_id     = models.CharField(max_length=255)
+    payload      = models.TextField(blank=True)
+    last_error   = models.TextField(blank=True)
+    attempts     = models.PositiveIntegerField(default=0)
+    occurred_at  = models.DateTimeField()
+    processed_at = models.DateTimeField(default=DATETIME_MIN)
+    created_at   = models.DateTimeField(auto_now_add=True)
 
 # だめな例
-class Comment(models.Model):
-    created_at = models.DateTimeField(auto_now_add=True)
-    text = models.TextField()
-    updated_at = models.DateTimeField(auto_now=True)
-    deleted_at = models.DateTimeField(blank=True, null=True)
+class PaymentEvent(models.Model):
+    id           = models.BigAutoField(primary_key=True)
+    provider     = models.CharField(max_length=20, choices=PROVIDER_CHOICES)
+    event_id     = models.CharField(max_length=255)
+    payload      = models.TextField(blank=True)
+    occurred_at  = models.DateTimeField()
+    processed_at = models.DateTimeField(default=DATETIME_MIN)
+    attempts     = models.PositiveIntegerField(default=0)
+    last_error   = models.TextField(blank=True)
+    created_at   = models.DateTimeField(auto_now_add=True)
 ```
 
 ## hooks

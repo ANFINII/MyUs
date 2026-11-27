@@ -107,9 +107,9 @@ class UserCustom(models.Model):
     """UserCustom"""
     id           = models.BigAutoField(primary_key=True)
     user         = models.OneToOneField(User, on_delete=models.CASCADE, related_name="custom")
-    is_ad_shown  = models.BooleanField()
     bar_color    = models.CharField(max_length=20, choices=BAR_COLOR_CHOICES)
     player_color = models.CharField(max_length=20, choices=PLAYER_COLOR_CHOICES)
+    is_ad_shown  = models.BooleanField()
 
     class Meta:
         db_table = "user_custom"
