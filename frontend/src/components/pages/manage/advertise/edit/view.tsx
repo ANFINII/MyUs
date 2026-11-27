@@ -7,7 +7,7 @@ import { Advertise, AdvertiseUpdateIn } from 'types/internal/advertise'
 import { Money } from 'types/internal/payment'
 import { putManageAdvertise } from 'api/internal/manage/update'
 import { getPaymentAdvertisePrice, postPaymentAdvertiseCancel, postPaymentAdvertiseCheckout } from 'api/internal/payment'
-import { AdvertiseFormat, AdvertiseStatus, AdvertiseType, Fetch, FetchError, Region } from 'utils/constants/enum'
+import { AdsFormat, AdsStatus, AdsType, Fetch, FetchError, Region } from 'utils/constants/enum'
 import { advertiseFormat, advertiseRefund, isAdvertiseVideoLong } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
 import { dateLocal, toDate } from 'utils/functions/datetime'
@@ -47,12 +47,12 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const { error, validate } = useRequired()
   const [isVideoLong, setIsVideoLong] = useState<boolean>(false)
   const [isModal, setIsModal] = useState<boolean>(false)
-  const [estimateFormat, setEstimateFormat] = useState<AdvertiseFormat>(format)
+  const [estimateFormat, setEstimateFormat] = useState<AdsFormat>(format)
   const [estimate, setEstimate] = useState<Money>(price)
   const [values, setValues] = useState<AdvertiseUpdateIn>({ title, url, content, isPublished, regions, endsOn })
 
-  const isAll = type === AdvertiseType.All
-  const isPending = status === AdvertiseStatus.Pending
+  const isAll = type === AdsType.All
+  const isPending = status === AdsStatus.Pending
   const refund = advertiseRefund(data)
 
   const handleBack = () => router.push('/manage/advertise')
@@ -63,7 +63,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const handleEndsOn = (endsOn: string) => setValues({ ...values, endsOn: toDate(endsOn) })
   const handleImage = (file: File) => setValues({ ...values, image: file })
 
-  const handlePrice = async (format: AdvertiseFormat, regions: Region[]) => {
+  const handlePrice = async (format: AdsFormat, regions: Region[]) => {
     const ret = await getPaymentAdvertisePrice({ weeks, format, regions })
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Get), true)

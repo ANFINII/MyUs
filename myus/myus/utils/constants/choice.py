@@ -1,4 +1,4 @@
-from ..enum.advertise import AdvertiseType, AdvertiseStatus, AdvertiseFormat
+from ..enum.advertise import AdsType, AdsStatus, AdsFormat
 from ..enum.es import ProjectorName
 from ..enum.i18n import Country, Currency
 from ..enum.media import EncodeStatus, MediaType
@@ -7,9 +7,9 @@ from ..enum.user import GenderType, PlanName, BarColor, PlayerColor
 
 
 GENDER_CHOICES = ((GenderType.MALE, "男性"), (GenderType.FEMALE, "女性"), (GenderType.SECRET, "秘密"))
-ADVERTISE_TYPE_CHOICES = ((AdvertiseType.ALL, "全体"), (AdvertiseType.ONE, "個別"))
-ADVERTISE_STATUS_CHOICES = ((AdvertiseStatus.PENDING, "支払い待ち"), (AdvertiseStatus.ACTIVE, "支払い済み"), (AdvertiseStatus.CANCELED, "キャンセル済み"))
-ADVERTISE_FORMAT_CHOICES = ((AdvertiseFormat.IMAGE, "画像だけ"), (AdvertiseFormat.VIDEO, "動画"))
+ADS_TYPE_CHOICES = ((AdsType.ALL, "全体"), (AdsType.ONE, "個別"))
+ADS_STATUS_CHOICES = ((AdsStatus.PENDING, "支払い待ち"), (AdsStatus.ACTIVE, "支払い済み"), (AdsStatus.CANCELED, "キャンセル済み"))
+ADS_FORMAT_CHOICES = ((AdsFormat.IMAGE, "画像だけ"), (AdsFormat.VIDEO, "動画"))
 
 PLAN_CHOICES = [(p, p) for p in PlanName]
 BAR_COLOR_CHOICES = [(c, c) for c in BarColor]

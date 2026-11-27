@@ -36,7 +36,7 @@ from myus.domain.user.data import UserAllData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, CommandError, FatalError, ForbiddenError, HistoryError, Result
-from myus.utils.enum.advertise import AdvertiseStatus
+from myus.utils.enum.advertise import AdsStatus
 from myus.utils.enum.es import ProjectorName
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.payment import CancelError, LedgerEntryType, PaymentProvider, PaymentStatus, ProductType, SubscriptionStatus
@@ -874,11 +874,11 @@ def save_advertise_paid_data(event: PaymentEventData, paid: AdvertisePaidContent
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    if obj.status == AdvertiseStatus.ACTIVE:
+    if obj.status == AdsStatus.ACTIVE:
         return Result.ok(None)
 
     period = localdate(paid.balance.occurred_at) + timedelta(days=obj.weeks * 7 - 1)
-    advertise_ret = repo.bulk_save([replace(obj, transaction_id=payment_transaction.id, status=AdvertiseStatus.ACTIVE, ends_on=period)])
+    advertise_ret = repo.bulk_save([replace(obj, transaction_id=payment_transaction.id, status=AdsStatus.ACTIVE, ends_on=period)])
     if advertise_ret.is_err:
         return Result.err(advertise_ret.err_value)
 

@@ -1,13 +1,13 @@
 import { Money } from 'types/internal/payment'
 import { Author } from 'types/internal/user'
-import { AdvertiseFormat, AdvertiseStatus, AdvertiseType, Region } from 'utils/constants/enum'
+import { AdsFormat, AdsStatus, AdsType, Region } from 'utils/constants/enum'
 
 export interface AdvertiseIn {
   title: string
   url: string
   content: string
   isPublished: boolean
-  type: AdvertiseType
+  type: AdsType
   weeks: number
   regions: Region[]
   endsOn?: Date
@@ -37,9 +37,9 @@ export interface Advertise {
   impression: number
   weeks: number
   price: Money
-  type: AdvertiseType
-  status: AdvertiseStatus
-  format: AdvertiseFormat
+  type: AdsType
+  status: AdsStatus
+  format: AdsFormat
   isPublished: boolean
   endsOn?: Date
   createdAt: Date
@@ -62,7 +62,7 @@ export interface AdvertiseSearchParams {
 
 export interface AdvertisePriceParams {
   weeks: number
-  format: AdvertiseFormat
+  format: AdsFormat
   regions: Region[]
 }
 

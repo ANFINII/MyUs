@@ -1,13 +1,13 @@
 from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import assert_never
-from myus.utils.enum.advertise import AdvertiseFormat
+from myus.utils.enum.advertise import AdsFormat
 from myus.utils.enum.i18n import Currency, Region
 from ..payment.data import Money
 
 
 ACTIVE_USER_DAYS = 30
-ADVERTISE_CANCEL_DAYS = 3
+ADS_CANCEL_DAYS = 3
 
 
 @dataclass(frozen=True, slots=True)
@@ -23,17 +23,17 @@ PRICE_TIERS = [
 ]
 
 
-def advertise_format(duration: float) -> AdvertiseFormat:
+def advertise_format(duration: float) -> AdsFormat:
     if duration <= 0:
-        return AdvertiseFormat.IMAGE
-    return AdvertiseFormat.VIDEO
+        return AdsFormat.IMAGE
+    return AdsFormat.VIDEO
 
 
-def format_rate(format: AdvertiseFormat) -> int:
+def format_rate(format: AdsFormat) -> int:
     match format:
-        case AdvertiseFormat.IMAGE:
+        case AdsFormat.IMAGE:
             return 100
-        case AdvertiseFormat.VIDEO:
+        case AdsFormat.VIDEO:
             return 200
         case _:
             assert_never(format)
@@ -66,7 +66,7 @@ def weekly_price(active_users: int, regions: list[Region], currency: Currency) -
     return Money(amount=regions_money.amount * tier_rate(active_users), currency=currency)
 
 
-def advertise_price(active_users: int, weeks: int, format: AdvertiseFormat, regions: list[Region], currency: Currency) -> Money:
+def advertise_price(active_users: int, weeks: int, format: AdsFormat, regions: list[Region], currency: Currency) -> Money:
     weekly = weekly_price(active_users, regions, currency)
     return Money(amount=weekly.amount * weeks * format_rate(format) // 100, currency=currency)
 

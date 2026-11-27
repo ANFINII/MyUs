@@ -7,7 +7,7 @@ from myus.domain.payment.plan import get_plan
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, NotFoundError, Result
-from myus.utils.enum.advertise import AdvertiseType, AdvertiseStatus
+from myus.utils.enum.advertise import AdsType, AdsStatus
 from myus.utils.enum.i18n import Region
 from myus.utils.functions.common import create_url
 from myus.utils.functions.map import prefecture_region
@@ -18,7 +18,7 @@ from ..user._convert import get_author_map_data
 from ..user.core import get_user_data
 
 
-GLOBAL_ADVERTISE_LIMIT = 1
+GLOBAL_ADS_LIMIT = 1
 
 
 @Result.shield_exception()
@@ -79,7 +79,7 @@ def get_global_advertises(user_id: int | None, is_video: bool) -> Result[tuple[l
 
     today = timezone.localdate()
     repo = injector.get(AdvertiseInterface)
-    ids_ret = repo.get_ids(FilterOption(is_published=True, advertise_type=AdvertiseType.ALL, status=AdvertiseStatus.ACTIVE, ends_on=today), SortOption(), PageOption())
+    ids_ret = repo.get_ids(FilterOption(is_published=True, advertise_type=AdsType.ALL, status=AdsStatus.ACTIVE, ends_on=today), SortOption(), PageOption())
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -95,7 +95,7 @@ def get_global_advertises(user_id: int | None, is_video: bool) -> Result[tuple[l
     targets = [a for a in objs if region in a.regions] if region is not None else [a for a in objs if set(a.regions) == set(Region)]
     if is_video:
         targets = [a for a in targets if a.video != ""]
-    picked = sorted(targets, key=lambda a: (advertise_pace(a, today), random.random()))[:GLOBAL_ADVERTISE_LIMIT]
+    picked = sorted(targets, key=lambda a: (advertise_pace(a, today), random.random()))[:GLOBAL_ADS_LIMIT]
     if is_advertise:
         for a in picked:
             impression_ret = repo.save_impression(a.id)

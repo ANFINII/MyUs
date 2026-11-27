@@ -47,8 +47,8 @@ import { usePlayer } from './player'
 
 const RESUME_MIN_SECONDS = 10
 const RESUME_SAVE_SECONDS = 5
-const ADVERTISE_BREAK_SECONDS = 600
-const ADVERTISE_BREAK_END_SECONDS = 10
+const ADS_BREAK_SECONDS = 600
+const ADS_BREAK_END_SECONDS = 10
 
 interface Props {
   src: string
@@ -70,7 +70,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const [resumeTime, setResumeTime] = useState<number>(0)
   const [isBreak, setIsBreak] = useState<boolean>(false)
   const savedTimeRef = useRef<number>(0)
-  const nextBreakRef = useRef<number>(ADVERTISE_BREAK_SECONDS)
+  const nextBreakRef = useRef<number>(ADS_BREAK_SECONDS)
 
   const thumbnails = sceneThumbnails(scene, duration)
 
@@ -95,8 +95,8 @@ export default function VideoSkin(props: Props): React.JSX.Element {
     const media = e.currentTarget
     const current = media.currentTime
     if (resumeTime > 0 && current >= resumeTime) setResumeTime(0)
-    if (renderBreak && current >= nextBreakRef.current && current < media.duration - ADVERTISE_BREAK_END_SECONDS) {
-      nextBreakRef.current = (Math.floor(current / ADVERTISE_BREAK_SECONDS) + 1) * ADVERTISE_BREAK_SECONDS
+    if (renderBreak && current >= nextBreakRef.current && current < media.duration - ADS_BREAK_END_SECONDS) {
+      nextBreakRef.current = (Math.floor(current / ADS_BREAK_SECONDS) + 1) * ADS_BREAK_SECONDS
       media.pause()
       setIsBreak(true)
     }
@@ -115,7 +115,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const handleResume = async () => {
     const time = resumeTime
     setResumeTime(0)
-    nextBreakRef.current = (Math.floor(time / ADVERTISE_BREAK_SECONDS) + 1) * ADVERTISE_BREAK_SECONDS
+    nextBreakRef.current = (Math.floor(time / ADS_BREAK_SECONDS) + 1) * ADS_BREAK_SECONDS
     await store.seek(time)
     await store.play()
   }

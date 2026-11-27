@@ -1,17 +1,17 @@
 import { useTranslation } from 'react-i18next'
 import { Money } from 'types/internal/payment'
-import { AdvertiseFormat } from 'utils/constants/enum'
+import { AdsFormat } from 'utils/constants/enum'
 import { formatPrice } from 'utils/functions/price'
 import style from './PriceSummary.module.scss'
 
 const formatKeys = {
-  [AdvertiseFormat.Image]: 'manage.advertise.formatImage',
-  [AdvertiseFormat.Video]: 'manage.advertise.formatVideo',
+  [AdsFormat.Image]: 'manage.advertise.formatImage',
+  [AdsFormat.Video]: 'manage.advertise.formatVideo',
 } as const
 
 interface Props {
   weeks: number
-  format: AdvertiseFormat
+  format: AdsFormat
   totalLabel: string
   total: Money
   weekly?: Money
