@@ -56,7 +56,7 @@
 
 雛形と違う形を認めるのは、次の場合だけ。新しく足すときも、同じ種類の今ある形に合わせる。
 
-- `bulk_save` で表せない更新：加算・切り替え・既読など。`save_view_count`・`save_count`・`save_follow_count`・`media_like`・`comment_like`、通知の `delete_by_user`・`confirm`
+- `bulk_save` で表せない更新：加算・切り替え・既読など。`save_view_count`・`save_subscriber_count`・`save_follow_count`・`media_like`・`comment_like`、通知の `delete_by_user`・`confirm`
 - 一覧に付ける判定：`is_liked`・`get_liked_ids`
 - 認証：`UserInterface.authenticate`
 - メディアの `SortOption`・`FilterOption`：スコア順で登録しているチャンネルの投稿を上げる `user_id`、詳細ページで今のメディアを外す `exclude_id`

@@ -29,7 +29,7 @@ def save_subscribe_data(user_id: int, channel_id: int, subscribe: SubscribeData 
         return Result.err(count_ret.err_value)
 
     count = count_ret.ok_value
-    channel_count_ret = channel_repo.save_count(channel_id, count)
+    channel_count_ret = channel_repo.save_subscriber_count(channel_id, count)
     if channel_count_ret.is_err:
         return Result.err(channel_count_ret.err_value)
 

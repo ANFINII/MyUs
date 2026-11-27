@@ -31,7 +31,7 @@ def convert_data(obj: Comic) -> ComicData:
             name=obj.channel.name,
             description=obj.channel.description,
             is_default=obj.channel.is_default,
-            count=obj.channel.count,
+            subscriber_count=obj.channel.subscriber_count,
         ),
         category=CategoryData(
             id=obj.category.id,

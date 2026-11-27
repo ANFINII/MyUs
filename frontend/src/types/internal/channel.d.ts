@@ -5,7 +5,7 @@ export interface Channel {
   name: string
   isDefault: boolean
   description: string
-  count: number
+  subscriberCount: number
 }
 
 export interface ChannelIn {
@@ -25,5 +25,5 @@ export interface SubscribeIn {
 
 export interface SubscribeOut {
   isSubscribe: boolean
-  count: number
+  subscriberCount: number
 }

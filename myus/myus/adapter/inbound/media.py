@@ -1182,7 +1182,7 @@ def convert_channel(obj: ChannelData) -> ChannelOut:
         name=obj.name,
         is_default=obj.is_default,
         description=obj.description,
-        count=obj.count,
+        subscriber_count=obj.subscriber_count,
     )
     return data
 

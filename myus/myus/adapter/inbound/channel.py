@@ -44,7 +44,7 @@ class ChannelAPI:
                 name=c.name,
                 description=c.description,
                 is_default=c.is_default,
-                count=c.count,
+                subscriber_count=c.subscriber_count,
             )
             for c in channels
         ]
@@ -77,7 +77,7 @@ class ChannelAPI:
                 name=c.name,
                 description=c.description,
                 is_default=c.is_default,
-                count=c.count,
+                subscriber_count=c.subscriber_count,
             )
             for c in channels
         ]
@@ -109,7 +109,7 @@ class ChannelAPI:
                     assert_never(subscribe_ret.err_value)
 
         subscribe = subscribe_ret.ok_value
-        data = SubscribeOut(is_subscribe=subscribe.is_subscribe, count=subscribe.count)
+        data = SubscribeOut(is_subscribe=subscribe.is_subscribe, subscriber_count=subscribe.subscriber_count)
         return 200, data
 
     @staticmethod

@@ -424,7 +424,7 @@ class UserAPI:
                     name=c.name,
                     description=c.description,
                     is_default=c.is_default,
-                    count=c.count,
+                    subscriber_count=c.subscriber_count,
                 )
                 for c in channels
             ],

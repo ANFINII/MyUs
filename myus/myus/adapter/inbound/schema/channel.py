@@ -14,7 +14,7 @@ class ChannelOut(BaseModel):
     name: str
     is_default: bool
     description: str
-    count: int
+    subscriber_count: int
 
 
 class ChannelCreateOut(BaseModel):

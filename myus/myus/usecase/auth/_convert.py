@@ -41,7 +41,7 @@ def create_user_data(data: UserAllData, channel_name: str) -> Result[None, Fatal
         name=channel_name,
         description="",
         is_default=True,
-        count=0,
+        subscriber_count=0,
     )])
     if channel_ret.is_err:
         return Result.err(channel_ret.err_value)

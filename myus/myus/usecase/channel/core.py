@@ -72,7 +72,7 @@ def create_user_channel(user_id: int, input: ChannelDTO, avatar_file: UploadedFi
         name=input.name,
         description=input.description,
         is_default=False,
-        count=0,
+        subscriber_count=0,
     )
 
     ret = repo.bulk_save([data])

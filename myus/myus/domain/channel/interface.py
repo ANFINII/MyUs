@@ -42,5 +42,5 @@ class ChannelInterface(ABC):
         ...
 
     @abstractmethod
-    def save_count(self, id: int, count: int) -> Result[None, FatalError]:
+    def save_subscriber_count(self, id: int, subscriber_count: int) -> Result[None, FatalError]:
         ...
