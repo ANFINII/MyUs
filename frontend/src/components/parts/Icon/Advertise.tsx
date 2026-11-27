@@ -3,7 +3,7 @@ interface Props {
   className?: string
 }
 
-export default function IconAd(props: Props): React.JSX.Element {
+export default function IconAdvertise(props: Props): React.JSX.Element {
   const { size, className } = props
 
   return (

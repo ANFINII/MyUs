@@ -17,7 +17,7 @@ import { useSearch } from 'components/hooks/useSearch'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import ExImage from 'components/parts/ExImage'
-import IconAd from 'components/parts/Icon/Advertise'
+import IconAdvertise from 'components/parts/Icon/Advertise'
 import IconGrid from 'components/parts/Icon/Grid'
 import IconInfo from 'components/parts/Icon/Info'
 import IconList from 'components/parts/Icon/List'
@@ -75,7 +75,7 @@ export default function Userpage(props: Props): React.JSX.Element {
     { key: UserpageTab.Posts, label: t('media.userpage.posts'), icon: <IconGrid size="18" /> },
     { key: UserpageTab.Series, label: t('media.userpage.series'), icon: <IconList size="18" /> },
     { key: UserpageTab.Playlist, label: t('media.userpage.playlist'), icon: <IconPlaylist size="18" /> },
-    { key: UserpageTab.Advertise, label: t('media.userpage.advertise'), icon: <IconAd size="18" /> },
+    { key: UserpageTab.Advertise, label: t('media.userpage.advertise'), icon: <IconAdvertise size="18" /> },
   ]
 
   const tabSearch: Record<UserpageTab, Search | undefined> = {
