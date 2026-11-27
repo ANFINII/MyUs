@@ -84,7 +84,7 @@ export default function SettingMypage(props: Props): React.JSX.Element {
       <Table>
         {channel && (
           <>
-            <TableRow label={t('setting.mypage.avatar')}>
+            <TableRow label={t('setting.mypage.avatarImage')}>
               {channel.avatar !== '' ? (
                 <label className={style.account_image}>
                   <LightBox size="56" src={channel.avatar} title={channel.name} />

@@ -112,7 +112,7 @@
     "cancelFailed": "解約処理に失敗しました。時間をおいて再度お試しください",
     "cancellationNotScheduled": "解約の予定はありません",
     "cancellationRevokeFailed": "解約の取り消しに失敗しました。時間をおいて再度お試しください",
-    "paymentMethodFailed": "支払方法の変更画面を開けませんでした。時間をおいて再度お試しください",
+    "paymentMethodFailed": "支払い方法の変更画面を開けませんでした。時間をおいて再度お試しください",
     "planChangeFailed": "プランの変更に失敗しました。時間をおいて再度お試しください",
     "sellerOnboardFailed": "口座の登録を始められませんでした。時間をおいて再度お試しください",
     "planChangeSame": "今のプランと同じです",
@@ -634,7 +634,7 @@
     },
     "password": {
       "title": "パスワード変更",
-      "old": "現在パスワード",
+      "old": "現在のパスワード",
       "new": "パスワード(英数字8~16文字)",
       "confirm": "パスワード(確認用)",
       "mismatch": "新規パスワードが一致しません",
@@ -651,7 +651,6 @@
       "measurementId": "GA4 測定ID",
       "bio": "自己紹介",
       "createChannel": "チャンネル作成",
-      "avatar": "アバター",
       "avatarImage": "アバター画像",
       "channelName": "チャンネル名",
       "description": "説明"
@@ -713,7 +712,7 @@
       "cancelScheduled": "{{periodEnd}} に解約されます",
       "revoke": "解約を取り消す",
       "revoked": "解約を取り消しました",
-      "method": "支払方法を変更",
+      "method": "支払い方法を変更",
       "pastDue": "お支払いに失敗しています。支払い方法をご確認ください",
       "changed": "プランを変更しました",
       "changeTitle": "プラン変更",
@@ -1129,11 +1128,11 @@
         "content": "インターネットの接続にかかる通信料は、お客様の負担となります。"
       },
       "payment": {
-        "label": "支払方法",
+        "label": "支払い方法",
         "content": "クレジットカード。決済は Stripe で行います。"
       },
       "paymentTiming": {
-        "label": "支払時期",
+        "label": "支払い時期",
         "content": "有料プランは、申し込み時に初回を支払い、以後は1か月ごとに自動で更新して支払います。有料コンテンツと有料チャットは、購入時に支払います。全体広告は、申し込み時に支払います。"
       },
       "delivery": {
@@ -1415,7 +1414,7 @@
             },
             "f3": {
               "value": "期限",
-              "label": "書き込みの締切"
+              "label": "書き込みの締め切り"
             }
           },
           "howto": {
@@ -1704,7 +1703,7 @@
       "following": "フォロー数 {{count}}",
       "channel": "CH",
       "ownerInfo": "オーナー情報",
-      "email": "メール",
+      "email": "メールアドレス",
       "joined": "登録日",
       "bio": "自己紹介",
       "channelInfo": "チャンネル情報",
