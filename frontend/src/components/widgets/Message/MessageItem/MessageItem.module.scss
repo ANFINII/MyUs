@@ -18,6 +18,10 @@
     background: rgb(245, 250, 255);
   }
 
+  &.focus {
+    animation: message_focus 2s ease-out;
+  }
+
   .message_content {
     flex: 1;
     min-width: 0;
@@ -238,5 +242,16 @@
 
   &:hover .message_action {
     opacity: 1;
+  }
+}
+
+@keyframes message_focus {
+  0%,
+  50% {
+    background: rgb(255, 235, 210);
+  }
+
+  100% {
+    background: transparent;
   }
 }

@@ -10,6 +10,7 @@ import MessageItem from '../MessageItem'
 interface Props {
   messageAreaRef: RefObject<HTMLDivElement | null>
   messages: Message[]
+  focusUlid: string
   message: string
   isDisabled: boolean
   onThread: (message: Message) => void
@@ -21,7 +22,7 @@ interface Props {
 }
 
 export default function SectionMain(props: Props): React.JSX.Element {
-  const { messageAreaRef, messages, message, isDisabled, onThread, onChange, onSubmit, onEdit, onDelete, onReaction } = props
+  const { messageAreaRef, messages, focusUlid, message, isDisabled, onThread, onChange, onSubmit, onEdit, onDelete, onReaction } = props
 
   const { t } = useTranslation()
 
@@ -30,7 +31,7 @@ export default function SectionMain(props: Props): React.JSX.Element {
       {messages.map((msg, index) => (
         <div key={msg.ulid}>
           <DateDivider createdAt={msg.createdAt} prevCreatedAt={index > 0 ? messages[index - 1]?.createdAt : undefined} />
-          <MessageItem message={msg} isDisabled={isDisabled} onThread={onThread} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} />
+          <MessageItem message={msg} isFocus={msg.ulid === focusUlid} isDisabled={isDisabled} onThread={onThread} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} />
         </div>
       ))}
       <footer className={style.chat_footer}>

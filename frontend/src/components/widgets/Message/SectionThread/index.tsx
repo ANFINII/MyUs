@@ -12,6 +12,7 @@ import MessageItem from '../MessageItem'
 interface Props {
   selectedMessage: Message | null
   replies: MessageReply[]
+  focusUlid: string
   reply: string
   isDisabled: boolean
   threadRef: RefCallback<HTMLDivElement>
@@ -25,7 +26,7 @@ interface Props {
 }
 
 export default function SectionThread(props: Props): React.JSX.Element {
-  const { selectedMessage, replies, reply, isDisabled, threadRef, onClose, onResize, onChange, onSubmit, onEdit, onDelete, onReaction } = props
+  const { selectedMessage, replies, focusUlid, reply, isDisabled, threadRef, onClose, onResize, onChange, onSubmit, onEdit, onDelete, onReaction } = props
 
   const { t } = useTranslation()
 
@@ -46,7 +47,7 @@ export default function SectionThread(props: Props): React.JSX.Element {
           </>
         )}
         {replies.map((r) => (
-          <MessageItem key={r.ulid} message={r} isDisabled={isDisabled} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} />
+          <MessageItem key={r.ulid} message={r} isFocus={r.ulid === focusUlid} isDisabled={isDisabled} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} />
         ))}
         <footer className={style.thread_footer}>
           <form onSubmit={onSubmit}>

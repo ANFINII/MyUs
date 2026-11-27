@@ -44,3 +44,5 @@ export const bottomSpace = (element: HTMLElement): number => {
   const bottom = footer ? footer.getBoundingClientRect().top : (area?.getBoundingClientRect().bottom ?? window.innerHeight)
   return bottom - element.getBoundingClientRect().bottom
 }
+
+export const messageElementId = (ulid: string): string => `message_${ulid}`

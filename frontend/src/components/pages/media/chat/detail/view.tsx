@@ -11,6 +11,7 @@ import { postMessage, getReplies, putMessage, deleteMessage, postMessageReaction
 import { postLikeMedia } from 'api/internal/user'
 import { FetchError, MediaType, ReactionEmoji } from 'utils/constants/enum'
 import { dateLocal } from 'utils/functions/datetime'
+import { messageElementId } from 'utils/functions/media/chat'
 import { useChatWebSocket } from 'components/hooks/useChatWebSocket'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
@@ -47,10 +48,11 @@ interface ChatDetailState {
 interface Props {
   data: ChatDetails
   threadUlid: string
+  focusUlid: string
 }
 
 export default function ChatDetail(props: Props): React.JSX.Element {
-  const { data, threadUlid } = props
+  const { data, threadUlid, focusUlid } = props
   const { detail, list, series } = data
   const { saleEndsOn, isPurchased, product } = detail
 
@@ -92,6 +94,15 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   }, [])
 
   useEffect(() => scrollToBottom(), [messages, scrollToBottom])
+
+  const focusUlidRef = useRef<string>('')
+  useEffect(() => {
+    if (!focusUlid || focusUlidRef.current === focusUlid) return
+    const element = document.getElementById(messageElementId(focusUlid))
+    if (!element) return
+    focusUlidRef.current = focusUlid
+    element.scrollIntoView({ block: 'center' })
+  }, [focusUlid, messages, replies])
 
   const threadUlidRef = useRef<string>('')
   useEffect(() => {
@@ -309,6 +320,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                     <SectionMain
                       messageAreaRef={messageAreaRef}
                       messages={messages}
+                      focusUlid={focusUlid}
                       message={message}
                       isDisabled={isDisabled}
                       onThread={handleThread}
@@ -325,6 +337,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                 threadRef={threadRef}
                 selectedMessage={selectedMessage}
                 replies={selectedMessage ? (replies[selectedMessage.ulid] ?? []) : []}
+                focusUlid={focusUlid}
                 reply={reply}
                 isDisabled={isDisabled}
                 onClose={() => handleThread()}
