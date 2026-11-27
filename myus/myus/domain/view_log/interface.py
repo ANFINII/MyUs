@@ -4,7 +4,7 @@ from datetime import datetime
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.media import MediaType
-from .data import MediaViewData
+from .data import ViewLogData
 
 
 class SortType(Enum):
@@ -29,15 +29,15 @@ class PageOption:
     offset: int = 0
 
 
-class MediaViewInterface(ABC):
+class ViewLogInterface(ABC):
     @abstractmethod
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
         ...
 
     @abstractmethod
-    def bulk_get(self, ids: list[int]) -> Result[list[MediaViewData], FatalError]:
+    def bulk_get(self, ids: list[int]) -> Result[list[ViewLogData], FatalError]:
         ...
 
     @abstractmethod
-    def bulk_save(self, objs: list[MediaViewData]) -> Result[list[int], FatalError]:
+    def bulk_save(self, objs: list[ViewLogData]) -> Result[list[int], FatalError]:
         ...

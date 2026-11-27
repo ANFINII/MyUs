@@ -13,8 +13,8 @@ from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.picture.interface import PictureInterface
 from myus.domain.media.video.data import VideoData
 from myus.domain.media.video.interface import VideoInterface
-from myus.domain.media_view.data import MediaViewData
-from myus.domain.media_view.interface import MediaViewInterface
+from myus.domain.view_log.data import ViewLogData
+from myus.domain.view_log.interface import ViewLogInterface
 from myus.domain.payment.data import Money
 from myus.domain.payment.product.data import ProductData
 from myus.domain.payment.product.interface import ProductInterface
@@ -177,7 +177,7 @@ def create_chat_data(data: ChatData) -> Result[int, FatalError]:
 
 
 @Result.shield_exception()
-def save_media_view_data(media_type: MediaType, category_ulid: str, region: Region | None) -> Result[None, FatalError]:
+def save_view_log_data(media_type: MediaType, category_ulid: str, region: Region | None) -> Result[None, FatalError]:
     category_id = 0
     if category_ulid != "":
         category_ret = get_category_data(category_ulid)
@@ -187,8 +187,8 @@ def save_media_view_data(media_type: MediaType, category_ulid: str, region: Regi
         category = category_ret.ok_value
         category_id = category.id
 
-    repo = injector.get(MediaViewInterface)
-    save_ret = repo.bulk_save([MediaViewData(id=0, media_type=media_type, category_id=category_id, region=region, created_at=timezone.now())])
+    repo = injector.get(ViewLogInterface)
+    save_ret = repo.bulk_save([ViewLogData(id=0, media_type=media_type, category_id=category_id, region=region, created_at=timezone.now())])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -211,7 +211,7 @@ def save_view_count_data(media_type: MediaType, media_id: int, view_count: int, 
         return Result.err(read_ret.err_value)
 
     new_read = read_ret.ok_value
-    view_ret = save_media_view_data(media_type, category_ulid, region)
+    view_ret = save_view_log_data(media_type, category_ulid, region)
     if view_ret.is_err:
         return Result.err(view_ret.err_value)
 

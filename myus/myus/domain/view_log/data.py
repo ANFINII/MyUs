@@ -5,7 +5,7 @@ from myus.utils.enum.media import MediaType
 
 
 @dataclass(frozen=True, slots=True)
-class MediaViewData:
+class ViewLogData:
     id: int
     media_type: MediaType
     category_id: int

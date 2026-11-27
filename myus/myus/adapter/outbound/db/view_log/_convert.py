@@ -1,11 +1,11 @@
-from myus.db.models.common import MediaView
-from myus.domain.media_view.data import MediaViewData
+from myus.db.models.common import ViewLog
+from myus.domain.view_log.data import ViewLogData
 from myus.utils.enum.i18n import Region
 from myus.utils.enum.media import MediaType
 
 
-def convert_data(obj: MediaView) -> MediaViewData:
-    return MediaViewData(
+def convert_data(obj: ViewLog) -> ViewLogData:
+    return ViewLogData(
         id=obj.id,
         media_type=MediaType(obj.media_type),
         category_id=obj.category_id or 0,
@@ -14,8 +14,8 @@ def convert_data(obj: MediaView) -> MediaViewData:
     )
 
 
-def marshal_data(data: MediaViewData) -> MediaView:
-    return MediaView(
+def marshal_data(data: ViewLogData) -> ViewLog:
+    return ViewLog(
         id=data.id if data.id != 0 else None,
         media_type=data.media_type.value,
         category_id=data.category_id if data.category_id != 0 else None,

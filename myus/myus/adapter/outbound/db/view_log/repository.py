@@ -1,8 +1,8 @@
 from django.db.models import Q
 from django.db.models.query import QuerySet
-from myus.db.models.common import MediaView
-from myus.domain.media_view.data import MediaViewData
-from myus.domain.media_view.interface import FilterOption, MediaViewInterface, PageOption, SortOption
+from myus.db.models.common import ViewLog
+from myus.domain.view_log.data import ViewLogData
+from myus.domain.view_log.interface import FilterOption, ViewLogInterface, PageOption, SortOption
 from myus.utils.common.result import FatalError, Result
 from ._convert import convert_data, marshal_data
 from ..common import get_save_new_ids, page_queryset, sort_ids
@@ -11,9 +11,9 @@ from ..common import get_save_new_ids, page_queryset, sort_ids
 MEDIA_VIEW_FIELDS = ["media_type", "category_id", "region", "created_at"]
 
 
-class MediaViewRepository(MediaViewInterface):
-    def queryset(self) -> QuerySet[MediaView]:
-        return MediaView.objects.all()
+class ViewLogRepository(ViewLogInterface):
+    def queryset(self) -> QuerySet[ViewLog]:
+        return ViewLog.objects.all()
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
@@ -25,13 +25,13 @@ class MediaViewRepository(MediaViewInterface):
 
         field_name = sort.sort_type.name.lower()
         order_by_key = field_name if sort.is_asc else f"-{field_name}"
-        qs = MediaView.objects.filter(*q_list).order_by(order_by_key)
+        qs = ViewLog.objects.filter(*q_list).order_by(order_by_key)
         qs = page_queryset(qs, page)
 
         return Result.ok(list(qs.values_list("id", flat=True)))
 
     @Result.shield_exception()
-    def bulk_get(self, ids: list[int]) -> Result[list[MediaViewData], FatalError]:
+    def bulk_get(self, ids: list[int]) -> Result[list[ViewLogData], FatalError]:
         if len(ids) == 0:
             return Result.ok([])
 
@@ -40,7 +40,7 @@ class MediaViewRepository(MediaViewInterface):
         return Result.ok([convert_data(obj) for obj in sorted_objs])
 
     @Result.shield_exception()
-    def bulk_save(self, objs: list[MediaViewData]) -> Result[list[int], FatalError]:
+    def bulk_save(self, objs: list[ViewLogData]) -> Result[list[int], FatalError]:
         if len(objs) == 0:
             return Result.ok([])
 

@@ -23,8 +23,8 @@ class AccessLog(models.Model):
         indexes = [models.Index(fields=["ip_address", "type", "type_id"], name="ip_address_type_idx")]
 
 
-class MediaView(models.Model):
-    """MediaView"""
+class ViewLog(models.Model):
+    """ViewLog"""
     id         = models.BigAutoField(primary_key=True)
     media_type = models.CharField(max_length=10)
     category   = models.ForeignKey(Category, on_delete=models.SET_NULL, blank=True, null=True)
@@ -35,8 +35,8 @@ class MediaView(models.Model):
         return str(self.media_type)
 
     class Meta:
-        db_table = "media_view"
-        verbose_name_plural = "002 Media View"
+        db_table = "view_log"
+        verbose_name_plural = "002 View Log"
         indexes = [models.Index(fields=["created_at"], name="media_view_created_idx")]
 
 
