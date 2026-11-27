@@ -12,7 +12,7 @@ from .user import User
 
 
 # Video
-class Video(models.Model, MediaModel):
+class Video(MediaModel, models.Model):
     """Video"""
     id            = models.BigAutoField(primary_key=True)
     ulid          = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
@@ -44,7 +44,7 @@ class Video(models.Model, MediaModel):
 
 
 # Audio
-class Audio(models.Model, MediaModel):
+class Audio(MediaModel, models.Model):
     """Audio"""
     id            = models.BigAutoField(primary_key=True)
     ulid          = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
@@ -91,7 +91,7 @@ class Hires(models.Model):
 
 
 # Blog
-class Blog(models.Model, MediaModel):
+class Blog(MediaModel, models.Model):
     """Blog"""
     id           = models.BigAutoField(primary_key=True)
     ulid         = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
@@ -121,7 +121,7 @@ class Blog(models.Model, MediaModel):
 
 
 # Comic
-class Comic(models.Model, MediaModel):
+class Comic(MediaModel, models.Model):
     """Comic"""
     id           = models.BigAutoField(primary_key=True)
     ulid         = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
@@ -164,7 +164,7 @@ class ComicPage(models.Model):
 
 
 # Picture
-class Picture(models.Model, MediaModel):
+class Picture(MediaModel, models.Model):
     """Picture"""
     id            = models.BigAutoField(primary_key=True)
     ulid          = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
@@ -210,7 +210,7 @@ class PictureImage(models.Model):
 
 
 # Chat
-class Chat(models.Model):
+class Chat(MediaModel, models.Model):
     """Chat"""
     id           = models.BigAutoField(primary_key=True)
     ulid         = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
@@ -228,13 +228,6 @@ class Chat(models.Model):
     created_at   = models.DateTimeField(auto_now_add=True)
     updated_at   = models.DateTimeField(auto_now=True)
 
-    def __str__(self):
-        return self.title
-
-    @admin.display(description="like")
-    def total_like(self):
-        return self.like.count()
-
     @admin.display(description="thread")
     def thread_count(self) -> int:
         return self.message.filter(parent__isnull=True).count()
@@ -242,9 +235,6 @@ class Chat(models.Model):
     @admin.display(description="joined")
     def joined_count(self) -> int:
         return self.message.values_list("author").distinct().count()
-
-    def score(self):
-        return int(self.view_count + self.like.count()*10 + self.view_count*self.like.count()/(self.view_count+1)*20)
 
     class Meta:
         db_table = "chat"
