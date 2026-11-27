@@ -1,14 +1,14 @@
 from typing import assert_never
-from ninja import Router
+from ninja import Query, Router
 from django.http import HttpRequest
 from myus.usecase.broadcast.core import broadcast_create_message, broadcast_delete_message, broadcast_update_message, broadcast_toggle_reaction
-from myus.usecase.message.core import create_message, delete_message, get_replies, toggle_message_reaction, update_message
+from myus.usecase.message.core import create_message, delete_message, get_message_links, get_replies, toggle_message_reaction, update_message
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from .auth import auth_check
-from .media import convert_messages
+from .media import convert_author, convert_messages
 from .schema.common import ErrorOut, ErrorType, SuccessOut
-from .schema.message import MessageOut, MessageCreateIn, MessageUpdateIn, MessageReactionIn, MessageReactionOut
+from .schema.message import MessageOut, MessageLinkOut, MessageCreateIn, MessageUpdateIn, MessageReactionIn, MessageReactionOut
 from .schema.user import AuthorOut
 
 
@@ -61,6 +61,34 @@ class MessageAPI:
         )
 
         broadcast_create_message(input.chat_ulid, obj, input.parent_ulid)
+
+        return 200, data
+
+    @staticmethod
+    @router.get("/link", response={200: list[MessageLinkOut], 500: ErrorOut})
+    def get_link(request: HttpRequest, ulids: Query[list[str]]):
+        log.info("request", ulids=ulids)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        links_ret = get_message_links(user_id, ulids)
+        if links_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        links = links_ret.ok_value
+        data = [
+            MessageLinkOut(
+                ulid=m.ulid,
+                chat_title=m.chat_title,
+                text=m.text,
+                is_joinable=m.is_joinable,
+                created_at=m.created_at,
+                author=convert_author(m.author),
+            ) for m in links
+        ]
 
         return 200, data
 

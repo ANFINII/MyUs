@@ -33,3 +33,12 @@ class MessageOut(BaseModel):
     author: AuthorOut
     reply_authors: list[AuthorOut]
     reactions: list[MessageReactionOut]
+
+
+class MessageLinkOut(BaseModel):
+    ulid: str
+    chat_title: str
+    text: str
+    is_joinable: bool
+    created_at: datetime
+    author: AuthorOut

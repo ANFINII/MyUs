@@ -8,12 +8,12 @@ from myus.domain.message.reaction.data import MessageReactionData
 from myus.domain.message.reaction.interface import FilterOption as ReactionFilterOption, MessageReactionInterface, PageOption as ReactionPageOption, SortOption as ReactionSortOption
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
-from myus.utils.common.result import AccessError, ForbiddenError, NotFoundError, Result
+from myus.utils.common.result import AccessError, FatalError, ForbiddenError, NotFoundError, Result
 from myus.utils.enum.message import ReactionEmoji
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.functions.transaction import atomic_result
 from ._convert import get_message_data, save_message_data, delete_message_data, get_reaction_map_data
-from ..dto.message import MessageDTO, MessageReactionDTO, MessageReactionToggleDTO
+from ..dto.message import MessageDTO, MessageLinkDTO, MessageReactionDTO, MessageReactionToggleDTO
 from ..notification._convert import create_notification_data
 from ..payment._convert import get_chat_joinable_data
 from ..user._convert import get_author_data, get_author_map_data
@@ -80,6 +80,56 @@ def get_replies(user_id: int, message_ulid: str) -> Result[list[MessageDTO], Acc
             reply_authors=[],
             reactions=reaction_map[m.id],
         ) for m in messages
+    ]
+
+    return Result.ok(data)
+
+
+@Result.shield_exception()
+def get_message_links(user_id: int | None, message_ulids: list[str]) -> Result[list[MessageLinkDTO], FatalError]:
+    if len(message_ulids) == 0:
+        return Result.ok([])
+
+    repo = injector.get(MessageInterface)
+    ids_ret = repo.get_ids(FilterOption(message_ulids=message_ulids, is_parent=None), SortOption(), PageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    messages_ret = repo.bulk_get(ids)
+    if messages_ret.is_err:
+        return Result.err(messages_ret.err_value)
+
+    messages = messages_ret.ok_value
+    chat_repo = injector.get(ChatInterface)
+    chats_ret = chat_repo.bulk_get(list({m.chat_id for m in messages}))
+    if chats_ret.is_err:
+        return Result.err(chats_ret.err_value)
+
+    chats = chats_ret.ok_value
+    chat_map = {c.id: c for c in chats if c.is_published or c.channel.owner_id == user_id}
+    joinable_map: dict[int, bool] = {}
+    for chat in chat_map.values():
+        joinable_ret = get_chat_joinable_data(chat, user_id)
+        if joinable_ret.is_err:
+            return Result.err(joinable_ret.err_value)
+
+        joinable_map[chat.id] = joinable_ret.ok_value
+
+    author_map_ret = get_author_map_data(list({m.author_id for m in messages}))
+    if author_map_ret.is_err:
+        return Result.err(author_map_ret.err_value)
+
+    author_map = author_map_ret.ok_value
+    data = [
+        MessageLinkDTO(
+            ulid=m.ulid,
+            chat_title=chat_map[m.chat_id].title,
+            text=m.text if joinable_map[m.chat_id] else "",
+            is_joinable=joinable_map[m.chat_id],
+            created_at=m.created_at,
+            author=author_map[m.author_id],
+        ) for m in messages if m.chat_id in chat_map
     ]
 
     return Result.ok(data)
