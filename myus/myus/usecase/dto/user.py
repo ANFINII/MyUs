@@ -103,5 +103,5 @@ class SettingNotificationDTO:
 
 @dataclass(frozen=True, slots=True)
 class SearchTagDTO:
-    sequence: int
     name: str
+    sequence: int

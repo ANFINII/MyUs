@@ -117,13 +117,13 @@ export interface LikeOut {
 }
 
 export interface SearchTagIn {
-  sequence: number
   name: string
+  sequence: number
 }
 
 export interface SearchTagOut {
-  sequence: number
   name: string
+  sequence: number
 }
 
 export interface ContentObject {

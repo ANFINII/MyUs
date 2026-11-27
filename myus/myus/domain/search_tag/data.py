@@ -5,5 +5,5 @@ from dataclasses import dataclass
 class SearchTagData:
     id: int
     author_id: int
-    sequence: int
     name: str
+    sequence: int
