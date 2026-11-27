@@ -871,6 +871,7 @@
   },
   "message": {
     "detail": "Details",
+    "chatList": "Chat list",
     "replyCount_one": "{{count}} reply",
     "replyCount_other": "{{count}} replies",
     "thread": "Thread",

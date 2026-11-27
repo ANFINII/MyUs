@@ -83,6 +83,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const globalAds = useQuery(globalAdsQuery(false))
   const [isContent, setIsContent] = useState<boolean>(!!globalAds.data?.isAdvertise && globalAds.data.items.length > 0)
   const [isContentExpand, setIsContentExpand] = useState<boolean>(false)
+  const [isDrawer, setIsDrawer] = useState<boolean>(false)
   const [formState, setFormState] = useState<ChatDetailState>(initFormState)
 
   const { messages, replies, message, reply, selectedUlid, likeCount, joinedCount, threadCount, subscriberCount, isLike, isSubscribe, hashtags } = formState
@@ -219,6 +220,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   })
 
   const handleContent = () => setIsContent(!isContent)
+  const handleDrawer = () => setIsDrawer(!isDrawer)
   const handleContentExpand = () => setIsContentExpand(!isContentExpand)
   const handleMessage = (value: string) => setFormState((prev) => ({ ...prev, message: value }))
   const handleReply = (value: string) => setFormState((prev) => ({ ...prev, reply: value }))
@@ -301,10 +303,10 @@ export default function ChatDetail(props: Props): React.JSX.Element {
       <MediaDetail isPublished={detail.isPublished}>
         <div className={style.chat_section}>
           <div className={style.body_row}>
-            <SectionNav navRef={navRef} list={list} onNav={handleNav} onResize={handleResize} />
+            <SectionNav navRef={navRef} list={list} isDrawer={isDrawer} onNav={handleNav} onDrawer={handleDrawer} onResize={handleResize} />
             <div className={style.main_area}>
               <div className={style.main_column}>
-                <SectionHeader detail={headerDetail} onContent={handleContent} />
+                <SectionHeader detail={headerDetail} onDrawer={handleDrawer} onContent={handleContent} />
                 <div className={style.main_body}>
                   {isLocked && product ? (
                     <div className={style.paywall_area}>

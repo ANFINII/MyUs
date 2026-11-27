@@ -87,3 +87,39 @@
     }
   }
 }
+
+.nav_backdrop {
+  display: none;
+}
+
+@media screen and (max-width: 760px) {
+  .chat_section_nav {
+    display: none;
+
+    &.open {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      min-width: 240px;
+      max-width: 240px;
+      background: rgb(255, 255, 255);
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
+      z-index: 60;
+    }
+
+    .nav_toggle,
+    .nav_resize {
+      display: none;
+    }
+  }
+
+  .nav_backdrop {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 60;
+  }
+}

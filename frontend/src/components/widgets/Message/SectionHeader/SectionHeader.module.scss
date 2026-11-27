@@ -9,7 +9,12 @@
   padding: 5px 10px 5px 8px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 
+  .drawer {
+    display: none;
+  }
+
   h1 {
+    flex: 1;
     min-width: 0;
     margin: 0;
     font-size: 15px;
@@ -37,6 +42,24 @@
 
     &:hover {
       background: rgb(245, 245, 245);
+    }
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .chat_section_header {
+    .drawer {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      color: rgb(100, 100, 100);
+      border: none;
+      border-radius: 5px;
+      background: none;
     }
   }
 }
