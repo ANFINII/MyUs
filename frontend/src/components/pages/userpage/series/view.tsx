@@ -9,6 +9,7 @@ import Main from 'components/layout/Main'
 import AvatarLink from 'components/parts/Avatar/Link'
 import Button from 'components/parts/Button'
 import ExImage from 'components/parts/ExImage'
+import IconArrow from 'components/parts/Icon/Arrow'
 import Link from 'components/parts/Link'
 import ShareButton from 'components/widgets/Button/Share'
 import Empty from 'components/widgets/Status/Empty'
@@ -30,6 +31,8 @@ export default function UserpageSeries(props: Props): React.JSX.Element {
   const image = items[0]?.image || channel.avatar
 
   const handleUserpage = () => router.push({ pathname: `/userpage/${channel.ownerUlid}`, query: { channel: channel.ulid, tab: UserpageTab.Series } })
+  const handleMedia = (mediaUlid: string) => router.push(`/media/${mediaPath}/${mediaUlid}`)
+  const handleStop = (e: React.MouseEvent) => e.stopPropagation()
 
   const button = <Button color="purple" size="s" name={t('setting.mypage.userpage')} onClick={handleUserpage} />
 
@@ -62,24 +65,28 @@ export default function UserpageSeries(props: Props): React.JSX.Element {
             <span className={style.header_title}>{t('playlist.title')}</span>
             <div className={style.columns}>
               <span className={style.view}>{t('manage.table.view')}</span>
+              <span className={style.header_detail}>{t('playlist.detail')}</span>
               <span className={style.date}>{t('playlist.publishDate')}</span>
             </div>
           </div>
           <ul>
             {items.map((item, index) => (
-              <li key={item.ulid}>
-                <Link href={`/media/${mediaPath}/${item.ulid}`} className={cx(style.row, style.item)}>
-                  <span className={style.index}>{String(index + 1).padStart(3, '0')}</span>
-                  <ExImage src={item.image || channel.avatar} className={style.item_thumbnail} />
-                  <div className={style.item_text}>
-                    <div className={style.item_title}>{item.title}</div>
-                    <div className={style.item_channel}>{channel.name}</div>
-                  </div>
-                  <div className={style.columns}>
-                    <span className={style.view}>{formatCount(item.viewCount)}</span>
-                    <time className={style.date}>{formatNumericDate(item.publishedAt)}</time>
-                  </div>
-                </Link>
+              <li key={item.ulid} className={cx(style.row, style.item)} onClick={() => handleMedia(item.ulid)}>
+                <span className={style.index}>{String(index + 1).padStart(3, '0')}</span>
+                <ExImage src={item.image || channel.avatar} className={style.item_thumbnail} />
+                <div className={style.item_text}>
+                  <div className={style.item_title}>{item.title}</div>
+                  <div className={style.item_channel}>{channel.name}</div>
+                </div>
+                <div className={style.columns}>
+                  <span className={style.view}>{formatCount(item.viewCount)}</span>
+                  <span className={style.detail} onClick={handleStop}>
+                    <Link href={`/media/${mediaPath}/${item.ulid}`} className={style.detail_link}>
+                      <IconArrow size="16" type="external" />
+                    </Link>
+                  </span>
+                  <time className={style.date}>{formatNumericDate(item.publishedAt)}</time>
+                </div>
               </li>
             ))}
           </ul>

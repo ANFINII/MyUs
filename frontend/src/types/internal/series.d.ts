@@ -17,7 +17,6 @@ export interface Series {
   title: string
   mediaType: MediaType
   count: number
-  mediaUlid: string
   image: string
   updatedAt: Date
 }

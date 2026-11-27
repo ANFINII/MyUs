@@ -74,10 +74,10 @@ export default function UserpagePlaylist(props: Props): React.JSX.Element {
             <span className={style.index}>#</span>
             <span className={style.header_title}>{t('playlist.title')}</span>
             <div className={style.columns}>
-              <span className={style.view}>{t('playlist.play')}</span>
-              <span className={style.date}>{t('playlist.publishDate')}</span>
               <span className={style.duration}>{t('playlist.duration')}</span>
+              <span className={style.view}>{t('playlist.play')}</span>
               <span className={style.header_detail}>{t('playlist.detail')}</span>
+              <span className={style.date}>{t('playlist.publishDate')}</span>
             </div>
           </div>
           <ul>
@@ -90,14 +90,14 @@ export default function UserpagePlaylist(props: Props): React.JSX.Element {
                   <div className={style.item_channel}>{audio.channel.name}</div>
                 </div>
                 <div className={style.columns}>
-                  <span className={style.view}>{formatCount(audio.viewCount)}</span>
-                  <time className={style.date}>{formatNumericDate(audio.publishedAt)}</time>
                   <span className={style.duration}>{durations[audio.ulid]}</span>
+                  <span className={style.view}>{formatCount(audio.viewCount)}</span>
                   <span className={style.detail} onClick={handleStop}>
                     <Link href={`/media/audio/${audio.ulid}`} className={style.detail_link}>
                       <IconArrow size="16" type="external" />
                     </Link>
                   </span>
+                  <time className={style.date}>{formatNumericDate(audio.publishedAt)}</time>
                 </div>
                 <audio src={audio.audio} preload="metadata" onLoadedMetadata={(e) => handleDuration(audio.ulid, e)} hidden />
               </li>
