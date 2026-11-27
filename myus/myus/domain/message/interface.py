@@ -14,6 +14,7 @@ class FilterOption:
     chat_id: int = 0
     chat_ids: list[int] = field(default_factory=list)
     message_ulid: str = ""
+    message_ulids: list[str] = field(default_factory=list)
     parent_ulid: str = ""
     is_parent: bool | None = True
 

@@ -28,3 +28,13 @@ class MessageReactionToggleDTO:
     chat_ulid: str
     user_ulid: str
     reaction: MessageReactionDTO
+
+
+@dataclass(frozen=True, slots=True)
+class MessageLinkDTO:
+    ulid: str
+    chat_title: str
+    text: str
+    is_joinable: bool
+    created_at: datetime
+    author: AuthorDTO
