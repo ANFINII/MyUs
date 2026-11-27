@@ -27,7 +27,7 @@ export const apiNotificationDeleted = base + '/user/notification/deleted'
 export const apiUserpage = (ulid: string) => base + `/user/userpage/${ulid}`
 export const apiUserpageMedia = (ulid: string, channelUlid: string) => base + `/user/userpage/${ulid}/media?channel_ulid=${channelUlid}`
 export const apiUserPlaylists = (ulid: string) => base + `/media/playlist/user/${ulid}`
-export const apiUserpageAdvertise = (ulid: string) => base + `/user/userpage/${ulid}/advertise`
+export const apiUserpageAd = (ulid: string) => base + `/user/userpage/${ulid}/advertise`
 
 // Setting
 export const apiSettingProfile = base + '/setting/profile'
@@ -40,9 +40,9 @@ export const apiPaymentSubscription = base + '/payment/subscription'
 export const apiPaymentPlans = base + '/payment/plans'
 export const apiPaymentCheckout = base + '/payment/checkout'
 export const apiPaymentCheckoutProduct = base + '/payment/checkout/product'
-export const apiPaymentCheckoutAdvertise = base + '/payment/checkout/advertise'
-export const apiPaymentAdvertisePrice = base + '/payment/advertise/price'
-export const apiPaymentAdvertiseCancel = base + '/payment/advertise/cancel'
+export const apiPaymentCheckoutAd = base + '/payment/checkout/advertise'
+export const apiPaymentAdPrice = base + '/payment/advertise/price'
+export const apiPaymentAdCancel = base + '/payment/advertise/cancel'
 export const apiPaymentCancel = base + '/payment/cancel'
 export const apiPaymentCancelRevoke = base + '/payment/cancel/revoke'
 export const apiPaymentChange = base + '/payment/change'
@@ -129,12 +129,12 @@ export const apiManageSeries = (ulid: string) => base + `/manage/series/${ulid}`
 export const apiManageRelation = (mediaType: string, ulid: string) => base + `/manage/relation/${mediaType}/${ulid}`
 export const apiManageRelationChild = (mediaType: string, ulid: string, childType: string, childUlid: string) => base + `/manage/relation/${mediaType}/${ulid}/children/${childType}/${childUlid}`
 
-export const apiManageAdvertises = base + '/manage/advertise'
-export const apiManageAdvertise = (ulid: string) => base + `/manage/advertise/${ulid}`
+export const apiManageAds = base + '/manage/advertise'
+export const apiManageAd = (ulid: string) => base + `/manage/advertise/${ulid}`
 
-export const apiAdvertiseGlobal = base + '/advertise/global'
-export const apiAdvertiseUser = (ulid: string) => base + `/advertise/user/${ulid}`
-export const apiAdvertiseRead = (ulid: string) => base + `/advertise/${ulid}/read`
+export const apiAdGlobal = base + '/advertise/global'
+export const apiAdUser = (ulid: string) => base + `/advertise/user/${ulid}`
+export const apiAdRead = (ulid: string) => base + `/advertise/${ulid}/read`
 
 // 外部API
 export const apiAddress = base + '/search'

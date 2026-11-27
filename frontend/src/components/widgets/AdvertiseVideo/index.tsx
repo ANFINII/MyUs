@@ -1,7 +1,7 @@
 import { MouseEvent, SyntheticEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Advertise } from 'types/internal/advertise'
-import { postAdvertiseRead } from 'api/internal/advertise'
+import { postAdRead } from 'api/internal/advertise'
 import { isHttpsUrl } from 'utils/functions/validation'
 import style from './AdvertiseVideo.module.scss'
 
@@ -37,7 +37,7 @@ export default function AdvertiseVideo(props: Props): React.JSX.Element {
   const handleTime = (e: SyntheticEvent<HTMLVideoElement>) => setRemain(Math.max(SKIP_SECONDS - Math.floor(e.currentTarget.currentTime), 0))
   const handlePlay = (e: MouseEvent<HTMLVideoElement>) => e.currentTarget.paused && e.currentTarget.play()
   const handleMute = () => setIsMuted(!isMuted)
-  const handleRead = () => postAdvertiseRead(ulid)
+  const handleRead = () => postAdRead(ulid)
 
   return (
     <div className={style.advertise}>

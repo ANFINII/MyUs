@@ -1,7 +1,7 @@
 import { Suspense, lazy } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Advertise } from 'types/internal/advertise'
-import { postAdvertiseRead } from 'api/internal/advertise'
+import { postAdRead } from 'api/internal/advertise'
 import cx from 'utils/functions/cx'
 import { isHttpsUrl } from 'utils/functions/validation'
 import Button from 'components/parts/Button'
@@ -28,7 +28,7 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
 
   const href = isHttpsUrl(url) ? url : undefined
 
-  const handleRead = () => postAdvertiseRead(ulid)
+  const handleRead = () => postAdRead(ulid)
 
   const handleDetail = () => {
     if (!href) return

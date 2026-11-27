@@ -29,8 +29,8 @@ def withdraw(user: User, password: str = PASSWORD) -> str:
 
 
 def is_active(user: User) -> bool:
-    saved_user: User = User.objects.get(id=user.id)
-    return saved_user.is_active
+    user = User.objects.get(id=user.id)
+    return user.is_active
 
 
 @pytest.mark.django_db

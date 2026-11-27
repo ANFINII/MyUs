@@ -139,7 +139,7 @@ flowchart LR
 [database.md](database.md) の決まりに合わせて、今のモデルの名前を直す。一気に直さず、下の項目ごとに1つずつ PR にする。列の名前を変えるときは、Data・DTO・Out・FE の型の項目も同じ PR で同じ名前にし、本番に流す `ALTER TABLE ... RENAME` の SQL を PR に書く。インデックスの名前は列の名前で決まるので、最後に直す。
 
 - 外部キー: 通知の `user_from`・`user_to` を役割の名詞にする
-- 略語: モデル `Advertise` とその型・enum の値の名前・URL・保存する値を除いて、1つは `ad`、一覧は `ads` に略す。enum・定数・BE の関数と変数・列・プランの項目は済み。残りは FE の関数・変数・部品・文言のキー
+- 略語: モデル `Advertise` とその型・enum の値の名前・部品の名前・Props の `isAdvertise`・CSS のクラス名・URL・保存する値を除いて、1つは `ad`、一覧は `ads` に略す。enum・定数・BE の関数と変数・列・プランの項目、FE の関数・変数は済み。残りは文言のキー
 
 ## 動画の視聴
 

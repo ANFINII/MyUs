@@ -2,7 +2,7 @@ import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { AdvertisePrice, AdvertisePriceParams } from 'types/internal/advertise'
 import { PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentAdvertiseCheckoutIn, PaymentCancelOut, PaymentChangeIn, PaymentCheckoutIn, PaymentCheckoutOut, PaymentMethodIn, PaymentMethodOut, PaymentPlanOut, PaymentProductCheckoutIn, PaymentSellerOnboardIn, PaymentSellerOnboardOut, PaymentSellerOut, PaymentSubscriptionOut } from 'types/internal/payment'
-import { apiPaymentAdvertiseCancel, apiPaymentAdvertisePrice, apiPaymentCancel, apiPaymentCancelRevoke, apiPaymentChange, apiPaymentCheckout, apiPaymentCheckoutAdvertise, apiPaymentCheckoutProduct, apiPaymentMethod, apiPaymentPlans, apiPaymentSeller, apiPaymentSellerOnboard, apiPaymentSubscription } from 'api/uri'
+import { apiPaymentAdCancel, apiPaymentAdPrice, apiPaymentCancel, apiPaymentCancelRevoke, apiPaymentChange, apiPaymentCheckout, apiPaymentCheckoutAd, apiPaymentCheckoutProduct, apiPaymentMethod, apiPaymentPlans, apiPaymentSeller, apiPaymentSellerOnboard, apiPaymentSubscription } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const getPaymentSubscription = async (): Promise<ApiOut<PaymentSubscriptionOut>> => {
@@ -21,16 +21,16 @@ export const postPaymentProductCheckout = async (request: PaymentProductCheckout
   return await apiOut(apiClient('json').post(apiPaymentCheckoutProduct, camelSnake(request)))
 }
 
-export const getPaymentAdvertisePrice = async (params: AdvertisePriceParams): Promise<ApiOut<AdvertisePrice>> => {
-  return await apiOut(apiClient('json').get(apiPaymentAdvertisePrice, { params }))
+export const getPaymentAdPrice = async (params: AdvertisePriceParams): Promise<ApiOut<AdvertisePrice>> => {
+  return await apiOut(apiClient('json').get(apiPaymentAdPrice, { params }))
 }
 
-export const postPaymentAdvertiseCheckout = async (request: PaymentAdvertiseCheckoutIn): Promise<ApiOut<PaymentCheckoutOut>> => {
-  return await apiOut(apiClient('json').post(apiPaymentCheckoutAdvertise, camelSnake(request)))
+export const postPaymentAdCheckout = async (request: PaymentAdvertiseCheckoutIn): Promise<ApiOut<PaymentCheckoutOut>> => {
+  return await apiOut(apiClient('json').post(apiPaymentCheckoutAd, camelSnake(request)))
 }
 
-export const postPaymentAdvertiseCancel = async (request: PaymentAdvertiseCancelIn): Promise<ApiOut<PaymentAdvertiseCancelOut>> => {
-  return await apiOut(apiClient('json').post(apiPaymentAdvertiseCancel, camelSnake(request)))
+export const postPaymentAdCancel = async (request: PaymentAdvertiseCancelIn): Promise<ApiOut<PaymentAdvertiseCancelOut>> => {
+  return await apiOut(apiClient('json').post(apiPaymentAdCancel, camelSnake(request)))
 }
 
 export const postPaymentCancel = async (): Promise<ApiOut<PaymentCancelOut>> => {

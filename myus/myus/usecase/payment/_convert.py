@@ -109,8 +109,8 @@ def apply_payment_event(event: PaymentEventData) -> Result[None, CommandError]:
             ret = save_payout_data(event, payout)
         case PurchasePaidContent() as purchase:
             ret = save_purchase_data(event, purchase)
-        case AdvertisePaidContent() as ad:
-            ret = save_ad_paid_data(event, ad)
+        case AdvertisePaidContent() as advertise:
+            ret = save_ad_paid_data(event, advertise)
         case _:
             assert_never(event.content)
 

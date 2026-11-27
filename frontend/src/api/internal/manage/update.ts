@@ -3,7 +3,7 @@ import { ApiOut, apiOut } from 'lib/error'
 import { AdvertiseUpdateIn } from 'types/internal/advertise'
 import { ErrorOut } from 'types/internal/common'
 import { VideoUpdateIn, AudioUpdateIn, HiresIn, BlogUpdateIn, ComicUpdateIn, PictureUpdateIn, ChatUpdateIn } from 'types/internal/media/input'
-import { apiManageVideo, apiManageAudio, apiManageHires, apiManageBlog, apiManageComic, apiManagePicture, apiManageChat, apiManageAdvertise } from 'api/uri'
+import { apiManageVideo, apiManageAudio, apiManageHires, apiManageBlog, apiManageComic, apiManagePicture, apiManageChat, apiManageAd } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const putManageVideo = async (ulid: string, request: VideoUpdateIn): Promise<ApiOut<ErrorOut>> => {
@@ -34,6 +34,6 @@ export const putManageChat = async (ulid: string, request: ChatUpdateIn): Promis
   return await apiOut(apiClient('json').put(apiManageChat(ulid), camelSnake({ ...request, endsOn: request.endsOn ?? null, saleEndsOn: request.saleEndsOn ?? null })))
 }
 
-export const putManageAdvertise = async (ulid: string, request: AdvertiseUpdateIn): Promise<ApiOut<ErrorOut>> => {
-  return await apiOut(apiClient('form').put(apiManageAdvertise(ulid), camelSnake({ ...request, endsOn: request.endsOn ?? null })))
+export const putManageAd = async (ulid: string, request: AdvertiseUpdateIn): Promise<ApiOut<ErrorOut>> => {
+  return await apiOut(apiClient('form').put(apiManageAd(ulid), camelSnake({ ...request, endsOn: request.endsOn ?? null })))
 }

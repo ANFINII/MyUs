@@ -3,7 +3,7 @@ import { apiOut, ApiOut } from 'lib/error'
 import { AdvertiseIn } from 'types/internal/advertise'
 import { VideoIn, AudioIn, BlogIn, ComicIn, PictureIn, ChatIn } from 'types/internal/media/input'
 import { MediaCreateOut } from 'types/internal/media/output'
-import { apiManageAdvertises, apiVideos, apiAudios, apiBlogs, apiComics, apiPictures, apiChats } from 'api/uri'
+import { apiManageAds, apiVideos, apiAudios, apiBlogs, apiComics, apiPictures, apiChats } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const postVideoCreate = async (request: VideoIn): Promise<ApiOut<MediaCreateOut>> => {
@@ -30,6 +30,6 @@ export const postChatCreate = async (request: ChatIn): Promise<ApiOut<MediaCreat
   return await apiOut(apiClient('json').post(apiChats, camelSnake({ ...request, endsOn: request.endsOn ?? null })))
 }
 
-export const postAdvertiseCreate = async (request: AdvertiseIn): Promise<ApiOut<MediaCreateOut>> => {
-  return await apiOut(apiClient('form').post(apiManageAdvertises, camelSnake({ ...request, endsOn: request.endsOn ?? null })))
+export const postAdCreate = async (request: AdvertiseIn): Promise<ApiOut<MediaCreateOut>> => {
+  return await apiOut(apiClient('form').post(apiManageAds, camelSnake({ ...request, endsOn: request.endsOn ?? null })))
 }

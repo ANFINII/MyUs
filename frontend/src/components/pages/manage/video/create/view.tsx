@@ -59,7 +59,7 @@ export default function VideoCreate(props: Props): React.JSX.Element {
   const handleMovie = (file: File) => setVideo(file)
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: toDate(publishedAt) })
-  const handleAdvertise = () => setValues({ ...values, isAdShown: !values.isAdShown })
+  const handleAdShown = () => setValues({ ...values, isAdShown: !values.isAdShown })
 
   const handleForm = async () => {
     const { channelUlid, categoryUlid, title, content, image } = values
@@ -101,7 +101,7 @@ export default function VideoCreate(props: Props): React.JSX.Element {
           <Textarea label={t('manage.form.content')} name="content" className={style.content} required error={error} onChange={handleText} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" required error={error} onChange={handleFile} />
           <InputFile label={t('manage.form.video')} accept="video/*" required error={error} onChange={handleMovie} />
-          <ToggleCard label={t('manage.form.advertise')} isActive={values.isAdShown || !user.isVideoAdOff} disable={!user.isVideoAdOff} onClick={user.isVideoAdOff ? handleAdvertise : undefined} />
+          <ToggleCard label={t('manage.form.advertise')} isActive={values.isAdShown || !user.isVideoAdOff} disable={!user.isVideoAdOff} onClick={user.isVideoAdOff ? handleAdShown : undefined} />
           {!user.isVideoAdOff && <PlanHint text={t('manage.form.advertisePlanHint')} />}
         </VStack>
       </form>

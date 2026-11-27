@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { globalAdvertisesQuery } from 'lib/query/options'
+import { globalAdsQuery } from 'lib/query/options'
 import { Advertise } from 'types/internal/advertise'
 import { VideoDetails } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
@@ -23,17 +23,17 @@ export default function VideoDetail(props: Props): React.JSX.Element {
   const { detail, list, series } = data
   const { image, video, isPublished, ...other } = detail
 
-  const globalAdvertises = useQuery(globalAdvertisesQuery(true))
-  const videoAdvertise = detail.isAdShown && globalAdvertises.data?.isAdvertise ? (globalAdvertises.data.items.find((item) => item.video !== '') ?? null) : null
+  const globalAds = useQuery(globalAdsQuery(true))
+  const videoAd = detail.isAdShown && globalAds.data?.isAdvertise ? (globalAds.data.items.find((item) => item.video !== '') ?? null) : null
   const [isAutoplay, setIsAutoplay] = useState<boolean>(false)
-  const [advertise, setAdvertise] = useState<Advertise | null>(videoAdvertise)
+  const [advertise, setAdvertise] = useState<Advertise | null>(videoAd)
 
-  const handleAdvertiseEnd = () => {
+  const handleAdEnd = () => {
     setAdvertise(null)
     setIsAutoplay(true)
   }
 
-  const renderBreak = videoAdvertise ? (onEnd: () => void) => <AdvertiseVideo item={videoAdvertise} onEnd={onEnd} /> : undefined
+  const renderBreak = videoAd ? (onEnd: () => void) => <AdvertiseVideo item={videoAd} onEnd={onEnd} /> : undefined
 
   return (
     <Main metaTitle="Video">
@@ -41,7 +41,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
         <div className={style.media_detail_video}>
           <div className={style.contents}>
             {advertise !== null ? (
-              <AdvertiseVideo item={advertise} onEnd={handleAdvertiseEnd} />
+              <AdvertiseVideo item={advertise} onEnd={handleAdEnd} />
             ) : (
               <Suspense fallback={<ExImage src={image} />}>
                 <VideoPlayer src={video} poster={image} ulid={other.ulid} scene={sceneUrl(video)} autoPlay={isAutoplay} renderBreak={renderBreak} />

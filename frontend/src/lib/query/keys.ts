@@ -32,9 +32,9 @@ export const queryKeys = {
   userpageMedia: (ulid: string, channelUlid: string, params: SearchParams) => ['userpage', ulid, 'media', channelUlid, params] as const,
   userpageSeriesList: (ulid: string, channelUlid: string) => ['userpage', ulid, 'series', channelUlid] as const,
   userpagePlaylists: (ulid: string) => ['userpage', ulid, 'playlist'] as const,
-  userpageAdvertise: (ulid: string, params: SearchParams) => ['userpage', ulid, 'advertise', params] as const,
-  globalAdvertises: (isVideo: boolean) => ['advertise', 'global', isVideo] as const,
-  userAdvertises: (userUlid: string) => ['advertise', 'user', userUlid] as const,
+  userpageAd: (ulid: string, params: SearchParams) => ['userpage', ulid, 'advertise', params] as const,
+  globalAds: (isVideo: boolean) => ['advertise', 'global', isVideo] as const,
+  userAds: (userUlid: string) => ['advertise', 'user', userUlid] as const,
 
   settingProfile: ['setting', 'profile'] as const,
   settingMypage: ['setting', 'mypage'] as const,
@@ -43,7 +43,7 @@ export const queryKeys = {
   paymentSubscription: ['payment', 'subscription'] as const,
   paymentPlans: ['payment', 'plans'] as const,
   paymentSeller: ['payment', 'seller'] as const,
-  paymentAdvertisePrice: (params: AdvertisePriceParams) => ['payment', 'advertisePrice', params] as const,
+  paymentAdPrice: (params: AdvertisePriceParams) => ['payment', 'advertisePrice', params] as const,
 
   subscribeChannels: ['subscribe', 'channels'] as const,
   follows: (params: SearchParams) => ['follow', params] as const,
@@ -70,7 +70,7 @@ export const queryKeys = {
   manageSeriesAll: ['manage', 'series'] as const,
   manageSeriesList: (channelUlid: string) => ['manage', 'series', 'list', channelUlid] as const,
   manageSeries: (ulid: string) => ['manage', 'series', ulid] as const,
-  manageAdvertiseAll: ['manage', 'advertise'] as const,
-  manageAdvertises: (params: AdvertiseSearchParams) => ['manage', 'advertise', params] as const,
-  manageAdvertise: (ulid: string) => ['manage', 'advertise', ulid] as const,
+  manageAdAll: ['manage', 'advertise'] as const,
+  manageAds: (params: AdvertiseSearchParams) => ['manage', 'advertise', params] as const,
+  manageAd: (ulid: string) => ['manage', 'advertise', ulid] as const,
 }

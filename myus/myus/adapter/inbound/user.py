@@ -489,5 +489,5 @@ class UserAPI:
         if ads_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        ads = ads_ret.ok_value
-        return 200, AdvertiseListOut(total=len(ads), is_advertise=True, items=convert_ads(ads, {}))
+        advertises = ads_ret.ok_value
+        return 200, AdvertiseListOut(total=len(advertises), is_advertise=True, items=convert_ads(advertises, {}))

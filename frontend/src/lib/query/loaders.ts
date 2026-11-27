@@ -12,10 +12,10 @@ import {
   comicsQuery,
   followersQuery,
   followsQuery,
-  globalAdvertisesQuery,
+  globalAdsQuery,
   homeQuery,
-  manageAdvertiseQuery,
-  manageAdvertisesQuery,
+  manageAdQuery,
+  manageAdsQuery,
   manageBlogQuery,
   manageBlogsQuery,
   manageChatQuery,
@@ -33,7 +33,7 @@ import {
   audioQuery,
   audiosQuery,
   passwordResetQuery,
-  paymentAdvertisePriceQuery,
+  paymentAdPriceQuery,
   paymentPlansQuery,
   paymentSellerQuery,
   paymentSubscriptionQuery,
@@ -45,7 +45,7 @@ import {
   settingProfileQuery,
   signupQuery,
   subscribeChannelsQuery,
-  userpageAdvertisesQuery,
+  userpageAdsQuery,
   userpageMediaQuery,
   userpagePlaylistsQuery,
   userpageSeriesListQuery,
@@ -102,7 +102,7 @@ export const chatsLoader = ({ queryClient, search }: PageLoad<object>) => queryC
 
 export const videoLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
   postMediaRead({ ulid: params.ulid, mediaType: MediaType.Video })
-  const advertises = queryClient.query(globalAdvertisesQuery(true)).catch(noop)
+  const advertises = queryClient.query(globalAdsQuery(true)).catch(noop)
   return Promise.all([queryClient.query(videoQuery(params.ulid)), advertises])
 }
 
@@ -128,12 +128,12 @@ export const pictureLoader = ({ queryClient, params }: PageLoad<{ ulid: string }
 
 export const chatLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
   postMediaRead({ ulid: params.ulid, mediaType: MediaType.Chat })
-  const advertises = queryClient.query(globalAdvertisesQuery(false)).catch(noop)
+  const advertises = queryClient.query(globalAdsQuery(false)).catch(noop)
   return Promise.all([queryClient.query(chatQuery(params.ulid)), advertises])
 }
 
 export const chatThreadLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
-  const advertises = queryClient.query(globalAdvertisesQuery(false)).catch(noop)
+  const advertises = queryClient.query(globalAdsQuery(false)).catch(noop)
   return Promise.all([queryClient.query(chatQuery(params.ulid)), advertises])
 }
 
@@ -161,7 +161,7 @@ export const userpageLoader = ({ queryClient, params, search }: PageLoad<{ ulid:
     })
     .catch(noop)
   const playlists = queryClient.query(userpagePlaylistsQuery(params.ulid)).catch(noop)
-  const advertises = queryClient.query(userpageAdvertisesQuery(params.ulid, query)).catch(noop)
+  const advertises = queryClient.query(userpageAdsQuery(params.ulid, query)).catch(noop)
   return Promise.all([userpage, media, series, playlists, advertises])
 }
 
@@ -186,8 +186,8 @@ export const manageLoader = ({ queryClient }: PageLoad<object>) => queryClient.q
 export const manageCreateLoader = ({ queryClient }: PageLoad<object>) => Promise.all([queryClient.query(channelsQuery()), queryClient.query(categoriesQuery())])
 export const manageBlogCreateLoader = ({ queryClient }: PageLoad<object>) =>
   Promise.all([queryClient.query(channelsQuery()), queryClient.query(categoriesQuery()), queryClient.query(paymentSellerQuery())])
-export const manageAdvertiseCreateLoader = ({ queryClient }: PageLoad<object>) =>
-  Promise.all([queryClient.query(manageAdvertisesQuery({})), queryClient.query(paymentAdvertisePriceQuery(AD_PRICE_PARAMS))])
+export const manageAdCreateLoader = ({ queryClient }: PageLoad<object>) =>
+  Promise.all([queryClient.query(manageAdsQuery({})), queryClient.query(paymentAdPriceQuery(AD_PRICE_PARAMS))])
 
 export const manageVideosLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageVideosQuery(await manageListParams(queryClient, search)))
 export const manageAudiosLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageAudiosQuery(await manageListParams(queryClient, search)))
@@ -195,7 +195,7 @@ export const manageBlogsLoader = async ({ queryClient, search }: PageLoad<object
 export const manageComicsLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageComicsQuery(await manageListParams(queryClient, search)))
 export const managePicturesLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(managePicturesQuery(await manageListParams(queryClient, search)))
 export const manageChatsLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageChatsQuery(await manageListParams(queryClient, search)))
-export const manageAdvertisesLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageAdvertisesQuery(listParams(search)))
+export const manageAdsLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageAdsQuery(listParams(search)))
 export const manageSeriesListLoader = async ({ queryClient, search }: PageLoad<object>) => {
   const channels = await queryClient.query(channelsQuery())
   return queryClient.query(manageSeriesListQuery(search.channel || channels[0]?.ulid || ''))
@@ -213,5 +213,5 @@ export const managePictureLoader = ({ queryClient, params }: PageLoad<{ ulid: st
   Promise.all([queryClient.query(managePictureQuery(params.ulid)), queryClient.query(channelsQuery()), queryClient.query(categoriesQuery())])
 export const manageChatLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) =>
   Promise.all([queryClient.query(manageChatQuery(params.ulid)), queryClient.query(channelsQuery()), queryClient.query(categoriesQuery()), queryClient.query(paymentSellerQuery())])
-export const manageAdvertiseLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => queryClient.query(manageAdvertiseQuery(params.ulid))
+export const manageAdLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => queryClient.query(manageAdQuery(params.ulid))
 export const manageSeriesLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => queryClient.query(manageSeriesQuery(params.ulid))

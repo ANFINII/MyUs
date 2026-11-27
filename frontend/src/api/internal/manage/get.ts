@@ -16,8 +16,8 @@ import {
   apiManagePicture,
   apiManageChats,
   apiManageChat,
-  apiManageAdvertises,
-  apiManageAdvertise,
+  apiManageAds,
+  apiManageAd,
 } from 'api/uri'
 
 export const getManageVideos = async (params: SearchParams): Promise<ApiOut<VideoList>> => {
@@ -68,10 +68,10 @@ export const getManageChat = async (ulid: string): Promise<ApiOut<Chat>> => {
   return await apiOut(apiClient('json').get(apiManageChat(ulid)))
 }
 
-export const getManageAdvertises = async (params: AdvertiseSearchParams): Promise<ApiOut<AdvertiseList>> => {
-  return await apiOut(apiClient('json').get(apiManageAdvertises, { params }))
+export const getManageAds = async (params: AdvertiseSearchParams): Promise<ApiOut<AdvertiseList>> => {
+  return await apiOut(apiClient('json').get(apiManageAds, { params }))
 }
 
-export const getManageAdvertise = async (ulid: string): Promise<ApiOut<Advertise>> => {
-  return await apiOut(apiClient('json').get(apiManageAdvertise(ulid)))
+export const getManageAd = async (ulid: string): Promise<ApiOut<Advertise>> => {
+  return await apiOut(apiClient('json').get(apiManageAd(ulid)))
 }
