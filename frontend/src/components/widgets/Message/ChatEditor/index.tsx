@@ -4,12 +4,14 @@ import Placeholder from '@tiptap/extension-placeholder'
 import { EditorContent, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import cx from 'utils/functions/cx'
+import { useMessageLinks } from 'components/hooks/useMessageLinks'
 import { useRecording } from 'components/hooks/useRecording'
 import Button from 'components/parts/Button'
 import IconMic from 'components/parts/Icon/Mic'
 import HStack from 'components/parts/Stack/Horizontal'
 import Toolbar, { ToolbarConfig } from 'components/widgets/TextEditor/Toolbar'
 import style from './ChatEditor.module.scss'
+import MessageLink from '../MessageLink'
 import SendButton from '../SendButton'
 
 const baseExtensions = [StarterKit.configure({ heading: false, link: { openOnClick: false } })]
@@ -103,6 +105,7 @@ export default function ChatEditor(props: Props): React.JSX.Element {
   )
 
   const { isRecording, isSpeaking, isSupported, handleToggle } = useRecording({ onResult: handleSpeechResult })
+  const { links, handleLinkClick } = useMessageLinks(value)
 
   const isEmpty = value.replace(/<[^>]*>/g, '').trim().length === 0
 
@@ -113,6 +116,13 @@ export default function ChatEditor(props: Props): React.JSX.Element {
           <Toolbar editor={editor} toolbarConfig={toolbarConfig} />
           <EditorContent editor={editor} />
         </>
+      )}
+      {links.length > 0 && (
+        <div className={style.links} onClick={handleLinkClick}>
+          {links.map((l) => (
+            <MessageLink key={l.href} href={l.href} link={l.link} />
+          ))}
+        </div>
       )}
       <div className={style.actions}>
         {isSupported && (

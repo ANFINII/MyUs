@@ -1,16 +1,14 @@
-import { useMemo, useRef, useState, MouseEvent } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useQuery } from '@tanstack/react-query'
-import { getLocale } from 'lib/i18n'
-import { messageLinksQuery } from 'lib/query/options'
 import { Message, MessageReply } from 'types/internal/message'
 import { ReactionEmoji } from 'utils/constants/enum'
 import { reactionEmojiMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
-import { bottomSpace, messageElementId, messageLinkHrefs, messageLinkUlid } from 'utils/functions/media/chat'
+import { bottomSpace, messageElementId, messageText, removeMessageLinks } from 'utils/functions/media/chat'
 import { sanitizeHtml } from 'utils/functions/sanitize'
 import { useClickOutside } from 'components/hooks/useClickOutside'
 import { useDatetime } from 'components/hooks/useDatetime'
+import { useMessageLinks } from 'components/hooks/useMessageLinks'
 import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
 import ActionButton from 'components/parts/Action/Button'
@@ -56,18 +54,14 @@ export default function MessageItem(props: Props): React.JSX.Element {
   const [isEdit, setIsEdit] = useState<boolean>(false)
   const [isModal, setIsModal] = useState<boolean>(false)
   const [editText, setEditText] = useState<string>(message.text)
-  const linkHrefs = useMemo(() => messageLinkHrefs(message.text), [message.text])
-  const linkQuery = useQuery(messageLinksQuery(linkHrefs.map(messageLinkUlid)))
+  const { links, handleLinkClick } = useMessageLinks(message.text)
 
   useClickOutside({ actionRef: pickerRef, triggerRef: pickerTriggerRef, isActive: isPicker, onClick: () => setIsPicker(false) })
 
   const chatUlid = String(router.query.ulid ?? '')
   const linkPath = 'parentUlid' in message ? `/media/chat/${chatUlid}/thread/${message.parentUlid}/${message.ulid}` : `/media/chat/${chatUlid}/message/${message.ulid}`
   const isOwner = message.author.ulid === user.ulid
-  const links = linkHrefs.flatMap((href) => {
-    const link = linkQuery.data?.find((l) => l.ulid === messageLinkUlid(href))
-    return link ? [{ href, link }] : []
-  })
+  const text = removeMessageLinks(message.text, links.map((l) => l.href))
 
   const isPopupUp = (): boolean => !!actionRef.current && bottomSpace(actionRef.current) < POPUP_HEIGHT
 
@@ -104,17 +98,6 @@ export default function MessageItem(props: Props): React.JSX.Element {
     setIsPicker(false)
   }
 
-  const handleLinkClick = (e: MouseEvent<HTMLDivElement>) => {
-    const link = e.target instanceof Element ? e.target.closest('a') : null
-    if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return
-    const url = new URL(link.href)
-    if (url.origin !== window.location.origin) return
-    e.preventDefault()
-    const locale = getLocale(url.pathname)
-    const pathname = locale ? url.pathname.slice(locale.length + 1) || '/' : url.pathname
-    router.push(`${pathname}${url.search}`)
-  }
-
   const handleCopyLink = () => {
     navigator.clipboard.writeText(router.buildUrl(linkPath))
   }
@@ -142,7 +125,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
             <ChatEditor value={editText} onChange={setEditText} onCancel={handleEditCancel} onSave={handleEditSubmit} />
           </div>
         ) : (
-          <div className={style.message_text} onClick={handleLinkClick} dangerouslySetInnerHTML={{ __html: sanitizeHtml(message.text) }} />
+          messageText(text).trim().length > 0 && <div className={style.message_text} onClick={handleLinkClick} dangerouslySetInnerHTML={{ __html: sanitizeHtml(text) }} />
         )}
         {!isEdit && links.length > 0 && (
           <div onClick={handleLinkClick}>

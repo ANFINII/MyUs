@@ -62,4 +62,16 @@ export const messageLinkHrefs = (html: string): string[] => {
   return [...new Set(hrefs)].slice(0, MESSAGE_LINK_MAX)
 }
 
+export const removeMessageLinks = (html: string, hrefs: string[]): string => {
+  if (hrefs.length === 0) return html
+  const doc = new DOMParser().parseFromString(html, 'text/html')
+  doc.querySelectorAll('a').forEach((a) => {
+    if (hrefs.includes(a.getAttribute('href') ?? '')) a.remove()
+  })
+  doc.querySelectorAll('p').forEach((p) => {
+    if ((p.textContent ?? '').trim().length === 0) p.remove()
+  })
+  return doc.body.innerHTML
+}
+
 export const messageText = (html: string): string => new DOMParser().parseFromString(html, 'text/html').body.textContent ?? ''

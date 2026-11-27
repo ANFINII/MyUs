@@ -43,6 +43,10 @@
     @include tiptap.tiptap;
   }
 
+  .links {
+    padding: 0 10px;
+  }
+
   .actions {
     display: flex;
     padding: 4px;
