@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import Placeholder from '@tiptap/extension-placeholder'
-import { Editor, EditorContent, useEditor } from '@tiptap/react'
+import { EditorView } from '@tiptap/pm/view'
+import { Editor, EditorContent, getMarkRange, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import cx from 'utils/functions/cx'
 import { appendMessageLinks, messageLinkHrefs, removeMessageLinks } from 'utils/functions/media/chat'
@@ -59,7 +60,20 @@ export default function ChatEditor(props: Props): React.JSX.Element {
     onSaveRef.current = onSave
   }, [onSave])
 
-  const handleKeyDown = useCallback((_view: unknown, event: KeyboardEvent) => {
+  const handleKeyDown = useCallback((view: EditorView, event: KeyboardEvent) => {
+    if (event.key === 'Backspace') {
+      const { state } = view
+      const { empty, $from } = state.selection
+      const link = state.schema.marks.link
+      const before = $from.nodeBefore
+      if (empty && link && before && link.isInSet(before.marks)) {
+        const range = getMarkRange(state.doc.resolve($from.pos - 1), link)
+        if (range) {
+          view.dispatch(state.tr.delete(range.from, range.to))
+          return true
+        }
+      }
+    }
     if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
       if (onSaveRef.current) {
         onSaveRef.current()
