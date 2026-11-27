@@ -54,7 +54,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const { detail, list, series } = data
   const { saleEndsOn, isPurchased, product } = detail
 
-  const initFormState = {
+  const initFormState: ChatDetailState = {
     messages: detail.messages,
     replies: {},
     message: '',
