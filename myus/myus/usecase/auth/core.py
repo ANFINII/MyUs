@@ -203,7 +203,7 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             following_count=0,
         ),
         custom=UserCustomData(
-            is_advertise=False,
+            is_ad_shown=False,
             bar_color=BarColor.DEFAULT,
             player_color=PlayerColor.DEFAULT,
         ),

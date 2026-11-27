@@ -24,7 +24,7 @@ class Video(models.Model, MediaModel):
     video         = models.FileField(upload_to=video_upload, max_length=255, blank=True)
     convert       = models.FileField(upload_to=video_upload, max_length=255, blank=True)
     encode_status = models.CharField(max_length=10, choices=ENCODE_STATUS_CHOICES, default=EncodeStatus.ENCODING)
-    is_advertise  = models.BooleanField()
+    is_ad_shown   = models.BooleanField()
     view_count    = models.IntegerField(default=0)
     like          = models.ManyToManyField(User, related_name="video_like", blank=True)
     hashtag       = models.ManyToManyField(Hashtag, through=VideoHashtag, blank=True)

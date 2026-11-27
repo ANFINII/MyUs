@@ -70,7 +70,7 @@ class VideoOut(MediaOut):
     video: str
     convert: str
     encode_status: EncodeStatus
-    is_advertise: bool
+    is_ad_shown: bool
 
 
 class HiresOut(BaseModel):
@@ -174,7 +174,7 @@ class VideoDetailOut(MediaDetailOut):
     image: str
     video: str
     convert: str
-    is_advertise: bool
+    is_ad_shown: bool
     comments: list[CommentOut]
 
 

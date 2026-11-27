@@ -62,7 +62,7 @@ class UserMypageInline(admin.StackedInline):
 
 class UserCustomInline(admin.TabularInline):
     model = UserCustom
-    readonly_fields = ("is_advertise",)
+    readonly_fields = ("is_ad_shown",)
     verbose_name = "カスタム設定"
 
     def has_delete_permission(self, request, obj=None):

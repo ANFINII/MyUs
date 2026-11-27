@@ -38,7 +38,7 @@ from ...category._convert import get_category_data
 from ...media._convert import convert_picture_upload
 from ...dto.media import VideoUpdateDTO, AudioUpdateDTO, BlogUpdateDTO, ComicUpdateDTO, PictureUpdateDTO, ChatUpdateDTO
 from ...notification._convert import create_notification_data, create_publish_notification_data
-from ...payment._convert import get_video_advertise_off_data, get_high_price_data, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data, get_seller_currency_data
+from ...payment._convert import get_video_ad_off_data, get_high_price_data, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data, get_seller_currency_data
 from ...user.core import get_user_data
 
 
@@ -129,12 +129,12 @@ def update_manage_video(user_id: int, ulid: str, input: VideoUpdateDTO, image: U
 
     published_at = published_at_ret.ok_value
 
-    advertise_off_ret = get_video_advertise_off_data(user_id)
-    if advertise_off_ret.is_err:
-        return Result.err(advertise_off_ret.err_value)
+    ad_off_ret = get_video_ad_off_data(user_id)
+    if ad_off_ret.is_err:
+        return Result.err(ad_off_ret.err_value)
 
-    is_advertise_off = advertise_off_ret.ok_value
-    update_data = replace(obj, title=input.title, content=input.content, is_published=input.is_published, published_at=published_at, is_advertise=input.is_advertise or not is_advertise_off)
+    is_ad_off = ad_off_ret.ok_value
+    update_data = replace(obj, title=input.title, content=input.content, is_published=input.is_published, published_at=published_at, is_ad_shown=input.is_ad_shown or not is_ad_off)
     if image is not None:
         update_data = replace(update_data, image=save_upload(image, ImageUpload.VIDEO, obj.channel.ulid))
     if input.video_upload != "":
