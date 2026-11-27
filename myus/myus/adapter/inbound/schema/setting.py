@@ -70,7 +70,6 @@ class SettingProfileOut(BaseModel):
 class SettingMypageOut(BaseModel):
     ulid: str
     banner: str
-    nickname: str
     email: str
     bio: str
     measurement_id: str

@@ -48,16 +48,13 @@ export default function SettingMypage(props: Props): React.JSX.Element {
         <TableRow label={t('setting.mypage.banner')}>
           {mypage.banner !== '' ? (
             <label htmlFor="account_image" className={style.mypage_image}>
-              <LightBox width=" 270" height="56" src={mypage.banner} title={mypage.nickname} />
+              <LightBox width=" 270" height="56" src={mypage.banner} />
             </label>
           ) : (
             <label htmlFor="account_image" className={style.account_image_edit}>
               <IconPicture size="56" />
             </label>
           )}
-        </TableRow>
-        <TableRow isIndent label={t('setting.mypage.nickname')}>
-          {mypage.nickname}
         </TableRow>
         <TableRow isIndent label={t('setting.mypage.email')}>
           {mypage.email}

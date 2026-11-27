@@ -65,7 +65,6 @@ export interface ProfileIn {
 export interface MypageOut {
   ulid: string
   banner: string
-  nickname: string
   email: string
   bio: string
   measurementId: string
