@@ -82,7 +82,7 @@ export default function ChannelCreate(): React.JSX.Element {
           </VStack>
 
           <VStack gap="12" className="mv_40">
-            <Button color="green" size="l" name={t('setting.channelCreate.submit')} type="submit" loading={loading} />
+            <Button color="green" size="l" name={t('action.create')} type="submit" loading={loading} />
             <Button color="blue" size="l" name={t('status.back')} onClick={handleBack} />
           </VStack>
         </form>

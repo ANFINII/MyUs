@@ -105,9 +105,9 @@
     "fileTooLarge": "ファイルサイズが大きすぎます",
     "uploadFailed": "アップロードに失敗しました",
     "searchTagLimit": "検索タグは20個までです",
-    "relationLimit": "元の作品は10個までです",
-    "parentNewer": "元の作品には、この作品より前に投稿された作品を選んでください",
-    "relationPaidChat": "有料チャットは、元の作品にも派生作品にもできません",
+    "relationLimit": "親作品は10個までです",
+    "parentNewer": "親作品には、この作品より前に投稿された作品を選んでください",
+    "relationPaidChat": "有料チャットは、親作品にも派生作品にもできません",
     "checkoutFailed": "決済セッションの作成に失敗しました",
     "cancelFailed": "解約処理に失敗しました。時間をおいて再度お試しください",
     "cancellationNotScheduled": "解約の予定はありません",
@@ -377,7 +377,7 @@
     "reply": "{{nickname}}から返信がありました {{text}}",
     "views": "{{title}}が{{count}}回閲覧されました",
     "extend": "{{title}}の参加できる期間が延びました",
-    "derive": "{{nickname}}の{{title}}で、元の作品に選ばれました"
+    "derive": "{{nickname}}の{{title}}で、親作品に選ばれました"
   },
   "searchTag": {
     "done": "完了",
@@ -429,8 +429,6 @@
     },
     "button": {
       "new": "新規作成",
-      "create": "作成する",
-      "save": "保存する",
       "preview": "プレビュー",
       "uploading": "アップロード中 {{percent}}%"
     },
@@ -601,8 +599,6 @@
   "setting": {
     "button": {
       "edit": "編集",
-      "register": "登録",
-      "save": "保存",
       "reset": "リセット",
       "change": "変更する",
       "cancel": "キャンセル"
@@ -659,8 +655,7 @@
       "title": "チャンネル作成",
       "avatar": "アバター画像",
       "name": "チャンネル名",
-      "description": "説明",
-      "submit": "作成"
+      "description": "説明"
     },
     "custom": {
       "title": "カスタム設定",
@@ -781,6 +776,7 @@
     "edit": "編集",
     "delete": "削除",
     "cancel": "キャンセル",
+    "create": "作成",
     "save": "保存",
     "update": "更新",
     "add": "追加",
@@ -816,7 +812,6 @@
   },
   "playlist": {
     "select": "プレイリスト",
-    "createOnly": "作成",
     "count": "{{count}}曲",
     "title": "タイトル",
     "publishDate": "公開日",
@@ -1060,7 +1055,7 @@
       "title": "プライバシーポリシー",
       "collect": {
         "title": "取得する情報",
-        "p1": "アカウントとプロフィール：メールアドレス、ユーザー名、ニックネーム、氏名、生年月日、性別、国/地域、電話番号、住所",
+        "p1": "アカウントとプロフィール：メールアドレス、ユーザー名、投稿者名、氏名、生年月日、性別、国/地域、電話番号、住所",
         "p2": "利用の記録：閲覧・いいね・フォローなどの操作、IP アドレス、Cookie",
         "p3": "決済：支払と売上の記録。クレジットカードの番号は Stripe が扱い、運営者は受け取りません",
         "p4": "投稿：投稿したコンテンツと、その題名・説明など"
@@ -1645,11 +1640,11 @@
       "empty": "公開している投稿はありません"
     },
     "relation": {
-      "parents": "元の作品",
+      "parents": "親作品",
       "children": "派生作品 {{count}}件",
       "title": "派生作品",
       "none": "公開している派生作品はありません",
-      "select": "親を関連付ける",
+      "select": "親作品を関連付ける",
       "placeholder": "作品の名前で検索",
       "search": "検索",
       "empty": "候補なし",

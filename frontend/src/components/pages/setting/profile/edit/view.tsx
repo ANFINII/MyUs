@@ -89,7 +89,7 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      <Button color="green" size="s" name={t('setting.button.register')} loading={loading} onClick={handlSubmit} />
+      <Button color="green" size="s" name={t('action.save')} loading={loading} onClick={handlSubmit} />
       <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
     </HStack>
   )

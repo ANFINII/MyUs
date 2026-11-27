@@ -101,7 +101,7 @@ export default function HiresSale(props: Props): React.JSX.Element {
           <p className={style.hires_note}>{selectedHires ? hiresLabel(selectedHires) : t('manage.hires.fileHint')}</p>
           <Input label={t('manage.form.price', { currency })} type="number" name="hiresPrice" value={text} onChange={handlePrice} />
           <HStack gap="4">
-            <Button color="green" size="s" name={t('manage.button.save')} loading={loading} onClick={handleSave} />
+            <Button color="green" size="s" name={t('action.save')} loading={loading} onClick={handleSave} />
             {hires && <Button color="red" size="s" name={t('manage.hires.stop')} loading={loading} onClick={handleStop} />}
           </HStack>
         </VStack>
