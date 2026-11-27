@@ -57,9 +57,10 @@ class ChatData:
 ID → 関係 → 値 → 数 → ManyToMany → 状態 → 日時 → `created_at`・`updated_at` の順にする。`created_at`・`updated_at` は必ず一番最後に置く。`=` の位置はそろえ、名前の長さが変わったら同じクラスの列を全部そろえ直す。
 
 - 関係: 外部キーと、`transaction_id`・`type_no` と `object_id` のように別のテーブルを指す列
-- 値: 文字・文章・ファイル・種類など
-- 数: 数・金額・回数・順番。値段と通貨のように組になる値は離さない
-- 状態: `is_` で始まる真偽値と `status`
+- 値: 文字・文章・ファイル・種類・`status`・通貨など、選ぶ値を含む
+- 数: 金額・回数・数・順番。通貨と金額のように組になる値は離さない
+- 状態: `is_` で始まる真偽値
+- JSON や一覧の値は、状態の後ろ、日時の前に置く
 - メディアは、種類ごとの列を値の位置にまとめ、その後ろを `view_count`・`like`・`hashtag`・`is_published`・`published_at` にする
 
 ```python
