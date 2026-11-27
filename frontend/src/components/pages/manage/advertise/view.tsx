@@ -45,12 +45,12 @@ export default function ManageAds(props: Props): React.JSX.Element {
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
 
   const handleModal = () => setIsModal(!isModal)
-  const handleEdit = (ad: Advertise) => router.push(`/manage/advertise/${ad.ulid}`)
+  const handleEdit = (advertise: Advertise) => router.push(`/manage/advertise/${advertise.ulid}`)
   const handleCreate = () => router.push('/manage/advertise/create')
 
-  const handlePay = async (ad: Advertise) => {
+  const handlePay = async (advertise: Advertise) => {
     handleLoading(true)
-    const ret = await postPaymentAdCheckout({ advertiseUlid: ad.ulid, locale: toLocale(router.locale) })
+    const ret = await postPaymentAdCheckout({ advertiseUlid: advertise.ulid, locale: toLocale(router.locale) })
     if (ret.isErr()) {
       handleLoading(false)
       handleToast(errorMessage(ret.error, FetchError.Post), true)
@@ -59,12 +59,12 @@ export default function ManageAds(props: Props): React.JSX.Element {
     router.push(ret.value.url)
   }
 
-  const statusCell = (ad: Advertise): React.ReactNode => {
-    if (ad.status === AdStatus.Pending) {
-      return <Button color="green" size="s" name={t('manage.advertise.payShort')} loading={loading} onClick={() => handlePay(ad)} />
+  const statusCell = (advertise: Advertise): React.ReactNode => {
+    if (advertise.status === AdStatus.Pending) {
+      return <Button color="green" size="s" name={t('manage.advertise.payShort')} loading={loading} onClick={() => handlePay(advertise)} />
     }
-    if (ad.status === AdStatus.Canceled) return t('manage.advertise.statusCanceled')
-    return isAdRunning(ad) ? t('manage.advertise.statusActive') : t('manage.advertise.statusEnded')
+    if (advertise.status === AdStatus.Canceled) return t('manage.advertise.statusCanceled')
+    return isAdRunning(advertise) ? t('manage.advertise.statusActive') : t('manage.advertise.statusEnded')
   }
 
   const handleDeleteSubmit = async () => {

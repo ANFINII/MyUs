@@ -26,10 +26,10 @@ export default function VideoDetail(props: Props): React.JSX.Element {
   const globalAds = useQuery(globalAdsQuery(true))
   const videoAd = detail.isAdShown && globalAds.data?.isAdvertise ? (globalAds.data.items.find((item) => item.video !== '') ?? null) : null
   const [isAutoplay, setIsAutoplay] = useState<boolean>(false)
-  const [ad, setAd] = useState<Advertise | null>(videoAd)
+  const [advertise, setAdvertise] = useState<Advertise | null>(videoAd)
 
   const handleAdEnd = () => {
-    setAd(null)
+    setAdvertise(null)
     setIsAutoplay(true)
   }
 
@@ -40,8 +40,8 @@ export default function VideoDetail(props: Props): React.JSX.Element {
       <MediaDetail isPublished={isPublished}>
         <div className={style.media_detail_video}>
           <div className={style.contents}>
-            {ad !== null ? (
-              <AdVideo item={ad} onEnd={handleAdEnd} />
+            {advertise !== null ? (
+              <AdVideo item={advertise} onEnd={handleAdEnd} />
             ) : (
               <Suspense fallback={<ExImage src={image} />}>
                 <VideoPlayer src={video} poster={image} ulid={other.ulid} scene={sceneUrl(video)} autoPlay={isAutoplay} renderBreak={renderBreak} />

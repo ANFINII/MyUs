@@ -43,11 +43,11 @@ interface Props {
   media: UserpageMedia
   series: Series[]
   playlists: Playlist[]
-  ads: Advertise[]
+  advertises: Advertise[]
 }
 
 export default function Userpage(props: Props): React.JSX.Element {
-  const { userpage, ulid, channelUlid, media, series, playlists, ads } = props
+  const { userpage, ulid, channelUlid, media, series, playlists, advertises } = props
   const { avatar, banner, nickname, email, bio, joinedAt, channels } = userpage
 
   const router = useRouter()
@@ -83,7 +83,7 @@ export default function Userpage(props: Props): React.JSX.Element {
     [UserpageTab.Posts]: search,
     [UserpageTab.Series]: undefined,
     [UserpageTab.Playlist]: undefined,
-    [UserpageTab.Advertise]: { ...search, count: ads.length },
+    [UserpageTab.Advertise]: { ...search, count: advertises.length },
   }
 
   const handleBioView = () => setIsBioView(!isBioView)
@@ -238,11 +238,11 @@ export default function Userpage(props: Props): React.JSX.Element {
           (playlists.length === 0 ? <Empty content={t('media.userpage.playlistEmpty')} /> : <CardList items={playlists} Content={PlaylistCard} />)}
 
         {selectedTab === UserpageTab.Advertise &&
-          (ads.length === 0 ? (
+          (advertises.length === 0 ? (
             <Empty content={t('media.userpage.advertiseEmpty')} />
           ) : (
             <VStack gap="4">
-              {ads.map((item) => (
+              {advertises.map((item) => (
                 <AdCard key={item.ulid} item={item} />
               ))}
             </VStack>

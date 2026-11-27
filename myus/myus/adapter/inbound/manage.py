@@ -811,8 +811,8 @@ class ManageAdvertiseAPI:
                 case _:
                     assert_never(ad_ret.err_value)
 
-        ad = ad_ret.ok_value
-        return 200, convert_ads([ad], {})[0]
+        advertise = ad_ret.ok_value
+        return 200, convert_ads([advertise], {})[0]
 
     @staticmethod
     @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
@@ -841,8 +841,8 @@ class ManageAdvertiseAPI:
                 case _:
                     assert_never(create_ret.err_value)
 
-        ad = create_ret.ok_value
-        return 200, MediaCreateOut(ulid=ad.ulid)
+        advertise = create_ret.ok_value
+        return 200, MediaCreateOut(ulid=advertise.ulid)
 
     @staticmethod
     @router.put("/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})

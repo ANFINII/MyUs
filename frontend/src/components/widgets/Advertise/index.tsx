@@ -23,9 +23,9 @@ export default function Advertise(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
   const [isGlobalOpen, setIsGlobalOpen] = useState<boolean | null>(null)
-  const ads = useQuery({ queryKey: queryKeys.userAds(userUlid), queryFn: () => toQuery(getUserAds(userUlid)), enabled: userUlid !== '' })
+  const advertises = useQuery({ queryKey: queryKeys.userAds(userUlid), queryFn: () => toQuery(getUserAds(userUlid)), enabled: userUlid !== '' })
   const globalAds = useQuery(globalAdsQuery(isVideoOnly))
-  const items = ads.data?.items ?? []
+  const items = advertises.data?.items ?? []
   const globalItems = globalAds.data?.items ?? []
   const isAdvertise = globalAds.data?.isAdvertise ?? true
   const isOpen = isGlobalOpen ?? isAdvertise

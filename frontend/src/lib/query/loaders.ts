@@ -102,8 +102,8 @@ export const chatsLoader = ({ queryClient, search }: PageLoad<object>) => queryC
 
 export const videoLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
   postMediaRead({ ulid: params.ulid, mediaType: MediaType.Video })
-  const ads = queryClient.query(globalAdsQuery(true)).catch(noop)
-  return Promise.all([queryClient.query(videoQuery(params.ulid)), ads])
+  const advertises = queryClient.query(globalAdsQuery(true)).catch(noop)
+  return Promise.all([queryClient.query(videoQuery(params.ulid)), advertises])
 }
 
 export const audioLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
@@ -128,13 +128,13 @@ export const pictureLoader = ({ queryClient, params }: PageLoad<{ ulid: string }
 
 export const chatLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
   postMediaRead({ ulid: params.ulid, mediaType: MediaType.Chat })
-  const ads = queryClient.query(globalAdsQuery(false)).catch(noop)
-  return Promise.all([queryClient.query(chatQuery(params.ulid)), ads])
+  const advertises = queryClient.query(globalAdsQuery(false)).catch(noop)
+  return Promise.all([queryClient.query(chatQuery(params.ulid)), advertises])
 }
 
 export const chatThreadLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
-  const ads = queryClient.query(globalAdsQuery(false)).catch(noop)
-  return Promise.all([queryClient.query(chatQuery(params.ulid)), ads])
+  const advertises = queryClient.query(globalAdsQuery(false)).catch(noop)
+  return Promise.all([queryClient.query(chatQuery(params.ulid)), advertises])
 }
 
 export const seriesLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => queryClient.query(seriesQuery(params.ulid))
@@ -161,8 +161,8 @@ export const userpageLoader = ({ queryClient, params, search }: PageLoad<{ ulid:
     })
     .catch(noop)
   const playlists = queryClient.query(userpagePlaylistsQuery(params.ulid)).catch(noop)
-  const ads = queryClient.query(userpageAdsQuery(params.ulid, query)).catch(noop)
-  return Promise.all([userpage, media, series, playlists, ads])
+  const advertises = queryClient.query(userpageAdsQuery(params.ulid, query)).catch(noop)
+  return Promise.all([userpage, media, series, playlists, advertises])
 }
 
 export const subscribeChannelsLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(subscribeChannelsQuery())

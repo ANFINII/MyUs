@@ -28,14 +28,14 @@ import RegionSelect from '../RegionSelect'
 import TypeSelect from '../TypeSelect'
 
 interface Props {
-  ads: AdvertiseList
+  advertises: AdvertiseList
   price: AdvertisePrice
 }
 
 export default function AdCreate(props: Props): React.JSX.Element {
-  const { ads, price } = props
+  const { advertises, price } = props
 
-  const isOneLimit = ads.items.filter((a) => a.type === AdType.One).length >= AD_LIMIT
+  const isOneLimit = advertises.items.filter((a) => a.type === AdType.One).length >= AD_LIMIT
 
   const router = useRouter()
   const { t } = useTranslation()

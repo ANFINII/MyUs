@@ -13,7 +13,7 @@ export default function UserpagePage(): React.JSX.Element {
   const ulid = String(router.query.ulid ?? '')
   const queryChannel = String(router.query.channel ?? '')
   const playlists = useQuery(userpagePlaylistsQuery(ulid))
-  const ads = useQuery(userpageAdsQuery(ulid, params))
+  const advertises = useQuery(userpageAdsQuery(ulid, params))
   const { data } = useSuspenseQuery(userpageQuery(ulid))
   const channelUlid = selectChannelUlid(data.channels, queryChannel)
   const media = useQuery({ ...userpageMediaQuery(ulid, channelUlid, params), enabled: channelUlid !== '' })
@@ -28,7 +28,7 @@ export default function UserpagePage(): React.JSX.Element {
       media={media.data ?? initMedia}
       series={series.data?.items ?? []}
       playlists={playlists.data?.items ?? []}
-      ads={ads.data?.items ?? []}
+      advertises={advertises.data?.items ?? []}
     />
   )
 }
