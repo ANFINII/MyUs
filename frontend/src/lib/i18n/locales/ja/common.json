@@ -861,6 +861,7 @@
   },
   "message": {
     "detail": "詳細",
+    "chatList": "チャットの一覧",
     "replyCount": "返信 {{count}} 件",
     "thread": "スレッド",
     "loginRequired": "ログインが必要です",
