@@ -1650,7 +1650,7 @@
       "children": "派生作品 {{count}}件",
       "title": "派生作品",
       "none": "公開している派生作品はありません",
-      "select": "元の作品を選ぶ",
+      "select": "親を関連付ける",
       "placeholder": "作品の名前で検索",
       "search": "検索",
       "empty": "候補なし",
