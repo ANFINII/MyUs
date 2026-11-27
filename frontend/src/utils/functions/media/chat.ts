@@ -38,6 +38,12 @@ const scrollArea = (element: HTMLElement): HTMLElement | null => {
   return null
 }
 
+export const topSpace = (element: HTMLElement): number => {
+  const area = scrollArea(element)
+  const top = area?.getBoundingClientRect().top ?? 0
+  return element.getBoundingClientRect().top - top
+}
+
 export const bottomSpace = (element: HTMLElement): number => {
   const area = scrollArea(element)
   const footer = area?.querySelector('footer')
