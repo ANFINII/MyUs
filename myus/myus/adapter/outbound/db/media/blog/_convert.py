@@ -31,8 +31,8 @@ def convert_data(obj: Blog) -> BlogData:
             avatar=obj.channel.avatar.name or "",
             name=obj.channel.name,
             description=obj.channel.description,
-            subscriber_count=obj.channel.subscriber_count,
             is_default=obj.channel.is_default,
+            subscriber_count=obj.channel.subscriber_count,
         ),
         category=CategoryData(
             id=obj.category.id,

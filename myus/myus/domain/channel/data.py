@@ -10,5 +10,5 @@ class ChannelData:
     avatar: str
     name: str
     description: str
-    subscriber_count: int
     is_default: bool
+    subscriber_count: int

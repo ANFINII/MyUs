@@ -4,8 +4,8 @@ export interface Channel {
   avatar: string
   name: string
   description: string
-  subscriberCount: number
   isDefault: boolean
+  subscriberCount: number
 }
 
 export interface ChannelIn {
