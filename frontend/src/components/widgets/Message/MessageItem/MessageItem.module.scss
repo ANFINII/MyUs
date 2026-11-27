@@ -10,6 +10,7 @@
 
   > :first-child {
     display: flex;
+    align-self: flex-start;
     flex-shrink: 0;
   }
 
@@ -24,8 +25,8 @@
     .message_meta {
       display: flex;
       align-items: baseline;
-      height: 20px;
-      line-height: 20px;
+      height: 15px;
+      line-height: 10px;
       white-space: nowrap;
 
       p {
