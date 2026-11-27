@@ -22,7 +22,7 @@
     max-height: 40vh;
     padding: 8px 12px;
     font-size: 14px;
-    line-height: 1.42;
+    line-height: 20px;
     word-break: break-word;
     overflow-wrap: break-word;
     outline: none;
@@ -41,6 +41,34 @@
     }
 
     @include tiptap.tiptap;
+
+    a {
+      display: inline-block;
+      max-width: 200px;
+      padding: 0 5px;
+      white-space: nowrap;
+      text-decoration: none;
+      text-overflow: ellipsis;
+      vertical-align: bottom;
+      border-radius: 5px;
+      background: rgb(235, 245, 255);
+      overflow: hidden;
+    }
+  }
+
+  .links {
+    padding: 0 10px;
+
+    .link {
+      position: relative;
+      max-width: 480px;
+
+      .link_close {
+        position: absolute;
+        top: 10px;
+        right: 5px;
+      }
+    }
   }
 
   .actions {

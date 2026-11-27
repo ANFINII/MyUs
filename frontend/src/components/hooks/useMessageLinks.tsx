@@ -1,0 +1,37 @@
+import { useMemo, MouseEvent } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { getLocale } from 'lib/i18n'
+import { messageLinksQuery } from 'lib/query/options'
+import { MessageLink } from 'types/internal/message'
+import { messageLinkHrefs, messageLinkUlid } from 'utils/functions/media/chat'
+import { useRouter } from 'components/hooks/useRouter'
+
+interface OutProps {
+  links: { href: string; link: MessageLink }[]
+  handleLinkClick: (e: MouseEvent<HTMLElement>) => void
+}
+
+export function useMessageLinks(html: string): OutProps {
+  const router = useRouter()
+
+  const hrefs = useMemo(() => messageLinkHrefs(html), [html])
+  const linkQuery = useQuery(messageLinksQuery(hrefs.map(messageLinkUlid)))
+
+  const links = hrefs.flatMap((href) => {
+    const link = linkQuery.data?.find((l) => l.ulid === messageLinkUlid(href))
+    return link ? [{ href, link }] : []
+  })
+
+  const handleLinkClick = (e: MouseEvent<HTMLElement>) => {
+    const link = e.target instanceof Element ? e.target.closest('a') : null
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return
+    const url = new URL(link.href)
+    if (url.origin !== window.location.origin) return
+    e.preventDefault()
+    const locale = getLocale(url.pathname)
+    const pathname = locale ? url.pathname.slice(locale.length + 1) || '/' : url.pathname
+    router.push(`${pathname}${url.search}`)
+  }
+
+  return { links, handleLinkClick }
+}

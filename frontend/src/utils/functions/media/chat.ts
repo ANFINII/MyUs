@@ -62,4 +62,44 @@ export const messageLinkHrefs = (html: string): string[] => {
   return [...new Set(hrefs)].slice(0, MESSAGE_LINK_MAX)
 }
 
+export const removeMessageLinks = (html: string, hrefs: string[]): string => {
+  if (hrefs.length === 0) return html
+  const doc = new DOMParser().parseFromString(html, 'text/html')
+  doc.querySelectorAll('a').forEach((a) => {
+    if (!hrefs.includes(a.getAttribute('href') ?? '')) return
+    const p = a.closest('p')
+    a.remove()
+    if (p && (p.textContent ?? '').trim().length === 0) p.remove()
+  })
+  return doc.body.innerHTML
+}
+
+export const appendMessageLinks = (html: string, hrefs: string[]): string => {
+  if (hrefs.length === 0) return html
+  const doc = new DOMParser().parseFromString(html, 'text/html')
+  hrefs.forEach((href) => {
+    const p = doc.createElement('p')
+    const a = doc.createElement('a')
+    a.setAttribute('href', href)
+    a.textContent = href
+    p.appendChild(a)
+    doc.body.appendChild(p)
+  })
+  return doc.body.innerHTML
+}
+
+export const shortUrl = (href: string): string => {
+  const url = new URL(href)
+  const [first, ...rest] = url.pathname.split('/').filter((segment) => segment.length > 0)
+  const isLong = rest.length > 0 || url.search.length > 0 || url.hash.length > 0
+  return `${url.host}${first ? `/${first}` : ''}${isLong ? '…' : ''}`
+}
+
 export const messageText = (html: string): string => new DOMParser().parseFromString(html, 'text/html').body.textContent ?? ''
+
+export const messageFirstLine = (html: string): string => {
+  const doc = new DOMParser().parseFromString(html, 'text/html')
+  doc.querySelectorAll('br').forEach((br) => br.replaceWith('\n'))
+  const lines = Array.from(doc.body.children, (el) => el.textContent ?? '').flatMap((text) => text.split('\n'))
+  return lines.find((line) => line.trim().length > 0)?.trim() ?? ''
+}
