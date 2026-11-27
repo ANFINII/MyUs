@@ -6,7 +6,7 @@
 - `parts/`、`widgets/`はCSS Modules（`.module.scss`）を使用
 - `pages/`ではグローバルCSS（`styles/`配下）を利用してよい
   - `styles/` には全体のスタイル（`reset.scss`・`style.scss`・`index.scss`）と mixin（`mixin/scrollbar.scss`・`mixin/tiptap.scss`・`mixin/select.scss`）だけを置く
-    - ブログの本文の見た目は `tiptap.article` の1つにまとめる。入力画面の `TextEditor`、プレビューと詳細画面の `BlogArticle` の両方がこれを使い、書いている間と公開したあとの見た目をそろえる。チャットは入力欄の `ChatEditor`、送ったあとの `MessageItem` の両方が `tiptap.tiptap` だけを使う。引用・コード・リンクの色は `tiptap.tiptap` に置き、ブログとチャットでそろえる。文字の大きさと余白はそれぞれで決める
+    - ブログの本文の見た目は `tiptap.article` の1つにまとめる。入力画面の `TextEditor`、プレビューと詳細画面の `BlogArticle` の両方がこれを使い、書いている間と公開したあとの見た目をそろえる。チャットは入力欄の `ChatEditor`、送ったあとの `MessageItem` の両方が `tiptap.tiptap` だけを使う。入力欄・送ったあとのメッセージ・メッセージの削除モーダルの URL は、`tiptap.chat_link` で短く背景つきにする。引用・コード・リンクの色は `tiptap.tiptap` に置き、ブログとチャットでそろえる。文字の大きさと余白はそれぞれで決める
 - ネスト構文で記述する。子要素は親クラスの中にネストし、5階層までにする。`&:hover`・`&.active` のように `&` で始まるものは階層に数えない
 - インラインスタイルは使用しない。ただし、再生位置のバーの幅のように値が連続して変わるものだけは `style` で渡してよい
 - 動的スタイルはクラスの切り替え（`cx()`。`utils/functions/cx.ts`）で対応

@@ -41,19 +41,7 @@
     }
 
     @include tiptap.tiptap;
-
-    a {
-      display: inline-block;
-      max-width: 200px;
-      padding: 0 5px;
-      white-space: nowrap;
-      text-decoration: none;
-      text-overflow: ellipsis;
-      vertical-align: bottom;
-      border-radius: 5px;
-      background: rgb(235, 245, 255);
-      overflow: hidden;
-    }
+    @include tiptap.chat_link;
   }
 
   .links {
@@ -61,7 +49,7 @@
 
     .link {
       position: relative;
-      max-width: 480px;
+      max-width: 400px;
 
       .link_close {
         position: absolute;

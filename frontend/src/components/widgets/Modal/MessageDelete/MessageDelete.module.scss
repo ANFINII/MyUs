@@ -1,9 +1,16 @@
+@use 'styles/mixin/tiptap';
+
 .message {
   padding: 12px;
   border-radius: 8px;
 
   &:hover {
     background: rgb(245, 245, 245);
+  }
+
+  .content {
+    flex: 1;
+    min-width: 0;
   }
 
   .message_info {
@@ -24,7 +31,10 @@
 
   .text {
     font-size: 14px;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
     overflow: hidden;
+
+    @include tiptap.tiptap;
+    @include tiptap.chat_link;
   }
 }
