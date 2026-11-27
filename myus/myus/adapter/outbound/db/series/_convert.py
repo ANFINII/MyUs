@@ -11,6 +11,8 @@ def convert_data(obj: Series) -> SeriesData:
         channel_id=obj.channel_id,
         media_type=MediaType(obj.media_type),
         title=obj.title,
+        created_at=obj.created_at,
+        updated_at=obj.updated_at,
         media_ids=[sm.object_id for sm in obj.series_media.all()],
     )
 

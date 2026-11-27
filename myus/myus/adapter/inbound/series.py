@@ -203,7 +203,7 @@ class ManageSeriesAPI:
 
 
 def convert_series(obj: SeriesDTO) -> SeriesOut:
-    data = SeriesOut(ulid=obj.ulid, title=obj.title, media_type=obj.media_type, count=obj.count, media_ulid=obj.media_ulid, image=obj.image)
+    data = SeriesOut(ulid=obj.ulid, title=obj.title, media_type=obj.media_type, count=obj.count, media_ulid=obj.media_ulid, image=obj.image, updated_at=obj.updated_at)
     return data
 
 

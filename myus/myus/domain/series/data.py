@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from datetime import datetime
 from myus.utils.enum.media import MediaType
 
 
@@ -9,4 +10,6 @@ class SeriesData:
     channel_id: int
     media_type: MediaType
     title: str
+    created_at: datetime
+    updated_at: datetime
     media_ids: list[int]

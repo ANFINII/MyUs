@@ -23,6 +23,7 @@ class SeriesOut(BaseModel):
     count: int
     media_ulid: str
     image: str
+    updated_at: datetime
 
 
 class SeriesListOut(BaseModel):

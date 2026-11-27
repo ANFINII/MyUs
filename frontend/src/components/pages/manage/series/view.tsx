@@ -8,6 +8,8 @@ import { Option } from 'types/internal/common'
 import { Series, SeriesList } from 'types/internal/series'
 import { deleteManageSeries, postManageSeries } from 'api/internal/manage/series'
 import { FetchError, MediaType } from 'utils/constants/enum'
+import { toDate } from 'utils/functions/datetime'
+import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
@@ -37,6 +39,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
   const router = useRouter()
   const queryClient = useQueryClient()
   const { t } = useTranslation()
+  const { formatDatetime } = useDatetime()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const [isModal, setIsModal] = useState<boolean>(false)
@@ -121,6 +124,14 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
           <IconArrow size="16" type="external" />
         </Link>
       ),
+    },
+    {
+      key: 'updatedAt',
+      header: t('manage.table.updatedAt'),
+      sortable: true,
+      sortValue: (s) => toDate(s.updatedAt).getTime(),
+      className: style.datetime,
+      cell: (s) => formatDatetime(s.updatedAt),
     },
   ]
 
