@@ -25,11 +25,11 @@ export interface MediaUser {
 
 export interface Media {
   ulid: string
+  categoryUlid: string
   title: string
   content: string
   viewCount: number
   like: number
-  categoryUlid: string
   isPublished: boolean
   publishedAt: Date
   createdAt: Date

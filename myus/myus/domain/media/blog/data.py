@@ -8,6 +8,7 @@ from ...hashtag.data import HashtagData
 class BlogData:
     id: int
     ulid: str
+    category_ulid: str
     title: str
     content: str
     richtext: str
@@ -16,7 +17,6 @@ class BlogData:
     view_count: int
     like: int
     is_promotion: bool
-    category_ulid: str
     is_published: bool
     published_at: datetime
     created_at: datetime

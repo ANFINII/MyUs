@@ -10,6 +10,7 @@ def convert_data(obj: Blog) -> BlogData:
     return BlogData(
         id=obj.id,
         ulid=obj.ulid,
+        category_ulid=obj.category.ulid,
         title=obj.title,
         content=obj.content,
         richtext=obj.richtext,
@@ -18,7 +19,6 @@ def convert_data(obj: Blog) -> BlogData:
         view_count=obj.view_count,
         like=obj.like_count,
         is_promotion=obj.is_promotion,
-        category_ulid=obj.category.ulid,
         is_published=obj.is_published,
         published_at=obj.published_at,
         created_at=obj.created_at,

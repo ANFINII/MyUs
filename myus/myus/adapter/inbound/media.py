@@ -959,6 +959,7 @@ def convert_videos(objs: list[VideoData]) -> list[VideoOut]:
     data = [
         VideoOut(
             ulid=x.ulid,
+            category_ulid=x.category_ulid,
             title=x.title,
             content=x.content,
             image=x.image,
@@ -968,7 +969,6 @@ def convert_videos(objs: list[VideoData]) -> list[VideoOut]:
             is_advertise=x.is_advertise,
             view_count=x.view_count,
             like=x.like,
-            category_ulid=x.category_ulid,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,
@@ -983,6 +983,7 @@ def convert_audios(objs: list[AudioData]) -> list[AudioOut]:
     data = [
         AudioOut(
             ulid=x.ulid,
+            category_ulid=x.category_ulid,
             title=x.title,
             content=x.content,
             lyric=x.lyric,
@@ -992,7 +993,6 @@ def convert_audios(objs: list[AudioData]) -> list[AudioOut]:
             encode_status=x.encode_status,
             view_count=x.view_count,
             like=x.like,
-            category_ulid=x.category_ulid,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,
@@ -1023,6 +1023,7 @@ def convert_blogs(objs: list[BlogData]) -> list[BlogOut]:
     data = [
         BlogOut(
             ulid=x.ulid,
+            category_ulid=x.category_ulid,
             title=x.title,
             content=x.content,
             image=x.image,
@@ -1031,7 +1032,6 @@ def convert_blogs(objs: list[BlogData]) -> list[BlogOut]:
             is_promotion=x.is_promotion,
             view_count=x.view_count,
             like=x.like,
-            category_ulid=x.category_ulid,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,
@@ -1047,6 +1047,7 @@ def convert_comics(objs: list[ComicData]) -> list[ComicOut]:
     data = [
         ComicOut(
             ulid=x.ulid,
+            category_ulid=x.category_ulid,
             title=x.title,
             content=x.content,
             image=x.image,
@@ -1054,7 +1055,6 @@ def convert_comics(objs: list[ComicData]) -> list[ComicOut]:
             pages=[ComicPageOut(path=p, url=create_comic_page_url(p)) for p in x.pages],
             view_count=x.view_count,
             like=x.like,
-            category_ulid=x.category_ulid,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,
@@ -1070,6 +1070,7 @@ def convert_pictures(objs: list[PictureData]) -> list[PictureOut]:
     data = [
         PictureOut(
             ulid=x.ulid,
+            category_ulid=x.category_ulid,
             title=x.title,
             content=x.content,
             image=x.image,
@@ -1077,7 +1078,6 @@ def convert_pictures(objs: list[PictureData]) -> list[PictureOut]:
             images=convert_picture_images(x.images),
             view_count=x.view_count,
             like=x.like,
-            category_ulid=x.category_ulid,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,
@@ -1097,6 +1097,7 @@ def convert_chats(objs: list[ChatData]) -> list[ChatOut]:
     data = [
         ChatOut(
             ulid=x.ulid,
+            category_ulid=x.category_ulid,
             title=x.title,
             content=x.content,
             thread=x.thread_count,
@@ -1105,7 +1106,6 @@ def convert_chats(objs: list[ChatData]) -> list[ChatOut]:
             sale_ends_on=x.sale_ends_on,
             view_count=x.view_count,
             like=x.like,
-            category_ulid=x.category_ulid,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,

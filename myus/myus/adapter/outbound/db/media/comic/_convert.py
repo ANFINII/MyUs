@@ -10,6 +10,7 @@ def convert_data(obj: Comic) -> ComicData:
     return ComicData(
         id=obj.id,
         ulid=obj.ulid,
+        category_ulid=obj.category.ulid,
         title=obj.title,
         content=obj.content,
         image=obj.image.name or "",
@@ -17,7 +18,6 @@ def convert_data(obj: Comic) -> ComicData:
         free_pages=obj.free_pages,
         view_count=obj.view_count,
         like=obj.like_count,
-        category_ulid=obj.category.ulid,
         is_published=obj.is_published,
         published_at=obj.published_at,
         created_at=obj.created_at,

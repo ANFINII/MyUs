@@ -12,6 +12,7 @@ def convert_data(obj: Chat) -> ChatData:
     return ChatData(
         id=obj.id,
         ulid=obj.ulid,
+        category_ulid=obj.category.ulid,
         title=obj.title,
         content=obj.content,
         view_count=obj.view_count,
@@ -20,7 +21,6 @@ def convert_data(obj: Chat) -> ChatData:
         sale_ends_on=obj.sale_ends_on,
         thread_count=obj.thread_total,
         joined_count=obj.joined_total,
-        category_ulid=obj.category.ulid,
         is_published=obj.is_published,
         published_at=obj.published_at,
         created_at=obj.created_at,

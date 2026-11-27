@@ -11,6 +11,7 @@ def convert_data(obj: Video) -> VideoData:
     return VideoData(
         id=obj.id,
         ulid=obj.ulid,
+        category_ulid=obj.category.ulid,
         title=obj.title,
         content=obj.content,
         image=obj.image.name or "",
@@ -20,7 +21,6 @@ def convert_data(obj: Video) -> VideoData:
         is_advertise=obj.is_advertise,
         view_count=obj.view_count,
         like=obj.like_count,
-        category_ulid=obj.category.ulid,
         is_published=obj.is_published,
         published_at=obj.published_at,
         created_at=obj.created_at,

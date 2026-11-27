@@ -37,11 +37,11 @@ class PictureUrlOut(BaseModel):
 
 class MediaOut(BaseModel):
     ulid: str
+    category_ulid: str
     title: str
     content: str
     view_count: int
     like: int
-    category_ulid: str
     is_published: bool
     published_at: datetime
     created_at: datetime

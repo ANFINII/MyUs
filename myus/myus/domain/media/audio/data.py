@@ -17,6 +17,7 @@ class HiresData:
 class AudioData:
     id: int
     ulid: str
+    category_ulid: str
     title: str
     content: str
     lyric: str
@@ -25,8 +26,7 @@ class AudioData:
     gain: float
     encode_status: EncodeStatus
     view_count: int
-    like: int
-    category_ulid: str
+    like_count: int
     is_published: bool
     published_at: datetime
     created_at: datetime

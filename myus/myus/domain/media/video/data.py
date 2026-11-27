@@ -9,6 +9,7 @@ from ...hashtag.data import HashtagData
 class VideoData:
     id: int
     ulid: str
+    category_ulid: str
     title: str
     content: str
     image: str
@@ -18,7 +19,6 @@ class VideoData:
     is_advertise: bool
     view_count: int
     like: int
-    category_ulid: str
     is_published: bool
     published_at: datetime
     created_at: datetime

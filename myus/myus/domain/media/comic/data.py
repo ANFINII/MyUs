@@ -8,6 +8,7 @@ from ...hashtag.data import HashtagData
 class ComicData:
     id: int
     ulid: str
+    category_ulid: str
     title: str
     content: str
     image: str
@@ -15,7 +16,6 @@ class ComicData:
     free_pages: int
     view_count: int
     like: int
-    category_ulid: str
     is_published: bool
     published_at: datetime
     created_at: datetime
