@@ -75,3 +75,10 @@ export const removeMessageLinks = (html: string, hrefs: string[]): string => {
 }
 
 export const messageText = (html: string): string => new DOMParser().parseFromString(html, 'text/html').body.textContent ?? ''
+
+export const messageFirstLine = (html: string): string => {
+  const doc = new DOMParser().parseFromString(html, 'text/html')
+  doc.querySelectorAll('br').forEach((br) => br.replaceWith('\n'))
+  const lines = Array.from(doc.body.children, (el) => el.textContent ?? '').flatMap((text) => text.split('\n'))
+  return lines.find((line) => line.trim().length > 0)?.trim() ?? ''
+}

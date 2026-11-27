@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { MessageLink as MessageLinkType } from 'types/internal/message'
-import { messageText } from 'utils/functions/media/chat'
+import { messageFirstLine } from 'utils/functions/media/chat'
 import { useDatetime } from 'components/hooks/useDatetime'
 import Avatar from 'components/parts/Avatar'
 import IconChat from 'components/parts/Icon/Chat'
@@ -24,7 +24,7 @@ export default function MessageLink(props: Props): React.JSX.Element {
         <span className={style.name}>{link.author.nickname}</span>
         <time>{formatDatetime(link.createdAt)}</time>
       </span>
-      <span className={style.text}>{link.isJoinable ? messageText(link.text) : t('message.linkNotJoined')}</span>
+      <span className={style.text}>{link.isJoinable ? messageFirstLine(link.text) : t('message.linkNotJoined')}</span>
       <span className={style.chat}>
         <IconChat size="12" />
         <span>{link.chatTitle}</span>
