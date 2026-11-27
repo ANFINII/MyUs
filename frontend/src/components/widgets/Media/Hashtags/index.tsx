@@ -77,6 +77,7 @@ export default function Hashtags(props: Props): React.JSX.Element {
       {canEdit && (
         <span className={style.edit_button} onClick={handleStart}>
           <IconEdit size="14" />
+          {hashtags.length === 0 && <span>{t('hashtag.select')}</span>}
         </span>
       )}
     </HStack>

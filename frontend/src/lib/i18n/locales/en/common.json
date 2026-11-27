@@ -903,6 +903,7 @@
     }
   },
   "hashtag": {
+    "select": "#Add tags",
     "placeholder": "Tag name",
     "new": "(new)",
     "empty": "No suggestions",
