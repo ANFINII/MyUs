@@ -20,6 +20,7 @@ class ToggleReactionPayload:
     user_ulid: str
     emoji: str
     reaction_count: int
+    is_reacted: bool
 
 
 def broadcast_create_message(chat_ulid: str, data: MessageDTO, parent_ulid: str) -> None:
@@ -42,5 +43,5 @@ def broadcast_delete_message(chat_ulid: str, message_ulid: str) -> None:
 
 
 def broadcast_toggle_reaction(chat_ulid: str, message_ulid: str, user_ulid: str, reaction: MessageReactionDTO) -> None:
-    payload = ToggleReactionPayload(ulid=message_ulid, user_ulid=user_ulid, emoji=reaction.emoji.value, reaction_count=reaction.reaction_count)
+    payload = ToggleReactionPayload(ulid=message_ulid, user_ulid=user_ulid, emoji=reaction.emoji.value, reaction_count=reaction.reaction_count, is_reacted=reaction.is_reacted)
     send_to_group(f"chat_detail_{chat_ulid}", "toggle_reaction", asdict(payload))
