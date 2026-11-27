@@ -48,6 +48,7 @@
     padding: 16px 7px 16px 16px;
     scrollbar-gutter: stable;
     overflow-y: auto;
+    overscroll-behavior: none;
     @include scrollbar.scrollbar;
   }
 

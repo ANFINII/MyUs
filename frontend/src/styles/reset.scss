@@ -2,11 +2,6 @@
   box-sizing: border-box;
 }
 
-html,
-body {
-  overscroll-behavior: none;
-}
-
 html:focus-within {
   scroll-behavior: smooth;
 }
