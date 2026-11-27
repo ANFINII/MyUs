@@ -1,4 +1,5 @@
 from dataclasses import replace
+from datetime import datetime
 from myus.domain.channel.interface import ChannelInterface
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.series.data import SeriesData
@@ -41,7 +42,7 @@ def get_series_list(channel_ulid: str) -> Result[list[SeriesDTO], FindError]:
 
         first = medias[0]
         image = media_image(first) or channel.avatar
-        data.append(SeriesDTO(ulid=series.ulid, title=series.title, media_type=series.media_type, count=len(medias), media_ulid=first.ulid, image=create_url(image)))
+        data.append(SeriesDTO(ulid=series.ulid, title=series.title, media_type=series.media_type, count=len(medias), media_ulid=first.ulid, image=create_url(image), updated_at=series.updated_at))
 
     return Result.ok(data)
 
@@ -94,7 +95,7 @@ def get_manage_series_list(user_id: int, channel_ulid: str) -> Result[list[Serie
         return Result.err(series_ret.err_value)
 
     series_list = series_ret.ok_value
-    return Result.ok([SeriesDTO(ulid=s.ulid, title=s.title, media_type=s.media_type, count=len(s.media_ids), media_ulid="", image="") for s in series_list])
+    return Result.ok([SeriesDTO(ulid=s.ulid, title=s.title, media_type=s.media_type, count=len(s.media_ids), media_ulid="", image="", updated_at=s.updated_at) for s in series_list])
 
 
 @Result.shield_exception()
@@ -116,7 +117,7 @@ def create_manage_series(user_id: int, input: SeriesCreateDTO) -> Result[str, Ac
         return Result.err(ForbiddenError("error.createFailed"))
 
     repo = injector.get(SeriesInterface)
-    new_data = SeriesData(id=0, ulid="", channel_id=channel.id, media_type=input.media_type, title=input.title, media_ids=[])
+    new_data = SeriesData(id=0, ulid="", channel_id=channel.id, media_type=input.media_type, title=input.title, created_at=datetime.min, updated_at=datetime.min, media_ids=[])
     save_ret = repo.bulk_save([new_data])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)

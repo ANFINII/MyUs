@@ -12,6 +12,7 @@ class SeriesDTO:
     count: int
     media_ulid: str
     image: str
+    updated_at: datetime
 
 
 @dataclass(frozen=True, slots=True)

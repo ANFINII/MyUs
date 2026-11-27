@@ -19,6 +19,7 @@ export interface Series {
   count: number
   mediaUlid: string
   image: string
+  updatedAt: Date
 }
 
 export interface SeriesList {
