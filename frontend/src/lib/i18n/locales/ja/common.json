@@ -651,7 +651,7 @@
       "measurementId": "GA4 測定ID",
       "bio": "自己紹介",
       "createChannel": "チャンネル作成",
-      "avatarImage": "アバター画像",
+      "avatar": "アバター画像",
       "channelName": "チャンネル名",
       "description": "説明"
     },

@@ -659,7 +659,7 @@
       "measurementId": "GA4 measurement ID",
       "bio": "Bio",
       "createChannel": "Create channel",
-      "avatarImage": "Avatar",
+      "avatar": "Avatar",
       "channelName": "Channel name",
       "description": "Description"
     },
