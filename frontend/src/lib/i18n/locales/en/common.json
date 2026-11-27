@@ -793,10 +793,6 @@
     "expand": "Expand",
     "collapse": "Collapse"
   },
-  "view": {
-    "expand": "Show more",
-    "collapse": "Show less"
-  },
   "count": {
     "subscribers": "Subscribers",
     "followers": "Followers: {{count}}",

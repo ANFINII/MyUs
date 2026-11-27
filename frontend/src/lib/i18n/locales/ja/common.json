@@ -785,10 +785,6 @@
     "expand": "広げる",
     "collapse": "縮める"
   },
-  "view": {
-    "expand": "拡大表示",
-    "collapse": "縮小表示"
-  },
   "count": {
     "subscribers": "登録者数",
     "followers": "フォロワー数：{{count}}",
