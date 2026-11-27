@@ -56,13 +56,13 @@ class ChatRepository(ChatInterface):
         return Result.ok(None)
 
     @Result.shield_exception()
+    def is_liked(self, media_id: int, user_id: int) -> Result[bool, FatalError]:
+        return Result.ok(Chat.objects.filter(id=media_id, like__id=user_id).exists())
+
+    @Result.shield_exception()
     def count(self, filter: FilterOption) -> Result[int, FatalError]:
         qs = filter_queryset(Chat.objects.all(), filter)
         return Result.ok(qs.count())
-
-    @Result.shield_exception()
-    def is_liked(self, media_id: int, user_id: int) -> Result[bool, FatalError]:
-        return Result.ok(Chat.objects.filter(id=media_id, like__id=user_id).exists())
 
     @Result.shield_exception()
     def save_view_count(self, media_id: int) -> Result[int, FatalError]:

@@ -22,11 +22,11 @@ class ChatInterface(ABC):
         ...
 
     @abstractmethod
-    def count(self, filter: FilterOption) -> Result[int, FatalError]:
+    def is_liked(self, media_id: int, user_id: int) -> Result[bool, FatalError]:
         ...
 
     @abstractmethod
-    def is_liked(self, media_id: int, user_id: int) -> Result[bool, FatalError]:
+    def count(self, filter: FilterOption) -> Result[int, FatalError]:
         ...
 
     @abstractmethod
