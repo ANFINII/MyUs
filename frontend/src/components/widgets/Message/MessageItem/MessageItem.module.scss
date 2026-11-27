@@ -51,8 +51,8 @@
 
     .message_text {
       font-size: 15px;
-      color: rgb(50, 50, 50);
       overflow-wrap: break-word;
+      color: rgb(50, 50, 50);
       overflow: hidden;
 
       > * + * {
@@ -110,8 +110,8 @@
       align-items: center;
       gap: 5px;
       width: fit-content;
-      margin: 5px 0 0 -5px;
       padding: 5px 10px 5px 5px;
+      margin: 5px 0 0 -5px;
       border: none;
       border-radius: 5px;
       background: none;
@@ -187,8 +187,8 @@
       top: 45px;
       right: 0;
       display: grid;
-      grid-template-columns: repeat(6, 30px);
       gap: 5px;
+      grid-template-columns: repeat(6, 30px);
       padding: 5px;
       border: 1px solid rgb(210, 210, 210);
       border-radius: 5px;
