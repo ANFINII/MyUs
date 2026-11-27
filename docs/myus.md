@@ -345,7 +345,7 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
   - 買う：`POST /payment/checkout/product` に `product.ulid` を送る（「Product」の節）
 
 #### Product
-- 売る物の共通の表。売る人（`seller`）・種類（`product_type`：`Blog`・`Hires`・`Comic`・`Picture`・`Chat`）・売る物の ID（`object_id`：記事の id・オーディオの id・漫画の id・画像の id・チャットの id）・値段（`price`・`currency`）を持つ。種類と売る物の ID の組で一意。行があれば販売中
+- 売る物の共通の表。売る人（`seller`）・種類（`type`：`Blog`・`Hires`・`Comic`・`Picture`・`Chat`）・売る物の ID（`object_id`：記事の id・オーディオの id・漫画の id・画像の id・チャットの id）・値段（`price`・`currency`）を持つ。種類と売る物の ID の組で一意。行があれば販売中
 - 売る物の中身は種類ごとの表に置く。記事の有料部分は `Blog.paid_text`、ハイレゾのファイルは `Hires.file`、画像は `PictureImage.image`
 - 売る物を増やすときは、`ProductType` に値を足し、`product_media_type`（`utils/functions/map.py`）と値段の範囲（`domain/payment/product/validation.py`）に1か所ずつ足す。表・checkout・webhook は変えない
 - 買う（`POST /payment/checkout/product`・`create_product_checkout`）：`Product` があり、売る物が公開中で、自分が売る物でなく、チャットなら販売の締め切りを過ぎておらず、今使える購入が無く、売る人の口座が使えるときだけ決済の画面を作る。Stripe の destination charge で、売上は売る人の口座に送り、MyUs は利用料として値段の 15%（`PLATFORM_FEE_RATE`）を取る。決済が終わると売る物の詳細に戻る

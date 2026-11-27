@@ -190,22 +190,22 @@ class PaymentLedgerEntry(models.Model):
 
 class Product(models.Model):
     """Product"""
-    id           = models.BigAutoField(primary_key=True)
-    ulid         = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
-    seller       = models.ForeignKey(User, on_delete=models.PROTECT, related_name="products")
-    product_type = models.CharField(max_length=20, choices=PRODUCT_TYPE_CHOICES)
-    object_id    = models.BigIntegerField()
-    price        = models.IntegerField()
-    currency     = models.CharField(max_length=3, choices=CURRENCY_CHOICES)
+    id        = models.BigAutoField(primary_key=True)
+    ulid      = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    seller    = models.ForeignKey(User, on_delete=models.PROTECT, related_name="products")
+    type      = models.CharField(max_length=20, choices=PRODUCT_TYPE_CHOICES)
+    object_id = models.BigIntegerField()
+    price     = models.IntegerField()
+    currency  = models.CharField(max_length=3, choices=CURRENCY_CHOICES)
 
     def __str__(self):
-        return f"{self.product_type}:{self.object_id}"
+        return f"{self.type}:{self.object_id}"
 
     class Meta:
         db_table = "product"
         verbose_name_plural = "001 Product"
         constraints = [
-            models.UniqueConstraint(fields=["product_type", "object_id"], name="product_type_object_uniq"),
+            models.UniqueConstraint(fields=["type", "object_id"], name="product_type_object_uniq"),
         ]
 
 

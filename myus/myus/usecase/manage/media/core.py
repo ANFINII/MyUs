@@ -387,7 +387,7 @@ def update_manage_hires(user_id: int, ulid: str, price: int, hires: UploadedFile
         id=product.id if product is not None else 0,
         ulid=product.ulid if product is not None else "",
         seller_id=user_id,
-        product_type=ProductType.HIRES,
+        type=ProductType.HIRES,
         object_id=obj.id,
         price=Money(amount=price, currency=currency),
     )
@@ -555,7 +555,7 @@ def update_manage_blog(user_id: int, ulid: str, input: BlogUpdateDTO, image: Upl
             id=product.id if product is not None else 0,
             ulid=product.ulid if product is not None else "",
             seller_id=user_id,
-            product_type=ProductType.BLOG,
+            type=ProductType.BLOG,
             object_id=obj.id,
             price=Money(amount=input.price, currency=currency),
         )
@@ -728,7 +728,7 @@ def update_manage_comic(user_id: int, ulid: str, input: ComicUpdateDTO, image: U
             id=product.id if product is not None else 0,
             ulid=product.ulid if product is not None else "",
             seller_id=user_id,
-            product_type=ProductType.COMIC,
+            type=ProductType.COMIC,
             object_id=obj.id,
             price=Money(amount=input.price, currency=currency),
         )
@@ -906,7 +906,7 @@ def update_manage_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_
             id=product.id if product is not None else 0,
             ulid=product.ulid if product is not None else "",
             seller_id=user_id,
-            product_type=ProductType.PICTURE,
+            type=ProductType.PICTURE,
             object_id=obj.id,
             price=Money(amount=input.price, currency=currency),
         )
@@ -1098,7 +1098,7 @@ def update_manage_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[
             id=product.id if product is not None else 0,
             ulid=product.ulid if product is not None else "",
             seller_id=user_id,
-            product_type=ProductType.CHAT,
+            type=ProductType.CHAT,
             object_id=obj.id,
             price=Money(amount=input.price, currency=currency),
         )
