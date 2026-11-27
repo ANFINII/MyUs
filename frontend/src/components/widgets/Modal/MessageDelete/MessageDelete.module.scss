@@ -6,6 +6,10 @@
     background: rgb(245, 245, 245);
   }
 
+  .content {
+    min-width: 0;
+  }
+
   .message_info {
     margin-bottom: 3px;
     line-height: 1;
@@ -24,7 +28,7 @@
 
   .text {
     font-size: 14px;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
     overflow: hidden;
   }
 }
