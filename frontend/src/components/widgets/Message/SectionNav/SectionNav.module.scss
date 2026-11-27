@@ -1,5 +1,6 @@
 .chat_section_nav {
   position: relative;
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
@@ -82,6 +83,16 @@
 
     &:hover {
       background: rgb(30, 140, 210);
+    }
+  }
+}
+
+@container (max-width: 100px) {
+  .nav_area {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
     }
   }
 }
