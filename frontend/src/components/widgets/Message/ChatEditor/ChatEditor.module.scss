@@ -40,6 +40,8 @@
       margin-top: 0.5em;
     }
 
+    @include tiptap.tiptap;
+
     a {
       display: inline-block;
       max-width: 200px;
@@ -52,8 +54,6 @@
       background: rgb(235, 245, 255);
       overflow: hidden;
     }
-
-    @include tiptap.tiptap;
   }
 
   .links {
