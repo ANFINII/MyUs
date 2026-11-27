@@ -43,6 +43,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
   const { title, content, freePages, isPublished, publishedAt, category } = data
   const price = data.product?.price.amount ?? 0
   const currency = data.product?.price.currency ?? seller.currency
+  const categoryUlid = category.ulid
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -53,7 +54,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
   const [isSale, setIsSale] = useState<boolean>(!!data.product)
   const [previewCover, setPreviewCover] = useState<string>('')
   const [pages, setPages] = useState<ImageItem[]>(data.pages.map((page) => ({ key: page.path, src: page.url })))
-  const [values, setValues] = useState<Omit<ComicUpdateIn, 'pages'>>({ categoryUlid: category.ulid, title, content, price, isPublished, publishedAt, freePages })
+  const [values, setValues] = useState<Omit<ComicUpdateIn, 'pages'>>({ title, content, price, isPublished, publishedAt, freePages, categoryUlid })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -114,7 +115,15 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
-          <DatePicker label={t('manage.form.publishedAt')} name="publishedAt" value={datetimeLocal(values.publishedAt)} onChange={handlePublishedAt} minDate={dateLocal()} disabled={!isPublishedAtEdit} isTime />
+          <DatePicker
+            label={t('manage.form.publishedAt')}
+            name="publishedAt"
+            value={datetimeLocal(values.publishedAt)}
+            onChange={handlePublishedAt}
+            minDate={dateLocal()}
+            disabled={!isPublishedAtEdit}
+            isTime
+          />
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={data.channel.ulid} options={channelOptions} disabled />
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} value={values.title} required error={error} onChange={handleInput} />

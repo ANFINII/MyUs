@@ -40,6 +40,7 @@ interface Props {
 export default function ManageAudioEdit(props: Props): React.JSX.Element {
   const { channels, categories, seller, data } = props
   const { title, content, lyric, isPublished, publishedAt, category } = data
+  const categoryUlid = category.ulid
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -48,7 +49,7 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
   const { error, validate } = useRequired()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [audioUrl, setAudioUrl] = useState<string>('')
-  const [values, setValues] = useState<AudioUpdateIn>({ title, content, lyric, isPublished, publishedAt, categoryUlid: category.ulid })
+  const [values, setValues] = useState<AudioUpdateIn>({ title, content, lyric, isPublished, publishedAt, categoryUlid })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
