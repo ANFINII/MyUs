@@ -5,6 +5,7 @@ import { ReactionEmoji } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import ButtonClose from 'components/parts/Button/Close'
 import Divide from 'components/parts/Divide'
+import IconArrow from 'components/parts/Icon/Arrow'
 import style from './SectionThread.module.scss'
 import ChatEditor from '../ChatEditor'
 import MessageItem from '../MessageItem'
@@ -36,6 +37,9 @@ export default function SectionThread(props: Props): React.JSX.Element {
     <div ref={threadRef} className={cx(style.chat_section_thread, isThread && style.active)}>
       <div className={style.thread_resize} onMouseDown={onResize} />
       <div className={style.thread_header}>
+        <button type="button" className={style.thread_back} title={t('status.back')} onClick={onClose}>
+          <IconArrow size="18" type="left" />
+        </button>
         <h2>{t('message.thread')}</h2>
         <ButtonClose className={style.thread_close} onClick={onClose} />
       </div>

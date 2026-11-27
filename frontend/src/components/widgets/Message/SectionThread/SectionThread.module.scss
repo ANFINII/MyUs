@@ -47,6 +47,10 @@
       color: rgb(100, 100, 100);
     }
 
+    .thread_back {
+      display: none;
+    }
+
     .thread_close {
       margin-right: 4px;
     }
@@ -87,9 +91,44 @@
   }
 }
 
-@media screen and (max-width: 390px) {
+@media screen and (max-width: 760px) {
   .chat_section_thread {
+    &.active {
+      position: absolute;
+      inset: 0;
+      min-width: 100%;
+      max-width: 100%;
+      border-left: none;
+      background: rgb(255, 255, 255);
+      z-index: 55;
+    }
+
+    .thread_resize {
+      display: none;
+    }
+
     .thread_header {
+      gap: 5px;
+      padding-left: 5px;
+
+      .thread_back {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        color: rgb(100, 100, 100);
+        border: none;
+        border-radius: 5px;
+        background: none;
+      }
+
+      h2 {
+        flex: 1;
+      }
+
       .thread_close {
         display: none;
       }
