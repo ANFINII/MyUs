@@ -1,5 +1,3 @@
-@use 'styles/mixin/scrollbar';
-
 .content {
   display: none;
 
@@ -49,7 +47,6 @@
     scrollbar-gutter: stable;
     overflow-y: auto;
     overscroll-behavior: none;
-    @include scrollbar.scrollbar;
   }
 
   .left {

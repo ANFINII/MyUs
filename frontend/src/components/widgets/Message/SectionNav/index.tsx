@@ -2,7 +2,6 @@ import { MouseEvent, RefCallback } from 'react'
 import { Chat } from 'types/internal/media/output'
 import cx from 'utils/functions/cx'
 import { useRouter } from 'components/hooks/useRouter'
-import { useScrolling } from 'components/hooks/useScrolling'
 import Avatar from 'components/parts/Avatar'
 import IconResize from 'components/parts/Icon/Resize'
 import style from './SectionNav.module.scss'
@@ -20,7 +19,6 @@ export default function SectionNav(props: Props): React.JSX.Element {
   const { navRef, list, isDrawer, onNav, onDrawer, onResize } = props
 
   const router = useRouter()
-  const { isScrollbarShown, handleScroll, handleMouseMove, handleMouseLeave } = useScrolling()
 
   const handleRouter = (ulid: string) => router.push(`/media/chat/${ulid}`)
 
@@ -31,7 +29,7 @@ export default function SectionNav(props: Props): React.JSX.Element {
         <div className={style.nav_toggle} onClick={onNav}>
           <IconResize size="15" />
         </div>
-        <div className={cx(style.nav_area, isScrollbarShown && style.shown)} onScroll={handleScroll} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
+        <div className={style.nav_area}>
           {list.map((item) => (
             <div key={item.ulid} className={style.nav_item} onClick={() => handleRouter(item.ulid)}>
               <Avatar src={item.channel.avatar} size="40" />

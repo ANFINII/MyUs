@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { Message, MessageReply } from 'types/internal/message'
 import { ReactionEmoji } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
-import { useScrolling } from 'components/hooks/useScrolling'
 import ButtonClose from 'components/parts/Button/Close'
 import Divide from 'components/parts/Divide'
 import IconArrow from 'components/parts/Icon/Arrow'
@@ -31,7 +30,6 @@ export default function SectionThread(props: Props): React.JSX.Element {
   const { selectedMessage, replies, focusUlid, reply, isDisabled, threadRef, onClose, onResize, onChange, onSubmit, onEdit, onDelete, onReaction } = props
 
   const { t } = useTranslation()
-  const { isScrollbarShown, handleScroll, handleMouseMove, handleMouseLeave } = useScrolling()
 
   const isThread = selectedMessage !== null
 
@@ -45,7 +43,7 @@ export default function SectionThread(props: Props): React.JSX.Element {
         <h2>{t('message.thread')}</h2>
         <ButtonClose className={style.thread_close} onClick={onClose} />
       </div>
-      <div className={cx(style.thread_area, isScrollbarShown && style.shown)} onScroll={handleScroll} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
+      <div className={style.thread_area}>
         {selectedMessage && (
           <>
             <MessageItem message={selectedMessage} isDisabled={isDisabled} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} />
