@@ -159,8 +159,10 @@ export default function ChatEditor(props: Props): React.JSX.Element {
     <div className={cx(style.editor, disabled && style.disabled)}>
       {editor && (
         <>
-          <Toolbar editor={editor} toolbarConfig={toolbarConfig} />
-          <EditorContent editor={editor} />
+          <div className={style.toolbar}>
+            <Toolbar editor={editor} toolbarConfig={toolbarConfig} />
+          </div>
+          <EditorContent editor={editor} className={style.content} />
         </>
       )}
       {links.length > 0 && (
