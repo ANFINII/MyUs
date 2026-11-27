@@ -33,9 +33,9 @@
         display: inline;
         margin: 0;
         font-size: 15px;
-        font-weight: 700;
+        font-weight: 600;
         white-space: nowrap;
-        color: rgb(100, 100, 100);
+        color: rgb(30, 30, 30);
       }
 
       time {
@@ -51,6 +51,7 @@
 
     .message_text {
       font-size: 15px;
+      color: rgb(50, 50, 50);
       overflow-wrap: break-word;
       overflow: hidden;
 
