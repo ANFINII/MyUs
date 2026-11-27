@@ -21,7 +21,7 @@ export default function Audios(props: Props): React.JSX.Element {
   return (
     <Main title="Audio" search={search}>
       <CardList items={items} Content={AudioCard} />
-      <Pagination currentPage={currentPage} totalPages={totalPages} margin="mv_40" onChange={handlePage} />
+      <Pagination currentPage={currentPage} totalPages={totalPages} onChange={handlePage} />
     </Main>
   )
 }
