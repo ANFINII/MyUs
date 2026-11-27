@@ -21,7 +21,7 @@ class EsEvent(models.Model):
         db_table = "es_event"
         verbose_name_plural = "002 EsEvent"
         constraints = [
-            models.UniqueConstraint(fields=["aggregate_type", "aggregate_id", "seq"], name="uq_es_event_aggregate_type_aggregate_id_seq"),
+            models.UniqueConstraint(fields=["aggregate_type", "aggregate_id", "seq"], name="uq_es_event_aggregate_seq"),
         ]
 
 
@@ -40,7 +40,7 @@ class EsOutbox(models.Model):
         db_table = "es_outbox"
         verbose_name_plural = "002 EsOutbox"
         constraints = [
-            models.UniqueConstraint(fields=["aggregate_type", "aggregate_id", "seq"], name="uq_es_outbox_aggregate_type_aggregate_id_seq"),
+            models.UniqueConstraint(fields=["aggregate_type", "aggregate_id", "seq"], name="uq_es_outbox_aggregate_seq"),
         ]
 
 
@@ -59,5 +59,5 @@ class EsProjectionProgress(models.Model):
         db_table = "es_projection_progress"
         verbose_name_plural = "002 EsProjectionProgress"
         constraints = [
-            models.UniqueConstraint(fields=["projector", "aggregate_type", "aggregate_id"], name="uq_es_projection_progress_projector_aggregate_type_aggregate_id"),
+            models.UniqueConstraint(fields=["projector", "aggregate_type", "aggregate_id"], name="uq_es_projection_progress_projector_aggregate"),
         ]
