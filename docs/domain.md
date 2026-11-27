@@ -78,7 +78,7 @@
 - `bulk_save` で止まるのは、FE をすり抜けた不正なリクエストかバグのときだけなので、`FatalError` で返してよい
 - adapter の schema の `Field(max_length=...)` は、入力の形を確かめるものとして残してよい
 
-### マンガの例
+### 漫画の例
 
 `domain/media/comic/validation.py`
 
@@ -119,7 +119,7 @@ def bulk_save(self, objs: list[ComicData]) -> Result[list[int], FatalError]:
 
 ### 数・重複のルール
 
-検索タグの20個までのように、保存する Data をまとめて見ないと決まらないルールだけは、`validate` が list を受け取る。`bulk_save` では1回だけ呼び、書き方はマンガと同じ `errors` の形にそろえる。
+検索タグの20個までのように、保存する Data をまとめて見ないと決まらないルールだけは、`validate` が list を受け取る。`bulk_save` では1回だけ呼び、書き方は漫画と同じ `errors` の形にそろえる。
 
 `domain/search_tag/validation.py`
 
