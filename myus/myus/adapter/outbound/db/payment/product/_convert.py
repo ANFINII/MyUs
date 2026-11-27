@@ -11,7 +11,7 @@ def convert_data(obj: Product) -> ProductData:
         id=obj.id,
         ulid=obj.ulid,
         seller_id=obj.seller_id,
-        product_type=ProductType(obj.product_type),
+        type=ProductType(obj.type),
         object_id=obj.object_id,
         price=Money(amount=obj.price, currency=Currency(obj.currency)),
     )
@@ -22,7 +22,7 @@ def marshal_data(data: ProductData) -> Product:
         id=data.id if data.id != 0 else None,
         ulid=data.ulid if data.ulid else ulid.new(),
         seller_id=data.seller_id,
-        product_type=data.product_type,
+        type=data.type,
         object_id=data.object_id,
         price=data.price.amount,
         currency=data.price.currency,

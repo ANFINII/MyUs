@@ -70,8 +70,8 @@ def validate(obj: ProductData) -> Result[None, ValidationError]:
     if obj.object_id == 0:
         return Result.err(ValidationError("error.objectRequired"))
 
-    price_min, price_max = price_range(obj.product_type)
+    price_min, price_max = price_range(obj.type)
     if not price_min <= obj.price.amount <= price_max:
-        return Result.err(ValidationError(price_range_error(obj.product_type)))
+        return Result.err(ValidationError(price_range_error(obj.type)))
 
     return Result.ok(None)

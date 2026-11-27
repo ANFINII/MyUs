@@ -14,7 +14,7 @@ class SortType(Enum):
 class FilterOption:
     ulid: str = ""
     seller_id: int = 0
-    product_type: ProductType | None = None
+    type: ProductType | None = None
     object_ids: list[int] = field(default_factory=list)
 
 

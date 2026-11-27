@@ -223,7 +223,7 @@ def get_products_data(product_type: ProductType, object_ids: list[int]) -> Resul
         return Result.ok([])
 
     repo = injector.get(ProductInterface)
-    ids_ret = repo.get_ids(ProductFilterOption(product_type=product_type, object_ids=object_ids), ProductSortOption(), ProductPageOption(limit=len(object_ids)))
+    ids_ret = repo.get_ids(ProductFilterOption(type=product_type, object_ids=object_ids), ProductSortOption(), ProductPageOption(limit=len(object_ids)))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -262,7 +262,7 @@ def delete_products_data(product_type: ProductType, object_ids: list[int]) -> Re
         return Result.ok(None)
 
     repo = injector.get(ProductInterface)
-    ids_ret = repo.get_ids(ProductFilterOption(product_type=product_type, object_ids=object_ids), ProductSortOption(), ProductPageOption(limit=len(object_ids)))
+    ids_ret = repo.get_ids(ProductFilterOption(type=product_type, object_ids=object_ids), ProductSortOption(), ProductPageOption(limit=len(object_ids)))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -327,7 +327,7 @@ def get_chat_joinable_data(chat: ChatData, user_id: int | None) -> Result[bool, 
 
 @Result.shield_exception()
 def get_purchase_expires_at_data(product: ProductData, paid_at: datetime) -> Result[datetime | None, FatalError]:
-    if product.product_type != ProductType.CHAT:
+    if product.type != ProductType.CHAT:
         return Result.ok(None)
 
     repo = injector.get(ChatInterface)

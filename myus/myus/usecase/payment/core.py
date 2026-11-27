@@ -125,7 +125,7 @@ def create_product_checkout(user_id: int, product_ulid: str, locale: Locale) -> 
 
     products = products_ret.ok_value
     product = products[0]
-    media_type = product_media_type(product.product_type)
+    media_type = product_media_type(product.type)
     media_repo = get_media_repository(media_type)
     objs_ret = media_repo.bulk_get([product.object_id])
     if objs_ret.is_err:
