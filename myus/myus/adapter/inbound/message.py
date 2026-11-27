@@ -1,14 +1,14 @@
 from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
-from myus.usecase.broadcast.core import broadcast_create_message, broadcast_delete_message, broadcast_update_message
-from myus.usecase.message.core import create_message, delete_message, get_replies, update_message
+from myus.usecase.broadcast.core import broadcast_create_message, broadcast_delete_message, broadcast_update_message, broadcast_toggle_reaction
+from myus.usecase.message.core import create_message, delete_message, get_replies, toggle_message_reaction, update_message
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from .auth import auth_check
 from .media import convert_messages
 from .schema.common import ErrorOut, ErrorType, SuccessOut
-from .schema.message import MessageOut, MessageCreateIn, MessageUpdateIn
+from .schema.message import MessageOut, MessageCreateIn, MessageUpdateIn, MessageReactionIn, MessageReactionOut
 from .schema.user import AuthorOut
 
 
@@ -56,6 +56,7 @@ class MessageAPI:
                 nickname=obj.author.nickname,
                 follower_count=obj.author.follower_count,
             ),
+            reactions=[],
         )
 
         broadcast_create_message(input.chat_ulid, obj, input.parent_ulid)
@@ -154,3 +155,35 @@ class MessageAPI:
         broadcast_delete_message(chat_ulid, message_ulid)
 
         return 200, SuccessOut(message="OK")
+
+    @staticmethod
+    @router.post("/{message_ulid}/reaction", response={200: MessageReactionOut, 400: ErrorOut, 500: ErrorOut})
+    def post_reaction(request: HttpRequest, message_ulid: str, input: MessageReactionIn):
+        log.info("request", message_ulid=message_ulid, input=input)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        toggle_ret = toggle_message_reaction(user_id, message_ulid, input.emoji)
+        if toggle_ret.is_err:
+            message = toggle_ret.err_value.message
+            match toggle_ret.err_value:
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(toggle_ret.err_value)
+
+        toggle = toggle_ret.ok_value
+        reaction = toggle.reaction
+        broadcast_toggle_reaction(toggle.chat_ulid, message_ulid, toggle.user_ulid, reaction)
+
+        return 200, MessageReactionOut(emoji=reaction.emoji, reaction_count=reaction.reaction_count, is_reacted=reaction.is_reacted)

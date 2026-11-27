@@ -4,13 +4,16 @@ from myus.domain.media.chat.interface import ChatInterface
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.message.data import MessageData
 from myus.domain.message.interface import FilterOption, MessageInterface, PageOption, SortOption
+from myus.domain.message_reaction.data import MessageReactionData
+from myus.domain.message_reaction.interface import FilterOption as ReactionFilterOption, MessageReactionInterface, PageOption as ReactionPageOption, SortOption as ReactionSortOption
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, ForbiddenError, NotFoundError, Result
+from myus.utils.enum.message import ReactionEmoji
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.functions.transaction import atomic_result
-from ._convert import get_message_data, save_message_data, delete_message_data
-from ..dto.message import MessageDTO
+from ._convert import get_message_data, save_message_data, delete_message_data, get_reaction_map_data
+from ..dto.message import MessageDTO, MessageReactionDTO, MessageReactionToggleDTO
 from ..notification._convert import create_notification_data
 from ..payment._convert import get_chat_joinable_data
 from ..user._convert import get_author_data, get_author_map_data
@@ -61,6 +64,11 @@ def get_replies(user_id: int, message_ulid: str) -> Result[list[MessageDTO], Acc
         return Result.err(author_map_ret.err_value)
 
     author_map = author_map_ret.ok_value
+    reaction_map_ret = get_reaction_map_data([m.id for m in messages], user_id)
+    if reaction_map_ret.is_err:
+        return Result.err(reaction_map_ret.err_value)
+
+    reaction_map = reaction_map_ret.ok_value
     data = [
         MessageDTO(
             ulid=m.ulid,
@@ -69,6 +77,7 @@ def get_replies(user_id: int, message_ulid: str) -> Result[list[MessageDTO], Acc
             created_at=m.created_at,
             updated_at=m.updated_at,
             author=author_map[m.author_id],
+            reactions=reaction_map[m.id],
         ) for m in messages
     ]
 
@@ -163,6 +172,7 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str) ->
         created_at=message.created_at,
         updated_at=message.updated_at,
         author=author,
+        reactions=[],
     )
     return Result.ok(data)
 
@@ -236,3 +246,66 @@ def delete_message(user_id: int, message_ulid: str) -> Result[str, AccessError]:
         return Result.err(delete_ret.err_value)
 
     return Result.ok(chats[0].ulid)
+
+
+@Result.shield_exception()
+def toggle_message_reaction(user_id: int, message_ulid: str, emoji: ReactionEmoji) -> Result[MessageReactionToggleDTO, AccessError]:
+    message_ret = get_message_data(message_ulid)
+    if message_ret.is_err:
+        return Result.err(message_ret.err_value)
+
+    message = message_ret.ok_value
+    if message is None:
+        return Result.err(NotFoundError("error.messageNotFound"))
+
+    chat_repo = injector.get(ChatInterface)
+    chats_ret = chat_repo.bulk_get([message.chat_id])
+    if chats_ret.is_err:
+        return Result.err(chats_ret.err_value)
+
+    chats = chats_ret.ok_value
+    if len(chats) == 0:
+        log.error("not found", chat_id=message.chat_id)
+        return Result.err(NotFoundError("error.messageNotFound"))
+
+    joinable_ret = get_chat_joinable_data(chats[0], user_id)
+    if joinable_ret.is_err:
+        return Result.err(joinable_ret.err_value)
+
+    is_joinable = joinable_ret.ok_value
+    if not is_joinable:
+        log.warning("not joinable", message_ulid=message_ulid, user_id=user_id)
+        return Result.err(ForbiddenError("error.chatNotPurchased"))
+
+    author_ret = get_author_data(user_id)
+    if author_ret.is_err:
+        return Result.err(author_ret.err_value)
+
+    author = author_ret.ok_value
+    repo = injector.get(MessageReactionInterface)
+    ids_ret = repo.get_ids(ReactionFilterOption(message_ids=[message.id], user_id=user_id, emoji=emoji), ReactionSortOption(), ReactionPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    is_reacted = len(ids) == 0
+    if is_reacted:
+        save_ret = repo.bulk_save([MessageReactionData(id=0, message_id=message.id, user_id=user_id, emoji=emoji, created_at=datetime.min)])
+        if save_ret.is_err:
+            return Result.err(save_ret.err_value)
+    else:
+        delete_ret = repo.bulk_delete(ids)
+        if delete_ret.is_err:
+            return Result.err(delete_ret.err_value)
+
+    count_ids_ret = repo.get_ids(ReactionFilterOption(message_ids=[message.id], emoji=emoji), ReactionSortOption(), ReactionPageOption())
+    if count_ids_ret.is_err:
+        return Result.err(count_ids_ret.err_value)
+
+    count_ids = count_ids_ret.ok_value
+    data = MessageReactionToggleDTO(
+        chat_ulid=chats[0].ulid,
+        user_ulid=author.ulid,
+        reaction=MessageReactionDTO(emoji=emoji, reaction_count=len(count_ids), is_reacted=is_reacted),
+    )
+    return Result.ok(data)

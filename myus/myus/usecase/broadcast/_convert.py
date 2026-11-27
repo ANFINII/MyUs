@@ -14,12 +14,20 @@ class AuthorPayload:
 
 
 @dataclass(frozen=True, slots=True)
+class ReactionPayload:
+    emoji: str
+    reaction_count: int
+    is_reacted: bool
+
+
+@dataclass(frozen=True, slots=True)
 class MessagePayload:
     ulid: str
     text: str
     created_at: str
     updated_at: str
     author: AuthorPayload
+    reactions: list[ReactionPayload]
 
 
 def send_to_group(group_name: str, command: str, message: dict[str, object]) -> None:
@@ -55,4 +63,5 @@ def build_message_payload(data: MessageDTO) -> MessagePayload:
             nickname=data.author.nickname,
             follower_count=data.author.follower_count,
         ),
+        reactions=[ReactionPayload(emoji=r.emoji.value, reaction_count=r.reaction_count, is_reacted=False) for r in data.reactions],
     )

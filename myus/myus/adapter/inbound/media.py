@@ -39,7 +39,7 @@ from .schema.media.output import VideoListOut, AudioListOut, BlogListOut, ComicL
 from .schema.media.output import VideoDetailOut, AudioDetailOut, BlogDetailOut, ComicDetailOut, PictureDetailOut, ChatDetailOut
 from .schema.media.output import VideoDetailsOut, AudioDetailsOut, BlogDetailsOut, ComicDetailsOut, PictureDetailsOut, ChatDetailsOut
 from .schema.media.output import VideoSeriesOut, AudioSeriesOut, BlogSeriesOut, ComicSeriesOut, PictureSeriesOut, ChatSeriesOut
-from .schema.message import MessageOut
+from .schema.message import MessageOut, MessageReactionOut
 from .schema.payment import MoneyOut, ProductOut
 from .schema.user import AuthorOut, MediaUserOut
 
@@ -1159,6 +1159,7 @@ def convert_messages(objs: list[MessageDTO]) -> list[MessageOut]:
             created_at=m.created_at,
             updated_at=m.updated_at,
             author=convert_author(m.author),
+            reactions=[MessageReactionOut(emoji=r.emoji, reaction_count=r.reaction_count, is_reacted=r.is_reacted) for r in m.reactions],
         ) for m in objs
     ]
     return data

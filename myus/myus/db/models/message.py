@@ -1,6 +1,7 @@
 from django_ulid.models import ulid
 from django.contrib import admin
 from django.db import models
+from myus.utils.constants.choice import REACTION_EMOJI_CHOICES
 from .media import Chat
 from .user import User
 
@@ -34,3 +35,20 @@ class Message(models.Model):
         db_table = "message"
         verbose_name_plural = "14 メッセージ"
         indexes = [models.Index(fields=["parent"], name="ix_message_parent")]
+
+
+class MessageReaction(models.Model):
+    """MessageReaction"""
+    id         = models.BigAutoField(primary_key=True)
+    message    = models.ForeignKey(Message, on_delete=models.CASCADE, related_name="reaction")
+    user       = models.ForeignKey(User, on_delete=models.CASCADE)
+    emoji      = models.CharField(max_length=10, choices=REACTION_EMOJI_CHOICES)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return str(self.emoji)
+
+    class Meta:
+        db_table = "message_reaction"
+        verbose_name_plural = "14 メッセージのリアクション"
+        constraints = [models.UniqueConstraint(fields=["message", "user", "emoji"], name="uq_message_reaction_message_id_user_id_emoji")]
