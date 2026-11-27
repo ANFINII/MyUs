@@ -32,5 +32,5 @@ class MessageOut(BaseModel):
     created_at: datetime
     updated_at: datetime
     author: AuthorOut
-    reactions: list[MessageReactionOut]
     reply_authors: list[AuthorOut]
+    reactions: list[MessageReactionOut]

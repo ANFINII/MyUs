@@ -15,8 +15,8 @@ export interface Message {
   createdAt: Date
   updatedAt: Date
   author: Author
-  reactions: MessageReaction[]
   replyAuthors: Author[]
+  reactions: MessageReaction[]
 }
 
 export interface MessageReply extends Message {

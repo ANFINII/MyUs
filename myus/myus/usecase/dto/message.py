@@ -20,8 +20,8 @@ class MessageDTO:
     created_at: datetime
     updated_at: datetime
     author: AuthorDTO
-    reactions: list[MessageReactionDTO]
     reply_authors: list[AuthorDTO]
+    reactions: list[MessageReactionDTO]
 
 
 @dataclass(frozen=True, slots=True)

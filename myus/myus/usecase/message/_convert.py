@@ -141,8 +141,8 @@ def get_messages_data(chat_id: int, user_id: int | None) -> Result[list[MessageD
                 created_at=m.created_at,
                 updated_at=m.updated_at,
                 author=author_map[m.author_id],
-                reactions=reaction_map[m.id],
                 reply_authors=[author_map[i] for i in reply_author_ids],
+                reactions=reaction_map[m.id],
             )
         )
 

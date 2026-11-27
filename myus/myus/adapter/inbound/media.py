@@ -1160,8 +1160,8 @@ def convert_messages(objs: list[MessageDTO]) -> list[MessageOut]:
             created_at=m.created_at,
             updated_at=m.updated_at,
             author=convert_author(m.author),
-            reactions=[MessageReactionOut(emoji=r.emoji, reaction_count=r.reaction_count, is_reacted=r.is_reacted) for r in m.reactions],
             reply_authors=[convert_author(a) for a in m.reply_authors],
+            reactions=[MessageReactionOut(emoji=r.emoji, reaction_count=r.reaction_count, is_reacted=r.is_reacted) for r in m.reactions],
         ) for m in objs
     ]
     return data

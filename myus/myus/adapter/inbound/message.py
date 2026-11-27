@@ -57,8 +57,8 @@ class MessageAPI:
                 nickname=obj.author.nickname,
                 follower_count=obj.author.follower_count,
             ),
-            reactions=[],
             reply_authors=[],
+            reactions=[],
         )
 
         broadcast_create_message(input.chat_ulid, obj, input.parent_ulid)
