@@ -165,7 +165,7 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
       <SelectBox value={channelUlid} options={channelOptions} onChange={handleSelectChannel} className={style.channel} />
 
       <Table key={channelUlid}>
-        <TableRow label={t('setting.mypage.avatarImage')}>
+        <TableRow label={t('setting.mypage.avatar')}>
           <AvatarInput src={avatarUrl} onChange={handleAvatar} />
         </TableRow>
         <TableRow label={t('setting.mypage.channelName')}>

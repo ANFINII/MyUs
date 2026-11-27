@@ -6,19 +6,19 @@ MyUsは「My Idea Know Us」を由来とする総合メディアプラットフ�
 
 ## MyUs の売り
 
-2026-11-24 にユーザーと決めた。今の機能と、`docs/research.md` の手数料の記録をもとにした考えで、作り手に聞いて確かめたものではない。
+2026-11-24 にユーザーと決めた。今の機能と、`docs/research.md` の手数料の記録をもとにした考えで、投稿者に聞いて確かめたものではない。
 
-いろんな種類の作品を作る人が、全部を1か所に置いて、そのまま売れる場所。最初は、曲・絵・漫画をまたいで作るボカロや同人の作り手に絞る。
+いろんな種類の作品を作る人が、全部を1か所に置いて、そのまま売れる場所。最初は、曲・絵・漫画をまたいで作るボカロや同人の投稿者に絞る。
 
-- 種類を問わず1か所に置ける。ほかのサービスは、YouTube は動画、pixiv はイラスト・マンガ・小説、note は文章、Spotify は音、BOOTH は販売と、扱う種類が決まっている。MyUs では、曲・MV・ジャケットの絵・漫画・制作の話を1つのチャンネルとシリーズにまとめられる。カテゴリーとハッシュタグの先頭を VOCALOID にしているのも、この作り手に合わせている
+- 種類を問わず1か所に置ける。ほかのサービスは、YouTube は動画、pixiv はイラスト・マンガ・小説、note は文章、Spotify は音、BOOTH は販売と、扱う種類が決まっている。MyUs では、曲・MV・ジャケットの絵・漫画・制作の話を1つのチャンネルとシリーズにまとめられる。カテゴリーとハッシュタグの先頭を VOCALOID にしているのも、この投稿者に合わせている
 - 見せる場所と売る場所が同じ。ハイレゾの FLAC、試し読み付きの漫画、商用の可否を付けた原寸の画像、ブログの続きを、見せている所でそのまま売れる。見せる所から別の販売の場所に誘う行き来が要らない
-- 作り手の取り分は 85% で、決済の手数料は運営が持つ。YouTube のメンバーシップの 70% や note より見劣りしないが、pixivFANBOX の約 90%、BOOTH の約 94% より少ないので、取り分だけでは勝てない
+- 投稿者の取り分は 85% で、決済の手数料は運営が持つ。YouTube のメンバーシップの 70% や note より見劣りしないが、pixivFANBOX の約 90%、BOOTH の約 94% より少ないので、取り分だけでは勝てない
 - 作品をそのまま渡す。画像は変換せずに保存し、ハイレゾは FLAC のまま売る
 
 弱いところ：
 
 - 機能の1つ1つは、どれも専門のサービスにすでにある。売りは機能ではなく、まとまっていること
-- まとめて置く良さは、作り手と見る人が集まって初めて出る。最初の人をどう集めるかが一番の課題
+- まとめて置く良さは、投稿者と見る人が集まって初めて出る。最初の人をどう集めるかが一番の課題
 - YouTube に似た画面は使いやすいが、違いには見えにくい
 
 ## 主要機能
@@ -185,7 +185,7 @@ Advertise
 
 #### UserPlan
 - 料金プラン情報（決済会社の顧客 ID・サブスクリプションは `PaymentCustomer`・`Subscription` に持つ）
-- 支払い状態
+- 支払状態
 - プラン開始/終了日
 
 ### チャンネルシステム
@@ -390,16 +390,16 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 - 詳細のシリーズの欄では、「シリーズ」を押すとユーザーページのシリーズのタブへ、シリーズ名を押すとシリーズの画面へ移る
 
 #### MediaRelation 親作品と派生作品
-- 派生作品の作り手が、元にした作品を親作品として選んでつなぐ。種類をまたいでつなげ、6種類すべてで使える。有料チャットは今は親にも子にもできない
+- 派生作品の投稿者が、元にした作品を親作品として選んでつなぐ。種類をまたいでつなげ、6種類すべてで使える。有料チャットは今は親にも子にもできない
 - メディアのテーブルには持たず、中間テーブル `MediaRelation` の `parent_type`・`parent_id`・`child_type`・`child_id` でつなぐ。投稿を消すと、親としても子としても外す
 - 親は1つの作品に10個まで。`domain/relation/validation.py` の `RELATION_PARENT_MAX_COUNT`
 - 親に選べるのは、公開中で、子より先に作った作品だけ。先に作ったものだけにすることで、A が B の親で B が A の親のような輪ができない
-- 親の作り手の承認は要らない。つながれたら親の作り手に `Derive` の通知を送る。通知の設定は、いいねの通知と同じ項目を使う
-- 親の作り手は、自分の作品から派生作品を外せる。`DELETE /manage/relation/{media_type}/{ulid}/children/{child_type}/{child_ulid}`
-- 子の作り手は、親をまとめて入れ替える。`GET`・`PUT /manage/relation/{media_type}/{ulid}`
+- 親の投稿者の承認は要らない。つながれたら親の投稿者に `Derive` の通知を送る。通知の設定は、いいねの通知と同じ項目を使う
+- 親の投稿者は、自分の作品から派生作品を外せる。`DELETE /manage/relation/{media_type}/{ulid}/children/{child_type}/{child_ulid}`
+- 子の投稿者は、親をまとめて入れ替える。`GET`・`PUT /manage/relation/{media_type}/{ulid}`
 - 詳細に出す親の一覧と派生作品の数は `GET /media/relation/{media_type}/{ulid}`、派生作品の一覧はホームと同じ形で `GET /media/relation/{media_type}/{ulid}/children` が返す。どちらも公開中の作品だけで、有料チャットは出さない
 - 画面では、詳細のハッシュタグの下に、元の作品へのリンクと「派生作品 N件」を出す。持ち主には編集のアイコンを出し、ハッシュタグと同じくその場で元の作品を検索して選び、保存する。検索はホームの検索を使う
-- 「派生作品 N件」を押すと `/media/{種類}/{ulid}/relation` に移り、ホームと同じカードの並びで派生作品を出す。親の作り手には、派生作品を外す一覧に切り替えるボタンを出す
+- 「派生作品 N件」を押すと `/media/{種類}/{ulid}/relation` に移り、ホームと同じカードの並びで派生作品を出す。親の投稿者には、派生作品を外す一覧に切り替えるボタンを出す
 
 ### インタラクションシステム
 
@@ -466,7 +466,7 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 - 画像/動画対応。動画は個別広告も全体広告も5分まで
 - 表示期間設定
 - 全体/個別配信設定。`type` が `All` のものが全体広告、`One` のものが個別広告
-- 全体広告は有料で、誰でも投稿管理の広告の画面から申し込める。掲載期間は1週間・2週間・4週間から選ぶ。作ると支払い待ち `Pending` になり、払うと支払い済み `Active` になって、払った日から掲載が始まる。審査はない
+- 全体広告は有料で、誰でも投稿管理の広告の画面から申し込める。掲載期間は1週間・2週間・4週間から選ぶ。作ると支払待ち `Pending` になり、払うと支払済み `Active` になって、払った日から掲載が始まる。審査はない
 - 全体広告の料金は `domain/advertise/price.py` の定数で決める。料金 = 選んだ地方の値段の合計 × 段の倍率 × 週の数 × 形式の倍率
 - 使う人が少ないうちは、地方ごとの決まった値段で売る。使う人が増えたら、段の倍率で値段が上がる。使った人の数は、`AccessLog` の直近30日の IP アドレスの数で数える
 
@@ -489,11 +489,11 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 
 - 動画の長さで倍率を分けない。動画の広告は5秒で飛ばせるので、見る人が必ず見るのはどの長さも5秒で同じになる。YouTube も飛ばせる広告の値段を長さで変えていない
 
-- 作成の画面は `GET /payment/advertise/price` で見積もりを出す。支払いの `POST /payment/checkout/advertise` は、送られた額を使わずにサーバーで計算し直し、払う額を広告の `price`・`currency` に残す
-- 画像だけで払ったあとは、動画を足せない。支払い待ちのうちは、動画を足したり外したりすると料金を計算し直す
+- 作成の画面は `GET /payment/advertise/price` で見積もりを出す。支払の `POST /payment/checkout/advertise` は、送られた額を使わずにサーバーで計算し直し、払う額を広告の `price`・`currency` に残す
+- 画像だけで払ったあとは、動画を足せない。支払待ちのうちは、動画を足したり外したりすると料金を計算し直す
 - 全体広告は、出す地域を1つ以上選ぶ。選んだ地域の人にだけ出す。全部を選べば、どこにでも出す
 - 地域は `Region` の8つの地方で、東北・関東・中部・近畿・中国・四国・九州・海外。北海道は東北に、沖縄は九州に入れ、日本の外はすべて海外にする
-- 払ったあとは、値段の高くなる地域に替えられない。支払い待ちのうちは、地域を替えると料金を計算し直す
+- 払ったあとは、値段の高くなる地域に替えられない。支払待ちのうちは、地域を替えると料金を計算し直す
 - 掲載が始まってから3日以内なら、広告主が編集の画面から掲載をやめられる。返す額 = 払った額 × 残りの日数 ÷ 掲載の日数で、使った日数の分を引く。`POST /payment/advertise/cancel` が Stripe に一部の返金を頼み、広告をキャンセル済み `Canceled` にする。決済手数料は Stripe が返さないので、MyUs の持ち出しになる
 - 返金を頼むために、払ったときの取引の id を広告の `transaction_id` に残す。返金の webhook は、ほかの返金と同じく帳簿に記録する
 - 全体広告は表示のたびに、見る人の地域を選んだものから1件を選ぶ。払った額に比べて表示が遅れている広告を先に選び、どの広告も表示回数が1週間あたりの料金に比例するようにする。表示の進み具合は `usecase/advertise/_convert.py` の `ad_pace` で、表示回数 ÷ (1週間あたりの料金 × 掲載が始まってからの日数) で出す。同じなら、その中からランダムに選ぶ
@@ -529,7 +529,7 @@ flowchart TB
     Command -->|追記後の状態| SubProj["save_subscription_data<br/>save_user_plan_data"]
     SubProj --> SubTables[(Subscription<br/>UserPlan<br/>PaymentCustomer)]
 
-    Apply -->|支払い・返金・入金| PayProj["save_payment_data・record_refund<br/>save_payout_data など"]
+    Apply -->|支払・返金・入金| PayProj["save_payment_data・record_refund<br/>save_payout_data など"]
     PayProj --> PayTables[(PaymentTransaction<br/>PaymentLedgerEntry<br/>PaymentPayout)]
 
     SubTables --> Screen[マイページ・料金プランの画面]
@@ -580,14 +580,14 @@ flowchart TB
 | `invoice.payment_failed` | `PaymentFailed` | 取引の状態 |
 | `charge.refunded` | `RefundIssued` | 返金（`Refund`）・取引の状態 |
 | `payout.paid` | `PayoutPaid` | 入金・明細と入金の紐づけ |
-| `checkout.session.completed`（単発の決済で支払い済みのときだけ） | `PurchaseSucceeded` | 取引・売上（`Sale`）・決済手数料（`Fee`）・送金（`Transfer`）・購入（`Purchase`） |
-| `checkout.session.completed` の、送金の無い全体広告の支払い | `PurchaseSucceeded` | 取引・売上（`Sale`）・決済手数料（`Fee`）・全体広告の掲載の開始 |
+| `checkout.session.completed`（単発の決済で支払済みのときだけ） | `PurchaseSucceeded` | 取引・売上（`Sale`）・決済手数料（`Fee`）・送金（`Transfer`）・購入（`Purchase`） |
+| `checkout.session.completed` の、送金の無い全体広告の支払 | `PurchaseSucceeded` | 取引・売上（`Sale`）・決済手数料（`Fee`）・全体広告の掲載の開始 |
 
 売上を作るのは `invoice.paid` だけにする（`payment_intent.succeeded` からも作ると二重に数えてしまうため）。
 
-0円の請求（無料期間・クーポン）や、支払い（PaymentIntent）の無い請求の失敗・返金は、お金が動いていないので記録しない（扱わないイベントとして 200 を返す）。
+0円の請求（無料期間・クーポン）や、支払（PaymentIntent）の無い請求の失敗・返金は、お金が動いていないので記録しない（扱わないイベントとして 200 を返す）。
 
-1つの請求に支払いが複数ある（失敗した支払いを取り消して、別の方法で払い直した等）ときは、`invoice.paid` では支払い済み（`paid`）の、`invoice.payment_failed` では支払い中（`open`）の支払いを取引とする。
+1つの請求に支払が複数ある（失敗した支払を取り消して、別の方法で払い直した等）ときは、`invoice.paid` では支払済み（`paid`）の、`invoice.payment_failed` では支払中（`open`）の支払を取引とする。
 
 #### PaymentCustomer
 - ユーザーと、決済会社ごとの顧客 ID（Stripe の `cus_...` など）の対応。取引・サブスクリプションは決済会社（`provider`）を持たず、顧客からたどる
@@ -602,7 +602,7 @@ flowchart TB
 - 継続課金の状態（顧客・決済会社のサブスクリプション ID・商品・契約時の値段・状態・期間）
 
 #### PaymentTransaction
-- 1回の請求・支払い（取引）。顧客・サブスクリプション・通貨・税率・状態・支払日・請求書の番号（Stripe の請求書の番号）を持つ
+- 1回の請求・支払（取引）。顧客・サブスクリプション・通貨・税率・状態・支払日・請求書の番号（Stripe の請求書の番号）を持つ
 - 金額は持たず、明細（`PaymentLedgerEntry`）の合計で表す
 
 #### PaymentLedgerEntry
@@ -625,9 +625,9 @@ flowchart TB
 
 `PaymentTransaction`・`PaymentPayout` は、最後に反映したイベントの日時（`last_event_at`）を持ち、それより古いイベントが後から届いても反映しない。明細は届いた順に関係なく、まだ無いものだけ追記する。
 
-サブスクリプションのイベントは、まず Subscription 集約（`myus/domain/payment/subscription/` の `state.py`・`event.py`・`decide.py`・`apply.py`）に通す（`myus/usecase/payment/_convert.py` の `save_subscription_event_data`）。集約は決済会社の状態と今の状態を比べて、必要なイベントだけを `es_event` に追記し、追記後の状態を返す。`Subscription`・`UserPlan` は、この集約の状態から同じトランザクションで作る。作るのは Projector（`project_subscription_data`）で、どの seq まで反映したかを `es_projection_progress`（Projector・集約ごとに1行）に同じトランザクションで保存し、反映済みより進んでいない状態では書かない（届く順番の判断は集約だけが行い、`Subscription` は `last_event_at` を比べない。`last_event_at` には集約が最後に受け入れた日時を入れる）。画面は今まで通り `Subscription`・`UserPlan` を読む。プランの変更（`POST /payment/change`・`change_plan`）は、Stripe のサブスクリプションの値段を差し替え（すぐに変わり、差額は日割りで次の請求で精算する。Stripe の `proration_behavior=create_prorations`）、Stripe が返したサブスクリプションを集約に通す（`Subscription.PlanChanged.V1`）。無料プランへの変更は解約で行う。解約（`cancel_subscription`）は、まず集約に解約の要求（`Subscription.CancellationRequested.V1`）を記録し、そのイベントの ID を冪等キーにして Stripe で期間の終わりの解約を予約する。成功したら Stripe から今のサブスクリプションを取り直して同じように集約に通す（`Subscription` を直接書かない）。webhook を待たずに `canceled_at` が入るので、2回目の解約は Stripe を呼ばずに止まる。決済の画面は `GET /payment/subscription`（`get_subscription`）で今のサブスクリプションが解約予定かどうかと期間の終わりを読み、解約予定なら「〇〇に解約されます」と出して、変更・解約のボタンを隠す。解約の取り消し（`POST /payment/cancel/revoke`・`revoke_cancellation`）は、解約予定のときだけ受け付け、Stripe の期間の終わりの解約の予約を外して（`cancel_at_period_end=false`）、Stripe が返したサブスクリプションを集約に通す。集約は、決済会社の側で解約の日時が空に戻ったら `Subscription.CancellationRevoked.V1` を記録する（Stripe のダッシュボードで取り消したときも同じ）。支払い方法（カード）の変更（`POST /payment/method`・`create_payment_method_session`）は、決済会社が用意する画面に送る（Stripe の Billing Portal を、支払方法の変更だけの流れ `payment_method_update` で開く）。変更が終わると決済の画面に戻る。Stripe に断られたら `Subscription.CancellationFailed.V1` を記録する。通信に失敗して結果が分からないときは要求を残し、次の解約で同じ冪等キーを使って呼び直す（Stripe 側で二重にならない）。要求や失敗の記録は、届く順番の判断に使う日時（`last_occurred_at`）を変えない。集約の ID は決済会社のサブスクリプションの ID から `stripe:sub_xxx` の形で決めるので、ID を引くための表は持たない。同じサブスクリプションの最初のイベントが同時に届いても、`es_event` の `(aggregate_type, aggregate_id, seq)` の一意制約でぶつかり、コマンドの再試行で片方にまとまる。`replay_payment_events` で流し直すと、まだ集約の無いサブスクリプションは古い順に集約が作られ、既にある集約はイベントが増えずに同じ状態から `Subscription`・`UserPlan` を作り直す（既存データの移行もこれで行う）。
+サブスクリプションのイベントは、まず Subscription 集約（`myus/domain/payment/subscription/` の `state.py`・`event.py`・`decide.py`・`apply.py`）に通す（`myus/usecase/payment/_convert.py` の `save_subscription_event_data`）。集約は決済会社の状態と今の状態を比べて、必要なイベントだけを `es_event` に追記し、追記後の状態を返す。`Subscription`・`UserPlan` は、この集約の状態から同じトランザクションで作る。作るのは Projector（`project_subscription_data`）で、どの seq まで反映したかを `es_projection_progress`（Projector・集約ごとに1行）に同じトランザクションで保存し、反映済みより進んでいない状態では書かない（届く順番の判断は集約だけが行い、`Subscription` は `last_event_at` を比べない。`last_event_at` には集約が最後に受け入れた日時を入れる）。画面は今まで通り `Subscription`・`UserPlan` を読む。プランの変更（`POST /payment/change`・`change_plan`）は、Stripe のサブスクリプションの値段を差し替え（すぐに変わり、差額は日割りで次の請求で精算する。Stripe の `proration_behavior=create_prorations`）、Stripe が返したサブスクリプションを集約に通す（`Subscription.PlanChanged.V1`）。無料プランへの変更は解約で行う。解約（`cancel_subscription`）は、まず集約に解約の要求（`Subscription.CancellationRequested.V1`）を記録し、そのイベントの ID を冪等キーにして Stripe で期間の終わりの解約を予約する。成功したら Stripe から今のサブスクリプションを取り直して同じように集約に通す（`Subscription` を直接書かない）。webhook を待たずに `canceled_at` が入るので、2回目の解約は Stripe を呼ばずに止まる。決済の画面は `GET /payment/subscription`（`get_subscription`）で今のサブスクリプションが解約予定かどうかと期間の終わりを読み、解約予定なら「〇〇に解約されます」と出して、変更・解約のボタンを隠す。解約の取り消し（`POST /payment/cancel/revoke`・`revoke_cancellation`）は、解約予定のときだけ受け付け、Stripe の期間の終わりの解約の予約を外して（`cancel_at_period_end=false`）、Stripe が返したサブスクリプションを集約に通す。集約は、決済会社の側で解約の日時が空に戻ったら `Subscription.CancellationRevoked.V1` を記録する（Stripe のダッシュボードで取り消したときも同じ）。支払方法（カード）の変更（`POST /payment/method`・`create_payment_method_session`）は、決済会社が用意する画面に送る（Stripe の Billing Portal を、支払方法の変更だけの流れ `payment_method_update` で開く）。変更が終わると決済の画面に戻る。Stripe に断られたら `Subscription.CancellationFailed.V1` を記録する。通信に失敗して結果が分からないときは要求を残し、次の解約で同じ冪等キーを使って呼び直す（Stripe 側で二重にならない）。要求や失敗の記録は、届く順番の判断に使う日時（`last_occurred_at`）を変えない。集約の ID は決済会社のサブスクリプションの ID から `stripe:sub_xxx` の形で決めるので、ID を引くための表は持たない。同じサブスクリプションの最初のイベントが同時に届いても、`es_event` の `(aggregate_type, aggregate_id, seq)` の一意制約でぶつかり、コマンドの再試行で片方にまとまる。`replay_payment_events` で流し直すと、まだ集約の無いサブスクリプションは古い順に集約が作られ、既にある集約はイベントが増えずに同じ状態から `Subscription`・`UserPlan` を作り直す（既存データの移行もこれで行う）。
 
-支払いのイベントが、対象のサブスクリプションより先に届いたときは、反映を失敗にして、worker が次の回にもう一度反映する（返金が取引より先に届いたときも同じ）。失敗が30回（10秒ごとで約5分）に達したら反映を諦めて `log.error` を出す。原因を直したら `requeue_payment_events` で戻す。
+支払のイベントが、対象のサブスクリプションより先に届いたときは、反映を失敗にして、worker が次の回にもう一度反映する（返金が取引より先に届いたときも同じ）。失敗が30回（10秒ごとで約5分）に達したら反映を諦めて `log.error` を出す。原因を直したら `requeue_payment_events` で戻す。
 
 顧客・取引・明細・イベントは消せない（`on_delete=PROTECT`。帳簿は法律で一定期間残す必要があるため）。
 
@@ -639,7 +639,7 @@ flowchart TB
 - `uv run python manage.py replay_payment_events --confirm`：取引・明細・入金・サブスクリプションを消し、反映済みの `PaymentEvent` を古い順に流し直して作り直す。`--confirm` が無いと何もしない。途中で失敗したら全部元に戻る。worker を止めてから実行する
 - `uv run python manage.py export_event_schema`：`PaymentEvent` の `content` と集約のイベントの JSON スキーマを `tests/schema_compatibility/payment_event/`・`es_event/` に書き出す。過去のイベントを読めなくなる変更（項目の削除・型の変更・必須の項目の追加・enum の値の削除）は書き出さず、テストでも落ちる
 
-#### 投稿者への支払い
+#### 投稿者への支払
 決済の時点で投稿者に送金する形（Stripe の destination charge）では、MyUs が決済の主体になり、全額がいったん MyUs に入る。受け取り口座は `PaymentSeller` にある。
 - 決済のときに、値段から利用料を引いた額が投稿者の口座に送られる。送金は MyUs の残高の取引として `Transfer`（−）で記録する。決済手数料は MyUs が払う
 - 返金は画面に作らず、運営が Stripe のダッシュボードで行う。全体広告のキャンセルだけは、広告主が画面から返金を頼める。そのとき「送金を取り消す」と「利用料を返す」を選ぶ。送金の取り消しは `TransferReversal`（＋）で記録し、その取引の購入を消すので、買った人は有料部分を読めなくなる

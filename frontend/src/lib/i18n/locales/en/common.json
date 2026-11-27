@@ -660,7 +660,6 @@
       "bio": "Bio",
       "createChannel": "Create channel",
       "avatar": "Avatar",
-      "avatarImage": "Avatar",
       "channelName": "Channel name",
       "description": "Description"
     },
@@ -1719,7 +1718,7 @@
       "following": "{{count}} following",
       "channel": "CH",
       "ownerInfo": "Owner info",
-      "email": "Email",
+      "email": "Email address",
       "joined": "Joined",
       "bio": "Bio",
       "channelInfo": "Channel info",
