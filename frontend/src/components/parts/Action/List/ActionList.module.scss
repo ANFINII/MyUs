@@ -2,53 +2,57 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  min-width: 100px;
-  padding: 8px;
-  border: 1px solid rgb(240, 240, 240);
+  min-width: 140px;
+  padding: 5px;
+  border: 1px solid rgb(230, 230, 230);
   border-radius: 10px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   background: rgb(255, 255, 255);
   z-index: 100;
 
   &.s {
-    width: 100px;
+    width: 140px;
   }
 
   &.m {
-    width: 120px;
+    width: 180px;
   }
 
   &.l {
-    width: 140px;
+    width: 200px;
   }
 
   .item {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 4px 8px;
-    font-size: 12px;
-    color: rgb(80, 80, 80);
+    gap: 10px;
+    height: 35px;
+    padding: 0 10px;
+    font-size: 14px;
+    text-align: left;
+    color: rgb(50, 50, 50);
     border: none;
-    border-radius: 10px;
+    border-radius: 5px;
     background: none;
     cursor: pointer;
 
     &:hover {
-      background: rgb(230, 240, 255);
+      background: rgb(245, 250, 255);
     }
 
     .icon {
-      color: rgb(20, 100, 250);
+      color: rgb(110, 110, 110);
     }
 
     &.danger {
+      color: rgb(200, 30, 45);
+
       .icon {
-        color: rgb(200, 10, 30);
+        color: rgb(200, 30, 45);
       }
 
       &:hover {
-        background: rgb(255, 235, 235);
+        background: rgb(255, 240, 240);
       }
     }
   }
