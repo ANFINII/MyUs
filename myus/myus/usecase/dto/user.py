@@ -82,7 +82,7 @@ class SettingMypageDTO:
 
 @dataclass(frozen=True, slots=True)
 class SettingCustomDTO:
-    is_advertise: bool
+    is_ad_shown: bool
     bar_color: BarColor
     player_color: PlayerColor
 

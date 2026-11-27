@@ -12,7 +12,7 @@ class UserOut(BaseModel):
     player_color: PlayerColor
     is_active: bool
     is_staff: bool
-    is_video_advertise_off: bool
+    is_video_ad_off: bool
 
 
 class AuthorOut(BaseModel):

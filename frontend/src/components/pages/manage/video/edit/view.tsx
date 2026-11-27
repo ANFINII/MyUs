@@ -37,7 +37,7 @@ interface Props {
 
 export default function ManageVideoEdit(props: Props): React.JSX.Element {
   const { channels, categories, data } = props
-  const { title, content, isAdvertise, isPublished, publishedAt, category } = data
+  const { title, content, isAdShown, isPublished, publishedAt, category } = data
   const categoryUlid = category.ulid
 
   const router = useRouter()
@@ -49,7 +49,7 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
   const [isUploading, setIsUploading] = useState<boolean>(false)
   const [percent, setPercent] = useState<number>(0)
   const [video, setVideo] = useState<File>()
-  const [values, setValues] = useState<VideoUpdateIn>({ title, content, isPublished, publishedAt, isAdvertise, videoUpload: '', categoryUlid })
+  const [values, setValues] = useState<VideoUpdateIn>({ title, content, isPublished, publishedAt, isAdShown, videoUpload: '', categoryUlid })
 
   const isEncodeFailed = data.encodeStatus === EncodeStatus.Failed
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
@@ -64,7 +64,7 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
   const handleMovie = (file: File) => setVideo(file)
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: toDate(publishedAt) })
-  const handleAdvertise = () => setValues({ ...values, isAdvertise: !values.isAdvertise })
+  const handleAdvertise = () => setValues({ ...values, isAdShown: !values.isAdShown })
 
   const handleForm = async () => {
     const { categoryUlid, title, content } = values
@@ -119,8 +119,8 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
           <Textarea label={t('manage.form.content')} name="content" className={style.content} value={values.content} required error={error} onChange={handleText} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" required error={error} onChange={handleFile} />
           {isEncodeFailed && <InputFile label={t('manage.form.video')} accept="video/*" required error={error} onChange={handleMovie} />}
-          <ToggleCard label={t('manage.form.advertise')} isActive={values.isAdvertise || !user.isVideoAdvertiseOff} disable={!user.isVideoAdvertiseOff} onClick={user.isVideoAdvertiseOff ? handleAdvertise : undefined} />
-          {!user.isVideoAdvertiseOff && <PlanHint text={t('manage.form.advertisePlanHint')} />}
+          <ToggleCard label={t('manage.form.advertise')} isActive={values.isAdShown || !user.isVideoAdOff} disable={!user.isVideoAdOff} onClick={user.isVideoAdOff ? handleAdvertise : undefined} />
+          {!user.isVideoAdOff && <PlanHint text={t('manage.form.advertisePlanHint')} />}
         </VStack>
       </form>
     </Main>

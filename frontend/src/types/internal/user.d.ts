@@ -8,7 +8,7 @@ export interface UserMe {
   playerColor: PlayerColor
   isActive: boolean
   isStaff: boolean
-  isVideoAdvertiseOff: boolean
+  isVideoAdOff: boolean
 }
 
 export interface Author {
@@ -154,7 +154,7 @@ export interface NotificationOut {
 }
 
 export interface UserCustom {
-  isAdvertise: boolean
+  isAdShown: boolean
   barColor: BarColor
   playerColor: PlayerColor
 }
@@ -163,7 +163,7 @@ export type UserCustomIn = UserCustom
 
 export interface UserCustomOut {
   plan: string
-  isAdvertise: boolean
+  isAdShown: boolean
   barColor: BarColor
   playerColor: PlayerColor
 }

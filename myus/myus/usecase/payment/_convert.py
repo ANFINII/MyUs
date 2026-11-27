@@ -172,14 +172,14 @@ def get_video_max_size_data(user_id: int) -> Result[int, FatalError]:
 
 
 @Result.shield_exception()
-def get_video_advertise_off_data(user_id: int) -> Result[bool, FatalError]:
+def get_video_ad_off_data(user_id: int) -> Result[bool, FatalError]:
     user_ret = get_user_data(user_id=user_id)
     if user_ret.is_err:
         return Result.err(user_ret.err_value)
 
     user = user_ret.ok_value
     plan = get_plan(user.user_plan.plan) if user is not None else None
-    return Result.ok(plan.is_video_advertise_off if plan is not None else False)
+    return Result.ok(plan.is_video_ad_off if plan is not None else False)
 
 
 @Result.shield_exception()

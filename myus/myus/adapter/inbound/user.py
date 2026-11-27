@@ -63,7 +63,7 @@ class UserAPI:
             player_color=custom.player_color,
             is_active=user.is_active,
             is_staff=user.is_staff,
-            is_video_advertise_off=plan is not None and plan.is_video_advertise_off,
+            is_video_ad_off=plan is not None and plan.is_video_ad_off,
         )
 
         return 200, data

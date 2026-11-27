@@ -33,7 +33,7 @@ def get_user_ads(user_ulid: str) -> Result[list[AdvertiseData], FatalError]:
         return Result.ok([])
 
     plan = get_plan(user.user_plan.plan)
-    max_count = plan.max_advertise if plan is not None else 0
+    max_count = plan.max_ad if plan is not None else 0
     if max_count <= 0:
         return Result.ok([])
 
@@ -72,7 +72,7 @@ def get_global_ads(user_id: int | None, is_video: bool) -> Result[tuple[list[Adv
 
         user = user_ret.ok_value
         plan = get_plan(user.user_plan.plan) if user is not None else None
-        if user is not None and plan is not None and plan.is_hide_global_advertise and not user.custom.is_advertise:
+        if user is not None and plan is not None and plan.is_hide_global_ad and not user.custom.is_ad_shown:
             is_advertise = False
         if user is not None:
             region = prefecture_region(user.profile.country, user.profile.prefecture)

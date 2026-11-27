@@ -144,7 +144,7 @@ def update_custom(user_id: int, input: SettingCustomDTO) -> Result[None, FindErr
         return Result.err(NotFoundError("error.saveFailed"))
 
     custom = UserCustomData(
-        is_advertise=input.is_advertise,
+        is_ad_shown=input.is_ad_shown,
         bar_color=input.bar_color,
         player_color=input.player_color,
     )

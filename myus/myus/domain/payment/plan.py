@@ -11,12 +11,12 @@ GB = 1024 * 1024 * 1024
 class Plan:
     name: str
     prices: list[Money]
-    max_advertise: int
+    max_ad: int
     max_video_size: int
     is_playlist: bool
     is_series: bool
-    is_hide_global_advertise: bool
-    is_video_advertise_off: bool
+    is_hide_global_ad: bool
+    is_video_ad_off: bool
     is_paid_content: bool
     is_long_hires: bool
     is_high_price: bool
@@ -28,12 +28,12 @@ PLANS = [
     Plan(
         name=PlanName.FREE,
         prices=[Money(amount=0, currency=Currency.JPY), Money(amount=0, currency=Currency.USD)],
-        max_advertise=0,
+        max_ad=0,
         max_video_size=5 * GB,
         is_playlist=False,
         is_series=False,
-        is_hide_global_advertise=False,
-        is_video_advertise_off=False,
+        is_hide_global_ad=False,
+        is_video_ad_off=False,
         is_paid_content=False,
         is_long_hires=False,
         is_high_price=False,
@@ -43,12 +43,12 @@ PLANS = [
     Plan(
         name=PlanName.BASIC,
         prices=[Money(amount=550, currency=Currency.JPY), Money(amount=400, currency=Currency.USD)],
-        max_advertise=1,
+        max_ad=1,
         max_video_size=10 * GB,
         is_playlist=True,
         is_series=True,
-        is_hide_global_advertise=False,
-        is_video_advertise_off=False,
+        is_hide_global_ad=False,
+        is_video_ad_off=False,
         is_paid_content=False,
         is_long_hires=False,
         is_high_price=False,
@@ -58,12 +58,12 @@ PLANS = [
     Plan(
         name=PlanName.STANDARD,
         prices=[Money(amount=1100, currency=Currency.JPY), Money(amount=800, currency=Currency.USD)],
-        max_advertise=2,
+        max_ad=2,
         max_video_size=20 * GB,
         is_playlist=True,
         is_series=True,
-        is_hide_global_advertise=True,
-        is_video_advertise_off=True,
+        is_hide_global_ad=True,
+        is_video_ad_off=True,
         is_paid_content=True,
         is_long_hires=False,
         is_high_price=False,
@@ -73,12 +73,12 @@ PLANS = [
     Plan(
         name=PlanName.PREMIUM,
         prices=[Money(amount=1650, currency=Currency.JPY), Money(amount=1200, currency=Currency.USD)],
-        max_advertise=3,
+        max_ad=3,
         max_video_size=30 * GB,
         is_playlist=True,
         is_series=True,
-        is_hide_global_advertise=True,
-        is_video_advertise_off=True,
+        is_hide_global_ad=True,
+        is_video_ad_off=True,
         is_paid_content=True,
         is_long_hires=True,
         is_high_price=True,
@@ -88,12 +88,12 @@ PLANS = [
     Plan(
         name=PlanName.ULTIMATE,
         prices=[Money(amount=3300, currency=Currency.JPY), Money(amount=2400, currency=Currency.USD)],
-        max_advertise=4,
+        max_ad=4,
         max_video_size=30 * GB,
         is_playlist=True,
         is_series=True,
-        is_hide_global_advertise=True,
-        is_video_advertise_off=True,
+        is_hide_global_ad=True,
+        is_video_ad_off=True,
         is_paid_content=True,
         is_long_hires=True,
         is_high_price=True,

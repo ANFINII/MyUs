@@ -54,7 +54,7 @@ class VideoDetailDTO(MediaDetailDTO):
     image: str
     video: str
     convert: str
-    is_advertise: bool
+    is_ad_shown: bool
     comments: list[CommentDTO]
 
 
@@ -119,7 +119,7 @@ class VideoCreateDTO:
     category_ulid: str
     is_published: bool
     published_at: datetime
-    is_advertise: bool
+    is_ad_shown: bool
     title: str
     content: str
     video_upload: str
@@ -215,7 +215,7 @@ class VideoUpdateDTO:
     content: str
     is_published: bool
     published_at: datetime
-    is_advertise: bool
+    is_ad_shown: bool
     video_upload: str
 
 
