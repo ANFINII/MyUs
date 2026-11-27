@@ -14,5 +14,5 @@ class MediaRelation(models.Model):
     class Meta:
         db_table = "media_relation"
         verbose_name_plural = "07 MediaRelation"
-        constraints = [models.UniqueConstraint(fields=["parent_type", "parent_id", "child_type", "child_id"], name="media_relation_uniq")]
-        indexes = [models.Index(fields=["child_type", "child_id"], name="media_relation_child_idx")]
+        constraints = [models.UniqueConstraint(fields=["parent_type", "parent_id", "child_type", "child_id"], name="uq_media_relation_parent_type_parent_id_child_type_child_id")]
+        indexes = [models.Index(fields=["child_type", "child_id"], name="ix_media_relation_child")]

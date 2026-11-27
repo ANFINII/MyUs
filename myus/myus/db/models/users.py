@@ -16,7 +16,7 @@ class SearchTag(models.Model):
     class Meta:
         db_table = "search_tag"
         verbose_name_plural = "08 検索タグ"
-        indexes = [models.Index(fields=["author", "sequence"], name="searchtag_author_seq_idx")]
+        indexes = [models.Index(fields=["author", "sequence"], name="ix_search_tag_author_sequence")]
 
 
 class Follow(models.Model):
@@ -34,9 +34,9 @@ class Follow(models.Model):
         db_table = "follow"
         verbose_name_plural = "10 フォロー"
         indexes = [
-            models.Index(fields=["follower"], name="follower_idx"),
-            models.Index(fields=["following"], name="following_idx"),
+            models.Index(fields=["follower"], name="ix_follow_follower"),
+            models.Index(fields=["following"], name="ix_follow_following"),
         ]
         constraints = [
-            models.UniqueConstraint(fields=["follower", "following"], name="follower_following_uniq"),
+            models.UniqueConstraint(fields=["follower", "following"], name="uq_follow_follower_id_following_id"),
         ]

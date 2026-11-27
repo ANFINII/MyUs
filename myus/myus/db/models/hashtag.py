@@ -26,7 +26,7 @@ class VideoHashtag(models.Model):
     class Meta:
         db_table = "video_hashtag"
         constraints = [
-            models.UniqueConstraint(fields=["video", "hashtag"], name="video_hashtag_uniq"),
+            models.UniqueConstraint(fields=["video", "hashtag"], name="uq_video_hashtag_video_id_hashtag_id"),
         ]
         ordering = ["sequence"]
 
@@ -41,7 +41,7 @@ class AudioHashtag(models.Model):
     class Meta:
         db_table = "audio_hashtag"
         constraints = [
-            models.UniqueConstraint(fields=["audio", "hashtag"], name="audio_hashtag_uniq"),
+            models.UniqueConstraint(fields=["audio", "hashtag"], name="uq_audio_hashtag_audio_id_hashtag_id"),
         ]
         ordering = ["sequence"]
 
@@ -56,7 +56,7 @@ class BlogHashtag(models.Model):
     class Meta:
         db_table = "blog_hashtag"
         constraints = [
-            models.UniqueConstraint(fields=["blog", "hashtag"], name="blog_hashtag_uniq"),
+            models.UniqueConstraint(fields=["blog", "hashtag"], name="uq_blog_hashtag_blog_id_hashtag_id"),
         ]
         ordering = ["sequence"]
 
@@ -71,7 +71,7 @@ class ComicHashtag(models.Model):
     class Meta:
         db_table = "comic_hashtag"
         constraints = [
-            models.UniqueConstraint(fields=["comic", "hashtag"], name="comic_hashtag_uniq"),
+            models.UniqueConstraint(fields=["comic", "hashtag"], name="uq_comic_hashtag_comic_id_hashtag_id"),
         ]
         ordering = ["sequence"]
 
@@ -86,7 +86,7 @@ class PictureHashtag(models.Model):
     class Meta:
         db_table = "picture_hashtag"
         constraints = [
-            models.UniqueConstraint(fields=["picture", "hashtag"], name="picture_hashtag_uniq"),
+            models.UniqueConstraint(fields=["picture", "hashtag"], name="uq_picture_hashtag_picture_id_hashtag_id"),
         ]
         ordering = ["sequence"]
 
@@ -101,6 +101,6 @@ class ChatHashtag(models.Model):
     class Meta:
         db_table = "chat_hashtag"
         constraints = [
-            models.UniqueConstraint(fields=["chat", "hashtag"], name="chat_hashtag_uniq"),
+            models.UniqueConstraint(fields=["chat", "hashtag"], name="uq_chat_hashtag_chat_id_hashtag_id"),
         ]
         ordering = ["sequence"]

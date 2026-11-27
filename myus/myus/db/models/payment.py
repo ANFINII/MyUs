@@ -30,11 +30,11 @@ class PaymentEvent(models.Model):
         db_table = "payment_event"
         verbose_name_plural = "001 PaymentEvent"
         constraints = [
-            models.UniqueConstraint(fields=["provider", "event_id"], name="payment_event_provider_event_id_uniq"),
+            models.UniqueConstraint(fields=["provider", "event_id"], name="uq_payment_event_provider_event_id"),
         ]
         indexes = [
-            models.Index(fields=["external_id", "occurred_at"], name="payment_event_external_idx"),
-            models.Index(fields=["processed_at", "occurred_at"], name="payment_event_processed_idx"),
+            models.Index(fields=["external_id", "occurred_at"], name="ix_payment_event_external"),
+            models.Index(fields=["processed_at", "occurred_at"], name="ix_payment_event_processed"),
         ]
 
 
@@ -53,8 +53,8 @@ class PaymentCustomer(models.Model):
         db_table = "payment_customer"
         verbose_name_plural = "001 PaymentCustomer"
         constraints = [
-            models.UniqueConstraint(fields=["provider", "external_id"], name="payment_customer_provider_external_uniq"),
-            models.UniqueConstraint(fields=["user", "provider"], name="payment_customer_user_provider_uniq"),
+            models.UniqueConstraint(fields=["provider", "external_id"], name="uq_payment_customer_provider_external_id"),
+            models.UniqueConstraint(fields=["user", "provider"], name="uq_payment_customer_user_id_provider"),
         ]
 
 
@@ -74,8 +74,8 @@ class PaymentSeller(models.Model):
         db_table = "payment_seller"
         verbose_name_plural = "001 PaymentSeller"
         constraints = [
-            models.UniqueConstraint(fields=["provider", "external_id"], name="payment_seller_provider_external_uniq"),
-            models.UniqueConstraint(fields=["user", "provider"], name="payment_seller_user_provider_uniq"),
+            models.UniqueConstraint(fields=["provider", "external_id"], name="uq_payment_seller_provider_external_id"),
+            models.UniqueConstraint(fields=["user", "provider"], name="uq_payment_seller_user_id_provider"),
         ]
 
 
@@ -101,10 +101,10 @@ class Subscription(models.Model):
         db_table = "subscription"
         verbose_name_plural = "001 Subscription"
         constraints = [
-            models.UniqueConstraint(fields=["payment_customer", "external_id"], name="subscription_customer_external_uniq"),
+            models.UniqueConstraint(fields=["payment_customer", "external_id"], name="uq_subscription_payment_customer_id_external_id"),
         ]
         indexes = [
-            models.Index(fields=["external_id"], name="subscription_external_idx"),
+            models.Index(fields=["external_id"], name="ix_subscription_external"),
         ]
 
 
@@ -128,11 +128,11 @@ class PaymentTransaction(models.Model):
         db_table = "payment_transaction"
         verbose_name_plural = "001 PaymentTransaction"
         constraints = [
-            models.UniqueConstraint(fields=["payment_customer", "external_id"], name="payment_transaction_customer_external_uniq"),
+            models.UniqueConstraint(fields=["payment_customer", "external_id"], name="uq_payment_transaction_payment_customer_id_external_id"),
         ]
         indexes = [
-            models.Index(fields=["external_id"], name="payment_tx_external_idx"),
-            models.Index(fields=["paid_at"], name="payment_tx_paid_idx"),
+            models.Index(fields=["external_id"], name="ix_payment_tx_external"),
+            models.Index(fields=["paid_at"], name="ix_payment_transaction_paid"),
         ]
 
 
@@ -154,10 +154,10 @@ class PaymentPayout(models.Model):
         db_table = "payment_payout"
         verbose_name_plural = "001 PaymentPayout"
         constraints = [
-            models.UniqueConstraint(fields=["provider", "external_id"], name="payment_payout_provider_external_uniq"),
+            models.UniqueConstraint(fields=["provider", "external_id"], name="uq_payment_payout_provider_external_id"),
         ]
         indexes = [
-            models.Index(fields=["arrives_at"], name="payment_payout_arrival_idx"),
+            models.Index(fields=["arrives_at"], name="ix_payment_payout_arrives"),
         ]
 
 
@@ -181,10 +181,10 @@ class PaymentLedgerEntry(models.Model):
         db_table = "payment_ledger_entry"
         verbose_name_plural = "001 PaymentLedgerEntry"
         constraints = [
-            models.UniqueConstraint(fields=["transaction", "external_id", "entry_type"], name="payment_ledger_transaction_external_type_uniq"),
+            models.UniqueConstraint(fields=["transaction", "external_id", "entry_type"], name="uq_payment_ledger_entry_transaction_id_external_id_entry_type"),
         ]
         indexes = [
-            models.Index(fields=["occurred_at"], name="payment_ledger_occurred_idx"),
+            models.Index(fields=["occurred_at"], name="ix_payment_ledger_occurred"),
         ]
 
 
@@ -205,7 +205,7 @@ class Product(models.Model):
         db_table = "product"
         verbose_name_plural = "001 Product"
         constraints = [
-            models.UniqueConstraint(fields=["type", "object_id"], name="product_type_object_uniq"),
+            models.UniqueConstraint(fields=["type", "object_id"], name="uq_product_type_object_id"),
         ]
 
 
@@ -225,5 +225,5 @@ class Purchase(models.Model):
         db_table = "purchase"
         verbose_name_plural = "001 Purchase"
         constraints = [
-            models.UniqueConstraint(fields=["transaction"], name="purchase_transaction_uniq"),
+            models.UniqueConstraint(fields=["transaction"], name="uq_purchase_transaction_id"),
         ]

@@ -37,8 +37,8 @@ class Video(models.Model, MediaModel):
         db_table = "video"
         verbose_name_plural = "01 Video"
         indexes = [
-            models.Index(fields=["channel", "is_published"], name="video_channel_publish_idx"),
-            models.Index(fields=["is_published", "-created_at"], name="video_publish_created_idx"),
+            models.Index(fields=["channel", "is_published"], name="ix_video_channel_published"),
+            models.Index(fields=["is_published", "-created_at"], name="ix_video_published_created"),
         ]
 
 
@@ -69,8 +69,8 @@ class Audio(models.Model, MediaModel):
         db_table = "audio"
         verbose_name_plural = "02 Audio"
         indexes = [
-            models.Index(fields=["channel", "is_published"], name="audio_channel_publish_idx"),
-            models.Index(fields=["is_published", "-created_at"], name="audio_publish_created_idx"),
+            models.Index(fields=["channel", "is_published"], name="ix_audio_channel_published"),
+            models.Index(fields=["is_published", "-created_at"], name="ix_audio_published_created"),
         ]
 
 
@@ -115,8 +115,8 @@ class Blog(models.Model, MediaModel):
         db_table = "blog"
         verbose_name_plural = "03 Blog"
         indexes = [
-            models.Index(fields=["channel", "is_published"], name="blog_channel_publish_idx"),
-            models.Index(fields=["is_published", "-created_at"], name="blog_publish_created_idx"),
+            models.Index(fields=["channel", "is_published"], name="ix_blog_channel_published"),
+            models.Index(fields=["is_published", "-created_at"], name="ix_blog_published_created"),
         ]
 
 
@@ -143,8 +143,8 @@ class Comic(models.Model, MediaModel):
         db_table = "comic"
         verbose_name_plural = "04 Comic"
         indexes = [
-            models.Index(fields=["channel", "is_published"], name="comic_channel_publish_idx"),
-            models.Index(fields=["is_published", "-created_at"], name="comic_publish_created_idx"),
+            models.Index(fields=["channel", "is_published"], name="ix_comic_channel_published"),
+            models.Index(fields=["is_published", "-created_at"], name="ix_comic_published_created"),
         ]
 
 
@@ -159,7 +159,7 @@ class ComicPage(models.Model):
         db_table = "comic_page"
         verbose_name_plural = "04 ComicPage"
         constraints = [
-            models.UniqueConstraint(fields=["comic", "sequence"], name="lesson_unique")
+            models.UniqueConstraint(fields=["comic", "sequence"], name="uq_comic_page_comic_id_sequence")
         ]
 
 
@@ -186,8 +186,8 @@ class Picture(models.Model, MediaModel):
         db_table = "picture"
         verbose_name_plural = "05 Picture"
         indexes = [
-            models.Index(fields=["channel", "is_published"], name="picture_channel_publish_idx"),
-            models.Index(fields=["is_published", "-created_at"], name="picture_publish_created_idx"),
+            models.Index(fields=["channel", "is_published"], name="ix_picture_channel_published"),
+            models.Index(fields=["is_published", "-created_at"], name="ix_picture_published_created"),
         ]
 
 
@@ -205,7 +205,7 @@ class PictureImage(models.Model):
         db_table = "picture_image"
         verbose_name_plural = "05 PictureImage"
         constraints = [
-            models.UniqueConstraint(fields=["picture", "sequence"], name="picture_image_sequence_uniq"),
+            models.UniqueConstraint(fields=["picture", "sequence"], name="uq_picture_image_picture_id_sequence"),
         ]
 
 
@@ -250,6 +250,6 @@ class Chat(models.Model):
         db_table = "chat"
         verbose_name_plural = "06 Chat"
         indexes = [
-            models.Index(fields=["channel", "is_published"], name="chat_channel_publish_idx"),
-            models.Index(fields=["is_published", "-created_at"], name="chat_publish_created_idx"),
+            models.Index(fields=["channel", "is_published"], name="ix_chat_channel_published"),
+            models.Index(fields=["is_published", "-created_at"], name="ix_chat_published_created"),
         ]
