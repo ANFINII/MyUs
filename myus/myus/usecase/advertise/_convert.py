@@ -2,20 +2,20 @@ from datetime import date, timedelta
 from django.utils import timezone
 from myus.domain.advertise.data import AdvertiseData
 from myus.domain.advertise.interface import AdvertiseInterface
-from myus.domain.advertise.price import ACTIVE_USER_DAYS, advertise_price, advertise_used_days, format_rate, weekly_price
+from myus.domain.advertise.price import ACTIVE_USER_DAYS, ad_price, ad_used_days, format_rate, weekly_price
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.access_log import AccessType
-from myus.utils.enum.advertise import AdsType, AdsFormat
+from myus.utils.enum.advertise import AdType, AdFormat
 from myus.utils.enum.i18n import Currency, Region
 from ..access_log._convert import get_active_user_count_data, save_access_data
 from ..dto.advertise import AdvertisePriceDTO
 
 
 @Result.shield_exception()
-def save_view_count_data(advertise_id: int, view_count: int, ip_address: str) -> Result[int, FatalError]:
+def save_view_count_data(ad_id: int, view_count: int, ip_address: str) -> Result[int, FatalError]:
     repo = injector.get(AdvertiseInterface)
-    access_ret = save_access_data(ip_address, AccessType.ADVERTISE, advertise_id)
+    access_ret = save_access_data(ip_address, AccessType.ADVERTISE, ad_id)
     if access_ret.is_err:
         return Result.err(access_ret.err_value)
 
@@ -23,7 +23,7 @@ def save_view_count_data(advertise_id: int, view_count: int, ip_address: str) ->
     if not is_accessed:
         return Result.ok(view_count)
 
-    read_ret = repo.save_view_count(advertise_id)
+    read_ret = repo.save_view_count(ad_id)
     if read_ret.is_err:
         return Result.err(read_ret.err_value)
 
@@ -32,21 +32,21 @@ def save_view_count_data(advertise_id: int, view_count: int, ip_address: str) ->
 
 
 def is_active(ad: AdvertiseData, today: date) -> bool:
-    if ad.type != AdsType.ONE:
+    if ad.type != AdType.ONE:
         return False
     if ad.ends_on is None:
         return True
     return ad.ends_on >= today
 
 
-def advertise_pace(ad: AdvertiseData, today: date) -> float:
+def ad_pace(ad: AdvertiseData, today: date) -> float:
     weekly = max(ad.price.amount / max(ad.weeks, 1), 1)
-    days = advertise_used_days(ad.weeks, ad.ends_on, today) if ad.ends_on is not None and ad.weeks > 0 else 1
+    days = ad_used_days(ad.weeks, ad.ends_on, today) if ad.ends_on is not None and ad.weeks > 0 else 1
     return ad.impression / (weekly * days)
 
 
 @Result.shield_exception()
-def get_advertise_price_data(weeks: int, format: AdsFormat, regions: list[Region], currency: Currency) -> Result[AdvertisePriceDTO, FatalError]:
+def get_ad_price_data(weeks: int, format: AdFormat, regions: list[Region], currency: Currency) -> Result[AdvertisePriceDTO, FatalError]:
     count_ret = get_active_user_count_data(timezone.now() - timedelta(days=ACTIVE_USER_DAYS))
     if count_ret.is_err:
         return Result.err(count_ret.err_value)
@@ -55,5 +55,5 @@ def get_advertise_price_data(weeks: int, format: AdsFormat, regions: list[Region
     return Result.ok(AdvertisePriceDTO(
         rate=format_rate(format),
         weekly=weekly_price(active_users, regions, currency),
-        price=advertise_price(active_users, weeks, format, regions, currency),
+        price=ad_price(active_users, weeks, format, regions, currency),
     ))

@@ -12,7 +12,7 @@ from ninja import UploadedFile
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
 from django.core.files.uploadedfile import TemporaryUploadedFile
-from .file import advertise_image_path, advertise_video_path, audios_path, avatar_path, comic_path, comic_storage, create_stored_file_source, file_extension, hires_path, image_path, picture_path, picture_storage, private_storage, video_path
+from .file import ad_image_path, ad_video_path, audios_path, avatar_path, comic_path, comic_storage, create_stored_file_source, file_extension, hires_path, image_path, picture_path, picture_storage, private_storage, video_path
 from ..common.logger import log
 from ..common.result import Result, ValidationError
 from ..constants.upload import HIRES_EXTENSIONS, HIRES_FORMATS, HIRES_MAX_SIZE, IMAGE_EXTENSIONS, IMAGE_FORMATS, IMAGE_MAX_SIZE, AUDIO_EXTENSIONS, AUDIO_FORMATS, AUDIO_MAX_SIZE, VIDEO_EXTENSIONS, VIDEO_FORMATS, VIDEO_MAX_SIZE, PICTURE_THUMBNAIL_MAX_SIDE, PICTURE_THUMBNAIL_QUALITY, PictureUploadData, UploadRuleData
@@ -172,7 +172,7 @@ def save_upload(file: UploadedFile, upload_type: UploadType, ulid: str) -> str:
         case MediaUpload.VIDEO:
             path = video_path(upload_type, ulid, extension)
         case MediaUpload.ADVERTISE:
-            path = advertise_video_path(ulid, extension)
+            path = ad_video_path(ulid, extension)
         case MediaUpload.AUDIO:
             path = audios_path(ulid, extension)
         case MediaUpload.HIRES:
@@ -301,7 +301,7 @@ def image_upload_path(upload_type: ImageUpload, ulid: str, extension: str) -> st
         case ImageUpload.VIDEO | ImageUpload.AUDIO | ImageUpload.BLOG | ImageUpload.COMIC | ImageUpload.PICTURE:
             return image_path(upload_type, ulid, extension)
         case ImageUpload.ADVERTISE:
-            return advertise_image_path(ulid, extension)
+            return ad_image_path(ulid, extension)
         case _:
             assert False, f"未対応のUploadType: {upload_type}"
 

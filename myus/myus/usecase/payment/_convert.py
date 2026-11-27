@@ -36,7 +36,7 @@ from myus.domain.user.data import UserAllData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, CommandError, FatalError, ForbiddenError, HistoryError, Result
-from myus.utils.enum.advertise import AdsStatus
+from myus.utils.enum.advertise import AdStatus
 from myus.utils.enum.es import ProjectorName
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.payment import CancelError, LedgerEntryType, PaymentProvider, PaymentStatus, ProductType, SubscriptionStatus
@@ -109,8 +109,8 @@ def apply_payment_event(event: PaymentEventData) -> Result[None, CommandError]:
             ret = save_payout_data(event, payout)
         case PurchasePaidContent() as purchase:
             ret = save_purchase_data(event, purchase)
-        case AdvertisePaidContent() as advertise:
-            ret = save_advertise_paid_data(event, advertise)
+        case AdvertisePaidContent() as ad:
+            ret = save_ad_paid_data(event, ad)
         case _:
             assert_never(event.content)
 
@@ -814,7 +814,7 @@ def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContent) -
 
 
 @Result.shield_exception()
-def save_advertise_paid_data(event: PaymentEventData, paid: AdvertisePaidContent) -> Result[None, FatalError]:
+def save_ad_paid_data(event: PaymentEventData, paid: AdvertisePaidContent) -> Result[None, FatalError]:
     user_ret = get_user_data(ulid=paid.user_ulid)
     if user_ret.is_err:
         return Result.err(user_ret.err_value)
@@ -874,13 +874,13 @@ def save_advertise_paid_data(event: PaymentEventData, paid: AdvertisePaidContent
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    if obj.status == AdsStatus.ACTIVE:
+    if obj.status == AdStatus.ACTIVE:
         return Result.ok(None)
 
     period = localdate(paid.balance.occurred_at) + timedelta(days=obj.weeks * 7 - 1)
-    advertise_ret = repo.bulk_save([replace(obj, transaction_id=payment_transaction.id, status=AdsStatus.ACTIVE, ends_on=period)])
-    if advertise_ret.is_err:
-        return Result.err(advertise_ret.err_value)
+    ad_ret = repo.bulk_save([replace(obj, transaction_id=payment_transaction.id, status=AdStatus.ACTIVE, ends_on=period)])
+    if ad_ret.is_err:
+        return Result.err(ad_ret.err_value)
 
     log.info("recorded", external_id=event.external_id, amount=paid.balance.amount, advertise_ulid=paid.advertise_ulid)
     return Result.ok(None)

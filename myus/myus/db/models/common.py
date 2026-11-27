@@ -1,7 +1,7 @@
 from django_ulid.models import ulid
 from django.db import models
-from myus.utils.constants.choice import ADS_TYPE_CHOICES, ADS_STATUS_CHOICES, ADS_FORMAT_CHOICES, CURRENCY_CHOICES
-from myus.utils.functions.file import advertise_image_upload, advertise_video_upload
+from myus.utils.constants.choice import AD_TYPE_CHOICES, AD_STATUS_CHOICES, AD_FORMAT_CHOICES, CURRENCY_CHOICES
+from myus.utils.functions.file import ad_image_upload, ad_video_upload
 from .master import Category
 from .user import User
 
@@ -49,13 +49,13 @@ class Advertise(models.Model):
     title          = models.CharField(max_length=100)
     url            = models.URLField(max_length=500)
     content        = models.TextField()
-    image          = models.ImageField(upload_to=advertise_image_upload, max_length=255, blank=True)
-    video          = models.FileField(upload_to=advertise_video_upload, max_length=255, blank=True)
+    image          = models.ImageField(upload_to=ad_image_upload, max_length=255, blank=True)
+    video          = models.FileField(upload_to=ad_video_upload, max_length=255, blank=True)
     view_count     = models.IntegerField(default=0)
     impression     = models.IntegerField()
-    type           = models.CharField(choices=ADS_TYPE_CHOICES, max_length=3)
-    status         = models.CharField(choices=ADS_STATUS_CHOICES, max_length=10)
-    format         = models.CharField(choices=ADS_FORMAT_CHOICES, max_length=10)
+    type           = models.CharField(choices=AD_TYPE_CHOICES, max_length=3)
+    status         = models.CharField(choices=AD_STATUS_CHOICES, max_length=10)
+    format         = models.CharField(choices=AD_FORMAT_CHOICES, max_length=10)
     weeks          = models.IntegerField()
     price          = models.IntegerField()
     currency       = models.CharField(choices=CURRENCY_CHOICES, max_length=3)

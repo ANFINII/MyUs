@@ -2,30 +2,30 @@ from dataclasses import replace
 from datetime import datetime
 from ninja import UploadedFile
 from myus.domain.advertise.data import AdvertiseData
-from myus.domain.advertise.interface import ADS_PAGE_SIZE, AdvertiseInterface, FilterOption, PageOption, SortOption
-from myus.domain.advertise.price import advertise_format, format_rate, regions_price
-from myus.domain.advertise.validation import ADS_VIDEO_MAX_SECONDS, ADS_WEEKS
+from myus.domain.advertise.interface import AD_PAGE_SIZE, AdvertiseInterface, FilterOption, PageOption, SortOption
+from myus.domain.advertise.price import ad_format, format_rate, regions_price
+from myus.domain.advertise.validation import AD_VIDEO_MAX_SECONDS, AD_WEEKS
 from myus.domain.payment.data import Money
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, InputError, NotFoundError, Result, ValidationError
-from myus.utils.enum.advertise import AdsType, AdsStatus, AdsFormat
+from myus.utils.enum.advertise import AdType, AdStatus, AdFormat
 from myus.utils.enum.i18n import Region
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.map import country_currency
 from myus.utils.functions.media import probe_duration, probe_upload, save_upload, validate_uploads
 from myus.utils.functions.validation import has_url
-from ...advertise._convert import get_advertise_price_data
+from ...advertise._convert import get_ad_price_data
 from ...dto.advertise import AdvertiseCreateDTO, AdvertisePriceDTO, AdvertiseUpdateDTO
 from ...user.core import get_user_data
 
 
-ADS_PERSONAL_LIMIT = 5
+AD_PERSONAL_LIMIT = 5
 
 
 @Result.shield_exception()
-def get_manage_advertises(user_id: int, search: str, page: PageOption = PageOption(limit=ADS_PAGE_SIZE)) -> Result[tuple[list[AdvertiseData], int], FatalError]:
+def get_manage_ads(user_id: int, search: str, page: PageOption = PageOption(limit=AD_PAGE_SIZE)) -> Result[tuple[list[AdvertiseData], int], FatalError]:
     repo = injector.get(AdvertiseInterface)
     filter = FilterOption(search=search, owner_id=user_id)
     total_ret = repo.count(filter)
@@ -52,7 +52,7 @@ def get_manage_advertises(user_id: int, search: str, page: PageOption = PageOpti
 
 
 @Result.shield_exception()
-def get_manage_advertise(user_id: int, ulid: str) -> Result[AdvertiseData, FindError]:
+def get_manage_ad(user_id: int, ulid: str) -> Result[AdvertiseData, FindError]:
     repo = injector.get(AdvertiseInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid, owner_id=user_id), SortOption(), PageOption())
     if ids_ret.is_err:
@@ -76,14 +76,14 @@ def get_manage_advertise(user_id: int, ulid: str) -> Result[AdvertiseData, FindE
 
 
 @Result.shield_exception()
-def create_manage_advertise(user_id: int, input: AdvertiseCreateDTO, image: UploadedFile, video: UploadedFile | None) -> Result[AdvertiseData, InputError]:
+def create_manage_ad(user_id: int, input: AdvertiseCreateDTO, image: UploadedFile, video: UploadedFile | None) -> Result[AdvertiseData, InputError]:
     if has_url(input.url):
         return Result.err(ValidationError("error.urlInvalid"))
 
-    if input.type == AdsType.ONE and input.ends_on is None:
+    if input.type == AdType.ONE and input.ends_on is None:
         return Result.err(ValidationError("error.periodRequired"))
 
-    if input.type == AdsType.ALL and input.weeks not in ADS_WEEKS:
+    if input.type == AdType.ALL and input.weeks not in AD_WEEKS:
         return Result.err(ValidationError("error.advertiseWeeks"))
 
     upload_ret = validate_uploads([(image, ImageUpload.ADVERTISE), (video, MediaUpload.ADVERTISE)])
@@ -91,18 +91,18 @@ def create_manage_advertise(user_id: int, input: AdvertiseCreateDTO, image: Uplo
         return Result.err(upload_ret.err_value)
 
     duration = probe_upload(video, probe_duration) if video is not None else 0.0
-    if video is not None and not 0 < duration <= ADS_VIDEO_MAX_SECONDS:
+    if video is not None and not 0 < duration <= AD_VIDEO_MAX_SECONDS:
         log.info("video too long", user_id=user_id, duration=duration)
         return Result.err(ValidationError("error.advertiseVideoLength"))
 
     repo = injector.get(AdvertiseInterface)
-    if input.type == AdsType.ONE:
-        count_ret = repo.count(FilterOption(owner_id=user_id, advertise_type=AdsType.ONE))
+    if input.type == AdType.ONE:
+        count_ret = repo.count(FilterOption(owner_id=user_id, advertise_type=AdType.ONE))
         if count_ret.is_err:
             return Result.err(count_ret.err_value)
 
         count = count_ret.ok_value
-        if count >= ADS_PERSONAL_LIMIT:
+        if count >= AD_PERSONAL_LIMIT:
             log.error("limit exceeded", user_id=user_id, count=count)
             return Result.err(ValidationError("error.createFailed"))
 
@@ -115,17 +115,17 @@ def create_manage_advertise(user_id: int, input: AdvertiseCreateDTO, image: Uplo
         log.error("not found", user_id=user_id)
         return Result.err(NotFoundError("error.createFailed"))
 
-    is_all = input.type == AdsType.ALL
+    is_all = input.type == AdType.ALL
     currency = country_currency(user.profile.country)
-    format = advertise_format(duration)
+    format = ad_format(duration)
     price = Money(amount=0, currency=currency)
     if is_all:
-        price_ret = get_advertise_price_data(input.weeks, format, input.regions, currency)
+        price_ret = get_ad_price_data(input.weeks, format, input.regions, currency)
         if price_ret.is_err:
             return Result.err(price_ret.err_value)
 
-        advertise_price = price_ret.ok_value
-        price = advertise_price.price
+        ad_price = price_ret.ok_value
+        price = ad_price.price
 
     new_data = AdvertiseData(
         id=0,
@@ -142,7 +142,7 @@ def create_manage_advertise(user_id: int, input: AdvertiseCreateDTO, image: Uplo
         weeks=input.weeks if is_all else 0,
         price=price,
         type=input.type,
-        status=AdsStatus.PENDING if is_all else AdsStatus.ACTIVE,
+        status=AdStatus.PENDING if is_all else AdStatus.ACTIVE,
         format=format,
         is_published=input.is_published,
         ends_on=None if is_all else input.ends_on,
@@ -167,7 +167,7 @@ def create_manage_advertise(user_id: int, input: AdvertiseCreateDTO, image: Uplo
 
 
 @Result.shield_exception()
-def update_manage_advertise(user_id: int, ulid: str, input: AdvertiseUpdateDTO, image: UploadedFile | None, video: UploadedFile | None) -> Result[None, InputError]:
+def update_manage_ad(user_id: int, ulid: str, input: AdvertiseUpdateDTO, image: UploadedFile | None, video: UploadedFile | None) -> Result[None, InputError]:
     if has_url(input.url):
         return Result.err(ValidationError("error.urlInvalid"))
 
@@ -191,21 +191,21 @@ def update_manage_advertise(user_id: int, ulid: str, input: AdvertiseUpdateDTO, 
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    if obj.type == AdsType.ONE and input.ends_on is None:
+    if obj.type == AdType.ONE and input.ends_on is None:
         return Result.err(ValidationError("error.periodRequired"))
 
     duration = probe_upload(video, probe_duration) if video is not None else 0.0
-    if video is not None and not 0 < duration <= ADS_VIDEO_MAX_SECONDS:
+    if video is not None and not 0 < duration <= AD_VIDEO_MAX_SECONDS:
         log.info("video too long", ulid=ulid, duration=duration)
         return Result.err(ValidationError("error.advertiseVideoLength"))
 
-    format = advertise_format(duration) if video is not None else obj.format
-    if obj.type == AdsType.ALL and obj.status == AdsStatus.ACTIVE and format_rate(format) > format_rate(obj.format):
+    format = ad_format(duration) if video is not None else obj.format
+    if obj.type == AdType.ALL and obj.status == AdStatus.ACTIVE and format_rate(format) > format_rate(obj.format):
         log.info("format exceeded", ulid=ulid, format=format.value, paid_format=obj.format.value)
         return Result.err(ValidationError("error.advertiseFormatExceeded"))
 
     currency = obj.price.currency
-    if obj.type == AdsType.ALL and obj.status == AdsStatus.ACTIVE and regions_price(input.regions, currency).amount > regions_price(obj.regions, currency).amount:
+    if obj.type == AdType.ALL and obj.status == AdStatus.ACTIVE and regions_price(input.regions, currency).amount > regions_price(obj.regions, currency).amount:
         log.info("regions exceeded", ulid=ulid, regions=[r.value for r in input.regions], paid_regions=[r.value for r in obj.regions])
         return Result.err(ValidationError("error.advertiseRegionsExceeded"))
 
@@ -219,13 +219,13 @@ def update_manage_advertise(user_id: int, ulid: str, input: AdvertiseUpdateDTO, 
         return Result.err(NotFoundError("error.saveFailed"))
 
     price = obj.price
-    if obj.type == AdsType.ALL and obj.status == AdsStatus.PENDING:
-        price_ret = get_advertise_price_data(obj.weeks, format, input.regions, currency)
+    if obj.type == AdType.ALL and obj.status == AdStatus.PENDING:
+        price_ret = get_ad_price_data(obj.weeks, format, input.regions, currency)
         if price_ret.is_err:
             return Result.err(price_ret.err_value)
 
-        advertise_price = price_ret.ok_value
-        price = advertise_price.price
+        ad_price = price_ret.ok_value
+        price = ad_price.price
 
     update_data = replace(obj,
         title=input.title,
@@ -233,9 +233,9 @@ def update_manage_advertise(user_id: int, ulid: str, input: AdvertiseUpdateDTO, 
         content=input.content,
         format=format,
         price=price,
-        regions=input.regions if obj.type == AdsType.ALL else [],
+        regions=input.regions if obj.type == AdType.ALL else [],
         is_published=input.is_published,
-        ends_on=input.ends_on if obj.type == AdsType.ONE else obj.ends_on,
+        ends_on=input.ends_on if obj.type == AdType.ONE else obj.ends_on,
     )
     if image is not None:
         update_data = replace(update_data, image=save_upload(image, ImageUpload.ADVERTISE, user.user.ulid))
@@ -250,7 +250,7 @@ def update_manage_advertise(user_id: int, ulid: str, input: AdvertiseUpdateDTO, 
 
 
 @Result.shield_exception()
-def delete_manage_advertise(user_id: int, ulids: list[str]) -> Result[None, FindError]:
+def delete_manage_ad(user_id: int, ulids: list[str]) -> Result[None, FindError]:
     repo = injector.get(AdvertiseInterface)
     ids_ret = repo.get_ids(FilterOption(ulids=ulids, owner_id=user_id), SortOption(), PageOption())
     if ids_ret.is_err:
@@ -269,8 +269,8 @@ def delete_manage_advertise(user_id: int, ulids: list[str]) -> Result[None, Find
 
 
 @Result.shield_exception()
-def get_manage_advertise_price(user_id: int, weeks: int, format: AdsFormat, regions: list[Region]) -> Result[AdvertisePriceDTO, InputError]:
-    if weeks not in ADS_WEEKS:
+def get_manage_ad_price(user_id: int, weeks: int, format: AdFormat, regions: list[Region]) -> Result[AdvertisePriceDTO, InputError]:
+    if weeks not in AD_WEEKS:
         return Result.err(ValidationError("error.advertiseWeeks"))
 
     if len(regions) == 0:
@@ -286,9 +286,9 @@ def get_manage_advertise_price(user_id: int, weeks: int, format: AdsFormat, regi
         return Result.err(NotFoundError("error.userNotFound"))
 
     currency = country_currency(user.profile.country)
-    price_ret = get_advertise_price_data(weeks, format, regions, currency)
+    price_ret = get_ad_price_data(weeks, format, regions, currency)
     if price_ret.is_err:
         return Result.err(price_ret.err_value)
 
-    advertise_price = price_ret.ok_value
-    return Result.ok(advertise_price)
+    ad_price = price_ret.ok_value
+    return Result.ok(ad_price)

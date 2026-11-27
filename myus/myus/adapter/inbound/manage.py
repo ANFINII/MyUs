@@ -1,11 +1,11 @@
 from typing import assert_never
 from ninja import File, Form, Router, UploadedFile
 from django.http import HttpRequest
-from myus.domain.advertise.interface import ADS_PAGE_SIZE, PageOption
+from myus.domain.advertise.interface import AD_PAGE_SIZE, PageOption
 from myus.domain.media.common import MEDIA_PAGE_SIZE
 from myus.usecase.dto.advertise import AdvertiseCreateDTO, AdvertiseUpdateDTO
 from myus.usecase.dto.media import VideoUpdateDTO, AudioUpdateDTO, BlogUpdateDTO, ComicUpdateDTO, PictureUpdateDTO, ChatUpdateDTO
-from myus.usecase.manage.advertise.core import get_manage_advertises, get_manage_advertise, create_manage_advertise, update_manage_advertise, delete_manage_advertise
+from myus.usecase.manage.advertise.core import get_manage_ads, get_manage_ad, create_manage_ad, update_manage_ad, delete_manage_ad
 from myus.usecase.manage.media.core import (
     get_manage_videos, get_manage_video, update_manage_video, delete_manage_video,
     get_manage_audios, get_manage_audio, update_manage_audio, delete_manage_audio, update_manage_hires, delete_manage_hires,
@@ -16,7 +16,7 @@ from myus.usecase.manage.media.core import (
 )
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
-from .advertise import convert_advertises
+from .advertise import convert_ads
 from .auth import auth_check
 from .media import convert_videos, convert_audios, convert_hires, convert_blogs, convert_product, convert_comics, convert_pictures, convert_chats
 from .schema.advertise import AdvertiseIn, AdvertiseListOut, AdvertiseOut, AdvertiseUpdateIn
@@ -769,7 +769,7 @@ class ManageAdvertiseAPI:
 
     @staticmethod
     @router.get("", response={200: AdvertiseListOut, 400: ErrorOut, 500: ErrorOut})
-    def list(request: HttpRequest, search: str = "", limit: Limit = ADS_PAGE_SIZE, offset: Offset = 0):
+    def list(request: HttpRequest, search: str = "", limit: Limit = AD_PAGE_SIZE, offset: Offset = 0):
         log.info("request", search=search, limit=limit, offset=offset)
 
         user_id_ret = auth_check(request)
@@ -780,12 +780,12 @@ class ManageAdvertiseAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        advertises_ret = get_manage_advertises(user_id, search, PageOption(limit=limit, offset=offset))
-        if advertises_ret.is_err:
+        ads_ret = get_manage_ads(user_id, search, PageOption(limit=limit, offset=offset))
+        if ads_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        objs, total = advertises_ret.ok_value
-        return 200, AdvertiseListOut(total=total, is_advertise=True, items=convert_advertises(objs, {}))
+        objs, total = ads_ret.ok_value
+        return 200, AdvertiseListOut(total=total, is_advertise=True, items=convert_ads(objs, {}))
 
     @staticmethod
     @router.get("/{ulid}", response={200: AdvertiseOut, 400: ErrorOut, 500: ErrorOut})
@@ -800,19 +800,19 @@ class ManageAdvertiseAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        advertise_ret = get_manage_advertise(user_id, ulid)
-        if advertise_ret.is_err:
-            message = advertise_ret.err_value.message
-            match advertise_ret.err_value:
+        ad_ret = get_manage_ad(user_id, ulid)
+        if ad_ret.is_err:
+            message = ad_ret.err_value.message
+            match ad_ret.err_value:
                 case NotFoundError():
                     return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case FatalError():
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:
-                    assert_never(advertise_ret.err_value)
+                    assert_never(ad_ret.err_value)
 
-        advertise = advertise_ret.ok_value
-        return 200, convert_advertises([advertise], {})[0]
+        ad = ad_ret.ok_value
+        return 200, convert_ads([ad], {})[0]
 
     @staticmethod
     @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
@@ -828,7 +828,7 @@ class ManageAdvertiseAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = AdvertiseCreateDTO(**input.model_dump())
-        create_ret = create_manage_advertise(user_id, dto, image, video)
+        create_ret = create_manage_ad(user_id, dto, image, video)
         if create_ret.is_err:
             message = create_ret.err_value.message
             match create_ret.err_value:
@@ -841,8 +841,8 @@ class ManageAdvertiseAPI:
                 case _:
                     assert_never(create_ret.err_value)
 
-        advertise = create_ret.ok_value
-        return 200, MediaCreateOut(ulid=advertise.ulid)
+        ad = create_ret.ok_value
+        return 200, MediaCreateOut(ulid=ad.ulid)
 
     @staticmethod
     @router.put("/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
@@ -858,7 +858,7 @@ class ManageAdvertiseAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = AdvertiseUpdateDTO(**input.model_dump())
-        update_ret = update_manage_advertise(user_id, ulid, dto, image, video)
+        update_ret = update_manage_ad(user_id, ulid, dto, image, video)
         if update_ret.is_err:
             message = update_ret.err_value.message
             match update_ret.err_value:
@@ -886,7 +886,7 @@ class ManageAdvertiseAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        delete_ret = delete_manage_advertise(user_id, input.ulids)
+        delete_ret = delete_manage_ad(user_id, input.ulids)
         if delete_ret.is_err:
             message = delete_ret.err_value.message
             match delete_ret.err_value:

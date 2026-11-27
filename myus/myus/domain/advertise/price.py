@@ -1,13 +1,13 @@
 from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import assert_never
-from myus.utils.enum.advertise import AdsFormat
+from myus.utils.enum.advertise import AdFormat
 from myus.utils.enum.i18n import Currency, Region
 from ..payment.data import Money
 
 
 ACTIVE_USER_DAYS = 30
-ADS_CANCEL_DAYS = 3
+AD_CANCEL_DAYS = 3
 
 
 @dataclass(frozen=True, slots=True)
@@ -23,17 +23,17 @@ PRICE_TIERS = [
 ]
 
 
-def advertise_format(duration: float) -> AdsFormat:
+def ad_format(duration: float) -> AdFormat:
     if duration <= 0:
-        return AdsFormat.IMAGE
-    return AdsFormat.VIDEO
+        return AdFormat.IMAGE
+    return AdFormat.VIDEO
 
 
-def format_rate(format: AdsFormat) -> int:
+def format_rate(format: AdFormat) -> int:
     match format:
-        case AdsFormat.IMAGE:
+        case AdFormat.IMAGE:
             return 100
-        case AdsFormat.VIDEO:
+        case AdFormat.VIDEO:
             return 200
         case _:
             assert_never(format)
@@ -66,16 +66,16 @@ def weekly_price(active_users: int, regions: list[Region], currency: Currency) -
     return Money(amount=regions_money.amount * tier_rate(active_users), currency=currency)
 
 
-def advertise_price(active_users: int, weeks: int, format: AdsFormat, regions: list[Region], currency: Currency) -> Money:
+def ad_price(active_users: int, weeks: int, format: AdFormat, regions: list[Region], currency: Currency) -> Money:
     weekly = weekly_price(active_users, regions, currency)
     return Money(amount=weekly.amount * weeks * format_rate(format) // 100, currency=currency)
 
 
-def advertise_used_days(weeks: int, period: date, today: date) -> int:
+def ad_used_days(weeks: int, period: date, today: date) -> int:
     start = period - timedelta(days=weeks * 7 - 1)
     return max((today - start).days + 1, 1)
 
 
-def advertise_refund(price: Money, weeks: int, used_days: int) -> Money:
+def ad_refund(price: Money, weeks: int, used_days: int) -> Money:
     days = weeks * 7
     return Money(amount=price.amount * max(days - used_days, 0) // days, currency=price.currency)

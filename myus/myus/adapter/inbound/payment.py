@@ -3,11 +3,11 @@ from typing import assert_never
 from ninja import Query, Router
 from django.http import HttpRequest
 from myus.domain.payment.provider.data import CancelFailedData, CancelSuccessData, CheckoutCreatedData, CheckoutFailedData, PaymentMethodSessionCreatedData, PaymentMethodSessionFailedData, PlanChangeFailedData, PlanChangeSuccessData, RefundFailedData, RefundSuccessData, RevokeFailedData, RevokeSuccessData, SellerOnboardCreatedData, SellerOnboardFailedData, WebhookVerifiedData, WebhookVerifyFailedData
-from myus.usecase.manage.advertise.core import get_manage_advertise_price
-from myus.usecase.payment.core import cancel_advertise, cancel_subscription, change_plan, create_advertise_checkout, create_checkout, create_payment_method_session, create_product_checkout, get_plan_prices, get_seller, get_subscription, onboard_seller, receive_payment_event, revoke_cancellation, verify_webhook
+from myus.usecase.manage.advertise.core import get_manage_ad_price
+from myus.usecase.payment.core import cancel_ad, cancel_subscription, change_plan, create_ad_checkout, create_checkout, create_payment_method_session, create_product_checkout, get_plan_prices, get_seller, get_subscription, onboard_seller, receive_payment_event, revoke_cancellation, verify_webhook
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
-from myus.utils.enum.advertise import AdsFormat
+from myus.utils.enum.advertise import AdFormat
 from myus.utils.enum.i18n import Region
 from myus.utils.enum.payment import PaymentProvider, RefundError, SubscriptionStatus, WebhookVerifyError
 from .auth import auth_check
@@ -139,7 +139,7 @@ class PaymentAPI:
 
     @staticmethod
     @router.get("/advertise/price", response={200: AdvertisePriceOut, 400: ErrorOut, 500: ErrorOut})
-    def advertise_price(request: HttpRequest, weeks: int, format: AdsFormat, regions: Query[list[Region]]):
+    def ad_price(request: HttpRequest, weeks: int, format: AdFormat, regions: Query[list[Region]]):
         log.info("request", weeks=weeks, format=format.value, regions=[r.value for r in regions])
 
         user_id_ret = auth_check(request)
@@ -150,7 +150,7 @@ class PaymentAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        price_ret = get_manage_advertise_price(user_id, weeks, format, regions)
+        price_ret = get_manage_ad_price(user_id, weeks, format, regions)
         if price_ret.is_err:
             message = price_ret.err_value.message
             match price_ret.err_value:
@@ -172,7 +172,7 @@ class PaymentAPI:
 
     @staticmethod
     @router.post("/checkout/advertise", response={200: PaymentCheckoutOut, 400: ErrorOut, 500: ErrorOut})
-    def checkout_advertise(request: HttpRequest, input: PaymentAdvertiseCheckoutIn):
+    def checkout_ad(request: HttpRequest, input: PaymentAdvertiseCheckoutIn):
         log.info("request", advertise_ulid=input.advertise_ulid, locale=input.locale.value)
 
         user_id_ret = auth_check(request)
@@ -183,7 +183,7 @@ class PaymentAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        checkout_ret = create_advertise_checkout(user_id, input.advertise_ulid, input.locale)
+        checkout_ret = create_ad_checkout(user_id, input.advertise_ulid, input.locale)
         if checkout_ret.is_err:
             message = checkout_ret.err_value.message
             match checkout_ret.err_value:
@@ -206,7 +206,7 @@ class PaymentAPI:
 
     @staticmethod
     @router.post("/advertise/cancel", response={200: PaymentAdvertiseCancelOut, 400: ErrorOut, 500: ErrorOut})
-    def cancel_advertise(request: HttpRequest, input: PaymentAdvertiseCancelIn):
+    def cancel_ad(request: HttpRequest, input: PaymentAdvertiseCancelIn):
         log.info("request", advertise_ulid=input.advertise_ulid)
 
         user_id_ret = auth_check(request)
@@ -217,7 +217,7 @@ class PaymentAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        cancel_ret = cancel_advertise(user_id, input.advertise_ulid)
+        cancel_ret = cancel_ad(user_id, input.advertise_ulid)
         if cancel_ret.is_err:
             message = cancel_ret.err_value.message
             match cancel_ret.err_value:

@@ -203,4 +203,4 @@ models.UniqueConstraint(fields=["aggregate_type", "aggregate_id", "seq"], name="
 | `hires` | high resolution | どこでも |
 | `tx` | transaction | インデックスの名前だけ |
 | `ledger` | ledger entry | インデックスの名前だけ |
-| `ads` | advertise | モデル `Advertise` とその型・enum の値の名前・URL・保存する値を除くすべて |
+| `ad`・`ads` | advertise | モデル `Advertise` とその型・enum の値の名前・URL・保存する値を除くすべて。1つは `ad`・`Ad`・`AD`、一覧は `ads` |

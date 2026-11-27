@@ -9,7 +9,7 @@ from ._convert import convert_data, marshal_data
 from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
-ADS_FIELDS = ["author_id", "transaction_id", "title", "url", "content", "image", "video", "type", "status", "format", "weeks", "price", "currency", "regions", "ends_on", "is_published", "updated_at"]
+AD_FIELDS = ["author_id", "transaction_id", "title", "url", "content", "image", "video", "type", "status", "format", "weeks", "price", "currency", "regions", "ends_on", "is_published", "updated_at"]
 
 
 def _filter_q_list(filter: FilterOption) -> list[Q]:
@@ -65,7 +65,7 @@ class AdvertiseRepository(AdvertiseInterface):
             return Result.err(FatalError(f"Invalid Data: {errors}"))
 
         models = [marshal_data(o) for o in objs]
-        new_ids = get_save_new_ids(models, ADS_FIELDS)
+        new_ids = get_save_new_ids(models, AD_FIELDS)
 
         return Result.ok(new_ids)
 

@@ -7,22 +7,22 @@ from myus.domain.payment.plan import get_plan
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, NotFoundError, Result
-from myus.utils.enum.advertise import AdsType, AdsStatus
+from myus.utils.enum.advertise import AdType, AdStatus
 from myus.utils.enum.i18n import Region
 from myus.utils.functions.common import create_url
 from myus.utils.functions.map import prefecture_region
 from myus.utils.functions.transaction import atomic_result
-from ._convert import advertise_pace, is_active, save_view_count_data
+from ._convert import ad_pace, is_active, save_view_count_data
 from ..dto.user import AuthorDTO
 from ..user._convert import get_author_map_data
 from ..user.core import get_user_data
 
 
-GLOBAL_ADS_LIMIT = 1
+GLOBAL_AD_LIMIT = 1
 
 
 @Result.shield_exception()
-def get_user_advertises(user_ulid: str) -> Result[list[AdvertiseData], FatalError]:
+def get_user_ads(user_ulid: str) -> Result[list[AdvertiseData], FatalError]:
     user_ret = get_user_data(ulid=user_ulid)
     if user_ret.is_err:
         return Result.err(user_ret.err_value)
@@ -62,7 +62,7 @@ def get_user_advertises(user_ulid: str) -> Result[list[AdvertiseData], FatalErro
 
 
 @Result.shield_exception()
-def get_global_advertises(user_id: int | None, is_video: bool) -> Result[tuple[list[AdvertiseData], dict[int, AuthorDTO], bool], FatalError]:
+def get_global_ads(user_id: int | None, is_video: bool) -> Result[tuple[list[AdvertiseData], dict[int, AuthorDTO], bool], FatalError]:
     is_advertise = True
     region = None
     if user_id is not None:
@@ -79,7 +79,7 @@ def get_global_advertises(user_id: int | None, is_video: bool) -> Result[tuple[l
 
     today = timezone.localdate()
     repo = injector.get(AdvertiseInterface)
-    ids_ret = repo.get_ids(FilterOption(is_published=True, advertise_type=AdsType.ALL, status=AdsStatus.ACTIVE, ends_on=today), SortOption(), PageOption())
+    ids_ret = repo.get_ids(FilterOption(is_published=True, advertise_type=AdType.ALL, status=AdStatus.ACTIVE, ends_on=today), SortOption(), PageOption())
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -95,7 +95,7 @@ def get_global_advertises(user_id: int | None, is_video: bool) -> Result[tuple[l
     targets = [a for a in objs if region in a.regions] if region is not None else [a for a in objs if set(a.regions) == set(Region)]
     if is_video:
         targets = [a for a in targets if a.video != ""]
-    picked = sorted(targets, key=lambda a: (advertise_pace(a, today), random.random()))[:GLOBAL_ADS_LIMIT]
+    picked = sorted(targets, key=lambda a: (ad_pace(a, today), random.random()))[:GLOBAL_AD_LIMIT]
     if is_advertise:
         for a in picked:
             impression_ret = repo.save_impression(a.id)
@@ -111,7 +111,7 @@ def get_global_advertises(user_id: int | None, is_video: bool) -> Result[tuple[l
 
 
 @Result.shield_exception()
-def increment_advertise_read(ulid: str, ip_address: str) -> Result[int, FindError]:
+def increment_ad_read(ulid: str, ip_address: str) -> Result[int, FindError]:
     repo = injector.get(AdvertiseInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid, is_published=True), SortOption(), PageOption())
     if ids_ret.is_err:

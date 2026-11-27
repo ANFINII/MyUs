@@ -14,9 +14,9 @@ from myus.db.models.payment import PaymentEvent, PaymentLedgerEntry, PaymentPayo
 from myus.db.models.user import User, UserPlan
 from myus.domain.payment.event.data import AdvertisePaidContent, BalanceData, PaymentEventContent, PaymentEventData, PaymentFailedContent, PaymentPaidContent, PayoutContent, PurchasePaidContent, RefundContent
 from myus.usecase.payment._convert import PAYMENT_EVENT_MAX_ATTEMPTS
-from myus.usecase.payment.core import cancel_advertise, export_ledger, process_payment_events, receive_payment_event, replay_payment_events, requeue_payment_events
+from myus.usecase.payment.core import cancel_ad, export_ledger, process_payment_events, receive_payment_event, replay_payment_events, requeue_payment_events
 from myus.utils.common.result import FatalError, Result, ValidationError
-from myus.utils.enum.advertise import AdsType, AdsStatus, AdsFormat
+from myus.utils.enum.advertise import AdType, AdStatus, AdFormat
 from myus.utils.enum.i18n import Currency, Region
 from myus.utils.enum.payment import LedgerEntryType, PaymentProvider, PaymentStatus, PayoutStatus, ProductType, SubscriptionStatus, WebhookEventType
 from myus.utils.enum.user import PlanName
@@ -88,11 +88,11 @@ def purchase_paid(user: User, product_code: str) -> PurchasePaidContent:
     )
 
 
-def advertise_paid(user: User, advertise_ulid: str) -> AdvertisePaidContent:
+def ad_paid(user: User, ad_ulid: str) -> AdvertisePaidContent:
     return AdvertisePaidContent(
         customer_id="cus_advertiser",
         user_ulid=user.ulid,
-        advertise_ulid=advertise_ulid,
+        advertise_ulid=ad_ulid,
         receipt_number="",
         balance=balance("txn_a1", 600, 40),
     )
@@ -113,7 +113,7 @@ def make_chat_product(seller: User, period: date | None) -> Product:
     return product
 
 
-def make_advertise(author: User) -> Advertise:
+def make_ad(author: User) -> Advertise:
     created = Advertise.objects.create(
         author=author,
         transaction_id=0,
@@ -121,17 +121,17 @@ def make_advertise(author: User) -> Advertise:
         url="https://example.com",
         content="広告",
         impression=0,
-        type=AdsType.ALL,
-        status=AdsStatus.PENDING,
-        format=AdsFormat.VIDEO,
+        type=AdType.ALL,
+        status=AdStatus.PENDING,
+        format=AdFormat.VIDEO,
         weeks=2,
         price=600,
         currency=Currency.JPY,
         regions=[Region.KANTO.value],
         is_published=True,
     )
-    advertise: Advertise = Advertise.objects.get(id=created.id)
-    return advertise
+    ad: Advertise = Advertise.objects.get(id=created.id)
+    return ad
 
 
 def user_plan(user: User) -> UserPlan:
@@ -498,73 +498,73 @@ def test_refund_deletes_purchase(make_user: Callable[[str], User]) -> None:
 
 
 @pytest.mark.django_db
-def test_advertise_payment_starts_period(make_user: Callable[[str], User]) -> None:
+def test_ad_payment_starts_period(make_user: Callable[[str], User]) -> None:
     user = make_user("alice")
-    advertise = make_advertise(user)
+    ad = make_ad(user)
 
-    assert send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_a1", "evt_1", advertise_paid(user, advertise.ulid))
+    assert send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_a1", "evt_1", ad_paid(user, ad.ulid))
 
-    advertise.refresh_from_db()
-    assert advertise.status == AdsStatus.ACTIVE
-    assert advertise.ends_on == date(2026, 10, 14)
+    ad.refresh_from_db()
+    assert ad.status == AdStatus.ACTIVE
+    assert ad.ends_on == date(2026, 10, 14)
     assert ledger(LedgerEntryType.SALE) == [("txn_a1", 600, 54)]
     assert transaction_status("pi_a1") == PaymentStatus.CAPTURED
 
 
 @pytest.mark.django_db
-def test_advertise_replay_keeps_period(make_user: Callable[[str], User]) -> None:
+def test_ad_replay_keeps_period(make_user: Callable[[str], User]) -> None:
     user = make_user("alice")
-    advertise = make_advertise(user)
-    send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_a1", "evt_1", advertise_paid(user, advertise.ulid))
+    ad = make_ad(user)
+    send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_a1", "evt_1", ad_paid(user, ad.ulid))
 
     ret = replay_payment_events()
 
     assert ret.is_ok, ret
-    advertise.refresh_from_db()
-    assert advertise.ends_on == date(2026, 10, 14)
+    ad.refresh_from_db()
+    assert ad.ends_on == date(2026, 10, 14)
     assert ledger(LedgerEntryType.SALE) == [("txn_a1", 600, 54)]
 
 
 @pytest.mark.django_db
-def test_advertise_payment_of_other_user_is_not_applied(make_user: Callable[[str], User]) -> None:
+def test_ad_payment_of_other_user_is_not_applied(make_user: Callable[[str], User]) -> None:
     owner = make_user("bob")
     user = make_user("alice")
-    advertise = make_advertise(owner)
+    ad = make_ad(owner)
 
-    assert send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_a1", "evt_1", advertise_paid(user, advertise.ulid))
+    assert send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_a1", "evt_1", ad_paid(user, ad.ulid))
 
-    advertise.refresh_from_db()
-    assert advertise.status == AdsStatus.PENDING
+    ad.refresh_from_db()
+    assert ad.status == AdStatus.PENDING
     assert payment_event("evt_1").last_error == ""
 
 
 @pytest.mark.django_db
-def test_advertise_cancel_refunds_unused_days(make_user: Callable[[str], User], fake_payment: FakePayment, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_ad_cancel_refunds_unused_days(make_user: Callable[[str], User], fake_payment: FakePayment, monkeypatch: pytest.MonkeyPatch) -> None:
     user = make_user("alice")
-    advertise = make_advertise(user)
-    send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_a1", "evt_1", advertise_paid(user, advertise.ulid))
+    ad = make_ad(user)
+    send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_a1", "evt_1", ad_paid(user, ad.ulid))
     monkeypatch.setattr("myus.usecase.payment.core.localdate", lambda: date(2026, 10, 2))
 
-    ret = cancel_advertise(user.id, advertise.ulid)
+    ret = cancel_ad(user.id, ad.ulid)
 
     assert ret.is_ok, ret
-    advertise.refresh_from_db()
-    assert advertise.status == AdsStatus.CANCELED
+    ad.refresh_from_db()
+    assert ad.status == AdStatus.CANCELED
     assert fake_payment.refunds == [("pi_a1", 514)]
-    assert fake_payment.idempotency_keys == [f"advertise-cancel-{advertise.ulid}"]
+    assert fake_payment.idempotency_keys == [f"advertise-cancel-{ad.ulid}"]
 
 
 @pytest.mark.django_db
-def test_advertise_cancel_after_three_days_is_rejected(make_user: Callable[[str], User], fake_payment: FakePayment, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_ad_cancel_after_three_days_is_rejected(make_user: Callable[[str], User], fake_payment: FakePayment, monkeypatch: pytest.MonkeyPatch) -> None:
     user = make_user("alice")
-    advertise = make_advertise(user)
-    send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_a1", "evt_1", advertise_paid(user, advertise.ulid))
+    ad = make_ad(user)
+    send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_a1", "evt_1", ad_paid(user, ad.ulid))
     monkeypatch.setattr("myus.usecase.payment.core.localdate", lambda: date(2026, 10, 4))
 
-    ret = cancel_advertise(user.id, advertise.ulid)
+    ret = cancel_ad(user.id, ad.ulid)
 
     assert ret.is_err
     assert isinstance(ret.err_value, ValidationError)
-    advertise.refresh_from_db()
-    assert advertise.status == AdsStatus.ACTIVE
+    ad.refresh_from_db()
+    assert ad.status == AdStatus.ACTIVE
     assert fake_payment.refunds == []

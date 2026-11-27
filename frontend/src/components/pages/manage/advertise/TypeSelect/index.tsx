@@ -1,15 +1,15 @@
 import { useTranslation } from 'react-i18next'
 import { Money } from 'types/internal/payment'
-import { AdsType } from 'utils/constants/enum'
+import { AdType } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { formatPrice } from 'utils/functions/price'
 import style from './TypeSelect.module.scss'
 
 interface Props {
-  type: AdsType
+  type: AdType
   weekly?: Money
   isOneLimit?: boolean
-  onChange?: (type: AdsType) => void
+  onChange?: (type: AdType) => void
 }
 
 export default function TypeSelect(props: Props): React.JSX.Element {
@@ -17,28 +17,28 @@ export default function TypeSelect(props: Props): React.JSX.Element {
 
   const { t, i18n } = useTranslation()
 
-  const isOneDisable = isOneLimit || (!onChange && type !== AdsType.One)
-  const isAllDisable = !onChange && type !== AdsType.All
+  const isOneDisable = isOneLimit || (!onChange && type !== AdType.One)
+  const isAllDisable = !onChange && type !== AdType.All
 
   const handleOne = () => {
     if (isOneDisable) return
-    onChange?.(AdsType.One)
+    onChange?.(AdType.One)
   }
 
-  const handleAll = () => onChange?.(AdsType.All)
+  const handleAll = () => onChange?.(AdType.All)
 
   return (
     <div className={style.box}>
       <p className={style.label}>{t('manage.advertise.type')}</p>
       <div className={style.cards}>
-        <div className={cx(style.card, type === AdsType.One && style.active, isOneDisable && style.disable, onChange && style.clickable)} onClick={handleOne}>
+        <div className={cx(style.card, type === AdType.One && style.active, isOneDisable && style.disable, onChange && style.clickable)} onClick={handleOne}>
           <div className={style.header}>
             <span className={style.name}>{t('manage.advertise.one')}</span>
             <span className={style.badge}>{t('manage.advertise.oneBadge')}</span>
           </div>
           <p className={style.description}>{isOneLimit ? t('manage.advertise.oneLimit') : t('manage.advertise.oneDescription')}</p>
         </div>
-        <div className={cx(style.card, type === AdsType.All && style.active, isAllDisable && style.disable, onChange && style.clickable)} onClick={handleAll}>
+        <div className={cx(style.card, type === AdType.All && style.active, isAllDisable && style.disable, onChange && style.clickable)} onClick={handleAll}>
           <div className={style.header}>
             <span className={style.name}>{t('manage.advertise.all')}</span>
             <span className={cx(style.badge, style.paid)}>{t('manage.advertise.allBadge')}</span>

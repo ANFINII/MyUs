@@ -46,11 +46,11 @@ def picture_path(ulid: str, extension: str) -> str:
     return f"pictures/channel_{ulid}/{new_ulid()}{extension}"
 
 
-def advertise_image_path(ulid: str, extension: str) -> str:
+def ad_image_path(ulid: str, extension: str) -> str:
     return f"images/advertise/user_{ulid}/{new_ulid()}{extension}"
 
 
-def advertise_video_path(ulid: str, extension: str) -> str:
+def ad_video_path(ulid: str, extension: str) -> str:
     return f"videos/advertise/user_{ulid}/{new_ulid()}{extension}"
 
 
@@ -92,12 +92,12 @@ def comic_upload(obj: Any, filename: str) -> str:
     return comic_path(str(obj.channel.ulid), file_extension(filename))
 
 
-def advertise_image_upload(obj: Any, filename: str) -> str:
-    return advertise_image_path(str(obj.author.ulid), file_extension(filename))
+def ad_image_upload(obj: Any, filename: str) -> str:
+    return ad_image_path(str(obj.author.ulid), file_extension(filename))
 
 
-def advertise_video_upload(obj: Any, filename: str) -> str:
-    return advertise_video_path(str(obj.author.ulid), file_extension(filename))
+def ad_video_upload(obj: Any, filename: str) -> str:
+    return ad_video_path(str(obj.author.ulid), file_extension(filename))
 
 
 def private_storage() -> Storage:
