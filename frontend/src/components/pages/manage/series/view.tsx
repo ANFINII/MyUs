@@ -14,10 +14,12 @@ import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import { Column } from 'components/parts/DataTable'
+import IconArrow from 'components/parts/Icon/Arrow'
 import Input from 'components/parts/Input'
 import SelectBox from 'components/parts/Input/SelectBox'
+import Link from 'components/parts/Link'
 import Modal from 'components/parts/Modal'
-import style from './Series.module.scss'
+import style from '../Media.module.scss'
 import ManageHeader from '../_container/Header'
 import ManageTable from '../_container/Table'
 
@@ -83,6 +85,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
       header: t('manage.table.title'),
       sortable: true,
       sortValue: (s) => s.title,
+      className: style.title,
       cell: (s) => (
         <a className={style.title_link} onClick={() => handleEdit(s.ulid)}>
           {s.title}
@@ -106,6 +109,18 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
       className: style.normal,
       cellClass: style.number,
       cell: (s) => s.count,
+    },
+    {
+      key: 'detail',
+      header: t('manage.table.detail'),
+      align: 'center',
+      className: style.narrow,
+      cellClass: style.detail,
+      cell: (s) => (
+        <Link href={`/userpage/series/${s.ulid}`} className={style.detail_link}>
+          <IconArrow size="16" type="external" />
+        </Link>
+      ),
     },
   ]
 
