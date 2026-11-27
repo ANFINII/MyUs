@@ -22,6 +22,15 @@ export interface MessageReply extends Message {
   parentUlid: string
 }
 
+export interface MessageLink {
+  ulid: string
+  chatTitle: string
+  text: string
+  isJoinable: boolean
+  createdAt: Date
+  author: Author
+}
+
 export interface MessageCreateIn {
   chatUlid: string
   text: string

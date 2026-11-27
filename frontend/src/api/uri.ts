@@ -90,6 +90,7 @@ export const apiComments = base + '/media/comment'
 export const apiComment = (ulid: string) => base + `/media/comment/${ulid}`
 
 export const apiMessages = base + '/media/message'
+export const apiMessageLinks = base + '/media/message/link'
 export const apiMessage = (ulid: string) => base + `/media/message/${ulid}`
 export const apiMessageReaction = (ulid: string) => base + `/media/message/${ulid}/reaction`
 
