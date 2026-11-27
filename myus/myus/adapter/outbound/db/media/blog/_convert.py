@@ -7,7 +7,6 @@ from myus.domain.media.blog.data import BlogData
 
 def convert_data(obj: Blog) -> BlogData:
     assert hasattr(obj, "like_count"), "like_count is required"
-    category = obj.category
     return BlogData(
         id=obj.id,
         ulid=obj.ulid,
@@ -19,7 +18,7 @@ def convert_data(obj: Blog) -> BlogData:
         view_count=obj.view_count,
         like=obj.like_count,
         is_promotion=obj.is_promotion,
-        category_ulid=category.ulid if category is not None else "",
+        category_ulid=obj.category.ulid,
         is_published=obj.is_published,
         published_at=obj.published_at,
         created_at=obj.created_at,
@@ -39,11 +38,12 @@ def convert_data(obj: Blog) -> BlogData:
     )
 
 
-def marshal_data(data: BlogData) -> Blog:
+def marshal_data(data: BlogData, category_id: int) -> Blog:
     return Blog(
         id=data.id if data.id != 0 else None,
         ulid=data.ulid if data.ulid else ulid.new(),
         channel_id=data.channel.id,
+        category_id=category_id,
         title=data.title,
         content=data.content,
         richtext=data.richtext,

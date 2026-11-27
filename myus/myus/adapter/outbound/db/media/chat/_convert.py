@@ -9,7 +9,6 @@ def convert_data(obj: Chat) -> ChatData:
     assert hasattr(obj, "like_count"), "like_count is required"
     assert hasattr(obj, "thread_total"), "thread_total is required"
     assert hasattr(obj, "joined_total"), "joined_total is required"
-    category = obj.category
     return ChatData(
         id=obj.id,
         ulid=obj.ulid,
@@ -21,7 +20,7 @@ def convert_data(obj: Chat) -> ChatData:
         sale_ends_on=obj.sale_ends_on,
         thread_count=obj.thread_total,
         joined_count=obj.joined_total,
-        category_ulid=category.ulid if category is not None else "",
+        category_ulid=obj.category.ulid,
         is_published=obj.is_published,
         published_at=obj.published_at,
         created_at=obj.created_at,
@@ -41,11 +40,12 @@ def convert_data(obj: Chat) -> ChatData:
     )
 
 
-def marshal_data(data: ChatData) -> Chat:
+def marshal_data(data: ChatData, category_id: int) -> Chat:
     return Chat(
         id=data.id if data.id != 0 else None,
         ulid=data.ulid if data.ulid else ulid.new(),
         channel_id=data.channel.id,
+        category_id=category_id,
         title=data.title,
         content=data.content,
         view_count=data.view_count,

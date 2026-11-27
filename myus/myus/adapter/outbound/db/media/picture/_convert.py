@@ -7,7 +7,6 @@ from myus.domain.media.picture.data import PictureData, PictureImageData
 
 def convert_data(obj: Picture) -> PictureData:
     assert hasattr(obj, "like_count"), "like_count is required"
-    category = obj.category
     return PictureData(
         id=obj.id,
         ulid=obj.ulid,
@@ -17,7 +16,7 @@ def convert_data(obj: Picture) -> PictureData:
         is_commercial=obj.is_commercial,
         view_count=obj.view_count,
         like=obj.like_count,
-        category_ulid=category.ulid if category is not None else "",
+        category_ulid=obj.category.ulid,
         is_published=obj.is_published,
         published_at=obj.published_at,
         created_at=obj.created_at,
@@ -48,11 +47,12 @@ def image_data(obj: PictureImage) -> PictureImageData:
     )
 
 
-def marshal_data(data: PictureData) -> Picture:
+def marshal_data(data: PictureData, category_id: int) -> Picture:
     return Picture(
         id=data.id if data.id != 0 else None,
         ulid=data.ulid if data.ulid else ulid.new(),
         channel_id=data.channel.id,
+        category_id=category_id,
         title=data.title,
         content=data.content,
         image=data.image,

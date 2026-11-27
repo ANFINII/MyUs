@@ -45,6 +45,7 @@ class CategoryRepository(CategoryInterface):
             category_ids = [existing_map[o.ulid] for o in objs if o.ulid in existing_map]
 
         model_class = get_media_model(media_type)
-        model_class.objects.filter(id=media_id).update(category_id=category_ids[0] if len(category_ids) > 0 else None)
+        if len(category_ids) > 0:
+            model_class.objects.filter(id=media_id).update(category_id=category_ids[0])
 
         return Result.ok(category_ids)

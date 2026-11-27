@@ -8,7 +8,6 @@ from myus.utils.enum.media import EncodeStatus
 
 def convert_data(obj: Audio) -> AudioData:
     assert hasattr(obj, "like_count"), "like_count is required"
-    category = obj.category
     return AudioData(
         id=obj.id,
         ulid=obj.ulid,
@@ -21,7 +20,7 @@ def convert_data(obj: Audio) -> AudioData:
         encode_status=EncodeStatus(obj.encode_status),
         view_count=obj.view_count,
         like=obj.like_count,
-        category_ulid=category.ulid if category is not None else "",
+        category_ulid=obj.category.ulid,
         is_published=obj.is_published,
         published_at=obj.published_at,
         created_at=obj.created_at,
@@ -51,11 +50,12 @@ def hires_data(obj: Hires) -> HiresData:
     )
 
 
-def marshal_data(data: AudioData) -> Audio:
+def marshal_data(data: AudioData, category_id: int) -> Audio:
     return Audio(
         id=data.id if data.id != 0 else None,
         ulid=data.ulid if data.ulid else ulid.new(),
         channel_id=data.channel.id,
+        category_id=category_id,
         title=data.title,
         content=data.content,
         lyric=data.lyric,

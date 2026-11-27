@@ -7,7 +7,6 @@ from myus.domain.media.comic.data import ComicData
 
 def convert_data(obj: Comic) -> ComicData:
     assert hasattr(obj, "like_count"), "like_count is required"
-    category = obj.category
     return ComicData(
         id=obj.id,
         ulid=obj.ulid,
@@ -18,7 +17,7 @@ def convert_data(obj: Comic) -> ComicData:
         free_pages=obj.free_pages,
         view_count=obj.view_count,
         like=obj.like_count,
-        category_ulid=category.ulid if category is not None else "",
+        category_ulid=obj.category.ulid,
         is_published=obj.is_published,
         published_at=obj.published_at,
         created_at=obj.created_at,
@@ -38,11 +37,12 @@ def convert_data(obj: Comic) -> ComicData:
     )
 
 
-def marshal_data(data: ComicData) -> Comic:
+def marshal_data(data: ComicData, category_id: int) -> Comic:
     return Comic(
         id=data.id if data.id != 0 else None,
         ulid=data.ulid if data.ulid else ulid.new(),
         channel_id=data.channel.id,
+        category_id=category_id,
         title=data.title,
         content=data.content,
         image=data.image,

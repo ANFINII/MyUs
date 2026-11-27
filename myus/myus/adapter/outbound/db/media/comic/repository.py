@@ -1,6 +1,7 @@
 from django.db import transaction
 from django.db.models import Count, Prefetch, F
 from django.db.models.query import QuerySet
+from myus.db.models.master import Category
 from myus.db.models.media import Comic, ComicPage
 from myus.domain.media.comic.data import ComicData
 from myus.domain.media.comic.interface import ComicInterface
@@ -12,7 +13,7 @@ from ..common import filter_queryset, get_ids_queryset
 from ...common import get_save_new_ids, sort_ids
 
 
-COMIC_FIELDS = ["channel_id", "title", "content", "image", "free_pages", "is_published", "published_at", "updated_at"]
+COMIC_FIELDS = ["channel_id", "category_id", "title", "content", "image", "free_pages", "is_published", "published_at", "updated_at"]
 
 
 class ComicRepository(ComicInterface):
@@ -43,7 +44,8 @@ class ComicRepository(ComicInterface):
         if len(errors) > 0:
             return Result.err(FatalError(f"Invalid Data: {errors}"))
 
-        models = [marshal_data(o) for o in objs]
+        category_ids = dict(Category.objects.filter(ulid__in={o.category_ulid for o in objs}).values_list("ulid", "id"))
+        models = [marshal_data(o, category_ids[o.category_ulid]) for o in objs]
 
         with transaction.atomic():
             new_ids = get_save_new_ids(models, COMIC_FIELDS)
