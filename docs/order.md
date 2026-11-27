@@ -97,6 +97,7 @@ FE の hooks と useState の並びは [frontend.md](frontend.md) の「hooks �
 - メディア: `MediaType` の定義の順。`Video` → `Audio` → `Blog` → `Comic` → `Picture` → `Chat`
 - 定義: 汎用のもの → 一覧 → 詳細。`lib/query/options.ts` などでは `user` を先頭に置く
 - 変換の関数: `convert` 系 → `marshal` 系 → それ以外
+- Interface と Repository のメソッド: `get_ids` → `bulk_get` → `bulk_save` → `bulk_delete` → 判定の `is_liked` など → `count` → 加算の `save_view_count` など
 - import: [backend.md](backend.md) と [frontend.md](frontend.md) の「インポート」に従う
 
 ## 同じ形は近くに
