@@ -1,10 +1,11 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Message } from 'types/internal/message'
+import { getLocale } from 'lib/i18n'
+import { Message, MessageReply } from 'types/internal/message'
 import { ReactionEmoji } from 'utils/constants/enum'
 import { reactionEmojiMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
-import { bottomSpace } from 'utils/functions/media/chat'
+import { bottomSpace, messageElementId } from 'utils/functions/media/chat'
 import { sanitizeHtml } from 'utils/functions/sanitize'
 import { useClickOutside } from 'components/hooks/useClickOutside'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -14,8 +15,8 @@ import ActionButton from 'components/parts/Action/Button'
 import Avatar from 'components/parts/Avatar'
 import AvatarLink from 'components/parts/Avatar/Link'
 import IconChat from 'components/parts/Icon/Chat'
+import IconCopy from 'components/parts/Icon/Copy'
 import IconEdit from 'components/parts/Icon/Edit'
-import IconLink from 'components/parts/Icon/Link'
 import IconSmile from 'components/parts/Icon/Smile'
 import IconTrash from 'components/parts/Icon/Trash'
 import MessageDeleteModal from 'components/widgets/Modal/MessageDelete'
@@ -26,7 +27,8 @@ const REPLY_AUTHOR_MAX = 3
 const POPUP_HEIGHT = 120
 
 interface Props {
-  message: Message
+  message: Message | MessageReply
+  isFocus?: boolean
   isDisabled?: boolean
   onThread?: (message: Message) => void
   onEdit?: (ulid: string, text: string) => void
@@ -35,7 +37,7 @@ interface Props {
 }
 
 export default function MessageItem(props: Props): React.JSX.Element {
-  const { message, isDisabled = false, onThread, onEdit, onDelete, onReaction } = props
+  const { message, isFocus = false, isDisabled = false, onThread, onEdit, onDelete, onReaction } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -55,7 +57,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
   useClickOutside({ actionRef: pickerRef, triggerRef: pickerTriggerRef, isActive: isPicker, onClick: () => setIsPicker(false) })
 
   const chatUlid = String(router.query.ulid ?? '')
-  const threadPath = `/media/chat/${chatUlid}/thread/${message.ulid}`
+  const linkPath = 'parentUlid' in message ? `/media/chat/${chatUlid}/thread/${message.parentUlid}/${message.ulid}` : `/media/chat/${chatUlid}/message/${message.ulid}`
   const isOwner = message.author.ulid === user.ulid
 
   const isPopupUp = (): boolean => !!actionRef.current && bottomSpace(actionRef.current) < POPUP_HEIGHT
@@ -93,12 +95,23 @@ export default function MessageItem(props: Props): React.JSX.Element {
     setIsPicker(false)
   }
 
+  const handleTextClick = (e: MouseEvent<HTMLDivElement>) => {
+    const link = e.target instanceof Element ? e.target.closest('a') : null
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return
+    const url = new URL(link.href)
+    if (url.origin !== window.location.origin) return
+    e.preventDefault()
+    const locale = getLocale(url.pathname)
+    const pathname = locale ? url.pathname.slice(locale.length + 1) || '/' : url.pathname
+    router.push(`${pathname}${url.search}`)
+  }
+
   const handleCopyLink = () => {
-    navigator.clipboard.writeText(router.buildUrl(threadPath))
+    navigator.clipboard.writeText(router.buildUrl(linkPath))
   }
 
   const actionItems = [
-    { icon: <IconLink size="16" />, label: t('action.copy'), onClick: handleCopyLink },
+    { icon: <IconCopy size="16" />, label: t('action.copyUrl'), onClick: handleCopyLink },
     ...(isOwner && !isDisabled
       ? [
           { icon: <IconEdit size="16" />, label: t('action.edit'), onClick: handleEditStart },
@@ -108,7 +121,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
   ]
 
   return (
-    <div className={style.message_item}>
+    <div id={messageElementId(message.ulid)} className={cx(style.message_item, isFocus && style.focus)}>
       <AvatarLink src={message.author.avatar} ulid={message.author.ulid} title={message.author.nickname} />
       <div className={style.message_content}>
         <div className={style.message_meta}>
@@ -120,7 +133,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
             <ChatEditor value={editText} onChange={setEditText} onCancel={handleEditCancel} onSave={handleEditSubmit} />
           </div>
         ) : (
-          <div className={style.message_text} dangerouslySetInnerHTML={{ __html: sanitizeHtml(message.text) }} />
+          <div className={style.message_text} onClick={handleTextClick} dangerouslySetInnerHTML={{ __html: sanitizeHtml(message.text) }} />
         )}
         {!isEdit && message.reactions.length > 0 && (
           <div className={style.message_reaction_row}>

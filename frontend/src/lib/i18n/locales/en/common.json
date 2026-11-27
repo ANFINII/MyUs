@@ -794,7 +794,7 @@
     "save": "Save",
     "update": "Update",
     "add": "Add",
-    "copy": "Copy link",
+    "copyUrl": "Copy URL",
     "reply": "Reply",
     "expand": "Expand",
     "collapse": "Collapse"
