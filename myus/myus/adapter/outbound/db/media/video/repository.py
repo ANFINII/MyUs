@@ -1,6 +1,5 @@
 from django.db.models import Count, F
 from django.db.models.query import QuerySet
-from myus.db.models.master import Category
 from myus.db.models.media import Video
 from myus.domain.media.common import FilterOption, PageOption, SortOption
 from myus.domain.media.video.data import VideoData
@@ -51,8 +50,7 @@ class VideoRepository(VideoInterface):
         if len(errors) > 0:
             return Result.err(FatalError(f"Invalid Data: {errors}"))
 
-        category_ids = dict(Category.objects.filter(ulid__in={o.category_ulid for o in objs}).values_list("ulid", "id"))
-        models = [marshal_data(o, category_ids[o.category_ulid]) for o in objs]
+        models = [marshal_data(o) for o in objs]
         new_ids = get_save_new_ids(models, VIDEO_FIELDS)
 
         return Result.ok(new_ids)

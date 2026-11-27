@@ -1,5 +1,6 @@
 from django_ulid.models import ulid
 from myus.db.models.media import Picture, PictureImage
+from myus.domain.category.data import CategoryData
 from myus.domain.channel.data import ChannelData
 from myus.domain.hashtag.data import HashtagData
 from myus.domain.media.picture.data import PictureData, PictureImageData
@@ -10,7 +11,6 @@ def convert_data(obj: Picture) -> PictureData:
     return PictureData(
         id=obj.id,
         ulid=obj.ulid,
-        category_ulid=obj.category.ulid,
         title=obj.title,
         content=obj.content,
         image=obj.image.name or "",
@@ -32,6 +32,12 @@ def convert_data(obj: Picture) -> PictureData:
             is_default=obj.channel.is_default,
             count=obj.channel.count,
         ),
+        category=CategoryData(
+            id=obj.category.id,
+            ulid=obj.category.ulid,
+            jp_name=obj.category.jp_name,
+            en_name=obj.category.en_name,
+        ),
         images=[image_data(i) for i in obj.images.all()],
         hashtags=[HashtagData(id=t.id, ulid=t.ulid, name=t.name) for t in obj.hashtag.all()],
     )
@@ -47,12 +53,12 @@ def image_data(obj: PictureImage) -> PictureImageData:
     )
 
 
-def marshal_data(data: PictureData, category_id: int) -> Picture:
+def marshal_data(data: PictureData) -> Picture:
     return Picture(
         id=data.id if data.id != 0 else None,
         ulid=data.ulid if data.ulid else ulid.new(),
         channel_id=data.channel.id,
-        category_id=category_id,
+        category_id=data.category.id,
         title=data.title,
         content=data.content,
         image=data.image,

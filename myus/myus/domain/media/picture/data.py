@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from datetime import datetime
+from ...category.data import CategoryData
 from ...channel.data import ChannelData
 from ...hashtag.data import HashtagData
 
@@ -17,7 +18,6 @@ class PictureImageData:
 class PictureData:
     id: int
     ulid: str
-    category_ulid: str
     title: str
     content: str
     image: str
@@ -29,5 +29,6 @@ class PictureData:
     created_at: datetime
     updated_at: datetime
     channel: ChannelData
+    category: CategoryData
     images: list[PictureImageData]
     hashtags: list[HashtagData]

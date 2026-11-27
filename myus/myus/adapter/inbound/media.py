@@ -959,7 +959,7 @@ def convert_videos(objs: list[VideoData]) -> list[VideoOut]:
     data = [
         VideoOut(
             ulid=x.ulid,
-            category_ulid=x.category_ulid,
+            category_ulid=x.category.ulid,
             title=x.title,
             content=x.content,
             image=x.image,
@@ -983,7 +983,7 @@ def convert_audios(objs: list[AudioData]) -> list[AudioOut]:
     data = [
         AudioOut(
             ulid=x.ulid,
-            category_ulid=x.category_ulid,
+            category_ulid=x.category.ulid,
             title=x.title,
             content=x.content,
             lyric=x.lyric,
@@ -1023,7 +1023,7 @@ def convert_blogs(objs: list[BlogData]) -> list[BlogOut]:
     data = [
         BlogOut(
             ulid=x.ulid,
-            category_ulid=x.category_ulid,
+            category_ulid=x.category.ulid,
             title=x.title,
             content=x.content,
             image=x.image,
@@ -1047,7 +1047,7 @@ def convert_comics(objs: list[ComicData]) -> list[ComicOut]:
     data = [
         ComicOut(
             ulid=x.ulid,
-            category_ulid=x.category_ulid,
+            category_ulid=x.category.ulid,
             title=x.title,
             content=x.content,
             image=x.image,
@@ -1070,7 +1070,7 @@ def convert_pictures(objs: list[PictureData]) -> list[PictureOut]:
     data = [
         PictureOut(
             ulid=x.ulid,
-            category_ulid=x.category_ulid,
+            category_ulid=x.category.ulid,
             title=x.title,
             content=x.content,
             image=x.image,
@@ -1097,7 +1097,7 @@ def convert_chats(objs: list[ChatData]) -> list[ChatOut]:
     data = [
         ChatOut(
             ulid=x.ulid,
-            category_ulid=x.category_ulid,
+            category_ulid=x.category.ulid,
             title=x.title,
             content=x.content,
             thread=x.thread_count,

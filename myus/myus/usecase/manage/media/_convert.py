@@ -1,6 +1,5 @@
 from dataclasses import replace
 from datetime import date
-from myus.domain.category.data import CategoryData
 from myus.domain.media.audio.data import AudioData
 from myus.domain.media.audio.interface import AudioInterface
 from myus.domain.media.blog.data import BlogData
@@ -27,9 +26,9 @@ from ...series._convert import delete_series_media_data
 
 
 @Result.shield_exception()
-def save_video_data(data: VideoData, category_data: CategoryData) -> Result[None, FatalError]:
+def save_video_data(data: VideoData) -> Result[None, FatalError]:
     repo = injector.get(VideoInterface)
-    save_ret = repo.bulk_save([replace(data, category_ulid=category_data.ulid)])
+    save_ret = repo.bulk_save([data])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -38,9 +37,9 @@ def save_video_data(data: VideoData, category_data: CategoryData) -> Result[None
 
 
 @Result.shield_exception()
-def save_audio_data(data: AudioData, category_data: CategoryData) -> Result[None, FatalError]:
+def save_audio_data(data: AudioData) -> Result[None, FatalError]:
     repo = injector.get(AudioInterface)
-    save_ret = repo.bulk_save([replace(data, category_ulid=category_data.ulid)])
+    save_ret = repo.bulk_save([data])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -49,9 +48,9 @@ def save_audio_data(data: AudioData, category_data: CategoryData) -> Result[None
 
 
 @Result.shield_exception()
-def save_blog_data(data: BlogData, category_data: CategoryData, product: ProductData | None) -> Result[None, FatalError]:
+def save_blog_data(data: BlogData, product: ProductData | None) -> Result[None, FatalError]:
     repo = injector.get(BlogInterface)
-    save_ret = repo.bulk_save([replace(data, category_ulid=category_data.ulid)])
+    save_ret = repo.bulk_save([data])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -92,9 +91,9 @@ def delete_hires_data(data: AudioData) -> Result[None, FatalError]:
 
 
 @Result.shield_exception()
-def save_comic_data(data: ComicData, category_data: CategoryData, product: ProductData | None) -> Result[None, FatalError]:
+def save_comic_data(data: ComicData, product: ProductData | None) -> Result[None, FatalError]:
     repo = injector.get(ComicInterface)
-    save_ret = repo.bulk_save([replace(data, category_ulid=category_data.ulid)])
+    save_ret = repo.bulk_save([data])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -107,9 +106,9 @@ def save_comic_data(data: ComicData, category_data: CategoryData, product: Produ
 
 
 @Result.shield_exception()
-def save_picture_data(data: PictureData, category_data: CategoryData, product: ProductData | None) -> Result[None, FatalError]:
+def save_picture_data(data: PictureData, product: ProductData | None) -> Result[None, FatalError]:
     repo = injector.get(PictureInterface)
-    save_ret = repo.bulk_save([replace(data, category_ulid=category_data.ulid)])
+    save_ret = repo.bulk_save([data])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -122,9 +121,9 @@ def save_picture_data(data: PictureData, category_data: CategoryData, product: P
 
 
 @Result.shield_exception()
-def save_chat_data(data: ChatData, category_data: CategoryData, product: ProductData | None, extend_period: date | None) -> Result[list[int], FatalError]:
+def save_chat_data(data: ChatData, product: ProductData | None, extend_period: date | None) -> Result[list[int], FatalError]:
     repo = injector.get(ChatInterface)
-    save_ret = repo.bulk_save([replace(data, category_ulid=category_data.ulid)])
+    save_ret = repo.bulk_save([data])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 

@@ -76,10 +76,16 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Re
         return Result.err(advertise_off_ret.err_value)
 
     is_advertise_off = advertise_off_ret.ok_value
+
+    category_data_ret = get_category_data(input.category_ulid)
+    if category_data_ret.is_err:
+        return Result.err(category_data_ret.err_value)
+
+    category_data = category_data_ret.ok_value
+
     new_data = VideoData(
         id=0,
         ulid="",
-        category_ulid="",
         title=input.title,
         content=input.content,
         image=save_upload(image, ImageUpload.VIDEO, channel.ulid),
@@ -94,17 +100,12 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Re
         created_at=datetime.min,
         updated_at=datetime.min,
         channel=channel,
+        category=category_data,
         hashtags=[],
     )
 
     repo = injector.get(VideoInterface)
-    category_data_ret = get_category_data(input.category_ulid)
-    if category_data_ret.is_err:
-        return Result.err(category_data_ret.err_value)
-
-    category_data = category_data_ret.ok_value
-
-    create_ret = atomic_result(lambda: create_video_data(new_data, category_data))
+    create_ret = atomic_result(lambda: create_video_data(new_data))
     if create_ret.is_err:
         return Result.err(create_ret.err_value)
 
@@ -218,10 +219,16 @@ def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, image
         return Result.err(ForbiddenError("error.createFailed"))
 
     audio_path = save_upload(audio, MediaUpload.AUDIO, channel.ulid)
+
+    category_data_ret = get_category_data(input.category_ulid)
+    if category_data_ret.is_err:
+        return Result.err(category_data_ret.err_value)
+
+    category_data = category_data_ret.ok_value
+
     new_data = AudioData(
         id=0,
         ulid="",
-        category_ulid="",
         title=input.title,
         content=input.content,
         lyric=input.lyric,
@@ -236,18 +243,13 @@ def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, image
         created_at=datetime.min,
         updated_at=datetime.min,
         channel=channel,
+        category=category_data,
         hashtags=[],
         hires=None,
     )
 
     repo = injector.get(AudioInterface)
-    category_data_ret = get_category_data(input.category_ulid)
-    if category_data_ret.is_err:
-        return Result.err(category_data_ret.err_value)
-
-    category_data = category_data_ret.ok_value
-
-    create_ret = atomic_result(lambda: create_audio_data(new_data, category_data))
+    create_ret = atomic_result(lambda: create_audio_data(new_data))
     if create_ret.is_err:
         return Result.err(create_ret.err_value)
 
@@ -303,10 +305,15 @@ def create_blog(user_id: int, input: BlogCreateDTO, image: UploadedFile) -> Resu
 
         price = Money(amount=input.price, currency=currency)
 
+    category_data_ret = get_category_data(input.category_ulid)
+    if category_data_ret.is_err:
+        return Result.err(category_data_ret.err_value)
+
+    category_data = category_data_ret.ok_value
+
     new_data = BlogData(
         id=0,
         ulid="",
-        category_ulid="",
         title=input.title,
         content=input.content,
         richtext=input.richtext,
@@ -320,17 +327,12 @@ def create_blog(user_id: int, input: BlogCreateDTO, image: UploadedFile) -> Resu
         created_at=datetime.min,
         updated_at=datetime.min,
         channel=channel,
+        category=category_data,
         hashtags=[],
     )
 
     repo = injector.get(BlogInterface)
-    category_data_ret = get_category_data(input.category_ulid)
-    if category_data_ret.is_err:
-        return Result.err(category_data_ret.err_value)
-
-    category_data = category_data_ret.ok_value
-
-    create_ret = atomic_result(lambda: create_blog_data(new_data, category_data, price))
+    create_ret = atomic_result(lambda: create_blog_data(new_data, price))
     if create_ret.is_err:
         return Result.err(create_ret.err_value)
 
@@ -371,10 +373,15 @@ def create_comic(user_id: int, input: ComicCreateDTO, image: UploadedFile, pages
         log.warning("owner mismatch", channel_ulid=channel.ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.createFailed"))
 
+    category_data_ret = get_category_data(input.category_ulid)
+    if category_data_ret.is_err:
+        return Result.err(category_data_ret.err_value)
+
+    category_data = category_data_ret.ok_value
+
     new_data = ComicData(
         id=0,
         ulid="",
-        category_ulid="",
         title=input.title,
         content=input.content,
         image=save_upload(image, ImageUpload.COMIC, channel.ulid),
@@ -387,17 +394,12 @@ def create_comic(user_id: int, input: ComicCreateDTO, image: UploadedFile, pages
         created_at=datetime.min,
         updated_at=datetime.min,
         channel=channel,
+        category=category_data,
         hashtags=[],
     )
 
     repo = injector.get(ComicInterface)
-    category_data_ret = get_category_data(input.category_ulid)
-    if category_data_ret.is_err:
-        return Result.err(category_data_ret.err_value)
-
-    category_data = category_data_ret.ok_value
-
-    create_ret = atomic_result(lambda: create_comic_data(new_data, category_data))
+    create_ret = atomic_result(lambda: create_comic_data(new_data))
     if create_ret.is_err:
         return Result.err(create_ret.err_value)
 
@@ -440,10 +442,16 @@ def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedF
 
     picture_images = [convert_picture_upload(save_picture_upload(i, channel.ulid)) for i in images]
     thumbnail = save_picture_thumbnail(picture_images[0].image, channel.ulid) if len(picture_images) > 0 else ""
+
+    category_data_ret = get_category_data(input.category_ulid)
+    if category_data_ret.is_err:
+        return Result.err(category_data_ret.err_value)
+
+    category_data = category_data_ret.ok_value
+
     new_data = PictureData(
         id=0,
         ulid="",
-        category_ulid="",
         title=input.title,
         content=input.content,
         image=thumbnail,
@@ -455,18 +463,13 @@ def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedF
         created_at=datetime.min,
         updated_at=datetime.min,
         channel=channel,
+        category=category_data,
         images=picture_images,
         hashtags=[],
     )
 
     repo = injector.get(PictureInterface)
-    category_data_ret = get_category_data(input.category_ulid)
-    if category_data_ret.is_err:
-        return Result.err(category_data_ret.err_value)
-
-    category_data = category_data_ret.ok_value
-
-    create_ret = atomic_result(lambda: create_picture_data(new_data, category_data))
+    create_ret = atomic_result(lambda: create_picture_data(new_data))
     if create_ret.is_err:
         return Result.err(create_ret.err_value)
 
@@ -506,10 +509,15 @@ def create_chat(user_id: int, input: ChatCreateDTO) -> Result[MediaCreateDTO, Wr
     if input.ends_on is not None and timezone.localdate(input.published_at) > input.ends_on:
         return Result.err(ValidationError("error.publishedAtAfterPeriod"))
 
+    category_data_ret = get_category_data(input.category_ulid)
+    if category_data_ret.is_err:
+        return Result.err(category_data_ret.err_value)
+
+    category_data = category_data_ret.ok_value
+
     new_data = ChatData(
         id=0,
         ulid="",
-        category_ulid="",
         title=input.title,
         content=input.content,
         view_count=0,
@@ -523,17 +531,12 @@ def create_chat(user_id: int, input: ChatCreateDTO) -> Result[MediaCreateDTO, Wr
         created_at=datetime.min,
         updated_at=datetime.min,
         channel=channel,
+        category=category_data,
         hashtags=[],
     )
 
     repo = injector.get(ChatInterface)
-    category_data_ret = get_category_data(input.category_ulid)
-    if category_data_ret.is_err:
-        return Result.err(category_data_ret.err_value)
-
-    category_data = category_data_ret.ok_value
-
-    create_ret = atomic_result(lambda: create_chat_data(new_data, category_data))
+    create_ret = atomic_result(lambda: create_chat_data(new_data))
     if create_ret.is_err:
         return Result.err(create_ret.err_value)
 
@@ -1411,7 +1414,7 @@ def increment_media_read(user_id: int | None, media_type: MediaType, ulid: str, 
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    read_ret = atomic_result(lambda: save_view_count_data(media_type, obj.id, obj.view_count, obj.channel.owner_id, ip_address, obj.category_ulid, region))
+    read_ret = atomic_result(lambda: save_view_count_data(media_type, obj.id, obj.view_count, obj.channel.owner_id, ip_address, obj.category.ulid, region))
     if read_ret.is_err:
         return Result.err(read_ret.err_value)
 
