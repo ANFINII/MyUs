@@ -5,7 +5,7 @@ import { EditorView } from '@tiptap/pm/view'
 import { Editor, EditorContent, getMarkRange, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import cx from 'utils/functions/cx'
-import { appendMessageLinks, messageLinkHrefs, removeMessageLinks } from 'utils/functions/media/chat'
+import { appendMessageLinks, messageLinkHrefs, messageLinkUlid, removeMessageLinks, shortUrl } from 'utils/functions/media/chat'
 import { useMessageLinks } from 'components/hooks/useMessageLinks'
 import { useRecording } from 'components/hooks/useRecording'
 import Button from 'components/parts/Button'
@@ -88,16 +88,29 @@ export default function ChatEditor(props: Props): React.JSX.Element {
 
   const handleUpdate = useCallback(({ editor: e }: { editor: Editor }) => {
     if (suppressRef.current) return
-    const html = e.getHTML()
-    const hrefs = messageLinkHrefs(html)
-    const text = removeMessageLinks(html, hrefs)
-    if (hrefs.length > 0) {
+    const { state } = e
+    const tr = state.tr
+    const hrefs: string[] = []
+    state.doc.descendants((node, pos) => {
+      const mark = node.marks.find((m) => m.type === state.schema.marks.link)
+      if (!node.isText || !mark) return
+      const href = String(mark.attrs.href)
+      const from = tr.mapping.map(pos)
+      const to = tr.mapping.map(pos + node.nodeSize)
+      if (messageLinkUlid(href)) {
+        hrefs.push(href)
+        tr.delete(from, to)
+      } else if (node.text === href && /^https?:\/\//.test(href)) {
+        tr.replaceWith(from, to, state.schema.text(shortUrl(href), node.marks))
+      }
+    })
+    if (tr.docChanged) {
       suppressRef.current = true
-      e.commands.setContent(text, { emitUpdate: false })
+      e.view.dispatch(tr.removeStoredMark(state.schema.marks.link).setMeta('preventAutolink', true))
       suppressRef.current = false
     }
     const attachedHrefs = messageLinkHrefs(valueRef.current)
-    onChangeRef.current?.(appendMessageLinks(text, [...new Set([...attachedHrefs, ...hrefs])]))
+    onChangeRef.current?.(appendMessageLinks(e.getHTML(), [...new Set([...attachedHrefs, ...hrefs])]))
   }, [])
 
   const extensions = [...baseExtensions, Placeholder.configure({ placeholder, showOnlyWhenEditable: false })]

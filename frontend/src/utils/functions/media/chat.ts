@@ -88,6 +88,13 @@ export const appendMessageLinks = (html: string, hrefs: string[]): string => {
   return doc.body.innerHTML
 }
 
+export const shortUrl = (href: string): string => {
+  const url = new URL(href)
+  const [first, ...rest] = url.pathname.split('/').filter((segment) => segment.length > 0)
+  const isLong = rest.length > 0 || url.search.length > 0 || url.hash.length > 0
+  return `${url.host}${first ? `/${first}` : ''}${isLong ? '…' : ''}`
+}
+
 export const messageText = (html: string): string => new DOMParser().parseFromString(html, 'text/html').body.textContent ?? ''
 
 export const messageFirstLine = (html: string): string => {
