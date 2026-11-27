@@ -76,7 +76,6 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Re
         return Result.err(advertise_off_ret.err_value)
 
     is_advertise_off = advertise_off_ret.ok_value
-
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)
@@ -219,7 +218,6 @@ def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, image
         return Result.err(ForbiddenError("error.createFailed"))
 
     audio_path = save_upload(audio, MediaUpload.AUDIO, channel.ulid)
-
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)
@@ -442,7 +440,6 @@ def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedF
 
     picture_images = [convert_picture_upload(save_picture_upload(i, channel.ulid)) for i in images]
     thumbnail = save_picture_thumbnail(picture_images[0].image, channel.ulid) if len(picture_images) > 0 else ""
-
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)
