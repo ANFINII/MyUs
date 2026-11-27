@@ -2,8 +2,6 @@ import { RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Message } from 'types/internal/message'
 import { ReactionEmoji } from 'utils/constants/enum'
-import cx from 'utils/functions/cx'
-import { useScrolling } from 'components/hooks/useScrolling'
 import style from './SectionMain.module.scss'
 import ChatEditor from '../ChatEditor'
 import DateDivider from '../DateDivider'
@@ -27,10 +25,9 @@ export default function SectionMain(props: Props): React.JSX.Element {
   const { messageAreaRef, messages, focusUlid, message, isDisabled, onThread, onChange, onSubmit, onEdit, onDelete, onReaction } = props
 
   const { t } = useTranslation()
-  const { isScrollbarShown, handleScroll, handleMouseMove, handleMouseLeave } = useScrolling()
 
   return (
-    <div ref={messageAreaRef} className={cx(style.chat_section_main, isScrollbarShown && style.shown)} onScroll={handleScroll} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
+    <div ref={messageAreaRef} className={style.chat_section_main}>
       {messages.map((msg, index) => (
         <div key={msg.ulid}>
           <DateDivider createdAt={msg.createdAt} prevCreatedAt={index > 0 ? messages[index - 1]?.createdAt : undefined} />

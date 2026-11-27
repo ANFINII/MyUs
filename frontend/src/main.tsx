@@ -7,6 +7,7 @@ import { reloadOnPreloadError, watchVersion } from 'lib/version'
 import 'styles/reset.scss'
 import 'styles/style.scss'
 import 'styles/index.scss'
+import 'styles/scrollbar.scss'
 
 watchVersion()
 reloadOnPreloadError()

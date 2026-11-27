@@ -1,5 +1,3 @@
-@use 'styles/mixin/scrollbar';
-
 .chat_section_main {
   display: flex;
   flex-direction: column;
@@ -9,7 +7,6 @@
   margin: 0;
   overflow-y: scroll;
   overscroll-behavior: none;
-  @include scrollbar.scrolling;
 
   > div:last-of-type {
     margin-bottom: 10px;

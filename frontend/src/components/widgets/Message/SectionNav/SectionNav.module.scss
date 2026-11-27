@@ -1,7 +1,6 @@
-@use 'styles/mixin/scrollbar';
-
 .chat_section_nav {
   position: relative;
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
@@ -28,7 +27,6 @@
     flex: 1;
     overflow-y: auto;
     overscroll-behavior: none;
-    @include scrollbar.scrolling;
 
     .nav_item {
       display: flex;
@@ -85,6 +83,16 @@
 
     &:hover {
       background: rgb(30, 140, 210);
+    }
+  }
+}
+
+@container (max-width: 99px) {
+  .nav_area {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
     }
   }
 }
