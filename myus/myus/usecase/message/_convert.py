@@ -108,7 +108,17 @@ def get_messages_data(chat_id: int, user_id: int | None) -> Result[list[MessageD
         return Result.err(messages_ret.err_value)
 
     messages = messages_ret.ok_value
-    author_map_ret = get_author_map_data(list({m.author_id for m in messages}))
+    reply_ids_ret = repo.get_ids(FilterOption(chat_id=chat_id, is_parent=False), SortOption(is_asc=False), PageOption())
+    if reply_ids_ret.is_err:
+        return Result.err(reply_ids_ret.err_value)
+
+    reply_ids = reply_ids_ret.ok_value
+    replies_ret = repo.bulk_get(reply_ids)
+    if replies_ret.is_err:
+        return Result.err(replies_ret.err_value)
+
+    replies = replies_ret.ok_value
+    author_map_ret = get_author_map_data(list({m.author_id for m in messages} | {r.author_id for r in replies}))
     if author_map_ret.is_err:
         return Result.err(author_map_ret.err_value)
 
@@ -118,16 +128,22 @@ def get_messages_data(chat_id: int, user_id: int | None) -> Result[list[MessageD
         return Result.err(reaction_map_ret.err_value)
 
     reaction_map = reaction_map_ret.ok_value
-    data = [
-        MessageDTO(
-            ulid=m.ulid,
-            reply_count=m.reply_count,
-            text=m.text,
-            created_at=m.created_at,
-            updated_at=m.updated_at,
-            author=author_map[m.author_id],
-            reactions=reaction_map[m.id],
-        ) for m in messages
-    ]
+    data = []
+    for m in messages:
+        message_replies = [r for r in replies if r.parent_id == m.id]
+        reply_author_ids = list(dict.fromkeys(r.author_id for r in message_replies))
+        data.append(
+            MessageDTO(
+                ulid=m.ulid,
+                reply_count=m.reply_count,
+                text=m.text,
+                last_replied_at=message_replies[0].created_at if len(message_replies) > 0 else None,
+                created_at=m.created_at,
+                updated_at=m.updated_at,
+                author=author_map[m.author_id],
+                reactions=reaction_map[m.id],
+                reply_authors=[author_map[i] for i in reply_author_ids],
+            )
+        )
 
     return Result.ok(data)

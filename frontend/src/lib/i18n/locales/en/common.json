@@ -871,9 +871,9 @@
   },
   "message": {
     "detail": "Details",
-    "showThread": "View thread",
     "replyCount_one": "{{count}} reply",
     "replyCount_other": "{{count}} replies",
+    "lastReply": "Last reply {{datetime}}",
     "thread": "Thread",
     "loginRequired": "Log in to post",
     "period": "Ends {{datetime}}",
