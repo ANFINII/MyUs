@@ -903,6 +903,7 @@
     }
   },
   "hashtag": {
+    "select": "#Add tags",
     "placeholder": "Tag name",
     "new": "(new)",
     "empty": "No suggestions",
@@ -1663,7 +1664,7 @@
       "children_other": "{{count}} derivative works",
       "title": "Derivative works",
       "none": "No published derivative works",
-      "select": "Choose original works",
+      "select": "Link parents",
       "placeholder": "Search by title",
       "search": "Search",
       "empty": "No results",
