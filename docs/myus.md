@@ -119,7 +119,8 @@ Comment
 
 Message
   ├─ スレッド対応
-  └─ TipTap エディタ対応
+  ├─ TipTap エディタ対応
+  └─ MessageReaction (絵文字のリアクション)
 
 Follow
 Subscribe (チャンネル登録)
@@ -412,6 +413,13 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 - Chat内でのメッセージ
 - スレッド対応
 - TipTapエディタ対応
+
+#### MessageReaction
+- メッセージに付ける絵文字のリアクション。メッセージ・ユーザー・絵文字を1行で持ち、この組で一意
+- 絵文字は `ReactionEmoji` の 👍 ❤️ 😂 🎉 😮 🙏 の6個。DB には `ThumbsUp` のような名前を入れ、絵文字にするのは FE
+- `POST /message/<ulid>/reaction` で付け外しする。付いていれば外し、付いていなければ付ける。メッセージと同じく、チャットに参加できる人だけ
+- メッセージの一覧とスレッドを返すときは、リアクションをまとめて取り、絵文字ごとの数 `reaction_count` と自分が付けたか `is_reacted` を付ける
+- 付け外ししたら WebSocket で `toggle_reaction` を配る。配るのは、メッセージ・付け外しした人・絵文字・数と、付け外しした人が付けているか
 
 #### Follow
 - フォロワー/フォロー関係管理

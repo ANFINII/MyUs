@@ -1307,7 +1307,7 @@ def get_chat_detail(user_id: int | None, ulid: str, is_published: bool = True) -
 
     messages = []
     if product is None or is_owner or is_purchased:
-        messages_ret = get_messages_data(chat_id=obj.id)
+        messages_ret = get_messages_data(obj.id, user_id)
         if messages_ret.is_err:
             return Result.err(messages_ret.err_value)
 

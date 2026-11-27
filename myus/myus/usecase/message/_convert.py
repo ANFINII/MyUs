@@ -1,10 +1,12 @@
 from myus.domain.message.data import MessageData
 from myus.domain.message.interface import FilterOption, MessageInterface, PageOption, SortOption
+from myus.domain.message.reaction.interface import FilterOption as ReactionFilterOption, MessageReactionInterface, PageOption as ReactionPageOption, SortOption as ReactionSortOption
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.message import ReactionEmoji
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
-from ..dto.message import MessageDTO
+from ..dto.message import MessageDTO, MessageReactionDTO
 from ..notification._convert import delete_notification_data
 from ..user._convert import get_author_map_data
 
@@ -64,7 +66,37 @@ def delete_message_data(data: MessageData, user_id: int) -> Result[None, FatalEr
 
 
 @Result.shield_exception()
-def get_messages_data(chat_id: int) -> Result[list[MessageDTO], FatalError]:
+def get_reaction_map_data(message_ids: list[int], user_id: int | None) -> Result[dict[int, list[MessageReactionDTO]], FatalError]:
+    if len(message_ids) == 0:
+        return Result.ok({})
+
+    repo = injector.get(MessageReactionInterface)
+    ids_ret = repo.get_ids(ReactionFilterOption(message_ids=message_ids), ReactionSortOption(), ReactionPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    reactions_ret = repo.bulk_get(ids)
+    if reactions_ret.is_err:
+        return Result.err(reactions_ret.err_value)
+
+    reactions = reactions_ret.ok_value
+    data: dict[int, list[MessageReactionDTO]] = {}
+    for message_id in message_ids:
+        items = [r for r in reactions if r.message_id == message_id]
+        data[message_id] = [
+            MessageReactionDTO(
+                emoji=emoji,
+                reaction_count=len([r for r in items if r.emoji == emoji]),
+                is_reacted=any(r.emoji == emoji and r.user_id == user_id for r in items),
+            ) for emoji in ReactionEmoji if any(r.emoji == emoji for r in items)
+        ]
+
+    return Result.ok(data)
+
+
+@Result.shield_exception()
+def get_messages_data(chat_id: int, user_id: int | None) -> Result[list[MessageDTO], FatalError]:
     repo = injector.get(MessageInterface)
     ids_ret = repo.get_ids(FilterOption(chat_id=chat_id, is_parent=True), SortOption(is_asc=True), PageOption())
     if ids_ret.is_err:
@@ -81,6 +113,11 @@ def get_messages_data(chat_id: int) -> Result[list[MessageDTO], FatalError]:
         return Result.err(author_map_ret.err_value)
 
     author_map = author_map_ret.ok_value
+    reaction_map_ret = get_reaction_map_data([m.id for m in messages], user_id)
+    if reaction_map_ret.is_err:
+        return Result.err(reaction_map_ret.err_value)
+
+    reaction_map = reaction_map_ret.ok_value
     data = [
         MessageDTO(
             ulid=m.ulid,
@@ -89,6 +126,7 @@ def get_messages_data(chat_id: int) -> Result[list[MessageDTO], FatalError]:
             created_at=m.created_at,
             updated_at=m.updated_at,
             author=author_map[m.author_id],
+            reactions=reaction_map[m.id],
         ) for m in messages
     ]
 

@@ -1,5 +1,6 @@
 from datetime import datetime
 from pydantic import BaseModel
+from myus.utils.enum.message import ReactionEmoji
 from .user import AuthorOut
 
 
@@ -13,6 +14,16 @@ class MessageUpdateIn(BaseModel):
     text: str
 
 
+class MessageReactionIn(BaseModel):
+    emoji: ReactionEmoji
+
+
+class MessageReactionOut(BaseModel):
+    emoji: ReactionEmoji
+    reaction_count: int
+    is_reacted: bool
+
+
 class MessageOut(BaseModel):
     ulid: str
     reply_count: int
@@ -20,3 +31,4 @@ class MessageOut(BaseModel):
     created_at: datetime
     updated_at: datetime
     author: AuthorOut
+    reactions: list[MessageReactionOut]

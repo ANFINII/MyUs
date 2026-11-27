@@ -2,6 +2,7 @@ from ..enum.advertise import AdType, AdStatus, AdFormat
 from ..enum.es import ProjectorName
 from ..enum.i18n import Country, Currency
 from ..enum.media import EncodeStatus, MediaType
+from ..enum.message import ReactionEmoji
 from ..enum.payment import PaymentProvider, ProductType, SubscriptionStatus, PaymentStatus, LedgerEntryType, PayoutStatus, WebhookEventType
 from ..enum.user import GenderType, PlanName, BarColor, PlayerColor
 
@@ -18,6 +19,7 @@ CURRENCY_CHOICES = [(c, c) for c in Currency]
 COUNTRY_CHOICES = [(c, c) for c in Country]
 ENCODE_STATUS_CHOICES = [(s, s) for s in EncodeStatus]
 MEDIA_TYPE_CHOICES = [(t, t) for t in MediaType]
+REACTION_EMOJI_CHOICES = [(e, e) for e in ReactionEmoji]
 PROVIDER_CHOICES = [(p, p) for p in PaymentProvider]
 PROJECTOR_CHOICES = [(p, p) for p in ProjectorName]
 PRODUCT_TYPE_CHOICES = [(t, t) for t in ProductType]
