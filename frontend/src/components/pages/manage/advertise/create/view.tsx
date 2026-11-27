@@ -32,7 +32,7 @@ interface Props {
   price: AdvertisePrice
 }
 
-export default function AdCreate(props: Props): React.JSX.Element {
+export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const { advertises, price } = props
 
   const isOneLimit = advertises.items.filter((a) => a.type === AdType.One).length >= AD_LIMIT

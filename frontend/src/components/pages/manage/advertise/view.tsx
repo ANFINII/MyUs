@@ -30,7 +30,7 @@ interface Props {
   page: number
 }
 
-export default function ManageAds(props: Props): React.JSX.Element {
+export default function ManageAdvertises(props: Props): React.JSX.Element {
   const { data, page } = props
   const { items, total } = data
 

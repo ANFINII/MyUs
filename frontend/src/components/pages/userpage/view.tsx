@@ -26,7 +26,7 @@ import VStack from 'components/parts/Stack/Vertical'
 import Tabs from 'components/parts/Tabs'
 import FollowButton from 'components/widgets/Button/Follow'
 import SubscribeButton from 'components/widgets/Button/Subscribe'
-import AdCard from 'components/widgets/Card/Advertise'
+import AdvertiseCard from 'components/widgets/Card/Advertise'
 import CardIndexList from 'components/widgets/Card/IndexList'
 import CardList from 'components/widgets/Card/List'
 import MediaIndexList from 'components/widgets/Card/MediaIndexList'
@@ -243,7 +243,7 @@ export default function Userpage(props: Props): React.JSX.Element {
           ) : (
             <VStack gap="4">
               {advertises.map((item) => (
-                <AdCard key={item.ulid} item={item} />
+                <AdvertiseCard key={item.ulid} item={item} />
               ))}
             </VStack>
           ))}

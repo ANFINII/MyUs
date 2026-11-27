@@ -7,7 +7,7 @@ import { MediaPath } from 'utils/constants/enum'
 import { sceneUrl } from 'utils/functions/media/video'
 import Main from 'components/layout/Main'
 import ExImage from 'components/parts/ExImage'
-import AdVideo from 'components/widgets/AdvertiseVideo'
+import AdvertiseVideo from 'components/widgets/AdvertiseVideo'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
 import style from './Detail.module.scss'
@@ -33,7 +33,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
     setIsAutoplay(true)
   }
 
-  const renderBreak = videoAd ? (onEnd: () => void) => <AdVideo item={videoAd} onEnd={onEnd} /> : undefined
+  const renderBreak = videoAd ? (onEnd: () => void) => <AdvertiseVideo item={videoAd} onEnd={onEnd} /> : undefined
 
   return (
     <Main metaTitle="Video">
@@ -41,7 +41,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
         <div className={style.media_detail_video}>
           <div className={style.contents}>
             {advertise !== null ? (
-              <AdVideo item={advertise} onEnd={handleAdEnd} />
+              <AdvertiseVideo item={advertise} onEnd={handleAdEnd} />
             ) : (
               <Suspense fallback={<ExImage src={image} />}>
                 <VideoPlayer src={video} poster={image} ulid={other.ulid} scene={sceneUrl(video)} autoPlay={isAutoplay} renderBreak={renderBreak} />

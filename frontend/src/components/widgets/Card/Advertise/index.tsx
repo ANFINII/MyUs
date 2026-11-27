@@ -15,7 +15,7 @@ interface Props {
   label?: string
 }
 
-export default function AdCard(props: Props): React.JSX.Element {
+export default function AdvertiseCard(props: Props): React.JSX.Element {
   const { item, name = '', label = '' } = props
   const { ulid, url, title, image, video, viewCount } = item
 

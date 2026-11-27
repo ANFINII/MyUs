@@ -20,7 +20,7 @@ interface Props {
   onToggle: () => void
 }
 
-export default function AdLargeCard(props: Props): React.JSX.Element {
+export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
   const { item, name, label, isOpen, isAutoPlay, onToggle } = props
   const { ulid, url, title, image, video } = item
 

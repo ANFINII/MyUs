@@ -6,8 +6,8 @@ import { queryKeys } from 'lib/query/keys'
 import { globalAdsQuery } from 'lib/query/options'
 import { getUserAds } from 'api/internal/advertise'
 import VStack from 'components/parts/Stack/Vertical'
-import AdCard from 'components/widgets/Card/Advertise'
-import AdLargeCard from 'components/widgets/Card/Advertise/Large'
+import AdvertiseCard from 'components/widgets/Card/Advertise'
+import AdvertiseLargeCard from 'components/widgets/Card/Advertise/Large'
 
 interface Props {
   userUlid: string
@@ -38,13 +38,13 @@ export default function Advertise(props: Props): React.JSX.Element {
     <VStack gap="8" className={className}>
       {globalItems.map((item) =>
         isLarge ? (
-          <AdLargeCard key={item.ulid} item={item} name={item.author?.nickname ?? ''} label={t('advertise.globalLabel')} isOpen={isOpen} isAutoPlay={isAutoPlay && isAdvertise} onToggle={handleGlobalOpen} />
+          <AdvertiseLargeCard key={item.ulid} item={item} name={item.author?.nickname ?? ''} label={t('advertise.globalLabel')} isOpen={isOpen} isAutoPlay={isAutoPlay && isAdvertise} onToggle={handleGlobalOpen} />
         ) : (
-          <AdCard key={item.ulid} item={item} name={item.author?.nickname} label={t('advertise.globalLabel')} />
+          <AdvertiseCard key={item.ulid} item={item} name={item.author?.nickname} label={t('advertise.globalLabel')} />
         ),
       )}
       {items.map((item) => (
-        <AdCard key={item.ulid} item={item} name={channelName} label={t('advertise.channelLabel')} />
+        <AdvertiseCard key={item.ulid} item={item} name={channelName} label={t('advertise.channelLabel')} />
       ))}
     </VStack>
   )

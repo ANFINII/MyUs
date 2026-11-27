@@ -12,7 +12,7 @@ interface Props {
   onEnd: () => void
 }
 
-export default function AdVideo(props: Props): React.JSX.Element {
+export default function AdvertiseVideo(props: Props): React.JSX.Element {
   const { item, onEnd } = props
   const { ulid, url, title, image, video } = item
 
