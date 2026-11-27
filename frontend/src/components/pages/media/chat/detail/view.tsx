@@ -35,9 +35,9 @@ interface ChatDetailState {
   message: string
   reply: string
   selectedUlid: string
+  likeCount: number
   joinedCount: number
   threadCount: number
-  likeCount: number
   subscriberCount: number
   isLike: boolean
   isSubscribe: boolean
@@ -60,9 +60,9 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     message: '',
     reply: '',
     selectedUlid: '',
+    likeCount: detail.likeCount,
     joinedCount: detail.joinedCount,
     threadCount: detail.threadCount,
-    likeCount: detail.likeCount,
     subscriberCount: detail.channel.subscriberCount,
     isLike: detail.mediaUser.isLike,
     isSubscribe: detail.mediaUser.isSubscribe,
@@ -83,7 +83,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const [isContentExpand, setIsContentExpand] = useState<boolean>(false)
   const [formState, setFormState] = useState<ChatDetailState>(initFormState)
 
-  const { messages, replies, message, reply, selectedUlid, joinedCount, threadCount, likeCount, subscriberCount, isLike, isSubscribe, hashtags } = formState
+  const { messages, replies, message, reply, selectedUlid, likeCount, joinedCount, threadCount, subscriberCount, isLike, isSubscribe, hashtags } = formState
 
   const scrollToBottom = useCallback(() => {
     if (messageAreaRef.current) {
@@ -120,7 +120,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const isLocked = !!product && !isOwner && !isPurchased
   const isSaleClosed = !!saleEndsOn && dateLocal(saleEndsOn) < dateLocal()
   const isFollowDisable = !user.isActive || user.ulid === detail.channel.ownerUlid
-  const headerDetail = { ...detail, joinedCount, threadCount, likeCount, hashtags, mediaUser: { ...detail.mediaUser, isLike, isSubscribe } }
+  const headerDetail = { ...detail, likeCount, joinedCount, threadCount, hashtags, mediaUser: { ...detail.mediaUser, isLike, isSubscribe } }
 
   const isNewAuthor = (prev: ChatDetailState, authorUlid: string): boolean => {
     const replies = Object.values(prev.replies).flat()
