@@ -12,8 +12,8 @@ class ChannelOut(BaseModel):
     owner_ulid: str
     avatar: str
     name: str
-    is_default: bool
     description: str
+    is_default: bool
     subscriber_count: int
 
 

@@ -3,8 +3,8 @@ export interface Channel {
   ownerUlid: string
   avatar: string
   name: string
-  isDefault: boolean
   description: string
+  isDefault: boolean
   subscriberCount: number
 }
 

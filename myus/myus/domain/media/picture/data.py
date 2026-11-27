@@ -9,9 +9,9 @@ from ...hashtag.data import HashtagData
 class PictureImageData:
     id: int
     image: str
+    format: str
     width: int
     height: int
-    format: str
 
 
 @dataclass(frozen=True, slots=True)

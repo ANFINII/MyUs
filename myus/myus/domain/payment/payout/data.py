@@ -9,8 +9,8 @@ class PayoutData:
     id: int
     provider: PaymentProvider
     external_id: str
-    amount: int
-    currency: Currency
     status: PayoutStatus
+    currency: Currency
+    amount: int
     arrives_at: datetime
     last_event_at: datetime

@@ -82,9 +82,9 @@ class SettingMypageDTO:
 
 @dataclass(frozen=True, slots=True)
 class SettingCustomDTO:
-    is_ad_shown: bool
     bar_color: BarColor
     player_color: PlayerColor
+    is_ad_shown: bool
 
 
 @dataclass(frozen=True, slots=True)
@@ -103,5 +103,5 @@ class SettingNotificationDTO:
 
 @dataclass(frozen=True, slots=True)
 class SearchTagDTO:
-    sequence: int
     name: str
+    sequence: int

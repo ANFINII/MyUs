@@ -96,8 +96,8 @@
     "customer_id",
     "user_ulid",
     "product_code",
-    "price",
     "status",
+    "price",
     "started_at",
     "period_ends_at",
     "canceled_at"

@@ -25,6 +25,6 @@ def marshal_data(data: ChannelData) -> Channel:
         avatar=data.avatar,
         name=data.name,
         description=data.description,
-        is_default=data.is_default,
         subscriber_count=data.subscriber_count,
+        is_default=data.is_default,
     )

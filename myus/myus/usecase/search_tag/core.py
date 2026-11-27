@@ -39,7 +39,7 @@ def update_search_tags(author_id: int, tags: list[SearchTagDTO]) -> Result[None,
         existing_id = name_map.get(tag.name, 0)
         if existing_id != 0:
             keep_ids.add(existing_id)
-        save_objs.append(SearchTagData(id=existing_id, author_id=author_id, sequence=tag.sequence, name=tag.name))
+        save_objs.append(SearchTagData(id=existing_id, author_id=author_id, name=tag.name, sequence=tag.sequence))
 
     delete_ids = [id for id in existing_ids if id not in keep_ids]
 

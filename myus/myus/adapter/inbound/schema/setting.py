@@ -30,9 +30,9 @@ class SettingMypageIn(BaseModel):
 
 
 class SettingCustomIn(BaseModel):
-    is_ad_shown: bool
     bar_color: BarColor
     player_color: PlayerColor
+    is_ad_shown: bool
 
 
 class SettingNotificationIn(BaseModel):
@@ -83,9 +83,9 @@ class SettingMypageOut(BaseModel):
 
 class SettingCustomOut(BaseModel):
     plan: str
-    is_ad_shown: bool
     bar_color: BarColor
     player_color: PlayerColor
+    is_ad_shown: bool
 
 
 class SettingNotificationOut(BaseModel):

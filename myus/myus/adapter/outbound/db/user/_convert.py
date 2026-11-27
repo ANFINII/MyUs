@@ -69,9 +69,9 @@ def mypage_data(mypage: UserMypage) -> MypageData:
 
 def user_custom_data(user_custom: UserCustom) -> UserCustomData:
     return UserCustomData(
-        is_ad_shown=user_custom.is_ad_shown,
         bar_color=BarColor(user_custom.bar_color),
         player_color=PlayerColor(user_custom.player_color),
+        is_ad_shown=user_custom.is_ad_shown,
     )
 
 def user_notification_data(user_notification: UserNotification) -> UserNotificationData:
@@ -146,9 +146,9 @@ def marshal_user_custom_data(user: User, data: UserAllData) -> UserCustom:
     custom = data.custom
     return UserCustom(
         user=user,
-        is_ad_shown=custom.is_ad_shown,
         bar_color=custom.bar_color,
         player_color=custom.player_color,
+        is_ad_shown=custom.is_ad_shown,
     )
 
 def marshal_user_notification_data(user: User, data: UserAllData) -> UserNotification:

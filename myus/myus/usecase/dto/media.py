@@ -74,9 +74,9 @@ class AudioDetailDTO(MediaDetailDTO):
 class BlogDetailDTO(MediaDetailDTO):
     richtext: str
     paid_text: str
-    is_purchased: bool
-    is_promotion: bool
     image: str
+    is_promotion: bool
+    is_purchased: bool
     comments: list[CommentDTO]
     product: ProductData | None
 

@@ -12,8 +12,8 @@ class ProviderSubscriptionData:
     customer_id: str
     user_ulid: str
     product_code: str
-    price: Money
     status: SubscriptionStatus
+    price: Money
     started_at: datetime
     period_ends_at: datetime
     canceled_at: datetime
@@ -88,7 +88,7 @@ class PaymentEventData:
     external_id: str
     payload: str
     content: PaymentEventContent
+    last_error: str
+    attempts: int
     occurred_at: datetime
     processed_at: datetime
-    attempts: int
-    last_error: str

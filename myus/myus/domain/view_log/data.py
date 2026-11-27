@@ -7,7 +7,7 @@ from myus.utils.enum.media import MediaType
 @dataclass(frozen=True, slots=True)
 class ViewLogData:
     id: int
-    media_type: MediaType
     category_id: int
+    media_type: MediaType
     region: Region | None
     created_at: datetime

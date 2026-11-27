@@ -15,10 +15,10 @@ def convert_data(obj: PaymentEvent) -> PaymentEventData:
         external_id=obj.external_id,
         payload=obj.payload,
         content=convert_content(event_type, obj.content),
+        last_error=obj.last_error,
+        attempts=obj.attempts,
         occurred_at=obj.occurred_at,
         processed_at=obj.processed_at,
-        attempts=obj.attempts,
-        last_error=obj.last_error,
     )
 
 
@@ -49,10 +49,10 @@ def marshal_data(data: PaymentEventData) -> PaymentEvent:
         external_id=data.external_id,
         payload=data.payload,
         content=marshal_content(data.content),
+        last_error=data.last_error,
+        attempts=data.attempts,
         occurred_at=data.occurred_at,
         processed_at=data.processed_at,
-        attempts=data.attempts,
-        last_error=data.last_error,
     )
 
 

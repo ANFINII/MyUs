@@ -86,7 +86,7 @@ class UserAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         tags = tags_ret.ok_value
-        data = [SearchTagOut(sequence=x.sequence, name=x.name) for x in tags]
+        data = [SearchTagOut(name=x.name, sequence=x.sequence) for x in tags]
         return 200, data
 
     @staticmethod

@@ -91,8 +91,8 @@ class AudioOut(MediaOut):
 class BlogOut(MediaOut):
     richtext: str
     paid_text: str
-    is_promotion: bool
     image: str
+    is_promotion: bool
     product: ProductOut | None
 
 
@@ -111,9 +111,9 @@ class ComicOut(MediaOut):
 class PictureImageOut(BaseModel):
     path: str
     url: str
+    format: str
     width: int
     height: int
-    format: str
 
 
 class PictureOut(MediaOut):
@@ -192,9 +192,9 @@ class AudioDetailOut(MediaDetailOut):
 class BlogDetailOut(MediaDetailOut):
     richtext: str
     paid_text: str
-    is_purchased: bool
-    is_promotion: bool
     image: str
+    is_promotion: bool
+    is_purchased: bool
     comments: list[CommentOut]
     product: ProductOut | None
 

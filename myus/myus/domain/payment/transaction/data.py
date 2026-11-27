@@ -10,9 +10,9 @@ class TransactionData:
     payment_customer_id: int
     subscription_id: int
     external_id: str
-    currency: Currency
-    tax_rate: int
     receipt_number: str
     status: PaymentStatus
+    currency: Currency
+    tax_rate: int
     paid_at: datetime
     last_event_at: datetime

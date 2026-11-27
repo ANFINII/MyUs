@@ -54,9 +54,9 @@ class MypageData:
 
 @dataclass(frozen=True, slots=True)
 class UserCustomData:
-    is_ad_shown: bool
     bar_color: BarColor
     player_color: PlayerColor
+    is_ad_shown: bool
 
 
 @dataclass(frozen=True, slots=True)

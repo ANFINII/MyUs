@@ -117,13 +117,13 @@ export interface LikeOut {
 }
 
 export interface SearchTagIn {
-  sequence: number
   name: string
+  sequence: number
 }
 
 export interface SearchTagOut {
-  sequence: number
   name: string
+  sequence: number
 }
 
 export interface ContentObject {
@@ -154,18 +154,18 @@ export interface NotificationOut {
 }
 
 export interface UserCustom {
-  isAdShown: boolean
   barColor: BarColor
   playerColor: PlayerColor
+  isAdShown: boolean
 }
 
 export type UserCustomIn = UserCustom
 
 export interface UserCustomOut {
   plan: string
-  isAdShown: boolean
   barColor: BarColor
   playerColor: PlayerColor
+  isAdShown: boolean
 }
 
 export interface UserNotification {

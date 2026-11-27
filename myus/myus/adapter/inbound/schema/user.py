@@ -28,13 +28,13 @@ class MediaUserOut(BaseModel):
 
 
 class SearchTagIn(BaseModel):
-    sequence: int
     name: Annotated[str, Field(max_length=30)]
+    sequence: int
 
 
 class SearchTagOut(BaseModel):
-    sequence: int
     name: str
+    sequence: int
 
 
 class LikeOut(BaseModel):
