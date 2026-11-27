@@ -38,7 +38,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
-  const { formatDatetime } = useDatetime()
+  const { formatDatetime, formatTime } = useDatetime()
   const pickerRef = useRef<HTMLDivElement>(null)
   const pickerTriggerRef = useRef<HTMLButtonElement>(null)
   const [isMenu, setIsMenu] = useState<boolean>(false)
@@ -100,7 +100,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
       <div className={style.message_content}>
         <div className={style.message_meta}>
           <p>{message.author.nickname}</p>
-          <time>{formatDatetime(message.createdAt)}</time>
+          <time>{formatTime(message.createdAt)}</time>
         </div>
         {isEdit ? (
           <div className={style.message_edit}>

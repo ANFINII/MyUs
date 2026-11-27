@@ -7,6 +7,7 @@ const MONTH_DAYS = 30
 
 interface OutProps {
   formatDatetime: (datetime: Date) => string
+  formatTime: (datetime: Date) => string
   formatNumericDate: (datetime: Date) => string
   formatDate: (datetime: Date) => string
   formatTimeAgo: (datetime: Date) => string
@@ -25,6 +26,10 @@ export function useDatetime(): OutProps {
       minute: '2-digit',
       hour12: false,
     })
+  }
+
+  const formatTime = (datetime: Date): string => {
+    return new Date(datetime).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', hour12: false })
   }
 
   const formatNumericDate = (datetime: Date): string => {
@@ -55,5 +60,5 @@ export function useDatetime(): OutProps {
     return t('datetime.ago', { time })
   }
 
-  return { formatDatetime, formatNumericDate, formatDate, formatTimeAgo }
+  return { formatDatetime, formatTime, formatNumericDate, formatDate, formatTimeAgo }
 }
