@@ -40,7 +40,7 @@ interface Props {
 
 export default function ManageComicEdit(props: Props): React.JSX.Element {
   const { channels, categories, seller, data } = props
-  const { category, title, content, isPublished, publishedAt, freePages } = data
+  const { title, content, freePages, isPublished, publishedAt, category } = data
   const price = data.product?.price.amount ?? 0
   const currency = data.product?.price.currency ?? seller.currency
 

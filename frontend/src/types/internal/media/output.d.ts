@@ -67,11 +67,11 @@ export interface Hires {
 }
 
 export interface Audio extends Media {
+  lyric: string
   image: string
   audio: string
   gain: number
   encodeStatus: EncodeStatus
-  lyric: string
   hires?: Hires
   product?: Product
 }
@@ -120,9 +120,8 @@ export interface PictureUrlOut {
 }
 
 export interface Chat extends Media {
-  viewCount: number
-  joined: number
   thread: number
+  joined: number
   endsOn?: Date
   saleEndsOn?: Date
   product?: Product
@@ -176,10 +175,10 @@ export interface VideoDetail extends MediaDetail {
 }
 
 export interface AudioDetail extends MediaDetail {
+  lyric: string
   image: string
   audio: string
   gain: number
-  lyric: string
   isPurchased: boolean
   comments: Comment[]
   hires?: Hires
@@ -215,9 +214,8 @@ export interface PictureDetail extends MediaDetail {
 }
 
 export interface ChatDetail extends MediaDetail {
-  viewCount: number
-  joined: number
   thread: number
+  joined: number
   isPurchased: boolean
   endsOn?: Date
   saleEndsOn?: Date

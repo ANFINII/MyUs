@@ -37,7 +37,7 @@ interface Props {
 
 export default function ManageVideoEdit(props: Props): React.JSX.Element {
   const { channels, categories, data } = props
-  const { category, title, content, isPublished, publishedAt, isAdvertise } = data
+  const { title, content, isAdvertise, isPublished, publishedAt, category } = data
 
   const router = useRouter()
   const { t } = useTranslation()

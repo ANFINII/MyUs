@@ -4,7 +4,7 @@
 
 ## 型の項目
 
-Data・DTO・In・Out・FE の型の項目は、次の順に並べる。作るときの引数も同じ順にする。FE のコンポーネントの Props は対象外。
+Data・DTO・In・Out・FE の型の項目は、次の順に並べる。作るときの引数と、`const { title, content } = data` のように取り出すときも、元の型の定義の順にする。FE のコンポーネントの Props は対象外。
 
 1. ID: `id` → `ulid` → つながりの ID。`author_id`・`parent_id`・`object_id` など
 2. 値: 意味の近いものを並べる。区分・数・本文・金額などで、`Money` も値として扱う

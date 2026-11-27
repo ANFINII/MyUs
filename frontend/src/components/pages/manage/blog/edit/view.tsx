@@ -39,7 +39,7 @@ interface Props {
 
 export default function ManageBlogEdit(props: Props): React.JSX.Element {
   const { channels, categories, seller, data } = props
-  const { category, title, content, richtext, paidText, isPublished, publishedAt, isPromotion } = data
+  const { title, content, richtext, paidText, isPromotion, isPublished, publishedAt, category } = data
   const price = data.product?.price.amount ?? 0
   const currency = data.product?.price.currency ?? seller.currency
 

@@ -36,7 +36,7 @@ interface Props {
 
 export default function ManageChatEdit(props: Props): React.JSX.Element {
   const { channels, categories, seller, data } = props
-  const { category, title, content, isPublished, publishedAt, endsOn, saleEndsOn } = data
+  const { title, content, endsOn, saleEndsOn, isPublished, publishedAt, category } = data
   const price = data.product?.price.amount ?? 0
   const currency = data.product?.price.currency ?? seller.currency
 
