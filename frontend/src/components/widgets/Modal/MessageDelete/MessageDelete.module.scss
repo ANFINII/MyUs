@@ -1,3 +1,5 @@
+@use 'styles/mixin/tiptap';
+
 .message {
   padding: 12px;
   border-radius: 8px;
@@ -30,5 +32,8 @@
     font-size: 14px;
     overflow-wrap: anywhere;
     overflow: hidden;
+
+    @include tiptap.tiptap;
+    @include tiptap.chat_link;
   }
 }
