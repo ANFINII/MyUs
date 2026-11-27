@@ -86,7 +86,7 @@ def create_manage_advertise(user_id: int, input: AdvertiseCreateDTO, image: Uplo
     if input.type == AdsType.ALL and input.weeks not in ADS_WEEKS:
         return Result.err(ValidationError("error.advertiseWeeks"))
 
-    upload_ret = validate_uploads([(image, ImageUpload.ADS), (video, MediaUpload.ADS)])
+    upload_ret = validate_uploads([(image, ImageUpload.ADVERTISE), (video, MediaUpload.ADVERTISE)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
 
@@ -135,8 +135,8 @@ def create_manage_advertise(user_id: int, input: AdvertiseCreateDTO, image: Uplo
         title=input.title,
         url=input.url,
         content=input.content,
-        image=save_upload(image, ImageUpload.ADS, user.user.ulid),
-        video=save_upload(video, MediaUpload.ADS, user.user.ulid) if video is not None else "",
+        image=save_upload(image, ImageUpload.ADVERTISE, user.user.ulid),
+        video=save_upload(video, MediaUpload.ADVERTISE, user.user.ulid) if video is not None else "",
         view_count=0,
         impression=0,
         weeks=input.weeks if is_all else 0,
@@ -171,7 +171,7 @@ def update_manage_advertise(user_id: int, ulid: str, input: AdvertiseUpdateDTO, 
     if has_url(input.url):
         return Result.err(ValidationError("error.urlInvalid"))
 
-    upload_ret = validate_uploads([(image, ImageUpload.ADS), (video, MediaUpload.ADS)])
+    upload_ret = validate_uploads([(image, ImageUpload.ADVERTISE), (video, MediaUpload.ADVERTISE)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
 
@@ -238,9 +238,9 @@ def update_manage_advertise(user_id: int, ulid: str, input: AdvertiseUpdateDTO, 
         ends_on=input.ends_on if obj.type == AdsType.ONE else obj.ends_on,
     )
     if image is not None:
-        update_data = replace(update_data, image=save_upload(image, ImageUpload.ADS, user.user.ulid))
+        update_data = replace(update_data, image=save_upload(image, ImageUpload.ADVERTISE, user.user.ulid))
     if video is not None:
-        update_data = replace(update_data, video=save_upload(video, MediaUpload.ADS, user.user.ulid))
+        update_data = replace(update_data, video=save_upload(video, MediaUpload.ADVERTISE, user.user.ulid))
 
     save_ret = repo.bulk_save([update_data])
     if save_ret.is_err:
