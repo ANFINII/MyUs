@@ -24,7 +24,7 @@ def make_user(db: None) -> Callable[[str], User]:
         UserCustom.objects.create(user=user, is_ad_shown=True, bar_color=BarColor.DEFAULT, player_color=PlayerColor.DEFAULT)
         UserNotification.objects.create(user=user)
         UserPlan.objects.create(user=user)
-        saved_user: User = User.objects.get(id=user.id)
+        saved_user = User.objects.get(id=user.id)
         return saved_user
 
     return make

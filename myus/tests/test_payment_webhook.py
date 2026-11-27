@@ -55,7 +55,7 @@ def send(event_type: WebhookEventType, external_id: str, event_id: str, content:
 
 
 def payment_event(event_id: str) -> PaymentEvent:
-    event: PaymentEvent = PaymentEvent.objects.get(event_id=event_id)
+    event = PaymentEvent.objects.get(event_id=event_id)
     return event
 
 
@@ -100,7 +100,7 @@ def ad_paid(user: User, ad_ulid: str) -> AdvertisePaidContent:
 
 def make_product(seller: User, product_type: ProductType) -> Product:
     created = Product.objects.create(seller=seller, type=product_type, object_id=1, price=500, currency=Currency.JPY)
-    product: Product = Product.objects.get(id=created.id)
+    product = Product.objects.get(id=created.id)
     return product
 
 
@@ -109,7 +109,7 @@ def make_chat_product(seller: User, period: date | None) -> Product:
     category = Category.objects.create(jp_name="その他", en_name="Other")
     chat = Chat.objects.create(channel=channel, category=category, title="チャット", content="チャット", ends_on=period, is_published=True, published_at=datetime.now(timezone.utc))
     created = Product.objects.create(seller=seller, type=ProductType.CHAT, object_id=chat.id, price=500, currency=Currency.JPY)
-    product: Product = Product.objects.get(id=created.id)
+    product = Product.objects.get(id=created.id)
     return product
 
 
@@ -130,7 +130,7 @@ def make_ad(author: User) -> Advertise:
         regions=[Region.KANTO.value],
         is_published=True,
     )
-    advertise: Advertise = Advertise.objects.get(id=created.id)
+    advertise = Advertise.objects.get(id=created.id)
     return advertise
 
 
@@ -139,7 +139,7 @@ def user_plan(user: User) -> UserPlan:
 
 
 def transaction_status(external_id: str) -> str:
-    transaction: PaymentTransaction = PaymentTransaction.objects.get(external_id=external_id)
+    transaction = PaymentTransaction.objects.get(external_id=external_id)
     return transaction.status
 
 
@@ -446,7 +446,7 @@ def test_chat_purchase_expires_at_end_of_period(make_user: Callable[[str], User]
 
     assert send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_p1", "evt_1", purchase_paid(buyer, product.ulid))
 
-    purchase: Purchase = Purchase.objects.get(product=product)
+    purchase = Purchase.objects.get(product=product)
     assert purchase.expires_at == datetime(2026, 10, 21, tzinfo=ZoneInfo("Asia/Tokyo"))
 
 
@@ -458,7 +458,7 @@ def test_chat_purchase_without_period_expires_in_30_days(make_user: Callable[[st
 
     assert send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_p1", "evt_1", purchase_paid(buyer, product.ulid))
 
-    purchase: Purchase = Purchase.objects.get(product=product)
+    purchase = Purchase.objects.get(product=product)
     assert purchase.expires_at == datetime(2026, 10, 1, tzinfo=timezone.utc) + timedelta(days=30)
 
 
@@ -470,7 +470,7 @@ def test_purchase_of_other_product_does_not_expire(make_user: Callable[[str], Us
 
     assert send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_p1", "evt_1", purchase_paid(buyer, product.ulid))
 
-    purchase: Purchase = Purchase.objects.get(product=product)
+    purchase = Purchase.objects.get(product=product)
     assert purchase.expires_at is None
 
 
