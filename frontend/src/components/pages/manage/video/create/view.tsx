@@ -102,7 +102,7 @@ export default function VideoCreate(props: Props): React.JSX.Element {
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" required error={error} onChange={handleFile} />
           <InputFile label={t('manage.form.video')} accept="video/*" required error={error} onChange={handleMovie} />
           <ToggleCard label={t('manage.form.advertise')} isActive={values.isAdShown || !user.isVideoAdOff} disable={!user.isVideoAdOff} onClick={user.isVideoAdOff ? handleAdShown : undefined} />
-          {!user.isVideoAdOff && <PlanHint text={t('manage.form.advertisePlanHint')} />}
+          {!user.isVideoAdOff && <PlanHint text={t('manage.form.adPlanHint')} />}
         </VStack>
       </form>
     </Main>

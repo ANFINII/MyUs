@@ -239,7 +239,7 @@ export default function Userpage(props: Props): React.JSX.Element {
 
         {selectedTab === UserpageTab.Advertise &&
           (advertises.length === 0 ? (
-            <Empty content={t('media.userpage.advertiseEmpty')} />
+            <Empty content={t('media.userpage.adEmpty')} />
           ) : (
             <VStack gap="4">
               {advertises.map((item) => (

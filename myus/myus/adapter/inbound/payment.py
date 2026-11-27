@@ -236,10 +236,10 @@ class PaymentAPI:
                 return 200, PaymentAdvertiseCancelOut(refund=MoneyOut(amount=amount.amount, currency=amount.currency))
             case RefundFailedData(error=RefundError.NETWORK_ERROR, message=message):
                 log.error("refund result unknown", message=message)
-                return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.advertiseCancelUnknown")
+                return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.adCancelUnknown")
             case RefundFailedData(error=error, message=message):
                 log.error("refund failed", error=error.value, message=message)
-                return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.advertiseCancelFailed")
+                return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.adCancelFailed")
 
     @staticmethod
     @router.post("/webhook", response={200: PaymentWebhookOut, 400: ErrorOut, 500: ErrorOut})

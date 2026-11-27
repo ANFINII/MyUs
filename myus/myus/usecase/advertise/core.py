@@ -120,7 +120,7 @@ def increment_ad_read(ulid: str, ip_address: str) -> Result[int, FindError]:
     ids = ids_ret.ok_value
     if len(ids) == 0:
         log.info("not found", ulid=ulid)
-        return Result.err(NotFoundError("error.advertiseNotFound"))
+        return Result.err(NotFoundError("error.adNotFound"))
 
     objs_ret = repo.bulk_get(ids)
     if objs_ret.is_err:

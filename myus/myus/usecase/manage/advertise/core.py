@@ -61,7 +61,7 @@ def get_manage_ad(user_id: int, ulid: str) -> Result[AdvertiseData, FindError]:
     ids = ids_ret.ok_value
     if len(ids) == 0:
         log.info("not found", ulid=ulid, user_id=user_id)
-        return Result.err(NotFoundError("error.advertiseNotFound"))
+        return Result.err(NotFoundError("error.adNotFound"))
 
     objs_ret = repo.bulk_get(ids)
     if objs_ret.is_err:
@@ -84,7 +84,7 @@ def create_manage_ad(user_id: int, input: AdvertiseCreateDTO, image: UploadedFil
         return Result.err(ValidationError("error.periodRequired"))
 
     if input.type == AdType.ALL and input.weeks not in AD_WEEKS:
-        return Result.err(ValidationError("error.advertiseWeeks"))
+        return Result.err(ValidationError("error.adWeeks"))
 
     upload_ret = validate_uploads([(image, ImageUpload.ADVERTISE), (video, MediaUpload.ADVERTISE)])
     if upload_ret.is_err:
@@ -93,7 +93,7 @@ def create_manage_ad(user_id: int, input: AdvertiseCreateDTO, image: UploadedFil
     duration = probe_upload(video, probe_duration) if video is not None else 0.0
     if video is not None and not 0 < duration <= AD_VIDEO_MAX_SECONDS:
         log.info("video too long", user_id=user_id, duration=duration)
-        return Result.err(ValidationError("error.advertiseVideoLength"))
+        return Result.err(ValidationError("error.adVideoLength"))
 
     repo = injector.get(AdvertiseInterface)
     if input.type == AdType.ONE:
@@ -197,17 +197,17 @@ def update_manage_ad(user_id: int, ulid: str, input: AdvertiseUpdateDTO, image: 
     duration = probe_upload(video, probe_duration) if video is not None else 0.0
     if video is not None and not 0 < duration <= AD_VIDEO_MAX_SECONDS:
         log.info("video too long", ulid=ulid, duration=duration)
-        return Result.err(ValidationError("error.advertiseVideoLength"))
+        return Result.err(ValidationError("error.adVideoLength"))
 
     format = ad_format(duration) if video is not None else obj.format
     if obj.type == AdType.ALL and obj.status == AdStatus.ACTIVE and format_rate(format) > format_rate(obj.format):
         log.info("format exceeded", ulid=ulid, format=format.value, paid_format=obj.format.value)
-        return Result.err(ValidationError("error.advertiseFormatExceeded"))
+        return Result.err(ValidationError("error.adFormatExceeded"))
 
     currency = obj.price.currency
     if obj.type == AdType.ALL and obj.status == AdStatus.ACTIVE and regions_price(input.regions, currency).amount > regions_price(obj.regions, currency).amount:
         log.info("regions exceeded", ulid=ulid, regions=[r.value for r in input.regions], paid_regions=[r.value for r in obj.regions])
-        return Result.err(ValidationError("error.advertiseRegionsExceeded"))
+        return Result.err(ValidationError("error.adRegionsExceeded"))
 
     user_ret = get_user_data(user_id=user_id)
     if user_ret.is_err:
@@ -271,10 +271,10 @@ def delete_manage_ad(user_id: int, ulids: list[str]) -> Result[None, FindError]:
 @Result.shield_exception()
 def get_manage_ad_price(user_id: int, weeks: int, format: AdFormat, regions: list[Region]) -> Result[AdvertisePriceDTO, InputError]:
     if weeks not in AD_WEEKS:
-        return Result.err(ValidationError("error.advertiseWeeks"))
+        return Result.err(ValidationError("error.adWeeks"))
 
     if len(regions) == 0:
-        return Result.err(ValidationError("error.advertiseRegions"))
+        return Result.err(ValidationError("error.adRegions"))
 
     user_ret = get_user_data(user_id=user_id)
     if user_ret.is_err:
