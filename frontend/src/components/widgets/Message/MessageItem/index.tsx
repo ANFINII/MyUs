@@ -4,7 +4,7 @@ import { Message, MessageReply } from 'types/internal/message'
 import { ReactionEmoji } from 'utils/constants/enum'
 import { reactionEmojiMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
-import { bottomSpace, messageElementId, messageText, removeMessageLinks } from 'utils/functions/media/chat'
+import { bottomSpace, messageElementId, messageText, removeMessageLinks, topSpace } from 'utils/functions/media/chat'
 import { sanitizeHtml } from 'utils/functions/sanitize'
 import { useClickOutside } from 'components/hooks/useClickOutside'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -63,7 +63,11 @@ export default function MessageItem(props: Props): React.JSX.Element {
   const isOwner = message.author.ulid === user.ulid
   const text = removeMessageLinks(message.text, links.map((l) => l.href))
 
-  const isPopupUp = (): boolean => !!actionRef.current && bottomSpace(actionRef.current) < POPUP_HEIGHT
+  const isPopupUp = (): boolean => {
+    if (!actionRef.current) return false
+    const bottom = bottomSpace(actionRef.current)
+    return bottom < POPUP_HEIGHT && topSpace(actionRef.current) > bottom
+  }
 
   const handleMenu = () => {
     if (!isMenu) setIsMenuUp(isPopupUp())
