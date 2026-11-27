@@ -11,20 +11,20 @@ class AdvertiseIn(BaseModel):
     title: Title
     url: Url
     content: str
-    is_published: bool
     type: AdType
     weeks: int
-    regions: list[Region] = []
+    is_published: bool
     ends_on: FormDate
+    regions: list[Region] = []
 
 
 class AdvertiseUpdateIn(BaseModel):
     title: Title
     url: Url
     content: str
-    regions: list[Region] = []
     is_published: bool
     ends_on: FormDate
+    regions: list[Region] = []
 
 
 class AdvertiseOut(BaseModel):
@@ -34,13 +34,13 @@ class AdvertiseOut(BaseModel):
     content: str
     image: str
     video: str
-    view_count: int
-    impression: int
-    weeks: int
-    price: MoneyOut
     type: AdType
-    status: AdStatus
     format: AdFormat
+    status: AdStatus
+    price: MoneyOut
+    weeks: int
+    impression: int
+    view_count: int
     is_published: bool
     ends_on: date | None
     created_at: datetime

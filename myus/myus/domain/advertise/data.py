@@ -16,13 +16,13 @@ class AdvertiseData:
     content: str
     image: str
     video: str
-    view_count: int
-    impression: int
-    weeks: int
-    price: Money
     type: AdType
-    status: AdStatus
     format: AdFormat
+    status: AdStatus
+    price: Money
+    weeks: int
+    impression: int
+    view_count: int
     is_published: bool
     ends_on: date | None
     created_at: datetime
