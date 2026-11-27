@@ -3,7 +3,7 @@
     "short_name": "MyUs",
     "icons": [
         {
-            "src": "/favicon/android-chrome-192x192.png",
+            "src": "/favicon/myus-icon-round-15-192x192.png",
             "sizes": "192x192",
             "type": "image/png"
         }
