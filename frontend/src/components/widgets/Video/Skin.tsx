@@ -56,12 +56,12 @@ interface Props {
   ulid: string
   scene: string
   autoPlay: boolean
-  isAd: boolean
+  isAdvertise: boolean
   renderBreak?: (onEnd: () => void) => React.ReactNode
 }
 
 export default function VideoSkin(props: Props): React.JSX.Element {
-  const { src, poster, ulid, scene, autoPlay, isAd, renderBreak } = props
+  const { src, poster, ulid, scene, autoPlay, isAdvertise, renderBreak } = props
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -76,15 +76,15 @@ export default function VideoSkin(props: Props): React.JSX.Element {
 
   const handleContainer = useCallback(
     (el: HTMLDivElement | null) => {
-      if (el && !isAd) el.focus({ preventScroll: true })
+      if (el && !isAdvertise) el.focus({ preventScroll: true })
     },
-    [isAd],
+    [isAdvertise],
   )
 
   const handleLoadedMetadata = (e: SyntheticEvent<HTMLVideoElement>) => {
     const media = e.currentTarget
     media.volume = getVolume()
-    if (isAd) return
+    if (isAdvertise) return
     const time = getResumeTime(ulid)
     if (time >= RESUME_MIN_SECONDS && time <= media.duration - RESUME_MIN_SECONDS) setResumeTime(time)
   }
@@ -133,16 +133,16 @@ export default function VideoSkin(props: Props): React.JSX.Element {
         src={src}
         poster={poster}
         autoPlay={autoPlay}
-        muted={isAd}
+        muted={isAdvertise}
         preload="auto"
         playsInline
         crossOrigin="anonymous"
         className={style.media}
         onLoadedMetadata={handleLoadedMetadata}
         onVolumeChange={handleVolumeChange}
-        onTimeUpdate={isAd ? undefined : handleTimeUpdate}
-        onPause={isAd ? undefined : handlePause}
-        onEnded={isAd ? undefined : handleEnded}
+        onTimeUpdate={isAdvertise ? undefined : handleTimeUpdate}
+        onPause={isAdvertise ? undefined : handlePause}
+        onEnded={isAdvertise ? undefined : handleEnded}
       />
 
       <BufferingIndicator className={style.buffering} />
@@ -267,7 +267,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
         </Controls.Content>
       </Controls.Root>
 
-      {!isAd && (
+      {!isAdvertise && (
         <>
           <Hotkey keys="Space" action="togglePaused" />
           <Hotkey keys="k" action="togglePaused" />

@@ -34,7 +34,7 @@ export default function MediaDetailRight(props: Props): React.JSX.Element {
         isLarge
         isVideoOnly={mediaPath === MediaPath.Video}
         isAutoPlay={mediaPath !== MediaPath.Video}
-        className={style.ad}
+        className={style.advertise}
       />
       <MediaDetailSeries series={series} mediaPath={mediaPath} ulid={ulid} userUlid={userUlid} channelUlid={channel.ulid} className={style.series} />
       <VStack gap="4" className={style.list}>

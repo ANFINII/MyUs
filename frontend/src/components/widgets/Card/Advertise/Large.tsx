@@ -55,7 +55,7 @@ export default function AdLargeCard(props: Props): React.JSX.Element {
         <div className={style.media}>
           {video ? (
             <Suspense fallback={<ExImage src={image} className={style.image} />}>
-              <VideoPlayer src={video} poster={image} ulid={ulid} scene="" autoPlay={isAutoPlay} isAd />
+              <VideoPlayer src={video} poster={image} ulid={ulid} scene="" autoPlay={isAutoPlay} isAdvertise />
             </Suspense>
           ) : (
             <ExImage src={image} className={style.image} />

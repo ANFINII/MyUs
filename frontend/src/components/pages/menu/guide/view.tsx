@@ -145,11 +145,11 @@ export default function Guide(): React.JSX.Element {
                     </tbody>
                   </table>
                 </div>
-                <div className={style.ad}>
+                <div className={style.advertise}>
                   <h3>{t('menu.guide.support.advertise.title')}</h3>
                   <p>{t('menu.guide.support.advertise.text')}</p>
-                  <p className={style.ad_price}>{t('menu.guide.support.advertise.price')}</p>
-                  <p className={style.ad_note}>{t('menu.guide.support.advertise.note')}</p>
+                  <p className={style.advertise_price}>{t('menu.guide.support.advertise.price')}</p>
+                  <p className={style.advertise_note}>{t('menu.guide.support.advertise.note')}</p>
                 </div>
                 {SUPPORT_NOTES.map((key) => (
                   <details key={key} className={style.details}>

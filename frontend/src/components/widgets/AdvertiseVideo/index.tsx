@@ -40,7 +40,7 @@ export default function AdVideo(props: Props): React.JSX.Element {
   const handleRead = () => postAdRead(ulid)
 
   return (
-    <div className={style.ad}>
+    <div className={style.advertise}>
       <video src={video} poster={image} muted={isMuted} playsInline className={style.video} onCanPlay={handleCanPlay} onClick={handlePlay} onTimeUpdate={handleTime} onEnded={onEnd} onError={onEnd} />
       <span className={style.badge}>{t('advertise.badge')}</span>
       <a href={isHttpsUrl(url) ? url : undefined} target="_blank" rel="noopener noreferrer" className={style.link} onClick={handleRead}>

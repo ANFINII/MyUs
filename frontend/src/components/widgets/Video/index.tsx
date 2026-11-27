@@ -9,19 +9,19 @@ interface Props {
   ulid: string
   scene: string
   autoPlay: boolean
-  isAd?: boolean
+  isAdvertise?: boolean
   renderBreak?: (onEnd: () => void) => React.ReactNode
 }
 
 export default function VideoPlayer(props: Props): React.JSX.Element {
-  const { src, poster, ulid, scene, autoPlay, isAd = false, renderBreak } = props
+  const { src, poster, ulid, scene, autoPlay, isAdvertise = false, renderBreak } = props
 
   const { i18n } = useTranslation()
 
   return (
     <I18nProvider locale={i18n.language}>
       <Player defaultPlaybackRates={[2, 1.75, 1.5, 1.25, 1, 0.75, 0.5]}>
-        <VideoSkin src={src} poster={poster} ulid={ulid} scene={scene} autoPlay={autoPlay} isAd={isAd} renderBreak={renderBreak} />
+        <VideoSkin src={src} poster={poster} ulid={ulid} scene={scene} autoPlay={autoPlay} isAdvertise={isAdvertise} renderBreak={renderBreak} />
       </Player>
     </I18nProvider>
   )
