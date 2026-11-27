@@ -19,28 +19,28 @@ def accept_provider_state(state: SubscriptionState | None, provider: ProviderSub
     if detail.product_code != state.detail.product_code or detail.price != state.detail.price:
         events.append(SubscriptionPlanChanged(product_code=detail.product_code, price=detail.price))
 
-    is_period_changed = detail.current_period_end != state.detail.current_period_end
+    is_period_changed = detail.period_ends_at != state.detail.period_ends_at
     match provider.status:
         case SubscriptionStatus.INCOMPLETE:
             return Result.ok([])
         case SubscriptionStatus.ACTIVE:
             match state:
                 case IncompleteSubscription() | PastDueSubscription():
-                    events.append(SubscriptionActivated(current_period_end=detail.current_period_end))
+                    events.append(SubscriptionActivated(period_ends_at=detail.period_ends_at))
                 case ActiveSubscription():
                     if is_period_changed:
-                        events.append(SubscriptionRenewed(current_period_end=detail.current_period_end))
+                        events.append(SubscriptionRenewed(period_ends_at=detail.period_ends_at))
         case SubscriptionStatus.PAST_DUE:
             match state:
                 case IncompleteSubscription():
-                    events.extend([SubscriptionActivated(current_period_end=detail.current_period_end), SubscriptionPaymentPastDue()])
+                    events.extend([SubscriptionActivated(period_ends_at=detail.period_ends_at), SubscriptionPaymentPastDue()])
                 case ActiveSubscription():
                     if is_period_changed:
-                        events.append(SubscriptionRenewed(current_period_end=detail.current_period_end))
+                        events.append(SubscriptionRenewed(period_ends_at=detail.period_ends_at))
                     events.append(SubscriptionPaymentPastDue())
                 case PastDueSubscription():
                     if is_period_changed:
-                        events.append(SubscriptionRenewed(current_period_end=detail.current_period_end))
+                        events.append(SubscriptionRenewed(period_ends_at=detail.period_ends_at))
         case SubscriptionStatus.CANCELED | SubscriptionStatus.EXPIRED:
             events.append(SubscriptionEnded(status=provider.status, canceled_at=detail.canceled_at))
             return Result.ok(events)
@@ -93,6 +93,6 @@ def convert_detail(provider: ProviderSubscriptionData) -> SubscriptionDetail:
         product_code=provider.product_code,
         price=provider.price,
         started_at=provider.started_at,
-        current_period_end=provider.current_period_end,
+        period_ends_at=provider.period_ends_at,
         canceled_at=provider.canceled_at,
     )

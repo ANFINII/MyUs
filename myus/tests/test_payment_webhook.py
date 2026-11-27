@@ -341,7 +341,7 @@ def test_payout_links_ledger_entries(make_user: Callable[[str], User]) -> None:
     user = make_user("alice")
     send_subscription(WebhookEventType.SUBSCRIPTION_CREATED, user, "sub_1", SubscriptionStatus.ACTIVE, "evt_1")
     send(WebhookEventType.PAYMENT_SUCCEEDED, "pi_1", "evt_2", paid(user))
-    content = PayoutContent(amount=1060, currency=Currency.JPY, status=PayoutStatus.PAID, arrival_at=datetime(2026, 10, 8, tzinfo=timezone.utc), balance_external_ids=["txn_1"])
+    content = PayoutContent(amount=1060, currency=Currency.JPY, status=PayoutStatus.PAID, arrives_at=datetime(2026, 10, 8, tzinfo=timezone.utc), balance_external_ids=["txn_1"])
 
     assert send(WebhookEventType.PAYOUT_PAID, "po_1", "evt_3", content)
 
@@ -371,7 +371,7 @@ def record_all(user: User) -> None:
     send_subscription(WebhookEventType.SUBSCRIPTION_CREATED, user, "sub_1", SubscriptionStatus.ACTIVE, "evt_1", occurred_at=datetime(2026, 10, 1, tzinfo=timezone.utc))
     send(WebhookEventType.PAYMENT_SUCCEEDED, "pi_1", "evt_2", paid(user), datetime(2026, 10, 1, 1, tzinfo=timezone.utc))
     send(WebhookEventType.REFUND_ISSUED, "pi_1", "evt_3", RefundContent(balances=[balance("txn_r1", -550, 0, datetime(2026, 10, 2, tzinfo=timezone.utc))]), datetime(2026, 10, 2, tzinfo=timezone.utc))
-    content = PayoutContent(amount=1060, currency=Currency.JPY, status=PayoutStatus.PAID, arrival_at=datetime(2026, 10, 8, tzinfo=timezone.utc), balance_external_ids=["txn_1"])
+    content = PayoutContent(amount=1060, currency=Currency.JPY, status=PayoutStatus.PAID, arrives_at=datetime(2026, 10, 8, tzinfo=timezone.utc), balance_external_ids=["txn_1"])
     send(WebhookEventType.PAYOUT_PAID, "po_1", "evt_4", content, datetime(2026, 10, 8, tzinfo=timezone.utc))
 
 

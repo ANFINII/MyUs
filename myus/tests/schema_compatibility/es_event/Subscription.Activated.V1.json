@@ -1,13 +1,13 @@
 {
   "properties": {
-    "current_period_end": {
+    "period_ends_at": {
       "format": "date-time",
-      "title": "Current Period End",
+      "title": "Period Ends At",
       "type": "string"
     }
   },
   "required": [
-    "current_period_end"
+    "period_ends_at"
   ],
   "title": "SubscriptionActivated",
   "type": "object"

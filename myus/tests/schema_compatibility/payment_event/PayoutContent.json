@@ -29,9 +29,9 @@
       "title": "Amount",
       "type": "integer"
     },
-    "arrival_at": {
+    "arrives_at": {
       "format": "date-time",
-      "title": "Arrival At",
+      "title": "Arrives At",
       "type": "string"
     },
     "balance_external_ids": {
@@ -52,7 +52,7 @@
     "amount",
     "currency",
     "status",
-    "arrival_at",
+    "arrives_at",
     "balance_external_ids"
   ],
   "title": "PayoutContent",

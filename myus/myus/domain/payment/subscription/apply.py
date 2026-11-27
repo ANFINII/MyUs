@@ -29,14 +29,14 @@ def apply(state: SubscriptionState | None, envelope: EventEnvelope[SubscriptionE
     match state, envelope.event:
         case None, SubscriptionOpened(detail=detail, status=status):
             return Result.ok(convert_state(detail, status, seq, occurred_at))
-        case IncompleteSubscription(), SubscriptionActivated(current_period_end=current_period_end):
-            return Result.ok(ActiveSubscription(detail=replace(state.detail, current_period_end=current_period_end), seq=seq, last_occurred_at=occurred_at, cancellation_request_id=""))
-        case PastDueSubscription(), SubscriptionActivated(current_period_end=current_period_end):
-            return Result.ok(ActiveSubscription(detail=replace(state.detail, current_period_end=current_period_end), seq=seq, last_occurred_at=occurred_at, cancellation_request_id=state.cancellation_request_id))
+        case IncompleteSubscription(), SubscriptionActivated(period_ends_at=period_ends_at):
+            return Result.ok(ActiveSubscription(detail=replace(state.detail, period_ends_at=period_ends_at), seq=seq, last_occurred_at=occurred_at, cancellation_request_id=""))
+        case PastDueSubscription(), SubscriptionActivated(period_ends_at=period_ends_at):
+            return Result.ok(ActiveSubscription(detail=replace(state.detail, period_ends_at=period_ends_at), seq=seq, last_occurred_at=occurred_at, cancellation_request_id=state.cancellation_request_id))
         case ActiveSubscription(), SubscriptionPaymentPastDue():
             return Result.ok(PastDueSubscription(detail=state.detail, seq=seq, last_occurred_at=occurred_at, cancellation_request_id=state.cancellation_request_id))
-        case ActiveSubscription() | PastDueSubscription(), SubscriptionRenewed(current_period_end=current_period_end):
-            return Result.ok(replace(state, detail=replace(state.detail, current_period_end=current_period_end), seq=seq, last_occurred_at=occurred_at))
+        case ActiveSubscription() | PastDueSubscription(), SubscriptionRenewed(period_ends_at=period_ends_at):
+            return Result.ok(replace(state, detail=replace(state.detail, period_ends_at=period_ends_at), seq=seq, last_occurred_at=occurred_at))
         case IncompleteSubscription() | ActiveSubscription() | PastDueSubscription(), SubscriptionPlanChanged(product_code=product_code, price=price):
             return Result.ok(replace(state, detail=replace(state.detail, product_code=product_code, price=price), seq=seq, last_occurred_at=occurred_at))
         case IncompleteSubscription(), SubscriptionCancellationScheduled(canceled_at=canceled_at):
