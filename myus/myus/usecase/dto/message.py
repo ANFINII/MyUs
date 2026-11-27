@@ -19,6 +19,7 @@ class MessageDTO:
     created_at: datetime
     updated_at: datetime
     author: AuthorDTO
+    reply_authors: list[AuthorDTO]
     reactions: list[MessageReactionDTO]
 
 

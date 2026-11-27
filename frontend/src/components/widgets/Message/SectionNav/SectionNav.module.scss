@@ -20,7 +20,7 @@
 
     &:hover {
       color: rgb(0, 100, 255);
-      background: rgba(240, 248, 255, 0.8);
+      background: rgb(245, 250, 255);
     }
   }
 
@@ -43,18 +43,32 @@
       }
 
       &:hover {
-        background: rgb(240, 245, 255, 0.8);
+        background: rgb(245, 250, 255);
       }
 
-      .nav_title {
-        padding: 3px 0;
-        margin: 0;
-        font-size: 14px;
-        font-weight: 400;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        color: rgb(50, 50, 50);
-        overflow: hidden;
+      .nav_text {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+
+        .nav_title,
+        .nav_channel {
+          margin: 0;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          overflow: hidden;
+        }
+
+        .nav_title {
+          font-size: 14px;
+          font-weight: 500;
+          color: rgb(50, 50, 50);
+        }
+
+        .nav_channel {
+          font-size: 12px;
+          color: rgb(120, 120, 120);
+        }
       }
     }
   }

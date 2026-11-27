@@ -56,6 +56,7 @@ class MessageAPI:
                 nickname=obj.author.nickname,
                 follower_count=obj.author.follower_count,
             ),
+            reply_authors=[],
             reactions=[],
         )
 

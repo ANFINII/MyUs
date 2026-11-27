@@ -871,7 +871,6 @@
   },
   "message": {
     "detail": "Details",
-    "showThread": "View thread",
     "replyCount_one": "{{count}} reply",
     "replyCount_other": "{{count}} replies",
     "thread": "Thread",

@@ -74,7 +74,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const { user } = useUser()
   const { formatNumericDate } = useDatetime()
   const { navRef, handleNav, handleResize } = useNavResize()
-  const { threadRef, resetThreadWidth, handleThreadResize } = useThreadResize()
+  const { threadRef, handleThreadResize } = useThreadResize()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const messageAreaRef = useRef<HTMLDivElement>(null)
@@ -153,7 +153,11 @@ export default function ChatDetail(props: Props): React.JSX.Element {
       return {
         ...prev,
         joinedCount,
-        messages: prev.messages.map((m) => (m.ulid === reply.parentUlid ? { ...m, replyCount: m.replyCount + 1 } : m)),
+        messages: prev.messages.map((m) =>
+          m.ulid === reply.parentUlid
+            ? { ...m, replyCount: m.replyCount + 1, replyAuthors: [reply.author, ...m.replyAuthors.filter((a) => a.ulid !== reply.author.ulid)] }
+            : m,
+        ),
         replies: {
           ...prev.replies,
           [reply.parentUlid]: [...existing, reply],
@@ -226,7 +230,6 @@ export default function ChatDetail(props: Props): React.JSX.Element {
         return
       }
     }
-    resetThreadWidth()
     threadUlidRef.current = ''
     setFormState((prev) => ({ ...prev, selectedUlid: message !== null && message.ulid !== prev.selectedUlid ? message.ulid : '' }))
     router.replace(`/media/chat/${chatUlid}`)

@@ -1,31 +1,33 @@
-import { useRef, useCallback, MouseEvent } from 'react'
+import { useRef, useCallback, MouseEvent, RefCallback } from 'react'
+import { getThreadWidth, saveThreadWidth } from 'utils/functions/media/chat'
 import { useDragResize } from 'components/hooks/useDragResize'
 
 const THREAD_MIN = 300
 const THREAD_MAX_RATIO = 0.6
 
 interface OutProps {
-  threadRef: React.RefObject<HTMLDivElement | null>
-  resetThreadWidth: () => void
+  threadRef: RefCallback<HTMLDivElement>
   handleThreadResize: (e: MouseEvent) => void
 }
 
+const applyThreadWidth = (element: HTMLDivElement, width: number): void => {
+  element.style.width = `${width}px`
+  element.style.flex = 'none'
+}
+
 export function useThreadResize(): OutProps {
-  const threadRef = useRef<HTMLDivElement>(null)
+  const threadElementRef = useRef<HTMLDivElement | null>(null)
   const { handleDrag } = useDragResize()
 
-  const resetThreadWidth = useCallback((): void => {
-    if (threadRef.current) {
-      threadRef.current.style.width = ''
-      threadRef.current.style.flex = ''
-    }
+  const threadRef = useCallback((element: HTMLDivElement | null): void => {
+    threadElementRef.current = element
+    const width = getThreadWidth()
+    if (element && width !== undefined) applyThreadWidth(element, width)
   }, [])
 
   const setThreadWidth = useCallback((width: number): void => {
-    if (threadRef.current) {
-      threadRef.current.style.width = `${width}px`
-      threadRef.current.style.flex = 'none'
-    }
+    saveThreadWidth(width)
+    if (threadElementRef.current) applyThreadWidth(threadElementRef.current, width)
   }, [])
 
   const handleThreadResize = useCallback(
@@ -38,5 +40,5 @@ export function useThreadResize(): OutProps {
     [handleDrag, setThreadWidth],
   )
 
-  return { threadRef, resetThreadWidth, handleThreadResize }
+  return { threadRef, handleThreadResize }
 }

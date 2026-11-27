@@ -861,7 +861,6 @@
   },
   "message": {
     "detail": "詳細",
-    "showThread": "スレッド表示",
     "replyCount": "返信 {{count}} 件",
     "thread": "スレッド",
     "loginRequired": "ログインが必要です",

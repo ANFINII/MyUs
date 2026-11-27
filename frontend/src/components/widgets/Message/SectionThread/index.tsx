@@ -1,4 +1,4 @@
-import { MouseEvent, RefObject } from 'react'
+import { MouseEvent, RefCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Message, MessageReply } from 'types/internal/message'
 import { ReactionEmoji } from 'utils/constants/enum'
@@ -14,7 +14,7 @@ interface Props {
   replies: MessageReply[]
   reply: string
   isDisabled: boolean
-  threadRef: RefObject<HTMLDivElement | null>
+  threadRef: RefCallback<HTMLDivElement>
   onClose: () => void
   onResize: (e: MouseEvent) => void
   onChange: (value: string) => void

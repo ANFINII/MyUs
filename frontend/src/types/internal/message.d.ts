@@ -14,6 +14,7 @@ export interface Message {
   createdAt: Date
   updatedAt: Date
   author: Author
+  replyAuthors: Author[]
   reactions: MessageReaction[]
 }
 
