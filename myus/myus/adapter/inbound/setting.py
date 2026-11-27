@@ -128,7 +128,6 @@ class SettingMypageAPI:
         data = SettingMypageOut(
             ulid=user_data.user.ulid,
             banner=create_url(str(mypage.banner)),
-            nickname=user_data.user.nickname,
             email=mypage.email,
             bio=mypage.bio,
             measurement_id=mypage.measurement_id,
