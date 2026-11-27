@@ -153,7 +153,11 @@ export default function ChatDetail(props: Props): React.JSX.Element {
       return {
         ...prev,
         joinedCount,
-        messages: prev.messages.map((m) => (m.ulid === reply.parentUlid ? { ...m, replyCount: m.replyCount + 1 } : m)),
+        messages: prev.messages.map((m) =>
+          m.ulid === reply.parentUlid
+            ? { ...m, replyCount: m.replyCount + 1, lastRepliedAt: reply.createdAt, replyAuthors: [reply.author, ...m.replyAuthors.filter((a) => a.ulid !== reply.author.ulid)] }
+            : m,
+        ),
         replies: {
           ...prev.replies,
           [reply.parentUlid]: [...existing, reply],

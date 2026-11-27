@@ -13,7 +13,7 @@
   }
 
   &:hover {
-    background: rgb(235, 245, 255);
+    background: rgb(245, 250, 255);
   }
 
   .message_content {
@@ -91,44 +91,52 @@
       }
 
       &.active {
-        color: rgb(20, 100, 180);
-        background: rgb(230, 240, 250);
+        color: rgb(20, 110, 110);
+        border: 1px solid rgb(100, 185, 185);
+        background: rgb(215, 240, 240);
 
         &:hover {
-          background: rgb(220, 235, 250);
+          background: rgb(205, 235, 235);
         }
       }
     }
 
-    .message_thread_row {
+    .message_thread {
       display: flex;
       align-items: center;
-      gap: 4px;
-    }
-
-    .message_thread_link {
-      display: inline-block;
-      height: 24px;
-      padding: 2px 6px;
-      font-size: 12px;
-      font-weight: bold;
-      text-decoration: none;
-      color: rgb(20, 100, 180);
-      border: 1px solid rgba(255, 255, 255, 0);
+      gap: 8px;
+      width: fit-content;
+      margin-top: 5px;
+      padding: 4px 8px 4px 4px;
+      border: none;
       border-radius: 5px;
-      transition: border 0.1s, background 0.1s;
-      user-select: none;
+      background: none;
+      transition: background 0.1s;
       cursor: pointer;
 
       &:hover {
-        color: rgb(20, 100, 180);
-        border: 1px solid rgba(20, 100, 180, 0.5);
+        background: rgb(255, 255, 255);
       }
+    }
+
+    .message_thread_avatars {
+      display: flex;
+      gap: 5px;
+    }
+
+    .message_thread_avatar {
+      border-radius: 5px;
     }
 
     .message_thread_count {
       font-size: 12px;
-      color: rgb(100, 100, 100);
+      font-weight: 700;
+      color: rgb(20, 100, 180);
+    }
+
+    .message_thread_time {
+      font-size: 12px;
+      color: rgb(120, 120, 120);
     }
   }
 
@@ -155,7 +163,7 @@
       }
     }
 
-    .message_reaction_add {
+    .message_action_button {
       display: flex;
       justify-content: center;
       align-items: center;
