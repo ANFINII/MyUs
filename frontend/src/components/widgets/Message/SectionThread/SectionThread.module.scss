@@ -63,7 +63,7 @@
     min-height: 0;
     overflow-y: scroll;
     overscroll-behavior: none;
-    @include scrollbar.scrollbar;
+    @include scrollbar.scrolling;
 
     > div:last-of-type {
       margin-bottom: 10px;
