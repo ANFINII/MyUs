@@ -10,11 +10,12 @@ interface Props {
   size?: 's' | 'm' | 'l'
   isRound?: boolean
   disabled?: boolean
+  listClassName?: string
   actionItems: ActionItem[]
 }
 
 export default function ActionButton(props: Props): React.JSX.Element {
-  const { open, onMenu, size = 'm', isRound = false, disabled = false, actionItems } = props
+  const { open, onMenu, size = 'm', isRound = false, disabled = false, listClassName, actionItems } = props
 
   const actionRef = useRef<HTMLButtonElement>(null)
 
@@ -23,7 +24,7 @@ export default function ActionButton(props: Props): React.JSX.Element {
       <button ref={actionRef} className={style.action_button} disabled={disabled} onClick={onMenu}>
         <IconDots size="18" />
       </button>
-      <div className={style.action_list}>
+      <div className={cx(style.action_list, listClassName)}>
         <ActionList open={open} onClose={onMenu} size={size} triggerRef={actionRef} items={actionItems} />
       </div>
     </div>

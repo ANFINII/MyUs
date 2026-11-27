@@ -27,3 +27,20 @@ export const saveNavWidth = (width: number): void => saveWidth(NAV_WIDTH_KEY, wi
 export const getThreadWidth = (): number | undefined => getWidth(THREAD_WIDTH_KEY)
 
 export const saveThreadWidth = (width: number): void => saveWidth(THREAD_WIDTH_KEY, width)
+
+const scrollArea = (element: HTMLElement): HTMLElement | null => {
+  let parent = element.parentElement
+  while (parent) {
+    const { overflowY } = getComputedStyle(parent)
+    if (overflowY === 'auto' || overflowY === 'scroll') return parent
+    parent = parent.parentElement
+  }
+  return null
+}
+
+export const bottomSpace = (element: HTMLElement): number => {
+  const area = scrollArea(element)
+  const footer = area?.querySelector('footer')
+  const bottom = footer ? footer.getBoundingClientRect().top : (area?.getBoundingClientRect().bottom ?? window.innerHeight)
+  return bottom - element.getBoundingClientRect().bottom
+}

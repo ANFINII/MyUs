@@ -60,6 +60,10 @@
     overflow-y: scroll;
     @include scrollbar.scrollbar;
 
+    > div:last-of-type {
+      margin-bottom: 10px;
+    }
+
     .thread_footer {
       position: sticky;
       bottom: 0;
