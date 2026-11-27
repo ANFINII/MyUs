@@ -14,7 +14,7 @@ class SubscriptionDetail:
     product_code: str
     price: Money
     started_at: datetime
-    current_period_end: datetime
+    period_ends_at: datetime
     canceled_at: datetime
 
 

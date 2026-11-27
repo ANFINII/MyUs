@@ -15,7 +15,7 @@ class ProviderSubscriptionData:
     price: Money
     status: SubscriptionStatus
     started_at: datetime
-    current_period_end: datetime
+    period_ends_at: datetime
     canceled_at: datetime
 
 
@@ -72,7 +72,7 @@ class PayoutContent:
     amount: int
     currency: Currency
     status: PayoutStatus
-    arrival_at: datetime
+    arrives_at: datetime
     balance_external_ids: list[str]
 
 

@@ -16,12 +16,12 @@ class SubscriptionOpened:
 
 @dataclass(frozen=True, slots=True)
 class SubscriptionActivated:
-    current_period_end: datetime
+    period_ends_at: datetime
 
 
 @dataclass(frozen=True, slots=True)
 class SubscriptionRenewed:
-    current_period_end: datetime
+    period_ends_at: datetime
 
 
 @dataclass(frozen=True, slots=True)

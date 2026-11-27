@@ -189,7 +189,7 @@ def convert_stripe_subscription(subscription: stripe.Subscription) -> ProviderSu
         price=stripe_price(subscription),
         status=stripe_subscription_status(subscription.status),
         started_at=stripe_datetime(subscription.start_date),
-        current_period_end=stripe_period_end(subscription),
+        period_ends_at=stripe_period_end(subscription),
         canceled_at=stripe_datetime(subscription.canceled_at),
     )
 
@@ -270,6 +270,6 @@ def convert_stripe_payout(payout: stripe.Payout, balance_external_ids: list[str]
         amount=payout.amount,
         currency=stripe_currency(payout.currency),
         status=stripe_payout_status(payout.status),
-        arrival_at=stripe_datetime(payout.arrival_date),
+        arrives_at=stripe_datetime(payout.arrival_date),
         balance_external_ids=balance_external_ids,
     )
