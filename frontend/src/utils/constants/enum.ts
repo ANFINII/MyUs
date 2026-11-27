@@ -206,7 +206,7 @@ export enum UserpageTab {
   Posts = 'posts',
   Series = 'series',
   Playlist = 'playlist',
-  Ads = 'advertise',
+  Advertise = 'advertise',
 }
 
 export enum EncodeStatus {

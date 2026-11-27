@@ -75,7 +75,7 @@ export default function Userpage(props: Props): React.JSX.Element {
     { key: UserpageTab.Posts, label: t('media.userpage.posts'), icon: <IconGrid size="18" /> },
     { key: UserpageTab.Series, label: t('media.userpage.series'), icon: <IconList size="18" /> },
     { key: UserpageTab.Playlist, label: t('media.userpage.playlist'), icon: <IconPlaylist size="18" /> },
-    { key: UserpageTab.Ads, label: t('media.userpage.advertise'), icon: <IconAdvertise size="18" /> },
+    { key: UserpageTab.Advertise, label: t('media.userpage.advertise'), icon: <IconAdvertise size="18" /> },
   ]
 
   const tabSearch: Record<UserpageTab, Search | undefined> = {
@@ -83,7 +83,7 @@ export default function Userpage(props: Props): React.JSX.Element {
     [UserpageTab.Posts]: search,
     [UserpageTab.Series]: undefined,
     [UserpageTab.Playlist]: undefined,
-    [UserpageTab.Ads]: { ...search, count: advertises.length },
+    [UserpageTab.Advertise]: { ...search, count: advertises.length },
   }
 
   const handleBioView = () => setIsBioView(!isBioView)
@@ -237,7 +237,7 @@ export default function Userpage(props: Props): React.JSX.Element {
         {selectedTab === UserpageTab.Playlist &&
           (playlists.length === 0 ? <Empty content={t('media.userpage.playlistEmpty')} /> : <CardList items={playlists} Content={PlaylistCard} />)}
 
-        {selectedTab === UserpageTab.Ads &&
+        {selectedTab === UserpageTab.Advertise &&
           (advertises.length === 0 ? (
             <Empty content={t('media.userpage.advertiseEmpty')} />
           ) : (
