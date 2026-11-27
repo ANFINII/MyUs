@@ -14,8 +14,8 @@
     border: 1px solid rgb(225, 230, 240);
     border-bottom: none;
     border-radius: 10px 10px 0 0;
-    background: rgb(255, 255, 255);
     box-shadow: 0 -2px 10px rgba(20, 30, 60, 0.1);
+    background: rgb(255, 255, 255);
     overflow: hidden;
     z-index: 65;
   }
@@ -24,8 +24,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-shrink: 0;
     gap: 10px;
+    flex-shrink: 0;
     padding: 16px 7px 16px 16px;
     border-bottom: 1px solid rgb(225, 230, 240);
 
