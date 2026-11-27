@@ -66,10 +66,10 @@ export const removeMessageLinks = (html: string, hrefs: string[]): string => {
   if (hrefs.length === 0) return html
   const doc = new DOMParser().parseFromString(html, 'text/html')
   doc.querySelectorAll('a').forEach((a) => {
-    if (hrefs.includes(a.getAttribute('href') ?? '')) a.remove()
-  })
-  doc.querySelectorAll('p').forEach((p) => {
-    if ((p.textContent ?? '').trim().length === 0) p.remove()
+    if (!hrefs.includes(a.getAttribute('href') ?? '')) return
+    const p = a.closest('p')
+    a.remove()
+    if (p && (p.textContent ?? '').trim().length === 0) p.remove()
   })
   return doc.body.innerHTML
 }
