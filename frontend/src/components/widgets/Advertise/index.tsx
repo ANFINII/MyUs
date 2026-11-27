@@ -18,7 +18,7 @@ interface Props {
   className?: string
 }
 
-export default function Ad(props: Props): React.JSX.Element {
+export default function Advertise(props: Props): React.JSX.Element {
   const { userUlid, channelName, isLarge = false, isVideoOnly = false, isAutoPlay = true, className } = props
 
   const { t } = useTranslation()
