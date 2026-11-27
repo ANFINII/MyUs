@@ -12,7 +12,7 @@ import SideBarItem from './SideBarItem'
 export default function SideBar(): React.JSX.Element {
   const router = useRouter()
 
-  const isActive = (path: string) => String(router.pathname) === path
+  const isActive = (path: string) => router.pathname === path || router.pathname.startsWith(`${path}/`)
   const handleRouter = (path: string) => () => router.push(path)
 
   const sideBarItems = [
