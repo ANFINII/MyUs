@@ -52,7 +52,7 @@ interface Props {
 export default function ChatDetail(props: Props): React.JSX.Element {
   const { data, threadUlid } = props
   const { detail, list, series } = data
-  const { isPurchased, saleEndsOn, product } = detail
+  const { saleEndsOn, isPurchased, product } = detail
 
   const initFormState = {
     messages: detail.messages,

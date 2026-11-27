@@ -13,13 +13,13 @@ from ..common import filter_queryset, get_ids_queryset
 from ...common import get_save_new_ids, sort_ids
 
 
-AUDIO_FIELDS = ["channel_id", "title", "content", "lyric", "image", "audio", "gain", "encode_status", "is_published", "published_at", "updated_at"]
+AUDIO_FIELDS = ["channel_id", "category_id", "title", "content", "lyric", "image", "audio", "gain", "encode_status", "is_published", "published_at", "updated_at"]
 HIRES_FIELDS = ["audio_id", "file", "sample_rate", "bit_depth"]
 
 
 class AudioRepository(AudioInterface):
     def queryset(self) -> QuerySet[Audio]:
-        return Audio.objects.select_related("channel", "channel__owner", "hires").prefetch_related("hashtag", "category").annotate(like_count=Count("like"))
+        return Audio.objects.select_related("channel", "channel__owner", "category", "hires").prefetch_related("hashtag").annotate(like_count=Count("like"))
 
     def filter_audio_queryset(self, filter: FilterOption) -> QuerySet[Audio]:
         qs = Audio.objects.all()
@@ -66,13 +66,13 @@ class AudioRepository(AudioInterface):
         return Result.ok(None)
 
     @Result.shield_exception()
+    def is_liked(self, media_id: int, user_id: int) -> Result[bool, FatalError]:
+        return Result.ok(Audio.objects.filter(id=media_id, like__id=user_id).exists())
+
+    @Result.shield_exception()
     def count(self, filter: FilterOption) -> Result[int, FatalError]:
         qs = filter_queryset(self.filter_audio_queryset(filter), filter)
         return Result.ok(qs.count())
-
-    @Result.shield_exception()
-    def is_liked(self, media_id: int, user_id: int) -> Result[bool, FatalError]:
-        return Result.ok(Audio.objects.filter(id=media_id, like__id=user_id).exists())
 
     @Result.shield_exception()
     def save_view_count(self, media_id: int) -> Result[int, FatalError]:

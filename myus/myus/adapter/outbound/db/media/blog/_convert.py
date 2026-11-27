@@ -1,5 +1,6 @@
 from django_ulid.models import ulid
 from myus.db.models.media import Blog
+from myus.domain.category.data import CategoryData
 from myus.domain.channel.data import ChannelData
 from myus.domain.hashtag.data import HashtagData
 from myus.domain.media.blog.data import BlogData
@@ -7,7 +8,6 @@ from myus.domain.media.blog.data import BlogData
 
 def convert_data(obj: Blog) -> BlogData:
     assert hasattr(obj, "like_count"), "like_count is required"
-    category = next(iter(obj.category.all()), None)
     return BlogData(
         id=obj.id,
         ulid=obj.ulid,
@@ -19,7 +19,6 @@ def convert_data(obj: Blog) -> BlogData:
         view_count=obj.view_count,
         like_count=obj.like_count,
         is_promotion=obj.is_promotion,
-        category_ulid=category.ulid if category is not None else "",
         is_published=obj.is_published,
         published_at=obj.published_at,
         created_at=obj.created_at,
@@ -35,6 +34,12 @@ def convert_data(obj: Blog) -> BlogData:
             is_default=obj.channel.is_default,
             subscriber_count=obj.channel.subscriber_count,
         ),
+        category=CategoryData(
+            id=obj.category.id,
+            ulid=obj.category.ulid,
+            jp_name=obj.category.jp_name,
+            en_name=obj.category.en_name,
+        ),
         hashtags=[HashtagData(id=t.id, ulid=t.ulid, name=t.name) for t in obj.hashtag.all()],
     )
 
@@ -44,6 +49,7 @@ def marshal_data(data: BlogData) -> Blog:
         id=data.id if data.id != 0 else None,
         ulid=data.ulid if data.ulid else ulid.new(),
         channel_id=data.channel.id,
+        category_id=data.category.id,
         title=data.title,
         content=data.content,
         richtext=data.richtext,

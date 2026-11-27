@@ -153,7 +153,7 @@ def update_manage_video(user_id: int, ulid: str, input: VideoUpdateDTO, image: U
 
     category_data = category_data_ret.ok_value
 
-    save_ret = atomic_result(lambda: save_video_data(update_data, category_data))
+    save_ret = atomic_result(lambda: save_video_data(replace(update_data, category=category_data)))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -278,7 +278,7 @@ def update_manage_audio(user_id: int, ulid: str, input: AudioUpdateDTO, image: U
 
     category_data = category_data_ret.ok_value
 
-    save_ret = atomic_result(lambda: save_audio_data(update_data, category_data))
+    save_ret = atomic_result(lambda: save_audio_data(replace(update_data, category=category_data)))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -570,7 +570,7 @@ def update_manage_blog(user_id: int, ulid: str, input: BlogUpdateDTO, image: Upl
 
     category_data = category_data_ret.ok_value
 
-    save_ret = atomic_result(lambda: save_blog_data(update_data, category_data, save_product))
+    save_ret = atomic_result(lambda: save_blog_data(replace(update_data, category=category_data), save_product))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -748,7 +748,7 @@ def update_manage_comic(user_id: int, ulid: str, input: ComicUpdateDTO, image: U
 
     category_data = category_data_ret.ok_value
 
-    save_ret = atomic_result(lambda: save_comic_data(update_data, category_data, save_product))
+    save_ret = atomic_result(lambda: save_comic_data(replace(update_data, category=category_data), save_product))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -925,7 +925,7 @@ def update_manage_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_
 
     category_data = category_data_ret.ok_value
 
-    save_ret = atomic_result(lambda: save_picture_data(update_data, category_data, save_product))
+    save_ret = atomic_result(lambda: save_picture_data(replace(update_data, category=category_data), save_product))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -1111,7 +1111,7 @@ def update_manage_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[
     category_data = category_data_ret.ok_value
 
     extend_period = obj.ends_on if len(purchase_ids) > 0 and is_period_extended else None
-    save_ret = atomic_result(lambda: save_chat_data(update_data, category_data, save_product, extend_period))
+    save_ret = atomic_result(lambda: save_chat_data(replace(update_data, category=category_data), save_product, extend_period))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 

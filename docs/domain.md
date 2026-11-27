@@ -61,7 +61,7 @@
 - 認証：`UserInterface.authenticate`
 - メディアの `SortOption`・`FilterOption`：スコア順で登録しているチャンネルの投稿を上げる `user_id`、詳細ページで今のメディアを外す `exclude_id`
 - 広告の検索の条件：広告はメディアの種類ではないので、`domain/advertise/interface.py` に広告用を置く。`SortType` は `ID`・`CREATED` だけで、`FilterOption` に広告の種類の `advertise_type` を持つ
-- カテゴリ・ハッシュタグの `bulk_save(media_type, media_id, objs)`：メディアへの紐づけの保存
+- ハッシュタグの `bulk_save(media_type, media_id, objs)`：メディアへの紐づけの保存
 - 外部サービスの窓口 `PaymentInterface`：DB のリポジトリではないので `get_ids`・`bulk_get` を持たない
 
 ## ルール

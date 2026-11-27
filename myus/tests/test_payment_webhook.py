@@ -8,6 +8,7 @@ from django.core.management import call_command
 from django.db import connection
 from myus.db.models.channel import Channel
 from myus.db.models.common import Advertise
+from myus.db.models.master import Category
 from myus.db.models.media import Chat
 from myus.db.models.payment import PaymentEvent, PaymentLedgerEntry, PaymentPayout, PaymentTransaction, Product, Purchase, Subscription
 from myus.db.models.user import User, UserPlan
@@ -105,7 +106,8 @@ def make_product(seller: User, product_type: ProductType) -> Product:
 
 def make_chat_product(seller: User, period: date | None) -> Product:
     channel = Channel.objects.create(owner=seller, name="channel", is_default=False)
-    chat = Chat.objects.create(channel=channel, title="チャット", content="チャット", ends_on=period, is_published=True, published_at=datetime.now(timezone.utc))
+    category = Category.objects.create(jp_name="その他", en_name="Other")
+    chat = Chat.objects.create(channel=channel, category=category, title="チャット", content="チャット", ends_on=period, is_published=True, published_at=datetime.now(timezone.utc))
     created = Product.objects.create(seller=seller, product_type=ProductType.CHAT, object_id=chat.id, price=500, currency=Currency.JPY)
     product: Product = Product.objects.get(id=created.id)
     return product

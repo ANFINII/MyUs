@@ -37,7 +37,8 @@ interface Props {
 
 export default function ManageVideoEdit(props: Props): React.JSX.Element {
   const { channels, categories, data } = props
-  const { categoryUlid, title, content, isPublished, publishedAt, isAdvertise } = data
+  const { title, content, isAdvertise, isPublished, publishedAt, category } = data
+  const categoryUlid = category.ulid
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -48,7 +49,7 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
   const [isUploading, setIsUploading] = useState<boolean>(false)
   const [percent, setPercent] = useState<number>(0)
   const [video, setVideo] = useState<File>()
-  const [values, setValues] = useState<VideoUpdateIn>({ categoryUlid, title, content, isPublished, publishedAt, isAdvertise, videoUpload: '' })
+  const [values, setValues] = useState<VideoUpdateIn>({ title, content, isPublished, publishedAt, isAdvertise, videoUpload: '', categoryUlid })
 
   const isEncodeFailed = data.encodeStatus === EncodeStatus.Failed
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
@@ -103,7 +104,15 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
         <VStack gap="8">
           {isEncodeFailed && <Alert type="error">{t('manage.video.encodeFailedNotice')}</Alert>}
           <ToggleCard label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
-          <DatePicker label={t('manage.form.publishedAt')} name="publishedAt" value={datetimeLocal(values.publishedAt)} onChange={handlePublishedAt} minDate={dateLocal()} disabled={!isPublishedAtEdit} isTime />
+          <DatePicker
+            label={t('manage.form.publishedAt')}
+            name="publishedAt"
+            value={datetimeLocal(values.publishedAt)}
+            onChange={handlePublishedAt}
+            minDate={dateLocal()}
+            disabled={!isPublishedAtEdit}
+            isTime
+          />
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={data.channel.ulid} options={channelOptions} disabled />
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} value={values.title} required error={error} onChange={handleInput} />

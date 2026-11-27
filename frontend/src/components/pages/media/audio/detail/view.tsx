@@ -31,7 +31,7 @@ interface Props {
 export default function AudioDetail(props: Props): React.JSX.Element {
   const { data } = props
   const { detail, list, series } = data
-  const { image, audio, gain, lyric, isPublished, isPurchased, hires, product, ...other } = detail
+  const { lyric, image, audio, gain, isPurchased, isPublished, hires, product, ...other } = detail
 
   const router = useRouter()
   const { t } = useTranslation()

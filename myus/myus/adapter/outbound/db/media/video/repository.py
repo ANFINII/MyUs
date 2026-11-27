@@ -12,12 +12,12 @@ from ..common import filter_queryset, get_ids_queryset
 from ...common import get_save_new_ids, sort_ids
 
 
-VIDEO_FIELDS = ["channel_id", "title", "content", "image", "video", "convert", "encode_status", "is_advertise", "is_published", "published_at", "updated_at"]
+VIDEO_FIELDS = ["channel_id", "category_id", "title", "content", "image", "video", "convert", "encode_status", "is_advertise", "is_published", "published_at", "updated_at"]
 
 
 class VideoRepository(VideoInterface):
     def queryset(self) -> QuerySet[Video]:
-        return Video.objects.select_related("channel", "channel__owner").prefetch_related("hashtag", "category").annotate(like_count=Count("like"))
+        return Video.objects.select_related("channel", "channel__owner", "category").prefetch_related("hashtag").annotate(like_count=Count("like"))
 
     def filter_video_queryset(self, filter: FilterOption) -> QuerySet[Video]:
         qs = Video.objects.all()
@@ -61,13 +61,13 @@ class VideoRepository(VideoInterface):
         return Result.ok(None)
 
     @Result.shield_exception()
+    def is_liked(self, media_id: int, user_id: int) -> Result[bool, FatalError]:
+        return Result.ok(Video.objects.filter(id=media_id, like__id=user_id).exists())
+
+    @Result.shield_exception()
     def count(self, filter: FilterOption) -> Result[int, FatalError]:
         qs = filter_queryset(self.filter_video_queryset(filter), filter)
         return Result.ok(qs.count())
-
-    @Result.shield_exception()
-    def is_liked(self, media_id: int, user_id: int) -> Result[bool, FatalError]:
-        return Result.ok(Video.objects.filter(id=media_id, like__id=user_id).exists())
 
     @Result.shield_exception()
     def save_view_count(self, media_id: int) -> Result[int, FatalError]:

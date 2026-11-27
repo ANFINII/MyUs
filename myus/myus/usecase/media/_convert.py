@@ -1,7 +1,5 @@
 from typing import assert_never
 from django.utils import timezone
-from myus.domain.category.data import CategoryData
-from myus.domain.category.interface import CategoryInterface
 from myus.domain.media.audio.data import AudioData
 from myus.domain.media.audio.interface import AudioInterface
 from myus.domain.media.blog.data import BlogData
@@ -94,52 +92,40 @@ def get_media_user_data(is_like: bool, channel_id: int, user_id: int | None) -> 
 
 
 @Result.shield_exception()
-def create_video_data(data: VideoData, category_data: CategoryData) -> Result[int, FatalError]:
+def create_video_data(data: VideoData) -> Result[int, FatalError]:
     repo = injector.get(VideoInterface)
-    category_repo = injector.get(CategoryInterface)
     ids_ret = repo.bulk_save([data])
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
     new_ids = ids_ret.ok_value
     assert len(new_ids) == 1, "作成に失敗しました"
-    category_ret = category_repo.bulk_save(MediaType.VIDEO, new_ids[0], [category_data])
-    if category_ret.is_err:
-        return Result.err(category_ret.err_value)
 
     return Result.ok(new_ids[0])
 
 
 @Result.shield_exception()
-def create_audio_data(data: AudioData, category_data: CategoryData) -> Result[int, FatalError]:
+def create_audio_data(data: AudioData) -> Result[int, FatalError]:
     repo = injector.get(AudioInterface)
-    category_repo = injector.get(CategoryInterface)
     ids_ret = repo.bulk_save([data])
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
     new_ids = ids_ret.ok_value
     assert len(new_ids) == 1, "作成に失敗しました"
-    category_ret = category_repo.bulk_save(MediaType.AUDIO, new_ids[0], [category_data])
-    if category_ret.is_err:
-        return Result.err(category_ret.err_value)
 
     return Result.ok(new_ids[0])
 
 
 @Result.shield_exception()
-def create_blog_data(data: BlogData, category_data: CategoryData, price: Money | None) -> Result[int, FatalError]:
+def create_blog_data(data: BlogData, price: Money | None) -> Result[int, FatalError]:
     repo = injector.get(BlogInterface)
-    category_repo = injector.get(CategoryInterface)
     ids_ret = repo.bulk_save([data])
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
     new_ids = ids_ret.ok_value
     assert len(new_ids) == 1, "作成に失敗しました"
-    category_ret = category_repo.bulk_save(MediaType.BLOG, new_ids[0], [category_data])
-    if category_ret.is_err:
-        return Result.err(category_ret.err_value)
 
     if price is not None:
         product_repo = injector.get(ProductInterface)
@@ -152,52 +138,40 @@ def create_blog_data(data: BlogData, category_data: CategoryData, price: Money |
 
 
 @Result.shield_exception()
-def create_comic_data(data: ComicData, category_data: CategoryData) -> Result[int, FatalError]:
+def create_comic_data(data: ComicData) -> Result[int, FatalError]:
     repo = injector.get(ComicInterface)
-    category_repo = injector.get(CategoryInterface)
     ids_ret = repo.bulk_save([data])
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
     new_ids = ids_ret.ok_value
     assert len(new_ids) == 1, "作成に失敗しました"
-    category_ret = category_repo.bulk_save(MediaType.COMIC, new_ids[0], [category_data])
-    if category_ret.is_err:
-        return Result.err(category_ret.err_value)
 
     return Result.ok(new_ids[0])
 
 
 @Result.shield_exception()
-def create_picture_data(data: PictureData, category_data: CategoryData) -> Result[int, FatalError]:
+def create_picture_data(data: PictureData) -> Result[int, FatalError]:
     repo = injector.get(PictureInterface)
-    category_repo = injector.get(CategoryInterface)
     ids_ret = repo.bulk_save([data])
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
     new_ids = ids_ret.ok_value
     assert len(new_ids) == 1, "作成に失敗しました"
-    category_ret = category_repo.bulk_save(MediaType.PICTURE, new_ids[0], [category_data])
-    if category_ret.is_err:
-        return Result.err(category_ret.err_value)
 
     return Result.ok(new_ids[0])
 
 
 @Result.shield_exception()
-def create_chat_data(data: ChatData, category_data: CategoryData) -> Result[int, FatalError]:
+def create_chat_data(data: ChatData) -> Result[int, FatalError]:
     repo = injector.get(ChatInterface)
-    category_repo = injector.get(CategoryInterface)
     ids_ret = repo.bulk_save([data])
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
     new_ids = ids_ret.ok_value
     assert len(new_ids) == 1, "作成に失敗しました"
-    category_ret = category_repo.bulk_save(MediaType.CHAT, new_ids[0], [category_data])
-    if category_ret.is_err:
-        return Result.err(category_ret.err_value)
 
     return Result.ok(new_ids[0])
 

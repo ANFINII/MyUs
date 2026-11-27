@@ -2,7 +2,6 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
-from myus.utils.enum.media import MediaType
 from .data import CategoryData
 
 
@@ -35,8 +34,4 @@ class CategoryInterface(ABC):
 
     @abstractmethod
     def bulk_get(self, ids: list[int]) -> Result[list[CategoryData], FatalError]:
-        ...
-
-    @abstractmethod
-    def bulk_save(self, media_type: MediaType, media_id: int, objs: list[CategoryData]) -> Result[list[int], FatalError]:
         ...

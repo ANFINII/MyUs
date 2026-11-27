@@ -1,5 +1,6 @@
 from django_ulid.models import ulid
 from myus.db.models.media import Chat
+from myus.domain.category.data import CategoryData
 from myus.domain.channel.data import ChannelData
 from myus.domain.hashtag.data import HashtagData
 from myus.domain.media.chat.data import ChatData
@@ -9,7 +10,6 @@ def convert_data(obj: Chat) -> ChatData:
     assert hasattr(obj, "like_count"), "like_count is required"
     assert hasattr(obj, "thread_total"), "thread_total is required"
     assert hasattr(obj, "joined_total"), "joined_total is required"
-    category = next(iter(obj.category.all()), None)
     return ChatData(
         id=obj.id,
         ulid=obj.ulid,
@@ -21,7 +21,6 @@ def convert_data(obj: Chat) -> ChatData:
         sale_ends_on=obj.sale_ends_on,
         thread_count=obj.thread_total,
         joined_count=obj.joined_total,
-        category_ulid=category.ulid if category is not None else "",
         is_published=obj.is_published,
         published_at=obj.published_at,
         created_at=obj.created_at,
@@ -37,6 +36,12 @@ def convert_data(obj: Chat) -> ChatData:
             is_default=obj.channel.is_default,
             subscriber_count=obj.channel.subscriber_count,
         ),
+        category=CategoryData(
+            id=obj.category.id,
+            ulid=obj.category.ulid,
+            jp_name=obj.category.jp_name,
+            en_name=obj.category.en_name,
+        ),
         hashtags=[HashtagData(id=t.id, ulid=t.ulid, name=t.name) for t in obj.hashtag.all()],
     )
 
@@ -46,6 +51,7 @@ def marshal_data(data: ChatData) -> Chat:
         id=data.id if data.id != 0 else None,
         ulid=data.ulid if data.ulid else ulid.new(),
         channel_id=data.channel.id,
+        category_id=data.category.id,
         title=data.title,
         content=data.content,
         view_count=data.view_count,

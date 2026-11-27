@@ -4,7 +4,7 @@
 
 ## 型の項目
 
-Data・DTO・In・Out・FE の型の項目は、次の順に並べる。作るときの引数も同じ順にする。FE のコンポーネントの Props は対象外。
+Data・DTO・In・Out・FE の型の項目は、次の順に並べる。作るときの引数と、`const { title, content } = data` のように取り出すときも、元の型の定義の順にする。FE のコンポーネントの Props は対象外。
 
 1. ID: `id` → `ulid` → つながりの ID。`author_id`・`parent_id`・`object_id` など
 2. 値: 意味の近いものを並べる。区分・数・本文・金額などで、`Money` も値として扱う
@@ -54,7 +54,7 @@ class ChatData:
 
 ## モデルの列
 
-型の項目と同じ順にする。ただし `created_at`・`updated_at` は必ず一番最後に置く。`=` の位置はそろえ、名前の長さが変わったら同じクラスの列を全部そろえ直す。
+型の項目と同じ順にする。ただし `created_at`・`updated_at` は必ず一番最後に置く。数 `view_count` の後ろに、いいね `like`・ハッシュタグ `hashtag` などの ManyToMany を置き、その後ろに状態と日時を置く。`=` の位置はそろえ、名前の長さが変わったら同じクラスの列を全部そろえ直す。
 
 ```python
 # よい例
@@ -97,6 +97,7 @@ FE の hooks と useState の並びは [frontend.md](frontend.md) の「hooks �
 - メディア: `MediaType` の定義の順。`Video` → `Audio` → `Blog` → `Comic` → `Picture` → `Chat`
 - 定義: 汎用のもの → 一覧 → 詳細。`lib/query/options.ts` などでは `user` を先頭に置く
 - 変換の関数: `convert` 系 → `marshal` 系 → それ以外
+- Interface と Repository のメソッド: `get_ids` → `bulk_get` → `bulk_save` → `bulk_delete` → 判定の `is_liked` など → `count` → 加算の `save_view_count` など
 - import: [backend.md](backend.md) と [frontend.md](frontend.md) の「インポート」に従う
 
 ## 同じ形は近くに
