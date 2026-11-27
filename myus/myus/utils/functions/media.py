@@ -42,7 +42,7 @@ def upload_rule(upload_type: UploadType) -> UploadRuleData:
     match upload_type:
         case ImageUpload():
             return UploadRuleData(extensions=IMAGE_EXTENSIONS, content_type_prefix="image/", max_size=IMAGE_MAX_SIZE)
-        case MediaUpload.VIDEO | MediaUpload.ADVERTISE:
+        case MediaUpload.VIDEO | MediaUpload.ADS:
             return UploadRuleData(extensions=VIDEO_EXTENSIONS, content_type_prefix="video/", max_size=VIDEO_MAX_SIZE)
         case MediaUpload.AUDIO:
             return UploadRuleData(extensions=AUDIO_EXTENSIONS, content_type_prefix="audio/", max_size=AUDIO_MAX_SIZE)
@@ -93,7 +93,7 @@ def is_image(file: UploadedFile) -> bool:
 
 def media_formats(upload_type: MediaUpload) -> set[str]:
     match upload_type:
-        case MediaUpload.VIDEO | MediaUpload.ADVERTISE:
+        case MediaUpload.VIDEO | MediaUpload.ADS:
             return VIDEO_FORMATS
         case MediaUpload.AUDIO:
             return AUDIO_FORMATS
@@ -171,7 +171,7 @@ def save_upload(file: UploadedFile, upload_type: UploadType, ulid: str) -> str:
             path = image_upload_path(upload_type, ulid, extension)
         case MediaUpload.VIDEO:
             path = video_path(upload_type, ulid, extension)
-        case MediaUpload.ADVERTISE:
+        case MediaUpload.ADS:
             path = advertise_video_path(ulid, extension)
         case MediaUpload.AUDIO:
             path = audios_path(ulid, extension)
@@ -300,7 +300,7 @@ def image_upload_path(upload_type: ImageUpload, ulid: str, extension: str) -> st
             return avatar_path(upload_type, ulid, extension)
         case ImageUpload.VIDEO | ImageUpload.AUDIO | ImageUpload.BLOG | ImageUpload.COMIC | ImageUpload.PICTURE:
             return image_path(upload_type, ulid, extension)
-        case ImageUpload.ADVERTISE:
+        case ImageUpload.ADS:
             return advertise_image_path(ulid, extension)
         case _:
             assert False, f"未対応のUploadType: {upload_type}"

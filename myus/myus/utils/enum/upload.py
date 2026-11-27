@@ -11,11 +11,11 @@ class ImageUpload(str, Enum):
     COMIC = "comic"
     COMIC_PAGE = "comic_page"
     PICTURE = "picture"
-    ADVERTISE = "advertise"
+    ADS = "advertise"
 
 
 class MediaUpload(str, Enum):
     VIDEO = "video"
     AUDIO = "audio"
     HIRES = "hires"
-    ADVERTISE = "advertise"
+    ADS = "advertise"

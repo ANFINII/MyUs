@@ -1,17 +1,17 @@
 from enum import Enum
 
 
-class AdvertiseType(str, Enum):
+class AdsType(str, Enum):
     ALL = "All"
     ONE = "One"
 
 
-class AdvertiseStatus(str, Enum):
+class AdsStatus(str, Enum):
     PENDING = "Pending"
     ACTIVE = "Active"
     CANCELED = "Canceled"
 
 
-class AdvertiseFormat(str, Enum):
+class AdsFormat(str, Enum):
     IMAGE = "Image"
     VIDEO = "Video"

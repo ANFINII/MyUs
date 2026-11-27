@@ -2,7 +2,7 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from typing import assert_never
 from django.utils.timezone import localdate
-from myus.domain.advertise.price import ADVERTISE_CANCEL_DAYS, advertise_refund, advertise_used_days
+from myus.domain.advertise.price import ADS_CANCEL_DAYS, advertise_refund, advertise_used_days
 from myus.domain.advertise.interface import AdvertiseInterface, FilterOption as AdvertiseFilterOption, PageOption as AdvertisePageOption, SortOption as AdvertiseSortOption
 from myus.domain.media.chat.data import ChatData
 from myus.domain.payment.customer.interface import PaymentCustomerInterface
@@ -21,7 +21,7 @@ from myus.domain.payment.transaction.interface import TransactionInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, CommandError, ConflictError, FatalError, FindError, ForbiddenError, HistoryCorruptedError, InputError, NotFoundError, Result, ValidationError
-from myus.utils.enum.advertise import AdvertiseType, AdvertiseStatus
+from myus.utils.enum.advertise import AdsType, AdsStatus
 from myus.utils.enum.i18n import Locale
 from myus.utils.enum.payment import CancelError, PaymentProvider, PaymentType, RefundError, SubscriptionStatus
 from myus.utils.enum.user import PlanName
@@ -211,7 +211,7 @@ def create_advertise_checkout(user_id: int, advertise_ulid: str, locale: Locale)
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    if obj.type != AdvertiseType.ALL or obj.status != AdvertiseStatus.PENDING:
+    if obj.type != AdsType.ALL or obj.status != AdsStatus.PENDING:
         log.warning("not pending", advertise_ulid=advertise_ulid, type=obj.type.value, status=obj.status.value)
         return Result.err(ValidationError("error.advertiseAlreadyPaid"))
 
@@ -263,12 +263,12 @@ def cancel_advertise(user_id: int, advertise_ulid: str) -> Result[RefundResult, 
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    if obj.type != AdvertiseType.ALL or obj.status != AdvertiseStatus.ACTIVE or obj.transaction_id == 0 or obj.ends_on is None:
+    if obj.type != AdsType.ALL or obj.status != AdsStatus.ACTIVE or obj.transaction_id == 0 or obj.ends_on is None:
         log.info("not cancelable", advertise_ulid=advertise_ulid, type=obj.type.value, status=obj.status.value, transaction_id=obj.transaction_id)
         return Result.err(ValidationError("error.advertiseCancelExpired"))
 
     used_days = advertise_used_days(obj.weeks, obj.ends_on, localdate())
-    if used_days > ADVERTISE_CANCEL_DAYS:
+    if used_days > ADS_CANCEL_DAYS:
         log.info("cancel expired", advertise_ulid=advertise_ulid, used_days=used_days)
         return Result.err(ValidationError("error.advertiseCancelExpired"))
 
@@ -294,7 +294,7 @@ def cancel_advertise(user_id: int, advertise_ulid: str) -> Result[RefundResult, 
             log.warning("refund result unknown", advertise_ulid=advertise_ulid)
         return Result.ok(refund_result)
 
-    save_ret = repo.bulk_save([replace(obj, status=AdvertiseStatus.CANCELED)])
+    save_ret = repo.bulk_save([replace(obj, status=AdsStatus.CANCELED)])
     if save_ret.is_err:
         log.error("refunded but not canceled", advertise_ulid=advertise_ulid, error=str(save_ret.err_value))
         return Result.err(save_ret.err_value)

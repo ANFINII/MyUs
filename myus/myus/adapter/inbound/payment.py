@@ -7,7 +7,7 @@ from myus.usecase.manage.advertise.core import get_manage_advertise_price
 from myus.usecase.payment.core import cancel_advertise, cancel_subscription, change_plan, create_advertise_checkout, create_checkout, create_payment_method_session, create_product_checkout, get_plan_prices, get_seller, get_subscription, onboard_seller, receive_payment_event, revoke_cancellation, verify_webhook
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
-from myus.utils.enum.advertise import AdvertiseFormat
+from myus.utils.enum.advertise import AdsFormat
 from myus.utils.enum.i18n import Region
 from myus.utils.enum.payment import PaymentProvider, RefundError, SubscriptionStatus, WebhookVerifyError
 from .auth import auth_check
@@ -139,7 +139,7 @@ class PaymentAPI:
 
     @staticmethod
     @router.get("/advertise/price", response={200: AdvertisePriceOut, 400: ErrorOut, 500: ErrorOut})
-    def advertise_price(request: HttpRequest, weeks: int, format: AdvertiseFormat, regions: Query[list[Region]]):
+    def advertise_price(request: HttpRequest, weeks: int, format: AdsFormat, regions: Query[list[Region]]):
         log.info("request", weeks=weeks, format=format.value, regions=[r.value for r in regions])
 
         user_id_ret = auth_check(request)

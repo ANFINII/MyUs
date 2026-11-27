@@ -6,7 +6,7 @@ from myus.domain.advertise.price import ACTIVE_USER_DAYS, advertise_price, adver
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.access_log import AccessType
-from myus.utils.enum.advertise import AdvertiseType, AdvertiseFormat
+from myus.utils.enum.advertise import AdsType, AdsFormat
 from myus.utils.enum.i18n import Currency, Region
 from ..access_log._convert import get_active_user_count_data, save_access_data
 from ..dto.advertise import AdvertisePriceDTO
@@ -15,7 +15,7 @@ from ..dto.advertise import AdvertisePriceDTO
 @Result.shield_exception()
 def save_view_count_data(advertise_id: int, view_count: int, ip_address: str) -> Result[int, FatalError]:
     repo = injector.get(AdvertiseInterface)
-    access_ret = save_access_data(ip_address, AccessType.ADVERTISE, advertise_id)
+    access_ret = save_access_data(ip_address, AccessType.ADS, advertise_id)
     if access_ret.is_err:
         return Result.err(access_ret.err_value)
 
@@ -32,7 +32,7 @@ def save_view_count_data(advertise_id: int, view_count: int, ip_address: str) ->
 
 
 def is_active(ad: AdvertiseData, today: date) -> bool:
-    if ad.type != AdvertiseType.ONE:
+    if ad.type != AdsType.ONE:
         return False
     if ad.ends_on is None:
         return True
@@ -46,7 +46,7 @@ def advertise_pace(ad: AdvertiseData, today: date) -> float:
 
 
 @Result.shield_exception()
-def get_advertise_price_data(weeks: int, format: AdvertiseFormat, regions: list[Region], currency: Currency) -> Result[AdvertisePriceDTO, FatalError]:
+def get_advertise_price_data(weeks: int, format: AdsFormat, regions: list[Region], currency: Currency) -> Result[AdvertisePriceDTO, FatalError]:
     count_ret = get_active_user_count_data(timezone.now() - timedelta(days=ACTIVE_USER_DAYS))
     if count_ret.is_err:
         return Result.err(count_ret.err_value)

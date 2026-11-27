@@ -6,7 +6,7 @@ import { queryKeys } from 'lib/query/keys'
 import { Advertise, AdvertiseList } from 'types/internal/advertise'
 import { deleteManageAdvertises } from 'api/internal/manage/delete'
 import { postPaymentAdvertiseCheckout } from 'api/internal/payment'
-import { AdvertiseStatus, AdvertiseType, FetchError } from 'utils/constants/enum'
+import { AdsStatus, AdsType, FetchError } from 'utils/constants/enum'
 import { isAdvertiseRunning } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
 import { dateLocal, toDate } from 'utils/functions/datetime'
@@ -60,10 +60,10 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
   }
 
   const statusCell = (advertise: Advertise): React.ReactNode => {
-    if (advertise.status === AdvertiseStatus.Pending) {
+    if (advertise.status === AdsStatus.Pending) {
       return <Button color="green" size="s" name={t('manage.advertise.payShort')} loading={loading} onClick={() => handlePay(advertise)} />
     }
-    if (advertise.status === AdvertiseStatus.Canceled) return t('manage.advertise.statusCanceled')
+    if (advertise.status === AdsStatus.Canceled) return t('manage.advertise.statusCanceled')
     return isAdvertiseRunning(advertise) ? t('manage.advertise.statusActive') : t('manage.advertise.statusEnded')
   }
 
@@ -107,7 +107,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
       header: t('manage.table.type'),
       align: 'center',
       className: style.normal,
-      cell: (a) => (a.type === AdvertiseType.All ? t('manage.advertise.allShort') : t('manage.advertise.oneShort')),
+      cell: (a) => (a.type === AdsType.All ? t('manage.advertise.allShort') : t('manage.advertise.oneShort')),
     },
     {
       key: 'url',
@@ -155,7 +155,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
       align: 'right',
       className: style.normal,
       cellClass: style.number,
-      cell: (a) => (a.type === AdvertiseType.All ? formatPrice(a.price.amount, a.price.currency, i18n.language) : '-'),
+      cell: (a) => (a.type === AdsType.All ? formatPrice(a.price.amount, a.price.currency, i18n.language) : '-'),
     },
     {
       key: 'isPublished',

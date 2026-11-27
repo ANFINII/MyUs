@@ -1,7 +1,7 @@
 from typing import assert_never
 from ninja import File, Form, Router, UploadedFile
 from django.http import HttpRequest
-from myus.domain.advertise.interface import ADVERTISE_PAGE_SIZE, PageOption
+from myus.domain.advertise.interface import ADS_PAGE_SIZE, PageOption
 from myus.domain.media.common import MEDIA_PAGE_SIZE
 from myus.usecase.dto.advertise import AdvertiseCreateDTO, AdvertiseUpdateDTO
 from myus.usecase.dto.media import VideoUpdateDTO, AudioUpdateDTO, BlogUpdateDTO, ComicUpdateDTO, PictureUpdateDTO, ChatUpdateDTO
@@ -769,7 +769,7 @@ class ManageAdvertiseAPI:
 
     @staticmethod
     @router.get("", response={200: AdvertiseListOut, 400: ErrorOut, 500: ErrorOut})
-    def list(request: HttpRequest, search: str = "", limit: Limit = ADVERTISE_PAGE_SIZE, offset: Offset = 0):
+    def list(request: HttpRequest, search: str = "", limit: Limit = ADS_PAGE_SIZE, offset: Offset = 0):
         log.info("request", search=search, limit=limit, offset=offset)
 
         user_id_ret = auth_check(request)

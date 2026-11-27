@@ -3,11 +3,11 @@ from dataclasses import dataclass, field
 from datetime import date
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
-from myus.utils.enum.advertise import AdvertiseType, AdvertiseStatus
+from myus.utils.enum.advertise import AdsType, AdsStatus
 from .data import AdvertiseData
 
 
-ADVERTISE_PAGE_SIZE = 50
+ADS_PAGE_SIZE = 50
 
 
 class SortType(Enum):
@@ -22,8 +22,8 @@ class FilterOption:
     is_published: bool | None = None
     owner_id: int = 0
     search: str = ""
-    advertise_type: AdvertiseType | None = None
-    status: AdvertiseStatus | None = None
+    advertise_type: AdsType | None = None
+    status: AdsStatus | None = None
     ends_on: date | None = None
 
 

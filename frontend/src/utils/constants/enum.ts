@@ -206,7 +206,7 @@ export enum UserpageTab {
   Posts = 'posts',
   Series = 'series',
   Playlist = 'playlist',
-  Advertise = 'advertise',
+  Ads = 'advertise',
 }
 
 export enum EncodeStatus {
@@ -252,18 +252,18 @@ export enum NotificationObjectType {
   Message = 'Message',
 }
 
-export enum AdvertiseType {
+export enum AdsType {
   All = 'All',
   One = 'One',
 }
 
-export enum AdvertiseStatus {
+export enum AdsStatus {
   Pending = 'Pending',
   Active = 'Active',
   Canceled = 'Canceled',
 }
 
-export enum AdvertiseFormat {
+export enum AdsFormat {
   Image = 'Image',
   Video = 'Video',
 }

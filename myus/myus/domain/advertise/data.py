@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from datetime import date, datetime
-from myus.utils.enum.advertise import AdvertiseType, AdvertiseStatus, AdvertiseFormat
+from myus.utils.enum.advertise import AdsType, AdsStatus, AdsFormat
 from myus.utils.enum.i18n import Region
 from ..payment.data import Money
 
@@ -20,9 +20,9 @@ class AdvertiseData:
     impression: int
     weeks: int
     price: Money
-    type: AdvertiseType
-    status: AdvertiseStatus
-    format: AdvertiseFormat
+    type: AdsType
+    status: AdsStatus
+    format: AdsFormat
     is_published: bool
     ends_on: date | None
     created_at: datetime

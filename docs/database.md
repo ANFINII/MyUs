@@ -203,3 +203,4 @@ models.UniqueConstraint(fields=["aggregate_type", "aggregate_id", "seq"], name="
 | `hires` | high resolution | どこでも |
 | `tx` | transaction | インデックスの名前だけ |
 | `ledger` | ledger entry | インデックスの名前だけ |
+| `ads` | advertise | モデル `Advertise` とその型・URL・保存する値を除くすべて |

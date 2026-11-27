@@ -2,7 +2,7 @@ from django_ulid.models import ulid
 from myus.db.models.common import Advertise
 from myus.domain.advertise.data import AdvertiseData
 from myus.domain.payment.data import Money
-from myus.utils.enum.advertise import AdvertiseType, AdvertiseStatus, AdvertiseFormat
+from myus.utils.enum.advertise import AdsType, AdsStatus, AdsFormat
 from myus.utils.enum.i18n import Currency, Region
 
 
@@ -21,9 +21,9 @@ def convert_data(obj: Advertise) -> AdvertiseData:
         impression=obj.impression,
         weeks=obj.weeks,
         price=Money(amount=obj.price, currency=Currency(obj.currency)),
-        type=AdvertiseType(obj.type),
-        status=AdvertiseStatus(obj.status),
-        format=AdvertiseFormat(obj.format),
+        type=AdsType(obj.type),
+        status=AdsStatus(obj.status),
+        format=AdsFormat(obj.format),
         is_published=obj.is_published,
         ends_on=obj.ends_on,
         created_at=obj.created_at,

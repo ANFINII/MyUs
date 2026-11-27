@@ -1,6 +1,6 @@
 from django_ulid.models import ulid
 from django.db import models
-from myus.utils.constants.choice import ADVERTISE_TYPE_CHOICES, ADVERTISE_STATUS_CHOICES, ADVERTISE_FORMAT_CHOICES, CURRENCY_CHOICES
+from myus.utils.constants.choice import ADS_TYPE_CHOICES, ADS_STATUS_CHOICES, ADS_FORMAT_CHOICES, CURRENCY_CHOICES
 from myus.utils.functions.file import advertise_image_upload, advertise_video_upload
 from .master import Category
 from .user import User
@@ -53,9 +53,9 @@ class Advertise(models.Model):
     video          = models.FileField(upload_to=advertise_video_upload, max_length=255, blank=True)
     view_count     = models.IntegerField(default=0)
     impression     = models.IntegerField()
-    type           = models.CharField(choices=ADVERTISE_TYPE_CHOICES, max_length=3)
-    status         = models.CharField(choices=ADVERTISE_STATUS_CHOICES, max_length=10)
-    format         = models.CharField(choices=ADVERTISE_FORMAT_CHOICES, max_length=10)
+    type           = models.CharField(choices=ADS_TYPE_CHOICES, max_length=3)
+    status         = models.CharField(choices=ADS_STATUS_CHOICES, max_length=10)
+    format         = models.CharField(choices=ADS_FORMAT_CHOICES, max_length=10)
     weeks          = models.IntegerField()
     price          = models.IntegerField()
     currency       = models.CharField(choices=CURRENCY_CHOICES, max_length=3)

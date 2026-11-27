@@ -16,7 +16,7 @@ from myus.domain.payment.event.data import AdvertisePaidContent, BalanceData, Pa
 from myus.usecase.payment._convert import PAYMENT_EVENT_MAX_ATTEMPTS
 from myus.usecase.payment.core import cancel_advertise, export_ledger, process_payment_events, receive_payment_event, replay_payment_events, requeue_payment_events
 from myus.utils.common.result import FatalError, Result, ValidationError
-from myus.utils.enum.advertise import AdvertiseType, AdvertiseStatus, AdvertiseFormat
+from myus.utils.enum.advertise import AdsType, AdsStatus, AdsFormat
 from myus.utils.enum.i18n import Currency, Region
 from myus.utils.enum.payment import LedgerEntryType, PaymentProvider, PaymentStatus, PayoutStatus, ProductType, SubscriptionStatus, WebhookEventType
 from myus.utils.enum.user import PlanName
@@ -121,9 +121,9 @@ def make_advertise(author: User) -> Advertise:
         url="https://example.com",
         content="広告",
         impression=0,
-        type=AdvertiseType.ALL,
-        status=AdvertiseStatus.PENDING,
-        format=AdvertiseFormat.VIDEO,
+        type=AdsType.ALL,
+        status=AdsStatus.PENDING,
+        format=AdsFormat.VIDEO,
         weeks=2,
         price=600,
         currency=Currency.JPY,
@@ -505,7 +505,7 @@ def test_advertise_payment_starts_period(make_user: Callable[[str], User]) -> No
     assert send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_a1", "evt_1", advertise_paid(user, advertise.ulid))
 
     advertise.refresh_from_db()
-    assert advertise.status == AdvertiseStatus.ACTIVE
+    assert advertise.status == AdsStatus.ACTIVE
     assert advertise.ends_on == date(2026, 10, 14)
     assert ledger(LedgerEntryType.SALE) == [("txn_a1", 600, 54)]
     assert transaction_status("pi_a1") == PaymentStatus.CAPTURED
@@ -534,7 +534,7 @@ def test_advertise_payment_of_other_user_is_not_applied(make_user: Callable[[str
     assert send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_a1", "evt_1", advertise_paid(user, advertise.ulid))
 
     advertise.refresh_from_db()
-    assert advertise.status == AdvertiseStatus.PENDING
+    assert advertise.status == AdsStatus.PENDING
     assert payment_event("evt_1").last_error == ""
 
 
@@ -549,7 +549,7 @@ def test_advertise_cancel_refunds_unused_days(make_user: Callable[[str], User], 
 
     assert ret.is_ok, ret
     advertise.refresh_from_db()
-    assert advertise.status == AdvertiseStatus.CANCELED
+    assert advertise.status == AdsStatus.CANCELED
     assert fake_payment.refunds == [("pi_a1", 514)]
     assert fake_payment.idempotency_keys == [f"advertise-cancel-{advertise.ulid}"]
 
@@ -566,5 +566,5 @@ def test_advertise_cancel_after_three_days_is_rejected(make_user: Callable[[str]
     assert ret.is_err
     assert isinstance(ret.err_value, ValidationError)
     advertise.refresh_from_db()
-    assert advertise.status == AdvertiseStatus.ACTIVE
+    assert advertise.status == AdsStatus.ACTIVE
     assert fake_payment.refunds == []
