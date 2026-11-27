@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Message } from 'types/internal/message'
 import { ReactionEmoji } from 'utils/constants/enum'
 import { reactionEmojiMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
 import { sanitizeHtml } from 'utils/functions/sanitize'
+import { useClickOutside } from 'components/hooks/useClickOutside'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
@@ -38,11 +39,15 @@ export default function MessageItem(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { user } = useUser()
   const { formatDatetime } = useDatetime()
+  const pickerRef = useRef<HTMLDivElement>(null)
+  const pickerTriggerRef = useRef<HTMLButtonElement>(null)
   const [isMenu, setIsMenu] = useState<boolean>(false)
   const [isPicker, setIsPicker] = useState<boolean>(false)
   const [isEdit, setIsEdit] = useState<boolean>(false)
   const [isModal, setIsModal] = useState<boolean>(false)
   const [editText, setEditText] = useState<string>(message.text)
+
+  useClickOutside({ actionRef: pickerRef, triggerRef: pickerTriggerRef, isActive: isPicker, onClick: () => setIsPicker(false) })
 
   const chatUlid = String(router.query.ulid ?? '')
   const threadPath = `/media/chat/${chatUlid}/thread/${message.ulid}`
@@ -133,13 +138,13 @@ export default function MessageItem(props: Props): React.JSX.Element {
           </button>
         )}
         {onReaction && !isDisabled && (
-          <button type="button" className={style.message_action_button} title={t('message.addReaction')} onClick={handlePicker}>
+          <button ref={pickerTriggerRef} type="button" className={style.message_action_button} title={t('message.addReaction')} onClick={handlePicker}>
             <IconSmile size="16" />
           </button>
         )}
         <ActionButton open={isMenu} onMenu={handleMenu} actionItems={actionItems} />
         {isPicker && (
-          <div className={style.message_reaction_picker}>
+          <div ref={pickerRef} className={style.message_reaction_picker}>
             {Object.values(ReactionEmoji).map((emoji) => (
               <button key={emoji} type="button" onClick={() => handleReaction(emoji)}>
                 {reactionEmojiMap[emoji]}
