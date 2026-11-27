@@ -863,6 +863,7 @@
     "detail": "詳細",
     "replyCount": "返信 {{count}} 件",
     "thread": "スレッド",
+    "threadReply": "スレッドで返信",
     "loginRequired": "ログインが必要です",
     "period": "期間 {{datetime}}",
     "noPeriod": "期間 無期限",

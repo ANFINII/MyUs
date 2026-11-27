@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, TouchEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Message, MessageReply } from 'types/internal/message'
 import { ReactionEmoji } from 'utils/constants/enum'
@@ -23,9 +23,11 @@ import MessageDeleteModal from 'components/widgets/Modal/MessageDelete'
 import style from './MessageItem.module.scss'
 import ChatEditor from '../ChatEditor'
 import MessageLink from '../MessageLink'
+import MessageSheet from '../MessageSheet'
 
 const REPLY_AUTHOR_MAX = 3
 const POPUP_HEIGHT = 120
+const LONG_PRESS_MS = 500
 
 interface Props {
   message: Message | MessageReply
@@ -45,6 +47,8 @@ export default function MessageItem(props: Props): React.JSX.Element {
   const { user } = useUser()
   const { formatTime } = useDatetime()
   const actionRef = useRef<HTMLDivElement>(null)
+  const pressRef = useRef<number>(0)
+  const isPressRef = useRef<boolean>(false)
   const pickerRef = useRef<HTMLDivElement>(null)
   const pickerTriggerRef = useRef<HTMLButtonElement>(null)
   const [isMenu, setIsMenu] = useState<boolean>(false)
@@ -53,6 +57,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
   const [isPickerUp, setIsPickerUp] = useState<boolean>(false)
   const [isEdit, setIsEdit] = useState<boolean>(false)
   const [isModal, setIsModal] = useState<boolean>(false)
+  const [isSheet, setIsSheet] = useState<boolean>(false)
   const [editText, setEditText] = useState<string>(message.text)
   const { links, handleLinkClick } = useMessageLinks(message.text)
 
@@ -102,6 +107,30 @@ export default function MessageItem(props: Props): React.JSX.Element {
     setIsPicker(false)
   }
 
+  const handleSheet = () => setIsSheet(!isSheet)
+
+  const handlePressStart = () => {
+    if (isEdit) return
+    pressRef.current = window.setTimeout(() => {
+      isPressRef.current = true
+      setIsSheet(true)
+    }, LONG_PRESS_MS)
+  }
+
+  const handlePressCancel = () => window.clearTimeout(pressRef.current)
+
+  const handlePressEnd = (e: TouchEvent<HTMLDivElement>) => {
+    window.clearTimeout(pressRef.current)
+    if (!isPressRef.current) return
+    isPressRef.current = false
+    e.preventDefault()
+  }
+
+  const handleSheetReaction = (emoji: ReactionEmoji) => {
+    handleReaction(emoji)
+    setIsSheet(false)
+  }
+
   const handleCopyLink = () => {
     navigator.clipboard.writeText(router.buildUrl(linkPath))
   }
@@ -116,8 +145,16 @@ export default function MessageItem(props: Props): React.JSX.Element {
       : []),
   ]
 
+  const sheetItems = onThread ? [{ icon: <IconChat size="16" />, label: t('message.threadReply'), onClick: () => onThread(message) }, ...actionItems] : actionItems
+
   return (
-    <div id={messageElementId(message.ulid)} className={cx(style.message_item, isFocus && style.focus)}>
+    <div
+      id={messageElementId(message.ulid)}
+      className={cx(style.message_item, isFocus && style.focus)}
+      onTouchStart={handlePressStart}
+      onTouchMove={handlePressCancel}
+      onTouchEnd={handlePressEnd}
+    >
       <AvatarLink src={message.author.avatar} ulid={message.author.ulid} title={message.author.nickname} />
       <div className={style.message_content}>
         <div className={style.message_meta}>
@@ -182,6 +219,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
           </div>
         )}
       </div>
+      {isSheet && <MessageSheet actionItems={sheetItems} onReaction={onReaction && !isDisabled ? handleSheetReaction : undefined} onClose={handleSheet} />}
       <MessageDeleteModal open={isModal} onClose={handleModal} onAction={handleDelete} message={message} />
     </div>
   )
