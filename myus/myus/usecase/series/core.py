@@ -42,7 +42,7 @@ def get_series_list(channel_ulid: str) -> Result[list[SeriesDTO], FindError]:
 
         first = medias[0]
         image = media_image(first) or channel.avatar
-        data.append(SeriesDTO(ulid=series.ulid, title=series.title, media_type=series.media_type, count=len(medias), media_ulid=first.ulid, image=create_url(image), updated_at=series.updated_at))
+        data.append(SeriesDTO(ulid=series.ulid, title=series.title, media_type=series.media_type, count=len(medias), image=create_url(image), updated_at=series.updated_at))
 
     return Result.ok(data)
 
@@ -95,7 +95,7 @@ def get_manage_series_list(user_id: int, channel_ulid: str) -> Result[list[Serie
         return Result.err(series_ret.err_value)
 
     series_list = series_ret.ok_value
-    return Result.ok([SeriesDTO(ulid=s.ulid, title=s.title, media_type=s.media_type, count=len(s.media_ids), media_ulid="", image="", updated_at=s.updated_at) for s in series_list])
+    return Result.ok([SeriesDTO(ulid=s.ulid, title=s.title, media_type=s.media_type, count=len(s.media_ids), image="", updated_at=s.updated_at) for s in series_list])
 
 
 @Result.shield_exception()
