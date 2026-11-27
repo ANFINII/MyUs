@@ -40,7 +40,7 @@ interface Props {
 
 export default function SectionContent(props: Props): React.JSX.Element {
   const { detail, series, subscriberCount, isContent, isContentExpand, isFollowDisable, isOwner, onLike, onSubscribe, onHashtags, onContentExpand, onClose } = props
-  const { ulid, title, content, thread, joined, endsOn, expiresAt, viewCount, likeCount, publishedAt, channel, hashtags, mediaUser } = detail
+  const { ulid, title, content, threadCount, joinedCount, endsOn, expiresAt, viewCount, likeCount, publishedAt, channel, hashtags, mediaUser } = detail
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -75,11 +75,11 @@ export default function SectionContent(props: Props): React.JSX.Element {
               </HStack>
               <HStack gap="2">
                 <IconPerson size="14" type="base" />
-                <span>{joined.toLocaleString()}</span>
+                <span>{joinedCount.toLocaleString()}</span>
               </HStack>
               <HStack gap="2">
                 <IconChat size="14" />
-                <span>{thread.toLocaleString()}</span>
+                <span>{threadCount.toLocaleString()}</span>
               </HStack>
               <CountLike isLike={mediaUser.isLike} disable={!user.isActive} size="14" count={likeCount} onClick={onLike} />
             </HStack>

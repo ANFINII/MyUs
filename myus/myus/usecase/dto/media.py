@@ -103,8 +103,8 @@ class PictureDetailDTO(MediaDetailDTO):
 
 @dataclass(frozen=True, slots=True)
 class ChatDetailDTO(MediaDetailDTO):
-    thread: int
-    joined: int
+    thread_count: int
+    joined_count: int
     is_purchased: bool
     ends_on: date | None
     sale_ends_on: date | None
