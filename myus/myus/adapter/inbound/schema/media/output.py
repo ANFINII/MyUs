@@ -1,6 +1,7 @@
 from datetime import date, datetime
 from pydantic import BaseModel
 from myus.utils.enum.media import EncodeStatus
+from ..category import CategoryOut
 from ..channel import ChannelOut
 from ..comment import CommentOut
 from ..hashtag import HashtagOut
@@ -37,7 +38,6 @@ class PictureUrlOut(BaseModel):
 
 class MediaOut(BaseModel):
     ulid: str
-    category_ulid: str
     title: str
     content: str
     view_count: int
@@ -47,6 +47,7 @@ class MediaOut(BaseModel):
     created_at: datetime
     updated_at: datetime
     channel: ChannelOut
+    category: CategoryOut
 
 
 class MediaDetailOut(BaseModel):

@@ -37,7 +37,7 @@ interface Props {
 
 export default function ManageVideoEdit(props: Props): React.JSX.Element {
   const { channels, categories, data } = props
-  const { categoryUlid, title, content, isPublished, publishedAt, isAdvertise } = data
+  const { category, title, content, isPublished, publishedAt, isAdvertise } = data
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -48,7 +48,7 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
   const [isUploading, setIsUploading] = useState<boolean>(false)
   const [percent, setPercent] = useState<number>(0)
   const [video, setVideo] = useState<File>()
-  const [values, setValues] = useState<VideoUpdateIn>({ categoryUlid, title, content, isPublished, publishedAt, isAdvertise, videoUpload: '' })
+  const [values, setValues] = useState<VideoUpdateIn>({ categoryUlid: category.ulid, title, content, isPublished, publishedAt, isAdvertise, videoUpload: '' })
 
   const isEncodeFailed = data.encodeStatus === EncodeStatus.Failed
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))

@@ -38,7 +38,7 @@ interface Props {
 
 export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const { channels, categories, seller, data } = props
-  const { categoryUlid, title, content, isCommercial, isPublished, publishedAt } = data
+  const { category, title, content, isCommercial, isPublished, publishedAt } = data
   const price = data.product?.price.amount ?? 0
   const currency = data.product?.price.currency ?? seller.currency
 
@@ -49,7 +49,7 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const { error, validate } = useRequired()
   const [isSale, setIsSale] = useState<boolean>(!!data.product)
   const [images, setImages] = useState<ImageItem[]>(data.images.map((image) => ({ key: image.path, src: image.url })))
-  const [values, setValues] = useState<Omit<PictureUpdateIn, 'images'>>({ categoryUlid, title, content, price, isCommercial, isPublished, publishedAt })
+  const [values, setValues] = useState<Omit<PictureUpdateIn, 'images'>>({ categoryUlid: category.ulid, title, content, price, isCommercial, isPublished, publishedAt })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]

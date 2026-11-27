@@ -1,3 +1,4 @@
+import { Category } from 'types/internal/category'
 import { Channel } from 'types/internal/channel'
 import { Comment } from 'types/internal/comment'
 import { Hashtag } from 'types/internal/hashtag'
@@ -25,7 +26,6 @@ export interface MediaUser {
 
 export interface Media {
   ulid: string
-  categoryUlid: string
   title: string
   content: string
   viewCount: number
@@ -35,6 +35,7 @@ export interface Media {
   createdAt: Date
   updatedAt: Date
   channel: Channel
+  category: Category
 }
 
 export interface MediaDetail {
