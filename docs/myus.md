@@ -437,7 +437,7 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 
 #### 料金プラン（`myus/domain/payment/plan.py`）
 - テーブルではなくコードの定数（Free・Basic・Standard・Premium・Ultimate）
-- 値段（通貨ごとの `Money`。円とドル）、広告表示上限、動画のアップロードの上限 `max_video_size` など。動画の上限は Free 5GB・Basic 10GB・Standard 20GB・Premium と Ultimate 30GB で、`usecase/payment/_convert.py` の `get_video_max_size_data` で取る。Stripe の Price の ID は環境変数（`STRIPE_PRICE_ID_*`）
+- 料金（通貨ごとの `Money`。円とドル）、広告表示上限、動画のアップロードの上限 `max_video_size` など。動画の上限は Free 5GB・Basic 10GB・Standard 20GB・Premium と Ultimate 30GB で、`usecase/payment/_convert.py` の `get_video_max_size_data` で取る。Stripe の Price の ID は環境変数（`STRIPE_PRICE_ID_*`）
 
 #### Category / Hashtag
 - カテゴリーは日本語と英語の名前を持つ。ハッシュタグは入力された名前だけ
@@ -459,7 +459,7 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 - メディアの閲覧を1回ごとに1行で残す。メディアの種類・カテゴリー・見た人の地方・日時を持つ
 - 残すのは、メディアの閲覧数 `view_count` を足したときだけ。同じ IP アドレスから続けて見ても、`AccessLog` で間を空けたものしか数えない
 - 地方は、ログインしている人のプロフィールの国と都道府県から決める。ログインしていない人とプロフィールが空の人は空
-- 全体広告の値段を、カテゴリーごと・地方ごとの閲覧数から決めるときの元にする。今は貯めるだけで、どこからも読まない
+- 全体広告の料金を、カテゴリーごと・地方ごとの閲覧数から決めるときの元にする。今は貯めるだけで、どこからも読まない
 
 #### Advertise
 - 広告コンテンツ管理
@@ -467,10 +467,10 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 - 表示期間設定
 - 全体/個別配信設定。`type` が `All` のものが全体広告、`One` のものが個別広告
 - 全体広告は有料で、誰でも投稿管理の広告の画面から申し込める。掲載期間は1週間・2週間・4週間から選ぶ。作ると支払待ち `Pending` になり、払うと支払済み `Active` になって、払った日から掲載が始まる。審査はない
-- 全体広告の料金は `domain/advertise/price.py` の定数で決める。料金 = 選んだ地方の値段の合計 × 段の倍率 × 週の数 × 形式の倍率
-- 使う人が少ないうちは、地方ごとの決まった値段で売る。使う人が増えたら、段の倍率で値段が上がる。使った人の数は、`AccessLog` の直近30日の IP アドレスの数で数える
+- 全体広告の料金は `domain/advertise/price.py` の定数で決める。料金 = 選んだ地方の料金の合計 × 段の倍率 × 週の数 × 形式の倍率
+- 使う人が少ないうちは、地方ごとの決まった料金で売る。使う人が増えたら、段の倍率で料金が上がる。使った人の数は、`AccessLog` の直近30日の IP アドレスの数で数える
 
-| 地方 | 1週間の値段 |
+| 地方 | 1週間の料金 |
 |---|---|
 | 関東 | 300円・$2 |
 | 近畿・中部 | 200円・$1.5 |
@@ -487,13 +487,13 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 | 画像だけ `Image` | 1倍 |
 | 動画 `Video` | 2倍 |
 
-- 動画の長さで倍率を分けない。動画の広告は5秒で飛ばせるので、見る人が必ず見るのはどの長さも5秒で同じになる。YouTube も飛ばせる広告の値段を長さで変えていない
+- 動画の長さで倍率を分けない。動画の広告は5秒で飛ばせるので、見る人が必ず見るのはどの長さも5秒で同じになる。YouTube も飛ばせる広告の料金を長さで変えていない
 
 - 作成の画面は `GET /payment/advertise/price` で見積もりを出す。支払の `POST /payment/checkout/advertise` は、送られた額を使わずにサーバーで計算し直し、払う額を広告の `price`・`currency` に残す
 - 画像だけで払ったあとは、動画を足せない。支払待ちのうちは、動画を足したり外したりすると料金を計算し直す
 - 全体広告は、出す地域を1つ以上選ぶ。選んだ地域の人にだけ出す。全部を選べば、どこにでも出す
 - 地域は `Region` の8つの地方で、東北・関東・中部・近畿・中国・四国・九州・海外。北海道は東北に、沖縄は九州に入れ、日本の外はすべて海外にする
-- 払ったあとは、値段の高くなる地域に替えられない。支払待ちのうちは、地域を替えると料金を計算し直す
+- 払ったあとは、料金の高くなる地域に替えられない。支払待ちのうちは、地域を替えると料金を計算し直す
 - 掲載が始まってから3日以内なら、広告主が編集の画面から掲載をやめられる。返す額 = 払った額 × 残りの日数 ÷ 掲載の日数で、使った日数の分を引く。`POST /payment/advertise/cancel` が Stripe に一部の返金を頼み、広告をキャンセル済み `Canceled` にする。決済手数料は Stripe が返さないので、MyUs の持ち出しになる
 - 返金を頼むために、払ったときの取引の id を広告の `transaction_id` に残す。返金の webhook は、ほかの返金と同じく帳簿に記録する
 - 全体広告は表示のたびに、見る人の地域を選んだものから1件を選ぶ。払った額に比べて表示が遅れている広告を先に選び、どの広告も表示回数が1週間あたりの料金に比例するようにする。表示の進み具合は `usecase/advertise/_convert.py` の `ad_pace` で、表示回数 ÷ (1週間あたりの料金 × 掲載が始まってからの日数) で出す。同じなら、その中からランダムに選ぶ
@@ -625,7 +625,7 @@ flowchart TB
 
 `PaymentTransaction`・`PaymentPayout` は、最後に反映したイベントの日時（`last_event_at`）を持ち、それより古いイベントが後から届いても反映しない。明細は届いた順に関係なく、まだ無いものだけ追記する。
 
-サブスクリプションのイベントは、まず Subscription 集約（`myus/domain/payment/subscription/` の `state.py`・`event.py`・`decide.py`・`apply.py`）に通す（`myus/usecase/payment/_convert.py` の `save_subscription_event_data`）。集約は決済会社の状態と今の状態を比べて、必要なイベントだけを `es_event` に追記し、追記後の状態を返す。`Subscription`・`UserPlan` は、この集約の状態から同じトランザクションで作る。作るのは Projector（`project_subscription_data`）で、どの seq まで反映したかを `es_projection_progress`（Projector・集約ごとに1行）に同じトランザクションで保存し、反映済みより進んでいない状態では書かない（届く順番の判断は集約だけが行い、`Subscription` は `last_event_at` を比べない。`last_event_at` には集約が最後に受け入れた日時を入れる）。画面は今まで通り `Subscription`・`UserPlan` を読む。プランの変更（`POST /payment/change`・`change_plan`）は、Stripe のサブスクリプションの値段を差し替え（すぐに変わり、差額は日割りで次の請求で精算する。Stripe の `proration_behavior=create_prorations`）、Stripe が返したサブスクリプションを集約に通す（`Subscription.PlanChanged.V1`）。無料プランへの変更は解約で行う。解約（`cancel_subscription`）は、まず集約に解約の要求（`Subscription.CancellationRequested.V1`）を記録し、そのイベントの ID を冪等キーにして Stripe で期間の終わりの解約を予約する。成功したら Stripe から今のサブスクリプションを取り直して同じように集約に通す（`Subscription` を直接書かない）。webhook を待たずに `canceled_at` が入るので、2回目の解約は Stripe を呼ばずに止まる。決済の画面は `GET /payment/subscription`（`get_subscription`）で今のサブスクリプションが解約予定かどうかと期間の終わりを読み、解約予定なら「〇〇に解約されます」と出して、変更・解約のボタンを隠す。解約の取り消し（`POST /payment/cancel/revoke`・`revoke_cancellation`）は、解約予定のときだけ受け付け、Stripe の期間の終わりの解約の予約を外して（`cancel_at_period_end=false`）、Stripe が返したサブスクリプションを集約に通す。集約は、決済会社の側で解約の日時が空に戻ったら `Subscription.CancellationRevoked.V1` を記録する（Stripe のダッシュボードで取り消したときも同じ）。支払方法（カード）の変更（`POST /payment/method`・`create_payment_method_session`）は、決済会社が用意する画面に送る（Stripe の Billing Portal を、支払方法の変更だけの流れ `payment_method_update` で開く）。変更が終わると決済の画面に戻る。Stripe に断られたら `Subscription.CancellationFailed.V1` を記録する。通信に失敗して結果が分からないときは要求を残し、次の解約で同じ冪等キーを使って呼び直す（Stripe 側で二重にならない）。要求や失敗の記録は、届く順番の判断に使う日時（`last_occurred_at`）を変えない。集約の ID は決済会社のサブスクリプションの ID から `stripe:sub_xxx` の形で決めるので、ID を引くための表は持たない。同じサブスクリプションの最初のイベントが同時に届いても、`es_event` の `(aggregate_type, aggregate_id, seq)` の一意制約でぶつかり、コマンドの再試行で片方にまとまる。`replay_payment_events` で流し直すと、まだ集約の無いサブスクリプションは古い順に集約が作られ、既にある集約はイベントが増えずに同じ状態から `Subscription`・`UserPlan` を作り直す（既存データの移行もこれで行う）。
+サブスクリプションのイベントは、まず Subscription 集約（`myus/domain/payment/subscription/` の `state.py`・`event.py`・`decide.py`・`apply.py`）に通す（`myus/usecase/payment/_convert.py` の `save_subscription_event_data`）。集約は決済会社の状態と今の状態を比べて、必要なイベントだけを `es_event` に追記し、追記後の状態を返す。`Subscription`・`UserPlan` は、この集約の状態から同じトランザクションで作る。作るのは Projector（`project_subscription_data`）で、どの seq まで反映したかを `es_projection_progress`（Projector・集約ごとに1行）に同じトランザクションで保存し、反映済みより進んでいない状態では書かない（届く順番の判断は集約だけが行い、`Subscription` は `last_event_at` を比べない。`last_event_at` には集約が最後に受け入れた日時を入れる）。画面は今まで通り `Subscription`・`UserPlan` を読む。プランの変更（`POST /payment/change`・`change_plan`）は、Stripe のサブスクリプションの料金を差し替え（すぐに変わり、差額は日割りで次の請求で精算する。Stripe の `proration_behavior=create_prorations`）、Stripe が返したサブスクリプションを集約に通す（`Subscription.PlanChanged.V1`）。無料プランへの変更は解約で行う。解約（`cancel_subscription`）は、まず集約に解約の要求（`Subscription.CancellationRequested.V1`）を記録し、そのイベントの ID を冪等キーにして Stripe で期間の終わりの解約を予約する。成功したら Stripe から今のサブスクリプションを取り直して同じように集約に通す（`Subscription` を直接書かない）。webhook を待たずに `canceled_at` が入るので、2回目の解約は Stripe を呼ばずに止まる。決済の画面は `GET /payment/subscription`（`get_subscription`）で今のサブスクリプションが解約予定かどうかと期間の終わりを読み、解約予定なら「〇〇に解約されます」と出して、変更・解約のボタンを隠す。解約の取り消し（`POST /payment/cancel/revoke`・`revoke_cancellation`）は、解約予定のときだけ受け付け、Stripe の期間の終わりの解約の予約を外して（`cancel_at_period_end=false`）、Stripe が返したサブスクリプションを集約に通す。集約は、決済会社の側で解約の日時が空に戻ったら `Subscription.CancellationRevoked.V1` を記録する（Stripe のダッシュボードで取り消したときも同じ）。支払方法（カード）の変更（`POST /payment/method`・`create_payment_method_session`）は、決済会社が用意する画面に送る（Stripe の Billing Portal を、支払方法の変更だけの流れ `payment_method_update` で開く）。変更が終わると決済の画面に戻る。Stripe に断られたら `Subscription.CancellationFailed.V1` を記録する。通信に失敗して結果が分からないときは要求を残し、次の解約で同じ冪等キーを使って呼び直す（Stripe 側で二重にならない）。要求や失敗の記録は、届く順番の判断に使う日時（`last_occurred_at`）を変えない。集約の ID は決済会社のサブスクリプションの ID から `stripe:sub_xxx` の形で決めるので、ID を引くための表は持たない。同じサブスクリプションの最初のイベントが同時に届いても、`es_event` の `(aggregate_type, aggregate_id, seq)` の一意制約でぶつかり、コマンドの再試行で片方にまとまる。`replay_payment_events` で流し直すと、まだ集約の無いサブスクリプションは古い順に集約が作られ、既にある集約はイベントが増えずに同じ状態から `Subscription`・`UserPlan` を作り直す（既存データの移行もこれで行う）。
 
 支払のイベントが、対象のサブスクリプションより先に届いたときは、反映を失敗にして、worker が次の回にもう一度反映する（返金が取引より先に届いたときも同じ）。失敗が30回（10秒ごとで約5分）に達したら反映を諦めて `log.error` を出す。原因を直したら `requeue_payment_events` で戻す。
 
