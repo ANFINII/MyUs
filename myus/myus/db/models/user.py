@@ -30,7 +30,7 @@ class UserManager(BaseUserManager["User"]):
 
 class User(AbstractBaseUser):
     """User"""
-    img         = "../static/img/user_icon.png"
+    img        = "../static/img/user_icon.png"
     id         = models.BigAutoField(primary_key=True)
     ulid       = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
     avatar     = models.ImageField(upload_to=avatar_upload, max_length=255, default=img, blank=True)
@@ -65,20 +65,20 @@ class User(AbstractBaseUser):
 
 class UserProfile(models.Model):
     """UserProfile"""
-    id           = models.BigAutoField(primary_key=True)
-    message      = "電話番号は090-1234-5678の形式で入力する必要があります。最大15桁まで入力できます"
-    phone_no     = RegexValidator(regex=r"\d{2,4}-?\d{2,4}-?\d{3,4}", message=message)
-    user         = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile")
-    last_name    = models.CharField(max_length=50)
-    first_name   = models.CharField(max_length=50)
-    born_on      = models.DateField()
-    gender       = models.CharField(choices=GENDER_CHOICES, max_length=6)
-    phone        = models.CharField(validators=[phone_no], max_length=15, blank=True)
-    country      = models.CharField(max_length=255, choices=COUNTRY_CHOICES)
-    postal_code  = models.CharField(max_length=255, blank=True)
-    prefecture   = models.CharField(max_length=255, blank=True)
-    city         = models.CharField(max_length=255, blank=True)
-    street       = models.CharField(max_length=255, blank=True)
+    id          = models.BigAutoField(primary_key=True)
+    message     = "電話番号は090-1234-5678の形式で入力する必要があります。最大15桁まで入力できます"
+    phone_no    = RegexValidator(regex=r"\d{2,4}-?\d{2,4}-?\d{3,4}", message=message)
+    user        = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile")
+    last_name   = models.CharField(max_length=50)
+    first_name  = models.CharField(max_length=50)
+    born_on     = models.DateField()
+    gender      = models.CharField(choices=GENDER_CHOICES, max_length=6)
+    phone       = models.CharField(validators=[phone_no], max_length=15, blank=True)
+    country     = models.CharField(max_length=255, choices=COUNTRY_CHOICES)
+    postal_code = models.CharField(max_length=255, blank=True)
+    prefecture  = models.CharField(max_length=255, blank=True)
+    city        = models.CharField(max_length=255, blank=True)
+    street      = models.CharField(max_length=255, blank=True)
 
     class Meta:
         db_table = "user_profile"
@@ -137,12 +137,12 @@ class UserNotification(models.Model):
 
 class UserPlan(models.Model):
     """UserPlan"""
-    id           = models.BigAutoField(primary_key=True)
-    user         = models.OneToOneField(User, on_delete=models.CASCADE, related_name="user_plan")
-    plan         = models.CharField(max_length=30, choices=PLAN_CHOICES, default=PlanName.FREE)
-    is_paid      = models.BooleanField(default=False)
-    started_at   = models.DateTimeField(blank=True, null=True)
-    ends_at      = models.DateTimeField(blank=True, null=True)
+    id         = models.BigAutoField(primary_key=True)
+    user       = models.OneToOneField(User, on_delete=models.CASCADE, related_name="user_plan")
+    plan       = models.CharField(max_length=30, choices=PLAN_CHOICES, default=PlanName.FREE)
+    is_paid    = models.BooleanField(default=False)
+    started_at = models.DateTimeField(blank=True, null=True)
+    ends_at    = models.DateTimeField(blank=True, null=True)
 
     def __str__(self):
         return self.plan

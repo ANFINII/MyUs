@@ -19,8 +19,8 @@ class Category(models.Model):
 
 class NgWord(models.Model):
     """NgWord"""
-    id      = models.BigAutoField(primary_key=True)
-    word    = models.CharField(max_length=30, unique=True)
+    id   = models.BigAutoField(primary_key=True)
+    word = models.CharField(max_length=30, unique=True)
 
     def __str__(self):
         return self.word
