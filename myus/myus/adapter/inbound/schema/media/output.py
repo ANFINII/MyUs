@@ -124,8 +124,8 @@ class PictureOut(MediaOut):
 
 
 class ChatOut(MediaOut):
-    thread: int
-    joined: int
+    thread_count: int
+    joined_count: int
     ends_on: date | None
     sale_ends_on: date | None
     product: ProductOut | None
@@ -218,8 +218,8 @@ class PictureDetailOut(MediaDetailOut):
 
 
 class ChatDetailOut(MediaDetailOut):
-    thread: int
-    joined: int
+    thread_count: int
+    joined_count: int
     is_purchased: bool
     ends_on: date | None
     sale_ends_on: date | None

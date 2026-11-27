@@ -120,8 +120,8 @@ export interface PictureUrlOut {
 }
 
 export interface Chat extends Media {
-  thread: number
-  joined: number
+  threadCount: number
+  joinedCount: number
   endsOn?: Date
   saleEndsOn?: Date
   product?: Product
@@ -214,8 +214,8 @@ export interface PictureDetail extends MediaDetail {
 }
 
 export interface ChatDetail extends MediaDetail {
-  thread: number
-  joined: number
+  threadCount: number
+  joinedCount: number
   isPurchased: boolean
   endsOn?: Date
   saleEndsOn?: Date

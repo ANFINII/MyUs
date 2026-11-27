@@ -35,9 +35,9 @@ interface ChatDetailState {
   message: string
   reply: string
   selectedUlid: string
-  joined: number
-  thread: number
   likeCount: number
+  joinedCount: number
+  threadCount: number
   subscriberCount: number
   isLike: boolean
   isSubscribe: boolean
@@ -54,15 +54,15 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const { detail, list, series } = data
   const { saleEndsOn, isPurchased, product } = detail
 
-  const initFormState = {
+  const initFormState: ChatDetailState = {
     messages: detail.messages,
     replies: {},
     message: '',
     reply: '',
     selectedUlid: '',
-    joined: detail.joined,
-    thread: detail.thread,
     likeCount: detail.likeCount,
+    joinedCount: detail.joinedCount,
+    threadCount: detail.threadCount,
     subscriberCount: detail.channel.subscriberCount,
     isLike: detail.mediaUser.isLike,
     isSubscribe: detail.mediaUser.isSubscribe,
@@ -83,7 +83,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const [isContentExpand, setIsContentExpand] = useState<boolean>(false)
   const [formState, setFormState] = useState<ChatDetailState>(initFormState)
 
-  const { messages, replies, message, reply, selectedUlid, joined, thread, likeCount, subscriberCount, isLike, isSubscribe, hashtags } = formState
+  const { messages, replies, message, reply, selectedUlid, likeCount, joinedCount, threadCount, subscriberCount, isLike, isSubscribe, hashtags } = formState
 
   const scrollToBottom = useCallback(() => {
     if (messageAreaRef.current) {
@@ -120,7 +120,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const isLocked = !!product && !isOwner && !isPurchased
   const isSaleClosed = !!saleEndsOn && dateLocal(saleEndsOn) < dateLocal()
   const isFollowDisable = !user.isActive || user.ulid === detail.channel.ownerUlid
-  const headerDetail = { ...detail, joined, thread, likeCount, hashtags, mediaUser: { ...detail.mediaUser, isLike, isSubscribe } }
+  const headerDetail = { ...detail, likeCount, joinedCount, threadCount, hashtags, mediaUser: { ...detail.mediaUser, isLike, isSubscribe } }
 
   const isNewAuthor = (prev: ChatDetailState, authorUlid: string): boolean => {
     const replies = Object.values(prev.replies).flat()
@@ -130,8 +130,8 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const handleWsCreateMessage = (message: Message) => {
     setFormState((prev) => {
       if (prev.messages.some((m) => m.ulid === message.ulid)) return prev
-      const joined = isNewAuthor(prev, message.author.ulid) ? prev.joined + 1 : prev.joined
-      return { ...prev, messages: [...prev.messages, message], joined, thread: prev.thread + 1 }
+      const joinedCount = isNewAuthor(prev, message.author.ulid) ? prev.joinedCount + 1 : prev.joinedCount
+      return { ...prev, messages: [...prev.messages, message], joinedCount, threadCount: prev.threadCount + 1 }
     })
   }
 
@@ -139,10 +139,10 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     setFormState((prev) => {
       const existing = prev.replies[reply.parentUlid] ?? []
       if (existing.some((r) => r.ulid === reply.ulid)) return prev
-      const joined = isNewAuthor(prev, reply.author.ulid) ? prev.joined + 1 : prev.joined
+      const joinedCount = isNewAuthor(prev, reply.author.ulid) ? prev.joinedCount + 1 : prev.joinedCount
       return {
         ...prev,
-        joined,
+        joinedCount,
         messages: prev.messages.map((m) => (m.ulid === reply.parentUlid ? { ...m, replyCount: m.replyCount + 1 } : m)),
         replies: {
           ...prev.replies,
@@ -166,7 +166,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
       const isMessage = prev.messages.some((m) => m.ulid === ulid)
       return {
         ...prev,
-        thread: isMessage ? Math.max(0, prev.thread - 1) : prev.thread,
+        threadCount: isMessage ? Math.max(0, prev.threadCount - 1) : prev.threadCount,
         messages: parentUlid
           ? prev.messages.map((m) => (m.ulid === parentUlid ? { ...m, replyCount: Math.max(0, m.replyCount - 1) } : m)).filter((m) => m.ulid !== ulid)
           : prev.messages.filter((m) => m.ulid !== ulid),
