@@ -17,7 +17,7 @@ const calcPages = (current: number, total: number): (number | '...')[] => {
   return pages
 }
 
-type MarginType = 'mv_16' | 'mv_24' | 'mv_32' | 'mv_40'
+type MarginType = 'mv_16' | 'mv_20'
 
 interface Props {
   currentPage: number
@@ -27,7 +27,7 @@ interface Props {
 }
 
 export default function Pagination(props: Props): React.JSX.Element {
-  const { currentPage, totalPages, margin = 'mv_16', onChange } = props
+  const { currentPage, totalPages, margin = 'mv_20', onChange } = props
 
   const pages = calcPages(currentPage, totalPages)
   const handlePrev = () => onChange(currentPage - 1)

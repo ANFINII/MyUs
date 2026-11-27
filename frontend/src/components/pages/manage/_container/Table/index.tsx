@@ -42,7 +42,7 @@ export default function ManageTable<T>(props: Props<T>): React.JSX.Element {
           selectable
           selectedKeys={selection.keys}
           onSelection={selection.onChange}
-          footer={pagination && <Pagination currentPage={pagination.current} totalPages={pagination.total} onChange={pagination.onChange} />}
+          footer={pagination && <Pagination currentPage={pagination.current} totalPages={pagination.total} margin="mv_16" onChange={pagination.onChange} />}
         />
       </div>
       <DeleteModal
