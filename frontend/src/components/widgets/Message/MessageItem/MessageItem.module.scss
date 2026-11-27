@@ -72,21 +72,28 @@
       height: 25px;
       padding: 0 8px;
       font-size: 12px;
+      font-weight: 500;
+      line-height: 1;
       color: rgb(80, 80, 80);
-      border: 1px solid rgb(220, 220, 220);
+      border: 1px solid transparent;
       border-radius: 15px;
-      background: rgb(245, 245, 245);
+      background: rgb(240, 240, 240);
       transition: border 0.1s, background 0.1s;
       cursor: pointer;
 
-      &:hover {
-        border-color: rgb(180, 180, 180);
+      span {
+        display: flex;
+        align-items: center;
       }
 
       &.active {
         color: rgb(20, 100, 180);
-        border-color: rgba(20, 100, 180, 0.5);
-        background: rgb(230, 240, 255);
+        border-color: rgb(175, 205, 235);
+        background: rgb(230, 240, 250);
+      }
+
+      &:hover {
+        border-color: rgb(225, 225, 225);
       }
     }
 
@@ -168,9 +175,13 @@
       z-index: 10;
 
       button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
         width: 30px;
         height: 30px;
         font-size: 18px;
+        line-height: 1;
         background: none;
         cursor: pointer;
 
