@@ -1,5 +1,3 @@
-@use 'styles/mixin/scrollbar';
-
 .chat_section_nav {
   position: relative;
   display: flex;
@@ -26,9 +24,14 @@
 
   .nav_area {
     flex: 1;
+    scrollbar-width: none;
     overflow-y: auto;
     overscroll-behavior: none;
-    @include scrollbar.scrollbar;
+
+    &.scrolling {
+      scrollbar-width: thin;
+      scrollbar-color: rgb(190, 190, 190) transparent;
+    }
 
     .nav_item {
       display: flex;
