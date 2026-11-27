@@ -149,7 +149,7 @@ export default function Playlists(props: Props): React.JSX.Element {
 
   const button = (
     <ManageHeader count={selectedKeys.size} onModal={handleDeleteModal}>
-      <Button name={t('playlist.new')} color="green" size="s" onClick={handleModal} />
+      <Button name={t('manage.button.new')} color="green" size="s" onClick={handleModal} />
     </ManageHeader>
   )
 
@@ -163,11 +163,11 @@ export default function Playlists(props: Props): React.JSX.Element {
       <Modal
         open={isModal}
         onClose={handleModal}
-        title={t('playlist.new')}
+        title={t('manage.button.new')}
         size="s"
         actions={[
-          { name: t('action.cancel'), color: 'white', disabled: loading, onClick: handleModal },
           { name: t('playlist.createOnly'), color: 'blue', loading, disabled: title.trim() === '', onClick: handleCreate },
+          { name: t('action.cancel'), color: 'white', disabled: loading, onClick: handleModal },
         ]}
       >
         <div className={style.form}>

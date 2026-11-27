@@ -817,7 +817,6 @@
   },
   "playlist": {
     "select": "プレイリスト",
-    "new": "プレイリスト作成",
     "createOnly": "作成",
     "count": "{{count}}曲",
     "title": "タイトル",

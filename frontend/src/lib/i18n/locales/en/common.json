@@ -825,7 +825,6 @@
   },
   "playlist": {
     "select": "Playlist",
-    "new": "Create playlist",
     "createOnly": "Create",
     "count_one": "{{count}} song",
     "count_other": "{{count}} songs",
