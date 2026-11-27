@@ -75,10 +75,10 @@
       font-weight: 500;
       line-height: 1;
       color: rgb(80, 80, 80);
-      border: 1px solid transparent;
+      border: none;
       border-radius: 15px;
       background: rgb(240, 240, 240);
-      transition: border 0.1s, background 0.1s;
+      transition: background 0.1s;
       cursor: pointer;
 
       span {
@@ -86,14 +86,17 @@
         align-items: center;
       }
 
-      &.active {
-        color: rgb(20, 100, 180);
-        border-color: rgb(175, 205, 235);
-        background: rgb(230, 240, 250);
+      &:hover {
+        background: rgb(230, 230, 230);
       }
 
-      &:hover {
-        border-color: rgb(225, 225, 225);
+      &.active {
+        color: rgb(20, 100, 180);
+        background: rgb(230, 240, 250);
+
+        &:hover {
+          background: rgb(220, 235, 250);
+        }
       }
     }
 
@@ -135,6 +138,8 @@
     right: 8px;
     display: flex;
     align-items: center;
+    gap: 5px;
+    padding: 5px;
     border: 1px solid rgb(210, 210, 210);
     border-radius: 5px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
@@ -144,6 +149,10 @@
 
     button {
       border-radius: 5px;
+
+      &:hover {
+        background: rgb(240, 240, 240);
+      }
     }
 
     .message_reaction_add {
@@ -153,19 +162,17 @@
       width: 30px;
       height: 30px;
       color: rgb(100, 100, 100);
+      border: none;
       background: none;
       cursor: pointer;
-
-      &:hover {
-        background: rgb(240, 240, 240);
-      }
     }
 
     .message_reaction_picker {
       position: absolute;
-      top: 35px;
+      top: 45px;
       right: 0;
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(6, 30px);
       gap: 5px;
       padding: 5px;
       border: 1px solid rgb(210, 210, 210);
@@ -182,6 +189,8 @@
         height: 30px;
         font-size: 18px;
         line-height: 1;
+        border: none;
+        border-radius: 5px;
         background: none;
         cursor: pointer;
 
