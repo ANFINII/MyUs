@@ -2,6 +2,10 @@
   height: calc(100dvh - 82px);
   margin: -20px;
   overflow-y: hidden;
+
+  * {
+    overscroll-behavior: none;
+  }
 }
 
 .body_row {
