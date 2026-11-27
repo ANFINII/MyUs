@@ -28,5 +28,5 @@ export function useScrolling(): OutProps {
 
   const handleMouseLeave = () => setIsEdge(false)
 
-  return { isScrollbarShown: isScrolling || isEdge, handleScroll, handleMouseMove, handleMouseLeave }
+  return { isScrollbarShown: isScrolling && isEdge, handleScroll, handleMouseMove, handleMouseLeave }
 }
