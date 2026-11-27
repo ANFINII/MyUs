@@ -3,13 +3,13 @@ import { toQuery } from 'lib/query/client'
 import { queryKeys } from 'lib/query/keys'
 import { AdvertisePriceParams, AdvertiseSearchParams } from 'types/internal/advertise'
 import { SearchParams } from 'types/internal/media/output'
-import { getGlobalAdvertises } from 'api/internal/advertise'
+import { getGlobalAds } from 'api/internal/advertise'
 import { getPasswordResetVerify, getSignupVerify } from 'api/internal/auth'
 import { getCategories } from 'api/internal/category'
 import { getChannels, getSubscribeChannels } from 'api/internal/channel'
 import {
-  getManageAdvertise,
-  getManageAdvertises,
+  getManageAd,
+  getManageAds,
   getManageBlog,
   getManageBlogs,
   getManageChat,
@@ -26,12 +26,12 @@ import {
 import { getManageSeries, getManageSeriesList } from 'api/internal/manage/series'
 import { getBlog, getChat, getComic, getAudio, getPicture, getVideo } from 'api/internal/media/detail'
 import { getBlogs, getChats, getComics, getHome, getAudios, getPictures, getVideos } from 'api/internal/media/list'
-import { getPaymentAdvertisePrice, getPaymentPlans, getPaymentSeller, getPaymentSubscription } from 'api/internal/payment'
+import { getPaymentAdPrice, getPaymentPlans, getPaymentSeller, getPaymentSubscription } from 'api/internal/payment'
 import { getPlaylist, getPlaylists, getUserPlaylists } from 'api/internal/playlist'
 import { getRelation, getRelationChildren } from 'api/internal/relation'
 import { getSeries, getSeriesList } from 'api/internal/series'
 import { getSettingCustom, getSettingMypage, getSettingNotification, getSettingProfile } from 'api/internal/setting'
-import { getFollow, getFollower, getUser, getUserpage, getUserpageAdvertises, getUserpageMedia } from 'api/internal/user'
+import { getFollow, getFollower, getUser, getUserpage, getUserpageAds, getUserpageMedia } from 'api/internal/user'
 
 export const userQuery = () => queryOptions({ queryKey: queryKeys.user, queryFn: () => toQuery(getUser()), refetchOnMount: false })
 export const signupQuery = (token: string) => queryOptions({ queryKey: queryKeys.signupVerify(token), queryFn: () => toQuery(getSignupVerify(token)) })
@@ -73,10 +73,10 @@ export const userpageSeriesListQuery = (ulid: string, channelUlid: string) =>
   queryOptions({ queryKey: queryKeys.userpageSeriesList(ulid, channelUlid), queryFn: () => toQuery(getSeriesList(channelUlid)), refetchOnMount: false })
 export const userpagePlaylistsQuery = (ulid: string) =>
   queryOptions({ queryKey: queryKeys.userpagePlaylists(ulid), queryFn: () => toQuery(getUserPlaylists(ulid)), refetchOnMount: false })
-export const userpageAdvertisesQuery = (ulid: string, params: SearchParams) =>
-  queryOptions({ queryKey: queryKeys.userpageAdvertise(ulid, params), queryFn: () => toQuery(getUserpageAdvertises(ulid, params)), refetchOnMount: false })
-export const globalAdvertisesQuery = (isVideo: boolean) =>
-  queryOptions({ queryKey: queryKeys.globalAdvertises(isVideo), queryFn: () => toQuery(getGlobalAdvertises(isVideo)), refetchOnMount: false })
+export const userpageAdsQuery = (ulid: string, params: SearchParams) =>
+  queryOptions({ queryKey: queryKeys.userpageAd(ulid, params), queryFn: () => toQuery(getUserpageAds(ulid, params)), refetchOnMount: false })
+export const globalAdsQuery = (isVideo: boolean) =>
+  queryOptions({ queryKey: queryKeys.globalAds(isVideo), queryFn: () => toQuery(getGlobalAds(isVideo)), refetchOnMount: false })
 
 export const followsQuery = (params: SearchParams) => queryOptions({ queryKey: queryKeys.follows(params), queryFn: () => toQuery(getFollow(params)), refetchOnMount: false })
 export const followersQuery = (params: SearchParams) => queryOptions({ queryKey: queryKeys.followers(params), queryFn: () => toQuery(getFollower(params)), refetchOnMount: false })
@@ -87,8 +87,8 @@ export const settingNotificationQuery = () => queryOptions({ queryKey: queryKeys
 export const paymentSubscriptionQuery = () => queryOptions({ queryKey: queryKeys.paymentSubscription, queryFn: () => toQuery(getPaymentSubscription()), refetchOnMount: false })
 export const paymentPlansQuery = () => queryOptions({ queryKey: queryKeys.paymentPlans, queryFn: () => toQuery(getPaymentPlans()), refetchOnMount: false })
 export const paymentSellerQuery = () => queryOptions({ queryKey: queryKeys.paymentSeller, queryFn: () => toQuery(getPaymentSeller()), refetchOnMount: false })
-export const paymentAdvertisePriceQuery = (params: AdvertisePriceParams) =>
-  queryOptions({ queryKey: queryKeys.paymentAdvertisePrice(params), queryFn: () => toQuery(getPaymentAdvertisePrice(params)), refetchOnMount: false })
+export const paymentAdPriceQuery = (params: AdvertisePriceParams) =>
+  queryOptions({ queryKey: queryKeys.paymentAdPrice(params), queryFn: () => toQuery(getPaymentAdPrice(params)), refetchOnMount: false })
 
 export const manageVideosQuery = (params: SearchParams) =>
   queryOptions({ queryKey: queryKeys.manageVideos(params), queryFn: () => toQuery(getManageVideos(params)), refetchOnMount: false })
@@ -102,8 +102,8 @@ export const managePicturesQuery = (params: SearchParams) =>
   queryOptions({ queryKey: queryKeys.managePictures(params), queryFn: () => toQuery(getManagePictures(params)), refetchOnMount: false })
 export const manageChatsQuery = (params: SearchParams) =>
   queryOptions({ queryKey: queryKeys.manageChats(params), queryFn: () => toQuery(getManageChats(params)), refetchOnMount: false })
-export const manageAdvertisesQuery = (params: AdvertiseSearchParams) =>
-  queryOptions({ queryKey: queryKeys.manageAdvertises(params), queryFn: () => toQuery(getManageAdvertises(params)), refetchOnMount: false })
+export const manageAdsQuery = (params: AdvertiseSearchParams) =>
+  queryOptions({ queryKey: queryKeys.manageAds(params), queryFn: () => toQuery(getManageAds(params)), refetchOnMount: false })
 
 export const manageVideoQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageVideo(ulid), queryFn: () => toQuery(getManageVideo(ulid)), refetchOnMount: false })
 export const manageAudioQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageAudio(ulid), queryFn: () => toQuery(getManageAudio(ulid)), refetchOnMount: false })
@@ -114,5 +114,5 @@ export const manageChatQuery = (ulid: string) => queryOptions({ queryKey: queryK
 export const manageSeriesListQuery = (channelUlid: string) =>
   queryOptions({ queryKey: queryKeys.manageSeriesList(channelUlid), queryFn: () => toQuery(getManageSeriesList(channelUlid)), refetchOnMount: false })
 export const manageSeriesQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageSeries(ulid), queryFn: () => toQuery(getManageSeries(ulid)), refetchOnMount: false })
-export const manageAdvertiseQuery = (ulid: string) =>
-  queryOptions({ queryKey: queryKeys.manageAdvertise(ulid), queryFn: () => toQuery(getManageAdvertise(ulid)), refetchOnMount: false })
+export const manageAdQuery = (ulid: string) =>
+  queryOptions({ queryKey: queryKeys.manageAd(ulid), queryFn: () => toQuery(getManageAd(ulid)), refetchOnMount: false })

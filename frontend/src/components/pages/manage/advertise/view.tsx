@@ -4,10 +4,10 @@ import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { Advertise, AdvertiseList } from 'types/internal/advertise'
-import { deleteManageAdvertises } from 'api/internal/manage/delete'
-import { postPaymentAdvertiseCheckout } from 'api/internal/payment'
+import { deleteManageAds } from 'api/internal/manage/delete'
+import { postPaymentAdCheckout } from 'api/internal/payment'
 import { AdStatus, AdType, FetchError } from 'utils/constants/enum'
-import { isAdvertiseRunning } from 'utils/functions/advertise'
+import { isAdRunning } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
 import { dateLocal, toDate } from 'utils/functions/datetime'
 import { formatPrice } from 'utils/functions/price'
@@ -30,7 +30,7 @@ interface Props {
   page: number
 }
 
-export default function ManageAdvertises(props: Props): React.JSX.Element {
+export default function ManageAds(props: Props): React.JSX.Element {
   const { data, page } = props
   const { items, total } = data
 
@@ -45,12 +45,12 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
 
   const handleModal = () => setIsModal(!isModal)
-  const handleEdit = (advertise: Advertise) => router.push(`/manage/advertise/${advertise.ulid}`)
+  const handleEdit = (ad: Advertise) => router.push(`/manage/advertise/${ad.ulid}`)
   const handleCreate = () => router.push('/manage/advertise/create')
 
-  const handlePay = async (advertise: Advertise) => {
+  const handlePay = async (ad: Advertise) => {
     handleLoading(true)
-    const ret = await postPaymentAdvertiseCheckout({ advertiseUlid: advertise.ulid, locale: toLocale(router.locale) })
+    const ret = await postPaymentAdCheckout({ advertiseUlid: ad.ulid, locale: toLocale(router.locale) })
     if (ret.isErr()) {
       handleLoading(false)
       handleToast(errorMessage(ret.error, FetchError.Post), true)
@@ -59,12 +59,12 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
     router.push(ret.value.url)
   }
 
-  const statusCell = (advertise: Advertise): React.ReactNode => {
-    if (advertise.status === AdStatus.Pending) {
-      return <Button color="green" size="s" name={t('manage.advertise.payShort')} loading={loading} onClick={() => handlePay(advertise)} />
+  const statusCell = (ad: Advertise): React.ReactNode => {
+    if (ad.status === AdStatus.Pending) {
+      return <Button color="green" size="s" name={t('manage.advertise.payShort')} loading={loading} onClick={() => handlePay(ad)} />
     }
-    if (advertise.status === AdStatus.Canceled) return t('manage.advertise.statusCanceled')
-    return isAdvertiseRunning(advertise) ? t('manage.advertise.statusActive') : t('manage.advertise.statusEnded')
+    if (ad.status === AdStatus.Canceled) return t('manage.advertise.statusCanceled')
+    return isAdRunning(ad) ? t('manage.advertise.statusActive') : t('manage.advertise.statusEnded')
   }
 
   const handleDeleteSubmit = async () => {
@@ -72,7 +72,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
     if (ulids.length === 0) return
 
     handleLoading(true)
-    const ret = await deleteManageAdvertises(ulids)
+    const ret = await deleteManageAds(ulids)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Delete), true)
@@ -80,7 +80,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
     }
     setSelectedKeys(new Set())
     handleModal()
-    await queryClient.invalidateQueries({ queryKey: queryKeys.manageAdvertiseAll })
+    await queryClient.invalidateQueries({ queryKey: queryKeys.manageAdAll })
   }
 
   const columns: Column<Advertise>[] = [

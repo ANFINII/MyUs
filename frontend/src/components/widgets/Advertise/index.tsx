@@ -3,11 +3,11 @@ import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import { toQuery } from 'lib/query/client'
 import { queryKeys } from 'lib/query/keys'
-import { globalAdvertisesQuery } from 'lib/query/options'
-import { getUserAdvertises } from 'api/internal/advertise'
+import { globalAdsQuery } from 'lib/query/options'
+import { getUserAds } from 'api/internal/advertise'
 import VStack from 'components/parts/Stack/Vertical'
-import AdvertiseCard from 'components/widgets/Card/Advertise'
-import AdvertiseLargeCard from 'components/widgets/Card/Advertise/Large'
+import AdCard from 'components/widgets/Card/Advertise'
+import AdLargeCard from 'components/widgets/Card/Advertise/Large'
 
 interface Props {
   userUlid: string
@@ -18,16 +18,16 @@ interface Props {
   className?: string
 }
 
-export default function Advertise(props: Props): React.JSX.Element {
+export default function Ad(props: Props): React.JSX.Element {
   const { userUlid, channelName, isLarge = false, isVideoOnly = false, isAutoPlay = true, className } = props
 
   const { t } = useTranslation()
   const [isGlobalOpen, setIsGlobalOpen] = useState<boolean | null>(null)
-  const advertises = useQuery({ queryKey: queryKeys.userAdvertises(userUlid), queryFn: () => toQuery(getUserAdvertises(userUlid)), enabled: userUlid !== '' })
-  const globalAdvertises = useQuery(globalAdvertisesQuery(isVideoOnly))
-  const items = advertises.data?.items ?? []
-  const globalItems = globalAdvertises.data?.items ?? []
-  const isAdvertise = globalAdvertises.data?.isAdvertise ?? true
+  const ads = useQuery({ queryKey: queryKeys.userAds(userUlid), queryFn: () => toQuery(getUserAds(userUlid)), enabled: userUlid !== '' })
+  const globalAds = useQuery(globalAdsQuery(isVideoOnly))
+  const items = ads.data?.items ?? []
+  const globalItems = globalAds.data?.items ?? []
+  const isAdvertise = globalAds.data?.isAdvertise ?? true
   const isOpen = isGlobalOpen ?? isAdvertise
 
   const handleGlobalOpen = () => setIsGlobalOpen(!isOpen)
@@ -38,13 +38,13 @@ export default function Advertise(props: Props): React.JSX.Element {
     <VStack gap="8" className={className}>
       {globalItems.map((item) =>
         isLarge ? (
-          <AdvertiseLargeCard key={item.ulid} item={item} name={item.author?.nickname ?? ''} label={t('advertise.globalLabel')} isOpen={isOpen} isAutoPlay={isAutoPlay && isAdvertise} onToggle={handleGlobalOpen} />
+          <AdLargeCard key={item.ulid} item={item} name={item.author?.nickname ?? ''} label={t('advertise.globalLabel')} isOpen={isOpen} isAutoPlay={isAutoPlay && isAdvertise} onToggle={handleGlobalOpen} />
         ) : (
-          <AdvertiseCard key={item.ulid} item={item} name={item.author?.nickname} label={t('advertise.globalLabel')} />
+          <AdCard key={item.ulid} item={item} name={item.author?.nickname} label={t('advertise.globalLabel')} />
         ),
       )}
       {items.map((item) => (
-        <AdvertiseCard key={item.ulid} item={item} name={channelName} label={t('advertise.channelLabel')} />
+        <AdCard key={item.ulid} item={item} name={channelName} label={t('advertise.channelLabel')} />
       ))}
     </VStack>
   )

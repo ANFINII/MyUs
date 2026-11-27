@@ -1,7 +1,7 @@
 import { Suspense, lazy } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Advertise } from 'types/internal/advertise'
-import { postAdvertiseRead } from 'api/internal/advertise'
+import { postAdRead } from 'api/internal/advertise'
 import cx from 'utils/functions/cx'
 import { isHttpsUrl } from 'utils/functions/validation'
 import Button from 'components/parts/Button'
@@ -20,7 +20,7 @@ interface Props {
   onToggle: () => void
 }
 
-export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
+export default function AdLargeCard(props: Props): React.JSX.Element {
   const { item, name, label, isOpen, isAutoPlay, onToggle } = props
   const { ulid, url, title, image, video } = item
 
@@ -28,7 +28,7 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
 
   const href = isHttpsUrl(url) ? url : undefined
 
-  const handleRead = () => postAdvertiseRead(ulid)
+  const handleRead = () => postAdRead(ulid)
 
   const handleDetail = () => {
     if (!href) return
@@ -55,7 +55,7 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
         <div className={style.media}>
           {video ? (
             <Suspense fallback={<ExImage src={image} className={style.image} />}>
-              <VideoPlayer src={video} poster={image} ulid={ulid} scene="" autoPlay={isAutoPlay} isAdvertise />
+              <VideoPlayer src={video} poster={image} ulid={ulid} scene="" autoPlay={isAutoPlay} isAd />
             </Suspense>
           ) : (
             <ExImage src={image} className={style.image} />

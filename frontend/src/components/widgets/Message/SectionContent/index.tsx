@@ -14,7 +14,7 @@ import IconChat from 'components/parts/Icon/Chat'
 import IconPerson from 'components/parts/Icon/Person'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
-import Advertise from 'components/widgets/Advertise'
+import Ad from 'components/widgets/Advertise'
 import SubscribeButton from 'components/widgets/Button/Subscribe'
 import MediaDescription from 'components/widgets/Media/Description'
 import Hashtags from 'components/widgets/Media/Hashtags'
@@ -96,7 +96,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
           <MediaDescription content={content} isExpand={isContentExpand} className={style.content_detail} onExpand={onContentExpand} />
         </div>
         <div className={style.right}>
-          <Advertise userUlid={channel.ownerUlid} channelName={channel.name} isLarge />
+          <Ad userUlid={channel.ownerUlid} channelName={channel.name} isLarge />
           <MediaDetailSeries series={series} mediaPath={MediaPath.Chat} ulid={ulid} userUlid={channel.ownerUlid} channelUlid={channel.ulid} className={style.series} />
         </div>
       </div>

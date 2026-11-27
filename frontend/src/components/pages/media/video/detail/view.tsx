@@ -1,13 +1,13 @@
 import { lazy, Suspense, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { globalAdvertisesQuery } from 'lib/query/options'
+import { globalAdsQuery } from 'lib/query/options'
 import { Advertise } from 'types/internal/advertise'
 import { VideoDetails } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
 import { sceneUrl } from 'utils/functions/media/video'
 import Main from 'components/layout/Main'
 import ExImage from 'components/parts/ExImage'
-import AdvertiseVideo from 'components/widgets/AdvertiseVideo'
+import AdVideo from 'components/widgets/AdvertiseVideo'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
 import style from './Detail.module.scss'
@@ -23,25 +23,25 @@ export default function VideoDetail(props: Props): React.JSX.Element {
   const { detail, list, series } = data
   const { image, video, isPublished, ...other } = detail
 
-  const globalAdvertises = useQuery(globalAdvertisesQuery(true))
-  const videoAdvertise = detail.isAdShown && globalAdvertises.data?.isAdvertise ? (globalAdvertises.data.items.find((item) => item.video !== '') ?? null) : null
+  const globalAds = useQuery(globalAdsQuery(true))
+  const videoAd = detail.isAdShown && globalAds.data?.isAdvertise ? (globalAds.data.items.find((item) => item.video !== '') ?? null) : null
   const [isAutoplay, setIsAutoplay] = useState<boolean>(false)
-  const [advertise, setAdvertise] = useState<Advertise | null>(videoAdvertise)
+  const [ad, setAd] = useState<Advertise | null>(videoAd)
 
-  const handleAdvertiseEnd = () => {
-    setAdvertise(null)
+  const handleAdEnd = () => {
+    setAd(null)
     setIsAutoplay(true)
   }
 
-  const renderBreak = videoAdvertise ? (onEnd: () => void) => <AdvertiseVideo item={videoAdvertise} onEnd={onEnd} /> : undefined
+  const renderBreak = videoAd ? (onEnd: () => void) => <AdVideo item={videoAd} onEnd={onEnd} /> : undefined
 
   return (
     <Main metaTitle="Video">
       <MediaDetail isPublished={isPublished}>
         <div className={style.media_detail_video}>
           <div className={style.contents}>
-            {advertise !== null ? (
-              <AdvertiseVideo item={advertise} onEnd={handleAdvertiseEnd} />
+            {ad !== null ? (
+              <AdVideo item={ad} onEnd={handleAdEnd} />
             ) : (
               <Suspense fallback={<ExImage src={image} />}>
                 <VideoPlayer src={video} poster={image} ulid={other.ulid} scene={sceneUrl(video)} autoPlay={isAutoplay} renderBreak={renderBreak} />

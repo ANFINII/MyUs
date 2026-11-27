@@ -2,10 +2,10 @@ import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { AdvertiseIn, AdvertiseList, AdvertisePrice } from 'types/internal/advertise'
-import { postAdvertiseCreate } from 'api/internal/manage/create'
-import { getPaymentAdvertisePrice, postPaymentAdvertiseCheckout } from 'api/internal/payment'
+import { postAdCreate } from 'api/internal/manage/create'
+import { getPaymentAdPrice, postPaymentAdCheckout } from 'api/internal/payment'
 import { AdFormat, AdType, FetchError, Region } from 'utils/constants/enum'
-import { AD_LIMIT, AD_PRICE_PARAMS, AD_WEEKS, advertiseFormat, isAdvertiseVideoLong } from 'utils/functions/advertise'
+import { AD_LIMIT, AD_PRICE_PARAMS, AD_WEEKS, adFormat, isAdVideoLong } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
 import { dateLocal, toDate } from 'utils/functions/datetime'
 import { videoDuration } from 'utils/functions/file'
@@ -28,14 +28,14 @@ import RegionSelect from '../RegionSelect'
 import TypeSelect from '../TypeSelect'
 
 interface Props {
-  advertises: AdvertiseList
+  ads: AdvertiseList
   price: AdvertisePrice
 }
 
-export default function AdvertiseCreate(props: Props): React.JSX.Element {
-  const { advertises, price } = props
+export default function AdCreate(props: Props): React.JSX.Element {
+  const { ads, price } = props
 
-  const isOneLimit = advertises.items.filter((a) => a.type === AdType.One).length >= AD_LIMIT
+  const isOneLimit = ads.items.filter((a) => a.type === AdType.One).length >= AD_LIMIT
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -48,11 +48,11 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const [values, setValues] = useState<AdvertiseIn>({ title: '', url: '', content: '', isPublished: true, type: isOneLimit ? AdType.All : AdType.One, weeks: AD_PRICE_PARAMS.weeks, regions: AD_PRICE_PARAMS.regions })
 
   const isAll = values.type === AdType.All
-  const isVideoLong = values.video !== undefined && isAdvertiseVideoLong(duration)
+  const isVideoLong = values.video !== undefined && isAdVideoLong(duration)
   const weekOptions = AD_WEEKS.map((weeks) => ({ label: t('manage.advertise.weeksOption', { count: weeks }), value: String(weeks) }))
 
   const handlePrice = async (weeks: number, format: AdFormat, regions: Region[]) => {
-    const ret = await getPaymentAdvertisePrice({ weeks, format, regions })
+    const ret = await getPaymentAdPrice({ weeks, format, regions })
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Get), true)
       return
@@ -69,7 +69,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
 
   const handleType = async (type: AdType) => {
     setValues({ ...values, type })
-    if (type === AdType.All && !isAdvertiseVideoLong(duration)) await handlePrice(values.weeks, format, values.regions)
+    if (type === AdType.All && !isAdVideoLong(duration)) await handlePrice(values.weeks, format, values.regions)
   }
 
   const handleWeeks = async (e: ChangeEvent<HTMLSelectElement>) => {
@@ -86,10 +86,10 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const handleVideo = async (file: File) => {
     setValues((prev) => ({ ...prev, video: file }))
     const nextDuration = await videoDuration(file)
-    const nextFormat = advertiseFormat(nextDuration)
+    const nextFormat = adFormat(nextDuration)
     setDuration(nextDuration)
     setFormat(nextFormat)
-    if (isAll && !isAdvertiseVideoLong(nextDuration)) await handlePrice(values.weeks, nextFormat, values.regions)
+    if (isAll && !isAdVideoLong(nextDuration)) await handlePrice(values.weeks, nextFormat, values.regions)
   }
 
   const handleForm = async () => {
@@ -100,7 +100,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
       return
     }
     handleLoading(true)
-    const ret = await postAdvertiseCreate({ ...values, endsOn: isAll ? undefined : endsOn })
+    const ret = await postAdCreate({ ...values, endsOn: isAll ? undefined : endsOn })
     if (ret.isErr()) {
       handleLoading(false)
       handleToast(errorMessage(ret.error, FetchError.Post), true)
@@ -111,7 +111,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
       router.push('/manage/advertise')
       return
     }
-    const checkoutRet = await postPaymentAdvertiseCheckout({ advertiseUlid: ret.value.ulid, locale: toLocale(router.locale) })
+    const checkoutRet = await postPaymentAdCheckout({ advertiseUlid: ret.value.ulid, locale: toLocale(router.locale) })
     if (checkoutRet.isErr()) {
       handleLoading(false)
       router.push(`/manage/advertise/${ret.value.ulid}`)

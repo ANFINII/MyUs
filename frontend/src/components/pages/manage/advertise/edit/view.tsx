@@ -5,10 +5,10 @@ import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { Advertise, AdvertiseUpdateIn } from 'types/internal/advertise'
 import { Money } from 'types/internal/payment'
-import { putManageAdvertise } from 'api/internal/manage/update'
-import { getPaymentAdvertisePrice, postPaymentAdvertiseCancel, postPaymentAdvertiseCheckout } from 'api/internal/payment'
+import { putManageAd } from 'api/internal/manage/update'
+import { getPaymentAdPrice, postPaymentAdCancel, postPaymentAdCheckout } from 'api/internal/payment'
 import { AdFormat, AdStatus, AdType, Fetch, FetchError, Region } from 'utils/constants/enum'
-import { advertiseFormat, advertiseRefund, isAdvertiseVideoLong } from 'utils/functions/advertise'
+import { adFormat, adRefund, isAdVideoLong } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
 import { dateLocal, toDate } from 'utils/functions/datetime'
 import { videoDuration } from 'utils/functions/file'
@@ -35,7 +35,7 @@ interface Props {
   data: Advertise
 }
 
-export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
+export default function ManageAdEdit(props: Props): React.JSX.Element {
   const { data } = props
   const { title, url, content, weeks, price, type, status, format, isPublished, endsOn, regions } = data
 
@@ -53,7 +53,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
 
   const isAll = type === AdType.All
   const isPending = status === AdStatus.Pending
-  const refund = advertiseRefund(data)
+  const refund = adRefund(data)
 
   const handleBack = () => router.push('/manage/advertise')
   const handleModal = () => setIsModal(!isModal)
@@ -64,7 +64,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const handleImage = (file: File) => setValues({ ...values, image: file })
 
   const handlePrice = async (format: AdFormat, regions: Region[]) => {
-    const ret = await getPaymentAdvertisePrice({ weeks, format, regions })
+    const ret = await getPaymentAdPrice({ weeks, format, regions })
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Get), true)
       return
@@ -80,10 +80,10 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const handleVideo = async (file: File) => {
     setValues((prev) => ({ ...prev, video: file }))
     const duration = await videoDuration(file)
-    const isLong = isAdvertiseVideoLong(duration)
+    const isLong = isAdVideoLong(duration)
     setIsVideoLong(isLong)
     if (!isPending || isLong) return
-    const nextFormat = advertiseFormat(duration)
+    const nextFormat = adFormat(duration)
     setEstimateFormat(nextFormat)
     await handlePrice(nextFormat, values.regions)
   }
@@ -95,7 +95,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
       handleToast('error.advertiseVideoLength', true)
       return false
     }
-    const ret = await putManageAdvertise(data.ulid, { ...values, endsOn: isAll ? undefined : endsOn })
+    const ret = await putManageAd(data.ulid, { ...values, endsOn: isAll ? undefined : endsOn })
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Put), true)
       return false
@@ -110,7 +110,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
       handleLoading(false)
       return
     }
-    const ret = await postPaymentAdvertiseCheckout({ advertiseUlid: data.ulid, locale: toLocale(router.locale) })
+    const ret = await postPaymentAdCheckout({ advertiseUlid: data.ulid, locale: toLocale(router.locale) })
     if (ret.isErr()) {
       handleLoading(false)
       handleToast(errorMessage(ret.error, FetchError.Post), true)
@@ -121,14 +121,14 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
 
   const handleCancel = async () => {
     handleLoading(true)
-    const ret = await postPaymentAdvertiseCancel({ advertiseUlid: data.ulid })
+    const ret = await postPaymentAdCancel({ advertiseUlid: data.ulid })
     handleLoading(false)
     if (ret.isErr()) {
       handleModal()
       handleToast(errorMessage(ret.error, FetchError.Post), true)
       return
     }
-    await queryClient.invalidateQueries({ queryKey: queryKeys.manageAdvertiseAll })
+    await queryClient.invalidateQueries({ queryKey: queryKeys.manageAdAll })
     router.push('/manage/advertise')
   }
 

@@ -13,23 +13,23 @@ const AD_VIDEO_MAX_SECONDS = 300
 const AD_CANCEL_DAYS = 3
 const DAY_MS = 86400000
 
-export const advertiseFormat = (duration: number): AdFormat => {
+export const adFormat = (duration: number): AdFormat => {
   if (duration <= 0) return AdFormat.Image
   return AdFormat.Video
 }
 
-export const isAdvertiseVideoLong = (duration: number): boolean => {
+export const isAdVideoLong = (duration: number): boolean => {
   return duration <= 0 || duration > AD_VIDEO_MAX_SECONDS
 }
 
-export const isAdvertiseRunning = (advertise: Advertise): boolean => {
-  if (advertise.status !== AdStatus.Active) return false
-  if (!advertise.endsOn) return true
-  return dateLocal(advertise.endsOn) >= dateLocal()
+export const isAdRunning = (ad: Advertise): boolean => {
+  if (ad.status !== AdStatus.Active) return false
+  if (!ad.endsOn) return true
+  return dateLocal(ad.endsOn) >= dateLocal()
 }
 
-export const advertiseRefund = (advertise: Advertise): Money | null => {
-  const { type, status, weeks, price, endsOn } = advertise
+export const adRefund = (ad: Advertise): Money | null => {
+  const { type, status, weeks, price, endsOn } = ad
   if (type !== AdType.All || status !== AdStatus.Active || !endsOn || weeks === 0) return null
   const days = weeks * 7
   const start = toDate(endsOn).getTime() - (days - 1) * DAY_MS

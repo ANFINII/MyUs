@@ -1,12 +1,12 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { manageAdvertiseQuery } from 'lib/query/options'
+import { manageAdQuery } from 'lib/query/options'
 import { useRouter } from 'components/hooks/useRouter'
-import ManageAdvertiseEdit from './view'
+import ManageAdEdit from './view'
 
-export default function ManageAdvertiseEditPage(): React.JSX.Element {
+export default function ManageAdEditPage(): React.JSX.Element {
   const router = useRouter()
   const ulid = String(router.query.ulid ?? '')
-  const { data } = useSuspenseQuery(manageAdvertiseQuery(ulid))
+  const { data } = useSuspenseQuery(manageAdQuery(ulid))
 
-  return <ManageAdvertiseEdit data={data} />
+  return <ManageAdEdit data={data} />
 }

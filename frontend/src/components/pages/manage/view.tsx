@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
-import IconAdvertise from 'components/parts/Icon/Advertise'
+import IconAd from 'components/parts/Icon/Advertise'
 import IconAudio from 'components/parts/Icon/Audio'
 import IconBlog from 'components/parts/Icon/Blog'
 import IconChat from 'components/parts/Icon/Chat'
@@ -25,7 +25,7 @@ export default function Manage(): React.JSX.Element {
     { label: 'Chat', icon: <IconChat size="2em" />, path: 'chat', description: t('manage.menu.chat') },
     { label: 'Series', icon: <IconList size="2em" />, path: 'series', description: t('manage.menu.series') },
     { label: 'Playlist', icon: <IconPlaylist size="2em" />, path: 'playlist', description: t('manage.menu.playlist') },
-    { label: 'Advertise', icon: <IconAdvertise size="2em" />, path: 'advertise', description: t('manage.menu.advertise') },
+    { label: 'Advertise', icon: <IconAd size="2em" />, path: 'advertise', description: t('manage.menu.advertise') },
   ]
 
   return (

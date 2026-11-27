@@ -1,14 +1,14 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { manageAdvertisesQuery } from 'lib/query/options'
+import { manageAdsQuery } from 'lib/query/options'
 import { pageParams } from 'utils/functions/common'
 import { useRouter } from 'components/hooks/useRouter'
-import ManageAdvertises from './view'
+import ManageAds from './view'
 
-export default function ManageAdvertisesPage(): React.JSX.Element {
+export default function ManageAdsPage(): React.JSX.Element {
   const router = useRouter()
   const { search, page, limit, offset } = pageParams(router.query)
   const params = { search, limit, offset }
-  const { data } = useSuspenseQuery(manageAdvertisesQuery(params))
+  const { data } = useSuspenseQuery(manageAdsQuery(params))
 
-  return <ManageAdvertises key={`${search}-${page}`} data={data} page={page} />
+  return <ManageAds key={`${search}-${page}`} data={data} page={page} />
 }

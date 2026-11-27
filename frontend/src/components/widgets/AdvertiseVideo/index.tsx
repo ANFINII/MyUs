@@ -1,7 +1,7 @@
 import { MouseEvent, SyntheticEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Advertise } from 'types/internal/advertise'
-import { postAdvertiseRead } from 'api/internal/advertise'
+import { postAdRead } from 'api/internal/advertise'
 import { isHttpsUrl } from 'utils/functions/validation'
 import style from './AdvertiseVideo.module.scss'
 
@@ -12,7 +12,7 @@ interface Props {
   onEnd: () => void
 }
 
-export default function AdvertiseVideo(props: Props): React.JSX.Element {
+export default function AdVideo(props: Props): React.JSX.Element {
   const { item, onEnd } = props
   const { ulid, url, title, image, video } = item
 
@@ -37,10 +37,10 @@ export default function AdvertiseVideo(props: Props): React.JSX.Element {
   const handleTime = (e: SyntheticEvent<HTMLVideoElement>) => setRemain(Math.max(SKIP_SECONDS - Math.floor(e.currentTarget.currentTime), 0))
   const handlePlay = (e: MouseEvent<HTMLVideoElement>) => e.currentTarget.paused && e.currentTarget.play()
   const handleMute = () => setIsMuted(!isMuted)
-  const handleRead = () => postAdvertiseRead(ulid)
+  const handleRead = () => postAdRead(ulid)
 
   return (
-    <div className={style.advertise}>
+    <div className={style.ad}>
       <video src={video} poster={image} muted={isMuted} playsInline className={style.video} onCanPlay={handleCanPlay} onClick={handlePlay} onTimeUpdate={handleTime} onEnded={onEnd} onError={onEnd} />
       <span className={style.badge}>{t('advertise.badge')}</span>
       <a href={isHttpsUrl(url) ? url : undefined} target="_blank" rel="noopener noreferrer" className={style.link} onClick={handleRead}>

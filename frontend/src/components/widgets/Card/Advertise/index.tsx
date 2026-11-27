@@ -1,5 +1,5 @@
 import { Advertise } from 'types/internal/advertise'
-import { postAdvertiseRead } from 'api/internal/advertise'
+import { postAdRead } from 'api/internal/advertise'
 import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
 import { isHttpsUrl } from 'utils/functions/validation'
@@ -15,11 +15,11 @@ interface Props {
   label?: string
 }
 
-export default function AdvertiseCard(props: Props): React.JSX.Element {
+export default function AdCard(props: Props): React.JSX.Element {
   const { item, name = '', label = '' } = props
   const { ulid, url, title, image, video, viewCount } = item
 
-  const handleRead = () => postAdvertiseRead(ulid)
+  const handleRead = () => postAdRead(ulid)
 
   return (
     <article className={cx(style.card, label !== '' && style.framed)}>

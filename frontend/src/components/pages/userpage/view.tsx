@@ -17,7 +17,7 @@ import { useSearch } from 'components/hooks/useSearch'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import ExImage from 'components/parts/ExImage'
-import IconAdvertise from 'components/parts/Icon/Advertise'
+import IconAd from 'components/parts/Icon/Advertise'
 import IconGrid from 'components/parts/Icon/Grid'
 import IconInfo from 'components/parts/Icon/Info'
 import IconList from 'components/parts/Icon/List'
@@ -26,7 +26,7 @@ import VStack from 'components/parts/Stack/Vertical'
 import Tabs from 'components/parts/Tabs'
 import FollowButton from 'components/widgets/Button/Follow'
 import SubscribeButton from 'components/widgets/Button/Subscribe'
-import AdvertiseCard from 'components/widgets/Card/Advertise'
+import AdCard from 'components/widgets/Card/Advertise'
 import CardIndexList from 'components/widgets/Card/IndexList'
 import CardList from 'components/widgets/Card/List'
 import MediaIndexList from 'components/widgets/Card/MediaIndexList'
@@ -43,11 +43,11 @@ interface Props {
   media: UserpageMedia
   series: Series[]
   playlists: Playlist[]
-  advertises: Advertise[]
+  ads: Advertise[]
 }
 
 export default function Userpage(props: Props): React.JSX.Element {
-  const { userpage, ulid, channelUlid, media, series, playlists, advertises } = props
+  const { userpage, ulid, channelUlid, media, series, playlists, ads } = props
   const { avatar, banner, nickname, email, bio, joinedAt, channels } = userpage
 
   const router = useRouter()
@@ -75,7 +75,7 @@ export default function Userpage(props: Props): React.JSX.Element {
     { key: UserpageTab.Posts, label: t('media.userpage.posts'), icon: <IconGrid size="18" /> },
     { key: UserpageTab.Series, label: t('media.userpage.series'), icon: <IconList size="18" /> },
     { key: UserpageTab.Playlist, label: t('media.userpage.playlist'), icon: <IconPlaylist size="18" /> },
-    { key: UserpageTab.Advertise, label: t('media.userpage.advertise'), icon: <IconAdvertise size="18" /> },
+    { key: UserpageTab.Advertise, label: t('media.userpage.advertise'), icon: <IconAd size="18" /> },
   ]
 
   const tabSearch: Record<UserpageTab, Search | undefined> = {
@@ -83,7 +83,7 @@ export default function Userpage(props: Props): React.JSX.Element {
     [UserpageTab.Posts]: search,
     [UserpageTab.Series]: undefined,
     [UserpageTab.Playlist]: undefined,
-    [UserpageTab.Advertise]: { ...search, count: advertises.length },
+    [UserpageTab.Advertise]: { ...search, count: ads.length },
   }
 
   const handleBioView = () => setIsBioView(!isBioView)
@@ -238,12 +238,12 @@ export default function Userpage(props: Props): React.JSX.Element {
           (playlists.length === 0 ? <Empty content={t('media.userpage.playlistEmpty')} /> : <CardList items={playlists} Content={PlaylistCard} />)}
 
         {selectedTab === UserpageTab.Advertise &&
-          (advertises.length === 0 ? (
+          (ads.length === 0 ? (
             <Empty content={t('media.userpage.advertiseEmpty')} />
           ) : (
             <VStack gap="4">
-              {advertises.map((item) => (
-                <AdvertiseCard key={item.ulid} item={item} />
+              {ads.map((item) => (
+                <AdCard key={item.ulid} item={item} />
               ))}
             </VStack>
           ))}
