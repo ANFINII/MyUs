@@ -34,5 +34,5 @@ class SeriesMedia(models.Model):
     class Meta:
         db_table = "series_media"
         verbose_name_plural = "07 SeriesMedia"
-        constraints = [models.UniqueConstraint(fields=["media_type", "object_id"], name="uq_series_media_media_type_object_id")]
+        constraints = [models.UniqueConstraint(fields=["media_type", "object_id"], name="uq_series_media_type_object_id")]
         indexes = [models.Index(fields=["series", "sequence"], name="ix_series_media_sequence")]
