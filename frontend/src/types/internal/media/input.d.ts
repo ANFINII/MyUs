@@ -65,11 +65,11 @@ export interface ChatIn extends MediaIn {
 }
 
 export interface MediaUpdateIn {
-  categoryUlid: string
   title: string
   content: string
   isPublished: boolean
   publishedAt: Date
+  categoryUlid: string
 }
 
 export interface VideoUpdateIn extends MediaUpdateIn {

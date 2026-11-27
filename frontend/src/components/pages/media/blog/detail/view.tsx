@@ -19,7 +19,7 @@ interface Props {
 export default function BlogDetail(props: Props): React.JSX.Element {
   const { data } = props
   const { detail, list, series } = data
-  const { isPublished, richtext, paidText, product, isPurchased, isPromotion, ...other } = detail
+  const { richtext, paidText, isPromotion, isPurchased, isPublished, product, ...other } = detail
 
   const { t } = useTranslation()
 

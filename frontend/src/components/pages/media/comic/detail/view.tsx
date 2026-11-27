@@ -14,7 +14,7 @@ interface Props {
 export default function ComicDetail(props: Props): React.JSX.Element {
   const { data } = props
   const { detail, list, series } = data
-  const { image, pageCount, isPurchased, pages, product, isPublished, ...other } = detail
+  const { image, pageCount, pages, isPurchased, isPublished, product, ...other } = detail
 
   const { t } = useTranslation()
 

@@ -12,13 +12,13 @@ from ..common import filter_queryset, get_ids_queryset
 from ...common import get_save_new_ids, sort_ids
 
 
-COMIC_FIELDS = ["channel_id", "title", "content", "image", "free_pages", "is_published", "published_at", "updated_at"]
+COMIC_FIELDS = ["channel_id", "category_id", "title", "content", "image", "free_pages", "is_published", "published_at", "updated_at"]
 
 
 class ComicRepository(ComicInterface):
     def queryset(self) -> QuerySet[Comic]:
         pages_prefetch = Prefetch("comic", queryset=ComicPage.objects.order_by("sequence"))
-        return Comic.objects.select_related("channel", "channel__owner").prefetch_related("hashtag", "category", pages_prefetch).annotate(like_count=Count("like"))
+        return Comic.objects.select_related("channel", "channel__owner", "category").prefetch_related("hashtag", pages_prefetch).annotate(like_count=Count("like"))
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:

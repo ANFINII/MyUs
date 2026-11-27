@@ -12,12 +12,12 @@ from ..common import filter_queryset, get_ids_queryset
 from ...common import get_save_new_ids, sort_ids
 
 
-VIDEO_FIELDS = ["channel_id", "title", "content", "image", "video", "convert", "encode_status", "is_advertise", "is_published", "published_at", "updated_at"]
+VIDEO_FIELDS = ["channel_id", "category_id", "title", "content", "image", "video", "convert", "encode_status", "is_advertise", "is_published", "published_at", "updated_at"]
 
 
 class VideoRepository(VideoInterface):
     def queryset(self) -> QuerySet[Video]:
-        return Video.objects.select_related("channel", "channel__owner").prefetch_related("hashtag", "category").annotate(like_count=Count("like"))
+        return Video.objects.select_related("channel", "channel__owner", "category").prefetch_related("hashtag").annotate(like_count=Count("like"))
 
     def filter_video_queryset(self, filter: FilterOption) -> QuerySet[Video]:
         qs = Video.objects.all()

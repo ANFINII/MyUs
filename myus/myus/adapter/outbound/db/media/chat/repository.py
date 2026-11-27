@@ -11,12 +11,12 @@ from ..common import filter_queryset, get_ids_queryset
 from ...common import get_save_new_ids, sort_ids
 
 
-CHAT_FIELDS = ["channel_id", "title", "content", "ends_on", "sale_ends_on", "is_published", "published_at", "updated_at"]
+CHAT_FIELDS = ["channel_id", "category_id", "title", "content", "ends_on", "sale_ends_on", "is_published", "published_at", "updated_at"]
 
 
 class ChatRepository(ChatInterface):
     def queryset(self) -> QuerySet[Chat]:
-        return Chat.objects.select_related("channel", "channel__owner").prefetch_related("hashtag", "category").annotate(
+        return Chat.objects.select_related("channel", "channel__owner", "category").prefetch_related("hashtag").annotate(
             like_count=Count("like", distinct=True),
             thread_total=Count("message", distinct=True, filter=Q(message__parent__isnull=True)),
             joined_total=Count("message__author", distinct=True),

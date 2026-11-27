@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from datetime import datetime
 from myus.utils.enum.media import EncodeStatus
+from ...category.data import CategoryData
 from ...channel.data import ChannelData
 from ...hashtag.data import HashtagData
 
@@ -18,10 +19,10 @@ class VideoData:
     is_advertise: bool
     view_count: int
     like_count: int
-    category_ulid: str
     is_published: bool
     published_at: datetime
     created_at: datetime
     updated_at: datetime
     channel: ChannelData
+    category: CategoryData
     hashtags: list[HashtagData]

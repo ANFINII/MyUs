@@ -1,6 +1,7 @@
 from typing import assert_never
 from ninja import File, Form, Router, UploadedFile
 from django.http import HttpRequest
+from myus.domain.category.data import CategoryData
 from myus.domain.channel.data import ChannelData
 from myus.domain.hashtag.data import HashtagData
 from myus.domain.media.audio.data import AudioData, HiresData
@@ -27,6 +28,7 @@ from myus.utils.enum.media import HomeSort
 from myus.utils.functions.common import create_url, get_client_ip
 from myus.utils.functions.file import create_comic_page_url, create_picture_image_url
 from .auth import auth_check
+from .schema.category import CategoryOut
 from .schema.channel import ChannelOut
 from .schema.comment import CommentOut, ReplyOut
 from .schema.common import ErrorOut, ErrorType, Limit, Offset
@@ -968,12 +970,12 @@ def convert_videos(objs: list[VideoData]) -> list[VideoOut]:
             is_advertise=x.is_advertise,
             view_count=x.view_count,
             like_count=x.like_count,
-            category_ulid=x.category_ulid,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,
             updated_at=x.updated_at,
             channel=convert_channel(x.channel),
+            category=convert_category(x.category),
         ) for x in objs
     ]
     return data
@@ -992,12 +994,12 @@ def convert_audios(objs: list[AudioData]) -> list[AudioOut]:
             encode_status=x.encode_status,
             view_count=x.view_count,
             like_count=x.like_count,
-            category_ulid=x.category_ulid,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,
             updated_at=x.updated_at,
             channel=convert_channel(x.channel),
+            category=convert_category(x.category),
             hires=None,
             product=None,
         ) for x in objs
@@ -1031,12 +1033,12 @@ def convert_blogs(objs: list[BlogData]) -> list[BlogOut]:
             is_promotion=x.is_promotion,
             view_count=x.view_count,
             like_count=x.like_count,
-            category_ulid=x.category_ulid,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,
             updated_at=x.updated_at,
             channel=convert_channel(x.channel),
+            category=convert_category(x.category),
             product=None,
         ) for x in objs
     ]
@@ -1054,12 +1056,12 @@ def convert_comics(objs: list[ComicData]) -> list[ComicOut]:
             pages=[ComicPageOut(path=p, url=create_comic_page_url(p)) for p in x.pages],
             view_count=x.view_count,
             like_count=x.like_count,
-            category_ulid=x.category_ulid,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,
             updated_at=x.updated_at,
             channel=convert_channel(x.channel),
+            category=convert_category(x.category),
             product=None,
         ) for x in objs
     ]
@@ -1077,12 +1079,12 @@ def convert_pictures(objs: list[PictureData]) -> list[PictureOut]:
             images=convert_picture_images(x.images),
             view_count=x.view_count,
             like_count=x.like_count,
-            category_ulid=x.category_ulid,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,
             updated_at=x.updated_at,
             channel=convert_channel(x.channel),
+            category=convert_category(x.category),
             product=None,
         ) for x in objs
     ]
@@ -1105,12 +1107,12 @@ def convert_chats(objs: list[ChatData]) -> list[ChatOut]:
             sale_ends_on=x.sale_ends_on,
             view_count=x.view_count,
             like_count=x.like_count,
-            category_ulid=x.category_ulid,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,
             updated_at=x.updated_at,
             channel=convert_channel(x.channel),
+            category=convert_category(x.category),
             product=None,
         ) for x in objs
     ]
@@ -1183,6 +1185,10 @@ def convert_channel(obj: ChannelData) -> ChannelOut:
         count=obj.count,
     )
     return data
+
+
+def convert_category(obj: CategoryData) -> CategoryOut:
+    return CategoryOut(ulid=obj.ulid, jp_name=obj.jp_name, en_name=obj.en_name)
 
 
 def convert_media_user(obj: MediaUserDTO) -> MediaUserOut:

@@ -26,7 +26,7 @@ interface Props {
 export default function PictureDetail(props: Props): React.JSX.Element {
   const { data } = props
   const { detail, list, series } = data
-  const { image, isCommercial, isPurchased, images, product, isPublished, ...other } = detail
+  const { image, isCommercial, isPurchased, isPublished, images, product, ...other } = detail
 
   const { t } = useTranslation()
   const { user } = useUser()

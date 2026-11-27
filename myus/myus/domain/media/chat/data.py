@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from datetime import date, datetime
+from ...category.data import CategoryData
 from ...channel.data import ChannelData
 from ...hashtag.data import HashtagData
 
@@ -16,10 +17,10 @@ class ChatData:
     sale_ends_on: date | None
     thread_count: int
     joined_count: int
-    category_ulid: str
     is_published: bool
     published_at: datetime
     created_at: datetime
     updated_at: datetime
     channel: ChannelData
+    category: CategoryData
     hashtags: list[HashtagData]
