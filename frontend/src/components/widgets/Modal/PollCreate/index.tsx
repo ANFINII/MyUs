@@ -24,7 +24,7 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
   const [isMultiple, setIsMultiple] = useState<boolean>(false)
-  const [voteLimit, setVoteLimit] = useState<number>(POLL_OPTION_MIN)
+  const [voteLimit, setVoteLimit] = useState<number>()
   const [question, setQuestion] = useState<string>('')
   const [endsOn, setEndsOn] = useState<Date>()
   const [options, setOptions] = useState<string[]>(Array(POLL_OPTION_MIN).fill(''))
@@ -36,7 +36,7 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
 
   const handleReset = () => {
     setIsMultiple(false)
-    setVoteLimit(POLL_OPTION_MIN)
+    setVoteLimit(undefined)
     setQuestion('')
     setEndsOn(undefined)
     setOptions(Array(POLL_OPTION_MIN).fill(''))
@@ -48,7 +48,7 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
   }
 
   const handleCreate = () => {
-    onCreate(question.trim(), { voteLimit: isMultiple ? Math.min(voteLimit, filledOptions.length) : 1, endsOn, options: filledOptions })
+    onCreate(question.trim(), { voteLimit: isMultiple ? Math.min(voteLimit ?? filledOptions.length, filledOptions.length) : 1, endsOn, options: filledOptions })
     handleReset()
   }
 
@@ -90,7 +90,7 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
           </button>
         )}
         <ToggleCard label={t('message.poll.isMultiple')} isActive={isMultiple} onClick={handleMultiple} />
-        {isMultiple && <SelectBox label={t('message.poll.voteLimit')} value={String(Math.min(voteLimit, voteLimitMax))} options={voteLimitOptions} onChange={handleVoteLimit} />}
+        {isMultiple && <SelectBox label={t('message.poll.voteLimit')} value={String(Math.min(voteLimit ?? voteLimitMax, voteLimitMax))} options={voteLimitOptions} onChange={handleVoteLimit} />}
         <DatePicker label={t('message.poll.endsOn')} value={endsOn && dateLocal(endsOn)} minDate={dateLocal()} onChange={handleEndsOn} onClear={handleEndsOnClear} />
       </div>
     </Modal>
