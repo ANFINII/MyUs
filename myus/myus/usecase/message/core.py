@@ -107,7 +107,7 @@ def get_message_links(user_id: int | None, message_ulids: list[str]) -> Result[l
         return Result.err(chats_ret.err_value)
 
     chats = chats_ret.ok_value
-    chat_map = {c.id: c for c in chats if c.is_published or c.channel.owner_id == user_id}
+    chat_map = {c.id: c for c in chats if c.is_published or c.channel.owner.id == user_id}
     joinable_map: dict[int, bool] = {}
     for chat in chat_map.values():
         joinable_ret = get_chat_joinable_data(chat, user_id)

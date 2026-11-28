@@ -36,7 +36,7 @@ export default function PictureDetail(props: Props): React.JSX.Element {
 
   const current = images[index]
   const pages = images.length > 0 ? images.map((item) => item.url) : [image]
-  const isOwner = user.isActive && user.ulid === other.channel.ownerUlid
+  const isOwner = user.isActive && user.ulid === other.channel.owner.ulid
   const commercialLabel = isCommercial ? t('media.picture.commercialAllowed') : t('media.picture.commercialNotAllowed')
   const saleLabel = t('media.picture.saleLabel', { count: images.length, commercial: commercialLabel })
 

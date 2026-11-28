@@ -13,11 +13,11 @@ interface Props {
 export default function CardMediaContent(props: Props): React.JSX.Element {
   const { href, media } = props
   const { channel } = media
-  const { avatar, ownerUlid, name } = channel
+  const { avatar, owner, name } = channel
 
   return (
     <HStack gap="6" align="start" className={style.content}>
-      <AvatarLink src={avatar} ulid={ownerUlid} title={name} className={style.avatar} />
+      <AvatarLink src={avatar} ulid={owner.ulid} title={name} className={style.avatar} />
       <Link href={href} className={style.main}>
         <CardMediaContentBase media={media} />
       </Link>

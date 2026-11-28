@@ -1,7 +1,7 @@
 from django_ulid.models import ulid
 from myus.db.models.media import Picture, PictureImage
 from myus.domain.category.data import CategoryData
-from myus.domain.channel.data import ChannelData
+from myus.domain.channel.data import ChannelData, ChannelOwnerData
 from myus.domain.hashtag.data import HashtagData
 from myus.domain.media.picture.data import PictureData, PictureImageData
 
@@ -24,15 +24,17 @@ def convert_data(obj: Picture) -> PictureData:
         channel=ChannelData(
             id=obj.channel.id,
             ulid=obj.channel.ulid,
-            owner_id=obj.channel.owner_id,
-            owner_ulid=obj.channel.owner.ulid,
-            owner_nickname=obj.channel.owner.nickname,
-            owner_avatar=obj.channel.owner.avatar.name or "",
             avatar=obj.channel.avatar.name or "",
             name=obj.channel.name,
             description=obj.channel.description,
             is_default=obj.channel.is_default,
             subscriber_count=obj.channel.subscriber_count,
+            owner=ChannelOwnerData(
+                id=obj.channel.owner_id,
+                ulid=obj.channel.owner.ulid,
+                nickname=obj.channel.owner.nickname,
+                avatar=obj.channel.owner.avatar.name or "",
+            ),
         ),
         category=CategoryData(
             id=obj.category.id,

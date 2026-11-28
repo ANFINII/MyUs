@@ -67,7 +67,7 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Re
     if channel is None:
         return Result.err(NotFoundError("error.channelNotFound"))
 
-    if channel.owner_id != user_id:
+    if channel.owner.id != user_id:
         log.warning("owner mismatch", channel_ulid=channel.ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.createFailed"))
 
@@ -144,7 +144,7 @@ def start_video_upload(user_id: int, input: VideoUploadDTO) -> Result[VideoUploa
     if channel is None:
         return Result.err(NotFoundError("error.channelNotFound"))
 
-    if channel.owner_id != user_id:
+    if channel.owner.id != user_id:
         log.warning("owner mismatch", channel_ulid=channel.ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.uploadFailed"))
 
@@ -213,7 +213,7 @@ def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, image
     if channel is None:
         return Result.err(NotFoundError("error.channelNotFound"))
 
-    if channel.owner_id != user_id:
+    if channel.owner.id != user_id:
         log.warning("owner mismatch", channel_ulid=channel.ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.createFailed"))
 
@@ -280,7 +280,7 @@ def create_blog(user_id: int, input: BlogCreateDTO, image: UploadedFile) -> Resu
     if channel is None:
         return Result.err(NotFoundError("error.channelNotFound"))
 
-    if channel.owner_id != user_id:
+    if channel.owner.id != user_id:
         log.warning("owner mismatch", channel_ulid=channel.ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.createFailed"))
 
@@ -342,7 +342,7 @@ def create_blog(user_id: int, input: BlogCreateDTO, image: UploadedFile) -> Resu
     objs = objs_ret.ok_value
     obj = objs[0]
     if input.is_published:
-        notification_ret = create_notification_data(channel.owner_id, 0, NotificationTypeNo.BLOG, obj.id, NotificationObjectType.BLOG)
+        notification_ret = create_notification_data(channel.owner.id, 0, NotificationTypeNo.BLOG, obj.id, NotificationObjectType.BLOG)
         if notification_ret.is_err:
             log.error("create failed", error=notification_ret.err_value.message, object_type=NotificationObjectType.BLOG.value, object_id=obj.id)
 
@@ -367,7 +367,7 @@ def create_comic(user_id: int, input: ComicCreateDTO, image: UploadedFile, pages
     if channel is None:
         return Result.err(NotFoundError("error.channelNotFound"))
 
-    if channel.owner_id != user_id:
+    if channel.owner.id != user_id:
         log.warning("owner mismatch", channel_ulid=channel.ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.createFailed"))
 
@@ -409,7 +409,7 @@ def create_comic(user_id: int, input: ComicCreateDTO, image: UploadedFile, pages
     objs = objs_ret.ok_value
     obj = objs[0]
     if input.is_published:
-        notification_ret = create_notification_data(channel.owner_id, 0, NotificationTypeNo.COMIC, obj.id, NotificationObjectType.COMIC)
+        notification_ret = create_notification_data(channel.owner.id, 0, NotificationTypeNo.COMIC, obj.id, NotificationObjectType.COMIC)
         if notification_ret.is_err:
             log.error("create failed", error=notification_ret.err_value.message, object_type=NotificationObjectType.COMIC.value, object_id=obj.id)
 
@@ -434,7 +434,7 @@ def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedF
     if channel is None:
         return Result.err(NotFoundError("error.channelNotFound"))
 
-    if channel.owner_id != user_id:
+    if channel.owner.id != user_id:
         log.warning("owner mismatch", channel_ulid=channel.ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.createFailed"))
 
@@ -478,7 +478,7 @@ def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedF
     objs = objs_ret.ok_value
     obj = objs[0]
     if input.is_published:
-        notification_ret = create_notification_data(channel.owner_id, 0, NotificationTypeNo.PICTURE, obj.id, NotificationObjectType.PICTURE)
+        notification_ret = create_notification_data(channel.owner.id, 0, NotificationTypeNo.PICTURE, obj.id, NotificationObjectType.PICTURE)
         if notification_ret.is_err:
             log.error("create failed", error=notification_ret.err_value.message, object_type=NotificationObjectType.PICTURE.value, object_id=obj.id)
 
@@ -499,7 +499,7 @@ def create_chat(user_id: int, input: ChatCreateDTO) -> Result[MediaCreateDTO, Wr
     if channel is None:
         return Result.err(NotFoundError("error.channelNotFound"))
 
-    if channel.owner_id != user_id:
+    if channel.owner.id != user_id:
         log.warning("owner mismatch", channel_ulid=channel.ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.createFailed"))
 
@@ -545,7 +545,7 @@ def create_chat(user_id: int, input: ChatCreateDTO) -> Result[MediaCreateDTO, Wr
     objs = objs_ret.ok_value
     obj = objs[0]
     if input.is_published:
-        notification_ret = create_notification_data(channel.owner_id, 0, NotificationTypeNo.CHAT, obj.id, NotificationObjectType.CHAT)
+        notification_ret = create_notification_data(channel.owner.id, 0, NotificationTypeNo.CHAT, obj.id, NotificationObjectType.CHAT)
         if notification_ret.is_err:
             log.error("create failed", error=notification_ret.err_value.message, object_type=NotificationObjectType.CHAT.value, object_id=obj.id)
 
@@ -801,7 +801,7 @@ def get_video_detail(user_id: int | None, ulid: str, is_published: bool = True) 
     objs = objs_ret.ok_value
     obj = objs[0]
 
-    ad_off_ret = get_video_ad_off_data(obj.channel.owner_id)
+    ad_off_ret = get_video_ad_off_data(obj.channel.owner.id)
     if ad_off_ret.is_err:
         return Result.err(ad_off_ret.err_value)
 
@@ -904,7 +904,7 @@ def get_audio_detail(user_id: int | None, ulid: str, is_published: bool = True) 
 
     product = product_ret.ok_value
     is_purchased = False
-    if user_id is not None and product is not None and user_id != obj.channel.owner_id:
+    if user_id is not None and product is not None and user_id != obj.channel.owner.id:
         purchase_ids_ret = get_purchase_ids_data([product.id], user_id)
         if purchase_ids_ret.is_err:
             return Result.err(purchase_ids_ret.err_value)
@@ -963,7 +963,7 @@ def get_hires_url(user_id: int, ulid: str) -> Result[str, AccessError]:
         log.info("hires not found", ulid=ulid)
         return Result.err(NotFoundError("error.hiresNotFound"))
 
-    if user_id != obj.channel.owner_id:
+    if user_id != obj.channel.owner.id:
         purchase_ids_ret = get_product_purchase_ids_data(ProductType.HIRES, [obj.id], user_id)
         if purchase_ids_ret.is_err:
             return Result.err(purchase_ids_ret.err_value)
@@ -994,7 +994,7 @@ def get_picture_url(user_id: int, ulid: str) -> Result[list[str], AccessError]:
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    if user_id != obj.channel.owner_id:
+    if user_id != obj.channel.owner.id:
         product_ret = get_product_data(ProductType.PICTURE, obj.id)
         if product_ret.is_err:
             return Result.err(product_ret.err_value)
@@ -1065,7 +1065,7 @@ def get_blog_detail(user_id: int | None, ulid: str, is_published: bool = True) -
         return Result.err(product_ret.err_value)
 
     product = product_ret.ok_value
-    is_owner = user_id == obj.channel.owner_id
+    is_owner = user_id == obj.channel.owner.id
     is_purchased = False
     if user_id is not None and product is not None and not is_owner:
         purchase_ids_ret = get_purchase_ids_data([product.id], user_id)
@@ -1150,7 +1150,7 @@ def get_comic_detail(user_id: int | None, ulid: str, is_published: bool = True) 
         return Result.err(product_ret.err_value)
 
     product = product_ret.ok_value
-    is_owner = user_id == obj.channel.owner_id
+    is_owner = user_id == obj.channel.owner.id
     is_purchased = False
     if user_id is not None and product is not None and not is_owner:
         purchase_ids_ret = get_purchase_ids_data([product.id], user_id)
@@ -1235,7 +1235,7 @@ def get_picture_detail(user_id: int | None, ulid: str, is_published: bool = True
         return Result.err(product_ret.err_value)
 
     product = product_ret.ok_value
-    is_owner = user_id == obj.channel.owner_id
+    is_owner = user_id == obj.channel.owner.id
     is_purchased = False
     if user_id is not None and product is not None and not is_owner:
         purchase_ids_ret = get_purchase_ids_data([product.id], user_id)
@@ -1294,7 +1294,7 @@ def get_chat_detail(user_id: int | None, ulid: str, is_published: bool = True) -
         return Result.err(product_ret.err_value)
 
     product = product_ret.ok_value
-    is_owner = user_id == obj.channel.owner_id
+    is_owner = user_id == obj.channel.owner.id
     purchase = None
     if user_id is not None and product is not None and not is_owner:
         purchase_ret = get_active_purchase_data(product.id, user_id)
@@ -1411,7 +1411,7 @@ def increment_media_read(user_id: int | None, media_type: MediaType, ulid: str, 
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    read_ret = atomic_result(lambda: save_view_count_data(media_type, obj.id, obj.view_count, obj.channel.owner_id, ip_address, obj.category.ulid, region))
+    read_ret = atomic_result(lambda: save_view_count_data(media_type, obj.id, obj.view_count, obj.channel.owner.id, ip_address, obj.category.ulid, region))
     if read_ret.is_err:
         return Result.err(read_ret.err_value)
 

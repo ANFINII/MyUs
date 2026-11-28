@@ -30,7 +30,7 @@ export default function UserpageSeries(props: Props): React.JSX.Element {
   const mediaPath = mediaType.toLowerCase()
   const image = items[0]?.image || channel.avatar
 
-  const handleUserpage = () => router.push({ pathname: `/userpage/${channel.ownerUlid}`, query: { channel: channel.ulid, tab: UserpageTab.Series } })
+  const handleUserpage = () => router.push({ pathname: `/userpage/${channel.owner.ulid}`, query: { channel: channel.ulid, tab: UserpageTab.Series } })
   const handleMedia = (mediaUlid: string) => router.push(`/media/${mediaPath}/${mediaUlid}`)
   const handleStop = (e: React.MouseEvent) => e.stopPropagation()
 
@@ -45,7 +45,7 @@ export default function UserpageSeries(props: Props): React.JSX.Element {
         <div className={style.info}>
           <div className={style.heading}>
             <div className={style.meta}>
-              <AvatarLink size="s" src={channel.avatar} ulid={channel.ownerUlid} title={channel.name} />
+              <AvatarLink size="s" src={channel.avatar} ulid={channel.owner.ulid} title={channel.name} />
               <span>{channel.name}</span>
               <span>{mediaType}</span>
               <span>{t('media.series.count', { count: items.length })}</span>

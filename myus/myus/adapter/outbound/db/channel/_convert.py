@@ -1,21 +1,23 @@
 from django_ulid.models import ulid
 from myus.db.models.channel import Channel
-from myus.domain.channel.data import ChannelData
+from myus.domain.channel.data import ChannelData, ChannelOwnerData
 
 
 def convert_data(obj: Channel) -> ChannelData:
     return ChannelData(
         id=obj.id,
         ulid=obj.ulid,
-        owner_id=obj.owner_id,
-        owner_ulid=obj.owner.ulid,
-        owner_nickname=obj.owner.nickname,
-        owner_avatar=obj.owner.avatar.name or "",
         avatar=obj.avatar.name or "",
         name=obj.name,
         description=obj.description,
         is_default=obj.is_default,
         subscriber_count=obj.subscriber_count,
+        owner=ChannelOwnerData(
+            id=obj.owner_id,
+            ulid=obj.owner.ulid,
+            nickname=obj.owner.nickname,
+            avatar=obj.owner.avatar.name or "",
+        ),
     )
 
 
@@ -23,7 +25,7 @@ def marshal_data(data: ChannelData) -> Channel:
     return Channel(
         id=data.id if data.id != 0 else None,
         ulid=data.ulid if data.ulid else ulid.new(),
-        owner_id=data.owner_id,
+        owner_id=data.owner.id,
         avatar=data.avatar,
         name=data.name,
         description=data.description,

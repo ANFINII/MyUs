@@ -17,7 +17,7 @@ from .advertise import convert_ads
 from .auth import auth_check
 from .media import convert_videos, convert_audios, convert_blogs, convert_comics, convert_pictures, convert_chats
 from .schema.advertise import AdvertiseListOut
-from .schema.channel import ChannelOut
+from .schema.channel import ChannelOut, ChannelOwnerOut
 from .schema.common import ErrorOut, ErrorType, SuccessOut
 from .schema.follow import FollowIn, FollowOut, FollowUserOut
 from .schema.notification import NotificationContentOut, NotificationIn, NotificationItemOut, NotificationOut, NotificationUserOut
@@ -402,7 +402,7 @@ class UserAPI:
                 return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
             subscribe_channels = subscribe_ret.ok_value
-            subscribe_channel_ulids = [c.ulid for c in subscribe_channels if c.owner_id == user.user.id]
+            subscribe_channel_ulids = [c.ulid for c in subscribe_channels if c.owner.id == user.user.id]
 
         data = UserpageOut(
             avatar=create_url(user.user.avatar),
@@ -419,14 +419,12 @@ class UserAPI:
             channels=[
                 ChannelOut(
                     ulid=str(c.ulid),
-                    owner_ulid=c.owner_ulid,
-                    owner_nickname=c.owner_nickname,
-                    owner_avatar=create_url(c.owner_avatar),
                     avatar=create_url(c.avatar),
                     name=c.name,
                     description=c.description,
                     is_default=c.is_default,
                     subscriber_count=c.subscriber_count,
+                    owner=ChannelOwnerOut(ulid=c.owner.ulid, nickname=c.owner.nickname, avatar=create_url(c.owner.avatar)),
                 )
                 for c in channels
             ],

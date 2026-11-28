@@ -44,7 +44,7 @@ export default function AudioDetail(props: Props): React.JSX.Element {
   const [repeat, setRepeat] = useState<RepeatMode>('off')
   const audioRef = useRef<HTMLAudioElement>(null)
 
-  const isOwner = user.isActive && user.ulid === other.channel.ownerUlid
+  const isOwner = user.isActive && user.ulid === other.channel.owner.ulid
 
   const handleSpeed = (e: ChangeEvent<HTMLInputElement>) => setSpeed(Number(e.target.value))
   const handleLyricView = () => setIsLyricView(!isLyricView)

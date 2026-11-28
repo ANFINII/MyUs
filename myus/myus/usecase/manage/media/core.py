@@ -118,7 +118,7 @@ def update_manage_video(user_id: int, ulid: str, input: VideoUpdateDTO, image: U
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    owner_id = obj.channel.owner_id
+    owner_id = obj.channel.owner.id
     if owner_id != user_id:
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
@@ -256,7 +256,7 @@ def update_manage_audio(user_id: int, ulid: str, input: AudioUpdateDTO, image: U
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    owner_id = obj.channel.owner_id
+    owner_id = obj.channel.owner.id
     if owner_id != user_id:
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
@@ -340,7 +340,7 @@ def update_manage_hires(user_id: int, ulid: str, price: int, hires: UploadedFile
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    owner_id = obj.channel.owner_id
+    owner_id = obj.channel.owner.id
     if owner_id != user_id:
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
@@ -507,7 +507,7 @@ def update_manage_blog(user_id: int, ulid: str, input: BlogUpdateDTO, image: Upl
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    owner_id = obj.channel.owner_id
+    owner_id = obj.channel.owner.id
     if owner_id != user_id:
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
@@ -683,7 +683,7 @@ def update_manage_comic(user_id: int, ulid: str, input: ComicUpdateDTO, image: U
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    owner_id = obj.channel.owner_id
+    owner_id = obj.channel.owner.id
     if owner_id != user_id:
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
@@ -861,7 +861,7 @@ def update_manage_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    owner_id = obj.channel.owner_id
+    owner_id = obj.channel.owner.id
     if owner_id != user_id:
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
@@ -1031,7 +1031,7 @@ def update_manage_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    owner_id = obj.channel.owner_id
+    owner_id = obj.channel.owner.id
     if owner_id != user_id:
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))

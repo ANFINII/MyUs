@@ -61,7 +61,7 @@ def create_mention_notification_data(user_id: int, chat: ChatData, message: Mess
         if receiver_id == reply_receiver_id:
             continue
 
-        if receiver_id != chat.channel.owner_id:
+        if receiver_id != chat.channel.owner.id:
             message_ids_ret = repo.get_ids(FilterOption(chat_id=chat.id, author_id=receiver_id, is_parent=None), SortOption(), PageOption(limit=1))
             if message_ids_ret.is_err:
                 return Result.err(message_ids_ret.err_value)

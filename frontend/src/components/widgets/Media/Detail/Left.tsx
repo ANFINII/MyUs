@@ -83,8 +83,8 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
   const [formState, setFormState] = useState<MediaDetailState>(initFormState)
 
   const { isLike, isSubscribe, likeCount, subscriberCount, text, comments, hashtags } = formState
-  const isOwner = user.isActive && user.ulid === channel.ownerUlid
-  const isSubscribeDisabled = !user.isActive || user.ulid === channel.ownerUlid
+  const isOwner = user.isActive && user.ulid === channel.owner.ulid
+  const isSubscribeDisabled = !user.isActive || user.ulid === channel.owner.ulid
   const handleContentView = () => setIsContentView(!isContentView)
   const handleCommentView = () => setIsCommentView(!isCommentView)
   const handleHashtags = (hashtags: Hashtag[]) => setFormState((prev) => ({ ...prev, hashtags }))
@@ -141,7 +141,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
 
         <div>
           <HStack gap="4" justify="between">
-            <ProfileInfo avatar={channel.avatar} ulid={channel.ownerUlid} name={channel.name} countLabel={t('count.subscribers')} count={subscriberCount} />
+            <ProfileInfo avatar={channel.avatar} ulid={channel.owner.ulid} name={channel.name} countLabel={t('count.subscribers')} count={subscriberCount} />
             <div className={style.content_detail_p2}>
               <SubscribeButton isSubscribe={isSubscribe} disabled={isSubscribeDisabled} count={subscriberCount} channel={channel} onSubscribe={handleSubscribe} />
             </div>

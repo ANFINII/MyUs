@@ -129,7 +129,7 @@ def create_blog_data(data: BlogData, price: Money | None) -> Result[int, FatalEr
 
     if price is not None:
         product_repo = injector.get(ProductInterface)
-        product = ProductData(id=0, ulid="", seller_id=data.channel.owner_id, type=ProductType.BLOG, object_id=new_ids[0], price=price)
+        product = ProductData(id=0, ulid="", seller_id=data.channel.owner.id, type=ProductType.BLOG, object_id=new_ids[0], price=price)
         product_ret = product_repo.bulk_save([product])
         if product_ret.is_err:
             return Result.err(product_ret.err_value)
