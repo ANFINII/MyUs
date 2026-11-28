@@ -1,10 +1,12 @@
 from dataclasses import replace
 from datetime import datetime
+from django.utils import timezone
 from myus.domain.media.chat.interface import ChatInterface
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.message.data import MessageData
 from myus.domain.message.interface import FilterOption, MessageInterface, PageOption, SortOption
 from myus.domain.message.poll.interface import MessagePollInterface
+from myus.domain.message.poll.validation import is_poll_closed, validate_ends_on
 from myus.domain.message.reaction.data import MessageReactionData
 from myus.domain.message.reaction.interface import FilterOption as ReactionFilterOption, MessageReactionInterface, PageOption as ReactionPageOption, SortOption as ReactionSortOption
 from myus.injectors.container import injector
@@ -180,6 +182,11 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str, po
     if poll is not None and parent_id is not None:
         log.warning("poll in reply", parent_ulid=parent_ulid)
         return Result.err(ForbiddenError("error.messageCreateFailed"))
+
+    if poll is not None:
+        ends_on_ret = validate_ends_on(poll.ends_on, timezone.localdate())
+        if ends_on_ret.is_err:
+            return Result.err(ForbiddenError(ends_on_ret.err_value.message))
 
     author_ret = get_author_data(user_id)
     if author_ret.is_err:
@@ -418,12 +425,12 @@ def vote_message_poll(user_id: int, message_ulid: str, option_ulids: list[str]) 
     if poll is None:
         return Result.err(NotFoundError("error.messageNotFound"))
 
-    if poll.is_closed:
+    if is_poll_closed(poll, timezone.localdate()):
         return Result.err(ForbiddenError("error.pollClosed"))
 
     voted_option_ulids = list(dict.fromkeys(option_ulids))
     option_map = {o.ulid: o.id for o in poll.options}
-    if any(u not in option_map for u in voted_option_ulids) or (not poll.is_multiple and len(voted_option_ulids) > 1):
+    if any(u not in option_map for u in voted_option_ulids) or len(voted_option_ulids) > poll.vote_limit:
         log.warning("invalid options", message_ulid=message_ulid, option_ulids=option_ulids)
         return Result.err(ForbiddenError("error.pollVoteFailed"))
 

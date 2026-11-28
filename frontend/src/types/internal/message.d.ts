@@ -15,9 +15,10 @@ export interface MessagePollOption {
 }
 
 export interface MessagePoll {
-  isMultiple: boolean
-  isClosed: boolean
+  voteLimit: number
   voterCount: number
+  isClosed: boolean
+  endsOn?: Date
   options: MessagePollOption[]
 }
 
@@ -53,7 +54,8 @@ export interface MentionUser {
 }
 
 export interface MessagePollCreateIn {
-  isMultiple: boolean
+  voteLimit: number
+  endsOn?: Date
   options: string[]
 }
 

@@ -5,7 +5,7 @@ import { globalAdsQuery } from 'lib/query/options'
 import { SubscribeOut } from 'types/internal/channel'
 import { Hashtag } from 'types/internal/hashtag'
 import { ChatDetails } from 'types/internal/media/output'
-import { MentionUser, Message, MessageReply, MessageCreateIn, MessageUpdateIn, MessageReaction, MessageReactionIn, MessagePoll } from 'types/internal/message'
+import { MentionUser, Message, MessageReply, MessageCreateIn, MessageUpdateIn, MessageReaction, MessageReactionIn, MessagePoll, MessagePollCreateIn } from 'types/internal/message'
 import { LikeMediaIn } from 'types/internal/user'
 import { postMessage, getReplies, putMessage, deleteMessage, postMessageReaction, postMessagePollVote, postMessagePollClose } from 'api/internal/message'
 import { postLikeMedia } from 'api/internal/user'
@@ -307,8 +307,8 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     handlePoll(ulid, ret.value)
   }
 
-  const handlePollCreate = async (question: string, options: string[], isMultiple: boolean) => {
-    const request: MessageCreateIn = { chatUlid: detail.ulid, text: textHtml(question), parentUlid: '', poll: { isMultiple, options } }
+  const handlePollCreate = async (question: string, poll: MessagePollCreateIn) => {
+    const request: MessageCreateIn = { chatUlid: detail.ulid, text: textHtml(question), parentUlid: '', poll }
     const ret = await postMessage(request)
     if (ret.isErr()) return handleToast(FetchError.Post, true)
   }

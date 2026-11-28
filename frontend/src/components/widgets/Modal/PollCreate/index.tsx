@@ -1,7 +1,11 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { MessagePollCreateIn } from 'types/internal/message'
+import { dateLocal, toDate } from 'utils/functions/datetime'
 import ButtonClose from 'components/parts/Button/Close'
 import Input from 'components/parts/Input'
+import DatePicker from 'components/parts/Input/DatePicker'
+import SelectBox from 'components/parts/Input/SelectBox'
 import ToggleCard from 'components/parts/Input/ToggleCard'
 import Modal from 'components/parts/Modal'
 import style from './PollCreate.module.scss'
@@ -12,7 +16,7 @@ const POLL_OPTION_MAX = 10
 interface Props {
   open: boolean
   onClose: () => void
-  onCreate: (question: string, options: string[], isMultiple: boolean) => void
+  onCreate: (question: string, poll: MessagePollCreateIn) => void
 }
 
 export default function PollCreateModal(props: Props): React.JSX.Element {
@@ -20,15 +24,21 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
   const [isMultiple, setIsMultiple] = useState<boolean>(false)
+  const [voteLimit, setVoteLimit] = useState<number>(POLL_OPTION_MIN)
   const [question, setQuestion] = useState<string>('')
+  const [endsOn, setEndsOn] = useState<Date>()
   const [options, setOptions] = useState<string[]>(Array(POLL_OPTION_MIN).fill(''))
 
   const filledOptions = options.map((o) => o.trim()).filter((o) => o.length > 0)
+  const voteLimitMax = Math.max(filledOptions.length, POLL_OPTION_MIN)
+  const voteLimitOptions = Array.from({ length: voteLimitMax - 1 }, (_, i) => ({ label: t('message.poll.voteLimitItem', { count: i + 2 }), value: String(i + 2) }))
   const isCreateDisabled = question.trim() === '' || filledOptions.length < POLL_OPTION_MIN
 
   const handleReset = () => {
     setIsMultiple(false)
+    setVoteLimit(POLL_OPTION_MIN)
     setQuestion('')
+    setEndsOn(undefined)
     setOptions(Array(POLL_OPTION_MIN).fill(''))
   }
 
@@ -38,7 +48,7 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
   }
 
   const handleCreate = () => {
-    onCreate(question.trim(), filledOptions, isMultiple)
+    onCreate(question.trim(), { voteLimit: isMultiple ? Math.min(voteLimit, filledOptions.length) : 1, endsOn, options: filledOptions })
     handleReset()
   }
 
@@ -47,6 +57,9 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
   const handleOptionAdd = () => setOptions([...options, ''])
   const handleOptionRemove = (index: number) => () => setOptions(options.filter((_, i) => i !== index))
   const handleMultiple = () => setIsMultiple(!isMultiple)
+  const handleVoteLimit = (e: ChangeEvent<HTMLSelectElement>) => setVoteLimit(Number(e.target.value))
+  const handleEndsOn = (value: string) => setEndsOn(toDate(value))
+  const handleEndsOnClear = () => setEndsOn(undefined)
 
   return (
     <Modal
@@ -64,7 +77,11 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
         {options.map((o, i) => (
           <div key={i} className={style.option}>
             <Input label={t('message.poll.option', { no: i + 1 })} value={o} maxLength={100} className={style.option_input} onChange={handleOption(i)} />
-            {options.length > POLL_OPTION_MIN && <ButtonClose title={t('action.delete')} size="s" onClick={handleOptionRemove(i)} />}
+            {options.length > POLL_OPTION_MIN && (
+              <div className={style.option_close}>
+                <ButtonClose title={t('action.delete')} size="s" onClick={handleOptionRemove(i)} />
+              </div>
+            )}
           </div>
         ))}
         {options.length < POLL_OPTION_MAX && (
@@ -73,6 +90,8 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
           </button>
         )}
         <ToggleCard label={t('message.poll.isMultiple')} isActive={isMultiple} onClick={handleMultiple} />
+        {isMultiple && <SelectBox label={t('message.poll.voteLimit')} value={String(Math.min(voteLimit, voteLimitMax))} options={voteLimitOptions} onChange={handleVoteLimit} />}
+        <DatePicker label={t('message.poll.endsOn')} value={endsOn && dateLocal(endsOn)} minDate={dateLocal()} onChange={handleEndsOn} onClear={handleEndsOnClear} />
       </div>
     </Modal>
   )

@@ -5,7 +5,7 @@ import { apiMessages, apiMessageLinks, apiMessage, apiMessageReaction, apiMessag
 import { camelSnake } from 'utils/functions/convert'
 
 export const postMessage = async (request: MessageCreateIn): Promise<ApiOut<Message>> => {
-  return await apiOut(apiClient('json').post(apiMessages, camelSnake({ ...request, poll: request.poll ?? null })))
+  return await apiOut(apiClient('json').post(apiMessages, camelSnake({ ...request, poll: request.poll ? { ...request.poll, endsOn: request.poll.endsOn ?? null } : null })))
 }
 
 export const getMessageLinks = async (ulids: string[]): Promise<ApiOut<MessageLink[]>> => {

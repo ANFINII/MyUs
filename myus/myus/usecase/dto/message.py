@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date, datetime
 from myus.utils.enum.message import ReactionEmoji
 from .user import AuthorDTO
 
@@ -21,15 +21,17 @@ class MessagePollOptionDTO:
 
 @dataclass(frozen=True, slots=True)
 class MessagePollDTO:
-    is_multiple: bool
-    is_closed: bool
+    vote_limit: int
     voter_count: int
+    is_closed: bool
+    ends_on: date | None
     options: list[MessagePollOptionDTO]
 
 
 @dataclass(frozen=True, slots=True)
 class MessagePollCreateDTO:
-    is_multiple: bool
+    vote_limit: int
+    ends_on: date | None
     options: list[str]
 
 

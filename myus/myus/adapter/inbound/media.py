@@ -1169,9 +1169,10 @@ def convert_messages(objs: list[MessageDTO]) -> list[MessageOut]:
 
 def convert_poll(obj: MessagePollDTO) -> MessagePollOut:
     data = MessagePollOut(
-        is_multiple=obj.is_multiple,
-        is_closed=obj.is_closed,
+        vote_limit=obj.vote_limit,
         voter_count=obj.voter_count,
+        is_closed=obj.is_closed,
+        ends_on=obj.ends_on,
         options=[MessagePollOptionOut(ulid=o.ulid, text=o.text, vote_count=o.vote_count, is_voted=o.is_voted) for o in obj.options],
     )
     return data

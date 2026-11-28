@@ -56,11 +56,12 @@ class MessageReaction(models.Model):
 
 class MessagePoll(models.Model):
     """MessagePoll"""
-    id          = models.BigAutoField(primary_key=True)
-    message     = models.OneToOneField(Message, on_delete=models.CASCADE, related_name="poll")
-    is_multiple = models.BooleanField()
-    is_closed   = models.BooleanField(default=False)
-    created_at  = models.DateTimeField(auto_now_add=True)
+    id         = models.BigAutoField(primary_key=True)
+    message    = models.OneToOneField(Message, on_delete=models.CASCADE, related_name="poll")
+    vote_limit = models.PositiveSmallIntegerField()
+    is_closed  = models.BooleanField(default=False)
+    ends_on    = models.DateField(null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return str(self.id)

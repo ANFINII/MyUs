@@ -1,9 +1,11 @@
 from datetime import datetime
+from django.utils import timezone
 from myus.domain.media.chat.data import ChatData
 from myus.domain.message.data import MessageData
 from myus.domain.message.interface import FilterOption, MessageInterface, PageOption, SortOption
 from myus.domain.message.poll.data import MessagePollData, MessagePollOptionData
 from myus.domain.message.poll.interface import FilterOption as PollFilterOption, MessagePollInterface, PageOption as PollPageOption, SortOption as PollSortOption
+from myus.domain.message.poll.validation import is_poll_closed
 from myus.domain.message.poll.vote.data import MessagePollVoteData
 from myus.domain.message.poll.vote.interface import FilterOption as VoteFilterOption, MessagePollVoteInterface, PageOption as VotePageOption, SortOption as VoteSortOption
 from myus.domain.message.reaction.interface import FilterOption as ReactionFilterOption, MessageReactionInterface, PageOption as ReactionPageOption, SortOption as ReactionSortOption
@@ -54,8 +56,9 @@ def save_new_message_data(data: MessageData, poll: MessagePollCreateDTO | None) 
     poll_ret = poll_repo.bulk_save([MessagePollData(
         id=0,
         message_id=new_ids[0],
-        is_multiple=poll.is_multiple,
+        vote_limit=poll.vote_limit,
         is_closed=False,
+        ends_on=poll.ends_on,
         created_at=datetime.min,
         options=[MessagePollOptionData(id=0, ulid="", text=t.strip(), sequence=i) for i, t in enumerate(poll.options)],
     )])
@@ -234,9 +237,10 @@ def convert_poll(poll: MessagePollData, votes: list[MessagePollVoteData], user_i
     option_ids = {o.id for o in poll.options}
     poll_votes = [v for v in votes if v.option_id in option_ids]
     return MessagePollDTO(
-        is_multiple=poll.is_multiple,
-        is_closed=poll.is_closed,
+        vote_limit=poll.vote_limit,
         voter_count=len({v.user_id for v in poll_votes}),
+        is_closed=is_poll_closed(poll, timezone.localdate()),
+        ends_on=poll.ends_on,
         options=[
             MessagePollOptionDTO(
                 ulid=o.ulid,

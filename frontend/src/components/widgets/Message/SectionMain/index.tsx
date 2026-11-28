@@ -1,6 +1,6 @@
 import { RefObject, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MentionUser, Message } from 'types/internal/message'
+import { MentionUser, Message, MessagePollCreateIn } from 'types/internal/message'
 import { ReactionEmoji } from 'utils/constants/enum'
 import PollCreateModal from 'components/widgets/Modal/PollCreate'
 import style from './SectionMain.module.scss'
@@ -23,7 +23,7 @@ interface Props {
   onReaction: (ulid: string, emoji: ReactionEmoji) => void
   onVote: (ulid: string, optionUlids: string[]) => void
   onPollClose: (ulid: string) => void
-  onPollCreate: (question: string, options: string[], isMultiple: boolean) => void
+  onPollCreate: (question: string, poll: MessagePollCreateIn) => void
 }
 
 export default function SectionMain(props: Props): React.JSX.Element {
@@ -34,8 +34,8 @@ export default function SectionMain(props: Props): React.JSX.Element {
 
   const handleModal = () => setIsModal(!isModal)
 
-  const handlePollCreate = (question: string, options: string[], isMultiple: boolean) => {
-    onPollCreate(question, options, isMultiple)
+  const handlePollCreate = (question: string, poll: MessagePollCreateIn) => {
+    onPollCreate(question, poll)
     setIsModal(false)
   }
 

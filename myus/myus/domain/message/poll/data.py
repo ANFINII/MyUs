@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date, datetime
 
 
 @dataclass(frozen=True, slots=True)
@@ -14,7 +14,8 @@ class MessagePollOptionData:
 class MessagePollData:
     id: int
     message_id: int
-    is_multiple: bool
+    vote_limit: int
     is_closed: bool
+    ends_on: date | None
     created_at: datetime
     options: list[MessagePollOptionData]

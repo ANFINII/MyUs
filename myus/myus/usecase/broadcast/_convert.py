@@ -30,9 +30,10 @@ class PollOptionPayload:
 
 @dataclass(frozen=True, slots=True)
 class PollPayload:
-    is_multiple: bool
-    is_closed: bool
+    vote_limit: int
     voter_count: int
+    is_closed: bool
+    ends_on: str | None
     options: list[PollOptionPayload]
 
 
@@ -87,8 +88,9 @@ def build_message_payload(data: MessageDTO) -> MessagePayload:
 
 def build_poll_payload(data: MessagePollDTO) -> PollPayload:
     return PollPayload(
-        is_multiple=data.is_multiple,
-        is_closed=data.is_closed,
+        vote_limit=data.vote_limit,
         voter_count=data.voter_count,
+        is_closed=data.is_closed,
+        ends_on=data.ends_on.isoformat() if data.ends_on else None,
         options=[PollOptionPayload(ulid=o.ulid, text=o.text, vote_count=o.vote_count, is_voted=False) for o in data.options],
     )

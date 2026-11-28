@@ -14,6 +14,12 @@
     min-width: 0;
   }
 
+  .option_close {
+    display: flex;
+    align-items: center;
+    height: 36px;
+  }
+
   .add {
     align-self: flex-start;
     padding: 0;
