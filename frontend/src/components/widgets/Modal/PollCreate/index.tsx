@@ -1,10 +1,9 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MessagePollCreateIn } from 'types/internal/message'
-import { dateLocal, datetimeLocal, toDate } from 'utils/functions/datetime'
 import ButtonClose from 'components/parts/Button/Close'
 import Input from 'components/parts/Input'
-import DatePicker from 'components/parts/Input/DatePicker'
+import DateSelect from 'components/parts/Input/DateSelect'
 import SelectBox from 'components/parts/Input/SelectBox'
 import ToggleCard from 'components/parts/Input/ToggleCard'
 import Modal from 'components/parts/Modal'
@@ -58,7 +57,7 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
   const handleOptionRemove = (index: number) => () => setOptions(options.filter((_, i) => i !== index))
   const handleMultiple = () => setIsMultiple(!isMultiple)
   const handleVoteLimit = (e: ChangeEvent<HTMLSelectElement>) => setVoteLimit(Number(e.target.value))
-  const handleEndsAt = (value: string) => setEndsAt(toDate(value))
+  const handleEndsAt = (value: Date) => setEndsAt(value)
   const handleEndsAtClear = () => setEndsAt(undefined)
 
   return (
@@ -66,7 +65,6 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
       open={open}
       onClose={handleClose}
       title={t('message.poll.create')}
-      size="s"
       actions={[
         { name: t('action.create'), color: 'blue', disabled: isCreateDisabled, onClick: handleCreate },
         { name: t('action.cancel'), color: 'white', onClick: handleClose },
@@ -74,16 +72,7 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
     >
       <div className={style.form}>
         <Input label={t('message.poll.question')} value={question} maxLength={255} onChange={handleQuestion} />
-        <ToggleCard label={t('message.poll.isMultiple')} isActive={isMultiple} onClick={handleMultiple} />
-        {isMultiple && <SelectBox label={t('message.poll.voteLimit')} value={String(Math.min(voteLimit ?? voteLimitMax, voteLimitMax))} options={voteLimitOptions} onChange={handleVoteLimit} />}
-        <DatePicker
-          label={t('message.poll.endsAt')}
-          value={endsAt && datetimeLocal(endsAt)}
-          minDate={dateLocal()}
-          onChange={handleEndsAt}
-          onClear={handleEndsAtClear}
-          isTime
-        />
+        <DateSelect label={t('message.poll.endsAt')} value={endsAt} mode="future" isTime onChange={handleEndsAt} onClear={handleEndsAtClear} />
         {options.map((o, i) => (
           <div key={i} className={style.option}>
             <Input label={t('message.poll.option', { no: i + 1 })} value={o} maxLength={100} className={style.option_input} onChange={handleOption(i)} />
@@ -99,6 +88,8 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
             {t('message.poll.addOption')}
           </button>
         )}
+        <ToggleCard label={t('message.poll.isMultiple')} isActive={isMultiple} onClick={handleMultiple} />
+        {isMultiple && <SelectBox label={t('message.poll.voteLimit')} value={String(Math.min(voteLimit ?? voteLimitMax, voteLimitMax))} options={voteLimitOptions} onChange={handleVoteLimit} />}
       </div>
     </Modal>
   )

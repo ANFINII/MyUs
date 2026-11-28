@@ -1,0 +1,260 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  .label {
+    display: block;
+    font-size: 14px;
+    color: rgb(50, 50, 50);
+
+    .required {
+      margin-left: 4px;
+      font-family: sans-serif;
+      color: rgb(220, 0, 0);
+    }
+  }
+
+  .field {
+    position: relative;
+    width: 100%;
+
+    .input {
+      width: 100%;
+      height: 36px;
+      padding: 6px 36px 6px 12px;
+      font-size: 14px;
+      text-align: left;
+      color: rgb(0, 0, 0);
+      border: 1px solid rgb(200, 200, 200);
+      border-radius: 5px;
+      background: rgb(255, 255, 255);
+      cursor: pointer;
+
+      &.placeholder {
+        color: rgb(150, 150, 150);
+      }
+
+      &:disabled {
+        background: rgb(240, 240, 240);
+      }
+
+      &.error {
+        color: rgb(0, 0, 0);
+        background: rgb(255, 240, 240);
+      }
+
+      &.active,
+      &:focus-visible {
+        border-color: rgb(40, 130, 250);
+        outline: none;
+      }
+    }
+
+    .icon {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      color: rgb(120, 120, 120);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+  }
+
+  .popup {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: min(max(100%, 380px), calc(100vw - 32px));
+    padding: 16px;
+    border: 1px solid rgb(225, 230, 240);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px -10px rgba(20, 30, 60, 0.25);
+    background: rgb(255, 255, 255);
+    z-index: 10;
+
+    &.wide {
+      width: min(max(100%, 440px), calc(100vw - 32px));
+    }
+
+    &.up {
+      top: auto;
+      bottom: calc(100% + 6px);
+    }
+  }
+
+  .row {
+    display: flex;
+    gap: 15px;
+
+    .date {
+      display: flex;
+      flex: 3.2 1 0;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .time {
+      display: flex;
+      flex: 1.8 1 0;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .select_item {
+      display: flex;
+      flex: 1 1 0;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+
+      &:first-child {
+        flex-grow: 1.4;
+      }
+    }
+
+    .unit {
+      flex-shrink: 0;
+      font-size: 13px;
+      color: rgb(120, 120, 120);
+    }
+  }
+
+  .select {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+
+    &::after {
+      position: absolute;
+      top: 50%;
+      right: 7px;
+      width: 5px;
+      height: 5px;
+      border-right: 1.5px solid rgb(120, 120, 120);
+      border-bottom: 1.5px solid rgb(120, 120, 120);
+      content: '';
+      transform: translateY(-70%) rotate(45deg);
+      pointer-events: none;
+    }
+
+    select {
+      width: 100%;
+      min-width: 0;
+      height: 36px;
+      padding: 6px 18px 6px 8px;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+      color: rgb(0, 0, 0);
+      border: 1px solid rgb(200, 200, 200);
+      border-radius: 5px;
+      background: rgb(255, 255, 255);
+      appearance: none;
+      cursor: pointer;
+
+      &:hover {
+        border-color: rgb(150, 150, 150);
+      }
+
+      &:focus,
+      &:focus-visible {
+        border-color: rgb(40, 130, 250);
+        outline: none;
+      }
+    }
+  }
+
+  .invalid {
+    font-size: 12px;
+    color: rgb(220, 0, 0);
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgb(225, 230, 240);
+
+    .summary {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .summary_date {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgb(40, 45, 55);
+    }
+
+    .summary_sub {
+      font-size: 12px;
+      color: rgb(120, 120, 120);
+    }
+
+    .actions {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .clear {
+      padding: 0;
+      font-size: 13px;
+      color: rgb(120, 120, 120);
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    .decide {
+      min-width: 70px;
+      height: 32px;
+      padding: 0 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgb(255, 255, 255);
+      border: none;
+      border-radius: 5px;
+      background: rgb(40, 130, 250);
+      cursor: pointer;
+
+      &:disabled {
+        color: rgb(120, 120, 120);
+        background: rgb(230, 230, 230);
+      }
+    }
+  }
+
+  .error_text {
+    padding-top: 4px;
+    font-size: 12px;
+    text-indent: 4px;
+    color: rgb(255, 0, 0);
+  }
+}
+
+@media (max-width: 480px) {
+  .box {
+    .row {
+      gap: 10px;
+    }
+
+    .select {
+      select {
+        padding: 6px 14px 6px 6px;
+        font-size: 13px;
+      }
+    }
+  }
+}
