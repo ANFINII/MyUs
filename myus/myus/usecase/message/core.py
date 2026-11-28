@@ -1,9 +1,12 @@
 from dataclasses import replace
 from datetime import datetime
+from django.utils import timezone
 from myus.domain.media.chat.interface import ChatInterface
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.message.data import MessageData
 from myus.domain.message.interface import FilterOption, MessageInterface, PageOption, SortOption
+from myus.domain.message.poll.interface import MessagePollInterface
+from myus.domain.message.poll.validation import is_poll_closed, validate_ends_at
 from myus.domain.message.reaction.data import MessageReactionData
 from myus.domain.message.reaction.interface import FilterOption as ReactionFilterOption, MessageReactionInterface, PageOption as ReactionPageOption, SortOption as ReactionSortOption
 from myus.injectors.container import injector
@@ -12,8 +15,8 @@ from myus.utils.common.result import AccessError, FatalError, ForbiddenError, No
 from myus.utils.enum.message import ReactionEmoji
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.functions.transaction import atomic_result
-from ._convert import create_mention_notification_data, get_message_data, save_message_data, delete_message_data, get_reaction_map_data
-from ..dto.message import MessageDTO, MessageLinkDTO, MessageReactionDTO, MessageReactionToggleDTO
+from ._convert import create_mention_notification_data, get_message_data, save_new_message_data, save_message_data, delete_message_data, get_reaction_map_data, get_poll_data, get_poll_map_data, save_poll_votes_data
+from ..dto.message import MessageDTO, MessageLinkDTO, MessagePollCreateDTO, MessagePollUpdateDTO, MessageReactionDTO, MessageReactionToggleDTO
 from ..notification._convert import create_notification_data
 from ..payment._convert import get_chat_joinable_data
 from ..user._convert import get_author_data, get_author_map_data
@@ -79,6 +82,7 @@ def get_replies(user_id: int, message_ulid: str) -> Result[list[MessageDTO], Acc
             author=author_map[m.author_id],
             reply_authors=[],
             reactions=reaction_map[m.id],
+            poll=None,
         ) for m in messages
     ]
 
@@ -136,7 +140,7 @@ def get_message_links(user_id: int | None, message_ulids: list[str]) -> Result[l
 
 
 @Result.shield_exception()
-def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str) -> Result[MessageDTO, AccessError]:
+def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str, poll: MessagePollCreateDTO | None) -> Result[MessageDTO, AccessError]:
     chat_repo = injector.get(ChatInterface)
     chat_ids_ret = chat_repo.get_ids(MediaFilterOption(ulid=chat_ulid, is_published=True), MediaSortOption(), MediaPageOption())
     if chat_ids_ret.is_err:
@@ -175,6 +179,15 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str) ->
             return Result.err(NotFoundError("error.messageCreateFailed"))
         parent_id = parent_ids[0]
 
+    if poll is not None and parent_id is not None:
+        log.warning("poll in reply", parent_ulid=parent_ulid)
+        return Result.err(ForbiddenError("error.messageCreateFailed"))
+
+    if poll is not None:
+        ends_at_ret = validate_ends_at(poll.ends_at, timezone.now())
+        if ends_at_ret.is_err:
+            return Result.err(ForbiddenError(ends_at_ret.err_value.message))
+
     author_ret = get_author_data(user_id)
     if author_ret.is_err:
         return Result.err(author_ret.err_value)
@@ -192,7 +205,7 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str) ->
         updated_at=datetime.min,
     )
 
-    new_ids_ret = repo.bulk_save([new_message])
+    new_ids_ret = atomic_result(lambda: save_new_message_data(new_message, poll))
     if new_ids_ret.is_err:
         return Result.err(new_ids_ret.err_value)
 
@@ -222,6 +235,11 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str) ->
     if mention_ret.is_err:
         log.error("create failed", error=mention_ret.err_value.message, object_type=NotificationObjectType.MESSAGE.value, object_id=message.id)
 
+    poll_map_ret = get_poll_map_data([message.id], user_id)
+    if poll_map_ret.is_err:
+        return Result.err(poll_map_ret.err_value)
+
+    poll_map = poll_map_ret.ok_value
     data = MessageDTO(
         ulid=message.ulid,
         reply_count=0,
@@ -231,6 +249,7 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str) ->
         author=author,
         reply_authors=[],
         reactions=[],
+        poll=poll_map.get(message.id),
     )
     return Result.ok(data)
 
@@ -367,3 +386,114 @@ def toggle_message_reaction(user_id: int, message_ulid: str, emoji: ReactionEmoj
         reaction=MessageReactionDTO(emoji=emoji, reaction_count=len(count_ids), is_reacted=is_reacted),
     )
     return Result.ok(data)
+
+
+@Result.shield_exception()
+def vote_message_poll(user_id: int, message_ulid: str, option_ulids: list[str]) -> Result[MessagePollUpdateDTO, AccessError]:
+    message_ret = get_message_data(message_ulid)
+    if message_ret.is_err:
+        return Result.err(message_ret.err_value)
+
+    message = message_ret.ok_value
+    if message is None:
+        return Result.err(NotFoundError("error.messageNotFound"))
+
+    chat_repo = injector.get(ChatInterface)
+    chats_ret = chat_repo.bulk_get([message.chat_id])
+    if chats_ret.is_err:
+        return Result.err(chats_ret.err_value)
+
+    chats = chats_ret.ok_value
+    if len(chats) == 0:
+        log.error("not found", chat_id=message.chat_id)
+        return Result.err(NotFoundError("error.messageNotFound"))
+
+    joinable_ret = get_chat_joinable_data(chats[0], user_id)
+    if joinable_ret.is_err:
+        return Result.err(joinable_ret.err_value)
+
+    is_joinable = joinable_ret.ok_value
+    if not is_joinable:
+        log.warning("not joinable", message_ulid=message_ulid, user_id=user_id)
+        return Result.err(ForbiddenError("error.chatNotPurchased"))
+
+    poll_ret = get_poll_data(message.id)
+    if poll_ret.is_err:
+        return Result.err(poll_ret.err_value)
+
+    poll = poll_ret.ok_value
+    if poll is None:
+        return Result.err(NotFoundError("error.messageNotFound"))
+
+    if is_poll_closed(poll, timezone.now()):
+        return Result.err(ForbiddenError("error.pollClosed"))
+
+    voted_option_ulids = list(dict.fromkeys(option_ulids))
+    option_map = {o.ulid: o.id for o in poll.options}
+    if any(u not in option_map for u in voted_option_ulids) or len(voted_option_ulids) > poll.vote_limit:
+        log.warning("invalid options", message_ulid=message_ulid, option_ulids=option_ulids)
+        return Result.err(ForbiddenError("error.pollVoteFailed"))
+
+    save_ret = atomic_result(lambda: save_poll_votes_data(user_id, poll, [option_map[u] for u in voted_option_ulids]))
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    author_ret = get_author_data(user_id)
+    if author_ret.is_err:
+        return Result.err(author_ret.err_value)
+
+    author = author_ret.ok_value
+    poll_map_ret = get_poll_map_data([message.id], user_id)
+    if poll_map_ret.is_err:
+        return Result.err(poll_map_ret.err_value)
+
+    poll_map = poll_map_ret.ok_value
+    data = MessagePollUpdateDTO(chat_ulid=chats[0].ulid, user_ulid=author.ulid, voted_option_ulids=voted_option_ulids, poll=poll_map[message.id])
+    return Result.ok(data)
+
+
+@Result.shield_exception()
+def close_message_poll(user_id: int, message_ulid: str) -> Result[MessagePollUpdateDTO, AccessError]:
+    message_ret = get_message_data(message_ulid)
+    if message_ret.is_err:
+        return Result.err(message_ret.err_value)
+
+    message = message_ret.ok_value
+    if message is None:
+        return Result.err(NotFoundError("error.messageNotFound"))
+
+    if message.author_id != user_id:
+        log.warning("author mismatch", message_ulid=message_ulid, user_id=user_id)
+        return Result.err(ForbiddenError("error.pollCloseFailed"))
+
+    chat_repo = injector.get(ChatInterface)
+    chats_ret = chat_repo.bulk_get([message.chat_id])
+    if chats_ret.is_err:
+        return Result.err(chats_ret.err_value)
+
+    chats = chats_ret.ok_value
+    if len(chats) == 0:
+        log.error("not found", chat_id=message.chat_id)
+        return Result.err(NotFoundError("error.messageNotFound"))
+
+    poll_ret = get_poll_data(message.id)
+    if poll_ret.is_err:
+        return Result.err(poll_ret.err_value)
+
+    poll = poll_ret.ok_value
+    if poll is None:
+        return Result.err(NotFoundError("error.messageNotFound"))
+
+    repo = injector.get(MessagePollInterface)
+    save_ret = repo.bulk_save([replace(poll, is_closed=True)])
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    poll_map_ret = get_poll_map_data([message.id], user_id)
+    if poll_map_ret.is_err:
+        return Result.err(poll_map_ret.err_value)
+
+    poll_map = poll_map_ret.ok_value
+    data = MessagePollUpdateDTO(chat_ulid=chats[0].ulid, user_ulid="", voted_option_ulids=[], poll=poll_map[message.id])
+    return Result.ok(data)
+

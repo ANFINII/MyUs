@@ -14,7 +14,7 @@ from myus.domain.media.video.data import VideoData
 from myus.domain.payment.product.data import ProductData
 from myus.usecase.dto.comment import CommentDTO, ReplyDTO
 from myus.usecase.dto.media import VideoCreateDTO, AudioCreateDTO, BlogCreateDTO, ComicCreateDTO, PictureCreateDTO, ChatCreateDTO, VideoUploadDTO, VideoUploadPartDTO, VideoUploadCompleteDTO
-from myus.usecase.dto.message import MessageDTO
+from myus.usecase.dto.message import MessageDTO, MessagePollDTO
 from myus.usecase.dto.user import AuthorDTO, MediaUserDTO
 from myus.usecase.media.core import create_video, create_audio, create_blog, create_comic, create_picture, create_chat
 from myus.usecase.media.core import get_home, get_videos, get_audios, get_blogs, get_comics, get_pictures, get_chats
@@ -39,7 +39,7 @@ from .schema.media.output import VideoListOut, AudioListOut, BlogListOut, ComicL
 from .schema.media.output import VideoDetailOut, AudioDetailOut, BlogDetailOut, ComicDetailOut, PictureDetailOut, ChatDetailOut
 from .schema.media.output import VideoDetailsOut, AudioDetailsOut, BlogDetailsOut, ComicDetailsOut, PictureDetailsOut, ChatDetailsOut
 from .schema.media.output import VideoSeriesOut, AudioSeriesOut, BlogSeriesOut, ComicSeriesOut, PictureSeriesOut, ChatSeriesOut
-from .schema.message import MessageOut, MessageReactionOut
+from .schema.message import MessageOut, MessagePollOptionOut, MessagePollOut, MessageReactionOut
 from .schema.payment import MoneyOut, ProductOut
 from .schema.user import AuthorOut, MediaUserOut
 
@@ -1161,8 +1161,20 @@ def convert_messages(objs: list[MessageDTO]) -> list[MessageOut]:
             author=convert_author(m.author),
             reply_authors=[convert_author(a) for a in m.reply_authors],
             reactions=[MessageReactionOut(emoji=r.emoji, reaction_count=r.reaction_count, is_reacted=r.is_reacted) for r in m.reactions],
+            poll=convert_poll(m.poll) if m.poll else None,
         ) for m in objs
     ]
+    return data
+
+
+def convert_poll(obj: MessagePollDTO) -> MessagePollOut:
+    data = MessagePollOut(
+        vote_limit=obj.vote_limit,
+        voter_count=obj.voter_count,
+        is_closed=obj.is_closed,
+        ends_at=obj.ends_at,
+        options=[MessagePollOptionOut(ulid=o.ulid, text=o.text, vote_count=o.vote_count, is_voted=o.is_voted) for o in obj.options],
+    )
     return data
 
 

@@ -23,6 +23,7 @@ import MessageDeleteModal from 'components/widgets/Modal/MessageDelete'
 import style from './MessageItem.module.scss'
 import ChatEditor from '../ChatEditor'
 import MessageLink from '../MessageLink'
+import MessagePoll from '../MessagePoll'
 import MessageSheet from '../MessageSheet'
 
 const REPLY_AUTHOR_MAX = 3
@@ -37,10 +38,12 @@ interface Props {
   onEdit?: (ulid: string, text: string) => void
   onDelete?: (ulid: string) => void
   onReaction?: (ulid: string, emoji: ReactionEmoji) => void
+  onVote?: (ulid: string, optionUlids: string[]) => void
+  onPollClose?: (ulid: string) => void
 }
 
 export default function MessageItem(props: Props): React.JSX.Element {
-  const { message, isFocus = false, isDisabled = false, onThread, onEdit, onDelete, onReaction } = props
+  const { message, isFocus = false, isDisabled = false, onThread, onEdit, onDelete, onReaction, onVote, onPollClose } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -167,6 +170,15 @@ export default function MessageItem(props: Props): React.JSX.Element {
           </div>
         ) : (
           messageText(text).trim().length > 0 && <div className={style.message_text} onClick={handleLinkClick} dangerouslySetInnerHTML={{ __html: sanitizeHtml(text) }} />
+        )}
+        {!isEdit && message.poll && (
+          <MessagePoll
+            poll={message.poll}
+            isOwner={user.ulid === message.author.ulid}
+            isDisabled={isDisabled}
+            onVote={onVote && ((optionUlids) => onVote(message.ulid, optionUlids))}
+            onClose={onPollClose && (() => onPollClose(message.ulid))}
+          />
         )}
         {!isEdit && links.length > 0 && (
           <div onClick={handleLinkClick}>

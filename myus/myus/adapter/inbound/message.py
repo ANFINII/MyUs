@@ -1,14 +1,15 @@
 from typing import assert_never
 from ninja import Query, Router
 from django.http import HttpRequest
-from myus.usecase.broadcast.core import broadcast_create_message, broadcast_delete_message, broadcast_update_message, broadcast_toggle_reaction
-from myus.usecase.message.core import create_message, delete_message, get_message_links, get_replies, toggle_message_reaction, update_message
+from myus.usecase.broadcast.core import broadcast_create_message, broadcast_delete_message, broadcast_update_message, broadcast_toggle_reaction, broadcast_update_poll
+from myus.usecase.dto.message import MessagePollCreateDTO
+from myus.usecase.message.core import close_message_poll, create_message, delete_message, get_message_links, get_replies, toggle_message_reaction, update_message, vote_message_poll
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from .auth import auth_check
-from .media import convert_author, convert_messages
+from .media import convert_author, convert_messages, convert_poll
 from .schema.common import ErrorOut, ErrorType, SuccessOut
-from .schema.message import MessageOut, MessageLinkOut, MessageCreateIn, MessageUpdateIn, MessageReactionIn, MessageReactionOut
+from .schema.message import MessageOut, MessageLinkOut, MessageCreateIn, MessageUpdateIn, MessageReactionIn, MessageReactionOut, MessagePollOut, MessagePollVoteIn
 from .schema.user import AuthorOut
 
 
@@ -30,7 +31,8 @@ class MessageAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        message_ret = create_message(user_id, input.chat_ulid, input.text, input.parent_ulid)
+        poll = MessagePollCreateDTO(vote_limit=input.poll.vote_limit, ends_at=input.poll.ends_at, options=input.poll.options) if input.poll else None
+        message_ret = create_message(user_id, input.chat_ulid, input.text, input.parent_ulid, poll)
         if message_ret.is_err:
             message = message_ret.err_value.message
             match message_ret.err_value:
@@ -58,6 +60,7 @@ class MessageAPI:
             ),
             reply_authors=[],
             reactions=[],
+            poll=convert_poll(obj.poll) if obj.poll else None,
         )
 
         broadcast_create_message(input.chat_ulid, obj, input.parent_ulid)
@@ -216,3 +219,65 @@ class MessageAPI:
         broadcast_toggle_reaction(toggle.chat_ulid, message_ulid, toggle.user_ulid, reaction)
 
         return 200, MessageReactionOut(emoji=reaction.emoji, reaction_count=reaction.reaction_count, is_reacted=reaction.is_reacted)
+
+    @staticmethod
+    @router.post("/{message_ulid}/poll/vote", response={200: MessagePollOut, 400: ErrorOut, 500: ErrorOut})
+    def post_poll_vote(request: HttpRequest, message_ulid: str, input: MessagePollVoteIn):
+        log.info("request", message_ulid=message_ulid, input=input)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        vote_ret = vote_message_poll(user_id, message_ulid, input.option_ulids)
+        if vote_ret.is_err:
+            message = vote_ret.err_value.message
+            match vote_ret.err_value:
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(vote_ret.err_value)
+
+        vote = vote_ret.ok_value
+        broadcast_update_poll(message_ulid, vote)
+
+        return 200, convert_poll(vote.poll)
+
+    @staticmethod
+    @router.post("/{message_ulid}/poll/close", response={200: MessagePollOut, 400: ErrorOut, 500: ErrorOut})
+    def post_poll_close(request: HttpRequest, message_ulid: str):
+        log.info("request", message_ulid=message_ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        close_ret = close_message_poll(user_id, message_ulid)
+        if close_ret.is_err:
+            message = close_ret.err_value.message
+            match close_ret.err_value:
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(close_ret.err_value)
+
+        close = close_ret.ok_value
+        broadcast_update_poll(message_ulid, close)
+
+        return 200, convert_poll(close.poll)

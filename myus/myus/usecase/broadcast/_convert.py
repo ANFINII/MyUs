@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from asgiref.sync import async_to_sync
 from channels.layers import get_channel_layer
 from myus.utils.common.logger import log
-from ..dto.message import MessageDTO
+from ..dto.message import MessageDTO, MessagePollDTO
 
 
 @dataclass(frozen=True, slots=True)
@@ -21,6 +21,23 @@ class ReactionPayload:
 
 
 @dataclass(frozen=True, slots=True)
+class PollOptionPayload:
+    ulid: str
+    text: str
+    vote_count: int
+    is_voted: bool
+
+
+@dataclass(frozen=True, slots=True)
+class PollPayload:
+    vote_limit: int
+    voter_count: int
+    is_closed: bool
+    ends_at: str | None
+    options: list[PollOptionPayload]
+
+
+@dataclass(frozen=True, slots=True)
 class MessagePayload:
     ulid: str
     text: str
@@ -28,6 +45,7 @@ class MessagePayload:
     updated_at: str
     author: AuthorPayload
     reactions: list[ReactionPayload]
+    poll: PollPayload | None
 
 
 def send_to_group(group_name: str, command: str, message: dict[str, object]) -> None:
@@ -64,4 +82,15 @@ def build_message_payload(data: MessageDTO) -> MessagePayload:
             follower_count=data.author.follower_count,
         ),
         reactions=[ReactionPayload(emoji=r.emoji.value, reaction_count=r.reaction_count, is_reacted=False) for r in data.reactions],
+        poll=build_poll_payload(data.poll) if data.poll else None,
+    )
+
+
+def build_poll_payload(data: MessagePollDTO) -> PollPayload:
+    return PollPayload(
+        vote_limit=data.vote_limit,
+        voter_count=data.voter_count,
+        is_closed=data.is_closed,
+        ends_at=data.ends_at.isoformat() if data.ends_at else None,
+        options=[PollOptionPayload(ulid=o.ulid, text=o.text, vote_count=o.vote_count, is_voted=False) for o in data.options],
     )

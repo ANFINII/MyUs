@@ -98,6 +98,10 @@
     "messageCreateFailed": "メッセージの作成に失敗しました",
     "messageUpdateFailed": "メッセージの更新に失敗しました",
     "messageDeleteFailed": "メッセージの削除に失敗しました",
+    "pollClosed": "この投票は締め切られています",
+    "pollVoteFailed": "投票できませんでした",
+    "pollCloseFailed": "投票を締め切れませんでした",
+    "pollEndsAt": "締め切りは今より後の日時にしてください",
     "createFailed": "作成に失敗しました",
     "saveFailed": "保存に失敗しました",
     "deleteFailed": "削除に失敗しました",
@@ -857,7 +861,21 @@
     "noPeriod": "期間 無期限",
     "expiresAt": "参加できる期限 {{datetime}}",
     "addReaction": "リアクションを付ける",
-    "linkNotJoined": "参加者だけが見られるメッセージです"
+    "linkNotJoined": "参加者だけが見られるメッセージです",
+    "poll": {
+      "create": "投票を作成",
+      "question": "問い",
+      "option": "選択肢 {{no}}",
+      "addOption": "選択肢を追加",
+      "isMultiple": "複数を選べるようにする",
+      "voteLimit": "選べる数",
+      "voteLimitItem": "{{count}}つまで選べます",
+      "endsAt": "締め切り",
+      "endsAtDatetime": "{{datetime}}まで",
+      "voterCount": "{{count}}人が投票",
+      "close": "締め切る",
+      "closed": "締め切りました"
+    }
   },
   "modal": {
     "subscribeRemove": {

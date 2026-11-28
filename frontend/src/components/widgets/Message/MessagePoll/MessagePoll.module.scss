@@ -1,0 +1,79 @@
+.poll {
+  max-width: 400px;
+  margin-top: 5px;
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 5px 10px;
+    font-size: 14px;
+    text-align: left;
+    color: rgb(50, 50, 50);
+    border: 1px solid rgb(220, 220, 220);
+    border-radius: 5px;
+    background: rgb(255, 255, 255);
+    overflow: hidden;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      border-color: rgb(160, 160, 160);
+    }
+
+    &.voted {
+      border-color: rgb(40, 140, 255);
+    }
+  }
+
+  .bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    background: rgb(230, 240, 255);
+    transition: width 0.2s;
+  }
+
+  .text {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .count {
+    position: relative;
+    flex-shrink: 0;
+    font-size: 13px;
+    color: rgb(100, 100, 100);
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+    font-size: 12px;
+    color: rgb(120, 120, 120);
+  }
+
+  .close {
+    padding: 0;
+    font-size: 12px;
+    color: rgb(40, 140, 255);
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+}
