@@ -72,7 +72,6 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
     >
       <div className={style.form}>
         <Input label={t('message.poll.question')} value={question} maxLength={255} onChange={handleQuestion} />
-        <DateSelect label={t('message.poll.endsAt')} value={endsAt} mode="future" isTime onChange={handleEndsAt} onClear={handleEndsAtClear} />
         {options.map((o, i) => (
           <div key={i} className={style.option}>
             <Input label={t('message.poll.option', { no: i + 1 })} value={o} maxLength={100} className={style.option_input} onChange={handleOption(i)} />
@@ -88,6 +87,7 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
             {t('message.poll.addOption')}
           </button>
         )}
+        <DateSelect label={t('message.poll.endsAt')} value={endsAt} mode="future" isTime onChange={handleEndsAt} onClear={handleEndsAtClear} />
         <ToggleCard label={t('message.poll.isMultiple')} isActive={isMultiple} onClick={handleMultiple} />
         {isMultiple && <SelectBox label={t('message.poll.voteLimit')} value={String(Math.min(voteLimit ?? voteLimitMax, voteLimitMax))} options={voteLimitOptions} onChange={handleVoteLimit} />}
       </div>
