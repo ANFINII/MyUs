@@ -6,12 +6,12 @@ export interface ChannelOwner {
 
 export interface Channel {
   ulid: string
-  owner: ChannelOwner
   avatar: string
   name: string
   description: string
   isDefault: boolean
   subscriberCount: number
+  owner: ChannelOwner
 }
 
 export interface ChannelIn {

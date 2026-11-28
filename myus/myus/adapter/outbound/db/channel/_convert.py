@@ -7,17 +7,17 @@ def convert_data(obj: Channel) -> ChannelData:
     return ChannelData(
         id=obj.id,
         ulid=obj.ulid,
+        avatar=obj.avatar.name or "",
+        name=obj.name,
+        description=obj.description,
+        is_default=obj.is_default,
+        subscriber_count=obj.subscriber_count,
         owner=ChannelOwnerData(
             id=obj.owner_id,
             ulid=obj.owner.ulid,
             nickname=obj.owner.nickname,
             avatar=obj.owner.avatar.name or "",
         ),
-        avatar=obj.avatar.name or "",
-        name=obj.name,
-        description=obj.description,
-        is_default=obj.is_default,
-        subscriber_count=obj.subscriber_count,
     )
 
 

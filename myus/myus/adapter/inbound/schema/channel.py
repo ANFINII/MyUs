@@ -15,12 +15,12 @@ class ChannelOwnerOut(BaseModel):
 
 class ChannelOut(BaseModel):
     ulid: str
-    owner: ChannelOwnerOut
     avatar: str
     name: str
     description: str
     is_default: bool
     subscriber_count: int
+    owner: ChannelOwnerOut
 
 
 class ChannelCreateOut(BaseModel):

@@ -26,17 +26,17 @@ def convert_data(obj: Blog) -> BlogData:
         channel=ChannelData(
             id=obj.channel.id,
             ulid=obj.channel.ulid,
+            avatar=obj.channel.avatar.name or "",
+            name=obj.channel.name,
+            description=obj.channel.description,
+            is_default=obj.channel.is_default,
+            subscriber_count=obj.channel.subscriber_count,
             owner=ChannelOwnerData(
                 id=obj.channel.owner_id,
                 ulid=obj.channel.owner.ulid,
                 nickname=obj.channel.owner.nickname,
                 avatar=obj.channel.owner.avatar.name or "",
             ),
-            avatar=obj.channel.avatar.name or "",
-            name=obj.channel.name,
-            description=obj.channel.description,
-            is_default=obj.channel.is_default,
-            subscriber_count=obj.channel.subscriber_count,
         ),
         category=CategoryData(
             id=obj.category.id,

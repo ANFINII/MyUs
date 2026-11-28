@@ -419,12 +419,12 @@ class UserAPI:
             channels=[
                 ChannelOut(
                     ulid=str(c.ulid),
-                    owner=ChannelOwnerOut(ulid=c.owner.ulid, nickname=c.owner.nickname, avatar=create_url(c.owner.avatar)),
                     avatar=create_url(c.avatar),
                     name=c.name,
                     description=c.description,
                     is_default=c.is_default,
                     subscriber_count=c.subscriber_count,
+                    owner=ChannelOwnerOut(ulid=c.owner.ulid, nickname=c.owner.nickname, avatar=create_url(c.owner.avatar)),
                 )
                 for c in channels
             ],

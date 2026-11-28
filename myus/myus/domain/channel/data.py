@@ -13,9 +13,9 @@ class ChannelOwnerData:
 class ChannelData:
     id: int
     ulid: str
-    owner: ChannelOwnerData
     avatar: str
     name: str
     description: str
     is_default: bool
     subscriber_count: int
+    owner: ChannelOwnerData
