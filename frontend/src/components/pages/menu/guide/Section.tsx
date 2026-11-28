@@ -39,7 +39,7 @@ export default function GuideSection(props: Props): React.JSX.Element {
         {action}
         {isExpand && (
           <button type="button" className={style.expand} onClick={handleExpand}>
-            {isOpen ? t('menu.guide.collapse') : t('menu.guide.expand')}
+            {isOpen ? t('action.collapse') : t('action.expand')}
           </button>
         )}
       </div>
