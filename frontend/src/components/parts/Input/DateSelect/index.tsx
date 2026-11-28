@@ -4,7 +4,22 @@ import cx from 'utils/functions/cx'
 import { useClickOutside } from 'components/hooks/useClickOutside'
 import IconCalendar from 'components/parts/Icon/Calendar'
 import style from './DateSelect.module.scss'
-import { MINUTE_STEP, POPUP_GAP, DateMode, PartKey, Parts, pad, range, toParts, partsDate, dateBounds, clampDate, initialDate, isAllowed, clipArea } from './func'
+import { pad, range, toParts, partsDate, dateBounds, clampDate, initialDate, isAllowed, clipArea } from './func'
+
+export const PAST_YEARS = 120
+export const FUTURE_YEARS = 5
+export const PAST_INITIAL_AGE = 30
+export const MINUTE_STEP = 5
+const POPUP_GAP = 6
+
+export type DateMode = 'past' | 'future'
+export type PartKey = 'year' | 'month' | 'day' | 'hour' | 'minute'
+export type Parts = Record<PartKey, number>
+
+export interface Bounds {
+  min: Date
+  max: Date
+}
 
 interface Props {
   label?: string

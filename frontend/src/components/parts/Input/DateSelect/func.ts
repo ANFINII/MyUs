@@ -1,17 +1,5 @@
-const PAST_YEARS = 120
-const FUTURE_YEARS = 5
-const PAST_INITIAL_AGE = 30
-export const MINUTE_STEP = 5
-export const POPUP_GAP = 6
-
-export type DateMode = 'past' | 'future'
-export type PartKey = 'year' | 'month' | 'day' | 'hour' | 'minute'
-export type Parts = Record<PartKey, number>
-
-interface Bounds {
-  min: Date
-  max: Date
-}
+import { PAST_YEARS, FUTURE_YEARS, PAST_INITIAL_AGE, MINUTE_STEP } from './index'
+import type { DateMode, PartKey, Parts, Bounds } from './index'
 
 export const pad = (n: number): string => String(n).padStart(2, '0')
 export const range = (start: number, end: number, step: number = 1): number[] => Array.from({ length: Math.floor((end - start) / step) + 1 }, (_, i) => start + i * step)
