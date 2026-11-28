@@ -53,8 +53,7 @@ const initialDate = (mode: DateMode, isTime: boolean): Date => {
   const now = new Date()
   if (mode === 'past') return new Date(now.getFullYear() - PAST_INITIAL_AGE, 5, 15)
   if (!isTime) return new Date(now.getFullYear(), now.getMonth(), now.getDate())
-  const step = MINUTE_STEP * 60000
-  return new Date(Math.ceil((now.getTime() + 3600000) / step) * step)
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours() + 1)
 }
 
 const isAllowed = (parts: Parts, key: PartKey, value: number, bounds: Bounds, isTime: boolean): boolean => {
