@@ -1,0 +1,33 @@
+from myus.db.models.message import MessagePoll, MessagePollOption
+from myus.domain.message.poll.data import MessagePollData, MessagePollOptionData
+
+
+def convert_data(obj: MessagePoll) -> MessagePollData:
+    return MessagePollData(
+        id=obj.id,
+        message_id=obj.message_id,
+        is_multiple=obj.is_multiple,
+        is_closed=obj.is_closed,
+        created_at=obj.created_at,
+        options=[
+            MessagePollOptionData(id=o.id, ulid=o.ulid, text=o.text, sequence=o.sequence)
+            for o in sorted(obj.option.all(), key=lambda o: o.sequence)
+        ],
+    )
+
+
+def marshal_data(data: MessagePollData) -> MessagePoll:
+    return MessagePoll(
+        id=data.id if data.id != 0 else None,
+        message_id=data.message_id,
+        is_multiple=data.is_multiple,
+        is_closed=data.is_closed,
+    )
+
+
+def marshal_option(poll_id: int, data: MessagePollOptionData) -> MessagePollOption:
+    return MessagePollOption(
+        poll_id=poll_id,
+        text=data.text,
+        sequence=data.sequence,
+    )

@@ -7,6 +7,20 @@ export interface MessageReaction {
   isReacted: boolean
 }
 
+export interface MessagePollOption {
+  ulid: string
+  text: string
+  voteCount: number
+  isVoted: boolean
+}
+
+export interface MessagePoll {
+  isMultiple: boolean
+  isClosed: boolean
+  voterCount: number
+  options: MessagePollOption[]
+}
+
 export interface Message {
   ulid: string
   replyCount: number
@@ -16,6 +30,7 @@ export interface Message {
   author: Author
   replyAuthors: Author[]
   reactions: MessageReaction[]
+  poll?: MessagePoll
 }
 
 export interface MessageReply extends Message {
@@ -37,10 +52,16 @@ export interface MentionUser {
   avatar: string
 }
 
+export interface MessagePollCreateIn {
+  isMultiple: boolean
+  options: string[]
+}
+
 export interface MessageCreateIn {
   chatUlid: string
   text: string
   parentUlid: string
+  poll?: MessagePollCreateIn
 }
 
 export interface MessageUpdateIn {
@@ -49,4 +70,8 @@ export interface MessageUpdateIn {
 
 export interface MessageReactionIn {
   emoji: ReactionEmoji
+}
+
+export interface MessagePollVoteIn {
+  optionUlids: string[]
 }

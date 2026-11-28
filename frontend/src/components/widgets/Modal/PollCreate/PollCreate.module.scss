@@ -1,0 +1,26 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .option {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+  }
+
+  .option_input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .add {
+    align-self: flex-start;
+    padding: 0;
+    font-size: 14px;
+    color: rgb(40, 140, 255);
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+}

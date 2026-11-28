@@ -5,13 +5,13 @@ import { globalAdsQuery } from 'lib/query/options'
 import { SubscribeOut } from 'types/internal/channel'
 import { Hashtag } from 'types/internal/hashtag'
 import { ChatDetails } from 'types/internal/media/output'
-import { MentionUser, Message, MessageReply, MessageCreateIn, MessageUpdateIn, MessageReaction, MessageReactionIn } from 'types/internal/message'
+import { MentionUser, Message, MessageReply, MessageCreateIn, MessageUpdateIn, MessageReaction, MessageReactionIn, MessagePoll } from 'types/internal/message'
 import { LikeMediaIn } from 'types/internal/user'
-import { postMessage, getReplies, putMessage, deleteMessage, postMessageReaction } from 'api/internal/message'
+import { postMessage, getReplies, putMessage, deleteMessage, postMessageReaction, postMessagePollVote, postMessagePollClose } from 'api/internal/message'
 import { postLikeMedia } from 'api/internal/user'
 import { FetchError, MediaType, ReactionEmoji } from 'utils/constants/enum'
 import { dateLocal } from 'utils/functions/datetime'
-import { getChatSound, messageElementId, playChatSound, saveChatSound } from 'utils/functions/media/chat'
+import { getChatSound, messageElementId, playChatSound, saveChatSound, textHtml } from 'utils/functions/media/chat'
 import { useChatWebSocket } from 'components/hooks/useChatWebSocket'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
@@ -215,6 +215,22 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     }))
   }
 
+  const handleWsUpdatePoll = (ulid: string, userUlid: string, votedOptionUlids: string[], poll: MessagePoll) => {
+    setFormState((prev) => ({
+      ...prev,
+      messages: prev.messages.map((m) => {
+        if (m.ulid !== ulid || !m.poll) return m
+        const prevOptions = m.poll.options
+        const options = poll.options.map((o) => ({ ...o, isVoted: userUlid === user.ulid ? votedOptionUlids.includes(o.ulid) : !!prevOptions.find((p) => p.ulid === o.ulid)?.isVoted }))
+        return { ...m, poll: { ...poll, options } }
+      }),
+    }))
+  }
+
+  const handlePoll = (ulid: string, poll: MessagePoll) => {
+    setFormState((prev) => ({ ...prev, messages: prev.messages.map((m) => (m.ulid === ulid ? { ...m, poll } : m)) }))
+  }
+
   useChatWebSocket({
     ulid: isLocked ? undefined : String(router.query.ulid ?? ''),
     onCreateMessage: handleWsCreateMessage,
@@ -222,6 +238,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     onUpdateMessage: handleWsUpdateMessage,
     onDeleteMessage: handleWsDeleteMessage,
     onToggleReaction: handleWsToggleReaction,
+    onUpdatePoll: handleWsUpdatePoll,
     scrollToBottom,
   })
 
@@ -276,6 +293,24 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     const ret = await postMessageReaction(ulid, request)
     if (ret.isErr()) return handleToast(FetchError.Post, true)
     handleWsToggleReaction(ulid, user.ulid, ret.value)
+  }
+
+  const handleVote = async (ulid: string, optionUlids: string[]) => {
+    const ret = await postMessagePollVote(ulid, { optionUlids })
+    if (ret.isErr()) return handleToast(FetchError.Post, true)
+    handlePoll(ulid, ret.value)
+  }
+
+  const handlePollClose = async (ulid: string) => {
+    const ret = await postMessagePollClose(ulid)
+    if (ret.isErr()) return handleToast(FetchError.Post, true)
+    handlePoll(ulid, ret.value)
+  }
+
+  const handlePollCreate = async (question: string, options: string[], isMultiple: boolean) => {
+    const request: MessageCreateIn = { chatUlid: detail.ulid, text: textHtml(question), parentUlid: '', poll: { isMultiple, options } }
+    const ret = await postMessage(request)
+    if (ret.isErr()) return handleToast(FetchError.Post, true)
   }
 
   const handleMessageSubmit = async (e: FormEvent) => {
@@ -343,6 +378,9 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                       onEdit={handleEditMessage}
                       onDelete={handleDeleteMessage}
                       onReaction={handleReaction}
+                      onVote={handleVote}
+                      onPollClose={handlePollClose}
+                      onPollCreate={handlePollCreate}
                     />
                   )}
                 </div>
@@ -362,6 +400,8 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                 onEdit={handleEditMessage}
                 onDelete={handleDeleteMessage}
                 onReaction={handleReaction}
+                onVote={handleVote}
+                onPollClose={handlePollClose}
               />
             </div>
             <SectionContent

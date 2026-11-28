@@ -1,11 +1,11 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { Message, MessageLink, MessageCreateIn, MessageUpdateIn, MessageReaction, MessageReactionIn } from 'types/internal/message'
-import { apiMessages, apiMessageLinks, apiMessage, apiMessageReaction } from 'api/uri'
+import { Message, MessageLink, MessageCreateIn, MessageUpdateIn, MessageReaction, MessageReactionIn, MessagePoll, MessagePollVoteIn } from 'types/internal/message'
+import { apiMessages, apiMessageLinks, apiMessage, apiMessageReaction, apiMessagePollVote, apiMessagePollClose } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const postMessage = async (request: MessageCreateIn): Promise<ApiOut<Message>> => {
-  return await apiOut(apiClient('json').post(apiMessages, camelSnake(request)))
+  return await apiOut(apiClient('json').post(apiMessages, camelSnake({ ...request, poll: request.poll ?? null })))
 }
 
 export const getMessageLinks = async (ulids: string[]): Promise<ApiOut<MessageLink[]>> => {
@@ -26,4 +26,12 @@ export const deleteMessage = async (ulid: string): Promise<ApiOut<void>> => {
 
 export const postMessageReaction = async (ulid: string, request: MessageReactionIn): Promise<ApiOut<MessageReaction>> => {
   return await apiOut(apiClient('json').post(apiMessageReaction(ulid), camelSnake(request)))
+}
+
+export const postMessagePollVote = async (ulid: string, request: MessagePollVoteIn): Promise<ApiOut<MessagePoll>> => {
+  return await apiOut(apiClient('json').post(apiMessagePollVote(ulid), camelSnake(request)))
+}
+
+export const postMessagePollClose = async (ulid: string): Promise<ApiOut<MessagePoll>> => {
+  return await apiOut(apiClient('json').post(apiMessagePollClose(ulid)))
 }

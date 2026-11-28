@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent } from 'react'
 import { API_URL } from 'lib/config'
-import { Message, MessageReaction, MessageReply } from 'types/internal/message'
+import { Message, MessagePoll, MessageReaction, MessageReply } from 'types/internal/message'
 import { WsCommand } from 'utils/constants/enum'
 import { snakeCamel } from 'utils/functions/convert'
 
@@ -13,6 +13,7 @@ type ChatEvent =
   | { command: WsCommand.UpdateMessage; message: { ulid: string; text: string } }
   | { command: WsCommand.DeleteMessage; message: { ulid: string } }
   | { command: WsCommand.ToggleReaction; message: MessageReaction & { ulid: string; userUlid: string } }
+  | { command: WsCommand.UpdatePoll; message: { ulid: string; userUlid: string; votedOptionUlids: string[]; poll: MessagePoll } }
 
 interface Props {
   ulid: string | undefined
@@ -21,11 +22,12 @@ interface Props {
   onUpdateMessage: (ulid: string, text: string) => void
   onDeleteMessage: (ulid: string) => void
   onToggleReaction: (ulid: string, userUlid: string, reaction: MessageReaction) => void
+  onUpdatePoll: (ulid: string, userUlid: string, votedOptionUlids: string[], poll: MessagePoll) => void
   scrollToBottom: () => void
 }
 
 export function useChatWebSocket(props: Props): void {
-  const { ulid, onCreateMessage, onCreateReply, onUpdateMessage, onDeleteMessage, onToggleReaction, scrollToBottom } = props
+  const { ulid, onCreateMessage, onCreateReply, onUpdateMessage, onDeleteMessage, onToggleReaction, onUpdatePoll, scrollToBottom } = props
 
   const handleChatEvent = useEffectEvent((data: ChatEvent) => {
     switch (data.command) {
@@ -49,6 +51,11 @@ export function useChatWebSocket(props: Props): void {
       case WsCommand.ToggleReaction: {
         const { ulid, userUlid, ...reaction } = data.message
         onToggleReaction(ulid, userUlid, reaction)
+        break
+      }
+      case WsCommand.UpdatePoll: {
+        const { ulid, userUlid, votedOptionUlids, poll } = data.message
+        onUpdatePoll(ulid, userUlid, votedOptionUlids, poll)
         break
       }
     }

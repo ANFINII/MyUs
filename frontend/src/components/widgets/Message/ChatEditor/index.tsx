@@ -14,6 +14,7 @@ import { useRecording } from 'components/hooks/useRecording'
 import Button from 'components/parts/Button'
 import ButtonClose from 'components/parts/Button/Close'
 import IconMic from 'components/parts/Icon/Mic'
+import IconPoll from 'components/parts/Icon/Poll'
 import HStack from 'components/parts/Stack/Horizontal'
 import Toolbar, { ToolbarConfig } from 'components/widgets/TextEditor/Toolbar'
 import style from './ChatEditor.module.scss'
@@ -98,10 +99,11 @@ interface Props {
   onChange?: (html: string) => void
   onCancel?: () => void
   onSave?: () => void
+  onPoll?: () => void
 }
 
 export default function ChatEditor(props: Props): React.JSX.Element {
-  const { value, mentionUsers = [], disabled = false, placeholder, onChange, onCancel, onSave } = props
+  const { value, mentionUsers = [], disabled = false, placeholder, onChange, onCancel, onSave, onPoll } = props
 
   const { t } = useTranslation()
   const valueRef = useRef(value)
@@ -243,8 +245,13 @@ export default function ChatEditor(props: Props): React.JSX.Element {
       )}
       <div className={style.actions}>
         {isSupported && (
-          <button type="button" className={cx(style.mic_button, isRecording && style.recording, isSpeaking && style.speaking)} onClick={handleToggle}>
+          <button type="button" className={cx(style.action_button, isRecording && style.recording, isSpeaking && style.speaking)} onClick={handleToggle}>
             <IconMic size="16" />
+          </button>
+        )}
+        {onPoll && !disabled && (
+          <button type="button" className={style.action_button} title={t('message.poll.create')} onClick={onPoll}>
+            <IconPoll size="16" />
           </button>
         )}
         {onCancel && onSave ? (

@@ -12,6 +12,28 @@ class MessageReactionDTO:
 
 
 @dataclass(frozen=True, slots=True)
+class MessagePollOptionDTO:
+    ulid: str
+    text: str
+    vote_count: int
+    is_voted: bool
+
+
+@dataclass(frozen=True, slots=True)
+class MessagePollDTO:
+    is_multiple: bool
+    is_closed: bool
+    voter_count: int
+    options: list[MessagePollOptionDTO]
+
+
+@dataclass(frozen=True, slots=True)
+class MessagePollCreateDTO:
+    is_multiple: bool
+    options: list[str]
+
+
+@dataclass(frozen=True, slots=True)
 class MessageDTO:
     ulid: str
     reply_count: int
@@ -21,6 +43,7 @@ class MessageDTO:
     author: AuthorDTO
     reply_authors: list[AuthorDTO]
     reactions: list[MessageReactionDTO]
+    poll: MessagePollDTO | None
 
 
 @dataclass(frozen=True, slots=True)
@@ -28,6 +51,14 @@ class MessageReactionToggleDTO:
     chat_ulid: str
     user_ulid: str
     reaction: MessageReactionDTO
+
+
+@dataclass(frozen=True, slots=True)
+class MessagePollUpdateDTO:
+    chat_ulid: str
+    user_ulid: str
+    voted_option_ulids: list[str]
+    poll: MessagePollDTO
 
 
 @dataclass(frozen=True, slots=True)

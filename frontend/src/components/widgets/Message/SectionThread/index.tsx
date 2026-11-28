@@ -25,10 +25,12 @@ interface Props {
   onEdit: (ulid: string, text: string) => void
   onDelete: (ulid: string) => void
   onReaction: (ulid: string, emoji: ReactionEmoji) => void
+  onVote: (ulid: string, optionUlids: string[]) => void
+  onPollClose: (ulid: string) => void
 }
 
 export default function SectionThread(props: Props): React.JSX.Element {
-  const { selectedMessage, replies, focusUlid, reply, mentionUsers, isDisabled, threadRef, onClose, onResize, onChange, onSubmit, onEdit, onDelete, onReaction } = props
+  const { selectedMessage, replies, focusUlid, reply, mentionUsers, isDisabled, threadRef, onClose, onResize, onChange, onSubmit, onEdit, onDelete, onReaction, onVote, onPollClose } = props
 
   const { t } = useTranslation()
 
@@ -47,7 +49,7 @@ export default function SectionThread(props: Props): React.JSX.Element {
       <div className={style.thread_area}>
         {selectedMessage && (
           <>
-            <MessageItem message={selectedMessage} isDisabled={isDisabled} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} />
+            <MessageItem message={selectedMessage} isDisabled={isDisabled} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} onVote={onVote} onPollClose={onPollClose} />
             <Divide label={t('action.reply')} position="left" height="thin" marginV="mv_8" marginH="mh_8" />
           </>
         )}

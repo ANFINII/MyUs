@@ -98,6 +98,9 @@
     "messageCreateFailed": "Failed to post the message",
     "messageUpdateFailed": "Failed to update the message",
     "messageDeleteFailed": "Failed to delete the message",
+    "pollClosed": "This poll is closed",
+    "pollVoteFailed": "Could not vote",
+    "pollCloseFailed": "Could not close the poll",
     "createFailed": "Failed to create",
     "saveFailed": "Failed to save",
     "deleteFailed": "Failed to delete",
@@ -868,7 +871,19 @@
     "noPeriod": "No end date",
     "expiresAt": "You can join until {{datetime}}",
     "addReaction": "Add reaction",
-    "linkNotJoined": "Only members can view this message"
+    "linkNotJoined": "Only members can view this message",
+    "poll": {
+      "create": "Create poll",
+      "question": "Question",
+      "option": "Option {{no}}",
+      "addOption": "Add option",
+      "isMultiple": "Allow multiple choices",
+      "multiple": "Multiple choices",
+      "voterCount_one": "{{count}} vote",
+      "voterCount_other": "{{count}} votes",
+      "close": "Close poll",
+      "closed": "Closed"
+    }
   },
   "modal": {
     "subscribeRemove": {

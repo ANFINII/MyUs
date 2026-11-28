@@ -16,6 +16,8 @@ from myus.adapter.outbound.db.media.picture.repository import PictureRepository
 from myus.adapter.outbound.db.media.video.repository import VideoRepository
 from myus.adapter.outbound.db.view_log.repository import ViewLogRepository
 from myus.adapter.outbound.db.message.repository import MessageRepository
+from myus.adapter.outbound.db.message.poll.repository import MessagePollRepository
+from myus.adapter.outbound.db.message.poll.vote.repository import MessagePollVoteRepository
 from myus.adapter.outbound.db.message.reaction.repository import MessageReactionRepository
 from myus.adapter.outbound.db.ng_word.repository import NgWordRepository
 from myus.adapter.outbound.db.notification.repository import NotificationRepository
@@ -52,6 +54,8 @@ from myus.domain.media.picture.interface import PictureInterface
 from myus.domain.media.video.interface import VideoInterface
 from myus.domain.view_log.interface import ViewLogInterface
 from myus.domain.message.interface import MessageInterface
+from myus.domain.message.poll.interface import MessagePollInterface
+from myus.domain.message.poll.vote.interface import MessagePollVoteInterface
 from myus.domain.message.reaction.interface import MessageReactionInterface
 from myus.domain.ng_word.interface import NgWordInterface
 from myus.domain.notification.interface import NotificationInterface
@@ -141,6 +145,18 @@ class MessageReactionModule(Module):
     @provider
     def provide_message_reaction_repository(self) -> MessageReactionInterface:
         return MessageReactionRepository()
+
+
+class MessagePollModule(Module):
+    @provider
+    def provide_message_poll_repository(self) -> MessagePollInterface:
+        return MessagePollRepository()
+
+
+class MessagePollVoteModule(Module):
+    @provider
+    def provide_message_poll_vote_repository(self) -> MessagePollVoteInterface:
+        return MessagePollVoteRepository()
 
 
 class NgWordModule(Module):

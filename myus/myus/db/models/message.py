@@ -52,3 +52,52 @@ class MessageReaction(models.Model):
         db_table = "message_reaction"
         verbose_name_plural = "14 メッセージのリアクション"
         constraints = [models.UniqueConstraint(fields=["message", "user", "emoji"], name="uq_message_reaction_message_id_user_id_emoji")]
+
+
+class MessagePoll(models.Model):
+    """MessagePoll"""
+    id          = models.BigAutoField(primary_key=True)
+    message     = models.OneToOneField(Message, on_delete=models.CASCADE, related_name="poll")
+    is_multiple = models.BooleanField()
+    is_closed   = models.BooleanField(default=False)
+    created_at  = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return str(self.id)
+
+    class Meta:
+        db_table = "message_poll"
+        verbose_name_plural = "14 メッセージの投票"
+
+
+class MessagePollOption(models.Model):
+    """MessagePollOption"""
+    id       = models.BigAutoField(primary_key=True)
+    ulid     = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    poll     = models.ForeignKey(MessagePoll, on_delete=models.CASCADE, related_name="option")
+    text     = models.CharField(max_length=100)
+    sequence = models.PositiveSmallIntegerField()
+
+    def __str__(self):
+        return str(self.text)
+
+    class Meta:
+        db_table = "message_poll_option"
+        verbose_name_plural = "14 メッセージの投票の選択肢"
+        constraints = [models.UniqueConstraint(fields=["poll", "sequence"], name="uq_message_poll_option_poll_id_sequence")]
+
+
+class MessagePollVote(models.Model):
+    """MessagePollVote"""
+    id         = models.BigAutoField(primary_key=True)
+    option     = models.ForeignKey(MessagePollOption, on_delete=models.CASCADE, related_name="vote")
+    user       = models.ForeignKey(User, on_delete=models.CASCADE)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return str(self.id)
+
+    class Meta:
+        db_table = "message_poll_vote"
+        verbose_name_plural = "14 メッセージの投票の票"
+        constraints = [models.UniqueConstraint(fields=["option", "user"], name="uq_message_poll_vote_option_id_user_id")]

@@ -93,6 +93,8 @@ export const apiMessages = base + '/media/message'
 export const apiMessageLinks = base + '/media/message/link'
 export const apiMessage = (ulid: string) => base + `/media/message/${ulid}`
 export const apiMessageReaction = (ulid: string) => base + `/media/message/${ulid}/reaction`
+export const apiMessagePollVote = (ulid: string) => base + `/media/message/${ulid}/poll/vote`
+export const apiMessagePollClose = (ulid: string) => base + `/media/message/${ulid}/poll/close`
 
 export const apiSeriesList = (ulid: string) => base + `/media/series/channel/${ulid}`
 export const apiSeries = (ulid: string) => base + `/media/series/${ulid}`

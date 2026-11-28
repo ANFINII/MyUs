@@ -140,6 +140,12 @@ export const shortUrl = (href: string): string => {
   return `${url.host}${first ? `/${first}` : ''}${isLong ? '…' : ''}`
 }
 
+export const textHtml = (text: string): string => {
+  const p = document.createElement('p')
+  p.textContent = text
+  return p.outerHTML
+}
+
 export const messageText = (html: string): string => new DOMParser().parseFromString(html, 'text/html').body.textContent ?? ''
 
 export const messageFirstLine = (html: string): string => {

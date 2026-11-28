@@ -294,6 +294,7 @@ export enum WsCommand {
   UpdateMessage = 'update_message',
   DeleteMessage = 'delete_message',
   ToggleReaction = 'toggle_reaction',
+  UpdatePoll = 'update_poll',
 }
 
 export enum ReactionEmoji {
