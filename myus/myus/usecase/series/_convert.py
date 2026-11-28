@@ -73,7 +73,7 @@ def get_own_series_data(user_id: int, ulid: str, error: str) -> Result[tuple[Ser
         return Result.err(channels_ret.err_value)
 
     channels = channels_ret.ok_value
-    if len(channels) == 0 or channels[0].owner_id != user_id:
+    if len(channels) == 0 or channels[0].owner.id != user_id:
         log.warning("owner mismatch", ulid=ulid, user_id=user_id)
         return Result.err(ForbiddenError(error))
 

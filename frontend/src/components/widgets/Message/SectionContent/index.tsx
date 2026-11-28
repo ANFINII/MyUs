@@ -88,7 +88,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
           </VStack>
           <Divide />
           <HStack gap="4" justify="between">
-            <ProfileInfo avatar={channel.avatar} ulid={channel.ownerUlid} name={channel.name} countLabel={t('count.subscribers')} count={subscriberCount} />
+            <ProfileInfo avatar={channel.avatar} ulid={channel.owner.ulid} name={channel.name} countLabel={t('count.subscribers')} count={subscriberCount} />
             <div className={style.subscribe}>
               <SubscribeButton isSubscribe={mediaUser.isSubscribe} disabled={isSubscribeDisabled} count={subscriberCount} channel={channel} onSubscribe={onSubscribe} />
             </div>
@@ -96,8 +96,8 @@ export default function SectionContent(props: Props): React.JSX.Element {
           <MediaDescription content={content} isExpand={isContentExpand} className={style.content_detail} onExpand={onContentExpand} />
         </div>
         <div className={style.right}>
-          <Advertise userUlid={channel.ownerUlid} channelName={channel.name} isLarge />
-          <MediaDetailSeries series={series} mediaPath={MediaPath.Chat} ulid={ulid} userUlid={channel.ownerUlid} channelUlid={channel.ulid} className={style.series} />
+          <Advertise userUlid={channel.owner.ulid} channelName={channel.name} isLarge />
+          <MediaDetailSeries series={series} mediaPath={MediaPath.Chat} ulid={ulid} userUlid={channel.owner.ulid} channelUlid={channel.ulid} className={style.series} />
         </div>
       </div>
     </div>

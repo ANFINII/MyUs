@@ -1,5 +1,5 @@
 import hmac
-from myus.domain.channel.data import ChannelData
+from myus.domain.channel.data import ChannelData, ChannelOwnerData
 from myus.domain.channel.interface import ChannelInterface
 from myus.domain.user.data import UserAllData
 from myus.domain.user.interface import UserInterface
@@ -35,10 +35,7 @@ def create_user_data(data: UserAllData, channel_name: str) -> Result[None, Fatal
     channel_ret = channel_repo.bulk_save([ChannelData(
         id=0,
         ulid=new_ulid(),
-        owner_id=user_ids[0],
-        owner_ulid="",
-        owner_nickname="",
-        owner_avatar="",
+        owner=ChannelOwnerData(id=user_ids[0], ulid="", nickname="", avatar=""),
         avatar="",
         name=channel_name,
         description="",

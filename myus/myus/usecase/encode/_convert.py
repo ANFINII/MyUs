@@ -29,7 +29,7 @@ def save_encoded_video_data(video_id: int, result: VideoConvert) -> Result[None,
         return Result.err(save_ret.err_value)
 
     if video.is_published:
-        notification_ret = create_notification_data(video.channel.owner_id, 0, NotificationTypeNo.VIDEO, video.id, NotificationObjectType.VIDEO)
+        notification_ret = create_notification_data(video.channel.owner.id, 0, NotificationTypeNo.VIDEO, video.id, NotificationObjectType.VIDEO)
         if notification_ret.is_err:
             log.error("create failed", error=notification_ret.err_value.message, object_type=NotificationObjectType.VIDEO.value, object_id=video.id)
 
@@ -73,7 +73,7 @@ def save_encoded_audio_data(audio_id: int, result: AudioConvert) -> Result[None,
         return Result.err(save_ret.err_value)
 
     if audio.is_published:
-        notification_ret = create_notification_data(audio.channel.owner_id, 0, NotificationTypeNo.AUDIO, audio.id, NotificationObjectType.AUDIO)
+        notification_ret = create_notification_data(audio.channel.owner.id, 0, NotificationTypeNo.AUDIO, audio.id, NotificationObjectType.AUDIO)
         if notification_ret.is_err:
             log.error("create failed", error=notification_ret.err_value.message, object_type=NotificationObjectType.AUDIO.value, object_id=audio.id)
 

@@ -1,8 +1,12 @@
+export interface ChannelOwner {
+  ulid: string
+  nickname: string
+  avatar: string
+}
+
 export interface Channel {
   ulid: string
-  ownerUlid: string
-  ownerNickname: string
-  ownerAvatar: string
+  owner: ChannelOwner
   avatar: string
   name: string
   description: string

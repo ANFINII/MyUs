@@ -94,7 +94,7 @@ def get_relation_children(user_id: int | None, media_type: MediaType, ulid: str)
     pictures, _ = pictures_ret.ok_value
     chats, _ = chats_ret.ok_value
     return Result.ok(RelationChildrenDTO(
-        is_owner=user_id == media.channel.owner_id,
+        is_owner=user_id == media.channel.owner.id,
         parent=RelationItemDTO(media_type=media_type, ulid=media.ulid, title=media.title),
         children=HomeDTO(videos=videos, audios=audios, blogs=blogs, comics=comics, pictures=pictures, chats=chats),
     ))
@@ -111,7 +111,7 @@ def get_manage_relation(user_id: int, media_type: MediaType, ulid: str) -> Resul
         log.info("not found", media_type=media_type, ulid=ulid)
         return Result.err(NotFoundError("error.mediaNotFound"))
 
-    if media.channel.owner_id != user_id:
+    if media.channel.owner.id != user_id:
         log.warning("owner mismatch", media_type=media_type, ulid=ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.mediaNotFound"))
 
@@ -134,7 +134,7 @@ def update_manage_relation(user_id: int, media_type: MediaType, ulid: str, paren
         log.warning("not found", media_type=media_type, ulid=ulid)
         return Result.err(NotFoundError("error.mediaNotFound"))
 
-    if media.channel.owner_id != user_id:
+    if media.channel.owner.id != user_id:
         log.warning("owner mismatch", media_type=media_type, ulid=ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.saveFailed"))
 
@@ -173,7 +173,7 @@ def update_manage_relation(user_id: int, media_type: MediaType, ulid: str, paren
             return Result.err(created_ret.err_value)
 
         objs.append(RelationData(id=0, parent_type=parent_type, parent_id=parent.id, child_type=media_type, child_id=media.id))
-        owner_ids[(parent_type, parent.id)] = parent.channel.owner_id
+        owner_ids[(parent_type, parent.id)] = parent.channel.owner.id
 
     relations_ret = get_relations_data(FilterOption(child_type=media_type, child_ids=[media.id]))
     if relations_ret.is_err:
@@ -207,7 +207,7 @@ def delete_manage_relation(user_id: int, media_type: MediaType, ulid: str, child
         log.warning("not found", media_type=media_type, ulid=ulid)
         return Result.err(NotFoundError("error.mediaNotFound"))
 
-    if media.channel.owner_id != user_id:
+    if media.channel.owner.id != user_id:
         log.warning("owner mismatch", media_type=media_type, ulid=ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.deleteFailed"))
 

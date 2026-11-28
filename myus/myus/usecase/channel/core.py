@@ -1,6 +1,6 @@
 from dataclasses import replace
 from ninja import UploadedFile
-from myus.domain.channel.data import ChannelData
+from myus.domain.channel.data import ChannelData, ChannelOwnerData
 from myus.domain.channel.interface import ChannelInterface, FilterOption, PageOption, SortOption
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
@@ -66,10 +66,7 @@ def create_user_channel(user_id: int, input: ChannelDTO, avatar_file: UploadedFi
     data = ChannelData(
         id=0,
         ulid=ulid,
-        owner_id=user_id,
-        owner_ulid="",
-        owner_nickname="",
-        owner_avatar="",
+        owner=ChannelOwnerData(id=user_id, ulid="", nickname="", avatar=""),
         avatar=avatar,
         name=input.name,
         description=input.description,
@@ -98,8 +95,8 @@ def update_user_channel(user_id: int, ulid: str, input: ChannelDTO, avatar_file:
     if channel is None:
         return Result.err(NotFoundError("error.saveFailed"))
 
-    if channel.owner_id != user_id:
-        log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=channel.owner_id)
+    if channel.owner.id != user_id:
+        log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=channel.owner.id)
         return Result.err(ForbiddenError("error.saveFailed"))
 
     avatar = save_upload(avatar_file, ImageUpload.CHANNEL, channel.ulid) if avatar_file else channel.avatar

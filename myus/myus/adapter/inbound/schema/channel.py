@@ -7,11 +7,15 @@ class ChannelIn(BaseModel):
     description: str
 
 
+class ChannelOwnerOut(BaseModel):
+    ulid: str
+    nickname: str
+    avatar: str
+
+
 class ChannelOut(BaseModel):
     ulid: str
-    owner_ulid: str
-    owner_nickname: str
-    owner_avatar: str
+    owner: ChannelOwnerOut
     avatar: str
     name: str
     description: str

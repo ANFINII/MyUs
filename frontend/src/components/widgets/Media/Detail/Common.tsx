@@ -31,7 +31,7 @@ export default function MediaDetailCommon(props: Props): React.JSX.Element {
   return (
     <div className={style.media_detail}>
       <MediaDetailLeft key={media.ulid} media={media} />
-      <MediaDetailRight ulid={media.ulid} list={list} series={series} mediaPath={media.mediaPath} userUlid={media.channel.ownerUlid} channel={media.channel} />
+      <MediaDetailRight ulid={media.ulid} list={list} series={series} mediaPath={media.mediaPath} userUlid={media.channel.owner.ulid} channel={media.channel} />
     </div>
   )
 }

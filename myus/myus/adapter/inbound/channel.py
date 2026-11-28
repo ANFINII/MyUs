@@ -8,7 +8,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.functions.common import create_url
 from .auth import auth_check
-from .schema.channel import ChannelCreateOut, ChannelIn, ChannelOut
+from .schema.channel import ChannelCreateOut, ChannelIn, ChannelOut, ChannelOwnerOut
 from .schema.common import ErrorOut, ErrorType, SuccessOut
 from .schema.subscribe import SubscribeIn, SubscribeOut
 
@@ -39,9 +39,7 @@ class ChannelAPI:
         data = [
             ChannelOut(
                 ulid=str(c.ulid),
-                owner_ulid=c.owner_ulid,
-                owner_nickname=c.owner_nickname,
-                owner_avatar=create_url(c.owner_avatar),
+                owner=ChannelOwnerOut(ulid=c.owner.ulid, nickname=c.owner.nickname, avatar=create_url(c.owner.avatar)),
                 avatar=create_url(c.avatar),
                 name=c.name,
                 description=c.description,
@@ -74,9 +72,7 @@ class ChannelAPI:
         data = [
             ChannelOut(
                 ulid=str(c.ulid),
-                owner_ulid=c.owner_ulid,
-                owner_nickname=c.owner_nickname,
-                owner_avatar=create_url(c.owner_avatar),
+                owner=ChannelOwnerOut(ulid=c.owner.ulid, nickname=c.owner.nickname, avatar=create_url(c.owner.avatar)),
                 avatar=create_url(c.avatar),
                 name=c.name,
                 description=c.description,

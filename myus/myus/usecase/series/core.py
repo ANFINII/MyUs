@@ -86,7 +86,7 @@ def get_manage_series_list(user_id: int, channel_ulid: str) -> Result[list[Serie
         return Result.err(channel_ret.err_value)
 
     channel = channel_ret.ok_value
-    if channel is None or channel.owner_id != user_id:
+    if channel is None or channel.owner.id != user_id:
         log.info("not found", channel_ulid=channel_ulid, user_id=user_id)
         return Result.err(NotFoundError("error.channelNotFound"))
 
@@ -112,7 +112,7 @@ def create_manage_series(user_id: int, input: SeriesCreateDTO) -> Result[str, Ac
     if channel is None:
         return Result.err(NotFoundError("error.channelNotFound"))
 
-    if channel.owner_id != user_id:
+    if channel.owner.id != user_id:
         log.warning("owner mismatch", channel_ulid=channel.ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.createFailed"))
 

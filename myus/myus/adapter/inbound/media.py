@@ -29,7 +29,7 @@ from myus.utils.functions.common import create_url, get_client_ip
 from myus.utils.functions.file import create_comic_page_url, create_picture_image_url
 from .auth import auth_check
 from .schema.category import CategoryOut
-from .schema.channel import ChannelOut
+from .schema.channel import ChannelOut, ChannelOwnerOut
 from .schema.comment import CommentOut, ReplyOut
 from .schema.common import ErrorOut, ErrorType, Limit, Offset
 from .schema.hashtag import HashtagOut
@@ -1179,9 +1179,7 @@ def convert_author(obj: AuthorDTO) -> AuthorOut:
 def convert_channel(obj: ChannelData) -> ChannelOut:
     data = ChannelOut(
         ulid=obj.ulid,
-        owner_ulid=obj.owner_ulid,
-        owner_nickname=obj.owner_nickname,
-        owner_avatar=create_url(obj.owner_avatar),
+        owner=ChannelOwnerOut(ulid=obj.owner.ulid, nickname=obj.owner.nickname, avatar=create_url(obj.owner.avatar)),
         avatar=create_url(obj.avatar),
         name=obj.name,
         description=obj.description,

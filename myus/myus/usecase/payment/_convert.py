@@ -311,7 +311,7 @@ def get_chat_joinable_data(chat: ChatData, user_id: int | None) -> Result[bool, 
         return Result.err(product_ret.err_value)
 
     product = product_ret.ok_value
-    if product is None or user_id == chat.channel.owner_id:
+    if product is None or user_id == chat.channel.owner.id:
         return Result.ok(True)
 
     if user_id is None:

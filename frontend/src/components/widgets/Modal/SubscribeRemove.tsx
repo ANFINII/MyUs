@@ -28,7 +28,7 @@ export default function SubscribeRemoveModal(props: Props): React.JSX.Element {
       ]}
     >
       <div className="mb_8">{t('modal.subscribeRemove.confirm')}</div>
-      <ProfileInfo avatar={channel.avatar} ulid={channel.ownerUlid} name={channel.name} countLabel={t('count.subscribers')} count={followerCount} />
+      <ProfileInfo avatar={channel.avatar} ulid={channel.owner.ulid} name={channel.name} countLabel={t('count.subscribers')} count={followerCount} />
     </Modal>
   )
 }
