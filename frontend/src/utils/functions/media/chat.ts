@@ -1,5 +1,6 @@
 const NAV_WIDTH_KEY = 'chat_nav_width'
 const THREAD_WIDTH_KEY = 'chat_thread_width'
+const SOUND_KEY = 'chat_sound'
 
 const getWidth = (key: string): number | undefined => {
   try {
@@ -27,6 +28,44 @@ export const saveNavWidth = (width: number): void => saveWidth(NAV_WIDTH_KEY, wi
 export const getThreadWidth = (): number | undefined => getWidth(THREAD_WIDTH_KEY)
 
 export const saveThreadWidth = (width: number): void => saveWidth(THREAD_WIDTH_KEY, width)
+
+export const getChatSound = (): boolean => {
+  try {
+    return localStorage.getItem(SOUND_KEY) === 'true'
+  } catch {
+    return false
+  }
+}
+
+export const saveChatSound = (isSound: boolean): void => {
+  try {
+    localStorage.setItem(SOUND_KEY, String(isSound))
+  } catch {
+    return
+  }
+}
+
+let audioContext: AudioContext | null = null
+
+export const playChatSound = (): void => {
+  try {
+    audioContext ??= new AudioContext()
+    const ctx = audioContext
+    if (ctx.state === 'suspended') ctx.resume()
+    const oscillator = ctx.createOscillator()
+    const gain = ctx.createGain()
+    oscillator.type = 'sine'
+    oscillator.frequency.setValueAtTime(880, ctx.currentTime)
+    gain.gain.setValueAtTime(0.15, ctx.currentTime)
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3)
+    oscillator.connect(gain)
+    gain.connect(ctx.destination)
+    oscillator.start()
+    oscillator.stop(ctx.currentTime + 0.3)
+  } catch {
+    return
+  }
+}
 
 const scrollArea = (element: HTMLElement): HTMLElement | null => {
   let parent = element.parentElement
