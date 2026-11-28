@@ -10,6 +10,8 @@ class ChannelIn(BaseModel):
 class ChannelOut(BaseModel):
     ulid: str
     owner_ulid: str
+    owner_nickname: str
+    owner_avatar: str
     avatar: str
     name: str
     description: str

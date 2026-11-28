@@ -9,6 +9,8 @@ def convert_data(obj: Channel) -> ChannelData:
         ulid=obj.ulid,
         owner_id=obj.owner_id,
         owner_ulid=obj.owner.ulid,
+        owner_nickname=obj.owner.nickname,
+        owner_avatar=obj.owner.avatar.name or "",
         avatar=obj.avatar.name or "",
         name=obj.name,
         description=obj.description,

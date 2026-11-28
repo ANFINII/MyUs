@@ -7,6 +7,8 @@ class ChannelData:
     ulid: str
     owner_id: int
     owner_ulid: str
+    owner_nickname: str
+    owner_avatar: str
     avatar: str
     name: str
     description: str
