@@ -598,10 +598,7 @@
   },
   "setting": {
     "button": {
-      "edit": "編集",
-      "reset": "リセット",
-      "change": "変更する",
-      "cancel": "キャンセル"
+      "reset": "リセット"
     },
     "profile": {
       "title": "アカウント設定",

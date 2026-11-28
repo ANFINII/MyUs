@@ -605,10 +605,7 @@
   },
   "setting": {
     "button": {
-      "edit": "Edit",
-      "reset": "Reset",
-      "change": "Change",
-      "cancel": "Cancel"
+      "reset": "Reset"
     },
     "profile": {
       "title": "Account settings",

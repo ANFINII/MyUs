@@ -25,7 +25,7 @@ export default function SettingProfile(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      <Button color="blue" size="s" name={t('setting.button.edit')} onClick={handleEdit} />
+      <Button color="blue" size="s" name={t('action.edit')} onClick={handleEdit} />
       <Button color="blue" size="s" name={t('setting.profile.passwordChange')} onClick={handlePassword} />
     </HStack>
   )
