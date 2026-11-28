@@ -23,20 +23,20 @@ class Follow(models.Model):
     """Follow"""
     id         = models.BigAutoField(primary_key=True)
     follower   = models.ForeignKey(User, on_delete=models.CASCADE, related_name="follower")
-    following  = models.ForeignKey(User, on_delete=models.CASCADE, related_name="following")
+    followee   = models.ForeignKey(User, on_delete=models.CASCADE, related_name="followee")
     is_follow  = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.follower} : {self.following}"
+        return f"{self.follower} : {self.followee}"
 
     class Meta:
         db_table = "follow"
         verbose_name_plural = "10 フォロー"
         indexes = [
             models.Index(fields=["follower"], name="ix_follow_follower"),
-            models.Index(fields=["following"], name="ix_follow_following"),
+            models.Index(fields=["followee"], name="ix_follow_followee"),
         ]
         constraints = [
-            models.UniqueConstraint(fields=["follower", "following"], name="uq_follow_follower_id_following_id"),
+            models.UniqueConstraint(fields=["follower", "followee"], name="uq_follow_follower_id_followee_id"),
         ]

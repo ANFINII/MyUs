@@ -12,7 +12,7 @@ class SortType(Enum):
 @dataclass(frozen=True, slots=True)
 class FilterOption:
     follower_id: int = 0
-    following_id: int = 0
+    followee_id: int = 0
     is_follow: bool | None = None
     search: str = ""
 

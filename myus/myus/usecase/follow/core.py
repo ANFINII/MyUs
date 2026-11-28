@@ -24,8 +24,8 @@ def get_follows(user_id: int, search: str, limit: int) -> Result[list[FollowUser
         return Result.err(follows_ret.err_value)
 
     follows = follows_ret.ok_value
-    following_ids = [f.following_id for f in follows]
-    users_ret = user_repo.bulk_get(following_ids)
+    followee_ids = [f.followee_id for f in follows]
+    users_ret = user_repo.bulk_get(followee_ids)
     if users_ret.is_err:
         return Result.err(users_ret.err_value)
 
@@ -46,7 +46,7 @@ def get_follows(user_id: int, search: str, limit: int) -> Result[list[FollowUser
 def get_followers(user_id: int, search: str, limit: int) -> Result[list[FollowUserDTO], FatalError]:
     repo = injector.get(FollowInterface)
     user_repo = injector.get(UserInterface)
-    ids_ret = repo.get_ids(FilterOption(following_id=user_id, is_follow=True, search=search), SortOption(), PageOption(limit=limit))
+    ids_ret = repo.get_ids(FilterOption(followee_id=user_id, is_follow=True, search=search), SortOption(), PageOption(limit=limit))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -77,20 +77,20 @@ def get_followers(user_id: int, search: str, limit: int) -> Result[list[FollowUs
 @Result.shield_exception()
 def upsert_follow(follower: UserAllData, ulid: str, is_follow: bool) -> Result[FollowDTO, InputError]:
     repo = injector.get(FollowInterface)
-    following_ret = get_user_data(ulid=ulid)
-    if following_ret.is_err:
-        return Result.err(following_ret.err_value)
+    followee_ret = get_user_data(ulid=ulid)
+    if followee_ret.is_err:
+        return Result.err(followee_ret.err_value)
 
-    following = following_ret.ok_value
-    if following is None:
+    followee = followee_ret.ok_value
+    if followee is None:
         return Result.err(NotFoundError("error.userNotFound"))
 
     follower_id = follower.user.id
-    following_id = following.user.id
-    if follower_id == following_id:
+    followee_id = followee.user.id
+    if follower_id == followee_id:
         return Result.err(ValidationError("error.followSelf"))
 
-    follow_ids_ret = repo.get_ids(FilterOption(follower_id=follower_id, following_id=following_id), SortOption(), PageOption())
+    follow_ids_ret = repo.get_ids(FilterOption(follower_id=follower_id, followee_id=followee_id), SortOption(), PageOption())
     if follow_ids_ret.is_err:
         return Result.err(follow_ids_ret.err_value)
 
@@ -102,7 +102,7 @@ def upsert_follow(follower: UserAllData, ulid: str, is_follow: bool) -> Result[F
     follows = follows_ret.ok_value
     follow = follows[0] if len(follows) > 0 else None
 
-    save_ret = atomic_result(lambda: save_follow_data(follower, following, follow, is_follow))
+    save_ret = atomic_result(lambda: save_follow_data(follower, followee, follow, is_follow))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
