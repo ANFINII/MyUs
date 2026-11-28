@@ -25,8 +25,8 @@ class NotificationContentOut(BaseModel):
 
 class NotificationItemOut(BaseModel):
     ulid: str
-    user_from: NotificationUserOut
-    user_to: NotificationUserOut
+    sender: NotificationUserOut
+    receiver: NotificationUserOut
     type_no: int
     type_name: str
     object_type: str

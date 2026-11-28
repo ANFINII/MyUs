@@ -17,8 +17,7 @@ class FilterOption:
     type_no: NotificationTypeNo | None = None
     object_type: NotificationObjectType | None = None
     object_ids: list[int] = field(default_factory=list)
-    user_from_id: int = 0
-    user_to_id: int = 0
+    sender_id: int = 0
     receiver_id: int = 0
     enabled_types: tuple[NotificationTypeNo, ...] = ()
     confirmed_user_id: int = 0

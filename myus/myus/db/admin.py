@@ -328,8 +328,8 @@ class FollowAdmin(ImportExportModelAdmin):
 
 @admin.register(Notification)
 class NotificationAdmin(ImportExportModelAdmin):
-    list_display = ("id", "user_from", "user_to", "type_no", "type_name", "object_id", "title", "confirmed_count", "deleted_count", "created_at")
-    list_select_related = ("user_from", "user_to")
+    list_display = ("id", "sender", "receiver", "type_no", "type_name", "object_id", "title", "confirmed_count", "deleted_count", "created_at")
+    list_select_related = ("sender", "receiver")
     search_fields = ("type_name", "created_at")
     ordering = ("type_no", "created_at")
     filter_horizontal = ("confirmed", "deleted")
@@ -337,7 +337,7 @@ class NotificationAdmin(ImportExportModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("user_from", "user_to", "type_no", "type_name", "object_id", "confirmed", "deleted")}),
+        ("編集項目", {"fields": ("sender", "receiver", "type_no", "type_name", "object_id", "confirmed", "deleted")}),
         ("確認項目", {"fields": ("title", "confirmed_count", "deleted_count", "created_at")})
     ]
 

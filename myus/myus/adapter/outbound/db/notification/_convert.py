@@ -14,8 +14,8 @@ def convert_data(obj: Notification, content_obj: Any | None, comment_media_ulids
     return NotificationData(
         id=obj.id,
         ulid=str(obj.ulid),
-        user_from_id=obj.user_from_id,
-        user_to_id=obj.user_to_id or 0,
+        sender_id=obj.sender_id,
+        receiver_id=obj.receiver_id or 0,
         type_no=obj.type_no,
         type_name=obj.type_name,
         object_id=obj.object_id,
@@ -28,8 +28,8 @@ def marshal_data(data: NotificationData) -> Notification:
     return Notification(
         id=data.id if data.id != 0 else None,
         ulid=data.ulid if data.ulid else ulid.new(),
-        user_from_id=data.user_from_id,
-        user_to_id=data.user_to_id if data.user_to_id != 0 else None,
+        sender_id=data.sender_id,
+        receiver_id=data.receiver_id if data.receiver_id != 0 else None,
         type_no=data.type_no,
         type_name=data.type_name,
         object_id=data.object_id,

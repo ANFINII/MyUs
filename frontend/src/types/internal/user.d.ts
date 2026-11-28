@@ -138,8 +138,8 @@ export interface ContentObject {
 
 export interface Notification {
   ulid: string
-  userFrom: NotificationUser
-  userTo: NotificationUser
+  sender: NotificationUser
+  receiver: NotificationUser
   typeNo: number
   typeName: NotificationType
   objectType: NotificationObjectType

@@ -18,8 +18,8 @@ class NotificationContentData:
 class NotificationData:
     id: int
     ulid: str
-    user_from_id: int
-    user_to_id: int
+    sender_id: int
+    receiver_id: int
     type_no: int
     type_name: str
     object_id: int

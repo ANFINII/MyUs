@@ -67,11 +67,11 @@ def get_user_enabled_types_data(user_id: int) -> Result[tuple[NotificationTypeNo
 
 
 @Result.shield_exception()
-def create_notification_data(user_from_id: int, user_to_id: int, type_no: NotificationTypeNo, object_id: int, object_type: NotificationObjectType) -> Result[None, FatalError]:
-    if user_to_id != 0:
-        if user_to_id == user_from_id and type_no != NotificationTypeNo.VIEWS:
+def create_notification_data(sender_id: int, receiver_id: int, type_no: NotificationTypeNo, object_id: int, object_type: NotificationObjectType) -> Result[None, FatalError]:
+    if receiver_id != 0:
+        if receiver_id == sender_id and type_no != NotificationTypeNo.VIEWS:
             return Result.ok(None)
-        enabled_types_ret = get_user_enabled_types_data(user_to_id)
+        enabled_types_ret = get_user_enabled_types_data(receiver_id)
         if enabled_types_ret.is_err:
             return Result.err(enabled_types_ret.err_value)
 
@@ -83,8 +83,8 @@ def create_notification_data(user_from_id: int, user_to_id: int, type_no: Notifi
     notification = NotificationData(
         id=0,
         ulid="",
-        user_from_id=user_from_id,
-        user_to_id=user_to_id,
+        sender_id=sender_id,
+        receiver_id=receiver_id,
         type_no=type_no,
         type_name=NotificationType[type_no.name],
         object_id=object_id,
@@ -117,12 +117,12 @@ def create_publish_notification_data(owner_id: int, type_no: NotificationTypeNo,
 
 
 @Result.shield_exception()
-def delete_notification_data(object_type: NotificationObjectType, object_ids: list[int], type_no: NotificationTypeNo | None = None, user_from_id: int = 0) -> Result[None, FatalError]:
+def delete_notification_data(object_type: NotificationObjectType, object_ids: list[int], type_no: NotificationTypeNo | None = None, sender_id: int = 0) -> Result[None, FatalError]:
     if len(object_ids) == 0:
         return Result.ok(None)
 
     repo = injector.get(NotificationInterface)
-    ids_ret = repo.get_ids(FilterOption(type_no=type_no, object_type=object_type, object_ids=object_ids, user_from_id=user_from_id), SortOption(), PageOption())
+    ids_ret = repo.get_ids(FilterOption(type_no=type_no, object_type=object_type, object_ids=object_ids, sender_id=sender_id), SortOption(), PageOption())
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 

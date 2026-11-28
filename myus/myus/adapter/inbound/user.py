@@ -297,15 +297,15 @@ class UserAPI:
             items=[
                 NotificationItemOut(
                     ulid=item.ulid,
-                    user_from=NotificationUserOut(
-                        avatar=item.user_from.avatar,
-                        ulid=item.user_from.ulid,
-                        nickname=item.user_from.nickname,
+                    sender=NotificationUserOut(
+                        avatar=item.sender.avatar,
+                        ulid=item.sender.ulid,
+                        nickname=item.sender.nickname,
                     ),
-                    user_to=NotificationUserOut(
-                        avatar=item.user_to.avatar if item.user_to else "",
-                        ulid=item.user_to.ulid if item.user_to else "",
-                        nickname=item.user_to.nickname if item.user_to else "",
+                    receiver=NotificationUserOut(
+                        avatar=item.receiver.avatar if item.receiver else "",
+                        ulid=item.receiver.ulid if item.receiver else "",
+                        nickname=item.receiver.nickname if item.receiver else "",
                     ),
                     type_no=item.type_no,
                     type_name=item.type_name,

@@ -9,8 +9,8 @@ class Notification(models.Model):
     """Notification"""
     id          = models.BigAutoField(primary_key=True)
     ulid        = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
-    user_from   = models.ForeignKey(User, related_name="user_from", on_delete=models.CASCADE)
-    user_to     = models.ForeignKey(User, related_name="user_to", on_delete=models.CASCADE, null=True)
+    sender      = models.ForeignKey(User, related_name="sender", on_delete=models.CASCADE)
+    receiver    = models.ForeignKey(User, related_name="receiver", on_delete=models.CASCADE, null=True)
     type_no     = models.IntegerField()
     type_name   = models.CharField(max_length=7)
     object_id   = models.PositiveBigIntegerField()
@@ -41,7 +41,7 @@ class Notification(models.Model):
         db_table = "notification"
         verbose_name_plural = "11 通知確認"
         indexes = [
-            models.Index(fields=["user_from", "user_to"], name="ix_notification_user"),
+            models.Index(fields=["sender", "receiver"], name="ix_notification_sender"),
             models.Index(fields=["type_no", "object_id"], name="ix_notification_type_object"),
-            models.Index(fields=["user_to", "-created_at"], name="ix_notification_user_to"),
+            models.Index(fields=["receiver", "-created_at"], name="ix_notification_receiver"),
         ]

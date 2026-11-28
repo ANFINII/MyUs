@@ -12,8 +12,8 @@ class NotificationUserDTO:
 @dataclass(frozen=True, slots=True)
 class NotificationItemDTO:
     ulid: str
-    user_from: NotificationUserDTO
-    user_to: NotificationUserDTO | None
+    sender: NotificationUserDTO
+    receiver: NotificationUserDTO | None
     type_no: int
     type_name: str
     object_type: str

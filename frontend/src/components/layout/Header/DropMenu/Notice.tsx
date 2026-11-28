@@ -56,9 +56,9 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
   }
 
   const handleClick = (notification: Notification) => async () => {
-    const { ulid, contentObject, userFrom, isConfirmed } = notification
+    const { ulid, contentObject, sender, isConfirmed } = notification
     const { mediaType, mediaUlid, threadUlid } = contentObject
-    if (!mediaType) handleRouter(`/userpage/${userFrom.ulid}`)
+    if (!mediaType) handleRouter(`/userpage/${sender.ulid}`)
     else if (threadUlid) handleRouter(`/media/${mediaPathMap[mediaType]}/${mediaUlid}/thread/${threadUlid}`)
     else handleRouter(`/media/${mediaPathMap[mediaType]}/${mediaUlid}`)
     const ret = await postNotificationConfirmed(ulid)
@@ -91,14 +91,14 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
       <ul>
         <NavItem label={t('noticeMenu.setting')} icon={<IconBell size="1.5em" />} className={style.item} onClick={() => handleRouter('/setting/notification')} />
         {notifications?.items?.map((notification) => {
-          const { ulid, typeName, userFrom, contentObject, isConfirmed } = notification
-          const { avatar, nickname } = userFrom
+          const { ulid, typeName, sender, contentObject, isConfirmed } = notification
+          const { avatar, nickname } = sender
           const { title, text, viewCount } = contentObject
           return (
             <NavItem key={ulid}>
               <div className={style.notice_item}>
                 <div className={style.avatar}>
-                  <AvatarLink src={avatar} ulid={userFrom.ulid} title={nickname} size="s" />
+                  <AvatarLink src={avatar} ulid={sender.ulid} title={nickname} size="s" />
                   <IconCircle size="6" className={isConfirmed ? style.hidden : style.circle} />
                 </div>
                 <div className={style.anker} onClick={handleClick(notification)}>
