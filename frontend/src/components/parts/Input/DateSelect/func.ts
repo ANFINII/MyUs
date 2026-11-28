@@ -2,6 +2,7 @@ const PAST_YEARS = 120
 const FUTURE_YEARS = 5
 const PAST_INITIAL_AGE = 30
 export const MINUTE_STEP = 5
+export const POPUP_GAP = 6
 
 export type DateMode = 'past' | 'future'
 export type PartKey = 'year' | 'month' | 'day' | 'hour' | 'minute'

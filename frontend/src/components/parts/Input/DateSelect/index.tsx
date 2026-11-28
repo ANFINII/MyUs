@@ -4,9 +4,7 @@ import cx from 'utils/functions/cx'
 import { useClickOutside } from 'components/hooks/useClickOutside'
 import IconCalendar from 'components/parts/Icon/Calendar'
 import style from './DateSelect.module.scss'
-import { MINUTE_STEP, DateMode, PartKey, Parts, pad, range, toParts, partsDate, dateBounds, clampDate, initialDate, isAllowed, clipArea } from './func'
-
-const POPUP_GAP = 6
+import { MINUTE_STEP, POPUP_GAP, DateMode, PartKey, Parts, pad, range, toParts, partsDate, dateBounds, clampDate, initialDate, isAllowed, clipArea } from './func'
 
 interface Props {
   label?: string
