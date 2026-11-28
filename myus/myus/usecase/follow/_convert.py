@@ -10,16 +10,16 @@ from ..notification._convert import create_notification_data
 
 
 @Result.shield_exception()
-def save_follow_data(follower: UserAllData, following: UserAllData, follow: FollowData | None, is_follow: bool) -> Result[int, FatalError]:
+def save_follow_data(follower: UserAllData, followee: UserAllData, follow: FollowData | None, is_follow: bool) -> Result[int, FatalError]:
     user_repo = injector.get(UserInterface)
     repo = injector.get(FollowInterface)
     follower_id = follower.user.id
-    following_id = following.user.id
+    followee_id = followee.user.id
     if follow is None:
         new_ids_ret = repo.bulk_save([FollowData(
             id=0,
             follower_id=follower_id,
-            following_id=following_id,
+            followee_id=followee_id,
             is_follow=is_follow,
         )])
         if new_ids_ret.is_err:
@@ -27,7 +27,7 @@ def save_follow_data(follower: UserAllData, following: UserAllData, follow: Foll
 
         new_ids = new_ids_ret.ok_value
         if is_follow:
-            notification_ret = create_notification_data(follower_id, following_id, NotificationTypeNo.FOLLOW, new_ids[0], NotificationObjectType.FOLLOW)
+            notification_ret = create_notification_data(follower_id, followee_id, NotificationTypeNo.FOLLOW, new_ids[0], NotificationObjectType.FOLLOW)
             if notification_ret.is_err:
                 return Result.err(notification_ret.err_value)
     else:
@@ -36,7 +36,7 @@ def save_follow_data(follower: UserAllData, following: UserAllData, follow: Foll
         if save_ret.is_err:
             return Result.err(save_ret.err_value)
 
-    follower_count_ret = repo.count(FilterOption(following_id=following_id, is_follow=True))
+    follower_count_ret = repo.count(FilterOption(followee_id=followee_id, is_follow=True))
     if follower_count_ret.is_err:
         return Result.err(follower_count_ret.err_value)
 
@@ -46,7 +46,7 @@ def save_follow_data(follower: UserAllData, following: UserAllData, follow: Foll
 
     follower_count = follower_count_ret.ok_value
     following_count = following_count_ret.ok_value
-    follow_count_ret = user_repo.save_follow_count(follower_id, following_id, follower_count, following_count)
+    follow_count_ret = user_repo.save_follow_count(follower_id, followee_id, follower_count, following_count)
     if follow_count_ret.is_err:
         return Result.err(follow_count_ret.err_value)
 

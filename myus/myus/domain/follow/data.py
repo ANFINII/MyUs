@@ -5,5 +5,5 @@ from dataclasses import dataclass
 class FollowData:
     id: int
     follower_id: int
-    following_id: int
+    followee_id: int
     is_follow: bool

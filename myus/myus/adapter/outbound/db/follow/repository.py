@@ -8,24 +8,24 @@ from ._convert import convert_data, marshal_data
 from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
-FOLLOW_FIELDS = ["follower_id", "following_id", "is_follow"]
+FOLLOW_FIELDS = ["follower_id", "followee_id", "is_follow"]
 
 
 class FollowRepository(FollowInterface):
     def queryset(self) -> QuerySet[Follow]:
-        return Follow.objects.select_related("follower", "following")
+        return Follow.objects.select_related("follower", "followee")
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
         q_list: list[Q] = []
         if filter.follower_id:
             q_list.append(Q(follower_id=filter.follower_id))
-        if filter.following_id:
-            q_list.append(Q(following_id=filter.following_id))
+        if filter.followee_id:
+            q_list.append(Q(followee_id=filter.followee_id))
         if filter.is_follow is not None:
             q_list.append(Q(is_follow=filter.is_follow))
         if filter.search:
-            q_list.append(Q(following__nickname__icontains=filter.search))
+            q_list.append(Q(followee__nickname__icontains=filter.search))
 
         field_name = sort.sort_type.name.lower()
         order_by_key = field_name if sort.is_asc else f"-{field_name}"
@@ -58,11 +58,11 @@ class FollowRepository(FollowInterface):
         q_list: list[Q] = []
         if filter.follower_id:
             q_list.append(Q(follower_id=filter.follower_id))
-        if filter.following_id:
-            q_list.append(Q(following_id=filter.following_id))
+        if filter.followee_id:
+            q_list.append(Q(followee_id=filter.followee_id))
         if filter.is_follow is not None:
             q_list.append(Q(is_follow=filter.is_follow))
         if filter.search:
-            q_list.append(Q(following__nickname__icontains=filter.search))
+            q_list.append(Q(followee__nickname__icontains=filter.search))
 
         return Result.ok(Follow.objects.filter(*q_list).count())

@@ -313,15 +313,15 @@ class ChatAdmin(ImportExportModelAdmin):
 
 @admin.register(Follow)
 class FollowAdmin(ImportExportModelAdmin):
-    list_display = ("id", "follower", "following", "created_at")
-    list_select_related = ("follower", "following")
-    search_fields = ("follower__nickname", "following__nickname", "created_at")
-    ordering = ("follower", "following", "-created_at")
+    list_display = ("id", "follower", "followee", "created_at")
+    list_select_related = ("follower", "followee")
+    search_fields = ("follower__nickname", "followee__nickname", "created_at")
+    ordering = ("follower", "followee", "-created_at")
     readonly_fields = ("created_at",)
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("follower", "following")}),
+        ("編集項目", {"fields": ("follower", "followee")}),
         ("確認項目", {"fields": ("created_at",)})
     ]
 

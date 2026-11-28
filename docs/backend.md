@@ -120,16 +120,16 @@
   - usecaseで`with transaction.atomic():`と`transaction.set_rollback(True)`は使わない（`set_rollback`はruffの`TID251`で禁止している）
 
 ```python
-save_ret = atomic_result(lambda: save_follow_data(follower, following, follow, is_follow))
+save_ret = atomic_result(lambda: save_follow_data(follower, followee, follow, is_follow))
 if save_ret.is_err:
     return Result.err(save_ret.err_value)
 ```
 
 ```python
 @Result.shield_exception()
-def is_following(follower_id: int, following_id: int) -> Result[bool, FatalError]:
+def is_following(follower_id: int, followee_id: int) -> Result[bool, FatalError]:
     follow_repo = injector.get(FollowInterface)
-    ids_ret = follow_repo.get_ids(FollowFilterOption(follower_id=follower_id, following_id=following_id), FollowSortOption(), FollowPageOption())
+    ids_ret = follow_repo.get_ids(FollowFilterOption(follower_id=follower_id, followee_id=followee_id), FollowSortOption(), FollowPageOption())
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
