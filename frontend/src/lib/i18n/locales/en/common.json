@@ -793,10 +793,6 @@
     "expand": "Expand",
     "collapse": "Collapse"
   },
-  "view": {
-    "expand": "Show more",
-    "collapse": "Show less"
-  },
   "count": {
     "subscribers": "Subscribers",
     "followers": "Followers: {{count}}",
@@ -1219,8 +1215,6 @@
         "p2": "Connect stories with series",
         "p3": "Feedback fuels your next work"
       },
-      "expand": "Expand all",
-      "collapse": "Collapse all",
       "toc": "Contents",
       "start": {
         "nav": "Getting started",
