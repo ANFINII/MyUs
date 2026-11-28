@@ -32,7 +32,7 @@ import { getPlaylist, getPlaylists, getUserPlaylists } from 'api/internal/playli
 import { getRelation, getRelationChildren } from 'api/internal/relation'
 import { getSeries, getSeriesList } from 'api/internal/series'
 import { getSettingCustom, getSettingMypage, getSettingNotification, getSettingProfile } from 'api/internal/setting'
-import { getFollow, getFollower, getUser, getUserpage, getUserpageAds, getUserpageMedia } from 'api/internal/user'
+import { getFollowees, getFollowers, getUser, getUserpage, getUserpageAds, getUserpageMedia } from 'api/internal/user'
 
 export const userQuery = () => queryOptions({ queryKey: queryKeys.user, queryFn: () => toQuery(getUser()), refetchOnMount: false })
 export const signupQuery = (token: string) => queryOptions({ queryKey: queryKeys.signupVerify(token), queryFn: () => toQuery(getSignupVerify(token)) })
@@ -82,8 +82,8 @@ export const userpageAdsQuery = (ulid: string, params: SearchParams) =>
 export const globalAdsQuery = (isVideo: boolean) =>
   queryOptions({ queryKey: queryKeys.globalAds(isVideo), queryFn: () => toQuery(getGlobalAds(isVideo)), refetchOnMount: false })
 
-export const followsQuery = (params: SearchParams) => queryOptions({ queryKey: queryKeys.follows(params), queryFn: () => toQuery(getFollow(params)), refetchOnMount: false })
-export const followersQuery = (params: SearchParams) => queryOptions({ queryKey: queryKeys.followers(params), queryFn: () => toQuery(getFollower(params)), refetchOnMount: false })
+export const followeesQuery = (params: SearchParams) => queryOptions({ queryKey: queryKeys.followees(params), queryFn: () => toQuery(getFollowees(params)), refetchOnMount: false })
+export const followersQuery = (params: SearchParams) => queryOptions({ queryKey: queryKeys.followers(params), queryFn: () => toQuery(getFollowers(params)), refetchOnMount: false })
 export const settingProfileQuery = () => queryOptions({ queryKey: queryKeys.settingProfile, queryFn: () => toQuery(getSettingProfile()), refetchOnMount: false })
 export const settingMypageQuery = () => queryOptions({ queryKey: queryKeys.settingMypage, queryFn: () => toQuery(getSettingMypage()), refetchOnMount: false })
 export const settingCustomQuery = () => queryOptions({ queryKey: queryKeys.settingCustom, queryFn: () => toQuery(getSettingCustom()), refetchOnMount: false })

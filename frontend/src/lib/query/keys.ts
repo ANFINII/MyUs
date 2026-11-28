@@ -47,8 +47,8 @@ export const queryKeys = {
   paymentAdPrice: (params: AdvertisePriceParams) => ['payment', 'advertisePrice', params] as const,
 
   subscribeChannels: ['subscribe', 'channels'] as const,
-  follows: (params: SearchParams) => ['follow', params] as const,
-  followers: (params: SearchParams) => ['follower', params] as const,
+  followees: (params: SearchParams) => ['followees', params] as const,
+  followers: (params: SearchParams) => ['followers', params] as const,
 
   manageVideoAll: ['manage', 'video'] as const,
   manageVideos: (params: SearchParams) => ['manage', 'video', params] as const,

@@ -6,9 +6,9 @@ import { SearchParams } from 'types/internal/media/output'
 import { Follow, FollowIn, FollowOut, LikeCommentIn, LikeMediaIn, LikeOut, NotificationOut, SearchTagIn, SearchTagOut, UserMe } from 'types/internal/user'
 import { UserpageMedia, UserpageOut } from 'types/internal/userpage'
 import {
+  apiFollowees,
+  apiFollowers,
   apiFollow,
-  apiFollower,
-  apiFollowUser,
   apiLikeComment,
   apiLikeMedia,
   apiNotification,
@@ -46,16 +46,16 @@ export const putSearchTag = async (tags: SearchTagIn[]): Promise<ApiOut<ErrorOut
   return await apiOut(apiClient('json').put(apiSearchTag, camelSnake(tags)))
 }
 
-export const getFollow = async (params: SearchParams): Promise<ApiOut<Follow[]>> => {
-  return await apiOut(apiClient('json').get(apiFollow, { params }))
+export const getFollowees = async (params: SearchParams): Promise<ApiOut<Follow[]>> => {
+  return await apiOut(apiClient('json').get(apiFollowees, { params }))
 }
 
-export const getFollower = async (params: SearchParams): Promise<ApiOut<Follow[]>> => {
-  return await apiOut(apiClient('json').get(apiFollower, { params }))
+export const getFollowers = async (params: SearchParams): Promise<ApiOut<Follow[]>> => {
+  return await apiOut(apiClient('json').get(apiFollowers, { params }))
 }
 
 export const postFollow = async (request: FollowIn): Promise<ApiOut<FollowOut>> => {
-  return await apiOut(apiClient('json').post(apiFollowUser, camelSnake(request)))
+  return await apiOut(apiClient('json').post(apiFollow, camelSnake(request)))
 }
 
 export const postLikeMedia = async (request: LikeMediaIn): Promise<ApiOut<LikeOut>> => {

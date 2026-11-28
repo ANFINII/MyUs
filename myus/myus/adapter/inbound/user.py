@@ -4,7 +4,7 @@ from django.http import HttpRequest
 from myus.domain.payment.plan import get_plan
 from myus.usecase.channel.core import get_channel_data, get_user_channels
 from myus.usecase.dto.user import SearchTagDTO
-from myus.usecase.follow.core import get_followers, get_follows, upsert_follow
+from myus.usecase.follow.core import get_followers, get_followees, upsert_follow
 from myus.usecase.notification.core import get_notification, notification_confirm, notification_delete
 from myus.usecase.search_tag.core import get_search_tag_data, update_search_tags
 from myus.usecase.subscribe.core import get_subscribe_channels
@@ -117,7 +117,7 @@ class UserAPI:
         return 200, SuccessOut(message="OK")
 
     @staticmethod
-    @router.get("/follower", response={200: list[FollowUserOut], 400: ErrorOut, 500: ErrorOut})
+    @router.get("/followers", response={200: list[FollowUserOut], 400: ErrorOut, 500: ErrorOut})
     def get_followers(request: HttpRequest, search: str = ""):
         log.info("request", search=search)
 
@@ -149,8 +149,8 @@ class UserAPI:
         return 200, data
 
     @staticmethod
-    @router.get("/follow", response={200: list[FollowUserOut], 400: ErrorOut, 500: ErrorOut})
-    def get_follows(request: HttpRequest, search: str = ""):
+    @router.get("/followees", response={200: list[FollowUserOut], 400: ErrorOut, 500: ErrorOut})
+    def get_followees(request: HttpRequest, search: str = ""):
         log.info("request", search=search)
 
         user_id_ret = auth_check(request)
@@ -161,11 +161,11 @@ class UserAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        follows_ret = get_follows(user_id, search, 100)
-        if follows_ret.is_err:
+        followees_ret = get_followees(user_id, search, 100)
+        if followees_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        follows = follows_ret.ok_value
+        followees = followees_ret.ok_value
         data = [
             FollowUserOut(
                 ulid=x.ulid,
@@ -175,13 +175,13 @@ class UserAPI:
                 follower_count=x.follower_count,
                 following_count=x.following_count,
             )
-            for x in follows
+            for x in followees
         ]
 
         return 200, data
 
     @staticmethod
-    @router.post("/follow/user", response={200: FollowOut, 400: ErrorOut, 500: ErrorOut})
+    @router.post("/follow", response={200: FollowOut, 400: ErrorOut, 500: ErrorOut})
     def follow_user(request: HttpRequest, input: FollowIn):
         log.info("request", input=input)
 

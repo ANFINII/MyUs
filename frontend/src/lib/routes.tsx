@@ -9,7 +9,7 @@ import {
   comicLoader,
   comicsLoader,
   followersLoader,
-  followsLoader,
+  followeesLoader,
   homeLoader,
   manageAdCreateLoader,
   manageAdLoader,
@@ -105,7 +105,7 @@ export const routeTree = rootRoute.addChildren([
   page('/media/$type/$ulid/relation', () => import('components/pages/media/relation'), relationChildrenLoader),
 
   page('/menu/channel', () => import('components/pages/menu/channel'), subscribeChannelsLoader),
-  page('/menu/follow', () => import('components/pages/menu/follow'), followsLoader),
+  page('/menu/follow', () => import('components/pages/menu/follow'), followeesLoader),
   page('/menu/follower', () => import('components/pages/menu/follower'), followersLoader),
   page('/menu/overview', () => import('components/pages/menu/overview')),
   page('/menu/guide', () => import('components/pages/menu/guide')),
