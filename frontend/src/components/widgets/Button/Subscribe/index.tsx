@@ -6,7 +6,7 @@ import { postSubscribeChannel } from 'api/internal/channel'
 import { FetchError } from 'utils/constants/enum'
 import { useToast } from 'components/hooks/useToast'
 import Button from 'components/parts/Button'
-import SubscribeDeleteModal from 'components/widgets/Modal/SubscribeDelete'
+import UnsubscribeModal from 'components/widgets/Modal/Unsubscribe'
 import style from './Subscribe.module.scss'
 
 interface Props {
@@ -42,7 +42,7 @@ export default function SubscribeButton(props: Props): React.JSX.Element {
     <>
       {isSubscribe && <Button color="white" className={style.button} name={t('subscribe.subscribed')} onClick={handleModal} />}
       {!isSubscribe && <Button color="green" className={style.button} name={t('subscribe.subscribe')} disabled={disabled} onClick={handleSubscribe} />}
-      <SubscribeDeleteModal open={isModal} onClose={handleModal} onAction={handleSubscribe} channel={channel} followerCount={count} />
+      <UnsubscribeModal open={isModal} onClose={handleModal} onAction={handleSubscribe} channel={channel} followerCount={count} />
     </>
   )
 }

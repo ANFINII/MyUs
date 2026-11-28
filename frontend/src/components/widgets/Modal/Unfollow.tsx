@@ -13,7 +13,7 @@ interface Props {
   followerCount: number
 }
 
-export default function FollowDeleteModal(props: Props): React.JSX.Element {
+export default function UnfollowModal(props: Props): React.JSX.Element {
   const { open, onClose, onAction, loading, avatar, ulid, nickname, followerCount } = props
 
   const { t } = useTranslation()
@@ -22,14 +22,14 @@ export default function FollowDeleteModal(props: Props): React.JSX.Element {
     <Modal
       open={open}
       onClose={onClose}
-      title={t('modal.followDelete.title')}
+      title={t('modal.unfollow.title')}
       actions={[
-        { name: t('modal.followDelete.action'), color: 'red', loading, onClick: onAction },
+        { name: t('modal.unfollow.action'), color: 'red', loading, onClick: onAction },
         { name: t('action.cancel'), color: 'white', onClick: onClose },
       ]}
     >
-      <div className="mb_8">{t('modal.followDelete.confirm')}</div>
-      <ProfileInfo avatar={avatar} ulid={ulid} name={nickname} countLabel={t('modal.followDelete.followers')} count={followerCount} />
+      <div className="mb_8">{t('modal.unfollow.confirm')}</div>
+      <ProfileInfo avatar={avatar} ulid={ulid} name={nickname} countLabel={t('modal.unfollow.followers')} count={followerCount} />
     </Modal>
   )
 }

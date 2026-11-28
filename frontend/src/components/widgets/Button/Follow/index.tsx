@@ -6,7 +6,7 @@ import { postFollow } from 'api/internal/user'
 import { FetchError } from 'utils/constants/enum'
 import { useToast } from 'components/hooks/useToast'
 import Button from 'components/parts/Button'
-import FollowDeleteModal from 'components/widgets/Modal/FollowDelete'
+import UnfollowModal from 'components/widgets/Modal/Unfollow'
 import style from './Follow.module.scss'
 
 interface Props {
@@ -42,7 +42,7 @@ export default function FollowButton(props: Props): React.JSX.Element {
     <>
       {isFollow && <Button color="white" className={style.button} name={t('follow.following')} onClick={handleModal} />}
       {!isFollow && <Button color="green" className={style.button} name={t('follow.follow')} disabled={disabled} onClick={handleFollow} />}
-      <FollowDeleteModal open={isModal} onClose={handleModal} onAction={handleFollow} avatar={avatar} ulid={ulid} nickname={nickname} followerCount={followerCount} />
+      <UnfollowModal open={isModal} onClose={handleModal} onAction={handleFollow} avatar={avatar} ulid={ulid} nickname={nickname} followerCount={followerCount} />
     </>
   )
 }
