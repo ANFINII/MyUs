@@ -16,7 +16,7 @@ from ._convert import convert_data, get_media_model, marshal_data
 from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
-NOTIFICATION_FIELDS = ["user_from_id", "user_to_id", "type_no", "type_name", "object_id", "object_type"]
+NOTIFICATION_FIELDS = ["sender_id", "receiver_id", "type_no", "type_name", "object_id", "object_type"]
 
 
 def get_comment_media_ulids(comments: list[Comment]) -> dict[int, str]:
@@ -39,7 +39,7 @@ def get_comment_media_ulids(comments: list[Comment]) -> dict[int, str]:
 
 class NotificationRepository(NotificationInterface):
     def queryset(self) -> QuerySet[Notification]:
-        return Notification.objects.select_related("user_from", "user_to")
+        return Notification.objects.select_related("sender", "receiver")
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
@@ -54,13 +54,11 @@ class NotificationRepository(NotificationInterface):
             q_list.append(Q(object_type=filter.object_type))
         if filter.object_ids:
             q_list.append(Q(object_id__in=filter.object_ids))
-        if filter.user_from_id:
-            q_list.append(Q(user_from_id=filter.user_from_id))
-        if filter.user_to_id:
-            q_list.append(Q(user_to_id=filter.user_to_id))
+        if filter.sender_id:
+            q_list.append(Q(sender_id=filter.sender_id))
         if filter.receiver_id:
-            following = Follow.objects.filter(follower_id=filter.receiver_id, followee_id=OuterRef("user_from_id"), is_follow=True, created_at__lt=OuterRef("created_at"))
-            q_list.append(Q(user_to_id=filter.receiver_id) | Q(Exists(following), user_to__isnull=True))
+            following = Follow.objects.filter(follower_id=filter.receiver_id, followee_id=OuterRef("sender_id"), is_follow=True, created_at__lt=OuterRef("created_at"))
+            q_list.append(Q(receiver_id=filter.receiver_id) | Q(Exists(following), receiver__isnull=True))
         if filter.enabled_types:
             q_list.append(Q(type_no__in=filter.enabled_types))
         if filter.confirmed_user_id:

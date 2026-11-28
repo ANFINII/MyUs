@@ -32,7 +32,7 @@ def get_notification(user_id: int) -> Result[NotificationDTO, FatalError]:
     confirmed_notification_ids = confirmed_ids_ret.ok_value
     confirmed_ids = set(confirmed_notification_ids)
 
-    user_ids = list({n.user_from_id for n in objs} | {n.user_to_id for n in objs if n.user_to_id != 0})
+    user_ids = list({n.sender_id for n in objs} | {n.receiver_id for n in objs if n.receiver_id != 0})
     user_map_ret = get_notification_user_map_data(user_ids)
     if user_map_ret.is_err:
         return Result.err(user_map_ret.err_value)
@@ -41,14 +41,14 @@ def get_notification(user_id: int) -> Result[NotificationDTO, FatalError]:
 
     items: list[NotificationItemDTO] = []
     for o in objs:
-        user_from = user_map.get(o.user_from_id)
-        if user_from is None or o.content is None:
+        sender = user_map.get(o.sender_id)
+        if sender is None or o.content is None:
             continue
 
         item = NotificationItemDTO(
             ulid=o.ulid,
-            user_from=user_from,
-            user_to=user_map.get(o.user_to_id),
+            sender=sender,
+            receiver=user_map.get(o.receiver_id),
             type_no=o.type_no,
             type_name=o.type_name,
             object_type=o.object_type,
