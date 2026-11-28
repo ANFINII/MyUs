@@ -16,6 +16,7 @@ class FilterOption:
     message_ulid: str = ""
     message_ulids: list[str] = field(default_factory=list)
     parent_ulid: str = ""
+    author_id: int = 0
     is_parent: bool | None = True
 
 

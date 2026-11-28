@@ -128,6 +128,7 @@ class UserNotification(models.Model):
     is_chat    = models.BooleanField(default=False)
     is_follow  = models.BooleanField(default=True)
     is_reply   = models.BooleanField(default=True)
+    is_mention = models.BooleanField(default=True)
     is_like    = models.BooleanField(default=True)
     is_views   = models.BooleanField(default=True)
 

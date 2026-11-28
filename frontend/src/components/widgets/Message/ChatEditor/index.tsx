@@ -1,9 +1,12 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import Mention from '@tiptap/extension-mention'
 import Placeholder from '@tiptap/extension-placeholder'
 import { EditorView } from '@tiptap/pm/view'
 import { Editor, EditorContent, getMarkRange, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
+import { SuggestionKeyDownProps, SuggestionProps } from '@tiptap/suggestion'
+import { MentionUser } from 'types/internal/message'
 import cx from 'utils/functions/cx'
 import { appendMessageLinks, messageLinkHrefs, messageLinkUlid, removeMessageLinks, shortUrl } from 'utils/functions/media/chat'
 import { useMessageLinks } from 'components/hooks/useMessageLinks'
@@ -14,10 +17,67 @@ import IconMic from 'components/parts/Icon/Mic'
 import HStack from 'components/parts/Stack/Horizontal'
 import Toolbar, { ToolbarConfig } from 'components/widgets/TextEditor/Toolbar'
 import style from './ChatEditor.module.scss'
+import MentionList from '../MentionList'
 import MessageLink from '../MessageLink'
 import SendButton from '../SendButton'
 
 const baseExtensions = [StarterKit.configure({ heading: false, link: { openOnClick: false } })]
+
+const MENTION_LIMIT = 8
+
+interface MentionState {
+  users: MentionUser[]
+  index: number
+  onSelect: (user: MentionUser) => void
+}
+
+interface MentionStorage {
+  users: MentionUser[]
+  onChange: (state: MentionState | null) => void
+}
+
+const mentionStorages = new WeakMap<Editor, MentionStorage>()
+
+const ChatMention = Mention.configure({
+  suggestion: {
+    items: ({ query, editor }) => (mentionStorages.get(editor)?.users ?? []).filter((u) => u.nickname.toLowerCase().includes(query.toLowerCase())).slice(0, MENTION_LIMIT),
+    render: () => {
+      let current: MentionState | null = null
+      let storage: MentionStorage | undefined
+      const handleChange = (next: MentionState | null) => {
+        current = next
+        storage?.onChange(next)
+      }
+      const handleStart = (suggestion: SuggestionProps<MentionUser>) => {
+        storage = mentionStorages.get(suggestion.editor)
+        handleChange({ users: suggestion.items, index: 0, onSelect: (u) => suggestion.command({ id: u.ulid, label: u.nickname }) })
+      }
+      const handleKey = ({ event }: SuggestionKeyDownProps): boolean => {
+        if (!current || current.users.length === 0) return false
+        const { users, index, onSelect } = current
+        if (event.key === 'ArrowDown') {
+          handleChange({ ...current, index: (index + 1) % users.length })
+          return true
+        }
+        if (event.key === 'ArrowUp') {
+          handleChange({ ...current, index: (index - 1 + users.length) % users.length })
+          return true
+        }
+        const user = users[index]
+        if (event.key === 'Enter' && user) {
+          onSelect(user)
+          return true
+        }
+        if (event.key === 'Escape') {
+          handleChange(null)
+          return true
+        }
+        return false
+      }
+      return { onStart: handleStart, onUpdate: handleStart, onKeyDown: handleKey, onExit: () => handleChange(null) }
+    },
+  },
+})
 
 const toolbarConfig: ToolbarConfig = {
   heading: false,
@@ -32,6 +92,7 @@ const toolbarConfig: ToolbarConfig = {
 
 interface Props {
   value: string
+  mentionUsers?: MentionUser[]
   disabled?: boolean
   placeholder?: string
   onChange?: (html: string) => void
@@ -40,13 +101,14 @@ interface Props {
 }
 
 export default function ChatEditor(props: Props): React.JSX.Element {
-  const { value, disabled = false, placeholder, onChange, onCancel, onSave } = props
+  const { value, mentionUsers = [], disabled = false, placeholder, onChange, onCancel, onSave } = props
 
   const { t } = useTranslation()
   const valueRef = useRef(value)
   const onChangeRef = useRef(onChange)
   const onSaveRef = useRef(onSave)
   const suppressRef = useRef(false)
+  const [mention, setMention] = useState<MentionState | null>(null)
 
   useEffect(() => {
     valueRef.current = value
@@ -114,7 +176,7 @@ export default function ChatEditor(props: Props): React.JSX.Element {
     onChangeRef.current?.(appendMessageLinks(e.getHTML(), [...new Set([...attachedHrefs, ...hrefs])]))
   }, [])
 
-  const extensions = [...baseExtensions, Placeholder.configure({ placeholder, showOnlyWhenEditable: false })]
+  const extensions = [...baseExtensions, ChatMention, Placeholder.configure({ placeholder, showOnlyWhenEditable: false })]
 
   const editor = useEditor({
     extensions,
@@ -141,6 +203,11 @@ export default function ChatEditor(props: Props): React.JSX.Element {
     editor.setEditable(!disabled)
   }, [editor, disabled])
 
+  useEffect(() => {
+    if (!editor) return
+    mentionStorages.set(editor, { users: mentionUsers, onChange: setMention })
+  }, [editor, mentionUsers])
+
   const handleSpeechResult = useCallback(
     (transcript: string) => {
       editor?.commands.insertContent(transcript)
@@ -160,6 +227,7 @@ export default function ChatEditor(props: Props): React.JSX.Element {
       {editor && (
         <>
           <Toolbar editor={editor} toolbarConfig={toolbarConfig} />
+          {mention && mention.users.length > 0 && <MentionList users={mention.users} index={mention.index} onSelect={mention.onSelect} />}
           <EditorContent editor={editor} />
         </>
       )}

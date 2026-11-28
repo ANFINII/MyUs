@@ -176,6 +176,7 @@ def update_notification(user_id: int, input: SettingNotificationDTO) -> Result[N
         is_chat=input.is_chat,
         is_follow=input.is_follow,
         is_reply=input.is_reply,
+        is_mention=input.is_mention,
         is_like=input.is_like,
         is_views=input.is_views,
     )

@@ -67,6 +67,16 @@
   }
 }
 
+@mixin chat_mention {
+  span[data-type='mention'] {
+    padding: 0 2px;
+    font-weight: 500;
+    color: rgb(30, 100, 200);
+    border-radius: 5px;
+    background: rgb(230, 240, 255);
+  }
+}
+
 @mixin article {
   font-size: 16px;
   line-height: 1.9;

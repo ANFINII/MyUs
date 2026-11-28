@@ -1,6 +1,6 @@
 import { MouseEvent, RefCallback } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Message, MessageReply } from 'types/internal/message'
+import { MentionUser, Message, MessageReply } from 'types/internal/message'
 import { ReactionEmoji } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import ButtonClose from 'components/parts/Button/Close'
@@ -15,6 +15,7 @@ interface Props {
   replies: MessageReply[]
   focusUlid: string
   reply: string
+  mentionUsers: MentionUser[]
   isDisabled: boolean
   threadRef: RefCallback<HTMLDivElement>
   onClose: () => void
@@ -27,7 +28,7 @@ interface Props {
 }
 
 export default function SectionThread(props: Props): React.JSX.Element {
-  const { selectedMessage, replies, focusUlid, reply, isDisabled, threadRef, onClose, onResize, onChange, onSubmit, onEdit, onDelete, onReaction } = props
+  const { selectedMessage, replies, focusUlid, reply, mentionUsers, isDisabled, threadRef, onClose, onResize, onChange, onSubmit, onEdit, onDelete, onReaction } = props
 
   const { t } = useTranslation()
 
@@ -55,7 +56,7 @@ export default function SectionThread(props: Props): React.JSX.Element {
         ))}
         <footer className={style.thread_footer}>
           <form onSubmit={onSubmit}>
-            <ChatEditor value={reply} onChange={onChange} disabled={isDisabled} placeholder={isDisabled ? t('message.loginRequired') : ''} />
+            <ChatEditor value={reply} mentionUsers={mentionUsers} onChange={onChange} disabled={isDisabled} placeholder={isDisabled ? t('message.loginRequired') : ''} />
           </form>
         </footer>
       </div>

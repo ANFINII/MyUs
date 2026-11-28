@@ -84,6 +84,7 @@ def user_notification_data(user_notification: UserNotification) -> UserNotificat
         is_chat=user_notification.is_chat,
         is_follow=user_notification.is_follow,
         is_reply=user_notification.is_reply,
+        is_mention=user_notification.is_mention,
         is_like=user_notification.is_like,
         is_views=user_notification.is_views,
     )
@@ -163,6 +164,7 @@ def marshal_user_notification_data(user: User, data: UserAllData) -> UserNotific
         is_chat=notification.is_chat,
         is_follow=notification.is_follow,
         is_reply=notification.is_reply,
+        is_mention=notification.is_mention,
         is_like=notification.is_like,
         is_views=notification.is_views,
     )

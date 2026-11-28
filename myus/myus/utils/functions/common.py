@@ -1,3 +1,4 @@
+import re
 from django_ulid.models import ulid
 from django.conf import settings
 from django.http import HttpRequest
@@ -26,3 +27,9 @@ def get_client_ip(request: HttpRequest) -> str:
 
     addrs = [addr.strip() for addr in forwarded_for.split(",")]
     return addrs[-min(num_proxies, len(addrs))]
+
+
+def get_mention_ulids(html: str) -> list[str]:
+    tags = re.findall(r'<span[^>]*data-type="mention"[^>]*>', html)
+    ulids = [m.group(1) for t in tags if (m := re.search(r'data-id="([0-9A-Z]{26})"', t))]
+    return list(dict.fromkeys(ulids))

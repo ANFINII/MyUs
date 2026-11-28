@@ -5,7 +5,7 @@ import { globalAdsQuery } from 'lib/query/options'
 import { SubscribeOut } from 'types/internal/channel'
 import { Hashtag } from 'types/internal/hashtag'
 import { ChatDetails } from 'types/internal/media/output'
-import { Message, MessageReply, MessageCreateIn, MessageUpdateIn, MessageReaction, MessageReactionIn } from 'types/internal/message'
+import { MentionUser, Message, MessageReply, MessageCreateIn, MessageUpdateIn, MessageReaction, MessageReactionIn } from 'types/internal/message'
 import { LikeMediaIn } from 'types/internal/user'
 import { postMessage, getReplies, putMessage, deleteMessage, postMessageReaction } from 'api/internal/message'
 import { postLikeMedia } from 'api/internal/user'
@@ -134,6 +134,9 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const isSaleClosed = !!saleEndsOn && dateLocal(saleEndsOn) < dateLocal()
   const isSubscribeDisabled = !user.isActive || user.ulid === detail.channel.ownerUlid
   const headerDetail = { ...detail, likeCount, joinedCount, threadCount, hashtags, mediaUser: { ...detail.mediaUser, isLike, isSubscribe } }
+  const owner: MentionUser = { ulid: detail.channel.ownerUlid, nickname: detail.channel.name, avatar: detail.channel.avatar }
+  const authors = [...messages, ...Object.values(replies).flat()].map((m): MentionUser => ({ ulid: m.author.ulid, nickname: m.author.nickname, avatar: m.author.avatar }))
+  const mentionUsers = [...new Map([owner, ...authors].map((u) => [u.ulid, u])).values()].filter((u) => u.ulid !== user.ulid)
 
   const isNewAuthor = (prev: ChatDetailState, authorUlid: string): boolean => {
     const replies = Object.values(prev.replies).flat()
@@ -332,6 +335,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                       messages={messages}
                       focusUlid={focusUlid}
                       message={message}
+                      mentionUsers={mentionUsers}
                       isDisabled={isDisabled}
                       onThread={handleThread}
                       onChange={handleMessage}
@@ -349,6 +353,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                 replies={selectedMessage ? (replies[selectedMessage.ulid] ?? []) : []}
                 focusUlid={focusUlid}
                 reply={reply}
+                mentionUsers={mentionUsers}
                 isDisabled={isDisabled}
                 onClose={() => handleThread()}
                 onResize={handleThreadResize}

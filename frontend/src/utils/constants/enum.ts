@@ -238,6 +238,7 @@ export enum NotificationType {
   Views = 'Views',
   Extend = 'Extend',
   Derive = 'Derive',
+  Mention = 'Mention',
 }
 
 export enum NotificationObjectType {

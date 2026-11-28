@@ -1,13 +1,16 @@
+from myus.domain.media.chat.data import ChatData
 from myus.domain.message.data import MessageData
 from myus.domain.message.interface import FilterOption, MessageInterface, PageOption, SortOption
 from myus.domain.message.reaction.interface import FilterOption as ReactionFilterOption, MessageReactionInterface, PageOption as ReactionPageOption, SortOption as ReactionSortOption
+from myus.domain.user.interface import FilterOption as UserFilterOption, PageOption as UserPageOption, SortOption as UserSortOption, UserInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.message import ReactionEmoji
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
+from myus.utils.functions.common import get_mention_ulids
 from ..dto.message import MessageDTO, MessageReactionDTO
-from ..notification._convert import delete_notification_data
+from ..notification._convert import create_notification_data, delete_notification_data
 from ..user._convert import get_author_map_data
 
 
@@ -42,10 +45,43 @@ def save_message_data(data: MessageData) -> Result[None, FatalError]:
 
 
 @Result.shield_exception()
+def create_mention_notification_data(user_id: int, chat: ChatData, message: MessageData, reply_receiver_id: int) -> Result[None, FatalError]:
+    ulids = get_mention_ulids(message.text)
+    if len(ulids) == 0:
+        return Result.ok(None)
+
+    user_repo = injector.get(UserInterface)
+    user_ids_ret = user_repo.get_ids(UserFilterOption(ulids=ulids), UserSortOption(), UserPageOption())
+    if user_ids_ret.is_err:
+        return Result.err(user_ids_ret.err_value)
+
+    repo = injector.get(MessageInterface)
+    user_ids = user_ids_ret.ok_value
+    for receiver_id in user_ids:
+        if receiver_id == reply_receiver_id:
+            continue
+
+        if receiver_id != chat.channel.owner_id:
+            message_ids_ret = repo.get_ids(FilterOption(chat_id=chat.id, author_id=receiver_id, is_parent=None), SortOption(), PageOption(limit=1))
+            if message_ids_ret.is_err:
+                return Result.err(message_ids_ret.err_value)
+
+            message_ids = message_ids_ret.ok_value
+            if len(message_ids) == 0:
+                continue
+
+        notification_ret = create_notification_data(user_id, receiver_id, NotificationTypeNo.MENTION, message.id, NotificationObjectType.MESSAGE)
+        if notification_ret.is_err:
+            return Result.err(notification_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
 def delete_message_data(data: MessageData, user_id: int) -> Result[None, FatalError]:
     repo = injector.get(MessageInterface)
     if data.parent_id is not None:
-        notification_ret = delete_notification_data(NotificationObjectType.MESSAGE, [data.id], NotificationTypeNo.REPLY, user_id)
+        notification_ret = delete_notification_data(NotificationObjectType.MESSAGE, [data.id], None, user_id)
         if notification_ret.is_err:
             return Result.err(notification_ret.err_value)
     else:
@@ -54,7 +90,7 @@ def delete_message_data(data: MessageData, user_id: int) -> Result[None, FatalEr
             return Result.err(reply_ids_ret.err_value)
 
         reply_ids = reply_ids_ret.ok_value
-        notification_ret = delete_notification_data(NotificationObjectType.MESSAGE, reply_ids, NotificationTypeNo.REPLY)
+        notification_ret = delete_notification_data(NotificationObjectType.MESSAGE, [data.id, *reply_ids])
         if notification_ret.is_err:
             return Result.err(notification_ret.err_value)
 

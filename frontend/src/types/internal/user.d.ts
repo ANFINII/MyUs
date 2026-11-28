@@ -176,6 +176,7 @@ export interface UserNotification {
   isChat: boolean
   isFollow: boolean
   isReply: boolean
+  isMention: boolean
   isLike: boolean
   isViews: boolean
 }

@@ -21,7 +21,7 @@ MYPAGE_FIELDS = ["banner", "email", "bio", "measurement_id"]
 CUSTOM_FIELDS = ["is_ad_shown", "bar_color", "player_color"]
 NOTIFICATION_FIELDS = [
     "is_video", "is_audio", "is_blog", "is_comic", "is_picture",
-    "is_chat", "is_follow", "is_reply", "is_like", "is_views",
+    "is_chat", "is_follow", "is_reply", "is_mention", "is_like", "is_views",
 ]
 USER_PLAN_FIELDS = ["plan", "is_paid", "started_at", "ends_at"]
 
@@ -37,6 +37,8 @@ class UserRepository(UserInterface):
             q_list.append(Q(id=filter.id))
         if filter.ulid:
             q_list.append(Q(ulid=filter.ulid))
+        if len(filter.ulids) > 0:
+            q_list.append(Q(ulid__in=filter.ulids))
         if filter.email:
             q_list.append(Q(email=filter.email))
         if filter.username:
