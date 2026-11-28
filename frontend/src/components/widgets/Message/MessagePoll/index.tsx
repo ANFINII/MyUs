@@ -14,10 +14,10 @@ interface Props {
 
 export default function MessagePoll(props: Props): React.JSX.Element {
   const { poll, isOwner, isDisabled, onVote, onClose } = props
-  const { voteLimit, voterCount, isClosed, endsOn, options } = poll
+  const { voteLimit, voterCount, isClosed, endsAt, options } = poll
 
   const { t } = useTranslation()
-  const { formatDate } = useDatetime()
+  const { formatDatetime } = useDatetime()
 
   const voted = options.filter((o) => o.isVoted).map((o) => o.ulid)
   const isVoteDisabled = isDisabled || isClosed || !onVote
@@ -45,7 +45,7 @@ export default function MessagePoll(props: Props): React.JSX.Element {
       <div className={style.footer}>
         <span>{t('message.poll.voterCount', { count: voterCount })}</span>
         {voteLimit > 1 && <span>{t('message.poll.voteLimitItem', { count: voteLimit })}</span>}
-        {!isClosed && endsOn && <span>{t('message.poll.endsOnDate', { date: formatDate(endsOn) })}</span>}
+        {!isClosed && endsAt && <span>{t('message.poll.endsAtDatetime', { datetime: formatDatetime(endsAt) })}</span>}
         {isClosed && <span>{t('message.poll.closed')}</span>}
         {!isClosed && isOwner && onClose && (
           <button type="button" className={style.close} onClick={onClose}>

@@ -60,7 +60,7 @@ class MessagePoll(models.Model):
     message    = models.OneToOneField(Message, on_delete=models.CASCADE, related_name="poll")
     vote_limit = models.PositiveSmallIntegerField()
     is_closed  = models.BooleanField(default=False)
-    ends_on    = models.DateField(null=True)
+    ends_at    = models.DateTimeField(null=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

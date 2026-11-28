@@ -58,7 +58,7 @@ def save_new_message_data(data: MessageData, poll: MessagePollCreateDTO | None) 
         message_id=new_ids[0],
         vote_limit=poll.vote_limit,
         is_closed=False,
-        ends_on=poll.ends_on,
+        ends_at=poll.ends_at,
         created_at=datetime.min,
         options=[MessagePollOptionData(id=0, ulid="", text=t.strip(), sequence=i) for i, t in enumerate(poll.options)],
     )])
@@ -239,8 +239,8 @@ def convert_poll(poll: MessagePollData, votes: list[MessagePollVoteData], user_i
     return MessagePollDTO(
         vote_limit=poll.vote_limit,
         voter_count=len({v.user_id for v in poll_votes}),
-        is_closed=is_poll_closed(poll, timezone.localdate()),
-        ends_on=poll.ends_on,
+        is_closed=is_poll_closed(poll, timezone.now()),
+        ends_at=poll.ends_at,
         options=[
             MessagePollOptionDTO(
                 ulid=o.ulid,

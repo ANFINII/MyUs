@@ -1,7 +1,7 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MessagePollCreateIn } from 'types/internal/message'
-import { dateLocal, toDate } from 'utils/functions/datetime'
+import { dateLocal, datetimeLocal, toDate } from 'utils/functions/datetime'
 import ButtonClose from 'components/parts/Button/Close'
 import Input from 'components/parts/Input'
 import DatePicker from 'components/parts/Input/DatePicker'
@@ -26,7 +26,7 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
   const [isMultiple, setIsMultiple] = useState<boolean>(false)
   const [voteLimit, setVoteLimit] = useState<number>()
   const [question, setQuestion] = useState<string>('')
-  const [endsOn, setEndsOn] = useState<Date>()
+  const [endsAt, setEndsAt] = useState<Date>()
   const [options, setOptions] = useState<string[]>(Array(POLL_OPTION_MIN).fill(''))
 
   const filledOptions = options.map((o) => o.trim()).filter((o) => o.length > 0)
@@ -38,7 +38,7 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
     setIsMultiple(false)
     setVoteLimit(undefined)
     setQuestion('')
-    setEndsOn(undefined)
+    setEndsAt(undefined)
     setOptions(Array(POLL_OPTION_MIN).fill(''))
   }
 
@@ -48,7 +48,7 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
   }
 
   const handleCreate = () => {
-    onCreate(question.trim(), { voteLimit: isMultiple ? Math.min(voteLimit ?? filledOptions.length, filledOptions.length) : 1, endsOn, options: filledOptions })
+    onCreate(question.trim(), { voteLimit: isMultiple ? Math.min(voteLimit ?? filledOptions.length, filledOptions.length) : 1, endsAt, options: filledOptions })
     handleReset()
   }
 
@@ -58,8 +58,8 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
   const handleOptionRemove = (index: number) => () => setOptions(options.filter((_, i) => i !== index))
   const handleMultiple = () => setIsMultiple(!isMultiple)
   const handleVoteLimit = (e: ChangeEvent<HTMLSelectElement>) => setVoteLimit(Number(e.target.value))
-  const handleEndsOn = (value: string) => setEndsOn(toDate(value))
-  const handleEndsOnClear = () => setEndsOn(undefined)
+  const handleEndsAt = (value: string) => setEndsAt(toDate(value))
+  const handleEndsAtClear = () => setEndsAt(undefined)
 
   return (
     <Modal
@@ -74,6 +74,16 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
     >
       <div className={style.form}>
         <Input label={t('message.poll.question')} value={question} maxLength={255} onChange={handleQuestion} />
+        <ToggleCard label={t('message.poll.isMultiple')} isActive={isMultiple} onClick={handleMultiple} />
+        {isMultiple && <SelectBox label={t('message.poll.voteLimit')} value={String(Math.min(voteLimit ?? voteLimitMax, voteLimitMax))} options={voteLimitOptions} onChange={handleVoteLimit} />}
+        <DatePicker
+          label={t('message.poll.endsAt')}
+          value={endsAt && datetimeLocal(endsAt)}
+          minDate={dateLocal()}
+          onChange={handleEndsAt}
+          onClear={handleEndsAtClear}
+          isTime
+        />
         {options.map((o, i) => (
           <div key={i} className={style.option}>
             <Input label={t('message.poll.option', { no: i + 1 })} value={o} maxLength={100} className={style.option_input} onChange={handleOption(i)} />
@@ -89,9 +99,6 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
             {t('message.poll.addOption')}
           </button>
         )}
-        <ToggleCard label={t('message.poll.isMultiple')} isActive={isMultiple} onClick={handleMultiple} />
-        {isMultiple && <SelectBox label={t('message.poll.voteLimit')} value={String(Math.min(voteLimit ?? voteLimitMax, voteLimitMax))} options={voteLimitOptions} onChange={handleVoteLimit} />}
-        <DatePicker label={t('message.poll.endsOn')} value={endsOn && dateLocal(endsOn)} minDate={dateLocal()} onChange={handleEndsOn} onClear={handleEndsOnClear} />
       </div>
     </Modal>
   )

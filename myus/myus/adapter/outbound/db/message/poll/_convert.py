@@ -8,7 +8,7 @@ def convert_data(obj: MessagePoll) -> MessagePollData:
         message_id=obj.message_id,
         vote_limit=obj.vote_limit,
         is_closed=obj.is_closed,
-        ends_on=obj.ends_on,
+        ends_at=obj.ends_at,
         created_at=obj.created_at,
         options=[
             MessagePollOptionData(id=o.id, ulid=o.ulid, text=o.text, sequence=o.sequence)
@@ -23,7 +23,7 @@ def marshal_data(data: MessagePollData) -> MessagePoll:
         message_id=data.message_id,
         vote_limit=data.vote_limit,
         is_closed=data.is_closed,
-        ends_on=data.ends_on,
+        ends_at=data.ends_at,
     )
 
 

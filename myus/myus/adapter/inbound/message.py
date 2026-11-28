@@ -31,7 +31,7 @@ class MessageAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        poll = MessagePollCreateDTO(vote_limit=input.poll.vote_limit, ends_on=input.poll.ends_on, options=input.poll.options) if input.poll else None
+        poll = MessagePollCreateDTO(vote_limit=input.poll.vote_limit, ends_at=input.poll.ends_at, options=input.poll.options) if input.poll else None
         message_ret = create_message(user_id, input.chat_ulid, input.text, input.parent_ulid, poll)
         if message_ret.is_err:
             message = message_ret.err_value.message

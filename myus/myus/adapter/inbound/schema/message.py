@@ -1,4 +1,4 @@
-from datetime import date, datetime
+from datetime import datetime
 from pydantic import BaseModel
 from myus.utils.enum.message import ReactionEmoji
 from .user import AuthorOut
@@ -6,7 +6,7 @@ from .user import AuthorOut
 
 class MessagePollCreateIn(BaseModel):
     vote_limit: int
-    ends_on: date | None
+    ends_at: datetime | None
     options: list[str]
 
 
@@ -46,7 +46,7 @@ class MessagePollOut(BaseModel):
     vote_limit: int
     voter_count: int
     is_closed: bool
-    ends_on: date | None
+    ends_at: datetime | None
     options: list[MessagePollOptionOut]
 
 

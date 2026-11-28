@@ -18,7 +18,7 @@ export interface MessagePoll {
   voteLimit: number
   voterCount: number
   isClosed: boolean
-  endsOn?: Date
+  endsAt?: Date
   options: MessagePollOption[]
 }
 
@@ -55,7 +55,7 @@ export interface MentionUser {
 
 export interface MessagePollCreateIn {
   voteLimit: number
-  endsOn?: Date
+  endsAt?: Date
   options: string[]
 }
 

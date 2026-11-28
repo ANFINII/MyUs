@@ -33,7 +33,7 @@ class PollPayload:
     vote_limit: int
     voter_count: int
     is_closed: bool
-    ends_on: str | None
+    ends_at: str | None
     options: list[PollOptionPayload]
 
 
@@ -91,6 +91,6 @@ def build_poll_payload(data: MessagePollDTO) -> PollPayload:
         vote_limit=data.vote_limit,
         voter_count=data.voter_count,
         is_closed=data.is_closed,
-        ends_on=data.ends_on.isoformat() if data.ends_on else None,
+        ends_at=data.ends_at.isoformat() if data.ends_at else None,
         options=[PollOptionPayload(ulid=o.ulid, text=o.text, vote_count=o.vote_count, is_voted=False) for o in data.options],
     )

@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import datetime
 from myus.utils.common.result import Result, ValidationError
 from .data import MessagePollData
 
@@ -21,12 +21,12 @@ def validate(obj: MessagePollData) -> Result[None, ValidationError]:
     return Result.ok(None)
 
 
-def validate_ends_on(ends_on: date | None, today: date) -> Result[None, ValidationError]:
-    if ends_on is not None and ends_on < today:
-        return Result.err(ValidationError("error.pollEndsOn"))
+def validate_ends_at(ends_at: datetime | None, now: datetime) -> Result[None, ValidationError]:
+    if ends_at is not None and ends_at <= now:
+        return Result.err(ValidationError("error.pollEndsAt"))
 
     return Result.ok(None)
 
 
-def is_poll_closed(obj: MessagePollData, today: date) -> bool:
-    return obj.is_closed or (obj.ends_on is not None and obj.ends_on < today)
+def is_poll_closed(obj: MessagePollData, now: datetime) -> bool:
+    return obj.is_closed or (obj.ends_at is not None and obj.ends_at <= now)

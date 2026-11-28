@@ -6,7 +6,7 @@ from myus.domain.media.common import FilterOption as MediaFilterOption, PageOpti
 from myus.domain.message.data import MessageData
 from myus.domain.message.interface import FilterOption, MessageInterface, PageOption, SortOption
 from myus.domain.message.poll.interface import MessagePollInterface
-from myus.domain.message.poll.validation import is_poll_closed, validate_ends_on
+from myus.domain.message.poll.validation import is_poll_closed, validate_ends_at
 from myus.domain.message.reaction.data import MessageReactionData
 from myus.domain.message.reaction.interface import FilterOption as ReactionFilterOption, MessageReactionInterface, PageOption as ReactionPageOption, SortOption as ReactionSortOption
 from myus.injectors.container import injector
@@ -184,9 +184,9 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str, po
         return Result.err(ForbiddenError("error.messageCreateFailed"))
 
     if poll is not None:
-        ends_on_ret = validate_ends_on(poll.ends_on, timezone.localdate())
-        if ends_on_ret.is_err:
-            return Result.err(ForbiddenError(ends_on_ret.err_value.message))
+        ends_at_ret = validate_ends_at(poll.ends_at, timezone.now())
+        if ends_at_ret.is_err:
+            return Result.err(ForbiddenError(ends_at_ret.err_value.message))
 
     author_ret = get_author_data(user_id)
     if author_ret.is_err:
@@ -425,7 +425,7 @@ def vote_message_poll(user_id: int, message_ulid: str, option_ulids: list[str]) 
     if poll is None:
         return Result.err(NotFoundError("error.messageNotFound"))
 
-    if is_poll_closed(poll, timezone.localdate()):
+    if is_poll_closed(poll, timezone.now()):
         return Result.err(ForbiddenError("error.pollClosed"))
 
     voted_option_ulids = list(dict.fromkeys(option_ulids))
