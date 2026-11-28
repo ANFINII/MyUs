@@ -11,7 +11,7 @@ import { postMessage, getReplies, putMessage, deleteMessage, postMessageReaction
 import { postLikeMedia } from 'api/internal/user'
 import { FetchError, MediaType, ReactionEmoji } from 'utils/constants/enum'
 import { dateLocal } from 'utils/functions/datetime'
-import { messageElementId } from 'utils/functions/media/chat'
+import { getChatSound, messageElementId, playChatSound, saveChatSound } from 'utils/functions/media/chat'
 import { useChatWebSocket } from 'components/hooks/useChatWebSocket'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
@@ -84,6 +84,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const [isContent, setIsContent] = useState<boolean>(!!globalAds.data?.isAdvertise && globalAds.data.items.length > 0)
   const [isContentExpand, setIsContentExpand] = useState<boolean>(false)
   const [isDrawer, setIsDrawer] = useState<boolean>(false)
+  const [isSound, setIsSound] = useState<boolean>(getChatSound)
   const [formState, setFormState] = useState<ChatDetailState>(initFormState)
 
   const { messages, replies, message, reply, selectedUlid, likeCount, joinedCount, threadCount, subscriberCount, isLike, isSubscribe, hashtags } = formState
@@ -150,6 +151,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   }
 
   const handleWsCreateMessage = (message: Message) => {
+    if (isSound && message.author.ulid !== user.ulid) playChatSound()
     setFormState((prev) => {
       if (prev.messages.some((m) => m.ulid === message.ulid)) return prev
       const joinedCount = isNewAuthor(prev, message.author.ulid) ? prev.joinedCount + 1 : prev.joinedCount
@@ -158,6 +160,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   }
 
   const handleWsCreateReply = (reply: MessageReply) => {
+    if (isSound && reply.author.ulid !== user.ulid) playChatSound()
     setFormState((prev) => {
       const existing = prev.replies[reply.parentUlid] ?? []
       if (existing.some((r) => r.ulid === reply.ulid)) return prev
@@ -221,6 +224,11 @@ export default function ChatDetail(props: Props): React.JSX.Element {
 
   const handleContent = () => setIsContent(!isContent)
   const handleDrawer = () => setIsDrawer(!isDrawer)
+  const handleSound = () => {
+    if (!isSound) playChatSound()
+    saveChatSound(!isSound)
+    setIsSound(!isSound)
+  }
   const handleContentExpand = () => setIsContentExpand(!isContentExpand)
   const handleMessage = (value: string) => setFormState((prev) => ({ ...prev, message: value }))
   const handleReply = (value: string) => setFormState((prev) => ({ ...prev, reply: value }))
@@ -306,7 +314,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
             <SectionNav navRef={navRef} list={list} isDrawer={isDrawer} onNav={handleNav} onDrawer={handleDrawer} onResize={handleResize} />
             <div className={style.main_area}>
               <div className={style.main_column}>
-                <SectionHeader detail={headerDetail} onDrawer={handleDrawer} onContent={handleContent} />
+                <SectionHeader detail={headerDetail} isSound={isSound} onDrawer={handleDrawer} onContent={handleContent} onSound={handleSound} />
                 <div className={style.main_body}>
                   {isLocked && product ? (
                     <div className={style.paywall_area}>

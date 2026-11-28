@@ -846,6 +846,8 @@
   "message": {
     "detail": "詳細",
     "chatList": "チャットの一覧",
+    "soundOn": "通知音を入れる",
+    "soundOff": "通知音を切る",
     "replyCount": "返信 {{count}} 件",
     "thread": "スレッド",
     "threadReply": "スレッドで返信",
