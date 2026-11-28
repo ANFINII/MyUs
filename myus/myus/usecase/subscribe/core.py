@@ -13,7 +13,7 @@ from ..dto.subscribe import SubscribeDTO
 def get_subscribe_channels(user_id: int) -> Result[list[ChannelData], FatalError]:
     channel_repo = injector.get(ChannelInterface)
     repo = injector.get(SubscribeInterface)
-    ids_ret = repo.get_ids(FilterOption(user_id=user_id, is_subscribe=True), SortOption(), PageOption())
+    ids_ret = repo.get_ids(FilterOption(user_id=user_id, is_active=True), SortOption(), PageOption())
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 

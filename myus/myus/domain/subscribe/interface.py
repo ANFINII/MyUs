@@ -13,7 +13,7 @@ class SortType(Enum):
 class FilterOption:
     user_id: int = 0
     channel_id: int = 0
-    is_subscribe: bool | None = None
+    is_active: bool | None = None
 
 
 @dataclass(frozen=True, slots=True)

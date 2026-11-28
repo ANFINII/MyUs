@@ -85,7 +85,7 @@ def get_media_user_data(is_like: bool, channel_id: int, user_id: int | None) -> 
 
     data = MediaUserDTO(
         is_like=is_like,
-        is_subscribe=subscribe.is_subscribe if subscribe else False,
+        is_subscribe=subscribe.is_active if subscribe else False,
     )
 
     return Result.ok(data)

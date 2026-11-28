@@ -75,7 +75,7 @@ def score_expression(sort: SortOption, is_recommend: bool) -> CombinedExpression
     if user_id is None:
         return base
 
-    is_subscribed = Exists(Subscribe.objects.filter(user_id=user_id, channel=OuterRef("channel"), is_subscribe=True))
+    is_subscribed = Exists(Subscribe.objects.filter(user_id=user_id, channel=OuterRef("channel"), is_active=True))
     multiplier = Case(When(is_subscribed, then=Value(SUBSCRIBE_BOOST)), default=Value(1.0), output_field=FloatField())
     return base * multiplier
 

@@ -7,7 +7,7 @@ def convert_data(obj: Follow) -> FollowData:
         id=obj.id,
         follower_id=obj.follower_id,
         followee_id=obj.followee_id,
-        is_follow=obj.is_follow,
+        is_active=obj.is_active,
     )
 
 
@@ -16,5 +16,5 @@ def marshal_data(data: FollowData) -> Follow:
         id=data.id if data.id != 0 else None,
         follower_id=data.follower_id,
         followee_id=data.followee_id,
-        is_follow=data.is_follow,
+        is_active=data.is_active,
     )

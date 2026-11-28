@@ -8,7 +8,7 @@ from ._convert import convert_data, marshal_data
 from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
-SUBSCRIBE_FIELDS = ["user_id", "channel_id", "is_subscribe"]
+SUBSCRIBE_FIELDS = ["user_id", "channel_id", "is_active"]
 
 
 class SubscribeRepository(SubscribeInterface):
@@ -22,8 +22,8 @@ class SubscribeRepository(SubscribeInterface):
             q_list.append(Q(user_id=filter.user_id))
         if filter.channel_id:
             q_list.append(Q(channel_id=filter.channel_id))
-        if filter.is_subscribe is not None:
-            q_list.append(Q(is_subscribe=filter.is_subscribe))
+        if filter.is_active is not None:
+            q_list.append(Q(is_active=filter.is_active))
 
         field_name = sort.sort_type.name.lower()
         order_by_key = field_name if sort.is_asc else f"-{field_name}"
@@ -58,7 +58,7 @@ class SubscribeRepository(SubscribeInterface):
             q_list.append(Q(user_id=filter.user_id))
         if filter.channel_id:
             q_list.append(Q(channel_id=filter.channel_id))
-        if filter.is_subscribe is not None:
-            q_list.append(Q(is_subscribe=filter.is_subscribe))
+        if filter.is_active is not None:
+            q_list.append(Q(is_active=filter.is_active))
 
         return Result.ok(Subscribe.objects.filter(*q_list).count())

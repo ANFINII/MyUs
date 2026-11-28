@@ -8,7 +8,7 @@ from ._convert import convert_data, marshal_data
 from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
-FOLLOW_FIELDS = ["follower_id", "followee_id", "is_follow"]
+FOLLOW_FIELDS = ["follower_id", "followee_id", "is_active"]
 
 
 class FollowRepository(FollowInterface):
@@ -22,8 +22,8 @@ class FollowRepository(FollowInterface):
             q_list.append(Q(follower_id=filter.follower_id))
         if filter.followee_id:
             q_list.append(Q(followee_id=filter.followee_id))
-        if filter.is_follow is not None:
-            q_list.append(Q(is_follow=filter.is_follow))
+        if filter.is_active is not None:
+            q_list.append(Q(is_active=filter.is_active))
         if filter.search:
             q_list.append(Q(followee__nickname__icontains=filter.search))
 
@@ -60,8 +60,8 @@ class FollowRepository(FollowInterface):
             q_list.append(Q(follower_id=filter.follower_id))
         if filter.followee_id:
             q_list.append(Q(followee_id=filter.followee_id))
-        if filter.is_follow is not None:
-            q_list.append(Q(is_follow=filter.is_follow))
+        if filter.is_active is not None:
+            q_list.append(Q(is_active=filter.is_active))
         if filter.search:
             q_list.append(Q(followee__nickname__icontains=filter.search))
 
