@@ -84,7 +84,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
 
   const { isLike, isSubscribe, likeCount, subscriberCount, text, comments, hashtags } = formState
   const isOwner = user.isActive && user.ulid === channel.ownerUlid
-  const isFollowDisable = !user.isActive || user.ulid === channel.ownerUlid
+  const isSubscribeDisabled = !user.isActive || user.ulid === channel.ownerUlid
   const handleContentView = () => setIsContentView(!isContentView)
   const handleCommentView = () => setIsCommentView(!isCommentView)
   const handleHashtags = (hashtags: Hashtag[]) => setFormState((prev) => ({ ...prev, hashtags }))
@@ -143,7 +143,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
           <HStack gap="4" justify="between">
             <ProfileInfo avatar={channel.avatar} ulid={channel.ownerUlid} name={channel.name} countLabel={t('count.subscribers')} count={subscriberCount} />
             <div className={style.content_detail_p2}>
-              <SubscribeButton isSubscribe={isSubscribe} disabled={isFollowDisable} count={subscriberCount} channel={channel} onSubscribe={handleSubscribe} />
+              <SubscribeButton isSubscribe={isSubscribe} disabled={isSubscribeDisabled} count={subscriberCount} channel={channel} onSubscribe={handleSubscribe} />
             </div>
           </HStack>
           <MediaDescription content={content} isExpand={isContentView} className={style.content_detail_p1} onExpand={handleContentView} />

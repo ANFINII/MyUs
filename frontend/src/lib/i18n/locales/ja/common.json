@@ -857,16 +857,16 @@
     "linkNotJoined": "参加者だけが見られるメッセージです"
   },
   "modal": {
-    "subscribeDelete": {
+    "subscribeRemove": {
       "title": "チャンネル登録解除",
       "confirm": "こちらのチャンネルの登録を解除しますか？",
       "action": "解除する"
     },
-    "followDelete": {
+    "followRemove": {
       "title": "フォロー解除",
       "confirm": "こちらのユーザーのフォローを解除しますか？",
       "action": "解除する",
-      "followers": "登録者数"
+      "followers": "フォロワー数"
     },
     "commentDelete": {
       "title": "コメントの削除",
