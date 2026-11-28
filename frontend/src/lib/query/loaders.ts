@@ -11,7 +11,7 @@ import {
   comicQuery,
   comicsQuery,
   followersQuery,
-  followsQuery,
+  followeesQuery,
   globalAdsQuery,
   homeQuery,
   manageAdQuery,
@@ -166,7 +166,7 @@ export const userpageLoader = ({ queryClient, params, search }: PageLoad<{ ulid:
 }
 
 export const subscribeChannelsLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(subscribeChannelsQuery())
-export const followsLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(followsQuery(searchParams(search)))
+export const followeesLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(followeesQuery(searchParams(search)))
 export const followersLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(followersQuery(searchParams(search)))
 
 export const settingProfileLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(settingProfileQuery())

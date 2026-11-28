@@ -1,13 +1,13 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { followsQuery } from 'lib/query/options'
+import { followeesQuery } from 'lib/query/options'
 import { searchParams } from 'utils/functions/common'
 import { useRouter } from 'components/hooks/useRouter'
 import Follows from './view'
 
-export default function FollowsPage(): React.JSX.Element {
+export default function FolloweesPage(): React.JSX.Element {
   const router = useRouter()
   const params = searchParams(router.query)
-  const { data } = useSuspenseQuery(followsQuery(params))
+  const { data } = useSuspenseQuery(followeesQuery(params))
 
   return <Follows data={data} />
 }

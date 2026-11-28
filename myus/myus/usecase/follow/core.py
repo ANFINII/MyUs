@@ -11,7 +11,7 @@ from ..user.core import get_user_data
 
 
 @Result.shield_exception()
-def get_follows(user_id: int, search: str, limit: int) -> Result[list[FollowUserDTO], FatalError]:
+def get_followees(user_id: int, search: str, limit: int) -> Result[list[FollowUserDTO], FatalError]:
     repo = injector.get(FollowInterface)
     user_repo = injector.get(UserInterface)
     ids_ret = repo.get_ids(FilterOption(follower_id=user_id, is_follow=True, search=search), SortOption(), PageOption(limit=limit))
