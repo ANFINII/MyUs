@@ -5,11 +5,11 @@ from .user import User
 
 class Subscribe(models.Model):
     """Subscribe"""
-    id           = models.BigAutoField(primary_key=True)
-    user         = models.ForeignKey(User, on_delete=models.CASCADE)
-    channel      = models.ForeignKey(Channel, on_delete=models.CASCADE)
-    is_subscribe = models.BooleanField(default=True)
-    created_at   = models.DateTimeField(auto_now_add=True)
+    id         = models.BigAutoField(primary_key=True)
+    user       = models.ForeignKey(User, on_delete=models.CASCADE)
+    channel    = models.ForeignKey(Channel, on_delete=models.CASCADE)
+    is_active  = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"{self.user} : {self.channel}"

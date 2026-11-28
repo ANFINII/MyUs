@@ -15,16 +15,16 @@ def save_subscribe_data(user_id: int, channel_id: int, subscribe: SubscribeData 
             id=0,
             user_id=user_id,
             channel_id=channel_id,
-            is_subscribe=is_subscribe,
+            is_active=is_subscribe,
         )])
     else:
-        updated_subscribe = replace(subscribe, is_subscribe=is_subscribe)
+        updated_subscribe = replace(subscribe, is_active=is_subscribe)
         save_ret = repo.bulk_save([updated_subscribe])
 
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
-    count_ret = repo.count(FilterOption(channel_id=channel_id, is_subscribe=True))
+    count_ret = repo.count(FilterOption(channel_id=channel_id, is_active=True))
     if count_ret.is_err:
         return Result.err(count_ret.err_value)
 

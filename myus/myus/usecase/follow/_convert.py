@@ -20,7 +20,7 @@ def save_follow_data(follower: UserAllData, followee: UserAllData, follow: Follo
             id=0,
             follower_id=follower_id,
             followee_id=followee_id,
-            is_follow=is_follow,
+            is_active=is_follow,
         )])
         if new_ids_ret.is_err:
             return Result.err(new_ids_ret.err_value)
@@ -31,16 +31,16 @@ def save_follow_data(follower: UserAllData, followee: UserAllData, follow: Follo
             if notification_ret.is_err:
                 return Result.err(notification_ret.err_value)
     else:
-        updated_follow = replace(follow, is_follow=is_follow)
+        updated_follow = replace(follow, is_active=is_follow)
         save_ret = repo.bulk_save([updated_follow])
         if save_ret.is_err:
             return Result.err(save_ret.err_value)
 
-    follower_count_ret = repo.count(FilterOption(followee_id=followee_id, is_follow=True))
+    follower_count_ret = repo.count(FilterOption(followee_id=followee_id, is_active=True))
     if follower_count_ret.is_err:
         return Result.err(follower_count_ret.err_value)
 
-    following_count_ret = repo.count(FilterOption(follower_id=follower_id, is_follow=True))
+    following_count_ret = repo.count(FilterOption(follower_id=follower_id, is_active=True))
     if following_count_ret.is_err:
         return Result.err(following_count_ret.err_value)
 

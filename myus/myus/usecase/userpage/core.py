@@ -79,4 +79,4 @@ def is_following(follower_id: int, followee_id: int) -> Result[bool, FatalError]
         return Result.err(follows_ret.err_value)
 
     follows = follows_ret.ok_value
-    return Result.ok(follows[0].is_follow)
+    return Result.ok(follows[0].is_active)
