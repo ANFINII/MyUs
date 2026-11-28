@@ -40,6 +40,8 @@ class ChannelAPI:
             ChannelOut(
                 ulid=str(c.ulid),
                 owner_ulid=c.owner_ulid,
+                owner_nickname=c.owner_nickname,
+                owner_avatar=create_url(c.owner_avatar),
                 avatar=create_url(c.avatar),
                 name=c.name,
                 description=c.description,
@@ -73,6 +75,8 @@ class ChannelAPI:
             ChannelOut(
                 ulid=str(c.ulid),
                 owner_ulid=c.owner_ulid,
+                owner_nickname=c.owner_nickname,
+                owner_avatar=create_url(c.owner_avatar),
                 avatar=create_url(c.avatar),
                 name=c.name,
                 description=c.description,

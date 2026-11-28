@@ -31,6 +31,12 @@ export interface MessageLink {
   author: Author
 }
 
+export interface MentionUser {
+  ulid: string
+  nickname: string
+  avatar: string
+}
+
 export interface MessageCreateIn {
   chatUlid: string
   text: string

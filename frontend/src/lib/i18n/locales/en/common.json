@@ -380,6 +380,7 @@
     "follow": "{{nickname}} followed you",
     "like": "{{nickname}} liked {{text}}",
     "reply": "{{nickname}} replied: {{text}}",
+    "mention": "{{nickname}} mentioned you: {{text}}",
     "views": "{{title}} reached {{count}} views",
     "extend": "You can now join {{title}} for longer",
     "derive": "{{nickname}} chose your work as an original for {{title}}"

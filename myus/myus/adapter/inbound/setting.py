@@ -274,6 +274,7 @@ class SettingNotificationAPI:
             is_chat=notification.is_chat,
             is_follow=notification.is_follow,
             is_reply=notification.is_reply,
+            is_mention=notification.is_mention,
             is_like=notification.is_like,
             is_views=notification.is_views,
         )

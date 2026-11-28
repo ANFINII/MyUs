@@ -29,6 +29,8 @@ class MessageRepository(MessageInterface):
             q_list.append(Q(ulid__in=filter.message_ulids))
         if filter.parent_ulid:
             q_list.append(Q(parent__ulid=filter.parent_ulid))
+        if filter.author_id:
+            q_list.append(Q(author_id=filter.author_id))
         if filter.is_parent is True:
             q_list.append(Q(parent__isnull=True))
         elif filter.is_parent is False:

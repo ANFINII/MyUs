@@ -37,6 +37,8 @@ def create_user_data(data: UserAllData, channel_name: str) -> Result[None, Fatal
         ulid=new_ulid(),
         owner_id=user_ids[0],
         owner_ulid="",
+        owner_nickname="",
+        owner_avatar="",
         avatar="",
         name=channel_name,
         description="",

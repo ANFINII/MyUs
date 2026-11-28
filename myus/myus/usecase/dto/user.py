@@ -97,6 +97,7 @@ class SettingNotificationDTO:
     is_chat: bool
     is_follow: bool
     is_reply: bool
+    is_mention: bool
     is_like: bool
     is_views: bool
 

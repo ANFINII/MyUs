@@ -216,6 +216,7 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             is_chat=False,
             is_follow=True,
             is_reply=True,
+            is_mention=True,
             is_like=True,
             is_views=True,
         ),

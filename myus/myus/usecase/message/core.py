@@ -12,7 +12,7 @@ from myus.utils.common.result import AccessError, FatalError, ForbiddenError, No
 from myus.utils.enum.message import ReactionEmoji
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.functions.transaction import atomic_result
-from ._convert import get_message_data, save_message_data, delete_message_data, get_reaction_map_data
+from ._convert import create_mention_notification_data, get_message_data, save_message_data, delete_message_data, get_reaction_map_data
 from ..dto.message import MessageDTO, MessageLinkDTO, MessageReactionDTO, MessageReactionToggleDTO
 from ..notification._convert import create_notification_data
 from ..payment._convert import get_chat_joinable_data
@@ -205,6 +205,7 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str) ->
     assert len(messages) > 0, "error.messageCreateFailed"
     message = messages[0]
 
+    reply_receiver_id = 0
     if parent_id is not None:
         parent_messages_ret = repo.bulk_get([parent_id])
         if parent_messages_ret.is_err:
@@ -212,9 +213,14 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str) ->
 
         parent_messages = parent_messages_ret.ok_value
         if len(parent_messages) > 0:
-            notification_ret = create_notification_data(user_id, parent_messages[0].author_id, NotificationTypeNo.REPLY, message.id, NotificationObjectType.MESSAGE)
+            reply_receiver_id = parent_messages[0].author_id
+            notification_ret = create_notification_data(user_id, reply_receiver_id, NotificationTypeNo.REPLY, message.id, NotificationObjectType.MESSAGE)
             if notification_ret.is_err:
                 log.error("create failed", error=notification_ret.err_value.message, object_type=NotificationObjectType.MESSAGE.value, object_id=message.id)
+
+    mention_ret = create_mention_notification_data(user_id, chats[0], message, reply_receiver_id)
+    if mention_ret.is_err:
+        log.error("create failed", error=mention_ret.err_value.message, object_type=NotificationObjectType.MESSAGE.value, object_id=message.id)
 
     data = MessageDTO(
         ulid=message.ulid,

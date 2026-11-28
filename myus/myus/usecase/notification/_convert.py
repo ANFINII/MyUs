@@ -145,6 +145,7 @@ def get_enabled_types(setting: UserNotificationData) -> tuple[NotificationTypeNo
         NotificationTypeNo.FOLLOW: setting.is_follow,
         NotificationTypeNo.LIKE: setting.is_like,
         NotificationTypeNo.REPLY: setting.is_reply,
+        NotificationTypeNo.MENTION: setting.is_mention,
         NotificationTypeNo.VIEWS: setting.is_views,
         NotificationTypeNo.EXTEND: setting.is_chat,
         NotificationTypeNo.DERIVE: setting.is_like,

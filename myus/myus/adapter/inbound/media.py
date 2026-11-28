@@ -1180,6 +1180,8 @@ def convert_channel(obj: ChannelData) -> ChannelOut:
     data = ChannelOut(
         ulid=obj.ulid,
         owner_ulid=obj.owner_ulid,
+        owner_nickname=obj.owner_nickname,
+        owner_avatar=create_url(obj.owner_avatar),
         avatar=create_url(obj.avatar),
         name=obj.name,
         description=obj.description,

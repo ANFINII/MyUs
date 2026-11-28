@@ -1,6 +1,6 @@
 import { RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Message } from 'types/internal/message'
+import { MentionUser, Message } from 'types/internal/message'
 import { ReactionEmoji } from 'utils/constants/enum'
 import style from './SectionMain.module.scss'
 import ChatEditor from '../ChatEditor'
@@ -12,6 +12,7 @@ interface Props {
   messages: Message[]
   focusUlid: string
   message: string
+  mentionUsers: MentionUser[]
   isDisabled: boolean
   onThread: (message: Message) => void
   onChange: (value: string) => void
@@ -22,7 +23,7 @@ interface Props {
 }
 
 export default function SectionMain(props: Props): React.JSX.Element {
-  const { messageAreaRef, messages, focusUlid, message, isDisabled, onThread, onChange, onSubmit, onEdit, onDelete, onReaction } = props
+  const { messageAreaRef, messages, focusUlid, message, mentionUsers, isDisabled, onThread, onChange, onSubmit, onEdit, onDelete, onReaction } = props
 
   const { t } = useTranslation()
 
@@ -36,7 +37,7 @@ export default function SectionMain(props: Props): React.JSX.Element {
       ))}
       <footer className={style.chat_footer}>
         <form onSubmit={onSubmit}>
-          <ChatEditor value={message} onChange={onChange} disabled={isDisabled} placeholder={isDisabled ? t('message.loginRequired') : ''} />
+          <ChatEditor value={message} mentionUsers={mentionUsers} onChange={onChange} disabled={isDisabled} placeholder={isDisabled ? t('message.loginRequired') : ''} />
         </form>
       </footer>
     </div>

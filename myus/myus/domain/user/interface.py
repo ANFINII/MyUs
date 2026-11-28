@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.media import MediaType
@@ -15,6 +15,7 @@ class SortType(Enum):
 class FilterOption:
     id: int = 0
     ulid: str = ""
+    ulids: list[str] = field(default_factory=list)
     email: str = ""
     username: str = ""
     nickname: str = ""

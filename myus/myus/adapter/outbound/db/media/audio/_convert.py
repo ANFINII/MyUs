@@ -30,6 +30,8 @@ def convert_data(obj: Audio) -> AudioData:
             ulid=obj.channel.ulid,
             owner_id=obj.channel.owner_id,
             owner_ulid=obj.channel.owner.ulid,
+            owner_nickname=obj.channel.owner.nickname,
+            owner_avatar=obj.channel.owner.avatar.name or "",
             avatar=obj.channel.avatar.name or "",
             name=obj.channel.name,
             description=obj.channel.description,
