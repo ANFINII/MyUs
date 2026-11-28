@@ -12,7 +12,7 @@ interface Props {
   followerCount: number
 }
 
-export default function UnsubscribeModal(props: Props): React.JSX.Element {
+export default function SubscribeRemoveModal(props: Props): React.JSX.Element {
   const { open, onClose, onAction, loading, channel, followerCount } = props
 
   const { t } = useTranslation()
@@ -21,13 +21,13 @@ export default function UnsubscribeModal(props: Props): React.JSX.Element {
     <Modal
       open={open}
       onClose={onClose}
-      title={t('modal.unsubscribe.title')}
+      title={t('modal.subscribeRemove.title')}
       actions={[
-        { name: t('modal.unsubscribe.action'), color: 'red', loading, onClick: onAction },
+        { name: t('modal.subscribeRemove.action'), color: 'red', loading, onClick: onAction },
         { name: t('action.cancel'), color: 'white', onClick: onClose },
       ]}
     >
-      <div className="mb_8">{t('modal.unsubscribe.confirm')}</div>
+      <div className="mb_8">{t('modal.subscribeRemove.confirm')}</div>
       <ProfileInfo avatar={channel.avatar} ulid={channel.ownerUlid} name={channel.name} countLabel={t('count.subscribers')} count={followerCount} />
     </Modal>
   )

@@ -868,12 +868,12 @@
     "linkNotJoined": "Only members can view this message"
   },
   "modal": {
-    "unsubscribe": {
+    "subscribeRemove": {
       "title": "Unsubscribe",
       "confirm": "Unsubscribe from this channel?",
       "action": "Unsubscribe"
     },
-    "unfollow": {
+    "followRemove": {
       "title": "Unfollow",
       "confirm": "Unfollow this user?",
       "action": "Unfollow",
