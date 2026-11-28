@@ -112,11 +112,11 @@ export default function PaymentChange(props: Props): React.JSX.Element {
 
         <div className={style.actions}>
           {isPaid ? (
-            <Button color="green" name={t('setting.button.change')} disabled={!isChanged} loading={loading} onClick={handleSubmit} />
+            <Button color="green" name={t('action.save')} disabled={!isChanged} loading={loading} onClick={handleSubmit} />
           ) : (
             <Button color="purple" name={t('setting.payment.purchase')} disabled={!isChanged} loading={loading} onClick={handleCheckout} />
           )}
-          <Button color="blue" name={t('setting.button.cancel')} onClick={handleBack} />
+          <Button color="blue" name={t('action.cancel')} onClick={handleBack} />
           {isPaid && <Button color="red" name={t('setting.payment.cancel')} onClick={handleCancelModal} />}
         </div>
       </div>
@@ -126,7 +126,7 @@ export default function PaymentChange(props: Props): React.JSX.Element {
         onClose={handleCancelModal}
         title={t('setting.payment.cancelTitle')}
         actions={[
-          { name: t('setting.button.cancel'), color: 'white', onClick: handleCancelModal, disabled: isCancelLoading },
+          { name: t('action.cancel'), color: 'white', onClick: handleCancelModal, disabled: isCancelLoading },
           { name: t('setting.payment.cancel'), color: 'red', onClick: handleCancelSubmit, loading: isCancelLoading },
         ]}
       >

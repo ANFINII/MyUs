@@ -37,7 +37,7 @@ export default function SettingMypage(props: Props): React.JSX.Element {
 
   const button = (
     <HStack gap="4">
-      <Button color="blue" size="s" name={t('setting.button.edit')} onClick={handleEdit} />
+      <Button color="blue" size="s" name={t('action.edit')} onClick={handleEdit} />
       <Button color="purple" size="s" name={t('setting.mypage.userpage')} onClick={handleUserpage} />
     </HStack>
   )

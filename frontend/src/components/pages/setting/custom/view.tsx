@@ -26,7 +26,7 @@ export default function SettingCustom(props: Props): React.JSX.Element {
 
   const handleEdit = () => router.push('/setting/custom/edit')
 
-  const button = <Button color="blue" size="s" name={t('setting.button.edit')} onClick={handleEdit} />
+  const button = <Button color="blue" size="s" name={t('action.edit')} onClick={handleEdit} />
 
   return (
     <Main title={t('setting.custom.title')} type="table" size="l" button={button}>
