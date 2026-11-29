@@ -1115,12 +1115,20 @@
         "p7": "The operator is not responsible for the content of the ad's link or for any dealings between the advertiser and people who see the ad."
       },
       "article10": {
-        "title": "Article 10. Disclaimer",
+        "title": "Article 10. AI Integration",
+        "p1": "If you register your own AI API key in custom settings, you can write chat messages based on answers from the AI. Availability depends on your plan.",
+        "p2": "When you ask the AI, your question and the chat's title, description, and messages are sent to the AI provider you registered.",
+        "p3": "Paying the AI provider and following its terms are the responsibility of the person who registered the API key.",
+        "p4": "The operator does not guarantee that AI answers are correct. Check the content before posting.",
+        "p5": "API keys are stored encrypted and are deleted when you stop the AI integration."
+      },
+      "article11": {
+        "title": "Article 11. Disclaimer",
         "p1": "The operator is not responsible for the content of posts.",
         "p2": "The Service may be stopped without notice for maintenance, failures, and other reasons."
       },
-      "article11": {
-        "title": "Article 11. Changes and Governing Law",
+      "article12": {
+        "title": "Article 12. Changes and Governing Law",
         "p1": "The operator may change these Terms. Changed Terms take effect when they are posted on this page.",
         "p2": "These Terms shall be governed by and construed in accordance with the laws of Japan. The district court having jurisdiction over the operator's address shall have exclusive agreed jurisdiction as the court of first instance for any dispute concerning the Service."
       }
@@ -1132,14 +1140,16 @@
         "p1": "Account and profile: email address, user name, nickname, name, date of birth, gender, country/region, phone number, and address",
         "p2": "Usage records: actions such as views, likes, and follows, IP address, and cookies",
         "p3": "Payments: records of payments and earnings. Credit card numbers are handled by Stripe, and the operator does not receive them",
-        "p4": "Posts: content you post and its title, description, and so on"
+        "p4": "Posts: content you post and its title, description, and so on",
+        "p5": "AI integration: the AI provider you registered and your encrypted API key"
       },
       "purpose": {
         "title": "Purpose of Use",
         "p1": "To provide the Service, verify identity, and handle logins",
         "p2": "To process payments for paid plans and paid content, and to send earnings to posters",
         "p3": "To send notices and emails",
-        "p4": "To prevent misuse and improve the Service"
+        "p4": "To prevent misuse and improve the Service",
+        "p5": "To provide the feature for asking AI in chat"
       },
       "thirdParty": {
         "title": "Disclosure to Third Parties",
@@ -1151,8 +1161,9 @@
         "p1": "Stripe: payments and sending earnings to posters",
         "p2": "Amazon Web Services: storing and delivering data, and sending emails",
         "p3": "Google Analytics: for user pages where the poster has registered a measurement ID, viewing records are sent to that poster's Google Analytics",
-        "p4": "These companies are based in the United States, and personal information may be handled outside Japan.",
-        "p5": "Cookies are used to keep you logged in and to measure views with Google Analytics."
+        "p4": "Google, OpenAI, Anthropic: when a user with AI integration asks the AI, the question and chat content are sent to the provider that user chose",
+        "p5": "These companies are based in the United States, and personal information may be handled outside Japan.",
+        "p6": "Cookies are used to keep you logged in and to measure views with Google Analytics."
       },
       "security": {
         "title": "Security",
