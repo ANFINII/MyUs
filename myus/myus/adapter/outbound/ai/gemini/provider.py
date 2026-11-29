@@ -5,11 +5,13 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.ai import AiProvider
 from myus.utils.functions.map import ai_model
+from ..common import error_message
 
 
 MODELS_URL = "https://generativelanguage.googleapis.com/v1beta/models"
 TIMEOUT_SECONDS = 10
 GENERATE_TIMEOUT_SECONDS = 60
+
 
 
 class GeminiProvider(AiInterface):
@@ -42,7 +44,7 @@ class GeminiProvider(AiInterface):
             return Result.err(FatalError("network error"))
 
         if not res.ok:
-            log.error("api error", status=res.status_code)
+            log.error("api error", status=res.status_code, message=error_message(res))
             return Result.err(FatalError(f"api error: {res.status_code}"))
 
         candidates = res.json().get("candidates") or []
