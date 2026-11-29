@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from datetime import datetime
+from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.message import ReactionEmoji
 from .user import AuthorDTO
 
@@ -72,3 +73,10 @@ class MessageLinkDTO:
     is_joinable: bool
     created_at: datetime
     author: AuthorDTO
+
+
+@dataclass(frozen=True, slots=True)
+class MessageAiDTO:
+    provider: AiProvider
+    model: str
+    text: str

@@ -1,5 +1,5 @@
 import { Author } from 'types/internal/user'
-import { ReactionEmoji } from 'utils/constants/enum'
+import { AiProvider, ReactionEmoji } from 'utils/constants/enum'
 
 export interface MessageReaction {
   emoji: ReactionEmoji
@@ -86,5 +86,7 @@ export interface MessageAiIn {
 }
 
 export interface MessageAiOut {
+  provider: AiProvider
+  model: string
   text: string
 }

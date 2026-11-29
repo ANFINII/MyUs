@@ -97,8 +97,8 @@ class MessageAPI:
                 case _:
                     assert_never(ask_ret.err_value)
 
-        text = ask_ret.ok_value
-        return 200, MessageAiOut(text=text)
+        ai = ask_ret.ok_value
+        return 200, MessageAiOut(provider=ai.provider, model=ai.model, text=ai.text)
 
     @staticmethod
     @router.get("/link", response={200: list[MessageLinkOut], 500: ErrorOut})

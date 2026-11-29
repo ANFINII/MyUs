@@ -912,6 +912,7 @@
       "asking": "考えています",
       "close": "閉じる",
       "label": "AI の返答・自由に直せます",
+      "postedLabel": "AI の返答",
       "badge": "AI",
       "quick": {
         "summary": "この話題を3行でまとめて",

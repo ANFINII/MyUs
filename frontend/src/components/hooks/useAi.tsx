@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
+import { MessageAiOut } from 'types/internal/message'
 import { UserCustomOut } from 'types/internal/user'
 import { postMessageAi } from 'api/internal/message'
 import { deleteSettingCustomAi, putSettingCustomAi } from 'api/internal/setting'
@@ -26,7 +27,7 @@ interface OutProps {
   handleAiKey: (e: ChangeEvent<HTMLInputElement>) => void
   handleAiConnect: () => Promise<void>
   handleAiDisconnect: () => Promise<void>
-  handleAiAsk: (chatUlid: string, question: string) => Promise<string | undefined>
+  handleAiAsk: (chatUlid: string, question: string) => Promise<MessageAiOut | undefined>
 }
 
 export function useAi(props: Props = {}): OutProps {
@@ -65,7 +66,7 @@ export function useAi(props: Props = {}): OutProps {
     handleToast(t('setting.custom.aiDisconnectDone'), false)
   }
 
-  const handleAiAsk = async (chatUlid: string, question: string): Promise<string | undefined> => {
+  const handleAiAsk = async (chatUlid: string, question: string): Promise<MessageAiOut | undefined> => {
     setIsAsking(true)
     const ret = await postMessageAi({ chatUlid, question })
     setIsAsking(false)
@@ -73,7 +74,7 @@ export function useAi(props: Props = {}): OutProps {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
       return undefined
     }
-    return ret.value.text
+    return ret.value
   }
 
   return { aiProvider, aiKey, isAiLoading, isAsking, handleAiProvider, handleAiKey, handleAiConnect, handleAiDisconnect, handleAiAsk }

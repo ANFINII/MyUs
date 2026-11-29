@@ -82,6 +82,7 @@
       @include tiptap.tiptap;
       @include tiptap.chat_link;
       @include tiptap.chat_mention;
+      @include tiptap.chat_ai;
     }
 
     .message_reaction_row {
