@@ -1,4 +1,4 @@
-import { useRef, useState, TouchEvent } from 'react'
+import { useRef, useState, AnimationEvent, TouchEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Message, MessageReply } from 'types/internal/message'
 import { ReactionEmoji } from 'utils/constants/enum'
@@ -37,7 +37,7 @@ interface Props {
   isDisabled?: boolean
   onThread?: (message: Message) => void
   onEdit?: (ulid: string, text: string) => void
-  onDelete?: (ulid: string) => void
+  onDelete?: (ulid: string) => void | Promise<void>
   onReaction?: (ulid: string, emoji: ReactionEmoji) => void
   onVote?: (ulid: string, optionUlids: string[]) => void
   onPollClose?: (ulid: string) => void
@@ -61,6 +61,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
   const [isPickerUp, setIsPickerUp] = useState<boolean>(false)
   const [isEdit, setIsEdit] = useState<boolean>(false)
   const [isModal, setIsModal] = useState<boolean>(false)
+  const [isDeleting, setIsDeleting] = useState<boolean>(false)
   const [isSheet, setIsSheet] = useState<boolean>(false)
   const [editText, setEditText] = useState<string>(message.text)
   const { links, handleLinkClick } = useMessageLinks(message.text)
@@ -102,8 +103,14 @@ export default function MessageItem(props: Props): React.JSX.Element {
   const handleEditCancel = () => setIsEdit(false)
 
   const handleDelete = () => {
-    onDelete?.(message.ulid)
     setIsModal(false)
+    setIsDeleting(true)
+  }
+
+  const handleDeleteEnd = async (e: AnimationEvent<HTMLDivElement>) => {
+    if (!isDeleting || e.target !== e.currentTarget) return
+    await onDelete?.(message.ulid)
+    setIsDeleting(false)
   }
 
   const handleReaction = (emoji: ReactionEmoji) => {
@@ -154,7 +161,8 @@ export default function MessageItem(props: Props): React.JSX.Element {
   return (
     <div
       id={messageElementId(message.ulid)}
-      className={cx(style.message_item, isFocus && style.focus)}
+      className={cx(style.message_item, isFocus && style.focus, isDeleting && style.deleting)}
+      onAnimationEnd={handleDeleteEnd}
       onTouchStart={handlePressStart}
       onTouchMove={handlePressCancel}
       onTouchEnd={handlePressEnd}

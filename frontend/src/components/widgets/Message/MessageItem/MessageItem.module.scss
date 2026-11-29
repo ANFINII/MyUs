@@ -22,6 +22,11 @@
     animation: message_focus 2s ease-out;
   }
 
+  &.deleting {
+    animation: message_delete 0.9s ease-out forwards;
+    pointer-events: none;
+  }
+
   .message_content {
     flex: 1;
     min-width: 0;
@@ -283,5 +288,18 @@
 
   100% {
     background: transparent;
+  }
+}
+
+@keyframes message_delete {
+  0%,
+  45% {
+    background: rgb(255, 230, 230);
+    opacity: 1;
+  }
+
+  100% {
+    background: rgb(255, 230, 230);
+    opacity: 0;
   }
 }
