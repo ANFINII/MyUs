@@ -6,28 +6,9 @@ export const nowDate = (() => {
   return { year, month, day }
 })()
 
-export const selectDate = () => {
-  const date = new Date()
-  const currentYear = date.getFullYear()
-  const baseYear = currentYear - 130
+export const birthdayDate = (year: number, month: number, day: number): Date => new Date(Date.UTC(year, month - 1, day))
 
-  const years = Array.from({ length: currentYear - baseYear + 1 }, (_, index) => {
-    const year = baseYear + index
-    return { label: year.toString(), value: year.toString() }
-  })
-
-  const months = Array.from({ length: 12 }, (_, index) => {
-    const month = index + 1
-    return { label: month.toString(), value: month.toString() }
-  })
-
-  const days = Array.from({ length: 31 }, (_, index) => {
-    const day = index + 1
-    return { label: day.toString(), value: day.toString() }
-  })
-
-  return { years, months, days }
-}
+export const birthdayParts = (date: Date): { year: number; month: number; day: number } => ({ year: date.getUTCFullYear(), month: date.getUTCMonth() + 1, day: date.getUTCDate() })
 
 export const toDate = (value: Date | string = new Date()): Date => {
   return new Date(value)

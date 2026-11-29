@@ -5,7 +5,7 @@ import { getAddress } from 'api/external/address'
 import { putSettingProfile } from 'api/internal/setting'
 import { prefectures } from 'utils/constants/address'
 import { FetchError, GenderType } from 'utils/constants/enum'
-import { selectDate } from 'utils/functions/datetime'
+import { birthdayDate, birthdayParts } from 'utils/functions/datetime'
 import { previewUrl } from 'utils/functions/file'
 import { getAge } from 'utils/functions/user'
 import { useApiError } from 'components/hooks/useApiError'
@@ -18,6 +18,7 @@ import Main from 'components/layout/Main'
 import Alert from 'components/parts/Alert'
 import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
+import DateSelect from 'components/parts/Input/DateSelect'
 import Radio from 'components/parts/Input/Radio'
 import SelectBox from 'components/parts/Input/SelectBox'
 import HStack from 'components/parts/Stack/Horizontal'
@@ -43,7 +44,6 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
   const [avatarPreview, setAvatarPreview] = useState<string>()
   const [values, setValues] = useState<ProfileOut>(profile)
 
-  const { years, months, days } = selectDate()
   const countryOptions = Object.entries(t('country', { returnObjects: true })).map(([value, label]) => ({ label, value }))
   const prefectureOptions = prefectures.map((p) => ({ label: t(`prefecture.${p.key}`), value: p.value }))
   const avatarUrl = avatarPreview ?? profile.avatar
@@ -56,7 +56,7 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
 
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleNumberSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: Number(e.target.value) })
+  const handleBirthday = (date: Date) => setValues({ ...values, ...birthdayParts(date) })
 
   const handleAutoAddress = async () => {
     const ret = await getAddress(values.postalCode)
@@ -120,11 +120,7 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
           </HStack>
         </TableRow>
         <TableRow label={t('setting.profile.birthday')}>
-          <HStack gap="1" full>
-            <SelectBox name="year" value={String(values.year)} options={years} onChange={handleNumberSelect} />
-            <SelectBox name="month" value={String(values.month)} options={months} onChange={handleNumberSelect} />
-            <SelectBox name="day" value={String(values.day)} options={days} onChange={handleNumberSelect} />
-          </HStack>
+          <DateSelect value={birthdayDate(values.year, values.month, values.day)} mode="past" onChange={handleBirthday} />
         </TableRow>
         <TableRow isIndent label={t('setting.profile.age')}>
           {t('setting.profile.ageValue', { count: getAge(values.year, values.month, values.day) })}
