@@ -45,6 +45,7 @@ import {
   settingProfileQuery,
   signupQuery,
   subscribeChannelsQuery,
+  watchLaterVideosQuery,
   userpageAdsQuery,
   userpageMediaQuery,
   userpagePlaylistsQuery,
@@ -166,6 +167,7 @@ export const userpageLoader = ({ queryClient, params, search }: PageLoad<{ ulid:
 }
 
 export const subscribeChannelsLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(subscribeChannelsQuery())
+export const watchLaterVideosLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(watchLaterVideosQuery())
 export const followeesLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(followeesQuery(searchParams(search)))
 export const followersLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(followersQuery(searchParams(search)))
 

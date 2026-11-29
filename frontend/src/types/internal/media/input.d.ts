@@ -128,3 +128,8 @@ export interface MediaReadIn {
   ulid: string
   mediaType: MediaType
 }
+
+export interface WatchLaterIn {
+  videoUlid: string
+  isWatchLater: boolean
+}

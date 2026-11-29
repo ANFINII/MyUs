@@ -371,6 +371,7 @@
     "home": "ホーム",
     "follow": "フォロー",
     "channel": "チャンネル",
+    "watchLater": "後で見る",
     "overview": "機能概要",
     "guide": "ユーザーガイド",
     "userpolicy": "利用規約",
@@ -827,6 +828,12 @@
     "subscribe": "登録する",
     "subscribedToast": "チャンネルを登録しました",
     "unsubscribedToast": "チャンネル登録を解除しました"
+  },
+  "watchLater": {
+    "add": "後で見る",
+    "remove": "後で見るから外す",
+    "addedToast": "後で見るに入れました",
+    "removedToast": "後で見るから外しました"
   },
   "follow": {
     "following": "フォロー済み",
@@ -1687,6 +1694,9 @@
     },
     "channel": {
       "count": "登録チャンネル数：{{count}}"
+    },
+    "watchLater": {
+      "count": "後で見る動画の数：{{count}}"
     },
     "follow": {
       "follower": "フォロワー",

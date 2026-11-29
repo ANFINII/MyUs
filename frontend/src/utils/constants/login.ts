@@ -1,5 +1,6 @@
 export const loginPages = [
   { path: '/menu/channel', title: 'Channel' },
+  { path: '/menu/watch-later', title: 'Watch Later' },
   { path: '/menu/follow', title: 'Follow' },
   { path: '/menu/follower', title: 'Follower' },
   { path: '/manage/video', title: 'Video' },

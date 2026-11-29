@@ -15,6 +15,7 @@ class AuthorDTO:
 class MediaUserDTO:
     is_like: bool
     is_subscribe: bool
+    is_watch_later: bool
 
 
 @dataclass(frozen=True, slots=True)

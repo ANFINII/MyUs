@@ -48,6 +48,7 @@ MyUsは「My Idea Know Us」を由来とする総合メディアプラットフ�
 - コメント・リプライ
 - フォロー/フォロワー機能
 - チャンネル登録
+- 後で見る。動画を入れて、あとから一覧で見る
 - 検索機能
 - 通知システム
 
@@ -124,6 +125,7 @@ Message
 
 Follow
 Subscribe (チャンネル登録)
+WatchLater 後で見る動画
 Notification
   └─ 確認済み/削除済み管理
 
@@ -427,6 +429,12 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
 
 #### Subscribe
 - ユーザーのチャンネル登録
+
+#### WatchLater
+- 後で見る動画。ユーザーと動画を1行で持ち、この組で一意。プランで制限せず、誰でも使える
+- 動画の詳細で `POST /media/watch-later` に `is_watch_later` を送って入れ外しする。入れたかどうかは詳細の `mediaUser.is_watch_later` で返す
+- 一覧は `GET /media/watch-later` が入れた日時の新しい順で返す。公開中の動画だけを出す
+- 画面はサイドメニューの「後で見る」から開く `/menu/watch-later`
 
 #### Notification
 - 送信者/受信者
