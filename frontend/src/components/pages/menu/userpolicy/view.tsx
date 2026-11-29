@@ -83,11 +83,19 @@ export default function UserPolicy(): React.JSX.Element {
           <h2>{t('menu.userpolicy.article10.title')}</h2>
           <p>{t('menu.userpolicy.article10.p1')}</p>
           <p>{t('menu.userpolicy.article10.p2')}</p>
+          <p>{t('menu.userpolicy.article10.p3')}</p>
+          <p>{t('menu.userpolicy.article10.p4')}</p>
+          <p>{t('menu.userpolicy.article10.p5')}</p>
         </section>
         <section>
           <h2>{t('menu.userpolicy.article11.title')}</h2>
           <p>{t('menu.userpolicy.article11.p1')}</p>
           <p>{t('menu.userpolicy.article11.p2')}</p>
+        </section>
+        <section>
+          <h2>{t('menu.userpolicy.article12.title')}</h2>
+          <p>{t('menu.userpolicy.article12.p1')}</p>
+          <p>{t('menu.userpolicy.article12.p2')}</p>
         </section>
       </article>
     </Main>
