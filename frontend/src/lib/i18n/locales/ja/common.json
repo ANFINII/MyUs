@@ -887,8 +887,10 @@
   "message": {
     "detail": "詳細",
     "chatList": "チャットの一覧",
-    "soundOn": "通知音を入れる",
-    "soundOff": "通知音を切る",
+    "sound": "通知音",
+    "soundOff": "鳴らさない",
+    "soundAll": "すべてのメッセージ",
+    "soundMention": "メンションのときだけ",
     "replyCount": "返信 {{count}} 件",
     "thread": "スレッド",
     "threadReply": "スレッドで返信",

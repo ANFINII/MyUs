@@ -7,6 +7,7 @@ export interface ActionItem {
   icon: React.ReactNode
   label: string
   onClick: () => void
+  isActive?: boolean
   danger?: boolean
 }
 
@@ -34,7 +35,7 @@ export default function ActionList(props: Props): React.JSX.Element {
       {open && (
         <div ref={actionRef} className={cx(style.action_list, style[size])}>
           {items.map((item, index) => (
-            <button key={index} className={cx(style.item, item.danger && style.danger)} onClick={handleItemClick(item)}>
+            <button key={index} className={cx(style.item, item.isActive && style.active, item.danger && style.danger)} onClick={handleItemClick(item)}>
               <span className={style.icon}>{item.icon}</span>
               <span>{item.label}</span>
             </button>

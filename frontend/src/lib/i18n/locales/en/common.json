@@ -901,8 +901,10 @@
   "message": {
     "detail": "Details",
     "chatList": "Chat list",
-    "soundOn": "Turn on sound",
-    "soundOff": "Turn off sound",
+    "sound": "Notification sound",
+    "soundOff": "Off",
+    "soundAll": "All messages",
+    "soundMention": "Only mentions",
     "replyCount_one": "{{count}} reply",
     "replyCount_other": "{{count}} replies",
     "thread": "Thread",

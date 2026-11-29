@@ -44,6 +44,15 @@
       color: rgb(110, 110, 110);
     }
 
+    &.active {
+      color: rgb(20, 100, 165);
+      background: rgb(235, 245, 255);
+
+      .icon {
+        color: rgb(20, 100, 165);
+      }
+    }
+
     &.danger {
       color: rgb(200, 30, 45);
 

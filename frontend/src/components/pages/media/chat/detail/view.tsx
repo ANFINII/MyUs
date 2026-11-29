@@ -9,9 +9,9 @@ import { MentionUser, Message, MessageReply, MessageCreateIn, MessageUpdateIn, M
 import { LikeMediaIn } from 'types/internal/user'
 import { postMessage, getReplies, putMessage, deleteMessage, postMessageReaction, postMessagePollVote, postMessagePollClose } from 'api/internal/message'
 import { postLikeMedia } from 'api/internal/user'
-import { FetchError, MediaType, ReactionEmoji } from 'utils/constants/enum'
+import { ChatSound, FetchError, MediaType, ReactionEmoji } from 'utils/constants/enum'
 import { dateLocal } from 'utils/functions/datetime'
-import { aiBlockHtml, getChatSound, hasAiBlock, messageElementId, normalizeAiBlocks, playChatSound, saveChatSound, textHtml } from 'utils/functions/media/chat'
+import { aiBlockHtml, getChatSound, hasAiBlock, hasSelfMention, messageElementId, normalizeAiBlocks, playChatSound, saveChatSound, textHtml } from 'utils/functions/media/chat'
 import { useAi } from 'components/hooks/useAi'
 import { useChatWebSocket } from 'components/hooks/useChatWebSocket'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -86,7 +86,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const [isContent, setIsContent] = useState<boolean>(!!globalAds.data?.isAdvertise && globalAds.data.items.length > 0)
   const [isContentExpand, setIsContentExpand] = useState<boolean>(false)
   const [isDrawer, setIsDrawer] = useState<boolean>(false)
-  const [isSound, setIsSound] = useState<boolean>(getChatSound)
+  const [sound, setSound] = useState<ChatSound>(getChatSound)
   const [formState, setFormState] = useState<ChatDetailState>(initFormState)
 
   const { messages, replies, message, reply, selectedUlid, likeCount, joinedCount, threadCount, subscriberCount, isLike, isSubscribe, hashtags } = formState
@@ -155,8 +155,14 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     return { ...message, reactions }
   }
 
+  const isSoundPlay = (authorUlid: string, text: string): boolean => {
+    if (authorUlid === user.ulid) return false
+    if (sound === ChatSound.Mention) return hasSelfMention(text, user.ulid)
+    return sound === ChatSound.All
+  }
+
   const handleWsCreateMessage = (message: Message) => {
-    if (isSound && message.author.ulid !== user.ulid) playChatSound()
+    if (isSoundPlay(message.author.ulid, message.text)) playChatSound()
     setFormState((prev) => {
       if (prev.messages.some((m) => m.ulid === message.ulid)) return prev
       const joinedCount = isNewAuthor(prev, message.author.ulid) ? prev.joinedCount + 1 : prev.joinedCount
@@ -165,7 +171,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   }
 
   const handleWsCreateReply = (reply: MessageReply) => {
-    if (isSound && reply.author.ulid !== user.ulid) playChatSound()
+    if (isSoundPlay(reply.author.ulid, reply.text)) playChatSound()
     setFormState((prev) => {
       const existing = prev.replies[reply.parentUlid] ?? []
       if (existing.some((r) => r.ulid === reply.ulid)) return prev
@@ -246,10 +252,10 @@ export default function ChatDetail(props: Props): React.JSX.Element {
 
   const handleContent = () => setIsContent(!isContent)
   const handleDrawer = () => setIsDrawer(!isDrawer)
-  const handleSound = () => {
-    if (!isSound) playChatSound()
-    saveChatSound(!isSound)
-    setIsSound(!isSound)
+  const handleSound = (next: ChatSound) => {
+    if (next !== ChatSound.Off) playChatSound()
+    saveChatSound(next)
+    setSound(next)
   }
   const handleContentExpand = () => setIsContentExpand(!isContentExpand)
   const handleMessage = (value: string) => setFormState((prev) => ({ ...prev, message: value }))
@@ -361,7 +367,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
             <SectionNav navRef={navRef} list={list} isDrawer={isDrawer} onNav={handleNav} onDrawer={handleDrawer} onResize={handleResize} />
             <div className={style.main_area}>
               <div className={style.main_column}>
-                <SectionHeader detail={headerDetail} isSound={isSound} onDrawer={handleDrawer} onContent={handleContent} onSound={handleSound} />
+                <SectionHeader detail={headerDetail} sound={sound} onDrawer={handleDrawer} onContent={handleContent} onSound={handleSound} />
                 <div className={style.main_body}>
                   {isLocked && product ? (
                     <div className={style.paywall_area}>
