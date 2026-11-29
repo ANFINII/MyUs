@@ -60,6 +60,10 @@
       @include tiptap.chat;
     }
 
+    .message_edit {
+      margin-top: 4px;
+    }
+
     .message_reaction_row {
       display: flex;
       flex-wrap: wrap;

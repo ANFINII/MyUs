@@ -174,7 +174,9 @@ export default function MessageItem(props: Props): React.JSX.Element {
           <time>{formatTime(message.createdAt)}</time>
         </div>
         {isEdit ? (
-          <ChatEditor value={editText} onChange={setEditText} onCancel={handleEditCancel} onSave={handleEditSubmit} />
+          <div className={style.message_edit}>
+            <ChatEditor value={editText} onChange={setEditText} onCancel={handleEditCancel} onSave={handleEditSubmit} />
+          </div>
         ) : (
           messageText(text).trim().length > 0 && <div className={style.message_text} onClick={handleLinkClick} dangerouslySetInnerHTML={{ __html: sanitizeHtml(markSelfMentions(text, user.ulid)) }} />
         )}
@@ -216,28 +218,30 @@ export default function MessageItem(props: Props): React.JSX.Element {
           </button>
         )}
       </div>
-      <div ref={actionRef} className={cx(style.message_action, (isMenu || isPicker) && style.visible)}>
-        {onThread && !isEdit && (
-          <button type="button" className={style.message_action_button} title={t('message.thread')} onClick={() => onThread(message)}>
-            <IconChat size="16" />
-          </button>
-        )}
-        {onReaction && !isDisabled && (
-          <button ref={pickerTriggerRef} type="button" className={style.message_action_button} title={t('message.addReaction')} onClick={handlePicker}>
-            <IconSmile size="16" />
-          </button>
-        )}
-        <ActionButton open={isMenu} onMenu={handleMenu} listClassName={cx(style.message_menu, isMenuUp && style.up)} actionItems={actionItems} />
-        {isPicker && (
-          <div ref={pickerRef} className={cx(style.message_reaction_picker, isPickerUp && style.up)}>
-            {Object.values(ReactionEmoji).map((emoji) => (
-              <button key={emoji} type="button" onClick={() => handleReaction(emoji)}>
-                {reactionEmojiMap[emoji]}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
+      {!isEdit && (
+        <div ref={actionRef} className={cx(style.message_action, (isMenu || isPicker) && style.visible)}>
+          {onThread && (
+            <button type="button" className={style.message_action_button} title={t('message.thread')} onClick={() => onThread(message)}>
+              <IconChat size="16" />
+            </button>
+          )}
+          {onReaction && !isDisabled && (
+            <button ref={pickerTriggerRef} type="button" className={style.message_action_button} title={t('message.addReaction')} onClick={handlePicker}>
+              <IconSmile size="16" />
+            </button>
+          )}
+          <ActionButton open={isMenu} onMenu={handleMenu} listClassName={cx(style.message_menu, isMenuUp && style.up)} actionItems={actionItems} />
+          {isPicker && (
+            <div ref={pickerRef} className={cx(style.message_reaction_picker, isPickerUp && style.up)}>
+              {Object.values(ReactionEmoji).map((emoji) => (
+                <button key={emoji} type="button" onClick={() => handleReaction(emoji)}>
+                  {reactionEmojiMap[emoji]}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
       {isSheet && <MessageSheet actionItems={sheetItems} onReaction={onReaction && !isDisabled ? handleSheetReaction : undefined} onClose={handleSheet} />}
       <MessageDeleteModal open={isModal} onClose={handleModal} onAction={handleDelete} message={message} />
     </div>
