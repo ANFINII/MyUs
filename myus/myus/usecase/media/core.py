@@ -19,6 +19,7 @@ from myus.domain.media.video.data import VideoData
 from myus.domain.media.video.interface import VideoInterface
 from myus.domain.payment.data import Money
 from myus.domain.payment.product.validation import standard_price_max
+from myus.domain.watch_later.interface import FilterOption as WatchLaterFilterOption, PageOption as WatchLaterPageOption, SortOption as WatchLaterSortOption, WatchLaterInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, ValidateError, ValidationError, WriteError
@@ -785,6 +786,7 @@ def get_chats(search: str, id: int = 0, channel_id: int = 0, owner_id: int = 0, 
 @Result.shield_exception()
 def get_video_detail(user_id: int | None, ulid: str, is_published: bool = True) -> Result[VideoDetailDTO, FindError]:
     repo = injector.get(VideoInterface)
+    watch_later_repo = injector.get(WatchLaterInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid, is_published=is_published), SortOption(), PageOption(limit=1))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
@@ -820,7 +822,16 @@ def get_video_detail(user_id: int | None, ulid: str, is_published: bool = True) 
 
         is_like = like_ret.ok_value
 
-    media_user_ret = get_media_user_data(is_like, obj.channel.id, user_id)
+    is_watch_later = False
+    if user_id is not None:
+        watch_later_ret = watch_later_repo.get_ids(WatchLaterFilterOption(user_id=user_id, video_id=obj.id), WatchLaterSortOption(), WatchLaterPageOption())
+        if watch_later_ret.is_err:
+            return Result.err(watch_later_ret.err_value)
+
+        watch_later_ids = watch_later_ret.ok_value
+        is_watch_later = len(watch_later_ids) > 0
+
+    media_user_ret = get_media_user_data(is_like, is_watch_later, obj.channel.id, user_id)
     if media_user_ret.is_err:
         return Result.err(media_user_ret.err_value)
 
@@ -888,7 +899,7 @@ def get_audio_detail(user_id: int | None, ulid: str, is_published: bool = True) 
 
         is_like = like_ret.ok_value
 
-    media_user_ret = get_media_user_data(is_like, obj.channel.id, user_id)
+    media_user_ret = get_media_user_data(is_like, False, obj.channel.id, user_id)
     if media_user_ret.is_err:
         return Result.err(media_user_ret.err_value)
 
@@ -1050,7 +1061,7 @@ def get_blog_detail(user_id: int | None, ulid: str, is_published: bool = True) -
 
         is_like = like_ret.ok_value
 
-    media_user_ret = get_media_user_data(is_like, obj.channel.id, user_id)
+    media_user_ret = get_media_user_data(is_like, False, obj.channel.id, user_id)
     if media_user_ret.is_err:
         return Result.err(media_user_ret.err_value)
 
@@ -1135,7 +1146,7 @@ def get_comic_detail(user_id: int | None, ulid: str, is_published: bool = True) 
 
         is_like = like_ret.ok_value
 
-    media_user_ret = get_media_user_data(is_like, obj.channel.id, user_id)
+    media_user_ret = get_media_user_data(is_like, False, obj.channel.id, user_id)
     if media_user_ret.is_err:
         return Result.err(media_user_ret.err_value)
 
@@ -1220,7 +1231,7 @@ def get_picture_detail(user_id: int | None, ulid: str, is_published: bool = True
 
         is_like = like_ret.ok_value
 
-    media_user_ret = get_media_user_data(is_like, obj.channel.id, user_id)
+    media_user_ret = get_media_user_data(is_like, False, obj.channel.id, user_id)
     if media_user_ret.is_err:
         return Result.err(media_user_ret.err_value)
 
@@ -1321,7 +1332,7 @@ def get_chat_detail(user_id: int | None, ulid: str, is_published: bool = True) -
 
         is_like = like_ret.ok_value
 
-    media_user_ret = get_media_user_data(is_like, obj.channel.id, user_id)
+    media_user_ret = get_media_user_data(is_like, False, obj.channel.id, user_id)
     if media_user_ret.is_err:
         return Result.err(media_user_ret.err_value)
 

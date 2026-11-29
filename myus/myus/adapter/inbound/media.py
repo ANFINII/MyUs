@@ -1207,7 +1207,7 @@ def convert_category(obj: CategoryData) -> CategoryOut:
 
 
 def convert_media_user(obj: MediaUserDTO) -> MediaUserOut:
-    return MediaUserOut(is_like=obj.is_like, is_subscribe=obj.is_subscribe)
+    return MediaUserOut(is_like=obj.is_like, is_subscribe=obj.is_subscribe, is_watch_later=obj.is_watch_later)
 
 
 def convert_hashtags(objs: list[HashtagData]) -> list[HashtagOut]:

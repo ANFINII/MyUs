@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Channel, SubscribeOut } from 'types/internal/channel'
 import { Comment, CommnetIn } from 'types/internal/comment'
 import { Hashtag } from 'types/internal/hashtag'
-import { MediaUser } from 'types/internal/media/output'
+import { MediaUser, WatchLaterOut } from 'types/internal/media/output'
 import { LikeMediaIn } from 'types/internal/user'
 import { postComment } from 'api/internal/comment'
 import { postLikeMedia } from 'api/internal/user'
@@ -23,6 +23,7 @@ import Divide from 'components/parts/Divide'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import SubscribeButton from 'components/widgets/Button/Subscribe'
+import WatchLaterButton from 'components/widgets/Button/WatchLater'
 import CommentContent from 'components/widgets/Comment/Content'
 import CommentInput from 'components/widgets/Comment/Input'
 import MediaDescription from 'components/widgets/Media/Description'
@@ -35,6 +36,7 @@ import style from './Common.module.scss'
 export interface MediaDetailState {
   isLike: boolean
   isSubscribe: boolean
+  isWatchLater: boolean
   likeCount: number
   subscriberCount: number
   text: string
@@ -65,6 +67,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
   const initFormState = {
     isLike: mediaUser.isLike,
     isSubscribe: mediaUser.isSubscribe,
+    isWatchLater: mediaUser.isWatchLater,
     likeCount: media.likeCount,
     subscriberCount: channel.subscriberCount,
     text: '',
@@ -82,7 +85,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
   const [isCommentView, setIsCommentView] = useState<boolean>(false)
   const [formState, setFormState] = useState<MediaDetailState>(initFormState)
 
-  const { isLike, isSubscribe, likeCount, subscriberCount, text, comments, hashtags } = formState
+  const { isLike, isSubscribe, isWatchLater, likeCount, subscriberCount, text, comments, hashtags } = formState
   const isOwner = user.isActive && user.ulid === channel.owner.ulid
   const isSubscribeDisabled = !user.isActive || user.ulid === channel.owner.ulid
   const handleContentView = () => setIsContentView(!isContentView)
@@ -103,6 +106,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
   }
 
   const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, ...data }))
+  const handleWatchLater = (data: WatchLaterOut) => setFormState((prev) => ({ ...prev, ...data }))
 
   const handleMediaComment = async () => {
     handleLoading(true)
@@ -131,6 +135,11 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
           <div className={style.media_detail_aria_2}>
             <CountRead viewCount={viewCount} />
             <CountLike isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
+            {media.mediaPath === MediaPath.Video && (
+              <div className={style.watch_later}>
+                <WatchLaterButton isWatchLater={isWatchLater} disabled={!user.isActive} videoUlid={media.ulid} onWatchLater={handleWatchLater} />
+              </div>
+            )}
           </div>
 
           <Hashtags hashtags={hashtags} mediaPath={media.mediaPath} mediaUlid={media.ulid} isOwner={isOwner} onUpdate={handleHashtags} />

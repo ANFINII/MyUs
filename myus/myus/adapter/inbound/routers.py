@@ -14,6 +14,7 @@ from .relation import ManageRelationAPI, RelationAPI
 from .series import ManageSeriesAPI, SeriesAPI
 from .setting import SettingCustomAPI, SettingMypageAPI, SettingNotificationAPI, SettingProfileAPI
 from .user import UserAPI
+from .watch_later import WatchLaterAPI
 
 
 api = NinjaAPI(title="MyUs API")
@@ -48,6 +49,7 @@ api.add_router("/media/chat", ChatAPI().router, tags=["Media Chat"])
 api.add_router("/media/series", SeriesAPI().router, tags=["Media Series"])
 api.add_router("/media/relation", RelationAPI().router, tags=["Media Relation"])
 api.add_router("/media/playlist", PlaylistAPI().router, tags=["Media Playlist"])
+api.add_router("/media/watch-later", WatchLaterAPI().router, tags=["Media Watch Later"])
 api.add_router("/media/read", MediaReadAPI().router, tags=["Media Read"])
 
 api.add_router("/media/category", CategoryAPI().router, tags=["Media Category"])

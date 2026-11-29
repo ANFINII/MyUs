@@ -3,6 +3,7 @@ import cx from 'utils/functions/cx'
 import { useRouter } from 'components/hooks/useRouter'
 import ExImage from 'components/parts/ExImage'
 import IconArrow from 'components/parts/Icon/Arrow'
+import IconClock from 'components/parts/Icon/Clock'
 import IconDocument from 'components/parts/Icon/Document'
 import IconFile from 'components/parts/Icon/File'
 import IconGlobe from 'components/parts/Icon/Globe'
@@ -40,6 +41,7 @@ export default function SideMenu(props: Props): React.JSX.Element {
           <NavItem label={t('sideMenu.home')} icon={<IconHouse size="1.5em" />} className={style.item} onClick={handleClick('/')} />
           <NavItem label={t('sideMenu.follow')} icon={<IconPerson size="1.5em" type="check" />} className={style.item} onClick={handleClick('/menu/follow')} />
           <NavItem label={t('sideMenu.channel')} icon={<IconGrid size="1.5em" />} className={style.item} onClick={handleClick('/menu/channel')} />
+          <NavItem label={t('sideMenu.watchLater')} icon={<IconClock size="1.5em" />} className={style.item} onClick={handleClick('/menu/watch-later')} />
         </ul>
 
         <ul className={style.footer}>

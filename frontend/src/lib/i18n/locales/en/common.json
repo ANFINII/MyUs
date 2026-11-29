@@ -380,6 +380,7 @@
     "home": "Home",
     "follow": "Following",
     "channel": "Channels",
+    "watchLater": "Watch later",
     "overview": "Features",
     "guide": "User Guide",
     "userpolicy": "Terms of Service",
@@ -839,6 +840,12 @@
     "subscribe": "Subscribe",
     "subscribedToast": "Subscribed to the channel",
     "unsubscribedToast": "Unsubscribed from the channel"
+  },
+  "watchLater": {
+    "add": "Watch later",
+    "remove": "Remove from watch later",
+    "addedToast": "Added to watch later",
+    "removedToast": "Removed from watch later"
   },
   "follow": {
     "following": "Following",
@@ -1704,6 +1711,9 @@
     },
     "channel": {
       "count": "Subscribed channels: {{count}}"
+    },
+    "watchLater": {
+      "count": "Videos to watch later: {{count}}"
     },
     "follow": {
       "follower": "Followers",
