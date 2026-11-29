@@ -381,6 +381,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                       message={message}
                       mentionUsers={mentionUsers}
                       isDisabled={isDisabled}
+                      isAiConnected={user.isAiConnected}
                       isAsking={isAsking}
                       onThread={handleThread}
                       onChange={handleMessage}

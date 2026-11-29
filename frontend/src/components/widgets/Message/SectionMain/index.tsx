@@ -16,6 +16,7 @@ interface Props {
   message: string
   mentionUsers: MentionUser[]
   isDisabled: boolean
+  isAiConnected: boolean
   isAsking: boolean
   onThread: (message: Message) => void
   onChange: (value: string) => void
@@ -30,7 +31,7 @@ interface Props {
 }
 
 export default function SectionMain(props: Props): React.JSX.Element {
-  const { messageAreaRef, messages, focusUlid, message, mentionUsers, isDisabled, isAsking, onThread, onChange, onSubmit, onEdit, onDelete, onReaction, onVote, onPollClose, onPollCreate, onAiAsk } = props
+  const { messageAreaRef, messages, focusUlid, message, mentionUsers, isDisabled, isAiConnected, isAsking, onThread, onChange, onSubmit, onEdit, onDelete, onReaction, onVote, onPollClose, onPollCreate, onAiAsk } = props
 
   const { t } = useTranslation()
   const [isModal, setIsModal] = useState<boolean>(false)
@@ -60,7 +61,7 @@ export default function SectionMain(props: Props): React.JSX.Element {
       <footer className={style.chat_footer}>
         {isAi && <AiAsk isAsking={isAsking} onAsk={handleAiAsk} onClose={handleAi} />}
         <form onSubmit={onSubmit}>
-          <ChatEditor value={message} mentionUsers={mentionUsers} onChange={onChange} disabled={isDisabled} placeholder={isDisabled ? t('message.loginRequired') : ''} onPoll={handleModal} onAi={handleAi} />
+          <ChatEditor value={message} mentionUsers={mentionUsers} onChange={onChange} disabled={isDisabled} placeholder={isDisabled ? t('message.loginRequired') : ''} isAiDisabled={!isAiConnected} onPoll={handleModal} onAi={handleAi} />
         </form>
       </footer>
       <PollCreateModal open={isModal} onClose={handleModal} onCreate={handlePollCreate} />

@@ -64,6 +64,7 @@ class UserAPI:
             is_active=user.is_active,
             is_staff=user.is_staff,
             is_video_ad_off=plan is not None and plan.is_video_ad_off,
+            is_ai_connected=plan is not None and plan.is_ai and custom.ai_provider is not None,
         )
 
         return 200, data

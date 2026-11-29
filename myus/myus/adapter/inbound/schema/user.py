@@ -13,6 +13,7 @@ class UserOut(BaseModel):
     is_active: bool
     is_staff: bool
     is_video_ad_off: bool
+    is_ai_connected: bool
 
 
 class AuthorOut(BaseModel):

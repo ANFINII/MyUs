@@ -104,6 +104,11 @@
         background: rgb(240, 240, 240);
       }
 
+      &:disabled {
+        color: rgb(200, 200, 200);
+        background: transparent;
+      }
+
       &.recording {
         color: rgb(40, 140, 255);
       }
