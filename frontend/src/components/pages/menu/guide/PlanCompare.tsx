@@ -7,7 +7,7 @@ type FeatureKey = Exclude<Plan['features'][number]['key'], 'withAds'>
 type GroupKey = 'post' | 'advertise' | 'sale'
 
 const FEATURE_GROUPS: { key: GroupKey; features: FeatureKey[] }[] = [
-  { key: 'post', features: ['basic', 'mediaPost', 'videoUpload', 'series', 'playlist'] },
+  { key: 'post', features: ['basic', 'mediaPost', 'videoUpload', 'series', 'playlist', 'aiChat'] },
   { key: 'advertise', features: ['individualAds', 'hideGlobalAds', 'videoAdsOff'] },
   { key: 'sale', features: ['paidContent', 'paidChat', 'longHires'] },
 ]

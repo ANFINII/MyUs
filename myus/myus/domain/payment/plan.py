@@ -15,6 +15,7 @@ class Plan:
     max_video_size: int
     is_playlist: bool
     is_series: bool
+    is_ai: bool
     is_hide_global_ad: bool
     is_video_ad_off: bool
     is_paid_content: bool
@@ -32,6 +33,7 @@ PLANS = [
         max_video_size=5 * GB,
         is_playlist=False,
         is_series=False,
+        is_ai=False,
         is_hide_global_ad=False,
         is_video_ad_off=False,
         is_paid_content=False,
@@ -47,12 +49,13 @@ PLANS = [
         max_video_size=10 * GB,
         is_playlist=True,
         is_series=True,
+        is_ai=True,
         is_hide_global_ad=False,
         is_video_ad_off=False,
         is_paid_content=False,
         is_long_hires=False,
         is_high_price=False,
-        description="・シリーズ作成\n・プレイリスト作成 2つ\n・個別広告表示 1つ",
+        description="・シリーズ作成\n・チャットで AI 連携\n・プレイリスト作成 2つ\n・個別広告表示 1つ",
         max_playlist=2,
     ),
     Plan(
@@ -62,12 +65,13 @@ PLANS = [
         max_video_size=20 * GB,
         is_playlist=True,
         is_series=True,
+        is_ai=True,
         is_hide_global_ad=True,
         is_video_ad_off=True,
         is_paid_content=True,
         is_long_hires=False,
         is_high_price=False,
-        description="・シリーズ作成\n・プレイリスト作成\n・個別広告表示 2つ\n・全体広告非表示\n・動画の広告を外す\n・有料記事・オーディオの販売",
+        description="・シリーズ作成\n・チャットで AI 連携\n・プレイリスト作成\n・個別広告表示 2つ\n・全体広告非表示\n・動画の広告を外す\n・有料記事・オーディオの販売",
         max_playlist=None,
     ),
     Plan(
@@ -77,12 +81,13 @@ PLANS = [
         max_video_size=30 * GB,
         is_playlist=True,
         is_series=True,
+        is_ai=True,
         is_hide_global_ad=True,
         is_video_ad_off=True,
         is_paid_content=True,
         is_long_hires=True,
         is_high_price=True,
-        description="・シリーズ作成\n・プレイリスト作成\n・個別広告表示 3つ\n・全体広告非表示\n・動画の広告を外す\n・有料記事・オーディオの販売\n・1時間以上のハイレゾの投稿\n・有料記事と有料チャットを5万円まで販売",
+        description="・シリーズ作成\n・チャットで AI 連携\n・プレイリスト作成\n・個別広告表示 3つ\n・全体広告非表示\n・動画の広告を外す\n・有料記事・オーディオの販売\n・1時間以上のハイレゾの投稿\n・有料記事と有料チャットを5万円まで販売",
         max_playlist=None,
     ),
     Plan(
@@ -92,12 +97,13 @@ PLANS = [
         max_video_size=30 * GB,
         is_playlist=True,
         is_series=True,
+        is_ai=True,
         is_hide_global_ad=True,
         is_video_ad_off=True,
         is_paid_content=True,
         is_long_hires=True,
         is_high_price=True,
-        description="・シリーズ作成\n・プレイリスト作成\n・個別広告表示 4つ\n・全体広告非表示\n・動画の広告を外す\n・有料記事・オーディオの販売\n・1時間以上のハイレゾの投稿\n・有料記事と有料チャットを5万円まで販売",
+        description="・シリーズ作成\n・チャットで AI 連携\n・プレイリスト作成\n・個別広告表示 4つ\n・全体広告非表示\n・動画の広告を外す\n・有料記事・オーディオの販売\n・1時間以上のハイレゾの投稿\n・有料記事と有料チャットを5万円まで販売",
         max_playlist=None,
     ),
 ]

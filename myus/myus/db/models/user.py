@@ -3,7 +3,7 @@ from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
 from django.core.validators import RegexValidator
 from django.db import models
 from django.utils import timezone
-from myus.utils.constants.choice import COUNTRY_CHOICES, GENDER_CHOICES, PLAN_CHOICES, BAR_COLOR_CHOICES, PLAYER_COLOR_CHOICES
+from myus.utils.constants.choice import AI_PROVIDER_CHOICES, COUNTRY_CHOICES, GENDER_CHOICES, PLAN_CHOICES, BAR_COLOR_CHOICES, PLAYER_COLOR_CHOICES
 from myus.utils.enum.user import PlanName
 from myus.utils.functions.file import avatar_upload
 
@@ -105,11 +105,14 @@ class UserMypage(models.Model):
 
 class UserCustom(models.Model):
     """UserCustom"""
-    id           = models.BigAutoField(primary_key=True)
-    user         = models.OneToOneField(User, on_delete=models.CASCADE, related_name="custom")
-    bar_color    = models.CharField(max_length=20, choices=BAR_COLOR_CHOICES)
-    player_color = models.CharField(max_length=20, choices=PLAYER_COLOR_CHOICES)
-    is_ad_shown  = models.BooleanField()
+    id               = models.BigAutoField(primary_key=True)
+    user             = models.OneToOneField(User, on_delete=models.CASCADE, related_name="custom")
+    bar_color        = models.CharField(max_length=20, choices=BAR_COLOR_CHOICES)
+    player_color     = models.CharField(max_length=20, choices=PLAYER_COLOR_CHOICES)
+    is_ad_shown      = models.BooleanField()
+    ai_provider      = models.CharField(max_length=20, choices=AI_PROVIDER_CHOICES, blank=True, default="")
+    ai_encrypted_key = models.TextField(blank=True, default="")
+    ai_key_suffix    = models.CharField(max_length=4, blank=True, default="")
 
     class Meta:
         db_table = "user_custom"

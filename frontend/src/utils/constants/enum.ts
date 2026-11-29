@@ -25,6 +25,12 @@ export enum GenderType {
   Secret = 'Secret',
 }
 
+export enum AiProvider {
+  Gemini = 'Gemini',
+  OpenAI = 'OpenAI',
+  Claude = 'Claude',
+}
+
 export enum BarColor {
   Default = 'Default',
   Cyan = 'Cyan',

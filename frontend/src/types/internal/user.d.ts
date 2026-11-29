@@ -1,4 +1,4 @@
-import { BarColor, Country, GenderType, MediaType, NotificationObjectType, NotificationType, PlayerColor } from 'utils/constants/enum'
+import { AiProvider, BarColor, Country, GenderType, MediaType, NotificationObjectType, NotificationType, PlayerColor } from 'utils/constants/enum'
 
 export interface UserMe {
   avatar: string
@@ -165,6 +165,13 @@ export interface UserCustomOut {
   barColor: BarColor
   playerColor: PlayerColor
   isAdShown: boolean
+  aiProvider?: AiProvider
+  aiKeySuffix: string
+}
+
+export interface UserCustomAiIn {
+  provider: AiProvider
+  apiKey: string
 }
 
 export interface UserNotification {

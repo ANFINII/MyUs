@@ -33,6 +33,7 @@ export const apiUserpageAd = (ulid: string) => base + `/user/userpage/${ulid}/ad
 export const apiSettingProfile = base + '/setting/profile'
 export const apiSettingMypage = base + '/setting/mypage'
 export const apiSettingCustom = base + '/setting/custom'
+export const apiSettingCustomAi = base + '/setting/custom/ai'
 export const apiSettingNotification = base + '/setting/notification'
 
 // Payment

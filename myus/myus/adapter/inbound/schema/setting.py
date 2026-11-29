@@ -1,6 +1,7 @@
 from datetime import datetime
 from typing import Annotated
 from pydantic import BaseModel, Field
+from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.i18n import Country
 from myus.utils.enum.user import GenderType, BarColor, PlayerColor
 
@@ -33,6 +34,11 @@ class SettingCustomIn(BaseModel):
     bar_color: BarColor
     player_color: PlayerColor
     is_ad_shown: bool
+
+
+class SettingCustomAiIn(BaseModel):
+    provider: AiProvider
+    api_key: Annotated[str, Field(max_length=500)]
 
 
 class SettingNotificationIn(BaseModel):
@@ -86,6 +92,8 @@ class SettingCustomOut(BaseModel):
     bar_color: BarColor
     player_color: PlayerColor
     is_ad_shown: bool
+    ai_provider: AiProvider | None
+    ai_key_suffix: str
 
 
 class SettingNotificationOut(BaseModel):

@@ -43,6 +43,9 @@ export default function SettingCustom(props: Props): React.JSX.Element {
         <TableRow isIndent label={t('setting.custom.playerColor')}>
           <ColorSelect options={playerColorOptions} value={userCustom.playerColor} disable className={style.color_select} />
         </TableRow>
+        <TableRow isIndent label={t('setting.custom.ai')}>
+          {userCustom.aiProvider ? t('setting.custom.aiConnected', { provider: userCustom.aiProvider, suffix: userCustom.aiKeySuffix }) : t('setting.custom.aiNotConnected')}
+        </TableRow>
       </Table>
     </Main>
   )

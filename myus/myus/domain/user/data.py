@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from datetime import date, datetime
+from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.i18n import Country
 from myus.utils.enum.user import BarColor, PlayerColor
 
@@ -57,6 +58,9 @@ class UserCustomData:
     bar_color: BarColor
     player_color: PlayerColor
     is_ad_shown: bool
+    ai_provider: AiProvider | None
+    ai_encrypted_key: str
+    ai_key_suffix: str
 
 
 @dataclass(frozen=True, slots=True)
