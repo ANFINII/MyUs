@@ -16,12 +16,21 @@ export const toParts = (date: Date, isTime: boolean): Parts => ({
 
 export const partsDate = (p: Parts): Date | undefined => (p.day > daysInMonth(p.year, p.month) ? undefined : new Date(p.year, p.month - 1, p.day, p.hour, p.minute))
 
-export const dateBounds = (mode: DateMode, isTime: boolean): Bounds => {
+export const fromValue = (value: Date, isTime: boolean): Date => {
+  const date = new Date(value)
+  return isTime ? date : new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate())
+}
+
+export const toValue = (date: Date, isTime: boolean): Date => (isTime ? date : new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate())))
+
+export const dateBounds = (mode: DateMode, isTime: boolean, maxDate?: Date): Bounds => {
   const now = new Date()
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+  const limit = maxDate && fromValue(maxDate, isTime)
   if (mode === 'past') return { min: new Date(now.getFullYear() - PAST_YEARS, 0, 1), max: isTime ? now : today }
   const step = MINUTE_STEP * 60000
-  return { min: isTime ? new Date(Math.ceil(now.getTime() / step) * step) : today, max: new Date(now.getFullYear() + FUTURE_YEARS, 11, 31, 23, 60 - MINUTE_STEP) }
+  const max = new Date(now.getFullYear() + FUTURE_YEARS, 11, 31, 23, 60 - MINUTE_STEP)
+  return { min: isTime ? new Date(Math.ceil(now.getTime() / step) * step) : today, max: limit && limit < max ? limit : max }
 }
 
 export const clampDate = (date: Date, bounds: Bounds): Date => {

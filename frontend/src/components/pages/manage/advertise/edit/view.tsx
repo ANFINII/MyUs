@@ -10,7 +10,6 @@ import { getPaymentAdPrice, postPaymentAdCancel, postPaymentAdCheckout } from 'a
 import { AdFormat, AdStatus, AdType, Fetch, FetchError, Region } from 'utils/constants/enum'
 import { adFormat, adRefund, isAdVideoLong } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
-import { dateLocal, toDate } from 'utils/functions/datetime'
 import { videoDuration } from 'utils/functions/file'
 import { formatPrice } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
@@ -20,7 +19,7 @@ import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
-import DatePicker from 'components/parts/Input/DatePicker'
+import DateSelect from 'components/parts/Input/DateSelect'
 import InputFile from 'components/parts/Input/File'
 import Textarea from 'components/parts/Input/Textarea'
 import ToggleCard from 'components/parts/Input/ToggleCard'
@@ -60,7 +59,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleEndsOn = (endsOn: string) => setValues({ ...values, endsOn: toDate(endsOn) })
+  const handleEndsOn = (endsOn: Date) => setValues({ ...values, endsOn })
   const handleImage = (file: File) => setValues({ ...values, image: file })
 
   const handlePrice = async (format: AdFormat, regions: Region[]) => {
@@ -171,7 +170,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
               />
             </>
           ) : (
-            <DatePicker label={t('manage.form.displayPeriod')} name="endsOn" value={values.endsOn ? dateLocal(values.endsOn) : ''} required error={error} onChange={handleEndsOn} />
+            <DateSelect label={t('manage.form.displayPeriod')} value={values.endsOn} mode="future" error={error} required onChange={handleEndsOn} />
           )}
         </VStack>
       </form>

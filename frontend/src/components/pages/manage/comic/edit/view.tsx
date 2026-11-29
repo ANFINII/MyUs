@@ -9,7 +9,7 @@ import { PaymentSellerOut } from 'types/internal/payment'
 import { putManageComic } from 'api/internal/manage/update'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
-import { dateLocal, datetimeLocal, toDate } from 'utils/functions/datetime'
+import { toDate } from 'utils/functions/datetime'
 import { previewUrl } from 'utils/functions/file'
 import { paidPagesError } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
@@ -19,7 +19,7 @@ import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
-import DatePicker from 'components/parts/Input/DatePicker'
+import DateSelect from 'components/parts/Input/DateSelect'
 import InputFile from 'components/parts/Input/File'
 import SelectBox from 'components/parts/Input/SelectBox'
 import Textarea from 'components/parts/Input/Textarea'
@@ -69,7 +69,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleFreePages = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, freePages: Number(e.target.value) })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: toDate(publishedAt) })
+  const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
 
   const handleModal = () => {
     if (isModal) {
@@ -115,15 +115,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
-          <DatePicker
-            label={t('manage.form.publishedAt')}
-            name="publishedAt"
-            value={datetimeLocal(values.publishedAt)}
-            onChange={handlePublishedAt}
-            minDate={dateLocal()}
-            disabled={!isPublishedAtEdit}
-            isTime
-          />
+          <DateSelect label={t('manage.form.publishedAt')} value={values.publishedAt} mode="future" disabled={!isPublishedAtEdit} isTime onChange={handlePublishedAt} />
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={data.channel.ulid} options={channelOptions} disabled />
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} value={values.title} required error={error} onChange={handleInput} />

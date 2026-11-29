@@ -8,7 +8,7 @@ import { postVideoCreate } from 'api/internal/manage/create'
 import { uploadVideo } from 'api/internal/manage/upload'
 import { FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
-import { dateLocal, datetimeHour, datetimeLocal, toDate } from 'utils/functions/datetime'
+import { datetimeHour } from 'utils/functions/datetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
@@ -17,7 +17,7 @@ import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
-import DatePicker from 'components/parts/Input/DatePicker'
+import DateSelect from 'components/parts/Input/DateSelect'
 import InputFile from 'components/parts/Input/File'
 import SelectBox from 'components/parts/Input/SelectBox'
 import Textarea from 'components/parts/Input/Textarea'
@@ -58,7 +58,7 @@ export default function VideoCreate(props: Props): React.JSX.Element {
   const handleFile = (file: File) => setValues({ ...values, image: file })
   const handleMovie = (file: File) => setVideo(file)
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
-  const handlePublishedAt = (publishedAt: string) => setValues({ ...values, publishedAt: toDate(publishedAt) })
+  const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
   const handleAdShown = () => setValues({ ...values, isAdShown: !values.isAdShown })
 
   const handleForm = async () => {
@@ -94,7 +94,7 @@ export default function VideoCreate(props: Props): React.JSX.Element {
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
-          <DatePicker label={t('manage.form.publishedAt')} name="publishedAt" value={datetimeLocal(values.publishedAt)} onChange={handlePublishedAt} minDate={dateLocal()} isTime />
+          <DateSelect label={t('manage.form.publishedAt')} value={values.publishedAt} mode="future" isTime onChange={handlePublishedAt} />
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={values.channelUlid} options={channelOptions} onChange={handleSelect} />
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} required error={error} onChange={handleInput} />
