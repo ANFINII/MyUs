@@ -188,6 +188,13 @@ export const normalizeAiBlocks = (html: string, label: string): string => {
   return doc.body.innerHTML
 }
 
+export const markSelfMentions = (html: string, ulid: string): string => {
+  if (!ulid || !html.includes('data-type="mention"')) return html
+  const doc = new DOMParser().parseFromString(html, 'text/html')
+  doc.querySelectorAll(`span[data-type="mention"][data-id="${ulid}"]`).forEach((span) => span.setAttribute('data-self', ''))
+  return doc.body.innerHTML
+}
+
 export const messageText = (html: string): string => new DOMParser().parseFromString(html, 'text/html').body.textContent ?? ''
 
 export const messageFirstLine = (html: string): string => {

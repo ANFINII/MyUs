@@ -1,38 +1,79 @@
 .mention_list {
-  max-height: 180px;
-  margin: 0;
-  padding: 5px;
-  list-style: none;
-  border-bottom: 1px solid rgb(230, 230, 230);
-  overflow-y: auto;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  width: min(320px, 100%);
+  padding: 6px;
+  border: 1px solid rgb(230, 232, 238);
+  border-radius: 8px;
+  box-shadow: 0 8px 25px -8px rgba(20, 30, 60, 0.3);
+  background: rgb(255, 255, 255);
+  z-index: 10;
+
+  .head {
+    padding: 4px 8px 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: rgb(110, 115, 125);
+  }
+
+  .items {
+    max-height: 240px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-y: auto;
+  }
 
   .item {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     width: 100%;
-    padding: 5px 10px;
+    padding: 5px 8px;
     font-size: 14px;
     text-align: left;
-    color: rgb(50, 50, 50);
+    color: rgb(40, 45, 55);
     border: none;
     border-radius: 5px;
     background: none;
     cursor: pointer;
 
-    &:hover {
-      background: rgb(245, 245, 245);
-    }
-
     &.active {
-      background: rgb(235, 245, 255);
+      color: rgb(255, 255, 255);
+      background: rgb(20, 100, 165);
+
+      .sub {
+        color: rgba(255, 255, 255, 0.8);
+      }
     }
   }
 
+  .avatar {
+    flex-shrink: 0;
+    border-radius: 4px;
+  }
+
   .name {
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+
+  .sub {
     min-width: 0;
+    font-size: 12px;
     text-overflow: ellipsis;
     white-space: nowrap;
+    color: rgb(110, 115, 125);
     overflow: hidden;
+  }
+
+  .foot {
+    padding: 6px 8px 2px;
+    margin-top: 4px;
+    font-size: 11px;
+    color: rgb(110, 115, 125);
+    border-top: 1px solid rgb(230, 232, 238);
   }
 }

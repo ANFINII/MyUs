@@ -930,6 +930,12 @@
       "close": "Close",
       "label": "AI answer · edit freely",
       "postedLabel": "AI answer"
+    },
+    "mention": {
+      "title": "Members",
+      "owner": "Chat owner",
+      "member": "Posted in this chat",
+      "hint": "↑ ↓ to select · Enter to choose · Esc to close"
     }
   },
   "modal": {

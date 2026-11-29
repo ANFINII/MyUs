@@ -52,6 +52,7 @@ export interface MentionUser {
   ulid: string
   nickname: string
   avatar: string
+  isOwner: boolean
 }
 
 export interface MessagePollCreateIn {

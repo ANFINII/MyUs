@@ -136,8 +136,8 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const isSaleClosed = !!saleEndsOn && dateLocal(saleEndsOn) < dateLocal()
   const isSubscribeDisabled = !user.isActive || user.ulid === detail.channel.owner.ulid
   const headerDetail = { ...detail, likeCount, joinedCount, threadCount, hashtags, mediaUser: { ...detail.mediaUser, isLike, isSubscribe } }
-  const owner: MentionUser = detail.channel.owner
-  const authors = [...messages, ...Object.values(replies).flat()].map((m): MentionUser => ({ ulid: m.author.ulid, nickname: m.author.nickname, avatar: m.author.avatar }))
+  const owner: MentionUser = { ...detail.channel.owner, isOwner: true }
+  const authors = [...messages, ...Object.values(replies).flat()].map((m): MentionUser => ({ ulid: m.author.ulid, nickname: m.author.nickname, avatar: m.author.avatar, isOwner: m.author.ulid === owner.ulid }))
   const mentionUsers = [...new Map([owner, ...authors].map((u) => [u.ulid, u])).values()].filter((u) => u.ulid !== user.ulid)
 
   const isNewAuthor = (prev: ChatDetailState, authorUlid: string): boolean => {

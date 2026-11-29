@@ -4,7 +4,7 @@ import { Message, MessageReply } from 'types/internal/message'
 import { ReactionEmoji } from 'utils/constants/enum'
 import { reactionEmojiMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
-import { bottomSpace, messageElementId, messageText, removeMessageLinks, topSpace } from 'utils/functions/media/chat'
+import { bottomSpace, markSelfMentions, messageElementId, messageText, removeMessageLinks, topSpace } from 'utils/functions/media/chat'
 import { sanitizeHtml } from 'utils/functions/sanitize'
 import { useClickOutside } from 'components/hooks/useClickOutside'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -177,7 +177,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
             <ChatEditor value={editText} onChange={setEditText} onCancel={handleEditCancel} onSave={handleEditSubmit} />
           </div>
         ) : (
-          messageText(text).trim().length > 0 && <div className={style.message_text} onClick={handleLinkClick} dangerouslySetInnerHTML={{ __html: sanitizeHtml(text) }} />
+          messageText(text).trim().length > 0 && <div className={style.message_text} onClick={handleLinkClick} dangerouslySetInnerHTML={{ __html: sanitizeHtml(markSelfMentions(text, user.ulid)) }} />
         )}
         {!isEdit && message.poll && (
           <MessagePoll
