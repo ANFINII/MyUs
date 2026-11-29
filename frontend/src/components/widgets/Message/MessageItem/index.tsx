@@ -14,7 +14,6 @@ import { useUser } from 'components/hooks/useUser'
 import ActionButton from 'components/parts/Action/Button'
 import Avatar from 'components/parts/Avatar'
 import AvatarLink from 'components/parts/Avatar/Link'
-import IconAi from 'components/parts/Icon/Ai'
 import IconChat from 'components/parts/Icon/Chat'
 import IconCopy from 'components/parts/Icon/Copy'
 import IconEdit from 'components/parts/Icon/Edit'
@@ -164,12 +163,6 @@ export default function MessageItem(props: Props): React.JSX.Element {
         <div className={style.message_meta}>
           <p>{message.author.nickname}</p>
           <time>{formatTime(message.createdAt)}</time>
-          {message.isAi && (
-            <span className={style.message_ai}>
-              <IconAi size="10" />
-              {t('message.ai.badge')}
-            </span>
-          )}
         </div>
         {isEdit ? (
           <div className={style.message_edit}>

@@ -907,18 +907,12 @@
     },
     "ai": {
       "ask": "AI に聞く",
-      "placeholder": "例: この話題を3行でまとめて",
+      "placeholder": "聞きたいことを入れる。Cmd + Enter で聞く",
       "submit": "聞く",
       "asking": "考えています",
       "close": "閉じる",
       "label": "AI の返答・自由に直せます",
-      "postedLabel": "AI の返答",
-      "badge": "AI",
-      "quick": {
-        "summary": "この話題を3行でまとめて",
-        "reply": "感想を返信の形にして",
-        "topic": "次に話すとよい話題を出して"
-      }
+      "postedLabel": "AI の返答"
     }
   },
   "modal": {
