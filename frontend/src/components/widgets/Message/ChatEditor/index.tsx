@@ -249,48 +249,50 @@ export default function ChatEditor(props: Props): React.JSX.Element {
   const isEmpty = value.replace(/<[^>]*>/g, '').trim().length === 0
 
   return (
-    <div className={cx(style.editor, disabled && style.disabled)}>
-      {editor && (
-        <>
-          <Toolbar editor={editor} toolbarConfig={toolbarConfig} />
-          {mention && mention.users.length > 0 && <MentionList users={mention.users} index={mention.index} onSelect={mention.onSelect} />}
-          <EditorContent editor={editor} />
-        </>
-      )}
-      {links.length > 0 && (
-        <div className={style.links} onClick={handleLinkClick}>
-          {links.map((l) => (
-            <div key={l.href} className={style.link}>
-              <MessageLink href={l.href} link={l.link} />
-              <ButtonClose title={t('action.delete')} size="s" className={style.link_close} onClick={() => handleLinkRemove(l.href)} />
-            </div>
-          ))}
+    <div className={style.box}>
+      {mention && mention.users.length > 0 && <MentionList users={mention.users} index={mention.index} onSelect={mention.onSelect} />}
+      <div className={cx(style.editor, disabled && style.disabled)}>
+        {editor && (
+          <>
+            <Toolbar editor={editor} toolbarConfig={toolbarConfig} />
+            <EditorContent editor={editor} />
+          </>
+        )}
+        {links.length > 0 && (
+          <div className={style.links} onClick={handleLinkClick}>
+            {links.map((l) => (
+              <div key={l.href} className={style.link}>
+                <MessageLink href={l.href} link={l.link} />
+                <ButtonClose title={t('action.delete')} size="s" className={style.link_close} onClick={() => handleLinkRemove(l.href)} />
+              </div>
+            ))}
+          </div>
+        )}
+        <div className={style.actions}>
+          {isSupported && (
+            <button type="button" className={cx(style.action_button, isRecording && style.recording, isSpeaking && style.speaking)} onClick={handleToggle}>
+              <IconMic size="16" />
+            </button>
+          )}
+          {onAi && !disabled && (
+            <button type="button" className={style.action_button} title={isAiDisabled ? t('error.aiNotConnected') : t('message.ai.ask')} disabled={isAiDisabled} onClick={onAi}>
+              <IconAi size="18" />
+            </button>
+          )}
+          {onPoll && !disabled && (
+            <button type="button" className={style.action_button} title={t('message.poll.create')} onClick={onPoll}>
+              <IconPoll size="16" />
+            </button>
+          )}
+          {onCancel && onSave ? (
+            <HStack gap="2" className={style.edit_actions}>
+              <Button name={t('action.cancel')} color="white" size="s" onClick={onCancel} />
+              <Button name={t('action.save')} color="blue" size="s" onClick={onSave} disabled={isEmpty} />
+            </HStack>
+          ) : (
+            <SendButton disabled={disabled || isEmpty} />
+          )}
         </div>
-      )}
-      <div className={style.actions}>
-        {isSupported && (
-          <button type="button" className={cx(style.action_button, isRecording && style.recording, isSpeaking && style.speaking)} onClick={handleToggle}>
-            <IconMic size="16" />
-          </button>
-        )}
-        {onAi && !disabled && (
-          <button type="button" className={style.action_button} title={isAiDisabled ? t('error.aiNotConnected') : t('message.ai.ask')} disabled={isAiDisabled} onClick={onAi}>
-            <IconAi size="18" />
-          </button>
-        )}
-        {onPoll && !disabled && (
-          <button type="button" className={style.action_button} title={t('message.poll.create')} onClick={onPoll}>
-            <IconPoll size="16" />
-          </button>
-        )}
-        {onCancel && onSave ? (
-          <HStack gap="2" className={style.edit_actions}>
-            <Button name={t('action.cancel')} color="white" size="s" onClick={onCancel} />
-            <Button name={t('action.save')} color="blue" size="s" onClick={onSave} disabled={isEmpty} />
-          </HStack>
-        ) : (
-          <SendButton disabled={disabled || isEmpty} />
-        )}
       </div>
     </div>
   )

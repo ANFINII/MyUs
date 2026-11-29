@@ -1,5 +1,10 @@
 @use 'styles/mixin/tiptap';
 
+.box {
+  position: relative;
+  min-width: 0;
+}
+
 .editor {
   min-width: 0;
   border: 1px solid rgb(200, 200, 200);

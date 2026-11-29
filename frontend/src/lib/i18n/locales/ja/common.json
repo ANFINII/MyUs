@@ -913,6 +913,12 @@
       "close": "閉じる",
       "label": "AI の返答・自由に直せます",
       "postedLabel": "AI の返答"
+    },
+    "mention": {
+      "title": "メンバー",
+      "owner": "チャットの投稿者",
+      "member": "このチャットに書き込みました",
+      "hint": "↑ ↓ で選ぶ・Enter で決める・Esc で閉じる"
     }
   },
   "modal": {
