@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
+from datetime import datetime
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
@@ -22,6 +23,7 @@ class FilterOption:
     enabled_types: tuple[NotificationTypeNo, ...] = ()
     confirmed_user_id: int = 0
     exclude_user_id: int = 0
+    created_after: datetime | None = None
 
 
 @dataclass(frozen=True, slots=True)
