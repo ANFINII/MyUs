@@ -151,8 +151,8 @@
 
   .message_action {
     position: absolute;
-    top: 4px;
-    right: 8px;
+    top: 0;
+    right: 15px;
     display: flex;
     align-items: center;
     gap: 5px;
@@ -162,7 +162,9 @@
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     background: rgb(255, 255, 255);
     opacity: 0;
+    transform: translateY(-50%);
     transition: opacity 0.1s;
+    z-index: 5;
 
     button {
       border-radius: 5px;
