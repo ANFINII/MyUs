@@ -371,7 +371,7 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
   - 購入した人がいるときは、販売をやめることも、販売の締め切りを早めることも、チャットを削除することもできない。`error.saleStopPurchased`・`error.salePeriodShortened`・`error.deletePurchased`
   - 購入した人がいるときは、期間は延ばすことしかできない。早める・外す・期間の無いチャットに付けるのは `error.periodShortened`。期間の無いチャットの購入は買ってから30日なので、延長は無い
   - 期間を延ばすと、前の期間の終わりを期限にしている購入の `expires_at` を、新しい期間の終わりまで延ばす。チャットの保存と同じトランザクションで行う `extend_chat_purchase_data`。延びた人には、投稿者から通知 `Extend` を送る。通知設定はチャットの通知 `is_chat` に従う
-  - 参加できる期限が3日以内に切れる人には、投稿者から通知 `Expire` を送る。worker の `notify_chat_expiring` が1時間ごとに探す。docker-compose では `myus_notifier` で動かす。同じチャットをもっと先の期限で買い直した人には送らず、3日以内に同じ通知を送っていれば送り直さない。通知設定はチャットの通知 `is_chat` に従う
+  - 参加できる期限が3日以内に切れる人には、投稿者から通知 `Expire` を送る。`notify_chat_expiring` が1日2回探す。docker-compose では `myus_notifier` が12時間ごとに回し、本番は EC2 のタイマーが1日2回起動する。同じチャットをもっと先の期限で買い直した人には送らず、3日以内に同じ通知を送っていれば送り直さない。通知設定はチャットの通知 `is_chat` に従う
   - 参加できるのは、期限内の購入がある人と投稿者だけ。判定は `get_chat_joinable_data`。読む・書き込む・WebSocket でつなぐのすべてで確かめる
     - 詳細 `GET /media/chat/{ulid}` は、`product`・`is_purchased`・`sale_ends_on` と、買った人には参加できる期限 `expires_at` を返す。期限はチャットの詳細の欄に出す。参加できない人には、題名・説明など外側だけ返し、`messages` を空にする
     - スレッドの返信 `GET /message/{message_ulid}`・メッセージの作成・編集は、参加できない人には `error.chatNotPurchased` を返す。自分のメッセージの削除は、期限が切れてもできる

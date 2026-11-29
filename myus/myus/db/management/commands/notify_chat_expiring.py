@@ -8,7 +8,7 @@ class Command(BaseCommand):
     help = "有料チャットの参加できる期限が3日以内に切れる人に通知を送る。--once が無ければ繰り返す（worker）"
 
     def add_arguments(self, parser):
-        parser.add_argument("--interval", type=int, default=3600, help="繰り返すときの間隔（秒）")
+        parser.add_argument("--interval", type=int, default=43200, help="繰り返すときの間隔（秒）")
         parser.add_argument("--once", action="store_true", help="1回だけ処理して終わる")
 
     def handle(self, *args, **options):
