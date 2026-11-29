@@ -8,7 +8,7 @@ from ..enum.payment import PaymentStatus, ProductType
 def ai_model(provider: AiProvider) -> str:
     match provider:
         case AiProvider.GEMINI:
-            return "gemini-2.5-flash"
+            return "gemini-flash-lite-latest"
         case AiProvider.OPENAI:
             return "gpt-4o-mini"
         case AiProvider.CLAUDE:

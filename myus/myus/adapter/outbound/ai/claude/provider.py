@@ -45,7 +45,7 @@ class ClaudeProvider(AiInterface):
             log.error("network error", exc=e)
             return Result.err(FatalError("network error"))
         except anthropic.APIStatusError as e:
-            log.error("api error", status=e.status_code)
+            log.error("api error", status=e.status_code, message=e.message[:200])
             return Result.err(FatalError(f"api error: {e.status_code}"))
 
         if response.stop_reason == "refusal":
