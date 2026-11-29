@@ -165,6 +165,7 @@
     transform: translateY(-50%);
     transition: opacity 0.1s;
     z-index: 5;
+    pointer-events: none;
 
     button {
       border-radius: 5px;
@@ -237,11 +238,13 @@
 
     &.visible {
       opacity: 1;
+      pointer-events: auto;
     }
   }
 
   &:hover .message_action {
     opacity: 1;
+    pointer-events: auto;
   }
 }
 
