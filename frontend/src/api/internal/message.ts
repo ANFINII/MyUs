@@ -4,6 +4,8 @@ import { Message, MessageLink, MessageCreateIn, MessageUpdateIn, MessageReaction
 import { apiMessages, apiMessageLinks, apiMessageAi, apiMessage, apiMessageReaction, apiMessagePollVote, apiMessagePollClose } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
+const AI_TIMEOUT_MS = 90000
+
 export const postMessage = async (request: MessageCreateIn): Promise<ApiOut<Message>> => {
   return await apiOut(apiClient('json').post(apiMessages, camelSnake({ ...request, poll: request.poll ? { ...request.poll, endsAt: request.poll.endsAt ?? null } : null })))
 }
@@ -37,5 +39,5 @@ export const postMessagePollClose = async (ulid: string): Promise<ApiOut<Message
 }
 
 export const postMessageAi = async (request: MessageAiIn): Promise<ApiOut<MessageAiOut>> => {
-  return await apiOut(apiClient('json').post(apiMessageAi, camelSnake(request)))
+  return await apiOut(apiClient('json', AI_TIMEOUT_MS).post(apiMessageAi, camelSnake(request)))
 }
