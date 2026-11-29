@@ -265,7 +265,7 @@ export default function ChatEditor(props: Props): React.JSX.Element {
         )}
         {onAi && !disabled && (
           <button type="button" className={style.action_button} title={t('message.ai.ask')} onClick={onAi}>
-            <IconAi size="16" />
+            <IconAi size="18" />
           </button>
         )}
         {onPoll && !disabled && (
