@@ -4,7 +4,7 @@ import cx from 'utils/functions/cx'
 import { useClickOutside } from 'components/hooks/useClickOutside'
 import IconCalendar from 'components/parts/Icon/Calendar'
 import style from './DateSelect.module.scss'
-import { pad, range, toParts, partsDate, dateBounds, clampDate, initialDate, isAllowed, clipArea } from './func'
+import { pad, range, fromValue, toValue, toParts, partsDate, dateBounds, clampDate, initialDate, isAllowed, clipArea } from './func'
 
 export const PAST_YEARS = 120
 export const FUTURE_YEARS = 5
@@ -31,12 +31,13 @@ interface Props {
   required?: boolean
   disabled?: boolean
   isTime?: boolean
+  maxDate?: Date
   onChange?: (date: Date) => void
   onClear?: () => void
 }
 
 export default function DateSelect(props: Props): React.JSX.Element {
-  const { label, value, mode, placeholder, error, className, required = false, disabled = false, isTime = false, onChange, onClear } = props
+  const { label, value, mode, placeholder, error, className, required = false, disabled = false, isTime = false, maxDate, onChange, onClear } = props
 
   const { t, i18n } = useTranslation()
   const locale = i18n.language
@@ -44,11 +45,11 @@ export default function DateSelect(props: Props): React.JSX.Element {
   const popupRef = useRef<HTMLDivElement>(null)
   const [isOpen, setIsOpen] = useState<boolean>(false)
   const [isUp, setIsUp] = useState<boolean>(false)
-  const [parts, setParts] = useState<Parts>(toParts(value ?? initialDate(mode, isTime), isTime))
+  const [parts, setParts] = useState<Parts>(toParts(value ? fromValue(value, isTime) : initialDate(mode, isTime), isTime))
 
   useClickOutside({ actionRef: popupRef, triggerRef: fieldRef, isActive: isOpen, onClick: () => setIsOpen(false) })
 
-  const bounds = dateBounds(mode, isTime)
+  const bounds = dateBounds(mode, isTime, maxDate)
   const selected = partsDate(parts)
   const isError = !!error || (error === '' && required && !value)
   const years = range(bounds.min.getFullYear(), bounds.max.getFullYear())
@@ -103,7 +104,7 @@ export default function DateSelect(props: Props): React.JSX.Element {
   }
 
   const handleToggle = () => {
-    if (!isOpen) setParts(toParts(clampDate(value ?? initialDate(mode, isTime), bounds), isTime))
+    if (!isOpen) setParts(toParts(clampDate(value ? fromValue(value, isTime) : initialDate(mode, isTime), bounds), isTime))
     setIsOpen(!isOpen)
   }
 
@@ -115,7 +116,7 @@ export default function DateSelect(props: Props): React.JSX.Element {
 
   const handleDecide = () => {
     if (!selected) return
-    onChange?.(selected)
+    onChange?.(toValue(selected, isTime))
     setIsOpen(false)
   }
 
@@ -149,7 +150,7 @@ export default function DateSelect(props: Props): React.JSX.Element {
       )}
       <div ref={fieldRef} className={style.field}>
         <button id={label} type="button" disabled={disabled} onClick={handleToggle} className={cx(style.input, !value && style.placeholder, isOpen && style.active, isError && style.error)}>
-          {value ? formatDate(value) : (placeholder ?? t(isTime ? 'input.datetime' : 'input.date'))}
+          {value ? formatDate(fromValue(value, isTime)) : (placeholder ?? t(isTime ? 'input.datetime' : 'input.date'))}
         </button>
         <IconCalendar size="16" className={style.icon} />
         {isOpen && (
