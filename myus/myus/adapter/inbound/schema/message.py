@@ -1,6 +1,7 @@
 from datetime import datetime
 from typing import Annotated
 from pydantic import BaseModel, Field
+from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.message import ReactionEmoji
 from .user import AuthorOut
 
@@ -25,6 +26,8 @@ class MessageAiIn(BaseModel):
 
 
 class MessageAiOut(BaseModel):
+    provider: AiProvider
+    model: str
     text: str
 
 

@@ -316,9 +316,9 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   }
 
   const handleAiAsk = async (question: string): Promise<boolean> => {
-    const text = await askAi(detail.ulid, question)
-    if (!text) return false
-    setFormState((prev) => ({ ...prev, message: prev.message + aiBlockHtml(text, t('message.ai.label')) }))
+    const ai = await askAi(detail.ulid, question)
+    if (!ai) return false
+    setFormState((prev) => ({ ...prev, message: prev.message + aiBlockHtml(ai.text, t('message.ai.label'), ai.provider, ai.model) }))
     return true
   }
 

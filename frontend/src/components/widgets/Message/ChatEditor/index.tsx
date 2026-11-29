@@ -23,16 +23,25 @@ import MentionList from '../MentionList'
 import MessageLink from '../MessageLink'
 import SendButton from '../SendButton'
 
+const aiAttr = (name: string) => ({
+  default: '',
+  parseHTML: (el: HTMLElement) => el.getAttribute(`data-${name}`) ?? '',
+  renderHTML: (attrs: Record<string, string>) => ({ [`data-${name}`]: attrs[name] }),
+})
+
 const AiBlock = Node.create({
   name: 'aiBlock',
   group: 'block',
   content: 'block+',
   defining: true,
-  addAttributes: () => ({
-    label: { default: '', parseHTML: (el) => el.getAttribute('data-label') ?? '', renderHTML: (attrs) => ({ 'data-label': attrs.label }) },
-  }),
-  parseHTML: () => [{ tag: 'div[data-type="ai-block"]' }],
-  renderHTML: ({ HTMLAttributes }) => ['div', mergeAttributes(HTMLAttributes, { 'data-type': 'ai-block' }), 0],
+  addAttributes: () => ({ label: aiAttr('label'), model: aiAttr('model'), provider: aiAttr('provider') }),
+  parseHTML: () => [{ tag: 'div[data-type="ai-block"]', contentElement: (el: HTMLElement) => el.querySelector<HTMLElement>('[data-ai-content]') ?? el }],
+  renderHTML: ({ node, HTMLAttributes }) => [
+    'div',
+    mergeAttributes(HTMLAttributes, { 'data-type': 'ai-block' }),
+    ['div', { 'data-ai-head': '', contenteditable: 'false' }, ['span', { 'data-ai-label': '' }, node.attrs.label], ['span', { 'data-ai-model': '' }, node.attrs.model], ['span', { 'data-ai-provider': '' }, node.attrs.provider]],
+    ['div', { 'data-ai-content': '' }, 0],
+  ],
 })
 
 const baseExtensions = [StarterKit.configure({ heading: false, link: { openOnClick: false } }), AiBlock]

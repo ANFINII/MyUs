@@ -148,10 +148,12 @@ export const textHtml = (text: string): string => {
 
 const AI_BLOCK_SELECTOR = 'div[data-type="ai-block"]'
 
-export const aiBlockHtml = (text: string, label: string): string => {
+export const aiBlockHtml = (text: string, label: string, provider: string, model: string): string => {
   const block = document.createElement('div')
   block.setAttribute('data-type', 'ai-block')
   block.setAttribute('data-label', label)
+  block.setAttribute('data-provider', provider)
+  block.setAttribute('data-model', model)
   const lines = text.split('\n').filter((line) => line.trim().length > 0)
   lines.forEach((line) => {
     const p = document.createElement('p')
@@ -165,7 +167,11 @@ export const hasAiBlock = (html: string): boolean => new DOMParser().parseFromSt
 
 export const unwrapAiBlocks = (html: string): string => {
   const doc = new DOMParser().parseFromString(html, 'text/html')
-  doc.querySelectorAll(AI_BLOCK_SELECTOR).forEach((block) => block.replaceWith(...Array.from(block.childNodes)))
+  doc.querySelectorAll(AI_BLOCK_SELECTOR).forEach((block) => {
+    const content = block.querySelector('[data-ai-content]') ?? block
+    block.querySelector('[data-ai-head]')?.remove()
+    block.replaceWith(...Array.from(content.childNodes))
+  })
   return doc.body.innerHTML
 }
 

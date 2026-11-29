@@ -7,6 +7,8 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import ForbiddenError, NotFoundError, Result, ValidationError, WriteError
 from myus.utils.functions.common import html_text
 from myus.utils.functions.crypto import decrypt_secret
+from myus.utils.functions.map import ai_model
+from ..dto.message import MessageAiDTO
 from ..payment._convert import get_chat_joinable_data
 from ..user._convert import get_ai_repository, get_author_map_data
 from ..user.core import get_user_data
@@ -23,7 +25,7 @@ MyUs の使い方は、公開しているユーザーガイドや規約に書い
 
 
 @Result.shield_exception()
-def ask_chat_ai(user_id: int, chat_ulid: str, question: str) -> Result[str, WriteError]:
+def ask_chat_ai(user_id: int, chat_ulid: str, question: str) -> Result[MessageAiDTO, WriteError]:
     user_ret = get_user_data(user_id)
     if user_ret.is_err:
         return Result.err(user_ret.err_value)
@@ -101,4 +103,5 @@ def ask_chat_ai(user_id: int, chat_ulid: str, question: str) -> Result[str, Writ
         return Result.err(ValidationError("error.aiFailed"))
 
     text = generate_ret.ok_value
-    return Result.ok(text)
+    data = MessageAiDTO(provider=custom.ai_provider, model=ai_model(custom.ai_provider), text=text)
+    return Result.ok(data)
