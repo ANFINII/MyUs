@@ -1,12 +1,12 @@
-import { ChangeEvent, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
-import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { UserCustomOut } from 'types/internal/user'
-import { deleteSettingCustomAi, putSettingCustom, putSettingCustomAi } from 'api/internal/setting'
+import { putSettingCustom } from 'api/internal/setting'
 import { AiProvider, BarColor, FetchError, PlayerColor } from 'utils/constants/enum'
 import { barColorMap, playerColorMap } from 'utils/constants/map'
+import { useAi } from 'components/hooks/useAi'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
@@ -35,10 +35,8 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
   const { updateUser } = useUser()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
-  const [isAiLoading, setIsAiLoading] = useState<boolean>(false)
-  const [aiProvider, setAiProvider] = useState<AiProvider>(userCustom.aiProvider ?? AiProvider.Gemini)
-  const [aiKey, setAiKey] = useState<string>('')
   const [values, setValues] = useState<UserCustomOut>(userCustom)
+  const { aiProvider, aiKey, isAiLoading, handleAiProvider, handleAiKey, handleAiConnect, handleAiDisconnect } = useAi({ userCustom, onChange: (custom) => setValues((prev) => ({ ...prev, ...custom })) })
 
   const barColorOptions = Object.values(BarColor).map((color) => ({ value: color, label: t(`setting.custom.barColors.${color}`), color: barColorMap[color] }))
   const playerColorOptions = Object.values(PlayerColor).map((color) => ({ value: color, label: t(`setting.custom.playerColors.${color}`), color: playerColorMap[color] }))
@@ -49,29 +47,6 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
   const handleAdShown = () => setValues((prev) => ({ ...prev, isAdShown: !prev.isAdShown }))
   const handleBarColor = (barColor: BarColor) => setValues((prev) => ({ ...prev, barColor }))
   const handlePlayerColor = (playerColor: PlayerColor) => setValues((prev) => ({ ...prev, playerColor }))
-  const handleAiProvider = (e: ChangeEvent<HTMLSelectElement>) => setAiProvider(e.target.value as AiProvider)
-  const handleAiKey = (e: ChangeEvent<HTMLInputElement>) => setAiKey(e.target.value)
-
-  const handleAiConnect = async () => {
-    setIsAiLoading(true)
-    const ret = await putSettingCustomAi({ provider: aiProvider, apiKey: aiKey })
-    setIsAiLoading(false)
-    if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Put), true)
-    setValues((prev) => ({ ...prev, aiProvider, aiKeySuffix: aiKey.trim().slice(-4) }))
-    setAiKey('')
-    await queryClient.invalidateQueries({ queryKey: queryKeys.settingCustom })
-    handleToast(t('setting.custom.aiConnectDone'), false)
-  }
-
-  const handleAiDisconnect = async () => {
-    setIsAiLoading(true)
-    const ret = await deleteSettingCustomAi()
-    setIsAiLoading(false)
-    if (ret.isErr()) return handleToast(FetchError.Delete, true)
-    setValues((prev) => ({ ...prev, aiProvider: undefined, aiKeySuffix: '' }))
-    await queryClient.invalidateQueries({ queryKey: queryKeys.settingCustom })
-    handleToast(t('setting.custom.aiDisconnectDone'), false)
-  }
 
   const handleSubmit = async () => {
     handleLoading(true)
