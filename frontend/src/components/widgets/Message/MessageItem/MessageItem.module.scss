@@ -246,6 +246,11 @@
     opacity: 1;
     pointer-events: auto;
   }
+
+  body:has(.message_action.visible) &:hover .message_action:not(.visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
 }
 
 @media (hover: none) {
