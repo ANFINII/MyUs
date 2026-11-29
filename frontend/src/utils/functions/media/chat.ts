@@ -1,3 +1,5 @@
+import { ChatSound } from 'utils/constants/enum'
+
 const NAV_WIDTH_KEY = 'chat_nav_width'
 const THREAD_WIDTH_KEY = 'chat_thread_width'
 const SOUND_KEY = 'chat_sound'
@@ -29,17 +31,18 @@ export const getThreadWidth = (): number | undefined => getWidth(THREAD_WIDTH_KE
 
 export const saveThreadWidth = (width: number): void => saveWidth(THREAD_WIDTH_KEY, width)
 
-export const getChatSound = (): boolean => {
+export const getChatSound = (): ChatSound => {
   try {
-    return localStorage.getItem(SOUND_KEY) === 'true'
+    const value = localStorage.getItem(SOUND_KEY)
+    return Object.values(ChatSound).find((s) => s === value) ?? ChatSound.Off
   } catch {
-    return false
+    return ChatSound.Off
   }
 }
 
-export const saveChatSound = (isSound: boolean): void => {
+export const saveChatSound = (sound: ChatSound): void => {
   try {
-    localStorage.setItem(SOUND_KEY, String(isSound))
+    localStorage.setItem(SOUND_KEY, sound)
   } catch {
     return
   }
@@ -186,6 +189,12 @@ export const normalizeAiBlocks = (html: string, label: string): string => {
     block.replaceChildren(head, body)
   })
   return doc.body.innerHTML
+}
+
+export const hasSelfMention = (html: string, ulid: string): boolean => {
+  if (!ulid || !html.includes('data-type="mention"')) return false
+  const doc = new DOMParser().parseFromString(html, 'text/html')
+  return !!doc.querySelector(`span[data-type="mention"][data-id="${ulid}"]`)
 }
 
 export const markSelfMentions = (html: string, ulid: string): string => {

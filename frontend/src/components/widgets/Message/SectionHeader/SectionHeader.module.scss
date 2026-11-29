@@ -25,6 +25,17 @@
     overflow: hidden;
   }
 
+  .sound {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .sound_list {
+    position: absolute;
+    top: 35px;
+    right: 0;
+  }
+
   .button {
     display: flex;
     justify-content: center;

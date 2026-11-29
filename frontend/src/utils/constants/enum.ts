@@ -323,3 +323,9 @@ export enum ReactionEmoji {
   Cry = 'Cry',
   Thinking = 'Thinking',
 }
+
+export enum ChatSound {
+  Off = 'off',
+  All = 'all',
+  Mention = 'mention',
+}
