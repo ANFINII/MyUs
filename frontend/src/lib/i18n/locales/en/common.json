@@ -924,18 +924,12 @@
     },
     "ai": {
       "ask": "Ask AI",
-      "placeholder": "e.g. Summarize this topic in 3 lines",
+      "placeholder": "What do you want to ask? Press Cmd + Enter to ask",
       "submit": "Ask",
       "asking": "Thinking",
       "close": "Close",
       "label": "AI answer · edit freely",
-      "postedLabel": "AI answer",
-      "badge": "AI",
-      "quick": {
-        "summary": "Summarize this topic in 3 lines",
-        "reply": "Turn my thoughts into a reply",
-        "topic": "Suggest what to talk about next"
-      }
+      "postedLabel": "AI answer"
     }
   },
   "modal": {

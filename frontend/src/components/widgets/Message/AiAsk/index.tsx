@@ -3,8 +3,6 @@ import { useTranslation } from 'react-i18next'
 import ButtonClose from 'components/parts/Button/Close'
 import style from './AiAsk.module.scss'
 
-const QUICK_KEYS = ['summary', 'reply', 'topic'] as const
-
 interface Props {
   isAsking: boolean
   onAsk: (question: string) => void
@@ -19,20 +17,18 @@ export default function AiAsk(props: Props): React.JSX.Element {
 
   const isDisabled = isAsking || question.trim() === ''
 
-  const handleQuestion = (e: ChangeEvent<HTMLInputElement>) => setQuestion(e.target.value)
+  const handleQuestion = (e: ChangeEvent<HTMLTextAreaElement>) => setQuestion(e.target.value)
 
   const handleAsk = () => {
     if (isDisabled) return
     onAsk(question.trim())
   }
 
-  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter' && !e.nativeEvent.isComposing) handleAsk()
-  }
-
-  const handleQuick = (text: string) => () => {
-    setQuestion(text)
-    onAsk(text)
+  const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && !e.nativeEvent.isComposing) {
+      e.preventDefault()
+      handleAsk()
+    }
   }
 
   return (
@@ -42,17 +38,10 @@ export default function AiAsk(props: Props): React.JSX.Element {
         <ButtonClose title={t('message.ai.close')} size="s" onClick={onClose} />
       </div>
       <div className={style.row}>
-        <input type="text" value={question} placeholder={t('message.ai.placeholder')} maxLength={1000} disabled={isAsking} className={style.input} onChange={handleQuestion} onKeyDown={handleKeyDown} />
+        <textarea value={question} placeholder={t('message.ai.placeholder')} maxLength={1000} rows={2} disabled={isAsking} className={style.input} onChange={handleQuestion} onKeyDown={handleKeyDown} />
         <button type="button" className={style.submit} disabled={isDisabled} onClick={handleAsk}>
           {isAsking ? t('message.ai.asking') : t('message.ai.submit')}
         </button>
-      </div>
-      <div className={style.quick}>
-        {QUICK_KEYS.map((key) => (
-          <button key={key} type="button" className={style.chip} disabled={isAsking} onClick={handleQuick(t(`message.ai.quick.${key}`))}>
-            {t(`message.ai.quick.${key}`)}
-          </button>
-        ))}
       </div>
     </div>
   )
