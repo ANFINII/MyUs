@@ -174,7 +174,9 @@ export default function MessageItem(props: Props): React.JSX.Element {
           <time>{formatTime(message.createdAt)}</time>
         </div>
         {isEdit ? (
-          <ChatEditor value={editText} onChange={setEditText} onCancel={handleEditCancel} onSave={handleEditSubmit} />
+          <div className={style.message_edit}>
+            <ChatEditor value={editText} onChange={setEditText} onCancel={handleEditCancel} onSave={handleEditSubmit} />
+          </div>
         ) : (
           messageText(text).trim().length > 0 && <div className={style.message_text} onClick={handleLinkClick} dangerouslySetInnerHTML={{ __html: sanitizeHtml(markSelfMentions(text, user.ulid)) }} />
         )}
