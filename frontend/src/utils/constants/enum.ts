@@ -245,6 +245,7 @@ export enum NotificationType {
   Extend = 'Extend',
   Derive = 'Derive',
   Mention = 'Mention',
+  Expire = 'Expire',
 }
 
 export enum NotificationObjectType {

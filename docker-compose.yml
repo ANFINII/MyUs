@@ -41,6 +41,12 @@ services:
     pull_policy: never
     command: sh -c 'python manage.py encode_videos --settings config.settings.local'
 
+  myus_notifier:
+    <<: *app
+    container_name: myus_notifier
+    pull_policy: never
+    command: sh -c 'python manage.py notify_chat_expiring --settings config.settings.local'
+
   mysql:
     container_name: myus_mysql
     image: mysql:8.4

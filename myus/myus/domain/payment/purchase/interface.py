@@ -16,6 +16,7 @@ class FilterOption:
     product_ids: list[int] = field(default_factory=list)
     transaction_id: int = 0
     active_at: datetime | None = None
+    expires_before: datetime | None = None
 
 
 @dataclass(frozen=True, slots=True)

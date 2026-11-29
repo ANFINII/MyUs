@@ -65,6 +65,8 @@ class NotificationRepository(NotificationInterface):
             q_list.append(Q(confirmed=filter.confirmed_user_id))
         if filter.exclude_user_id:
             q_list.append(~Q(deleted=filter.exclude_user_id))
+        if filter.created_after is not None:
+            q_list.append(Q(created_at__gt=filter.created_after))
 
         field_name = sort.sort_type.name.lower()
         order_by_key = field_name if sort.is_asc else f"-{field_name}"

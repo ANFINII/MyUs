@@ -400,6 +400,7 @@
     "mention": "{{nickname}}からメンションされました {{text}}",
     "views": "{{title}}が{{count}}回閲覧されました",
     "extend": "{{title}}の参加できる期間が延びました",
+    "expire": "{{title}}の参加できる期限が3日以内に切れます",
     "derive": "{{nickname}}の{{title}}で、親作品に選ばれました"
   },
   "searchTag": {

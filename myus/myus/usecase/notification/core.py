@@ -1,8 +1,13 @@
+from datetime import datetime, timedelta, timezone
 from myus.domain.notification.data import NotificationContentData
 from myus.domain.notification.interface import FilterOption, NotificationInterface, PageOption, SortOption
+from myus.domain.payment.product.interface import ProductInterface
+from myus.domain.payment.purchase.interface import FilterOption as PurchaseFilterOption, PageOption as PurchasePageOption, PurchaseInterface, SortOption as PurchaseSortOption
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
-from ._convert import get_notification_data, get_notification_user_map_data, get_user_enabled_types_data
+from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
+from myus.utils.enum.payment import ProductType
+from ._convert import create_notification_data, get_notification_data, get_notification_user_map_data, get_user_enabled_types_data, CHAT_EXPIRE_NOTICE_DAYS
 from ..dto.notification import NotificationItemDTO, NotificationDTO
 
 
@@ -87,3 +92,61 @@ def notification_confirm(user_id: int, ulid: str) -> Result[None, FatalError]:
         return Result.err(ret.err_value)
 
     return Result.ok(None)
+
+
+@Result.shield_exception()
+def notify_chat_expiring() -> Result[int, FatalError]:
+    repo = injector.get(NotificationInterface)
+    purchase_repo = injector.get(PurchaseInterface)
+    product_repo = injector.get(ProductInterface)
+    now = datetime.now(timezone.utc)
+    notice_at = now + timedelta(days=CHAT_EXPIRE_NOTICE_DAYS)
+    purchase_ids_ret = purchase_repo.get_ids(PurchaseFilterOption(active_at=now, expires_before=notice_at), PurchaseSortOption(), PurchasePageOption())
+    if purchase_ids_ret.is_err:
+        return Result.err(purchase_ids_ret.err_value)
+
+    purchase_ids = purchase_ids_ret.ok_value
+    if len(purchase_ids) == 0:
+        return Result.ok(0)
+
+    purchases_ret = purchase_repo.bulk_get(purchase_ids)
+    if purchases_ret.is_err:
+        return Result.err(purchases_ret.err_value)
+
+    purchases = purchases_ret.ok_value
+    products_ret = product_repo.bulk_get(list({p.product_id for p in purchases}))
+    if products_ret.is_err:
+        return Result.err(products_ret.err_value)
+
+    products = products_ret.ok_value
+    product_map = {p.id: p for p in products if p.type == ProductType.CHAT}
+    notified_count = 0
+    for purchase in purchases:
+        product = product_map.get(purchase.product_id)
+        if product is None:
+            continue
+
+        later_ids_ret = purchase_repo.get_ids(PurchaseFilterOption(user_id=purchase.user_id, product_ids=[product.id], active_at=notice_at), PurchaseSortOption(), PurchasePageOption(limit=1))
+        if later_ids_ret.is_err:
+            return Result.err(later_ids_ret.err_value)
+
+        later_ids = later_ids_ret.ok_value
+        if len(later_ids) > 0:
+            continue
+
+        notified_filter = FilterOption(type_no=NotificationTypeNo.EXPIRE, object_type=NotificationObjectType.CHAT, object_ids=[product.object_id], receiver_id=purchase.user_id, created_after=now - timedelta(days=CHAT_EXPIRE_NOTICE_DAYS))
+        notified_ids_ret = repo.get_ids(notified_filter, SortOption(), PageOption(limit=1))
+        if notified_ids_ret.is_err:
+            return Result.err(notified_ids_ret.err_value)
+
+        notified_ids = notified_ids_ret.ok_value
+        if len(notified_ids) > 0:
+            continue
+
+        notification_ret = create_notification_data(product.seller_id, purchase.user_id, NotificationTypeNo.EXPIRE, product.object_id, NotificationObjectType.CHAT)
+        if notification_ret.is_err:
+            return Result.err(notification_ret.err_value)
+
+        notified_count += 1
+
+    return Result.ok(notified_count)

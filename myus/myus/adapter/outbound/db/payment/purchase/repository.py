@@ -23,6 +23,8 @@ class PurchaseRepository(PurchaseInterface):
             q_list.append(Q(transaction_id=filter.transaction_id))
         if filter.active_at is not None:
             q_list.append(Q(expires_at__isnull=True) | Q(expires_at__gt=filter.active_at))
+        if filter.expires_before is not None:
+            q_list.append(Q(expires_at__lte=filter.expires_before))
 
         field_name = sort.sort_type.name.lower()
         order_by_key = field_name if sort.is_asc else f"-{field_name}"

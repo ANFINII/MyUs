@@ -15,6 +15,7 @@ class NotificationType(str, Enum):
     EXTEND = "Extend"
     DERIVE = "Derive"
     MENTION = "Mention"
+    EXPIRE = "Expire"
 
 
 class NotificationTypeNo(int, Enum):
@@ -31,6 +32,7 @@ class NotificationTypeNo(int, Enum):
     EXTEND = 11
     DERIVE = 12
     MENTION = 13
+    EXPIRE = 14
 
 
 class NotificationObjectType(str, Enum):
