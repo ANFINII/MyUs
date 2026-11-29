@@ -179,7 +179,7 @@ svg .pl { fill: var(--pink); font-size: 11px; }
 <path class="e dash" d="M936 262 H892" marker-end="url(#ah)"/><text class="el" x="912" y="256" text-anchor="middle">pull</text>
 <path class="e dash" d="M936 372 H892" marker-end="url(#ah)"/><text class="el" x="932" y="366" text-anchor="end">Run Command</text>
 <path class="e dash" d="M890 400 H905 V492 H936" marker-end="url(#ah)"/><text class="el" x="909" y="452" text-anchor="start">メモリ・ディスク</text></svg></div>
-    <figcaption>EC2 はプライベートサブネットにあり、パブリック IP を持たない。API は CloudFront の VPC オリジンから EC2 の 80 番に直接届く。外への通信（Stripe・SES・ECR・Docker Hub など）は、パブリックサブネットの NAT インスタンス（fck-nat）を通る。S3 へは無料の Gateway エンドポイントで NAT を通らない。動画とオーディオは変換前のまま S3 に置き、encoder が後から HLS・MP3 に変える。4 つのコンテナにはメモリの上限があり、1 つが使いすぎてもそのコンテナだけが落ちて上がり直す。点線は運用の通り道（イメージの取得・デプロイ・メトリクス）。</figcaption>
+    <figcaption>EC2 はプライベートサブネットにあり、パブリック IP を持たない。API は CloudFront の VPC オリジンから EC2 の 80 番に直接届く。外への通信（Stripe・SES・ECR・Docker Hub など）は、パブリックサブネットの NAT インスタンス（fck-nat）を通る。S3 へは無料の Gateway エンドポイントで NAT を通らない。動画とオーディオは変換前のまま S3 に置き、encoder が後から HLS・MP3 に変える。4 つのコンテナにはメモリの上限があり、1 つが使いすぎてもそのコンテナだけが落ちて上がり直す。有料チャットの期限の通知は常に動かさず、タイマーが 1 日 2 回だけ notifier を起動して終わる。点線は運用の通り道（イメージの取得・デプロイ・メトリクス）。</figcaption>
   </figure>
 </section>
 

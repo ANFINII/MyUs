@@ -31,6 +31,14 @@ services:
     mem_limit: 640m
     command: python manage.py encode_videos
 
+  notifier:
+    <<: *app
+    restart: "no"
+    mem_limit: 256m
+    profiles:
+      - job
+    command: python manage.py notify_chat_expiring --once
+
   redis:
     image: redis:7-alpine
     restart: always

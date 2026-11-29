@@ -24,7 +24,36 @@ mv django.env.new django.env
 
 aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "${IMAGE%%/*}"
 
+printf 'IMAGE=%s\n' "$IMAGE" > .env
+
 export IMAGE
 docker compose pull
 docker compose up -d --remove-orphans
 docker image prune -f
+
+cat > /etc/systemd/system/myus-notify-chat-expiring.service <<'UNIT'
+[Unit]
+Description=Notify buyers whose paid chat access expires soon
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/myus
+ExecStart=/usr/bin/docker compose run --rm notifier
+UNIT
+
+cat > /etc/systemd/system/myus-notify-chat-expiring.timer <<'UNIT'
+[Unit]
+Description=Run myus-notify-chat-expiring twice a day
+
+[Timer]
+OnCalendar=*-*-* 09,21:00:00 Asia/Tokyo
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+UNIT
+
+systemctl daemon-reload
+systemctl enable --now myus-notify-chat-expiring.timer
