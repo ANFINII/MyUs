@@ -233,7 +233,7 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str, is
             if notification_ret.is_err:
                 log.error("create failed", error=notification_ret.err_value.message, object_type=NotificationObjectType.MESSAGE.value, object_id=message.id)
 
-    mention_ret = create_mention_notification_data(user_id, chats[0], message, reply_receiver_id)
+    mention_ret = create_mention_notification_data(user_id, chats[0], message, reply_receiver_id, "")
     if mention_ret.is_err:
         log.error("create failed", error=mention_ret.err_value.message, object_type=NotificationObjectType.MESSAGE.value, object_id=message.id)
 
@@ -259,6 +259,7 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str, is
 
 @Result.shield_exception()
 def update_message(user_id: int, message_ulid: str, text: str) -> Result[str, AccessError]:
+    repo = injector.get(MessageInterface)
     message_ret = get_message_data(message_ulid)
     if message_ret.is_err:
         return Result.err(message_ret.err_value)
@@ -290,9 +291,24 @@ def update_message(user_id: int, message_ulid: str, text: str) -> Result[str, Ac
         log.warning("not joinable", message_ulid=message_ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.chatNotPurchased"))
 
-    save_ret = save_message_data(replace(message, text=text))
+    updated_message = replace(message, text=text)
+    save_ret = save_message_data(updated_message)
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
+
+    reply_receiver_id = 0
+    if message.parent_id is not None:
+        parent_messages_ret = repo.bulk_get([message.parent_id])
+        if parent_messages_ret.is_err:
+            return Result.err(parent_messages_ret.err_value)
+
+        parent_messages = parent_messages_ret.ok_value
+        if len(parent_messages) > 0:
+            reply_receiver_id = parent_messages[0].author_id
+
+    mention_ret = create_mention_notification_data(user_id, chats[0], updated_message, reply_receiver_id, message.text)
+    if mention_ret.is_err:
+        log.error("create failed", error=mention_ret.err_value.message, object_type=NotificationObjectType.MESSAGE.value, object_id=message.id)
 
     return Result.ok(chats[0].ulid)
 
