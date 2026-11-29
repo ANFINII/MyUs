@@ -69,7 +69,7 @@
     flex-direction: column;
     gap: 14px;
     width: 100%;
-    min-width: min(360px, calc(100vw - 32px));
+    min-width: min(280px, calc(100vw - 32px));
     max-width: min(420px, calc(100vw - 32px));
     padding: 16px;
     border: 1px solid rgb(225, 230, 240);
@@ -79,7 +79,7 @@
     z-index: 10;
 
     &.wide {
-      min-width: min(420px, calc(100vw - 32px));
+      min-width: min(380px, calc(100vw - 32px));
       max-width: min(480px, calc(100vw - 32px));
     }
 
