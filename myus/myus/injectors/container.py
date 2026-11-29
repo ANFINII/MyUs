@@ -21,6 +21,7 @@ from .module import (
     FollowModule,
     SubscribeModule,
     NgWordModule,
+    AiModule,
     PaymentModule,
     EsModule,
 )
@@ -48,6 +49,7 @@ modules = [
     FollowModule(),
     SubscribeModule(),
     NgWordModule(),
+    AiModule(),
     PaymentModule(),
     EsModule(),
 ]

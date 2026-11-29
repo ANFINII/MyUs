@@ -1,9 +1,16 @@
+from myus.domain.ai.interface import AiInterface
 from myus.domain.user.data import UserAllData
 from myus.domain.user.interface import UserInterface
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.ai import AiProvider
 from myus.utils.functions.common import create_url
 from ..dto.user import AuthorDTO
+
+
+def get_ai_repository(provider: AiProvider) -> AiInterface:
+    providers = injector.get(dict[AiProvider, AiInterface])
+    return providers[provider]
 
 
 @Result.shield_exception()

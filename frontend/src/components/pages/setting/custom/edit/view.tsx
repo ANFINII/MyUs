@@ -4,15 +4,18 @@ import { useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from 'lib/query/keys'
 import { UserCustomOut } from 'types/internal/user'
 import { putSettingCustom } from 'api/internal/setting'
-import { BarColor, FetchError, PlayerColor } from 'utils/constants/enum'
+import { AiProvider, BarColor, FetchError, PlayerColor } from 'utils/constants/enum'
 import { barColorMap, playerColorMap } from 'utils/constants/map'
+import { useAi } from 'components/hooks/useAi'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
+import Input from 'components/parts/Input'
 import ColorSelect from 'components/parts/Input/ColorSelect'
+import SelectBox from 'components/parts/Input/SelectBox'
 import Toggle from 'components/parts/Input/Toggle'
 import HStack from 'components/parts/Stack/Horizontal'
 import Table from 'components/parts/Table'
@@ -33,9 +36,12 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const [values, setValues] = useState<UserCustomOut>(userCustom)
+  const { aiProvider, aiKey, isAiLoading, handleAiProvider, handleAiKey, handleAiConnect, handleAiDisconnect } = useAi({ userCustom, onChange: (custom) => setValues((prev) => ({ ...prev, ...custom })) })
 
   const barColorOptions = Object.values(BarColor).map((color) => ({ value: color, label: t(`setting.custom.barColors.${color}`), color: barColorMap[color] }))
   const playerColorOptions = Object.values(PlayerColor).map((color) => ({ value: color, label: t(`setting.custom.playerColors.${color}`), color: playerColorMap[color] }))
+  const aiProviderOptions = Object.values(AiProvider).map((provider) => ({ value: provider, label: provider }))
+  const isAiDisabled = values.plan === 'Free'
 
   const handleBack = () => router.push('/setting/custom')
   const handleAdShown = () => setValues((prev) => ({ ...prev, isAdShown: !prev.isAdShown }))
@@ -77,6 +83,19 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
         </TableRow>
         <TableRow isIndent label={t('setting.custom.playerColor')}>
           <ColorSelect options={playerColorOptions} value={values.playerColor} className={style.color_select} onChange={handlePlayerColor} />
+        </TableRow>
+        <TableRow isIndent label={t('setting.custom.ai')}>
+          <div className={style.ai}>
+            <HStack gap="4">
+              <span>{values.aiProvider ? t('setting.custom.aiConnected', { provider: values.aiProvider, suffix: values.aiKeySuffix }) : t('setting.custom.aiNotConnected')}</span>
+              {values.aiProvider && <Button color="white" size="s" name={t('setting.custom.aiDisconnect')} loading={isAiLoading} onClick={handleAiDisconnect} />}
+            </HStack>
+            <HStack gap="4">
+              <SelectBox value={aiProvider} options={aiProviderOptions} disabled={isAiDisabled} className={style.ai_provider} onChange={handleAiProvider} />
+              <Input type="password" value={aiKey} placeholder={t('setting.custom.aiKey')} disabled={isAiDisabled} className={style.ai_key} onChange={handleAiKey} />
+              <Button color="blue" size="s" name={t('setting.custom.aiConnect')} loading={isAiLoading} disabled={isAiDisabled || aiKey.trim() === ''} onClick={handleAiConnect} />
+            </HStack>
+          </div>
         </TableRow>
       </Table>
     </Main>

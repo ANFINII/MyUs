@@ -124,7 +124,9 @@
     "planNotAvailable": "This plan is not available",
     "publishedAtPast": "The publish date cannot be before today",
     "publishedAtAfterPeriod": "Set the publish date on or before the end of the period",
-    "publishedAtPassed": "The publish date has passed and can no longer be changed"
+    "publishedAtPassed": "The publish date has passed and can no longer be changed",
+    "aiPlanRequired": "AI is available on paid plans",
+    "aiKeyInvalid": "The API key is not valid"
   },
   "gender": {
     "Male": "Male",
@@ -708,7 +710,16 @@
         "White": "White",
         "Gray": "Gray",
         "Black": "Black"
-      }
+      },
+      "ai": "AI",
+      "aiProvider": "Provider",
+      "aiKey": "API key",
+      "aiConnected": "{{provider}} ending in {{suffix}}",
+      "aiNotConnected": "Not connected",
+      "aiConnect": "Connect",
+      "aiDisconnect": "Disconnect",
+      "aiConnectDone": "Connected to AI",
+      "aiDisconnectDone": "Disconnected from AI"
     },
     "notification": {
       "title": "Notification settings",
@@ -763,6 +774,7 @@
         "longHires": "Post hi-res audio of 1 hour or longer",
         "playlist": "Create playlists",
         "series": "Create series",
+        "aiChat": "AI in chat",
         "basic": "Basic features",
         "mediaPost": "Post all media",
         "withAds": "Includes ads",
@@ -776,6 +788,7 @@
           "videoUpload": "Video upload",
           "series": "Series",
           "playlist": "Playlists",
+          "aiChat": "AI in chat",
           "individualAds": "Channel ads",
           "hideGlobalAds": "Hide site-wide ads",
           "videoAdsOff": "Turn off video ads",
@@ -789,6 +802,7 @@
           "videoUpload": "The maximum file size you can upload for one video.",
           "series": "Group posts of the same type in a channel into a series, so viewers can watch them in your order.",
           "playlist": "Collect your favorite audio into playlists and play them in a row. The Basic plan allows up to 2 playlists, and Standard and above have no limit.",
+          "aiChat": "Add your own AI API key to draft chat messages from AI answers.",
           "individualAds": "Create ads shown on your own posts. The number you can show depends on your plan.",
           "hideGlobalAds": "Site-wide ads and the ads played before videos are no longer shown.",
           "videoAdsOff": "On the Standard plan or higher, you can turn off the ads that play on each of your videos. On the Basic plan and below, this setting is not available, and ads play before the video and every 10 minutes.",

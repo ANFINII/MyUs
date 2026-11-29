@@ -2,14 +2,14 @@ from typing import assert_never
 from ninja import File, Form, Router, UploadedFile
 from django.http import HttpRequest
 from myus.usecase.dto.user import SettingCustomDTO, SettingMypageDTO, SettingNotificationDTO, SettingProfileDTO
-from myus.usecase.user.core import get_user_data, update_custom, update_mypage, update_notification, update_profile
+from myus.usecase.user.core import delete_custom_ai, get_user_data, save_custom_ai, update_custom, update_mypage, update_notification, update_profile
 from myus.utils.common.logger import log
-from myus.utils.common.result import FatalError, NotFoundError, ValidationError
+from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.functions.common import create_url
 from myus.utils.functions.validation import has_birthday, has_email, has_number, has_phone, has_postal_code, has_username
 from .auth import auth_check
 from .schema.common import ErrorOut, ErrorType, SuccessOut
-from .schema.setting import SettingCustomIn, SettingCustomOut, SettingMypageIn, SettingMypageOut, SettingNotificationIn, SettingNotificationOut, SettingProfileIn, SettingProfileOut
+from .schema.setting import SettingCustomAiIn, SettingCustomIn, SettingCustomOut, SettingMypageIn, SettingMypageOut, SettingNotificationIn, SettingNotificationOut, SettingProfileIn, SettingProfileOut
 
 
 class SettingProfileAPI:
@@ -205,6 +205,8 @@ class SettingCustomAPI:
             bar_color=custom.bar_color,
             player_color=custom.player_color,
             is_ad_shown=custom.is_ad_shown,
+            ai_provider=custom.ai_provider,
+            ai_key_suffix=custom.ai_key_suffix,
         )
 
         return 200, data
@@ -236,6 +238,62 @@ class SettingCustomAPI:
 
         return 200, SuccessOut(message="OK")
 
+
+    @staticmethod
+    @router.put("/ai", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
+    def put_ai(request: HttpRequest, input: SettingCustomAiIn):
+        log.info("request", provider=input.provider)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        save_ret = save_custom_ai(user_id, input.provider, input.api_key)
+        if save_ret.is_err:
+            message = save_ret.err_value.message
+            match save_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(save_ret.err_value)
+
+        return 200, SuccessOut(message="OK")
+
+    @staticmethod
+    @router.delete("/ai", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
+    def delete_ai(request: HttpRequest):
+        log.info("request")
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        delete_ret = delete_custom_ai(user_id)
+        if delete_ret.is_err:
+            message = delete_ret.err_value.message
+            match delete_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(delete_ret.err_value)
+
+        return 200, SuccessOut(message="OK")
 
 class SettingNotificationAPI:
     """通知設定API"""

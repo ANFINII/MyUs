@@ -3,19 +3,26 @@ from dataclasses import replace
 from ninja import UploadedFile
 from myus.domain.comment.interface import CommentInterface, FilterOption as CommentFilterOption, PageOption as CommentPageOption, SortOption as CommentSortOption
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
-from myus.domain.user.data import ProfileData, UserAllData, UserCustomData, UserNotificationData
+from myus.domain.payment.plan import get_plan
+from myus.domain.user.data import ProfileData, UserAllData, UserNotificationData
 from myus.domain.user.interface import FilterOption, PageOption, SortOption, UserInterface
 from myus.injectors.container import injector
-from myus.utils.common.result import FatalError, FindError, InputError, NotFoundError, Result, ValidationError
+from myus.utils.common.logger import log
+from myus.utils.common.result import FatalError, FindError, ForbiddenError, InputError, NotFoundError, Result, ValidationError, WriteError
+from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.upload import ImageUpload
+from myus.utils.functions.crypto import encrypt_secret
 from myus.utils.functions.media import save_upload, validate_uploads
 from myus.utils.functions.validation import has_birthday, has_email, has_number, has_password, has_username, has_weak_password
-from ._convert import save_user_data
+from ._convert import get_ai_repository, save_user_data
 from ..dto.user import LikeDTO, SettingCustomDTO, SettingMypageDTO, SettingNotificationDTO, SettingProfileDTO, SignupDTO
 from ..media._convert import get_media_repository
 from ..notification._convert import create_notification_data, delete_notification_data
+
+
+AI_KEY_SUFFIX_LENGTH = 4
 
 
 @Result.shield_exception()
@@ -143,14 +150,62 @@ def update_custom(user_id: int, input: SettingCustomDTO) -> Result[None, FindErr
     if data is None:
         return Result.err(NotFoundError("error.saveFailed"))
 
-    custom = UserCustomData(
-        bar_color=input.bar_color,
-        player_color=input.player_color,
-        is_ad_shown=input.is_ad_shown,
-    )
-
+    custom = replace(data.custom, bar_color=input.bar_color, player_color=input.player_color, is_ad_shown=input.is_ad_shown)
     save_data = replace(data, custom=custom)
     save_ret = save_user_data(save_data)
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
+def save_custom_ai(user_id: int, provider: AiProvider, api_key: str) -> Result[None, WriteError]:
+    data_ret = get_user_data(user_id)
+    if data_ret.is_err:
+        return Result.err(data_ret.err_value)
+
+    data = data_ret.ok_value
+    if data is None:
+        return Result.err(NotFoundError("error.saveFailed"))
+
+    plan = get_plan(data.user_plan.plan)
+    if plan is None or not plan.is_ai:
+        log.info("plan required", user_id=user_id)
+        return Result.err(ForbiddenError("error.aiPlanRequired"))
+
+    key = api_key.strip()
+    if len(key) < AI_KEY_SUFFIX_LENGTH:
+        return Result.err(ValidationError("error.aiKeyInvalid"))
+
+    verify_ret = get_ai_repository(provider).verify_key(key)
+    if verify_ret.is_err:
+        return Result.err(verify_ret.err_value)
+
+    is_valid = verify_ret.ok_value
+    if not is_valid:
+        return Result.err(ValidationError("error.aiKeyInvalid"))
+
+    custom = replace(data.custom, ai_provider=provider, ai_encrypted_key=encrypt_secret(key), ai_key_suffix=key[-AI_KEY_SUFFIX_LENGTH:])
+    save_ret = save_user_data(replace(data, custom=custom))
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
+def delete_custom_ai(user_id: int) -> Result[None, FindError]:
+    data_ret = get_user_data(user_id)
+    if data_ret.is_err:
+        return Result.err(data_ret.err_value)
+
+    data = data_ret.ok_value
+    if data is None:
+        return Result.err(NotFoundError("error.saveFailed"))
+
+    custom = replace(data.custom, ai_provider=None, ai_encrypted_key="", ai_key_suffix="")
+    save_ret = save_user_data(replace(data, custom=custom))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 

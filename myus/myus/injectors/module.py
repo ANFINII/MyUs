@@ -36,8 +36,12 @@ from myus.adapter.outbound.db.search_tag.repository import SearchTagRepository
 from myus.adapter.outbound.db.series.repository import SeriesRepository
 from myus.adapter.outbound.db.subscribe.repository import SubscribeRepository
 from myus.adapter.outbound.db.user.repository import UserRepository
+from myus.adapter.outbound.ai.claude.provider import ClaudeProvider
+from myus.adapter.outbound.ai.gemini.provider import GeminiProvider
+from myus.adapter.outbound.ai.openai.provider import OpenAiProvider
 from myus.adapter.outbound.payment.stripe.provider import StripeProvider
 from myus.domain.access_log.interface import AccessLogInterface
+from myus.domain.ai.interface import AiInterface
 from myus.domain.advertise.interface import AdvertiseInterface
 from myus.domain.category.interface import CategoryInterface
 from myus.domain.channel.interface import ChannelInterface
@@ -76,6 +80,7 @@ from myus.domain.search_tag.interface import SearchTagInterface
 from myus.domain.series.interface import SeriesInterface
 from myus.domain.subscribe.interface import SubscribeInterface
 from myus.domain.user.interface import UserInterface
+from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.payment import PaymentProvider
 
 
@@ -223,6 +228,13 @@ class AdvertiseModule(Module):
     @provider
     def provide_advertise_repository(self) -> AdvertiseInterface:
         return AdvertiseRepository()
+
+
+class AiModule(Module):
+    @singleton
+    @multiprovider
+    def provide_ai_providers(self) -> dict[AiProvider, AiInterface]:
+        return {AiProvider.GEMINI: GeminiProvider(), AiProvider.OPENAI: OpenAiProvider(), AiProvider.CLAUDE: ClaudeProvider()}
 
 
 class PaymentModule(Module):

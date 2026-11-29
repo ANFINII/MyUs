@@ -1,3 +1,4 @@
+from ..enum.ai import AiProvider
 from ..enum.advertise import AdType, AdStatus, AdFormat
 from ..enum.es import ProjectorName
 from ..enum.i18n import Country, Currency
@@ -15,6 +16,7 @@ AD_STATUS_CHOICES = ((AdStatus.PENDING, "支払い待ち"), (AdStatus.ACTIVE, "�
 PLAN_CHOICES = [(p, p) for p in PlanName]
 BAR_COLOR_CHOICES = [(c, c) for c in BarColor]
 PLAYER_COLOR_CHOICES = [(c, c) for c in PlayerColor]
+AI_PROVIDER_CHOICES = [(p, p) for p in AiProvider]
 CURRENCY_CHOICES = [(c, c) for c in Currency]
 COUNTRY_CHOICES = [(c, c) for c in Country]
 ENCODE_STATUS_CHOICES = [(s, s) for s in EncodeStatus]
