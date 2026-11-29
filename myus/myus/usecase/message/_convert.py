@@ -79,8 +79,9 @@ def save_message_data(data: MessageData) -> Result[None, FatalError]:
 
 
 @Result.shield_exception()
-def create_mention_notification_data(user_id: int, chat: ChatData, message: MessageData, reply_receiver_id: int) -> Result[None, FatalError]:
-    ulids = get_mention_ulids(message.text)
+def create_mention_notification_data(user_id: int, chat: ChatData, message: MessageData, reply_receiver_id: int, prev_text: str) -> Result[None, FatalError]:
+    prev_ulids = get_mention_ulids(prev_text)
+    ulids = [u for u in get_mention_ulids(message.text) if u not in prev_ulids]
     if len(ulids) == 0:
         return Result.ok(None)
 
