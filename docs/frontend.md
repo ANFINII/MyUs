@@ -127,25 +127,41 @@ export default function Alert(props: Props): React.JSX.Element {
 
 ## 日付と日時の型
 
-型の日付と日時は、出力も入力も `Date` にする。API にはそのまま渡し、入力欄 `DatePicker` に渡すときだけ、日時は `datetimeLocal(x)`、日付は `dateLocal(x)` で文字列に直す。今日の日付は `dateLocal()`、分を切り捨てた今の日時は `datetimeHour()` で作る。入力欄から届いた文字列は `toDate(x)` にし、今の日時は `toDate()` で作る。`new Date` は年月日を別々に渡して組み立てるときだけ使う。
+型の日付と日時は、出力も入力も `Date` にする。API にも入力欄 `DateSelect` にも、`Date` のまま渡して受け取る。今日の日付は `dateLocal()`、分を切り捨てた今の日時は `datetimeHour()` で作る。文字列は `toDate(x)` にし、今の日時は `toDate()` で作る。`new Date` は年月日を別々に渡して組み立てるときだけ使う。
 
 ```typescript
 // よい例
 endsOn?: Date
-const handleEndsOn = (endsOn: string) => setValues({ ...values, endsOn: toDate(endsOn) })
+const handleEndsOn = (endsOn: Date) => setValues({ ...values, endsOn })
 
 // だめな例
 endsOn?: string
 ```
 
+## 日付と日時の入力
+
+日付と日時は、カレンダーではなく `components/parts/Input/DateSelect` で入れる。選べる範囲は `mode` で、時刻まで入れるかは `isTime` で決める。
+
+| Props | 範囲 | 例 |
+| --- | --- | --- |
+| `mode="past"` | 今日から120年前まで | 誕生日 |
+| `mode="future"` | 今日から5年後まで | 期限・販売の締め切り |
+| `mode="future" isTime` | 今から5年後まで。分は5分ごと | 公開日時・投票の締め切り |
+
+ほかの日付より後にできないときは、`maxDate` を渡す。
+
+```tsx
+<DateSelect value={values.saleEndsOn} mode="future" maxDate={values.endsOn} onChange={handleSaleEndsOn} onClear={handleSaleEndsOnClear} />
+```
+
 ## 公開日時の入力
 
-作る画面の初期値は、今の時刻の分を切り捨てたものにする。日付は今日より前を選べなくし、時刻は制限しない。
+作る画面の初期値は、今の時刻の分を切り捨てたものにする。
 
 ```tsx
 // よい例
 const [values, setValues] = useState<VideoIn>({ ...values, publishedAt: datetimeHour() })
-<DatePicker value={datetimeLocal(values.publishedAt)} minDate={dateLocal()} onChange={handlePublishedAt} isTime />
+<DateSelect value={values.publishedAt} mode="future" isTime onChange={handlePublishedAt} />
 
 // だめな例
 const [values, setValues] = useState<VideoIn>({ ...values, publishedAt: toDate() })
@@ -155,7 +171,7 @@ const [values, setValues] = useState<VideoIn>({ ...values, publishedAt: toDate()
 
 ```tsx
 const isPublishedAtEdit = toDate(publishedAt) > toDate()
-<DatePicker value={datetimeLocal(values.publishedAt)} minDate={dateLocal()} disabled={!isPublishedAtEdit} onChange={handlePublishedAt} isTime />
+<DateSelect value={values.publishedAt} mode="future" disabled={!isPublishedAtEdit} isTime onChange={handlePublishedAt} />
 ```
 
 ## hooks の並び
