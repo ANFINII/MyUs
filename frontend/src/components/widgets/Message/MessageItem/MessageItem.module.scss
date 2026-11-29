@@ -59,19 +59,9 @@
     }
 
     .message_text {
-      font-size: 15px;
-      overflow-wrap: break-word;
-      color: rgb(50, 50, 50);
       overflow: hidden;
 
-      > * + * {
-        margin-top: 0.5em;
-      }
-
-      @include tiptap.tiptap;
-      @include tiptap.chat_link;
-      @include tiptap.chat_mention;
-      @include tiptap.chat_ai;
+      @include tiptap.chat;
     }
 
     .message_reaction_row {

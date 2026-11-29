@@ -124,6 +124,23 @@
   }
 }
 
+@mixin chat {
+  font-size: 15px;
+  line-height: 1.5;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  color: rgb(50, 50, 50);
+
+  > * + * {
+    margin-top: 0.5em;
+  }
+
+  @include tiptap;
+  @include chat_link;
+  @include chat_mention;
+  @include chat_ai;
+}
+
 @mixin article {
   font-size: 16px;
   line-height: 1.9;
