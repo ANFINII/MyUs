@@ -1,7 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { Message, MessageLink, MessageCreateIn, MessageUpdateIn, MessageReaction, MessageReactionIn, MessagePoll, MessagePollVoteIn } from 'types/internal/message'
-import { apiMessages, apiMessageLinks, apiMessage, apiMessageReaction, apiMessagePollVote, apiMessagePollClose } from 'api/uri'
+import { Message, MessageLink, MessageCreateIn, MessageUpdateIn, MessageReaction, MessageReactionIn, MessagePoll, MessagePollVoteIn, MessageAiIn, MessageAiOut } from 'types/internal/message'
+import { apiMessages, apiMessageLinks, apiMessageAi, apiMessage, apiMessageReaction, apiMessagePollVote, apiMessagePollClose } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const postMessage = async (request: MessageCreateIn): Promise<ApiOut<Message>> => {
@@ -34,4 +34,8 @@ export const postMessagePollVote = async (ulid: string, request: MessagePollVote
 
 export const postMessagePollClose = async (ulid: string): Promise<ApiOut<MessagePoll>> => {
   return await apiOut(apiClient('json').post(apiMessagePollClose(ulid)))
+}
+
+export const postMessageAi = async (request: MessageAiIn): Promise<ApiOut<MessageAiOut>> => {
+  return await apiOut(apiClient('json').post(apiMessageAi, camelSnake(request)))
 }

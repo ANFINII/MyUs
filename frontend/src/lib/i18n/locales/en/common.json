@@ -126,7 +126,9 @@
     "publishedAtAfterPeriod": "Set the publish date on or before the end of the period",
     "publishedAtPassed": "The publish date has passed and can no longer be changed",
     "aiPlanRequired": "AI is available on paid plans",
-    "aiKeyInvalid": "The API key is not valid"
+    "aiKeyInvalid": "The API key is not valid",
+    "aiNotConnected": "Connect your AI in custom settings",
+    "aiFailed": "Could not get an answer from the AI. Check your API key and your usage with the provider"
   },
   "gender": {
     "Male": "Male",
@@ -919,6 +921,20 @@
       "voterCount_other": "{{count}} votes",
       "close": "Close poll",
       "closed": "Closed"
+    },
+    "ai": {
+      "ask": "Ask AI",
+      "placeholder": "e.g. Summarize this topic in 3 lines",
+      "submit": "Ask",
+      "asking": "Thinking",
+      "close": "Close",
+      "label": "AI answer · edit freely",
+      "badge": "AI",
+      "quick": {
+        "summary": "Summarize this topic in 3 lines",
+        "reply": "Turn my thoughts into a reply",
+        "topic": "Suggest what to talk about next"
+      }
     }
   },
   "modal": {

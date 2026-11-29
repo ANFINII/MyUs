@@ -41,6 +41,7 @@ class PollPayload:
 class MessagePayload:
     ulid: str
     text: str
+    is_ai: bool
     created_at: str
     updated_at: str
     author: AuthorPayload
@@ -73,6 +74,7 @@ def build_message_payload(data: MessageDTO) -> MessagePayload:
     return MessagePayload(
         ulid=data.ulid,
         text=data.text,
+        is_ai=data.is_ai,
         created_at=data.created_at.isoformat(),
         updated_at=data.updated_at.isoformat(),
         author=AuthorPayload(

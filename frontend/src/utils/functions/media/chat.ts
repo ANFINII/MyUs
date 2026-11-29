@@ -146,6 +146,29 @@ export const textHtml = (text: string): string => {
   return p.outerHTML
 }
 
+const AI_BLOCK_SELECTOR = 'div[data-type="ai-block"]'
+
+export const aiBlockHtml = (text: string, label: string): string => {
+  const block = document.createElement('div')
+  block.setAttribute('data-type', 'ai-block')
+  block.setAttribute('data-label', label)
+  const lines = text.split('\n').filter((line) => line.trim().length > 0)
+  lines.forEach((line) => {
+    const p = document.createElement('p')
+    p.textContent = line
+    block.appendChild(p)
+  })
+  return `${block.outerHTML}<p></p>`
+}
+
+export const hasAiBlock = (html: string): boolean => new DOMParser().parseFromString(html, 'text/html').querySelector(AI_BLOCK_SELECTOR) !== null
+
+export const unwrapAiBlocks = (html: string): string => {
+  const doc = new DOMParser().parseFromString(html, 'text/html')
+  doc.querySelectorAll(AI_BLOCK_SELECTOR).forEach((block) => block.replaceWith(...Array.from(block.childNodes)))
+  return doc.body.innerHTML
+}
+
 export const messageText = (html: string): string => new DOMParser().parseFromString(html, 'text/html').body.textContent ?? ''
 
 export const messageFirstLine = (html: string): string => {

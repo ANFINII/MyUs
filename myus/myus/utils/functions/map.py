@@ -1,7 +1,20 @@
 from typing import assert_never
+from ..enum.ai import AiProvider
 from ..enum.i18n import Country, Currency, Locale, Region
 from ..enum.media import CommentType, CommentTypeNo, MediaType
 from ..enum.payment import PaymentStatus, ProductType
+
+
+def ai_model(provider: AiProvider) -> str:
+    match provider:
+        case AiProvider.GEMINI:
+            return "gemini-2.5-flash"
+        case AiProvider.OPENAI:
+            return "gpt-4o-mini"
+        case AiProvider.CLAUDE:
+            return "claude-opus-5-5"
+        case _:
+            assert_never(provider)
 
 
 def comment_type_map(type_no: CommentTypeNo) -> CommentType:

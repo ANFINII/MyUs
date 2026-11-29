@@ -12,6 +12,7 @@ def convert_data(obj: Message) -> MessageData:
         chat_id=obj.chat_id,
         reply_count=getattr(obj, "reply_count", 0),
         text=obj.text,
+        is_ai=obj.is_ai,
         created_at=obj.created_at,
         updated_at=obj.updated_at,
     )
@@ -25,4 +26,5 @@ def marshal_data(data: MessageData) -> Message:
         parent_id=data.parent_id,
         chat_id=data.chat_id,
         text=data.text,
+        is_ai=data.is_ai,
     )

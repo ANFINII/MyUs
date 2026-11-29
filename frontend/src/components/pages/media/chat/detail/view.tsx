@@ -11,7 +11,8 @@ import { postMessage, getReplies, putMessage, deleteMessage, postMessageReaction
 import { postLikeMedia } from 'api/internal/user'
 import { FetchError, MediaType, ReactionEmoji } from 'utils/constants/enum'
 import { dateLocal } from 'utils/functions/datetime'
-import { getChatSound, messageElementId, playChatSound, saveChatSound, textHtml } from 'utils/functions/media/chat'
+import { aiBlockHtml, getChatSound, hasAiBlock, messageElementId, playChatSound, saveChatSound, textHtml, unwrapAiBlocks } from 'utils/functions/media/chat'
+import { useAi } from 'components/hooks/useAi'
 import { useChatWebSocket } from 'components/hooks/useChatWebSocket'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
@@ -77,6 +78,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const { formatNumericDate } = useDatetime()
   const { navRef, handleNav, handleResize } = useNavResize()
   const { threadRef, handleThreadResize } = useThreadResize()
+  const { isAsking, handleAiAsk: askAi } = useAi()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const messageAreaRef = useRef<HTMLDivElement>(null)
@@ -308,16 +310,23 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   }
 
   const handlePollCreate = async (question: string, poll: MessagePollCreateIn) => {
-    const request: MessageCreateIn = { chatUlid: detail.ulid, text: textHtml(question), parentUlid: '', poll }
+    const request: MessageCreateIn = { chatUlid: detail.ulid, text: textHtml(question), parentUlid: '', isAi: false, poll }
     const ret = await postMessage(request)
     if (ret.isErr()) return handleToast(FetchError.Post, true)
+  }
+
+  const handleAiAsk = async (question: string): Promise<boolean> => {
+    const text = await askAi(detail.ulid, question)
+    if (!text) return false
+    setFormState((prev) => ({ ...prev, message: prev.message + aiBlockHtml(text, t('message.ai.label')) }))
+    return true
   }
 
   const handleMessageSubmit = async (e: FormEvent) => {
     e.preventDefault()
     if (loading || message.replace(/<[^>]*>/g, '').trim().length === 0) return
     handleLoading(true)
-    const request: MessageCreateIn = { chatUlid: detail.ulid, text: message, parentUlid: '' }
+    const request: MessageCreateIn = { chatUlid: detail.ulid, text: unwrapAiBlocks(message), parentUlid: '', isAi: hasAiBlock(message) }
     const ret = await postMessage(request)
     handleLoading(false)
     if (ret.isErr()) return handleToast(FetchError.Post, true)
@@ -328,7 +337,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     e.preventDefault()
     if (loading || !selectedMessage || reply.replace(/<[^>]*>/g, '').trim().length === 0) return
     handleLoading(true)
-    const request: MessageCreateIn = { chatUlid: detail.ulid, text: reply, parentUlid: selectedMessage.ulid }
+    const request: MessageCreateIn = { chatUlid: detail.ulid, text: reply, parentUlid: selectedMessage.ulid, isAi: false }
     const ret = await postMessage(request)
     handleLoading(false)
     if (ret.isErr()) return handleToast(FetchError.Post, true)
@@ -372,6 +381,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                       message={message}
                       mentionUsers={mentionUsers}
                       isDisabled={isDisabled}
+                      isAsking={isAsking}
                       onThread={handleThread}
                       onChange={handleMessage}
                       onSubmit={handleMessageSubmit}
@@ -381,6 +391,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                       onVote={handleVote}
                       onPollClose={handlePollClose}
                       onPollCreate={handlePollCreate}
+                      onAiAsk={handleAiAsk}
                     />
                   )}
                 </div>

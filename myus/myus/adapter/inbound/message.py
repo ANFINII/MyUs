@@ -2,14 +2,15 @@ from typing import assert_never
 from ninja import Query, Router
 from django.http import HttpRequest
 from myus.usecase.broadcast.core import broadcast_create_message, broadcast_delete_message, broadcast_update_message, broadcast_toggle_reaction, broadcast_update_poll
+from myus.usecase.ai.core import ask_chat_ai
 from myus.usecase.dto.message import MessagePollCreateDTO
 from myus.usecase.message.core import close_message_poll, create_message, delete_message, get_message_links, get_replies, toggle_message_reaction, update_message, vote_message_poll
 from myus.utils.common.logger import log
-from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
+from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from .auth import auth_check
 from .media import convert_author, convert_messages, convert_poll
 from .schema.common import ErrorOut, ErrorType, SuccessOut
-from .schema.message import MessageOut, MessageLinkOut, MessageCreateIn, MessageUpdateIn, MessageReactionIn, MessageReactionOut, MessagePollOut, MessagePollVoteIn
+from .schema.message import MessageAiIn, MessageAiOut, MessageOut, MessageLinkOut, MessageCreateIn, MessageUpdateIn, MessageReactionIn, MessageReactionOut, MessagePollOut, MessagePollVoteIn
 from .schema.user import AuthorOut
 
 
@@ -32,7 +33,7 @@ class MessageAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         poll = MessagePollCreateDTO(vote_limit=input.poll.vote_limit, ends_at=input.poll.ends_at, options=input.poll.options) if input.poll else None
-        message_ret = create_message(user_id, input.chat_ulid, input.text, input.parent_ulid, poll)
+        message_ret = create_message(user_id, input.chat_ulid, input.text, input.parent_ulid, input.is_ai, poll)
         if message_ret.is_err:
             message = message_ret.err_value.message
             match message_ret.err_value:
@@ -50,6 +51,7 @@ class MessageAPI:
             ulid=obj.ulid,
             reply_count=0,
             text=obj.text,
+            is_ai=obj.is_ai,
             created_at=obj.created_at,
             updated_at=obj.updated_at,
             author=AuthorOut(
@@ -66,6 +68,37 @@ class MessageAPI:
         broadcast_create_message(input.chat_ulid, obj, input.parent_ulid)
 
         return 200, data
+
+    @staticmethod
+    @router.post("/ai", response={200: MessageAiOut, 400: ErrorOut, 500: ErrorOut})
+    def post_ai(request: HttpRequest, input: MessageAiIn):
+        log.info("request", chat_ulid=input.chat_ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ask_ret = ask_chat_ai(user_id, input.chat_ulid, input.question)
+        if ask_ret.is_err:
+            message = ask_ret.err_value.message
+            match ask_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ask_ret.err_value)
+
+        text = ask_ret.ok_value
+        return 200, MessageAiOut(text=text)
 
     @staticmethod
     @router.get("/link", response={200: list[MessageLinkOut], 500: ErrorOut})
