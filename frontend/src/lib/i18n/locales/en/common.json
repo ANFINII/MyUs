@@ -924,7 +924,6 @@
     },
     "ai": {
       "ask": "Ask AI",
-      "placeholder": "What do you want to ask? Press Cmd + Enter to ask",
       "submit": "Ask",
       "asking": "Thinking",
       "close": "Close",

@@ -22,48 +22,35 @@
     color: rgb(120, 85, 230);
   }
 
-  .row {
-    display: flex;
-    align-items: flex-end;
-    gap: 6px;
+  .editor {
+    border: 1px solid rgb(200, 200, 200);
+    border-radius: 5px;
+    background: rgb(255, 255, 255);
+    overflow: hidden;
+
+    &:focus-within {
+      border-color: rgb(120, 85, 230);
+    }
   }
 
   .input {
-    flex: 1;
-    min-width: 0;
+    display: block;
+    width: 100%;
     min-height: 56px;
     max-height: 140px;
-    padding: 6px 12px;
+    padding: 8px 12px;
     font-family: inherit;
     font-size: 14px;
     line-height: 20px;
     field-sizing: content;
     resize: none;
-    border: 1px solid rgb(200, 200, 200);
-    border-radius: 5px;
-    background: rgb(255, 255, 255);
-
-    &:focus {
-      border-color: rgb(120, 85, 230);
-      outline: none;
-    }
+    border: none;
+    outline: none;
+    background: transparent;
   }
 
-  .submit {
-    flex-shrink: 0;
-    height: 36px;
-    padding: 0 15px;
-    font-size: 13px;
-    font-weight: 500;
-    white-space: nowrap;
-    color: rgb(255, 255, 255);
-    border: none;
-    border-radius: 5px;
-    background: rgb(120, 85, 230);
-    cursor: pointer;
-
-    &:disabled {
-      opacity: 0.6;
-    }
+  .actions {
+    display: flex;
+    padding: 4px;
   }
 }
