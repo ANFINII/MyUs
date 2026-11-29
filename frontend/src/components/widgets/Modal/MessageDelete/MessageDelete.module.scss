@@ -30,13 +30,8 @@
   }
 
   .text {
-    font-size: 14px;
-    overflow-wrap: anywhere;
     overflow: hidden;
 
-    @include tiptap.tiptap;
-    @include tiptap.chat_link;
-    @include tiptap.chat_mention;
-    @include tiptap.chat_ai;
+    @include tiptap.chat;
   }
 }
