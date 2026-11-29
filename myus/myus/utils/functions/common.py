@@ -1,3 +1,4 @@
+import html
 import re
 from django_ulid.models import ulid
 from django.conf import settings
@@ -33,3 +34,8 @@ def get_mention_ulids(html: str) -> list[str]:
     tags = re.findall(r'<span[^>]*data-type="mention"[^>]*>', html)
     ulids = [m.group(1) for t in tags if (m := re.search(r'data-id="([0-9A-Z]{26})"', t))]
     return list(dict.fromkeys(ulids))
+
+
+def html_text(value: str) -> str:
+    text = re.sub(r"<br\s*/?>|</p>|</li>|</div>", "\n", value)
+    return html.unescape(re.sub(r"<[^>]+>", "", text)).strip()

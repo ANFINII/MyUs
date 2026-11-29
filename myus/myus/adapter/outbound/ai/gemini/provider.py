@@ -1,11 +1,15 @@
 import requests
+from typing import Any
 from myus.domain.ai.interface import AiInterface
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.ai import AiProvider
+from myus.utils.functions.map import ai_model
 
 
 MODELS_URL = "https://generativelanguage.googleapis.com/v1beta/models"
 TIMEOUT_SECONDS = 10
+GENERATE_TIMEOUT_SECONDS = 60
 
 
 class GeminiProvider(AiInterface):
@@ -26,3 +30,21 @@ class GeminiProvider(AiInterface):
             return Result.err(FatalError(f"api error: {res.status_code}"))
 
         return Result.ok(True)
+
+    @Result.shield_exception()
+    def generate(self, api_key: str, system: str, prompt: str) -> Result[str, FatalError]:
+        url = f"{MODELS_URL}/{ai_model(AiProvider.GEMINI)}:generateContent"
+        body: dict[str, Any] = {"systemInstruction": {"parts": [{"text": system}]}, "contents": [{"role": "user", "parts": [{"text": prompt}]}]}
+        try:
+            res = requests.post(url, headers={"x-goog-api-key": api_key}, json=body, timeout=GENERATE_TIMEOUT_SECONDS)
+        except requests.RequestException as e:
+            log.error("network error", exc=e)
+            return Result.err(FatalError("network error"))
+
+        if not res.ok:
+            log.error("api error", status=res.status_code)
+            return Result.err(FatalError(f"api error: {res.status_code}"))
+
+        candidates = res.json().get("candidates") or []
+        parts = candidates[0].get("content", {}).get("parts", []) if candidates else []
+        return Result.ok("".join(p.get("text", "") for p in parts))

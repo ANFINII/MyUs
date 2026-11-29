@@ -26,6 +26,7 @@ export interface Message {
   ulid: string
   replyCount: number
   text: string
+  isAi: boolean
   createdAt: Date
   updatedAt: Date
   author: Author
@@ -63,6 +64,7 @@ export interface MessageCreateIn {
   chatUlid: string
   text: string
   parentUlid: string
+  isAi: boolean
   poll?: MessagePollCreateIn
 }
 
@@ -76,4 +78,13 @@ export interface MessageReactionIn {
 
 export interface MessagePollVoteIn {
   optionUlids: string[]
+}
+
+export interface MessageAiIn {
+  chatUlid: string
+  question: string
+}
+
+export interface MessageAiOut {
+  text: string
 }

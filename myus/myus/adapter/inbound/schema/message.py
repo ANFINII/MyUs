@@ -1,5 +1,6 @@
 from datetime import datetime
-from pydantic import BaseModel
+from typing import Annotated
+from pydantic import BaseModel, Field
 from myus.utils.enum.message import ReactionEmoji
 from .user import AuthorOut
 
@@ -14,7 +15,17 @@ class MessageCreateIn(BaseModel):
     chat_ulid: str
     text: str
     parent_ulid: str
+    is_ai: bool
     poll: MessagePollCreateIn | None
+
+
+class MessageAiIn(BaseModel):
+    chat_ulid: str
+    question: Annotated[str, Field(min_length=1, max_length=1000)]
+
+
+class MessageAiOut(BaseModel):
+    text: str
 
 
 class MessageUpdateIn(BaseModel):
@@ -54,6 +65,7 @@ class MessageOut(BaseModel):
     ulid: str
     reply_count: int
     text: str
+    is_ai: bool
     created_at: datetime
     updated_at: datetime
     author: AuthorOut

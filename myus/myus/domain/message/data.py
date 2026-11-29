@@ -11,5 +11,6 @@ class MessageData:
     chat_id: int
     reply_count: int
     text: str
+    is_ai: bool
     created_at: datetime
     updated_at: datetime

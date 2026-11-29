@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import Mention from '@tiptap/extension-mention'
 import Placeholder from '@tiptap/extension-placeholder'
 import { EditorView } from '@tiptap/pm/view'
-import { Editor, EditorContent, getMarkRange, useEditor } from '@tiptap/react'
+import { Editor, EditorContent, getMarkRange, mergeAttributes, Node, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import { SuggestionKeyDownProps, SuggestionProps } from '@tiptap/suggestion'
 import { MentionUser } from 'types/internal/message'
@@ -13,6 +13,7 @@ import { useMessageLinks } from 'components/hooks/useMessageLinks'
 import { useRecording } from 'components/hooks/useRecording'
 import Button from 'components/parts/Button'
 import ButtonClose from 'components/parts/Button/Close'
+import IconAi from 'components/parts/Icon/Ai'
 import IconMic from 'components/parts/Icon/Mic'
 import IconPoll from 'components/parts/Icon/Poll'
 import HStack from 'components/parts/Stack/Horizontal'
@@ -22,7 +23,19 @@ import MentionList from '../MentionList'
 import MessageLink from '../MessageLink'
 import SendButton from '../SendButton'
 
-const baseExtensions = [StarterKit.configure({ heading: false, link: { openOnClick: false } })]
+const AiBlock = Node.create({
+  name: 'aiBlock',
+  group: 'block',
+  content: 'block+',
+  defining: true,
+  addAttributes: () => ({
+    label: { default: '', parseHTML: (el) => el.getAttribute('data-label') ?? '', renderHTML: (attrs) => ({ 'data-label': attrs.label }) },
+  }),
+  parseHTML: () => [{ tag: 'div[data-type="ai-block"]' }],
+  renderHTML: ({ HTMLAttributes }) => ['div', mergeAttributes(HTMLAttributes, { 'data-type': 'ai-block' }), 0],
+})
+
+const baseExtensions = [StarterKit.configure({ heading: false, link: { openOnClick: false } }), AiBlock]
 
 const MENTION_LIMIT = 8
 
@@ -100,10 +113,11 @@ interface Props {
   onCancel?: () => void
   onSave?: () => void
   onPoll?: () => void
+  onAi?: () => void
 }
 
 export default function ChatEditor(props: Props): React.JSX.Element {
-  const { value, mentionUsers = [], disabled = false, placeholder, onChange, onCancel, onSave, onPoll } = props
+  const { value, mentionUsers = [], disabled = false, placeholder, onChange, onCancel, onSave, onPoll, onAi } = props
 
   const { t } = useTranslation()
   const valueRef = useRef(value)
@@ -247,6 +261,11 @@ export default function ChatEditor(props: Props): React.JSX.Element {
         {isSupported && (
           <button type="button" className={cx(style.action_button, isRecording && style.recording, isSpeaking && style.speaking)} onClick={handleToggle}>
             <IconMic size="16" />
+          </button>
+        )}
+        {onAi && !disabled && (
+          <button type="button" className={cx(style.action_button, style.ai_button)} title={t('message.ai.ask')} onClick={onAi}>
+            <IconAi size="16" />
           </button>
         )}
         {onPoll && !disabled && (
