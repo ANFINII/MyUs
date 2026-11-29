@@ -11,7 +11,7 @@ import { postMessage, getReplies, putMessage, deleteMessage, postMessageReaction
 import { postLikeMedia } from 'api/internal/user'
 import { FetchError, MediaType, ReactionEmoji } from 'utils/constants/enum'
 import { dateLocal } from 'utils/functions/datetime'
-import { aiBlockHtml, getChatSound, hasAiBlock, messageElementId, playChatSound, saveChatSound, textHtml, unwrapAiBlocks } from 'utils/functions/media/chat'
+import { aiBlockHtml, getChatSound, hasAiBlock, messageElementId, normalizeAiBlocks, playChatSound, saveChatSound, textHtml } from 'utils/functions/media/chat'
 import { useAi } from 'components/hooks/useAi'
 import { useChatWebSocket } from 'components/hooks/useChatWebSocket'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -326,7 +326,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     e.preventDefault()
     if (loading || message.replace(/<[^>]*>/g, '').trim().length === 0) return
     handleLoading(true)
-    const request: MessageCreateIn = { chatUlid: detail.ulid, text: unwrapAiBlocks(message), parentUlid: '', isAi: hasAiBlock(message) }
+    const request: MessageCreateIn = { chatUlid: detail.ulid, text: normalizeAiBlocks(message, t('message.ai.postedLabel')), parentUlid: '', isAi: hasAiBlock(message) }
     const ret = await postMessage(request)
     handleLoading(false)
     if (ret.isErr()) return handleToast(FetchError.Post, true)

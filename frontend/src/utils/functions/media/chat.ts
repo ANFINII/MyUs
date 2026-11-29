@@ -165,12 +165,25 @@ export const aiBlockHtml = (text: string, label: string, provider: string, model
 
 export const hasAiBlock = (html: string): boolean => new DOMParser().parseFromString(html, 'text/html').querySelector(AI_BLOCK_SELECTOR) !== null
 
-export const unwrapAiBlocks = (html: string): string => {
+export const normalizeAiBlocks = (html: string, label: string): string => {
   const doc = new DOMParser().parseFromString(html, 'text/html')
   doc.querySelectorAll(AI_BLOCK_SELECTOR).forEach((block) => {
-    const content = block.querySelector('[data-ai-content]') ?? block
     block.querySelector('[data-ai-head]')?.remove()
-    block.replaceWith(...Array.from(content.childNodes))
+    const content = block.querySelector('[data-ai-content]')
+    const children = Array.from((content ?? block).childNodes)
+    const head = doc.createElement('div')
+    head.setAttribute('data-ai-head', '')
+    ;['label', 'model', 'provider'].forEach((name) => {
+      const span = doc.createElement('span')
+      span.setAttribute(`data-ai-${name}`, '')
+      span.textContent = name === 'label' ? label : (block.getAttribute(`data-${name}`) ?? '')
+      head.appendChild(span)
+    })
+    const body = doc.createElement('div')
+    body.setAttribute('data-ai-content', '')
+    body.append(...children)
+    block.setAttribute('data-label', label)
+    block.replaceChildren(head, body)
   })
   return doc.body.innerHTML
 }

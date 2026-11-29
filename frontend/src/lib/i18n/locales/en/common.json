@@ -929,6 +929,7 @@
       "asking": "Thinking",
       "close": "Close",
       "label": "AI answer · edit freely",
+      "postedLabel": "AI answer",
       "badge": "AI",
       "quick": {
         "summary": "Summarize this topic in 3 lines",
