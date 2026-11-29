@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { SignupIn } from 'types/internal/auth'
 import { postSignup } from 'api/internal/auth'
 import { Country, FetchError, GenderType } from 'utils/constants/enum'
-import { nowDate, selectDate } from 'utils/functions/datetime'
+import { birthdayDate, birthdayParts, nowDate } from 'utils/functions/datetime'
 import { useApiError } from 'components/hooks/useApiError'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
@@ -12,6 +12,7 @@ import Main from 'components/layout/Main'
 import Alert from 'components/parts/Alert'
 import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
+import DateSelect from 'components/parts/Input/DateSelect'
 import Password from 'components/parts/Input/Password'
 import Radio from 'components/parts/Input/Radio'
 import SelectBox from 'components/parts/Input/SelectBox'
@@ -28,7 +29,7 @@ const initSignup: SignupIn = {
   password2: '',
   lastName: '',
   firstName: '',
-  year: nowDate.year - 50,
+  year: nowDate.year - 30,
   month: 6,
   day: 15,
   gender: GenderType.Male,
@@ -50,11 +51,11 @@ export default function Signup(props: Props): React.JSX.Element {
   const { message, handleError } = useApiError()
   const [values, setValues] = useState<SignupIn>({ ...initSignup, token, email, country: router.locale === 'en' ? Country.Us : Country.Jp })
 
-  const { years, months, days } = selectDate()
   const countryOptions = Object.entries(t('country', { returnObjects: true })).map(([value, label]) => ({ label, value }))
   const handleBack = () => router.push('/account/login')
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
+  const handleBirthday = (date: Date) => setValues({ ...values, ...birthdayParts(date) })
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
@@ -98,11 +99,7 @@ export default function Signup(props: Props): React.JSX.Element {
 
             <VStack gap="4">
               <p>{t('account.signup.birthday')}</p>
-              <HStack gap="2" full>
-                <SelectBox name="year" value={String(values.year)} options={years} onChange={handleSelect} />
-                <SelectBox name="month" value={String(values.month)} options={months} onChange={handleSelect} />
-                <SelectBox name="day" value={String(values.day)} options={days} onChange={handleSelect} />
-              </HStack>
+              <DateSelect value={birthdayDate(values.year, values.month, values.day)} mode="past" onChange={handleBirthday} />
             </VStack>
 
             <VStack gap="4">
