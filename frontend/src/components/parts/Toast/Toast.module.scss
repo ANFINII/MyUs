@@ -11,6 +11,7 @@
   opacity: 0;
   transform: translateY(20px);
   transition: all 0.2s 0s linear;
+  z-index: 100;
   pointer-events: none;
 
   &.active {
