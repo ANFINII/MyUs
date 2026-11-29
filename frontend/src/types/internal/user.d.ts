@@ -9,6 +9,7 @@ export interface UserMe {
   isActive: boolean
   isStaff: boolean
   isVideoAdOff: boolean
+  isAiConnected: boolean
 }
 
 export interface Author {

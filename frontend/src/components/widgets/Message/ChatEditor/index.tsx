@@ -112,12 +112,13 @@ interface Props {
   onChange?: (html: string) => void
   onCancel?: () => void
   onSave?: () => void
+  isAiDisabled?: boolean
   onPoll?: () => void
   onAi?: () => void
 }
 
 export default function ChatEditor(props: Props): React.JSX.Element {
-  const { value, mentionUsers = [], disabled = false, placeholder, onChange, onCancel, onSave, onPoll, onAi } = props
+  const { value, mentionUsers = [], disabled = false, isAiDisabled = false, placeholder, onChange, onCancel, onSave, onPoll, onAi } = props
 
   const { t } = useTranslation()
   const valueRef = useRef(value)
@@ -264,7 +265,7 @@ export default function ChatEditor(props: Props): React.JSX.Element {
           </button>
         )}
         {onAi && !disabled && (
-          <button type="button" className={style.action_button} title={t('message.ai.ask')} onClick={onAi}>
+          <button type="button" className={style.action_button} title={isAiDisabled ? t('error.aiNotConnected') : t('message.ai.ask')} disabled={isAiDisabled} onClick={onAi}>
             <IconAi size="18" />
           </button>
         )}

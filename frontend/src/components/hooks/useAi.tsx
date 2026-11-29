@@ -8,6 +8,7 @@ import { postMessageAi } from 'api/internal/message'
 import { deleteSettingCustomAi, putSettingCustomAi } from 'api/internal/setting'
 import { AiProvider, FetchError } from 'utils/constants/enum'
 import { useToast } from 'components/hooks/useToast'
+import { useUser } from 'components/hooks/useUser'
 
 const AI_KEY_SUFFIX_LENGTH = 4
 
@@ -33,6 +34,7 @@ export function useAi(props: Props = {}): OutProps {
 
   const queryClient = useQueryClient()
   const { t } = useTranslation()
+  const { updateUser } = useUser()
   const { handleToast } = useToast()
   const [isAiLoading, setIsAiLoading] = useState<boolean>(false)
   const [isAsking, setIsAsking] = useState<boolean>(false)
@@ -49,7 +51,7 @@ export function useAi(props: Props = {}): OutProps {
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Put), true)
     onChange?.({ aiProvider, aiKeySuffix: aiKey.trim().slice(-AI_KEY_SUFFIX_LENGTH) })
     setAiKey('')
-    await queryClient.invalidateQueries({ queryKey: queryKeys.settingCustom })
+    await Promise.all([updateUser(), queryClient.invalidateQueries({ queryKey: queryKeys.settingCustom })])
     handleToast(t('setting.custom.aiConnectDone'), false)
   }
 
@@ -59,7 +61,7 @@ export function useAi(props: Props = {}): OutProps {
     setIsAiLoading(false)
     if (ret.isErr()) return handleToast(FetchError.Delete, true)
     onChange?.({ aiProvider: undefined, aiKeySuffix: '' })
-    await queryClient.invalidateQueries({ queryKey: queryKeys.settingCustom })
+    await Promise.all([updateUser(), queryClient.invalidateQueries({ queryKey: queryKeys.settingCustom })])
     handleToast(t('setting.custom.aiDisconnectDone'), false)
   }
 
