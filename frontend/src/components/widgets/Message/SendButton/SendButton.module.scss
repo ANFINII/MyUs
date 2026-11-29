@@ -7,22 +7,46 @@
   padding: 0;
   margin-left: auto;
   color: rgb(255, 255, 255);
-  border: 1px solid rgb(40, 130, 255);
   border-radius: 4px;
-  background: rgb(40, 130, 255);
   cursor: pointer;
 
-  &:hover {
-    background: rgb(30, 120, 240);
-  }
-
-  &:active {
-    background: rgb(20, 110, 220);
-  }
-
   &:disabled {
-    border: 1px solid rgb(150, 200, 255);
-    background: rgb(150, 200, 255);
     cursor: initial;
+  }
+
+  &.blue {
+    border: 1px solid rgb(40, 130, 255);
+    background: rgb(40, 130, 255);
+
+    &:hover {
+      background: rgb(30, 120, 240);
+    }
+
+    &:active {
+      background: rgb(20, 110, 220);
+    }
+
+    &:disabled {
+      border: 1px solid rgb(150, 200, 255);
+      background: rgb(150, 200, 255);
+    }
+  }
+
+  &.purple {
+    border: 1px solid rgb(120, 85, 230);
+    background: rgb(120, 85, 230);
+
+    &:hover {
+      background: rgb(110, 75, 215);
+    }
+
+    &:active {
+      background: rgb(100, 65, 200);
+    }
+
+    &:disabled {
+      border: 1px solid rgb(195, 180, 245);
+      background: rgb(195, 180, 245);
+    }
   }
 }

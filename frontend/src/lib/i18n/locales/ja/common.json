@@ -907,12 +907,11 @@
     },
     "ai": {
       "ask": "AI に聞く",
-      "placeholder": "聞きたいことを入れる。Cmd + Enter で聞く",
       "submit": "聞く",
       "asking": "考えています",
       "close": "閉じる",
-      "label": "AI の返答・自由に直せます",
-      "postedLabel": "AI の返答"
+      "label": "AI返答・自由に直せます",
+      "postedLabel": "AI返答"
     },
     "mention": {
       "title": "メンバー",

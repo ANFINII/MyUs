@@ -2,6 +2,7 @@ import { ChangeEvent, KeyboardEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ButtonClose from 'components/parts/Button/Close'
 import style from './AiAsk.module.scss'
+import SendButton from '../SendButton'
 
 interface Props {
   isAsking: boolean
@@ -37,11 +38,11 @@ export default function AiAsk(props: Props): React.JSX.Element {
         <span>{t('message.ai.ask')}</span>
         <ButtonClose title={t('message.ai.close')} size="s" onClick={onClose} />
       </div>
-      <div className={style.row}>
-        <textarea value={question} placeholder={t('message.ai.placeholder')} maxLength={1000} rows={2} disabled={isAsking} className={style.input} onChange={handleQuestion} onKeyDown={handleKeyDown} />
-        <button type="button" className={style.submit} disabled={isDisabled} onClick={handleAsk}>
-          {isAsking ? t('message.ai.asking') : t('message.ai.submit')}
-        </button>
+      <div className={style.editor}>
+        <textarea value={question} maxLength={1000} rows={2} disabled={isAsking} className={style.input} onChange={handleQuestion} onKeyDown={handleKeyDown} />
+        <div className={style.actions}>
+          <SendButton title={isAsking ? t('message.ai.asking') : t('message.ai.submit')} color="purple" disabled={isDisabled} onClick={handleAsk} />
+        </div>
       </div>
     </div>
   )
