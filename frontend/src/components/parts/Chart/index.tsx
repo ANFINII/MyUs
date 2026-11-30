@@ -1,3 +1,4 @@
+import { PointerEvent, useState } from 'react'
 import style from './Chart.module.scss'
 
 const TICK_COUNT = 4
@@ -19,6 +20,15 @@ interface Props {
 export default function Chart(props: Props): React.JSX.Element {
   const { label, values, labels, formatValue = String } = props
 
+  const [activeIndex, setActiveIndex] = useState<number | null>(null)
+
+  const handlePointer = (e: PointerEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    const ratio = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1)
+    setActiveIndex(Math.round(ratio * (values.length - 1)))
+  }
+  const handleLeave = () => setActiveIndex(null)
+
   const max = Math.max(0, ...values)
   const min = Math.min(0, ...values)
   const step = niceStep(max - min || 1)
@@ -29,6 +39,9 @@ export default function Chart(props: Props): React.JSX.Element {
   const toX = (index: number) => (values.length > 1 ? (index / (values.length - 1)) * 100 : 50)
   const points = values.map((value, i) => `${toX(i)},${toY(value)}`).join(' ')
   const area = `0,${toY(bottom)} ${points} 100,${toY(bottom)}`
+  const lastIndex = labels.length - 1
+  const axisLabels = [labels[0], labels[Math.floor(lastIndex / 2)], labels[lastIndex]]
+  const activeValue = activeIndex !== null ? values[activeIndex] : undefined
 
   return (
     <div className={style.chart}>
@@ -38,16 +51,28 @@ export default function Chart(props: Props): React.JSX.Element {
             <span key={tick}>{formatValue(tick)}</span>
           ))}
         </div>
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label={label} className={style.plot}>
-          {ticks.map((tick) => (
-            <line key={tick} x1="0" x2="100" y1={toY(tick)} y2={toY(tick)} className={style.grid} />
-          ))}
-          <polygon points={area} className={style.area} />
-          <polyline points={points} className={style.line} />
-        </svg>
+        <div className={style.plot} onPointerMove={handlePointer} onPointerDown={handlePointer} onPointerLeave={handleLeave}>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label={label} className={style.svg}>
+            {ticks.map((tick) => (
+              <line key={tick} x1="0" x2="100" y1={toY(tick)} y2={toY(tick)} className={style.grid} />
+            ))}
+            <polygon points={area} className={style.area} />
+            <polyline points={points} className={style.line} />
+            {activeIndex !== null && <line x1={toX(activeIndex)} x2={toX(activeIndex)} y1="0" y2="100" className={style.cursor} />}
+          </svg>
+          {activeIndex !== null && activeValue !== undefined && (
+            <>
+              <span className={style.dot} style={{ left: `${toX(activeIndex)}%`, top: `${toY(activeValue)}%` }} />
+              <div className={style.tooltip} style={{ left: `${toX(activeIndex)}%` }}>
+                <span className={style.tooltip_label}>{labels[activeIndex]}</span>
+                <span className={style.tooltip_value}>{formatValue(activeValue)}</span>
+              </div>
+            </>
+          )}
+        </div>
       </div>
       <div className={style.labels}>
-        {labels.map((text, i) => (
+        {axisLabels.map((text, i) => (
           <span key={i}>{text}</span>
         ))}
       </div>
