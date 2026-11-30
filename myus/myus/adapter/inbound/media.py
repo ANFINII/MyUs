@@ -34,7 +34,7 @@ from .schema.comment import CommentOut, ReplyOut
 from .schema.common import ErrorOut, ErrorType, Limit, Offset
 from .schema.hashtag import HashtagOut
 from .schema.media.input import VideoCreateIn, AudioCreateIn, BlogCreateIn, ComicCreateIn, PictureCreateIn, ChatCreateIn, MediaReadIn, MediaWatchIn, VideoUploadIn, VideoUploadPartIn, VideoUploadCompleteIn
-from .schema.media.output import HomeOut, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut, MediaCreateOut, VideoUploadOut, VideoUploadPartOut, MediaReadOut, HiresOut, HiresUrlOut, ComicPageOut, PictureImageOut, PictureUrlOut
+from .schema.media.output import HomeOut, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut, MediaCreateOut, VideoUploadStartOut, VideoUploadPartOut, MediaReadOut, HiresOut, HiresUrlOut, ComicPageOut, PictureImageOut, PictureUrlOut
 from .schema.media.output import VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut
 from .schema.media.output import VideoDetailOut, AudioDetailOut, BlogDetailOut, ComicDetailOut, PictureDetailOut, ChatDetailOut
 from .schema.media.output import VideoDetailsOut, AudioDetailsOut, BlogDetailsOut, ComicDetailsOut, PictureDetailsOut, ChatDetailsOut
@@ -114,7 +114,7 @@ class VideoAPI:
         return 200, data
 
     @staticmethod
-    @router.post("/upload", response={200: VideoUploadOut, 400: ErrorOut, 500: ErrorOut})
+    @router.post("/upload", response={200: VideoUploadStartOut, 400: ErrorOut, 500: ErrorOut})
     def upload(request: HttpRequest, input: VideoUploadIn):
         log.info("request", input=input)
 
@@ -143,7 +143,7 @@ class VideoAPI:
                     assert_never(ret.err_value)
 
         upload = ret.ok_value
-        return 200, VideoUploadOut(token=upload.token, part_size=upload.part_size, part_count=upload.part_count)
+        return 200, VideoUploadStartOut(token=upload.token, part_size=upload.part_size, part_count=upload.part_count)
 
     @staticmethod
     @router.post("/upload/part", response={200: VideoUploadPartOut, 400: ErrorOut, 500: ErrorOut})

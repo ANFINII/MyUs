@@ -14,7 +14,7 @@ class MediaCreateOut(BaseModel):
     ulid: str
 
 
-class VideoUploadOut(BaseModel):
+class VideoUploadStartOut(BaseModel):
     token: str
     part_size: int
     part_count: int
