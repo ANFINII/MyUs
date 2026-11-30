@@ -1,6 +1,11 @@
 .card {
+  position: relative;
   width: 312px;
   cursor: pointer;
+
+  &:hover .watch_later_add {
+    opacity: 1;
+  }
 
   .video {
     display: block;
@@ -9,5 +14,13 @@
     object-fit: cover;
     border-radius: 9px 9px 0 0;
     background: rgb(0, 0, 0);
+  }
+
+  .watch_later_add {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    opacity: 0;
+    transition: opacity 0.2s, background-color 0.1s;
   }
 }
