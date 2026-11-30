@@ -64,7 +64,7 @@ def get_userpage_ads(search: str, owner_id: int) -> Result[list[AdvertiseData], 
 
 
 @Result.shield_exception()
-def is_following(follower_id: int, followee_id: int) -> Result[bool, FatalError]:
+def is_followed(follower_id: int, followee_id: int) -> Result[bool, FatalError]:
     repo = injector.get(FollowInterface)
     ids_ret = repo.get_ids(FollowFilterOption(follower_id=follower_id, followee_id=followee_id), FollowSortOption(), FollowPageOption())
     if ids_ret.is_err:
