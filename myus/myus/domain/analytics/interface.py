@@ -4,7 +4,7 @@ from datetime import date
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric
-from .data import AnalyticsCountData, AnalyticsDayTotalData, AnalyticsObjectTotalData
+from .data import AnalyticsCountData, AnalyticsDayTotalData, AnalyticsObjectTotalData, AnalyticsSourceTotalData
 
 
 ANALYTICS_WORK_LIMIT = 10
@@ -51,6 +51,10 @@ class AnalyticsCountInterface(ABC):
 
     @abstractmethod
     def sum_by_object(self, filter: FilterOption, page: PageOption) -> Result[list[AnalyticsObjectTotalData], FatalError]:
+        ...
+
+    @abstractmethod
+    def sum_by_source(self, filter: FilterOption) -> Result[list[AnalyticsSourceTotalData], FatalError]:
         ...
 
     @abstractmethod
