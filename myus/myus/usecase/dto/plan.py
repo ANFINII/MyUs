@@ -3,6 +3,6 @@ from myus.domain.payment.data import Money
 
 
 @dataclass(frozen=True, slots=True)
-class PlanPriceDTO:
+class PaymentPlanDTO:
     name: str
     price: Money

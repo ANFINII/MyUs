@@ -4,7 +4,7 @@ from myus.domain.payment.data import Money
 
 
 @dataclass(frozen=True, slots=True)
-class MembershipDTO:
+class PaymentMembershipDTO:
     price: Money | None
     is_closed: bool
     is_member: bool
