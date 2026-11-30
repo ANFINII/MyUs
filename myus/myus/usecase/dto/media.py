@@ -128,7 +128,7 @@ class VideoCreateDTO:
 
 
 @dataclass(frozen=True, slots=True)
-class VideoUploadDTO:
+class VideoUploadCreateDTO:
     channel_ulid: str
     filename: str
     content_type: str
@@ -136,7 +136,7 @@ class VideoUploadDTO:
 
 
 @dataclass(frozen=True, slots=True)
-class VideoUploadStartDTO:
+class VideoUploadDTO:
     token: str
     part_size: int
     part_count: int

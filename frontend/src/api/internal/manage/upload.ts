@@ -1,7 +1,7 @@
 import { err, ok } from 'neverthrow'
 import { LARGE_UPLOAD_TIMEOUT_MS, apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { UploadPartIn, VideoUploadCompleteIn, VideoUploadIn, VideoUploadPartIn } from 'types/internal/media/input'
+import { UploadPartIn, VideoUploadCompleteIn, VideoUploadCreateIn, VideoUploadPartIn } from 'types/internal/media/input'
 import { VideoUploadOut, VideoUploadPartOut } from 'types/internal/media/output'
 import { apiVideoUpload, apiVideoUploadComplete, apiVideoUploadPart } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
@@ -10,7 +10,7 @@ const PART_URL_COUNT = 10
 const PARALLEL_COUNT = 3
 const UPLOAD_FAILED = 'error.uploadFailed'
 
-export const postVideoUpload = async (request: VideoUploadIn): Promise<ApiOut<VideoUploadOut>> => {
+export const postVideoUpload = async (request: VideoUploadCreateIn): Promise<ApiOut<VideoUploadOut>> => {
   return await apiOut(apiClient('json').post(apiVideoUpload, camelSnake(request)))
 }
 

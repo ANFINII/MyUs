@@ -38,7 +38,7 @@ from ..analytics._convert import save_watch_data
 from ..category._convert import get_category_data
 from ..channel.core import get_channel_data
 from ..comment._convert import get_comments_data
-from ..dto.media import MediaCreateDTO, HomeDTO, VideoDetailDTO, AudioDetailDTO, BlogDetailDTO, ComicDetailDTO, PictureDetailDTO, ChatDetailDTO, VideoCreateDTO, AudioCreateDTO, BlogCreateDTO, ComicCreateDTO, PictureCreateDTO, ChatCreateDTO, VideoUploadDTO, VideoUploadStartDTO, VideoUploadPartDTO, VideoUploadCompleteDTO
+from ..dto.media import MediaCreateDTO, HomeDTO, VideoDetailDTO, AudioDetailDTO, BlogDetailDTO, ComicDetailDTO, PictureDetailDTO, ChatDetailDTO, VideoCreateDTO, AudioCreateDTO, BlogCreateDTO, ComicCreateDTO, PictureCreateDTO, ChatCreateDTO, VideoUploadCreateDTO, VideoUploadDTO, VideoUploadPartDTO, VideoUploadCompleteDTO
 from ..message._convert import get_messages_data
 from ..notification._convert import create_notification_data
 from ..payment._convert import get_video_max_size_data, get_video_ad_off_data, get_channel_member_data, get_chat_joinable_data, get_active_purchase_data, get_high_price_data, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data, get_seller_currency_data
@@ -123,7 +123,7 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Re
 
 
 @Result.shield_exception()
-def start_video_upload(user_id: int, input: VideoUploadDTO) -> Result[VideoUploadStartDTO, WriteError]:
+def start_video_upload(user_id: int, input: VideoUploadCreateDTO) -> Result[VideoUploadDTO, WriteError]:
     rule = upload_rule(MediaUpload.VIDEO)
     extension = file_extension(input.filename)
     if extension not in rule.extensions or not input.content_type.startswith(rule.content_type_prefix):
@@ -155,7 +155,7 @@ def start_video_upload(user_id: int, input: VideoUploadDTO) -> Result[VideoUploa
     upload_id = start_multipart_upload(path, input.content_type)
     token = create_upload_token(MultipartUploadData(path=path, upload_id=upload_id, user_id=user_id))
     part_count = math.ceil(input.size / UPLOAD_PART_SIZE)
-    return Result.ok(VideoUploadStartDTO(token=token, part_size=UPLOAD_PART_SIZE, part_count=part_count))
+    return Result.ok(VideoUploadDTO(token=token, part_size=UPLOAD_PART_SIZE, part_count=part_count))
 
 
 @Result.shield_exception()
