@@ -42,7 +42,7 @@ class MediaOut(BaseModel):
     content: str
     view_count: int
     like_count: int
-    is_member_only: bool
+    is_limited: bool
     is_published: bool
     published_at: datetime
     created_at: datetime
@@ -57,7 +57,7 @@ class MediaDetailOut(BaseModel):
     content: str
     view_count: int
     like_count: int
-    is_member_only: bool
+    is_limited: bool
     is_published: bool
     published_at: datetime
     created_at: datetime

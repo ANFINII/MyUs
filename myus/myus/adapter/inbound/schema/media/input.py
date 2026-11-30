@@ -7,7 +7,7 @@ from ..common import Title
 class VideoIn(BaseModel):
     channel_ulid: str
     category_ulid: str
-    is_member_only: bool
+    is_limited: bool
     is_published: bool
     published_at: datetime
     is_ad_shown: bool
@@ -41,7 +41,7 @@ class VideoUploadCompleteIn(BaseModel):
 class AudioIn(BaseModel):
     channel_ulid: str
     category_ulid: str
-    is_member_only: bool
+    is_limited: bool
     is_published: bool
     published_at: datetime
     title: Title
@@ -53,7 +53,7 @@ class BlogIn(BaseModel):
     channel_ulid: str
     category_ulid: str
     is_promotion: bool
-    is_member_only: bool
+    is_limited: bool
     is_published: bool
     published_at: datetime
     title: Title
@@ -66,7 +66,7 @@ class BlogIn(BaseModel):
 class ComicIn(BaseModel):
     channel_ulid: str
     category_ulid: str
-    is_member_only: bool
+    is_limited: bool
     is_published: bool
     published_at: datetime
     title: Title
@@ -76,7 +76,7 @@ class ComicIn(BaseModel):
 class PictureIn(BaseModel):
     channel_ulid: str
     category_ulid: str
-    is_member_only: bool
+    is_limited: bool
     is_published: bool
     published_at: datetime
     title: Title
@@ -86,7 +86,7 @@ class PictureIn(BaseModel):
 class ChatIn(BaseModel):
     channel_ulid: str
     category_ulid: str
-    is_member_only: bool
+    is_limited: bool
     is_published: bool
     published_at: datetime
     title: Title
@@ -98,7 +98,7 @@ class VideoUpdateIn(BaseModel):
     category_ulid: str
     title: Title
     content: str
-    is_member_only: bool
+    is_limited: bool
     is_published: bool
     published_at: datetime
     is_ad_shown: bool
@@ -110,7 +110,7 @@ class AudioUpdateIn(BaseModel):
     title: Title
     content: str
     lyric: str
-    is_member_only: bool
+    is_limited: bool
     is_published: bool
     published_at: datetime
 
@@ -127,7 +127,7 @@ class BlogUpdateIn(BaseModel):
     paid_text: str
     price: int
     is_promotion: bool
-    is_member_only: bool
+    is_limited: bool
     is_published: bool
     published_at: datetime
 
@@ -137,7 +137,7 @@ class ComicUpdateIn(BaseModel):
     title: Title
     content: str
     price: int
-    is_member_only: bool
+    is_limited: bool
     is_published: bool
     published_at: datetime
     pages: list[str]
@@ -150,7 +150,7 @@ class PictureUpdateIn(BaseModel):
     content: str
     price: int
     is_commercial: bool
-    is_member_only: bool
+    is_limited: bool
     is_published: bool
     published_at: datetime
     images: list[str]
@@ -163,7 +163,7 @@ class ChatUpdateIn(BaseModel):
     price: int
     ends_on: date | None
     sale_ends_on: date | None
-    is_member_only: bool
+    is_limited: bool
     is_published: bool
     published_at: datetime
 

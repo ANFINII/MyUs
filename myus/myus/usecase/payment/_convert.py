@@ -350,7 +350,7 @@ def get_channel_member_data(channel: ChannelData, user_id: int | None) -> Result
 
 @Result.shield_exception()
 def get_chat_joinable_data(chat: ChatData, user_id: int | None) -> Result[bool, FatalError]:
-    if chat.is_member_only:
+    if chat.is_limited:
         member_ret = get_channel_member_data(chat.channel, user_id)
         if member_ret.is_err:
             return Result.err(member_ret.err_value)

@@ -12,7 +12,7 @@ from ..common import filter_queryset, get_ids_queryset
 from ...common import get_save_new_ids, sort_ids
 
 
-COMIC_FIELDS = ["channel_id", "category_id", "title", "content", "image", "free_pages", "is_member_only", "is_published", "published_at", "updated_at"]
+COMIC_FIELDS = ["channel_id", "category_id", "title", "content", "image", "free_pages", "is_limited", "is_published", "published_at", "updated_at"]
 
 
 class ComicRepository(ComicInterface):

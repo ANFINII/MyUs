@@ -21,7 +21,7 @@ def convert_data(obj: Video) -> VideoData:
         is_ad_shown=obj.is_ad_shown,
         view_count=obj.view_count,
         like_count=obj.like_count,
-        is_member_only=obj.is_member_only,
+        is_limited=obj.is_limited,
         is_published=obj.is_published,
         published_at=obj.published_at,
         created_at=obj.created_at,
@@ -65,7 +65,7 @@ def marshal_data(data: VideoData) -> Video:
         encode_status=data.encode_status,
         is_ad_shown=data.is_ad_shown,
         view_count=data.view_count,
-        is_member_only=data.is_member_only,
+        is_limited=data.is_limited,
         is_published=data.is_published,
         published_at=data.published_at,
     )

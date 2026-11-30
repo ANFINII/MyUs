@@ -626,7 +626,7 @@ flowchart TB
 - 持ち主のプランが Premium より下がると、新しく加入できなくなる `error.membershipClosed`。今のメンバーは、自分で解約するまで続く
 - 解約は `POST /payment/membership/cancel`・`cancel_membership`。料金プランと同じく期間の終わりの解約を予約する。解約の本体は `cancel_subscription_data` で、料金プランの解約と同じものを使う
 - 毎月の支払 `invoice.paid` では、売上 `Sale` に加えて、投稿者への送金を `Transfer` で記録する。送金は `PaymentPaidContent.transfer_balances` で受け取る
-- メンバー限定の投稿は、メディアの `is_member_only` で印を付ける。6つのメディアすべてで付けられ、有料の部分とは別に判定する
+- メンバー限定の投稿は、メディアの `is_limited` で印を付ける。6つのメディアすべてで付けられ、有料の部分とは別に判定する
 - メンバーかどうかは `get_channel_member_data` で判定する。持ち主と、加入中か支払の遅れ中のメンバーシップがある人がメンバー。詳細の `mediaUser.is_member` で返す
 - メンバーでない人にも、一覧と詳細でタイトル・説明・サムネイルは出す。隠すのは中身で、動画の `video`・`convert`、オーディオの `audio`・`lyric`、ブログの `richtext`・`paid_text`、漫画の `pages`、画像の `images`、チャットの `messages`
 - 一覧では、見ている人によらず中身を空にする。中身を出すのは詳細だけで、持ち主の管理画面の一覧と詳細は `is_owner` で中身を出す

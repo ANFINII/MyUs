@@ -13,7 +13,7 @@ from ..common import filter_queryset, get_ids_queryset
 from ...common import get_save_new_ids, sort_ids
 
 
-AUDIO_FIELDS = ["channel_id", "category_id", "title", "content", "lyric", "image", "audio", "gain", "encode_status", "is_member_only", "is_published", "published_at", "updated_at"]
+AUDIO_FIELDS = ["channel_id", "category_id", "title", "content", "lyric", "image", "audio", "gain", "encode_status", "is_limited", "is_published", "published_at", "updated_at"]
 HIRES_FIELDS = ["audio_id", "file", "sample_rate", "bit_depth"]
 
 

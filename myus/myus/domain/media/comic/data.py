@@ -16,7 +16,7 @@ class ComicData:
     free_pages: int
     view_count: int
     like_count: int
-    is_member_only: bool
+    is_limited: bool
     is_published: bool
     published_at: datetime
     created_at: datetime
