@@ -103,6 +103,7 @@ class PaymentPlanOut(BaseModel):
 
 class PaymentMembershipOut(BaseModel):
     price: MoneyOut | None
+    is_closed: bool
     is_member: bool
     is_canceled: bool
     period_ends_at: datetime | None

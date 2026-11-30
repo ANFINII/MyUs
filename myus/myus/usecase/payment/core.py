@@ -207,8 +207,18 @@ def get_membership(user_id: int | None, channel_ulid: str) -> Result[MembershipD
         return Result.err(product_ret.err_value)
 
     product = product_ret.ok_value
-    if product is None or user_id is None:
-        return Result.ok(MembershipDTO(price=product.price if product is not None else None, is_member=False, is_canceled=False, period_ends_at=None))
+    if product is None:
+        return Result.ok(MembershipDTO(price=None, is_closed=False, is_member=False, is_canceled=False, period_ends_at=None))
+
+    owner_ret = get_user_data(user_id=channel.owner.id)
+    if owner_ret.is_err:
+        return Result.err(owner_ret.err_value)
+
+    owner = owner_ret.ok_value
+    owner_plan = get_plan(owner.user_plan.plan) if owner is not None else None
+    is_closed = owner_plan is None or not owner_plan.is_membership
+    if user_id is None:
+        return Result.ok(MembershipDTO(price=product.price, is_closed=is_closed, is_member=False, is_canceled=False, period_ends_at=None))
 
     subscription_ret = get_membership_subscription_data(user_id, product.ulid)
     if subscription_ret.is_err:
@@ -216,10 +226,10 @@ def get_membership(user_id: int | None, channel_ulid: str) -> Result[MembershipD
 
     subscription = subscription_ret.ok_value
     if subscription is None:
-        return Result.ok(MembershipDTO(price=product.price, is_member=False, is_canceled=False, period_ends_at=None))
+        return Result.ok(MembershipDTO(price=product.price, is_closed=is_closed, is_member=False, is_canceled=False, period_ends_at=None))
 
     is_canceled = subscription.canceled_at != datetime.min.replace(tzinfo=timezone.utc)
-    return Result.ok(MembershipDTO(price=product.price, is_member=True, is_canceled=is_canceled, period_ends_at=subscription.period_ends_at))
+    return Result.ok(MembershipDTO(price=product.price, is_closed=is_closed, is_member=True, is_canceled=is_canceled, period_ends_at=subscription.period_ends_at))
 
 
 @Result.shield_exception()
