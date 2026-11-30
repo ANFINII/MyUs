@@ -1,4 +1,4 @@
-import { AnalyticsMetric, AnalyticsPeriod, Currency, MediaType } from 'utils/constants/enum'
+import { AnalyticsMetric, AnalyticsPeriod, AnalyticsSource, Currency, MediaType } from 'utils/constants/enum'
 
 export interface AnalyticsParams {
   period: AnalyticsPeriod
@@ -9,6 +9,11 @@ export interface AnalyticsSeries {
   metric: AnalyticsMetric
   previousTotal: number
   counts: number[]
+}
+
+export interface AnalyticsSourceCount {
+  source: AnalyticsSource
+  count: number
 }
 
 export interface AnalyticsEarning {
@@ -29,7 +34,9 @@ export interface AnalyticsWork {
 export interface AnalyticsOut {
   countedFrom: Date
   countedTo: Date
+  userpage: AnalyticsSeries
   series: AnalyticsSeries[]
+  sources: AnalyticsSourceCount[]
   works: AnalyticsWork[]
   earning?: AnalyticsEarning
 }
@@ -45,6 +52,7 @@ export interface AnalyticsMediaOut {
   countedFrom: Date
   countedTo: Date
   series: AnalyticsSeries[]
+  sources: AnalyticsSourceCount[]
 }
 
 export interface AnalyticsCard {

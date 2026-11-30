@@ -13,6 +13,7 @@ import Link from 'components/parts/Link'
 import Tabs from 'components/parts/Tabs'
 import PlanHint from 'components/widgets/PlanHint'
 import style from './Analytics.module.scss'
+import AnalyticsSources from './Sources'
 import AnalyticsSummary from './Summary'
 
 interface Props {
@@ -26,7 +27,7 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t } = useTranslation()
-  const { periodItems, formatCount, countCards, gainedLostCards, earningCard } = useAnalytics()
+  const { periodItems, formatCount, countCards, gainedLostCards, userpageCard, earningCard } = useAnalytics()
 
   const handlePeriod = (period: AnalyticsPeriod) => router.push({ pathname: router.pathname, query: { ...router.query, period } })
   const handleMediaType = (e: ChangeEvent<HTMLSelectElement>) => {
@@ -43,7 +44,7 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
     )
   }
 
-  const cards = [...countCards(data.series), ...gainedLostCards(data.series), ...(data.earning ? [earningCard(data.earning)] : [])]
+  const cards = [...countCards(data.series), ...gainedLostCards(data.series), userpageCard(data.userpage), ...(data.earning ? [earningCard(data.earning)] : [])]
 
   const works = data.works.map((work, i) => ({ ...work, rank: i + 1 }))
   const columns: Column<AnalyticsWork & { rank: number }>[] = [
@@ -73,6 +74,8 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
         </div>
 
         <AnalyticsSummary cards={cards} countedFrom={data.countedFrom} />
+
+        <AnalyticsSources sources={data.sources} />
 
         <section className={style.section}>
           <h2 className={style.section_title}>{t('manage.analytics.works')}</h2>

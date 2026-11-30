@@ -120,6 +120,46 @@
     }
   }
 
+  .sources {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .source {
+    display: grid;
+    align-items: center;
+    gap: 12px;
+    grid-template-columns: 200px minmax(0, 1fr) 120px;
+    font-size: 13px;
+
+    .source_track {
+      height: 10px;
+      border-radius: 5px;
+      background: rgb(240, 240, 240);
+    }
+
+    .source_bar {
+      height: 10px;
+      border-radius: 5px;
+      background: rgb(50, 110, 200);
+    }
+
+    .source_count {
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .source_rate {
+      margin-left: 8px;
+      color: rgb(110, 110, 110);
+    }
+
+    @media screen and (max-width: 760px) {
+      grid-template-columns: 120px minmax(0, 1fr) 96px;
+    }
+  }
+
   .rank {
     width: 56px;
   }
