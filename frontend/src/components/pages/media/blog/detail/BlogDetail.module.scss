@@ -54,13 +54,18 @@
   }
 }
 
-@media screen and (max-width: 900px) {
+@media screen and (max-width: 960px) {
   .media_detail {
     gap: 16px;
     padding: 16px;
 
     .side {
       width: 240px;
+
+      .toc {
+        height: 100%;
+        max-height: none;
+      }
     }
   }
 }
