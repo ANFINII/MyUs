@@ -466,6 +466,9 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 | `is_long_hires` | 1時間以上のハイレゾ音源 | - | - | - | ○ | ○ |
 | `is_high_price` | 高い値段 | - | - | - | ○ | ○ |
 | `is_membership` | メンバーシップを開く | - | - | - | ○ | ○ |
+| `is_analytics` | アナリティクス | - | - | - | ○ | ○ |
+
+FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プランの画面に出すものだけを持ち、Ultimate を持たない。機能を使えるかは `utils/functions/user.ts` の `hasPlanFeature` で決め、Ultimate は Premium と同じ機能として判定する。
 
 #### Category / Hashtag
 - カテゴリーは日本語と英語の名前を持つ。ハッシュタグは入力された名前だけ
