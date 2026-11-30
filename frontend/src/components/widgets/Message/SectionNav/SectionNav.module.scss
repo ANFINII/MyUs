@@ -8,6 +8,10 @@
   height: 100%;
   border-right: 1px solid rgba(0, 0, 0, 0.1);
 
+  .nav_back {
+    display: none;
+  }
+
   .nav_toggle {
     display: flex;
     align-items: center;
@@ -116,6 +120,24 @@
       background: rgb(255, 255, 255);
       box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
       z-index: 60;
+    }
+
+    .nav_back {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      height: 40px;
+      padding: 0 15px;
+      font-size: 14px;
+      color: rgb(100, 100, 100);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+
+      &:hover {
+        color: rgb(0, 100, 255);
+        background: rgb(245, 250, 255);
+      }
     }
 
     .nav_toggle,
