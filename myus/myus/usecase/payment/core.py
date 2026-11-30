@@ -34,9 +34,9 @@ from ._convert import cancel_subscription_data, delete_products_data, get_member
 from ..advertise._convert import get_ad_price_data
 from ..channel.core import get_channel_data
 from ..dto.ledger import LedgerRowDTO
-from ..dto.membership import MembershipDTO
-from ..dto.plan import PlanPriceDTO
-from ..dto.seller import SaleDTO, SellerDTO
+from ..dto.membership import PaymentMembershipDTO
+from ..dto.plan import PaymentPlanDTO
+from ..dto.seller import PaymentSaleDTO, PaymentSellerDTO
 from ..media._convert import get_media_repository
 from ..user.core import get_user_data
 
@@ -194,7 +194,7 @@ def create_product_checkout(user_id: int, product_ulid: str, locale: Locale) -> 
 
 
 @Result.shield_exception()
-def get_membership(user_id: int | None, channel_ulid: str) -> Result[MembershipDTO, FindError]:
+def get_membership(user_id: int | None, channel_ulid: str) -> Result[PaymentMembershipDTO, FindError]:
     channel_ret = get_channel_data(channel_ulid)
     if channel_ret.is_err:
         return Result.err(channel_ret.err_value)
@@ -209,7 +209,7 @@ def get_membership(user_id: int | None, channel_ulid: str) -> Result[MembershipD
 
     product = product_ret.ok_value
     if product is None:
-        return Result.ok(MembershipDTO(price=None, is_closed=False, is_member=False, is_canceled=False, period_ends_at=None))
+        return Result.ok(PaymentMembershipDTO(price=None, is_closed=False, is_member=False, is_canceled=False, period_ends_at=None))
 
     owner_ret = get_user_data(user_id=channel.owner.id)
     if owner_ret.is_err:
@@ -219,7 +219,7 @@ def get_membership(user_id: int | None, channel_ulid: str) -> Result[MembershipD
     owner_plan = get_plan(owner.user_plan.plan) if owner is not None else None
     is_closed = owner_plan is None or not owner_plan.is_membership
     if user_id is None:
-        return Result.ok(MembershipDTO(price=product.price, is_closed=is_closed, is_member=False, is_canceled=False, period_ends_at=None))
+        return Result.ok(PaymentMembershipDTO(price=product.price, is_closed=is_closed, is_member=False, is_canceled=False, period_ends_at=None))
 
     subscription_ret = get_membership_subscription_data(user_id, product.ulid)
     if subscription_ret.is_err:
@@ -227,10 +227,10 @@ def get_membership(user_id: int | None, channel_ulid: str) -> Result[MembershipD
 
     subscription = subscription_ret.ok_value
     if subscription is None:
-        return Result.ok(MembershipDTO(price=product.price, is_closed=is_closed, is_member=False, is_canceled=False, period_ends_at=None))
+        return Result.ok(PaymentMembershipDTO(price=product.price, is_closed=is_closed, is_member=False, is_canceled=False, period_ends_at=None))
 
     is_canceled = subscription.canceled_at != datetime.min.replace(tzinfo=timezone.utc)
-    return Result.ok(MembershipDTO(price=product.price, is_closed=is_closed, is_member=True, is_canceled=is_canceled, period_ends_at=subscription.period_ends_at))
+    return Result.ok(PaymentMembershipDTO(price=product.price, is_closed=is_closed, is_member=True, is_canceled=is_canceled, period_ends_at=subscription.period_ends_at))
 
 
 @Result.shield_exception()
@@ -585,7 +585,7 @@ def get_subscription(user_id: int) -> Result[SubscriptionData | None, FatalError
 
 
 @Result.shield_exception()
-def get_plan_prices(user_id: int) -> Result[list[PlanPriceDTO], FindError]:
+def get_plan_prices(user_id: int) -> Result[list[PaymentPlanDTO], FindError]:
     subscription_ret = get_subscription(user_id)
     if subscription_ret.is_err:
         return Result.err(subscription_ret.err_value)
@@ -604,7 +604,7 @@ def get_plan_prices(user_id: int) -> Result[list[PlanPriceDTO], FindError]:
 
         currency = country_currency(user.profile.country)
 
-    return Result.ok([PlanPriceDTO(name=p.name, price=plan_price(p, currency)) for p in PLANS])
+    return Result.ok([PaymentPlanDTO(name=p.name, price=plan_price(p, currency)) for p in PLANS])
 
 
 @Result.shield_exception()
@@ -737,7 +737,7 @@ def create_payment_method_session(user_id: int, locale: Locale) -> Result[Paymen
 
 
 @Result.shield_exception()
-def get_seller(user_id: int) -> Result[SellerDTO, FindError]:
+def get_seller(user_id: int) -> Result[PaymentSellerDTO, FindError]:
     user_ret = get_user_data(user_id=user_id)
     if user_ret.is_err:
         return Result.err(user_ret.err_value)
@@ -756,10 +756,10 @@ def get_seller(user_id: int) -> Result[SellerDTO, FindError]:
 
     seller = seller_ret.ok_value
     if seller is None:
-        return Result.ok(SellerDTO(is_available=is_available, is_registered=False, is_enabled=False, currency=currency))
+        return Result.ok(PaymentSellerDTO(is_available=is_available, is_registered=False, is_enabled=False, currency=currency))
 
     if seller.is_enabled:
-        return Result.ok(SellerDTO(is_available=is_available, is_registered=True, is_enabled=True, currency=currency))
+        return Result.ok(PaymentSellerDTO(is_available=is_available, is_registered=True, is_enabled=True, currency=currency))
 
     repo = get_payment_repository(seller.provider)
     status_ret = repo.get_seller(seller.external_id)
@@ -773,10 +773,10 @@ def get_seller(user_id: int) -> Result[SellerDTO, FindError]:
                 save_ret = save_payment_seller_data(replace(seller, is_enabled=is_enabled))
                 if save_ret.is_err:
                     return Result.err(save_ret.err_value)
-            return Result.ok(SellerDTO(is_available=is_available, is_registered=True, is_enabled=is_enabled, currency=currency))
+            return Result.ok(PaymentSellerDTO(is_available=is_available, is_registered=True, is_enabled=is_enabled, currency=currency))
         case SellerStatusFailedData(error=error, message=message):
             log.warning("seller status failed", user_id=user_id, error=error.value, message=message)
-            return Result.ok(SellerDTO(is_available=is_available, is_registered=True, is_enabled=seller.is_enabled, currency=currency))
+            return Result.ok(PaymentSellerDTO(is_available=is_available, is_registered=True, is_enabled=seller.is_enabled, currency=currency))
         case _:
             assert_never(status)
 
@@ -827,7 +827,7 @@ def onboard_seller(user_id: int, locale: Locale) -> Result[SellerOnboardResult, 
 
 
 @Result.shield_exception()
-def get_sales(user_id: int, year: int) -> Result[list[SaleDTO], FatalError]:
+def get_sales(user_id: int, year: int) -> Result[list[PaymentSaleDTO], FatalError]:
     repo = injector.get(LedgerEntryInterface)
     entry_types = [LedgerEntryType.SALE, LedgerEntryType.REFUND, LedgerEntryType.TRANSFER, LedgerEntryType.TRANSFER_REVERSAL]
     ids_ret = repo.get_ids(LedgerEntryFilterOption(seller_id=user_id, entry_types=entry_types, occurred_from=make_aware(datetime(year, 1, 1)), occurred_to=make_aware(datetime(year + 1, 1, 1))), LedgerEntrySortOption(), LedgerEntryPageOption())
@@ -851,7 +851,7 @@ def get_sales(user_id: int, year: int) -> Result[list[SaleDTO], FatalError]:
     for entry in entries:
         entry_map.setdefault((entry.transaction_id, entry.event_id), []).append(entry)
 
-    sales: list[SaleDTO] = []
+    sales: list[PaymentSaleDTO] = []
     for (transaction_id, _), group in entry_map.items():
         paid = [e for e in group if e.entry_type in (LedgerEntryType.SALE, LedgerEntryType.REFUND)]
         if len(paid) == 0:
@@ -860,7 +860,7 @@ def get_sales(user_id: int, year: int) -> Result[list[SaleDTO], FatalError]:
         transaction = transaction_map[transaction_id]
         amount = sum(e.amount for e in paid)
         earning = -sum(e.amount for e in group if e.entry_type in (LedgerEntryType.TRANSFER, LedgerEntryType.TRANSFER_REVERSAL))
-        sales.append(SaleDTO(
+        sales.append(PaymentSaleDTO(
             entry_type=paid[0].entry_type,
             payment_type=PaymentType.SUBSCRIPTION if transaction.subscription_id != 0 else PaymentType.ONE_TIME,
             currency=transaction.currency,

@@ -5,7 +5,7 @@ from myus.utils.enum.payment import LedgerEntryType, PaymentType
 
 
 @dataclass(frozen=True, slots=True)
-class SellerDTO:
+class PaymentSellerDTO:
     is_available: bool
     is_registered: bool
     is_enabled: bool
@@ -13,7 +13,7 @@ class SellerDTO:
 
 
 @dataclass(frozen=True, slots=True)
-class SaleDTO:
+class PaymentSaleDTO:
     entry_type: LedgerEntryType
     payment_type: PaymentType
     currency: Currency
