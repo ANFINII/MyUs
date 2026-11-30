@@ -315,7 +315,7 @@ class VideoConverter:
             if 'cuda' in accelerator.scale_filter:
                 scale_filter += ":interp_algo=bilinear"  # より高速
         else:
-            scale_filter = f"scale={profile.width}:{profile.height}:force_original_aspect_ratio=decrease:flags=bilinear"  # 高速
+            scale_filter = f"scale={profile.width}:{profile.height}:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=bilinear"  # 高速
 
         cmd.extend(['-vf', scale_filter]) # パディング処理を簡略化
         encoder = accelerator.encoder if accelerator else 'libx264' # 映像エンコーダー設定
@@ -657,7 +657,7 @@ class VideoConverter:
             '-protocol_whitelist', 'file',
             '-i', input_path,
             '-y',
-            '-vf', f"scale={profile.width}:{profile.height}:force_original_aspect_ratio=decrease",
+            '-vf', f"scale={profile.width}:{profile.height}:force_original_aspect_ratio=decrease:force_divisible_by=2",
             '-c:v', 'libx264',
             '-preset', 'ultrafast',  # 最速
             '-crf', '28',  # 品質下げて高速化
