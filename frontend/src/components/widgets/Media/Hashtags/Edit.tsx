@@ -3,17 +3,11 @@ import { useTranslation } from 'react-i18next'
 import { Hashtag } from 'types/internal/hashtag'
 import { putMediaHashtags } from 'api/internal/hashtag'
 import { MediaPath, MediaType } from 'utils/constants/enum'
-import cx from 'utils/functions/cx'
 import { useDragSort } from 'components/hooks/useDragSort'
 import { useToast } from 'components/hooks/useToast'
-import Button from 'components/parts/Button'
-import ButtonClose from 'components/parts/Button/Close'
-import IconGrip from 'components/parts/Icon/Grip'
 import Input from 'components/parts/Input'
-import Spinner from 'components/parts/Spinner'
-import HStack from 'components/parts/Stack/Horizontal'
-import VStack from 'components/parts/Stack/Vertical'
 import style from './Hashtags.module.scss'
+import MediaEditArea from '../EditArea'
 
 const HASHTAG_MAX_COUNT = 20
 const HASHTAG_MAX_LENGTH = 30
@@ -49,7 +43,7 @@ export default function HashtagsEdit(props: Props): React.JSX.Element {
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [inputTag, setInputTag] = useState<string>('')
   const [editTags, setEditTags] = useState<Hashtag[]>([...hashtags])
-  const { dragIndex, dragOverIndex, dragItem } = useDragSort(editTags, setEditTags)
+  const drag = useDragSort(editTags, setEditTags)
 
   const isLimit = editTags.length >= HASHTAG_MAX_COUNT
   const normalizedInput = normalizeName(inputTag)
@@ -86,55 +80,37 @@ export default function HashtagsEdit(props: Props): React.JSX.Element {
     handleToast(t('hashtag.saved'), false)
   }
 
+  const candidates = [
+    ...(showNewRow
+      ? [
+          {
+            key: normalizedInput,
+            label: (
+              <>
+                #{normalizedInput} <span className={style.new_label}>{t('hashtag.new')}</span>
+              </>
+            ),
+            onAdd: handleAddNew,
+          },
+        ]
+      : []),
+    ...filteredMaster.map((m) => ({ key: m.ulid, label: `#${m.name}`, onAdd: () => handleAddMaster(m) })),
+  ]
+  const chips = editTags.map((tag, index) => ({ key: tag.name, label: <span>#{tag.name}</span>, onDelete: () => handleDelete(index) }))
+
   return (
-    <VStack gap="2" className={style.edit_area}>
-      <Input placeholder={t('hashtag.placeholder')} maxLength={HASHTAG_MAX_LENGTH} value={inputTag} onChange={handleInput} className={style.input} />
-      <VStack gap="1" className={style.master_list}>
-        {isLimit ? (
-          <span className={style.empty}>{t('hashtag.limit')}</span>
-        ) : isMasterLoading ? (
-          <HStack justify="center" className={style.loading}>
-            <Spinner color="gray" size="s" />
-          </HStack>
-        ) : (
-          <>
-            {showNewRow && (
-              <HStack gap="2" justify="between" className={style.master_row}>
-                <span className={style.master_name}>
-                  #{normalizedInput} <span className={style.new_label}>{t('hashtag.new')}</span>
-                </span>
-                <Button size="s" color="blue" name={t('action.add')} onClick={handleAddNew} />
-              </HStack>
-            )}
-            {filteredMaster.map((m) => (
-              <HStack key={m.ulid} gap="2" justify="between" className={style.master_row}>
-                <span className={style.master_name}>#{m.name}</span>
-                <Button size="s" color="blue" name={t('action.add')} onClick={() => handleAddMaster(m)} />
-              </HStack>
-            ))}
-            {!showNewRow && filteredMaster.length === 0 && <span className={style.empty}>{t('hashtag.empty')}</span>}
-          </>
-        )}
-      </VStack>
-      <HStack gap="4" wrap>
-        {editTags.map((tag, index) => (
-          <span
-            key={tag.name}
-            className={cx(style.edit_chip, dragIndex === index && style.dragging, dragOverIndex === index && style.drag_over)}
-            {...dragItem(index)}
-          >
-            <span className={style.drag_handle}>
-              <IconGrip size="12" />
-            </span>
-            <span>#{tag.name}</span>
-            <ButtonClose title={t('action.delete')} size="xs" onClick={() => handleDelete(index)} />
-          </span>
-        ))}
-      </HStack>
-      <HStack gap="2" className={style.edit_actions}>
-        <Button size="s" name={t('action.cancel')} disabled={isLoading} onClick={onCancel} />
-        <Button size="s" color="green" name={t('action.save')} loading={isLoading} onClick={handleSave} />
-      </HStack>
-    </VStack>
+    <MediaEditArea
+      input={<Input placeholder={t('hashtag.placeholder')} maxLength={HASHTAG_MAX_LENGTH} value={inputTag} onChange={handleInput} />}
+      candidates={candidates}
+      chips={chips}
+      limitText={t('hashtag.limit')}
+      emptyText={t('hashtag.empty')}
+      isLimit={isLimit}
+      isSearching={isMasterLoading}
+      isSaving={isLoading}
+      drag={drag}
+      onCancel={onCancel}
+      onSave={handleSave}
+    />
   )
 }
