@@ -56,3 +56,5 @@ export const addHeadingLinks = (html: string, linkLabel: string): string => {
   })
   return doc.body.innerHTML
 }
+
+export const normalizeRichtext = (html: string): string => (html.trim() === '<p></p>' ? '' : html.trim())

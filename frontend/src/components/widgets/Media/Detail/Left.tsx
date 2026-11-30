@@ -92,10 +92,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
 
   const handleLike = async () => {
     const ulid = String(router.query.ulid ?? '')
-    const pathname = pathMediaName(router.pathname)
-    const mediaType = mediaTypeMap[pathname]
-    if (!mediaType) return
-    const request: LikeMediaIn = { ulid, mediaType }
+    const request: LikeMediaIn = { ulid, mediaType: mediaTypeMap[media.mediaPath] }
     const ret = await postLikeMedia(request)
     if (ret.isErr()) return handleToast(FetchError.Post, true)
     const data = ret.value

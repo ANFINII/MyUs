@@ -4,7 +4,7 @@ import { MentionUser, Message, MessagePollCreateIn, MessageReply } from 'types/i
 import { ReactionEmoji } from 'utils/constants/enum'
 import { reactionEmojiMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
-import { bottomSpace, markSelfMentions, messageElementId, messageText, removeMessageLinks, topSpace } from 'utils/functions/media/chat'
+import { bottomSpace, markSelfMentions, messageElementId, messageText, removeMessageLinks, topSpace, isEmptyHtml } from 'utils/functions/media/chat'
 import { sanitizeHtml } from 'utils/functions/sanitize'
 import { useClickOutside } from 'components/hooks/useClickOutside'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -97,7 +97,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
   }
 
   const handleEditSubmit = () => {
-    if (editText.replace(/<[^>]*>/g, '').trim().length === 0) return
+    if (isEmptyHtml(editText)) return
     onEdit?.(message.ulid, editText)
     setIsEdit(false)
   }

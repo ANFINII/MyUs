@@ -2,7 +2,8 @@ import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Hashtag } from 'types/internal/hashtag'
 import { putMediaHashtags } from 'api/internal/hashtag'
-import { MediaPath, MediaType } from 'utils/constants/enum'
+import { MediaPath } from 'utils/constants/enum'
+import { mediaTypeMap } from 'utils/constants/map'
 import { useDragSort } from 'components/hooks/useDragSort'
 import { useToast } from 'components/hooks/useToast'
 import Input from 'components/parts/Input'
@@ -12,15 +13,6 @@ import MediaEditArea from '../EditArea'
 const HASHTAG_MAX_COUNT = 20
 const HASHTAG_MAX_LENGTH = 30
 const ALLOWED_PATTERN = /^[ぁ-んァ-ヶー一-龯a-zA-Z]+$/
-
-const pathToTypeMap: Record<MediaPath, MediaType> = {
-  [MediaPath.Video]: MediaType.Video,
-  [MediaPath.Audio]: MediaType.Audio,
-  [MediaPath.Blog]: MediaType.Blog,
-  [MediaPath.Comic]: MediaType.Comic,
-  [MediaPath.Picture]: MediaType.Picture,
-  [MediaPath.Chat]: MediaType.Chat,
-}
 
 const normalizeName = (raw: string): string => raw.trim().replace(/^#+/, '').toLowerCase()
 const isValidName = (name: string): boolean => name.length > 0 && name.length <= HASHTAG_MAX_LENGTH && ALLOWED_PATTERN.test(name)
@@ -67,7 +59,7 @@ export default function HashtagsEdit(props: Props): React.JSX.Element {
   const handleSave = async () => {
     setIsLoading(true)
     const ret = await putMediaHashtags({
-      mediaType: pathToTypeMap[mediaPath],
+      mediaType: mediaTypeMap[mediaPath],
       mediaUlid,
       hashtags: editTags,
     })
