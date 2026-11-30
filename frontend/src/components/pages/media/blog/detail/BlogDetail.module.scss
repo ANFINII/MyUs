@@ -41,6 +41,9 @@
     width: 400px;
 
     .toc {
+      position: static;
+      height: 100%;
+      max-height: none;
       padding: 20px;
     }
   }
