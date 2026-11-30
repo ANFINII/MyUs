@@ -8,9 +8,12 @@ import StarterKit from '@tiptap/starter-kit'
 import { SuggestionKeyDownProps, SuggestionProps } from '@tiptap/suggestion'
 import { MentionUser, MessagePollCreateIn } from 'types/internal/message'
 import cx from 'utils/functions/cx'
-import { appendMessageLinks, messageLinkHrefs, messageLinkUlid, removeMessageLinks, shortUrl } from 'utils/functions/media/chat'
+import { aiBlockHtml, appendMessageLinks, messageLinkHrefs, messageLinkUlid, removeMessageLinks, shortUrl } from 'utils/functions/media/chat'
+import { useAi } from 'components/hooks/useAi'
 import { useMessageLinks } from 'components/hooks/useMessageLinks'
 import { useRecording } from 'components/hooks/useRecording'
+import { useRouter } from 'components/hooks/useRouter'
+import { useUser } from 'components/hooks/useUser'
 import Button from 'components/parts/Button'
 import ButtonClose from 'components/parts/Button/Close'
 import IconAi from 'components/parts/Icon/Ai'
@@ -120,19 +123,19 @@ interface Props {
   mentionUsers?: MentionUser[]
   disabled?: boolean
   placeholder?: string
-  isAiConnected?: boolean
-  isAsking?: boolean
   onChange?: (html: string) => void
   onCancel?: () => void
   onSave?: () => void
-  onPollCreate?: (question: string, poll: MessagePollCreateIn) => void
-  onAiAsk?: (question: string) => Promise<boolean>
+  onPollCreate: (question: string, poll: MessagePollCreateIn) => void
 }
 
 export default function ChatEditor(props: Props): React.JSX.Element {
-  const { value, mentionUsers = [], disabled = false, placeholder, isAiConnected = false, isAsking = false, onChange, onCancel, onSave, onPollCreate, onAiAsk } = props
+  const { value, mentionUsers = [], disabled = false, placeholder, onChange, onCancel, onSave, onPollCreate } = props
 
+  const router = useRouter()
   const { t } = useTranslation()
+  const { user } = useUser()
+  const { isAsking, handleAiAsk: askAi } = useAi()
   const valueRef = useRef(value)
   const onChangeRef = useRef(onChange)
   const onSaveRef = useRef(onSave)
@@ -255,13 +258,14 @@ export default function ChatEditor(props: Props): React.JSX.Element {
   const handleAi = () => setIsAi(!isAi)
 
   const handleAiAsk = async (question: string) => {
-    if (!onAiAsk) return
-    const isDone = await onAiAsk(question)
-    if (isDone) setIsAi(false)
+    const ai = await askAi(String(router.query.ulid ?? ''), question)
+    if (!ai) return
+    onChange?.(valueRef.current + aiBlockHtml(ai.text, t('message.ai.label'), ai.provider, ai.model))
+    setIsAi(false)
   }
 
   const handlePollCreate = (question: string, poll: MessagePollCreateIn) => {
-    onPollCreate?.(question, poll)
+    onPollCreate(question, poll)
     setIsModal(false)
   }
 
@@ -294,12 +298,12 @@ export default function ChatEditor(props: Props): React.JSX.Element {
               <IconMic size="16" />
             </button>
           )}
-          {onAiAsk && !disabled && (
-            <button type="button" className={style.action_button} title={isAiConnected ? t('message.ai.ask') : t('error.aiNotConnected')} disabled={!isAiConnected} onClick={handleAi}>
+          {!disabled && (
+            <button type="button" className={style.action_button} title={user.isAiConnected ? t('message.ai.ask') : t('error.aiNotConnected')} disabled={!user.isAiConnected} onClick={handleAi}>
               <IconAi size="18" />
             </button>
           )}
-          {onPollCreate && !disabled && (
+          {!disabled && (
             <button type="button" className={style.action_button} title={t('message.poll.create')} onClick={handleModal}>
               <IconPoll size="16" />
             </button>
@@ -314,7 +318,7 @@ export default function ChatEditor(props: Props): React.JSX.Element {
           )}
         </div>
       </div>
-      {onPollCreate && <PollCreateModal open={isModal} onClose={handleModal} onCreate={handlePollCreate} />}
+      <PollCreateModal open={isModal} onClose={handleModal} onCreate={handlePollCreate} />
     </div>
   )
 }

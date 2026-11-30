@@ -18,8 +18,6 @@ interface Props {
   reply: string
   mentionUsers: MentionUser[]
   isDisabled: boolean
-  isAiConnected: boolean
-  isAsking: boolean
   threadRef: RefCallback<HTMLDivElement>
   onClose: () => void
   onResize: (e: MouseEvent) => void
@@ -31,11 +29,10 @@ interface Props {
   onVote: (ulid: string, optionUlids: string[]) => void
   onPollClose: (ulid: string) => void
   onPollCreate: (question: string, poll: MessagePollCreateIn) => void
-  onAiAsk: (question: string) => Promise<boolean>
 }
 
 export default function SectionThread(props: Props): React.JSX.Element {
-  const { selectedMessage, replies, focusUlid, reply, mentionUsers, isDisabled, isAiConnected, isAsking, threadRef, onClose, onResize, onChange, onSubmit, onEdit, onDelete, onReaction, onVote, onPollClose, onPollCreate, onAiAsk } = props
+  const { selectedMessage, replies, focusUlid, reply, mentionUsers, isDisabled, threadRef, onClose, onResize, onChange, onSubmit, onEdit, onDelete, onReaction, onVote, onPollClose, onPollCreate } = props
 
   const { t } = useTranslation()
 
@@ -54,12 +51,12 @@ export default function SectionThread(props: Props): React.JSX.Element {
       <div className={style.thread_area}>
         {selectedMessage && (
           <>
-            <MessageItem message={selectedMessage} isTop isDisabled={isDisabled} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} onVote={onVote} onPollClose={onPollClose} />
+            <MessageItem message={selectedMessage} mentionUsers={mentionUsers} isTop isDisabled={isDisabled} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} onVote={onVote} onPollClose={onPollClose} onPollCreate={onPollCreate} />
             <Divide label={t('action.reply')} position="left" height="thin" marginV="mv_8" marginH="mh_8" />
           </>
         )}
         {replies.map((r) => (
-          <MessageItem key={r.ulid} message={r} isFocus={r.ulid === focusUlid} isDisabled={isDisabled} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} onVote={onVote} onPollClose={onPollClose} />
+          <MessageItem key={r.ulid} message={r} mentionUsers={mentionUsers} isFocus={r.ulid === focusUlid} isDisabled={isDisabled} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} onVote={onVote} onPollClose={onPollClose} onPollCreate={onPollCreate} />
         ))}
         <footer className={style.thread_footer}>
           <form onSubmit={onSubmit}>
@@ -68,11 +65,8 @@ export default function SectionThread(props: Props): React.JSX.Element {
               mentionUsers={mentionUsers}
               disabled={isDisabled}
               placeholder={isDisabled ? t('message.loginRequired') : ''}
-              isAiConnected={isAiConnected}
-              isAsking={isAsking}
               onChange={onChange}
               onPollCreate={onPollCreate}
-              onAiAsk={onAiAsk}
             />
           </form>
         </footer>
