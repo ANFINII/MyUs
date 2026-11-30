@@ -63,7 +63,7 @@ export default function HiresDownload(props: Props): React.JSX.Element {
   }
 
   const cancel = { name: t('action.cancel'), color: 'white' as const, onClick: handleModal }
-  const download = { name: t('media.audio.hiresDownload'), color: 'blue' as const, loading, onClick: handleDownload }
+  const download = { name: t('action.download'), color: 'blue' as const, loading, onClick: handleDownload }
   const purchase = { name: t('media.purchase'), color: 'blue' as const, loading, onClick: handlePurchase }
   const actions = isPurchased ? [download, cancel] : user.isActive ? [purchase, cancel] : [cancel]
 

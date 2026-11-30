@@ -67,7 +67,7 @@ export default function PictureDetail(props: Props): React.JSX.Element {
           <section className={style.original}>
             <p className={style.original_title}>{t('media.picture.originalTitle')}</p>
             <p className={style.original_label}>{saleLabel}</p>
-            <Button color="green" size="s" name={t('media.picture.originalDownload')} loading={loading} onClick={handleDownload} />
+            <Button color="green" size="s" name={t('action.download')} loading={loading} onClick={handleDownload} />
           </section>
         )}
         {product && !isOwner && !isPurchased && !isMemberLocked && (

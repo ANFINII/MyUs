@@ -282,7 +282,7 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
   - 詳細（`GET /media/audio/{ulid}`）は、`hires`（サンプリングレート・ビット深度。売っていなければ null）・`product`（`ulid`・`price`）・`is_purchased` を返す。ファイルの場所は返さない
   - ダウンロード（`GET /media/audio/{ulid}/hires`・`get_hires_url`）：投稿者と購入した人にだけ、5分（`PRIVATE_URL_EXPIRE`）だけ使える URL を返す。購入していなければ `error.hiresNotPurchased`
   - 編集画面の「ハイレゾの販売」（`pages/manage/audio/HiresSale`）：FLAC の先頭の情報（STREAMINFO）を読んで、24bit・48kHz〜192kHz かと値段の範囲を確かめてから送る（`utils/functions/hires.ts`）。大きなファイルなので、この送信だけタイムアウトを30分（`LARGE_UPLOAD_TIMEOUT_MS`）にする。「有料で販売する」の切り替えを入れたときだけ入力欄を出す。販売中は切り替えを入れたまま固定し、止めるのは「販売をやめる」のボタンにする。Standard 未満や口座が無いときは切り替えを押せなくし、案内（`widgets/SellerHint`）を出す
-  - 詳細画面：投稿者と購入した人には「ハイレゾをダウンロード」、ほかの人には購入の枠（`widgets/Paywall`。記事の有料部分と同じ部品）を出す
+  - 詳細画面：投稿者と購入した人には「ダウンロード」、ほかの人には購入の枠（`widgets/Paywall`。記事の有料部分と同じ部品）を出す
   - 本番は S3 の署名付き URL。開発は `config/storages.py` の `SignedFileSystemStorage` が署名付きの URL（`/private/{token}`）を作り、DEBUG のときだけの `serve_private` が署名と期限を確かめて渡す
 - 再生時間は DB に持たない。一覧のカードにカーソルを乗せたとき・再生したときに、ブラウザが曲の情報（metadata）だけを読んで出す。再生中の曲のカードは出したままにする
 - 一覧のカードのジャケットを押すと、画面の下のミニプレイヤーで再生する。ページを移っても再生を続け、曲が終わったら同じ一覧の次の曲に進む（`AudioPlayerProvider`・`widgets/MiniPlayer`）
@@ -334,7 +334,7 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
   - URL には、タブで開かずに保存されるよう、ダウンロードとして渡す指定 `response-content-disposition` を付ける。ハイレゾの URL も同じ関数 `create_download_url` で作る
 - 作成・編集画面では、漫画のページと同じ部品 `widgets/ImageListEditor` で5枚まで足す・外す・並べ替える。販売の入力は漫画と同じ `widgets/SaleInput` に、商用の可否の切り替えを入れる。画像をまとめて送るので、作成と編集の送信だけタイムアウトを30分 `LARGE_UPLOAD_TIMEOUT_MS` にする
 - 詳細画面では、漫画と同じ `widgets/ImageViewer` で1枚ずつ切りかえる。選んだ画像の幅・高さ・形式を右に寄せて出す。画像の上では右クリックのメニューとドラッグを止める。署名付き URL は1時間で切れるが、開いている間に開発者ツールなどで保存されることは防げない
-- 販売していれば、投稿者と購入した人には「原寸をダウンロード」、ほかの人には購入の枠 `widgets/Paywall` を出す。どちらにも枚数と商用の可否を出す。ダウンロードは全部の画像を、少しずつ間を空けて続けて落とす
+- 販売していれば、投稿者と購入した人には「ダウンロード」、ほかの人には購入の枠 `widgets/Paywall` を出す。どちらにも枚数と商用の可否を出す。ダウンロードは全部の画像を、少しずつ間を空けて続けて落とす
 
 #### Blog（ブログ）
 - リッチテキスト

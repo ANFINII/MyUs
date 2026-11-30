@@ -838,6 +838,7 @@
     "update": "更新",
     "add": "追加",
     "copyUrl": "URLをコピー",
+    "download": "ダウンロード",
     "reply": "返信",
     "expand": "拡大表示",
     "collapse": "縮小表示"
@@ -1769,7 +1770,6 @@
     },
     "audio": {
       "hiresTitle": "ハイレゾ音源",
-      "hiresDownload": "ハイレゾをダウンロード",
       "hiresNotice": "購入後、ダウンロードできるようになるまで少し時間がかかる場合があります。"
     },
     "blog": {
@@ -1789,7 +1789,6 @@
     },
     "picture": {
       "originalTitle": "原寸の画像",
-      "originalDownload": "原寸をダウンロード",
       "originalNotice": "購入後、ダウンロードできるようになるまで少し時間がかかる場合があります。",
       "saleLabel": "{{count}}枚 / {{commercial}}",
       "commercialAllowed": "商用での利用ができます",
