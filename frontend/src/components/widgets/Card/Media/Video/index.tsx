@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { Video } from 'types/internal/media/output'
 import { useRouter } from 'components/hooks/useRouter'
 import Card from 'components/parts/Card'
+import WatchLaterAdd from 'components/widgets/WatchLaterAdd'
 import style from './Video.module.scss'
 import CardMediaContent from '../Content'
 
@@ -31,6 +32,7 @@ export default function VideoCard(props: Props): React.JSX.Element {
       <div onClick={handleClick} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
         <video ref={videoRef} src={convert} poster={image} muted loop playsInline preload="none" className={style.video} />
       </div>
+      <WatchLaterAdd videoUlid={ulid} className={style.watch_later_add} />
       <CardMediaContent href={`/media/video/${ulid}`} media={item} />
     </Card>
   )

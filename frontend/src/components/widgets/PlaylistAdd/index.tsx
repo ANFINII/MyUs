@@ -5,11 +5,11 @@ import { isTranslationKey } from 'lib/i18n'
 import { Playlist } from 'types/internal/playlist'
 import { deletePlaylistAudio, getPlaylists, postPlaylist, postPlaylistAudio } from 'api/internal/playlist'
 import { FetchError } from 'utils/constants/enum'
-import cx from 'utils/functions/cx'
 import { toDate } from 'utils/functions/datetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { useUser } from 'components/hooks/useUser'
 import Button from 'components/parts/Button'
+import ButtonCircle from 'components/parts/Button/Circle'
 import IconPlus from 'components/parts/Icon/Plus'
 import Input from 'components/parts/Input'
 import CheckBox from 'components/parts/Input/CheckBox'
@@ -89,9 +89,7 @@ export default function PlaylistAdd(props: Props): React.JSX.Element {
 
   return (
     <>
-      <button type="button" title={t('playlist.add')} className={cx(style.button, className)} onClick={handleModal}>
-        <IconPlus size="1.25em" />
-      </button>
+      <ButtonCircle title={t('playlist.add')} icon={<IconPlus size="1.25em" />} className={className} onClick={handleModal} />
 
       <Modal open={isModal} onClose={handleModal} title={t('playlist.add')} size="s">
         {user.isActive ? (
