@@ -49,7 +49,7 @@ export default function SectionThread(props: Props): React.JSX.Element {
       <div className={style.thread_area}>
         {selectedMessage && (
           <>
-            <MessageItem message={selectedMessage} isThreadTop isDisabled={isDisabled} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} onVote={onVote} onPollClose={onPollClose} />
+            <MessageItem message={selectedMessage} isTop isDisabled={isDisabled} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} onVote={onVote} onPollClose={onPollClose} />
             <Divide label={t('action.reply')} position="left" height="thin" marginV="mv_8" marginH="mh_8" />
           </>
         )}

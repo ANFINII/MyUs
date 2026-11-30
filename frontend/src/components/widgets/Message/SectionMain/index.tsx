@@ -55,7 +55,7 @@ export default function SectionMain(props: Props): React.JSX.Element {
       {messages.map((msg, index) => (
         <div key={msg.ulid}>
           <DateDivider createdAt={msg.createdAt} prevCreatedAt={index > 0 ? messages[index - 1]?.createdAt : undefined} />
-          <MessageItem message={msg} isFocus={msg.ulid === focusUlid} isDisabled={isDisabled} onThread={onThread} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} onVote={onVote} onPollClose={onPollClose} />
+          <MessageItem message={msg} isFocus={msg.ulid === focusUlid} isTop={index === 0} isDisabled={isDisabled} onThread={onThread} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} onVote={onVote} onPollClose={onPollClose} />
         </div>
       ))}
       <footer className={style.chat_footer}>
