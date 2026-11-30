@@ -23,7 +23,7 @@ def validate(obj: MessagePollData) -> Result[None, ValidationError]:
 
 def validate_ends_at(ends_at: datetime | None, now: datetime) -> Result[None, ValidationError]:
     if ends_at is not None and ends_at <= now:
-        return Result.err(ValidationError("error.pollEndsAt"))
+        return Result.err(ValidationError("error.pollEndsAtPast"))
 
     return Result.ok(None)
 

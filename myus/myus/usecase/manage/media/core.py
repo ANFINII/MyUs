@@ -309,7 +309,7 @@ def delete_manage_audio(user_id: int, ulids: list[str]) -> Result[None, InputErr
     purchase_ids = purchase_ids_ret.ok_value
     if len(purchase_ids) > 0:
         log.warning("purchased", ulids=ulids, user_id=user_id)
-        return Result.err(ValidationError("error.deletePurchased"))
+        return Result.err(ValidationError("error.mediaDeletePurchased"))
 
     delete_ret = atomic_result(lambda: delete_audio_data(delete_ids))
     if delete_ret.is_err:
@@ -601,7 +601,7 @@ def delete_manage_blog(user_id: int, ulids: list[str]) -> Result[None, InputErro
     purchase_ids = purchase_ids_ret.ok_value
     if len(purchase_ids) > 0:
         log.warning("purchased", ulids=ulids, user_id=user_id)
-        return Result.err(ValidationError("error.deletePurchased"))
+        return Result.err(ValidationError("error.mediaDeletePurchased"))
 
     delete_ret = atomic_result(lambda: delete_blog_data(delete_ids))
     if delete_ret.is_err:
@@ -779,7 +779,7 @@ def delete_manage_comic(user_id: int, ulids: list[str]) -> Result[None, InputErr
     purchase_ids = purchase_ids_ret.ok_value
     if len(purchase_ids) > 0:
         log.warning("purchased", ulids=ulids, user_id=user_id)
-        return Result.err(ValidationError("error.deletePurchased"))
+        return Result.err(ValidationError("error.mediaDeletePurchased"))
 
     delete_ret = atomic_result(lambda: delete_comic_data(delete_ids))
     if delete_ret.is_err:
@@ -956,7 +956,7 @@ def delete_manage_picture(user_id: int, ulids: list[str]) -> Result[None, InputE
     purchase_ids = purchase_ids_ret.ok_value
     if len(purchase_ids) > 0:
         log.warning("purchased", ulids=ulids, user_id=user_id)
-        return Result.err(ValidationError("error.deletePurchased"))
+        return Result.err(ValidationError("error.mediaDeletePurchased"))
 
     delete_ret = atomic_result(lambda: delete_picture_data(delete_ids))
     if delete_ret.is_err:
@@ -1074,7 +1074,7 @@ def update_manage_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[
     is_period_extended = obj.ends_on is not None and input.ends_on is not None and input.ends_on > obj.ends_on
     if len(purchase_ids) > 0 and input.ends_on != obj.ends_on and not is_period_extended:
         log.warning("purchased", ulid=ulid, user_id=user_id)
-        return Result.err(ValidationError("error.periodShortened"))
+        return Result.err(ValidationError("error.chatPeriodShortened"))
 
     save_product = product if input.price > 0 else None
     is_price_changed = product is None or input.price != product.price.amount
@@ -1148,7 +1148,7 @@ def delete_manage_chat(user_id: int, ulids: list[str]) -> Result[None, InputErro
     purchase_ids = purchase_ids_ret.ok_value
     if len(purchase_ids) > 0:
         log.warning("purchased", ulids=ulids, user_id=user_id)
-        return Result.err(ValidationError("error.deletePurchased"))
+        return Result.err(ValidationError("error.mediaDeletePurchased"))
 
     message_repo = injector.get(MessageInterface)
     reply_ids_ret = message_repo.get_ids(MessageFilterOption(chat_ids=delete_ids, is_parent=False), MessageSortOption(), MessagePageOption())

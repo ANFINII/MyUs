@@ -100,7 +100,7 @@ def ask_chat_ai(user_id: int, chat_ulid: str, question: str) -> Result[MessageAi
     generate_ret = get_ai_repository(custom.ai_provider).generate(decrypt_secret(custom.ai_encrypted_key), AI_CHAT_SYSTEM, prompt)
     if generate_ret.is_err:
         log.warning("generate failed", user_id=user_id, provider=custom.ai_provider)
-        return Result.err(ValidationError("error.aiFailed"))
+        return Result.err(ValidationError("error.aiReplyFailed"))
 
     text = generate_ret.ok_value
     data = MessageAiDTO(provider=custom.ai_provider, model=ai_model(custom.ai_provider), text=text)

@@ -66,7 +66,7 @@ def validate_uploads(files: list[tuple[UploadedFile | None, UploadType]]) -> Res
 
         if file.size is None or file.size > rule.max_size:
             log.warning("too large", upload_type=upload_type.value, size=file.size)
-            return Result.err(ValidationError("error.fileTooLarge"))
+            return Result.err(ValidationError("error.fileSizeExceeded"))
 
         if isinstance(upload_type, ImageUpload) and not is_image(file):
             log.warning("not an image", upload_type=upload_type.value, extension=extension, content_type=content_type)

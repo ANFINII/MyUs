@@ -17,6 +17,22 @@
 "publishedAtPast": "公開日時は今日より前の日付にできません"
 ```
 
+## エラーの文言
+
+`common.json` の `error` は、まとまりごとに並べる。まとまりの順は、共通の `forbidden`・`createFailed` などを先頭にし、そのあとは [ubiquitous.md](ubiquitous.md) の章の順にする。ユーザー → 作品とメディア → まとめる → つながる → 数 → お金 → 広告。まとまりの中は起きる順にし、見つからない → プラン → 入力 → 状態 → 失敗 の流れにする。新しいキーは、そのまとまりの中の起きる順の位置に入れる。ほかのまとまりの途中に入れない。
+
+```json
+// よい例
+"playlistNotFound": "プレイリストが見つかりません",
+"playlistPlanRequired": "プレイリストは有料プランで作成できます",
+"playlistLimit": "Basic プランで作成できるプレイリストは2つまでです",
+
+// だめな例
+"membershipPlanRequired": "メンバーシップは Premium 以上のプランで開けます",
+"analyticsPlanRequired": "アナリティクスは Premium 以上のプランで使えます",
+"membershipDeleteJoined": "一度でも加入した人がいたメンバーシップは閉じられません",
+```
+
 ## 同じ形は近くに
 
 同じ型・同じ意味のものは近くにまとめる。

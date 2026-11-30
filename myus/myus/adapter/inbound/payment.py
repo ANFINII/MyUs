@@ -483,7 +483,7 @@ class PaymentAPI:
                 return 200, None
             case RevokeFailedData(error=error, message=message):
                 log.error("cancel revoke failed", error=error.value, message=message)
-                return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.cancellationRevokeFailed")
+                return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.cancelRevokeFailed")
 
     @staticmethod
     @router.post("/change", response={200: None, 400: ErrorOut, 500: ErrorOut})

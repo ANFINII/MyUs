@@ -81,7 +81,7 @@ def create_auth_tokens(user_id: int) -> Result[tuple[str, str] | None, FatalErro
 def login_user(username: str, password: str) -> Result[int | None, ValidateError]:
     if get_failure_count(username) >= LOGIN_FAILURE_LIMIT:
         log.warning("blocked: too many attempts", username=username)
-        return Result.err(ValidationError("error.tooManyAttempts"))
+        return Result.err(ValidationError("error.loginAttemptsExceeded"))
 
     repo = injector.get(UserInterface)
     user_id_ret = repo.authenticate(username, password)
