@@ -1,29 +1,8 @@
-import { ChangeEvent, useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { useQueryClient } from '@tanstack/react-query'
-import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { Channel } from 'types/internal/channel'
-import { Video, VideoList } from 'types/internal/media/output'
+import { VideoList } from 'types/internal/media/output'
 import { deleteManageVideos } from 'api/internal/manage/delete'
-import { EncodeStatus, FetchError } from 'utils/constants/enum'
-import { toDate } from 'utils/functions/datetime'
-import { useDatetime } from 'components/hooks/useDatetime'
-import { useLoading } from 'components/hooks/useLoading'
-import { usePagination } from 'components/hooks/usePagination'
-import { useRouter } from 'components/hooks/useRouter'
-import { useToast } from 'components/hooks/useToast'
-import Main from 'components/layout/Main'
-import Button from 'components/parts/Button'
-import { Column } from 'components/parts/DataTable'
-import ExImage from 'components/parts/ExImage'
-import IconArrow from 'components/parts/Icon/Arrow'
-import Toggle from 'components/parts/Input/Toggle'
-import Link from 'components/parts/Link'
-import style from '../Media.module.scss'
-import ManageEncodeStatus from '../_container/EncodeStatus'
-import ManageHeader from '../_container/Header'
-import ManageTable from '../_container/Table'
+import ManageMediaList from '../_container/MediaList'
 
 interface Props {
   channels: Channel[]
@@ -33,145 +12,17 @@ interface Props {
 
 export default function ManageVideos(props: Props): React.JSX.Element {
   const { channels, data, page } = props
-  const { items, total } = data
-
-  const router = useRouter()
-  const queryClient = useQueryClient()
-  const { t } = useTranslation()
-  const { formatDatetime } = useDatetime()
-  const { handleToast } = useToast()
-  const { loading, handleLoading } = useLoading()
-  const { currentPage, totalPages, handlePage } = usePagination(total, page)
-  const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
-
-  const handleEdit = (video: Video) => router.push(`/manage/video/${video.ulid}`)
-
-  const handleCreate = () => router.push('/manage/video/create')
-  const handleChannel = (e: ChangeEvent<HTMLSelectElement>) => {
-    router.push({ pathname: router.pathname, query: { ...router.query, channel: e.target.value, page: 1 } })
-  }
-
-  const handleDeleteSubmit = async () => {
-    const ulids = Array.from(selectedKeys)
-    if (ulids.length === 0) return false
-
-    handleLoading(true)
-    const ret = await deleteManageVideos(ulids)
-    if (ret.isErr()) {
-      handleLoading(false)
-      handleToast(errorMessage(ret.error, FetchError.Delete), true)
-      return false
-    }
-    await queryClient.invalidateQueries({ queryKey: queryKeys.manageVideoAll })
-    setSelectedKeys(new Set())
-    handleLoading(false)
-    return true
-  }
-
-  const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
-  const channelUlid = String(router.query.channel ?? '') || channels[0]!.ulid
-
-  const columns: Column<Video>[] = [
-    {
-      key: 'thumbnail',
-      header: t('manage.table.thumbnail'),
-      className: style.thumbnail,
-      cell: (v) => v.image && <ExImage src={v.image} width="96" height="54" />,
-    },
-    {
-      key: 'title',
-      header: t('manage.table.title'),
-      sortable: true,
-      sortValue: (v) => v.title,
-      className: style.title,
-      cell: (v) => (
-        <a className={style.title_link} onClick={() => handleEdit(v)}>
-          {v.title}
-        </a>
-      ),
-    },
-    {
-      key: 'content',
-      header: t('manage.table.content'),
-      className: style.content,
-      cell: (v) => v.content,
-    },
-    {
-      key: 'encodeStatus',
-      header: t('manage.table.encodeStatus'),
-      className: style.normal,
-      cell: (v) => <ManageEncodeStatus status={v.encodeStatus} />,
-    },
-    {
-      key: 'viewCount',
-      header: t('manage.table.view'),
-      align: 'right',
-      sortable: true,
-      sortValue: (v) => v.viewCount,
-      className: style.normal,
-      cellClass: style.number,
-      cell: (v) => v.viewCount,
-    },
-    {
-      key: 'likeCount',
-      header: t('manage.table.like'),
-      align: 'right',
-      sortable: true,
-      sortValue: (v) => v.likeCount,
-      className: style.normal,
-      cellClass: style.number,
-      cell: (v) => v.likeCount,
-    },
-    {
-      key: 'detail',
-      header: t('manage.table.detail'),
-      align: 'center',
-      className: style.narrow,
-      cellClass: style.detail,
-      cell: (v) =>
-        v.encodeStatus === EncodeStatus.Done && (
-          <Link href={`/media/video/${v.ulid}`} className={style.detail_link}>
-            <IconArrow size="16" type="external" />
-          </Link>
-        ),
-    },
-    {
-      key: 'isPublished',
-      header: t('manage.table.publish'),
-      align: 'center',
-      sortable: true,
-      sortValue: (v) => (v.isPublished ? 1 : 0),
-      className: style.narrow,
-      cellClass: style.publish,
-      cell: (v) => (
-        <div className={style.publish_inner}>
-          <Toggle isActive={v.isPublished} disable />
-        </div>
-      ),
-    },
-    {
-      key: 'publishedAt',
-      header: t('manage.table.publishedAt'),
-      sortable: true,
-      sortValue: (v) => toDate(v.publishedAt).getTime(),
-      className: style.datetime,
-      cell: (v) => formatDatetime(v.publishedAt),
-    },
-  ]
-
-  const button = (
-    <ManageHeader count={selectedKeys.size} ulid={channelUlid} options={channelOptions} loading={loading} onDelete={handleDeleteSubmit} onChange={handleChannel}>
-      <Button color="green" size="s" name={t('manage.button.new')} onClick={handleCreate} />
-    </ManageHeader>
-  )
 
   return (
-    <Main title="Video" type="table" isFooter={false} button={button}>
-      <ManageTable
-        table={{ datas: items, columns, rowKey: (v) => v.ulid }}
-        selection={{ keys: selectedKeys, onChange: setSelectedKeys }}
-        pagination={{ current: currentPage, total: totalPages, onChange: handlePage }}
-      />
-    </Main>
+    <ManageMediaList
+      title="Video"
+      path="video"
+      channels={channels}
+      data={data}
+      page={page}
+      queryKey={queryKeys.manageVideoAll}
+      columns={(c) => [c.thumbnail, c.title, c.content, c.encodeStatus, c.view, c.like, c.detail, c.publish, c.publishedAt]}
+      onDelete={deleteManageVideos}
+    />
   )
 }
