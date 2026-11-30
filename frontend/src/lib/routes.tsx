@@ -107,7 +107,7 @@ export const routeTree = rootRoute.addChildren([
 
   page('/menu/channel', () => import('components/pages/menu/channel'), subscribeChannelsLoader),
   page('/menu/watch-later', () => import('components/pages/menu/watch-later'), watchLaterVideosLoader),
-  page('/menu/follow', () => import('components/pages/menu/follow'), followeesLoader),
+  page('/menu/followee', () => import('components/pages/menu/followee'), followeesLoader),
   page('/menu/follower', () => import('components/pages/menu/follower'), followersLoader),
   page('/menu/overview', () => import('components/pages/menu/overview')),
   page('/menu/guide', () => import('components/pages/menu/guide')),
