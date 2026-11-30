@@ -53,7 +53,7 @@
 .box {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 ```
 
@@ -75,13 +75,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   // 2. ボックスモデル
   width: 100px;
-  padding: 5px 10px;
+  padding: 4px 8px;
   margin: 0;
   // 3. テキスト
-  font-size: 15px;
+  font-size: 13px;
   text-align: left;
   white-space: nowrap;
   color: rgb(80, 80, 80);
@@ -121,9 +121,9 @@ MyUs でよく使うプロパティは、次の分類に入れる。同じ分類
 .alert {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 10px 15px;
-  font-size: 15px;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
   border: 1px solid transparent;
   border-radius: 5px;
 
@@ -151,7 +151,9 @@ MyUs でよく使うプロパティは、次の分類に入れる。同じ分類
 
 - 色は `rgb()` で書き、16進数とカラーネームは使わない。`transparent` はよい
 - 単位は `px` を基本にし、`0` には単位を付けない
-- px と色の値は、1桁目を 0 か 5 にする。例: `820px`・`rgb(230, 235, 245)`
+- 色の値は、1桁目を 0 か 5 にする。例: `rgb(230, 235, 245)`
+- `padding`・`margin`・`gap` などの余白は、4 の倍数を基本にする。合わないときは偶数にする。例: `padding: 8px 12px`
+- `font-size` は奇数を使ってよい。例: `font-size: 13px`
 - 同じプロパティを持つ複数のセレクタは、カンマ区切りでまとめる
 - `z-index` は 100 を一番上にする。ヘッダー・サイドバーの値は変えず、上に出てしまう側を下げる
 - `disabled` などで `cursor: not-allowed` を足さない。背景の色などで表す
