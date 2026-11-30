@@ -1,6 +1,6 @@
-import { ChangeEvent, SetStateAction, useState } from 'react'
+import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Reply } from 'types/internal/comment'
+import { Comment, Reply } from 'types/internal/comment'
 import { LikeCommentIn } from 'types/internal/user'
 import { putComment, deleteComment } from 'api/internal/comment'
 import { postLikeComment } from 'api/internal/user'
@@ -20,23 +20,27 @@ import CommentForm from '../Form'
 import CommentInfo from '../Info'
 
 interface Props {
-  reply: Reply
-  setReplys: (value: SetStateAction<Reply[]>) => void
+  comment: Comment | Reply
+  size?: 's' | 'm'
+  actions?: React.ReactNode
+  children?: React.ReactNode
+  onUpdate: (ulid: string, text: string) => void
+  onDelete: (ulid: string) => void
 }
 
-export default function CommentThread(props: Props): React.JSX.Element {
-  const { reply, setReplys } = props
-  const { ulid, author, text } = reply
+export default function CommentItem(props: Props): React.JSX.Element {
+  const { comment, size = 'm', actions, children, onUpdate, onDelete } = props
+  const { ulid, author, text } = comment
 
   const { t } = useTranslation()
   const { user } = useUser()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const [isMenu, setIsMenu] = useState<boolean>(false)
-  const [isEdit, setIsEdit] = useState<boolean>(false)
   const [isModal, setIsModal] = useState<boolean>(false)
-  const [isLike, setIsLike] = useState<boolean>(reply.isCommentLike)
-  const [likeCount, setLikeCount] = useState<number>(reply.likeCount)
+  const [isEdit, setIsEdit] = useState<boolean>(false)
+  const [isLike, setIsLike] = useState<boolean>(comment.isCommentLike)
+  const [likeCount, setLikeCount] = useState<number>(comment.likeCount)
   const [commentText, setCommentText] = useState<string>('')
 
   const disabled = author.ulid !== user.ulid
@@ -68,7 +72,7 @@ export default function CommentThread(props: Props): React.JSX.Element {
       handleLoading(false)
       return
     }
-    setReplys((prev) => prev.map((c) => (c.ulid === ulid ? { ...c, text } : c)))
+    onUpdate(ulid, text)
     handleLoading(false)
     handleEditToggle()
   }
@@ -81,8 +85,8 @@ export default function CommentThread(props: Props): React.JSX.Element {
       handleToast(FetchError.Delete, true)
       return
     }
-    setReplys((prev) => prev.filter((c) => c.ulid !== ulid))
     handleLoading(false)
+    onDelete(ulid)
     handleModal()
   }
 
@@ -93,15 +97,17 @@ export default function CommentThread(props: Props): React.JSX.Element {
 
   return (
     <HStack gap="4" align="start">
-      <AvatarLink size="s" src={author.avatar} ulid={author.ulid} title={author.nickname} />
+      <AvatarLink size={size} src={author.avatar} ulid={author.ulid} title={author.nickname} />
       <VStack gap="4" className="w_full">
-        {!isEdit ? <CommentInfo comment={reply} /> : <CommentForm value={commentText} name={t('action.update')} color="green" loading={loading} onChange={handleComment} onSubmit={handleUpdate} onCancel={handleEditToggle} />}
-        <div className="fs_12">
+        {!isEdit ? <CommentInfo comment={comment} /> : <CommentForm value={commentText} name={t('action.update')} color="green" loading={loading} onChange={handleComment} onSubmit={handleUpdate} onCancel={handleEditToggle} />}
+        <HStack gap="4" className="fs_12">
           <CountLike isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
-        </div>
+          {actions}
+        </HStack>
+        {children}
       </VStack>
-      <ActionButton open={isMenu} onMenu={handleMenu} isRound disabled={disabled} actionItems={actionItems} />
-      <CommentDeleteModal open={isModal} onClose={handleModal} onAction={handleDelete} loading={loading} comment={reply} />
+      <ActionButton open={isMenu} onMenu={handleMenu} size="s" isRound disabled={disabled} actionItems={actionItems} />
+      <CommentDeleteModal open={isModal} onClose={handleModal} loading={loading} onAction={handleDelete} comment={comment} />
     </HStack>
   )
 }
