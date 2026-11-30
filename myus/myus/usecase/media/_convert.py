@@ -23,7 +23,7 @@ from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.constants.upload import PictureUploadData
 from myus.utils.enum.access_log import AccessType
-from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric
+from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsSource
 from myus.utils.enum.i18n import Region
 from myus.utils.enum.media import MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
@@ -199,7 +199,7 @@ def save_view_log_data(media_type: MediaType, category_ulid: str, region: Region
 
 
 @Result.shield_exception()
-def save_view_count_data(media_type: MediaType, media_id: int, view_count: int, owner_id: int, ip_address: str, category_ulid: str, region: Region | None) -> Result[int, FatalError]:
+def save_view_count_data(media_type: MediaType, media_id: int, view_count: int, owner_id: int, ip_address: str, category_ulid: str, region: Region | None, source: AnalyticsSource) -> Result[int, FatalError]:
     repo = get_media_repository(media_type)
     access_ret = save_access_data(ip_address, AccessType(media_type.value), media_id)
     if access_ret.is_err:
@@ -218,7 +218,7 @@ def save_view_count_data(media_type: MediaType, media_id: int, view_count: int, 
     if view_ret.is_err:
         return Result.err(view_ret.err_value)
 
-    count_ret = save_analytics_count_data(owner_id, AnalyticsObjectType(media_type.value), media_id, AnalyticsMetric.VIEW)
+    count_ret = save_analytics_count_data(owner_id, AnalyticsObjectType(media_type.value), media_id, AnalyticsMetric.VIEW, source)
     if count_ret.is_err:
         return Result.err(count_ret.err_value)
 

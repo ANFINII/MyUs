@@ -219,6 +219,17 @@ export enum AnalyticsMetric {
   Unfollow = 'Unfollow',
 }
 
+export enum AnalyticsSource {
+  Home = 'Home',
+  Search = 'Search',
+  Userpage = 'Userpage',
+  Collection = 'Collection',
+  Relation = 'Relation',
+  Other = 'Other',
+  External = 'External',
+  Direct = 'Direct',
+}
+
 export enum MediaSort {
   Latest = 'Latest',
   Recommend = 'Recommend',

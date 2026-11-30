@@ -501,6 +501,10 @@ FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プラン�
 - 閲覧は `view_count` を足したときだけ数える。フォローと登録は、状態が変わったときだけ数える
 - ユーザーページの閲覧は、対象をユーザーにして閲覧として数える。FE がユーザーページを開くたびに `POST /user/userpage/{ulid}/read`・`increment_userpage_read` を送り、同じ IP アドレスからは `AccessLog` で間を空けたものしか数えない
 - 数を足すときは `AnalyticsMetric` に値を足す。テーブルは変えない
+- メディアの閲覧には、どこから来たか `source` を持たせる。ほかの数は空。一意の決まりに `source` を含めるので、閲覧の行は入口ごとに分かれる
+  - 入口 `AnalyticsSource` は、ホーム・メディアの一覧の Home、そこで検索していた Search、ユーザーページの Userpage、シリーズ・プレイリスト・後で見るの Collection、ほかの作品の詳細の Relation、そのほかの画面の Other、ほかのサイトの External、URL を直接開いた Direct
+  - FE の `lib/source.ts` が、アプリの中の前の画面から決める。最初に開いた画面では `document.referrer` が別のサイトなら External、空か同じサイトなら Direct
+  - 記録を始める前の閲覧は空のまま
 - 読むのは `GET /manage/analytics?period=28&media_type=Video`・`get_analytics`。料金プランの `is_analytics` が無い人は断る `error.analyticsPlanRequired`
   - 期間 `AnalyticsPeriod` は 7・28・90・365 日。今日までの期間と、その前の同じ長さの期間を読む
   - 何の数かごとに、日ごとの数 `counts` と前の期間の合計 `previous_total` を返す。合計は DB で日ごとに足す `sum_by_day`

@@ -1,6 +1,6 @@
 from ..enum.ai import AiProvider
 from ..enum.advertise import AdType, AdStatus, AdFormat
-from ..enum.analytics import AnalyticsObjectType, AnalyticsMetric
+from ..enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsSource
 from ..enum.es import ProjectorName
 from ..enum.i18n import Country, Currency
 from ..enum.media import EncodeStatus, MediaType
@@ -33,3 +33,4 @@ SUBSCRIPTION_STATUS_CHOICES = [(s, s) for s in SubscriptionStatus]
 WEBHOOK_EVENT_TYPE_CHOICES = [(t, t) for t in WebhookEventType]
 ANALYTICS_OBJECT_TYPE_CHOICES = [(t, t) for t in AnalyticsObjectType]
 ANALYTICS_METRIC_CHOICES = [(m, m) for m in AnalyticsMetric]
+ANALYTICS_SOURCE_CHOICES = [(s, s) for s in AnalyticsSource]

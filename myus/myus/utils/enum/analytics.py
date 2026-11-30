@@ -23,6 +23,17 @@ class AnalyticsMetric(str, Enum):
     UNFOLLOW = "Unfollow"
 
 
+class AnalyticsSource(str, Enum):
+    HOME = "Home"
+    SEARCH = "Search"
+    USERPAGE = "Userpage"
+    COLLECTION = "Collection"
+    RELATION = "Relation"
+    OTHER = "Other"
+    EXTERNAL = "External"
+    DIRECT = "Direct"
+
+
 class AnalyticsPeriod(int, Enum):
     WEEK = 7
     MONTH = 28

@@ -23,6 +23,7 @@ from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, ValidateError, ValidationError, WriteError
 from myus.utils.constants.upload import UPLOAD_MAX_PART_COUNT, UPLOAD_MAX_PART_URLS, UPLOAD_PART_SIZE, MultipartUploadData
+from myus.utils.enum.analytics import AnalyticsSource
 from myus.utils.enum.media import CommentType, EncodeStatus, MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.payment import ProductType
@@ -1423,7 +1424,7 @@ def is_joinable_chat(user_id: int | None, ulid: str) -> Result[bool, FatalError]
 
 
 @Result.shield_exception()
-def increment_media_read(user_id: int | None, media_type: MediaType, ulid: str, ip_address: str) -> Result[int, FindError]:
+def increment_media_read(user_id: int | None, media_type: MediaType, ulid: str, source: AnalyticsSource, ip_address: str) -> Result[int, FindError]:
     region = None
     if user_id is not None:
         user_ret = get_user_data(user_id=user_id)
@@ -1450,7 +1451,7 @@ def increment_media_read(user_id: int | None, media_type: MediaType, ulid: str, 
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    read_ret = atomic_result(lambda: save_view_count_data(media_type, obj.id, obj.view_count, obj.channel.owner.id, ip_address, obj.category.ulid, region))
+    read_ret = atomic_result(lambda: save_view_count_data(media_type, obj.id, obj.view_count, obj.channel.owner.id, ip_address, obj.category.ulid, region, source))
     if read_ret.is_err:
         return Result.err(read_ret.err_value)
 

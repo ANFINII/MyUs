@@ -1,5 +1,5 @@
 from django.db import models
-from myus.utils.constants.choice import ANALYTICS_OBJECT_TYPE_CHOICES, ANALYTICS_METRIC_CHOICES
+from myus.utils.constants.choice import ANALYTICS_OBJECT_TYPE_CHOICES, ANALYTICS_METRIC_CHOICES, ANALYTICS_SOURCE_CHOICES
 from .user import User
 
 
@@ -10,6 +10,7 @@ class AnalyticsCount(models.Model):
     object_type = models.CharField(max_length=20, choices=ANALYTICS_OBJECT_TYPE_CHOICES)
     object_id   = models.BigIntegerField()
     metric      = models.CharField(max_length=20, choices=ANALYTICS_METRIC_CHOICES)
+    source      = models.CharField(max_length=20, choices=ANALYTICS_SOURCE_CHOICES, blank=True)
     count       = models.IntegerField(default=0)
     counted_on  = models.DateField()
 
@@ -20,7 +21,7 @@ class AnalyticsCount(models.Model):
         db_table = "analytics_count"
         verbose_name_plural = "002 AnalyticsCount"
         constraints = [
-            models.UniqueConstraint(fields=["object_type", "object_id", "metric", "counted_on"], name="uq_analytics_count_object_metric_counted_on"),
+            models.UniqueConstraint(fields=["object_type", "object_id", "metric", "source", "counted_on"], name="uq_analytics_count_object_metric_source_counted_on"),
         ]
         indexes = [
             models.Index(fields=["owner", "counted_on"], name="ix_analytics_count_owner"),

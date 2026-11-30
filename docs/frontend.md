@@ -158,6 +158,7 @@ components/pages/media/video/
 | `lib/i18n/` | 翻訳ファイルと i18next の設定 |
 | `lib/version.ts` | 新しい版が出たかの確認 |
 | `lib/gtm.ts` | Google Tag Manager の読み込み。本番で `VITE_GTM_ID` があるときだけ動く |
+| `lib/source.ts` | 閲覧がどこから来たかを決める。ルーターが前の画面を覚え、メディアの詳細のローダーが閲覧に付けて送る |
 | `types/` | 型定義 |
 | `utils/` | 共通の関数 `functions/` と定数 `constants/` |
 | `components/hooks/` | カスタムフック |
