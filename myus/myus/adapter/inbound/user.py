@@ -367,6 +367,12 @@ class UserAPI:
 
         return 200, SuccessOut(message="OK")
 
+
+class UserpageAPI:
+    """ユーザーページAPI"""
+
+    router = Router()
+
     @staticmethod
     @router.get("/userpage/{ulid}", response={200: UserpageOut, 400: ErrorOut, 500: ErrorOut})
     def get_userpage(request: HttpRequest, ulid: str):
