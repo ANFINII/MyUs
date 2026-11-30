@@ -14,4 +14,7 @@ export const getAge = (year: number, month: number, day: number): number => {
   return Math.floor(diffDays / DAYS_IN_YEAR)
 }
 
-export const hasPlanFeature = (plan: string, key: string): boolean => plans.some((p) => p.name === plan && p.features.some((f) => f.key === key))
+export const hasPlanFeature = (plan: string, key: string): boolean => {
+  const name = plan === 'Ultimate' ? 'Premium' : plan
+  return plans.some((p) => p.name === name && p.features.some((f) => f.key === key))
+}
