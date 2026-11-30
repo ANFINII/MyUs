@@ -2,7 +2,7 @@ import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { ApiOut, errorMessage } from 'lib/error'
-import { Channel } from 'types/internal/channel'
+import { ChannelOut } from 'types/internal/channel'
 import { ErrorOut } from 'types/internal/common'
 import { MediaOut } from 'types/internal/media/output'
 import { EncodeStatus, FetchError } from 'utils/constants/enum'
@@ -41,7 +41,7 @@ export interface BaseColumns<T> {
 interface Props<T extends ManageMedia> {
   title: string
   path: string
-  channels: Channel[]
+  channels: ChannelOut[]
   data: {
     items: T[]
     total: number

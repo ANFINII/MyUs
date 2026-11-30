@@ -1,6 +1,6 @@
 import { useState, SetStateAction, ChangeEvent, Dispatch } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Reply, Comment, CommentCreateIn } from 'types/internal/comment'
+import { ReplyOut, CommentOut, CommentCreateIn } from 'types/internal/comment'
 import { postComment } from 'api/internal/comment'
 import { FetchError } from 'utils/constants/enum'
 import { pathMediaName } from 'utils/functions/common'
@@ -19,7 +19,7 @@ import CommentForm from '../Form'
 import CommentItem from '../Item'
 
 interface Props {
-  comment: Comment
+  comment: CommentOut
   setFormState: Dispatch<SetStateAction<MediaDetailState>>
 }
 
@@ -35,7 +35,7 @@ export default function CommentContent(props: Props): React.JSX.Element {
   const [isReplyView, setIsReplyView] = useState<boolean>(false)
   const [isThreadView, setIsThreadView] = useState<boolean>(false)
   const [replyText, setReplyText] = useState<string>('')
-  const [replys, setReplys] = useState<Reply[]>(comment.replys)
+  const [replys, setReplys] = useState<ReplyOut[]>(comment.replys)
 
   const handleReplyView = () => setIsReplyView(!isReplyView)
   const handleThreadView = () => setIsThreadView(!isThreadView)

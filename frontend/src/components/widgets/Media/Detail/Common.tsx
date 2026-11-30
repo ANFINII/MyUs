@@ -1,7 +1,7 @@
-import { Channel } from 'types/internal/channel'
-import { Comment } from 'types/internal/comment'
-import { Hashtag } from 'types/internal/hashtag'
-import { MediaSeries, MediaUser, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut } from 'types/internal/media/output'
+import { ChannelOut } from 'types/internal/channel'
+import { CommentOut } from 'types/internal/comment'
+import { HashtagOut } from 'types/internal/hashtag'
+import { MediaSeries, MediaUserOut, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
 import style from './Common.module.scss'
 import MediaDetailLeft from './Left'
@@ -15,10 +15,10 @@ interface Props {
     viewCount: number
     likeCount: number
     publishedAt: Date
-    comments: Comment[]
-    hashtags: Hashtag[]
-    channel: Channel
-    mediaUser: MediaUser
+    comments: CommentOut[]
+    hashtags: HashtagOut[]
+    channel: ChannelOut
+    mediaUser: MediaUserOut
     mediaPath: MediaPath
   }
   list: VideoOut[] | AudioOut[] | BlogOut[] | ComicOut[] | PictureOut[]

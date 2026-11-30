@@ -1,6 +1,6 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChannelIn, Channel } from 'types/internal/channel'
+import { ChannelIn, ChannelOut } from 'types/internal/channel'
 import { SettingMypageIn, SettingMypageOut } from 'types/internal/user'
 import { putChannel } from 'api/internal/channel'
 import { putSettingMypage } from 'api/internal/setting'
@@ -25,7 +25,7 @@ import AvatarInput from 'components/widgets/AvatarInput'
 import style from '../../Setting.module.scss'
 
 interface Props {
-  channels: Channel[]
+  channels: ChannelOut[]
   mypage: SettingMypageOut
 }
 
@@ -42,7 +42,7 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
   const [avatarFiles, setAvatarFiles] = useState<Record<string, File>>({})
   const [avatarPreviews, setAvatarPreviews] = useState<Record<string, string>>({})
   const [mypageValues, setMypageValues] = useState<SettingMypageOut>(mypage)
-  const [channelValues, setChannelValues] = useState<Record<string, Channel>>(Object.fromEntries(channels.map((c) => [c.ulid, c])))
+  const [channelValues, setChannelValues] = useState<Record<string, ChannelOut>>(Object.fromEntries(channels.map((c) => [c.ulid, c])))
 
   const channel = channelValues[channelUlid]!
   const bannerUrl = bannerPreview ?? mypage.banner

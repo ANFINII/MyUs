@@ -1,50 +1,50 @@
-import { Author } from 'types/internal/user'
+import { AuthorOut } from 'types/internal/user'
 import { AiProvider, ReactionEmoji } from 'utils/constants/enum'
 
-export interface MessageReaction {
+export interface MessageReactionOut {
   emoji: ReactionEmoji
   reactionCount: number
   isReacted: boolean
 }
 
-export interface MessagePollOption {
+export interface MessagePollOptionOut {
   ulid: string
   text: string
   voteCount: number
   isVoted: boolean
 }
 
-export interface MessagePoll {
+export interface MessagePollOut {
   voteLimit: number
   voterCount: number
   isClosed: boolean
   endsAt?: Date
-  options: MessagePollOption[]
+  options: MessagePollOptionOut[]
 }
 
-export interface Message {
+export interface MessageOut {
   ulid: string
   replyCount: number
   text: string
   createdAt: Date
   updatedAt: Date
-  author: Author
-  replyAuthors: Author[]
-  reactions: MessageReaction[]
-  poll?: MessagePoll
+  author: AuthorOut
+  replyAuthors: AuthorOut[]
+  reactions: MessageReactionOut[]
+  poll?: MessagePollOut
 }
 
-export interface MessageReply extends Message {
+export interface MessageReply extends MessageOut {
   parentUlid: string
 }
 
-export interface MessageLink {
+export interface MessageLinkOut {
   ulid: string
   chatTitle: string
   text: string
   isJoinable: boolean
   createdAt: Date
-  author: Author
+  author: AuthorOut
 }
 
 export interface MentionUser {

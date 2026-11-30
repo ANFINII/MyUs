@@ -1,10 +1,10 @@
-import { Author } from 'types/internal/user'
+import { AuthorOut } from 'types/internal/user'
 import { useDatetime } from 'components/hooks/useDatetime'
 import style from './Info.module.scss'
 
 interface Props {
   comment: {
-    author: Author
+    author: AuthorOut
     createdAt: Date
     text: string
   }

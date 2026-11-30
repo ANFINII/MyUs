@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
-import { Channel } from 'types/internal/channel'
+import { ChannelOut } from 'types/internal/channel'
 import { Option } from 'types/internal/common'
 import { Series, SeriesList } from 'types/internal/series'
 import { deleteManageSeries, postManageSeries } from 'api/internal/manage/series'
@@ -28,7 +28,7 @@ import ManageTable from '../_container/Table'
 const mediaTypeOptions: Option[] = Object.values(MediaType).map((type) => ({ label: type, value: type }))
 
 interface Props {
-  channels: Channel[]
+  channels: ChannelOut[]
   data: SeriesList
   channel: string
 }

@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import { globalAdsQuery } from 'lib/query/options'
 import { SubscribeOut } from 'types/internal/channel'
-import { Hashtag } from 'types/internal/hashtag'
+import { HashtagOut } from 'types/internal/hashtag'
 import { ChatDetailsOut } from 'types/internal/media/output'
-import { MentionUser, Message, MessageReply, MessageCreateIn, MessageUpdateIn, MessageReaction, MessageReactionIn, MessagePoll, MessagePollCreateIn } from 'types/internal/message'
+import { MentionUser, MessageOut, MessageReply, MessageCreateIn, MessageUpdateIn, MessageReactionOut, MessageReactionIn, MessagePollOut, MessagePollCreateIn } from 'types/internal/message'
 import { LikeMediaIn } from 'types/internal/user'
 import { postMessage, getReplies, putMessage, deleteMessage, postMessageReaction, postMessagePollVote, postMessagePollClose } from 'api/internal/message'
 import { postLikeMedia } from 'api/internal/user'
@@ -32,7 +32,7 @@ import PaywallMembership from 'components/widgets/Paywall/Membership'
 import style from './Detail.module.scss'
 
 interface ChatDetailState {
-  messages: Message[]
+  messages: MessageOut[]
   replies: Record<string, MessageReply[]>
   message: string
   reply: string
@@ -43,7 +43,7 @@ interface ChatDetailState {
   subscriberCount: number
   isLike: boolean
   isSubscribe: boolean
-  hashtags: Hashtag[]
+  hashtags: HashtagOut[]
 }
 
 interface Props {
@@ -145,7 +145,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     return ![...prev.messages, ...replies].some((m) => m.author.ulid === authorUlid)
   }
 
-  const toggleReaction = <T extends Message>(message: T, userUlid: string, reaction: MessageReaction): T => {
+  const toggleReaction = <T extends MessageOut>(message: T, userUlid: string, reaction: MessageReactionOut): T => {
     const emojis = Object.values(ReactionEmoji)
     const current = message.reactions.find((r) => r.emoji === reaction.emoji)
     const next = { ...reaction, isReacted: userUlid === user.ulid ? reaction.isReacted : (current?.isReacted ?? false) }
@@ -161,7 +161,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     return sound === ChatSound.All
   }
 
-  const handleWsCreateMessage = (message: Message) => {
+  const handleWsCreateMessage = (message: MessageOut) => {
     if (isSoundPlay(message.author.ulid, message.text)) playChatSound()
     setFormState((prev) => {
       if (prev.messages.some((m) => m.ulid === message.ulid)) return prev
@@ -215,7 +215,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     })
   }
 
-  const handleWsToggleReaction = (ulid: string, userUlid: string, reaction: MessageReaction) => {
+  const handleWsToggleReaction = (ulid: string, userUlid: string, reaction: MessageReactionOut) => {
     setFormState((prev) => ({
       ...prev,
       messages: prev.messages.map((m) => (m.ulid === ulid ? toggleReaction(m, userUlid, reaction) : m)),
@@ -223,8 +223,8 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     }))
   }
 
-  const handleWsUpdatePoll = (ulid: string, userUlid: string, votedOptionUlids: string[], poll: MessagePoll) => {
-    const updatePoll = <T extends Message>(m: T): T => {
+  const handleWsUpdatePoll = (ulid: string, userUlid: string, votedOptionUlids: string[], poll: MessagePollOut) => {
+    const updatePoll = <T extends MessageOut>(m: T): T => {
       if (m.ulid !== ulid || !m.poll) return m
       const prevOptions = m.poll.options
       const options = poll.options.map((o) => ({ ...o, isVoted: userUlid === user.ulid ? votedOptionUlids.includes(o.ulid) : !!prevOptions.find((p) => p.ulid === o.ulid)?.isVoted }))
@@ -237,7 +237,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     }))
   }
 
-  const handlePoll = (ulid: string, poll: MessagePoll) => {
+  const handlePoll = (ulid: string, poll: MessagePollOut) => {
     setFormState((prev) => ({
       ...prev,
       messages: prev.messages.map((m) => (m.ulid === ulid ? { ...m, poll } : m)),
@@ -267,9 +267,9 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const handleMessage = (value: string) => setFormState((prev) => ({ ...prev, message: value }))
   const handleReply = (value: string) => setFormState((prev) => ({ ...prev, reply: value }))
   const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, ...data }))
-  const handleHashtags = (hashtags: Hashtag[]) => setFormState((prev) => ({ ...prev, hashtags }))
+  const handleHashtags = (hashtags: HashtagOut[]) => setFormState((prev) => ({ ...prev, hashtags }))
 
-  const handleThread = async (message: Message | null = null) => {
+  const handleThread = async (message: MessageOut | null = null) => {
     const chatUlid = String(router.query.ulid ?? '')
     if (message !== null && message.ulid !== selectedUlid) {
       const ret = await getReplies(message.ulid)

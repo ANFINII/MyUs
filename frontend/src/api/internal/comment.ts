@@ -1,10 +1,10 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { Comment, CommentCreateIn, CommentUpdateIn } from 'types/internal/comment'
+import { CommentOut, CommentCreateIn, CommentUpdateIn } from 'types/internal/comment'
 import { apiComments, apiComment } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
-export const postComment = async (request: CommentCreateIn): Promise<ApiOut<Comment>> => {
+export const postComment = async (request: CommentCreateIn): Promise<ApiOut<CommentOut>> => {
   return await apiOut(apiClient('json').post(apiComments, camelSnake(request)))
 }
 

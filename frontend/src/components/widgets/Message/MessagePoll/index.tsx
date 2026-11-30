@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { MessagePoll as MessagePollType } from 'types/internal/message'
+import { MessagePollOut as MessagePollType } from 'types/internal/message'
 import cx from 'utils/functions/cx'
 import { useDatetime } from 'components/hooks/useDatetime'
 import style from './MessagePoll.module.scss'

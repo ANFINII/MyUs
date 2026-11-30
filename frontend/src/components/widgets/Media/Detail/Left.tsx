@@ -1,9 +1,9 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Channel, SubscribeOut } from 'types/internal/channel'
-import { Comment, CommentCreateIn } from 'types/internal/comment'
-import { Hashtag } from 'types/internal/hashtag'
-import { MediaUser } from 'types/internal/media/output'
+import { ChannelOut, SubscribeOut } from 'types/internal/channel'
+import { CommentOut, CommentCreateIn } from 'types/internal/comment'
+import { HashtagOut } from 'types/internal/hashtag'
+import { MediaUserOut } from 'types/internal/media/output'
 import { LikeMediaIn } from 'types/internal/user'
 import { postComment } from 'api/internal/comment'
 import { postLikeMedia } from 'api/internal/user'
@@ -38,8 +38,8 @@ export interface MediaDetailState {
   likeCount: number
   subscriberCount: number
   text: string
-  comments: Comment[]
-  hashtags: Hashtag[]
+  comments: CommentOut[]
+  hashtags: HashtagOut[]
 }
 
 interface Props {
@@ -50,10 +50,10 @@ interface Props {
     viewCount: number
     likeCount: number
     publishedAt: Date
-    comments: Comment[]
-    hashtags: Hashtag[]
-    channel: Channel
-    mediaUser: MediaUser
+    comments: CommentOut[]
+    hashtags: HashtagOut[]
+    channel: ChannelOut
+    mediaUser: MediaUserOut
     mediaPath: MediaPath
   }
 }
@@ -87,7 +87,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
   const isSubscribeDisabled = !user.isActive || user.ulid === channel.owner.ulid
   const handleContentView = () => setIsContentView(!isContentView)
   const handleCommentView = () => setIsCommentView(!isCommentView)
-  const handleHashtags = (hashtags: Hashtag[]) => setFormState((prev) => ({ ...prev, hashtags }))
+  const handleHashtags = (hashtags: HashtagOut[]) => setFormState((prev) => ({ ...prev, hashtags }))
   const handleComment = (e: ChangeEvent<HTMLTextAreaElement>) => setFormState((prev) => ({ ...prev, text: e.target.value }))
 
   const handleLike = async () => {

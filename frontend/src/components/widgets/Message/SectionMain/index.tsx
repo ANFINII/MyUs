@@ -1,6 +1,6 @@
 import { RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MentionUser, Message, MessagePollCreateIn } from 'types/internal/message'
+import { MentionUser, MessageOut, MessagePollCreateIn } from 'types/internal/message'
 import { ReactionEmoji } from 'utils/constants/enum'
 import style from './SectionMain.module.scss'
 import ChatEditor from '../ChatEditor'
@@ -9,12 +9,12 @@ import MessageItem from '../MessageItem'
 
 interface Props {
   messageAreaRef: RefObject<HTMLDivElement | null>
-  messages: Message[]
+  messages: MessageOut[]
   focusUlid: string
   message: string
   mentionUsers: MentionUser[]
   isDisabled: boolean
-  onThread: (message: Message) => void
+  onThread: (message: MessageOut) => void
   onChange: (value: string) => void
   onSubmit: (e: React.SubmitEvent) => void
   onEdit: (ulid: string, text: string) => void

@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next'
-import { Channel } from 'types/internal/channel'
+import { ChannelOut } from 'types/internal/channel'
 import Main from 'components/layout/Main'
 import ChannelCard from 'components/widgets/Card/Channel'
 import CardList from 'components/widgets/Card/List'
 
 interface Props {
-  data: Channel[]
+  data: ChannelOut[]
 }
 
 export default function Channels(props: Props): React.JSX.Element {

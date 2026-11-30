@@ -2,12 +2,12 @@ import { useMemo, MouseEvent } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { getLocale } from 'lib/i18n'
 import { messageLinksQuery } from 'lib/query/options'
-import { MessageLink } from 'types/internal/message'
+import { MessageLinkOut } from 'types/internal/message'
 import { messageLinkHrefs, messageLinkUlid } from 'utils/functions/media/chat'
 import { useRouter } from 'components/hooks/useRouter'
 
 interface OutProps {
-  links: { href: string; link: MessageLink }[]
+  links: { href: string; link: MessageLinkOut }[]
   handleLinkClick: (e: MouseEvent<HTMLElement>) => void
 }
 

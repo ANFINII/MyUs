@@ -1,6 +1,6 @@
 import { ParsedUrlQuery } from 'querystring'
 import { AnalyticsParams } from 'types/internal/analytics'
-import { Channel } from 'types/internal/channel'
+import { ChannelOut } from 'types/internal/channel'
 import { HomeOut } from 'types/internal/media/output'
 import { AnalyticsPeriod, MediaSort, MediaType } from 'utils/constants/enum'
 
@@ -65,6 +65,6 @@ export const mediaCount = (media: HomeOut): number => {
 
 export const pathMediaName = (pathname: string): string => capitalize(pathname.split('/')[2] ?? '')
 
-export const selectChannelUlid = (channels: Channel[], ulid?: string): string => {
+export const selectChannelUlid = (channels: ChannelOut[], ulid?: string): string => {
   return (channels.find((c) => c.ulid === ulid) ?? channels.find((c) => c.isDefault))?.ulid ?? ''
 }

@@ -1,8 +1,8 @@
 import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
-import { Category } from 'types/internal/category'
-import { Channel } from 'types/internal/channel'
+import { CategoryOut } from 'types/internal/category'
+import { ChannelOut } from 'types/internal/channel'
 import { ComicUpdateIn, ImageItem } from 'types/internal/media/input'
 import { ComicOut } from 'types/internal/media/output'
 import { PaymentSellerOut } from 'types/internal/payment'
@@ -33,8 +33,8 @@ import SaleInput from 'components/widgets/SaleInput'
 import style from '../../Form.module.scss'
 
 interface Props {
-  channels: Channel[]
-  categories: Category[]
+  channels: ChannelOut[]
+  categories: CategoryOut[]
   seller: PaymentSellerOut
   data: ComicOut
 }

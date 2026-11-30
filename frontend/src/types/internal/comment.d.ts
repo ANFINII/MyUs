@@ -1,25 +1,25 @@
-import { Author } from 'types/internal/user'
+import { AuthorOut } from 'types/internal/user'
 import { CommentType } from 'utils/constants/enum'
 
-export interface Comment {
+export interface CommentOut {
   ulid: string
   likeCount: number
   text: string
   isCommentLike: boolean
   createdAt: Date
   updatedAt: Date
-  author: Author
-  replys: Reply[]
+  author: AuthorOut
+  replys: ReplyOut[]
 }
 
-export interface Reply {
+export interface ReplyOut {
   ulid: string
   likeCount: number
   text: string
   isCommentLike: boolean
   createdAt: Date
   updatedAt: Date
-  author: Author
+  author: AuthorOut
 }
 
 export interface CommentCreateIn {

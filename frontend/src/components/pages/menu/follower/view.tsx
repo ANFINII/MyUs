@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { FollowUser } from 'types/internal/user'
+import { FollowUserOut } from 'types/internal/user'
 import { useRouter } from 'components/hooks/useRouter'
 import { useSearch } from 'components/hooks/useSearch'
 import Main from 'components/layout/Main'
@@ -8,7 +8,7 @@ import FollowCard from 'components/widgets/Card/Follow'
 import CardList from 'components/widgets/Card/List'
 
 interface Props {
-  data: FollowUser[]
+  data: FollowUserOut[]
 }
 
 export default function Followers(props: Props): React.JSX.Element {

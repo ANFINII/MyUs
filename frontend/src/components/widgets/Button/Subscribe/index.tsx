@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
-import { Channel, SubscribeOut } from 'types/internal/channel'
+import { ChannelOut, SubscribeOut } from 'types/internal/channel'
 import { postSubscribeChannel } from 'api/internal/channel'
 import { FetchError } from 'utils/constants/enum'
 import { useToast } from 'components/hooks/useToast'
@@ -13,7 +13,7 @@ interface Props {
   isSubscribe: boolean
   disabled: boolean
   count: number
-  channel: Channel
+  channel: ChannelOut
   onSubscribe: (data: SubscribeOut) => void
 }
 

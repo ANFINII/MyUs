@@ -1,4 +1,4 @@
-import { Channel } from 'types/internal/channel'
+import { ChannelOut } from 'types/internal/channel'
 import { MediaType } from 'utils/constants/enum'
 
 export interface SeriesIn {
@@ -38,7 +38,7 @@ export interface SeriesDetail {
   ulid: string
   title: string
   mediaType: MediaType
-  channel: Channel
+  channel: ChannelOut
   items: SeriesItem[]
   candidates: SeriesItem[]
 }

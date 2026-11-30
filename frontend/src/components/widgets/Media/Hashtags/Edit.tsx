@@ -1,6 +1,6 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Hashtag } from 'types/internal/hashtag'
+import { HashtagOut } from 'types/internal/hashtag'
 import { putMediaHashtags } from 'api/internal/hashtag'
 import { MediaPath } from 'utils/constants/enum'
 import { mediaTypeMap } from 'utils/constants/map'
@@ -18,12 +18,12 @@ const normalizeName = (raw: string): string => raw.trim().replace(/^#+/, '').toL
 const isValidName = (name: string): boolean => name.length > 0 && name.length <= HASHTAG_MAX_LENGTH && ALLOWED_PATTERN.test(name)
 
 interface Props {
-  hashtags: Hashtag[]
-  master: Hashtag[]
+  hashtags: HashtagOut[]
+  master: HashtagOut[]
   isMasterLoading: boolean
   mediaPath: MediaPath
   mediaUlid: string
-  onSave: (hashtags: Hashtag[]) => void
+  onSave: (hashtags: HashtagOut[]) => void
   onCancel: () => void
 }
 
@@ -34,7 +34,7 @@ export default function HashtagsEdit(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [inputTag, setInputTag] = useState<string>('')
-  const [editTags, setEditTags] = useState<Hashtag[]>([...hashtags])
+  const [editTags, setEditTags] = useState<HashtagOut[]>([...hashtags])
   const drag = useDragSort(editTags, setEditTags)
 
   const isLimit = editTags.length >= HASHTAG_MAX_COUNT
@@ -46,7 +46,7 @@ export default function HashtagsEdit(props: Props): React.JSX.Element {
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setInputTag(e.target.value)
   const handleDelete = (index: number) => setEditTags(editTags.filter((_, i) => i !== index))
 
-  const handleAddMaster = (item: Hashtag) => {
+  const handleAddMaster = (item: HashtagOut) => {
     setEditTags([...editTags, { ulid: item.ulid, name: item.name }])
     setInputTag('')
   }
