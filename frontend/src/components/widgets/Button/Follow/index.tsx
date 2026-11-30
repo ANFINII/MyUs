@@ -40,7 +40,7 @@ export default function FollowButton(props: Props): React.JSX.Element {
 
   return (
     <>
-      {isFollow && <Button color="white" className={style.button} name={t('follow.following')} onClick={handleModal} />}
+      {isFollow && <Button color="white" className={style.button} name={t('follow.followed')} onClick={handleModal} />}
       {!isFollow && <Button color="green" className={style.button} name={t('follow.follow')} disabled={disabled} onClick={handleFollow} />}
       <FollowRemoveModal open={isModal} onClose={handleModal} onAction={handleFollow} avatar={avatar} ulid={ulid} nickname={nickname} followerCount={followerCount} />
     </>

@@ -849,7 +849,7 @@
     "removedToast": "Removed from watch later"
   },
   "follow": {
-    "following": "Following",
+    "followed": "Following",
     "follow": "Follow"
   },
   "share": {

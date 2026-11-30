@@ -837,7 +837,7 @@
     "removedToast": "後で見るから外しました"
   },
   "follow": {
-    "following": "フォロー済み",
+    "followed": "フォロー済み",
     "follow": "フォローする"
   },
   "share": {
