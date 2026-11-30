@@ -593,11 +593,13 @@
       "earning": "売上",
       "rate": "前の期間より {{rate}}",
       "gainedLost": "増えた {{gained}}・減った {{lost}}",
+      "total": "合計 {{count}}",
       "trend": "{{name}}の推移",
       "note": "推移は記録を始めた日から出ます。",
       "works": "作品ごとの閲覧数",
       "rank": "順位",
-      "periodView": "期間の閲覧数"
+      "periodView": "期間の閲覧数",
+      "viewMedia": "作品を見る"
     }
   },
   "account": {

@@ -12,6 +12,7 @@ import {
   getManageAd,
   getManageAds,
   getManageAnalytics,
+  getManageAnalyticsMedia,
   getManageBlog,
   getManageBlogs,
   getManageChat,
@@ -36,6 +37,7 @@ import { getRelation, getRelationChildren } from 'api/internal/relation'
 import { getSeries, getSeriesList } from 'api/internal/series'
 import { getSettingCustom, getSettingMypage, getSettingNotification, getSettingProfile } from 'api/internal/setting'
 import { getFollowees, getFollowers, getUser, getUserpage, getUserpageAds, getUserpageMedia } from 'api/internal/user'
+import { AnalyticsPeriod } from 'utils/constants/enum'
 
 export const userQuery = () => queryOptions({ queryKey: queryKeys.user, queryFn: () => toQuery(getUser()), refetchOnMount: false })
 export const signupQuery = (token: string) => queryOptions({ queryKey: queryKeys.signupVerify(token), queryFn: () => toQuery(getSignupVerify(token)) })
@@ -128,3 +130,5 @@ export const manageAdQuery = (ulid: string) =>
   queryOptions({ queryKey: queryKeys.manageAd(ulid), queryFn: () => toQuery(getManageAd(ulid)), refetchOnMount: false })
 export const manageAnalyticsQuery = (params: AnalyticsParams) =>
   queryOptions({ queryKey: queryKeys.manageAnalytics(params), queryFn: () => toQuery(getManageAnalytics(params)), refetchOnMount: false })
+export const manageAnalyticsMediaQuery = (mediaType: string, ulid: string, period: AnalyticsPeriod) =>
+  queryOptions({ queryKey: queryKeys.manageAnalyticsMedia(mediaType, ulid, period), queryFn: () => toQuery(getManageAnalyticsMedia(mediaType, ulid, period)), refetchOnMount: false })

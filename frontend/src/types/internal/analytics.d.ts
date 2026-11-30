@@ -33,3 +33,27 @@ export interface AnalyticsOut {
   works: AnalyticsWork[]
   earning?: AnalyticsEarning
 }
+
+export interface AnalyticsMediaOut {
+  ulid: string
+  mediaType: MediaType
+  title: string
+  image: string
+  viewCount: number
+  likeCount: number
+  publishedAt: Date
+  countedFrom: Date
+  countedTo: Date
+  series: AnalyticsSeries[]
+}
+
+export interface AnalyticsCard {
+  key: string
+  label: string
+  total: string
+  note: string
+  sub?: string
+  isUp?: boolean
+  values: number[]
+  formatValue: (value: number) => string
+}

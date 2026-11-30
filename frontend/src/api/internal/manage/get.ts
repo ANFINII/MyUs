@@ -1,7 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { Advertise, AdvertiseList, AdvertiseSearchParams } from 'types/internal/advertise'
-import { AnalyticsOut, AnalyticsParams } from 'types/internal/analytics'
+import { AnalyticsMediaOut, AnalyticsOut, AnalyticsParams } from 'types/internal/analytics'
 import { VideoList, AudioList, BlogList, ComicList, PictureList, ChatList } from 'types/internal/media/output'
 import { SearchParams, Video, Audio, Blog, Comic, Picture, Chat } from 'types/internal/media/output'
 import {
@@ -20,7 +20,9 @@ import {
   apiManageAds,
   apiManageAd,
   apiManageAnalytics,
+  apiManageAnalyticsMedia,
 } from 'api/uri'
+import { AnalyticsPeriod } from 'utils/constants/enum'
 import { camelSnake } from 'utils/functions/convert'
 
 export const getManageVideos = async (params: SearchParams): Promise<ApiOut<VideoList>> => {
@@ -81,4 +83,8 @@ export const getManageAd = async (ulid: string): Promise<ApiOut<Advertise>> => {
 
 export const getManageAnalytics = async (params: AnalyticsParams): Promise<ApiOut<AnalyticsOut>> => {
   return await apiOut(apiClient('json').get(apiManageAnalytics, { params: camelSnake(params) }))
+}
+
+export const getManageAnalyticsMedia = async (mediaType: string, ulid: string, period: AnalyticsPeriod): Promise<ApiOut<AnalyticsMediaOut>> => {
+  return await apiOut(apiClient('json').get(apiManageAnalyticsMedia(mediaType, ulid), { params: { period } }))
 }

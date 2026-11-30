@@ -1,0 +1,47 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { AnalyticsCard } from 'types/internal/analytics'
+import cx from 'utils/functions/cx'
+import Chart from 'components/parts/Chart'
+import style from '../Analytics.module.scss'
+
+interface Props {
+  cards: AnalyticsCard[]
+  countedFrom: Date
+}
+
+export default function AnalyticsSummary(props: Props): React.JSX.Element {
+  const { cards, countedFrom } = props
+
+  const { t, i18n } = useTranslation()
+  const [cardKey, setCardKey] = useState<string>('view')
+
+  const card = cards.find((c) => c.key === cardKey) ?? cards[0]!
+  const title = t('manage.analytics.trend', { name: card.label })
+  const labels = card.values.map((_, i) => {
+    const date = new Date(countedFrom)
+    date.setDate(date.getDate() + i)
+    return date.toLocaleDateString(i18n.language, { month: 'numeric', day: 'numeric' })
+  })
+
+  return (
+    <>
+      <div className={style.cards}>
+        {cards.map((c) => (
+          <button key={c.key} type="button" className={cx(style.card, c.key === card.key && style.active)} onClick={() => setCardKey(c.key)}>
+            <span className={style.card_label}>{c.label}</span>
+            <span className={style.card_total}>{c.total}</span>
+            {c.note && <span className={cx(style.card_note, c.isUp === true && style.up, c.isUp === false && style.down)}>{c.note}</span>}
+            {c.sub && <span className={style.card_note}>{c.sub}</span>}
+          </button>
+        ))}
+      </div>
+
+      <section className={style.section}>
+        <h2 className={style.section_title}>{title}</h2>
+        <Chart label={title} values={card.values} labels={labels} formatValue={card.formatValue} />
+        <p className={style.note}>{t('manage.analytics.note')}</p>
+      </section>
+    </>
+  )
+}

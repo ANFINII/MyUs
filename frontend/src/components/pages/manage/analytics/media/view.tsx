@@ -1,0 +1,73 @@
+import { useTranslation } from 'react-i18next'
+import { AnalyticsMediaOut } from 'types/internal/analytics'
+import { AnalyticsPeriod } from 'utils/constants/enum'
+import { mediaPathMap } from 'utils/constants/map'
+import { useAnalytics } from 'components/hooks/useAnalytics'
+import { useDatetime } from 'components/hooks/useDatetime'
+import { useRouter } from 'components/hooks/useRouter'
+import Main from 'components/layout/Main'
+import ExImage from 'components/parts/ExImage'
+import Link from 'components/parts/Link'
+import Tabs from 'components/parts/Tabs'
+import PlanHint from 'components/widgets/PlanHint'
+import style from '../Analytics.module.scss'
+import AnalyticsSummary from '../Summary'
+
+interface Props {
+  period: AnalyticsPeriod
+  isPlan: boolean
+  data?: AnalyticsMediaOut
+}
+
+export default function ManageAnalyticsMedia(props: Props): React.JSX.Element {
+  const { period, isPlan, data } = props
+
+  const router = useRouter()
+  const { t } = useTranslation()
+  const { formatDatetime } = useDatetime()
+  const { periodItems, formatCount, countCards } = useAnalytics()
+
+  const handlePeriod = (value: AnalyticsPeriod) => router.push({ pathname: router.pathname, query: { ...router.query, period: value } })
+
+  if (!isPlan || !data) {
+    return (
+      <Main title="Analytics" type="table" isFooter={false}>
+        <PlanHint text={t('error.analyticsPlanRequired')} />
+      </Main>
+    )
+  }
+
+  const totals: Record<string, number> = { view: data.viewCount, like: data.likeCount }
+  const cards = countCards(data.series).map((card) => {
+    const total = totals[card.key]
+    return total === undefined ? card : { ...card, sub: t('manage.analytics.total', { count: formatCount(total) }) }
+  })
+
+  return (
+    <Main title="Analytics" type="table" isFooter={false}>
+      <div className={style.analytics}>
+        <Link href={`/manage/analytics?period=${period}`} className={style.back}>
+          {t('status.back')}
+        </Link>
+
+        <div className={style.filter}>
+          <div className={style.media}>
+            {data.image && <ExImage src={data.image} width="160" height="90" className={style.media_image} />}
+            <div className={style.media_info}>
+              <span className={style.media_meta}>
+                {data.mediaType}・{t('manage.table.publishedAt')} {formatDatetime(data.publishedAt)}
+              </span>
+              <h2 className={style.media_title}>{data.title}</h2>
+              <Link href={`/media/${mediaPathMap[data.mediaType]}/${data.ulid}`} className={style.title_link}>
+                {t('manage.analytics.viewMedia')}
+              </Link>
+            </div>
+          </div>
+          <Tabs items={periodItems} selected={period} onSelect={handlePeriod} />
+        </div>
+
+        <AnalyticsSummary cards={cards} countedFrom={data.countedFrom} />
+      </div>
+    </Main>
+  )
+}

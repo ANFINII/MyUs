@@ -146,6 +146,7 @@ export const apiManageAds = base + '/manage/advertise'
 export const apiManageAd = (ulid: string) => base + `/manage/advertise/${ulid}`
 
 export const apiManageAnalytics = base + '/manage/analytics'
+export const apiManageAnalyticsMedia = (mediaType: string, ulid: string) => base + `/manage/analytics/${mediaType}/${ulid}`
 
 export const apiAdGlobal = base + '/advertise/global'
 export const apiAdUser = (ulid: string) => base + `/advertise/user/${ulid}`

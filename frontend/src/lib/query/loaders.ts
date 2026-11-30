@@ -17,6 +17,7 @@ import {
   manageAdQuery,
   manageAdsQuery,
   manageAnalyticsQuery,
+  manageAnalyticsMediaQuery,
   manageBlogQuery,
   manageBlogsQuery,
   manageChatQuery,
@@ -209,6 +210,11 @@ export const manageAnalyticsLoader = async ({ queryClient, search }: PageLoad<ob
   const mypage = await queryClient.query(settingMypageQuery())
   if (!hasPlanFeature(mypage.plan, 'analytics')) return mypage
   return queryClient.query(manageAnalyticsQuery(analyticsParams(search)))
+}
+export const manageAnalyticsMediaLoader = async ({ queryClient, params, search }: PageLoad<{ type: string; ulid: string }>) => {
+  const mypage = await queryClient.query(settingMypageQuery())
+  if (!hasPlanFeature(mypage.plan, 'analytics')) return mypage
+  return queryClient.query(manageAnalyticsMediaQuery(capitalize(params.type), params.ulid, analyticsParams(search).period))
 }
 export const manageSeriesListLoader = async ({ queryClient, search }: PageLoad<object>) => {
   const channels = await queryClient.query(channelsQuery())
