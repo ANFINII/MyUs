@@ -5,7 +5,7 @@ ARG UV_SYNC_ARGS="--no-dev"
 ENV UV_LINK_MODE=copy \
     UV_PROJECT_ENVIRONMENT=/opt/venv
 
-COPY --from=ghcr.io/astral-sh/uv:0.13.1 /uv /usr/local/bin/
+COPY --from=ghcr.io/astral-sh/uv:0.13.9 /uv /usr/local/bin/
 
 RUN apt-get update \
   && apt-get install -y --no-install-recommends \
