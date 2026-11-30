@@ -4,11 +4,15 @@ from myus.domain.advertise.data import AdvertiseData
 from myus.domain.advertise.interface import AdvertiseInterface, FilterOption, PageOption, SortOption
 from myus.domain.follow.interface import FilterOption as FollowFilterOption, FollowInterface, PageOption as FollowPageOption, SortOption as FollowSortOption
 from myus.injectors.container import injector
-from myus.utils.common.result import FatalError, Result
+from myus.utils.common.logger import log
+from myus.utils.common.result import FatalError, FindError, NotFoundError, Result
 from myus.utils.functions.common import create_url
+from myus.utils.functions.transaction import atomic_result
+from ._convert import save_userpage_read_data
 from ..advertise._convert import is_active
 from ..dto.media import HomeDTO
 from ..media.core import get_videos, get_audios, get_blogs, get_comics, get_pictures, get_chats
+from ..user.core import get_user_data
 
 
 @Result.shield_exception()
@@ -80,3 +84,22 @@ def is_followed(follower_id: int, followee_id: int) -> Result[bool, FatalError]:
 
     follows = follows_ret.ok_value
     return Result.ok(follows[0].is_active)
+
+
+@Result.shield_exception()
+def increment_userpage_read(ulid: str, ip_address: str) -> Result[None, FindError]:
+    user_ret = get_user_data(ulid=ulid)
+    if user_ret.is_err:
+        return Result.err(user_ret.err_value)
+
+    user = user_ret.ok_value
+    if user is None:
+        log.info("not found", ulid=ulid)
+        return Result.err(NotFoundError("error.userNotFound"))
+
+    user_id = user.user.id
+    save_ret = atomic_result(lambda: save_userpage_read_data(user_id, ip_address))
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(None)

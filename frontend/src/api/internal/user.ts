@@ -17,6 +17,7 @@ import {
   apiSearchTag,
   apiUser,
   apiUserpage,
+  apiUserpageRead,
   apiUserpageMedia,
   apiUserpageAd,
 } from 'api/uri'
@@ -28,6 +29,10 @@ export const getUser = async (): Promise<ApiOut<UserMe>> => {
 
 export const getUserpage = async (ulid: string): Promise<ApiOut<UserpageOut>> => {
   return await apiOut(apiClient('json').get(apiUserpage(ulid)))
+}
+
+export const postUserpageRead = async (ulid: string): Promise<ApiOut<void>> => {
+  return await apiOut(apiClient('json').post(apiUserpageRead(ulid)))
 }
 
 export const getUserpageMedia = async (ulid: string, channelUlid: string, params: SearchParams): Promise<ApiOut<UserpageMedia>> => {

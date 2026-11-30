@@ -25,6 +25,7 @@ export const apiNotification = base + '/user/notification'
 export const apiNotificationConfirmed = base + '/user/notification/confirmed'
 export const apiNotificationDeleted = base + '/user/notification/deleted'
 export const apiUserpage = (ulid: string) => base + `/user/userpage/${ulid}`
+export const apiUserpageRead = (ulid: string) => base + `/user/userpage/${ulid}/read`
 export const apiUserpageMedia = (ulid: string, channelUlid: string) => base + `/user/userpage/${ulid}/media?channel_ulid=${channelUlid}`
 export const apiUserPlaylists = (ulid: string) => base + `/media/playlist/user/${ulid}`
 export const apiUserpageAd = (ulid: string) => base + `/user/userpage/${ulid}/advertise`

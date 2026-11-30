@@ -8,4 +8,5 @@ class AccessType(str, Enum):
     COMIC = "Comic"
     PICTURE = "Picture"
     CHAT = "Chat"
+    USER = "User"
     ADVERTISE = "Advertise"
