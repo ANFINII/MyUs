@@ -137,6 +137,37 @@
   }
 }
 
+.pause_indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s;
+  pointer-events: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 54%;
+    border-color: transparent transparent transparent rgb(255, 255, 255);
+    border-style: solid;
+    border-width: 12px 0 12px 20px;
+    transform: translate(-50%, -50%);
+  }
+
+  &:not([data-open]),
+  &:not([data-status='pause']),
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+  }
+}
+
 .seek_indicator {
   position: absolute;
   top: 50%;
