@@ -24,6 +24,7 @@ export const createI18n = (locale: string): i18n => {
     defaultNS: 'common',
     resources,
     interpolation: { escapeValue: false },
+    returnEmptyString: true,
     initAsync: false,
   })
   return instance

@@ -41,12 +41,12 @@
     "@videojs/react": "10.3.0",
     "axios": "^1.21.1",
     "babel-plugin-react-compiler": "^1.0.0",
-    "i18next": "^26.7.2",
+    "i18next": "^27.2.4",
     "isomorphic-dompurify": "^4.8.0",
     "neverthrow": "^8.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-i18next": "^17.1.13",
+    "react-i18next": "^18.0.3",
     "sass-embedded": "^1.108.2"
   },
   "devDependencies": {
