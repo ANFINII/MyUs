@@ -16,6 +16,7 @@ import {
   homeQuery,
   manageAdQuery,
   manageAdsQuery,
+  manageAnalyticsQuery,
   manageBlogQuery,
   manageBlogsQuery,
   manageChatQuery,
@@ -62,7 +63,8 @@ import {
 import { postMediaRead } from 'api/internal/media/read'
 import { MediaType } from 'utils/constants/enum'
 import { AD_PRICE_PARAMS } from 'utils/functions/advertise'
-import { capitalize, homeParams, mediaParams, pageParams, searchParams, selectChannelUlid } from 'utils/functions/common'
+import { analyticsParams, capitalize, homeParams, mediaParams, pageParams, searchParams, selectChannelUlid } from 'utils/functions/common'
+import { hasPlanFeature } from 'utils/functions/user'
 
 export interface PageLoad<TParams> {
   queryClient: QueryClient
@@ -203,6 +205,11 @@ export const manageComicsLoader = async ({ queryClient, search }: PageLoad<objec
 export const managePicturesLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(managePicturesQuery(await manageListParams(queryClient, search)))
 export const manageChatsLoader = async ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageChatsQuery(await manageListParams(queryClient, search)))
 export const manageAdsLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(manageAdsQuery(listParams(search)))
+export const manageAnalyticsLoader = async ({ queryClient, search }: PageLoad<object>) => {
+  const mypage = await queryClient.query(settingMypageQuery())
+  if (!hasPlanFeature(mypage.plan, 'analytics')) return mypage
+  return queryClient.query(manageAnalyticsQuery(analyticsParams(search)))
+}
 export const manageSeriesListLoader = async ({ queryClient, search }: PageLoad<object>) => {
   const channels = await queryClient.query(channelsQuery())
   return queryClient.query(manageSeriesListQuery(search.channel || channels[0]?.ulid || ''))

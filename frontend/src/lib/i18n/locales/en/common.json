@@ -433,7 +433,8 @@
       "chat": "Manage chats",
       "series": "Group posts",
       "playlist": "Group audio",
-      "advertise": "Manage ads"
+      "advertise": "Manage ads",
+      "analytics": "Views, subscribers and earnings over time"
     },
     "series": {
       "mediaType": "Type",
@@ -586,6 +587,27 @@
       "cancel": "Stop the ad",
       "cancelConfirm": "The ad will stop and {{price}} will be refunded. This is the amount paid minus the days already used.",
       "cancelNote": "Within 3 days after the ad starts running, you can stop it and get a refund for the remaining days."
+    },
+    "analytics": {
+      "media": "Media",
+      "all": "All",
+      "period": {
+        "Week": "7 days",
+        "Month": "28 days",
+        "Quarter": "90 days",
+        "Year": "1 year"
+      },
+      "comment": "Comments",
+      "subscriber": "Subscriber change",
+      "follower": "Follower change",
+      "earning": "Earnings",
+      "rate": "{{rate}} vs previous period",
+      "gainedLost": "Gained {{gained}} · Lost {{lost}}",
+      "trend": "{{name}} over time",
+      "note": "Trends start from the day recording began.",
+      "works": "Views by work",
+      "rank": "Rank",
+      "periodView": "Views in period"
     }
   },
   "account": {
@@ -800,6 +822,7 @@
         "paidChat": "Paid chat",
         "longHires": "Post hi-res audio of 1 hour or longer",
         "membership": "Membership",
+        "analytics": "Analytics",
         "playlist": "Create playlists",
         "series": "Create series",
         "aiChat": "AI in chat",
@@ -823,7 +846,8 @@
           "paidContent": "Sell hi-res audio, paid parts of blogs, comics, and pictures. Blog prices go up to ¥5,000 on Standard and ¥50,000 on Premium or higher. You need to register a payout account, and 15% of sales is charged as a system fee.",
           "paidChat": "Open chats that require a paid ticket to join. Buyers can join until the chat's period ends. For chats without a period, buyers can join for 30 days after purchase. You decide when sales close. Prices go up to ¥10,000 on Standard and ¥50,000 on Premium or higher. You need to register a payout account, and 15% of sales is charged as a system fee.",
           "longHires": "Also post and sell hi-res audio that is 1 hour or longer. On Standard, you can post only tracks under 1 hour.",
-          "membership": "Open a monthly membership for each channel. Set a price from ¥100 to ¥10,000 and make posts and chats that only members can see. You need to register a payout account, and 15% of sales is charged as a system fee."
+          "membership": "Open a monthly membership for each channel. Set a price from ¥100 to ¥10,000 and make posts and chats that only members can see. You need to register a payout account, and 15% of sales is charged as a system fee.",
+          "analytics": "See trends in views, likes, comments, subscriber and follower changes, and earnings, plus your most viewed works, by period and media."
         }
       }
     }

@@ -6,8 +6,8 @@ import { queryKeys } from 'lib/query/keys'
 import { paymentMembershipQuery, paymentSellerQuery } from 'lib/query/options'
 import { postPaymentMembership, postPaymentMembershipDelete } from 'api/internal/payment'
 import { FetchError } from 'utils/constants/enum'
-import { plans } from 'utils/constants/plan'
 import { formatPrice, priceAmount, priceText } from 'utils/functions/price'
+import { hasPlanFeature } from 'utils/functions/user'
 import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
 import Button from 'components/parts/Button'
@@ -38,7 +38,7 @@ export default function MembershipSetting(props: Props): React.JSX.Element {
 
   const price = membership.data?.price
   const currency = price?.currency ?? seller.data?.currency
-  const isPlanOk = plans.some((p) => p.name === plan && p.features.some((f) => f.key === 'membership'))
+  const isPlanOk = hasPlanFeature(plan, 'membership')
 
   const handleModal = () => {
     setIsOpen(price !== undefined)

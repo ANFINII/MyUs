@@ -45,6 +45,7 @@ export const plans: Plan[] = [
       { key: 'paidChat', isDetailOnly: true },
       { key: 'longHires', isDetailOnly: true },
       { key: 'membership' },
+      { key: 'analytics' },
     ],
   },
   {

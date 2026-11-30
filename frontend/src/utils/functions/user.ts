@@ -1,3 +1,4 @@
+import { plans } from 'utils/constants/plan'
 import { toDate } from 'utils/functions/datetime'
 
 export const getFullName = (lastName: string, firstName: string): string => {
@@ -12,3 +13,5 @@ export const getAge = (year: number, month: number, day: number): number => {
   const diffDays = diffTime / (1000 * 60 * 60 * 24)
   return Math.floor(diffDays / DAYS_IN_YEAR)
 }
+
+export const hasPlanFeature = (plan: string, key: string): boolean => plans.some((p) => p.name === plan && p.features.some((f) => f.key === key))
