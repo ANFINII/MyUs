@@ -55,6 +55,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 | シークレット | **SSM Parameter Store**（SecureString） | Stripe キー・JWT シークレットなど。EC2 の IAM ロールで読み取る。デプロイのときに `deploy.sh` が `/myus/prod/` を読んで `django.env` を作る |
 | デプロイ | **GitHub Actions** → **ECR** → EC2（SSM Run Command） | 認証は OIDC で行う（アクセスキーを使わない）。`.github/workflows/deploy.yml` が arm64 のイメージを buildx で作って ECR に push し、ライブラリの層は GitHub Actions のキャッシュで使い回す。SSM Run Command で `compute/deploy/` の `compose.yml`・`deploy.sh` を EC2 に送って実行し、`docker compose pull` と `up -d` で入れ替える。`deploy.sh` はあわせて systemd のタイマー `myus-notify-chat-expiring.timer` を入れ、毎日 9 時と 21 時に `docker compose run --rm notifier` を動かす。フロントは `frontend.yml` が main でビルドし、`assets/` は長くキャッシュし、それ以外は毎回確かめるようにして S3 に送り、キャッシュを消す |
 | 監視 | **CloudWatch**（Agent・Alarms）+ **AWS Budgets** | `prod/products/myus/monitoring` が、EC2 のステータスチェック・CPU クレジット・メモリとディスクの使用率（CloudWatch Agent が送る）、RDS の空き容量・CPU、API の CloudFront の 5xx の割合にアラームを付け、SNS からメールで通知する。CloudFront のメトリクスは us-east-1 にあるので、5xx のアラームと SNS のトピックは us-east-1 にも作る。予算（月 $60）の超過と費用の異常は、`prod/general/cost` がメールで通知する |
+| 監査と検知 | **CloudTrail**・**GuardDuty**・**IAM Access Analyzer** | `prod/general/audit` が作る。CloudTrail は全リージョンの管理イベントを S3 の `myus-prod-cloudtrail` に1年残す。GuardDuty は東京だけで動かし、S3 と RDS のログインも見る。重要度が中以上の検出は、監視の SNS からメールで届く。us-east-1 は SCP で GuardDuty を使えないので入れない。あわせて、新しいディスクの既定の暗号化と、EBS のスナップショットと S3 の公開の遮断を、アカウント全体にかける |
 
 ### HLS 変換・MP3 変換の分離
 
@@ -164,7 +165,7 @@ infra/
         ├── outputs.tf
         ├── stacks.txt        # plan・apply するスタックの順
         ├── common/           # 環境の共通基盤。network・parameters・ecr・acm
-        ├── general/          # アカウント全体にかかるもの。cost・iam-role
+        ├── general/          # アカウント全体にかかるもの。cost・iam-role・audit
         └── products/
             └── myus/         # MyUs のリソース。media・frontend・database・compute・dns・mail・monitoring
 ```
@@ -219,15 +220,16 @@ flowchart LR
     subgraph general[general]
         cost[5. cost<br/>Budgets・異常検知]
         iam[6. iam-role<br/>GitHub Actions の OIDC ロール]
+        audit[7. audit<br/>CloudTrail・GuardDuty<br/>アカウントの安全設定]
     end
     subgraph myus[products/myus]
-        media[7. media<br/>S3・CloudFront<br/>media.myus.media]
-        frontend[8. frontend<br/>S3・CloudFront<br/>myus.media・www.myus.media]
-        database[9. database<br/>RDS MySQL]
-        compute[10. compute<br/>EC2・CloudFront・VPC オリジン・IAM<br/>api.myus.media]
-        dns[11. dns<br/>Route 53 のレコード<br/>フロント・api・media]
-        mail[12. mail<br/>SES・DKIM・MAIL FROM・DMARC]
-        monitoring[13. monitoring<br/>CloudWatch Alarms・SNS]
+        media[8. media<br/>S3・CloudFront<br/>media.myus.media]
+        frontend[9. frontend<br/>S3・CloudFront<br/>myus.media・www.myus.media]
+        database[10. database<br/>RDS MySQL]
+        compute[11. compute<br/>EC2・CloudFront・VPC オリジン・IAM<br/>api.myus.media]
+        dns[12. dns<br/>Route 53 のレコード<br/>フロント・api・media]
+        mail[13. mail<br/>SES・DKIM・MAIL FROM・DMARC]
+        monitoring[14. monitoring<br/>CloudWatch Alarms・SNS]
     end
 
     acm --> media
@@ -245,7 +247,7 @@ flowchart LR
     compute --> monitoring
 ```
 
-`ecr`・`cost`・`iam-role`・`mail` はほかのスタックの outputs を読まない。`iam-role` のデプロイ用のロールは、ECR のリポジトリ・EC2・フロントのバケットを名前の `myus-backend`・`myus-api-prod`・`myus-prod-frontend` で指している。
+`ecr`・`cost`・`iam-role`・`audit`・`mail` はほかのスタックの outputs を読まない。`iam-role` のデプロイ用のロールは、ECR のリポジトリ・EC2・フロントのバケットを名前の `myus-backend`・`myus-api-prod`・`myus-prod-frontend` で指している。
 
 ### リクエストの流れ
 
@@ -349,6 +351,8 @@ flowchart LR
         RDS[(RDS<br/>空き容量・CPU)]
         Alarm[CloudWatch Alarms]
         SNS[SNS<br/>myus-prod-alarm]
+        GD[GuardDuty<br/>general/audit]
+        EB[EventBridge<br/>重要度が中以上]
     end
     subgraph virginia[us-east-1]
         CF[CloudFront API<br/>5xx の割合]
@@ -362,6 +366,7 @@ flowchart LR
     Agent --> Alarm
     RDS --> Alarm
     Alarm -->|鳴ったとき・戻ったとき| SNS --> Mail
+    GD -->|検出| EB --> SNS
     CF --> Alarm_US -->|鳴ったとき・戻ったとき| SNS_US --> Mail
     Budgets --> Mail
 ```
