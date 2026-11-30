@@ -198,7 +198,6 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             banner="",
             email="",
             bio="",
-            measurement_id="",
             follower_count=0,
             followee_count=0,
         ),

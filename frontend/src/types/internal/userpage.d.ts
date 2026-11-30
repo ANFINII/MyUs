@@ -7,7 +7,6 @@ export interface UserpageOut {
   nickname: string
   email: string
   bio: string
-  measurementId: string
   joinedAt: Date
   followerCount: number
   followeeCount: number

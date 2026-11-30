@@ -178,7 +178,6 @@ Advertise
 - 公開プロフィール情報と自己紹介文 `bio`
 - バナー画像
 - フォロワー/フォロー数カウント
-- GA4 の測定 ID `measurement_id`
 
 #### UserCustom
 - 見る人ごとの見え方の好み。設定の画面は `/setting/custom`

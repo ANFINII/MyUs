@@ -1,6 +1,5 @@
 import { noop, QueryClient } from '@tanstack/react-query'
 import { redirect } from '@tanstack/react-router'
-import { trackUserpageView } from 'lib/gtag'
 import {
   blogQuery,
   blogsQuery,
@@ -158,7 +157,6 @@ export const userpageLoader = ({ queryClient, params, search }: PageLoad<{ ulid:
   const query = searchParams(search)
   postUserpageRead(params.ulid)
   const userpage = queryClient.query(userpageQuery(params.ulid))
-  userpage.then((data) => trackUserpageView(params.ulid, data.measurementId, `${data.nickname} - MyUs`)).catch(noop)
   const media = userpage
     .then((data) => {
       const channelUlid = selectChannelUlid(data.channels, search.channel)
