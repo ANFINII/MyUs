@@ -1,0 +1,74 @@
+import { useTranslation } from 'react-i18next'
+import { AnalyticsCard, AnalyticsEarning, AnalyticsSeries } from 'types/internal/analytics'
+import { AnalyticsMetric, AnalyticsPeriod } from 'utils/constants/enum'
+import { formatPrice } from 'utils/functions/price'
+
+interface PeriodItem {
+  key: AnalyticsPeriod
+  label: string
+}
+
+interface OutProps {
+  periodItems: PeriodItem[]
+  formatCount: (value: number) => string
+  countCards: (series: AnalyticsSeries[]) => AnalyticsCard[]
+  gainedLostCards: (series: AnalyticsSeries[]) => AnalyticsCard[]
+  earningCard: (earning: AnalyticsEarning) => AnalyticsCard
+}
+
+const sum = (values: number[]): number => values.reduce((a, b) => a + b, 0)
+
+const diff = (gained: number[], lost: number[]): number[] => gained.map((value, i) => value - (lost[i] ?? 0))
+
+export function useAnalytics(): OutProps {
+  const { t, i18n } = useTranslation()
+
+  const periodItems = (Object.keys(AnalyticsPeriod) as (keyof typeof AnalyticsPeriod)[]).map((name) => ({ key: AnalyticsPeriod[name], label: t(`manage.analytics.period.${name}`) }))
+
+  const formatCount = (value: number): string => value.toLocaleString(i18n.language)
+
+  const rateNote = (total: number, previous: number): { note: string; isUp?: boolean } => {
+    if (previous === 0) return { note: '' }
+    const rate = Math.round(((total - previous) / Math.abs(previous)) * 100)
+    return { note: t('manage.analytics.rate', { rate: `${rate >= 0 ? '+' : ''}${rate}%` }), isUp: rate >= 0 }
+  }
+
+  const seriesOf = (series: AnalyticsSeries[], metric: AnalyticsMetric) => series.find((s) => s.metric === metric)
+  const counts = (series: AnalyticsSeries[], metric: AnalyticsMetric) => seriesOf(series, metric)?.counts ?? []
+  const previous = (series: AnalyticsSeries[], metric: AnalyticsMetric) => seriesOf(series, metric)?.previousTotal ?? 0
+
+  const countCard = (key: string, label: string, values: number[], previousTotal: number): AnalyticsCard => {
+    return { key, label, total: formatCount(sum(values)), ...rateNote(sum(values), previousTotal), values, formatValue: formatCount }
+  }
+
+  const countCards = (series: AnalyticsSeries[]): AnalyticsCard[] => [
+    countCard('view', t('manage.table.view'), counts(series, AnalyticsMetric.View), previous(series, AnalyticsMetric.View)),
+    countCard(
+      'like',
+      t('manage.table.like'),
+      diff(counts(series, AnalyticsMetric.Like), counts(series, AnalyticsMetric.Unlike)),
+      previous(series, AnalyticsMetric.Like) - previous(series, AnalyticsMetric.Unlike),
+    ),
+    countCard('comment', t('manage.analytics.comment'), counts(series, AnalyticsMetric.Comment), previous(series, AnalyticsMetric.Comment)),
+  ]
+
+  const gainedLostCard = (key: string, label: string, gained: number[], lost: number[]): AnalyticsCard => {
+    const values = diff(gained, lost)
+    const total = sum(values)
+    const note = t('manage.analytics.gainedLost', { gained: formatCount(sum(gained)), lost: formatCount(sum(lost)) })
+    return { key, label, total: (total > 0 ? '+' : '') + formatCount(total), note, values, formatValue: formatCount }
+  }
+
+  const gainedLostCards = (series: AnalyticsSeries[]): AnalyticsCard[] => [
+    gainedLostCard('subscriber', t('manage.analytics.subscriber'), counts(series, AnalyticsMetric.Subscribe), counts(series, AnalyticsMetric.Unsubscribe)),
+    gainedLostCard('follower', t('manage.analytics.follower'), counts(series, AnalyticsMetric.Follow), counts(series, AnalyticsMetric.Unfollow)),
+  ]
+
+  const earningCard = (earning: AnalyticsEarning): AnalyticsCard => {
+    const formatEarning = (value: number) => formatPrice(value, earning.currency, i18n.language)
+    const total = sum(earning.counts)
+    return { key: 'earning', label: t('manage.analytics.earning'), total: formatEarning(total), ...rateNote(total, earning.previousTotal), values: earning.counts, formatValue: formatEarning }
+  }
+
+  return { periodItems, formatCount, countCards, gainedLostCards, earningCard }
+}

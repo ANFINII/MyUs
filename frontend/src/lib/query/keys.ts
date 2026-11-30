@@ -1,6 +1,7 @@
 import { AdvertisePriceParams, AdvertiseSearchParams } from 'types/internal/advertise'
 import { AnalyticsParams } from 'types/internal/analytics'
 import { SearchParams } from 'types/internal/media/output'
+import { AnalyticsPeriod } from 'utils/constants/enum'
 
 // invalidateQueries で前方一致させるため、配列の先頭から粒度が細かくなるように定義する
 export const queryKeys = {
@@ -78,4 +79,5 @@ export const queryKeys = {
   manageAds: (params: AdvertiseSearchParams) => ['manage', 'advertise', params] as const,
   manageAd: (ulid: string) => ['manage', 'advertise', ulid] as const,
   manageAnalytics: (params: AnalyticsParams) => ['manage', 'analytics', params] as const,
+  manageAnalyticsMedia: (mediaType: string, ulid: string, period: AnalyticsPeriod) => ['manage', 'analytics', mediaType, ulid, period] as const,
 }

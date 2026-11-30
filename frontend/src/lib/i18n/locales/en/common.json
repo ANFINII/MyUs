@@ -603,11 +603,13 @@
       "earning": "Earnings",
       "rate": "{{rate}} vs previous period",
       "gainedLost": "Gained {{gained}} · Lost {{lost}}",
+      "total": "Total {{count}}",
       "trend": "{{name}} over time",
       "note": "Trends start from the day recording began.",
       "works": "Views by work",
       "rank": "Rank",
-      "periodView": "Views in period"
+      "periodView": "Views in period",
+      "viewMedia": "View work"
     }
   },
   "account": {
