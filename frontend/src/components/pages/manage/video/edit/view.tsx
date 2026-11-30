@@ -4,7 +4,7 @@ import { errorMessage } from 'lib/error'
 import { Category } from 'types/internal/category'
 import { Channel } from 'types/internal/channel'
 import { VideoUpdateIn } from 'types/internal/media/input'
-import { Video } from 'types/internal/media/output'
+import { VideoOut } from 'types/internal/media/output'
 import { putManageVideo } from 'api/internal/manage/update'
 import { uploadVideo } from 'api/internal/manage/upload'
 import { EncodeStatus, Fetch, FetchError } from 'utils/constants/enum'
@@ -33,7 +33,7 @@ import style from '../../Form.module.scss'
 interface Props {
   channels: Channel[]
   categories: Category[]
-  data: Video
+  data: VideoOut
 }
 
 export default function ManageVideoEdit(props: Props): React.JSX.Element {

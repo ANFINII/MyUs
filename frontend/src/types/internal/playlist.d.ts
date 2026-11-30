@@ -1,4 +1,4 @@
-import { Audio } from 'types/internal/media/output'
+import { AudioOut } from 'types/internal/media/output'
 import { Author } from 'types/internal/user'
 
 export interface PlaylistIn {
@@ -44,7 +44,7 @@ export interface PlaylistDetailOut {
   isOwner: boolean
   updatedAt: Date
   author: Author
-  audios: Audio[]
+  audios: AudioOut[]
 }
 
 export interface PlaylistCreateOut {

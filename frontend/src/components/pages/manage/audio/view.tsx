@@ -1,13 +1,13 @@
 import { queryKeys } from 'lib/query/keys'
 import { Channel } from 'types/internal/channel'
-import { AudioList } from 'types/internal/media/output'
+import { AudioListOut } from 'types/internal/media/output'
 import { deleteManageAudios } from 'api/internal/manage/delete'
 import ExImage from 'components/parts/ExImage'
 import ManageMediaList from '../_container/MediaList'
 
 interface Props {
   channels: Channel[]
-  data: AudioList
+  data: AudioListOut
   page: number
 }
 

@@ -1,10 +1,10 @@
-import { VideoList } from 'types/internal/media/output'
+import { VideoListOut } from 'types/internal/media/output'
 import { MediaSort } from 'utils/constants/enum'
 import VideoCard from 'components/widgets/Card/Media/Video'
 import MediaList from '../_container/List'
 
 interface Props {
-  data: VideoList
+  data: VideoListOut
   sort: MediaSort
   page: number
 }

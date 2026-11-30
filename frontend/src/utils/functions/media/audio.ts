@@ -1,5 +1,5 @@
 import { LyricLine, ParsedLyric } from 'types/internal/media/common'
-import { Hires } from 'types/internal/media/output'
+import { HiresOut } from 'types/internal/media/output'
 
 const TIME_TAG = /\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]/g
 const TIME_INPUT = /^\[?(\d{1,2}):([0-5]\d)(?:[.:](\d{1,3}))?\]?$/
@@ -51,7 +51,7 @@ const HIRES_SAMPLE_RATE_MAX = 192000
 const HIRES_PRICE_MIN = 300
 const HIRES_PRICE_MAX = 5000
 
-export const flacHires = async (file: File): Promise<Hires | undefined> => {
+export const flacHires = async (file: File): Promise<HiresOut | undefined> => {
   const bytes = new Uint8Array(await file.slice(0, FLAC_HEADER_SIZE).arrayBuffer())
   if (bytes.length < FLAC_HEADER_SIZE) return undefined
   if (new TextDecoder().decode(bytes.slice(0, 4)) !== 'fLaC') return undefined
@@ -61,9 +61,9 @@ export const flacHires = async (file: File): Promise<Hires | undefined> => {
   return { sampleRate, bitDepth }
 }
 
-export const hiresLabel = (hires: Hires): string => `${hires.bitDepth}bit / ${hires.sampleRate / 1000}kHz`
+export const hiresLabel = (hires: HiresOut): string => `${hires.bitDepth}bit / ${hires.sampleRate / 1000}kHz`
 
-export const hiresError = (hires: Hires | undefined, price: number): string => {
+export const hiresError = (hires: HiresOut | undefined, price: number): string => {
   if (!hires || hires.bitDepth !== HIRES_BIT_DEPTH) return 'error.hiresInvalid'
   if (hires.sampleRate < HIRES_SAMPLE_RATE_MIN || hires.sampleRate > HIRES_SAMPLE_RATE_MAX) return 'error.hiresInvalid'
   if (price < HIRES_PRICE_MIN || price > HIRES_PRICE_MAX) return 'error.hiresPriceRange'

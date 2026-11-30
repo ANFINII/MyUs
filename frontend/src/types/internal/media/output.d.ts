@@ -29,7 +29,7 @@ export interface WatchLaterOut {
   isWatchLater: boolean
 }
 
-export interface Media {
+export interface MediaOut {
   ulid: string
   title: string
   content: string
@@ -44,7 +44,7 @@ export interface Media {
   category: Category
 }
 
-export interface MediaDetail {
+export interface MediaDetailOut {
   ulid: string
   title: string
   content: string
@@ -60,7 +60,7 @@ export interface MediaDetail {
   mediaUser: MediaUser
 }
 
-export interface Video extends Media {
+export interface VideoOut extends MediaOut {
   image: string
   video: string
   convert: string
@@ -68,18 +68,18 @@ export interface Video extends Media {
   isAdShown: boolean
 }
 
-export interface Hires {
+export interface HiresOut {
   sampleRate: number
   bitDepth: number
 }
 
-export interface Audio extends Media {
+export interface AudioOut extends MediaOut {
   lyric: string
   image: string
   audio: string
   gain: number
   encodeStatus: EncodeStatus
-  hires?: Hires
+  hires?: HiresOut
   product?: Product
 }
 
@@ -87,7 +87,7 @@ export interface HiresUrlOut {
   url: string
 }
 
-export interface Blog extends Media {
+export interface BlogOut extends MediaOut {
   richtext: string
   paidText: string
   image: string
@@ -95,19 +95,19 @@ export interface Blog extends Media {
   product?: Product
 }
 
-export interface ComicPage {
+export interface ComicPageOut {
   path: string
   url: string
 }
 
-export interface Comic extends Media {
+export interface ComicOut extends MediaOut {
   image: string
   freePages: number
-  pages: ComicPage[]
+  pages: ComicPageOut[]
   product?: Product
 }
 
-export interface PictureImage {
+export interface PictureImageOut {
   path: string
   url: string
   format: string
@@ -115,10 +115,10 @@ export interface PictureImage {
   height: number
 }
 
-export interface Picture extends Media {
+export interface PictureOut extends MediaOut {
   image: string
   isCommercial: boolean
-  images: PictureImage[]
+  images: PictureImageOut[]
   product?: Product
 }
 
@@ -126,7 +126,7 @@ export interface PictureUrlOut {
   urls: string[]
 }
 
-export interface Chat extends Media {
+export interface ChatOut extends MediaOut {
   threadCount: number
   joinedCount: number
   endsOn?: Date
@@ -135,45 +135,45 @@ export interface Chat extends Media {
 }
 
 export interface HomeOut {
-  videos: Video[]
-  audios: Audio[]
-  blogs: Blog[]
-  comics: Comic[]
-  pictures: Picture[]
-  chats: Chat[]
+  videos: VideoOut[]
+  audios: AudioOut[]
+  blogs: BlogOut[]
+  comics: ComicOut[]
+  pictures: PictureOut[]
+  chats: ChatOut[]
 }
 
-export interface VideoList {
-  items: Video[]
+export interface VideoListOut {
+  items: VideoOut[]
   total: number
 }
 
-export interface AudioList {
-  items: Audio[]
+export interface AudioListOut {
+  items: AudioOut[]
   total: number
 }
 
-export interface BlogList {
-  items: Blog[]
+export interface BlogListOut {
+  items: BlogOut[]
   total: number
 }
 
-export interface ComicList {
-  items: Comic[]
+export interface ComicListOut {
+  items: ComicOut[]
   total: number
 }
 
-export interface PictureList {
-  items: Picture[]
+export interface PictureListOut {
+  items: PictureOut[]
   total: number
 }
 
-export interface ChatList {
-  items: Chat[]
+export interface ChatListOut {
+  items: ChatOut[]
   total: number
 }
 
-export interface VideoDetail extends MediaDetail {
+export interface VideoDetailOut extends MediaDetailOut {
   image: string
   video: string
   convert: string
@@ -181,18 +181,18 @@ export interface VideoDetail extends MediaDetail {
   comments: Comment[]
 }
 
-export interface AudioDetail extends MediaDetail {
+export interface AudioDetailOut extends MediaDetailOut {
   lyric: string
   image: string
   audio: string
   gain: number
   isPurchased: boolean
   comments: Comment[]
-  hires?: Hires
+  hires?: HiresOut
   product?: Product
 }
 
-export interface BlogDetail extends MediaDetail {
+export interface BlogDetailOut extends MediaDetailOut {
   richtext: string
   paidText: string
   image: string
@@ -202,7 +202,7 @@ export interface BlogDetail extends MediaDetail {
   product?: Product
 }
 
-export interface ComicDetail extends MediaDetail {
+export interface ComicDetailOut extends MediaDetailOut {
   image: string
   pageCount: number
   isPurchased: boolean
@@ -211,16 +211,16 @@ export interface ComicDetail extends MediaDetail {
   product?: Product
 }
 
-export interface PictureDetail extends MediaDetail {
+export interface PictureDetailOut extends MediaDetailOut {
   image: string
   isCommercial: boolean
   isPurchased: boolean
-  images: PictureImage[]
+  images: PictureImageOut[]
   comments: Comment[]
   product?: Product
 }
 
-export interface ChatDetail extends MediaDetail {
+export interface ChatDetailOut extends MediaDetailOut {
   threadCount: number
   joinedCount: number
   isPurchased: boolean
@@ -237,40 +237,40 @@ export interface MediaSeries<T> {
   items: T[]
 }
 
-export interface VideoDetails {
-  detail: VideoDetail
-  list: Video[]
-  series: MediaSeries<Video>
+export interface VideoDetailsOut {
+  detail: VideoDetailOut
+  list: VideoOut[]
+  series: MediaSeries<VideoOut>
 }
 
-export interface AudioDetails {
-  detail: AudioDetail
-  list: Audio[]
-  series: MediaSeries<Audio>
+export interface AudioDetailsOut {
+  detail: AudioDetailOut
+  list: AudioOut[]
+  series: MediaSeries<AudioOut>
 }
 
-export interface BlogDetails {
-  detail: BlogDetail
-  list: Blog[]
-  series: MediaSeries<Blog>
+export interface BlogDetailsOut {
+  detail: BlogDetailOut
+  list: BlogOut[]
+  series: MediaSeries<BlogOut>
 }
 
-export interface ComicDetails {
-  detail: ComicDetail
-  list: Comic[]
-  series: MediaSeries<Comic>
+export interface ComicDetailsOut {
+  detail: ComicDetailOut
+  list: ComicOut[]
+  series: MediaSeries<ComicOut>
 }
 
-export interface PictureDetails {
-  detail: PictureDetail
-  list: Picture[]
-  series: MediaSeries<Picture>
+export interface PictureDetailsOut {
+  detail: PictureDetailOut
+  list: PictureOut[]
+  series: MediaSeries<PictureOut>
 }
 
-export interface ChatDetails {
-  detail: ChatDetail
-  list: Chat[]
-  series: MediaSeries<Chat>
+export interface ChatDetailsOut {
+  detail: ChatDetailOut
+  list: ChatOut[]
+  series: MediaSeries<ChatOut>
 }
 
 export interface MediaCreateOut {

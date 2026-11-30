@@ -1,10 +1,10 @@
-import { ChatList } from 'types/internal/media/output'
+import { ChatListOut } from 'types/internal/media/output'
 import { MediaSort } from 'utils/constants/enum'
 import ChatCard from 'components/widgets/Card/Media/Chat'
 import MediaList from '../_container/List'
 
 interface Props {
-  data: ChatList
+  data: ChatListOut
   sort: MediaSort
   page: number
 }

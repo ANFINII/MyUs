@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChatDetail } from 'types/internal/media/output'
+import { ChatDetailOut } from 'types/internal/media/output'
 import { ChatSound } from 'utils/constants/enum'
 import ActionList from 'components/parts/Action/List'
 import IconInfo from 'components/parts/Icon/Info'
@@ -9,7 +9,7 @@ import IconSound from 'components/parts/Icon/Sound'
 import style from './SectionHeader.module.scss'
 
 interface Props {
-  detail: ChatDetail
+  detail: ChatDetailOut
   sound: ChatSound
   onDrawer: () => void
   onContent: () => void

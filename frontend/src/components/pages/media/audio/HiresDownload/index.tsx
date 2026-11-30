@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
-import { Hires } from 'types/internal/media/output'
+import { HiresOut } from 'types/internal/media/output'
 import { Product } from 'types/internal/payment'
 import { getHiresUrl } from 'api/internal/media/download'
 import { postPaymentProductCheckout } from 'api/internal/payment'
@@ -21,7 +21,7 @@ import style from './HiresDownload.module.scss'
 
 interface Props {
   audioUlid: string
-  hires: Hires
+  hires: HiresOut
   product: Product
   isPurchased: boolean
   className?: string

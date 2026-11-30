@@ -1,6 +1,6 @@
 import { ChangeEvent, useRef, useState } from 'react'
 import { RepeatMode } from 'types/internal/media/common'
-import { AudioDetails } from 'types/internal/media/output'
+import { AudioDetailsOut } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
@@ -18,7 +18,7 @@ import style from './Detail.module.scss'
 import HiresDownload from '../HiresDownload'
 
 interface Props {
-  data: AudioDetails
+  data: AudioDetailsOut
 }
 
 export default function AudioDetail(props: Props): React.JSX.Element {

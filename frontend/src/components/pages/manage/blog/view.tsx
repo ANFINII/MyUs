@@ -1,12 +1,12 @@
 import { queryKeys } from 'lib/query/keys'
 import { Channel } from 'types/internal/channel'
-import { BlogList } from 'types/internal/media/output'
+import { BlogListOut } from 'types/internal/media/output'
 import { deleteManageBlogs } from 'api/internal/manage/delete'
 import ManageMediaList from '../_container/MediaList'
 
 interface Props {
   channels: Channel[]
-  data: BlogList
+  data: BlogListOut
   page: number
 }
 

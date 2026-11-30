@@ -1,12 +1,12 @@
 import { queryKeys } from 'lib/query/keys'
 import { Channel } from 'types/internal/channel'
-import { ComicList } from 'types/internal/media/output'
+import { ComicListOut } from 'types/internal/media/output'
 import { deleteManageComics } from 'api/internal/manage/delete'
 import ManageMediaList from '../_container/MediaList'
 
 interface Props {
   channels: Channel[]
-  data: ComicList
+  data: ComicListOut
   page: number
 }
 

@@ -1,8 +1,8 @@
-import { Video } from 'types/internal/media/output'
+import { VideoOut } from 'types/internal/media/output'
 import VideoCard from 'components/widgets/Card/Media/Video'
 
 interface Props {
-  item: Video
+  item: VideoOut
 }
 
 export default function WatchLaterCard(props: Props): React.JSX.Element {

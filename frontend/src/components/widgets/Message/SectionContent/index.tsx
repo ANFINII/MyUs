@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { SubscribeOut } from 'types/internal/channel'
 import { Hashtag } from 'types/internal/hashtag'
-import { Chat, ChatDetail, MediaSeries } from 'types/internal/media/output'
+import { ChatOut, ChatDetailOut, MediaSeries } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -24,8 +24,8 @@ import ProfileInfo from 'components/widgets/ProfileInfo'
 import style from './SectionContent.module.scss'
 
 interface Props {
-  detail: ChatDetail
-  series: MediaSeries<Chat>
+  detail: ChatDetailOut
+  series: MediaSeries<ChatOut>
   subscriberCount: number
   isContent: boolean
   isContentExpand: boolean

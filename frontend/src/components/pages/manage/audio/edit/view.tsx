@@ -4,7 +4,7 @@ import { errorMessage } from 'lib/error'
 import { Category } from 'types/internal/category'
 import { Channel } from 'types/internal/channel'
 import { AudioUpdateIn } from 'types/internal/media/input'
-import { Audio } from 'types/internal/media/output'
+import { AudioOut } from 'types/internal/media/output'
 import { PaymentSellerOut } from 'types/internal/payment'
 import { putManageAudio } from 'api/internal/manage/update'
 import { Fetch, FetchError } from 'utils/constants/enum'
@@ -35,7 +35,7 @@ interface Props {
   channels: Channel[]
   categories: Category[]
   seller: PaymentSellerOut
-  data: Audio
+  data: AudioOut
 }
 
 export default function ManageAudioEdit(props: Props): React.JSX.Element {

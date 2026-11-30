@@ -1,8 +1,8 @@
-import { Comic } from 'types/internal/media/output'
+import { ComicOut } from 'types/internal/media/output'
 import ImageCard from '../Image'
 
 interface Props {
-  item: Comic
+  item: ComicOut
 }
 
 export default function ComicCard(props: Props): React.JSX.Element {

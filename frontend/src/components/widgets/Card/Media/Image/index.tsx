@@ -1,4 +1,4 @@
-import { Media } from 'types/internal/media/output'
+import { MediaOut } from 'types/internal/media/output'
 import Card from 'components/parts/Card'
 import ExImage from 'components/parts/ExImage'
 import Link from 'components/parts/Link'
@@ -8,7 +8,7 @@ import CardMediaContent from '../Content'
 interface Props {
   href: string
   image: string
-  media: Media
+  media: MediaOut
   badge?: string
 }
 

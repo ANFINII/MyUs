@@ -1,6 +1,6 @@
 import { MouseEvent, RefCallback } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Chat } from 'types/internal/media/output'
+import { ChatOut } from 'types/internal/media/output'
 import cx from 'utils/functions/cx'
 import { useRouter } from 'components/hooks/useRouter'
 import Avatar from 'components/parts/Avatar'
@@ -11,7 +11,7 @@ import style from './SectionNav.module.scss'
 
 interface Props {
   navRef: RefCallback<HTMLDivElement>
-  list: Chat[]
+  list: ChatOut[]
   isDrawer: boolean
   onNav: () => void
   onDrawer: () => void

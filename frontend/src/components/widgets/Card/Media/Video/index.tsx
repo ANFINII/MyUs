@@ -1,5 +1,5 @@
 import { SyntheticEvent, useRef, useState } from 'react'
-import { Video } from 'types/internal/media/output'
+import { VideoOut } from 'types/internal/media/output'
 import { formatTime } from 'utils/functions/datetime'
 import { useRouter } from 'components/hooks/useRouter'
 import Card from 'components/parts/Card'
@@ -8,7 +8,7 @@ import style from './Video.module.scss'
 import CardMediaContent from '../Content'
 
 interface Props {
-  item: Video
+  item: VideoOut
   isWatchLater?: boolean
 }
 

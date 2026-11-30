@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
-import { Audio } from 'types/internal/media/output'
+import { AudioOut } from 'types/internal/media/output'
 import { PlaylistDetailOut } from 'types/internal/playlist'
 import { putPlaylist } from 'api/internal/playlist'
 import { Fetch, FetchError } from 'utils/constants/enum'
@@ -43,7 +43,7 @@ export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
   const [editTitle, setEditTitle] = useState<string>(title)
   const [editDescription, setEditDescription] = useState<string>(description)
   const [editThumbnail, setEditThumbnail] = useState<string>(thumbnailUlid)
-  const [editAudios, setEditAudios] = useState<Audio[]>(audios)
+  const [editAudios, setEditAudios] = useState<AudioOut[]>(audios)
   const { dragIndex, dragOverIndex, dragItem } = useDragSort(editAudios, setEditAudios)
 
   const thumbnailAudio = editAudios.find((m) => m.ulid === editThumbnail) ?? editAudios[0]

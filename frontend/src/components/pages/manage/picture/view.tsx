@@ -1,13 +1,13 @@
 import { useTranslation } from 'react-i18next'
 import { queryKeys } from 'lib/query/keys'
 import { Channel } from 'types/internal/channel'
-import { PictureList } from 'types/internal/media/output'
+import { PictureListOut } from 'types/internal/media/output'
 import { deleteManagePictures } from 'api/internal/manage/delete'
 import ManageMediaList from '../_container/MediaList'
 
 interface Props {
   channels: Channel[]
-  data: PictureList
+  data: PictureListOut
   page: number
 }
 
