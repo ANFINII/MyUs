@@ -94,4 +94,5 @@ class ManageAnalyticsAPI:
             counted_to=analytics.counted_to,
             series=[AnalyticsSeriesOut(metric=s.metric, previous_total=s.previous_total, counts=s.counts) for s in analytics.series],
             sources=[AnalyticsSourceOut(source=s.source, count=s.count) for s in analytics.sources],
+            retention=analytics.retention,
         )

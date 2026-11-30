@@ -53,3 +53,4 @@ class AnalyticsMediaOut(BaseModel):
     counted_to: date
     series: list[AnalyticsSeriesOut]
     sources: list[AnalyticsSourceOut]
+    retention: list[int]
