@@ -200,7 +200,7 @@ return Result.ok(new_ids)
 ### usecase の入出力: dataclass（`usecase/dto/`）
 - `@dataclass(frozen=True, slots=True)`
 - サフィックス: `DTO`
-- 入力は `XxxDTO` にする: `SignupDTO`・`SettingProfileDTO`・`SearchTagDTO`。項目は schema の `XxxIn` と同じ名前にする
+- 入力は `XxxDTO` にする: `SignupDTO`・`UserProfileDTO`・`SearchTagDTO`。項目は schema の `XxxIn` と同じ名前にする
 - 作成と更新で項目が違い、両方の入力があるときだけ `XxxCreateDTO`・`XxxUpdateDTO` に分ける: `VideoCreateDTO`・`VideoUpdateDTO`・`AdvertiseCreateDTO`・`AdvertiseUpdateDTO`。作成と更新で項目が同じなら1つの `XxxDTO` にする: `ChannelDTO`
 - `XxxDTO` が既に出力などに使われているときは、`XxxCreateDTO` のように付けて分ける。`CommentDTO` があるので `CommentCreateDTO`
 - usecase は schema の `XxxIn` を受け取らない。adapter で `dto = VideoCreateDTO(**input.model_dump())` と組み替えて渡す

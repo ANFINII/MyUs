@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from 'lib/query/keys'
-import { SettingCustomOut } from 'types/internal/user'
+import { UserCustomOut } from 'types/internal/user'
 import { putSettingCustom } from 'api/internal/setting'
 import { AiProvider, BarColor, FetchError, PlayerColor } from 'utils/constants/enum'
 import { barColorMap, playerColorMap } from 'utils/constants/map'
@@ -23,7 +23,7 @@ import TableRow from 'components/parts/Table/Row'
 import style from '../../Setting.module.scss'
 
 interface Props {
-  userCustom: SettingCustomOut
+  userCustom: UserCustomOut
 }
 
 export default function SettingCustomEdit(props: Props): React.JSX.Element {
@@ -35,7 +35,7 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
   const { updateUser } = useUser()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
-  const [values, setValues] = useState<SettingCustomOut>(userCustom)
+  const [values, setValues] = useState<UserCustomOut>(userCustom)
   const { aiProvider, aiKey, isAiLoading, handleAiProvider, handleAiKey, handleAiConnect, handleAiDisconnect } = useAi({ userCustom, onChange: (custom) => setValues((prev) => ({ ...prev, ...custom })) })
 
   const barColorOptions = Object.values(BarColor).map((color) => ({ value: color, label: t(`setting.custom.barColors.${color}`), color: barColorMap[color] }))
