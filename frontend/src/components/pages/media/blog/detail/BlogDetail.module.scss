@@ -61,11 +61,8 @@
 
     .side {
       width: 240px;
-
-      .toc {
-        height: 100%;
-        max-height: none;
-      }
+      border-radius: 10px;
+      background: rgb(255, 255, 255);
     }
   }
 }
