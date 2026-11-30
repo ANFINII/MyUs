@@ -7,6 +7,30 @@ resource "aws_db_subnet_group" "main" {
   }
 }
 
+resource "aws_db_parameter_group" "mysql84" {
+  name   = "myus-mysql84-${local.p.env}"
+  family = "mysql8.4"
+
+  parameter {
+    name  = "character_set_server"
+    value = "utf8mb4"
+  }
+
+  parameter {
+    name  = "collation_server"
+    value = "utf8mb4_unicode_ci"
+  }
+
+  parameter {
+    name  = "sql_mode"
+    value = "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION"
+  }
+
+  tags = {
+    Name = "myus-mysql84-${local.p.env}"
+  }
+}
+
 resource "aws_db_parameter_group" "mysql97" {
   name   = "myus-mysql97-${local.p.env}"
   family = "mysql9.7"
