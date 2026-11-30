@@ -3,6 +3,7 @@ import { I18nProvider } from 'components/provider/I18nProvider'
 import { QueryProvider } from 'components/provider/QueryProvider'
 import { ToastProvider } from 'components/provider/ToastProvider'
 import { UserProvider } from 'components/provider/UserProvider'
+import { VideoPipProvider } from 'components/provider/VideoPipProvider'
 
 interface Props {
   children: React.ReactNode
@@ -16,7 +17,9 @@ export function AppProvider(props: Props): React.JSX.Element {
       <QueryProvider>
         <UserProvider>
           <ToastProvider>
-            <AudioPlayerProvider>{children}</AudioPlayerProvider>
+            <AudioPlayerProvider>
+              <VideoPipProvider>{children}</VideoPipProvider>
+            </AudioPlayerProvider>
           </ToastProvider>
         </UserProvider>
       </QueryProvider>
