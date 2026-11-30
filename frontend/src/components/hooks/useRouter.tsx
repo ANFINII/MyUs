@@ -31,6 +31,7 @@ const toSearch = (query: ParsedUrlQueryInput): string => {
 export function useRouter(): OutProps {
   const router = useTanstackRouter()
   const location = useRouterState({ select: (s) => s.location })
+  const search = useRouterState({ select: (s) => s.matches.at(-1)?.search })
   const params = useRouterState({ select: (s) => s.matches.at(-1)?.params })
 
   return useMemo(() => {
@@ -40,7 +41,7 @@ export function useRouter(): OutProps {
     Object.entries(params ?? {}).forEach(([key, value]) => {
       if (typeof value === 'string') pathParams[key] = value
     })
-    const query = { ...(location.search as ParsedUrlQuery), ...pathParams }
+    const query = { ...(search as ParsedUrlQuery), ...pathParams }
 
     const toHref = (url: Url): string => {
       if (typeof url !== 'string') return `${url.pathname}${toSearch(url.query ?? {})}`
@@ -69,5 +70,5 @@ export function useRouter(): OutProps {
       back: () => router.history.back(),
       reload: () => window.location.reload(),
     }
-  }, [router, location, params])
+  }, [router, location, search, params])
 }
