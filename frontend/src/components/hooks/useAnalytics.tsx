@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { AnalyticsCard, AnalyticsEarning, AnalyticsSeries } from 'types/internal/analytics'
 import { AnalyticsMetric, AnalyticsPeriod } from 'utils/constants/enum'
+import { formatTime } from 'utils/functions/datetime'
 import { formatPrice } from 'utils/functions/price'
 
 interface PeriodItem {
@@ -12,6 +13,7 @@ interface OutProps {
   periodItems: PeriodItem[]
   formatCount: (value: number) => string
   countCards: (series: AnalyticsSeries[]) => AnalyticsCard[]
+  watchCards: (series: AnalyticsSeries[]) => AnalyticsCard[]
   gainedLostCards: (series: AnalyticsSeries[]) => AnalyticsCard[]
   userpageCard: (userpage: AnalyticsSeries) => AnalyticsCard
   earningCard: (earning: AnalyticsEarning) => AnalyticsCard
@@ -53,6 +55,24 @@ export function useAnalytics(): OutProps {
     countCard('comment', t('manage.analytics.comment'), counts(series, AnalyticsMetric.Comment), previous(series, AnalyticsMetric.Comment)),
   ]
 
+  const formatHours = (seconds: number): string => t('manage.analytics.hours', { hours: (seconds / 3600).toLocaleString(i18n.language, { maximumFractionDigits: 1 }) })
+
+  const watchCards = (series: AnalyticsSeries[]): AnalyticsCard[] => {
+    const watches = counts(series, AnalyticsMetric.Watch)
+    const views = counts(series, AnalyticsMetric.View)
+    const averages = watches.map((watch, i) => (views[i] ? watch / views[i]! : 0))
+    const watchTotal = sum(watches)
+    const viewTotal = sum(views)
+    const previousWatch = previous(series, AnalyticsMetric.Watch)
+    const previousView = previous(series, AnalyticsMetric.View)
+    const average = viewTotal > 0 ? watchTotal / viewTotal : 0
+    const previousAverage = previousView > 0 ? previousWatch / previousView : 0
+    return [
+      { key: 'watch', label: t('manage.analytics.watch'), total: formatHours(watchTotal), ...rateNote(watchTotal, previousWatch), values: watches, formatValue: formatHours },
+      { key: 'average', label: t('manage.analytics.average'), total: formatTime(average), ...rateNote(average, previousAverage), values: averages, formatValue: formatTime },
+    ]
+  }
+
   const gainedLostCard = (key: string, label: string, gained: number[], lost: number[]): AnalyticsCard => {
     const values = diff(gained, lost)
     const total = sum(values)
@@ -73,5 +93,5 @@ export function useAnalytics(): OutProps {
     return { key: 'earning', label: t('manage.analytics.earning'), total: formatEarning(total), ...rateNote(total, earning.previousTotal), values: earning.counts, formatValue: formatEarning }
   }
 
-  return { periodItems, formatCount, countCards, gainedLostCards, userpageCard, earningCard }
+  return { periodItems, formatCount, countCards, watchCards, gainedLostCards, userpageCard, earningCard }
 }

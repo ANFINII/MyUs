@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { AnalyticsMediaOut } from 'types/internal/analytics'
 import { AnalyticsPeriod } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
+import { WATCH_MEDIA_TYPES } from 'utils/functions/common'
 import { useAnalytics } from 'components/hooks/useAnalytics'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useRouter } from 'components/hooks/useRouter'
@@ -26,7 +27,7 @@ export default function ManageAnalyticsMedia(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
   const { formatDatetime } = useDatetime()
-  const { periodItems, formatCount, countCards } = useAnalytics()
+  const { periodItems, formatCount, countCards, watchCards } = useAnalytics()
 
   const handlePeriod = (value: AnalyticsPeriod) => router.push({ pathname: router.pathname, query: { ...router.query, period: value } })
 
@@ -39,10 +40,11 @@ export default function ManageAnalyticsMedia(props: Props): React.JSX.Element {
   }
 
   const totals: Record<string, number> = { view: data.viewCount, like: data.likeCount }
-  const cards = countCards(data.series).map((card) => {
+  const [viewCard, ...reactionCards] = countCards(data.series).map((card) => {
     const total = totals[card.key]
     return total === undefined ? card : { ...card, sub: t('manage.analytics.total', { count: formatCount(total) }) }
   })
+  const cards = [viewCard!, ...(WATCH_MEDIA_TYPES.includes(data.mediaType) ? watchCards(data.series) : []), ...reactionCards]
 
   return (
     <Main title="Analytics" type="table" isFooter={false}>

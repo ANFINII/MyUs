@@ -172,11 +172,10 @@ flowchart LR
 
 ## アナリティクス
 
-投稿者が、閲覧数・いいね・コメント・登録者とフォロワーの増減・売上の推移と、よく見られた作品を確かめられる画面。Premium 以上で使える。YouTube の調べは [research.md](research.md) の「YouTube のアナリティクス」にある。日ごとの数を残す `AnalyticsCount`・読む API・画面 `/manage/analytics` と、1つの作品の画面 `/manage/analytics/$type/$ulid`、どこから来たか、ユーザーページの閲覧数は作った。グラフはライブラリを入れず、`parts/Chart` で SVG を描く。
+投稿者が、閲覧数・いいね・コメント・登録者とフォロワーの増減・売上の推移と、よく見られた作品を確かめられる画面。Premium 以上で使える。YouTube の調べは [research.md](research.md) の「YouTube のアナリティクス」にある。日ごとの数を残す `AnalyticsCount`・読む API・画面 `/manage/analytics` と、1つの作品の画面 `/manage/analytics/$type/$ulid`、どこから来たか、ユーザーページの閲覧数、動画とオーディオの視聴時間と平均視聴時間は作った。グラフはライブラリを入れず、`parts/Chart` で SVG を描く。
 
 ### あとで入れること
 
-- 視聴時間・平均視聴時間：秒数の記録は始めた。読む API と画面が残り
 - 視聴者維持率：作品のどこまで見られたかの、位置ごとの数を持つテーブルが要る
 - 表示回数とクリック率、新しい視聴者とリピーター
 

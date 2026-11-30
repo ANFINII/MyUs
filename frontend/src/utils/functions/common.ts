@@ -7,6 +7,7 @@ import { AnalyticsPeriod, MediaSort, MediaType } from 'utils/constants/enum'
 export const PAGE_SIZE = 50
 export const MEDIA_TITLE_MAX = 100
 export const MEDIA_SORTS = [MediaSort.Latest, MediaSort.Recommend]
+export const WATCH_MEDIA_TYPES = [MediaType.Video, MediaType.Audio]
 
 export const searchPathname = (pathname: string): string => pathname.match(/^\/media\/[^/]+/)?.[0] ?? pathname
 

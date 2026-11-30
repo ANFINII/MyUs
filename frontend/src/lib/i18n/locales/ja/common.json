@@ -586,6 +586,9 @@
         "Quarter": "90日",
         "Year": "1年"
       },
+      "watch": "視聴時間",
+      "average": "平均視聴時間",
+      "hours": "{{hours}} 時間",
       "comment": "コメント",
       "subscriber": "登録者の増減",
       "follower": "フォロワーの増減",
