@@ -39,6 +39,7 @@ class MediaDetailDTO:
     content: str
     view_count: int
     like_count: int
+    is_limited: bool
     is_published: bool
     published_at: datetime
     created_at: datetime
@@ -117,6 +118,7 @@ class ChatDetailDTO(MediaDetailDTO):
 class VideoCreateDTO:
     channel_ulid: str
     category_ulid: str
+    is_limited: bool
     is_published: bool
     published_at: datetime
     is_ad_shown: bool
@@ -156,6 +158,7 @@ class VideoUploadCompleteDTO:
 class AudioCreateDTO:
     channel_ulid: str
     category_ulid: str
+    is_limited: bool
     is_published: bool
     published_at: datetime
     title: str
@@ -168,6 +171,7 @@ class BlogCreateDTO:
     channel_ulid: str
     category_ulid: str
     is_promotion: bool
+    is_limited: bool
     is_published: bool
     published_at: datetime
     title: str
@@ -181,6 +185,7 @@ class BlogCreateDTO:
 class ComicCreateDTO:
     channel_ulid: str
     category_ulid: str
+    is_limited: bool
     is_published: bool
     published_at: datetime
     title: str
@@ -191,6 +196,7 @@ class ComicCreateDTO:
 class PictureCreateDTO:
     channel_ulid: str
     category_ulid: str
+    is_limited: bool
     is_published: bool
     published_at: datetime
     title: str
@@ -201,6 +207,7 @@ class PictureCreateDTO:
 class ChatCreateDTO:
     channel_ulid: str
     category_ulid: str
+    is_limited: bool
     is_published: bool
     published_at: datetime
     title: str
@@ -213,6 +220,7 @@ class VideoUpdateDTO:
     category_ulid: str
     title: str
     content: str
+    is_limited: bool
     is_published: bool
     published_at: datetime
     is_ad_shown: bool
@@ -225,6 +233,7 @@ class AudioUpdateDTO:
     title: str
     content: str
     lyric: str
+    is_limited: bool
     is_published: bool
     published_at: datetime
 
@@ -238,6 +247,7 @@ class BlogUpdateDTO:
     paid_text: str
     price: int
     is_promotion: bool
+    is_limited: bool
     is_published: bool
     published_at: datetime
 
@@ -248,6 +258,7 @@ class ComicUpdateDTO:
     title: str
     content: str
     price: int
+    is_limited: bool
     is_published: bool
     published_at: datetime
     pages: list[str]
@@ -261,6 +272,7 @@ class PictureUpdateDTO:
     content: str
     price: int
     is_commercial: bool
+    is_limited: bool
     is_published: bool
     published_at: datetime
     images: list[str]
@@ -274,5 +286,6 @@ class ChatUpdateDTO:
     price: int
     ends_on: date | None
     sale_ends_on: date | None
+    is_limited: bool
     is_published: bool
     published_at: datetime

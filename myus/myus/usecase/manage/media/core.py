@@ -134,7 +134,7 @@ def update_manage_video(user_id: int, ulid: str, input: VideoUpdateDTO, image: U
         return Result.err(ad_off_ret.err_value)
 
     is_ad_off = ad_off_ret.ok_value
-    update_data = replace(obj, title=input.title, content=input.content, is_published=input.is_published, published_at=published_at, is_ad_shown=input.is_ad_shown or not is_ad_off)
+    update_data = replace(obj, title=input.title, content=input.content, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at, is_ad_shown=input.is_ad_shown or not is_ad_off)
     if image is not None:
         update_data = replace(update_data, image=save_upload(image, ImageUpload.VIDEO, obj.channel.ulid))
     if input.video_upload != "":
@@ -267,7 +267,7 @@ def update_manage_audio(user_id: int, ulid: str, input: AudioUpdateDTO, image: U
 
     published_at = published_at_ret.ok_value
 
-    update_data = replace(obj, title=input.title, content=input.content, lyric=input.lyric, is_published=input.is_published, published_at=published_at)
+    update_data = replace(obj, title=input.title, content=input.content, lyric=input.lyric, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at)
     if image is not None:
         update_data = replace(update_data, image=save_upload(image, ImageUpload.AUDIO, obj.channel.ulid))
     if audio is not None:
@@ -560,7 +560,7 @@ def update_manage_blog(user_id: int, ulid: str, input: BlogUpdateDTO, image: Upl
             price=Money(amount=input.price, currency=currency),
         )
 
-    update_data = replace(obj, title=input.title, content=input.content, richtext=input.richtext, paid_text=input.paid_text, is_published=input.is_published, published_at=published_at, is_promotion=input.is_promotion)
+    update_data = replace(obj, title=input.title, content=input.content, richtext=input.richtext, paid_text=input.paid_text, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at, is_promotion=input.is_promotion)
     if image is not None:
         update_data = replace(update_data, image=save_upload(image, ImageUpload.BLOG, obj.channel.ulid))
 
@@ -738,7 +738,7 @@ def update_manage_comic(user_id: int, ulid: str, input: ComicUpdateDTO, image: U
     for path in input.pages:
         page_paths.append(path if path != "" else new_paths.pop(0))
 
-    update_data = replace(obj, title=input.title, content=input.content, pages=page_paths, free_pages=input.free_pages, is_published=input.is_published, published_at=published_at)
+    update_data = replace(obj, title=input.title, content=input.content, pages=page_paths, free_pages=input.free_pages, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at)
     if image is not None:
         update_data = replace(update_data, image=save_upload(image, ImageUpload.COMIC, obj.channel.ulid))
 
@@ -918,7 +918,7 @@ def update_manage_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_
 
     is_first_changed = len(obj.images) == 0 or images[0].image != obj.images[0].image
     thumbnail = save_picture_thumbnail(images[0].image, obj.channel.ulid) if is_first_changed else obj.image
-    update_data = replace(obj, title=input.title, content=input.content, image=thumbnail, is_commercial=input.is_commercial, images=images, is_published=input.is_published, published_at=published_at)
+    update_data = replace(obj, title=input.title, content=input.content, image=thumbnail, is_commercial=input.is_commercial, images=images, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at)
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)
@@ -1103,7 +1103,7 @@ def update_manage_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[
             price=Money(amount=input.price, currency=currency),
         )
 
-    update_data = replace(obj, title=input.title, content=input.content, ends_on=input.ends_on, sale_ends_on=sale_ends_on, is_published=input.is_published, published_at=published_at)
+    update_data = replace(obj, title=input.title, content=input.content, ends_on=input.ends_on, sale_ends_on=sale_ends_on, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at)
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)

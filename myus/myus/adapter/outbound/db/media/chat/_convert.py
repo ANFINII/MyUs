@@ -21,6 +21,7 @@ def convert_data(obj: Chat) -> ChatData:
         sale_ends_on=obj.sale_ends_on,
         thread_count=obj.thread_total,
         joined_count=obj.joined_total,
+        is_limited=obj.is_limited,
         is_published=obj.is_published,
         published_at=obj.published_at,
         created_at=obj.created_at,
@@ -61,6 +62,7 @@ def marshal_data(data: ChatData) -> Chat:
         view_count=data.view_count,
         ends_on=data.ends_on,
         sale_ends_on=data.sale_ends_on,
+        is_limited=data.is_limited,
         is_published=data.is_published,
         published_at=data.published_at,
     )

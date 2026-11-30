@@ -52,7 +52,7 @@ class ManageVideoAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs, total = videos_ret.ok_value
-        return 200, VideoListOut(items=convert_videos(objs), total=total)
+        return 200, VideoListOut(items=convert_videos(objs, is_owner=True), total=total)
 
     @staticmethod
     @router.get("/{ulid}", response={200: VideoOut, 400: ErrorOut, 500: ErrorOut})
@@ -79,7 +79,7 @@ class ManageVideoAPI:
                     assert_never(video_ret.err_value)
 
         video = video_ret.ok_value
-        return 200, convert_videos([video])[0]
+        return 200, convert_videos([video], is_owner=True)[0]
 
     @staticmethod
     @router.put("/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
@@ -162,7 +162,7 @@ class ManageAudioAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs, total = audios_ret.ok_value
-        return 200, AudioListOut(items=convert_audios(objs), total=total)
+        return 200, AudioListOut(items=convert_audios(objs, is_owner=True), total=total)
 
     @staticmethod
     @router.get("/{ulid}", response={200: AudioOut, 400: ErrorOut, 500: ErrorOut})
@@ -189,7 +189,7 @@ class ManageAudioAPI:
                     assert_never(audio_ret.err_value)
 
         audio, product = audio_ret.ok_value
-        audio_out = convert_audios([audio])[0]
+        audio_out = convert_audios([audio], is_owner=True)[0]
         return 200, audio_out.model_copy(update={"hires": convert_hires(audio.hires), "product": convert_product(product)})
 
     @staticmethod
@@ -333,7 +333,7 @@ class ManageBlogAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs, total = blogs_ret.ok_value
-        return 200, BlogListOut(items=convert_blogs(objs), total=total)
+        return 200, BlogListOut(items=convert_blogs(objs, is_owner=True), total=total)
 
     @staticmethod
     @router.get("/{ulid}", response={200: BlogOut, 400: ErrorOut, 500: ErrorOut})
@@ -360,7 +360,7 @@ class ManageBlogAPI:
                     assert_never(blog_ret.err_value)
 
         blog, product = blog_ret.ok_value
-        blog_out = convert_blogs([blog])[0]
+        blog_out = convert_blogs([blog], is_owner=True)[0]
         return 200, blog_out.model_copy(update={"paid_text": blog.paid_text, "product": convert_product(product)})
 
     @staticmethod
@@ -446,7 +446,7 @@ class ManageComicAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs, total = comics_ret.ok_value
-        return 200, ComicListOut(items=convert_comics(objs), total=total)
+        return 200, ComicListOut(items=convert_comics(objs, is_owner=True), total=total)
 
     @staticmethod
     @router.get("/{ulid}", response={200: ComicOut, 400: ErrorOut, 500: ErrorOut})
@@ -473,7 +473,7 @@ class ManageComicAPI:
                     assert_never(comic_ret.err_value)
 
         comic, product = comic_ret.ok_value
-        comic_out = convert_comics([comic])[0]
+        comic_out = convert_comics([comic], is_owner=True)[0]
         return 200, comic_out.model_copy(update={"product": convert_product(product)})
 
     @staticmethod
@@ -559,7 +559,7 @@ class ManagePictureAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs, total = pictures_ret.ok_value
-        return 200, PictureListOut(items=convert_pictures(objs), total=total)
+        return 200, PictureListOut(items=convert_pictures(objs, is_owner=True), total=total)
 
     @staticmethod
     @router.get("/{ulid}", response={200: PictureOut, 400: ErrorOut, 500: ErrorOut})
@@ -586,7 +586,7 @@ class ManagePictureAPI:
                     assert_never(picture_ret.err_value)
 
         picture, product = picture_ret.ok_value
-        picture_out = convert_pictures([picture])[0]
+        picture_out = convert_pictures([picture], is_owner=True)[0]
         return 200, picture_out.model_copy(update={"product": convert_product(product)})
 
     @staticmethod

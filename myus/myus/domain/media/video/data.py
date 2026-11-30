@@ -19,6 +19,7 @@ class VideoData:
     is_ad_shown: bool
     view_count: int
     like_count: int
+    is_limited: bool
     is_published: bool
     published_at: datetime
     created_at: datetime

@@ -12,7 +12,7 @@ from ..common import filter_queryset, get_ids_queryset
 from ...common import get_save_new_ids, sort_ids
 
 
-VIDEO_FIELDS = ["channel_id", "category_id", "title", "content", "image", "video", "convert", "encode_status", "is_ad_shown", "is_published", "published_at", "updated_at"]
+VIDEO_FIELDS = ["channel_id", "category_id", "title", "content", "image", "video", "convert", "encode_status", "is_ad_shown", "is_limited", "is_published", "published_at", "updated_at"]
 
 
 class VideoRepository(VideoInterface):

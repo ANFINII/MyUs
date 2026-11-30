@@ -3,6 +3,7 @@ from datetime import date, datetime, time, timedelta, timezone
 from typing import assert_never
 from django.utils.timezone import localdate, make_aware
 from myus.domain.advertise.interface import AdvertiseInterface, FilterOption as AdvertiseFilterOption, PageOption as AdvertisePageOption, SortOption as AdvertiseSortOption
+from myus.domain.channel.data import ChannelData
 from myus.domain.es.interface import EventStoreInterface
 from myus.domain.es.projection.data import ProjectionProgressData
 from myus.domain.es.projection.interface import FilterOption as ProjectionProgressFilterOption, PageOption as ProjectionProgressPageOption, ProjectionProgressInterface, SortOption as ProjectionProgressSortOption
@@ -324,7 +325,40 @@ def get_product_purchase_ids_data(product_type: ProductType, object_ids: list[in
 
 
 @Result.shield_exception()
+def get_channel_member_data(channel: ChannelData, user_id: int | None) -> Result[bool, FatalError]:
+    if user_id == channel.owner.id:
+        return Result.ok(True)
+
+    if user_id is None:
+        return Result.ok(False)
+
+    product_ret = get_product_data(ProductType.MEMBERSHIP, channel.id)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    product = product_ret.ok_value
+    if product is None:
+        return Result.ok(False)
+
+    subscription_ret = get_membership_subscription_data(user_id, product.ulid)
+    if subscription_ret.is_err:
+        return Result.err(subscription_ret.err_value)
+
+    subscription = subscription_ret.ok_value
+    return Result.ok(subscription is not None)
+
+
+@Result.shield_exception()
 def get_chat_joinable_data(chat: ChatData, user_id: int | None) -> Result[bool, FatalError]:
+    if chat.is_limited:
+        member_ret = get_channel_member_data(chat.channel, user_id)
+        if member_ret.is_err:
+            return Result.err(member_ret.err_value)
+
+        is_member = member_ret.ok_value
+        if not is_member:
+            return Result.ok(False)
+
     product_ret = get_product_data(ProductType.CHAT, chat.id)
     if product_ret.is_err:
         return Result.err(product_ret.err_value)

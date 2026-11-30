@@ -221,7 +221,7 @@ class VideoAdmin(ImportExportModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "title", "content", "image", "video", "convert", "like", "view_count", "is_published", "published_at")}),
+        ("編集項目", {"fields": ("channel", "title", "content", "image", "video", "convert", "like", "view_count", "is_limited", "is_published", "published_at")}),
         ("確認項目", {"fields": ("total_like", "comment_count", "created_at", "updated_at")})
     ]
 
@@ -238,7 +238,7 @@ class AudioAdmin(ImportExportModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "title", "content", "lyric", "audio", "like", "view_count", "is_published", "published_at")}),
+        ("編集項目", {"fields": ("channel", "title", "content", "lyric", "audio", "like", "view_count", "is_limited", "is_published", "published_at")}),
         ("確認項目", {"fields": ("total_like", "comment_count", "created_at", "updated_at")})
     ]
 
@@ -255,7 +255,7 @@ class ComicAdmin(ImportExportModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "title", "content", "image", "like", "view_count", "is_published", "published_at")}),
+        ("編集項目", {"fields": ("channel", "title", "content", "image", "like", "view_count", "is_limited", "is_published", "published_at")}),
         ("確認項目", {"fields": ("total_like", "comment_count", "created_at", "updated_at")})
     ]
 
@@ -272,7 +272,7 @@ class PictureAdmin(ImportExportModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "title", "content", "image", "is_commercial", "like", "view_count", "is_published", "published_at")}),
+        ("編集項目", {"fields": ("channel", "title", "content", "image", "is_commercial", "like", "view_count", "is_limited", "is_published", "published_at")}),
         ("確認項目", {"fields": ("total_like", "comment_count", "created_at", "updated_at")})
     ]
 
@@ -289,7 +289,7 @@ class BlogAdmin(ImportExportModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "title", "content", "richtext", "image", "like", "view_count", "is_published", "published_at", "is_promotion")}),
+        ("編集項目", {"fields": ("channel", "title", "content", "richtext", "image", "like", "view_count", "is_limited", "is_published", "published_at", "is_promotion")}),
         ("確認項目", {"fields": ("total_like", "comment_count", "created_at", "updated_at")})
     ]
 
@@ -306,7 +306,7 @@ class ChatAdmin(ImportExportModelAdmin):
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "title", "content", "like", "view_count", "ends_on", "sale_ends_on", "is_published", "published_at")}),
+        ("編集項目", {"fields": ("channel", "title", "content", "like", "view_count", "ends_on", "sale_ends_on", "is_limited", "is_published", "published_at")}),
         ("確認項目", {"fields": ("total_like", "thread_count", "joined_count", "created_at", "updated_at")})
     ]
 

@@ -265,6 +265,7 @@ class VideoAPI:
                 hashtags=convert_hashtags(obj.hashtags),
                 view_count=obj.view_count,
                 like_count=obj.like_count,
+                is_limited=obj.is_limited,
                 is_published=obj.is_published,
                 published_at=obj.published_at,
                 created_at=obj.created_at,
@@ -384,6 +385,7 @@ class AudioAPI:
                 hashtags=convert_hashtags(obj.hashtags),
                 view_count=obj.view_count,
                 like_count=obj.like_count,
+                is_limited=obj.is_limited,
                 is_published=obj.is_published,
                 published_at=obj.published_at,
                 created_at=obj.created_at,
@@ -531,6 +533,7 @@ class BlogAPI:
                 hashtags=convert_hashtags(obj.hashtags),
                 view_count=obj.view_count,
                 like_count=obj.like_count,
+                is_limited=obj.is_limited,
                 is_published=obj.is_published,
                 published_at=obj.published_at,
                 created_at=obj.created_at,
@@ -648,6 +651,7 @@ class ComicAPI:
                 hashtags=convert_hashtags(obj.hashtags),
                 view_count=obj.view_count,
                 like_count=obj.like_count,
+                is_limited=obj.is_limited,
                 is_published=obj.is_published,
                 published_at=obj.published_at,
                 created_at=obj.created_at,
@@ -765,6 +769,7 @@ class PictureAPI:
                 hashtags=convert_hashtags(obj.hashtags),
                 view_count=obj.view_count,
                 like_count=obj.like_count,
+                is_limited=obj.is_limited,
                 is_published=obj.is_published,
                 published_at=obj.published_at,
                 created_at=obj.created_at,
@@ -913,6 +918,7 @@ class ChatAPI:
                 hashtags=convert_hashtags(obj.hashtags),
                 view_count=obj.view_count,
                 like_count=obj.like_count,
+                is_limited=obj.is_limited,
                 is_published=obj.is_published,
                 published_at=obj.published_at,
                 created_at=obj.created_at,
@@ -957,19 +963,20 @@ class MediaReadAPI:
         return 200, MediaReadOut(view_count=view_count)
 
 
-def convert_videos(objs: list[VideoData]) -> list[VideoOut]:
+def convert_videos(objs: list[VideoData], is_owner: bool = False) -> list[VideoOut]:
     data = [
         VideoOut(
             ulid=x.ulid,
             title=x.title,
             content=x.content,
             image=x.image,
-            video=x.video,
-            convert=x.convert,
+            video=x.video if is_owner or not x.is_limited else "",
+            convert=x.convert if is_owner or not x.is_limited else "",
             encode_status=x.encode_status,
             is_ad_shown=x.is_ad_shown,
             view_count=x.view_count,
             like_count=x.like_count,
+            is_limited=x.is_limited,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,
@@ -981,19 +988,20 @@ def convert_videos(objs: list[VideoData]) -> list[VideoOut]:
     return data
 
 
-def convert_audios(objs: list[AudioData]) -> list[AudioOut]:
+def convert_audios(objs: list[AudioData], is_owner: bool = False) -> list[AudioOut]:
     data = [
         AudioOut(
             ulid=x.ulid,
             title=x.title,
             content=x.content,
-            lyric=x.lyric,
+            lyric=x.lyric if is_owner or not x.is_limited else "",
             image=x.image,
-            audio=x.audio,
+            audio=x.audio if is_owner or not x.is_limited else "",
             gain=x.gain,
             encode_status=x.encode_status,
             view_count=x.view_count,
             like_count=x.like_count,
+            is_limited=x.is_limited,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,
@@ -1021,18 +1029,19 @@ def convert_product(product: ProductData | None) -> ProductOut | None:
     return ProductOut(ulid=product.ulid, price=MoneyOut(amount=product.price.amount, currency=product.price.currency))
 
 
-def convert_blogs(objs: list[BlogData]) -> list[BlogOut]:
+def convert_blogs(objs: list[BlogData], is_owner: bool = False) -> list[BlogOut]:
     data = [
         BlogOut(
             ulid=x.ulid,
             title=x.title,
             content=x.content,
             image=x.image,
-            richtext=x.richtext,
+            richtext=x.richtext if is_owner or not x.is_limited else "",
             paid_text="",
             is_promotion=x.is_promotion,
             view_count=x.view_count,
             like_count=x.like_count,
+            is_limited=x.is_limited,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,
@@ -1045,7 +1054,7 @@ def convert_blogs(objs: list[BlogData]) -> list[BlogOut]:
     return data
 
 
-def convert_comics(objs: list[ComicData]) -> list[ComicOut]:
+def convert_comics(objs: list[ComicData], is_owner: bool = False) -> list[ComicOut]:
     data = [
         ComicOut(
             ulid=x.ulid,
@@ -1053,9 +1062,10 @@ def convert_comics(objs: list[ComicData]) -> list[ComicOut]:
             content=x.content,
             image=x.image,
             free_pages=x.free_pages,
-            pages=[ComicPageOut(path=p, url=create_comic_page_url(p)) for p in x.pages],
+            pages=[ComicPageOut(path=p, url=create_comic_page_url(p)) for p in x.pages] if is_owner or not x.is_limited else [],
             view_count=x.view_count,
             like_count=x.like_count,
+            is_limited=x.is_limited,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,
@@ -1068,7 +1078,7 @@ def convert_comics(objs: list[ComicData]) -> list[ComicOut]:
     return data
 
 
-def convert_pictures(objs: list[PictureData]) -> list[PictureOut]:
+def convert_pictures(objs: list[PictureData], is_owner: bool = False) -> list[PictureOut]:
     data = [
         PictureOut(
             ulid=x.ulid,
@@ -1076,9 +1086,10 @@ def convert_pictures(objs: list[PictureData]) -> list[PictureOut]:
             content=x.content,
             image=x.image,
             is_commercial=x.is_commercial,
-            images=convert_picture_images(x.images),
+            images=convert_picture_images(x.images) if is_owner or not x.is_limited else [],
             view_count=x.view_count,
             like_count=x.like_count,
+            is_limited=x.is_limited,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,
@@ -1107,6 +1118,7 @@ def convert_chats(objs: list[ChatData]) -> list[ChatOut]:
             sale_ends_on=x.sale_ends_on,
             view_count=x.view_count,
             like_count=x.like_count,
+            is_limited=x.is_limited,
             is_published=x.is_published,
             published_at=x.published_at,
             created_at=x.created_at,
@@ -1206,7 +1218,7 @@ def convert_category(obj: CategoryData) -> CategoryOut:
 
 
 def convert_media_user(obj: MediaUserDTO) -> MediaUserOut:
-    return MediaUserOut(is_like=obj.is_like, is_subscribe=obj.is_subscribe)
+    return MediaUserOut(is_like=obj.is_like, is_subscribe=obj.is_subscribe, is_member=obj.is_member)
 
 
 def convert_hashtags(objs: list[HashtagData]) -> list[HashtagOut]:

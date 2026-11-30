@@ -11,7 +11,7 @@ from ..common import filter_queryset, get_ids_queryset
 from ...common import get_save_new_ids, sort_ids
 
 
-BLOG_FIELDS = ["channel_id", "category_id", "title", "content", "richtext", "paid_text", "image", "is_published", "published_at", "is_promotion", "updated_at"]
+BLOG_FIELDS = ["channel_id", "category_id", "title", "content", "richtext", "paid_text", "image", "is_limited", "is_published", "published_at", "is_promotion", "updated_at"]
 
 
 class BlogRepository(BlogInterface):
