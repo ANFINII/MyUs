@@ -78,20 +78,15 @@
   }
 }
 
-.big_play {
+.big_play,
+.pause_indicator {
   position: absolute;
   top: 50%;
   left: 50%;
   width: 55px;
   height: 55px;
-  padding: 0;
-  border: none;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.1);
-  opacity: 0;
   transform: translate(-50%, -50%);
-  transition: opacity 0.2s, background-color 0.1s;
-  cursor: pointer;
 
   &::after {
     content: '';
@@ -103,6 +98,15 @@
     border-width: 9px 0 9px 15px;
     transform: translate(-50%, -50%);
   }
+}
+
+.big_play {
+  padding: 0;
+  border: none;
+  background: rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  transition: opacity 0.2s, background-color 0.1s;
+  cursor: pointer;
 
   &:active {
     background: rgba(0, 105, 255, 0.6);
@@ -110,6 +114,19 @@
 
   &[data-started] {
     display: none;
+  }
+}
+
+.pause_indicator {
+  background: rgba(0, 105, 255, 0.4);
+  transition: opacity 0.3s;
+  pointer-events: none;
+
+  &:not([data-open]),
+  &:not([data-status='pause']),
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
   }
 }
 
@@ -134,37 +151,6 @@
 @keyframes spin {
   to {
     transform: translate(-50%, -50%) rotate(360deg);
-  }
-}
-
-.pause_indicator {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 70px;
-  height: 70px;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.5);
-  transform: translate(-50%, -50%);
-  transition: opacity 0.3s;
-  pointer-events: none;
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 54%;
-    border-color: transparent transparent transparent rgb(255, 255, 255);
-    border-style: solid;
-    border-width: 12px 0 12px 20px;
-    transform: translate(-50%, -50%);
-  }
-
-  &:not([data-open]),
-  &:not([data-status='pause']),
-  &[data-starting-style],
-  &[data-ending-style] {
-    opacity: 0;
   }
 }
 
