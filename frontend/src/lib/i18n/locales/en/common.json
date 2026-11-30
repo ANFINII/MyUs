@@ -1717,9 +1717,6 @@
     "channel": {
       "count": "Subscribed channels: {{count}}"
     },
-    "watchLater": {
-      "count": "Videos to watch later: {{count}}"
-    },
     "follow": {
       "follower": "Followers",
       "count": "Following: {{count}}"
