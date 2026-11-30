@@ -19,7 +19,7 @@ import IconCopy from 'components/parts/Icon/Copy'
 import IconEdit from 'components/parts/Icon/Edit'
 import IconSmile from 'components/parts/Icon/Smile'
 import IconTrash from 'components/parts/Icon/Trash'
-import MessageDeleteModal from 'components/widgets/Modal/MessageDelete'
+import DeleteModal from 'components/widgets/Modal/Delete'
 import style from './MessageItem.module.scss'
 import ChatEditor from '../ChatEditor'
 import MessageLink from '../MessageLink'
@@ -245,7 +245,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
         </div>
       )}
       {isSheet && <MessageSheet actionItems={sheetItems} onReaction={onReaction && !isDisabled ? handleSheetReaction : undefined} onClose={handleSheet} />}
-      <MessageDeleteModal open={isModal} onClose={handleModal} onAction={handleDelete} message={message} />
+      <DeleteModal open={isModal} title={t('modal.messageDelete.title')} content={t('modal.messageDelete.confirm')} item={message} isHtml onClose={handleModal} onAction={handleDelete} />
     </div>
   )
 }

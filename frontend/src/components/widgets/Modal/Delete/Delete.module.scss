@@ -1,4 +1,6 @@
-.comment {
+@use 'styles/mixin/tiptap';
+
+.item {
   padding: 12px;
   border-radius: 8px;
 
@@ -6,7 +8,12 @@
     background: rgb(245, 245, 245);
   }
 
-  .comment_info {
+  .content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .info {
     margin-bottom: 3px;
     line-height: 1;
     white-space: nowrap;
@@ -26,5 +33,11 @@
     font-size: 14px;
     overflow-wrap: break-word;
     overflow: hidden;
+  }
+
+  .html {
+    overflow: hidden;
+
+    @include tiptap.chat;
   }
 }

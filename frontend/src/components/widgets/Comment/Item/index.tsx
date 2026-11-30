@@ -15,7 +15,7 @@ import IconEdit from 'components/parts/Icon/Edit'
 import IconTrash from 'components/parts/Icon/Trash'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
-import CommentDeleteModal from 'components/widgets/Modal/CommentDelete'
+import DeleteModal from 'components/widgets/Modal/Delete'
 import CommentForm from '../Form'
 import CommentInfo from '../Info'
 
@@ -107,7 +107,7 @@ export default function CommentItem(props: Props): React.JSX.Element {
         {children}
       </VStack>
       <ActionButton open={isMenu} onMenu={handleMenu} size="s" isRound disabled={disabled} actionItems={actionItems} />
-      <CommentDeleteModal open={isModal} onClose={handleModal} loading={loading} onAction={handleDelete} comment={comment} />
+      <DeleteModal open={isModal} title={t('modal.commentDelete.title')} content={t('modal.commentDelete.confirm')} item={comment} loading={loading} onClose={handleModal} onAction={handleDelete} />
     </HStack>
   )
 }
