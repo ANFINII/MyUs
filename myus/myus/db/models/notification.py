@@ -1,8 +1,24 @@
 from django_ulid.models import ulid
 from django.contrib import admin
 from django.db import models
-from myus.utils.constants.notification import notification_type_model
+from .comment import Comment
+from .media import Video, Audio, Blog, Comic, Picture, Chat
+from .message import Message
 from .user import User
+from .users import Follow
+
+
+notification_type_model = {
+    "video"  : Video,
+    "audio"  : Audio,
+    "blog"   : Blog,
+    "comic"  : Comic,
+    "picture": Picture,
+    "chat"   : Chat,
+    "follow" : Follow,
+    "comment": Comment,
+    "message": Message,
+}
 
 
 class Notification(models.Model):
