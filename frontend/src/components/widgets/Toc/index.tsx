@@ -5,6 +5,7 @@ import cx from 'utils/functions/cx'
 import style from './Toc.module.scss'
 
 const ACTIVE_RATIO = 0.3
+const BOTTOM_GAP = 5
 
 interface Props {
   headings: TocHeading[]
@@ -41,17 +42,22 @@ export default function Toc(props: Props): React.JSX.Element {
 
   useEffect(() => {
     const elements = headings.map((heading) => document.getElementById(heading.id)).filter((element) => element !== null)
-    const observer = new IntersectionObserver(
-      () => {
-        const passed = elements.filter((element) => element.getBoundingClientRect().top < window.innerHeight * ACTIVE_RATIO)
-        const id = passed.at(-1)?.id ?? headings[0]?.id ?? ''
-        setActiveId(id)
-        followActive(id)
-      },
-      { rootMargin: `0px 0px -${100 - ACTIVE_RATIO * 100}% 0px` },
-    )
-    elements.forEach((element) => observer.observe(element))
-    return () => observer.disconnect()
+    let currentId = ''
+
+    const handleScroll = (e: Event) => {
+      const scroller = e.target instanceof HTMLElement ? e.target : document.documentElement
+      if (!elements[0] || !scroller.contains(elements[0])) return
+      const isBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - BOTTOM_GAP
+      const passed = elements.filter((element) => element.getBoundingClientRect().top < window.innerHeight * ACTIVE_RATIO)
+      const id = (isBottom ? elements.at(-1) : passed.at(-1))?.id ?? elements[0].id
+      if (id === currentId) return
+      currentId = id
+      setActiveId(id)
+      followActive(id)
+    }
+
+    document.addEventListener('scroll', handleScroll, true)
+    return () => document.removeEventListener('scroll', handleScroll, true)
   }, [headings])
 
   const handleHeading = (id: string) => {
