@@ -10,7 +10,7 @@
 |---|---|
 | バックエンド | Python 3.15 / Django 6 / django-ninja / Django Channels / uvicorn（本番）・Daphne（開発） |
 | フロントエンド | React 19 / TypeScript / Vite / TanStack Router / TanStack Query / React Compiler |
-| データベース・キャッシュ | MySQL 8.4 / Redis 8 |
+| データベース・キャッシュ | MySQL 9.7 / Redis 8 |
 | 決済 | Stripe |
 | AI | Gemini / OpenAI / Claude |
 | メディア | ffmpeg（HLS 変換） / video.js 10 / Tiptap |

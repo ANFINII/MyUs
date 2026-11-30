@@ -49,7 +49,7 @@ services:
 
   mysql:
     container_name: myus_mysql
-    image: mysql:8.4
+    image: mysql:9.7
     restart: always
     volumes:
       - mysql_data:/var/lib/mysql
