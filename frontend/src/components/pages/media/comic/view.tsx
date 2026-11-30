@@ -1,10 +1,10 @@
-import { ComicList } from 'types/internal/media/output'
+import { ComicListOut } from 'types/internal/media/output'
 import { MediaSort } from 'utils/constants/enum'
 import ComicCard from 'components/widgets/Card/Media/Comic'
 import MediaList from '../_container/List'
 
 interface Props {
-  data: ComicList
+  data: ComicListOut
   sort: MediaSort
   page: number
 }

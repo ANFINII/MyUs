@@ -4,7 +4,7 @@ import { errorMessage } from 'lib/error'
 import { Category } from 'types/internal/category'
 import { Channel } from 'types/internal/channel'
 import { ImageItem, PictureUpdateIn } from 'types/internal/media/input'
-import { Picture } from 'types/internal/media/output'
+import { PictureOut } from 'types/internal/media/output'
 import { PaymentSellerOut } from 'types/internal/payment'
 import { putManagePicture } from 'api/internal/manage/update'
 import { Fetch, FetchError } from 'utils/constants/enum'
@@ -34,7 +34,7 @@ interface Props {
   channels: Channel[]
   categories: Category[]
   seller: PaymentSellerOut
-  data: Picture
+  data: PictureOut
 }
 
 export default function ManagePictureEdit(props: Props): React.JSX.Element {

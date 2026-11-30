@@ -1,4 +1,4 @@
-import { Media } from 'types/internal/media/output'
+import { MediaOut } from 'types/internal/media/output'
 import ExImage from 'components/parts/ExImage'
 import Link from 'components/parts/Link'
 import HStack from 'components/parts/Stack/Horizontal'
@@ -8,7 +8,7 @@ import style from './Side.module.scss'
 interface Props {
   href: string
   src: string
-  media: Media
+  media: MediaOut
   isSquare?: boolean
 }
 

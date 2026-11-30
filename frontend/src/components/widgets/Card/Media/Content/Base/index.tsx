@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Media } from 'types/internal/media/output'
+import { MediaOut } from 'types/internal/media/output'
 import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -8,7 +8,7 @@ import IconHand from 'components/parts/Icon/Hand'
 import style from './Base.module.scss'
 
 interface Props {
-  media: Media
+  media: MediaOut
   isSide?: boolean
 }
 

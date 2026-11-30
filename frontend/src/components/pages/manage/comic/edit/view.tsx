@@ -4,7 +4,7 @@ import { errorMessage } from 'lib/error'
 import { Category } from 'types/internal/category'
 import { Channel } from 'types/internal/channel'
 import { ComicUpdateIn, ImageItem } from 'types/internal/media/input'
-import { Comic } from 'types/internal/media/output'
+import { ComicOut } from 'types/internal/media/output'
 import { PaymentSellerOut } from 'types/internal/payment'
 import { putManageComic } from 'api/internal/manage/update'
 import { Fetch, FetchError } from 'utils/constants/enum'
@@ -36,7 +36,7 @@ interface Props {
   channels: Channel[]
   categories: Category[]
   seller: PaymentSellerOut
-  data: Comic
+  data: ComicOut
 }
 
 export default function ManageComicEdit(props: Props): React.JSX.Element {

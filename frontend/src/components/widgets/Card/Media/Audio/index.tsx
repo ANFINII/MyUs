@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Audio } from 'types/internal/media/output'
+import { AudioOut } from 'types/internal/media/output'
 import cx from 'utils/functions/cx'
 import { formatTime } from 'utils/functions/datetime'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
@@ -11,8 +11,8 @@ import style from './Audio.module.scss'
 import CardMediaContent from '../Content'
 
 interface Props {
-  item: Audio
-  items?: Audio[]
+  item: AudioOut
+  items?: AudioOut[]
 }
 
 export default function AudioCard(props: Props): React.JSX.Element {

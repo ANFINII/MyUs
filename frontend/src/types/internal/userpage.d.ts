@@ -1,5 +1,5 @@
 import { Channel } from 'types/internal/channel'
-import { Video, Audio, Blog, Comic, Picture, Chat } from 'types/internal/media/output'
+import { VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut } from 'types/internal/media/output'
 
 export interface UserpageOut {
   avatar: string
@@ -16,10 +16,10 @@ export interface UserpageOut {
 }
 
 export interface UserpageMedia {
-  videos: Video[]
-  audios: Audio[]
-  blogs: Blog[]
-  comics: Comic[]
-  pictures: Picture[]
-  chats: Chat[]
+  videos: VideoOut[]
+  audios: AudioOut[]
+  blogs: BlogOut[]
+  comics: ComicOut[]
+  pictures: PictureOut[]
+  chats: ChatOut[]
 }

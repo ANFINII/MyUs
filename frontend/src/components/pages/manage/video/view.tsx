@@ -1,12 +1,12 @@
 import { queryKeys } from 'lib/query/keys'
 import { Channel } from 'types/internal/channel'
-import { VideoList } from 'types/internal/media/output'
+import { VideoListOut } from 'types/internal/media/output'
 import { deleteManageVideos } from 'api/internal/manage/delete'
 import ManageMediaList from '../_container/MediaList'
 
 interface Props {
   channels: Channel[]
-  data: VideoList
+  data: VideoListOut
   page: number
 }
 

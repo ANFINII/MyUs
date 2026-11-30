@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { BlogDetails } from 'types/internal/media/output'
+import { BlogDetailsOut } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
 import { buildToc } from 'utils/functions/media/blog'
 import Main from 'components/layout/Main'
@@ -14,7 +14,7 @@ import TocMobile from 'components/widgets/Toc/Mobile'
 import style from './BlogDetail.module.scss'
 
 interface Props {
-  data: BlogDetails
+  data: BlogDetailsOut
 }
 
 export default function BlogDetail(props: Props): React.JSX.Element {

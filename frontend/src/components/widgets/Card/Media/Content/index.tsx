@@ -1,4 +1,4 @@
-import { Media } from 'types/internal/media/output'
+import { MediaOut } from 'types/internal/media/output'
 import AvatarLink from 'components/parts/Avatar/Link'
 import Link from 'components/parts/Link'
 import HStack from 'components/parts/Stack/Horizontal'
@@ -7,7 +7,7 @@ import style from './Content.module.scss'
 
 interface Props {
   href: string
-  media: Media
+  media: MediaOut
 }
 
 export default function CardMediaContent(props: Props): React.JSX.Element {

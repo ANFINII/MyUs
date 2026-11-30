@@ -4,7 +4,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { ApiOut, errorMessage } from 'lib/error'
 import { Channel } from 'types/internal/channel'
 import { ErrorOut } from 'types/internal/common'
-import { Media } from 'types/internal/media/output'
+import { MediaOut } from 'types/internal/media/output'
 import { EncodeStatus, FetchError } from 'utils/constants/enum'
 import { toDate } from 'utils/functions/datetime'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -24,7 +24,7 @@ import ManageEncodeStatus from '../EncodeStatus'
 import ManageHeader from '../Header'
 import ManageTable from '../Table'
 
-type ManageMedia = Media & { image?: string; encodeStatus?: EncodeStatus }
+type ManageMedia = MediaOut & { image?: string; encodeStatus?: EncodeStatus }
 
 export interface BaseColumns<T> {
   thumbnail: Column<T>

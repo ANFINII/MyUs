@@ -1,10 +1,10 @@
-import { Chat } from 'types/internal/media/output'
+import { ChatOut } from 'types/internal/media/output'
 import Card from 'components/parts/Card'
 import style from './Chat.module.scss'
 import CardMediaContent from '../Content'
 
 interface Props {
-  item: Chat
+  item: ChatOut
 }
 
 export default function ChatCard(props: Props): React.JSX.Element {

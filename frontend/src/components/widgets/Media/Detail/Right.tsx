@@ -1,4 +1,4 @@
-import { MediaSeries, Video, Audio, Blog, Comic, Picture } from 'types/internal/media/output'
+import { MediaSeries, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
 import VStack from 'components/parts/Stack/Vertical'
 import Advertise from 'components/widgets/Advertise'
@@ -6,13 +6,13 @@ import style from './Common.module.scss'
 import MediaDetailSeries from '../Series'
 import MediaSide from '../Side'
 
-type MediaItem = Video | Audio | Blog | Comic | Picture
+type MediaItem = VideoOut | AudioOut | BlogOut | ComicOut | PictureOut
 
-const isAudioMedia = (media: MediaItem): media is Audio => 'audio' in media
+const isAudioMedia = (media: MediaItem): media is AudioOut => 'audio' in media
 
 interface Props {
   ulid: string
-  list: Video[] | Audio[] | Blog[] | Comic[] | Picture[]
+  list: VideoOut[] | AudioOut[] | BlogOut[] | ComicOut[] | PictureOut[]
   series: MediaSeries<MediaItem>
   mediaPath: MediaPath
   userUlid: string

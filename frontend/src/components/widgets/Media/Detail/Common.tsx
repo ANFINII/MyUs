@@ -1,7 +1,7 @@
 import { Channel } from 'types/internal/channel'
 import { Comment } from 'types/internal/comment'
 import { Hashtag } from 'types/internal/hashtag'
-import { MediaSeries, MediaUser, Video, Audio, Blog, Comic, Picture } from 'types/internal/media/output'
+import { MediaSeries, MediaUser, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
 import style from './Common.module.scss'
 import MediaDetailLeft from './Left'
@@ -21,8 +21,8 @@ interface Props {
     mediaUser: MediaUser
     mediaPath: MediaPath
   }
-  list: Video[] | Audio[] | Blog[] | Comic[] | Picture[]
-  series: MediaSeries<Video | Audio | Blog | Comic | Picture>
+  list: VideoOut[] | AudioOut[] | BlogOut[] | ComicOut[] | PictureOut[]
+  series: MediaSeries<VideoOut | AudioOut | BlogOut | ComicOut | PictureOut>
 }
 
 export default function MediaDetailCommon(props: Props): React.JSX.Element {

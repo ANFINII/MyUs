@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { ComicDetails } from 'types/internal/media/output'
+import { ComicDetailsOut } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
 import Main from 'components/layout/Main'
 import ImageViewer from 'components/widgets/ImageViewer'
@@ -9,7 +9,7 @@ import Paywall from 'components/widgets/Paywall'
 import PaywallMembership from 'components/widgets/Paywall/Membership'
 
 interface Props {
-  data: ComicDetails
+  data: ComicDetailsOut
 }
 
 export default function ComicDetail(props: Props): React.JSX.Element {

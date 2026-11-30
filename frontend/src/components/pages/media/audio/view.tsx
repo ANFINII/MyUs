@@ -1,10 +1,10 @@
-import { AudioList } from 'types/internal/media/output'
+import { AudioListOut } from 'types/internal/media/output'
 import { MediaSort } from 'utils/constants/enum'
 import AudioCard from 'components/widgets/Card/Media/Audio'
 import MediaList from '../_container/List'
 
 interface Props {
-  data: AudioList
+  data: AudioListOut
   sort: MediaSort
   page: number
 }

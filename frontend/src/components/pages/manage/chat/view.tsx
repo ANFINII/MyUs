@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { queryKeys } from 'lib/query/keys'
 import { Channel } from 'types/internal/channel'
-import { Chat, ChatList } from 'types/internal/media/output'
+import { ChatOut, ChatListOut } from 'types/internal/media/output'
 import { deleteManageChats } from 'api/internal/manage/delete'
 import { toDate } from 'utils/functions/datetime'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -11,7 +11,7 @@ import ManageMediaList from '../_container/MediaList'
 
 interface Props {
   channels: Channel[]
-  data: ChatList
+  data: ChatListOut
   page: number
 }
 
@@ -21,7 +21,7 @@ export default function ManageChats(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { formatDate } = useDatetime()
 
-  const thread: Column<Chat> = {
+  const thread: Column<ChatOut> = {
     key: 'threadCount',
     header: t('manage.table.thread'),
     align: 'right',
@@ -32,7 +32,7 @@ export default function ManageChats(props: Props): React.JSX.Element {
     cell: (c) => c.threadCount,
   }
 
-  const joined: Column<Chat> = {
+  const joined: Column<ChatOut> = {
     key: 'joinedCount',
     header: t('manage.table.joined'),
     align: 'right',
@@ -43,7 +43,7 @@ export default function ManageChats(props: Props): React.JSX.Element {
     cell: (c) => c.joinedCount,
   }
 
-  const endsOn: Column<Chat> = {
+  const endsOn: Column<ChatOut> = {
     key: 'endsOn',
     header: t('manage.table.deadline'),
     sortable: true,

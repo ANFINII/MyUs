@@ -2,8 +2,8 @@ import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { Advertise, AdvertiseList, AdvertiseSearchParams } from 'types/internal/advertise'
 import { AnalyticsMediaOut, AnalyticsOut, AnalyticsParams } from 'types/internal/analytics'
-import { VideoList, AudioList, BlogList, ComicList, PictureList, ChatList } from 'types/internal/media/output'
-import { SearchParams, Video, Audio, Blog, Comic, Picture, Chat } from 'types/internal/media/output'
+import { VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut } from 'types/internal/media/output'
+import { SearchParams, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut } from 'types/internal/media/output'
 import {
   apiManageVideos,
   apiManageVideo,
@@ -25,51 +25,51 @@ import {
 import { AnalyticsPeriod } from 'utils/constants/enum'
 import { camelSnake } from 'utils/functions/convert'
 
-export const getManageVideos = async (params: SearchParams): Promise<ApiOut<VideoList>> => {
+export const getManageVideos = async (params: SearchParams): Promise<ApiOut<VideoListOut>> => {
   return await apiOut(apiClient('json').get(apiManageVideos, { params }))
 }
 
-export const getManageAudios = async (params: SearchParams): Promise<ApiOut<AudioList>> => {
+export const getManageAudios = async (params: SearchParams): Promise<ApiOut<AudioListOut>> => {
   return await apiOut(apiClient('json').get(apiManageAudios, { params }))
 }
 
-export const getManageBlogs = async (params: SearchParams): Promise<ApiOut<BlogList>> => {
+export const getManageBlogs = async (params: SearchParams): Promise<ApiOut<BlogListOut>> => {
   return await apiOut(apiClient('json').get(apiManageBlogs, { params }))
 }
 
-export const getManageComics = async (params: SearchParams): Promise<ApiOut<ComicList>> => {
+export const getManageComics = async (params: SearchParams): Promise<ApiOut<ComicListOut>> => {
   return await apiOut(apiClient('json').get(apiManageComics, { params }))
 }
 
-export const getManagePictures = async (params: SearchParams): Promise<ApiOut<PictureList>> => {
+export const getManagePictures = async (params: SearchParams): Promise<ApiOut<PictureListOut>> => {
   return await apiOut(apiClient('json').get(apiManagePictures, { params }))
 }
 
-export const getManageChats = async (params: SearchParams): Promise<ApiOut<ChatList>> => {
+export const getManageChats = async (params: SearchParams): Promise<ApiOut<ChatListOut>> => {
   return await apiOut(apiClient('json').get(apiManageChats, { params }))
 }
 
-export const getManageVideo = async (ulid: string): Promise<ApiOut<Video>> => {
+export const getManageVideo = async (ulid: string): Promise<ApiOut<VideoOut>> => {
   return await apiOut(apiClient('json').get(apiManageVideo(ulid)))
 }
 
-export const getManageAudio = async (ulid: string): Promise<ApiOut<Audio>> => {
+export const getManageAudio = async (ulid: string): Promise<ApiOut<AudioOut>> => {
   return await apiOut(apiClient('json').get(apiManageAudio(ulid)))
 }
 
-export const getManageBlog = async (ulid: string): Promise<ApiOut<Blog>> => {
+export const getManageBlog = async (ulid: string): Promise<ApiOut<BlogOut>> => {
   return await apiOut(apiClient('json').get(apiManageBlog(ulid)))
 }
 
-export const getManageComic = async (ulid: string): Promise<ApiOut<Comic>> => {
+export const getManageComic = async (ulid: string): Promise<ApiOut<ComicOut>> => {
   return await apiOut(apiClient('json').get(apiManageComic(ulid)))
 }
 
-export const getManagePicture = async (ulid: string): Promise<ApiOut<Picture>> => {
+export const getManagePicture = async (ulid: string): Promise<ApiOut<PictureOut>> => {
   return await apiOut(apiClient('json').get(apiManagePicture(ulid)))
 }
 
-export const getManageChat = async (ulid: string): Promise<ApiOut<Chat>> => {
+export const getManageChat = async (ulid: string): Promise<ApiOut<ChatOut>> => {
   return await apiOut(apiClient('json').get(apiManageChat(ulid)))
 }
 

@@ -4,7 +4,7 @@ import { errorMessage } from 'lib/error'
 import { Category } from 'types/internal/category'
 import { Channel } from 'types/internal/channel'
 import { ChatUpdateIn } from 'types/internal/media/input'
-import { Chat } from 'types/internal/media/output'
+import { ChatOut } from 'types/internal/media/output'
 import { PaymentSellerOut } from 'types/internal/payment'
 import { putManageChat } from 'api/internal/manage/update'
 import { Fetch, FetchError } from 'utils/constants/enum'
@@ -32,7 +32,7 @@ interface Props {
   channels: Channel[]
   categories: Category[]
   seller: PaymentSellerOut
-  data: Chat
+  data: ChatOut
 }
 
 export default function ManageChatEdit(props: Props): React.JSX.Element {

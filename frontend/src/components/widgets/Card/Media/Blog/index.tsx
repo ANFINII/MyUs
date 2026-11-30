@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next'
-import { Blog } from 'types/internal/media/output'
+import { BlogOut } from 'types/internal/media/output'
 import ImageCard from '../Image'
 
 interface Props {
-  item: Blog
+  item: BlogOut
 }
 
 export default function BlogCard(props: Props): React.JSX.Element {

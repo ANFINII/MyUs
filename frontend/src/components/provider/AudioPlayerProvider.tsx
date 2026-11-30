@@ -1,15 +1,15 @@
 import { useRef, useState, createContext, useCallback } from 'react'
 import { RepeatMode } from 'types/internal/media/common'
-import { Audio } from 'types/internal/media/output'
+import { AudioOut } from 'types/internal/media/output'
 import { shuffleItems } from 'utils/functions/common'
 
 export interface AudioPlayerContextType {
-  current: Audio | undefined
+  current: AudioOut | undefined
   audioRef: React.RefObject<HTMLAudioElement | null>
   isShuffle: boolean
   repeat: RepeatMode
-  play: (queue: Audio[], index: number) => void
-  playShuffle: (queue: Audio[]) => void
+  play: (queue: AudioOut[], index: number) => void
+  playShuffle: (queue: AudioOut[]) => void
   toggle: () => void
   next: () => void
   prev: () => void
@@ -22,7 +22,7 @@ export const AudioPlayerContext = createContext<AudioPlayerContextType | undefin
 
 const NEXT_REPEAT: Record<RepeatMode, RepeatMode> = { off: 'all', all: 'one', one: 'off' }
 
-const shuffleFrom = (items: Audio[], first: Audio): Audio[] => [first, ...shuffleItems(items.filter((m) => m.ulid !== first.ulid))]
+const shuffleFrom = (items: AudioOut[], first: AudioOut): AudioOut[] => [first, ...shuffleItems(items.filter((m) => m.ulid !== first.ulid))]
 
 interface Props {
   children: React.ReactNode
@@ -35,12 +35,12 @@ export function AudioPlayerProvider(props: Props): React.JSX.Element {
   const [index, setIndex] = useState<number>(0)
   const [isShuffle, setIsShuffle] = useState<boolean>(false)
   const [repeat, setRepeat] = useState<RepeatMode>('off')
-  const [original, setOriginal] = useState<Audio[]>([])
-  const [queue, setQueue] = useState<Audio[]>([])
+  const [original, setOriginal] = useState<AudioOut[]>([])
+  const [queue, setQueue] = useState<AudioOut[]>([])
 
   const current = queue[index]
 
-  const play = (items: Audio[], i: number) => {
+  const play = (items: AudioOut[], i: number) => {
     const first = items[i]
     if (!first || first.audio === '') return
     const playable = items.filter((item) => item.audio !== '')
@@ -54,7 +54,7 @@ export function AudioPlayerProvider(props: Props): React.JSX.Element {
     setIndex(playable.indexOf(first))
   }
 
-  const playShuffle = (items: Audio[]) => {
+  const playShuffle = (items: AudioOut[]) => {
     const playable = items.filter((item) => item.audio !== '')
     if (playable.length === 0) return
     setIsShuffle(true)

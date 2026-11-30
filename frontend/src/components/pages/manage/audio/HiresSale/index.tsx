@@ -4,7 +4,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { HiresIn } from 'types/internal/media/input'
-import { Hires } from 'types/internal/media/output'
+import { HiresOut } from 'types/internal/media/output'
 import { PaymentSellerOut, Product } from 'types/internal/payment'
 import { deleteManageHires } from 'api/internal/manage/delete'
 import { putManageHires } from 'api/internal/manage/update'
@@ -25,7 +25,7 @@ import style from './HiresSale.module.scss'
 interface Props {
   ulid: string
   seller: PaymentSellerOut
-  hires?: Hires
+  hires?: HiresOut
   product?: Product
 }
 
@@ -40,7 +40,7 @@ export default function HiresSale(props: Props): React.JSX.Element {
   const [text, setText] = useState<string>(priceText(product?.price.amount ?? 0, currency))
   const [isSale, setIsSale] = useState<boolean>(!!hires)
   const [file, setFile] = useState<File | null>(null)
-  const [fileHires, setFileHires] = useState<Hires | undefined>(undefined)
+  const [fileHires, setFileHires] = useState<HiresOut | undefined>(undefined)
 
   const isAvailable = seller.isAvailable || !!hires
   const isEnabled = seller.isEnabled || !!hires

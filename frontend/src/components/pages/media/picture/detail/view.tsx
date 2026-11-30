@@ -1,7 +1,7 @@
 import { SyntheticEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
-import { PictureDetails } from 'types/internal/media/output'
+import { PictureDetailsOut } from 'types/internal/media/output'
 import { getPictureUrl } from 'api/internal/media/download'
 import { FetchError, MediaPath } from 'utils/constants/enum'
 import { downloadUrl } from 'utils/functions/file'
@@ -21,7 +21,7 @@ import style from './Detail.module.scss'
 const DOWNLOAD_INTERVAL_MS = 500
 
 interface Props {
-  data: PictureDetails
+  data: PictureDetailsOut
 }
 
 export default function PictureDetail(props: Props): React.JSX.Element {

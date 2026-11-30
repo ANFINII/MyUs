@@ -1,8 +1,8 @@
-import { Picture } from 'types/internal/media/output'
+import { PictureOut } from 'types/internal/media/output'
 import ImageCard from '../Image'
 
 interface Props {
-  item: Picture
+  item: PictureOut
 }
 
 export default function PictureCard(props: Props): React.JSX.Element {
