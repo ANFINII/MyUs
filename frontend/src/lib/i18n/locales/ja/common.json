@@ -1700,9 +1700,6 @@
     "channel": {
       "count": "登録チャンネル数：{{count}}"
     },
-    "watchLater": {
-      "count": "後で見る動画の数：{{count}}"
-    },
     "follow": {
       "follower": "フォロワー",
       "count": "フォロー数：{{count}}"
