@@ -14,8 +14,6 @@ interface Props {
   message: string
   mentionUsers: MentionUser[]
   isDisabled: boolean
-  isAiConnected: boolean
-  isAsking: boolean
   onThread: (message: Message) => void
   onChange: (value: string) => void
   onSubmit: (e: React.SubmitEvent) => void
@@ -25,11 +23,10 @@ interface Props {
   onVote: (ulid: string, optionUlids: string[]) => void
   onPollClose: (ulid: string) => void
   onPollCreate: (question: string, poll: MessagePollCreateIn) => void
-  onAiAsk: (question: string) => Promise<boolean>
 }
 
 export default function SectionMain(props: Props): React.JSX.Element {
-  const { messageAreaRef, messages, focusUlid, message, mentionUsers, isDisabled, isAiConnected, isAsking, onThread, onChange, onSubmit, onEdit, onDelete, onReaction, onVote, onPollClose, onPollCreate, onAiAsk } = props
+  const { messageAreaRef, messages, focusUlid, message, mentionUsers, isDisabled, onThread, onChange, onSubmit, onEdit, onDelete, onReaction, onVote, onPollClose, onPollCreate } = props
 
   const { t } = useTranslation()
 
@@ -38,7 +35,7 @@ export default function SectionMain(props: Props): React.JSX.Element {
       {messages.map((msg, index) => (
         <div key={msg.ulid}>
           <DateDivider createdAt={msg.createdAt} prevCreatedAt={index > 0 ? messages[index - 1]?.createdAt : undefined} />
-          <MessageItem message={msg} isFocus={msg.ulid === focusUlid} isTop={index === 0} isDisabled={isDisabled} onThread={onThread} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} onVote={onVote} onPollClose={onPollClose} />
+          <MessageItem message={msg} mentionUsers={mentionUsers} isFocus={msg.ulid === focusUlid} isTop={index === 0} isDisabled={isDisabled} onThread={onThread} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} onVote={onVote} onPollClose={onPollClose} onPollCreate={onPollCreate} />
         </div>
       ))}
       <footer className={style.chat_footer}>
@@ -48,11 +45,8 @@ export default function SectionMain(props: Props): React.JSX.Element {
             mentionUsers={mentionUsers}
             disabled={isDisabled}
             placeholder={isDisabled ? t('message.loginRequired') : ''}
-            isAiConnected={isAiConnected}
-            isAsking={isAsking}
             onChange={onChange}
             onPollCreate={onPollCreate}
-            onAiAsk={onAiAsk}
           />
         </form>
       </footer>

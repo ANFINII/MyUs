@@ -1,6 +1,6 @@
 import { useRef, useState, AnimationEvent, TouchEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Message, MessageReply } from 'types/internal/message'
+import { MentionUser, Message, MessagePollCreateIn, MessageReply } from 'types/internal/message'
 import { ReactionEmoji } from 'utils/constants/enum'
 import { reactionEmojiMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
@@ -32,6 +32,7 @@ const LONG_PRESS_MS = 500
 
 interface Props {
   message: Message | MessageReply
+  mentionUsers: MentionUser[]
   isFocus?: boolean
   isTop?: boolean
   isDisabled?: boolean
@@ -41,10 +42,11 @@ interface Props {
   onReaction?: (ulid: string, emoji: ReactionEmoji) => void
   onVote?: (ulid: string, optionUlids: string[]) => void
   onPollClose?: (ulid: string) => void
+  onPollCreate: (question: string, poll: MessagePollCreateIn) => void
 }
 
 export default function MessageItem(props: Props): React.JSX.Element {
-  const { message, isFocus = false, isTop = false, isDisabled = false, onThread, onEdit, onDelete, onReaction, onVote, onPollClose } = props
+  const { message, mentionUsers, isFocus = false, isTop = false, isDisabled = false, onThread, onEdit, onDelete, onReaction, onVote, onPollClose, onPollCreate } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -175,7 +177,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
         </div>
         {isEdit ? (
           <div className={style.message_edit}>
-            <ChatEditor value={editText} onChange={setEditText} onCancel={handleEditCancel} onSave={handleEditSubmit} />
+            <ChatEditor value={editText} mentionUsers={mentionUsers} onChange={setEditText} onCancel={handleEditCancel} onSave={handleEditSubmit} onPollCreate={onPollCreate} />
           </div>
         ) : (
           messageText(text).trim().length > 0 && <div className={style.message_text} onClick={handleLinkClick} dangerouslySetInnerHTML={{ __html: sanitizeHtml(markSelfMentions(text, user.ulid)) }} />
