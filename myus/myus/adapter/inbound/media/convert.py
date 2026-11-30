@@ -10,7 +10,6 @@ from myus.domain.media.video.data import VideoData
 from myus.domain.payment.product.data import ProductData
 from myus.usecase.comment.dto import CommentDTO, ReplyDTO
 from myus.usecase.message.dto import MessageDTO, MessagePollDTO
-from myus.usecase.user.dto import AuthorDTO, MediaUserDTO
 from myus.utils.functions.common import create_url
 from myus.utils.functions.file import create_comic_page_url, create_picture_image_url
 from .schema import VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut, HiresOut, ComicPageOut, PictureImageOut
@@ -20,7 +19,7 @@ from ..schema.comment import CommentOut, ReplyOut
 from ..schema.hashtag import HashtagOut
 from ..schema.message import MessageOut, MessagePollOptionOut, MessagePollOut, MessageReactionOut
 from ..schema.payment import MoneyOut, ProductOut
-from ..schema.user import AuthorOut, MediaUserOut
+from ..user.convert import convert_author
 
 
 def convert_videos(objs: list[VideoData], is_owner: bool = False) -> list[VideoOut]:
@@ -250,16 +249,6 @@ def convert_poll(obj: MessagePollDTO) -> MessagePollOut:
     return data
 
 
-def convert_author(obj: AuthorDTO) -> AuthorOut:
-    data = AuthorOut(
-        avatar=obj.avatar,
-        ulid=obj.ulid,
-        nickname=obj.nickname,
-        follower_count=obj.follower_count,
-    )
-    return data
-
-
 def convert_channel(obj: ChannelData) -> ChannelOut:
     data = ChannelOut(
         ulid=obj.ulid,
@@ -275,10 +264,6 @@ def convert_channel(obj: ChannelData) -> ChannelOut:
 
 def convert_category(obj: CategoryData) -> CategoryOut:
     return CategoryOut(ulid=obj.ulid, jp_name=obj.jp_name, en_name=obj.en_name)
-
-
-def convert_media_user(obj: MediaUserDTO) -> MediaUserOut:
-    return MediaUserOut(is_like=obj.is_like, is_subscribe=obj.is_subscribe, is_member=obj.is_member)
 
 
 def convert_hashtags(objs: list[HashtagData]) -> list[HashtagOut]:

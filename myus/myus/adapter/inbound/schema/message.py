@@ -3,7 +3,7 @@ from typing import Annotated
 from pydantic import BaseModel, Field
 from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.message import ReactionEmoji
-from .user import AuthorOut
+from ..user.schema import AuthorOut
 
 
 class MessagePollCreateIn(BaseModel):

@@ -7,9 +7,9 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.functions.common import create_url
 from myus.utils.functions.validation import has_birthday, has_email, has_number, has_phone, has_postal_code, has_username
-from .auth.auth import auth_check
-from .common.schema import ErrorOut, ErrorType, SuccessOut
-from .schema.setting import UserCustomAiIn, UserCustomIn, UserCustomOut, UserMypageIn, UserMypageOut, UserNotificationIn, UserNotificationOut, UserProfileIn, UserProfileOut
+from .schema import UserCustomAiIn, UserCustomIn, UserCustomOut, UserMypageIn, UserMypageOut, UserNotificationIn, UserNotificationOut, UserProfileIn, UserProfileOut
+from ..auth.auth import auth_check
+from ..common.schema import ErrorOut, ErrorType, SuccessOut
 
 
 class SettingProfileAPI:
@@ -169,8 +169,6 @@ class SettingMypageAPI:
         return 200, SuccessOut(message="OK")
 
 
-
-
 class SettingCustomAPI:
     """カスタム設定API"""
 
@@ -293,6 +291,7 @@ class SettingCustomAPI:
                     assert_never(delete_ret.err_value)
 
         return 200, SuccessOut(message="OK")
+
 
 class SettingNotificationAPI:
     """通知設定API"""
