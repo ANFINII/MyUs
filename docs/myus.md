@@ -621,7 +621,7 @@ flowchart TB
 - 開けるのは Premium 以上のプラン `Plan.is_membership` で、売り手の口座の登録が済んでいるチャンネルの持ち主だけ。足りなければ `error.membershipPlanRequired`
 - 月額は 100〜10,000。範囲の外は `error.membershipPriceRange`。通貨の決め方は有料コンテンツと同じ。月額を変えると、これから入る人の月額だけが変わる
 - 設定は `POST /payment/membership`・`save_membership`、やめるのは `POST /payment/membership/delete`・`delete_membership`。一度でも加入した人がいれば、やめられない `error.membershipHasMembers`。商品を消すと、`Subscription` を作り直すときに売り手が分からなくなるため
-- 状態は `GET /payment/membership`・`get_membership` で読む。月額と、見ている人が加入中か・解約予定か・期間の終わりを返す
+- 状態は `GET /payment/membership`・`get_membership` で読む。月額と、持ち主のプランが下がって新しい加入を止めているか `is_closed`、見ている人が加入中か・解約予定か・期間の終わりを返す
 - 加入は `POST /payment/checkout/membership`・`create_membership_checkout`。自分のチャンネルでなく、持ち主のプランが Premium 以上で、まだ加入しておらず、持ち主の口座が使えるときだけ決済の画面を作る。月ごとの価格は Stripe の checkout の中で作る。有料コンテンツと同じ destination charge で、MyUs は月額の 15% `PLATFORM_FEE_RATE` を取る。決済が終わるとユーザーページに戻る
 - 持ち主のプランが Premium より下がると、新しく加入できなくなる `error.membershipClosed`。今のメンバーは、自分で解約するまで続く
 - 解約は `POST /payment/membership/cancel`・`cancel_membership`。料金プランと同じく期間の終わりの解約を予約する。解約の本体は `cancel_subscription_data` で、料金プランの解約と同じものを使う

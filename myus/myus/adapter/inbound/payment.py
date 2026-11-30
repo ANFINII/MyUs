@@ -160,7 +160,7 @@ class PaymentAPI:
 
         membership = membership_ret.ok_value
         price = MoneyOut(amount=membership.price.amount, currency=membership.price.currency) if membership.price is not None else None
-        return 200, PaymentMembershipOut(price=price, is_member=membership.is_member, is_canceled=membership.is_canceled, period_ends_at=membership.period_ends_at)
+        return 200, PaymentMembershipOut(price=price, is_closed=membership.is_closed, is_member=membership.is_member, is_canceled=membership.is_canceled, period_ends_at=membership.period_ends_at)
 
     @staticmethod
     @router.post("/membership", response={200: None, 400: ErrorOut, 500: ErrorOut})
