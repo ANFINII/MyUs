@@ -14,7 +14,7 @@ interface Props {
   onAction: () => void
 }
 
-export default function ProfileRemoveModal(props: Props): React.JSX.Element {
+export default function RemoveModal(props: Props): React.JSX.Element {
   const { open, type, avatar, ulid, name, count, loading, onClose, onAction } = props
 
   const { t } = useTranslation()
