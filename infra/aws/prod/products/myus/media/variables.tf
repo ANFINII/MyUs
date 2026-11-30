@@ -15,4 +15,7 @@ locals {
 
   # acm variables
   acm = data.terraform_remote_state.acm.outputs.acm
+
+  # media variables
+  cors_allowed_origins = ["https://${local.p.domain}", "https://www.${local.p.domain}"]
 }
