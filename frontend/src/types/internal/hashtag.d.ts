@@ -5,7 +5,7 @@ export interface HashtagOut {
   name: string
 }
 
-export interface MediaHashtagsUpdateIn {
+export interface MediaHashtagsIn {
   mediaType: MediaType
   mediaUlid: string
   hashtags: HashtagOut[]

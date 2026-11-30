@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { CategoryOut } from 'types/internal/category'
 import { ChannelOut } from 'types/internal/channel'
-import { VideoIn } from 'types/internal/media/input'
+import { VideoCreateIn } from 'types/internal/media/input'
 import { postVideoCreate } from 'api/internal/manage/create'
 import { uploadVideo } from 'api/internal/manage/upload'
 import { FetchError } from 'utils/constants/enum'
@@ -47,7 +47,7 @@ export default function VideoCreate(props: Props): React.JSX.Element {
   const [isUploading, setIsUploading] = useState<boolean>(false)
   const [percent, setPercent] = useState<number>(0)
   const [video, setVideo] = useState<File>()
-  const [values, setValues] = useState<VideoIn>({ channelUlid, categoryUlid: '', isLimited: false, isPublished: true, publishedAt: datetimeHour(), isAdShown: true, title: '', content: '', videoUpload: '' })
+  const [values, setValues] = useState<VideoCreateIn>({ channelUlid, categoryUlid: '', isLimited: false, isPublished: true, publishedAt: datetimeHour(), isAdShown: true, title: '', content: '', videoUpload: '' })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]

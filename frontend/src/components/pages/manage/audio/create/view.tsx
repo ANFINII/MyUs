@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { CategoryOut } from 'types/internal/category'
 import { ChannelOut } from 'types/internal/channel'
-import { AudioIn } from 'types/internal/media/input'
+import { AudioCreateIn } from 'types/internal/media/input'
 import { postAudioCreate } from 'api/internal/manage/create'
 import { FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
@@ -45,7 +45,7 @@ export default function AudioCreate(props: Props): React.JSX.Element {
   const { error, validate } = useRequired()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [audioUrl, setAudioUrl] = useState<string>('')
-  const [values, setValues] = useState<AudioIn>({ channelUlid, categoryUlid: '', isLimited: false, isPublished: true, publishedAt: datetimeHour(), title: '', content: '', lyric: '' })
+  const [values, setValues] = useState<AudioCreateIn>({ channelUlid, categoryUlid: '', isLimited: false, isPublished: true, publishedAt: datetimeHour(), title: '', content: '', lyric: '' })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]

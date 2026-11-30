@@ -8,7 +8,7 @@ from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from .auth import auth_check
 from .media import convert_channel
 from .schema.common import ErrorOut, ErrorType, SuccessOut
-from .schema.series import SeriesCreateOut, SeriesDetailOut, SeriesIn, SeriesItemOut, SeriesListOut, SeriesOut, SeriesUpdateIn
+from .schema.series import SeriesCreateOut, SeriesDetailOut, SeriesCreateIn, SeriesItemOut, SeriesListOut, SeriesOut, SeriesUpdateIn
 
 
 class SeriesAPI:
@@ -89,7 +89,7 @@ class ManageSeriesAPI:
 
     @staticmethod
     @router.post("", response={200: SeriesCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: SeriesIn):
+    def create(request: HttpRequest, input: SeriesCreateIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)

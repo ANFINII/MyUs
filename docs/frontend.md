@@ -281,10 +281,10 @@ const { error, validate } = useRequired()
 const [isUploading, setIsUploading] = useState<boolean>(false)
 const [percent, setPercent] = useState<number>(0)
 const [video, setVideo] = useState<File>()
-const [values, setValues] = useState<VideoIn>({ channelUlid, title: '', content: '' })
+const [values, setValues] = useState<VideoCreateIn>({ channelUlid, title: '', content: '' })
 
 // だめな例
-const [values, setValues] = useState<VideoIn>({ channelUlid, title: '', content: '' })
+const [values, setValues] = useState<VideoCreateIn>({ channelUlid, title: '', content: '' })
 const [video, setVideo] = useState<File>()
 const [isUploading, setIsUploading] = useState<boolean>(false)
 const [percent, setPercent] = useState<number>(0)
@@ -491,11 +491,11 @@ endsOn?: string
 
 ```tsx
 // よい例
-const [values, setValues] = useState<VideoIn>({ ...values, publishedAt: datetimeHour() })
+const [values, setValues] = useState<VideoCreateIn>({ ...values, publishedAt: datetimeHour() })
 <DateSelect value={values.publishedAt} mode="future" isTime onChange={handlePublishedAt} />
 
 // だめな例
-const [values, setValues] = useState<VideoIn>({ ...values, publishedAt: toDate() })
+const [values, setValues] = useState<VideoCreateIn>({ ...values, publishedAt: toDate() })
 ```
 
 編集の画面では、公開日時を過ぎていたら入力欄を `disabled` にする。

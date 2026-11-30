@@ -1,7 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { ErrorOut } from 'types/internal/common'
-import { SeriesCreateOut, SeriesDetailOut, SeriesIn, SeriesListOut, SeriesUpdateIn } from 'types/internal/series'
+import { SeriesCreateOut, SeriesDetailOut, SeriesCreateIn, SeriesListOut, SeriesUpdateIn } from 'types/internal/series'
 import { apiManageSeries, apiManageSeriesList } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
@@ -13,7 +13,7 @@ export const getManageSeries = async (ulid: string): Promise<ApiOut<SeriesDetail
   return await apiOut(apiClient('json').get(apiManageSeries(ulid)))
 }
 
-export const postManageSeries = async (request: SeriesIn): Promise<ApiOut<SeriesCreateOut>> => {
+export const postManageSeries = async (request: SeriesCreateIn): Promise<ApiOut<SeriesCreateOut>> => {
   return await apiOut(apiClient('json').post(apiManageSeriesList, camelSnake(request)))
 }
 

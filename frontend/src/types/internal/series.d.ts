@@ -1,7 +1,7 @@
 import { ChannelOut } from 'types/internal/channel'
 import { MediaType } from 'utils/constants/enum'
 
-export interface SeriesIn {
+export interface SeriesCreateIn {
   channelUlid: string
   mediaType: MediaType
   title: string

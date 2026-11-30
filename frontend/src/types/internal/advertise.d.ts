@@ -2,7 +2,7 @@ import { MoneyOut } from 'types/internal/payment'
 import { AuthorOut } from 'types/internal/user'
 import { AdFormat, AdStatus, AdType, Region } from 'utils/constants/enum'
 
-export interface AdvertiseIn {
+export interface AdvertiseCreateIn {
   title: string
   url: string
   content: string

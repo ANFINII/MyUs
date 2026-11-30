@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { CategoryOut } from 'types/internal/category'
 import { ChannelOut } from 'types/internal/channel'
-import { ImageItem, PictureIn } from 'types/internal/media/input'
+import { ImageItem, PictureCreateIn } from 'types/internal/media/input'
 import { postPictureCreate } from 'api/internal/manage/create'
 import { FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
@@ -42,7 +42,7 @@ export default function PictureCreate(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [images, setImages] = useState<ImageItem[]>([])
-  const [values, setValues] = useState<PictureIn>({ channelUlid, categoryUlid: '', isLimited: false, isPublished: true, publishedAt: datetimeHour(), title: '', content: '' })
+  const [values, setValues] = useState<PictureCreateIn>({ channelUlid, categoryUlid: '', isLimited: false, isPublished: true, publishedAt: datetimeHour(), title: '', content: '' })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]

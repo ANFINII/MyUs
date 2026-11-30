@@ -4,7 +4,7 @@ from .media.output import AudioOut
 from .user import AuthorOut
 
 
-class PlaylistIn(BaseModel):
+class PlaylistCreateIn(BaseModel):
     title: str
     is_published: bool
     audio_ulid: str

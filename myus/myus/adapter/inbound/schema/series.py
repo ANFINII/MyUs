@@ -5,7 +5,7 @@ from .channel import ChannelOut
 from .common import Title
 
 
-class SeriesIn(BaseModel):
+class SeriesCreateIn(BaseModel):
     channel_ulid: str
     media_type: MediaType
     title: Title

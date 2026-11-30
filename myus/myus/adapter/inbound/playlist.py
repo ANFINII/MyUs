@@ -8,7 +8,7 @@ from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from .auth import auth_check
 from .media import convert_audios, convert_author
 from .schema.common import ErrorOut, ErrorType, SuccessOut
-from .schema.playlist import PlaylistAudioIn, PlaylistCreateOut, PlaylistDetailOut, PlaylistIn, PlaylistListOut, PlaylistOut, PlaylistUpdateIn
+from .schema.playlist import PlaylistAudioIn, PlaylistCreateOut, PlaylistDetailOut, PlaylistCreateIn, PlaylistListOut, PlaylistOut, PlaylistUpdateIn
 
 
 class PlaylistAPI:
@@ -38,7 +38,7 @@ class PlaylistAPI:
 
     @staticmethod
     @router.post("", response={200: PlaylistCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: PlaylistIn):
+    def create(request: HttpRequest, input: PlaylistCreateIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)

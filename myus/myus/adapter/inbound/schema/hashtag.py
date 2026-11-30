@@ -12,7 +12,7 @@ class HashtagOut(BaseModel):
     name: str
 
 
-class MediaHashtagsUpdateIn(BaseModel):
+class MediaHashtagsIn(BaseModel):
     media_type: MediaType
     media_ulid: str
     hashtags: list[HashtagIn]

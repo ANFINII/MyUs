@@ -209,6 +209,18 @@ return Result.ok(new_ids)
 ### アダプター（API）: Pydantic BaseModel
 - 置き場所: `adapter/inbound/schema/`。adapter/inbound だけが使い、usecase からは import しない
 - サフィックス: 入力 `In`、出力 `Out`
+- 作成と更新で項目が違うときは `XxxCreateIn`・`XxxUpdateIn` に分ける: `VideoCreateIn`・`VideoUpdateIn`・`CommentCreateIn`・`CommentUpdateIn`。項目が同じか、片方しかないときは1つの `XxxIn` にする: `ChannelIn`・`MediaHashtagsIn`
+- 語幹は DTO と同じにする: `VideoCreateIn` と `VideoCreateDTO`。片方しかなくても、DTO が `XxxCreateDTO` なら合わせる: `MessagePollCreateIn` と `MessagePollCreateDTO`
+
+```python
+# よい例
+class VideoCreateIn(BaseModel): ...
+class VideoUpdateIn(BaseModel): ...
+
+# だめな例: 作成だけ Create を付けない
+class VideoIn(BaseModel): ...
+class VideoUpdateIn(BaseModel): ...
+```
 
 ## エラーハンドリング（Result型）
 

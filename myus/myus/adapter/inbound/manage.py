@@ -19,7 +19,7 @@ from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, 
 from .advertise import convert_ads
 from .auth import auth_check
 from .media import convert_videos, convert_audios, convert_hires, convert_blogs, convert_product, convert_comics, convert_pictures, convert_chats
-from .schema.advertise import AdvertiseIn, AdvertiseListOut, AdvertiseOut, AdvertiseUpdateIn
+from .schema.advertise import AdvertiseCreateIn, AdvertiseListOut, AdvertiseOut, AdvertiseUpdateIn
 from .schema.common import ErrorOut, ErrorType, Limit, Offset, SuccessOut
 from .schema.media.input import BulkDeleteIn, VideoUpdateIn, AudioUpdateIn, HiresIn, BlogUpdateIn, ComicUpdateIn, PictureUpdateIn, ChatUpdateIn
 from .schema.media.output import MediaCreateOut, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut
@@ -816,7 +816,7 @@ class ManageAdvertiseAPI:
 
     @staticmethod
     @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def post(request: HttpRequest, input: AdvertiseIn = Form(...), image: UploadedFile = File(...), video: UploadedFile | None = File(None)):
+    def post(request: HttpRequest, input: AdvertiseCreateIn = Form(...), image: UploadedFile = File(...), video: UploadedFile | None = File(None)):
         log.info("request", input=input, image=image, video=video)
 
         user_id_ret = auth_check(request)

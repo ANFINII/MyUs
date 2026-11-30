@@ -1,7 +1,7 @@
 import { AudioOut } from 'types/internal/media/output'
 import { AuthorOut } from 'types/internal/user'
 
-export interface PlaylistIn {
+export interface PlaylistCreateIn {
   title: string
   isPublished: boolean
   audioUlid: string
