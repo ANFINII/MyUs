@@ -22,10 +22,9 @@ import VStack from 'components/parts/Stack/Vertical'
 import { MediaDetailState } from 'components/widgets/Media/Detail/Left'
 import CommentDeleteModal from 'components/widgets/Modal/CommentDelete'
 import View from 'components/widgets/View'
+import CommentForm from '../Form'
 import CommentInfo from '../Info'
-import ReplyInput from '../ReplyInput'
 import CommentThread from '../Thread'
-import CommentUpdate from '../Update'
 
 interface Props {
   comment: Comment
@@ -136,13 +135,18 @@ export default function CommentContent(props: Props): React.JSX.Element {
         <HStack gap="4" align="start" className="w_full">
           <AvatarLink src={author.avatar} ulid={author.ulid} title={author.nickname} />
           <VStack gap="4" className="w_full">
-            {!isEdit ? <CommentInfo comment={comment} /> : <CommentUpdate value={commentText} loading={loading} onChange={handleComment} onSubmit={handleUpdate} onCancel={handleEditToggle} />}
+            {!isEdit ? <CommentInfo comment={comment} /> : <CommentForm value={commentText} name={t('action.update')} color="green" loading={loading} onChange={handleComment} onSubmit={handleUpdate} onCancel={handleEditToggle} />}
             <HStack gap="4" className="fs_12">
               <CountLike isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
               <View isView={isReplyView} onView={handleReplyView} size="s" color="grey" content={t('action.reply')} />
               <View isView={isThreadView} onView={handleThreadView} size="s" color="grey" content={t('comment.thread', { count: replys.length })} />
             </HStack>
-            <ReplyInput value={replyText} open={isReplyView} loading={loading} onChange={handleReply} onSubmit={handleMediaReply} onCancel={handleReplyCancel} />
+            {isReplyView && (
+              <HStack gap="4" align="start">
+                <AvatarLink size="s" src={user.avatar} ulid={user.ulid} title={user.nickname} className="m_2" />
+                <CommentForm value={replyText} name={t('action.reply')} color="blue" loading={loading} onChange={handleReply} onSubmit={handleMediaReply} onCancel={handleReplyCancel} />
+              </HStack>
+            )}
           </VStack>
         </HStack>
         <ActionButton open={isMenu} onMenu={handleMenu} size="s" isRound disabled={disabled} actionItems={actionItems} />
