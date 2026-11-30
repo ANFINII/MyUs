@@ -1,8 +1,8 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { AdvertisePrice, AdvertisePriceParams } from 'types/internal/advertise'
-import { PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentAdvertiseCheckoutIn, PaymentCancelOut, PaymentChangeIn, PaymentCheckoutIn, PaymentCheckoutOut, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipIn, PaymentMembershipOut, PaymentMethodIn, PaymentMethodOut, PaymentPlanOut, PaymentProductCheckoutIn, PaymentSellerOnboardIn, PaymentSellerOnboardOut, PaymentSellerOut, PaymentSubscriptionOut } from 'types/internal/payment'
-import { apiPaymentAdCancel, apiPaymentAdPrice, apiPaymentCancel, apiPaymentCancelRevoke, apiPaymentChange, apiPaymentCheckout, apiPaymentCheckoutAd, apiPaymentCheckoutMembership, apiPaymentCheckoutProduct, apiPaymentMembership, apiPaymentMembershipCancel, apiPaymentMembershipDelete, apiPaymentMethod, apiPaymentPlans, apiPaymentSeller, apiPaymentSellerOnboard, apiPaymentSubscription } from 'api/uri'
+import { PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentAdvertiseCheckoutIn, PaymentCancelOut, PaymentChangeIn, PaymentCheckoutIn, PaymentCheckoutOut, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipIn, PaymentMembershipOut, PaymentMethodIn, PaymentMethodOut, PaymentPlanOut, PaymentProductCheckoutIn, PaymentSellerOnboardIn, PaymentSellerOnboardOut, PaymentSellerOut, PaymentSaleOut, PaymentSubscriptionOut } from 'types/internal/payment'
+import { apiPaymentAdCancel, apiPaymentAdPrice, apiPaymentCancel, apiPaymentCancelRevoke, apiPaymentChange, apiPaymentCheckout, apiPaymentCheckoutAd, apiPaymentCheckoutMembership, apiPaymentCheckoutProduct, apiPaymentMembership, apiPaymentMembershipCancel, apiPaymentMembershipDelete, apiPaymentMethod, apiPaymentPlans, apiPaymentSeller, apiPaymentSellerOnboard, apiPaymentSellerSales, apiPaymentSubscription } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const getPaymentSubscription = async (): Promise<ApiOut<PaymentSubscriptionOut>> => {
@@ -55,6 +55,10 @@ export const getPaymentSeller = async (): Promise<ApiOut<PaymentSellerOut>> => {
 
 export const postPaymentSellerOnboard = async (request: PaymentSellerOnboardIn): Promise<ApiOut<PaymentSellerOnboardOut>> => {
   return await apiOut(apiClient('json').post(apiPaymentSellerOnboard, camelSnake(request)))
+}
+
+export const getPaymentSellerSales = async (year: number): Promise<ApiOut<PaymentSaleOut[]>> => {
+  return await apiOut(apiClient('json').get(apiPaymentSellerSales, { params: { year } }))
 }
 
 export const getPaymentMembership = async (channelUlid: string): Promise<ApiOut<PaymentMembershipOut>> => {

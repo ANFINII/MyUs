@@ -762,6 +762,25 @@ def get_seller_ulid_data(product_code: str) -> Result[str, FatalError]:
 
 
 @Result.shield_exception()
+def get_product_seller_id_data(product_code: str) -> Result[int, FatalError]:
+    if product_code in PLAN_MAP:
+        return Result.ok(0)
+
+    repo = injector.get(ProductInterface)
+    ids_ret = repo.get_ids(ProductFilterOption(ulid=product_code), ProductSortOption(), ProductPageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    products_ret = repo.bulk_get(ids)
+    if products_ret.is_err:
+        return Result.err(products_ret.err_value)
+
+    products = products_ret.ok_value
+    return Result.ok(products[0].seller_id if len(products) > 0 else 0)
+
+
+@Result.shield_exception()
 def save_user_plan_data(user: UserAllData, state: SubscriptionState) -> Result[None, FatalError]:
     detail = state.detail
     match state:
@@ -819,6 +838,7 @@ def save_payment_data(event: PaymentEventData, paid: PaymentPaidContent) -> Resu
 
     customer_id = customer_ret.ok_value
     subscription_id = 0
+    seller_id = 0
     if len(paid.subscription_external_id) > 0:
         subscription_repo = injector.get(SubscriptionInterface)
         subscription_ids_ret = subscription_repo.get_ids(SubscriptionFilterOption(provider=event.provider.value, external_id=paid.subscription_external_id), SubscriptionSortOption(), SubscriptionPageOption(limit=1))
@@ -831,6 +851,16 @@ def save_payment_data(event: PaymentEventData, paid: PaymentPaidContent) -> Resu
             return Result.err(FatalError("Payment subscription not yet recorded"))
 
         subscription_id = subscription_ids[0]
+        subscriptions_ret = subscription_repo.bulk_get([subscription_id])
+        if subscriptions_ret.is_err:
+            return Result.err(subscriptions_ret.err_value)
+
+        subscriptions = subscriptions_ret.ok_value
+        seller_ret = get_product_seller_id_data(subscriptions[0].product_code)
+        if seller_ret.is_err:
+            return Result.err(seller_ret.err_value)
+
+        seller_id = seller_ret.ok_value
 
     transaction_ret = get_transaction_data(event)
     if transaction_ret.is_err:
@@ -846,6 +876,7 @@ def save_payment_data(event: PaymentEventData, paid: PaymentPaidContent) -> Resu
             id=payment_transaction.id if payment_transaction is not None else 0,
             payment_customer_id=customer_id,
             subscription_id=subscription_id,
+            seller_id=seller_id,
             external_id=event.external_id,
             receipt_number=paid.receipt_number,
             status=status,
@@ -890,6 +921,17 @@ def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContent) -
         return Result.err(customer_ret.err_value)
 
     customer_id = customer_ret.ok_value
+    product_repo = injector.get(ProductInterface)
+    product_ids_ret = product_repo.get_ids(ProductFilterOption(ulid=purchase.product_code), ProductSortOption(), ProductPageOption(limit=1))
+    if product_ids_ret.is_err:
+        return Result.err(product_ids_ret.err_value)
+
+    product_ids = product_ids_ret.ok_value
+    products_ret = product_repo.bulk_get(product_ids)
+    if products_ret.is_err:
+        return Result.err(products_ret.err_value)
+
+    products = products_ret.ok_value
     transaction_ret = get_transaction_data(event)
     if transaction_ret.is_err:
         return Result.err(transaction_ret.err_value)
@@ -900,6 +942,7 @@ def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContent) -
             id=0,
             payment_customer_id=customer_id,
             subscription_id=0,
+            seller_id=products[0].seller_id if len(products) > 0 else 0,
             external_id=event.external_id,
             receipt_number=purchase.receipt_number,
             status=PaymentStatus.CAPTURED,
@@ -923,13 +966,7 @@ def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContent) -
     if transfer_ret.is_err:
         return Result.err(transfer_ret.err_value)
 
-    product_repo = injector.get(ProductInterface)
-    product_ids_ret = product_repo.get_ids(ProductFilterOption(ulid=purchase.product_code), ProductSortOption(), ProductPageOption(limit=1))
-    if product_ids_ret.is_err:
-        return Result.err(product_ids_ret.err_value)
-
-    product_ids = product_ids_ret.ok_value
-    if len(product_ids) == 0:
+    if len(products) == 0:
         log.error("not found", external_id=event.external_id, product_code=purchase.product_code)
         return Result.ok(None)
 
@@ -940,17 +977,12 @@ def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContent) -
 
     purchase_ids = purchase_ids_ret.ok_value
     if len(purchase_ids) == 0:
-        products_ret = product_repo.bulk_get(product_ids)
-        if products_ret.is_err:
-            return Result.err(products_ret.err_value)
-
-        products = products_ret.ok_value
         expires_at_ret = get_purchase_expires_at_data(products[0], payment_transaction.paid_at)
         if expires_at_ret.is_err:
             return Result.err(expires_at_ret.err_value)
 
         expires_at = expires_at_ret.ok_value
-        purchase_data = PurchaseData(id=0, user_id=user.user.id, product_id=product_ids[0], transaction_id=payment_transaction.id, expires_at=expires_at)
+        purchase_data = PurchaseData(id=0, user_id=user.user.id, product_id=products[0].id, transaction_id=payment_transaction.id, expires_at=expires_at)
         purchase_save_ret = repo.bulk_save([purchase_data])
         if purchase_save_ret.is_err:
             return Result.err(purchase_save_ret.err_value)
@@ -986,6 +1018,7 @@ def save_ad_paid_data(event: PaymentEventData, paid: AdvertisePaidContent) -> Re
             id=0,
             payment_customer_id=customer_id,
             subscription_id=0,
+            seller_id=0,
             external_id=event.external_id,
             receipt_number=paid.receipt_number,
             status=PaymentStatus.CAPTURED,

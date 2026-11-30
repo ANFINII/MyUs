@@ -97,6 +97,16 @@ export interface PaymentSellerOnboardOut {
   url: string
 }
 
+export interface PaymentSaleOut {
+  entryType: 'Sale' | 'Refund'
+  paymentType: 'Subscription' | 'OneTime'
+  currency: Currency
+  amount: number
+  fee: number
+  earning: number
+  occurredAt: Date
+}
+
 export interface PaymentCancelOut {
   canceledAt: Date
   periodEndsAt: Date

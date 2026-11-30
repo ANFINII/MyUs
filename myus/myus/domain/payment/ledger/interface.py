@@ -3,6 +3,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.payment import LedgerEntryType
 from .data import LedgerEntryData
 
 
@@ -13,7 +14,9 @@ class SortType(Enum):
 @dataclass(frozen=True, slots=True)
 class FilterOption:
     transaction_id: int = 0
+    seller_id: int = 0
     external_ids: list[str] = field(default_factory=list)
+    entry_types: list[LedgerEntryType] = field(default_factory=list)
     occurred_from: datetime | None = None
     occurred_to: datetime | None = None
 

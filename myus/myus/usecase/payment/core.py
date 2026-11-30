@@ -1,7 +1,7 @@
 from dataclasses import replace
 from datetime import datetime, timezone
 from typing import assert_never
-from django.utils.timezone import localdate
+from django.utils.timezone import localdate, make_aware
 from myus.domain.advertise.price import AD_CANCEL_DAYS, ad_refund, ad_used_days
 from myus.domain.advertise.interface import AdvertiseInterface, FilterOption as AdvertiseFilterOption, PageOption as AdvertisePageOption, SortOption as AdvertiseSortOption
 from myus.domain.media.chat.data import ChatData
@@ -9,6 +9,7 @@ from myus.domain.payment.customer.interface import PaymentCustomerInterface
 from myus.domain.payment.data import Money
 from myus.domain.payment.event.data import PaymentEventData
 from myus.domain.payment.event.interface import FilterOption as PaymentEventFilterOption, PageOption as PaymentEventPageOption, SortOption as PaymentEventSortOption, PaymentEventInterface
+from myus.domain.payment.ledger.data import LedgerEntryData
 from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
 from myus.domain.payment.payout.interface import PayoutInterface
 from myus.domain.payment.plan import PLANS, PLAN_MAP, get_plan, plan_price
@@ -24,7 +25,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, CommandError, FatalError, FindError, ForbiddenError, InputError, NotFoundError, Result, ValidationError, WriteError
 from myus.utils.enum.advertise import AdType, AdStatus
 from myus.utils.enum.i18n import Locale
-from myus.utils.enum.payment import PaymentProvider, PaymentType, ProductType, RefundError, SubscriptionStatus
+from myus.utils.enum.payment import LedgerEntryType, PaymentProvider, PaymentType, ProductType, RefundError, SubscriptionStatus
 from myus.utils.enum.user import PlanName
 from myus.utils.functions.common import create_frontend_url
 from myus.utils.functions.map import country_currency, product_media_type
@@ -35,7 +36,7 @@ from ..channel.core import get_channel_data
 from ..dto.ledger import LedgerRowDTO
 from ..dto.membership import MembershipDTO
 from ..dto.plan import PlanPriceDTO
-from ..dto.seller import SellerDTO
+from ..dto.seller import SaleDTO, SellerDTO
 from ..media._convert import get_media_repository
 from ..user.core import get_user_data
 
@@ -823,6 +824,53 @@ def onboard_seller(user_id: int, locale: Locale) -> Result[SellerOnboardResult, 
             return Result.err(save_ret.err_value)
 
     return Result.ok(onboard)
+
+
+@Result.shield_exception()
+def get_sales(user_id: int, year: int) -> Result[list[SaleDTO], FatalError]:
+    repo = injector.get(LedgerEntryInterface)
+    entry_types = [LedgerEntryType.SALE, LedgerEntryType.REFUND, LedgerEntryType.TRANSFER, LedgerEntryType.TRANSFER_REVERSAL]
+    ids_ret = repo.get_ids(LedgerEntryFilterOption(seller_id=user_id, entry_types=entry_types, occurred_from=make_aware(datetime(year, 1, 1)), occurred_to=make_aware(datetime(year + 1, 1, 1))), LedgerEntrySortOption(), LedgerEntryPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    entries_ret = repo.bulk_get(ids)
+    if entries_ret.is_err:
+        return Result.err(entries_ret.err_value)
+
+    entries = entries_ret.ok_value
+    transaction_repo = injector.get(TransactionInterface)
+    transactions_ret = transaction_repo.bulk_get(list({e.transaction_id for e in entries}))
+    if transactions_ret.is_err:
+        return Result.err(transactions_ret.err_value)
+
+    transactions = transactions_ret.ok_value
+    transaction_map = {t.id: t for t in transactions}
+    entry_map: dict[tuple[int, int], list[LedgerEntryData]] = {}
+    for entry in entries:
+        entry_map.setdefault((entry.transaction_id, entry.event_id), []).append(entry)
+
+    sales: list[SaleDTO] = []
+    for (transaction_id, _), group in entry_map.items():
+        paid = [e for e in group if e.entry_type in (LedgerEntryType.SALE, LedgerEntryType.REFUND)]
+        if len(paid) == 0:
+            continue
+
+        transaction = transaction_map[transaction_id]
+        amount = sum(e.amount for e in paid)
+        earning = -sum(e.amount for e in group if e.entry_type in (LedgerEntryType.TRANSFER, LedgerEntryType.TRANSFER_REVERSAL))
+        sales.append(SaleDTO(
+            entry_type=paid[0].entry_type,
+            payment_type=PaymentType.SUBSCRIPTION if transaction.subscription_id != 0 else PaymentType.ONE_TIME,
+            currency=transaction.currency,
+            amount=amount,
+            fee=amount - earning,
+            earning=earning,
+            occurred_at=paid[0].occurred_at,
+        ))
+
+    return Result.ok(sales)
 
 
 @Result.shield_exception()

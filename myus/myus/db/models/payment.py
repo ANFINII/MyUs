@@ -113,6 +113,7 @@ class PaymentTransaction(models.Model):
     id               = models.BigAutoField(primary_key=True)
     payment_customer = models.ForeignKey(PaymentCustomer, on_delete=models.PROTECT, related_name="payment_transactions")
     subscription     = models.ForeignKey(Subscription, on_delete=models.PROTECT, related_name="payment_transactions", null=True, blank=True)
+    seller           = models.ForeignKey(User, on_delete=models.PROTECT, related_name="sold_transactions", null=True, blank=True)
     external_id      = models.CharField(max_length=255)
     receipt_number   = models.CharField(max_length=30, blank=True)
     status           = models.CharField(max_length=20, choices=PAYMENT_STATUS_CHOICES, default=PaymentStatus.PENDING)

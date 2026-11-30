@@ -7,6 +7,8 @@ export const formatPrice = (amount: number, currency: Currency, locale: string):
   return format.format(amount / 10 ** priceDigits(currency))
 }
 
+export const amountText = (amount: number, currency: Currency): string => String(amount / 10 ** priceDigits(currency))
+
 export const priceText = (amount: number, currency: Currency): string => (amount === 0 ? '' : String(amount / 10 ** priceDigits(currency)))
 
 export const priceAmount = (text: string, currency: Currency): number => Math.round(Number(text) * 10 ** priceDigits(currency))
