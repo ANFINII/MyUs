@@ -1,6 +1,3 @@
-from myus.domain.category.data import CategoryData
-from myus.domain.channel.data import ChannelData
-from myus.domain.hashtag.data import HashtagData
 from myus.domain.media.audio.data import AudioData, HiresData
 from myus.domain.media.blog.data import BlogData
 from myus.domain.media.chat.data import ChatData
@@ -8,18 +5,11 @@ from myus.domain.media.comic.data import ComicData
 from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.video.data import VideoData
 from myus.domain.payment.product.data import ProductData
-from myus.usecase.comment.dto import CommentDTO, ReplyDTO
-from myus.usecase.message.dto import MessageDTO, MessagePollDTO
-from myus.utils.functions.common import create_url
 from myus.utils.functions.file import create_comic_page_url, create_picture_image_url
 from .schema import VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut, HiresOut, ComicPageOut, PictureImageOut
-from ..schema.category import CategoryOut
-from ..schema.channel import ChannelOut, ChannelOwnerOut
-from ..schema.comment import CommentOut, ReplyOut
-from ..schema.hashtag import HashtagOut
-from ..schema.message import MessageOut, MessagePollOptionOut, MessagePollOut, MessageReactionOut
+from ..category.convert import convert_category
+from ..channel.convert import convert_channel
 from ..schema.payment import MoneyOut, ProductOut
-from ..user.convert import convert_author
 
 
 def convert_videos(objs: list[VideoData], is_owner: bool = False) -> list[VideoOut]:
@@ -188,83 +178,3 @@ def convert_chats(objs: list[ChatData]) -> list[ChatOut]:
         ) for x in objs
     ]
     return data
-
-
-def convert_comments(objs: list[CommentDTO]) -> list[CommentOut]:
-    data = [
-        CommentOut(
-            ulid=x.ulid,
-            like_count=x.like_count,
-            text=x.text,
-            is_comment_like=x.is_comment_like,
-            created_at=x.created_at,
-            updated_at=x.updated_at,
-            author=convert_author(x.author),
-            replys=convert_replys(x.replys),
-        ) for x in objs
-    ]
-    return data
-
-
-def convert_replys(objs: list[ReplyDTO]) -> list[ReplyOut]:
-    data = [
-        ReplyOut(
-            ulid=x.ulid,
-            like_count=x.like_count,
-            text=x.text,
-            is_comment_like=x.is_comment_like,
-            created_at=x.created_at,
-            updated_at=x.updated_at,
-            author=convert_author(x.author),
-        ) for x in objs
-    ]
-    return data
-
-
-def convert_messages(objs: list[MessageDTO]) -> list[MessageOut]:
-    data = [
-        MessageOut(
-            ulid=m.ulid,
-            reply_count=m.reply_count,
-            text=m.text,
-            created_at=m.created_at,
-            updated_at=m.updated_at,
-            author=convert_author(m.author),
-            reply_authors=[convert_author(a) for a in m.reply_authors],
-            reactions=[MessageReactionOut(emoji=r.emoji, reaction_count=r.reaction_count, is_reacted=r.is_reacted) for r in m.reactions],
-            poll=convert_poll(m.poll) if m.poll else None,
-        ) for m in objs
-    ]
-    return data
-
-
-def convert_poll(obj: MessagePollDTO) -> MessagePollOut:
-    data = MessagePollOut(
-        vote_limit=obj.vote_limit,
-        voter_count=obj.voter_count,
-        is_closed=obj.is_closed,
-        ends_at=obj.ends_at,
-        options=[MessagePollOptionOut(ulid=o.ulid, text=o.text, vote_count=o.vote_count, is_voted=o.is_voted) for o in obj.options],
-    )
-    return data
-
-
-def convert_channel(obj: ChannelData) -> ChannelOut:
-    data = ChannelOut(
-        ulid=obj.ulid,
-        avatar=create_url(obj.avatar),
-        name=obj.name,
-        description=obj.description,
-        is_default=obj.is_default,
-        subscriber_count=obj.subscriber_count,
-        owner=ChannelOwnerOut(ulid=obj.owner.ulid, nickname=obj.owner.nickname, avatar=create_url(obj.owner.avatar)),
-    )
-    return data
-
-
-def convert_category(obj: CategoryData) -> CategoryOut:
-    return CategoryOut(ulid=obj.ulid, jp_name=obj.jp_name, en_name=obj.en_name)
-
-
-def convert_hashtags(objs: list[HashtagData]) -> list[HashtagOut]:
-    return [HashtagOut(ulid=x.ulid, name=x.name) for x in objs]

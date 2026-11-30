@@ -6,8 +6,8 @@ from myus.usecase.series.dto import SeriesCreateDTO, SeriesDetailDTO, SeriesDTO,
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from .auth.auth import auth_check
+from .channel.convert import convert_channel
 from .common.schema import ErrorOut, ErrorType, SuccessOut
-from .media.convert import convert_channel
 from .schema.series import SeriesCreateOut, SeriesDetailOut, SeriesCreateIn, SeriesItemOut, SeriesListOut, SeriesOut, SeriesUpdateIn
 
 

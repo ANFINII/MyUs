@@ -5,9 +5,9 @@ from myus.usecase.hashtag.core import get_master_hashtags, update_media_hashtags
 from myus.usecase.hashtag.dto import HashtagDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
-from .auth.auth import auth_check
-from .common.schema import ErrorOut, ErrorType
-from .schema.hashtag import HashtagOut, MediaHashtagsIn
+from .schema import HashtagOut, MediaHashtagsIn
+from ..auth.auth import auth_check
+from ..common.schema import ErrorOut, ErrorType
 
 
 class MediaHashtagAPI:
