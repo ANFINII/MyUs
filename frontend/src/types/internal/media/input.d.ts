@@ -1,4 +1,4 @@
-import { MediaType } from 'utils/constants/enum'
+import { AnalyticsSource, MediaType } from 'utils/constants/enum'
 
 export interface MediaIn {
   channelUlid: string
@@ -129,6 +129,7 @@ export interface ChatUpdateIn extends MediaUpdateIn {
 export interface MediaReadIn {
   ulid: string
   mediaType: MediaType
+  source: AnalyticsSource
 }
 
 export interface WatchLaterIn {

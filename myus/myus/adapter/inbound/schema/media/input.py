@@ -1,5 +1,6 @@
 from datetime import date, datetime
 from pydantic import BaseModel
+from myus.utils.enum.analytics import AnalyticsSource
 from myus.utils.enum.media import MediaType
 from ..common import Title
 
@@ -175,3 +176,4 @@ class BulkDeleteIn(BaseModel):
 class MediaReadIn(BaseModel):
     ulid: str
     media_type: MediaType
+    source: AnalyticsSource

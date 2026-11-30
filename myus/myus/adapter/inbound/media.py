@@ -948,7 +948,7 @@ class MediaReadAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        ret = increment_media_read(user_id, input.media_type, input.ulid, get_client_ip(request))
+        ret = increment_media_read(user_id, input.media_type, input.ulid, input.source, get_client_ip(request))
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:

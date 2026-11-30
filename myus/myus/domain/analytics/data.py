@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from datetime import date
-from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric
+from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsSource
 
 
 @dataclass(frozen=True, slots=True)
@@ -10,6 +10,7 @@ class AnalyticsCountData:
     object_id: int
     object_type: AnalyticsObjectType
     metric: AnalyticsMetric
+    source: AnalyticsSource | None
     count: int
     counted_on: date
 
