@@ -8,25 +8,23 @@
 
 | ファイル | 置くもの |
 |---|---|
-| `domain/<ドメイン>/data.py` | Data。フィールドだけを持ち、メソッドを持たない |
+| `domain/<ドメイン>/data.py` | Data |
 | `domain/<ドメイン>/interface.py` | Repository の Interface と、検索の条件 `FilterOption`・`SortOption`・`PageOption`・`SortType` |
 | `domain/<ドメイン>/validation.py` | 保存する前に確かめるルール `validate` と、ルールに使う定数 |
-| `domain/<ドメイン>/<集約>/` | Event Sourcing の集約。`state.py`・`event.py`・`decide.py`・`apply.py` に分ける |
+| `domain/<ドメイン>/<集約>/` | Event Sourcing の集約。下の「集約」を見る |
 | `domain/media/common.py` | メディアに共通の検索の条件と定数。`MEDIA_PAGE_SIZE`・`MEDIA_TITLE_MAX` など |
-| `domain/payment/plan.py` | 料金プラン。表ではなくコードの定数で持つ |
-| `domain/advertise/price.py` | 全体広告の料金表。料金プランと同じく、表ではなくコードの定数で持つ |
+| `domain/payment/plan.py` | 料金プラン。テーブルではなくコードの定数で持つ |
+| `domain/advertise/price.py` | 全体広告の料金。テーブルではなくコードの定数で持つ |
 
+- ドメインの中を分けるときは、`domain/payment/customer/`・`domain/message/poll/` のように入れ子にし、同じファイルの置き方にする
 - `validation.py` は、確かめるルールがないドメインには作らない
-- 保存する前の値や今の日時が要るルールは、`validate` とは別の関数にして引数で受け取り、usecase から呼ぶ。今の日時は usecase が `timezone.localtime()` で渡す。メディアに共通のものは `domain/media/validation.py` に置く。公開日時の `validate_published_at`・`update_published_at` など
-- 集約は今は `domain/payment/subscription/` だけ。`aggregate/aggregate.py` のような1つのファイルや、いろいろな型を混ぜた `data.py` にしない
-- 外部サービスとやりとりする実装は domain に置かず、`adapter/outbound/<外の相手>/` に置く。domain には Interface と、やりとりする Data だけを置く。決済は `domain/payment/provider/` の Interface を `adapter/outbound/payment/stripe/` が実装する
+- 外部サービスとやりとりする実装は domain に置かず、`adapter/outbound/<外の相手>/` に置く。domain には Interface と、やりとりする Data だけを置く。決済は `domain/payment/provider/` の Interface を `adapter/outbound/payment/stripe/` が、AI は `domain/ai/` の Interface を `adapter/outbound/ai/` が実装する
 - DB に触れない処理、たとえばキャッシュには Interface を作らず、`utils/functions` の関数にする
 
 ## import
 
 - domain は Data・ほかのドメインの Data と定数・`utils` だけを import する。usecase・adapter・injector・Django を import しない
-- 同じドメインの中は相対パス、ほかの層は `myus.` から始まる絶対パスにする
-- `utils` は domain を import しない。domain に触れる補助の関数は、usecase の `_convert.py` に置く
+- domain の中は、ほかのドメインも相対パスにする。`utils` は `myus.` から始まる絶対パスにする
 
 ## Data
 
@@ -60,22 +58,23 @@
 - 一覧に付ける判定：`is_liked`・`get_liked_ids`
 - 認証：`UserInterface.authenticate`
 - メディアの `SortOption`・`FilterOption`：スコア順で登録しているチャンネルの投稿を上げる `user_id`、詳細ページで今のメディアを外す `exclude_id`
-- 広告の検索の条件：広告はメディアの種類ではないので、`domain/advertise/interface.py` に広告用を置く。`SortType` は `ID`・`CREATED` だけで、`FilterOption` に広告の種類の `advertise_type` を持つ
+- 広告の検索の条件：`domain/advertise/interface.py` に広告用を置く。`SortType` は `ID`・`CREATED_AT` だけで、`FilterOption` に広告の種類の `advertise_type` を持つ
 - ハッシュタグの `bulk_save(media_type, media_id, objs)`：メディアへの紐づけの保存
-- 外部サービスの窓口 `PaymentInterface`：DB のリポジトリではないので `get_ids`・`bulk_get` を持たない
+- 外部サービスの窓口 `PaymentInterface`・`AiInterface`：`get_ids`・`bulk_get` を持たない
 
 ## ルール
 
-目的は、DB に不正なデータを入れないこと。画面に出すエラーは FE で扱い、BE のルールは画面向けにしない。
+ルールは DB に不正なデータを入れないためのもので、画面向けにしない。画面に出すエラーは FE で扱う。
 
-ルールは `validation.py` の `validate` に書き、repository の `bulk_save` が保存する前に必ず呼ぶ。usecase はルールについて何もしない。
+ルールは `validation.py` の `validate` に書き、repository の `bulk_save` が保存する前に必ず呼ぶ。usecase は `validate` を呼ばない。
 
 - 名前は `validate`。1つのファイルに複数あるときは `validate_xxx` にする
 - 引数は保存する Data、戻り値は `Result[None, ValidationError]`
 - ルールに使う定数は同じ `validation.py` に置く。メディアに共通のものは `domain/media/common.py` に置く
 - エラーのキーは、`error.titleLength`・`error.pageRequired` のようにドメインで分けず共通にする。判定と食い違う名前にしない。たとえば0を許す判定に「正の値」を思わせる名前を付けない
-- 確かめるのは書き込みだけ。DB から読むとき、つまり adapter の `convert_data` では確かめない。ルールを満たさない古い行が1つあるだけで画面ごと落ちないようにするため
-- `bulk_save` で止まるのは、FE をすり抜けた不正なリクエストかバグのときだけなので、`FatalError` で返してよい
+- 確かめるのは書き込みだけ。DB から読むとき、つまり adapter の `convert_data` では確かめない
+- `bulk_save` で止まったときは `FatalError` で返す
+- 保存する前の値や今の日時が要るルールは、`validate` とは別の関数にして引数で受け取り、usecase から呼ぶ。今の日時は usecase が `timezone.localtime()` で渡す。メディアに共通のものは `domain/media/validation.py` に置く。公開日時の `validate_published_at`・`update_published_at` など
 - adapter の schema の `Field(max_length=...)` は、入力の形を確かめるものとして残してよい
 
 ### 漫画の例
@@ -164,7 +163,7 @@ NG ワードを含まない、同じものがまだない、のように DB を�
 
 ### プランで決まるルール
 
-1時間以上のハイレゾは Premium 以上のように、ユーザーのプランで決まるルールは `validate` に入れない。保存する Data だけでは決まらないため。境の値は domain の定数にし、usecase がプランを読んで確かめる。
+1時間以上のハイレゾは Premium 以上のように、ユーザーのプランで決まるルールは `validate` に入れない。境の値は domain の定数にし、usecase がプランを読んで確かめる。
 
 - 境の値：`domain/media/audio/validation.py` の `HIRES_LONG_SECONDS`
 - プランの項目：`domain/payment/plan.py` の `Plan.is_long_hires`
@@ -176,20 +175,26 @@ NG ワードを含まない、同じものがまだない、のように DB を�
 - プランの項目：`domain/payment/plan.py` の `Plan.is_high_price`
 - 確かめる所：`usecase/media/core.py` の `create_blog`、`usecase/manage/media/core.py` の `update_manage_blog`・`update_manage_chat`
 
-### Data を作るときに確かめない理由
+### Data を作るときに確かめない
 
-`__post_init__` やファクトリで、Data を作るときに確かめる形は使わない。
+`__post_init__` やファクトリで、Data を作るときに確かめない。`PositiveMoney` のように、正しくない値を型で表せなくする形も使わない。
 
-- usecase は `XxxData(...)`・`replace(...)` で自由に Data を組み立てる。どの経路からでも必ず通るのは `bulk_save` だけなので、そこで確かめれば1回で済む
-- `__post_init__` で確かめると、読み込みの `convert_data` でも止まり、古い行が1つあるだけで画面ごと落ちる
-- 例外で止めることになり、エラーを `Result` で返す決まりと合わない。Data にメソッドを持たない決まりにも反する
-- テストの偽物で、一部のフィールドだけを埋めた Data を作れなくなる
+```python
+# よい例
+obj = replace(comic, free_pages=free_pages)
 
-`PositiveMoney` のように、正しくない値を型で表せなくする形も今は使わない。同じ `Money` でも、`CheckoutData` は0円がだめで、`SubscriptionData` は0円もよい。型を分けても得るものが少ない。
+# だめな例
+@dataclass(frozen=True, slots=True)
+class ComicData:
+    ...
+    def __post_init__(self) -> None:
+        if len(self.pages) == 0:
+            raise ValueError("error.pageRequired")
+```
 
 ## 集約
 
-Event Sourcing の集約は、`domain/<ドメイン>/<集約>/` に置く。どれも I/O を持たない関数にする。
+Event Sourcing の集約は、`domain/<ドメイン>/<集約>/` に置く。どれも I/O を持たない関数にする。今は `domain/payment/subscription/` だけ。
 
 | ファイル | 置くもの |
 |---|---|
@@ -198,11 +203,12 @@ Event Sourcing の集約は、`domain/<ドメイン>/<集約>/` に置く。ど�
 | `decide.py` | 今の状態と入力から、起こすイベントを決める。遷移してよいかもここで決める |
 | `apply.py` | 状態にイベントを当てて次の状態を作る `apply` と、履歴から状態を作り直す `replay` |
 
-- 値のルールは `validate`、状態遷移のルールは `decide.py` に置き、`validate` で状態遷移を確かめない
+- `aggregate/aggregate.py` のような1つのファイルや、いろいろな型を混ぜた `data.py` にしない
+- 値のルールは `validate`、状態遷移のルールは `decide.py` に置く。`validate` で状態遷移を確かめない
 
 | ルール | 置く場所 |
 |---|---|
 | 値のルール。長さ・範囲・必須など | `validation.py` の `validate` |
 | 状態遷移のルール。終わった状態からは遷移できない、など | 集約の `decide.py` |
 
-- 集約の状態から画面が読む表を作る Projector は、usecase の `project_<集約>_data` に置く。反映した seq は `es_projection_progress` に、同じトランザクションで保存する
+- 集約の状態から画面が読むテーブルを作る Projector は、usecase の `project_<集約>_data` に置く。反映した seq は `es_projection_progress` に、同じトランザクションで保存する

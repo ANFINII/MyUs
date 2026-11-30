@@ -2,38 +2,54 @@
 
 ## 基本原則
 
-- ファイル形式は必ずSCSSを使用
-- `parts/`、`widgets/`はCSS Modules（`.module.scss`）を使用
-- `pages/`ではグローバルCSS（`styles/`配下）を利用してよい
-  - `styles/` には全体のスタイル（`reset.scss`・`style.scss`・`index.scss`・`scrollbar.scss`）と mixin（`mixin/tiptap.scss`・`mixin/select.scss`）だけを置く
-  - スクロールバーは全画面で共通にし、`scrollbar.scss` に1か所だけ書く。部品ごとにスクロールバーの見た目を書かない。出し方はレイアウトの `useScrollbar` が受け持つ
-    - ブログの本文の見た目は `tiptap.article` の1つにまとめる。入力画面の `TextEditor`、プレビューと詳細画面の `BlogArticle` の両方がこれを使い、書いている間と公開したあとの見た目をそろえる。チャットの本文の見た目は `tiptap.chat` の1つにまとめ、入力欄の `ChatEditor`・送ったあとの `MessageItem`・メッセージの削除モーダルの3か所がこれだけを使う。文字の大きさ・行の高さ・色・段落の間と、URL・メンション・AI の返答の箱の見た目は `tiptap.chat` の中に置き、3か所には書かない。3か所に残すのは、入力欄の高さやスクロールのような、その場所だけの見た目だけにする。引用・コード・リンクの色は `tiptap.tiptap` に置き、ブログとチャットでそろえる
-  - `reset.scss` はブラウザの初期の見た目をそろえるためだけのファイルにし、新しいコードを足さない。全体に効かせる指定は `index.scss` に書く
-- ネスト構文で記述する。子要素は親クラスの中にネストし、5階層までにする。`&:hover`・`&.active` のように `&` で始まるものは階層に数えない
-- インラインスタイルは使用しない。ただし、再生位置のバーの幅のように値が連続して変わるものだけは `style` で渡してよい
-- 動的スタイルはクラスの切り替え（`cx()`。`utils/functions/cx.ts`）で対応
+- スタイルは SCSS で書き、コンポーネントとページのスタイルはすべて CSS Modules の `.module.scss` にする
+- ネスト構文で書く。子要素は親クラスの中にネストし、5階層までにする。`&:hover`・`&.active` のように `&` で始まるものは階層に数えない
+- インラインスタイルは使わない。再生位置のバーの幅や、ユーザーが選んだ色のように、動かすまで値が決まらないものだけは `style` で渡してよい
+- 動的なスタイルは `utils/functions/cx.ts` の `cx()` でクラスを切り替える
 - 画面の幅は、画面ごとの SCSS に `max-width` を書かず、`layout/Main` の `size` で決める。`s` は380px、`m` は1020px、`l` は1280px
 
-## parts の SCSS 独立性（必須）
+```scss
+// よい例
+.box {
+  .title {
+    font-size: 15px;
+  }
+}
 
-`parts/` の `.module.scss` はそれ単体で完結させる。グローバル CSS / 共有 mixin / 共有変数に依存しない。
+// だめな例
+.box .title {
+  font-size: 15px;
+}
+```
 
-- `@use 'styles/...'` / `@import 'styles/...'` を書かない
+## グローバルな CSS
+
+- `styles/` には、全体のスタイル `reset.scss`・`style.scss`・`index.scss`・`scrollbar.scss` と、mixin の `mixin/tiptap.scss`・`mixin/select.scss` だけを置く
+- `reset.scss` はブラウザの初期の見た目をそろえるためだけのファイルにし、新しいコードを足さない。全体に効かせる指定は `index.scss` に書く
+- スクロールバーは全画面で共通にし、`scrollbar.scss` に1か所だけ書く。部品ごとにスクロールバーの見た目を書かない。出し方はレイアウトの `useScrollbar` が受け持つ
+- ブログの本文の見た目は `tiptap.article` の1つにまとめる。入力画面の `TextEditor`、プレビューと詳細画面の `BlogArticle` の両方がこれを使う
+- チャットの本文の見た目は `tiptap.chat` の1つにまとめ、入力欄の `ChatEditor`・送ったあとの `MessageItem`・メッセージの削除モーダルの3か所がこれだけを使う。文字の大きさ・行の高さ・色・段落の間と、URL・メンション・AI の返答の箱の見た目は `tiptap.chat` の中に置き、3か所には書かない。3か所に残すのは、入力欄の高さやスクロールのような、その場所だけの見た目だけにする
+- 引用・コード・リンクの色は `tiptap.tiptap` に置き、ブログとチャットでそろえる
+- `widgets/`・`pages/` では、グローバルなクラスと mixin を使ってよい
+
+## parts の SCSS は単体で完結させる
+
+`parts/` の `.module.scss` は、グローバルな CSS・共有の mixin・共有の変数に依存しない。
+
+- `@use 'styles/...'`・`@import 'styles/...'` を書かない
 - `:global(.foo)` を使わない
-- `className="text_sub"` 等のグローバルユーティリティクラスを参照する前提のスタイルを書かない
-- 必要な値（色・サイズ等）は `rgb(...)` / `px` 直書き
-- 例外: SCSS ビルトイン（`@use 'sass:math'` 等）は OK
-
-`widgets/` / `pages/` ではグローバル CSS / 共有 mixin の利用を許容する。ページ単位の構成のため。
+- `className="text_sub"` のようなグローバルなクラスを前提にしたスタイルを書かない
+- 色や大きさは `rgb(...)`・`px` で直接書く
+- `@use 'sass:math'` のような SCSS の組み込みはよい
 
 ```scss
-/* ❌ NG: parts の scss がグローバルに依存 */
+// だめな例: parts の scss がグローバルに依存
 @use 'styles/mixin/tiptap';
 .box {
   @include tiptap.tiptap;
 }
 
-/* ✅ OK: parts の scss は単体で完結 */
+// よい例: parts の scss は単体で完結
 .box {
   display: flex;
   flex-direction: column;
@@ -44,11 +60,11 @@
 ## 命名規則
 
 - クラス名: `snake_case`
-- ファイル名: `ComponentName.module.scss`（PascalCase）
+- ファイル名: `ComponentName.module.scss` の PascalCase
 
 ## プロパティ記述順序
 
-以下の順でプロパティを並べる。分類コメント（`// 1. レイアウト` 等）はこのドキュメント上での参照用であり、**実際のSCSSファイルには記述しない**。
+次の順でプロパティを並べる。`// 1. レイアウト` のような分類のコメントはこの文書の中だけのもので、実際の SCSS ファイルには書かない。
 
 ```scss
 .element {
@@ -98,17 +114,15 @@ MyUs でよく使うプロパティは、次の分類に入れる。同じ分類
 
 ## 空行ルール
 
-- **同一セレクタ内のプロパティ間は空行を入れない**
-- **異なるセレクタ（ネスト含む）の間は空行を1行入れる**
-
-実ファイルの例（分類コメントなし、セレクタ間のみ空行あり）:
+- 同じセレクタの中のプロパティの間には空行を入れない
+- ネストを含め、違うセレクタの間には空行を1行入れる
 
 ```scss
 .alert {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  padding: 10px 12px;
+  padding: 8px 12px;
   font-size: 13px;
   border: 1px solid transparent;
   border-radius: 5px;
@@ -122,7 +136,7 @@ MyUs でよく使うプロパティは、次の分類に入れる。同じ分類
   &.warning {
     color: rgb(150, 100, 10);
     border-color: rgb(240, 210, 120);
-    background: rgb(255, 248, 225);
+    background: rgb(255, 250, 225);
   }
 
   .icon {
@@ -135,17 +149,22 @@ MyUs でよく使うプロパティは、次の分類に入れる。同じ分類
 
 ## 値の記述
 
-- 色: `rgb()`を使用（16進数・カラーネーム不可）
-- 単位: `px`基本、`0`は単位省略
-- 共通プロパティは複数セレクタをカンマ区切りでまとめる
+- 単位は `px` を基本にし、`0` には単位を付けない
+- `padding`・`margin`・`gap` などの余白は、4 の倍数を基本にする。合わないときは偶数にする。例: `padding: 8px 12px`
+- `font-size` は奇数を使ってよい。例: `font-size: 13px`
+- 色は `rgb()` で書き、16進数とカラーネームは使わない。`transparent` はよい
+- 色の値は、1桁目を 0 か 5 にする。例: `rgb(230, 235, 245)`
+- `disabled` などで `cursor: not-allowed` を足さない。背景の色などで表す
+- `z-index` は 100 を一番上にする。ヘッダー・サイドバーの値は変えず、上に出てしまう側を下げる
+- 同じプロパティを持つ複数のセレクタは、カンマ区切りでまとめる
 
 ## 詳細度
 
-- `!important`は使用しない
-- 上書きが必要な場合はセレクタを重ねる: `.align_right.align_right`
-- CSS Modulesの読み込み順に依存しないよう、汎用コンポーネント側にユーティリティクラスを用意する
+- `!important` は使わない
+- 上書きが要るときはセレクタを重ねる。例: `.empty.empty`
+- CSS Modules の読み込み順に頼らず、汎用のコンポーネントの側に上書き用のクラスを用意する
 
 ## レスポンシブ
 
-- メディアクエリはコンポーネント単位でSCSSファイル内に記述
-- デスクトップを基本にし、`max-width`で狭い画面向けに上書きする（例：`@media screen and (max-width: 760px)`）
+- メディアクエリはコンポーネントごとに、その SCSS ファイルの中に書く
+- デスクトップを基本にし、`max-width` で狭い画面向けに上書きする。例: `@media screen and (max-width: 760px)`

@@ -8,10 +8,11 @@
 
 | 領域 | 技術 |
 |---|---|
-| バックエンド | Python 3.15 / Django 6 / django-ninja / uvicorn（ASGI。開発は Daphne） / Django Channels |
+| バックエンド | Python 3.15 / Django 6 / django-ninja / Django Channels / uvicorn（本番）・Daphne（開発） |
 | フロントエンド | React 19 / TypeScript / Vite / TanStack Router / TanStack Query / React Compiler |
 | データベース・キャッシュ | MySQL 8.4 / Redis 7 |
 | 決済 | Stripe |
+| AI | Gemini / OpenAI / Claude |
 | メディア | ffmpeg（HLS 変換） / video.js 10 / Tiptap |
 | 開発環境 | Docker Compose / uv / pnpm |
 | 静的解析・テスト | mypy / ruff / pytest / ESLint / Vitest |
@@ -27,11 +28,12 @@ flowchart LR
         Inbound[adapter/inbound<br/>HTTP・WebSocket]
         Usecase[usecase]
         Domain[domain<br/>data・interface・集約]
-        Outbound[adapter/outbound<br/>db・payment]
+        Outbound[adapter/outbound<br/>db・payment・ai]
     end
     MySQL[(MySQL)]
     Redis[(Redis<br/>Channel Layer)]
     Stripe[Stripe]
+    AI[Gemini・OpenAI・Claude]
 
     Browser -->|REST / Cookie の JWT| Inbound
     Browser <-->|WebSocket| Inbound
@@ -41,12 +43,14 @@ flowchart LR
     Inbound --> Redis
     Stripe -->|webhook| Inbound
     Outbound -->|PaymentInterface の実装| Stripe
+    Outbound -->|AiInterface の実装| AI
 ```
 
 - フロントエンドは SPA として S3 と CloudFront から配信し、バックエンドの REST API を呼ぶ
 - バックエンドは ASGI で HTTP と WebSocket の両方を受ける。本番は uvicorn、開発の `runserver` は Daphne
 - WebSocket のメッセージは Redis の Channel Layer で配る
 - メディアは、開発はローカルディスク、本番は S3 に置いて CloudFront から配信する
+- チャットの AI は、ユーザーがカスタム設定に入れた自分の API キーで各社の API を呼ぶ
 
 ## バックエンド
 
@@ -69,6 +73,7 @@ flowchart LR
 | `adapter/inbound/routers.py` | django-ninja のルーターをまとめて登録する（`config/urls.py` が読む） |
 | `adapter/outbound/db/` | repository の実装（Django ORM）。共通の部品は `common.py`（`get_save_new_ids`・`page_queryset`・`sort_ids`） |
 | `adapter/outbound/payment/` | 決済会社の実装（`PaymentInterface` の Stripe 実装は `stripe/`） |
+| `adapter/outbound/ai/` | AI の会社ごとの `AiInterface` の実装。`gemini/`・`openai/`・`claude/` |
 | `usecase/<ドメイン>/` | 業務ロジック。adapter から呼ぶ関数は `core.py`、補助の関数は `_convert.py` |
 | `usecase/dto/` | usecase の入出力の DTO（dataclass）。adapter/inbound も usecase の結果を受け取るのに使う |
 | `domain/<ドメイン>/` | repository の interface（`interface.py`）と Data（`data.py`）、ルール（`validation.py`）。I/O を持たない |
@@ -76,17 +81,17 @@ flowchart LR
 | `domain/media/common.py` | メディアの検索の条件（`FilterOption`・`SortOption`・`PageOption`） |
 | `injectors/` | interface と実装の対応付け（`module.py`） |
 | `utils/` | どの層からも使う部品。`common/`（`Result`・logger）・`constants/`・`enum/`・`functions/`（汎用の関数は `functions/common.py`） |
-| `db/` | Django のモデル（`models/`）・マイグレーション（git の管理外）・管理コマンド（`management/commands/`）・管理画面（`admin.py`） |
+| `db/` | Django のモデル（`models/`）・マイグレーション（Git の管理外）・管理コマンド（`management/commands/`）・管理画面（`admin.py`） |
 | `backends.py` | 管理画面のログインの backend |
 
 ### 構成の方針
 
-- パッケージ名は製品名の `myus`。Django の app の `label`（`myus`）とテーブル名は変えない
-- adapter は入ってくる側（`inbound/`）と出ていく側（`outbound/`）に分け、`outbound/` は出ていく先（`db/`・`payment/`）で分ける
-- usecase は schema（Pydantic）を受け取らない。adapter が schema を DTO に組み替えて渡す
+- パッケージ名は製品名の `myus`。Django の app の `label` の `myus` とテーブル名は変えない
+- adapter は入ってくる側の `inbound/` と出ていく側の `outbound/` に分け、`outbound/` は出ていく先の `db/`・`payment/`・`ai/` で分ける
+- usecase は Pydantic の schema を受け取らない。adapter が schema を DTO に組み替えて渡す
 - domain はドメインごとのディレクトリにし、Data・Interface・ルール・集約を同じ場所に置く
-- `index.py` のような中身のわからない名前や、標準ライブラリと同じ名前（`types`）は使わない。複数のドメイン・ファイルで共通に使う部品は `common.py` にする
-- 同じ層の中の import は相対パス、層をまたぐものは `myus.` から始まる絶対パス（[backend.md](backend.md) の「インポート」）
+- `index.py` のような中身のわからない名前や、`types` のような標準ライブラリと同じ名前は使わない。複数のドメイン・ファイルで共通に使う部品は `common.py` にする
+- 同じ層の中の import は相対パス、層をまたぐものは `myus.` から始まる絶対パスにする。詳しくは [backend.md](backend.md) の「インポート」
 
 usecase は interface にだけ依存し、実装は `injector` から取得する。Django ORM や Stripe の SDK は usecase から直接使わない。テストでは repository を fake に差し替える。
 
@@ -124,13 +129,13 @@ repository と usecase は例外を投げず、`Result[T, E]` を返す。
 ## リアルタイム通信・メディア配信
 
 - チャットのメッセージとスレッドは Django Channels の WebSocket で送受信する
-- 動画は変換前のまま保存し、worker（`encode_videos`・docker-compose の `myus_encoder`）が ffmpeg で HLS に変換して、video.js で再生する
-- オーディオは変換前のまま保存し、動画と同じ worker が ffmpeg で MP3 に変換して、音の大きさを測る
+- 動画は変換前のまま保存し、`encode_videos` の encoder が ffmpeg で HLS に変換して、video.js で再生する
+- オーディオは変換前のまま保存し、動画と同じ encoder が ffmpeg で MP3 に変換して、音の大きさを測る
 - ブログなどの本文は Tiptap で編集し、表示時に DOMPurify で無害化する
 
 ## 決済
 
-Stripe から届いたイベント（`PaymentEvent`）と、サブスクリプションの集約の履歴（`es_event`）を正とし、ほかのテーブルはそこから作る投影にする。イベントを流し直せば作り直せる。
+Stripe から届いたイベントの `PaymentEvent` と、サブスクリプションの集約の履歴の `es_event` を正とし、ほかのテーブルはそこから作る投影にする。イベントを流し直せば作り直せる。
 
 ```mermaid
 flowchart LR
@@ -149,22 +154,26 @@ flowchart LR
 | 対象 | 内容 |
 |---|---|
 | バックエンド | mypy（strict）・ruff・`manage.py check`・pytest（`.github/workflows/backend.yml`） |
-| フロントエンド | ESLint・tsc・Vitest・ビルド（`.github/workflows/frontend.yml`） |
+| フロントエンド | ESLint・tsc・Vitest・ビルド・main では S3 へのデプロイ（`.github/workflows/frontend.yml`） |
+| ワークフロー | actionlint・zizmor でワークフロー自体を検査する。`.github/workflows/github-actions.yml` |
+
+本番へのデプロイの `deploy.yml` と Terraform の `infra.yml` は [infrastructure.md](infrastructure.md) にある。
 
 ## ローカル開発
 
 ### バックエンド
 
+`myus/envs/` に `django.env`・`mysql.env`・`redis.env` を用意する。中身はリポジトリのルートの `envs/sample.env` を参考にする。マイグレーションは Git の管理外なので、最初に作ってから流す。
+
 ```bash
-# myus/envs/ に django.env・mysql.env・redis.env を用意する（envs/sample.env を参考にする）
 docker compose up -d --build
-docker compose exec myus_backend python manage.py migrate --settings config.settings.local
+docker compose exec myus_backend sh -c "python manage.py makemigrations myus --settings config.settings.local && python manage.py migrate --settings config.settings.local"
 # http://127.0.0.1:8000
 ```
 
-- `docker compose up -d` の1つで、BE・決済の worker・動画の encoder・MySQL・Redis が立ち上がる。止めるときは `docker compose down`
-- イメージ（`myus-local`）は BE だけがビルドし、worker・encoder は同じイメージを使う
-- コンテナの中の MySQL・Redis の接続先は、`docker-compose.yml` の `environment` で `mysql`・`myus_redis` に上書きする。`django.env` は Mac で直接動かすときの値（`127.0.0.1`）のまま
+- `docker compose up -d` の1つで、BE・決済の worker・動画とオーディオの encoder・有料チャットの期限の通知の notifier・MySQL・Redis が立ち上がる。止めるときは `docker compose down`
+- イメージ `myus-local` は BE だけがビルドし、worker・encoder・notifier も同じイメージを使う
+- コンテナの中の MySQL・Redis の接続先は、`docker-compose.yml` の `environment` で `mysql`・`myus_redis` に上書きする。`django.env` は Mac で直接動かすときの `127.0.0.1` のまま
 - Mac から docker の MySQL には `127.0.0.1:3356`、Redis には `127.0.0.1:6356` でつなぐ
 
 ### フロントエンド

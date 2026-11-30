@@ -46,6 +46,20 @@ class Profile(models.Model):
 
 [order.md](order.md) の「モデルの列」に従う。
 
+### テーブル名を繰り返さない
+
+列名の頭にテーブル名を付けない。
+
+```python
+# よい例
+class Product(models.Model):
+    type = models.CharField(...)
+
+# だめな例
+class Product(models.Model):
+    product_type = models.CharField(...)
+```
+
 ### 主キー
 
 `id` にする。外に見せる ID は `ulid` にする。
@@ -120,21 +134,9 @@ view_count = models.IntegerField()
 read = models.IntegerField()
 ```
 
-### テーブル名を繰り返さない
-
-```python
-# よい例
-class Product(models.Model):
-    type = models.CharField(...)
-
-# だめな例
-class Product(models.Model):
-    product_type = models.CharField(...)
-```
-
 ## 初期値
 
-作るときに必ず同じ値で始まるものだけ `default` を付ける。数の 0、最初の状態、まだ起きていない日時の印などで、作る人が決めるものには付けない。
+作るときに必ず同じ値で始まるものだけ `default` を付ける。数の 0、最初の状態、まだ起きていない日時の印などが当たる。作る人が決めるものには付けない。
 
 ```python
 # よい例
@@ -148,7 +150,7 @@ is_published = models.BooleanField(default=True)
 published_at = models.DateTimeField(default=timezone.now)
 ```
 
-既にある行に入れる値はマイグレーションに書く。あとから列を足すときだけ、作る人が決める列にも一時的に `default` を付けてよい。バックフィルのコマンドで本番まで値を入れたら、後の PR で `default` を消す。
+あとから列を足すときは、[backend.md](backend.md) の「モデルの列を足すとき」に従う。
 
 ## インデックス
 

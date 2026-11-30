@@ -2,6 +2,37 @@
 
 並び順には意味があるので、名前の a〜z の順にしない。項目や定義を足すときも末尾に足さず、決まりの位置に入れる。
 
+## 時間の流れがあるもの
+
+文言のキー・エラー・関数・docs の箇条など、時間の流れがあるものは起きる順に並べる。
+
+```json
+// よい例
+"publishedAtPast": "公開日時は今日より前の日付にできません",
+"publishedAtAfterPeriod": "公開日時は期間の終わりより前にしてください",
+"publishedAtPassed": "公開日時を過ぎたので、公開日時は変えられません"
+
+// だめな例
+"publishedAtPassed": "公開日時を過ぎたので、公開日時は変えられません",
+"publishedAtPast": "公開日時は今日より前の日付にできません"
+```
+
+## 同じ形は近くに
+
+同じ型・同じ意味のものは近くにまとめる。
+
+```typescript
+// よい例
+const [isUploading, setIsUploading] = useState<boolean>(false)
+const [isModal, setIsModal] = useState<boolean>(false)
+const [percent, setPercent] = useState<number>(0)
+
+// だめな例
+const [isUploading, setIsUploading] = useState<boolean>(false)
+const [percent, setPercent] = useState<number>(0)
+const [isModal, setIsModal] = useState<boolean>(false)
+```
+
 ## 型の項目
 
 Data・DTO・In・Out・FE の型の項目は、次の順に並べる。作るときの引数と、`const { title, content } = data` のように取り出すときも、元の型の定義の順にする。FE のコンポーネントの Props は対象外。
@@ -20,14 +51,14 @@ class ChatData:
     ulid: str
     title: str
     content: str
-    read: int
-    like: int
-    category_ulid: str
+    view_count: int
+    like_count: int
     is_published: bool
     published_at: datetime
     created_at: datetime
     updated_at: datetime
     channel: ChannelData
+    category: CategoryData
     hashtags: list[HashtagData]
 
 class CommentData:
@@ -49,7 +80,7 @@ class ChatData:
     channel: ChannelData
     created_at: datetime
     title: str
-    category_ulid: str
+    view_count: int
 ```
 
 ## モデルの列
@@ -89,25 +120,6 @@ class PaymentEvent(models.Model):
     created_at   = models.DateTimeField(auto_now_add=True)
 ```
 
-## hooks
-
-FE の hooks と useState の並びは [frontend.md](frontend.md) の「hooks の並び」と「useState」に従う。
-
-## 時間の流れがあるもの
-
-文言のキー・エラー・関数・docs の箇条など、時間の流れがあるものは起きる順に並べる。
-
-```json
-// よい例
-"publishedAtPast": "公開日時は今日より前の日付にできません",
-"publishedAtAfterPeriod": "公開日時は期間の終わりより前にしてください",
-"publishedAtPassed": "公開日時を過ぎたので、公開日時は変えられません"
-
-// だめな例
-"publishedAtPassed": "公開日時を過ぎたので、公開日時は変えられません",
-"publishedAtPast": "公開日時は今日より前の日付にできません"
-```
-
 ## 決まった並び
 
 - ユーザーのモデル: `User` → `UserProfile` → `UserMypage` → `UserCustom` → `UserNotification` → `UserPlan`
@@ -115,20 +127,5 @@ FE の hooks と useState の並びは [frontend.md](frontend.md) の「hooks �
 - 定義: 汎用のもの → 一覧 → 詳細。`lib/query/options.ts` などでは `user` を先頭に置く
 - 変換の関数: `convert` 系 → `marshal` 系 → それ以外
 - Interface と Repository のメソッド: `get_ids` → `bulk_get` → `bulk_save` → `bulk_delete` → 判定の `is_liked` など → `count` → 加算の `save_view_count` など
-- import: [backend.md](backend.md) と [frontend.md](frontend.md) の「インポート」に従う
-
-## 同じ形は近くに
-
-同じ型・同じ意味のものは近くにまとめる。
-
-```typescript
-// よい例
-const [isUploading, setIsUploading] = useState<boolean>(false)
-const [isModal, setIsModal] = useState<boolean>(false)
-const [percent, setPercent] = useState<number>(0)
-
-// だめな例
-const [isUploading, setIsUploading] = useState<boolean>(false)
-const [percent, setPercent] = useState<number>(0)
-const [isModal, setIsModal] = useState<boolean>(false)
-```
+- import: [backend.md](backend.md) の「インポート」と [frontend.md](frontend.md) の「インポート順序」に従う
+- FE の hooks と useState: [frontend.md](frontend.md) の「hooks の並び」「hooks の前後の変数」「useState」に従う
