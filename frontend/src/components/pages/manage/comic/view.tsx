@@ -41,10 +41,8 @@ export default function ManageComics(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
-  const [isModal, setIsModal] = useState<boolean>(false)
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
 
-  const handleModal = () => setIsModal(!isModal)
   const handleEdit = (comic: Comic) => router.push(`/manage/comic/${comic.ulid}`)
 
   const handleCreate = () => router.push('/manage/comic/create')
@@ -54,18 +52,19 @@ export default function ManageComics(props: Props): React.JSX.Element {
 
   const handleDeleteSubmit = async () => {
     const ulids = Array.from(selectedKeys)
-    if (ulids.length === 0) return
+    if (ulids.length === 0) return false
 
     handleLoading(true)
     const ret = await deleteManageComics(ulids)
-    handleLoading(false)
     if (ret.isErr()) {
+      handleLoading(false)
       handleToast(errorMessage(ret.error, FetchError.Delete), true)
-      return
+      return false
     }
-    setSelectedKeys(new Set())
-    handleModal()
     await queryClient.invalidateQueries({ queryKey: queryKeys.manageComicAll })
+    setSelectedKeys(new Set())
+    handleLoading(false)
+    return true
   }
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
@@ -153,7 +152,7 @@ export default function ManageComics(props: Props): React.JSX.Element {
   ]
 
   const button = (
-    <ManageHeader count={selectedKeys.size} ulid={channelUlid} options={channelOptions} onModal={handleModal} onChange={handleChannel}>
+    <ManageHeader count={selectedKeys.size} ulid={channelUlid} options={channelOptions} loading={loading} onDelete={handleDeleteSubmit} onChange={handleChannel}>
       <Button color="green" size="s" name={t('manage.button.new')} onClick={handleCreate} />
     </ManageHeader>
   )
@@ -164,7 +163,6 @@ export default function ManageComics(props: Props): React.JSX.Element {
         table={{ datas: items, columns, rowKey: (c) => c.ulid }}
         selection={{ keys: selectedKeys, onChange: setSelectedKeys }}
         pagination={{ current: currentPage, total: totalPages, onChange: handlePage }}
-        deletion={{ open: isModal, loading, onClose: handleModal, onAction: handleDeleteSubmit }}
       />
     </Main>
   )

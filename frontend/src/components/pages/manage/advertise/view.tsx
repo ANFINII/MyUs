@@ -41,10 +41,8 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
-  const [isModal, setIsModal] = useState<boolean>(false)
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
 
-  const handleModal = () => setIsModal(!isModal)
   const handleEdit = (advertise: Advertise) => router.push(`/manage/advertise/${advertise.ulid}`)
   const handleCreate = () => router.push('/manage/advertise/create')
 
@@ -69,18 +67,19 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
 
   const handleDeleteSubmit = async () => {
     const ulids = Array.from(selectedKeys)
-    if (ulids.length === 0) return
+    if (ulids.length === 0) return false
 
     handleLoading(true)
     const ret = await deleteManageAds(ulids)
-    handleLoading(false)
     if (ret.isErr()) {
+      handleLoading(false)
       handleToast(errorMessage(ret.error, FetchError.Delete), true)
-      return
+      return false
     }
-    setSelectedKeys(new Set())
-    handleModal()
     await queryClient.invalidateQueries({ queryKey: queryKeys.manageAdAll })
+    setSelectedKeys(new Set())
+    handleLoading(false)
+    return true
   }
 
   const columns: Column<Advertise>[] = [
@@ -182,7 +181,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
   ]
 
   const button = (
-    <ManageHeader count={selectedKeys.size} onModal={handleModal}>
+    <ManageHeader count={selectedKeys.size} loading={loading} onDelete={handleDeleteSubmit}>
       <Button color="green" size="s" name={t('manage.button.new')} onClick={handleCreate} />
     </ManageHeader>
   )
@@ -193,7 +192,6 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
         table={{ datas: items, columns, rowKey: (a) => a.ulid }}
         selection={{ keys: selectedKeys, onChange: setSelectedKeys }}
         pagination={{ current: currentPage, total: totalPages, onChange: handlePage }}
-        deletion={{ open: isModal, loading, onClose: handleModal, onAction: handleDeleteSubmit }}
       />
     </Main>
   )

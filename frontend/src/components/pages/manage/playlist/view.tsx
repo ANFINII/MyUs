@@ -40,13 +40,11 @@ export default function Playlists(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const [isModal, setIsModal] = useState<boolean>(false)
-  const [isDeleteModal, setIsDeleteModal] = useState<boolean>(false)
   const [isPublished, setIsPublished] = useState<boolean>(false)
   const [title, setTitle] = useState<string>('')
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
 
   const handleModal = () => setIsModal(!isModal)
-  const handleDeleteModal = () => setIsDeleteModal(!isDeleteModal)
   const handleEdit = (ulid: string) => router.push(`/manage/playlist/${ulid}`)
   const handlePublish = (e: ChangeEvent<HTMLInputElement>) => setIsPublished(e.target.checked)
   const handleTitle = (e: ChangeEvent<HTMLInputElement>) => setTitle(e.target.value)
@@ -61,19 +59,20 @@ export default function Playlists(props: Props): React.JSX.Element {
 
   const handleDeleteSubmit = async () => {
     const ulids = Array.from(selectedKeys)
-    if (ulids.length === 0) return
+    if (ulids.length === 0) return false
 
     handleLoading(true)
     const rets = await Promise.all(ulids.map((ulid) => deletePlaylist(ulid)))
-    handleLoading(false)
     const ret = rets.find((r) => r.isErr())
     if (ret?.isErr()) {
+      handleLoading(false)
       handleToast(errorMessage(ret.error, FetchError.Delete), true)
-      return
+      return false
     }
-    setSelectedKeys(new Set())
-    handleDeleteModal()
     await queryClient.invalidateQueries({ queryKey: queryKeys.mediaPlaylists })
+    setSelectedKeys(new Set())
+    handleLoading(false)
+    return true
   }
 
   const columns: Column<Playlist>[] = [
@@ -148,7 +147,7 @@ export default function Playlists(props: Props): React.JSX.Element {
   ]
 
   const button = (
-    <ManageHeader count={selectedKeys.size} onModal={handleDeleteModal}>
+    <ManageHeader count={selectedKeys.size} loading={loading} onDelete={handleDeleteSubmit}>
       <Button name={t('manage.button.new')} color="green" size="s" onClick={handleModal} />
     </ManageHeader>
   )
@@ -158,7 +157,6 @@ export default function Playlists(props: Props): React.JSX.Element {
       <ManageTable
         table={{ datas: items, columns, rowKey: (p) => p.ulid }}
         selection={{ keys: selectedKeys, onChange: setSelectedKeys }}
-        deletion={{ open: isDeleteModal, loading, onClose: handleDeleteModal, onAction: handleDeleteSubmit }}
       />
       <Modal
         open={isModal}

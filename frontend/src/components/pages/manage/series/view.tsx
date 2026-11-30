@@ -43,7 +43,6 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const [isModal, setIsModal] = useState<boolean>(false)
-  const [isDeleteModal, setIsDeleteModal] = useState<boolean>(false)
   const [mediaType, setMediaType] = useState<MediaType>(MediaType.Video)
   const [title, setTitle] = useState<string>('')
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
@@ -51,7 +50,6 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
 
   const handleModal = () => setIsModal(!isModal)
-  const handleDeleteModal = () => setIsDeleteModal(!isDeleteModal)
   const handleEdit = (ulid: string) => router.push(`/manage/series/${ulid}`)
   const handleChannel = (e: ChangeEvent<HTMLSelectElement>) => router.push({ pathname: router.pathname, query: { channel: e.target.value } })
   const handleMediaType = (e: ChangeEvent<HTMLSelectElement>) => setMediaType(Object.values(MediaType).find((type) => type === e.target.value) ?? MediaType.Video)
@@ -67,19 +65,20 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
 
   const handleDeleteSubmit = async () => {
     const ulids = Array.from(selectedKeys)
-    if (ulids.length === 0) return
+    if (ulids.length === 0) return false
 
     handleLoading(true)
     const rets = await Promise.all(ulids.map((ulid) => deleteManageSeries(ulid)))
-    handleLoading(false)
     const ret = rets.find((r) => r.isErr())
     if (ret?.isErr()) {
+      handleLoading(false)
       handleToast(errorMessage(ret.error, FetchError.Delete), true)
-      return
+      return false
     }
-    setSelectedKeys(new Set())
-    handleDeleteModal()
     await queryClient.invalidateQueries({ queryKey: queryKeys.manageSeriesAll })
+    setSelectedKeys(new Set())
+    handleLoading(false)
+    return true
   }
 
   const columns: Column<Series>[] = [
@@ -136,7 +135,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
   ]
 
   const button = (
-    <ManageHeader count={selectedKeys.size} ulid={channel} options={channelOptions} onModal={handleDeleteModal} onChange={handleChannel}>
+    <ManageHeader count={selectedKeys.size} ulid={channel} options={channelOptions} loading={loading} onDelete={handleDeleteSubmit} onChange={handleChannel}>
       <Button color="green" size="s" name={t('manage.button.new')} onClick={handleModal} />
     </ManageHeader>
   )
@@ -146,7 +145,6 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
       <ManageTable
         table={{ datas: data.items, columns, rowKey: (s) => s.ulid }}
         selection={{ keys: selectedKeys, onChange: setSelectedKeys }}
-        deletion={{ open: isDeleteModal, loading, onClose: handleDeleteModal, onAction: handleDeleteSubmit }}
       />
       <Modal
         open={isModal}
