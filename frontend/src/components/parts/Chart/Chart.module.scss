@@ -1,0 +1,57 @@
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+
+  .body {
+    display: flex;
+    gap: 8px;
+    height: 240px;
+  }
+
+  .ticks {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    min-width: 40px;
+    margin: -8px 0;
+    font-size: 11px;
+    line-height: 16px;
+    color: rgb(130, 130, 130);
+  }
+
+  .plot {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .grid {
+    stroke: rgb(235, 235, 235);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .area {
+    fill: rgba(50, 110, 200, 0.1);
+  }
+
+  .line {
+    fill: none;
+    stroke: rgb(50, 110, 200);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .labels {
+    display: flex;
+    justify-content: space-between;
+    padding-left: 48px;
+    font-size: 11px;
+    color: rgb(130, 130, 130);
+  }
+}

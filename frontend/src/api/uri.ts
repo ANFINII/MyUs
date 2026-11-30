@@ -145,6 +145,8 @@ export const apiManageRelationChild = (mediaType: string, ulid: string, childTyp
 export const apiManageAds = base + '/manage/advertise'
 export const apiManageAd = (ulid: string) => base + `/manage/advertise/${ulid}`
 
+export const apiManageAnalytics = base + '/manage/analytics'
+
 export const apiAdGlobal = base + '/advertise/global'
 export const apiAdUser = (ulid: string) => base + `/advertise/user/${ulid}`
 export const apiAdRead = (ulid: string) => base + `/advertise/${ulid}/read`

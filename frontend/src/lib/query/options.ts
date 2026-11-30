@@ -2,6 +2,7 @@ import { queryOptions } from '@tanstack/react-query'
 import { toQuery } from 'lib/query/client'
 import { queryKeys } from 'lib/query/keys'
 import { AdvertisePriceParams, AdvertiseSearchParams } from 'types/internal/advertise'
+import { AnalyticsParams } from 'types/internal/analytics'
 import { SearchParams } from 'types/internal/media/output'
 import { getGlobalAds } from 'api/internal/advertise'
 import { getPasswordResetVerify, getSignupVerify } from 'api/internal/auth'
@@ -10,6 +11,7 @@ import { getChannels, getSubscribeChannels } from 'api/internal/channel'
 import {
   getManageAd,
   getManageAds,
+  getManageAnalytics,
   getManageBlog,
   getManageBlogs,
   getManageChat,
@@ -124,3 +126,5 @@ export const manageSeriesListQuery = (channelUlid: string) =>
 export const manageSeriesQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageSeries(ulid), queryFn: () => toQuery(getManageSeries(ulid)), refetchOnMount: false })
 export const manageAdQuery = (ulid: string) =>
   queryOptions({ queryKey: queryKeys.manageAd(ulid), queryFn: () => toQuery(getManageAd(ulid)), refetchOnMount: false })
+export const manageAnalyticsQuery = (params: AnalyticsParams) =>
+  queryOptions({ queryKey: queryKeys.manageAnalytics(params), queryFn: () => toQuery(getManageAnalytics(params)), refetchOnMount: false })

@@ -1,7 +1,8 @@
 import { ParsedUrlQuery } from 'querystring'
+import { AnalyticsParams } from 'types/internal/analytics'
 import { Channel } from 'types/internal/channel'
 import { MediaHome } from 'types/internal/media/output'
-import { MediaSort } from 'utils/constants/enum'
+import { AnalyticsPeriod, MediaSort, MediaType } from 'utils/constants/enum'
 
 export const PAGE_SIZE = 50
 export const MEDIA_TITLE_MAX = 100
@@ -28,6 +29,12 @@ export const pageParams = (query: ParsedUrlQuery): { search?: string; limit: num
 export const mediaParams = (query: ParsedUrlQuery): { search?: string; sort: MediaSort; limit: number; offset: number; page: number } => {
   const sort = MEDIA_SORTS.find((value) => value === query.sort) ?? MediaSort.Latest
   return { ...pageParams(query), sort }
+}
+
+export const analyticsParams = (query: ParsedUrlQuery): AnalyticsParams => {
+  const period = Object.values(AnalyticsPeriod).find((value) => value === query.period) ?? AnalyticsPeriod.Month
+  const mediaType = Object.values(MediaType).find((value) => value === query.mediaType)
+  return { period, mediaType }
 }
 
 export const capitalize = (str: string): string => {

@@ -201,6 +201,24 @@ export enum MediaType {
   Chat = 'Chat',
 }
 
+export enum AnalyticsPeriod {
+  Week = '7',
+  Month = '28',
+  Quarter = '90',
+  Year = '365',
+}
+
+export enum AnalyticsMetric {
+  View = 'View',
+  Like = 'Like',
+  Unlike = 'Unlike',
+  Comment = 'Comment',
+  Subscribe = 'Subscribe',
+  Unsubscribe = 'Unsubscribe',
+  Follow = 'Follow',
+  Unfollow = 'Unfollow',
+}
+
 export enum MediaSort {
   Latest = 'Latest',
   Recommend = 'Recommend',
