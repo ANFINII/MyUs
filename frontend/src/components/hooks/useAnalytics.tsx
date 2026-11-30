@@ -13,6 +13,7 @@ interface OutProps {
   formatCount: (value: number) => string
   countCards: (series: AnalyticsSeries[]) => AnalyticsCard[]
   gainedLostCards: (series: AnalyticsSeries[]) => AnalyticsCard[]
+  userpageCard: (userpage: AnalyticsSeries) => AnalyticsCard
   earningCard: (earning: AnalyticsEarning) => AnalyticsCard
 }
 
@@ -64,11 +65,13 @@ export function useAnalytics(): OutProps {
     gainedLostCard('follower', t('manage.analytics.follower'), counts(series, AnalyticsMetric.Follow), counts(series, AnalyticsMetric.Unfollow)),
   ]
 
+  const userpageCard = (userpage: AnalyticsSeries): AnalyticsCard => countCard('userpage', t('manage.analytics.userpage'), userpage.counts, userpage.previousTotal)
+
   const earningCard = (earning: AnalyticsEarning): AnalyticsCard => {
     const formatEarning = (value: number) => formatPrice(value, earning.currency, i18n.language)
     const total = sum(earning.counts)
     return { key: 'earning', label: t('manage.analytics.earning'), total: formatEarning(total), ...rateNote(total, earning.previousTotal), values: earning.counts, formatValue: formatEarning }
   }
 
-  return { periodItems, formatCount, countCards, gainedLostCards, earningCard }
+  return { periodItems, formatCount, countCards, gainedLostCards, userpageCard, earningCard }
 }

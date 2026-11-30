@@ -11,6 +11,7 @@ import Link from 'components/parts/Link'
 import Tabs from 'components/parts/Tabs'
 import PlanHint from 'components/widgets/PlanHint'
 import style from '../Analytics.module.scss'
+import AnalyticsSources from '../Sources'
 import AnalyticsSummary from '../Summary'
 
 interface Props {
@@ -67,6 +68,8 @@ export default function ManageAnalyticsMedia(props: Props): React.JSX.Element {
         </div>
 
         <AnalyticsSummary cards={cards} countedFrom={data.countedFrom} />
+
+        <AnalyticsSources sources={data.sources} />
       </div>
     </Main>
   )
