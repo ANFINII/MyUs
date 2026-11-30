@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
-import { Advertise, AdvertiseUpdateIn } from 'types/internal/advertise'
-import { Money } from 'types/internal/payment'
+import { AdvertiseOut, AdvertiseUpdateIn } from 'types/internal/advertise'
+import { MoneyOut } from 'types/internal/payment'
 import { putManageAd } from 'api/internal/manage/update'
 import { getPaymentAdPrice, postPaymentAdCancel, postPaymentAdCheckout } from 'api/internal/payment'
 import { AdFormat, AdStatus, AdType, Fetch, FetchError, Region } from 'utils/constants/enum'
@@ -31,7 +31,7 @@ import RegionSelect from '../RegionSelect'
 import TypeSelect from '../TypeSelect'
 
 interface Props {
-  data: Advertise
+  data: AdvertiseOut
 }
 
 export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
@@ -47,7 +47,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const [isVideoLong, setIsVideoLong] = useState<boolean>(false)
   const [isModal, setIsModal] = useState<boolean>(false)
   const [estimateFormat, setEstimateFormat] = useState<AdFormat>(format)
-  const [estimate, setEstimate] = useState<Money>(price)
+  const [estimate, setEstimate] = useState<MoneyOut>(price)
   const [values, setValues] = useState<AdvertiseUpdateIn>({ title, url, content, isPublished, regions, endsOn })
 
   const isAll = type === AdType.All

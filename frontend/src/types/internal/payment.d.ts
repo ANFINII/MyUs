@@ -1,13 +1,13 @@
 import { Currency, Locale } from 'utils/constants/enum'
 
-export interface Money {
+export interface MoneyOut {
   amount: number
   currency: Currency
 }
 
-export interface Product {
+export interface ProductOut {
   ulid: string
-  price: Money
+  price: MoneyOut
 }
 
 export interface PaymentSubscriptionOut {
@@ -18,7 +18,7 @@ export interface PaymentSubscriptionOut {
 
 export interface PaymentPlanOut {
   name: string
-  price: Money
+  price: MoneyOut
 }
 
 export interface PaymentCheckoutIn {
@@ -36,7 +36,7 @@ export interface PaymentProductCheckoutIn {
 }
 
 export interface PaymentMembershipOut {
-  price?: Money
+  price?: MoneyOut
   isClosed: boolean
   isMember: boolean
   isCanceled: boolean
@@ -67,7 +67,7 @@ export interface PaymentAdvertiseCancelIn {
 }
 
 export interface PaymentAdvertiseCancelOut {
-  refund: Money
+  refund: MoneyOut
 }
 
 export interface PaymentChangeIn {

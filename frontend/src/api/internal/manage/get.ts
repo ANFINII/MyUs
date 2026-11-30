@@ -1,6 +1,6 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { Advertise, AdvertiseList, AdvertiseSearchParams } from 'types/internal/advertise'
+import { AdvertiseOut, AdvertiseListOut, AdvertiseSearchParams } from 'types/internal/advertise'
 import { AnalyticsMediaOut, AnalyticsOut, AnalyticsParams } from 'types/internal/analytics'
 import { VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut } from 'types/internal/media/output'
 import { SearchParams, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut } from 'types/internal/media/output'
@@ -73,11 +73,11 @@ export const getManageChat = async (ulid: string): Promise<ApiOut<ChatOut>> => {
   return await apiOut(apiClient('json').get(apiManageChat(ulid)))
 }
 
-export const getManageAds = async (params: AdvertiseSearchParams): Promise<ApiOut<AdvertiseList>> => {
+export const getManageAds = async (params: AdvertiseSearchParams): Promise<ApiOut<AdvertiseListOut>> => {
   return await apiOut(apiClient('json').get(apiManageAds, { params }))
 }
 
-export const getManageAd = async (ulid: string): Promise<ApiOut<Advertise>> => {
+export const getManageAd = async (ulid: string): Promise<ApiOut<AdvertiseOut>> => {
   return await apiOut(apiClient('json').get(apiManageAd(ulid)))
 }
 

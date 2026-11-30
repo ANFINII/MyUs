@@ -1,15 +1,15 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { ErrorOut } from 'types/internal/common'
-import { PlaylistCreateOut, PlaylistDetailOut, PlaylistIn, PlaylistList, PlaylistAudioIn, PlaylistUpdateIn } from 'types/internal/playlist'
+import { PlaylistCreateOut, PlaylistDetailOut, PlaylistIn, PlaylistListOut, PlaylistAudioIn, PlaylistUpdateIn } from 'types/internal/playlist'
 import { apiPlaylist, apiPlaylistAudio, apiPlaylistAudioDelete, apiPlaylists, apiUserPlaylists } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
-export const getPlaylists = async (): Promise<ApiOut<PlaylistList>> => {
+export const getPlaylists = async (): Promise<ApiOut<PlaylistListOut>> => {
   return await apiOut(apiClient('json').get(apiPlaylists))
 }
 
-export const getUserPlaylists = async (userUlid: string): Promise<ApiOut<PlaylistList>> => {
+export const getUserPlaylists = async (userUlid: string): Promise<ApiOut<PlaylistListOut>> => {
   return await apiOut(apiClient('json').get(apiUserPlaylists(userUlid)))
 }
 

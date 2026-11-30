@@ -5,7 +5,7 @@ import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { ChannelOut } from 'types/internal/channel'
 import { Option } from 'types/internal/common'
-import { Series, SeriesList } from 'types/internal/series'
+import { SeriesOut, SeriesListOut } from 'types/internal/series'
 import { deleteManageSeries, postManageSeries } from 'api/internal/manage/series'
 import { FetchError, MediaType } from 'utils/constants/enum'
 import { toDate } from 'utils/functions/datetime'
@@ -29,7 +29,7 @@ const mediaTypeOptions: Option[] = Object.values(MediaType).map((type) => ({ lab
 
 interface Props {
   channels: ChannelOut[]
-  data: SeriesList
+  data: SeriesListOut
   channel: string
 }
 
@@ -81,7 +81,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
     return true
   }
 
-  const columns: Column<Series>[] = [
+  const columns: Column<SeriesOut>[] = [
     {
       key: 'title',
       header: t('manage.table.title'),

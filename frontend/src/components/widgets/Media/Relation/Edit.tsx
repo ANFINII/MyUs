@@ -1,7 +1,7 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
-import { RelationItem } from 'types/internal/relation'
+import { RelationItemOut } from 'types/internal/relation'
 import { putManageRelation } from 'api/internal/manage/relation'
 import { getHome } from 'api/internal/media/list'
 import { Fetch, FetchError } from 'utils/constants/enum'
@@ -18,8 +18,8 @@ const RELATION_PARENT_MAX_COUNT = 10
 interface Props {
   mediaType: string
   mediaUlid: string
-  parents: RelationItem[]
-  onSave: (parents: RelationItem[]) => void
+  parents: RelationItemOut[]
+  onSave: (parents: RelationItemOut[]) => void
   onCancel: () => void
 }
 
@@ -31,15 +31,15 @@ export default function MediaRelationEdit(props: Props): React.JSX.Element {
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [isSearching, setIsSearching] = useState<boolean>(false)
   const [search, setSearch] = useState<string>('')
-  const [editParents, setEditParents] = useState<RelationItem[]>([...parents])
-  const [candidates, setCandidates] = useState<RelationItem[]>([])
+  const [editParents, setEditParents] = useState<RelationItemOut[]>([...parents])
+  const [candidates, setCandidates] = useState<RelationItemOut[]>([])
 
   const isLimit = editParents.length >= RELATION_PARENT_MAX_COUNT
   const editUlids = new Set(editParents.map((p) => p.ulid))
   const filteredCandidates = candidates.filter((c) => c.ulid !== mediaUlid && !editUlids.has(c.ulid))
 
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setSearch(e.target.value)
-  const handleAdd = (item: RelationItem) => setEditParents([...editParents, item])
+  const handleAdd = (item: RelationItemOut) => setEditParents([...editParents, item])
   const handleDelete = (ulid: string) => setEditParents(editParents.filter((p) => p.ulid !== ulid))
 
   const handleSearch = async () => {

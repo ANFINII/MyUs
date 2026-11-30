@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
-import { RelationChildren, RelationItem } from 'types/internal/relation'
+import { RelationChildrenOut, RelationItemOut } from 'types/internal/relation'
 import { deleteManageRelationChild } from 'api/internal/manage/relation'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
@@ -18,7 +18,7 @@ import Empty from 'components/widgets/Status/Empty'
 import style from './Relation.module.scss'
 
 interface Props {
-  data: RelationChildren
+  data: RelationChildrenOut
 }
 
 export default function MediaRelationChildren(props: Props): React.JSX.Element {
@@ -34,14 +34,14 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
 
   const handleRemove = () => setIsRemove(!isRemove)
 
-  const handleDelete = (item: RelationItem) => async () => {
+  const handleDelete = (item: RelationItemOut) => async () => {
     const ret = await deleteManageRelationChild(parent.mediaType, parent.ulid, item.mediaType, item.ulid)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Delete), true)
       return
     }
     const keep = <T extends { ulid: string }>(list: T[]): T[] => list.filter((m) => m.ulid !== item.ulid)
-    queryClient.setQueryData<RelationChildren>(queryKeys.mediaRelationChildren(parent.mediaType, parent.ulid), (prev) => {
+    queryClient.setQueryData<RelationChildrenOut>(queryKeys.mediaRelationChildren(parent.mediaType, parent.ulid), (prev) => {
       if (!prev) return prev
       const { videos, audios, blogs, comics, pictures, chats } = prev.children
       return { ...prev, children: { videos: keep(videos), audios: keep(audios), blogs: keep(blogs), comics: keep(comics), pictures: keep(pictures), chats: keep(chats) } }

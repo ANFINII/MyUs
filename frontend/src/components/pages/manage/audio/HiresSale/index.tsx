@@ -5,7 +5,7 @@ import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { HiresIn } from 'types/internal/media/input'
 import { HiresOut } from 'types/internal/media/output'
-import { PaymentSellerOut, Product } from 'types/internal/payment'
+import { PaymentSellerOut, ProductOut } from 'types/internal/payment'
 import { deleteManageHires } from 'api/internal/manage/delete'
 import { putManageHires } from 'api/internal/manage/update'
 import { Fetch, FetchError } from 'utils/constants/enum'
@@ -26,7 +26,7 @@ interface Props {
   ulid: string
   seller: PaymentSellerOut
   hires?: HiresOut
-  product?: Product
+  product?: ProductOut
 }
 
 export default function HiresSale(props: Props): React.JSX.Element {

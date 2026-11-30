@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
-import { Playlist, PlaylistList } from 'types/internal/playlist'
+import { PlaylistOut, PlaylistListOut } from 'types/internal/playlist'
 import { deletePlaylist, postPlaylist } from 'api/internal/playlist'
 import { FetchError } from 'utils/constants/enum'
 import { toDate } from 'utils/functions/datetime'
@@ -26,7 +26,7 @@ import ManageHeader from '../_container/Header'
 import ManageTable from '../_container/Table'
 
 interface Props {
-  data: PlaylistList
+  data: PlaylistListOut
 }
 
 export default function Playlists(props: Props): React.JSX.Element {
@@ -75,7 +75,7 @@ export default function Playlists(props: Props): React.JSX.Element {
     return true
   }
 
-  const columns: Column<Playlist>[] = [
+  const columns: Column<PlaylistOut>[] = [
     {
       key: 'thumbnail',
       header: t('manage.table.thumbnail'),

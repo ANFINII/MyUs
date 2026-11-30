@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Money } from 'types/internal/payment'
+import { MoneyOut } from 'types/internal/payment'
 import { AdFormat } from 'utils/constants/enum'
 import { formatPrice } from 'utils/functions/price'
 import style from './PriceSummary.module.scss'
@@ -13,8 +13,8 @@ interface Props {
   weeks: number
   format: AdFormat
   totalLabel: string
-  total: Money
-  weekly?: Money
+  total: MoneyOut
+  weekly?: MoneyOut
   rate?: number
   notes: string[]
 }

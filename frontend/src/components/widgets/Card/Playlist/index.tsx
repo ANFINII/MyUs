@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next'
-import { Playlist } from 'types/internal/playlist'
+import { PlaylistOut } from 'types/internal/playlist'
 import IconPlaylist from 'components/parts/Icon/Playlist'
 import CollectionCard from 'components/widgets/Card/Collection'
 
 interface Props {
-  item: Playlist
+  item: PlaylistOut
 }
 
 export default function PlaylistCard(props: Props): React.JSX.Element {

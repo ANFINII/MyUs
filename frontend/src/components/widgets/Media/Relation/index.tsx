@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from 'lib/query/keys'
 import { relationQuery } from 'lib/query/options'
-import { Relation, RelationItem } from 'types/internal/relation'
+import { RelationOut, RelationItemOut } from 'types/internal/relation'
 import { MediaPath } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
 import { capitalize } from 'utils/functions/common'
@@ -33,8 +33,8 @@ export default function MediaRelation(props: Props): React.JSX.Element {
   const handleEdit = () => setIsEdit(true)
   const handleCancel = () => setIsEdit(false)
 
-  const handleSave = (saved: RelationItem[]) => {
-    queryClient.setQueryData<Relation>(queryKeys.mediaRelation(mediaType, mediaUlid), (prev) => prev && { ...prev, parents: saved })
+  const handleSave = (saved: RelationItemOut[]) => {
+    queryClient.setQueryData<RelationOut>(queryKeys.mediaRelation(mediaType, mediaUlid), (prev) => prev && { ...prev, parents: saved })
     setIsEdit(false)
   }
 

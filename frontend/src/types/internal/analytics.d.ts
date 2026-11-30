@@ -5,7 +5,7 @@ export interface AnalyticsParams {
   mediaType?: MediaType
 }
 
-export interface AnalyticsSeries {
+export interface AnalyticsSeriesOut {
   metric: AnalyticsMetric
   previousTotal: number
   counts: number[]
@@ -16,13 +16,13 @@ export interface AnalyticsSourceCount {
   count: number
 }
 
-export interface AnalyticsEarning {
+export interface AnalyticsEarningOut {
   currency: Currency
   previousTotal: number
   counts: number[]
 }
 
-export interface AnalyticsWork {
+export interface AnalyticsWorkOut {
   ulid: string
   mediaType: MediaType
   title: string
@@ -34,11 +34,11 @@ export interface AnalyticsWork {
 export interface AnalyticsOut {
   countedFrom: Date
   countedTo: Date
-  userpage: AnalyticsSeries
-  series: AnalyticsSeries[]
+  userpage: AnalyticsSeriesOut
+  series: AnalyticsSeriesOut[]
   sources: AnalyticsSourceCount[]
-  works: AnalyticsWork[]
-  earning?: AnalyticsEarning
+  works: AnalyticsWorkOut[]
+  earning?: AnalyticsEarningOut
 }
 
 export interface AnalyticsMediaOut {
@@ -51,7 +51,7 @@ export interface AnalyticsMediaOut {
   publishedAt: Date
   countedFrom: Date
   countedTo: Date
-  series: AnalyticsSeries[]
+  series: AnalyticsSeriesOut[]
   sources: AnalyticsSourceCount[]
 }
 

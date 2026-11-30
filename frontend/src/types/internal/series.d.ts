@@ -12,7 +12,7 @@ export interface SeriesUpdateIn {
   mediaUlids: string[]
 }
 
-export interface Series {
+export interface SeriesOut {
   ulid: string
   title: string
   mediaType: MediaType
@@ -21,11 +21,11 @@ export interface Series {
   updatedAt: Date
 }
 
-export interface SeriesList {
-  items: Series[]
+export interface SeriesListOut {
+  items: SeriesOut[]
 }
 
-export interface SeriesItem {
+export interface SeriesItemOut {
   ulid: string
   title: string
   image: string
@@ -34,13 +34,13 @@ export interface SeriesItem {
   publishedAt: Date
 }
 
-export interface SeriesDetail {
+export interface SeriesDetailOut {
   ulid: string
   title: string
   mediaType: MediaType
   channel: ChannelOut
-  items: SeriesItem[]
-  candidates: SeriesItem[]
+  items: SeriesItemOut[]
+  candidates: SeriesItemOut[]
 }
 
 export interface SeriesCreateOut {

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { AnalyticsCard, AnalyticsEarning, AnalyticsSeries } from 'types/internal/analytics'
+import { AnalyticsCard, AnalyticsEarningOut, AnalyticsSeriesOut } from 'types/internal/analytics'
 import { AnalyticsMetric, AnalyticsPeriod } from 'utils/constants/enum'
 import { formatTime } from 'utils/functions/datetime'
 import { formatPrice } from 'utils/functions/price'
@@ -12,11 +12,11 @@ interface PeriodItem {
 interface OutProps {
   periodItems: PeriodItem[]
   formatCount: (value: number) => string
-  countCards: (series: AnalyticsSeries[]) => AnalyticsCard[]
-  watchCards: (series: AnalyticsSeries[]) => AnalyticsCard[]
-  gainedLostCards: (series: AnalyticsSeries[]) => AnalyticsCard[]
-  userpageCard: (userpage: AnalyticsSeries) => AnalyticsCard
-  earningCard: (earning: AnalyticsEarning) => AnalyticsCard
+  countCards: (series: AnalyticsSeriesOut[]) => AnalyticsCard[]
+  watchCards: (series: AnalyticsSeriesOut[]) => AnalyticsCard[]
+  gainedLostCards: (series: AnalyticsSeriesOut[]) => AnalyticsCard[]
+  userpageCard: (userpage: AnalyticsSeriesOut) => AnalyticsCard
+  earningCard: (earning: AnalyticsEarningOut) => AnalyticsCard
 }
 
 const sum = (values: number[]): number => values.reduce((a, b) => a + b, 0)
@@ -36,15 +36,15 @@ export function useAnalytics(): OutProps {
     return { note: t('manage.analytics.rate', { rate: `${rate >= 0 ? '+' : ''}${rate}%` }), isUp: rate >= 0 }
   }
 
-  const seriesOf = (series: AnalyticsSeries[], metric: AnalyticsMetric) => series.find((s) => s.metric === metric)
-  const counts = (series: AnalyticsSeries[], metric: AnalyticsMetric) => seriesOf(series, metric)?.counts ?? []
-  const previous = (series: AnalyticsSeries[], metric: AnalyticsMetric) => seriesOf(series, metric)?.previousTotal ?? 0
+  const seriesOf = (series: AnalyticsSeriesOut[], metric: AnalyticsMetric) => series.find((s) => s.metric === metric)
+  const counts = (series: AnalyticsSeriesOut[], metric: AnalyticsMetric) => seriesOf(series, metric)?.counts ?? []
+  const previous = (series: AnalyticsSeriesOut[], metric: AnalyticsMetric) => seriesOf(series, metric)?.previousTotal ?? 0
 
   const countCard = (key: string, label: string, values: number[], previousTotal: number): AnalyticsCard => {
     return { key, label, total: formatCount(sum(values)), ...rateNote(sum(values), previousTotal), values, formatValue: formatCount }
   }
 
-  const countCards = (series: AnalyticsSeries[]): AnalyticsCard[] => [
+  const countCards = (series: AnalyticsSeriesOut[]): AnalyticsCard[] => [
     countCard('view', t('manage.table.view'), counts(series, AnalyticsMetric.View), previous(series, AnalyticsMetric.View)),
     countCard(
       'like',
@@ -57,7 +57,7 @@ export function useAnalytics(): OutProps {
 
   const formatHours = (seconds: number): string => t('manage.analytics.hours', { hours: (seconds / 3600).toLocaleString(i18n.language, { maximumFractionDigits: 1 }) })
 
-  const watchCards = (series: AnalyticsSeries[]): AnalyticsCard[] => {
+  const watchCards = (series: AnalyticsSeriesOut[]): AnalyticsCard[] => {
     const watches = counts(series, AnalyticsMetric.Watch)
     const views = counts(series, AnalyticsMetric.View)
     const averages = watches.map((watch, i) => (views[i] ? watch / views[i]! : 0))
@@ -80,14 +80,14 @@ export function useAnalytics(): OutProps {
     return { key, label, total: (total > 0 ? '+' : '') + formatCount(total), note, values, formatValue: formatCount }
   }
 
-  const gainedLostCards = (series: AnalyticsSeries[]): AnalyticsCard[] => [
+  const gainedLostCards = (series: AnalyticsSeriesOut[]): AnalyticsCard[] => [
     gainedLostCard('subscriber', t('manage.analytics.subscriber'), counts(series, AnalyticsMetric.Subscribe), counts(series, AnalyticsMetric.Unsubscribe)),
     gainedLostCard('follower', t('manage.analytics.follower'), counts(series, AnalyticsMetric.Follow), counts(series, AnalyticsMetric.Unfollow)),
   ]
 
-  const userpageCard = (userpage: AnalyticsSeries): AnalyticsCard => countCard('userpage', t('manage.analytics.userpage'), userpage.counts, userpage.previousTotal)
+  const userpageCard = (userpage: AnalyticsSeriesOut): AnalyticsCard => countCard('userpage', t('manage.analytics.userpage'), userpage.counts, userpage.previousTotal)
 
-  const earningCard = (earning: AnalyticsEarning): AnalyticsCard => {
+  const earningCard = (earning: AnalyticsEarningOut): AnalyticsCard => {
     const formatEarning = (value: number) => formatPrice(value, earning.currency, i18n.language)
     const total = sum(earning.counts)
     return { key: 'earning', label: t('manage.analytics.earning'), total: formatEarning(total), ...rateNote(total, earning.previousTotal), values: earning.counts, formatValue: formatEarning }

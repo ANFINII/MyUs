@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
-import { Product } from 'types/internal/payment'
+import { ProductOut } from 'types/internal/payment'
 import { postPaymentProductCheckout } from 'api/internal/payment'
 import { FetchError } from 'utils/constants/enum'
 import { toLocale } from 'utils/functions/convert'
@@ -17,7 +17,7 @@ interface Props {
   title: string
   label?: string
   notice: string
-  product: Product
+  product: ProductOut
   isSaleClosed?: boolean
 }
 
