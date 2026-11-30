@@ -1,8 +1,10 @@
 import { MouseEvent, RefCallback } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Chat } from 'types/internal/media/output'
 import cx from 'utils/functions/cx'
 import { useRouter } from 'components/hooks/useRouter'
 import Avatar from 'components/parts/Avatar'
+import IconArrow from 'components/parts/Icon/Arrow'
 import IconResize from 'components/parts/Icon/Resize'
 import style from './SectionNav.module.scss'
 
@@ -19,6 +21,7 @@ export default function SectionNav(props: Props): React.JSX.Element {
   const { navRef, list, isDrawer, onNav, onDrawer, onResize } = props
 
   const router = useRouter()
+  const { t } = useTranslation()
 
   const handleRouter = (ulid: string) => router.push(`/media/chat/${ulid}`)
 
@@ -26,6 +29,10 @@ export default function SectionNav(props: Props): React.JSX.Element {
     <>
       {isDrawer && <div className={style.nav_backdrop} onClick={onDrawer} />}
       <div ref={navRef} className={cx(style.chat_section_nav, isDrawer && style.open)}>
+        <div className={style.nav_back} onClick={onDrawer}>
+          <IconArrow size="15" type="left" />
+          <span>{t('status.back')}</span>
+        </div>
         <div className={style.nav_toggle} onClick={onNav}>
           <IconResize size="15" />
         </div>
