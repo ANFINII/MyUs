@@ -375,6 +375,36 @@ flowchart LR
 
 ## 運用
 
+### 手元から AWS に入る
+
+手元からは、IAM ユーザー `terraform` の鍵で MFA を使い、管理者のロール `myus-prod-admin` に切りかえて入る。`terraform` ユーザー自身は、このロールに入ることと自分の MFA の登録しかできない。ロールは `prod/general/iam-role` が作る。
+
+- 12 時間に 1 回、次を流して MFA の 6 桁を入れる。そのあと 12 時間は、Terraform・aws コマンド・DB のポート転送が `myus-prod` で動く
+
+  ```bash
+  aws sts get-caller-identity --profile myus-admin
+  ```
+
+- `~/.aws/config` は次の形にする。鍵は `~/.aws/credentials` の `[myus-terraform]` に置く。Terraform は MFA の入力を受けられないので、`myus-prod` は CLI が残した認証を `credential_process` で渡す
+
+  ```ini
+  [profile myus-terraform]
+  region = ap-northeast-1
+
+  [profile myus-admin]
+  role_arn = arn:aws:iam::<アカウント ID>:role/myus-prod-admin
+  source_profile = myus-terraform
+  mfa_serial = arn:aws:iam::<アカウント ID>:mfa/<MFA の名前>
+  duration_seconds = 43200
+  region = ap-northeast-1
+
+  [profile myus-prod]
+  credential_process = aws configure export-credentials --profile myus-admin --format process
+  region = ap-northeast-1
+  ```
+
+- GitHub Actions は OIDC で入るので、この手順は関係しない
+
 ### EC2 に入る
 
 EC2 には SSM のセッションで入る。EC2 は作り直すとインスタンス ID が変わるので、`Name` のタグから引く。
