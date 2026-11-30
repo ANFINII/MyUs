@@ -27,7 +27,6 @@ class SettingProfileIn(BaseModel):
 class SettingMypageIn(BaseModel):
     email: Annotated[str, Field(max_length=255)]
     bio: str
-    measurement_id: Annotated[str, Field(max_length=20)]
 
 
 class SettingCustomIn(BaseModel):
@@ -79,7 +78,6 @@ class SettingMypageOut(BaseModel):
     banner: str
     email: str
     bio: str
-    measurement_id: str
     follower_count: int
     followee_count: int
     plan: str

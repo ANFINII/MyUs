@@ -6,7 +6,6 @@ import { putChannel } from 'api/internal/channel'
 import { putSettingMypage } from 'api/internal/setting'
 import { FetchError } from 'utils/constants/enum'
 import { previewUrl } from 'utils/functions/file'
-import { isMeasurementId } from 'utils/functions/validation'
 import { useApiError } from 'components/hooks/useApiError'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
@@ -75,10 +74,6 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
   }
 
   const handleSubmit = async () => {
-    if (mypageValues.measurementId !== '' && !isMeasurementId(mypageValues.measurementId)) {
-      handleError(FetchError.Put, 'error.measurementIdInvalid')
-      return
-    }
     handleLoading(true)
     const request: MypageIn = { ...mypageValues, bannerFile }
     const ret = await putSettingMypage(request)
@@ -153,9 +148,6 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
         </TableRow>
         <TableRow isIndent label={t('setting.mypage.plan')}>
           {mypageValues.plan}
-        </TableRow>
-        <TableRow label={t('setting.mypage.measurementId')}>
-          <Input name="measurementId" value={mypageValues.measurementId} placeholder="G-XXXXXXXXXX" maxLength={20} onChange={handleMypageInput} />
         </TableRow>
         <TableRow label={t('setting.mypage.bio')}>
           <Textarea name="bio" defaultValue={mypageValues.bio} onChange={handleMypageText} />

@@ -68,7 +68,6 @@ export interface MypageOut {
   banner: string
   email: string
   bio: string
-  measurementId: string
   followerCount: number
   followeeCount: number
   plan: string
@@ -80,7 +79,6 @@ export interface MypageIn {
   bannerFile?: File
   email: string
   bio: string
-  measurementId: string
 }
 
 export interface FollowUser {

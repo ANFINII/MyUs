@@ -69,9 +69,6 @@ export default function SettingMypage(props: Props): React.JSX.Element {
         <TableRow isIndent label={t('setting.mypage.plan')}>
           {mypage.plan}
         </TableRow>
-        <TableRow isIndent label={t('setting.mypage.measurementId')}>
-          {mypage.measurementId}
-        </TableRow>
         <TableRow isIndent label={t('setting.mypage.bio')}>
           <div className={cx('pv_4 ws_wrap', style.text_scroll)}>{mypage.bio}</div>
         </TableRow>

@@ -130,7 +130,6 @@ class SettingMypageAPI:
             banner=create_url(str(mypage.banner)),
             email=mypage.email,
             bio=mypage.bio,
-            measurement_id=mypage.measurement_id,
             follower_count=mypage.follower_count,
             followee_count=mypage.followee_count,
             plan=user_plan.plan,

@@ -53,7 +53,7 @@ class UserProfileInline(admin.StackedInline):
 
 class UserMypageInline(admin.StackedInline):
     model = UserMypage
-    readonly_fields = ("follower_count", "followee_count", "measurement_id")
+    readonly_fields = ("follower_count", "followee_count")
     verbose_name = "マイページ情報"
 
     def has_delete_permission(self, request, obj=None):

@@ -1,6 +1,5 @@
-import { MouseEvent, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { trackUserpageEvent } from 'lib/gtag'
 import { Advertise } from 'types/internal/advertise'
 import { Channel, SubscribeOut } from 'types/internal/channel'
 import { Search } from 'types/internal/media/output'
@@ -94,30 +93,19 @@ export default function Userpage(props: Props): React.JSX.Element {
   const handleFollow = (data: FollowOut) => {
     setIsFollow(data.isFollow)
     setFollowerCount(data.followerCount)
-    trackUserpageEvent(data.isFollow ? 'follow' : 'unfollow', { contentType: 'user', itemId: ulid })
   }
 
   const handleSubscribe = (data: SubscribeOut) => {
     if (!selectedChannel) return
     setSubscribeChannelUlids((prev) => (data.isSubscribe ? [...prev, selectedChannel.ulid] : prev.filter((u) => u !== selectedChannel.ulid)))
     setUserChannels((prev) => prev.map((c) => (c.ulid === selectedChannel.ulid ? { ...c, subscriberCount: data.subscriberCount } : c)))
-    trackUserpageEvent(data.isSubscribe ? 'subscribe' : 'unsubscribe', { contentType: 'channel', itemId: selectedChannel.ulid })
   }
 
   const handleTab = (key: UserpageTab) => {
     router.replace({ pathname: `/userpage/${ulid}`, query: { search: router.query.search, channel: router.query.channel, tab: key } })
-    trackUserpageEvent('select_content', { contentType: 'tab', itemId: key })
-  }
-
-  const handleContentClick = (e: MouseEvent<HTMLDivElement>) => {
-    if (!(e.target instanceof Element)) return
-    const href = e.target.closest('a')?.getAttribute('href')
-    if (!href) return
-    trackUserpageEvent('select_content', { contentType: selectedTab, itemId: href })
   }
 
   const handleChannel = (value: string) => {
-    trackUserpageEvent('select_content', { contentType: 'channel', itemId: value })
     router.replace({ pathname: `/userpage/${ulid}`, query: { channel: value, tab: router.query.tab } })
   }
 
@@ -168,7 +156,7 @@ export default function Userpage(props: Props): React.JSX.Element {
         </div>
       </div>
 
-      <div onClick={handleContentClick}>
+      <div>
         {selectedTab === UserpageTab.Info && (
           <div className={style.information}>
             <section className={style.info_card}>

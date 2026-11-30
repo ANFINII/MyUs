@@ -131,7 +131,6 @@ def update_mypage(user_id: int, input: SettingMypageDTO, banner_file: UploadedFi
         banner=banner,
         email=input.email,
         bio=input.bio,
-        measurement_id=input.measurement_id,
     )
 
     save_data = replace(data, mypage=mypage)
