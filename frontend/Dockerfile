@@ -1,5 +1,5 @@
-FROM node:24-alpine
-RUN corepack enable
+FROM node:26-alpine
+RUN npm install -g corepack && corepack enable
 WORKDIR /frontend
 COPY . .
 RUN pnpm install --frozen-lockfile
