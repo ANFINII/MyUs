@@ -81,7 +81,7 @@ class SettingMypageOut(BaseModel):
     bio: str
     measurement_id: str
     follower_count: int
-    following_count: int
+    followee_count: int
     plan: str
     plan_started_at: datetime | None
     plan_ends_at: datetime | None

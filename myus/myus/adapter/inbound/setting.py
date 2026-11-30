@@ -132,7 +132,7 @@ class SettingMypageAPI:
             bio=mypage.bio,
             measurement_id=mypage.measurement_id,
             follower_count=mypage.follower_count,
-            following_count=mypage.following_count,
+            followee_count=mypage.followee_count,
             plan=user_plan.plan,
             plan_started_at=user_plan.started_at,
             plan_ends_at=user_plan.ends_at,

@@ -145,8 +145,8 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
         <TableRow label={t('setting.mypage.email')}>
           <Input name="email" value={mypageValues.email} maxLength={120} onChange={handleMypageInput} />
         </TableRow>
-        <TableRow isIndent label={t('setting.mypage.following')}>
-          {mypageValues.followingCount}
+        <TableRow isIndent label={t('setting.mypage.followees')}>
+          {mypageValues.followeeCount}
         </TableRow>
         <TableRow isIndent label={t('setting.mypage.followers')}>
           {mypageValues.followerCount}

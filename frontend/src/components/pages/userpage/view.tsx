@@ -135,7 +135,7 @@ export default function Userpage(props: Props): React.JSX.Element {
             </p>
             <div className={style.count}>
               <span>{t('media.userpage.follower', { count: followerCount })}</span>
-              <span>{t('media.userpage.following', { count: userpage.followingCount })}</span>
+              <span>{t('media.userpage.followee', { count: userpage.followeeCount })}</span>
             </div>
           </div>
           <span className={style.follow_button}>
