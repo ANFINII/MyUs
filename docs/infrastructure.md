@@ -8,15 +8,15 @@
 
 | 領域 | 現状 |
 |---|---|
-| フロントエンド | Vite + React の SPA。ビルドしたファイルを S3 に置き、CloudFront から `myus.media`・`www.myus.media` で配信する |
-| バックエンド | Django 6.1 + django-ninja。ASGI で HTTP と WebSocket を処理し、WebSocket は Channels が受ける。本番は uvicorn で動かす。daphne は受け取ったファイルを丸ごとメモリに載せるので、大きいファイルを上げるとメモリの上限を超える。uvicorn は少しずつ渡し、Django がディスクの一時ファイルに書く。docker-compose では daphne が入った `runserver` で `myus_backend:8000` を起動し、ASGI で動く |
-| DB | MySQL 8.4。開発は docker-compose のコンテナ、本番は RDS |
-| キャッシュ・Channel Layer | Redis 7。開発も本番も docker compose のコンテナ |
+| フロントエンド | Vite + React（SPA）。ビルドしたファイルを S3 に置き、CloudFront から `myus.media`・`www.myus.media` で配信する |
+| バックエンド | Django 6.1 + django-ninja。ASGI で HTTP と WebSocket（Channels）を処理する。本番は uvicorn で動かす。daphne は受け取ったファイルを丸ごとメモリに載せるので、大きいファイルを上げるとメモリの上限を超える。uvicorn は少しずつ渡し、Django がディスクの一時ファイルに書く。docker-compose では `runserver`（daphne が入っているので ASGI で動く）で `myus_backend:8000` を起動している |
+| DB | MySQL 8.4（開発は docker-compose のコンテナ、本番は RDS） |
+| キャッシュ・Channel Layer | Redis 7（開発も本番も docker compose のコンテナ） |
 | メディア | 開発は `MEDIA_ROOT` のローカルディスクに置く。本番は `config/settings/prod.py` で `django-storages` を使って S3 に保存し、CloudFront の `MEDIA_DOMAIN` から配信する。接続先は `AWS_STORAGE_BUCKET_NAME`・`AWS_S3_REGION_NAME`・`MEDIA_DOMAIN`。S3 へは EC2 のロールで書くのでキーは要らない |
 | 配信しないメディア | 販売するハイレゾの FLAC は `HIRES_BUCKET_NAME` のバケットに置き、5分だけ使える署名付き URL で渡す。`STORAGES["private"]` を使う。画像の投稿の画像は変換せずに `PICTURE_BUCKET_NAME` のバケットに置き、1時間だけ使える署名付き URL で見せる。原寸を買った人にも同じファイルを渡し、一覧のサムネイルだけは縮めて公開のバケットに置く。漫画のページは `COMIC_BUCKET_NAME` のバケットに置き、1時間だけ使える署名付き URL で渡す |
-| 決済 | Stripe。webhook を受ける |
-| 非同期処理 | 決済の webhook は記録だけして、`worker` の `process_payment_events` が DB を定期的に読んで反映する。動画の HLS 変換とオーディオの MP3 への変換・音の大きさの測定は、`encoder` の `encode_videos` が行う。有料チャットの期限が近い人への通知は、`notifier` の `notify_chat_expiring` が1日2回 DB を読んで送る。docker-compose では `myus_notifier` が12時間ごとに回し、本番は EC2 のタイマーが起動して1回で終わる |
-| メール | 開発は `console.EmailBackend` で、送信されない。本番は `config/settings/prod.py` で SMTP を使う。接続先は `EMAIL_HOST`・`EMAIL_PORT`・`EMAIL_HOST_USER`・`EMAIL_HOST_PASSWORD`、送信元は `EMAIL_FROM` |
+| 決済 | Stripe（webhook あり） |
+| 非同期処理 | 決済の webhook は記録だけして、`worker`（`process_payment_events`）が DB を定期的に読んで反映する。動画の HLS 変換とオーディオの MP3 への変換・音の大きさの測定は、`encoder`（`encode_videos`）が行う。有料チャットの期限が近い人への通知は、`notifier`（`notify_chat_expiring`）が1日2回 DB を読んで送る。docker-compose では `myus_notifier` が12時間ごとに回し、本番は EC2 のタイマーが起動して1回で終わる |
+| メール | 開発は `console.EmailBackend`（送信されない）。本番（`config/settings/prod.py`）は SMTP で送る。接続先は `EMAIL_HOST`・`EMAIL_PORT`・`EMAIL_HOST_USER`・`EMAIL_HOST_PASSWORD`、送信元は `EMAIL_FROM` |
 
 CI のワークフローは [architecture.md](architecture.md) の「静的解析・CI」、デプロイと Terraform のワークフローはこのページの「構成要素」と「運用ルール」にある。
 
@@ -45,16 +45,16 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 | フロント配信 | **S3** + **CloudFront** の OAC | `prod/products/myus/frontend`。`myus.media`・`www.myus.media` で配信する。SPA なので、`/` と S3 に無いパスには `index.html` を返す |
 | API の入口 | **CloudFront** + **ACM** | TLS を終える。WebSocket にも対応している。月 $20 以上かかる ALB を使わずに HTTPS 化できる。オリジンは無料の CloudFront の **VPC オリジン**で、プライベートサブネットの EC2 に直接つなぐ。WebSocket も VPC オリジンを通る。EC2 の SG の 80 番は、CloudFront のマネージドプレフィックスリストからだけ許可する。EC2 に証明書を置かないので、CloudFront → EC2 は 80 番の HTTP になる。暗号化が要るようになったら ALB か EC2 側の TLS を足す |
 | オリジンの待ち時間 | **CloudFront** | オリジンの応答を待つのは120秒で、申請せずに上げられる上限に合わせた。この待ち時間にアップロードを送る時間は入らず、送り終えてから返事が来るまでだけを数える。動画は受け取ったあとに一時ファイルへの書き写しと S3 への保存をするので、上限の 5GB では約80秒かかる |
-| ネットワーク | **VPC**・**NAT インスタンス**・**S3 の Gateway エンドポイント** | EC2 は外から入る経路のない `app` サブネットに置き、パブリック IP を持たない。外への通信は、パブリックサブネットの NAT インスタンスを通る。NAT インスタンスは fck-nat の AMI の t4g.nano で、Stripe API・SES の SMTP・ECR・SSM・CloudWatch・Docker Hub・dnf・GitHub に出る。NAT Gateway は月 $45 以上かかるので使わない。S3 への通信と ECR のイメージの層は、無料の Gateway エンドポイントで NAT を通らずに S3 に行く。NAT インスタンスは 1 台なので、止まると EC2 から外に出られなくなる。API は CloudFront から届くので受け付けは続く。RDS は外への経路のない `datastore` サブネットに置く |
-| API・WebSocket | **EC2 t4g.small**。ARM・2vCPU・2GB | `compute/deploy/compose.yml` で動かす。`backend` は uvicorn で HTTP と WS を受け、`worker` は決済のイベントを反映し、`encoder` は動画の HLS 変換とオーディオの MP3 変換をする。これに `redis` を足した 4 コンテナが常に動く。有料チャットの期限の通知 `notifier` は常には動かさず、タイマーが1日2回起動する |
+| ネットワーク | **VPC**・**NAT インスタンス**・**S3 の Gateway エンドポイント** | EC2 は外から入る経路のない `app` サブネットに置き、パブリック IP を持たない。外への通信（Stripe API・SES の SMTP・ECR・SSM・CloudWatch・Docker Hub・dnf・GitHub）は、パブリックサブネットの NAT インスタンス（fck-nat の AMI・t4g.nano）を通る。NAT Gateway は月 $45 以上かかるので使わない。S3 への通信と ECR のイメージの層は、無料の Gateway エンドポイントで NAT を通らずに S3 に行く。NAT インスタンスは 1 台なので、止まると EC2 から外に出られなくなる（API は CloudFront から届くので受け付けは続く）。RDS は外への経路のない `datastore` サブネットに置く |
+| API・WebSocket | **EC2 t4g.small**（ARM・2vCPU・2GB） | `compute/deploy/compose.yml` で動かす。`backend`（uvicorn。HTTP と WS）・`worker`（決済のイベントの反映）・`encoder`（動画の HLS 変換・オーディオの MP3 変換）・`redis` の 4 コンテナが常に動く。有料チャットの期限の通知 `notifier` は常には動かさず、タイマーが1日2回起動する |
 | キャッシュ・Channel Layer | EC2 上の **Redis コンテナ** | フェーズ 1 では ElastiCache を使わずにコストを抑える |
 | DB | **RDS for MySQL db.t4g.micro**。シングル AZ・gp3 20GB | 容量は 50GB まで自動で増える。自動バックアップの 7 日とパッチ適用を任せる。パスワードは Terraform の ephemeral な `random_password` で作り、RDS の `password_wo` と SSM の `/myus/prod/MYSQL_PASSWORD` の `value_wo` に同じ値を入れる。state には残らない |
-| メディア保存 | **S3** | `django-storages[s3]` の `S3Storage` を使う。バケットは非公開にし、EC2 のロールで書く。動画は、API がマルチパートのアップロードを始めて署名付き URL を渡し、ブラウザから S3 に分けて直接上げる。API の CloudFront の待ち時間と、1回で送れる 5GB の上限を超えるため。公開のメディアのバケットには `myus.media`・`www.myus.media` からの PUT を許す CORS を付け、`ETag` を見せる。途中でやめた分割は7日で消える。EC2 のロールには、取り消すための `s3:AbortMultipartUpload` も許す |
-| メディア配信 | **CloudFront** の OAC | HLS の `.m3u8`・`.ts` と画像を配信する。有料のものは配信しないバケットに置き、署名付き URL で渡す。動画のプレーヤーは HLS をスクリプトで読むので、`myus.media`・`www.myus.media` からの読み込みに `Access-Control-Allow-Origin` を返す。要求のヘッダーはすべて許す。管理ポリシーの `Managed-SimpleCORS` は、Chrome が付ける `priority` などのヘッダーがあると返さないので使わない |
-| メール | **SES** | SMTP の設定のまま、接続先を SES の SMTP の `email-smtp.ap-northeast-1.amazonaws.com` にしている。`django-ses` は使わない。今はサンドボックスで、一般の宛先に送るには本番利用の申請が要る。SPF・DKIM・DMARC・MAIL FROM は `mail` のスタックが Route 53 に作る。SES は送るだけなので、`myus.media` に届くメールは転送サービスの ImprovMX で運営用の Gmail に転送する。その MX も `mail` のスタックが作る |
-| シークレット | **SSM Parameter Store** の SecureString | Stripe キー・JWT シークレットなど。EC2 の IAM ロールで読み取る。デプロイのときに `deploy.sh` が `/myus/prod/` を読んで `django.env` を作る |
-| デプロイ | **GitHub Actions** → **ECR** → EC2 | 認証は OIDC で行い、アクセスキーを使わない。`.github/workflows/deploy.yml` が arm64 のイメージを buildx で作って ECR に push し、ライブラリの層は GitHub Actions のキャッシュで使い回す。SSM Run Command で `compute/deploy/` の `compose.yml`・`deploy.sh` を EC2 に送って実行し、`docker compose pull` と `up -d` で入れ替える。`deploy.sh` はあわせて systemd のタイマー `myus-notify-chat-expiring.timer` を入れ、毎日 9 時と 21 時に `docker compose run --rm notifier` を動かす。フロントは `frontend.yml` が main でビルドし、`assets/` は長くキャッシュし、それ以外は毎回確かめるようにして S3 に送り、キャッシュを消す |
-| 監視 | **CloudWatch** の Agent・Alarms と **AWS Budgets** | `prod/products/myus/monitoring` が、EC2 のステータスチェック・CPU クレジット・メモリとディスクの使用率、RDS の空き容量・CPU、API の CloudFront の 5xx の割合にアラームを付け、SNS からメールで通知する。メモリとディスクは CloudWatch Agent が送る。予算の月 $60 を超えたときと費用の異常は、`prod/general/cost` がメールで通知する |
+| メディア保存 | **S3** | `django-storages[s3]` の `S3Storage`（`config/settings/prod.py` の `STORAGES`）。バケットは非公開にし、EC2 のロールで書く。動画は、API がマルチパートのアップロードを始めて署名付き URL を渡し、ブラウザから S3 に分けて直接上げる。API の CloudFront の待ち時間と、1回で送れる 5GB の上限を超えるため。公開のメディアのバケットには `myus.media`・`www.myus.media` からの PUT を許す CORS を付け、`ETag` を見せる。途中でやめた分割は7日で消える。EC2 のロールには、取り消すための `s3:AbortMultipartUpload` も許す |
+| メディア配信 | **CloudFront**（OAC） | HLS（`.m3u8`・`.ts`）と画像を配信する。有料のものは配信しないバケットに置き、署名付き URL で渡す。動画のプレーヤーは HLS をスクリプトで読むので、`myus.media`・`www.myus.media` からの読み込みに `Access-Control-Allow-Origin` を返す。要求のヘッダーはすべて許す。管理ポリシーの `Managed-SimpleCORS` は、Chrome が付ける `priority` などのヘッダーがあると返さないので使わない |
+| メール | **SES** | SMTP の設定のまま、接続先を SES の SMTP（`email-smtp.ap-northeast-1.amazonaws.com`）にしている。`django-ses` は使わない。今はサンドボックスで、一般の宛先に送るには本番利用の申請が要る。SPF・DKIM・DMARC・MAIL FROM は `mail` のスタックが Route 53 に作る。SES は送るだけなので、`myus.media` に届くメールは転送サービスの ImprovMX で運営用の Gmail に転送する（MX も `mail` のスタックが作る） |
+| シークレット | **SSM Parameter Store**（SecureString） | Stripe キー・JWT シークレットなど。EC2 の IAM ロールで読み取る。デプロイのときに `deploy.sh` が `/myus/prod/` を読んで `django.env` を作る |
+| デプロイ | **GitHub Actions** → **ECR** → EC2（SSM Run Command） | 認証は OIDC で行う（アクセスキーを使わない）。`.github/workflows/deploy.yml` が arm64 のイメージを buildx で作って ECR に push し、ライブラリの層は GitHub Actions のキャッシュで使い回す。SSM Run Command で `compute/deploy/` の `compose.yml`・`deploy.sh` を EC2 に送って実行し、`docker compose pull` と `up -d` で入れ替える。`deploy.sh` はあわせて systemd のタイマー `myus-notify-chat-expiring.timer` を入れ、毎日 9 時と 21 時に `docker compose run --rm notifier` を動かす。フロントは `frontend.yml` が main でビルドし、`assets/` は長くキャッシュし、それ以外は毎回確かめるようにして S3 に送り、キャッシュを消す |
+| 監視 | **CloudWatch**（Agent・Alarms）+ **AWS Budgets** | `prod/products/myus/monitoring` が、EC2 のステータスチェック・CPU クレジット・メモリとディスクの使用率（CloudWatch Agent が送る）、RDS の空き容量・CPU、API の CloudFront の 5xx の割合にアラームを付け、SNS からメールで通知する。CloudFront のメトリクスは us-east-1 にあるので、5xx のアラームと SNS のトピックは us-east-1 にも作る。予算（月 $60）の超過と費用の異常は、`prod/general/cost` がメールで通知する |
 
 ### HLS 変換・MP3 変換の分離
 
@@ -72,10 +72,10 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 |---|---|
 | EC2 t4g.small + EBS 30GB | $18 |
 | NAT インスタンス t4g.nano + EBS 4GB | $4 |
-| NAT インスタンスのパブリック IPv4 1 個 | $4 |
+| パブリック IPv4（1 個・NAT インスタンス） | $4 |
 | RDS db.t4g.micro + 20GB | $20 |
-| S3 100GB | $3 |
-| CloudFront | 月 1TB の無料枠の中なら $0 |
+| S3（100GB） | $3 |
+| CloudFront | 無料枠（月 1TB）内なら $0 |
 | Route 53・SES・SSM・CloudWatch | $2〜5 |
 | **合計** | **約 $50〜55** |
 
@@ -98,10 +98,10 @@ flowchart LR
     WAF[WAF]
     CF_API[CloudFront]
     CF_MEDIA[CloudFront<br/>署名付き Cookie]
-    subgraph VPC[VPC・マルチ AZ]
+    subgraph VPC[VPC（マルチ AZ）]
         ALB[ALB]
-        API[ECS Fargate<br/>api・gunicorn]
-        WS[ECS Fargate<br/>ws・uvicorn]
+        API[ECS Fargate<br/>api（gunicorn）]
+        WS[ECS Fargate<br/>ws（uvicorn）]
         WORKER[ECS Fargate<br/>worker]
         RDS[(RDS MySQL<br/>Multi-AZ)]
         REDIS[(ElastiCache<br/>Valkey)]
@@ -129,15 +129,15 @@ flowchart LR
 
 | 項目 | フェーズ 1 | フェーズ 2 |
 |---|---|---|
-| 実行環境 | EC2 1 台 | **ECS Fargate** の `api`・`ws`・`worker` の 3 サービスをオートスケールする |
-| 入口 | CloudFront → EC2 | CloudFront + **WAF** → **ALB**。パスで `api`・`ws` に振り分ける |
-| DB | RDS シングル AZ | RDS **Multi-AZ**。さらに伸びたら Aurora MySQL Serverless v2 |
+| 実行環境 | EC2 1 台 | **ECS Fargate**（`api` / `ws` / `worker` の 3 サービス、オートスケール） |
+| 入口 | CloudFront → EC2 | CloudFront + **WAF** → **ALB**（パスで `api` / `ws` に振り分け） |
+| DB | RDS シングル AZ | RDS **Multi-AZ**（さらに伸びたら Aurora MySQL Serverless v2） |
 | Redis | EC2 上のコンテナ | **ElastiCache for Valkey** |
 | 非同期処理 | `worker`・`encoder`・`notifier` が DB を定期的に読む | **SQS** と DLQ → `worker` |
-| 動画変換 | `encoder` コンテナの ffmpeg | S3 へのアップロードをきっかけに **MediaConvert** で変換し、ABR に対応する |
+| 動画変換 | ffmpeg（`encoder` コンテナ） | **MediaConvert**（S3 へのアップロードをきっかけに実行、ABR 対応） |
 | 有料のメディア | 配信しないバケットと署名付き URL | CloudFront の **署名付き Cookie** |
-| 予約公開の `published_at` | 定期処理は持たない。一覧・詳細・通知を取るときに `published_at` が今より前のものだけに絞る | 公開の瞬間に通知を送るなど、その時点で処理が要るようになったら **EventBridge Scheduler** を使う |
-| 不適切コンテンツ対策 | なし | 任意で **Rekognition** のモデレーション |
+| 予約公開（`published_at`） | 定期処理は持たない。一覧・詳細・通知を取るときに `published_at` が今より前のものだけに絞る | **EventBridge Scheduler**（公開の瞬間に通知を送るなど、その時点で処理が要るようになったら） |
+| 不適切コンテンツ対策 | なし | **Rekognition** のモデレーション（任意） |
 
 ### NAT Gateway を避ける工夫
 
@@ -191,12 +191,12 @@ infra/
 |---|---|
 | AWS アカウントの作成・ルートユーザーの MFA・請求設定 | 最初に一度だけ手作業で行う |
 | AWS の組織・SCP・Identity Center | 管理用のアカウントで手作業で行う |
-| state 用の S3 バケット `terraform-myus-prod` | 手作業で作り、バージョニングを有効にする |
-| 環境変数の値 | 入れ物の `/myus/prod/<名前>` だけを `prod/common/parameters` が `FIXME` の値で作り、本当の値は `aws ssm put-parameter --overwrite` で入れる。`value_wo` なので Git にも state にも残らない。DB のパスワードは `prod/products/myus/database` が作って `/myus/prod/MYSQL_PASSWORD` に入れる。DB の接続先・メディアのバケットなど Terraform で決まる値は `prod/products/myus/compute` が `/myus/prod/` に入れる |
+| state 用の S3 バケット（`terraform-myus-prod`） | 手作業で作り、バージョニングを有効にする |
+| 環境変数の値 | 入れ物（`prod/common/parameters` の `/myus/prod/<名前>`）だけを Terraform で `FIXME` の値で作り、本当の値は `aws ssm put-parameter --overwrite` で入れる。Git にも state にも残らない（`value_wo`）。DB のパスワードは `prod/products/myus/database` が作って `/myus/prod/MYSQL_PASSWORD` に入れる。DB の接続先・メディアのバケットなど Terraform で決まる値は `prod/products/myus/compute` が `/myus/prod/` に入れる |
 | SES の SMTP 用の IAM ユーザー | 手作業で作り、認証情報を SSM の `EMAIL_HOST_USER`・`EMAIL_HOST_PASSWORD` に入れる |
 | SES の本番利用申請・サービスクォータの引き上げ | AWS に申請する |
-| ドメインの購入 | 手作業で行う。DNS レコードはコードで管理する |
-| DB・S3 のデータ | バックアップで守る。RDS は自動バックアップ、S3 はバージョニング |
+| ドメインの購入 | 手作業で行う（DNS レコードはコードで管理する） |
+| DB・S3 のデータ | バックアップで守る（RDS の自動バックアップ、S3 のバージョニング） |
 
 ---
 

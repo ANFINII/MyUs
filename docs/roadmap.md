@@ -62,19 +62,19 @@ flowchart LR
 
 | テーブル | 役割 | 状態 |
 |---|---|---|
-| `es_event` | 集約ごとのイベント履歴。追記のみ。`(aggregate_type, aggregate_id, seq)` 一意 | あり |
-| `es_outbox` | 確定したイベントの配信記録 | あり。読む worker は、非同期の Projector が要るときに作る |
+| `es_event` | 集約ごとのイベント履歴（追記のみ）。`(aggregate_type, aggregate_id, seq)` 一意 | あり |
+| `es_outbox` | 確定したイベントの配信記録 | あり（読む worker は、非同期の Projector が要るときに作る） |
 | `es_projection_progress` | Projector・集約ごとの反映済みの seq | あり |
-| `es_snapshot` | 集約の状態のキャッシュ | Ledger のようにイベントが多い集約で `replay` が遅くなってから足す |
-| `es_<集約>_<事実>_index` | 事実索引。一意性と過去の事実への参照に使う。追記のみ | Phase 7 の Ledger で足す |
+| `es_snapshot` | 集約の状態のキャッシュ | イベントが多い集約（Ledger）で `replay` が遅くなってから足す |
+| `es_<集約>_<事実>_index` | 事実索引（一意性・過去の事実への参照）。追記のみ | Phase 7（Ledger）で足す |
 
 | 置き場 | 内容 | 状態 |
 |---|---|---|
 | `myus/domain/<ドメイン>/<集約>/` | `state.py`・`event.py`・`decide.py`・`apply.py`。I/O を持たない | あり |
-| `myus/usecase/es/_convert.py` | 集約に書き込む共通の手順 `handle_command` | あり |
-| `myus/usecase/<ドメイン>/_convert.py` | 集約ごとのコマンド。`payment` の `save_subscription_event_data` など | あり |
-| `myus/usecase/receiver/` | Receiver。外の事実やほかの集約のイベントを受けてコマンドを打つ | Phase 6 以降 |
-| `myus/usecase/<ドメイン>/_convert.py` の `project_<集約>_data` | Projector。集約の状態から query model と進捗を書く | あり。Subscription は顧客の保存などを使うので、import が循環しないよう `usecase/payment/_convert.py` に置いた |
+| `myus/usecase/es/_convert.py` | `handle_command`（集約に書き込む共通の手順） | あり |
+| `myus/usecase/<ドメイン>/_convert.py` | 集約ごとのコマンド（`payment` の `save_subscription_event_data` など） | あり |
+| `myus/usecase/receiver/` | Receiver（外の事実やほかの集約のイベントを受けてコマンドを打つ） | Phase 6 以降 |
+| `myus/usecase/<ドメイン>/_convert.py` の `project_<集約>_data` | Projector（集約の状態から query model と進捗を書く） | あり。Subscription は顧客の保存などを使うので、import が循環しないよう `usecase/payment/_convert.py` に置いた |
 | `myus/usecase/query/` | query usecase と Reader | Phase 6 の残り |
 
 ---
@@ -121,7 +121,7 @@ flowchart LR
 | 非同期の投影で、書いた直後に画面へ反映されない | 集約1件の表示は Repository から読む。一覧・集計だけを query model から読む |
 | worker が止まって投影や外部操作が進まない | 未処理の件数と最も古い行の時刻をログに出し、閾値を超えたら通知する |
 | 1人で進めるには部品が多い | Phase ごとに止めても動く形にしてある |
-| イベントの形を変えて、過去のイベントが読めなくなる | 保存したスキーマとの比較 `test_schema_compatibility.py` で止める |
+| イベントの形を変えて、過去のイベントが読めなくなる | 保存したスキーマとの比較（`test_schema_compatibility.py`）で止める |
 
 ---
 

@@ -8,23 +8,23 @@
 
 | 領域 | 技術 |
 |---|---|
-| バックエンド | Python 3.15 / Django 6 / django-ninja / Django Channels / uvicorn・Daphne |
+| バックエンド | Python 3.15 / Django 6 / django-ninja / Django Channels / uvicorn（本番）・Daphne（開発） |
 | フロントエンド | React 19 / TypeScript / Vite / TanStack Router / TanStack Query / React Compiler |
 | データベース・キャッシュ | MySQL 8.4 / Redis 7 |
 | 決済 | Stripe |
 | AI | Gemini / OpenAI / Claude |
-| メディア | ffmpeg / video.js 10 / Tiptap |
+| メディア | ffmpeg（HLS 変換） / video.js 10 / Tiptap |
 | 開発環境 | Docker Compose / uv / pnpm |
 | 静的解析・テスト | mypy / ruff / pytest / ESLint / Vitest |
 | CI・配信 | GitHub Actions / S3 + CloudFront |
-| 本番のインフラ | AWS の EC2・RDS・S3・CloudFront・SSM / Terraform |
+| 本番のインフラ | AWS（EC2・RDS・S3・CloudFront・SSM）/ Terraform（[infrastructure.md](infrastructure.md)） |
 
 ## 全体構成
 
 ```mermaid
 flowchart LR
     Browser[ブラウザ<br/>React SPA]
-    subgraph Backend[バックエンド・uvicorn / ASGI]
+    subgraph Backend[バックエンド（uvicorn / ASGI）]
         Inbound[adapter/inbound<br/>HTTP・WebSocket]
         Usecase[usecase]
         Domain[domain<br/>data・interface・集約]
@@ -59,8 +59,8 @@ flowchart LR
 | ディレクトリ | 役割 |
 |---|---|
 | `config/` | Django の設定・`urls.py`・`asgi.py`・ミドルウェア |
-| `myus/` | アプリのパッケージ。中身は下の「レイヤー構成」 |
-| `tests/` | pytest のテスト。本番で動くコードではないのでパッケージの外に置く |
+| `myus/` | アプリのパッケージ（下の「レイヤー構成」） |
+| `tests/` | テスト（pytest）。本番で動くコードではないのでパッケージの外に置く |
 | `static/` | 管理画面の CSS・画像の初期値 |
 | `templates/` | 管理画面の上書き・メールの文面 |
 
@@ -69,19 +69,19 @@ flowchart LR
 | ディレクトリ | 役割 |
 |---|---|
 | `adapter/inbound/` | django-ninja のエンドポイントと WebSocket の consumer。入力の検証と、`Result` から HTTP レスポンスへの変換 |
-| `adapter/inbound/schema/` | API の入出力スキーマで、django-ninja の Pydantic のモデル。adapter/inbound だけが使う |
-| `adapter/inbound/routers.py` | django-ninja のルーターをまとめて登録する。`config/urls.py` が読む |
-| `adapter/outbound/db/` | Django ORM による repository の実装。共通の部品 `get_save_new_ids`・`page_queryset`・`sort_ids` は `common.py` にある |
-| `adapter/outbound/payment/` | 決済会社の実装。`PaymentInterface` の Stripe 実装は `stripe/` |
+| `adapter/inbound/schema/` | API の入出力スキーマ（django-ninja の Pydantic のモデル）。adapter/inbound だけが使う |
+| `adapter/inbound/routers.py` | django-ninja のルーターをまとめて登録する（`config/urls.py` が読む） |
+| `adapter/outbound/db/` | repository の実装（Django ORM）。共通の部品は `common.py`（`get_save_new_ids`・`page_queryset`・`sort_ids`） |
+| `adapter/outbound/payment/` | 決済会社の実装（`PaymentInterface` の Stripe 実装は `stripe/`） |
 | `adapter/outbound/ai/` | AI の会社ごとの `AiInterface` の実装。`gemini/`・`openai/`・`claude/` |
 | `usecase/<ドメイン>/` | 業務ロジック。adapter から呼ぶ関数は `core.py`、補助の関数は `_convert.py` |
-| `usecase/dto/` | usecase の入出力の DTO で、dataclass にする。adapter/inbound も usecase の結果を受け取るのに使う |
-| `domain/<ドメイン>/` | repository の interface の `interface.py` と Data の `data.py`、ルールの `validation.py`。I/O を持たない |
-| `domain/<ドメイン>/<集約>/` | Event Sourcing の集約。状態・イベント・判断・適用を、I/O を持たない関数で書く。いまは `domain/payment/subscription/` |
-| `domain/media/common.py` | メディアの検索の条件 `FilterOption`・`SortOption`・`PageOption` |
-| `injectors/` | interface と実装の対応付け。`module.py` に書く |
-| `utils/` | どの層からも使う部品。`common/` に `Result`・logger、ほかに `constants/`・`enum/`・`functions/`。汎用の関数は `functions/common.py` |
-| `db/` | Django のモデルの `models/`・Git の管理外のマイグレーション・管理コマンドの `management/commands/`・管理画面の `admin.py` |
+| `usecase/dto/` | usecase の入出力の DTO（dataclass）。adapter/inbound も usecase の結果を受け取るのに使う |
+| `domain/<ドメイン>/` | repository の interface（`interface.py`）と Data（`data.py`）、ルール（`validation.py`）。I/O を持たない |
+| `domain/<ドメイン>/<集約>/` | Event Sourcing の集約（状態・イベント・判断・適用）。I/O を持たない関数。いまは `domain/payment/subscription/` |
+| `domain/media/common.py` | メディアの検索の条件（`FilterOption`・`SortOption`・`PageOption`） |
+| `injectors/` | interface と実装の対応付け（`module.py`） |
+| `utils/` | どの層からも使う部品。`common/`（`Result`・logger）・`constants/`・`enum/`・`functions/`（汎用の関数は `functions/common.py`） |
+| `db/` | Django のモデル（`models/`）・マイグレーション（Git の管理外）・管理コマンド（`management/commands/`）・管理画面（`admin.py`） |
 | `backends.py` | 管理画面のログインの backend |
 
 ### 構成の方針
@@ -113,9 +113,9 @@ repository と usecase は例外を投げず、`Result[T, E]` を返す。
 | ディレクトリ | 役割 |
 |---|---|
 | `api/` | API の呼び出し。結果は `neverthrow` の `Result` で返す |
-| `lib/` | axios・TanStack Query・i18n の設定と、`lib/routes.tsx` のルーティング |
+| `lib/` | axios・TanStack Query・i18n の設定とルーティング（`lib/routes.tsx`） |
 | `components/parts/` | ボタン・入力などの小さな部品 |
-| `components/widgets/` | コメント・プレイヤー・モーダルなど、部品を組み合わせた単位 |
+| `components/widgets/` | 部品を組み合わせた単位（コメント・プレイヤー・モーダルなど） |
 | `components/layout/` | ヘッダー・サイドバー・フッター |
 | `components/pages/` | ページ |
 | `components/hooks/`・`components/provider/` | カスタムフック・Context |
@@ -153,8 +153,8 @@ flowchart LR
 
 | 対象 | 内容 |
 |---|---|
-| バックエンド | strict の mypy・ruff・`manage.py check`・pytest。`.github/workflows/backend.yml` |
-| フロントエンド | ESLint・tsc・Vitest・ビルド、main では S3 へのデプロイ。`.github/workflows/frontend.yml` |
+| バックエンド | mypy（strict）・ruff・`manage.py check`・pytest（`.github/workflows/backend.yml`） |
+| フロントエンド | ESLint・tsc・Vitest・ビルド・main では S3 へのデプロイ（`.github/workflows/frontend.yml`） |
 | ワークフロー | actionlint・zizmor でワークフロー自体を検査する。`.github/workflows/github-actions.yml` |
 
 本番へのデプロイの `deploy.yml` と Terraform の `infra.yml` は [infrastructure.md](infrastructure.md) にある。

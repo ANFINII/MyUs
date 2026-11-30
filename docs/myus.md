@@ -61,8 +61,8 @@ MyUs は「My Idea Know Us」を由来とする総合メディアプラットフ
 ```
 【User System】
 User
-  ├─ UserProfile 個人情報
-  ├─ UserMypage 公開情報
+  ├─ UserProfile (個人情報)
+  ├─ UserMypage (公開情報)
   ├─ UserCustom
   ├─ UserNotification
   ├─ UserPlan
@@ -94,7 +94,7 @@ Video
 
 Audio
   ├─ オーディオファイル、ジャケット画像、歌詞
-  └─ Hires 販売するハイレゾ音源。1曲に1つ
+  └─ Hires (販売するハイレゾ音源。1曲に1つ)
 
 Blog
 
@@ -108,7 +108,7 @@ Picture
 Chat
 
 Series チャンネルの同じ種類の投稿をまとめる。メディアとは独立
-  └─ SeriesMedia media_type・object_id・並び順
+  └─ SeriesMedia (media_type・object_id・並び順)
 
 Playlist ユーザーが作るオーディオの並び
   ├─ PlaylistAudio
@@ -124,10 +124,10 @@ Comment
 Message
   ├─ スレッド対応
   ├─ TipTap エディタ対応
-  ├─ MessageReaction 絵文字のリアクション
-  └─ MessagePoll 投票
-        ├─ MessagePollOption 選択肢
-        └─ MessagePollVote 票
+  ├─ MessageReaction (絵文字のリアクション)
+  └─ MessagePoll (投票)
+        ├─ MessagePollOption (選択肢)
+        └─ MessagePollVote (票)
 
 Follow
 Subscribe チャンネル登録
@@ -141,7 +141,7 @@ PaymentCustomer
   ├─ Subscription
   └─ PaymentTransaction
        ├─ PaymentLedgerEntry
-       └─ Purchase 誰がどの商品を買ったか
+       └─ Purchase (誰がどの商品を買ったか)
 Product 売る物の種類と ID・値段。ブログの有料部分・ハイレゾ音源・漫画・画像の原寸・チャット・メンバーシップ
   └─ Purchase
 PaymentSeller 商品を売る人の受け取り口座
@@ -220,7 +220,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 
 ### メディアコンテンツ
 
-#### 共通機能 MediaModel
+#### 共通機能（MediaModel）
 - **channel**: 所属チャンネル
 - **ulid**: ユニーク識別子
 - タイトル、説明文
@@ -235,7 +235,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 - 作成/更新日時
 - 検索対応
 
-#### Video 動画
+#### Video（動画）
 - 動画ファイル、変換済みファイル
 - サムネイル画像
 - 変換の状態 `encode_status`。`Encoding`・`Done`・`Failed`
@@ -269,7 +269,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 
 変換のときに、進み具合のバーの上に出す場面の画像も `_create_scene_file` で作る。一定の間隔で場面を取り、160×90 の画像を横10列に並べた1枚の JPEG にして、動画と同じ場所に `{名前}_scene.jpg` で置く。場面は100枚までで、間隔は動画の長さを100で割って切り上げた秒数、短い動画は1秒。DB には持たず、FE が動画の URL から画像の場所を、動画の長さから間隔を決める。間隔の決め方を変えるときは FE の `utils/functions/media/video.ts` の `sceneInterval` も合わせる。作れなかったときは変換を止めず、画像なしで終える。
 
-#### Audio オーディオ
+#### Audio（オーディオ）
 - オーディオファイル。編集画面で差し替えられ、差し替えたときは曲の大きさも測り直す
 - 変換の状態 `encode_status`。`Encoding`・`Done`・`Failed`・`LowBitRate`
 - オーディオは変換前の `Encoding` のまま保存し、動画と同じ worker の `encode_videos` が古い順に処理する。ffprobe で音声の形式とビットレートを読み、MP3 への変換と音の大きさの測定をして `Done` にする。処理は `utils/functions/convert/audio_converter.py`。続けて3回失敗したら `Failed` にする。公開の一覧・詳細には `Done` のオーディオだけを出し、`Failed` のオーディオは管理画面の一覧に「変換に失敗しました」と出す。編集でファイルを差し替えると `Encoding` に戻る
@@ -297,7 +297,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
   - 詳細画面：投稿者と購入した人には「ダウンロード」、ほかの人には購入の枠 `widgets/Paywall` を出す。ブログの有料部分と同じ部品
   - 本番は S3 の署名付き URL。開発は `config/storages.py` の `SignedFileSystemStorage` が署名付きの URL `/private/{token}` を作り、DEBUG のときだけの `serve_private` が署名と期限を確かめて渡す
 
-#### Blog ブログ
+#### Blog（ブログ）
 - リッチテキスト `richtext`
 - サムネイル画像
 - プロモーションを含むか `is_promotion`。投稿者が作成と編集の画面で決め、真なら詳細画面に「この記事はプロモーションを含みます」と出し、一覧のカードに PR の印を付ける
@@ -310,7 +310,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
   - 詳細 `GET /media/blog/{ulid}` は、投稿者本人と買った人にだけ `paid_text` を返す。ほかの人には空にして、`product` と `is_purchased` を返す。`product` は `ulid`・`price` で、売っていなければ null。一覧には有料部分を入れない
   - 買う：`POST /payment/checkout/product` に `product.ulid` を送る。「Product」の節
 
-#### Comic 漫画
+#### Comic（漫画）
 - メイン画像
 - ComicPage による複数ページ管理
 - ページ順序制御
@@ -323,7 +323,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
   - 署名付き URL は取るたびに変わるので、管理画面の取得はページを `path`・`url` の組で返し、編集では `path` で残すページを送る。一覧ではページを返さない
 - 詳細画面では `widgets/ImageViewer` で1ページずつ切りかえる
 
-#### Picture 画像
+#### Picture（画像）
 - 1回の投稿に5枚まで上げられる。1枚は20MBまで。行は `PictureImage` に持つ
 - 上げた画像は変換しない。縮めず、作り直さず、配信しない保存先 `STORAGES["picture"]` にそのまま置く。開発は `myus/private` の `pictures/`、本番は別の S3 のバケット `PICTURE_BUCKET_NAME`
   - 撮った場所などの情報だけを消す。JPEG・PNG・WebP の EXIF・XMP・IPTC・テキストを外し、画素はそのまま残す。向きの情報だけは、外すと横向きに出るので、向きだけの EXIF を入れ直す。GIF はそのまま
@@ -343,7 +343,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
   - URL には、タブで開かずに保存されるよう、ダウンロードとして渡す指定 `response-content-disposition` を付ける。ハイレゾ音源の URL も同じ関数 `create_download_url` で作る
   - 詳細画面では、投稿者と購入した人には「ダウンロード」、ほかの人には購入の枠 `widgets/Paywall` を出す。どちらにも枚数と商用の可否を出す。ダウンロードは全部の画像を、少しずつ間を空けて続けて落とす
 
-#### Chat チャット
+#### Chat（チャット）
 - 期限 `ends_on`。空のときは無期限で、期限を過ぎると書き込めなくなる
 - メッセージは WebSocket `ws/chat/detail/<ulid>` でリアルタイムに届く。メッセージは「Message」の節
 - スレッド数、参加者数カウント
@@ -363,7 +363,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
   - 期限を延ばすと、前の期限を参加できる期限にしている購入の `expires_at` を、新しい期限まで延ばす。チャットの保存と同じトランザクションで行う `extend_chat_purchase_data`。延びた人には、投稿者から通知 `Extend` を送る。通知設定はチャットの通知 `is_chat` に従う
   - 参加できる期限が3日以内に切れる人には、投稿者から通知 `Expire` を送る。`notify_chat_expiring` が1日2回探す。docker-compose では `myus_notifier` が12時間ごとに回し、本番は EC2 のタイマーが1日2回起動する。同じチャットをもっと先の期限で買い直した人には送らず、3日以内に同じ通知を送っていれば送り直さない。通知設定はチャットの通知 `is_chat` に従う
 
-#### Series シリーズ
+#### Series（シリーズ）
 - 投稿者が、同じチャンネル・同じ種類の投稿をまとめる。6種類すべてで使える
 - メディアのテーブルには持たず、中間テーブル `SeriesMedia` の `media_type`・`object_id`・`sequence` でつなぐ。シリーズを削除しても投稿には影響しない。投稿を削除すると `SeriesMedia` からも外す
 - 1つの投稿が入るシリーズは1つだけ。`media_type`・`object_id` で一意
@@ -374,7 +374,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 - シリーズの画面は `/userpage/series/$ulid`。`GET /media/series/{ulid}` で、チャンネルと公開中の投稿を決めた並び順で返す。投稿を押すとその詳細へ移り、共有もできる。ボタンは、そのチャンネルのシリーズのタブへ戻る「ユーザーページ」だけ。見た目はプレイリストの画面と同じ `pages/userpage/Collection.module.scss` を使う
 - 詳細のシリーズの欄では、「シリーズ」を押すとユーザーページのシリーズのタブへ、シリーズ名を押すとシリーズの画面へ移る
 
-#### Playlist プレイリスト
+#### Playlist（プレイリスト）
 - ユーザーがオーディオを集めて並べる。曲の並びは `PlaylistAudio` の `sequence` で持つ
 - 公開・非公開をプレイリストごとに選ぶ。非公開は作った人だけが見られる
 - 1つのプレイリストに入る曲は200曲まで。同じ曲は1回だけ入る
@@ -447,7 +447,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 
 ### マスターデータ・その他
 
-#### 料金プラン `myus/domain/payment/plan.py`
+#### 料金プラン（`myus/domain/payment/plan.py`）
 - テーブルではなくコードの定数。Free・Basic・Standard・Premium・Ultimate
 - 料金は通貨ごとの `Money` で、円とドル。Stripe の Price の ID は環境変数 `STRIPE_PRICE_ID_*`
 - 動画のアップロードの上限 `max_video_size` は `usecase/payment/_convert.py` の `get_video_max_size_data` で取る
@@ -568,10 +568,10 @@ flowchart TB
 | 観点 | 仕組み |
 |---|---|
 | 決済会社 | `PaymentInterface` の裏に隠し、Stripe の実装は `myus/adapter/outbound/payment/stripe/` に置く |
-| 受信 | webhook は検証と記録だけにし、反映は worker が行う Inbox の形 |
-| 重複 | `PaymentEvent` の `provider`・`event_id` の一意制約。同じ webhook は1回だけ処理する |
-| 届く順番 | サブスクリプションは集約が判断し、古い事実・同じ状態ではイベントを生まない。取引・入金は `last_event_at` を比べる |
-| 同時に届いたとき | `es_event` の `aggregate_type`・`aggregate_id`・`seq` の一意制約でぶつけ、コマンドを取り直す楽観ロック |
+| 受信 | webhook は検証と記録だけにし、反映は worker が行う（Inbox） |
+| 重複 | `PaymentEvent` の `(provider, event_id)` 一意制約。同じ webhook は1回だけ処理する |
+| 届く順番 | サブスクリプションは集約が判断する（古い事実・同じ状態ではイベントを生まない）。取引・入金は `last_event_at` を比べる |
+| 同時に届いたとき | `es_event` の `(aggregate_type, aggregate_id, seq)` 一意制約でぶつけ、コマンドを取り直す（楽観ロック） |
 | 集約 | `state.py`・`event.py`・`decide.py`・`apply.py` に分けた、I/O を持たない関数 |
 | 失敗 | worker が再試行し、30回で諦めて `log.error`。直したら `requeue_payment_events` で戻す |
 | 帳簿 | 明細は追記だけ。売上・返金・決済手数料を符号付きの金額と消費税額で持つ |
@@ -602,12 +602,12 @@ flowchart TB
 | Stripe のイベント | 種類 | 作るもの |
 |---|---|---|
 | `customer.subscription.created`・`updated`・`deleted` | `SubscriptionCreated` など | サブスクリプション・ユーザーのプラン |
-| `invoice.paid` | `PaymentSucceeded` | 取引・売上 `Sale`・決済手数料 `Fee`。メンバーシップは送金 `Transfer` も |
+| `invoice.paid` | `PaymentSucceeded` | 取引・売上（`Sale`）・決済手数料（`Fee`）。メンバーシップは送金（`Transfer`）も |
 | `invoice.payment_failed` | `PaymentFailed` | 取引の状態 |
-| `charge.refunded` | `RefundIssued` | 返金 `Refund`・取引の状態 |
+| `charge.refunded` | `RefundIssued` | 返金（`Refund`）・取引の状態 |
 | `payout.paid` | `PayoutPaid` | 入金・明細と入金の紐づけ |
-| `checkout.session.completed` の単発の決済で支払済みのもの | `PurchaseSucceeded` | 取引・売上 `Sale`・決済手数料 `Fee`・送金 `Transfer`・購入 `Purchase` |
-| `checkout.session.completed` の、送金の無い全体広告の支払 | `PurchaseSucceeded` | 取引・売上 `Sale`・決済手数料 `Fee`・全体広告の掲載の開始 |
+| `checkout.session.completed`（単発の決済で支払済みのときだけ） | `PurchaseSucceeded` | 取引・売上（`Sale`）・決済手数料（`Fee`）・送金（`Transfer`）・購入（`Purchase`） |
+| `checkout.session.completed` の、送金の無い全体広告の支払 | `PurchaseSucceeded` | 取引・売上（`Sale`）・決済手数料（`Fee`）・全体広告の掲載の開始 |
 
 - 売上を作るのは `invoice.paid` だけにする。`payment_intent.succeeded` からも作ると二重に数えてしまうため
 - 0円の請求や、支払の PaymentIntent の無い請求の失敗・返金は、お金が動いていないので記録せず、扱わないイベントとして 200 を返す
@@ -698,11 +698,11 @@ flowchart TB
 
 | 種類 | 金額 | 消費税額 |
 |---|---|---|
-| `Sale` 売上 | ＋ | 税込の金額から `金額 × 10 / 110` を切り捨て |
-| `Refund` 返金 | − | `Sale` と同じ式で、符号はマイナス |
-| `Fee` 決済手数料 | − | 0。カードの決済手数料は非課税 |
-| `Transfer` 投稿者への送金 | − | `Sale` と同じ式で、符号はマイナス |
-| `TransferReversal` 返金に伴う送金の取り消し | ＋ | `Sale` と同じ式で、符号はプラス |
+| `Sale`（売上） | ＋ | 税込の金額から `金額 × 10 / 110` を切り捨て |
+| `Refund`（返金） | − | `Sale` と同じ式（符号はマイナス） |
+| `Fee`（決済手数料） | − | 0（カードの決済手数料は非課税） |
+| `Transfer`（投稿者への送金） | − | `Sale` と同じ式（符号はマイナス） |
+| `TransferReversal`（返金に伴う送金の取り消し） | ＋ | `Sale` と同じ式（符号はプラス） |
 
 `Sale` と `Transfer` の消費税額を足すと、MyUs の取り分の利用料にかかる消費税額になる。
 
