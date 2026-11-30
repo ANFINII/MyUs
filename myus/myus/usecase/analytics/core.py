@@ -1,7 +1,7 @@
 from datetime import date, datetime, time, timedelta
 from django.utils.timezone import localdate, make_aware
 from myus.domain.analytics.data import AnalyticsDayTotalData
-from myus.domain.analytics.interface import ANALYTICS_WORK_LIMIT, AnalyticsCountInterface, FilterOption, PageOption
+from myus.domain.analytics.interface import ANALYTICS_WORK_LIMIT, RETENTION_POSITIONS, AnalyticsCountInterface, FilterOption, PageOption, SortOption
 from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.payment.plan import get_plan
@@ -117,8 +117,22 @@ def get_media_analytics(user_id: int, media_type: MediaType, ulid: str, period: 
     if sources_ret.is_err:
         return Result.err(sources_ret.err_value)
 
+    retention_ids_ret = repo.get_ids(FilterOption(owner_id=user_id, object_id=media.id, object_types=object_types, metrics=[AnalyticsMetric.RETENTION], counted_from=counted_from, counted_to=counted_to), SortOption(), PageOption())
+    if retention_ids_ret.is_err:
+        return Result.err(retention_ids_ret.err_value)
+
+    retention_ids = retention_ids_ret.ok_value
+    retention_ret = repo.bulk_get(retention_ids)
+    if retention_ret.is_err:
+        return Result.err(retention_ret.err_value)
+
     totals = totals_ret.ok_value
     source_totals = sources_ret.ok_value
+    retention_counts = retention_ret.ok_value
+    retention = [0] * RETENTION_POSITIONS
+    for row in retention_counts:
+        retention[row.position] += row.count
+
     return Result.ok(AnalyticsMediaDTO(
         ulid=media.ulid,
         media_type=media_type,
@@ -131,6 +145,7 @@ def get_media_analytics(user_id: int, media_type: MediaType, ulid: str, period: 
         counted_to=counted_to,
         series=[convert_analytics_counts(totals, metric, counted_from, period) for metric in AnalyticsMetric],
         sources=[AnalyticsSourceDTO(source=t.source, count=t.count) for t in source_totals],
+        retention=retention,
     ))
 
 

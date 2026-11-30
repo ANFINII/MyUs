@@ -88,7 +88,7 @@ ids: list[int] = ids_ret.ok_value
 
 - 対応がずれうる変換は、`utils/functions/map.py` に `match-case` の関数を書き、最後を `case _: assert_never(...)` にする。値の範囲が違う・1対1でない・別の値に読み替えるものが当たる。例: `payment_status_rank`・`locale_path`
   - 残りをすべて同じ値にする変換は、`case _:` でその値を返してよい。例: `country_currency` は日本以外をドルにする
-- 名前・値が同じ enum どうしの変換は、`AccessType(media_type.value)`・`NotificationType[type_no.name]` のようにそのまま変換してよい。`map.py` の `comment_type_map` も同じ書き方
+- 名前・値が同じ enum どうしの変換は、`AccessType(media_type.value)`・`NotificationType[type_no.name]` のようにそのまま変換してよい。`map.py` の `comment_type_no_map` も同じ書き方
 - ISO で決まっているコードは、enum の値を ISO の書き方にする。国は ISO 3166-1 の `"JP"`、通貨は ISO 4217 の `"JPY"`、言語は ISO 639-1 の `"ja"`。頭だけ大文字にする `"Video"` の書き方は当てはめない
 
 ## 例外処理
