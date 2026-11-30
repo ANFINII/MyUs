@@ -1717,12 +1717,12 @@
     "channel": {
       "count": "Subscribed channels: {{count}}"
     },
-    "follow": {
+    "followee": {
       "follower": "Followers",
       "count": "Following: {{count}}"
     },
     "follower": {
-      "follow": "Following",
+      "followee": "Following",
       "count": "Followers: {{count}}"
     }
   },

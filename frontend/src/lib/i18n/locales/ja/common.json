@@ -1700,12 +1700,12 @@
     "channel": {
       "count": "登録チャンネル数：{{count}}"
     },
-    "follow": {
+    "followee": {
       "follower": "フォロワー",
       "count": "フォロー数：{{count}}"
     },
     "follower": {
-      "follow": "フォロー",
+      "followee": "フォロー",
       "count": "フォロワー数：{{count}}"
     }
   },
