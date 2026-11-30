@@ -12,7 +12,7 @@
     "delete": "Failed to delete data"
   },
   "error": {
-    "loginFailed": "Incorrect ID or password",
+    "loginFailed": "The username, email address, or password is incorrect",
     "tooManyAttempts": "Too many failed login attempts. Please try again in 15 minutes",
     "tokenCreateFailed": "Failed to create the login token",
     "logoutFailed": "Failed to log out",
@@ -54,7 +54,7 @@
     "adRegions": "Select at least one region",
     "adRegionsExceeded": "A paid site-wide ad can't be changed to regions that cost more than the ones you paid for",
     "adCancelExpired": "A site-wide ad can't be canceled more than 3 days after it starts running",
-    "adCancelFailed": "The refund failed. Please try again later",
+    "adCancelFailed": "Failed to refund. Please try again later",
     "adCancelUnknown": "We couldn't confirm the refund. Please check the status in the list later",
     "adAlreadyPaid": "This site-wide ad has already been paid for",
     "seriesNotFound": "Series not found",
@@ -108,7 +108,7 @@
     "messageUpdateFailed": "Failed to update the message",
     "messageDeleteFailed": "Failed to delete the message",
     "pollClosed": "This poll is closed",
-    "pollVoteFailed": "Could not vote",
+    "pollVoteFailed": "Failed to vote",
     "pollCloseFailed": "Could not close the poll",
     "pollEndsAt": "Set the deadline to a later time",
     "createFailed": "Failed to create",
@@ -655,7 +655,7 @@
       "country": "Country/region",
       "postalCode": "Postal code",
       "autoAddress": "Fill in address",
-      "addressNotFound": "Couldn't find an address",
+      "addressNotFound": "Failed to get the address",
       "address": "Address",
       "city": "City",
       "street": "Street address"
@@ -868,7 +868,7 @@
   "share": {
     "button": "Share",
     "copied": "Link copied",
-    "failed": "Could not copy the link"
+    "failed": "Failed to copy the link"
   },
   "playlist": {
     "select": "Playlist",
@@ -1068,7 +1068,7 @@
       },
       "article1": {
         "title": "Article 1. Account",
-        "p1": "You shall manage your user ID, email address, and password at your own responsibility.",
+        "p1": "You shall manage your username, email address, and password at your own responsibility.",
         "p2": "If you violate these Terms, the operator may delete your posts, suspend your use, or delete your account without notice."
       },
       "article2": {
@@ -1168,7 +1168,7 @@
       "title": "Privacy Policy",
       "collect": {
         "title": "Information We Collect",
-        "p1": "Account and profile: email address, user name, nickname, name, date of birth, gender, country/region, phone number, and address",
+        "p1": "Account and profile: email address, username, nickname, name, date of birth, gender, country/region, phone number, and address",
         "p2": "Usage records: actions such as views, likes, and follows, IP address, and cookies",
         "p3": "Payments: records of payments and earnings. Credit card numbers are handled by Stripe, and the operator does not receive them",
         "p4": "Posts: content you post and its title, description, and so on",
@@ -1338,7 +1338,7 @@
           "mypage": {
             "title": "Set up your page",
             "text": "Add an avatar, a banner, and a bio. They appear on your user page, so they are the first thing visitors see.",
-            "link": "Go to My Page"
+            "link": "Go to My page"
           },
           "post": {
             "title": "Post your work",
@@ -1551,7 +1551,7 @@
           "text": "Keep a separate channel for each activity. Viewers can subscribe to channels they like.",
           "items": {
             "i1": "Your first channel is created when you sign up.",
-            "i2": "Create new channels from My Page.",
+            "i2": "Create new channels from My page.",
             "i3": "Viewers can subscribe to channels they like."
           },
           "role": "Where your works live"
