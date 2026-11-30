@@ -17,6 +17,7 @@ class ChatData:
     sale_ends_on: date | None
     thread_count: int
     joined_count: int
+    is_member_only: bool
     is_published: bool
     published_at: datetime
     created_at: datetime

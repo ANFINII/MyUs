@@ -27,6 +27,7 @@ class AudioData:
     encode_status: EncodeStatus
     view_count: int
     like_count: int
+    is_member_only: bool
     is_published: bool
     published_at: datetime
     created_at: datetime

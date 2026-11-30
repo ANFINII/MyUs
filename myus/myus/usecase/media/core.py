@@ -39,7 +39,7 @@ from ..comment._convert import get_comments_data
 from ..dto.media import MediaCreateDTO, HomeDTO, VideoDetailDTO, AudioDetailDTO, BlogDetailDTO, ComicDetailDTO, PictureDetailDTO, ChatDetailDTO, VideoCreateDTO, AudioCreateDTO, BlogCreateDTO, ComicCreateDTO, PictureCreateDTO, ChatCreateDTO, VideoUploadDTO, VideoUploadStartDTO, VideoUploadPartDTO, VideoUploadCompleteDTO
 from ..message._convert import get_messages_data
 from ..notification._convert import create_notification_data
-from ..payment._convert import get_video_max_size_data, get_video_ad_off_data, get_chat_joinable_data, get_active_purchase_data, get_high_price_data, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data, get_seller_currency_data
+from ..payment._convert import get_video_max_size_data, get_video_ad_off_data, get_channel_member_data, get_chat_joinable_data, get_active_purchase_data, get_high_price_data, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data, get_seller_currency_data
 from ..series._convert import get_media_series_data
 from ..user.core import get_user_data
 
@@ -94,6 +94,7 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Re
         is_ad_shown=input.is_ad_shown or not is_ad_off,
         view_count=0,
         like_count=0,
+        is_member_only=input.is_member_only,
         is_published=input.is_published,
         published_at=input.published_at,
         created_at=datetime.min,
@@ -236,6 +237,7 @@ def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, image
         encode_status=EncodeStatus.ENCODING,
         view_count=0,
         like_count=0,
+        is_member_only=input.is_member_only,
         is_published=input.is_published,
         published_at=input.published_at,
         created_at=datetime.min,
@@ -320,6 +322,7 @@ def create_blog(user_id: int, input: BlogCreateDTO, image: UploadedFile) -> Resu
         is_promotion=input.is_promotion,
         view_count=0,
         like_count=0,
+        is_member_only=input.is_member_only,
         is_published=input.is_published,
         published_at=input.published_at,
         created_at=datetime.min,
@@ -387,6 +390,7 @@ def create_comic(user_id: int, input: ComicCreateDTO, image: UploadedFile, pages
         free_pages=0,
         view_count=0,
         like_count=0,
+        is_member_only=input.is_member_only,
         is_published=input.is_published,
         published_at=input.published_at,
         created_at=datetime.min,
@@ -455,6 +459,7 @@ def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedF
         is_commercial=False,
         view_count=0,
         like_count=0,
+        is_member_only=input.is_member_only,
         is_published=input.is_published,
         published_at=input.published_at,
         created_at=datetime.min,
@@ -523,6 +528,7 @@ def create_chat(user_id: int, input: ChatCreateDTO) -> Result[MediaCreateDTO, Wr
         sale_ends_on=None,
         thread_count=0,
         joined_count=0,
+        is_member_only=input.is_member_only,
         is_published=input.is_published,
         published_at=input.published_at,
         created_at=datetime.min,
@@ -820,11 +826,17 @@ def get_video_detail(user_id: int | None, ulid: str, is_published: bool = True) 
 
         is_like = like_ret.ok_value
 
-    media_user_ret = get_media_user_data(is_like, obj.channel.id, user_id)
+    member_ret = get_channel_member_data(obj.channel, user_id)
+    if member_ret.is_err:
+        return Result.err(member_ret.err_value)
+
+    is_member = member_ret.ok_value
+    media_user_ret = get_media_user_data(is_like, is_member, obj.channel.id, user_id)
     if media_user_ret.is_err:
         return Result.err(media_user_ret.err_value)
 
     media_user = media_user_ret.ok_value
+    is_shown = not obj.is_member_only or is_member
     series_ret = get_media_series_data(MediaType.VIDEO, obj.id)
     if series_ret.is_err:
         return Result.err(series_ret.err_value)
@@ -836,11 +848,12 @@ def get_video_detail(user_id: int | None, ulid: str, is_published: bool = True) 
         title=obj.title,
         content=obj.content,
         image=create_url(obj.image),
-        video=create_url(obj.video),
-        convert=create_url(obj.convert),
+        video=create_url(obj.video) if is_shown else "",
+        convert=create_url(obj.convert) if is_shown else "",
         is_ad_shown=obj.is_ad_shown or not is_ad_off,
         view_count=obj.view_count,
         like_count=obj.like_count,
+        is_member_only=obj.is_member_only,
         is_published=obj.is_published,
         published_at=obj.published_at,
         created_at=obj.created_at,
@@ -888,11 +901,17 @@ def get_audio_detail(user_id: int | None, ulid: str, is_published: bool = True) 
 
         is_like = like_ret.ok_value
 
-    media_user_ret = get_media_user_data(is_like, obj.channel.id, user_id)
+    member_ret = get_channel_member_data(obj.channel, user_id)
+    if member_ret.is_err:
+        return Result.err(member_ret.err_value)
+
+    is_member = member_ret.ok_value
+    media_user_ret = get_media_user_data(is_like, is_member, obj.channel.id, user_id)
     if media_user_ret.is_err:
         return Result.err(media_user_ret.err_value)
 
     media_user = media_user_ret.ok_value
+    is_shown = not obj.is_member_only or is_member
     series_ret = get_media_series_data(MediaType.AUDIO, obj.id)
     if series_ret.is_err:
         return Result.err(series_ret.err_value)
@@ -917,13 +936,14 @@ def get_audio_detail(user_id: int | None, ulid: str, is_published: bool = True) 
         ulid=obj.ulid,
         title=obj.title,
         content=obj.content,
-        lyric=obj.lyric,
+        lyric=obj.lyric if is_shown else "",
         image=create_url(obj.image),
-        audio=create_url(obj.audio),
+        audio=create_url(obj.audio) if is_shown else "",
         gain=obj.gain,
         view_count=obj.view_count,
         like_count=obj.like_count,
         is_purchased=is_purchased,
+        is_member_only=obj.is_member_only,
         is_published=obj.is_published,
         published_at=obj.published_at,
         created_at=obj.created_at,
@@ -1050,11 +1070,17 @@ def get_blog_detail(user_id: int | None, ulid: str, is_published: bool = True) -
 
         is_like = like_ret.ok_value
 
-    media_user_ret = get_media_user_data(is_like, obj.channel.id, user_id)
+    member_ret = get_channel_member_data(obj.channel, user_id)
+    if member_ret.is_err:
+        return Result.err(member_ret.err_value)
+
+    is_member = member_ret.ok_value
+    media_user_ret = get_media_user_data(is_like, is_member, obj.channel.id, user_id)
     if media_user_ret.is_err:
         return Result.err(media_user_ret.err_value)
 
     media_user = media_user_ret.ok_value
+    is_shown = not obj.is_member_only or is_member
     series_ret = get_media_series_data(MediaType.BLOG, obj.id)
     if series_ret.is_err:
         return Result.err(series_ret.err_value)
@@ -1080,13 +1106,14 @@ def get_blog_detail(user_id: int | None, ulid: str, is_published: bool = True) -
         ulid=obj.ulid,
         title=obj.title,
         content=obj.content,
-        richtext=obj.richtext,
-        paid_text=obj.paid_text if is_owner or is_purchased else "",
+        richtext=obj.richtext if is_shown else "",
+        paid_text=obj.paid_text if is_shown and (is_owner or is_purchased) else "",
         image=create_url(obj.image),
         is_promotion=obj.is_promotion,
         is_purchased=is_purchased,
         view_count=obj.view_count,
         like_count=obj.like_count,
+        is_member_only=obj.is_member_only,
         is_published=obj.is_published,
         published_at=obj.published_at,
         created_at=obj.created_at,
@@ -1135,11 +1162,17 @@ def get_comic_detail(user_id: int | None, ulid: str, is_published: bool = True) 
 
         is_like = like_ret.ok_value
 
-    media_user_ret = get_media_user_data(is_like, obj.channel.id, user_id)
+    member_ret = get_channel_member_data(obj.channel, user_id)
+    if member_ret.is_err:
+        return Result.err(member_ret.err_value)
+
+    is_member = member_ret.ok_value
+    media_user_ret = get_media_user_data(is_like, is_member, obj.channel.id, user_id)
     if media_user_ret.is_err:
         return Result.err(media_user_ret.err_value)
 
     media_user = media_user_ret.ok_value
+    is_shown = not obj.is_member_only or is_member
     series_ret = get_media_series_data(MediaType.COMIC, obj.id)
     if series_ret.is_err:
         return Result.err(series_ret.err_value)
@@ -1168,10 +1201,11 @@ def get_comic_detail(user_id: int | None, ulid: str, is_published: bool = True) 
         content=obj.content,
         image=create_url(obj.image),
         page_count=len(obj.pages),
-        pages=[create_comic_page_url(p) for p in pages],
+        pages=[create_comic_page_url(p) for p in pages] if is_shown else [],
         view_count=obj.view_count,
         like_count=obj.like_count,
         is_purchased=is_purchased,
+        is_member_only=obj.is_member_only,
         is_published=obj.is_published,
         published_at=obj.published_at,
         created_at=obj.created_at,
@@ -1220,11 +1254,17 @@ def get_picture_detail(user_id: int | None, ulid: str, is_published: bool = True
 
         is_like = like_ret.ok_value
 
-    media_user_ret = get_media_user_data(is_like, obj.channel.id, user_id)
+    member_ret = get_channel_member_data(obj.channel, user_id)
+    if member_ret.is_err:
+        return Result.err(member_ret.err_value)
+
+    is_member = member_ret.ok_value
+    media_user_ret = get_media_user_data(is_like, is_member, obj.channel.id, user_id)
     if media_user_ret.is_err:
         return Result.err(media_user_ret.err_value)
 
     media_user = media_user_ret.ok_value
+    is_shown = not obj.is_member_only or is_member
     series_ret = get_media_series_data(MediaType.PICTURE, obj.id)
     if series_ret.is_err:
         return Result.err(series_ret.err_value)
@@ -1255,6 +1295,7 @@ def get_picture_detail(user_id: int | None, ulid: str, is_published: bool = True
         view_count=obj.view_count,
         like_count=obj.like_count,
         is_purchased=is_purchased,
+        is_member_only=obj.is_member_only,
         is_published=obj.is_published,
         published_at=obj.published_at,
         created_at=obj.created_at,
@@ -1263,7 +1304,7 @@ def get_picture_detail(user_id: int | None, ulid: str, is_published: bool = True
         hashtags=obj.hashtags,
         mediaUser=media_user,
         series=series,
-        images=obj.images,
+        images=obj.images if is_shown else [],
         comments=comments,
         product=product,
     )
@@ -1305,14 +1346,6 @@ def get_chat_detail(user_id: int | None, ulid: str, is_published: bool = True) -
 
     is_purchased = purchase is not None
 
-    messages = []
-    if product is None or is_owner or is_purchased:
-        messages_ret = get_messages_data(obj.id, user_id)
-        if messages_ret.is_err:
-            return Result.err(messages_ret.err_value)
-
-        messages = messages_ret.ok_value
-
     is_like = False
     if user_id is not None:
         like_ret = repo.is_liked(obj.id, user_id)
@@ -1321,11 +1354,25 @@ def get_chat_detail(user_id: int | None, ulid: str, is_published: bool = True) -
 
         is_like = like_ret.ok_value
 
-    media_user_ret = get_media_user_data(is_like, obj.channel.id, user_id)
+    member_ret = get_channel_member_data(obj.channel, user_id)
+    if member_ret.is_err:
+        return Result.err(member_ret.err_value)
+
+    is_member = member_ret.ok_value
+    media_user_ret = get_media_user_data(is_like, is_member, obj.channel.id, user_id)
     if media_user_ret.is_err:
         return Result.err(media_user_ret.err_value)
 
     media_user = media_user_ret.ok_value
+    is_shown = not obj.is_member_only or is_member
+    messages = []
+    if is_shown and (product is None or is_owner or is_purchased):
+        messages_ret = get_messages_data(obj.id, user_id)
+        if messages_ret.is_err:
+            return Result.err(messages_ret.err_value)
+
+        messages = messages_ret.ok_value
+
     series_ret = get_media_series_data(MediaType.CHAT, obj.id)
     if series_ret.is_err:
         return Result.err(series_ret.err_value)
@@ -1344,6 +1391,7 @@ def get_chat_detail(user_id: int | None, ulid: str, is_published: bool = True) -
         view_count=obj.view_count,
         like_count=obj.like_count,
         is_purchased=is_purchased,
+        is_member_only=obj.is_member_only,
         is_published=obj.is_published,
         published_at=obj.published_at,
         created_at=obj.created_at,
