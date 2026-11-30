@@ -226,19 +226,25 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   }
 
   const handleWsUpdatePoll = (ulid: string, userUlid: string, votedOptionUlids: string[], poll: MessagePoll) => {
+    const updatePoll = <T extends Message>(m: T): T => {
+      if (m.ulid !== ulid || !m.poll) return m
+      const prevOptions = m.poll.options
+      const options = poll.options.map((o) => ({ ...o, isVoted: userUlid === user.ulid ? votedOptionUlids.includes(o.ulid) : !!prevOptions.find((p) => p.ulid === o.ulid)?.isVoted }))
+      return { ...m, poll: { ...poll, options } }
+    }
     setFormState((prev) => ({
       ...prev,
-      messages: prev.messages.map((m) => {
-        if (m.ulid !== ulid || !m.poll) return m
-        const prevOptions = m.poll.options
-        const options = poll.options.map((o) => ({ ...o, isVoted: userUlid === user.ulid ? votedOptionUlids.includes(o.ulid) : !!prevOptions.find((p) => p.ulid === o.ulid)?.isVoted }))
-        return { ...m, poll: { ...poll, options } }
-      }),
+      messages: prev.messages.map(updatePoll),
+      replies: Object.fromEntries(Object.entries(prev.replies).map(([key, list]) => [key, list.map(updatePoll)])),
     }))
   }
 
   const handlePoll = (ulid: string, poll: MessagePoll) => {
-    setFormState((prev) => ({ ...prev, messages: prev.messages.map((m) => (m.ulid === ulid ? { ...m, poll } : m)) }))
+    setFormState((prev) => ({
+      ...prev,
+      messages: prev.messages.map((m) => (m.ulid === ulid ? { ...m, poll } : m)),
+      replies: Object.fromEntries(Object.entries(prev.replies).map(([key, list]) => [key, list.map((r) => (r.ulid === ulid ? { ...r, poll } : r))])),
+    }))
   }
 
   useChatWebSocket({
@@ -323,10 +329,24 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     if (ret.isErr()) return handleToast(FetchError.Post, true)
   }
 
+  const handleReplyPollCreate = async (question: string, poll: MessagePollCreateIn) => {
+    if (!selectedMessage) return
+    const request: MessageCreateIn = { chatUlid: detail.ulid, text: textHtml(question), parentUlid: selectedMessage.ulid, poll }
+    const ret = await postMessage(request)
+    if (ret.isErr()) return handleToast(FetchError.Post, true)
+  }
+
   const handleAiAsk = async (question: string): Promise<boolean> => {
     const ai = await askAi(detail.ulid, question)
     if (!ai) return false
     setFormState((prev) => ({ ...prev, message: prev.message + aiBlockHtml(ai.text, t('message.ai.label'), ai.provider, ai.model) }))
+    return true
+  }
+
+  const handleReplyAiAsk = async (question: string): Promise<boolean> => {
+    const ai = await askAi(detail.ulid, question)
+    if (!ai) return false
+    setFormState((prev) => ({ ...prev, reply: prev.reply + aiBlockHtml(ai.text, t('message.ai.label'), ai.provider, ai.model) }))
     return true
   }
 
@@ -345,7 +365,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     e.preventDefault()
     if (loading || !selectedMessage || reply.replace(/<[^>]*>/g, '').trim().length === 0) return
     handleLoading(true)
-    const request: MessageCreateIn = { chatUlid: detail.ulid, text: reply, parentUlid: selectedMessage.ulid }
+    const request: MessageCreateIn = { chatUlid: detail.ulid, text: normalizeAiBlocks(reply, t('message.ai.postedLabel')), parentUlid: selectedMessage.ulid }
     const ret = await postMessage(request)
     handleLoading(false)
     if (ret.isErr()) return handleToast(FetchError.Post, true)
@@ -417,6 +437,8 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                 reply={reply}
                 mentionUsers={mentionUsers}
                 isDisabled={isDisabled}
+                isAiConnected={user.isAiConnected}
+                isAsking={isAsking}
                 onClose={() => handleThread()}
                 onResize={handleThreadResize}
                 onChange={handleReply}
@@ -426,6 +448,8 @@ export default function ChatDetail(props: Props): React.JSX.Element {
                 onReaction={handleReaction}
                 onVote={handleVote}
                 onPollClose={handlePollClose}
+                onPollCreate={handleReplyPollCreate}
+                onAiAsk={handleReplyAiAsk}
               />
             </div>
             <SectionContent

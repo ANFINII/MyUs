@@ -1,10 +1,8 @@
-import { RefObject, useState } from 'react'
+import { RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MentionUser, Message, MessagePollCreateIn } from 'types/internal/message'
 import { ReactionEmoji } from 'utils/constants/enum'
-import PollCreateModal from 'components/widgets/Modal/PollCreate'
 import style from './SectionMain.module.scss'
-import AiAsk from '../AiAsk'
 import ChatEditor from '../ChatEditor'
 import DateDivider from '../DateDivider'
 import MessageItem from '../MessageItem'
@@ -34,21 +32,6 @@ export default function SectionMain(props: Props): React.JSX.Element {
   const { messageAreaRef, messages, focusUlid, message, mentionUsers, isDisabled, isAiConnected, isAsking, onThread, onChange, onSubmit, onEdit, onDelete, onReaction, onVote, onPollClose, onPollCreate, onAiAsk } = props
 
   const { t } = useTranslation()
-  const [isModal, setIsModal] = useState<boolean>(false)
-  const [isAi, setIsAi] = useState<boolean>(false)
-
-  const handleModal = () => setIsModal(!isModal)
-  const handleAi = () => setIsAi(!isAi)
-
-  const handleAiAsk = async (question: string) => {
-    const isDone = await onAiAsk(question)
-    if (isDone) setIsAi(false)
-  }
-
-  const handlePollCreate = (question: string, poll: MessagePollCreateIn) => {
-    onPollCreate(question, poll)
-    setIsModal(false)
-  }
 
   return (
     <div ref={messageAreaRef} className={style.chat_section_main}>
@@ -59,12 +42,20 @@ export default function SectionMain(props: Props): React.JSX.Element {
         </div>
       ))}
       <footer className={style.chat_footer}>
-        {isAi && <AiAsk isAsking={isAsking} onAsk={handleAiAsk} onClose={handleAi} />}
         <form onSubmit={onSubmit}>
-          <ChatEditor value={message} mentionUsers={mentionUsers} onChange={onChange} disabled={isDisabled} placeholder={isDisabled ? t('message.loginRequired') : ''} isAiDisabled={!isAiConnected} onPoll={handleModal} onAi={handleAi} />
+          <ChatEditor
+            value={message}
+            mentionUsers={mentionUsers}
+            disabled={isDisabled}
+            placeholder={isDisabled ? t('message.loginRequired') : ''}
+            isAiConnected={isAiConnected}
+            isAsking={isAsking}
+            onChange={onChange}
+            onPollCreate={onPollCreate}
+            onAiAsk={onAiAsk}
+          />
         </form>
       </footer>
-      <PollCreateModal open={isModal} onClose={handleModal} onCreate={handlePollCreate} />
     </div>
   )
 }
