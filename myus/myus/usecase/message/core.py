@@ -72,6 +72,11 @@ def get_replies(user_id: int, message_ulid: str) -> Result[list[MessageDTO], Acc
         return Result.err(reaction_map_ret.err_value)
 
     reaction_map = reaction_map_ret.ok_value
+    poll_map_ret = get_poll_map_data([m.id for m in messages], user_id)
+    if poll_map_ret.is_err:
+        return Result.err(poll_map_ret.err_value)
+
+    poll_map = poll_map_ret.ok_value
     data = [
         MessageDTO(
             ulid=m.ulid,
@@ -82,7 +87,7 @@ def get_replies(user_id: int, message_ulid: str) -> Result[list[MessageDTO], Acc
             author=author_map[m.author_id],
             reply_authors=[],
             reactions=reaction_map[m.id],
-            poll=None,
+            poll=poll_map.get(m.id),
         ) for m in messages
     ]
 
@@ -178,10 +183,6 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str, po
             log.warning("not found", parent_ulid=parent_ulid)
             return Result.err(NotFoundError("error.messageCreateFailed"))
         parent_id = parent_ids[0]
-
-    if poll is not None and parent_id is not None:
-        log.warning("poll in reply", parent_ulid=parent_ulid)
-        return Result.err(ForbiddenError("error.messageCreateFailed"))
 
     if poll is not None:
         ends_at_ret = validate_ends_at(poll.ends_at, timezone.now())

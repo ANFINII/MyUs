@@ -51,27 +51,6 @@
     > div:last-of-type {
       margin-bottom: 10px;
     }
-
-    .thread_footer {
-      position: sticky;
-      bottom: 0;
-      width: 100%;
-      padding: 0 12px 6px 12px;
-      margin: 0;
-      margin-top: auto;
-      z-index: 50;
-
-      &::before {
-        content: '';
-        position: absolute;
-        top: 4px;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        background: rgb(255, 255, 255);
-        z-index: -1;
-      }
-    }
   }
 }
 
