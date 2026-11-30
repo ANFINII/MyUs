@@ -60,10 +60,10 @@ def get_media_repository(media_type: MediaType) -> MediaInterfaceType:
 
 def media_sort_type(sort: MediaSort) -> SortType:
     match sort:
-        case MediaSort.RECOMMEND | MediaSort.TRENDING:
-            return SortType.SCORE
         case MediaSort.LATEST:
             return SortType.CREATED_AT
+        case MediaSort.RECOMMEND | MediaSort.TRENDING:
+            return SortType.SCORE
         case _:
             assert_never(sort)
 

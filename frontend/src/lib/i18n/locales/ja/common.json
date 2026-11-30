@@ -364,9 +364,9 @@
     "result": "「{{name}}」の検索結果「{{count}}」件"
   },
   "mediaSort": {
+    "Latest": "新しい",
     "Recommend": "おすすめ",
-    "Trending": "急上昇",
-    "Latest": "新しい"
+    "Trending": "急上昇"
   },
   "status": {
     "back": "戻る",

@@ -373,9 +373,9 @@
     "result": "{{count}} results for \"{{name}}\""
   },
   "mediaSort": {
+    "Latest": "Newest",
     "Recommend": "Recommended",
-    "Trending": "Trending",
-    "Latest": "Newest"
+    "Trending": "Trending"
   },
   "status": {
     "back": "Back",
