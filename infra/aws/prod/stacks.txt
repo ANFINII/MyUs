@@ -4,6 +4,7 @@ common/ecr
 common/acm
 general/cost
 general/iam-role
+general/audit
 products/myus/media
 products/myus/frontend
 products/myus/database
