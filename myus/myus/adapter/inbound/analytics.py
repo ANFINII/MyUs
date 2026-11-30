@@ -7,7 +7,7 @@ from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from myus.utils.enum.analytics import AnalyticsPeriod
 from myus.utils.enum.media import MediaType
 from .auth import auth_check
-from .schema.analytics import AnalyticsEarningOut, AnalyticsOut, AnalyticsSeriesOut, AnalyticsWorkOut
+from .schema.analytics import AnalyticsSeriesOut, AnalyticsEarningOut, AnalyticsWorkOut, AnalyticsOut
 from .schema.common import ErrorOut, ErrorType
 
 

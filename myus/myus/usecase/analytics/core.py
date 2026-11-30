@@ -11,7 +11,7 @@ from myus.utils.enum.i18n import Currency
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.payment import LedgerEntryType
 from myus.utils.functions.common import create_url
-from ..dto.analytics import AnalyticsDTO, AnalyticsEarningDTO, AnalyticsSeriesDTO, AnalyticsWorkDTO
+from ..dto.analytics import AnalyticsSeriesDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsDTO
 from ..media._convert import get_media_repository
 from ..payment._convert import get_payment_seller_data
 from ..series._convert import MediaDataType, media_image
