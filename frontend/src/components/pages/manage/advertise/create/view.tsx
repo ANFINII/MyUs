@@ -95,7 +95,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
     const { title, url, content, image, endsOn } = values
     if (!validate(isAll ? { title, url, content, image } : { title, url, content, image, endsOn })) return
     if (isVideoLong) {
-      handleToast('error.adVideoLength', true)
+      handleToast('error.adVideoTooLong', true)
       return
     }
     handleLoading(true)
@@ -136,7 +136,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
           <Input label={t('manage.form.url')} name="url" type="url" maxLength={500} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" required error={error} onChange={handleText} />
           <InputFile label={t('manage.form.image')} accept="image/*" required error={error} onChange={handleImage} />
-          <InputFile label={t('manage.advertise.video')} accept="video/*" error={isVideoLong ? t('error.adVideoLength') : undefined} onChange={handleVideo} />
+          <InputFile label={t('manage.advertise.video')} accept="video/*" error={isVideoLong ? t('error.adVideoTooLong') : undefined} onChange={handleVideo} />
           {isAll ? (
             <>
               <RegionSelect regions={values.regions} onChange={handleRegions} />
