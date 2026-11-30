@@ -1,6 +1,6 @@
 import { useState, SetStateAction, ChangeEvent, Dispatch } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Reply, Comment, CommnetIn } from 'types/internal/comment'
+import { Reply, Comment, CommentCreateIn } from 'types/internal/comment'
 import { postComment } from 'api/internal/comment'
 import { FetchError } from 'utils/constants/enum'
 import { pathMediaName } from 'utils/functions/common'
@@ -47,7 +47,7 @@ export default function CommentContent(props: Props): React.JSX.Element {
     const typeName = commentTypeNameEnum(pathMediaName(router.pathname))
     const objectUlid = String(router.query.ulid ?? '')
     const parentUlid = ulid
-    const request: CommnetIn = { text, typeName, objectUlid, parentUlid }
+    const request: CommentCreateIn = { text, typeName, objectUlid, parentUlid }
     const ret = await postComment(request)
     if (ret.isErr()) {
       handleLoading(false)

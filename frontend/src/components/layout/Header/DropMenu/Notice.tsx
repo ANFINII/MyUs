@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
-import { Notification, NotificationOut } from 'types/internal/user'
+import { NotificationItemOut, NotificationOut } from 'types/internal/user'
 import { postNotificationConfirmed, postNotificationDeleted } from 'api/internal/user'
 import { FetchError, NotificationType } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
@@ -55,7 +55,7 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
     )
   }
 
-  const handleClick = (notification: Notification) => async () => {
+  const handleClick = (notification: NotificationItemOut) => async () => {
     const { ulid, contentObject, sender, isConfirmed } = notification
     const { mediaType, mediaUlid, threadUlid } = contentObject
     if (!mediaType) handleRouter(`/userpage/${sender.ulid}`)
@@ -72,7 +72,7 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
     }))
   }
 
-  const handleDelete = (notification: Notification) => async (e: React.MouseEvent) => {
+  const handleDelete = (notification: NotificationItemOut) => async (e: React.MouseEvent) => {
     const { ulid, isConfirmed } = notification
     e.stopPropagation()
     const ret = await postNotificationDeleted(ulid)

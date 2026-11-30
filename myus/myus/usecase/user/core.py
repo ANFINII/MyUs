@@ -19,7 +19,7 @@ from myus.utils.functions.media import save_upload, validate_uploads
 from myus.utils.functions.validation import has_birthday, has_email, has_number, has_password, has_username, has_weak_password
 from ._convert import get_ai_repository, save_user_data
 from ..analytics._convert import save_analytics_count_data
-from ..dto.user import LikeDTO, SettingCustomDTO, SettingMypageDTO, SettingNotificationDTO, SettingProfileDTO, SignupDTO
+from ..dto.user import LikeDTO, UserCustomDTO, UserMypageDTO, UserNotificationDTO, UserProfileDTO, SignupDTO
 from ..media._convert import get_media_repository
 from ..notification._convert import create_notification_data, delete_notification_data
 
@@ -47,7 +47,7 @@ def get_user_data(user_id: int = 0, ulid: str = "") -> Result[UserAllData | None
 
 
 @Result.shield_exception()
-def update_profile(user_id: int, input: SettingProfileDTO, avatar_file: UploadedFile) -> Result[None, InputError]:
+def update_profile(user_id: int, input: UserProfileDTO, avatar_file: UploadedFile) -> Result[None, InputError]:
     upload_ret = validate_uploads([(avatar_file, ImageUpload.USER)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
@@ -111,7 +111,7 @@ def update_profile(user_id: int, input: SettingProfileDTO, avatar_file: Uploaded
 
 
 @Result.shield_exception()
-def update_mypage(user_id: int, input: SettingMypageDTO, banner_file: UploadedFile) -> Result[None, InputError]:
+def update_mypage(user_id: int, input: UserMypageDTO, banner_file: UploadedFile) -> Result[None, InputError]:
     upload_ret = validate_uploads([(banner_file, ImageUpload.USER)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
@@ -142,7 +142,7 @@ def update_mypage(user_id: int, input: SettingMypageDTO, banner_file: UploadedFi
 
 
 @Result.shield_exception()
-def update_custom(user_id: int, input: SettingCustomDTO) -> Result[None, FindError]:
+def update_custom(user_id: int, input: UserCustomDTO) -> Result[None, FindError]:
     data_ret = get_user_data(user_id)
     if data_ret.is_err:
         return Result.err(data_ret.err_value)
@@ -214,7 +214,7 @@ def delete_custom_ai(user_id: int) -> Result[None, FindError]:
 
 
 @Result.shield_exception()
-def update_notification(user_id: int, input: SettingNotificationDTO) -> Result[None, FindError]:
+def update_notification(user_id: int, input: UserNotificationDTO) -> Result[None, FindError]:
     data_ret = get_user_data(user_id)
     if data_ret.is_err:
         return Result.err(data_ret.err_value)

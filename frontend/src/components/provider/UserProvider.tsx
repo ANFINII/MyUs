@@ -1,11 +1,11 @@
 import { useState, createContext, useEffect, useCallback } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { UserMe } from 'types/internal/user'
+import { UserOut } from 'types/internal/user'
 import { getUser } from 'api/internal/user'
 import { BarColor, PlayerColor } from 'utils/constants/enum'
 
 export interface UserContextType {
-  user: UserMe
+  user: UserOut
   resetUser: () => void
   updateUser: () => Promise<void>
 }
@@ -22,7 +22,7 @@ export function UserProvider(props: Props): React.JSX.Element {
   const { children } = props
 
   const queryClient = useQueryClient()
-  const [user, setUser] = useState<UserMe>(initUser)
+  const [user, setUser] = useState<UserOut>(initUser)
 
   const resetUser = useCallback(() => {
     queryClient.clear()

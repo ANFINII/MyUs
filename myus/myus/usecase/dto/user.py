@@ -56,7 +56,7 @@ class PasswordResetDTO:
 
 
 @dataclass(frozen=True, slots=True)
-class SettingProfileDTO:
+class UserProfileDTO:
     email: str
     username: str
     nickname: str
@@ -75,20 +75,20 @@ class SettingProfileDTO:
 
 
 @dataclass(frozen=True, slots=True)
-class SettingMypageDTO:
+class UserMypageDTO:
     email: str
     bio: str
 
 
 @dataclass(frozen=True, slots=True)
-class SettingCustomDTO:
+class UserCustomDTO:
     bar_color: BarColor
     player_color: PlayerColor
     is_ad_shown: bool
 
 
 @dataclass(frozen=True, slots=True)
-class SettingNotificationDTO:
+class UserNotificationDTO:
     is_video: bool
     is_audio: bool
     is_blog: bool

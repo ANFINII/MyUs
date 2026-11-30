@@ -1,6 +1,6 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ProfileOut, ProfileIn } from 'types/internal/user'
+import { UserProfileOut, UserProfileIn } from 'types/internal/user'
 import { getAddress } from 'api/external/address'
 import { putSettingProfile } from 'api/internal/setting'
 import { prefectures } from 'utils/constants/address'
@@ -27,7 +27,7 @@ import TableRow from 'components/parts/Table/Row'
 import AvatarInput from 'components/widgets/AvatarInput'
 
 interface Props {
-  profile: ProfileOut
+  profile: UserProfileOut
 }
 
 export default function SettingProfileEdit(props: Props): React.JSX.Element {
@@ -42,7 +42,7 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
   const { message, setMessage, handleError } = useApiError()
   const [avatarFile, setAvatarFile] = useState<File>()
   const [avatarPreview, setAvatarPreview] = useState<string>()
-  const [values, setValues] = useState<ProfileOut>(profile)
+  const [values, setValues] = useState<UserProfileOut>(profile)
 
   const countryOptions = Object.entries(t('country', { returnObjects: true })).map(([value, label]) => ({ label, value }))
   const prefectureOptions = prefectures.map((p) => ({ label: t(`prefecture.${p.key}`), value: p.value }))
@@ -75,7 +75,7 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
     const { email, username, nickname, lastName, firstName, phone, postalCode } = values
     if (!validate({ email, username, nickname, lastName, firstName, phone, postalCode })) return
     handleLoading(true)
-    const request: ProfileIn = { ...values, avatarFile }
+    const request: UserProfileIn = { ...values, avatarFile }
     const ret = await putSettingProfile(request)
     handleLoading(false)
     if (ret.isErr()) {

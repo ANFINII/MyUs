@@ -1,6 +1,6 @@
 import { AiProvider, BarColor, Country, GenderType, MediaType, NotificationObjectType, NotificationType, PlayerColor } from 'utils/constants/enum'
 
-export interface UserMe {
+export interface UserOut {
   avatar: string
   ulid: string
   nickname: string
@@ -25,7 +25,7 @@ export interface NotificationUser {
   nickname: string
 }
 
-export interface ProfileOut {
+export interface UserProfileOut {
   avatar: string
   email: string
   username: string
@@ -44,7 +44,7 @@ export interface ProfileOut {
   street: string
 }
 
-export interface ProfileIn {
+export interface UserProfileIn {
   avatarFile?: File
   email: string
   username: string
@@ -63,7 +63,7 @@ export interface ProfileIn {
   street: string
 }
 
-export interface MypageOut {
+export interface UserMypageOut {
   ulid: string
   banner: string
   email: string
@@ -75,7 +75,7 @@ export interface MypageOut {
   planEndsAt?: Date
 }
 
-export interface MypageIn {
+export interface UserMypageIn {
   bannerFile?: File
   email: string
   bio: string
@@ -124,7 +124,7 @@ export interface SearchTagOut {
   sequence: number
 }
 
-export interface ContentObject {
+export interface NotificationContentOut {
   id: number
   ulid: string
   title: string
@@ -135,29 +135,27 @@ export interface ContentObject {
   threadUlid: string
 }
 
-export interface Notification {
+export interface NotificationItemOut {
   ulid: string
   sender: NotificationUser
   receiver: NotificationUser
   typeNo: number
   typeName: NotificationType
   objectType: NotificationObjectType
-  contentObject: ContentObject
+  contentObject: NotificationContentOut
   isConfirmed: boolean
 }
 
 export interface NotificationOut {
   count: number
-  items: Notification[]
+  items: NotificationItemOut[]
 }
 
-export interface UserCustom {
+export interface UserCustomIn {
   barColor: BarColor
   playerColor: PlayerColor
   isAdShown: boolean
 }
-
-export type UserCustomIn = UserCustom
 
 export interface UserCustomOut {
   plan: string
@@ -173,7 +171,7 @@ export interface UserCustomAiIn {
   apiKey: string
 }
 
-export interface UserNotification {
+export interface UserNotificationIn {
   isVideo: boolean
   isAudio: boolean
   isBlog: boolean
@@ -187,5 +185,4 @@ export interface UserNotification {
   isViews: boolean
 }
 
-export type UserNotificationIn = UserNotification
-export type UserNotificationOut = UserNotification
+export type UserNotificationOut = UserNotificationIn

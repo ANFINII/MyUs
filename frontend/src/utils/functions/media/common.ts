@@ -1,4 +1,4 @@
-import { MediaHome } from 'types/internal/media/output'
+import { HomeOut } from 'types/internal/media/output'
 import { RelationItem } from 'types/internal/relation'
 import { CommentType, MediaType } from 'utils/constants/enum'
 import { assertUnexpected } from 'utils/functions/common'
@@ -48,7 +48,7 @@ export const commentTypeNameEnum = (typeName: string) => {
   }
 }
 
-export const relationItems = (media: MediaHome): RelationItem[] => {
+export const relationItems = (media: HomeOut): RelationItem[] => {
   const { videos, audios, blogs, comics, pictures, chats } = media
   const items = (mediaType: MediaType, list: { ulid: string; title: string }[]) => list.map((m) => ({ mediaType, ulid: m.ulid, title: m.title }))
   return [

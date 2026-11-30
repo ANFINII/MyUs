@@ -1,4 +1,4 @@
-import { MediaHome } from 'types/internal/media/output'
+import { HomeOut } from 'types/internal/media/output'
 import CardIndexList from 'components/widgets/Card/IndexList'
 import AudioCard from 'components/widgets/Card/Media/Audio'
 import BlogCard from 'components/widgets/Card/Media/Blog'
@@ -8,7 +8,7 @@ import PictureCard from 'components/widgets/Card/Media/Picture'
 import VideoCard from 'components/widgets/Card/Media/Video'
 
 interface Props {
-  media: MediaHome
+  media: HomeOut
 }
 
 export default function MediaIndexList(props: Props): React.JSX.Element {

@@ -1,23 +1,23 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { ErrorOut } from 'types/internal/common'
-import { ProfileOut, ProfileIn, MypageOut, MypageIn, UserCustomOut, UserCustomIn, UserCustomAiIn, UserNotificationOut, UserNotificationIn } from 'types/internal/user'
+import { UserProfileOut, UserProfileIn, UserMypageOut, UserMypageIn, UserCustomOut, UserCustomIn, UserCustomAiIn, UserNotificationOut, UserNotificationIn } from 'types/internal/user'
 import { apiSettingProfile, apiSettingMypage, apiSettingCustom, apiSettingCustomAi, apiSettingNotification } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
-export const getSettingProfile = async (): Promise<ApiOut<ProfileOut>> => {
+export const getSettingProfile = async (): Promise<ApiOut<UserProfileOut>> => {
   return await apiOut(apiClient('json').get(apiSettingProfile))
 }
 
-export const putSettingProfile = async (request: ProfileIn): Promise<ApiOut<ErrorOut>> => {
+export const putSettingProfile = async (request: UserProfileIn): Promise<ApiOut<ErrorOut>> => {
   return await apiOut(apiClient('form').put(apiSettingProfile, camelSnake(request)))
 }
 
-export const getSettingMypage = async (): Promise<ApiOut<MypageOut>> => {
+export const getSettingMypage = async (): Promise<ApiOut<UserMypageOut>> => {
   return await apiOut(apiClient('json').get(apiSettingMypage))
 }
 
-export const putSettingMypage = async (request: MypageIn): Promise<ApiOut<ErrorOut>> => {
+export const putSettingMypage = async (request: UserMypageIn): Promise<ApiOut<ErrorOut>> => {
   return await apiOut(apiClient('form').put(apiSettingMypage, camelSnake(request)))
 }
 

@@ -1,7 +1,7 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Channel, SubscribeOut } from 'types/internal/channel'
-import { Comment, CommnetIn } from 'types/internal/comment'
+import { Comment, CommentCreateIn } from 'types/internal/comment'
 import { Hashtag } from 'types/internal/hashtag'
 import { MediaUser } from 'types/internal/media/output'
 import { LikeMediaIn } from 'types/internal/user'
@@ -105,7 +105,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
     handleLoading(true)
     const typeName = commentTypeNameEnum(pathMediaName(router.pathname))
     const objectUlid = String(router.query.ulid ?? '')
-    const request: CommnetIn = { text, typeName, objectUlid, parentUlid: '' }
+    const request: CommentCreateIn = { text, typeName, objectUlid, parentUlid: '' }
     const ret = await postComment(request)
     if (ret.isErr()) {
       handleLoading(false)

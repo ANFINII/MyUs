@@ -3,7 +3,7 @@ import { ApiOut, apiOut } from 'lib/error'
 import { AdvertiseList } from 'types/internal/advertise'
 import { ErrorOut } from 'types/internal/common'
 import { SearchParams } from 'types/internal/media/output'
-import { FollowIn, FollowOut, FollowUser, LikeCommentIn, LikeMediaIn, LikeOut, NotificationOut, SearchTagIn, SearchTagOut, UserMe } from 'types/internal/user'
+import { FollowIn, FollowOut, FollowUser, LikeCommentIn, LikeMediaIn, LikeOut, NotificationOut, SearchTagIn, SearchTagOut, UserOut } from 'types/internal/user'
 import { UserpageMedia, UserpageOut } from 'types/internal/userpage'
 import {
   apiFollowees,
@@ -23,7 +23,7 @@ import {
 } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
-export const getUser = async (): Promise<ApiOut<UserMe>> => {
+export const getUser = async (): Promise<ApiOut<UserOut>> => {
   return await apiOut(apiClient('json').get(apiUser))
 }
 
