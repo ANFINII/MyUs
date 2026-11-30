@@ -3,6 +3,7 @@ import { MediaType } from 'utils/constants/enum'
 export interface MediaIn {
   channelUlid: string
   categoryUlid: string
+  isLimited: boolean
   isPublished: boolean
   publishedAt: Date
   title: string
@@ -67,6 +68,7 @@ export interface ChatIn extends MediaIn {
 export interface MediaUpdateIn {
   title: string
   content: string
+  isLimited: boolean
   isPublished: boolean
   publishedAt: Date
   categoryUlid: string

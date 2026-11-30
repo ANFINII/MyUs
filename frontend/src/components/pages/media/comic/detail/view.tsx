@@ -6,6 +6,7 @@ import ImageViewer from 'components/widgets/ImageViewer'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
 import Paywall from 'components/widgets/Paywall'
+import PaywallMembership from 'components/widgets/Paywall/Membership'
 
 interface Props {
   data: ComicDetails
@@ -18,12 +19,14 @@ export default function ComicDetail(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
 
-  const isLocked = !!product && pages.length < pageCount && !isPurchased
+  const isMemberLocked = other.isLimited && !other.mediaUser.isMember
+  const isLocked = !isMemberLocked && !!product && pages.length < pageCount && !isPurchased
 
   return (
     <Main metaTitle="Comic">
       <MediaDetail isPublished={isPublished}>
         <ImageViewer pages={[image, ...pages]} />
+        {isMemberLocked && <PaywallMembership channelUlid={other.channel.ulid} />}
         {isLocked && product && <Paywall title={t('media.comic.paywallTitle')} notice={t('media.comic.paywallNotice')} product={product} />}
         <MediaDetailCommon media={{ mediaPath: MediaPath.Comic, ...other }} list={list} series={series} />
       </MediaDetail>

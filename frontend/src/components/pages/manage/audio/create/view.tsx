@@ -24,6 +24,7 @@ import Textarea from 'components/parts/Input/Textarea'
 import ToggleCard from 'components/parts/Input/ToggleCard'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
+import LimitedToggle from 'components/widgets/LimitedToggle'
 import style from '../../Form.module.scss'
 import LyricEditor from '../LyricEditor'
 
@@ -44,7 +45,7 @@ export default function AudioCreate(props: Props): React.JSX.Element {
   const { error, validate } = useRequired()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [audioUrl, setAudioUrl] = useState<string>('')
-  const [values, setValues] = useState<AudioIn>({ channelUlid, categoryUlid: '', isPublished: true, publishedAt: datetimeHour(), title: '', content: '', lyric: '' })
+  const [values, setValues] = useState<AudioIn>({ channelUlid, categoryUlid: '', isLimited: false, isPublished: true, publishedAt: datetimeHour(), title: '', content: '', lyric: '' })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -55,6 +56,7 @@ export default function AudioCreate(props: Props): React.JSX.Element {
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleImage = (file: File) => setValues({ ...values, image: file })
+  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
 
@@ -93,6 +95,7 @@ export default function AudioCreate(props: Props): React.JSX.Element {
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
+          <LimitedToggle channelUlid={values.channelUlid} isActive={values.isLimited} onClick={handleLimited} />
           <DateSelect label={t('manage.form.publishedAt')} value={values.publishedAt} mode="future" isTime onChange={handlePublishedAt} />
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={values.channelUlid} options={channelOptions} onChange={handleSelect} />
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />

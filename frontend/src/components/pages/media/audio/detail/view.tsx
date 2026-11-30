@@ -12,6 +12,7 @@ import AudioPlayer from 'components/widgets/AudioPlayer'
 import Lyric from 'components/widgets/Lyric'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
+import PaywallMembership from 'components/widgets/Paywall/Membership'
 import PlaylistAdd from 'components/widgets/PlaylistAdd'
 import style from './Detail.module.scss'
 import HiresDownload from '../HiresDownload'
@@ -33,6 +34,7 @@ export default function AudioDetail(props: Props): React.JSX.Element {
   const audioRef = useRef<HTMLAudioElement>(null)
 
   const isOwner = user.isActive && user.ulid === other.channel.owner.ulid
+  const isMemberLocked = other.isLimited && !other.mediaUser.isMember
 
   const handleSpeed = (e: ChangeEvent<HTMLInputElement>) => setSpeed(Number(e.target.value))
   const handleLyricView = () => setIsLyricView(!isLyricView)
@@ -53,7 +55,7 @@ export default function AudioDetail(props: Props): React.JSX.Element {
             <ExImage src={image || other.channel.avatar} className={style.thumbnail} />
           </div>
           <VStack gap="6" className={style.controls}>
-            <AudioPlayer src={audio} gain={gain} playbackRate={speed} isVolumeInline repeat={repeat} audioRef={audioRef} onTimeUpdate={setCurrentTime} onRepeat={handleRepeat} />
+            {!isMemberLocked && <AudioPlayer src={audio} gain={gain} playbackRate={speed} isVolumeInline repeat={repeat} audioRef={audioRef} onTimeUpdate={setCurrentTime} onRepeat={handleRepeat} />}
             <HStack justify="between">
               <SpeedControl value={speed} onChange={handleSpeed} className={style.speed} />
               <div className={style.actions}>
@@ -63,6 +65,7 @@ export default function AudioDetail(props: Props): React.JSX.Element {
             </HStack>
           </VStack>
         </div>
+        {isMemberLocked && <PaywallMembership channelUlid={other.channel.ulid} />}
         {lyric && (
           <Lyric lyric={lyric} currentTime={currentTime} isExpand={isLyricView} onSeek={handleSeek} onExpand={handleLyricView} />
         )}

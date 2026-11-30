@@ -33,6 +33,7 @@ import MediaIndexList from 'components/widgets/Card/MediaIndexList'
 import PlaylistCard from 'components/widgets/Card/Playlist'
 import SeriesCard from 'components/widgets/Card/Series'
 import MediaDescription from 'components/widgets/Media/Description'
+import MembershipButton from 'components/widgets/MembershipButton'
 import Empty from 'components/widgets/Status/Empty'
 import style from './Userpage.module.scss'
 
@@ -204,6 +205,7 @@ export default function Userpage(props: Props): React.JSX.Element {
                       channel={selectedChannel}
                       onSubscribe={handleSubscribe}
                     />
+                    <MembershipButton channelUlid={selectedChannel.ulid} isSelf={isSelf} />
                   </span>
                 </div>
               )}

@@ -3,6 +3,7 @@ import { Audio } from 'types/internal/media/output'
 import cx from 'utils/functions/cx'
 import { formatTime } from 'utils/functions/datetime'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
+import { useRouter } from 'components/hooks/useRouter'
 import Card from 'components/parts/Card'
 import ExImage from 'components/parts/ExImage'
 import PlaylistAdd from 'components/widgets/PlaylistAdd'
@@ -18,13 +19,14 @@ export default function AudioCard(props: Props): React.JSX.Element {
   const { item, items = [item] } = props
   const { ulid, image, audio, channel } = item
 
+  const router = useRouter()
   const { current, play, toggle } = useAudioPlayer()
   const [duration, setDuration] = useState<number>(0)
 
   const isCurrent = current?.ulid === ulid
 
   const handleDuration = () => {
-    if (duration > 0) return
+    if (duration > 0 || audio === '') return
     const element = document.createElement('audio')
     element.preload = 'metadata'
     element.onloadedmetadata = () => setDuration(isFinite(element.duration) ? element.duration : 0)
@@ -32,6 +34,7 @@ export default function AudioCard(props: Props): React.JSX.Element {
   }
 
   const handlePlay = () => {
+    if (audio === '') return router.push(`/media/audio/${ulid}`)
     handleDuration()
     if (isCurrent) return toggle()
     play(

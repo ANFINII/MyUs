@@ -99,7 +99,7 @@ export default function UserpagePlaylist(props: Props): React.JSX.Element {
                   </span>
                   <time className={style.date}>{formatNumericDate(audio.publishedAt)}</time>
                 </div>
-                <audio src={audio.audio} preload="metadata" onLoadedMetadata={(e) => handleDuration(audio.ulid, e)} hidden />
+                {audio.audio !== '' && <audio src={audio.audio} preload="metadata" onLoadedMetadata={(e) => handleDuration(audio.ulid, e)} hidden />}
               </li>
             ))}
           </ul>

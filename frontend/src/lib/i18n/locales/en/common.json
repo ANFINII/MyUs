@@ -70,6 +70,14 @@
     "notPaidContent": "This is not for sale",
     "purchaseOwnContent": "You cannot buy what you are selling",
     "alreadyPurchased": "You have already bought this",
+    "membershipPriceRange": "Set the monthly price between 100 and 10,000",
+    "membershipPlanRequired": "You need the Premium plan or higher to open a membership",
+    "membershipHasMembers": "You cannot close a membership once anyone has joined",
+    "membershipNotFound": "This channel does not have a membership",
+    "membershipClosed": "This channel is not accepting new members",
+    "joinOwnMembership": "You cannot become a member of your own channel",
+    "alreadyMember": "You are already a member",
+    "forbidden": "You cannot do this",
     "sellerNotReady": "You cannot buy this yet because the creator is still getting ready to sell it",
     "deletePurchased": "You cannot delete this because someone has bought it",
     "saleStopPurchased": "You cannot stop selling this because someone has bought it",
@@ -508,6 +516,9 @@
     "form": {
       "publish": "Publish",
       "publishedAt": "Publish at",
+      "limited": "Members only",
+      "limitedHint": "Open a membership to use this.",
+      "limitedSetting": "Go to My page settings",
       "advertise": "Show site-wide ads",
       "adPlanHint": "A Standard plan or higher is required to turn off ads on your videos.",
       "channel": "Channel",
@@ -683,7 +694,16 @@
       "createChannel": "Create channel",
       "avatar": "Avatar",
       "channelName": "Channel name",
-      "description": "Description"
+      "description": "Description",
+      "membership": "Membership",
+      "membershipNone": "Not open",
+      "membershipPrice": "{{price}} / month",
+      "membershipOpen": "Open a membership",
+      "membershipPriceLabel": "Monthly price {{currency}}",
+      "membershipHint": "Set between 100 and 10,000. A new price applies only to people who join after the change. You cannot close a membership once anyone has joined.",
+      "membershipPlanHint": "You need the Premium plan or higher to open a membership.",
+      "membershipSaved": "Membership saved",
+      "membershipDeleted": "Membership closed"
     },
     "channelCreate": {
       "title": "Create channel",
@@ -777,6 +797,7 @@
         "paidContent": "Content sales",
         "paidChat": "Paid chat",
         "longHires": "Post hi-res audio of 1 hour or longer",
+        "membership": "Membership",
         "playlist": "Create playlists",
         "series": "Create series",
         "aiChat": "AI in chat",
@@ -799,7 +820,8 @@
           "videoAdsOff": "Turn off video ads",
           "paidContent": "Sell content",
           "paidChat": "Paid chat",
-          "longHires": "Post Hi-Res over 1 hour"
+          "longHires": "Post Hi-Res over 1 hour",
+          "membership": "Membership"
         },
         "description": {
           "basic": "Comments, follows, likes, notifications, and more.",
@@ -813,7 +835,8 @@
           "videoAdsOff": "On the Standard plan or higher, you can turn off the ads that play on each of your videos. On the Basic plan and below, this setting is not available, and ads play before the video and every 10 minutes.",
           "paidContent": "Sell Hi-Res audio, paid parts of blogs, comics, and pictures. Blog prices go up to ¥5,000 on Standard and ¥50,000 on Premium or higher. You need to register a payout account, and 15% of sales is charged as a system fee.",
           "paidChat": "Open chats that require a paid ticket to join. Buyers can join until the chat's period ends. For chats without a period, buyers can join for 30 days after purchase. You decide when sales close. Prices go up to ¥10,000 on Standard and ¥50,000 on Premium or higher. You need to register a payout account, and 15% of sales is charged as a system fee.",
-          "longHires": "Also post and sell Hi-Res audio that is 1 hour or longer. On Standard, you can post only tracks under 1 hour."
+          "longHires": "Also post and sell Hi-Res audio that is 1 hour or longer. On Standard, you can post only tracks under 1 hour.",
+          "membership": "Open a monthly membership for each channel. Set a price from ¥100 to ¥10,000 and make posts and chats that only members can see. You need to register a payout account, and 15% of sales is charged as a system fee."
         }
       }
     }
@@ -842,6 +865,20 @@
     "subscribe": "Subscribe",
     "subscribedToast": "Subscribed to the channel",
     "unsubscribedToast": "Unsubscribed from the channel"
+  },
+  "membership": {
+    "limited": "Members only",
+    "join": "Become a member",
+    "member": "Member",
+    "closed": "Not accepting new members",
+    "perMonth": "/ month",
+    "wallTitle": "This post is for members only",
+    "chatWallTitle": "This chat is for members only",
+    "notice": "Members can see all members-only posts and chats on this channel.",
+    "nextPayment": "Your next payment is on {{periodEnd}}.",
+    "cancel": "Cancel membership",
+    "canceled": "Membership canceled. You can still see members-only posts until {{periodEnd}}",
+    "canceledNotice": "Membership canceled. You can still see members-only posts until {{periodEnd}}."
   },
   "watchLater": {
     "add": "Watch later",
