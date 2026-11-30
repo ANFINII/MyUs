@@ -63,7 +63,7 @@ services:
 
   myus_redis:
     container_name: myus_redis
-    image: redis:7-alpine
+    image: redis:8-alpine
     restart: always
     env_file:
       - ./myus/envs/redis.env

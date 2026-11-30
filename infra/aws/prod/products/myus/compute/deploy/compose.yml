@@ -40,7 +40,7 @@ services:
     command: python manage.py notify_chat_expiring --once
 
   redis:
-    image: redis:7-alpine
+    image: redis:8-alpine
     restart: always
     mem_limit: 128m
     env_file:
