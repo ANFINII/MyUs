@@ -80,7 +80,7 @@ export default function Toc(props: Props): React.JSX.Element {
                 className={cx(style.item, heading.level === topLevel ? style.main : style.sub, index < activeIndex && style.passed, index === activeIndex && style.active)}
                 onClick={() => handleHeading(heading.id)}
               >
-                {heading.text}
+                <span className={style.text}>{heading.text}</span>
               </button>
             </li>
           ))}

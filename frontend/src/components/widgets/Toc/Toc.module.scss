@@ -110,6 +110,15 @@
       background: transparent;
     }
 
+    .text {
+      display: block;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      -webkit-line-clamp: 1;
+      line-clamp: 1;
+      overflow: hidden;
+    }
+
     &:hover {
       color: rgb(7, 11, 43);
       background: rgba(255, 0, 130, 0.08);
