@@ -23,8 +23,15 @@
   }
 
   .plot {
+    position: relative;
     flex: 1;
     min-width: 0;
+    height: 100%;
+    touch-action: pan-y;
+  }
+
+  .svg {
+    width: 100%;
     height: 100%;
     overflow: visible;
   }
@@ -45,6 +52,51 @@
     stroke-width: 2;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
+  }
+
+  .cursor {
+    stroke: rgb(180, 180, 180);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .dot {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border: 2px solid rgb(255, 255, 255);
+    border-radius: 50%;
+    background: rgb(50, 110, 200);
+    box-shadow: 0 0 0 1px rgb(50, 110, 200);
+    pointer-events: none;
+  }
+
+  .tooltip {
+    position: absolute;
+    top: -8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+    color: rgb(255, 255, 255);
+    border-radius: 6px;
+    background: rgba(40, 40, 40, 0.9);
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+    z-index: 10;
+
+    .tooltip_label {
+      color: rgb(200, 200, 200);
+    }
+
+    .tooltip_value {
+      font-size: 14px;
+      font-weight: bold;
+    }
   }
 
   .labels {

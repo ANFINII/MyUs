@@ -107,8 +107,7 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
     date.setDate(date.getDate() + offset)
     return date.toLocaleDateString(i18n.language, { month: 'numeric', day: 'numeric' })
   }
-  const lastIndex = card.values.length - 1
-  const chartLabels = [dayLabel(0), dayLabel(Math.floor(lastIndex / 2)), dayLabel(lastIndex)]
+  const chartLabels = card.values.map((_, i) => dayLabel(i))
 
   const works = data.works.map((work, i) => ({ ...work, rank: i + 1 }))
   const columns: Column<AnalyticsWork & { rank: number }>[] = [
