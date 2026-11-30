@@ -291,6 +291,7 @@ svg .pl { fill: var(--pink); font-size: 11px; }
 <section>
   <div class="sh"><h2>変更の記録</h2><span class="k">changelog</span></div>
   <ul class="log">
+    <li><span class="d">2026-11-30</span><span>メディアの CloudFront の CORS を、管理ポリシーから自前のポリシーにした。Chrome が付ける priority のヘッダーで Access-Control-Allow-Origin が返らず、動画が再生できなかったため。要求のヘッダーはすべて許し、myus.media・www.myus.media だけに返す</span></li>
     <li><span class="d">2026-11-23</span><span>動画をブラウザから公開のメディアのバケットに直接上げられるよう、myus.media からの PUT を許す CORS を足し、EC2 のロールに分割のアップロードを取り消す権限を足した</span></li>
     <li><span class="d">2026-11-23</span><span>API の CloudFront がオリジンの応答を待つ時間を 60 秒から 120 秒にした。5GB の動画の保存に約 80 秒かかるため</span></li>
     <li><span class="d">2026-11-23</span><span>画像の投稿の画像を変換せずに、配信しないバケットに置くようにした。原寸の列はなくした（#1625）</span></li>

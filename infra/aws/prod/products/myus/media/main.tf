@@ -41,8 +41,25 @@ data "aws_cloudfront_cache_policy" "caching_optimized" {
   name = "Managed-CachingOptimized"
 }
 
-data "aws_cloudfront_response_headers_policy" "simple_cors" {
-  name = "Managed-SimpleCORS"
+resource "aws_cloudfront_response_headers_policy" "media" {
+  name = "media-${local.p.env}"
+
+  cors_config {
+    access_control_allow_credentials = false
+    origin_override                  = true
+
+    access_control_allow_headers {
+      items = ["*"]
+    }
+
+    access_control_allow_methods {
+      items = ["GET", "HEAD", "OPTIONS"]
+    }
+
+    access_control_allow_origins {
+      items = local.cors_allowed_origins
+    }
+  }
 }
 
 resource "aws_cloudfront_origin_access_control" "media" {
@@ -60,6 +77,6 @@ module "media" {
   acm_certificate_arn                 = local.acm.cloudfront_certificate_arn
   cloudfront_origin_access_control_id = aws_cloudfront_origin_access_control.media.id
   cache_policy_id                     = data.aws_cloudfront_cache_policy.caching_optimized.id
-  response_headers_policy_id          = data.aws_cloudfront_response_headers_policy.simple_cors.id
-  cors_allowed_origins                = ["https://${local.p.domain}", "https://www.${local.p.domain}"]
+  response_headers_policy_id          = aws_cloudfront_response_headers_policy.media.id
+  cors_allowed_origins                = local.cors_allowed_origins
 }
