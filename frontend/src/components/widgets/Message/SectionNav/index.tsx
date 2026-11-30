@@ -6,6 +6,7 @@ import { useRouter } from 'components/hooks/useRouter'
 import Avatar from 'components/parts/Avatar'
 import IconArrow from 'components/parts/Icon/Arrow'
 import IconResize from 'components/parts/Icon/Resize'
+import Resizer from 'components/parts/Resizer'
 import style from './SectionNav.module.scss'
 
 interface Props {
@@ -51,7 +52,7 @@ export default function SectionNav(props: Props): React.JSX.Element {
             </div>
           ))}
         </div>
-        <div className={style.nav_resize} onMouseDown={onResize} />
+        <Resizer position="right" onResize={onResize} />
       </div>
     </>
   )

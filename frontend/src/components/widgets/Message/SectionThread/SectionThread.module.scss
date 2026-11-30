@@ -12,20 +12,6 @@
     z-index: 10;
   }
 
-  .thread_resize {
-    position: absolute;
-    top: 0;
-    left: -1px;
-    width: 2px;
-    height: 100%;
-    z-index: 60;
-    cursor: col-resize;
-
-    &:hover {
-      background: rgb(30, 140, 210);
-    }
-  }
-
   .thread_header {
     display: flex;
     justify-content: space-between;
@@ -99,10 +85,6 @@
       border-left: none;
       background: rgb(255, 255, 255);
       z-index: 55;
-    }
-
-    .thread_resize {
-      display: none;
     }
 
     .thread_header {
