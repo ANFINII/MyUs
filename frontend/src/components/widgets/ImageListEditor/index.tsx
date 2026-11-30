@@ -73,7 +73,7 @@ export default function ImageListEditor(props: Props): React.JSX.Element {
               <button type="button" className={style.action} title={t('manage.form.pageNext')} disabled={index === items.length - 1} onClick={handleMove(index, 1)}>
                 <IconChevront width="14" height="14" type="right" />
               </button>
-              <ButtonClose title={t('manage.form.pageRemove')} size="s" onClick={handleRemove(index)} />
+              <ButtonClose title={t('action.remove')} size="s" onClick={handleRemove(index)} />
             </div>
           </li>
         ))}

@@ -50,7 +50,7 @@ export default function Paywall(props: Props): React.JSX.Element {
       {isSaleClosed ? (
         <p className={style.paywall_label}>{t('media.saleClosed')}</p>
       ) : user.isActive ? (
-        <Button color="green" name={t('media.purchase')} loading={loading} onClick={handlePurchase} />
+        <Button color="green" name={t('action.purchase')} loading={loading} onClick={handlePurchase} />
       ) : (
         <LoginRequired />
       )}

@@ -50,8 +50,8 @@ export default function DropMenuProfile(props: Props): React.JSX.Element {
         <NavItem label={t('profileMenu.mypage')} icon={<IconPerson size="1.5em" type="square" />} className={style.item} onClick={() => handleRouter('/setting/mypage')} />
         <NavItem label={t('profileMenu.custom')} icon={<IconPalette size="1.5em" />} className={style.item} onClick={() => handleRouter('/setting/custom')} />
         <NavItem label={t('profileMenu.payment')} icon={<IconCredit size="1.5em" />} className={style.item} onClick={() => handleRouter('/setting/payment')} />
-        <NavItem label={t('profileMenu.withdrawal')} icon={<IconPerson size="1.5em" type="cross" />} className={style.item} onClick={() => handleRouter('/account/withdrawal')} />
-        <NavItem label={t('profileMenu.login')} icon={<IconArrow size="1.5em" type="in" />} className={style.item} onClick={handleLogin} />
+        <NavItem label={t('account.withdrawal.title')} icon={<IconPerson size="1.5em" type="cross" />} className={style.item} onClick={() => handleRouter('/account/withdrawal')} />
+        <NavItem label={t('status.login')} icon={<IconArrow size="1.5em" type="in" />} className={style.item} onClick={handleLogin} />
         <NavItem label={t('profileMenu.logout')} icon={<IconArrow size="1.5em" type="out" />} className={style.item} onClick={handleLogout} />
       </ul>
     </nav>

@@ -68,7 +68,7 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
             <li key={item.ulid} className={style.remove_row}>
               <span className={style.media_type}>{item.mediaType}</span>
               <span className={style.remove_title}>{item.title}</span>
-              <Button color="red" size="s" name={t('media.relation.remove')} onClick={handleDelete(item)} />
+              <Button color="red" size="s" name={t('action.remove')} onClick={handleDelete(item)} />
             </li>
           ))}
         </ul>

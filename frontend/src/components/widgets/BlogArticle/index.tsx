@@ -20,7 +20,7 @@ export default function BlogArticle(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const [zoomSrc, setZoomSrc] = useState('')
 
-  const decorate = (html: string) => addHeadingLinks(decorateCodeBlocks(html, t('media.blog.codeCopy')), t('media.blog.headingLink'))
+  const decorate = (html: string) => addHeadingLinks(decorateCodeBlocks(html, t('action.copy')), t('action.copyLink'))
 
   const showCopied = (button: HTMLButtonElement) => {
     button.setAttribute('data-copied', '')

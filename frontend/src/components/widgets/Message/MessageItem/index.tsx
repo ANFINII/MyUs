@@ -147,7 +147,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
   }
 
   const actionItems = [
-    { icon: <IconCopy size="16" />, label: t('action.copyUrl'), onClick: handleCopyLink },
+    { icon: <IconCopy size="16" />, label: t('action.copyLink'), onClick: handleCopyLink },
     ...(isOwner && !isDisabled
       ? [
           { icon: <IconEdit size="16" />, label: t('action.edit'), onClick: handleEditStart },

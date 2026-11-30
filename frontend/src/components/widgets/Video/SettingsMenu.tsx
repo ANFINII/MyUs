@@ -41,7 +41,7 @@ export default function VideoSettingsMenu(): React.JSX.Element {
               <Menu.Content className={style.menu_content}>
                 <Menu.Item className={style.menu_back}>
                   <span aria-hidden="true">←</span>
-                  {t('video.back')}
+                  {t('status.back')}
                 </Menu.Item>
                 <Menu.RadioGroup value={playbackRate.value} onValueChange={playbackRate.setValue} aria-label={t('video.speed')}>
                   {playbackRate.options.map((option) => (
@@ -70,7 +70,7 @@ export default function VideoSettingsMenu(): React.JSX.Element {
               <Menu.Content className={style.menu_content}>
                 <Menu.Item className={style.menu_back}>
                   <span aria-hidden="true">←</span>
-                  {t('video.back')}
+                  {t('status.back')}
                 </Menu.Item>
                 <Menu.RadioGroup value={quality.value} onValueChange={quality.setValue} aria-label={t('video.quality')}>
                   {quality.options.map((option) => (

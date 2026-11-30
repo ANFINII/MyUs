@@ -92,7 +92,7 @@ export default function MediaRelationEdit(props: Props): React.JSX.Element {
             </HStack>
           ))
         ) : (
-          <span className={style.empty}>{t('media.relation.empty')}</span>
+          <span className={style.empty}>{t('hashtag.empty')}</span>
         )}
       </VStack>
       <HStack gap="4" wrap>

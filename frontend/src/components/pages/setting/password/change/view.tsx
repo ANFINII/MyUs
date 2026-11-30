@@ -29,7 +29,7 @@ export default function PasswordChange(): React.JSX.Element {
     const { oldPassword, password1, password2 } = values
     if (!validate({ oldPassword, password1, password2 })) return
     if (password1 !== password2) {
-      handleToast(t('setting.password.mismatch'), true)
+      handleToast(t('account.form.passwordMismatch'), true)
       return
     }
     handleLoading(true)
