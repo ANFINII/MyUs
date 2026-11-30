@@ -87,6 +87,73 @@ camelSnake({ ...request, endsOn: request.endsOn ?? null })
 | Props で受ける関数 | `on${Event}` | `onChange`・`onClose` |
 | 真偽値の変数 | `is${State}` | `isLoading`・`isOpen` |
 
+### 型の名前
+
+型の名前は、何のものかを表す語幹と、どの層の型かを表す接尾辞でできている。語幹は BE と FE のどの層でも同じにする。
+
+| 層 | 接尾辞 | 例 |
+|------|------|-----|
+| BE の domain | `Data` | `CommentData` |
+| BE の usecase | `DTO` | `CommentCreateDTO`・`CommentDTO` |
+| API の入出力 | `In`・`Out` | `CommentCreateIn`・`CommentOut` |
+| 画面の状態 | `State` | `MediaDetailState` |
+| FE だけの型 | `Params`・`Item`・`Type`・`Values` か名詞だけ | `SearchParams`・`TabItem`・`ToastType`・`Option` |
+
+**API の型は BE の schema と同じ名前にする**
+
+`types/internal` の API の型は、`adapter/inbound/schema` の型と同じ名前にし、`In`・`Out` も省かない。ファイルも schema と同じに分け、名前は camelCase にする: `schema/watch_later.py` → `types/internal/watchLater.d.ts`
+
+```typescript
+// よい
+export interface CommentOut { ... }
+export interface CommentCreateIn { ... }
+
+// だめ
+export interface Comment { ... }
+export interface CommnetIn { ... }
+```
+
+**`Data`・`DTO` は FE で使わない。`In`・`Out` は API の型だけに付ける**
+
+API の型を元に FE で作る型にも `In`・`Out` を付けない。API の型の共通の項目をまとめた土台だけは付ける: `MediaCreateIn`・`MediaUpdateIn`
+
+```typescript
+// よい
+interface MessageReply extends MessageOut { parentUlid: string }
+interface SearchParams { ... }
+
+// だめ
+interface MessageReplyOut extends MessageOut { parentUlid: string }
+interface CommentDTO { ... }
+interface SearchParamsIn { ... }
+```
+
+**`State` は値をまとめた `useState` だけに付ける**
+
+いくつかの値を1つの `useState` にまとめるときだけ、`<コンポーネント>State` という型を作る。値が1つなら型を作らない。BE に送るフォームの値は API の型をそのまま使う。
+
+```typescript
+// よい
+interface ChatDetailState { messages: MessageOut[]; likeCount: number; isLike: boolean }
+const [state, setState] = useState<ChatDetailState>(...)
+const [values, setValues] = useState<VideoCreateIn>(...)
+
+// だめ
+interface VideoFormState { title: string; content: string }
+type CountState = number
+```
+
+**FE だけの型は役割の語で終える**
+
+| 語 | 使う型 | 例 |
+|------|------|-----|
+| `Params` | URL・検索の条件 | `SearchParams`・`AnalyticsParams` |
+| `Item` | 一覧の1つ | `TabItem`・`ActionItem` |
+| `Type` | 文字列の組み合わせ | `ToastType`・`AlertType` |
+| `Values` | 入力のダイアログが返す値 | `LineValues`・`ImageValues` |
+
+どれにも当てはまらない型は、名詞だけにする: `Option`・`Address`
+
 ## React
 
 - 関数コンポーネントだけを使う
