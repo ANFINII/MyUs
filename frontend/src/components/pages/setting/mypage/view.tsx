@@ -1,7 +1,7 @@
 import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChannelOut } from 'types/internal/channel'
-import { UserMypageOut } from 'types/internal/user'
+import { UserMypageOut } from 'types/internal/setting'
 import cx from 'utils/functions/cx'
 import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'

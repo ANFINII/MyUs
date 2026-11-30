@@ -138,8 +138,3 @@ export interface MediaWatchIn {
   seconds: number
   positions: number[]
 }
-
-export interface WatchLaterIn {
-  videoUlid: string
-  isWatchLater: boolean
-}

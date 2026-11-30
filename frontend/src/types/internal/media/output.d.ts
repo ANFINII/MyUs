@@ -4,6 +4,7 @@ import { CommentOut } from 'types/internal/comment'
 import { HashtagOut } from 'types/internal/hashtag'
 import { MessageOut } from 'types/internal/message'
 import { ProductOut } from 'types/internal/payment'
+import { MediaUserOut } from 'types/internal/user'
 import { EncodeStatus, MediaSort } from 'utils/constants/enum'
 
 export interface Search {
@@ -17,16 +18,6 @@ export interface SearchParams {
   offset?: number
   channel?: string
   sort?: MediaSort
-}
-
-export interface MediaUserOut {
-  isLike: boolean
-  isSubscribe: boolean
-  isMember: boolean
-}
-
-export interface WatchLaterOut {
-  isWatchLater: boolean
 }
 
 export interface MediaOut {

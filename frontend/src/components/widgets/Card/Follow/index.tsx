@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { FollowUserOut } from 'types/internal/user'
+import { FollowUserOut } from 'types/internal/follow'
 import ProfileCard from 'components/widgets/Card/Profile'
 
 interface Props {

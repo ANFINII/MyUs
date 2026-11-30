@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { FollowUserOut } from 'types/internal/user'
+import { FollowUserOut } from 'types/internal/follow'
 import { useRouter } from 'components/hooks/useRouter'
 import { useSearch } from 'components/hooks/useSearch'
 import Main from 'components/layout/Main'

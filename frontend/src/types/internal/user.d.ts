@@ -1,4 +1,4 @@
-import { AiProvider, BarColor, Country, GenderType, MediaType, NotificationObjectType, NotificationType, PlayerColor } from 'utils/constants/enum'
+import { BarColor, MediaType, PlayerColor } from 'utils/constants/enum'
 
 export interface UserOut {
   avatar: string
@@ -19,85 +19,10 @@ export interface AuthorOut {
   followerCount: number
 }
 
-export interface NotificationUserOut {
-  avatar: string
-  ulid: string
-  nickname: string
-}
-
-export interface UserProfileOut {
-  avatar: string
-  email: string
-  username: string
-  nickname: string
-  lastName: string
-  firstName: string
-  year: number
-  month: number
-  day: number
-  gender: GenderType
-  phone: string
-  country: Country
-  postalCode: string
-  prefecture: string
-  city: string
-  street: string
-}
-
-export interface UserProfileIn {
-  avatarFile?: File
-  email: string
-  username: string
-  nickname: string
-  lastName: string
-  firstName: string
-  gender: GenderType
-  year: number
-  month: number
-  day: number
-  phone: string
-  country: Country
-  postalCode: string
-  prefecture: string
-  city: string
-  street: string
-}
-
-export interface UserMypageOut {
-  ulid: string
-  banner: string
-  email: string
-  bio: string
-  followerCount: number
-  followeeCount: number
-  plan: string
-  planStartedAt?: Date
-  planEndsAt?: Date
-}
-
-export interface UserMypageIn {
-  bannerFile?: File
-  email: string
-  bio: string
-}
-
-export interface FollowUserOut {
-  avatar: string
-  ulid: string
-  nickname: string
-  bio: string
-  followerCount: number
-  followeeCount: number
-}
-
-export interface FollowIn {
-  ulid: string
-  isFollow: boolean
-}
-
-export interface FollowOut {
-  isFollow: boolean
-  followerCount: number
+export interface MediaUserOut {
+  isLike: boolean
+  isSubscribe: boolean
+  isMember: boolean
 }
 
 export interface LikeMediaIn {
@@ -123,66 +48,3 @@ export interface SearchTagOut {
   name: string
   sequence: number
 }
-
-export interface NotificationContentOut {
-  id: number
-  ulid: string
-  title: string
-  text: string
-  viewCount: number
-  mediaType?: MediaType
-  mediaUlid: string
-  threadUlid: string
-}
-
-export interface NotificationItemOut {
-  ulid: string
-  sender: NotificationUserOut
-  receiver: NotificationUserOut
-  typeNo: number
-  typeName: NotificationType
-  objectType: NotificationObjectType
-  contentObject: NotificationContentOut
-  isConfirmed: boolean
-}
-
-export interface NotificationOut {
-  count: number
-  items: NotificationItemOut[]
-}
-
-export interface UserCustomIn {
-  barColor: BarColor
-  playerColor: PlayerColor
-  isAdShown: boolean
-}
-
-export interface UserCustomOut {
-  plan: string
-  barColor: BarColor
-  playerColor: PlayerColor
-  isAdShown: boolean
-  aiProvider?: AiProvider
-  aiKeySuffix: string
-}
-
-export interface UserCustomAiIn {
-  provider: AiProvider
-  apiKey: string
-}
-
-export interface UserNotificationIn {
-  isVideo: boolean
-  isAudio: boolean
-  isBlog: boolean
-  isComic: boolean
-  isPicture: boolean
-  isChat: boolean
-  isFollow: boolean
-  isReply: boolean
-  isMention: boolean
-  isLike: boolean
-  isViews: boolean
-}
-
-export type UserNotificationOut = UserNotificationIn

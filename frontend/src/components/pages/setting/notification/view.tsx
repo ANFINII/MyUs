@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { UserNotificationIn, UserNotificationOut } from 'types/internal/user'
+import { UserNotificationIn, UserNotificationOut } from 'types/internal/setting'
 import { getSettingNotification, putSettingNotification } from 'api/internal/setting'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import { useLoading } from 'components/hooks/useLoading'
