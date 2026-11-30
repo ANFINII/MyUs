@@ -6,6 +6,7 @@ import SearchTagBar from 'components/layout/SearchTagBar'
 import SideBar from 'components/layout/SideBar'
 import Toast from 'components/parts/Toast'
 import MiniPlayer from 'components/widgets/MiniPlayer'
+import VideoPip from 'components/widgets/VideoPip'
 import style from './Layout.module.scss'
 
 interface Props {
@@ -26,6 +27,7 @@ export default function Layout(props: Props): React.JSX.Element {
       <SearchTagBar />
       {children}
       <MiniPlayer />
+      <VideoPip />
       <Toast {...toast} />
     </div>
   )

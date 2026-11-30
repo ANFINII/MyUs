@@ -38,6 +38,7 @@ import { formatTime } from 'utils/functions/datetime'
 import { SKIP_SECONDS, getVolume, saveVolume } from 'utils/functions/media/common'
 import { clearResumeTime, getResumeTime, saveResumeTime, sceneThumbnails } from 'utils/functions/media/video'
 import { useUser } from 'components/hooks/useUser'
+import { useVideoPip } from 'components/hooks/useVideoPip'
 import IconCollapse from 'components/parts/Icon/Collapse'
 import IconExpand from 'components/parts/Icon/Expand'
 import IconSkip from 'components/parts/Icon/Skip'
@@ -69,10 +70,12 @@ export default function VideoSkin(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
   const { user } = useUser()
+  const { open, close } = useVideoPip()
   const store = usePlayer()
   const duration = usePlayer((s) => s.duration)
   const [resumeTime, setResumeTime] = useState<number>(0)
   const [isBreak, setIsBreak] = useState<boolean>(false)
+  const mediaRef = useRef<HTMLVideoElement>(null)
   const savedTimeRef = useRef<number>(0)
   const nextBreakRef = useRef<number>(AD_BREAK_SECONDS)
 
@@ -85,9 +88,15 @@ export default function VideoSkin(props: Props): React.JSX.Element {
 
   const handleContainer = useCallback(
     (el: HTMLDivElement | null) => {
-      if (el && !isAdvertise) el.focus({ preventScroll: true })
+      if (!el || isAdvertise) return
+      el.focus({ preventScroll: true })
+      return () => {
+        const media = mediaRef.current
+        if (!media || media.paused || media.ended) return close()
+        open({ ulid, src, time: media.currentTime })
+      }
     },
-    [isAdvertise],
+    [isAdvertise, ulid, src, open, close],
   )
 
   const handleLoadedMetadata = (e: SyntheticEvent<HTMLVideoElement>) => {
@@ -144,6 +153,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
       onKeyDown={onTheater && handleKeyDown}
     >
       <HlsJsVideo
+        ref={mediaRef}
         src={src}
         poster={poster}
         autoPlay={autoPlay}
