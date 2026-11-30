@@ -23,13 +23,3 @@ export interface ChannelIn {
 export interface ChannelCreateOut {
   ulid: string
 }
-
-export interface SubscribeIn {
-  channelUlid: string
-  isSubscribe: boolean
-}
-
-export interface SubscribeOut {
-  isSubscribe: boolean
-  subscriberCount: number
-}

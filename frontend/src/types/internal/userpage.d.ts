@@ -1,5 +1,5 @@
 import { ChannelOut } from 'types/internal/channel'
-import { VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut } from 'types/internal/media/output'
+import { AudioOut, BlogOut, ChatOut, ComicOut, PictureOut, VideoOut } from 'types/internal/media/output'
 
 export interface UserpageOut {
   avatar: string

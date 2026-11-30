@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
-import { SubscribeOut } from 'types/internal/channel'
 import { HashtagOut } from 'types/internal/hashtag'
 import { ChatOut, ChatDetailOut, MediaSeries } from 'types/internal/media/output'
+import { SubscribeOut } from 'types/internal/subscribe'
 import { MediaPath } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { useDatetime } from 'components/hooks/useDatetime'

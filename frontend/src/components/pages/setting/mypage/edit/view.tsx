@@ -1,7 +1,7 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChannelIn, ChannelOut } from 'types/internal/channel'
-import { UserMypageIn, UserMypageOut } from 'types/internal/user'
+import { UserMypageIn, UserMypageOut } from 'types/internal/setting'
 import { putChannel } from 'api/internal/channel'
 import { putSettingMypage } from 'api/internal/setting'
 import { FetchError } from 'utils/constants/enum'

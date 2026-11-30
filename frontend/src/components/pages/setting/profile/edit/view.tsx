@@ -1,6 +1,6 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { UserProfileOut, UserProfileIn } from 'types/internal/user'
+import { UserProfileOut, UserProfileIn } from 'types/internal/setting'
 import { getAddress } from 'api/external/address'
 import { putSettingProfile } from 'api/internal/setting'
 import { prefectures } from 'utils/constants/address'
