@@ -13,7 +13,7 @@ from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.video.data import VideoData
 from myus.domain.payment.product.data import ProductData
 from myus.usecase.dto.comment import CommentDTO, ReplyDTO
-from myus.usecase.dto.media import VideoCreateDTO, AudioCreateDTO, BlogCreateDTO, ComicCreateDTO, PictureCreateDTO, ChatCreateDTO, VideoUploadDTO, VideoUploadPartDTO, VideoUploadCompleteDTO
+from myus.usecase.dto.media import VideoCreateDTO, AudioCreateDTO, BlogCreateDTO, ComicCreateDTO, PictureCreateDTO, ChatCreateDTO, VideoUploadCreateDTO, VideoUploadPartDTO, VideoUploadCompleteDTO
 from myus.usecase.dto.message import MessageDTO, MessagePollDTO
 from myus.usecase.dto.user import AuthorDTO, MediaUserDTO
 from myus.usecase.media.core import create_video, create_audio, create_blog, create_comic, create_picture, create_chat
@@ -33,8 +33,8 @@ from .schema.channel import ChannelOut, ChannelOwnerOut
 from .schema.comment import CommentOut, ReplyOut
 from .schema.common import ErrorOut, ErrorType, Limit, Offset
 from .schema.hashtag import HashtagOut
-from .schema.media.input import VideoCreateIn, AudioCreateIn, BlogCreateIn, ComicCreateIn, PictureCreateIn, ChatCreateIn, MediaReadIn, MediaWatchIn, VideoUploadIn, VideoUploadPartIn, VideoUploadCompleteIn
-from .schema.media.output import HomeOut, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut, MediaCreateOut, VideoUploadStartOut, VideoUploadPartOut, MediaReadOut, HiresOut, HiresUrlOut, ComicPageOut, PictureImageOut, PictureUrlOut
+from .schema.media.input import VideoCreateIn, AudioCreateIn, BlogCreateIn, ComicCreateIn, PictureCreateIn, ChatCreateIn, MediaReadIn, MediaWatchIn, VideoUploadCreateIn, VideoUploadPartIn, VideoUploadCompleteIn
+from .schema.media.output import HomeOut, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut, MediaCreateOut, VideoUploadOut, VideoUploadPartOut, MediaReadOut, HiresOut, HiresUrlOut, ComicPageOut, PictureImageOut, PictureUrlOut
 from .schema.media.output import VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut
 from .schema.media.output import VideoDetailOut, AudioDetailOut, BlogDetailOut, ComicDetailOut, PictureDetailOut, ChatDetailOut
 from .schema.media.output import VideoDetailsOut, AudioDetailsOut, BlogDetailsOut, ComicDetailsOut, PictureDetailsOut, ChatDetailsOut
@@ -114,8 +114,8 @@ class VideoAPI:
         return 200, data
 
     @staticmethod
-    @router.post("/upload", response={200: VideoUploadStartOut, 400: ErrorOut, 500: ErrorOut})
-    def upload(request: HttpRequest, input: VideoUploadIn):
+    @router.post("/upload", response={200: VideoUploadOut, 400: ErrorOut, 500: ErrorOut})
+    def upload(request: HttpRequest, input: VideoUploadCreateIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
@@ -126,7 +126,7 @@ class VideoAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        dto = VideoUploadDTO(**input.model_dump())
+        dto = VideoUploadCreateDTO(**input.model_dump())
         ret = start_video_upload(user_id, dto)
         if ret.is_err:
             message = ret.err_value.message
@@ -143,7 +143,7 @@ class VideoAPI:
                     assert_never(ret.err_value)
 
         upload = ret.ok_value
-        return 200, VideoUploadStartOut(token=upload.token, part_size=upload.part_size, part_count=upload.part_count)
+        return 200, VideoUploadOut(token=upload.token, part_size=upload.part_size, part_count=upload.part_count)
 
     @staticmethod
     @router.post("/upload/part", response={200: VideoUploadPartOut, 400: ErrorOut, 500: ErrorOut})

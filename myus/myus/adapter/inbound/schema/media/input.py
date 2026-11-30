@@ -19,7 +19,7 @@ class VideoCreateIn(BaseModel):
     video_upload: str
 
 
-class VideoUploadIn(BaseModel):
+class VideoUploadCreateIn(BaseModel):
     channel_ulid: str
     filename: str
     content_type: str

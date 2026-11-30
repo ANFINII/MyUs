@@ -268,7 +268,7 @@ export interface MediaCreateOut {
   ulid: string
 }
 
-export interface VideoUploadStartOut {
+export interface VideoUploadOut {
   token: string
   partSize: number
   partCount: number

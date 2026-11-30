@@ -16,7 +16,7 @@ export interface VideoCreateIn extends MediaCreateIn {
   videoUpload: string
 }
 
-export interface VideoUploadIn {
+export interface VideoUploadCreateIn {
   channelUlid: string
   filename: string
   contentType: string
