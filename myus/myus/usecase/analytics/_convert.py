@@ -7,9 +7,9 @@ from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric, Anal
 
 
 @Result.shield_exception()
-def save_analytics_count_data(owner_id: int, object_type: AnalyticsObjectType, object_id: int, metric: AnalyticsMetric, source: AnalyticsSource | None = None) -> Result[None, FatalError]:
+def save_analytics_count_data(owner_id: int, object_type: AnalyticsObjectType, object_id: int, metric: AnalyticsMetric, source: AnalyticsSource | None = None, count: int = 1) -> Result[None, FatalError]:
     repo = injector.get(AnalyticsCountInterface)
-    save_ret = repo.save_count(AnalyticsCountData(id=0, owner_id=owner_id, object_id=object_id, object_type=object_type, metric=metric, source=source, count=1, counted_on=localdate()))
+    save_ret = repo.save_count(AnalyticsCountData(id=0, owner_id=owner_id, object_id=object_id, object_type=object_type, metric=metric, source=source, count=count, counted_on=localdate()))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 

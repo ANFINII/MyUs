@@ -19,7 +19,7 @@ from myus.usecase.dto.user import AuthorDTO, MediaUserDTO
 from myus.usecase.media.core import create_video, create_audio, create_blog, create_comic, create_picture, create_chat
 from myus.usecase.media.core import get_home, get_videos, get_audios, get_blogs, get_comics, get_pictures, get_chats
 from myus.usecase.media.core import get_video_detail, get_audio_detail, get_hires_url, get_blog_detail, get_comic_detail, get_picture_detail, get_picture_url, get_chat_detail
-from myus.usecase.media.core import increment_media_read
+from myus.usecase.media.core import increment_media_read, increment_media_watch
 from myus.usecase.media.core import start_video_upload, get_video_upload_part_urls, complete_video_upload
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
@@ -33,7 +33,7 @@ from .schema.channel import ChannelOut, ChannelOwnerOut
 from .schema.comment import CommentOut, ReplyOut
 from .schema.common import ErrorOut, ErrorType, Limit, Offset
 from .schema.hashtag import HashtagOut
-from .schema.media.input import VideoIn, AudioIn, BlogIn, ComicIn, PictureIn, ChatIn, MediaReadIn, VideoUploadIn, VideoUploadPartIn, VideoUploadCompleteIn
+from .schema.media.input import VideoIn, AudioIn, BlogIn, ComicIn, PictureIn, ChatIn, MediaReadIn, MediaWatchIn, VideoUploadIn, VideoUploadPartIn, VideoUploadCompleteIn
 from .schema.media.output import HomeOut, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut, MediaCreateOut, VideoUploadOut, VideoUploadPartOut, MediaReadOut, HiresOut, HiresUrlOut, ComicPageOut, PictureImageOut, PictureUrlOut
 from .schema.media.output import VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut
 from .schema.media.output import VideoDetailOut, AudioDetailOut, BlogDetailOut, ComicDetailOut, PictureDetailOut, ChatDetailOut
@@ -961,6 +961,30 @@ class MediaReadAPI:
 
         view_count = ret.ok_value
         return 200, MediaReadOut(view_count=view_count)
+
+
+class MediaWatchAPI:
+    """MediaWatchAPI"""
+
+    router = Router()
+
+    @staticmethod
+    @router.post("", response={200: None, 400: ErrorOut, 500: ErrorOut})
+    def post(request: HttpRequest, input: MediaWatchIn):
+        log.info("request", input=input)
+
+        ret = increment_media_watch(input.media_type, input.ulid, input.seconds)
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        return 200, None
 
 
 def convert_videos(objs: list[VideoData], is_owner: bool = False) -> list[VideoOut]:

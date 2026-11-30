@@ -132,6 +132,12 @@ export interface MediaReadIn {
   source: AnalyticsSource
 }
 
+export interface MediaWatchIn {
+  ulid: string
+  mediaType: MediaType
+  seconds: number
+}
+
 export interface WatchLaterIn {
   videoUlid: string
   isWatchLater: boolean

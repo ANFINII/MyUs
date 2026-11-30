@@ -32,6 +32,7 @@ import {
   VolumeOffIcon,
 } from '@videojs/react/icons'
 import { HlsJsVideo } from '@videojs/react/media/hlsjs-video'
+import { MediaType } from 'utils/constants/enum'
 import { barColorMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
 import { formatTime } from 'utils/functions/datetime'
@@ -39,6 +40,7 @@ import { SKIP_SECONDS, getVolume, saveVolume } from 'utils/functions/media/commo
 import { clearResumeTime, getResumeTime, saveResumeTime, sceneThumbnails } from 'utils/functions/media/video'
 import { useUser } from 'components/hooks/useUser'
 import { useVideoPip } from 'components/hooks/useVideoPip'
+import { useWatch } from 'components/hooks/useWatch'
 import IconCollapse from 'components/parts/Icon/Collapse'
 import IconExpand from 'components/parts/Icon/Expand'
 import IconSkip from 'components/parts/Icon/Skip'
@@ -71,6 +73,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { user } = useUser()
   const { open, close } = useVideoPip()
+  const { handleWatchPlay, handleWatchPause, handleWatchTimeUpdate } = useWatch(MediaType.Video, isAdvertise ? '' : ulid)
   const store = usePlayer()
   const duration = usePlayer((s) => s.duration)
   const [resumeTime, setResumeTime] = useState<number>(0)
@@ -112,6 +115,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const handleTimeUpdate = (e: SyntheticEvent<HTMLVideoElement>) => {
     const media = e.currentTarget
     const current = media.currentTime
+    handleWatchTimeUpdate()
     if (resumeTime > 0 && current >= resumeTime) setResumeTime(0)
     if (renderBreak && current >= nextBreakRef.current && current < media.duration - AD_BREAK_END_SECONDS) {
       nextBreakRef.current = (Math.floor(current / AD_BREAK_SECONDS) + 1) * AD_BREAK_SECONDS
@@ -124,11 +128,15 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   }
 
   const handlePause = (e: SyntheticEvent<HTMLVideoElement>) => {
+    handleWatchPause()
     const current = e.currentTarget.currentTime
     if (current >= RESUME_MIN_SECONDS) saveResumeTime(ulid, current)
   }
 
-  const handleEnded = () => clearResumeTime(ulid)
+  const handleEnded = () => {
+    handleWatchPause()
+    clearResumeTime(ulid)
+  }
 
   const handleResume = async () => {
     const time = resumeTime
@@ -164,6 +172,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
         className={style.media}
         onLoadedMetadata={handleLoadedMetadata}
         onVolumeChange={handleVolumeChange}
+        onPlay={isAdvertise ? undefined : handleWatchPlay}
         onTimeUpdate={isAdvertise ? undefined : handleTimeUpdate}
         onPause={isAdvertise ? undefined : handlePause}
         onEnded={isAdvertise ? undefined : handleEnded}

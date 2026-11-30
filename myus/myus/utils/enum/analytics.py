@@ -14,6 +14,7 @@ class AnalyticsObjectType(str, Enum):
 
 class AnalyticsMetric(str, Enum):
     VIEW = "View"
+    WATCH = "Watch"
     LIKE = "Like"
     UNLIKE = "Unlike"
     COMMENT = "Comment"
