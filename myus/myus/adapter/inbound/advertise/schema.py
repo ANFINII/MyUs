@@ -2,8 +2,8 @@ from datetime import date, datetime
 from pydantic import BaseModel
 from myus.utils.enum.advertise import AdType, AdStatus, AdFormat
 from myus.utils.enum.i18n import Region
-from .payment import MoneyOut
 from ..common.schema import FormDate, Title, Url
+from ..payment.schema import MoneyOut
 from ..user.schema import AuthorOut
 
 

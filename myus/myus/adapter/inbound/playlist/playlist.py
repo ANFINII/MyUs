@@ -2,14 +2,13 @@ from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
 from myus.usecase.playlist.core import add_playlist_audio, create_playlist, delete_playlist, get_my_playlists, get_playlist, get_user_playlists, remove_playlist_audio, update_playlist
-from myus.usecase.playlist.dto import PlaylistCreateDTO, PlaylistDetailDTO, PlaylistDTO, PlaylistUpdateDTO
+from myus.usecase.playlist.dto import PlaylistCreateDTO, PlaylistUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
-from .auth.auth import auth_check
-from .common.schema import ErrorOut, ErrorType, SuccessOut
-from .media.convert import convert_audios
-from .schema.playlist import PlaylistAudioIn, PlaylistCreateOut, PlaylistDetailOut, PlaylistCreateIn, PlaylistListOut, PlaylistOut, PlaylistUpdateIn
-from .user.convert import convert_author
+from .convert import convert_playlists, convert_playlist_detail
+from .schema import PlaylistAudioIn, PlaylistCreateOut, PlaylistDetailOut, PlaylistCreateIn, PlaylistListOut, PlaylistUpdateIn
+from ..auth.auth import auth_check
+from ..common.schema import ErrorOut, ErrorType, SuccessOut
 
 
 class PlaylistAPI:
@@ -220,35 +219,3 @@ class PlaylistAPI:
                     assert_never(ret.err_value)
 
         return 200, SuccessOut(message="OK")
-
-
-def convert_playlists(objs: list[PlaylistDTO]) -> list[PlaylistOut]:
-    data = [
-        PlaylistOut(
-            ulid=x.ulid,
-            title=x.title,
-            description=x.description,
-            image=x.image,
-            is_published=x.is_published,
-            count=x.count,
-            updated_at=x.updated_at,
-            audio_ulids=x.audio_ulids,
-        ) for x in objs
-    ]
-    return data
-
-
-def convert_playlist_detail(obj: PlaylistDetailDTO) -> PlaylistDetailOut:
-    data = PlaylistDetailOut(
-        ulid=obj.ulid,
-        title=obj.title,
-        description=obj.description,
-        image=obj.image,
-        thumbnail_ulid=obj.thumbnail_ulid,
-        is_published=obj.is_published,
-        is_owner=obj.is_owner,
-        updated_at=obj.updated_at,
-        author=convert_author(obj.author),
-        audios=convert_audios(obj.audios),
-    )
-    return data

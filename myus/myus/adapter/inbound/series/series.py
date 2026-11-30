@@ -2,13 +2,13 @@ from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
 from myus.usecase.series.core import create_manage_series, get_series_list, get_series, delete_manage_series, get_manage_series, get_manage_series_list, update_manage_series
-from myus.usecase.series.dto import SeriesCreateDTO, SeriesDetailDTO, SeriesDTO, SeriesItemDTO, SeriesUpdateDTO
+from myus.usecase.series.dto import SeriesCreateDTO, SeriesUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
-from .auth.auth import auth_check
-from .channel.convert import convert_channel
-from .common.schema import ErrorOut, ErrorType, SuccessOut
-from .schema.series import SeriesCreateOut, SeriesDetailOut, SeriesCreateIn, SeriesItemOut, SeriesListOut, SeriesOut, SeriesUpdateIn
+from .convert import convert_series, convert_series_detail
+from .schema import SeriesCreateOut, SeriesDetailOut, SeriesCreateIn, SeriesListOut, SeriesUpdateIn
+from ..auth.auth import auth_check
+from ..common.schema import ErrorOut, ErrorType, SuccessOut
 
 
 class SeriesAPI:
@@ -200,25 +200,3 @@ class ManageSeriesAPI:
                     assert_never(ret.err_value)
 
         return 200, SuccessOut(message="OK")
-
-
-def convert_series(obj: SeriesDTO) -> SeriesOut:
-    data = SeriesOut(ulid=obj.ulid, title=obj.title, media_type=obj.media_type, count=obj.count, image=obj.image, updated_at=obj.updated_at)
-    return data
-
-
-def convert_series_items(objs: list[SeriesItemDTO]) -> list[SeriesItemOut]:
-    data = [SeriesItemOut(ulid=x.ulid, title=x.title, image=x.image, view_count=x.view_count, is_published=x.is_published, published_at=x.published_at) for x in objs]
-    return data
-
-
-def convert_series_detail(obj: SeriesDetailDTO) -> SeriesDetailOut:
-    data = SeriesDetailOut(
-        ulid=obj.ulid,
-        title=obj.title,
-        media_type=obj.media_type,
-        channel=convert_channel(obj.channel),
-        items=convert_series_items(obj.items),
-        candidates=convert_series_items(obj.candidates),
-    )
-    return data
