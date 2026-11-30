@@ -7,9 +7,9 @@ resource "aws_db_subnet_group" "main" {
   }
 }
 
-resource "aws_db_parameter_group" "mysql84" {
-  name   = "myus-mysql84-${local.p.env}"
-  family = "mysql8.4"
+resource "aws_db_parameter_group" "mysql97" {
+  name   = "myus-mysql97-${local.p.env}"
+  family = "mysql9.7"
 
   parameter {
     name  = "character_set_server"
@@ -26,8 +26,13 @@ resource "aws_db_parameter_group" "mysql84" {
     value = "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION"
   }
 
+  parameter {
+    name  = "require_secure_transport"
+    value = "0"
+  }
+
   tags = {
-    Name = "myus-mysql84-${local.p.env}"
+    Name = "myus-mysql97-${local.p.env}"
   }
 }
 
@@ -39,11 +44,12 @@ ephemeral "random_password" "mysql" {
 resource "aws_db_instance" "main" {
   identifier = "myus-${local.p.env}"
 
-  engine                     = "mysql"
-  engine_version             = "8.4"
-  auto_minor_version_upgrade = true
-  instance_class             = "db.t4g.micro"
-  parameter_group_name       = aws_db_parameter_group.mysql84.name
+  engine                      = "mysql"
+  engine_version              = "9.7"
+  allow_major_version_upgrade = true
+  auto_minor_version_upgrade  = true
+  instance_class              = "db.t4g.micro"
+  parameter_group_name        = aws_db_parameter_group.mysql97.name
 
   allocated_storage     = 20
   max_allocated_storage = 50
