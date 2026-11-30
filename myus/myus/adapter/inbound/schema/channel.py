@@ -1,0 +1,27 @@
+from typing import Annotated
+from pydantic import BaseModel, Field
+
+
+class ChannelIn(BaseModel):
+    name: Annotated[str, Field(max_length=100)]
+    description: str
+
+
+class ChannelOwnerOut(BaseModel):
+    ulid: str
+    nickname: str
+    avatar: str
+
+
+class ChannelOut(BaseModel):
+    ulid: str
+    avatar: str
+    name: str
+    description: str
+    is_default: bool
+    subscriber_count: int
+    owner: ChannelOwnerOut
+
+
+class ChannelCreateOut(BaseModel):
+    ulid: str

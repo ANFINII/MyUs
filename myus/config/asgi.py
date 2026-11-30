@@ -19,7 +19,7 @@ os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings.prod")
 
 django_asgi_app = get_asgi_application()
 
-from myus.adapter.inbound.websocket.websocket import websocket_urlpatterns
+from myus.adapter.inbound.websocket import websocket_urlpatterns
 
 
 application = ProtocolTypeRouter({
