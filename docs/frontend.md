@@ -425,7 +425,7 @@ const { t } = useTranslation()
 - トーストの文言は `Fetch`・`FetchError` の値をそのまま `handleToast` に渡す。`useToast` の中で翻訳する
 - API のエラーは、トーストでは `handleToast(errorMessage(ret.error, FetchError.Xxx), true)`、`useApiError` の `message` で画面に出すときは `handleError(FetchError.Xxx, ret.error.message)` と書く。BE は `message` を i18n のキー `error.*` で返し、`useToast`・`useApiError` が翻訳する
 - BE がエラーの文言を増やしたときは、同じキーを `error` の下に ja・en とも足す
-- `error` のキーは「対象 → 動作 → 状態」の順の camelCase にする。対象は `docs/ubiquitous.md` のコードの言葉にする。状態は次の言葉から選ぶ
+- `error` のキーは、短い camelCase にする。「対象 → 動作 → 状態」の順で、画面や文脈で分かる対象と動作は省く。対象は `docs/ubiquitous.md` のコードの言葉にする。状態は次の言葉から選ぶ
 
 | 状態 | 意味 | 例 |
 |---|---|---|
@@ -434,21 +434,20 @@ const { t } = useTranslation()
 | `Required` | 入力が要る | `adRegionsRequired` |
 | `Invalid` | 形式が違う | `emailInvalid` |
 | `Range` | 数が範囲の外 | `chatPriceRange` |
-| `Limit`・`Exceeded` | 上限まで来た・上限を超えた | `playlistLimit`・`fileSizeExceeded` |
+| `Limit`・`TooLong`・`TooLarge` | 上限まで来た・長すぎる・大きすぎる | `playlistLimit`・`adVideoTooLong`・`fileTooLarge` |
 | `Mismatch`・`Wrong`・`Taken` | 一致しない・違う・既に使われている | `emailMismatch`・`passwordWrong`・`usernameTaken` |
-| `Self` | 自分には行えない | `followSelf`・`purchaseSelf` |
-| `Already` + 過去分詞 | 既に済んでいる | `productAlreadyPurchased` |
-| `Purchased`・`Joined` | 買った人・加入した人がいるので行えない | `mediaDeletePurchased`・`membershipDeleteJoined` |
-| `Closed`・`Expired` | 締め切った・期限を過ぎた | `pollClosed`・`linkExpired` |
+| 動詞 + `Self` | 自分には行えない | `followSelf`・`purchaseSelf`・`joinSelf` |
+| 過去分詞 | 既に済んでいる | `purchased`・`joined`・`subscribed` |
+| `Closed`・`Expired`・`Locked` | 締め切った・期限を過ぎた・止めている | `pollClosed`・`linkExpired`・`loginLocked` |
 | 動詞 + `Failed` | 処理に失敗した | `commentCreateFailed` |
 
 ```json
 // よい例
-"productAlreadyPurchased": "既に購入しています",
+"purchased": "既に購入しています",
 "adWeeksInvalid": "全体広告の掲載期間は1週間・2週間・4週間から選んでください"
 
 // だめな例
-"alreadyPurchased": "既に購入しています",
+"productAlreadyPurchased": "既に購入しています",
 "adWeeks": "全体広告の掲載期間は1週間・2週間・4週間から選んでください"
 ```
 - 日時の表示は `useDatetime` の `formatDatetime`・`formatDate`・`formatTimeAgo` を使う

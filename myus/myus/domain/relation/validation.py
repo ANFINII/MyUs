@@ -30,7 +30,7 @@ def validate_count(objs: list[RelationData]) -> Result[None, ValidationError]:
 
 def validate_parent(parent_created: datetime, child_created: datetime) -> Result[None, ValidationError]:
     if parent_created >= child_created:
-        return Result.err(ValidationError("error.relationParentNewer"))
+        return Result.err(ValidationError("error.parentNewer"))
 
     return Result.ok(None)
 

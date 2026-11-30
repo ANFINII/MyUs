@@ -260,7 +260,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 1. `POST /media/video/upload`：持ち主・拡張子と、大きさがプランの上限を超えないかを確かめ、分割のアップロードを始める。保存先と ID を署名した札 `token`・1つの大きさ・数を返す
 2. `POST /media/video/upload/part`：番号ごとに、1時間だけ使える PUT の URL を返す。EC2 のロールの鍵が数時間で切れるので、FE は送る直前に10個ずつ取る
 3. FE は 100MB ずつ3つ並べて PUT し、返ってきた `ETag` を集める。送った量をボタンに出す
-4. `POST /media/video/upload/complete`：分割をまとめ、本当の大きさと ffprobe で中身を確かめる。だめなら消して `error.fileSizeExceeded`・`error.fileTypeInvalid`
+4. `POST /media/video/upload/complete`：分割をまとめ、本当の大きさと ffprobe で中身を確かめる。だめなら消して `error.fileTooLarge`・`error.fileTypeInvalid`
 5. 作成と編集の API には、ファイルの代わりに札を `video_upload` で渡す。札の持ち主と、保存先にファイルがあるかを確かめる
 
 本番は S3 のマルチパートのアップロード。開発は、DEBUG のときだけの `upload_part` が `MEDIA_ROOT/.multipart/` に部分を受け取り、終えるときにつなげる。処理は `utils/functions/file.py` の `start_multipart_upload` などで、`S3Storage` かどうかで分ける。途中でやめた分割は、S3 の設定で7日で消える。
@@ -289,7 +289,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
   - ハイレゾ音源はオーディオの集約の中に置く。`AudioData.hires: HiresData | None`。オーディオの Repository が一緒に取り、`bulk_save` でハイレゾ音源の作成・更新・削除まで行う。`hires` を `None` にして保存すると、ハイレゾ音源の行も消える
   - 値段は 300〜5,000。ドルは 3.00〜50.00。値段は `Product` に持つ
   - 長さが1時間以上のハイレゾ音源を投稿できるのは `Plan.is_long_hires` が真のプランだけ。アップロードのときに ffprobe で長さを読み、`HIRES_LONG_SECONDS` 以上でプランが足りなければ `error.hiresLongPlanRequired` にする。長さは保存しないので、プランを下げても、上げてあるハイレゾ音源はそのまま売れる
-  - 購入した人がいるときは、販売をやめることも、曲を削除することもできない。`error.saleStopPurchased`・`error.mediaDeletePurchased`
+  - 購入した人がいるときは、販売をやめることも、曲を削除することもできない。`error.saleStopPurchased`・`error.deletePurchased`
   - ファイルは変換せずに、公開しない置き場 `STORAGES["private"]` に置く。開発は `myus/private`、本番は別の S3 のバケット
   - 詳細 `GET /media/audio/{ulid}` は、`hires`・`product`・`is_purchased` を返す。`hires` はサンプリングレートとビット深度で、売っていなければ null。`product` は `ulid`・`price`。ファイルの場所は返さない
   - ダウンロード `GET /media/audio/{ulid}/hires`・`get_hires_url`：投稿者と購入した人にだけ、5分 `PRIVATE_URL_EXPIRE` だけ使える URL を返す。購入していなければ `error.hiresNotPurchased`
@@ -306,7 +306,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
   - 売れる人の条件と通貨の決め方は「Product」の節。有料部分か値段を変えるときだけ確かめるので、プランを下げても、付けてある有料部分はそのまま売れ、ほかの項目の編集もできる
   - 値段は 300〜50,000。ドルはセントで同じ数。値段の範囲は `domain/payment/product/validation.py` が確かめる。有料部分と値段の組み合わせの誤りは FE で出す
   - 5,000 を超える値段を付けられるのは `Plan.is_high_price` が真のプランだけで、足りなければ `error.highPricePlanRequired` にする。境の値は `standard_price_max`。値段を変えるときだけ確かめるので、プランを下げても、付けてある値段のまま売れる
-  - 購入した人がいるときは、有料部分を空にすることも、記事を削除することもできない。`error.saleStopPurchased`・`error.mediaDeletePurchased`
+  - 購入した人がいるときは、有料部分を空にすることも、記事を削除することもできない。`error.saleStopPurchased`・`error.deletePurchased`
   - 詳細 `GET /media/blog/{ulid}` は、投稿者本人と買った人にだけ `paid_text` を返す。ほかの人には空にして、`product` と `is_purchased` を返す。`product` は `ulid`・`price` で、売っていなければ null。一覧には有料部分を入れない
   - 買う：`POST /payment/checkout/product` に `product.ulid` を送る。「Product」の節
 
@@ -358,8 +358,8 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
     - スレッドの返信 `GET /media/message/{message_ulid}`・メッセージの作成・編集は、参加できない人には `error.chatNotPurchased` を返す。自分のメッセージの削除は、参加できる期限が切れてもできる
     - WebSocket は、Cookie の `access_token` でユーザーを確かめ、参加できない人の接続を閉じる
   - 詳細画面では、参加できない人にはメッセージの欄の代わりに購入の枠 `widgets/Paywall` を出し、WebSocket につながない。販売の締め切りがあれば枠に出す。締め切りを過ぎたら、購入のボタンの代わりに「販売は終わりました」と出す。締め切りの日は、日付だけを今日の日付と比べる
-  - 購入した人がいるときは、販売をやめることも、販売の締め切りを早めることも、チャットを削除することもできない。`error.saleStopPurchased`・`error.salePeriodShortened`・`error.mediaDeletePurchased`
-  - 購入した人がいるときは、期限は延ばすことしかできない。早める・外す・期限の無いチャットに付けるのは `error.chatPeriodShortened`
+  - 購入した人がいるときは、販売をやめることも、販売の締め切りを早めることも、チャットを削除することもできない。`error.saleStopPurchased`・`error.salePeriodShortened`・`error.deletePurchased`
+  - 購入した人がいるときは、期限は延ばすことしかできない。早める・外す・期限の無いチャットに付けるのは `error.periodShortened`
   - 期限を延ばすと、前の期限を参加できる期限にしている購入の `expires_at` を、新しい期限まで延ばす。チャットの保存と同じトランザクションで行う `extend_chat_purchase_data`。延びた人には、投稿者から通知 `Extend` を送る。通知設定はチャットの通知 `is_chat` に従う
   - 参加できる期限が3日以内に切れる人には、投稿者から通知 `Expire` を送る。`notify_chat_expiring` が1日2回探す。docker-compose では `myus_notifier` が12時間ごとに回し、本番は EC2 のタイマーが1日2回起動する。同じチャットをもっと先の期限で買い直した人には送らず、3日以内に同じ通知を送っていれば送り直さない。通知設定はチャットの通知 `is_chat` に従う
 
@@ -702,7 +702,7 @@ flowchart TB
 - メンバー限定のチャットは、`get_chat_joinable_data` でメンバーでない人の投稿・スレッドの読み込み・AI への質問を断る
 - 持ち主のプランが下がって開けなくなると、新しく加入できなくなる `error.membershipClosed`。今のメンバーは、自分で解約するまで続く
 - 解約は `POST /payment/membership/cancel`・`cancel_membership`。料金プランと同じく期間の終わりの解約を予約する。解約の本体は料金プランの解約と同じ `cancel_subscription_data`
-- やめるのは `POST /payment/membership/delete`・`delete_membership`。一度でも加入した人がいれば、やめられない `error.membershipDeleteJoined`。商品を消すと、`Subscription` を作り直すときに売る人が分からなくなるため
+- やめるのは `POST /payment/membership/delete`・`delete_membership`。一度でも加入した人がいれば、やめられない `error.membershipHasMembers`。商品を消すと、`Subscription` を作り直すときに売る人が分からなくなるため
 
 #### PaymentTransaction
 - 1回の請求・支払の取引。顧客・サブスクリプション・売った投稿者・通貨・税率・状態・支払日・請求書の番号を持つ

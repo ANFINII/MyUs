@@ -93,7 +93,7 @@ def create_manage_ad(user_id: int, input: AdvertiseCreateDTO, image: UploadedFil
     duration = probe_upload(video, probe_duration) if video is not None else 0.0
     if video is not None and not 0 < duration <= AD_VIDEO_MAX_SECONDS:
         log.info("video too long", user_id=user_id, duration=duration)
-        return Result.err(ValidationError("error.adVideoLengthExceeded"))
+        return Result.err(ValidationError("error.adVideoTooLong"))
 
     repo = injector.get(AdvertiseInterface)
     if input.type == AdType.ONE:
@@ -197,7 +197,7 @@ def update_manage_ad(user_id: int, ulid: str, input: AdvertiseUpdateDTO, image: 
     duration = probe_upload(video, probe_duration) if video is not None else 0.0
     if video is not None and not 0 < duration <= AD_VIDEO_MAX_SECONDS:
         log.info("video too long", ulid=ulid, duration=duration)
-        return Result.err(ValidationError("error.adVideoLengthExceeded"))
+        return Result.err(ValidationError("error.adVideoTooLong"))
 
     format = ad_format(duration) if video is not None else obj.format
     if obj.type == AdType.ALL and obj.status == AdStatus.ACTIVE and format_rate(format) > format_rate(obj.format):

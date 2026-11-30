@@ -76,7 +76,7 @@ def create_checkout(user_id: int, plan_name: str, locale: Locale) -> Result[Chec
     subscriptions = subscriptions_ret.ok_value
     if any(s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE) for s in subscriptions):
         log.warning("already subscribed", user_id=user_id, plan=plan_name)
-        return Result.err(ValidationError("error.planAlreadySubscribed"))
+        return Result.err(ValidationError("error.subscribed"))
 
     currency = country_currency(user.profile.country)
     frontend_url = create_frontend_url(locale)
@@ -121,7 +121,7 @@ def create_product_checkout(user_id: int, product_ulid: str, locale: Locale) -> 
     ids = ids_ret.ok_value
     if len(ids) == 0:
         log.warning("not paid content", product_ulid=product_ulid)
-        return Result.err(ValidationError("error.productNotForSale"))
+        return Result.err(ValidationError("error.notForSale"))
 
     products_ret = repo.bulk_get(ids)
     if products_ret.is_err:
@@ -132,7 +132,7 @@ def create_product_checkout(user_id: int, product_ulid: str, locale: Locale) -> 
     media_type = product_media_type(product.type)
     if media_type is None:
         log.warning("not media product", product_ulid=product_ulid)
-        return Result.err(ValidationError("error.productNotForSale"))
+        return Result.err(ValidationError("error.notForSale"))
 
     media_repo = get_media_repository(media_type)
     objs_ret = media_repo.bulk_get([product.object_id])
@@ -160,7 +160,7 @@ def create_product_checkout(user_id: int, product_ulid: str, locale: Locale) -> 
     purchase_ids = purchase_ids_ret.ok_value
     if len(purchase_ids) > 0:
         log.warning("already purchased", product_ulid=product_ulid, user_id=user_id)
-        return Result.err(ValidationError("error.productAlreadyPurchased"))
+        return Result.err(ValidationError("error.purchased"))
 
     seller_ret = get_payment_seller_data(product.seller_id)
     if seller_ret.is_err:
@@ -313,7 +313,7 @@ def delete_membership(user_id: int, channel_ulid: str) -> Result[None, WriteErro
     ids = ids_ret.ok_value
     if len(ids) > 0:
         log.info("members exist", channel_ulid=channel_ulid)
-        return Result.err(ValidationError("error.membershipDeleteJoined"))
+        return Result.err(ValidationError("error.membershipHasMembers"))
 
     delete_ret = delete_products_data(ProductType.MEMBERSHIP, [channel.id])
     if delete_ret.is_err:
@@ -342,7 +342,7 @@ def create_membership_checkout(user_id: int, channel_ulid: str, locale: Locale) 
 
     if channel.owner.id == user_id:
         log.warning("own membership", channel_ulid=channel_ulid, user_id=user_id)
-        return Result.err(ValidationError("error.membershipJoinSelf"))
+        return Result.err(ValidationError("error.joinSelf"))
 
     product_ret = get_product_data(ProductType.MEMBERSHIP, channel.id)
     if product_ret.is_err:
@@ -369,7 +369,7 @@ def create_membership_checkout(user_id: int, channel_ulid: str, locale: Locale) 
     subscription = subscription_ret.ok_value
     if subscription is not None:
         log.warning("already member", channel_ulid=channel_ulid, user_id=user_id)
-        return Result.err(ValidationError("error.membershipAlreadyJoined"))
+        return Result.err(ValidationError("error.joined"))
 
     seller_ret = get_payment_seller_data(product.seller_id)
     if seller_ret.is_err:

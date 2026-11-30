@@ -91,7 +91,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
     const { title, url, content, endsOn } = values
     if (!validate(isAll ? { title, url, content } : { title, url, content, endsOn })) return false
     if (isVideoLong) {
-      handleToast('error.adVideoLengthExceeded', true)
+      handleToast('error.adVideoTooLong', true)
       return false
     }
     const ret = await putManageAd(data.ulid, { ...values, endsOn: isAll ? undefined : endsOn })
@@ -157,7 +157,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
           <Input label={t('manage.form.url')} name="url" type="url" maxLength={500} value={values.url} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" value={values.content} required error={error} onChange={handleText} />
           <InputFile label={t('manage.form.image')} accept="image/*" required error={error} onChange={handleImage} />
-          <InputFile label={t('manage.advertise.video')} accept="video/*" error={isVideoLong ? t('error.adVideoLengthExceeded') : undefined} onChange={handleVideo} />
+          <InputFile label={t('manage.advertise.video')} accept="video/*" error={isVideoLong ? t('error.adVideoTooLong') : undefined} onChange={handleVideo} />
           {isAll ? (
             <>
               <RegionSelect regions={values.regions} onChange={handleRegions} />

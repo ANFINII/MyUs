@@ -135,7 +135,7 @@ def start_video_upload(user_id: int, input: VideoUploadDTO) -> Result[VideoUploa
     max_size = max_size_ret.ok_value
     if input.size <= 0 or input.size > max_size:
         log.warning("too large", size=input.size, max_size=max_size)
-        return Result.err(ValidationError("error.fileSizeExceeded"))
+        return Result.err(ValidationError("error.fileTooLarge"))
 
     channel_ret = get_channel_data(input.channel_ulid)
     if channel_ret.is_err:
@@ -186,7 +186,7 @@ def complete_video_upload(user_id: int, input: VideoUploadCompleteDTO) -> Result
     if stored_file_size(data.path) > max_size:
         log.warning("too large", path=data.path, max_size=max_size)
         delete_stored_file(data.path)
-        return Result.err(ValidationError("error.fileSizeExceeded"))
+        return Result.err(ValidationError("error.fileTooLarge"))
 
     if not is_stored_media(data.path, MediaUpload.VIDEO):
         log.warning("unsupported format", path=data.path)

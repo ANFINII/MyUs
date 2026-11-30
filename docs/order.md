@@ -30,7 +30,7 @@
 // だめな例
 "membershipPlanRequired": "メンバーシップは Premium 以上のプランで開けます",
 "analyticsPlanRequired": "アナリティクスは Premium 以上のプランで使えます",
-"membershipDeleteJoined": "一度でも加入した人がいたメンバーシップは閉じられません",
+"membershipHasMembers": "一度でも加入した人がいたメンバーシップは閉じられません",
 ```
 
 ## 同じ形は近くに
