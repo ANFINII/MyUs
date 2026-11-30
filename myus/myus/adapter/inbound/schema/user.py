@@ -26,7 +26,6 @@ class AuthorOut(BaseModel):
 class MediaUserOut(BaseModel):
     is_like: bool
     is_subscribe: bool
-    is_watch_later: bool
 
 
 class SearchTagIn(BaseModel):

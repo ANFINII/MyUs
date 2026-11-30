@@ -22,7 +22,6 @@ export interface SearchParams {
 export interface MediaUser {
   isLike: boolean
   isSubscribe: boolean
-  isWatchLater: boolean
 }
 
 export interface WatchLaterOut {

@@ -37,7 +37,7 @@ def get_followees(user_id: int, search: str, limit: int) -> Result[list[FollowUs
             nickname=u.user.nickname,
             bio=u.mypage.bio,
             follower_count=u.mypage.follower_count,
-            following_count=u.mypage.following_count,
+            followee_count=u.mypage.followee_count,
         ) for u in users
     ])
 
@@ -69,7 +69,7 @@ def get_followers(user_id: int, search: str, limit: int) -> Result[list[FollowUs
             nickname=u.user.nickname,
             bio=u.mypage.bio,
             follower_count=u.mypage.follower_count,
-            following_count=u.mypage.following_count,
+            followee_count=u.mypage.followee_count,
         ) for u in users
     ])
 

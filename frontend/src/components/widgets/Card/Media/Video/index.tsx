@@ -1,22 +1,32 @@
-import { useRef } from 'react'
+import { SyntheticEvent, useRef, useState } from 'react'
 import { Video } from 'types/internal/media/output'
+import { formatTime } from 'utils/functions/datetime'
 import { useRouter } from 'components/hooks/useRouter'
 import Card from 'components/parts/Card'
+import WatchLaterAdd from 'components/widgets/WatchLaterAdd'
 import style from './Video.module.scss'
 import CardMediaContent from '../Content'
 
 interface Props {
   item: Video
+  isWatchLater?: boolean
 }
 
 export default function VideoCard(props: Props): React.JSX.Element {
-  const { item } = props
+  const { item, isWatchLater = false } = props
   const { ulid, image, convert } = item
 
   const router = useRouter()
   const videoRef = useRef<HTMLVideoElement>(null)
+  const [duration, setDuration] = useState<number>(0)
 
   const handleClick = () => router.push(`/media/video/${ulid}`)
+
+  const handleLoadedMetadata = (e: SyntheticEvent<HTMLVideoElement>) => {
+    const media = e.currentTarget
+    if (duration > 0 || !isFinite(media.duration)) return
+    setDuration(media.duration)
+  }
 
   const handleMouseEnter = () => {
     videoRef.current?.play().catch(() => {})
@@ -28,9 +38,11 @@ export default function VideoCard(props: Props): React.JSX.Element {
 
   return (
     <Card className={style.card}>
-      <div onClick={handleClick} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
-        <video ref={videoRef} src={convert} poster={image} muted loop playsInline preload="none" className={style.video} />
+      <div className={style.thumbnail_box} onClick={handleClick} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
+        <video ref={videoRef} src={convert} poster={image} muted loop playsInline preload="none" className={style.video} onLoadedMetadata={handleLoadedMetadata} />
+        {duration > 0 && <span className={style.duration}>{formatTime(duration)}</span>}
       </div>
+      <WatchLaterAdd videoUlid={ulid} isWatchLater={isWatchLater} className={style.watch_later_add} />
       <CardMediaContent href={`/media/video/${ulid}`} media={item} />
     </Card>
   )

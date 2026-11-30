@@ -1,0 +1,22 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  .label {
+    font-size: 13px;
+    color: rgb(80, 80, 80);
+  }
+
+  .price {
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  .notice {
+    font-size: 12px;
+    text-align: center;
+    color: rgb(120, 120, 120);
+  }
+}

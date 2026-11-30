@@ -70,7 +70,7 @@ export interface MypageOut {
   bio: string
   measurementId: string
   followerCount: number
-  followingCount: number
+  followeeCount: number
   plan: string
   planStartedAt?: Date
   planEndsAt?: Date
@@ -83,13 +83,13 @@ export interface MypageIn {
   measurementId: string
 }
 
-export interface Follow {
+export interface FollowUser {
   avatar: string
   ulid: string
   nickname: string
   bio: string
   followerCount: number
-  followingCount: number
+  followeeCount: number
 }
 
 export interface FollowIn {

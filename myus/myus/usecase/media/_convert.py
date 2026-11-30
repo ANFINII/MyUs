@@ -67,7 +67,7 @@ def home_sort_type(sort: HomeSort) -> SortType:
 
 
 @Result.shield_exception()
-def get_media_user_data(is_like: bool, is_watch_later: bool, channel_id: int, user_id: int | None) -> Result[MediaUserDTO, FatalError]:
+def get_media_user_data(is_like: bool, channel_id: int, user_id: int | None) -> Result[MediaUserDTO, FatalError]:
     subscribe_repo = injector.get(SubscribeInterface)
     subscribe = None
     if user_id is not None:
@@ -86,7 +86,6 @@ def get_media_user_data(is_like: bool, is_watch_later: bool, channel_id: int, us
     data = MediaUserDTO(
         is_like=is_like,
         is_subscribe=subscribe.is_active if subscribe else False,
-        is_watch_later=is_watch_later,
     )
 
     return Result.ok(data)

@@ -64,7 +64,7 @@ def mypage_data(mypage: UserMypage) -> MypageData:
         bio=mypage.bio,
         measurement_id=mypage.measurement_id,
         follower_count=mypage.follower_count,
-        following_count=mypage.following_count,
+        followee_count=mypage.followee_count,
     )
 
 
@@ -143,7 +143,7 @@ def marshal_mypage_data(user: User, data: UserAllData) -> UserMypage:
         bio=mypage.bio,
         measurement_id=mypage.measurement_id,
         follower_count=mypage.follower_count,
-        following_count=mypage.following_count,
+        followee_count=mypage.followee_count,
     )
 
 

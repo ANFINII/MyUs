@@ -59,8 +59,8 @@ export default function SettingMypage(props: Props): React.JSX.Element {
         <TableRow isIndent label={t('setting.mypage.email')}>
           {mypage.email}
         </TableRow>
-        <TableRow isIndent label={t('setting.mypage.following')}>
-          {mypage.followingCount}
+        <TableRow isIndent label={t('setting.mypage.followees')}>
+          {mypage.followeeCount}
         </TableRow>
         <TableRow isIndent label={t('setting.mypage.followers')}>
           {mypage.followerCount}

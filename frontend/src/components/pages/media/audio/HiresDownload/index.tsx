@@ -1,0 +1,88 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { errorMessage } from 'lib/error'
+import { Hires } from 'types/internal/media/output'
+import { Product } from 'types/internal/payment'
+import { getHiresUrl } from 'api/internal/media/download'
+import { postPaymentProductCheckout } from 'api/internal/payment'
+import { FetchError } from 'utils/constants/enum'
+import { toLocale } from 'utils/functions/convert'
+import { hiresLabel } from 'utils/functions/media/audio'
+import { formatPrice } from 'utils/functions/price'
+import { useLoading } from 'components/hooks/useLoading'
+import { useRouter } from 'components/hooks/useRouter'
+import { useToast } from 'components/hooks/useToast'
+import { useUser } from 'components/hooks/useUser'
+import ButtonCircle from 'components/parts/Button/Circle'
+import IconNote from 'components/parts/Icon/Note'
+import Modal from 'components/parts/Modal'
+import LoginRequired from 'components/widgets/Status/LoginRequired'
+import style from './HiresDownload.module.scss'
+
+interface Props {
+  audioUlid: string
+  hires: Hires
+  product: Product
+  isPurchased: boolean
+  className?: string
+}
+
+export default function HiresDownload(props: Props): React.JSX.Element {
+  const { audioUlid, hires, product, isPurchased, className } = props
+
+  const router = useRouter()
+  const { t, i18n } = useTranslation()
+  const { user } = useUser()
+  const { handleToast } = useToast()
+  const { loading, handleLoading } = useLoading()
+  const [isModal, setIsModal] = useState<boolean>(false)
+
+  const handleModal = () => setIsModal(!isModal)
+
+  const handleDownload = async () => {
+    handleLoading(true)
+    const ret = await getHiresUrl(audioUlid)
+    handleLoading(false)
+    if (ret.isErr()) {
+      handleToast(errorMessage(ret.error, FetchError.Get), true)
+      return
+    }
+    router.push(ret.value.url)
+  }
+
+  const handlePurchase = async () => {
+    handleLoading(true)
+    const locale = toLocale(router.locale)
+    const ret = await postPaymentProductCheckout({ productUlid: product.ulid, locale })
+    if (ret.isErr()) {
+      handleLoading(false)
+      handleToast(errorMessage(ret.error, FetchError.Post), true)
+      return
+    }
+    router.push(ret.value.url)
+  }
+
+  const cancel = { name: t('action.cancel'), color: 'white' as const, onClick: handleModal }
+  const download = { name: t('media.audio.hiresDownload'), color: 'blue' as const, loading, onClick: handleDownload }
+  const purchase = { name: t('media.purchase'), color: 'blue' as const, loading, onClick: handlePurchase }
+  const actions = isPurchased ? [download, cancel] : user.isActive ? [purchase, cancel] : [cancel]
+
+  return (
+    <>
+      <ButtonCircle title={t('media.audio.hiresTitle')} icon={<IconNote size="1.25em" />} className={className} onClick={handleModal} />
+
+      <Modal open={isModal} onClose={handleModal} title={t('media.audio.hiresTitle')} size="s" actions={actions}>
+        <div className={style.content}>
+          <p className={style.label}>{hiresLabel(hires)}</p>
+          {!isPurchased && (
+            <>
+              <p className={style.price}>{formatPrice(product.price.amount, product.price.currency, i18n.language)}</p>
+              {!user.isActive && <LoginRequired />}
+              <p className={style.notice}>{t('media.audio.hiresNotice')}</p>
+            </>
+          )}
+        </div>
+      </Modal>
+    </>
+  )
+}

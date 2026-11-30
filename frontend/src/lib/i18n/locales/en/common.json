@@ -70,10 +70,11 @@
     "notPaidContent": "This is not for sale",
     "purchaseOwnContent": "You cannot buy what you are selling",
     "alreadyPurchased": "You have already bought this",
+    "sellerNotReady": "You cannot buy this yet because the creator is still getting ready to sell it",
     "deletePurchased": "You cannot delete this because someone has bought it",
     "saleStopPurchased": "You cannot stop selling this because someone has bought it",
-    "hiresNotFound": "This song has no hi-res audio",
-    "hiresNotPurchased": "You have not bought the hi-res audio of this song",
+    "hiresNotFound": "This audio has no hi-res version",
+    "hiresNotPurchased": "You have not bought the hi-res version of this audio",
     "hiresInvalid": "Choose a 24-bit FLAC file at 48kHz to 192kHz",
     "hiresPriceRange": "Enter a price between 300 and 5,000. For USD, enter 3.00 to 50.00",
     "hiresLongPlanRequired": "Hi-res audio of 1 hour or longer can be posted on the Premium plan or higher",
@@ -88,7 +89,7 @@
     "salePeriodAfterPeriod": "Set the sales close date before the end of the period",
     "salePeriodShortened": "You cannot move the sales close date earlier because someone has bought it",
     "periodShortened": "Someone has bought it, so you can only extend the period",
-    "saleClosed": "Sales for this have closed",
+    "saleClosed": "Sales have ended",
     "planNotFound": "Plan not found",
     "alreadySubscribed": "You already have a paid plan",
     "followSelf": "You cannot follow yourself",
@@ -112,7 +113,7 @@
     "relationLimit": "You can add up to 10 original works",
     "parentNewer": "Choose an original work posted before this one",
     "relationPaidChat": "Paid chats cannot be original works or derivative works",
-    "checkoutFailed": "Failed to start the payment",
+    "checkoutFailed": "Could not open the payment page. Please try again",
     "cancelFailed": "Failed to cancel the subscription. Please try again later",
     "cancellationNotScheduled": "No cancellation is scheduled",
     "cancellationRevokeFailed": "Failed to undo the cancellation. Please try again later",
@@ -378,7 +379,7 @@
   },
   "sideMenu": {
     "home": "Home",
-    "follow": "Following",
+    "followee": "Following",
     "channel": "Channels",
     "watchLater": "Watch later",
     "overview": "Features",
@@ -674,7 +675,7 @@
       "userpage": "User page",
       "banner": "Banner image",
       "email": "Email address",
-      "following": "Following",
+      "followees": "Following",
       "followers": "Followers",
       "plan": "Plan",
       "measurementId": "GA4 measurement ID",
@@ -833,7 +834,7 @@
   "count": {
     "subscribers": "Subscribers",
     "followers": "Followers: {{count}}",
-    "following": "Following: {{count}}",
+    "followees": "Following: {{count}}",
     "subscriberCount": "Subscribers: {{count}}"
   },
   "subscribe": {
@@ -849,7 +850,7 @@
     "removedToast": "Removed from watch later"
   },
   "follow": {
-    "following": "Following",
+    "followed": "Following",
     "follow": "Follow"
   },
   "share": {
@@ -1717,15 +1718,12 @@
     "channel": {
       "count": "Subscribed channels: {{count}}"
     },
-    "watchLater": {
-      "count": "Videos to watch later: {{count}}"
-    },
-    "follow": {
+    "followee": {
       "follower": "Followers",
       "count": "Following: {{count}}"
     },
     "follower": {
-      "follow": "Following",
+      "followee": "Following",
       "count": "Followers: {{count}}"
     }
   },
@@ -1796,7 +1794,7 @@
       "adEmpty": "No ads",
       "follower_one": "{{count}} follower",
       "follower_other": "{{count}} followers",
-      "following": "{{count}} following",
+      "followee": "{{count}} following",
       "channel": "CH",
       "ownerInfo": "Owner info",
       "email": "Email address",

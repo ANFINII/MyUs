@@ -15,6 +15,7 @@ import {
   SeekButton,
   SeekIndicator,
   Slider,
+  StatusIndicator,
   Time,
   TimeSlider,
   Tooltip,
@@ -169,6 +170,8 @@ export default function VideoSkin(props: Props): React.JSX.Element {
           <VolumeIndicator.Value />
         </VolumeIndicator.Fill>
       </VolumeIndicator.Root>
+
+      <StatusIndicator.Root actions={['togglePaused']} className={style.pause_indicator} aria-hidden="true" />
 
       <SeekIndicator.Root className={style.seek_indicator} aria-hidden="true">
         <SeekIndicator.Value />

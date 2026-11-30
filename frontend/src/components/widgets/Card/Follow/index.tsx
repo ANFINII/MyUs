@@ -1,18 +1,18 @@
 import { useTranslation } from 'react-i18next'
-import { Follow } from 'types/internal/user'
+import { FollowUser } from 'types/internal/user'
 import ProfileCard from 'components/widgets/Card/Profile'
 
 interface Props {
-  item: Follow
+  item: FollowUser
 }
 
 export default function FollowCard(props: Props): React.JSX.Element {
   const { item } = props
-  const { avatar, ulid, nickname, bio, followerCount, followingCount } = item
+  const { avatar, ulid, nickname, bio, followerCount, followeeCount } = item
 
   const { t } = useTranslation()
 
-  const counts = [t('count.followers', { count: followerCount }), t('count.following', { count: followingCount })]
+  const counts = [t('count.followers', { count: followerCount }), t('count.followees', { count: followeeCount })]
 
   return <ProfileCard href={`/userpage/${ulid}`} avatar={avatar} name={nickname} counts={counts} description={bio} />
 }

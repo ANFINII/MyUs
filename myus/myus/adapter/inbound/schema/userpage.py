@@ -13,7 +13,7 @@ class UserpageOut(BaseModel):
     measurement_id: str
     joined_at: datetime
     follower_count: int
-    following_count: int
+    followee_count: int
     is_follow: bool
     subscribe_channel_ulids: list[str]
     channels: list[ChannelOut]

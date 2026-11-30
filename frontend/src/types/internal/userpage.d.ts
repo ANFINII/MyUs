@@ -10,7 +10,7 @@ export interface UserpageOut {
   measurementId: string
   joinedAt: Date
   followerCount: number
-  followingCount: number
+  followeeCount: number
   isFollow: boolean
   subscribeChannelUlids: string[]
   channels: Channel[]

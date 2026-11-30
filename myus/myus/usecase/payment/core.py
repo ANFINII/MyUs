@@ -168,7 +168,7 @@ def create_product_checkout(user_id: int, product_ulid: str, locale: Locale) -> 
     seller = seller_ret.ok_value
     if seller is None or not seller.is_enabled:
         log.warning("seller not enabled", product_ulid=product_ulid, seller_id=product.seller_id)
-        return Result.err(ValidationError("error.sellerNotEnabled"))
+        return Result.err(ValidationError("error.sellerNotReady"))
 
     media_url = f"{create_frontend_url(locale)}/media/{media_type.value.lower()}/{obj.ulid}"
     data = CheckoutData(

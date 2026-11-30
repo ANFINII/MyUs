@@ -9,7 +9,7 @@ from myus.usecase.notification.core import get_notification, notification_confir
 from myus.usecase.search_tag.core import get_search_tag_data, update_search_tags
 from myus.usecase.subscribe.core import get_subscribe_channels
 from myus.usecase.user.core import get_user_data, like_comment, like_media
-from myus.usecase.userpage.core import get_userpage_ads, get_userpage_media, is_following
+from myus.usecase.userpage.core import get_userpage_ads, get_userpage_media, is_followed
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError, ValidationError
 from myus.utils.functions.common import create_url
@@ -142,7 +142,7 @@ class UserAPI:
                 nickname=x.nickname,
                 bio=x.bio,
                 follower_count=x.follower_count,
-                following_count=x.following_count,
+                followee_count=x.followee_count,
             )
             for x in followers
         ]
@@ -174,7 +174,7 @@ class UserAPI:
                 nickname=x.nickname,
                 bio=x.bio,
                 follower_count=x.follower_count,
-                following_count=x.following_count,
+                followee_count=x.followee_count,
             )
             for x in followees
         ]
@@ -393,7 +393,7 @@ class UserAPI:
         is_follow = False
         subscribe_channel_ulids: list[str] = []
         if user_id is not None:
-            follow_ret = is_following(user_id, user.user.id)
+            follow_ret = is_followed(user_id, user.user.id)
             if follow_ret.is_err:
                 return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -414,7 +414,7 @@ class UserAPI:
             measurement_id=user.mypage.measurement_id,
             joined_at=user.user.joined_at,
             follower_count=user.mypage.follower_count,
-            following_count=user.mypage.following_count,
+            followee_count=user.mypage.followee_count,
             is_follow=is_follow,
             subscribe_channel_ulids=subscribe_channel_ulids,
             channels=[
