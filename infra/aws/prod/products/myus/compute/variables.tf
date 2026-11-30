@@ -76,5 +76,5 @@ locals {
   picture = data.terraform_remote_state.media.outputs.picture
   comic   = data.terraform_remote_state.media.outputs.comic
 
-  compose_version = "v5.6.1"
+  compose_version = "v5.8.0"
 }
