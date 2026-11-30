@@ -378,7 +378,7 @@
   },
   "sideMenu": {
     "home": "Home",
-    "follow": "Following",
+    "followee": "Following",
     "channel": "Channels",
     "watchLater": "Watch later",
     "overview": "Features",
