@@ -27,7 +27,7 @@ import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import LimitedToggle from 'components/widgets/LimitedToggle'
 import BlogModal from 'components/widgets/Modal/Blog'
-import PaidTextInput from 'components/widgets/PaidTextInput'
+import SaleInput from 'components/widgets/SaleInput'
 import TextEditor from 'components/widgets/TextEditor'
 import style from '../../Form.module.scss'
 
@@ -69,7 +69,7 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
   const handleSale = () => setIsSale(!isSale)
-  const handlePaidText = (paidText: string) => setValues({ ...values, paidText })
+  const handlePaidText = (html: string) => setValues({ ...values, paidText: html.trim() === '<p></p>' ? '' : html.trim() })
   const handlePrice = (price: number) => setValues({ ...values, price })
 
   const handleRichtext = (html: string) => {
@@ -118,17 +118,17 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
           <Textarea label={t('manage.form.content')} name="content" className={style.content} value={values.content} required error={error} onChange={handleText} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" required error={error} onChange={handleFile} />
           <TextEditor label={t('manage.form.richtext')} value={values.richtext} required error={error} onChange={handleRichtext} />
-          <PaidTextInput
+          <SaleInput
             isSale={isSale}
-            paidText={values.paidText}
             price={values.price}
             currency={currency}
             isAvailable={seller.isAvailable || paidText !== ''}
             isEnabled={seller.isEnabled || paidText !== ''}
             onSale={handleSale}
-            onPaidText={handlePaidText}
             onPrice={handlePrice}
-          />
+          >
+            <TextEditor label={t('manage.form.paidText')} value={values.paidText} onChange={handlePaidText} />
+          </SaleInput>
         </VStack>
       </form>
       <BlogModal open={isModal} onClose={handleModal} richtext={values.richtext} paidText={isSale ? values.paidText : ''} isPromotion={values.isPromotion} />
