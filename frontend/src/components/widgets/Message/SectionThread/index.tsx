@@ -8,7 +8,7 @@ import Divide from 'components/parts/Divide'
 import IconArrow from 'components/parts/Icon/Arrow'
 import Resizer from 'components/parts/Resizer'
 import style from './SectionThread.module.scss'
-import ChatFooter from '../ChatFooter'
+import ChatEditor from '../ChatEditor'
 import MessageItem from '../MessageItem'
 
 interface Props {
@@ -61,17 +61,21 @@ export default function SectionThread(props: Props): React.JSX.Element {
         {replies.map((r) => (
           <MessageItem key={r.ulid} message={r} isFocus={r.ulid === focusUlid} isDisabled={isDisabled} onEdit={onEdit} onDelete={onDelete} onReaction={onReaction} onVote={onVote} onPollClose={onPollClose} />
         ))}
-        <ChatFooter
-          value={reply}
-          mentionUsers={mentionUsers}
-          isDisabled={isDisabled}
-          isAiConnected={isAiConnected}
-          isAsking={isAsking}
-          onChange={onChange}
-          onSubmit={onSubmit}
-          onPollCreate={onPollCreate}
-          onAiAsk={onAiAsk}
-        />
+        <footer className={style.thread_footer}>
+          <form onSubmit={onSubmit}>
+            <ChatEditor
+              value={reply}
+              mentionUsers={mentionUsers}
+              disabled={isDisabled}
+              placeholder={isDisabled ? t('message.loginRequired') : ''}
+              isAiConnected={isAiConnected}
+              isAsking={isAsking}
+              onChange={onChange}
+              onPollCreate={onPollCreate}
+              onAiAsk={onAiAsk}
+            />
+          </form>
+        </footer>
       </div>
     </div>
   )
