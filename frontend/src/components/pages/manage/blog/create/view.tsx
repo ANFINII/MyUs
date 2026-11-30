@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { CategoryOut } from 'types/internal/category'
 import { ChannelOut } from 'types/internal/channel'
-import { BlogIn } from 'types/internal/media/input'
+import { BlogCreateIn } from 'types/internal/media/input'
 import { PaymentSellerOut } from 'types/internal/payment'
 import { postBlogCreate } from 'api/internal/manage/create'
 import { FetchError } from 'utils/constants/enum'
@@ -51,7 +51,7 @@ export default function BlogCreate(props: Props): React.JSX.Element {
   const { error, validate } = useRequired()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isSale, setIsSale] = useState<boolean>(false)
-  const [values, setValues] = useState<BlogIn>({ ...initBlog, channelUlid, publishedAt: datetimeHour() })
+  const [values, setValues] = useState<BlogCreateIn>({ ...initBlog, channelUlid, publishedAt: datetimeHour() })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]

@@ -1,6 +1,6 @@
 import { AnalyticsSource, MediaType } from 'utils/constants/enum'
 
-export interface MediaIn {
+export interface MediaCreateIn {
   channelUlid: string
   categoryUlid: string
   isLimited: boolean
@@ -10,7 +10,7 @@ export interface MediaIn {
   content: string
 }
 
-export interface VideoIn extends MediaIn {
+export interface VideoCreateIn extends MediaCreateIn {
   isAdShown: boolean
   image?: File
   videoUpload: string
@@ -38,13 +38,13 @@ export interface VideoUploadCompleteIn {
   parts: UploadPartIn[]
 }
 
-export interface AudioIn extends MediaIn {
+export interface AudioCreateIn extends MediaCreateIn {
   lyric: string
   image?: File
   audio?: File
 }
 
-export interface BlogIn extends MediaIn {
+export interface BlogCreateIn extends MediaCreateIn {
   richtext: string
   paidText: string
   price: number
@@ -52,16 +52,16 @@ export interface BlogIn extends MediaIn {
   image?: File
 }
 
-export interface ComicIn extends MediaIn {
+export interface ComicCreateIn extends MediaCreateIn {
   image?: File
   pages?: File[]
 }
 
-export interface PictureIn extends MediaIn {
+export interface PictureCreateIn extends MediaCreateIn {
   images?: File[]
 }
 
-export interface ChatIn extends MediaIn {
+export interface ChatCreateIn extends MediaCreateIn {
   endsOn?: Date
 }
 

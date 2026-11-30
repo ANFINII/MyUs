@@ -33,7 +33,7 @@ from .schema.channel import ChannelOut, ChannelOwnerOut
 from .schema.comment import CommentOut, ReplyOut
 from .schema.common import ErrorOut, ErrorType, Limit, Offset
 from .schema.hashtag import HashtagOut
-from .schema.media.input import VideoIn, AudioIn, BlogIn, ComicIn, PictureIn, ChatIn, MediaReadIn, MediaWatchIn, VideoUploadIn, VideoUploadPartIn, VideoUploadCompleteIn
+from .schema.media.input import VideoCreateIn, AudioCreateIn, BlogCreateIn, ComicCreateIn, PictureCreateIn, ChatCreateIn, MediaReadIn, MediaWatchIn, VideoUploadIn, VideoUploadPartIn, VideoUploadCompleteIn
 from .schema.media.output import HomeOut, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut, MediaCreateOut, VideoUploadOut, VideoUploadPartOut, MediaReadOut, HiresOut, HiresUrlOut, ComicPageOut, PictureImageOut, PictureUrlOut
 from .schema.media.output import VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut
 from .schema.media.output import VideoDetailOut, AudioDetailOut, BlogDetailOut, ComicDetailOut, PictureDetailOut, ChatDetailOut
@@ -80,7 +80,7 @@ class VideoAPI:
     @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
     def create(
         request: HttpRequest,
-        input: VideoIn = Form(...),
+        input: VideoCreateIn = Form(...),
         image: UploadedFile = File(...),
     ):
         log.info("request", input=input, image=image)
@@ -287,7 +287,7 @@ class AudioAPI:
 
     @staticmethod
     @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: AudioIn = Form(...), audio: UploadedFile = File(...), image: UploadedFile | None = File(None)):
+    def create(request: HttpRequest, input: AudioCreateIn = Form(...), audio: UploadedFile = File(...), image: UploadedFile | None = File(None)):
         log.info("request", input=input, audio=audio)
 
         user_id_ret = auth_check(request)
@@ -436,7 +436,7 @@ class BlogAPI:
 
     @staticmethod
     @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: BlogIn = Form(...), image: UploadedFile = File(...)):
+    def create(request: HttpRequest, input: BlogCreateIn = Form(...), image: UploadedFile = File(...)):
         log.info("request", input=input, image=image)
 
         user_id_ret = auth_check(request)
@@ -555,7 +555,7 @@ class ComicAPI:
 
     @staticmethod
     @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: ComicIn = Form(...), image: UploadedFile = File(...), pages: list[UploadedFile] = File(...)):
+    def create(request: HttpRequest, input: ComicCreateIn = Form(...), image: UploadedFile = File(...), pages: list[UploadedFile] = File(...)):
         log.info("request", input=input, image=image, pages=pages)
 
         user_id_ret = auth_check(request)
@@ -673,7 +673,7 @@ class PictureAPI:
 
     @staticmethod
     @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: PictureIn = Form(...), images: list[UploadedFile] = File(...)):
+    def create(request: HttpRequest, input: PictureCreateIn = Form(...), images: list[UploadedFile] = File(...)):
         log.info("request", input=input, images=images)
 
         user_id_ret = auth_check(request)
@@ -820,7 +820,7 @@ class ChatAPI:
 
     @staticmethod
     @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: ChatIn):
+    def create(request: HttpRequest, input: ChatCreateIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)

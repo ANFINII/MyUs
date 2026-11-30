@@ -7,7 +7,7 @@ from myus.utils.enum.media import MediaType
 from ..common import Title
 
 
-class VideoIn(BaseModel):
+class VideoCreateIn(BaseModel):
     channel_ulid: str
     category_ulid: str
     is_limited: bool
@@ -41,7 +41,7 @@ class VideoUploadCompleteIn(BaseModel):
     parts: list[UploadPartIn]
 
 
-class AudioIn(BaseModel):
+class AudioCreateIn(BaseModel):
     channel_ulid: str
     category_ulid: str
     is_limited: bool
@@ -52,7 +52,7 @@ class AudioIn(BaseModel):
     lyric: str
 
 
-class BlogIn(BaseModel):
+class BlogCreateIn(BaseModel):
     channel_ulid: str
     category_ulid: str
     is_promotion: bool
@@ -66,7 +66,7 @@ class BlogIn(BaseModel):
     price: int
 
 
-class ComicIn(BaseModel):
+class ComicCreateIn(BaseModel):
     channel_ulid: str
     category_ulid: str
     is_limited: bool
@@ -76,7 +76,7 @@ class ComicIn(BaseModel):
     content: str
 
 
-class PictureIn(BaseModel):
+class PictureCreateIn(BaseModel):
     channel_ulid: str
     category_ulid: str
     is_limited: bool
@@ -86,7 +86,7 @@ class PictureIn(BaseModel):
     content: str
 
 
-class ChatIn(BaseModel):
+class ChatCreateIn(BaseModel):
     channel_ulid: str
     category_ulid: str
     is_limited: bool

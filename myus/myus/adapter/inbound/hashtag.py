@@ -7,7 +7,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from .auth import auth_check
 from .schema.common import ErrorOut, ErrorType
-from .schema.hashtag import HashtagOut, MediaHashtagsUpdateIn
+from .schema.hashtag import HashtagOut, MediaHashtagsIn
 
 
 class MediaHashtagAPI:
@@ -37,7 +37,7 @@ class MediaHashtagAPI:
 
     @staticmethod
     @router.put("", response={200: list[HashtagOut], 400: ErrorOut, 500: ErrorOut})
-    def put(request: HttpRequest, input: MediaHashtagsUpdateIn):
+    def put(request: HttpRequest, input: MediaHashtagsIn):
         log.info("request", media_type=input.media_type.value, media_ulid=input.media_ulid)
 
         user_id_ret = auth_check(request)

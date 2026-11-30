@@ -1,7 +1,7 @@
 import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
-import { AdvertiseIn, AdvertiseListOut, AdvertisePriceOut } from 'types/internal/advertise'
+import { AdvertiseCreateIn, AdvertiseListOut, AdvertisePriceOut } from 'types/internal/advertise'
 import { postAdCreate } from 'api/internal/manage/create'
 import { getPaymentAdPrice, postPaymentAdCheckout } from 'api/internal/payment'
 import { AdFormat, AdType, FetchError, Region } from 'utils/constants/enum'
@@ -44,7 +44,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const [format, setFormat] = useState<AdFormat>(AdFormat.Image)
   const [duration, setDuration] = useState<number>(0)
   const [estimate, setEstimate] = useState<AdvertisePriceOut>(price)
-  const [values, setValues] = useState<AdvertiseIn>({ title: '', url: '', content: '', isPublished: true, type: isOneLimit ? AdType.All : AdType.One, weeks: AD_PRICE_PARAMS.weeks, regions: AD_PRICE_PARAMS.regions })
+  const [values, setValues] = useState<AdvertiseCreateIn>({ title: '', url: '', content: '', isPublished: true, type: isOneLimit ? AdType.All : AdType.One, weeks: AD_PRICE_PARAMS.weeks, regions: AD_PRICE_PARAMS.regions })
 
   const isAll = values.type === AdType.All
   const isVideoLong = values.video !== undefined && isAdVideoLong(duration)

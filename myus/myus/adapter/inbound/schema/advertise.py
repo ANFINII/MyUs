@@ -7,7 +7,7 @@ from .payment import MoneyOut
 from .user import AuthorOut
 
 
-class AdvertiseIn(BaseModel):
+class AdvertiseCreateIn(BaseModel):
     title: Title
     url: Url
     content: str
