@@ -5,6 +5,7 @@ import { useDragResize } from 'components/hooks/useDragResize'
 const NAV_MIN = 52
 const NAV_MAX_RATIO = 0.5
 const SIDEBAR_LEFT = 72
+const NAV_BORDER = 1
 
 interface OutProps {
   navRef: RefCallback<HTMLDivElement>
@@ -39,7 +40,7 @@ export function useNavResize(): OutProps {
     (e: MouseEvent): void => {
       handleDrag(e, (clientX) => {
         const maxWidth = window.innerWidth * NAV_MAX_RATIO
-        setNavWidth(Math.max(NAV_MIN, Math.min(clientX - SIDEBAR_LEFT, maxWidth)))
+        setNavWidth(Math.max(NAV_MIN, Math.min(clientX - SIDEBAR_LEFT + NAV_BORDER, maxWidth)))
       })
     },
     [handleDrag, setNavWidth],
