@@ -1,10 +1,11 @@
 import { ParsedUrlQuery } from 'querystring'
 import { Channel } from 'types/internal/channel'
 import { MediaHome } from 'types/internal/media/output'
-import { HomeSort } from 'utils/constants/enum'
+import { MediaSort } from 'utils/constants/enum'
 
 export const PAGE_SIZE = 50
 export const MEDIA_TITLE_MAX = 100
+export const MEDIA_SORTS = [MediaSort.Latest, MediaSort.Recommend]
 
 export const searchPathname = (pathname: string): string => pathname.match(/^\/media\/[^/]+/)?.[0] ?? pathname
 
@@ -12,8 +13,8 @@ export const searchParams = (query: ParsedUrlQuery): { search?: string } => ({
   search: typeof query.search === 'string' && query.search ? query.search : undefined,
 })
 
-export const homeParams = (query: ParsedUrlQuery): { search?: string; sort: HomeSort } => {
-  const sort = Object.values(HomeSort).find((value) => value === query.sort) ?? HomeSort.Recommend
+export const homeParams = (query: ParsedUrlQuery): { search?: string; sort: MediaSort } => {
+  const sort = Object.values(MediaSort).find((value) => value === query.sort) ?? MediaSort.Recommend
   return { ...searchParams(query), sort }
 }
 
@@ -22,6 +23,11 @@ export const pageParams = (query: ParsedUrlQuery): { search?: string; limit: num
   const raw = typeof query.page === 'string' ? Number(query.page) : 1
   const page = Number.isInteger(raw) && raw > 0 ? raw : 1
   return { search, limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE, page }
+}
+
+export const mediaParams = (query: ParsedUrlQuery): { search?: string; sort: MediaSort; limit: number; offset: number; page: number } => {
+  const sort = MEDIA_SORTS.find((value) => value === query.sort) ?? MediaSort.Latest
+  return { ...pageParams(query), sort }
 }
 
 export const capitalize = (str: string): string => {

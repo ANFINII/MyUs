@@ -1,11 +1,10 @@
-from myus.domain.media.common import SortType
 from myus.domain.relation.data import RelationData
 from myus.domain.relation.interface import FilterOption, PageOption, RelationInterface, SortOption
 from myus.domain.relation.validation import validate_paid, validate_parent
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FindError, ForbiddenError, NotFoundError, Result, WriteError
-from myus.utils.enum.media import MediaType
+from myus.utils.enum.media import MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.functions.transaction import atomic_result
 from ._convert import get_children_ids_data, get_paid_chat_ids_data, get_parents_data, get_relation_media_data, get_relations_data, save_relation_data
@@ -63,27 +62,27 @@ def get_relation_children(user_id: int | None, media_type: MediaType, ulid: str)
         return Result.err(children_ret.err_value)
 
     children = children_ret.ok_value
-    videos_ret = get_videos("", sort_type=SortType.CREATED_AT, media_ids=children[MediaType.VIDEO], limit=0)
+    videos_ret = get_videos("", sort=MediaSort.LATEST, media_ids=children[MediaType.VIDEO], limit=0)
     if videos_ret.is_err:
         return Result.err(videos_ret.err_value)
 
-    audios_ret = get_audios("", sort_type=SortType.CREATED_AT, media_ids=children[MediaType.AUDIO], limit=0)
+    audios_ret = get_audios("", sort=MediaSort.LATEST, media_ids=children[MediaType.AUDIO], limit=0)
     if audios_ret.is_err:
         return Result.err(audios_ret.err_value)
 
-    blogs_ret = get_blogs("", sort_type=SortType.CREATED_AT, media_ids=children[MediaType.BLOG], limit=0)
+    blogs_ret = get_blogs("", sort=MediaSort.LATEST, media_ids=children[MediaType.BLOG], limit=0)
     if blogs_ret.is_err:
         return Result.err(blogs_ret.err_value)
 
-    comics_ret = get_comics("", sort_type=SortType.CREATED_AT, media_ids=children[MediaType.COMIC], limit=0)
+    comics_ret = get_comics("", sort=MediaSort.LATEST, media_ids=children[MediaType.COMIC], limit=0)
     if comics_ret.is_err:
         return Result.err(comics_ret.err_value)
 
-    pictures_ret = get_pictures("", sort_type=SortType.CREATED_AT, media_ids=children[MediaType.PICTURE], limit=0)
+    pictures_ret = get_pictures("", sort=MediaSort.LATEST, media_ids=children[MediaType.PICTURE], limit=0)
     if pictures_ret.is_err:
         return Result.err(pictures_ret.err_value)
 
-    chats_ret = get_chats("", sort_type=SortType.CREATED_AT, media_ids=children[MediaType.CHAT], limit=0)
+    chats_ret = get_chats("", sort=MediaSort.LATEST, media_ids=children[MediaType.CHAT], limit=0)
     if chats_ret.is_err:
         return Result.err(chats_ret.err_value)
 

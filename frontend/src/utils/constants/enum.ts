@@ -201,10 +201,10 @@ export enum MediaType {
   Chat = 'Chat',
 }
 
-export enum HomeSort {
+export enum MediaSort {
+  Latest = 'Latest',
   Recommend = 'Recommend',
   Trending = 'Trending',
-  Latest = 'Latest',
 }
 
 export enum UserpageTab {

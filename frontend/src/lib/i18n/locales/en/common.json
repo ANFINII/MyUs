@@ -372,10 +372,10 @@
   "search": {
     "result": "{{count}} results for \"{{name}}\""
   },
-  "homeSort": {
+  "mediaSort": {
+    "Latest": "Newest",
     "Recommend": "Recommended",
-    "Trending": "Trending",
-    "Latest": "Latest"
+    "Trending": "Trending"
   },
   "status": {
     "back": "Back",

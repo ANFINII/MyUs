@@ -10,10 +10,10 @@ class MediaType(str, Enum):
     CHAT = "Chat"
 
 
-class HomeSort(str, Enum):
+class MediaSort(str, Enum):
+    LATEST = "Latest"
     RECOMMEND = "Recommend"
     TRENDING = "Trending"
-    LATEST = "Latest"
 
 
 class CommentTypeNo(int, Enum):

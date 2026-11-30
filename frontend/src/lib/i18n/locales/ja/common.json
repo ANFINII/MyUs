@@ -363,10 +363,10 @@
   "search": {
     "result": "「{{name}}」の検索結果「{{count}}」件"
   },
-  "homeSort": {
+  "mediaSort": {
+    "Latest": "新しい",
     "Recommend": "おすすめ",
-    "Trending": "急上昇",
-    "Latest": "新着"
+    "Trending": "急上昇"
   },
   "status": {
     "back": "戻る",
