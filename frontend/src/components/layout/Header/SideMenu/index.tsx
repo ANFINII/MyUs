@@ -39,7 +39,7 @@ export default function SideMenu(props: Props): React.JSX.Element {
 
         <ul>
           <NavItem label={t('sideMenu.home')} icon={<IconHouse size="1.5em" />} className={style.item} onClick={handleClick('/')} />
-          <NavItem label={t('sideMenu.follow')} icon={<IconPerson size="1.5em" type="check" />} className={style.item} onClick={handleClick('/menu/follow')} />
+          <NavItem label={t('sideMenu.follow')} icon={<IconPerson size="1.5em" type="check" />} className={style.item} onClick={handleClick('/menu/followee')} />
           <NavItem label={t('sideMenu.channel')} icon={<IconGrid size="1.5em" />} className={style.item} onClick={handleClick('/menu/channel')} />
           <NavItem label={t('sideMenu.watchLater')} icon={<IconClock size="1.5em" />} className={style.item} onClick={handleClick('/menu/watch-later')} />
         </ul>
