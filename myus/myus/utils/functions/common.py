@@ -36,6 +36,10 @@ def get_mention_ulids(html: str) -> list[str]:
     return list(dict.fromkeys(ulids))
 
 
+def remove_ai_heads(html: str) -> str:
+    return re.sub(r"<div[^>]*data-ai-head[^>]*>.*?</div>", "", html, flags=re.S)
+
+
 def html_text(value: str) -> str:
     text = re.sub(r"<br\s*/?>|</p>|</li>|</div>", "\n", value)
     return html.unescape(re.sub(r"<[^>]+>", "", text)).strip()

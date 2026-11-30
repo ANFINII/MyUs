@@ -5,7 +5,7 @@ from myus.domain.payment.plan import get_plan
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import ForbiddenError, NotFoundError, Result, ValidationError, WriteError
-from myus.utils.functions.common import html_text
+from myus.utils.functions.common import remove_ai_heads, html_text
 from myus.utils.functions.crypto import decrypt_secret
 from myus.utils.functions.map import ai_model
 from ..dto.message import MessageAiDTO
@@ -84,7 +84,7 @@ def ask_chat_ai(user_id: int, chat_ulid: str, question: str) -> Result[MessageAi
 
     author_map = author_map_ret.ok_value
     chat = chats[0]
-    lines = [f"{author_map[m.author_id].nickname}: {html_text(m.text)}" for m in messages if m.author_id in author_map]
+    lines = [f"{author_map[m.author_id].nickname}: {html_text(remove_ai_heads(m.text))}" for m in messages if m.author_id in author_map]
     prompt = "\n".join([
         "<chat>",
         f"タイトル: {chat.title}",

@@ -6,6 +6,7 @@ from myus.db.models.notification import Notification
 from myus.domain.notification.data import NotificationContentData, NotificationData
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.notification import NotificationObjectType
+from myus.utils.functions.common import remove_ai_heads
 
 
 def convert_data(obj: Notification, content_obj: Any | None, comment_media_ulids: dict[int, str]) -> NotificationData:
@@ -46,7 +47,7 @@ def get_content(object_type: NotificationObjectType, obj: Any | None, comment_me
         id=0,
         ulid=str(getattr(obj, "ulid", "")),
         title=str(getattr(obj, "title", "")),
-        text=strip_tags(str(getattr(obj, "text", getattr(obj, "content", "")))),
+        text=strip_tags(remove_ai_heads(str(getattr(obj, "text", getattr(obj, "content", ""))))),
         view_count=int(getattr(obj, "view_count", 0)),
         media_type=media_type,
         media_ulid=media_ulid,
