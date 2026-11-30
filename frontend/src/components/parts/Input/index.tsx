@@ -47,7 +47,7 @@ export default function Input(props: Props): React.JSX.Element {
         required={required}
         disabled={disabled}
         onChange={handleChange}
-        className={cx(style.input, isError && style.error, disabled && style.disabled)}
+        className={cx(style.input, isError && style.error)}
       />
       {error && <p className={style.error_text}>{error}</p>}
     </div>
