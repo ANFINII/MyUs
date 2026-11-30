@@ -1,5 +1,5 @@
-@use 'styles/mixin/select';
 @use 'styles/mixin/tiptap';
+@use './mixin' as editor;
 
 .label {
   display: block;
@@ -130,7 +130,7 @@
   }
 
   .select {
-    @include select.select;
+    @include editor.select;
   }
 }
 
