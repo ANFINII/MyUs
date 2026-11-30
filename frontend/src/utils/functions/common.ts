@@ -4,8 +4,8 @@ import { MediaHome } from 'types/internal/media/output'
 import { HomeSort } from 'utils/constants/enum'
 
 export const PAGE_SIZE = 50
-export const MEDIA_SORTS = [HomeSort.Latest, HomeSort.Recommend]
 export const MEDIA_TITLE_MAX = 100
+export const MEDIA_SORTS = [HomeSort.Latest, HomeSort.Recommend]
 
 export const searchPathname = (pathname: string): string => pathname.match(/^\/media\/[^/]+/)?.[0] ?? pathname
 
