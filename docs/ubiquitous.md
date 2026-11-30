@@ -118,7 +118,7 @@ Videoの投稿管理
 | --- | --- | --- | --- |
 | 閲覧数 | `view_count` | 作品が見られた数。オーディオも同じ | 再生・閲覧・再生回数・閲覧回数 |
 | 登録者数 | `subscriber_count` | チャンネル登録した人の数 | |
-| フォロワー数・フォロー数 | `follower_count`・`following_count` | | |
+| フォロワー数・フォロー数 | `follower_count`・`followee_count` | | |
 | 表示回数 | `impression` | 広告が表示された数 | |
 | クリック数 | `Advertise` の `view_count` | 広告が押された数 | |
 | 投稿数 | `Series` の `count` | シリーズに入った作品の数 | |

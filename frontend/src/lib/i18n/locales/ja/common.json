@@ -662,7 +662,7 @@
       "userpage": "ユーザーページ",
       "banner": "バナー画像",
       "email": "メールアドレス",
-      "following": "フォロー数",
+      "followees": "フォロー数",
       "followers": "フォロワー数",
       "plan": "料金プラン",
       "measurementId": "GA4 測定ID",
@@ -821,7 +821,7 @@
   "count": {
     "subscribers": "登録者数",
     "followers": "フォロワー数：{{count}}",
-    "following": "フォロー数：{{count}}",
+    "followees": "フォロー数：{{count}}",
     "subscriberCount": "登録者数：{{count}}"
   },
   "subscribe": {
@@ -1772,7 +1772,7 @@
       "advertise": "広告",
       "adEmpty": "広告はありません",
       "follower": "フォロワー数 {{count}}",
-      "following": "フォロー数 {{count}}",
+      "followee": "フォロー数 {{count}}",
       "channel": "CH",
       "ownerInfo": "オーナー情報",
       "email": "メールアドレス",

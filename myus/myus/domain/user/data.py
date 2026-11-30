@@ -50,7 +50,7 @@ class MypageData:
     bio: str
     measurement_id: str
     follower_count: int
-    following_count: int
+    followee_count: int
 
 
 @dataclass(frozen=True, slots=True)

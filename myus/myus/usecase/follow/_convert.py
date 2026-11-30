@@ -40,13 +40,13 @@ def save_follow_data(follower: UserAllData, followee: UserAllData, follow: Follo
     if follower_count_ret.is_err:
         return Result.err(follower_count_ret.err_value)
 
-    following_count_ret = repo.count(FilterOption(follower_id=follower_id, is_active=True))
-    if following_count_ret.is_err:
-        return Result.err(following_count_ret.err_value)
+    followee_count_ret = repo.count(FilterOption(follower_id=follower_id, is_active=True))
+    if followee_count_ret.is_err:
+        return Result.err(followee_count_ret.err_value)
 
     follower_count = follower_count_ret.ok_value
-    following_count = following_count_ret.ok_value
-    follow_count_ret = user_repo.save_follow_count(follower_id, followee_id, follower_count, following_count)
+    followee_count = followee_count_ret.ok_value
+    follow_count_ret = user_repo.save_follow_count(follower_id, followee_id, follower_count, followee_count)
     if follow_count_ret.is_err:
         return Result.err(follow_count_ret.err_value)
 

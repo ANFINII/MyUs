@@ -59,5 +59,5 @@ class UserInterface(ABC):
         ...
 
     @abstractmethod
-    def save_follow_count(self, follower_id: int, followee_id: int, follower_count: int, following_count: int) -> Result[None, FatalError]:
+    def save_follow_count(self, follower_id: int, followee_id: int, follower_count: int, followee_count: int) -> Result[None, FatalError]:
         ...

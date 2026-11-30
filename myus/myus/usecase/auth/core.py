@@ -200,7 +200,7 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             bio="",
             measurement_id="",
             follower_count=0,
-            following_count=0,
+            followee_count=0,
         ),
         custom=UserCustomData(
             bar_color=BarColor.DEFAULT,

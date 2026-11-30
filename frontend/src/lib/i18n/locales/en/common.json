@@ -674,7 +674,7 @@
       "userpage": "User page",
       "banner": "Banner image",
       "email": "Email address",
-      "following": "Following",
+      "followees": "Following",
       "followers": "Followers",
       "plan": "Plan",
       "measurementId": "GA4 measurement ID",
@@ -833,7 +833,7 @@
   "count": {
     "subscribers": "Subscribers",
     "followers": "Followers: {{count}}",
-    "following": "Following: {{count}}",
+    "followees": "Following: {{count}}",
     "subscriberCount": "Subscribers: {{count}}"
   },
   "subscribe": {
@@ -1793,7 +1793,7 @@
       "adEmpty": "No ads",
       "follower_one": "{{count}} follower",
       "follower_other": "{{count}} followers",
-      "following": "{{count}} following",
+      "followee": "{{count}} following",
       "channel": "CH",
       "ownerInfo": "Owner info",
       "email": "Email address",

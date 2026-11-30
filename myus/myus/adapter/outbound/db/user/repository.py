@@ -136,9 +136,9 @@ class UserRepository(UserInterface):
         return Result.ok((not is_like, obj.like.count()))
 
     @Result.shield_exception()
-    def save_follow_count(self, follower_id: int, followee_id: int, follower_count: int, following_count: int) -> Result[None, FatalError]:
+    def save_follow_count(self, follower_id: int, followee_id: int, follower_count: int, followee_count: int) -> Result[None, FatalError]:
         with transaction.atomic():
-            UserMypage.objects.filter(user_id=follower_id).update(following_count=following_count)
+            UserMypage.objects.filter(user_id=follower_id).update(followee_count=followee_count)
             UserMypage.objects.filter(user_id=followee_id).update(follower_count=follower_count)
 
         return Result.ok(None)

@@ -142,7 +142,7 @@ class UserAPI:
                 nickname=x.nickname,
                 bio=x.bio,
                 follower_count=x.follower_count,
-                following_count=x.following_count,
+                followee_count=x.followee_count,
             )
             for x in followers
         ]
@@ -174,7 +174,7 @@ class UserAPI:
                 nickname=x.nickname,
                 bio=x.bio,
                 follower_count=x.follower_count,
-                following_count=x.following_count,
+                followee_count=x.followee_count,
             )
             for x in followees
         ]
@@ -414,7 +414,7 @@ class UserAPI:
             measurement_id=user.mypage.measurement_id,
             joined_at=user.user.joined_at,
             follower_count=user.mypage.follower_count,
-            following_count=user.mypage.following_count,
+            followee_count=user.mypage.followee_count,
             is_follow=is_follow,
             subscribe_channel_ulids=subscribe_channel_ulids,
             channels=[

@@ -96,7 +96,7 @@ class UserMypage(models.Model):
     bio             = models.TextField()
     measurement_id  = models.CharField(max_length=20, blank=True)
     follower_count  = models.IntegerField(verbose_name="follower", default=0)
-    following_count = models.IntegerField(verbose_name="follow", default=0)
+    followee_count = models.IntegerField(verbose_name="followee", default=0)
 
     class Meta:
         db_table = "user_mypage"
