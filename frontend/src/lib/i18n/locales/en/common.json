@@ -850,6 +850,7 @@
     "update": "Update",
     "add": "Add",
     "copyUrl": "Copy URL",
+    "download": "Download",
     "reply": "Reply",
     "expand": "Expand",
     "collapse": "Collapse"
@@ -1788,7 +1789,6 @@
     },
     "audio": {
       "hiresTitle": "Hi-res audio",
-      "hiresDownload": "Download hi-res audio",
       "hiresNotice": "It may take a moment before you can download it after purchase."
     },
     "blog": {
@@ -1808,7 +1808,6 @@
     },
     "picture": {
       "originalTitle": "Original images",
-      "originalDownload": "Download originals",
       "originalNotice": "It may take a moment before you can download them after purchase.",
       "saleLabel_one": "{{count}} image / {{commercial}}",
       "saleLabel_other": "{{count}} images / {{commercial}}",
