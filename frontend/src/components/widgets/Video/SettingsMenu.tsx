@@ -16,6 +16,7 @@ export default function VideoSettingsMenu(): React.JSX.Element {
 
   const speedLabel = (value: number, label: string): string => (value === NORMAL_SPEED ? t('video.normalSpeed') : label)
   const qualityLabel = (value: string, label: string): string => (value === AUTO_QUALITY ? t('video.autoQuality') : label)
+  const qualityOptions = quality ? [...quality.options.slice(0, 1), ...quality.options.slice(1).reverse()] : []
 
   if (!hasPlaybackRate && !hasQuality) return <></>
 
@@ -73,7 +74,7 @@ export default function VideoSettingsMenu(): React.JSX.Element {
                   {t('video.back')}
                 </Menu.Item>
                 <Menu.RadioGroup value={quality.value} onValueChange={quality.setValue} aria-label={t('video.quality')}>
-                  {quality.options.map((option) => (
+                  {qualityOptions.map((option) => (
                     <Menu.RadioItem key={option.value} value={option.value} disabled={option.disabled} className={style.menu_item}>
                       <span>{qualityLabel(option.value, option.label)}</span>
                       <Menu.ItemIndicator checked={option.value === quality.value} className={style.menu_check}>
