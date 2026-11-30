@@ -14,11 +14,11 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError, ValidationError
 from myus.utils.functions.common import create_url, get_client_ip
 from .advertise import convert_ads
-from .auth import auth_check
+from .auth.auth import auth_check
+from .common.schema import ErrorOut, ErrorType, SuccessOut
 from .media import convert_videos, convert_audios, convert_blogs, convert_comics, convert_pictures, convert_chats
 from .schema.advertise import AdvertiseListOut
 from .schema.channel import ChannelOut, ChannelOwnerOut
-from .schema.common import ErrorOut, ErrorType, SuccessOut
 from .schema.follow import FollowIn, FollowOut, FollowUserOut
 from .schema.notification import NotificationContentOut, NotificationIn, NotificationItemOut, NotificationOut, NotificationUserOut
 from .schema.user import LikeCommentIn, LikeMediaIn, LikeOut, SearchTagIn, SearchTagOut, UserOut

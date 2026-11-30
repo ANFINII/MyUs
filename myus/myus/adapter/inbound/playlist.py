@@ -5,9 +5,9 @@ from myus.usecase.playlist.core import add_playlist_audio, create_playlist, dele
 from myus.usecase.playlist.dto import PlaylistCreateDTO, PlaylistDetailDTO, PlaylistDTO, PlaylistUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
-from .auth import auth_check
+from .auth.auth import auth_check
+from .common.schema import ErrorOut, ErrorType, SuccessOut
 from .media import convert_audios, convert_author
-from .schema.common import ErrorOut, ErrorType, SuccessOut
 from .schema.playlist import PlaylistAudioIn, PlaylistCreateOut, PlaylistDetailOut, PlaylistCreateIn, PlaylistListOut, PlaylistOut, PlaylistUpdateIn
 
 

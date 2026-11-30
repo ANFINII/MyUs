@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 from myus.domain.analytics.interface import RETENTION_POSITIONS
 from myus.utils.enum.analytics import AnalyticsSource
 from myus.utils.enum.media import MediaType
-from ..common import Title
+from ...common.schema import Title
 
 
 class VideoCreateIn(BaseModel):

@@ -8,8 +8,8 @@ from myus.usecase.user.core import signup_check
 from myus.usecase.user.dto import PasswordChangeDTO, PasswordResetDTO, SignupDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result, ValidationError
-from .schema.auth import LoginIn, PasswordChangeIn, PasswordResetEmailIn, PasswordResetIn, PasswordResetVerifyOut, SignupEmailIn, SignupIn, SignupVerifyOut, WithdrawalIn
-from .schema.common import ErrorOut, ErrorType, SuccessOut
+from .schema import LoginIn, PasswordChangeIn, PasswordResetEmailIn, PasswordResetIn, PasswordResetVerifyOut, SignupEmailIn, SignupIn, SignupVerifyOut, WithdrawalIn
+from ..common.schema import ErrorOut, ErrorType, SuccessOut
 
 
 class LoginThrottle(AnonRateThrottle):

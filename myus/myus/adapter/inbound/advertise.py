@@ -7,10 +7,10 @@ from myus.usecase.user.dto import AuthorDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError
 from myus.utils.functions.common import get_client_ip
-from .auth import auth_check
+from .auth.auth import auth_check
+from .common.schema import ErrorOut, ErrorType
 from .media import convert_author
 from .schema.advertise import AdvertiseListOut, AdvertiseOut, AdvertiseReadOut
-from .schema.common import ErrorOut, ErrorType
 from .schema.payment import MoneyOut
 
 

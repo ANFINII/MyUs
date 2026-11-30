@@ -7,9 +7,9 @@ from myus.usecase.message.core import close_message_poll, create_message, delete
 from myus.usecase.message.dto import MessagePollCreateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
-from .auth import auth_check
+from .auth.auth import auth_check
+from .common.schema import ErrorOut, ErrorType, SuccessOut
 from .media import convert_author, convert_messages, convert_poll
-from .schema.common import ErrorOut, ErrorType, SuccessOut
 from .schema.message import MessageAiIn, MessageAiOut, MessageOut, MessageLinkOut, MessageCreateIn, MessageUpdateIn, MessageReactionIn, MessageReactionOut, MessagePollOut, MessagePollVoteIn
 from .schema.user import AuthorOut
 
