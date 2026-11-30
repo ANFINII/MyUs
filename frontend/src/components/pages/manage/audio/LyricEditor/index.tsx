@@ -106,8 +106,8 @@ export default function LyricEditor(props: Props): React.JSX.Element {
       title={t('manage.lyric.open')}
       size="l"
       actions={[
-        { name: t('action.cancel'), color: 'white', onClick: onClose },
         { name: t('manage.lyric.apply'), color: 'blue', onClick: handleApply },
+        { name: t('action.cancel'), color: 'white', onClick: onClose },
       ]}
     >
       <div className={style.editor}>
