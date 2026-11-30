@@ -1,5 +1,5 @@
 import { ComicList } from 'types/internal/media/output'
-import { HomeSort } from 'utils/constants/enum'
+import { MediaSort } from 'utils/constants/enum'
 import { MEDIA_SORTS } from 'utils/functions/common'
 import { usePagination } from 'components/hooks/usePagination'
 import { useSearch } from 'components/hooks/useSearch'
@@ -11,7 +11,7 @@ import SortSelect from 'components/widgets/SortSelect'
 
 interface Props {
   data: ComicList
-  sort: HomeSort
+  sort: MediaSort
   page: number
 }
 

@@ -10,7 +10,7 @@ class MediaType(str, Enum):
     CHAT = "Chat"
 
 
-class HomeSort(str, Enum):
+class MediaSort(str, Enum):
     RECOMMEND = "Recommend"
     TRENDING = "Trending"
     LATEST = "Latest"

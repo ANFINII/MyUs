@@ -24,7 +24,7 @@ from myus.usecase.media.core import start_video_upload, get_video_upload_part_ur
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.constants.upload import UploadPartData
-from myus.utils.enum.media import HomeSort
+from myus.utils.enum.media import MediaSort
 from myus.utils.functions.common import create_url, get_client_ip
 from myus.utils.functions.file import create_comic_page_url, create_picture_image_url
 from .auth import auth_check
@@ -51,7 +51,7 @@ class HomeAPI:
 
     @staticmethod
     @router.get("", response={200: HomeOut, 500: ErrorOut})
-    def get(request: HttpRequest, search: str = "", sort: HomeSort = HomeSort.RECOMMEND):
+    def get(request: HttpRequest, search: str = "", sort: MediaSort = MediaSort.RECOMMEND):
         log.info("request", search=search, sort=sort)
 
         ret = get_home(8, search, sort)
@@ -203,7 +203,7 @@ class VideoAPI:
 
     @staticmethod
     @router.get("", response={200: VideoListOut, 500: ErrorOut})
-    def list(request: HttpRequest, search: str = "", sort: HomeSort = HomeSort.LATEST, limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
+    def list(request: HttpRequest, search: str = "", sort: MediaSort = MediaSort.LATEST, limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
         log.info("request", search=search, sort=sort, limit=limit, offset=offset)
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -320,7 +320,7 @@ class AudioAPI:
 
     @staticmethod
     @router.get("", response={200: AudioListOut, 500: ErrorOut})
-    def list(request: HttpRequest, search: str = "", sort: HomeSort = HomeSort.LATEST, limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
+    def list(request: HttpRequest, search: str = "", sort: MediaSort = MediaSort.LATEST, limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
         log.info("request", search=search, sort=sort, limit=limit, offset=offset)
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -469,7 +469,7 @@ class BlogAPI:
 
     @staticmethod
     @router.get("", response={200: BlogListOut, 500: ErrorOut})
-    def list(request: HttpRequest, search: str = "", sort: HomeSort = HomeSort.LATEST, limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
+    def list(request: HttpRequest, search: str = "", sort: MediaSort = MediaSort.LATEST, limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
         log.info("request", search=search, sort=sort, limit=limit, offset=offset)
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -588,7 +588,7 @@ class ComicAPI:
 
     @staticmethod
     @router.get("", response={200: ComicListOut, 500: ErrorOut})
-    def list(request: HttpRequest, search: str = "", sort: HomeSort = HomeSort.LATEST, limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
+    def list(request: HttpRequest, search: str = "", sort: MediaSort = MediaSort.LATEST, limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
         log.info("request", search=search, sort=sort, limit=limit, offset=offset)
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -706,7 +706,7 @@ class PictureAPI:
 
     @staticmethod
     @router.get("", response={200: PictureListOut, 500: ErrorOut})
-    def list(request: HttpRequest, search: str = "", sort: HomeSort = HomeSort.LATEST, limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
+    def list(request: HttpRequest, search: str = "", sort: MediaSort = MediaSort.LATEST, limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
         log.info("request", search=search, sort=sort, limit=limit, offset=offset)
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -853,7 +853,7 @@ class ChatAPI:
 
     @staticmethod
     @router.get("", response={200: ChatListOut, 500: ErrorOut})
-    def list(request: HttpRequest, search: str = "", sort: HomeSort = HomeSort.LATEST, limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
+    def list(request: HttpRequest, search: str = "", sort: MediaSort = MediaSort.LATEST, limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
         log.info("request", search=search, sort=sort, limit=limit, offset=offset)
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:

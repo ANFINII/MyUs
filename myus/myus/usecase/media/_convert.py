@@ -25,7 +25,7 @@ from myus.utils.constants.upload import PictureUploadData
 from myus.utils.enum.access_log import AccessType
 from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric
 from myus.utils.enum.i18n import Region
-from myus.utils.enum.media import HomeSort, MediaType
+from myus.utils.enum.media import MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.payment import ProductType
 from ..access_log._convert import save_access_data
@@ -58,11 +58,11 @@ def get_media_repository(media_type: MediaType) -> MediaInterfaceType:
             assert_never(media_type)
 
 
-def home_sort_type(sort: HomeSort) -> SortType:
+def media_sort_type(sort: MediaSort) -> SortType:
     match sort:
-        case HomeSort.RECOMMEND | HomeSort.TRENDING:
+        case MediaSort.RECOMMEND | MediaSort.TRENDING:
             return SortType.SCORE
-        case HomeSort.LATEST:
+        case MediaSort.LATEST:
             return SortType.CREATED_AT
         case _:
             assert_never(sort)

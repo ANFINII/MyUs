@@ -1,5 +1,5 @@
 import { MediaHome } from 'types/internal/media/output'
-import { HomeSort } from 'utils/constants/enum'
+import { MediaSort } from 'utils/constants/enum'
 import { mediaCount } from 'utils/functions/common'
 import { useSearch } from 'components/hooks/useSearch'
 import Main from 'components/layout/Main'
@@ -10,7 +10,7 @@ import SortSelect from 'components/widgets/SortSelect'
 interface Props {
   title: string
   data: MediaHome
-  sort: HomeSort
+  sort: MediaSort
 }
 
 export default function Homes(props: Props): React.JSX.Element {
@@ -19,7 +19,7 @@ export default function Homes(props: Props): React.JSX.Element {
   const search = useSearch(mediaCount(data))
 
   return (
-    <Main title={title} search={search} button={<SortSelect value={sort} sorts={Object.values(HomeSort)} />}>
+    <Main title={title} search={search} button={<SortSelect value={sort} sorts={Object.values(MediaSort)} />}>
       <Divide />
       <MediaIndexList media={data} />
     </Main>

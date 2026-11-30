@@ -4,7 +4,7 @@ import { Comment } from 'types/internal/comment'
 import { Hashtag } from 'types/internal/hashtag'
 import { Message } from 'types/internal/message'
 import { Product } from 'types/internal/payment'
-import { EncodeStatus, HomeSort } from 'utils/constants/enum'
+import { EncodeStatus, MediaSort } from 'utils/constants/enum'
 
 export interface Search {
   name?: string
@@ -16,7 +16,7 @@ export interface SearchParams {
   limit?: number
   offset?: number
   channel?: string
-  sort?: HomeSort
+  sort?: MediaSort
 }
 
 export interface MediaUser {
