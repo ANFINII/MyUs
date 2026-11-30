@@ -7,7 +7,7 @@ from .channel import ChannelAPI
 from .comment import CommentAPI
 from .hashtag import MediaHashtagAPI
 from .manage import ManageVideoAPI, ManageAudioAPI, ManageBlogAPI, ManageComicAPI, ManagePictureAPI, ManageChatAPI, ManageAdvertiseAPI
-from .media import HomeAPI, VideoAPI, AudioAPI, BlogAPI, ComicAPI, PictureAPI, ChatAPI, MediaReadAPI
+from .media import HomeAPI, VideoAPI, AudioAPI, BlogAPI, ComicAPI, PictureAPI, ChatAPI, MediaReadAPI, MediaWatchAPI
 from .message import MessageAPI
 from .payment import PaymentAPI
 from .playlist import PlaylistAPI
@@ -53,6 +53,7 @@ api.add_router("/media/relation", RelationAPI().router, tags=["Media Relation"])
 api.add_router("/media/playlist", PlaylistAPI().router, tags=["Media Playlist"])
 api.add_router("/media/watch-later", WatchLaterAPI().router, tags=["Media Watch Later"])
 api.add_router("/media/read", MediaReadAPI().router, tags=["Media Read"])
+api.add_router("/media/watch", MediaWatchAPI().router, tags=["Media Watch"])
 
 api.add_router("/media/category", CategoryAPI().router, tags=["Media Category"])
 api.add_router("/media/hashtag", MediaHashtagAPI().router, tags=["Media Hashtag"])

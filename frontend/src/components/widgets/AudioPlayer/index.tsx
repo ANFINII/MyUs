@@ -1,12 +1,13 @@
 import { useRef, useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RepeatMode } from 'types/internal/media/common'
-import { PlayerColor } from 'utils/constants/enum'
+import { MediaType, PlayerColor } from 'utils/constants/enum'
 import { playerColorMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
 import { formatTime } from 'utils/functions/datetime'
 import { SKIP_SECONDS, gainVolume, getVolume, saveVolume } from 'utils/functions/media/common'
 import { useUser } from 'components/hooks/useUser'
+import { useWatch } from 'components/hooks/useWatch'
 import IconRepeat from 'components/parts/Icon/Repeat'
 import IconSkip from 'components/parts/Icon/Skip'
 import style from './AudioPlayer.module.scss'
@@ -15,6 +16,7 @@ const PLAY_EVENT = 'audioplayer:play'
 
 interface Props {
   src: string
+  ulid?: string
   gain?: number
   playbackRate?: number
   autoPlay?: boolean
@@ -28,10 +30,11 @@ interface Props {
 }
 
 export default function AudioPlayer(props: Props): React.JSX.Element {
-  const { src, gain = 0, playbackRate = 1, autoPlay = false, isVolumeInline = false, repeat = 'off', audioRef: sharedAudioRef, className, onEnded, onRepeat, onTimeUpdate } = props
+  const { src, ulid = '', gain = 0, playbackRate = 1, autoPlay = false, isVolumeInline = false, repeat = 'off', audioRef: sharedAudioRef, className, onEnded, onRepeat, onTimeUpdate } = props
 
   const { t } = useTranslation()
   const { user } = useUser()
+  const { handleWatchPlay, handleWatchPause, handleWatchTimeUpdate } = useWatch(MediaType.Audio, ulid)
   const audioRef = useRef<HTMLAudioElement>(null)
   const barRef = useRef<HTMLDivElement>(null)
   const volumeTrackRef = useRef<HTMLDivElement>(null)
@@ -136,6 +139,7 @@ export default function AudioPlayer(props: Props): React.JSX.Element {
     if (!audio) return
     setCurrentTime(audio.currentTime)
     onTimeUpdate?.(audio.currentTime)
+    handleWatchTimeUpdate()
   }
 
   const handleLoadedMetadata = () => {
@@ -153,10 +157,14 @@ export default function AudioPlayer(props: Props): React.JSX.Element {
 
   const handlePlay = () => {
     setIsPlaying(true)
+    handleWatchPlay()
     window.dispatchEvent(new CustomEvent(PLAY_EVENT, { detail: audioRef.current }))
   }
 
-  const handlePause = () => setIsPlaying(false)
+  const handlePause = () => {
+    setIsPlaying(false)
+    handleWatchPause()
+  }
 
   const handleAudioRef = (audio: HTMLAudioElement | null) => {
     audioRef.current = audio
@@ -165,6 +173,7 @@ export default function AudioPlayer(props: Props): React.JSX.Element {
 
   const handleEnded = () => {
     setIsPlaying(false)
+    handleWatchPause()
     onEnded?.()
   }
 

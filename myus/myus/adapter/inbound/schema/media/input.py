@@ -1,5 +1,6 @@
 from datetime import date, datetime
-from pydantic import BaseModel
+from typing import Annotated
+from pydantic import BaseModel, Field
 from myus.utils.enum.analytics import AnalyticsSource
 from myus.utils.enum.media import MediaType
 from ..common import Title
@@ -177,3 +178,9 @@ class MediaReadIn(BaseModel):
     ulid: str
     media_type: MediaType
     source: AnalyticsSource
+
+
+class MediaWatchIn(BaseModel):
+    ulid: str
+    media_type: MediaType
+    seconds: Annotated[int, Field(ge=1, le=60)]

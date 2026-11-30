@@ -90,6 +90,7 @@ export const apiChats = base + '/media/chat'
 export const apiChat = (ulid: string) => base + `/media/chat/${ulid}`
 
 export const apiMediaRead = base + '/media/read'
+export const apiMediaWatch = base + '/media/watch'
 export const apiMediaCategory = base + '/media/category'
 export const apiMediaHashtag = base + '/media/hashtag'
 
