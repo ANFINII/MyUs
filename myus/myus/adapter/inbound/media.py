@@ -973,7 +973,7 @@ class MediaWatchAPI:
     def post(request: HttpRequest, input: MediaWatchIn):
         log.info("request", input=input)
 
-        ret = increment_media_watch(input.media_type, input.ulid, input.seconds)
+        ret = increment_media_watch(input.media_type, input.ulid, input.seconds, input.positions)
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:

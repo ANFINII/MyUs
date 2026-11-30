@@ -136,6 +136,7 @@ export interface MediaWatchIn {
   ulid: string
   mediaType: MediaType
   seconds: number
+  positions: number[]
 }
 
 export interface WatchLaterIn {

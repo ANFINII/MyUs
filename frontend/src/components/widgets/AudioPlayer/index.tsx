@@ -139,7 +139,7 @@ export default function AudioPlayer(props: Props): React.JSX.Element {
     if (!audio) return
     setCurrentTime(audio.currentTime)
     onTimeUpdate?.(audio.currentTime)
-    handleWatchTimeUpdate()
+    handleWatchTimeUpdate(audio.currentTime, audio.duration)
   }
 
   const handleLoadedMetadata = () => {

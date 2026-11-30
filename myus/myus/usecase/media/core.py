@@ -23,7 +23,7 @@ from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, ValidateError, ValidationError, WriteError
 from myus.utils.constants.upload import UPLOAD_MAX_PART_COUNT, UPLOAD_MAX_PART_URLS, UPLOAD_PART_SIZE, MultipartUploadData
-from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsSource
+from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsSource
 from myus.utils.enum.media import CommentType, EncodeStatus, MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.payment import ProductType
@@ -34,7 +34,7 @@ from myus.utils.functions.map import comment_type_no_map, prefecture_region
 from myus.utils.functions.media import is_stored_media, save_picture_thumbnail, save_picture_upload, save_upload, upload_rule, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from ._convert import get_media_repository, media_sort_type, get_media_user_data, create_video_data, create_audio_data, create_blog_data, create_comic_data, create_picture_data, create_chat_data, save_view_count_data, convert_picture_upload
-from ..analytics._convert import save_analytics_count_data
+from ..analytics._convert import save_watch_data
 from ..category._convert import get_category_data
 from ..channel.core import get_channel_data
 from ..comment._convert import get_comments_data
@@ -1461,7 +1461,7 @@ def increment_media_read(user_id: int | None, media_type: MediaType, ulid: str, 
 
 
 @Result.shield_exception()
-def increment_media_watch(media_type: MediaType, ulid: str, seconds: int) -> Result[None, FindError]:
+def increment_media_watch(media_type: MediaType, ulid: str, seconds: int, positions: list[int]) -> Result[None, FindError]:
     repo = get_media_repository(media_type)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid, is_published=True), SortOption(), PageOption(limit=1))
     if ids_ret.is_err:
@@ -1478,8 +1478,8 @@ def increment_media_watch(media_type: MediaType, ulid: str, seconds: int) -> Res
         return Result.err(NotFoundError("error.mediaNotFound"))
 
     obj = objs[0]
-    count_ret = save_analytics_count_data(obj.channel.owner.id, AnalyticsObjectType(media_type.value), obj.id, AnalyticsMetric.WATCH, count=seconds)
-    if count_ret.is_err:
-        return Result.err(count_ret.err_value)
+    save_ret = atomic_result(lambda: save_watch_data(obj.channel.owner.id, AnalyticsObjectType(media_type.value), obj.id, seconds, positions))
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
 
     return Result.ok(None)

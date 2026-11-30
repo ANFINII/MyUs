@@ -3,27 +3,28 @@ import { postMediaWatch } from 'api/internal/media/read'
 import { MediaType } from 'utils/constants/enum'
 
 const WATCH_SEND_SECONDS = 15
+const RETENTION_POSITIONS = 20
 
 interface OutProps {
   handleWatchPlay: () => void
   handleWatchPause: () => void
-  handleWatchTimeUpdate: () => void
+  handleWatchTimeUpdate: (currentTime: number, duration: number) => void
 }
 
 export function useWatch(mediaType: MediaType, ulid: string): OutProps {
   const startedAtRef = useRef<number | null>(null)
+  const playedRef = useRef<Set<number>>(new Set())
+  const sentRef = useRef<Set<number>>(new Set())
 
   const send = (isPlaying: boolean) => {
     const startedAt = startedAtRef.current
     if (startedAt === null) return
-    const now = Date.now()
-    const seconds = Math.floor((now - startedAt) / 1000)
-    if (seconds < 1) {
-      if (!isPlaying) startedAtRef.current = null
-      return
-    }
+    const seconds = Math.floor((Date.now() - startedAt) / 1000)
+    const positions = [...playedRef.current].filter((position) => !sentRef.current.has(position))
     startedAtRef.current = isPlaying ? startedAt + seconds * 1000 : null
-    postMediaWatch({ ulid, mediaType, seconds })
+    if (seconds < 1 && positions.length === 0) return
+    positions.forEach((position) => sentRef.current.add(position))
+    postMediaWatch({ ulid, mediaType, seconds, positions })
   }
 
   const handleWatchPlay = () => {
@@ -33,9 +34,11 @@ export function useWatch(mediaType: MediaType, ulid: string): OutProps {
 
   const handleWatchPause = () => send(false)
 
-  const handleWatchTimeUpdate = () => {
+  const handleWatchTimeUpdate = (currentTime: number, duration: number) => {
     const startedAt = startedAtRef.current
-    if (startedAt === null || Date.now() - startedAt < WATCH_SEND_SECONDS * 1000) return
+    if (startedAt === null) return
+    if (isFinite(duration) && duration > 0) playedRef.current.add(Math.min(RETENTION_POSITIONS - 1, Math.floor((currentTime / duration) * RETENTION_POSITIONS)))
+    if (Date.now() - startedAt < WATCH_SEND_SECONDS * 1000) return
     send(true)
   }
 

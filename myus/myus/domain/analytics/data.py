@@ -11,6 +11,7 @@ class AnalyticsCountData:
     object_type: AnalyticsObjectType
     metric: AnalyticsMetric
     source: AnalyticsSource | None
+    position: int
     count: int
     counted_on: date
 

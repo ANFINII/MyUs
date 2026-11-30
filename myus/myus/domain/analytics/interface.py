@@ -8,6 +8,7 @@ from .data import AnalyticsCountData, AnalyticsDayTotalData, AnalyticsObjectTota
 
 
 ANALYTICS_WORK_LIMIT = 10
+RETENTION_POSITIONS = 20
 
 
 class SortType(Enum):

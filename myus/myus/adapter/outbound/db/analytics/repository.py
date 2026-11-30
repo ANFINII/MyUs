@@ -68,6 +68,7 @@ class AnalyticsCountRepository(AnalyticsCountInterface):
             object_id=obj.object_id,
             metric=obj.metric.value,
             source=obj.source.value if obj.source is not None else "",
+            position=obj.position,
             counted_on=obj.counted_on,
             defaults={"owner_id": obj.owner_id},
         )
