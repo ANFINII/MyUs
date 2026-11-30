@@ -14,3 +14,4 @@ def save_analytics_count_data(owner_id: int, object_type: AnalyticsObjectType, o
         return Result.err(save_ret.err_value)
 
     return Result.ok(None)
+

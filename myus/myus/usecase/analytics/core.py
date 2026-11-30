@@ -1,0 +1,151 @@
+from datetime import date, datetime, time, timedelta
+from django.utils.timezone import localdate, make_aware
+from myus.domain.analytics.interface import ANALYTICS_WORK_LIMIT, AnalyticsCountInterface, FilterOption, PageOption
+from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
+from myus.domain.payment.plan import get_plan
+from myus.injectors.container import injector
+from myus.utils.common.logger import log
+from myus.utils.common.result import AccessError, FatalError, ForbiddenError, NotFoundError, Result
+from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsPeriod
+from myus.utils.enum.i18n import Currency
+from myus.utils.enum.media import MediaType
+from myus.utils.enum.payment import LedgerEntryType
+from myus.utils.functions.common import create_url
+from ..dto.analytics import AnalyticsDTO, AnalyticsEarningDTO, AnalyticsSeriesDTO, AnalyticsWorkDTO
+from ..media._convert import get_media_repository
+from ..payment._convert import get_payment_seller_data
+from ..series._convert import MediaDataType, media_image
+from ..user.core import get_user_data
+
+
+@Result.shield_exception()
+def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType | None) -> Result[AnalyticsDTO, AccessError]:
+    user_ret = get_user_data(user_id=user_id)
+    if user_ret.is_err:
+        return Result.err(user_ret.err_value)
+
+    user = user_ret.ok_value
+    if user is None:
+        log.error("not found", user_id=user_id)
+        return Result.err(NotFoundError("error.userNotFound"))
+
+    plan = get_plan(user.user_plan.plan)
+    if plan is None or not plan.is_analytics:
+        log.info("plan required", user_id=user_id)
+        return Result.err(ForbiddenError("error.analyticsPlanRequired"))
+
+    counted_to = localdate()
+    counted_from = counted_to - timedelta(days=period.value - 1)
+    previous_from = counted_from - timedelta(days=period.value)
+    media_types = [media_type] if media_type is not None else list(MediaType)
+    object_types = [AnalyticsObjectType(t.value) for t in media_types] + [AnalyticsObjectType.CHANNEL, AnalyticsObjectType.USER]
+    repo = injector.get(AnalyticsCountInterface)
+    totals_ret = repo.sum_by_day(FilterOption(owner_id=user_id, object_types=object_types, counted_from=previous_from, counted_to=counted_to))
+    if totals_ret.is_err:
+        return Result.err(totals_ret.err_value)
+
+    totals = totals_ret.ok_value
+    series: list[AnalyticsSeriesDTO] = []
+    for metric in AnalyticsMetric:
+        counts = [0] * period.value
+        previous_total = 0
+        for total in totals:
+            if total.metric != metric:
+                continue
+            if total.counted_on >= counted_from:
+                counts[(total.counted_on - counted_from).days] += total.count
+            else:
+                previous_total += total.count
+        series.append(AnalyticsSeriesDTO(metric=metric, previous_total=previous_total, counts=counts))
+
+    works_ret = get_analytics_works_data(user_id, media_types, counted_from, counted_to)
+    if works_ret.is_err:
+        return Result.err(works_ret.err_value)
+
+    works = works_ret.ok_value
+    seller_ret = get_payment_seller_data(user_id)
+    if seller_ret.is_err:
+        return Result.err(seller_ret.err_value)
+
+    seller = seller_ret.ok_value
+    if seller is None:
+        return Result.ok(AnalyticsDTO(counted_from=counted_from, counted_to=counted_to, series=series, works=works, earning=None))
+
+    earning_ret = get_analytics_earning_data(user_id, previous_from, counted_from, counted_to)
+    if earning_ret.is_err:
+        return Result.err(earning_ret.err_value)
+
+    earning = earning_ret.ok_value
+    return Result.ok(AnalyticsDTO(counted_from=counted_from, counted_to=counted_to, series=series, works=works, earning=earning))
+
+
+@Result.shield_exception()
+def get_analytics_works_data(owner_id: int, media_types: list[MediaType], counted_from: date, counted_to: date) -> Result[list[AnalyticsWorkDTO], FatalError]:
+    repo = injector.get(AnalyticsCountInterface)
+    object_types = [AnalyticsObjectType(t.value) for t in media_types]
+    totals_ret = repo.sum_by_object(FilterOption(owner_id=owner_id, object_types=object_types, metrics=[AnalyticsMetric.VIEW], counted_from=counted_from, counted_to=counted_to), PageOption(limit=ANALYTICS_WORK_LIMIT))
+    if totals_ret.is_err:
+        return Result.err(totals_ret.err_value)
+
+    totals = totals_ret.ok_value
+    media_map: dict[tuple[MediaType, int], MediaDataType] = {}
+    for media_type in media_types:
+        ids = [t.object_id for t in totals if t.object_type.value == media_type.value]
+        if len(ids) == 0:
+            continue
+
+        medias_ret = get_media_repository(media_type).bulk_get(ids)
+        if medias_ret.is_err:
+            return Result.err(medias_ret.err_value)
+
+        medias = medias_ret.ok_value
+        for media in medias:
+            media_map[(media_type, media.id)] = media
+
+    works: list[AnalyticsWorkDTO] = []
+    for total in totals:
+        media_type = MediaType(total.object_type.value)
+        key = (media_type, total.object_id)
+        if key not in media_map:
+            continue
+
+        media = media_map[key]
+
+        works.append(AnalyticsWorkDTO(
+            ulid=media.ulid,
+            media_type=media_type,
+            title=media.title,
+            image=create_url(media_image(media)),
+            period_view_count=total.count,
+            view_count=media.view_count,
+        ))
+
+    return Result.ok(works)
+
+
+@Result.shield_exception()
+def get_analytics_earning_data(seller_id: int, previous_from: date, counted_from: date, counted_to: date) -> Result[AnalyticsEarningDTO, FatalError]:
+    repo = injector.get(LedgerEntryInterface)
+    occurred_from = make_aware(datetime.combine(previous_from, time.min))
+    occurred_to = make_aware(datetime.combine(counted_to + timedelta(days=1), time.min))
+    entry_types = [LedgerEntryType.TRANSFER, LedgerEntryType.TRANSFER_REVERSAL]
+    ids_ret = repo.get_ids(LedgerEntryFilterOption(seller_id=seller_id, entry_types=entry_types, occurred_from=occurred_from, occurred_to=occurred_to), LedgerEntrySortOption(), LedgerEntryPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    entries_ret = repo.bulk_get(ids)
+    if entries_ret.is_err:
+        return Result.err(entries_ret.err_value)
+
+    entries = entries_ret.ok_value
+    counts = [0] * ((counted_to - counted_from).days + 1)
+    previous_total = 0
+    for entry in entries:
+        counted_on = localdate(entry.occurred_at)
+        if counted_on >= counted_from:
+            counts[(counted_on - counted_from).days] -= entry.amount
+        else:
+            previous_total -= entry.amount
+
+    return Result.ok(AnalyticsEarningDTO(currency=Currency.JPY, previous_total=previous_total, counts=counts))

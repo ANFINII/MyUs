@@ -72,6 +72,7 @@
     "alreadyPurchased": "既に購入しています",
     "membershipPriceRange": "月額は 100〜10,000 の間にしてください",
     "membershipPlanRequired": "メンバーシップは Premium 以上のプランで開けます",
+    "analyticsPlanRequired": "アナリティクスは Premium 以上のプランで使えます",
     "membershipHasMembers": "一度でも加入した人がいたメンバーシップは閉じられません",
     "membershipNotFound": "このチャンネルはメンバーシップを開いていません",
     "membershipClosed": "このチャンネルはメンバーの受付を止めています",

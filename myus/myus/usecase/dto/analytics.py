@@ -1,0 +1,38 @@
+from dataclasses import dataclass
+from datetime import date
+from myus.utils.enum.analytics import AnalyticsMetric
+from myus.utils.enum.i18n import Currency
+from myus.utils.enum.media import MediaType
+
+
+@dataclass(frozen=True, slots=True)
+class AnalyticsSeriesDTO:
+    metric: AnalyticsMetric
+    previous_total: int
+    counts: list[int]
+
+
+@dataclass(frozen=True, slots=True)
+class AnalyticsEarningDTO:
+    currency: Currency
+    previous_total: int
+    counts: list[int]
+
+
+@dataclass(frozen=True, slots=True)
+class AnalyticsWorkDTO:
+    ulid: str
+    media_type: MediaType
+    title: str
+    image: str
+    period_view_count: int
+    view_count: int
+
+
+@dataclass(frozen=True, slots=True)
+class AnalyticsDTO:
+    counted_from: date
+    counted_to: date
+    series: list[AnalyticsSeriesDTO]
+    works: list[AnalyticsWorkDTO]
+    earning: AnalyticsEarningDTO | None

@@ -21,3 +21,10 @@ class AnalyticsMetric(str, Enum):
     UNSUBSCRIBE = "Unsubscribe"
     FOLLOW = "Follow"
     UNFOLLOW = "Unfollow"
+
+
+class AnalyticsPeriod(int, Enum):
+    WEEK = 7
+    MONTH = 28
+    QUARTER = 90
+    YEAR = 365
