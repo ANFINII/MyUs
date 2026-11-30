@@ -1,44 +1,18 @@
+@use '../mixin' as input;
+
 .box {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-
-  .label {
-    display: block;
-    font-size: 14px;
-    color: rgb(50, 50, 50);
-
-    .required {
-      margin-left: 4px;
-      font-family: sans-serif;
-      color: rgb(220, 0, 0);
-    }
-  }
+  @include input.box;
 
   .select_box {
     position: relative;
 
     .select {
-      width: 100%;
       height: 36px;
       padding: 6px 20px 6px 12px;
-      font-size: 14px;
       text-overflow: ellipsis;
       appearance: none;
-      border: 1px solid rgb(200, 200, 200);
-      border-radius: 5px;
-      background: rgb(255, 255, 255);
       cursor: pointer;
-
-      &:focus-visible {
-        border-color: rgb(40, 130, 250);
-        outline: none;
-      }
-
-      &.error {
-        color: rgb(0, 0, 0);
-        background: rgb(255, 240, 240);
-      }
+      @include input.control;
     }
 
     &::after {
@@ -61,12 +35,5 @@
         font-size: 12px;
       }
     }
-  }
-
-  .error_text {
-    padding-top: 4px;
-    font-size: 12px;
-    text-indent: 4px;
-    color: rgb(255, 0, 0);
   }
 }
