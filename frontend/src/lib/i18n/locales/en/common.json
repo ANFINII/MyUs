@@ -596,6 +596,9 @@
         "Quarter": "90 days",
         "Year": "1 year"
       },
+      "watch": "Watch time",
+      "average": "Average view duration",
+      "hours": "{{hours}} hours",
       "comment": "Comments",
       "subscriber": "Subscriber change",
       "follower": "Follower change",

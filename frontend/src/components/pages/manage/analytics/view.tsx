@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { AnalyticsOut, AnalyticsParams, AnalyticsWork } from 'types/internal/analytics'
 import { AnalyticsPeriod, MediaType } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
+import { WATCH_MEDIA_TYPES } from 'utils/functions/common'
 import { useAnalytics } from 'components/hooks/useAnalytics'
 import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
@@ -27,7 +28,7 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t } = useTranslation()
-  const { periodItems, formatCount, countCards, gainedLostCards, userpageCard, earningCard } = useAnalytics()
+  const { periodItems, formatCount, countCards, watchCards, gainedLostCards, userpageCard, earningCard } = useAnalytics()
 
   const handlePeriod = (period: AnalyticsPeriod) => router.push({ pathname: router.pathname, query: { ...router.query, period } })
   const handleMediaType = (e: ChangeEvent<HTMLSelectElement>) => {
@@ -44,7 +45,16 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
     )
   }
 
-  const cards = [...countCards(data.series), ...gainedLostCards(data.series), userpageCard(data.userpage), ...(data.earning ? [earningCard(data.earning)] : [])]
+  const [viewCard, ...reactionCards] = countCards(data.series)
+  const isWatch = params.mediaType === undefined || WATCH_MEDIA_TYPES.includes(params.mediaType)
+  const cards = [
+    viewCard!,
+    ...(isWatch ? watchCards(data.series) : []),
+    ...reactionCards,
+    ...gainedLostCards(data.series),
+    userpageCard(data.userpage),
+    ...(data.earning ? [earningCard(data.earning)] : []),
+  ]
 
   const works = data.works.map((work, i) => ({ ...work, rank: i + 1 }))
   const columns: Column<AnalyticsWork & { rank: number }>[] = [
