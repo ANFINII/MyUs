@@ -83,7 +83,7 @@ export interface MypageIn {
   measurementId: string
 }
 
-export interface Follow {
+export interface FollowUser {
   avatar: string
   ulid: string
   nickname: string

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Follow } from 'types/internal/user'
+import { FollowUser } from 'types/internal/user'
 import { useRouter } from 'components/hooks/useRouter'
 import { useSearch } from 'components/hooks/useSearch'
 import Main from 'components/layout/Main'
@@ -8,7 +8,7 @@ import FollowCard from 'components/widgets/Card/Follow'
 import CardList from 'components/widgets/Card/List'
 
 interface Props {
-  data: Follow[]
+  data: FollowUser[]
 }
 
 export default function Followees(props: Props): React.JSX.Element {
@@ -19,7 +19,7 @@ export default function Followees(props: Props): React.JSX.Element {
   const search = useSearch(data.length)
 
   return (
-    <Main title="Follow" search={search}>
+    <Main title="Following" search={search}>
       <div className="mt_16">
         <Button color="blue" size="s" name={t('menu.followee.follower')} className="w_80" onClick={() => router.push('/menu/follower')} />
         <span className="ml_16">{t('menu.followee.count', { count: data.length })}</span>

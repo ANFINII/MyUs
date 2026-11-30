@@ -369,7 +369,7 @@
   },
   "sideMenu": {
     "home": "ホーム",
-    "follow": "フォロー",
+    "followee": "フォロー",
     "channel": "チャンネル",
     "watchLater": "後で見る",
     "overview": "機能概要",
