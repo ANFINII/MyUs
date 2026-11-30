@@ -500,6 +500,7 @@ FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プラン�
 - 日付は日本時間で区切る
 - プランに関わらず全員の数を残す。見られるのを Premium 以上にするのは、読む側で決める
 - 閲覧は `view_count` を足したときだけ数える。フォローと登録は、状態が変わったときだけ数える
+- ユーザーページの閲覧は、対象をユーザーにして閲覧として数える。FE がユーザーページを開くたびに `POST /user/userpage/{ulid}/read`・`increment_userpage_read` を送り、同じ IP アドレスからは `AccessLog` で間を空けたものしか数えない
 - 数を足すときは `AnalyticsMetric` に値を足す。テーブルは変えない
 - 読むのは `GET /manage/analytics?period=28&media_type=Video`・`get_analytics`。料金プランの `is_analytics` が無い人は断る `error.analyticsPlanRequired`
   - 期間 `AnalyticsPeriod` は 7・28・90・365 日。今日までの期間と、その前の同じ長さの期間を読む

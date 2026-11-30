@@ -62,6 +62,7 @@ import {
   relationChildrenQuery,
 } from 'lib/query/options'
 import { postMediaRead } from 'api/internal/media/read'
+import { postUserpageRead } from 'api/internal/user'
 import { MediaType } from 'utils/constants/enum'
 import { AD_PRICE_PARAMS } from 'utils/functions/advertise'
 import { analyticsParams, capitalize, homeParams, mediaParams, pageParams, searchParams, selectChannelUlid } from 'utils/functions/common'
@@ -155,6 +156,7 @@ export const relationChildrenLoader = ({ queryClient, params }: PageLoad<{ type:
 
 export const userpageLoader = ({ queryClient, params, search }: PageLoad<{ ulid: string }>) => {
   const query = searchParams(search)
+  postUserpageRead(params.ulid)
   const userpage = queryClient.query(userpageQuery(params.ulid))
   userpage.then((data) => trackUserpageView(params.ulid, data.measurementId, `${data.nickname} - MyUs`)).catch(noop)
   const media = userpage

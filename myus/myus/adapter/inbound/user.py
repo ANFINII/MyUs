@@ -9,10 +9,10 @@ from myus.usecase.notification.core import get_notification, notification_confir
 from myus.usecase.search_tag.core import get_search_tag_data, update_search_tags
 from myus.usecase.subscribe.core import get_subscribe_channels
 from myus.usecase.user.core import get_user_data, like_comment, like_media
-from myus.usecase.userpage.core import get_userpage_ads, get_userpage_media, is_followed
+from myus.usecase.userpage.core import get_userpage_ads, get_userpage_media, increment_userpage_read, is_followed
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError, ValidationError
-from myus.utils.functions.common import create_url
+from myus.utils.functions.common import create_url, get_client_ip
 from .advertise import convert_ads
 from .auth import auth_check
 from .media import convert_videos, convert_audios, convert_blogs, convert_comics, convert_pictures, convert_chats
@@ -432,6 +432,24 @@ class UserAPI:
         )
 
         return 200, data
+
+    @staticmethod
+    @router.post("/userpage/{ulid}/read", response={200: None, 400: ErrorOut, 500: ErrorOut})
+    def read_userpage(request: HttpRequest, ulid: str):
+        log.info("request", ulid=ulid)
+
+        ret = increment_userpage_read(ulid, get_client_ip(request))
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        return 200, None
 
     @staticmethod
     @router.get("/userpage/{ulid}/media", response={200: UserpageMediaOut, 400: ErrorOut, 500: ErrorOut})
