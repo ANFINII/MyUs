@@ -2,14 +2,16 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TocHeading } from 'types/internal/media/common'
 import cx from 'utils/functions/cx'
-import style from './BlogToc.module.scss'
+import style from './Toc.module.scss'
+
+const ACTIVE_RATIO = 0.3
 
 interface Props {
   headings: TocHeading[]
   className?: string
 }
 
-export default function BlogToc(props: Props): React.JSX.Element {
+export default function Toc(props: Props): React.JSX.Element {
   const { headings, className } = props
 
   const { t } = useTranslation()
@@ -40,13 +42,13 @@ export default function BlogToc(props: Props): React.JSX.Element {
   useEffect(() => {
     const elements = headings.map((heading) => document.getElementById(heading.id)).filter((element) => element !== null)
     const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries.find((e) => e.isIntersecting)
-        if (!entry) return
-        setActiveId(entry.target.id)
-        followActive(entry.target.id)
+      () => {
+        const passed = elements.filter((element) => element.getBoundingClientRect().top < window.innerHeight * ACTIVE_RATIO)
+        const id = passed.at(-1)?.id ?? headings[0]?.id ?? ''
+        setActiveId(id)
+        followActive(id)
       },
-      { rootMargin: '0px 0px -70% 0px' },
+      { rootMargin: `0px 0px -${100 - ACTIVE_RATIO * 100}% 0px` },
     )
     elements.forEach((element) => observer.observe(element))
     return () => observer.disconnect()
@@ -58,9 +60,9 @@ export default function BlogToc(props: Props): React.JSX.Element {
   }
 
   return (
-    <nav className={cx(style.toc, className)} aria-label={t('media.blog.toc')}>
+    <nav className={cx(style.toc, className)} aria-label={t('toc')}>
       <div className={style.header}>
-        <span className={style.title}>{t('media.blog.toc')}</span>
+        <span className={style.title}>{t('toc')}</span>
         <span className={style.count}>
           {activeIndex + 1} / {headings.length}
         </span>

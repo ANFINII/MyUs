@@ -80,84 +80,21 @@
 
 .body {
   display: grid;
-  grid-template-columns: 1fr 210px;
+  grid-template-columns: 1fr 260px;
   align-items: start;
   gap: 40px;
-}
 
-.toc {
-  position: sticky;
-  top: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  order: 2;
-  padding: 14px 10px 12px;
-  margin-top: 48px;
-  border: 1px solid rgb(230, 235, 245);
-  border-radius: 12px;
-  background: rgb(255, 255, 255);
-  box-shadow: 0 4px 15px rgba(20, 30, 70, 0.05);
-
-  .toc_title {
-    padding: 0 6px 8px;
-    margin: 0;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 0.1em;
-    color: rgb(110, 115, 140);
+  .toc {
+    order: 2;
+    padding: 20px;
+    margin-top: 48px;
+    border: 1px solid rgb(230, 235, 245);
+    box-shadow: 0 5px 15px rgba(20, 30, 70, 0.05);
   }
 
-  button {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 12px;
-    font-size: 14px;
-    text-align: left;
-    color: rgb(35, 40, 60);
-    border: none;
-    border-radius: 8px;
-    background: none;
-    cursor: pointer;
-
-    &::before {
-      content: '';
-      flex-shrink: 0;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgb(230, 235, 245);
-    }
-
-    &:hover {
-      background: rgb(245, 245, 250);
-    }
-
-    &.active {
-      font-weight: bold;
-      color: rgb(40, 60, 130);
-      background: rgb(230, 240, 255);
-
-      &::before {
-        background: rgb(20, 160, 150);
-      }
-    }
-  }
-
-  .progress {
-    height: 4px;
-    margin: 10px 6px 0;
-    border-radius: 2px;
-    background: rgb(230, 235, 245);
-    overflow: hidden;
-
-    span {
-      display: block;
-      height: 100%;
-      background: rgb(20, 160, 150);
-      transition: width 0.2s;
-    }
+  .mobile_toc {
+    display: none;
+    margin-top: 32px;
   }
 }
 
@@ -868,37 +805,13 @@
   .body {
     grid-template-columns: 1fr;
     gap: 0;
-  }
 
-  .toc {
-    top: -20px;
-    flex-direction: row;
-    gap: 4px;
-    order: 0;
-    padding: 10px 0;
-    margin-top: 0;
-    border: none;
-    border-bottom: 1px solid rgb(230, 235, 245);
-    border-radius: 0;
-    box-shadow: none;
-    overflow-x: auto;
-    z-index: 10;
-    scrollbar-width: none;
-
-    .toc_title,
-    .progress {
+    .toc {
       display: none;
     }
 
-    button {
-      flex-shrink: 0;
-      padding: 4px 12px;
-      font-size: 13px;
-      border-radius: 20px;
-
-      &::before {
-        display: none;
-      }
+    .mobile_toc {
+      display: block;
     }
   }
 

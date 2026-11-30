@@ -891,6 +891,7 @@
   "mediaDetail": {
     "unpublished": "This content is private."
   },
+  "toc": "Contents",
   "comment": {
     "total": "Comments",
     "placeholder": "Add a comment",
@@ -1303,7 +1304,6 @@
         "p2": "Connect stories with series",
         "p3": "Feedback fuels your next work"
       },
-      "toc": "Contents",
       "start": {
         "nav": "Getting started",
         "eyebrow": "GETTING STARTED",
@@ -1760,7 +1760,6 @@
       "paidLine": "The rest of this article is paid",
       "paywallTitle": "Read the rest of this article",
       "paywallNotice": "It may take a moment before you can read it after purchase.",
-      "toc": "Contents",
       "codeCopy": "Copy code",
       "headingLink": "Copy link to this heading",
       "prevArticle": "Previous article",

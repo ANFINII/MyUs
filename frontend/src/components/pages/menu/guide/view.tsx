@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { plans } from 'utils/constants/plan'
-import cx from 'utils/functions/cx'
 import Main from 'components/layout/Main'
 import Link from 'components/parts/Link'
+import Toc from 'components/widgets/Toc'
+import TocMobile from 'components/widgets/Toc/Mobile'
 import CollectGuide from './CollectGuide'
 import style from './Guide.module.scss'
 import MediaGuide from './MediaGuide'
@@ -29,28 +29,12 @@ const CONNECT_KEYS = ['follow', 'subscribe', 'comment', 'notice', 'searchTag', '
 const FAQ_KEYS = ['encode', 'bitrate', 'loudness', 'picture', 'resume', 'cancel'] as const
 const HERO_IMAGES = ['hero_audio_list', 'hero_picture_detail', 'hero_video_list'] as const
 
-type NavKey = (typeof NAV_KEYS)[number]
-
 export default function Guide(): React.JSX.Element {
   const { t } = useTranslation()
-  const [active, setActive] = useState<NavKey>(NAV_KEYS[0])
 
   const comparePlans = [...plans.filter((plan) => plan.name === 'Free'), ...plans.filter((plan) => plan.name !== 'Free')]
 
-  const progress = ((NAV_KEYS.indexOf(active) + 1) / NAV_KEYS.length) * 100
-
-  const handleNav = (key: NavKey) => () => document.getElementById(key)?.scrollIntoView({ behavior: 'smooth' })
-
-  useEffect(() => {
-    const handleScroll = (e: Event) => {
-      const scroller = e.target instanceof HTMLElement ? e.target : document.documentElement
-      const isBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 5
-      const passed = NAV_KEYS.filter((key) => (document.getElementById(key)?.getBoundingClientRect().top ?? Infinity) < window.innerHeight * 0.3)
-      setActive(isBottom ? 'faq' : (passed.at(-1) ?? 'start'))
-    }
-    document.addEventListener('scroll', handleScroll, true)
-    return () => document.removeEventListener('scroll', handleScroll, true)
-  }, [])
+  const headings = NAV_KEYS.map((key) => ({ id: key, level: 1, text: t(`menu.guide.${key}.nav`) }))
 
   return (
     <Main metaTitle={t('menu.guide.title')} size="l" isFooter>
@@ -73,18 +57,9 @@ export default function Guide(): React.JSX.Element {
       </header>
 
       <div className={style.body}>
-        <nav className={style.toc}>
-          <p className={style.toc_title}>{t('menu.guide.toc')}</p>
-          {NAV_KEYS.map((key) => (
-            <button key={key} type="button" className={cx(key === active && style.active)} onClick={handleNav(key)}>
-              {t(`menu.guide.${key}.nav`)}
-            </button>
-          ))}
-          <div className={style.progress}>
-            <span style={{ width: `${progress}%` }} />
-          </div>
-        </nav>
+        <Toc headings={headings} className={style.toc} />
         <div className={style.content}>
+          <TocMobile headings={headings} className={style.mobile_toc} />
           <GuideSection id="start" eyebrow={t('menu.guide.start.eyebrow')} title={t('menu.guide.start.title')} lead={t('menu.guide.start.lead')}>
             <ol className={style.steps}>
               {STEPS.map(({ key, href }) => (
