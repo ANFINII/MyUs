@@ -69,7 +69,7 @@ export default function DateSelect(props: Props): React.JSX.Element {
   }
 
   const formatLong = (date: Date): string => {
-    return new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long', ...(isTime && { hour: '2-digit', minute: '2-digit' }) }).format(date)
+    return new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short', ...(isTime && { hour: '2-digit', minute: '2-digit' }) }).format(date)
   }
 
   const relativeText = (date: Date): string => {
