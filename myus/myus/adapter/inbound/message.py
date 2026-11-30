@@ -9,7 +9,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from .auth.auth import auth_check
 from .common.schema import ErrorOut, ErrorType, SuccessOut
-from .media import convert_author, convert_messages, convert_poll
+from .media.convert import convert_author, convert_messages, convert_poll
 from .schema.message import MessageAiIn, MessageAiOut, MessageOut, MessageLinkOut, MessageCreateIn, MessageUpdateIn, MessageReactionIn, MessageReactionOut, MessagePollOut, MessagePollVoteIn
 from .schema.user import AuthorOut
 

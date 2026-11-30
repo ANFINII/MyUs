@@ -1,7 +1,7 @@
 from datetime import datetime
 from pydantic import BaseModel
-from .media.output import AudioOut
 from .user import AuthorOut
+from ..media.schema import AudioOut
 
 
 class PlaylistCreateIn(BaseModel):

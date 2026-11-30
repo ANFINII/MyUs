@@ -9,7 +9,7 @@ from myus.utils.common.result import FatalError, NotFoundError
 from myus.utils.functions.common import get_client_ip
 from .auth.auth import auth_check
 from .common.schema import ErrorOut, ErrorType
-from .media import convert_author
+from .media.convert import convert_author
 from .schema.advertise import AdvertiseListOut, AdvertiseOut, AdvertiseReadOut
 from .schema.payment import MoneyOut
 

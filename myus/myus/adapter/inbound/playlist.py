@@ -7,7 +7,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from .auth.auth import auth_check
 from .common.schema import ErrorOut, ErrorType, SuccessOut
-from .media import convert_audios, convert_author
+from .media.convert import convert_audios, convert_author
 from .schema.playlist import PlaylistAudioIn, PlaylistCreateOut, PlaylistDetailOut, PlaylistCreateIn, PlaylistListOut, PlaylistOut, PlaylistUpdateIn
 
 

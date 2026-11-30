@@ -7,7 +7,7 @@ from .channel import ChannelAPI
 from .comment import CommentAPI
 from .hashtag import MediaHashtagAPI
 from .manage import ManageVideoAPI, ManageAudioAPI, ManageBlogAPI, ManageComicAPI, ManagePictureAPI, ManageChatAPI, ManageAdvertiseAPI
-from .media import HomeAPI, VideoAPI, AudioAPI, BlogAPI, ComicAPI, PictureAPI, ChatAPI, MediaReadAPI, MediaWatchAPI
+from .media.media import HomeAPI, VideoAPI, AudioAPI, BlogAPI, ComicAPI, PictureAPI, ChatAPI, MediaReadAPI, MediaWatchAPI
 from .message import MessageAPI
 from .payment import PaymentAPI
 from .playlist import PlaylistAPI
