@@ -16,7 +16,6 @@ class MessageCreateIn(BaseModel):
     chat_ulid: str
     text: str
     parent_ulid: str
-    is_ai: bool
     poll: MessagePollCreateIn | None
 
 
@@ -68,7 +67,6 @@ class MessageOut(BaseModel):
     ulid: str
     reply_count: int
     text: str
-    is_ai: bool
     created_at: datetime
     updated_at: datetime
     author: AuthorOut
