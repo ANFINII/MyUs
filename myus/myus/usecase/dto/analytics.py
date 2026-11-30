@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from datetime import date, datetime
-from myus.utils.enum.analytics import AnalyticsMetric
+from myus.utils.enum.analytics import AnalyticsMetric, AnalyticsSource
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.media import MediaType
 
@@ -10,6 +10,12 @@ class AnalyticsSeriesDTO:
     metric: AnalyticsMetric
     previous_total: int
     counts: list[int]
+
+
+@dataclass(frozen=True, slots=True)
+class AnalyticsSourceDTO:
+    source: AnalyticsSource
+    count: int
 
 
 @dataclass(frozen=True, slots=True)
@@ -33,7 +39,9 @@ class AnalyticsWorkDTO:
 class AnalyticsDTO:
     counted_from: date
     counted_to: date
+    userpage: AnalyticsSeriesDTO
     series: list[AnalyticsSeriesDTO]
+    sources: list[AnalyticsSourceDTO]
     works: list[AnalyticsWorkDTO]
     earning: AnalyticsEarningDTO | None
 
@@ -50,3 +58,4 @@ class AnalyticsMediaDTO:
     counted_from: date
     counted_to: date
     series: list[AnalyticsSeriesDTO]
+    sources: list[AnalyticsSourceDTO]

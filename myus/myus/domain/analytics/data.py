@@ -27,3 +27,9 @@ class AnalyticsObjectTotalData:
     object_id: int
     object_type: AnalyticsObjectType
     count: int
+
+
+@dataclass(frozen=True, slots=True)
+class AnalyticsSourceTotalData:
+    source: AnalyticsSource
+    count: int

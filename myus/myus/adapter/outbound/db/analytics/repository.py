@@ -1,10 +1,10 @@
 from django.db.models import F, Q, Sum
 from django.db.models.query import QuerySet
 from myus.db.models.analytics import AnalyticsCount
-from myus.domain.analytics.data import AnalyticsCountData, AnalyticsDayTotalData, AnalyticsObjectTotalData
+from myus.domain.analytics.data import AnalyticsCountData, AnalyticsDayTotalData, AnalyticsObjectTotalData, AnalyticsSourceTotalData
 from myus.domain.analytics.interface import FilterOption, PageOption, SortOption, AnalyticsCountInterface
 from myus.utils.common.result import FatalError, Result
-from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric
+from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsSource
 from ._convert import convert_data
 from ..common import page_queryset, sort_ids
 
@@ -55,6 +55,11 @@ class AnalyticsCountRepository(AnalyticsCountInterface):
         qs = self.queryset(filter).values("object_type", "object_id").annotate(total=Sum("count")).order_by("-total", "object_id")
         rows = qs[page.offset:page.offset + page.limit] if page.limit != 0 else qs[page.offset:]
         return Result.ok([AnalyticsObjectTotalData(object_id=row["object_id"], object_type=AnalyticsObjectType(row["object_type"]), count=row["total"]) for row in rows])
+
+    @Result.shield_exception()
+    def sum_by_source(self, filter: FilterOption) -> Result[list[AnalyticsSourceTotalData], FatalError]:
+        rows = self.queryset(filter).exclude(source="").values("source").annotate(total=Sum("count")).order_by("-total", "source")
+        return Result.ok([AnalyticsSourceTotalData(source=AnalyticsSource(row["source"]), count=row["total"]) for row in rows])
 
     @Result.shield_exception()
     def save_count(self, obj: AnalyticsCountData) -> Result[None, FatalError]:

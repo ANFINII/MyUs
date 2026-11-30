@@ -7,7 +7,7 @@ from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from myus.utils.enum.analytics import AnalyticsPeriod
 from myus.utils.enum.media import MediaType
 from .auth import auth_check
-from .schema.analytics import AnalyticsSeriesOut, AnalyticsEarningOut, AnalyticsWorkOut, AnalyticsOut, AnalyticsMediaOut
+from .schema.analytics import AnalyticsSeriesOut, AnalyticsSourceOut, AnalyticsEarningOut, AnalyticsWorkOut, AnalyticsOut, AnalyticsMediaOut
 from .schema.common import ErrorOut, ErrorType
 
 
@@ -43,11 +43,14 @@ class ManageAnalyticsAPI:
                     assert_never(ret.err_value)
 
         analytics = ret.ok_value
+        userpage = analytics.userpage
         earning = analytics.earning
         return 200, AnalyticsOut(
             counted_from=analytics.counted_from,
             counted_to=analytics.counted_to,
+            userpage=AnalyticsSeriesOut(metric=userpage.metric, previous_total=userpage.previous_total, counts=userpage.counts),
             series=[AnalyticsSeriesOut(metric=s.metric, previous_total=s.previous_total, counts=s.counts) for s in analytics.series],
+            sources=[AnalyticsSourceOut(source=s.source, count=s.count) for s in analytics.sources],
             works=[AnalyticsWorkOut(ulid=w.ulid, media_type=w.media_type, title=w.title, image=w.image, period_view_count=w.period_view_count, view_count=w.view_count) for w in analytics.works],
             earning=AnalyticsEarningOut(currency=earning.currency, previous_total=earning.previous_total, counts=earning.counts) if earning is not None else None,
         )
@@ -90,4 +93,5 @@ class ManageAnalyticsAPI:
             counted_from=analytics.counted_from,
             counted_to=analytics.counted_to,
             series=[AnalyticsSeriesOut(metric=s.metric, previous_total=s.previous_total, counts=s.counts) for s in analytics.series],
+            sources=[AnalyticsSourceOut(source=s.source, count=s.count) for s in analytics.sources],
         )

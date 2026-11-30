@@ -13,7 +13,7 @@ from myus.utils.enum.i18n import Currency
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.payment import LedgerEntryType
 from myus.utils.functions.common import create_url
-from ..dto.analytics import AnalyticsSeriesDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
+from ..dto.analytics import AnalyticsSeriesDTO, AnalyticsSourceDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
 from ..media._convert import get_media_repository
 from ..payment._convert import get_payment_seller_data
 from ..series._convert import MediaDataType, media_image
@@ -30,14 +30,33 @@ def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType |
     counted_from = counted_to - timedelta(days=period.value - 1)
     previous_from = counted_from - timedelta(days=period.value)
     media_types = [media_type] if media_type is not None else list(MediaType)
-    object_types = [AnalyticsObjectType(t.value) for t in media_types] + [AnalyticsObjectType.CHANNEL, AnalyticsObjectType.USER]
+    object_types = [AnalyticsObjectType(t.value) for t in media_types]
+    social_types = [AnalyticsObjectType.CHANNEL, AnalyticsObjectType.USER]
+    social_metrics = [AnalyticsMetric.SUBSCRIBE, AnalyticsMetric.UNSUBSCRIBE, AnalyticsMetric.FOLLOW, AnalyticsMetric.UNFOLLOW]
     repo = injector.get(AnalyticsCountInterface)
-    totals_ret = repo.sum_by_day(FilterOption(owner_id=user_id, object_types=object_types, counted_from=previous_from, counted_to=counted_to))
-    if totals_ret.is_err:
-        return Result.err(totals_ret.err_value)
+    media_ret = repo.sum_by_day(FilterOption(owner_id=user_id, object_types=object_types, counted_from=previous_from, counted_to=counted_to))
+    if media_ret.is_err:
+        return Result.err(media_ret.err_value)
 
-    totals = totals_ret.ok_value
-    series = convert_analytics_series(totals, counted_from, period)
+    social_ret = repo.sum_by_day(FilterOption(owner_id=user_id, object_types=social_types, metrics=social_metrics, counted_from=previous_from, counted_to=counted_to))
+    if social_ret.is_err:
+        return Result.err(social_ret.err_value)
+
+    userpage_ret = repo.sum_by_day(FilterOption(owner_id=user_id, object_types=[AnalyticsObjectType.USER], metrics=[AnalyticsMetric.VIEW], counted_from=previous_from, counted_to=counted_to))
+    if userpage_ret.is_err:
+        return Result.err(userpage_ret.err_value)
+
+    sources_ret = repo.sum_by_source(FilterOption(owner_id=user_id, object_types=object_types, metrics=[AnalyticsMetric.VIEW], counted_from=counted_from, counted_to=counted_to))
+    if sources_ret.is_err:
+        return Result.err(sources_ret.err_value)
+
+    media_totals = media_ret.ok_value
+    social_totals = social_ret.ok_value
+    userpage_totals = userpage_ret.ok_value
+    source_totals = sources_ret.ok_value
+    series = [convert_analytics_counts(media_totals + social_totals, metric, counted_from, period) for metric in AnalyticsMetric]
+    userpage = convert_analytics_counts(userpage_totals, AnalyticsMetric.VIEW, counted_from, period)
+    sources = [AnalyticsSourceDTO(source=t.source, count=t.count) for t in source_totals]
     works_ret = get_analytics_works_data(user_id, media_types, counted_from, counted_to)
     if works_ret.is_err:
         return Result.err(works_ret.err_value)
@@ -49,14 +68,14 @@ def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType |
 
     seller = seller_ret.ok_value
     if seller is None:
-        return Result.ok(AnalyticsDTO(counted_from=counted_from, counted_to=counted_to, series=series, works=works, earning=None))
+        return Result.ok(AnalyticsDTO(counted_from=counted_from, counted_to=counted_to, userpage=userpage, series=series, sources=sources, works=works, earning=None))
 
     earning_ret = get_analytics_earning_data(user_id, previous_from, counted_from, counted_to)
     if earning_ret.is_err:
         return Result.err(earning_ret.err_value)
 
     earning = earning_ret.ok_value
-    return Result.ok(AnalyticsDTO(counted_from=counted_from, counted_to=counted_to, series=series, works=works, earning=earning))
+    return Result.ok(AnalyticsDTO(counted_from=counted_from, counted_to=counted_to, userpage=userpage, series=series, sources=sources, works=works, earning=earning))
 
 
 @Result.shield_exception()
@@ -89,11 +108,17 @@ def get_media_analytics(user_id: int, media_type: MediaType, ulid: str, period: 
     counted_from = counted_to - timedelta(days=period.value - 1)
     previous_from = counted_from - timedelta(days=period.value)
     repo = injector.get(AnalyticsCountInterface)
-    totals_ret = repo.sum_by_day(FilterOption(owner_id=user_id, object_id=media.id, object_types=[AnalyticsObjectType(media_type.value)], counted_from=previous_from, counted_to=counted_to))
+    object_types = [AnalyticsObjectType(media_type.value)]
+    totals_ret = repo.sum_by_day(FilterOption(owner_id=user_id, object_id=media.id, object_types=object_types, counted_from=previous_from, counted_to=counted_to))
     if totals_ret.is_err:
         return Result.err(totals_ret.err_value)
 
+    sources_ret = repo.sum_by_source(FilterOption(owner_id=user_id, object_id=media.id, object_types=object_types, metrics=[AnalyticsMetric.VIEW], counted_from=counted_from, counted_to=counted_to))
+    if sources_ret.is_err:
+        return Result.err(sources_ret.err_value)
+
     totals = totals_ret.ok_value
+    source_totals = sources_ret.ok_value
     return Result.ok(AnalyticsMediaDTO(
         ulid=media.ulid,
         media_type=media_type,
@@ -104,7 +129,8 @@ def get_media_analytics(user_id: int, media_type: MediaType, ulid: str, period: 
         published_at=media.published_at,
         counted_from=counted_from,
         counted_to=counted_to,
-        series=convert_analytics_series(totals, counted_from, period),
+        series=[convert_analytics_counts(totals, metric, counted_from, period) for metric in AnalyticsMetric],
+        sources=[AnalyticsSourceDTO(source=t.source, count=t.count) for t in source_totals],
     ))
 
 
@@ -123,21 +149,18 @@ def check_analytics_plan_data(user_id: int) -> Result[None, AccessError]:
     return Result.ok(None)
 
 
-def convert_analytics_series(totals: list[AnalyticsDayTotalData], counted_from: date, period: AnalyticsPeriod) -> list[AnalyticsSeriesDTO]:
-    series: list[AnalyticsSeriesDTO] = []
-    for metric in AnalyticsMetric:
-        counts = [0] * period.value
-        previous_total = 0
-        for total in totals:
-            if total.metric != metric:
-                continue
-            if total.counted_on >= counted_from:
-                counts[(total.counted_on - counted_from).days] += total.count
-            else:
-                previous_total += total.count
-        series.append(AnalyticsSeriesDTO(metric=metric, previous_total=previous_total, counts=counts))
+def convert_analytics_counts(totals: list[AnalyticsDayTotalData], metric: AnalyticsMetric, counted_from: date, period: AnalyticsPeriod) -> AnalyticsSeriesDTO:
+    counts = [0] * period.value
+    previous_total = 0
+    for total in totals:
+        if total.metric != metric:
+            continue
+        if total.counted_on >= counted_from:
+            counts[(total.counted_on - counted_from).days] += total.count
+        else:
+            previous_total += total.count
 
-    return series
+    return AnalyticsSeriesDTO(metric=metric, previous_total=previous_total, counts=counts)
 
 
 @Result.shield_exception()

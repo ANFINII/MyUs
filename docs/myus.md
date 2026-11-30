@@ -509,9 +509,11 @@ FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プラン�
   - 期間 `AnalyticsPeriod` は 7・28・90・365 日。今日までの期間と、その前の同じ長さの期間を読む
   - 何の数かごとに、日ごとの数 `counts` と前の期間の合計 `previous_total` を返す。合計は DB で日ごとに足す `sum_by_day`
   - 作品ごとの閲覧数は、期間に多く見られた上位10件。DB で作品ごとに足す `sum_by_object`。消した作品は出さない
+  - 作品の閲覧と、ユーザーページの閲覧 `userpage` は分けて返す。日ごとに足すときは、メディアの行と、チャンネル・ユーザーの登録とフォローの行と、ユーザーページの閲覧の行を別々に読む
+  - どこから来たか `sources` は、期間の作品の閲覧を入口ごとに足し、多い順に返す。DB で入口ごとに足す `sum_by_source`。入口が空の、記録を始める前の行は数えない
   - メディアで絞ると、閲覧・いいね・コメントと作品ごとの閲覧数が絞られる。登録とフォローは絞らない
   - 売上は口座を登録した人にだけ返す。帳簿の `Transfer`・`TransferReversal` を日ごとに足す。帳簿の金額は円なので通貨は円
-- 1つの作品は `GET /manage/analytics/{media_type}/{ulid}?period=28`・`get_media_analytics`。持ち主の作品だけ返し、ほかの人の作品は `error.forbidden` で断る。閲覧・いいね・コメントの推移と、作品の閲覧数・いいねの合計を返す。売上は、取引が作品につながっていないので返さない
+- 1つの作品は `GET /manage/analytics/{media_type}/{ulid}?period=28`・`get_media_analytics`。持ち主の作品だけ返し、ほかの人の作品は `error.forbidden` で断る。閲覧・いいね・コメントの推移と、どこから来たか、作品の閲覧数・いいねの合計を返す。売上は、取引が作品につながっていないので返さない
   - 作品を引く処理は `usecase/media/_convert.py` を使い、そちらが数を足すのに `usecase/analytics/_convert.py` を使うので、import が循環しないよう `usecase/analytics/core.py` に置いた
 
 #### Advertise
