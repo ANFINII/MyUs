@@ -23,6 +23,7 @@ const SUPPORT_ROWS = [
   { key: 'comic', media: 'comic' },
   { key: 'picture', media: 'picture' },
   { key: 'chat', media: 'chat' },
+  { key: 'membership', media: 'all' },
 ] as const
 const SUPPORT_NOTES = ['begin', 'currency', 'after'] as const
 const CONNECT_KEYS = ['follow', 'subscribe', 'comment', 'notice', 'searchTag', 'advertise'] as const
@@ -112,7 +113,7 @@ export default function Guide(): React.JSX.Element {
                       {SUPPORT_ROWS.map(({ key, media }) => (
                         <tr key={key}>
                           <td>{t(`menu.guide.support.rows.${key}.what`)}</td>
-                          <td>{t(`menu.guide.media.${media}.label`)}</td>
+                          <td>{media === 'all' ? t('menu.guide.support.table.allMedia') : t(`menu.guide.media.${media}.label`)}</td>
                           <td>{t(`menu.guide.support.rows.${key}.can`)}</td>
                           <td>{t(`menu.guide.support.rows.${key}.price`)}</td>
                         </tr>
