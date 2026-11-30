@@ -8,12 +8,10 @@ import { Fetch, FetchError } from 'utils/constants/enum'
 import { relationItems } from 'utils/functions/media/common'
 import { useToast } from 'components/hooks/useToast'
 import Button from 'components/parts/Button'
-import ButtonClose from 'components/parts/Button/Close'
 import Input from 'components/parts/Input'
-import Spinner from 'components/parts/Spinner'
 import HStack from 'components/parts/Stack/Horizontal'
-import VStack from 'components/parts/Stack/Vertical'
 import style from './Relation.module.scss'
+import MediaEditArea from '../EditArea'
 
 const RELATION_PARENT_MAX_COUNT = 10
 
@@ -68,46 +66,46 @@ export default function MediaRelationEdit(props: Props): React.JSX.Element {
     handleToast(Fetch.Save, false)
   }
 
+  const candidateItems = filteredCandidates.map((item) => ({
+    key: item.ulid,
+    label: (
+      <>
+        <span className={style.media_type}>{item.mediaType}</span>
+        {item.title}
+      </>
+    ),
+    onAdd: () => handleAdd(item),
+  }))
+  const chips = editParents.map((parent) => ({
+    key: parent.ulid,
+    label: (
+      <>
+        <span className={style.media_type}>{parent.mediaType}</span>
+        <span>{parent.title}</span>
+      </>
+    ),
+    onDelete: () => handleDelete(parent.ulid),
+  }))
+
+  const input = (
+    <HStack gap="2">
+      <Input placeholder={t('media.relation.placeholder')} value={search} onChange={handleInput} className={style.input} />
+      <Button size="s" color="blue" name={t('media.relation.search')} loading={isSearching} onClick={handleSearch} />
+    </HStack>
+  )
+
   return (
-    <VStack gap="2" className={style.edit_area}>
-      <HStack gap="2">
-        <Input placeholder={t('media.relation.placeholder')} value={search} onChange={handleInput} className={style.input} />
-        <Button size="s" color="blue" name={t('media.relation.search')} loading={isSearching} onClick={handleSearch} />
-      </HStack>
-      <VStack gap="1" className={style.candidate_list}>
-        {isLimit ? (
-          <span className={style.empty}>{t('error.relationLimit')}</span>
-        ) : isSearching ? (
-          <HStack justify="center" className={style.loading}>
-            <Spinner color="gray" size="s" />
-          </HStack>
-        ) : filteredCandidates.length > 0 ? (
-          filteredCandidates.map((item) => (
-            <HStack key={item.ulid} gap="2" justify="between" className={style.candidate_row}>
-              <span className={style.candidate_name}>
-                <span className={style.media_type}>{item.mediaType}</span>
-                {item.title}
-              </span>
-              <Button size="s" color="blue" name={t('action.add')} onClick={() => handleAdd(item)} />
-            </HStack>
-          ))
-        ) : (
-          <span className={style.empty}>{t('hashtag.empty')}</span>
-        )}
-      </VStack>
-      <HStack gap="4" wrap>
-        {editParents.map((parent) => (
-          <span key={parent.ulid} className={style.edit_chip}>
-            <span className={style.media_type}>{parent.mediaType}</span>
-            <span>{parent.title}</span>
-            <ButtonClose title={t('action.delete')} size="xs" onClick={() => handleDelete(parent.ulid)} />
-          </span>
-        ))}
-      </HStack>
-      <HStack gap="2" className={style.edit_actions}>
-        <Button size="s" name={t('action.cancel')} disabled={isLoading} onClick={onCancel} />
-        <Button size="s" color="green" name={t('action.save')} loading={isLoading} onClick={handleSave} />
-      </HStack>
-    </VStack>
+    <MediaEditArea
+      input={input}
+      candidates={candidateItems}
+      chips={chips}
+      limitText={t('error.relationLimit')}
+      emptyText={t('hashtag.empty')}
+      isLimit={isLimit}
+      isSearching={isSearching}
+      isSaving={isLoading}
+      onCancel={onCancel}
+      onSave={handleSave}
+    />
   )
 }
