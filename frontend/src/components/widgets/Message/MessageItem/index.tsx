@@ -33,7 +33,7 @@ const LONG_PRESS_MS = 500
 interface Props {
   message: Message | MessageReply
   isFocus?: boolean
-  isThreadTop?: boolean
+  isTop?: boolean
   isDisabled?: boolean
   onThread?: (message: Message) => void
   onEdit?: (ulid: string, text: string) => void
@@ -44,7 +44,7 @@ interface Props {
 }
 
 export default function MessageItem(props: Props): React.JSX.Element {
-  const { message, isFocus = false, isThreadTop = false, isDisabled = false, onThread, onEdit, onDelete, onReaction, onVote, onPollClose } = props
+  const { message, isFocus = false, isTop = false, isDisabled = false, onThread, onEdit, onDelete, onReaction, onVote, onPollClose } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -161,7 +161,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
   return (
     <div
       id={messageElementId(message.ulid)}
-      className={cx(style.message_item, isFocus && style.focus, isThreadTop && style.thread_top, isDeleting && style.deleting)}
+      className={cx(style.message_item, isFocus && style.focus, isTop && style.top, isDeleting && style.deleting)}
       onAnimationEnd={handleDeleteEnd}
       onTouchStart={handlePressStart}
       onTouchMove={handlePressCancel}
