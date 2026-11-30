@@ -58,7 +58,7 @@ def upsert_subscribe(user_id: int, channel_ulid: str, is_subscribe: bool) -> Res
     subscribes = subscribes_ret.ok_value
     subscribe = subscribes[0] if len(subscribes) > 0 else None
 
-    save_ret = atomic_result(lambda: save_subscribe_data(user_id, channel.id, subscribe, is_subscribe))
+    save_ret = atomic_result(lambda: save_subscribe_data(user_id, channel, subscribe, is_subscribe))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 

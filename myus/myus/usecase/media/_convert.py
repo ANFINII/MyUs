@@ -23,11 +23,13 @@ from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.constants.upload import PictureUploadData
 from myus.utils.enum.access_log import AccessType
+from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric
 from myus.utils.enum.i18n import Region
 from myus.utils.enum.media import HomeSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.payment import ProductType
 from ..access_log._convert import save_access_data
+from ..analytics._convert import save_analytics_count_data
 from ..category._convert import get_category_data
 from ..dto.user import MediaUserDTO
 from ..notification._convert import create_notification_data, delete_notification_data
@@ -215,6 +217,10 @@ def save_view_count_data(media_type: MediaType, media_id: int, view_count: int, 
     view_ret = save_view_log_data(media_type, category_ulid, region)
     if view_ret.is_err:
         return Result.err(view_ret.err_value)
+
+    count_ret = save_analytics_count_data(owner_id, AnalyticsObjectType(media_type.value), media_id, AnalyticsMetric.VIEW)
+    if count_ret.is_err:
+        return Result.err(count_ret.err_value)
 
     if new_read in VIEWS_THRESHOLDS:
         notification_ret = create_views_notification_data(owner_id, NotificationObjectType(media_type.value), media_id)

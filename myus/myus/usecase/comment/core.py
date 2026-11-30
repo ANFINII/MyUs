@@ -6,11 +6,13 @@ from myus.domain.media.common import FilterOption as MediaFilterOption, PageOpti
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FindError, ForbiddenError, NotFoundError, Result
+from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.transaction import atomic_result
 from ._convert import get_comment_data, save_comment_data, delete_comment_data
+from ..analytics._convert import save_analytics_count_data
 from ..dto.comment import CommentCreateDTO, CommentDTO
 from ..media._convert import get_media_repository
 from ..notification._convert import create_notification_data
@@ -29,6 +31,12 @@ def create_comment(user_id: int, input: CommentCreateDTO) -> Result[CommentDTO, 
     if len(media_ids) == 0:
         log.warning("not found", media_type=input.type_name.value, media_ulid=input.object_ulid)
         return Result.err(NotFoundError("error.commentCreateFailed"))
+
+    medias_ret = media_repo.bulk_get(media_ids)
+    if medias_ret.is_err:
+        return Result.err(medias_ret.err_value)
+
+    medias = medias_ret.ok_value
 
     type_no = comment_type_no_map(input.type_name)
     parent: CommentData | None = None
@@ -81,6 +89,10 @@ def create_comment(user_id: int, input: CommentCreateDTO) -> Result[CommentDTO, 
     comments = comments_ret.ok_value
     assert len(comments) > 0, "error.commentCreateFailed"
     comment = comments[0]
+
+    count_ret = save_analytics_count_data(medias[0].channel.owner.id, AnalyticsObjectType(input.type_name.value), media_ids[0], AnalyticsMetric.COMMENT)
+    if count_ret.is_err:
+        return Result.err(count_ret.err_value)
 
     if parent is not None:
         notification_ret = create_notification_data(user_id, parent.author_id, NotificationTypeNo.REPLY, comment.id, NotificationObjectType.COMMENT)
