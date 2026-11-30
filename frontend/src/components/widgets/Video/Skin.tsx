@@ -1,4 +1,4 @@
-import { SyntheticEvent, useCallback, useRef, useState } from 'react'
+import { KeyboardEvent, SyntheticEvent, useCallback, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   AirPlayButton,
@@ -40,6 +40,7 @@ import { useUser } from 'components/hooks/useUser'
 import IconCollapse from 'components/parts/Icon/Collapse'
 import IconExpand from 'components/parts/Icon/Expand'
 import IconSkip from 'components/parts/Icon/Skip'
+import IconTheater from 'components/parts/Icon/Theater'
 import VideoButtonTooltip from './ButtonTooltip'
 import VideoSettingsMenu from './SettingsMenu'
 import style from './Video.module.scss'
@@ -57,11 +58,13 @@ interface Props {
   scene: string
   autoPlay: boolean
   isAdvertise: boolean
+  isTheater: boolean
   renderBreak?: (onEnd: () => void) => React.ReactNode
+  onTheater?: () => void
 }
 
 export default function VideoSkin(props: Props): React.JSX.Element {
-  const { src, poster, ulid, scene, autoPlay, isAdvertise, renderBreak } = props
+  const { src, poster, ulid, scene, autoPlay, isAdvertise, isTheater, renderBreak, onTheater } = props
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -73,6 +76,11 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const nextBreakRef = useRef<number>(AD_BREAK_SECONDS)
 
   const thumbnails = sceneThumbnails(scene, duration)
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== 't' || e.metaKey || e.ctrlKey || e.altKey) return
+    onTheater?.()
+  }
 
   const handleContainer = useCallback(
     (el: HTMLDivElement | null) => {
@@ -128,7 +136,12 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   }
 
   return (
-    <Container ref={handleContainer} className={style.player} style={{ '--bar-color': barColorMap[user.barColor] } as React.CSSProperties}>
+    <Container
+      ref={handleContainer}
+      className={cx(style.player, isTheater && style.theater)}
+      style={{ '--bar-color': barColorMap[user.barColor] } as React.CSSProperties}
+      onKeyDown={onTheater && handleKeyDown}
+    >
       <HlsJsVideo
         src={src}
         poster={poster}
@@ -256,6 +269,13 @@ export default function VideoSkin(props: Props): React.JSX.Element {
                 />
               </VideoButtonTooltip>
               <VideoSettingsMenu />
+              {onTheater && (
+                <VideoButtonTooltip label={isTheater ? t('video.theaterExit') : t('video.theater')} shortcut="T">
+                  <button type="button" className={cx(style.button, style.optional)} aria-label={isTheater ? t('video.theaterExit') : t('video.theater')} onClick={onTheater}>
+                    <IconTheater size="20" />
+                  </button>
+                </VideoButtonTooltip>
+              )}
               <VideoButtonTooltip>
                 <FullscreenButton
                   className={style.button}

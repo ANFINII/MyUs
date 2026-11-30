@@ -1035,6 +1035,8 @@
     "autoQuality": "Auto",
     "back": "Back",
     "settings": "Settings",
+    "theater": "Theater mode",
+    "theaterExit": "Exit theater mode",
     "resumeMessage": "You stopped at {{time}} last time",
     "resumePlay": "Resume",
     "close": "Close"
@@ -1365,7 +1367,7 @@
             "h3": "After upload, the video is converted for smooth playback and then published."
           },
           "spec": {
-            "s1": "← → skip 10 seconds, Space plays or pauses, ↑ ↓ change the volume, M mutes, F goes full screen, and I opens picture-in-picture.",
+            "s1": "← → skip 10 seconds, Space plays or pauses, ↑ ↓ change the volume, M mutes, F goes full screen, I opens picture-in-picture, and T toggles theater mode.",
             "s2": "Double-click the left or right side, or double-tap on a phone, to skip back or forward 10 seconds.",
             "s3": "Hover over the progress bar to see a small preview of that scene.",
             "s4": "You can choose the quality, and AirPlay is supported."
