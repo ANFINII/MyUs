@@ -23,7 +23,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  TERRAFORM_VERSION: "1.17.1"
+  TERRAFORM_VERSION: "1.17.2"
   AWS_REGION: ap-northeast-1
   AWS_PROFILE_NAME: myus-prod
   STACKS_ROOT: infra/aws/prod
