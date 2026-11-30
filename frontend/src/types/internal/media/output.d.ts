@@ -1,8 +1,8 @@
-import { Category } from 'types/internal/category'
-import { Channel } from 'types/internal/channel'
-import { Comment } from 'types/internal/comment'
-import { Hashtag } from 'types/internal/hashtag'
-import { Message } from 'types/internal/message'
+import { CategoryOut } from 'types/internal/category'
+import { ChannelOut } from 'types/internal/channel'
+import { CommentOut } from 'types/internal/comment'
+import { HashtagOut } from 'types/internal/hashtag'
+import { MessageOut } from 'types/internal/message'
 import { Product } from 'types/internal/payment'
 import { EncodeStatus, MediaSort } from 'utils/constants/enum'
 
@@ -19,7 +19,7 @@ export interface SearchParams {
   sort?: MediaSort
 }
 
-export interface MediaUser {
+export interface MediaUserOut {
   isLike: boolean
   isSubscribe: boolean
   isMember: boolean
@@ -40,8 +40,8 @@ export interface MediaOut {
   publishedAt: Date
   createdAt: Date
   updatedAt: Date
-  channel: Channel
-  category: Category
+  channel: ChannelOut
+  category: CategoryOut
 }
 
 export interface MediaDetailOut {
@@ -55,9 +55,9 @@ export interface MediaDetailOut {
   publishedAt: Date
   createdAt: Date
   updatedAt: Date
-  channel: Channel
-  hashtags: Hashtag[]
-  mediaUser: MediaUser
+  channel: ChannelOut
+  hashtags: HashtagOut[]
+  mediaUser: MediaUserOut
 }
 
 export interface VideoOut extends MediaOut {
@@ -178,7 +178,7 @@ export interface VideoDetailOut extends MediaDetailOut {
   video: string
   convert: string
   isAdShown: boolean
-  comments: Comment[]
+  comments: CommentOut[]
 }
 
 export interface AudioDetailOut extends MediaDetailOut {
@@ -187,7 +187,7 @@ export interface AudioDetailOut extends MediaDetailOut {
   audio: string
   gain: number
   isPurchased: boolean
-  comments: Comment[]
+  comments: CommentOut[]
   hires?: HiresOut
   product?: Product
 }
@@ -198,7 +198,7 @@ export interface BlogDetailOut extends MediaDetailOut {
   image: string
   isPromotion: boolean
   isPurchased: boolean
-  comments: Comment[]
+  comments: CommentOut[]
   product?: Product
 }
 
@@ -207,7 +207,7 @@ export interface ComicDetailOut extends MediaDetailOut {
   pageCount: number
   isPurchased: boolean
   pages: string[]
-  comments: Comment[]
+  comments: CommentOut[]
   product?: Product
 }
 
@@ -216,7 +216,7 @@ export interface PictureDetailOut extends MediaDetailOut {
   isCommercial: boolean
   isPurchased: boolean
   images: PictureImageOut[]
-  comments: Comment[]
+  comments: CommentOut[]
   product?: Product
 }
 
@@ -227,7 +227,7 @@ export interface ChatDetailOut extends MediaDetailOut {
   endsOn?: Date
   saleEndsOn?: Date
   expiresAt?: Date
-  messages: Message[]
+  messages: MessageOut[]
   product?: Product
 }
 

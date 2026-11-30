@@ -1,5 +1,5 @@
 import { AudioOut } from 'types/internal/media/output'
-import { Author } from 'types/internal/user'
+import { AuthorOut } from 'types/internal/user'
 
 export interface PlaylistIn {
   title: string
@@ -43,7 +43,7 @@ export interface PlaylistDetailOut {
   isPublished: boolean
   isOwner: boolean
   updatedAt: Date
-  author: Author
+  author: AuthorOut
   audios: AudioOut[]
 }
 

@@ -1,8 +1,8 @@
 import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
-import { Category } from 'types/internal/category'
-import { Channel } from 'types/internal/channel'
+import { CategoryOut } from 'types/internal/category'
+import { ChannelOut } from 'types/internal/channel'
 import { ChatIn } from 'types/internal/media/input'
 import { postChatCreate } from 'api/internal/manage/create'
 import { FetchError } from 'utils/constants/enum'
@@ -25,8 +25,8 @@ import LimitedToggle from 'components/widgets/LimitedToggle'
 import style from '../../Form.module.scss'
 
 interface Props {
-  channels: Channel[]
-  categories: Category[]
+  channels: ChannelOut[]
+  categories: CategoryOut[]
 }
 
 export default function ChatCreate(props: Props): React.JSX.Element {

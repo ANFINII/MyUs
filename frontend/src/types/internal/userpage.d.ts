@@ -1,4 +1,4 @@
-import { Channel } from 'types/internal/channel'
+import { ChannelOut } from 'types/internal/channel'
 import { VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut } from 'types/internal/media/output'
 
 export interface UserpageOut {
@@ -12,10 +12,10 @@ export interface UserpageOut {
   followeeCount: number
   isFollow: boolean
   subscribeChannelUlids: string[]
-  channels: Channel[]
+  channels: ChannelOut[]
 }
 
-export interface UserpageMedia {
+export interface UserpageMediaOut {
   videos: VideoOut[]
   audios: AudioOut[]
   blogs: BlogOut[]

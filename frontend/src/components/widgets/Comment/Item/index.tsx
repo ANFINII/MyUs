@@ -1,6 +1,6 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Comment, Reply } from 'types/internal/comment'
+import { CommentOut, ReplyOut } from 'types/internal/comment'
 import { LikeCommentIn } from 'types/internal/user'
 import { putComment, deleteComment } from 'api/internal/comment'
 import { postLikeComment } from 'api/internal/user'
@@ -20,7 +20,7 @@ import CommentForm from '../Form'
 import CommentInfo from '../Info'
 
 interface Props {
-  comment: Comment | Reply
+  comment: CommentOut | ReplyOut
   size?: 's' | 'm'
   actions?: React.ReactNode
   children?: React.ReactNode

@@ -1,5 +1,5 @@
 import { Money } from 'types/internal/payment'
-import { Author } from 'types/internal/user'
+import { AuthorOut } from 'types/internal/user'
 import { AdFormat, AdStatus, AdType, Region } from 'utils/constants/enum'
 
 export interface AdvertiseIn {
@@ -45,7 +45,7 @@ export interface Advertise {
   createdAt: Date
   updatedAt: Date
   regions: Region[]
-  author: Author | null
+  author: AuthorOut | null
 }
 
 export interface AdvertiseList {

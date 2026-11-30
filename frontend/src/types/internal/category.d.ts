@@ -1,4 +1,4 @@
-export interface Category {
+export interface CategoryOut {
   ulid: string
   jpName: string
   enName: string

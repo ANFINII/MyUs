@@ -1,11 +1,11 @@
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query'
 import { userpageAdsQuery, userpageMediaQuery, userpagePlaylistsQuery, userpageQuery, userpageSeriesListQuery } from 'lib/query/options'
-import { UserpageMedia } from 'types/internal/userpage'
+import { UserpageMediaOut } from 'types/internal/userpage'
 import { searchParams, selectChannelUlid } from 'utils/functions/common'
 import { useRouter } from 'components/hooks/useRouter'
 import Userpage from './view'
 
-const initMedia: UserpageMedia = { videos: [], audios: [], blogs: [], comics: [], pictures: [], chats: [] }
+const initMedia: UserpageMediaOut = { videos: [], audios: [], blogs: [], comics: [], pictures: [], chats: [] }
 
 export default function UserpagePage(): React.JSX.Element {
   const router = useRouter()

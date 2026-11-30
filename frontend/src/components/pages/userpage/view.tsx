@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Advertise } from 'types/internal/advertise'
-import { Channel, SubscribeOut } from 'types/internal/channel'
+import { ChannelOut, SubscribeOut } from 'types/internal/channel'
 import { Search } from 'types/internal/media/output'
 import { Playlist } from 'types/internal/playlist'
 import { Series } from 'types/internal/series'
 import { FollowOut } from 'types/internal/user'
-import { UserpageMedia, UserpageOut } from 'types/internal/userpage'
+import { UserpageMediaOut, UserpageOut } from 'types/internal/userpage'
 import { MediaType, UserpageTab } from 'utils/constants/enum'
 import { mediaCount } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
@@ -40,7 +40,7 @@ interface Props {
   userpage: UserpageOut
   ulid: string
   channelUlid: string
-  media: UserpageMedia
+  media: UserpageMediaOut
   series: Series[]
   playlists: Playlist[]
   advertises: Advertise[]
@@ -58,7 +58,7 @@ export default function Userpage(props: Props): React.JSX.Element {
   const [isDescriptionView, setIsDescriptionView] = useState<boolean>(false)
   const [isFollow, setIsFollow] = useState<boolean>(userpage.isFollow)
   const [followerCount, setFollowerCount] = useState<number>(userpage.followerCount)
-  const [userChannels, setUserChannels] = useState<Channel[]>(channels)
+  const [userChannels, setUserChannels] = useState<ChannelOut[]>(channels)
   const [subscribeChannelUlids, setSubscribeChannelUlids] = useState<string[]>(userpage.subscribeChannelUlids)
 
   const isSelf = user.isActive && user.nickname === nickname

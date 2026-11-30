@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next'
-import { FollowUser } from 'types/internal/user'
+import { FollowUserOut } from 'types/internal/user'
 import ProfileCard from 'components/widgets/Card/Profile'
 
 interface Props {
-  item: FollowUser
+  item: FollowUserOut
 }
 
 export default function FollowCard(props: Props): React.JSX.Element {

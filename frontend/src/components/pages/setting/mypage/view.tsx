@@ -1,6 +1,6 @@
 import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Channel } from 'types/internal/channel'
+import { ChannelOut } from 'types/internal/channel'
 import { UserMypageOut } from 'types/internal/user'
 import cx from 'utils/functions/cx'
 import { useRouter } from 'components/hooks/useRouter'
@@ -17,7 +17,7 @@ import MembershipSetting from './MembershipSetting'
 import style from '../Setting.module.scss'
 
 interface Props {
-  channels: Channel[]
+  channels: ChannelOut[]
   mypage: UserMypageOut
 }
 

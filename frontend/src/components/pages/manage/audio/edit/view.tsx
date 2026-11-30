@@ -1,8 +1,8 @@
 import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
-import { Category } from 'types/internal/category'
-import { Channel } from 'types/internal/channel'
+import { CategoryOut } from 'types/internal/category'
+import { ChannelOut } from 'types/internal/channel'
 import { AudioUpdateIn } from 'types/internal/media/input'
 import { AudioOut } from 'types/internal/media/output'
 import { PaymentSellerOut } from 'types/internal/payment'
@@ -32,8 +32,8 @@ import HiresSale from '../HiresSale'
 import LyricEditor from '../LyricEditor'
 
 interface Props {
-  channels: Channel[]
-  categories: Category[]
+  channels: ChannelOut[]
+  categories: CategoryOut[]
   seller: PaymentSellerOut
   data: AudioOut
 }

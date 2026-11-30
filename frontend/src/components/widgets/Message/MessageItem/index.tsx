@@ -1,6 +1,6 @@
 import { useRef, useState, AnimationEvent, TouchEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MentionUser, Message, MessagePollCreateIn, MessageReply } from 'types/internal/message'
+import { MentionUser, MessageOut, MessagePollCreateIn, MessageReply } from 'types/internal/message'
 import { ReactionEmoji } from 'utils/constants/enum'
 import { reactionEmojiMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
@@ -31,12 +31,12 @@ const POPUP_HEIGHT = 120
 const LONG_PRESS_MS = 500
 
 interface Props {
-  message: Message | MessageReply
+  message: MessageOut | MessageReply
   mentionUsers: MentionUser[]
   isFocus?: boolean
   isTop?: boolean
   isDisabled?: boolean
-  onThread?: (message: Message) => void
+  onThread?: (message: MessageOut) => void
   onEdit?: (ulid: string, text: string) => void
   onDelete?: (ulid: string) => void | Promise<void>
   onReaction?: (ulid: string, emoji: ReactionEmoji) => void

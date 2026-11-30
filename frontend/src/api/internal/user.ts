@@ -3,8 +3,8 @@ import { ApiOut, apiOut } from 'lib/error'
 import { AdvertiseList } from 'types/internal/advertise'
 import { ErrorOut } from 'types/internal/common'
 import { SearchParams } from 'types/internal/media/output'
-import { FollowIn, FollowOut, FollowUser, LikeCommentIn, LikeMediaIn, LikeOut, NotificationOut, SearchTagIn, SearchTagOut, UserOut } from 'types/internal/user'
-import { UserpageMedia, UserpageOut } from 'types/internal/userpage'
+import { FollowIn, FollowOut, FollowUserOut, LikeCommentIn, LikeMediaIn, LikeOut, NotificationOut, SearchTagIn, SearchTagOut, UserOut } from 'types/internal/user'
+import { UserpageMediaOut, UserpageOut } from 'types/internal/userpage'
 import {
   apiFollowees,
   apiFollowers,
@@ -35,7 +35,7 @@ export const postUserpageRead = async (ulid: string): Promise<ApiOut<void>> => {
   return await apiOut(apiClient('json').post(apiUserpageRead(ulid)))
 }
 
-export const getUserpageMedia = async (ulid: string, channelUlid: string, params: SearchParams): Promise<ApiOut<UserpageMedia>> => {
+export const getUserpageMedia = async (ulid: string, channelUlid: string, params: SearchParams): Promise<ApiOut<UserpageMediaOut>> => {
   return await apiOut(apiClient('json').get(apiUserpageMedia(ulid, channelUlid), { params }))
 }
 
@@ -51,11 +51,11 @@ export const putSearchTag = async (tags: SearchTagIn[]): Promise<ApiOut<ErrorOut
   return await apiOut(apiClient('json').put(apiSearchTag, camelSnake(tags)))
 }
 
-export const getFollowees = async (params: SearchParams): Promise<ApiOut<FollowUser[]>> => {
+export const getFollowees = async (params: SearchParams): Promise<ApiOut<FollowUserOut[]>> => {
   return await apiOut(apiClient('json').get(apiFollowees, { params }))
 }
 
-export const getFollowers = async (params: SearchParams): Promise<ApiOut<FollowUser[]>> => {
+export const getFollowers = async (params: SearchParams): Promise<ApiOut<FollowUserOut[]>> => {
   return await apiOut(apiClient('json').get(apiFollowers, { params }))
 }
 

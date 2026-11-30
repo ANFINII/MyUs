@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent } from 'react'
 import { API_URL } from 'lib/config'
-import { Message, MessagePoll, MessageReaction, MessageReply } from 'types/internal/message'
+import { MessageOut, MessagePollOut, MessageReactionOut, MessageReply } from 'types/internal/message'
 import { WsCommand } from 'utils/constants/enum'
 import { snakeCamel } from 'utils/functions/convert'
 
@@ -8,21 +8,21 @@ const RECONNECT_BASE_MS = 1000
 const RECONNECT_MAX_MS = 30000
 
 type ChatEvent =
-  | { command: WsCommand.CreateMessage; message: Omit<Message, 'replyCount' | 'replyAuthors'> }
+  | { command: WsCommand.CreateMessage; message: Omit<MessageOut, 'replyCount' | 'replyAuthors'> }
   | { command: WsCommand.CreateReplyMessage; message: Omit<MessageReply, 'replyCount' | 'replyAuthors'> }
   | { command: WsCommand.UpdateMessage; message: { ulid: string; text: string } }
   | { command: WsCommand.DeleteMessage; message: { ulid: string } }
-  | { command: WsCommand.ToggleReaction; message: MessageReaction & { ulid: string; userUlid: string } }
-  | { command: WsCommand.UpdatePoll; message: { ulid: string; userUlid: string; votedOptionUlids: string[]; poll: MessagePoll } }
+  | { command: WsCommand.ToggleReaction; message: MessageReactionOut & { ulid: string; userUlid: string } }
+  | { command: WsCommand.UpdatePoll; message: { ulid: string; userUlid: string; votedOptionUlids: string[]; poll: MessagePollOut } }
 
 interface Props {
   ulid: string | undefined
-  onCreateMessage: (message: Message) => void
+  onCreateMessage: (message: MessageOut) => void
   onCreateReply: (reply: MessageReply) => void
   onUpdateMessage: (ulid: string, text: string) => void
   onDeleteMessage: (ulid: string) => void
-  onToggleReaction: (ulid: string, userUlid: string, reaction: MessageReaction) => void
-  onUpdatePoll: (ulid: string, userUlid: string, votedOptionUlids: string[], poll: MessagePoll) => void
+  onToggleReaction: (ulid: string, userUlid: string, reaction: MessageReactionOut) => void
+  onUpdatePoll: (ulid: string, userUlid: string, votedOptionUlids: string[], poll: MessagePollOut) => void
   scrollToBottom: () => void
 }
 

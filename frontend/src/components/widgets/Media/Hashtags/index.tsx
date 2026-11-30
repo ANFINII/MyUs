@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Hashtag } from 'types/internal/hashtag'
+import { HashtagOut } from 'types/internal/hashtag'
 import { getHashtags } from 'api/internal/hashtag'
 import { MediaPath } from 'utils/constants/enum'
 import { useRouter } from 'components/hooks/useRouter'
@@ -11,11 +11,11 @@ import HashtagsEdit from './Edit'
 import style from './Hashtags.module.scss'
 
 interface Props {
-  hashtags: Hashtag[]
+  hashtags: HashtagOut[]
   mediaPath: MediaPath
   mediaUlid?: string
   isOwner?: boolean
-  onUpdate?: (hashtags: Hashtag[]) => void
+  onUpdate?: (hashtags: HashtagOut[]) => void
 }
 
 export default function Hashtags(props: Props): React.JSX.Element {
@@ -26,7 +26,7 @@ export default function Hashtags(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const [isEdit, setIsEdit] = useState<boolean>(false)
   const [isMasterLoading, setIsMasterLoading] = useState<boolean>(false)
-  const [master, setMaster] = useState<Hashtag[]>([])
+  const [master, setMaster] = useState<HashtagOut[]>([])
 
   const canEdit = isOwner && mediaUlid !== undefined
 
@@ -48,7 +48,7 @@ export default function Hashtags(props: Props): React.JSX.Element {
 
   const handleCancel = () => setIsEdit(false)
 
-  const handleSave = (saved: Hashtag[]) => {
+  const handleSave = (saved: HashtagOut[]) => {
     onUpdate?.(saved)
     setIsEdit(false)
   }

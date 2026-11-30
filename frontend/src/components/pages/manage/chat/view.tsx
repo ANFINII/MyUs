@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { queryKeys } from 'lib/query/keys'
-import { Channel } from 'types/internal/channel'
+import { ChannelOut } from 'types/internal/channel'
 import { ChatOut, ChatListOut } from 'types/internal/media/output'
 import { deleteManageChats } from 'api/internal/manage/delete'
 import { toDate } from 'utils/functions/datetime'
@@ -10,7 +10,7 @@ import style from '../Media.module.scss'
 import ManageMediaList from '../_container/MediaList'
 
 interface Props {
-  channels: Channel[]
+  channels: ChannelOut[]
   data: ChatListOut
   page: number
 }

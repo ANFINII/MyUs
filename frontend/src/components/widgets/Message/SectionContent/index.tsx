@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { SubscribeOut } from 'types/internal/channel'
-import { Hashtag } from 'types/internal/hashtag'
+import { HashtagOut } from 'types/internal/hashtag'
 import { ChatOut, ChatDetailOut, MediaSeries } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
@@ -33,7 +33,7 @@ interface Props {
   isOwner: boolean
   onLike: () => void
   onSubscribe: (data: SubscribeOut) => void
-  onHashtags: (hashtags: Hashtag[]) => void
+  onHashtags: (hashtags: HashtagOut[]) => void
   onContentExpand: () => void
   onClose: () => void
 }

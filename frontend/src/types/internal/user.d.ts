@@ -12,14 +12,14 @@ export interface UserOut {
   isAiConnected: boolean
 }
 
-export interface Author {
+export interface AuthorOut {
   avatar: string
   ulid: string
   nickname: string
   followerCount: number
 }
 
-export interface NotificationUser {
+export interface NotificationUserOut {
   avatar: string
   ulid: string
   nickname: string
@@ -81,7 +81,7 @@ export interface UserMypageIn {
   bio: string
 }
 
-export interface FollowUser {
+export interface FollowUserOut {
   avatar: string
   ulid: string
   nickname: string
@@ -137,8 +137,8 @@ export interface NotificationContentOut {
 
 export interface NotificationItemOut {
   ulid: string
-  sender: NotificationUser
-  receiver: NotificationUser
+  sender: NotificationUserOut
+  receiver: NotificationUserOut
   typeNo: number
   typeName: NotificationType
   objectType: NotificationObjectType

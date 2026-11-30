@@ -1,6 +1,6 @@
 import { MouseEvent, RefCallback } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MentionUser, Message, MessagePollCreateIn, MessageReply } from 'types/internal/message'
+import { MentionUser, MessageOut, MessagePollCreateIn, MessageReply } from 'types/internal/message'
 import { ReactionEmoji } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import ButtonClose from 'components/parts/Button/Close'
@@ -12,7 +12,7 @@ import ChatEditor from '../ChatEditor'
 import MessageItem from '../MessageItem'
 
 interface Props {
-  selectedMessage: Message | null
+  selectedMessage: MessageOut | null
   replies: MessageReply[]
   focusUlid: string
   reply: string

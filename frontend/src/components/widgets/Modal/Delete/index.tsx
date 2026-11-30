@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Author } from 'types/internal/user'
+import { AuthorOut } from 'types/internal/user'
 import { messageText, removeMessageLinks } from 'utils/functions/media/chat'
 import { sanitizeHtml } from 'utils/functions/sanitize'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -15,7 +15,7 @@ interface Props {
   title: string
   content: string
   item?: {
-    author: Author
+    author: AuthorOut
     createdAt: Date
     text: string
   }

@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next'
-import { Channel } from 'types/internal/channel'
+import { ChannelOut } from 'types/internal/channel'
 import ProfileCard from 'components/widgets/Card/Profile'
 
 interface Props {
-  item: Channel
+  item: ChannelOut
 }
 
 export default function ChannelCard(props: Props): React.JSX.Element {
