@@ -1,6 +1,7 @@
 from datetime import datetime
 from pydantic import BaseModel
 from myus.utils.enum.i18n import Currency, Locale
+from myus.utils.enum.payment import LedgerEntryType, PaymentType
 
 
 class PaymentCheckoutIn(BaseModel):
@@ -65,6 +66,16 @@ class PaymentSellerOut(BaseModel):
     is_registered: bool
     is_enabled: bool
     currency: Currency
+
+
+class PaymentSaleOut(BaseModel):
+    entry_type: LedgerEntryType
+    payment_type: PaymentType
+    currency: Currency
+    amount: int
+    fee: int
+    earning: int
+    occurred_at: datetime
 
 
 class PaymentWebhookOut(BaseModel):

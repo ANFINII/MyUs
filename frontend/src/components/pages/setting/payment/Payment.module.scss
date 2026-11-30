@@ -75,6 +75,13 @@
       flex-shrink: 0;
     }
 
+    .sales_actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
     @media screen and (max-width: 760px) {
       flex-direction: column;
       align-items: flex-start;

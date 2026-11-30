@@ -17,8 +17,12 @@ class LedgerEntryRepository(LedgerEntryInterface):
         q_list: list[Q] = []
         if filter.transaction_id != 0:
             q_list.append(Q(transaction_id=filter.transaction_id))
+        if filter.seller_id != 0:
+            q_list.append(Q(transaction__seller_id=filter.seller_id))
         if len(filter.external_ids) > 0:
             q_list.append(Q(external_id__in=filter.external_ids))
+        if len(filter.entry_types) > 0:
+            q_list.append(Q(entry_type__in=filter.entry_types))
         if filter.occurred_from is not None:
             q_list.append(Q(occurred_at__gte=filter.occurred_from))
         if filter.occurred_to is not None:

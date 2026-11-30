@@ -9,6 +9,16 @@ export const downloadUrl = (url: string): void => {
   link.click()
 }
 
+export const downloadCsv = (filename: string, rows: string[][]): void => {
+  const text = rows.map((row) => row.map((cell) => `"${cell.replaceAll('"', '""')}"`).join(',')).join('\r\n')
+  const url = URL.createObjectURL(new Blob(['\uFEFF' + text], { type: 'text/csv' }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = filename
+  link.click()
+  URL.revokeObjectURL(url)
+}
+
 export const videoDuration = (file: File): Promise<number> =>
   new Promise((resolve) => {
     const url = URL.createObjectURL(file)

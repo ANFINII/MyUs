@@ -4,7 +4,7 @@ from ninja import Query, Router
 from django.http import HttpRequest
 from myus.domain.payment.provider.data import CancelFailedData, CancelSuccessData, CheckoutCreatedData, CheckoutFailedData, PaymentMethodSessionCreatedData, PaymentMethodSessionFailedData, PlanChangeFailedData, PlanChangeSuccessData, RefundFailedData, RefundSuccessData, RevokeFailedData, RevokeSuccessData, SellerOnboardCreatedData, SellerOnboardFailedData, WebhookVerifiedData, WebhookVerifyFailedData
 from myus.usecase.manage.advertise.core import get_manage_ad_price
-from myus.usecase.payment.core import cancel_ad, cancel_membership, cancel_subscription, change_plan, create_ad_checkout, create_checkout, create_membership_checkout, create_payment_method_session, create_product_checkout, delete_membership, get_membership, get_plan_prices, get_seller, get_subscription, onboard_seller, receive_payment_event, revoke_cancellation, save_membership, verify_webhook
+from myus.usecase.payment.core import cancel_ad, cancel_membership, cancel_subscription, change_plan, create_ad_checkout, create_checkout, create_membership_checkout, create_payment_method_session, create_product_checkout, delete_membership, get_membership, get_plan_prices, get_sales, get_seller, get_subscription, onboard_seller, receive_payment_event, revoke_cancellation, save_membership, verify_webhook
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.advertise import AdFormat
@@ -13,7 +13,7 @@ from myus.utils.enum.payment import PaymentProvider, RefundError, SubscriptionSt
 from .auth import auth_check
 from .schema.advertise import AdvertisePriceOut
 from .schema.common import ErrorOut, ErrorType
-from .schema.payment import MoneyOut, PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentAdvertiseCheckoutIn, PaymentCancelOut, PaymentChangeIn, PaymentCheckoutIn, PaymentCheckoutOut, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipIn, PaymentMembershipOut, PaymentMethodIn, PaymentMethodOut, PaymentPlanOut, PaymentProductCheckoutIn, PaymentSellerOnboardIn, PaymentSellerOnboardOut, PaymentSellerOut, PaymentSubscriptionOut, PaymentWebhookOut
+from .schema.payment import MoneyOut, PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentAdvertiseCheckoutIn, PaymentCancelOut, PaymentChangeIn, PaymentCheckoutIn, PaymentCheckoutOut, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipIn, PaymentMembershipOut, PaymentMethodIn, PaymentMethodOut, PaymentPlanOut, PaymentProductCheckoutIn, PaymentSellerOnboardIn, PaymentSellerOnboardOut, PaymentSellerOut, PaymentSaleOut, PaymentSubscriptionOut, PaymentWebhookOut
 
 
 class PaymentAPI:
@@ -573,6 +573,26 @@ class PaymentAPI:
 
         seller = seller_ret.ok_value
         return 200, PaymentSellerOut(is_available=seller.is_available, is_registered=seller.is_registered, is_enabled=seller.is_enabled, currency=seller.currency)
+
+    @staticmethod
+    @router.get("/seller/sales", response={200: list[PaymentSaleOut], 400: ErrorOut, 500: ErrorOut})
+    def sales(request: HttpRequest, year: int):
+        log.info("request", year=year)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ret = get_sales(user_id, year)
+        if ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        sales = ret.ok_value
+        return 200, [PaymentSaleOut(entry_type=s.entry_type, payment_type=s.payment_type, currency=s.currency, amount=s.amount, fee=s.fee, earning=s.earning, occurred_at=s.occurred_at) for s in sales]
 
     @staticmethod
     @router.post("/seller/onboard", response={200: PaymentSellerOnboardOut, 400: ErrorOut, 500: ErrorOut})
