@@ -285,7 +285,7 @@ flowchart LR
 2026-11-19 に次のところまで済ませた。
 
 - AWS の組織は 3 つのアカウントでできている。サービスを置くのは `MyUs`。`MyUs Management Account` は組織と請求、`MyUs Identity Delegated Admin` は Identity Center を持つ
-- Identity Center はアカウントへの割り当てを管理できない形で作られたので、手元からは `MyUs` の IAM ユーザー `terraform` のアクセスキーで入る。プロファイルは `myus-prod`。キーは `~/.aws/credentials` にあり、作り直すときはキーの説明 `Mac terraform myus-prod` を目印にする
+- Identity Center はアカウントへの割り当てを管理できない形で作られたので、手元からは `MyUs` の IAM ユーザー `terraform` のアクセスキーで、MFA を使ってロール `myus-prod-admin` に入る。手順は infrastructure.md の「手元から AWS に入る」。キーは `~/.aws/credentials` の `[myus-terraform]` にあり、作り直すときはキーの説明 `Mac terraform myus-prod` を目印にする
 - 管理用のアカウントにある組織の SCP は、アカウントを作ったときに使えるリージョンを `ap-southeast-2`・`us-east-1`・`us-west-2` に絞っていた。`RegionFloor` に `ap-northeast-1` を、`UsEast1Partitional` に `cloudwatch:*`・`sns:*` を手で足した。東京で急に権限のエラーが出たら、AWS に戻されていないかをまずここで見る
 - state 用の S3 バケット `terraform-myus-prod` を作り、バージョニングと公開の遮断を有効にした
 - `prod/general/iam-role` と `prod/general/cost` を手元から apply した。予算の通知先は運営用の Gmail
