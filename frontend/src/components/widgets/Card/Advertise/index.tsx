@@ -1,4 +1,4 @@
-import { Advertise } from 'types/internal/advertise'
+import { AdvertiseOut } from 'types/internal/advertise'
 import { postAdRead } from 'api/internal/advertise'
 import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
@@ -10,7 +10,7 @@ import VStack from 'components/parts/Stack/Vertical'
 import style from './Advertise.module.scss'
 
 interface Props {
-  item: Advertise
+  item: AdvertiseOut
   name?: string
   label?: string
 }

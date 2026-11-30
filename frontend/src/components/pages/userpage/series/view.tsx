@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { SeriesDetail } from 'types/internal/series'
+import { SeriesDetailOut } from 'types/internal/series'
 import { UserpageTab } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
@@ -16,7 +16,7 @@ import Empty from 'components/widgets/Status/Empty'
 import style from '../Collection.module.scss'
 
 interface Props {
-  data: SeriesDetail
+  data: SeriesDetailOut
 }
 
 export default function UserpageSeries(props: Props): React.JSX.Element {

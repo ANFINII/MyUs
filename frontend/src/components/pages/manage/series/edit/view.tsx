@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
-import { SeriesDetail, SeriesItem } from 'types/internal/series'
+import { SeriesDetailOut, SeriesItemOut } from 'types/internal/series'
 import { putManageSeries } from 'api/internal/manage/series'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
@@ -23,7 +23,7 @@ import Empty from 'components/widgets/Status/Empty'
 import style from './Edit.module.scss'
 
 interface Props {
-  data: SeriesDetail
+  data: SeriesDetailOut
 }
 
 export default function ManageSeriesEdit(props: Props): React.JSX.Element {
@@ -37,8 +37,8 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
   const [title, setTitle] = useState<string>(data.title)
   const [search, setSearch] = useState<string>('')
   const [selectedUlid, setSelectedUlid] = useState<string>('')
-  const [items, setItems] = useState<SeriesItem[]>(data.items)
-  const [candidates, setCandidates] = useState<SeriesItem[]>(data.candidates)
+  const [items, setItems] = useState<SeriesItemOut[]>(data.items)
+  const [candidates, setCandidates] = useState<SeriesItemOut[]>(data.candidates)
   const { dragIndex, dragOverIndex, dragItem } = useDragSort(items, setItems)
 
   const mediaTypeOptions = [{ label: data.mediaType, value: data.mediaType }]

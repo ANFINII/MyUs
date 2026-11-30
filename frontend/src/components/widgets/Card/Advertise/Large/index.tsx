@@ -1,6 +1,6 @@
 import { Suspense, lazy } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Advertise } from 'types/internal/advertise'
+import { AdvertiseOut } from 'types/internal/advertise'
 import { postAdRead } from 'api/internal/advertise'
 import cx from 'utils/functions/cx'
 import { isHttpsUrl } from 'utils/functions/validation'
@@ -12,7 +12,7 @@ import style from './Large.module.scss'
 const VideoPlayer = lazy(() => import('components/widgets/Video'))
 
 interface Props {
-  item: Advertise
+  item: AdvertiseOut
   name: string
   label: string
   isOpen: boolean

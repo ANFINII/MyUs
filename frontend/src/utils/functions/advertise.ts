@@ -1,5 +1,5 @@
-import { Advertise, AdvertisePriceParams } from 'types/internal/advertise'
-import { Money } from 'types/internal/payment'
+import { AdvertiseOut, AdvertisePriceParams } from 'types/internal/advertise'
+import { MoneyOut } from 'types/internal/payment'
 import { regionList } from 'utils/constants/address'
 import { AdFormat, AdStatus, AdType } from 'utils/constants/enum'
 import { dateLocal, toDate } from 'utils/functions/datetime'
@@ -22,13 +22,13 @@ export const isAdVideoLong = (duration: number): boolean => {
   return duration <= 0 || duration > AD_VIDEO_MAX_SECONDS
 }
 
-export const isAdRunning = (advertise: Advertise): boolean => {
+export const isAdRunning = (advertise: AdvertiseOut): boolean => {
   if (advertise.status !== AdStatus.Active) return false
   if (!advertise.endsOn) return true
   return dateLocal(advertise.endsOn) >= dateLocal()
 }
 
-export const adRefund = (advertise: Advertise): Money | null => {
+export const adRefund = (advertise: AdvertiseOut): MoneyOut | null => {
   const { type, status, weeks, price, endsOn } = advertise
   if (type !== AdType.All || status !== AdStatus.Active || !endsOn || weeks === 0) return null
   const days = weeks * 7

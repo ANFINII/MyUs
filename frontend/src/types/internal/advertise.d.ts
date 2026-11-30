@@ -1,4 +1,4 @@
-import { Money } from 'types/internal/payment'
+import { MoneyOut } from 'types/internal/payment'
 import { AuthorOut } from 'types/internal/user'
 import { AdFormat, AdStatus, AdType, Region } from 'utils/constants/enum'
 
@@ -26,7 +26,7 @@ export interface AdvertiseUpdateIn {
   video?: File
 }
 
-export interface Advertise {
+export interface AdvertiseOut {
   ulid: string
   title: string
   url: string
@@ -36,7 +36,7 @@ export interface Advertise {
   type: AdType
   format: AdFormat
   status: AdStatus
-  price: Money
+  price: MoneyOut
   weeks: number
   impression: number
   viewCount: number
@@ -48,10 +48,10 @@ export interface Advertise {
   author: AuthorOut | null
 }
 
-export interface AdvertiseList {
+export interface AdvertiseListOut {
   total: number
   isAdvertise: boolean
-  items: Advertise[]
+  items: AdvertiseOut[]
 }
 
 export interface AdvertiseSearchParams {
@@ -66,8 +66,8 @@ export interface AdvertisePriceParams {
   regions: Region[]
 }
 
-export interface AdvertisePrice {
+export interface AdvertisePriceOut {
   rate: number
-  weekly: Money
-  price: Money
+  weekly: MoneyOut
+  price: MoneyOut
 }

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { HiresOut } from 'types/internal/media/output'
-import { Product } from 'types/internal/payment'
+import { ProductOut } from 'types/internal/payment'
 import { getHiresUrl } from 'api/internal/media/download'
 import { postPaymentProductCheckout } from 'api/internal/payment'
 import { FetchError } from 'utils/constants/enum'
@@ -22,7 +22,7 @@ import style from './HiresDownload.module.scss'
 interface Props {
   audioUlid: string
   hires: HiresOut
-  product: Product
+  product: ProductOut
   isPurchased: boolean
   className?: string
 }

@@ -1,6 +1,6 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { AdvertiseList } from 'types/internal/advertise'
+import { AdvertiseListOut } from 'types/internal/advertise'
 import { ErrorOut } from 'types/internal/common'
 import { SearchParams } from 'types/internal/media/output'
 import { FollowIn, FollowOut, FollowUserOut, LikeCommentIn, LikeMediaIn, LikeOut, NotificationOut, SearchTagIn, SearchTagOut, UserOut } from 'types/internal/user'
@@ -39,7 +39,7 @@ export const getUserpageMedia = async (ulid: string, channelUlid: string, params
   return await apiOut(apiClient('json').get(apiUserpageMedia(ulid, channelUlid), { params }))
 }
 
-export const getUserpageAds = async (ulid: string, params: SearchParams): Promise<ApiOut<AdvertiseList>> => {
+export const getUserpageAds = async (ulid: string, params: SearchParams): Promise<ApiOut<AdvertiseListOut>> => {
   return await apiOut(apiClient('json').get(apiUserpageAd(ulid), { params }))
 }
 

@@ -10,19 +10,19 @@ export interface RelationIn {
   parents: RelationParentIn[]
 }
 
-export interface RelationItem {
+export interface RelationItemOut {
   mediaType: MediaType
   ulid: string
   title: string
 }
 
-export interface Relation {
+export interface RelationOut {
   count: number
-  parents: RelationItem[]
+  parents: RelationItemOut[]
 }
 
-export interface RelationChildren {
+export interface RelationChildrenOut {
   isOwner: boolean
-  parent: RelationItem
+  parent: RelationItemOut
   children: HomeOut
 }

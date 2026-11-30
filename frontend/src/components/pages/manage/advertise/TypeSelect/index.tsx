@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Money } from 'types/internal/payment'
+import { MoneyOut } from 'types/internal/payment'
 import { AdType } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { formatPrice } from 'utils/functions/price'
@@ -7,7 +7,7 @@ import style from './TypeSelect.module.scss'
 
 interface Props {
   type: AdType
-  weekly?: Money
+  weekly?: MoneyOut
   isOneLimit?: boolean
   onChange?: (type: AdType) => void
 }

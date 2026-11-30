@@ -19,7 +19,7 @@ export interface PlaylistAudioIn {
   audioUlid: string
 }
 
-export interface Playlist {
+export interface PlaylistOut {
   ulid: string
   title: string
   description: string
@@ -30,8 +30,8 @@ export interface Playlist {
   audioUlids: string[]
 }
 
-export interface PlaylistList {
-  items: Playlist[]
+export interface PlaylistListOut {
+  items: PlaylistOut[]
 }
 
 export interface PlaylistDetailOut {

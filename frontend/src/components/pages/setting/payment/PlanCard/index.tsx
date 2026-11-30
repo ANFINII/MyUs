@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next'
-import { Money, Plan } from 'types/internal/payment'
+import { MoneyOut, Plan } from 'types/internal/payment'
 import cx from 'utils/functions/cx'
 import { formatPrice } from 'utils/functions/price'
 import style from './PlanCard.module.scss'
 
 interface Props {
   plan: Plan
-  price?: Money
+  price?: MoneyOut
   active: boolean
   current?: boolean
   onClick?: () => void

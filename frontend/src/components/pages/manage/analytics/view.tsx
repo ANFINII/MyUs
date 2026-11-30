@@ -1,6 +1,6 @@
 import { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { AnalyticsOut, AnalyticsParams, AnalyticsWork } from 'types/internal/analytics'
+import { AnalyticsOut, AnalyticsParams, AnalyticsWorkOut } from 'types/internal/analytics'
 import { AnalyticsPeriod, MediaType } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
 import { WATCH_MEDIA_TYPES } from 'utils/functions/common'
@@ -57,7 +57,7 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
   ]
 
   const works = data.works.map((work, i) => ({ ...work, rank: i + 1 }))
-  const columns: Column<AnalyticsWork & { rank: number }>[] = [
+  const columns: Column<AnalyticsWorkOut & { rank: number }>[] = [
     { key: 'rank', header: t('manage.analytics.rank'), className: style.rank, cell: (w) => w.rank },
     { key: 'thumbnail', header: t('manage.table.thumbnail'), className: style.thumbnail, cell: (w) => w.image && <ExImage src={w.image} width="96" height="54" /> },
     {

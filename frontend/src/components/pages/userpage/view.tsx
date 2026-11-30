@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Advertise } from 'types/internal/advertise'
+import { AdvertiseOut } from 'types/internal/advertise'
 import { ChannelOut, SubscribeOut } from 'types/internal/channel'
 import { Search } from 'types/internal/media/output'
-import { Playlist } from 'types/internal/playlist'
-import { Series } from 'types/internal/series'
+import { PlaylistOut } from 'types/internal/playlist'
+import { SeriesOut } from 'types/internal/series'
 import { FollowOut } from 'types/internal/user'
 import { UserpageMediaOut, UserpageOut } from 'types/internal/userpage'
 import { MediaType, UserpageTab } from 'utils/constants/enum'
@@ -41,9 +41,9 @@ interface Props {
   ulid: string
   channelUlid: string
   media: UserpageMediaOut
-  series: Series[]
-  playlists: Playlist[]
-  advertises: Advertise[]
+  series: SeriesOut[]
+  playlists: PlaylistOut[]
+  advertises: AdvertiseOut[]
 }
 
 export default function Userpage(props: Props): React.JSX.Element {

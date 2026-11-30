@@ -2,7 +2,7 @@ import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { isTranslationKey } from 'lib/i18n'
-import { Playlist } from 'types/internal/playlist'
+import { PlaylistOut } from 'types/internal/playlist'
 import { deletePlaylistAudio, getPlaylists, postPlaylist, postPlaylistAudio } from 'api/internal/playlist'
 import { FetchError } from 'utils/constants/enum'
 import { toDate } from 'utils/functions/datetime'
@@ -36,7 +36,7 @@ export default function PlaylistAdd(props: Props): React.JSX.Element {
   const [title, setTitle] = useState<string>('')
   const [error, setError] = useState<string>('')
   const [selectedUlid, setSelectedUlid] = useState<string>('')
-  const [playlists, setPlaylists] = useState<Playlist[]>([])
+  const [playlists, setPlaylists] = useState<PlaylistOut[]>([])
 
   const selected = playlists.find((p) => p.ulid === selectedUlid)
   const isAdded = selected?.audioUlids.includes(audioUlid) ?? false

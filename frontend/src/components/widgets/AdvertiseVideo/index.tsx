@@ -1,6 +1,6 @@
 import { MouseEvent, SyntheticEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Advertise } from 'types/internal/advertise'
+import { AdvertiseOut } from 'types/internal/advertise'
 import { postAdRead } from 'api/internal/advertise'
 import { isHttpsUrl } from 'utils/functions/validation'
 import style from './AdvertiseVideo.module.scss'
@@ -8,7 +8,7 @@ import style from './AdvertiseVideo.module.scss'
 const SKIP_SECONDS = 5
 
 interface Props {
-  item: Advertise
+  item: AdvertiseOut
   onEnd: () => void
 }
 
