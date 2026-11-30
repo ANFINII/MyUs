@@ -59,3 +59,4 @@ class AnalyticsMediaDTO:
     counted_to: date
     series: list[AnalyticsSeriesDTO]
     sources: list[AnalyticsSourceDTO]
+    retention: list[int]
