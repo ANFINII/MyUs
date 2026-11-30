@@ -14,6 +14,8 @@ class AnalyticsCountRepository(AnalyticsCountInterface):
         q_list: list[Q] = []
         if filter.owner_id != 0:
             q_list.append(Q(owner_id=filter.owner_id))
+        if filter.object_id != 0:
+            q_list.append(Q(object_id=filter.object_id))
         if len(filter.object_types) > 0:
             q_list.append(Q(object_type__in=filter.object_types))
         if len(filter.metrics) > 0:
