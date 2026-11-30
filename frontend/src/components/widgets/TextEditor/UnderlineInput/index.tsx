@@ -1,8 +1,8 @@
 import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import Select from 'components/parts/Select'
-import style from './UnderlineInput.module.scss'
 import ColorMenu, { COLORS } from '../ColorMenu'
+import style from '../Popup.module.scss'
 
 export interface UnderlineValues {
   lineStyle: string
@@ -34,7 +34,7 @@ export default function UnderlineInput(props: Props): React.JSX.Element {
   const handleSubmit = () => onSubmit({ lineStyle, lineColor })
 
   return (
-    <div className={style.underline}>
+    <div className={style.popup}>
       <span className={style.unit}>{t('textEditor.lineStyle')}</span>
       <Select value={lineStyle} options={lineStyleOptions} className={style.select} onChange={handleLineStyle} />
       <span className={style.unit}>{t('textEditor.lineColor')}</span>

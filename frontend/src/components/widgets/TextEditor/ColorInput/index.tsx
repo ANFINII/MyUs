@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import style from './ColorInput.module.scss'
 import ColorMenu, { COLORS } from '../ColorMenu'
+import style from '../Popup.module.scss'
 
 interface Props {
   onSubmit: (color: string) => void
@@ -18,7 +18,7 @@ export default function ColorInput(props: Props): React.JSX.Element {
   const handleSubmit = () => onSubmit(color)
 
   return (
-    <div className={style.color}>
+    <div className={style.popup}>
       <span className={style.unit}>{t('textEditor.color')}</span>
       <ColorMenu value={color} title={t('textEditor.color')} onChange={setColor} />
       <button type="button" className={style.submit} onClick={handleSubmit}>

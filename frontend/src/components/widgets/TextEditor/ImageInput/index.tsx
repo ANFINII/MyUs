@@ -1,7 +1,7 @@
 import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import Select from 'components/parts/Select'
-import style from './ImageInput.module.scss'
+import style from '../Popup.module.scss'
 
 const MIN_WIDTH = 50
 export const MAX_WIDTH = 1200
@@ -52,7 +52,7 @@ export default function ImageInput(props: Props): React.JSX.Element {
   }
 
   return (
-    <div className={style.image}>
+    <div className={style.popup}>
       <input
         type="number"
         min={MIN_WIDTH}
