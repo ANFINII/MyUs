@@ -203,14 +203,14 @@ class VideoAPI:
 
     @staticmethod
     @router.get("", response={200: VideoListOut, 500: ErrorOut})
-    def list(request: HttpRequest, search: str = "", limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
-        log.info("request", search=search, limit=limit, offset=offset)
+    def list(request: HttpRequest, search: str = "", sort: HomeSort = HomeSort.LATEST, limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
+        log.info("request", search=search, sort=sort, limit=limit, offset=offset)
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        videos_ret = get_videos(search, user_id=user_id, limit=limit, offset=offset)
+        videos_ret = get_videos(search, user_id=user_id, sort=sort, limit=limit, offset=offset)
         if videos_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -320,14 +320,14 @@ class AudioAPI:
 
     @staticmethod
     @router.get("", response={200: AudioListOut, 500: ErrorOut})
-    def list(request: HttpRequest, search: str = "", limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
-        log.info("request", search=search, limit=limit, offset=offset)
+    def list(request: HttpRequest, search: str = "", sort: HomeSort = HomeSort.LATEST, limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
+        log.info("request", search=search, sort=sort, limit=limit, offset=offset)
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        audios_ret = get_audios(search, user_id=user_id, limit=limit, offset=offset)
+        audios_ret = get_audios(search, user_id=user_id, sort=sort, limit=limit, offset=offset)
         if audios_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -469,14 +469,14 @@ class BlogAPI:
 
     @staticmethod
     @router.get("", response={200: BlogListOut, 500: ErrorOut})
-    def list(request: HttpRequest, search: str = "", limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
-        log.info("request", search=search, limit=limit, offset=offset)
+    def list(request: HttpRequest, search: str = "", sort: HomeSort = HomeSort.LATEST, limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
+        log.info("request", search=search, sort=sort, limit=limit, offset=offset)
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        blogs_ret = get_blogs(search, user_id=user_id, limit=limit, offset=offset)
+        blogs_ret = get_blogs(search, user_id=user_id, sort=sort, limit=limit, offset=offset)
         if blogs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -588,14 +588,14 @@ class ComicAPI:
 
     @staticmethod
     @router.get("", response={200: ComicListOut, 500: ErrorOut})
-    def list(request: HttpRequest, search: str = "", limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
-        log.info("request", search=search, limit=limit, offset=offset)
+    def list(request: HttpRequest, search: str = "", sort: HomeSort = HomeSort.LATEST, limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
+        log.info("request", search=search, sort=sort, limit=limit, offset=offset)
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        comics_ret = get_comics(search, user_id=user_id, limit=limit, offset=offset)
+        comics_ret = get_comics(search, user_id=user_id, sort=sort, limit=limit, offset=offset)
         if comics_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -706,14 +706,14 @@ class PictureAPI:
 
     @staticmethod
     @router.get("", response={200: PictureListOut, 500: ErrorOut})
-    def list(request: HttpRequest, search: str = "", limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
-        log.info("request", search=search, limit=limit, offset=offset)
+    def list(request: HttpRequest, search: str = "", sort: HomeSort = HomeSort.LATEST, limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
+        log.info("request", search=search, sort=sort, limit=limit, offset=offset)
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        pictures_ret = get_pictures(search, user_id=user_id, limit=limit, offset=offset)
+        pictures_ret = get_pictures(search, user_id=user_id, sort=sort, limit=limit, offset=offset)
         if pictures_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -853,14 +853,14 @@ class ChatAPI:
 
     @staticmethod
     @router.get("", response={200: ChatListOut, 500: ErrorOut})
-    def list(request: HttpRequest, search: str = "", limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
-        log.info("request", search=search, limit=limit, offset=offset)
+    def list(request: HttpRequest, search: str = "", sort: HomeSort = HomeSort.LATEST, limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
+        log.info("request", search=search, sort=sort, limit=limit, offset=offset)
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        chats_ret = get_chats(search, user_id=user_id, limit=limit, offset=offset)
+        chats_ret = get_chats(search, user_id=user_id, sort=sort, limit=limit, offset=offset)
         if chats_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 

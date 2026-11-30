@@ -4,6 +4,7 @@ import { MediaHome } from 'types/internal/media/output'
 import { HomeSort } from 'utils/constants/enum'
 
 export const PAGE_SIZE = 50
+export const MEDIA_SORTS = [HomeSort.Latest, HomeSort.Recommend]
 export const MEDIA_TITLE_MAX = 100
 
 export const searchPathname = (pathname: string): string => pathname.match(/^\/media\/[^/]+/)?.[0] ?? pathname
@@ -22,6 +23,11 @@ export const pageParams = (query: ParsedUrlQuery): { search?: string; limit: num
   const raw = typeof query.page === 'string' ? Number(query.page) : 1
   const page = Number.isInteger(raw) && raw > 0 ? raw : 1
   return { search, limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE, page }
+}
+
+export const mediaParams = (query: ParsedUrlQuery): { search?: string; sort: HomeSort; limit: number; offset: number; page: number } => {
+  const sort = MEDIA_SORTS.find((value) => value === query.sort) ?? HomeSort.Latest
+  return { ...pageParams(query), sort }
 }
 
 export const capitalize = (str: string): string => {

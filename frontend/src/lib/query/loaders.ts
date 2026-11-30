@@ -62,7 +62,7 @@ import {
 import { postMediaRead } from 'api/internal/media/read'
 import { MediaType } from 'utils/constants/enum'
 import { AD_PRICE_PARAMS } from 'utils/functions/advertise'
-import { capitalize, homeParams, pageParams, searchParams, selectChannelUlid } from 'utils/functions/common'
+import { capitalize, homeParams, mediaParams, pageParams, searchParams, selectChannelUlid } from 'utils/functions/common'
 
 export interface PageLoad<TParams> {
   queryClient: QueryClient
@@ -73,6 +73,11 @@ export interface PageLoad<TParams> {
 const listParams = (query: Record<string, string>) => {
   const { search, limit, offset } = pageParams(query)
   return { search, limit, offset }
+}
+
+const mediaListParams = (query: Record<string, string>) => {
+  const { search, sort, limit, offset } = mediaParams(query)
+  return { search, sort, limit, offset }
 }
 
 const manageListParams = async (queryClient: QueryClient, search: Record<string, string>) => {
@@ -94,12 +99,12 @@ export const passwordResetLoader = ({ queryClient, search }: PageLoad<object>) =
 export const withdrawalLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(userQuery())
 
 export const homeLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(homeQuery(homeParams(search)))
-export const videosLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(videosQuery(listParams(search)))
-export const audiosLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(audiosQuery(listParams(search)))
-export const blogsLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(blogsQuery(listParams(search)))
-export const comicsLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(comicsQuery(listParams(search)))
-export const picturesLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(picturesQuery(listParams(search)))
-export const chatsLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(chatsQuery(listParams(search)))
+export const videosLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(videosQuery(mediaListParams(search)))
+export const audiosLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(audiosQuery(mediaListParams(search)))
+export const blogsLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(blogsQuery(mediaListParams(search)))
+export const comicsLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(comicsQuery(mediaListParams(search)))
+export const picturesLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(picturesQuery(mediaListParams(search)))
+export const chatsLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(chatsQuery(mediaListParams(search)))
 
 export const videoLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
   postMediaRead({ ulid: params.ulid, mediaType: MediaType.Video })

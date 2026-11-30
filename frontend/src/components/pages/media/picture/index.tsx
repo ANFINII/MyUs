@@ -1,14 +1,14 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { picturesQuery } from 'lib/query/options'
-import { pageParams } from 'utils/functions/common'
+import { mediaParams } from 'utils/functions/common'
 import { useRouter } from 'components/hooks/useRouter'
 import Pictures from './view'
 
 export default function PicturesPage(): React.JSX.Element {
   const router = useRouter()
-  const { search, page, limit, offset } = pageParams(router.query)
-  const params = { search, limit, offset }
+  const { search, sort, page, limit, offset } = mediaParams(router.query)
+  const params = { search, sort, limit, offset }
   const { data } = useSuspenseQuery(picturesQuery(params))
 
-  return <Pictures data={data} page={page} />
+  return <Pictures data={data} sort={sort} page={page} />
 }
