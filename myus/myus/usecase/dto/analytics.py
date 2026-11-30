@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
 from myus.utils.enum.analytics import AnalyticsMetric
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.media import MediaType
@@ -36,3 +36,17 @@ class AnalyticsDTO:
     series: list[AnalyticsSeriesDTO]
     works: list[AnalyticsWorkDTO]
     earning: AnalyticsEarningDTO | None
+
+
+@dataclass(frozen=True, slots=True)
+class AnalyticsMediaDTO:
+    ulid: str
+    media_type: MediaType
+    title: str
+    image: str
+    view_count: int
+    like_count: int
+    published_at: datetime
+    counted_from: date
+    counted_to: date
+    series: list[AnalyticsSeriesDTO]

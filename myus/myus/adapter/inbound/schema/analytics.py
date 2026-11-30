@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime
 from pydantic import BaseModel
 from myus.utils.enum.analytics import AnalyticsMetric
 from myus.utils.enum.i18n import Currency
@@ -32,3 +32,16 @@ class AnalyticsOut(BaseModel):
     series: list[AnalyticsSeriesOut]
     works: list[AnalyticsWorkOut]
     earning: AnalyticsEarningOut | None
+
+
+class AnalyticsMediaOut(BaseModel):
+    ulid: str
+    media_type: MediaType
+    title: str
+    image: str
+    view_count: int
+    like_count: int
+    published_at: datetime
+    counted_from: date
+    counted_to: date
+    series: list[AnalyticsSeriesOut]

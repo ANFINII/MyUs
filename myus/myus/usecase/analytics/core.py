@@ -1,7 +1,9 @@
 from datetime import date, datetime, time, timedelta
 from django.utils.timezone import localdate, make_aware
+from myus.domain.analytics.data import AnalyticsDayTotalData
 from myus.domain.analytics.interface import ANALYTICS_WORK_LIMIT, AnalyticsCountInterface, FilterOption, PageOption
 from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
+from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.payment.plan import get_plan
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
@@ -11,7 +13,7 @@ from myus.utils.enum.i18n import Currency
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.payment import LedgerEntryType
 from myus.utils.functions.common import create_url
-from ..dto.analytics import AnalyticsSeriesDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsDTO
+from ..dto.analytics import AnalyticsSeriesDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
 from ..media._convert import get_media_repository
 from ..payment._convert import get_payment_seller_data
 from ..series._convert import MediaDataType, media_image
@@ -20,19 +22,9 @@ from ..user.core import get_user_data
 
 @Result.shield_exception()
 def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType | None) -> Result[AnalyticsDTO, AccessError]:
-    user_ret = get_user_data(user_id=user_id)
-    if user_ret.is_err:
-        return Result.err(user_ret.err_value)
-
-    user = user_ret.ok_value
-    if user is None:
-        log.error("not found", user_id=user_id)
-        return Result.err(NotFoundError("error.userNotFound"))
-
-    plan = get_plan(user.user_plan.plan)
-    if plan is None or not plan.is_analytics:
-        log.info("plan required", user_id=user_id)
-        return Result.err(ForbiddenError("error.analyticsPlanRequired"))
+    plan_ret = check_analytics_plan_data(user_id)
+    if plan_ret.is_err:
+        return Result.err(plan_ret.err_value)
 
     counted_to = localdate()
     counted_from = counted_to - timedelta(days=period.value - 1)
@@ -45,19 +37,7 @@ def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType |
         return Result.err(totals_ret.err_value)
 
     totals = totals_ret.ok_value
-    series: list[AnalyticsSeriesDTO] = []
-    for metric in AnalyticsMetric:
-        counts = [0] * period.value
-        previous_total = 0
-        for total in totals:
-            if total.metric != metric:
-                continue
-            if total.counted_on >= counted_from:
-                counts[(total.counted_on - counted_from).days] += total.count
-            else:
-                previous_total += total.count
-        series.append(AnalyticsSeriesDTO(metric=metric, previous_total=previous_total, counts=counts))
-
+    series = convert_analytics_series(totals, counted_from, period)
     works_ret = get_analytics_works_data(user_id, media_types, counted_from, counted_to)
     if works_ret.is_err:
         return Result.err(works_ret.err_value)
@@ -77,6 +57,87 @@ def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType |
 
     earning = earning_ret.ok_value
     return Result.ok(AnalyticsDTO(counted_from=counted_from, counted_to=counted_to, series=series, works=works, earning=earning))
+
+
+@Result.shield_exception()
+def get_media_analytics(user_id: int, media_type: MediaType, ulid: str, period: AnalyticsPeriod) -> Result[AnalyticsMediaDTO, AccessError]:
+    plan_ret = check_analytics_plan_data(user_id)
+    if plan_ret.is_err:
+        return Result.err(plan_ret.err_value)
+
+    media_repo = get_media_repository(media_type)
+    ids_ret = media_repo.get_ids(MediaFilterOption(ulid=ulid), MediaSortOption(), MediaPageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    medias_ret = media_repo.bulk_get(ids)
+    if medias_ret.is_err:
+        return Result.err(medias_ret.err_value)
+
+    medias = medias_ret.ok_value
+    if len(medias) == 0:
+        log.info("not found", media_type=media_type.value, ulid=ulid)
+        return Result.err(NotFoundError("error.mediaNotFound"))
+
+    media = medias[0]
+    if media.channel.owner.id != user_id:
+        log.warning("owner mismatch", media_type=media_type.value, ulid=ulid, user_id=user_id)
+        return Result.err(ForbiddenError("error.forbidden"))
+
+    counted_to = localdate()
+    counted_from = counted_to - timedelta(days=period.value - 1)
+    previous_from = counted_from - timedelta(days=period.value)
+    repo = injector.get(AnalyticsCountInterface)
+    totals_ret = repo.sum_by_day(FilterOption(owner_id=user_id, object_id=media.id, object_types=[AnalyticsObjectType(media_type.value)], counted_from=previous_from, counted_to=counted_to))
+    if totals_ret.is_err:
+        return Result.err(totals_ret.err_value)
+
+    totals = totals_ret.ok_value
+    return Result.ok(AnalyticsMediaDTO(
+        ulid=media.ulid,
+        media_type=media_type,
+        title=media.title,
+        image=create_url(media_image(media)),
+        view_count=media.view_count,
+        like_count=media.like_count,
+        published_at=media.published_at,
+        counted_from=counted_from,
+        counted_to=counted_to,
+        series=convert_analytics_series(totals, counted_from, period),
+    ))
+
+
+@Result.shield_exception()
+def check_analytics_plan_data(user_id: int) -> Result[None, AccessError]:
+    user_ret = get_user_data(user_id=user_id)
+    if user_ret.is_err:
+        return Result.err(user_ret.err_value)
+
+    user = user_ret.ok_value
+    plan = get_plan(user.user_plan.plan) if user is not None else None
+    if plan is None or not plan.is_analytics:
+        log.info("plan required", user_id=user_id)
+        return Result.err(ForbiddenError("error.analyticsPlanRequired"))
+
+    return Result.ok(None)
+
+
+def convert_analytics_series(totals: list[AnalyticsDayTotalData], counted_from: date, period: AnalyticsPeriod) -> list[AnalyticsSeriesDTO]:
+    series: list[AnalyticsSeriesDTO] = []
+    for metric in AnalyticsMetric:
+        counts = [0] * period.value
+        previous_total = 0
+        for total in totals:
+            if total.metric != metric:
+                continue
+            if total.counted_on >= counted_from:
+                counts[(total.counted_on - counted_from).days] += total.count
+            else:
+                previous_total += total.count
+        series.append(AnalyticsSeriesDTO(metric=metric, previous_total=previous_total, counts=counts))
+
+    return series
 
 
 @Result.shield_exception()

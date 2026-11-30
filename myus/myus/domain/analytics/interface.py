@@ -17,6 +17,7 @@ class SortType(Enum):
 @dataclass(frozen=True, slots=True)
 class FilterOption:
     owner_id: int = 0
+    object_id: int = 0
     object_types: list[AnalyticsObjectType] = field(default_factory=list)
     metrics: list[AnalyticsMetric] = field(default_factory=list)
     counted_from: date | None = None
