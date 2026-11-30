@@ -115,7 +115,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const handleTimeUpdate = (e: SyntheticEvent<HTMLVideoElement>) => {
     const media = e.currentTarget
     const current = media.currentTime
-    handleWatchTimeUpdate()
+    handleWatchTimeUpdate(current, media.duration)
     if (resumeTime > 0 && current >= resumeTime) setResumeTime(0)
     if (renderBreak && current >= nextBreakRef.current && current < media.duration - AD_BREAK_END_SECONDS) {
       nextBreakRef.current = (Math.floor(current / AD_BREAK_SECONDS) + 1) * AD_BREAK_SECONDS

@@ -1,6 +1,7 @@
 from datetime import date, datetime
 from typing import Annotated
 from pydantic import BaseModel, Field
+from myus.domain.analytics.interface import RETENTION_POSITIONS
 from myus.utils.enum.analytics import AnalyticsSource
 from myus.utils.enum.media import MediaType
 from ..common import Title
@@ -183,4 +184,5 @@ class MediaReadIn(BaseModel):
 class MediaWatchIn(BaseModel):
     ulid: str
     media_type: MediaType
-    seconds: Annotated[int, Field(ge=1, le=60)]
+    seconds: Annotated[int, Field(ge=0, le=60)]
+    positions: Annotated[list[Annotated[int, Field(ge=0, lt=RETENTION_POSITIONS)]], Field(max_length=RETENTION_POSITIONS)]

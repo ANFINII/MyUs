@@ -11,6 +11,7 @@ def convert_data(obj: AnalyticsCount) -> AnalyticsCountData:
         object_type=AnalyticsObjectType(obj.object_type),
         metric=AnalyticsMetric(obj.metric),
         source=AnalyticsSource(obj.source) if obj.source != "" else None,
+        position=obj.position,
         count=obj.count,
         counted_on=obj.counted_on,
     )

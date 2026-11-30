@@ -11,6 +11,7 @@ class AnalyticsCount(models.Model):
     object_id   = models.BigIntegerField()
     metric      = models.CharField(max_length=20, choices=ANALYTICS_METRIC_CHOICES)
     source      = models.CharField(max_length=20, choices=ANALYTICS_SOURCE_CHOICES, blank=True)
+    position    = models.PositiveSmallIntegerField()
     count       = models.IntegerField(default=0)
     counted_on  = models.DateField()
 
@@ -21,7 +22,7 @@ class AnalyticsCount(models.Model):
         db_table = "analytics_count"
         verbose_name_plural = "002 AnalyticsCount"
         constraints = [
-            models.UniqueConstraint(fields=["object_type", "object_id", "metric", "source", "counted_on"], name="uq_analytics_count_object_metric_source_counted_on"),
+            models.UniqueConstraint(fields=["object_type", "object_id", "metric", "source", "position", "counted_on"], name="uq_analytics_count_object_metric_source_position_counted_on"),
         ]
         indexes = [
             models.Index(fields=["owner", "counted_on"], name="ix_analytics_count_owner"),
