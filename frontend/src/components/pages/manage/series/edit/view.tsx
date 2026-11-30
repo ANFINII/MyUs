@@ -93,7 +93,7 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
             <Button color="blue" size="s" name={t('action.add')} disabled={!selected} onClick={handleAdd} />
           </div>
           <div className={style.posts}>
-            <span className={style.label}>{t('manage.series.posts')}</span>
+            <span className={style.label}>{t('media.posts')}</span>
             {items.length > 0 ? (
               <ol className={style.list}>
                 {items.map((item, index) => (

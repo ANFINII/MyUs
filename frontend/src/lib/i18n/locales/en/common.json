@@ -36,7 +36,7 @@
     "passwordInvalid": "Password must be at least 8 characters and include letters and numbers",
     "passwordWrong": "Incorrect password",
     "currentPasswordWrong": "Incorrect current password",
-    "newPasswordMismatch": "The new passwords do not match",
+    "newPasswordMismatch": "The new passwords don't match",
     "newPasswordInvalid": "New password must be at least 8 characters and include letters and numbers",
     "passwordWeak": "This password is too easy to guess. Please choose a different one",
     "userNotFound": "User not found",
@@ -85,7 +85,7 @@
     "hiresNotPurchased": "You have not bought the hi-res version of this audio",
     "hiresInvalid": "Choose a 24-bit FLAC file at 48kHz to 192kHz",
     "hiresPriceRange": "Enter a price between 300 and 5,000. For USD, enter 3.00 to 50.00",
-    "hiresLongPlanRequired": "Hi-res audio of 1 hour or longer can be posted on the Premium plan or higher",
+    "hiresLongPlanRequired": "Hi-Res audio of 1 hour or longer can be posted on the Premium plan or higher",
     "highPricePlanRequired": "Prices above ¥5,000 for blogs and ¥10,000 for paid chats are available on the Premium plan or higher",
     "comicPriceRange": "Enter a price between 300 and 5,000. For USD, enter 3.00 to 50.00",
     "picturePriceRange": "Enter a price between 300 and 5,000. For USD, enter 3.00 to 50.00",
@@ -350,7 +350,7 @@
     "year": "/",
     "month": "/",
     "day": "",
-    "decide": "Done",
+    "decide": "OK",
     "invalidDate": "{{year}}/{{month}}/{{day}} does not exist",
     "today": "Today",
     "after": "in {{text}}",
@@ -380,14 +380,13 @@
   "status": {
     "back": "Back",
     "login": "Log in",
-    "loginRequired": "Log in to use this feature!",
+    "loginRequired": "Log in to use this feature",
     "notFound": "Page not found",
     "serverError": "This page isn't working",
     "unexpected": "An unexpected error occurred"
   },
   "sideMenu": {
     "home": "Home",
-    "followee": "Following",
     "channel": "Channels",
     "watchLater": "Watch later",
     "overview": "Features",
@@ -404,13 +403,9 @@
     "mypage": "My page",
     "custom": "Custom",
     "payment": "Plans",
-    "withdrawal": "Delete account",
-    "login": "Log in",
     "logout": "Log out"
   },
   "noticeMenu": {
-    "setting": "Notification settings",
-    "close": "Close",
     "post": "{{nickname}} posted {{title}}",
     "follow": "{{nickname}} followed you",
     "like": "{{nickname}} liked {{text}}",
@@ -424,8 +419,7 @@
   "searchTag": {
     "done": "Done",
     "tag": "Tags",
-    "name": "Tag name",
-    "add": "Add"
+    "name": "Tag name"
   },
   "manage": {
     "title": "Manage posts",
@@ -445,7 +439,6 @@
       "count": "Posts",
       "candidate": "Select post",
       "search": "Search by title",
-      "posts": "Posts",
       "private": "Private",
       "empty": "No posts yet. Add one above"
     },
@@ -453,7 +446,6 @@
       "open": "Sync lyrics",
       "hint": "Play the song, pick a line and press \"Record time\" to stamp it and move on. You can also type a time like 01:23.45 directly. \"Apply\" puts the lyrics back into the form; save to keep them",
       "apply": "Apply",
-      "remove": "Remove",
       "record": "Record time",
       "time": "Time (e.g. 01:23.45)",
       "placeholder": "Type lyrics",
@@ -461,8 +453,8 @@
       "deleteRow": "Delete line"
     },
     "hires": {
-      "title": "Hi-res sales",
-      "file": "Hi-res audio (FLAC)",
+      "title": "Hi-Res audio sales",
+      "file": "Hi-Res audio (FLAC)",
       "fileHint": "You can choose a 24-bit FLAC file at 48kHz to 192kHz",
       "stop": "Stop selling"
     },
@@ -534,7 +526,6 @@
       "pageAdd": "Add pages",
       "pagePrev": "Move earlier",
       "pageNext": "Move later",
-      "pageRemove": "Remove",
       "pageHint": "Drag or use the arrows to reorder. The cover is not counted as a page.",
       "imageAdd": "Add images",
       "imageHint": "Drag or use the arrows to reorder. The first image becomes the thumbnail. You can upload up to 5 images.",
@@ -557,7 +548,7 @@
     },
     "advertise": {
       "type": "Ad type",
-      "one": "Personal ad",
+      "one": "Channel ad",
       "oneShort": "Personal",
       "oneDescription": "Shown on your own user page. The number you can show depends on your plan.",
       "oneBadge": "Included in your plan",
@@ -604,12 +595,10 @@
       "passwordConfirm": "Confirm password",
       "passwordMismatch": "The new passwords don't match",
       "send": "Send",
-      "mailSent": "Email sent!"
+      "mailSent": "Email sent"
     },
     "login": {
-      "username": "Username or email address",
-      "reset": "Reset password",
-      "signup": "Sign up"
+      "username": "Username or email address"
     },
     "signup": {
       "title": "Sign up",
@@ -623,19 +612,18 @@
       "birthday": "Date of birth",
       "gender": "Gender",
       "country": "Country/region",
-      "agreement": "By sending, you agree to the following.",
-      "submit": "Sign up"
+      "agreement": "By sending, you agree to the following."
     },
     "reset": {
       "title": "Reset password",
       "emailNotice": "We'll send a password reset link to your email address.",
       "confirmTitle": "Set new password",
       "submit": "Set password",
-      "done": "Your password has been reset!"
+      "done": "Your password has been reset"
     },
     "withdrawal": {
       "title": "Delete account",
-      "warning": "Once you delete your account, you can no longer use it!",
+      "warning": "Once you delete your account, you can no longer use it",
       "irreversible": "This action cannot be undone.",
       "planNotice": "If you have a paid plan, it will be canceled when you delete your account, and you will not be billed again. You will not be able to use the remaining period after deleting your account.",
       "next": "Continue to delete account",
@@ -649,7 +637,6 @@
     },
     "profile": {
       "title": "Account settings",
-      "passwordChange": "Change password",
       "avatar": "Avatar",
       "email": "Email address",
       "username": "Username",
@@ -668,7 +655,7 @@
       "country": "Country/region",
       "postalCode": "Postal code",
       "autoAddress": "Fill in address",
-      "addressNotFound": "Couldn't find an address!",
+      "addressNotFound": "Couldn't find an address",
       "address": "Address",
       "city": "City",
       "street": "Street address"
@@ -678,8 +665,7 @@
       "old": "Current password",
       "new": "New password (8-16 letters and numbers)",
       "confirm": "Confirm new password",
-      "mismatch": "The new passwords don't match",
-      "done": "Your password has been changed!"
+      "done": "Your password has been changed"
     },
     "mypage": {
       "title": "My page settings",
@@ -691,7 +677,6 @@
       "plan": "Plan",
       "measurementId": "GA4 measurement ID",
       "bio": "Bio",
-      "createChannel": "Create channel",
       "avatar": "Avatar",
       "channelName": "Channel name",
       "description": "Description",
@@ -756,7 +741,6 @@
       "currentPlan": "Current plan",
       "current": "Current",
       "perMonth": "/ month",
-      "purchase": "Purchase",
       "change": "Change plan",
       "cancel": "Cancel subscription",
       "cancelTitle": "Cancel subscription",
@@ -791,10 +775,10 @@
         "continue": "Continue registration"
       },
       "features": {
-        "individualAds": "Custom ads",
-        "hideGlobalAds": "No site-wide ads",
+        "individualAds": "Channel ads",
+        "hideGlobalAds": "Hide site-wide ads",
         "videoAdsOff": "Turn off video ads",
-        "paidContent": "Content sales",
+        "paidContent": "Sell content",
         "paidChat": "Paid chat",
         "longHires": "Post hi-res audio of 1 hour or longer",
         "membership": "Membership",
@@ -808,21 +792,6 @@
       },
       "detail": {
         "open": "Detailed plan comparison",
-        "name": {
-          "basic": "Basic features",
-          "mediaPost": "Post all media",
-          "videoUpload": "Video upload",
-          "series": "Series",
-          "playlist": "Playlists",
-          "aiChat": "AI in chat",
-          "individualAds": "Channel ads",
-          "hideGlobalAds": "Hide site-wide ads",
-          "videoAdsOff": "Turn off video ads",
-          "paidContent": "Sell content",
-          "paidChat": "Paid chat",
-          "longHires": "Post Hi-Res over 1 hour",
-          "membership": "Membership"
-        },
         "description": {
           "basic": "Comments, follows, likes, notifications, and more.",
           "mediaPost": "Post videos, audio, blogs, comics, pictures, and chats.",
@@ -833,9 +802,9 @@
           "individualAds": "Create ads shown on your own posts. The number you can show depends on your plan.",
           "hideGlobalAds": "Site-wide ads and the ads played before videos are no longer shown.",
           "videoAdsOff": "On the Standard plan or higher, you can turn off the ads that play on each of your videos. On the Basic plan and below, this setting is not available, and ads play before the video and every 10 minutes.",
-          "paidContent": "Sell Hi-Res audio, paid parts of blogs, comics, and pictures. Blog prices go up to ¥5,000 on Standard and ¥50,000 on Premium or higher. You need to register a payout account, and 15% of sales is charged as a system fee.",
+          "paidContent": "Sell hi-res audio, paid parts of blogs, comics, and pictures. Blog prices go up to ¥5,000 on Standard and ¥50,000 on Premium or higher. You need to register a payout account, and 15% of sales is charged as a system fee.",
           "paidChat": "Open chats that require a paid ticket to join. Buyers can join until the chat's period ends. For chats without a period, buyers can join for 30 days after purchase. You decide when sales close. Prices go up to ¥10,000 on Standard and ¥50,000 on Premium or higher. You need to register a payout account, and 15% of sales is charged as a system fee.",
-          "longHires": "Also post and sell Hi-Res audio that is 1 hour or longer. On Standard, you can post only tracks under 1 hour.",
+          "longHires": "Also post and sell hi-res audio that is 1 hour or longer. On Standard, you can post only tracks under 1 hour.",
           "membership": "Open a monthly membership for each channel. Set a price from ¥100 to ¥10,000 and make posts and chats that only members can see. You need to register a payout account, and 15% of sales is charged as a system fee."
         }
       }
@@ -849,9 +818,13 @@
     "save": "Save",
     "update": "Update",
     "add": "Add",
-    "copyUrl": "Copy URL",
+    "remove": "Remove",
+    "copy": "Copy",
+    "copyLink": "Copy link",
     "download": "Download",
+    "purchase": "Buy",
     "reply": "Reply",
+    "close": "Close",
     "expand": "Expand",
     "collapse": "Collapse"
   },
@@ -889,7 +862,8 @@
   },
   "follow": {
     "followed": "Following",
-    "follow": "Follow"
+    "follow": "Follow",
+    "followee": "Following"
   },
   "share": {
     "button": "Share",
@@ -976,7 +950,6 @@
       "ask": "Ask AI",
       "submit": "Ask",
       "asking": "Thinking",
-      "close": "Close",
       "label": "AI answer · edit freely",
       "postedLabel": "AI answer"
     },
@@ -1064,21 +1037,18 @@
     "urlPlaceholder": "Enter a URL",
     "widthPlaceholder": "Width 50–1200",
     "insert": "Insert",
-    "apply": "Apply",
-    "remove": "Remove"
+    "apply": "Apply"
   },
   "video": {
     "speed": "Speed",
     "quality": "Quality",
     "normalSpeed": "Normal",
     "autoQuality": "Auto",
-    "back": "Back",
     "settings": "Settings",
     "theater": "Theater mode",
     "theaterExit": "Exit theater mode",
     "resumeMessage": "You stopped at {{time}} last time",
-    "resumePlay": "Resume",
-    "close": "Close"
+    "resumePlay": "Resume"
   },
   "advertise": {
     "badge": "Ad",
@@ -1113,7 +1083,7 @@
         "p1": "Original songs may be posted after obtaining permission from all rights holders involved in the lyrics, composition, performance, and recording.",
         "p2": "Covers of other people's songs may be posted only for songs whose creators freely allow covers. Songs managed by collecting societies cannot be posted at present.",
         "p3": "Works that use other people's recordings, such as CD or streaming audio, cannot be posted. However, backing tracks that creators distribute for covers may be used.",
-        "p4": "Hi-res audio can be sold only for original works for which permission to sell has been obtained from all rights holders."
+        "p4": "Hi-Res audio can be sold only for original works for which permission to sell has been obtained from all rights holders."
       },
       "article4": {
         "title": "Article 4. Prohibited Conduct",
@@ -1361,7 +1331,7 @@
         "lead": "When you sign up, a channel is created for you. All that's left is to upload your work.",
         "steps": {
           "signup": {
-            "title": "Create an account",
+            "title": "Sign up",
             "text": "Enter your email address and we'll send you a sign-up link. Open it to finish signing up.",
             "link": "Sign up"
           },
@@ -1431,7 +1401,7 @@
               "label": "Played as MP3"
             },
             "f2": {
-              "value": "Hi-res",
+              "value": "Hi-Res audio",
               "label": "Sold as 24-bit, 48–192 kHz"
             },
             "f3": {
@@ -1449,7 +1419,7 @@
             "s2": "Audio below 192kbps is not accepted.",
             "s3": "Click a cover in the list to play it in the mini player. When it ends, the next song in the same list plays.",
             "s4": "Click a timed lyric line to play from there.",
-            "s5": "Hi-res supports 48kHz to 192kHz."
+            "s5": "Hi-Res audio supports 48kHz to 192kHz."
           }
         },
         "blog": {
@@ -1638,7 +1608,7 @@
             "price": "Standard: ¥300–5,000. Premium or higher: ¥300–50,000"
           },
           "hires": {
-            "what": "Hi-res audio",
+            "what": "Hi-Res audio",
             "can": "Download a 24bit FLAC",
             "price": "¥300–5,000"
           },
@@ -1777,13 +1747,12 @@
       "count": "Following: {{count}}"
     },
     "follower": {
-      "followee": "Following",
       "count": "Followers: {{count}}"
     }
   },
   "media": {
-    "purchase": "Buy",
     "saleClosed": "Sales have ended",
+    "posts": "Posts",
     "series": {
       "label": "Series",
       "count_one": "{{count}} post",
@@ -1799,12 +1768,10 @@
       "select": "Link parents",
       "placeholder": "Search by title",
       "search": "Search",
-      "empty": "No results",
-      "remove": "Remove",
       "removeList": "Remove derivative works"
     },
     "audio": {
-      "hiresTitle": "Hi-res audio",
+      "hiresTitle": "Hi-Res audio",
       "hiresNotice": "It may take a moment before you can download it after purchase."
     },
     "blog": {
@@ -1813,8 +1780,6 @@
       "paidLine": "The rest of this article is paid",
       "paywallTitle": "Read the rest of this article",
       "paywallNotice": "It may take a moment before you can read it after purchase.",
-      "codeCopy": "Copy code",
-      "headingLink": "Copy link to this heading",
       "prevArticle": "Previous article",
       "nextArticle": "Next article"
     },
@@ -1837,7 +1802,6 @@
     },
     "userpage": {
       "info": "Info",
-      "posts": "Posts",
       "series": "Series",
       "seriesEmpty": "No series",
       "playlist": "Playlists",

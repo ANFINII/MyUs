@@ -73,7 +73,7 @@ export default function Userpage(props: Props): React.JSX.Element {
 
   const tabItems = [
     { key: UserpageTab.Info, label: t('media.userpage.info'), icon: <IconInfo size="18" type="line" /> },
-    { key: UserpageTab.Posts, label: t('media.userpage.posts'), icon: <IconGrid size="18" /> },
+    { key: UserpageTab.Posts, label: t('media.posts'), icon: <IconGrid size="18" /> },
     { key: UserpageTab.Series, label: t('media.userpage.series'), icon: <IconList size="18" /> },
     { key: UserpageTab.Playlist, label: t('media.userpage.playlist'), icon: <IconPlaylist size="18" /> },
     { key: UserpageTab.Advertise, label: t('media.userpage.advertise'), icon: <IconAdvertise size="18" /> },

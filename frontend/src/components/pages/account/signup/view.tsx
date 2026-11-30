@@ -118,7 +118,7 @@ export default function Signup(props: Props): React.JSX.Element {
           </VStack>
 
           <VStack gap="12" className="mv_40">
-            <Button color="green" size="l" name={t('account.signup.submit')} type="submit" loading={loading} />
+            <Button color="green" size="l" name={t('account.signup.title')} type="submit" loading={loading} />
             <Button color="blue" size="l" name={t('status.back')} onClick={handleBack} />
           </VStack>
         </form>

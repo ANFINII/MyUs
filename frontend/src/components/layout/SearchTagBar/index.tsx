@@ -103,7 +103,7 @@ export default function SearchTagBar(): React.JSX.Element {
               className={cx(styles.input, isSearchtag && styles.active)}
               onChange={handleInput}
             />
-            <ButtonSquare color="sakura" name={t('searchTag.add')} className={cx(styles.button, isSearchtag && styles.active)} onClick={handleAdd} />
+            <ButtonSquare color="sakura" name={t('action.add')} className={cx(styles.button, isSearchtag && styles.active)} onClick={handleAdd} />
           </HStack>
           <div ref={scrollRef} className={cx(styles.tags, isSearchtag && styles.active)}>
             <HStack gap="2.5">

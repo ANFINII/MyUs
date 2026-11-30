@@ -7,7 +7,7 @@
   "fetchError": {
     "error": "エラーが発生しました",
     "get": "データの取得に失敗しました",
-    "post": "データの登録に失敗しました",
+    "post": "データの作成に失敗しました",
     "put": "データの更新に失敗しました",
     "delete": "データの削除に失敗しました"
   },
@@ -48,13 +48,13 @@
     "adNotFound": "広告が見つかりません",
     "periodRequired": "掲載期間を選んでください",
     "adWeeks": "全体広告の掲載期間は1週間・2週間・4週間から選んでください",
-    "adPrice": "全体広告の料金を計算できませんでした",
+    "adPrice": "全体広告の料金の計算に失敗しました",
     "adVideoLength": "個別広告の動画は30秒まで、全体広告の動画は5分までです",
     "adFormatExceeded": "画像だけで支払った全体広告には、動画を足せません",
     "adRegions": "地域を1つ以上選んでください",
     "adRegionsExceeded": "支払済みの全体広告は、支払ったときより料金の高い地域に替えられません",
     "adCancelExpired": "掲載が始まってから3日を過ぎた全体広告は、キャンセルできません",
-    "adCancelFailed": "返金できませんでした。時間をおいてもう一度お試しください",
+    "adCancelFailed": "返金に失敗しました。時間をおいてお試しください",
     "adCancelUnknown": "返金できたか確かめられませんでした。しばらくしてから一覧で状態を確かめてください",
     "adAlreadyPaid": "この全体広告は支払済みです",
     "seriesNotFound": "シリーズが見つかりません",
@@ -69,14 +69,14 @@
     "sellerNotEnabled": "売上を受け取る口座の登録が済んでいません",
     "notPaidContent": "販売していません",
     "purchaseOwnContent": "自分が販売しているものは購入できません",
-    "alreadyPurchased": "すでに購入しています",
+    "alreadyPurchased": "既に購入しています",
     "membershipPriceRange": "月額は 100〜10,000 の間にしてください",
     "membershipPlanRequired": "メンバーシップは Premium 以上のプランで開けます",
     "membershipHasMembers": "一度でも加入した人がいたメンバーシップは閉じられません",
     "membershipNotFound": "このチャンネルはメンバーシップを開いていません",
     "membershipClosed": "このチャンネルはメンバーの受付を止めています",
     "joinOwnMembership": "自分のチャンネルのメンバーにはなれません",
-    "alreadyMember": "すでにメンバーです",
+    "alreadyMember": "既にメンバーです",
     "forbidden": "この操作はできません",
     "sellerNotReady": "投稿者が販売の準備をしているため、今は購入できません",
     "deletePurchased": "購入した人がいるため、削除できません",
@@ -99,7 +99,7 @@
     "periodShortened": "購入した人がいるため、期間は延ばすことしかできません",
     "saleClosed": "販売は終わりました",
     "planNotFound": "プランが見つかりません",
-    "alreadySubscribed": "すでに有料プランを契約しています",
+    "alreadySubscribed": "既に有料プランを契約しています",
     "followSelf": "自分自身はフォローできません",
     "commentCreateFailed": "コメントの作成に失敗しました",
     "commentUpdateFailed": "コメントの更新に失敗しました",
@@ -108,7 +108,7 @@
     "messageUpdateFailed": "メッセージの更新に失敗しました",
     "messageDeleteFailed": "メッセージの削除に失敗しました",
     "pollClosed": "この投票は締め切られています",
-    "pollVoteFailed": "投票できませんでした",
+    "pollVoteFailed": "投票に失敗しました",
     "pollCloseFailed": "投票を締め切れませんでした",
     "pollEndsAt": "締め切りは今より後の日時にしてください",
     "createFailed": "作成に失敗しました",
@@ -122,12 +122,12 @@
     "parentNewer": "親作品には、この作品より前に投稿された作品を選んでください",
     "relationPaidChat": "有料チャットは、親作品にも派生作品にもできません",
     "checkoutFailed": "決済の画面を開けませんでした。もう一度お試しください",
-    "cancelFailed": "解約処理に失敗しました。時間をおいて再度お試しください",
+    "cancelFailed": "解約処理に失敗しました。時間をおいてお試しください",
     "cancellationNotScheduled": "解約の予定はありません",
-    "cancellationRevokeFailed": "解約の取り消しに失敗しました。時間をおいて再度お試しください",
-    "paymentMethodFailed": "支払方法の変更画面を開けませんでした。時間をおいて再度お試しください",
-    "planChangeFailed": "プランの変更に失敗しました。時間をおいて再度お試しください",
-    "sellerOnboardFailed": "口座の登録を始められませんでした。時間をおいて再度お試しください",
+    "cancellationRevokeFailed": "解約の取り消しに失敗しました。時間をおいてお試しください",
+    "paymentMethodFailed": "支払方法の変更画面を開けませんでした。時間をおいてお試しください",
+    "planChangeFailed": "プランの変更に失敗しました。時間をおいてお試しください",
+    "sellerOnboardFailed": "口座の登録を始められませんでした。時間をおいてお試しください",
     "planChangeSame": "今のプランと同じです",
     "planChangeToFree": "無料プランにするときは解約してください",
     "planNotAvailable": "このプランは申し込めません",
@@ -371,14 +371,13 @@
   "status": {
     "back": "戻る",
     "login": "ログイン",
-    "loginRequired": "この機能を利用するにはログインが必要です！",
+    "loginRequired": "この機能を利用するにはログインが必要です",
     "notFound": "ページが見つかりませんでした",
     "serverError": "このページは動作しませんでした",
     "unexpected": "予期せぬエラーが発生しました"
   },
   "sideMenu": {
     "home": "ホーム",
-    "followee": "フォロー",
     "channel": "チャンネル",
     "watchLater": "後で見る",
     "overview": "機能概要",
@@ -395,13 +394,9 @@
     "mypage": "マイページ",
     "custom": "カスタム",
     "payment": "料金プラン",
-    "withdrawal": "退会処理",
-    "login": "ログイン",
     "logout": "ログアウト"
   },
   "noticeMenu": {
-    "setting": "通知設定",
-    "close": "閉じる",
     "post": "{{nickname}}が{{title}}を投稿しました",
     "follow": "{{nickname}}にフォローされました",
     "like": "{{text}}が{{nickname}}にいいねされました",
@@ -415,8 +410,7 @@
   "searchTag": {
     "done": "完了",
     "tag": "タグ",
-    "name": "タグ名",
-    "add": "追加"
+    "name": "タグ名"
   },
   "manage": {
     "title": "投稿管理",
@@ -436,7 +430,6 @@
       "count": "投稿数",
       "candidate": "投稿を選択",
       "search": "タイトルで検索",
-      "posts": "投稿",
       "private": "非公開",
       "empty": "投稿はまだありません。上から足してください"
     },
@@ -447,7 +440,7 @@
       "record": "時刻を記録",
       "time": "時刻（01:23.45 の形）",
       "placeholder": "歌詞を入力",
-      "addRow": "下に行を足す",
+      "addRow": "下に行を追加",
       "deleteRow": "行を消す"
     },
     "hires": {
@@ -496,11 +489,11 @@
     "encode": {
       "encoding": "変換中",
       "done": "完了",
-      "failed": "変換できませんでした",
+      "failed": "変換に失敗しました",
       "lowBitRate": "音質が低いため公開できません。192kbps 以上のオーディオファイルか、WAV・FLAC を上げ直してください"
     },
     "video": {
-      "encodeFailedNotice": "変換できませんでした。動画を上げ直してください。"
+      "encodeFailedNotice": "変換に失敗しました。動画を上げ直してください。"
     },
     "form": {
       "publish": "公開する",
@@ -523,7 +516,6 @@
       "pageAdd": "ページを追加",
       "pagePrev": "前に移す",
       "pageNext": "後ろに移す",
-      "pageRemove": "外す",
       "pageHint": "ドラッグか矢印で並べ替えられます。表紙はページに入りません。",
       "imageAdd": "画像を追加",
       "imageHint": "ドラッグか矢印で並べ替えられます。1枚目がサムネイルになります。5枚まで上げられます。",
@@ -593,12 +585,10 @@
       "passwordConfirm": "パスワード(確認用)",
       "passwordMismatch": "新規パスワードが一致しません",
       "send": "送信",
-      "mailSent": "メールを送信しました!"
+      "mailSent": "メールを送信しました"
     },
     "login": {
-      "username": "ユーザー名 or メールアドレス",
-      "reset": "パスワードをリセット",
-      "signup": "アカウント登録"
+      "username": "ユーザー名 or メールアドレス"
     },
     "signup": {
       "title": "アカウント登録",
@@ -612,19 +602,18 @@
       "birthday": "生年月日",
       "gender": "性別",
       "country": "国/地域",
-      "agreement": "送信すると、次の内容に同意したものとみなします。",
-      "submit": "アカウント登録"
+      "agreement": "送信すると、次の内容に同意したものとみなします。"
     },
     "reset": {
-      "title": "パスワードリセット",
+      "title": "パスワード再設定",
       "emailNotice": "メールアドレス宛にパスワード再設定用リンクを送信します。",
       "confirmTitle": "パスワード再設定",
       "submit": "再設定",
-      "done": "パスワードの再設定が完了しました!"
+      "done": "パスワードの再設定が完了しました"
     },
     "withdrawal": {
-      "title": "退会処理",
-      "warning": "退会するとアカウントが利用できなくなります！",
+      "title": "退会",
+      "warning": "退会するとアカウントが利用できなくなります",
       "irreversible": "この操作は取り消しできません。",
       "planNotice": "有料プランを契約中の場合は、退会と同時に解約され、次回以降の請求は止まります。退会後は、残りの期間も利用できなくなります。",
       "next": "退会画面に進む",
@@ -638,7 +627,6 @@
     },
     "profile": {
       "title": "アカウント設定",
-      "passwordChange": "パスワード変更",
       "avatar": "アバター画像",
       "email": "メールアドレス",
       "username": "ユーザー名",
@@ -656,7 +644,7 @@
       "country": "国/地域",
       "postalCode": "郵便番号",
       "autoAddress": "住所自動入力",
-      "addressNotFound": "住所が取得できませんでした!",
+      "addressNotFound": "住所の取得に失敗しました",
       "address": "住所",
       "city": "市区町村",
       "street": "町名番地"
@@ -666,8 +654,7 @@
       "old": "現在のパスワード",
       "new": "パスワード(英数字8~16文字)",
       "confirm": "パスワード(確認用)",
-      "mismatch": "新規パスワードが一致しません",
-      "done": "パスワードの変更が完了しました!"
+      "done": "パスワードの変更が完了しました"
     },
     "mypage": {
       "title": "マイページ設定",
@@ -679,7 +666,6 @@
       "plan": "料金プラン",
       "measurementId": "GA4 測定ID",
       "bio": "自己紹介",
-      "createChannel": "チャンネル作成",
       "avatar": "アバター画像",
       "channelName": "チャンネル名",
       "description": "説明",
@@ -744,7 +730,6 @@
       "currentPlan": "現在のプラン",
       "current": "現在",
       "perMonth": "/ 月",
-      "purchase": "購入する",
       "change": "プランを変更",
       "cancel": "解約する",
       "cancelTitle": "解約の確認",
@@ -796,21 +781,6 @@
       },
       "detail": {
         "open": "詳しいプランの違い",
-        "name": {
-          "basic": "基本機能",
-          "mediaPost": "各種メディア投稿",
-          "videoUpload": "動画のアップロード",
-          "series": "シリーズ作成",
-          "playlist": "プレイリスト作成",
-          "aiChat": "チャットで AI 連携",
-          "individualAds": "個別広告",
-          "hideGlobalAds": "全体広告の非表示",
-          "videoAdsOff": "動画の広告を外す",
-          "paidContent": "コンテンツの販売",
-          "paidChat": "有料チャット",
-          "longHires": "1時間以上のハイレゾの投稿",
-          "membership": "メンバーシップ"
-        },
         "description": {
           "basic": "コメント・フォロー・いいね・通知など。",
           "mediaPost": "動画・オーディオ・ブログ・漫画・画像・チャットを投稿できます。",
@@ -837,9 +807,13 @@
     "save": "保存",
     "update": "更新",
     "add": "追加",
-    "copyUrl": "URLをコピー",
+    "remove": "外す",
+    "copy": "コピー",
+    "copyLink": "リンクをコピー",
     "download": "ダウンロード",
+    "purchase": "購入する",
     "reply": "返信",
+    "close": "閉じる",
     "expand": "拡大表示",
     "collapse": "縮小表示"
   },
@@ -877,12 +851,13 @@
   },
   "follow": {
     "followed": "フォロー済み",
-    "follow": "フォローする"
+    "follow": "フォローする",
+    "followee": "フォロー"
   },
   "share": {
     "button": "共有",
     "copied": "リンクをコピーしました",
-    "failed": "リンクをコピーできませんでした"
+    "failed": "リンクのコピーに失敗しました"
   },
   "playlist": {
     "select": "プレイリスト",
@@ -893,11 +868,11 @@
     "detail": "詳細",
     "playAll": "すべて再生",
     "playShuffle": "シャッフル再生",
-    "emptyAudio": "オーディオはまだありません",
+    "emptyAudio": "オーディオはありません",
     "add": "プレイリストに追加",
     "public": "公開",
     "private": "非公開",
-    "empty": "プレイリストはまだありません",
+    "empty": "プレイリストはありません",
     "newTitle": "新しいプレイリスト",
     "publish": "公開する",
     "description": "説明",
@@ -915,13 +890,13 @@
     }
   },
   "mediaDetail": {
-    "unpublished": "非公開に設定されてます!"
+    "unpublished": "非公開に設定されています"
   },
   "toc": "目次",
   "comment": {
     "total": "コメント総数",
-    "placeholder": "コメント入力",
-    "loginRequired": "コメントするにはログインが必要です！",
+    "placeholder": "コメントを入力",
+    "loginRequired": "コメントするにはログインが必要です",
     "submit": "コメント",
     "thread": "スレッド {{count}} 件"
   },
@@ -959,7 +934,6 @@
       "ask": "AI に聞く",
       "submit": "聞く",
       "asking": "考えています",
-      "close": "閉じる",
       "label": "AI返答・自由に直せます",
       "postedLabel": "AI返答"
     },
@@ -972,12 +946,12 @@
   },
   "modal": {
     "subscribeRemove": {
-      "title": "チャンネル登録解除",
+      "title": "チャンネル登録の解除",
       "confirm": "こちらのチャンネルの登録を解除しますか？",
       "action": "解除する"
     },
     "followRemove": {
-      "title": "フォロー解除",
+      "title": "フォローの解除",
       "confirm": "こちらのユーザーのフォローを解除しますか？",
       "action": "解除する",
       "followers": "フォロワー数"
@@ -995,7 +969,7 @@
     "select": "#タグ",
     "placeholder": "タグ名",
     "new": "(新規)",
-    "empty": "候補なし",
+    "empty": "候補はありません",
     "fetchError": "候補の取得に失敗しました",
     "saveError": "ハッシュタグの保存に失敗しました",
     "saved": "ハッシュタグを保存しました",
@@ -1047,21 +1021,18 @@
     "urlPlaceholder": "URLを入力",
     "widthPlaceholder": "幅 50〜1200",
     "insert": "挿入",
-    "apply": "付ける",
-    "remove": "外す"
+    "apply": "付ける"
   },
   "video": {
     "speed": "速度",
     "quality": "画質",
     "normalSpeed": "標準",
     "autoQuality": "自動",
-    "back": "戻る",
     "settings": "設定",
     "theater": "シアターモード",
     "theaterExit": "シアターモードを終了",
     "resumeMessage": "前回は {{time}} まで見ました",
-    "resumePlay": "続きから再生",
-    "close": "閉じる"
+    "resumePlay": "続きから再生"
   },
   "advertise": {
     "badge": "広告",
@@ -1344,7 +1315,7 @@
         "lead": "登録すると、チャンネルが1つ自動で作られます。あとは作品を上げるだけです。",
         "steps": {
           "signup": {
-            "title": "アカウントを作る",
+            "title": "アカウント登録",
             "text": "メールアドレスを入れると、登録のリンクが届きます。リンクを開いて登録を終えます。",
             "link": "新規登録へ"
           },
@@ -1657,7 +1628,7 @@
           "title": "通貨と値段のきまり",
           "items": {
             "i1": "値段は円で決めます。海外の人には、支払の画面でその時の為替でお住まいの通貨に換算した額が出て、その通貨で払えます。換算の手数料は、海外の人の支払額に含まれます。",
-            "i2": "プランを下げても、すでに値段を付けた作品はそのまま届けられます。"
+            "i2": "プランを下げても、既に値段を付けた作品はそのまま届けられます。"
           }
         },
         "after": {
@@ -1760,13 +1731,12 @@
       "count": "フォロー数：{{count}}"
     },
     "follower": {
-      "followee": "フォロー",
       "count": "フォロワー数：{{count}}"
     }
   },
   "media": {
-    "purchase": "購入する",
     "saleClosed": "販売は終わりました",
+    "posts": "投稿",
     "series": {
       "label": "シリーズ",
       "count": "{{count}}件",
@@ -1780,8 +1750,6 @@
       "select": "親作品を関連付ける",
       "placeholder": "作品の名前で検索",
       "search": "検索",
-      "empty": "候補なし",
-      "remove": "外す",
       "removeList": "派生作品を外す"
     },
     "audio": {
@@ -1794,8 +1762,6 @@
       "paidLine": "ここから先は有料部分です",
       "paywallTitle": "この続きを読むには",
       "paywallNotice": "購入後、読めるようになるまで少し時間がかかる場合があります。",
-      "codeCopy": "コードをコピー",
-      "headingLink": "この見出しへのリンクをコピー",
       "prevArticle": "前の記事",
       "nextArticle": "次の記事"
     },
@@ -1817,7 +1783,6 @@
     },
     "userpage": {
       "info": "情報",
-      "posts": "投稿",
       "series": "シリーズ",
       "seriesEmpty": "シリーズはありません",
       "playlist": "プレイリスト",

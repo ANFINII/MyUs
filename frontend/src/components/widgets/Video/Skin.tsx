@@ -193,7 +193,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
           <button type="button" className={style.resume_play} onClick={handleResume}>
             {t('video.resumePlay')}
           </button>
-          <button type="button" className={style.resume_close} aria-label={t('video.close')} onClick={handleResumeClose}>
+          <button type="button" className={style.resume_close} aria-label={t('action.close')} onClick={handleResumeClose}>
             ×
           </button>
         </div>

@@ -52,7 +52,7 @@ export default function PlanCompare(props: Props): React.JSX.Element {
                 </tr>
                 {group.features.map((key) => (
                   <tr key={key}>
-                    <th scope="row">{t(`setting.payment.detail.name.${key}`)}</th>
+                    <th scope="row">{t(`setting.payment.features.${key}`)}</th>
                     {plans.map((plan) => (
                       <td key={plan.name} className={cellValue(plan, key) === '' ? style.none : undefined}>
                         {cellValue(plan, key) || '—'}
@@ -72,7 +72,7 @@ export default function PlanCompare(props: Props): React.JSX.Element {
             <dl>
               {group.features.map((key) => (
                 <div key={key}>
-                  <dt>{t(`setting.payment.detail.name.${key}`)}</dt>
+                  <dt>{t(`setting.payment.features.${key}`)}</dt>
                   <dd>{t(`setting.payment.detail.description.${key}`)}</dd>
                 </div>
               ))}

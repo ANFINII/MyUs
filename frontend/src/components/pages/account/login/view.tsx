@@ -66,13 +66,13 @@ export default function Login(): React.JSX.Element {
             <Input type="text" name="username" placeholder={t('account.login.username')} required error={error} onChange={handleInput} />
             <Password name="password" placeholder={t('account.form.password')} error={error} onChange={handleInput} />
             <p className={style.password_reset} onClick={handleReset}>
-              {t('account.login.reset')}
+              {t('account.reset.title')}
             </p>
           </VStack>
 
           <VStack gap="12" className="mv_40">
             <Button color="blue" size="l" name={t('status.login')} type="submit" loading={loading} />
-            <Button color="green" size="l" name={t('account.login.signup')} onClick={handleSignup} />
+            <Button color="green" size="l" name={t('account.signup.title')} onClick={handleSignup} />
           </VStack>
         </form>
       </article>
