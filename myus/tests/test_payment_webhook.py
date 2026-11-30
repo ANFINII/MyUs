@@ -1,6 +1,7 @@
 import pytest
 import threading
 from collections.abc import Callable
+from dataclasses import replace
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from io import StringIO
@@ -211,6 +212,49 @@ def test_incomplete_subscription_does_not_change_plan(make_user: Callable[[str],
 
     assert user_plan(user).plan == PlanName.FREE
     assert Subscription.objects.get(external_id="sub_1").status == SubscriptionStatus.INCOMPLETE
+
+
+@pytest.mark.django_db
+def test_membership_subscription_does_not_change_plan(make_user: Callable[[str], User]) -> None:
+    seller = make_user("bob")
+    member = make_user("alice")
+    product = make_product(seller, ProductType.MEMBERSHIP)
+
+    assert send_subscription(WebhookEventType.SUBSCRIPTION_CREATED, member, "sub_m1", SubscriptionStatus.ACTIVE, "evt_1", plan=product.ulid)
+    assert send_subscription(WebhookEventType.SUBSCRIPTION_CANCELED, member, "sub_m1", SubscriptionStatus.CANCELED, "evt_2", plan=product.ulid)
+
+    plan = user_plan(member)
+    assert plan.plan == PlanName.FREE
+    assert not plan.is_paid
+    subscription = Subscription.objects.get(external_id="sub_m1")
+    assert subscription.product_code == product.ulid
+    assert subscription.seller_id == seller.ulid
+
+
+@pytest.mark.django_db
+def test_membership_does_not_end_paid_plan(make_user: Callable[[str], User]) -> None:
+    seller = make_user("bob")
+    member = make_user("alice")
+    product = make_product(seller, ProductType.MEMBERSHIP)
+
+    assert send_subscription(WebhookEventType.SUBSCRIPTION_CREATED, member, "sub_1", SubscriptionStatus.ACTIVE, "evt_1")
+    assert send_subscription(WebhookEventType.SUBSCRIPTION_CREATED, member, "sub_m1", SubscriptionStatus.ACTIVE, "evt_2", plan=product.ulid)
+    assert send_subscription(WebhookEventType.SUBSCRIPTION_CANCELED, member, "sub_1", SubscriptionStatus.CANCELED, "evt_3")
+
+    assert user_plan(member).plan == PlanName.FREE
+
+
+@pytest.mark.django_db
+def test_membership_payment_records_transfer(make_user: Callable[[str], User]) -> None:
+    seller = make_user("bob")
+    member = make_user("alice")
+    product = make_product(seller, ProductType.MEMBERSHIP)
+    send_subscription(WebhookEventType.SUBSCRIPTION_CREATED, member, "sub_m1", SubscriptionStatus.ACTIVE, "evt_1", plan=product.ulid)
+
+    assert send(WebhookEventType.PAYMENT_SUCCEEDED, "pi_m1", "evt_2", replace(paid(member, "sub_m1"), transfer_balances=[balance("txn_t1", -935, 0)]))
+
+    assert ledger(LedgerEntryType.SALE) == [("txn_1", 1100, 100)]
+    assert [(e, a) for e, a, _ in ledger(LedgerEntryType.TRANSFER)] == [("txn_t1", -935)]
 
 
 @pytest.mark.django_db

@@ -6,6 +6,7 @@ from stripe.params.checkout import (
     SessionCreateParamsLineItem,
     SessionCreateParamsLineItemPriceData,
     SessionCreateParamsLineItemPriceDataProductData,
+    SessionCreateParamsLineItemPriceDataRecurring,
     SessionCreateParamsPaymentIntentData,
     SessionCreateParamsPaymentIntentDataTransferData,
     SessionCreateParamsSubscriptionData,
@@ -80,9 +81,19 @@ def convert_line_items(input: CheckoutData) -> list[SessionCreateParamsLineItem]
     match input.payment_type:
         case PaymentType.SUBSCRIPTION:
             price_id = stripe_price_id(input.product_code)
-            if len(price_id) == 0:
+            if len(price_id) > 0:
+                return [SessionCreateParamsLineItem(price=price_id, quantity=1)]
+            if len(input.marketplace.seller_id) == 0:
                 return CheckoutFailedData(error=CheckoutError.UNKNOWN_PRODUCT, message=f"price_id not configured for product_code={input.product_code}")
-            return [SessionCreateParamsLineItem(price=price_id, quantity=1)]
+            if input.price.amount <= 0:
+                return CheckoutFailedData(error=CheckoutError.INVALID_AMOUNT, message=f"invalid amount={input.price.amount}")
+            recurring_price_data = SessionCreateParamsLineItemPriceData(
+                currency=input.price.currency.value.lower(),
+                unit_amount=input.price.amount,
+                recurring=SessionCreateParamsLineItemPriceDataRecurring(interval="month"),
+                product_data=SessionCreateParamsLineItemPriceDataProductData(name=input.description),
+            )
+            return [SessionCreateParamsLineItem(price_data=recurring_price_data, quantity=1)]
         case PaymentType.ONE_TIME:
             if input.price.amount <= 0:
                 return CheckoutFailedData(error=CheckoutError.INVALID_AMOUNT, message=f"invalid amount={input.price.amount}")
@@ -230,7 +241,7 @@ def convert_stripe_balance(balance: stripe.BalanceTransaction) -> BalanceData:
     )
 
 
-def convert_stripe_paid(invoice: stripe.Invoice, balance: stripe.BalanceTransaction) -> PaymentPaidContent:
+def convert_stripe_paid(invoice: stripe.Invoice, balance: stripe.BalanceTransaction, transfer_balances: list[stripe.BalanceTransaction]) -> PaymentPaidContent:
     details = invoice.parent.subscription_details if invoice.parent is not None else None
     metadata = details.metadata if details is not None else None
     return PaymentPaidContent(
@@ -239,6 +250,7 @@ def convert_stripe_paid(invoice: stripe.Invoice, balance: stripe.BalanceTransact
         subscription_external_id=stripe_id(details.subscription) if details is not None else "",
         receipt_number=invoice.number or "",
         balance=convert_stripe_balance(balance),
+        transfer_balances=[convert_stripe_balance(b) for b in transfer_balances],
     )
 
 

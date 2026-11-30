@@ -35,6 +35,7 @@ class PaymentPaidContent:
     subscription_external_id: str
     receipt_number: str
     balance: BalanceData
+    transfer_balances: list[BalanceData] = field(default_factory=list)
 
 
 @dataclass(frozen=True, slots=True)

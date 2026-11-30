@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
 from .data import SubscriptionData
@@ -14,6 +14,7 @@ class FilterOption:
     customer_user_id: int = 0
     provider: str = ""
     external_id: str = ""
+    product_codes: list[str] = field(default_factory=list)
 
 
 @dataclass(frozen=True, slots=True)

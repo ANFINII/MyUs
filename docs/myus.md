@@ -136,7 +136,7 @@ PaymentCustomer
   └─ PaymentTransaction
        ├─ PaymentLedgerEntry
        └─ Purchase (誰がどの商品を買ったか)
-Product (売る物の種類と ID・値段。記事の有料部分・オーディオのハイレゾ・漫画・画像の原寸)
+Product (売る物の種類と ID・値段。記事の有料部分・オーディオのハイレゾ・漫画・画像の原寸・メンバーシップ)
   └─ Purchase
 PaymentSeller (商品を売る人の受け取り口座)
 PaymentPayout
@@ -348,7 +348,7 @@ YouTubeのチャンネルと同様の概念。1人のユーザーが複数のチ
   - 買う：`POST /payment/checkout/product` に `product.ulid` を送る（「Product」の節）
 
 #### Product
-- 売る物の共通の表。売る人（`seller`）・種類（`type`：`Blog`・`Hires`・`Comic`・`Picture`・`Chat`）・売る物の ID（`object_id`：記事の id・オーディオの id・漫画の id・画像の id・チャットの id）・値段（`price`・`currency`）を持つ。種類と売る物の ID の組で一意。行があれば販売中
+- 売る物の共通の表。売る人（`seller`）・種類（`type`：`Blog`・`Hires`・`Comic`・`Picture`・`Chat`・`Membership`）・売る物の ID（`object_id`：記事の id・オーディオの id・漫画の id・画像の id・チャットの id・チャンネルの id）・値段（`price`・`currency`）を持つ。種類と売る物の ID の組で一意。行があれば販売中
 - 売る物の中身は種類ごとの表に置く。記事の有料部分は `Blog.paid_text`、ハイレゾのファイルは `Hires.file`、画像は `PictureImage.image`
 - 売る物を増やすときは、`ProductType` に値を足し、`product_media_type`（`utils/functions/map.py`）と値段の範囲（`domain/payment/product/validation.py`）に1か所ずつ足す。表・checkout・webhook は変えない
 - 買う（`POST /payment/checkout/product`・`create_product_checkout`）：`Product` があり、売る物が公開中で、自分が売る物でなく、チャットなら販売の締め切りを過ぎておらず、今使える購入が無く、売る人の口座が使えるときだけ決済の画面を作る。Stripe の destination charge で、売上は売る人の口座に送り、MyUs は利用料として値段の 15%（`PLATFORM_FEE_RATE`）を取る。決済が終わると売る物の詳細に戻る
@@ -613,6 +613,19 @@ flowchart TB
 
 #### Subscription
 - 継続課金の状態（顧客・決済会社のサブスクリプション ID・商品・契約時の値段・状態・期間）
+- 料金プランとメンバーシップの両方を持つ。料金プランは `product_code` がプランの名前で、`seller_id` が空。メンバーシップは `product_code` がメンバーシップの `Product` の ulid で、`seller_id` がチャンネルの持ち主の ulid
+- 料金プランの処理は、`SubscriptionFilterOption` の `product_codes` にプランの名前を渡して、プランのサブスクリプションだけを読む。メンバーシップのサブスクリプションは `UserPlan` を変えない
+
+#### メンバーシップ
+- 月額でチャンネルを応援する仕組み。チャンネルごとに1つで、段は1つだけ。月額は `Product` に種類 `Membership`、売る物の ID をチャンネルの id にして持つ
+- 開けるのは Premium 以上のプラン `Plan.is_membership` で、売り手の口座の登録が済んでいるチャンネルの持ち主だけ。足りなければ `error.membershipPlanRequired`
+- 月額は 100〜10,000。範囲の外は `error.membershipPriceRange`。通貨の決め方は有料コンテンツと同じ。月額を変えると、これから入る人の月額だけが変わる
+- 設定は `POST /payment/membership`・`save_membership`、やめるのは `POST /payment/membership/delete`・`delete_membership`。一度でも加入した人がいれば、やめられない `error.membershipHasMembers`。商品を消すと、`Subscription` を作り直すときに売り手が分からなくなるため
+- 状態は `GET /payment/membership`・`get_membership` で読む。月額と、見ている人が加入中か・解約予定か・期間の終わりを返す
+- 加入は `POST /payment/checkout/membership`・`create_membership_checkout`。自分のチャンネルでなく、持ち主のプランが Premium 以上で、まだ加入しておらず、持ち主の口座が使えるときだけ決済の画面を作る。月ごとの価格は Stripe の checkout の中で作る。有料コンテンツと同じ destination charge で、MyUs は月額の 15% `PLATFORM_FEE_RATE` を取る。決済が終わるとユーザーページに戻る
+- 持ち主のプランが Premium より下がると、新しく加入できなくなる `error.membershipClosed`。今のメンバーは、自分で解約するまで続く
+- 解約は `POST /payment/membership/cancel`・`cancel_membership`。料金プランと同じく期間の終わりの解約を予約する。解約の本体は `cancel_subscription_data` で、料金プランの解約と同じものを使う
+- 毎月の支払 `invoice.paid` では、売上 `Sale` に加えて、投稿者への送金を `Transfer` で記録する。送金は `PaymentPaidContent.transfer_balances` で受け取る
 
 #### PaymentTransaction
 - 1回の請求・支払（取引）。顧客・サブスクリプション・通貨・税率・状態・支払日・請求書の番号（Stripe の請求書の番号）を持つ

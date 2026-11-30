@@ -16,9 +16,10 @@ from myus.domain.payment.ledger.data import LedgerEntryData
 from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
 from myus.domain.payment.payout.data import PayoutData
 from myus.domain.payment.payout.interface import FilterOption as PayoutFilterOption, PageOption as PayoutPageOption, SortOption as PayoutSortOption, PayoutInterface
-from myus.domain.payment.plan import get_plan
+from myus.domain.payment.plan import PLAN_MAP, get_plan
 from myus.domain.payment.product.data import ProductData
 from myus.domain.payment.product.interface import FilterOption as ProductFilterOption, PageOption as ProductPageOption, SortOption as ProductSortOption, ProductInterface
+from myus.domain.payment.provider.data import CancelFailedData, CancelResult, CancelSuccessData
 from myus.domain.payment.provider.interface import PaymentInterface
 from myus.domain.payment.purchase.data import PurchaseData
 from myus.domain.payment.purchase.interface import FilterOption as PurchaseFilterOption, PageOption as PurchasePageOption, SortOption as PurchaseSortOption, PurchaseInterface
@@ -35,7 +36,7 @@ from myus.domain.payment.transaction.interface import FilterOption as Transactio
 from myus.domain.user.data import UserAllData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
-from myus.utils.common.result import AccessError, CommandError, FatalError, ForbiddenError, HistoryError, Result
+from myus.utils.common.result import AccessError, CommandError, ConflictError, FatalError, FindError, ForbiddenError, HistoryCorruptedError, HistoryError, NotFoundError, Result, ValidationError
 from myus.utils.enum.advertise import AdStatus
 from myus.utils.enum.es import ProjectorName
 from myus.utils.enum.i18n import Currency
@@ -43,6 +44,7 @@ from myus.utils.enum.payment import CancelError, LedgerEntryType, PaymentProvide
 from myus.utils.enum.user import PlanName
 from myus.utils.functions.map import country_currency, payment_status_rank
 from myus.utils.functions.payment import included_tax
+from myus.utils.functions.transaction import atomic_result
 from ..es._convert import handle_command
 from ..user._convert import save_user_data
 from ..user.core import get_user_data
@@ -123,7 +125,7 @@ def apply_payment_event(event: PaymentEventData) -> Result[None, CommandError]:
 @Result.shield_exception()
 def get_active_subscription_data(user_id: int) -> Result[SubscriptionData | None, FatalError]:
     repo = injector.get(SubscriptionInterface)
-    ids_ret = repo.get_ids(SubscriptionFilterOption(customer_user_id=user_id), SubscriptionSortOption(is_asc=False), SubscriptionPageOption())
+    ids_ret = repo.get_ids(SubscriptionFilterOption(customer_user_id=user_id, product_codes=list(PLAN_MAP)), SubscriptionSortOption(is_asc=False), SubscriptionPageOption())
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -139,6 +141,23 @@ def get_active_subscription_data(user_id: int) -> Result[SubscriptionData | None
         return Result.ok(None)
 
     return Result.ok(active_subscriptions[0])
+
+
+@Result.shield_exception()
+def get_membership_subscription_data(user_id: int, product_code: str) -> Result[SubscriptionData | None, FatalError]:
+    repo = injector.get(SubscriptionInterface)
+    ids_ret = repo.get_ids(SubscriptionFilterOption(customer_user_id=user_id, product_codes=[product_code]), SubscriptionSortOption(is_asc=False), SubscriptionPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    subscriptions_ret = repo.bulk_get(ids)
+    if subscriptions_ret.is_err:
+        return Result.err(subscriptions_ret.err_value)
+
+    subscriptions = subscriptions_ret.ok_value
+    active_subscriptions = [s for s in subscriptions if s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE)]
+    return Result.ok(active_subscriptions[0] if len(active_subscriptions) > 0 else None)
 
 
 @Result.shield_exception()
@@ -465,6 +484,61 @@ def save_cancellation_failure_data(provider: PaymentProvider, external_id: str, 
 
 
 @Result.shield_exception()
+def cancel_subscription_data(user_id: int, subscription: SubscriptionData) -> Result[CancelResult, FindError]:
+    customer_repo = injector.get(PaymentCustomerInterface)
+    customers_ret = customer_repo.bulk_get([subscription.payment_customer_id])
+    if customers_ret.is_err:
+        return Result.err(customers_ret.err_value)
+
+    customers = customers_ret.ok_value
+    provider = customers[0].provider
+    request_ret = atomic_result(lambda: save_cancellation_request_data(provider, subscription.external_id))
+    if request_ret.is_err:
+        match request_ret.err_value:
+            case ValidationError() as error:
+                return Result.err(NotFoundError(error.message))
+            case ConflictError() | HistoryCorruptedError() | FatalError() as error:
+                log.error("cancel request not saved", user_id=user_id, external_id=subscription.external_id, error=str(error))
+                return Result.err(FatalError("Payment cancel request not saved"))
+            case _:
+                assert_never(request_ret.err_value)
+
+    request_id = request_ret.ok_value
+    payment_repo = get_payment_repository(provider)
+    cancel_ret = payment_repo.cancel_subscription(subscription.external_id, request_id)
+    if cancel_ret.is_err:
+        return Result.err(cancel_ret.err_value)
+
+    cancellation = cancel_ret.ok_value
+    if isinstance(cancellation, CancelFailedData):
+        if cancellation.error == CancelError.NETWORK_ERROR:
+            log.warning("cancel result unknown", user_id=user_id, external_id=subscription.external_id, request_id=request_id)
+            return Result.ok(cancellation)
+
+        failure_ret = atomic_result(lambda: save_cancellation_failure_data(provider, subscription.external_id, cancellation.error))
+        if failure_ret.is_err:
+            log.error("cancel failure not saved", user_id=user_id, external_id=subscription.external_id, error=str(failure_ret.err_value))
+            return Result.err(FatalError("Payment cancel failure not saved"))
+
+        return Result.ok(cancellation)
+
+    if isinstance(cancellation, CancelSuccessData):
+        provider_subscription_ret = payment_repo.get_subscription(subscription.external_id)
+        if provider_subscription_ret.is_err:
+            return Result.err(provider_subscription_ret.err_value)
+
+        provider_subscription = provider_subscription_ret.ok_value
+        save_ret = atomic_result(lambda: save_provider_subscription_data(provider_subscription, datetime.now(timezone.utc)))
+        if save_ret.is_err:
+            log.error("cancel not saved", user_id=user_id, external_id=subscription.external_id, error=str(save_ret.err_value))
+            return Result.err(FatalError("Payment cancel not saved"))
+
+        log.info("cancel succeeded", user_id=user_id, external_id=subscription.external_id)
+
+    return Result.ok(cancellation)
+
+
+@Result.shield_exception()
 def save_provider_subscription_data(provider_subscription: ProviderSubscriptionData, occurred_at: datetime) -> Result[None, CommandError]:
     command_ret = save_subscription_event_data(provider_subscription, occurred_at)
     if command_ret.is_err:
@@ -593,11 +667,16 @@ def save_subscription_data(state: SubscriptionState) -> Result[None, FatalError]
         return Result.err(customer_ret.err_value)
 
     customer_id = customer_ret.ok_value
+    seller_ulid_ret = get_seller_ulid_data(detail.product_code)
+    if seller_ulid_ret.is_err:
+        return Result.err(seller_ulid_ret.err_value)
+
+    seller_ulid = seller_ulid_ret.ok_value
     status = convert_status(state)
     subscription = SubscriptionData(
         id=ids[0] if len(ids) > 0 else 0,
         payment_customer_id=customer_id,
-        seller_id="",
+        seller_id=seller_ulid,
         external_id=detail.external_id,
         product_code=detail.product_code,
         status=status,
@@ -611,12 +690,41 @@ def save_subscription_data(state: SubscriptionState) -> Result[None, FatalError]
     if subscription_ret.is_err:
         return Result.err(subscription_ret.err_value)
 
-    user_plan_ret = save_user_plan_data(user, state)
-    if user_plan_ret.is_err:
-        return Result.err(user_plan_ret.err_value)
+    if detail.product_code in PLAN_MAP:
+        user_plan_ret = save_user_plan_data(user, state)
+        if user_plan_ret.is_err:
+            return Result.err(user_plan_ret.err_value)
 
     log.info("updated_at", external_id=detail.external_id, status=status.value)
     return Result.ok(None)
+
+
+@Result.shield_exception()
+def get_seller_ulid_data(product_code: str) -> Result[str, FatalError]:
+    if product_code in PLAN_MAP:
+        return Result.ok("")
+
+    repo = injector.get(ProductInterface)
+    ids_ret = repo.get_ids(ProductFilterOption(ulid=product_code), ProductSortOption(), ProductPageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    products_ret = repo.bulk_get(ids)
+    if products_ret.is_err:
+        return Result.err(products_ret.err_value)
+
+    products = products_ret.ok_value
+    if len(products) == 0:
+        log.error("not found", product_code=product_code)
+        return Result.err(FatalError("Membership product not found"))
+
+    user_ret = get_user_data(user_id=products[0].seller_id)
+    if user_ret.is_err:
+        return Result.err(user_ret.err_value)
+
+    user = user_ret.ok_value
+    return Result.ok(user.user.ulid if user is not None else "")
 
 
 @Result.shield_exception()
@@ -633,7 +741,7 @@ def save_user_plan_data(user: UserAllData, state: SubscriptionState) -> Result[N
             )
         case EndedSubscription():
             repo = injector.get(SubscriptionInterface)
-            ids_ret = repo.get_ids(SubscriptionFilterOption(customer_user_id=user.user.id), SubscriptionSortOption(), SubscriptionPageOption())
+            ids_ret = repo.get_ids(SubscriptionFilterOption(customer_user_id=user.user.id, product_codes=list(PLAN_MAP)), SubscriptionSortOption(), SubscriptionPageOption())
             if ids_ret.is_err:
                 return Result.err(ids_ret.err_value)
 
@@ -722,6 +830,11 @@ def save_payment_data(event: PaymentEventData, paid: PaymentPaidContent) -> Resu
     ledger_ret = save_ledger_entry_data(payment_transaction.id, event.id, LedgerEntryType.SALE, [paid.balance])
     if ledger_ret.is_err:
         return Result.err(ledger_ret.err_value)
+
+    if len(paid.transfer_balances) > 0:
+        transfer_ret = save_ledger_entry_data(payment_transaction.id, event.id, LedgerEntryType.TRANSFER, paid.transfer_balances)
+        if transfer_ret.is_err:
+            return Result.err(transfer_ret.err_value)
 
     log.info("recorded", external_id=event.external_id, amount=paid.balance.amount)
     return Result.ok(None)
