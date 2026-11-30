@@ -982,13 +982,14 @@
     "subscribeRemove": {
       "title": "Unsubscribe",
       "confirm": "Unsubscribe from this channel?",
-      "action": "Unsubscribe"
+      "action": "Unsubscribe",
+      "count": "Subscribers"
     },
     "followRemove": {
       "title": "Unfollow",
       "confirm": "Unfollow this user?",
       "action": "Unfollow",
-      "followers": "Followers"
+      "count": "Followers"
     },
     "commentDelete": {
       "title": "Delete comment",

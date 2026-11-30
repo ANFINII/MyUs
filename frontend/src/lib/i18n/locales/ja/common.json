@@ -966,13 +966,14 @@
     "subscribeRemove": {
       "title": "チャンネル登録の解除",
       "confirm": "このチャンネルの登録を解除しますか？",
-      "action": "解除する"
+      "action": "解除する",
+      "count": "登録者数"
     },
     "followRemove": {
       "title": "フォローの解除",
       "confirm": "このユーザーのフォローを解除しますか？",
       "action": "解除する",
-      "followers": "フォロワー数"
+      "count": "フォロワー数"
     },
     "commentDelete": {
       "title": "コメントの削除",
