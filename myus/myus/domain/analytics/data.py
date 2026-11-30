@@ -12,3 +12,17 @@ class AnalyticsCountData:
     metric: AnalyticsMetric
     count: int
     counted_on: date
+
+
+@dataclass(frozen=True, slots=True)
+class AnalyticsDayTotalData:
+    metric: AnalyticsMetric
+    count: int
+    counted_on: date
+
+
+@dataclass(frozen=True, slots=True)
+class AnalyticsObjectTotalData:
+    object_id: int
+    object_type: AnalyticsObjectType
+    count: int

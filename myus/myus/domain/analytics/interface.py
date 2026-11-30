@@ -3,8 +3,11 @@ from dataclasses import dataclass, field
 from datetime import date
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
-from myus.utils.enum.analytics import AnalyticsMetric
-from .data import AnalyticsCountData
+from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric
+from .data import AnalyticsCountData, AnalyticsDayTotalData, AnalyticsObjectTotalData
+
+
+ANALYTICS_WORK_LIMIT = 10
 
 
 class SortType(Enum):
@@ -14,6 +17,7 @@ class SortType(Enum):
 @dataclass(frozen=True, slots=True)
 class FilterOption:
     owner_id: int = 0
+    object_types: list[AnalyticsObjectType] = field(default_factory=list)
     metrics: list[AnalyticsMetric] = field(default_factory=list)
     counted_from: date | None = None
     counted_to: date | None = None
@@ -38,6 +42,14 @@ class AnalyticsCountInterface(ABC):
 
     @abstractmethod
     def bulk_get(self, ids: list[int]) -> Result[list[AnalyticsCountData], FatalError]:
+        ...
+
+    @abstractmethod
+    def sum_by_day(self, filter: FilterOption) -> Result[list[AnalyticsDayTotalData], FatalError]:
+        ...
+
+    @abstractmethod
+    def sum_by_object(self, filter: FilterOption, page: PageOption) -> Result[list[AnalyticsObjectTotalData], FatalError]:
         ...
 
     @abstractmethod

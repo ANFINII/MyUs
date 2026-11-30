@@ -62,6 +62,7 @@
     "playlistNotFound": "プレイリストが見つかりません",
     "playlistPlanRequired": "プレイリストは有料プランで作成できます",
     "playlistLimit": "Basic プランで作成できるプレイリストは2つまでです",
+    "analyticsPlanRequired": "アナリティクスは Premium 以上のプランで使えます",
     "paidContentPlanRequired": "コンテンツの販売は Standard プラン以上でできます",
     "priceRange": "値段は 300〜50,000 で入力してください。ドルは 3.00〜500.00 です",
     "paidTextRequired": "値段を付けるときは有料部分を入力してください",

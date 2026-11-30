@@ -498,6 +498,13 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 - プランに関わらず全員の数を残す。見られるのを Premium 以上にするのは、読む側で決める
 - 閲覧は `view_count` を足したときだけ数える。フォローと登録は、状態が変わったときだけ数える
 - 数を足すときは `AnalyticsMetric` に値を足す。テーブルは変えない
+- 読むのは `GET /manage/analytics?period=28&media_type=Video`・`get_analytics`。料金プランの `is_analytics` が無い人は断る `error.analyticsPlanRequired`
+  - 期間 `AnalyticsPeriod` は 7・28・90・365 日。今日までの期間と、その前の同じ長さの期間を読む
+  - 何の数かごとに、日ごとの数 `counts` と前の期間の合計 `previous_total` を返す。合計は DB で日ごとに足す `sum_by_day`
+  - 作品ごとの閲覧数は、期間に多く見られた上位10件。DB で作品ごとに足す `sum_by_object`。消した作品は出さない
+  - メディアで絞ると、閲覧・いいね・コメントと作品ごとの閲覧数が絞られる。登録とフォローは絞らない
+  - 売上は口座を登録した人にだけ返す。帳簿の `Transfer`・`TransferReversal` を日ごとに足す。帳簿の金額は円なので通貨は円
+  - 作品を引く処理は `usecase/media/_convert.py` を使い、そちらが数を足すのに `usecase/analytics/_convert.py` を使うので、import が循環しないよう `usecase/analytics/core.py` に置いた
 
 #### Advertise
 - 広告コンテンツ管理

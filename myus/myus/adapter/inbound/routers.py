@@ -1,5 +1,6 @@
 from ninja import NinjaAPI
 from .advertise import AdvertiseAPI
+from .analytics import ManageAnalyticsAPI
 from .auth import AuthAPI
 from .category import CategoryAPI
 from .channel import ChannelAPI
@@ -37,6 +38,7 @@ api.add_router("/manage/media/chat", ManageChatAPI().router, tags=["Manage Chat"
 api.add_router("/manage/series", ManageSeriesAPI().router, tags=["Manage Series"])
 api.add_router("/manage/relation", ManageRelationAPI().router, tags=["Manage Relation"])
 api.add_router("/manage/advertise", ManageAdvertiseAPI().router, tags=["Manage Advertise"])
+api.add_router("/manage/analytics", ManageAnalyticsAPI().router, tags=["Manage Analytics"])
 
 api.add_router("/channel", ChannelAPI().router, tags=["Channel"])
 api.add_router("/media/home", HomeAPI().router, tags=["Media Home"])
