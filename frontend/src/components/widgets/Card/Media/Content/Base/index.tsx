@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Media } from 'types/internal/media/output'
 import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
@@ -13,9 +14,10 @@ interface Props {
 
 export default function CardMediaContentBase(props: Props): React.JSX.Element {
   const { media, isSide } = props
-  const { title, viewCount, likeCount, createdAt, channel } = media
+  const { title, viewCount, likeCount, isLimited, createdAt, channel } = media
   const { name } = channel
 
+  const { t } = useTranslation()
   const { formatTimeAgo } = useDatetime()
 
   return (
@@ -23,7 +25,10 @@ export default function CardMediaContentBase(props: Props): React.JSX.Element {
       <div title={title} className={style.media_title}>
         {title}
       </div>
-      <div className={style.channel}>{name}</div>
+      <div className={style.channel}>
+        {isLimited && <span className={style.limited}>{t('membership.limited')}</span>}
+        {name}
+      </div>
       <div className={style.stats}>
         <span className={style.stat}>
           <IconCaret size="14" />

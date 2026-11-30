@@ -24,6 +24,7 @@ import Textarea from 'components/parts/Input/Textarea'
 import ToggleCard from 'components/parts/Input/ToggleCard'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
+import LimitedToggle from 'components/widgets/LimitedToggle'
 import SaleInput from 'components/widgets/SaleInput'
 import style from '../../Form.module.scss'
 
@@ -36,7 +37,7 @@ interface Props {
 
 export default function ManageChatEdit(props: Props): React.JSX.Element {
   const { channels, categories, seller, data } = props
-  const { title, content, endsOn, saleEndsOn, isPublished, publishedAt, category } = data
+  const { title, content, endsOn, saleEndsOn, isLimited, isPublished, publishedAt, category } = data
   const price = data.product?.price.amount ?? 0
   const currency = data.product?.price.currency ?? seller.currency
   const categoryUlid = category.ulid
@@ -47,7 +48,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [isSale, setIsSale] = useState<boolean>(!!data.product)
-  const [values, setValues] = useState<ChatUpdateIn>({ title, content, price, isPublished, publishedAt, endsOn, saleEndsOn, categoryUlid })
+  const [values, setValues] = useState<ChatUpdateIn>({ title, content, price, isLimited, isPublished, publishedAt, endsOn, saleEndsOn, categoryUlid })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -63,6 +64,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleSaleEndsOn = (saleEndsOn: Date) => setValues({ ...values, saleEndsOn })
   const handleSaleEndsOnClear = () => setValues({ ...values, saleEndsOn: undefined })
+  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
 
@@ -97,6 +99,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
       <form method="POST" action="">
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
+          <LimitedToggle channelUlid={data.channel.ulid} isActive={values.isLimited} onClick={handleLimited} />
           <DateSelect label={t('manage.form.publishedAt')} value={values.publishedAt} mode="future" disabled={!isPublishedAtEdit} isTime onChange={handlePublishedAt} />
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={data.channel.ulid} options={channelOptions} disabled />
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />

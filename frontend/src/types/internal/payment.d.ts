@@ -35,6 +35,28 @@ export interface PaymentProductCheckoutIn {
   locale: Locale
 }
 
+export interface PaymentMembershipOut {
+  price?: Money
+  isClosed: boolean
+  isMember: boolean
+  isCanceled: boolean
+  periodEndsAt?: Date
+}
+
+export interface PaymentMembershipIn {
+  channelUlid: string
+  price: number
+}
+
+export interface PaymentMembershipChannelIn {
+  channelUlid: string
+}
+
+export interface PaymentMembershipCheckoutIn {
+  channelUlid: string
+  locale: Locale
+}
+
 export interface PaymentAdvertiseCheckoutIn {
   advertiseUlid: string
   locale: Locale
@@ -86,7 +108,7 @@ export interface Plan {
 }
 
 export interface PlanFeature {
-  key: 'individualAds' | 'hideGlobalAds' | 'videoAdsOff' | 'paidContent' | 'longHires' | 'playlist' | 'series' | 'aiChat' | 'basic' | 'mediaPost' | 'paidChat' | 'withAds' | 'videoUpload'
+  key: 'individualAds' | 'hideGlobalAds' | 'videoAdsOff' | 'paidContent' | 'longHires' | 'playlist' | 'series' | 'aiChat' | 'basic' | 'mediaPost' | 'paidChat' | 'withAds' | 'videoUpload' | 'membership'
   count?: number
   value?: string
   isDetailOnly?: boolean

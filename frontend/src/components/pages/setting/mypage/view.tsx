@@ -13,6 +13,7 @@ import HStack from 'components/parts/Stack/Horizontal'
 import Table from 'components/parts/Table'
 import TableRow from 'components/parts/Table/Row'
 import LightBox from 'components/widgets/LightBox'
+import MembershipSetting from './MembershipSetting'
 import style from '../Setting.module.scss'
 
 interface Props {
@@ -100,6 +101,9 @@ export default function SettingMypage(props: Props): React.JSX.Element {
             </TableRow>
             <TableRow isIndent label={t('setting.mypage.description')}>
               <div className={cx('pv_4 ws_wrap', style.text_scroll)}>{channel.description}</div>
+            </TableRow>
+            <TableRow isIndent label={t('setting.mypage.membership')}>
+              <MembershipSetting channelUlid={channel.ulid} plan={mypage.plan} />
             </TableRow>
           </>
         )}

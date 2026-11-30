@@ -28,7 +28,7 @@ import { getBlog, getChat, getComic, getAudio, getPicture, getVideo } from 'api/
 import { getBlogs, getChats, getComics, getHome, getAudios, getPictures, getVideos } from 'api/internal/media/list'
 import { getWatchLaterVideos } from 'api/internal/media/watchLater'
 import { getMessageLinks } from 'api/internal/message'
-import { getPaymentAdPrice, getPaymentPlans, getPaymentSeller, getPaymentSubscription } from 'api/internal/payment'
+import { getPaymentAdPrice, getPaymentMembership, getPaymentPlans, getPaymentSeller, getPaymentSubscription } from 'api/internal/payment'
 import { getPlaylist, getPlaylists, getUserPlaylists } from 'api/internal/playlist'
 import { getRelation, getRelationChildren } from 'api/internal/relation'
 import { getSeries, getSeriesList } from 'api/internal/series'
@@ -93,6 +93,8 @@ export const settingNotificationQuery = () => queryOptions({ queryKey: queryKeys
 export const paymentSubscriptionQuery = () => queryOptions({ queryKey: queryKeys.paymentSubscription, queryFn: () => toQuery(getPaymentSubscription()), refetchOnMount: false })
 export const paymentPlansQuery = () => queryOptions({ queryKey: queryKeys.paymentPlans, queryFn: () => toQuery(getPaymentPlans()), refetchOnMount: false })
 export const paymentSellerQuery = () => queryOptions({ queryKey: queryKeys.paymentSeller, queryFn: () => toQuery(getPaymentSeller()), refetchOnMount: false })
+export const paymentMembershipQuery = (channelUlid: string) =>
+  queryOptions({ queryKey: queryKeys.paymentMembership(channelUlid), queryFn: () => toQuery(getPaymentMembership(channelUlid)), refetchOnMount: false })
 export const paymentAdPriceQuery = (params: AdvertisePriceParams) =>
   queryOptions({ queryKey: queryKeys.paymentAdPrice(params), queryFn: () => toQuery(getPaymentAdPrice(params)), refetchOnMount: false })
 

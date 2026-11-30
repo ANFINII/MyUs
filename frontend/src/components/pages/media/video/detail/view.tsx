@@ -11,6 +11,7 @@ import ExImage from 'components/parts/ExImage'
 import AdvertiseVideo from 'components/widgets/AdvertiseVideo'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
+import PaywallMembership from 'components/widgets/Paywall/Membership'
 import style from './Detail.module.scss'
 
 const VideoPlayer = lazy(() => import('components/widgets/Video'))
@@ -30,6 +31,8 @@ export default function VideoDetail(props: Props): React.JSX.Element {
   const [isTheater, setIsTheater] = useState<boolean>(false)
   const [advertise, setAdvertise] = useState<Advertise | null>(videoAd)
 
+  const isMemberLocked = detail.isLimited && !detail.mediaUser.isMember
+
   const handleAdEnd = () => {
     setAdvertise(null)
     setIsAutoplay(true)
@@ -44,7 +47,9 @@ export default function VideoDetail(props: Props): React.JSX.Element {
       <MediaDetail isPublished={isPublished}>
         <div className={cx(style.media_detail_video, isTheater && style.theater)}>
           <div className={style.contents}>
-            {advertise !== null ? (
+            {isMemberLocked ? (
+              <ExImage src={image} />
+            ) : advertise !== null ? (
               <AdvertiseVideo item={advertise} onEnd={handleAdEnd} />
             ) : (
               <Suspense fallback={<ExImage src={image} />}>
@@ -62,6 +67,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
             )}
           </div>
         </div>
+        {isMemberLocked && <PaywallMembership channelUlid={other.channel.ulid} />}
         <MediaDetailCommon media={{ mediaPath: MediaPath.Video, ...other }} list={list} series={series} />
       </MediaDetail>
     </Main>

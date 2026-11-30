@@ -70,6 +70,14 @@
     "notPaidContent": "販売していません",
     "purchaseOwnContent": "自分が販売しているものは購入できません",
     "alreadyPurchased": "すでに購入しています",
+    "membershipPriceRange": "月額は 100〜10,000 の間にしてください",
+    "membershipPlanRequired": "メンバーシップは Premium 以上のプランで開けます",
+    "membershipHasMembers": "一度でも加入した人がいたメンバーシップは閉じられません",
+    "membershipNotFound": "このチャンネルはメンバーシップを開いていません",
+    "membershipClosed": "このチャンネルはメンバーの受付を止めています",
+    "joinOwnMembership": "自分のチャンネルのメンバーにはなれません",
+    "alreadyMember": "すでにメンバーです",
+    "forbidden": "この操作はできません",
     "sellerNotReady": "投稿者が販売の準備をしているため、今は購入できません",
     "deletePurchased": "購入した人がいるため、削除できません",
     "saleStopPurchased": "購入した人がいるため、販売をやめられません",
@@ -497,6 +505,9 @@
     "form": {
       "publish": "公開する",
       "publishedAt": "公開日時",
+      "limited": "メンバー限定",
+      "limitedHint": "メンバーシップを開くと選べます。",
+      "limitedSetting": "マイページ設定へ",
       "advertise": "全体広告を入れる",
       "adPlanHint": "動画の広告を外すには、Standard 以上のプランが必要です。",
       "channel": "チャンネル",
@@ -671,7 +682,16 @@
       "createChannel": "チャンネル作成",
       "avatar": "アバター画像",
       "channelName": "チャンネル名",
-      "description": "説明"
+      "description": "説明",
+      "membership": "メンバーシップ",
+      "membershipNone": "開いていません",
+      "membershipPrice": "月 {{price}}",
+      "membershipOpen": "メンバーシップを開く",
+      "membershipPriceLabel": "月額 {{currency}}",
+      "membershipHint": "100〜10,000 の間で決めます。変えると、これから入る人の月額だけが変わります。一度でも加入した人がいたら、閉じられません。",
+      "membershipPlanHint": "メンバーシップは Premium 以上のプランで開けます。",
+      "membershipSaved": "メンバーシップを保存しました",
+      "membershipDeleted": "メンバーシップを閉じました"
     },
     "channelCreate": {
       "title": "チャンネル作成",
@@ -765,6 +785,7 @@
         "paidContent": "コンテンツの販売",
         "paidChat": "有料チャット",
         "longHires": "1時間以上のハイレゾの投稿",
+        "membership": "メンバーシップ",
         "playlist": "プレイリスト作成",
         "series": "シリーズ作成",
         "aiChat": "チャットで AI 連携",
@@ -787,7 +808,8 @@
           "videoAdsOff": "動画の広告を外す",
           "paidContent": "コンテンツの販売",
           "paidChat": "有料チャット",
-          "longHires": "1時間以上のハイレゾの投稿"
+          "longHires": "1時間以上のハイレゾの投稿",
+          "membership": "メンバーシップ"
         },
         "description": {
           "basic": "コメント・フォロー・いいね・通知など。",
@@ -801,7 +823,8 @@
           "videoAdsOff": "Standard プラン以上では、自分の動画に流れる広告を動画ごとに外せます。Basic プラン以下では外す設定ができず、本編の前と10分ごとに広告が流れます。",
           "paidContent": "ハイレゾ音源・ブログの有料部分・漫画・画像を売れます。ブログの値段は、Standard は5,000円まで、Premium 以上は50,000円まで付けられます。売上を受け取る口座の登録が必要で、売上の15%をシステム利用料としていただきます。",
           "paidChat": "参加を有料にしたチャットを開けます。買った人は、チャットの期間の終わりまで参加できます。期間を決めていないチャットは、買ってから30日参加できます。販売の締め切りは投稿者が決めます。値段は、Standard は10,000円まで、Premium 以上は50,000円まで付けられます。売上を受け取る口座の登録が必要で、売上の15%をシステム利用料としていただきます。",
-          "longHires": "長さが1時間以上のハイレゾ音源も投稿して販売できます。Standard で投稿できるのは1時間未満のものだけです。"
+          "longHires": "長さが1時間以上のハイレゾ音源も投稿して販売できます。Standard で投稿できるのは1時間未満のものだけです。",
+          "membership": "チャンネルごとに、月額で応援してもらうメンバーシップを開けます。月額は 100〜10,000 円で、メンバーだけが見られる投稿とチャットを作れます。売上を受け取る口座の登録が必要で、売上の15%をシステム利用料としていただきます。"
         }
       }
     }
@@ -830,6 +853,20 @@
     "subscribe": "登録する",
     "subscribedToast": "チャンネルを登録しました",
     "unsubscribedToast": "チャンネル登録を解除しました"
+  },
+  "membership": {
+    "limited": "メンバー限定",
+    "join": "メンバーになる",
+    "member": "メンバー",
+    "closed": "メンバーの受付を止めています",
+    "perMonth": "/ 月",
+    "wallTitle": "メンバー限定の投稿です",
+    "chatWallTitle": "メンバー限定のチャットです",
+    "notice": "メンバーになると、このチャンネルのメンバー限定の投稿とチャットをすべて見られます。",
+    "nextPayment": "次の支払は {{periodEnd}} です。",
+    "cancel": "解約する",
+    "canceled": "解約しました。{{periodEnd}} まで見られます",
+    "canceledNotice": "解約しました。{{periodEnd}} まで見られます。"
   },
   "watchLater": {
     "add": "後で見る",

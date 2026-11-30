@@ -27,6 +27,7 @@ import ToggleCard from 'components/parts/Input/ToggleCard'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import ImageListEditor from 'components/widgets/ImageListEditor'
+import LimitedToggle from 'components/widgets/LimitedToggle'
 import ComicModal from 'components/widgets/Modal/Comic'
 import SaleInput from 'components/widgets/SaleInput'
 import style from '../../Form.module.scss'
@@ -40,7 +41,7 @@ interface Props {
 
 export default function ManageComicEdit(props: Props): React.JSX.Element {
   const { channels, categories, seller, data } = props
-  const { title, content, freePages, isPublished, publishedAt, category } = data
+  const { title, content, freePages, isLimited, isPublished, publishedAt, category } = data
   const price = data.product?.price.amount ?? 0
   const currency = data.product?.price.currency ?? seller.currency
   const categoryUlid = category.ulid
@@ -54,7 +55,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
   const [isSale, setIsSale] = useState<boolean>(!!data.product)
   const [previewCover, setPreviewCover] = useState<string>('')
   const [pages, setPages] = useState<ImageItem[]>(data.pages.map((page) => ({ key: page.path, src: page.url })))
-  const [values, setValues] = useState<Omit<ComicUpdateIn, 'pages'>>({ title, content, price, isPublished, publishedAt, freePages, categoryUlid })
+  const [values, setValues] = useState<Omit<ComicUpdateIn, 'pages'>>({ title, content, price, isLimited, isPublished, publishedAt, freePages, categoryUlid })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -68,6 +69,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
   const handleSale = () => setIsSale(!isSale)
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleFreePages = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, freePages: Number(e.target.value) })
+  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
 
@@ -115,6 +117,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
+          <LimitedToggle channelUlid={data.channel.ulid} isActive={values.isLimited} onClick={handleLimited} />
           <DateSelect label={t('manage.form.publishedAt')} value={values.publishedAt} mode="future" disabled={!isPublishedAtEdit} isTime onChange={handlePublishedAt} />
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={data.channel.ulid} options={channelOptions} disabled />
           <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />

@@ -29,6 +29,7 @@ import SectionMain from 'components/widgets/Message/SectionMain'
 import SectionNav from 'components/widgets/Message/SectionNav'
 import SectionThread from 'components/widgets/Message/SectionThread'
 import Paywall from 'components/widgets/Paywall'
+import PaywallMembership from 'components/widgets/Paywall/Membership'
 import style from './Detail.module.scss'
 
 interface ChatDetailState {
@@ -132,7 +133,8 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const isPeriod = !!detail.endsOn && dateLocal(detail.endsOn) <= dateLocal()
   const isDisabled = isPeriod || !user.isActive
   const isOwner = user.isActive && user.ulid === detail.channel.owner.ulid
-  const isLocked = !!product && !isOwner && !isPurchased
+  const isMemberLocked = detail.isLimited && !detail.mediaUser.isMember
+  const isLocked = isMemberLocked || (!!product && !isOwner && !isPurchased)
   const isSaleClosed = !!saleEndsOn && dateLocal(saleEndsOn) < dateLocal()
   const isSubscribeDisabled = !user.isActive || user.ulid === detail.channel.owner.ulid
   const headerDetail = { ...detail, likeCount, joinedCount, threadCount, hashtags, mediaUser: { ...detail.mediaUser, isLike, isSubscribe } }
@@ -369,7 +371,11 @@ export default function ChatDetail(props: Props): React.JSX.Element {
               <div className={style.main_column}>
                 <SectionHeader detail={headerDetail} sound={sound} onDrawer={handleDrawer} onContent={handleContent} onSound={handleSound} />
                 <div className={style.main_body}>
-                  {isLocked && product ? (
+                  {isMemberLocked ? (
+                    <div className={style.paywall_area}>
+                      <PaywallMembership title={t('membership.chatWallTitle')} channelUlid={detail.channel.ulid} />
+                    </div>
+                  ) : isLocked && product ? (
                     <div className={style.paywall_area}>
                       <Paywall
                         title={t('media.chat.paywallTitle')}

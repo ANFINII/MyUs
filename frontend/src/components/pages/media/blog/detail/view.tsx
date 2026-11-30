@@ -8,6 +8,7 @@ import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
 import MediaSeriesPager from 'components/widgets/Media/Series/Pager'
 import Paywall from 'components/widgets/Paywall'
+import PaywallMembership from 'components/widgets/Paywall/Membership'
 import Toc from 'components/widgets/Toc'
 import TocMobile from 'components/widgets/Toc/Mobile'
 import style from './BlogDetail.module.scss'
@@ -23,7 +24,8 @@ export default function BlogDetail(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
 
-  const isLocked = !!product && paidText === '' && !isPurchased
+  const isMemberLocked = other.isLimited && !other.mediaUser.isMember
+  const isLocked = !isMemberLocked && !!product && paidText === '' && !isPurchased
   const article = buildToc(richtext, paidText)
 
   return (
@@ -33,7 +35,11 @@ export default function BlogDetail(props: Props): React.JSX.Element {
           <div className={style.main}>
             <h1 className={style.title}>{other.title}</h1>
             {article.headings.length > 0 && <TocMobile headings={article.headings} className={style.mobile_toc} />}
-            <BlogArticle richtext={article.richtext} paidText={article.paidText} isPromotion={isPromotion} />
+            {isMemberLocked ? (
+              <PaywallMembership channelUlid={other.channel.ulid} />
+            ) : (
+              <BlogArticle richtext={article.richtext} paidText={article.paidText} isPromotion={isPromotion} />
+            )}
             {isLocked && product && <Paywall title={t('media.blog.paywallTitle')} notice={t('media.blog.paywallNotice')} product={product} />}
             <MediaSeriesPager
               series={series}

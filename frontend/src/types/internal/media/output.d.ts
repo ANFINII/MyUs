@@ -22,6 +22,7 @@ export interface SearchParams {
 export interface MediaUser {
   isLike: boolean
   isSubscribe: boolean
+  isMember: boolean
 }
 
 export interface WatchLaterOut {
@@ -34,6 +35,7 @@ export interface Media {
   content: string
   viewCount: number
   likeCount: number
+  isLimited: boolean
   isPublished: boolean
   publishedAt: Date
   createdAt: Date
@@ -48,6 +50,7 @@ export interface MediaDetail {
   content: string
   viewCount: number
   likeCount: number
+  isLimited: boolean
   isPublished: boolean
   publishedAt: Date
   createdAt: Date

@@ -42,20 +42,24 @@ export function AudioPlayerProvider(props: Props): React.JSX.Element {
 
   const play = (items: Audio[], i: number) => {
     const first = items[i]
-    setOriginal(items)
-    if (isShuffle && first) {
-      setQueue(shuffleFrom(items, first))
+    if (!first || first.audio === '') return
+    const playable = items.filter((item) => item.audio !== '')
+    setOriginal(playable)
+    if (isShuffle) {
+      setQueue(shuffleFrom(playable, first))
       setIndex(0)
       return
     }
-    setQueue(items)
-    setIndex(i)
+    setQueue(playable)
+    setIndex(playable.indexOf(first))
   }
 
   const playShuffle = (items: Audio[]) => {
+    const playable = items.filter((item) => item.audio !== '')
+    if (playable.length === 0) return
     setIsShuffle(true)
-    setOriginal(items)
-    setQueue(shuffleItems(items))
+    setOriginal(playable)
+    setQueue(shuffleItems(playable))
     setIndex(0)
   }
 

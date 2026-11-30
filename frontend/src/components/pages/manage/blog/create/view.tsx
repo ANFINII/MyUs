@@ -24,12 +24,13 @@ import Textarea from 'components/parts/Input/Textarea'
 import ToggleCard from 'components/parts/Input/ToggleCard'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
+import LimitedToggle from 'components/widgets/LimitedToggle'
 import BlogModal from 'components/widgets/Modal/Blog'
 import PaidTextInput from 'components/widgets/PaidTextInput'
 import TextEditor from 'components/widgets/TextEditor'
 import style from '../../Form.module.scss'
 
-const initBlog = { categoryUlid: '', isPublished: true, title: '', content: '', richtext: '', paidText: '', price: 0, isPromotion: false }
+const initBlog = { categoryUlid: '', isLimited: false, isPublished: true, title: '', content: '', richtext: '', paidText: '', price: 0, isPromotion: false }
 
 interface Props {
   channels: Channel[]
@@ -61,6 +62,7 @@ export default function BlogCreate(props: Props): React.JSX.Element {
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleFile = (file: File) => setValues({ ...values, image: file })
   const handlePromotion = () => setValues({ ...values, isPromotion: !values.isPromotion })
+  const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
   const handleSale = () => setIsSale(!isSale)
@@ -104,6 +106,7 @@ export default function BlogCreate(props: Props): React.JSX.Element {
       <form method="POST" action="">
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
+          <LimitedToggle channelUlid={values.channelUlid} isActive={values.isLimited} onClick={handleLimited} />
           <DateSelect label={t('manage.form.publishedAt')} value={values.publishedAt} mode="future" isTime onChange={handlePublishedAt} />
           <ToggleCard label={t('manage.form.promotion')} isActive={values.isPromotion} onClick={handlePromotion} />
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={values.channelUlid} options={channelOptions} onChange={handleSelect} />

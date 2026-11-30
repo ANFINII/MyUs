@@ -149,6 +149,27 @@
     }
   }
 
+  &.gold {
+    color: rgb(175, 120, 0);
+    border: 1px solid rgb(215, 160, 40);
+    background: rgb(255, 245, 215);
+
+    &:hover {
+      background: rgb(255, 235, 185);
+    }
+
+    &:active {
+      background: rgb(255, 225, 160);
+    }
+
+    &:disabled {
+      color: rgb(200, 170, 110);
+      border: 1px solid rgb(235, 215, 165);
+      background: rgb(255, 250, 235);
+      cursor: initial;
+    }
+  }
+
   .spinner {
     position: absolute;
   }
