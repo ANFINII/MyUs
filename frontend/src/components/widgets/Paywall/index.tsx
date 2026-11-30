@@ -4,7 +4,6 @@ import { Product } from 'types/internal/payment'
 import { postPaymentProductCheckout } from 'api/internal/payment'
 import { FetchError } from 'utils/constants/enum'
 import { toLocale } from 'utils/functions/convert'
-import cx from 'utils/functions/cx'
 import { formatPrice } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
@@ -20,11 +19,10 @@ interface Props {
   notice: string
   product: Product
   isSaleClosed?: boolean
-  className?: string
 }
 
 export default function Paywall(props: Props): React.JSX.Element {
-  const { title, label, notice, product, isSaleClosed = false, className } = props
+  const { title, label, notice, product, isSaleClosed = false } = props
 
   const router = useRouter()
   const { t, i18n } = useTranslation()
@@ -45,7 +43,7 @@ export default function Paywall(props: Props): React.JSX.Element {
   }
 
   return (
-    <section className={cx(style.paywall, className)}>
+    <section className={style.paywall}>
       <p className={style.paywall_title}>{title}</p>
       {label && <p className={style.paywall_label}>{label}</p>}
       <p className={style.paywall_price}>{formatPrice(product.price.amount, product.price.currency, i18n.language)}</p>
