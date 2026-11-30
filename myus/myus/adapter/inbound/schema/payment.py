@@ -13,6 +13,20 @@ class PaymentProductCheckoutIn(BaseModel):
     locale: Locale
 
 
+class PaymentMembershipCheckoutIn(BaseModel):
+    channel_ulid: str
+    locale: Locale
+
+
+class PaymentMembershipIn(BaseModel):
+    channel_ulid: str
+    price: int
+
+
+class PaymentMembershipChannelIn(BaseModel):
+    channel_ulid: str
+
+
 class PaymentAdvertiseCheckoutIn(BaseModel):
     advertise_ulid: str
     locale: Locale
@@ -85,3 +99,10 @@ class ProductOut(BaseModel):
 class PaymentPlanOut(BaseModel):
     name: str
     price: MoneyOut
+
+
+class PaymentMembershipOut(BaseModel):
+    price: MoneyOut | None
+    is_member: bool
+    is_canceled: bool
+    period_ends_at: datetime | None

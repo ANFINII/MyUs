@@ -233,11 +233,18 @@ def stripe_event_content(event_type: WebhookEventType, obj: dict[str, Any]) -> t
             if len(payment_intent_id) == 0:
                 return None
 
-            payment_intent = stripe.PaymentIntent.retrieve(payment_intent_id, expand=["latest_charge.balance_transaction"])
+            payment_intent = stripe.PaymentIntent.retrieve(payment_intent_id, expand=["latest_charge.balance_transaction", "latest_charge.transfer.balance_transaction"])
             charge = payment_intent.latest_charge
             if not isinstance(charge, stripe.Charge) or not isinstance(charge.balance_transaction, stripe.BalanceTransaction):
                 raise ValueError(f"balance_transaction missing payment_intent={payment_intent.id}")
-            return payment_intent.id, convert_stripe_paid(invoice, charge.balance_transaction)
+
+            transfer = charge.transfer
+            if transfer is None:
+                return payment_intent.id, convert_stripe_paid(invoice, charge.balance_transaction, [])
+
+            if not isinstance(transfer, stripe.Transfer) or not isinstance(transfer.balance_transaction, stripe.BalanceTransaction):
+                raise ValueError(f"transfer missing payment_intent={payment_intent.id}")
+            return payment_intent.id, convert_stripe_paid(invoice, charge.balance_transaction, [transfer.balance_transaction])
         case WebhookEventType.PAYMENT_FAILED:
             invoice = stripe.Invoice.construct_from(obj, stripe.api_key)
             payment_intent_id = stripe_invoice_payment_intent_id(invoice, "open")

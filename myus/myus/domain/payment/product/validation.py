@@ -16,6 +16,8 @@ PICTURE_PRICE_MAX = 5000
 CHAT_PRICE_MIN = 500
 CHAT_PRICE_MAX = 50000
 CHAT_STANDARD_PRICE_MAX = 10000
+MEMBERSHIP_PRICE_MIN = 100
+MEMBERSHIP_PRICE_MAX = 10000
 
 
 def price_range(product_type: ProductType) -> tuple[int, int]:
@@ -30,6 +32,8 @@ def price_range(product_type: ProductType) -> tuple[int, int]:
             return PICTURE_PRICE_MIN, PICTURE_PRICE_MAX
         case ProductType.CHAT:
             return CHAT_PRICE_MIN, CHAT_PRICE_MAX
+        case ProductType.MEMBERSHIP:
+            return MEMBERSHIP_PRICE_MIN, MEMBERSHIP_PRICE_MAX
         case _:
             assert_never(product_type)
 
@@ -40,7 +44,7 @@ def standard_price_max(product_type: ProductType) -> int:
             return BLOG_STANDARD_PRICE_MAX
         case ProductType.CHAT:
             return CHAT_STANDARD_PRICE_MAX
-        case ProductType.HIRES | ProductType.COMIC | ProductType.PICTURE:
+        case ProductType.HIRES | ProductType.COMIC | ProductType.PICTURE | ProductType.MEMBERSHIP:
             _, price_max = price_range(product_type)
             return price_max
         case _:
@@ -59,6 +63,8 @@ def price_range_error(product_type: ProductType) -> str:
             return "error.picturePriceRange"
         case ProductType.CHAT:
             return "error.chatPriceRange"
+        case ProductType.MEMBERSHIP:
+            return "error.membershipPriceRange"
         case _:
             assert_never(product_type)
 

@@ -16,6 +16,7 @@ class ProductType(str, Enum):
     COMIC = "Comic"
     PICTURE = "Picture"
     CHAT = "Chat"
+    MEMBERSHIP = "Membership"
 
 
 class CheckoutError(str, Enum):

@@ -65,7 +65,7 @@ def country_currency(country: Country) -> Currency:
             return Currency.USD
 
 
-def product_media_type(product_type: ProductType) -> MediaType:
+def product_media_type(product_type: ProductType) -> MediaType | None:
     match product_type:
         case ProductType.BLOG:
             return MediaType.BLOG
@@ -77,6 +77,8 @@ def product_media_type(product_type: ProductType) -> MediaType:
             return MediaType.PICTURE
         case ProductType.CHAT:
             return MediaType.CHAT
+        case ProductType.MEMBERSHIP:
+            return None
         case _:
             assert_never(product_type)
 

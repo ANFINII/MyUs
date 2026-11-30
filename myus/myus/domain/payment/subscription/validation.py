@@ -10,7 +10,7 @@ def validate(obj: SubscriptionData) -> Result[None, ValidationError]:
     if len(obj.external_id) == 0:
         return Result.err(ValidationError("error.externalIdRequired"))
 
-    if get_plan(obj.product_code) is None:
+    if len(obj.seller_id) == 0 and get_plan(obj.product_code) is None:
         return Result.err(ValidationError("error.planUnknown"))
 
     if obj.price.amount < 0:

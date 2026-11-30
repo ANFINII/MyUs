@@ -21,6 +21,8 @@ class SubscriptionRepository(SubscriptionInterface):
             q_list.append(Q(payment_customer__provider=filter.provider))
         if len(filter.external_id) > 0:
             q_list.append(Q(external_id=filter.external_id))
+        if len(filter.product_codes) > 0:
+            q_list.append(Q(product_code__in=filter.product_codes))
 
         field_name = sort.sort_type.name.lower()
         order_by_key = field_name if sort.is_asc else f"-{field_name}"
