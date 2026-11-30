@@ -10,16 +10,17 @@ import IconPlus from 'components/parts/Icon/Plus'
 
 interface Props {
   videoUlid: string
+  isWatchLater: boolean
   className?: string
 }
 
 export default function WatchLaterAdd(props: Props): React.JSX.Element {
-  const { videoUlid, className } = props
+  const { videoUlid, isWatchLater: initWatchLater, className } = props
 
   const { t } = useTranslation()
   const { user } = useUser()
   const { handleToast } = useToast()
-  const [isWatchLater, setIsWatchLater] = useState<boolean>(false)
+  const [isWatchLater, setIsWatchLater] = useState<boolean>(initWatchLater)
 
   const handleWatchLater = async () => {
     if (!user.isActive) return handleToast(t('status.loginRequired'), true)

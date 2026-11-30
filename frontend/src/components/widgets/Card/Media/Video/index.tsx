@@ -8,10 +8,11 @@ import CardMediaContent from '../Content'
 
 interface Props {
   item: Video
+  isWatchLater?: boolean
 }
 
 export default function VideoCard(props: Props): React.JSX.Element {
-  const { item } = props
+  const { item, isWatchLater = false } = props
   const { ulid, image, convert } = item
 
   const router = useRouter()
@@ -32,7 +33,7 @@ export default function VideoCard(props: Props): React.JSX.Element {
       <div onClick={handleClick} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
         <video ref={videoRef} src={convert} poster={image} muted loop playsInline preload="none" className={style.video} />
       </div>
-      <WatchLaterAdd videoUlid={ulid} className={style.watch_later_add} />
+      <WatchLaterAdd videoUlid={ulid} isWatchLater={isWatchLater} className={style.watch_later_add} />
       <CardMediaContent href={`/media/video/${ulid}`} media={item} />
     </Card>
   )
