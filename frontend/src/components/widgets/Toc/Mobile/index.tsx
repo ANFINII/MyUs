@@ -8,7 +8,7 @@ interface Props {
   className?: string
 }
 
-export default function BlogTocMobile(props: Props): React.JSX.Element {
+export default function TocMobile(props: Props): React.JSX.Element {
   const { headings, className } = props
 
   const { t } = useTranslation()
@@ -22,7 +22,7 @@ export default function BlogTocMobile(props: Props): React.JSX.Element {
   return (
     <details className={cx(style.toc, className)}>
       <summary className={style.summary}>
-        <span>{t('media.blog.toc')}</span>
+        <span>{t('toc')}</span>
         <span className={style.count}>{headings.length}</span>
       </summary>
       <ol className={style.list}>

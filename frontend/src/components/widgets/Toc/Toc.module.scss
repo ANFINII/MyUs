@@ -3,7 +3,7 @@
   top: 32px;
   display: flex;
   flex-direction: column;
-  max-height: calc(100vh - 212px);
+  max-height: 460px;
   border-radius: 10px;
   background: rgb(255, 255, 255);
 
@@ -108,6 +108,15 @@
       width: 2px;
       content: '';
       background: transparent;
+    }
+
+    .text {
+      display: block;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      -webkit-line-clamp: 1;
+      line-clamp: 1;
+      overflow: hidden;
     }
 
     &:hover {

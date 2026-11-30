@@ -4,12 +4,12 @@ import { MediaPath } from 'utils/constants/enum'
 import { buildToc } from 'utils/functions/media/blog'
 import Main from 'components/layout/Main'
 import BlogArticle from 'components/widgets/BlogArticle'
-import BlogToc from 'components/widgets/BlogToc'
-import BlogTocMobile from 'components/widgets/BlogToc/Mobile'
 import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
 import MediaSeriesPager from 'components/widgets/Media/Series/Pager'
 import Paywall from 'components/widgets/Paywall'
+import Toc from 'components/widgets/Toc'
+import TocMobile from 'components/widgets/Toc/Mobile'
 import style from './BlogDetail.module.scss'
 
 interface Props {
@@ -32,7 +32,7 @@ export default function BlogDetail(props: Props): React.JSX.Element {
         <div className={style.media_detail}>
           <div className={style.main}>
             <h1 className={style.title}>{other.title}</h1>
-            {article.headings.length > 0 && <BlogTocMobile headings={article.headings} className={style.mobile_toc} />}
+            {article.headings.length > 0 && <TocMobile headings={article.headings} className={style.mobile_toc} />}
             <BlogArticle richtext={article.richtext} paidText={article.paidText} isPromotion={isPromotion} />
             {isLocked && product && <Paywall title={t('media.blog.paywallTitle')} notice={t('media.blog.paywallNotice')} product={product} />}
             <MediaSeriesPager
@@ -44,7 +44,7 @@ export default function BlogDetail(props: Props): React.JSX.Element {
               className={style.pager}
             />
           </div>
-          <aside className={style.side}>{article.headings.length > 0 && <BlogToc headings={article.headings} className={style.toc} />}</aside>
+          <aside className={style.side}>{article.headings.length > 0 && <Toc headings={article.headings} className={style.toc} />}</aside>
         </div>
         <MediaDetailCommon media={{ mediaPath: MediaPath.Blog, ...other }} list={list} series={series} />
       </MediaDetail>

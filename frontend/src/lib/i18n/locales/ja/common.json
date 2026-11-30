@@ -878,6 +878,7 @@
   "mediaDetail": {
     "unpublished": "非公開に設定されてます!"
   },
+  "toc": "目次",
   "comment": {
     "total": "コメント総数",
     "placeholder": "コメント入力",
@@ -1286,7 +1287,6 @@
         "p2": "シリーズで物語をつなぐ",
         "p3": "届いた声が次の作品に"
       },
-      "toc": "目次",
       "start": {
         "nav": "はじめに",
         "eyebrow": "GETTING STARTED",
@@ -1741,7 +1741,6 @@
       "paidLine": "ここから先は有料部分です",
       "paywallTitle": "この続きを読むには",
       "paywallNotice": "購入後、読めるようになるまで少し時間がかかる場合があります。",
-      "toc": "目次",
       "codeCopy": "コードをコピー",
       "headingLink": "この見出しへのリンクをコピー",
       "prevArticle": "前の記事",

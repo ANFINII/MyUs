@@ -2,14 +2,17 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TocHeading } from 'types/internal/media/common'
 import cx from 'utils/functions/cx'
-import style from './BlogToc.module.scss'
+import style from './Toc.module.scss'
+
+const ACTIVE_RATIO = 0.3
+const BOTTOM_GAP = 5
 
 interface Props {
   headings: TocHeading[]
   className?: string
 }
 
-export default function BlogToc(props: Props): React.JSX.Element {
+export default function Toc(props: Props): React.JSX.Element {
   const { headings, className } = props
 
   const { t } = useTranslation()
@@ -39,17 +42,22 @@ export default function BlogToc(props: Props): React.JSX.Element {
 
   useEffect(() => {
     const elements = headings.map((heading) => document.getElementById(heading.id)).filter((element) => element !== null)
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries.find((e) => e.isIntersecting)
-        if (!entry) return
-        setActiveId(entry.target.id)
-        followActive(entry.target.id)
-      },
-      { rootMargin: '0px 0px -70% 0px' },
-    )
-    elements.forEach((element) => observer.observe(element))
-    return () => observer.disconnect()
+    let currentId = ''
+
+    const handleScroll = (e: Event) => {
+      const scroller = e.target instanceof HTMLElement ? e.target : document.documentElement
+      if (!elements[0] || !scroller.contains(elements[0])) return
+      const isBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - BOTTOM_GAP
+      const passed = elements.filter((element) => element.getBoundingClientRect().top < window.innerHeight * ACTIVE_RATIO)
+      const id = (isBottom ? elements.at(-1) : passed.at(-1))?.id ?? elements[0].id
+      if (id === currentId) return
+      currentId = id
+      setActiveId(id)
+      followActive(id)
+    }
+
+    document.addEventListener('scroll', handleScroll, true)
+    return () => document.removeEventListener('scroll', handleScroll, true)
   }, [headings])
 
   const handleHeading = (id: string) => {
@@ -58,9 +66,9 @@ export default function BlogToc(props: Props): React.JSX.Element {
   }
 
   return (
-    <nav className={cx(style.toc, className)} aria-label={t('media.blog.toc')}>
+    <nav className={cx(style.toc, className)} aria-label={t('toc')}>
       <div className={style.header}>
-        <span className={style.title}>{t('media.blog.toc')}</span>
+        <span className={style.title}>{t('toc')}</span>
         <span className={style.count}>
           {activeIndex + 1} / {headings.length}
         </span>
@@ -78,7 +86,7 @@ export default function BlogToc(props: Props): React.JSX.Element {
                 className={cx(style.item, heading.level === topLevel ? style.main : style.sub, index < activeIndex && style.passed, index === activeIndex && style.active)}
                 onClick={() => handleHeading(heading.id)}
               >
-                {heading.text}
+                <span className={style.text}>{heading.text}</span>
               </button>
             </li>
           ))}
