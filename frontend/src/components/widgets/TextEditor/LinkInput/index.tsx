@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import style from './LinkInput.module.scss'
+import style from '../Popup.module.scss'
 
 interface Props {
   onSubmit: (url: string) => void
@@ -31,7 +31,7 @@ export default function LinkInput(props: Props): React.JSX.Element {
   }
 
   return (
-    <div className={style.link}>
+    <div className={style.popup}>
       <input ref={inputRef} type="url" className={style.field} placeholder={t('textEditor.urlPlaceholder')} autoFocus onKeyDown={handleKeyDown} />
       <button type="button" className={style.submit} onClick={handleSubmit}>
         {t('textEditor.insert')}
