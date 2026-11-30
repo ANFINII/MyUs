@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { UserNotification, UserNotificationOut } from 'types/internal/user'
+import { SettingNotificationIn, SettingNotificationOut } from 'types/internal/user'
 import { getSettingNotification, putSettingNotification } from 'api/internal/setting'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import { useLoading } from 'components/hooks/useLoading'
@@ -13,7 +13,7 @@ import Table from 'components/parts/Table'
 import TableRow from 'components/parts/Table/Row'
 
 interface Props {
-  userNotification: UserNotificationOut
+  userNotification: SettingNotificationOut
 }
 
 export default function SettingNotification(props: Props): React.JSX.Element {
@@ -22,9 +22,9 @@ export default function SettingNotification(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
-  const [values, setValues] = useState<UserNotification>(userNotification)
+  const [values, setValues] = useState<SettingNotificationIn>(userNotification)
 
-  const handleToggle = (key: keyof UserNotification) => setValues((prev) => ({ ...prev, [key]: !prev[key] }))
+  const handleToggle = (key: keyof SettingNotificationIn) => setValues((prev) => ({ ...prev, [key]: !prev[key] }))
 
   const handleSubmit = async () => {
     handleLoading(true)
@@ -44,7 +44,7 @@ export default function SettingNotification(props: Props): React.JSX.Element {
     setValues(ret.value)
   }
 
-  const notificationKeys: (keyof UserNotification)[] = ['isVideo', 'isAudio', 'isBlog', 'isComic', 'isPicture', 'isChat', 'isFollow', 'isReply', 'isMention', 'isLike', 'isViews']
+  const notificationKeys: (keyof SettingNotificationIn)[] = ['isVideo', 'isAudio', 'isBlog', 'isComic', 'isPicture', 'isChat', 'isFollow', 'isReply', 'isMention', 'isLike', 'isViews']
 
   const button = (
     <HStack gap="4">

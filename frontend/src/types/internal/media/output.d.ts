@@ -134,7 +134,7 @@ export interface Chat extends Media {
   product?: Product
 }
 
-export interface MediaHome {
+export interface HomeOut {
   videos: Video[]
   audios: Audio[]
   blogs: Blog[]

@@ -22,7 +22,7 @@ export interface Reply {
   author: Author
 }
 
-export interface CommnetIn {
+export interface CommentCreateIn {
   text: string
   typeName: CommentType
   objectUlid: string

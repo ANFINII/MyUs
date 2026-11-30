@@ -4,7 +4,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { PaymentPlanOut, PaymentSellerOut, PaymentSubscriptionOut } from 'types/internal/payment'
-import { MypageOut } from 'types/internal/user'
+import { SettingMypageOut } from 'types/internal/user'
 import { getPaymentSellerSales, postPaymentCancelRevoke, postPaymentMethod, postPaymentSellerOnboard } from 'api/internal/payment'
 import { FetchError } from 'utils/constants/enum'
 import { plans } from 'utils/constants/plan'
@@ -27,7 +27,7 @@ import PlanCard from './PlanCard'
 const SALES_START_YEAR = 2026
 
 interface Props {
-  mypage: MypageOut
+  mypage: SettingMypageOut
   subscription: PaymentSubscriptionOut
   planPrices: PaymentPlanOut[]
   seller: PaymentSellerOut

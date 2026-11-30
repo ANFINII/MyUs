@@ -1,4 +1,4 @@
-import { MediaHome } from 'types/internal/media/output'
+import { HomeOut } from 'types/internal/media/output'
 import { MediaType } from 'utils/constants/enum'
 
 export interface RelationParentIn {
@@ -24,5 +24,5 @@ export interface Relation {
 export interface RelationChildren {
   isOwner: boolean
   parent: RelationItem
-  children: MediaHome
+  children: HomeOut
 }

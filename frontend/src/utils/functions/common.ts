@@ -1,7 +1,7 @@
 import { ParsedUrlQuery } from 'querystring'
 import { AnalyticsParams } from 'types/internal/analytics'
 import { Channel } from 'types/internal/channel'
-import { MediaHome } from 'types/internal/media/output'
+import { HomeOut } from 'types/internal/media/output'
 import { AnalyticsPeriod, MediaSort, MediaType } from 'utils/constants/enum'
 
 export const PAGE_SIZE = 50
@@ -58,7 +58,7 @@ export const shuffleItems = <T>(items: T[]): T[] => {
   return ret
 }
 
-export const mediaCount = (media: MediaHome): number => {
+export const mediaCount = (media: HomeOut): number => {
   const { videos, audios, blogs, comics, pictures, chats } = media
   return videos.length + audios.length + blogs.length + comics.length + pictures.length + chats.length
 }

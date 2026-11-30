@@ -4,7 +4,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { PaymentPlanOut } from 'types/internal/payment'
-import { MypageOut } from 'types/internal/user'
+import { SettingMypageOut } from 'types/internal/user'
 import { postPaymentCancel, postPaymentChange, postPaymentCheckout } from 'api/internal/payment'
 import { FetchError } from 'utils/constants/enum'
 import { plans } from 'utils/constants/plan'
@@ -22,7 +22,7 @@ import style from '../Payment.module.scss'
 import PlanCard from '../PlanCard'
 
 interface Props {
-  mypage: MypageOut
+  mypage: SettingMypageOut
   planPrices: PaymentPlanOut[]
 }
 

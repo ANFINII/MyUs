@@ -1,7 +1,7 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChannelIn, Channel } from 'types/internal/channel'
-import { MypageIn, MypageOut } from 'types/internal/user'
+import { SettingMypageIn, SettingMypageOut } from 'types/internal/user'
 import { putChannel } from 'api/internal/channel'
 import { putSettingMypage } from 'api/internal/setting'
 import { FetchError } from 'utils/constants/enum'
@@ -26,7 +26,7 @@ import style from '../../Setting.module.scss'
 
 interface Props {
   channels: Channel[]
-  mypage: MypageOut
+  mypage: SettingMypageOut
 }
 
 export default function SettingMypageEdit(props: Props): React.JSX.Element {
@@ -41,7 +41,7 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
   const [bannerPreview, setBannerPreview] = useState<string>()
   const [avatarFiles, setAvatarFiles] = useState<Record<string, File>>({})
   const [avatarPreviews, setAvatarPreviews] = useState<Record<string, string>>({})
-  const [mypageValues, setMypageValues] = useState<MypageOut>(mypage)
+  const [mypageValues, setMypageValues] = useState<SettingMypageOut>(mypage)
   const [channelValues, setChannelValues] = useState<Record<string, Channel>>(Object.fromEntries(channels.map((c) => [c.ulid, c])))
 
   const channel = channelValues[channelUlid]!
@@ -75,7 +75,7 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
 
   const handleSubmit = async () => {
     handleLoading(true)
-    const request: MypageIn = { ...mypageValues, bannerFile }
+    const request: SettingMypageIn = { ...mypageValues, bannerFile }
     const ret = await putSettingMypage(request)
     if (ret.isErr()) {
       const message = ret.error.message

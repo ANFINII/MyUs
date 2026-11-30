@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { ProfileOut } from 'types/internal/user'
+import { SettingProfileOut } from 'types/internal/user'
 import { getAge, getFullName } from 'utils/functions/user'
 import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
@@ -12,7 +12,7 @@ import LightBox from 'components/widgets/LightBox'
 import style from '../Setting.module.scss'
 
 interface Props {
-  profile: ProfileOut
+  profile: SettingProfileOut
 }
 
 export default function SettingProfile(props: Props): React.JSX.Element {

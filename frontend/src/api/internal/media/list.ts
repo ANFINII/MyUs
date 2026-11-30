@@ -1,9 +1,9 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { SearchParams, MediaHome, VideoList, AudioList, BlogList, ComicList, PictureList, ChatList } from 'types/internal/media/output'
+import { SearchParams, HomeOut, VideoList, AudioList, BlogList, ComicList, PictureList, ChatList } from 'types/internal/media/output'
 import { apiHome, apiVideos, apiAudios, apiBlogs, apiComics, apiPictures, apiChats } from 'api/uri'
 
-export const getHome = async (params: SearchParams): Promise<ApiOut<MediaHome>> => {
+export const getHome = async (params: SearchParams): Promise<ApiOut<HomeOut>> => {
   return await apiOut(apiClient('json').get(apiHome, { params }))
 }
 
