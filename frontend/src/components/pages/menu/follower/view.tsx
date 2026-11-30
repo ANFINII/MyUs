@@ -21,7 +21,7 @@ export default function Followers(props: Props): React.JSX.Element {
   return (
     <Main title="Follower" search={search}>
       <div className="mt_16">
-        <Button color="blue" size="s" name={t('menu.follower.follow')} onClick={() => router.push('/menu/followee')} />
+        <Button color="blue" size="s" name={t('menu.follower.followee')} className="w_80" onClick={() => router.push('/menu/followee')} />
         <span className="ml_16">{t('menu.follower.count', { count: data.length })}</span>
       </div>
       <CardList items={data} Content={FollowCard} />

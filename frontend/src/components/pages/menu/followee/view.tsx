@@ -11,7 +11,7 @@ interface Props {
   data: Follow[]
 }
 
-export default function Follows(props: Props): React.JSX.Element {
+export default function Followees(props: Props): React.JSX.Element {
   const { data } = props
 
   const router = useRouter()
@@ -21,8 +21,8 @@ export default function Follows(props: Props): React.JSX.Element {
   return (
     <Main title="Follow" search={search}>
       <div className="mt_16">
-        <Button color="blue" size="s" name={t('menu.follow.follower')} onClick={() => router.push('/menu/follower')} />
-        <span className="ml_16">{t('menu.follow.count', { count: data.length })}</span>
+        <Button color="blue" size="s" name={t('menu.followee.follower')} className="w_80" onClick={() => router.push('/menu/follower')} />
+        <span className="ml_16">{t('menu.followee.count', { count: data.length })}</span>
       </div>
       <CardList items={data} Content={FollowCard} />
     </Main>
