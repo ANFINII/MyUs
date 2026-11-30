@@ -1,3 +1,4 @@
+from .analytics import *
 from .comment import *
 from .common import *
 from .es import *

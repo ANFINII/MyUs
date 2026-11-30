@@ -5,7 +5,9 @@ from myus.domain.user.data import UserAllData
 from myus.domain.user.interface import UserInterface
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
+from ..analytics._convert import save_analytics_count_data
 from ..notification._convert import create_notification_data
 
 
@@ -35,6 +37,13 @@ def save_follow_data(follower: UserAllData, followee: UserAllData, follow: Follo
         save_ret = repo.bulk_save([updated_follow])
         if save_ret.is_err:
             return Result.err(save_ret.err_value)
+
+    is_active = follow.is_active if follow is not None else False
+    if is_active != is_follow:
+        metric = AnalyticsMetric.FOLLOW if is_follow else AnalyticsMetric.UNFOLLOW
+        count_ret = save_analytics_count_data(followee_id, AnalyticsObjectType.USER, followee_id, metric)
+        if count_ret.is_err:
+            return Result.err(count_ret.err_value)
 
     follower_count_ret = repo.count(FilterOption(followee_id=followee_id, is_active=True))
     if follower_count_ret.is_err:

@@ -10,6 +10,7 @@ from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, ForbiddenError, InputError, NotFoundError, Result, ValidationError, WriteError
 from myus.utils.enum.ai import AiProvider
+from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.upload import ImageUpload
@@ -17,6 +18,7 @@ from myus.utils.functions.crypto import encrypt_secret
 from myus.utils.functions.media import save_upload, validate_uploads
 from myus.utils.functions.validation import has_birthday, has_email, has_number, has_password, has_username, has_weak_password
 from ._convert import get_ai_repository, save_user_data
+from ..analytics._convert import save_analytics_count_data
 from ..dto.user import LikeDTO, SettingCustomDTO, SettingMypageDTO, SettingNotificationDTO, SettingProfileDTO, SignupDTO
 from ..media._convert import get_media_repository
 from ..notification._convert import create_notification_data, delete_notification_data
@@ -256,11 +258,21 @@ def like_media(user_id: int, media_type: MediaType, ulid: str) -> Result[LikeDTO
     if len(ids) == 0:
         return Result.err(NotFoundError("error.mediaNotFound"))
 
+    medias_ret = media_repo.bulk_get(ids)
+    if medias_ret.is_err:
+        return Result.err(medias_ret.err_value)
+
+    medias = medias_ret.ok_value
     like_ret = repo.media_like(user_id, media_type, ids[0])
     if like_ret.is_err:
         return Result.err(like_ret.err_value)
 
     is_like, like_count = like_ret.ok_value
+    metric = AnalyticsMetric.LIKE if is_like else AnalyticsMetric.UNLIKE
+    count_ret = save_analytics_count_data(medias[0].channel.owner.id, AnalyticsObjectType(media_type.value), ids[0], metric)
+    if count_ret.is_err:
+        return Result.err(count_ret.err_value)
+
     return Result.ok(LikeDTO(is_like=is_like, like_count=like_count))
 
 
