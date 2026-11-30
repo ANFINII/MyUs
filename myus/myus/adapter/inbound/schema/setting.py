@@ -6,7 +6,7 @@ from myus.utils.enum.i18n import Country
 from myus.utils.enum.user import GenderType, BarColor, PlayerColor
 
 
-class SettingProfileIn(BaseModel):
+class UserProfileIn(BaseModel):
     email: Annotated[str, Field(max_length=255)]
     username: str
     nickname: Annotated[str, Field(max_length=80)]
@@ -24,23 +24,23 @@ class SettingProfileIn(BaseModel):
     street: Annotated[str, Field(max_length=255)]
 
 
-class SettingMypageIn(BaseModel):
+class UserMypageIn(BaseModel):
     email: Annotated[str, Field(max_length=255)]
     bio: str
 
 
-class SettingCustomIn(BaseModel):
+class UserCustomIn(BaseModel):
     bar_color: BarColor
     player_color: PlayerColor
     is_ad_shown: bool
 
 
-class SettingCustomAiIn(BaseModel):
+class UserCustomAiIn(BaseModel):
     provider: AiProvider
     api_key: Annotated[str, Field(max_length=500)]
 
 
-class SettingNotificationIn(BaseModel):
+class UserNotificationIn(BaseModel):
     is_video: bool
     is_audio: bool
     is_blog: bool
@@ -54,7 +54,7 @@ class SettingNotificationIn(BaseModel):
     is_views: bool
 
 
-class SettingProfileOut(BaseModel):
+class UserProfileOut(BaseModel):
     avatar: str
     email: str
     username: str
@@ -73,7 +73,7 @@ class SettingProfileOut(BaseModel):
     street: str
 
 
-class SettingMypageOut(BaseModel):
+class UserMypageOut(BaseModel):
     ulid: str
     banner: str
     email: str
@@ -85,7 +85,7 @@ class SettingMypageOut(BaseModel):
     plan_ends_at: datetime | None
 
 
-class SettingCustomOut(BaseModel):
+class UserCustomOut(BaseModel):
     plan: str
     bar_color: BarColor
     player_color: PlayerColor
@@ -94,7 +94,7 @@ class SettingCustomOut(BaseModel):
     ai_key_suffix: str
 
 
-class SettingNotificationOut(BaseModel):
+class UserNotificationOut(BaseModel):
     is_video: bool
     is_audio: bool
     is_blog: bool

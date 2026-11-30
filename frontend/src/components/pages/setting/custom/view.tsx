@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { SettingCustomOut } from 'types/internal/user'
+import { UserCustomOut } from 'types/internal/user'
 import { BarColor, PlayerColor } from 'utils/constants/enum'
 import { barColorMap, playerColorMap } from 'utils/constants/map'
 import { useRouter } from 'components/hooks/useRouter'
@@ -12,7 +12,7 @@ import TableRow from 'components/parts/Table/Row'
 import style from '../Setting.module.scss'
 
 interface Props {
-  userCustom: SettingCustomOut
+  userCustom: UserCustomOut
 }
 
 export default function SettingCustom(props: Props): React.JSX.Element {

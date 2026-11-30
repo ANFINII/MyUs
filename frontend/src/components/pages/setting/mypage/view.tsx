@@ -1,7 +1,7 @@
 import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Channel } from 'types/internal/channel'
-import { SettingMypageOut } from 'types/internal/user'
+import { UserMypageOut } from 'types/internal/user'
 import cx from 'utils/functions/cx'
 import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
@@ -18,7 +18,7 @@ import style from '../Setting.module.scss'
 
 interface Props {
   channels: Channel[]
-  mypage: SettingMypageOut
+  mypage: UserMypageOut
 }
 
 export default function SettingMypage(props: Props): React.JSX.Element {

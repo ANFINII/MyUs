@@ -4,7 +4,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { MessageAiOut } from 'types/internal/message'
-import { SettingCustomOut } from 'types/internal/user'
+import { UserCustomOut } from 'types/internal/user'
 import { postMessageAi } from 'api/internal/message'
 import { deleteSettingCustomAi, putSettingCustomAi } from 'api/internal/setting'
 import { AiProvider, FetchError } from 'utils/constants/enum'
@@ -14,8 +14,8 @@ import { useUser } from 'components/hooks/useUser'
 const AI_KEY_SUFFIX_LENGTH = 4
 
 interface Props {
-  userCustom?: SettingCustomOut
-  onChange?: (custom: Pick<SettingCustomOut, 'aiProvider' | 'aiKeySuffix'>) => void
+  userCustom?: UserCustomOut
+  onChange?: (custom: Pick<UserCustomOut, 'aiProvider' | 'aiKeySuffix'>) => void
 }
 
 interface OutProps {
