@@ -70,6 +70,7 @@
     "notPaidContent": "This is not for sale",
     "purchaseOwnContent": "You cannot buy what you are selling",
     "alreadyPurchased": "You have already bought this",
+    "sellerNotReady": "You cannot buy this yet because the creator is still getting ready to sell it",
     "deletePurchased": "You cannot delete this because someone has bought it",
     "saleStopPurchased": "You cannot stop selling this because someone has bought it",
     "hiresNotFound": "This song has no hi-res audio",
