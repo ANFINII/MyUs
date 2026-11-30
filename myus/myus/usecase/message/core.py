@@ -16,7 +16,7 @@ from myus.utils.enum.message import ReactionEmoji
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.functions.transaction import atomic_result
 from ._convert import create_mention_notification_data, get_message_data, save_new_message_data, save_message_data, delete_message_data, get_reaction_map_data, get_poll_data, get_poll_map_data, save_poll_votes_data
-from ..dto.message import MessageDTO, MessageLinkDTO, MessagePollCreateDTO, MessagePollUpdateDTO, MessageReactionDTO, MessageReactionToggleDTO
+from ..message.dto import MessageDTO, MessageLinkDTO, MessagePollCreateDTO, MessagePollUpdateDTO, MessageReactionDTO, MessageReactionToggleDTO
 from ..notification._convert import create_notification_data
 from ..payment._convert import get_chat_joinable_data
 from ..user._convert import get_author_data, get_author_map_data

@@ -6,7 +6,7 @@ from myus.utils.common.result import FatalError, FindError, NotFoundError, Resul
 from myus.utils.functions.transaction import atomic_result
 from ._convert import save_subscribe_data
 from ..channel.core import get_channel_data
-from ..dto.subscribe import SubscribeDTO
+from ..subscribe.dto import SubscribeDTO
 
 
 @Result.shield_exception()

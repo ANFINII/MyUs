@@ -9,7 +9,7 @@ from myus.utils.enum.access_log import AccessType
 from myus.utils.enum.advertise import AdType, AdFormat
 from myus.utils.enum.i18n import Currency, Region
 from ..access_log._convert import get_active_user_count_data, save_access_data
-from ..dto.advertise import AdvertisePriceDTO
+from ..advertise.dto import AdvertisePriceDTO
 
 
 @Result.shield_exception()

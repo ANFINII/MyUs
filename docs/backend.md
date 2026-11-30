@@ -51,7 +51,7 @@ ids: list[int] = ids_ret.ok_value
 - **`from X import Y` 文は section 順**: 標準ライブラリ → サードパーティ → Django → プロジェクト内の絶対パス → 同じ層の中の相対パス
   - 各 section の中は、モジュールのパスの名前順に並べる: `myus.adapter` → `myus.db` → `myus.domain` → `myus.injectors` → `myus.usecase` → `myus.utils`
 - **同じ層の中の import は相対パスにする**: 層は `adapter/inbound`・`adapter/outbound`・`domain`・`usecase`・`injectors`・`utils`・`db`
-  - 同じ層の中は `.`・`..` で書く。例: `usecase/media/core.py` から `from ._convert import ...`・`from ..category._convert import ...`・`from ..dto.media import ...`
+  - 同じ層の中は `.`・`..` で書く。例: `usecase/media/core.py` から `from ._convert import ...`・`from ..category._convert import ...`・`from ..user.dto import ...`
   - 層をまたぐものは `myus.` から始まる絶対パスで書く。例: usecase から `from myus.domain.media.video.data import VideoData`
   - 相対パスは近いものから並べる: `.` → `..` → `...`。同じ深さの中は名前順
   - パッケージの外の `config/`・`tests/` からは絶対パスで書く
@@ -139,7 +139,7 @@ domain の Data・Interface・ルール・集約の決まりは [domain.md](doma
 | domain/<ドメイン> | Data・Interface・ルールの `validation.py` | utils |
 | domain/<ドメイン>/<集約> | Event Sourcing の集約。I/O を持たない関数 | Data, utils |
 | usecase | ビジネスロジック、複数 repository の協調 | interface。injector 経由で取る |
-| adapter/inbound | HTTP・WebSocket のリクエストとレスポンスの変換、認証チェック。schema を `adapter/inbound/schema/` に持つ | usecase, DTO, domain の Data・`PageOption`・定数 |
+| adapter/inbound | HTTP・WebSocket のリクエストとレスポンスの変換、認証チェック。ドメインごとに `adapter/inbound/<ドメイン>/` に router・`schema.py`・`convert.py` を持つ | usecase, DTO, domain の Data・`PageOption`・定数 |
 | adapter/outbound/db | Repository の実装、DB アクセス | Django ORM, interface |
 | adapter/outbound/payment | 決済会社の Interface の実装。Stripe は `stripe/` | interface, 外部の SDK |
 | adapter/outbound/ai | AI の Interface の実装。`claude/`・`gemini/`・`openai/` | interface, 外部の SDK |
@@ -197,7 +197,7 @@ return Result.ok(new_ids)
 
 ## 型定義
 
-### usecase の入出力: dataclass（`usecase/dto/`）
+### usecase の入出力: dataclass（`usecase/<ドメイン>/dto.py`）
 - `@dataclass(frozen=True, slots=True)`
 - サフィックス: `DTO`
 - 入力は `XxxDTO` にする: `SignupDTO`・`UserProfileDTO`・`SearchTagDTO`。項目は schema の `XxxIn` と同じ名前にする
@@ -207,7 +207,8 @@ return Result.ok(new_ids)
 - 項目が1つだけなら、DTO を作らず値で渡す
 
 ### アダプター（API）: Pydantic BaseModel
-- 置き場所: `adapter/inbound/schema/`。adapter/inbound だけが使い、usecase からは import しない
+- 置き場所: `adapter/inbound/<ドメイン>/schema.py`。router と同じディレクトリに置き、router の無い型は使う router の `schema.py` に入れる。adapter/inbound だけが使い、usecase からは import しない
+- schema から出力を作る関数は、返す型のドメインの `convert.py` に置く: `convert_author` は `user/convert.py`
 - サフィックス: 入力 `In`、出力 `Out`
 - 作成と更新で項目が違うときは `XxxCreateIn`・`XxxUpdateIn` に分ける: `VideoCreateIn`・`VideoUpdateIn`・`CommentCreateIn`・`CommentUpdateIn`。項目が同じか、片方しかないときは1つの `XxxIn` にする: `ChannelIn`・`MediaHashtagsIn`
 - 語幹は DTO と同じにする: `VideoCreateIn` と `VideoCreateDTO`。片方しかなくても、DTO が `XxxCreateDTO` なら合わせる: `MessagePollCreateIn` と `MessagePollCreateDTO`
@@ -294,9 +295,9 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Re
 ```
 
 ### adapter
-- エラーレスポンスは `myus/adapter/inbound/schema/common.py` の `ErrorOut` で返す。`type` と `message` を持ち、`type` は必須
+- エラーレスポンスは `myus/adapter/inbound/common/schema.py` の `ErrorOut` で返す。`type` と `message` を持ち、`type` は必須
 - 成功時に文言だけを返すときは `ErrorOut` ではなく `SuccessOut` を使う。FE は `message` を画面に出さないので、`message` は `"OK"` にする
-- 未ログイン、つまり `myus/adapter/inbound/auth.py` の `auth_check` の結果が `None` のときは `UNAUTHENTICATED` を返す
+- 未ログイン、つまり `myus/adapter/inbound/auth/auth.py` の `auth_check` の結果が `None` のときは `UNAUTHENTICATED` を返す
 - HTTP ステータスは成功が 200、エラーが 400 / 500 だけを使う。201・204・401・403・404 は使わない。FE はステータスではなく `type` で出し分ける
 - `response={...}` も `200`・`400: ErrorOut`・`500: ErrorOut` だけを書く
 - 成功で返すものが無いときは `200: None`・`return 200, None` にする

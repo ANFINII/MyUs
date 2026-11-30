@@ -13,9 +13,9 @@ from myus.utils.functions.common import create_url
 from myus.utils.functions.map import prefecture_region
 from myus.utils.functions.transaction import atomic_result
 from ._convert import ad_pace, is_active, save_view_count_data
-from ..dto.user import AuthorDTO
 from ..user._convert import get_author_map_data
 from ..user.core import get_user_data
+from ..user.dto import AuthorDTO
 
 
 GLOBAL_AD_LIMIT = 1

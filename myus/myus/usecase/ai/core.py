@@ -8,7 +8,7 @@ from myus.utils.common.result import ForbiddenError, NotFoundError, Result, Vali
 from myus.utils.functions.common import remove_ai_heads, html_text
 from myus.utils.functions.crypto import decrypt_secret
 from myus.utils.functions.map import ai_model
-from ..dto.message import MessageAiDTO
+from ..message.dto import MessageAiDTO
 from ..payment._convert import get_chat_joinable_data
 from ..user._convert import get_ai_repository, get_author_map_data
 from ..user.core import get_user_data
