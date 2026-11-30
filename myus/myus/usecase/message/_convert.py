@@ -300,7 +300,6 @@ def get_messages_data(chat_id: int, user_id: int | None) -> Result[list[MessageD
                 ulid=m.ulid,
                 reply_count=m.reply_count,
                 text=m.text,
-                is_ai=m.is_ai,
                 created_at=m.created_at,
                 updated_at=m.updated_at,
                 author=author_map[m.author_id],

@@ -33,7 +33,7 @@ class MessageAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         poll = MessagePollCreateDTO(vote_limit=input.poll.vote_limit, ends_at=input.poll.ends_at, options=input.poll.options) if input.poll else None
-        message_ret = create_message(user_id, input.chat_ulid, input.text, input.parent_ulid, input.is_ai, poll)
+        message_ret = create_message(user_id, input.chat_ulid, input.text, input.parent_ulid, poll)
         if message_ret.is_err:
             message = message_ret.err_value.message
             match message_ret.err_value:
@@ -51,7 +51,6 @@ class MessageAPI:
             ulid=obj.ulid,
             reply_count=0,
             text=obj.text,
-            is_ai=obj.is_ai,
             created_at=obj.created_at,
             updated_at=obj.updated_at,
             author=AuthorOut(

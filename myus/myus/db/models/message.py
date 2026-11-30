@@ -19,7 +19,6 @@ class Message(models.Model):
     chat       = models.ForeignKey(Chat, on_delete=models.CASCADE, related_name="message")
     parent     = models.ForeignKey("self", on_delete=models.CASCADE, related_name="reply", null=True)
     text       = models.TextField()
-    is_ai      = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

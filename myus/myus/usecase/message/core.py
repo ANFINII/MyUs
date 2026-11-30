@@ -77,7 +77,6 @@ def get_replies(user_id: int, message_ulid: str) -> Result[list[MessageDTO], Acc
             ulid=m.ulid,
             reply_count=m.reply_count,
             text=m.text,
-            is_ai=m.is_ai,
             created_at=m.created_at,
             updated_at=m.updated_at,
             author=author_map[m.author_id],
@@ -141,7 +140,7 @@ def get_message_links(user_id: int | None, message_ulids: list[str]) -> Result[l
 
 
 @Result.shield_exception()
-def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str, is_ai: bool, poll: MessagePollCreateDTO | None) -> Result[MessageDTO, AccessError]:
+def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str, poll: MessagePollCreateDTO | None) -> Result[MessageDTO, AccessError]:
     chat_repo = injector.get(ChatInterface)
     chat_ids_ret = chat_repo.get_ids(MediaFilterOption(ulid=chat_ulid, is_published=True), MediaSortOption(), MediaPageOption())
     if chat_ids_ret.is_err:
@@ -202,7 +201,6 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str, is
         chat_id=chat_ids[0],
         reply_count=0,
         text=text,
-        is_ai=is_ai,
         created_at=datetime.min,
         updated_at=datetime.min,
     )
@@ -246,7 +244,6 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str, is
         ulid=message.ulid,
         reply_count=0,
         text=message.text,
-        is_ai=message.is_ai,
         created_at=message.created_at,
         updated_at=message.updated_at,
         author=author,

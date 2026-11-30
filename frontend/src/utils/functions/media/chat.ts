@@ -166,8 +166,6 @@ export const aiBlockHtml = (text: string, label: string, provider: string, model
   return `${block.outerHTML}<p></p>`
 }
 
-export const hasAiBlock = (html: string): boolean => new DOMParser().parseFromString(html, 'text/html').querySelector(AI_BLOCK_SELECTOR) !== null
-
 export const normalizeAiBlocks = (html: string, label: string): string => {
   const doc = new DOMParser().parseFromString(html, 'text/html')
   doc.querySelectorAll(AI_BLOCK_SELECTOR).forEach((block) => {
