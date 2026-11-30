@@ -25,7 +25,7 @@ export interface NotificationUser {
   nickname: string
 }
 
-export interface SettingProfileOut {
+export interface UserProfileOut {
   avatar: string
   email: string
   username: string
@@ -44,7 +44,7 @@ export interface SettingProfileOut {
   street: string
 }
 
-export interface SettingProfileIn {
+export interface UserProfileIn {
   avatarFile?: File
   email: string
   username: string
@@ -63,7 +63,7 @@ export interface SettingProfileIn {
   street: string
 }
 
-export interface SettingMypageOut {
+export interface UserMypageOut {
   ulid: string
   banner: string
   email: string
@@ -75,7 +75,7 @@ export interface SettingMypageOut {
   planEndsAt?: Date
 }
 
-export interface SettingMypageIn {
+export interface UserMypageIn {
   bannerFile?: File
   email: string
   bio: string
@@ -151,13 +151,13 @@ export interface NotificationOut {
   items: NotificationItemOut[]
 }
 
-export interface SettingCustomIn {
+export interface UserCustomIn {
   barColor: BarColor
   playerColor: PlayerColor
   isAdShown: boolean
 }
 
-export interface SettingCustomOut {
+export interface UserCustomOut {
   plan: string
   barColor: BarColor
   playerColor: PlayerColor
@@ -166,12 +166,12 @@ export interface SettingCustomOut {
   aiKeySuffix: string
 }
 
-export interface SettingCustomAiIn {
+export interface UserCustomAiIn {
   provider: AiProvider
   apiKey: string
 }
 
-export interface SettingNotificationIn {
+export interface UserNotificationIn {
   isVideo: boolean
   isAudio: boolean
   isBlog: boolean
@@ -185,4 +185,4 @@ export interface SettingNotificationIn {
   isViews: boolean
 }
 
-export type SettingNotificationOut = SettingNotificationIn
+export type UserNotificationOut = UserNotificationIn

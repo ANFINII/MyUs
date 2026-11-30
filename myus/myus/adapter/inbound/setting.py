@@ -1,7 +1,7 @@
 from typing import assert_never
 from ninja import File, Form, Router, UploadedFile
 from django.http import HttpRequest
-from myus.usecase.dto.user import SettingCustomDTO, SettingMypageDTO, SettingNotificationDTO, SettingProfileDTO
+from myus.usecase.dto.user import UserCustomDTO, UserMypageDTO, UserNotificationDTO, UserProfileDTO
 from myus.usecase.user.core import delete_custom_ai, get_user_data, save_custom_ai, update_custom, update_mypage, update_notification, update_profile
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
@@ -9,7 +9,7 @@ from myus.utils.functions.common import create_url
 from myus.utils.functions.validation import has_birthday, has_email, has_number, has_phone, has_postal_code, has_username
 from .auth import auth_check
 from .schema.common import ErrorOut, ErrorType, SuccessOut
-from .schema.setting import SettingCustomAiIn, SettingCustomIn, SettingCustomOut, SettingMypageIn, SettingMypageOut, SettingNotificationIn, SettingNotificationOut, SettingProfileIn, SettingProfileOut
+from .schema.setting import UserCustomAiIn, UserCustomIn, UserCustomOut, UserMypageIn, UserMypageOut, UserNotificationIn, UserNotificationOut, UserProfileIn, UserProfileOut
 
 
 class SettingProfileAPI:
@@ -18,7 +18,7 @@ class SettingProfileAPI:
     router = Router()
 
     @staticmethod
-    @router.get("", response={200: SettingProfileOut, 400: ErrorOut, 500: ErrorOut})
+    @router.get("", response={200: UserProfileOut, 400: ErrorOut, 500: ErrorOut})
     def get(request: HttpRequest):
         log.info("request")
 
@@ -41,7 +41,7 @@ class SettingProfileAPI:
         user = user_data.user
         profile = user_data.profile
 
-        data = SettingProfileOut(
+        data = UserProfileOut(
             avatar=create_url(str(user.avatar)),
             email=user.email,
             username=user.username,
@@ -64,7 +64,7 @@ class SettingProfileAPI:
 
     @staticmethod
     @router.put("", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def put(request: HttpRequest, input: SettingProfileIn = Form(...), avatar_file: UploadedFile = File(None)):
+    def put(request: HttpRequest, input: UserProfileIn = Form(...), avatar_file: UploadedFile = File(None)):
         log.info("request")
 
         message = profile_check(input)
@@ -79,7 +79,7 @@ class SettingProfileAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        dto = SettingProfileDTO(**input.model_dump())
+        dto = UserProfileDTO(**input.model_dump())
         update_ret = update_profile(user_id, dto, avatar_file)
         if update_ret.is_err:
             message = update_ret.err_value.message
@@ -102,7 +102,7 @@ class SettingMypageAPI:
     router = Router()
 
     @staticmethod
-    @router.get("", response={200: SettingMypageOut, 400: ErrorOut, 500: ErrorOut})
+    @router.get("", response={200: UserMypageOut, 400: ErrorOut, 500: ErrorOut})
     def get(request: HttpRequest):
         log.info("request")
 
@@ -125,7 +125,7 @@ class SettingMypageAPI:
         mypage = user_data.mypage
         user_plan = user_data.user_plan
 
-        data = SettingMypageOut(
+        data = UserMypageOut(
             ulid=user_data.user.ulid,
             banner=create_url(str(mypage.banner)),
             email=mypage.email,
@@ -141,7 +141,7 @@ class SettingMypageAPI:
 
     @staticmethod
     @router.put("", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def put(request: HttpRequest, input: SettingMypageIn = Form(...), banner_file: UploadedFile = File(None)):
+    def put(request: HttpRequest, input: UserMypageIn = Form(...), banner_file: UploadedFile = File(None)):
         log.info("request")
 
         user_id_ret = auth_check(request)
@@ -152,7 +152,7 @@ class SettingMypageAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        dto = SettingMypageDTO(**input.model_dump())
+        dto = UserMypageDTO(**input.model_dump())
         update_ret = update_mypage(user_id, dto, banner_file)
         if update_ret.is_err:
             message = update_ret.err_value.message
@@ -177,7 +177,7 @@ class SettingCustomAPI:
     router = Router()
 
     @staticmethod
-    @router.get("", response={200: SettingCustomOut, 400: ErrorOut, 500: ErrorOut})
+    @router.get("", response={200: UserCustomOut, 400: ErrorOut, 500: ErrorOut})
     def get(request: HttpRequest):
         log.info("request")
 
@@ -199,7 +199,7 @@ class SettingCustomAPI:
 
         custom = user_data.custom
 
-        data = SettingCustomOut(
+        data = UserCustomOut(
             plan=user_data.user_plan.plan,
             bar_color=custom.bar_color,
             player_color=custom.player_color,
@@ -212,7 +212,7 @@ class SettingCustomAPI:
 
     @staticmethod
     @router.put("", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def put(request: HttpRequest, input: SettingCustomIn):
+    def put(request: HttpRequest, input: UserCustomIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
@@ -223,7 +223,7 @@ class SettingCustomAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        dto = SettingCustomDTO(**input.model_dump())
+        dto = UserCustomDTO(**input.model_dump())
         update_ret = update_custom(user_id, dto)
         if update_ret.is_err:
             message = update_ret.err_value.message
@@ -240,7 +240,7 @@ class SettingCustomAPI:
 
     @staticmethod
     @router.put("/ai", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def put_ai(request: HttpRequest, input: SettingCustomAiIn):
+    def put_ai(request: HttpRequest, input: UserCustomAiIn):
         log.info("request", provider=input.provider)
 
         user_id_ret = auth_check(request)
@@ -300,7 +300,7 @@ class SettingNotificationAPI:
     router = Router()
 
     @staticmethod
-    @router.get("", response={200: SettingNotificationOut, 400: ErrorOut, 500: ErrorOut})
+    @router.get("", response={200: UserNotificationOut, 400: ErrorOut, 500: ErrorOut})
     def get(request: HttpRequest):
         log.info("request")
 
@@ -322,7 +322,7 @@ class SettingNotificationAPI:
 
         notification = user_data.notification
 
-        data = SettingNotificationOut(
+        data = UserNotificationOut(
             is_video=notification.is_video,
             is_audio=notification.is_audio,
             is_blog=notification.is_blog,
@@ -340,7 +340,7 @@ class SettingNotificationAPI:
 
     @staticmethod
     @router.put("", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def put(request: HttpRequest, input: SettingNotificationIn):
+    def put(request: HttpRequest, input: UserNotificationIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
@@ -351,7 +351,7 @@ class SettingNotificationAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        dto = SettingNotificationDTO(**input.model_dump())
+        dto = UserNotificationDTO(**input.model_dump())
         update_ret = update_notification(user_id, dto)
         if update_ret.is_err:
             message = update_ret.err_value.message
@@ -366,7 +366,7 @@ class SettingNotificationAPI:
         return 200, SuccessOut(message="OK")
 
 
-def profile_check(data: SettingProfileIn) -> str:
+def profile_check(data: UserProfileIn) -> str:
     if has_email(data.email):
         return "error.emailInvalid"
 
