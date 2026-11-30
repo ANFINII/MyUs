@@ -126,8 +126,8 @@ export default function PaymentChange(props: Props): React.JSX.Element {
         onClose={handleCancelModal}
         title={t('setting.payment.cancelTitle')}
         actions={[
-          { name: t('action.cancel'), color: 'white', onClick: handleCancelModal, disabled: isCancelLoading },
-          { name: t('setting.payment.cancel'), color: 'red', onClick: handleCancelSubmit, loading: isCancelLoading },
+          { name: t('setting.payment.cancel'), color: 'red', loading: isCancelLoading, onClick: handleCancelSubmit },
+          { name: t('action.cancel'), color: 'white', disabled: isCancelLoading, onClick: handleCancelModal },
         ]}
       >
         <div className="fs_14">
