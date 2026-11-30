@@ -204,6 +204,8 @@ export const markSelfMentions = (html: string, ulid: string): string => {
 
 export const messageText = (html: string): string => new DOMParser().parseFromString(html, 'text/html').body.textContent ?? ''
 
+export const isEmptyHtml = (html: string): boolean => html.replace(/<[^>]*>/g, '').trim().length === 0
+
 export const messageFirstLine = (html: string): string => {
   const doc = new DOMParser().parseFromString(html, 'text/html')
   doc.querySelectorAll('br').forEach((br) => br.replaceWith('\n'))

@@ -10,6 +10,7 @@ import { putManageBlog } from 'api/internal/manage/update'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { toDate } from 'utils/functions/datetime'
+import { normalizeRichtext } from 'utils/functions/media/blog'
 import { paidTextError } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
@@ -69,11 +70,11 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
   const handleSale = () => setIsSale(!isSale)
-  const handlePaidText = (html: string) => setValues({ ...values, paidText: html.trim() === '<p></p>' ? '' : html.trim() })
+  const handlePaidText = (html: string) => setValues({ ...values, paidText: normalizeRichtext(html) })
   const handlePrice = (price: number) => setValues({ ...values, price })
 
   const handleRichtext = (html: string) => {
-    const richtext = html.trim() === '<p></p>' ? '' : html.trim()
+    const richtext = normalizeRichtext(html)
     setValues({ ...values, richtext })
   }
 

@@ -8,7 +8,7 @@ import StarterKit from '@tiptap/starter-kit'
 import { SuggestionKeyDownProps, SuggestionProps } from '@tiptap/suggestion'
 import { MentionUser, MessagePollCreateIn } from 'types/internal/message'
 import cx from 'utils/functions/cx'
-import { aiBlockHtml, appendMessageLinks, messageLinkHrefs, messageLinkUlid, removeMessageLinks, shortUrl } from 'utils/functions/media/chat'
+import { aiBlockHtml, appendMessageLinks, messageLinkHrefs, messageLinkUlid, removeMessageLinks, shortUrl, isEmptyHtml } from 'utils/functions/media/chat'
 import { useAi } from 'components/hooks/useAi'
 import { useMessageLinks } from 'components/hooks/useMessageLinks'
 import { useRecording } from 'components/hooks/useRecording'
@@ -269,7 +269,7 @@ export default function ChatEditor(props: Props): React.JSX.Element {
     setIsModal(false)
   }
 
-  const isEmpty = value.replace(/<[^>]*>/g, '').trim().length === 0
+  const isEmpty = isEmptyHtml(value)
 
   return (
     <div className={style.box}>

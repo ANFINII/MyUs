@@ -1,11 +1,12 @@
 import { BarColor, MediaPath, MediaType, PlayerColor, ReactionEmoji } from 'utils/constants/enum'
 
-export const mediaTypeMap: Record<string, MediaType> = {
-  Video: MediaType.Video,
-  Audio: MediaType.Audio,
-  Blog: MediaType.Blog,
-  Comic: MediaType.Comic,
-  Picture: MediaType.Picture,
+export const mediaTypeMap: Record<MediaPath, MediaType> = {
+  [MediaPath.Video]: MediaType.Video,
+  [MediaPath.Audio]: MediaType.Audio,
+  [MediaPath.Blog]: MediaType.Blog,
+  [MediaPath.Comic]: MediaType.Comic,
+  [MediaPath.Picture]: MediaType.Picture,
+  [MediaPath.Chat]: MediaType.Chat,
 }
 
 export const mediaPathMap: Record<MediaType, MediaPath> = {

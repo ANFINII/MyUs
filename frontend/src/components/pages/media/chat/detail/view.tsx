@@ -11,7 +11,7 @@ import { postMessage, getReplies, putMessage, deleteMessage, postMessageReaction
 import { postLikeMedia } from 'api/internal/user'
 import { ChatSound, FetchError, MediaType, ReactionEmoji } from 'utils/constants/enum'
 import { dateLocal } from 'utils/functions/datetime'
-import { getChatSound, hasSelfMention, messageElementId, normalizeAiBlocks, playChatSound, saveChatSound, textHtml } from 'utils/functions/media/chat'
+import { getChatSound, hasSelfMention, messageElementId, normalizeAiBlocks, playChatSound, saveChatSound, textHtml, isEmptyHtml } from 'utils/functions/media/chat'
 import { useChatWebSocket } from 'components/hooks/useChatWebSocket'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
@@ -336,7 +336,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
 
   const handleMessageSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    if (loading || message.replace(/<[^>]*>/g, '').trim().length === 0) return
+    if (loading || isEmptyHtml(message)) return
     handleLoading(true)
     const request: MessageCreateIn = { chatUlid: detail.ulid, text: normalizeAiBlocks(message, t('message.ai.postedLabel')), parentUlid: '' }
     const ret = await postMessage(request)
@@ -347,7 +347,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
 
   const handleReplySubmit = async (e: FormEvent) => {
     e.preventDefault()
-    if (loading || !selectedMessage || reply.replace(/<[^>]*>/g, '').trim().length === 0) return
+    if (loading || !selectedMessage || isEmptyHtml(reply)) return
     handleLoading(true)
     const request: MessageCreateIn = { chatUlid: detail.ulid, text: normalizeAiBlocks(reply, t('message.ai.postedLabel')), parentUlid: selectedMessage.ulid }
     const ret = await postMessage(request)
