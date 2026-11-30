@@ -4,7 +4,7 @@ import { formatCount } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
 import IconCaret from 'components/parts/Icon/Caret'
 import IconHand from 'components/parts/Icon/Hand'
-import style from './ContentBase.module.scss'
+import style from './Base.module.scss'
 
 interface Props {
   media: Media
