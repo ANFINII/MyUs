@@ -6,8 +6,14 @@ from config.views import serve_media, serve_private, upload_part
 from myus.adapter.inbound.routers import api
 
 
+def fixed_first(patterns: list[URLPattern | URLResolver]) -> list[URLPattern | URLResolver]:
+    return sorted(patterns, key=lambda p: [1 if "<" in part else 0 for part in str(p.pattern).split("/")])
+
+
+api_urls, api_app_name, api_namespace = api.urls
+
 urlpatterns: list[URLPattern | URLResolver] = [
-    path("api/", api.urls),
+    path("api/", (fixed_first(api_urls), api_app_name, api_namespace)),
     path("admin/", admin.site.urls),
 ]
 
