@@ -14,10 +14,10 @@ export const postVideoUploadPart = async (request: VideoUploadPartIn): Promise<A
   return await apiOut(apiClient('json').post(apiVideoUploadPart, camelSnake(request)))
 }
 
-export const putVideoUploadPart = async (url: string, body: Blob, onProgress: (loaded: number) => void): Promise<ApiOut<string>> => {
-  return await apiOut(axios.put<string>(url, body, { onUploadProgress: (e) => onProgress(e.loaded), transformResponse: (_, headers) => headers['etag'] ?? '' }))
-}
-
 export const postVideoUploadComplete = async (request: VideoUploadCompleteIn): Promise<ApiOut<null>> => {
   return await apiOut(apiClient('json', LARGE_UPLOAD_TIMEOUT_MS).post(apiVideoUploadComplete, camelSnake(request)))
+}
+
+export const putVideoUploadPart = async (url: string, body: Blob, onProgress: (loaded: number) => void): Promise<ApiOut<string>> => {
+  return await apiOut(axios.put<string>(url, body, { onUploadProgress: (e) => onProgress(e.loaded), transformResponse: (_, headers) => headers['etag'] ?? '' }))
 }
