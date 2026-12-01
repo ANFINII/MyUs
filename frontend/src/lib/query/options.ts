@@ -1,7 +1,7 @@
 import { queryOptions } from '@tanstack/react-query'
 import { toQuery } from 'lib/query/client'
 import { queryKeys } from 'lib/query/keys'
-import { AdvertisePriceParams, AdvertiseSearchParams } from 'types/internal/advertise'
+import { AdvertisePriceParams } from 'types/internal/advertise'
 import { AnalyticsParams } from 'types/internal/analytics'
 import { SearchParams } from 'types/internal/search'
 import { getAdvertisesMe, getAdvertise, getGlobalAdvertises } from 'api/internal/advertise'
@@ -96,7 +96,7 @@ export const managePicturesQuery = (params: SearchParams) =>
   queryOptions({ queryKey: queryKeys.managePictures(params), queryFn: () => toQuery(getPicturesMe(params)), refetchOnMount: false })
 export const manageChatsQuery = (params: SearchParams) =>
   queryOptions({ queryKey: queryKeys.manageChats(params), queryFn: () => toQuery(getChatsMe(params)), refetchOnMount: false })
-export const manageAdvertisesQuery = (params: AdvertiseSearchParams) =>
+export const manageAdvertisesQuery = (params: SearchParams) =>
   queryOptions({ queryKey: queryKeys.manageAdvertises(params), queryFn: () => toQuery(getAdvertisesMe(params)), refetchOnMount: false })
 
 export const manageVideoQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageVideo(ulid), queryFn: () => toQuery(getVideoMe(ulid)), refetchOnMount: false })

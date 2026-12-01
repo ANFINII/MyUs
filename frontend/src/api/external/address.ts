@@ -1,6 +1,6 @@
 import { apiAddressClient } from 'lib/axios/external'
 import { ApiOut, apiOut } from 'lib/error'
-import { Address } from 'types/internal/address'
+import { Address } from 'api/schema/address'
 import { apiAddress } from 'api/uri'
 
 // 住所検索APIリファレンス: http://zipcloud.ibsnet.co.jp/doc/api
