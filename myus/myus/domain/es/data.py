@@ -9,5 +9,5 @@ class EventEnvelopeData[E]:
     aggregate_type: str
     aggregate_id: str
     seq: int
-    event: E
     occurred_at: datetime
+    event: E

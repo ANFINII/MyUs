@@ -34,11 +34,11 @@ def receive(event_type: WebhookEventType, external_id: str, event_id: str, conte
         external_id=external_id,
         provider=PaymentProvider.STRIPE,
         payload="{}",
-        content=content,
         last_error="",
         attempts=0,
         occurred_at=occurred_at or datetime.now(timezone.utc),
         processed_at=datetime.min.replace(tzinfo=timezone.utc),
+        content=content,
     ))
 
 

@@ -30,11 +30,11 @@ def apply(state: SubscriptionState | None, envelope: EventEnvelopeData[Subscript
         case None, SubscriptionOpened(detail=detail, status=status):
             return Result.ok(convert_state(detail, status, seq, occurred_at))
         case IncompleteSubscription(), SubscriptionActivated(period_ends_at=period_ends_at):
-            return Result.ok(ActiveSubscription(cancellation_request_id="", detail=replace(state.detail, period_ends_at=period_ends_at), seq=seq, last_occurred_at=occurred_at))
+            return Result.ok(ActiveSubscription(cancellation_request_id="", seq=seq, last_occurred_at=occurred_at, detail=replace(state.detail, period_ends_at=period_ends_at)))
         case PastDueSubscription(), SubscriptionActivated(period_ends_at=period_ends_at):
-            return Result.ok(ActiveSubscription(cancellation_request_id=state.cancellation_request_id, detail=replace(state.detail, period_ends_at=period_ends_at), seq=seq, last_occurred_at=occurred_at))
+            return Result.ok(ActiveSubscription(cancellation_request_id=state.cancellation_request_id, seq=seq, last_occurred_at=occurred_at, detail=replace(state.detail, period_ends_at=period_ends_at)))
         case ActiveSubscription(), SubscriptionPaymentPastDue():
-            return Result.ok(PastDueSubscription(cancellation_request_id=state.cancellation_request_id, detail=state.detail, seq=seq, last_occurred_at=occurred_at))
+            return Result.ok(PastDueSubscription(cancellation_request_id=state.cancellation_request_id, seq=seq, last_occurred_at=occurred_at, detail=state.detail))
         case ActiveSubscription() | PastDueSubscription(), SubscriptionRenewed(period_ends_at=period_ends_at):
             return Result.ok(replace(state, detail=replace(state.detail, period_ends_at=period_ends_at), seq=seq, last_occurred_at=occurred_at))
         case IncompleteSubscription() | ActiveSubscription() | PastDueSubscription(), SubscriptionPlanChanged(product_code=product_code, price=price):
@@ -52,7 +52,7 @@ def apply(state: SubscriptionState | None, envelope: EventEnvelopeData[Subscript
         case ActiveSubscription() | PastDueSubscription(), SubscriptionCancellationFailed():
             return Result.ok(replace(state, seq=seq, cancellation_request_id=""))
         case IncompleteSubscription() | ActiveSubscription() | PastDueSubscription(), SubscriptionEnded(status=status, canceled_at=canceled_at):
-            return Result.ok(EndedSubscription(detail=replace(state.detail, canceled_at=canceled_at), status=status, seq=seq, last_occurred_at=occurred_at))
+            return Result.ok(EndedSubscription(status=status, seq=seq, last_occurred_at=occurred_at, detail=replace(state.detail, canceled_at=canceled_at)))
         case _:
             return Result.err(HistoryCorruptedError(f"event={type(envelope.event).__name__} not acceptable in state={type(state).__name__} aggregate_id={envelope.aggregate_id} seq={seq}"))
 
@@ -60,12 +60,12 @@ def apply(state: SubscriptionState | None, envelope: EventEnvelopeData[Subscript
 def convert_state(detail: SubscriptionDetail, status: SubscriptionStatus, seq: int, occurred_at: datetime) -> SubscriptionState:
     match status:
         case SubscriptionStatus.INCOMPLETE:
-            return IncompleteSubscription(detail=detail, seq=seq, last_occurred_at=occurred_at)
+            return IncompleteSubscription(seq=seq, last_occurred_at=occurred_at, detail=detail)
         case SubscriptionStatus.ACTIVE:
-            return ActiveSubscription(cancellation_request_id="", detail=detail, seq=seq, last_occurred_at=occurred_at)
+            return ActiveSubscription(cancellation_request_id="", seq=seq, last_occurred_at=occurred_at, detail=detail)
         case SubscriptionStatus.PAST_DUE:
-            return PastDueSubscription(cancellation_request_id="", detail=detail, seq=seq, last_occurred_at=occurred_at)
+            return PastDueSubscription(cancellation_request_id="", seq=seq, last_occurred_at=occurred_at, detail=detail)
         case SubscriptionStatus.CANCELED | SubscriptionStatus.EXPIRED:
-            return EndedSubscription(detail=detail, status=status, seq=seq, last_occurred_at=occurred_at)
+            return EndedSubscription(status=status, seq=seq, last_occurred_at=occurred_at, detail=detail)
         case _:
             assert_never(status)

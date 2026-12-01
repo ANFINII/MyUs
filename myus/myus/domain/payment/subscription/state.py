@@ -20,33 +20,33 @@ class SubscriptionDetail:
 
 @dataclass(frozen=True, slots=True)
 class IncompleteSubscription:
-    detail: SubscriptionDetail
     seq: int
     last_occurred_at: datetime
+    detail: SubscriptionDetail
 
 
 @dataclass(frozen=True, slots=True)
 class ActiveSubscription:
     cancellation_request_id: str
-    detail: SubscriptionDetail
     seq: int
     last_occurred_at: datetime
+    detail: SubscriptionDetail
 
 
 @dataclass(frozen=True, slots=True)
 class PastDueSubscription:
     cancellation_request_id: str
-    detail: SubscriptionDetail
     seq: int
     last_occurred_at: datetime
+    detail: SubscriptionDetail
 
 
 @dataclass(frozen=True, slots=True)
 class EndedSubscription:
-    detail: SubscriptionDetail
     status: SubscriptionStatus
     seq: int
     last_occurred_at: datetime
+    detail: SubscriptionDetail
 
 
 type SubscriptionState = IncompleteSubscription | ActiveSubscription | PastDueSubscription | EndedSubscription

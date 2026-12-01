@@ -88,8 +88,8 @@ class PaymentEventData:
     external_id: str
     provider: PaymentProvider
     payload: str
-    content: PaymentEventContent
     last_error: str
     attempts: int
     occurred_at: datetime
     processed_at: datetime
+    content: PaymentEventContent

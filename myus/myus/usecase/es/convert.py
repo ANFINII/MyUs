@@ -44,8 +44,8 @@ def handle_command[S, E](
                 aggregate_type=aggregate_type,
                 aggregate_id=aggregate_id,
                 seq=last_seq + i + 1,
-                event=event,
                 occurred_at=occurred_at,
+                event=event,
             )
             for i, event in enumerate(events)
         ]

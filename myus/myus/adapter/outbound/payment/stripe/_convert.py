@@ -29,11 +29,11 @@ def convert_stripe_event(event: stripe.Event, event_type: WebhookEventType, payl
         external_id=external_id,
         provider=PaymentProvider.STRIPE,
         payload=payload.decode(),
-        content=content,
         last_error="",
         attempts=0,
         occurred_at=stripe_datetime(event.created),
         processed_at=datetime.min.replace(tzinfo=timezone.utc),
+        content=content,
     )
 
 

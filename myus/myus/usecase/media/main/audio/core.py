@@ -467,8 +467,8 @@ def update_hires(user_id: int, ulid: str, price: int, hires: UploadedFile | None
         id=product.id if product is not None else 0,
         ulid=product.ulid if product is not None else "",
         seller_id=user_id,
-        object_id=obj.id,
         type=ProductType.HIRES,
+        object_id=obj.id,
         price=MoneyData(amount=price, currency=currency),
     )
     save_ret = atomic_result(lambda: save_hires_data(replace(obj, hires=save_data), save_product))

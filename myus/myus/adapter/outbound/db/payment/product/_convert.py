@@ -11,8 +11,8 @@ def convert_data(obj: Product) -> ProductData:
         id=obj.id,
         ulid=obj.ulid,
         seller_id=obj.seller_id,
-        object_id=obj.object_id,
         type=ProductType(obj.type),
+        object_id=obj.object_id,
         price=MoneyData(amount=obj.price, currency=Currency(obj.currency)),
     )
 

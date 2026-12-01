@@ -14,11 +14,11 @@ def convert_data(obj: PaymentEvent) -> PaymentEventData:
         external_id=obj.external_id,
         provider=PaymentProvider(obj.provider),
         payload=obj.payload,
-        content=convert_content(event_type, obj.content),
         last_error=obj.last_error,
         attempts=obj.attempts,
         occurred_at=obj.occurred_at,
         processed_at=obj.processed_at,
+        content=convert_content(event_type, obj.content),
     )
 
 

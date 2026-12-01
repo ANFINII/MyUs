@@ -384,8 +384,8 @@ def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_images:
             id=product.id if product is not None else 0,
             ulid=product.ulid if product is not None else "",
             seller_id=user_id,
-            object_id=obj.id,
             type=ProductType.PICTURE,
+            object_id=obj.id,
             price=MoneyData(amount=input.price, currency=currency),
         )
 

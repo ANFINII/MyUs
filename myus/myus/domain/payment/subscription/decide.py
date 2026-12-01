@@ -10,7 +10,7 @@ from ..event.data import ProviderSubscriptionData
 def accept_provider_state(state: SubscriptionState | None, provider: ProviderSubscriptionData, occurred_at: datetime) -> Result[list[SubscriptionEvent], ValidateError]:
     detail = convert_detail(provider)
     if state is None:
-        return Result.ok([SubscriptionOpened(detail=detail, status=provider.status)])
+        return Result.ok([SubscriptionOpened(status=provider.status, detail=detail)])
 
     if isinstance(state, EndedSubscription) or occurred_at < state.last_occurred_at:
         return Result.ok([])

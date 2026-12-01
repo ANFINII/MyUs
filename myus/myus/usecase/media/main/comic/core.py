@@ -343,8 +343,8 @@ def update_comic(user_id: int, ulid: str, input: ComicUpdateDTO, image: Uploaded
             id=product.id if product is not None else 0,
             ulid=product.ulid if product is not None else "",
             seller_id=user_id,
-            object_id=obj.id,
             type=ProductType.COMIC,
+            object_id=obj.id,
             price=MoneyData(amount=input.price, currency=currency),
         )
 

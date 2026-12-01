@@ -99,8 +99,8 @@ def save_membership(user_id: int, channel_ulid: str, price: int) -> Result[None,
         id=product.id if product is not None else 0,
         ulid=product.ulid if product is not None else "",
         seller_id=user_id,
-        object_id=channel.id,
         type=ProductType.MEMBERSHIP,
+        object_id=channel.id,
         price=MoneyData(amount=price, currency=currency),
     )
     repo = injector.get(ProductInterface)
