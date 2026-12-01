@@ -1,7 +1,7 @@
 import { useContext } from 'react'
-import { ToastContext, ToastContextType } from 'components/provider/ToastProvider'
+import { ToastContext, ToastContextValue } from 'components/provider/ToastProvider'
 
-export function useToast(): ToastContextType {
+export function useToast(): ToastContextValue {
   const context = useContext(ToastContext)
   if (!context) throw new Error('useToast は ToastProvider の中で使う')
   return context

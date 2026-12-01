@@ -14,7 +14,7 @@ export interface Option {
   value: string
 }
 
-export interface MetaType {
+export interface PageMeta {
   description?: string
   url?: string
   locale?: string
@@ -22,7 +22,7 @@ export interface MetaType {
   canonical?: string
 }
 
-export interface ToastType {
+export interface ToastMessage {
   content?: string
   isError?: boolean
   isToast?: boolean

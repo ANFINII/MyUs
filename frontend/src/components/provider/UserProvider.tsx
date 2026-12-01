@@ -4,13 +4,13 @@ import { UserOut } from 'types/internal/user'
 import { getUser } from 'api/internal/user'
 import { BarColor, PlayerColor } from 'utils/constants/enum'
 
-export interface UserContextType {
+export interface UserContextValue {
   user: UserOut
   resetUser: () => void
   updateUser: () => Promise<void>
 }
 
-export const UserContext = createContext<UserContextType | undefined>(undefined)
+export const UserContext = createContext<UserContextValue | undefined>(undefined)
 
 const initUser = { avatar: '', ulid: '', nickname: '', barColor: BarColor.Default, playerColor: PlayerColor.Default, isActive: false, isStaff: false, isVideoAdOff: false, isAiConnected: false }
 

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { MetaType } from 'types/internal/common'
+import { PageMeta } from 'types/internal/common'
 import { Search } from 'types/internal/media/output'
 import cx from 'utils/functions/cx'
 import { useUser } from 'components/hooks/useUser'
@@ -10,7 +10,7 @@ import style from './Main.module.scss'
 interface Props {
   title?: string
   metaTitle?: string
-  meta?: MetaType
+  meta?: PageMeta
   type?: 'defalt' | 'table'
   size?: 's' | 'm' | 'l'
   search?: Search

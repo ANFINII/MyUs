@@ -6,13 +6,13 @@ export interface VideoPip {
   time: number
 }
 
-export interface VideoPipContextType {
+export interface VideoPipContextValue {
   pip: VideoPip | undefined
   open: (pip: VideoPip) => void
   close: () => void
 }
 
-export const VideoPipContext = createContext<VideoPipContextType | undefined>(undefined)
+export const VideoPipContext = createContext<VideoPipContextValue | undefined>(undefined)
 
 interface Props {
   children: React.ReactNode

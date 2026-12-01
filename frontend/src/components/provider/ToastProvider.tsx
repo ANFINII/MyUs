@@ -1,14 +1,14 @@
 import { useRef, useState, createContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import { isTranslationKey } from 'lib/i18n'
-import { ToastType } from 'types/internal/common'
+import { ToastMessage } from 'types/internal/common'
 
-export interface ToastContextType {
-  toast: ToastType
+export interface ToastContextValue {
+  toast: ToastMessage
   handleToast: (content: string, isError: boolean) => void
 }
 
-export const ToastContext = createContext<ToastContextType | undefined>(undefined)
+export const ToastContext = createContext<ToastContextValue | undefined>(undefined)
 
 interface Props {
   children: React.ReactNode
