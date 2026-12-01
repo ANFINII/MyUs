@@ -11,50 +11,6 @@ from ..auth.auth import auth_check
 from ..common.schema import ErrorOut, ErrorType, SuccessOut
 
 
-class SeriesAPI:
-    """SeriesAPI"""
-
-    router = Router()
-
-    @staticmethod
-    @router.get("/channel/{channel_ulid}", response={200: SeriesListOut, 400: ErrorOut, 500: ErrorOut})
-    def list(request: HttpRequest, channel_ulid: str):
-        log.info("request", channel_ulid=channel_ulid)
-
-        ret = get_series_list(channel_ulid)
-        if ret.is_err:
-            message = ret.err_value.message
-            match ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ret.err_value)
-
-        objs = ret.ok_value
-        return 200, SeriesListOut(items=[convert_series(o) for o in objs])
-
-    @staticmethod
-    @router.get("/{ulid}", response={200: SeriesDetailOut, 400: ErrorOut, 500: ErrorOut})
-    def get(request: HttpRequest, ulid: str):
-        log.info("request", ulid=ulid)
-
-        ret = get_series(ulid)
-        if ret.is_err:
-            message = ret.err_value.message
-            match ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ret.err_value)
-
-        obj = ret.ok_value
-        return 200, convert_series_detail(obj)
-
-
 class ManageSeriesAPI:
     """ManageSeriesAPI"""
 
@@ -200,3 +156,47 @@ class ManageSeriesAPI:
                     assert_never(ret.err_value)
 
         return 200, SuccessOut(message="OK")
+
+
+class SeriesAPI:
+    """SeriesAPI"""
+
+    router = Router()
+
+    @staticmethod
+    @router.get("/channel/{channel_ulid}", response={200: SeriesListOut, 400: ErrorOut, 500: ErrorOut})
+    def list(request: HttpRequest, channel_ulid: str):
+        log.info("request", channel_ulid=channel_ulid)
+
+        ret = get_series_list(channel_ulid)
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        objs = ret.ok_value
+        return 200, SeriesListOut(items=[convert_series(o) for o in objs])
+
+    @staticmethod
+    @router.get("/{ulid}", response={200: SeriesDetailOut, 400: ErrorOut, 500: ErrorOut})
+    def get(request: HttpRequest, ulid: str):
+        log.info("request", ulid=ulid)
+
+        ret = get_series(ulid)
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        obj = ret.ok_value
+        return 200, convert_series_detail(obj)
