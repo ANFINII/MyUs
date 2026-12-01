@@ -1,6 +1,6 @@
 import { ChangeEvent, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ImageItem } from 'types/internal/media/input'
+import { ImageItem } from 'types/internal/media/common'
 import cx from 'utils/functions/cx'
 import { previewUrl } from 'utils/functions/file'
 import { useDragSort } from 'components/hooks/useDragSort'

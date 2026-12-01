@@ -1,4 +1,4 @@
-import { Search } from 'types/internal/media/output'
+import { Search } from 'types/internal/search'
 import { useRouter } from 'components/hooks/useRouter'
 
 export function useSearch(count: number): Search {
