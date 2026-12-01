@@ -7,7 +7,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.media import CommentTypeNo
 from myus.utils.enum.notification import NotificationObjectType
-from ..comment.dto import CommentDTO, ReplyDTO
+from .dto import CommentDTO, ReplyDTO
 from ..notification.convert import delete_notification_data
 from ..user.convert import get_author_map_data
 

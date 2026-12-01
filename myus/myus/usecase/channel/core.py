@@ -9,7 +9,7 @@ from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.common import new_ulid
 from myus.utils.functions.media import save_upload, validate_uploads
 from .convert import save_channel_data
-from ..channel.dto import ChannelDTO
+from .dto import ChannelDTO
 
 
 @Result.shield_exception()

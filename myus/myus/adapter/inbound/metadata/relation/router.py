@@ -1,17 +1,17 @@
 from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
-from myus.usecase.relation.core import get_media_relation, get_relation_children, update_relation, delete_relation
-from myus.usecase.relation.dto import RelationParentDTO
+from myus.usecase.metadata.relation.core import get_media_relation, get_relation_children, update_relation, delete_relation
+from myus.usecase.metadata.relation.dto import RelationParentDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.media import MediaType
 from .convert import convert_relation_items
 from .schema import RelationOut, RelationChildrenOut, RelationIn, RelationItemOut
-from ..auth.router import auth_check
-from ..common.schema import ErrorOut, ErrorType, SuccessOut
-from ..media.convert import convert_videos, convert_audios, convert_blogs, convert_comics, convert_pictures, convert_chats
-from ..media.schema import HomeOut
+from ...auth.router import auth_check
+from ...common.schema import ErrorOut, ErrorType, SuccessOut
+from ...media.convert import convert_videos, convert_audios, convert_blogs, convert_comics, convert_pictures, convert_chats
+from ...media.schema import HomeOut
 
 
 class RelationAPI:

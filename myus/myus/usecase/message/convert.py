@@ -16,7 +16,7 @@ from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.message import ReactionEmoji
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.functions.common import get_mention_ulids
-from ..message.dto import MessageDTO, MessagePollCreateDTO, MessagePollDTO, MessagePollOptionDTO, MessageReactionDTO
+from .dto import MessageDTO, MessagePollCreateDTO, MessagePollDTO, MessagePollOptionDTO, MessageReactionDTO
 from ..notification.convert import create_notification_data, delete_notification_data
 from ..user.convert import get_author_map_data
 

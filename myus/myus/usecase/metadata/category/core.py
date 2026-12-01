@@ -1,7 +1,7 @@
 from myus.domain.category.interface import CategoryInterface, FilterOption, PageOption, SortOption, SortType
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
-from ..category.dto import CategoryDTO
+from .dto import CategoryDTO
 
 
 @Result.shield_exception()

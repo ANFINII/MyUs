@@ -9,9 +9,9 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FindError, ForbiddenError, NotFoundError, Result
 from myus.utils.functions.common import create_url
 from .convert import check_series_plan_data, convert_series_item, get_own_series_data, get_published_media_data, get_series_items_data, get_series_list_data, media_image
+from .dto import SeriesCreateDTO, SeriesDetailDTO, SeriesDTO, SeriesUpdateDTO
 from ..channel.core import get_channel_data
 from ..media.common import get_media_repository
-from ..series.dto import SeriesCreateDTO, SeriesDetailDTO, SeriesDTO, SeriesUpdateDTO
 
 
 @Result.shield_exception()

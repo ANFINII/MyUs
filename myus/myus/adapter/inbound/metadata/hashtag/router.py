@@ -1,17 +1,17 @@
 from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
-from myus.usecase.hashtag.core import get_master_hashtags, update_media_hashtags
-from myus.usecase.hashtag.dto import HashtagDTO
+from myus.usecase.metadata.hashtag.core import get_master_hashtags, update_media_hashtags
+from myus.usecase.metadata.hashtag.dto import HashtagDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from .schema import HashtagOut, MediaHashtagsIn
-from ..auth.router import auth_check
-from ..common.schema import ErrorOut, ErrorType
+from ...auth.router import auth_check
+from ...common.schema import ErrorOut, ErrorType
 
 
-class MediaHashtagAPI:
-    """MediaHashtagAPI"""
+class HashtagAPI:
+    """HashtagAPI"""
 
     router = Router()
 

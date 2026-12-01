@@ -6,7 +6,7 @@ from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.notification import NotificationObjectType, NotificationType, NotificationTypeNo
 from myus.utils.functions.common import create_url
-from ..notification.dto import NotificationUserDTO
+from .dto import NotificationUserDTO
 
 
 NOTIFICATION_LIMIT = 50

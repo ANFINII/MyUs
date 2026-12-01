@@ -19,7 +19,7 @@ from myus.utils.enum.media import MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from ..access_log.convert import save_access_data
 from ..analytics.convert import save_analytics_count_data
-from ..category.convert import get_category_data
+from ..metadata.category.convert import get_category_data
 from ..notification.convert import create_notification_data, delete_notification_data
 from ..user.dto import MediaUserDTO
 

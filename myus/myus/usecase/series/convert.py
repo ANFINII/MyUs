@@ -16,8 +16,8 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, ForbiddenError, NotFoundError, Result
 from myus.utils.enum.media import MediaType
 from myus.utils.functions.common import create_url
+from .dto import MediaSeriesDTO, SeriesItemDTO
 from ..media.common import get_media_repository
-from ..series.dto import MediaSeriesDTO, SeriesItemDTO
 from ..user.core import get_user_data
 
 

@@ -10,7 +10,7 @@ from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, ForbiddenError, NotFoundError, Result
 from myus.utils.functions.common import create_url
-from ..playlist.dto import PlaylistDTO
+from .dto import PlaylistDTO
 from ..user.core import get_user_data
 
 

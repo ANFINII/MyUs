@@ -2,7 +2,7 @@ from typing import Annotated
 from pydantic import BaseModel, Field
 from myus.domain.relation.validation import RELATION_PARENT_MAX_COUNT
 from myus.utils.enum.media import MediaType
-from ..media.schema import HomeOut
+from ...media.schema import HomeOut
 
 
 class RelationParentIn(BaseModel):
