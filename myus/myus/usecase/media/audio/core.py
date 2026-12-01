@@ -18,7 +18,7 @@ from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.media import save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from ._convert import create_audio_data
-from .dto import AudioDetailDTO, AudioCreateDTO
+from .dto import AudioCreateDTO, AudioDetailDTO
 from ..common import media_sort_type, get_media_user_data
 from ..dto import MediaCreateDTO
 from ...category._convert import get_category_data

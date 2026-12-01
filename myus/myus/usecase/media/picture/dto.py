@@ -7,16 +7,6 @@ from ...comment.dto import CommentDTO
 
 
 @dataclass(frozen=True, slots=True)
-class PictureDetailDTO(MediaDetailDTO):
-    image: str
-    is_commercial: bool
-    is_purchased: bool
-    images: list[PictureImageData]
-    comments: list[CommentDTO]
-    product: ProductData | None
-
-
-@dataclass(frozen=True, slots=True)
 class PictureCreateDTO:
     channel_ulid: str
     category_ulid: str
@@ -38,3 +28,13 @@ class PictureUpdateDTO:
     is_published: bool
     published_at: datetime
     images: list[str]
+
+
+@dataclass(frozen=True, slots=True)
+class PictureDetailDTO(MediaDetailDTO):
+    image: str
+    is_commercial: bool
+    is_purchased: bool
+    images: list[PictureImageData]
+    comments: list[CommentDTO]
+    product: ProductData | None

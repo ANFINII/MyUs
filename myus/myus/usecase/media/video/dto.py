@@ -6,15 +6,6 @@ from ...comment.dto import CommentDTO
 
 
 @dataclass(frozen=True, slots=True)
-class VideoDetailDTO(MediaDetailDTO):
-    image: str
-    video: str
-    convert: str
-    is_ad_shown: bool
-    comments: list[CommentDTO]
-
-
-@dataclass(frozen=True, slots=True)
 class VideoCreateDTO:
     channel_ulid: str
     category_ulid: str
@@ -33,13 +24,6 @@ class VideoUploadCreateDTO:
     filename: str
     content_type: str
     size: int
-
-
-@dataclass(frozen=True, slots=True)
-class VideoUploadDTO:
-    token: str
-    part_size: int
-    part_count: int
 
 
 @dataclass(frozen=True, slots=True)
@@ -64,3 +48,19 @@ class VideoUpdateDTO:
     published_at: datetime
     is_ad_shown: bool
     video_upload: str
+
+
+@dataclass(frozen=True, slots=True)
+class VideoDetailDTO(MediaDetailDTO):
+    image: str
+    video: str
+    convert: str
+    is_ad_shown: bool
+    comments: list[CommentDTO]
+
+
+@dataclass(frozen=True, slots=True)
+class VideoUploadDTO:
+    token: str
+    part_size: int
+    part_count: int

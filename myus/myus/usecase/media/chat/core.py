@@ -12,7 +12,7 @@ from myus.utils.enum.notification import NotificationObjectType, NotificationTyp
 from myus.utils.enum.payment import ProductType
 from myus.utils.functions.transaction import atomic_result
 from ._convert import create_chat_data
-from .dto import ChatDetailDTO, ChatCreateDTO
+from .dto import ChatCreateDTO, ChatDetailDTO
 from ..common import media_sort_type, get_media_user_data
 from ..dto import MediaCreateDTO
 from ...category._convert import get_category_data

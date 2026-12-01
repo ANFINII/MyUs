@@ -19,7 +19,7 @@ from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.media import save_picture_thumbnail, save_picture_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from ._convert import create_picture_data, convert_picture_upload
-from .dto import PictureDetailDTO, PictureCreateDTO
+from .dto import PictureCreateDTO, PictureDetailDTO
 from ..common import media_sort_type, get_media_user_data
 from ..dto import MediaCreateDTO
 from ...category._convert import get_category_data

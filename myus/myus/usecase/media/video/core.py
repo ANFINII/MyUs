@@ -19,7 +19,7 @@ from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.media import is_stored_media, save_upload, upload_rule, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from ._convert import create_video_data
-from .dto import VideoDetailDTO, VideoCreateDTO, VideoUploadCreateDTO, VideoUploadDTO, VideoUploadPartDTO, VideoUploadCompleteDTO
+from .dto import VideoCreateDTO, VideoUploadCreateDTO, VideoUploadPartDTO, VideoUploadCompleteDTO, VideoDetailDTO, VideoUploadDTO
 from ..common import media_sort_type, get_media_user_data
 from ..dto import MediaCreateDTO
 from ...category._convert import get_category_data

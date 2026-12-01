@@ -6,16 +6,6 @@ from ...comment.dto import CommentDTO
 
 
 @dataclass(frozen=True, slots=True)
-class ComicDetailDTO(MediaDetailDTO):
-    image: str
-    page_count: int
-    is_purchased: bool
-    pages: list[str]
-    comments: list[CommentDTO]
-    product: ProductData | None
-
-
-@dataclass(frozen=True, slots=True)
 class ComicCreateDTO:
     channel_ulid: str
     category_ulid: str
@@ -37,3 +27,13 @@ class ComicUpdateDTO:
     published_at: datetime
     pages: list[str]
     free_pages: int
+
+
+@dataclass(frozen=True, slots=True)
+class ComicDetailDTO(MediaDetailDTO):
+    image: str
+    page_count: int
+    is_purchased: bool
+    pages: list[str]
+    comments: list[CommentDTO]
+    product: ProductData | None

@@ -6,17 +6,6 @@ from ...comment.dto import CommentDTO
 
 
 @dataclass(frozen=True, slots=True)
-class BlogDetailDTO(MediaDetailDTO):
-    richtext: str
-    paid_text: str
-    image: str
-    is_promotion: bool
-    is_purchased: bool
-    comments: list[CommentDTO]
-    product: ProductData | None
-
-
-@dataclass(frozen=True, slots=True)
 class BlogCreateDTO:
     channel_ulid: str
     category_ulid: str
@@ -43,3 +32,14 @@ class BlogUpdateDTO:
     is_limited: bool
     is_published: bool
     published_at: datetime
+
+
+@dataclass(frozen=True, slots=True)
+class BlogDetailDTO(MediaDetailDTO):
+    richtext: str
+    paid_text: str
+    image: str
+    is_promotion: bool
+    is_purchased: bool
+    comments: list[CommentDTO]
+    product: ProductData | None

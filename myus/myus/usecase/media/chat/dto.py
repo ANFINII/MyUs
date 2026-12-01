@@ -6,18 +6,6 @@ from ...message.dto import MessageDTO
 
 
 @dataclass(frozen=True, slots=True)
-class ChatDetailDTO(MediaDetailDTO):
-    thread_count: int
-    joined_count: int
-    is_purchased: bool
-    ends_on: date | None
-    sale_ends_on: date | None
-    expires_at: datetime | None
-    messages: list[MessageDTO]
-    product: ProductData | None
-
-
-@dataclass(frozen=True, slots=True)
 class ChatCreateDTO:
     channel_ulid: str
     category_ulid: str
@@ -40,3 +28,15 @@ class ChatUpdateDTO:
     is_limited: bool
     is_published: bool
     published_at: datetime
+
+
+@dataclass(frozen=True, slots=True)
+class ChatDetailDTO(MediaDetailDTO):
+    thread_count: int
+    joined_count: int
+    is_purchased: bool
+    ends_on: date | None
+    sale_ends_on: date | None
+    expires_at: datetime | None
+    messages: list[MessageDTO]
+    product: ProductData | None

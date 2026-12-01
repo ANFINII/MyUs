@@ -7,18 +7,6 @@ from ...comment.dto import CommentDTO
 
 
 @dataclass(frozen=True, slots=True)
-class AudioDetailDTO(MediaDetailDTO):
-    lyric: str
-    image: str
-    audio: str
-    gain: float
-    is_purchased: bool
-    comments: list[CommentDTO]
-    hires: HiresData | None
-    product: ProductData | None
-
-
-@dataclass(frozen=True, slots=True)
 class AudioCreateDTO:
     channel_ulid: str
     category_ulid: str
@@ -39,3 +27,15 @@ class AudioUpdateDTO:
     is_limited: bool
     is_published: bool
     published_at: datetime
+
+
+@dataclass(frozen=True, slots=True)
+class AudioDetailDTO(MediaDetailDTO):
+    lyric: str
+    image: str
+    audio: str
+    gain: float
+    is_purchased: bool
+    comments: list[CommentDTO]
+    hires: HiresData | None
+    product: ProductData | None
