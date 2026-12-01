@@ -80,6 +80,7 @@ export const apiSettingNotification = base + '/setting/notification'
 
 // Media
 export const apiHome = base + '/media/home'
+export const apiMediaView = base + '/media/view'
 
 export const apiVideosMe = base + '/media/video/me'
 export const apiVideoMe = (ulid: string) => base + `/media/video/me/${ulid}`
@@ -115,8 +116,6 @@ export const apiChatsMe = base + '/media/chat/me'
 export const apiChatMe = (ulid: string) => base + `/media/chat/me/${ulid}`
 export const apiChats = base + '/media/chat'
 export const apiChat = (ulid: string) => base + `/media/chat/${ulid}`
-
-export const apiMediaView = base + '/media/view'
 
 // Metadata
 export const apiCategory = base + '/media/metadata/category'
