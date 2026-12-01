@@ -610,7 +610,7 @@
       "trend": "{{name}} over time",
       "note": "Trends start from the day recording began.",
       "sources": "Traffic sources",
-      "sourceEmpty": "There are no records for this period",
+      "empty": "There are no records for this period",
       "source": {
         "Home": "Home and media lists",
         "Search": "Search",
@@ -621,6 +621,8 @@
         "External": "Other sites and social media",
         "Direct": "Opened the URL directly"
       },
+      "retention": "Audience retention",
+      "retentionNote": "For each position in the work, the share of people who started from the beginning and watched up to that point.",
       "works": "Views by work",
       "rank": "Rank",
       "periodView": "Views in period",

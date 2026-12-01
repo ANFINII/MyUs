@@ -12,6 +12,7 @@ import Link from 'components/parts/Link'
 import Tabs from 'components/parts/Tabs'
 import PlanHint from 'components/widgets/PlanHint'
 import style from '../Analytics.module.scss'
+import AnalyticsRetention from '../Retention'
 import AnalyticsSources from '../Sources'
 import AnalyticsSummary from '../Summary'
 
@@ -70,6 +71,8 @@ export default function ManageAnalyticsMedia(props: Props): React.JSX.Element {
         </div>
 
         <AnalyticsSummary cards={cards} countedFrom={data.countedFrom} />
+
+        {WATCH_MEDIA_TYPES.includes(data.mediaType) && <AnalyticsRetention retention={data.retention} />}
 
         <AnalyticsSources sources={data.sources} />
       </div>

@@ -600,7 +600,7 @@
       "trend": "{{name}}の推移",
       "note": "推移は記録を始めた日から出ます。",
       "sources": "どこから来たか",
-      "sourceEmpty": "この期間の記録はありません",
+      "empty": "この期間の記録はありません",
       "source": {
         "Home": "ホーム・メディアの一覧",
         "Search": "検索",
@@ -611,6 +611,8 @@
         "External": "ほかのサイト・SNS",
         "Direct": "URL を直接開いた"
       },
+      "retention": "視聴者維持率",
+      "retentionNote": "作品の位置ごとに、最初から見た人のうち、そこまで見た人の割合です。",
       "works": "作品ごとの閲覧数",
       "rank": "順位",
       "periodView": "期間の閲覧数",
