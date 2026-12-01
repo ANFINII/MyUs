@@ -62,6 +62,7 @@
     "commentUpdateFailed": "Failed to update the comment",
     "commentDeleteFailed": "Failed to delete the comment",
     "messageNotFound": "Message not found",
+    "chatEnded": "You can't post to a chat after its deadline",
     "messageCreateFailed": "Failed to post the message",
     "messageUpdateFailed": "Failed to update the message",
     "messageDeleteFailed": "Failed to delete the message",

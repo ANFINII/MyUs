@@ -129,7 +129,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   }, [threadUlid, messages])
 
   const selectedMessage = messages.find((m) => m.ulid === selectedUlid) ?? null
-  const isPeriod = !!detail.endsOn && dateLocal(detail.endsOn) <= dateLocal()
+  const isPeriod = !!detail.endsOn && dateLocal(detail.endsOn) < dateLocal()
   const isDisabled = isPeriod || !user.isActive
   const isOwner = user.isActive && user.ulid === detail.channel.owner.ulid
   const isMemberLocked = detail.isLimited && !detail.mediaUser.isMember

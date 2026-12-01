@@ -62,6 +62,7 @@
     "commentUpdateFailed": "コメントの更新に失敗しました",
     "commentDeleteFailed": "コメントの削除に失敗しました",
     "messageNotFound": "メッセージが見つかりません",
+    "chatEnded": "書き込みの期限を過ぎたチャットには書き込めません",
     "messageCreateFailed": "メッセージの作成に失敗しました",
     "messageUpdateFailed": "メッセージの更新に失敗しました",
     "messageDeleteFailed": "メッセージの削除に失敗しました",

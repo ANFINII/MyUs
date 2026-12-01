@@ -2,6 +2,7 @@ from dataclasses import replace
 from datetime import datetime
 from django.utils import timezone
 from myus.domain.media.chat.interface import ChatInterface
+from myus.domain.media.chat.validation import is_chat_ended
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.message.data import MessageData
 from myus.domain.message.interface import FilterOption, MessageInterface, PageOption, SortOption
@@ -169,6 +170,10 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str, po
     if not is_joinable:
         log.warning("not joinable", chat_ulid=chat_ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.chatNotPurchased"))
+
+    if is_chat_ended(chats[0], timezone.localdate()):
+        log.info("chat ended", chat_ulid=chat_ulid)
+        return Result.err(ForbiddenError("error.chatEnded"))
 
     repo = injector.get(MessageInterface)
 
