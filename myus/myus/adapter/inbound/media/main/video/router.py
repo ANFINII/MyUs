@@ -72,6 +72,94 @@ class VideoAPI:
         return 200, convert_videos([video], is_owner=True)[0]
 
     @staticmethod
+    @router.post("/upload", response={200: VideoUploadOut, 400: ErrorOut, 500: ErrorOut})
+    def upload(request: HttpRequest, input: VideoUploadCreateIn):
+        log.info("request", input=input)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        dto = VideoUploadCreateDTO(**input.model_dump())
+        ret = start_video_upload(user_id, dto)
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        upload = ret.ok_value
+        return 200, VideoUploadOut(token=upload.token, part_size=upload.part_size, part_count=upload.part_count)
+
+    @staticmethod
+    @router.post("/upload/part", response={200: VideoUploadPartOut, 400: ErrorOut, 500: ErrorOut})
+    def upload_part(request: HttpRequest, input: VideoUploadPartIn):
+        log.info("request", part_numbers=input.part_numbers)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        dto = VideoUploadPartDTO(token=input.token, part_numbers=input.part_numbers)
+        ret = get_video_upload_part_urls(user_id, dto)
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        urls = ret.ok_value
+        return 200, VideoUploadPartOut(urls=urls)
+
+    @staticmethod
+    @router.post("/upload/complete", response={200: None, 400: ErrorOut, 500: ErrorOut})
+    def upload_complete(request: HttpRequest, input: VideoUploadCompleteIn):
+        log.info("request", part_count=len(input.parts))
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        parts = [UploadPartData(part_number=p.part_number, etag=p.etag) for p in input.parts]
+        dto = VideoUploadCompleteDTO(token=input.token, parts=parts)
+        ret = complete_video_upload(user_id, dto)
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        return 200, None
+
+    @staticmethod
     @router.get("", response={200: VideoListOut, 500: ErrorOut})
     def list(request: HttpRequest, search: str = "", sort: MediaSort = MediaSort.LATEST, limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
         log.info("request", search=search, sort=sort, limit=limit, offset=offset)
@@ -242,91 +330,3 @@ class VideoAPI:
                     assert_never(delete_ret.err_value)
 
         return 200, SuccessOut(message="OK")
-
-    @staticmethod
-    @router.post("/upload", response={200: VideoUploadOut, 400: ErrorOut, 500: ErrorOut})
-    def upload(request: HttpRequest, input: VideoUploadCreateIn):
-        log.info("request", input=input)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        dto = VideoUploadCreateDTO(**input.model_dump())
-        ret = start_video_upload(user_id, dto)
-        if ret.is_err:
-            message = ret.err_value.message
-            match ret.err_value:
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case ForbiddenError():
-                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ret.err_value)
-
-        upload = ret.ok_value
-        return 200, VideoUploadOut(token=upload.token, part_size=upload.part_size, part_count=upload.part_count)
-
-    @staticmethod
-    @router.post("/upload/part", response={200: VideoUploadPartOut, 400: ErrorOut, 500: ErrorOut})
-    def upload_part(request: HttpRequest, input: VideoUploadPartIn):
-        log.info("request", part_numbers=input.part_numbers)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        dto = VideoUploadPartDTO(token=input.token, part_numbers=input.part_numbers)
-        ret = get_video_upload_part_urls(user_id, dto)
-        if ret.is_err:
-            message = ret.err_value.message
-            match ret.err_value:
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ret.err_value)
-
-        urls = ret.ok_value
-        return 200, VideoUploadPartOut(urls=urls)
-
-    @staticmethod
-    @router.post("/upload/complete", response={200: None, 400: ErrorOut, 500: ErrorOut})
-    def upload_complete(request: HttpRequest, input: VideoUploadCompleteIn):
-        log.info("request", part_count=len(input.parts))
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        parts = [UploadPartData(part_number=p.part_number, etag=p.etag) for p in input.parts]
-        dto = VideoUploadCompleteDTO(token=input.token, parts=parts)
-        ret = complete_video_upload(user_id, dto)
-        if ret.is_err:
-            message = ret.err_value.message
-            match ret.err_value:
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ret.err_value)
-
-        return 200, None

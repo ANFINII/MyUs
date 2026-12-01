@@ -59,11 +59,10 @@ export const apiPaymentMembershipCancel = base + '/payment/membership/cancel'
 
 // Advertise
 export const apiAdvertisesMe = base + '/advertise/me'
-export const apiAdvertiseMe = (ulid: string) => base + `/advertise/me/${ulid}`
 export const apiAdvertises = base + '/advertise'
 export const apiAdvertise = (ulid: string) => base + `/advertise/${ulid}`
 export const apiAdvertiseView = (ulid: string) => base + `/advertise/${ulid}/view`
-export const apiAdvertiseUser = (ulid: string) => base + `/advertise/user/${ulid}`
+export const apiAdvertisePersonal = (ulid: string) => base + `/advertise/personal/${ulid}`
 export const apiAdvertiseGlobal = base + '/advertise/global'
 
 // Analytics

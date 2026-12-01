@@ -2,7 +2,7 @@ from typing import assert_never
 from ninja import Router, File, Form, UploadedFile
 from django.http import HttpRequest
 from myus.domain.advertise.interface import AD_PAGE_SIZE, PageOption
-from myus.usecase.advertise.core import get_global_ads, get_user_ads, increment_ad_view, get_ads_me, get_ad_me, create_ad, update_ad, delete_ads
+from myus.usecase.advertise.core import get_global_ads, get_personal_ads, increment_ad_view, get_ads_me, get_ad_me, create_ad, update_ad, delete_ads
 from myus.usecase.advertise.dto import AdvertiseCreateDTO, AdvertiseUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError, ValidationError
@@ -40,8 +40,37 @@ class AdvertiseAPI:
         return 200, AdvertiseListOut(total=total, is_advertise=True, items=convert_ads(objs, {}))
 
     @staticmethod
-    @router.get("/me/{ulid}", response={200: AdvertiseOut, 400: ErrorOut, 500: ErrorOut})
-    def get_me(request: HttpRequest, ulid: str):
+    @router.get("/personal/{user_ulid}", response={200: AdvertiseListOut, 500: ErrorOut})
+    def list_personal(request: HttpRequest, user_ulid: str):
+        log.info("request", user_ulid=user_ulid)
+
+        ret = get_personal_ads(user_ulid)
+        if ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        objs = ret.ok_value
+        return 200, AdvertiseListOut(total=len(objs), is_advertise=True, items=convert_ads(objs, {}))
+
+    @staticmethod
+    @router.get("/global", response={200: AdvertiseListOut, 500: ErrorOut})
+    def list_global(request: HttpRequest, is_video: bool):
+        log.info("request", is_video=is_video)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        ret = get_global_ads(user_id, is_video)
+        if ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        objs, author_map, is_advertise = ret.ok_value
+        return 200, AdvertiseListOut(total=len(objs), is_advertise=is_advertise, items=convert_ads(objs, author_map))
+
+    @staticmethod
+    @router.get("/{ulid}", response={200: AdvertiseOut, 400: ErrorOut, 500: ErrorOut})
+    def get(request: HttpRequest, ulid: str):
         log.info("request", ulid=ulid)
 
         user_id_ret = auth_check(request)
@@ -169,32 +198,3 @@ class AdvertiseAPI:
 
         view_count = ret.ok_value
         return 200, AdvertiseViewOut(view_count=view_count)
-
-    @staticmethod
-    @router.get("/user/{user_ulid}", response={200: AdvertiseListOut, 500: ErrorOut})
-    def list_by_user(request: HttpRequest, user_ulid: str):
-        log.info("request", user_ulid=user_ulid)
-
-        ret = get_user_ads(user_ulid)
-        if ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        objs = ret.ok_value
-        return 200, AdvertiseListOut(total=len(objs), is_advertise=True, items=convert_ads(objs, {}))
-
-    @staticmethod
-    @router.get("/global", response={200: AdvertiseListOut, 500: ErrorOut})
-    def list_global(request: HttpRequest, is_video: bool):
-        log.info("request", is_video=is_video)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        ret = get_global_ads(user_id, is_video)
-        if ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        objs, author_map, is_advertise = ret.ok_value
-        return 200, AdvertiseListOut(total=len(objs), is_advertise=is_advertise, items=convert_ads(objs, author_map))
