@@ -100,7 +100,7 @@ class MessageAPI:
 
     @staticmethod
     @router.post("/ai", response={200: MessageAiOut, 400: ErrorOut, 500: ErrorOut})
-    def post_ai_reply(request: HttpRequest, input: MessageAiIn):
+    def create_ai_reply(request: HttpRequest, input: MessageAiIn):
         log.info("request", chat_ulid=input.chat_ulid)
 
         user_id_ret = auth_check(request)
@@ -224,7 +224,7 @@ class MessageAPI:
 
     @staticmethod
     @router.post("/{message_ulid}/reaction", response={200: MessageReactionOut, 400: ErrorOut, 500: ErrorOut})
-    def post_reaction(request: HttpRequest, message_ulid: str, input: MessageReactionIn):
+    def toggle_reaction(request: HttpRequest, message_ulid: str, input: MessageReactionIn):
         log.info("request", message_ulid=message_ulid, input=input)
 
         user_id_ret = auth_check(request)
@@ -256,7 +256,7 @@ class MessageAPI:
 
     @staticmethod
     @router.post("/{message_ulid}/poll/vote", response={200: MessagePollOut, 400: ErrorOut, 500: ErrorOut})
-    def post_poll_vote(request: HttpRequest, message_ulid: str, input: MessagePollVoteIn):
+    def create_poll_vote(request: HttpRequest, message_ulid: str, input: MessagePollVoteIn):
         log.info("request", message_ulid=message_ulid, input=input)
 
         user_id_ret = auth_check(request)
@@ -286,8 +286,8 @@ class MessageAPI:
         return 200, convert_poll(vote.poll)
 
     @staticmethod
-    @router.post("/{message_ulid}/poll/close", response={200: MessagePollOut, 400: ErrorOut, 500: ErrorOut})
-    def post_poll_close(request: HttpRequest, message_ulid: str):
+    @router.put("/{message_ulid}/poll/close", response={200: MessagePollOut, 400: ErrorOut, 500: ErrorOut})
+    def update_poll(request: HttpRequest, message_ulid: str):
         log.info("request", message_ulid=message_ulid)
 
         user_id_ret = auth_check(request)

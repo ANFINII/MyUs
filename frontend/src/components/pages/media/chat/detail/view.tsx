@@ -7,7 +7,7 @@ import { ChatDetailsOut } from 'types/internal/media/output'
 import { MentionUser, MessageOut, MessageReply, MessageCreateIn, MessageUpdateIn, MessageReactionOut, MessageReactionIn, MessagePollOut, MessagePollCreateIn } from 'types/internal/message'
 import { SubscribeOut } from 'types/internal/subscribe'
 import { LikeMediaIn } from 'types/internal/user'
-import { postMessage, getReplies, putMessage, deleteMessage, postMessageReaction, postMessagePollVote, postMessagePollClose } from 'api/internal/message'
+import { postMessage, getReplies, putMessage, deleteMessage, postMessageReaction, postMessagePollVote, putMessagePollClose } from 'api/internal/message'
 import { postLikeMedia } from 'api/internal/user'
 import { ChatSound, FetchError, MediaType, ReactionEmoji } from 'utils/constants/enum'
 import { dateLocal } from 'utils/functions/datetime'
@@ -316,7 +316,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   }
 
   const handlePollClose = async (ulid: string) => {
-    const ret = await postMessagePollClose(ulid)
+    const ret = await putMessagePollClose(ulid)
     if (ret.isErr()) return handleToast(FetchError.Post, true)
     handlePoll(ulid, ret.value)
   }

@@ -95,7 +95,7 @@ class UserpageAPI:
 
     @staticmethod
     @router.post("/userpage/{ulid}/view", response={200: None, 400: ErrorOut, 500: ErrorOut})
-    def post_view(request: HttpRequest, ulid: str):
+    def create_view(request: HttpRequest, ulid: str):
         log.info("request", ulid=ulid)
 
         ret = increment_userpage_view(ulid, get_client_ip(request))

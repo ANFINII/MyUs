@@ -174,7 +174,7 @@ class UserAPI:
 
     @staticmethod
     @router.post("/follow", response={200: FollowOut, 400: ErrorOut, 500: ErrorOut})
-    def post_follow(request: HttpRequest, input: FollowIn):
+    def upsert_follow(request: HttpRequest, input: FollowIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
@@ -212,7 +212,7 @@ class UserAPI:
 
     @staticmethod
     @router.post("/like/media", response={200: LikeOut, 400: ErrorOut, 500: ErrorOut})
-    def post_like_media(request: HttpRequest, input: LikeMediaIn):
+    def toggle_like_media(request: HttpRequest, input: LikeMediaIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
@@ -240,7 +240,7 @@ class UserAPI:
 
     @staticmethod
     @router.post("/like/comment", response={200: LikeOut, 400: ErrorOut, 500: ErrorOut})
-    def post_like_comment(request: HttpRequest, input: LikeCommentIn):
+    def toggle_like_comment(request: HttpRequest, input: LikeCommentIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
