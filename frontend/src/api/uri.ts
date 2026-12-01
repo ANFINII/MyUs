@@ -1,10 +1,10 @@
 const base = '/api'
 
 // Auth
-export const apiRefresh = base + '/auth/refresh'
 export const apiSignup = base + '/auth/signup'
 export const apiSignupEmail = base + '/auth/signup/email'
 export const apiSignupVerify = base + '/auth/signup/verify'
+export const apiRefresh = base + '/auth/refresh'
 export const apiLogin = base + '/auth/login'
 export const apiLogout = base + '/auth/logout'
 export const apiPasswordChange = base + '/auth/password/change'
@@ -24,10 +24,10 @@ export const apiLikeComment = base + '/user/like/comment'
 export const apiNotification = base + '/user/notification'
 export const apiNotificationConfirmed = base + '/user/notification/confirmed'
 export const apiNotificationDeleted = base + '/user/notification/deleted'
+
 export const apiUserpage = (ulid: string) => base + `/user/userpage/${ulid}`
 export const apiUserpageRead = (ulid: string) => base + `/user/userpage/${ulid}/read`
 export const apiUserpageMedia = (ulid: string, channelUlid: string) => base + `/user/userpage/${ulid}/media?channel_ulid=${channelUlid}`
-export const apiUserPlaylists = (ulid: string) => base + `/media/playlist/user/${ulid}`
 export const apiUserpageAd = (ulid: string) => base + `/user/userpage/${ulid}/advertise`
 
 // Channel
@@ -128,7 +128,8 @@ export const apiMediaHashtag = base + '/media/hashtag'
 
 export const apiRelation = (mediaType: string, ulid: string) => base + `/media/relation/${mediaType}/${ulid}`
 export const apiRelationChildren = (mediaType: string, ulid: string) => base + `/media/relation/${mediaType}/${ulid}/children`
-export const apiRelationChild = (mediaType: string, ulid: string, childType: string, childUlid: string) => base + `/media/relation/${mediaType}/${ulid}/children/${childType}/${childUlid}`
+export const apiRelationChild = (mediaType: string, ulid: string, childType: string, childUlid: string) =>
+  base + `/media/relation/${mediaType}/${ulid}/children/${childType}/${childUlid}`
 
 export const apiMediaView = base + '/media/view'
 
@@ -147,6 +148,7 @@ export const apiSeriesList = (ulid: string) => base + `/media/series/channel/${u
 export const apiSeries = (ulid: string) => base + `/media/series/${ulid}`
 
 export const apiPlaylists = base + '/media/playlist'
+export const apiPlaylistUser = (ulid: string) => base + `/media/playlist/user/${ulid}`
 export const apiPlaylist = (ulid: string) => base + `/media/playlist/${ulid}`
 export const apiPlaylistAudio = (ulid: string) => base + `/media/playlist/${ulid}/audio`
 export const apiPlaylistAudioDelete = (ulid: string, audioUlid: string) => base + `/media/playlist/${ulid}/audio/${audioUlid}`

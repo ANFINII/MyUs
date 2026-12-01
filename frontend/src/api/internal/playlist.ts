@@ -2,7 +2,7 @@ import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { ErrorOut } from 'types/internal/common'
 import { PlaylistCreateOut, PlaylistDetailOut, PlaylistCreateIn, PlaylistListOut, PlaylistAudioIn, PlaylistUpdateIn } from 'types/internal/playlist'
-import { apiPlaylist, apiPlaylistAudio, apiPlaylistAudioDelete, apiPlaylists, apiUserPlaylists } from 'api/uri'
+import { apiPlaylists, apiPlaylistUser, apiPlaylist, apiPlaylistAudio, apiPlaylistAudioDelete } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const getPlaylists = async (): Promise<ApiOut<PlaylistListOut>> => {
@@ -10,7 +10,7 @@ export const getPlaylists = async (): Promise<ApiOut<PlaylistListOut>> => {
 }
 
 export const getUserPlaylists = async (userUlid: string): Promise<ApiOut<PlaylistListOut>> => {
-  return await apiOut(apiClient('json').get(apiUserPlaylists(userUlid)))
+  return await apiOut(apiClient('json').get(apiPlaylistUser(userUlid)))
 }
 
 export const getPlaylist = async (ulid: string): Promise<ApiOut<PlaylistDetailOut>> => {
