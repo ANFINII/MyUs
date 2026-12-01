@@ -148,10 +148,10 @@ export const apiSeriesList = (ulid: string) => base + `/media/series/channel/${u
 export const apiSeries = (ulid: string) => base + `/media/series/${ulid}`
 
 export const apiPlaylists = base + '/media/playlist'
-export const apiPlaylistUser = (ulid: string) => base + `/media/playlist/user/${ulid}`
 export const apiPlaylist = (ulid: string) => base + `/media/playlist/${ulid}`
-export const apiPlaylistAudio = (ulid: string) => base + `/media/playlist/${ulid}/audio`
-export const apiPlaylistAudioDelete = (ulid: string, audioUlid: string) => base + `/media/playlist/${ulid}/audio/${audioUlid}`
+export const apiPlaylistAudios = (ulid: string) => base + `/media/playlist/${ulid}/audio`
+export const apiPlaylistAudio = (ulid: string, audioUlid: string) => base + `/media/playlist/${ulid}/audio/${audioUlid}`
+export const apiPlaylistUser = (ulid: string) => base + `/media/playlist/user/${ulid}`
 
 export const apiWatchLater = base + '/media/watch-later'
 export const apiMediaWatch = base + '/media/watch'
