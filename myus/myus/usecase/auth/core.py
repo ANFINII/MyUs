@@ -254,10 +254,10 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
         custom=UserCustomData(
             bar_color=BarColor.DEFAULT,
             player_color=PlayerColor.DEFAULT,
+            is_ad_shown=False,
             ai_provider=None,
             ai_encrypted_key="",
             ai_key_suffix="",
-            is_ad_shown=False,
         ),
         notification=UserNotificationData(
             is_video=False,

@@ -56,10 +56,10 @@ class UserMypageData:
 class UserCustomData:
     bar_color: BarColor
     player_color: PlayerColor
+    is_ad_shown: bool
     ai_provider: AiProvider | None
     ai_encrypted_key: str
     ai_key_suffix: str
-    is_ad_shown: bool
 
 
 @dataclass(frozen=True, slots=True)
