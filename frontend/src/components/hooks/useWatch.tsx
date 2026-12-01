@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { postMediaWatch } from 'api/internal/media/common'
+import { postAnalyticsWatch } from 'api/internal/analytics'
 import { MediaType } from 'utils/constants/enum'
 
 const WATCH_SEND_SECONDS = 15
@@ -24,7 +24,7 @@ export function useWatch(mediaType: MediaType, ulid: string): OutProps {
     startedAtRef.current = isPlaying ? startedAt + seconds * 1000 : null
     if (seconds < 1 && positions.length === 0) return
     positions.forEach((position) => sentRef.current.add(position))
-    postMediaWatch({ ulid, mediaType, seconds, positions })
+    postAnalyticsWatch({ ulid, mediaType, seconds, positions })
   }
 
   const handleWatchPlay = () => {

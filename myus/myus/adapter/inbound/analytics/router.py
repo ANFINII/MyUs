@@ -1,12 +1,12 @@
 from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
-from myus.usecase.analytics.core import get_analytics, get_media_analytics
+from myus.usecase.analytics.core import get_analytics, get_media_analytics, increment_media_watch
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from myus.utils.enum.analytics import AnalyticsPeriod
 from myus.utils.enum.media import MediaType
-from .schema import AnalyticsSeriesOut, AnalyticsSourceOut, AnalyticsEarningOut, AnalyticsWorkOut, AnalyticsOut, AnalyticsMediaOut
+from .schema import AnalyticsWatchIn, AnalyticsSeriesOut, AnalyticsSourceOut, AnalyticsEarningOut, AnalyticsWorkOut, AnalyticsOut, AnalyticsMediaOut
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut, ErrorType
 
@@ -96,3 +96,27 @@ class ManageAnalyticsAPI:
             sources=[AnalyticsSourceOut(source=s.source, count=s.count) for s in analytics.sources],
             retention=analytics.retention,
         )
+
+
+class AnalyticsWatchAPI:
+    """AnalyticsWatchAPI"""
+
+    router = Router()
+
+    @staticmethod
+    @router.post("", response={200: None, 400: ErrorOut, 500: ErrorOut})
+    def post(request: HttpRequest, input: AnalyticsWatchIn):
+        log.info("request", input=input)
+
+        ret = increment_media_watch(input.media_type, input.ulid, input.seconds, input.positions)
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        return 200, None

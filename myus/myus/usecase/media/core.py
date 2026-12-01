@@ -1,7 +1,7 @@
 from myus.domain.media.common import FilterOption, PageOption, SortOption
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, NotFoundError, Result
-from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsSource
+from myus.utils.enum.analytics import AnalyticsSource
 from myus.utils.enum.media import MediaSort, MediaType
 from myus.utils.functions.map import prefecture_region
 from myus.utils.functions.transaction import atomic_result
@@ -13,7 +13,6 @@ from .common import get_media_repository, save_view_count_data
 from .dto import HomeDTO
 from .picture.core import get_pictures
 from .video.core import get_videos
-from ..analytics.convert import save_watch_data
 from ..user.core import get_user_data
 
 
@@ -86,28 +85,3 @@ def increment_media_view(user_id: int | None, media_type: MediaType, ulid: str, 
 
     view_count = view_ret.ok_value
     return Result.ok(view_count)
-
-
-@Result.shield_exception()
-def increment_media_watch(media_type: MediaType, ulid: str, seconds: int, positions: list[int]) -> Result[None, FindError]:
-    repo = get_media_repository(media_type)
-    ids_ret = repo.get_ids(FilterOption(ulid=ulid, is_published=True), SortOption(), PageOption(limit=1))
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    ids = ids_ret.ok_value
-    objs_ret = repo.bulk_get(ids)
-    if objs_ret.is_err:
-        return Result.err(objs_ret.err_value)
-
-    objs = objs_ret.ok_value
-    if len(objs) == 0:
-        log.info("not found", ulid=ulid)
-        return Result.err(NotFoundError("error.mediaNotFound"))
-
-    obj = objs[0]
-    save_ret = atomic_result(lambda: save_watch_data(obj.channel.owner.id, AnalyticsObjectType(media_type.value), obj.id, seconds, positions))
-    if save_ret.is_err:
-        return Result.err(save_ret.err_value)
-
-    return Result.ok(None)

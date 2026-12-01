@@ -1,8 +1,17 @@
 from datetime import date, datetime
-from pydantic import BaseModel
+from typing import Annotated
+from pydantic import BaseModel, Field
+from myus.domain.analytics.interface import RETENTION_POSITIONS
 from myus.utils.enum.analytics import AnalyticsMetric, AnalyticsSource
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.media import MediaType
+
+
+class AnalyticsWatchIn(BaseModel):
+    ulid: str
+    media_type: MediaType
+    seconds: Annotated[int, Field(ge=0, le=60)]
+    positions: Annotated[list[Annotated[int, Field(ge=0, lt=RETENTION_POSITIONS)]], Field(max_length=RETENTION_POSITIONS)]
 
 
 class AnalyticsSeriesOut(BaseModel):
