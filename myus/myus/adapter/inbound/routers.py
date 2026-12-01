@@ -56,14 +56,14 @@ api.add_router("/manage/series", ManageSeriesAPI().router, tags=["Manage Series"
 api.add_router("/manage/advertise", ManageAdvertiseAPI().router, tags=["Manage Advertise"])
 
 api.add_router("/media/home", HomeAPI().router, tags=["Media Home"])
+api.add_router("/media/view", MediaViewAPI().router, tags=["Media View"])
+
 api.add_router("/media/video", VideoAPI().router, tags=["Media Video"])
 api.add_router("/media/audio", AudioAPI().router, tags=["Media Audio"])
 api.add_router("/media/blog", BlogAPI().router, tags=["Media Blog"])
 api.add_router("/media/comic", ComicAPI().router, tags=["Media Comic"])
 api.add_router("/media/picture", PictureAPI().router, tags=["Media Picture"])
 api.add_router("/media/chat", ChatAPI().router, tags=["Media Chat"])
-
-api.add_router("/media/view", MediaViewAPI().router, tags=["Media View"])
 
 api.add_router("/media/metadata/category", CategoryAPI().router, tags=["Media Metadata Category"])
 api.add_router("/media/metadata/hashtag", HashtagAPI().router, tags=["Media Metadata Hashtag"])
