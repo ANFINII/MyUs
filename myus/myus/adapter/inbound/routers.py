@@ -51,12 +51,12 @@ api.add_router("/media/chat", ChatAPI().router, tags=["Media Chat"])
 
 api.add_router("/media/category", CategoryAPI().router, tags=["Media Category"])
 api.add_router("/media/hashtag", MediaHashtagAPI().router, tags=["Media Hashtag"])
+api.add_router("/media/relation", RelationAPI().router, tags=["Media Relation"])
 api.add_router("/media/view", MediaViewAPI().router, tags=["Media View"])
 api.add_router("/media/comment", CommentAPI().router, tags=["Media Comment"])
 api.add_router("/media/message", MessageAPI().router, tags=["Media Message"])
 
 api.add_router("/media/series", SeriesAPI().router, tags=["Media Series"])
-api.add_router("/media/relation", RelationAPI().router, tags=["Media Relation"])
 api.add_router("/media/playlist", PlaylistAPI().router, tags=["Media Playlist"])
 api.add_router("/media/watch-later", WatchLaterAPI().router, tags=["Media Watch Later"])
 api.add_router("/media/watch", MediaWatchAPI().router, tags=["Media Watch"])
