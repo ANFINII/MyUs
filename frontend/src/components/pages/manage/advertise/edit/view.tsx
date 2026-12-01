@@ -48,7 +48,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const [isModal, setIsModal] = useState<boolean>(false)
   const [estimateFormat, setEstimateFormat] = useState<AdFormat>(format)
   const [estimate, setEstimate] = useState<MoneyOut>(price)
-  const [values, setValues] = useState<AdvertiseUpdateIn>({ title, url, content, isPublished, regions, endsOn })
+  const [values, setValues] = useState<AdvertiseUpdateIn>({ title, url, content, isPublished, endsOn, regions })
 
   const isAll = type === AdType.All
   const isPending = status === AdStatus.Pending

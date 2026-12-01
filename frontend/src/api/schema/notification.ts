@@ -1,5 +1,9 @@
 import { MediaType, NotificationObjectType, NotificationType } from 'utils/constants/enum'
 
+export interface NotificationIn {
+  ulid: string
+}
+
 export interface NotificationUserOut {
   ulid: string
   avatar: string

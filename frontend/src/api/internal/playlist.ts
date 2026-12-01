@@ -5,16 +5,16 @@ import { PlaylistListOut, PlaylistCreateIn, PlaylistCreateOut, PlaylistDetailOut
 import { apiPlaylistsMe, apiPlaylists, apiPlaylist, apiPlaylistAudios, apiPlaylistAudio } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
+export const postPlaylist = async (request: PlaylistCreateIn): Promise<ApiOut<PlaylistCreateOut>> => {
+  return await apiOut(apiClient('json').post(apiPlaylists, camelSnake(request)))
+}
+
 export const getPlaylistsMe = async (): Promise<ApiOut<PlaylistListOut>> => {
   return await apiOut(apiClient('json').get(apiPlaylistsMe))
 }
 
 export const getPlaylists = async (userUlid: string): Promise<ApiOut<PlaylistListOut>> => {
   return await apiOut(apiClient('json').get(apiPlaylists, { params: { user: userUlid } }))
-}
-
-export const postPlaylist = async (request: PlaylistCreateIn): Promise<ApiOut<PlaylistCreateOut>> => {
-  return await apiOut(apiClient('json').post(apiPlaylists, camelSnake(request)))
 }
 
 export const getPlaylist = async (ulid: string): Promise<ApiOut<PlaylistDetailOut>> => {

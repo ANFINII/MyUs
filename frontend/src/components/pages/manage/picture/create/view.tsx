@@ -43,7 +43,7 @@ export default function PictureCreate(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [images, setImages] = useState<ImageItem[]>([])
-  const [values, setValues] = useState<PictureCreateIn>({ channelUlid, categoryUlid: '', isLimited: false, isPublished: true, publishedAt: datetimeHour(), title: '', content: '' })
+  const [values, setValues] = useState<PictureCreateIn>({ channelUlid, categoryUlid: '', title: '', content: '', isLimited: false, isPublished: true, publishedAt: datetimeHour() })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]

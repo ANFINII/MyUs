@@ -72,7 +72,7 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | `FollowIn` | あり | ulid・isFollow |
 | `FollowUserOut` | あり | ulid・avatar・nickname・bio・followerCount・followeeCount |
 | `FollowOut` | あり | followerCount・isFollow |
-| `NotificationIn` | なし | ulid |
+| `NotificationIn` | あり | ulid |
 | `NotificationUserOut` | あり | ulid・avatar・nickname |
 | `NotificationContentOut` | あり | id・ulid・mediaType・mediaUlid・threadUlid・title・text・viewCount |
 | `NotificationItemOut` | あり | ulid・objectType・typeNo・typeName・isConfirmed・sender・receiver・contentObject |
@@ -653,7 +653,7 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 
 | 型 | FE | 項目 |
 |---|---|---|
-| `BulkDeleteIn` | なし | ulids |
+| `BulkDeleteIn` | あり | ulids |
 | `ErrorOut` | あり | type・message |
 | `SuccessOut` | あり | message |
 

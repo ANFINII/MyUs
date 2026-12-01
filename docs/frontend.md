@@ -105,6 +105,8 @@ API の型は `api/schema` に置き、`adapter/inbound/<ドメイン>/schema.py
 
 ファイルの中は、BE の `schema.py` の定義の順にする。作品の型は、FE だけの共通の入力 `MediaCreateIn`・`MediaUpdateIn` → `media/main/schema.py` → 動画 → オーディオ → ブログ → 漫画 → 画像 → チャット → `media/schema.py`（閲覧・ホーム）の順にし、それぞれの中は BE の定義の順にする
 
+型の項目は BE と同じ並びにする。作品の入力だけは例外で、共通の `MediaCreateIn`・`MediaUpdateIn` を継ぐので、共通の項目（ID → タイトル・説明 → 限定・公開の状態・公開日時）→ 作品ごとの項目の順になる。それぞれの中は BE の順にし、画面から送るファイルは一番下に置く。値を組み立てるときは、型の定義の順ではなく BE の並びにする: `{ categoryUlid, title, content, lyric, isLimited, isPublished, publishedAt }`
+
 ```typescript
 // よい
 export interface CommentCreateIn { ... }
@@ -157,6 +159,20 @@ type CountState = number
 | `OutProps` | hooks の戻り値 | `OutProps` |
 
 どれにも当てはまらない型は、名詞だけにする: `Option`・`Address`
+
+### API の関数の名前
+
+`api/internal` の関数は、HTTP の動詞と `api/uri.ts` の定数の名前でつけ、BE の router のメソッドの順に並べる。作るときは1つなので単数にする。返す物が定数と違うときは、返す物の名前にする。
+
+```typescript
+// よい
+export const getVideos = ...  // GET apiVideos
+export const postVideo = ...  // POST apiVideos
+export const getMessageReplies = ...  // GET apiMessage
+
+// だめ
+export const postVideos = ...  // POST apiVideos
+```
 
 ## React
 
