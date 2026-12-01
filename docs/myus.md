@@ -774,7 +774,7 @@ flowchart TB
 3. `injectors/module.py` の `provide_payment_providers` の辞書に1行足す
 4. `adapter/inbound/payment/payment.py` に、その決済会社の webhook の入口を足し、署名を取り出して `verify_webhook(PaymentProvider.XXX, payload, signature)` を呼ぶ。例は `/payment/webhook/gmo`
 5. キーなどを `config/env.py` と `envs/sample.env` に足す
-6. 新しく始める決済をその会社にするなら、`usecase/payment/_convert.py` の `CHECKOUT_PROVIDER` を変える。ユーザーや契約ごとに選ぶなら、そこを選ぶ処理に置き換える
+6. 新しく始める決済をその会社にするなら、`usecase/payment/common.py` の `CHECKOUT_PROVIDER` を変える。ユーザーや契約ごとに選ぶなら、そこを選ぶ処理に置き換える
 
 どの決済会社を使うかは、決済の画面の作成は `CHECKOUT_PROVIDER`、解約は顧客 `PaymentCustomer` の `provider`、webhook は受けたイベントの `provider` で決まる。
 

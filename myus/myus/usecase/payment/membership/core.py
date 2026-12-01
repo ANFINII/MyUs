@@ -13,7 +13,7 @@ from myus.utils.enum.i18n import Locale
 from myus.utils.functions.common import create_frontend_url
 from ._convert import get_membership_subscription_data
 from .dto import PaymentMembershipDTO
-from .._convert import PLATFORM_FEE_RATE, get_payment_repository
+from ..common import PLATFORM_FEE_RATE, get_payment_repository
 from ..product._convert import get_product_data, delete_products_data
 from ..seller._convert import get_payment_seller_data, get_seller_currency_data
 from ..subscription._convert import cancel_subscription_data

@@ -8,7 +8,7 @@ from myus.utils.enum.payment import PaymentProvider
 from myus.utils.functions.transaction import atomic_result
 from myus.domain.payment.provider.data import WebhookVerifyResult
 from ._convert import PAYMENT_EVENT_MAX_ATTEMPTS, save_payment_event_data, save_processed_payment_event_data, save_failed_payment_event_data, save_payment_projection_data
-from .._convert import get_payment_repository
+from ..common import get_payment_repository
 
 
 @Result.shield_exception()
