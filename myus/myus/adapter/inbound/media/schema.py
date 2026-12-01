@@ -4,12 +4,12 @@ from pydantic import BaseModel, Field
 from myus.domain.analytics.interface import RETENTION_POSITIONS
 from myus.utils.enum.analytics import AnalyticsSource
 from myus.utils.enum.media import MediaType, EncodeStatus
+from ..category.schema import CategoryOut
+from ..channel.schema import ChannelOut
+from ..comment.schema import CommentOut
 from ..common.schema import Title
-from ..schema.category import CategoryOut
-from ..schema.channel import ChannelOut
-from ..schema.comment import CommentOut
-from ..schema.hashtag import HashtagOut
-from ..schema.message import MessageOut
+from ..hashtag.schema import HashtagOut
+from ..message.schema import MessageOut
 from ..schema.payment import ProductOut
 from ..user.schema import MediaUserOut
 

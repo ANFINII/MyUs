@@ -7,12 +7,12 @@ from myus.usecase.message.core import close_message_poll, create_message, delete
 from myus.usecase.message.dto import MessagePollCreateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
-from .auth.auth import auth_check
-from .common.schema import ErrorOut, ErrorType, SuccessOut
-from .media.convert import convert_messages, convert_poll
-from .schema.message import MessageAiIn, MessageAiOut, MessageOut, MessageLinkOut, MessageCreateIn, MessageUpdateIn, MessageReactionIn, MessageReactionOut, MessagePollOut, MessagePollVoteIn
-from .user.convert import convert_author
-from .user.schema import AuthorOut
+from .convert import convert_messages, convert_poll
+from .schema import MessageAiIn, MessageAiOut, MessageOut, MessageLinkOut, MessageCreateIn, MessageUpdateIn, MessageReactionIn, MessageReactionOut, MessagePollOut, MessagePollVoteIn
+from ..auth.auth import auth_check
+from ..common.schema import ErrorOut, ErrorType, SuccessOut
+from ..user.convert import convert_author
+from ..user.schema import AuthorOut
 
 
 class MessageAPI:

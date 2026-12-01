@@ -7,10 +7,9 @@ from myus.usecase.subscribe.core import get_subscribe_channels, upsert_subscribe
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.functions.common import create_url
-from .auth.auth import auth_check
-from .common.schema import ErrorOut, ErrorType, SuccessOut
-from .schema.channel import ChannelCreateOut, ChannelIn, ChannelOut, ChannelOwnerOut
-from .schema.subscribe import SubscribeIn, SubscribeOut
+from .schema import ChannelCreateOut, ChannelIn, ChannelOut, ChannelOwnerOut, SubscribeIn, SubscribeOut
+from ..auth.auth import auth_check
+from ..common.schema import ErrorOut, ErrorType, SuccessOut
 
 
 class ChannelAPI:
