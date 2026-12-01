@@ -18,12 +18,12 @@ export const deleteMessage = async (ulid: string): Promise<ApiOut<void>> => {
   return await apiOut(apiClient('json').delete(apiMessage(ulid)))
 }
 
-export const getMessageLinks = async (ulids: string[]): Promise<ApiOut<MessageLinkOut[]>> => {
-  return await apiOut(apiClient('json').get(apiMessageLinks, { params: { ulids } }))
-}
-
 export const getMessageReplies = async (ulid: string): Promise<ApiOut<MessageOut[]>> => {
   return await apiOut(apiClient('json').get(apiMessage(ulid)))
+}
+
+export const getMessageLinks = async (ulids: string[]): Promise<ApiOut<MessageLinkOut[]>> => {
+  return await apiOut(apiClient('json').get(apiMessageLinks, { params: { ulids } }))
 }
 
 export const postMessageReaction = async (ulid: string, request: MessageReactionIn): Promise<ApiOut<MessageReactionOut>> => {
