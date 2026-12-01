@@ -1,4 +1,4 @@
-import { AdvertisePriceParams, AdvertiseSearchParams } from 'types/internal/advertise'
+import { AdvertisePriceParams } from 'types/internal/advertise'
 import { AnalyticsParams } from 'types/internal/analytics'
 import { SearchParams } from 'types/internal/search'
 import { AnalyticsPeriod } from 'utils/constants/enum'
@@ -76,7 +76,7 @@ export const queryKeys = {
   manageSeriesList: (channelUlid: string) => ['manage', 'series', 'list', channelUlid] as const,
   manageSeries: (ulid: string) => ['manage', 'series', ulid] as const,
   manageAdvertiseAll: ['manage', 'advertise'] as const,
-  manageAdvertises: (params: AdvertiseSearchParams) => ['manage', 'advertise', params] as const,
+  manageAdvertises: (params: SearchParams) => ['manage', 'advertise', params] as const,
   manageAdvertise: (ulid: string) => ['manage', 'advertise', ulid] as const,
   manageAnalytics: (params: AnalyticsParams) => ['manage', 'analytics', params] as const,
   manageAnalyticsMedia: (mediaType: string, ulid: string, period: AnalyticsPeriod) => ['manage', 'analytics', mediaType, ulid, period] as const,
