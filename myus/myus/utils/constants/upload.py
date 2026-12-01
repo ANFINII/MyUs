@@ -42,9 +42,3 @@ class MultipartUploadData:
     path: str
     upload_id: str
     user_id: int
-
-
-@dataclass(frozen=True, slots=True)
-class UploadPartData:
-    part_number: int
-    etag: str

@@ -1,6 +1,5 @@
 from dataclasses import dataclass
 from datetime import datetime
-from myus.utils.constants.upload import UploadPartData
 from ...dto import MediaDetailDTO
 from ...interaction.comment.dto import CommentDTO
 
@@ -30,12 +29,6 @@ class VideoUploadCreateDTO:
 class VideoUploadPartDTO:
     token: str
     part_numbers: list[int]
-
-
-@dataclass(frozen=True, slots=True)
-class VideoUploadCompleteDTO:
-    token: str
-    parts: list[UploadPartData]
 
 
 @dataclass(frozen=True, slots=True)

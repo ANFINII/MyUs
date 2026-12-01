@@ -1,9 +1,9 @@
-import { LARGE_UPLOAD_TIMEOUT_MS, apiClient } from 'lib/axios/internal'
+import { apiClient } from 'lib/axios/internal'
 import { apiStorageClient } from 'lib/axios/storage'
 import { ApiOut, apiOut } from 'lib/error'
-import { VideoUploadCompleteIn, VideoUploadCreateIn, VideoUploadPartIn } from 'types/internal/media/input'
+import { VideoUploadCreateIn, VideoUploadPartIn } from 'types/internal/media/input'
 import { VideoUploadOut, VideoUploadPartOut } from 'types/internal/media/output'
-import { apiVideoUpload, apiVideoUploadComplete, apiVideoUploadPart } from 'api/uri'
+import { apiVideoUpload, apiVideoUploadPart } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const postVideoUpload = async (request: VideoUploadCreateIn): Promise<ApiOut<VideoUploadOut>> => {
@@ -14,10 +14,6 @@ export const postVideoUploadPart = async (request: VideoUploadPartIn): Promise<A
   return await apiOut(apiClient('json').post(apiVideoUploadPart, camelSnake(request)))
 }
 
-export const postVideoUploadComplete = async (request: VideoUploadCompleteIn): Promise<ApiOut<null>> => {
-  return await apiOut(apiClient('json', LARGE_UPLOAD_TIMEOUT_MS).post(apiVideoUploadComplete, camelSnake(request)))
-}
-
-export const putVideoUploadPart = async (url: string, body: Blob, onProgress: (loaded: number) => void): Promise<ApiOut<string>> => {
-  return await apiOut(apiStorageClient.put<string>(url, body, { onUploadProgress: (e) => onProgress(e.loaded) }))
+export const putVideoUploadPart = async (url: string, body: Blob, onProgress: (loaded: number) => void): Promise<ApiOut<void>> => {
+  return await apiOut(apiStorageClient.put<void>(url, body, { onUploadProgress: (e) => onProgress(e.loaded) }))
 }

@@ -6,7 +6,7 @@ from django.conf import settings
 from django.core import signing
 from django.core.files.storage import Storage, storages
 from .common import new_ulid
-from ..constants.upload import UPLOAD_TOKEN_EXPIRE, UPLOAD_URL_EXPIRE, MultipartUploadData, UploadPartData
+from ..constants.upload import UPLOAD_TOKEN_EXPIRE, UPLOAD_URL_EXPIRE, MultipartUploadData
 from ..enum.upload import ImageUpload, MediaUpload
 
 
@@ -152,18 +152,20 @@ def create_upload_part_url(path: str, upload_id: str, part_number: int) -> str:
     return f"{settings.DOMAIN_URL}/upload/{token}"
 
 
-def complete_multipart_upload(path: str, upload_id: str, parts: list[UploadPartData]) -> None:
+def complete_multipart_upload(path: str, upload_id: str) -> None:
     storage = storages["default"]
     if isinstance(storage, S3Storage):
-        multipart = {"Parts": [{"PartNumber": p.part_number, "ETag": p.etag} for p in parts]}
-        storage.connection.meta.client.complete_multipart_upload(Bucket=storage.bucket_name, Key=path, UploadId=upload_id, MultipartUpload=multipart)
+        client = storage.connection.meta.client
+        pages = client.get_paginator("list_parts").paginate(Bucket=storage.bucket_name, Key=path, UploadId=upload_id)
+        parts = [{"PartNumber": p["PartNumber"], "ETag": p["ETag"]} for page in pages for p in page.get("Parts", [])]
+        client.complete_multipart_upload(Bucket=storage.bucket_name, Key=path, UploadId=upload_id, MultipartUpload={"Parts": parts})
         return
     part_dir = multipart_dir(upload_id)
     target = Path(storage.path(path))
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("wb") as out:
-        for part in sorted(parts, key=lambda p: p.part_number):
-            with (part_dir / str(part.part_number)).open("rb") as f:
+        for part in sorted(part_dir.iterdir(), key=lambda f: int(f.name)):
+            with part.open("rb") as f:
                 shutil.copyfileobj(f, out)
     shutil.rmtree(part_dir)
 
@@ -195,15 +197,6 @@ def read_upload_token(token: str) -> MultipartUploadData | None:
     except (signing.BadSignature, TypeError, ValueError):
         return None
     return MultipartUploadData(path=path, upload_id=upload_id, user_id=user_id)
-
-
-def get_uploaded_path(token: str, user_id: int) -> str:
-    data = read_upload_token(token)
-    if data is None or data.user_id != user_id:
-        return ""
-    if not storages["default"].exists(data.path):
-        return ""
-    return data.path
 
 
 def stored_file_size(path: str) -> int:
