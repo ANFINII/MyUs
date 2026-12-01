@@ -18,10 +18,10 @@ export const putChannel = async (ulid: string, request: ChannelIn): Promise<ApiO
   return await apiOut(apiClient('form').put(apiChannel(ulid), camelSnake(request)))
 }
 
-export const getSubscribeChannels = async (): Promise<ApiOut<ChannelOut[]>> => {
+export const getChannelSubscribe = async (): Promise<ApiOut<ChannelOut[]>> => {
   return await apiOut(apiClient('json').get(apiChannelSubscribe))
 }
 
-export const postSubscribeChannel = async (request: SubscribeIn): Promise<ApiOut<SubscribeOut>> => {
+export const postChannelSubscribe = async (request: SubscribeIn): Promise<ApiOut<SubscribeOut>> => {
   return await apiOut(apiClient('json').post(apiChannelSubscribe, camelSnake(request)))
 }

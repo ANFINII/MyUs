@@ -6,7 +6,7 @@ import { WatchLaterIn, WatchLaterOut } from 'types/internal/watchLater'
 import { apiHires, apiPictureUrl, apiMediaView, apiWatchLater } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
-export const getHiresUrl = async (ulid: string): Promise<ApiOut<HiresUrlOut>> => {
+export const getHires = async (ulid: string): Promise<ApiOut<HiresUrlOut>> => {
   return await apiOut(apiClient('json').get(apiHires(ulid)))
 }
 

@@ -1,7 +1,7 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { HashtagOut } from 'types/internal/hashtag'
-import { putMediaHashtags } from 'api/internal/hashtag'
+import { putHashtags } from 'api/internal/hashtag'
 import { MediaPath } from 'utils/constants/enum'
 import { mediaTypeMap } from 'utils/constants/map'
 import { useDragSort } from 'components/hooks/useDragSort'
@@ -58,7 +58,7 @@ export default function HashtagsEdit(props: Props): React.JSX.Element {
 
   const handleSave = async () => {
     setIsLoading(true)
-    const ret = await putMediaHashtags({
+    const ret = await putHashtags({
       mediaType: mediaTypeMap[mediaPath],
       mediaUlid,
       hashtags: editTags,

@@ -7,7 +7,7 @@ import { ChatDetailsOut } from 'types/internal/media/output'
 import { MentionUser, MessageOut, MessageReply, MessageCreateIn, MessageUpdateIn, MessageReactionOut, MessageReactionIn, MessagePollOut, MessagePollCreateIn } from 'types/internal/message'
 import { SubscribeOut } from 'types/internal/subscribe'
 import { LikeMediaIn } from 'types/internal/user'
-import { postMessage, getReplies, putMessage, deleteMessage, postMessageReaction, postMessagePollVote, putMessagePollClose } from 'api/internal/message'
+import { postMessage, getMessageReplies, putMessage, deleteMessage, postMessageReaction, postMessagePollVote, putMessagePollClose } from 'api/internal/message'
 import { postLikeMedia } from 'api/internal/user'
 import { ChatSound, FetchError, MediaType, ReactionEmoji } from 'utils/constants/enum'
 import { dateLocal } from 'utils/functions/datetime'
@@ -115,7 +115,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
 
     threadUlidRef.current = threadUlid
     const fetchReplies = async () => {
-      const ret = await getReplies(target.ulid)
+      const ret = await getMessageReplies(target.ulid)
       if (ret.isErr()) return
       const replyData = ret.value.map((r) => ({ ...r, replyCount: 0, parentUlid: target.ulid }))
       setFormState((prev) => ({
@@ -272,7 +272,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const handleThread = async (message: MessageOut | null = null) => {
     const chatUlid = String(router.query.ulid ?? '')
     if (message !== null && message.ulid !== selectedUlid) {
-      const ret = await getReplies(message.ulid)
+      const ret = await getMessageReplies(message.ulid)
       if (ret.isOk()) {
         const replyData = ret.value.map((r) => ({ ...r, replyCount: 0, parentUlid: message.ulid }))
         setFormState((prev) => ({

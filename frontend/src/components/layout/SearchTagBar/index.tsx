@@ -2,7 +2,7 @@ import { useRef, useState, useEffect, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { SearchTagOut } from 'types/internal/user'
-import { getSearchTag, putSearchTag } from 'api/internal/user'
+import { getSearchTags, putSearchTags } from 'api/internal/user'
 import { FetchError } from 'utils/constants/enum'
 import { searchPathname } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
@@ -34,7 +34,7 @@ export default function SearchTagBar(): React.JSX.Element {
 
   useEffect(() => {
     const fetchSearchTag = async () => {
-      const ret = await getSearchTag()
+      const ret = await getSearchTags()
       if (ret.isErr()) return
       const data = ret.value
       const sortedData = data.sort((a: SearchTagOut, b: SearchTagOut) => a.sequence - b.sequence)
@@ -55,7 +55,7 @@ export default function SearchTagBar(): React.JSX.Element {
       if (hasChanges()) {
         setILoading(true)
         const tags = editTags.map((tag, i) => ({ sequence: i + 1, name: tag.name }))
-        const ret = await putSearchTag(tags)
+        const ret = await putSearchTags(tags)
         setILoading(false)
         if (ret.isErr()) {
           handleToast(errorMessage(ret.error, FetchError.Put), true)

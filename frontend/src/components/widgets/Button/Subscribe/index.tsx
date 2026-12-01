@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { ChannelOut } from 'types/internal/channel'
 import { SubscribeOut } from 'types/internal/subscribe'
-import { postSubscribeChannel } from 'api/internal/channel'
+import { postChannelSubscribe } from 'api/internal/channel'
 import { FetchError } from 'utils/constants/enum'
 import { useToast } from 'components/hooks/useToast'
 import Button from 'components/parts/Button'
@@ -28,7 +28,7 @@ export default function SubscribeButton(props: Props): React.JSX.Element {
   const handleModal = () => setIsModal(!isModal)
 
   const handleSubscribe = async () => {
-    const ret = await postSubscribeChannel({ channelUlid: channel.ulid, isSubscribe: !isSubscribe })
+    const ret = await postChannelSubscribe({ channelUlid: channel.ulid, isSubscribe: !isSubscribe })
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
       return

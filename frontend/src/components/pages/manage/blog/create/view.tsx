@@ -5,7 +5,7 @@ import { CategoryOut } from 'types/internal/category'
 import { ChannelOut } from 'types/internal/channel'
 import { BlogCreateIn } from 'types/internal/media/input'
 import { PaymentSellerOut } from 'types/internal/payment'
-import { postBlogCreate } from 'api/internal/media/create'
+import { postBlog } from 'api/internal/media/create'
 import { FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeHour } from 'utils/functions/datetime'
@@ -85,7 +85,7 @@ export default function BlogCreate(props: Props): React.JSX.Element {
     }
     const request = isSale ? values : { ...values, paidText: '', price: 0 }
     handleLoading(true)
-    const ret = await postBlogCreate(request)
+    const ret = await postBlog(request)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)

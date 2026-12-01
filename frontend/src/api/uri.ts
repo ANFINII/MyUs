@@ -14,20 +14,20 @@ export const apiPasswordResetVerify = base + '/auth/password/reset/verify'
 export const apiWithdrawal = base + '/auth/withdrawal'
 
 // User
-export const apiUser = base + '/user/me'
-export const apiSearchTag = base + '/user/search_tag'
+export const apiUserMe = base + '/user/me'
+export const apiSearchTags = base + '/user/search_tag'
 export const apiFollowers = base + '/user/followers'
 export const apiFollowees = base + '/user/followees'
 export const apiFollow = base + '/user/follow'
 export const apiLikeMedia = base + '/user/like/media'
 export const apiLikeComment = base + '/user/like/comment'
-export const apiNotification = base + '/user/notification'
+export const apiNotifications = base + '/user/notification'
 
 // Userpage
 export const apiUserpage = (ulid: string) => base + `/user/userpage/${ulid}`
 export const apiUserpageView = (ulid: string) => base + `/user/userpage/${ulid}/view`
 export const apiUserpageMedia = (ulid: string) => base + `/user/userpage/${ulid}/media`
-export const apiUserpageAdvertise = (ulid: string) => base + `/user/userpage/${ulid}/advertise`
+export const apiUserpageAdvertises = (ulid: string) => base + `/user/userpage/${ulid}/advertise`
 
 // Channel
 export const apiChannels = base + '/channel'
@@ -59,8 +59,8 @@ export const apiAdvertisesMe = base + '/advertise/me'
 export const apiAdvertises = base + '/advertise'
 export const apiAdvertise = (ulid: string) => base + `/advertise/${ulid}`
 export const apiAdvertiseView = (ulid: string) => base + `/advertise/${ulid}/view`
-export const apiAdvertisePersonal = (ulid: string) => base + `/advertise/personal/${ulid}`
-export const apiAdvertiseGlobal = base + '/advertise/global'
+export const apiPersonalAdvertises = (ulid: string) => base + `/advertise/personal/${ulid}`
+export const apiGlobalAdvertises = base + '/advertise/global'
 
 // Analytics
 export const apiAnalytics = base + '/analytics'
@@ -113,8 +113,8 @@ export const apiChats = base + '/media/chat'
 export const apiChat = (ulid: string) => base + `/media/chat/${ulid}`
 
 // Metadata
-export const apiCategory = base + '/media/metadata/category'
-export const apiHashtag = base + '/media/metadata/hashtag'
+export const apiCategories = base + '/media/metadata/category'
+export const apiHashtags = base + '/media/metadata/hashtag'
 
 export const apiRelation = (mediaType: string, ulid: string) => base + `/media/metadata/relation/${mediaType}/${ulid}`
 export const apiRelationChildren = (mediaType: string, ulid: string) => base + `/media/metadata/relation/${mediaType}/${ulid}/children`
