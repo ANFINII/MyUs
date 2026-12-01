@@ -1,7 +1,7 @@
 from typing import assert_never
 from django_ulid.models import ulid
 from django.db.models import Model
-from myus.db.models.hashtag import Hashtag, VideoHashtag, AudioHashtag, BlogHashtag, ComicHashtag, PictureHashtag, ChatHashtag
+from myus.db.models.metadata import Hashtag, VideoHashtag, AudioHashtag, BlogHashtag, ComicHashtag, PictureHashtag, ChatHashtag
 from myus.domain.hashtag.data import HashtagData
 from myus.utils.enum.media import MediaType
 

@@ -2,11 +2,10 @@ from typing import Any, assert_never
 from django.db.models import Exists, OuterRef, Q
 from django.db.models.functions import Now
 from django.db.models.query import QuerySet
-from myus.db.models.comment import Comment
+from myus.db.models.interaction import Comment, Message
 from myus.db.models.media import Video, Audio, Blog, Comic, Picture, Chat
-from myus.db.models.message import Message
 from myus.db.models.notification import Notification
-from myus.db.models.users import Follow
+from myus.db.models.user import Follow
 from myus.domain.notification.data import NotificationData
 from myus.domain.notification.interface import FilterOption, NotificationInterface, PageOption, SortOption
 from myus.utils.common.result import FatalError, Result

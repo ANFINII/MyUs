@@ -1,6 +1,6 @@
 from django.db.models import F, Q
 from django.db.models.query import QuerySet
-from myus.db.models.common import Advertise
+from myus.db.models.advertise import Advertise
 from myus.domain.advertise.data import AdvertiseData
 from myus.domain.advertise.interface import AdvertiseInterface, FilterOption, PageOption, SortOption
 from myus.domain.advertise.validation import validate

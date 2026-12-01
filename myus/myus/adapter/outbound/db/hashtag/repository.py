@@ -1,7 +1,7 @@
 from django.db import transaction
 from django.db.models import Q
 from django.db.models.query import QuerySet
-from myus.db.models.hashtag import Hashtag
+from myus.db.models.metadata import Hashtag
 from myus.domain.hashtag.data import HashtagData
 from myus.domain.hashtag.interface import FilterOption, HashtagInterface, PageOption, SortOption
 from myus.domain.hashtag.validation import validate, validate_count

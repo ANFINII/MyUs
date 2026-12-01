@@ -1,5 +1,21 @@
 from django_ulid.models import ulid
 from django.db import models
+from myus.utils.constants.choice import MEDIA_TYPE_CHOICES
+
+
+class Category(models.Model):
+    """Category"""
+    id      = models.BigAutoField(primary_key=True)
+    ulid    = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    jp_name = models.CharField(max_length=120)
+    en_name = models.CharField(max_length=120)
+
+    def __str__(self):
+        return self.jp_name
+
+    class Meta:
+        db_table = "category"
+        verbose_name_plural = "04 カテゴリー"
 
 
 class Hashtag(models.Model):
@@ -13,7 +29,7 @@ class Hashtag(models.Model):
 
     class Meta:
         db_table = "hashtag"
-        verbose_name_plural = "001 ハッシュタグ"
+        verbose_name_plural = "04 ハッシュタグ"
 
 
 class VideoHashtag(models.Model):
@@ -104,3 +120,19 @@ class ChatHashtag(models.Model):
             models.UniqueConstraint(fields=["chat", "hashtag"], name="uq_chat_hashtag_chat_id_hashtag_id"),
         ]
         ordering = ["sequence"]
+
+
+class MediaRelation(models.Model):
+    """MediaRelation"""
+    id          = models.BigAutoField(primary_key=True)
+    parent_type = models.CharField(max_length=7, choices=MEDIA_TYPE_CHOICES)
+    parent_id   = models.PositiveBigIntegerField()
+    child_type  = models.CharField(max_length=7, choices=MEDIA_TYPE_CHOICES)
+    child_id    = models.PositiveBigIntegerField()
+    created_at  = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "media_relation"
+        verbose_name_plural = "04 MediaRelation"
+        constraints = [models.UniqueConstraint(fields=["parent_type", "parent_id", "child_type", "child_id"], name="uq_media_relation_parent_child")]
+        indexes = [models.Index(fields=["child_type", "child_id"], name="ix_media_relation_child")]

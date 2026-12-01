@@ -1,6 +1,6 @@
 from django.db.models import Count, Q
 from django.db.models.query import QuerySet
-from myus.db.models.comment import Comment
+from myus.db.models.interaction import Comment
 from myus.domain.comment.data import CommentData
 from myus.domain.comment.interface import CommentInterface, FilterOption, PageOption, SortOption
 from myus.utils.common.result import FatalError, Result

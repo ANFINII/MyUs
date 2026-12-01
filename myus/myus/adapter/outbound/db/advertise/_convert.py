@@ -1,5 +1,5 @@
 from django_ulid.models import ulid
-from myus.db.models.common import Advertise
+from myus.db.models.advertise import Advertise
 from myus.domain.advertise.data import AdvertiseData
 from myus.domain.payment.data import Money
 from myus.utils.enum.advertise import AdType, AdStatus, AdFormat

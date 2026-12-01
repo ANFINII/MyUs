@@ -1,4 +1,4 @@
-from myus.db.models.message import MessagePollVote
+from myus.db.models.interaction import MessagePollVote
 from myus.domain.message.poll.vote.data import MessagePollVoteData
 
 

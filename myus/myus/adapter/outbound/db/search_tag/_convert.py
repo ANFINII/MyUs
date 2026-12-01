@@ -1,4 +1,4 @@
-from myus.db.models.users import SearchTag
+from myus.db.models.user import SearchTag
 from myus.domain.search_tag.data import SearchTagData
 
 

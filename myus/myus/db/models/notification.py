@@ -1,11 +1,9 @@
 from django_ulid.models import ulid
 from django.contrib import admin
 from django.db import models
-from .comment import Comment
+from .interaction import Message, Comment
 from .media import Video, Audio, Blog, Comic, Picture, Chat
-from .message import Message
-from .user import User
-from .users import Follow
+from .user import User, Follow
 
 
 notification_type_model = {
@@ -55,7 +53,7 @@ class Notification(models.Model):
 
     class Meta:
         db_table = "notification"
-        verbose_name_plural = "11 通知確認"
+        verbose_name_plural = "07 通知確認"
         indexes = [
             models.Index(fields=["sender", "receiver"], name="ix_notification_sender"),
             models.Index(fields=["type_no", "object_id"], name="ix_notification_type_object"),

@@ -1,4 +1,4 @@
-from myus.db.models.master import Category
+from myus.db.models.metadata import Category
 from myus.domain.category.data import CategoryData
 
 

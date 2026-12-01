@@ -1,5 +1,6 @@
 from django.db import models
 from myus.utils.constants.choice import ANALYTICS_OBJECT_TYPE_CHOICES, ANALYTICS_METRIC_CHOICES, ANALYTICS_SOURCE_CHOICES
+from .metadata import Category
 from .user import User
 
 
@@ -20,10 +21,44 @@ class AnalyticsCount(models.Model):
 
     class Meta:
         db_table = "analytics_count"
-        verbose_name_plural = "002 AnalyticsCount"
+        verbose_name_plural = "10 AnalyticsCount"
         constraints = [
             models.UniqueConstraint(fields=["object_type", "object_id", "metric", "source", "position", "counted_on"], name="uq_analytics_count_object_metric_source_position_counted_on"),
         ]
         indexes = [
             models.Index(fields=["owner", "counted_on"], name="ix_analytics_count_owner"),
         ]
+
+
+class AccessLog(models.Model):
+    """AccessLog"""
+    id         = models.BigAutoField(primary_key=True)
+    ip_address = models.GenericIPAddressField()
+    type       = models.CharField(max_length=10)
+    type_id    = models.BigIntegerField()
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return str(self.ip_address)
+
+    class Meta:
+        db_table = "access_log"
+        verbose_name_plural = "10 Access Log"
+        indexes = [models.Index(fields=["ip_address", "type", "type_id"], name="ix_access_log_ip_address_type")]
+
+
+class ViewLog(models.Model):
+    """ViewLog"""
+    id         = models.BigAutoField(primary_key=True)
+    category   = models.ForeignKey(Category, on_delete=models.SET_NULL, blank=True, null=True)
+    media_type = models.CharField(max_length=10)
+    region     = models.CharField(max_length=10, blank=True, null=True)
+    created_at = models.DateTimeField()
+
+    def __str__(self):
+        return str(self.media_type)
+
+    class Meta:
+        db_table = "view_log"
+        verbose_name_plural = "10 View Log"
+        indexes = [models.Index(fields=["created_at"], name="ix_view_log_created")]

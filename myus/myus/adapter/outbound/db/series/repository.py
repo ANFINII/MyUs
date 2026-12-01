@@ -1,7 +1,7 @@
 from django.db import transaction
 from django.db.models import Prefetch, Q
 from django.db.models.query import QuerySet
-from myus.db.models.series import Series, SeriesMedia
+from myus.db.models.collection import Series, SeriesMedia
 from myus.domain.series.data import SeriesData
 from myus.domain.series.interface import FilterOption, PageOption, SeriesInterface, SortOption
 from myus.domain.series.validation import validate

@@ -23,5 +23,28 @@ class Channel(models.Model):
 
     class Meta:
         db_table = "channel"
-        verbose_name_plural = "Channel"
+        verbose_name_plural = "02 Channel"
         indexes = [models.Index(fields=["owner", "is_default"], name="ix_channel_owner_default")]
+
+
+class Subscribe(models.Model):
+    """Subscribe"""
+    id         = models.BigAutoField(primary_key=True)
+    user       = models.ForeignKey(User, on_delete=models.CASCADE)
+    channel    = models.ForeignKey(Channel, on_delete=models.CASCADE)
+    is_active  = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.user} : {self.channel}"
+
+    class Meta:
+        db_table = "subscribe"
+        verbose_name_plural = "02 チャンネル登録"
+        indexes = [
+            models.Index(fields=["user"], name="ix_subscribe_user"),
+            models.Index(fields=["channel"], name="ix_subscribe_channel"),
+        ]
+        constraints = [
+            models.UniqueConstraint(fields=["user", "channel"], name="uq_subscribe_user_id_channel_id"),
+        ]

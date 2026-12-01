@@ -8,8 +8,8 @@ from io import StringIO
 from django.core.management import call_command
 from django.db import connection
 from myus.db.models.channel import Channel
-from myus.db.models.common import Advertise
-from myus.db.models.master import Category
+from myus.db.models.advertise import Advertise
+from myus.db.models.metadata import Category
 from myus.db.models.media import Chat
 from myus.db.models.payment import PaymentEvent, PaymentLedgerEntry, PaymentPayout, PaymentTransaction, Product, Purchase, Subscription
 from myus.db.models.user import User, UserPlan

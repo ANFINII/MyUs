@@ -1,6 +1,6 @@
 from django.db.models import Q
 from django.db.models.query import QuerySet
-from myus.db.models.subscribe import Subscribe
+from myus.db.models.channel import Subscribe
 from myus.domain.subscribe.data import SubscribeData
 from myus.domain.subscribe.interface import FilterOption, SubscribeInterface, PageOption, SortOption
 from myus.utils.common.result import FatalError, Result

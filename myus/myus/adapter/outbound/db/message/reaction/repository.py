@@ -1,6 +1,6 @@
 from django.db.models import Q
 from django.db.models.query import QuerySet
-from myus.db.models.message import MessageReaction
+from myus.db.models.interaction import MessageReaction
 from myus.domain.message.reaction.data import MessageReactionData
 from myus.domain.message.reaction.interface import FilterOption, MessageReactionInterface, PageOption, SortOption
 from myus.utils.common.result import FatalError, Result

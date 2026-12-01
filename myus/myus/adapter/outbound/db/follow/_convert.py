@@ -1,4 +1,4 @@
-from myus.db.models.users import Follow
+from myus.db.models.user import Follow
 from myus.domain.follow.data import FollowData
 
 

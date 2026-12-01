@@ -2,8 +2,42 @@ from django_ulid.models import ulid
 from django.contrib import admin
 from django.db import models
 from myus.utils.constants.choice import REACTION_EMOJI_CHOICES
-from .media import Chat
 from .user import User
+
+
+class Comment(models.Model):
+    """Comment"""
+    id         = models.BigAutoField(primary_key=True)
+    ulid       = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    author     = models.ForeignKey(User, on_delete=models.CASCADE)
+    parent     = models.ForeignKey("self", on_delete=models.CASCADE, related_name="reply", null=True)
+    type_no    = models.IntegerField()
+    type_name  = models.CharField(max_length=7)
+    object_id  = models.PositiveBigIntegerField()
+    text       = models.TextField()
+    like       = models.ManyToManyField(User, related_name="comment_like", blank=True)
+    deleted_at = models.DateTimeField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return str(self.id)
+
+    @admin.display(description="like")
+    def total_like(self) -> int:
+        return self.like.count()
+
+    @admin.display(description="reply")
+    def reply_count(self) -> int:
+        return self.reply.filter(parent=self).count()
+
+    class Meta:
+        db_table = "comment"
+        verbose_name_plural = "05 コメント"
+        indexes = [
+            models.Index(fields=["parent"], name="ix_comment_parent"),
+            models.Index(fields=["type_no", "object_id"], name="ix_comment_type_object"),
+        ]
 
 
 class MessageManager(models.Manager):
@@ -16,7 +50,7 @@ class Message(models.Model):
     id         = models.BigAutoField(primary_key=True)
     ulid       = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
     author     = models.ForeignKey(User, on_delete=models.CASCADE)
-    chat       = models.ForeignKey(Chat, on_delete=models.CASCADE, related_name="message")
+    chat       = models.ForeignKey("Chat", on_delete=models.CASCADE, related_name="message")
     parent     = models.ForeignKey("self", on_delete=models.CASCADE, related_name="reply", null=True)
     text       = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
@@ -33,7 +67,7 @@ class Message(models.Model):
 
     class Meta:
         db_table = "message"
-        verbose_name_plural = "14 メッセージ"
+        verbose_name_plural = "05 メッセージ"
         indexes = [models.Index(fields=["parent"], name="ix_message_parent")]
 
 
@@ -50,7 +84,7 @@ class MessageReaction(models.Model):
 
     class Meta:
         db_table = "message_reaction"
-        verbose_name_plural = "14 メッセージのリアクション"
+        verbose_name_plural = "05 メッセージのリアクション"
         constraints = [models.UniqueConstraint(fields=["message", "user", "emoji"], name="uq_message_reaction_message_id_user_id_emoji")]
 
 
@@ -68,7 +102,7 @@ class MessagePoll(models.Model):
 
     class Meta:
         db_table = "message_poll"
-        verbose_name_plural = "14 メッセージの投票"
+        verbose_name_plural = "05 メッセージの投票"
 
 
 class MessagePollOption(models.Model):
@@ -84,7 +118,7 @@ class MessagePollOption(models.Model):
 
     class Meta:
         db_table = "message_poll_option"
-        verbose_name_plural = "14 メッセージの投票の選択肢"
+        verbose_name_plural = "05 メッセージの投票の選択肢"
         constraints = [models.UniqueConstraint(fields=["poll", "sequence"], name="uq_message_poll_option_poll_id_sequence")]
 
 
@@ -100,5 +134,5 @@ class MessagePollVote(models.Model):
 
     class Meta:
         db_table = "message_poll_vote"
-        verbose_name_plural = "14 メッセージの投票の票"
+        verbose_name_plural = "05 メッセージの投票の票"
         constraints = [models.UniqueConstraint(fields=["option", "user"], name="uq_message_poll_vote_option_id_user_id")]

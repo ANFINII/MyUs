@@ -1,4 +1,4 @@
-from myus.db.models.common import ViewLog
+from myus.db.models.analytics import ViewLog
 from myus.domain.view_log.data import ViewLogData
 from myus.utils.enum.i18n import Region
 from myus.utils.enum.media import MediaType

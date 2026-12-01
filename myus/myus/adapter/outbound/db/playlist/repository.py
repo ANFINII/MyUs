@@ -1,7 +1,7 @@
 from django.db import transaction
 from django.db.models import Prefetch, Q
 from django.db.models.query import QuerySet
-from myus.db.models.playlist import Playlist, PlaylistAudio
+from myus.db.models.collection import Playlist, PlaylistAudio
 from myus.domain.playlist.data import PlaylistData
 from myus.domain.playlist.interface import FilterOption, PageOption, PlaylistInterface, SortOption
 from myus.domain.playlist.validation import validate

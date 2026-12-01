@@ -1,5 +1,5 @@
 from django.db.models import Q
-from myus.db.models.watch_later import WatchLater
+from myus.db.models.collection import WatchLater
 from myus.domain.watch_later.data import WatchLaterData
 from myus.domain.watch_later.interface import FilterOption, PageOption, SortOption, WatchLaterInterface
 from myus.utils.common.result import FatalError, Result

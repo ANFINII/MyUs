@@ -1,5 +1,5 @@
 from django_ulid.models import ulid
-from myus.db.models.message import Message
+from myus.db.models.interaction import Message
 from myus.domain.message.data import MessageData
 
 
