@@ -14,7 +14,7 @@ import { getVideoMe, getAudioMe, getBlogMe, getComicMe, getPictureMe, getChatMe,
 import { getHome, getVideosMe, getAudiosMe, getBlogsMe, getComicsMe, getPicturesMe, getChatsMe, getVideos, getAudios, getBlogs, getComics, getPictures, getChats } from 'api/internal/media/list'
 import { getMessageLinks } from 'api/internal/message'
 import { getPaymentAdPrice, getPaymentMembership, getPaymentPlans, getPaymentSeller, getPaymentSubscription } from 'api/internal/payment'
-import { getPlaylists, getPlaylist, getPlaylistUser } from 'api/internal/playlist'
+import { getPlaylistsMe, getPlaylists, getPlaylist } from 'api/internal/playlist'
 import { getRelation, getRelationChildren } from 'api/internal/relation'
 import { getSeriesListMe, getSeriesMe, getSeriesList, getSeries } from 'api/internal/series'
 import { getSettingCustom, getSettingMypage, getSettingNotification, getSettingProfile } from 'api/internal/setting'
@@ -51,7 +51,7 @@ export const messageLinksQuery = (ulids: string[]) =>
 
 export const seriesQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaSeries(ulid), queryFn: () => toQuery(getSeries(ulid)), refetchOnMount: false })
 
-export const playlistsQuery = () => queryOptions({ queryKey: queryKeys.mediaPlaylists, queryFn: () => toQuery(getPlaylists()), refetchOnMount: false })
+export const playlistsQuery = () => queryOptions({ queryKey: queryKeys.mediaPlaylists, queryFn: () => toQuery(getPlaylistsMe()), refetchOnMount: false })
 export const playlistQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaPlaylist(ulid), queryFn: () => toQuery(getPlaylist(ulid)), refetchOnMount: false })
 
 export const relationQuery = (mediaType: string, ulid: string) => queryOptions({ queryKey: queryKeys.mediaRelation(mediaType, ulid), queryFn: () => toQuery(getRelation(mediaType, ulid)) })
@@ -64,7 +64,7 @@ export const userpageMediaQuery = (ulid: string, channelUlid: string, params: Se
 export const userpageSeriesListQuery = (ulid: string, channelUlid: string) =>
   queryOptions({ queryKey: queryKeys.userpageSeriesList(ulid, channelUlid), queryFn: () => toQuery(getSeriesList(channelUlid)), refetchOnMount: false })
 export const userpagePlaylistsQuery = (ulid: string) =>
-  queryOptions({ queryKey: queryKeys.userpagePlaylists(ulid), queryFn: () => toQuery(getPlaylistUser(ulid)), refetchOnMount: false })
+  queryOptions({ queryKey: queryKeys.userpagePlaylists(ulid), queryFn: () => toQuery(getPlaylists(ulid)), refetchOnMount: false })
 export const userpageAdsQuery = (ulid: string, params: SearchParams) =>
   queryOptions({ queryKey: queryKeys.userpageAd(ulid, params), queryFn: () => toQuery(getUserpageAdvertises(ulid, params)), refetchOnMount: false })
 export const globalAdsQuery = (isVideo: boolean) =>

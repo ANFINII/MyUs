@@ -28,7 +28,7 @@ export const apiNotificationDeleted = base + '/user/notification/deleted'
 // Userpage
 export const apiUserpage = (ulid: string) => base + `/user/userpage/${ulid}`
 export const apiUserpageView = (ulid: string) => base + `/user/userpage/${ulid}/view`
-export const apiUserpageMedia = (ulid: string, channelUlid: string) => base + `/user/userpage/${ulid}/media?channel_ulid=${channelUlid}`
+export const apiUserpageMedia = (ulid: string) => base + `/user/userpage/${ulid}/media`
 export const apiUserpageAdvertise = (ulid: string) => base + `/user/userpage/${ulid}/advertise`
 
 // Channel
@@ -142,11 +142,11 @@ export const apiSeriesMe = (ulid: string) => base + `/media/collection/series/me
 export const apiSeriesList = base + '/media/collection/series'
 export const apiSeries = (ulid: string) => base + `/media/collection/series/${ulid}`
 
+export const apiPlaylistsMe = base + '/media/collection/playlist/me'
 export const apiPlaylists = base + '/media/collection/playlist'
 export const apiPlaylist = (ulid: string) => base + `/media/collection/playlist/${ulid}`
 export const apiPlaylistAudios = (ulid: string) => base + `/media/collection/playlist/${ulid}/audio`
 export const apiPlaylistAudio = (ulid: string, audioUlid: string) => base + `/media/collection/playlist/${ulid}/audio/${audioUlid}`
-export const apiPlaylistUser = (ulid: string) => base + `/media/collection/playlist/user/${ulid}`
 
 export const apiWatchLater = base + '/media/collection/watch-later'
 

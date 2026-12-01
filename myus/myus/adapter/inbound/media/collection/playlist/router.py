@@ -1,7 +1,7 @@
 from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
-from myus.usecase.media.collection.playlist.core import get_my_playlists, create_playlist, get_playlist, update_playlist, delete_playlist, add_playlist_audio, remove_playlist_audio, get_user_playlists
+from myus.usecase.media.collection.playlist.core import get_playlists_me, create_playlist, get_playlist, update_playlist, delete_playlist, add_playlist_audio, remove_playlist_audio, get_playlists
 from myus.usecase.media.collection.playlist.dto import PlaylistCreateDTO, PlaylistUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
@@ -46,27 +46,8 @@ class PlaylistAPI:
         return 200, PlaylistCreateOut(ulid=new_ulid)
 
     @staticmethod
-    @router.get("/user/{user_ulid}", response={200: PlaylistListOut, 400: ErrorOut, 500: ErrorOut})
-    def list_by_user(request: HttpRequest, user_ulid: str):
-        log.info("request", user_ulid=user_ulid)
-
-        ret = get_user_playlists(user_ulid)
-        if ret.is_err:
-            message = ret.err_value.message
-            match ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ret.err_value)
-
-        objs = ret.ok_value
-        return 200, PlaylistListOut(items=convert_playlists(objs))
-
-    @staticmethod
-    @router.get("", response={200: PlaylistListOut, 400: ErrorOut, 500: ErrorOut})
-    def list(request: HttpRequest):
+    @router.get("/me", response={200: PlaylistListOut, 400: ErrorOut, 500: ErrorOut})
+    def list_me(request: HttpRequest):
         log.info("request")
 
         user_id_ret = auth_check(request)
@@ -77,9 +58,28 @@ class PlaylistAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        ret = get_my_playlists(user_id)
+        ret = get_playlists_me(user_id)
         if ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        objs = ret.ok_value
+        return 200, PlaylistListOut(items=convert_playlists(objs))
+
+    @staticmethod
+    @router.get("", response={200: PlaylistListOut, 400: ErrorOut, 500: ErrorOut})
+    def list(request: HttpRequest, user: str):
+        log.info("request", user=user)
+
+        ret = get_playlists(user)
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
 
         objs = ret.ok_value
         return 200, PlaylistListOut(items=convert_playlists(objs))
