@@ -112,8 +112,8 @@ class UserpageAPI:
 
     @staticmethod
     @router.get("/userpage/{ulid}/media", response={200: UserpageMediaOut, 400: ErrorOut, 500: ErrorOut})
-    def list_media(request: HttpRequest, ulid: str, channel_ulid: str = "", search: str = ""):
-        log.info("request", ulid=ulid, channel_ulid=channel_ulid, search=search)
+    def list_media(request: HttpRequest, ulid: str, channel: str = "", search: str = ""):
+        log.info("request", ulid=ulid, channel=channel, search=search)
 
         user_ret = get_user_data(ulid=ulid)
         if user_ret.is_err:
@@ -124,15 +124,15 @@ class UserpageAPI:
             return 400, ErrorOut(type=ErrorType.NOT_FOUND, message="error.userNotFound")
 
         channel_id = 0
-        if channel_ulid:
-            channel_ret = get_channel_data(channel_ulid)
+        if channel:
+            channel_ret = get_channel_data(channel)
             if channel_ret.is_err:
                 return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-            channel = channel_ret.ok_value
-            if channel is None:
+            obj = channel_ret.ok_value
+            if obj is None:
                 return 400, ErrorOut(type=ErrorType.NOT_FOUND, message="error.channelNotFound")
-            channel_id = channel.id
+            channel_id = obj.id
 
         media_ret = get_userpage_media(8, search, owner_id=user.user.id, channel_id=channel_id)
         if media_ret.is_err:

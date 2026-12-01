@@ -38,7 +38,7 @@ export const postUserpageView = async (ulid: string): Promise<ApiOut<void>> => {
 }
 
 export const getUserpageMedia = async (ulid: string, channelUlid: string, params: SearchParams): Promise<ApiOut<UserpageMediaOut>> => {
-  return await apiOut(apiClient('json').get(apiUserpageMedia(ulid, channelUlid), { params }))
+  return await apiOut(apiClient('json').get(apiUserpageMedia(ulid), { params: { ...params, channel: channelUlid } }))
 }
 
 export const getUserpageAdvertises = async (ulid: string, params: SearchParams): Promise<ApiOut<AdvertiseListOut>> => {

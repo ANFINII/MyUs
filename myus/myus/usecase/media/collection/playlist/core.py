@@ -13,7 +13,7 @@ from ....user.core import get_user_data
 
 
 @Result.shield_exception()
-def get_my_playlists(user_id: int) -> Result[list[PlaylistDTO], FatalError]:
+def get_playlists_me(user_id: int) -> Result[list[PlaylistDTO], FatalError]:
     return get_playlists_data(FilterOption(author_id=user_id), user_id)
 
 
@@ -207,7 +207,7 @@ def remove_playlist_audio(user_id: int, ulid: str, audio_ulid: str) -> Result[No
 
 
 @Result.shield_exception()
-def get_user_playlists(user_ulid: str) -> Result[list[PlaylistDTO], FindError]:
+def get_playlists(user_ulid: str) -> Result[list[PlaylistDTO], FindError]:
     user_ret = get_user_data(ulid=user_ulid)
     if user_ret.is_err:
         return Result.err(user_ret.err_value)

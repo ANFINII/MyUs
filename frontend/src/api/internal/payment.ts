@@ -62,7 +62,7 @@ export const getPaymentSellerSales = async (year: number): Promise<ApiOut<Paymen
 }
 
 export const getPaymentMembership = async (channelUlid: string): Promise<ApiOut<PaymentMembershipOut>> => {
-  return await apiOut(apiClient('json').get(apiPaymentMembership, { params: camelSnake({ channelUlid }) }))
+  return await apiOut(apiClient('json').get(apiPaymentMembership, { params: { channel: channelUlid } }))
 }
 
 export const postPaymentMembership = async (request: PaymentMembershipIn): Promise<ApiOut<void>> => {

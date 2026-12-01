@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { isTranslationKey } from 'lib/i18n'
 import { PlaylistOut } from 'types/internal/playlist'
-import { deletePlaylistAudio, getPlaylists, postPlaylist, postPlaylistAudio } from 'api/internal/playlist'
+import { deletePlaylistAudio, getPlaylistsMe, postPlaylist, postPlaylistAudio } from 'api/internal/playlist'
 import { FetchError } from 'utils/constants/enum'
 import { toDate } from 'utils/functions/datetime'
 import { useLoading } from 'components/hooks/useLoading'
@@ -52,7 +52,7 @@ export default function PlaylistAdd(props: Props): React.JSX.Element {
     setError('')
     setIsModal(true)
     if (!user.isActive) return
-    const ret = await getPlaylists()
+    const ret = await getPlaylistsMe()
     if (ret.isErr()) return handleError(errorMessage(ret.error, FetchError.Get))
     const items = ret.value.items
     setPlaylists(items)

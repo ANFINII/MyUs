@@ -270,15 +270,15 @@ class PaymentAPI:
 
     @staticmethod
     @router.get("/membership", response={200: PaymentMembershipOut, 400: ErrorOut, 500: ErrorOut})
-    def membership(request: HttpRequest, channel_ulid: str):
-        log.info("request", channel_ulid=channel_ulid)
+    def membership(request: HttpRequest, channel: str):
+        log.info("request", channel=channel)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        membership_ret = get_membership(user_id, channel_ulid)
+        membership_ret = get_membership(user_id, channel)
         if membership_ret.is_err:
             message = membership_ret.err_value.message
             match membership_ret.err_value:
