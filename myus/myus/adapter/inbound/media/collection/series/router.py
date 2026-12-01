@@ -47,8 +47,8 @@ class SeriesAPI:
 
     @staticmethod
     @router.get("/me", response={200: SeriesListOut, 400: ErrorOut, 500: ErrorOut})
-    def list_me(request: HttpRequest, channel_ulid: str):
-        log.info("request", channel_ulid=channel_ulid)
+    def list_me(request: HttpRequest, channel: str):
+        log.info("request", channel=channel)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -58,7 +58,7 @@ class SeriesAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        ret = get_series_list_me(user_id, channel_ulid)
+        ret = get_series_list_me(user_id, channel)
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:
@@ -103,10 +103,10 @@ class SeriesAPI:
 
     @staticmethod
     @router.get("", response={200: SeriesListOut, 400: ErrorOut, 500: ErrorOut})
-    def list(request: HttpRequest, channel_ulid: str):
-        log.info("request", channel_ulid=channel_ulid)
+    def list(request: HttpRequest, channel: str):
+        log.info("request", channel=channel)
 
-        ret = get_series_list(channel_ulid)
+        ret = get_series_list(channel)
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:

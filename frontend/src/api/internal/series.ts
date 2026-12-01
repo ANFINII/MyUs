@@ -6,7 +6,7 @@ import { apiSeriesListMe, apiSeriesMe, apiSeriesList, apiSeries } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const getSeriesListMe = async (channelUlid: string): Promise<ApiOut<SeriesListOut>> => {
-  return await apiOut(apiClient('json').get(apiSeriesListMe, { params: camelSnake({ channelUlid }) }))
+  return await apiOut(apiClient('json').get(apiSeriesListMe, { params: { channel: channelUlid } }))
 }
 
 export const getSeriesMe = async (ulid: string): Promise<ApiOut<SeriesDetailOut>> => {
@@ -14,7 +14,7 @@ export const getSeriesMe = async (ulid: string): Promise<ApiOut<SeriesDetailOut>
 }
 
 export const getSeriesList = async (channelUlid: string): Promise<ApiOut<SeriesListOut>> => {
-  return await apiOut(apiClient('json').get(apiSeriesList, { params: camelSnake({ channelUlid }) }))
+  return await apiOut(apiClient('json').get(apiSeriesList, { params: { channel: channelUlid } }))
 }
 
 export const getSeries = async (ulid: string): Promise<ApiOut<SeriesDetailOut>> => {
