@@ -4,9 +4,9 @@ from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.media import CommentTypeNo, MediaType
 from myus.utils.enum.notification import NotificationObjectType
-from ...collection.series.convert import delete_series_media_data
-from ...interaction.comment.convert import delete_comments_data
-from ...metadata.relation.convert import delete_media_relation_data
+from ...media.collection.series.convert import delete_series_media_data
+from ...media.interaction.comment.convert import delete_comments_data
+from ...media.metadata.relation.convert import delete_media_relation_data
 from ...notification.convert import delete_notification_data
 
 

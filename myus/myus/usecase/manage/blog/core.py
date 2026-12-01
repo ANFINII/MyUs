@@ -19,7 +19,7 @@ from myus.utils.functions.media import save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from .convert import save_blog_data, delete_blog_data
 from ...media.blog.dto import BlogUpdateDTO
-from ...metadata.category.convert import get_category_data
+from ...media.metadata.category.convert import get_category_data
 from ...notification.convert import create_publish_notification_data
 from ...payment.product.convert import get_product_data, get_product_purchase_ids_data, get_purchase_ids_data
 from ...payment.seller.convert import get_seller_currency_data

@@ -8,7 +8,7 @@ from myus.domain.media.chat.data import ChatData
 from myus.domain.media.comic.data import ComicData
 from myus.domain.media.picture.data import PictureData
 from myus.domain.media.video.data import VideoData
-from ..collection.series.dto import MediaSeriesDTO
+from .collection.series.dto import MediaSeriesDTO
 from ..user.dto import MediaUserDTO
 
 

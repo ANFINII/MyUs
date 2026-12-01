@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from myus.utils.constants.upload import UploadPartData
 from ..dto import MediaDetailDTO
-from ...interaction.comment.dto import CommentDTO
+from ..interaction.comment.dto import CommentDTO
 
 
 @dataclass(frozen=True, slots=True)

@@ -7,8 +7,8 @@ from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.notification import NotificationObjectType
 from myus.utils.enum.payment import ProductType
-from ...collection.series.convert import delete_series_media_data
-from ...metadata.relation.convert import delete_media_relation_data
+from ...media.collection.series.convert import delete_series_media_data
+from ...media.metadata.relation.convert import delete_media_relation_data
 from ...notification.convert import delete_notification_data
 from ...payment.product.convert import delete_products_data, extend_chat_purchase_data, save_product_data
 

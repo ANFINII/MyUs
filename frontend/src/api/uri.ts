@@ -126,37 +126,37 @@ export const apiChat = (ulid: string) => base + `/media/chat/${ulid}`
 export const apiMediaView = base + '/media/view'
 
 // Metadata
-export const apiCategory = base + '/metadata/category'
-export const apiHashtag = base + '/metadata/hashtag'
+export const apiCategory = base + '/media/metadata/category'
+export const apiHashtag = base + '/media/metadata/hashtag'
 
-export const apiRelation = (mediaType: string, ulid: string) => base + `/metadata/relation/${mediaType}/${ulid}`
-export const apiRelationChildren = (mediaType: string, ulid: string) => base + `/metadata/relation/${mediaType}/${ulid}/children`
+export const apiRelation = (mediaType: string, ulid: string) => base + `/media/metadata/relation/${mediaType}/${ulid}`
+export const apiRelationChildren = (mediaType: string, ulid: string) => base + `/media/metadata/relation/${mediaType}/${ulid}/children`
 export const apiRelationChild = (mediaType: string, ulid: string, childType: string, childUlid: string) =>
-  base + `/metadata/relation/${mediaType}/${ulid}/children/${childType}/${childUlid}`
+  base + `/media/metadata/relation/${mediaType}/${ulid}/children/${childType}/${childUlid}`
 
 // Interaction
-export const apiComments = base + '/interaction/comment'
-export const apiComment = (ulid: string) => base + `/interaction/comment/${ulid}`
+export const apiComments = base + '/media/interaction/comment'
+export const apiComment = (ulid: string) => base + `/media/interaction/comment/${ulid}`
 
-export const apiMessages = base + '/interaction/message'
-export const apiMessage = (ulid: string) => base + `/interaction/message/${ulid}`
-export const apiMessageLinks = base + '/interaction/message/link'
-export const apiMessageAi = base + '/interaction/message/ai'
-export const apiMessageReaction = (ulid: string) => base + `/interaction/message/${ulid}/reaction`
-export const apiMessagePollVote = (ulid: string) => base + `/interaction/message/${ulid}/poll/vote`
-export const apiMessagePollClose = (ulid: string) => base + `/interaction/message/${ulid}/poll/close`
+export const apiMessages = base + '/media/interaction/message'
+export const apiMessage = (ulid: string) => base + `/media/interaction/message/${ulid}`
+export const apiMessageLinks = base + '/media/interaction/message/link'
+export const apiMessageAi = base + '/media/interaction/message/ai'
+export const apiMessageReaction = (ulid: string) => base + `/media/interaction/message/${ulid}/reaction`
+export const apiMessagePollVote = (ulid: string) => base + `/media/interaction/message/${ulid}/poll/vote`
+export const apiMessagePollClose = (ulid: string) => base + `/media/interaction/message/${ulid}/poll/close`
 
 // Collection
-export const apiSeriesList = (ulid: string) => base + `/collection/series/channel/${ulid}`
-export const apiSeries = (ulid: string) => base + `/collection/series/${ulid}`
+export const apiSeriesList = (ulid: string) => base + `/media/collection/series/channel/${ulid}`
+export const apiSeries = (ulid: string) => base + `/media/collection/series/${ulid}`
 
-export const apiPlaylists = base + '/collection/playlist'
-export const apiPlaylist = (ulid: string) => base + `/collection/playlist/${ulid}`
-export const apiPlaylistAudios = (ulid: string) => base + `/collection/playlist/${ulid}/audio`
-export const apiPlaylistAudio = (ulid: string, audioUlid: string) => base + `/collection/playlist/${ulid}/audio/${audioUlid}`
-export const apiPlaylistUser = (ulid: string) => base + `/collection/playlist/user/${ulid}`
+export const apiPlaylists = base + '/media/collection/playlist'
+export const apiPlaylist = (ulid: string) => base + `/media/collection/playlist/${ulid}`
+export const apiPlaylistAudios = (ulid: string) => base + `/media/collection/playlist/${ulid}/audio`
+export const apiPlaylistAudio = (ulid: string, audioUlid: string) => base + `/media/collection/playlist/${ulid}/audio/${audioUlid}`
+export const apiPlaylistUser = (ulid: string) => base + `/media/collection/playlist/user/${ulid}`
 
-export const apiWatchLater = base + '/collection/watch-later'
+export const apiWatchLater = base + '/media/collection/watch-later'
 
 // Analytics
 export const apiAnalyticsWatch = base + '/analytics/watch'

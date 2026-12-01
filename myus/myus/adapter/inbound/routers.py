@@ -3,11 +3,6 @@ from .advertise.router import AdvertiseAPI
 from .analytics.router import ManageAnalyticsAPI, AnalyticsWatchAPI
 from .auth.router import AuthAPI
 from .channel.router import ChannelAPI
-from .collection.playlist.router import PlaylistAPI
-from .collection.series.router import ManageSeriesAPI, SeriesAPI
-from .collection.watch_later.router import WatchLaterAPI
-from .interaction.comment.router import CommentAPI
-from .interaction.message.router import MessageAPI
 from .manage.advertise.router import ManageAdvertiseAPI
 from .manage.audio.router import ManageAudioAPI
 from .manage.blog.router import ManageBlogAPI
@@ -15,10 +10,15 @@ from .manage.chat.router import ManageChatAPI
 from .manage.comic.router import ManageComicAPI
 from .manage.picture.router import ManagePictureAPI
 from .manage.video.router import ManageVideoAPI
+from .media.collection.playlist.router import PlaylistAPI
+from .media.collection.series.router import ManageSeriesAPI, SeriesAPI
+from .media.collection.watch_later.router import WatchLaterAPI
+from .media.interaction.comment.router import CommentAPI
+from .media.interaction.message.router import MessageAPI
+from .media.metadata.category.router import CategoryAPI
+from .media.metadata.hashtag.router import HashtagAPI
+from .media.metadata.relation.router import RelationAPI
 from .media.router import HomeAPI, VideoAPI, AudioAPI, BlogAPI, ComicAPI, PictureAPI, ChatAPI, MediaViewAPI
-from .metadata.category.router import CategoryAPI
-from .metadata.hashtag.router import HashtagAPI
-from .metadata.relation.router import RelationAPI
 from .payment.router import PaymentAPI
 from .setting.router import SettingProfileAPI, SettingMypageAPI, SettingCustomAPI, SettingNotificationAPI
 from .user.router import UserAPI
@@ -59,15 +59,15 @@ api.add_router("/media/chat", ChatAPI().router, tags=["Media Chat"])
 
 api.add_router("/media/view", MediaViewAPI().router, tags=["Media View"])
 
-api.add_router("/metadata/category", CategoryAPI().router, tags=["Metadata Category"])
-api.add_router("/metadata/hashtag", HashtagAPI().router, tags=["Metadata Hashtag"])
-api.add_router("/metadata/relation", RelationAPI().router, tags=["Metadata Relation"])
+api.add_router("/media/metadata/category", CategoryAPI().router, tags=["Media Metadata Category"])
+api.add_router("/media/metadata/hashtag", HashtagAPI().router, tags=["Media Metadata Hashtag"])
+api.add_router("/media/metadata/relation", RelationAPI().router, tags=["Media Metadata Relation"])
 
-api.add_router("/interaction/comment", CommentAPI().router, tags=["Interaction Comment"])
-api.add_router("/interaction/message", MessageAPI().router, tags=["Interaction Message"])
+api.add_router("/media/interaction/comment", CommentAPI().router, tags=["Media Interaction Comment"])
+api.add_router("/media/interaction/message", MessageAPI().router, tags=["Media Interaction Message"])
 
-api.add_router("/collection/series", SeriesAPI().router, tags=["Collection Series"])
-api.add_router("/collection/playlist", PlaylistAPI().router, tags=["Collection Playlist"])
-api.add_router("/collection/watch-later", WatchLaterAPI().router, tags=["Collection Watch Later"])
+api.add_router("/media/collection/series", SeriesAPI().router, tags=["Media Collection Series"])
+api.add_router("/media/collection/playlist", PlaylistAPI().router, tags=["Media Collection Playlist"])
+api.add_router("/media/collection/watch-later", WatchLaterAPI().router, tags=["Media Collection Watch Later"])
 
 api.add_router("/analytics/watch", AnalyticsWatchAPI().router, tags=["Analytics Watch"])
