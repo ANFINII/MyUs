@@ -19,37 +19,6 @@ export interface UserProfileIn {
   street: string
 }
 
-export interface UserMypageIn {
-  bannerFile?: File
-  email: string
-  bio: string
-}
-
-export interface UserCustomIn {
-  barColor: BarColor
-  playerColor: PlayerColor
-  isAdShown: boolean
-}
-
-export interface UserCustomAiIn {
-  provider: AiProvider
-  apiKey: string
-}
-
-export interface UserNotificationIn {
-  isVideo: boolean
-  isAudio: boolean
-  isBlog: boolean
-  isComic: boolean
-  isPicture: boolean
-  isChat: boolean
-  isFollow: boolean
-  isReply: boolean
-  isMention: boolean
-  isLike: boolean
-  isViews: boolean
-}
-
 export interface UserProfileOut {
   avatar: string
   email: string
@@ -69,6 +38,12 @@ export interface UserProfileOut {
   street: string
 }
 
+export interface UserMypageIn {
+  bannerFile?: File
+  email: string
+  bio: string
+}
+
 export interface UserMypageOut {
   ulid: string
   banner: string
@@ -81,6 +56,17 @@ export interface UserMypageOut {
   planEndsAt?: Date
 }
 
+export interface UserCustomIn {
+  barColor: BarColor
+  playerColor: PlayerColor
+  isAdShown: boolean
+}
+
+export interface UserCustomAiIn {
+  provider: AiProvider
+  apiKey: string
+}
+
 export interface UserCustomOut {
   plan: string
   barColor: BarColor
@@ -88,6 +74,20 @@ export interface UserCustomOut {
   isAdShown: boolean
   aiProvider?: AiProvider
   aiKeySuffix: string
+}
+
+export interface UserNotificationIn {
+  isVideo: boolean
+  isAudio: boolean
+  isBlog: boolean
+  isComic: boolean
+  isPicture: boolean
+  isChat: boolean
+  isFollow: boolean
+  isReply: boolean
+  isMention: boolean
+  isLike: boolean
+  isViews: boolean
 }
 
 export type UserNotificationOut = UserNotificationIn

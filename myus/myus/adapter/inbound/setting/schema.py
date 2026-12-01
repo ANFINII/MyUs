@@ -24,36 +24,6 @@ class UserProfileIn(BaseModel):
     street: Annotated[str, Field(max_length=255)]
 
 
-class UserMypageIn(BaseModel):
-    email: Annotated[str, Field(max_length=255)]
-    bio: str
-
-
-class UserCustomIn(BaseModel):
-    bar_color: BarColor
-    player_color: PlayerColor
-    is_ad_shown: bool
-
-
-class UserCustomAiIn(BaseModel):
-    provider: AiProvider
-    api_key: Annotated[str, Field(max_length=500)]
-
-
-class UserNotificationIn(BaseModel):
-    is_video: bool
-    is_audio: bool
-    is_blog: bool
-    is_comic: bool
-    is_picture: bool
-    is_chat: bool
-    is_follow: bool
-    is_reply: bool
-    is_mention: bool
-    is_like: bool
-    is_views: bool
-
-
 class UserProfileOut(BaseModel):
     avatar: str
     email: str
@@ -73,6 +43,11 @@ class UserProfileOut(BaseModel):
     street: str
 
 
+class UserMypageIn(BaseModel):
+    email: Annotated[str, Field(max_length=255)]
+    bio: str
+
+
 class UserMypageOut(BaseModel):
     ulid: str
     banner: str
@@ -85,6 +60,17 @@ class UserMypageOut(BaseModel):
     plan_ends_at: datetime | None
 
 
+class UserCustomIn(BaseModel):
+    bar_color: BarColor
+    player_color: PlayerColor
+    is_ad_shown: bool
+
+
+class UserCustomAiIn(BaseModel):
+    provider: AiProvider
+    api_key: Annotated[str, Field(max_length=500)]
+
+
 class UserCustomOut(BaseModel):
     plan: str
     bar_color: BarColor
@@ -92,6 +78,20 @@ class UserCustomOut(BaseModel):
     is_ad_shown: bool
     ai_provider: AiProvider | None
     ai_key_suffix: str
+
+
+class UserNotificationIn(BaseModel):
+    is_video: bool
+    is_audio: bool
+    is_blog: bool
+    is_comic: bool
+    is_picture: bool
+    is_chat: bool
+    is_follow: bool
+    is_reply: bool
+    is_mention: bool
+    is_like: bool
+    is_views: bool
 
 
 class UserNotificationOut(BaseModel):
