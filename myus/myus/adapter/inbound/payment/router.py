@@ -603,7 +603,7 @@ class PaymentAPI:
 
     @staticmethod
     @router.post("/webhook", response={200: PaymentWebhookOut, 400: ErrorOut, 500: ErrorOut})
-    def receive_webhook(request: HttpRequest):
+    def create_webhook(request: HttpRequest):
         payload = request.body
         signature = request.META.get("HTTP_STRIPE_SIGNATURE", "")
 
