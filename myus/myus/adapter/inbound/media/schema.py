@@ -182,7 +182,7 @@ class BulkDeleteIn(BaseModel):
     ulids: list[str]
 
 
-class MediaReadIn(BaseModel):
+class MediaViewIn(BaseModel):
     ulid: str
     media_type: MediaType
     source: AnalyticsSource
@@ -209,7 +209,7 @@ class VideoUploadPartOut(BaseModel):
     urls: list[str]
 
 
-class MediaReadOut(BaseModel):
+class MediaViewOut(BaseModel):
     view_count: int
 
 

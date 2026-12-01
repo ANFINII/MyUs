@@ -61,7 +61,7 @@ import {
   relationChildrenQuery,
 } from 'lib/query/options'
 import { viewSource } from 'lib/source'
-import { postMediaRead } from 'api/internal/media/read'
+import { postMediaView } from 'api/internal/media/view'
 import { postUserpageRead } from 'api/internal/user'
 import { MediaType } from 'utils/constants/enum'
 import { AD_PRICE_PARAMS } from 'utils/functions/advertise'
@@ -111,33 +111,33 @@ export const picturesLoader = ({ queryClient, search }: PageLoad<object>) => que
 export const chatsLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(chatsQuery(mediaListParams(search)))
 
 export const videoLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
-  postMediaRead({ ulid: params.ulid, mediaType: MediaType.Video, source: viewSource() })
+  postMediaView({ ulid: params.ulid, mediaType: MediaType.Video, source: viewSource() })
   const advertises = queryClient.query(globalAdsQuery(true)).catch(noop)
   return Promise.all([queryClient.query(videoQuery(params.ulid)), advertises])
 }
 
 export const audioLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
-  postMediaRead({ ulid: params.ulid, mediaType: MediaType.Audio, source: viewSource() })
+  postMediaView({ ulid: params.ulid, mediaType: MediaType.Audio, source: viewSource() })
   return queryClient.query(audioQuery(params.ulid))
 }
 
 export const blogLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
-  postMediaRead({ ulid: params.ulid, mediaType: MediaType.Blog, source: viewSource() })
+  postMediaView({ ulid: params.ulid, mediaType: MediaType.Blog, source: viewSource() })
   return queryClient.query(blogQuery(params.ulid))
 }
 
 export const comicLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
-  postMediaRead({ ulid: params.ulid, mediaType: MediaType.Comic, source: viewSource() })
+  postMediaView({ ulid: params.ulid, mediaType: MediaType.Comic, source: viewSource() })
   return queryClient.query(comicQuery(params.ulid))
 }
 
 export const pictureLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
-  postMediaRead({ ulid: params.ulid, mediaType: MediaType.Picture, source: viewSource() })
+  postMediaView({ ulid: params.ulid, mediaType: MediaType.Picture, source: viewSource() })
   return queryClient.query(pictureQuery(params.ulid))
 }
 
 export const chatLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => {
-  postMediaRead({ ulid: params.ulid, mediaType: MediaType.Chat, source: viewSource() })
+  postMediaView({ ulid: params.ulid, mediaType: MediaType.Chat, source: viewSource() })
   const advertises = queryClient.query(globalAdsQuery(false)).catch(noop)
   return Promise.all([queryClient.query(chatQuery(params.ulid)), advertises])
 }

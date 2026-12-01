@@ -1425,7 +1425,7 @@ def is_joinable_chat(user_id: int | None, ulid: str) -> Result[bool, FatalError]
 
 
 @Result.shield_exception()
-def increment_media_read(user_id: int | None, media_type: MediaType, ulid: str, source: AnalyticsSource, ip_address: str) -> Result[int, FindError]:
+def increment_media_view(user_id: int | None, media_type: MediaType, ulid: str, source: AnalyticsSource, ip_address: str) -> Result[int, FindError]:
     region = None
     if user_id is not None:
         user_ret = get_user_data(user_id=user_id)
@@ -1452,11 +1452,11 @@ def increment_media_read(user_id: int | None, media_type: MediaType, ulid: str, 
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    read_ret = atomic_result(lambda: save_view_count_data(media_type, obj.id, obj.view_count, obj.channel.owner.id, ip_address, obj.category.ulid, region, source))
-    if read_ret.is_err:
-        return Result.err(read_ret.err_value)
+    view_ret = atomic_result(lambda: save_view_count_data(media_type, obj.id, obj.view_count, obj.channel.owner.id, ip_address, obj.category.ulid, region, source))
+    if view_ret.is_err:
+        return Result.err(view_ret.err_value)
 
-    view_count = read_ret.ok_value
+    view_count = view_ret.ok_value
     return Result.ok(view_count)
 
 
