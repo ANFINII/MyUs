@@ -1,7 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { AdvertiseCreateIn, AdvertiseUpdateIn, AdvertiseOut, AdvertiseListOut, AdvertiseViewOut, AdvertiseSearchParams } from 'types/internal/advertise'
-import { ErrorOut } from 'types/internal/common'
+import { SuccessOut } from 'types/internal/common'
 import { MediaCreateOut } from 'types/internal/media/output'
 import { apiAdvertisesMe, apiAdvertises, apiAdvertise, apiAdvertiseGlobal, apiAdvertisePersonal, apiAdvertiseView } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
@@ -18,11 +18,11 @@ export const postAdvertiseCreate = async (request: AdvertiseCreateIn): Promise<A
   return await apiOut(apiClient('form').post(apiAdvertises, camelSnake({ ...request, endsOn: request.endsOn ?? null })))
 }
 
-export const putAdvertise = async (ulid: string, request: AdvertiseUpdateIn): Promise<ApiOut<ErrorOut>> => {
+export const putAdvertise = async (ulid: string, request: AdvertiseUpdateIn): Promise<ApiOut<SuccessOut>> => {
   return await apiOut(apiClient('form').put(apiAdvertise(ulid), camelSnake({ ...request, endsOn: request.endsOn ?? null })))
 }
 
-export const deleteAdvertises = async (ulids: string[]): Promise<ApiOut<ErrorOut>> => {
+export const deleteAdvertises = async (ulids: string[]): Promise<ApiOut<SuccessOut>> => {
   return await apiOut(apiClient('json').delete(apiAdvertises, { data: { ulids } }))
 }
 

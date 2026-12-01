@@ -1,7 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { AdvertiseListOut } from 'types/internal/advertise'
-import { ErrorOut } from 'types/internal/common'
+import { SuccessOut } from 'types/internal/common'
 import { FollowIn, FollowOut, FollowUserOut } from 'types/internal/follow'
 import { SearchParams } from 'types/internal/media/output'
 import { NotificationOut } from 'types/internal/notification'
@@ -49,7 +49,7 @@ export const getSearchTag = async (): Promise<ApiOut<SearchTagOut[]>> => {
   return await apiOut(apiClient('json').get(apiSearchTag))
 }
 
-export const putSearchTag = async (tags: SearchTagIn[]): Promise<ApiOut<ErrorOut>> => {
+export const putSearchTag = async (tags: SearchTagIn[]): Promise<ApiOut<SuccessOut>> => {
   return await apiOut(apiClient('json').put(apiSearchTag, camelSnake(tags)))
 }
 
@@ -77,10 +77,10 @@ export const getNotification = async (): Promise<ApiOut<NotificationOut>> => {
   return await apiOut(apiClient('json').get(apiNotification))
 }
 
-export const postNotificationConfirmed = async (ulid: string): Promise<ApiOut<ErrorOut>> => {
+export const postNotificationConfirmed = async (ulid: string): Promise<ApiOut<SuccessOut>> => {
   return await apiOut(apiClient('json').post(apiNotificationConfirmed, camelSnake({ ulid })))
 }
 
-export const postNotificationDeleted = async (ulid: string): Promise<ApiOut<ErrorOut>> => {
+export const postNotificationDeleted = async (ulid: string): Promise<ApiOut<SuccessOut>> => {
   return await apiOut(apiClient('json').post(apiNotificationDeleted, camelSnake({ ulid })))
 }
