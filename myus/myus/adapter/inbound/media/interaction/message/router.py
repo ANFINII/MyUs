@@ -100,7 +100,7 @@ class MessageAPI:
 
     @staticmethod
     @router.post("/ai", response={200: MessageAiOut, 400: ErrorOut, 500: ErrorOut})
-    def post_ai(request: HttpRequest, input: MessageAiIn):
+    def post_ai_reply(request: HttpRequest, input: MessageAiIn):
         log.info("request", chat_ulid=input.chat_ulid)
 
         user_id_ret = auth_check(request)

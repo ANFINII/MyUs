@@ -321,8 +321,8 @@ class UserAPI:
         return 200, data
 
     @staticmethod
-    @router.post("/notification/confirmed", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def post_notification_confirmed(request: HttpRequest, input: NotificationIn):
+    @router.post("/notification/confirm", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
+    def post_notification_confirm(request: HttpRequest, input: NotificationIn):
         log.info("request", ulid=input.ulid)
 
         user_id_ret = auth_check(request)
@@ -340,8 +340,8 @@ class UserAPI:
         return 200, SuccessOut(message="OK")
 
     @staticmethod
-    @router.post("/notification/deleted", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def post_notification_deleted(request: HttpRequest, input: NotificationIn):
+    @router.delete("/notification", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
+    def delete_notification(request: HttpRequest, input: NotificationIn):
         log.info("request", ulid=input.ulid)
 
         user_id_ret = auth_check(request)
