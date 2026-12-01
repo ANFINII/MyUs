@@ -15,10 +15,6 @@ export interface AdvertiseCreateIn {
   video?: File
 }
 
-export interface AdvertiseCreateOut {
-  ulid: string
-}
-
 export interface AdvertiseUpdateIn {
   title: string
   url: string
@@ -28,6 +24,10 @@ export interface AdvertiseUpdateIn {
   regions: Region[]
   image?: File
   video?: File
+}
+
+export interface AdvertiseCreateOut {
+  ulid: string
 }
 
 export interface AdvertiseOut {

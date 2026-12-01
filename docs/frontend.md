@@ -103,7 +103,7 @@ camelSnake({ ...request, endsOn: request.endsOn ?? null })
 
 API の型は `api/schema` に置き、`adapter/inbound/<ドメイン>/schema.py` の型と同じ名前にし、`In`・`Out` も省かない。ファイルはドメインごとに分け、名前は camelCase にする: `FollowOut` は `api/schema/follow.ts`、`WatchLaterOut` は `api/schema/watchLater.ts`。作品の型は `api/schema/media.ts` の1つにまとめる。外の API の型も `api/schema` に置く: 郵便番号の検索の `Address` は `api/schema/address.ts`
 
-ファイルの中は `In` を上に置き、組になる `Out` があればその `In` のすぐ後ろに置く。残りの `Out` はその後ろに置く。作品の型は、共通 → 動画 → オーディオ → ブログ → 漫画 → 画像 → チャットのまとまりごとに、この順にする
+ファイルの中は、BE の `schema.py` の定義の順にする。作品の型は、FE だけの共通の入力 `MediaCreateIn`・`MediaUpdateIn` → `media/main/schema.py` → 動画 → オーディオ → ブログ → 漫画 → 画像 → チャット → `media/schema.py`（閲覧・ホーム）の順にし、それぞれの中は BE の定義の順にする
 
 ```typescript
 // よい

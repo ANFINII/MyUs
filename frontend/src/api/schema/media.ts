@@ -17,10 +17,6 @@ export interface MediaCreateIn {
   publishedAt: Date
 }
 
-export interface MediaCreateOut {
-  ulid: string
-}
-
 export interface MediaUpdateIn {
   categoryUlid: string
   title: string
@@ -30,14 +26,8 @@ export interface MediaUpdateIn {
   publishedAt: Date
 }
 
-export interface MediaViewIn {
+export interface MediaCreateOut {
   ulid: string
-  mediaType: MediaType
-  source: AnalyticsSource
-}
-
-export interface MediaViewOut {
-  viewCount: number
 }
 
 export interface MediaOut {
@@ -71,15 +61,6 @@ export interface MediaDetailOut {
   hashtags: HashtagOut[]
 }
 
-export interface HomeOut {
-  videos: VideoOut[]
-  audios: AudioOut[]
-  blogs: BlogOut[]
-  comics: ComicOut[]
-  pictures: PictureOut[]
-  chats: ChatOut[]
-}
-
 export interface MediaSeriesOut<T> {
   ulid: string
   title: string
@@ -104,14 +85,20 @@ export interface VideoUploadPartIn {
   partNumbers: number[]
 }
 
-export interface VideoUploadPartOut {
-  urls: string[]
-}
-
 export interface VideoUpdateIn extends MediaUpdateIn {
   videoUpload: string
   isAdShown: boolean
   image?: File
+}
+
+export interface VideoUploadOut {
+  token: string
+  partSize: number
+  partCount: number
+}
+
+export interface VideoUploadPartOut {
+  urls: string[]
 }
 
 export interface VideoOut extends MediaOut {
@@ -141,12 +128,6 @@ export interface VideoDetailsOut {
   series: MediaSeriesOut<VideoOut>
 }
 
-export interface VideoUploadOut {
-  token: string
-  partSize: number
-  partCount: number
-}
-
 export interface AudioCreateIn extends MediaCreateIn {
   lyric: string
   image?: File
@@ -164,6 +145,10 @@ export interface HiresIn {
   hires?: File
 }
 
+export interface HiresUrlOut {
+  url: string
+}
+
 export interface HiresOut {
   sampleRate: number
   bitDepth: number
@@ -177,10 +162,6 @@ export interface AudioOut extends MediaOut {
   encodeStatus: EncodeStatus
   hires?: HiresOut
   product?: ProductOut
-}
-
-export interface HiresUrlOut {
-  url: string
 }
 
 export interface AudioListOut {
@@ -306,6 +287,10 @@ export interface PictureUpdateIn extends MediaUpdateIn {
   newImages?: File[]
 }
 
+export interface PictureUrlOut {
+  urls: string[]
+}
+
 export interface PictureImageOut {
   path: string
   url: string
@@ -319,10 +304,6 @@ export interface PictureOut extends MediaOut {
   isCommercial: boolean
   images: PictureImageOut[]
   product?: ProductOut
-}
-
-export interface PictureUrlOut {
-  urls: string[]
 }
 
 export interface PictureListOut {
@@ -383,4 +364,23 @@ export interface ChatDetailsOut {
   detail: ChatDetailOut
   list: ChatOut[]
   series: MediaSeriesOut<ChatOut>
+}
+
+export interface MediaViewIn {
+  ulid: string
+  mediaType: MediaType
+  source: AnalyticsSource
+}
+
+export interface MediaViewOut {
+  viewCount: number
+}
+
+export interface HomeOut {
+  videos: VideoOut[]
+  audios: AudioOut[]
+  blogs: BlogOut[]
+  comics: ComicOut[]
+  pictures: PictureOut[]
+  chats: ChatOut[]
 }

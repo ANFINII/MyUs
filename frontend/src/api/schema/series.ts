@@ -7,10 +7,6 @@ export interface SeriesCreateIn {
   title: string
 }
 
-export interface SeriesCreateOut {
-  ulid: string
-}
-
 export interface SeriesUpdateIn {
   title: string
   mediaUlids: string[]
@@ -45,4 +41,8 @@ export interface SeriesDetailOut {
   channel: ChannelOut
   items: SeriesItemOut[]
   candidates: SeriesItemOut[]
+}
+
+export interface SeriesCreateOut {
+  ulid: string
 }

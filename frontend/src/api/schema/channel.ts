@@ -4,6 +4,12 @@ export interface ChannelIn {
   avatarFile?: File
 }
 
+export interface ChannelOwnerOut {
+  ulid: string
+  nickname: string
+  avatar: string
+}
+
 export interface ChannelOut {
   ulid: string
   avatar: string
@@ -12,12 +18,6 @@ export interface ChannelOut {
   subscriberCount: number
   isDefault: boolean
   owner: ChannelOwnerOut
-}
-
-export interface ChannelOwnerOut {
-  ulid: string
-  nickname: string
-  avatar: string
 }
 
 export interface ChannelCreateOut {

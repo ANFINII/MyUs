@@ -7,10 +7,6 @@ export interface PlaylistCreateIn {
   isPublished: boolean
 }
 
-export interface PlaylistCreateOut {
-  ulid: string
-}
-
 export interface PlaylistUpdateIn {
   thumbnailUlid: string
   title: string
@@ -49,4 +45,8 @@ export interface PlaylistDetailOut {
   updatedAt: Date
   author: AuthorOut
   audios: AudioOut[]
+}
+
+export interface PlaylistCreateOut {
+  ulid: string
 }

@@ -10,15 +10,15 @@ export interface RelationIn {
   parents: RelationParentIn[]
 }
 
-export interface RelationOut {
-  count: number
-  parents: RelationItemOut[]
-}
-
 export interface RelationItemOut {
   mediaType: MediaType
   ulid: string
   title: string
+}
+
+export interface RelationOut {
+  count: number
+  parents: RelationItemOut[]
 }
 
 export interface RelationChildrenOut {

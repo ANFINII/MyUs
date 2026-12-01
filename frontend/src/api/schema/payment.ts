@@ -1,5 +1,15 @@
 import { Currency, Locale } from 'utils/constants/enum'
 
+export interface MoneyOut {
+  amount: number
+  currency: Currency
+}
+
+export interface ProductOut {
+  ulid: string
+  price: MoneyOut
+}
+
 export interface PaymentSubscriptionCheckoutIn {
   plan: string
   locale: Locale
@@ -9,14 +19,28 @@ export interface PaymentSubscriptionIn {
   plan: string
 }
 
+export interface PaymentMethodIn {
+  locale: Locale
+}
+
 export interface PaymentSubscriptionOut {
   isCanceled: boolean
   isPastDue: boolean
   periodEndsAt: Date
 }
 
-export interface PaymentMethodIn {
-  locale: Locale
+export interface PaymentPlanOut {
+  name: string
+  price: MoneyOut
+}
+
+export interface PaymentCheckoutOut {
+  url: string
+}
+
+export interface PaymentCancelOut {
+  canceledAt: Date
+  periodEndsAt: Date
 }
 
 export interface PaymentMethodOut {
@@ -33,14 +57,6 @@ export interface PaymentMembershipIn {
   price: number
 }
 
-export interface PaymentMembershipOut {
-  price?: MoneyOut
-  isClosed: boolean
-  isMember: boolean
-  isCanceled: boolean
-  periodEndsAt?: Date
-}
-
 export interface PaymentMembershipChannelIn {
   channelUlid: string
 }
@@ -48,6 +64,14 @@ export interface PaymentMembershipChannelIn {
 export interface PaymentMembershipCheckoutIn {
   channelUlid: string
   locale: Locale
+}
+
+export interface PaymentMembershipOut {
+  price?: MoneyOut
+  isClosed: boolean
+  isMember: boolean
+  isCanceled: boolean
+  periodEndsAt?: Date
 }
 
 export interface PaymentAdvertiseCheckoutIn {
@@ -67,34 +91,6 @@ export interface PaymentSellerOnboardIn {
   locale: Locale
 }
 
-export interface PaymentSellerOnboardOut {
-  url: string
-}
-
-export interface MoneyOut {
-  amount: number
-  currency: Currency
-}
-
-export interface ProductOut {
-  ulid: string
-  price: MoneyOut
-}
-
-export interface PaymentPlanOut {
-  name: string
-  price: MoneyOut
-}
-
-export interface PaymentCheckoutOut {
-  url: string
-}
-
-export interface PaymentCancelOut {
-  canceledAt: Date
-  periodEndsAt: Date
-}
-
 export interface PaymentSellerOut {
   currency: Currency
   isAvailable: boolean
@@ -110,4 +106,8 @@ export interface PaymentSaleOut {
   fee: number
   earning: number
   occurredAt: Date
+}
+
+export interface PaymentSellerOnboardOut {
+  url: string
 }
