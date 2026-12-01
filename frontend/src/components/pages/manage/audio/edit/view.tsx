@@ -50,7 +50,7 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
   const { error, validate } = useRequired()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [audioUrl, setAudioUrl] = useState<string>('')
-  const [values, setValues] = useState<AudioUpdateIn>({ categoryUlid, title, content, lyric, isLimited, isPublished, publishedAt })
+  const [values, setValues] = useState<AudioUpdateIn>({ categoryUlid, title, content, isLimited, isPublished, publishedAt, lyric })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]

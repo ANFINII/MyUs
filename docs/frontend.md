@@ -105,6 +105,8 @@ API の型は `api/schema` に置き、`adapter/inbound/<ドメイン>/schema.py
 
 ファイルの中は、BE の `schema.py` の定義の順にする。作品の型は、FE だけの共通の入力 `MediaCreateIn`・`MediaUpdateIn` → `media/main/schema.py` → 動画 → オーディオ → ブログ → 漫画 → 画像 → チャット → `media/schema.py`（閲覧・ホーム）の順にし、それぞれの中は BE の定義の順にする
 
+型の項目は BE と同じ並びにする。作品の入力だけは例外で、共通の `MediaCreateIn`・`MediaUpdateIn` を継ぐので、共通の項目（ID → タイトル・説明 → 限定・公開の状態・公開日時）→ 作品ごとの項目の順になる。それぞれの中は BE の順にし、画面から送るファイルは一番下に置く
+
 ```typescript
 // よい
 export interface CommentCreateIn { ... }

@@ -319,10 +319,10 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 
 | 型 | FE | 項目 |
 |---|---|---|
-| `VideoCreateIn` | あり | channelUlid・categoryUlid・title・content・videoUpload・isAdShown・isLimited・isPublished・publishedAt・image |
+| `VideoCreateIn` | あり | channelUlid・categoryUlid・title・content・isLimited・isPublished・publishedAt・videoUpload・isAdShown・image |
 | `VideoUploadCreateIn` | あり | channelUlid・filename・contentType・size |
 | `VideoUploadPartIn` | あり | token・partNumbers |
-| `VideoUpdateIn` | あり | categoryUlid・title・content・videoUpload・isAdShown・isLimited・isPublished・publishedAt・image |
+| `VideoUpdateIn` | あり | categoryUlid・title・content・isLimited・isPublished・publishedAt・videoUpload・isAdShown・image |
 | `VideoUploadOut` | あり | token・partSize・partCount |
 | `VideoUploadPartOut` | あり | urls |
 | `VideoOut` | あり | ulid・title・content・viewCount・likeCount・isLimited・isPublished・publishedAt・createdAt・updatedAt・channel・category・image・video・convert・encodeStatus・isAdShown |
@@ -351,8 +351,8 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 
 | 型 | FE | 項目 |
 |---|---|---|
-| `AudioCreateIn` | あり | channelUlid・categoryUlid・title・content・lyric・isLimited・isPublished・publishedAt・image・audio |
-| `AudioUpdateIn` | あり | categoryUlid・title・content・lyric・isLimited・isPublished・publishedAt・image・audio |
+| `AudioCreateIn` | あり | channelUlid・categoryUlid・title・content・isLimited・isPublished・publishedAt・lyric・image・audio |
+| `AudioUpdateIn` | あり | categoryUlid・title・content・isLimited・isPublished・publishedAt・lyric・image・audio |
 | `HiresIn` | あり | price・hires |
 | `HiresUrlOut` | あり | url |
 | `HiresOut` | あり | sampleRate・bitDepth |
@@ -379,8 +379,8 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 
 | 型 | FE | 項目 |
 |---|---|---|
-| `BlogCreateIn` | あり | channelUlid・categoryUlid・title・content・richtext・paidText・price・isPromotion・isLimited・isPublished・publishedAt・image |
-| `BlogUpdateIn` | あり | categoryUlid・title・content・richtext・paidText・price・isPromotion・isLimited・isPublished・publishedAt・image |
+| `BlogCreateIn` | あり | channelUlid・categoryUlid・title・content・isLimited・isPublished・publishedAt・richtext・paidText・price・isPromotion・image |
+| `BlogUpdateIn` | あり | categoryUlid・title・content・isLimited・isPublished・publishedAt・richtext・paidText・price・isPromotion・image |
 | `BlogOut` | あり | ulid・title・content・viewCount・likeCount・isLimited・isPublished・publishedAt・createdAt・updatedAt・channel・category・richtext・paidText・image・isPromotion・product |
 | `BlogListOut` | あり | total・items |
 | `BlogDetailOut` | あり | ulid・title・content・viewCount・likeCount・isLimited・isPublished・publishedAt・createdAt・updatedAt・channel・mediaUser・hashtags・richtext・paidText・image・isPromotion・isPurchased・comments・product |
@@ -405,7 +405,7 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | 型 | FE | 項目 |
 |---|---|---|
 | `ComicCreateIn` | あり | channelUlid・categoryUlid・title・content・isLimited・isPublished・publishedAt・image・pages |
-| `ComicUpdateIn` | あり | categoryUlid・title・content・price・freePages・isLimited・isPublished・publishedAt・pages・image・newPages |
+| `ComicUpdateIn` | あり | categoryUlid・title・content・isLimited・isPublished・publishedAt・price・freePages・pages・image・newPages |
 | `ComicPageOut` | あり | path・url |
 | `ComicOut` | あり | ulid・title・content・viewCount・likeCount・isLimited・isPublished・publishedAt・createdAt・updatedAt・channel・category・image・freePages・pages・product |
 | `ComicListOut` | あり | total・items |
@@ -432,7 +432,7 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | 型 | FE | 項目 |
 |---|---|---|
 | `PictureCreateIn` | あり | channelUlid・categoryUlid・title・content・isLimited・isPublished・publishedAt・images |
-| `PictureUpdateIn` | あり | categoryUlid・title・content・price・isCommercial・isLimited・isPublished・publishedAt・images・newImages |
+| `PictureUpdateIn` | あり | categoryUlid・title・content・isLimited・isPublished・publishedAt・price・isCommercial・images・newImages |
 | `PictureUrlOut` | あり | urls |
 | `PictureImageOut` | あり | path・url・format・width・height |
 | `PictureOut` | あり | ulid・title・content・viewCount・likeCount・isLimited・isPublished・publishedAt・createdAt・updatedAt・channel・category・image・isCommercial・images・product |
@@ -458,8 +458,8 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 
 | 型 | FE | 項目 |
 |---|---|---|
-| `ChatCreateIn` | あり | channelUlid・categoryUlid・title・content・endsOn・isLimited・isPublished・publishedAt |
-| `ChatUpdateIn` | あり | categoryUlid・title・content・price・endsOn・saleEndsOn・isLimited・isPublished・publishedAt |
+| `ChatCreateIn` | あり | channelUlid・categoryUlid・title・content・isLimited・isPublished・publishedAt・endsOn |
+| `ChatUpdateIn` | あり | categoryUlid・title・content・isLimited・isPublished・publishedAt・price・endsOn・saleEndsOn |
 | `ChatOut` | あり | ulid・title・content・viewCount・likeCount・isLimited・isPublished・publishedAt・createdAt・updatedAt・channel・category・threadCount・joinedCount・endsOn・saleEndsOn・product |
 | `ChatListOut` | あり | total・items |
 | `ChatDetailOut` | あり | ulid・title・content・viewCount・likeCount・isLimited・isPublished・publishedAt・createdAt・updatedAt・channel・mediaUser・hashtags・threadCount・joinedCount・isPurchased・endsOn・saleEndsOn・expiresAt・messages・product |
@@ -663,5 +663,5 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 |---|---|---|
 | `AddressResult` | `api/schema/address.ts` | zipcode・prefcode・address1・address2・address3・kana1・kana2・kana3 |
 | `Address` | `api/schema/address.ts` | status・message・results |
-| `MediaCreateIn` | `api/schema/media.ts` | channelUlid・categoryUlid・title・content |
-| `MediaUpdateIn` | `api/schema/media.ts` | categoryUlid・title・content |
+| `MediaCreateIn` | `api/schema/media.ts` | channelUlid・categoryUlid・title・content・isLimited・isPublished・publishedAt |
+| `MediaUpdateIn` | `api/schema/media.ts` | categoryUlid・title・content・isLimited・isPublished・publishedAt |

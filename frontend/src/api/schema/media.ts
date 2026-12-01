@@ -12,12 +12,18 @@ export interface MediaCreateIn {
   categoryUlid: string
   title: string
   content: string
+  isLimited: boolean
+  isPublished: boolean
+  publishedAt: Date
 }
 
 export interface MediaUpdateIn {
   categoryUlid: string
   title: string
   content: string
+  isLimited: boolean
+  isPublished: boolean
+  publishedAt: Date
 }
 
 export interface MediaCreateOut {
@@ -64,9 +70,6 @@ export interface MediaSeriesOut<T> {
 export interface VideoCreateIn extends MediaCreateIn {
   videoUpload: string
   isAdShown: boolean
-  isLimited: boolean
-  isPublished: boolean
-  publishedAt: Date
   image?: File
 }
 
@@ -85,9 +88,6 @@ export interface VideoUploadPartIn {
 export interface VideoUpdateIn extends MediaUpdateIn {
   videoUpload: string
   isAdShown: boolean
-  isLimited: boolean
-  isPublished: boolean
-  publishedAt: Date
   image?: File
 }
 
@@ -130,18 +130,12 @@ export interface VideoDetailsOut {
 
 export interface AudioCreateIn extends MediaCreateIn {
   lyric: string
-  isLimited: boolean
-  isPublished: boolean
-  publishedAt: Date
   image?: File
   audio?: File
 }
 
 export interface AudioUpdateIn extends MediaUpdateIn {
   lyric: string
-  isLimited: boolean
-  isPublished: boolean
-  publishedAt: Date
   image?: File
   audio?: File
 }
@@ -197,9 +191,6 @@ export interface BlogCreateIn extends MediaCreateIn {
   paidText: string
   price: number
   isPromotion: boolean
-  isLimited: boolean
-  isPublished: boolean
-  publishedAt: Date
   image?: File
 }
 
@@ -208,9 +199,6 @@ export interface BlogUpdateIn extends MediaUpdateIn {
   paidText: string
   price: number
   isPromotion: boolean
-  isLimited: boolean
-  isPublished: boolean
-  publishedAt: Date
   image?: File
 }
 
@@ -244,9 +232,6 @@ export interface BlogDetailsOut {
 }
 
 export interface ComicCreateIn extends MediaCreateIn {
-  isLimited: boolean
-  isPublished: boolean
-  publishedAt: Date
   image?: File
   pages?: File[]
 }
@@ -254,9 +239,6 @@ export interface ComicCreateIn extends MediaCreateIn {
 export interface ComicUpdateIn extends MediaUpdateIn {
   price: number
   freePages: number
-  isLimited: boolean
-  isPublished: boolean
-  publishedAt: Date
   pages: string[]
   image?: File
   newPages?: File[]
@@ -295,18 +277,12 @@ export interface ComicDetailsOut {
 }
 
 export interface PictureCreateIn extends MediaCreateIn {
-  isLimited: boolean
-  isPublished: boolean
-  publishedAt: Date
   images?: File[]
 }
 
 export interface PictureUpdateIn extends MediaUpdateIn {
   price: number
   isCommercial: boolean
-  isLimited: boolean
-  isPublished: boolean
-  publishedAt: Date
   images: string[]
   newImages?: File[]
 }
@@ -352,18 +328,12 @@ export interface PictureDetailsOut {
 
 export interface ChatCreateIn extends MediaCreateIn {
   endsOn?: Date
-  isLimited: boolean
-  isPublished: boolean
-  publishedAt: Date
 }
 
 export interface ChatUpdateIn extends MediaUpdateIn {
   price: number
   endsOn?: Date
   saleEndsOn?: Date
-  isLimited: boolean
-  isPublished: boolean
-  publishedAt: Date
 }
 
 export interface ChatOut extends MediaOut {

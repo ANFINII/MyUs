@@ -46,7 +46,7 @@ export default function VideoCreate(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [video, setVideo] = useState<File>()
-  const [values, setValues] = useState<VideoCreateIn>({ channelUlid, categoryUlid: '', title: '', content: '', videoUpload: '', isAdShown: true, isLimited: false, isPublished: true, publishedAt: datetimeHour() })
+  const [values, setValues] = useState<VideoCreateIn>({ channelUlid, categoryUlid: '', title: '', content: '', isLimited: false, isPublished: true, publishedAt: datetimeHour(), videoUpload: '', isAdShown: true })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
