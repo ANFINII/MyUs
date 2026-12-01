@@ -27,6 +27,10 @@ class AdvertiseUpdateIn(BaseModel):
     regions: list[Region] = []
 
 
+class AdvertiseCreateOut(BaseModel):
+    ulid: str
+
+
 class AdvertiseOut(BaseModel):
     ulid: str
     title: str

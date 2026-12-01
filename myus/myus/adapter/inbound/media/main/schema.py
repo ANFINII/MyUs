@@ -6,10 +6,6 @@ from ...channel.schema import ChannelOut
 from ...user.schema import MediaUserOut
 
 
-class BulkDeleteIn(BaseModel):
-    ulids: list[str]
-
-
 class MediaCreateOut(BaseModel):
     ulid: str
 
