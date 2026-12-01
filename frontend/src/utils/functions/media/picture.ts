@@ -1,4 +1,4 @@
-import { PictureImageOut } from 'types/internal/media/output'
+import { PictureImageOut } from 'api/schema/media'
 
 export const PICTURE_IMAGE_MAX = 5
 

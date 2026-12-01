@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { AnalyticsCard, AnalyticsEarningOut, AnalyticsSeriesOut } from 'types/internal/analytics'
+import { AnalyticsCard } from 'types/internal/analytics'
+import { AnalyticsEarningOut, AnalyticsSeriesOut } from 'api/schema/analytics'
 import { AnalyticsMetric, AnalyticsPeriod } from 'utils/constants/enum'
 import { formatTime } from 'utils/functions/datetime'
 import { formatPrice } from 'utils/functions/price'

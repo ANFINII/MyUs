@@ -1,7 +1,8 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { AdvertisePriceOut, AdvertisePriceParams } from 'types/internal/advertise'
-import { PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentAdvertiseCheckoutIn, PaymentCancelOut, PaymentCheckoutOut, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipIn, PaymentMembershipOut, PaymentMethodIn, PaymentMethodOut, PaymentPlanOut, PaymentProductCheckoutIn, PaymentSaleOut, PaymentSellerOnboardIn, PaymentSellerOnboardOut, PaymentSellerOut, PaymentSubscriptionCheckoutIn, PaymentSubscriptionIn, PaymentSubscriptionOut } from 'types/internal/payment'
+import { AdvertisePriceParams } from 'types/internal/advertise'
+import { AdvertisePriceOut } from 'api/schema/advertise'
+import { PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentAdvertiseCheckoutIn, PaymentCancelOut, PaymentCheckoutOut, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipIn, PaymentMembershipOut, PaymentMethodIn, PaymentMethodOut, PaymentPlanOut, PaymentProductCheckoutIn, PaymentSaleOut, PaymentSellerOnboardIn, PaymentSellerOnboardOut, PaymentSellerOut, PaymentSubscriptionCheckoutIn, PaymentSubscriptionIn, PaymentSubscriptionOut } from 'api/schema/payment'
 import { apiPaymentAdCancel, apiPaymentAdCheckout, apiPaymentAdPrice, apiPaymentMembership, apiPaymentMembershipCancel, apiPaymentMembershipCheckout, apiPaymentMethod, apiPaymentPlans, apiPaymentProductCheckout, apiPaymentSeller, apiPaymentSellerOnboard, apiPaymentSellerSales, apiPaymentSubscription, apiPaymentSubscriptionCancel, apiPaymentSubscriptionCheckout } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 

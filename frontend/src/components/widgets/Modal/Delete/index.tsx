@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { AuthorOut } from 'types/internal/user'
+import { AuthorOut } from 'api/schema/user'
 import { messageText, removeMessageLinks } from 'utils/functions/media/chat'
 import { sanitizeHtml } from 'utils/functions/sanitize'
 import { useDatetime } from 'components/hooks/useDatetime'

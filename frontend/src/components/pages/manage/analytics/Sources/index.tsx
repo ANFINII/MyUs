@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { AnalyticsSourceOut } from 'types/internal/analytics'
+import { AnalyticsSourceOut } from 'api/schema/analytics'
 import { useAnalytics } from 'components/hooks/useAnalytics'
 import style from '../Analytics.module.scss'
 

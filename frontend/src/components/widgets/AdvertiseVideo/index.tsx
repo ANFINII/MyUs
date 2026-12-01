@@ -1,7 +1,7 @@
 import { MouseEvent, SyntheticEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { AdvertiseOut } from 'types/internal/advertise'
 import { postAdvertiseView } from 'api/internal/advertise'
+import { AdvertiseOut } from 'api/schema/advertise'
 import { isHttpsUrl } from 'utils/functions/validation'
 import style from './AdvertiseVideo.module.scss'
 

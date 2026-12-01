@@ -1,6 +1,6 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { SuccessOut } from 'types/internal/common'
+import { SuccessOut } from 'api/schema/common'
 import { apiVideos, apiAudios, apiHires, apiBlogs, apiComics, apiPictures, apiChats } from 'api/uri'
 
 export const deleteVideos = async (ulids: string[]): Promise<ApiOut<SuccessOut>> => {

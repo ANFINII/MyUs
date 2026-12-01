@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { UserProfileOut } from 'types/internal/setting'
+import { UserProfileOut } from 'api/schema/setting'
 import { getAge, getFullName } from 'utils/functions/user'
 import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'

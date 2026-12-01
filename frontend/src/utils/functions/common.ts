@@ -1,7 +1,7 @@
 import { ParsedUrlQuery } from 'querystring'
 import { AnalyticsParams } from 'types/internal/analytics'
-import { ChannelOut } from 'types/internal/channel'
-import { HomeOut } from 'types/internal/media/output'
+import { ChannelOut } from 'api/schema/channel'
+import { HomeOut } from 'api/schema/media'
 import { AnalyticsPeriod, MediaSort, MediaType } from 'utils/constants/enum'
 
 export const PAGE_SIZE = 50

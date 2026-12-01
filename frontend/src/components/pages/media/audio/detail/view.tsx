@@ -1,6 +1,6 @@
 import { ChangeEvent, useRef, useState } from 'react'
 import { RepeatMode } from 'types/internal/media/common'
-import { AudioDetailsOut } from 'types/internal/media/output'
+import { AudioDetailsOut } from 'api/schema/media'
 import { MediaPath } from 'utils/constants/enum'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'

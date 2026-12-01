@@ -1,10 +1,14 @@
-import { ChannelOut } from 'types/internal/channel'
+import { ChannelOut } from 'api/schema/channel'
 import { MediaType } from 'utils/constants/enum'
 
 export interface SeriesCreateIn {
   channelUlid: string
   mediaType: MediaType
   title: string
+}
+
+export interface SeriesCreateOut {
+  ulid: string
 }
 
 export interface SeriesUpdateIn {
@@ -41,8 +45,4 @@ export interface SeriesDetailOut {
   channel: ChannelOut
   items: SeriesItemOut[]
   candidates: SeriesItemOut[]
-}
-
-export interface SeriesCreateOut {
-  ulid: string
 }

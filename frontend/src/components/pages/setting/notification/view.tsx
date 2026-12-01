@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { UserNotificationIn, UserNotificationOut } from 'types/internal/setting'
 import { getSettingNotification, putSettingNotification } from 'api/internal/setting'
+import { UserNotificationIn, UserNotificationOut } from 'api/schema/setting'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'

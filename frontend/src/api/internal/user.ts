@@ -1,12 +1,12 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { AdvertiseListOut } from 'types/internal/advertise'
-import { SuccessOut } from 'types/internal/common'
-import { FollowIn, FollowOut, FollowUserOut } from 'types/internal/follow'
 import { SearchParams } from 'types/internal/media/output'
-import { NotificationOut } from 'types/internal/notification'
-import { LikeCommentIn, LikeMediaIn, LikeOut, SearchTagIn, SearchTagOut, UserOut } from 'types/internal/user'
-import { UserpageMediaOut, UserpageOut } from 'types/internal/userpage'
+import { AdvertiseListOut } from 'api/schema/advertise'
+import { SuccessOut } from 'api/schema/common'
+import { FollowIn, FollowOut, FollowUserOut } from 'api/schema/follow'
+import { NotificationOut } from 'api/schema/notification'
+import { LikeCommentIn, LikeMediaIn, LikeOut, SearchTagIn, SearchTagOut, UserOut } from 'api/schema/user'
+import { UserpageMediaOut, UserpageOut } from 'api/schema/userpage'
 import {
   apiFollowees,
   apiFollowers,

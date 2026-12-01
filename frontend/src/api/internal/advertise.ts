@@ -1,7 +1,8 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { AdvertiseCreateIn, AdvertiseCreateOut, AdvertiseUpdateIn, AdvertiseOut, AdvertiseListOut, AdvertiseViewOut, AdvertiseSearchParams } from 'types/internal/advertise'
-import { SuccessOut } from 'types/internal/common'
+import { AdvertiseSearchParams } from 'types/internal/advertise'
+import { AdvertiseCreateIn, AdvertiseCreateOut, AdvertiseUpdateIn, AdvertiseOut, AdvertiseListOut, AdvertiseViewOut } from 'api/schema/advertise'
+import { SuccessOut } from 'api/schema/common'
 import { apiAdvertisesMe, apiAdvertises, apiAdvertise, apiGlobalAdvertises, apiPersonalAdvertises, apiAdvertiseView } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 

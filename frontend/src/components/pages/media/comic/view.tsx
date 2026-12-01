@@ -1,4 +1,4 @@
-import { ComicListOut } from 'types/internal/media/output'
+import { ComicListOut } from 'api/schema/media'
 import { MediaSort } from 'utils/constants/enum'
 import ComicCard from 'components/widgets/Card/Media/Comic'
 import MediaList from '../_container/List'

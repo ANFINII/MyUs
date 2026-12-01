@@ -1,4 +1,4 @@
-import { BlogListOut } from 'types/internal/media/output'
+import { BlogListOut } from 'api/schema/media'
 import { MediaSort } from 'utils/constants/enum'
 import BlogCard from 'components/widgets/Card/Media/Blog'
 import MediaList from '../_container/List'

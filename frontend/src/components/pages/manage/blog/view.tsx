@@ -1,7 +1,7 @@
 import { queryKeys } from 'lib/query/keys'
-import { ChannelOut } from 'types/internal/channel'
-import { BlogListOut } from 'types/internal/media/output'
 import { deleteBlogs } from 'api/internal/media/delete'
+import { ChannelOut } from 'api/schema/channel'
+import { BlogListOut } from 'api/schema/media'
 import ManageMediaList from '../_container/MediaList'
 
 interface Props {

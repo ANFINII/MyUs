@@ -62,11 +62,6 @@ export interface UserCustomIn {
   isAdShown: boolean
 }
 
-export interface UserCustomAiIn {
-  provider: AiProvider
-  apiKey: string
-}
-
 export interface UserCustomOut {
   plan: string
   barColor: BarColor
@@ -74,6 +69,11 @@ export interface UserCustomOut {
   isAdShown: boolean
   aiProvider?: AiProvider
   aiKeySuffix: string
+}
+
+export interface UserCustomAiIn {
+  provider: AiProvider
+  apiKey: string
 }
 
 export interface UserNotificationIn {

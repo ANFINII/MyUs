@@ -1,4 +1,4 @@
-import { MediaOut } from 'types/internal/media/output'
+import { MediaOut } from 'api/schema/media'
 import AvatarLink from 'components/parts/Avatar/Link'
 import Link from 'components/parts/Link'
 import HStack from 'components/parts/Stack/Horizontal'

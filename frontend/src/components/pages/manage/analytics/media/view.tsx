@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { AnalyticsMediaOut } from 'types/internal/analytics'
+import { AnalyticsMediaOut } from 'api/schema/analytics'
 import { AnalyticsPeriod } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
 import { WATCH_MEDIA_TYPES } from 'utils/functions/common'

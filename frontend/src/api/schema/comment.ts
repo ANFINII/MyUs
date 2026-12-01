@@ -1,5 +1,16 @@
-import { AuthorOut } from 'types/internal/user'
+import { AuthorOut } from 'api/schema/user'
 import { CommentType } from 'utils/constants/enum'
+
+export interface CommentCreateIn {
+  text: string
+  typeName: CommentType
+  objectUlid: string
+  parentUlid: string
+}
+
+export interface CommentUpdateIn {
+  text: string
+}
 
 export interface CommentOut {
   ulid: string
@@ -20,15 +31,4 @@ export interface ReplyOut {
   createdAt: Date
   updatedAt: Date
   author: AuthorOut
-}
-
-export interface CommentCreateIn {
-  text: string
-  typeName: CommentType
-  objectUlid: string
-  parentUlid: string
-}
-
-export interface CommentUpdateIn {
-  text: string
 }

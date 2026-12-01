@@ -1,7 +1,7 @@
 import { useState, createContext, useEffect, useCallback } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { UserOut } from 'types/internal/user'
 import { getUserMe } from 'api/internal/user'
+import { UserOut } from 'api/schema/user'
 import { BarColor, PlayerColor } from 'utils/constants/enum'
 
 export interface UserContextValue {

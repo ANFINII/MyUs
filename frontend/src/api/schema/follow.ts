@@ -3,6 +3,11 @@ export interface FollowIn {
   isFollow: boolean
 }
 
+export interface FollowOut {
+  isFollow: boolean
+  followerCount: number
+}
+
 export interface FollowUserOut {
   avatar: string
   ulid: string
@@ -10,9 +15,4 @@ export interface FollowUserOut {
   bio: string
   followerCount: number
   followeeCount: number
-}
-
-export interface FollowOut {
-  isFollow: boolean
-  followerCount: number
 }

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { BlogOut } from 'types/internal/media/output'
+import { BlogOut } from 'api/schema/media'
 import ImageCard from '../Image'
 
 interface Props {

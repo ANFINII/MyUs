@@ -1,7 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { SuccessOut } from 'types/internal/common'
-import { RelationOut, RelationChildrenOut, RelationIn } from 'types/internal/relation'
+import { SuccessOut } from 'api/schema/common'
+import { RelationOut, RelationChildrenOut, RelationIn } from 'api/schema/relation'
 import { apiRelation, apiRelationChildren, apiRelationChild } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 

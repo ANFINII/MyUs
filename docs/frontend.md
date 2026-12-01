@@ -101,12 +101,14 @@ camelSnake({ ...request, endsOn: request.endsOn ?? null })
 
 **API の型は BE の schema と同じ名前にする**
 
-`types/internal` の API の型は、`adapter/inbound/<ドメイン>/schema.py` の型と同じ名前にし、`In`・`Out` も省かない。ファイルはドメインごとに分け、名前は camelCase にする: `FollowOut` は `types/internal/follow.d.ts`、`WatchLaterOut` は `types/internal/watchLater.d.ts`
+API の型は `api/schema` に置き、`adapter/inbound/<ドメイン>/schema.py` の型と同じ名前にし、`In`・`Out` も省かない。ファイルはドメインごとに分け、名前は camelCase にする: `FollowOut` は `api/schema/follow.ts`、`WatchLaterOut` は `api/schema/watchLater.ts`。作品の型は `api/schema/media.ts` の1つにまとめる
+
+ファイルの中は `In` を上に置き、組になる `Out` があればその `In` のすぐ後ろに置く。残りの `Out` はその後ろに置く。作品の型は、共通 → 動画 → オーディオ → ブログ → 漫画 → 画像 → チャットのまとまりごとに、この順にする
 
 ```typescript
 // よい
-export interface CommentOut { ... }
 export interface CommentCreateIn { ... }
+export interface CommentOut { ... }
 
 // だめ
 export interface Comment { ... }
@@ -217,7 +219,8 @@ components/pages/media/video/
 
 | ディレクトリ | 責務 |
 |------|------|
-| `api/` | API の呼び出しの関数 |
+| `api/internal/`・`api/external/` | API の呼び出しの関数 |
+| `api/schema/` | API の入出力の型 `In`・`Out` |
 | `lib/config.ts` | 環境変数の読み込み |
 | `lib/error.ts` | API のエラーの型 `ApiError` と `apiOut`・`errorMessage` |
 | `lib/axios/` | API の通信の設定 |
@@ -228,7 +231,7 @@ components/pages/media/video/
 | `lib/version.ts` | 新しい版が出たかの確認 |
 | `lib/gtm.ts` | Google Tag Manager の読み込み。本番で `VITE_GTM_ID` があるときだけ動く |
 | `lib/source.ts` | 閲覧がどこから来たかを決める。ルーターが前の画面を覚え、メディアの詳細のローダーが閲覧に付けて送る |
-| `types/` | 型定義 |
+| `types/` | 画面だけで使う型。`Params`・`Option` など |
 | `utils/` | 共通の関数 `functions/` と定数 `constants/` |
 | `components/hooks/` | カスタムフック |
 | `components/provider/` | Context の Provider。`UserProvider` など |

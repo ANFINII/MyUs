@@ -1,4 +1,4 @@
-import { ChatOut } from 'types/internal/media/output'
+import { ChatOut } from 'api/schema/media'
 import Card from 'components/parts/Card'
 import style from './Chat.module.scss'
 import CardMediaContent from '../Content'

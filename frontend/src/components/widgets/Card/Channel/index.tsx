@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { ChannelOut } from 'types/internal/channel'
+import { ChannelOut } from 'api/schema/channel'
 import ProfileCard from 'components/widgets/Card/Profile'
 
 interface Props {
