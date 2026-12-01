@@ -26,14 +26,14 @@ export const deleteAdvertises = async (ulids: string[]): Promise<ApiOut<ErrorOut
   return await apiOut(apiClient('json').delete(apiAdvertises, { data: { ulids } }))
 }
 
-export const getGlobalAdvertises = async (isVideo: boolean): Promise<ApiOut<AdvertiseListOut>> => {
-  return await apiOut(apiClient('json').get(apiAdvertiseGlobal, { params: camelSnake({ isVideo }) }))
+export const postAdvertiseView = async (ulid: string): Promise<ApiOut<AdvertiseViewOut>> => {
+  return await apiOut(apiClient('json').post(apiAdvertiseView(ulid)))
 }
 
 export const getUserAdvertises = async (userUlid: string): Promise<ApiOut<AdvertiseListOut>> => {
   return await apiOut(apiClient('json').get(apiAdvertiseUser(userUlid)))
 }
 
-export const postAdvertiseView = async (ulid: string): Promise<ApiOut<AdvertiseViewOut>> => {
-  return await apiOut(apiClient('json').post(apiAdvertiseView(ulid)))
+export const getGlobalAdvertises = async (isVideo: boolean): Promise<ApiOut<AdvertiseListOut>> => {
+  return await apiOut(apiClient('json').get(apiAdvertiseGlobal, { params: camelSnake({ isVideo }) }))
 }
