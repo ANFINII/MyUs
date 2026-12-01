@@ -11,10 +11,10 @@ DATETIME_MIN = datetime.datetime.min.replace(tzinfo=datetime.timezone.utc)
 class PaymentEvent(models.Model):
     """PaymentEvent"""
     id           = models.BigAutoField(primary_key=True)
-    provider     = models.CharField(max_length=20, choices=PROVIDER_CHOICES)
-    event_id     = models.CharField(max_length=255)
     event_type   = models.CharField(max_length=30, choices=WEBHOOK_EVENT_TYPE_CHOICES)
+    event_id     = models.CharField(max_length=255)
     external_id  = models.CharField(max_length=255)
+    provider     = models.CharField(max_length=20, choices=PROVIDER_CHOICES)
     payload      = models.TextField(blank=True)
     content      = models.TextField(blank=True)
     last_error   = models.TextField(blank=True)
@@ -42,8 +42,8 @@ class PaymentCustomer(models.Model):
     """PaymentCustomer"""
     id          = models.BigAutoField(primary_key=True)
     user        = models.ForeignKey(User, on_delete=models.PROTECT, related_name="payment_customers")
-    provider    = models.CharField(max_length=20, choices=PROVIDER_CHOICES)
     external_id = models.CharField(max_length=255)
+    provider    = models.CharField(max_length=20, choices=PROVIDER_CHOICES)
     created_at  = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -62,8 +62,8 @@ class PaymentSeller(models.Model):
     """PaymentSeller"""
     id          = models.BigAutoField(primary_key=True)
     user        = models.ForeignKey(User, on_delete=models.PROTECT, related_name="payment_sellers")
-    provider    = models.CharField(max_length=20, choices=PROVIDER_CHOICES)
     external_id = models.CharField(max_length=255)
+    provider    = models.CharField(max_length=20, choices=PROVIDER_CHOICES)
     is_enabled  = models.BooleanField(default=False)
     created_at  = models.DateTimeField(auto_now_add=True)
 
@@ -140,8 +140,8 @@ class PaymentTransaction(models.Model):
 class PaymentPayout(models.Model):
     """PaymentPayout"""
     id            = models.BigAutoField(primary_key=True)
-    provider      = models.CharField(max_length=20, choices=PROVIDER_CHOICES)
     external_id   = models.CharField(max_length=255)
+    provider      = models.CharField(max_length=20, choices=PROVIDER_CHOICES)
     status        = models.CharField(max_length=20, choices=PAYOUT_STATUS_CHOICES, default=PayoutStatus.PENDING)
     currency      = models.CharField(max_length=3, choices=CURRENCY_CHOICES)
     amount        = models.IntegerField()

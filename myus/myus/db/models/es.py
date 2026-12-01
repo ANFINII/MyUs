@@ -5,8 +5,8 @@ from myus.utils.constants.choice import PROJECTOR_CHOICES
 class EsEvent(models.Model):
     """EsEvent"""
     id             = models.BigAutoField(primary_key=True)
-    event_id       = models.UUIDField(unique=True)
     event_type     = models.CharField(max_length=100)
+    event_id       = models.UUIDField(unique=True)
     aggregate_type = models.CharField(max_length=50)
     aggregate_id   = models.CharField(max_length=255)
     payload        = models.TextField()
@@ -47,9 +47,9 @@ class EsOutbox(models.Model):
 class EsProjectionProgress(models.Model):
     """EsProjectionProgress"""
     id               = models.BigAutoField(primary_key=True)
-    projector        = models.CharField(max_length=50, choices=PROJECTOR_CHOICES)
     aggregate_type   = models.CharField(max_length=50)
     aggregate_id     = models.CharField(max_length=255)
+    projector        = models.CharField(max_length=50, choices=PROJECTOR_CHOICES)
     last_applied_seq = models.PositiveIntegerField()
 
     def __str__(self):

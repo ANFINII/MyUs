@@ -60,9 +60,9 @@ def marshal_data(data: ChatData) -> Chat:
         title=data.title,
         content=data.content,
         view_count=data.view_count,
-        ends_on=data.ends_on,
-        sale_ends_on=data.sale_ends_on,
         is_limited=data.is_limited,
         is_published=data.is_published,
         published_at=data.published_at,
+        ends_on=data.ends_on,
+        sale_ends_on=data.sale_ends_on,
     )

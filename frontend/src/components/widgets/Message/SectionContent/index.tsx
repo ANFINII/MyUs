@@ -40,7 +40,7 @@ interface Props {
 
 export default function SectionContent(props: Props): React.JSX.Element {
   const { detail, series, subscriberCount, isContent, isContentExpand, isSubscribeDisabled, isOwner, onLike, onSubscribe, onHashtags, onContentExpand, onClose } = props
-  const { ulid, title, content, threadCount, joinedCount, endsOn, expiresAt, viewCount, likeCount, publishedAt, channel, hashtags, mediaUser } = detail
+  const { ulid, title, content, viewCount, likeCount, threadCount, joinedCount, publishedAt, endsOn, expiresAt, channel, mediaUser, hashtags } = detail
 
   const { t } = useTranslation()
   const { user } = useUser()

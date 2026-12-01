@@ -16,6 +16,6 @@ def marshal_data(data: PaymentCustomerData) -> PaymentCustomer:
     return PaymentCustomer(
         id=data.id if data.id != 0 else None,
         user_id=data.user_id,
-        provider=data.provider,
         external_id=data.external_id,
+        provider=data.provider,
     )
