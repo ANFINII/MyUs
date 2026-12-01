@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { AdvertiseCreateIn, AdvertiseListOut, AdvertisePriceOut } from 'types/internal/advertise'
 import { postAdvertiseCreate } from 'api/internal/advertise'
-import { getPaymentAdvertisePrice, postPaymentAdvertiseCheckout } from 'api/internal/payment'
+import { getPaymentAdPrice, postPaymentAdCheckout } from 'api/internal/payment'
 import { AdFormat, AdType, FetchError, Region } from 'utils/constants/enum'
 import { AD_LIMIT, AD_PRICE_PARAMS, AD_WEEKS, adFormat, isAdVideoLong } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
@@ -51,7 +51,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const weekOptions = AD_WEEKS.map((weeks) => ({ label: t('manage.advertise.weeksOption', { count: weeks }), value: String(weeks) }))
 
   const handlePrice = async (weeks: number, format: AdFormat, regions: Region[]) => {
-    const ret = await getPaymentAdvertisePrice({ weeks, format, regions })
+    const ret = await getPaymentAdPrice({ weeks, format, regions })
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Get), true)
       return
@@ -110,7 +110,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
       router.push('/manage/advertise')
       return
     }
-    const checkoutRet = await postPaymentAdvertiseCheckout({ advertiseUlid: ret.value.ulid, locale: toLocale(router.locale) })
+    const checkoutRet = await postPaymentAdCheckout({ advertiseUlid: ret.value.ulid, locale: toLocale(router.locale) })
     if (checkoutRet.isErr()) {
       handleLoading(false)
       router.push(`/manage/advertise/${ret.value.ulid}`)
