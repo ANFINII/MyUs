@@ -15,11 +15,11 @@ class ChatData:
     like_count: int
     thread_count: int
     joined_count: int
-    ends_on: date | None
-    sale_ends_on: date | None
     is_limited: bool
     is_published: bool
     published_at: datetime
+    ends_on: date | None
+    sale_ends_on: date | None
     created_at: datetime
     updated_at: datetime
     channel: ChannelData

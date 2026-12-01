@@ -11,10 +11,10 @@ class ChatCreateIn(BaseModel):
     category_ulid: str
     title: Title
     content: str
-    ends_on: date | None
     is_limited: bool
     is_published: bool
     published_at: datetime
+    ends_on: date | None
 
 
 class ChatUpdateIn(BaseModel):
@@ -22,11 +22,11 @@ class ChatUpdateIn(BaseModel):
     title: Title
     content: str
     price: int
-    ends_on: date | None
-    sale_ends_on: date | None
     is_limited: bool
     is_published: bool
     published_at: datetime
+    ends_on: date | None
+    sale_ends_on: date | None
 
 
 class ChatOut(MediaOut):

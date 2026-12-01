@@ -74,8 +74,8 @@ class UserpageAPI:
             bio=user.mypage.bio,
             follower_count=user.mypage.follower_count,
             followee_count=user.mypage.followee_count,
-            joined_at=user.user.joined_at,
             is_follow=is_follow,
+            joined_at=user.user.joined_at,
             subscribe_channel_ulids=subscribe_channel_ulids,
             channels=[
                 ChannelOut(

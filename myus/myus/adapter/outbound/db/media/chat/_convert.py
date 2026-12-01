@@ -19,11 +19,11 @@ def convert_data(obj: Chat) -> ChatData:
         like_count=obj.like_count,
         thread_count=obj.thread_total,
         joined_count=obj.joined_total,
-        ends_on=obj.ends_on,
-        sale_ends_on=obj.sale_ends_on,
         is_limited=obj.is_limited,
         is_published=obj.is_published,
         published_at=obj.published_at,
+        ends_on=obj.ends_on,
+        sale_ends_on=obj.sale_ends_on,
         created_at=obj.created_at,
         updated_at=obj.updated_at,
         channel=ChannelData(
