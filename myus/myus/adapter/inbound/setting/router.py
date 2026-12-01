@@ -204,8 +204,8 @@ class SettingCustomAPI:
             bar_color=custom.bar_color,
             player_color=custom.player_color,
             is_ad_shown=custom.is_ad_shown,
-            ai_provider=custom.ai_provider,
-            ai_key_suffix=custom.ai_key_suffix,
+            ai_provider=custom.ai.provider if custom.ai else None,
+            ai_key_suffix=custom.ai.key_suffix if custom.ai else "",
         )
 
         return 200, data

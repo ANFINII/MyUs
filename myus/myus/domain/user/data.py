@@ -57,9 +57,14 @@ class UserCustomData:
     bar_color: BarColor
     player_color: PlayerColor
     is_ad_shown: bool
-    ai_provider: AiProvider | None
-    ai_encrypted_key: str
-    ai_key_suffix: str
+    ai: UserCustomAiData | None
+
+
+@dataclass(frozen=True, slots=True)
+class UserCustomAiData:
+    provider: AiProvider
+    encrypted_key: str
+    key_suffix: str
 
 
 @dataclass(frozen=True, slots=True)

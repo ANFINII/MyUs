@@ -2,7 +2,7 @@ import datetime
 from dataclasses import replace
 from ninja import UploadedFile
 from myus.domain.payment.plan import get_plan
-from myus.domain.user.data import UserProfileData, UserNotificationData
+from myus.domain.user.data import UserProfileData, UserCustomAiData, UserNotificationData
 from myus.domain.user.interface import FilterOption, PageOption, SortOption, UserInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
@@ -160,7 +160,8 @@ def save_custom_ai(user_id: int, provider: AiProvider, api_key: str) -> Result[N
     if not is_valid:
         return Result.err(ValidationError("error.aiKeyInvalid"))
 
-    custom = replace(data.custom, ai_provider=provider, ai_encrypted_key=encrypt_secret(key), ai_key_suffix=key[-AI_KEY_SUFFIX_LENGTH:])
+    ai = UserCustomAiData(provider=provider, encrypted_key=encrypt_secret(key), key_suffix=key[-AI_KEY_SUFFIX_LENGTH:])
+    custom = replace(data.custom, ai=ai)
     save_ret = save_user_data(replace(data, custom=custom))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
@@ -178,7 +179,7 @@ def delete_custom_ai(user_id: int) -> Result[None, FindError]:
     if data is None:
         return Result.err(NotFoundError("error.saveFailed"))
 
-    custom = replace(data.custom, ai_provider=None, ai_encrypted_key="", ai_key_suffix="")
+    custom = replace(data.custom, ai=None)
     save_ret = save_user_data(replace(data, custom=custom))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)

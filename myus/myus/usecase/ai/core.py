@@ -39,8 +39,8 @@ def ask_chat_ai(user_id: int, chat_ulid: str, question: str) -> Result[MessageAi
         log.info("plan required", user_id=user_id)
         return Result.err(ForbiddenError("error.aiPlanRequired"))
 
-    custom = user.custom
-    if custom.ai_provider is None or custom.ai_encrypted_key == "":
+    ai = user.custom.ai
+    if ai is None or ai.encrypted_key == "":
         return Result.err(ForbiddenError("error.aiNotConnected"))
 
     chat_repo = injector.get(ChatInterface)
@@ -97,11 +97,11 @@ def ask_chat_ai(user_id: int, chat_ulid: str, question: str) -> Result[MessageAi
         f"質問: {question}",
     ])
 
-    generate_ret = get_ai_repository(custom.ai_provider).generate(decrypt_secret(custom.ai_encrypted_key), AI_CHAT_SYSTEM, prompt)
+    generate_ret = get_ai_repository(ai.provider).generate(decrypt_secret(ai.encrypted_key), AI_CHAT_SYSTEM, prompt)
     if generate_ret.is_err:
-        log.warning("generate failed", user_id=user_id, provider=custom.ai_provider)
+        log.warning("generate failed", user_id=user_id, provider=ai.provider)
         return Result.err(ValidationError("error.aiFailed"))
 
     text = generate_ret.ok_value
-    data = MessageAiDTO(provider=custom.ai_provider, model=ai_model(custom.ai_provider), text=text)
+    data = MessageAiDTO(provider=ai.provider, model=ai_model(ai.provider), text=text)
     return Result.ok(data)
