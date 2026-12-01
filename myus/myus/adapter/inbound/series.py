@@ -1,8 +1,8 @@
 from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
-from myus.usecase.dto.series import SeriesCreateDTO, SeriesDetailDTO, SeriesDTO, SeriesItemDTO, SeriesUpdateDTO
 from myus.usecase.series.core import create_manage_series, get_series_list, get_series, delete_manage_series, get_manage_series, get_manage_series_list, update_manage_series
+from myus.usecase.series.dto import SeriesCreateDTO, SeriesDetailDTO, SeriesDTO, SeriesItemDTO, SeriesUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from .auth import auth_check

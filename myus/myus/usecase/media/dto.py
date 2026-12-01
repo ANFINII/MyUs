@@ -10,10 +10,10 @@ from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.video.data import VideoData
 from myus.domain.payment.product.data import ProductData
 from myus.utils.constants.upload import UploadPartData
-from .comment import CommentDTO
-from .message import MessageDTO
-from .series import MediaSeriesDTO
-from .user import MediaUserDTO
+from ..comment.dto import CommentDTO
+from ..message.dto import MessageDTO
+from ..series.dto import MediaSeriesDTO
+from ..user.dto import MediaUserDTO
 
 
 @dataclass(frozen=True, slots=True)

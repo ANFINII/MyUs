@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from datetime import datetime
 from myus.domain.media.audio.data import AudioData
-from .user import AuthorDTO
+from ..user.dto import AuthorDTO
 
 
 @dataclass(frozen=True, slots=True)

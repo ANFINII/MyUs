@@ -2,7 +2,7 @@ from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
 from myus.usecase.comment.core import create_comment, delete_comment, update_comment
-from myus.usecase.dto.comment import CommentCreateDTO
+from myus.usecase.comment.dto import CommentCreateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from .auth import auth_check

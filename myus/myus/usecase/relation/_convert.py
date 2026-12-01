@@ -5,9 +5,9 @@ from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.payment import ProductType
-from ..dto.relation import RelationItemDTO
 from ..media._convert import get_media_repository
 from ..payment._convert import get_products_data
+from ..relation.dto import RelationItemDTO
 from ..series._convert import MediaDataType, get_published_media_data
 
 

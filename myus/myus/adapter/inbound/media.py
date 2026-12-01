@@ -12,15 +12,15 @@ from myus.domain.media.common import MEDIA_PAGE_SIZE
 from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.video.data import VideoData
 from myus.domain.payment.product.data import ProductData
-from myus.usecase.dto.comment import CommentDTO, ReplyDTO
-from myus.usecase.dto.media import VideoCreateDTO, AudioCreateDTO, BlogCreateDTO, ComicCreateDTO, PictureCreateDTO, ChatCreateDTO, VideoUploadCreateDTO, VideoUploadPartDTO, VideoUploadCompleteDTO
-from myus.usecase.dto.message import MessageDTO, MessagePollDTO
-from myus.usecase.dto.user import AuthorDTO, MediaUserDTO
+from myus.usecase.comment.dto import CommentDTO, ReplyDTO
 from myus.usecase.media.core import create_video, create_audio, create_blog, create_comic, create_picture, create_chat
 from myus.usecase.media.core import get_home, get_videos, get_audios, get_blogs, get_comics, get_pictures, get_chats
 from myus.usecase.media.core import get_video_detail, get_audio_detail, get_hires_url, get_blog_detail, get_comic_detail, get_picture_detail, get_picture_url, get_chat_detail
 from myus.usecase.media.core import increment_media_read, increment_media_watch
 from myus.usecase.media.core import start_video_upload, get_video_upload_part_urls, complete_video_upload
+from myus.usecase.media.dto import VideoCreateDTO, AudioCreateDTO, BlogCreateDTO, ComicCreateDTO, PictureCreateDTO, ChatCreateDTO, VideoUploadCreateDTO, VideoUploadPartDTO, VideoUploadCompleteDTO
+from myus.usecase.message.dto import MessageDTO, MessagePollDTO
+from myus.usecase.user.dto import AuthorDTO, MediaUserDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.constants.upload import UploadPartData

@@ -6,7 +6,7 @@ from myus.utils.common.result import FatalError, InputError, NotFoundError, Resu
 from myus.utils.functions.common import create_url
 from myus.utils.functions.transaction import atomic_result
 from ._convert import save_follow_data
-from ..dto.follow import FollowDTO, FollowUserDTO
+from ..follow.dto import FollowDTO, FollowUserDTO
 from ..user.core import get_user_data
 
 

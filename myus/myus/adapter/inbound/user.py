@@ -3,12 +3,12 @@ from ninja import Router
 from django.http import HttpRequest
 from myus.domain.payment.plan import get_plan
 from myus.usecase.channel.core import get_channel_data, get_user_channels
-from myus.usecase.dto.user import SearchTagDTO
 from myus.usecase.follow.core import get_followers, get_followees, upsert_follow
 from myus.usecase.notification.core import get_notification, notification_confirm, notification_delete
 from myus.usecase.search_tag.core import get_search_tag_data, update_search_tags
 from myus.usecase.subscribe.core import get_subscribe_channels
 from myus.usecase.user.core import get_user_data, like_comment, like_media
+from myus.usecase.user.dto import SearchTagDTO
 from myus.usecase.userpage.core import get_userpage_ads, get_userpage_media, increment_userpage_read, is_followed
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError, ValidationError

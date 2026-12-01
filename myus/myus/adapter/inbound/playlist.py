@@ -1,8 +1,8 @@
 from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
-from myus.usecase.dto.playlist import PlaylistCreateDTO, PlaylistDetailDTO, PlaylistDTO, PlaylistUpdateDTO
 from myus.usecase.playlist.core import add_playlist_audio, create_playlist, delete_playlist, get_my_playlists, get_playlist, get_user_playlists, remove_playlist_audio, update_playlist
+from myus.usecase.playlist.dto import PlaylistCreateDTO, PlaylistDetailDTO, PlaylistDTO, PlaylistUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from .auth import auth_check

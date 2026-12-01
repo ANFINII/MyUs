@@ -3,8 +3,7 @@ from ninja import File, Form, Router, UploadedFile
 from django.http import HttpRequest
 from myus.domain.advertise.interface import AD_PAGE_SIZE, PageOption
 from myus.domain.media.common import MEDIA_PAGE_SIZE
-from myus.usecase.dto.advertise import AdvertiseCreateDTO, AdvertiseUpdateDTO
-from myus.usecase.dto.media import VideoUpdateDTO, AudioUpdateDTO, BlogUpdateDTO, ComicUpdateDTO, PictureUpdateDTO, ChatUpdateDTO
+from myus.usecase.advertise.dto import AdvertiseCreateDTO, AdvertiseUpdateDTO
 from myus.usecase.manage.advertise.core import get_manage_ads, get_manage_ad, create_manage_ad, update_manage_ad, delete_manage_ad
 from myus.usecase.manage.media.core import (
     get_manage_videos, get_manage_video, update_manage_video, delete_manage_video,
@@ -14,6 +13,7 @@ from myus.usecase.manage.media.core import (
     get_manage_pictures, get_manage_picture, update_manage_picture, delete_manage_picture,
     get_manage_chats, get_manage_chat, update_manage_chat, delete_manage_chat,
 )
+from myus.usecase.media.dto import VideoUpdateDTO, AudioUpdateDTO, BlogUpdateDTO, ComicUpdateDTO, PictureUpdateDTO, ChatUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from .advertise import convert_ads

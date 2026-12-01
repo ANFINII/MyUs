@@ -13,7 +13,7 @@ from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.transaction import atomic_result
 from ._convert import get_comment_data, save_comment_data, delete_comment_data
 from ..analytics._convert import save_analytics_count_data
-from ..dto.comment import CommentCreateDTO, CommentDTO
+from ..comment.dto import CommentCreateDTO, CommentDTO
 from ..media._convert import get_media_repository
 from ..notification._convert import create_notification_data
 from ..user._convert import get_author_data

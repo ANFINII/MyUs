@@ -2,7 +2,7 @@ from typing import assert_never
 from ninja import File, Form, Router, UploadedFile
 from django.http import HttpRequest
 from myus.usecase.channel.core import create_user_channel, get_user_channels, update_user_channel
-from myus.usecase.dto.channel import ChannelDTO
+from myus.usecase.channel.dto import ChannelDTO
 from myus.usecase.subscribe.core import get_subscribe_channels, upsert_subscribe
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError

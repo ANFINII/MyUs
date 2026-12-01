@@ -1,8 +1,8 @@
 from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
-from myus.usecase.dto.hashtag import HashtagDTO
 from myus.usecase.hashtag.core import get_master_hashtags, update_media_hashtags
+from myus.usecase.hashtag.dto import HashtagDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from .auth import auth_check

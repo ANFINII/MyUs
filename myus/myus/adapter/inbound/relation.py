@@ -1,8 +1,8 @@
 from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
-from myus.usecase.dto.relation import RelationItemDTO, RelationParentDTO
 from myus.usecase.relation.core import get_media_relation, get_relation_children, get_manage_relation, update_manage_relation, delete_manage_relation
+from myus.usecase.relation.dto import RelationItemDTO, RelationParentDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.media import MediaType
