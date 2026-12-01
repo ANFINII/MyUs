@@ -59,30 +59,6 @@ def get_ads_me(user_id: int, search: str, page: PageOption = PageOption(limit=AD
 
 
 @Result.shield_exception()
-def get_ad_me(user_id: int, ulid: str) -> Result[AdvertiseData, FindError]:
-    repo = injector.get(AdvertiseInterface)
-    ids_ret = repo.get_ids(FilterOption(ulid=ulid, owner_id=user_id), SortOption(), PageOption())
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    ids = ids_ret.ok_value
-    if len(ids) == 0:
-        log.info("not found", ulid=ulid, user_id=user_id)
-        return Result.err(NotFoundError("error.adNotFound"))
-
-    objs_ret = repo.bulk_get(ids)
-    if objs_ret.is_err:
-        return Result.err(objs_ret.err_value)
-
-    objs = objs_ret.ok_value
-    obj = objs[0]
-    return Result.ok(replace(obj,
-        image=create_url(obj.image),
-        video=create_url(obj.video),
-    ))
-
-
-@Result.shield_exception()
 def get_user_ads(user_ulid: str) -> Result[list[AdvertiseData], FatalError]:
     user_ret = get_user_data(ulid=user_ulid)
     if user_ret.is_err:
@@ -169,6 +145,30 @@ def get_global_ads(user_id: int | None, is_video: bool) -> Result[tuple[list[Adv
     author_map = author_map_ret.ok_value
     data = [replace(a, image=create_url(a.image), video=create_url(a.video)) for a in picked]
     return Result.ok((data, author_map, is_advertise))
+
+
+@Result.shield_exception()
+def get_ad_me(user_id: int, ulid: str) -> Result[AdvertiseData, FindError]:
+    repo = injector.get(AdvertiseInterface)
+    ids_ret = repo.get_ids(FilterOption(ulid=ulid, owner_id=user_id), SortOption(), PageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    if len(ids) == 0:
+        log.info("not found", ulid=ulid, user_id=user_id)
+        return Result.err(NotFoundError("error.adNotFound"))
+
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    obj = objs[0]
+    return Result.ok(replace(obj,
+        image=create_url(obj.image),
+        video=create_url(obj.video),
+    ))
 
 
 @Result.shield_exception()

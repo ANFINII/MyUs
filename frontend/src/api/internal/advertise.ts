@@ -3,15 +3,15 @@ import { ApiOut, apiOut } from 'lib/error'
 import { AdvertiseCreateIn, AdvertiseUpdateIn, AdvertiseOut, AdvertiseListOut, AdvertiseViewOut, AdvertiseSearchParams } from 'types/internal/advertise'
 import { ErrorOut } from 'types/internal/common'
 import { MediaCreateOut } from 'types/internal/media/output'
-import { apiAdvertisesMe, apiAdvertiseMe, apiAdvertises, apiAdvertise, apiAdvertiseGlobal, apiAdvertiseUser, apiAdvertiseView } from 'api/uri'
+import { apiAdvertisesMe, apiAdvertises, apiAdvertise, apiAdvertiseGlobal, apiAdvertiseUser, apiAdvertiseView } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const getAdvertisesMe = async (params: AdvertiseSearchParams): Promise<ApiOut<AdvertiseListOut>> => {
   return await apiOut(apiClient('json').get(apiAdvertisesMe, { params }))
 }
 
-export const getAdvertiseMe = async (ulid: string): Promise<ApiOut<AdvertiseOut>> => {
-  return await apiOut(apiClient('json').get(apiAdvertiseMe(ulid)))
+export const getAdvertise = async (ulid: string): Promise<ApiOut<AdvertiseOut>> => {
+  return await apiOut(apiClient('json').get(apiAdvertise(ulid)))
 }
 
 export const postAdvertiseCreate = async (request: AdvertiseCreateIn): Promise<ApiOut<MediaCreateOut>> => {

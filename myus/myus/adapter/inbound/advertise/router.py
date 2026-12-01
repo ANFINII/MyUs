@@ -40,33 +40,6 @@ class AdvertiseAPI:
         return 200, AdvertiseListOut(total=total, is_advertise=True, items=convert_ads(objs, {}))
 
     @staticmethod
-    @router.get("/me/{ulid}", response={200: AdvertiseOut, 400: ErrorOut, 500: ErrorOut})
-    def get_me(request: HttpRequest, ulid: str):
-        log.info("request", ulid=ulid)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        ad_ret = get_ad_me(user_id, ulid)
-        if ad_ret.is_err:
-            message = ad_ret.err_value.message
-            match ad_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ad_ret.err_value)
-
-        advertise = ad_ret.ok_value
-        return 200, convert_ads([advertise], {})[0]
-
-    @staticmethod
     @router.get("/user/{user_ulid}", response={200: AdvertiseListOut, 500: ErrorOut})
     def list_by_user(request: HttpRequest, user_ulid: str):
         log.info("request", user_ulid=user_ulid)
@@ -94,6 +67,33 @@ class AdvertiseAPI:
 
         objs, author_map, is_advertise = ret.ok_value
         return 200, AdvertiseListOut(total=len(objs), is_advertise=is_advertise, items=convert_ads(objs, author_map))
+
+    @staticmethod
+    @router.get("/{ulid}", response={200: AdvertiseOut, 400: ErrorOut, 500: ErrorOut})
+    def get(request: HttpRequest, ulid: str):
+        log.info("request", ulid=ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ad_ret = get_ad_me(user_id, ulid)
+        if ad_ret.is_err:
+            message = ad_ret.err_value.message
+            match ad_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ad_ret.err_value)
+
+        advertise = ad_ret.ok_value
+        return 200, convert_ads([advertise], {})[0]
 
     @staticmethod
     @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
