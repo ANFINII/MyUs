@@ -1,0 +1,58 @@
+from myus.domain.media.comic.data import ComicData
+from myus.domain.media.comic.interface import ComicInterface
+from myus.domain.payment.product.data import ProductData
+from myus.injectors.container import injector
+from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.media import CommentTypeNo, MediaType
+from myus.utils.enum.notification import NotificationObjectType
+from myus.utils.enum.payment import ProductType
+from ...comment._convert import delete_comments_data
+from ...notification._convert import delete_notification_data
+from ...payment._convert import delete_products_data, save_product_data
+from ...relation._convert import delete_media_relation_data
+from ...series._convert import delete_series_media_data
+
+
+@Result.shield_exception()
+def save_comic_data(data: ComicData, product: ProductData | None) -> Result[None, FatalError]:
+    repo = injector.get(ComicInterface)
+    save_ret = repo.bulk_save([data])
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+
+    product_ret = save_product_data(product) if product is not None else delete_products_data(ProductType.COMIC, [data.id])
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
+def delete_comic_data(ids: list[int]) -> Result[None, FatalError]:
+    product_ret = delete_products_data(ProductType.COMIC, ids)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    repo = injector.get(ComicInterface)
+    delete_ret = repo.bulk_delete(ids)
+    if delete_ret.is_err:
+        return Result.err(delete_ret.err_value)
+
+    notification_ret = delete_notification_data(NotificationObjectType.COMIC, ids)
+    if notification_ret.is_err:
+        return Result.err(notification_ret.err_value)
+
+    comment_ret = delete_comments_data(CommentTypeNo.COMIC, ids)
+    if comment_ret.is_err:
+        return Result.err(comment_ret.err_value)
+
+    series_ret = delete_series_media_data(MediaType.COMIC, ids)
+    if series_ret.is_err:
+        return Result.err(series_ret.err_value)
+
+    relation_ret = delete_media_relation_data(MediaType.COMIC, ids)
+    if relation_ret.is_err:
+        return Result.err(relation_ret.err_value)
+
+    return Result.ok(None)
