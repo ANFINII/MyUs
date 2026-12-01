@@ -56,7 +56,7 @@ interface Props {
 export default function ChatDetail(props: Props): React.JSX.Element {
   const { data, threadUlid, focusUlid } = props
   const { detail, list, series } = data
-  const { saleEndsOn, isPurchased, product } = detail
+  const { isPurchased, saleEndsOn, product } = detail
 
   const initFormState: ChatDetailState = {
     messages: detail.messages,
@@ -323,14 +323,14 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   }
 
   const handlePollCreate = async (question: string, poll: MessagePollCreateIn) => {
-    const request: MessageCreateIn = { chatUlid: detail.ulid, text: textHtml(question), parentUlid: '', poll }
+    const request: MessageCreateIn = { chatUlid: detail.ulid, parentUlid: '', text: textHtml(question), poll }
     const ret = await postMessage(request)
     if (ret.isErr()) return handleToast(FetchError.Post, true)
   }
 
   const handleReplyPollCreate = async (question: string, poll: MessagePollCreateIn) => {
     if (!selectedMessage) return
-    const request: MessageCreateIn = { chatUlid: detail.ulid, text: textHtml(question), parentUlid: selectedMessage.ulid, poll }
+    const request: MessageCreateIn = { chatUlid: detail.ulid, parentUlid: selectedMessage.ulid, text: textHtml(question), poll }
     const ret = await postMessage(request)
     if (ret.isErr()) return handleToast(FetchError.Post, true)
   }
@@ -339,7 +339,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     e.preventDefault()
     if (loading || isEmptyHtml(message)) return
     handleLoading(true)
-    const request: MessageCreateIn = { chatUlid: detail.ulid, text: normalizeAiBlocks(message, t('message.ai.postedLabel')), parentUlid: '' }
+    const request: MessageCreateIn = { chatUlid: detail.ulid, parentUlid: '', text: normalizeAiBlocks(message, t('message.ai.postedLabel')) }
     const ret = await postMessage(request)
     handleLoading(false)
     if (ret.isErr()) return handleToast(FetchError.Post, true)
@@ -350,7 +350,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     e.preventDefault()
     if (loading || !selectedMessage || isEmptyHtml(reply)) return
     handleLoading(true)
-    const request: MessageCreateIn = { chatUlid: detail.ulid, text: normalizeAiBlocks(reply, t('message.ai.postedLabel')), parentUlid: selectedMessage.ulid }
+    const request: MessageCreateIn = { chatUlid: detail.ulid, parentUlid: selectedMessage.ulid, text: normalizeAiBlocks(reply, t('message.ai.postedLabel')) }
     const ret = await postMessage(request)
     handleLoading(false)
     if (ret.isErr()) return handleToast(FetchError.Post, true)

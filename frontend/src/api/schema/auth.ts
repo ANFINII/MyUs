@@ -15,10 +15,10 @@ export interface SignupIn {
   email: string
   username: string
   nickname: string
-  password1: string
-  password2: string
   lastName: string
   firstName: string
+  password1: string
+  password2: string
   year: number
   month: number
   day: number

@@ -30,7 +30,7 @@ export const isAdRunning = (advertise: AdvertiseOut): boolean => {
 }
 
 export const adRefund = (advertise: AdvertiseOut): MoneyOut | null => {
-  const { type, status, weeks, price, endsOn } = advertise
+  const { type, status, price, weeks, endsOn } = advertise
   if (type !== AdType.All || status !== AdStatus.Active || !endsOn || weeks === 0) return null
   const days = weeks * 7
   const start = toDate(endsOn).getTime() - (days - 1) * DAY_MS

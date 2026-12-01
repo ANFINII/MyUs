@@ -17,7 +17,7 @@ interface Props {
 
 export default function AdvertiseCard(props: Props): React.JSX.Element {
   const { item, name = '', label = '' } = props
-  const { ulid, url, title, image, video, viewCount } = item
+  const { ulid, title, url, image, video, viewCount } = item
 
   const handleView = () => postAdvertiseView(ulid)
 

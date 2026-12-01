@@ -36,7 +36,7 @@ interface Props {
 
 export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const { data } = props
-  const { title, url, content, weeks, price, type, status, format, isPublished, endsOn, regions } = data
+  const { title, url, content, type, format, status, price, weeks, isPublished, endsOn, regions } = data
 
   const router = useRouter()
   const queryClient = useQueryClient()

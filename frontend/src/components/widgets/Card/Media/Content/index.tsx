@@ -13,7 +13,7 @@ interface Props {
 export default function CardMediaContent(props: Props): React.JSX.Element {
   const { href, media } = props
   const { channel } = media
-  const { avatar, owner, name } = channel
+  const { avatar, name, owner } = channel
 
   return (
     <HStack gap="6" align="start" className={style.content}>

@@ -8,7 +8,7 @@ interface Props {
 
 export default function FollowCard(props: Props): React.JSX.Element {
   const { item } = props
-  const { avatar, ulid, nickname, bio, followerCount, followeeCount } = item
+  const { ulid, avatar, nickname, bio, followerCount, followeeCount } = item
 
   const { t } = useTranslation()
 
