@@ -6,9 +6,9 @@ from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.payment import ProductType
 from .dto import RelationItemDTO
+from ...collection.series.convert import MediaDataType, get_published_media_data
 from ...media.common import get_media_repository
 from ...payment.product.convert import get_products_data
-from ...series.convert import MediaDataType, get_published_media_data
 
 
 @Result.shield_exception()

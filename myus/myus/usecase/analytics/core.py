@@ -14,9 +14,9 @@ from myus.utils.enum.media import MediaType
 from myus.utils.enum.payment import LedgerEntryType
 from myus.utils.functions.common import create_url
 from .dto import AnalyticsSeriesDTO, AnalyticsSourceDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
+from ..collection.series.convert import MediaDataType, media_image
 from ..media.common import get_media_repository
 from ..payment.seller.convert import get_payment_seller_data
-from ..series.convert import MediaDataType, media_image
 from ..user.core import get_user_data
 
 

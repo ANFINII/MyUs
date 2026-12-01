@@ -3,6 +3,9 @@ from .advertise.router import AdvertiseAPI
 from .analytics.router import ManageAnalyticsAPI
 from .auth.router import AuthAPI
 from .channel.router import ChannelAPI
+from .collection.playlist.router import PlaylistAPI
+from .collection.series.router import ManageSeriesAPI, SeriesAPI
+from .collection.watch_later.router import WatchLaterAPI
 from .interaction.comment.router import CommentAPI
 from .interaction.message.router import MessageAPI
 from .manage.advertise.router import ManageAdvertiseAPI
@@ -17,12 +20,9 @@ from .metadata.category.router import CategoryAPI
 from .metadata.hashtag.router import HashtagAPI
 from .metadata.relation.router import RelationAPI
 from .payment.router import PaymentAPI
-from .playlist.router import PlaylistAPI
-from .series.router import ManageSeriesAPI, SeriesAPI
 from .setting.router import SettingProfileAPI, SettingMypageAPI, SettingCustomAPI, SettingNotificationAPI
 from .user.router import UserAPI
 from .userpage.router import UserpageAPI
-from .watch_later.router import WatchLaterAPI
 
 
 api = NinjaAPI(title="MyUs API")
@@ -58,10 +58,6 @@ api.add_router("/media/picture", PictureAPI().router, tags=["Media Picture"])
 api.add_router("/media/chat", ChatAPI().router, tags=["Media Chat"])
 
 api.add_router("/media/view", MediaViewAPI().router, tags=["Media View"])
-
-api.add_router("/media/series", SeriesAPI().router, tags=["Media Series"])
-api.add_router("/media/playlist", PlaylistAPI().router, tags=["Media Playlist"])
-api.add_router("/media/watch-later", WatchLaterAPI().router, tags=["Media Watch Later"])
 api.add_router("/media/watch", MediaWatchAPI().router, tags=["Media Watch"])
 
 api.add_router("/metadata/category", CategoryAPI().router, tags=["Metadata Category"])
@@ -70,3 +66,7 @@ api.add_router("/metadata/relation", RelationAPI().router, tags=["Metadata Relat
 
 api.add_router("/interaction/comment", CommentAPI().router, tags=["Interaction Comment"])
 api.add_router("/interaction/message", MessageAPI().router, tags=["Interaction Message"])
+
+api.add_router("/collection/series", SeriesAPI().router, tags=["Collection Series"])
+api.add_router("/collection/playlist", PlaylistAPI().router, tags=["Collection Playlist"])
+api.add_router("/collection/watch-later", WatchLaterAPI().router, tags=["Collection Watch Later"])

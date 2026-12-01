@@ -1,7 +1,7 @@
-from myus.usecase.playlist.dto import PlaylistDetailDTO, PlaylistDTO
+from myus.usecase.collection.playlist.dto import PlaylistDetailDTO, PlaylistDTO
 from .schema import PlaylistDetailOut, PlaylistOut
-from ..media.convert import convert_audios
-from ..user.convert import convert_author
+from ...media.convert import convert_audios
+from ...user.convert import convert_author
 
 
 def convert_playlists(objs: list[PlaylistDTO]) -> list[PlaylistOut]:

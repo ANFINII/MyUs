@@ -1,8 +1,8 @@
 from datetime import datetime
 from pydantic import BaseModel
 from myus.utils.enum.media import MediaType
-from ..channel.schema import ChannelOut
-from ..common.schema import Title
+from ...channel.schema import ChannelOut
+from ...common.schema import Title
 
 
 class SeriesCreateIn(BaseModel):

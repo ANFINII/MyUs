@@ -74,7 +74,7 @@ flowchart LR
 | `adapter/outbound/db/` | repository の実装（Django ORM）。共通の部品は `common.py`（`get_save_new_ids`・`page_queryset`・`sort_ids`） |
 | `adapter/outbound/payment/` | 決済会社の実装（`PaymentInterface` の Stripe 実装は `stripe/`） |
 | `adapter/outbound/ai/` | AI の会社ごとの `AiInterface` の実装。`gemini/`・`openai/`・`claude/` |
-| `usecase/<ドメイン>/` | 業務ロジック。adapter から呼ぶ関数は `core.py`、補助の関数は `convert.py`、入出力の DTO は `dto.py`。adapter/inbound も DTO で usecase の結果を受け取る。大きい `media/`・`manage/`・`payment/` は、`usecase/media/video/`・`usecase/payment/subscription/` のように、種類やすることごとのディレクトリに分ける。作品に付ける情報のカテゴリー・ハッシュタグ・親作品と派生作品は、`metadata/` の下に置く。作品をきっかけにしたやりとりのコメント・メッセージは、`interaction/` の下に置く。いくつかで使う補助の関数は `usecase/media/common.py`・`usecase/payment/common.py` に置く |
+| `usecase/<ドメイン>/` | 業務ロジック。adapter から呼ぶ関数は `core.py`、補助の関数は `convert.py`、入出力の DTO は `dto.py`。adapter/inbound も DTO で usecase の結果を受け取る。大きい `media/`・`manage/`・`payment/` は、`usecase/media/video/`・`usecase/payment/subscription/` のように、種類やすることごとのディレクトリに分ける。作品に付ける情報のカテゴリー・ハッシュタグ・親作品と派生作品は、`metadata/` の下に置く。作品をきっかけにしたやりとりのコメント・メッセージは、`interaction/` の下に置く。作品を集めるシリーズ・プレイリスト・後で見るは、`collection/` の下に置く。いくつかで使う補助の関数は `usecase/media/common.py`・`usecase/payment/common.py` に置く |
 | `domain/<ドメイン>/` | repository の interface（`interface.py`）と Data（`data.py`）、ルール（`validation.py`）。I/O を持たない |
 | `domain/<ドメイン>/<集約>/` | Event Sourcing の集約（状態・イベント・判断・適用）。I/O を持たない関数。いまは `domain/payment/subscription/` |
 | `domain/media/common.py` | メディアの検索の条件（`FilterOption`・`SortOption`・`PageOption`） |

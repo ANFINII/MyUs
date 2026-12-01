@@ -369,8 +369,8 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 - 作る・編集するのは `Plan.is_series` が真のプランだけ。解約したあとも、詳細・ユーザーページへの表示は残り、削除はできる
 - 作る・名前を変える・削除する・投稿を足す/外す/並べ替えるのは投稿管理のシリーズの画面 `/manage/series`
 - 詳細の API の `series` に、同じシリーズの公開中の投稿を、決めた並び順で返す
-- ユーザーページの「シリーズ」のタブに、選んでいるチャンネルのシリーズを出す。`GET /media/series/channel/{channel_ulid}`。公開中の投稿が無いシリーズは出さず、押すと公開中の1本目の詳細へ
-- シリーズの画面は `/userpage/series/$ulid`。`GET /media/series/{ulid}` で、チャンネルと公開中の投稿を決めた並び順で返す。投稿を押すとその詳細へ移り、共有もできる。ボタンは、そのチャンネルのシリーズのタブへ戻る「ユーザーページ」だけ。見た目はプレイリストの画面と同じ `pages/userpage/Collection.module.scss` を使う
+- ユーザーページの「シリーズ」のタブに、選んでいるチャンネルのシリーズを出す。`GET /collection/series/channel/{channel_ulid}`。公開中の投稿が無いシリーズは出さず、押すと公開中の1本目の詳細へ
+- シリーズの画面は `/userpage/series/$ulid`。`GET /collection/series/{ulid}` で、チャンネルと公開中の投稿を決めた並び順で返す。投稿を押すとその詳細へ移り、共有もできる。ボタンは、そのチャンネルのシリーズのタブへ戻る「ユーザーページ」だけ。見た目はプレイリストの画面と同じ `pages/userpage/Collection.module.scss` を使う
 - 詳細のシリーズの欄では、「シリーズ」を押すとユーザーページのシリーズのタブへ、シリーズ名を押すとシリーズの画面へ移る
 
 #### Playlist（プレイリスト）
@@ -380,7 +380,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 - 作る・曲を足す・編集するのは `Plan.is_playlist` が真のプランだけ。作れる数は `Plan.max_playlist` で、超えると `error.playlistLimit`。解約したあとも、見る・再生・曲を外す・削除はできる
 - 公開されていない曲は、曲の持ち主以外には出さない
 - 説明文は1000文字まで。サムネイルは中の曲の画像から選び、その画像を `image` に入れる。選んでいないときは1曲目の画像にする
-- 名前・説明文・サムネイル・公開・曲の並びは `PUT /media/playlist/{ulid}` でまとめて保存し、曲を1つ足すのは `POST /media/playlist/{ulid}/audio`
+- 名前・説明文・サムネイル・公開・曲の並びは `PUT /collection/playlist/{ulid}` でまとめて保存し、曲を1つ足すのは `POST /collection/playlist/{ulid}/audio`
 - 自分のプレイリストは投稿管理の `/manage/playlist` に、ほかの投稿管理と同じ表で並ぶ。行を選んでまとめて削除できる
 - 編集の画面は `/manage/playlist/$ulid`。名前・説明文・サムネイル・公開・曲の並び替えと外すことができ、ボタンは「保存」と、管理の一覧へ戻る「戻る」
 - 再生の画面は `/userpage/playlist/$ulid`。「すべて再生」「シャッフル再生」でミニプレイヤーに流し、公開していれば共有できる。ボタンは、作った人のユーザーページへ戻る「戻る」だけ
@@ -435,8 +435,8 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 
 #### WatchLater
 - 後で見る動画。ユーザーと動画を1行で持ち、この組で一意。プランで制限せず、誰でも使える
-- 動画の詳細で `POST /media/watch-later` に `is_watch_later` を送って入れ外しする。入れたかどうかは詳細の `mediaUser.is_watch_later` で返す
-- 一覧は `GET /media/watch-later` が入れた日時の新しい順で返す。公開中の動画だけを出す
+- 動画の詳細で `POST /collection/watch-later` に `is_watch_later` を送って入れ外しする。入れたかどうかは詳細の `mediaUser.is_watch_later` で返す
+- 一覧は `GET /collection/watch-later` が入れた日時の新しい順で返す。公開中の動画だけを出す
 - 画面はサイドメニューの「後で見る」から開く `/menu/watch-later`
 
 #### Notification

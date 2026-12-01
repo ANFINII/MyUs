@@ -16,12 +16,12 @@ from .dto import ChatCreateDTO, ChatDetailDTO
 from ..common import media_sort_type, get_media_user_data
 from ..dto import MediaCreateDTO
 from ...channel.core import get_channel_data
+from ...collection.series.convert import get_media_series_data
 from ...interaction.message.convert import get_messages_data
 from ...metadata.category.convert import get_category_data
 from ...notification.convert import create_notification_data
 from ...payment.membership.convert import get_channel_member_data, get_chat_joinable_data
 from ...payment.product.convert import get_active_purchase_data, get_product_data
-from ...series.convert import get_media_series_data
 
 
 @Result.shield_exception()
