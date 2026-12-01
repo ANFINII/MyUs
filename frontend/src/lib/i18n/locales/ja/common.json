@@ -910,8 +910,8 @@
     "removedToast": "後で見るから外しました"
   },
   "follow": {
-    "followed": "フォロー済み",
     "follow": "フォローする",
+    "followed": "フォロー済み",
     "followee": "フォロー"
   },
   "share": {
