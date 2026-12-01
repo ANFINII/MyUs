@@ -1,0 +1,263 @@
+from datetime import datetime, timezone
+from myus.domain.payment.plan import get_plan
+from myus.domain.payment.product.data import ProductData
+from myus.domain.payment.product.interface import ProductInterface
+from myus.domain.payment.provider.data import CancelResult, CheckoutData, CheckoutResult, CustomerData, MarketplaceData, RedirectUrlsData
+from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
+from myus.injectors.container import injector
+from myus.utils.common.logger import log
+from myus.utils.common.result import FindError, ForbiddenError, NotFoundError, Result, ValidationError, InputError, WriteError
+from myus.utils.enum.payment import ProductType, PaymentType
+from myus.domain.payment.data import Money
+from myus.utils.enum.i18n import Locale
+from myus.utils.functions.common import create_frontend_url
+from ._convert import get_membership_subscription_data
+from .dto import PaymentMembershipDTO
+from ..common import PLATFORM_FEE_RATE, get_payment_repository
+from ..product._convert import get_product_data, delete_products_data
+from ..seller._convert import get_payment_seller_data, get_seller_currency_data
+from ..subscription._convert import cancel_subscription_data
+from ...channel.core import get_channel_data
+from ...user.core import get_user_data
+
+
+@Result.shield_exception()
+def get_membership(user_id: int | None, channel_ulid: str) -> Result[PaymentMembershipDTO, FindError]:
+    channel_ret = get_channel_data(channel_ulid)
+    if channel_ret.is_err:
+        return Result.err(channel_ret.err_value)
+
+    channel = channel_ret.ok_value
+    if channel is None:
+        return Result.err(NotFoundError("error.channelNotFound"))
+
+    product_ret = get_product_data(ProductType.MEMBERSHIP, channel.id)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    product = product_ret.ok_value
+    if product is None:
+        return Result.ok(PaymentMembershipDTO(price=None, is_closed=False, is_member=False, is_canceled=False, period_ends_at=None))
+
+    owner_ret = get_user_data(user_id=channel.owner.id)
+    if owner_ret.is_err:
+        return Result.err(owner_ret.err_value)
+
+    owner = owner_ret.ok_value
+    owner_plan = get_plan(owner.user_plan.plan) if owner is not None else None
+    is_closed = owner_plan is None or not owner_plan.is_membership
+    if user_id is None:
+        return Result.ok(PaymentMembershipDTO(price=product.price, is_closed=is_closed, is_member=False, is_canceled=False, period_ends_at=None))
+
+    subscription_ret = get_membership_subscription_data(user_id, product.ulid)
+    if subscription_ret.is_err:
+        return Result.err(subscription_ret.err_value)
+
+    subscription = subscription_ret.ok_value
+    if subscription is None:
+        return Result.ok(PaymentMembershipDTO(price=product.price, is_closed=is_closed, is_member=False, is_canceled=False, period_ends_at=None))
+
+    is_canceled = subscription.canceled_at != datetime.min.replace(tzinfo=timezone.utc)
+    return Result.ok(PaymentMembershipDTO(price=product.price, is_closed=is_closed, is_member=True, is_canceled=is_canceled, period_ends_at=subscription.period_ends_at))
+
+
+@Result.shield_exception()
+def save_membership(user_id: int, channel_ulid: str, price: int) -> Result[None, WriteError]:
+    channel_ret = get_channel_data(channel_ulid)
+    if channel_ret.is_err:
+        return Result.err(channel_ret.err_value)
+
+    channel = channel_ret.ok_value
+    if channel is None:
+        return Result.err(NotFoundError("error.channelNotFound"))
+
+    if channel.owner.id != user_id:
+        log.warning("owner mismatch", channel_ulid=channel_ulid, user_id=user_id)
+        return Result.err(ForbiddenError("error.forbidden"))
+
+    user_ret = get_user_data(user_id=user_id)
+    if user_ret.is_err:
+        return Result.err(user_ret.err_value)
+
+    user = user_ret.ok_value
+    plan = get_plan(user.user_plan.plan) if user is not None else None
+    if plan is None or not plan.is_membership:
+        log.info("plan required", user_id=user_id)
+        return Result.err(ForbiddenError("error.membershipPlanRequired"))
+
+    currency_ret = get_seller_currency_data(user_id)
+    if currency_ret.is_err:
+        return Result.err(currency_ret.err_value)
+
+    currency = currency_ret.ok_value
+    product_ret = get_product_data(ProductType.MEMBERSHIP, channel.id)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    product = product_ret.ok_value
+    data = ProductData(
+        id=product.id if product is not None else 0,
+        ulid=product.ulid if product is not None else "",
+        seller_id=user_id,
+        type=ProductType.MEMBERSHIP,
+        object_id=channel.id,
+        price=Money(amount=price, currency=currency),
+    )
+    repo = injector.get(ProductInterface)
+    save_ret = repo.bulk_save([data])
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
+def delete_membership(user_id: int, channel_ulid: str) -> Result[None, WriteError]:
+    channel_ret = get_channel_data(channel_ulid)
+    if channel_ret.is_err:
+        return Result.err(channel_ret.err_value)
+
+    channel = channel_ret.ok_value
+    if channel is None:
+        return Result.err(NotFoundError("error.channelNotFound"))
+
+    if channel.owner.id != user_id:
+        log.warning("owner mismatch", channel_ulid=channel_ulid, user_id=user_id)
+        return Result.err(ForbiddenError("error.forbidden"))
+
+    product_ret = get_product_data(ProductType.MEMBERSHIP, channel.id)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    product = product_ret.ok_value
+    if product is None:
+        return Result.err(NotFoundError("error.membershipNotFound"))
+
+    repo = injector.get(SubscriptionInterface)
+    ids_ret = repo.get_ids(SubscriptionFilterOption(product_codes=[product.ulid]), SubscriptionSortOption(), SubscriptionPageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    if len(ids) > 0:
+        log.info("members exist", channel_ulid=channel_ulid)
+        return Result.err(ValidationError("error.membershipHasMembers"))
+
+    delete_ret = delete_products_data(ProductType.MEMBERSHIP, [channel.id])
+    if delete_ret.is_err:
+        return Result.err(delete_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
+def create_membership_checkout(user_id: int, channel_ulid: str, locale: Locale) -> Result[CheckoutResult, InputError]:
+    user_ret = get_user_data(user_id=user_id)
+    if user_ret.is_err:
+        return Result.err(user_ret.err_value)
+
+    user = user_ret.ok_value
+    if user is None:
+        return Result.err(NotFoundError("error.userNotFound"))
+
+    channel_ret = get_channel_data(channel_ulid)
+    if channel_ret.is_err:
+        return Result.err(channel_ret.err_value)
+
+    channel = channel_ret.ok_value
+    if channel is None:
+        return Result.err(NotFoundError("error.channelNotFound"))
+
+    if channel.owner.id == user_id:
+        log.warning("own membership", channel_ulid=channel_ulid, user_id=user_id)
+        return Result.err(ValidationError("error.joinSelf"))
+
+    product_ret = get_product_data(ProductType.MEMBERSHIP, channel.id)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    product = product_ret.ok_value
+    if product is None:
+        return Result.err(NotFoundError("error.membershipNotFound"))
+
+    owner_ret = get_user_data(user_id=channel.owner.id)
+    if owner_ret.is_err:
+        return Result.err(owner_ret.err_value)
+
+    owner = owner_ret.ok_value
+    owner_plan = get_plan(owner.user_plan.plan) if owner is not None else None
+    if owner_plan is None or not owner_plan.is_membership:
+        log.info("owner plan not membership", channel_ulid=channel_ulid)
+        return Result.err(ValidationError("error.membershipClosed"))
+
+    subscription_ret = get_membership_subscription_data(user_id, product.ulid)
+    if subscription_ret.is_err:
+        return Result.err(subscription_ret.err_value)
+
+    subscription = subscription_ret.ok_value
+    if subscription is not None:
+        log.warning("already member", channel_ulid=channel_ulid, user_id=user_id)
+        return Result.err(ValidationError("error.joined"))
+
+    seller_ret = get_payment_seller_data(product.seller_id)
+    if seller_ret.is_err:
+        return Result.err(seller_ret.err_value)
+
+    seller = seller_ret.ok_value
+    if seller is None or not seller.is_enabled:
+        log.warning("seller not enabled", channel_ulid=channel_ulid, seller_id=product.seller_id)
+        return Result.err(ValidationError("error.sellerNotEnabled"))
+
+    userpage_url = f"{create_frontend_url(locale)}/userpage/{channel.owner.ulid}"
+    data = CheckoutData(
+        product_code=product.ulid,
+        description=channel.name,
+        price=product.price,
+        payment_type=PaymentType.SUBSCRIPTION,
+        customer=CustomerData(user_ulid=user.user.ulid, email=user.user.email),
+        redirect=RedirectUrlsData(success_url=userpage_url, cancel_url=userpage_url),
+        marketplace=MarketplaceData(seller_id=seller.external_id, application_fee=Money(amount=product.price.amount * PLATFORM_FEE_RATE // 100, currency=product.price.currency)),
+        locale=locale,
+    )
+
+    payment_repo = get_payment_repository(seller.provider)
+    checkout_ret = payment_repo.create_checkout(data)
+    if checkout_ret.is_err:
+        return Result.err(checkout_ret.err_value)
+
+    checkout = checkout_ret.ok_value
+    return Result.ok(checkout)
+
+
+@Result.shield_exception()
+def cancel_membership(user_id: int, channel_ulid: str) -> Result[CancelResult, FindError]:
+    channel_ret = get_channel_data(channel_ulid)
+    if channel_ret.is_err:
+        return Result.err(channel_ret.err_value)
+
+    channel = channel_ret.ok_value
+    if channel is None:
+        return Result.err(NotFoundError("error.channelNotFound"))
+
+    product_ret = get_product_data(ProductType.MEMBERSHIP, channel.id)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    product = product_ret.ok_value
+    if product is None:
+        return Result.err(NotFoundError("error.membershipNotFound"))
+
+    subscription_ret = get_membership_subscription_data(user_id, product.ulid)
+    if subscription_ret.is_err:
+        return Result.err(subscription_ret.err_value)
+
+    subscription = subscription_ret.ok_value
+    if subscription is None or subscription.canceled_at != datetime.min.replace(tzinfo=timezone.utc):
+        return Result.err(NotFoundError("error.membershipNotFound"))
+
+    cancel_ret = cancel_subscription_data(user_id, subscription)
+    if cancel_ret.is_err:
+        return Result.err(cancel_ret.err_value)
+
+    cancellation = cancel_ret.ok_value
+    return Result.ok(cancellation)

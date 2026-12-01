@@ -19,7 +19,7 @@ from ._convert import save_video_data, delete_video_data
 from ...category._convert import get_category_data
 from ...media.dto import VideoUpdateDTO
 from ...notification._convert import create_publish_notification_data
-from ...payment._convert import get_video_ad_off_data
+from ...payment.subscription._convert import get_video_ad_off_data
 
 
 @Result.shield_exception()

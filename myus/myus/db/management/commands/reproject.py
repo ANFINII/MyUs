@@ -1,6 +1,6 @@
 from typing import assert_never
 from django.core.management.base import BaseCommand
-from myus.usecase.payment.core import reproject_subscriptions
+from myus.usecase.payment.subscription.core import reproject_subscriptions
 from myus.utils.common.logger import log
 from myus.utils.enum.es import ProjectorName
 

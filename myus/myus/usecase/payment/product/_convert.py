@@ -1,0 +1,166 @@
+from dataclasses import replace
+from datetime import date, datetime, time, timedelta, timezone
+from django.utils.timezone import make_aware
+from myus.domain.media.chat.interface import ChatInterface
+from myus.domain.payment.product.data import ProductData
+from myus.domain.payment.product.interface import FilterOption as ProductFilterOption, PageOption as ProductPageOption, SortOption as ProductSortOption, ProductInterface
+from myus.domain.payment.purchase.data import PurchaseData
+from myus.domain.payment.purchase.interface import FilterOption as PurchaseFilterOption, PageOption as PurchasePageOption, SortOption as PurchaseSortOption, PurchaseInterface
+from myus.injectors.container import injector
+from myus.utils.common.logger import log
+from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.payment import ProductType
+
+
+CHAT_PURCHASE_DAYS = 30
+
+
+@Result.shield_exception()
+def get_products_data(product_type: ProductType, object_ids: list[int]) -> Result[list[ProductData], FatalError]:
+    if len(object_ids) == 0:
+        return Result.ok([])
+
+    repo = injector.get(ProductInterface)
+    ids_ret = repo.get_ids(ProductFilterOption(type=product_type, object_ids=object_ids), ProductSortOption(), ProductPageOption(limit=len(object_ids)))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(objs)
+
+
+@Result.shield_exception()
+def get_product_data(product_type: ProductType, object_id: int) -> Result[ProductData | None, FatalError]:
+    products_ret = get_products_data(product_type, [object_id])
+    if products_ret.is_err:
+        return Result.err(products_ret.err_value)
+
+    products = products_ret.ok_value
+    return Result.ok(products[0] if len(products) > 0 else None)
+
+
+@Result.shield_exception()
+def save_product_data(data: ProductData) -> Result[None, FatalError]:
+    repo = injector.get(ProductInterface)
+    save_ret = repo.bulk_save([data])
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
+def delete_products_data(product_type: ProductType, object_ids: list[int]) -> Result[None, FatalError]:
+    if len(object_ids) == 0:
+        return Result.ok(None)
+
+    repo = injector.get(ProductInterface)
+    ids_ret = repo.get_ids(ProductFilterOption(type=product_type, object_ids=object_ids), ProductSortOption(), ProductPageOption(limit=len(object_ids)))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    delete_ret = repo.bulk_delete(ids)
+    if delete_ret.is_err:
+        return Result.err(delete_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
+def get_purchase_ids_data(product_ids: list[int], user_id: int = 0) -> Result[list[int], FatalError]:
+    if len(product_ids) == 0:
+        return Result.ok([])
+
+    repo = injector.get(PurchaseInterface)
+    active_at = datetime.now(timezone.utc) if user_id != 0 else None
+    ids_ret = repo.get_ids(PurchaseFilterOption(user_id=user_id, product_ids=product_ids, active_at=active_at), PurchaseSortOption(), PurchasePageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    return Result.ok(ids)
+
+
+@Result.shield_exception()
+def get_product_purchase_ids_data(product_type: ProductType, object_ids: list[int], user_id: int = 0) -> Result[list[int], FatalError]:
+    products_ret = get_products_data(product_type, object_ids)
+    if products_ret.is_err:
+        return Result.err(products_ret.err_value)
+
+    products = products_ret.ok_value
+    purchase_ids_ret = get_purchase_ids_data([p.id for p in products], user_id)
+    if purchase_ids_ret.is_err:
+        return Result.err(purchase_ids_ret.err_value)
+
+    purchase_ids = purchase_ids_ret.ok_value
+    return Result.ok(purchase_ids)
+
+
+@Result.shield_exception()
+def get_purchase_expires_at_data(product: ProductData, paid_at: datetime) -> Result[datetime | None, FatalError]:
+    if product.type != ProductType.CHAT:
+        return Result.ok(None)
+
+    repo = injector.get(ChatInterface)
+    chats_ret = repo.bulk_get([product.object_id])
+    if chats_ret.is_err:
+        return Result.err(chats_ret.err_value)
+
+    chats = chats_ret.ok_value
+    if len(chats) == 0:
+        log.error("not found", chat_id=product.object_id)
+
+    period = chats[0].ends_on if len(chats) > 0 else None
+    if period is None:
+        return Result.ok(paid_at + timedelta(days=CHAT_PURCHASE_DAYS))
+
+    return Result.ok(chat_period_expires_at(period))
+
+
+def chat_period_expires_at(period: date) -> datetime:
+    return make_aware(datetime.combine(period + timedelta(days=1), time()))
+
+
+@Result.shield_exception()
+def get_active_purchase_data(product_id: int, user_id: int) -> Result[PurchaseData | None, FatalError]:
+    repo = injector.get(PurchaseInterface)
+    ids_ret = repo.get_ids(PurchaseFilterOption(user_id=user_id, product_ids=[product_id], active_at=datetime.now(timezone.utc)), PurchaseSortOption(is_asc=False), PurchasePageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(objs[0] if len(objs) > 0 else None)
+
+
+@Result.shield_exception()
+def extend_chat_purchase_data(product_id: int, period: date, extended_period: date) -> Result[list[int], FatalError]:
+    repo = injector.get(PurchaseInterface)
+    ids_ret = repo.get_ids(PurchaseFilterOption(product_ids=[product_id]), PurchaseSortOption(), PurchasePageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    expires_at = chat_period_expires_at(period)
+    extended_expires_at = chat_period_expires_at(extended_period)
+    purchases = [replace(o, expires_at=extended_expires_at) for o in objs if o.expires_at == expires_at]
+    save_ret = repo.bulk_save(purchases)
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(list({p.user_id for p in purchases}))

@@ -449,7 +449,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 #### 料金プラン（`myus/domain/payment/plan.py`）
 - テーブルではなくコードの定数。Free・Basic・Standard・Premium・Ultimate
 - 料金は通貨ごとの `Money` で、円とドル。Stripe の Price の ID は環境変数 `STRIPE_PRICE_ID_*`
-- 動画のアップロードの上限 `max_video_size` は `usecase/payment/_convert.py` の `get_video_max_size_data` で取る
+- 動画のアップロードの上限 `max_video_size` は `usecase/payment/subscription/_convert.py` の `get_video_max_size_data` で取る
 - 機能ごとの使える・使えないは、下の表の項目で決める。説明の文にはプランの名前を書かず、この項目を書く
 
 | 項目 | 意味 | Free | Basic | Standard | Premium | Ultimate |
@@ -684,7 +684,7 @@ flowchart TB
 
 サブスクリプションのイベントの反映：
 
-- サブスクリプションのイベントは、まず Subscription 集約に通す。集約は `myus/domain/payment/subscription/` の `state.py`・`event.py`・`decide.py`・`apply.py`、入口は `myus/usecase/payment/_convert.py` の `save_subscription_event_data`
+- サブスクリプションのイベントは、まず Subscription 集約に通す。集約は `myus/domain/payment/subscription/` の `state.py`・`event.py`・`decide.py`・`apply.py`、入口は `myus/usecase/payment/subscription/_convert.py` の `save_subscription_event_data`
 - 集約は決済会社の状態と今の状態を比べて、必要なイベントだけを `es_event` に追記し、追記後の状態を返す
 - `Subscription`・`UserPlan` は、この集約の状態から Projector の `project_subscription_data` が同じトランザクションで作る。どの seq まで反映したかを `es_projection_progress` に Projector・集約ごとに1行で保存し、反映済みより進んでいない状態では書かない
 - 届く順番の判断は集約だけが行い、`Subscription` は `last_event_at` を比べない。`last_event_at` には集約が最後に受け入れた日時を入れる。画面は今まで通り `Subscription`・`UserPlan` を読む
@@ -774,7 +774,7 @@ flowchart TB
 3. `injectors/module.py` の `provide_payment_providers` の辞書に1行足す
 4. `adapter/inbound/payment/payment.py` に、その決済会社の webhook の入口を足し、署名を取り出して `verify_webhook(PaymentProvider.XXX, payload, signature)` を呼ぶ。例は `/payment/webhook/gmo`
 5. キーなどを `config/env.py` と `envs/sample.env` に足す
-6. 新しく始める決済をその会社にするなら、`usecase/payment/core.py` の `CHECKOUT_PROVIDER` を変える。ユーザーや契約ごとに選ぶなら、そこを選ぶ処理に置き換える
+6. 新しく始める決済をその会社にするなら、`usecase/payment/common.py` の `CHECKOUT_PROVIDER` を変える。ユーザーや契約ごとに選ぶなら、そこを選ぶ処理に置き換える
 
 どの決済会社を使うかは、決済の画面の作成は `CHECKOUT_PROVIDER`、解約は顧客 `PaymentCustomer` の `provider`、webhook は受けたイベントの `provider` で決まる。
 

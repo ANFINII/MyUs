@@ -1,0 +1,62 @@
+from datetime import datetime
+from myus.domain.payment.customer.interface import PaymentCustomerInterface
+from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
+from myus.domain.payment.payout.interface import PayoutInterface
+from myus.domain.payment.transaction.interface import TransactionInterface
+from myus.injectors.container import injector
+from myus.utils.common.result import FatalError, Result
+from .dto import LedgerRowDTO
+
+
+@Result.shield_exception()
+def export_ledger(start: datetime, end: datetime) -> Result[list[LedgerRowDTO], FatalError]:
+    repo = injector.get(LedgerEntryInterface)
+    ids_ret = repo.get_ids(LedgerEntryFilterOption(occurred_from=start, occurred_to=end), LedgerEntrySortOption(), LedgerEntryPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    entries_ret = repo.bulk_get(ids)
+    if entries_ret.is_err:
+        return Result.err(entries_ret.err_value)
+
+    entries = entries_ret.ok_value
+    transaction_repo = injector.get(TransactionInterface)
+    transactions_ret = transaction_repo.bulk_get(list({e.transaction_id for e in entries}))
+    if transactions_ret.is_err:
+        return Result.err(transactions_ret.err_value)
+
+    transactions = transactions_ret.ok_value
+    customer_repo = injector.get(PaymentCustomerInterface)
+    customers_ret = customer_repo.bulk_get(list({t.payment_customer_id for t in transactions}))
+    if customers_ret.is_err:
+        return Result.err(customers_ret.err_value)
+
+    customers = customers_ret.ok_value
+    payout_repo = injector.get(PayoutInterface)
+    payouts_ret = payout_repo.bulk_get(list({e.payout_id for e in entries if e.payout_id != 0}))
+    if payouts_ret.is_err:
+        return Result.err(payouts_ret.err_value)
+
+    payouts = payouts_ret.ok_value
+    transaction_map = {t.id: t for t in transactions}
+    customer_map = {c.id: c for c in customers}
+    payout_map = {p.id: p for p in payouts}
+    rows: list[LedgerRowDTO] = []
+    for entry in entries:
+        transaction = transaction_map[entry.transaction_id]
+        payout = payout_map.get(entry.payout_id)
+        rows.append(LedgerRowDTO(
+            occurred_at=entry.occurred_at,
+            provider=customer_map[transaction.payment_customer_id].provider,
+            entry_type=entry.entry_type,
+            amount=entry.amount,
+            tax_amount=entry.tax_amount,
+            currency=transaction.currency,
+            transaction_external_id=transaction.external_id,
+            receipt_number=transaction.receipt_number,
+            payout_external_id=payout.external_id if payout is not None else "",
+            payout_arrives_at=payout.arrives_at if payout is not None else None,
+        ))
+
+    return Result.ok(rows)

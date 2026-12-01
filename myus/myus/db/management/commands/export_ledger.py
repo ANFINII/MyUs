@@ -2,7 +2,7 @@ import csv
 from datetime import date, datetime, time, timedelta
 from django.core.management.base import BaseCommand
 from django.utils import timezone
-from myus.usecase.payment.core import export_ledger
+from myus.usecase.payment.ledger.core import export_ledger
 from myus.utils.common.logger import log
 
 
