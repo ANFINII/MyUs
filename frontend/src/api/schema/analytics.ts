@@ -44,8 +44,8 @@ export interface AnalyticsOut {
 }
 
 export interface AnalyticsMediaOut {
-  ulid: string
   mediaType: MediaType
+  ulid: string
   title: string
   image: string
   viewCount: number

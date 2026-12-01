@@ -72,9 +72,9 @@ class UserpageAPI:
             nickname=user.user.nickname,
             email=user.mypage.email,
             bio=user.mypage.bio,
-            joined_at=user.user.joined_at,
             follower_count=user.mypage.follower_count,
             followee_count=user.mypage.followee_count,
+            joined_at=user.user.joined_at,
             is_follow=is_follow,
             subscribe_channel_ulids=subscribe_channel_ulids,
             channels=[
@@ -83,8 +83,8 @@ class UserpageAPI:
                     avatar=create_url(c.avatar),
                     name=c.name,
                     description=c.description,
-                    is_default=c.is_default,
                     subscriber_count=c.subscriber_count,
+                    is_default=c.is_default,
                     owner=ChannelOwnerOut(ulid=c.owner.ulid, nickname=c.owner.nickname, avatar=create_url(c.owner.avatar)),
                 )
                 for c in channels

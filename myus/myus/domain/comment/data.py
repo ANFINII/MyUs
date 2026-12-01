@@ -8,9 +8,9 @@ class CommentData:
     ulid: str
     author_id: int
     parent_id: int | None
-    object_id: int
     type_no: int
     type_name: str
+    object_id: int
     like_count: int
     text: str
     deleted_at: datetime | None

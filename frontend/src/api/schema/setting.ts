@@ -1,7 +1,6 @@
 import { AiProvider, BarColor, Country, GenderType, PlayerColor } from 'utils/constants/enum'
 
 export interface UserProfileIn {
-  avatarFile?: File
   email: string
   username: string
   nickname: string
@@ -17,6 +16,7 @@ export interface UserProfileIn {
   prefecture: string
   city: string
   street: string
+  avatarFile?: File
 }
 
 export interface UserProfileOut {
@@ -39,9 +39,9 @@ export interface UserProfileOut {
 }
 
 export interface UserMypageIn {
-  bannerFile?: File
   email: string
   bio: string
+  bannerFile?: File
 }
 
 export interface UserMypageOut {

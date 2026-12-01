@@ -4,13 +4,13 @@ export interface FollowIn {
 }
 
 export interface FollowOut {
-  isFollow: boolean
   followerCount: number
+  isFollow: boolean
 }
 
 export interface FollowUserOut {
-  avatar: string
   ulid: string
+  avatar: string
   nickname: string
   bio: string
   followerCount: number

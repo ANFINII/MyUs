@@ -10,11 +10,11 @@ import { AnalyticsSource, EncodeStatus, MediaType } from 'utils/constants/enum'
 export interface MediaCreateIn {
   channelUlid: string
   categoryUlid: string
+  title: string
+  content: string
   isLimited: boolean
   isPublished: boolean
   publishedAt: Date
-  title: string
-  content: string
 }
 
 export interface MediaCreateOut {
@@ -22,12 +22,12 @@ export interface MediaCreateOut {
 }
 
 export interface MediaUpdateIn {
+  categoryUlid: string
   title: string
   content: string
   isLimited: boolean
   isPublished: boolean
   publishedAt: Date
-  categoryUlid: string
 }
 
 export interface MediaViewIn {
@@ -67,8 +67,8 @@ export interface MediaDetailOut {
   createdAt: Date
   updatedAt: Date
   channel: ChannelOut
-  hashtags: HashtagOut[]
   mediaUser: MediaUserOut
+  hashtags: HashtagOut[]
 }
 
 export interface HomeOut {
@@ -87,9 +87,9 @@ export interface MediaSeriesOut<T> {
 }
 
 export interface VideoCreateIn extends MediaCreateIn {
+  videoUpload: string
   isAdShown: boolean
   image?: File
-  videoUpload: string
 }
 
 export interface VideoUploadCreateIn {
@@ -109,9 +109,9 @@ export interface VideoUploadPartOut {
 }
 
 export interface VideoUpdateIn extends MediaUpdateIn {
+  videoUpload: string
   isAdShown: boolean
   image?: File
-  videoUpload: string
 }
 
 export interface VideoOut extends MediaOut {
@@ -123,8 +123,8 @@ export interface VideoOut extends MediaOut {
 }
 
 export interface VideoListOut {
-  items: VideoOut[]
   total: number
+  items: VideoOut[]
 }
 
 export interface VideoDetailOut extends MediaDetailOut {
@@ -184,8 +184,8 @@ export interface HiresUrlOut {
 }
 
 export interface AudioListOut {
-  items: AudioOut[]
   total: number
+  items: AudioOut[]
 }
 
 export interface AudioDetailOut extends MediaDetailOut {
@@ -230,8 +230,8 @@ export interface BlogOut extends MediaOut {
 }
 
 export interface BlogListOut {
-  items: BlogOut[]
   total: number
+  items: BlogOut[]
 }
 
 export interface BlogDetailOut extends MediaDetailOut {
@@ -257,8 +257,8 @@ export interface ComicCreateIn extends MediaCreateIn {
 
 export interface ComicUpdateIn extends MediaUpdateIn {
   price: number
-  pages: string[]
   freePages: number
+  pages: string[]
   image?: File
   newPages?: File[]
 }
@@ -276,8 +276,8 @@ export interface ComicOut extends MediaOut {
 }
 
 export interface ComicListOut {
-  items: ComicOut[]
   total: number
+  items: ComicOut[]
 }
 
 export interface ComicDetailOut extends MediaDetailOut {
@@ -326,8 +326,8 @@ export interface PictureUrlOut {
 }
 
 export interface PictureListOut {
-  items: PictureOut[]
   total: number
+  items: PictureOut[]
 }
 
 export interface PictureDetailOut extends MediaDetailOut {
@@ -364,8 +364,8 @@ export interface ChatOut extends MediaOut {
 }
 
 export interface ChatListOut {
-  items: ChatOut[]
   total: number
+  items: ChatOut[]
 }
 
 export interface ChatDetailOut extends MediaDetailOut {

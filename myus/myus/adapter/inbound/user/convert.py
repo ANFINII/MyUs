@@ -4,8 +4,8 @@ from .schema import AuthorOut, MediaUserOut
 
 def convert_author(obj: AuthorDTO) -> AuthorOut:
     data = AuthorOut(
-        avatar=obj.avatar,
         ulid=obj.ulid,
+        avatar=obj.avatar,
         nickname=obj.nickname,
         follower_count=obj.follower_count,
     )

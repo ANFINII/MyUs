@@ -1,7 +1,7 @@
 export interface ChannelIn {
   name: string
-  avatarFile?: File
   description: string
+  avatarFile?: File
 }
 
 export interface ChannelOut {
@@ -9,8 +9,8 @@ export interface ChannelOut {
   avatar: string
   name: string
   description: string
-  isDefault: boolean
   subscriberCount: number
+  isDefault: boolean
   owner: ChannelOwnerOut
 }
 

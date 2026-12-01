@@ -2,9 +2,9 @@ import { AudioOut } from 'api/schema/media'
 import { AuthorOut } from 'api/schema/user'
 
 export interface PlaylistCreateIn {
+  audioUlid: string
   title: string
   isPublished: boolean
-  audioUlid: string
 }
 
 export interface PlaylistCreateOut {
@@ -12,9 +12,9 @@ export interface PlaylistCreateOut {
 }
 
 export interface PlaylistUpdateIn {
+  thumbnailUlid: string
   title: string
   description: string
-  thumbnailUlid: string
   isPublished: boolean
   audioUlids: string[]
 }
@@ -28,8 +28,8 @@ export interface PlaylistOut {
   title: string
   description: string
   image: string
-  isPublished: boolean
   count: number
+  isPublished: boolean
   updatedAt: Date
   audioUlids: string[]
 }
@@ -40,10 +40,10 @@ export interface PlaylistListOut {
 
 export interface PlaylistDetailOut {
   ulid: string
+  thumbnailUlid: string
   title: string
   description: string
   image: string
-  thumbnailUlid: string
   isPublished: boolean
   isOwner: boolean
   updatedAt: Date

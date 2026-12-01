@@ -79,7 +79,7 @@ class VideoAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs, total = videos_ret.ok_value
-        return 200, VideoListOut(items=convert_videos(objs, is_owner=True), total=total)
+        return 200, VideoListOut(total=total, items=convert_videos(objs, is_owner=True))
 
     @staticmethod
     @router.get("/me/{ulid}", response={200: VideoOut, 400: ErrorOut, 500: ErrorOut})
@@ -122,7 +122,7 @@ class VideoAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs, total = videos_ret.ok_value
-        data = VideoListOut(items=convert_videos(objs), total=total)
+        data = VideoListOut(total=total, items=convert_videos(objs))
         return 200, data
 
     @staticmethod

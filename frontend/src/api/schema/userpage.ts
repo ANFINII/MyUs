@@ -7,9 +7,9 @@ export interface UserpageOut {
   nickname: string
   email: string
   bio: string
-  joinedAt: Date
   followerCount: number
   followeeCount: number
+  joinedAt: Date
   isFollow: boolean
   subscribeChannelUlids: string[]
   channels: ChannelOut[]

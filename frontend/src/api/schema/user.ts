@@ -20,8 +20,8 @@ export interface SearchTagOut {
 }
 
 export interface UserOut {
-  avatar: string
   ulid: string
+  avatar: string
   nickname: string
   barColor: BarColor
   playerColor: PlayerColor
@@ -32,8 +32,8 @@ export interface UserOut {
 }
 
 export interface AuthorOut {
-  avatar: string
   ulid: string
+  avatar: string
   nickname: string
   followerCount: number
 }
@@ -45,6 +45,6 @@ export interface MediaUserOut {
 }
 
 export interface LikeOut {
-  isLike: boolean
   likeCount: number
+  isLike: boolean
 }

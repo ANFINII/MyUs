@@ -51,8 +51,8 @@ class CommentAPI:
             created_at=comment.created_at,
             updated_at=comment.updated_at,
             author=AuthorOut(
-                avatar=comment.author.avatar,
                 ulid=comment.author.ulid,
+                avatar=comment.author.avatar,
                 nickname=comment.author.nickname,
                 follower_count=comment.author.follower_count,
             ),

@@ -30,4 +30,4 @@ def convert_pictures(objs: list[PictureData], is_owner: bool = False) -> list[Pi
 
 
 def convert_picture_images(objs: list[PictureImageData]) -> list[PictureImageOut]:
-    return [PictureImageOut(path=x.image, url=create_picture_image_url(x.image), width=x.width, height=x.height, format=x.format) for x in objs]
+    return [PictureImageOut(path=x.image, url=create_picture_image_url(x.image), format=x.format, width=x.width, height=x.height) for x in objs]

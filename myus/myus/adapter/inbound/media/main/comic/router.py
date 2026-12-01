@@ -76,7 +76,7 @@ class ComicAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs, total = comics_ret.ok_value
-        return 200, ComicListOut(items=convert_comics(objs, is_owner=True), total=total)
+        return 200, ComicListOut(total=total, items=convert_comics(objs, is_owner=True))
 
     @staticmethod
     @router.get("/me/{ulid}", response={200: ComicOut, 400: ErrorOut, 500: ErrorOut})
@@ -120,7 +120,7 @@ class ComicAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs, total = comics_ret.ok_value
-        data = ComicListOut(items=convert_comics(objs), total=total)
+        data = ComicListOut(total=total, items=convert_comics(objs))
         return 200, data
 
     @staticmethod

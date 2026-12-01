@@ -1,31 +1,31 @@
 import { MediaType, NotificationObjectType, NotificationType } from 'utils/constants/enum'
 
 export interface NotificationUserOut {
-  avatar: string
   ulid: string
+  avatar: string
   nickname: string
 }
 
 export interface NotificationContentOut {
   id: number
   ulid: string
-  title: string
-  text: string
-  viewCount: number
   mediaType?: MediaType
   mediaUlid: string
   threadUlid: string
+  title: string
+  text: string
+  viewCount: number
 }
 
 export interface NotificationItemOut {
   ulid: string
-  sender: NotificationUserOut
-  receiver: NotificationUserOut
   typeNo: number
   typeName: NotificationType
   objectType: NotificationObjectType
-  contentObject: NotificationContentOut
   isConfirmed: boolean
+  sender: NotificationUserOut
+  receiver: NotificationUserOut
+  contentObject: NotificationContentOut
 }
 
 export interface NotificationOut {
