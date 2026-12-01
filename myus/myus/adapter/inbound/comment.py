@@ -5,9 +5,9 @@ from myus.usecase.comment.core import create_comment, delete_comment, update_com
 from myus.usecase.comment.dto import CommentCreateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
-from .auth import auth_check
+from .auth.auth import auth_check
+from .common.schema import ErrorOut, ErrorType, SuccessOut
 from .schema.comment import CommentCreateIn, CommentOut, CommentUpdateIn
-from .schema.common import ErrorOut, ErrorType, SuccessOut
 from .schema.user import AuthorOut
 
 

@@ -5,9 +5,9 @@ from myus.usecase.series.core import create_manage_series, get_series_list, get_
 from myus.usecase.series.dto import SeriesCreateDTO, SeriesDetailDTO, SeriesDTO, SeriesItemDTO, SeriesUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
-from .auth import auth_check
+from .auth.auth import auth_check
+from .common.schema import ErrorOut, ErrorType, SuccessOut
 from .media import convert_channel
-from .schema.common import ErrorOut, ErrorType, SuccessOut
 from .schema.series import SeriesCreateOut, SeriesDetailOut, SeriesCreateIn, SeriesItemOut, SeriesListOut, SeriesOut, SeriesUpdateIn
 
 
