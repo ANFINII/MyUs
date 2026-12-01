@@ -1,11 +1,15 @@
+from datetime import datetime, timezone
 from myus.domain.channel.data import ChannelData
 from myus.domain.media.chat.data import ChatData
+from myus.domain.payment.plan import PLAN_MAP
+from myus.domain.payment.provider.data import CancelResult
 from myus.domain.payment.subscription.data import SubscriptionData
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
 from myus.injectors.container import injector
-from myus.utils.common.result import FatalError, Result
+from myus.utils.common.result import FatalError, FindError, Result
 from myus.utils.enum.payment import ProductType, SubscriptionStatus
 from ..product.convert import get_product_data, get_purchase_ids_data
+from ..subscription.convert import cancel_subscription_data
 
 
 @Result.shield_exception()
@@ -23,6 +27,34 @@ def get_membership_subscription_data(user_id: int, product_code: str) -> Result[
     subscriptions = subscriptions_ret.ok_value
     active_subscriptions = [s for s in subscriptions if s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE)]
     return Result.ok(active_subscriptions[0] if len(active_subscriptions) > 0 else None)
+
+
+@Result.shield_exception()
+def cancel_memberships_data(user_id: int) -> Result[list[CancelResult], FindError]:
+    repo = injector.get(SubscriptionInterface)
+    ids_ret = repo.get_ids(SubscriptionFilterOption(customer_user_id=user_id), SubscriptionSortOption(), SubscriptionPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    subscriptions_ret = repo.bulk_get(ids)
+    if subscriptions_ret.is_err:
+        return Result.err(subscriptions_ret.err_value)
+
+    subscriptions = subscriptions_ret.ok_value
+    not_canceled_at = datetime.min.replace(tzinfo=timezone.utc)
+    memberships = [s for s in subscriptions if s.product_code not in PLAN_MAP and s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE) and s.canceled_at == not_canceled_at]
+
+    cancellations: list[CancelResult] = []
+    for subscription in memberships:
+        cancel_ret = cancel_subscription_data(user_id, subscription)
+        if cancel_ret.is_err:
+            return Result.err(cancel_ret.err_value)
+
+        cancellation = cancel_ret.ok_value
+        cancellations.append(cancellation)
+
+    return Result.ok(cancellations)
 
 
 @Result.shield_exception()
