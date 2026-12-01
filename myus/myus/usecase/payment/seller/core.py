@@ -104,7 +104,7 @@ def onboard_seller(user_id: int, locale: Locale) -> Result[SellerOnboardResult, 
 
     onboard = onboard_ret.ok_value
     if isinstance(onboard, SellerOnboardCreatedData) and seller is None:
-        save_ret = save_payment_seller_data(PaymentSellerData(id=0, user_id=user_id, provider=provider, external_id=onboard.external_id, is_enabled=False))
+        save_ret = save_payment_seller_data(PaymentSellerData(id=0, user_id=user_id, external_id=onboard.external_id, provider=provider, is_enabled=False))
         if save_ret.is_err:
             return Result.err(save_ret.err_value)
 

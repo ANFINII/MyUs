@@ -14,9 +14,9 @@ class BlogData:
     richtext: str
     paid_text: str
     image: str
-    is_promotion: bool
     view_count: int
     like_count: int
+    is_promotion: bool
     is_limited: bool
     is_published: bool
     published_at: datetime

@@ -7,8 +7,8 @@ from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric, Anal
 class AnalyticsCountData:
     id: int
     owner_id: int
-    object_id: int
     object_type: AnalyticsObjectType
+    object_id: int
     metric: AnalyticsMetric
     source: AnalyticsSource | None
     position: int
@@ -25,8 +25,8 @@ class AnalyticsDayTotalData:
 
 @dataclass(frozen=True, slots=True)
 class AnalyticsObjectTotalData:
-    object_id: int
     object_type: AnalyticsObjectType
+    object_id: int
     count: int
 
 

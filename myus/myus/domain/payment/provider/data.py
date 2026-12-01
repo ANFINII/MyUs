@@ -30,16 +30,16 @@ class CheckoutData:
     description: str
     price: MoneyData
     payment_type: PaymentType
+    locale: Locale
     customer: CustomerData
     redirect: RedirectUrlsData
     marketplace: MarketplaceData
-    locale: Locale
 
 
 @dataclass(frozen=True, slots=True)
 class CheckoutSessionData:
-    provider: PaymentProvider
     external_id: str
+    provider: PaymentProvider
     redirect_url: str
 
 

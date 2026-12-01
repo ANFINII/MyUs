@@ -59,10 +59,10 @@ class FakePayment(PaymentInterface):
 
 def provider_subscription(external_id: str, user_ulid: str, product_code: str, status: SubscriptionStatus) -> ProviderSubscriptionData:
     return ProviderSubscriptionData(
-        provider=PaymentProvider.STRIPE,
         external_id=external_id,
         customer_id="cus_test",
         user_ulid=user_ulid,
+        provider=PaymentProvider.STRIPE,
         product_code=product_code,
         status=status,
         price=MoneyData(amount=1200, currency=Currency.JPY),

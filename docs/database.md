@@ -156,6 +156,20 @@ published_at = models.DateTimeField(default=timezone.now)
 
 `ix_テーブル名_列の言葉` にし、30文字までにする。
 
+列の順は検索のしかたで決める。「等しい」で探す列を先にし、並べ替えや範囲で使う列を後ろにする。「等しい」で探す列どうしは、モデルの列の順にする。
+
+```python
+# よい例
+models.Index(fields=["type", "type_id", "ip_address"], name="ix_access_log_type_ip_address")
+models.Index(fields=["processed_at", "occurred_at"], name="ix_payment_event_processed")
+
+# だめな例
+models.Index(fields=["ip_address", "type", "type_id"], name="ix_access_log_ip_address_type")
+models.Index(fields=["occurred_at", "processed_at"], name="ix_payment_event_occurred")
+```
+
+名前は次のように付ける。
+
 - 列はフィールド名で書き、`_id`・`_at`・`_no`・`is_` を外す
 - `-created_at` も `-` を付けずに書く
 - 同じ言葉で始まる列は1つにまとめる

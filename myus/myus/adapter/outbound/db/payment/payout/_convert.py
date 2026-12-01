@@ -7,8 +7,8 @@ from myus.utils.enum.payment import PaymentProvider, PayoutStatus
 def convert_data(obj: PaymentPayout) -> PayoutData:
     return PayoutData(
         id=obj.id,
-        provider=PaymentProvider(obj.provider),
         external_id=obj.external_id,
+        provider=PaymentProvider(obj.provider),
         status=PayoutStatus(obj.status),
         currency=Currency(obj.currency),
         amount=obj.amount,

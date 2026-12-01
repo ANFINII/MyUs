@@ -393,8 +393,8 @@ def save_payout_data(event: PaymentEventData, payout: PayoutContentData) -> Resu
 
     data = PayoutData(
         id=ids[0] if len(ids) > 0 else 0,
-        provider=event.provider,
         external_id=event.external_id,
+        provider=event.provider,
         status=payout.status,
         currency=payout.currency,
         amount=payout.amount,

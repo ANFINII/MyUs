@@ -7,8 +7,8 @@ def convert_data(obj: PaymentSeller) -> PaymentSellerData:
     return PaymentSellerData(
         id=obj.id,
         user_id=obj.user_id,
-        provider=PaymentProvider(obj.provider),
         external_id=obj.external_id,
+        provider=PaymentProvider(obj.provider),
         is_enabled=obj.is_enabled,
     )
 

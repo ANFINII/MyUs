@@ -242,9 +242,9 @@ def project_subscription_data(state: SubscriptionState) -> Result[None, FatalErr
 
     new_progress = ProjectionProgressData(
         id=progress.id if progress is not None else 0,
-        projector=ProjectorName.SUBSCRIPTION,
         aggregate_type=SUBSCRIPTION_AGGREGATE_TYPE,
         aggregate_id=aggregate_id,
+        projector=ProjectorName.SUBSCRIPTION,
         last_applied_seq=state.seq,
     )
     progress_ret = repo.bulk_save([new_progress])

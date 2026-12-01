@@ -7,8 +7,8 @@ from myus.utils.enum.payment import PaymentProvider, PayoutStatus
 @dataclass(frozen=True, slots=True)
 class PayoutData:
     id: int
-    provider: PaymentProvider
     external_id: str
+    provider: PaymentProvider
     status: PayoutStatus
     currency: Currency
     amount: int

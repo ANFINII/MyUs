@@ -54,7 +54,7 @@ class AnalyticsCountRepository(AnalyticsCountInterface):
     def sum_by_object(self, filter: FilterOption, page: PageOption) -> Result[list[AnalyticsObjectTotalData], FatalError]:
         qs = self.queryset(filter).values("object_type", "object_id").annotate(total=Sum("count")).order_by("-total", "object_id")
         rows = qs[page.offset:page.offset + page.limit] if page.limit != 0 else qs[page.offset:]
-        return Result.ok([AnalyticsObjectTotalData(object_id=row["object_id"], object_type=AnalyticsObjectType(row["object_type"]), count=row["total"]) for row in rows])
+        return Result.ok([AnalyticsObjectTotalData(object_type=AnalyticsObjectType(row["object_type"]), object_id=row["object_id"], count=row["total"]) for row in rows])
 
     @Result.shield_exception()
     def sum_by_source(self, filter: FilterOption) -> Result[list[AnalyticsSourceTotalData], FatalError]:

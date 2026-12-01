@@ -69,8 +69,8 @@ def create_user_channel(user_id: int, input: ChannelDTO, avatar_file: UploadedFi
         avatar=avatar,
         name=input.name,
         description=input.description,
-        is_default=False,
         subscriber_count=0,
+        is_default=False,
         owner=ChannelOwnerData(id=user_id, ulid="", nickname="", avatar=""),
     )
 

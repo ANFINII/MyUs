@@ -29,16 +29,16 @@ from tests.fakes import FakePayment, provider_subscription
 def receive(event_type: WebhookEventType, external_id: str, event_id: str, content: PaymentEventContent, occurred_at: datetime | None = None) -> Result[bool, FatalError]:
     return receive_payment_event(PaymentEventData(
         id=0,
-        provider=PaymentProvider.STRIPE,
-        event_id=event_id,
         event_type=event_type,
+        event_id=event_id,
         external_id=external_id,
+        provider=PaymentProvider.STRIPE,
         payload="{}",
-        content=content,
         last_error="",
         attempts=0,
         occurred_at=occurred_at or datetime.now(timezone.utc),
         processed_at=datetime.min.replace(tzinfo=timezone.utc),
+        content=content,
     ))
 
 

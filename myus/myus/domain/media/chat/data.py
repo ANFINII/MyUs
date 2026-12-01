@@ -13,10 +13,10 @@ class ChatData:
     content: str
     view_count: int
     like_count: int
-    ends_on: date | None
-    sale_ends_on: date | None
     thread_count: int
     joined_count: int
+    ends_on: date | None
+    sale_ends_on: date | None
     is_limited: bool
     is_published: bool
     published_at: datetime

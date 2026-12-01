@@ -6,5 +6,5 @@ from myus.utils.enum.payment import PaymentProvider
 class PaymentCustomerData:
     id: int
     user_id: int
-    provider: PaymentProvider
     external_id: str
+    provider: PaymentProvider

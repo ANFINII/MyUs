@@ -6,7 +6,7 @@ from myus.utils.enum.access_log import AccessType
 @dataclass(frozen=True, slots=True)
 class AccessLogData:
     id: int
-    ip_address: str
     type: AccessType
     type_id: int
+    ip_address: str
     updated_at: datetime

@@ -10,8 +10,8 @@ def convert_data(obj: Channel) -> ChannelData:
         avatar=obj.avatar.name or "",
         name=obj.name,
         description=obj.description,
-        is_default=obj.is_default,
         subscriber_count=obj.subscriber_count,
+        is_default=obj.is_default,
         owner=ChannelOwnerData(
             id=obj.owner_id,
             ulid=obj.owner.ulid,

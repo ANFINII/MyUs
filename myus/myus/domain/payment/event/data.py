@@ -7,10 +7,10 @@ from ..data import MoneyData
 
 @dataclass(frozen=True, slots=True)
 class ProviderSubscriptionData:
-    provider: PaymentProvider
     external_id: str
     customer_id: str
     user_ulid: str
+    provider: PaymentProvider
     product_code: str
     status: SubscriptionStatus
     price: MoneyData
@@ -83,13 +83,13 @@ type PaymentEventContent = ProviderSubscriptionData | PaymentPaidContentData | P
 @dataclass(frozen=True, slots=True)
 class PaymentEventData:
     id: int
-    provider: PaymentProvider
-    event_id: str
     event_type: WebhookEventType
+    event_id: str
     external_id: str
+    provider: PaymentProvider
     payload: str
-    content: PaymentEventContent
     last_error: str
     attempts: int
     occurred_at: datetime
     processed_at: datetime
+    content: PaymentEventContent

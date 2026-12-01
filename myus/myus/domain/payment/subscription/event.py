@@ -10,8 +10,8 @@ SUBSCRIPTION_AGGREGATE_TYPE = "Subscription"
 
 @dataclass(frozen=True, slots=True)
 class SubscriptionOpened:
-    detail: SubscriptionDetail
     status: SubscriptionStatus
+    detail: SubscriptionDetail
 
 
 @dataclass(frozen=True, slots=True)

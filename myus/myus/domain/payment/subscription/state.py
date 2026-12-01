@@ -7,10 +7,10 @@ from ..data import MoneyData
 
 @dataclass(frozen=True, slots=True)
 class SubscriptionDetail:
-    provider: PaymentProvider
     external_id: str
     customer_id: str
     user_ulid: str
+    provider: PaymentProvider
     product_code: str
     price: MoneyData
     started_at: datetime
@@ -20,33 +20,33 @@ class SubscriptionDetail:
 
 @dataclass(frozen=True, slots=True)
 class IncompleteSubscription:
-    detail: SubscriptionDetail
     seq: int
     last_occurred_at: datetime
+    detail: SubscriptionDetail
 
 
 @dataclass(frozen=True, slots=True)
 class ActiveSubscription:
-    detail: SubscriptionDetail
+    cancellation_request_id: str
     seq: int
     last_occurred_at: datetime
-    cancellation_request_id: str
+    detail: SubscriptionDetail
 
 
 @dataclass(frozen=True, slots=True)
 class PastDueSubscription:
-    detail: SubscriptionDetail
+    cancellation_request_id: str
     seq: int
     last_occurred_at: datetime
-    cancellation_request_id: str
+    detail: SubscriptionDetail
 
 
 @dataclass(frozen=True, slots=True)
 class EndedSubscription:
-    detail: SubscriptionDetail
     status: SubscriptionStatus
     seq: int
     last_occurred_at: datetime
+    detail: SubscriptionDetail
 
 
 type SubscriptionState = IncompleteSubscription | ActiveSubscription | PastDueSubscription | EndedSubscription
