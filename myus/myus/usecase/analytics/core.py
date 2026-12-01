@@ -213,8 +213,8 @@ def get_analytics_works_data(owner_id: int, media_types: list[MediaType], counte
         media = media_map[key]
 
         works.append(AnalyticsWorkDTO(
-            ulid=media.ulid,
             media_type=media_type,
+            ulid=media.ulid,
             title=media.title,
             image=create_url(media_image(media)),
             period_view_count=total.count,

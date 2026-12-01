@@ -25,8 +25,8 @@ export interface AnalyticsEarningOut {
 }
 
 export interface AnalyticsWorkOut {
-  ulid: string
   mediaType: MediaType
+  ulid: string
   title: string
   image: string
   periodViewCount: number
