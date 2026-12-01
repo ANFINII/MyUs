@@ -80,7 +80,7 @@ def get_series(ulid: str) -> Result[SeriesDetailDTO, FindError]:
 
 
 @Result.shield_exception()
-def get_manage_series_list(user_id: int, channel_ulid: str) -> Result[list[SeriesDTO], FindError]:
+def get_series_list_me(user_id: int, channel_ulid: str) -> Result[list[SeriesDTO], FindError]:
     channel_ret = get_channel_data(channel_ulid)
     if channel_ret.is_err:
         return Result.err(channel_ret.err_value)
@@ -99,7 +99,7 @@ def get_manage_series_list(user_id: int, channel_ulid: str) -> Result[list[Serie
 
 
 @Result.shield_exception()
-def create_manage_series(user_id: int, input: SeriesCreateDTO) -> Result[str, AccessError]:
+def create_series(user_id: int, input: SeriesCreateDTO) -> Result[str, AccessError]:
     plan_ret = check_series_plan_data(user_id)
     if plan_ret.is_err:
         return Result.err(plan_ret.err_value)
@@ -133,7 +133,7 @@ def create_manage_series(user_id: int, input: SeriesCreateDTO) -> Result[str, Ac
 
 
 @Result.shield_exception()
-def get_manage_series(user_id: int, ulid: str) -> Result[SeriesDetailDTO, AccessError]:
+def get_series_me(user_id: int, ulid: str) -> Result[SeriesDetailDTO, AccessError]:
     own_ret = get_own_series_data(user_id, ulid, "error.mediaNotFound")
     if own_ret.is_err:
         return Result.err(own_ret.err_value)
@@ -165,7 +165,7 @@ def get_manage_series(user_id: int, ulid: str) -> Result[SeriesDetailDTO, Access
 
 
 @Result.shield_exception()
-def update_manage_series(user_id: int, ulid: str, input: SeriesUpdateDTO) -> Result[None, AccessError]:
+def update_series(user_id: int, ulid: str, input: SeriesUpdateDTO) -> Result[None, AccessError]:
     plan_ret = check_series_plan_data(user_id)
     if plan_ret.is_err:
         return Result.err(plan_ret.err_value)
@@ -209,7 +209,7 @@ def update_manage_series(user_id: int, ulid: str, input: SeriesUpdateDTO) -> Res
 
 
 @Result.shield_exception()
-def delete_manage_series(user_id: int, ulid: str) -> Result[None, AccessError]:
+def delete_series(user_id: int, ulid: str) -> Result[None, AccessError]:
     own_ret = get_own_series_data(user_id, ulid, "error.deleteFailed")
     if own_ret.is_err:
         return Result.err(own_ret.err_value)

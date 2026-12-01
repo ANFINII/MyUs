@@ -19,9 +19,9 @@ import {
   apiSearchTag,
   apiUser,
   apiUserpage,
-  apiUserpageRead,
+  apiUserpageView,
   apiUserpageMedia,
-  apiUserpageAd,
+  apiUserpageAdvertise,
 } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
@@ -33,16 +33,16 @@ export const getUserpage = async (ulid: string): Promise<ApiOut<UserpageOut>> =>
   return await apiOut(apiClient('json').get(apiUserpage(ulid)))
 }
 
-export const postUserpageRead = async (ulid: string): Promise<ApiOut<void>> => {
-  return await apiOut(apiClient('json').post(apiUserpageRead(ulid)))
+export const postUserpageView = async (ulid: string): Promise<ApiOut<void>> => {
+  return await apiOut(apiClient('json').post(apiUserpageView(ulid)))
 }
 
 export const getUserpageMedia = async (ulid: string, channelUlid: string, params: SearchParams): Promise<ApiOut<UserpageMediaOut>> => {
   return await apiOut(apiClient('json').get(apiUserpageMedia(ulid, channelUlid), { params }))
 }
 
-export const getUserpageAds = async (ulid: string, params: SearchParams): Promise<ApiOut<AdvertiseListOut>> => {
-  return await apiOut(apiClient('json').get(apiUserpageAd(ulid), { params }))
+export const getUserpageAdvertises = async (ulid: string, params: SearchParams): Promise<ApiOut<AdvertiseListOut>> => {
+  return await apiOut(apiClient('json').get(apiUserpageAdvertise(ulid), { params }))
 }
 
 export const getSearchTag = async (): Promise<ApiOut<SearchTagOut[]>> => {

@@ -248,7 +248,7 @@ def is_joinable_chat(user_id: int | None, ulid: str) -> Result[bool, FatalError]
 
 
 @Result.shield_exception()
-def get_manage_chats(user_id: int, search: str, channel_ulid: str = "", limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[ChatData], int], FatalError]:
+def get_chats_me(user_id: int, search: str, channel_ulid: str = "", limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[ChatData], int], FatalError]:
     repo = injector.get(ChatInterface)
     filter = FilterOption(search=search, owner_id=user_id, channel_ulid=channel_ulid)
     count_ret = repo.count(filter)
@@ -270,7 +270,7 @@ def get_manage_chats(user_id: int, search: str, channel_ulid: str = "", limit: i
 
 
 @Result.shield_exception()
-def get_manage_chat(user_id: int, ulid: str) -> Result[tuple[ChatData, ProductData | None], FindError]:
+def get_chat_me(user_id: int, ulid: str) -> Result[tuple[ChatData, ProductData | None], FindError]:
     repo = injector.get(ChatInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid, owner_id=user_id), SortOption(), PageOption())
     if ids_ret.is_err:
@@ -296,7 +296,7 @@ def get_manage_chat(user_id: int, ulid: str) -> Result[tuple[ChatData, ProductDa
 
 
 @Result.shield_exception()
-def update_manage_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[None, WriteError]:
+def update_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[None, WriteError]:
     repo = injector.get(ChatInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid), SortOption(), PageOption())
     if ids_ret.is_err:
@@ -412,7 +412,7 @@ def update_manage_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[
 
 
 @Result.shield_exception()
-def delete_manage_chat(user_id: int, ulids: list[str]) -> Result[None, InputError]:
+def delete_chats(user_id: int, ulids: list[str]) -> Result[None, InputError]:
     repo = injector.get(ChatInterface)
     ids_ret = repo.get_ids(FilterOption(ulids=ulids, owner_id=user_id), SortOption(), PageOption(limit=len(ulids)))
     if ids_ret.is_err:

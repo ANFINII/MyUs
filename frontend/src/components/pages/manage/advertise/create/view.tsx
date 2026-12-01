@@ -2,7 +2,7 @@ import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { AdvertiseCreateIn, AdvertiseListOut, AdvertisePriceOut } from 'types/internal/advertise'
-import { postAdCreate } from 'api/internal/advertise'
+import { postAdvertiseCreate } from 'api/internal/advertise'
 import { getPaymentAdPrice, postPaymentAdCheckout } from 'api/internal/payment'
 import { AdFormat, AdType, FetchError, Region } from 'utils/constants/enum'
 import { AD_LIMIT, AD_PRICE_PARAMS, AD_WEEKS, adFormat, isAdVideoLong } from 'utils/functions/advertise'
@@ -99,7 +99,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
       return
     }
     handleLoading(true)
-    const ret = await postAdCreate({ ...values, endsOn: isAll ? undefined : endsOn })
+    const ret = await postAdvertiseCreate({ ...values, endsOn: isAll ? undefined : endsOn })
     if (ret.isErr()) {
       handleLoading(false)
       handleToast(errorMessage(ret.error, FetchError.Post), true)

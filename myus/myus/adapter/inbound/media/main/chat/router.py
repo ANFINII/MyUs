@@ -2,7 +2,7 @@ from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
 from myus.domain.media.common import MEDIA_PAGE_SIZE
-from myus.usecase.media.main.chat.core import get_manage_chats, get_manage_chat, update_manage_chat, delete_manage_chat, create_chat, get_chats, get_chat_detail
+from myus.usecase.media.main.chat.core import get_chats_me, get_chat_me, update_chat, delete_chats, create_chat, get_chats, get_chat_detail
 from myus.usecase.media.main.chat.dto import ChatCreateDTO, ChatUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
@@ -37,7 +37,7 @@ class ChatAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        chats_ret = get_manage_chats(user_id, search, channel, limit, offset)
+        chats_ret = get_chats_me(user_id, search, channel, limit, offset)
         if chats_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -57,7 +57,7 @@ class ChatAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        chat_ret = get_manage_chat(user_id, ulid)
+        chat_ret = get_chat_me(user_id, ulid)
         if chat_ret.is_err:
             message = chat_ret.err_value.message
             match chat_ret.err_value:
@@ -200,7 +200,7 @@ class ChatAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = ChatUpdateDTO(**input.model_dump())
-        update_ret = update_manage_chat(user_id, ulid, dto)
+        update_ret = update_chat(user_id, ulid, dto)
         if update_ret.is_err:
             message = update_ret.err_value.message
             match update_ret.err_value:
@@ -230,7 +230,7 @@ class ChatAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        delete_ret = delete_manage_chat(user_id, input.ulids)
+        delete_ret = delete_chats(user_id, input.ulids)
         if delete_ret.is_err:
             message = delete_ret.err_value.message
             match delete_ret.err_value:

@@ -1,10 +1,10 @@
 from ninja import NinjaAPI
-from .advertise.router import AdvertiseAPI, ManageAdvertiseAPI
+from .advertise.router import AdvertiseAPI
 from .analytics.router import AnalyticsAPI
 from .auth.router import AuthAPI
 from .channel.router import ChannelAPI
 from .media.collection.playlist.router import PlaylistAPI
-from .media.collection.series.router import ManageSeriesAPI, SeriesAPI
+from .media.collection.series.router import SeriesAPI
 from .media.collection.watch_later.router import WatchLaterAPI
 from .media.interaction.comment.router import CommentAPI
 from .media.interaction.message.router import MessageAPI
@@ -31,7 +31,6 @@ api.add_router("/user", UserAPI().router, tags=["user"])
 api.add_router("/user", UserpageAPI().router, tags=["user"])
 api.add_router("/channel", ChannelAPI().router, tags=["Channel"])
 api.add_router("/payment", PaymentAPI().router, tags=["Payment"])
-api.add_router("/advertise/manage", ManageAdvertiseAPI().router, tags=["Advertise Manage"])
 api.add_router("/advertise", AdvertiseAPI().router, tags=["Advertise"])
 api.add_router("/analytics", AnalyticsAPI().router, tags=["Analytics"])
 
@@ -57,7 +56,6 @@ api.add_router("/media/metadata/relation", RelationAPI().router, tags=["Media Me
 api.add_router("/media/interaction/comment", CommentAPI().router, tags=["Media Interaction Comment"])
 api.add_router("/media/interaction/message", MessageAPI().router, tags=["Media Interaction Message"])
 
-api.add_router("/media/collection/series/manage", ManageSeriesAPI().router, tags=["Media Collection Series Manage"])
 api.add_router("/media/collection/series", SeriesAPI().router, tags=["Media Collection Series"])
 api.add_router("/media/collection/playlist", PlaylistAPI().router, tags=["Media Collection Playlist"])
 api.add_router("/media/collection/watch-later", WatchLaterAPI().router, tags=["Media Collection Watch Later"])

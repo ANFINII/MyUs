@@ -2,7 +2,7 @@ from typing import assert_never
 from ninja import File, Form, Router, UploadedFile
 from django.http import HttpRequest
 from myus.domain.media.common import MEDIA_PAGE_SIZE
-from myus.usecase.media.main.comic.core import get_manage_comics, get_manage_comic, update_manage_comic, delete_manage_comic, create_comic, get_comics, get_comic_detail
+from myus.usecase.media.main.comic.core import get_comics_me, get_comic_me, update_comic, delete_comics, create_comic, get_comics, get_comic_detail
 from myus.usecase.media.main.comic.dto import ComicCreateDTO, ComicUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
@@ -37,7 +37,7 @@ class ComicAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        comics_ret = get_manage_comics(user_id, search, channel, limit, offset)
+        comics_ret = get_comics_me(user_id, search, channel, limit, offset)
         if comics_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -57,7 +57,7 @@ class ComicAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        comic_ret = get_manage_comic(user_id, ulid)
+        comic_ret = get_comic_me(user_id, ulid)
         if comic_ret.is_err:
             message = comic_ret.err_value.message
             match comic_ret.err_value:
@@ -198,7 +198,7 @@ class ComicAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = ComicUpdateDTO(**input.model_dump())
-        update_ret = update_manage_comic(user_id, ulid, dto, image, new_pages or [])
+        update_ret = update_comic(user_id, ulid, dto, image, new_pages or [])
         if update_ret.is_err:
             message = update_ret.err_value.message
             match update_ret.err_value:
@@ -228,7 +228,7 @@ class ComicAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        delete_ret = delete_manage_comic(user_id, input.ulids)
+        delete_ret = delete_comics(user_id, input.ulids)
         if delete_ret.is_err:
             message = delete_ret.err_value.message
             match delete_ret.err_value:

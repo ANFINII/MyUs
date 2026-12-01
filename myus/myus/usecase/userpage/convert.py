@@ -6,7 +6,7 @@ from ..analytics.convert import save_analytics_count_data
 
 
 @Result.shield_exception()
-def save_userpage_read_data(user_id: int, ip_address: str) -> Result[None, FatalError]:
+def save_userpage_view_data(user_id: int, ip_address: str) -> Result[None, FatalError]:
     access_ret = save_access_data(ip_address, AccessType.USER, user_id)
     if access_ret.is_err:
         return Result.err(access_ret.err_value)

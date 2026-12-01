@@ -23,12 +23,12 @@ def save_view_count_data(ad_id: int, view_count: int, ip_address: str) -> Result
     if not is_accessed:
         return Result.ok(view_count)
 
-    read_ret = repo.save_view_count(ad_id)
-    if read_ret.is_err:
-        return Result.err(read_ret.err_value)
+    view_count_ret = repo.save_view_count(ad_id)
+    if view_count_ret.is_err:
+        return Result.err(view_count_ret.err_value)
 
-    new_read = read_ret.ok_value
-    return Result.ok(new_read)
+    new_view_count = view_count_ret.ok_value
+    return Result.ok(new_view_count)
 
 
 def is_active(ad: AdvertiseData, today: date) -> bool:

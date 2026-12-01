@@ -226,7 +226,7 @@ def get_comic_detail(user_id: int | None, ulid: str, is_published: bool = True) 
 
 
 @Result.shield_exception()
-def get_manage_comics(user_id: int, search: str, channel_ulid: str = "", limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[ComicData], int], FatalError]:
+def get_comics_me(user_id: int, search: str, channel_ulid: str = "", limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[ComicData], int], FatalError]:
     repo = injector.get(ComicInterface)
     filter = FilterOption(search=search, owner_id=user_id, channel_ulid=channel_ulid)
     count_ret = repo.count(filter)
@@ -250,7 +250,7 @@ def get_manage_comics(user_id: int, search: str, channel_ulid: str = "", limit: 
 
 
 @Result.shield_exception()
-def get_manage_comic(user_id: int, ulid: str) -> Result[tuple[ComicData, ProductData | None], FindError]:
+def get_comic_me(user_id: int, ulid: str) -> Result[tuple[ComicData, ProductData | None], FindError]:
     repo = injector.get(ComicInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid, owner_id=user_id), SortOption(), PageOption())
     if ids_ret.is_err:
@@ -277,7 +277,7 @@ def get_manage_comic(user_id: int, ulid: str) -> Result[tuple[ComicData, Product
 
 
 @Result.shield_exception()
-def update_manage_comic(user_id: int, ulid: str, input: ComicUpdateDTO, image: UploadedFile | None, new_pages: list[UploadedFile]) -> Result[None, WriteError]:
+def update_comic(user_id: int, ulid: str, input: ComicUpdateDTO, image: UploadedFile | None, new_pages: list[UploadedFile]) -> Result[None, WriteError]:
     upload_ret = validate_uploads([(image, ImageUpload.COMIC), *[(p, ImageUpload.COMIC_PAGE) for p in new_pages]])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
@@ -376,7 +376,7 @@ def update_manage_comic(user_id: int, ulid: str, input: ComicUpdateDTO, image: U
 
 
 @Result.shield_exception()
-def delete_manage_comic(user_id: int, ulids: list[str]) -> Result[None, InputError]:
+def delete_comics(user_id: int, ulids: list[str]) -> Result[None, InputError]:
     repo = injector.get(ComicInterface)
     ids_ret = repo.get_ids(FilterOption(ulids=ulids, owner_id=user_id), SortOption(), PageOption(limit=len(ulids)))
     if ids_ret.is_err:

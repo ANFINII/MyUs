@@ -143,6 +143,6 @@ class PaymentEvent(models.Model):
 - 定義: 汎用のもの → 一覧 → 詳細。`lib/query/options.ts` などでは `user` を先頭に置く
 - 変換の関数: `convert` 系 → `marshal` 系 → それ以外
 - Interface と Repository のメソッド: `get_ids` → `bulk_get` → `bulk_save` → `bulk_delete` → 判定の `is_liked` など → `count` → 加算の `save_view_count` など
-- 作品の API の class のメソッド: `list_me` → `get_me` → `list` → `get` → `create` → `update` → `delete` → そのメディアだけの操作。無いものは飛ばす。そのメディアだけの操作は、流れのあるものを起きる順の `upload` → `upload_part` → `upload_complete` にし、下のリソースを同じ順の `get_hires` → `update_hires` → `delete_hires` にする
+- 作品・シリーズ・広告の API の class のメソッド: `list_me` → `get_me` → `list` → `get` → `create` → `update` → `delete` → その API だけの操作。無いものは飛ばす。その API だけの操作は、流れのあるものを起きる順の `upload` → `upload_part` → `upload_complete` にし、下のリソースを同じ順の `get_hires` → `update_hires` → `delete_hires` にする
 - import: [backend.md](backend.md) の「インポート」と [frontend.md](frontend.md) の「インポート順序」に従う
 - FE の hooks と useState: [frontend.md](frontend.md) の「hooks の並び」「hooks の前後の変数」「useState」に従う

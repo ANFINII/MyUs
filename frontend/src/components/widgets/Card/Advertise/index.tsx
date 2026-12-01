@@ -1,5 +1,5 @@
 import { AdvertiseOut } from 'types/internal/advertise'
-import { postAdRead } from 'api/internal/advertise'
+import { postAdvertiseView } from 'api/internal/advertise'
 import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
 import { isHttpsUrl } from 'utils/functions/validation'
@@ -19,12 +19,12 @@ export default function AdvertiseCard(props: Props): React.JSX.Element {
   const { item, name = '', label = '' } = props
   const { ulid, url, title, image, video, viewCount } = item
 
-  const handleRead = () => postAdRead(ulid)
+  const handleView = () => postAdvertiseView(ulid)
 
   return (
     <article className={cx(style.card, label !== '' && style.framed)}>
       {label !== '' && <span className={style.label}>{label}</span>}
-      <a href={isHttpsUrl(url) ? url : undefined} target="_blank" rel="noopener noreferrer" className={style.link} onClick={handleRead}>
+      <a href={isHttpsUrl(url) ? url : undefined} target="_blank" rel="noopener noreferrer" className={style.link} onClick={handleView}>
         <HStack gap="4">
           {video ? (
             <video src={video} poster={image} width="192" height="108" preload="metadata" muted className={style.thumbnail} />

@@ -1,39 +1,39 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { AdvertiseCreateIn, AdvertiseUpdateIn, AdvertiseOut, AdvertiseListOut, AdvertiseSearchParams } from 'types/internal/advertise'
+import { AdvertiseCreateIn, AdvertiseUpdateIn, AdvertiseOut, AdvertiseListOut, AdvertiseViewOut, AdvertiseSearchParams } from 'types/internal/advertise'
 import { ErrorOut } from 'types/internal/common'
 import { MediaCreateOut } from 'types/internal/media/output'
-import { apiAdGlobal, apiAdRead, apiAdUser, apiManageAds, apiManageAd } from 'api/uri'
+import { apiAdvertisesMe, apiAdvertiseMe, apiAdvertises, apiAdvertise, apiAdvertiseGlobal, apiAdvertiseUser, apiAdvertiseView } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
-export const getGlobalAds = async (isVideo: boolean): Promise<ApiOut<AdvertiseListOut>> => {
-  return await apiOut(apiClient('json').get(apiAdGlobal, { params: camelSnake({ isVideo }) }))
+export const getAdvertisesMe = async (params: AdvertiseSearchParams): Promise<ApiOut<AdvertiseListOut>> => {
+  return await apiOut(apiClient('json').get(apiAdvertisesMe, { params }))
 }
 
-export const getUserAds = async (userUlid: string): Promise<ApiOut<AdvertiseListOut>> => {
-  return await apiOut(apiClient('json').get(apiAdUser(userUlid)))
+export const getAdvertiseMe = async (ulid: string): Promise<ApiOut<AdvertiseOut>> => {
+  return await apiOut(apiClient('json').get(apiAdvertiseMe(ulid)))
 }
 
-export const postAdRead = async (ulid: string): Promise<ApiOut<{ viewCount: number }>> => {
-  return await apiOut(apiClient('json').post(apiAdRead(ulid)))
+export const postAdvertiseCreate = async (request: AdvertiseCreateIn): Promise<ApiOut<MediaCreateOut>> => {
+  return await apiOut(apiClient('form').post(apiAdvertises, camelSnake({ ...request, endsOn: request.endsOn ?? null })))
 }
 
-export const getManageAds = async (params: AdvertiseSearchParams): Promise<ApiOut<AdvertiseListOut>> => {
-  return await apiOut(apiClient('json').get(apiManageAds, { params }))
+export const putAdvertise = async (ulid: string, request: AdvertiseUpdateIn): Promise<ApiOut<ErrorOut>> => {
+  return await apiOut(apiClient('form').put(apiAdvertise(ulid), camelSnake({ ...request, endsOn: request.endsOn ?? null })))
 }
 
-export const getManageAd = async (ulid: string): Promise<ApiOut<AdvertiseOut>> => {
-  return await apiOut(apiClient('json').get(apiManageAd(ulid)))
+export const deleteAdvertises = async (ulids: string[]): Promise<ApiOut<ErrorOut>> => {
+  return await apiOut(apiClient('json').delete(apiAdvertises, { data: { ulids } }))
 }
 
-export const postAdCreate = async (request: AdvertiseCreateIn): Promise<ApiOut<MediaCreateOut>> => {
-  return await apiOut(apiClient('form').post(apiManageAds, camelSnake({ ...request, endsOn: request.endsOn ?? null })))
+export const postAdvertiseView = async (ulid: string): Promise<ApiOut<AdvertiseViewOut>> => {
+  return await apiOut(apiClient('json').post(apiAdvertiseView(ulid)))
 }
 
-export const putManageAd = async (ulid: string, request: AdvertiseUpdateIn): Promise<ApiOut<ErrorOut>> => {
-  return await apiOut(apiClient('form').put(apiManageAd(ulid), camelSnake({ ...request, endsOn: request.endsOn ?? null })))
+export const getUserAdvertises = async (userUlid: string): Promise<ApiOut<AdvertiseListOut>> => {
+  return await apiOut(apiClient('json').get(apiAdvertiseUser(userUlid)))
 }
 
-export const deleteManageAds = async (ulids: string[]): Promise<ApiOut<ErrorOut>> => {
-  return await apiOut(apiClient('json').delete(apiManageAds, { data: { ulids } }))
+export const getGlobalAdvertises = async (isVideo: boolean): Promise<ApiOut<AdvertiseListOut>> => {
+  return await apiOut(apiClient('json').get(apiAdvertiseGlobal, { params: camelSnake({ isVideo }) }))
 }

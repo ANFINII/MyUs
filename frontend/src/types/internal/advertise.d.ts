@@ -54,6 +54,10 @@ export interface AdvertiseListOut {
   items: AdvertiseOut[]
 }
 
+export interface AdvertiseViewOut {
+  viewCount: number
+}
+
 export interface AdvertiseSearchParams {
   search?: string
   limit?: number

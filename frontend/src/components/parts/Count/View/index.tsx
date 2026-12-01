@@ -1,12 +1,12 @@
 import { formatCount } from 'utils/functions/media/common'
 import IconCaret from 'components/parts/Icon/Caret'
-import style from './Read.module.scss'
+import style from './View.module.scss'
 
 interface Props {
   viewCount?: number
 }
 
-export default function CountRead(props: Props): React.JSX.Element {
+export default function CountView(props: Props): React.JSX.Element {
   const { viewCount } = props
 
   return (

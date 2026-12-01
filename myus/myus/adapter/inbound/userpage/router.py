@@ -4,7 +4,7 @@ from django.http import HttpRequest
 from myus.usecase.channel.core import get_channel_data, get_user_channels
 from myus.usecase.subscribe.core import get_subscribe_channels
 from myus.usecase.user.core import get_user_data
-from myus.usecase.userpage.core import get_userpage_ads, get_userpage_media, increment_userpage_read, is_followed
+from myus.usecase.userpage.core import get_userpage_ads, get_userpage_media, increment_userpage_view, is_followed
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError
 from myus.utils.functions.common import create_url, get_client_ip
@@ -93,11 +93,11 @@ class UserpageAPI:
         return 200, data
 
     @staticmethod
-    @router.post("/userpage/{ulid}/read", response={200: None, 400: ErrorOut, 500: ErrorOut})
-    def read_userpage(request: HttpRequest, ulid: str):
+    @router.post("/userpage/{ulid}/view", response={200: None, 400: ErrorOut, 500: ErrorOut})
+    def post_userpage_view(request: HttpRequest, ulid: str):
         log.info("request", ulid=ulid)
 
-        ret = increment_userpage_read(ulid, get_client_ip(request))
+        ret = increment_userpage_view(ulid, get_client_ip(request))
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:

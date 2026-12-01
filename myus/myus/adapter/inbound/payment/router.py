@@ -3,7 +3,7 @@ from typing import assert_never
 from ninja import Query, Router
 from django.http import HttpRequest
 from myus.domain.payment.provider.data import CancelFailedData, CancelSuccessData, CheckoutCreatedData, CheckoutFailedData, PaymentMethodSessionCreatedData, PaymentMethodSessionFailedData, PlanChangeFailedData, PlanChangeSuccessData, RefundFailedData, RefundSuccessData, RevokeFailedData, RevokeSuccessData, SellerOnboardCreatedData, SellerOnboardFailedData, WebhookVerifiedData, WebhookVerifyFailedData
-from myus.usecase.advertise.core import get_manage_ad_price
+from myus.usecase.advertise.core import get_ad_price
 from myus.usecase.payment.advertise.core import create_ad_checkout, cancel_ad
 from myus.usecase.payment.event.core import verify_webhook, receive_payment_event
 from myus.usecase.payment.membership.core import get_membership, save_membership, delete_membership, create_membership_checkout, cancel_membership
@@ -432,7 +432,7 @@ class PaymentAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        price_ret = get_manage_ad_price(user_id, weeks, format, regions)
+        price_ret = get_ad_price(user_id, weeks, format, regions)
         if price_ret.is_err:
             message = price_ret.err_value.message
             match price_ret.err_value:

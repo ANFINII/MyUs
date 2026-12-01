@@ -112,11 +112,11 @@ def save_view_count_data(media_type: MediaType, media_id: int, view_count: int, 
     if not is_accessed:
         return Result.ok(view_count)
 
-    read_ret = repo.save_view_count(media_id)
-    if read_ret.is_err:
-        return Result.err(read_ret.err_value)
+    view_count_ret = repo.save_view_count(media_id)
+    if view_count_ret.is_err:
+        return Result.err(view_count_ret.err_value)
 
-    new_read = read_ret.ok_value
+    new_view_count = view_count_ret.ok_value
     view_ret = save_view_log_data(media_type, category_ulid, region)
     if view_ret.is_err:
         return Result.err(view_ret.err_value)
@@ -125,12 +125,12 @@ def save_view_count_data(media_type: MediaType, media_id: int, view_count: int, 
     if count_ret.is_err:
         return Result.err(count_ret.err_value)
 
-    if new_read in VIEWS_THRESHOLDS:
+    if new_view_count in VIEWS_THRESHOLDS:
         notification_ret = create_views_notification_data(owner_id, NotificationObjectType(media_type.value), media_id)
         if notification_ret.is_err:
             return Result.err(notification_ret.err_value)
 
-    return Result.ok(new_read)
+    return Result.ok(new_view_count)
 
 
 @Result.shield_exception()
