@@ -1,6 +1,6 @@
 from datetime import datetime
 from pydantic import BaseModel
-from ...schema import AudioOut
+from ...main.audio.schema import AudioOut
 from ....user.schema import AuthorOut
 
 

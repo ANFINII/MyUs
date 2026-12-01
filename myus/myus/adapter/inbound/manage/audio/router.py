@@ -8,8 +8,9 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from ...auth.router import auth_check
 from ...common.schema import ErrorOut, ErrorType, Limit, Offset, SuccessOut
-from ...media.convert import convert_audios, convert_hires
-from ...media.schema import BulkDeleteIn, AudioUpdateIn, HiresIn, AudioOut, AudioListOut
+from ...media.main.audio.convert import convert_audios, convert_hires
+from ...media.main.audio.schema import AudioUpdateIn, HiresIn, AudioOut, AudioListOut
+from ...media.main.schema import BulkDeleteIn
 from ...payment.convert import convert_product
 
 
