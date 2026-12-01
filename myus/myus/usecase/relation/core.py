@@ -100,30 +100,7 @@ def get_relation_children(user_id: int | None, media_type: MediaType, ulid: str)
 
 
 @Result.shield_exception()
-def get_manage_relation(user_id: int, media_type: MediaType, ulid: str) -> Result[list[RelationItemDTO], AccessError]:
-    media_ret = get_relation_media_data(media_type, ulid, None)
-    if media_ret.is_err:
-        return Result.err(media_ret.err_value)
-
-    media = media_ret.ok_value
-    if media is None:
-        log.info("not found", media_type=media_type, ulid=ulid)
-        return Result.err(NotFoundError("error.mediaNotFound"))
-
-    if media.channel.owner.id != user_id:
-        log.warning("owner mismatch", media_type=media_type, ulid=ulid, user_id=user_id)
-        return Result.err(ForbiddenError("error.mediaNotFound"))
-
-    parents_ret = get_parents_data(media_type, media.id)
-    if parents_ret.is_err:
-        return Result.err(parents_ret.err_value)
-
-    parents = parents_ret.ok_value
-    return Result.ok(parents)
-
-
-@Result.shield_exception()
-def update_manage_relation(user_id: int, media_type: MediaType, ulid: str, parents: list[RelationParentDTO]) -> Result[None, WriteError]:
+def update_relation(user_id: int, media_type: MediaType, ulid: str, parents: list[RelationParentDTO]) -> Result[None, WriteError]:
     media_ret = get_relation_media_data(media_type, ulid, None)
     if media_ret.is_err:
         return Result.err(media_ret.err_value)
@@ -196,7 +173,7 @@ def update_manage_relation(user_id: int, media_type: MediaType, ulid: str, paren
 
 
 @Result.shield_exception()
-def delete_manage_relation(user_id: int, media_type: MediaType, ulid: str, child_type: MediaType, child_ulid: str) -> Result[None, AccessError]:
+def delete_relation(user_id: int, media_type: MediaType, ulid: str, child_type: MediaType, child_ulid: str) -> Result[None, AccessError]:
     media_ret = get_relation_media_data(media_type, ulid, None)
     if media_ret.is_err:
         return Result.err(media_ret.err_value)

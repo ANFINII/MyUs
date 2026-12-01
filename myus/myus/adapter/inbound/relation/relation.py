@@ -1,13 +1,13 @@
 from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
-from myus.usecase.relation.core import get_media_relation, get_relation_children, get_manage_relation, update_manage_relation, delete_manage_relation
+from myus.usecase.relation.core import get_media_relation, get_relation_children, update_relation, delete_relation
 from myus.usecase.relation.dto import RelationParentDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.media import MediaType
 from .convert import convert_relation_items
-from .schema import RelationOut, RelationChildrenOut, RelationIn, RelationItemOut, RelationParentsOut
+from .schema import RelationOut, RelationChildrenOut, RelationIn, RelationItemOut
 from ..auth.auth import auth_check
 from ..common.schema import ErrorOut, ErrorType, SuccessOut
 from ..media.convert import convert_videos, convert_audios, convert_blogs, convert_comics, convert_pictures, convert_chats
@@ -75,41 +75,6 @@ class RelationAPI:
 
         return 200, data
 
-
-class ManageRelationAPI:
-    """ManageRelationAPI"""
-
-    router = Router()
-
-    @staticmethod
-    @router.get("/{media_type}/{ulid}", response={200: RelationParentsOut, 400: ErrorOut, 500: ErrorOut})
-    def get(request: HttpRequest, media_type: MediaType, ulid: str):
-        log.info("request", media_type=media_type, ulid=ulid)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        ret = get_manage_relation(user_id, media_type, ulid)
-        if ret.is_err:
-            message = ret.err_value.message
-            match ret.err_value:
-                case ForbiddenError():
-                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ret.err_value)
-
-        objs = ret.ok_value
-        return 200, RelationParentsOut(items=convert_relation_items(objs))
-
     @staticmethod
     @router.put("/{media_type}/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
     def update(request: HttpRequest, media_type: MediaType, ulid: str, input: RelationIn):
@@ -124,7 +89,7 @@ class ManageRelationAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         parents = [RelationParentDTO(media_type=p.media_type, ulid=p.ulid) for p in input.parents]
-        ret = update_manage_relation(user_id, media_type, ulid, parents)
+        ret = update_relation(user_id, media_type, ulid, parents)
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:
@@ -154,7 +119,7 @@ class ManageRelationAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        ret = delete_manage_relation(user_id, media_type, ulid, child_type, child_ulid)
+        ret = delete_relation(user_id, media_type, ulid, child_type, child_ulid)
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:

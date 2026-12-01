@@ -4,7 +4,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { RelationChildrenOut, RelationItemOut } from 'types/internal/relation'
-import { deleteManageRelationChild } from 'api/internal/manage/relation'
+import { deleteRelationChild } from 'api/internal/relation'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
 import { relationItems } from 'utils/functions/media/common'
@@ -35,7 +35,7 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
   const handleRemove = () => setIsRemove(!isRemove)
 
   const handleDelete = (item: RelationItemOut) => async () => {
-    const ret = await deleteManageRelationChild(parent.mediaType, parent.ulid, item.mediaType, item.ulid)
+    const ret = await deleteRelationChild(parent.mediaType, parent.ulid, item.mediaType, item.ulid)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Delete), true)
       return

@@ -20,10 +20,6 @@ class RelationItemOut(BaseModel):
     title: str
 
 
-class RelationParentsOut(BaseModel):
-    items: list[RelationItemOut]
-
-
 class RelationOut(BaseModel):
     count: int
     parents: list[RelationItemOut]
