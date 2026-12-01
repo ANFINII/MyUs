@@ -75,12 +75,10 @@ export const getNotifications = async (): Promise<ApiOut<NotificationOut>> => {
   return await apiOut(apiClient('json').get(apiNotifications))
 }
 
-export const putNotification = async (ulid: string): Promise<ApiOut<SuccessOut>> => {
-  const request: NotificationIn = { ulid }
+export const putNotification = async (request: NotificationIn): Promise<ApiOut<SuccessOut>> => {
   return await apiOut(apiClient('json').put(apiNotifications, camelSnake(request)))
 }
 
-export const deleteNotification = async (ulid: string): Promise<ApiOut<SuccessOut>> => {
-  const request: NotificationIn = { ulid }
+export const deleteNotification = async (request: NotificationIn): Promise<ApiOut<SuccessOut>> => {
   return await apiOut(apiClient('json').delete(apiNotifications, { data: camelSnake(request) }))
 }

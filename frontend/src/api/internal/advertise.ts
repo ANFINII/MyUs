@@ -30,8 +30,7 @@ export const putAdvertise = async (ulid: string, request: AdvertiseUpdateIn): Pr
   return await apiOut(apiClient('form').put(apiAdvertise(ulid), camelSnake({ ...request, endsOn: request.endsOn ?? null })))
 }
 
-export const deleteAdvertises = async (ulids: string[]): Promise<ApiOut<SuccessOut>> => {
-  const request: BulkDeleteIn = { ulids }
+export const deleteAdvertises = async (request: BulkDeleteIn): Promise<ApiOut<SuccessOut>> => {
   return await apiOut(apiClient('json').delete(apiAdvertises, { data: request }))
 }
 

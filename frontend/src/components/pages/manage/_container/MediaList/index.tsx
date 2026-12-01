@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { ApiOut, errorMessage } from 'lib/error'
 import { ChannelOut } from 'api/schema/channel'
-import { SuccessOut } from 'api/schema/common'
+import { BulkDeleteIn, SuccessOut } from 'api/schema/common'
 import { MediaOut } from 'api/schema/media'
 import { EncodeStatus, FetchError } from 'utils/constants/enum'
 import { toDate } from 'utils/functions/datetime'
@@ -49,7 +49,7 @@ interface Props<T extends ManageMedia> {
   page: number
   queryKey: readonly string[]
   columns: (base: BaseColumns<T>) => Column<T>[]
-  onDelete: (ulids: string[]) => Promise<ApiOut<SuccessOut>>
+  onDelete: (request: BulkDeleteIn) => Promise<ApiOut<SuccessOut>>
 }
 
 export default function ManageMediaList<T extends ManageMedia>(props: Props<T>): React.JSX.Element {
@@ -77,7 +77,7 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
     if (ulids.length === 0) return false
 
     handleLoading(true)
-    const ret = await onDelete(ulids)
+    const ret = await onDelete({ ulids })
     if (ret.isErr()) {
       handleLoading(false)
       handleToast(errorMessage(ret.error, FetchError.Delete), true)

@@ -70,7 +70,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
     if (ulids.length === 0) return false
 
     handleLoading(true)
-    const ret = await deleteAdvertises(ulids)
+    const ret = await deleteAdvertises({ ulids })
     if (ret.isErr()) {
       handleLoading(false)
       handleToast(errorMessage(ret.error, FetchError.Delete), true)
