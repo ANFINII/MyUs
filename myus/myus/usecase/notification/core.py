@@ -60,12 +60,12 @@ def get_notification(user_id: int) -> Result[NotificationDTO, FatalError]:
             content_object=NotificationContentData(
                 id=o.object_id,
                 ulid=o.content.ulid,
+                media_ulid=o.content.media_ulid,
+                thread_ulid=o.content.thread_ulid,
                 title=o.content.title,
                 text=o.content.text,
                 view_count=o.content.view_count,
                 media_type=o.content.media_type,
-                media_ulid=o.content.media_ulid,
-                thread_ulid=o.content.thread_ulid,
             ),
             is_confirmed=o.id in confirmed_ids,
         )

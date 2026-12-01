@@ -6,8 +6,8 @@ from uuid import UUID
 @dataclass(frozen=True, slots=True)
 class EventEnvelopeData[E]:
     event_id: UUID
-    aggregate_type: str
     aggregate_id: str
+    aggregate_type: str
     seq: int
-    occurred_at: datetime
     event: E
+    occurred_at: datetime

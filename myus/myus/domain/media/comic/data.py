@@ -12,7 +12,6 @@ class ComicData:
     title: str
     content: str
     image: str
-    pages: list[str]
     free_pages: int
     view_count: int
     like_count: int
@@ -21,6 +20,7 @@ class ComicData:
     published_at: datetime
     created_at: datetime
     updated_at: datetime
+    pages: list[str]
     channel: ChannelData
     category: CategoryData
     hashtags: list[HashtagData]

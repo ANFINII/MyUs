@@ -6,9 +6,9 @@ from myus.utils.enum.access_log import AccessType
 def convert_data(obj: AccessLog) -> AccessLogData:
     return AccessLogData(
         id=obj.id,
+        type_id=obj.type_id,
         ip_address=obj.ip_address,
         type=AccessType(obj.type),
-        type_id=obj.type_id,
         updated_at=obj.updated_at,
     )
 

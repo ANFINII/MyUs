@@ -24,10 +24,10 @@ from myus.utils.enum.user import PlanName
 def convert_stripe_event(event: stripe.Event, event_type: WebhookEventType, payload: bytes, external_id: str, content: PaymentEventContent) -> PaymentEventData:
     return PaymentEventData(
         id=0,
-        provider=PaymentProvider.STRIPE,
         event_id=event.id,
-        event_type=event_type,
         external_id=external_id,
+        provider=PaymentProvider.STRIPE,
+        event_type=event_type,
         payload=payload.decode(),
         content=content,
         last_error="",
@@ -192,10 +192,10 @@ def stripe_metadata(subscription: stripe.Subscription, key: str) -> str:
 def convert_stripe_subscription(subscription: stripe.Subscription) -> ProviderSubscriptionData:
     customer = subscription.customer
     return ProviderSubscriptionData(
-        provider=PaymentProvider.STRIPE,
         external_id=subscription.id,
         customer_id=customer if isinstance(customer, str) else customer.id,
         user_ulid=stripe_metadata(subscription, "user_ulid"),
+        provider=PaymentProvider.STRIPE,
         product_code=stripe_metadata(subscription, "product_code"),
         status=stripe_subscription_status(subscription.status),
         price=stripe_price(subscription),

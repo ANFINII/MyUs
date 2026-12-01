@@ -70,9 +70,9 @@ def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedF
         title=input.title,
         content=input.content,
         image=thumbnail,
-        is_commercial=False,
         view_count=0,
         like_count=0,
+        is_commercial=False,
         is_limited=input.is_limited,
         is_published=input.is_published,
         published_at=input.published_at,
@@ -384,8 +384,8 @@ def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_images:
             id=product.id if product is not None else 0,
             ulid=product.ulid if product is not None else "",
             seller_id=user_id,
-            type=ProductType.PICTURE,
             object_id=obj.id,
+            type=ProductType.PICTURE,
             price=MoneyData(amount=input.price, currency=currency),
         )
 

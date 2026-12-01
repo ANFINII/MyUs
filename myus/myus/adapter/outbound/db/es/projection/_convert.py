@@ -6,9 +6,9 @@ from myus.utils.enum.es import ProjectorName
 def convert_data(obj: EsProjectionProgress) -> ProjectionProgressData:
     return ProjectionProgressData(
         id=obj.id,
+        aggregate_id=obj.aggregate_id,
         projector=ProjectorName(obj.projector),
         aggregate_type=obj.aggregate_type,
-        aggregate_id=obj.aggregate_id,
         last_applied_seq=obj.last_applied_seq,
     )
 

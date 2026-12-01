@@ -30,11 +30,11 @@ def apply(state: SubscriptionState | None, envelope: EventEnvelopeData[Subscript
         case None, SubscriptionOpened(detail=detail, status=status):
             return Result.ok(convert_state(detail, status, seq, occurred_at))
         case IncompleteSubscription(), SubscriptionActivated(period_ends_at=period_ends_at):
-            return Result.ok(ActiveSubscription(detail=replace(state.detail, period_ends_at=period_ends_at), seq=seq, last_occurred_at=occurred_at, cancellation_request_id=""))
+            return Result.ok(ActiveSubscription(cancellation_request_id="", detail=replace(state.detail, period_ends_at=period_ends_at), seq=seq, last_occurred_at=occurred_at))
         case PastDueSubscription(), SubscriptionActivated(period_ends_at=period_ends_at):
-            return Result.ok(ActiveSubscription(detail=replace(state.detail, period_ends_at=period_ends_at), seq=seq, last_occurred_at=occurred_at, cancellation_request_id=state.cancellation_request_id))
+            return Result.ok(ActiveSubscription(cancellation_request_id=state.cancellation_request_id, detail=replace(state.detail, period_ends_at=period_ends_at), seq=seq, last_occurred_at=occurred_at))
         case ActiveSubscription(), SubscriptionPaymentPastDue():
-            return Result.ok(PastDueSubscription(detail=state.detail, seq=seq, last_occurred_at=occurred_at, cancellation_request_id=state.cancellation_request_id))
+            return Result.ok(PastDueSubscription(cancellation_request_id=state.cancellation_request_id, detail=state.detail, seq=seq, last_occurred_at=occurred_at))
         case ActiveSubscription() | PastDueSubscription(), SubscriptionRenewed(period_ends_at=period_ends_at):
             return Result.ok(replace(state, detail=replace(state.detail, period_ends_at=period_ends_at), seq=seq, last_occurred_at=occurred_at))
         case IncompleteSubscription() | ActiveSubscription() | PastDueSubscription(), SubscriptionPlanChanged(product_code=product_code, price=price):
@@ -62,9 +62,9 @@ def convert_state(detail: SubscriptionDetail, status: SubscriptionStatus, seq: i
         case SubscriptionStatus.INCOMPLETE:
             return IncompleteSubscription(detail=detail, seq=seq, last_occurred_at=occurred_at)
         case SubscriptionStatus.ACTIVE:
-            return ActiveSubscription(detail=detail, seq=seq, last_occurred_at=occurred_at, cancellation_request_id="")
+            return ActiveSubscription(cancellation_request_id="", detail=detail, seq=seq, last_occurred_at=occurred_at)
         case SubscriptionStatus.PAST_DUE:
-            return PastDueSubscription(detail=detail, seq=seq, last_occurred_at=occurred_at, cancellation_request_id="")
+            return PastDueSubscription(cancellation_request_id="", detail=detail, seq=seq, last_occurred_at=occurred_at)
         case SubscriptionStatus.CANCELED | SubscriptionStatus.EXPIRED:
             return EndedSubscription(detail=detail, status=status, seq=seq, last_occurred_at=occurred_at)
         case _:

@@ -90,9 +90,9 @@ def create_blog(user_id: int, input: BlogCreateDTO, image: UploadedFile) -> Resu
         richtext=input.richtext,
         paid_text=input.paid_text,
         image=save_upload(image, ImageUpload.BLOG, channel.ulid),
-        is_promotion=input.is_promotion,
         view_count=0,
         like_count=0,
+        is_promotion=input.is_promotion,
         is_limited=input.is_limited,
         is_published=input.is_published,
         published_at=input.published_at,
@@ -365,8 +365,8 @@ def update_blog(user_id: int, ulid: str, input: BlogUpdateDTO, image: UploadedFi
             id=product.id if product is not None else 0,
             ulid=product.ulid if product is not None else "",
             seller_id=user_id,
-            type=ProductType.BLOG,
             object_id=obj.id,
+            type=ProductType.BLOG,
             price=MoneyData(amount=input.price, currency=currency),
         )
 

@@ -99,8 +99,8 @@ def save_membership(user_id: int, channel_ulid: str, price: int) -> Result[None,
         id=product.id if product is not None else 0,
         ulid=product.ulid if product is not None else "",
         seller_id=user_id,
-        type=ProductType.MEMBERSHIP,
         object_id=channel.id,
+        type=ProductType.MEMBERSHIP,
         price=MoneyData(amount=price, currency=currency),
     )
     repo = injector.get(ProductInterface)
@@ -214,10 +214,10 @@ def create_membership_checkout(user_id: int, channel_ulid: str, locale: Locale) 
         description=channel.name,
         price=product.price,
         payment_type=PaymentType.SUBSCRIPTION,
+        locale=locale,
         customer=CustomerData(user_ulid=user.user.ulid, email=user.user.email),
         redirect=RedirectUrlsData(success_url=userpage_url, cancel_url=userpage_url),
         marketplace=MarketplaceData(seller_id=seller.external_id, application_fee=MoneyData(amount=product.price.amount * PLATFORM_FEE_RATE // 100, currency=product.price.currency)),
-        locale=locale,
     )
 
     payment_repo = get_payment_repository(seller.provider)

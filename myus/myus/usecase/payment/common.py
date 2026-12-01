@@ -27,7 +27,7 @@ def save_payment_customer_data(user_id: int, provider: PaymentProvider, external
     if len(ids) > 0:
         return Result.ok(ids[0])
 
-    save_ret = repo.bulk_save([PaymentCustomerData(id=0, user_id=user_id, provider=provider, external_id=external_id)])
+    save_ret = repo.bulk_save([PaymentCustomerData(id=0, user_id=user_id, external_id=external_id, provider=provider)])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 

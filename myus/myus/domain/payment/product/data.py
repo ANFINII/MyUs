@@ -8,6 +8,6 @@ class ProductData:
     id: int
     ulid: str
     seller_id: int
-    type: ProductType
     object_id: int
+    type: ProductType
     price: MoneyData

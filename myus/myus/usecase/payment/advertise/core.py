@@ -62,10 +62,10 @@ def create_ad_checkout(user_id: int, ad_ulid: str, locale: Locale) -> Result[Che
         description=obj.title,
         price=ad_price.price,
         payment_type=PaymentType.ONE_TIME,
+        locale=locale,
         customer=CustomerData(user_ulid=user.user.ulid, email=user.user.email),
         redirect=RedirectUrlsData(success_url=ad_url, cancel_url=ad_url),
         marketplace=MarketplaceData(seller_id="", application_fee=MoneyData(amount=0, currency=ad_price.price.currency)),
-        locale=locale,
     )
 
     payment_repo = get_payment_repository(CHECKOUT_PROVIDER)

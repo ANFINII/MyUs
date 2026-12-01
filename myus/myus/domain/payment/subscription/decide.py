@@ -86,10 +86,10 @@ def fail_cancellation(state: SubscriptionState | None, error: CancelError) -> Re
 
 def convert_detail(provider: ProviderSubscriptionData) -> SubscriptionDetail:
     return SubscriptionDetail(
-        provider=provider.provider,
         external_id=provider.external_id,
         customer_id=provider.customer_id,
         user_ulid=provider.user_ulid,
+        provider=provider.provider,
         product_code=provider.product_code,
         price=provider.price,
         started_at=provider.started_at,

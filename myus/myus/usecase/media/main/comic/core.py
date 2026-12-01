@@ -68,7 +68,6 @@ def create_comic(user_id: int, input: ComicCreateDTO, image: UploadedFile, pages
         title=input.title,
         content=input.content,
         image=save_upload(image, ImageUpload.COMIC, channel.ulid),
-        pages=[save_upload(p, ImageUpload.COMIC_PAGE, channel.ulid) for p in pages],
         free_pages=0,
         view_count=0,
         like_count=0,
@@ -77,6 +76,7 @@ def create_comic(user_id: int, input: ComicCreateDTO, image: UploadedFile, pages
         published_at=input.published_at,
         created_at=datetime.min,
         updated_at=datetime.min,
+        pages=[save_upload(p, ImageUpload.COMIC_PAGE, channel.ulid) for p in pages],
         channel=channel,
         category=category_data,
         hashtags=[],
@@ -343,8 +343,8 @@ def update_comic(user_id: int, ulid: str, input: ComicUpdateDTO, image: Uploaded
             id=product.id if product is not None else 0,
             ulid=product.ulid if product is not None else "",
             seller_id=user_id,
-            type=ProductType.COMIC,
             object_id=obj.id,
+            type=ProductType.COMIC,
             price=MoneyData(amount=input.price, currency=currency),
         )
 

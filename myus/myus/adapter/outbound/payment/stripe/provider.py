@@ -36,8 +36,8 @@ class StripeProvider(PaymentInterface):
             return Result.ok(CheckoutFailedData(error=CheckoutError.PROVIDER_REJECTED, message="missing url or id in session"))
 
         return Result.ok(CheckoutCreatedData(session=CheckoutSessionData(
-            provider=PaymentProvider.STRIPE,
             external_id=session.id,
+            provider=PaymentProvider.STRIPE,
             redirect_url=session.url,
         )))
 

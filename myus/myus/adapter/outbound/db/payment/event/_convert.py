@@ -9,10 +9,10 @@ def convert_data(obj: PaymentEvent) -> PaymentEventData:
     event_type = WebhookEventType(obj.event_type)
     return PaymentEventData(
         id=obj.id,
-        provider=PaymentProvider(obj.provider),
         event_id=obj.event_id,
-        event_type=event_type,
         external_id=obj.external_id,
+        provider=PaymentProvider(obj.provider),
+        event_type=event_type,
         payload=obj.payload,
         content=convert_content(event_type, obj.content),
         last_error=obj.last_error,

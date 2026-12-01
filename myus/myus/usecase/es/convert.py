@@ -41,11 +41,11 @@ def handle_command[S, E](
         envelopes = [
             EventEnvelopeData(
                 event_id=new_event_id(aggregate_type, aggregate_id, last_seq + i + 1),
-                aggregate_type=aggregate_type,
                 aggregate_id=aggregate_id,
+                aggregate_type=aggregate_type,
                 seq=last_seq + i + 1,
-                occurred_at=occurred_at,
                 event=event,
+                occurred_at=occurred_at,
             )
             for i, event in enumerate(events)
         ]

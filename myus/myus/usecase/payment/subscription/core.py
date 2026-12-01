@@ -61,13 +61,13 @@ def create_checkout(user_id: int, plan_name: str, locale: Locale) -> Result[Chec
         description=plan.description,
         price=plan_price(plan, currency),
         payment_type=PaymentType.SUBSCRIPTION,
+        locale=locale,
         customer=CustomerData(user_ulid=user.user.ulid, email=user.user.email),
         redirect=RedirectUrlsData(
             success_url=f"{frontend_url}/setting/payment/success",
             cancel_url=f"{frontend_url}/setting/payment/cancel",
         ),
         marketplace=MarketplaceData(seller_id="", application_fee=MoneyData(amount=0, currency=currency)),
-        locale=locale,
     )
 
     repo = get_payment_repository(CHECKOUT_PROVIDER)

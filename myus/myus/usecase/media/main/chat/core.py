@@ -65,10 +65,10 @@ def create_chat(user_id: int, input: ChatCreateDTO) -> Result[MediaCreateDTO, Wr
         content=input.content,
         view_count=0,
         like_count=0,
-        ends_on=input.ends_on,
-        sale_ends_on=None,
         thread_count=0,
         joined_count=0,
+        ends_on=input.ends_on,
+        sale_ends_on=None,
         is_limited=input.is_limited,
         is_published=input.is_published,
         published_at=input.published_at,
@@ -380,8 +380,8 @@ def update_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[None, W
             id=product.id if product is not None else 0,
             ulid=product.ulid if product is not None else "",
             seller_id=user_id,
-            type=ProductType.CHAT,
             object_id=obj.id,
+            type=ProductType.CHAT,
             price=MoneyData(amount=input.price, currency=currency),
         )
 

@@ -94,7 +94,7 @@ def save_view_log_data(media_type: MediaType, category_ulid: str, region: Region
         category_id = category.id
 
     repo = injector.get(ViewLogInterface)
-    save_ret = repo.bulk_save([ViewLogData(id=0, media_type=media_type, category_id=category_id, region=region, created_at=timezone.now())])
+    save_ret = repo.bulk_save([ViewLogData(id=0, category_id=category_id, media_type=media_type, region=region, created_at=timezone.now())])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 

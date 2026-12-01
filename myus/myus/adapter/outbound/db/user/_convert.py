@@ -71,10 +71,10 @@ def user_custom_data(user_custom: UserCustom) -> UserCustomData:
     return UserCustomData(
         bar_color=BarColor(user_custom.bar_color),
         player_color=PlayerColor(user_custom.player_color),
-        is_ad_shown=user_custom.is_ad_shown,
         ai_provider=AiProvider(user_custom.ai_provider) if user_custom.ai_provider else None,
         ai_encrypted_key=user_custom.ai_encrypted_key,
         ai_key_suffix=user_custom.ai_key_suffix,
+        is_ad_shown=user_custom.is_ad_shown,
     )
 
 def user_notification_data(user_notification: UserNotification) -> UserNotificationData:
