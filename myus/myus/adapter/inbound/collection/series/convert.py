@@ -1,6 +1,6 @@
-from myus.usecase.series.dto import SeriesDetailDTO, SeriesDTO, SeriesItemDTO
+from myus.usecase.collection.series.dto import SeriesDetailDTO, SeriesDTO, SeriesItemDTO
 from .schema import SeriesDetailOut, SeriesItemOut, SeriesOut
-from ..channel.convert import convert_channel
+from ...channel.convert import convert_channel
 
 
 def convert_series(obj: SeriesDTO) -> SeriesOut:

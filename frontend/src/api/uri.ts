@@ -124,17 +124,6 @@ export const apiChats = base + '/media/chat'
 export const apiChat = (ulid: string) => base + `/media/chat/${ulid}`
 
 export const apiMediaView = base + '/media/view'
-
-export const apiSeriesList = (ulid: string) => base + `/media/series/channel/${ulid}`
-export const apiSeries = (ulid: string) => base + `/media/series/${ulid}`
-
-export const apiPlaylists = base + '/media/playlist'
-export const apiPlaylist = (ulid: string) => base + `/media/playlist/${ulid}`
-export const apiPlaylistAudios = (ulid: string) => base + `/media/playlist/${ulid}/audio`
-export const apiPlaylistAudio = (ulid: string, audioUlid: string) => base + `/media/playlist/${ulid}/audio/${audioUlid}`
-export const apiPlaylistUser = (ulid: string) => base + `/media/playlist/user/${ulid}`
-
-export const apiWatchLater = base + '/media/watch-later'
 export const apiMediaWatch = base + '/media/watch'
 
 // Metadata
@@ -157,6 +146,18 @@ export const apiMessageAi = base + '/interaction/message/ai'
 export const apiMessageReaction = (ulid: string) => base + `/interaction/message/${ulid}/reaction`
 export const apiMessagePollVote = (ulid: string) => base + `/interaction/message/${ulid}/poll/vote`
 export const apiMessagePollClose = (ulid: string) => base + `/interaction/message/${ulid}/poll/close`
+
+// Collection
+export const apiSeriesList = (ulid: string) => base + `/collection/series/channel/${ulid}`
+export const apiSeries = (ulid: string) => base + `/collection/series/${ulid}`
+
+export const apiPlaylists = base + '/collection/playlist'
+export const apiPlaylist = (ulid: string) => base + `/collection/playlist/${ulid}`
+export const apiPlaylistAudios = (ulid: string) => base + `/collection/playlist/${ulid}/audio`
+export const apiPlaylistAudio = (ulid: string, audioUlid: string) => base + `/collection/playlist/${ulid}/audio/${audioUlid}`
+export const apiPlaylistUser = (ulid: string) => base + `/collection/playlist/user/${ulid}`
+
+export const apiWatchLater = base + '/collection/watch-later'
 
 // 外部API
 export const apiAddress = base + '/search'

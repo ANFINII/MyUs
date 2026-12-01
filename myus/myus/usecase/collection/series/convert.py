@@ -17,8 +17,8 @@ from myus.utils.common.result import AccessError, FatalError, ForbiddenError, No
 from myus.utils.enum.media import MediaType
 from myus.utils.functions.common import create_url
 from .dto import MediaSeriesDTO, SeriesItemDTO
-from ..media.common import get_media_repository
-from ..user.core import get_user_data
+from ...media.common import get_media_repository
+from ...user.core import get_user_data
 
 
 type MediaDataType = VideoData | AudioData | BlogData | ComicData | PictureData | ChatData

@@ -8,8 +8,8 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, NotFoundError, Result
 from .convert import audio_image, audio_urls, check_playlist_limit_data, check_playlist_plan_data, get_audio_data, get_audio_ids_data, get_hidden_audio_ids_data, get_own_playlist_data, get_playlist_data, get_playlists_data, is_visible_audio, keep_hidden_audio_ids, playlist_image
 from .dto import PlaylistCreateDTO, PlaylistDetailDTO, PlaylistDTO, PlaylistUpdateDTO
-from ..user.convert import get_author_data
-from ..user.core import get_user_data
+from ...user.convert import get_author_data
+from ...user.core import get_user_data
 
 
 @Result.shield_exception()

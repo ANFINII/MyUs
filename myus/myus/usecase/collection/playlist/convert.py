@@ -11,7 +11,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, ForbiddenError, NotFoundError, Result
 from myus.utils.functions.common import create_url
 from .dto import PlaylistDTO
-from ..user.core import get_user_data
+from ...user.core import get_user_data
 
 
 def is_visible_audio(audio: AudioData, user_id: int | None) -> bool:

@@ -1,25 +1,25 @@
 from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
-from myus.usecase.series.core import create_manage_series, get_series_list, get_series, delete_manage_series, get_manage_series, get_manage_series_list, update_manage_series
-from myus.usecase.series.dto import SeriesCreateDTO, SeriesUpdateDTO
+from myus.usecase.collection.playlist.core import get_my_playlists, create_playlist, get_playlist, update_playlist, delete_playlist, add_playlist_audio, remove_playlist_audio, get_user_playlists
+from myus.usecase.collection.playlist.dto import PlaylistCreateDTO, PlaylistUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
-from .convert import convert_series, convert_series_detail
-from .schema import SeriesCreateOut, SeriesDetailOut, SeriesCreateIn, SeriesListOut, SeriesUpdateIn
-from ..auth.router import auth_check
-from ..common.schema import ErrorOut, ErrorType, SuccessOut
+from .convert import convert_playlists, convert_playlist_detail
+from .schema import PlaylistAudioIn, PlaylistCreateOut, PlaylistDetailOut, PlaylistCreateIn, PlaylistListOut, PlaylistUpdateIn
+from ...auth.router import auth_check
+from ...common.schema import ErrorOut, ErrorType, SuccessOut
 
 
-class ManageSeriesAPI:
-    """ManageSeriesAPI"""
+class PlaylistAPI:
+    """PlaylistAPI"""
 
     router = Router()
 
     @staticmethod
-    @router.get("", response={200: SeriesListOut, 400: ErrorOut, 500: ErrorOut})
-    def list(request: HttpRequest, channel_ulid: str):
-        log.info("request", channel_ulid=channel_ulid)
+    @router.get("", response={200: PlaylistListOut, 400: ErrorOut, 500: ErrorOut})
+    def list(request: HttpRequest):
+        log.info("request")
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -29,23 +29,16 @@ class ManageSeriesAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        ret = get_manage_series_list(user_id, channel_ulid)
+        ret = get_my_playlists(user_id)
         if ret.is_err:
-            message = ret.err_value.message
-            match ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ret.err_value)
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs = ret.ok_value
-        return 200, SeriesListOut(items=[convert_series(o) for o in objs])
+        return 200, PlaylistListOut(items=convert_playlists(objs))
 
     @staticmethod
-    @router.post("", response={200: SeriesCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: SeriesCreateIn):
+    @router.post("", response={200: PlaylistCreateOut, 400: ErrorOut, 500: ErrorOut})
+    def create(request: HttpRequest, input: PlaylistCreateIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
@@ -56,7 +49,7 @@ class ManageSeriesAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        ret = create_manage_series(user_id, SeriesCreateDTO(**input.model_dump()))
+        ret = create_playlist(user_id, PlaylistCreateDTO(**input.model_dump()))
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:
@@ -70,10 +63,10 @@ class ManageSeriesAPI:
                     assert_never(ret.err_value)
 
         new_ulid = ret.ok_value
-        return 200, SeriesCreateOut(ulid=new_ulid)
+        return 200, PlaylistCreateOut(ulid=new_ulid)
 
     @staticmethod
-    @router.get("/{ulid}", response={200: SeriesDetailOut, 400: ErrorOut, 500: ErrorOut})
+    @router.get("/{ulid}", response={200: PlaylistDetailOut, 400: ErrorOut, 500: ErrorOut})
     def get(request: HttpRequest, ulid: str):
         log.info("request", ulid=ulid)
 
@@ -82,15 +75,10 @@ class ManageSeriesAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        ret = get_manage_series(user_id, ulid)
+        ret = get_playlist(user_id, ulid)
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:
-                case ForbiddenError():
-                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
                 case NotFoundError():
                     return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case FatalError():
@@ -99,11 +87,11 @@ class ManageSeriesAPI:
                     assert_never(ret.err_value)
 
         obj = ret.ok_value
-        return 200, convert_series_detail(obj)
+        return 200, convert_playlist_detail(obj)
 
     @staticmethod
     @router.put("/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def update(request: HttpRequest, ulid: str, input: SeriesUpdateIn):
+    def update(request: HttpRequest, ulid: str, input: PlaylistUpdateIn):
         log.info("request", ulid=ulid, input=input)
 
         user_id_ret = auth_check(request)
@@ -114,7 +102,7 @@ class ManageSeriesAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        ret = update_manage_series(user_id, ulid, SeriesUpdateDTO(**input.model_dump()))
+        ret = update_playlist(user_id, ulid, PlaylistUpdateDTO(**input.model_dump()))
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:
@@ -142,7 +130,7 @@ class ManageSeriesAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        ret = delete_manage_series(user_id, ulid)
+        ret = delete_playlist(user_id, ulid)
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:
@@ -157,18 +145,68 @@ class ManageSeriesAPI:
 
         return 200, SuccessOut(message="OK")
 
+    @staticmethod
+    @router.post("/{ulid}/audio", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
+    def add_audio(request: HttpRequest, ulid: str, input: PlaylistAudioIn):
+        log.info("request", ulid=ulid, input=input)
 
-class SeriesAPI:
-    """SeriesAPI"""
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-    router = Router()
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ret = add_playlist_audio(user_id, ulid, input.audio_ulid)
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        return 200, SuccessOut(message="OK")
 
     @staticmethod
-    @router.get("/channel/{channel_ulid}", response={200: SeriesListOut, 400: ErrorOut, 500: ErrorOut})
-    def list(request: HttpRequest, channel_ulid: str):
-        log.info("request", channel_ulid=channel_ulid)
+    @router.delete("/{ulid}/audio/{audio_ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
+    def remove_audio(request: HttpRequest, ulid: str, audio_ulid: str):
+        log.info("request", ulid=ulid, audio_ulid=audio_ulid)
 
-        ret = get_series_list(channel_ulid)
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ret = remove_playlist_audio(user_id, ulid, audio_ulid)
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        return 200, SuccessOut(message="OK")
+
+    @staticmethod
+    @router.get("/user/{user_ulid}", response={200: PlaylistListOut, 400: ErrorOut, 500: ErrorOut})
+    def list_user(request: HttpRequest, user_ulid: str):
+        log.info("request", user_ulid=user_ulid)
+
+        ret = get_user_playlists(user_ulid)
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:
@@ -180,23 +218,4 @@ class SeriesAPI:
                     assert_never(ret.err_value)
 
         objs = ret.ok_value
-        return 200, SeriesListOut(items=[convert_series(o) for o in objs])
-
-    @staticmethod
-    @router.get("/{ulid}", response={200: SeriesDetailOut, 400: ErrorOut, 500: ErrorOut})
-    def get(request: HttpRequest, ulid: str):
-        log.info("request", ulid=ulid)
-
-        ret = get_series(ulid)
-        if ret.is_err:
-            message = ret.err_value.message
-            match ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ret.err_value)
-
-        obj = ret.ok_value
-        return 200, convert_series_detail(obj)
+        return 200, PlaylistListOut(items=convert_playlists(objs))
