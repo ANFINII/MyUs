@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { postMediaWatch } from 'api/internal/media/view'
+import { postMediaWatch } from 'api/internal/media/common'
 import { MediaType } from 'utils/constants/enum'
 
 const WATCH_SEND_SECONDS = 15

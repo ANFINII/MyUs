@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { postWatchLater } from 'api/internal/media/watchLater'
+import { postWatchLater } from 'api/internal/media/common'
 import { FetchError } from 'utils/constants/enum'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
