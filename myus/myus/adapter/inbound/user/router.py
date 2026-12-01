@@ -62,7 +62,7 @@ class UserAPI:
 
     @staticmethod
     @router.get("/search_tag", response={200: list[SearchTagOut], 400: ErrorOut, 500: ErrorOut})
-    def list_search_tags(request: HttpRequest):
+    def list_search_tag(request: HttpRequest):
         log.info("request")
 
         user_id_ret = auth_check(request)
@@ -83,7 +83,7 @@ class UserAPI:
 
     @staticmethod
     @router.put("/search_tag", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def update_search_tags(request: HttpRequest, input: list[SearchTagIn]):
+    def update_search_tag(request: HttpRequest, input: list[SearchTagIn]):
         log.info("request")
 
         user_id_ret = auth_check(request)
@@ -148,7 +148,7 @@ class UserAPI:
 
     @staticmethod
     @router.get("/followers", response={200: list[FollowUserOut], 400: ErrorOut, 500: ErrorOut})
-    def list_followers(request: HttpRequest, search: str = ""):
+    def list_follower(request: HttpRequest, search: str = ""):
         log.info("request", search=search)
 
         user_id_ret = auth_check(request)
@@ -180,7 +180,7 @@ class UserAPI:
 
     @staticmethod
     @router.get("/followees", response={200: list[FollowUserOut], 400: ErrorOut, 500: ErrorOut})
-    def list_followees(request: HttpRequest, search: str = ""):
+    def list_followee(request: HttpRequest, search: str = ""):
         log.info("request", search=search)
 
         user_id_ret = auth_check(request)
@@ -268,7 +268,7 @@ class UserAPI:
 
     @staticmethod
     @router.get("/notification", response={200: NotificationOut, 400: ErrorOut, 500: ErrorOut})
-    def list_notifications(request: HttpRequest):
+    def list_notification(request: HttpRequest):
         log.info("request")
 
         user_id_ret = auth_check(request)

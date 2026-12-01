@@ -153,7 +153,7 @@ class UserpageAPI:
 
     @staticmethod
     @router.get("/userpage/{ulid}/advertise", response={200: AdvertiseListOut, 400: ErrorOut, 500: ErrorOut})
-    def list_advertises(request: HttpRequest, ulid: str, search: str = ""):
+    def list_advertise(request: HttpRequest, ulid: str, search: str = ""):
         log.info("request", ulid=ulid, search=search)
 
         user_ret = get_user_data(ulid=ulid)

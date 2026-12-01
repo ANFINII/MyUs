@@ -49,7 +49,7 @@ ids: list[int] = ids_ret.ok_value
 | していること | 動詞 | HTTP | 例 |
 |------|------|------|-----|
 | 作る | `create` | POST | `create`・`create_view`・`create_poll_vote` |
-| 一覧を読む | `list` | GET | `list`・`list_me`・`list_personal`・`list_children` |
+| 一覧を読む | `list` | GET | `list`・`list_me`・`list_personal`・`list_child` |
 | 1件を読む | `get` | GET | `get`・`get_me`・`get_hires` |
 | 書き換える | `update` | PUT | `update`・`update_hires`・`update_notification` |
 | 消す | `delete` | DELETE | `delete`・`delete_hires`・`delete_notification` |
@@ -58,7 +58,7 @@ ids: list[int] = ids_ret.ok_value
 - 自分のものは `_me` を付ける: `list_me`・`get_me`。公開のものが無ければ付けない
 - 下のリソースは「動詞_名詞」にする: `get_hires`・`update_hires`・`create_poll_vote`
 - 一覧を返すものを `get` にしない
-- 一覧と、まとめて書き換えるものは名詞を複数にする: `list_followers`・`list_subscribes`・`update_search_tags`
+- 名詞は単数にする。`list` が複数を表す: `list_follower`・`list_subscribe`・`list_child`。`list_followers` にしない
 - HTTP の名前・`toggle`・`manage` は使わない
 
 ```python

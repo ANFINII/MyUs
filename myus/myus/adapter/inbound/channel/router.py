@@ -140,7 +140,7 @@ class ChannelAPI:
 
     @staticmethod
     @router.get("/subscribe", response={200: ChannelsOut, 400: ErrorOut, 500: ErrorOut})
-    def list_subscribes(request: HttpRequest):
+    def list_subscribe(request: HttpRequest):
         log.info("request")
 
         user_id_ret = auth_check(request)
