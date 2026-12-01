@@ -1,6 +1,6 @@
 from django.db.models import Q
 from django.db.models.query import QuerySet
-from myus.db.models.metadata import NgWord
+from myus.db.models.moderation import NgWord
 from myus.domain.ng_word.data import NgWordData
 from myus.domain.ng_word.interface import FilterOption, NgWordInterface, PageOption, SortOption
 from myus.utils.common.result import FatalError, Result

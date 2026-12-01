@@ -6,6 +6,7 @@ from .es import *
 from .interaction import *
 from .media import *
 from .metadata import *
+from .moderation import *
 from .notification import *
 from .payment import *
 from .user import *
