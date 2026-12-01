@@ -85,10 +85,10 @@ export const apiMediaView = base + '/media/view'
 export const apiVideosMe = base + '/media/video/me'
 export const apiVideoMe = (ulid: string) => base + `/media/video/me/${ulid}`
 export const apiVideos = base + '/media/video'
+export const apiVideo = (ulid: string) => base + `/media/video/${ulid}`
 export const apiVideoUpload = base + '/media/video/upload'
 export const apiVideoUploadPart = base + '/media/video/upload/part'
 export const apiVideoUploadComplete = base + '/media/video/upload/complete'
-export const apiVideo = (ulid: string) => base + `/media/video/${ulid}`
 
 export const apiAudiosMe = base + '/media/audio/me'
 export const apiAudioMe = (ulid: string) => base + `/media/audio/me/${ulid}`
