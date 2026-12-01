@@ -4,7 +4,7 @@ from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result, ValidateError
 from myus.utils.functions.transaction import atomic_result
 from .convert import save_search_tag_data
-from ..user.dto import SearchTagDTO
+from .dto import SearchTagDTO
 
 
 @Result.shield_exception()

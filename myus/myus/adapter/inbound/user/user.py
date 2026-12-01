@@ -5,8 +5,8 @@ from myus.domain.payment.plan import get_plan
 from myus.usecase.follow.core import get_followers, get_followees, upsert_follow
 from myus.usecase.notification.core import get_notification, notification_confirm, notification_delete
 from myus.usecase.search_tag.core import get_search_tag_data, update_search_tags
+from myus.usecase.search_tag.dto import SearchTagDTO
 from myus.usecase.user.core import get_user_data, like_comment, like_media
-from myus.usecase.user.dto import SearchTagDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError, ValidationError
 from myus.utils.functions.common import create_url
