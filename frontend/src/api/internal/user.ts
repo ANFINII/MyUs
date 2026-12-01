@@ -67,8 +67,16 @@ export const postLikeMedia = async (request: LikeMediaIn): Promise<ApiOut<LikeOu
   return await apiOut(apiClient('json').post(apiLikeMedia, camelSnake(request)))
 }
 
+export const deleteLikeMedia = async (request: LikeMediaIn): Promise<ApiOut<LikeOut>> => {
+  return await apiOut(apiClient('json').delete(apiLikeMedia, { data: camelSnake(request) }))
+}
+
 export const postLikeComment = async (request: LikeCommentIn): Promise<ApiOut<LikeOut>> => {
   return await apiOut(apiClient('json').post(apiLikeComment, camelSnake(request)))
+}
+
+export const deleteLikeComment = async (request: LikeCommentIn): Promise<ApiOut<LikeOut>> => {
+  return await apiOut(apiClient('json').delete(apiLikeComment, { data: camelSnake(request) }))
 }
 
 export const getNotification = async (): Promise<ApiOut<NotificationOut>> => {

@@ -39,7 +39,7 @@ interface Props {
   onThread?: (message: MessageOut) => void
   onEdit?: (ulid: string, text: string) => void
   onDelete?: (ulid: string) => void | Promise<void>
-  onReaction?: (ulid: string, emoji: ReactionEmoji) => void
+  onReaction?: (ulid: string, emoji: ReactionEmoji, isReacted: boolean) => void
   onVote?: (ulid: string, optionUlids: string[]) => void
   onPollClose?: (ulid: string) => void
   onPollCreate: (question: string, poll: MessagePollCreateIn) => void
@@ -116,7 +116,8 @@ export default function MessageItem(props: Props): React.JSX.Element {
   }
 
   const handleReaction = (emoji: ReactionEmoji) => {
-    onReaction?.(message.ulid, emoji)
+    const isReacted = message.reactions.some((r) => r.emoji === emoji && r.isReacted)
+    onReaction?.(message.ulid, emoji, isReacted)
     setIsPicker(false)
   }
 

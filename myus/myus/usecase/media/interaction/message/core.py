@@ -343,7 +343,7 @@ def delete_message(user_id: int, message_ulid: str) -> Result[str, AccessError]:
 
 
 @Result.shield_exception()
-def toggle_message_reaction(user_id: int, message_ulid: str, emoji: ReactionEmoji) -> Result[MessageReactionToggleDTO, AccessError]:
+def react_message(user_id: int, message_ulid: str, emoji: ReactionEmoji, is_react: bool) -> Result[MessageReactionToggleDTO, AccessError]:
     message_ret = get_message_data(message_ulid)
     if message_ret.is_err:
         return Result.err(message_ret.err_value)
@@ -382,12 +382,11 @@ def toggle_message_reaction(user_id: int, message_ulid: str, emoji: ReactionEmoj
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
-    is_reacted = len(ids) == 0
-    if is_reacted:
+    if is_react and len(ids) == 0:
         save_ret = repo.bulk_save([MessageReactionData(id=0, message_id=message.id, user_id=user_id, emoji=emoji, created_at=datetime.min)])
         if save_ret.is_err:
             return Result.err(save_ret.err_value)
-    else:
+    if not is_react and len(ids) > 0:
         delete_ret = repo.bulk_delete(ids)
         if delete_ret.is_err:
             return Result.err(delete_ret.err_value)
@@ -400,7 +399,7 @@ def toggle_message_reaction(user_id: int, message_ulid: str, emoji: ReactionEmoj
     data = MessageReactionToggleDTO(
         chat_ulid=chats[0].ulid,
         user_ulid=author.ulid,
-        reaction=MessageReactionDTO(emoji=emoji, reaction_count=len(count_ids), is_reacted=is_reacted),
+        reaction=MessageReactionDTO(emoji=emoji, reaction_count=len(count_ids), is_reacted=is_react),
     )
     return Result.ok(data)
 

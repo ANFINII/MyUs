@@ -212,7 +212,7 @@ class UserAPI:
 
     @staticmethod
     @router.post("/like/media", response={200: LikeOut, 400: ErrorOut, 500: ErrorOut})
-    def toggle_like_media(request: HttpRequest, input: LikeMediaIn):
+    def create_like_media(request: HttpRequest, input: LikeMediaIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
@@ -223,7 +223,35 @@ class UserAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        like_ret = like_media(user_id, input.media_type, input.ulid)
+        like_ret = like_media(user_id, input.media_type, input.ulid, True)
+        if like_ret.is_err:
+            message = like_ret.err_value.message
+            match like_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(like_ret.err_value)
+
+        like = like_ret.ok_value
+        data = LikeOut(is_like=like.is_like, like_count=like.like_count)
+        return 200, data
+
+    @staticmethod
+    @router.delete("/like/media", response={200: LikeOut, 400: ErrorOut, 500: ErrorOut})
+    def delete_like_media(request: HttpRequest, input: LikeMediaIn):
+        log.info("request", input=input)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        like_ret = like_media(user_id, input.media_type, input.ulid, False)
         if like_ret.is_err:
             message = like_ret.err_value.message
             match like_ret.err_value:
@@ -240,7 +268,7 @@ class UserAPI:
 
     @staticmethod
     @router.post("/like/comment", response={200: LikeOut, 400: ErrorOut, 500: ErrorOut})
-    def toggle_like_comment(request: HttpRequest, input: LikeCommentIn):
+    def create_like_comment(request: HttpRequest, input: LikeCommentIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
@@ -251,7 +279,35 @@ class UserAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        like_ret = like_comment(user_id, input.ulid)
+        like_ret = like_comment(user_id, input.ulid, True)
+        if like_ret.is_err:
+            message = like_ret.err_value.message
+            match like_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(like_ret.err_value)
+
+        like = like_ret.ok_value
+        data = LikeOut(is_like=like.is_like, like_count=like.like_count)
+        return 200, data
+
+    @staticmethod
+    @router.delete("/like/comment", response={200: LikeOut, 400: ErrorOut, 500: ErrorOut})
+    def delete_like_comment(request: HttpRequest, input: LikeCommentIn):
+        log.info("request", input=input)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        like_ret = like_comment(user_id, input.ulid, False)
         if like_ret.is_err:
             message = like_ret.err_value.message
             match like_ret.err_value:

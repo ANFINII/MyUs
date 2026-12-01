@@ -7,8 +7,8 @@ import { ChatDetailsOut } from 'types/internal/media/output'
 import { MentionUser, MessageOut, MessageReply, MessageCreateIn, MessageUpdateIn, MessageReactionOut, MessageReactionIn, MessagePollOut, MessagePollCreateIn } from 'types/internal/message'
 import { SubscribeOut } from 'types/internal/subscribe'
 import { LikeMediaIn } from 'types/internal/user'
-import { postMessage, getReplies, putMessage, deleteMessage, postMessageReaction, postMessagePollVote, putMessagePollClose } from 'api/internal/message'
-import { postLikeMedia } from 'api/internal/user'
+import { postMessage, getReplies, putMessage, deleteMessage, postMessageReaction, deleteMessageReaction, postMessagePollVote, putMessagePollClose } from 'api/internal/message'
+import { deleteLikeMedia, postLikeMedia } from 'api/internal/user'
 import { ChatSound, FetchError, MediaType, ReactionEmoji } from 'utils/constants/enum'
 import { dateLocal } from 'utils/functions/datetime'
 import { getChatSound, hasSelfMention, messageElementId, normalizeAiBlocks, playChatSound, saveChatSound, textHtml, isEmptyHtml } from 'utils/functions/media/chat'
@@ -302,9 +302,9 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     if (ret.isErr()) return handleToast(FetchError.Delete, true)
   }
 
-  const handleReaction = async (ulid: string, emoji: ReactionEmoji) => {
+  const handleReaction = async (ulid: string, emoji: ReactionEmoji, isReacted: boolean) => {
     const request: MessageReactionIn = { emoji }
-    const ret = await postMessageReaction(ulid, request)
+    const ret = isReacted ? await deleteMessageReaction(ulid, request) : await postMessageReaction(ulid, request)
     if (ret.isErr()) return handleToast(FetchError.Post, true)
     handleWsToggleReaction(ulid, user.ulid, ret.value)
   }
@@ -359,7 +359,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const handleLike = async () => {
     const ulid = String(router.query.ulid ?? '')
     const request: LikeMediaIn = { ulid, mediaType: MediaType.Chat }
-    const ret = await postLikeMedia(request)
+    const ret = isLike ? await deleteLikeMedia(request) : await postLikeMedia(request)
     if (ret.isErr()) return handleToast(FetchError.Post, true)
     const data = ret.value
     setFormState((prev) => ({ ...prev, ...data }))
