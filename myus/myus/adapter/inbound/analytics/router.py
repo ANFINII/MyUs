@@ -5,10 +5,11 @@ from myus.usecase.analytics.core import get_analytics, get_media_analytics, incr
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from myus.utils.enum.analytics import AnalyticsPeriod
+from myus.utils.enum.error import ErrorType
 from myus.utils.enum.media import MediaType
 from .schema import AnalyticsWatchIn, AnalyticsSeriesOut, AnalyticsSourceOut, AnalyticsEarningOut, AnalyticsWorkOut, AnalyticsOut, AnalyticsMediaOut
 from ..auth.router import auth_check
-from ..common.schema import ErrorOut, ErrorType
+from ..common.schema import ErrorOut
 
 
 class AnalyticsAPI:

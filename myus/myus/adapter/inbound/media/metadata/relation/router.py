@@ -5,6 +5,7 @@ from myus.usecase.media.metadata.relation.core import get_media_relation, get_re
 from myus.usecase.media.metadata.relation.dto import RelationParentDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
+from myus.utils.enum.error import ErrorType
 from myus.utils.enum.media import MediaType
 from .convert import convert_relation_items
 from .schema import RelationOut, RelationChildrenOut, RelationIn, RelationItemOut
@@ -16,7 +17,7 @@ from ...main.picture.convert import convert_pictures
 from ...main.video.convert import convert_videos
 from ...schema import HomeOut
 from ....auth.router import auth_check
-from ....common.schema import ErrorOut, ErrorType, SuccessOut
+from ....common.schema import ErrorOut, SuccessOut
 
 
 class RelationAPI:

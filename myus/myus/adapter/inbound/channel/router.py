@@ -6,10 +6,11 @@ from myus.usecase.channel.dto import ChannelDTO
 from myus.usecase.subscribe.core import get_subscribe_channels, upsert_subscribe
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
+from myus.utils.enum.error import ErrorType
 from myus.utils.functions.common import create_url
 from .schema import ChannelCreateOut, ChannelIn, ChannelOut, ChannelOwnerOut, SubscribeIn, SubscribeOut
 from ..auth.router import auth_check
-from ..common.schema import ErrorOut, ErrorType, SuccessOut
+from ..common.schema import ErrorOut, SuccessOut
 
 
 class ChannelAPI:

@@ -7,13 +7,14 @@ from myus.usecase.user.core import get_user_data
 from myus.usecase.userpage.core import get_userpage_ads, get_userpage_media, increment_userpage_view, is_followed
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError
+from myus.utils.enum.error import ErrorType
 from myus.utils.functions.common import create_url, get_client_ip
 from .schema import UserpageMediaOut, UserpageOut
 from ..advertise.convert import convert_ads
 from ..advertise.schema import AdvertiseListOut
 from ..auth.router import auth_check
 from ..channel.schema import ChannelOut, ChannelOwnerOut
-from ..common.schema import ErrorOut, ErrorType
+from ..common.schema import ErrorOut
 from ..media.main.audio.convert import convert_audios
 from ..media.main.blog.convert import convert_blogs
 from ..media.main.chat.convert import convert_chats

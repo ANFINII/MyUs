@@ -4,11 +4,12 @@ from django.http import HttpRequest
 from myus.usecase.media.collection.watch_later.core import get_watch_later_videos, upsert_watch_later
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError
+from myus.utils.enum.error import ErrorType
 from .schema import WatchLaterIn, WatchLaterOut
 from ...main.video.convert import convert_videos
 from ...main.video.schema import VideoOut
 from ....auth.router import auth_check
-from ....common.schema import ErrorOut, ErrorType
+from ....common.schema import ErrorOut
 
 
 class WatchLaterAPI:

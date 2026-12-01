@@ -7,10 +7,11 @@ from myus.usecase.media.interaction.message.core import close_message_poll, crea
 from myus.usecase.media.interaction.message.dto import MessagePollCreateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
+from myus.utils.enum.error import ErrorType
 from .convert import convert_messages, convert_poll
 from .schema import MessageAiIn, MessageAiOut, MessageOut, MessageLinkOut, MessageCreateIn, MessageUpdateIn, MessageReactionIn, MessageReactionOut, MessagePollOut, MessagePollVoteIn
 from ....auth.router import auth_check
-from ....common.schema import ErrorOut, ErrorType, SuccessOut
+from ....common.schema import ErrorOut, SuccessOut
 from ....user.convert import convert_author
 from ....user.schema import AuthorOut
 

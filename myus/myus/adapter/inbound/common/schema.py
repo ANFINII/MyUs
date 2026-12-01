@@ -1,8 +1,8 @@
 from datetime import date
-from enum import StrEnum
 from typing import Annotated
 from ninja import UploadedFile
 from pydantic import BaseModel, BeforeValidator, Field
+from myus.utils.enum.error import ErrorType
 
 
 MAX_LIMIT = 50
@@ -15,14 +15,6 @@ Offset = Annotated[int, Field(ge=0, le=MAX_OFFSET)]
 Title = Annotated[str, Field(max_length=TITLE_MAX_LENGTH)]
 Url = Annotated[str, Field(max_length=URL_MAX_LENGTH)]
 UploadedFiles = list[UploadedFile]
-
-
-class ErrorType(StrEnum):
-    UNAUTHENTICATED = "UNAUTHENTICATED"
-    FORBIDDEN = "FORBIDDEN"
-    NOT_FOUND = "NOT_FOUND"
-    VALIDATION = "VALIDATION"
-    INTERNAL = "INTERNAL"
 
 
 class ErrorOut(BaseModel):

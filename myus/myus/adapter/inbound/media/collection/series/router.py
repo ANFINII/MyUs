@@ -5,10 +5,11 @@ from myus.usecase.media.collection.series.core import create_series, get_series_
 from myus.usecase.media.collection.series.dto import SeriesCreateDTO, SeriesUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
+from myus.utils.enum.error import ErrorType
 from .convert import convert_series, convert_series_detail
 from .schema import SeriesCreateOut, SeriesDetailOut, SeriesCreateIn, SeriesListOut, SeriesUpdateIn
 from ....auth.router import auth_check
-from ....common.schema import ErrorOut, ErrorType, SuccessOut
+from ....common.schema import ErrorOut, SuccessOut
 
 
 class SeriesAPI:

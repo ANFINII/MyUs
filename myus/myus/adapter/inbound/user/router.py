@@ -9,10 +9,11 @@ from myus.usecase.search_tag.dto import SearchTagDTO
 from myus.usecase.user.core import get_user_data, like_comment, like_media
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError, ValidationError
+from myus.utils.enum.error import ErrorType
 from myus.utils.functions.common import create_url
 from .schema import FollowIn, FollowOut, FollowUserOut, NotificationContentOut, NotificationIn, NotificationItemOut, NotificationOut, NotificationUserOut, LikeCommentIn, LikeMediaIn, LikeOut, SearchTagIn, SearchTagOut, UserOut
 from ..auth.router import auth_check
-from ..common.schema import ErrorOut, ErrorType, SuccessOut
+from ..common.schema import ErrorOut, SuccessOut
 
 
 class UserAPI:
