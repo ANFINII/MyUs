@@ -11,10 +11,10 @@ class ChatCreateDTO:
     category_ulid: str
     title: str
     content: str
+    ends_on: date | None
     is_limited: bool
     is_published: bool
     published_at: datetime
-    ends_on: date | None
 
 
 @dataclass(frozen=True, slots=True)
@@ -23,11 +23,11 @@ class ChatUpdateDTO:
     title: str
     content: str
     price: int
+    ends_on: date | None
+    sale_ends_on: date | None
     is_limited: bool
     is_published: bool
     published_at: datetime
-    ends_on: date | None
-    sale_ends_on: date | None
 
 
 @dataclass(frozen=True, slots=True)
