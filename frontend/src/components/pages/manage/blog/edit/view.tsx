@@ -6,7 +6,7 @@ import { ChannelOut } from 'types/internal/channel'
 import { BlogUpdateIn } from 'types/internal/media/input'
 import { BlogOut } from 'types/internal/media/output'
 import { PaymentSellerOut } from 'types/internal/payment'
-import { putManageBlog } from 'api/internal/manage/update'
+import { putBlog } from 'api/internal/media/update'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { toDate } from 'utils/functions/datetime'
@@ -88,7 +88,7 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
     }
     const request = isSale ? values : { ...values, paidText: '', price: 0 }
     handleLoading(true)
-    const ret = await putManageBlog(data.ulid, request)
+    const ret = await putBlog(data.ulid, request)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Put), true)

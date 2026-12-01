@@ -4,36 +4,19 @@ import { queryKeys } from 'lib/query/keys'
 import { AdvertisePriceParams, AdvertiseSearchParams } from 'types/internal/advertise'
 import { AnalyticsParams } from 'types/internal/analytics'
 import { SearchParams } from 'types/internal/media/output'
-import { getGlobalAds } from 'api/internal/advertise'
+import { getGlobalAds, getManageAd, getManageAds } from 'api/internal/advertise'
 import { getAnalytics, getAnalyticsMedia } from 'api/internal/analytics'
 import { getPasswordResetVerify, getSignupVerify } from 'api/internal/auth'
 import { getCategories } from 'api/internal/category'
 import { getChannels, getSubscribeChannels } from 'api/internal/channel'
-import {
-  getManageAd,
-  getManageAds,
-  getManageBlog,
-  getManageBlogs,
-  getManageChat,
-  getManageChats,
-  getManageComic,
-  getManageComics,
-  getManageAudio,
-  getManageAudios,
-  getManagePicture,
-  getManagePictures,
-  getManageVideo,
-  getManageVideos,
-} from 'api/internal/manage/get'
-import { getManageSeries, getManageSeriesList } from 'api/internal/manage/series'
 import { getWatchLaterVideos } from 'api/internal/media/common'
-import { getBlog, getChat, getComic, getAudio, getPicture, getVideo } from 'api/internal/media/detail'
-import { getBlogs, getChats, getComics, getHome, getAudios, getPictures, getVideos } from 'api/internal/media/list'
+import { getVideoMe, getAudioMe, getBlogMe, getComicMe, getPictureMe, getChatMe, getVideo, getAudio, getBlog, getComic, getPicture, getChat } from 'api/internal/media/detail'
+import { getHome, getVideosMe, getAudiosMe, getBlogsMe, getComicsMe, getPicturesMe, getChatsMe, getVideos, getAudios, getBlogs, getComics, getPictures, getChats } from 'api/internal/media/list'
 import { getMessageLinks } from 'api/internal/message'
 import { getPaymentAdPrice, getPaymentMembership, getPaymentPlans, getPaymentSeller, getPaymentSubscription } from 'api/internal/payment'
 import { getPlaylists, getPlaylist, getPlaylistUser } from 'api/internal/playlist'
 import { getRelation, getRelationChildren } from 'api/internal/relation'
-import { getSeries, getSeriesList } from 'api/internal/series'
+import { getSeries, getSeriesList, getManageSeries, getManageSeriesList } from 'api/internal/series'
 import { getSettingCustom, getSettingMypage, getSettingNotification, getSettingProfile } from 'api/internal/setting'
 import { getFollowees, getFollowers, getUser, getUserpage, getUserpageAds, getUserpageMedia } from 'api/internal/user'
 import { AnalyticsPeriod } from 'utils/constants/enum'
@@ -102,26 +85,26 @@ export const paymentAdPriceQuery = (params: AdvertisePriceParams) =>
   queryOptions({ queryKey: queryKeys.paymentAdPrice(params), queryFn: () => toQuery(getPaymentAdPrice(params)), refetchOnMount: false })
 
 export const manageVideosQuery = (params: SearchParams) =>
-  queryOptions({ queryKey: queryKeys.manageVideos(params), queryFn: () => toQuery(getManageVideos(params)), refetchOnMount: false })
+  queryOptions({ queryKey: queryKeys.manageVideos(params), queryFn: () => toQuery(getVideosMe(params)), refetchOnMount: false })
 export const manageAudiosQuery = (params: SearchParams) =>
-  queryOptions({ queryKey: queryKeys.manageAudios(params), queryFn: () => toQuery(getManageAudios(params)), refetchOnMount: false })
+  queryOptions({ queryKey: queryKeys.manageAudios(params), queryFn: () => toQuery(getAudiosMe(params)), refetchOnMount: false })
 export const manageBlogsQuery = (params: SearchParams) =>
-  queryOptions({ queryKey: queryKeys.manageBlogs(params), queryFn: () => toQuery(getManageBlogs(params)), refetchOnMount: false })
+  queryOptions({ queryKey: queryKeys.manageBlogs(params), queryFn: () => toQuery(getBlogsMe(params)), refetchOnMount: false })
 export const manageComicsQuery = (params: SearchParams) =>
-  queryOptions({ queryKey: queryKeys.manageComics(params), queryFn: () => toQuery(getManageComics(params)), refetchOnMount: false })
+  queryOptions({ queryKey: queryKeys.manageComics(params), queryFn: () => toQuery(getComicsMe(params)), refetchOnMount: false })
 export const managePicturesQuery = (params: SearchParams) =>
-  queryOptions({ queryKey: queryKeys.managePictures(params), queryFn: () => toQuery(getManagePictures(params)), refetchOnMount: false })
+  queryOptions({ queryKey: queryKeys.managePictures(params), queryFn: () => toQuery(getPicturesMe(params)), refetchOnMount: false })
 export const manageChatsQuery = (params: SearchParams) =>
-  queryOptions({ queryKey: queryKeys.manageChats(params), queryFn: () => toQuery(getManageChats(params)), refetchOnMount: false })
+  queryOptions({ queryKey: queryKeys.manageChats(params), queryFn: () => toQuery(getChatsMe(params)), refetchOnMount: false })
 export const manageAdsQuery = (params: AdvertiseSearchParams) =>
   queryOptions({ queryKey: queryKeys.manageAds(params), queryFn: () => toQuery(getManageAds(params)), refetchOnMount: false })
 
-export const manageVideoQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageVideo(ulid), queryFn: () => toQuery(getManageVideo(ulid)), refetchOnMount: false })
-export const manageAudioQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageAudio(ulid), queryFn: () => toQuery(getManageAudio(ulid)), refetchOnMount: false })
-export const manageBlogQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageBlog(ulid), queryFn: () => toQuery(getManageBlog(ulid)), refetchOnMount: false })
-export const manageComicQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageComic(ulid), queryFn: () => toQuery(getManageComic(ulid)), refetchOnMount: false })
-export const managePictureQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.managePicture(ulid), queryFn: () => toQuery(getManagePicture(ulid)), refetchOnMount: false })
-export const manageChatQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageChat(ulid), queryFn: () => toQuery(getManageChat(ulid)), refetchOnMount: false })
+export const manageVideoQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageVideo(ulid), queryFn: () => toQuery(getVideoMe(ulid)), refetchOnMount: false })
+export const manageAudioQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageAudio(ulid), queryFn: () => toQuery(getAudioMe(ulid)), refetchOnMount: false })
+export const manageBlogQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageBlog(ulid), queryFn: () => toQuery(getBlogMe(ulid)), refetchOnMount: false })
+export const manageComicQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageComic(ulid), queryFn: () => toQuery(getComicMe(ulid)), refetchOnMount: false })
+export const managePictureQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.managePicture(ulid), queryFn: () => toQuery(getPictureMe(ulid)), refetchOnMount: false })
+export const manageChatQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageChat(ulid), queryFn: () => toQuery(getChatMe(ulid)), refetchOnMount: false })
 export const manageSeriesListQuery = (channelUlid: string) =>
   queryOptions({ queryKey: queryKeys.manageSeriesList(channelUlid), queryFn: () => toQuery(getManageSeriesList(channelUlid)), refetchOnMount: false })
 export const manageSeriesQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageSeries(ulid), queryFn: () => toQuery(getManageSeries(ulid)), refetchOnMount: false })

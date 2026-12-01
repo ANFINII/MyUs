@@ -5,7 +5,7 @@ import { CategoryOut } from 'types/internal/category'
 import { ChannelOut } from 'types/internal/channel'
 import { VideoUpdateIn } from 'types/internal/media/input'
 import { VideoOut } from 'types/internal/media/output'
-import { putManageVideo } from 'api/internal/manage/update'
+import { putVideo } from 'api/internal/media/update'
 import { EncodeStatus, Fetch, FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { toDate } from 'utils/functions/datetime'
@@ -80,7 +80,7 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
       videoUpload = uploadRet.value
     }
     handleLoading(true)
-    const ret = await putManageVideo(data.ulid, { ...values, videoUpload })
+    const ret = await putVideo(data.ulid, { ...values, videoUpload })
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Put), true)

@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { queryKeys } from 'lib/query/keys'
 import { ChannelOut } from 'types/internal/channel'
 import { PictureListOut } from 'types/internal/media/output'
-import { deleteManagePictures } from 'api/internal/manage/delete'
+import { deletePictures } from 'api/internal/media/delete'
 import ManageMediaList from '../_container/MediaList'
 
 interface Props {
@@ -25,7 +25,7 @@ export default function ManagePictures(props: Props): React.JSX.Element {
       page={page}
       queryKey={queryKeys.managePictureAll}
       columns={(c) => [{ ...c.thumbnail, header: t('manage.table.image') }, c.title, c.content, c.view, c.like, c.detail, c.publish, c.publishedAt]}
-      onDelete={deleteManagePictures}
+      onDelete={deletePictures}
     />
   )
 }

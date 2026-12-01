@@ -6,7 +6,7 @@ import { ChannelOut } from 'types/internal/channel'
 import { AudioUpdateIn } from 'types/internal/media/input'
 import { AudioOut } from 'types/internal/media/output'
 import { PaymentSellerOut } from 'types/internal/payment'
-import { putManageAudio } from 'api/internal/manage/update'
+import { putAudio } from 'api/internal/media/update'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { toDate } from 'utils/functions/datetime'
@@ -80,7 +80,7 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
     const { categoryUlid, title, content } = values
     if (!validate({ categoryUlid, title, content })) return
     handleLoading(true)
-    const ret = await putManageAudio(data.ulid, values)
+    const ret = await putAudio(data.ulid, values)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Put), true)

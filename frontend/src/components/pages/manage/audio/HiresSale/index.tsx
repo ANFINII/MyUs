@@ -6,8 +6,8 @@ import { queryKeys } from 'lib/query/keys'
 import { HiresIn } from 'types/internal/media/input'
 import { HiresOut } from 'types/internal/media/output'
 import { PaymentSellerOut, ProductOut } from 'types/internal/payment'
-import { deleteManageHires } from 'api/internal/manage/delete'
-import { putManageHires } from 'api/internal/manage/update'
+import { deleteHires } from 'api/internal/media/delete'
+import { putHires } from 'api/internal/media/update'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import { flacHires, hiresError, hiresLabel } from 'utils/functions/media/audio'
 import { priceAmount, priceText } from 'utils/functions/price'
@@ -64,7 +64,7 @@ export default function HiresSale(props: Props): React.JSX.Element {
     }
     const request: HiresIn = file === null ? { price } : { price, hires: file }
     handleLoading(true)
-    const ret = await putManageHires(ulid, request)
+    const ret = await putHires(ulid, request)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Put), true)
@@ -77,7 +77,7 @@ export default function HiresSale(props: Props): React.JSX.Element {
 
   const handleStop = async () => {
     handleLoading(true)
-    const ret = await deleteManageHires(ulid)
+    const ret = await deleteHires(ulid)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Delete), true)

@@ -1,7 +1,7 @@
 import { queryKeys } from 'lib/query/keys'
 import { ChannelOut } from 'types/internal/channel'
 import { BlogListOut } from 'types/internal/media/output'
-import { deleteManageBlogs } from 'api/internal/manage/delete'
+import { deleteBlogs } from 'api/internal/media/delete'
 import ManageMediaList from '../_container/MediaList'
 
 interface Props {
@@ -22,7 +22,7 @@ export default function ManageBlogs(props: Props): React.JSX.Element {
       page={page}
       queryKey={queryKeys.manageBlogAll}
       columns={(c) => [c.thumbnail, c.title, c.content, c.view, c.like, c.detail, c.publish, c.publishedAt]}
-      onDelete={deleteManageBlogs}
+      onDelete={deleteBlogs}
     />
   )
 }
