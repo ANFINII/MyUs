@@ -1,10 +1,10 @@
 const base = '/api'
 
 // Auth
-export const apiRefresh = base + '/auth/refresh'
 export const apiSignup = base + '/auth/signup'
 export const apiSignupEmail = base + '/auth/signup/email'
 export const apiSignupVerify = base + '/auth/signup/verify'
+export const apiRefresh = base + '/auth/refresh'
 export const apiLogin = base + '/auth/login'
 export const apiLogout = base + '/auth/logout'
 export const apiPasswordChange = base + '/auth/password/change'
@@ -24,18 +24,17 @@ export const apiLikeComment = base + '/user/like/comment'
 export const apiNotification = base + '/user/notification'
 export const apiNotificationConfirmed = base + '/user/notification/confirmed'
 export const apiNotificationDeleted = base + '/user/notification/deleted'
+
 export const apiUserpage = (ulid: string) => base + `/user/userpage/${ulid}`
 export const apiUserpageRead = (ulid: string) => base + `/user/userpage/${ulid}/read`
 export const apiUserpageMedia = (ulid: string, channelUlid: string) => base + `/user/userpage/${ulid}/media?channel_ulid=${channelUlid}`
-export const apiUserPlaylists = (ulid: string) => base + `/media/playlist/user/${ulid}`
 export const apiUserpageAd = (ulid: string) => base + `/user/userpage/${ulid}/advertise`
 
-// Setting
-export const apiSettingProfile = base + '/setting/profile'
-export const apiSettingMypage = base + '/setting/mypage'
-export const apiSettingCustom = base + '/setting/custom'
-export const apiSettingCustomAi = base + '/setting/custom/ai'
-export const apiSettingNotification = base + '/setting/notification'
+// Channel
+export const apiChannelCreate = base + '/channel'
+export const apiChannel = (ulid: string) => base + `/channel/${ulid}`
+export const apiChannelUser = base + '/channel/user'
+export const apiChannelSubscribe = base + '/channel/subscribe'
 
 // Payment
 export const apiPaymentSubscription = base + '/payment/subscription'
@@ -57,67 +56,17 @@ export const apiPaymentMembership = base + '/payment/membership'
 export const apiPaymentMembershipDelete = base + '/payment/membership/delete'
 export const apiPaymentMembershipCancel = base + '/payment/membership/cancel'
 
-// Channel
-export const apiChannelCreate = base + '/channel'
-export const apiChannelUser = base + '/channel/user'
-export const apiChannelSubscribe = base + '/channel/subscribe'
-export const apiChannel = (ulid: string) => base + `/channel/${ulid}`
+// Advertise
+export const apiAdGlobal = base + '/advertise/global'
+export const apiAdUser = (ulid: string) => base + `/advertise/user/${ulid}`
+export const apiAdRead = (ulid: string) => base + `/advertise/${ulid}/read`
 
-// Media
-export const apiHome = base + '/media/home'
-
-export const apiVideos = base + '/media/video'
-export const apiVideoUpload = base + '/media/video/upload'
-export const apiVideoUploadPart = base + '/media/video/upload/part'
-export const apiVideoUploadComplete = base + '/media/video/upload/complete'
-export const apiVideo = (ulid: string) => base + `/media/video/${ulid}`
-
-export const apiAudios = base + '/media/audio'
-export const apiAudio = (ulid: string) => base + `/media/audio/${ulid}`
-export const apiHires = (ulid: string) => base + `/media/audio/${ulid}/hires`
-
-export const apiBlogs = base + '/media/blog'
-export const apiBlog = (ulid: string) => base + `/media/blog/${ulid}`
-
-export const apiComics = base + '/media/comic'
-export const apiComic = (ulid: string) => base + `/media/comic/${ulid}`
-
-export const apiPictures = base + '/media/picture'
-export const apiPicture = (ulid: string) => base + `/media/picture/${ulid}`
-export const apiPictureUrl = (ulid: string) => base + `/media/picture/${ulid}/url`
-
-export const apiChats = base + '/media/chat'
-export const apiChat = (ulid: string) => base + `/media/chat/${ulid}`
-
-export const apiMediaView = base + '/media/view'
-export const apiMediaWatch = base + '/media/watch'
-export const apiMediaCategory = base + '/media/category'
-export const apiMediaHashtag = base + '/media/hashtag'
-
-export const apiComments = base + '/media/comment'
-export const apiComment = (ulid: string) => base + `/media/comment/${ulid}`
-
-export const apiMessages = base + '/media/message'
-export const apiMessageLinks = base + '/media/message/link'
-export const apiMessageAi = base + '/media/message/ai'
-export const apiMessage = (ulid: string) => base + `/media/message/${ulid}`
-export const apiMessageReaction = (ulid: string) => base + `/media/message/${ulid}/reaction`
-export const apiMessagePollVote = (ulid: string) => base + `/media/message/${ulid}/poll/vote`
-export const apiMessagePollClose = (ulid: string) => base + `/media/message/${ulid}/poll/close`
-
-export const apiSeriesList = (ulid: string) => base + `/media/series/channel/${ulid}`
-export const apiSeries = (ulid: string) => base + `/media/series/${ulid}`
-
-export const apiPlaylists = base + '/media/playlist'
-export const apiPlaylist = (ulid: string) => base + `/media/playlist/${ulid}`
-export const apiPlaylistAudio = (ulid: string) => base + `/media/playlist/${ulid}/audio`
-export const apiPlaylistAudioDelete = (ulid: string, audioUlid: string) => base + `/media/playlist/${ulid}/audio/${audioUlid}`
-
-export const apiWatchLater = base + '/media/watch-later'
-
-export const apiRelation = (mediaType: string, ulid: string) => base + `/media/relation/${mediaType}/${ulid}`
-export const apiRelationChildren = (mediaType: string, ulid: string) => base + `/media/relation/${mediaType}/${ulid}/children`
-export const apiRelationChild = (mediaType: string, ulid: string, childType: string, childUlid: string) => base + `/media/relation/${mediaType}/${ulid}/children/${childType}/${childUlid}`
+// Setting
+export const apiSettingProfile = base + '/setting/profile'
+export const apiSettingMypage = base + '/setting/mypage'
+export const apiSettingCustom = base + '/setting/custom'
+export const apiSettingCustomAi = base + '/setting/custom/ai'
+export const apiSettingNotification = base + '/setting/notification'
 
 // Manage
 export const apiManageVideos = base + '/manage/video'
@@ -148,9 +97,64 @@ export const apiManageAd = (ulid: string) => base + `/manage/advertise/${ulid}`
 export const apiManageAnalytics = base + '/manage/analytics'
 export const apiManageAnalyticsMedia = (mediaType: string, ulid: string) => base + `/manage/analytics/${mediaType}/${ulid}`
 
-export const apiAdGlobal = base + '/advertise/global'
-export const apiAdUser = (ulid: string) => base + `/advertise/user/${ulid}`
-export const apiAdRead = (ulid: string) => base + `/advertise/${ulid}/read`
+// Media
+export const apiHome = base + '/media/home'
+
+export const apiVideos = base + '/media/video'
+export const apiVideo = (ulid: string) => base + `/media/video/${ulid}`
+export const apiVideoUpload = base + '/media/video/upload'
+export const apiVideoUploadPart = base + '/media/video/upload/part'
+export const apiVideoUploadComplete = base + '/media/video/upload/complete'
+
+export const apiAudios = base + '/media/audio'
+export const apiAudio = (ulid: string) => base + `/media/audio/${ulid}`
+export const apiHires = (ulid: string) => base + `/media/audio/${ulid}/hires`
+
+export const apiBlogs = base + '/media/blog'
+export const apiBlog = (ulid: string) => base + `/media/blog/${ulid}`
+
+export const apiComics = base + '/media/comic'
+export const apiComic = (ulid: string) => base + `/media/comic/${ulid}`
+
+export const apiPictures = base + '/media/picture'
+export const apiPicture = (ulid: string) => base + `/media/picture/${ulid}`
+export const apiPictureUrl = (ulid: string) => base + `/media/picture/${ulid}/url`
+
+export const apiChats = base + '/media/chat'
+export const apiChat = (ulid: string) => base + `/media/chat/${ulid}`
+
+export const apiMediaCategory = base + '/media/category'
+export const apiMediaHashtag = base + '/media/hashtag'
+
+export const apiRelation = (mediaType: string, ulid: string) => base + `/media/relation/${mediaType}/${ulid}`
+export const apiRelationChildren = (mediaType: string, ulid: string) => base + `/media/relation/${mediaType}/${ulid}/children`
+export const apiRelationChild = (mediaType: string, ulid: string, childType: string, childUlid: string) =>
+  base + `/media/relation/${mediaType}/${ulid}/children/${childType}/${childUlid}`
+
+export const apiMediaView = base + '/media/view'
+
+export const apiComments = base + '/media/comment'
+export const apiComment = (ulid: string) => base + `/media/comment/${ulid}`
+
+export const apiMessages = base + '/media/message'
+export const apiMessage = (ulid: string) => base + `/media/message/${ulid}`
+export const apiMessageLinks = base + '/media/message/link'
+export const apiMessageAi = base + '/media/message/ai'
+export const apiMessageReaction = (ulid: string) => base + `/media/message/${ulid}/reaction`
+export const apiMessagePollVote = (ulid: string) => base + `/media/message/${ulid}/poll/vote`
+export const apiMessagePollClose = (ulid: string) => base + `/media/message/${ulid}/poll/close`
+
+export const apiSeriesList = (ulid: string) => base + `/media/series/channel/${ulid}`
+export const apiSeries = (ulid: string) => base + `/media/series/${ulid}`
+
+export const apiPlaylists = base + '/media/playlist'
+export const apiPlaylistUser = (ulid: string) => base + `/media/playlist/user/${ulid}`
+export const apiPlaylist = (ulid: string) => base + `/media/playlist/${ulid}`
+export const apiPlaylistAudio = (ulid: string) => base + `/media/playlist/${ulid}/audio`
+export const apiPlaylistAudioDelete = (ulid: string, audioUlid: string) => base + `/media/playlist/${ulid}/audio/${audioUlid}`
+
+export const apiWatchLater = base + '/media/watch-later'
+export const apiMediaWatch = base + '/media/watch'
 
 // 外部API
 export const apiAddress = base + '/search'

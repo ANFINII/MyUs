@@ -13,7 +13,7 @@ from .payment.payment import PaymentAPI
 from .playlist.playlist import PlaylistAPI
 from .relation.relation import RelationAPI
 from .series.series import ManageSeriesAPI, SeriesAPI
-from .setting.setting import SettingCustomAPI, SettingMypageAPI, SettingNotificationAPI, SettingProfileAPI
+from .setting.setting import SettingProfileAPI, SettingMypageAPI, SettingCustomAPI, SettingNotificationAPI
 from .user.user import UserAPI
 from .userpage.userpage import UserpageAPI
 from .watch_later.watch_later import WatchLaterAPI
