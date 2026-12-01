@@ -6,8 +6,8 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError
 from .auth.auth import auth_check
 from .common.schema import ErrorOut, ErrorType
-from .media import convert_videos
-from .schema.media.output import VideoOut
+from .media.convert import convert_videos
+from .media.schema import VideoOut
 from .schema.watch_later import WatchLaterIn, WatchLaterOut
 
 

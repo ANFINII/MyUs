@@ -19,11 +19,9 @@ from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, 
 from .advertise import convert_ads
 from .auth.auth import auth_check
 from .common.schema import ErrorOut, ErrorType, Limit, Offset, SuccessOut
-from .media import convert_videos, convert_audios, convert_hires, convert_blogs, convert_product, convert_comics, convert_pictures, convert_chats
+from .media.convert import convert_videos, convert_audios, convert_hires, convert_blogs, convert_product, convert_comics, convert_pictures, convert_chats
+from .media.schema import BulkDeleteIn, VideoUpdateIn, AudioUpdateIn, HiresIn, BlogUpdateIn, ComicUpdateIn, PictureUpdateIn, ChatUpdateIn, MediaCreateOut, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut, VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut
 from .schema.advertise import AdvertiseCreateIn, AdvertiseListOut, AdvertiseOut, AdvertiseUpdateIn
-from .schema.media.input import BulkDeleteIn, VideoUpdateIn, AudioUpdateIn, HiresIn, BlogUpdateIn, ComicUpdateIn, PictureUpdateIn, ChatUpdateIn
-from .schema.media.output import MediaCreateOut, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut
-from .schema.media.output import VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut
 
 
 UploadedFiles = list[UploadedFile]
