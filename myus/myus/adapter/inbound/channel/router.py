@@ -18,6 +18,34 @@ class ChannelAPI:
     router = Router()
 
     @staticmethod
+    @router.post("", response={200: ChannelCreateOut, 400: ErrorOut, 500: ErrorOut})
+    def create(request: HttpRequest, input: ChannelIn = Form(...), avatar_file: UploadedFile = File(None)):
+        log.info("request", input=input)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        dto = ChannelDTO(**input.model_dump())
+        create_ret = create_user_channel(user_id, dto, avatar_file)
+        if create_ret.is_err:
+            message = create_ret.err_value.message
+            match create_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(create_ret.err_value)
+
+        ulid = create_ret.ok_value
+        return 200, ChannelCreateOut(ulid=ulid)
+
+    @staticmethod
     @router.get("/me", response={200: list[ChannelOut], 400: ErrorOut, 500: ErrorOut})
     def list_me(request: HttpRequest):
         log.info("request")
@@ -110,34 +138,6 @@ class ChannelAPI:
         subscribe = subscribe_ret.ok_value
         data = SubscribeOut(is_subscribe=subscribe.is_subscribe, subscriber_count=subscribe.subscriber_count)
         return 200, data
-
-    @staticmethod
-    @router.post("", response={200: ChannelCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: ChannelIn = Form(...), avatar_file: UploadedFile = File(None)):
-        log.info("request", input=input)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        dto = ChannelDTO(**input.model_dump())
-        create_ret = create_user_channel(user_id, dto, avatar_file)
-        if create_ret.is_err:
-            message = create_ret.err_value.message
-            match create_ret.err_value:
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(create_ret.err_value)
-
-        ulid = create_ret.ok_value
-        return 200, ChannelCreateOut(ulid=ulid)
 
     @staticmethod
     @router.put("/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})

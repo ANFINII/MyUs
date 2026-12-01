@@ -21,6 +21,55 @@ class MessageAPI:
     router = Router()
 
     @staticmethod
+    @router.post("", response={200: MessageOut, 400: ErrorOut, 500: ErrorOut})
+    def create(request: HttpRequest, input: MessageCreateIn):
+        log.info("request", input=input)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        poll = MessagePollCreateDTO(vote_limit=input.poll.vote_limit, ends_at=input.poll.ends_at, options=input.poll.options) if input.poll else None
+        message_ret = create_message(user_id, input.chat_ulid, input.text, input.parent_ulid, poll)
+        if message_ret.is_err:
+            message = message_ret.err_value.message
+            match message_ret.err_value:
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(message_ret.err_value)
+
+        obj = message_ret.ok_value
+        data = MessageOut(
+            ulid=obj.ulid,
+            reply_count=0,
+            text=obj.text,
+            created_at=obj.created_at,
+            updated_at=obj.updated_at,
+            author=AuthorOut(
+                avatar=obj.author.avatar,
+                ulid=obj.author.ulid,
+                nickname=obj.author.nickname,
+                follower_count=obj.author.follower_count,
+            ),
+            reply_authors=[],
+            reactions=[],
+            poll=convert_poll(obj.poll) if obj.poll else None,
+        )
+
+        broadcast_create_message(input.chat_ulid, obj, input.parent_ulid)
+
+        return 200, data
+
+    @staticmethod
     @router.get("/link", response={200: list[MessageLinkOut], 500: ErrorOut})
     def list_links(request: HttpRequest, ulids: Query[list[str]]):
         log.info("request", ulids=ulids)
@@ -107,55 +156,6 @@ class MessageAPI:
 
         replies = replies_ret.ok_value
         data = convert_messages(replies)
-
-        return 200, data
-
-    @staticmethod
-    @router.post("", response={200: MessageOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: MessageCreateIn):
-        log.info("request", input=input)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        poll = MessagePollCreateDTO(vote_limit=input.poll.vote_limit, ends_at=input.poll.ends_at, options=input.poll.options) if input.poll else None
-        message_ret = create_message(user_id, input.chat_ulid, input.text, input.parent_ulid, poll)
-        if message_ret.is_err:
-            message = message_ret.err_value.message
-            match message_ret.err_value:
-                case ForbiddenError():
-                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(message_ret.err_value)
-
-        obj = message_ret.ok_value
-        data = MessageOut(
-            ulid=obj.ulid,
-            reply_count=0,
-            text=obj.text,
-            created_at=obj.created_at,
-            updated_at=obj.updated_at,
-            author=AuthorOut(
-                avatar=obj.author.avatar,
-                ulid=obj.author.ulid,
-                nickname=obj.author.nickname,
-                follower_count=obj.author.follower_count,
-            ),
-            reply_authors=[],
-            reactions=[],
-            poll=convert_poll(obj.poll) if obj.poll else None,
-        )
-
-        broadcast_create_message(input.chat_ulid, obj, input.parent_ulid)
 
         return 200, data
 

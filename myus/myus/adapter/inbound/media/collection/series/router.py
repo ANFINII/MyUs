@@ -17,6 +17,35 @@ class SeriesAPI:
     router = Router()
 
     @staticmethod
+    @router.post("", response={200: SeriesCreateOut, 400: ErrorOut, 500: ErrorOut})
+    def create(request: HttpRequest, input: SeriesCreateIn):
+        log.info("request", input=input)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ret = create_series(user_id, SeriesCreateDTO(**input.model_dump()))
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        new_ulid = ret.ok_value
+        return 200, SeriesCreateOut(ulid=new_ulid)
+
+    @staticmethod
     @router.get("/me", response={200: SeriesListOut, 400: ErrorOut, 500: ErrorOut})
     def list_me(request: HttpRequest, channel_ulid: str):
         log.info("request", channel_ulid=channel_ulid)
@@ -109,35 +138,6 @@ class SeriesAPI:
 
         obj = ret.ok_value
         return 200, convert_series_detail(obj)
-
-    @staticmethod
-    @router.post("", response={200: SeriesCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: SeriesCreateIn):
-        log.info("request", input=input)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        ret = create_series(user_id, SeriesCreateDTO(**input.model_dump()))
-        if ret.is_err:
-            message = ret.err_value.message
-            match ret.err_value:
-                case ForbiddenError():
-                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ret.err_value)
-
-        new_ulid = ret.ok_value
-        return 200, SeriesCreateOut(ulid=new_ulid)
 
     @staticmethod
     @router.put("/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})

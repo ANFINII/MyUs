@@ -20,6 +20,36 @@ class AdvertiseAPI:
     router = Router()
 
     @staticmethod
+    @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
+    def create(request: HttpRequest, input: AdvertiseCreateIn = Form(...), image: UploadedFile = File(...), video: UploadedFile | None = File(None)):
+        log.info("request", input=input, image=image, video=video)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        dto = AdvertiseCreateDTO(**input.model_dump())
+        create_ret = create_ad(user_id, dto, image, video)
+        if create_ret.is_err:
+            message = create_ret.err_value.message
+            match create_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(create_ret.err_value)
+
+        advertise = create_ret.ok_value
+        return 200, MediaCreateOut(ulid=advertise.ulid)
+
+    @staticmethod
     @router.get("/me", response={200: AdvertiseListOut, 400: ErrorOut, 500: ErrorOut})
     def list_me(request: HttpRequest, search: str = "", limit: Limit = AD_PAGE_SIZE, offset: Offset = 0):
         log.info("request", search=search, limit=limit, offset=offset)
@@ -94,36 +124,6 @@ class AdvertiseAPI:
 
         advertise = ad_ret.ok_value
         return 200, convert_ads([advertise], {})[0]
-
-    @staticmethod
-    @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: AdvertiseCreateIn = Form(...), image: UploadedFile = File(...), video: UploadedFile | None = File(None)):
-        log.info("request", input=input, image=image, video=video)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        dto = AdvertiseCreateDTO(**input.model_dump())
-        create_ret = create_ad(user_id, dto, image, video)
-        if create_ret.is_err:
-            message = create_ret.err_value.message
-            match create_ret.err_value:
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(create_ret.err_value)
-
-        advertise = create_ret.ok_value
-        return 200, MediaCreateOut(ulid=advertise.ulid)
 
     @staticmethod
     @router.put("/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})

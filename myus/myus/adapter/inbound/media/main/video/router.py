@@ -25,6 +25,43 @@ class VideoAPI:
     router = Router()
 
     @staticmethod
+    @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
+    def create(
+        request: HttpRequest,
+        input: VideoCreateIn = Form(...),
+        image: UploadedFile = File(...),
+    ):
+        log.info("request", input=input, image=image)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        dto = VideoCreateDTO(**input.model_dump())
+        obj_ret = create_video(user_id=user_id, input=dto, image=image)
+        if obj_ret.is_err:
+            message = obj_ret.err_value.message
+            match obj_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(obj_ret.err_value)
+
+        obj = obj_ret.ok_value
+        data = MediaCreateOut(ulid=obj.ulid)
+        return 200, data
+
+    @staticmethod
     @router.get("/me", response={200: VideoListOut, 400: ErrorOut, 500: ErrorOut})
     def list_me(request: HttpRequest, search: str = "", channel: str = "", limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
         log.info("request", search=search, channel=channel, limit=limit, offset=offset)
@@ -235,43 +272,6 @@ class VideoAPI:
             series=VideoSeriesOut(ulid=obj.series.ulid, title=obj.series.title, items=convert_videos(series_objs)),
         )
 
-        return 200, data
-
-    @staticmethod
-    @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(
-        request: HttpRequest,
-        input: VideoCreateIn = Form(...),
-        image: UploadedFile = File(...),
-    ):
-        log.info("request", input=input, image=image)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        dto = VideoCreateDTO(**input.model_dump())
-        obj_ret = create_video(user_id=user_id, input=dto, image=image)
-        if obj_ret.is_err:
-            message = obj_ret.err_value.message
-            match obj_ret.err_value:
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case ForbiddenError():
-                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(obj_ret.err_value)
-
-        obj = obj_ret.ok_value
-        data = MediaCreateOut(ulid=obj.ulid)
         return 200, data
 
     @staticmethod
