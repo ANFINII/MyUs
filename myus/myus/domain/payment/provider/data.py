@@ -2,14 +2,14 @@ from dataclasses import dataclass
 from datetime import datetime
 from myus.utils.enum.i18n import Country, Locale
 from myus.utils.enum.payment import CancelError, CheckoutError, PaymentMethodSessionError, PaymentProvider, PaymentType, PlanChangeError, RefundError, RevokeError, SellerOnboardError, SellerStatusError, WebhookVerifyError
-from ..data import Money
+from ..data import MoneyData
 from ..event.data import PaymentEventData, ProviderSubscriptionData
 
 
 @dataclass(frozen=True, slots=True)
 class MarketplaceData:
     seller_id: str
-    application_fee: Money
+    application_fee: MoneyData
 
 
 @dataclass(frozen=True, slots=True)
@@ -28,7 +28,7 @@ class RedirectUrlsData:
 class CheckoutData:
     product_code: str
     description: str
-    price: Money
+    price: MoneyData
     payment_type: PaymentType
     customer: CustomerData
     redirect: RedirectUrlsData
@@ -88,7 +88,7 @@ type CancelResult = CancelSuccessData | CancelFailedData
 
 @dataclass(frozen=True, slots=True)
 class RefundSuccessData:
-    amount: Money
+    amount: MoneyData
 
 
 @dataclass(frozen=True, slots=True)

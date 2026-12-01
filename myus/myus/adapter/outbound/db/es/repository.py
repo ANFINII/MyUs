@@ -2,7 +2,7 @@ import pydantic
 from typing import Any
 from django.db import IntegrityError, transaction
 from myus.db.models.es import EsEvent, EsOutbox
-from myus.domain.es.data import EventEnvelope
+from myus.domain.es.data import EventEnvelopeData
 from myus.domain.es.interface import EventStoreInterface
 from myus.utils.common.result import AppendError, ConflictError, FatalError, HistoryCorruptedError, HistoryError, Result
 from ._convert import convert_data, marshal_data, marshal_outbox
@@ -19,9 +19,9 @@ class EventStoreRepository(EventStoreInterface):
         return Result.ok(list(qs.values_list("aggregate_id", flat=True)))
 
     @Result.shield_exception()
-    def load(self, aggregate_type: str, aggregate_id: str, after_seq: int) -> Result[list[EventEnvelope[Any]], HistoryError]:
+    def load(self, aggregate_type: str, aggregate_id: str, after_seq: int) -> Result[list[EventEnvelopeData[Any]], HistoryError]:
         objs = list(EsEvent.objects.filter(aggregate_type=aggregate_type, aggregate_id=aggregate_id, seq__gt=after_seq).order_by("seq"))
-        envelopes: list[EventEnvelope[Any]] = []
+        envelopes: list[EventEnvelopeData[Any]] = []
         for i, obj in enumerate(objs):
             if obj.seq != after_seq + i + 1:
                 return Result.err(HistoryCorruptedError(f"seq gap aggregate={aggregate_type}:{aggregate_id} expected={after_seq + i + 1} actual={obj.seq}"))
@@ -38,7 +38,7 @@ class EventStoreRepository(EventStoreInterface):
         return Result.ok(envelopes)
 
     @Result.shield_exception()
-    def append(self, envelopes: list[EventEnvelope[Any]]) -> Result[None, AppendError]:
+    def append(self, envelopes: list[EventEnvelopeData[Any]]) -> Result[None, AppendError]:
         if len(envelopes) == 0:
             return Result.ok(None)
 

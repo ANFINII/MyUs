@@ -448,7 +448,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 
 #### 料金プラン（`myus/domain/payment/plan.py`）
 - テーブルではなくコードの定数。Free・Basic・Standard・Premium・Ultimate
-- 料金は通貨ごとの `Money` で、円とドル。Stripe の Price の ID は環境変数 `STRIPE_PRICE_ID_*`
+- 料金は通貨ごとの `MoneyData` で、円とドル。Stripe の Price の ID は環境変数 `STRIPE_PRICE_ID_*`
 - 動画のアップロードの上限 `max_video_size` は `usecase/payment/subscription/convert.py` の `get_video_max_size_data` で取る
 - 機能ごとの使える・使えないは、下の表の項目で決める。説明の文にはプランの名前を書かず、この項目を書く
 
@@ -564,7 +564,7 @@ FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プラン�
 #### 方針
 
 - **`None` を使わない**：`| None` の代わりに、判別共用体・初期値 `""`・`0`・`datetime.min`・`Failed` の型で表す
-- **金額は `Money` で包む**：`amount: int` を単独で関数の引数にしない
+- **金額は `MoneyData` で包む**：`amount: int` を単独で関数の引数にしない
 - **`provider` は `PaymentEvent`・`PaymentCustomer`・`PaymentSeller`・`PaymentPayout` だけが持つ**：サブスクリプション・取引は顧客からたどる
 - **決済会社の ID `external_id` は文字列として持つだけ**：ドメインの側で中身を解釈しない
 - **売り手は User**：別の `Merchant` テーブルは作らない。受け取り口座は `PaymentSeller` に、User と口座 ID の対応で持つ。MyUs のプランの課金は `seller_id=""` で表す
@@ -610,14 +610,14 @@ flowchart TB
 #### 通貨
 - 円とドルに対応する。ユーザーの国/地域 `UserProfile.country` で決め、日本は円、それ以外はドル。`utils/functions/map.py` の `country_currency`
 - 契約中は契約の通貨を使う。国/地域を変えても、契約中のプランの請求の通貨は変わらない。契約が無ければ国/地域で決める
-- 料金は `domain/payment/plan.py` の `Plan.prices` に、通貨ごとの `Money` で持つ。金額は最小単位で、$4.00 は 400。FE は `GET /payment/plans` から受け取り、料金を直書きしない
+- 料金は `domain/payment/plan.py` の `Plan.prices` に、通貨ごとの `MoneyData` で持つ。金額は最小単位で、$4.00 は 400。FE は `GET /payment/plans` から受け取り、料金を直書きしない
 - ドルの料金は、円の料金を為替で換算してきりのよい額にそろえた決まった値。550円 → $4.00・1,100円 → $8.00・1,650円 → $12.00・3,300円 → $24.00。為替が大きく動いたら見直す。Stripe の Price の金額を変えても、契約中の人の金額は変わらず、新しく契約する人から変わる。Stripe の Adaptive Pricing は、料金が毎月変わり、画面に正確な金額を出せないので使わない
 - Stripe は Price ID `STRIPE_PRICE_ID_*` をそのまま使い、Price の `currency_options` に通貨ごとの金額を持たせる。checkout で `currency` を渡す。プラン変更は契約の通貨を引き継ぐ
 - 国/地域の候補は YouTube Premium の対象国・地域に中国を足した121。`Country`
 
 通貨を足すときは次の3か所を変える。
 
-1. `domain/payment/plan.py` の各プランの `prices` に、その通貨の `Money` を足す
+1. `domain/payment/plan.py` の各プランの `prices` に、その通貨の `MoneyData` を足す
 2. `utils/functions/map.py` の `country_currency` に、国/地域 → 通貨を1行足す
 3. Stripe のダッシュボードで、4つの Price にその通貨の金額を足す
 
@@ -707,7 +707,7 @@ flowchart TB
 - 月額は 100〜10,000。範囲の外は `error.membershipPriceRange`。通貨の決め方は有料コンテンツと同じ。月額を変えると、これから入る人の月額だけが変わる
 - 設定は `POST /payment/membership`・`save_membership`、状態は `GET /payment/membership`・`get_membership` で読む。月額と、持ち主のプランが下がって新しい加入を止めているか `is_closed`、見ている人が加入中か・解約予定か・期間の終わりを返す
 - 加入は `POST /payment/checkout/membership`・`create_membership_checkout`。自分のチャンネルでなく、持ち主のプランで開けて、まだ加入しておらず、持ち主の口座が使えるときだけ決済の画面を作る。月ごとの Price は Stripe の checkout の中で作る。有料コンテンツと同じ destination charge で、MyUs は月額の 15% `PLATFORM_FEE_RATE` を取る。決済が終わるとユーザーページに戻る
-- 毎月の支払 `invoice.paid` では、売上 `Sale` に加えて、投稿者への送金を `Transfer` で記録する。送金は `PaymentPaidContent.transfer_balances` で受け取る
+- 毎月の支払 `invoice.paid` では、売上 `Sale` に加えて、投稿者への送金を `Transfer` で記録する。送金は `PaymentPaidContentData.transfer_balances` で受け取る
 - メンバーかどうかは `get_channel_member_data` で判定する。持ち主と、加入中か支払の遅れ中のメンバーシップがある人がメンバー。詳細の `mediaUser.is_member` で返す
 - メンバー限定の投稿は、メディアの `is_limited` で印を付ける。6つのメディアすべてで付けられ、有料の部分とは別に判定する
 - メンバーでない人にも、一覧と詳細でタイトル・説明・サムネイルは出す。隠すのは中身で、動画の `video`・`convert`、オーディオの `audio`・`lyric`、ブログの `richtext`・`paid_text`、漫画の `pages`、画像の `images`、チャットの `messages`

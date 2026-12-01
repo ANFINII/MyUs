@@ -4,7 +4,7 @@ from uuid import UUID
 
 
 @dataclass(frozen=True, slots=True)
-class EventEnvelope[E]:
+class EventEnvelopeData[E]:
     event_id: UUID
     aggregate_type: str
     aggregate_id: str

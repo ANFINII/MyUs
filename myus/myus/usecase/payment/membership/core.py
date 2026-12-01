@@ -8,7 +8,7 @@ from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FindError, ForbiddenError, NotFoundError, Result, ValidationError, InputError, WriteError
 from myus.utils.enum.payment import ProductType, PaymentType
-from myus.domain.payment.data import Money
+from myus.domain.payment.data import MoneyData
 from myus.utils.enum.i18n import Locale
 from myus.utils.functions.common import create_frontend_url
 from .convert import get_membership_subscription_data
@@ -101,7 +101,7 @@ def save_membership(user_id: int, channel_ulid: str, price: int) -> Result[None,
         seller_id=user_id,
         type=ProductType.MEMBERSHIP,
         object_id=channel.id,
-        price=Money(amount=price, currency=currency),
+        price=MoneyData(amount=price, currency=currency),
     )
     repo = injector.get(ProductInterface)
     save_ret = repo.bulk_save([data])
@@ -216,7 +216,7 @@ def create_membership_checkout(user_id: int, channel_ulid: str, locale: Locale) 
         payment_type=PaymentType.SUBSCRIPTION,
         customer=CustomerData(user_ulid=user.user.ulid, email=user.user.email),
         redirect=RedirectUrlsData(success_url=userpage_url, cancel_url=userpage_url),
-        marketplace=MarketplaceData(seller_id=seller.external_id, application_fee=Money(amount=product.price.amount * PLATFORM_FEE_RATE // 100, currency=product.price.currency)),
+        marketplace=MarketplaceData(seller_id=seller.external_id, application_fee=MoneyData(amount=product.price.amount * PLATFORM_FEE_RATE // 100, currency=product.price.currency)),
         locale=locale,
     )
 

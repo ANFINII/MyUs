@@ -1,6 +1,6 @@
 from collections.abc import Callable
 from datetime import datetime
-from myus.domain.es.data import EventEnvelope
+from myus.domain.es.data import EventEnvelopeData
 from myus.domain.es.interface import EventStoreInterface
 from myus.utils.common.result import CommandError, ConflictError, FatalError, HistoryCorruptedError, Result, ValidateError
 from myus.utils.functions.es import new_event_id
@@ -14,10 +14,10 @@ def handle_command[S, E](
     repo: EventStoreInterface,
     aggregate_type: str,
     aggregate_id: str,
-    replay: Callable[[list[EventEnvelope[E]]], Result[S, HistoryCorruptedError]],
+    replay: Callable[[list[EventEnvelopeData[E]]], Result[S, HistoryCorruptedError]],
     decide: Callable[[S], Result[list[E], ValidateError]],
     occurred_at: datetime,
-) -> Result[list[EventEnvelope[E]], CommandError]:
+) -> Result[list[EventEnvelopeData[E]], CommandError]:
     for _ in range(COMMAND_RETRY):
         load_ret = repo.load(aggregate_type, aggregate_id, 0)
         if load_ret.is_err:
@@ -39,7 +39,7 @@ def handle_command[S, E](
 
         last_seq = len(history)
         envelopes = [
-            EventEnvelope(
+            EventEnvelopeData(
                 event_id=new_event_id(aggregate_type, aggregate_id, last_seq + i + 1),
                 aggregate_type=aggregate_type,
                 aggregate_id=aggregate_id,

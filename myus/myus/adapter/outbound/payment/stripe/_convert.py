@@ -13,8 +13,8 @@ from stripe.params.checkout import (
     SessionCreateParamsSubscriptionDataTransferData,
 )
 from django.conf import settings
-from myus.domain.payment.data import Money
-from myus.domain.payment.event.data import AdvertisePaidContent, BalanceData, PaymentEventContent, PaymentEventData, PaymentPaidContent, PayoutContent, ProviderSubscriptionData, PurchasePaidContent
+from myus.domain.payment.data import MoneyData
+from myus.domain.payment.event.data import AdvertisePaidContentData, BalanceData, PaymentEventContent, PaymentEventData, PaymentPaidContentData, PayoutContentData, ProviderSubscriptionData, PurchasePaidContentData
 from myus.domain.payment.provider.data import CheckoutData, CheckoutFailedData
 from myus.utils.enum.i18n import Currency, Locale
 from myus.utils.enum.payment import CheckoutError, PaymentProvider, PaymentType, PayoutStatus, SubscriptionStatus, WebhookEventType
@@ -71,7 +71,7 @@ def stripe_mode(payment_type: PaymentType) -> str:
             assert_never(payment_type)
 
 
-def fee_percent(fee: Money, price: Money) -> int:
+def fee_percent(fee: MoneyData, price: MoneyData) -> int:
     if price.amount <= 0:
         return 0
     return int(fee.amount * 100 / price.amount)
@@ -176,12 +176,12 @@ def stripe_period_end(subscription: stripe.Subscription) -> datetime:
     return stripe_datetime(items[0].current_period_end)
 
 
-def stripe_price(subscription: stripe.Subscription) -> Money:
+def stripe_price(subscription: stripe.Subscription) -> MoneyData:
     items = subscription["items"].data
     if len(items) == 0:
-        return Money(amount=0, currency=Currency.JPY)
+        return MoneyData(amount=0, currency=Currency.JPY)
     price = items[0].price
-    return Money(amount=price.unit_amount or 0, currency=Currency(price.currency.upper()))
+    return MoneyData(amount=price.unit_amount or 0, currency=Currency(price.currency.upper()))
 
 
 def stripe_metadata(subscription: stripe.Subscription, key: str) -> str:
@@ -241,10 +241,10 @@ def convert_stripe_balance(balance: stripe.BalanceTransaction) -> BalanceData:
     )
 
 
-def convert_stripe_paid(invoice: stripe.Invoice, balance: stripe.BalanceTransaction, transfer_balances: list[stripe.BalanceTransaction]) -> PaymentPaidContent:
+def convert_stripe_paid(invoice: stripe.Invoice, balance: stripe.BalanceTransaction, transfer_balances: list[stripe.BalanceTransaction]) -> PaymentPaidContentData:
     details = invoice.parent.subscription_details if invoice.parent is not None else None
     metadata = details.metadata if details is not None else None
-    return PaymentPaidContent(
+    return PaymentPaidContentData(
         customer_id=stripe_id(invoice.customer),
         user_ulid=str(metadata["user_ulid"]) if metadata is not None and "user_ulid" in metadata else "",
         subscription_external_id=stripe_id(details.subscription) if details is not None else "",
@@ -254,9 +254,9 @@ def convert_stripe_paid(invoice: stripe.Invoice, balance: stripe.BalanceTransact
     )
 
 
-def convert_stripe_purchase(session: stripe.checkout.Session, payment_intent: stripe.PaymentIntent, charge: stripe.Charge, balance: stripe.BalanceTransaction, transfer_balance: stripe.BalanceTransaction) -> PurchasePaidContent:
+def convert_stripe_purchase(session: stripe.checkout.Session, payment_intent: stripe.PaymentIntent, charge: stripe.Charge, balance: stripe.BalanceTransaction, transfer_balance: stripe.BalanceTransaction) -> PurchasePaidContentData:
     metadata = payment_intent.metadata
-    return PurchasePaidContent(
+    return PurchasePaidContentData(
         customer_id=stripe_id(session.customer),
         user_ulid=session.client_reference_id or "",
         product_code=str(metadata["product_code"]) if "product_code" in metadata else "",
@@ -267,9 +267,9 @@ def convert_stripe_purchase(session: stripe.checkout.Session, payment_intent: st
 
 
 
-def convert_stripe_ad(session: stripe.checkout.Session, payment_intent: stripe.PaymentIntent, charge: stripe.Charge, balance: stripe.BalanceTransaction) -> AdvertisePaidContent:
+def convert_stripe_ad(session: stripe.checkout.Session, payment_intent: stripe.PaymentIntent, charge: stripe.Charge, balance: stripe.BalanceTransaction) -> AdvertisePaidContentData:
     metadata = payment_intent.metadata
-    return AdvertisePaidContent(
+    return AdvertisePaidContentData(
         customer_id=stripe_id(session.customer),
         user_ulid=session.client_reference_id or "",
         advertise_ulid=str(metadata["product_code"]) if "product_code" in metadata else "",
@@ -277,8 +277,8 @@ def convert_stripe_ad(session: stripe.checkout.Session, payment_intent: stripe.P
         balance=convert_stripe_balance(balance),
     )
 
-def convert_stripe_payout(payout: stripe.Payout, balance_external_ids: list[str]) -> PayoutContent:
-    return PayoutContent(
+def convert_stripe_payout(payout: stripe.Payout, balance_external_ids: list[str]) -> PayoutContentData:
+    return PayoutContentData(
         amount=payout.amount,
         currency=stripe_currency(payout.currency),
         status=stripe_payout_status(payout.status),

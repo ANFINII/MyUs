@@ -4,7 +4,7 @@ from myus.domain.payment.product.interface import FilterOption as ProductFilterO
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import NotFoundError, Result, ValidationError, InputError
-from myus.domain.payment.data import Money
+from myus.domain.payment.data import MoneyData
 from myus.domain.payment.provider.data import CheckoutData, CheckoutResult, CustomerData, MarketplaceData, RedirectUrlsData
 from myus.utils.enum.i18n import Locale
 from myus.utils.enum.payment import PaymentType
@@ -93,7 +93,7 @@ def create_product_checkout(user_id: int, product_ulid: str, locale: Locale) -> 
         payment_type=PaymentType.ONE_TIME,
         customer=CustomerData(user_ulid=user.user.ulid, email=user.user.email),
         redirect=RedirectUrlsData(success_url=media_url, cancel_url=media_url),
-        marketplace=MarketplaceData(seller_id=seller.external_id, application_fee=Money(amount=product.price.amount * PLATFORM_FEE_RATE // 100, currency=product.price.currency)),
+        marketplace=MarketplaceData(seller_id=seller.external_id, application_fee=MoneyData(amount=product.price.amount * PLATFORM_FEE_RATE // 100, currency=product.price.currency)),
         locale=locale,
     )
 

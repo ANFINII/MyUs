@@ -1,6 +1,6 @@
 from dataclasses import replace
 from datetime import datetime, timezone
-from myus.domain.payment.data import Money
+from myus.domain.payment.data import MoneyData
 from myus.domain.payment.event.data import ProviderSubscriptionData
 from myus.domain.payment.provider.data import CancelResult, CancelSuccessData, CheckoutData, CheckoutResult, PaymentMethodSessionResult, PlanChangeResult, RefundResult, RefundSuccessData, RevokeResult, SellerOnboardData, SellerOnboardResult, SellerStatusResult, WebhookVerifyResult
 from myus.domain.payment.provider.interface import PaymentInterface
@@ -39,7 +39,7 @@ class FakePayment(PaymentInterface):
     def refund_payment(self, external_id: str, amount: int, idempotency_key: str) -> Result[RefundResult, FatalError]:
         self.refunds.append((external_id, amount))
         self.idempotency_keys.append(idempotency_key)
-        return Result.ok(RefundSuccessData(amount=Money(amount=amount, currency=Currency.JPY)))
+        return Result.ok(RefundSuccessData(amount=MoneyData(amount=amount, currency=Currency.JPY)))
 
     def change_plan(self, external_id: str, product_code: str) -> Result[PlanChangeResult, FatalError]:
         raise NotImplementedError
@@ -65,7 +65,7 @@ def provider_subscription(external_id: str, user_ulid: str, product_code: str, s
         user_ulid=user_ulid,
         product_code=product_code,
         status=status,
-        price=Money(amount=1200, currency=Currency.JPY),
+        price=MoneyData(amount=1200, currency=Currency.JPY),
         started_at=datetime(2026, 10, 1, tzinfo=timezone.utc),
         period_ends_at=datetime(2026, 11, 1, tzinfo=timezone.utc),
         canceled_at=datetime.min.replace(tzinfo=timezone.utc),

@@ -47,24 +47,37 @@
     }
   },
   "properties": {
-    "balances": {
-      "items": {
-        "$ref": "#/$defs/BalanceData"
-      },
-      "title": "Balances",
-      "type": "array"
+    "balance": {
+      "$ref": "#/$defs/BalanceData"
     },
-    "transfer_balances": {
-      "items": {
-        "$ref": "#/$defs/BalanceData"
-      },
-      "title": "Transfer Balances",
-      "type": "array"
+    "customer_id": {
+      "title": "Customer Id",
+      "type": "string"
+    },
+    "product_code": {
+      "title": "Product Code",
+      "type": "string"
+    },
+    "receipt_number": {
+      "title": "Receipt Number",
+      "type": "string"
+    },
+    "transfer_balance": {
+      "$ref": "#/$defs/BalanceData"
+    },
+    "user_ulid": {
+      "title": "User Ulid",
+      "type": "string"
     }
   },
   "required": [
-    "balances"
+    "customer_id",
+    "user_ulid",
+    "product_code",
+    "receipt_number",
+    "balance",
+    "transfer_balance"
   ],
-  "title": "RefundContent",
+  "title": "PurchasePaidContentData",
   "type": "object"
 }

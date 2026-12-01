@@ -5,10 +5,10 @@ from myus.utils.common.result import HistoryCorruptedError, Result
 from myus.utils.enum.payment import SubscriptionStatus
 from .event import SubscriptionActivated, SubscriptionCancellationScheduled, SubscriptionCancellationRevoked, SubscriptionCancellationRequested, SubscriptionCancellationFailed, SubscriptionEnded, SubscriptionEvent, SubscriptionOpened, SubscriptionPaymentPastDue, SubscriptionPlanChanged, SubscriptionRenewed
 from .state import ActiveSubscription, EndedSubscription, IncompleteSubscription, PastDueSubscription, SubscriptionDetail, SubscriptionState
-from ...es.data import EventEnvelope
+from ...es.data import EventEnvelopeData
 
 
-def replay(history: list[EventEnvelope[SubscriptionEvent]]) -> Result[SubscriptionState | None, HistoryCorruptedError]:
+def replay(history: list[EventEnvelopeData[SubscriptionEvent]]) -> Result[SubscriptionState | None, HistoryCorruptedError]:
     state: SubscriptionState | None = None
     for envelope in history:
         apply_ret = apply(state, envelope)
@@ -19,7 +19,7 @@ def replay(history: list[EventEnvelope[SubscriptionEvent]]) -> Result[Subscripti
     return Result.ok(state)
 
 
-def apply(state: SubscriptionState | None, envelope: EventEnvelope[SubscriptionEvent]) -> Result[SubscriptionState, HistoryCorruptedError]:
+def apply(state: SubscriptionState | None, envelope: EventEnvelopeData[SubscriptionEvent]) -> Result[SubscriptionState, HistoryCorruptedError]:
     expected_seq = 1 if state is None else state.seq + 1
     if envelope.seq != expected_seq:
         return Result.err(HistoryCorruptedError(f"seq expected={expected_seq} actual={envelope.seq} aggregate_id={envelope.aggregate_id}"))

@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 from typing import assert_never
 from django.utils.timezone import localdate
 from myus.domain.advertise.interface import AdvertiseInterface, FilterOption as AdvertiseFilterOption, PageOption as AdvertisePageOption, SortOption as AdvertiseSortOption
-from myus.domain.payment.event.data import AdvertisePaidContent, BalanceData, PaymentEventData, PaymentFailedContent, PaymentPaidContent, PayoutContent, ProviderSubscriptionData, PurchasePaidContent, RefundContent
+from myus.domain.payment.event.data import AdvertisePaidContentData, BalanceData, PaymentEventData, PaymentFailedContentData, PaymentPaidContentData, PayoutContentData, ProviderSubscriptionData, PurchasePaidContentData, RefundContentData
 from myus.domain.payment.event.interface import FilterOption as PaymentEventFilterOption, PageOption as PaymentEventPageOption, SortOption as PaymentEventSortOption, PaymentEventInterface
 from myus.domain.payment.ledger.data import LedgerEntryData
 from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
@@ -72,17 +72,17 @@ def apply_payment_event(event: PaymentEventData) -> Result[None, CommandError]:
                 return Result.err(subscription_ret.err_value)
 
             return Result.ok(None)
-        case PaymentPaidContent() as paid:
+        case PaymentPaidContentData() as paid:
             ret = save_payment_data(event, paid)
-        case PaymentFailedContent():
+        case PaymentFailedContentData():
             ret = update_transaction_status(event, PaymentStatus.FAILED)
-        case RefundContent() as refund:
+        case RefundContentData() as refund:
             ret = record_refund(event, refund)
-        case PayoutContent() as payout:
+        case PayoutContentData() as payout:
             ret = save_payout_data(event, payout)
-        case PurchasePaidContent() as purchase:
+        case PurchasePaidContentData() as purchase:
             ret = save_purchase_data(event, purchase)
-        case AdvertisePaidContent() as advertise:
+        case AdvertisePaidContentData() as advertise:
             ret = save_ad_paid_data(event, advertise)
         case _:
             assert_never(event.content)
@@ -94,7 +94,7 @@ def apply_payment_event(event: PaymentEventData) -> Result[None, CommandError]:
 
 
 @Result.shield_exception()
-def save_payment_data(event: PaymentEventData, paid: PaymentPaidContent) -> Result[None, FatalError]:
+def save_payment_data(event: PaymentEventData, paid: PaymentPaidContentData) -> Result[None, FatalError]:
     user_ret = get_user_data(ulid=paid.user_ulid)
     if user_ret.is_err:
         return Result.err(user_ret.err_value)
@@ -178,7 +178,7 @@ def save_payment_data(event: PaymentEventData, paid: PaymentPaidContent) -> Resu
 
 
 @Result.shield_exception()
-def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContent) -> Result[None, FatalError]:
+def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContentData) -> Result[None, FatalError]:
     user_ret = get_user_data(ulid=purchase.user_ulid)
     if user_ret.is_err:
         return Result.err(user_ret.err_value)
@@ -264,7 +264,7 @@ def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContent) -
 
 
 @Result.shield_exception()
-def save_ad_paid_data(event: PaymentEventData, paid: AdvertisePaidContent) -> Result[None, FatalError]:
+def save_ad_paid_data(event: PaymentEventData, paid: AdvertisePaidContentData) -> Result[None, FatalError]:
     user_ret = get_user_data(ulid=paid.user_ulid)
     if user_ret.is_err:
         return Result.err(user_ret.err_value)
@@ -338,7 +338,7 @@ def save_ad_paid_data(event: PaymentEventData, paid: AdvertisePaidContent) -> Re
 
 
 @Result.shield_exception()
-def record_refund(event: PaymentEventData, refund: RefundContent) -> Result[None, FatalError]:
+def record_refund(event: PaymentEventData, refund: RefundContentData) -> Result[None, FatalError]:
     transaction_ret = get_transaction_data(event)
     if transaction_ret.is_err:
         return Result.err(transaction_ret.err_value)
@@ -375,7 +375,7 @@ def record_refund(event: PaymentEventData, refund: RefundContent) -> Result[None
 
 
 @Result.shield_exception()
-def save_payout_data(event: PaymentEventData, payout: PayoutContent) -> Result[None, FatalError]:
+def save_payout_data(event: PaymentEventData, payout: PayoutContentData) -> Result[None, FatalError]:
     repo = injector.get(PayoutInterface)
     ids_ret = repo.get_ids(PayoutFilterOption(provider=event.provider.value, external_id=event.external_id), PayoutSortOption(), PayoutPageOption(limit=1))
     if ids_ret.is_err:

@@ -7,7 +7,7 @@ from myus.domain.advertise.data import AdvertiseData
 from myus.domain.advertise.interface import AdvertiseInterface, FilterOption, PageOption, SortOption, AD_PAGE_SIZE
 from myus.domain.advertise.price import ad_format, format_rate, regions_price
 from myus.domain.advertise.validation import AD_VIDEO_MAX_SECONDS, AD_WEEKS
-from myus.domain.payment.data import Money
+from myus.domain.payment.data import MoneyData
 from myus.domain.payment.plan import get_plan
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
@@ -74,7 +74,7 @@ def create_ad(user_id: int, input: AdvertiseCreateDTO, image: UploadedFile, vide
     is_all = input.type == AdType.ALL
     currency = country_currency(user.profile.country)
     format = ad_format(duration)
-    price = Money(amount=0, currency=currency)
+    price = MoneyData(amount=0, currency=currency)
     if is_all:
         price_ret = get_ad_price_data(input.weeks, format, input.regions, currency)
         if price_ret.is_err:

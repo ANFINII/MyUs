@@ -6,7 +6,7 @@ from myus.domain.media.comic.data import ComicData
 from myus.domain.media.comic.interface import ComicInterface
 from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, SortOption
 from myus.domain.media.validation import validate_published_at, update_published_at
-from myus.domain.payment.data import Money
+from myus.domain.payment.data import MoneyData
 from myus.domain.payment.product.data import ProductData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
@@ -345,7 +345,7 @@ def update_comic(user_id: int, ulid: str, input: ComicUpdateDTO, image: Uploaded
             seller_id=user_id,
             type=ProductType.COMIC,
             object_id=obj.id,
-            price=Money(amount=input.price, currency=currency),
+            price=MoneyData(amount=input.price, currency=currency),
         )
 
     new_paths = [save_upload(p, ImageUpload.COMIC_PAGE, obj.channel.ulid) for p in new_pages]

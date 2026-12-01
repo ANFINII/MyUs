@@ -11,7 +11,7 @@ from myus.utils.enum.payment import SubscriptionStatus, PaymentType
 from myus.utils.enum.user import PlanName
 from myus.utils.functions.map import country_currency
 from myus.utils.functions.transaction import atomic_result
-from myus.domain.payment.data import Money
+from myus.domain.payment.data import MoneyData
 from myus.utils.enum.i18n import Locale
 from myus.utils.functions.common import create_frontend_url
 from .convert import get_active_subscription_data, cancel_subscription_data, save_provider_subscription_data, save_subscription_projection_data
@@ -66,7 +66,7 @@ def create_checkout(user_id: int, plan_name: str, locale: Locale) -> Result[Chec
             success_url=f"{frontend_url}/setting/payment/success",
             cancel_url=f"{frontend_url}/setting/payment/cancel",
         ),
-        marketplace=MarketplaceData(seller_id="", application_fee=Money(amount=0, currency=currency)),
+        marketplace=MarketplaceData(seller_id="", application_fee=MoneyData(amount=0, currency=currency)),
         locale=locale,
     )
 
