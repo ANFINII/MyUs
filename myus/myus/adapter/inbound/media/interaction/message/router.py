@@ -224,7 +224,7 @@ class MessageAPI:
 
     @staticmethod
     @router.post("/{message_ulid}/reaction", response={200: MessageReactionOut, 400: ErrorOut, 500: ErrorOut})
-    def toggle_reaction(request: HttpRequest, message_ulid: str, input: MessageReactionIn):
+    def save_reaction(request: HttpRequest, message_ulid: str, input: MessageReactionIn):
         log.info("request", message_ulid=message_ulid, input=input)
 
         user_id_ret = auth_check(request)
