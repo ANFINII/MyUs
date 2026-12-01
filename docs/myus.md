@@ -423,7 +423,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 
 #### MessagePoll
 - メッセージに付ける投票。選択肢 `MessagePollOption` は2〜10個で、1人が選べる数 `vote_limit` と締め切り `ends_at` を作った人が決める
-- 票は `POST /media/interaction/message/<ulid>/poll/vote`、作った人が締め切るのは `POST /media/interaction/message/<ulid>/poll/close`。締め切りを過ぎると締め切った扱いになる
+- 票は `POST /media/interaction/message/<ulid>/poll/vote`、作った人が締め切るのは `PUT /media/interaction/message/<ulid>/poll/close`。締め切りを過ぎると締め切った扱いになる
 - 投票は匿名にする。選択肢ごとの数 `vote_count`・投票した人数 `voter_count`・自分が選んだか `is_voted` だけを返し、誰がどれを選んだかは見せない
 
 #### Follow

@@ -42,6 +42,35 @@ ids: list[int] = ids_ret.ok_value
 - Repository そのものを取り出す関数は `get_xxx_repository` とし、`_data` を付けない: `get_media_repository`・`get_payment_repository`・`get_ai_repository`
 - Data 以外を変換する関数は `_data` を付けない: `convert_content`・`marshal_content`・`marshal_outbox`
 
+### router のメソッド
+
+`adapter/inbound` の `router.py` のメソッドは、レコードに何をするかの動詞で名付け、HTTP もそれに合わせる。並び順は [order.md](order.md) の「決まった並び」にある。
+
+| していること | 動詞 | HTTP | 例 |
+|------|------|------|-----|
+| 作る | `create` | POST | `create`・`create_view`・`create_poll_vote` |
+| 一覧を読む | `list` | GET | `list`・`list_me`・`list_personal`・`list_children` |
+| 1件を読む | `get` | GET | `get`・`get_me`・`get_hires` |
+| 書き換える | `update` | PUT | `update`・`update_hires`・`update_notification` |
+| 消す | `delete` | DELETE | `delete`・`delete_hires`・`delete_notification` |
+| 作る・書き換える・消すのどれになるかが、今の状態で決まる | `save` | POST | `save_follow`・`save_subscribe`・`save_like_media`・`save_reaction` |
+
+- 自分のものは `_me` を付ける: `list_me`・`get_me`。公開のものが無ければ付けない
+- 下のリソースは「動詞_名詞」にする: `get_hires`・`update_hires`・`create_poll_vote`
+- 一覧を返すものを `get` にしない
+- HTTP の名前・`toggle`・`manage` は使わない
+
+```python
+# よい例
+def update_notification(request: HttpRequest, input: NotificationIn): ...  # PUT
+def save_like_media(request: HttpRequest, input: LikeMediaIn): ...  # POST
+
+# だめな例
+def post_notification_confirmed(request: HttpRequest, input: NotificationIn): ...
+def toggle_like_media(request: HttpRequest, input: LikeMediaIn): ...
+def get_followers(request: HttpRequest): ...  # 一覧なのに get
+```
+
 ## インポート
 
 - ファイルの先頭で行う。ローカルインポートと `TYPE_CHECKING` は使わない

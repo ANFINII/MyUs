@@ -34,8 +34,8 @@ export const postMessagePollVote = async (ulid: string, request: MessagePollVote
   return await apiOut(apiClient('json').post(apiMessagePollVote(ulid), camelSnake(request)))
 }
 
-export const postMessagePollClose = async (ulid: string): Promise<ApiOut<MessagePollOut>> => {
-  return await apiOut(apiClient('json').post(apiMessagePollClose(ulid)))
+export const putMessagePollClose = async (ulid: string): Promise<ApiOut<MessagePollOut>> => {
+  return await apiOut(apiClient('json').put(apiMessagePollClose(ulid)))
 }
 
 export const postMessageAi = async (request: MessageAiIn): Promise<ApiOut<MessageAiOut>> => {
