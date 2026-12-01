@@ -51,7 +51,7 @@ class MediaViewAPI:
 
     @staticmethod
     @router.post("", response={200: MediaViewOut, 400: ErrorOut, 500: ErrorOut})
-    def post(request: HttpRequest, input: MediaViewIn):
+    def post_view(request: HttpRequest, input: MediaViewIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)

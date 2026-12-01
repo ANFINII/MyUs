@@ -12,6 +12,9 @@ class HashtagOut(BaseModel):
     name: str
 
 
+HashtagsOut = list[HashtagOut]
+
+
 class MediaHashtagsIn(BaseModel):
     media_type: MediaType
     media_ulid: str

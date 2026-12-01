@@ -22,7 +22,7 @@ class MessageAPI:
 
     @staticmethod
     @router.post("", response={200: MessageOut, 400: ErrorOut, 500: ErrorOut})
-    def post(request: HttpRequest, input: MessageCreateIn):
+    def create(request: HttpRequest, input: MessageCreateIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
@@ -70,6 +70,34 @@ class MessageAPI:
         return 200, data
 
     @staticmethod
+    @router.get("/link", response={200: list[MessageLinkOut], 500: ErrorOut})
+    def list_links(request: HttpRequest, ulids: Query[list[str]]):
+        log.info("request", ulids=ulids)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        links_ret = get_message_links(user_id, ulids)
+        if links_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        links = links_ret.ok_value
+        data = [
+            MessageLinkOut(
+                ulid=m.ulid,
+                chat_title=m.chat_title,
+                text=m.text,
+                is_joinable=m.is_joinable,
+                created_at=m.created_at,
+                author=convert_author(m.author),
+            ) for m in links
+        ]
+
+        return 200, data
+
+    @staticmethod
     @router.post("/ai", response={200: MessageAiOut, 400: ErrorOut, 500: ErrorOut})
     def post_ai(request: HttpRequest, input: MessageAiIn):
         log.info("request", chat_ulid=input.chat_ulid)
@@ -99,34 +127,6 @@ class MessageAPI:
 
         ai = ask_ret.ok_value
         return 200, MessageAiOut(provider=ai.provider, model=ai.model, text=ai.text)
-
-    @staticmethod
-    @router.get("/link", response={200: list[MessageLinkOut], 500: ErrorOut})
-    def get_link(request: HttpRequest, ulids: Query[list[str]]):
-        log.info("request", ulids=ulids)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        links_ret = get_message_links(user_id, ulids)
-        if links_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        links = links_ret.ok_value
-        data = [
-            MessageLinkOut(
-                ulid=m.ulid,
-                chat_title=m.chat_title,
-                text=m.text,
-                is_joinable=m.is_joinable,
-                created_at=m.created_at,
-                author=convert_author(m.author),
-            ) for m in links
-        ]
-
-        return 200, data
 
     @staticmethod
     @router.get("/{message_ulid}", response={200: list[MessageOut], 400: ErrorOut, 500: ErrorOut})
@@ -161,7 +161,7 @@ class MessageAPI:
 
     @staticmethod
     @router.put("/{message_ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def put(request: HttpRequest, message_ulid: str, input: MessageUpdateIn):
+    def update(request: HttpRequest, message_ulid: str, input: MessageUpdateIn):
         log.info("request", message_ulid=message_ulid, input=input)
 
         user_id_ret = auth_check(request)

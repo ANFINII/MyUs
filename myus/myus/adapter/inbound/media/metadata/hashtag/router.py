@@ -5,7 +5,7 @@ from myus.usecase.media.metadata.hashtag.core import get_master_hashtags, update
 from myus.usecase.media.metadata.hashtag.dto import HashtagDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
-from .schema import HashtagOut, MediaHashtagsIn
+from .schema import HashtagOut, HashtagsOut, MediaHashtagsIn
 from ....auth.router import auth_check
 from ....common.schema import ErrorOut, ErrorType
 
@@ -16,8 +16,8 @@ class HashtagAPI:
     router = Router()
 
     @staticmethod
-    @router.get("", response={200: list[HashtagOut], 400: ErrorOut, 500: ErrorOut})
-    def get(request: HttpRequest):
+    @router.get("", response={200: HashtagsOut, 400: ErrorOut, 500: ErrorOut})
+    def list(request: HttpRequest):
         log.info("request")
 
         user_id_ret = auth_check(request)
@@ -36,8 +36,8 @@ class HashtagAPI:
         return 200, [HashtagOut(ulid=h.ulid, name=h.name) for h in hashtags]
 
     @staticmethod
-    @router.put("", response={200: list[HashtagOut], 400: ErrorOut, 500: ErrorOut})
-    def put(request: HttpRequest, input: MediaHashtagsIn):
+    @router.put("", response={200: HashtagsOut, 400: ErrorOut, 500: ErrorOut})
+    def update(request: HttpRequest, input: MediaHashtagsIn):
         log.info("request", media_type=input.media_type.value, media_ulid=input.media_ulid)
 
         user_id_ret = auth_check(request)

@@ -17,28 +17,8 @@ class WatchLaterAPI:
     router = Router()
 
     @staticmethod
-    @router.get("", response={200: list[VideoOut], 400: ErrorOut, 500: ErrorOut})
-    def list(request: HttpRequest):
-        log.info("request")
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        videos_ret = get_watch_later_videos(user_id)
-        if videos_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        videos = videos_ret.ok_value
-        return 200, convert_videos(videos)
-
-    @staticmethod
     @router.post("", response={200: WatchLaterOut, 400: ErrorOut, 500: ErrorOut})
-    def post(request: HttpRequest, input: WatchLaterIn):
+    def create(request: HttpRequest, input: WatchLaterIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
@@ -62,3 +42,23 @@ class WatchLaterAPI:
 
         is_watch_later = ret.ok_value
         return 200, WatchLaterOut(is_watch_later=is_watch_later)
+
+    @staticmethod
+    @router.get("", response={200: list[VideoOut], 400: ErrorOut, 500: ErrorOut})
+    def list(request: HttpRequest):
+        log.info("request")
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        videos_ret = get_watch_later_videos(user_id)
+        if videos_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        videos = videos_ret.ok_value
+        return 200, convert_videos(videos)

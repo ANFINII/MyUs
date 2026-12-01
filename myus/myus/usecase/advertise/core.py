@@ -32,6 +32,97 @@ AD_PERSONAL_LIMIT = 5
 
 
 @Result.shield_exception()
+def create_ad(user_id: int, input: AdvertiseCreateDTO, image: UploadedFile, video: UploadedFile | None) -> Result[AdvertiseData, InputError]:
+    if has_url(input.url):
+        return Result.err(ValidationError("error.urlInvalid"))
+
+    if input.type == AdType.ONE and input.ends_on is None:
+        return Result.err(ValidationError("error.adPeriodRequired"))
+
+    if input.type == AdType.ALL and input.weeks not in AD_WEEKS:
+        return Result.err(ValidationError("error.adWeeksInvalid"))
+
+    upload_ret = validate_uploads([(image, ImageUpload.ADVERTISE), (video, MediaUpload.ADVERTISE)])
+    if upload_ret.is_err:
+        return Result.err(upload_ret.err_value)
+
+    duration = probe_upload(video, probe_duration) if video is not None else 0.0
+    if video is not None and not 0 < duration <= AD_VIDEO_MAX_SECONDS:
+        log.info("video too long", user_id=user_id, duration=duration)
+        return Result.err(ValidationError("error.adVideoTooLong"))
+
+    repo = injector.get(AdvertiseInterface)
+    if input.type == AdType.ONE:
+        count_ret = repo.count(FilterOption(owner_id=user_id, advertise_type=AdType.ONE))
+        if count_ret.is_err:
+            return Result.err(count_ret.err_value)
+
+        count = count_ret.ok_value
+        if count >= AD_PERSONAL_LIMIT:
+            log.error("limit exceeded", user_id=user_id, count=count)
+            return Result.err(ValidationError("error.createFailed"))
+
+    user_ret = get_user_data(user_id=user_id)
+    if user_ret.is_err:
+        return Result.err(user_ret.err_value)
+
+    user = user_ret.ok_value
+    if user is None:
+        log.error("not found", user_id=user_id)
+        return Result.err(NotFoundError("error.createFailed"))
+
+    is_all = input.type == AdType.ALL
+    currency = country_currency(user.profile.country)
+    format = ad_format(duration)
+    price = Money(amount=0, currency=currency)
+    if is_all:
+        price_ret = get_ad_price_data(input.weeks, format, input.regions, currency)
+        if price_ret.is_err:
+            return Result.err(price_ret.err_value)
+
+        ad_price = price_ret.ok_value
+        price = ad_price.price
+
+    new_data = AdvertiseData(
+        id=0,
+        ulid="",
+        author_id=user_id,
+        transaction_id=0,
+        title=input.title,
+        url=input.url,
+        content=input.content,
+        image=save_upload(image, ImageUpload.ADVERTISE, user.user.ulid),
+        video=save_upload(video, MediaUpload.ADVERTISE, user.user.ulid) if video is not None else "",
+        type=input.type,
+        format=format,
+        status=AdStatus.PENDING if is_all else AdStatus.ACTIVE,
+        price=price,
+        weeks=input.weeks if is_all else 0,
+        impression=0,
+        view_count=0,
+        is_published=input.is_published,
+        ends_on=None if is_all else input.ends_on,
+        created_at=datetime.min,
+        updated_at=datetime.min,
+        regions=input.regions if is_all else [],
+    )
+
+    new_ids_ret = repo.bulk_save([new_data])
+    if new_ids_ret.is_err:
+        return Result.err(new_ids_ret.err_value)
+
+    new_ids = new_ids_ret.ok_value
+    assert len(new_ids) == 1, "作成に失敗しました"
+
+    objs_ret = repo.bulk_get(new_ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(objs[0])
+
+
+@Result.shield_exception()
 def get_ads_me(user_id: int, search: str, page: PageOption = PageOption(limit=AD_PAGE_SIZE)) -> Result[tuple[list[AdvertiseData], int], FatalError]:
     repo = injector.get(AdvertiseInterface)
     filter = FilterOption(search=search, owner_id=user_id)
@@ -169,97 +260,6 @@ def get_ad_me(user_id: int, ulid: str) -> Result[AdvertiseData, FindError]:
         image=create_url(obj.image),
         video=create_url(obj.video),
     ))
-
-
-@Result.shield_exception()
-def create_ad(user_id: int, input: AdvertiseCreateDTO, image: UploadedFile, video: UploadedFile | None) -> Result[AdvertiseData, InputError]:
-    if has_url(input.url):
-        return Result.err(ValidationError("error.urlInvalid"))
-
-    if input.type == AdType.ONE and input.ends_on is None:
-        return Result.err(ValidationError("error.adPeriodRequired"))
-
-    if input.type == AdType.ALL and input.weeks not in AD_WEEKS:
-        return Result.err(ValidationError("error.adWeeksInvalid"))
-
-    upload_ret = validate_uploads([(image, ImageUpload.ADVERTISE), (video, MediaUpload.ADVERTISE)])
-    if upload_ret.is_err:
-        return Result.err(upload_ret.err_value)
-
-    duration = probe_upload(video, probe_duration) if video is not None else 0.0
-    if video is not None and not 0 < duration <= AD_VIDEO_MAX_SECONDS:
-        log.info("video too long", user_id=user_id, duration=duration)
-        return Result.err(ValidationError("error.adVideoTooLong"))
-
-    repo = injector.get(AdvertiseInterface)
-    if input.type == AdType.ONE:
-        count_ret = repo.count(FilterOption(owner_id=user_id, advertise_type=AdType.ONE))
-        if count_ret.is_err:
-            return Result.err(count_ret.err_value)
-
-        count = count_ret.ok_value
-        if count >= AD_PERSONAL_LIMIT:
-            log.error("limit exceeded", user_id=user_id, count=count)
-            return Result.err(ValidationError("error.createFailed"))
-
-    user_ret = get_user_data(user_id=user_id)
-    if user_ret.is_err:
-        return Result.err(user_ret.err_value)
-
-    user = user_ret.ok_value
-    if user is None:
-        log.error("not found", user_id=user_id)
-        return Result.err(NotFoundError("error.createFailed"))
-
-    is_all = input.type == AdType.ALL
-    currency = country_currency(user.profile.country)
-    format = ad_format(duration)
-    price = Money(amount=0, currency=currency)
-    if is_all:
-        price_ret = get_ad_price_data(input.weeks, format, input.regions, currency)
-        if price_ret.is_err:
-            return Result.err(price_ret.err_value)
-
-        ad_price = price_ret.ok_value
-        price = ad_price.price
-
-    new_data = AdvertiseData(
-        id=0,
-        ulid="",
-        author_id=user_id,
-        transaction_id=0,
-        title=input.title,
-        url=input.url,
-        content=input.content,
-        image=save_upload(image, ImageUpload.ADVERTISE, user.user.ulid),
-        video=save_upload(video, MediaUpload.ADVERTISE, user.user.ulid) if video is not None else "",
-        type=input.type,
-        format=format,
-        status=AdStatus.PENDING if is_all else AdStatus.ACTIVE,
-        price=price,
-        weeks=input.weeks if is_all else 0,
-        impression=0,
-        view_count=0,
-        is_published=input.is_published,
-        ends_on=None if is_all else input.ends_on,
-        created_at=datetime.min,
-        updated_at=datetime.min,
-        regions=input.regions if is_all else [],
-    )
-
-    new_ids_ret = repo.bulk_save([new_data])
-    if new_ids_ret.is_err:
-        return Result.err(new_ids_ret.err_value)
-
-    new_ids = new_ids_ret.ok_value
-    assert len(new_ids) == 1, "作成に失敗しました"
-
-    objs_ret = repo.bulk_get(new_ids)
-    if objs_ret.is_err:
-        return Result.err(objs_ret.err_value)
-
-    objs = objs_ret.ok_value
-    return Result.ok(objs[0])
 
 
 @Result.shield_exception()
