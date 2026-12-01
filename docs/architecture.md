@@ -68,7 +68,7 @@ flowchart LR
 
 | ディレクトリ | 役割 |
 |---|---|
-| `adapter/inbound/<ドメイン>/` | django-ninja のエンドポイントと WebSocket の consumer。入力の検証と、`Result` から HTTP レスポンスへの変換。router は `router.py`、API の入出力スキーマは `schema.py`、出力への変換は `convert.py`。WebSocket の consumer は `websocket/consumer.py`。本人だけの API も公開の API と同じ class に置く。自分のものを読む API は `list_me`・`get_me` にし、URL は `/media/video/me` のようにする。公開の1件の取得が無い広告は、自分の1件も `get`・`/advertise/{ulid}` にする。作成・更新・削除は公開と同じ URL に置く |
+| `adapter/inbound/<ドメイン>/` | django-ninja のエンドポイントと WebSocket の consumer。入力の検証と、`Result` から HTTP レスポンスへの変換。router は `router.py`、API の入出力スキーマは `schema.py`、出力への変換は `convert.py`。WebSocket の consumer は `websocket/consumer.py`。本人だけの API も公開の API と同じ class に置く。自分のものを読む API は `list_me`・`get_me` にし、URL は `/media/video/me` のようにする。公開のものが無いときは `/me` を付けない。広告の1件は `get`・`/advertise/{ulid}`、チャンネルの一覧は `list`・`/channel` にする。作成・更新・削除は公開と同じ URL に置く |
 | `adapter/inbound/common/` | どの router も使うスキーマ。`ErrorOut`・`SuccessOut` など |
 | `adapter/inbound/routers.py` | django-ninja のルーターをまとめて登録する（`config/urls.py` が読む） |
 | `adapter/outbound/db/` | repository の実装（Django ORM）。共通の部品は `common.py`（`get_save_new_ids`・`page_queryset`・`sort_ids`） |

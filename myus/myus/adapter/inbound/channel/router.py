@@ -46,39 +46,6 @@ class ChannelAPI:
         return 200, ChannelCreateOut(ulid=ulid)
 
     @staticmethod
-    @router.get("/me", response={200: list[ChannelOut], 400: ErrorOut, 500: ErrorOut})
-    def list_me(request: HttpRequest):
-        log.info("request")
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        channels_ret = get_user_channels(user_id)
-        if channels_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        channels = channels_ret.ok_value
-        data = [
-            ChannelOut(
-                ulid=str(c.ulid),
-                avatar=create_url(c.avatar),
-                name=c.name,
-                description=c.description,
-                is_default=c.is_default,
-                subscriber_count=c.subscriber_count,
-                owner=ChannelOwnerOut(ulid=c.owner.ulid, nickname=c.owner.nickname, avatar=create_url(c.owner.avatar)),
-            )
-            for c in channels
-        ]
-
-        return 200, data
-
-    @staticmethod
     @router.get("/subscribe", response={200: list[ChannelOut], 400: ErrorOut, 500: ErrorOut})
     def list_subscribe(request: HttpRequest):
         log.info("request")
@@ -137,6 +104,39 @@ class ChannelAPI:
 
         subscribe = subscribe_ret.ok_value
         data = SubscribeOut(is_subscribe=subscribe.is_subscribe, subscriber_count=subscribe.subscriber_count)
+        return 200, data
+
+    @staticmethod
+    @router.get("", response={200: list[ChannelOut], 400: ErrorOut, 500: ErrorOut})
+    def list(request: HttpRequest):
+        log.info("request")
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        channels_ret = get_user_channels(user_id)
+        if channels_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        channels = channels_ret.ok_value
+        data = [
+            ChannelOut(
+                ulid=str(c.ulid),
+                avatar=create_url(c.avatar),
+                name=c.name,
+                description=c.description,
+                is_default=c.is_default,
+                subscriber_count=c.subscriber_count,
+                owner=ChannelOwnerOut(ulid=c.owner.ulid, nickname=c.owner.nickname, avatar=create_url(c.owner.avatar)),
+            )
+            for c in channels
+        ]
+
         return 200, data
 
     @staticmethod
