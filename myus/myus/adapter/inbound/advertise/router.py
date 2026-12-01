@@ -9,10 +9,9 @@ from myus.utils.common.result import FatalError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
 from myus.utils.functions.common import get_client_ip
 from .convert import convert_ads
-from .schema import AdvertiseListOut, AdvertiseViewOut, AdvertiseCreateIn, AdvertiseOut, AdvertiseUpdateIn
+from .schema import AdvertiseListOut, AdvertiseViewOut, AdvertiseCreateIn, AdvertiseCreateOut, AdvertiseOut, AdvertiseUpdateIn
 from ..auth.router import auth_check
-from ..common.schema import ErrorOut, Limit, Offset, SuccessOut
-from ..media.main.schema import BulkDeleteIn, MediaCreateOut
+from ..common.schema import BulkDeleteIn, ErrorOut, Limit, Offset, SuccessOut
 
 
 class AdvertiseAPI:
@@ -21,7 +20,7 @@ class AdvertiseAPI:
     router = Router()
 
     @staticmethod
-    @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
+    @router.post("", response={200: AdvertiseCreateOut, 400: ErrorOut, 500: ErrorOut})
     def create(request: HttpRequest, input: AdvertiseCreateIn = Form(...), image: UploadedFile = File(...), video: UploadedFile | None = File(None)):
         log.info("request", input=input, image=image, video=video)
 
@@ -48,7 +47,7 @@ class AdvertiseAPI:
                     assert_never(create_ret.err_value)
 
         advertise = create_ret.ok_value
-        return 200, MediaCreateOut(ulid=advertise.ulid)
+        return 200, AdvertiseCreateOut(ulid=advertise.ulid)
 
     @staticmethod
     @router.get("/me", response={200: AdvertiseListOut, 400: ErrorOut, 500: ErrorOut})

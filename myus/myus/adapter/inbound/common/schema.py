@@ -17,6 +17,10 @@ Url = Annotated[str, Field(max_length=URL_MAX_LENGTH)]
 UploadedFiles = list[UploadedFile]
 
 
+class BulkDeleteIn(BaseModel):
+    ulids: list[str]
+
+
 class ErrorOut(BaseModel):
     type: ErrorType
     message: str

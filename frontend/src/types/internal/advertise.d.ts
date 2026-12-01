@@ -26,6 +26,10 @@ export interface AdvertiseUpdateIn {
   video?: File
 }
 
+export interface AdvertiseCreateOut {
+  ulid: string
+}
+
 export interface AdvertiseOut {
   ulid: string
   title: string
