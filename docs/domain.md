@@ -159,7 +159,7 @@ NG ワードを含まない、同じものがまだない、のように DB を�
 - リクエストにある参照先、たとえばカテゴリやチャンネルの ulid が見つからないのはルールではない。探す関数 `get_xxx_data` で扱う。カテゴリは FE が必ず選ばせるので、`get_category_data` は見つからなければ `FatalError` を返す
 - `subscribe` の `UniqueConstraint` のような DB の制約は、ルールをすり抜けたときの最後の守りとして残す。`IntegrityError` を adapter で `ValidationError` に変えて返す形にはしない
 
-まだこの形になっていないもの：ハッシュタグの NG ワードは、今も `usecase/hashtag/convert.py` の `has_ng_word` が確かめている。この形にするなら、`domain/hashtag/validation.py` の `validate_ng_word(name, ng_words)` に移す。だめな名前はエラーにせず読み飛ばす今の動きは変えない。
+まだこの形になっていないもの：ハッシュタグの NG ワードは、今も `usecase/metadata/hashtag/convert.py` の `has_ng_word` が確かめている。この形にするなら、`domain/hashtag/validation.py` の `validate_ng_word(name, ng_words)` に移す。だめな名前はエラーにせず読み飛ばす今の動きは変えない。
 
 ### プランで決まるルール
 

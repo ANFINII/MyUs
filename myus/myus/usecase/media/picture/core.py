@@ -22,9 +22,9 @@ from .convert import create_picture_data, convert_picture_upload
 from .dto import PictureCreateDTO, PictureDetailDTO
 from ..common import media_sort_type, get_media_user_data
 from ..dto import MediaCreateDTO
-from ...category.convert import get_category_data
 from ...channel.core import get_channel_data
 from ...comment.convert import get_comments_data
+from ...metadata.category.convert import get_category_data
 from ...notification.convert import create_notification_data
 from ...payment.membership.convert import get_channel_member_data
 from ...payment.product.convert import get_product_data, get_purchase_ids_data

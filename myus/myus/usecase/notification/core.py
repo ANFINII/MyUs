@@ -8,7 +8,7 @@ from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.payment import ProductType
 from .convert import create_notification_data, get_notification_data, get_notification_user_map_data, get_user_enabled_types_data, CHAT_EXPIRE_NOTICE_DAYS
-from ..notification.dto import NotificationItemDTO, NotificationDTO
+from .dto import NotificationItemDTO, NotificationDTO
 
 
 @Result.shield_exception()

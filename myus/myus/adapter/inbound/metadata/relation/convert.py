@@ -1,4 +1,4 @@
-from myus.usecase.relation.dto import RelationItemDTO
+from myus.usecase.metadata.relation.dto import RelationItemDTO
 from .schema import RelationItemOut
 
 

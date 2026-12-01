@@ -123,14 +123,6 @@ export const apiPictureUrl = (ulid: string) => base + `/media/picture/${ulid}/ur
 export const apiChats = base + '/media/chat'
 export const apiChat = (ulid: string) => base + `/media/chat/${ulid}`
 
-export const apiMediaCategory = base + '/media/category'
-export const apiMediaHashtag = base + '/media/hashtag'
-
-export const apiRelation = (mediaType: string, ulid: string) => base + `/media/relation/${mediaType}/${ulid}`
-export const apiRelationChildren = (mediaType: string, ulid: string) => base + `/media/relation/${mediaType}/${ulid}/children`
-export const apiRelationChild = (mediaType: string, ulid: string, childType: string, childUlid: string) =>
-  base + `/media/relation/${mediaType}/${ulid}/children/${childType}/${childUlid}`
-
 export const apiMediaView = base + '/media/view'
 
 export const apiComments = base + '/media/comment'
@@ -155,6 +147,15 @@ export const apiPlaylistUser = (ulid: string) => base + `/media/playlist/user/${
 
 export const apiWatchLater = base + '/media/watch-later'
 export const apiMediaWatch = base + '/media/watch'
+
+// Metadata
+export const apiCategory = base + '/metadata/category'
+export const apiHashtag = base + '/metadata/hashtag'
+
+export const apiRelation = (mediaType: string, ulid: string) => base + `/metadata/relation/${mediaType}/${ulid}`
+export const apiRelationChildren = (mediaType: string, ulid: string) => base + `/metadata/relation/${mediaType}/${ulid}/children`
+export const apiRelationChild = (mediaType: string, ulid: string, childType: string, childUlid: string) =>
+  base + `/metadata/relation/${mediaType}/${ulid}/children/${childType}/${childUlid}`
 
 // 外部API
 export const apiAddress = base + '/search'

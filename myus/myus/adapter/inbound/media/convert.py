@@ -6,8 +6,8 @@ from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.video.data import VideoData
 from myus.utils.functions.file import create_comic_page_url, create_picture_image_url
 from .schema import VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut, HiresOut, ComicPageOut, PictureImageOut
-from ..category.convert import convert_category
 from ..channel.convert import convert_channel
+from ..metadata.category.convert import convert_category
 
 
 def convert_videos(objs: list[VideoData], is_owner: bool = False) -> list[VideoOut]:

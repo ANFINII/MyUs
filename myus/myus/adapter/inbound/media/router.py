@@ -26,8 +26,8 @@ from ..auth.router import auth_check
 from ..channel.convert import convert_channel
 from ..comment.convert import convert_comments
 from ..common.schema import ErrorOut, ErrorType, Limit, Offset
-from ..hashtag.convert import convert_hashtags
 from ..message.convert import convert_messages
+from ..metadata.hashtag.convert import convert_hashtags
 from ..payment.convert import convert_product
 from ..user.convert import convert_media_user
 

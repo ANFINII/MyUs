@@ -1,5 +1,5 @@
-from ..enum.ai import AiProvider
 from ..enum.advertise import AdType, AdStatus, AdFormat
+from ..enum.ai import AiProvider
 from ..enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsSource
 from ..enum.es import ProjectorName
 from ..enum.i18n import Country, Currency
