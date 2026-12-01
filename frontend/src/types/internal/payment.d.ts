@@ -10,6 +10,19 @@ export interface ProductOut {
   price: MoneyOut
 }
 
+export interface PaymentCheckoutIn {
+  plan: string
+  locale: Locale
+}
+
+export interface PaymentChangeIn {
+  plan: string
+}
+
+export interface PaymentMethodIn {
+  locale: Locale
+}
+
 export interface PaymentSubscriptionOut {
   isCanceled: boolean
   isPastDue: boolean
@@ -21,26 +34,22 @@ export interface PaymentPlanOut {
   price: MoneyOut
 }
 
-export interface PaymentCheckoutIn {
-  plan: string
-  locale: Locale
+export interface PaymentCheckoutOut {
+  url: string
 }
 
-export interface PaymentCheckoutOut {
+export interface PaymentCancelOut {
+  canceledAt: Date
+  periodEndsAt: Date
+}
+
+export interface PaymentMethodOut {
   url: string
 }
 
 export interface PaymentProductCheckoutIn {
   productUlid: string
   locale: Locale
-}
-
-export interface PaymentMembershipOut {
-  price?: MoneyOut
-  isClosed: boolean
-  isMember: boolean
-  isCanceled: boolean
-  periodEndsAt?: Date
 }
 
 export interface PaymentMembershipIn {
@@ -57,6 +66,14 @@ export interface PaymentMembershipCheckoutIn {
   locale: Locale
 }
 
+export interface PaymentMembershipOut {
+  price?: MoneyOut
+  isClosed: boolean
+  isMember: boolean
+  isCanceled: boolean
+  periodEndsAt?: Date
+}
+
 export interface PaymentAdvertiseCheckoutIn {
   advertiseUlid: string
   locale: Locale
@@ -70,16 +87,8 @@ export interface PaymentAdvertiseCancelOut {
   refund: MoneyOut
 }
 
-export interface PaymentChangeIn {
-  plan: string
-}
-
-export interface PaymentMethodIn {
+export interface PaymentSellerOnboardIn {
   locale: Locale
-}
-
-export interface PaymentMethodOut {
-  url: string
 }
 
 export interface PaymentSellerOut {
@@ -87,14 +96,6 @@ export interface PaymentSellerOut {
   isRegistered: boolean
   isEnabled: boolean
   currency: Currency
-}
-
-export interface PaymentSellerOnboardIn {
-  locale: Locale
-}
-
-export interface PaymentSellerOnboardOut {
-  url: string
 }
 
 export interface PaymentSaleOut {
@@ -107,9 +108,8 @@ export interface PaymentSaleOut {
   occurredAt: Date
 }
 
-export interface PaymentCancelOut {
-  canceledAt: Date
-  periodEndsAt: Date
+export interface PaymentSellerOnboardOut {
+  url: string
 }
 
 export interface Plan {

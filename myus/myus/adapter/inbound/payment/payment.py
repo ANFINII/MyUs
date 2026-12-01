@@ -4,18 +4,18 @@ from ninja import Query, Router
 from django.http import HttpRequest
 from myus.domain.payment.provider.data import CancelFailedData, CancelSuccessData, CheckoutCreatedData, CheckoutFailedData, PaymentMethodSessionCreatedData, PaymentMethodSessionFailedData, PlanChangeFailedData, PlanChangeSuccessData, RefundFailedData, RefundSuccessData, RevokeFailedData, RevokeSuccessData, SellerOnboardCreatedData, SellerOnboardFailedData, WebhookVerifiedData, WebhookVerifyFailedData
 from myus.usecase.manage.advertise.core import get_manage_ad_price
-from myus.usecase.payment.advertise.core import cancel_ad, create_ad_checkout
-from myus.usecase.payment.event.core import receive_payment_event, verify_webhook
-from myus.usecase.payment.membership.core import cancel_membership, create_membership_checkout, delete_membership, get_membership, save_membership
+from myus.usecase.payment.advertise.core import create_ad_checkout, cancel_ad
+from myus.usecase.payment.event.core import verify_webhook, receive_payment_event
+from myus.usecase.payment.membership.core import get_membership, save_membership, delete_membership, create_membership_checkout, cancel_membership
 from myus.usecase.payment.product.core import create_product_checkout
-from myus.usecase.payment.seller.core import get_sales, get_seller, onboard_seller
-from myus.usecase.payment.subscription.core import cancel_subscription, change_plan, create_checkout, create_payment_method_session, get_plan_prices, get_subscription, revoke_cancellation
+from myus.usecase.payment.seller.core import get_seller, onboard_seller, get_sales
+from myus.usecase.payment.subscription.core import get_subscription, get_plan_prices, create_checkout, change_plan, create_payment_method_session, cancel_subscription, revoke_cancellation
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.advertise import AdFormat
 from myus.utils.enum.i18n import Region
 from myus.utils.enum.payment import PaymentProvider, RefundError, SubscriptionStatus, WebhookVerifyError
-from .schema import MoneyOut, PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentAdvertiseCheckoutIn, PaymentCancelOut, PaymentChangeIn, PaymentCheckoutIn, PaymentCheckoutOut, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipIn, PaymentMembershipOut, PaymentMethodIn, PaymentMethodOut, PaymentPlanOut, PaymentProductCheckoutIn, PaymentSellerOnboardIn, PaymentSellerOnboardOut, PaymentSellerOut, PaymentSaleOut, PaymentSubscriptionOut, PaymentWebhookOut
+from .schema import MoneyOut, PaymentCheckoutIn, PaymentChangeIn, PaymentMethodIn, PaymentSubscriptionOut, PaymentPlanOut, PaymentCheckoutOut, PaymentCancelOut, PaymentMethodOut, PaymentProductCheckoutIn, PaymentMembershipIn, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipOut, PaymentAdvertiseCheckoutIn, PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentSellerOnboardIn, PaymentSellerOut, PaymentSaleOut, PaymentSellerOnboardOut, PaymentWebhookOut
 from ..advertise.schema import AdvertisePriceOut
 from ..auth.auth import auth_check
 from ..common.schema import ErrorOut, ErrorType
@@ -107,6 +107,132 @@ class PaymentAPI:
             case CheckoutFailedData(error=error, message=message):
                 log.error("checkout failed", error=error.value, message=message)
                 return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.checkoutFailed")
+
+    @staticmethod
+    @router.post("/change", response={200: None, 400: ErrorOut, 500: ErrorOut})
+    def change(request: HttpRequest, input: PaymentChangeIn):
+        log.info("request", plan=input.plan)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        change_ret = change_plan(user_id, input.plan)
+        if change_ret.is_err:
+            message = change_ret.err_value.message
+            match change_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(change_ret.err_value)
+
+        change = change_ret.ok_value
+        match change:
+            case PlanChangeSuccessData():
+                return 200, None
+            case PlanChangeFailedData(error=error, message=message):
+                log.error("plan change failed", error=error.value, message=message)
+                return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.planChangeFailed")
+
+    @staticmethod
+    @router.post("/method", response={200: PaymentMethodOut, 400: ErrorOut, 500: ErrorOut})
+    def method(request: HttpRequest, input: PaymentMethodIn):
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        session_ret = create_payment_method_session(user_id, input.locale)
+        if session_ret.is_err:
+            message = session_ret.err_value.message
+            match session_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(session_ret.err_value)
+
+        session = session_ret.ok_value
+        match session:
+            case PaymentMethodSessionCreatedData(redirect_url=redirect_url):
+                return 200, PaymentMethodOut(url=redirect_url)
+            case PaymentMethodSessionFailedData(error=error, message=message):
+                log.error("payment method session failed", error=error.value, message=message)
+                return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.paymentMethodFailed")
+
+    @staticmethod
+    @router.post("/cancel", response={200: PaymentCancelOut, 400: ErrorOut, 500: ErrorOut})
+    def cancel(request: HttpRequest):
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        cancel_ret = cancel_subscription(user_id)
+        if cancel_ret.is_err:
+            message = cancel_ret.err_value.message
+            match cancel_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(cancel_ret.err_value)
+
+        cancellation = cancel_ret.ok_value
+        match cancellation:
+            case CancelSuccessData(canceled_at=canceled_at, period_ends_at=period_ends_at):
+                return 200, PaymentCancelOut(canceled_at=canceled_at, period_ends_at=period_ends_at)
+            case CancelFailedData(error=error, message=message):
+                log.error("cancel failed", error=error.value, message=message)
+                return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.cancelFailed")
+
+    @staticmethod
+    @router.post("/cancel/revoke", response={200: None, 400: ErrorOut, 500: ErrorOut})
+    def revoke(request: HttpRequest):
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        revoke_ret = revoke_cancellation(user_id)
+        if revoke_ret.is_err:
+            message = revoke_ret.err_value.message
+            match revoke_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(revoke_ret.err_value)
+
+        revoke = revoke_ret.ok_value
+        match revoke:
+            case RevokeSuccessData():
+                return 200, None
+            case RevokeFailedData(error=error, message=message):
+                log.error("cancel revoke failed", error=error.value, message=message)
+                return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.cancelRevokeFailed")
 
     @staticmethod
     @router.post("/checkout/product", response={200: PaymentCheckoutOut, 400: ErrorOut, 500: ErrorOut})
@@ -398,163 +524,6 @@ class PaymentAPI:
                 return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.adCancelFailed")
 
     @staticmethod
-    @router.post("/webhook", response={200: PaymentWebhookOut, 400: ErrorOut, 500: ErrorOut})
-    def webhook(request: HttpRequest):
-        payload = request.body
-        signature = request.META.get("HTTP_STRIPE_SIGNATURE", "")
-
-        verify_ret = verify_webhook(PaymentProvider.STRIPE, payload, signature)
-        if verify_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        verification = verify_ret.ok_value
-        match verification:
-            case WebhookVerifyFailedData(error=WebhookVerifyError.UNSUPPORTED_EVENT, message=message):
-                log.info("unsupported event", message=message)
-                return 200, PaymentWebhookOut(message="Unsupported event type")
-            case WebhookVerifyFailedData(error=error, message=message):
-                log.warning("verify failed", error=error.value, message=message)
-                return 400, ErrorOut(type=ErrorType.VALIDATION, message="Invalid webhook")
-            case WebhookVerifiedData(event=event):
-                log.info("verified", event_id=event.event_id, event_type=event.event_type.value)
-
-                receive_ret = receive_payment_event(event)
-                if receive_ret.is_err:
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-                is_received = receive_ret.ok_value
-                if not is_received:
-                    return 200, PaymentWebhookOut(message="Already processed")
-
-                return 200, PaymentWebhookOut(message="OK")
-
-    @staticmethod
-    @router.post("/cancel", response={200: PaymentCancelOut, 400: ErrorOut, 500: ErrorOut})
-    def cancel(request: HttpRequest):
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        cancel_ret = cancel_subscription(user_id)
-        if cancel_ret.is_err:
-            message = cancel_ret.err_value.message
-            match cancel_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(cancel_ret.err_value)
-
-        cancellation = cancel_ret.ok_value
-        match cancellation:
-            case CancelSuccessData(canceled_at=canceled_at, period_ends_at=period_ends_at):
-                return 200, PaymentCancelOut(canceled_at=canceled_at, period_ends_at=period_ends_at)
-            case CancelFailedData(error=error, message=message):
-                log.error("cancel failed", error=error.value, message=message)
-                return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.cancelFailed")
-
-    @staticmethod
-    @router.post("/cancel/revoke", response={200: None, 400: ErrorOut, 500: ErrorOut})
-    def revoke(request: HttpRequest):
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        revoke_ret = revoke_cancellation(user_id)
-        if revoke_ret.is_err:
-            message = revoke_ret.err_value.message
-            match revoke_ret.err_value:
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(revoke_ret.err_value)
-
-        revoke = revoke_ret.ok_value
-        match revoke:
-            case RevokeSuccessData():
-                return 200, None
-            case RevokeFailedData(error=error, message=message):
-                log.error("cancel revoke failed", error=error.value, message=message)
-                return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.cancelRevokeFailed")
-
-    @staticmethod
-    @router.post("/change", response={200: None, 400: ErrorOut, 500: ErrorOut})
-    def change(request: HttpRequest, input: PaymentChangeIn):
-        log.info("request", plan=input.plan)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        change_ret = change_plan(user_id, input.plan)
-        if change_ret.is_err:
-            message = change_ret.err_value.message
-            match change_ret.err_value:
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(change_ret.err_value)
-
-        change = change_ret.ok_value
-        match change:
-            case PlanChangeSuccessData():
-                return 200, None
-            case PlanChangeFailedData(error=error, message=message):
-                log.error("plan change failed", error=error.value, message=message)
-                return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.planChangeFailed")
-
-    @staticmethod
-    @router.post("/method", response={200: PaymentMethodOut, 400: ErrorOut, 500: ErrorOut})
-    def method(request: HttpRequest, input: PaymentMethodIn):
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        session_ret = create_payment_method_session(user_id, input.locale)
-        if session_ret.is_err:
-            message = session_ret.err_value.message
-            match session_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(session_ret.err_value)
-
-        session = session_ret.ok_value
-        match session:
-            case PaymentMethodSessionCreatedData(redirect_url=redirect_url):
-                return 200, PaymentMethodOut(url=redirect_url)
-            case PaymentMethodSessionFailedData(error=error, message=message):
-                log.error("payment method session failed", error=error.value, message=message)
-                return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.paymentMethodFailed")
-
-    @staticmethod
     @router.get("/seller", response={200: PaymentSellerOut, 400: ErrorOut, 500: ErrorOut})
     def seller(request: HttpRequest):
         user_id_ret = auth_check(request)
@@ -578,26 +547,6 @@ class PaymentAPI:
 
         seller = seller_ret.ok_value
         return 200, PaymentSellerOut(is_available=seller.is_available, is_registered=seller.is_registered, is_enabled=seller.is_enabled, currency=seller.currency)
-
-    @staticmethod
-    @router.get("/seller/sales", response={200: list[PaymentSaleOut], 400: ErrorOut, 500: ErrorOut})
-    def sales(request: HttpRequest, year: int):
-        log.info("request", year=year)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        ret = get_sales(user_id, year)
-        if ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        sales = ret.ok_value
-        return 200, [PaymentSaleOut(entry_type=s.entry_type, payment_type=s.payment_type, currency=s.currency, amount=s.amount, fee=s.fee, earning=s.earning, occurred_at=s.occurred_at) for s in sales]
 
     @staticmethod
     @router.post("/seller/onboard", response={200: PaymentSellerOnboardOut, 400: ErrorOut, 500: ErrorOut})
@@ -630,3 +579,54 @@ class PaymentAPI:
             case SellerOnboardFailedData(error=error, message=message):
                 log.error("seller onboard failed", error=error.value, message=message)
                 return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.sellerOnboardFailed")
+
+    @staticmethod
+    @router.get("/seller/sales", response={200: list[PaymentSaleOut], 400: ErrorOut, 500: ErrorOut})
+    def sales(request: HttpRequest, year: int):
+        log.info("request", year=year)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ret = get_sales(user_id, year)
+        if ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        sales = ret.ok_value
+        return 200, [PaymentSaleOut(entry_type=s.entry_type, payment_type=s.payment_type, currency=s.currency, amount=s.amount, fee=s.fee, earning=s.earning, occurred_at=s.occurred_at) for s in sales]
+
+    @staticmethod
+    @router.post("/webhook", response={200: PaymentWebhookOut, 400: ErrorOut, 500: ErrorOut})
+    def webhook(request: HttpRequest):
+        payload = request.body
+        signature = request.META.get("HTTP_STRIPE_SIGNATURE", "")
+
+        verify_ret = verify_webhook(PaymentProvider.STRIPE, payload, signature)
+        if verify_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        verification = verify_ret.ok_value
+        match verification:
+            case WebhookVerifyFailedData(error=WebhookVerifyError.UNSUPPORTED_EVENT, message=message):
+                log.info("unsupported event", message=message)
+                return 200, PaymentWebhookOut(message="Unsupported event type")
+            case WebhookVerifyFailedData(error=error, message=message):
+                log.warning("verify failed", error=error.value, message=message)
+                return 400, ErrorOut(type=ErrorType.VALIDATION, message="Invalid webhook")
+            case WebhookVerifiedData(event=event):
+                log.info("verified", event_id=event.event_id, event_type=event.event_type.value)
+
+                receive_ret = receive_payment_event(event)
+                if receive_ret.is_err:
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+                is_received = receive_ret.ok_value
+                if not is_received:
+                    return 200, PaymentWebhookOut(message="Already processed")
+
+                return 200, PaymentWebhookOut(message="OK")
