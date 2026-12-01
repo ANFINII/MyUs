@@ -7,12 +7,14 @@ from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilt
 from myus.domain.payment.plan import get_plan
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
-from myus.utils.common.result import AccessError, FatalError, ForbiddenError, NotFoundError, Result
+from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result
 from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsPeriod
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.payment import LedgerEntryType
 from myus.utils.functions.common import create_url
+from myus.utils.functions.transaction import atomic_result
+from .convert import save_watch_data
 from .dto import AnalyticsSeriesDTO, AnalyticsSourceDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
 from ..collection.series.convert import MediaDataType, media_image
 from ..media.common import get_media_repository
@@ -248,3 +250,28 @@ def get_analytics_earning_data(seller_id: int, previous_from: date, counted_from
             previous_total -= entry.amount
 
     return Result.ok(AnalyticsEarningDTO(currency=Currency.JPY, previous_total=previous_total, counts=counts))
+
+
+@Result.shield_exception()
+def increment_media_watch(media_type: MediaType, ulid: str, seconds: int, positions: list[int]) -> Result[None, FindError]:
+    repo = get_media_repository(media_type)
+    ids_ret = repo.get_ids(MediaFilterOption(ulid=ulid, is_published=True), MediaSortOption(), MediaPageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    if len(objs) == 0:
+        log.info("not found", ulid=ulid)
+        return Result.err(NotFoundError("error.mediaNotFound"))
+
+    obj = objs[0]
+    save_ret = atomic_result(lambda: save_watch_data(obj.channel.owner.id, AnalyticsObjectType(media_type.value), obj.id, seconds, positions))
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(None)

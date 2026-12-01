@@ -10,7 +10,7 @@ from myus.usecase.media.chat.core import create_chat, get_chats, get_chat_detail
 from myus.usecase.media.chat.dto import ChatCreateDTO
 from myus.usecase.media.comic.core import create_comic, get_comics, get_comic_detail
 from myus.usecase.media.comic.dto import ComicCreateDTO
-from myus.usecase.media.core import get_home, increment_media_view, increment_media_watch
+from myus.usecase.media.core import get_home, increment_media_view
 from myus.usecase.media.picture.core import create_picture, get_pictures, get_picture_url, get_picture_detail
 from myus.usecase.media.picture.dto import PictureCreateDTO
 from myus.usecase.media.video.core import create_video, start_video_upload, get_video_upload_part_urls, complete_video_upload, get_videos, get_video_detail
@@ -21,7 +21,7 @@ from myus.utils.constants.upload import UploadPartData
 from myus.utils.enum.media import MediaSort
 from myus.utils.functions.common import get_client_ip
 from .convert import convert_videos, convert_audios, convert_hires, convert_blogs, convert_comics, convert_pictures, convert_picture_images, convert_chats
-from .schema import VideoCreateIn, AudioCreateIn, BlogCreateIn, ComicCreateIn, PictureCreateIn, ChatCreateIn, MediaViewIn, MediaWatchIn, VideoUploadCreateIn, VideoUploadPartIn, VideoUploadCompleteIn, HomeOut, MediaCreateOut, VideoUploadOut, VideoUploadPartOut, MediaViewOut, HiresUrlOut, PictureUrlOut, VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut, VideoDetailOut, AudioDetailOut, BlogDetailOut, ComicDetailOut, PictureDetailOut, ChatDetailOut, VideoDetailsOut, AudioDetailsOut, BlogDetailsOut, ComicDetailsOut, PictureDetailsOut, ChatDetailsOut, VideoSeriesOut, AudioSeriesOut, BlogSeriesOut, ComicSeriesOut, PictureSeriesOut, ChatSeriesOut
+from .schema import VideoCreateIn, AudioCreateIn, BlogCreateIn, ComicCreateIn, PictureCreateIn, ChatCreateIn, MediaViewIn, VideoUploadCreateIn, VideoUploadPartIn, VideoUploadCompleteIn, HomeOut, MediaCreateOut, VideoUploadOut, VideoUploadPartOut, MediaViewOut, HiresUrlOut, PictureUrlOut, VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut, VideoDetailOut, AudioDetailOut, BlogDetailOut, ComicDetailOut, PictureDetailOut, ChatDetailOut, VideoDetailsOut, AudioDetailsOut, BlogDetailsOut, ComicDetailsOut, PictureDetailsOut, ChatDetailsOut, VideoSeriesOut, AudioSeriesOut, BlogSeriesOut, ComicSeriesOut, PictureSeriesOut, ChatSeriesOut
 from ..auth.router import auth_check
 from ..channel.convert import convert_channel
 from ..common.schema import ErrorOut, ErrorType, Limit, Offset
@@ -950,27 +950,3 @@ class MediaViewAPI:
 
         view_count = ret.ok_value
         return 200, MediaViewOut(view_count=view_count)
-
-
-class MediaWatchAPI:
-    """MediaWatchAPI"""
-
-    router = Router()
-
-    @staticmethod
-    @router.post("", response={200: None, 400: ErrorOut, 500: ErrorOut})
-    def post(request: HttpRequest, input: MediaWatchIn):
-        log.info("request", input=input)
-
-        ret = increment_media_watch(input.media_type, input.ulid, input.seconds, input.positions)
-        if ret.is_err:
-            message = ret.err_value.message
-            match ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ret.err_value)
-
-        return 200, None

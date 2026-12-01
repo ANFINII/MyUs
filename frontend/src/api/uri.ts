@@ -124,7 +124,6 @@ export const apiChats = base + '/media/chat'
 export const apiChat = (ulid: string) => base + `/media/chat/${ulid}`
 
 export const apiMediaView = base + '/media/view'
-export const apiMediaWatch = base + '/media/watch'
 
 // Metadata
 export const apiCategory = base + '/metadata/category'
@@ -158,6 +157,9 @@ export const apiPlaylistAudio = (ulid: string, audioUlid: string) => base + `/co
 export const apiPlaylistUser = (ulid: string) => base + `/collection/playlist/user/${ulid}`
 
 export const apiWatchLater = base + '/collection/watch-later'
+
+// Analytics
+export const apiAnalyticsWatch = base + '/analytics/watch'
 
 // 外部API
 export const apiAddress = base + '/search'

@@ -131,10 +131,3 @@ export interface MediaViewIn {
   mediaType: MediaType
   source: AnalyticsSource
 }
-
-export interface MediaWatchIn {
-  ulid: string
-  mediaType: MediaType
-  seconds: number
-  positions: number[]
-}

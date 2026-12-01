@@ -1,5 +1,12 @@
 import { AnalyticsMetric, AnalyticsPeriod, AnalyticsSource, Currency, MediaType } from 'utils/constants/enum'
 
+export interface AnalyticsWatchIn {
+  ulid: string
+  mediaType: MediaType
+  seconds: number
+  positions: number[]
+}
+
 export interface AnalyticsParams {
   period: AnalyticsPeriod
   mediaType?: MediaType

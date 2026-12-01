@@ -1,6 +1,6 @@
 from ninja import NinjaAPI
 from .advertise.router import AdvertiseAPI
-from .analytics.router import ManageAnalyticsAPI
+from .analytics.router import ManageAnalyticsAPI, AnalyticsWatchAPI
 from .auth.router import AuthAPI
 from .channel.router import ChannelAPI
 from .collection.playlist.router import PlaylistAPI
@@ -15,7 +15,7 @@ from .manage.chat.router import ManageChatAPI
 from .manage.comic.router import ManageComicAPI
 from .manage.picture.router import ManagePictureAPI
 from .manage.video.router import ManageVideoAPI
-from .media.router import HomeAPI, VideoAPI, AudioAPI, BlogAPI, ComicAPI, PictureAPI, ChatAPI, MediaViewAPI, MediaWatchAPI
+from .media.router import HomeAPI, VideoAPI, AudioAPI, BlogAPI, ComicAPI, PictureAPI, ChatAPI, MediaViewAPI
 from .metadata.category.router import CategoryAPI
 from .metadata.hashtag.router import HashtagAPI
 from .metadata.relation.router import RelationAPI
@@ -58,7 +58,6 @@ api.add_router("/media/picture", PictureAPI().router, tags=["Media Picture"])
 api.add_router("/media/chat", ChatAPI().router, tags=["Media Chat"])
 
 api.add_router("/media/view", MediaViewAPI().router, tags=["Media View"])
-api.add_router("/media/watch", MediaWatchAPI().router, tags=["Media Watch"])
 
 api.add_router("/metadata/category", CategoryAPI().router, tags=["Metadata Category"])
 api.add_router("/metadata/hashtag", HashtagAPI().router, tags=["Metadata Hashtag"])
@@ -70,3 +69,5 @@ api.add_router("/interaction/message", MessageAPI().router, tags=["Interaction M
 api.add_router("/collection/series", SeriesAPI().router, tags=["Collection Series"])
 api.add_router("/collection/playlist", PlaylistAPI().router, tags=["Collection Playlist"])
 api.add_router("/collection/watch-later", WatchLaterAPI().router, tags=["Collection Watch Later"])
+
+api.add_router("/analytics/watch", AnalyticsWatchAPI().router, tags=["Analytics Watch"])
