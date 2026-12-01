@@ -24,9 +24,9 @@ from .convert import convert_videos, convert_audios, convert_hires, convert_blog
 from .schema import VideoCreateIn, AudioCreateIn, BlogCreateIn, ComicCreateIn, PictureCreateIn, ChatCreateIn, MediaViewIn, MediaWatchIn, VideoUploadCreateIn, VideoUploadPartIn, VideoUploadCompleteIn, HomeOut, MediaCreateOut, VideoUploadOut, VideoUploadPartOut, MediaViewOut, HiresUrlOut, PictureUrlOut, VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut, VideoDetailOut, AudioDetailOut, BlogDetailOut, ComicDetailOut, PictureDetailOut, ChatDetailOut, VideoDetailsOut, AudioDetailsOut, BlogDetailsOut, ComicDetailsOut, PictureDetailsOut, ChatDetailsOut, VideoSeriesOut, AudioSeriesOut, BlogSeriesOut, ComicSeriesOut, PictureSeriesOut, ChatSeriesOut
 from ..auth.router import auth_check
 from ..channel.convert import convert_channel
-from ..comment.convert import convert_comments
 from ..common.schema import ErrorOut, ErrorType, Limit, Offset
-from ..message.convert import convert_messages
+from ..interaction.comment.convert import convert_comments
+from ..interaction.message.convert import convert_messages
 from ..metadata.hashtag.convert import convert_hashtags
 from ..payment.convert import convert_product
 from ..user.convert import convert_media_user

@@ -1,6 +1,6 @@
-from myus.usecase.message.dto import MessageDTO, MessagePollDTO
+from myus.usecase.interaction.message.dto import MessageDTO, MessagePollDTO
 from .schema import MessageOut, MessagePollOptionOut, MessagePollOut, MessageReactionOut
-from ..user.convert import convert_author
+from ...user.convert import convert_author
 
 
 def convert_messages(objs: list[MessageDTO]) -> list[MessageOut]:

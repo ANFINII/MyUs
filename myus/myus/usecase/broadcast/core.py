@@ -1,6 +1,6 @@
 from dataclasses import asdict, dataclass
 from .convert import PollPayload, send_to_group, build_message_payload, build_poll_payload
-from ..message.dto import MessageDTO, MessagePollUpdateDTO, MessageReactionDTO
+from ..interaction.message.dto import MessageDTO, MessagePollUpdateDTO, MessageReactionDTO
 
 
 @dataclass(frozen=True, slots=True)

@@ -125,17 +125,6 @@ export const apiChat = (ulid: string) => base + `/media/chat/${ulid}`
 
 export const apiMediaView = base + '/media/view'
 
-export const apiComments = base + '/media/comment'
-export const apiComment = (ulid: string) => base + `/media/comment/${ulid}`
-
-export const apiMessages = base + '/media/message'
-export const apiMessage = (ulid: string) => base + `/media/message/${ulid}`
-export const apiMessageLinks = base + '/media/message/link'
-export const apiMessageAi = base + '/media/message/ai'
-export const apiMessageReaction = (ulid: string) => base + `/media/message/${ulid}/reaction`
-export const apiMessagePollVote = (ulid: string) => base + `/media/message/${ulid}/poll/vote`
-export const apiMessagePollClose = (ulid: string) => base + `/media/message/${ulid}/poll/close`
-
 export const apiSeriesList = (ulid: string) => base + `/media/series/channel/${ulid}`
 export const apiSeries = (ulid: string) => base + `/media/series/${ulid}`
 
@@ -156,6 +145,18 @@ export const apiRelation = (mediaType: string, ulid: string) => base + `/metadat
 export const apiRelationChildren = (mediaType: string, ulid: string) => base + `/metadata/relation/${mediaType}/${ulid}/children`
 export const apiRelationChild = (mediaType: string, ulid: string, childType: string, childUlid: string) =>
   base + `/metadata/relation/${mediaType}/${ulid}/children/${childType}/${childUlid}`
+
+// Interaction
+export const apiComments = base + '/interaction/comment'
+export const apiComment = (ulid: string) => base + `/interaction/comment/${ulid}`
+
+export const apiMessages = base + '/interaction/message'
+export const apiMessage = (ulid: string) => base + `/interaction/message/${ulid}`
+export const apiMessageLinks = base + '/interaction/message/link'
+export const apiMessageAi = base + '/interaction/message/ai'
+export const apiMessageReaction = (ulid: string) => base + `/interaction/message/${ulid}/reaction`
+export const apiMessagePollVote = (ulid: string) => base + `/interaction/message/${ulid}/poll/vote`
+export const apiMessagePollClose = (ulid: string) => base + `/interaction/message/${ulid}/poll/close`
 
 // 外部API
 export const apiAddress = base + '/search'

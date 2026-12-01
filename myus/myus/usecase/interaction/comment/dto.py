@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from datetime import datetime
 from myus.utils.enum.media import CommentType
-from ..user.dto import AuthorDTO
+from ...user.dto import AuthorDTO
 
 
 @dataclass(frozen=True, slots=True)

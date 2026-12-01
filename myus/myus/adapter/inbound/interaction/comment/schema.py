@@ -1,7 +1,7 @@
 from datetime import datetime
 from pydantic import BaseModel
 from myus.utils.enum.media import CommentType
-from ..user.schema import AuthorOut
+from ...user.schema import AuthorOut
 
 
 class CommentCreateIn(BaseModel):

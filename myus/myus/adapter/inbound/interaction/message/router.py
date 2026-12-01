@@ -3,16 +3,16 @@ from ninja import Query, Router
 from django.http import HttpRequest
 from myus.usecase.ai.core import ask_chat_ai
 from myus.usecase.broadcast.core import broadcast_create_message, broadcast_delete_message, broadcast_update_message, broadcast_toggle_reaction, broadcast_update_poll
-from myus.usecase.message.core import close_message_poll, create_message, delete_message, get_message_links, get_replies, toggle_message_reaction, update_message, vote_message_poll
-from myus.usecase.message.dto import MessagePollCreateDTO
+from myus.usecase.interaction.message.core import close_message_poll, create_message, delete_message, get_message_links, get_replies, toggle_message_reaction, update_message, vote_message_poll
+from myus.usecase.interaction.message.dto import MessagePollCreateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from .convert import convert_messages, convert_poll
 from .schema import MessageAiIn, MessageAiOut, MessageOut, MessageLinkOut, MessageCreateIn, MessageUpdateIn, MessageReactionIn, MessageReactionOut, MessagePollOut, MessagePollVoteIn
-from ..auth.router import auth_check
-from ..common.schema import ErrorOut, ErrorType, SuccessOut
-from ..user.convert import convert_author
-from ..user.schema import AuthorOut
+from ...auth.router import auth_check
+from ...common.schema import ErrorOut, ErrorType, SuccessOut
+from ...user.convert import convert_author
+from ...user.schema import AuthorOut
 
 
 class MessageAPI:

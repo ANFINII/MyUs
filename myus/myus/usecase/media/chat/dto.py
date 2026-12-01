@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from datetime import date, datetime
 from myus.domain.payment.product.data import ProductData
 from ..dto import MediaDetailDTO
-from ...message.dto import MessageDTO
+from ...interaction.message.dto import MessageDTO
 
 
 @dataclass(frozen=True, slots=True)

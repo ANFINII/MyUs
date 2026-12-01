@@ -5,9 +5,9 @@ from myus.domain.analytics.interface import RETENTION_POSITIONS
 from myus.utils.enum.analytics import AnalyticsSource
 from myus.utils.enum.media import MediaType, EncodeStatus
 from ..channel.schema import ChannelOut
-from ..comment.schema import CommentOut
 from ..common.schema import Title
-from ..message.schema import MessageOut
+from ..interaction.comment.schema import CommentOut
+from ..interaction.message.schema import MessageOut
 from ..metadata.category.schema import CategoryOut
 from ..metadata.hashtag.schema import HashtagOut
 from ..payment.schema import ProductOut
