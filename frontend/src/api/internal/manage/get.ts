@@ -1,7 +1,6 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { AdvertiseOut, AdvertiseListOut, AdvertiseSearchParams } from 'types/internal/advertise'
-import { AnalyticsMediaOut, AnalyticsOut, AnalyticsParams } from 'types/internal/analytics'
 import { VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut } from 'types/internal/media/output'
 import { SearchParams, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut } from 'types/internal/media/output'
 import {
@@ -19,11 +18,7 @@ import {
   apiManageChat,
   apiManageAds,
   apiManageAd,
-  apiManageAnalytics,
-  apiManageAnalyticsMedia,
 } from 'api/uri'
-import { AnalyticsPeriod } from 'utils/constants/enum'
-import { camelSnake } from 'utils/functions/convert'
 
 export const getManageVideos = async (params: SearchParams): Promise<ApiOut<VideoListOut>> => {
   return await apiOut(apiClient('json').get(apiManageVideos, { params }))
@@ -79,12 +74,4 @@ export const getManageAds = async (params: AdvertiseSearchParams): Promise<ApiOu
 
 export const getManageAd = async (ulid: string): Promise<ApiOut<AdvertiseOut>> => {
   return await apiOut(apiClient('json').get(apiManageAd(ulid)))
-}
-
-export const getManageAnalytics = async (params: AnalyticsParams): Promise<ApiOut<AnalyticsOut>> => {
-  return await apiOut(apiClient('json').get(apiManageAnalytics, { params: camelSnake(params) }))
-}
-
-export const getManageAnalyticsMedia = async (mediaType: string, ulid: string, period: AnalyticsPeriod): Promise<ApiOut<AnalyticsMediaOut>> => {
-  return await apiOut(apiClient('json').get(apiManageAnalyticsMedia(mediaType, ulid), { params: { period } }))
 }

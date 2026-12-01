@@ -5,14 +5,13 @@ import { AdvertisePriceParams, AdvertiseSearchParams } from 'types/internal/adve
 import { AnalyticsParams } from 'types/internal/analytics'
 import { SearchParams } from 'types/internal/media/output'
 import { getGlobalAds } from 'api/internal/advertise'
+import { getManageAnalytics, getManageAnalyticsMedia } from 'api/internal/analytics'
 import { getPasswordResetVerify, getSignupVerify } from 'api/internal/auth'
 import { getCategories } from 'api/internal/category'
 import { getChannels, getSubscribeChannels } from 'api/internal/channel'
 import {
   getManageAd,
   getManageAds,
-  getManageAnalytics,
-  getManageAnalyticsMedia,
   getManageBlog,
   getManageBlogs,
   getManageChat,
