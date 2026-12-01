@@ -6,7 +6,7 @@ import { ChannelOut } from 'types/internal/channel'
 import { ComicUpdateIn, ImageItem } from 'types/internal/media/input'
 import { ComicOut } from 'types/internal/media/output'
 import { PaymentSellerOut } from 'types/internal/payment'
-import { putManageComic } from 'api/internal/manage/update'
+import { putComic } from 'api/internal/media/update'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { toDate } from 'utils/functions/datetime'
@@ -95,7 +95,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
     const newPages = pages.flatMap((page) => (page.file ? [page.file] : []))
     const request = { ...sale, pages: pages.map((page) => (page.file ? '' : page.key)), newPages }
     handleLoading(true)
-    const ret = await putManageComic(data.ulid, request)
+    const ret = await putComic(data.ulid, request)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Put), true)

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { err, ok } from 'neverthrow'
 import { ApiOut } from 'lib/error'
 import { UploadPartIn } from 'types/internal/media/input'
-import { postVideoUpload, postVideoUploadPart, putVideoUploadPart, postVideoUploadComplete } from 'api/internal/manage/upload'
+import { postVideoUpload, postVideoUploadPart, putVideoUploadPart, postVideoUploadComplete } from 'api/internal/media/upload'
 
 const PART_URL_COUNT = 10
 const PARALLEL_COUNT = 3

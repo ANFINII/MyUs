@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { queryKeys } from 'lib/query/keys'
 import { ChannelOut } from 'types/internal/channel'
 import { ChatOut, ChatListOut } from 'types/internal/media/output'
-import { deleteManageChats } from 'api/internal/manage/delete'
+import { deleteChats } from 'api/internal/media/delete'
 import { toDate } from 'utils/functions/datetime'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { Column } from 'components/parts/DataTable'
@@ -61,7 +61,7 @@ export default function ManageChats(props: Props): React.JSX.Element {
       page={page}
       queryKey={queryKeys.manageChatAll}
       columns={(c) => [c.title, c.content, thread, joined, c.like, c.detail, c.publish, endsOn, c.publishedAt]}
-      onDelete={deleteManageChats}
+      onDelete={deleteChats}
     />
   )
 }

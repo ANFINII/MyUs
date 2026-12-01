@@ -1,7 +1,7 @@
 import { queryKeys } from 'lib/query/keys'
 import { ChannelOut } from 'types/internal/channel'
 import { VideoListOut } from 'types/internal/media/output'
-import { deleteManageVideos } from 'api/internal/manage/delete'
+import { deleteVideos } from 'api/internal/media/delete'
 import ManageMediaList from '../_container/MediaList'
 
 interface Props {
@@ -22,7 +22,7 @@ export default function ManageVideos(props: Props): React.JSX.Element {
       page={page}
       queryKey={queryKeys.manageVideoAll}
       columns={(c) => [c.thumbnail, c.title, c.content, c.encodeStatus, c.view, c.like, c.detail, c.publish, c.publishedAt]}
-      onDelete={deleteManageVideos}
+      onDelete={deleteVideos}
     />
   )
 }

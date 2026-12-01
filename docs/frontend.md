@@ -368,7 +368,7 @@ const [percent, setPercent] = useState<number>(0)
 // よい例
 const handleSubmit = async () => {
   handleLoading(true)
-  const ret = await putManageVideo(ulid, values)
+  const ret = await putVideo(ulid, values)
   handleLoading(false)
   if (ret.isErr()) {
     handleToast(errorMessage(ret.error, FetchError.Put), true)
@@ -378,7 +378,7 @@ const handleSubmit = async () => {
 }
 
 // だめな例
-putManageVideo(ulid, values).then((ret) => { ... })
+putVideo(ulid, values).then((ret) => { ... })
 ```
 
 ## データ取得（TanStack Query）

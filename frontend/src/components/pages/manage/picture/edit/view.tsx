@@ -6,7 +6,7 @@ import { ChannelOut } from 'types/internal/channel'
 import { ImageItem, PictureUpdateIn } from 'types/internal/media/input'
 import { PictureOut } from 'types/internal/media/output'
 import { PaymentSellerOut } from 'types/internal/payment'
-import { putManagePicture } from 'api/internal/manage/update'
+import { putPicture } from 'api/internal/media/update'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { toDate } from 'utils/functions/datetime'
@@ -80,7 +80,7 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
     const newImages = images.flatMap((image) => (image.file ? [image.file] : []))
     const request = { ...sale, images: images.map((image) => (image.file ? '' : image.key)), newImages }
     handleLoading(true)
-    const ret = await putManagePicture(data.ulid, request)
+    const ret = await putPicture(data.ulid, request)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Put), true)

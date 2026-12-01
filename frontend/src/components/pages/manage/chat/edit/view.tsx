@@ -6,7 +6,7 @@ import { ChannelOut } from 'types/internal/channel'
 import { ChatUpdateIn } from 'types/internal/media/input'
 import { ChatOut } from 'types/internal/media/output'
 import { PaymentSellerOut } from 'types/internal/payment'
-import { putManageChat } from 'api/internal/manage/update'
+import { putChat } from 'api/internal/media/update'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { toDate } from 'utils/functions/datetime'
@@ -78,7 +78,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
     }
     const request = isSale ? values : { ...values, price: 0, saleEndsOn: undefined }
     handleLoading(true)
-    const ret = await putManageChat(data.ulid, request)
+    const ret = await putChat(data.ulid, request)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Put), true)
