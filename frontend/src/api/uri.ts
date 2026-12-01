@@ -101,10 +101,10 @@ export const apiManageAnalyticsMedia = (mediaType: string, ulid: string) => base
 export const apiHome = base + '/media/home'
 
 export const apiVideos = base + '/media/video'
+export const apiVideo = (ulid: string) => base + `/media/video/${ulid}`
 export const apiVideoUpload = base + '/media/video/upload'
 export const apiVideoUploadPart = base + '/media/video/upload/part'
 export const apiVideoUploadComplete = base + '/media/video/upload/complete'
-export const apiVideo = (ulid: string) => base + `/media/video/${ulid}`
 
 export const apiAudios = base + '/media/audio'
 export const apiAudio = (ulid: string) => base + `/media/audio/${ulid}`
@@ -154,7 +154,6 @@ export const apiPlaylistAudio = (ulid: string) => base + `/media/playlist/${ulid
 export const apiPlaylistAudioDelete = (ulid: string, audioUlid: string) => base + `/media/playlist/${ulid}/audio/${audioUlid}`
 
 export const apiWatchLater = base + '/media/watch-later'
-
 export const apiMediaWatch = base + '/media/watch'
 
 // 外部API
