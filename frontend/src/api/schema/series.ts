@@ -18,8 +18,8 @@ export interface SeriesUpdateIn {
 
 export interface SeriesOut {
   ulid: string
-  title: string
   mediaType: MediaType
+  title: string
   count: number
   image: string
   updatedAt: Date
@@ -40,8 +40,8 @@ export interface SeriesItemOut {
 
 export interface SeriesDetailOut {
   ulid: string
-  title: string
   mediaType: MediaType
+  title: string
   channel: ChannelOut
   items: SeriesItemOut[]
   candidates: SeriesItemOut[]

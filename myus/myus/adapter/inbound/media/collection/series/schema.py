@@ -18,8 +18,8 @@ class SeriesUpdateIn(BaseModel):
 
 class SeriesOut(BaseModel):
     ulid: str
-    title: str
     media_type: MediaType
+    title: str
     count: int
     image: str
     updated_at: datetime
@@ -40,8 +40,8 @@ class SeriesItemOut(BaseModel):
 
 class SeriesDetailOut(BaseModel):
     ulid: str
-    title: str
     media_type: MediaType
+    title: str
     channel: ChannelOut
     items: list[SeriesItemOut]
     candidates: list[SeriesItemOut]

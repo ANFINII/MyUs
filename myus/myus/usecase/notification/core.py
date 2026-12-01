@@ -52,9 +52,9 @@ def get_notification(user_id: int) -> Result[NotificationDTO, FatalError]:
 
         item = NotificationItemDTO(
             ulid=o.ulid,
+            object_type=o.object_type,
             type_no=o.type_no,
             type_name=o.type_name,
-            object_type=o.object_type,
             is_confirmed=o.id in confirmed_ids,
             sender=sender,
             content_object=NotificationContentData(

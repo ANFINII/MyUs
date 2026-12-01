@@ -69,8 +69,8 @@ class UserpageAPI:
         data = UserpageOut(
             avatar=create_url(user.user.avatar),
             banner=create_url(user.mypage.banner),
-            nickname=user.user.nickname,
             email=user.mypage.email,
+            nickname=user.user.nickname,
             bio=user.mypage.bio,
             follower_count=user.mypage.follower_count,
             followee_count=user.mypage.followee_count,

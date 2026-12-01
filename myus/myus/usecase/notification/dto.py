@@ -12,9 +12,9 @@ class NotificationUserDTO:
 @dataclass(frozen=True, slots=True)
 class NotificationItemDTO:
     ulid: str
+    object_type: str
     type_no: int
     type_name: str
-    object_type: str
     is_confirmed: bool
     sender: NotificationUserDTO
     content_object: NotificationContentData

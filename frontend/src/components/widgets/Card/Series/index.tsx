@@ -8,7 +8,7 @@ interface Props {
 
 export default function SeriesCard(props: Props): React.JSX.Element {
   const { item } = props
-  const { ulid, title, mediaType, count, image } = item
+  const { ulid, mediaType, title, count, image } = item
 
   const { t } = useTranslation()
 

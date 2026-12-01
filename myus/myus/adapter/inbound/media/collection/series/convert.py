@@ -4,7 +4,7 @@ from ....channel.convert import convert_channel
 
 
 def convert_series(obj: SeriesDTO) -> SeriesOut:
-    data = SeriesOut(ulid=obj.ulid, title=obj.title, media_type=obj.media_type, count=obj.count, image=obj.image, updated_at=obj.updated_at)
+    data = SeriesOut(ulid=obj.ulid, media_type=obj.media_type, title=obj.title, count=obj.count, image=obj.image, updated_at=obj.updated_at)
     return data
 
 
@@ -16,8 +16,8 @@ def convert_series_items(objs: list[SeriesItemDTO]) -> list[SeriesItemOut]:
 def convert_series_detail(obj: SeriesDetailDTO) -> SeriesDetailOut:
     data = SeriesDetailOut(
         ulid=obj.ulid,
-        title=obj.title,
         media_type=obj.media_type,
+        title=obj.title,
         channel=convert_channel(obj.channel),
         items=convert_series_items(obj.items),
         candidates=convert_series_items(obj.candidates),

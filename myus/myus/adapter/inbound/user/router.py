@@ -289,9 +289,9 @@ class UserAPI:
             items=[
                 NotificationItemOut(
                     ulid=item.ulid,
+                    object_type=item.object_type,
                     type_no=item.type_no,
                     type_name=item.type_name,
-                    object_type=item.object_type,
                     is_confirmed=item.is_confirmed,
                     sender=NotificationUserOut(
                         ulid=item.sender.ulid,

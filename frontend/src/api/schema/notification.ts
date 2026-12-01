@@ -19,9 +19,9 @@ export interface NotificationContentOut {
 
 export interface NotificationItemOut {
   ulid: string
+  objectType: NotificationObjectType
   typeNo: number
   typeName: NotificationType
-  objectType: NotificationObjectType
   isConfirmed: boolean
   sender: NotificationUserOut
   receiver: NotificationUserOut
