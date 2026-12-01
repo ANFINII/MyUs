@@ -6,7 +6,6 @@ import { ChannelOut } from 'types/internal/channel'
 import { VideoUpdateIn } from 'types/internal/media/input'
 import { VideoOut } from 'types/internal/media/output'
 import { putManageVideo } from 'api/internal/manage/update'
-import { uploadVideo } from 'api/internal/manage/upload'
 import { EncodeStatus, Fetch, FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { toDate } from 'utils/functions/datetime'
@@ -15,6 +14,7 @@ import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
+import { useVideoUpload } from 'components/hooks/useVideoUpload'
 import Main from 'components/layout/Main'
 import Alert from 'components/parts/Alert'
 import Button from 'components/parts/Button'
@@ -44,11 +44,10 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
+  const { isUploading, percent, handleUpload } = useVideoUpload()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
-  const [isUploading, setIsUploading] = useState<boolean>(false)
-  const [percent, setPercent] = useState<number>(0)
   const [video, setVideo] = useState<File>()
   const [values, setValues] = useState<VideoUpdateIn>({ title, content, isLimited, isPublished, publishedAt, isAdShown, videoUpload: '', categoryUlid })
 
@@ -73,10 +72,7 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
     if (!validate(isEncodeFailed ? { categoryUlid, title, content, video } : { categoryUlid, title, content })) return
     let videoUpload = ''
     if (isEncodeFailed && video !== undefined) {
-      setPercent(0)
-      setIsUploading(true)
-      const uploadRet = await uploadVideo(video, data.channel.ulid, setPercent)
-      setIsUploading(false)
+      const uploadRet = await handleUpload(video, data.channel.ulid)
       if (uploadRet.isErr()) {
         handleToast(errorMessage(uploadRet.error, FetchError.Put), true)
         return
