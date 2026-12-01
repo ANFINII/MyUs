@@ -258,7 +258,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 
 1. `POST /media/video/upload`：持ち主・拡張子と、大きさがプランの上限を超えないかを確かめ、分割のアップロードを始める。保存先と ID を署名した札 `token`・1つの大きさ・数を返す
 2. `POST /media/video/upload/part`：番号ごとに、1時間だけ使える PUT の URL を返す。EC2 のロールの鍵が数時間で切れるので、FE は送る直前に10個ずつ取る
-3. FE は 100MB ずつ3つ並べて PUT し、返ってきた `ETag` を集める。送った量をボタンに出す
+3. FE の `useVideoUpload` が 100MB ずつ3つ並べて PUT し、返ってきた `ETag` を集める。送った量をボタンに出す
 4. `POST /media/video/upload/complete`：分割をまとめ、本当の大きさと ffprobe で中身を確かめる。だめなら消して `error.fileTooLarge`・`error.fileTypeInvalid`
 5. 作成と編集の API には、ファイルの代わりに札を `video_upload` で渡す。札の持ち主と、保存先にファイルがあるかを確かめる
 
