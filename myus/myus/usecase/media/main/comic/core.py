@@ -2,40 +2,42 @@ from dataclasses import replace
 from datetime import datetime
 from ninja import UploadedFile
 from django.utils import timezone
-from myus.domain.media.audio.data import AudioData
-from myus.domain.media.audio.interface import AudioInterface
+from myus.domain.media.comic.data import ComicData
+from myus.domain.media.comic.interface import ComicInterface
 from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, SortOption
 from myus.domain.media.validation import validate_published_at
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
-from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, WriteError
-from myus.utils.enum.media import CommentType, EncodeStatus, MediaSort, MediaType
+from myus.utils.common.result import FatalError, FindError, ForbiddenError, NotFoundError, Result, WriteError
+from myus.utils.enum.media import CommentType, MediaSort, MediaType
+from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.payment import ProductType
-from myus.utils.enum.upload import ImageUpload, MediaUpload
+from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.common import create_url
-from myus.utils.functions.file import create_download_url, private_storage
+from myus.utils.functions.file import create_comic_page_url
 from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.media import save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
-from .convert import create_audio_data
-from .dto import AudioCreateDTO, AudioDetailDTO
-from ..collection.series.convert import get_media_series_data
-from ..common import media_sort_type, get_media_user_data
-from ..dto import MediaCreateDTO
-from ..interaction.comment.convert import get_comments_data
-from ..metadata.category.convert import get_category_data
-from ...channel.core import get_channel_data
-from ...payment.membership.convert import get_channel_member_data
-from ...payment.product.convert import get_product_data, get_product_purchase_ids_data, get_purchase_ids_data
+from .convert import create_comic_data
+from .dto import ComicCreateDTO, ComicDetailDTO
+from ...collection.series.convert import get_media_series_data
+from ...common import media_sort_type, get_media_user_data
+from ...dto import MediaCreateDTO
+from ...interaction.comment.convert import get_comments_data
+from ...metadata.category.convert import get_category_data
+from ....channel.core import get_channel_data
+from ....notification.convert import create_notification_data
+from ....payment.membership.convert import get_channel_member_data
+from ....payment.product.convert import get_product_data, get_purchase_ids_data
 
 
 @Result.shield_exception()
-def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, image: UploadedFile | None = None) -> Result[MediaCreateDTO, WriteError]:
+def create_comic(user_id: int, input: ComicCreateDTO, image: UploadedFile, pages: list[UploadedFile]) -> Result[MediaCreateDTO, WriteError]:
     published_at_ret = validate_published_at(input.published_at, timezone.localtime())
     if published_at_ret.is_err:
         return Result.err(published_at_ret.err_value)
 
-    upload_ret = validate_uploads([(audio, MediaUpload.AUDIO), (image, ImageUpload.AUDIO)])
+    upload_ret = validate_uploads([(image, ImageUpload.COMIC), *[(p, ImageUpload.COMIC_PAGE) for p in pages]])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
 
@@ -51,23 +53,20 @@ def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, image
         log.warning("owner mismatch", channel_ulid=channel.ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.createFailed"))
 
-    audio_path = save_upload(audio, MediaUpload.AUDIO, channel.ulid)
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)
 
     category_data = category_data_ret.ok_value
 
-    new_data = AudioData(
+    new_data = ComicData(
         id=0,
         ulid="",
         title=input.title,
         content=input.content,
-        lyric=input.lyric,
-        image=save_upload(image, ImageUpload.AUDIO, channel.ulid) if image is not None else "",
-        audio=audio_path,
-        gain=0.0,
-        encode_status=EncodeStatus.ENCODING,
+        image=save_upload(image, ImageUpload.COMIC, channel.ulid),
+        pages=[save_upload(p, ImageUpload.COMIC_PAGE, channel.ulid) for p in pages],
+        free_pages=0,
         view_count=0,
         like_count=0,
         is_limited=input.is_limited,
@@ -78,11 +77,10 @@ def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, image
         channel=channel,
         category=category_data,
         hashtags=[],
-        hires=None,
     )
 
-    repo = injector.get(AudioInterface)
-    create_ret = atomic_result(lambda: create_audio_data(new_data))
+    repo = injector.get(ComicInterface)
+    create_ret = atomic_result(lambda: create_comic_data(new_data))
     if create_ret.is_err:
         return Result.err(create_ret.err_value)
 
@@ -93,13 +91,17 @@ def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, image
 
     objs = objs_ret.ok_value
     obj = objs[0]
+    if input.is_published:
+        notification_ret = create_notification_data(channel.owner.id, 0, NotificationTypeNo.COMIC, obj.id, NotificationObjectType.COMIC)
+        if notification_ret.is_err:
+            log.error("create failed", error=notification_ret.err_value.message, object_type=NotificationObjectType.COMIC.value, object_id=obj.id)
 
     return Result.ok(MediaCreateDTO(ulid=obj.ulid))
 
 
 @Result.shield_exception()
-def get_audios(search: str, id: int = 0, channel_id: int = 0, owner_id: int = 0, user_id: int | None = None, sort: MediaSort = MediaSort.RECOMMEND, media_ids: list[int] | None = None, limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[AudioData], int], FatalError]:
-    repo = injector.get(AudioInterface)
+def get_comics(search: str, id: int = 0, channel_id: int = 0, owner_id: int = 0, user_id: int | None = None, sort: MediaSort = MediaSort.RECOMMEND, media_ids: list[int] | None = None, limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[ComicData], int], FatalError]:
+    repo = injector.get(ComicInterface)
     if media_ids is not None and len(media_ids) == 0:
         return Result.ok(([], 0))
 
@@ -123,13 +125,14 @@ def get_audios(search: str, id: int = 0, channel_id: int = 0, owner_id: int = 0,
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    data = [replace(o, image=create_url(o.image), audio=create_url(o.audio)) for o in objs]
+
+    data = [replace(o, image=create_url(o.image), pages=[]) for o in objs]
     return Result.ok((data, total))
 
 
 @Result.shield_exception()
-def get_audio_detail(user_id: int | None, ulid: str, is_published: bool = True) -> Result[AudioDetailDTO, FindError]:
-    repo = injector.get(AudioInterface)
+def get_comic_detail(user_id: int | None, ulid: str, is_published: bool = True) -> Result[ComicDetailDTO, FindError]:
+    repo = injector.get(ComicInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid, is_published=is_published), SortOption(), PageOption(limit=1))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
@@ -146,7 +149,7 @@ def get_audio_detail(user_id: int | None, ulid: str, is_published: bool = True) 
     objs = objs_ret.ok_value
     obj = objs[0]
 
-    type_no = comment_type_no_map(CommentType.AUDIO)
+    type_no = comment_type_no_map(CommentType.COMIC)
     comments_ret = get_comments_data(type_no=type_no, object_id=obj.id, user_id=user_id)
     if comments_ret.is_err:
         return Result.err(comments_ret.err_value)
@@ -171,18 +174,19 @@ def get_audio_detail(user_id: int | None, ulid: str, is_published: bool = True) 
 
     media_user = media_user_ret.ok_value
     is_shown = not obj.is_limited or is_member
-    series_ret = get_media_series_data(MediaType.AUDIO, obj.id)
+    series_ret = get_media_series_data(MediaType.COMIC, obj.id)
     if series_ret.is_err:
         return Result.err(series_ret.err_value)
 
     series = series_ret.ok_value
-    product_ret = get_product_data(ProductType.HIRES, obj.id)
+    product_ret = get_product_data(ProductType.COMIC, obj.id)
     if product_ret.is_err:
         return Result.err(product_ret.err_value)
 
     product = product_ret.ok_value
+    is_owner = user_id == obj.channel.owner.id
     is_purchased = False
-    if user_id is not None and product is not None and user_id != obj.channel.owner.id:
+    if user_id is not None and product is not None and not is_owner:
         purchase_ids_ret = get_purchase_ids_data([product.id], user_id)
         if purchase_ids_ret.is_err:
             return Result.err(purchase_ids_ret.err_value)
@@ -190,15 +194,15 @@ def get_audio_detail(user_id: int | None, ulid: str, is_published: bool = True) 
         purchase_ids = purchase_ids_ret.ok_value
         is_purchased = len(purchase_ids) > 0
 
-    data = AudioDetailDTO(
+    pages = obj.pages if product is None or is_owner or is_purchased else obj.pages[:obj.free_pages]
+    data =ComicDetailDTO(
         id=obj.id,
         ulid=obj.ulid,
         title=obj.title,
         content=obj.content,
-        lyric=obj.lyric if is_shown else "",
         image=create_url(obj.image),
-        audio=create_url(obj.audio) if is_shown else "",
-        gain=obj.gain,
+        page_count=len(obj.pages),
+        pages=[create_comic_page_url(p) for p in pages] if is_shown else [],
         view_count=obj.view_count,
         like_count=obj.like_count,
         is_purchased=is_purchased,
@@ -212,44 +216,7 @@ def get_audio_detail(user_id: int | None, ulid: str, is_published: bool = True) 
         mediaUser=media_user,
         series=series,
         comments=comments,
-        hires=obj.hires,
         product=product,
     )
 
     return Result.ok(data)
-
-
-@Result.shield_exception()
-def get_hires_url(user_id: int, ulid: str) -> Result[str, AccessError]:
-    repo = injector.get(AudioInterface)
-    ids_ret = repo.get_ids(FilterOption(ulid=ulid), SortOption(), PageOption(limit=1))
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    ids = ids_ret.ok_value
-    if len(ids) == 0:
-        log.info("not found", ulid=ulid)
-        return Result.err(NotFoundError("error.mediaNotFound"))
-
-    objs_ret = repo.bulk_get(ids)
-    if objs_ret.is_err:
-        return Result.err(objs_ret.err_value)
-
-    objs = objs_ret.ok_value
-    obj = objs[0]
-    hires = obj.hires
-    if hires is None:
-        log.info("hires not found", ulid=ulid)
-        return Result.err(NotFoundError("error.hiresNotFound"))
-
-    if user_id != obj.channel.owner.id:
-        purchase_ids_ret = get_product_purchase_ids_data(ProductType.HIRES, [obj.id], user_id)
-        if purchase_ids_ret.is_err:
-            return Result.err(purchase_ids_ret.err_value)
-
-        purchase_ids = purchase_ids_ret.ok_value
-        if len(purchase_ids) == 0:
-            log.warning("not purchased", ulid=ulid, user_id=user_id)
-            return Result.err(ForbiddenError("error.hiresNotPurchased"))
-
-    return Result.ok(create_download_url(private_storage(), hires.file))

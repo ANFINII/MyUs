@@ -3,7 +3,7 @@ from ninja import File, Form, Router, UploadedFile
 from django.http import HttpRequest
 from myus.domain.media.common import MEDIA_PAGE_SIZE
 from myus.usecase.manage.blog.core import get_manage_blogs, get_manage_blog, update_manage_blog, delete_manage_blog
-from myus.usecase.media.blog.dto import BlogUpdateDTO
+from myus.usecase.media.main.blog.dto import BlogUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from ...auth.router import auth_check

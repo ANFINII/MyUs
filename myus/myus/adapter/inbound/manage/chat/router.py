@@ -3,7 +3,7 @@ from ninja import Router
 from django.http import HttpRequest
 from myus.domain.media.common import MEDIA_PAGE_SIZE
 from myus.usecase.manage.chat.core import get_manage_chats, get_manage_chat, update_manage_chat, delete_manage_chat
-from myus.usecase.media.chat.dto import ChatUpdateDTO
+from myus.usecase.media.main.chat.dto import ChatUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from ...auth.router import auth_check

@@ -3,7 +3,7 @@ from ninja import File, Form, Router, UploadedFile
 from django.http import HttpRequest
 from myus.domain.media.common import MEDIA_PAGE_SIZE
 from myus.usecase.manage.audio.core import get_manage_audios, get_manage_audio, update_manage_audio, delete_manage_audio, update_manage_hires, delete_manage_hires
-from myus.usecase.media.audio.dto import AudioUpdateDTO
+from myus.usecase.media.main.audio.dto import AudioUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from ...auth.router import auth_check

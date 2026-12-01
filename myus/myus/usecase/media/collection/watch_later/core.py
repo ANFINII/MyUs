@@ -6,7 +6,7 @@ from myus.domain.watch_later.interface import FilterOption, PageOption, SortOpti
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, NotFoundError, Result
-from ...video.core import get_videos
+from ...main.video.core import get_videos
 
 
 @Result.shield_exception()

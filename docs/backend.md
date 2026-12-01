@@ -51,7 +51,7 @@ ids: list[int] = ids_ret.ok_value
 - **`from X import Y` 文は section 順**: 標準ライブラリ → サードパーティ → Django → プロジェクト内の絶対パス → 同じ層の中の相対パス
   - 各 section の中は、モジュールのパスの名前順に並べる: `myus.adapter` → `myus.db` → `myus.domain` → `myus.injectors` → `myus.usecase` → `myus.utils`
 - **同じ層の中の import は相対パスにする**: 層は `adapter/inbound`・`adapter/outbound`・`domain`・`usecase`・`injectors`・`utils`・`db`
-  - 同じ層の中は `.`・`..` で書く。例: `usecase/media/video/core.py` から `from .convert import ...`・`from ..common import ...`・`from ...category.convert import ...`
+  - 同じ層の中は `.`・`..` で書く。例: `usecase/media/main/video/core.py` から `from .convert import ...`・`from ...common import ...`・`from ....channel.core import ...`
   - 層をまたぐものは `myus.` から始まる絶対パスで書く。例: usecase から `from myus.domain.media.video.data import VideoData`
   - 相対パスは近いものから並べる: `.` → `..` → `...`。同じ深さの中は名前順
   - パッケージの外の `config/`・`tests/` からは絶対パスで書く

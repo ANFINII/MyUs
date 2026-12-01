@@ -1,42 +1,45 @@
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import datetime
 from myus.domain.payment.product.data import ProductData
-from ..dto import MediaDetailDTO
-from ..interaction.message.dto import MessageDTO
+from ...dto import MediaDetailDTO
+from ...interaction.comment.dto import CommentDTO
 
 
 @dataclass(frozen=True, slots=True)
-class ChatCreateDTO:
+class BlogCreateDTO:
     channel_ulid: str
     category_ulid: str
+    is_promotion: bool
     is_limited: bool
     is_published: bool
     published_at: datetime
     title: str
     content: str
-    ends_on: date | None
+    richtext: str
+    paid_text: str
+    price: int
 
 
 @dataclass(frozen=True, slots=True)
-class ChatUpdateDTO:
+class BlogUpdateDTO:
     category_ulid: str
     title: str
     content: str
+    richtext: str
+    paid_text: str
     price: int
-    ends_on: date | None
-    sale_ends_on: date | None
+    is_promotion: bool
     is_limited: bool
     is_published: bool
     published_at: datetime
 
 
 @dataclass(frozen=True, slots=True)
-class ChatDetailDTO(MediaDetailDTO):
-    thread_count: int
-    joined_count: int
+class BlogDetailDTO(MediaDetailDTO):
+    richtext: str
+    paid_text: str
+    image: str
+    is_promotion: bool
     is_purchased: bool
-    ends_on: date | None
-    sale_ends_on: date | None
-    expires_at: datetime | None
-    messages: list[MessageDTO]
+    comments: list[CommentDTO]
     product: ProductData | None

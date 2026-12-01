@@ -5,14 +5,14 @@ from myus.utils.enum.analytics import AnalyticsSource
 from myus.utils.enum.media import MediaSort, MediaType
 from myus.utils.functions.map import prefecture_region
 from myus.utils.functions.transaction import atomic_result
-from .audio.core import get_audios
-from .blog.core import get_blogs
-from .chat.core import get_chats
-from .comic.core import get_comics
 from .common import get_media_repository, save_view_count_data
 from .dto import HomeDTO
-from .picture.core import get_pictures
-from .video.core import get_videos
+from .main.audio.core import get_audios
+from .main.blog.core import get_blogs
+from .main.chat.core import get_chats
+from .main.comic.core import get_comics
+from .main.picture.core import get_pictures
+from .main.video.core import get_videos
 from ..user.core import get_user_data
 
 
