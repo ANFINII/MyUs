@@ -32,9 +32,9 @@ export const apiUserpageAd = (ulid: string) => base + `/user/userpage/${ulid}/ad
 
 // Channel
 export const apiChannelCreate = base + '/channel'
+export const apiChannel = (ulid: string) => base + `/channel/${ulid}`
 export const apiChannelUser = base + '/channel/user'
 export const apiChannelSubscribe = base + '/channel/subscribe'
-export const apiChannel = (ulid: string) => base + `/channel/${ulid}`
 
 // Payment
 export const apiPaymentSubscription = base + '/payment/subscription'
@@ -137,9 +137,9 @@ export const apiComments = base + '/media/comment'
 export const apiComment = (ulid: string) => base + `/media/comment/${ulid}`
 
 export const apiMessages = base + '/media/message'
+export const apiMessage = (ulid: string) => base + `/media/message/${ulid}`
 export const apiMessageLinks = base + '/media/message/link'
 export const apiMessageAi = base + '/media/message/ai'
-export const apiMessage = (ulid: string) => base + `/media/message/${ulid}`
 export const apiMessageReaction = (ulid: string) => base + `/media/message/${ulid}/reaction`
 export const apiMessagePollVote = (ulid: string) => base + `/media/message/${ulid}/poll/vote`
 export const apiMessagePollClose = (ulid: string) => base + `/media/message/${ulid}/poll/close`
