@@ -13,4 +13,4 @@ const axiosInstance = (baseURL: string, contentType: string) => {
 }
 
 export const apiAddressClient = axiosInstance('https://zipcloud.ibsnet.co.jp', 'application/json')
-export const apiStorageClient = axios.create({ timeout: LARGE_UPLOAD_TIMEOUT_MS })
+export const apiStorageClient = axios.create({ timeout: LARGE_UPLOAD_TIMEOUT_MS, transformResponse: (_, headers) => headers['etag'] ?? '' })

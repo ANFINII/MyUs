@@ -19,5 +19,5 @@ export const postVideoUploadComplete = async (request: VideoUploadCompleteIn): P
 }
 
 export const putVideoUploadPart = async (url: string, body: Blob, onProgress: (loaded: number) => void): Promise<ApiOut<string>> => {
-  return await apiOut(apiStorageClient.put<string>(url, body, { onUploadProgress: (e) => onProgress(e.loaded), transformResponse: (_, headers) => headers['etag'] ?? '' }))
+  return await apiOut(apiStorageClient.put<string>(url, body, { onUploadProgress: (e) => onProgress(e.loaded) }))
 }
