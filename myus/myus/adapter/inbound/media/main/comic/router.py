@@ -6,6 +6,7 @@ from myus.usecase.media.main.comic.core import get_comics_me, get_comic_me, upda
 from myus.usecase.media.main.comic.dto import ComicCreateDTO, ComicUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
+from myus.utils.enum.error import ErrorType
 from myus.utils.enum.media import MediaSort
 from .convert import convert_comics
 from .schema import ComicCreateIn, ComicListOut, ComicDetailOut, ComicSeriesOut, ComicDetailsOut, ComicUpdateIn, ComicOut
@@ -14,7 +15,7 @@ from ...interaction.comment.convert import convert_comments
 from ...metadata.hashtag.convert import convert_hashtags
 from ....auth.router import auth_check
 from ....channel.convert import convert_channel
-from ....common.schema import ErrorOut, ErrorType, Limit, Offset, SuccessOut, UploadedFiles
+from ....common.schema import ErrorOut, Limit, Offset, SuccessOut, UploadedFiles
 from ....payment.convert import convert_product
 from ....user.convert import convert_media_user
 

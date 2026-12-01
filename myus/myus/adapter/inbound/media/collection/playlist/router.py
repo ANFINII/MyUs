@@ -5,10 +5,11 @@ from myus.usecase.media.collection.playlist.core import get_playlists_me, create
 from myus.usecase.media.collection.playlist.dto import PlaylistCreateDTO, PlaylistUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
+from myus.utils.enum.error import ErrorType
 from .convert import convert_playlists, convert_playlist_detail
 from .schema import PlaylistAudioIn, PlaylistCreateOut, PlaylistDetailOut, PlaylistCreateIn, PlaylistListOut, PlaylistUpdateIn
 from ....auth.router import auth_check
-from ....common.schema import ErrorOut, ErrorType, SuccessOut
+from ....common.schema import ErrorOut, SuccessOut
 
 
 class PlaylistAPI:

@@ -1,0 +1,9 @@
+from enum import Enum
+
+
+class ErrorType(str, Enum):
+    UNAUTHENTICATED = "UNAUTHENTICATED"
+    FORBIDDEN = "FORBIDDEN"
+    NOT_FOUND = "NOT_FOUND"
+    VALIDATION = "VALIDATION"
+    INTERNAL = "INTERNAL"

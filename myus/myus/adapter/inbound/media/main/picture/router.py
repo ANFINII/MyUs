@@ -6,6 +6,7 @@ from myus.usecase.media.main.picture.core import get_pictures_me, get_picture_me
 from myus.usecase.media.main.picture.dto import PictureCreateDTO, PictureUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
+from myus.utils.enum.error import ErrorType
 from myus.utils.enum.media import MediaSort
 from .convert import convert_pictures, convert_picture_images
 from .schema import PictureCreateIn, PictureUrlOut, PictureListOut, PictureDetailOut, PictureSeriesOut, PictureDetailsOut, PictureUpdateIn, PictureOut
@@ -14,7 +15,7 @@ from ...interaction.comment.convert import convert_comments
 from ...metadata.hashtag.convert import convert_hashtags
 from ....auth.router import auth_check
 from ....channel.convert import convert_channel
-from ....common.schema import ErrorOut, ErrorType, Limit, Offset, SuccessOut, UploadedFiles
+from ....common.schema import ErrorOut, Limit, Offset, SuccessOut, UploadedFiles
 from ....payment.convert import convert_product
 from ....user.convert import convert_media_user
 

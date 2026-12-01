@@ -2,9 +2,10 @@ from ninja import Router
 from django.http import HttpRequest
 from myus.usecase.media.metadata.category.core import get_categories
 from myus.utils.common.logger import log
+from myus.utils.enum.error import ErrorType
 from .schema import CategoryOut
 from ....auth.router import auth_check
-from ....common.schema import ErrorOut, ErrorType
+from ....common.schema import ErrorOut
 
 
 class CategoryAPI:

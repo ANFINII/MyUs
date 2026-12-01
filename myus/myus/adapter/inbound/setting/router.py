@@ -6,11 +6,12 @@ from myus.usecase.setting.dto import UserProfileDTO, UserMypageDTO, UserCustomDT
 from myus.usecase.user.core import get_user_data
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
+from myus.utils.enum.error import ErrorType
 from myus.utils.functions.common import create_url
 from myus.utils.functions.validation import has_birthday, has_email, has_number, has_phone, has_postal_code, has_username
 from .schema import UserProfileIn, UserProfileOut, UserMypageIn, UserMypageOut, UserCustomIn, UserCustomAiIn, UserCustomOut, UserNotificationIn, UserNotificationOut
 from ..auth.router import auth_check
-from ..common.schema import ErrorOut, ErrorType, SuccessOut
+from ..common.schema import ErrorOut, SuccessOut
 
 
 class SettingProfileAPI:

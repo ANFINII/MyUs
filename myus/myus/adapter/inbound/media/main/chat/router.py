@@ -6,6 +6,7 @@ from myus.usecase.media.main.chat.core import get_chats_me, get_chat_me, update_
 from myus.usecase.media.main.chat.dto import ChatCreateDTO, ChatUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
+from myus.utils.enum.error import ErrorType
 from myus.utils.enum.media import MediaSort
 from .convert import convert_chats
 from .schema import ChatCreateIn, ChatListOut, ChatDetailOut, ChatSeriesOut, ChatDetailsOut, ChatUpdateIn, ChatOut
@@ -14,7 +15,7 @@ from ...interaction.message.convert import convert_messages
 from ...metadata.hashtag.convert import convert_hashtags
 from ....auth.router import auth_check
 from ....channel.convert import convert_channel
-from ....common.schema import ErrorOut, ErrorType, Limit, Offset, SuccessOut
+from ....common.schema import ErrorOut, Limit, Offset, SuccessOut
 from ....payment.convert import convert_product
 from ....user.convert import convert_media_user
 

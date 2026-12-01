@@ -7,6 +7,7 @@ from myus.usecase.media.main.video.dto import VideoCreateDTO, VideoUploadCreateD
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.constants.upload import UploadPartData
+from myus.utils.enum.error import ErrorType
 from myus.utils.enum.media import MediaSort
 from .convert import convert_videos
 from .schema import VideoCreateIn, VideoUploadCreateIn, VideoUploadPartIn, VideoUploadCompleteIn, VideoUploadOut, VideoUploadPartOut, VideoListOut, VideoDetailOut, VideoSeriesOut, VideoDetailsOut, VideoUpdateIn, VideoOut
@@ -15,7 +16,7 @@ from ...interaction.comment.convert import convert_comments
 from ...metadata.hashtag.convert import convert_hashtags
 from ....auth.router import auth_check
 from ....channel.convert import convert_channel
-from ....common.schema import ErrorOut, ErrorType, Limit, Offset, SuccessOut
+from ....common.schema import ErrorOut, Limit, Offset, SuccessOut
 from ....user.convert import convert_media_user
 
 

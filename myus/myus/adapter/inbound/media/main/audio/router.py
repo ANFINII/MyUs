@@ -6,6 +6,7 @@ from myus.usecase.media.main.audio.core import get_audios_me, get_audio_me, upda
 from myus.usecase.media.main.audio.dto import AudioCreateDTO, AudioUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
+from myus.utils.enum.error import ErrorType
 from myus.utils.enum.media import MediaSort
 from .convert import convert_audios, convert_hires
 from .schema import AudioCreateIn, HiresUrlOut, AudioListOut, AudioDetailOut, AudioSeriesOut, AudioDetailsOut, AudioUpdateIn, HiresIn, AudioOut
@@ -14,7 +15,7 @@ from ...interaction.comment.convert import convert_comments
 from ...metadata.hashtag.convert import convert_hashtags
 from ....auth.router import auth_check
 from ....channel.convert import convert_channel
-from ....common.schema import ErrorOut, ErrorType, Limit, Offset, SuccessOut
+from ....common.schema import ErrorOut, Limit, Offset, SuccessOut
 from ....payment.convert import convert_product
 from ....user.convert import convert_media_user
 

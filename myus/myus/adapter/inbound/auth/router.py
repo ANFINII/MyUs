@@ -7,8 +7,9 @@ from myus.usecase.auth.core import change_password, create_auth_tokens, login_us
 from myus.usecase.auth.dto import SignupDTO, PasswordChangeDTO, PasswordResetDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result, ValidationError
+from myus.utils.enum.error import ErrorType
 from .schema import LoginIn, PasswordChangeIn, PasswordResetEmailIn, PasswordResetIn, PasswordResetVerifyOut, SignupEmailIn, SignupIn, SignupVerifyOut, WithdrawalIn
-from ..common.schema import ErrorOut, ErrorType, SuccessOut
+from ..common.schema import ErrorOut, SuccessOut
 
 
 class LoginThrottle(AnonRateThrottle):

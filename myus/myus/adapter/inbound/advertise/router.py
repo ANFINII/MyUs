@@ -6,11 +6,12 @@ from myus.usecase.advertise.core import get_global_ads, get_personal_ads, increm
 from myus.usecase.advertise.dto import AdvertiseCreateDTO, AdvertiseUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError, ValidationError
+from myus.utils.enum.error import ErrorType
 from myus.utils.functions.common import get_client_ip
 from .convert import convert_ads
 from .schema import AdvertiseListOut, AdvertiseViewOut, AdvertiseCreateIn, AdvertiseOut, AdvertiseUpdateIn
 from ..auth.router import auth_check
-from ..common.schema import ErrorOut, ErrorType, Limit, Offset, SuccessOut
+from ..common.schema import ErrorOut, Limit, Offset, SuccessOut
 from ..media.main.schema import BulkDeleteIn, MediaCreateOut
 
 

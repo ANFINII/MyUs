@@ -5,9 +5,10 @@ from myus.usecase.media.interaction.comment.core import create_comment, delete_c
 from myus.usecase.media.interaction.comment.dto import CommentCreateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
+from myus.utils.enum.error import ErrorType
 from .schema import CommentCreateIn, CommentOut, CommentUpdateIn
 from ....auth.router import auth_check
-from ....common.schema import ErrorOut, ErrorType, SuccessOut
+from ....common.schema import ErrorOut, SuccessOut
 from ....user.schema import AuthorOut
 
 

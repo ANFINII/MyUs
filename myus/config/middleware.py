@@ -4,8 +4,9 @@ from typing import Any
 from asgiref.sync import iscoroutinefunction, markcoroutinefunction
 from django.conf import settings
 from django.http import HttpRequest, HttpResponse, JsonResponse
-from myus.adapter.inbound.common.schema import ErrorOut, ErrorType
+from myus.adapter.inbound.common.schema import ErrorOut
 from myus.utils.common.logger import log
+from myus.utils.enum.error import ErrorType
 
 
 API_PATH_PREFIX = "/api/"
