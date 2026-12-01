@@ -47,6 +47,10 @@
     }
   },
   "properties": {
+    "advertise_ulid": {
+      "title": "Advertise Ulid",
+      "type": "string"
+    },
     "balance": {
       "$ref": "#/$defs/BalanceData"
     },
@@ -54,16 +58,9 @@
       "title": "Customer Id",
       "type": "string"
     },
-    "product_code": {
-      "title": "Product Code",
-      "type": "string"
-    },
     "receipt_number": {
       "title": "Receipt Number",
       "type": "string"
-    },
-    "transfer_balance": {
-      "$ref": "#/$defs/BalanceData"
     },
     "user_ulid": {
       "title": "User Ulid",
@@ -73,11 +70,10 @@
   "required": [
     "customer_id",
     "user_ulid",
-    "product_code",
+    "advertise_ulid",
     "receipt_number",
-    "balance",
-    "transfer_balance"
+    "balance"
   ],
-  "title": "PurchasePaidContent",
+  "title": "AdvertisePaidContentData",
   "type": "object"
 }

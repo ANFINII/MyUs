@@ -7,7 +7,7 @@ from myus.domain.media.audio.interface import AudioInterface
 from myus.domain.media.audio.validation import HIRES_LONG_SECONDS
 from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, SortOption
 from myus.domain.media.validation import validate_published_at, update_published_at
-from myus.domain.payment.data import Money
+from myus.domain.payment.data import MoneyData
 from myus.domain.payment.plan import get_plan
 from myus.domain.payment.product.data import ProductData
 from myus.injectors.container import injector
@@ -469,7 +469,7 @@ def update_hires(user_id: int, ulid: str, price: int, hires: UploadedFile | None
         seller_id=user_id,
         type=ProductType.HIRES,
         object_id=obj.id,
-        price=Money(amount=price, currency=currency),
+        price=MoneyData(amount=price, currency=currency),
     )
     save_ret = atomic_result(lambda: save_hires_data(replace(obj, hires=save_data), save_product))
     if save_ret.is_err:

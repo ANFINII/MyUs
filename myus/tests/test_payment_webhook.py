@@ -13,7 +13,7 @@ from myus.db.models.metadata import Category
 from myus.db.models.media import Chat
 from myus.db.models.payment import PaymentEvent, PaymentLedgerEntry, PaymentPayout, PaymentTransaction, Product, Purchase, Subscription
 from myus.db.models.user import User, UserPlan
-from myus.domain.payment.event.data import AdvertisePaidContent, BalanceData, PaymentEventContent, PaymentEventData, PaymentFailedContent, PaymentPaidContent, PayoutContent, PurchasePaidContent, RefundContent
+from myus.domain.payment.event.data import AdvertisePaidContentData, BalanceData, PaymentEventContent, PaymentEventData, PaymentFailedContentData, PaymentPaidContentData, PayoutContentData, PurchasePaidContentData, RefundContentData
 from myus.usecase.payment.event.convert import PAYMENT_EVENT_MAX_ATTEMPTS
 from myus.usecase.payment.advertise.core import cancel_ad
 from myus.usecase.payment.event.core import process_payment_events, receive_payment_event, replay_payment_events, requeue_payment_events
@@ -70,8 +70,8 @@ def balance(external_id: str, amount: int, fee: int, occurred_at: datetime = dat
     return BalanceData(external_id=external_id, amount=amount, fee=fee, currency=Currency.JPY, occurred_at=occurred_at)
 
 
-def paid(user: User, subscription_external_id: str = "sub_1") -> PaymentPaidContent:
-    return PaymentPaidContent(
+def paid(user: User, subscription_external_id: str = "sub_1") -> PaymentPaidContentData:
+    return PaymentPaidContentData(
         customer_id="cus_test",
         user_ulid=user.ulid,
         subscription_external_id=subscription_external_id,
@@ -80,8 +80,8 @@ def paid(user: User, subscription_external_id: str = "sub_1") -> PaymentPaidCont
     )
 
 
-def purchase_paid(user: User, product_code: str) -> PurchasePaidContent:
-    return PurchasePaidContent(
+def purchase_paid(user: User, product_code: str) -> PurchasePaidContentData:
+    return PurchasePaidContentData(
         customer_id="cus_buyer",
         user_ulid=user.ulid,
         product_code=product_code,
@@ -91,8 +91,8 @@ def purchase_paid(user: User, product_code: str) -> PurchasePaidContent:
     )
 
 
-def ad_paid(user: User, ad_ulid: str) -> AdvertisePaidContent:
-    return AdvertisePaidContent(
+def ad_paid(user: User, ad_ulid: str) -> AdvertisePaidContentData:
+    return AdvertisePaidContentData(
         customer_id="cus_advertiser",
         user_ulid=user.ulid,
         advertise_ulid=ad_ulid,
@@ -375,8 +375,8 @@ def test_partial_refunds_are_recorded_once_each(make_user: Callable[[str], User]
     send_subscription(WebhookEventType.SUBSCRIPTION_CREATED, user, "sub_1", SubscriptionStatus.ACTIVE, "evt_1")
     send(WebhookEventType.PAYMENT_SUCCEEDED, "pi_1", "evt_2", paid(user))
 
-    assert send(WebhookEventType.REFUND_ISSUED, "pi_1", "evt_3", RefundContent(balances=[balance("txn_r1", -550, 0)]))
-    assert send(WebhookEventType.REFUND_ISSUED, "pi_1", "evt_4", RefundContent(balances=[balance("txn_r1", -550, 0), balance("txn_r2", -330, 0)]))
+    assert send(WebhookEventType.REFUND_ISSUED, "pi_1", "evt_3", RefundContentData(balances=[balance("txn_r1", -550, 0)]))
+    assert send(WebhookEventType.REFUND_ISSUED, "pi_1", "evt_4", RefundContentData(balances=[balance("txn_r1", -550, 0), balance("txn_r2", -330, 0)]))
 
     assert ledger(LedgerEntryType.REFUND) == [("txn_r1", -550, -50), ("txn_r2", -330, -30)]
     assert transaction_status("pi_1") == PaymentStatus.REFUNDED
@@ -387,7 +387,7 @@ def test_payout_links_ledger_entries(make_user: Callable[[str], User]) -> None:
     user = make_user("alice")
     send_subscription(WebhookEventType.SUBSCRIPTION_CREATED, user, "sub_1", SubscriptionStatus.ACTIVE, "evt_1")
     send(WebhookEventType.PAYMENT_SUCCEEDED, "pi_1", "evt_2", paid(user))
-    content = PayoutContent(amount=1060, currency=Currency.JPY, status=PayoutStatus.PAID, arrives_at=datetime(2026, 10, 8, tzinfo=timezone.utc), balance_external_ids=["txn_1"])
+    content = PayoutContentData(amount=1060, currency=Currency.JPY, status=PayoutStatus.PAID, arrives_at=datetime(2026, 10, 8, tzinfo=timezone.utc), balance_external_ids=["txn_1"])
 
     assert send(WebhookEventType.PAYOUT_PAID, "po_1", "evt_3", content)
 
@@ -404,10 +404,10 @@ def test_late_failed_does_not_overwrite_captured(make_user: Callable[[str], User
     send_subscription(WebhookEventType.SUBSCRIPTION_CREATED, user, "sub_1", SubscriptionStatus.ACTIVE, "evt_1")
 
     assert send(WebhookEventType.PAYMENT_SUCCEEDED, "pi_1", "evt_2", paid(user))
-    assert send(WebhookEventType.PAYMENT_FAILED, "pi_1", "evt_3", PaymentFailedContent())
+    assert send(WebhookEventType.PAYMENT_FAILED, "pi_1", "evt_3", PaymentFailedContentData())
     assert transaction_status("pi_1") == PaymentStatus.CAPTURED
 
-    assert send(WebhookEventType.REFUND_ISSUED, "pi_1", "evt_4", RefundContent(balances=[balance("txn_r1", -1100, 0)]))
+    assert send(WebhookEventType.REFUND_ISSUED, "pi_1", "evt_4", RefundContentData(balances=[balance("txn_r1", -1100, 0)]))
     assert send(WebhookEventType.PAYMENT_SUCCEEDED, "pi_1", "evt_5", paid(user))
     assert transaction_status("pi_1") == PaymentStatus.REFUNDED
     assert ledger(LedgerEntryType.SALE) == [("txn_1", 1100, 100)]
@@ -416,8 +416,8 @@ def test_late_failed_does_not_overwrite_captured(make_user: Callable[[str], User
 def record_all(user: User) -> None:
     send_subscription(WebhookEventType.SUBSCRIPTION_CREATED, user, "sub_1", SubscriptionStatus.ACTIVE, "evt_1", occurred_at=datetime(2026, 10, 1, tzinfo=timezone.utc))
     send(WebhookEventType.PAYMENT_SUCCEEDED, "pi_1", "evt_2", paid(user), datetime(2026, 10, 1, 1, tzinfo=timezone.utc))
-    send(WebhookEventType.REFUND_ISSUED, "pi_1", "evt_3", RefundContent(balances=[balance("txn_r1", -550, 0, datetime(2026, 10, 2, tzinfo=timezone.utc))]), datetime(2026, 10, 2, tzinfo=timezone.utc))
-    content = PayoutContent(amount=1060, currency=Currency.JPY, status=PayoutStatus.PAID, arrives_at=datetime(2026, 10, 8, tzinfo=timezone.utc), balance_external_ids=["txn_1"])
+    send(WebhookEventType.REFUND_ISSUED, "pi_1", "evt_3", RefundContentData(balances=[balance("txn_r1", -550, 0, datetime(2026, 10, 2, tzinfo=timezone.utc))]), datetime(2026, 10, 2, tzinfo=timezone.utc))
+    content = PayoutContentData(amount=1060, currency=Currency.JPY, status=PayoutStatus.PAID, arrives_at=datetime(2026, 10, 8, tzinfo=timezone.utc), balance_external_ids=["txn_1"])
     send(WebhookEventType.PAYOUT_PAID, "po_1", "evt_4", content, datetime(2026, 10, 8, tzinfo=timezone.utc))
 
 
@@ -537,7 +537,7 @@ def test_refund_deletes_purchase(make_user: Callable[[str], User]) -> None:
     product = make_product(seller, ProductType.BLOG)
     send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_p1", "evt_1", purchase_paid(buyer, product.ulid))
 
-    assert send(WebhookEventType.REFUND_ISSUED, "pi_p1", "evt_2", RefundContent(balances=[balance("txn_r1", -500, 0)]))
+    assert send(WebhookEventType.REFUND_ISSUED, "pi_p1", "evt_2", RefundContentData(balances=[balance("txn_r1", -500, 0)]))
 
     assert not Purchase.objects.exists()
     assert transaction_status("pi_p1") == PaymentStatus.REFUNDED

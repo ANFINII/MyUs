@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any
 from myus.utils.common.result import AppendError, FatalError, HistoryError, Result
-from .data import EventEnvelope
+from .data import EventEnvelopeData
 
 
 class EventStoreInterface(ABC):
@@ -10,9 +10,9 @@ class EventStoreInterface(ABC):
         ...
 
     @abstractmethod
-    def load(self, aggregate_type: str, aggregate_id: str, after_seq: int) -> Result[list[EventEnvelope[Any]], HistoryError]:
+    def load(self, aggregate_type: str, aggregate_id: str, after_seq: int) -> Result[list[EventEnvelopeData[Any]], HistoryError]:
         ...
 
     @abstractmethod
-    def append(self, envelopes: list[EventEnvelope[Any]]) -> Result[None, AppendError]:
+    def append(self, envelopes: list[EventEnvelopeData[Any]]) -> Result[None, AppendError]:
         ...

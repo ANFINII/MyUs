@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import assert_never
 from myus.utils.enum.payment import PaymentProvider, SubscriptionStatus
-from ..data import Money
+from ..data import MoneyData
 
 
 @dataclass(frozen=True, slots=True)
@@ -12,7 +12,7 @@ class SubscriptionDetail:
     customer_id: str
     user_ulid: str
     product_code: str
-    price: Money
+    price: MoneyData
     started_at: datetime
     period_ends_at: datetime
     canceled_at: datetime

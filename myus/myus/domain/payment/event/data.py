@@ -2,7 +2,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.payment import PaymentProvider, PayoutStatus, SubscriptionStatus, WebhookEventType
-from ..data import Money
+from ..data import MoneyData
 
 
 @dataclass(frozen=True, slots=True)
@@ -13,7 +13,7 @@ class ProviderSubscriptionData:
     user_ulid: str
     product_code: str
     status: SubscriptionStatus
-    price: Money
+    price: MoneyData
     started_at: datetime
     period_ends_at: datetime
     canceled_at: datetime
@@ -29,7 +29,7 @@ class BalanceData:
 
 
 @dataclass(frozen=True, slots=True)
-class PaymentPaidContent:
+class PaymentPaidContentData:
     customer_id: str
     user_ulid: str
     subscription_external_id: str
@@ -39,12 +39,12 @@ class PaymentPaidContent:
 
 
 @dataclass(frozen=True, slots=True)
-class PaymentFailedContent:
+class PaymentFailedContentData:
     pass
 
 
 @dataclass(frozen=True, slots=True)
-class PurchasePaidContent:
+class PurchasePaidContentData:
     customer_id: str
     user_ulid: str
     product_code: str
@@ -54,7 +54,7 @@ class PurchasePaidContent:
 
 
 @dataclass(frozen=True, slots=True)
-class AdvertisePaidContent:
+class AdvertisePaidContentData:
     customer_id: str
     user_ulid: str
     advertise_ulid: str
@@ -63,13 +63,13 @@ class AdvertisePaidContent:
 
 
 @dataclass(frozen=True, slots=True)
-class RefundContent:
+class RefundContentData:
     balances: list[BalanceData]
     transfer_balances: list[BalanceData] = field(default_factory=list)
 
 
 @dataclass(frozen=True, slots=True)
-class PayoutContent:
+class PayoutContentData:
     amount: int
     currency: Currency
     status: PayoutStatus
@@ -77,7 +77,7 @@ class PayoutContent:
     balance_external_ids: list[str]
 
 
-type PaymentEventContent = ProviderSubscriptionData | PaymentPaidContent | PaymentFailedContent | RefundContent | PayoutContent | PurchasePaidContent | AdvertisePaidContent
+type PaymentEventContent = ProviderSubscriptionData | PaymentPaidContentData | PaymentFailedContentData | RefundContentData | PayoutContentData | PurchasePaidContentData | AdvertisePaidContentData
 
 
 @dataclass(frozen=True, slots=True)

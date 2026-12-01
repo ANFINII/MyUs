@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from myus.utils.enum.payment import CancelError, PaymentProvider, SubscriptionStatus
 from .state import SubscriptionDetail
-from ..data import Money
+from ..data import MoneyData
 
 
 SUBSCRIPTION_AGGREGATE_TYPE = "Subscription"
@@ -27,7 +27,7 @@ class SubscriptionRenewed:
 @dataclass(frozen=True, slots=True)
 class SubscriptionPlanChanged:
     product_code: str
-    price: Money
+    price: MoneyData
 
 
 @dataclass(frozen=True, slots=True)

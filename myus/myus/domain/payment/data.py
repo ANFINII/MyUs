@@ -3,6 +3,6 @@ from myus.utils.enum.i18n import Currency
 
 
 @dataclass(frozen=True, slots=True)
-class Money:
+class MoneyData:
     amount: int
     currency: Currency

@@ -55,6 +55,6 @@
     "arrives_at",
     "balance_external_ids"
   ],
-  "title": "PayoutContent",
+  "title": "PayoutContentData",
   "type": "object"
 }

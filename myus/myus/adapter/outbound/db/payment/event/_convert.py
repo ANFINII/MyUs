@@ -1,7 +1,7 @@
 from typing import assert_never
 from pydantic import TypeAdapter
 from myus.db.models.payment import PaymentEvent
-from myus.domain.payment.event.data import AdvertisePaidContent, PaymentEventContent, PaymentEventData, PaymentFailedContent, PaymentPaidContent, PayoutContent, ProviderSubscriptionData, PurchasePaidContent, RefundContent
+from myus.domain.payment.event.data import AdvertisePaidContentData, PaymentEventContent, PaymentEventData, PaymentFailedContentData, PaymentPaidContentData, PayoutContentData, ProviderSubscriptionData, PurchasePaidContentData, RefundContentData
 from myus.utils.enum.payment import PaymentProvider, WebhookEventType
 
 
@@ -27,15 +27,15 @@ def convert_content(event_type: WebhookEventType, content: str) -> PaymentEventC
         case WebhookEventType.SUBSCRIPTION_CREATED | WebhookEventType.SUBSCRIPTION_UPDATED | WebhookEventType.SUBSCRIPTION_CANCELED:
             return TypeAdapter(ProviderSubscriptionData).validate_json(content)
         case WebhookEventType.PAYMENT_SUCCEEDED:
-            return TypeAdapter(PaymentPaidContent).validate_json(content)
+            return TypeAdapter(PaymentPaidContentData).validate_json(content)
         case WebhookEventType.PAYMENT_FAILED:
-            return TypeAdapter(PaymentFailedContent).validate_json(content)
+            return TypeAdapter(PaymentFailedContentData).validate_json(content)
         case WebhookEventType.REFUND_ISSUED:
-            return TypeAdapter(RefundContent).validate_json(content)
+            return TypeAdapter(RefundContentData).validate_json(content)
         case WebhookEventType.PAYOUT_PAID:
-            return TypeAdapter(PayoutContent).validate_json(content)
+            return TypeAdapter(PayoutContentData).validate_json(content)
         case WebhookEventType.PURCHASE_SUCCEEDED:
-            return TypeAdapter(PurchasePaidContent | AdvertisePaidContent).validate_json(content)
+            return TypeAdapter(PurchasePaidContentData | AdvertisePaidContentData).validate_json(content)
         case _:
             assert_never(event_type)
 

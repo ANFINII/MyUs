@@ -3,7 +3,7 @@ from datetime import date, timedelta
 from typing import assert_never
 from myus.utils.enum.advertise import AdFormat
 from myus.utils.enum.i18n import Currency, Region
-from ..payment.data import Money
+from ..payment.data import MoneyData
 
 
 ACTIVE_USER_DAYS = 30
@@ -39,14 +39,14 @@ def format_rate(format: AdFormat) -> int:
             assert_never(format)
 
 
-def region_prices(region: Region) -> list[Money]:
+def region_prices(region: Region) -> list[MoneyData]:
     match region:
         case Region.KANTO:
-            return [Money(amount=300, currency=Currency.JPY), Money(amount=200, currency=Currency.USD)]
+            return [MoneyData(amount=300, currency=Currency.JPY), MoneyData(amount=200, currency=Currency.USD)]
         case Region.KINKI | Region.CHUBU:
-            return [Money(amount=200, currency=Currency.JPY), Money(amount=150, currency=Currency.USD)]
+            return [MoneyData(amount=200, currency=Currency.JPY), MoneyData(amount=150, currency=Currency.USD)]
         case Region.TOHOKU | Region.CHUGOKU | Region.SHIKOKU | Region.KYUSHU | Region.OVERSEAS:
-            return [Money(amount=100, currency=Currency.JPY), Money(amount=100, currency=Currency.USD)]
+            return [MoneyData(amount=100, currency=Currency.JPY), MoneyData(amount=100, currency=Currency.USD)]
         case _:
             assert_never(region)
 
@@ -56,19 +56,19 @@ def tier_rate(active_users: int) -> int:
     return tier.rate
 
 
-def regions_price(regions: list[Region], currency: Currency) -> Money:
+def regions_price(regions: list[Region], currency: Currency) -> MoneyData:
     amount = sum(next(p.amount for p in region_prices(r) if p.currency == currency) for r in set(regions))
-    return Money(amount=amount, currency=currency)
+    return MoneyData(amount=amount, currency=currency)
 
 
-def weekly_price(active_users: int, regions: list[Region], currency: Currency) -> Money:
+def weekly_price(active_users: int, regions: list[Region], currency: Currency) -> MoneyData:
     regions_money = regions_price(regions, currency)
-    return Money(amount=regions_money.amount * tier_rate(active_users), currency=currency)
+    return MoneyData(amount=regions_money.amount * tier_rate(active_users), currency=currency)
 
 
-def ad_price(active_users: int, weeks: int, format: AdFormat, regions: list[Region], currency: Currency) -> Money:
+def ad_price(active_users: int, weeks: int, format: AdFormat, regions: list[Region], currency: Currency) -> MoneyData:
     weekly = weekly_price(active_users, regions, currency)
-    return Money(amount=weekly.amount * weeks * format_rate(format) // 100, currency=currency)
+    return MoneyData(amount=weekly.amount * weeks * format_rate(format) // 100, currency=currency)
 
 
 def ad_used_days(weeks: int, period: date, today: date) -> int:
@@ -76,6 +76,6 @@ def ad_used_days(weeks: int, period: date, today: date) -> int:
     return max((today - start).days + 1, 1)
 
 
-def ad_refund(price: Money, weeks: int, used_days: int) -> Money:
+def ad_refund(price: MoneyData, weeks: int, used_days: int) -> MoneyData:
     days = weeks * 7
-    return Money(amount=price.amount * max(days - used_days, 0) // days, currency=price.currency)
+    return MoneyData(amount=price.amount * max(days - used_days, 0) // days, currency=price.currency)

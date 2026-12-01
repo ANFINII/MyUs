@@ -6,7 +6,7 @@ from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, 
 from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.picture.interface import PictureInterface
 from myus.domain.media.validation import validate_published_at, update_published_at
-from myus.domain.payment.data import Money
+from myus.domain.payment.data import MoneyData
 from myus.domain.payment.product.data import ProductData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
@@ -386,7 +386,7 @@ def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_images:
             seller_id=user_id,
             type=ProductType.PICTURE,
             object_id=obj.id,
-            price=Money(amount=input.price, currency=currency),
+            price=MoneyData(amount=input.price, currency=currency),
         )
 
     uploaded_images = [convert_picture_upload(save_picture_upload(i, obj.channel.ulid)) for i in new_images]

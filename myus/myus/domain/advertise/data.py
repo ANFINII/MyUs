@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from datetime import date, datetime
 from myus.utils.enum.advertise import AdType, AdStatus, AdFormat
 from myus.utils.enum.i18n import Region
-from ..payment.data import Money
+from ..payment.data import MoneyData
 
 
 @dataclass(frozen=True, slots=True)
@@ -19,7 +19,7 @@ class AdvertiseData:
     type: AdType
     format: AdFormat
     status: AdStatus
-    price: Money
+    price: MoneyData
     weeks: int
     impression: int
     view_count: int

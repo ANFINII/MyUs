@@ -2,8 +2,8 @@ import stripe
 from datetime import datetime, timezone
 from typing import Any, assert_never
 from django.conf import settings
-from myus.domain.payment.data import Money
-from myus.domain.payment.event.data import PaymentEventContent, PaymentFailedContent, ProviderSubscriptionData, RefundContent
+from myus.domain.payment.data import MoneyData
+from myus.domain.payment.event.data import PaymentEventContent, PaymentFailedContentData, ProviderSubscriptionData, RefundContentData
 from myus.domain.payment.provider.data import CancelFailedData, CancelResult, CancelSuccessData, CheckoutCreatedData, CheckoutData, CheckoutFailedData, CheckoutResult, CheckoutSessionData, PaymentMethodSessionCreatedData, PaymentMethodSessionFailedData, PaymentMethodSessionResult, PlanChangeFailedData, PlanChangeResult, PlanChangeSuccessData, RefundFailedData, RefundResult, RefundSuccessData, RevokeFailedData, RevokeResult, RevokeSuccessData, SellerOnboardCreatedData, SellerOnboardData, SellerOnboardFailedData, SellerOnboardResult, SellerStatusFailedData, SellerStatusResult, SellerStatusSuccessData, WebhookVerifiedData, WebhookVerifyFailedData, WebhookVerifyResult
 from myus.domain.payment.provider.interface import PaymentInterface
 from myus.utils.common.logger import log
@@ -116,7 +116,7 @@ class StripeProvider(PaymentInterface):
             log.error("api error", exc=e)
             return Result.ok(RefundFailedData(error=RefundError.PROVIDER_REJECTED, message=str(e)))
 
-        return Result.ok(RefundSuccessData(amount=Money(amount=refund.amount, currency=stripe_currency(refund.currency))))
+        return Result.ok(RefundSuccessData(amount=MoneyData(amount=refund.amount, currency=stripe_currency(refund.currency))))
 
     @Result.shield_exception()
     def change_plan(self, external_id: str, product_code: str) -> Result[PlanChangeResult, FatalError]:
@@ -251,7 +251,7 @@ def stripe_event_content(event_type: WebhookEventType, obj: dict[str, Any]) -> t
             if len(payment_intent_id) == 0:
                 return None
 
-            return payment_intent_id, PaymentFailedContent()
+            return payment_intent_id, PaymentFailedContentData()
         case WebhookEventType.REFUND_ISSUED:
             charge = stripe.Charge.construct_from(obj, stripe.api_key)
             payment_intent_id = stripe_id(charge.payment_intent)
@@ -262,7 +262,7 @@ def stripe_event_content(event_type: WebhookEventType, obj: dict[str, Any]) -> t
             balances = [convert_stripe_balance(r.balance_transaction) for r in refunds if isinstance(r.balance_transaction, stripe.BalanceTransaction)]
             reversals = [r.transfer_reversal for r in refunds if isinstance(r.transfer_reversal, stripe.TransferReversal)]
             transfer_balances = [convert_stripe_balance(r.balance_transaction) for r in reversals if isinstance(r.balance_transaction, stripe.BalanceTransaction)]
-            return payment_intent_id, RefundContent(balances=balances, transfer_balances=transfer_balances)
+            return payment_intent_id, RefundContentData(balances=balances, transfer_balances=transfer_balances)
         case WebhookEventType.PAYOUT_PAID:
             payout = stripe.Payout.construct_from(obj, stripe.api_key)
             balance_transactions = stripe.BalanceTransaction.list(payout=payout.id).auto_paging_iter()

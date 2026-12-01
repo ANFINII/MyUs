@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from datetime import date
-from myus.domain.payment.data import Money
+from myus.domain.payment.data import MoneyData
 from myus.utils.enum.advertise import AdType
 from myus.utils.enum.i18n import Region
 
@@ -30,5 +30,5 @@ class AdvertiseUpdateDTO:
 @dataclass(frozen=True, slots=True)
 class AdvertisePriceDTO:
     rate: int
-    weekly: Money
-    price: Money
+    weekly: MoneyData
+    price: MoneyData

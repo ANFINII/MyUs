@@ -1,6 +1,6 @@
 from django_ulid.models import ulid
 from myus.db.models.payment import Product
-from myus.domain.payment.data import Money
+from myus.domain.payment.data import MoneyData
 from myus.domain.payment.product.data import ProductData
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.payment import ProductType
@@ -13,7 +13,7 @@ def convert_data(obj: Product) -> ProductData:
         seller_id=obj.seller_id,
         type=ProductType(obj.type),
         object_id=obj.object_id,
-        price=Money(amount=obj.price, currency=Currency(obj.currency)),
+        price=MoneyData(amount=obj.price, currency=Currency(obj.currency)),
     )
 
 

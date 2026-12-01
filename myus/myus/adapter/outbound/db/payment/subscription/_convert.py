@@ -1,5 +1,5 @@
 from myus.db.models.payment import Subscription
-from myus.domain.payment.data import Money
+from myus.domain.payment.data import MoneyData
 from myus.domain.payment.subscription.data import SubscriptionData
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.payment import SubscriptionStatus
@@ -13,7 +13,7 @@ def convert_data(obj: Subscription) -> SubscriptionData:
         external_id=obj.external_id,
         product_code=obj.product_code,
         status=SubscriptionStatus(obj.status),
-        price=Money(amount=obj.price_amount, currency=Currency(obj.price_currency)),
+        price=MoneyData(amount=obj.price_amount, currency=Currency(obj.price_currency)),
         started_at=obj.started_at,
         period_ends_at=obj.period_ends_at,
         canceled_at=obj.canceled_at,
