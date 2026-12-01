@@ -38,7 +38,7 @@ class WatchLaterAPI:
 
     @staticmethod
     @router.post("", response={200: WatchLaterOut, 400: ErrorOut, 500: ErrorOut})
-    def post(request: HttpRequest, input: WatchLaterIn):
+    def create(request: HttpRequest, input: WatchLaterIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)

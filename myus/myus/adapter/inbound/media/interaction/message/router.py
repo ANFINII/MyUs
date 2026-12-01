@@ -21,8 +21,98 @@ class MessageAPI:
     router = Router()
 
     @staticmethod
+    @router.get("/link", response={200: list[MessageLinkOut], 500: ErrorOut})
+    def list_links(request: HttpRequest, ulids: Query[list[str]]):
+        log.info("request", ulids=ulids)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        links_ret = get_message_links(user_id, ulids)
+        if links_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        links = links_ret.ok_value
+        data = [
+            MessageLinkOut(
+                ulid=m.ulid,
+                chat_title=m.chat_title,
+                text=m.text,
+                is_joinable=m.is_joinable,
+                created_at=m.created_at,
+                author=convert_author(m.author),
+            ) for m in links
+        ]
+
+        return 200, data
+
+    @staticmethod
+    @router.post("/ai", response={200: MessageAiOut, 400: ErrorOut, 500: ErrorOut})
+    def post_ai(request: HttpRequest, input: MessageAiIn):
+        log.info("request", chat_ulid=input.chat_ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ask_ret = ask_chat_ai(user_id, input.chat_ulid, input.question)
+        if ask_ret.is_err:
+            message = ask_ret.err_value.message
+            match ask_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ask_ret.err_value)
+
+        ai = ask_ret.ok_value
+        return 200, MessageAiOut(provider=ai.provider, model=ai.model, text=ai.text)
+
+    @staticmethod
+    @router.get("/{message_ulid}", response={200: list[MessageOut], 400: ErrorOut, 500: ErrorOut})
+    def get(request: HttpRequest, message_ulid: str):
+        log.info("request", message_ulid=message_ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        replies_ret = get_replies(user_id, message_ulid)
+        if replies_ret.is_err:
+            message = replies_ret.err_value.message
+            match replies_ret.err_value:
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(replies_ret.err_value)
+
+        replies = replies_ret.ok_value
+        data = convert_messages(replies)
+
+        return 200, data
+
+    @staticmethod
     @router.post("", response={200: MessageOut, 400: ErrorOut, 500: ErrorOut})
-    def post(request: HttpRequest, input: MessageCreateIn):
+    def create(request: HttpRequest, input: MessageCreateIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
@@ -70,98 +160,8 @@ class MessageAPI:
         return 200, data
 
     @staticmethod
-    @router.post("/ai", response={200: MessageAiOut, 400: ErrorOut, 500: ErrorOut})
-    def post_ai(request: HttpRequest, input: MessageAiIn):
-        log.info("request", chat_ulid=input.chat_ulid)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        ask_ret = ask_chat_ai(user_id, input.chat_ulid, input.question)
-        if ask_ret.is_err:
-            message = ask_ret.err_value.message
-            match ask_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case ForbiddenError():
-                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ask_ret.err_value)
-
-        ai = ask_ret.ok_value
-        return 200, MessageAiOut(provider=ai.provider, model=ai.model, text=ai.text)
-
-    @staticmethod
-    @router.get("/link", response={200: list[MessageLinkOut], 500: ErrorOut})
-    def get_link(request: HttpRequest, ulids: Query[list[str]]):
-        log.info("request", ulids=ulids)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        links_ret = get_message_links(user_id, ulids)
-        if links_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        links = links_ret.ok_value
-        data = [
-            MessageLinkOut(
-                ulid=m.ulid,
-                chat_title=m.chat_title,
-                text=m.text,
-                is_joinable=m.is_joinable,
-                created_at=m.created_at,
-                author=convert_author(m.author),
-            ) for m in links
-        ]
-
-        return 200, data
-
-    @staticmethod
-    @router.get("/{message_ulid}", response={200: list[MessageOut], 400: ErrorOut, 500: ErrorOut})
-    def get(request: HttpRequest, message_ulid: str):
-        log.info("request", message_ulid=message_ulid)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        replies_ret = get_replies(user_id, message_ulid)
-        if replies_ret.is_err:
-            message = replies_ret.err_value.message
-            match replies_ret.err_value:
-                case ForbiddenError():
-                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(replies_ret.err_value)
-
-        replies = replies_ret.ok_value
-        data = convert_messages(replies)
-
-        return 200, data
-
-    @staticmethod
     @router.put("/{message_ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def put(request: HttpRequest, message_ulid: str, input: MessageUpdateIn):
+    def update(request: HttpRequest, message_ulid: str, input: MessageUpdateIn):
         log.info("request", message_ulid=message_ulid, input=input)
 
         user_id_ret = auth_check(request)

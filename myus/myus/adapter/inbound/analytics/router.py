@@ -57,7 +57,7 @@ class AnalyticsAPI:
 
     @staticmethod
     @router.get("/{media_type}/{ulid}", response={200: AnalyticsMediaOut, 400: ErrorOut, 500: ErrorOut})
-    def media(request: HttpRequest, media_type: MediaType, ulid: str, period: AnalyticsPeriod):
+    def get_media(request: HttpRequest, media_type: MediaType, ulid: str, period: AnalyticsPeriod):
         log.info("request", media_type=media_type, ulid=ulid, period=period.value)
 
         user_id_ret = auth_check(request)
@@ -99,7 +99,7 @@ class AnalyticsAPI:
 
     @staticmethod
     @router.post("/watch", response={200: None, 400: ErrorOut, 500: ErrorOut})
-    def post(request: HttpRequest, input: AnalyticsWatchIn):
+    def post_watch(request: HttpRequest, input: AnalyticsWatchIn):
         log.info("request", input=input)
 
         ret = increment_media_watch(input.media_type, input.ulid, input.seconds, input.positions)

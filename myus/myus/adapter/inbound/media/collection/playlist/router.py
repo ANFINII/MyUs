@@ -37,6 +37,49 @@ class PlaylistAPI:
         return 200, PlaylistListOut(items=convert_playlists(objs))
 
     @staticmethod
+    @router.get("/user/{user_ulid}", response={200: PlaylistListOut, 400: ErrorOut, 500: ErrorOut})
+    def list_by_user(request: HttpRequest, user_ulid: str):
+        log.info("request", user_ulid=user_ulid)
+
+        ret = get_user_playlists(user_ulid)
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        objs = ret.ok_value
+        return 200, PlaylistListOut(items=convert_playlists(objs))
+
+    @staticmethod
+    @router.get("/{ulid}", response={200: PlaylistDetailOut, 400: ErrorOut, 500: ErrorOut})
+    def get(request: HttpRequest, ulid: str):
+        log.info("request", ulid=ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        ret = get_playlist(user_id, ulid)
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        obj = ret.ok_value
+        return 200, convert_playlist_detail(obj)
+
+    @staticmethod
     @router.post("", response={200: PlaylistCreateOut, 400: ErrorOut, 500: ErrorOut})
     def create(request: HttpRequest, input: PlaylistCreateIn):
         log.info("request", input=input)
@@ -64,30 +107,6 @@ class PlaylistAPI:
 
         new_ulid = ret.ok_value
         return 200, PlaylistCreateOut(ulid=new_ulid)
-
-    @staticmethod
-    @router.get("/{ulid}", response={200: PlaylistDetailOut, 400: ErrorOut, 500: ErrorOut})
-    def get(request: HttpRequest, ulid: str):
-        log.info("request", ulid=ulid)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        ret = get_playlist(user_id, ulid)
-        if ret.is_err:
-            message = ret.err_value.message
-            match ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ret.err_value)
-
-        obj = ret.ok_value
-        return 200, convert_playlist_detail(obj)
 
     @staticmethod
     @router.put("/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
@@ -147,7 +166,7 @@ class PlaylistAPI:
 
     @staticmethod
     @router.post("/{ulid}/audio", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def add_audio(request: HttpRequest, ulid: str, input: PlaylistAudioIn):
+    def create_audio(request: HttpRequest, ulid: str, input: PlaylistAudioIn):
         log.info("request", ulid=ulid, input=input)
 
         user_id_ret = auth_check(request)
@@ -175,7 +194,7 @@ class PlaylistAPI:
 
     @staticmethod
     @router.delete("/{ulid}/audio/{audio_ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def remove_audio(request: HttpRequest, ulid: str, audio_ulid: str):
+    def delete_audio(request: HttpRequest, ulid: str, audio_ulid: str):
         log.info("request", ulid=ulid, audio_ulid=audio_ulid)
 
         user_id_ret = auth_check(request)
@@ -200,22 +219,3 @@ class PlaylistAPI:
                     assert_never(ret.err_value)
 
         return 200, SuccessOut(message="OK")
-
-    @staticmethod
-    @router.get("/user/{user_ulid}", response={200: PlaylistListOut, 400: ErrorOut, 500: ErrorOut})
-    def list_user(request: HttpRequest, user_ulid: str):
-        log.info("request", user_ulid=user_ulid)
-
-        ret = get_user_playlists(user_ulid)
-        if ret.is_err:
-            message = ret.err_value.message
-            match ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ret.err_value)
-
-        objs = ret.ok_value
-        return 200, PlaylistListOut(items=convert_playlists(objs))

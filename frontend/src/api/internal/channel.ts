@@ -3,11 +3,11 @@ import { ApiOut, apiOut } from 'lib/error'
 import { ChannelOut, ChannelCreateOut, ChannelIn } from 'types/internal/channel'
 import { ErrorOut } from 'types/internal/common'
 import { SubscribeIn, SubscribeOut } from 'types/internal/subscribe'
-import { apiChannel, apiChannelCreate, apiChannelUser, apiChannelSubscribe } from 'api/uri'
+import { apiChannel, apiChannelCreate, apiChannelsMe, apiChannelSubscribe } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const getChannels = async (): Promise<ApiOut<ChannelOut[]>> => {
-  return await apiOut(apiClient('json').get(apiChannelUser))
+  return await apiOut(apiClient('json').get(apiChannelsMe))
 }
 
 export const postChannel = async (request: ChannelIn): Promise<ApiOut<ChannelCreateOut>> => {

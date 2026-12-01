@@ -29,7 +29,7 @@ class UserpageAPI:
 
     @staticmethod
     @router.get("/userpage/{ulid}", response={200: UserpageOut, 400: ErrorOut, 500: ErrorOut})
-    def get_userpage(request: HttpRequest, ulid: str):
+    def get(request: HttpRequest, ulid: str):
         log.info("request", ulid=ulid)
 
         user_ret = get_user_data(ulid=ulid)
@@ -94,7 +94,7 @@ class UserpageAPI:
 
     @staticmethod
     @router.post("/userpage/{ulid}/view", response={200: None, 400: ErrorOut, 500: ErrorOut})
-    def post_userpage_view(request: HttpRequest, ulid: str):
+    def post_view(request: HttpRequest, ulid: str):
         log.info("request", ulid=ulid)
 
         ret = increment_userpage_view(ulid, get_client_ip(request))
@@ -112,7 +112,7 @@ class UserpageAPI:
 
     @staticmethod
     @router.get("/userpage/{ulid}/media", response={200: UserpageMediaOut, 400: ErrorOut, 500: ErrorOut})
-    def get_userpage_media(request: HttpRequest, ulid: str, channel_ulid: str = "", search: str = ""):
+    def list_media(request: HttpRequest, ulid: str, channel_ulid: str = "", search: str = ""):
         log.info("request", ulid=ulid, channel_ulid=channel_ulid, search=search)
 
         user_ret = get_user_data(ulid=ulid)
@@ -152,7 +152,7 @@ class UserpageAPI:
 
     @staticmethod
     @router.get("/userpage/{ulid}/advertise", response={200: AdvertiseListOut, 400: ErrorOut, 500: ErrorOut})
-    def get_userpage_ads(request: HttpRequest, ulid: str, search: str = ""):
+    def list_ads(request: HttpRequest, ulid: str, search: str = ""):
         log.info("request", ulid=ulid, search=search)
 
         user_ret = get_user_data(ulid=ulid)

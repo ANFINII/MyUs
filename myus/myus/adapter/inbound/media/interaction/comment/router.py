@@ -18,7 +18,7 @@ class CommentAPI:
 
     @staticmethod
     @router.post("", response={200: CommentOut, 400: ErrorOut, 500: ErrorOut})
-    def post(request: HttpRequest, input: CommentCreateIn):
+    def create(request: HttpRequest, input: CommentCreateIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
@@ -62,7 +62,7 @@ class CommentAPI:
 
     @staticmethod
     @router.put("/{comment_ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def put(request: HttpRequest, comment_ulid: str, input: CommentUpdateIn):
+    def update(request: HttpRequest, comment_ulid: str, input: CommentUpdateIn):
         log.info("request", comment_ulid=comment_ulid, input=input)
 
         user_id_ret = auth_check(request)

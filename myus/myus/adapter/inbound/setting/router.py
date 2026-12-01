@@ -65,7 +65,7 @@ class SettingProfileAPI:
 
     @staticmethod
     @router.put("", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def put(request: HttpRequest, input: UserProfileIn = Form(...), avatar_file: UploadedFile = File(None)):
+    def update(request: HttpRequest, input: UserProfileIn = Form(...), avatar_file: UploadedFile = File(None)):
         log.info("request")
 
         message = profile_check(input)
@@ -142,7 +142,7 @@ class SettingMypageAPI:
 
     @staticmethod
     @router.put("", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def put(request: HttpRequest, input: UserMypageIn = Form(...), banner_file: UploadedFile = File(None)):
+    def update(request: HttpRequest, input: UserMypageIn = Form(...), banner_file: UploadedFile = File(None)):
         log.info("request")
 
         user_id_ret = auth_check(request)
@@ -211,7 +211,7 @@ class SettingCustomAPI:
 
     @staticmethod
     @router.put("", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def put(request: HttpRequest, input: UserCustomIn):
+    def update(request: HttpRequest, input: UserCustomIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
@@ -236,10 +236,9 @@ class SettingCustomAPI:
 
         return 200, SuccessOut(message="OK")
 
-
     @staticmethod
     @router.put("/ai", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def put_ai(request: HttpRequest, input: UserCustomAiIn):
+    def update_ai(request: HttpRequest, input: UserCustomAiIn):
         log.info("request", provider=input.provider)
 
         user_id_ret = auth_check(request)
@@ -340,7 +339,7 @@ class SettingNotificationAPI:
 
     @staticmethod
     @router.put("", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def put(request: HttpRequest, input: UserNotificationIn):
+    def update(request: HttpRequest, input: UserNotificationIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)

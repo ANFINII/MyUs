@@ -44,8 +44,39 @@ class RelationAPI:
         return 200, RelationOut(count=obj.count, parents=convert_relation_items(obj.parents))
 
     @staticmethod
+    @router.put("/{media_type}/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
+    def update(request: HttpRequest, media_type: MediaType, ulid: str, input: RelationIn):
+        log.info("request", media_type=media_type, ulid=ulid, input=input)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        parents = [RelationParentDTO(media_type=p.media_type, ulid=p.ulid) for p in input.parents]
+        ret = update_relation(user_id, media_type, ulid, parents)
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        return 200, SuccessOut(message="OK")
+
+    @staticmethod
     @router.get("/{media_type}/{ulid}/children", response={200: RelationChildrenOut, 400: ErrorOut, 500: ErrorOut})
-    def children(request: HttpRequest, media_type: MediaType, ulid: str):
+    def list_children(request: HttpRequest, media_type: MediaType, ulid: str):
         log.info("request", media_type=media_type, ulid=ulid)
 
         user_id_ret = auth_check(request)
@@ -81,39 +112,8 @@ class RelationAPI:
         return 200, data
 
     @staticmethod
-    @router.put("/{media_type}/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def update(request: HttpRequest, media_type: MediaType, ulid: str, input: RelationIn):
-        log.info("request", media_type=media_type, ulid=ulid, input=input)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        parents = [RelationParentDTO(media_type=p.media_type, ulid=p.ulid) for p in input.parents]
-        ret = update_relation(user_id, media_type, ulid, parents)
-        if ret.is_err:
-            message = ret.err_value.message
-            match ret.err_value:
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case ForbiddenError():
-                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ret.err_value)
-
-        return 200, SuccessOut(message="OK")
-
-    @staticmethod
     @router.delete("/{media_type}/{ulid}/children/{child_type}/{child_ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def delete(request: HttpRequest, media_type: MediaType, ulid: str, child_type: MediaType, child_ulid: str):
+    def delete_child(request: HttpRequest, media_type: MediaType, ulid: str, child_type: MediaType, child_ulid: str):
         log.info("request", media_type=media_type, ulid=ulid, child_type=child_type, child_ulid=child_ulid)
 
         user_id_ret = auth_check(request)

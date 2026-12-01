@@ -18,8 +18,8 @@ class ChannelAPI:
     router = Router()
 
     @staticmethod
-    @router.get("/user", response={200: list[ChannelOut], 400: ErrorOut, 500: ErrorOut})
-    def get(request: HttpRequest):
+    @router.get("/me", response={200: list[ChannelOut], 400: ErrorOut, 500: ErrorOut})
+    def list_me(request: HttpRequest):
         log.info("request")
 
         user_id_ret = auth_check(request)
@@ -52,7 +52,7 @@ class ChannelAPI:
 
     @staticmethod
     @router.get("/subscribe", response={200: list[ChannelOut], 400: ErrorOut, 500: ErrorOut})
-    def get_subscribe(request: HttpRequest):
+    def list_subscribe(request: HttpRequest):
         log.info("request")
 
         user_id_ret = auth_check(request)
@@ -113,7 +113,7 @@ class ChannelAPI:
 
     @staticmethod
     @router.post("", response={200: ChannelCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def post(request: HttpRequest, input: ChannelIn = Form(...), avatar_file: UploadedFile = File(None)):
+    def create(request: HttpRequest, input: ChannelIn = Form(...), avatar_file: UploadedFile = File(None)):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
@@ -141,7 +141,7 @@ class ChannelAPI:
 
     @staticmethod
     @router.put("/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def put(request: HttpRequest, ulid: str, input: ChannelIn = Form(...), avatar_file: UploadedFile = File(None)):
+    def update(request: HttpRequest, ulid: str, input: ChannelIn = Form(...), avatar_file: UploadedFile = File(None)):
         log.info("request", ulid=ulid, input=input)
 
         user_id_ret = auth_check(request)

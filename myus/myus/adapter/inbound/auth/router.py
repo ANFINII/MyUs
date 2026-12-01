@@ -53,7 +53,7 @@ class AuthAPI:
         return 200, SuccessOut(message="OK")
 
     @staticmethod
-    @router.post("refresh", response={200: None, 400: ErrorOut, 500: ErrorOut})
+    @router.post("/refresh", response={200: None, 400: ErrorOut, 500: ErrorOut})
     def refresh(request: HttpRequest, response: HttpResponse):
         log.info("request")
 

@@ -14,7 +14,7 @@ class CategoryAPI:
 
     @staticmethod
     @router.get("", response={200: list[CategoryOut], 400: ErrorOut, 500: ErrorOut})
-    def get(request: HttpRequest):
+    def list(request: HttpRequest):
         log.info("request")
 
         user_id_ret = auth_check(request)
