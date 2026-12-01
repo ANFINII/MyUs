@@ -9,16 +9,12 @@ export const getPlaylists = async (): Promise<ApiOut<PlaylistListOut>> => {
   return await apiOut(apiClient('json').get(apiPlaylists))
 }
 
-export const getPlaylistUser = async (userUlid: string): Promise<ApiOut<PlaylistListOut>> => {
-  return await apiOut(apiClient('json').get(apiPlaylistUser(userUlid)))
+export const postPlaylist = async (request: PlaylistCreateIn): Promise<ApiOut<PlaylistCreateOut>> => {
+  return await apiOut(apiClient('json').post(apiPlaylists, camelSnake(request)))
 }
 
 export const getPlaylist = async (ulid: string): Promise<ApiOut<PlaylistDetailOut>> => {
   return await apiOut(apiClient('json').get(apiPlaylist(ulid)))
-}
-
-export const postPlaylist = async (request: PlaylistCreateIn): Promise<ApiOut<PlaylistCreateOut>> => {
-  return await apiOut(apiClient('json').post(apiPlaylists, camelSnake(request)))
 }
 
 export const putPlaylist = async (ulid: string, request: PlaylistUpdateIn): Promise<ApiOut<ErrorOut>> => {
@@ -35,4 +31,8 @@ export const postPlaylistAudio = async (ulid: string, request: PlaylistAudioIn):
 
 export const deletePlaylistAudio = async (ulid: string, audioUlid: string): Promise<ApiOut<ErrorOut>> => {
   return await apiOut(apiClient('json').delete(apiPlaylistAudio(ulid, audioUlid)))
+}
+
+export const getPlaylistUser = async (userUlid: string): Promise<ApiOut<PlaylistListOut>> => {
+  return await apiOut(apiClient('json').get(apiPlaylistUser(userUlid)))
 }
