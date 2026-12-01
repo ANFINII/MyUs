@@ -22,10 +22,6 @@ export const getMessageReplies = async (ulid: string): Promise<ApiOut<MessageOut
   return await apiOut(apiClient('json').get(apiMessage(ulid)))
 }
 
-export const getMessageLinks = async (ulids: string[]): Promise<ApiOut<MessageLinkOut[]>> => {
-  return await apiOut(apiClient('json').get(apiMessageLinks, { params: { ulids } }))
-}
-
 export const postMessageReaction = async (ulid: string, request: MessageReactionIn): Promise<ApiOut<MessageReactionOut>> => {
   return await apiOut(apiClient('json').post(apiMessageReaction(ulid), camelSnake(request)))
 }
@@ -36,6 +32,10 @@ export const postMessagePollVote = async (ulid: string, request: MessagePollVote
 
 export const putMessagePollClose = async (ulid: string): Promise<ApiOut<MessagePollOut>> => {
   return await apiOut(apiClient('json').put(apiMessagePollClose(ulid)))
+}
+
+export const getMessageLinks = async (ulids: string[]): Promise<ApiOut<MessageLinkOut[]>> => {
+  return await apiOut(apiClient('json').get(apiMessageLinks, { params: { ulids } }))
 }
 
 export const postMessageAi = async (request: MessageAiIn): Promise<ApiOut<MessageAiOut>> => {

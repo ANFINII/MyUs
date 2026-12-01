@@ -164,34 +164,6 @@ class MessageAPI:
         return 200, data
 
     @staticmethod
-    @router.get("/link", response={200: list[MessageLinkOut], 500: ErrorOut})
-    def list_links(request: HttpRequest, ulids: Query[list[str]]):
-        log.info("request", ulids=ulids)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        links_ret = get_message_links(user_id, ulids)
-        if links_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        links = links_ret.ok_value
-        data = [
-            MessageLinkOut(
-                ulid=m.ulid,
-                chat_title=m.chat_title,
-                text=m.text,
-                is_joinable=m.is_joinable,
-                created_at=m.created_at,
-                author=convert_author(m.author),
-            ) for m in links
-        ]
-
-        return 200, data
-
-    @staticmethod
     @router.post("/{message_ulid}/reaction", response={200: MessageReactionOut, 400: ErrorOut, 500: ErrorOut})
     def save_reaction(request: HttpRequest, message_ulid: str, input: MessageReactionIn):
         log.info("request", message_ulid=message_ulid, input=input)
@@ -284,6 +256,34 @@ class MessageAPI:
         broadcast_update_poll(message_ulid, close)
 
         return 200, convert_poll(close.poll)
+
+    @staticmethod
+    @router.get("/link", response={200: list[MessageLinkOut], 500: ErrorOut})
+    def list_links(request: HttpRequest, ulids: Query[list[str]]):
+        log.info("request", ulids=ulids)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        links_ret = get_message_links(user_id, ulids)
+        if links_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        links = links_ret.ok_value
+        data = [
+            MessageLinkOut(
+                ulid=m.ulid,
+                chat_title=m.chat_title,
+                text=m.text,
+                is_joinable=m.is_joinable,
+                created_at=m.created_at,
+                author=convert_author(m.author),
+            ) for m in links
+        ]
+
+        return 200, data
 
     @staticmethod
     @router.post("/ai", response={200: MessageAiOut, 400: ErrorOut, 500: ErrorOut})
