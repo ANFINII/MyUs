@@ -1,33 +1,22 @@
 from typing import assert_never
 from django.utils import timezone
-from myus.domain.media.audio.data import AudioData
 from myus.domain.media.audio.interface import AudioInterface
-from myus.domain.media.blog.data import BlogData
 from myus.domain.media.blog.interface import BlogInterface
-from myus.domain.media.chat.data import ChatData
 from myus.domain.media.chat.interface import ChatInterface
-from myus.domain.media.comic.data import ComicData
 from myus.domain.media.comic.interface import ComicInterface
 from myus.domain.media.common import SortType
-from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.picture.interface import PictureInterface
-from myus.domain.media.video.data import VideoData
 from myus.domain.media.video.interface import VideoInterface
-from myus.domain.payment.data import Money
-from myus.domain.payment.product.data import ProductData
-from myus.domain.payment.product.interface import ProductInterface
 from myus.domain.subscribe.interface import FilterOption, PageOption, SortOption, SubscribeInterface
 from myus.domain.view_log.data import ViewLogData
 from myus.domain.view_log.interface import ViewLogInterface
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
-from myus.utils.constants.upload import PictureUploadData
 from myus.utils.enum.access_log import AccessType
 from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsSource
 from myus.utils.enum.i18n import Region
 from myus.utils.enum.media import MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
-from myus.utils.enum.payment import ProductType
 from ..access_log._convert import save_access_data
 from ..analytics._convert import save_analytics_count_data
 from ..category._convert import get_category_data
@@ -36,7 +25,6 @@ from ..user.dto import MediaUserDTO
 
 
 type MediaInterfaceType = VideoInterface | AudioInterface | BlogInterface | ComicInterface | PictureInterface | ChatInterface
-
 VIEWS_THRESHOLDS = (10000, 100000, 1000000, 10000000, 100000000, 1000000000)
 
 
@@ -92,91 +80,6 @@ def get_media_user_data(is_like: bool, is_member: bool, channel_id: int, user_id
     )
 
     return Result.ok(data)
-
-
-@Result.shield_exception()
-def create_video_data(data: VideoData) -> Result[int, FatalError]:
-    repo = injector.get(VideoInterface)
-    ids_ret = repo.bulk_save([data])
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    new_ids = ids_ret.ok_value
-    assert len(new_ids) == 1, "作成に失敗しました"
-
-    return Result.ok(new_ids[0])
-
-
-@Result.shield_exception()
-def create_audio_data(data: AudioData) -> Result[int, FatalError]:
-    repo = injector.get(AudioInterface)
-    ids_ret = repo.bulk_save([data])
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    new_ids = ids_ret.ok_value
-    assert len(new_ids) == 1, "作成に失敗しました"
-
-    return Result.ok(new_ids[0])
-
-
-@Result.shield_exception()
-def create_blog_data(data: BlogData, price: Money | None) -> Result[int, FatalError]:
-    repo = injector.get(BlogInterface)
-    ids_ret = repo.bulk_save([data])
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    new_ids = ids_ret.ok_value
-    assert len(new_ids) == 1, "作成に失敗しました"
-
-    if price is not None:
-        product_repo = injector.get(ProductInterface)
-        product = ProductData(id=0, ulid="", seller_id=data.channel.owner.id, type=ProductType.BLOG, object_id=new_ids[0], price=price)
-        product_ret = product_repo.bulk_save([product])
-        if product_ret.is_err:
-            return Result.err(product_ret.err_value)
-
-    return Result.ok(new_ids[0])
-
-
-@Result.shield_exception()
-def create_comic_data(data: ComicData) -> Result[int, FatalError]:
-    repo = injector.get(ComicInterface)
-    ids_ret = repo.bulk_save([data])
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    new_ids = ids_ret.ok_value
-    assert len(new_ids) == 1, "作成に失敗しました"
-
-    return Result.ok(new_ids[0])
-
-
-@Result.shield_exception()
-def create_picture_data(data: PictureData) -> Result[int, FatalError]:
-    repo = injector.get(PictureInterface)
-    ids_ret = repo.bulk_save([data])
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    new_ids = ids_ret.ok_value
-    assert len(new_ids) == 1, "作成に失敗しました"
-
-    return Result.ok(new_ids[0])
-
-
-@Result.shield_exception()
-def create_chat_data(data: ChatData) -> Result[int, FatalError]:
-    repo = injector.get(ChatInterface)
-    ids_ret = repo.bulk_save([data])
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    new_ids = ids_ret.ok_value
-    assert len(new_ids) == 1, "作成に失敗しました"
-
-    return Result.ok(new_ids[0])
 
 
 @Result.shield_exception()
@@ -241,13 +144,3 @@ def create_views_notification_data(owner_id: int, object_type: NotificationObjec
         return Result.err(create_ret.err_value)
 
     return Result.ok(None)
-
-
-def convert_picture_upload(data: PictureUploadData) -> PictureImageData:
-    return PictureImageData(
-        id=0,
-        image=data.image,
-        format=data.format,
-        width=data.width,
-        height=data.height,
-    )

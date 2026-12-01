@@ -7,7 +7,7 @@ from myus.utils.common.result import AccessError, FatalError, ForbiddenError, No
 from myus.utils.enum.media import MediaType
 from ._convert import normalize_name, has_ng_word, get_ng_words_data
 from ..hashtag.dto import HashtagDTO
-from ..media._convert import get_media_repository
+from ..media.common import get_media_repository
 
 
 @Result.shield_exception()

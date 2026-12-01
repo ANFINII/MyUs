@@ -517,7 +517,7 @@ FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プラン�
   - メディアで絞ると、閲覧・いいね・コメントと作品ごとの閲覧数が絞られる。登録とフォローは絞らない
   - 売上は口座を登録した人にだけ返す。帳簿の `Transfer`・`TransferReversal` を日ごとに足す。帳簿の金額は円なので通貨は円
 - 1つの作品は `GET /manage/analytics/{media_type}/{ulid}?period=28`・`get_media_analytics`。持ち主の作品だけ返し、ほかの人の作品は `error.forbidden` で断る。閲覧・いいね・コメントの推移と、どこから来たか、区間ごとに通った回数 `retention`、作品の閲覧数・いいねの合計を返す。`retention` は期間の行を `get_ids` → `bulk_get` で読んで足す。1つの作品の行は1年でも約 7,300 行なので、DB で足すメソッドは足さない。売上は、取引が作品につながっていないので返さない
-  - 作品を引く処理は `usecase/media/_convert.py` を使い、そちらが数を足すのに `usecase/analytics/_convert.py` を使うので、import が循環しないよう `usecase/analytics/core.py` に置いた
+  - 作品を引く処理は `usecase/media/common.py` を使い、そちらが数を足すのに `usecase/analytics/_convert.py` を使うので、import が循環しないよう `usecase/analytics/core.py` に置いた
 
 #### Advertise
 - 広告コンテンツ管理

@@ -1,0 +1,298 @@
+import math
+from dataclasses import replace
+from datetime import datetime
+from ninja import UploadedFile
+from django.utils import timezone
+from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, SortOption
+from myus.domain.media.validation import validate_published_at
+from myus.domain.media.video.data import VideoData
+from myus.domain.media.video.interface import VideoInterface
+from myus.injectors.container import injector
+from myus.utils.common.logger import log
+from myus.utils.common.result import FatalError, FindError, ForbiddenError, NotFoundError, Result, ValidateError, ValidationError, WriteError
+from myus.utils.constants.upload import UPLOAD_MAX_PART_COUNT, UPLOAD_MAX_PART_URLS, UPLOAD_PART_SIZE, MultipartUploadData
+from myus.utils.enum.media import CommentType, EncodeStatus, MediaSort, MediaType
+from myus.utils.enum.upload import ImageUpload, MediaUpload
+from myus.utils.functions.common import create_url
+from myus.utils.functions.file import complete_multipart_upload, create_upload_part_url, create_upload_token, delete_stored_file, file_extension, get_uploaded_path, read_upload_token, start_multipart_upload, stored_file_size, video_path
+from myus.utils.functions.map import comment_type_no_map
+from myus.utils.functions.media import is_stored_media, save_upload, upload_rule, validate_uploads
+from myus.utils.functions.transaction import atomic_result
+from ._convert import create_video_data
+from .dto import VideoCreateDTO, VideoUploadCreateDTO, VideoUploadPartDTO, VideoUploadCompleteDTO, VideoDetailDTO, VideoUploadDTO
+from ..common import media_sort_type, get_media_user_data
+from ..dto import MediaCreateDTO
+from ...category._convert import get_category_data
+from ...channel.core import get_channel_data
+from ...comment._convert import get_comments_data
+from ...payment.membership._convert import get_channel_member_data
+from ...payment.subscription._convert import get_video_max_size_data, get_video_ad_off_data
+from ...series._convert import get_media_series_data
+
+
+@Result.shield_exception()
+def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Result[MediaCreateDTO, WriteError]:
+    published_at_ret = validate_published_at(input.published_at, timezone.localtime())
+    if published_at_ret.is_err:
+        return Result.err(published_at_ret.err_value)
+
+    upload_ret = validate_uploads([(image, ImageUpload.VIDEO)])
+    if upload_ret.is_err:
+        return Result.err(upload_ret.err_value)
+
+    uploaded_path = get_uploaded_path(input.video_upload, user_id)
+    if uploaded_path == "":
+        log.warning("upload not found", user_id=user_id)
+        return Result.err(ValidationError("error.uploadFailed"))
+
+    channel_ret = get_channel_data(input.channel_ulid)
+    if channel_ret.is_err:
+        return Result.err(channel_ret.err_value)
+
+    channel = channel_ret.ok_value
+    if channel is None:
+        return Result.err(NotFoundError("error.channelNotFound"))
+
+    if channel.owner.id != user_id:
+        log.warning("owner mismatch", channel_ulid=channel.ulid, user_id=user_id)
+        return Result.err(ForbiddenError("error.createFailed"))
+
+    ad_off_ret = get_video_ad_off_data(user_id)
+    if ad_off_ret.is_err:
+        return Result.err(ad_off_ret.err_value)
+
+    is_ad_off = ad_off_ret.ok_value
+    category_data_ret = get_category_data(input.category_ulid)
+    if category_data_ret.is_err:
+        return Result.err(category_data_ret.err_value)
+
+    category_data = category_data_ret.ok_value
+
+    new_data = VideoData(
+        id=0,
+        ulid="",
+        title=input.title,
+        content=input.content,
+        image=save_upload(image, ImageUpload.VIDEO, channel.ulid),
+        video=uploaded_path,
+        convert="",
+        encode_status=EncodeStatus.ENCODING,
+        is_ad_shown=input.is_ad_shown or not is_ad_off,
+        view_count=0,
+        like_count=0,
+        is_limited=input.is_limited,
+        is_published=input.is_published,
+        published_at=input.published_at,
+        created_at=datetime.min,
+        updated_at=datetime.min,
+        channel=channel,
+        category=category_data,
+        hashtags=[],
+    )
+
+    repo = injector.get(VideoInterface)
+    create_ret = atomic_result(lambda: create_video_data(new_data))
+    if create_ret.is_err:
+        return Result.err(create_ret.err_value)
+
+    new_id = create_ret.ok_value
+    objs_ret = repo.bulk_get([new_id])
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    obj = objs[0]
+
+    return Result.ok(MediaCreateDTO(ulid=obj.ulid))
+
+
+@Result.shield_exception()
+def start_video_upload(user_id: int, input: VideoUploadCreateDTO) -> Result[VideoUploadDTO, WriteError]:
+    rule = upload_rule(MediaUpload.VIDEO)
+    extension = file_extension(input.filename)
+    if extension not in rule.extensions or not input.content_type.startswith(rule.content_type_prefix):
+        log.warning("unsupported type", extension=extension, content_type=input.content_type)
+        return Result.err(ValidationError("error.fileTypeInvalid"))
+
+    max_size_ret = get_video_max_size_data(user_id)
+    if max_size_ret.is_err:
+        return Result.err(max_size_ret.err_value)
+
+    max_size = max_size_ret.ok_value
+    if input.size <= 0 or input.size > max_size:
+        log.warning("too large", size=input.size, max_size=max_size)
+        return Result.err(ValidationError("error.fileTooLarge"))
+
+    channel_ret = get_channel_data(input.channel_ulid)
+    if channel_ret.is_err:
+        return Result.err(channel_ret.err_value)
+
+    channel = channel_ret.ok_value
+    if channel is None:
+        return Result.err(NotFoundError("error.channelNotFound"))
+
+    if channel.owner.id != user_id:
+        log.warning("owner mismatch", channel_ulid=channel.ulid, user_id=user_id)
+        return Result.err(ForbiddenError("error.uploadFailed"))
+
+    path = video_path(MediaUpload.VIDEO, channel.ulid, extension)
+    upload_id = start_multipart_upload(path, input.content_type)
+    token = create_upload_token(MultipartUploadData(path=path, upload_id=upload_id, user_id=user_id))
+    part_count = math.ceil(input.size / UPLOAD_PART_SIZE)
+    return Result.ok(VideoUploadDTO(token=token, part_size=UPLOAD_PART_SIZE, part_count=part_count))
+
+
+@Result.shield_exception()
+def get_video_upload_part_urls(user_id: int, input: VideoUploadPartDTO) -> Result[list[str], ValidateError]:
+    data = read_upload_token(input.token)
+    if data is None or data.user_id != user_id:
+        log.warning("invalid token", user_id=user_id)
+        return Result.err(ValidationError("error.uploadFailed"))
+
+    if len(input.part_numbers) == 0 or len(input.part_numbers) > UPLOAD_MAX_PART_URLS or any(n < 1 or n > UPLOAD_MAX_PART_COUNT for n in input.part_numbers):
+        log.warning("invalid part numbers", user_id=user_id, count=len(input.part_numbers))
+        return Result.err(ValidationError("error.uploadFailed"))
+
+    return Result.ok([create_upload_part_url(data.path, data.upload_id, n) for n in input.part_numbers])
+
+
+@Result.shield_exception()
+def complete_video_upload(user_id: int, input: VideoUploadCompleteDTO) -> Result[None, ValidateError]:
+    data = read_upload_token(input.token)
+    if data is None or data.user_id != user_id:
+        log.warning("invalid token", user_id=user_id)
+        return Result.err(ValidationError("error.uploadFailed"))
+
+    max_size_ret = get_video_max_size_data(user_id)
+    if max_size_ret.is_err:
+        return Result.err(max_size_ret.err_value)
+
+    max_size = max_size_ret.ok_value
+    complete_multipart_upload(data.path, data.upload_id, input.parts)
+    if stored_file_size(data.path) > max_size:
+        log.warning("too large", path=data.path, max_size=max_size)
+        delete_stored_file(data.path)
+        return Result.err(ValidationError("error.fileTooLarge"))
+
+    if not is_stored_media(data.path, MediaUpload.VIDEO):
+        log.warning("unsupported format", path=data.path)
+        delete_stored_file(data.path)
+        return Result.err(ValidationError("error.fileTypeInvalid"))
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
+def get_videos(search: str, id: int = 0, channel_id: int = 0, owner_id: int = 0, user_id: int | None = None, sort: MediaSort = MediaSort.RECOMMEND, media_ids: list[int] | None = None, limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[VideoData], int], FatalError]:
+    repo = injector.get(VideoInterface)
+    if media_ids is not None and len(media_ids) == 0:
+        return Result.ok(([], 0))
+
+    filter = FilterOption(exclude_id=id, ids=media_ids or [], search=search, is_published=True, owner_id=owner_id, channel_id=channel_id, is_recommend=sort == MediaSort.TRENDING)
+    count_ret = repo.count(filter)
+    if count_ret.is_err:
+        return Result.err(count_ret.err_value)
+
+    total = count_ret.ok_value
+    ids_ret = repo.get_ids(filter, SortOption(sort_type=media_sort_type(sort), user_id=user_id), PageOption(limit=limit, offset=offset))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    if media_ids is not None:
+        id_set = set(ids)
+        ids = [i for i in media_ids if i in id_set]
+
+    objs_ret = repo.bulk_get(ids=ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+
+    data = [replace(o,
+        image=create_url(o.image),
+        video=create_url(o.video),
+        convert=create_url(o.convert),
+    ) for o in objs]
+
+    return Result.ok((data, total))
+
+
+@Result.shield_exception()
+def get_video_detail(user_id: int | None, ulid: str, is_published: bool = True) -> Result[VideoDetailDTO, FindError]:
+    repo = injector.get(VideoInterface)
+    ids_ret = repo.get_ids(FilterOption(ulid=ulid, is_published=is_published), SortOption(), PageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    if len(ids) == 0:
+        log.info("not found", ulid=ulid)
+        return Result.err(NotFoundError("error.mediaNotFound"))
+
+    objs_ret = repo.bulk_get(ids=ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    obj = objs[0]
+
+    ad_off_ret = get_video_ad_off_data(obj.channel.owner.id)
+    if ad_off_ret.is_err:
+        return Result.err(ad_off_ret.err_value)
+
+    is_ad_off = ad_off_ret.ok_value
+    type_no = comment_type_no_map(CommentType.VIDEO)
+    comments_ret = get_comments_data(type_no=type_no, object_id=obj.id, user_id=user_id)
+    if comments_ret.is_err:
+        return Result.err(comments_ret.err_value)
+
+    comments = comments_ret.ok_value
+    is_like = False
+    if user_id is not None:
+        like_ret = repo.is_liked(obj.id, user_id)
+        if like_ret.is_err:
+            return Result.err(like_ret.err_value)
+
+        is_like = like_ret.ok_value
+
+    member_ret = get_channel_member_data(obj.channel, user_id)
+    if member_ret.is_err:
+        return Result.err(member_ret.err_value)
+
+    is_member = member_ret.ok_value
+    media_user_ret = get_media_user_data(is_like, is_member, obj.channel.id, user_id)
+    if media_user_ret.is_err:
+        return Result.err(media_user_ret.err_value)
+
+    media_user = media_user_ret.ok_value
+    is_shown = not obj.is_limited or is_member
+    series_ret = get_media_series_data(MediaType.VIDEO, obj.id)
+    if series_ret.is_err:
+        return Result.err(series_ret.err_value)
+
+    series = series_ret.ok_value
+    data =VideoDetailDTO(
+        id=obj.id,
+        ulid=obj.ulid,
+        title=obj.title,
+        content=obj.content,
+        image=create_url(obj.image),
+        video=create_url(obj.video) if is_shown else "",
+        convert=create_url(obj.convert) if is_shown else "",
+        is_ad_shown=obj.is_ad_shown or not is_ad_off,
+        view_count=obj.view_count,
+        like_count=obj.like_count,
+        is_limited=obj.is_limited,
+        is_published=obj.is_published,
+        published_at=obj.published_at,
+        created_at=obj.created_at,
+        updated_at=obj.updated_at,
+        channel=obj.channel,
+        hashtags=obj.hashtags,
+        mediaUser=media_user,
+        series=series,
+        comments=comments,
+    )
+
+    return Result.ok(data)

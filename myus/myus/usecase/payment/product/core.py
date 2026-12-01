@@ -13,7 +13,7 @@ from myus.utils.functions.map import product_media_type
 from ._convert import get_purchase_ids_data
 from ..common import PLATFORM_FEE_RATE, get_payment_repository
 from ..seller._convert import get_payment_seller_data
-from ...media._convert import get_media_repository
+from ...media.common import get_media_repository
 from ...user.core import get_user_data
 
 

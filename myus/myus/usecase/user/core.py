@@ -19,7 +19,7 @@ from myus.utils.functions.media import save_upload, validate_uploads
 from myus.utils.functions.validation import has_birthday, has_email, has_number, has_password, has_username, has_weak_password
 from ._convert import get_ai_repository, save_user_data
 from ..analytics._convert import save_analytics_count_data
-from ..media._convert import get_media_repository
+from ..media.common import get_media_repository
 from ..notification._convert import create_notification_data, delete_notification_data
 from ..user.dto import LikeDTO, UserCustomDTO, UserMypageDTO, UserNotificationDTO, UserProfileDTO, SignupDTO
 

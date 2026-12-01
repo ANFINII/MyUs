@@ -2,12 +2,19 @@ from typing import assert_never
 from ninja import File, Form, Router, UploadedFile
 from django.http import HttpRequest
 from myus.domain.media.common import MEDIA_PAGE_SIZE
-from myus.usecase.media.core import create_video, create_audio, create_blog, create_comic, create_picture, create_chat
-from myus.usecase.media.core import get_home, get_videos, get_audios, get_blogs, get_comics, get_pictures, get_chats
-from myus.usecase.media.core import get_video_detail, get_audio_detail, get_hires_url, get_blog_detail, get_comic_detail, get_picture_detail, get_picture_url, get_chat_detail
-from myus.usecase.media.core import increment_media_view, increment_media_watch
-from myus.usecase.media.core import start_video_upload, get_video_upload_part_urls, complete_video_upload
-from myus.usecase.media.dto import VideoCreateDTO, AudioCreateDTO, BlogCreateDTO, ComicCreateDTO, PictureCreateDTO, ChatCreateDTO, VideoUploadCreateDTO, VideoUploadPartDTO, VideoUploadCompleteDTO
+from myus.usecase.media.audio.core import create_audio, get_audios, get_audio_detail, get_hires_url
+from myus.usecase.media.audio.dto import AudioCreateDTO
+from myus.usecase.media.blog.core import create_blog, get_blogs, get_blog_detail
+from myus.usecase.media.blog.dto import BlogCreateDTO
+from myus.usecase.media.chat.core import create_chat, get_chats, get_chat_detail
+from myus.usecase.media.chat.dto import ChatCreateDTO
+from myus.usecase.media.comic.core import create_comic, get_comics, get_comic_detail
+from myus.usecase.media.comic.dto import ComicCreateDTO
+from myus.usecase.media.core import get_home, increment_media_view, increment_media_watch
+from myus.usecase.media.picture.core import create_picture, get_pictures, get_picture_url, get_picture_detail
+from myus.usecase.media.picture.dto import PictureCreateDTO
+from myus.usecase.media.video.core import create_video, start_video_upload, get_video_upload_part_urls, complete_video_upload, get_videos, get_video_detail
+from myus.usecase.media.video.dto import VideoCreateDTO, VideoUploadCreateDTO, VideoUploadPartDTO, VideoUploadCompleteDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.constants.upload import UploadPartData
