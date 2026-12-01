@@ -53,7 +53,7 @@ class Notification(models.Model):
 
     class Meta:
         db_table = "notification"
-        verbose_name_plural = "11 通知確認"
+        verbose_name_plural = "07 通知確認"
         indexes = [
             models.Index(fields=["sender", "receiver"], name="ix_notification_sender"),
             models.Index(fields=["type_no", "object_id"], name="ix_notification_type_object"),

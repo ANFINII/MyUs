@@ -33,7 +33,7 @@ class Comment(models.Model):
 
     class Meta:
         db_table = "comment"
-        verbose_name_plural = "13 コメント"
+        verbose_name_plural = "05 コメント"
         indexes = [
             models.Index(fields=["parent"], name="ix_comment_parent"),
             models.Index(fields=["type_no", "object_id"], name="ix_comment_type_object"),
@@ -67,7 +67,7 @@ class Message(models.Model):
 
     class Meta:
         db_table = "message"
-        verbose_name_plural = "14 メッセージ"
+        verbose_name_plural = "05 メッセージ"
         indexes = [models.Index(fields=["parent"], name="ix_message_parent")]
 
 
@@ -84,7 +84,7 @@ class MessageReaction(models.Model):
 
     class Meta:
         db_table = "message_reaction"
-        verbose_name_plural = "14 メッセージのリアクション"
+        verbose_name_plural = "05 メッセージのリアクション"
         constraints = [models.UniqueConstraint(fields=["message", "user", "emoji"], name="uq_message_reaction_message_id_user_id_emoji")]
 
 
@@ -102,7 +102,7 @@ class MessagePoll(models.Model):
 
     class Meta:
         db_table = "message_poll"
-        verbose_name_plural = "14 メッセージの投票"
+        verbose_name_plural = "05 メッセージの投票"
 
 
 class MessagePollOption(models.Model):
@@ -118,7 +118,7 @@ class MessagePollOption(models.Model):
 
     class Meta:
         db_table = "message_poll_option"
-        verbose_name_plural = "14 メッセージの投票の選択肢"
+        verbose_name_plural = "05 メッセージの投票の選択肢"
         constraints = [models.UniqueConstraint(fields=["poll", "sequence"], name="uq_message_poll_option_poll_id_sequence")]
 
 
@@ -134,5 +134,5 @@ class MessagePollVote(models.Model):
 
     class Meta:
         db_table = "message_poll_vote"
-        verbose_name_plural = "14 メッセージの投票の票"
+        verbose_name_plural = "05 メッセージの投票の票"
         constraints = [models.UniqueConstraint(fields=["option", "user"], name="uq_message_poll_vote_option_id_user_id")]

@@ -21,7 +21,7 @@ class AnalyticsCount(models.Model):
 
     class Meta:
         db_table = "analytics_count"
-        verbose_name_plural = "002 AnalyticsCount"
+        verbose_name_plural = "10 AnalyticsCount"
         constraints = [
             models.UniqueConstraint(fields=["object_type", "object_id", "metric", "source", "position", "counted_on"], name="uq_analytics_count_object_metric_source_position_counted_on"),
         ]
@@ -43,7 +43,7 @@ class AccessLog(models.Model):
 
     class Meta:
         db_table = "access_log"
-        verbose_name_plural = "002 Access Log"
+        verbose_name_plural = "10 Access Log"
         indexes = [models.Index(fields=["ip_address", "type", "type_id"], name="ix_access_log_ip_address_type")]
 
 
@@ -60,5 +60,5 @@ class ViewLog(models.Model):
 
     class Meta:
         db_table = "view_log"
-        verbose_name_plural = "002 View Log"
+        verbose_name_plural = "10 View Log"
         indexes = [models.Index(fields=["created_at"], name="ix_view_log_created")]

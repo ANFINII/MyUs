@@ -15,7 +15,7 @@ class Category(models.Model):
 
     class Meta:
         db_table = "category"
-        verbose_name_plural = "001 カテゴリー"
+        verbose_name_plural = "04 カテゴリー"
 
 
 class Hashtag(models.Model):
@@ -29,7 +29,7 @@ class Hashtag(models.Model):
 
     class Meta:
         db_table = "hashtag"
-        verbose_name_plural = "001 ハッシュタグ"
+        verbose_name_plural = "04 ハッシュタグ"
 
 
 class VideoHashtag(models.Model):
@@ -133,6 +133,6 @@ class MediaRelation(models.Model):
 
     class Meta:
         db_table = "media_relation"
-        verbose_name_plural = "07 MediaRelation"
+        verbose_name_plural = "04 MediaRelation"
         constraints = [models.UniqueConstraint(fields=["parent_type", "parent_id", "child_type", "child_id"], name="uq_media_relation_parent_child")]
         indexes = [models.Index(fields=["child_type", "child_id"], name="ix_media_relation_child")]

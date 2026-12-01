@@ -61,7 +61,7 @@ class User(AbstractBaseUser):
 
     class Meta(AbstractBaseUser.Meta):
         db_table = "user"
-        verbose_name_plural = "001 User"
+        verbose_name_plural = "01 User"
 
 
 class UserProfile(models.Model):
@@ -83,7 +83,7 @@ class UserProfile(models.Model):
 
     class Meta:
         db_table = "user_profile"
-        verbose_name_plural = "001 Profile"
+        verbose_name_plural = "01 Profile"
 
 
 class UserMypage(models.Model):
@@ -99,7 +99,7 @@ class UserMypage(models.Model):
 
     class Meta:
         db_table = "user_mypage"
-        verbose_name_plural = "001 Mypage"
+        verbose_name_plural = "01 Mypage"
 
 
 class UserCustom(models.Model):
@@ -115,7 +115,7 @@ class UserCustom(models.Model):
 
     class Meta:
         db_table = "user_custom"
-        verbose_name_plural = "001 カスタム設定"
+        verbose_name_plural = "01 カスタム設定"
 
 
 class UserNotification(models.Model):
@@ -136,7 +136,7 @@ class UserNotification(models.Model):
 
     class Meta:
         db_table = "user_notification"
-        verbose_name_plural = "001 通知設定"
+        verbose_name_plural = "01 通知設定"
 
 
 class UserPlan(models.Model):
@@ -153,7 +153,7 @@ class UserPlan(models.Model):
 
     class Meta:
         db_table = "user_plan"
-        verbose_name_plural = "001 UserPlan"
+        verbose_name_plural = "01 UserPlan"
 
 
 class SearchTag(models.Model):
@@ -168,7 +168,7 @@ class SearchTag(models.Model):
 
     class Meta:
         db_table = "search_tag"
-        verbose_name_plural = "08 検索タグ"
+        verbose_name_plural = "01 検索タグ"
         indexes = [models.Index(fields=["author", "sequence"], name="ix_search_tag_author_sequence")]
 
 
@@ -185,7 +185,7 @@ class Follow(models.Model):
 
     class Meta:
         db_table = "follow"
-        verbose_name_plural = "10 フォロー"
+        verbose_name_plural = "01 フォロー"
         indexes = [
             models.Index(fields=["follower"], name="ix_follow_follower"),
             models.Index(fields=["followee"], name="ix_follow_followee"),

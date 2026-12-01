@@ -23,7 +23,7 @@ class Channel(models.Model):
 
     class Meta:
         db_table = "channel"
-        verbose_name_plural = "Channel"
+        verbose_name_plural = "02 Channel"
         indexes = [models.Index(fields=["owner", "is_default"], name="ix_channel_owner_default")]
 
 
@@ -40,7 +40,7 @@ class Subscribe(models.Model):
 
     class Meta:
         db_table = "subscribe"
-        verbose_name_plural = "11 チャンネル登録"
+        verbose_name_plural = "02 チャンネル登録"
         indexes = [
             models.Index(fields=["user"], name="ix_subscribe_user"),
             models.Index(fields=["channel"], name="ix_subscribe_channel"),

@@ -35,7 +35,7 @@ class Video(MediaModel, models.Model):
 
     class Meta:
         db_table = "video"
-        verbose_name_plural = "01 Video"
+        verbose_name_plural = "03 Video"
         indexes = [
             models.Index(fields=["channel", "is_published"], name="ix_video_channel_published"),
             models.Index(fields=["is_published", "-created_at"], name="ix_video_published_created"),
@@ -68,7 +68,7 @@ class Audio(MediaModel, models.Model):
 
     class Meta:
         db_table = "audio"
-        verbose_name_plural = "02 Audio"
+        verbose_name_plural = "03 Audio"
         indexes = [
             models.Index(fields=["channel", "is_published"], name="ix_audio_channel_published"),
             models.Index(fields=["is_published", "-created_at"], name="ix_audio_published_created"),
@@ -88,7 +88,7 @@ class Hires(models.Model):
 
     class Meta:
         db_table = "hires"
-        verbose_name_plural = "02 Hires"
+        verbose_name_plural = "03 Hires"
 
 
 # Blog
@@ -144,7 +144,7 @@ class Comic(MediaModel, models.Model):
 
     class Meta:
         db_table = "comic"
-        verbose_name_plural = "04 Comic"
+        verbose_name_plural = "03 Comic"
         indexes = [
             models.Index(fields=["channel", "is_published"], name="ix_comic_channel_published"),
             models.Index(fields=["is_published", "-created_at"], name="ix_comic_published_created"),
@@ -160,7 +160,7 @@ class ComicPage(models.Model):
 
     class Meta:
         db_table = "comic_page"
-        verbose_name_plural = "04 ComicPage"
+        verbose_name_plural = "03 ComicPage"
         constraints = [
             models.UniqueConstraint(fields=["comic", "sequence"], name="uq_comic_page_comic_id_sequence")
         ]
@@ -188,7 +188,7 @@ class Picture(MediaModel, models.Model):
 
     class Meta:
         db_table = "picture"
-        verbose_name_plural = "05 Picture"
+        verbose_name_plural = "03 Picture"
         indexes = [
             models.Index(fields=["channel", "is_published"], name="ix_picture_channel_published"),
             models.Index(fields=["is_published", "-created_at"], name="ix_picture_published_created"),
@@ -207,7 +207,7 @@ class PictureImage(models.Model):
 
     class Meta:
         db_table = "picture_image"
-        verbose_name_plural = "05 PictureImage"
+        verbose_name_plural = "03 PictureImage"
         constraints = [
             models.UniqueConstraint(fields=["picture", "sequence"], name="uq_picture_image_picture_id_sequence"),
         ]
@@ -243,7 +243,7 @@ class Chat(MediaModel, models.Model):
 
     class Meta:
         db_table = "chat"
-        verbose_name_plural = "06 Chat"
+        verbose_name_plural = "03 Chat"
         indexes = [
             models.Index(fields=["channel", "is_published"], name="ix_chat_channel_published"),
             models.Index(fields=["is_published", "-created_at"], name="ix_chat_published_created"),
