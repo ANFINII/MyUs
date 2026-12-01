@@ -2,8 +2,8 @@ import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { RelationItemOut } from 'types/internal/relation'
-import { putManageRelation } from 'api/internal/manage/relation'
 import { getHome } from 'api/internal/media/list'
+import { putRelation } from 'api/internal/relation'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import { relationItems } from 'utils/functions/media/common'
 import { useToast } from 'components/hooks/useToast'
@@ -56,7 +56,7 @@ export default function MediaRelationEdit(props: Props): React.JSX.Element {
 
   const handleSave = async () => {
     setIsLoading(true)
-    const ret = await putManageRelation(mediaType, mediaUlid, { parents: editParents.map((p) => ({ mediaType: p.mediaType, ulid: p.ulid })) })
+    const ret = await putRelation(mediaType, mediaUlid, { parents: editParents.map((p) => ({ mediaType: p.mediaType, ulid: p.ulid })) })
     setIsLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Put), true)

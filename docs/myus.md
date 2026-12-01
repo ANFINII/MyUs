@@ -393,8 +393,8 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 - 親作品は1つの作品に10個まで。`domain/relation/validation.py` の `RELATION_PARENT_MAX_COUNT`
 - 親作品に選べるのは、公開中で、派生作品より先に作った作品だけ。先に作ったものだけにすることで、A が B の親作品で B が A の親作品のような輪ができない
 - 親作品の投稿者の承認は要らない。つながれたら親作品の投稿者に `Derive` の通知を送る。通知の設定は、いいねの通知と同じ項目を使う
-- 派生作品の投稿者は、親作品をまとめて入れ替える。`GET`・`PUT /manage/relation/{media_type}/{ulid}`
-- 親作品の投稿者は、自分の作品から派生作品を外せる。`DELETE /manage/relation/{media_type}/{ulid}/children/{child_type}/{child_ulid}`
+- 派生作品の投稿者は、親作品をまとめて入れ替える。`PUT /media/relation/{media_type}/{ulid}`
+- 親作品の投稿者は、自分の作品から派生作品を外せる。`DELETE /media/relation/{media_type}/{ulid}/children/{child_type}/{child_ulid}`
 - 詳細に出す親作品の一覧と派生作品の数は `GET /media/relation/{media_type}/{ulid}`、派生作品の一覧はホームと同じ形で `GET /media/relation/{media_type}/{ulid}/children` が返す。どちらも公開中の作品だけで、有料チャットは出さない
 - 画面では、詳細のハッシュタグの下に、親作品へのリンクと「派生作品 N件」を出す。投稿者には編集のアイコンを出し、ハッシュタグと同じくその場で親作品を検索して選び、保存する。検索はホームの検索を使う
 - 「派生作品 N件」を押すと `/media/{種類}/{ulid}/relation` に移り、ホームと同じカードの並びで派生作品を出す。親作品の投稿者には、派生作品を外す一覧に切り替えるボタンを出す

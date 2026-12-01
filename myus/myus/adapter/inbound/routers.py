@@ -11,7 +11,7 @@ from .media.media import HomeAPI, VideoAPI, AudioAPI, BlogAPI, ComicAPI, Picture
 from .message.message import MessageAPI
 from .payment.payment import PaymentAPI
 from .playlist.playlist import PlaylistAPI
-from .relation.relation import ManageRelationAPI, RelationAPI
+from .relation.relation import RelationAPI
 from .series.series import ManageSeriesAPI, SeriesAPI
 from .setting.setting import SettingCustomAPI, SettingMypageAPI, SettingNotificationAPI, SettingProfileAPI
 from .user.user import UserAPI
@@ -38,7 +38,6 @@ api.add_router("/manage/comic", ManageComicAPI().router, tags=["Manage Comic"])
 api.add_router("/manage/picture", ManagePictureAPI().router, tags=["Manage Picture"])
 api.add_router("/manage/chat", ManageChatAPI().router, tags=["Manage Chat"])
 api.add_router("/manage/series", ManageSeriesAPI().router, tags=["Manage Series"])
-api.add_router("/manage/relation", ManageRelationAPI().router, tags=["Manage Relation"])
 api.add_router("/manage/advertise", ManageAdvertiseAPI().router, tags=["Manage Advertise"])
 api.add_router("/manage/analytics", ManageAnalyticsAPI().router, tags=["Manage Analytics"])
 
