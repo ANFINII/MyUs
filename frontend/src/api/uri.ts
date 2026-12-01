@@ -119,24 +119,24 @@ export const apiRelation = (mediaType: string, ulid: string) => base + `/media/r
 export const apiRelationChildren = (mediaType: string, ulid: string) => base + `/media/relation/${mediaType}/${ulid}/children`
 
 // Manage
-export const apiManageVideos = base + '/manage/media/video'
-export const apiManageVideo = (ulid: string) => base + `/manage/media/video/${ulid}`
+export const apiManageVideos = base + '/manage/video'
+export const apiManageVideo = (ulid: string) => base + `/manage/video/${ulid}`
 
-export const apiManageAudios = base + '/manage/media/audio'
-export const apiManageAudio = (ulid: string) => base + `/manage/media/audio/${ulid}`
-export const apiManageHires = (ulid: string) => base + `/manage/media/audio/${ulid}/hires`
+export const apiManageAudios = base + '/manage/audio'
+export const apiManageAudio = (ulid: string) => base + `/manage/audio/${ulid}`
+export const apiManageHires = (ulid: string) => base + `/manage/audio/${ulid}/hires`
 
-export const apiManageBlogs = base + '/manage/media/blog'
-export const apiManageBlog = (ulid: string) => base + `/manage/media/blog/${ulid}`
+export const apiManageBlogs = base + '/manage/blog'
+export const apiManageBlog = (ulid: string) => base + `/manage/blog/${ulid}`
 
-export const apiManageComics = base + '/manage/media/comic'
-export const apiManageComic = (ulid: string) => base + `/manage/media/comic/${ulid}`
+export const apiManageComics = base + '/manage/comic'
+export const apiManageComic = (ulid: string) => base + `/manage/comic/${ulid}`
 
-export const apiManagePictures = base + '/manage/media/picture'
-export const apiManagePicture = (ulid: string) => base + `/manage/media/picture/${ulid}`
+export const apiManagePictures = base + '/manage/picture'
+export const apiManagePicture = (ulid: string) => base + `/manage/picture/${ulid}`
 
-export const apiManageChats = base + '/manage/media/chat'
-export const apiManageChat = (ulid: string) => base + `/manage/media/chat/${ulid}`
+export const apiManageChats = base + '/manage/chat'
+export const apiManageChat = (ulid: string) => base + `/manage/chat/${ulid}`
 
 export const apiManageSeriesList = base + '/manage/series'
 export const apiManageSeries = (ulid: string) => base + `/manage/series/${ulid}`
