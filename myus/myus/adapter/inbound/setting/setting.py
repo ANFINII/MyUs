@@ -1,13 +1,14 @@
 from typing import assert_never
 from ninja import File, Form, Router, UploadedFile
 from django.http import HttpRequest
-from myus.usecase.user.core import delete_custom_ai, get_user_data, save_custom_ai, update_custom, update_mypage, update_notification, update_profile
-from myus.usecase.user.dto import UserCustomDTO, UserMypageDTO, UserNotificationDTO, UserProfileDTO
+from myus.usecase.setting.core import update_profile, update_mypage, update_custom, save_custom_ai, delete_custom_ai, update_notification
+from myus.usecase.setting.dto import UserProfileDTO, UserMypageDTO, UserCustomDTO, UserNotificationDTO
+from myus.usecase.user.core import get_user_data
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.functions.common import create_url
 from myus.utils.functions.validation import has_birthday, has_email, has_number, has_phone, has_postal_code, has_username
-from .schema import UserCustomAiIn, UserCustomIn, UserCustomOut, UserMypageIn, UserMypageOut, UserNotificationIn, UserNotificationOut, UserProfileIn, UserProfileOut
+from .schema import UserProfileIn, UserProfileOut, UserMypageIn, UserMypageOut, UserCustomIn, UserCustomAiIn, UserCustomOut, UserNotificationIn, UserNotificationOut
 from ..auth.auth import auth_check
 from ..common.schema import ErrorOut, ErrorType, SuccessOut
 

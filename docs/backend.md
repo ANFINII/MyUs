@@ -151,6 +151,7 @@ domain の Data・Interface・ルール・集約の決まりは [domain.md](doma
 - usecase 層から Django のモデルや `authenticate` を直接使わない。`User.objects` などは、Repository の Interface のメソッドを通す
 - JWT・メール・フロントの URL のように Django の設定やライブラリを使う処理は、`utils/functions` の関数にして usecase から呼ぶ: `decode_token`・`send_template_mail`・`create_frontend_url`
 - domain に触れる補助の関数は `utils` に置かず、usecase の `convert.py` に置く
+- usecase のディレクトリは、adapter/inbound のディレクトリとそろえる: 設定の画面の `adapter/inbound/setting/` は `usecase/setting/`、ログインとサインアップの `adapter/inbound/auth/` は `usecase/auth/` を呼ぶ
 - usecase はドメインごとのディレクトリ `usecase/<ドメイン>/` にし、次の2つに分ける
   - `core.py`: adapter・コマンドから呼ぶ関数
   - `convert.py`: 補助の関数。`save_xxx_data`・`delete_xxx_data`、Repository を取り出す `get_media_repository`、ほかの usecase から使う `create_notification_data`・`save_access_data` など。補助の関数がなければ作らない

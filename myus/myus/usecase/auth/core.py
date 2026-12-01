@@ -19,10 +19,10 @@ from myus.utils.functions.mail import send_template_mail
 from myus.utils.functions.map import mail_locale
 from myus.utils.functions.token import access_token, decode_token, is_revoked, password_reset_token, refresh_token, revoke, signup_token
 from myus.utils.functions.transaction import atomic_result
-from myus.utils.functions.validation import has_email, has_password, has_weak_password
+from myus.utils.functions.validation import has_birthday, has_email, has_number, has_password, has_username, has_weak_password
 from .convert import get_active_user_data, is_same_password, create_user_data
+from .dto import SignupDTO, PasswordChangeDTO, PasswordResetDTO
 from ..payment.subscription.core import cancel_subscription
-from ..user.dto import PasswordChangeDTO, PasswordResetDTO, SignupDTO
 
 
 @Result.shield_exception()
@@ -165,6 +165,56 @@ def signup_verify_token(token: str) -> str | None:
         return None
 
     return email
+
+
+@Result.shield_exception()
+def signup_check(data: SignupDTO) -> Result[str, FatalError]:
+    password1 = data.password1
+    password2 = data.password2
+
+    if has_email(data.email):
+        return Result.ok("error.emailInvalid")
+
+    if has_username(data.username):
+        return Result.ok("error.usernameInvalid")
+
+    if has_number(data.last_name):
+        return Result.ok("error.lastNameInvalid")
+
+    if has_number(data.first_name):
+        return Result.ok("error.firstNameInvalid")
+
+    if has_birthday(int(data.year), int(data.month), int(data.day)):
+        return Result.ok("error.birthdayInvalid")
+
+    if password1 != password2:
+        return Result.ok("error.passwordMismatch")
+
+    if has_password(password1):
+        return Result.ok("error.passwordInvalid")
+
+    if has_weak_password(password1, data.username, data.email, data.nickname):
+        return Result.ok("error.passwordWeak")
+
+    repo = injector.get(UserInterface)
+    registered_checks = [
+        (data.email, FilterOption(email=data.email), "error.emailTaken"),
+        (data.username, FilterOption(username=data.username), "error.usernameTaken"),
+        (data.nickname, FilterOption(nickname=data.nickname), "error.nicknameTaken"),
+    ]
+    for value, filter, message in registered_checks:
+        if len(value) == 0:
+            continue
+
+        ids_ret = repo.get_ids(filter, SortOption(), PageOption())
+        if ids_ret.is_err:
+            return Result.err(ids_ret.err_value)
+
+        ids = ids_ret.ok_value
+        if len(ids) > 0:
+            return Result.ok(message)
+
+    return Result.ok("")
 
 
 @Result.shield_exception()
