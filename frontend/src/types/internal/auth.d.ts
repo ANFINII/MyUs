@@ -1,8 +1,13 @@
-import { Country, GenderType } from 'utils/constants/enum'
+import { Country, GenderType, Locale } from 'utils/constants/enum'
 
 export interface LoginIn {
   username: string
   password: string
+}
+
+export interface SignupEmailIn {
+  email: string
+  locale: Locale
 }
 
 export interface SignupIn {
@@ -29,6 +34,11 @@ export interface PasswordChangeIn {
   oldPassword: string
   password1: string
   password2: string
+}
+
+export interface PasswordResetEmailIn {
+  email: string
+  locale: Locale
 }
 
 export interface PasswordResetIn {

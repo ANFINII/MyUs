@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next'
-import { AnalyticsSourceCount } from 'types/internal/analytics'
+import { AnalyticsSourceOut } from 'types/internal/analytics'
 import { useAnalytics } from 'components/hooks/useAnalytics'
 import style from '../Analytics.module.scss'
 
 interface Props {
-  sources: AnalyticsSourceCount[]
+  sources: AnalyticsSourceOut[]
 }
 
 export default function AnalyticsSources(props: Props): React.JSX.Element {

@@ -1,6 +1,6 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { LoginIn, PasswordChangeIn, PasswordResetIn, PasswordResetVerifyOut, SignupIn, SignupVerifyOut, WithdrawalIn } from 'types/internal/auth'
+import { LoginIn, PasswordChangeIn, PasswordResetEmailIn, PasswordResetIn, PasswordResetVerifyOut, SignupEmailIn, SignupIn, SignupVerifyOut, WithdrawalIn } from 'types/internal/auth'
 import {
   apiLogin,
   apiLogout,
@@ -13,7 +13,6 @@ import {
   apiSignupVerify,
   apiWithdrawal,
 } from 'api/uri'
-import { Locale } from 'utils/constants/enum'
 import { camelSnake } from 'utils/functions/convert'
 
 export const postLogin = async (request: LoginIn): Promise<ApiOut<void>> => {
@@ -28,8 +27,8 @@ export const postSignup = async (request: SignupIn): Promise<ApiOut<void>> => {
   return await apiOut(apiClient('json').post(apiSignup, camelSnake(request)))
 }
 
-export const postSignupEmail = async (email: string, locale: Locale): Promise<ApiOut<void>> => {
-  return await apiOut(apiClient('json').post(apiSignupEmail, { email, locale }))
+export const postSignupEmail = async (request: SignupEmailIn): Promise<ApiOut<void>> => {
+  return await apiOut(apiClient('json').post(apiSignupEmail, request))
 }
 
 export const getSignupVerify = async (token: string): Promise<ApiOut<SignupVerifyOut>> => {
@@ -40,8 +39,8 @@ export const postPasswordReset = async (request: PasswordResetIn): Promise<ApiOu
   return await apiOut(apiClient('json').post(apiPasswordReset, camelSnake(request)))
 }
 
-export const postPasswordResetEmail = async (email: string, locale: Locale): Promise<ApiOut<void>> => {
-  return await apiOut(apiClient('json').post(apiPasswordResetEmail, { email, locale }))
+export const postPasswordResetEmail = async (request: PasswordResetEmailIn): Promise<ApiOut<void>> => {
+  return await apiOut(apiClient('json').post(apiPasswordResetEmail, request))
 }
 
 export const getPasswordResetVerify = async (token: string): Promise<ApiOut<PasswordResetVerifyOut>> => {

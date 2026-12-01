@@ -33,7 +33,7 @@ export default function Reset(): React.JSX.Element {
     if (!validate({ email })) return
     handleLoading(true)
     const locale = toLocale(router.locale)
-    const ret = await postPasswordResetEmail(email, locale)
+    const ret = await postPasswordResetEmail({ email, locale })
     handleLoading(false)
     if (ret.isErr()) {
       handleError(FetchError.Error, ret.error.message)
