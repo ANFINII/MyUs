@@ -81,7 +81,7 @@ class ChannelAPI:
 
     @staticmethod
     @router.post("/subscribe", response={200: SubscribeOut, 400: ErrorOut, 500: ErrorOut})
-    def upsert_subscribe(request: HttpRequest, input: SubscribeIn):
+    def save_subscribe(request: HttpRequest, input: SubscribeIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)

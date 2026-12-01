@@ -53,8 +53,7 @@ ids: list[int] = ids_ret.ok_value
 | 1件を読む | `get` | GET | `get`・`get_me`・`get_hires` |
 | 書き換える | `update` | PUT | `update`・`update_hires`・`update_notification` |
 | 消す | `delete` | DELETE | `delete`・`delete_hires`・`delete_notification` |
-| 無ければ作り、あれば書き換える | `upsert` | POST | `upsert_follow`・`upsert_subscribe` |
-| 作るか消すかを切り替える | `save` | POST | `save_like_media`・`save_reaction` |
+| 作る・書き換える・消すのどれになるかが、今の状態で決まる | `save` | POST | `save_follow`・`save_subscribe`・`save_like_media`・`save_reaction` |
 
 - 自分のものは `_me` を付ける: `list_me`・`get_me`。公開のものが無ければ付けない
 - 下のリソースは「動詞_名詞」にする: `get_hires`・`update_hires`・`create_poll_vote`

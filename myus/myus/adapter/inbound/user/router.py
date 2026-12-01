@@ -174,7 +174,7 @@ class UserAPI:
 
     @staticmethod
     @router.post("/follow", response={200: FollowOut, 400: ErrorOut, 500: ErrorOut})
-    def upsert_follow(request: HttpRequest, input: FollowIn):
+    def save_follow(request: HttpRequest, input: FollowIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
