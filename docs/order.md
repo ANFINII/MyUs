@@ -108,9 +108,9 @@ ID → 関係 → 値 → 数 → ManyToMany → 状態 → 日時 → `created_
 - 数: 金額・回数・数・順番。通貨と金額のように組になる値は離さない
 - 状態: `is_` で始まる真偽値
 - JSON や一覧の値は、状態の後ろ、日時の前に置く
-- メディアは、種類ごとの列を値の位置にまとめ、その後ろを `view_count`・`like`・`hashtag`・`is_published`・`published_at` にする
+- メディアの6つのモデルは、共通の列をどれも同じ並びにする: `id`・`ulid`・`channel`・`category`・`title`・`content`・`view_count`・`like`・`hashtag`・`is_limited`・`is_published`・`published_at`・`created_at`・`updated_at`。メディアごとの列は、ほかの列と同じ決まりで値・状態・日時の位置に入れる
 - 種類と ID の組は離さず、種類を ID のすぐ前に置く: `object_type`・`object_id`、`event_type`・`event_id`。外の ID の `external_id` は関係に置く
-- 日時の中は、日付 → `None` になりうる日付の順にする: `published_at`・`ends_on`。`is_ad_shown` のような作品ごとの真偽値も状態に置く
+- 日時の中は、日付 → `None` になりうる日付の順にする: `published_at`・`ends_on`
 
 ```python
 # よい例
