@@ -30,10 +30,6 @@ export const postMessageReaction = async (ulid: string, request: MessageReaction
   return await apiOut(apiClient('json').post(apiMessageReaction(ulid), camelSnake(request)))
 }
 
-export const deleteMessageReaction = async (ulid: string, request: MessageReactionIn): Promise<ApiOut<MessageReactionOut>> => {
-  return await apiOut(apiClient('json').delete(apiMessageReaction(ulid), { data: camelSnake(request) }))
-}
-
 export const postMessagePollVote = async (ulid: string, request: MessagePollVoteIn): Promise<ApiOut<MessagePollOut>> => {
   return await apiOut(apiClient('json').post(apiMessagePollVote(ulid), camelSnake(request)))
 }

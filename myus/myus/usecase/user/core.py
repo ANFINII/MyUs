@@ -33,7 +33,7 @@ def get_user_data(user_id: int = 0, ulid: str = "") -> Result[UserAllData | None
 
 
 @Result.shield_exception()
-def like_media(user_id: int, media_type: MediaType, ulid: str, is_like: bool) -> Result[LikeDTO, FindError]:
+def like_media(user_id: int, media_type: MediaType, ulid: str) -> Result[LikeDTO, FindError]:
     repo = injector.get(UserInterface)
     media_repo = get_media_repository(media_type)
     ids_ret = media_repo.get_ids(MediaFilterOption(ulid=ulid, is_published=True), MediaSortOption(), MediaPageOption())
@@ -49,14 +49,6 @@ def like_media(user_id: int, media_type: MediaType, ulid: str, is_like: bool) ->
         return Result.err(medias_ret.err_value)
 
     medias = medias_ret.ok_value
-    liked_ret = media_repo.is_liked(ids[0], user_id)
-    if liked_ret.is_err:
-        return Result.err(liked_ret.err_value)
-
-    is_liked = liked_ret.ok_value
-    if is_liked == is_like:
-        return Result.ok(LikeDTO(is_like=is_like, like_count=medias[0].like_count))
-
     like_ret = repo.media_like(user_id, media_type, ids[0])
     if like_ret.is_err:
         return Result.err(like_ret.err_value)
@@ -71,7 +63,7 @@ def like_media(user_id: int, media_type: MediaType, ulid: str, is_like: bool) ->
 
 
 @Result.shield_exception()
-def like_comment(user_id: int, ulid: str, is_like: bool) -> Result[LikeDTO, FindError]:
+def like_comment(user_id: int, ulid: str) -> Result[LikeDTO, FindError]:
     repo = injector.get(UserInterface)
     comment_repo = injector.get(CommentInterface)
     ids_ret = comment_repo.get_ids(CommentFilterOption(ulid=ulid), CommentSortOption(), CommentPageOption())
@@ -81,19 +73,6 @@ def like_comment(user_id: int, ulid: str, is_like: bool) -> Result[LikeDTO, Find
     ids = ids_ret.ok_value
     if len(ids) == 0:
         return Result.err(NotFoundError("error.commentNotFound"))
-
-    liked_ret = comment_repo.get_liked_ids(ids, user_id)
-    if liked_ret.is_err:
-        return Result.err(liked_ret.err_value)
-
-    liked_ids = liked_ret.ok_value
-    if (ids[0] in liked_ids) == is_like:
-        current_ret = comment_repo.bulk_get(ids)
-        if current_ret.is_err:
-            return Result.err(current_ret.err_value)
-
-        current = current_ret.ok_value
-        return Result.ok(LikeDTO(is_like=is_like, like_count=current[0].like_count))
 
     like_ret = repo.comment_like(user_id, ids[0])
     if like_ret.is_err:

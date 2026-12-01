@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { CommentOut, ReplyOut } from 'types/internal/comment'
 import { LikeCommentIn } from 'types/internal/user'
 import { putComment, deleteComment } from 'api/internal/comment'
-import { deleteLikeComment, postLikeComment } from 'api/internal/user'
+import { postLikeComment } from 'api/internal/user'
 import { FetchError } from 'utils/constants/enum'
 import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
@@ -51,7 +51,7 @@ export default function CommentItem(props: Props): React.JSX.Element {
 
   const handleLike = async () => {
     const request: LikeCommentIn = { ulid }
-    const ret = isLike ? await deleteLikeComment(request) : await postLikeComment(request)
+    const ret = await postLikeComment(request)
     if (ret.isErr()) return handleToast(FetchError.Post, true)
     const data = ret.value
     setIsLike(data.isLike)

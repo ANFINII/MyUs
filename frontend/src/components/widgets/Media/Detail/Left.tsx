@@ -7,7 +7,7 @@ import { SubscribeOut } from 'types/internal/subscribe'
 import { MediaUserOut } from 'types/internal/user'
 import { LikeMediaIn } from 'types/internal/user'
 import { postComment } from 'api/internal/comment'
-import { deleteLikeMedia, postLikeMedia } from 'api/internal/user'
+import { postLikeMedia } from 'api/internal/user'
 import { FetchError, MediaPath } from 'utils/constants/enum'
 import { mediaTypeMap } from 'utils/constants/map'
 import { pathMediaName } from 'utils/functions/common'
@@ -94,7 +94,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
   const handleLike = async () => {
     const ulid = String(router.query.ulid ?? '')
     const request: LikeMediaIn = { ulid, mediaType: mediaTypeMap[media.mediaPath] }
-    const ret = isLike ? await deleteLikeMedia(request) : await postLikeMedia(request)
+    const ret = await postLikeMedia(request)
     if (ret.isErr()) return handleToast(FetchError.Post, true)
     const data = ret.value
     setFormState((prev) => ({ ...prev, ...data }))
