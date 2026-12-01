@@ -49,7 +49,7 @@ interface Props {
 
 export default function Userpage(props: Props): React.JSX.Element {
   const { userpage, ulid, channelUlid, media, series, playlists, advertises } = props
-  const { avatar, banner, nickname, email, bio, joinedAt, channels } = userpage
+  const { avatar, banner, email, nickname, bio, joinedAt, channels } = userpage
 
   const router = useRouter()
   const { t, i18n } = useTranslation()

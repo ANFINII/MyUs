@@ -4,8 +4,8 @@ import { AudioOut, BlogOut, ChatOut, ComicOut, PictureOut, VideoOut } from 'api/
 export interface UserpageOut {
   avatar: string
   banner: string
-  nickname: string
   email: string
+  nickname: string
   bio: string
   followerCount: number
   followeeCount: number

@@ -106,7 +106,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
     handleLoading(true)
     const typeName = commentTypeNameEnum(pathMediaName(router.pathname))
     const objectUlid = String(router.query.ulid ?? '')
-    const request: CommentCreateIn = { typeName, objectUlid, parentUlid: '', text }
+    const request: CommentCreateIn = { parentUlid: '', typeName, objectUlid, text }
     const ret = await postComment(request)
     if (ret.isErr()) {
       handleLoading(false)

@@ -7,8 +7,8 @@ from myus.utils.enum.media import MediaType
 @dataclass(frozen=True, slots=True)
 class SeriesDTO:
     ulid: str
-    title: str
     media_type: MediaType
+    title: str
     count: int
     image: str
     updated_at: datetime
@@ -27,8 +27,8 @@ class SeriesItemDTO:
 @dataclass(frozen=True, slots=True)
 class SeriesDetailDTO:
     ulid: str
-    title: str
     media_type: MediaType
+    title: str
     channel: ChannelData
     items: list[SeriesItemDTO]
     candidates: list[SeriesItemDTO]

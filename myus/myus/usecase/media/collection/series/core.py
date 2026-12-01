@@ -42,7 +42,7 @@ def get_series_list(channel_ulid: str) -> Result[list[SeriesDTO], FindError]:
 
         first = medias[0]
         image = media_image(first) or channel.avatar
-        data.append(SeriesDTO(ulid=series.ulid, title=series.title, media_type=series.media_type, count=len(medias), image=create_url(image), updated_at=series.updated_at))
+        data.append(SeriesDTO(ulid=series.ulid, media_type=series.media_type, title=series.title, count=len(medias), image=create_url(image), updated_at=series.updated_at))
 
     return Result.ok(data)
 
@@ -76,7 +76,7 @@ def get_series(ulid: str) -> Result[SeriesDetailDTO, FindError]:
 
     medias = medias_ret.ok_value
     items = [convert_series_item(m) for m in medias]
-    return Result.ok(SeriesDetailDTO(ulid=series.ulid, title=series.title, media_type=series.media_type, channel=channel, items=items, candidates=[]))
+    return Result.ok(SeriesDetailDTO(ulid=series.ulid, media_type=series.media_type, title=series.title, channel=channel, items=items, candidates=[]))
 
 
 @Result.shield_exception()
@@ -95,7 +95,7 @@ def get_series_list_me(user_id: int, channel_ulid: str) -> Result[list[SeriesDTO
         return Result.err(series_ret.err_value)
 
     series_list = series_ret.ok_value
-    return Result.ok([SeriesDTO(ulid=s.ulid, title=s.title, media_type=s.media_type, count=len(s.media_ids), image="", updated_at=s.updated_at) for s in series_list])
+    return Result.ok([SeriesDTO(ulid=s.ulid, media_type=s.media_type, title=s.title, count=len(s.media_ids), image="", updated_at=s.updated_at) for s in series_list])
 
 
 @Result.shield_exception()
@@ -161,7 +161,7 @@ def get_series_me(user_id: int, ulid: str) -> Result[SeriesDetailDTO, AccessErro
         return Result.err(candidates_ret.err_value)
 
     candidates = candidates_ret.ok_value
-    return Result.ok(SeriesDetailDTO(ulid=series.ulid, title=series.title, media_type=series.media_type, channel=channel, items=items, candidates=candidates))
+    return Result.ok(SeriesDetailDTO(ulid=series.ulid, media_type=series.media_type, title=series.title, channel=channel, items=items, candidates=candidates))
 
 
 @Result.shield_exception()

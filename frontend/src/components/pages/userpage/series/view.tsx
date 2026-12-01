@@ -21,7 +21,7 @@ interface Props {
 
 export default function UserpageSeries(props: Props): React.JSX.Element {
   const { data } = props
-  const { ulid, title, mediaType, channel, items } = data
+  const { ulid, mediaType, title, channel, items } = data
 
   const router = useRouter()
   const { t } = useTranslation()

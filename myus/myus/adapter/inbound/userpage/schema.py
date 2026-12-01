@@ -12,8 +12,8 @@ from ..media.main.video.schema import VideoOut
 class UserpageOut(BaseModel):
     avatar: str
     banner: str
-    nickname: str
     email: str
+    nickname: str
     bio: str
     follower_count: int
     followee_count: int

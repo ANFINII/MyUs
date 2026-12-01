@@ -5,9 +5,9 @@ from ....user.schema import AuthorOut
 
 
 class CommentCreateIn(BaseModel):
+    parent_ulid: str
     type_name: CommentType
     object_ulid: str
-    parent_ulid: str
     text: str
 
 
