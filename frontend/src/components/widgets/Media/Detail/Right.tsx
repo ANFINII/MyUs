@@ -1,4 +1,4 @@
-import { MediaSeries, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut } from 'types/internal/media/output'
+import { MediaSeriesOut, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
 import VStack from 'components/parts/Stack/Vertical'
 import Advertise from 'components/widgets/Advertise'
@@ -13,7 +13,7 @@ const isAudioMedia = (media: MediaItem): media is AudioOut => 'audio' in media
 interface Props {
   ulid: string
   list: VideoOut[] | AudioOut[] | BlogOut[] | ComicOut[] | PictureOut[]
-  series: MediaSeries<MediaItem>
+  series: MediaSeriesOut<MediaItem>
   mediaPath: MediaPath
   userUlid: string
   channel: {

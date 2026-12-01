@@ -9,8 +9,8 @@ from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, 
 from myus.utils.enum.error import ErrorType
 from myus.utils.enum.media import MediaSort
 from .convert import convert_audios, convert_hires
-from .schema import AudioCreateIn, HiresUrlOut, AudioListOut, AudioDetailOut, AudioSeriesOut, AudioDetailsOut, AudioUpdateIn, HiresIn, AudioOut
-from ..schema import MediaCreateOut, BulkDeleteIn
+from .schema import AudioCreateIn, HiresUrlOut, AudioListOut, AudioDetailOut, AudioDetailsOut, AudioUpdateIn, HiresIn, AudioOut
+from ..schema import MediaCreateOut, BulkDeleteIn, MediaSeriesOut
 from ...interaction.comment.convert import convert_comments
 from ...metadata.hashtag.convert import convert_hashtags
 from ....auth.router import auth_check
@@ -182,7 +182,7 @@ class AudioAPI:
                 mediaUser=convert_media_user(obj.mediaUser),
             ),
             list=convert_audios(objs),
-            series=AudioSeriesOut(ulid=obj.series.ulid, title=obj.series.title, items=convert_audios(series_objs)),
+            series=MediaSeriesOut(ulid=obj.series.ulid, title=obj.series.title, items=convert_audios(series_objs)),
         )
 
         return 200, data

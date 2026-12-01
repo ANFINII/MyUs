@@ -10,8 +10,8 @@ from myus.utils.constants.upload import UploadPartData
 from myus.utils.enum.error import ErrorType
 from myus.utils.enum.media import MediaSort
 from .convert import convert_videos
-from .schema import VideoCreateIn, VideoUploadCreateIn, VideoUploadPartIn, VideoUploadCompleteIn, VideoUploadOut, VideoUploadPartOut, VideoListOut, VideoDetailOut, VideoSeriesOut, VideoDetailsOut, VideoUpdateIn, VideoOut
-from ..schema import MediaCreateOut, BulkDeleteIn
+from .schema import VideoCreateIn, VideoUploadCreateIn, VideoUploadPartIn, VideoUploadCompleteIn, VideoUploadOut, VideoUploadPartOut, VideoListOut, VideoDetailOut, VideoDetailsOut, VideoUpdateIn, VideoOut
+from ..schema import MediaCreateOut, BulkDeleteIn, MediaSeriesOut
 from ...interaction.comment.convert import convert_comments
 from ...metadata.hashtag.convert import convert_hashtags
 from ....auth.router import auth_check
@@ -270,7 +270,7 @@ class VideoAPI:
                 mediaUser=convert_media_user(obj.mediaUser),
             ),
             list=convert_videos(objs),
-            series=VideoSeriesOut(ulid=obj.series.ulid, title=obj.series.title, items=convert_videos(series_objs)),
+            series=MediaSeriesOut(ulid=obj.series.ulid, title=obj.series.title, items=convert_videos(series_objs)),
         )
 
         return 200, data

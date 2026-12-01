@@ -1,7 +1,7 @@
 from datetime import datetime
 from pydantic import BaseModel
 from myus.utils.enum.media import EncodeStatus
-from ..schema import MediaOut, MediaDetailOut
+from ..schema import MediaOut, MediaDetailOut, MediaSeriesOut
 from ...interaction.comment.schema import CommentOut
 from ....common.schema import Title
 from ....payment.schema import ProductOut
@@ -67,13 +67,7 @@ class AudioDetailOut(MediaDetailOut):
     product: ProductOut | None
 
 
-class AudioSeriesOut(BaseModel):
-    ulid: str
-    title: str
-    items: list[AudioOut]
-
-
 class AudioDetailsOut(BaseModel):
     detail: AudioDetailOut
     list: list[AudioOut]
-    series: AudioSeriesOut
+    series: MediaSeriesOut[AudioOut]
