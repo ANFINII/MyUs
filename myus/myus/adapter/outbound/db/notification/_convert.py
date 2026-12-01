@@ -17,10 +17,10 @@ def convert_data(obj: Notification, content_obj: Any | None, comment_media_ulids
         ulid=str(obj.ulid),
         sender_id=obj.sender_id,
         receiver_id=obj.receiver_id or 0,
+        object_type=obj.object_type,
         object_id=obj.object_id,
         type_no=obj.type_no,
         type_name=obj.type_name,
-        object_type=obj.object_type,
         content=content,
     )
 
@@ -46,12 +46,12 @@ def get_content(object_type: NotificationObjectType, obj: Any | None, comment_me
     return NotificationContentData(
         id=0,
         ulid=str(getattr(obj, "ulid", "")),
+        media_type=media_type,
         media_ulid=media_ulid,
         thread_ulid=thread_ulid,
         title=str(getattr(obj, "title", "")),
         text=strip_tags(remove_ai_heads(str(getattr(obj, "text", getattr(obj, "content", ""))))),
         view_count=int(getattr(obj, "view_count", 0)),
-        media_type=media_type,
     )
 
 

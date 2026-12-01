@@ -7,8 +7,8 @@ def convert_data(obj: AnalyticsCount) -> AnalyticsCountData:
     return AnalyticsCountData(
         id=obj.id,
         owner_id=obj.owner_id,
-        object_id=obj.object_id,
         object_type=AnalyticsObjectType(obj.object_type),
+        object_id=obj.object_id,
         metric=AnalyticsMetric(obj.metric),
         source=AnalyticsSource(obj.source) if obj.source != "" else None,
         position=obj.position,

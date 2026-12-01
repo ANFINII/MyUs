@@ -83,10 +83,10 @@ type PaymentEventContent = ProviderSubscriptionData | PaymentPaidContentData | P
 @dataclass(frozen=True, slots=True)
 class PaymentEventData:
     id: int
+    event_type: WebhookEventType
     event_id: str
     external_id: str
     provider: PaymentProvider
-    event_type: WebhookEventType
     payload: str
     content: PaymentEventContent
     last_error: str

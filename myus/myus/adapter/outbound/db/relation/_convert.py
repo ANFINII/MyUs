@@ -6,10 +6,10 @@ from myus.utils.enum.media import MediaType
 def convert_data(obj: MediaRelation) -> RelationData:
     return RelationData(
         id=obj.id,
-        parent_id=obj.parent_id,
-        child_id=obj.child_id,
         parent_type=MediaType(obj.parent_type),
+        parent_id=obj.parent_id,
         child_type=MediaType(obj.child_type),
+        child_id=obj.child_id,
     )
 
 

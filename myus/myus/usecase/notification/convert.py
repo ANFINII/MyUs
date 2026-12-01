@@ -86,10 +86,10 @@ def create_notification_data(sender_id: int, receiver_id: int, type_no: Notifica
         ulid="",
         sender_id=sender_id,
         receiver_id=receiver_id,
+        object_type=object_type,
         object_id=object_id,
         type_no=type_no,
         type_name=NotificationType[type_no.name],
-        object_type=object_type,
         content=None,
     )
     save_ret = repo.bulk_save([notification])

@@ -21,7 +21,7 @@ def save_access_data(ip_address: str, access_type: AccessType, type_id: int) -> 
 
     ids = ids_ret.ok_value
     if len(ids) == 0:
-        create_ret = repo.bulk_save([AccessLogData(id=0, type_id=type_id, ip_address=ip_address, type=access_type, updated_at=now)])
+        create_ret = repo.bulk_save([AccessLogData(id=0, type=access_type, type_id=type_id, ip_address=ip_address, updated_at=now)])
         if create_ret.is_err:
             return Result.err(create_ret.err_value)
 

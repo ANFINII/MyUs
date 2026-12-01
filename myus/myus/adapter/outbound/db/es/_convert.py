@@ -7,8 +7,8 @@ from myus.domain.es.data import EventEnvelopeData
 def convert_data(obj: EsEvent, event_class: type[Any]) -> EventEnvelopeData[Any]:
     return EventEnvelopeData(
         event_id=obj.event_id,
-        aggregate_id=obj.aggregate_id,
         aggregate_type=obj.aggregate_type,
+        aggregate_id=obj.aggregate_id,
         seq=obj.seq,
         event=TypeAdapter(event_class).validate_json(obj.payload),
         occurred_at=obj.occurred_at,

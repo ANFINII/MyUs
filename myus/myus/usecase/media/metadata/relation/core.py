@@ -153,7 +153,7 @@ def update_relation(user_id: int, media_type: MediaType, ulid: str, parents: lis
         if created_ret.is_err:
             return Result.err(created_ret.err_value)
 
-        objs.append(RelationData(id=0, parent_id=parent.id, child_id=media.id, parent_type=parent_type, child_type=media_type))
+        objs.append(RelationData(id=0, parent_type=parent_type, parent_id=parent.id, child_type=media_type, child_id=media.id))
         owner_ids[(parent_type, parent.id)] = parent.channel.owner.id
 
     relations_ret = get_relations_data(FilterOption(child_type=media_type, child_ids=[media.id]))

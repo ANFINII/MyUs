@@ -24,10 +24,10 @@ from myus.utils.enum.user import PlanName
 def convert_stripe_event(event: stripe.Event, event_type: WebhookEventType, payload: bytes, external_id: str, content: PaymentEventContent) -> PaymentEventData:
     return PaymentEventData(
         id=0,
+        event_type=event_type,
         event_id=event.id,
         external_id=external_id,
         provider=PaymentProvider.STRIPE,
-        event_type=event_type,
         payload=payload.decode(),
         content=content,
         last_error="",
