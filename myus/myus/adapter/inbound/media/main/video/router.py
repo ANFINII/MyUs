@@ -111,7 +111,7 @@ class VideoAPI:
 
     @staticmethod
     @router.post("/upload", response={200: VideoUploadOut, 400: ErrorOut, 500: ErrorOut})
-    def upload(request: HttpRequest, input: VideoUploadCreateIn):
+    def create_upload(request: HttpRequest, input: VideoUploadCreateIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
@@ -143,7 +143,7 @@ class VideoAPI:
 
     @staticmethod
     @router.post("/upload/part", response={200: VideoUploadPartOut, 400: ErrorOut, 500: ErrorOut})
-    def upload_part(request: HttpRequest, input: VideoUploadPartIn):
+    def create_upload_part(request: HttpRequest, input: VideoUploadPartIn):
         log.info("request", part_numbers=input.part_numbers)
 
         user_id_ret = auth_check(request)
@@ -171,7 +171,7 @@ class VideoAPI:
 
     @staticmethod
     @router.post("/upload/complete", response={200: None, 400: ErrorOut, 500: ErrorOut})
-    def upload_complete(request: HttpRequest, input: VideoUploadCompleteIn):
+    def create_upload_complete(request: HttpRequest, input: VideoUploadCompleteIn):
         log.info("request", part_count=len(input.parts))
 
         user_id_ret = auth_check(request)

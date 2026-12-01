@@ -131,7 +131,7 @@ class MessageAPI:
 
     @staticmethod
     @router.get("/{message_ulid}", response={200: list[MessageOut], 400: ErrorOut, 500: ErrorOut})
-    def get(request: HttpRequest, message_ulid: str):
+    def list_replies(request: HttpRequest, message_ulid: str):
         log.info("request", message_ulid=message_ulid)
 
         user_id_ret = auth_check(request)
