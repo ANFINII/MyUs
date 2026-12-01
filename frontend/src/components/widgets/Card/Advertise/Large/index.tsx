@@ -1,7 +1,7 @@
 import { Suspense, lazy } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AdvertiseOut } from 'types/internal/advertise'
-import { postAdRead } from 'api/internal/advertise'
+import { postAdvertiseView } from 'api/internal/advertise'
 import cx from 'utils/functions/cx'
 import { isHttpsUrl } from 'utils/functions/validation'
 import Button from 'components/parts/Button'
@@ -28,11 +28,11 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
 
   const href = isHttpsUrl(url) ? url : undefined
 
-  const handleRead = () => postAdRead(ulid)
+  const handleView = () => postAdvertiseView(ulid)
 
   const handleDetail = () => {
     if (!href) return
-    handleRead()
+    handleView()
     window.open(href, '_blank', 'noopener,noreferrer')
   }
 
@@ -68,7 +68,7 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
           <Button color="blue" name={t('advertise.detail')} disabled={!href} className={style.detail} onClick={handleDetail} />
         </div>
       ) : (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={cx(style.footer, style.compact)} onClick={handleRead}>
+        <a href={href} target="_blank" rel="noopener noreferrer" className={cx(style.footer, style.compact)} onClick={handleView}>
           <ExImage src={image} className={style.thumbnail} />
           {text}
         </a>

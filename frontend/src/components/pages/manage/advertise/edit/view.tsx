@@ -5,8 +5,8 @@ import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { AdvertiseOut, AdvertiseUpdateIn } from 'types/internal/advertise'
 import { MoneyOut } from 'types/internal/payment'
-import { putAd } from 'api/internal/advertise'
-import { getPaymentAdPrice, postPaymentAdCancel, postPaymentAdCheckout } from 'api/internal/payment'
+import { putAdvertise } from 'api/internal/advertise'
+import { getPaymentAdvertisePrice, postPaymentAdvertiseCancel, postPaymentAdvertiseCheckout } from 'api/internal/payment'
 import { AdFormat, AdStatus, AdType, Fetch, FetchError, Region } from 'utils/constants/enum'
 import { adFormat, adRefund, isAdVideoLong } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
@@ -63,7 +63,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
   const handleImage = (file: File) => setValues({ ...values, image: file })
 
   const handlePrice = async (format: AdFormat, regions: Region[]) => {
-    const ret = await getPaymentAdPrice({ weeks, format, regions })
+    const ret = await getPaymentAdvertisePrice({ weeks, format, regions })
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Get), true)
       return
@@ -94,7 +94,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
       handleToast('error.adVideoTooLong', true)
       return false
     }
-    const ret = await putAd(data.ulid, { ...values, endsOn: isAll ? undefined : endsOn })
+    const ret = await putAdvertise(data.ulid, { ...values, endsOn: isAll ? undefined : endsOn })
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Put), true)
       return false
@@ -109,7 +109,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
       handleLoading(false)
       return
     }
-    const ret = await postPaymentAdCheckout({ advertiseUlid: data.ulid, locale: toLocale(router.locale) })
+    const ret = await postPaymentAdvertiseCheckout({ advertiseUlid: data.ulid, locale: toLocale(router.locale) })
     if (ret.isErr()) {
       handleLoading(false)
       handleToast(errorMessage(ret.error, FetchError.Post), true)
@@ -120,7 +120,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
 
   const handleCancel = async () => {
     handleLoading(true)
-    const ret = await postPaymentAdCancel({ advertiseUlid: data.ulid })
+    const ret = await postPaymentAdvertiseCancel({ advertiseUlid: data.ulid })
     handleLoading(false)
     if (ret.isErr()) {
       handleModal()

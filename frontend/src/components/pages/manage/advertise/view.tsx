@@ -4,8 +4,8 @@ import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { AdvertiseOut, AdvertiseListOut } from 'types/internal/advertise'
-import { deleteAds } from 'api/internal/advertise'
-import { postPaymentAdCheckout } from 'api/internal/payment'
+import { deleteAdvertises } from 'api/internal/advertise'
+import { postPaymentAdvertiseCheckout } from 'api/internal/payment'
 import { AdStatus, AdType, FetchError } from 'utils/constants/enum'
 import { isAdRunning } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
@@ -48,7 +48,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
 
   const handlePay = async (advertise: AdvertiseOut) => {
     handleLoading(true)
-    const ret = await postPaymentAdCheckout({ advertiseUlid: advertise.ulid, locale: toLocale(router.locale) })
+    const ret = await postPaymentAdvertiseCheckout({ advertiseUlid: advertise.ulid, locale: toLocale(router.locale) })
     if (ret.isErr()) {
       handleLoading(false)
       handleToast(errorMessage(ret.error, FetchError.Post), true)
@@ -70,7 +70,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
     if (ulids.length === 0) return false
 
     handleLoading(true)
-    const ret = await deleteAds(ulids)
+    const ret = await deleteAdvertises(ulids)
     if (ret.isErr()) {
       handleLoading(false)
       handleToast(errorMessage(ret.error, FetchError.Delete), true)

@@ -55,7 +55,7 @@ class AdvertiseListOut(BaseModel):
     items: list[AdvertiseOut]
 
 
-class AdvertiseReadOut(BaseModel):
+class AdvertiseViewOut(BaseModel):
     view_count: int
 
 

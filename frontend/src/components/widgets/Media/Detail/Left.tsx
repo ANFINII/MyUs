@@ -19,7 +19,7 @@ import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import CountLike from 'components/parts/Count/Like'
-import CountRead from 'components/parts/Count/Read'
+import CountView from 'components/parts/Count/View'
 import Divide from 'components/parts/Divide'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
@@ -127,7 +127,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
           <time className={style.media_detail_aria_1}>{formatDatetime(publishedAt)}</time>
 
           <div className={style.media_detail_aria_2}>
-            <CountRead viewCount={viewCount} />
+            <CountView viewCount={viewCount} />
             <CountLike isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
           </div>
 

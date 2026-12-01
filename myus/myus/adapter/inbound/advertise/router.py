@@ -2,13 +2,13 @@ from typing import assert_never
 from ninja import Router, File, Form, UploadedFile
 from django.http import HttpRequest
 from myus.domain.advertise.interface import AD_PAGE_SIZE, PageOption
-from myus.usecase.advertise.core import get_global_ads, get_user_ads, increment_ad_read, get_ads_me, get_ad_me, create_ad, update_ad, delete_ads
+from myus.usecase.advertise.core import get_global_ads, get_user_ads, increment_ad_view, get_ads_me, get_ad_me, create_ad, update_ad, delete_ads
 from myus.usecase.advertise.dto import AdvertiseCreateDTO, AdvertiseUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError, ValidationError
 from myus.utils.functions.common import get_client_ip
 from .convert import convert_ads
-from .schema import AdvertiseListOut, AdvertiseReadOut, AdvertiseCreateIn, AdvertiseOut, AdvertiseUpdateIn
+from .schema import AdvertiseListOut, AdvertiseViewOut, AdvertiseCreateIn, AdvertiseOut, AdvertiseUpdateIn
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut, ErrorType, Limit, Offset, SuccessOut
 from ..media.main.schema import BulkDeleteIn, MediaCreateOut
@@ -181,11 +181,11 @@ class AdvertiseAPI:
         return 200, AdvertiseListOut(total=len(objs), is_advertise=True, items=convert_ads(objs, {}))
 
     @staticmethod
-    @router.post("/{ulid}/read", response={200: AdvertiseReadOut, 400: ErrorOut, 500: ErrorOut})
-    def post_read(request: HttpRequest, ulid: str):
+    @router.post("/{ulid}/view", response={200: AdvertiseViewOut, 400: ErrorOut, 500: ErrorOut})
+    def post_view(request: HttpRequest, ulid: str):
         log.info("request", ulid=ulid)
 
-        ret = increment_ad_read(ulid, get_client_ip(request))
+        ret = increment_ad_view(ulid, get_client_ip(request))
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:
@@ -197,4 +197,4 @@ class AdvertiseAPI:
                     assert_never(ret.err_value)
 
         view_count = ret.ok_value
-        return 200, AdvertiseReadOut(view_count=view_count)
+        return 200, AdvertiseViewOut(view_count=view_count)

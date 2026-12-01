@@ -120,7 +120,7 @@ def get_global_ads(user_id: int | None, is_video: bool) -> Result[tuple[list[Adv
 
 
 @Result.shield_exception()
-def increment_ad_read(ulid: str, ip_address: str) -> Result[int, FindError]:
+def increment_ad_view(ulid: str, ip_address: str) -> Result[int, FindError]:
     repo = injector.get(AdvertiseInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid, is_published=True), SortOption(), PageOption())
     if ids_ret.is_err:
@@ -137,11 +137,11 @@ def increment_ad_read(ulid: str, ip_address: str) -> Result[int, FindError]:
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    read_ret = atomic_result(lambda: save_view_count_data(obj.id, obj.view_count, ip_address))
-    if read_ret.is_err:
-        return Result.err(read_ret.err_value)
+    view_count_ret = atomic_result(lambda: save_view_count_data(obj.id, obj.view_count, ip_address))
+    if view_count_ret.is_err:
+        return Result.err(view_count_ret.err_value)
 
-    view_count = read_ret.ok_value
+    view_count = view_count_ret.ok_value
     return Result.ok(view_count)
 
 

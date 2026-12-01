@@ -8,7 +8,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, NotFoundError, Result
 from myus.utils.functions.common import create_url
 from myus.utils.functions.transaction import atomic_result
-from .convert import save_userpage_read_data
+from .convert import save_userpage_view_data
 from ..advertise.convert import is_active
 from ..media.dto import HomeDTO
 from ..media.main.audio.core import get_audios
@@ -92,7 +92,7 @@ def is_followed(follower_id: int, followee_id: int) -> Result[bool, FatalError]:
 
 
 @Result.shield_exception()
-def increment_userpage_read(ulid: str, ip_address: str) -> Result[None, FindError]:
+def increment_userpage_view(ulid: str, ip_address: str) -> Result[None, FindError]:
     user_ret = get_user_data(ulid=ulid)
     if user_ret.is_err:
         return Result.err(user_ret.err_value)
@@ -103,7 +103,7 @@ def increment_userpage_read(ulid: str, ip_address: str) -> Result[None, FindErro
         return Result.err(NotFoundError("error.userNotFound"))
 
     user_id = user.user.id
-    save_ret = atomic_result(lambda: save_userpage_read_data(user_id, ip_address))
+    save_ret = atomic_result(lambda: save_userpage_view_data(user_id, ip_address))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
