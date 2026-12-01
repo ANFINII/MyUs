@@ -18,19 +18,6 @@ class Category(models.Model):
         verbose_name_plural = "001 カテゴリー"
 
 
-class NgWord(models.Model):
-    """NgWord"""
-    id   = models.BigAutoField(primary_key=True)
-    word = models.CharField(max_length=30, unique=True)
-
-    def __str__(self):
-        return self.word
-
-    class Meta:
-        db_table = "ng_word"
-        verbose_name_plural = "001 NGワード"
-
-
 class Hashtag(models.Model):
     """Hashtag"""
     id   = models.BigAutoField(primary_key=True)
@@ -133,6 +120,19 @@ class ChatHashtag(models.Model):
             models.UniqueConstraint(fields=["chat", "hashtag"], name="uq_chat_hashtag_chat_id_hashtag_id"),
         ]
         ordering = ["sequence"]
+
+
+class NgWord(models.Model):
+    """NgWord"""
+    id   = models.BigAutoField(primary_key=True)
+    word = models.CharField(max_length=30, unique=True)
+
+    def __str__(self):
+        return self.word
+
+    class Meta:
+        db_table = "ng_word"
+        verbose_name_plural = "001 NGワード"
 
 
 class MediaRelation(models.Model):
