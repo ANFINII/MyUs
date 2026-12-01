@@ -51,16 +51,16 @@ export const putSearchTags = async (tags: SearchTagIn[]): Promise<ApiOut<Success
   return await apiOut(apiClient('json').put(apiSearchTags, camelSnake(tags)))
 }
 
-export const getFollowees = async (params: SearchParams): Promise<ApiOut<FollowUserOut[]>> => {
-  return await apiOut(apiClient('json').get(apiFollowees, { params }))
+export const postFollow = async (request: FollowIn): Promise<ApiOut<FollowOut>> => {
+  return await apiOut(apiClient('json').post(apiFollow, camelSnake(request)))
 }
 
 export const getFollowers = async (params: SearchParams): Promise<ApiOut<FollowUserOut[]>> => {
   return await apiOut(apiClient('json').get(apiFollowers, { params }))
 }
 
-export const postFollow = async (request: FollowIn): Promise<ApiOut<FollowOut>> => {
-  return await apiOut(apiClient('json').post(apiFollow, camelSnake(request)))
+export const getFollowees = async (params: SearchParams): Promise<ApiOut<FollowUserOut[]>> => {
+  return await apiOut(apiClient('json').get(apiFollowees, { params }))
 }
 
 export const postLikeMedia = async (request: LikeMediaIn): Promise<ApiOut<LikeOut>> => {

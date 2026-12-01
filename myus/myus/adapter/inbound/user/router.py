@@ -109,6 +109,44 @@ class UserAPI:
         return 200, SuccessOut(message="OK")
 
     @staticmethod
+    @router.post("/follow", response={200: FollowOut, 400: ErrorOut, 500: ErrorOut})
+    def save_follow(request: HttpRequest, input: FollowIn):
+        log.info("request", input=input)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        follower_ret = get_user_data(user_id=user_id)
+        if follower_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        follower = follower_ret.ok_value
+        if follower is None:
+            return 400, ErrorOut(type=ErrorType.NOT_FOUND, message="error.userNotFound")
+
+        follow_ret = upsert_follow(follower, input.ulid, input.is_follow)
+        if follow_ret.is_err:
+            message = follow_ret.err_value.message
+            match follow_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(follow_ret.err_value)
+
+        follow = follow_ret.ok_value
+        data = FollowOut(is_follow=follow.is_follow, follower_count=follow.follower_count)
+        return 200, data
+
+    @staticmethod
     @router.get("/followers", response={200: list[FollowUserOut], 400: ErrorOut, 500: ErrorOut})
     def list_followers(request: HttpRequest, search: str = ""):
         log.info("request", search=search)
@@ -170,44 +208,6 @@ class UserAPI:
             for x in followees
         ]
 
-        return 200, data
-
-    @staticmethod
-    @router.post("/follow", response={200: FollowOut, 400: ErrorOut, 500: ErrorOut})
-    def save_follow(request: HttpRequest, input: FollowIn):
-        log.info("request", input=input)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        follower_ret = get_user_data(user_id=user_id)
-        if follower_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        follower = follower_ret.ok_value
-        if follower is None:
-            return 400, ErrorOut(type=ErrorType.NOT_FOUND, message="error.userNotFound")
-
-        follow_ret = upsert_follow(follower, input.ulid, input.is_follow)
-        if follow_ret.is_err:
-            message = follow_ret.err_value.message
-            match follow_ret.err_value:
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(follow_ret.err_value)
-
-        follow = follow_ret.ok_value
-        data = FollowOut(is_follow=follow.is_follow, follower_count=follow.follower_count)
         return 200, data
 
     @staticmethod

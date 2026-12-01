@@ -16,9 +16,9 @@ export const apiWithdrawal = base + '/auth/withdrawal'
 // User
 export const apiUserMe = base + '/user/me'
 export const apiSearchTags = base + '/user/search_tag'
+export const apiFollow = base + '/user/follow'
 export const apiFollowers = base + '/user/followers'
 export const apiFollowees = base + '/user/followees'
-export const apiFollow = base + '/user/follow'
 export const apiLikeMedia = base + '/user/like/media'
 export const apiLikeComment = base + '/user/like/comment'
 export const apiNotifications = base + '/user/notification'
@@ -56,11 +56,11 @@ export const apiPaymentMembershipCancel = base + '/payment/membership/cancel'
 
 // Advertise
 export const apiAdvertisesMe = base + '/advertise/me'
+export const apiPersonalAdvertises = (ulid: string) => base + `/advertise/personal/${ulid}`
+export const apiGlobalAdvertises = base + '/advertise/global'
 export const apiAdvertises = base + '/advertise'
 export const apiAdvertise = (ulid: string) => base + `/advertise/${ulid}`
 export const apiAdvertiseView = (ulid: string) => base + `/advertise/${ulid}/view`
-export const apiPersonalAdvertises = (ulid: string) => base + `/advertise/personal/${ulid}`
-export const apiGlobalAdvertises = base + '/advertise/global'
 
 // Analytics
 export const apiAnalytics = base + '/analytics'
@@ -127,11 +127,11 @@ export const apiComment = (ulid: string) => base + `/media/interaction/comment/$
 
 export const apiMessages = base + '/media/interaction/message'
 export const apiMessage = (ulid: string) => base + `/media/interaction/message/${ulid}`
-export const apiMessageLinks = base + '/media/interaction/message/link'
-export const apiMessageAi = base + '/media/interaction/message/ai'
 export const apiMessageReaction = (ulid: string) => base + `/media/interaction/message/${ulid}/reaction`
 export const apiMessagePollVote = (ulid: string) => base + `/media/interaction/message/${ulid}/poll/vote`
 export const apiMessagePollClose = (ulid: string) => base + `/media/interaction/message/${ulid}/poll/close`
+export const apiMessageLinks = base + '/media/interaction/message/link'
+export const apiMessageAi = base + '/media/interaction/message/ai'
 
 // Collection
 export const apiSeriesListMe = base + '/media/collection/series/me'
