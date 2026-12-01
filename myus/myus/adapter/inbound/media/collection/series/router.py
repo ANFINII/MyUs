@@ -102,7 +102,7 @@ class SeriesAPI:
         return 200, convert_series_detail(obj)
 
     @staticmethod
-    @router.get("/channel/{channel_ulid}", response={200: SeriesListOut, 400: ErrorOut, 500: ErrorOut})
+    @router.get("", response={200: SeriesListOut, 400: ErrorOut, 500: ErrorOut})
     def list(request: HttpRequest, channel_ulid: str):
         log.info("request", channel_ulid=channel_ulid)
 
