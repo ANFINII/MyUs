@@ -44,7 +44,7 @@ class AccessLog(models.Model):
     class Meta:
         db_table = "access_log"
         verbose_name_plural = "10 Access Log"
-        indexes = [models.Index(fields=["ip_address", "type", "type_id"], name="ix_access_log_ip_address_type")]
+        indexes = [models.Index(fields=["type", "type_id", "ip_address"], name="ix_access_log_type_ip_address")]
 
 
 class ViewLog(models.Model):
