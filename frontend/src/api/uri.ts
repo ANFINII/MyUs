@@ -140,7 +140,6 @@ export const apiMessagePollClose = (ulid: string) => base + `/media/interaction/
 export const apiSeriesListMe = base + '/media/collection/series/me'
 export const apiSeriesMe = (ulid: string) => base + `/media/collection/series/me/${ulid}`
 export const apiSeriesList = base + '/media/collection/series'
-export const apiSeriesChannel = (ulid: string) => base + `/media/collection/series/channel/${ulid}`
 export const apiSeries = (ulid: string) => base + `/media/collection/series/${ulid}`
 
 export const apiPlaylists = base + '/media/collection/playlist'
