@@ -58,6 +58,10 @@ export const apiPaymentMembershipDelete = base + '/payment/membership/delete'
 export const apiPaymentMembershipCancel = base + '/payment/membership/cancel'
 
 // Advertise
+export const apiAdsMe = base + '/advertise/me'
+export const apiAdMe = (ulid: string) => base + `/advertise/me/${ulid}`
+export const apiAds = base + '/advertise'
+export const apiAd = (ulid: string) => base + `/advertise/${ulid}`
 export const apiAdGlobal = base + '/advertise/global'
 export const apiAdUser = (ulid: string) => base + `/advertise/user/${ulid}`
 export const apiAdRead = (ulid: string) => base + `/advertise/${ulid}/read`
@@ -73,13 +77,6 @@ export const apiSettingMypage = base + '/setting/mypage'
 export const apiSettingCustom = base + '/setting/custom'
 export const apiSettingCustomAi = base + '/setting/custom/ai'
 export const apiSettingNotification = base + '/setting/notification'
-
-// Manage
-export const apiManageSeriesList = base + '/media/collection/series/manage'
-export const apiManageSeries = (ulid: string) => base + `/media/collection/series/manage/${ulid}`
-
-export const apiManageAds = base + '/advertise/manage'
-export const apiManageAd = (ulid: string) => base + `/advertise/manage/${ulid}`
 
 // Media
 export const apiHome = base + '/media/home'
@@ -143,7 +140,10 @@ export const apiMessagePollVote = (ulid: string) => base + `/media/interaction/m
 export const apiMessagePollClose = (ulid: string) => base + `/media/interaction/message/${ulid}/poll/close`
 
 // Collection
-export const apiSeriesList = (ulid: string) => base + `/media/collection/series/channel/${ulid}`
+export const apiSeriesListMe = base + '/media/collection/series/me'
+export const apiSeriesMe = (ulid: string) => base + `/media/collection/series/me/${ulid}`
+export const apiSeriesList = base + '/media/collection/series'
+export const apiSeriesChannel = (ulid: string) => base + `/media/collection/series/channel/${ulid}`
 export const apiSeries = (ulid: string) => base + `/media/collection/series/${ulid}`
 
 export const apiPlaylists = base + '/media/collection/playlist'

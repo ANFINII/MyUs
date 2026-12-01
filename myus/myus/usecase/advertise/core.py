@@ -149,7 +149,7 @@ AD_PERSONAL_LIMIT = 5
 
 
 @Result.shield_exception()
-def get_manage_ads(user_id: int, search: str, page: PageOption = PageOption(limit=AD_PAGE_SIZE)) -> Result[tuple[list[AdvertiseData], int], FatalError]:
+def get_ads_me(user_id: int, search: str, page: PageOption = PageOption(limit=AD_PAGE_SIZE)) -> Result[tuple[list[AdvertiseData], int], FatalError]:
     repo = injector.get(AdvertiseInterface)
     filter = FilterOption(search=search, owner_id=user_id)
     total_ret = repo.count(filter)
@@ -176,7 +176,7 @@ def get_manage_ads(user_id: int, search: str, page: PageOption = PageOption(limi
 
 
 @Result.shield_exception()
-def get_manage_ad(user_id: int, ulid: str) -> Result[AdvertiseData, FindError]:
+def get_ad_me(user_id: int, ulid: str) -> Result[AdvertiseData, FindError]:
     repo = injector.get(AdvertiseInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid, owner_id=user_id), SortOption(), PageOption())
     if ids_ret.is_err:
@@ -200,7 +200,7 @@ def get_manage_ad(user_id: int, ulid: str) -> Result[AdvertiseData, FindError]:
 
 
 @Result.shield_exception()
-def create_manage_ad(user_id: int, input: AdvertiseCreateDTO, image: UploadedFile, video: UploadedFile | None) -> Result[AdvertiseData, InputError]:
+def create_ad(user_id: int, input: AdvertiseCreateDTO, image: UploadedFile, video: UploadedFile | None) -> Result[AdvertiseData, InputError]:
     if has_url(input.url):
         return Result.err(ValidationError("error.urlInvalid"))
 
@@ -291,7 +291,7 @@ def create_manage_ad(user_id: int, input: AdvertiseCreateDTO, image: UploadedFil
 
 
 @Result.shield_exception()
-def update_manage_ad(user_id: int, ulid: str, input: AdvertiseUpdateDTO, image: UploadedFile | None, video: UploadedFile | None) -> Result[None, InputError]:
+def update_ad(user_id: int, ulid: str, input: AdvertiseUpdateDTO, image: UploadedFile | None, video: UploadedFile | None) -> Result[None, InputError]:
     if has_url(input.url):
         return Result.err(ValidationError("error.urlInvalid"))
 
@@ -374,7 +374,7 @@ def update_manage_ad(user_id: int, ulid: str, input: AdvertiseUpdateDTO, image: 
 
 
 @Result.shield_exception()
-def delete_manage_ad(user_id: int, ulids: list[str]) -> Result[None, FindError]:
+def delete_ads(user_id: int, ulids: list[str]) -> Result[None, FindError]:
     repo = injector.get(AdvertiseInterface)
     ids_ret = repo.get_ids(FilterOption(ulids=ulids, owner_id=user_id), SortOption(), PageOption())
     if ids_ret.is_err:
@@ -393,7 +393,7 @@ def delete_manage_ad(user_id: int, ulids: list[str]) -> Result[None, FindError]:
 
 
 @Result.shield_exception()
-def get_manage_ad_price(user_id: int, weeks: int, format: AdFormat, regions: list[Region]) -> Result[AdvertisePriceDTO, InputError]:
+def get_ad_price(user_id: int, weeks: int, format: AdFormat, regions: list[Region]) -> Result[AdvertisePriceDTO, InputError]:
     if weeks not in AD_WEEKS:
         return Result.err(ValidationError("error.adWeeksInvalid"))
 

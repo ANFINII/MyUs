@@ -2,7 +2,7 @@ from typing import assert_never
 from ninja import File, Form, Router, UploadedFile
 from django.http import HttpRequest
 from myus.domain.media.common import MEDIA_PAGE_SIZE
-from myus.usecase.media.main.blog.core import get_manage_blogs, get_manage_blog, update_manage_blog, delete_manage_blog, create_blog, get_blogs, get_blog_detail
+from myus.usecase.media.main.blog.core import get_blogs_me, get_blog_me, update_blog, delete_blogs, create_blog, get_blogs, get_blog_detail
 from myus.usecase.media.main.blog.dto import BlogCreateDTO, BlogUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
@@ -37,7 +37,7 @@ class BlogAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        blogs_ret = get_manage_blogs(user_id, search, channel, limit, offset)
+        blogs_ret = get_blogs_me(user_id, search, channel, limit, offset)
         if blogs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -57,7 +57,7 @@ class BlogAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        blog_ret = get_manage_blog(user_id, ulid)
+        blog_ret = get_blog_me(user_id, ulid)
         if blog_ret.is_err:
             message = blog_ret.err_value.message
             match blog_ret.err_value:
@@ -199,7 +199,7 @@ class BlogAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = BlogUpdateDTO(**input.model_dump())
-        update_ret = update_manage_blog(user_id, ulid, dto, image)
+        update_ret = update_blog(user_id, ulid, dto, image)
         if update_ret.is_err:
             message = update_ret.err_value.message
             match update_ret.err_value:
@@ -229,7 +229,7 @@ class BlogAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        delete_ret = delete_manage_blog(user_id, input.ulids)
+        delete_ret = delete_blogs(user_id, input.ulids)
         if delete_ret.is_err:
             message = delete_ret.err_value.message
             match delete_ret.err_value:

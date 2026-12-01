@@ -265,7 +265,7 @@ def get_hires_url(user_id: int, ulid: str) -> Result[str, AccessError]:
 
 
 @Result.shield_exception()
-def get_manage_audios(user_id: int, search: str, channel_ulid: str = "", limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[AudioData], int], FatalError]:
+def get_audios_me(user_id: int, search: str, channel_ulid: str = "", limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[AudioData], int], FatalError]:
     repo = injector.get(AudioInterface)
     filter = FilterOption(search=search, owner_id=user_id, channel_ulid=channel_ulid)
     count_ret = repo.count(filter)
@@ -289,7 +289,7 @@ def get_manage_audios(user_id: int, search: str, channel_ulid: str = "", limit: 
 
 
 @Result.shield_exception()
-def get_manage_audio(user_id: int, ulid: str) -> Result[tuple[AudioData, ProductData | None], FindError]:
+def get_audio_me(user_id: int, ulid: str) -> Result[tuple[AudioData, ProductData | None], FindError]:
     repo = injector.get(AudioInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid, owner_id=user_id), SortOption(), PageOption())
     if ids_ret.is_err:
@@ -315,7 +315,7 @@ def get_manage_audio(user_id: int, ulid: str) -> Result[tuple[AudioData, Product
 
 
 @Result.shield_exception()
-def update_manage_audio(user_id: int, ulid: str, input: AudioUpdateDTO, image: UploadedFile | None = None, audio: UploadedFile | None = None) -> Result[None, WriteError]:
+def update_audio(user_id: int, ulid: str, input: AudioUpdateDTO, image: UploadedFile | None = None, audio: UploadedFile | None = None) -> Result[None, WriteError]:
     upload_ret = validate_uploads([(image, ImageUpload.AUDIO), (audio, MediaUpload.AUDIO)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
@@ -371,7 +371,7 @@ def update_manage_audio(user_id: int, ulid: str, input: AudioUpdateDTO, image: U
 
 
 @Result.shield_exception()
-def delete_manage_audio(user_id: int, ulids: list[str]) -> Result[None, InputError]:
+def delete_audios(user_id: int, ulids: list[str]) -> Result[None, InputError]:
     repo = injector.get(AudioInterface)
     ids_ret = repo.get_ids(FilterOption(ulids=ulids, owner_id=user_id), SortOption(), PageOption(limit=len(ulids)))
     if ids_ret.is_err:
@@ -399,7 +399,7 @@ def delete_manage_audio(user_id: int, ulids: list[str]) -> Result[None, InputErr
 
 
 @Result.shield_exception()
-def update_manage_hires(user_id: int, ulid: str, price: int, hires: UploadedFile | None = None) -> Result[None, WriteError]:
+def update_hires(user_id: int, ulid: str, price: int, hires: UploadedFile | None = None) -> Result[None, WriteError]:
     upload_ret = validate_uploads([(hires, MediaUpload.HIRES)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
@@ -479,7 +479,7 @@ def update_manage_hires(user_id: int, ulid: str, price: int, hires: UploadedFile
 
 
 @Result.shield_exception()
-def delete_manage_hires(user_id: int, ulid: str) -> Result[None, InputError]:
+def delete_hires(user_id: int, ulid: str) -> Result[None, InputError]:
     repo = injector.get(AudioInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid, owner_id=user_id), SortOption(), PageOption())
     if ids_ret.is_err:

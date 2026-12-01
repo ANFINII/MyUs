@@ -267,7 +267,7 @@ def get_picture_detail(user_id: int | None, ulid: str, is_published: bool = True
 
 
 @Result.shield_exception()
-def get_manage_pictures(user_id: int, search: str, channel_ulid: str = "", limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[PictureData], int], FatalError]:
+def get_pictures_me(user_id: int, search: str, channel_ulid: str = "", limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[PictureData], int], FatalError]:
     repo = injector.get(PictureInterface)
     filter = FilterOption(search=search, owner_id=user_id, channel_ulid=channel_ulid)
     count_ret = repo.count(filter)
@@ -291,7 +291,7 @@ def get_manage_pictures(user_id: int, search: str, channel_ulid: str = "", limit
 
 
 @Result.shield_exception()
-def get_manage_picture(user_id: int, ulid: str) -> Result[tuple[PictureData, ProductData | None], FindError]:
+def get_picture_me(user_id: int, ulid: str) -> Result[tuple[PictureData, ProductData | None], FindError]:
     repo = injector.get(PictureInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid, owner_id=user_id), SortOption(), PageOption())
     if ids_ret.is_err:
@@ -318,7 +318,7 @@ def get_manage_picture(user_id: int, ulid: str) -> Result[tuple[PictureData, Pro
 
 
 @Result.shield_exception()
-def update_manage_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_images: list[UploadedFile]) -> Result[None, WriteError]:
+def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_images: list[UploadedFile]) -> Result[None, WriteError]:
     upload_ret = validate_uploads([(i, ImageUpload.PICTURE) for i in new_images])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
@@ -416,7 +416,7 @@ def update_manage_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_
 
 
 @Result.shield_exception()
-def delete_manage_picture(user_id: int, ulids: list[str]) -> Result[None, InputError]:
+def delete_pictures(user_id: int, ulids: list[str]) -> Result[None, InputError]:
     repo = injector.get(PictureInterface)
     ids_ret = repo.get_ids(FilterOption(ulids=ulids, owner_id=user_id), SortOption(), PageOption(limit=len(ulids)))
     if ids_ret.is_err:

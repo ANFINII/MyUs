@@ -313,7 +313,7 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Re
 - `/api/` への POST・PUT・PATCH・DELETE は、`config/middleware.py` の `OriginCheckMiddleware` が `Origin` ヘッダーを確かめ、`CSRF_TRUSTED_ORIGINS` に無いときは 400 の `FORBIDDEN` を返す。`Origin` が無いサーバー間の通信は通す。FE の URL を変えたら `CSRF_TRUSTED_ORIGINS` も変える
 
 ```python
-update_ret = update_manage_video(user_id, ulid, dto, image)
+update_ret = update_video(user_id, ulid, dto, image)
 if update_ret.is_err:
     message = update_ret.err_value.message
     match update_ret.err_value:

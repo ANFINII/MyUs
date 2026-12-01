@@ -2,7 +2,7 @@ from typing import assert_never
 from ninja import File, Form, Router, UploadedFile
 from django.http import HttpRequest
 from myus.domain.media.common import MEDIA_PAGE_SIZE
-from myus.usecase.media.main.video.core import get_manage_videos, get_manage_video, update_manage_video, delete_manage_video, create_video, start_video_upload, get_video_upload_part_urls, complete_video_upload, get_videos, get_video_detail
+from myus.usecase.media.main.video.core import get_videos_me, get_video_me, update_video, delete_videos, create_video, start_video_upload, get_video_upload_part_urls, complete_video_upload, get_videos, get_video_detail
 from myus.usecase.media.main.video.dto import VideoCreateDTO, VideoUploadCreateDTO, VideoUploadPartDTO, VideoUploadCompleteDTO, VideoUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
@@ -37,7 +37,7 @@ class VideoAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        videos_ret = get_manage_videos(user_id, search, channel, limit, offset)
+        videos_ret = get_videos_me(user_id, search, channel, limit, offset)
         if videos_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -57,7 +57,7 @@ class VideoAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        video_ret = get_manage_video(user_id, ulid)
+        video_ret = get_video_me(user_id, ulid)
         if video_ret.is_err:
             message = video_ret.err_value.message
             match video_ret.err_value:
@@ -200,7 +200,7 @@ class VideoAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = VideoUpdateDTO(**input.model_dump())
-        update_ret = update_manage_video(user_id, ulid, dto, image)
+        update_ret = update_video(user_id, ulid, dto, image)
         if update_ret.is_err:
             message = update_ret.err_value.message
             match update_ret.err_value:
@@ -230,7 +230,7 @@ class VideoAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        delete_ret = delete_manage_video(user_id, input.ulids)
+        delete_ret = delete_videos(user_id, input.ulids)
         if delete_ret.is_err:
             message = delete_ret.err_value.message
             match delete_ret.err_value:

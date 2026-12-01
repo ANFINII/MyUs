@@ -4,7 +4,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { AdvertiseOut, AdvertiseListOut } from 'types/internal/advertise'
-import { deleteManageAds } from 'api/internal/advertise'
+import { deleteAds } from 'api/internal/advertise'
 import { postPaymentAdCheckout } from 'api/internal/payment'
 import { AdStatus, AdType, FetchError } from 'utils/constants/enum'
 import { isAdRunning } from 'utils/functions/advertise'
@@ -70,7 +70,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
     if (ulids.length === 0) return false
 
     handleLoading(true)
-    const ret = await deleteManageAds(ulids)
+    const ret = await deleteAds(ulids)
     if (ret.isErr()) {
       handleLoading(false)
       handleToast(errorMessage(ret.error, FetchError.Delete), true)

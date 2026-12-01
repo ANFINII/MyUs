@@ -4,7 +4,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { SeriesDetailOut, SeriesItemOut } from 'types/internal/series'
-import { putManageSeries } from 'api/internal/series'
+import { putSeries } from 'api/internal/series'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { useDragSort } from 'components/hooks/useDragSort'
@@ -67,7 +67,7 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
 
   const handleSave = async () => {
     handleLoading(true)
-    const ret = await putManageSeries(data.ulid, { title, mediaUlids: items.map((item) => item.ulid) })
+    const ret = await putSeries(data.ulid, { title, mediaUlids: items.map((item) => item.ulid) })
     handleLoading(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Put), true)
     await queryClient.invalidateQueries({ queryKey: queryKeys.manageSeriesAll })

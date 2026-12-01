@@ -6,7 +6,7 @@ import { queryKeys } from 'lib/query/keys'
 import { ChannelOut } from 'types/internal/channel'
 import { Option } from 'types/internal/common'
 import { SeriesOut, SeriesListOut } from 'types/internal/series'
-import { deleteManageSeries, postManageSeries } from 'api/internal/series'
+import { deleteSeries, postSeries } from 'api/internal/series'
 import { FetchError, MediaType } from 'utils/constants/enum'
 import { toDate } from 'utils/functions/datetime'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -57,7 +57,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
 
   const handleCreate = async () => {
     handleLoading(true)
-    const ret = await postManageSeries({ channelUlid: channel, mediaType, title })
+    const ret = await postSeries({ channelUlid: channel, mediaType, title })
     handleLoading(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     router.push(`/manage/series/${ret.value.ulid}`)
@@ -68,7 +68,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
     if (ulids.length === 0) return false
 
     handleLoading(true)
-    const rets = await Promise.all(ulids.map((ulid) => deleteManageSeries(ulid)))
+    const rets = await Promise.all(ulids.map((ulid) => deleteSeries(ulid)))
     const ret = rets.find((r) => r.isErr())
     if (ret?.isErr()) {
       handleLoading(false)

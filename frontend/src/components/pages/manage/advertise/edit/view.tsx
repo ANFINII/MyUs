@@ -5,7 +5,7 @@ import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { AdvertiseOut, AdvertiseUpdateIn } from 'types/internal/advertise'
 import { MoneyOut } from 'types/internal/payment'
-import { putManageAd } from 'api/internal/advertise'
+import { putAd } from 'api/internal/advertise'
 import { getPaymentAdPrice, postPaymentAdCancel, postPaymentAdCheckout } from 'api/internal/payment'
 import { AdFormat, AdStatus, AdType, Fetch, FetchError, Region } from 'utils/constants/enum'
 import { adFormat, adRefund, isAdVideoLong } from 'utils/functions/advertise'
@@ -94,7 +94,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
       handleToast('error.adVideoTooLong', true)
       return false
     }
-    const ret = await putManageAd(data.ulid, { ...values, endsOn: isAll ? undefined : endsOn })
+    const ret = await putAd(data.ulid, { ...values, endsOn: isAll ? undefined : endsOn })
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Put), true)
       return false

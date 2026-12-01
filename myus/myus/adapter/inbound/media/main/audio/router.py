@@ -2,7 +2,7 @@ from typing import assert_never
 from ninja import File, Form, Router, UploadedFile
 from django.http import HttpRequest
 from myus.domain.media.common import MEDIA_PAGE_SIZE
-from myus.usecase.media.main.audio.core import get_manage_audios, get_manage_audio, update_manage_audio, delete_manage_audio, update_manage_hires, delete_manage_hires, create_audio, get_audios, get_audio_detail, get_hires_url
+from myus.usecase.media.main.audio.core import get_audios_me, get_audio_me, update_audio, delete_audios, update_hires, delete_hires, create_audio, get_audios, get_audio_detail, get_hires_url
 from myus.usecase.media.main.audio.dto import AudioCreateDTO, AudioUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
@@ -37,7 +37,7 @@ class AudioAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        audios_ret = get_manage_audios(user_id, search, channel, limit, offset)
+        audios_ret = get_audios_me(user_id, search, channel, limit, offset)
         if audios_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -57,7 +57,7 @@ class AudioAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        audio_ret = get_manage_audio(user_id, ulid)
+        audio_ret = get_audio_me(user_id, ulid)
         if audio_ret.is_err:
             message = audio_ret.err_value.message
             match audio_ret.err_value:
@@ -200,7 +200,7 @@ class AudioAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = AudioUpdateDTO(**input.model_dump())
-        update_ret = update_manage_audio(user_id, ulid, dto, image, audio)
+        update_ret = update_audio(user_id, ulid, dto, image, audio)
         if update_ret.is_err:
             message = update_ret.err_value.message
             match update_ret.err_value:
@@ -230,7 +230,7 @@ class AudioAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        delete_ret = delete_manage_audio(user_id, input.ulids)
+        delete_ret = delete_audios(user_id, input.ulids)
         if delete_ret.is_err:
             message = delete_ret.err_value.message
             match delete_ret.err_value:
@@ -287,7 +287,7 @@ class AudioAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        update_ret = update_manage_hires(user_id, ulid, input.price, hires)
+        update_ret = update_hires(user_id, ulid, input.price, hires)
         if update_ret.is_err:
             message = update_ret.err_value.message
             match update_ret.err_value:
@@ -317,7 +317,7 @@ class AudioAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        delete_ret = delete_manage_hires(user_id, ulid)
+        delete_ret = delete_hires(user_id, ulid)
         if delete_ret.is_err:
             message = delete_ret.err_value.message
             match delete_ret.err_value:

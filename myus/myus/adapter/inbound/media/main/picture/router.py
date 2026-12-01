@@ -2,7 +2,7 @@ from typing import assert_never
 from ninja import File, Form, Router
 from django.http import HttpRequest
 from myus.domain.media.common import MEDIA_PAGE_SIZE
-from myus.usecase.media.main.picture.core import get_manage_pictures, get_manage_picture, update_manage_picture, delete_manage_picture, create_picture, get_pictures, get_picture_url, get_picture_detail
+from myus.usecase.media.main.picture.core import get_pictures_me, get_picture_me, update_picture, delete_pictures, create_picture, get_pictures, get_picture_url, get_picture_detail
 from myus.usecase.media.main.picture.dto import PictureCreateDTO, PictureUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
@@ -37,7 +37,7 @@ class PictureAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        pictures_ret = get_manage_pictures(user_id, search, channel, limit, offset)
+        pictures_ret = get_pictures_me(user_id, search, channel, limit, offset)
         if pictures_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -57,7 +57,7 @@ class PictureAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        picture_ret = get_manage_picture(user_id, ulid)
+        picture_ret = get_picture_me(user_id, ulid)
         if picture_ret.is_err:
             message = picture_ret.err_value.message
             match picture_ret.err_value:
@@ -198,7 +198,7 @@ class PictureAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = PictureUpdateDTO(**input.model_dump())
-        update_ret = update_manage_picture(user_id, ulid, dto, new_images or [])
+        update_ret = update_picture(user_id, ulid, dto, new_images or [])
         if update_ret.is_err:
             message = update_ret.err_value.message
             match update_ret.err_value:
@@ -228,7 +228,7 @@ class PictureAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        delete_ret = delete_manage_picture(user_id, input.ulids)
+        delete_ret = delete_pictures(user_id, input.ulids)
         if delete_ret.is_err:
             message = delete_ret.err_value.message
             match delete_ret.err_value:

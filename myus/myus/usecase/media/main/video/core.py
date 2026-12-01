@@ -301,7 +301,7 @@ def get_video_detail(user_id: int | None, ulid: str, is_published: bool = True) 
 
 
 @Result.shield_exception()
-def get_manage_videos(user_id: int, search: str, channel_ulid: str = "", limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[VideoData], int], FatalError]:
+def get_videos_me(user_id: int, search: str, channel_ulid: str = "", limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[VideoData], int], FatalError]:
     repo = injector.get(VideoInterface)
     filter = FilterOption(search=search, owner_id=user_id, channel_ulid=channel_ulid)
     count_ret = repo.count(filter)
@@ -330,7 +330,7 @@ def get_manage_videos(user_id: int, search: str, channel_ulid: str = "", limit: 
 
 
 @Result.shield_exception()
-def get_manage_video(user_id: int, ulid: str) -> Result[VideoData, FindError]:
+def get_video_me(user_id: int, ulid: str) -> Result[VideoData, FindError]:
     repo = injector.get(VideoInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid, owner_id=user_id), SortOption(), PageOption())
     if ids_ret.is_err:
@@ -355,7 +355,7 @@ def get_manage_video(user_id: int, ulid: str) -> Result[VideoData, FindError]:
 
 
 @Result.shield_exception()
-def update_manage_video(user_id: int, ulid: str, input: VideoUpdateDTO, image: UploadedFile | None = None) -> Result[None, WriteError]:
+def update_video(user_id: int, ulid: str, input: VideoUpdateDTO, image: UploadedFile | None = None) -> Result[None, WriteError]:
     upload_ret = validate_uploads([(image, ImageUpload.VIDEO)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
@@ -424,7 +424,7 @@ def update_manage_video(user_id: int, ulid: str, input: VideoUpdateDTO, image: U
 
 
 @Result.shield_exception()
-def delete_manage_video(user_id: int, ulids: list[str]) -> Result[None, FindError]:
+def delete_videos(user_id: int, ulids: list[str]) -> Result[None, FindError]:
     repo = injector.get(VideoInterface)
     ids_ret = repo.get_ids(FilterOption(ulids=ulids, owner_id=user_id), SortOption(), PageOption(limit=len(ulids)))
     if ids_ret.is_err:
