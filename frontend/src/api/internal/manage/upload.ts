@@ -1,5 +1,5 @@
-import { apiStorageClient } from 'lib/axios/external'
 import { LARGE_UPLOAD_TIMEOUT_MS, apiClient } from 'lib/axios/internal'
+import { apiStorageClient } from 'lib/axios/storage'
 import { ApiOut, apiOut } from 'lib/error'
 import { VideoUploadCompleteIn, VideoUploadCreateIn, VideoUploadPartIn } from 'types/internal/media/input'
 import { VideoUploadOut, VideoUploadPartOut } from 'types/internal/media/output'
