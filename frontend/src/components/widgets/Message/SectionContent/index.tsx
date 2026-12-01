@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { HashtagOut } from 'types/internal/hashtag'
-import { ChatOut, ChatDetailOut, MediaSeries } from 'types/internal/media/output'
+import { ChatOut, ChatDetailOut, MediaSeriesOut } from 'types/internal/media/output'
 import { SubscribeOut } from 'types/internal/subscribe'
 import { MediaPath } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
@@ -25,7 +25,7 @@ import style from './SectionContent.module.scss'
 
 interface Props {
   detail: ChatDetailOut
-  series: MediaSeries<ChatOut>
+  series: MediaSeriesOut<ChatOut>
   subscriberCount: number
   isContent: boolean
   isContentExpand: boolean

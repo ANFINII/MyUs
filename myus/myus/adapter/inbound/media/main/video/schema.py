@@ -1,7 +1,7 @@
 from datetime import datetime
 from pydantic import BaseModel
 from myus.utils.enum.media import EncodeStatus
-from ..schema import MediaOut, MediaDetailOut
+from ..schema import MediaOut, MediaDetailOut, MediaSeriesOut
 from ...interaction.comment.schema import CommentOut
 from ....common.schema import Title
 
@@ -82,13 +82,7 @@ class VideoDetailOut(MediaDetailOut):
     comments: list[CommentOut]
 
 
-class VideoSeriesOut(BaseModel):
-    ulid: str
-    title: str
-    items: list[VideoOut]
-
-
 class VideoDetailsOut(BaseModel):
     detail: VideoDetailOut
     list: list[VideoOut]
-    series: VideoSeriesOut
+    series: MediaSeriesOut[VideoOut]

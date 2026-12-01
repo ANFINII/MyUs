@@ -1,6 +1,6 @@
 from datetime import datetime
 from pydantic import BaseModel
-from ..schema import MediaOut, MediaDetailOut
+from ..schema import MediaOut, MediaDetailOut, MediaSeriesOut
 from ...interaction.comment.schema import CommentOut
 from ....common.schema import Title
 from ....payment.schema import ProductOut
@@ -56,13 +56,7 @@ class BlogDetailOut(MediaDetailOut):
     product: ProductOut | None
 
 
-class BlogSeriesOut(BaseModel):
-    ulid: str
-    title: str
-    items: list[BlogOut]
-
-
 class BlogDetailsOut(BaseModel):
     detail: BlogDetailOut
     list: list[BlogOut]
-    series: BlogSeriesOut
+    series: MediaSeriesOut[BlogOut]

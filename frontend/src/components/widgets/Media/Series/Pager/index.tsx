@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { AudioOut, BlogOut, ComicOut, MediaSeries, PictureOut, VideoOut } from 'types/internal/media/output'
+import { AudioOut, BlogOut, ComicOut, MediaSeriesOut, PictureOut, VideoOut } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import Link from 'components/parts/Link'
@@ -8,7 +8,7 @@ import style from './Pager.module.scss'
 type MediaItem = VideoOut | AudioOut | BlogOut | ComicOut | PictureOut
 
 interface Props {
-  series: MediaSeries<MediaItem>
+  series: MediaSeriesOut<MediaItem>
   mediaPath: MediaPath
   ulid: string
   prevLabel: string

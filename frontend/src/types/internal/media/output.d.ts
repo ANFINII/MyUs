@@ -222,7 +222,7 @@ export interface ChatDetailOut extends MediaDetailOut {
   product?: ProductOut
 }
 
-export interface MediaSeries<T> {
+export interface MediaSeriesOut<T> {
   ulid: string
   title: string
   items: T[]
@@ -231,37 +231,37 @@ export interface MediaSeries<T> {
 export interface VideoDetailsOut {
   detail: VideoDetailOut
   list: VideoOut[]
-  series: MediaSeries<VideoOut>
+  series: MediaSeriesOut<VideoOut>
 }
 
 export interface AudioDetailsOut {
   detail: AudioDetailOut
   list: AudioOut[]
-  series: MediaSeries<AudioOut>
+  series: MediaSeriesOut<AudioOut>
 }
 
 export interface BlogDetailsOut {
   detail: BlogDetailOut
   list: BlogOut[]
-  series: MediaSeries<BlogOut>
+  series: MediaSeriesOut<BlogOut>
 }
 
 export interface ComicDetailsOut {
   detail: ComicDetailOut
   list: ComicOut[]
-  series: MediaSeries<ComicOut>
+  series: MediaSeriesOut<ComicOut>
 }
 
 export interface PictureDetailsOut {
   detail: PictureDetailOut
   list: PictureOut[]
-  series: MediaSeries<PictureOut>
+  series: MediaSeriesOut<PictureOut>
 }
 
 export interface ChatDetailsOut {
   detail: ChatDetailOut
   list: ChatOut[]
-  series: MediaSeries<ChatOut>
+  series: MediaSeriesOut<ChatOut>
 }
 
 export interface MediaCreateOut {

@@ -8,8 +8,8 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.media import MediaSort
 from .convert import convert_chats
-from .schema import ChatCreateIn, ChatListOut, ChatDetailOut, ChatSeriesOut, ChatDetailsOut, ChatUpdateIn, ChatOut
-from ..schema import MediaCreateOut, BulkDeleteIn
+from .schema import ChatCreateIn, ChatListOut, ChatDetailOut, ChatDetailsOut, ChatUpdateIn, ChatOut
+from ..schema import MediaCreateOut, BulkDeleteIn, MediaSeriesOut
 from ...interaction.message.convert import convert_messages
 from ...metadata.hashtag.convert import convert_hashtags
 from ....auth.router import auth_check
@@ -181,7 +181,7 @@ class ChatAPI:
                 mediaUser=convert_media_user(obj.mediaUser),
             ),
             list=convert_chats(objs),
-            series=ChatSeriesOut(ulid=obj.series.ulid, title=obj.series.title, items=convert_chats(series_objs)),
+            series=MediaSeriesOut(ulid=obj.series.ulid, title=obj.series.title, items=convert_chats(series_objs)),
         )
 
         return 200, data

@@ -43,3 +43,9 @@ class MediaDetailOut(BaseModel):
     channel: ChannelOut
     mediaUser: MediaUserOut
     hashtags: list[HashtagOut]
+
+
+class MediaSeriesOut[T](BaseModel):
+    ulid: str
+    title: str
+    items: list[T]

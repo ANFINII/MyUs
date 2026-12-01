@@ -8,8 +8,8 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.media import MediaSort
 from .convert import convert_comics
-from .schema import ComicCreateIn, ComicListOut, ComicDetailOut, ComicSeriesOut, ComicDetailsOut, ComicUpdateIn, ComicOut
-from ..schema import MediaCreateOut, BulkDeleteIn
+from .schema import ComicCreateIn, ComicListOut, ComicDetailOut, ComicDetailsOut, ComicUpdateIn, ComicOut
+from ..schema import MediaCreateOut, BulkDeleteIn, MediaSeriesOut
 from ...interaction.comment.convert import convert_comments
 from ...metadata.hashtag.convert import convert_hashtags
 from ....auth.router import auth_check
@@ -179,7 +179,7 @@ class ComicAPI:
                 mediaUser=convert_media_user(obj.mediaUser),
             ),
             list=convert_comics(objs),
-            series=ComicSeriesOut(ulid=obj.series.ulid, title=obj.series.title, items=convert_comics(series_objs)),
+            series=MediaSeriesOut(ulid=obj.series.ulid, title=obj.series.title, items=convert_comics(series_objs)),
         )
 
         return 200, data

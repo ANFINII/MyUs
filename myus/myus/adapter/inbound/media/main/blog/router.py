@@ -8,8 +8,8 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.media import MediaSort
 from .convert import convert_blogs
-from .schema import BlogCreateIn, BlogListOut, BlogDetailOut, BlogSeriesOut, BlogDetailsOut, BlogUpdateIn, BlogOut
-from ..schema import MediaCreateOut, BulkDeleteIn
+from .schema import BlogCreateIn, BlogListOut, BlogDetailOut, BlogDetailsOut, BlogUpdateIn, BlogOut
+from ..schema import MediaCreateOut, BulkDeleteIn, MediaSeriesOut
 from ...interaction.comment.convert import convert_comments
 from ...metadata.hashtag.convert import convert_hashtags
 from ....auth.router import auth_check
@@ -180,7 +180,7 @@ class BlogAPI:
                 mediaUser=convert_media_user(obj.mediaUser),
             ),
             list=convert_blogs(objs),
-            series=BlogSeriesOut(ulid=obj.series.ulid, title=obj.series.title, items=convert_blogs(series_objs)),
+            series=MediaSeriesOut(ulid=obj.series.ulid, title=obj.series.title, items=convert_blogs(series_objs)),
         )
 
         return 200, data
