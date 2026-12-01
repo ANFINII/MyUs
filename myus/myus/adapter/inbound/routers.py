@@ -15,10 +15,16 @@ from .media.collection.series.router import ManageSeriesAPI, SeriesAPI
 from .media.collection.watch_later.router import WatchLaterAPI
 from .media.interaction.comment.router import CommentAPI
 from .media.interaction.message.router import MessageAPI
+from .media.main.audio.router import AudioAPI
+from .media.main.blog.router import BlogAPI
+from .media.main.chat.router import ChatAPI
+from .media.main.comic.router import ComicAPI
+from .media.main.picture.router import PictureAPI
+from .media.main.video.router import VideoAPI
 from .media.metadata.category.router import CategoryAPI
 from .media.metadata.hashtag.router import HashtagAPI
 from .media.metadata.relation.router import RelationAPI
-from .media.router import HomeAPI, VideoAPI, AudioAPI, BlogAPI, ComicAPI, PictureAPI, ChatAPI, MediaViewAPI
+from .media.router import HomeAPI, MediaViewAPI
 from .payment.router import PaymentAPI
 from .setting.router import SettingProfileAPI, SettingMypageAPI, SettingCustomAPI, SettingNotificationAPI
 from .user.router import UserAPI

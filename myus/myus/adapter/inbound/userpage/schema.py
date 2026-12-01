@@ -1,7 +1,12 @@
 from datetime import datetime
 from pydantic import BaseModel
 from ..channel.schema import ChannelOut
-from ..media.schema import VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut
+from ..media.main.audio.schema import AudioOut
+from ..media.main.blog.schema import BlogOut
+from ..media.main.chat.schema import ChatOut
+from ..media.main.comic.schema import ComicOut
+from ..media.main.picture.schema import PictureOut
+from ..media.main.video.schema import VideoOut
 
 
 class UserpageOut(BaseModel):

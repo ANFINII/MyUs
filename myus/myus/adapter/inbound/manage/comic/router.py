@@ -8,8 +8,9 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from ...auth.router import auth_check
 from ...common.schema import ErrorOut, ErrorType, Limit, Offset, SuccessOut, UploadedFiles
-from ...media.convert import convert_comics
-from ...media.schema import BulkDeleteIn, ComicUpdateIn, ComicOut, ComicListOut
+from ...media.main.comic.convert import convert_comics
+from ...media.main.comic.schema import ComicUpdateIn, ComicOut, ComicListOut
+from ...media.main.schema import BulkDeleteIn
 from ...payment.convert import convert_product
 
 

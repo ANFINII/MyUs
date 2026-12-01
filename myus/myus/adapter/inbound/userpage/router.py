@@ -14,7 +14,12 @@ from ..advertise.schema import AdvertiseListOut
 from ..auth.router import auth_check
 from ..channel.schema import ChannelOut, ChannelOwnerOut
 from ..common.schema import ErrorOut, ErrorType
-from ..media.convert import convert_videos, convert_audios, convert_blogs, convert_comics, convert_pictures, convert_chats
+from ..media.main.audio.convert import convert_audios
+from ..media.main.blog.convert import convert_blogs
+from ..media.main.chat.convert import convert_chats
+from ..media.main.comic.convert import convert_comics
+from ..media.main.picture.convert import convert_pictures
+from ..media.main.video.convert import convert_videos
 
 
 class UserpageAPI:

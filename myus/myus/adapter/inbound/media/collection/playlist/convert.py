@@ -1,6 +1,6 @@
 from myus.usecase.media.collection.playlist.dto import PlaylistDetailDTO, PlaylistDTO
 from .schema import PlaylistDetailOut, PlaylistOut
-from ...convert import convert_audios
+from ...main.audio.convert import convert_audios
 from ....user.convert import convert_author
 
 

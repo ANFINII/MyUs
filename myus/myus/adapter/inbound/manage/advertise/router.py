@@ -10,7 +10,7 @@ from ...advertise.convert import convert_ads
 from ...advertise.schema import AdvertiseCreateIn, AdvertiseListOut, AdvertiseOut, AdvertiseUpdateIn
 from ...auth.router import auth_check
 from ...common.schema import ErrorOut, ErrorType, Limit, Offset, SuccessOut
-from ...media.schema import BulkDeleteIn, MediaCreateOut
+from ...media.main.schema import BulkDeleteIn, MediaCreateOut
 
 
 class ManageAdvertiseAPI:

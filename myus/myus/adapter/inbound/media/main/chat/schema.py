@@ -1,0 +1,65 @@
+from datetime import date, datetime
+from pydantic import BaseModel
+from ..schema import MediaOut, MediaDetailOut
+from ...interaction.message.schema import MessageOut
+from ....common.schema import Title
+from ....payment.schema import ProductOut
+
+
+class ChatCreateIn(BaseModel):
+    channel_ulid: str
+    category_ulid: str
+    is_limited: bool
+    is_published: bool
+    published_at: datetime
+    title: Title
+    content: str
+    ends_on: date | None
+
+
+class ChatUpdateIn(BaseModel):
+    category_ulid: str
+    title: Title
+    content: str
+    price: int
+    ends_on: date | None
+    sale_ends_on: date | None
+    is_limited: bool
+    is_published: bool
+    published_at: datetime
+
+
+class ChatOut(MediaOut):
+    thread_count: int
+    joined_count: int
+    ends_on: date | None
+    sale_ends_on: date | None
+    product: ProductOut | None
+
+
+class ChatListOut(BaseModel):
+    items: list[ChatOut]
+    total: int
+
+
+class ChatDetailOut(MediaDetailOut):
+    thread_count: int
+    joined_count: int
+    is_purchased: bool
+    ends_on: date | None
+    sale_ends_on: date | None
+    expires_at: datetime | None
+    messages: list[MessageOut]
+    product: ProductOut | None
+
+
+class ChatSeriesOut(BaseModel):
+    ulid: str
+    title: str
+    items: list[ChatOut]
+
+
+class ChatDetailsOut(BaseModel):
+    detail: ChatDetailOut
+    list: list[ChatOut]
+    series: ChatSeriesOut
