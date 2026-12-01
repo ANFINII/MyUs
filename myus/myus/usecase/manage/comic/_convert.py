@@ -8,7 +8,7 @@ from myus.utils.enum.notification import NotificationObjectType
 from myus.utils.enum.payment import ProductType
 from ...comment._convert import delete_comments_data
 from ...notification._convert import delete_notification_data
-from ...payment._convert import delete_products_data, save_product_data
+from ...payment.product._convert import delete_products_data, save_product_data
 from ...relation._convert import delete_media_relation_data
 from ...series._convert import delete_series_media_data
 

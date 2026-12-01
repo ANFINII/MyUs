@@ -14,8 +14,10 @@ from myus.db.models.media import Chat
 from myus.db.models.payment import PaymentEvent, PaymentLedgerEntry, PaymentPayout, PaymentTransaction, Product, Purchase, Subscription
 from myus.db.models.user import User, UserPlan
 from myus.domain.payment.event.data import AdvertisePaidContent, BalanceData, PaymentEventContent, PaymentEventData, PaymentFailedContent, PaymentPaidContent, PayoutContent, PurchasePaidContent, RefundContent
-from myus.usecase.payment._convert import PAYMENT_EVENT_MAX_ATTEMPTS
-from myus.usecase.payment.core import cancel_ad, export_ledger, process_payment_events, receive_payment_event, replay_payment_events, requeue_payment_events
+from myus.usecase.payment.event._convert import PAYMENT_EVENT_MAX_ATTEMPTS
+from myus.usecase.payment.advertise.core import cancel_ad
+from myus.usecase.payment.event.core import process_payment_events, receive_payment_event, replay_payment_events, requeue_payment_events
+from myus.usecase.payment.ledger.core import export_ledger
 from myus.utils.common.result import FatalError, Result, ValidationError
 from myus.utils.enum.advertise import AdType, AdStatus, AdFormat
 from myus.utils.enum.i18n import Currency, Region
@@ -587,7 +589,7 @@ def test_ad_cancel_refunds_unused_days(make_user: Callable[[str], User], fake_pa
     user = make_user("alice")
     advertise = make_ad(user)
     send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_a1", "evt_1", ad_paid(user, advertise.ulid))
-    monkeypatch.setattr("myus.usecase.payment.core.localdate", lambda: date(2026, 10, 2))
+    monkeypatch.setattr("myus.usecase.payment.advertise.core.localdate", lambda: date(2026, 10, 2))
 
     ret = cancel_ad(user.id, advertise.ulid)
 
@@ -603,7 +605,7 @@ def test_ad_cancel_after_three_days_is_rejected(make_user: Callable[[str], User]
     user = make_user("alice")
     advertise = make_ad(user)
     send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_a1", "evt_1", ad_paid(user, advertise.ulid))
-    monkeypatch.setattr("myus.usecase.payment.core.localdate", lambda: date(2026, 10, 4))
+    monkeypatch.setattr("myus.usecase.payment.advertise.core.localdate", lambda: date(2026, 10, 4))
 
     ret = cancel_ad(user.id, advertise.ulid)
 

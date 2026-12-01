@@ -6,8 +6,8 @@ from myus.db.models.payment import Subscription
 from myus.db.models.user import User
 from myus.domain.payment.provider.data import CancelFailedData
 from myus.usecase.auth.core import withdraw_user
-from myus.usecase.payment._convert import save_provider_subscription_data
-from myus.usecase.payment.core import cancel_subscription
+from myus.usecase.payment.subscription._convert import save_provider_subscription_data
+from myus.usecase.payment.subscription.core import cancel_subscription
 from myus.utils.enum.payment import CancelError, SubscriptionStatus
 from myus.utils.enum.user import PlanName
 from tests.conftest import PASSWORD

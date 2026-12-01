@@ -1,6 +1,6 @@
 import time
 from django.core.management.base import BaseCommand
-from myus.usecase.payment.core import process_payment_events
+from myus.usecase.payment.event.core import process_payment_events
 from myus.utils.common.logger import log
 
 
