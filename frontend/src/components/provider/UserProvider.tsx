@@ -1,7 +1,7 @@
 import { useState, createContext, useEffect, useCallback } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { UserOut } from 'types/internal/user'
-import { getUser } from 'api/internal/user'
+import { getUserMe } from 'api/internal/user'
 import { BarColor, PlayerColor } from 'utils/constants/enum'
 
 export interface UserContextValue {
@@ -30,7 +30,7 @@ export function UserProvider(props: Props): React.JSX.Element {
   }, [queryClient])
 
   const updateUser = useCallback(async () => {
-    const ret = await getUser()
+    const ret = await getUserMe()
     if (ret.isErr()) return setUser(initUser)
     setUser(ret.value)
   }, [])

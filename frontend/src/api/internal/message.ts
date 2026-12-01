@@ -14,7 +14,7 @@ export const getMessageLinks = async (ulids: string[]): Promise<ApiOut<MessageLi
   return await apiOut(apiClient('json').get(apiMessageLinks, { params: { ulids } }))
 }
 
-export const getReplies = async (ulid: string): Promise<ApiOut<MessageOut[]>> => {
+export const getMessageReplies = async (ulid: string): Promise<ApiOut<MessageOut[]>> => {
   return await apiOut(apiClient('json').get(apiMessage(ulid)))
 }
 

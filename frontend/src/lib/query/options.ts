@@ -8,7 +8,7 @@ import { getAdvertisesMe, getAdvertise, getGlobalAdvertises } from 'api/internal
 import { getAnalytics, getAnalyticsMedia } from 'api/internal/analytics'
 import { getPasswordResetVerify, getSignupVerify } from 'api/internal/auth'
 import { getCategories } from 'api/internal/category'
-import { getChannels, getSubscribeChannels } from 'api/internal/channel'
+import { getChannels, getChannelSubscribe } from 'api/internal/channel'
 import { getWatchLaterVideos } from 'api/internal/media/common'
 import { getVideoMe, getAudioMe, getBlogMe, getComicMe, getPictureMe, getChatMe, getVideo, getAudio, getBlog, getComic, getPicture, getChat } from 'api/internal/media/detail'
 import { getHome, getVideosMe, getAudiosMe, getBlogsMe, getComicsMe, getPicturesMe, getChatsMe, getVideos, getAudios, getBlogs, getComics, getPictures, getChats } from 'api/internal/media/list'
@@ -18,14 +18,14 @@ import { getPlaylistsMe, getPlaylists, getPlaylist } from 'api/internal/playlist
 import { getRelation, getRelationChildren } from 'api/internal/relation'
 import { getSeriesListMe, getSeriesMe, getSeriesList, getSeries } from 'api/internal/series'
 import { getSettingCustom, getSettingMypage, getSettingNotification, getSettingProfile } from 'api/internal/setting'
-import { getFollowees, getFollowers, getUser, getUserpage, getUserpageAdvertises, getUserpageMedia } from 'api/internal/user'
+import { getFollowees, getFollowers, getUserMe, getUserpage, getUserpageAdvertises, getUserpageMedia } from 'api/internal/user'
 import { AnalyticsPeriod } from 'utils/constants/enum'
 
-export const userQuery = () => queryOptions({ queryKey: queryKeys.user, queryFn: () => toQuery(getUser()), refetchOnMount: false })
+export const userQuery = () => queryOptions({ queryKey: queryKeys.user, queryFn: () => toQuery(getUserMe()), refetchOnMount: false })
 export const signupQuery = (token: string) => queryOptions({ queryKey: queryKeys.signupVerify(token), queryFn: () => toQuery(getSignupVerify(token)) })
 export const passwordResetQuery = (token: string) => queryOptions({ queryKey: queryKeys.passwordResetVerify(token), queryFn: () => toQuery(getPasswordResetVerify(token)) })
 export const channelsQuery = () => queryOptions({ queryKey: queryKeys.channels, queryFn: () => toQuery(getChannels()), refetchOnMount: false })
-export const subscribeChannelsQuery = () => queryOptions({ queryKey: queryKeys.subscribeChannels, queryFn: () => toQuery(getSubscribeChannels()), refetchOnMount: false })
+export const subscribeChannelsQuery = () => queryOptions({ queryKey: queryKeys.subscribeChannels, queryFn: () => toQuery(getChannelSubscribe()), refetchOnMount: false })
 export const watchLaterVideosQuery = () => queryOptions({ queryKey: queryKeys.watchLaterVideos, queryFn: () => toQuery(getWatchLaterVideos()), refetchOnMount: false })
 export const categoriesQuery = () => queryOptions({ queryKey: queryKeys.categories, queryFn: () => toQuery(getCategories()), refetchOnMount: false })
 

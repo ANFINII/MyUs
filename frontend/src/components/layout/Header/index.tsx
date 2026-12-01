@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import { toQuery } from 'lib/query/client'
 import { queryKeys } from 'lib/query/keys'
-import { getNotification } from 'api/internal/user'
+import { getNotifications } from 'api/internal/user'
 import cx from 'utils/functions/cx'
 import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
@@ -42,7 +42,7 @@ export default function Header(props: Props): React.JSX.Element {
 
   const notificationQuery = useQuery({
     queryKey: queryKeys.notification,
-    queryFn: () => toQuery(getNotification()),
+    queryFn: () => toQuery(getNotifications()),
     enabled: user.isActive,
     staleTime: NOTIFICATION_STALE_MS,
     refetchOnWindowFocus: true,

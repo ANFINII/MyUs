@@ -4,7 +4,7 @@ import { errorMessage } from 'lib/error'
 import { CategoryOut } from 'types/internal/category'
 import { ChannelOut } from 'types/internal/channel'
 import { ComicCreateIn, ImageItem } from 'types/internal/media/input'
-import { postComicCreate } from 'api/internal/media/create'
+import { postComic } from 'api/internal/media/create'
 import { FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeHour } from 'utils/functions/datetime'
@@ -75,7 +75,7 @@ export default function ComicCreate(props: Props): React.JSX.Element {
     const files = pages.flatMap((page) => (page.file ? [page.file] : []))
     if (!validate({ channelUlid, categoryUlid, title, content, image, pages: files })) return
     handleLoading(true)
-    const ret = await postComicCreate({ ...values, pages: files })
+    const ret = await postComic({ ...values, pages: files })
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)

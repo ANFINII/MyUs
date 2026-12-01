@@ -4,7 +4,7 @@ import { errorMessage } from 'lib/error'
 import { CategoryOut } from 'types/internal/category'
 import { ChannelOut } from 'types/internal/channel'
 import { AudioCreateIn } from 'types/internal/media/input'
-import { postAudioCreate } from 'api/internal/media/create'
+import { postAudio } from 'api/internal/media/create'
 import { FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeHour } from 'utils/functions/datetime'
@@ -74,7 +74,7 @@ export default function AudioCreate(props: Props): React.JSX.Element {
     const { channelUlid, categoryUlid, title, content, audio } = values
     if (!validate({ channelUlid, categoryUlid, title, content, audio })) return
     handleLoading(true)
-    const ret = await postAudioCreate(values)
+    const ret = await postAudio(values)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)

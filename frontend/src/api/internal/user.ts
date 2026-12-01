@@ -13,18 +13,18 @@ import {
   apiFollow,
   apiLikeComment,
   apiLikeMedia,
-  apiNotification,
-  apiSearchTag,
-  apiUser,
+  apiNotifications,
+  apiSearchTags,
+  apiUserMe,
   apiUserpage,
   apiUserpageView,
   apiUserpageMedia,
-  apiUserpageAdvertise,
+  apiUserpageAdvertises,
 } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
-export const getUser = async (): Promise<ApiOut<UserOut>> => {
-  return await apiOut(apiClient('json').get(apiUser))
+export const getUserMe = async (): Promise<ApiOut<UserOut>> => {
+  return await apiOut(apiClient('json').get(apiUserMe))
 }
 
 export const getUserpage = async (ulid: string): Promise<ApiOut<UserpageOut>> => {
@@ -40,15 +40,15 @@ export const getUserpageMedia = async (ulid: string, channelUlid: string, params
 }
 
 export const getUserpageAdvertises = async (ulid: string, params: SearchParams): Promise<ApiOut<AdvertiseListOut>> => {
-  return await apiOut(apiClient('json').get(apiUserpageAdvertise(ulid), { params }))
+  return await apiOut(apiClient('json').get(apiUserpageAdvertises(ulid), { params }))
 }
 
-export const getSearchTag = async (): Promise<ApiOut<SearchTagOut[]>> => {
-  return await apiOut(apiClient('json').get(apiSearchTag))
+export const getSearchTags = async (): Promise<ApiOut<SearchTagOut[]>> => {
+  return await apiOut(apiClient('json').get(apiSearchTags))
 }
 
-export const putSearchTag = async (tags: SearchTagIn[]): Promise<ApiOut<SuccessOut>> => {
-  return await apiOut(apiClient('json').put(apiSearchTag, camelSnake(tags)))
+export const putSearchTags = async (tags: SearchTagIn[]): Promise<ApiOut<SuccessOut>> => {
+  return await apiOut(apiClient('json').put(apiSearchTags, camelSnake(tags)))
 }
 
 export const getFollowees = async (params: SearchParams): Promise<ApiOut<FollowUserOut[]>> => {
@@ -71,14 +71,14 @@ export const postLikeComment = async (request: LikeCommentIn): Promise<ApiOut<Li
   return await apiOut(apiClient('json').post(apiLikeComment, camelSnake(request)))
 }
 
-export const getNotification = async (): Promise<ApiOut<NotificationOut>> => {
-  return await apiOut(apiClient('json').get(apiNotification))
+export const getNotifications = async (): Promise<ApiOut<NotificationOut>> => {
+  return await apiOut(apiClient('json').get(apiNotifications))
 }
 
 export const putNotification = async (ulid: string): Promise<ApiOut<SuccessOut>> => {
-  return await apiOut(apiClient('json').put(apiNotification, camelSnake({ ulid })))
+  return await apiOut(apiClient('json').put(apiNotifications, camelSnake({ ulid })))
 }
 
 export const deleteNotification = async (ulid: string): Promise<ApiOut<SuccessOut>> => {
-  return await apiOut(apiClient('json').delete(apiNotification, { data: camelSnake({ ulid }) }))
+  return await apiOut(apiClient('json').delete(apiNotifications, { data: camelSnake({ ulid }) }))
 }

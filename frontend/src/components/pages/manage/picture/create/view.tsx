@@ -4,7 +4,7 @@ import { errorMessage } from 'lib/error'
 import { CategoryOut } from 'types/internal/category'
 import { ChannelOut } from 'types/internal/channel'
 import { ImageItem, PictureCreateIn } from 'types/internal/media/input'
-import { postPictureCreate } from 'api/internal/media/create'
+import { postPicture } from 'api/internal/media/create'
 import { FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeHour } from 'utils/functions/datetime'
@@ -60,7 +60,7 @@ export default function PictureCreate(props: Props): React.JSX.Element {
     const files = images.flatMap((image) => (image.file ? [image.file] : []))
     if (!validate({ channelUlid, categoryUlid, title, content, images: files })) return
     handleLoading(true)
-    const ret = await postPictureCreate({ ...values, images: files })
+    const ret = await postPicture({ ...values, images: files })
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)

@@ -4,7 +4,7 @@ import { errorMessage } from 'lib/error'
 import { CategoryOut } from 'types/internal/category'
 import { ChannelOut } from 'types/internal/channel'
 import { ChatCreateIn } from 'types/internal/media/input'
-import { postChatCreate } from 'api/internal/media/create'
+import { postChat } from 'api/internal/media/create'
 import { FetchError } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { datetimeHour } from 'utils/functions/datetime'
@@ -58,7 +58,7 @@ export default function ChatCreate(props: Props): React.JSX.Element {
     const { channelUlid, categoryUlid, title, content } = values
     if (!validate({ channelUlid, categoryUlid, title, content })) return
     handleLoading(true)
-    const ret = await postChatCreate(values)
+    const ret = await postChat(values)
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
