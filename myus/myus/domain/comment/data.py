@@ -7,10 +7,10 @@ class CommentData:
     id: int
     ulid: str
     author_id: int
-    parent_id: int | None
     type_no: int
     type_name: str
     object_id: int
+    parent_id: int | None
     text: str
     like_count: int
     deleted_at: datetime | None
