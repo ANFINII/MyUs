@@ -173,7 +173,7 @@ NG ワードを含まない、同じものがまだない、のように DB を�
 
 - 境の値：`domain/payment/product/validation.py` の `standard_price_max`。`price_range` は Premium 以上で付けられる全体の範囲を返す
 - プランの項目：`domain/payment/plan.py` の `Plan.is_high_price`
-- 確かめる所：`usecase/media/blog/core.py` の `create_blog`、`usecase/manage/blog/core.py` の `update_manage_blog`、`usecase/manage/chat/core.py` の `update_manage_chat`
+- 確かめる所：`usecase/media/main/blog/core.py` の `create_blog`、`usecase/manage/blog/core.py` の `update_manage_blog`、`usecase/manage/chat/core.py` の `update_manage_chat`
 
 ### Data を作るときに確かめない
 

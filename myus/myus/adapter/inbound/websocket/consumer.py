@@ -3,7 +3,7 @@ from asgiref.sync import async_to_sync
 from channels.generic.websocket import WebsocketConsumer
 from django.urls import path
 from myus.usecase.auth.core import verify_token
-from myus.usecase.media.chat.core import is_joinable_chat
+from myus.usecase.media.main.chat.core import is_joinable_chat
 from myus.utils.common.logger import log
 
 

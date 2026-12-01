@@ -1,13 +1,12 @@
 from dataclasses import dataclass
-from datetime import datetime
-from myus.domain.media.audio.data import HiresData
+from datetime import date, datetime
 from myus.domain.payment.product.data import ProductData
-from ..dto import MediaDetailDTO
-from ..interaction.comment.dto import CommentDTO
+from ...dto import MediaDetailDTO
+from ...interaction.message.dto import MessageDTO
 
 
 @dataclass(frozen=True, slots=True)
-class AudioCreateDTO:
+class ChatCreateDTO:
     channel_ulid: str
     category_ulid: str
     is_limited: bool
@@ -15,27 +14,29 @@ class AudioCreateDTO:
     published_at: datetime
     title: str
     content: str
-    lyric: str
+    ends_on: date | None
 
 
 @dataclass(frozen=True, slots=True)
-class AudioUpdateDTO:
+class ChatUpdateDTO:
     category_ulid: str
     title: str
     content: str
-    lyric: str
+    price: int
+    ends_on: date | None
+    sale_ends_on: date | None
     is_limited: bool
     is_published: bool
     published_at: datetime
 
 
 @dataclass(frozen=True, slots=True)
-class AudioDetailDTO(MediaDetailDTO):
-    lyric: str
-    image: str
-    audio: str
-    gain: float
+class ChatDetailDTO(MediaDetailDTO):
+    thread_count: int
+    joined_count: int
     is_purchased: bool
-    comments: list[CommentDTO]
-    hires: HiresData | None
+    ends_on: date | None
+    sale_ends_on: date | None
+    expires_at: datetime | None
+    messages: list[MessageDTO]
     product: ProductData | None

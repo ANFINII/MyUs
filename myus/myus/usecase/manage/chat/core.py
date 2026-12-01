@@ -15,7 +15,7 @@ from myus.utils.enum.notification import NotificationObjectType, NotificationTyp
 from myus.utils.enum.payment import ProductType
 from myus.utils.functions.transaction import atomic_result
 from .convert import save_chat_data, delete_chat_data
-from ...media.chat.dto import ChatUpdateDTO
+from ...media.main.chat.dto import ChatUpdateDTO
 from ...media.metadata.category.convert import get_category_data
 from ...notification.convert import create_notification_data, create_publish_notification_data
 from ...payment.product.convert import get_product_data, get_product_purchase_ids_data, get_purchase_ids_data

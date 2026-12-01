@@ -1,12 +1,13 @@
 from dataclasses import dataclass
 from datetime import datetime
+from myus.domain.media.audio.data import HiresData
 from myus.domain.payment.product.data import ProductData
-from ..dto import MediaDetailDTO
-from ..interaction.comment.dto import CommentDTO
+from ...dto import MediaDetailDTO
+from ...interaction.comment.dto import CommentDTO
 
 
 @dataclass(frozen=True, slots=True)
-class ComicCreateDTO:
+class AudioCreateDTO:
     channel_ulid: str
     category_ulid: str
     is_limited: bool
@@ -14,26 +15,27 @@ class ComicCreateDTO:
     published_at: datetime
     title: str
     content: str
+    lyric: str
 
 
 @dataclass(frozen=True, slots=True)
-class ComicUpdateDTO:
+class AudioUpdateDTO:
     category_ulid: str
     title: str
     content: str
-    price: int
+    lyric: str
     is_limited: bool
     is_published: bool
     published_at: datetime
-    pages: list[str]
-    free_pages: int
 
 
 @dataclass(frozen=True, slots=True)
-class ComicDetailDTO(MediaDetailDTO):
+class AudioDetailDTO(MediaDetailDTO):
+    lyric: str
     image: str
-    page_count: int
+    audio: str
+    gain: float
     is_purchased: bool
-    pages: list[str]
     comments: list[CommentDTO]
+    hires: HiresData | None
     product: ProductData | None

@@ -10,13 +10,13 @@ from myus.utils.functions.common import create_url
 from myus.utils.functions.transaction import atomic_result
 from .convert import save_userpage_read_data
 from ..advertise.convert import is_active
-from ..media.audio.core import get_audios
-from ..media.blog.core import get_blogs
-from ..media.chat.core import get_chats
-from ..media.comic.core import get_comics
 from ..media.dto import HomeDTO
-from ..media.picture.core import get_pictures
-from ..media.video.core import get_videos
+from ..media.main.audio.core import get_audios
+from ..media.main.blog.core import get_blogs
+from ..media.main.chat.core import get_chats
+from ..media.main.comic.core import get_comics
+from ..media.main.picture.core import get_pictures
+from ..media.main.video.core import get_videos
 from ..user.core import get_user_data
 
 

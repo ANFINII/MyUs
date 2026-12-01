@@ -9,13 +9,13 @@ from myus.utils.enum.notification import NotificationObjectType, NotificationTyp
 from myus.utils.functions.transaction import atomic_result
 from .convert import get_children_ids_data, get_paid_chat_ids_data, get_parents_data, get_relation_media_data, get_relations_data, save_relation_data
 from .dto import RelationDTO, RelationChildrenDTO, RelationItemDTO, RelationParentDTO
-from ...audio.core import get_audios
-from ...blog.core import get_blogs
-from ...chat.core import get_chats
-from ...comic.core import get_comics
 from ...dto import HomeDTO
-from ...picture.core import get_pictures
-from ...video.core import get_videos
+from ...main.audio.core import get_audios
+from ...main.blog.core import get_blogs
+from ...main.chat.core import get_chats
+from ...main.comic.core import get_comics
+from ...main.picture.core import get_pictures
+from ...main.video.core import get_videos
 from ....notification.convert import create_notification_data
 
 

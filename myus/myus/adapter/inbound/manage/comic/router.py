@@ -3,7 +3,7 @@ from ninja import File, Form, Router, UploadedFile
 from django.http import HttpRequest
 from myus.domain.media.common import MEDIA_PAGE_SIZE
 from myus.usecase.manage.comic.core import get_manage_comics, get_manage_comic, update_manage_comic, delete_manage_comic
-from myus.usecase.media.comic.dto import ComicUpdateDTO
+from myus.usecase.media.main.comic.dto import ComicUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from ...auth.router import auth_check
