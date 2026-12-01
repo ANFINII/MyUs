@@ -14,8 +14,6 @@ import {
   apiLikeComment,
   apiLikeMedia,
   apiNotification,
-  apiNotificationConfirmed,
-  apiNotificationDeleted,
   apiSearchTag,
   apiUser,
   apiUserpage,
@@ -77,10 +75,10 @@ export const getNotification = async (): Promise<ApiOut<NotificationOut>> => {
   return await apiOut(apiClient('json').get(apiNotification))
 }
 
-export const postNotificationConfirmed = async (ulid: string): Promise<ApiOut<SuccessOut>> => {
-  return await apiOut(apiClient('json').post(apiNotificationConfirmed, camelSnake({ ulid })))
+export const putNotification = async (ulid: string): Promise<ApiOut<SuccessOut>> => {
+  return await apiOut(apiClient('json').put(apiNotification, camelSnake({ ulid })))
 }
 
-export const postNotificationDeleted = async (ulid: string): Promise<ApiOut<SuccessOut>> => {
-  return await apiOut(apiClient('json').post(apiNotificationDeleted, camelSnake({ ulid })))
+export const deleteNotification = async (ulid: string): Promise<ApiOut<SuccessOut>> => {
+  return await apiOut(apiClient('json').delete(apiNotification, { data: camelSnake({ ulid }) }))
 }
