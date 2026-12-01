@@ -10,20 +10,24 @@ export const postMessage = async (request: MessageCreateIn): Promise<ApiOut<Mess
   return await apiOut(apiClient('json').post(apiMessages, camelSnake({ ...request, poll: request.poll ? { ...request.poll, endsAt: request.poll.endsAt ?? null } : null })))
 }
 
-export const getMessageLinks = async (ulids: string[]): Promise<ApiOut<MessageLinkOut[]>> => {
-  return await apiOut(apiClient('json').get(apiMessageLinks, { params: { ulids } }))
-}
-
-export const getMessageReplies = async (ulid: string): Promise<ApiOut<MessageOut[]>> => {
-  return await apiOut(apiClient('json').get(apiMessage(ulid)))
-}
-
 export const putMessage = async (ulid: string, request: MessageUpdateIn): Promise<ApiOut<void>> => {
   return await apiOut(apiClient('json').put(apiMessage(ulid), camelSnake(request)))
 }
 
 export const deleteMessage = async (ulid: string): Promise<ApiOut<void>> => {
   return await apiOut(apiClient('json').delete(apiMessage(ulid)))
+}
+
+export const getMessageLinks = async (ulids: string[]): Promise<ApiOut<MessageLinkOut[]>> => {
+  return await apiOut(apiClient('json').get(apiMessageLinks, { params: { ulids } }))
+}
+
+export const postMessageAi = async (request: MessageAiIn): Promise<ApiOut<MessageAiOut>> => {
+  return await apiOut(apiClient('json', AI_TIMEOUT_MS).post(apiMessageAi, camelSnake(request)))
+}
+
+export const getMessageReplies = async (ulid: string): Promise<ApiOut<MessageOut[]>> => {
+  return await apiOut(apiClient('json').get(apiMessage(ulid)))
 }
 
 export const postMessageReaction = async (ulid: string, request: MessageReactionIn): Promise<ApiOut<MessageReactionOut>> => {
@@ -36,8 +40,4 @@ export const postMessagePollVote = async (ulid: string, request: MessagePollVote
 
 export const putMessagePollClose = async (ulid: string): Promise<ApiOut<MessagePollOut>> => {
   return await apiOut(apiClient('json').put(apiMessagePollClose(ulid)))
-}
-
-export const postMessageAi = async (request: MessageAiIn): Promise<ApiOut<MessageAiOut>> => {
-  return await apiOut(apiClient('json', AI_TIMEOUT_MS).post(apiMessageAi, camelSnake(request)))
 }

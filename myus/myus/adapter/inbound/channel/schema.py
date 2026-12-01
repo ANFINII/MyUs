@@ -23,6 +23,9 @@ class ChannelOut(BaseModel):
     owner: ChannelOwnerOut
 
 
+ChannelsOut = list[ChannelOut]
+
+
 class ChannelCreateOut(BaseModel):
     ulid: str
 
