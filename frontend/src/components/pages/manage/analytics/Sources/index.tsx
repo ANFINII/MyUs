@@ -19,7 +19,7 @@ export default function AnalyticsSources(props: Props): React.JSX.Element {
   return (
     <section className={style.section}>
       <h2 className={style.section_title}>{t('manage.analytics.sources')}</h2>
-      {sources.length === 0 && <p className={style.note}>{t('manage.analytics.sourceEmpty')}</p>}
+      {sources.length === 0 && <p className={style.note}>{t('manage.analytics.empty')}</p>}
       <div className={style.sources}>
         {sources.map((s) => (
           <div key={s.source} className={style.source}>

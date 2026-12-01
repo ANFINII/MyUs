@@ -60,6 +60,7 @@ export interface AnalyticsMediaOut {
   countedTo: Date
   series: AnalyticsSeriesOut[]
   sources: AnalyticsSourceCount[]
+  retention: number[]
 }
 
 export interface AnalyticsCard {
