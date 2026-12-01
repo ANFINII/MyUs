@@ -47,15 +47,15 @@ def export_ledger(start: datetime, end: datetime) -> Result[list[LedgerRowDTO], 
         transaction = transaction_map[entry.transaction_id]
         payout = payout_map.get(entry.payout_id)
         rows.append(LedgerRowDTO(
-            occurred_at=entry.occurred_at,
+            transaction_external_id=transaction.external_id,
+            payout_external_id=payout.external_id if payout is not None else "",
             provider=customer_map[transaction.payment_customer_id].provider,
             entry_type=entry.entry_type,
             amount=entry.amount,
             tax_amount=entry.tax_amount,
             currency=transaction.currency,
-            transaction_external_id=transaction.external_id,
             receipt_number=transaction.receipt_number,
-            payout_external_id=payout.external_id if payout is not None else "",
+            occurred_at=entry.occurred_at,
             payout_arrives_at=payout.arrives_at if payout is not None else None,
         ))
 

@@ -59,7 +59,7 @@ def like_media(user_id: int, media_type: MediaType, ulid: str) -> Result[LikeDTO
     if count_ret.is_err:
         return Result.err(count_ret.err_value)
 
-    return Result.ok(LikeDTO(is_like=is_like, like_count=like_count))
+    return Result.ok(LikeDTO(like_count=like_count, is_like=is_like))
 
 
 @Result.shield_exception()
@@ -94,4 +94,4 @@ def like_comment(user_id: int, ulid: str) -> Result[LikeDTO, FindError]:
         if delete_ret.is_err:
             return Result.err(delete_ret.err_value)
 
-    return Result.ok(LikeDTO(is_like=is_like, like_count=like_count))
+    return Result.ok(LikeDTO(like_count=like_count, is_like=is_like))

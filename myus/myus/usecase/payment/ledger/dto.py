@@ -6,13 +6,13 @@ from myus.utils.enum.payment import LedgerEntryType, PaymentProvider
 
 @dataclass(frozen=True, slots=True)
 class LedgerRowDTO:
-    occurred_at: datetime
+    transaction_external_id: str
+    payout_external_id: str
     provider: PaymentProvider
     entry_type: LedgerEntryType
     amount: int
     tax_amount: int
     currency: Currency
-    transaction_external_id: str
     receipt_number: str
-    payout_external_id: str
+    occurred_at: datetime
     payout_arrives_at: datetime | None

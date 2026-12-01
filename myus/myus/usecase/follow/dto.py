@@ -13,5 +13,5 @@ class FollowUserDTO:
 
 @dataclass(frozen=True, slots=True)
 class FollowDTO:
-    is_follow: bool
     follower_count: int
+    is_follow: bool

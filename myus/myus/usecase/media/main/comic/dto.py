@@ -9,11 +9,11 @@ from ...interaction.comment.dto import CommentDTO
 class ComicCreateDTO:
     channel_ulid: str
     category_ulid: str
+    title: str
+    content: str
     is_limited: bool
     is_published: bool
     published_at: datetime
-    title: str
-    content: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -22,11 +22,11 @@ class ComicUpdateDTO:
     title: str
     content: str
     price: int
+    free_pages: int
     is_limited: bool
     is_published: bool
     published_at: datetime
     pages: list[str]
-    free_pages: int
 
 
 @dataclass(frozen=True, slots=True)

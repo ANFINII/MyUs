@@ -136,8 +136,8 @@ def get_media_analytics(user_id: int, media_type: MediaType, ulid: str, period: 
         retention[row.position] += row.count
 
     return Result.ok(AnalyticsMediaDTO(
-        ulid=media.ulid,
         media_type=media_type,
+        ulid=media.ulid,
         title=media.title,
         image=create_url(media_image(media)),
         view_count=media.view_count,

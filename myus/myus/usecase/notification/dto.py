@@ -4,21 +4,21 @@ from myus.domain.notification.data import NotificationContentData
 
 @dataclass(frozen=True, slots=True)
 class NotificationUserDTO:
-    avatar: str
     ulid: str
+    avatar: str
     nickname: str
 
 
 @dataclass(frozen=True, slots=True)
 class NotificationItemDTO:
     ulid: str
-    sender: NotificationUserDTO
-    receiver: NotificationUserDTO | None
     type_no: int
     type_name: str
     object_type: str
-    content_object: NotificationContentData
     is_confirmed: bool
+    sender: NotificationUserDTO
+    content_object: NotificationContentData
+    receiver: NotificationUserDTO | None
 
 
 @dataclass(frozen=True, slots=True)

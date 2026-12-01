@@ -45,8 +45,8 @@ def get_notification_user_map_data(user_ids: list[int]) -> Result[dict[int, Noti
     users = ret.ok_value
     return Result.ok({
         user.user.id: NotificationUserDTO(
-            avatar=create_url(user.user.avatar),
             ulid=user.user.ulid,
+            avatar=create_url(user.user.avatar),
             nickname=user.user.nickname,
         )
         for user in users

@@ -9,11 +9,11 @@ from ...interaction.message.dto import MessageDTO
 class ChatCreateDTO:
     channel_ulid: str
     category_ulid: str
+    title: str
+    content: str
     is_limited: bool
     is_published: bool
     published_at: datetime
-    title: str
-    content: str
     ends_on: date | None
 
 

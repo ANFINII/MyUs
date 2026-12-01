@@ -10,12 +10,12 @@ from ...interaction.comment.dto import CommentDTO
 class AudioCreateDTO:
     channel_ulid: str
     category_ulid: str
-    is_limited: bool
-    is_published: bool
-    published_at: datetime
     title: str
     content: str
     lyric: str
+    is_limited: bool
+    is_published: bool
+    published_at: datetime
 
 
 @dataclass(frozen=True, slots=True)

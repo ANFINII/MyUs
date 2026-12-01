@@ -34,11 +34,11 @@ def get_author_map_data(ids: list[int]) -> Result[dict[int, AuthorDTO], FatalErr
         return Result.err(ret.err_value)
 
     authors = ret.ok_value
-    author_map = {id: AuthorDTO(avatar="", ulid="", nickname="", follower_count=0) for id in ids}
+    author_map = {id: AuthorDTO(ulid="", avatar="", nickname="", follower_count=0) for id in ids}
     for author in authors:
         author_map[author.user.id] = AuthorDTO(
-            avatar=create_url(author.user.avatar),
             ulid=author.user.ulid,
+            avatar=create_url(author.user.avatar),
             nickname=author.user.nickname,
             follower_count=author.mypage.follower_count,
         )

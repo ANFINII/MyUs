@@ -63,4 +63,4 @@ def upsert_subscribe(user_id: int, channel_ulid: str, is_subscribe: bool) -> Res
         return Result.err(save_ret.err_value)
 
     subscriber_count = save_ret.ok_value
-    return Result.ok(SubscribeDTO(is_subscribe=is_subscribe, subscriber_count=subscriber_count))
+    return Result.ok(SubscribeDTO(subscriber_count=subscriber_count, is_subscribe=is_subscribe))

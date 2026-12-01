@@ -41,10 +41,10 @@ def get_seller(user_id: int) -> Result[PaymentSellerDTO, FindError]:
 
     seller = seller_ret.ok_value
     if seller is None:
-        return Result.ok(PaymentSellerDTO(is_available=is_available, is_registered=False, is_enabled=False, currency=currency))
+        return Result.ok(PaymentSellerDTO(currency=currency, is_available=is_available, is_registered=False, is_enabled=False))
 
     if seller.is_enabled:
-        return Result.ok(PaymentSellerDTO(is_available=is_available, is_registered=True, is_enabled=True, currency=currency))
+        return Result.ok(PaymentSellerDTO(currency=currency, is_available=is_available, is_registered=True, is_enabled=True))
 
     repo = get_payment_repository(seller.provider)
     status_ret = repo.get_seller(seller.external_id)
@@ -58,10 +58,10 @@ def get_seller(user_id: int) -> Result[PaymentSellerDTO, FindError]:
                 save_ret = save_payment_seller_data(replace(seller, is_enabled=is_enabled))
                 if save_ret.is_err:
                     return Result.err(save_ret.err_value)
-            return Result.ok(PaymentSellerDTO(is_available=is_available, is_registered=True, is_enabled=is_enabled, currency=currency))
+            return Result.ok(PaymentSellerDTO(currency=currency, is_available=is_available, is_registered=True, is_enabled=is_enabled))
         case SellerStatusFailedData(error=error, message=message):
             log.warning("seller status failed", user_id=user_id, error=error.value, message=message)
-            return Result.ok(PaymentSellerDTO(is_available=is_available, is_registered=True, is_enabled=seller.is_enabled, currency=currency))
+            return Result.ok(PaymentSellerDTO(currency=currency, is_available=is_available, is_registered=True, is_enabled=seller.is_enabled))
         case _:
             assert_never(status)
 

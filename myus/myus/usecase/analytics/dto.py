@@ -48,8 +48,8 @@ class AnalyticsDTO:
 
 @dataclass(frozen=True, slots=True)
 class AnalyticsMediaDTO:
-    ulid: str
     media_type: MediaType
+    ulid: str
     title: str
     image: str
     view_count: int
