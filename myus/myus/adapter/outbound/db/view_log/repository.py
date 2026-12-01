@@ -21,7 +21,7 @@ class ViewLogRepository(ViewLogInterface):
         if filter.media_type is not None:
             q_list.append(Q(media_type=filter.media_type.value))
         if filter.created_from is not None:
-            q_list.append(Q(created__gte=filter.created_from))
+            q_list.append(Q(created_at__gte=filter.created_from))
 
         field_name = sort.sort_type.name.lower()
         order_by_key = field_name if sort.is_asc else f"-{field_name}"
