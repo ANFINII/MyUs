@@ -32,7 +32,7 @@ interface Props {
 
 export default function ManageAdvertises(props: Props): React.JSX.Element {
   const { data, page } = props
-  const { items, total } = data
+  const { total, items } = data
 
   const router = useRouter()
   const queryClient = useQueryClient()

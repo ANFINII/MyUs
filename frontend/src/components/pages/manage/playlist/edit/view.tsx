@@ -32,7 +32,7 @@ interface Props {
 
 export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
   const { data } = props
-  const { ulid, title, description, thumbnailUlid, isPublished, audios } = data
+  const { ulid, thumbnailUlid, title, description, isPublished, audios } = data
 
   const router = useRouter()
   const queryClient = useQueryClient()
@@ -60,7 +60,7 @@ export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
   const handleSave = async () => {
     handleLoading(true)
     const thumbnail = editAudios.some((m) => m.ulid === editThumbnail) ? editThumbnail : ''
-    const ret = await putPlaylist(ulid, { title: editTitle, description: editDescription, thumbnailUlid: thumbnail, isPublished: editIsPublished, audioUlids: editAudios.map((m) => m.ulid) })
+    const ret = await putPlaylist(ulid, { thumbnailUlid: thumbnail, title: editTitle, description: editDescription, isPublished: editIsPublished, audioUlids: editAudios.map((m) => m.ulid) })
     handleLoading(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Put), true)
     await queryClient.invalidateQueries({ queryKey: queryKeys.mediaPlaylists })

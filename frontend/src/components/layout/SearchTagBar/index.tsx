@@ -76,7 +76,7 @@ export default function SearchTagBar(): React.JSX.Element {
     if (name === '') return
     const isDuplicate = editTags.some((tag) => tag.name === name)
     if (isDuplicate) return
-    setEditTags([...editTags, { sequence: editTags.length + 1, name }])
+    setEditTags([...editTags, { name, sequence: editTags.length + 1 }])
     setInputTag('')
   }
 

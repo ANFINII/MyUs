@@ -14,7 +14,7 @@ interface Props {
 
 export default function AdvertiseVideo(props: Props): React.JSX.Element {
   const { item, onEnd } = props
-  const { ulid, url, title, image, video } = item
+  const { ulid, title, url, image, video } = item
 
   const { t } = useTranslation()
   const [remain, setRemain] = useState<number>(SKIP_SECONDS)

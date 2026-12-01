@@ -22,7 +22,7 @@ interface Props {
 
 export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
   const { item, name, label, isOpen, isAutoPlay, onToggle } = props
-  const { ulid, url, title, image, video } = item
+  const { ulid, title, url, image, video } = item
 
   const { t } = useTranslation()
 

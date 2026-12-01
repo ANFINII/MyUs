@@ -47,7 +47,7 @@ export default function CommentContent(props: Props): React.JSX.Element {
     const typeName = commentTypeNameEnum(pathMediaName(router.pathname))
     const objectUlid = String(router.query.ulid ?? '')
     const parentUlid = ulid
-    const request: CommentCreateIn = { text, typeName, objectUlid, parentUlid }
+    const request: CommentCreateIn = { typeName, objectUlid, parentUlid, text }
     const ret = await postComment(request)
     if (ret.isErr()) {
       handleLoading(false)

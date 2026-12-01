@@ -56,7 +56,7 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
   }
 
   const handleClick = (notification: NotificationItemOut) => async () => {
-    const { ulid, contentObject, sender, isConfirmed } = notification
+    const { ulid, isConfirmed, sender, contentObject } = notification
     const { mediaType, mediaUlid, threadUlid } = contentObject
     if (!mediaType) handleRouter(`/userpage/${sender.ulid}`)
     else if (threadUlid) handleRouter(`/media/${mediaPathMap[mediaType]}/${mediaUlid}/thread/${threadUlid}`)
@@ -91,7 +91,7 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
       <ul>
         <NavItem label={t('setting.notification.title')} icon={<IconBell size="1.5em" />} className={style.item} onClick={() => handleRouter('/setting/notification')} />
         {notifications?.items?.map((notification) => {
-          const { ulid, typeName, sender, contentObject, isConfirmed } = notification
+          const { ulid, typeName, isConfirmed, sender, contentObject } = notification
           const { avatar, nickname } = sender
           const { title, text, viewCount } = contentObject
           return (

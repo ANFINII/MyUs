@@ -92,7 +92,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   }
 
   const handleForm = async () => {
-    const { title, url, content, image, endsOn } = values
+    const { title, url, content, endsOn, image } = values
     if (!validate(isAll ? { title, url, content, image } : { title, url, content, image, endsOn })) return
     if (isVideoLong) {
       handleToast('error.adVideoTooLong', true)

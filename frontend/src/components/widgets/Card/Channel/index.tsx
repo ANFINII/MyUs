@@ -8,7 +8,7 @@ interface Props {
 
 export default function ChannelCard(props: Props): React.JSX.Element {
   const { item } = props
-  const { ulid, owner, avatar, name, description, subscriberCount } = item
+  const { ulid, avatar, name, description, subscriberCount, owner } = item
 
   const { t } = useTranslation()
 
