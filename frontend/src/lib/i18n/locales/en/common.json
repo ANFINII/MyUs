@@ -714,7 +714,7 @@
       "userpage": "User page",
       "banner": "Banner image",
       "email": "Email address",
-      "followees": "Following",
+      "followees": "Followee",
       "followers": "Followers",
       "plan": "Plan",
       "bio": "Bio",
@@ -891,7 +891,7 @@
   "count": {
     "subscribers": "Subscribers",
     "followers": "Followers: {{count}}",
-    "followees": "Following: {{count}}",
+    "followees": "Followee: {{count}}",
     "subscriberCount": "Subscribers: {{count}}"
   },
   "subscribe": {
@@ -923,7 +923,7 @@
   "follow": {
     "followed": "Following",
     "follow": "Follow",
-    "followee": "Following"
+    "followee": "Followee"
   },
   "share": {
     "button": "Share",
@@ -1363,7 +1363,7 @@
         "content": "Check and change your information in one place. Build up your user page and grow your followers."
       },
       "follow": {
-        "label": "Following",
+        "label": "Followee",
         "content": "See the people you follow and your followers."
       },
       "searchTag": {
@@ -1805,7 +1805,7 @@
     },
     "followee": {
       "follower": "Followers",
-      "count": "Following: {{count}}"
+      "count": "Followee: {{count}}"
     },
     "follower": {
       "count": "Followers: {{count}}"
