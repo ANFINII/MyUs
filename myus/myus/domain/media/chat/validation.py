@@ -1,3 +1,4 @@
+from datetime import date
 from myus.utils.common.result import Result, ValidationError
 from .data import ChatData
 from ..common import MEDIA_TITLE_MAX
@@ -11,3 +12,7 @@ def validate(obj: ChatData) -> Result[None, ValidationError]:
         return Result.err(ValidationError("error.salePeriodAfterPeriod"))
 
     return Result.ok(None)
+
+
+def is_chat_ended(obj: ChatData, today: date) -> bool:
+    return obj.ends_on is not None and obj.ends_on < today
