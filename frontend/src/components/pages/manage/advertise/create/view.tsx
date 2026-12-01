@@ -44,7 +44,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
   const [format, setFormat] = useState<AdFormat>(AdFormat.Image)
   const [duration, setDuration] = useState<number>(0)
   const [estimate, setEstimate] = useState<AdvertisePriceOut>(price)
-  const [values, setValues] = useState<AdvertiseCreateIn>({ title: '', url: '', content: '', isPublished: true, type: isOneLimit ? AdType.All : AdType.One, weeks: AD_PRICE_PARAMS.weeks, regions: AD_PRICE_PARAMS.regions })
+  const [values, setValues] = useState<AdvertiseCreateIn>({ title: '', url: '', content: '', type: isOneLimit ? AdType.All : AdType.One, weeks: AD_PRICE_PARAMS.weeks, isPublished: true, regions: AD_PRICE_PARAMS.regions })
 
   const isAll = values.type === AdType.All
   const isVideoLong = values.video !== undefined && isAdVideoLong(duration)

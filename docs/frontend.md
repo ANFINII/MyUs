@@ -158,6 +158,20 @@ type CountState = number
 
 どれにも当てはまらない型は、名詞だけにする: `Option`・`Address`
 
+### API の関数の名前
+
+`api/internal` の関数は、HTTP の動詞と `api/uri.ts` の定数の名前でつけ、BE の router のメソッドの順に並べる。作るときは1つなので単数にする。返す物が定数と違うときは、返す物の名前にする。
+
+```typescript
+// よい
+export const getVideos = ...  // GET apiVideos
+export const postVideo = ...  // POST apiVideos
+export const getMessageReplies = ...  // GET apiMessage
+
+// だめ
+export const postVideos = ...  // POST apiVideos
+```
+
 ## React
 
 - 関数コンポーネントだけを使う

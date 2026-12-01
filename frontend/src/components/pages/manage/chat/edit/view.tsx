@@ -48,7 +48,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [isSale, setIsSale] = useState<boolean>(!!data.product)
-  const [values, setValues] = useState<ChatUpdateIn>({ title, content, price, isLimited, isPublished, publishedAt, endsOn, saleEndsOn, categoryUlid })
+  const [values, setValues] = useState<ChatUpdateIn>({ categoryUlid, title, content, price, endsOn, saleEndsOn, isLimited, isPublished, publishedAt })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]

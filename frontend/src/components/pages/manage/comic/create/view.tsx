@@ -47,7 +47,7 @@ export default function ComicCreate(props: Props): React.JSX.Element {
   const [isModal, setIsModal] = useState<boolean>(false)
   const [previewCover, setPreviewCover] = useState<string>('')
   const [pages, setPages] = useState<ImageItem[]>([])
-  const [values, setValues] = useState<ComicCreateIn>({ channelUlid, categoryUlid: '', isLimited: false, isPublished: true, publishedAt: datetimeHour(), title: '', content: '' })
+  const [values, setValues] = useState<ComicCreateIn>({ channelUlid, categoryUlid: '', title: '', content: '', isLimited: false, isPublished: true, publishedAt: datetimeHour() })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]

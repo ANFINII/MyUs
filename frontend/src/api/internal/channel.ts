@@ -6,12 +6,12 @@ import { SubscribeIn, SubscribeOut } from 'api/schema/subscribe'
 import { apiChannels, apiChannel, apiChannelSubscribe } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
-export const getChannels = async (): Promise<ApiOut<ChannelOut[]>> => {
-  return await apiOut(apiClient('json').get(apiChannels))
-}
-
 export const postChannel = async (request: ChannelIn): Promise<ApiOut<ChannelCreateOut>> => {
   return await apiOut(apiClient('form').post(apiChannels, camelSnake(request)))
+}
+
+export const getChannels = async (): Promise<ApiOut<ChannelOut[]>> => {
+  return await apiOut(apiClient('json').get(apiChannels))
 }
 
 export const putChannel = async (ulid: string, request: ChannelIn): Promise<ApiOut<SuccessOut>> => {

@@ -18,10 +18,10 @@ export const postMediaView = async (request: MediaViewIn): Promise<ApiOut<MediaV
   return await apiOut(apiClient('json').post(apiMediaView, camelSnake(request)))
 }
 
-export const getWatchLater = async (): Promise<ApiOut<VideoOut[]>> => {
-  return await apiOut(apiClient('json').get(apiWatchLater))
-}
-
 export const postWatchLater = async (request: WatchLaterIn): Promise<ApiOut<WatchLaterOut>> => {
   return await apiOut(apiClient('json').post(apiWatchLater, camelSnake(request)))
+}
+
+export const getWatchLater = async (): Promise<ApiOut<VideoOut[]>> => {
+  return await apiOut(apiClient('json').get(apiWatchLater))
 }

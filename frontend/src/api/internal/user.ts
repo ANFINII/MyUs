@@ -4,7 +4,7 @@ import { SearchParams } from 'types/internal/search'
 import { AdvertiseListOut } from 'api/schema/advertise'
 import { SuccessOut } from 'api/schema/common'
 import { FollowIn, FollowOut, FollowUserOut } from 'api/schema/follow'
-import { NotificationOut } from 'api/schema/notification'
+import { NotificationIn, NotificationOut } from 'api/schema/notification'
 import { LikeCommentIn, LikeMediaIn, LikeOut, SearchTagIn, SearchTagOut, UserOut } from 'api/schema/user'
 import { UserpageMediaOut, UserpageOut } from 'api/schema/userpage'
 import {
@@ -76,9 +76,11 @@ export const getNotifications = async (): Promise<ApiOut<NotificationOut>> => {
 }
 
 export const putNotification = async (ulid: string): Promise<ApiOut<SuccessOut>> => {
-  return await apiOut(apiClient('json').put(apiNotifications, camelSnake({ ulid })))
+  const request: NotificationIn = { ulid }
+  return await apiOut(apiClient('json').put(apiNotifications, camelSnake(request)))
 }
 
 export const deleteNotification = async (ulid: string): Promise<ApiOut<SuccessOut>> => {
-  return await apiOut(apiClient('json').delete(apiNotifications, { data: camelSnake({ ulid }) }))
+  const request: NotificationIn = { ulid }
+  return await apiOut(apiClient('json').delete(apiNotifications, { data: camelSnake(request) }))
 }
