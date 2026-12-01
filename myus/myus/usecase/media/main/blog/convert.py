@@ -5,7 +5,14 @@ from myus.domain.payment.product.data import ProductData
 from myus.domain.payment.product.interface import ProductInterface
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.media import CommentTypeNo, MediaType
+from myus.utils.enum.notification import NotificationObjectType
 from myus.utils.enum.payment import ProductType
+from ...collection.series.convert import delete_series_media_data
+from ...interaction.comment.convert import delete_comments_data
+from ...metadata.relation.convert import delete_media_relation_data
+from ....notification.convert import delete_notification_data
+from ....payment.product.convert import delete_products_data, save_product_data
 
 
 @Result.shield_exception()
@@ -26,3 +33,48 @@ def create_blog_data(data: BlogData, price: Money | None) -> Result[int, FatalEr
             return Result.err(product_ret.err_value)
 
     return Result.ok(new_ids[0])
+
+
+@Result.shield_exception()
+def save_blog_data(data: BlogData, product: ProductData | None) -> Result[None, FatalError]:
+    repo = injector.get(BlogInterface)
+    save_ret = repo.bulk_save([data])
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+
+    product_ret = save_product_data(product) if product is not None else delete_products_data(ProductType.BLOG, [data.id])
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
+def delete_blog_data(ids: list[int]) -> Result[None, FatalError]:
+    product_ret = delete_products_data(ProductType.BLOG, ids)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    repo = injector.get(BlogInterface)
+    delete_ret = repo.bulk_delete(ids)
+    if delete_ret.is_err:
+        return Result.err(delete_ret.err_value)
+
+    notification_ret = delete_notification_data(NotificationObjectType.BLOG, ids)
+    if notification_ret.is_err:
+        return Result.err(notification_ret.err_value)
+
+    comment_ret = delete_comments_data(CommentTypeNo.BLOG, ids)
+    if comment_ret.is_err:
+        return Result.err(comment_ret.err_value)
+
+    series_ret = delete_series_media_data(MediaType.BLOG, ids)
+    if series_ret.is_err:
+        return Result.err(series_ret.err_value)
+
+    relation_ret = delete_media_relation_data(MediaType.BLOG, ids)
+    if relation_ret.is_err:
+        return Result.err(relation_ret.err_value)
+
+    return Result.ok(None)

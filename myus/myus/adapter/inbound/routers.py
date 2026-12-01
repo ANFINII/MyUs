@@ -1,15 +1,8 @@
 from ninja import NinjaAPI
-from .advertise.router import AdvertiseAPI
+from .advertise.router import AdvertiseAPI, ManageAdvertiseAPI
 from .analytics.router import AnalyticsAPI
 from .auth.router import AuthAPI
 from .channel.router import ChannelAPI
-from .manage.advertise.router import ManageAdvertiseAPI
-from .manage.audio.router import ManageAudioAPI
-from .manage.blog.router import ManageBlogAPI
-from .manage.chat.router import ManageChatAPI
-from .manage.comic.router import ManageComicAPI
-from .manage.picture.router import ManagePictureAPI
-from .manage.video.router import ManageVideoAPI
 from .media.collection.playlist.router import PlaylistAPI
 from .media.collection.series.router import ManageSeriesAPI, SeriesAPI
 from .media.collection.watch_later.router import WatchLaterAPI
@@ -38,6 +31,7 @@ api.add_router("/user", UserAPI().router, tags=["user"])
 api.add_router("/user", UserpageAPI().router, tags=["user"])
 api.add_router("/channel", ChannelAPI().router, tags=["Channel"])
 api.add_router("/payment", PaymentAPI().router, tags=["Payment"])
+api.add_router("/advertise/manage", ManageAdvertiseAPI().router, tags=["Advertise Manage"])
 api.add_router("/advertise", AdvertiseAPI().router, tags=["Advertise"])
 api.add_router("/analytics", AnalyticsAPI().router, tags=["Analytics"])
 
@@ -45,15 +39,6 @@ api.add_router("/setting/profile", SettingProfileAPI().router, tags=["Setting"])
 api.add_router("/setting/mypage", SettingMypageAPI().router, tags=["Setting"])
 api.add_router("/setting/custom", SettingCustomAPI().router, tags=["Setting"])
 api.add_router("/setting/notification", SettingNotificationAPI().router, tags=["Setting"])
-
-api.add_router("/manage/video", ManageVideoAPI().router, tags=["Manage Video"])
-api.add_router("/manage/audio", ManageAudioAPI().router, tags=["Manage Audio"])
-api.add_router("/manage/blog", ManageBlogAPI().router, tags=["Manage Blog"])
-api.add_router("/manage/comic", ManageComicAPI().router, tags=["Manage Comic"])
-api.add_router("/manage/picture", ManagePictureAPI().router, tags=["Manage Picture"])
-api.add_router("/manage/chat", ManageChatAPI().router, tags=["Manage Chat"])
-api.add_router("/manage/series", ManageSeriesAPI().router, tags=["Manage Series"])
-api.add_router("/manage/advertise", ManageAdvertiseAPI().router, tags=["Manage Advertise"])
 
 api.add_router("/media/home", HomeAPI().router, tags=["Media Home"])
 api.add_router("/media/view", MediaViewAPI().router, tags=["Media View"])
@@ -72,6 +57,7 @@ api.add_router("/media/metadata/relation", RelationAPI().router, tags=["Media Me
 api.add_router("/media/interaction/comment", CommentAPI().router, tags=["Media Interaction Comment"])
 api.add_router("/media/interaction/message", MessageAPI().router, tags=["Media Interaction Message"])
 
+api.add_router("/media/collection/series/manage", ManageSeriesAPI().router, tags=["Media Collection Series Manage"])
 api.add_router("/media/collection/series", SeriesAPI().router, tags=["Media Collection Series"])
 api.add_router("/media/collection/playlist", PlaylistAPI().router, tags=["Media Collection Playlist"])
 api.add_router("/media/collection/watch-later", WatchLaterAPI().router, tags=["Media Collection Watch Later"])

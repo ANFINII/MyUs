@@ -167,13 +167,13 @@ NG ワードを含まない、同じものがまだない、のように DB を�
 
 - 境の値：`domain/media/audio/validation.py` の `HIRES_LONG_SECONDS`
 - プランの項目：`domain/payment/plan.py` の `Plan.is_long_hires`
-- 確かめる所：`usecase/manage/audio/core.py` の `update_manage_hires`
+- 確かめる所：`usecase/media/main/audio/core.py` の `update_manage_hires`
 
 ブログと有料チャットの値段も同じ形にする。Standard で付けられる上限より高い値段は、Premium 以上だけが付けられる。
 
 - 境の値：`domain/payment/product/validation.py` の `standard_price_max`。`price_range` は Premium 以上で付けられる全体の範囲を返す
 - プランの項目：`domain/payment/plan.py` の `Plan.is_high_price`
-- 確かめる所：`usecase/media/main/blog/core.py` の `create_blog`、`usecase/manage/blog/core.py` の `update_manage_blog`、`usecase/manage/chat/core.py` の `update_manage_chat`
+- 確かめる所：`usecase/media/main/blog/core.py` の `create_blog`、`usecase/media/main/blog/core.py` の `update_manage_blog`、`usecase/media/main/chat/core.py` の `update_manage_chat`
 
 ### Data を作るときに確かめない
 

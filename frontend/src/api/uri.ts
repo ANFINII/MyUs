@@ -75,54 +75,47 @@ export const apiSettingCustomAi = base + '/setting/custom/ai'
 export const apiSettingNotification = base + '/setting/notification'
 
 // Manage
-export const apiManageVideos = base + '/manage/video'
-export const apiManageVideo = (ulid: string) => base + `/manage/video/${ulid}`
+export const apiManageSeriesList = base + '/media/collection/series/manage'
+export const apiManageSeries = (ulid: string) => base + `/media/collection/series/manage/${ulid}`
 
-export const apiManageAudios = base + '/manage/audio'
-export const apiManageAudio = (ulid: string) => base + `/manage/audio/${ulid}`
-export const apiManageHires = (ulid: string) => base + `/manage/audio/${ulid}/hires`
-
-export const apiManageBlogs = base + '/manage/blog'
-export const apiManageBlog = (ulid: string) => base + `/manage/blog/${ulid}`
-
-export const apiManageComics = base + '/manage/comic'
-export const apiManageComic = (ulid: string) => base + `/manage/comic/${ulid}`
-
-export const apiManagePictures = base + '/manage/picture'
-export const apiManagePicture = (ulid: string) => base + `/manage/picture/${ulid}`
-
-export const apiManageChats = base + '/manage/chat'
-export const apiManageChat = (ulid: string) => base + `/manage/chat/${ulid}`
-
-export const apiManageSeriesList = base + '/manage/series'
-export const apiManageSeries = (ulid: string) => base + `/manage/series/${ulid}`
-
-export const apiManageAds = base + '/manage/advertise'
-export const apiManageAd = (ulid: string) => base + `/manage/advertise/${ulid}`
+export const apiManageAds = base + '/advertise/manage'
+export const apiManageAd = (ulid: string) => base + `/advertise/manage/${ulid}`
 
 // Media
 export const apiHome = base + '/media/home'
 
+export const apiVideosMe = base + '/media/video/me'
+export const apiVideoMe = (ulid: string) => base + `/media/video/me/${ulid}`
 export const apiVideos = base + '/media/video'
 export const apiVideo = (ulid: string) => base + `/media/video/${ulid}`
 export const apiVideoUpload = base + '/media/video/upload'
 export const apiVideoUploadPart = base + '/media/video/upload/part'
 export const apiVideoUploadComplete = base + '/media/video/upload/complete'
 
+export const apiAudiosMe = base + '/media/audio/me'
+export const apiAudioMe = (ulid: string) => base + `/media/audio/me/${ulid}`
 export const apiAudios = base + '/media/audio'
 export const apiAudio = (ulid: string) => base + `/media/audio/${ulid}`
 export const apiHires = (ulid: string) => base + `/media/audio/${ulid}/hires`
 
+export const apiBlogsMe = base + '/media/blog/me'
+export const apiBlogMe = (ulid: string) => base + `/media/blog/me/${ulid}`
 export const apiBlogs = base + '/media/blog'
 export const apiBlog = (ulid: string) => base + `/media/blog/${ulid}`
 
+export const apiComicsMe = base + '/media/comic/me'
+export const apiComicMe = (ulid: string) => base + `/media/comic/me/${ulid}`
 export const apiComics = base + '/media/comic'
 export const apiComic = (ulid: string) => base + `/media/comic/${ulid}`
 
+export const apiPicturesMe = base + '/media/picture/me'
+export const apiPictureMe = (ulid: string) => base + `/media/picture/me/${ulid}`
 export const apiPictures = base + '/media/picture'
 export const apiPicture = (ulid: string) => base + `/media/picture/${ulid}`
 export const apiPictureUrl = (ulid: string) => base + `/media/picture/${ulid}/url`
 
+export const apiChatsMe = base + '/media/chat/me'
+export const apiChatMe = (ulid: string) => base + `/media/chat/me/${ulid}`
 export const apiChats = base + '/media/chat'
 export const apiChat = (ulid: string) => base + `/media/chat/${ulid}`
 
