@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { paymentMembershipQuery } from 'lib/query/options'
-import { postPaymentCheckoutMembership } from 'api/internal/payment'
+import { postPaymentMembershipCheckout } from 'api/internal/payment'
 import { FetchError } from 'utils/constants/enum'
 import { toLocale } from 'utils/functions/convert'
 import { formatPrice } from 'utils/functions/price'
@@ -35,7 +35,7 @@ export default function PaywallMembership(props: Props): React.JSX.Element {
   const handleJoin = async () => {
     handleLoading(true)
     const locale = toLocale(router.locale)
-    const ret = await postPaymentCheckoutMembership({ channelUlid, locale })
+    const ret = await postPaymentMembershipCheckout({ channelUlid, locale })
     if (ret.isErr()) {
       handleLoading(false)
       handleToast(errorMessage(ret.error, FetchError.Post), true)

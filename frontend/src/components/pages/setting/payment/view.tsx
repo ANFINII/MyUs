@@ -5,7 +5,7 @@ import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { PaymentPlanOut, PaymentSellerOut, PaymentSubscriptionOut } from 'types/internal/payment'
 import { UserMypageOut } from 'types/internal/setting'
-import { getPaymentSellerSales, postPaymentCancelRevoke, postPaymentMethod, postPaymentSellerOnboard } from 'api/internal/payment'
+import { getPaymentSellerSales, deletePaymentSubscriptionCancel, postPaymentMethod, postPaymentSellerOnboard } from 'api/internal/payment'
 import { FetchError } from 'utils/constants/enum'
 import { plans } from 'utils/constants/plan'
 import { toLocale } from 'utils/functions/convert'
@@ -122,7 +122,7 @@ export default function Payment(props: Props): React.JSX.Element {
 
   const handleRevoke = async () => {
     handleLoading(true)
-    const ret = await postPaymentCancelRevoke()
+    const ret = await deletePaymentSubscriptionCancel()
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)

@@ -306,7 +306,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
   - 5,000 を超える値段を付けられるのは `Plan.is_high_price` が真のプランだけで、足りなければ `error.highPricePlanRequired` にする。境の値は `standard_price_max`。値段を変えるときだけ確かめるので、プランを下げても、付けてある値段のまま売れる
   - 購入した人がいるときは、有料部分を空にすることも、記事を削除することもできない。`error.saleStopPurchased`・`error.deletePurchased`
   - 詳細 `GET /media/blog/{ulid}` は、投稿者本人と買った人にだけ `paid_text` を返す。ほかの人には空にして、`product` と `is_purchased` を返す。`product` は `ulid`・`price` で、売っていなければ null。一覧には有料部分を入れない
-  - 買う：`POST /payment/checkout/product` に `product.ulid` を送る。「Product」の節
+  - 買う：`POST /payment/product/checkout` に `product.ulid` を送る。「Product」の節
 
 #### Comic（漫画）
 - メイン画像
@@ -547,7 +547,7 @@ FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プラン�
 | 動画 `Video` | 2倍 |
 
 - 動画の長さで倍率を分けない。動画の広告は5秒で飛ばせるので、見る人が必ず見るのはどの長さも5秒で同じになる
-- 作成の画面は `GET /payment/advertise/price` で見積もりを出す。支払の `POST /payment/checkout/advertise` は、送られた額を使わずにサーバーで計算し直し、払う額を広告の `price`・`currency` に残す
+- 作成の画面は `GET /payment/advertise/price` で見積もりを出す。支払の `POST /payment/advertise/checkout` は、送られた額を使わずにサーバーで計算し直し、払う額を広告の `price`・`currency` に残す
 - 支払待ちのうちは、動画や地域を替えると料金を計算し直す。払ったあとは、画像だけの広告に動画を足せず、料金の高くなる地域にも替えられない
 - 全体広告は表示のたびに、見る人の地域を選んだものから1件を選ぶ。払った額に比べて表示が遅れている広告を先に選び、どの広告も表示回数が1週間あたりの料金に比例するようにする。表示の進み具合は `usecase/advertise/convert.py` の `ad_pace` で、表示回数 ÷ 1週間あたりの料金と掲載が始まってからの日数の積で出す。同じなら、その中からランダムに選ぶ
 - 見る人の地域は、ログインしている人のプロフィールの国と都道府県から `utils/functions/map.py` の `prefecture_region` で決める。ログインしていない人や、都道府県を入れていない人には、全部の地域を選んだ広告だけを出す
@@ -572,7 +572,7 @@ FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プラン�
 
 ```mermaid
 flowchart TB
-    User[ユーザー] -->|申し込み・解約| API["API<br/>/payment/checkout・/payment/cancel"]
+    User[ユーザー] -->|申し込み・解約| API["API<br/>/payment/subscription/checkout・/payment/subscription/cancel"]
     API -->|PaymentInterface| Stripe[Stripe]
     Stripe -->|webhook| Webhook["API /payment/webhook<br/>署名を検証して記録し、すぐ 200 を返す"]
     Webhook --> PE[(PaymentEvent<br/>受信の記録)]
@@ -609,7 +609,7 @@ flowchart TB
 #### 通貨
 - 円とドルに対応する。ユーザーの国/地域 `UserProfile.country` で決め、日本は円、それ以外はドル。`utils/functions/map.py` の `country_currency`
 - 契約中は契約の通貨を使う。国/地域を変えても、契約中のプランの請求の通貨は変わらない。契約が無ければ国/地域で決める
-- 料金は `domain/payment/plan.py` の `Plan.prices` に、通貨ごとの `MoneyData` で持つ。金額は最小単位で、$4.00 は 400。FE は `GET /payment/plans` から受け取り、料金を直書きしない
+- 料金は `domain/payment/plan.py` の `Plan.prices` に、通貨ごとの `MoneyData` で持つ。金額は最小単位で、$4.00 は 400。FE は `GET /payment/plan` から受け取り、料金を直書きしない
 - ドルの料金は、円の料金を為替で換算してきりのよい額にそろえた決まった値。550円 → $4.00・1,100円 → $8.00・1,650円 → $12.00・3,300円 → $24.00。為替が大きく動いたら見直す。Stripe の Price の金額を変えても、契約中の人の金額は変わらず、新しく契約する人から変わる。Stripe の Adaptive Pricing は、料金が毎月変わり、画面に正確な金額を出せないので使わない
 - Stripe は Price ID `STRIPE_PRICE_ID_*` をそのまま使い、Price の `currency_options` に通貨ごとの金額を持たせる。checkout で `currency` を渡す。プラン変更は契約の通貨を引き継ぐ
 - 国/地域の候補は YouTube Premium の対象国・地域に中国を足した121。`Country`
@@ -666,7 +666,7 @@ flowchart TB
 - 値段を付けられるのは `Plan.is_paid_content` が真のプランで、口座の登録が済んでいる人だけ。メンバーシップは `Plan.is_membership`
 - 通貨は、値段を付けたときの投稿者の国/地域から決める。円か米ドルで、ドルはセントで持つ
 - 売る物を増やすときは、`ProductType` に値を足し、`utils/functions/map.py` の `product_media_type` と、`domain/payment/product/validation.py` の値段の範囲に1か所ずつ足す。テーブル・checkout・webhook は変えない
-- 買う `POST /payment/checkout/product`・`create_product_checkout`：`Product` があり、売る物が公開中で、自分が売る物でなく、チャットなら販売の締め切りを過ぎておらず、今使える購入が無く、売る人の口座が使えるときだけ決済の画面を作る。Stripe の destination charge で、売上は売る人の口座に送り、MyUs は利用料として値段の 15% `PLATFORM_FEE_RATE` を取る。決済が終わると売る物の詳細に戻る
+- 買う `POST /payment/product/checkout`・`create_product_checkout`：`Product` があり、売る物が公開中で、自分が売る物でなく、チャットなら販売の締め切りを過ぎておらず、今使える購入が無く、売る人の口座が使えるときだけ決済の画面を作る。Stripe の destination charge で、売上は売る人の口座に送り、MyUs は利用料として値段の 15% `PLATFORM_FEE_RATE` を取る。決済が終わると売る物の詳細に戻る
 - 決済の `product_code` は `Product` の ulid。webhook はこの ulid で `Product` を引いて `Purchase` を作る
 
 #### Purchase
@@ -692,12 +692,12 @@ flowchart TB
 
 料金プランの操作：
 
-- プランの変更 `POST /payment/change`・`change_plan`：Stripe のサブスクリプションの料金を差し替え、Stripe が返したサブスクリプションを集約に通す `Subscription.PlanChanged.V1`。すぐに変わり、差額は日割りで次の請求で精算する。Stripe の `proration_behavior=create_prorations`。無料プランへの変更は解約で行う
+- プランの変更 `PUT /payment/subscription`・`change_plan`：Stripe のサブスクリプションの料金を差し替え、Stripe が返したサブスクリプションを集約に通す `Subscription.PlanChanged.V1`。すぐに変わり、差額は日割りで次の請求で精算する。Stripe の `proration_behavior=create_prorations`。無料プランへの変更は解約で行う
 - 決済の画面は `GET /payment/subscription`・`get_subscription` で今のサブスクリプションが解約予定かどうかと期間の終わりを読み、解約予定なら「〇〇に解約されます」と出して、変更・解約のボタンを隠す
-- 解約 `cancel_subscription`：まず集約に解約の要求 `Subscription.CancellationRequested.V1` を記録し、そのイベントの ID を冪等キーにして Stripe で期間の終わりの解約を予約する。成功したら Stripe から今のサブスクリプションを取り直して同じように集約に通し、`Subscription` を直接書かない。webhook を待たずに `canceled_at` が入るので、2回目の解約は Stripe を呼ばずに止まる
+- 解約 `POST /payment/subscription/cancel`・`cancel_subscription`：まず集約に解約の要求 `Subscription.CancellationRequested.V1` を記録し、そのイベントの ID を冪等キーにして Stripe で期間の終わりの解約を予約する。成功したら Stripe から今のサブスクリプションを取り直して同じように集約に通し、`Subscription` を直接書かない。webhook を待たずに `canceled_at` が入るので、2回目の解約は Stripe を呼ばずに止まる
   - Stripe に断られたら `Subscription.CancellationFailed.V1` を記録する。通信に失敗して結果が分からないときは要求を残し、次の解約で同じ冪等キーを使って呼び直すので、Stripe 側で二重にならない
   - 要求や失敗の記録は、届く順番の判断に使う日時 `last_occurred_at` を変えない
-- 解約の取り消し `POST /payment/cancel/revoke`・`revoke_cancellation`：解約予定のときだけ受け付け、Stripe の期間の終わりの解約の予約を `cancel_at_period_end=false` で外して、Stripe が返したサブスクリプションを集約に通す。集約は、決済会社の側で解約の日時が空に戻ったら `Subscription.CancellationRevoked.V1` を記録する。Stripe のダッシュボードで取り消したときも同じ
+- 解約の取り消し `DELETE /payment/subscription/cancel`・`revoke_cancellation`：解約予定のときだけ受け付け、Stripe の期間の終わりの解約の予約を `cancel_at_period_end=false` で外して、Stripe が返したサブスクリプションを集約に通す。集約は、決済会社の側で解約の日時が空に戻ったら `Subscription.CancellationRevoked.V1` を記録する。Stripe のダッシュボードで取り消したときも同じ
 - 支払方法の変更 `POST /payment/method`・`create_payment_method_session`：決済会社が用意する画面に送る。Stripe の Billing Portal を、支払方法の変更だけの流れ `payment_method_update` で開く。変更が終わると決済の画面に戻る
 
 #### メンバーシップ
@@ -705,7 +705,7 @@ flowchart TB
 - 開けるのは `Plan.is_membership` が真のプランで、口座の登録が済んでいるチャンネルの持ち主だけ。足りなければ `error.membershipPlanRequired`
 - 月額は 100〜10,000。範囲の外は `error.membershipPriceRange`。通貨の決め方は有料コンテンツと同じ。月額を変えると、これから入る人の月額だけが変わる
 - 設定は `POST /payment/membership`・`save_membership`、状態は `GET /payment/membership`・`get_membership` で読む。月額と、持ち主のプランが下がって新しい加入を止めているか `is_closed`、見ている人が加入中か・解約予定か・期間の終わりを返す
-- 加入は `POST /payment/checkout/membership`・`create_membership_checkout`。自分のチャンネルでなく、持ち主のプランで開けて、まだ加入しておらず、持ち主の口座が使えるときだけ決済の画面を作る。月ごとの Price は Stripe の checkout の中で作る。有料コンテンツと同じ destination charge で、MyUs は月額の 15% `PLATFORM_FEE_RATE` を取る。決済が終わるとユーザーページに戻る
+- 加入は `POST /payment/membership/checkout`・`create_membership_checkout`。自分のチャンネルでなく、持ち主のプランで開けて、まだ加入しておらず、持ち主の口座が使えるときだけ決済の画面を作る。月ごとの Price は Stripe の checkout の中で作る。有料コンテンツと同じ destination charge で、MyUs は月額の 15% `PLATFORM_FEE_RATE` を取る。決済が終わるとユーザーページに戻る
 - 毎月の支払 `invoice.paid` では、売上 `Sale` に加えて、投稿者への送金を `Transfer` で記録する。送金は `PaymentPaidContentData.transfer_balances` で受け取る
 - メンバーかどうかは `get_channel_member_data` で判定する。持ち主と、加入中か支払の遅れ中のメンバーシップがある人がメンバー。詳細の `mediaUser.is_member` で返す
 - メンバー限定の投稿は、メディアの `is_limited` で印を付ける。6つのメディアすべてで付けられ、有料の部分とは別に判定する
@@ -714,7 +714,7 @@ flowchart TB
 - メンバー限定のチャットは、`get_chat_joinable_data` でメンバーでない人の投稿・スレッドの読み込み・AI への質問を断る
 - 持ち主のプランが下がって開けなくなると、新しく加入できなくなる `error.membershipClosed`。今のメンバーは、自分で解約するまで続く
 - 解約は `POST /payment/membership/cancel`・`cancel_membership`。料金プランと同じく期間の終わりの解約を予約する。解約の本体は料金プランの解約と同じ `cancel_subscription_data`
-- やめるのは `POST /payment/membership/delete`・`delete_membership`。一度でも加入した人がいれば、やめられない `error.membershipHasMembers`。商品を消すと、`Subscription` を作り直すときに売る人が分からなくなるため
+- やめるのは `DELETE /payment/membership`・`delete_membership`。一度でも加入した人がいれば、やめられない `error.membershipHasMembers`。商品を消すと、`Subscription` を作り直すときに売る人が分からなくなるため
 
 #### PaymentTransaction
 - 1回の請求・支払の取引。顧客・サブスクリプション・売った投稿者・通貨・税率・状態・支払日・請求書の番号を持つ
@@ -749,7 +749,7 @@ flowchart TB
 
 #### 売上の明細
 - 投稿者は、決済の設定の画面で年を選び、自分の売上の明細を CSV でダウンロードできる。口座を登録した人に出し、プランでは絞らない
-- `GET /payment/seller/sales?year=2026`・`get_sales`。年の区切りは日本時間。取引の `seller` が自分の `Sale`・`Refund`・`Transfer`・`TransferReversal` を、取引とイベントごとに1行にまとめる
+- `GET /payment/seller/sale?year=2026`・`get_sales`。年の区切りは日本時間。取引の `seller` が自分の `Sale`・`Refund`・`Transfer`・`TransferReversal` を、取引とイベントごとに1行にまとめる
 - 列は日時・種類・内容・金額・手数料・売上・通貨。種類は販売か返金、内容はメンバーシップか有料コンテンツ。売上は送金の額の符号を返したもので、手数料は金額から売上を引いた MyUs の利用料
 - CSV は FE で作り、Excel で文字化けしないよう BOM を付ける
 

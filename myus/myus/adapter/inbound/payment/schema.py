@@ -14,12 +14,12 @@ class ProductOut(BaseModel):
     price: MoneyOut
 
 
-class PaymentCheckoutIn(BaseModel):
+class PaymentSubscriptionCheckoutIn(BaseModel):
     plan: str
     locale: Locale
 
 
-class PaymentChangeIn(BaseModel):
+class PaymentSubscriptionIn(BaseModel):
     plan: str
 
 

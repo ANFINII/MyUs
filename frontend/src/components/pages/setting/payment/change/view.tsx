@@ -5,7 +5,7 @@ import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { PaymentPlanOut } from 'types/internal/payment'
 import { UserMypageOut } from 'types/internal/setting'
-import { postPaymentCancel, postPaymentChange, postPaymentCheckout } from 'api/internal/payment'
+import { postPaymentSubscriptionCancel, putPaymentSubscription, postPaymentSubscriptionCheckout } from 'api/internal/payment'
 import { FetchError } from 'utils/constants/enum'
 import { plans } from 'utils/constants/plan'
 import { toLocale } from 'utils/functions/convert'
@@ -48,7 +48,7 @@ export default function PaymentChange(props: Props): React.JSX.Element {
 
   const handleCheckout = async () => {
     handleLoading(true)
-    const ret = await postPaymentCheckout({ plan: activeName, locale: toLocale(router.locale) })
+    const ret = await postPaymentSubscriptionCheckout({ plan: activeName, locale: toLocale(router.locale) })
     if (ret.isErr()) {
       handleLoading(false)
       handleToast(errorMessage(ret.error, FetchError.Post), true)
@@ -59,7 +59,7 @@ export default function PaymentChange(props: Props): React.JSX.Element {
 
   const handleSubmit = async () => {
     handleLoading(true)
-    const ret = await postPaymentChange({ plan: activeName })
+    const ret = await putPaymentSubscription({ plan: activeName })
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
@@ -74,7 +74,7 @@ export default function PaymentChange(props: Props): React.JSX.Element {
 
   const handleCancelSubmit = async () => {
     setIsCancelLoading(true)
-    const ret = await postPaymentCancel()
+    const ret = await postPaymentSubscriptionCancel()
     setIsCancelLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)

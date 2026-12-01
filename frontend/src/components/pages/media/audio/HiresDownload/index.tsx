@@ -4,7 +4,7 @@ import { errorMessage } from 'lib/error'
 import { HiresOut } from 'types/internal/media/output'
 import { ProductOut } from 'types/internal/payment'
 import { getHires } from 'api/internal/media/common'
-import { postPaymentCheckoutProduct } from 'api/internal/payment'
+import { postPaymentProductCheckout } from 'api/internal/payment'
 import { FetchError } from 'utils/constants/enum'
 import { toLocale } from 'utils/functions/convert'
 import { hiresLabel } from 'utils/functions/media/audio'
@@ -53,7 +53,7 @@ export default function HiresDownload(props: Props): React.JSX.Element {
   const handlePurchase = async () => {
     handleLoading(true)
     const locale = toLocale(router.locale)
-    const ret = await postPaymentCheckoutProduct({ productUlid: product.ulid, locale })
+    const ret = await postPaymentProductCheckout({ productUlid: product.ulid, locale })
     if (ret.isErr()) {
       handleLoading(false)
       handleToast(errorMessage(ret.error, FetchError.Post), true)

@@ -6,7 +6,7 @@ import { queryKeys } from 'lib/query/keys'
 import { AdvertiseOut, AdvertiseUpdateIn } from 'types/internal/advertise'
 import { MoneyOut } from 'types/internal/payment'
 import { putAdvertise } from 'api/internal/advertise'
-import { getPaymentAdPrice, postPaymentAdCancel, postPaymentCheckoutAd } from 'api/internal/payment'
+import { getPaymentAdPrice, postPaymentAdCancel, postPaymentAdCheckout } from 'api/internal/payment'
 import { AdFormat, AdStatus, AdType, Fetch, FetchError, Region } from 'utils/constants/enum'
 import { adFormat, adRefund, isAdVideoLong } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
@@ -109,7 +109,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
       handleLoading(false)
       return
     }
-    const ret = await postPaymentCheckoutAd({ advertiseUlid: data.ulid, locale: toLocale(router.locale) })
+    const ret = await postPaymentAdCheckout({ advertiseUlid: data.ulid, locale: toLocale(router.locale) })
     if (ret.isErr()) {
       handleLoading(false)
       handleToast(errorMessage(ret.error, FetchError.Post), true)

@@ -61,7 +61,7 @@ ids: list[int] = ids_ret.ok_value
 - 名詞は単数にする。`list` が複数を表す: `list_follower`・`list_subscribe`・`list_child`。`list_followers` にしない
 - HTTP の名前・`toggle`・`manage` は使わない
 - 上の動詞に当てはまらない操作だけ、その操作の動詞を使う。名前は「動詞_名詞」にする
-  - 決済: `cancel_subscription`・`revoke_cancel`・`cancel_membership`・`cancel_advertise`・`receive_webhook`
+  - 決済: `receive_webhook`。解約は解約の予約を作る・消すとみて `create_subscription_cancel`・`delete_subscription_cancel` にする
   - 認証: `signup`・`login`・`logout`・`refresh`・`withdrawal`・`reset_password`
 
 ```python
