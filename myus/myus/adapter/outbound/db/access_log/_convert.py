@@ -16,8 +16,8 @@ def convert_data(obj: AccessLog) -> AccessLogData:
 def marshal_data(data: AccessLogData) -> AccessLog:
     return AccessLog(
         id=data.id if data.id != 0 else None,
-        ip_address=data.ip_address,
         type=data.type.value,
         type_id=data.type_id,
+        ip_address=data.ip_address,
         updated_at=data.updated_at,
     )

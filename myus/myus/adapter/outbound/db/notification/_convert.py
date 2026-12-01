@@ -33,8 +33,8 @@ def marshal_data(data: NotificationData) -> Notification:
         receiver_id=data.receiver_id if data.receiver_id != 0 else None,
         type_no=data.type_no,
         type_name=data.type_name,
-        object_id=data.object_id,
         object_type=data.object_type,
+        object_id=data.object_id,
     )
 
 

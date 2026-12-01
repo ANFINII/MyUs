@@ -33,9 +33,9 @@ class AnalyticsCount(models.Model):
 class AccessLog(models.Model):
     """AccessLog"""
     id         = models.BigAutoField(primary_key=True)
-    ip_address = models.GenericIPAddressField()
     type       = models.CharField(max_length=10)
     type_id    = models.BigIntegerField()
+    ip_address = models.GenericIPAddressField()
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
