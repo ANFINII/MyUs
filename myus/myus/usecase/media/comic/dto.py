@@ -1,0 +1,39 @@
+from dataclasses import dataclass
+from datetime import datetime
+from myus.domain.payment.product.data import ProductData
+from ..dto import MediaDetailDTO
+from ...comment.dto import CommentDTO
+
+
+@dataclass(frozen=True, slots=True)
+class ComicDetailDTO(MediaDetailDTO):
+    image: str
+    page_count: int
+    is_purchased: bool
+    pages: list[str]
+    comments: list[CommentDTO]
+    product: ProductData | None
+
+
+@dataclass(frozen=True, slots=True)
+class ComicCreateDTO:
+    channel_ulid: str
+    category_ulid: str
+    is_limited: bool
+    is_published: bool
+    published_at: datetime
+    title: str
+    content: str
+
+
+@dataclass(frozen=True, slots=True)
+class ComicUpdateDTO:
+    category_ulid: str
+    title: str
+    content: str
+    price: int
+    is_limited: bool
+    is_published: bool
+    published_at: datetime
+    pages: list[str]
+    free_pages: int
