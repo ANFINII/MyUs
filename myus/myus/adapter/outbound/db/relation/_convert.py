@@ -1,4 +1,4 @@
-from myus.db.models.relation import MediaRelation
+from myus.db.models.metadata import MediaRelation
 from myus.domain.relation.data import RelationData
 from myus.utils.enum.media import MediaType
 

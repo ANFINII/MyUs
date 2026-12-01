@@ -1,5 +1,5 @@
 from django_ulid.models import ulid
-from myus.db.models.playlist import Playlist
+from myus.db.models.collection import Playlist
 from myus.domain.playlist.data import PlaylistData
 
 

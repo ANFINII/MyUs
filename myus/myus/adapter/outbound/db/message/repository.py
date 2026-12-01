@@ -1,6 +1,6 @@
 from django.db.models import Count, Q
 from django.db.models.query import QuerySet
-from myus.db.models.message import Message
+from myus.db.models.interaction import Message
 from myus.domain.message.data import MessageData
 from myus.domain.message.interface import FilterOption, MessageInterface, PageOption, SortOption
 from myus.utils.common.result import FatalError, Result

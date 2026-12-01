@@ -1,6 +1,6 @@
 from django.db.models import Q
 from django.db.models.query import QuerySet
-from myus.db.models.users import SearchTag
+from myus.db.models.user import SearchTag
 from myus.domain.search_tag.data import SearchTagData
 from myus.domain.search_tag.interface import FilterOption, SearchTagInterface, PageOption, SortOption
 from myus.domain.search_tag.validation import validate

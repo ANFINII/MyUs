@@ -1,6 +1,6 @@
 from django.db.models import Q
 from django.db.models.query import QuerySet
-from myus.db.models.message import MessagePollVote
+from myus.db.models.interaction import MessagePollVote
 from myus.domain.message.poll.vote.data import MessagePollVoteData
 from myus.domain.message.poll.vote.interface import FilterOption, MessagePollVoteInterface, PageOption, SortOption
 from myus.utils.common.result import FatalError, Result

@@ -1,11 +1,9 @@
 from django_ulid.models import ulid
 from django.contrib import admin
 from django.db import models
-from .comment import Comment
+from .interaction import Message, Comment
 from .media import Video, Audio, Blog, Comic, Picture, Chat
-from .message import Message
-from .user import User
-from .users import Follow
+from .user import User, Follow
 
 
 notification_type_model = {

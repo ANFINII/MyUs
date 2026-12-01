@@ -1,4 +1,4 @@
-from myus.db.models.message import MessageReaction
+from myus.db.models.interaction import MessageReaction
 from myus.domain.message.reaction.data import MessageReactionData
 from myus.utils.enum.message import ReactionEmoji
 

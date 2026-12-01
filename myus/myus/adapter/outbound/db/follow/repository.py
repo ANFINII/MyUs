@@ -1,6 +1,6 @@
 from django.db.models import Q
 from django.db.models.query import QuerySet
-from myus.db.models.users import Follow
+from myus.db.models.user import Follow
 from myus.domain.follow.data import FollowData
 from myus.domain.follow.interface import FilterOption, FollowInterface, PageOption, SortOption
 from myus.utils.common.result import FatalError, Result

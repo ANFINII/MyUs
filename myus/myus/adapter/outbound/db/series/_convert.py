@@ -1,5 +1,5 @@
 from django_ulid.models import ulid
-from myus.db.models.series import Series
+from myus.db.models.collection import Series
 from myus.domain.series.data import SeriesData
 from myus.utils.enum.media import MediaType
 

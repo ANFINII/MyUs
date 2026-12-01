@@ -1,4 +1,4 @@
-from myus.db.models.master import NgWord
+from myus.db.models.metadata import NgWord
 from myus.domain.ng_word.data import NgWordData
 
 

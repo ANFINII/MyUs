@@ -1,4 +1,4 @@
-from myus.db.models.common import AccessLog
+from myus.db.models.analytics import AccessLog
 from myus.domain.access_log.data import AccessLogData
 from myus.utils.enum.access_log import AccessType
 

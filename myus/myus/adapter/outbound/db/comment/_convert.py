@@ -1,5 +1,5 @@
 from django_ulid.models import ulid
-from myus.db.models.comment import Comment
+from myus.db.models.interaction import Comment
 from myus.domain.comment.data import CommentData
 
 

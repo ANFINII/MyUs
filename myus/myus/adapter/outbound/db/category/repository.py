@@ -1,6 +1,6 @@
 from django.db.models import Q
 from django.db.models.query import QuerySet
-from myus.db.models.master import Category
+from myus.db.models.metadata import Category
 from myus.domain.category.data import CategoryData
 from myus.domain.category.interface import CategoryInterface, FilterOption, PageOption, SortOption
 from myus.utils.common.result import FatalError, Result

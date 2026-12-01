@@ -5,7 +5,7 @@ from django.db.models.expressions import CombinedExpression
 from django.db.models.functions import Now
 from django.db.models.query import QuerySet
 from django.utils import timezone
-from myus.db.models.subscribe import Subscribe
+from myus.db.models.channel import Subscribe
 from myus.domain.media.common import FilterOption, PageOption, SortOption, SortType
 from ..common import page_queryset
 

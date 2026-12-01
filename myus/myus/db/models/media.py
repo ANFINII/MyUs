@@ -6,8 +6,7 @@ from myus.utils.enum.media import EncodeStatus
 from myus.utils.functions.file import audio_upload, comic_storage, comic_upload, hires_upload, image_upload, picture_storage, private_storage, video_upload
 from .base import MediaModel
 from .channel import Channel
-from .hashtag import Hashtag, VideoHashtag, AudioHashtag, BlogHashtag, ComicHashtag, PictureHashtag, ChatHashtag
-from .master import Category
+from .metadata import Hashtag, VideoHashtag, AudioHashtag, BlogHashtag, ComicHashtag, PictureHashtag, ChatHashtag, Category
 from .user import User
 
 

@@ -1,4 +1,4 @@
-from myus.db.models.subscribe import Subscribe
+from myus.db.models.channel import Subscribe
 from myus.domain.subscribe.data import SubscribeData
 
 

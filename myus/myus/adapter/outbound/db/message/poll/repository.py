@@ -1,7 +1,7 @@
 from django.db import transaction
 from django.db.models import Q
 from django.db.models.query import QuerySet
-from myus.db.models.message import MessagePoll, MessagePollOption
+from myus.db.models.interaction import MessagePoll, MessagePollOption
 from myus.domain.message.poll.data import MessagePollData
 from myus.domain.message.poll.interface import FilterOption, MessagePollInterface, PageOption, SortOption
 from myus.domain.message.poll.validation import validate

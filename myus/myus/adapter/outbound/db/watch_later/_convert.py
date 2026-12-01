@@ -1,4 +1,4 @@
-from myus.db.models.watch_later import WatchLater
+from myus.db.models.collection import WatchLater
 from myus.domain.watch_later.data import WatchLaterData
 
 
