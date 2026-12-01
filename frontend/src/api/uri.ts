@@ -60,11 +60,11 @@ export const apiPaymentMembershipCancel = base + '/payment/membership/cancel'
 // Advertise
 export const apiAdvertisesMe = base + '/advertise/me'
 export const apiAdvertiseMe = (ulid: string) => base + `/advertise/me/${ulid}`
+export const apiAdvertiseUser = (ulid: string) => base + `/advertise/user/${ulid}`
+export const apiAdvertiseGlobal = base + '/advertise/global'
 export const apiAdvertises = base + '/advertise'
 export const apiAdvertise = (ulid: string) => base + `/advertise/${ulid}`
 export const apiAdvertiseView = (ulid: string) => base + `/advertise/${ulid}/view`
-export const apiAdvertiseUser = (ulid: string) => base + `/advertise/user/${ulid}`
-export const apiAdvertiseGlobal = base + '/advertise/global'
 
 // Analytics
 export const apiAnalytics = base + '/analytics'
@@ -85,10 +85,10 @@ export const apiMediaView = base + '/media/view'
 export const apiVideosMe = base + '/media/video/me'
 export const apiVideoMe = (ulid: string) => base + `/media/video/me/${ulid}`
 export const apiVideos = base + '/media/video'
-export const apiVideo = (ulid: string) => base + `/media/video/${ulid}`
 export const apiVideoUpload = base + '/media/video/upload'
 export const apiVideoUploadPart = base + '/media/video/upload/part'
 export const apiVideoUploadComplete = base + '/media/video/upload/complete'
+export const apiVideo = (ulid: string) => base + `/media/video/${ulid}`
 
 export const apiAudiosMe = base + '/media/audio/me'
 export const apiAudioMe = (ulid: string) => base + `/media/audio/me/${ulid}`

@@ -67,6 +67,35 @@ class AdvertiseAPI:
         return 200, convert_ads([advertise], {})[0]
 
     @staticmethod
+    @router.get("/user/{user_ulid}", response={200: AdvertiseListOut, 500: ErrorOut})
+    def list_by_user(request: HttpRequest, user_ulid: str):
+        log.info("request", user_ulid=user_ulid)
+
+        ret = get_user_ads(user_ulid)
+        if ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        objs = ret.ok_value
+        return 200, AdvertiseListOut(total=len(objs), is_advertise=True, items=convert_ads(objs, {}))
+
+    @staticmethod
+    @router.get("/global", response={200: AdvertiseListOut, 500: ErrorOut})
+    def list_global(request: HttpRequest, is_video: bool):
+        log.info("request", is_video=is_video)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        ret = get_global_ads(user_id, is_video)
+        if ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        objs, author_map, is_advertise = ret.ok_value
+        return 200, AdvertiseListOut(total=len(objs), is_advertise=is_advertise, items=convert_ads(objs, author_map))
+
+    @staticmethod
     @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
     def create(request: HttpRequest, input: AdvertiseCreateIn = Form(...), image: UploadedFile = File(...), video: UploadedFile | None = File(None)):
         log.info("request", input=input, image=image, video=video)
@@ -169,32 +198,3 @@ class AdvertiseAPI:
 
         view_count = ret.ok_value
         return 200, AdvertiseViewOut(view_count=view_count)
-
-    @staticmethod
-    @router.get("/user/{user_ulid}", response={200: AdvertiseListOut, 500: ErrorOut})
-    def list_by_user(request: HttpRequest, user_ulid: str):
-        log.info("request", user_ulid=user_ulid)
-
-        ret = get_user_ads(user_ulid)
-        if ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        objs = ret.ok_value
-        return 200, AdvertiseListOut(total=len(objs), is_advertise=True, items=convert_ads(objs, {}))
-
-    @staticmethod
-    @router.get("/global", response={200: AdvertiseListOut, 500: ErrorOut})
-    def list_global(request: HttpRequest, is_video: bool):
-        log.info("request", is_video=is_video)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        ret = get_global_ads(user_id, is_video)
-        if ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        objs, author_map, is_advertise = ret.ok_value
-        return 200, AdvertiseListOut(total=len(objs), is_advertise=is_advertise, items=convert_ads(objs, author_map))
