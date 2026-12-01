@@ -1,0 +1,66 @@
+from datetime import date
+from myus.domain.media.chat.data import ChatData
+from myus.domain.media.chat.interface import ChatInterface
+from myus.domain.payment.product.data import ProductData
+from myus.injectors.container import injector
+from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.media import MediaType
+from myus.utils.enum.notification import NotificationObjectType
+from myus.utils.enum.payment import ProductType
+from ...notification._convert import delete_notification_data
+from ...payment._convert import delete_products_data, extend_chat_purchase_data, save_product_data
+from ...relation._convert import delete_media_relation_data
+from ...series._convert import delete_series_media_data
+
+
+@Result.shield_exception()
+def save_chat_data(data: ChatData, product: ProductData | None, extend_period: date | None) -> Result[list[int], FatalError]:
+    repo = injector.get(ChatInterface)
+    save_ret = repo.bulk_save([data])
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+
+    product_ret = save_product_data(product) if product is not None else delete_products_data(ProductType.CHAT, [data.id])
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    if product is None or extend_period is None or data.ends_on is None:
+        return Result.ok([])
+
+    extend_ret = extend_chat_purchase_data(product.id, extend_period, data.ends_on)
+    if extend_ret.is_err:
+        return Result.err(extend_ret.err_value)
+
+    user_ids = extend_ret.ok_value
+    return Result.ok(user_ids)
+
+
+@Result.shield_exception()
+def delete_chat_data(ids: list[int], reply_ids: list[int]) -> Result[None, FatalError]:
+    product_ret = delete_products_data(ProductType.CHAT, ids)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    repo = injector.get(ChatInterface)
+    delete_ret = repo.bulk_delete(ids)
+    if delete_ret.is_err:
+        return Result.err(delete_ret.err_value)
+
+    chat_notification_ret = delete_notification_data(NotificationObjectType.CHAT, ids)
+    if chat_notification_ret.is_err:
+        return Result.err(chat_notification_ret.err_value)
+
+    message_notification_ret = delete_notification_data(NotificationObjectType.MESSAGE, reply_ids)
+    if message_notification_ret.is_err:
+        return Result.err(message_notification_ret.err_value)
+
+    series_ret = delete_series_media_data(MediaType.CHAT, ids)
+    if series_ret.is_err:
+        return Result.err(series_ret.err_value)
+
+    relation_ret = delete_media_relation_data(MediaType.CHAT, ids)
+    if relation_ret.is_err:
+        return Result.err(relation_ret.err_value)
+
+    return Result.ok(None)

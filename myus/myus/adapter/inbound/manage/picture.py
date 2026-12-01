@@ -2,7 +2,7 @@ from typing import assert_never
 from ninja import File, Form, Router
 from django.http import HttpRequest
 from myus.domain.media.common import MEDIA_PAGE_SIZE
-from myus.usecase.manage.media.core import get_manage_pictures, get_manage_picture, update_manage_picture, delete_manage_picture
+from myus.usecase.manage.picture.core import get_manage_pictures, get_manage_picture, update_manage_picture, delete_manage_picture
 from myus.usecase.media.dto import PictureUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
