@@ -126,7 +126,7 @@ export interface ChatUpdateIn extends MediaUpdateIn {
   saleEndsOn?: Date
 }
 
-export interface MediaReadIn {
+export interface MediaViewIn {
   ulid: string
   mediaType: MediaType
   source: AnalyticsSource

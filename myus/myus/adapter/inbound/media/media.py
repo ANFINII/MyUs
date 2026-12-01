@@ -5,7 +5,7 @@ from myus.domain.media.common import MEDIA_PAGE_SIZE
 from myus.usecase.media.core import create_video, create_audio, create_blog, create_comic, create_picture, create_chat
 from myus.usecase.media.core import get_home, get_videos, get_audios, get_blogs, get_comics, get_pictures, get_chats
 from myus.usecase.media.core import get_video_detail, get_audio_detail, get_hires_url, get_blog_detail, get_comic_detail, get_picture_detail, get_picture_url, get_chat_detail
-from myus.usecase.media.core import increment_media_read, increment_media_watch
+from myus.usecase.media.core import increment_media_view, increment_media_watch
 from myus.usecase.media.core import start_video_upload, get_video_upload_part_urls, complete_video_upload
 from myus.usecase.media.dto import VideoCreateDTO, AudioCreateDTO, BlogCreateDTO, ComicCreateDTO, PictureCreateDTO, ChatCreateDTO, VideoUploadCreateDTO, VideoUploadPartDTO, VideoUploadCompleteDTO
 from myus.utils.common.logger import log
@@ -14,7 +14,7 @@ from myus.utils.constants.upload import UploadPartData
 from myus.utils.enum.media import MediaSort
 from myus.utils.functions.common import get_client_ip
 from .convert import convert_videos, convert_audios, convert_hires, convert_blogs, convert_comics, convert_pictures, convert_picture_images, convert_chats
-from .schema import VideoCreateIn, AudioCreateIn, BlogCreateIn, ComicCreateIn, PictureCreateIn, ChatCreateIn, MediaReadIn, MediaWatchIn, VideoUploadCreateIn, VideoUploadPartIn, VideoUploadCompleteIn, HomeOut, MediaCreateOut, VideoUploadOut, VideoUploadPartOut, MediaReadOut, HiresUrlOut, PictureUrlOut, VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut, VideoDetailOut, AudioDetailOut, BlogDetailOut, ComicDetailOut, PictureDetailOut, ChatDetailOut, VideoDetailsOut, AudioDetailsOut, BlogDetailsOut, ComicDetailsOut, PictureDetailsOut, ChatDetailsOut, VideoSeriesOut, AudioSeriesOut, BlogSeriesOut, ComicSeriesOut, PictureSeriesOut, ChatSeriesOut
+from .schema import VideoCreateIn, AudioCreateIn, BlogCreateIn, ComicCreateIn, PictureCreateIn, ChatCreateIn, MediaViewIn, MediaWatchIn, VideoUploadCreateIn, VideoUploadPartIn, VideoUploadCompleteIn, HomeOut, MediaCreateOut, VideoUploadOut, VideoUploadPartOut, MediaViewOut, HiresUrlOut, PictureUrlOut, VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut, VideoDetailOut, AudioDetailOut, BlogDetailOut, ComicDetailOut, PictureDetailOut, ChatDetailOut, VideoDetailsOut, AudioDetailsOut, BlogDetailsOut, ComicDetailsOut, PictureDetailsOut, ChatDetailsOut, VideoSeriesOut, AudioSeriesOut, BlogSeriesOut, ComicSeriesOut, PictureSeriesOut, ChatSeriesOut
 from ..auth.auth import auth_check
 from ..channel.convert import convert_channel
 from ..comment.convert import convert_comments
@@ -915,14 +915,14 @@ class ChatAPI:
         return 200, data
 
 
-class MediaReadAPI:
-    """MediaReadAPI"""
+class MediaViewAPI:
+    """MediaViewAPI"""
 
     router = Router()
 
     @staticmethod
-    @router.post("", response={200: MediaReadOut, 400: ErrorOut, 500: ErrorOut})
-    def post(request: HttpRequest, input: MediaReadIn):
+    @router.post("", response={200: MediaViewOut, 400: ErrorOut, 500: ErrorOut})
+    def post(request: HttpRequest, input: MediaViewIn):
         log.info("request", input=input)
 
         user_id_ret = auth_check(request)
@@ -930,7 +930,7 @@ class MediaReadAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        ret = increment_media_read(user_id, input.media_type, input.ulid, input.source, get_client_ip(request))
+        ret = increment_media_view(user_id, input.media_type, input.ulid, input.source, get_client_ip(request))
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:
@@ -942,7 +942,7 @@ class MediaReadAPI:
                     assert_never(ret.err_value)
 
         view_count = ret.ok_value
-        return 200, MediaReadOut(view_count=view_count)
+        return 200, MediaViewOut(view_count=view_count)
 
 
 class MediaWatchAPI:

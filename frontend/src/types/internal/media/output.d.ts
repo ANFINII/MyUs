@@ -278,6 +278,6 @@ export interface VideoUploadPartOut {
   urls: string[]
 }
 
-export interface MediaReadOut {
+export interface MediaViewOut {
   viewCount: number
 }
