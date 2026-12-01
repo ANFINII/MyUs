@@ -3,7 +3,7 @@ from django_ulid.models import ulid
 from django.contrib.auth.hashers import make_password
 from myus.db.models.media import Video, Audio, Blog, Comic, Picture, Chat
 from myus.db.models.user import User, UserProfile, UserMypage, UserCustom, UserNotification, UserPlan
-from myus.domain.user.data import UserMypageData, UserProfileData, UserAllData, UserCustomData, UserData, UserNotificationData, UserPlanData
+from myus.domain.user.data import UserMypageData, UserProfileData, UserAllData, UserCustomData, UserCustomAiData, UserData, UserNotificationData, UserPlanData
 from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.i18n import Country
 from myus.utils.enum.media import MediaType
@@ -72,9 +72,15 @@ def user_custom_data(user_custom: UserCustom) -> UserCustomData:
         bar_color=BarColor(user_custom.bar_color),
         player_color=PlayerColor(user_custom.player_color),
         is_ad_shown=user_custom.is_ad_shown,
-        ai_provider=AiProvider(user_custom.ai_provider) if user_custom.ai_provider else None,
-        ai_encrypted_key=user_custom.ai_encrypted_key,
-        ai_key_suffix=user_custom.ai_key_suffix,
+        ai=user_custom_ai_data(user_custom) if user_custom.ai_provider else None,
+    )
+
+
+def user_custom_ai_data(user_custom: UserCustom) -> UserCustomAiData:
+    return UserCustomAiData(
+        provider=AiProvider(user_custom.ai_provider),
+        encrypted_key=user_custom.ai_encrypted_key,
+        key_suffix=user_custom.ai_key_suffix,
     )
 
 def user_notification_data(user_notification: UserNotification) -> UserNotificationData:
@@ -152,9 +158,9 @@ def marshal_user_custom_data(user: User, data: UserAllData) -> UserCustom:
         bar_color=custom.bar_color,
         player_color=custom.player_color,
         is_ad_shown=custom.is_ad_shown,
-        ai_provider=custom.ai_provider.value if custom.ai_provider else "",
-        ai_encrypted_key=custom.ai_encrypted_key,
-        ai_key_suffix=custom.ai_key_suffix,
+        ai_provider=custom.ai.provider.value if custom.ai else "",
+        ai_encrypted_key=custom.ai.encrypted_key if custom.ai else "",
+        ai_key_suffix=custom.ai.key_suffix if custom.ai else "",
     )
 
 def marshal_user_notification_data(user: User, data: UserAllData) -> UserNotification:
