@@ -39,6 +39,7 @@ api.add_router("/user", UserpageAPI().router, tags=["user"])
 api.add_router("/channel", ChannelAPI().router, tags=["Channel"])
 api.add_router("/payment", PaymentAPI().router, tags=["Payment"])
 api.add_router("/advertise", AdvertiseAPI().router, tags=["Advertise"])
+api.add_router("/analytics", AnalyticsAPI().router, tags=["Analytics"])
 
 api.add_router("/setting/profile", SettingProfileAPI().router, tags=["Setting"])
 api.add_router("/setting/mypage", SettingMypageAPI().router, tags=["Setting"])
@@ -74,5 +75,3 @@ api.add_router("/media/interaction/message", MessageAPI().router, tags=["Media I
 api.add_router("/media/collection/series", SeriesAPI().router, tags=["Media Collection Series"])
 api.add_router("/media/collection/playlist", PlaylistAPI().router, tags=["Media Collection Playlist"])
 api.add_router("/media/collection/watch-later", WatchLaterAPI().router, tags=["Media Collection Watch Later"])
-
-api.add_router("/analytics", AnalyticsAPI().router, tags=["Analytics"])
