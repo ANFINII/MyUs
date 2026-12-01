@@ -11,8 +11,8 @@ from ..auth.router import auth_check
 from ..common.schema import ErrorOut, ErrorType
 
 
-class ManageAnalyticsAPI:
-    """ManageAnalyticsAPI"""
+class AnalyticsAPI:
+    """AnalyticsAPI"""
 
     router = Router()
 
@@ -97,14 +97,8 @@ class ManageAnalyticsAPI:
             retention=analytics.retention,
         )
 
-
-class AnalyticsWatchAPI:
-    """AnalyticsWatchAPI"""
-
-    router = Router()
-
     @staticmethod
-    @router.post("", response={200: None, 400: ErrorOut, 500: ErrorOut})
+    @router.post("/watch", response={200: None, 400: ErrorOut, 500: ErrorOut})
     def post(request: HttpRequest, input: AnalyticsWatchIn):
         log.info("request", input=input)
 

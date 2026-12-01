@@ -508,7 +508,7 @@ FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プラン�
   - 入口 `AnalyticsSource` は、ホーム・メディアの一覧の Home、そこで検索していた Search、ユーザーページの Userpage、シリーズ・プレイリスト・後で見るの Collection、ほかの作品の詳細の Relation、そのほかの画面の Other、ほかのサイトの External、URL を直接開いた Direct
   - FE の `lib/source.ts` が、アプリの中の前の画面から決める。最初に開いた画面では `document.referrer` が別のサイトなら External、空か同じサイトなら Direct
   - 記録を始める前の閲覧は空のまま
-- 読むのは `GET /manage/analytics?period=28&media_type=Video`・`get_analytics`。料金プランの `is_analytics` が無い人は断る `error.analyticsPlanRequired`
+- 読むのは `GET /analytics?period=28&media_type=Video`・`get_analytics`。料金プランの `is_analytics` が無い人は断る `error.analyticsPlanRequired`
   - 期間 `AnalyticsPeriod` は 7・28・90・365 日。今日までの期間と、その前の同じ長さの期間を読む
   - 何の数かごとに、日ごとの数 `counts` と前の期間の合計 `previous_total` を返す。合計は DB で日ごとに足す `sum_by_day`
   - 作品ごとの閲覧数は、期間に多く見られた上位10件。DB で作品ごとに足す `sum_by_object`。消した作品は出さない
@@ -516,7 +516,7 @@ FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プラン�
   - どこから来たか `sources` は、期間の作品の閲覧を入口ごとに足し、多い順に返す。DB で入口ごとに足す `sum_by_source`。入口が空の、記録を始める前の行は数えない
   - メディアで絞ると、閲覧・いいね・コメントと作品ごとの閲覧数が絞られる。登録とフォローは絞らない
   - 売上は口座を登録した人にだけ返す。帳簿の `Transfer`・`TransferReversal` を日ごとに足す。帳簿の金額は円なので通貨は円
-- 1つの作品は `GET /manage/analytics/{media_type}/{ulid}?period=28`・`get_media_analytics`。持ち主の作品だけ返し、ほかの人の作品は `error.forbidden` で断る。閲覧・いいね・コメントの推移と、どこから来たか、区間ごとに通った回数 `retention`、作品の閲覧数・いいねの合計を返す。`retention` は期間の行を `get_ids` → `bulk_get` で読んで足す。1つの作品の行は1年でも約 7,300 行なので、DB で足すメソッドは足さない。売上は、取引が作品につながっていないので返さない
+- 1つの作品は `GET /analytics/{media_type}/{ulid}?period=28`・`get_media_analytics`。持ち主の作品だけ返し、ほかの人の作品は `error.forbidden` で断る。閲覧・いいね・コメントの推移と、どこから来たか、区間ごとに通った回数 `retention`、作品の閲覧数・いいねの合計を返す。`retention` は期間の行を `get_ids` → `bulk_get` で読んで足す。1つの作品の行は1年でも約 7,300 行なので、DB で足すメソッドは足さない。売上は、取引が作品につながっていないので返さない
   - 作品を引く処理は `usecase/media/common.py` を使い、そちらが数を足すのに `usecase/analytics/convert.py` を使うので、import が循環しないよう `usecase/analytics/core.py` に置いた
 
 #### Advertise

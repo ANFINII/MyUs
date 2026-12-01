@@ -5,7 +5,7 @@ import { AdvertisePriceParams, AdvertiseSearchParams } from 'types/internal/adve
 import { AnalyticsParams } from 'types/internal/analytics'
 import { SearchParams } from 'types/internal/media/output'
 import { getGlobalAds } from 'api/internal/advertise'
-import { getManageAnalytics, getManageAnalyticsMedia } from 'api/internal/analytics'
+import { getAnalytics, getAnalyticsMedia } from 'api/internal/analytics'
 import { getPasswordResetVerify, getSignupVerify } from 'api/internal/auth'
 import { getCategories } from 'api/internal/category'
 import { getChannels, getSubscribeChannels } from 'api/internal/channel'
@@ -128,6 +128,6 @@ export const manageSeriesQuery = (ulid: string) => queryOptions({ queryKey: quer
 export const manageAdQuery = (ulid: string) =>
   queryOptions({ queryKey: queryKeys.manageAd(ulid), queryFn: () => toQuery(getManageAd(ulid)), refetchOnMount: false })
 export const manageAnalyticsQuery = (params: AnalyticsParams) =>
-  queryOptions({ queryKey: queryKeys.manageAnalytics(params), queryFn: () => toQuery(getManageAnalytics(params)), refetchOnMount: false })
+  queryOptions({ queryKey: queryKeys.manageAnalytics(params), queryFn: () => toQuery(getAnalytics(params)), refetchOnMount: false })
 export const manageAnalyticsMediaQuery = (mediaType: string, ulid: string, period: AnalyticsPeriod) =>
-  queryOptions({ queryKey: queryKeys.manageAnalyticsMedia(mediaType, ulid, period), queryFn: () => toQuery(getManageAnalyticsMedia(mediaType, ulid, period)), refetchOnMount: false })
+  queryOptions({ queryKey: queryKeys.manageAnalyticsMedia(mediaType, ulid, period), queryFn: () => toQuery(getAnalyticsMedia(mediaType, ulid, period)), refetchOnMount: false })

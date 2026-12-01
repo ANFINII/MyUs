@@ -25,6 +25,7 @@ export const apiNotification = base + '/user/notification'
 export const apiNotificationConfirmed = base + '/user/notification/confirmed'
 export const apiNotificationDeleted = base + '/user/notification/deleted'
 
+// Userpage
 export const apiUserpage = (ulid: string) => base + `/user/userpage/${ulid}`
 export const apiUserpageRead = (ulid: string) => base + `/user/userpage/${ulid}/read`
 export const apiUserpageMedia = (ulid: string, channelUlid: string) => base + `/user/userpage/${ulid}/media?channel_ulid=${channelUlid}`
@@ -61,6 +62,11 @@ export const apiAdGlobal = base + '/advertise/global'
 export const apiAdUser = (ulid: string) => base + `/advertise/user/${ulid}`
 export const apiAdRead = (ulid: string) => base + `/advertise/${ulid}/read`
 
+// Analytics
+export const apiAnalytics = base + '/analytics'
+export const apiAnalyticsMedia = (mediaType: string, ulid: string) => base + `/analytics/${mediaType}/${ulid}`
+export const apiAnalyticsWatch = base + '/analytics/watch'
+
 // Setting
 export const apiSettingProfile = base + '/setting/profile'
 export const apiSettingMypage = base + '/setting/mypage'
@@ -93,9 +99,6 @@ export const apiManageSeries = (ulid: string) => base + `/manage/series/${ulid}`
 
 export const apiManageAds = base + '/manage/advertise'
 export const apiManageAd = (ulid: string) => base + `/manage/advertise/${ulid}`
-
-export const apiManageAnalytics = base + '/manage/analytics'
-export const apiManageAnalyticsMedia = (mediaType: string, ulid: string) => base + `/manage/analytics/${mediaType}/${ulid}`
 
 // Media
 export const apiHome = base + '/media/home'
@@ -157,9 +160,6 @@ export const apiPlaylistAudio = (ulid: string, audioUlid: string) => base + `/me
 export const apiPlaylistUser = (ulid: string) => base + `/media/collection/playlist/user/${ulid}`
 
 export const apiWatchLater = base + '/media/collection/watch-later'
-
-// Analytics
-export const apiAnalyticsWatch = base + '/analytics/watch'
 
 // 外部API
 export const apiAddress = base + '/search'
