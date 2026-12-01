@@ -354,7 +354,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
   - 買った人は、期限まで参加できる。期限が無ければ、買ってから30日。参加できる期限が切れたら買い直せる。参加できる期限は `Purchase.expires_at` に持つ
   - 参加できるのは、期限内の購入がある人と投稿者だけ。判定は `get_chat_joinable_data`。読む・書き込む・WebSocket でつなぐのすべてで確かめる
     - 詳細 `GET /media/chat/{ulid}` は、`product`・`is_purchased`・`sale_ends_on` と、買った人には参加できる期限 `expires_at` を返す。参加できる期限はチャットの詳細の欄に出す。参加できない人には、題名・説明など外側だけ返し、`messages` を空にする
-    - スレッドの返信 `GET /media/message/{message_ulid}`・メッセージの作成・編集は、参加できない人には `error.chatNotPurchased` を返す。自分のメッセージの削除は、参加できる期限が切れてもできる
+    - スレッドの返信 `GET /interaction/message/{message_ulid}`・メッセージの作成・編集は、参加できない人には `error.chatNotPurchased` を返す。自分のメッセージの削除は、参加できる期限が切れてもできる
     - WebSocket は、Cookie の `access_token` でユーザーを確かめ、参加できない人の接続を閉じる
   - 詳細画面では、参加できない人にはメッセージの欄の代わりに購入の枠 `widgets/Paywall` を出し、WebSocket につながない。販売の締め切りがあれば枠に出す。締め切りを過ぎたら、購入のボタンの代わりに「販売は終わりました」と出す。締め切りの日は、日付だけを今日の日付と比べる
   - 購入した人がいるときは、販売をやめることも、販売の締め切りを早めることも、チャットを削除することもできない。`error.saleStopPurchased`・`error.salePeriodShortened`・`error.deletePurchased`
@@ -412,18 +412,18 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 - スレッド対応。返信がある親のメッセージには、返信の件数と返信した人 `reply_authors` を付ける。一覧を返すときに、チャットの返信をまとめて取って親ごとに分ける。画面では返信した人のアイコンを3人まで出し、返信が0件のメッセージには出さない
 - TipTap エディタ対応
 - メンション。`@` を付けて人を呼ぶと、呼ばれた人に通知 `Mention` が届く。編集で新しく呼んだ人にも届き、前から呼んでいた人には送り直さない。候補はそのチャットに書き込んだ人と投稿者。通知設定は `is_mention`
-- AI への質問。AI 連携を設定した人が、チャットの詳細で質問すると、直近50件のメッセージを添えて AI に聞く。`POST /media/message/ai`・`ask_chat_ai`。使うモデルは MyUs が `utils/functions/map.py` の `ai_model` で決める。返答は入力欄に入れ、本人が直して投稿する。FE の状態と handler は `components/hooks/useAi.tsx` にまとめる
+- AI への質問。AI 連携を設定した人が、チャットの詳細で質問すると、直近50件のメッセージを添えて AI に聞く。`POST /interaction/message/ai`・`ask_chat_ai`。使うモデルは MyUs が `utils/functions/map.py` の `ai_model` で決める。返答は入力欄に入れ、本人が直して投稿する。FE の状態と handler は `components/hooks/useAi.tsx` にまとめる
 
 #### MessageReaction
 - メッセージに付ける絵文字のリアクション。メッセージ・ユーザー・絵文字を1行で持ち、この組で一意
 - 絵文字は `ReactionEmoji` の18個。選ぶ窓では6個ずつ3行に並べる。DB には `ThumbsUp` のような名前を入れ、絵文字にするのは FE
-- `POST /media/message/<ulid>/reaction` で付け外しする。付いていれば外し、付いていなければ付ける。メッセージと同じく、チャットに参加できる人だけ
+- `POST /interaction/message/<ulid>/reaction` で付け外しする。付いていれば外し、付いていなければ付ける。メッセージと同じく、チャットに参加できる人だけ
 - メッセージの一覧とスレッドを返すときは、リアクションをまとめて取り、絵文字ごとの数 `reaction_count` と自分が付けたか `is_reacted` を付ける
 - 付け外ししたら WebSocket で `toggle_reaction` を配る。配るのは、メッセージ・付け外しした人・絵文字・数と、付け外しした人が付けているか
 
 #### MessagePoll
 - メッセージに付ける投票。選択肢 `MessagePollOption` は2〜10個で、1人が選べる数 `vote_limit` と締め切り `ends_at` を作った人が決める
-- 票は `POST /media/message/<ulid>/poll/vote`、作った人が締め切るのは `POST /media/message/<ulid>/poll/close`。締め切りを過ぎると締め切った扱いになる
+- 票は `POST /interaction/message/<ulid>/poll/vote`、作った人が締め切るのは `POST /interaction/message/<ulid>/poll/close`。締め切りを過ぎると締め切った扱いになる
 - 投票は匿名にする。選択肢ごとの数 `vote_count`・投票した人数 `voter_count`・自分が選んだか `is_voted` だけを返し、誰がどれを選んだかは見せない
 
 #### Follow

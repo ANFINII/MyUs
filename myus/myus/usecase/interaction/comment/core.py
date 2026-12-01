@@ -13,10 +13,10 @@ from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.transaction import atomic_result
 from .convert import get_comment_data, save_comment_data, delete_comment_data
 from .dto import CommentCreateDTO, CommentDTO
-from ..analytics.convert import save_analytics_count_data
-from ..media.common import get_media_repository
-from ..notification.convert import create_notification_data
-from ..user.convert import get_author_data
+from ...analytics.convert import save_analytics_count_data
+from ...media.common import get_media_repository
+from ...notification.convert import create_notification_data
+from ...user.convert import get_author_data
 
 
 @Result.shield_exception()

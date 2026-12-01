@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.message import ReactionEmoji
-from ..user.dto import AuthorDTO
+from ...user.dto import AuthorDTO
 
 
 @dataclass(frozen=True, slots=True)

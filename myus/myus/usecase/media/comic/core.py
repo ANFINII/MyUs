@@ -23,7 +23,7 @@ from .dto import ComicCreateDTO, ComicDetailDTO
 from ..common import media_sort_type, get_media_user_data
 from ..dto import MediaCreateDTO
 from ...channel.core import get_channel_data
-from ...comment.convert import get_comments_data
+from ...interaction.comment.convert import get_comments_data
 from ...metadata.category.convert import get_category_data
 from ...notification.convert import create_notification_data
 from ...payment.membership.convert import get_channel_member_data

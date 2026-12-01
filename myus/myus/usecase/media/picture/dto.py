@@ -3,7 +3,7 @@ from datetime import datetime
 from myus.domain.media.picture.data import PictureImageData
 from myus.domain.payment.product.data import ProductData
 from ..dto import MediaDetailDTO
-from ...comment.dto import CommentDTO
+from ...interaction.comment.dto import CommentDTO
 
 
 @dataclass(frozen=True, slots=True)

@@ -1,14 +1,14 @@
 from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
-from myus.usecase.comment.core import create_comment, delete_comment, update_comment
-from myus.usecase.comment.dto import CommentCreateDTO
+from myus.usecase.interaction.comment.core import create_comment, delete_comment, update_comment
+from myus.usecase.interaction.comment.dto import CommentCreateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from .schema import CommentCreateIn, CommentOut, CommentUpdateIn
-from ..auth.router import auth_check
-from ..common.schema import ErrorOut, ErrorType, SuccessOut
-from ..user.schema import AuthorOut
+from ...auth.router import auth_check
+from ...common.schema import ErrorOut, ErrorType, SuccessOut
+from ...user.schema import AuthorOut
 
 
 class CommentAPI:

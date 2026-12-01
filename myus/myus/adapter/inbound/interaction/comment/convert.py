@@ -1,6 +1,6 @@
-from myus.usecase.comment.dto import CommentDTO, ReplyDTO
+from myus.usecase.interaction.comment.dto import CommentDTO, ReplyDTO
 from .schema import CommentOut, ReplyOut
-from ..user.convert import convert_author
+from ...user.convert import convert_author
 
 
 def convert_comments(objs: list[CommentDTO]) -> list[CommentOut]:
