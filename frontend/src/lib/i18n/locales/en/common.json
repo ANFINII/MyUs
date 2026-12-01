@@ -1252,10 +1252,9 @@
         "title": "Use of External Services",
         "p1": "Stripe: payments and sending earnings to posters",
         "p2": "Amazon Web Services: storing and delivering data, and sending emails",
-        "p3": "Google Tag Manager and Google Analytics: viewing records of the site are sent to the operator's Google Analytics",
-        "p4": "Google, OpenAI, Anthropic: when a user with AI integration asks the AI, the question and chat content are sent to the provider that user chose",
-        "p5": "These companies are based in the United States, and personal information may be handled outside Japan.",
-        "p6": "Cookies are used to keep you logged in and to measure views with Google Analytics."
+        "p3": "Google, OpenAI, Anthropic: when a user with AI integration asks the AI, the question and chat content are sent to the provider that user chose",
+        "p4": "These companies are based in the United States, and personal information may be handled outside Japan.",
+        "p5": "Cookies are used to keep you logged in."
       },
       "security": {
         "title": "Security",
