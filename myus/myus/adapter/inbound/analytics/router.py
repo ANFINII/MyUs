@@ -18,6 +18,24 @@ class AnalyticsAPI:
     router = Router()
 
     @staticmethod
+    @router.post("/watch", response={200: None, 400: ErrorOut, 500: ErrorOut})
+    def create_watch(request: HttpRequest, input: AnalyticsWatchIn):
+        log.info("request", input=input)
+
+        ret = increment_media_watch(input.media_type, input.ulid, input.seconds, input.positions)
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        return 200, None
+
+    @staticmethod
     @router.get("", response={200: AnalyticsOut, 400: ErrorOut, 500: ErrorOut})
     def get(request: HttpRequest, period: AnalyticsPeriod, media_type: MediaType | None = None):
         log.info("request", period=period.value, media_type=media_type)
@@ -97,21 +115,3 @@ class AnalyticsAPI:
             sources=[AnalyticsSourceOut(source=s.source, count=s.count) for s in analytics.sources],
             retention=analytics.retention,
         )
-
-    @staticmethod
-    @router.post("/watch", response={200: None, 400: ErrorOut, 500: ErrorOut})
-    def create_watch(request: HttpRequest, input: AnalyticsWatchIn):
-        log.info("request", input=input)
-
-        ret = increment_media_watch(input.media_type, input.ulid, input.seconds, input.positions)
-        if ret.is_err:
-            message = ret.err_value.message
-            match ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ret.err_value)
-
-        return 200, None

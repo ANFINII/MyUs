@@ -47,6 +47,34 @@ class ChannelAPI:
         return 200, ChannelCreateOut(ulid=ulid)
 
     @staticmethod
+    @router.post("/subscribe", response={200: SubscribeOut, 400: ErrorOut, 500: ErrorOut})
+    def save_subscribe(request: HttpRequest, input: SubscribeIn):
+        log.info("request", input=input)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        subscribe_ret = upsert_subscribe(user_id, input.channel_ulid, input.is_subscribe)
+        if subscribe_ret.is_err:
+            message = subscribe_ret.err_value.message
+            match subscribe_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(subscribe_ret.err_value)
+
+        subscribe = subscribe_ret.ok_value
+        data = SubscribeOut(is_subscribe=subscribe.is_subscribe, subscriber_count=subscribe.subscriber_count)
+        return 200, data
+
+    @staticmethod
     @router.get("/subscribe", response={200: list[ChannelOut], 400: ErrorOut, 500: ErrorOut})
     def list_subscribe(request: HttpRequest):
         log.info("request")
@@ -77,34 +105,6 @@ class ChannelAPI:
             for c in channels
         ]
 
-        return 200, data
-
-    @staticmethod
-    @router.post("/subscribe", response={200: SubscribeOut, 400: ErrorOut, 500: ErrorOut})
-    def save_subscribe(request: HttpRequest, input: SubscribeIn):
-        log.info("request", input=input)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        subscribe_ret = upsert_subscribe(user_id, input.channel_ulid, input.is_subscribe)
-        if subscribe_ret.is_err:
-            message = subscribe_ret.err_value.message
-            match subscribe_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(subscribe_ret.err_value)
-
-        subscribe = subscribe_ret.ok_value
-        data = SubscribeOut(is_subscribe=subscribe.is_subscribe, subscriber_count=subscribe.subscriber_count)
         return 200, data
 
     @staticmethod
