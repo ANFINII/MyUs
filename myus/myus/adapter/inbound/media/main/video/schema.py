@@ -30,16 +30,6 @@ class VideoUploadPartIn(BaseModel):
     part_numbers: list[int]
 
 
-class UploadPartIn(BaseModel):
-    part_number: int
-    etag: str
-
-
-class VideoUploadCompleteIn(BaseModel):
-    token: str
-    parts: list[UploadPartIn]
-
-
 class VideoUpdateIn(BaseModel):
     category_ulid: str
     title: Title

@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { err, ok } from 'neverthrow'
 import { ApiOut } from 'lib/error'
-import { UploadPartIn } from 'types/internal/media/input'
-import { postVideoUpload, postVideoUploadPart, putVideoUploadPart, postVideoUploadComplete } from 'api/internal/media/upload'
+import { postVideoUpload, postVideoUploadPart, putVideoUploadPart } from 'api/internal/media/upload'
 
 const PART_URL_COUNT = 10
 const PARALLEL_COUNT = 3
@@ -23,7 +22,6 @@ export function useVideoUpload(): OutProps {
 
     const { token, partSize, partCount } = startRet.value
     const loaded = new Array<number>(partCount).fill(0)
-    const parts: UploadPartIn[] = []
     const handleLoaded = (index: number) => (value: number) => {
       loaded[index] = value
       setPercent(Math.floor((loaded.reduce((sum, n) => sum + n, 0) / file.size) * 100))
@@ -43,15 +41,11 @@ export function useVideoUpload(): OutProps {
             return putVideoUploadPart(urls[i + j] ?? '', file.slice(index * partSize, (index + 1) * partSize), handleLoaded(index))
           }),
         )
-        for (const [j, ret] of rets.entries()) {
+        for (const ret of rets) {
           if (ret.isErr()) return err(ret.error)
-          parts.push({ partNumber: batch[j] ?? 0, etag: ret.value })
         }
       }
     }
-
-    const completeRet = await postVideoUploadComplete({ token, parts })
-    if (completeRet.isErr()) return err(completeRet.error)
 
     return ok(token)
   }

@@ -1,13 +1,18 @@
 from myus.domain.media.video.data import VideoData
 from myus.domain.media.video.interface import VideoInterface
 from myus.injectors.container import injector
-from myus.utils.common.result import FatalError, Result
+from myus.utils.common.logger import log
+from myus.utils.common.result import FatalError, Result, ValidateError, ValidationError
 from myus.utils.enum.media import CommentTypeNo, MediaType
 from myus.utils.enum.notification import NotificationObjectType
+from myus.utils.enum.upload import MediaUpload
+from myus.utils.functions.file import complete_multipart_upload, delete_stored_file, read_upload_token, stored_file_size
+from myus.utils.functions.media import is_stored_media
 from ...collection.series.convert import delete_series_media_data
 from ...interaction.comment.convert import delete_comments_data
 from ...metadata.relation.convert import delete_media_relation_data
 from ....notification.convert import delete_notification_data
+from ....payment.subscription.convert import get_video_max_size_data
 
 
 @Result.shield_exception()
@@ -58,3 +63,29 @@ def delete_video_data(ids: list[int]) -> Result[None, FatalError]:
         return Result.err(relation_ret.err_value)
 
     return Result.ok(None)
+
+
+@Result.shield_exception()
+def save_uploaded_video_data(token: str, user_id: int) -> Result[str, ValidateError]:
+    data = read_upload_token(token)
+    if data is None or data.user_id != user_id:
+        log.warning("invalid token", user_id=user_id)
+        return Result.err(ValidationError("error.uploadFailed"))
+
+    max_size_ret = get_video_max_size_data(user_id)
+    if max_size_ret.is_err:
+        return Result.err(max_size_ret.err_value)
+
+    max_size = max_size_ret.ok_value
+    complete_multipart_upload(data.path, data.upload_id)
+    if stored_file_size(data.path) > max_size:
+        log.warning("too large", path=data.path, max_size=max_size)
+        delete_stored_file(data.path)
+        return Result.err(ValidationError("error.fileTooLarge"))
+
+    if not is_stored_media(data.path, MediaUpload.VIDEO):
+        log.warning("unsupported format", path=data.path)
+        delete_stored_file(data.path)
+        return Result.err(ValidationError("error.fileTypeInvalid"))
+
+    return Result.ok(data.path)

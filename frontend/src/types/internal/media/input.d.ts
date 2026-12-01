@@ -28,16 +28,6 @@ export interface VideoUploadPartIn {
   partNumbers: number[]
 }
 
-export interface UploadPartIn {
-  partNumber: number
-  etag: string
-}
-
-export interface VideoUploadCompleteIn {
-  token: string
-  parts: UploadPartIn[]
-}
-
 export interface AudioCreateIn extends MediaCreateIn {
   lyric: string
   image?: File

@@ -143,6 +143,6 @@ class PaymentEvent(models.Model):
 - 定義: 汎用のもの → 一覧 → 詳細。`lib/query/options.ts` などでは `user` を先頭に置く
 - 変換の関数: `convert` 系 → `marshal` 系 → それ以外
 - Interface と Repository のメソッド: `get_ids` → `bulk_get` → `bulk_save` → `bulk_delete` → 判定の `is_liked` など → `count` → 加算の `save_view_count` など
-- API の class のメソッド: `create` → `list_me` → `get_me` → `list` → `get` → `update` → `delete` → その API だけの操作。無いものは飛ばす。その API だけの操作は、流れのあるものを起きる順の `create_upload` → `create_upload_part` → `create_upload_complete` にし、下のリソースを同じ順の `get_hires` → `update_hires` → `delete_hires` にする。パスが `/upload`・`/global`・`/subscribe` のように固定の語で始まるその API だけの操作は、`get_me` の後ろ、`list` の前に置く。動画は `create` → `list_me` → `get_me` → `create_upload` → `create_upload_part` → `create_upload_complete` → `list` → `get` → `update` → `delete`
+- API の class のメソッド: `create` → `list_me` → `get_me` → `list` → `get` → `update` → `delete` → その API だけの操作。無いものは飛ばす。その API だけの操作は、流れのあるものを起きる順の `create_upload` → `create_upload_part` にし、下のリソースを同じ順の `get_hires` → `update_hires` → `delete_hires` にする。パスが `/upload`・`/global`・`/subscribe` のように固定の語で始まるその API だけの操作は、`get_me` の後ろ、`list` の前に置く。動画は `create` → `list_me` → `get_me` → `create_upload` → `create_upload_part` → `list` → `get` → `update` → `delete`
 - import: [backend.md](backend.md) の「インポート」と [frontend.md](frontend.md) の「インポート順序」に従う
 - FE の hooks と useState: [frontend.md](frontend.md) の「hooks の並び」「hooks の前後の変数」「useState」に従う

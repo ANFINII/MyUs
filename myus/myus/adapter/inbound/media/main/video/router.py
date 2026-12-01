@@ -2,15 +2,14 @@ from typing import assert_never
 from ninja import File, Form, Router, UploadedFile
 from django.http import HttpRequest
 from myus.domain.media.common import MEDIA_PAGE_SIZE
-from myus.usecase.media.main.video.core import get_videos_me, get_video_me, update_video, delete_videos, create_video, start_video_upload, get_video_upload_part_urls, complete_video_upload, get_videos, get_video_detail
-from myus.usecase.media.main.video.dto import VideoCreateDTO, VideoUploadCreateDTO, VideoUploadPartDTO, VideoUploadCompleteDTO, VideoUpdateDTO
+from myus.usecase.media.main.video.core import get_videos_me, get_video_me, update_video, delete_videos, create_video, start_video_upload, get_video_upload_part_urls, get_videos, get_video_detail
+from myus.usecase.media.main.video.dto import VideoCreateDTO, VideoUploadCreateDTO, VideoUploadPartDTO, VideoUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
-from myus.utils.constants.upload import UploadPartData
 from myus.utils.enum.error import ErrorType
 from myus.utils.enum.media import MediaSort
 from .convert import convert_videos
-from .schema import VideoCreateIn, VideoUploadCreateIn, VideoUploadPartIn, VideoUploadCompleteIn, VideoUploadOut, VideoUploadPartOut, VideoListOut, VideoDetailOut, VideoDetailsOut, VideoUpdateIn, VideoOut
+from .schema import VideoCreateIn, VideoUploadCreateIn, VideoUploadPartIn, VideoUploadOut, VideoUploadPartOut, VideoListOut, VideoDetailOut, VideoDetailsOut, VideoUpdateIn, VideoOut
 from ..schema import MediaCreateOut, MediaSeriesOut
 from ...interaction.comment.convert import convert_comments
 from ...metadata.hashtag.convert import convert_hashtags
@@ -168,34 +167,6 @@ class VideoAPI:
 
         urls = ret.ok_value
         return 200, VideoUploadPartOut(urls=urls)
-
-    @staticmethod
-    @router.post("/upload/complete", response={200: None, 400: ErrorOut, 500: ErrorOut})
-    def create_upload_complete(request: HttpRequest, input: VideoUploadCompleteIn):
-        log.info("request", part_count=len(input.parts))
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        parts = [UploadPartData(part_number=p.part_number, etag=p.etag) for p in input.parts]
-        dto = VideoUploadCompleteDTO(token=input.token, parts=parts)
-        ret = complete_video_upload(user_id, dto)
-        if ret.is_err:
-            message = ret.err_value.message
-            match ret.err_value:
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ret.err_value)
-
-        return 200, None
 
     @staticmethod
     @router.get("", response={200: VideoListOut, 500: ErrorOut})

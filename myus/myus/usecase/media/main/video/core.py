@@ -15,12 +15,12 @@ from myus.utils.enum.media import CommentType, EncodeStatus, MediaSort, MediaTyp
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
-from myus.utils.functions.file import complete_multipart_upload, create_upload_part_url, create_upload_token, delete_stored_file, file_extension, get_uploaded_path, read_upload_token, start_multipart_upload, stored_file_size, video_path
+from myus.utils.functions.file import create_upload_part_url, create_upload_token, file_extension, read_upload_token, start_multipart_upload, video_path
 from myus.utils.functions.map import comment_type_no_map
-from myus.utils.functions.media import is_stored_media, save_upload, upload_rule, validate_uploads
+from myus.utils.functions.media import save_upload, upload_rule, validate_uploads
 from myus.utils.functions.transaction import atomic_result
-from .convert import create_video_data, save_video_data, delete_video_data
-from .dto import VideoCreateDTO, VideoUploadCreateDTO, VideoUploadPartDTO, VideoUploadCompleteDTO, VideoDetailDTO, VideoUploadDTO, VideoUpdateDTO
+from .convert import create_video_data, save_video_data, delete_video_data, save_uploaded_video_data
+from .dto import VideoCreateDTO, VideoUploadCreateDTO, VideoUploadPartDTO, VideoDetailDTO, VideoUploadDTO, VideoUpdateDTO
 from ...collection.series.convert import get_media_series_data
 from ...common import media_sort_type, get_media_user_data
 from ...dto import MediaCreateDTO
@@ -41,11 +41,6 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Re
     upload_ret = validate_uploads([(image, ImageUpload.VIDEO)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
-
-    uploaded_path = get_uploaded_path(input.video_upload, user_id)
-    if uploaded_path == "":
-        log.warning("upload not found", user_id=user_id)
-        return Result.err(ValidationError("error.uploadFailed"))
 
     channel_ret = get_channel_data(input.channel_ulid)
     if channel_ret.is_err:
@@ -69,6 +64,11 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Re
         return Result.err(category_data_ret.err_value)
 
     category_data = category_data_ret.ok_value
+    uploaded_ret = save_uploaded_video_data(input.video_upload, user_id)
+    if uploaded_ret.is_err:
+        return Result.err(uploaded_ret.err_value)
+
+    uploaded_path = uploaded_ret.ok_value
 
     new_data = VideoData(
         id=0,
@@ -156,32 +156,6 @@ def get_video_upload_part_urls(user_id: int, input: VideoUploadPartDTO) -> Resul
         return Result.err(ValidationError("error.uploadFailed"))
 
     return Result.ok([create_upload_part_url(data.path, data.upload_id, n) for n in input.part_numbers])
-
-
-@Result.shield_exception()
-def complete_video_upload(user_id: int, input: VideoUploadCompleteDTO) -> Result[None, ValidateError]:
-    data = read_upload_token(input.token)
-    if data is None or data.user_id != user_id:
-        log.warning("invalid token", user_id=user_id)
-        return Result.err(ValidationError("error.uploadFailed"))
-
-    max_size_ret = get_video_max_size_data(user_id)
-    if max_size_ret.is_err:
-        return Result.err(max_size_ret.err_value)
-
-    max_size = max_size_ret.ok_value
-    complete_multipart_upload(data.path, data.upload_id, input.parts)
-    if stored_file_size(data.path) > max_size:
-        log.warning("too large", path=data.path, max_size=max_size)
-        delete_stored_file(data.path)
-        return Result.err(ValidationError("error.fileTooLarge"))
-
-    if not is_stored_media(data.path, MediaUpload.VIDEO):
-        log.warning("unsupported format", path=data.path)
-        delete_stored_file(data.path)
-        return Result.err(ValidationError("error.fileTypeInvalid"))
-
-    return Result.ok(None)
 
 
 @Result.shield_exception()
@@ -399,10 +373,11 @@ def update_video(user_id: int, ulid: str, input: VideoUpdateDTO, image: Uploaded
         if obj.encode_status != EncodeStatus.FAILED:
             log.warning("not encode failed", ulid=ulid)
             return Result.err(ValidationError("error.saveFailed"))
-        uploaded_path = get_uploaded_path(input.video_upload, user_id)
-        if uploaded_path == "":
-            log.warning("upload not found", ulid=ulid, user_id=user_id)
-            return Result.err(ValidationError("error.uploadFailed"))
+        uploaded_ret = save_uploaded_video_data(input.video_upload, user_id)
+        if uploaded_ret.is_err:
+            return Result.err(uploaded_ret.err_value)
+
+        uploaded_path = uploaded_ret.ok_value
         update_data = replace(update_data, video=uploaded_path, convert="", encode_status=EncodeStatus.ENCODING)
 
     category_data_ret = get_category_data(input.category_ulid)

@@ -258,11 +258,10 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 
 1. `POST /media/video/upload`：持ち主・拡張子と、大きさがプランの上限を超えないかを確かめ、分割のアップロードを始める。保存先と ID を署名した札 `token`・1つの大きさ・数を返す
 2. `POST /media/video/upload/part`：番号ごとに、1時間だけ使える PUT の URL を返す。EC2 のロールの鍵が数時間で切れるので、FE は送る直前に10個ずつ取る
-3. FE の `useVideoUpload` が 100MB ずつ3つ並べて PUT し、返ってきた `ETag` を集める。送った量をボタンに出す
-4. `POST /media/video/upload/complete`：分割をまとめ、本当の大きさと ffprobe で中身を確かめる。だめなら消して `error.fileTooLarge`・`error.fileTypeInvalid`
-5. 作成と編集の API には、ファイルの代わりに札を `video_upload` で渡す。札の持ち主と、保存先にファイルがあるかを確かめる
+3. FE の `useVideoUpload` が 100MB ずつ3つ並べて PUT する。送った量をボタンに出す
+4. 作成と編集の API には、ファイルの代わりに札を `video_upload` で渡す。ほかの確かめのあと、札の持ち主を確かめ、保存先に届いた部分を調べてつなげ、本当の大きさと ffprobe で中身を確かめる。だめなら消して `error.fileTooLarge`・`error.fileTypeInvalid`
 
-本番は S3 のマルチパートのアップロード。開発は、DEBUG のときだけの `upload_part` が `MEDIA_ROOT/.multipart/` に部分を受け取り、終えるときにつなげる。処理は `utils/functions/file.py` の `start_multipart_upload` などで、`S3Storage` かどうかで分ける。途中でやめた分割は、S3 の設定で7日で消える。
+本番は S3 のマルチパートのアップロード。開発は、DEBUG のときだけの `upload_part` が `MEDIA_ROOT/.multipart/` に部分を受け取り、作成と編集のときにつなげる。処理は `utils/functions/file.py` の `start_multipart_upload` などで、`S3Storage` かどうかで分ける。途中でやめた分割は、S3 の設定で7日で消える。
 
 動画は変換前の `Encoding` のまま保存し、worker の `encode_videos` が古い順に ffmpeg で HLS に変換する。docker-compose では `myus_encoder` で動かす。元の動画を一時フォルダに取り出して変換し、できた `.m3u8`・`.ts`・`.mp4` を保存先に上げて `Done` にする。続けて3回失敗したら壊れたファイルとみなして `Failed` にし、それ以上は試さない。公開の一覧・詳細には `Done` の動画だけを出す。`Failed` の動画は、管理画面の一覧に「変換に失敗しました」と出し、編集で動画のファイルを上げ直すと `Encoding` に戻る。
 

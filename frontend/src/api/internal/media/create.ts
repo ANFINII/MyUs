@@ -6,7 +6,7 @@ import { apiVideos, apiAudios, apiBlogs, apiComics, apiPictures, apiChats } from
 import { camelSnake } from 'utils/functions/convert'
 
 export const postVideoCreate = async (request: VideoCreateIn): Promise<ApiOut<MediaCreateOut>> => {
-  return await apiOut(apiClient('form').post(apiVideos, camelSnake(request)))
+  return await apiOut(apiClient('form', LARGE_UPLOAD_TIMEOUT_MS).post(apiVideos, camelSnake(request)))
 }
 
 export const postAudioCreate = async (request: AudioCreateIn): Promise<ApiOut<MediaCreateOut>> => {
