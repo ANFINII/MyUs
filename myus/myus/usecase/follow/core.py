@@ -107,4 +107,4 @@ def upsert_follow(follower: UserAllData, ulid: str, is_follow: bool) -> Result[F
         return Result.err(save_ret.err_value)
 
     follower_count = save_ret.ok_value
-    return Result.ok(FollowDTO(is_follow=is_follow, follower_count=follower_count))
+    return Result.ok(FollowDTO(follower_count=follower_count, is_follow=is_follow))

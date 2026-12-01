@@ -84,10 +84,10 @@ def get_playlist(user_id: int | None, ulid: str) -> Result[PlaylistDetailDTO, Fi
     thumbnail_ulids = [m.ulid for m in audios if playlist.image and audio_image(m) == playlist.image]
     return Result.ok(PlaylistDetailDTO(
         ulid=playlist.ulid,
+        thumbnail_ulid=thumbnail_ulids[0] if len(thumbnail_ulids) > 0 else "",
         title=playlist.title,
         description=playlist.description,
         image=playlist_image(audios, playlist.image),
-        thumbnail_ulid=thumbnail_ulids[0] if len(thumbnail_ulids) > 0 else "",
         is_published=playlist.is_published,
         is_owner=is_owner,
         updated_at=playlist.updated_at,

@@ -29,7 +29,7 @@ class CommentDTO:
 
 @dataclass(frozen=True, slots=True)
 class CommentCreateDTO:
-    text: str
     type_name: CommentType
     object_ulid: str
     parent_ulid: str
+    text: str

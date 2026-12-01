@@ -52,11 +52,11 @@ def get_notification(user_id: int) -> Result[NotificationDTO, FatalError]:
 
         item = NotificationItemDTO(
             ulid=o.ulid,
-            sender=sender,
-            receiver=user_map.get(o.receiver_id),
             type_no=o.type_no,
             type_name=o.type_name,
             object_type=o.object_type,
+            is_confirmed=o.id in confirmed_ids,
+            sender=sender,
             content_object=NotificationContentData(
                 id=o.object_id,
                 ulid=o.content.ulid,
@@ -67,7 +67,7 @@ def get_notification(user_id: int) -> Result[NotificationDTO, FatalError]:
                 text=o.content.text,
                 view_count=o.content.view_count,
             ),
-            is_confirmed=o.id in confirmed_ids,
+            receiver=user_map.get(o.receiver_id),
         )
         items.append(item)
 

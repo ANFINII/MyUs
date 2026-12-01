@@ -3,8 +3,8 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True, slots=True)
 class AuthorDTO:
-    avatar: str
     ulid: str
+    avatar: str
     nickname: str
     follower_count: int
 
@@ -18,5 +18,5 @@ class MediaUserDTO:
 
 @dataclass(frozen=True, slots=True)
 class LikeDTO:
-    is_like: bool
     like_count: int
+    is_like: bool

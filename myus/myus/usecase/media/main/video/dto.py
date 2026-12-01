@@ -8,13 +8,13 @@ from ...interaction.comment.dto import CommentDTO
 class VideoCreateDTO:
     channel_ulid: str
     category_ulid: str
-    is_limited: bool
-    is_published: bool
-    published_at: datetime
-    is_ad_shown: bool
     title: str
     content: str
     video_upload: str
+    is_ad_shown: bool
+    is_limited: bool
+    is_published: bool
+    published_at: datetime
 
 
 @dataclass(frozen=True, slots=True)
@@ -36,11 +36,11 @@ class VideoUpdateDTO:
     category_ulid: str
     title: str
     content: str
+    video_upload: str
+    is_ad_shown: bool
     is_limited: bool
     is_published: bool
     published_at: datetime
-    is_ad_shown: bool
-    video_upload: str
 
 
 @dataclass(frozen=True, slots=True)
