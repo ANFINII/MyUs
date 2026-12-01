@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { paymentMembershipQuery } from 'lib/query/options'
-import { postPaymentMembershipCancel, postPaymentCheckoutMembership } from 'api/internal/payment'
+import { postPaymentMembershipCancel, postPaymentMembershipCheckout } from 'api/internal/payment'
 import { FetchError } from 'utils/constants/enum'
 import { toLocale } from 'utils/functions/convert'
 import { toDate } from 'utils/functions/datetime'
@@ -42,7 +42,7 @@ export default function MembershipButton(props: Props): React.JSX.Element {
   const handleJoin = async () => {
     handleLoading(true)
     const locale = toLocale(router.locale)
-    const ret = await postPaymentCheckoutMembership({ channelUlid, locale })
+    const ret = await postPaymentMembershipCheckout({ channelUlid, locale })
     if (ret.isErr()) {
       handleLoading(false)
       handleToast(errorMessage(ret.error, FetchError.Post), true)

@@ -60,6 +60,8 @@ ids: list[int] = ids_ret.ok_value
 - 一覧を返すものを `get` にしない
 - 名詞は単数にする。`list` が複数を表す: `list_follower`・`list_subscribe`・`list_child`。`list_followers` にしない
 - HTTP の名前・`toggle`・`manage` は使わない
+- 決済も上の動詞にする。解約は解約の予約を作る・消す `create_subscription_cancel`・`delete_subscription_cancel`、webhook は届いたイベントを記録する `create_webhook`
+- 上の動詞に当てはまらないのは認証だけで、その操作の動詞を使う: `signup`・`login`・`logout`・`refresh`・`withdrawal`・`reset_password`
 
 ```python
 # よい例

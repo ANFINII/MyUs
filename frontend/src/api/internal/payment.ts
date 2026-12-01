@@ -1,8 +1,8 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { AdvertisePriceOut, AdvertisePriceParams } from 'types/internal/advertise'
-import { PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentAdvertiseCheckoutIn, PaymentCancelOut, PaymentChangeIn, PaymentCheckoutIn, PaymentCheckoutOut, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipIn, PaymentMembershipOut, PaymentMethodIn, PaymentMethodOut, PaymentPlanOut, PaymentProductCheckoutIn, PaymentSellerOnboardIn, PaymentSellerOnboardOut, PaymentSellerOut, PaymentSaleOut, PaymentSubscriptionOut } from 'types/internal/payment'
-import { apiPaymentAdCancel, apiPaymentAdPrice, apiPaymentCancel, apiPaymentCancelRevoke, apiPaymentChange, apiPaymentCheckout, apiPaymentCheckoutAd, apiPaymentCheckoutMembership, apiPaymentCheckoutProduct, apiPaymentMembership, apiPaymentMembershipCancel, apiPaymentMembershipDelete, apiPaymentMethod, apiPaymentPlans, apiPaymentSeller, apiPaymentSellerOnboard, apiPaymentSellerSales, apiPaymentSubscription } from 'api/uri'
+import { PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentAdvertiseCheckoutIn, PaymentCancelOut, PaymentCheckoutOut, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipIn, PaymentMembershipOut, PaymentMethodIn, PaymentMethodOut, PaymentPlanOut, PaymentProductCheckoutIn, PaymentSaleOut, PaymentSellerOnboardIn, PaymentSellerOnboardOut, PaymentSellerOut, PaymentSubscriptionCheckoutIn, PaymentSubscriptionIn, PaymentSubscriptionOut } from 'types/internal/payment'
+import { apiPaymentAdCancel, apiPaymentAdCheckout, apiPaymentAdPrice, apiPaymentMembership, apiPaymentMembershipCancel, apiPaymentMembershipCheckout, apiPaymentMethod, apiPaymentPlans, apiPaymentProductCheckout, apiPaymentSeller, apiPaymentSellerOnboard, apiPaymentSellerSales, apiPaymentSubscription, apiPaymentSubscriptionCancel, apiPaymentSubscriptionCheckout } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const getPaymentSubscription = async (): Promise<ApiOut<PaymentSubscriptionOut>> => {
@@ -13,40 +13,60 @@ export const getPaymentPlans = async (): Promise<ApiOut<PaymentPlanOut[]>> => {
   return await apiOut(apiClient('json').get(apiPaymentPlans))
 }
 
-export const postPaymentCheckout = async (request: PaymentCheckoutIn): Promise<ApiOut<PaymentCheckoutOut>> => {
-  return await apiOut(apiClient('json').post(apiPaymentCheckout, camelSnake(request)))
+export const postPaymentSubscriptionCheckout = async (request: PaymentSubscriptionCheckoutIn): Promise<ApiOut<PaymentCheckoutOut>> => {
+  return await apiOut(apiClient('json').post(apiPaymentSubscriptionCheckout, camelSnake(request)))
 }
 
-export const postPaymentCheckoutProduct = async (request: PaymentProductCheckoutIn): Promise<ApiOut<PaymentCheckoutOut>> => {
-  return await apiOut(apiClient('json').post(apiPaymentCheckoutProduct, camelSnake(request)))
+export const putPaymentSubscription = async (request: PaymentSubscriptionIn): Promise<ApiOut<void>> => {
+  return await apiOut(apiClient('json').put(apiPaymentSubscription, camelSnake(request)))
+}
+
+export const postPaymentMethod = async (request: PaymentMethodIn): Promise<ApiOut<PaymentMethodOut>> => {
+  return await apiOut(apiClient('json').post(apiPaymentMethod, camelSnake(request)))
+}
+
+export const postPaymentSubscriptionCancel = async (): Promise<ApiOut<PaymentCancelOut>> => {
+  return await apiOut(apiClient('json').post(apiPaymentSubscriptionCancel))
+}
+
+export const deletePaymentSubscriptionCancel = async (): Promise<ApiOut<void>> => {
+  return await apiOut(apiClient('json').delete(apiPaymentSubscriptionCancel))
+}
+
+export const postPaymentProductCheckout = async (request: PaymentProductCheckoutIn): Promise<ApiOut<PaymentCheckoutOut>> => {
+  return await apiOut(apiClient('json').post(apiPaymentProductCheckout, camelSnake(request)))
+}
+
+export const getPaymentMembership = async (channelUlid: string): Promise<ApiOut<PaymentMembershipOut>> => {
+  return await apiOut(apiClient('json').get(apiPaymentMembership, { params: { channel: channelUlid } }))
+}
+
+export const postPaymentMembership = async (request: PaymentMembershipIn): Promise<ApiOut<void>> => {
+  return await apiOut(apiClient('json').post(apiPaymentMembership, camelSnake(request)))
+}
+
+export const deletePaymentMembership = async (request: PaymentMembershipChannelIn): Promise<ApiOut<void>> => {
+  return await apiOut(apiClient('json').delete(apiPaymentMembership, { data: camelSnake(request) }))
+}
+
+export const postPaymentMembershipCheckout = async (request: PaymentMembershipCheckoutIn): Promise<ApiOut<PaymentCheckoutOut>> => {
+  return await apiOut(apiClient('json').post(apiPaymentMembershipCheckout, camelSnake(request)))
+}
+
+export const postPaymentMembershipCancel = async (request: PaymentMembershipChannelIn): Promise<ApiOut<PaymentCancelOut>> => {
+  return await apiOut(apiClient('json').post(apiPaymentMembershipCancel, camelSnake(request)))
 }
 
 export const getPaymentAdPrice = async (params: AdvertisePriceParams): Promise<ApiOut<AdvertisePriceOut>> => {
   return await apiOut(apiClient('json').get(apiPaymentAdPrice, { params }))
 }
 
-export const postPaymentCheckoutAd = async (request: PaymentAdvertiseCheckoutIn): Promise<ApiOut<PaymentCheckoutOut>> => {
-  return await apiOut(apiClient('json').post(apiPaymentCheckoutAd, camelSnake(request)))
+export const postPaymentAdCheckout = async (request: PaymentAdvertiseCheckoutIn): Promise<ApiOut<PaymentCheckoutOut>> => {
+  return await apiOut(apiClient('json').post(apiPaymentAdCheckout, camelSnake(request)))
 }
 
 export const postPaymentAdCancel = async (request: PaymentAdvertiseCancelIn): Promise<ApiOut<PaymentAdvertiseCancelOut>> => {
   return await apiOut(apiClient('json').post(apiPaymentAdCancel, camelSnake(request)))
-}
-
-export const postPaymentCancel = async (): Promise<ApiOut<PaymentCancelOut>> => {
-  return await apiOut(apiClient('json').post(apiPaymentCancel))
-}
-
-export const postPaymentCancelRevoke = async (): Promise<ApiOut<void>> => {
-  return await apiOut(apiClient('json').post(apiPaymentCancelRevoke))
-}
-
-export const postPaymentChange = async (request: PaymentChangeIn): Promise<ApiOut<void>> => {
-  return await apiOut(apiClient('json').post(apiPaymentChange, camelSnake(request)))
-}
-
-export const postPaymentMethod = async (request: PaymentMethodIn): Promise<ApiOut<PaymentMethodOut>> => {
-  return await apiOut(apiClient('json').post(apiPaymentMethod, camelSnake(request)))
 }
 
 export const getPaymentSeller = async (): Promise<ApiOut<PaymentSellerOut>> => {
@@ -59,24 +79,4 @@ export const postPaymentSellerOnboard = async (request: PaymentSellerOnboardIn):
 
 export const getPaymentSellerSales = async (year: number): Promise<ApiOut<PaymentSaleOut[]>> => {
   return await apiOut(apiClient('json').get(apiPaymentSellerSales, { params: { year } }))
-}
-
-export const getPaymentMembership = async (channelUlid: string): Promise<ApiOut<PaymentMembershipOut>> => {
-  return await apiOut(apiClient('json').get(apiPaymentMembership, { params: { channel: channelUlid } }))
-}
-
-export const postPaymentMembership = async (request: PaymentMembershipIn): Promise<ApiOut<void>> => {
-  return await apiOut(apiClient('json').post(apiPaymentMembership, camelSnake(request)))
-}
-
-export const postPaymentMembershipDelete = async (request: PaymentMembershipChannelIn): Promise<ApiOut<void>> => {
-  return await apiOut(apiClient('json').post(apiPaymentMembershipDelete, camelSnake(request)))
-}
-
-export const postPaymentCheckoutMembership = async (request: PaymentMembershipCheckoutIn): Promise<ApiOut<PaymentCheckoutOut>> => {
-  return await apiOut(apiClient('json').post(apiPaymentCheckoutMembership, camelSnake(request)))
-}
-
-export const postPaymentMembershipCancel = async (request: PaymentMembershipChannelIn): Promise<ApiOut<PaymentCancelOut>> => {
-  return await apiOut(apiClient('json').post(apiPaymentMembershipCancel, camelSnake(request)))
 }

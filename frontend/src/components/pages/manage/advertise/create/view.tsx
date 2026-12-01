@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { AdvertiseCreateIn, AdvertiseListOut, AdvertisePriceOut } from 'types/internal/advertise'
 import { postAdvertise } from 'api/internal/advertise'
-import { getPaymentAdPrice, postPaymentCheckoutAd } from 'api/internal/payment'
+import { getPaymentAdPrice, postPaymentAdCheckout } from 'api/internal/payment'
 import { AdFormat, AdType, FetchError, Region } from 'utils/constants/enum'
 import { AD_LIMIT, AD_PRICE_PARAMS, AD_WEEKS, adFormat, isAdVideoLong } from 'utils/functions/advertise'
 import { toLocale } from 'utils/functions/convert'
@@ -110,7 +110,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
       router.push('/manage/advertise')
       return
     }
-    const checkoutRet = await postPaymentCheckoutAd({ advertiseUlid: ret.value.ulid, locale: toLocale(router.locale) })
+    const checkoutRet = await postPaymentAdCheckout({ advertiseUlid: ret.value.ulid, locale: toLocale(router.locale) })
     if (checkoutRet.isErr()) {
       handleLoading(false)
       router.push(`/manage/advertise/${ret.value.ulid}`)

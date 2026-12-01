@@ -40,7 +40,7 @@ class AuthAPI:
 
     @staticmethod
     @router.get("", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def auth(request: HttpRequest):
+    def get(request: HttpRequest):
         log.info("request")
 
         ret = auth_check(request)
@@ -196,7 +196,7 @@ class AuthAPI:
 
     @staticmethod
     @router.post("/password/change", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def password_change(request: HttpRequest, response: HttpResponse, input: PasswordChangeIn):
+    def update_password(request: HttpRequest, response: HttpResponse, input: PasswordChangeIn):
         log.info("request")
 
         user_id_ret = auth_check(request)
@@ -232,7 +232,7 @@ class AuthAPI:
 
     @staticmethod
     @router.post("/password/reset/email", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut}, throttle=MailThrottle("5/10m"))
-    def password_reset_email(request: HttpRequest, input: PasswordResetEmailIn):
+    def reset_password_email(request: HttpRequest, input: PasswordResetEmailIn):
         log.info("request")
 
         ret = password_reset_send_email(input.email, input.locale)
@@ -247,7 +247,7 @@ class AuthAPI:
 
     @staticmethod
     @router.get("/password/reset/verify", response={200: PasswordResetVerifyOut, 400: ErrorOut, 500: ErrorOut})
-    def password_reset_verify(request: HttpRequest, token: str):
+    def reset_password_verify(request: HttpRequest, token: str):
         log.info("request")
 
         ret = password_reset_verify_token(token)
@@ -263,7 +263,7 @@ class AuthAPI:
 
     @staticmethod
     @router.post("/password/reset", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def password_reset(request: HttpRequest, input: PasswordResetIn):
+    def reset_password(request: HttpRequest, input: PasswordResetIn):
         log.info("request")
 
         dto = PasswordResetDTO(**input.model_dump())

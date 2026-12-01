@@ -16,7 +16,7 @@ from myus.utils.enum.advertise import AdFormat
 from myus.utils.enum.error import ErrorType
 from myus.utils.enum.i18n import Region
 from myus.utils.enum.payment import PaymentProvider, RefundError, SubscriptionStatus, WebhookVerifyError
-from .schema import MoneyOut, PaymentCheckoutIn, PaymentChangeIn, PaymentMethodIn, PaymentSubscriptionOut, PaymentPlanOut, PaymentCheckoutOut, PaymentCancelOut, PaymentMethodOut, PaymentProductCheckoutIn, PaymentMembershipIn, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipOut, PaymentAdvertiseCheckoutIn, PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentSellerOnboardIn, PaymentSellerOut, PaymentSaleOut, PaymentSellerOnboardOut, PaymentWebhookOut
+from .schema import MoneyOut, PaymentSubscriptionCheckoutIn, PaymentSubscriptionIn, PaymentMethodIn, PaymentSubscriptionOut, PaymentPlanOut, PaymentCheckoutOut, PaymentCancelOut, PaymentMethodOut, PaymentProductCheckoutIn, PaymentMembershipIn, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipOut, PaymentAdvertiseCheckoutIn, PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentSellerOnboardIn, PaymentSellerOut, PaymentSaleOut, PaymentSellerOnboardOut, PaymentWebhookOut
 from ..advertise.schema import AdvertisePriceOut
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut
@@ -29,7 +29,7 @@ class PaymentAPI:
 
     @staticmethod
     @router.get("/subscription", response={200: PaymentSubscriptionOut, 400: ErrorOut, 500: ErrorOut})
-    def subscription(request: HttpRequest):
+    def get_subscription(request: HttpRequest):
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
@@ -51,8 +51,8 @@ class PaymentAPI:
         return 200, PaymentSubscriptionOut(is_canceled=is_canceled, is_past_due=is_past_due, period_ends_at=subscription.period_ends_at)
 
     @staticmethod
-    @router.get("/plans", response={200: list[PaymentPlanOut], 400: ErrorOut, 500: ErrorOut})
-    def plans(request: HttpRequest):
+    @router.get("/plan", response={200: list[PaymentPlanOut], 400: ErrorOut, 500: ErrorOut})
+    def list_plan(request: HttpRequest):
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
@@ -76,8 +76,8 @@ class PaymentAPI:
         return 200, [PaymentPlanOut(name=p.name, price=MoneyOut(amount=p.price.amount, currency=p.price.currency)) for p in plans]
 
     @staticmethod
-    @router.post("/checkout", response={200: PaymentCheckoutOut, 400: ErrorOut, 500: ErrorOut})
-    def checkout(request: HttpRequest, input: PaymentCheckoutIn):
+    @router.post("/subscription/checkout", response={200: PaymentCheckoutOut, 400: ErrorOut, 500: ErrorOut})
+    def create_subscription_checkout(request: HttpRequest, input: PaymentSubscriptionCheckoutIn):
         log.info("request", plan=input.plan, locale=input.locale.value)
 
         user_id_ret = auth_check(request)
@@ -110,8 +110,8 @@ class PaymentAPI:
                 return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.checkoutFailed")
 
     @staticmethod
-    @router.post("/change", response={200: None, 400: ErrorOut, 500: ErrorOut})
-    def change(request: HttpRequest, input: PaymentChangeIn):
+    @router.put("/subscription", response={200: None, 400: ErrorOut, 500: ErrorOut})
+    def update_subscription(request: HttpRequest, input: PaymentSubscriptionIn):
         log.info("request", plan=input.plan)
 
         user_id_ret = auth_check(request)
@@ -145,7 +145,7 @@ class PaymentAPI:
 
     @staticmethod
     @router.post("/method", response={200: PaymentMethodOut, 400: ErrorOut, 500: ErrorOut})
-    def method(request: HttpRequest, input: PaymentMethodIn):
+    def create_method(request: HttpRequest, input: PaymentMethodIn):
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
@@ -174,8 +174,8 @@ class PaymentAPI:
                 return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.paymentMethodFailed")
 
     @staticmethod
-    @router.post("/cancel", response={200: PaymentCancelOut, 400: ErrorOut, 500: ErrorOut})
-    def cancel(request: HttpRequest):
+    @router.post("/subscription/cancel", response={200: PaymentCancelOut, 400: ErrorOut, 500: ErrorOut})
+    def create_subscription_cancel(request: HttpRequest):
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
@@ -204,8 +204,8 @@ class PaymentAPI:
                 return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.cancelFailed")
 
     @staticmethod
-    @router.post("/cancel/revoke", response={200: None, 400: ErrorOut, 500: ErrorOut})
-    def revoke(request: HttpRequest):
+    @router.delete("/subscription/cancel", response={200: None, 400: ErrorOut, 500: ErrorOut})
+    def delete_subscription_cancel(request: HttpRequest):
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
@@ -236,8 +236,8 @@ class PaymentAPI:
                 return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.cancelRevokeFailed")
 
     @staticmethod
-    @router.post("/checkout/product", response={200: PaymentCheckoutOut, 400: ErrorOut, 500: ErrorOut})
-    def checkout_product(request: HttpRequest, input: PaymentProductCheckoutIn):
+    @router.post("/product/checkout", response={200: PaymentCheckoutOut, 400: ErrorOut, 500: ErrorOut})
+    def create_product_checkout(request: HttpRequest, input: PaymentProductCheckoutIn):
         log.info("request", product_ulid=input.product_ulid, locale=input.locale.value)
 
         user_id_ret = auth_check(request)
@@ -271,7 +271,7 @@ class PaymentAPI:
 
     @staticmethod
     @router.get("/membership", response={200: PaymentMembershipOut, 400: ErrorOut, 500: ErrorOut})
-    def membership(request: HttpRequest, channel: str):
+    def get_membership(request: HttpRequest, channel: str):
         log.info("request", channel=channel)
 
         user_id_ret = auth_check(request)
@@ -296,7 +296,7 @@ class PaymentAPI:
 
     @staticmethod
     @router.post("/membership", response={200: None, 400: ErrorOut, 500: ErrorOut})
-    def membership_save(request: HttpRequest, input: PaymentMembershipIn):
+    def save_membership(request: HttpRequest, input: PaymentMembershipIn):
         log.info("request", channel_ulid=input.channel_ulid, price=input.price)
 
         user_id_ret = auth_check(request)
@@ -325,8 +325,8 @@ class PaymentAPI:
         return 200, None
 
     @staticmethod
-    @router.post("/membership/delete", response={200: None, 400: ErrorOut, 500: ErrorOut})
-    def membership_delete(request: HttpRequest, input: PaymentMembershipChannelIn):
+    @router.delete("/membership", response={200: None, 400: ErrorOut, 500: ErrorOut})
+    def delete_membership(request: HttpRequest, input: PaymentMembershipChannelIn):
         log.info("request", channel_ulid=input.channel_ulid)
 
         user_id_ret = auth_check(request)
@@ -355,8 +355,8 @@ class PaymentAPI:
         return 200, None
 
     @staticmethod
-    @router.post("/checkout/membership", response={200: PaymentCheckoutOut, 400: ErrorOut, 500: ErrorOut})
-    def checkout_membership(request: HttpRequest, input: PaymentMembershipCheckoutIn):
+    @router.post("/membership/checkout", response={200: PaymentCheckoutOut, 400: ErrorOut, 500: ErrorOut})
+    def create_membership_checkout(request: HttpRequest, input: PaymentMembershipCheckoutIn):
         log.info("request", channel_ulid=input.channel_ulid, locale=input.locale.value)
 
         user_id_ret = auth_check(request)
@@ -390,7 +390,7 @@ class PaymentAPI:
 
     @staticmethod
     @router.post("/membership/cancel", response={200: PaymentCancelOut, 400: ErrorOut, 500: ErrorOut})
-    def membership_cancel(request: HttpRequest, input: PaymentMembershipChannelIn):
+    def create_membership_cancel(request: HttpRequest, input: PaymentMembershipChannelIn):
         log.info("request", channel_ulid=input.channel_ulid)
 
         user_id_ret = auth_check(request)
@@ -422,7 +422,7 @@ class PaymentAPI:
 
     @staticmethod
     @router.get("/advertise/price", response={200: AdvertisePriceOut, 400: ErrorOut, 500: ErrorOut})
-    def ad_price(request: HttpRequest, weeks: int, format: AdFormat, regions: Query[list[Region]]):
+    def get_advertise_price(request: HttpRequest, weeks: int, format: AdFormat, regions: Query[list[Region]]):
         log.info("request", weeks=weeks, format=format.value, regions=[r.value for r in regions])
 
         user_id_ret = auth_check(request)
@@ -454,8 +454,8 @@ class PaymentAPI:
         )
 
     @staticmethod
-    @router.post("/checkout/advertise", response={200: PaymentCheckoutOut, 400: ErrorOut, 500: ErrorOut})
-    def checkout_ad(request: HttpRequest, input: PaymentAdvertiseCheckoutIn):
+    @router.post("/advertise/checkout", response={200: PaymentCheckoutOut, 400: ErrorOut, 500: ErrorOut})
+    def create_advertise_checkout(request: HttpRequest, input: PaymentAdvertiseCheckoutIn):
         log.info("request", advertise_ulid=input.advertise_ulid, locale=input.locale.value)
 
         user_id_ret = auth_check(request)
@@ -489,7 +489,7 @@ class PaymentAPI:
 
     @staticmethod
     @router.post("/advertise/cancel", response={200: PaymentAdvertiseCancelOut, 400: ErrorOut, 500: ErrorOut})
-    def cancel_ad(request: HttpRequest, input: PaymentAdvertiseCancelIn):
+    def create_advertise_cancel(request: HttpRequest, input: PaymentAdvertiseCancelIn):
         log.info("request", advertise_ulid=input.advertise_ulid)
 
         user_id_ret = auth_check(request)
@@ -526,7 +526,7 @@ class PaymentAPI:
 
     @staticmethod
     @router.get("/seller", response={200: PaymentSellerOut, 400: ErrorOut, 500: ErrorOut})
-    def seller(request: HttpRequest):
+    def get_seller(request: HttpRequest):
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
@@ -551,7 +551,7 @@ class PaymentAPI:
 
     @staticmethod
     @router.post("/seller/onboard", response={200: PaymentSellerOnboardOut, 400: ErrorOut, 500: ErrorOut})
-    def seller_onboard(request: HttpRequest, input: PaymentSellerOnboardIn):
+    def create_seller_onboard(request: HttpRequest, input: PaymentSellerOnboardIn):
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
@@ -582,8 +582,8 @@ class PaymentAPI:
                 return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.sellerOnboardFailed")
 
     @staticmethod
-    @router.get("/seller/sales", response={200: list[PaymentSaleOut], 400: ErrorOut, 500: ErrorOut})
-    def sales(request: HttpRequest, year: int):
+    @router.get("/seller/sale", response={200: list[PaymentSaleOut], 400: ErrorOut, 500: ErrorOut})
+    def list_seller_sale(request: HttpRequest, year: int):
         log.info("request", year=year)
 
         user_id_ret = auth_check(request)
@@ -603,7 +603,7 @@ class PaymentAPI:
 
     @staticmethod
     @router.post("/webhook", response={200: PaymentWebhookOut, 400: ErrorOut, 500: ErrorOut})
-    def webhook(request: HttpRequest):
+    def create_webhook(request: HttpRequest):
         payload = request.body
         signature = request.META.get("HTTP_STRIPE_SIGNATURE", "")
 

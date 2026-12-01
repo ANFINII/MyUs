@@ -10,12 +10,12 @@ export interface ProductOut {
   price: MoneyOut
 }
 
-export interface PaymentCheckoutIn {
+export interface PaymentSubscriptionCheckoutIn {
   plan: string
   locale: Locale
 }
 
-export interface PaymentChangeIn {
+export interface PaymentSubscriptionIn {
   plan: string
 }
 

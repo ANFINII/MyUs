@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { paymentMembershipQuery, paymentSellerQuery } from 'lib/query/options'
-import { postPaymentMembership, postPaymentMembershipDelete } from 'api/internal/payment'
+import { postPaymentMembership, deletePaymentMembership } from 'api/internal/payment'
 import { FetchError } from 'utils/constants/enum'
 import { formatPrice, priceAmount, priceText } from 'utils/functions/price'
 import { hasPlanFeature } from 'utils/functions/user'
@@ -52,7 +52,7 @@ export default function MembershipSetting(props: Props): React.JSX.Element {
   const handleSave = async () => {
     if (currency === undefined) return
     handleLoading(true)
-    const ret = isOpen ? await postPaymentMembership({ channelUlid, price: priceAmount(text, currency) }) : await postPaymentMembershipDelete({ channelUlid })
+    const ret = isOpen ? await postPaymentMembership({ channelUlid, price: priceAmount(text, currency) }) : await deletePaymentMembership({ channelUlid })
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
