@@ -68,7 +68,7 @@ flowchart LR
 
 | ディレクトリ | 役割 |
 |---|---|
-| `adapter/inbound/<ドメイン>/` | django-ninja のエンドポイントと WebSocket の consumer。入力の検証と、`Result` から HTTP レスポンスへの変換。router は `<ドメイン>.py`、API の入出力スキーマは `schema.py`、出力への変換は `convert.py`。管理画面の `manage/` だけは、router を `video.py`・`advertise.py` のように種類ごとのファイルに分ける |
+| `adapter/inbound/<ドメイン>/` | django-ninja のエンドポイントと WebSocket の consumer。入力の検証と、`Result` から HTTP レスポンスへの変換。router は `router.py`、API の入出力スキーマは `schema.py`、出力への変換は `convert.py`。WebSocket の consumer は `websocket/consumer.py`。管理画面の `manage/` は、`manage/video/router.py` のように種類ごとのディレクトリに分ける |
 | `adapter/inbound/common/` | どの router も使うスキーマ。`ErrorOut`・`SuccessOut` など |
 | `adapter/inbound/routers.py` | django-ninja のルーターをまとめて登録する（`config/urls.py` が読む） |
 | `adapter/outbound/db/` | repository の実装（Django ORM）。共通の部品は `common.py`（`get_save_new_ids`・`page_queryset`・`sort_ids`） |

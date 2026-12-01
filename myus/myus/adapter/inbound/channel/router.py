@@ -8,7 +8,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.functions.common import create_url
 from .schema import ChannelCreateOut, ChannelIn, ChannelOut, ChannelOwnerOut, SubscribeIn, SubscribeOut
-from ..auth.auth import auth_check
+from ..auth.router import auth_check
 from ..common.schema import ErrorOut, ErrorType, SuccessOut
 
 

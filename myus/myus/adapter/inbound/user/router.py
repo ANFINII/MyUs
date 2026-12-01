@@ -11,7 +11,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError, ValidationError
 from myus.utils.functions.common import create_url
 from .schema import FollowIn, FollowOut, FollowUserOut, NotificationContentOut, NotificationIn, NotificationItemOut, NotificationOut, NotificationUserOut, LikeCommentIn, LikeMediaIn, LikeOut, SearchTagIn, SearchTagOut, UserOut
-from ..auth.auth import auth_check
+from ..auth.router import auth_check
 from ..common.schema import ErrorOut, ErrorType, SuccessOut
 
 

@@ -6,11 +6,11 @@ from myus.usecase.manage.blog.core import get_manage_blogs, get_manage_blog, upd
 from myus.usecase.media.blog.dto import BlogUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
-from ..auth.auth import auth_check
-from ..common.schema import ErrorOut, ErrorType, Limit, Offset, SuccessOut
-from ..media.convert import convert_blogs
-from ..media.schema import BulkDeleteIn, BlogUpdateIn, BlogOut, BlogListOut
-from ..payment.convert import convert_product
+from ...auth.router import auth_check
+from ...common.schema import ErrorOut, ErrorType, Limit, Offset, SuccessOut
+from ...media.convert import convert_blogs
+from ...media.schema import BulkDeleteIn, BlogUpdateIn, BlogOut, BlogListOut
+from ...payment.convert import convert_product
 
 
 class ManageBlogAPI:

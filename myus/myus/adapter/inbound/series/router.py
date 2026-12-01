@@ -7,7 +7,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from .convert import convert_series, convert_series_detail
 from .schema import SeriesCreateOut, SeriesDetailOut, SeriesCreateIn, SeriesListOut, SeriesUpdateIn
-from ..auth.auth import auth_check
+from ..auth.router import auth_check
 from ..common.schema import ErrorOut, ErrorType, SuccessOut
 
 

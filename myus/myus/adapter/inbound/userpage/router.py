@@ -11,7 +11,7 @@ from myus.utils.functions.common import create_url, get_client_ip
 from .schema import UserpageMediaOut, UserpageOut
 from ..advertise.convert import convert_ads
 from ..advertise.schema import AdvertiseListOut
-from ..auth.auth import auth_check
+from ..auth.router import auth_check
 from ..channel.schema import ChannelOut, ChannelOwnerOut
 from ..common.schema import ErrorOut, ErrorType
 from ..media.convert import convert_videos, convert_audios, convert_blogs, convert_comics, convert_pictures, convert_chats

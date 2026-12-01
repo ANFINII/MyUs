@@ -5,7 +5,7 @@ from myus.usecase.watch_later.core import get_watch_later_videos, upsert_watch_l
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError
 from .schema import WatchLaterIn, WatchLaterOut
-from ..auth.auth import auth_check
+from ..auth.router import auth_check
 from ..common.schema import ErrorOut, ErrorType
 from ..media.convert import convert_videos
 from ..media.schema import VideoOut

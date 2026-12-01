@@ -6,7 +6,7 @@ from myus.usecase.comment.dto import CommentCreateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from .schema import CommentCreateIn, CommentOut, CommentUpdateIn
-from ..auth.auth import auth_check
+from ..auth.router import auth_check
 from ..common.schema import ErrorOut, ErrorType, SuccessOut
 from ..user.schema import AuthorOut
 

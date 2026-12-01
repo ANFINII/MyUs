@@ -6,11 +6,11 @@ from myus.usecase.manage.audio.core import get_manage_audios, get_manage_audio, 
 from myus.usecase.media.audio.dto import AudioUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
-from ..auth.auth import auth_check
-from ..common.schema import ErrorOut, ErrorType, Limit, Offset, SuccessOut
-from ..media.convert import convert_audios, convert_hires
-from ..media.schema import BulkDeleteIn, AudioUpdateIn, HiresIn, AudioOut, AudioListOut
-from ..payment.convert import convert_product
+from ...auth.router import auth_check
+from ...common.schema import ErrorOut, ErrorType, Limit, Offset, SuccessOut
+from ...media.convert import convert_audios, convert_hires
+from ...media.schema import BulkDeleteIn, AudioUpdateIn, HiresIn, AudioOut, AudioListOut
+from ...payment.convert import convert_product
 
 
 class ManageAudioAPI:
