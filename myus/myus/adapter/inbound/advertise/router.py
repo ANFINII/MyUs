@@ -2,7 +2,7 @@ from typing import assert_never
 from ninja import Router, File, Form, UploadedFile
 from django.http import HttpRequest
 from myus.domain.advertise.interface import AD_PAGE_SIZE, PageOption
-from myus.usecase.advertise.core import get_global_ads, get_user_ads, increment_ad_view, get_ads_me, get_ad_me, create_ad, update_ad, delete_ads
+from myus.usecase.advertise.core import get_global_ads, get_personal_ads, increment_ad_view, get_ads_me, get_ad_me, create_ad, update_ad, delete_ads
 from myus.usecase.advertise.dto import AdvertiseCreateDTO, AdvertiseUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError, ValidationError
@@ -40,11 +40,11 @@ class AdvertiseAPI:
         return 200, AdvertiseListOut(total=total, is_advertise=True, items=convert_ads(objs, {}))
 
     @staticmethod
-    @router.get("/user/{user_ulid}", response={200: AdvertiseListOut, 500: ErrorOut})
-    def list_by_user(request: HttpRequest, user_ulid: str):
+    @router.get("/personal/{user_ulid}", response={200: AdvertiseListOut, 500: ErrorOut})
+    def list_personal(request: HttpRequest, user_ulid: str):
         log.info("request", user_ulid=user_ulid)
 
-        ret = get_user_ads(user_ulid)
+        ret = get_personal_ads(user_ulid)
         if ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 

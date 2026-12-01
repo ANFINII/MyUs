@@ -3,7 +3,7 @@ import { ApiOut, apiOut } from 'lib/error'
 import { AdvertiseCreateIn, AdvertiseUpdateIn, AdvertiseOut, AdvertiseListOut, AdvertiseViewOut, AdvertiseSearchParams } from 'types/internal/advertise'
 import { ErrorOut } from 'types/internal/common'
 import { MediaCreateOut } from 'types/internal/media/output'
-import { apiAdvertisesMe, apiAdvertises, apiAdvertise, apiAdvertiseGlobal, apiAdvertiseUser, apiAdvertiseView } from 'api/uri'
+import { apiAdvertisesMe, apiAdvertises, apiAdvertise, apiAdvertiseGlobal, apiAdvertisePersonal, apiAdvertiseView } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const getAdvertisesMe = async (params: AdvertiseSearchParams): Promise<ApiOut<AdvertiseListOut>> => {
@@ -30,8 +30,8 @@ export const postAdvertiseView = async (ulid: string): Promise<ApiOut<AdvertiseV
   return await apiOut(apiClient('json').post(apiAdvertiseView(ulid)))
 }
 
-export const getUserAdvertises = async (userUlid: string): Promise<ApiOut<AdvertiseListOut>> => {
-  return await apiOut(apiClient('json').get(apiAdvertiseUser(userUlid)))
+export const getPersonalAdvertises = async (userUlid: string): Promise<ApiOut<AdvertiseListOut>> => {
+  return await apiOut(apiClient('json').get(apiAdvertisePersonal(userUlid)))
 }
 
 export const getGlobalAdvertises = async (isVideo: boolean): Promise<ApiOut<AdvertiseListOut>> => {

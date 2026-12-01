@@ -59,7 +59,7 @@ def get_ads_me(user_id: int, search: str, page: PageOption = PageOption(limit=AD
 
 
 @Result.shield_exception()
-def get_user_ads(user_ulid: str) -> Result[list[AdvertiseData], FatalError]:
+def get_personal_ads(user_ulid: str) -> Result[list[AdvertiseData], FatalError]:
     user_ret = get_user_data(ulid=user_ulid)
     if user_ret.is_err:
         return Result.err(user_ret.err_value)

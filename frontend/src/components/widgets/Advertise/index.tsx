@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import { toQuery } from 'lib/query/client'
 import { queryKeys } from 'lib/query/keys'
 import { globalAdsQuery } from 'lib/query/options'
-import { getUserAdvertises } from 'api/internal/advertise'
+import { getPersonalAdvertises } from 'api/internal/advertise'
 import VStack from 'components/parts/Stack/Vertical'
 import AdvertiseCard from 'components/widgets/Card/Advertise'
 import AdvertiseLargeCard from 'components/widgets/Card/Advertise/Large'
@@ -23,7 +23,7 @@ export default function Advertise(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
   const [isGlobalOpen, setIsGlobalOpen] = useState<boolean | null>(null)
-  const advertises = useQuery({ queryKey: queryKeys.userAds(userUlid), queryFn: () => toQuery(getUserAdvertises(userUlid)), enabled: userUlid !== '' })
+  const advertises = useQuery({ queryKey: queryKeys.userAds(userUlid), queryFn: () => toQuery(getPersonalAdvertises(userUlid)), enabled: userUlid !== '' })
   const globalAds = useQuery(globalAdsQuery(isVideoOnly))
   const items = advertises.data?.items ?? []
   const globalItems = globalAds.data?.items ?? []
