@@ -8,7 +8,7 @@ from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.access_log import AccessType
 from myus.utils.enum.advertise import AdType, AdFormat
 from myus.utils.enum.i18n import Currency, Region
-from ..access_log._convert import get_active_user_count_data, save_access_data
+from ..access_log.convert import get_active_user_count_data, save_access_data
 from ..advertise.dto import AdvertisePriceDTO
 
 

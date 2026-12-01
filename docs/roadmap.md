@@ -71,10 +71,10 @@ flowchart LR
 | 置き場 | 内容 | 状態 |
 |---|---|---|
 | `myus/domain/<ドメイン>/<集約>/` | `state.py`・`event.py`・`decide.py`・`apply.py`。I/O を持たない | あり |
-| `myus/usecase/es/_convert.py` | `handle_command`（集約に書き込む共通の手順） | あり |
-| `myus/usecase/<ドメイン>/_convert.py` | 集約ごとのコマンド（`payment` の `save_subscription_event_data` など） | あり |
+| `myus/usecase/es/convert.py` | `handle_command`（集約に書き込む共通の手順） | あり |
+| `myus/usecase/<ドメイン>/convert.py` | 集約ごとのコマンド（`payment` の `save_subscription_event_data` など） | あり |
 | `myus/usecase/receiver/` | Receiver（外の事実やほかの集約のイベントを受けてコマンドを打つ） | Phase 6 以降 |
-| `myus/usecase/<ドメイン>/_convert.py` の `project_<集約>_data` | Projector（集約の状態から query model と進捗を書く） | あり。Subscription は顧客の保存などを使うので、import が循環しないよう `usecase/payment/subscription/_convert.py` に置いた |
+| `myus/usecase/<ドメイン>/convert.py` の `project_<集約>_data` | Projector（集約の状態から query model と進捗を書く） | あり。Subscription は顧客の保存などを使うので、import が循環しないよう `usecase/payment/subscription/convert.py` に置いた |
 | `myus/usecase/query/` | query usecase と Reader | Phase 6 の残り |
 
 ---

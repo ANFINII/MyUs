@@ -20,7 +20,7 @@ from myus.utils.functions.map import mail_locale
 from myus.utils.functions.token import access_token, decode_token, is_revoked, password_reset_token, refresh_token, revoke, signup_token
 from myus.utils.functions.transaction import atomic_result
 from myus.utils.functions.validation import has_email, has_password, has_weak_password
-from ._convert import get_active_user_data, is_same_password, create_user_data
+from .convert import get_active_user_data, is_same_password, create_user_data
 from ..payment.subscription.core import cancel_subscription
 from ..user.dto import PasswordChangeDTO, PasswordResetDTO, SignupDTO
 

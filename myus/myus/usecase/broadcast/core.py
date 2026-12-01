@@ -1,5 +1,5 @@
 from dataclasses import asdict, dataclass
-from ._convert import PollPayload, send_to_group, build_message_payload, build_poll_payload
+from .convert import PollPayload, send_to_group, build_message_payload, build_poll_payload
 from ..message.dto import MessageDTO, MessagePollUpdateDTO, MessageReactionDTO
 
 

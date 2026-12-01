@@ -5,7 +5,7 @@ from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, ForbiddenError, NotFoundError, Result
 from myus.utils.enum.media import MediaType
-from ._convert import normalize_name, has_ng_word, get_ng_words_data
+from .convert import normalize_name, has_ng_word, get_ng_words_data
 from ..hashtag.dto import HashtagDTO
 from ..media.common import get_media_repository
 

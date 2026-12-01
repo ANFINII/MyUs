@@ -15,7 +15,7 @@ from myus.utils.functions.map import country_currency
 from myus.domain.payment.provider.data import SellerOnboardCreatedData, SellerOnboardData, SellerOnboardResult, SellerStatusFailedData, SellerStatusSuccessData
 from myus.utils.enum.i18n import Locale
 from myus.utils.functions.common import create_frontend_url
-from ._convert import get_payment_seller_data, save_payment_seller_data
+from .convert import get_payment_seller_data, save_payment_seller_data
 from .dto import PaymentSellerDTO, PaymentSaleDTO
 from ..common import get_payment_repository, CHECKOUT_PROVIDER
 from ...user.core import get_user_data

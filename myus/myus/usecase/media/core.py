@@ -13,7 +13,7 @@ from .common import get_media_repository, save_view_count_data
 from .dto import HomeDTO
 from .picture.core import get_pictures
 from .video.core import get_videos
-from ..analytics._convert import save_watch_data
+from ..analytics.convert import save_watch_data
 from ..user.core import get_user_data
 
 

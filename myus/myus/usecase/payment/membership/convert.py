@@ -5,7 +5,7 @@ from myus.domain.payment.subscription.interface import FilterOption as Subscript
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.payment import ProductType, SubscriptionStatus
-from ..product._convert import get_product_data, get_purchase_ids_data
+from ..product.convert import get_product_data, get_purchase_ids_data
 
 
 @Result.shield_exception()

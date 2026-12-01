@@ -16,7 +16,7 @@ from myus.utils.functions.common import create_url
 from myus.utils.functions.map import country_currency
 from myus.utils.functions.media import probe_duration, probe_upload, save_upload, validate_uploads
 from myus.utils.functions.validation import has_url
-from ...advertise._convert import get_ad_price_data
+from ...advertise.convert import get_ad_price_data
 from ...advertise.dto import AdvertiseCreateDTO, AdvertisePriceDTO, AdvertiseUpdateDTO
 from ...user.core import get_user_data
 

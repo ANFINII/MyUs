@@ -151,7 +151,7 @@ NG ワードを含まない、同じものがまだない、のように DB を�
 | 分けるもの | 置く場所 |
 |---|---|
 | ルール。何を満たせば通るかと、だめなときのエラー | `domain/<ドメイン>/validation.py` |
-| DB を読む処理 | usecase の `_convert.py` の `get_xxx_data` と、その先の repository |
+| DB を読む処理 | usecase の `convert.py` の `get_xxx_data` と、その先の repository |
 | 読んだ値を渡してルールを呼ぶ段取り | usecase の `core.py` |
 
 - `validation.py` は I/O を持たないまま、DB を読んだ結果を引数で受け取って確かめる
@@ -159,7 +159,7 @@ NG ワードを含まない、同じものがまだない、のように DB を�
 - リクエストにある参照先、たとえばカテゴリやチャンネルの ulid が見つからないのはルールではない。探す関数 `get_xxx_data` で扱う。カテゴリは FE が必ず選ばせるので、`get_category_data` は見つからなければ `FatalError` を返す
 - `subscribe` の `UniqueConstraint` のような DB の制約は、ルールをすり抜けたときの最後の守りとして残す。`IntegrityError` を adapter で `ValidationError` に変えて返す形にはしない
 
-まだこの形になっていないもの：ハッシュタグの NG ワードは、今も `usecase/hashtag/_convert.py` の `has_ng_word` が確かめている。この形にするなら、`domain/hashtag/validation.py` の `validate_ng_word(name, ng_words)` に移す。だめな名前はエラーにせず読み飛ばす今の動きは変えない。
+まだこの形になっていないもの：ハッシュタグの NG ワードは、今も `usecase/hashtag/convert.py` の `has_ng_word` が確かめている。この形にするなら、`domain/hashtag/validation.py` の `validate_ng_word(name, ng_words)` に移す。だめな名前はエラーにせず読み飛ばす今の動きは変えない。
 
 ### プランで決まるルール
 

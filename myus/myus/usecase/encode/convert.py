@@ -8,7 +8,7 @@ from myus.utils.enum.media import EncodeStatus
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.functions.convert.audio_converter import AudioConvert
 from myus.utils.functions.convert.video_encoding import VideoConvert
-from ..notification._convert import create_notification_data
+from ..notification.convert import create_notification_data
 
 
 @Result.shield_exception()

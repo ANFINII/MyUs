@@ -8,8 +8,8 @@ from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.media import CommentTypeNo
 from myus.utils.enum.notification import NotificationObjectType
 from ..comment.dto import CommentDTO, ReplyDTO
-from ..notification._convert import delete_notification_data
-from ..user._convert import get_author_map_data
+from ..notification.convert import delete_notification_data
+from ..user.convert import get_author_map_data
 
 
 @Result.shield_exception()

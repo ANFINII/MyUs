@@ -14,7 +14,7 @@ from myus.db.models.media import Chat
 from myus.db.models.payment import PaymentEvent, PaymentLedgerEntry, PaymentPayout, PaymentTransaction, Product, Purchase, Subscription
 from myus.db.models.user import User, UserPlan
 from myus.domain.payment.event.data import AdvertisePaidContent, BalanceData, PaymentEventContent, PaymentEventData, PaymentFailedContent, PaymentPaidContent, PayoutContent, PurchasePaidContent, RefundContent
-from myus.usecase.payment.event._convert import PAYMENT_EVENT_MAX_ATTEMPTS
+from myus.usecase.payment.event.convert import PAYMENT_EVENT_MAX_ATTEMPTS
 from myus.usecase.payment.advertise.core import cancel_ad
 from myus.usecase.payment.event.core import process_payment_events, receive_payment_event, replay_payment_events, requeue_payment_events
 from myus.usecase.payment.ledger.core import export_ledger

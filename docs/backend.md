@@ -38,7 +38,7 @@ ids: list[int] = ids_ret.ok_value
 | usecase の補助の関数 | 取ってくるなら `get`、新しく作るなら `create`、保存・更新なら `save`、消すなら `delete` | 使う | `get_user_data`・`create_video_data`・`save_comment_data`・`delete_video_data`・`save_access_data` |
 | usecase の入口 | `get`・`create`・`update`・`delete` など | 使う | `get_user`・`create_video`。`_data` を付けない |
 
-- usecase の `_convert.py` で injector を使う関数は、すべて `_data` で終える。Repository を取り出す関数を通して使うものも同じ
+- usecase の `convert.py` で injector を使う関数は、すべて `_data` で終える。Repository を取り出す関数を通して使うものも同じ
 - Repository そのものを取り出す関数は `get_xxx_repository` とし、`_data` を付けない: `get_media_repository`・`get_payment_repository`・`get_ai_repository`
 - Data 以外を変換する関数は `_data` を付けない: `convert_content`・`marshal_content`・`marshal_outbox`
 
@@ -51,7 +51,7 @@ ids: list[int] = ids_ret.ok_value
 - **`from X import Y` 文は section 順**: 標準ライブラリ → サードパーティ → Django → プロジェクト内の絶対パス → 同じ層の中の相対パス
   - 各 section の中は、モジュールのパスの名前順に並べる: `myus.adapter` → `myus.db` → `myus.domain` → `myus.injectors` → `myus.usecase` → `myus.utils`
 - **同じ層の中の import は相対パスにする**: 層は `adapter/inbound`・`adapter/outbound`・`domain`・`usecase`・`injectors`・`utils`・`db`
-  - 同じ層の中は `.`・`..` で書く。例: `usecase/media/video/core.py` から `from ._convert import ...`・`from ..common import ...`・`from ...category._convert import ...`
+  - 同じ層の中は `.`・`..` で書く。例: `usecase/media/video/core.py` から `from .convert import ...`・`from ..common import ...`・`from ...category.convert import ...`
   - 層をまたぐものは `myus.` から始まる絶対パスで書く。例: usecase から `from myus.domain.media.video.data import VideoData`
   - 相対パスは近いものから並べる: `.` → `..` → `...`。同じ深さの中は名前順
   - パッケージの外の `config/`・`tests/` からは絶対パスで書く
@@ -150,12 +150,13 @@ domain の Data・Interface・ルール・集約の決まりは [domain.md](doma
 - usecase 層から adapter 層の型を import しない。`HttpRequest` や schema の `XxxIn` など。入力は adapter で DTO に組み替えて受け取る
 - usecase 層から Django のモデルや `authenticate` を直接使わない。`User.objects` などは、Repository の Interface のメソッドを通す
 - JWT・メール・フロントの URL のように Django の設定やライブラリを使う処理は、`utils/functions` の関数にして usecase から呼ぶ: `decode_token`・`send_template_mail`・`create_frontend_url`
-- domain に触れる補助の関数は `utils` に置かず、usecase の `_convert.py` に置く
+- domain に触れる補助の関数は `utils` に置かず、usecase の `convert.py` に置く
 - usecase はドメインごとのディレクトリ `usecase/<ドメイン>/` にし、次の2つに分ける
   - `core.py`: adapter・コマンドから呼ぶ関数
-  - `_convert.py`: 補助の関数。`save_xxx_data`・`delete_xxx_data`、Repository を取り出す `get_media_repository`、ほかの usecase から使う `create_notification_data`・`save_access_data` など。補助の関数がなければ作らない
-  - `_convert.py` は同じディレクトリの `core.py` を import しない。`core.py` が `_convert.py` を使う向きだけにする
-  - adapter からも呼ぶ関数は、ほかの usecase から使っていても `core.py` に置く: `get_user_data`・`get_channel_data`・`get_search_tag_data`。adapter から呼ばないものだけを `_convert.py` に置く: `get_author_data`・`get_author_map_data`
+  - `convert.py`: 補助の関数。`save_xxx_data`・`delete_xxx_data`、Repository を取り出す `get_media_repository`、ほかの usecase から使う `create_notification_data`・`save_access_data` など。補助の関数がなければ作らない
+  - `convert.py` は同じディレクトリの `core.py` を import しない。`core.py` が `convert.py` を使う向きだけにする
+  - ほかのドメインからも読むので、頭に `_` を付けない。`_convert.py` は、同じディレクトリの中だけで読む adapter/outbound のもの
+  - adapter からも呼ぶ関数は、ほかの usecase から使っていても `core.py` に置く: `get_user_data`・`get_channel_data`・`get_search_tag_data`。adapter から呼ばないものだけを `convert.py` に置く: `get_author_data`・`get_author_map_data`
 
 ### Repository層
 
@@ -166,7 +167,7 @@ domain の Data・Interface・ルール・集約の決まりは [domain.md](doma
 
 ### Converterパターン
 
-- 変換の関数は `_convert.py` に置く。名前は「`_data` の付く関数」の表にある
+- 変換の関数は `convert.py` に置く。名前は「`_data` の付く関数」の表にある
 - 並び順は、`convert` 系 → `marshal` 系 → それ以外
   - `convert` 系は Model → Data の `convert_data`・`xxx_data`・`convert_content`、`marshal` 系は Data → Model、それ以外は `get_media_model`・`get_through_model` など
 

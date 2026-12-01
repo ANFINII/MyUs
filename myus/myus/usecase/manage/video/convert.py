@@ -4,10 +4,10 @@ from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.media import CommentTypeNo, MediaType
 from myus.utils.enum.notification import NotificationObjectType
-from ...comment._convert import delete_comments_data
-from ...notification._convert import delete_notification_data
-from ...relation._convert import delete_media_relation_data
-from ...series._convert import delete_series_media_data
+from ...comment.convert import delete_comments_data
+from ...notification.convert import delete_notification_data
+from ...relation.convert import delete_media_relation_data
+from ...series.convert import delete_series_media_data
 
 
 @Result.shield_exception()
