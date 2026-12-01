@@ -76,7 +76,7 @@ class PictureAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs, total = pictures_ret.ok_value
-        return 200, PictureListOut(items=convert_pictures(objs, is_owner=True), total=total)
+        return 200, PictureListOut(total=total, items=convert_pictures(objs, is_owner=True))
 
     @staticmethod
     @router.get("/me/{ulid}", response={200: PictureOut, 400: ErrorOut, 500: ErrorOut})
@@ -120,7 +120,7 @@ class PictureAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs, total = pictures_ret.ok_value
-        data = PictureListOut(items=convert_pictures(objs), total=total)
+        data = PictureListOut(total=total, items=convert_pictures(objs))
         return 200, data
 
     @staticmethod

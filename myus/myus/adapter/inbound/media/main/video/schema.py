@@ -9,13 +9,13 @@ from ....common.schema import Title
 class VideoCreateIn(BaseModel):
     channel_ulid: str
     category_ulid: str
-    is_limited: bool
-    is_published: bool
-    published_at: datetime
-    is_ad_shown: bool
     title: Title
     content: str
     video_upload: str
+    is_ad_shown: bool
+    is_limited: bool
+    is_published: bool
+    published_at: datetime
 
 
 class VideoUploadCreateIn(BaseModel):
@@ -34,11 +34,11 @@ class VideoUpdateIn(BaseModel):
     category_ulid: str
     title: Title
     content: str
+    video_upload: str
+    is_ad_shown: bool
     is_limited: bool
     is_published: bool
     published_at: datetime
-    is_ad_shown: bool
-    video_upload: str
 
 
 class VideoUploadOut(BaseModel):
@@ -60,8 +60,8 @@ class VideoOut(MediaOut):
 
 
 class VideoListOut(BaseModel):
-    items: list[VideoOut]
     total: int
+    items: list[VideoOut]
 
 
 class VideoDetailOut(MediaDetailOut):

@@ -76,7 +76,7 @@ class AudioAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs, total = audios_ret.ok_value
-        return 200, AudioListOut(items=convert_audios(objs, is_owner=True), total=total)
+        return 200, AudioListOut(total=total, items=convert_audios(objs, is_owner=True))
 
     @staticmethod
     @router.get("/me/{ulid}", response={200: AudioOut, 400: ErrorOut, 500: ErrorOut})
@@ -120,7 +120,7 @@ class AudioAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs, total = audios_ret.ok_value
-        data = AudioListOut(items=convert_audios(objs), total=total)
+        data = AudioListOut(total=total, items=convert_audios(objs))
         return 200, data
 
     @staticmethod

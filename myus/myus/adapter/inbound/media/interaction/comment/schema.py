@@ -5,10 +5,10 @@ from ....user.schema import AuthorOut
 
 
 class CommentCreateIn(BaseModel):
-    text: str
     type_name: CommentType
     object_ulid: str
     parent_ulid: str
+    text: str
 
 
 class CommentUpdateIn(BaseModel):

@@ -18,8 +18,8 @@ class ChannelOut(BaseModel):
     avatar: str
     name: str
     description: str
-    is_default: bool
     subscriber_count: int
+    is_default: bool
     owner: ChannelOwnerOut
 
 
@@ -36,5 +36,5 @@ class SubscribeIn(BaseModel):
 
 
 class SubscribeOut(BaseModel):
-    is_subscribe: bool
     subscriber_count: int
+    is_subscribe: bool

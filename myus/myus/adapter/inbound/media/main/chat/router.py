@@ -76,7 +76,7 @@ class ChatAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs, total = chats_ret.ok_value
-        return 200, ChatListOut(items=convert_chats(objs), total=total)
+        return 200, ChatListOut(total=total, items=convert_chats(objs))
 
     @staticmethod
     @router.get("/me/{ulid}", response={200: ChatOut, 400: ErrorOut, 500: ErrorOut})
@@ -120,7 +120,7 @@ class ChatAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs, total = chats_ret.ok_value
-        data = ChatListOut(items=convert_chats(objs), total=total)
+        data = ChatListOut(total=total, items=convert_chats(objs))
         return 200, data
 
     @staticmethod

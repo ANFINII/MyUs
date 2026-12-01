@@ -9,11 +9,11 @@ from ....payment.schema import ProductOut
 class PictureCreateIn(BaseModel):
     channel_ulid: str
     category_ulid: str
+    title: Title
+    content: str
     is_limited: bool
     is_published: bool
     published_at: datetime
-    title: Title
-    content: str
 
 
 class PictureUpdateIn(BaseModel):
@@ -48,8 +48,8 @@ class PictureOut(MediaOut):
 
 
 class PictureListOut(BaseModel):
-    items: list[PictureOut]
     total: int
+    items: list[PictureOut]
 
 
 class PictureDetailOut(MediaDetailOut):

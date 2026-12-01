@@ -4,6 +4,6 @@ export interface SubscribeIn {
 }
 
 export interface SubscribeOut {
-  isSubscribe: boolean
   subscriberCount: number
+  isSubscribe: boolean
 }

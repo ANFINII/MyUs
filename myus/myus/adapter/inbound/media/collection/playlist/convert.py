@@ -11,8 +11,8 @@ def convert_playlists(objs: list[PlaylistDTO]) -> list[PlaylistOut]:
             title=x.title,
             description=x.description,
             image=x.image,
-            is_published=x.is_published,
             count=x.count,
+            is_published=x.is_published,
             updated_at=x.updated_at,
             audio_ulids=x.audio_ulids,
         ) for x in objs
@@ -23,10 +23,10 @@ def convert_playlists(objs: list[PlaylistDTO]) -> list[PlaylistOut]:
 def convert_playlist_detail(obj: PlaylistDetailDTO) -> PlaylistDetailOut:
     data = PlaylistDetailOut(
         ulid=obj.ulid,
+        thumbnail_ulid=obj.thumbnail_ulid,
         title=obj.title,
         description=obj.description,
         image=obj.image,
-        thumbnail_ulid=obj.thumbnail_ulid,
         is_published=obj.is_published,
         is_owner=obj.is_owner,
         updated_at=obj.updated_at,

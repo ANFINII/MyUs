@@ -47,8 +47,8 @@ class UserAPI:
         plan = get_plan(user_data.user_plan.plan)
 
         data = UserOut(
-            avatar=create_url(str(user.avatar)),
             ulid=str(user.ulid),
+            avatar=create_url(str(user.avatar)),
             nickname=user.nickname,
             bar_color=custom.bar_color,
             player_color=custom.player_color,
@@ -143,7 +143,7 @@ class UserAPI:
                     assert_never(follow_ret.err_value)
 
         follow = follow_ret.ok_value
-        data = FollowOut(is_follow=follow.is_follow, follower_count=follow.follower_count)
+        data = FollowOut(follower_count=follow.follower_count, is_follow=follow.is_follow)
         return 200, data
 
     @staticmethod
@@ -235,7 +235,7 @@ class UserAPI:
                     assert_never(like_ret.err_value)
 
         like = like_ret.ok_value
-        data = LikeOut(is_like=like.is_like, like_count=like.like_count)
+        data = LikeOut(like_count=like.like_count, is_like=like.is_like)
         return 200, data
 
     @staticmethod
@@ -263,7 +263,7 @@ class UserAPI:
                     assert_never(like_ret.err_value)
 
         like = like_ret.ok_value
-        data = LikeOut(is_like=like.is_like, like_count=like.like_count)
+        data = LikeOut(like_count=like.like_count, is_like=like.is_like)
         return 200, data
 
     @staticmethod
@@ -289,30 +289,30 @@ class UserAPI:
             items=[
                 NotificationItemOut(
                     ulid=item.ulid,
-                    sender=NotificationUserOut(
-                        avatar=item.sender.avatar,
-                        ulid=item.sender.ulid,
-                        nickname=item.sender.nickname,
-                    ),
-                    receiver=NotificationUserOut(
-                        avatar=item.receiver.avatar if item.receiver else "",
-                        ulid=item.receiver.ulid if item.receiver else "",
-                        nickname=item.receiver.nickname if item.receiver else "",
-                    ),
                     type_no=item.type_no,
                     type_name=item.type_name,
                     object_type=item.object_type,
+                    is_confirmed=item.is_confirmed,
+                    sender=NotificationUserOut(
+                        ulid=item.sender.ulid,
+                        avatar=item.sender.avatar,
+                        nickname=item.sender.nickname,
+                    ),
+                    receiver=NotificationUserOut(
+                        ulid=item.receiver.ulid if item.receiver else "",
+                        avatar=item.receiver.avatar if item.receiver else "",
+                        nickname=item.receiver.nickname if item.receiver else "",
+                    ),
                     content_object=NotificationContentOut(
                         id=item.content_object.id,
                         ulid=item.content_object.ulid,
-                        title=item.content_object.title,
-                        text=item.content_object.text,
-                        view_count=item.content_object.view_count,
                         media_type=item.content_object.media_type,
                         media_ulid=item.content_object.media_ulid,
                         thread_ulid=item.content_object.thread_ulid,
+                        title=item.content_object.title,
+                        text=item.content_object.text,
+                        view_count=item.content_object.view_count,
                     ),
-                    is_confirmed=item.is_confirmed,
                 )
                 for item in notification.items
             ],

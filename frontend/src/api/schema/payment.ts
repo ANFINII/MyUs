@@ -96,10 +96,10 @@ export interface PaymentCancelOut {
 }
 
 export interface PaymentSellerOut {
+  currency: Currency
   isAvailable: boolean
   isRegistered: boolean
   isEnabled: boolean
-  currency: Currency
 }
 
 export interface PaymentSaleOut {

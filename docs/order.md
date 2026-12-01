@@ -51,11 +51,11 @@ const [isModal, setIsModal] = useState<boolean>(false)
 
 ## 型の項目
 
-Data・DTO・In・Out・FE の型の項目は、次の順に並べる。作るときの引数と、`const { title, content } = data` のように取り出すときも、元の型の定義の順にする。FE のコンポーネントの Props は対象外。
+Data・DTO・In・Out・FE の型の項目は、次の順に並べる。作るときの引数と、`const { title, content } = data` のように取り出すときも、元の型の定義の順にする。FE のコンポーネントの Props は対象外。FE の `api/schema` の型は、BE の同じ名前の In・Out と同じ並びにし、画面から送るファイル `image?: File` などは一番下に置く。
 
 1. ID: `id` → `ulid` → つながりの ID。`author_id`・`parent_id`・`object_id` など。種類と ID の組は離さず、種類を ID のすぐ前に置く: `object_type`・`object_id`、`aggregate_type`・`aggregate_id`、`type`・`type_id`、`type`・`object_id`、`type_name`・`object_ulid`。作品を指す `media_type`・`ulid` も組にする。シリーズの `media_type` のように、入れる作品の種類を表すものは組にしない
 2. 値: 意味の近いものを並べる。区分・数・本文・金額などで、`MoneyData` も値として扱う
-3. 状態と日時: 公開の状態と公開日時 `is_published`・`published_at`、掲載の状態と期間 `is_published`・`ends_on` など。`None` になりうる日時 `deleted_at` もここ。`None` になりうる値 `ai_provider` と、生年月日 `born_on` のような日付の値は、値に置く。状態の中は Data（モデル）と同じ並びにし、公開の状態と公開日時の組は状態の最後に置く
+3. 状態と日時: 公開の状態と公開日時 `is_published`・`published_at`、掲載の状態と期間 `is_published`・`ends_on` など。`None` になりうる日時 `deleted_at` もここ。`None` になりうる値 `ai_provider` と、生年月日 `born_on` のような日付の値は、値に置く。状態と日時の中は、真偽値 → 日付 → `None` になりうる日付の順にする。真偽値どうしは Data（モデル）と同じ並びにする
 4. `created_at` → `updated_at`
 5. オブジェクトとリスト。`list[int]` のような値のリストもここ
 6. `None` になりうるオブジェクト

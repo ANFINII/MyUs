@@ -84,8 +84,8 @@ class AnalyticsAPI:
 
         analytics = ret.ok_value
         return 200, AnalyticsMediaOut(
-            ulid=analytics.ulid,
             media_type=analytics.media_type,
+            ulid=analytics.ulid,
             title=analytics.title,
             image=analytics.image,
             view_count=analytics.view_count,

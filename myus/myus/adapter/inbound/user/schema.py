@@ -5,8 +5,8 @@ from myus.utils.enum.user import BarColor, PlayerColor
 
 
 class UserOut(BaseModel):
-    avatar: str
     ulid: str
+    avatar: str
     nickname: str
     bar_color: BarColor
     player_color: PlayerColor
@@ -17,8 +17,8 @@ class UserOut(BaseModel):
 
 
 class AuthorOut(BaseModel):
-    avatar: str
     ulid: str
+    avatar: str
     nickname: str
     follower_count: int
 
@@ -40,8 +40,8 @@ class SearchTagOut(BaseModel):
 
 
 class LikeOut(BaseModel):
-    is_like: bool
     like_count: int
+    is_like: bool
 
 
 class LikeMediaIn(BaseModel):
@@ -68,8 +68,8 @@ class FollowUserOut(BaseModel):
 
 
 class FollowOut(BaseModel):
-    is_follow: bool
     follower_count: int
+    is_follow: bool
 
 
 class NotificationIn(BaseModel):
@@ -77,31 +77,31 @@ class NotificationIn(BaseModel):
 
 
 class NotificationUserOut(BaseModel):
-    avatar: str
     ulid: str
+    avatar: str
     nickname: str
 
 
 class NotificationContentOut(BaseModel):
     id: int
     ulid: str
-    title: str
-    text: str
-    view_count: int
     media_type: MediaType | None
     media_ulid: str
     thread_ulid: str
+    title: str
+    text: str
+    view_count: int
 
 
 class NotificationItemOut(BaseModel):
     ulid: str
-    sender: NotificationUserOut
-    receiver: NotificationUserOut
     type_no: int
     type_name: str
     object_type: str
-    content_object: NotificationContentOut
     is_confirmed: bool
+    sender: NotificationUserOut
+    receiver: NotificationUserOut
+    content_object: NotificationContentOut
 
 
 class NotificationOut(BaseModel):

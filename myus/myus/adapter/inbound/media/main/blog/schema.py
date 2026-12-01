@@ -9,15 +9,15 @@ from ....payment.schema import ProductOut
 class BlogCreateIn(BaseModel):
     channel_ulid: str
     category_ulid: str
-    is_promotion: bool
-    is_limited: bool
-    is_published: bool
-    published_at: datetime
     title: Title
     content: str
     richtext: str
     paid_text: str
     price: int
+    is_promotion: bool
+    is_limited: bool
+    is_published: bool
+    published_at: datetime
 
 
 class BlogUpdateIn(BaseModel):
@@ -42,8 +42,8 @@ class BlogOut(MediaOut):
 
 
 class BlogListOut(BaseModel):
-    items: list[BlogOut]
     total: int
+    items: list[BlogOut]
 
 
 class BlogDetailOut(MediaDetailOut):

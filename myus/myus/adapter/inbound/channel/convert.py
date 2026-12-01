@@ -9,8 +9,8 @@ def convert_channel(obj: ChannelData) -> ChannelOut:
         avatar=create_url(obj.avatar),
         name=obj.name,
         description=obj.description,
-        is_default=obj.is_default,
         subscriber_count=obj.subscriber_count,
+        is_default=obj.is_default,
         owner=ChannelOwnerOut(ulid=obj.owner.ulid, nickname=obj.owner.nickname, avatar=create_url(obj.owner.avatar)),
     )
     return data

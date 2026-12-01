@@ -9,8 +9,8 @@ export interface MessagePollCreateIn {
 
 export interface MessageCreateIn {
   chatUlid: string
-  text: string
   parentUlid: string
+  text: string
   poll?: MessagePollCreateIn
 }
 

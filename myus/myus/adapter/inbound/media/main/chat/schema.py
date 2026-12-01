@@ -9,11 +9,11 @@ from ....payment.schema import ProductOut
 class ChatCreateIn(BaseModel):
     channel_ulid: str
     category_ulid: str
+    title: Title
+    content: str
     is_limited: bool
     is_published: bool
     published_at: datetime
-    title: Title
-    content: str
     ends_on: date | None
 
 
@@ -22,11 +22,11 @@ class ChatUpdateIn(BaseModel):
     title: Title
     content: str
     price: int
-    ends_on: date | None
-    sale_ends_on: date | None
     is_limited: bool
     is_published: bool
     published_at: datetime
+    ends_on: date | None
+    sale_ends_on: date | None
 
 
 class ChatOut(MediaOut):
@@ -38,8 +38,8 @@ class ChatOut(MediaOut):
 
 
 class ChatListOut(BaseModel):
-    items: list[ChatOut]
     total: int
+    items: list[ChatOut]
 
 
 class ChatDetailOut(MediaDetailOut):

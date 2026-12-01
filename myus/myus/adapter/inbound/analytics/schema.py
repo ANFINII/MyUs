@@ -51,8 +51,8 @@ class AnalyticsOut(BaseModel):
 
 
 class AnalyticsMediaOut(BaseModel):
-    ulid: str
     media_type: MediaType
+    ulid: str
     title: str
     image: str
     view_count: int

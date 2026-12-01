@@ -76,7 +76,7 @@ class BlogAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs, total = blogs_ret.ok_value
-        return 200, BlogListOut(items=convert_blogs(objs, is_owner=True), total=total)
+        return 200, BlogListOut(total=total, items=convert_blogs(objs, is_owner=True))
 
     @staticmethod
     @router.get("/me/{ulid}", response={200: BlogOut, 400: ErrorOut, 500: ErrorOut})
@@ -120,7 +120,7 @@ class BlogAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs, total = blogs_ret.ok_value
-        data = BlogListOut(items=convert_blogs(objs), total=total)
+        data = BlogListOut(total=total, items=convert_blogs(objs))
         return 200, data
 
     @staticmethod

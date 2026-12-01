@@ -70,8 +70,8 @@ class ChannelAPI:
                 avatar=create_url(c.avatar),
                 name=c.name,
                 description=c.description,
-                is_default=c.is_default,
                 subscriber_count=c.subscriber_count,
+                is_default=c.is_default,
                 owner=ChannelOwnerOut(ulid=c.owner.ulid, nickname=c.owner.nickname, avatar=create_url(c.owner.avatar)),
             )
             for c in channels
@@ -135,7 +135,7 @@ class ChannelAPI:
                     assert_never(subscribe_ret.err_value)
 
         subscribe = subscribe_ret.ok_value
-        data = SubscribeOut(is_subscribe=subscribe.is_subscribe, subscriber_count=subscribe.subscriber_count)
+        data = SubscribeOut(subscriber_count=subscribe.subscriber_count, is_subscribe=subscribe.is_subscribe)
         return 200, data
 
     @staticmethod
@@ -162,8 +162,8 @@ class ChannelAPI:
                 avatar=create_url(c.avatar),
                 name=c.name,
                 description=c.description,
-                is_default=c.is_default,
                 subscriber_count=c.subscriber_count,
+                is_default=c.is_default,
                 owner=ChannelOwnerOut(ulid=c.owner.ulid, nickname=c.owner.nickname, avatar=create_url(c.owner.avatar)),
             )
             for c in channels

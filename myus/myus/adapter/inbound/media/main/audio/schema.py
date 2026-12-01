@@ -10,12 +10,12 @@ from ....payment.schema import ProductOut
 class AudioCreateIn(BaseModel):
     channel_ulid: str
     category_ulid: str
-    is_limited: bool
-    is_published: bool
-    published_at: datetime
     title: Title
     content: str
     lyric: str
+    is_limited: bool
+    is_published: bool
+    published_at: datetime
 
 
 class AudioUpdateIn(BaseModel):
@@ -52,8 +52,8 @@ class AudioOut(MediaOut):
 
 
 class AudioListOut(BaseModel):
-    items: list[AudioOut]
     total: int
+    items: list[AudioOut]
 
 
 class AudioDetailOut(MediaDetailOut):

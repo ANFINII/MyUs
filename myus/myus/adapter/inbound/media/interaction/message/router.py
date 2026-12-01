@@ -56,8 +56,8 @@ class MessageAPI:
             created_at=obj.created_at,
             updated_at=obj.updated_at,
             author=AuthorOut(
-                avatar=obj.author.avatar,
                 ulid=obj.author.ulid,
+                avatar=obj.author.avatar,
                 nickname=obj.author.nickname,
                 follower_count=obj.author.follower_count,
             ),

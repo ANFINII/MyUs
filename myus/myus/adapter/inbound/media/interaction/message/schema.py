@@ -14,8 +14,8 @@ class MessagePollCreateIn(BaseModel):
 
 class MessageCreateIn(BaseModel):
     chat_ulid: str
-    text: str
     parent_ulid: str
+    text: str
     poll: MessagePollCreateIn | None
 
 

@@ -9,11 +9,11 @@ from ....payment.schema import ProductOut
 class ComicCreateIn(BaseModel):
     channel_ulid: str
     category_ulid: str
+    title: Title
+    content: str
     is_limited: bool
     is_published: bool
     published_at: datetime
-    title: Title
-    content: str
 
 
 class ComicUpdateIn(BaseModel):
@@ -21,11 +21,11 @@ class ComicUpdateIn(BaseModel):
     title: Title
     content: str
     price: int
+    free_pages: int
     is_limited: bool
     is_published: bool
     published_at: datetime
     pages: list[str]
-    free_pages: int
 
 
 class ComicPageOut(BaseModel):
@@ -41,8 +41,8 @@ class ComicOut(MediaOut):
 
 
 class ComicListOut(BaseModel):
-    items: list[ComicOut]
     total: int
+    items: list[ComicOut]
 
 
 class ComicDetailOut(MediaDetailOut):

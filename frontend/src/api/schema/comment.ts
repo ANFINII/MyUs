@@ -2,10 +2,10 @@ import { AuthorOut } from 'api/schema/user'
 import { CommentType } from 'utils/constants/enum'
 
 export interface CommentCreateIn {
-  text: string
   typeName: CommentType
   objectUlid: string
   parentUlid: string
+  text: string
 }
 
 export interface CommentUpdateIn {

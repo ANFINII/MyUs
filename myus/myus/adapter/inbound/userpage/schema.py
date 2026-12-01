@@ -15,10 +15,10 @@ class UserpageOut(BaseModel):
     nickname: str
     email: str
     bio: str
-    joined_at: datetime
     follower_count: int
     followee_count: int
     is_follow: bool
+    joined_at: datetime
     subscribe_channel_ulids: list[str]
     channels: list[ChannelOut]
 
