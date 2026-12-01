@@ -32,7 +32,7 @@ import { getBlog, getChat, getComic, getAudio, getPicture, getVideo } from 'api/
 import { getBlogs, getChats, getComics, getHome, getAudios, getPictures, getVideos } from 'api/internal/media/list'
 import { getMessageLinks } from 'api/internal/message'
 import { getPaymentAdPrice, getPaymentMembership, getPaymentPlans, getPaymentSeller, getPaymentSubscription } from 'api/internal/payment'
-import { getPlaylists, getPlaylistUser, getPlaylist } from 'api/internal/playlist'
+import { getPlaylists, getPlaylist, getPlaylistUser } from 'api/internal/playlist'
 import { getRelation, getRelationChildren } from 'api/internal/relation'
 import { getSeries, getSeriesList } from 'api/internal/series'
 import { getSettingCustom, getSettingMypage, getSettingNotification, getSettingProfile } from 'api/internal/setting'
