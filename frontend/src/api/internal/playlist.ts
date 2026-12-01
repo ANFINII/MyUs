@@ -1,8 +1,8 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { ErrorOut } from 'types/internal/common'
-import { PlaylistCreateOut, PlaylistDetailOut, PlaylistCreateIn, PlaylistListOut, PlaylistAudioIn, PlaylistUpdateIn } from 'types/internal/playlist'
-import { apiPlaylists, apiPlaylistUser, apiPlaylist, apiPlaylistAudio, apiPlaylistAudioDelete } from 'api/uri'
+import { PlaylistListOut, PlaylistDetailOut, PlaylistCreateIn, PlaylistCreateOut, PlaylistUpdateIn, PlaylistAudioIn } from 'types/internal/playlist'
+import { apiPlaylists, apiPlaylistUser, apiPlaylist, apiPlaylistAudios, apiPlaylistAudio } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const getPlaylists = async (): Promise<ApiOut<PlaylistListOut>> => {
@@ -30,9 +30,9 @@ export const deletePlaylist = async (ulid: string): Promise<ApiOut<ErrorOut>> =>
 }
 
 export const postPlaylistAudio = async (ulid: string, request: PlaylistAudioIn): Promise<ApiOut<ErrorOut>> => {
-  return await apiOut(apiClient('json').post(apiPlaylistAudio(ulid), camelSnake(request)))
+  return await apiOut(apiClient('json').post(apiPlaylistAudios(ulid), camelSnake(request)))
 }
 
 export const deletePlaylistAudio = async (ulid: string, audioUlid: string): Promise<ApiOut<ErrorOut>> => {
-  return await apiOut(apiClient('json').delete(apiPlaylistAudioDelete(ulid, audioUlid)))
+  return await apiOut(apiClient('json').delete(apiPlaylistAudio(ulid, audioUlid)))
 }
