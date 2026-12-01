@@ -161,37 +161,6 @@ class MessageAPI:
         return 200, data
 
     @staticmethod
-    @router.post("/ai", response={200: MessageAiOut, 400: ErrorOut, 500: ErrorOut})
-    def create_ai_reply(request: HttpRequest, input: MessageAiIn):
-        log.info("request", chat_ulid=input.chat_ulid)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        ask_ret = ask_chat_ai(user_id, input.chat_ulid, input.question)
-        if ask_ret.is_err:
-            message = ask_ret.err_value.message
-            match ask_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case ForbiddenError():
-                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ask_ret.err_value)
-
-        ai = ask_ret.ok_value
-        return 200, MessageAiOut(provider=ai.provider, model=ai.model, text=ai.text)
-
-    @staticmethod
     @router.get("/{message_ulid}", response={200: list[MessageOut], 400: ErrorOut, 500: ErrorOut})
     def list_replies(request: HttpRequest, message_ulid: str):
         log.info("request", message_ulid=message_ulid)
@@ -315,3 +284,34 @@ class MessageAPI:
         broadcast_update_poll(message_ulid, close)
 
         return 200, convert_poll(close.poll)
+
+    @staticmethod
+    @router.post("/ai", response={200: MessageAiOut, 400: ErrorOut, 500: ErrorOut})
+    def create_ai_reply(request: HttpRequest, input: MessageAiIn):
+        log.info("request", chat_ulid=input.chat_ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ask_ret = ask_chat_ai(user_id, input.chat_ulid, input.question)
+        if ask_ret.is_err:
+            message = ask_ret.err_value.message
+            match ask_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ask_ret.err_value)
+
+        ai = ask_ret.ok_value
+        return 200, MessageAiOut(provider=ai.provider, model=ai.model, text=ai.text)

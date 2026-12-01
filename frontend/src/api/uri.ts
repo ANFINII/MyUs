@@ -128,10 +128,10 @@ export const apiComment = (ulid: string) => base + `/media/interaction/comment/$
 export const apiMessages = base + '/media/interaction/message'
 export const apiMessage = (ulid: string) => base + `/media/interaction/message/${ulid}`
 export const apiMessageLinks = base + '/media/interaction/message/link'
-export const apiMessageAi = base + '/media/interaction/message/ai'
 export const apiMessageReaction = (ulid: string) => base + `/media/interaction/message/${ulid}/reaction`
 export const apiMessagePollVote = (ulid: string) => base + `/media/interaction/message/${ulid}/poll/vote`
 export const apiMessagePollClose = (ulid: string) => base + `/media/interaction/message/${ulid}/poll/close`
+export const apiMessageAi = base + '/media/interaction/message/ai'
 
 // Collection
 export const apiSeriesListMe = base + '/media/collection/series/me'
