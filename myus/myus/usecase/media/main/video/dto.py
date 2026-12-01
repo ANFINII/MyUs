@@ -11,10 +11,10 @@ class VideoCreateDTO:
     title: str
     content: str
     video_upload: str
+    is_ad_shown: bool
     is_limited: bool
     is_published: bool
     published_at: datetime
-    is_ad_shown: bool
 
 
 @dataclass(frozen=True, slots=True)
@@ -37,10 +37,10 @@ class VideoUpdateDTO:
     title: str
     content: str
     video_upload: str
+    is_ad_shown: bool
     is_limited: bool
     is_published: bool
     published_at: datetime
-    is_ad_shown: bool
 
 
 @dataclass(frozen=True, slots=True)
