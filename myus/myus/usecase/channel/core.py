@@ -8,7 +8,7 @@ from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, 
 from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.common import new_ulid
 from myus.utils.functions.media import save_upload, validate_uploads
-from ._convert import save_channel_data
+from .convert import save_channel_data
 from ..channel.dto import ChannelDTO
 
 

@@ -1,8 +1,8 @@
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.access_log import AccessType
 from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric
-from ..access_log._convert import save_access_data
-from ..analytics._convert import save_analytics_count_data
+from ..access_log.convert import save_access_data
+from ..analytics.convert import save_analytics_count_data
 
 
 @Result.shield_exception()

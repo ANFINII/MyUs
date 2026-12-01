@@ -449,7 +449,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 #### 料金プラン（`myus/domain/payment/plan.py`）
 - テーブルではなくコードの定数。Free・Basic・Standard・Premium・Ultimate
 - 料金は通貨ごとの `Money` で、円とドル。Stripe の Price の ID は環境変数 `STRIPE_PRICE_ID_*`
-- 動画のアップロードの上限 `max_video_size` は `usecase/payment/subscription/_convert.py` の `get_video_max_size_data` で取る
+- 動画のアップロードの上限 `max_video_size` は `usecase/payment/subscription/convert.py` の `get_video_max_size_data` で取る
 - 機能ごとの使える・使えないは、下の表の項目で決める。説明の文にはプランの名前を書かず、この項目を書く
 
 | 項目 | 意味 | Free | Basic | Standard | Premium | Ultimate |
@@ -517,7 +517,7 @@ FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プラン�
   - メディアで絞ると、閲覧・いいね・コメントと作品ごとの閲覧数が絞られる。登録とフォローは絞らない
   - 売上は口座を登録した人にだけ返す。帳簿の `Transfer`・`TransferReversal` を日ごとに足す。帳簿の金額は円なので通貨は円
 - 1つの作品は `GET /manage/analytics/{media_type}/{ulid}?period=28`・`get_media_analytics`。持ち主の作品だけ返し、ほかの人の作品は `error.forbidden` で断る。閲覧・いいね・コメントの推移と、どこから来たか、区間ごとに通った回数 `retention`、作品の閲覧数・いいねの合計を返す。`retention` は期間の行を `get_ids` → `bulk_get` で読んで足す。1つの作品の行は1年でも約 7,300 行なので、DB で足すメソッドは足さない。売上は、取引が作品につながっていないので返さない
-  - 作品を引く処理は `usecase/media/common.py` を使い、そちらが数を足すのに `usecase/analytics/_convert.py` を使うので、import が循環しないよう `usecase/analytics/core.py` に置いた
+  - 作品を引く処理は `usecase/media/common.py` を使い、そちらが数を足すのに `usecase/analytics/convert.py` を使うので、import が循環しないよう `usecase/analytics/core.py` に置いた
 
 #### Advertise
 - 広告コンテンツ管理
@@ -550,7 +550,7 @@ FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プラン�
 - 動画の長さで倍率を分けない。動画の広告は5秒で飛ばせるので、見る人が必ず見るのはどの長さも5秒で同じになる
 - 作成の画面は `GET /payment/advertise/price` で見積もりを出す。支払の `POST /payment/checkout/advertise` は、送られた額を使わずにサーバーで計算し直し、払う額を広告の `price`・`currency` に残す
 - 支払待ちのうちは、動画や地域を替えると料金を計算し直す。払ったあとは、画像だけの広告に動画を足せず、料金の高くなる地域にも替えられない
-- 全体広告は表示のたびに、見る人の地域を選んだものから1件を選ぶ。払った額に比べて表示が遅れている広告を先に選び、どの広告も表示回数が1週間あたりの料金に比例するようにする。表示の進み具合は `usecase/advertise/_convert.py` の `ad_pace` で、表示回数 ÷ 1週間あたりの料金と掲載が始まってからの日数の積で出す。同じなら、その中からランダムに選ぶ
+- 全体広告は表示のたびに、見る人の地域を選んだものから1件を選ぶ。払った額に比べて表示が遅れている広告を先に選び、どの広告も表示回数が1週間あたりの料金に比例するようにする。表示の進み具合は `usecase/advertise/convert.py` の `ad_pace` で、表示回数 ÷ 1週間あたりの料金と掲載が始まってからの日数の積で出す。同じなら、その中からランダムに選ぶ
 - 見る人の地域は、ログインしている人のプロフィールの国と都道府県から `utils/functions/map.py` の `prefecture_region` で決める。ログインしていない人や、都道府県を入れていない人には、全部の地域を選んだ広告だけを出す
 - 全体広告を選んで返したときに、表示回数 `impression` を1つ増やす。全体広告を出さない設定の人には出さないので数えない。クリック数 `view_count` とは別に数え、投稿管理の広告の一覧に両方を出す
 - 動画の詳細では、動画のある全体広告だけから選ぶ。本編の前と途中に流し、右の欄にも同じ広告を出す。動画のある全体広告が無ければ、全体広告は出さない。`GET /advertise/global` の `is_video` で分ける
@@ -684,7 +684,7 @@ flowchart TB
 
 サブスクリプションのイベントの反映：
 
-- サブスクリプションのイベントは、まず Subscription 集約に通す。集約は `myus/domain/payment/subscription/` の `state.py`・`event.py`・`decide.py`・`apply.py`、入口は `myus/usecase/payment/subscription/_convert.py` の `save_subscription_event_data`
+- サブスクリプションのイベントは、まず Subscription 集約に通す。集約は `myus/domain/payment/subscription/` の `state.py`・`event.py`・`decide.py`・`apply.py`、入口は `myus/usecase/payment/subscription/convert.py` の `save_subscription_event_data`
 - 集約は決済会社の状態と今の状態を比べて、必要なイベントだけを `es_event` に追記し、追記後の状態を返す
 - `Subscription`・`UserPlan` は、この集約の状態から Projector の `project_subscription_data` が同じトランザクションで作る。どの seq まで反映したかを `es_projection_progress` に Projector・集約ごとに1行で保存し、反映済みより進んでいない状態では書かない
 - 届く順番の判断は集約だけが行い、`Subscription` は `last_event_at` を比べない。`last_event_at` には集約が最後に受け入れた日時を入れる。画面は今まで通り `Subscription`・`UserPlan` を読む

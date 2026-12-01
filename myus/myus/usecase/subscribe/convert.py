@@ -6,7 +6,7 @@ from myus.domain.subscribe.interface import FilterOption, SubscribeInterface
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric
-from ..analytics._convert import save_analytics_count_data
+from ..analytics.convert import save_analytics_count_data
 
 
 @Result.shield_exception()
