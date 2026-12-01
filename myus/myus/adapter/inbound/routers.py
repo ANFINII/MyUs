@@ -6,7 +6,13 @@ from .category.category import CategoryAPI
 from .channel.channel import ChannelAPI
 from .comment.comment import CommentAPI
 from .hashtag.hashtag import MediaHashtagAPI
-from .manage.manage import ManageVideoAPI, ManageAudioAPI, ManageBlogAPI, ManageComicAPI, ManagePictureAPI, ManageChatAPI, ManageAdvertiseAPI
+from .manage.advertise import ManageAdvertiseAPI
+from .manage.audio import ManageAudioAPI
+from .manage.blog import ManageBlogAPI
+from .manage.chat import ManageChatAPI
+from .manage.comic import ManageComicAPI
+from .manage.picture import ManagePictureAPI
+from .manage.video import ManageVideoAPI
 from .media.media import HomeAPI, VideoAPI, AudioAPI, BlogAPI, ComicAPI, PictureAPI, ChatAPI, MediaViewAPI, MediaWatchAPI
 from .message.message import MessageAPI
 from .payment.payment import PaymentAPI
