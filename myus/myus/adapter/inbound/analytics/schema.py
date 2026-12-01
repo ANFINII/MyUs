@@ -32,8 +32,8 @@ class AnalyticsEarningOut(BaseModel):
 
 
 class AnalyticsWorkOut(BaseModel):
-    ulid: str
     media_type: MediaType
+    ulid: str
     title: str
     image: str
     period_view_count: int

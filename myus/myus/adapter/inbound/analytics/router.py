@@ -52,7 +52,7 @@ class AnalyticsAPI:
             userpage=AnalyticsSeriesOut(metric=userpage.metric, previous_total=userpage.previous_total, counts=userpage.counts),
             series=[AnalyticsSeriesOut(metric=s.metric, previous_total=s.previous_total, counts=s.counts) for s in analytics.series],
             sources=[AnalyticsSourceOut(source=s.source, count=s.count) for s in analytics.sources],
-            works=[AnalyticsWorkOut(ulid=w.ulid, media_type=w.media_type, title=w.title, image=w.image, period_view_count=w.period_view_count, view_count=w.view_count) for w in analytics.works],
+            works=[AnalyticsWorkOut(media_type=w.media_type, ulid=w.ulid, title=w.title, image=w.image, period_view_count=w.period_view_count, view_count=w.view_count) for w in analytics.works],
             earning=AnalyticsEarningOut(currency=earning.currency, previous_total=earning.previous_total, counts=earning.counts) if earning is not None else None,
         )
 
