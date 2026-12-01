@@ -65,8 +65,8 @@ class MessagePollOut(BaseModel):
 
 class MessageOut(BaseModel):
     ulid: str
-    reply_count: int
     text: str
+    reply_count: int
     created_at: datetime
     updated_at: datetime
     author: AuthorOut

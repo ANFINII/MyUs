@@ -33,8 +33,8 @@ class UserData:
 class UserProfileData:
     last_name: str
     first_name: str
-    gender: str
     born_on: date
+    gender: str
     phone: str
     country: Country
     postal_code: str

@@ -45,8 +45,8 @@ class CommentAPI:
         comment = comment_ret.ok_value
         data = CommentOut(
             ulid=comment.ulid,
-            like_count=comment.like_count,
             text=comment.text,
+            like_count=comment.like_count,
             is_comment_like=comment.is_comment_like,
             created_at=comment.created_at,
             updated_at=comment.updated_at,

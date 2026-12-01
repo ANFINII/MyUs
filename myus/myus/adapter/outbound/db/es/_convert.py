@@ -17,12 +17,12 @@ def convert_data(obj: EsEvent, event_class: type[Any]) -> EventEnvelopeData[Any]
 
 def marshal_data(data: EventEnvelopeData[Any], event_type: str) -> EsEvent:
     return EsEvent(
+        event_type=event_type,
         event_id=data.event_id,
         aggregate_type=data.aggregate_type,
         aggregate_id=data.aggregate_id,
-        seq=data.seq,
-        event_type=event_type,
         payload=TypeAdapter(type(data.event)).dump_json(data.event).decode(),
+        seq=data.seq,
         occurred_at=data.occurred_at,
     )
 

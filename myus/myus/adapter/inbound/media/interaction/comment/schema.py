@@ -17,8 +17,8 @@ class CommentUpdateIn(BaseModel):
 
 class ReplyOut(BaseModel):
     ulid: str
-    like_count: int
     text: str
+    like_count: int
     is_comment_like: bool
     created_at: datetime
     updated_at: datetime
@@ -27,8 +27,8 @@ class ReplyOut(BaseModel):
 
 class CommentOut(BaseModel):
     ulid: str
-    like_count: int
     text: str
+    like_count: int
     is_comment_like: bool
     created_at: datetime
     updated_at: datetime

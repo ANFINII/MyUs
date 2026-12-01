@@ -16,8 +16,8 @@ def convert_data(obj: EsProjectionProgress) -> ProjectionProgressData:
 def marshal_data(data: ProjectionProgressData) -> EsProjectionProgress:
     return EsProjectionProgress(
         id=data.id if data.id != 0 else None,
-        projector=data.projector,
         aggregate_type=data.aggregate_type,
         aggregate_id=data.aggregate_id,
+        projector=data.projector,
         last_applied_seq=data.last_applied_seq,
     )

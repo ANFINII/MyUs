@@ -80,8 +80,8 @@ def get_replies(user_id: int, message_ulid: str) -> Result[list[MessageDTO], Acc
     data = [
         MessageDTO(
             ulid=m.ulid,
-            reply_count=m.reply_count,
             text=m.text,
+            reply_count=m.reply_count,
             created_at=m.created_at,
             updated_at=m.updated_at,
             author=author_map[m.author_id],
@@ -198,10 +198,10 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str, po
         id=0,
         ulid="",
         author_id=user_id,
-        parent_id=parent_id,
         chat_id=chat_ids[0],
-        reply_count=0,
+        parent_id=parent_id,
         text=text,
+        reply_count=0,
         created_at=datetime.min,
         updated_at=datetime.min,
     )
@@ -243,8 +243,8 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str, po
     poll_map = poll_map_ret.ok_value
     data = MessageDTO(
         ulid=message.ulid,
-        reply_count=0,
         text=message.text,
+        reply_count=0,
         created_at=message.created_at,
         updated_at=message.updated_at,
         author=author,

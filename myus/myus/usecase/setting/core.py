@@ -65,8 +65,8 @@ def update_profile(user_id: int, input: UserProfileDTO, avatar_file: UploadedFil
     profile = UserProfileData(
         last_name=input.last_name,
         first_name=input.first_name,
-        gender=input.gender,
         born_on=datetime.date(year=input.year, month=input.month, day=input.day),
+        gender=input.gender,
         phone=input.phone,
         country=input.country,
         postal_code=input.postal_code,

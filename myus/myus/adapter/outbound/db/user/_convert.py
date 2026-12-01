@@ -46,8 +46,8 @@ def profile_data(profile: UserProfile) -> UserProfileData:
     return UserProfileData(
         last_name=profile.last_name,
         first_name=profile.first_name,
-        gender=profile.gender,
         born_on=profile.born_on,
+        gender=profile.gender,
         phone=profile.phone,
         country=Country(profile.country),
         postal_code=profile.postal_code,

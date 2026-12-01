@@ -11,6 +11,8 @@ class ChatData:
     ulid: str
     title: str
     content: str
+    ends_on: date | None
+    sale_ends_on: date | None
     view_count: int
     like_count: int
     thread_count: int
@@ -18,8 +20,6 @@ class ChatData:
     is_limited: bool
     is_published: bool
     published_at: datetime
-    ends_on: date | None
-    sale_ends_on: date | None
     created_at: datetime
     updated_at: datetime
     channel: ChannelData

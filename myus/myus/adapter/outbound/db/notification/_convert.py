@@ -31,10 +31,10 @@ def marshal_data(data: NotificationData) -> Notification:
         ulid=data.ulid if data.ulid else ulid.new(),
         sender_id=data.sender_id,
         receiver_id=data.receiver_id if data.receiver_id != 0 else None,
-        type_no=data.type_no,
-        type_name=data.type_name,
         object_type=data.object_type,
         object_id=data.object_id,
+        type_no=data.type_no,
+        type_name=data.type_name,
     )
 
 

@@ -20,8 +20,8 @@ def convert_data(obj: PaymentPayout) -> PayoutData:
 def marshal_data(data: PayoutData) -> PaymentPayout:
     return PaymentPayout(
         id=data.id if data.id != 0 else None,
-        provider=data.provider,
         external_id=data.external_id,
+        provider=data.provider,
         status=data.status,
         currency=data.currency,
         amount=data.amount,

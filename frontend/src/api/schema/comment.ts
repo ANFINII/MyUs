@@ -14,8 +14,8 @@ export interface CommentUpdateIn {
 
 export interface CommentOut {
   ulid: string
-  likeCount: number
   text: string
+  likeCount: number
   isCommentLike: boolean
   createdAt: Date
   updatedAt: Date
@@ -25,8 +25,8 @@ export interface CommentOut {
 
 export interface ReplyOut {
   ulid: string
-  likeCount: number
   text: string
+  likeCount: number
   isCommentLike: boolean
   createdAt: Date
   updatedAt: Date

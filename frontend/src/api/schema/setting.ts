@@ -6,10 +6,10 @@ export interface UserProfileIn {
   nickname: string
   lastName: string
   firstName: string
-  gender: GenderType
   year: number
   month: number
   day: number
+  gender: GenderType
   phone: string
   country: Country
   postalCode: string

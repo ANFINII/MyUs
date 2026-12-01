@@ -43,10 +43,10 @@ def convert_content(event_type: WebhookEventType, content: str) -> PaymentEventC
 def marshal_data(data: PaymentEventData) -> PaymentEvent:
     return PaymentEvent(
         id=data.id if data.id != 0 else None,
-        provider=data.provider,
-        event_id=data.event_id,
         event_type=data.event_type,
+        event_id=data.event_id,
         external_id=data.external_id,
+        provider=data.provider,
         payload=data.payload,
         content=marshal_content(data.content),
         last_error=data.last_error,

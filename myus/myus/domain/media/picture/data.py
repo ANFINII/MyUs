@@ -21,9 +21,9 @@ class PictureData:
     title: str
     content: str
     image: str
+    is_commercial: bool
     view_count: int
     like_count: int
-    is_commercial: bool
     is_limited: bool
     is_published: bool
     published_at: datetime
