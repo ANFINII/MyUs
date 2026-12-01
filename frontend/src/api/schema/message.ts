@@ -14,6 +14,17 @@ export interface MessageCreateIn {
   poll?: MessagePollCreateIn
 }
 
+export interface MessageAiIn {
+  chatUlid: string
+  question: string
+}
+
+export interface MessageAiOut {
+  provider: AiProvider
+  model: string
+  text: string
+}
+
 export interface MessageUpdateIn {
   text: string
 }
@@ -30,17 +41,6 @@ export interface MessageReactionOut {
 
 export interface MessagePollVoteIn {
   optionUlids: string[]
-}
-
-export interface MessageAiIn {
-  chatUlid: string
-  question: string
-}
-
-export interface MessageAiOut {
-  provider: AiProvider
-  model: string
-  text: string
 }
 
 export interface MessagePollOptionOut {

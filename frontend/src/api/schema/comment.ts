@@ -12,6 +12,16 @@ export interface CommentUpdateIn {
   text: string
 }
 
+export interface ReplyOut {
+  ulid: string
+  text: string
+  likeCount: number
+  isCommentLike: boolean
+  createdAt: Date
+  updatedAt: Date
+  author: AuthorOut
+}
+
 export interface CommentOut {
   ulid: string
   text: string
@@ -21,14 +31,4 @@ export interface CommentOut {
   updatedAt: Date
   author: AuthorOut
   replys: ReplyOut[]
-}
-
-export interface ReplyOut {
-  ulid: string
-  text: string
-  likeCount: number
-  isCommentLike: boolean
-  createdAt: Date
-  updatedAt: Date
-  author: AuthorOut
 }
