@@ -6,10 +6,10 @@ from myus.usecase.manage.video.core import get_manage_videos, get_manage_video, 
 from myus.usecase.media.video.dto import VideoUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
-from ..auth.auth import auth_check
-from ..common.schema import ErrorOut, ErrorType, Limit, Offset, SuccessOut
-from ..media.convert import convert_videos
-from ..media.schema import BulkDeleteIn, VideoUpdateIn, VideoOut, VideoListOut
+from ...auth.router import auth_check
+from ...common.schema import ErrorOut, ErrorType, Limit, Offset, SuccessOut
+from ...media.convert import convert_videos
+from ...media.schema import BulkDeleteIn, VideoUpdateIn, VideoOut, VideoListOut
 
 
 class ManageVideoAPI:

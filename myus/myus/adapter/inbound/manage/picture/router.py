@@ -6,11 +6,11 @@ from myus.usecase.manage.picture.core import get_manage_pictures, get_manage_pic
 from myus.usecase.media.picture.dto import PictureUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
-from ..auth.auth import auth_check
-from ..common.schema import ErrorOut, ErrorType, Limit, Offset, SuccessOut, UploadedFiles
-from ..media.convert import convert_pictures
-from ..media.schema import BulkDeleteIn, PictureUpdateIn, PictureOut, PictureListOut
-from ..payment.convert import convert_product
+from ...auth.router import auth_check
+from ...common.schema import ErrorOut, ErrorType, Limit, Offset, SuccessOut, UploadedFiles
+from ...media.convert import convert_pictures
+from ...media.schema import BulkDeleteIn, PictureUpdateIn, PictureOut, PictureListOut
+from ...payment.convert import convert_product
 
 
 class ManagePictureAPI:

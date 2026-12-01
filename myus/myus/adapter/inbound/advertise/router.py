@@ -7,7 +7,7 @@ from myus.utils.common.result import FatalError, NotFoundError
 from myus.utils.functions.common import get_client_ip
 from .convert import convert_ads
 from .schema import AdvertiseListOut, AdvertiseReadOut
-from ..auth.auth import auth_check
+from ..auth.router import auth_check
 from ..common.schema import ErrorOut, ErrorType
 
 

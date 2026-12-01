@@ -139,7 +139,7 @@ domain の Data・Interface・ルール・集約の決まりは [domain.md](doma
 | domain/<ドメイン> | Data・Interface・ルールの `validation.py` | utils |
 | domain/<ドメイン>/<集約> | Event Sourcing の集約。I/O を持たない関数 | Data, utils |
 | usecase | ビジネスロジック、複数 repository の協調 | interface。injector 経由で取る |
-| adapter/inbound | HTTP・WebSocket のリクエストとレスポンスの変換、認証チェック。ドメインごとに `adapter/inbound/<ドメイン>/` に router・`schema.py`・`convert.py` を持つ | usecase, DTO, domain の Data・`PageOption`・定数 |
+| adapter/inbound | HTTP・WebSocket のリクエストとレスポンスの変換、認証チェック。ドメインごとに `adapter/inbound/<ドメイン>/` に `router.py`・`schema.py`・`convert.py` を持つ | usecase, DTO, domain の Data・`PageOption`・定数 |
 | adapter/outbound/db | Repository の実装、DB アクセス | Django ORM, interface |
 | adapter/outbound/payment | 決済会社の Interface の実装。Stripe は `stripe/` | interface, 外部の SDK |
 | adapter/outbound/ai | AI の Interface の実装。`claude/`・`gemini/`・`openai/` | interface, 外部の SDK |
@@ -299,7 +299,7 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Re
 ### adapter
 - エラーレスポンスは `myus/adapter/inbound/common/schema.py` の `ErrorOut` で返す。`type` と `message` を持ち、`type` は必須
 - 成功時に文言だけを返すときは `ErrorOut` ではなく `SuccessOut` を使う。FE は `message` を画面に出さないので、`message` は `"OK"` にする
-- 未ログイン、つまり `myus/adapter/inbound/auth/auth.py` の `auth_check` の結果が `None` のときは `UNAUTHENTICATED` を返す
+- 未ログイン、つまり `myus/adapter/inbound/auth/router.py` の `auth_check` の結果が `None` のときは `UNAUTHENTICATED` を返す
 - HTTP ステータスは成功が 200、エラーが 400 / 500 だけを使う。201・204・401・403・404 は使わない。FE はステータスではなく `type` で出し分ける
 - `response={...}` も `200`・`400: ErrorOut`・`500: ErrorOut` だけを書く
 - 成功で返すものが無いときは `200: None`・`return 200, None` にする

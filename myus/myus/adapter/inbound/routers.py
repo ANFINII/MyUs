@@ -1,28 +1,28 @@
 from ninja import NinjaAPI
-from .advertise.advertise import AdvertiseAPI
-from .analytics.analytics import ManageAnalyticsAPI
-from .auth.auth import AuthAPI
-from .category.category import CategoryAPI
-from .channel.channel import ChannelAPI
-from .comment.comment import CommentAPI
-from .hashtag.hashtag import MediaHashtagAPI
-from .manage.advertise import ManageAdvertiseAPI
-from .manage.audio import ManageAudioAPI
-from .manage.blog import ManageBlogAPI
-from .manage.chat import ManageChatAPI
-from .manage.comic import ManageComicAPI
-from .manage.picture import ManagePictureAPI
-from .manage.video import ManageVideoAPI
-from .media.media import HomeAPI, VideoAPI, AudioAPI, BlogAPI, ComicAPI, PictureAPI, ChatAPI, MediaViewAPI, MediaWatchAPI
-from .message.message import MessageAPI
-from .payment.payment import PaymentAPI
-from .playlist.playlist import PlaylistAPI
-from .relation.relation import RelationAPI
-from .series.series import ManageSeriesAPI, SeriesAPI
-from .setting.setting import SettingProfileAPI, SettingMypageAPI, SettingCustomAPI, SettingNotificationAPI
-from .user.user import UserAPI
-from .userpage.userpage import UserpageAPI
-from .watch_later.watch_later import WatchLaterAPI
+from .advertise.router import AdvertiseAPI
+from .analytics.router import ManageAnalyticsAPI
+from .auth.router import AuthAPI
+from .category.router import CategoryAPI
+from .channel.router import ChannelAPI
+from .comment.router import CommentAPI
+from .hashtag.router import MediaHashtagAPI
+from .manage.advertise.router import ManageAdvertiseAPI
+from .manage.audio.router import ManageAudioAPI
+from .manage.blog.router import ManageBlogAPI
+from .manage.chat.router import ManageChatAPI
+from .manage.comic.router import ManageComicAPI
+from .manage.picture.router import ManagePictureAPI
+from .manage.video.router import ManageVideoAPI
+from .media.router import HomeAPI, VideoAPI, AudioAPI, BlogAPI, ComicAPI, PictureAPI, ChatAPI, MediaViewAPI, MediaWatchAPI
+from .message.router import MessageAPI
+from .payment.router import PaymentAPI
+from .playlist.router import PlaylistAPI
+from .relation.router import RelationAPI
+from .series.router import ManageSeriesAPI, SeriesAPI
+from .setting.router import SettingProfileAPI, SettingMypageAPI, SettingCustomAPI, SettingNotificationAPI
+from .user.router import UserAPI
+from .userpage.router import UserpageAPI
+from .watch_later.router import WatchLaterAPI
 
 
 api = NinjaAPI(title="MyUs API")

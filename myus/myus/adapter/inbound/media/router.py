@@ -22,7 +22,7 @@ from myus.utils.enum.media import MediaSort
 from myus.utils.functions.common import get_client_ip
 from .convert import convert_videos, convert_audios, convert_hires, convert_blogs, convert_comics, convert_pictures, convert_picture_images, convert_chats
 from .schema import VideoCreateIn, AudioCreateIn, BlogCreateIn, ComicCreateIn, PictureCreateIn, ChatCreateIn, MediaViewIn, MediaWatchIn, VideoUploadCreateIn, VideoUploadPartIn, VideoUploadCompleteIn, HomeOut, MediaCreateOut, VideoUploadOut, VideoUploadPartOut, MediaViewOut, HiresUrlOut, PictureUrlOut, VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut, VideoDetailOut, AudioDetailOut, BlogDetailOut, ComicDetailOut, PictureDetailOut, ChatDetailOut, VideoDetailsOut, AudioDetailsOut, BlogDetailsOut, ComicDetailsOut, PictureDetailsOut, ChatDetailsOut, VideoSeriesOut, AudioSeriesOut, BlogSeriesOut, ComicSeriesOut, PictureSeriesOut, ChatSeriesOut
-from ..auth.auth import auth_check
+from ..auth.router import auth_check
 from ..channel.convert import convert_channel
 from ..comment.convert import convert_comments
 from ..common.schema import ErrorOut, ErrorType, Limit, Offset

@@ -9,7 +9,7 @@ from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, 
 from myus.utils.functions.common import create_url
 from myus.utils.functions.validation import has_birthday, has_email, has_number, has_phone, has_postal_code, has_username
 from .schema import UserProfileIn, UserProfileOut, UserMypageIn, UserMypageOut, UserCustomIn, UserCustomAiIn, UserCustomOut, UserNotificationIn, UserNotificationOut
-from ..auth.auth import auth_check
+from ..auth.router import auth_check
 from ..common.schema import ErrorOut, ErrorType, SuccessOut
 
 
