@@ -1,7 +1,7 @@
 import { ChangeEvent, FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChannelIn } from 'types/internal/channel'
 import { postChannel } from 'api/internal/channel'
+import { ChannelIn } from 'api/schema/channel'
 import { FetchError } from 'utils/constants/enum'
 import { previewUrl } from 'utils/functions/file'
 import { useApiError } from 'components/hooks/useApiError'

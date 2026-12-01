@@ -1,7 +1,7 @@
 import axios, { AxiosResponse } from 'axios'
 import { ok, err } from 'neverthrow'
 import { Result } from 'neverthrow'
-import { ErrorOut } from 'types/internal/common'
+import { ErrorOut } from 'api/schema/common'
 import { ErrorType, FetchError } from 'utils/constants/enum'
 
 export interface ApiError {

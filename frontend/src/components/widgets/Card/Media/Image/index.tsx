@@ -1,4 +1,4 @@
-import { MediaOut } from 'types/internal/media/output'
+import { MediaOut } from 'api/schema/media'
 import Card from 'components/parts/Card'
 import ExImage from 'components/parts/ExImage'
 import Link from 'components/parts/Link'

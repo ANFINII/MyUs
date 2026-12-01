@@ -2,7 +2,7 @@ import { useMemo, MouseEvent } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { getLocale } from 'lib/i18n'
 import { messageLinksQuery } from 'lib/query/options'
-import { MessageLinkOut } from 'types/internal/message'
+import { MessageLinkOut } from 'api/schema/message'
 import { messageLinkHrefs, messageLinkUlid } from 'utils/functions/media/chat'
 import { useRouter } from 'components/hooks/useRouter'
 

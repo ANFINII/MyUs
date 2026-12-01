@@ -1,7 +1,7 @@
 import { LARGE_UPLOAD_TIMEOUT_MS, apiClient } from 'lib/axios/internal'
 import { apiOut, ApiOut } from 'lib/error'
-import { VideoCreateIn, AudioCreateIn, BlogCreateIn, ComicCreateIn, PictureCreateIn, ChatCreateIn } from 'types/internal/media/input'
-import { MediaCreateOut } from 'types/internal/media/output'
+import { VideoCreateIn, AudioCreateIn, BlogCreateIn, ComicCreateIn, PictureCreateIn, ChatCreateIn } from 'api/schema/media'
+import { MediaCreateOut } from 'api/schema/media'
 import { apiVideos, apiAudios, apiBlogs, apiComics, apiPictures, apiChats } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 

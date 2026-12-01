@@ -1,6 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { AnalyticsWatchIn, AnalyticsParams, AnalyticsOut, AnalyticsMediaOut } from 'types/internal/analytics'
+import { AnalyticsParams } from 'types/internal/analytics'
+import { AnalyticsWatchIn, AnalyticsOut, AnalyticsMediaOut } from 'api/schema/analytics'
 import { apiAnalytics, apiAnalyticsMedia, apiAnalyticsWatch } from 'api/uri'
 import { AnalyticsPeriod } from 'utils/constants/enum'
 import { camelSnake } from 'utils/functions/convert'

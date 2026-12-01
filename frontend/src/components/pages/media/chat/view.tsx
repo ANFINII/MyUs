@@ -1,4 +1,4 @@
-import { ChatListOut } from 'types/internal/media/output'
+import { ChatListOut } from 'api/schema/media'
 import { MediaSort } from 'utils/constants/enum'
 import ChatCard from 'components/widgets/Card/Media/Chat'
 import MediaList from '../_container/List'

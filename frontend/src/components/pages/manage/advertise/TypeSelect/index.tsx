@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { MoneyOut } from 'types/internal/payment'
+import { MoneyOut } from 'api/schema/payment'
 import { AdType } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { formatPrice } from 'utils/functions/price'

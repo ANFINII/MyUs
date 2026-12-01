@@ -1,6 +1,6 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { CommentOut, CommentCreateIn, CommentUpdateIn } from 'types/internal/comment'
+import { CommentOut, CommentCreateIn, CommentUpdateIn } from 'api/schema/comment'
 import { apiComments, apiComment } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 

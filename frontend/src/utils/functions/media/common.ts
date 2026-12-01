@@ -1,5 +1,5 @@
-import { HomeOut } from 'types/internal/media/output'
-import { RelationItemOut } from 'types/internal/relation'
+import { HomeOut } from 'api/schema/media'
+import { RelationItemOut } from 'api/schema/relation'
 import { CommentType, MediaType } from 'utils/constants/enum'
 import { assertUnexpected } from 'utils/functions/common'
 

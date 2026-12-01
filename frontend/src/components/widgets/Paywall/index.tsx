@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
-import { ProductOut } from 'types/internal/payment'
 import { postPaymentProductCheckout } from 'api/internal/payment'
+import { ProductOut } from 'api/schema/payment'
 import { FetchError } from 'utils/constants/enum'
 import { toLocale } from 'utils/functions/convert'
 import { formatPrice } from 'utils/functions/price'

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AudioOut } from 'types/internal/media/output'
+import { AudioOut } from 'api/schema/media'
 import cx from 'utils/functions/cx'
 import { formatTime } from 'utils/functions/datetime'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'

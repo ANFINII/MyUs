@@ -1,5 +1,6 @@
-import { AdvertiseOut, AdvertisePriceParams } from 'types/internal/advertise'
-import { MoneyOut } from 'types/internal/payment'
+import { AdvertisePriceParams } from 'types/internal/advertise'
+import { AdvertiseOut } from 'api/schema/advertise'
+import { MoneyOut } from 'api/schema/payment'
 import { regionList } from 'utils/constants/address'
 import { AdFormat, AdStatus, AdType } from 'utils/constants/enum'
 import { dateLocal, toDate } from 'utils/functions/datetime'

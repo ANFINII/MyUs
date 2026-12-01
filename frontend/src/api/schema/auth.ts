@@ -26,10 +26,6 @@ export interface SignupIn {
   country: Country
 }
 
-export interface SignupVerifyOut {
-  email: string
-}
-
 export interface PasswordChangeIn {
   oldPassword: string
   password1: string
@@ -47,10 +43,14 @@ export interface PasswordResetIn {
   password2: string
 }
 
-export interface PasswordResetVerifyOut {
+export interface WithdrawalIn {
+  password: string
+}
+
+export interface SignupVerifyOut {
   email: string
 }
 
-export interface WithdrawalIn {
-  password: string
+export interface PasswordResetVerifyOut {
+  email: string
 }

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { SeriesDetailOut } from 'types/internal/series'
+import { SeriesDetailOut } from 'api/schema/series'
 import { UserpageTab } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'

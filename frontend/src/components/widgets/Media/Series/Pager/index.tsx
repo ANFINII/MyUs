@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { AudioOut, BlogOut, ComicOut, MediaSeriesOut, PictureOut, VideoOut } from 'types/internal/media/output'
+import { AudioOut, BlogOut, ComicOut, MediaSeriesOut, PictureOut, VideoOut } from 'api/schema/media'
 import { MediaPath } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import Link from 'components/parts/Link'

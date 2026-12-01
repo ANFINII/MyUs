@@ -1,7 +1,7 @@
-export interface ChannelOwnerOut {
-  ulid: string
-  nickname: string
-  avatar: string
+export interface ChannelIn {
+  name: string
+  avatarFile?: File
+  description: string
 }
 
 export interface ChannelOut {
@@ -14,10 +14,10 @@ export interface ChannelOut {
   owner: ChannelOwnerOut
 }
 
-export interface ChannelIn {
-  name: string
-  avatarFile?: File
-  description: string
+export interface ChannelOwnerOut {
+  ulid: string
+  nickname: string
+  avatar: string
 }
 
 export interface ChannelCreateOut {

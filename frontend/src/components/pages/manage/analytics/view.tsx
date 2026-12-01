@@ -1,6 +1,7 @@
 import { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { AnalyticsOut, AnalyticsParams, AnalyticsWorkOut } from 'types/internal/analytics'
+import { AnalyticsParams } from 'types/internal/analytics'
+import { AnalyticsOut, AnalyticsWorkOut } from 'api/schema/analytics'
 import { AnalyticsPeriod, MediaType } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
 import { WATCH_MEDIA_TYPES } from 'utils/functions/common'

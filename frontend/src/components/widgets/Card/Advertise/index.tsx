@@ -1,5 +1,5 @@
-import { AdvertiseOut } from 'types/internal/advertise'
 import { postAdvertiseView } from 'api/internal/advertise'
+import { AdvertiseOut } from 'api/schema/advertise'
 import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
 import { isHttpsUrl } from 'utils/functions/validation'

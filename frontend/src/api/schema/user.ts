@@ -1,5 +1,24 @@
 import { BarColor, MediaType, PlayerColor } from 'utils/constants/enum'
 
+export interface LikeMediaIn {
+  ulid: string
+  mediaType: MediaType
+}
+
+export interface LikeCommentIn {
+  ulid: string
+}
+
+export interface SearchTagIn {
+  name: string
+  sequence: number
+}
+
+export interface SearchTagOut {
+  name: string
+  sequence: number
+}
+
 export interface UserOut {
   avatar: string
   ulid: string
@@ -25,26 +44,7 @@ export interface MediaUserOut {
   isMember: boolean
 }
 
-export interface LikeMediaIn {
-  ulid: string
-  mediaType: MediaType
-}
-
-export interface LikeCommentIn {
-  ulid: string
-}
-
 export interface LikeOut {
   isLike: boolean
   likeCount: number
-}
-
-export interface SearchTagIn {
-  name: string
-  sequence: number
-}
-
-export interface SearchTagOut {
-  name: string
-  sequence: number
 }

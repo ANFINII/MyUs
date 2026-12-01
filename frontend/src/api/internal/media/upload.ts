@@ -1,8 +1,8 @@
 import { apiClient } from 'lib/axios/internal'
 import { apiStorageClient } from 'lib/axios/storage'
 import { ApiOut, apiOut } from 'lib/error'
-import { VideoUploadCreateIn, VideoUploadPartIn } from 'types/internal/media/input'
-import { VideoUploadOut, VideoUploadPartOut } from 'types/internal/media/output'
+import { VideoUploadCreateIn, VideoUploadPartIn } from 'api/schema/media'
+import { VideoUploadOut, VideoUploadPartOut } from 'api/schema/media'
 import { apiVideoUpload, apiVideoUploadPart } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 

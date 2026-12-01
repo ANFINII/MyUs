@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { MoneyOut, Plan } from 'types/internal/payment'
+import { Plan } from 'types/internal/payment'
+import { MoneyOut } from 'api/schema/payment'
 import cx from 'utils/functions/cx'
 import { formatPrice } from 'utils/functions/price'
 import style from './PlanCard.module.scss'

@@ -1,10 +1,14 @@
-import { AudioOut } from 'types/internal/media/output'
-import { AuthorOut } from 'types/internal/user'
+import { AudioOut } from 'api/schema/media'
+import { AuthorOut } from 'api/schema/user'
 
 export interface PlaylistCreateIn {
   title: string
   isPublished: boolean
   audioUlid: string
+}
+
+export interface PlaylistCreateOut {
+  ulid: string
 }
 
 export interface PlaylistUpdateIn {
@@ -45,8 +49,4 @@ export interface PlaylistDetailOut {
   updatedAt: Date
   author: AuthorOut
   audios: AudioOut[]
-}
-
-export interface PlaylistCreateOut {
-  ulid: string
 }

@@ -1,0 +1,59 @@
+import { AnalyticsMetric, AnalyticsSource, Currency, MediaType } from 'utils/constants/enum'
+
+export interface AnalyticsWatchIn {
+  ulid: string
+  mediaType: MediaType
+  seconds: number
+  positions: number[]
+}
+
+export interface AnalyticsSeriesOut {
+  metric: AnalyticsMetric
+  previousTotal: number
+  counts: number[]
+}
+
+export interface AnalyticsSourceOut {
+  source: AnalyticsSource
+  count: number
+}
+
+export interface AnalyticsEarningOut {
+  currency: Currency
+  previousTotal: number
+  counts: number[]
+}
+
+export interface AnalyticsWorkOut {
+  ulid: string
+  mediaType: MediaType
+  title: string
+  image: string
+  periodViewCount: number
+  viewCount: number
+}
+
+export interface AnalyticsOut {
+  countedFrom: Date
+  countedTo: Date
+  userpage: AnalyticsSeriesOut
+  series: AnalyticsSeriesOut[]
+  sources: AnalyticsSourceOut[]
+  works: AnalyticsWorkOut[]
+  earning?: AnalyticsEarningOut
+}
+
+export interface AnalyticsMediaOut {
+  ulid: string
+  mediaType: MediaType
+  title: string
+  image: string
+  viewCount: number
+  likeCount: number
+  publishedAt: Date
+  countedFrom: Date
+  countedTo: Date
+  series: AnalyticsSeriesOut[]
+  sources: AnalyticsSourceOut[]
+  retention: number[]
+}

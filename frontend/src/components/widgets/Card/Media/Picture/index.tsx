@@ -1,4 +1,4 @@
-import { PictureOut } from 'types/internal/media/output'
+import { PictureOut } from 'api/schema/media'
 import ImageCard from '../Image'
 
 interface Props {

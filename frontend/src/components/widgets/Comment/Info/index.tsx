@@ -1,4 +1,4 @@
-import { AuthorOut } from 'types/internal/user'
+import { AuthorOut } from 'api/schema/user'
 import { useDatetime } from 'components/hooks/useDatetime'
 import style from './Info.module.scss'
 

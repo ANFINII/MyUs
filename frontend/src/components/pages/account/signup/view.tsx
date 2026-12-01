@@ -1,7 +1,7 @@
 import { ChangeEvent, FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { SignupIn } from 'types/internal/auth'
 import { postSignup } from 'api/internal/auth'
+import { SignupIn } from 'api/schema/auth'
 import { Country, FetchError, GenderType } from 'utils/constants/enum'
 import { birthdayDate, birthdayParts, nowDate } from 'utils/functions/datetime'
 import { useApiError } from 'components/hooks/useApiError'

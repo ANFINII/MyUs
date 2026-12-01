@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { MessageLinkOut as MessageLinkType } from 'types/internal/message'
+import { MessageLinkOut as MessageLinkType } from 'api/schema/message'
 import { messageFirstLine } from 'utils/functions/media/chat'
 import Avatar from 'components/parts/Avatar'
 import IconChat from 'components/parts/Icon/Chat'

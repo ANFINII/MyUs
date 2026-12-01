@@ -1,6 +1,6 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { HashtagOut, MediaHashtagsIn } from 'types/internal/hashtag'
+import { HashtagOut, MediaHashtagsIn } from 'api/schema/hashtag'
 import { apiHashtags } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
