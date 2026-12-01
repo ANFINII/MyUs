@@ -19,7 +19,7 @@ export default function Followees(props: Props): React.JSX.Element {
   const search = useSearch(data.length)
 
   return (
-    <Main title="Followee" search={search}>
+    <Main title="Following" search={search}>
       <div className="mt_16">
         <Button color="blue" size="s" name={t('menu.followee.follower')} className="w_80" onClick={() => router.push('/menu/follower')} />
         <span className="ml_16">{t('menu.followee.count', { count: data.length })}</span>
