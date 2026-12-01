@@ -22,7 +22,6 @@ export const apiFollow = base + '/user/follow'
 export const apiLikeMedia = base + '/user/like/media'
 export const apiLikeComment = base + '/user/like/comment'
 export const apiNotification = base + '/user/notification'
-export const apiNotificationConfirm = base + '/user/notification/confirm'
 
 // Userpage
 export const apiUserpage = (ulid: string) => base + `/user/userpage/${ulid}`

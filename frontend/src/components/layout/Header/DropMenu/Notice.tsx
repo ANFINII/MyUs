@@ -3,7 +3,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { NotificationItemOut, NotificationOut } from 'types/internal/notification'
-import { postNotificationConfirm, deleteNotification } from 'api/internal/user'
+import { putNotification, deleteNotification } from 'api/internal/user'
 import { FetchError, NotificationType } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
@@ -61,7 +61,7 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
     if (!mediaType) handleRouter(`/userpage/${sender.ulid}`)
     else if (threadUlid) handleRouter(`/media/${mediaPathMap[mediaType]}/${mediaUlid}/thread/${threadUlid}`)
     else handleRouter(`/media/${mediaPathMap[mediaType]}/${mediaUlid}`)
-    const ret = await postNotificationConfirm(ulid)
+    const ret = await putNotification(ulid)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
       return
