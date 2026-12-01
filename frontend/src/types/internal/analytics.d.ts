@@ -18,7 +18,7 @@ export interface AnalyticsSeriesOut {
   counts: number[]
 }
 
-export interface AnalyticsSourceCount {
+export interface AnalyticsSourceOut {
   source: AnalyticsSource
   count: number
 }
@@ -43,7 +43,7 @@ export interface AnalyticsOut {
   countedTo: Date
   userpage: AnalyticsSeriesOut
   series: AnalyticsSeriesOut[]
-  sources: AnalyticsSourceCount[]
+  sources: AnalyticsSourceOut[]
   works: AnalyticsWorkOut[]
   earning?: AnalyticsEarningOut
 }
@@ -59,7 +59,7 @@ export interface AnalyticsMediaOut {
   countedFrom: Date
   countedTo: Date
   series: AnalyticsSeriesOut[]
-  sources: AnalyticsSourceCount[]
+  sources: AnalyticsSourceOut[]
   retention: number[]
 }
 
