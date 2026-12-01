@@ -25,9 +25,9 @@ class ChatAPI:
     router = Router()
 
     @staticmethod
-    @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: ChatCreateIn):
-        log.info("request", input=input)
+    @router.get("/me", response={200: ChatListOut, 400: ErrorOut, 500: ErrorOut})
+    def list_me(request: HttpRequest, search: str = "", channel: str = "", limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
+        log.info("request", search=search, channel=channel, limit=limit, offset=offset)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -37,25 +37,40 @@ class ChatAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        dto = ChatCreateDTO(**input.model_dump())
-        obj_ret = create_chat(user_id=user_id, input=dto)
-        if obj_ret.is_err:
-            message = obj_ret.err_value.message
-            match obj_ret.err_value:
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case ForbiddenError():
-                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+        chats_ret = get_manage_chats(user_id, search, channel, limit, offset)
+        if chats_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        objs, total = chats_ret.ok_value
+        return 200, ChatListOut(items=convert_chats(objs), total=total)
+
+    @staticmethod
+    @router.get("/me/{ulid}", response={200: ChatOut, 400: ErrorOut, 500: ErrorOut})
+    def get_me(request: HttpRequest, ulid: str):
+        log.info("request", ulid=ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        chat_ret = get_manage_chat(user_id, ulid)
+        if chat_ret.is_err:
+            message = chat_ret.err_value.message
+            match chat_ret.err_value:
                 case NotFoundError():
                     return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case FatalError():
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:
-                    assert_never(obj_ret.err_value)
+                    assert_never(chat_ret.err_value)
 
-        obj = obj_ret.ok_value
-        data = MediaCreateOut(ulid=obj.ulid)
-        return 200, data
+        chat, product = chat_ret.ok_value
+        chat_out = convert_chats([chat])[0]
+        return 200, chat_out.model_copy(update={"product": convert_product(product)})
 
     @staticmethod
     @router.get("", response={200: ChatListOut, 500: ErrorOut})
@@ -76,7 +91,7 @@ class ChatAPI:
 
     @staticmethod
     @router.get("/{ulid}", response={200: ChatDetailsOut, 400: ErrorOut, 500: ErrorOut})
-    def detail(request: HttpRequest, ulid: str, search: str = ""):
+    def get(request: HttpRequest, ulid: str, search: str = ""):
         log.info("request", ulid=ulid, search=search)
 
         user_id_ret = auth_check(request)
@@ -138,16 +153,10 @@ class ChatAPI:
 
         return 200, data
 
-
-class ManageChatAPI:
-    """ManageChatAPI"""
-
-    router = Router()
-
     @staticmethod
-    @router.get("", response={200: ChatListOut, 400: ErrorOut, 500: ErrorOut})
-    def list(request: HttpRequest, search: str = "", channel: str = "", limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
-        log.info("request", search=search, channel=channel, limit=limit, offset=offset)
+    @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
+    def create(request: HttpRequest, input: ChatCreateIn):
+        log.info("request", input=input)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -157,44 +166,29 @@ class ManageChatAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        chats_ret = get_manage_chats(user_id, search, channel, limit, offset)
-        if chats_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        objs, total = chats_ret.ok_value
-        return 200, ChatListOut(items=convert_chats(objs), total=total)
-
-    @staticmethod
-    @router.get("/{ulid}", response={200: ChatOut, 400: ErrorOut, 500: ErrorOut})
-    def get(request: HttpRequest, ulid: str):
-        log.info("request", ulid=ulid)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        chat_ret = get_manage_chat(user_id, ulid)
-        if chat_ret.is_err:
-            message = chat_ret.err_value.message
-            match chat_ret.err_value:
+        dto = ChatCreateDTO(**input.model_dump())
+        obj_ret = create_chat(user_id=user_id, input=dto)
+        if obj_ret.is_err:
+            message = obj_ret.err_value.message
+            match obj_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
                 case NotFoundError():
                     return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case FatalError():
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:
-                    assert_never(chat_ret.err_value)
+                    assert_never(obj_ret.err_value)
 
-        chat, product = chat_ret.ok_value
-        chat_out = convert_chats([chat])[0]
-        return 200, chat_out.model_copy(update={"product": convert_product(product)})
+        obj = obj_ret.ok_value
+        data = MediaCreateOut(ulid=obj.ulid)
+        return 200, data
 
     @staticmethod
     @router.put("/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def put(request: HttpRequest, ulid: str, input: ChatUpdateIn):
+    def update(request: HttpRequest, ulid: str, input: ChatUpdateIn):
         log.info("request", ulid=ulid, input=input)
 
         user_id_ret = auth_check(request)

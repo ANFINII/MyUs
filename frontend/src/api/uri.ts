@@ -75,24 +75,23 @@ export const apiSettingCustomAi = base + '/setting/custom/ai'
 export const apiSettingNotification = base + '/setting/notification'
 
 // Manage
-export const apiManageVideos = base + '/media/video/manage'
-export const apiManageVideo = (ulid: string) => base + `/media/video/manage/${ulid}`
+export const apiManageVideos = base + '/media/video/me'
+export const apiManageVideo = (ulid: string) => base + `/media/video/me/${ulid}`
 
-export const apiManageAudios = base + '/media/audio/manage'
-export const apiManageAudio = (ulid: string) => base + `/media/audio/manage/${ulid}`
-export const apiManageHires = (ulid: string) => base + `/media/audio/manage/${ulid}/hires`
+export const apiManageAudios = base + '/media/audio/me'
+export const apiManageAudio = (ulid: string) => base + `/media/audio/me/${ulid}`
 
-export const apiManageBlogs = base + '/media/blog/manage'
-export const apiManageBlog = (ulid: string) => base + `/media/blog/manage/${ulid}`
+export const apiManageBlogs = base + '/media/blog/me'
+export const apiManageBlog = (ulid: string) => base + `/media/blog/me/${ulid}`
 
-export const apiManageComics = base + '/media/comic/manage'
-export const apiManageComic = (ulid: string) => base + `/media/comic/manage/${ulid}`
+export const apiManageComics = base + '/media/comic/me'
+export const apiManageComic = (ulid: string) => base + `/media/comic/me/${ulid}`
 
-export const apiManagePictures = base + '/media/picture/manage'
-export const apiManagePicture = (ulid: string) => base + `/media/picture/manage/${ulid}`
+export const apiManagePictures = base + '/media/picture/me'
+export const apiManagePicture = (ulid: string) => base + `/media/picture/me/${ulid}`
 
-export const apiManageChats = base + '/media/chat/manage'
-export const apiManageChat = (ulid: string) => base + `/media/chat/manage/${ulid}`
+export const apiManageChats = base + '/media/chat/me'
+export const apiManageChat = (ulid: string) => base + `/media/chat/me/${ulid}`
 
 export const apiManageSeriesList = base + '/media/collection/series/manage'
 export const apiManageSeries = (ulid: string) => base + `/media/collection/series/manage/${ulid}`

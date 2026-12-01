@@ -25,9 +25,9 @@ class AudioAPI:
     router = Router()
 
     @staticmethod
-    @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: AudioCreateIn = Form(...), audio: UploadedFile = File(...), image: UploadedFile | None = File(None)):
-        log.info("request", input=input, audio=audio)
+    @router.get("/me", response={200: AudioListOut, 400: ErrorOut, 500: ErrorOut})
+    def list_me(request: HttpRequest, search: str = "", channel: str = "", limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
+        log.info("request", search=search, channel=channel, limit=limit, offset=offset)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -37,25 +37,40 @@ class AudioAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        dto = AudioCreateDTO(**input.model_dump())
-        obj_ret = create_audio(user_id=user_id, input=dto, audio=audio, image=image)
-        if obj_ret.is_err:
-            message = obj_ret.err_value.message
-            match obj_ret.err_value:
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case ForbiddenError():
-                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+        audios_ret = get_manage_audios(user_id, search, channel, limit, offset)
+        if audios_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        objs, total = audios_ret.ok_value
+        return 200, AudioListOut(items=convert_audios(objs, is_owner=True), total=total)
+
+    @staticmethod
+    @router.get("/me/{ulid}", response={200: AudioOut, 400: ErrorOut, 500: ErrorOut})
+    def get_me(request: HttpRequest, ulid: str):
+        log.info("request", ulid=ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        audio_ret = get_manage_audio(user_id, ulid)
+        if audio_ret.is_err:
+            message = audio_ret.err_value.message
+            match audio_ret.err_value:
                 case NotFoundError():
                     return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case FatalError():
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:
-                    assert_never(obj_ret.err_value)
+                    assert_never(audio_ret.err_value)
 
-        obj = obj_ret.ok_value
-        data = MediaCreateOut(ulid=obj.ulid)
-        return 200, data
+        audio, product = audio_ret.ok_value
+        audio_out = convert_audios([audio], is_owner=True)[0]
+        return 200, audio_out.model_copy(update={"hires": convert_hires(audio.hires), "product": convert_product(product)})
 
     @staticmethod
     @router.get("", response={200: AudioListOut, 500: ErrorOut})
@@ -76,7 +91,7 @@ class AudioAPI:
 
     @staticmethod
     @router.get("/{ulid}", response={200: AudioDetailsOut, 400: ErrorOut, 500: ErrorOut})
-    def detail(request: HttpRequest, ulid: str, search: str = ""):
+    def get(request: HttpRequest, ulid: str, search: str = ""):
         log.info("request", ulid=ulid, search=search)
 
         user_id_ret = auth_check(request)
@@ -139,9 +154,9 @@ class AudioAPI:
         return 200, data
 
     @staticmethod
-    @router.get("/{ulid}/hires", response={200: HiresUrlOut, 400: ErrorOut, 500: ErrorOut})
-    def hires(request: HttpRequest, ulid: str):
-        log.info("request", ulid=ulid)
+    @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
+    def create(request: HttpRequest, input: AudioCreateIn = Form(...), audio: UploadedFile = File(...), image: UploadedFile | None = File(None)):
+        log.info("request", input=input, audio=audio)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -151,79 +166,29 @@ class AudioAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        url_ret = get_hires_url(user_id, ulid)
-        if url_ret.is_err:
-            message = url_ret.err_value.message
-            match url_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+        dto = AudioCreateDTO(**input.model_dump())
+        obj_ret = create_audio(user_id=user_id, input=dto, audio=audio, image=image)
+        if obj_ret.is_err:
+            message = obj_ret.err_value.message
+            match obj_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
                 case ForbiddenError():
                     return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(url_ret.err_value)
-
-        url = url_ret.ok_value
-        return 200, HiresUrlOut(url=url)
-
-
-class ManageAudioAPI:
-    """ManageAudioAPI"""
-
-    router = Router()
-
-    @staticmethod
-    @router.get("", response={200: AudioListOut, 400: ErrorOut, 500: ErrorOut})
-    def list(request: HttpRequest, search: str = "", channel: str = "", limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
-        log.info("request", search=search, channel=channel, limit=limit, offset=offset)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        audios_ret = get_manage_audios(user_id, search, channel, limit, offset)
-        if audios_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        objs, total = audios_ret.ok_value
-        return 200, AudioListOut(items=convert_audios(objs, is_owner=True), total=total)
-
-    @staticmethod
-    @router.get("/{ulid}", response={200: AudioOut, 400: ErrorOut, 500: ErrorOut})
-    def get(request: HttpRequest, ulid: str):
-        log.info("request", ulid=ulid)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        audio_ret = get_manage_audio(user_id, ulid)
-        if audio_ret.is_err:
-            message = audio_ret.err_value.message
-            match audio_ret.err_value:
                 case NotFoundError():
                     return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case FatalError():
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:
-                    assert_never(audio_ret.err_value)
+                    assert_never(obj_ret.err_value)
 
-        audio, product = audio_ret.ok_value
-        audio_out = convert_audios([audio], is_owner=True)[0]
-        return 200, audio_out.model_copy(update={"hires": convert_hires(audio.hires), "product": convert_product(product)})
+        obj = obj_ret.ok_value
+        data = MediaCreateOut(ulid=obj.ulid)
+        return 200, data
 
     @staticmethod
     @router.put("/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def put(request: HttpRequest, ulid: str, input: AudioUpdateIn = Form(...), image: UploadedFile | None = File(None), audio: UploadedFile | None = File(None)):
+    def update(request: HttpRequest, ulid: str, input: AudioUpdateIn = Form(...), image: UploadedFile | None = File(None), audio: UploadedFile | None = File(None)):
         log.info("request", ulid=ulid, input=input, image=image, audio=audio)
 
         user_id_ret = auth_check(request)
@@ -281,8 +246,37 @@ class ManageAudioAPI:
         return 200, SuccessOut(message="OK")
 
     @staticmethod
+    @router.get("/{ulid}/hires", response={200: HiresUrlOut, 400: ErrorOut, 500: ErrorOut})
+    def get_hires(request: HttpRequest, ulid: str):
+        log.info("request", ulid=ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        url_ret = get_hires_url(user_id, ulid)
+        if url_ret.is_err:
+            message = url_ret.err_value.message
+            match url_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(url_ret.err_value)
+
+        url = url_ret.ok_value
+        return 200, HiresUrlOut(url=url)
+
+    @staticmethod
     @router.put("/{ulid}/hires", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def put_hires(request: HttpRequest, ulid: str, input: HiresIn = Form(...), hires: UploadedFile | None = File(None)):
+    def update_hires(request: HttpRequest, ulid: str, input: HiresIn = Form(...), hires: UploadedFile | None = File(None)):
         log.info("request", ulid=ulid, input=input, hires=hires)
 
         user_id_ret = auth_check(request)

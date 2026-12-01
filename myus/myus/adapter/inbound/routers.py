@@ -8,12 +8,12 @@ from .media.collection.series.router import ManageSeriesAPI, SeriesAPI
 from .media.collection.watch_later.router import WatchLaterAPI
 from .media.interaction.comment.router import CommentAPI
 from .media.interaction.message.router import MessageAPI
-from .media.main.audio.router import AudioAPI, ManageAudioAPI
-from .media.main.blog.router import BlogAPI, ManageBlogAPI
-from .media.main.chat.router import ChatAPI, ManageChatAPI
-from .media.main.comic.router import ComicAPI, ManageComicAPI
-from .media.main.picture.router import PictureAPI, ManagePictureAPI
-from .media.main.video.router import VideoAPI, ManageVideoAPI
+from .media.main.audio.router import AudioAPI
+from .media.main.blog.router import BlogAPI
+from .media.main.chat.router import ChatAPI
+from .media.main.comic.router import ComicAPI
+from .media.main.picture.router import PictureAPI
+from .media.main.video.router import VideoAPI
 from .media.metadata.category.router import CategoryAPI
 from .media.metadata.hashtag.router import HashtagAPI
 from .media.metadata.relation.router import RelationAPI
@@ -43,12 +43,6 @@ api.add_router("/setting/notification", SettingNotificationAPI().router, tags=["
 api.add_router("/media/home", HomeAPI().router, tags=["Media Home"])
 api.add_router("/media/view", MediaViewAPI().router, tags=["Media View"])
 
-api.add_router("/media/video/manage", ManageVideoAPI().router, tags=["Media Video Manage"])
-api.add_router("/media/audio/manage", ManageAudioAPI().router, tags=["Media Audio Manage"])
-api.add_router("/media/blog/manage", ManageBlogAPI().router, tags=["Media Blog Manage"])
-api.add_router("/media/comic/manage", ManageComicAPI().router, tags=["Media Comic Manage"])
-api.add_router("/media/picture/manage", ManagePictureAPI().router, tags=["Media Picture Manage"])
-api.add_router("/media/chat/manage", ManageChatAPI().router, tags=["Media Chat Manage"])
 api.add_router("/media/video", VideoAPI().router, tags=["Media Video"])
 api.add_router("/media/audio", AudioAPI().router, tags=["Media Audio"])
 api.add_router("/media/blog", BlogAPI().router, tags=["Media Blog"])

@@ -25,9 +25,9 @@ class BlogAPI:
     router = Router()
 
     @staticmethod
-    @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: BlogCreateIn = Form(...), image: UploadedFile = File(...)):
-        log.info("request", input=input, image=image)
+    @router.get("/me", response={200: BlogListOut, 400: ErrorOut, 500: ErrorOut})
+    def list_me(request: HttpRequest, search: str = "", channel: str = "", limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
+        log.info("request", search=search, channel=channel, limit=limit, offset=offset)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -37,25 +37,40 @@ class BlogAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        dto = BlogCreateDTO(**input.model_dump())
-        obj_ret = create_blog(user_id=user_id, input=dto, image=image)
-        if obj_ret.is_err:
-            message = obj_ret.err_value.message
-            match obj_ret.err_value:
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case ForbiddenError():
-                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+        blogs_ret = get_manage_blogs(user_id, search, channel, limit, offset)
+        if blogs_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        objs, total = blogs_ret.ok_value
+        return 200, BlogListOut(items=convert_blogs(objs, is_owner=True), total=total)
+
+    @staticmethod
+    @router.get("/me/{ulid}", response={200: BlogOut, 400: ErrorOut, 500: ErrorOut})
+    def get_me(request: HttpRequest, ulid: str):
+        log.info("request", ulid=ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        blog_ret = get_manage_blog(user_id, ulid)
+        if blog_ret.is_err:
+            message = blog_ret.err_value.message
+            match blog_ret.err_value:
                 case NotFoundError():
                     return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case FatalError():
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:
-                    assert_never(obj_ret.err_value)
+                    assert_never(blog_ret.err_value)
 
-        obj = obj_ret.ok_value
-        data = MediaCreateOut(ulid=obj.ulid)
-        return 200, data
+        blog, product = blog_ret.ok_value
+        blog_out = convert_blogs([blog], is_owner=True)[0]
+        return 200, blog_out.model_copy(update={"paid_text": blog.paid_text, "product": convert_product(product)})
 
     @staticmethod
     @router.get("", response={200: BlogListOut, 500: ErrorOut})
@@ -76,7 +91,7 @@ class BlogAPI:
 
     @staticmethod
     @router.get("/{ulid}", response={200: BlogDetailsOut, 400: ErrorOut, 500: ErrorOut})
-    def detail(request: HttpRequest, ulid: str, search: str = ""):
+    def get(request: HttpRequest, ulid: str, search: str = ""):
         log.info("request", ulid=ulid, search=search)
 
         user_id_ret = auth_check(request)
@@ -137,16 +152,10 @@ class BlogAPI:
 
         return 200, data
 
-
-class ManageBlogAPI:
-    """ManageBlogAPI"""
-
-    router = Router()
-
     @staticmethod
-    @router.get("", response={200: BlogListOut, 400: ErrorOut, 500: ErrorOut})
-    def list(request: HttpRequest, search: str = "", channel: str = "", limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
-        log.info("request", search=search, channel=channel, limit=limit, offset=offset)
+    @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
+    def create(request: HttpRequest, input: BlogCreateIn = Form(...), image: UploadedFile = File(...)):
+        log.info("request", input=input, image=image)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -156,44 +165,29 @@ class ManageBlogAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        blogs_ret = get_manage_blogs(user_id, search, channel, limit, offset)
-        if blogs_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        objs, total = blogs_ret.ok_value
-        return 200, BlogListOut(items=convert_blogs(objs, is_owner=True), total=total)
-
-    @staticmethod
-    @router.get("/{ulid}", response={200: BlogOut, 400: ErrorOut, 500: ErrorOut})
-    def get(request: HttpRequest, ulid: str):
-        log.info("request", ulid=ulid)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        blog_ret = get_manage_blog(user_id, ulid)
-        if blog_ret.is_err:
-            message = blog_ret.err_value.message
-            match blog_ret.err_value:
+        dto = BlogCreateDTO(**input.model_dump())
+        obj_ret = create_blog(user_id=user_id, input=dto, image=image)
+        if obj_ret.is_err:
+            message = obj_ret.err_value.message
+            match obj_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
                 case NotFoundError():
                     return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case FatalError():
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:
-                    assert_never(blog_ret.err_value)
+                    assert_never(obj_ret.err_value)
 
-        blog, product = blog_ret.ok_value
-        blog_out = convert_blogs([blog], is_owner=True)[0]
-        return 200, blog_out.model_copy(update={"paid_text": blog.paid_text, "product": convert_product(product)})
+        obj = obj_ret.ok_value
+        data = MediaCreateOut(ulid=obj.ulid)
+        return 200, data
 
     @staticmethod
     @router.put("/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def put(request: HttpRequest, ulid: str, input: BlogUpdateIn = Form(...), image: UploadedFile | None = File(None)):
+    def update(request: HttpRequest, ulid: str, input: BlogUpdateIn = Form(...), image: UploadedFile | None = File(None)):
         log.info("request", ulid=ulid, input=input, image=image)
 
         user_id_ret = auth_check(request)
