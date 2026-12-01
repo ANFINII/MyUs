@@ -1,5 +1,4 @@
 import axios from 'axios'
-import { err, ok } from 'neverthrow'
 import { LARGE_UPLOAD_TIMEOUT_MS, apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { VideoUploadCompleteIn, VideoUploadCreateIn, VideoUploadPartIn } from 'types/internal/media/input'
@@ -16,13 +15,7 @@ export const postVideoUploadPart = async (request: VideoUploadPartIn): Promise<A
 }
 
 export const putVideoUploadPart = async (url: string, body: Blob, onProgress: (loaded: number) => void): Promise<ApiOut<string>> => {
-  try {
-    const res = await axios.put(url, body, { onUploadProgress: (e) => onProgress(e.loaded) })
-    const etag = res.headers['etag']
-    return typeof etag === 'string' && etag !== '' ? ok(etag) : err({ status: 500, message: 'error.uploadFailed' })
-  } catch {
-    return err({ status: 500, message: 'error.uploadFailed' })
-  }
+  return await apiOut(axios.put<string>(url, body, { onUploadProgress: (e) => onProgress(e.loaded), transformResponse: (_, headers) => headers['etag'] ?? '' }))
 }
 
 export const postVideoUploadComplete = async (request: VideoUploadCompleteIn): Promise<ApiOut<null>> => {
