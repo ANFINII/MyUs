@@ -9,7 +9,7 @@ export const getPlaylists = async (): Promise<ApiOut<PlaylistListOut>> => {
   return await apiOut(apiClient('json').get(apiPlaylists))
 }
 
-export const getUserPlaylists = async (userUlid: string): Promise<ApiOut<PlaylistListOut>> => {
+export const getPlaylistUser = async (userUlid: string): Promise<ApiOut<PlaylistListOut>> => {
   return await apiOut(apiClient('json').get(apiPlaylistUser(userUlid)))
 }
 
