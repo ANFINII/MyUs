@@ -30,3 +30,9 @@ export interface SceneThumbnail {
   height: number
   coords: { x: number; y: number }
 }
+
+export interface ImageItem {
+  key: string
+  src: string
+  file?: File
+}

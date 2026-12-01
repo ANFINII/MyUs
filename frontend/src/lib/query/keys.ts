@@ -1,6 +1,6 @@
 import { AdvertisePriceParams, AdvertiseSearchParams } from 'types/internal/advertise'
 import { AnalyticsParams } from 'types/internal/analytics'
-import { SearchParams } from 'types/internal/media/output'
+import { SearchParams } from 'types/internal/search'
 import { AnalyticsPeriod } from 'utils/constants/enum'
 
 // invalidateQueries で前方一致させるため、配列の先頭から粒度が細かくなるように定義する

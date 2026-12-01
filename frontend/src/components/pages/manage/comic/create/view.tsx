@@ -1,7 +1,7 @@
 import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
-import { ImageItem } from 'types/internal/media/input'
+import { ImageItem } from 'types/internal/media/common'
 import { postComic } from 'api/internal/media/create'
 import { CategoryOut } from 'api/schema/category'
 import { ChannelOut } from 'api/schema/channel'

@@ -1,6 +1,6 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { SearchParams } from 'types/internal/media/output'
+import { SearchParams } from 'types/internal/search'
 import { AdvertiseListOut } from 'api/schema/advertise'
 import { SuccessOut } from 'api/schema/common'
 import { FollowIn, FollowOut, FollowUserOut } from 'api/schema/follow'

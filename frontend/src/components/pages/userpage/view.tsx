@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Search } from 'types/internal/media/output'
+import { Search } from 'types/internal/search'
 import { AdvertiseOut } from 'api/schema/advertise'
 import { ChannelOut } from 'api/schema/channel'
 import { FollowOut } from 'api/schema/follow'
