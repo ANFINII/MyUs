@@ -1,10 +1,14 @@
 import { useRef, useState, createContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import { isTranslationKey } from 'lib/i18n'
-import { ToastMessage } from 'types/internal/common'
 
 export interface ToastContextValue {
-  toast: ToastMessage
+  toast: {
+    content: string
+    isError: boolean
+    isToast: boolean
+    setIsToast: React.Dispatch<React.SetStateAction<boolean>>
+  }
   handleToast: (content: string, isError: boolean) => void
 }
 

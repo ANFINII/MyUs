@@ -154,7 +154,7 @@ type CountState = number
 | `Value` | Context で渡す値 | `UserContextValue`・`ToastContextValue` |
 | `OutProps` | hooks の戻り値 | `OutProps` |
 
-どれにも当てはまらない型は、名詞だけにする: `Option`・`Address`・`PageMeta`・`ToastMessage`
+どれにも当てはまらない型は、名詞だけにする: `Option`・`Address`
 
 ## React
 
