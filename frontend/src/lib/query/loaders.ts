@@ -61,7 +61,7 @@ import {
   relationChildrenQuery,
 } from 'lib/query/options'
 import { viewSource } from 'lib/source'
-import { postMediaView } from 'api/internal/media/view'
+import { postMediaView } from 'api/internal/media/common'
 import { postUserpageRead } from 'api/internal/user'
 import { MediaType } from 'utils/constants/enum'
 import { AD_PRICE_PARAMS } from 'utils/functions/advertise'

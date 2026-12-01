@@ -27,9 +27,9 @@ import {
   getManageVideos,
 } from 'api/internal/manage/get'
 import { getManageSeries, getManageSeriesList } from 'api/internal/manage/series'
+import { getWatchLaterVideos } from 'api/internal/media/common'
 import { getBlog, getChat, getComic, getAudio, getPicture, getVideo } from 'api/internal/media/detail'
 import { getBlogs, getChats, getComics, getHome, getAudios, getPictures, getVideos } from 'api/internal/media/list'
-import { getWatchLaterVideos } from 'api/internal/media/watchLater'
 import { getMessageLinks } from 'api/internal/message'
 import { getPaymentAdPrice, getPaymentMembership, getPaymentPlans, getPaymentSeller, getPaymentSubscription } from 'api/internal/payment'
 import { getPlaylist, getPlaylists, getUserPlaylists } from 'api/internal/playlist'
