@@ -8,8 +8,8 @@ from myus.utils.enum.user import BarColor, PlayerColor
 @dataclass(frozen=True, slots=True)
 class UserAllData:
     user: UserData
-    profile: ProfileData
-    mypage: MypageData
+    profile: UserProfileData
+    mypage: UserMypageData
     custom: UserCustomData
     notification: UserNotificationData
     user_plan: UserPlanData
@@ -30,7 +30,7 @@ class UserData:
 
 
 @dataclass(frozen=True, slots=True)
-class ProfileData:
+class UserProfileData:
     last_name: str
     first_name: str
     gender: str
@@ -44,7 +44,7 @@ class ProfileData:
 
 
 @dataclass(frozen=True, slots=True)
-class MypageData:
+class UserMypageData:
     banner: str
     email: str
     bio: str

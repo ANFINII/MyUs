@@ -2,7 +2,7 @@ import datetime
 from dataclasses import replace
 from ninja import UploadedFile
 from myus.domain.payment.plan import get_plan
-from myus.domain.user.data import ProfileData, UserNotificationData
+from myus.domain.user.data import UserProfileData, UserNotificationData
 from myus.domain.user.interface import FilterOption, PageOption, SortOption, UserInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
@@ -62,7 +62,7 @@ def update_profile(user_id: int, input: UserProfileDTO, avatar_file: UploadedFil
         nickname=input.nickname,
     )
 
-    profile = ProfileData(
+    profile = UserProfileData(
         last_name=input.last_name,
         first_name=input.first_name,
         gender=input.gender,
