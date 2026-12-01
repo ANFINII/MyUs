@@ -16,7 +16,7 @@ from myus.utils.functions.common import create_url
 from myus.utils.functions.transaction import atomic_result
 from .convert import save_watch_data
 from .dto import AnalyticsSeriesDTO, AnalyticsSourceDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
-from ..collection.series.convert import MediaDataType, media_image
+from ..media.collection.series.convert import MediaDataType, media_image
 from ..media.common import get_media_repository
 from ..payment.seller.convert import get_payment_seller_data
 from ..user.core import get_user_data

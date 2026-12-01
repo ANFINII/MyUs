@@ -16,8 +16,8 @@ from myus.utils.functions.file import get_uploaded_path
 from myus.utils.functions.media import save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from .convert import save_video_data, delete_video_data
+from ...media.metadata.category.convert import get_category_data
 from ...media.video.dto import VideoUpdateDTO
-from ...metadata.category.convert import get_category_data
 from ...notification.convert import create_publish_notification_data
 from ...payment.subscription.convert import get_video_ad_off_data
 

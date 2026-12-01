@@ -354,7 +354,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
   - 買った人は、期限まで参加できる。期限が無ければ、買ってから30日。参加できる期限が切れたら買い直せる。参加できる期限は `Purchase.expires_at` に持つ
   - 参加できるのは、期限内の購入がある人と投稿者だけ。判定は `get_chat_joinable_data`。読む・書き込む・WebSocket でつなぐのすべてで確かめる
     - 詳細 `GET /media/chat/{ulid}` は、`product`・`is_purchased`・`sale_ends_on` と、買った人には参加できる期限 `expires_at` を返す。参加できる期限はチャットの詳細の欄に出す。参加できない人には、題名・説明など外側だけ返し、`messages` を空にする
-    - スレッドの返信 `GET /interaction/message/{message_ulid}`・メッセージの作成・編集は、参加できない人には `error.chatNotPurchased` を返す。自分のメッセージの削除は、参加できる期限が切れてもできる
+    - スレッドの返信 `GET /media/interaction/message/{message_ulid}`・メッセージの作成・編集は、参加できない人には `error.chatNotPurchased` を返す。自分のメッセージの削除は、参加できる期限が切れてもできる
     - WebSocket は、Cookie の `access_token` でユーザーを確かめ、参加できない人の接続を閉じる
   - 詳細画面では、参加できない人にはメッセージの欄の代わりに購入の枠 `widgets/Paywall` を出し、WebSocket につながない。販売の締め切りがあれば枠に出す。締め切りを過ぎたら、購入のボタンの代わりに「販売は終わりました」と出す。締め切りの日は、日付だけを今日の日付と比べる
   - 購入した人がいるときは、販売をやめることも、販売の締め切りを早めることも、チャットを削除することもできない。`error.saleStopPurchased`・`error.salePeriodShortened`・`error.deletePurchased`
@@ -369,8 +369,8 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 - 作る・編集するのは `Plan.is_series` が真のプランだけ。解約したあとも、詳細・ユーザーページへの表示は残り、削除はできる
 - 作る・名前を変える・削除する・投稿を足す/外す/並べ替えるのは投稿管理のシリーズの画面 `/manage/series`
 - 詳細の API の `series` に、同じシリーズの公開中の投稿を、決めた並び順で返す
-- ユーザーページの「シリーズ」のタブに、選んでいるチャンネルのシリーズを出す。`GET /collection/series/channel/{channel_ulid}`。公開中の投稿が無いシリーズは出さず、押すと公開中の1本目の詳細へ
-- シリーズの画面は `/userpage/series/$ulid`。`GET /collection/series/{ulid}` で、チャンネルと公開中の投稿を決めた並び順で返す。投稿を押すとその詳細へ移り、共有もできる。ボタンは、そのチャンネルのシリーズのタブへ戻る「ユーザーページ」だけ。見た目はプレイリストの画面と同じ `pages/userpage/Collection.module.scss` を使う
+- ユーザーページの「シリーズ」のタブに、選んでいるチャンネルのシリーズを出す。`GET /media/collection/series/channel/{channel_ulid}`。公開中の投稿が無いシリーズは出さず、押すと公開中の1本目の詳細へ
+- シリーズの画面は `/userpage/series/$ulid`。`GET /media/collection/series/{ulid}` で、チャンネルと公開中の投稿を決めた並び順で返す。投稿を押すとその詳細へ移り、共有もできる。ボタンは、そのチャンネルのシリーズのタブへ戻る「ユーザーページ」だけ。見た目はプレイリストの画面と同じ `pages/userpage/Collection.module.scss` を使う
 - 詳細のシリーズの欄では、「シリーズ」を押すとユーザーページのシリーズのタブへ、シリーズ名を押すとシリーズの画面へ移る
 
 #### Playlist（プレイリスト）
@@ -380,7 +380,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 - 作る・曲を足す・編集するのは `Plan.is_playlist` が真のプランだけ。作れる数は `Plan.max_playlist` で、超えると `error.playlistLimit`。解約したあとも、見る・再生・曲を外す・削除はできる
 - 公開されていない曲は、曲の持ち主以外には出さない
 - 説明文は1000文字まで。サムネイルは中の曲の画像から選び、その画像を `image` に入れる。選んでいないときは1曲目の画像にする
-- 名前・説明文・サムネイル・公開・曲の並びは `PUT /collection/playlist/{ulid}` でまとめて保存し、曲を1つ足すのは `POST /collection/playlist/{ulid}/audio`
+- 名前・説明文・サムネイル・公開・曲の並びは `PUT /media/collection/playlist/{ulid}` でまとめて保存し、曲を1つ足すのは `POST /media/collection/playlist/{ulid}/audio`
 - 自分のプレイリストは投稿管理の `/manage/playlist` に、ほかの投稿管理と同じ表で並ぶ。行を選んでまとめて削除できる
 - 編集の画面は `/manage/playlist/$ulid`。名前・説明文・サムネイル・公開・曲の並び替えと外すことができ、ボタンは「保存」と、管理の一覧へ戻る「戻る」
 - 再生の画面は `/userpage/playlist/$ulid`。「すべて再生」「シャッフル再生」でミニプレイヤーに流し、公開していれば共有できる。ボタンは、作った人のユーザーページへ戻る「戻る」だけ
@@ -393,9 +393,9 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 - 親作品は1つの作品に10個まで。`domain/relation/validation.py` の `RELATION_PARENT_MAX_COUNT`
 - 親作品に選べるのは、公開中で、派生作品より先に作った作品だけ。先に作ったものだけにすることで、A が B の親作品で B が A の親作品のような輪ができない
 - 親作品の投稿者の承認は要らない。つながれたら親作品の投稿者に `Derive` の通知を送る。通知の設定は、いいねの通知と同じ項目を使う
-- 派生作品の投稿者は、親作品をまとめて入れ替える。`PUT /metadata/relation/{media_type}/{ulid}`
-- 親作品の投稿者は、自分の作品から派生作品を外せる。`DELETE /metadata/relation/{media_type}/{ulid}/children/{child_type}/{child_ulid}`
-- 詳細に出す親作品の一覧と派生作品の数は `GET /metadata/relation/{media_type}/{ulid}`、派生作品の一覧はホームと同じ形で `GET /metadata/relation/{media_type}/{ulid}/children` が返す。どちらも公開中の作品だけで、有料チャットは出さない
+- 派生作品の投稿者は、親作品をまとめて入れ替える。`PUT /media/metadata/relation/{media_type}/{ulid}`
+- 親作品の投稿者は、自分の作品から派生作品を外せる。`DELETE /media/metadata/relation/{media_type}/{ulid}/children/{child_type}/{child_ulid}`
+- 詳細に出す親作品の一覧と派生作品の数は `GET /media/metadata/relation/{media_type}/{ulid}`、派生作品の一覧はホームと同じ形で `GET /media/metadata/relation/{media_type}/{ulid}/children` が返す。どちらも公開中の作品だけで、有料チャットは出さない
 - 画面では、詳細のハッシュタグの下に、親作品へのリンクと「派生作品 N件」を出す。投稿者には編集のアイコンを出し、ハッシュタグと同じくその場で親作品を検索して選び、保存する。検索はホームの検索を使う
 - 「派生作品 N件」を押すと `/media/{種類}/{ulid}/relation` に移り、ホームと同じカードの並びで派生作品を出す。親作品の投稿者には、派生作品を外す一覧に切り替えるボタンを出す
 
@@ -412,18 +412,18 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 - スレッド対応。返信がある親のメッセージには、返信の件数と返信した人 `reply_authors` を付ける。一覧を返すときに、チャットの返信をまとめて取って親ごとに分ける。画面では返信した人のアイコンを3人まで出し、返信が0件のメッセージには出さない
 - TipTap エディタ対応
 - メンション。`@` を付けて人を呼ぶと、呼ばれた人に通知 `Mention` が届く。編集で新しく呼んだ人にも届き、前から呼んでいた人には送り直さない。候補はそのチャットに書き込んだ人と投稿者。通知設定は `is_mention`
-- AI への質問。AI 連携を設定した人が、チャットの詳細で質問すると、直近50件のメッセージを添えて AI に聞く。`POST /interaction/message/ai`・`ask_chat_ai`。使うモデルは MyUs が `utils/functions/map.py` の `ai_model` で決める。返答は入力欄に入れ、本人が直して投稿する。FE の状態と handler は `components/hooks/useAi.tsx` にまとめる
+- AI への質問。AI 連携を設定した人が、チャットの詳細で質問すると、直近50件のメッセージを添えて AI に聞く。`POST /media/interaction/message/ai`・`ask_chat_ai`。使うモデルは MyUs が `utils/functions/map.py` の `ai_model` で決める。返答は入力欄に入れ、本人が直して投稿する。FE の状態と handler は `components/hooks/useAi.tsx` にまとめる
 
 #### MessageReaction
 - メッセージに付ける絵文字のリアクション。メッセージ・ユーザー・絵文字を1行で持ち、この組で一意
 - 絵文字は `ReactionEmoji` の18個。選ぶ窓では6個ずつ3行に並べる。DB には `ThumbsUp` のような名前を入れ、絵文字にするのは FE
-- `POST /interaction/message/<ulid>/reaction` で付け外しする。付いていれば外し、付いていなければ付ける。メッセージと同じく、チャットに参加できる人だけ
+- `POST /media/interaction/message/<ulid>/reaction` で付け外しする。付いていれば外し、付いていなければ付ける。メッセージと同じく、チャットに参加できる人だけ
 - メッセージの一覧とスレッドを返すときは、リアクションをまとめて取り、絵文字ごとの数 `reaction_count` と自分が付けたか `is_reacted` を付ける
 - 付け外ししたら WebSocket で `toggle_reaction` を配る。配るのは、メッセージ・付け外しした人・絵文字・数と、付け外しした人が付けているか
 
 #### MessagePoll
 - メッセージに付ける投票。選択肢 `MessagePollOption` は2〜10個で、1人が選べる数 `vote_limit` と締め切り `ends_at` を作った人が決める
-- 票は `POST /interaction/message/<ulid>/poll/vote`、作った人が締め切るのは `POST /interaction/message/<ulid>/poll/close`。締め切りを過ぎると締め切った扱いになる
+- 票は `POST /media/interaction/message/<ulid>/poll/vote`、作った人が締め切るのは `POST /media/interaction/message/<ulid>/poll/close`。締め切りを過ぎると締め切った扱いになる
 - 投票は匿名にする。選択肢ごとの数 `vote_count`・投票した人数 `voter_count`・自分が選んだか `is_voted` だけを返し、誰がどれを選んだかは見せない
 
 #### Follow
@@ -435,8 +435,8 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 
 #### WatchLater
 - 後で見る動画。ユーザーと動画を1行で持ち、この組で一意。プランで制限せず、誰でも使える
-- 動画の詳細で `POST /collection/watch-later` に `is_watch_later` を送って入れ外しする。入れたかどうかは詳細の `mediaUser.is_watch_later` で返す
-- 一覧は `GET /collection/watch-later` が入れた日時の新しい順で返す。公開中の動画だけを出す
+- 動画の詳細で `POST /media/collection/watch-later` に `is_watch_later` を送って入れ外しする。入れたかどうかは詳細の `mediaUser.is_watch_later` で返す
+- 一覧は `GET /media/collection/watch-later` が入れた日時の新しい順で返す。公開中の動画だけを出す
 - 画面はサイドメニューの「後で見る」から開く `/menu/watch-later`
 
 #### Notification
