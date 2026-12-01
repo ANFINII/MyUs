@@ -8,10 +8,10 @@ def convert_data(obj: Message) -> MessageData:
         id=obj.id,
         ulid=obj.ulid,
         author_id=obj.author_id,
-        parent_id=obj.parent_id,
         chat_id=obj.chat_id,
-        reply_count=getattr(obj, "reply_count", 0),
+        parent_id=obj.parent_id,
         text=obj.text,
+        reply_count=getattr(obj, "reply_count", 0),
         created_at=obj.created_at,
         updated_at=obj.updated_at,
     )

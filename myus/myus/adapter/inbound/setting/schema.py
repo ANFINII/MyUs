@@ -12,10 +12,10 @@ class UserProfileIn(BaseModel):
     nickname: Annotated[str, Field(max_length=80)]
     last_name: Annotated[str, Field(max_length=50)]
     first_name: Annotated[str, Field(max_length=50)]
-    gender: GenderType
     year: int
     month: int
     day: int
+    gender: GenderType
     phone: Annotated[str, Field(max_length=15)]
     country: Country
     postal_code: Annotated[str, Field(max_length=255)]

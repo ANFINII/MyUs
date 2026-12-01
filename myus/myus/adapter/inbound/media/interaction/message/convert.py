@@ -7,8 +7,8 @@ def convert_messages(objs: list[MessageDTO]) -> list[MessageOut]:
     data = [
         MessageOut(
             ulid=m.ulid,
-            reply_count=m.reply_count,
             text=m.text,
+            reply_count=m.reply_count,
             created_at=m.created_at,
             updated_at=m.updated_at,
             author=convert_author(m.author),

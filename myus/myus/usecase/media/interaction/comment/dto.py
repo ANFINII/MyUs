@@ -7,8 +7,8 @@ from ....user.dto import AuthorDTO
 @dataclass(frozen=True, slots=True)
 class ReplyDTO:
     ulid: str
-    like_count: int
     text: str
+    like_count: int
     is_comment_like: bool
     created_at: datetime
     updated_at: datetime
@@ -18,8 +18,8 @@ class ReplyDTO:
 @dataclass(frozen=True, slots=True)
 class CommentDTO:
     ulid: str
-    like_count: int
     text: str
+    like_count: int
     is_comment_like: bool
     created_at: datetime
     updated_at: datetime

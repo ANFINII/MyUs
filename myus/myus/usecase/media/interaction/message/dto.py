@@ -39,8 +39,8 @@ class MessagePollCreateDTO:
 @dataclass(frozen=True, slots=True)
 class MessageDTO:
     ulid: str
-    reply_count: int
     text: str
+    reply_count: int
     created_at: datetime
     updated_at: datetime
     author: AuthorDTO

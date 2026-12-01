@@ -7,8 +7,8 @@ def convert_comments(objs: list[CommentDTO]) -> list[CommentOut]:
     data = [
         CommentOut(
             ulid=x.ulid,
-            like_count=x.like_count,
             text=x.text,
+            like_count=x.like_count,
             is_comment_like=x.is_comment_like,
             created_at=x.created_at,
             updated_at=x.updated_at,
@@ -23,8 +23,8 @@ def convert_replys(objs: list[ReplyDTO]) -> list[ReplyOut]:
     data = [
         ReplyOut(
             ulid=x.ulid,
-            like_count=x.like_count,
             text=x.text,
+            like_count=x.like_count,
             is_comment_like=x.is_comment_like,
             created_at=x.created_at,
             updated_at=x.updated_at,

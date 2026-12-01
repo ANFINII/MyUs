@@ -298,8 +298,8 @@ def get_messages_data(chat_id: int, user_id: int | None) -> Result[list[MessageD
         data.append(
             MessageDTO(
                 ulid=m.ulid,
-                reply_count=m.reply_count,
                 text=m.text,
+                reply_count=m.reply_count,
                 created_at=m.created_at,
                 updated_at=m.updated_at,
                 author=author_map[m.author_id],

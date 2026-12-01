@@ -60,8 +60,8 @@ export interface MessagePollOut {
 
 export interface MessageOut {
   ulid: string
-  replyCount: number
   text: string
+  replyCount: number
   createdAt: Date
   updatedAt: Date
   author: AuthorOut
