@@ -14,7 +14,7 @@ from .playlist import PlaylistAPI
 from .relation import ManageRelationAPI, RelationAPI
 from .series import ManageSeriesAPI, SeriesAPI
 from .setting import SettingCustomAPI, SettingMypageAPI, SettingNotificationAPI, SettingProfileAPI
-from .user import UserAPI
+from .user import UserAPI, UserpageAPI
 from .watch_later import WatchLaterAPI
 
 
@@ -22,6 +22,7 @@ api = NinjaAPI(title="MyUs API")
 
 api.add_router("/auth", AuthAPI().router, tags=["auth"])
 api.add_router("/user", UserAPI().router, tags=["user"])
+api.add_router("/user", UserpageAPI().router, tags=["user"])
 
 api.add_router("/setting/profile", SettingProfileAPI().router, tags=["Setting"])
 api.add_router("/setting/mypage", SettingMypageAPI().router, tags=["Setting"])
