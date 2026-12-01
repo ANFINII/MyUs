@@ -25,7 +25,7 @@ class AccessLogRepository(AccessLogInterface):
         if filter.type_id:
             q_list.append(Q(type_id=filter.type_id))
         if filter.updated_from is not None:
-            q_list.append(Q(updated__gte=filter.updated_from))
+            q_list.append(Q(updated_at__gte=filter.updated_from))
 
         field_name = sort.sort_type.name.lower()
         order_by_key = field_name if sort.is_asc else f"-{field_name}"

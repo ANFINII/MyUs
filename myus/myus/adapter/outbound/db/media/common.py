@@ -21,7 +21,7 @@ class DaysSince(Func):
 
 
 def filter_recommend() -> Q:
-    return Q(created__gte=timezone.now() - timedelta(days=RECOMMEND_DAYS), like__isnull=False)
+    return Q(created_at__gte=timezone.now() - timedelta(days=RECOMMEND_DAYS), like__isnull=False)
 
 
 def filter_search(search: str) -> Q:
