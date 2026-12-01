@@ -72,23 +72,6 @@ class VideoAPI:
         return 200, convert_videos([video], is_owner=True)[0]
 
     @staticmethod
-    @router.get("", response={200: VideoListOut, 500: ErrorOut})
-    def list(request: HttpRequest, search: str = "", sort: MediaSort = MediaSort.LATEST, limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
-        log.info("request", search=search, sort=sort, limit=limit, offset=offset)
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        videos_ret = get_videos(search, user_id=user_id, sort=sort, limit=limit, offset=offset)
-        if videos_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        objs, total = videos_ret.ok_value
-        data = VideoListOut(items=convert_videos(objs), total=total)
-        return 200, data
-
-    @staticmethod
     @router.post("/upload", response={200: VideoUploadOut, 400: ErrorOut, 500: ErrorOut})
     def upload(request: HttpRequest, input: VideoUploadCreateIn):
         log.info("request", input=input)
@@ -175,6 +158,23 @@ class VideoAPI:
                     assert_never(ret.err_value)
 
         return 200, None
+
+    @staticmethod
+    @router.get("", response={200: VideoListOut, 500: ErrorOut})
+    def list(request: HttpRequest, search: str = "", sort: MediaSort = MediaSort.LATEST, limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
+        log.info("request", search=search, sort=sort, limit=limit, offset=offset)
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        videos_ret = get_videos(search, user_id=user_id, sort=sort, limit=limit, offset=offset)
+        if videos_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        objs, total = videos_ret.ok_value
+        data = VideoListOut(items=convert_videos(objs), total=total)
+        return 200, data
 
     @staticmethod
     @router.get("/{ulid}", response={200: VideoDetailsOut, 400: ErrorOut, 500: ErrorOut})
