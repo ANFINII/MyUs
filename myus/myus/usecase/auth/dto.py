@@ -9,10 +9,10 @@ class SignupDTO:
     email: str
     username: str
     nickname: str
-    password1: str
-    password2: str
     last_name: str
     first_name: str
+    password1: str
+    password2: str
     year: int
     month: int
     day: int

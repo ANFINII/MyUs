@@ -19,10 +19,10 @@ class SignupIn(BaseModel):
     email: Annotated[str, Field(max_length=255)]
     username: str
     nickname: Annotated[str, Field(max_length=80)]
-    password1: str
-    password2: str
     last_name: Annotated[str, Field(max_length=50)]
     first_name: Annotated[str, Field(max_length=50)]
+    password1: str
+    password2: str
     year: int
     month: int
     day: int

@@ -25,10 +25,10 @@ const initSignup: SignupIn = {
   email: '',
   username: '',
   nickname: '',
-  password1: '',
-  password2: '',
   lastName: '',
   firstName: '',
+  password1: '',
+  password2: '',
   year: nowDate.year - 30,
   month: 6,
   day: 15,
@@ -60,7 +60,7 @@ export default function Signup(props: Props): React.JSX.Element {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     if (loading) return
-    const { email, username, nickname, password1, password2, lastName, firstName } = values
+    const { email, username, nickname, lastName, firstName, password1, password2 } = values
     if (!validate({ email, username, nickname, lastName, firstName, password1, password2 })) return
     handleLoading(true)
     const ret = await postSignup(values)
