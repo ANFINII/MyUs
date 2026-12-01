@@ -97,7 +97,7 @@ camelSnake({ ...request, endsOn: request.endsOn ?? null })
 | BE の usecase | `DTO` | `CommentCreateDTO`・`CommentDTO` |
 | API の入出力 | `In`・`Out` | `CommentCreateIn`・`CommentOut` |
 | 画面の状態 | `State` | `MediaDetailState` |
-| FE だけの型 | `Params`・`Item`・`Type`・`Values` か名詞だけ | `SearchParams`・`TabItem`・`ToastType`・`Option` |
+| FE だけの型 | `Params`・`Item`・`Type`・`Values`・`Value`・`OutProps` か名詞だけ | `SearchParams`・`TabItem`・`AlertType`・`Option` |
 
 **API の型は BE の schema と同じ名前にする**
 
@@ -149,8 +149,10 @@ type CountState = number
 |------|------|-----|
 | `Params` | URL・検索の条件 | `SearchParams`・`AnalyticsParams` |
 | `Item` | 一覧の1つ | `TabItem`・`ActionItem` |
-| `Type` | 文字列の組み合わせ | `ToastType`・`AlertType` |
+| `Type` | 文字列の組み合わせ | `AlertType`・`ArrowType` |
 | `Values` | 入力のダイアログが返す値 | `LineValues`・`ImageValues` |
+| `Value` | Context で渡す値 | `UserContextValue`・`ToastContextValue` |
+| `OutProps` | hooks の戻り値 | `OutProps` |
 
 どれにも当てはまらない型は、名詞だけにする: `Option`・`Address`
 

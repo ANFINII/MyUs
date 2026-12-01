@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next'
-import { MetaType } from 'types/internal/common'
 import { Search } from 'types/internal/media/output'
 import cx from 'utils/functions/cx'
 import { useUser } from 'components/hooks/useUser'
@@ -10,7 +9,6 @@ import style from './Main.module.scss'
 interface Props {
   title?: string
   metaTitle?: string
-  meta?: MetaType
   type?: 'defalt' | 'table'
   size?: 's' | 'm' | 'l'
   search?: Search
@@ -20,7 +18,7 @@ interface Props {
 }
 
 export default function Main(props: Props): React.JSX.Element {
-  const { title, metaTitle, meta, type = 'defalt', size, search, isFooter = type === 'table', button, children } = props
+  const { title, metaTitle, type = 'defalt', size, search, isFooter = type === 'table', button, children } = props
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -29,7 +27,7 @@ export default function Main(props: Props): React.JSX.Element {
 
   return (
     <main className={style.main}>
-      <Meta title={title || metaTitle} {...meta} />
+      <Meta title={title || metaTitle} />
       {type === 'defalt' && (
         <>
           <div className={style.header}>

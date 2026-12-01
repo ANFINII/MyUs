@@ -3,7 +3,7 @@ import { RepeatMode } from 'types/internal/media/common'
 import { AudioOut } from 'types/internal/media/output'
 import { shuffleItems } from 'utils/functions/common'
 
-export interface AudioPlayerContextType {
+export interface AudioPlayerContextValue {
   current: AudioOut | undefined
   audioRef: React.RefObject<HTMLAudioElement | null>
   isShuffle: boolean
@@ -18,7 +18,7 @@ export interface AudioPlayerContextType {
   close: () => void
 }
 
-export const AudioPlayerContext = createContext<AudioPlayerContextType | undefined>(undefined)
+export const AudioPlayerContext = createContext<AudioPlayerContextValue | undefined>(undefined)
 
 const NEXT_REPEAT: Record<RepeatMode, RepeatMode> = { off: 'all', all: 'one', one: 'off' }
 
