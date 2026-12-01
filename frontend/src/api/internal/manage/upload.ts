@@ -1,4 +1,4 @@
-import axios from 'axios'
+import { apiStorageClient } from 'lib/axios/external'
 import { LARGE_UPLOAD_TIMEOUT_MS, apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { VideoUploadCompleteIn, VideoUploadCreateIn, VideoUploadPartIn } from 'types/internal/media/input'
@@ -19,5 +19,5 @@ export const postVideoUploadComplete = async (request: VideoUploadCompleteIn): P
 }
 
 export const putVideoUploadPart = async (url: string, body: Blob, onProgress: (loaded: number) => void): Promise<ApiOut<string>> => {
-  return await apiOut(axios.put<string>(url, body, { onUploadProgress: (e) => onProgress(e.loaded), transformResponse: (_, headers) => headers['etag'] ?? '' }))
+  return await apiOut(apiStorageClient.put<string>(url, body, { onUploadProgress: (e) => onProgress(e.loaded), transformResponse: (_, headers) => headers['etag'] ?? '' }))
 }
