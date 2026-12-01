@@ -2,13 +2,13 @@ from typing import assert_never
 from ninja import Router, File, Form, UploadedFile
 from django.http import HttpRequest
 from myus.domain.advertise.interface import AD_PAGE_SIZE, PageOption
-from myus.usecase.advertise.core import get_global_ads, get_personal_ads, increment_ad_view, get_ads_me, get_ad_me, create_ad, update_ad, delete_ads
+from myus.usecase.advertise.core import get_global_advertises, get_personal_advertises, increment_advertise_view, get_advertises_me, get_advertise_me, create_advertise, update_advertise, delete_advertises
 from myus.usecase.advertise.dto import AdvertiseCreateDTO, AdvertiseUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
 from myus.utils.functions.common import get_client_ip
-from .convert import convert_ads
+from .convert import convert_advertises
 from .schema import AdvertiseListOut, AdvertiseViewOut, AdvertiseCreateIn, AdvertiseCreateOut, AdvertiseOut, AdvertiseUpdateIn
 from ..auth.router import auth_check
 from ..common.schema import BulkDeleteIn, ErrorOut, Limit, Offset, SuccessOut
@@ -33,7 +33,7 @@ class AdvertiseAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = AdvertiseCreateDTO(**input.model_dump())
-        create_ret = create_ad(user_id, dto, image, video)
+        create_ret = create_advertise(user_id, dto, image, video)
         if create_ret.is_err:
             message = create_ret.err_value.message
             match create_ret.err_value:
@@ -62,24 +62,24 @@ class AdvertiseAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        ads_ret = get_ads_me(user_id, search, PageOption(limit=limit, offset=offset))
-        if ads_ret.is_err:
+        advertises_ret = get_advertises_me(user_id, search, PageOption(limit=limit, offset=offset))
+        if advertises_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        objs, total = ads_ret.ok_value
-        return 200, AdvertiseListOut(total=total, is_advertise=True, items=convert_ads(objs, {}))
+        objs, total = advertises_ret.ok_value
+        return 200, AdvertiseListOut(total=total, is_advertise=True, items=convert_advertises(objs, {}))
 
     @staticmethod
     @router.get("/personal/{user_ulid}", response={200: AdvertiseListOut, 500: ErrorOut})
     def list_personal(request: HttpRequest, user_ulid: str):
         log.info("request", user_ulid=user_ulid)
 
-        ret = get_personal_ads(user_ulid)
+        ret = get_personal_advertises(user_ulid)
         if ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs = ret.ok_value
-        return 200, AdvertiseListOut(total=len(objs), is_advertise=True, items=convert_ads(objs, {}))
+        return 200, AdvertiseListOut(total=len(objs), is_advertise=True, items=convert_advertises(objs, {}))
 
     @staticmethod
     @router.get("/global", response={200: AdvertiseListOut, 500: ErrorOut})
@@ -91,12 +91,12 @@ class AdvertiseAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        ret = get_global_ads(user_id, is_video)
+        ret = get_global_advertises(user_id, is_video)
         if ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs, author_map, is_advertise = ret.ok_value
-        return 200, AdvertiseListOut(total=len(objs), is_advertise=is_advertise, items=convert_ads(objs, author_map))
+        return 200, AdvertiseListOut(total=len(objs), is_advertise=is_advertise, items=convert_advertises(objs, author_map))
 
     @staticmethod
     @router.get("/{ulid}", response={200: AdvertiseOut, 400: ErrorOut, 500: ErrorOut})
@@ -111,7 +111,7 @@ class AdvertiseAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        ad_ret = get_ad_me(user_id, ulid)
+        ad_ret = get_advertise_me(user_id, ulid)
         if ad_ret.is_err:
             message = ad_ret.err_value.message
             match ad_ret.err_value:
@@ -123,7 +123,7 @@ class AdvertiseAPI:
                     assert_never(ad_ret.err_value)
 
         advertise = ad_ret.ok_value
-        return 200, convert_ads([advertise], {})[0]
+        return 200, convert_advertises([advertise], {})[0]
 
     @staticmethod
     @router.put("/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
@@ -139,7 +139,7 @@ class AdvertiseAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = AdvertiseUpdateDTO(**input.model_dump())
-        update_ret = update_ad(user_id, ulid, dto, image, video)
+        update_ret = update_advertise(user_id, ulid, dto, image, video)
         if update_ret.is_err:
             message = update_ret.err_value.message
             match update_ret.err_value:
@@ -167,7 +167,7 @@ class AdvertiseAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        delete_ret = delete_ads(user_id, input.ulids)
+        delete_ret = delete_advertises(user_id, input.ulids)
         if delete_ret.is_err:
             message = delete_ret.err_value.message
             match delete_ret.err_value:
@@ -185,7 +185,7 @@ class AdvertiseAPI:
     def create_view(request: HttpRequest, ulid: str):
         log.info("request", ulid=ulid)
 
-        ret = increment_ad_view(ulid, get_client_ip(request))
+        ret = increment_advertise_view(ulid, get_client_ip(request))
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:

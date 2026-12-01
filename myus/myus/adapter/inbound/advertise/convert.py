@@ -5,7 +5,7 @@ from ..payment.schema import MoneyOut
 from ..user.convert import convert_author
 
 
-def convert_ads(objs: list[AdvertiseData], author_map: dict[int, AuthorDTO]) -> list[AdvertiseOut]:
+def convert_advertises(objs: list[AdvertiseData], author_map: dict[int, AuthorDTO]) -> list[AdvertiseOut]:
     return [
         AdvertiseOut(
             ulid=o.ulid,

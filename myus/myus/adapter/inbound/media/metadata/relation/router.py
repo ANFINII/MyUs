@@ -77,7 +77,7 @@ class RelationAPI:
 
     @staticmethod
     @router.get("/{media_type}/{ulid}/children", response={200: RelationChildrenOut, 400: ErrorOut, 500: ErrorOut})
-    def list_children(request: HttpRequest, media_type: MediaType, ulid: str):
+    def list_child(request: HttpRequest, media_type: MediaType, ulid: str):
         log.info("request", media_type=media_type, ulid=ulid)
 
         user_id_ret = auth_check(request)

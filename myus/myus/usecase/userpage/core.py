@@ -56,7 +56,7 @@ def get_userpage_media(limit: int, search: str, owner_id: int, channel_id: int =
 
 
 @Result.shield_exception()
-def get_userpage_ads(search: str, owner_id: int) -> Result[list[AdvertiseData], FatalError]:
+def get_userpage_advertises(search: str, owner_id: int) -> Result[list[AdvertiseData], FatalError]:
     repo = injector.get(AdvertiseInterface)
     ids_ret = repo.get_ids(FilterOption(search=search, is_published=True, owner_id=owner_id), SortOption(is_asc=True), PageOption())
     if ids_ret.is_err:

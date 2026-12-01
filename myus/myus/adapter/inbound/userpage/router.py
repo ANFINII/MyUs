@@ -4,13 +4,13 @@ from django.http import HttpRequest
 from myus.usecase.channel.core import get_channel_data, get_user_channels
 from myus.usecase.subscribe.core import get_subscribe_channels
 from myus.usecase.user.core import get_user_data
-from myus.usecase.userpage.core import get_userpage_ads, get_userpage_media, increment_userpage_view, is_followed
+from myus.usecase.userpage.core import get_userpage_advertises, get_userpage_media, increment_userpage_view, is_followed
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError
 from myus.utils.enum.error import ErrorType
 from myus.utils.functions.common import create_url, get_client_ip
 from .schema import UserpageMediaOut, UserpageOut
-from ..advertise.convert import convert_ads
+from ..advertise.convert import convert_advertises
 from ..advertise.schema import AdvertiseListOut
 from ..auth.router import auth_check
 from ..channel.schema import ChannelOut, ChannelOwnerOut
@@ -153,7 +153,7 @@ class UserpageAPI:
 
     @staticmethod
     @router.get("/userpage/{ulid}/advertise", response={200: AdvertiseListOut, 400: ErrorOut, 500: ErrorOut})
-    def list_ads(request: HttpRequest, ulid: str, search: str = ""):
+    def list_advertise(request: HttpRequest, ulid: str, search: str = ""):
         log.info("request", ulid=ulid, search=search)
 
         user_ret = get_user_data(ulid=ulid)
@@ -164,9 +164,9 @@ class UserpageAPI:
         if user is None:
             return 400, ErrorOut(type=ErrorType.NOT_FOUND, message="error.userNotFound")
 
-        ads_ret = get_userpage_ads(search, owner_id=user.user.id)
-        if ads_ret.is_err:
+        advertises_ret = get_userpage_advertises(search, owner_id=user.user.id)
+        if advertises_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        advertises = ads_ret.ok_value
-        return 200, AdvertiseListOut(total=len(advertises), is_advertise=True, items=convert_ads(advertises, {}))
+        advertises = advertises_ret.ok_value
+        return 200, AdvertiseListOut(total=len(advertises), is_advertise=True, items=convert_advertises(advertises, {}))

@@ -127,7 +127,7 @@ export default function ManageAdvertiseEdit(props: Props): React.JSX.Element {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
       return
     }
-    await queryClient.invalidateQueries({ queryKey: queryKeys.manageAdAll })
+    await queryClient.invalidateQueries({ queryKey: queryKeys.manageAdvertiseAll })
     router.push('/manage/advertise')
   }
 

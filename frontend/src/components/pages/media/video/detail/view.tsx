@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { globalAdsQuery } from 'lib/query/options'
+import { globalAdvertisesQuery } from 'lib/query/options'
 import { AdvertiseOut } from 'types/internal/advertise'
 import { VideoDetailsOut } from 'types/internal/media/output'
 import { MediaPath } from 'utils/constants/enum'
@@ -25,8 +25,8 @@ export default function VideoDetail(props: Props): React.JSX.Element {
   const { detail, list, series } = data
   const { image, video, isPublished, ...other } = detail
 
-  const globalAds = useQuery(globalAdsQuery(true))
-  const videoAd = detail.isAdShown && globalAds.data?.isAdvertise ? (globalAds.data.items.find((item) => item.video !== '') ?? null) : null
+  const globalAdvertises = useQuery(globalAdvertisesQuery(true))
+  const videoAd = detail.isAdShown && globalAdvertises.data?.isAdvertise ? (globalAdvertises.data.items.find((item) => item.video !== '') ?? null) : null
   const [isAutoplay, setIsAutoplay] = useState<boolean>(false)
   const [isTheater, setIsTheater] = useState<boolean>(false)
   const [advertise, setAdvertise] = useState<AdvertiseOut | null>(videoAd)
