@@ -112,7 +112,7 @@ def convert_mp3(input_path: str, output_path: str, bitrate: str = MP3_BITRATE) -
 
 
 def measure_loudness(input_path: str) -> float:
-    """ffmpegで曲の大きさをLUFSで測る。測れないときは目標の大きさを返す"""
+    """ffmpegで楽曲の大きさをLUFSで測る。測れないときは目標の大きさを返す"""
 
     ffmpeg_path = shutil.which("ffmpeg") or "ffmpeg"
     cmd = [
@@ -138,13 +138,13 @@ def measure_loudness(input_path: str) -> float:
 
 
 def audio_gain(loudness: float) -> float:
-    """目標より大きい曲だけ、再生時に下げるdBを返す"""
+    """目標より大きい楽曲だけ、再生時に下げるdBを返す"""
 
     return round(max(MIN_GAIN, min(0.0, TARGET_LOUDNESS - loudness)), 1)
 
 
 def convert_audio(audio_path: str) -> AudioConvert:
-    """保存済みの曲を一時フォルダに取り出し、MP3以外はMP3に変換して保存先に上げ、MP3の相対パスと再生時に下げるdBを返す。変換できないときは空のパスを、音質が低いときは is_low_bit_rate を返す"""
+    """保存済みの楽曲を一時フォルダに取り出し、MP3以外はMP3に変換して保存先に上げ、MP3の相対パスと再生時に下げるdBを返す。変換できないときは空のパスを、音質が低いときは is_low_bit_rate を返す"""
 
     try:
         with tempfile.TemporaryDirectory() as tmp_dir:
@@ -171,7 +171,7 @@ def convert_audio(audio_path: str) -> AudioConvert:
 
 
 def delete_audio(audio_path: str) -> None:
-    """保存済みの曲を保存先から消す。消せないときはログだけ出す"""
+    """保存済みの楽曲を保存先から消す。消せないときはログだけ出す"""
 
     try:
         default_storage.delete(audio_path)
