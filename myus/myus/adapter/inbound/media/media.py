@@ -13,10 +13,11 @@ from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, 
 from myus.utils.constants.upload import UploadPartData
 from myus.utils.enum.media import MediaSort
 from myus.utils.functions.common import get_client_ip
-from .convert import convert_videos, convert_audios, convert_hires, convert_blogs, convert_comics, convert_pictures, convert_picture_images, convert_chats, convert_product, convert_comments, convert_messages, convert_media_user, convert_channel, convert_hashtags
+from .convert import convert_videos, convert_audios, convert_hires, convert_blogs, convert_comics, convert_pictures, convert_picture_images, convert_chats, convert_product, convert_comments, convert_messages, convert_channel, convert_hashtags
 from .schema import VideoCreateIn, AudioCreateIn, BlogCreateIn, ComicCreateIn, PictureCreateIn, ChatCreateIn, MediaReadIn, MediaWatchIn, VideoUploadCreateIn, VideoUploadPartIn, VideoUploadCompleteIn, HomeOut, MediaCreateOut, VideoUploadOut, VideoUploadPartOut, MediaReadOut, HiresUrlOut, PictureUrlOut, VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut, VideoDetailOut, AudioDetailOut, BlogDetailOut, ComicDetailOut, PictureDetailOut, ChatDetailOut, VideoDetailsOut, AudioDetailsOut, BlogDetailsOut, ComicDetailsOut, PictureDetailsOut, ChatDetailsOut, VideoSeriesOut, AudioSeriesOut, BlogSeriesOut, ComicSeriesOut, PictureSeriesOut, ChatSeriesOut
 from ..auth.auth import auth_check
 from ..common.schema import ErrorOut, ErrorType, Limit, Offset
+from ..user.convert import convert_media_user
 
 
 class HomeAPI:

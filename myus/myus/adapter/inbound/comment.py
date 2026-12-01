@@ -8,7 +8,7 @@ from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from .auth.auth import auth_check
 from .common.schema import ErrorOut, ErrorType, SuccessOut
 from .schema.comment import CommentCreateIn, CommentOut, CommentUpdateIn
-from .schema.user import AuthorOut
+from .user.schema import AuthorOut
 
 
 class CommentAPI:

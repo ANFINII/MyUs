@@ -11,7 +11,7 @@ from ..schema.comment import CommentOut
 from ..schema.hashtag import HashtagOut
 from ..schema.message import MessageOut
 from ..schema.payment import ProductOut
-from ..schema.user import MediaUserOut
+from ..user.schema import MediaUserOut
 
 
 class VideoCreateIn(BaseModel):

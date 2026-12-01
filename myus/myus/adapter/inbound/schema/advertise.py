@@ -3,8 +3,8 @@ from pydantic import BaseModel
 from myus.utils.enum.advertise import AdType, AdStatus, AdFormat
 from myus.utils.enum.i18n import Region
 from .payment import MoneyOut
-from .user import AuthorOut
 from ..common.schema import FormDate, Title, Url
+from ..user.schema import AuthorOut
 
 
 class AdvertiseCreateIn(BaseModel):

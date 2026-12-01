@@ -1,0 +1,109 @@
+from typing import Annotated
+from pydantic import BaseModel, Field
+from myus.utils.enum.media import MediaType
+from myus.utils.enum.user import BarColor, PlayerColor
+
+
+class UserOut(BaseModel):
+    avatar: str
+    ulid: str
+    nickname: str
+    bar_color: BarColor
+    player_color: PlayerColor
+    is_active: bool
+    is_staff: bool
+    is_video_ad_off: bool
+    is_ai_connected: bool
+
+
+class AuthorOut(BaseModel):
+    avatar: str
+    ulid: str
+    nickname: str
+    follower_count: int
+
+
+class MediaUserOut(BaseModel):
+    is_like: bool
+    is_subscribe: bool
+    is_member: bool
+
+
+class SearchTagIn(BaseModel):
+    name: Annotated[str, Field(max_length=30)]
+    sequence: int
+
+
+class SearchTagOut(BaseModel):
+    name: str
+    sequence: int
+
+
+class LikeOut(BaseModel):
+    is_like: bool
+    like_count: int
+
+
+class LikeMediaIn(BaseModel):
+    ulid: str
+    media_type: MediaType
+
+
+class LikeCommentIn(BaseModel):
+    ulid: str
+
+
+class FollowIn(BaseModel):
+    ulid: str
+    is_follow: bool
+
+
+class FollowUserOut(BaseModel):
+    ulid: str
+    avatar: str
+    nickname: str
+    bio: str
+    follower_count: int
+    followee_count: int
+
+
+class FollowOut(BaseModel):
+    is_follow: bool
+    follower_count: int
+
+
+class NotificationIn(BaseModel):
+    ulid: str
+
+
+class NotificationUserOut(BaseModel):
+    avatar: str
+    ulid: str
+    nickname: str
+
+
+class NotificationContentOut(BaseModel):
+    id: int
+    ulid: str
+    title: str
+    text: str
+    view_count: int
+    media_type: MediaType | None
+    media_ulid: str
+    thread_ulid: str
+
+
+class NotificationItemOut(BaseModel):
+    ulid: str
+    sender: NotificationUserOut
+    receiver: NotificationUserOut
+    type_no: int
+    type_name: str
+    object_type: str
+    content_object: NotificationContentOut
+    is_confirmed: bool
+
+
+class NotificationOut(BaseModel):
+    count: int
+    items: list[NotificationItemOut]
