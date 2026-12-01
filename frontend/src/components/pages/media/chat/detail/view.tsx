@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useCallback, FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
-import { globalAdsQuery } from 'lib/query/options'
+import { globalAdvertisesQuery } from 'lib/query/options'
 import { HashtagOut } from 'types/internal/hashtag'
 import { ChatDetailsOut } from 'types/internal/media/output'
 import { MentionUser, MessageOut, MessageReply, MessageCreateIn, MessageUpdateIn, MessageReactionOut, MessageReactionIn, MessagePollOut, MessagePollCreateIn } from 'types/internal/message'
@@ -81,8 +81,8 @@ export default function ChatDetail(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const messageAreaRef = useRef<HTMLDivElement>(null)
-  const globalAds = useQuery(globalAdsQuery(false))
-  const [isContent, setIsContent] = useState<boolean>(!!globalAds.data?.isAdvertise && globalAds.data.items.length > 0)
+  const globalAdvertises = useQuery(globalAdvertisesQuery(false))
+  const [isContent, setIsContent] = useState<boolean>(!!globalAdvertises.data?.isAdvertise && globalAdvertises.data.items.length > 0)
   const [isContentExpand, setIsContentExpand] = useState<boolean>(false)
   const [isDrawer, setIsDrawer] = useState<boolean>(false)
   const [sound, setSound] = useState<ChatSound>(getChatSound)

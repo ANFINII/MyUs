@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import { toQuery } from 'lib/query/client'
 import { queryKeys } from 'lib/query/keys'
-import { globalAdsQuery } from 'lib/query/options'
+import { globalAdvertisesQuery } from 'lib/query/options'
 import { getPersonalAdvertises } from 'api/internal/advertise'
 import VStack from 'components/parts/Stack/Vertical'
 import AdvertiseCard from 'components/widgets/Card/Advertise'
@@ -23,11 +23,11 @@ export default function Advertise(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
   const [isGlobalOpen, setIsGlobalOpen] = useState<boolean | null>(null)
-  const advertises = useQuery({ queryKey: queryKeys.userAds(userUlid), queryFn: () => toQuery(getPersonalAdvertises(userUlid)), enabled: userUlid !== '' })
-  const globalAds = useQuery(globalAdsQuery(isVideoOnly))
+  const advertises = useQuery({ queryKey: queryKeys.userAdvertises(userUlid), queryFn: () => toQuery(getPersonalAdvertises(userUlid)), enabled: userUlid !== '' })
+  const globalAdvertises = useQuery(globalAdvertisesQuery(isVideoOnly))
   const items = advertises.data?.items ?? []
-  const globalItems = globalAds.data?.items ?? []
-  const isAdvertise = globalAds.data?.isAdvertise ?? true
+  const globalItems = globalAdvertises.data?.items ?? []
+  const isAdvertise = globalAdvertises.data?.isAdvertise ?? true
   const isOpen = isGlobalOpen ?? isAdvertise
 
   const handleGlobalOpen = () => setIsGlobalOpen(!isOpen)

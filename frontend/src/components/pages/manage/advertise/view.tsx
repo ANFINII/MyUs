@@ -76,7 +76,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
       handleToast(errorMessage(ret.error, FetchError.Delete), true)
       return false
     }
-    await queryClient.invalidateQueries({ queryKey: queryKeys.manageAdAll })
+    await queryClient.invalidateQueries({ queryKey: queryKeys.manageAdvertiseAll })
     setSelectedKeys(new Set())
     handleLoading(false)
     return true

@@ -83,7 +83,7 @@ class UserAPI:
 
     @staticmethod
     @router.put("/search_tag", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def update_search_tag(request: HttpRequest, input: list[SearchTagIn]):
+    def update_search_tags(request: HttpRequest, input: list[SearchTagIn]):
         log.info("request")
 
         user_id_ret = auth_check(request)

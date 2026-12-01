@@ -9,7 +9,7 @@ import { getAnalytics, getAnalyticsMedia } from 'api/internal/analytics'
 import { getPasswordResetVerify, getSignupVerify } from 'api/internal/auth'
 import { getCategories } from 'api/internal/category'
 import { getChannels, getChannelSubscribe } from 'api/internal/channel'
-import { getWatchLaterVideos } from 'api/internal/media/common'
+import { getWatchLater } from 'api/internal/media/common'
 import { getVideoMe, getAudioMe, getBlogMe, getComicMe, getPictureMe, getChatMe, getVideo, getAudio, getBlog, getComic, getPicture, getChat } from 'api/internal/media/detail'
 import { getHome, getVideosMe, getAudiosMe, getBlogsMe, getComicsMe, getPicturesMe, getChatsMe, getVideos, getAudios, getBlogs, getComics, getPictures, getChats } from 'api/internal/media/list'
 import { getMessageLinks } from 'api/internal/message'
@@ -26,7 +26,7 @@ export const signupQuery = (token: string) => queryOptions({ queryKey: queryKeys
 export const passwordResetQuery = (token: string) => queryOptions({ queryKey: queryKeys.passwordResetVerify(token), queryFn: () => toQuery(getPasswordResetVerify(token)) })
 export const channelsQuery = () => queryOptions({ queryKey: queryKeys.channels, queryFn: () => toQuery(getChannels()), refetchOnMount: false })
 export const subscribeChannelsQuery = () => queryOptions({ queryKey: queryKeys.subscribeChannels, queryFn: () => toQuery(getChannelSubscribe()), refetchOnMount: false })
-export const watchLaterVideosQuery = () => queryOptions({ queryKey: queryKeys.watchLaterVideos, queryFn: () => toQuery(getWatchLaterVideos()), refetchOnMount: false })
+export const watchLaterVideosQuery = () => queryOptions({ queryKey: queryKeys.watchLaterVideos, queryFn: () => toQuery(getWatchLater()), refetchOnMount: false })
 export const categoriesQuery = () => queryOptions({ queryKey: queryKeys.categories, queryFn: () => toQuery(getCategories()), refetchOnMount: false })
 
 export const homeQuery = (params: SearchParams) => queryOptions({ queryKey: queryKeys.home(params), queryFn: () => toQuery(getHome(params)), refetchOnMount: false })
@@ -65,10 +65,10 @@ export const userpageSeriesListQuery = (ulid: string, channelUlid: string) =>
   queryOptions({ queryKey: queryKeys.userpageSeriesList(ulid, channelUlid), queryFn: () => toQuery(getSeriesList(channelUlid)), refetchOnMount: false })
 export const userpagePlaylistsQuery = (ulid: string) =>
   queryOptions({ queryKey: queryKeys.userpagePlaylists(ulid), queryFn: () => toQuery(getPlaylists(ulid)), refetchOnMount: false })
-export const userpageAdsQuery = (ulid: string, params: SearchParams) =>
-  queryOptions({ queryKey: queryKeys.userpageAd(ulid, params), queryFn: () => toQuery(getUserpageAdvertises(ulid, params)), refetchOnMount: false })
-export const globalAdsQuery = (isVideo: boolean) =>
-  queryOptions({ queryKey: queryKeys.globalAds(isVideo), queryFn: () => toQuery(getGlobalAdvertises(isVideo)), refetchOnMount: false })
+export const userpageAdvertisesQuery = (ulid: string, params: SearchParams) =>
+  queryOptions({ queryKey: queryKeys.userpageAdvertises(ulid, params), queryFn: () => toQuery(getUserpageAdvertises(ulid, params)), refetchOnMount: false })
+export const globalAdvertisesQuery = (isVideo: boolean) =>
+  queryOptions({ queryKey: queryKeys.globalAdvertises(isVideo), queryFn: () => toQuery(getGlobalAdvertises(isVideo)), refetchOnMount: false })
 
 export const followeesQuery = (params: SearchParams) => queryOptions({ queryKey: queryKeys.followees(params), queryFn: () => toQuery(getFollowees(params)), refetchOnMount: false })
 export const followersQuery = (params: SearchParams) => queryOptions({ queryKey: queryKeys.followers(params), queryFn: () => toQuery(getFollowers(params)), refetchOnMount: false })
@@ -96,8 +96,8 @@ export const managePicturesQuery = (params: SearchParams) =>
   queryOptions({ queryKey: queryKeys.managePictures(params), queryFn: () => toQuery(getPicturesMe(params)), refetchOnMount: false })
 export const manageChatsQuery = (params: SearchParams) =>
   queryOptions({ queryKey: queryKeys.manageChats(params), queryFn: () => toQuery(getChatsMe(params)), refetchOnMount: false })
-export const manageAdsQuery = (params: AdvertiseSearchParams) =>
-  queryOptions({ queryKey: queryKeys.manageAds(params), queryFn: () => toQuery(getAdvertisesMe(params)), refetchOnMount: false })
+export const manageAdvertisesQuery = (params: AdvertiseSearchParams) =>
+  queryOptions({ queryKey: queryKeys.manageAdvertises(params), queryFn: () => toQuery(getAdvertisesMe(params)), refetchOnMount: false })
 
 export const manageVideoQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageVideo(ulid), queryFn: () => toQuery(getVideoMe(ulid)), refetchOnMount: false })
 export const manageAudioQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageAudio(ulid), queryFn: () => toQuery(getAudioMe(ulid)), refetchOnMount: false })
@@ -108,8 +108,8 @@ export const manageChatQuery = (ulid: string) => queryOptions({ queryKey: queryK
 export const manageSeriesListQuery = (channelUlid: string) =>
   queryOptions({ queryKey: queryKeys.manageSeriesList(channelUlid), queryFn: () => toQuery(getSeriesListMe(channelUlid)), refetchOnMount: false })
 export const manageSeriesQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageSeries(ulid), queryFn: () => toQuery(getSeriesMe(ulid)), refetchOnMount: false })
-export const manageAdQuery = (ulid: string) =>
-  queryOptions({ queryKey: queryKeys.manageAd(ulid), queryFn: () => toQuery(getAdvertise(ulid)), refetchOnMount: false })
+export const manageAdvertiseQuery = (ulid: string) =>
+  queryOptions({ queryKey: queryKeys.manageAdvertise(ulid), queryFn: () => toQuery(getAdvertise(ulid)), refetchOnMount: false })
 export const manageAnalyticsQuery = (params: AnalyticsParams) =>
   queryOptions({ queryKey: queryKeys.manageAnalytics(params), queryFn: () => toQuery(getAnalytics(params)), refetchOnMount: false })
 export const manageAnalyticsMediaQuery = (mediaType: string, ulid: string, period: AnalyticsPeriod) =>

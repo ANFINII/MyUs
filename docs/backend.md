@@ -58,6 +58,7 @@ ids: list[int] = ids_ret.ok_value
 - 自分のものは `_me` を付ける: `list_me`・`get_me`。公開のものが無ければ付けない
 - 下のリソースは「動詞_名詞」にする: `get_hires`・`update_hires`・`create_poll_vote`
 - 一覧を返すものを `get` にしない
+- 一覧と、まとめて書き換えるものは名詞を複数にする: `list_followers`・`list_subscribes`・`update_search_tags`
 - HTTP の名前・`toggle`・`manage` は使わない
 
 ```python
