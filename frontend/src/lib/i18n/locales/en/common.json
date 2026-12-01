@@ -921,8 +921,8 @@
     "removedToast": "Removed from watch later"
   },
   "follow": {
-    "followed": "Following",
     "follow": "Follow",
+    "followed": "Followed",
     "followee": "Followee"
   },
   "share": {
