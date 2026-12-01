@@ -10,7 +10,7 @@ from ..comment.schema import CommentOut
 from ..common.schema import Title
 from ..hashtag.schema import HashtagOut
 from ..message.schema import MessageOut
-from ..schema.payment import ProductOut
+from ..payment.schema import ProductOut
 from ..user.schema import MediaUserOut
 
 

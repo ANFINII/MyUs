@@ -1,22 +1,22 @@
 from ninja import NinjaAPI
-from .advertise import AdvertiseAPI
-from .analytics import ManageAnalyticsAPI
+from .advertise.advertise import AdvertiseAPI
+from .analytics.analytics import ManageAnalyticsAPI
 from .auth.auth import AuthAPI
 from .category.category import CategoryAPI
 from .channel.channel import ChannelAPI
 from .comment.comment import CommentAPI
 from .hashtag.hashtag import MediaHashtagAPI
-from .manage import ManageVideoAPI, ManageAudioAPI, ManageBlogAPI, ManageComicAPI, ManagePictureAPI, ManageChatAPI, ManageAdvertiseAPI
+from .manage.manage import ManageVideoAPI, ManageAudioAPI, ManageBlogAPI, ManageComicAPI, ManagePictureAPI, ManageChatAPI, ManageAdvertiseAPI
 from .media.media import HomeAPI, VideoAPI, AudioAPI, BlogAPI, ComicAPI, PictureAPI, ChatAPI, MediaReadAPI, MediaWatchAPI
 from .message.message import MessageAPI
-from .payment import PaymentAPI
-from .playlist import PlaylistAPI
-from .relation import ManageRelationAPI, RelationAPI
-from .series import ManageSeriesAPI, SeriesAPI
+from .payment.payment import PaymentAPI
+from .playlist.playlist import PlaylistAPI
+from .relation.relation import ManageRelationAPI, RelationAPI
+from .series.series import ManageSeriesAPI, SeriesAPI
 from .setting.setting import SettingCustomAPI, SettingMypageAPI, SettingNotificationAPI, SettingProfileAPI
 from .user.user import UserAPI
 from .userpage.userpage import UserpageAPI
-from .watch_later import WatchLaterAPI
+from .watch_later.watch_later import WatchLaterAPI
 
 
 api = NinjaAPI(title="MyUs API")

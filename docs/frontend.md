@@ -101,7 +101,7 @@ camelSnake({ ...request, endsOn: request.endsOn ?? null })
 
 **API の型は BE の schema と同じ名前にする**
 
-`types/internal` の API の型は、`adapter/inbound/schema` の型と同じ名前にし、`In`・`Out` も省かない。ファイルも schema と同じに分け、名前は camelCase にする: `schema/watch_later.py` → `types/internal/watchLater.d.ts`
+`types/internal` の API の型は、`adapter/inbound/<ドメイン>/schema.py` の型と同じ名前にし、`In`・`Out` も省かない。ファイルはドメインごとに分け、名前は camelCase にする: `FollowOut` は `types/internal/follow.d.ts`、`WatchLaterOut` は `types/internal/watchLater.d.ts`
 
 ```typescript
 // よい

@@ -2,15 +2,16 @@ from typing import assert_never
 from ninja import Router
 from django.http import HttpRequest
 from myus.usecase.relation.core import get_media_relation, get_relation_children, get_manage_relation, update_manage_relation, delete_manage_relation
-from myus.usecase.relation.dto import RelationItemDTO, RelationParentDTO
+from myus.usecase.relation.dto import RelationParentDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.media import MediaType
-from .auth.auth import auth_check
-from .common.schema import ErrorOut, ErrorType, SuccessOut
-from .media.convert import convert_videos, convert_audios, convert_blogs, convert_comics, convert_pictures, convert_chats
-from .media.schema import HomeOut
-from .schema.relation import RelationOut, RelationChildrenOut, RelationIn, RelationItemOut, RelationParentsOut
+from .convert import convert_relation_items
+from .schema import RelationOut, RelationChildrenOut, RelationIn, RelationItemOut, RelationParentsOut
+from ..auth.auth import auth_check
+from ..common.schema import ErrorOut, ErrorType, SuccessOut
+from ..media.convert import convert_videos, convert_audios, convert_blogs, convert_comics, convert_pictures, convert_chats
+from ..media.schema import HomeOut
 
 
 class RelationAPI:
@@ -167,8 +168,3 @@ class ManageRelationAPI:
                     assert_never(ret.err_value)
 
         return 200, SuccessOut(message="OK")
-
-
-def convert_relation_items(objs: list[RelationItemDTO]) -> list[RelationItemOut]:
-    data = [RelationItemOut(media_type=x.media_type, ulid=x.ulid, title=x.title) for x in objs]
-    return data

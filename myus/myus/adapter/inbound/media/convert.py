@@ -4,12 +4,10 @@ from myus.domain.media.chat.data import ChatData
 from myus.domain.media.comic.data import ComicData
 from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.video.data import VideoData
-from myus.domain.payment.product.data import ProductData
 from myus.utils.functions.file import create_comic_page_url, create_picture_image_url
 from .schema import VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut, HiresOut, ComicPageOut, PictureImageOut
 from ..category.convert import convert_category
 from ..channel.convert import convert_channel
-from ..schema.payment import MoneyOut, ProductOut
 
 
 def convert_videos(objs: list[VideoData], is_owner: bool = False) -> list[VideoOut]:
@@ -69,13 +67,6 @@ def convert_hires(hires: HiresData | None) -> HiresOut | None:
         return None
 
     return HiresOut(sample_rate=hires.sample_rate, bit_depth=hires.bit_depth)
-
-
-def convert_product(product: ProductData | None) -> ProductOut | None:
-    if product is None:
-        return None
-
-    return ProductOut(ulid=product.ulid, price=MoneyOut(amount=product.price.amount, currency=product.price.currency))
 
 
 def convert_blogs(objs: list[BlogData], is_owner: bool = False) -> list[BlogOut]:
