@@ -94,9 +94,6 @@ export const apiManageSeries = (ulid: string) => base + `/manage/series/${ulid}`
 export const apiManageAds = base + '/manage/advertise'
 export const apiManageAd = (ulid: string) => base + `/manage/advertise/${ulid}`
 
-export const apiManageAnalytics = base + '/manage/analytics'
-export const apiManageAnalyticsMedia = (mediaType: string, ulid: string) => base + `/manage/analytics/${mediaType}/${ulid}`
-
 // Media
 export const apiHome = base + '/media/home'
 
@@ -159,6 +156,8 @@ export const apiPlaylistUser = (ulid: string) => base + `/media/collection/playl
 export const apiWatchLater = base + '/media/collection/watch-later'
 
 // Analytics
+export const apiAnalytics = base + '/analytics'
+export const apiAnalyticsMedia = (mediaType: string, ulid: string) => base + `/analytics/${mediaType}/${ulid}`
 export const apiAnalyticsWatch = base + '/analytics/watch'
 
 // 外部API

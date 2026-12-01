@@ -1,6 +1,6 @@
 from ninja import NinjaAPI
 from .advertise.router import AdvertiseAPI
-from .analytics.router import ManageAnalyticsAPI, AnalyticsWatchAPI
+from .analytics.router import AnalyticsAPI
 from .auth.router import AuthAPI
 from .channel.router import ChannelAPI
 from .manage.advertise.router import ManageAdvertiseAPI
@@ -53,7 +53,6 @@ api.add_router("/manage/picture", ManagePictureAPI().router, tags=["Manage Pictu
 api.add_router("/manage/chat", ManageChatAPI().router, tags=["Manage Chat"])
 api.add_router("/manage/series", ManageSeriesAPI().router, tags=["Manage Series"])
 api.add_router("/manage/advertise", ManageAdvertiseAPI().router, tags=["Manage Advertise"])
-api.add_router("/manage/analytics", ManageAnalyticsAPI().router, tags=["Manage Analytics"])
 
 api.add_router("/media/home", HomeAPI().router, tags=["Media Home"])
 api.add_router("/media/video", VideoAPI().router, tags=["Media Video"])
@@ -76,4 +75,4 @@ api.add_router("/media/collection/series", SeriesAPI().router, tags=["Media Coll
 api.add_router("/media/collection/playlist", PlaylistAPI().router, tags=["Media Collection Playlist"])
 api.add_router("/media/collection/watch-later", WatchLaterAPI().router, tags=["Media Collection Watch Later"])
 
-api.add_router("/analytics/watch", AnalyticsWatchAPI().router, tags=["Analytics Watch"])
+api.add_router("/analytics", AnalyticsAPI().router, tags=["Analytics"])
