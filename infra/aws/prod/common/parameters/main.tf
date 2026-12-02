@@ -63,5 +63,6 @@ module "ssm_secrets_parameters" {
     "EMAIL_HOST",
     "EMAIL_PORT",
     "EMAIL_FROM",
+    "SENTRY_DSN",
   ]
 }
