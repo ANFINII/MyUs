@@ -1,8 +1,6 @@
 import { queryOptions } from '@tanstack/react-query'
 import { toQuery } from 'lib/query/client'
 import { queryKeys } from 'lib/query/keys'
-import { AdvertisePriceParams } from 'types/internal/advertise'
-import { AnalyticsParams } from 'types/internal/analytics'
 import { getAdvertisesMe, getAdvertise, getGlobalAdvertises } from 'api/internal/advertise'
 import { getAnalytics, getAnalyticsMedia } from 'api/internal/analytics'
 import { getPasswordResetVerify, getSignupVerify } from 'api/internal/auth'
@@ -18,6 +16,8 @@ import { getRelation, getRelationChildren } from 'api/internal/relation'
 import { getSeriesListMe, getSeriesMe, getSeriesList, getSeries } from 'api/internal/series'
 import { getSettingCustom, getSettingMypage, getSettingNotification, getSettingProfile } from 'api/internal/setting'
 import { getFollowees, getFollowers, getUserMe, getUserpage, getUserpageAdvertises, getUserpageMedia } from 'api/internal/user'
+import { AdvertisePriceIn } from 'api/schema/advertise'
+import { AnalyticsIn } from 'api/schema/analytics'
 import { SearchIn } from 'api/schema/common'
 import { AnalyticsPeriod } from 'utils/constants/enum'
 
@@ -81,7 +81,7 @@ export const paymentPlansQuery = () => queryOptions({ queryKey: queryKeys.paymen
 export const paymentSellerQuery = () => queryOptions({ queryKey: queryKeys.paymentSeller, queryFn: () => toQuery(getPaymentSeller()), refetchOnMount: false })
 export const paymentMembershipQuery = (channelUlid: string) =>
   queryOptions({ queryKey: queryKeys.paymentMembership(channelUlid), queryFn: () => toQuery(getPaymentMembership(channelUlid)), refetchOnMount: false })
-export const paymentAdPriceQuery = (params: AdvertisePriceParams) =>
+export const paymentAdPriceQuery = (params: AdvertisePriceIn) =>
   queryOptions({ queryKey: queryKeys.paymentAdPrice(params), queryFn: () => toQuery(getPaymentAdPrice(params)), refetchOnMount: false })
 
 export const manageVideosQuery = (params: SearchIn) =>
@@ -110,7 +110,7 @@ export const manageSeriesListQuery = (channelUlid: string) =>
 export const manageSeriesQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.manageSeries(ulid), queryFn: () => toQuery(getSeriesMe(ulid)), refetchOnMount: false })
 export const manageAdvertiseQuery = (ulid: string) =>
   queryOptions({ queryKey: queryKeys.manageAdvertise(ulid), queryFn: () => toQuery(getAdvertise(ulid)), refetchOnMount: false })
-export const manageAnalyticsQuery = (params: AnalyticsParams) =>
+export const manageAnalyticsQuery = (params: AnalyticsIn) =>
   queryOptions({ queryKey: queryKeys.manageAnalytics(params), queryFn: () => toQuery(getAnalytics(params)), refetchOnMount: false })
 export const manageAnalyticsMediaQuery = (mediaType: string, ulid: string, period: AnalyticsPeriod) =>
   queryOptions({ queryKey: queryKeys.manageAnalyticsMedia(mediaType, ulid, period), queryFn: () => toQuery(getAnalyticsMedia(mediaType, ulid, period)), refetchOnMount: false })

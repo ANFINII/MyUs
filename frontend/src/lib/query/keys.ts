@@ -1,5 +1,5 @@
-import { AdvertisePriceParams } from 'types/internal/advertise'
-import { AnalyticsParams } from 'types/internal/analytics'
+import { AdvertisePriceIn } from 'api/schema/advertise'
+import { AnalyticsIn } from 'api/schema/analytics'
 import { SearchIn } from 'api/schema/common'
 import { AnalyticsPeriod } from 'utils/constants/enum'
 
@@ -47,7 +47,7 @@ export const queryKeys = {
   paymentPlans: ['payment', 'plans'] as const,
   paymentSeller: ['payment', 'seller'] as const,
   paymentMembership: (channelUlid: string) => ['payment', 'membership', channelUlid] as const,
-  paymentAdPrice: (params: AdvertisePriceParams) => ['payment', 'advertisePrice', params] as const,
+  paymentAdPrice: (params: AdvertisePriceIn) => ['payment', 'advertisePrice', params] as const,
 
   subscribeChannels: ['subscribe', 'channels'] as const,
   watchLaterVideos: ['watchLater', 'videos'] as const,
@@ -78,6 +78,6 @@ export const queryKeys = {
   manageAdvertiseAll: ['manage', 'advertise'] as const,
   manageAdvertises: (params: SearchIn) => ['manage', 'advertise', params] as const,
   manageAdvertise: (ulid: string) => ['manage', 'advertise', ulid] as const,
-  manageAnalytics: (params: AnalyticsParams) => ['manage', 'analytics', params] as const,
+  manageAnalytics: (params: AnalyticsIn) => ['manage', 'analytics', params] as const,
   manageAnalyticsMedia: (mediaType: string, ulid: string, period: AnalyticsPeriod) => ['manage', 'analytics', mediaType, ulid, period] as const,
 }

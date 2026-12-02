@@ -1,7 +1,6 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { AdvertisePriceParams } from 'types/internal/advertise'
-import { AdvertisePriceOut } from 'api/schema/advertise'
+import { AdvertisePriceIn, AdvertisePriceOut } from 'api/schema/advertise'
 import { PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentAdvertiseCheckoutIn, PaymentCancelOut, PaymentCheckoutOut, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipIn, PaymentMembershipOut, PaymentMethodIn, PaymentMethodOut, PaymentPlanOut, PaymentProductCheckoutIn, PaymentSaleOut, PaymentSellerOnboardIn, PaymentSellerOnboardOut, PaymentSellerOut, PaymentSubscriptionCheckoutIn, PaymentSubscriptionIn, PaymentSubscriptionOut } from 'api/schema/payment'
 import { apiPaymentAdCancel, apiPaymentAdCheckout, apiPaymentAdPrice, apiPaymentMembership, apiPaymentMembershipCancel, apiPaymentMembershipCheckout, apiPaymentMethod, apiPaymentPlans, apiPaymentProductCheckout, apiPaymentSeller, apiPaymentSellerOnboard, apiPaymentSellerSales, apiPaymentSubscription, apiPaymentSubscriptionCancel, apiPaymentSubscriptionCheckout } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
@@ -58,7 +57,7 @@ export const postPaymentMembershipCancel = async (request: PaymentMembershipChan
   return await apiOut(apiClient('json').post(apiPaymentMembershipCancel, camelSnake(request)))
 }
 
-export const getPaymentAdPrice = async (params: AdvertisePriceParams): Promise<ApiOut<AdvertisePriceOut>> => {
+export const getPaymentAdPrice = async (params: AdvertisePriceIn): Promise<ApiOut<AdvertisePriceOut>> => {
   return await apiOut(apiClient('json').get(apiPaymentAdPrice, { params }))
 }
 

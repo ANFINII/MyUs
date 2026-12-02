@@ -12,12 +12,10 @@ from myus.usecase.payment.seller.core import get_seller, onboard_seller, get_sal
 from myus.usecase.payment.subscription.core import get_subscription, get_plan_prices, create_checkout, change_plan, create_payment_method_session, cancel_subscription, revoke_cancellation
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
-from myus.utils.enum.advertise import AdFormat
 from myus.utils.enum.error import ErrorType
-from myus.utils.enum.i18n import Region
 from myus.utils.enum.payment import PaymentProvider, RefundError, SubscriptionStatus, WebhookVerifyError
 from .schema import MoneyOut, PaymentSubscriptionCheckoutIn, PaymentSubscriptionIn, PaymentMethodIn, PaymentSubscriptionOut, PaymentPlanOut, PaymentCheckoutOut, PaymentCancelOut, PaymentMethodOut, PaymentProductCheckoutIn, PaymentMembershipIn, PaymentMembershipChannelIn, PaymentMembershipCheckoutIn, PaymentMembershipOut, PaymentAdvertiseCheckoutIn, PaymentAdvertiseCancelIn, PaymentAdvertiseCancelOut, PaymentSellerOnboardIn, PaymentSellerOut, PaymentSaleOut, PaymentSellerOnboardOut, PaymentWebhookOut
-from ..advertise.schema import AdvertisePriceOut
+from ..advertise.schema import AdvertisePriceIn, AdvertisePriceOut
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut
 
@@ -422,8 +420,8 @@ class PaymentAPI:
 
     @staticmethod
     @router.get("/advertise/price", response={200: AdvertisePriceOut, 400: ErrorOut, 500: ErrorOut})
-    def get_advertise_price(request: HttpRequest, weeks: int, format: AdFormat, regions: Query[list[Region]]):
-        log.info("request", weeks=weeks, format=format.value, regions=[r.value for r in regions])
+    def get_advertise_price(request: HttpRequest, input: Query[AdvertisePriceIn]):
+        log.info("request", input=input)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -433,7 +431,7 @@ class PaymentAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        price_ret = get_ad_price(user_id, weeks, format, regions)
+        price_ret = get_ad_price(user_id, input.weeks, input.format, input.regions)
         if price_ret.is_err:
             message = price_ret.err_value.message
             match price_ret.err_value:

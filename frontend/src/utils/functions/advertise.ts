@@ -1,5 +1,4 @@
-import { AdvertisePriceParams } from 'types/internal/advertise'
-import { AdvertiseOut } from 'api/schema/advertise'
+import { AdvertisePriceIn, AdvertiseOut } from 'api/schema/advertise'
 import { MoneyOut } from 'api/schema/payment'
 import { regionList } from 'utils/constants/address'
 import { AdFormat, AdStatus, AdType } from 'utils/constants/enum'
@@ -9,7 +8,7 @@ const AD_WEEKS_MIN = 1
 export const AD_WEEKS = [AD_WEEKS_MIN, 2, 4]
 export const AD_LIMIT = 5
 export const AD_REGIONS = regionList.map((r) => r.value)
-export const AD_PRICE_PARAMS: AdvertisePriceParams = { weeks: AD_WEEKS_MIN, format: AdFormat.Image, regions: AD_REGIONS }
+export const AD_PRICE_PARAMS: AdvertisePriceIn = { weeks: AD_WEEKS_MIN, format: AdFormat.Image, regions: AD_REGIONS }
 const AD_VIDEO_MAX_SECONDS = 300
 const AD_CANCEL_DAYS = 3
 const DAY_MS = 86400000
