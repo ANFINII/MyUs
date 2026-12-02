@@ -5,8 +5,7 @@ from django.utils.timezone import localdate
 from myus.domain.advertise.interface import AdvertiseInterface, FilterOption as AdvertiseFilterOption, PageOption as AdvertisePageOption, SortOption as AdvertiseSortOption
 from myus.domain.payment.event.data import AdvertisePaidContentData, BalanceData, PaymentEventData, PaymentFailedContentData, PaymentPaidContentData, PayoutContentData, ProviderSubscriptionData, PurchasePaidContentData, RefundContentData
 from myus.domain.payment.event.interface import FilterOption as PaymentEventFilterOption, PageOption as PaymentEventPageOption, SortOption as PaymentEventSortOption, PaymentEventInterface
-from myus.domain.payment.ledger.data import LedgerEntryData
-from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
+from myus.domain.payment.ledger.event import LedgerEntryRecorded
 from myus.domain.payment.payout.state import PayoutDetail
 from myus.domain.payment.product.interface import FilterOption as ProductFilterOption, PageOption as ProductPageOption, SortOption as ProductSortOption, ProductInterface
 from myus.domain.payment.purchase.data import PurchaseData
@@ -20,10 +19,11 @@ from myus.utils.enum.advertise import AdStatus
 from myus.utils.enum.payment import LedgerEntryType
 from myus.utils.functions.payment import included_tax
 from ..common import TAX_RATE
-from ..payout.convert import save_provider_payout_data, delete_payout_projection_data
+from ..ledger.convert import save_recorded_ledger_data, save_linked_ledger_data, save_ledger_projection_data, delete_ledger_projection_data
+from ..payout.convert import save_provider_payout_data, save_payout_projection_data, delete_payout_projection_data
 from ..product.convert import get_purchase_expires_at_data
-from ..subscription.convert import save_provider_subscription_data, delete_subscription_projection_data
-from ..transaction.convert import save_captured_transaction_data, save_refunded_transaction_data, delete_transaction_projection_data
+from ..subscription.convert import save_provider_subscription_data, save_subscription_projection_data, delete_subscription_projection_data
+from ..transaction.convert import save_captured_transaction_data, save_refunded_transaction_data, save_transaction_projection_data, delete_transaction_projection_data
 from ...user.core import get_user_data
 
 
@@ -133,12 +133,12 @@ def save_payment_data(event: PaymentEventData, paid: PaymentPaidContentData) -> 
         return Result.err(transaction_ret.err_value)
 
     payment_transaction = transaction_ret.ok_value
-    ledger_ret = save_ledger_entry_data(payment_transaction.id, event.id, LedgerEntryType.SALE, [paid.balance])
+    ledger_ret = save_ledger_entry_data(event, payment_transaction.external_id, LedgerEntryType.SALE, [paid.balance])
     if ledger_ret.is_err:
         return Result.err(ledger_ret.err_value)
 
     if len(paid.transfer_balances) > 0:
-        transfer_ret = save_ledger_entry_data(payment_transaction.id, event.id, LedgerEntryType.TRANSFER, paid.transfer_balances)
+        transfer_ret = save_ledger_entry_data(event, payment_transaction.external_id, LedgerEntryType.TRANSFER, paid.transfer_balances)
         if transfer_ret.is_err:
             return Result.err(transfer_ret.err_value)
 
@@ -184,11 +184,11 @@ def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContentDat
         return Result.err(transaction_ret.err_value)
 
     payment_transaction = transaction_ret.ok_value
-    sale_ret = save_ledger_entry_data(payment_transaction.id, event.id, LedgerEntryType.SALE, [purchase.balance])
+    sale_ret = save_ledger_entry_data(event, payment_transaction.external_id, LedgerEntryType.SALE, [purchase.balance])
     if sale_ret.is_err:
         return Result.err(sale_ret.err_value)
 
-    transfer_ret = save_ledger_entry_data(payment_transaction.id, event.id, LedgerEntryType.TRANSFER, [purchase.transfer_balance])
+    transfer_ret = save_ledger_entry_data(event, payment_transaction.external_id, LedgerEntryType.TRANSFER, [purchase.transfer_balance])
     if transfer_ret.is_err:
         return Result.err(transfer_ret.err_value)
 
@@ -244,7 +244,7 @@ def save_ad_paid_data(event: PaymentEventData, paid: AdvertisePaidContentData) -
         return Result.err(transaction_ret.err_value)
 
     payment_transaction = transaction_ret.ok_value
-    sale_ret = save_ledger_entry_data(payment_transaction.id, event.id, LedgerEntryType.SALE, [paid.balance])
+    sale_ret = save_ledger_entry_data(event, payment_transaction.external_id, LedgerEntryType.SALE, [paid.balance])
     if sale_ret.is_err:
         return Result.err(sale_ret.err_value)
 
@@ -283,11 +283,11 @@ def record_refund(event: PaymentEventData, refund: RefundContentData) -> Result[
         return Result.err(transaction_ret.err_value)
 
     payment_transaction = transaction_ret.ok_value
-    ledger_ret = save_ledger_entry_data(payment_transaction.id, event.id, LedgerEntryType.REFUND, refund.balances)
+    ledger_ret = save_ledger_entry_data(event, payment_transaction.external_id, LedgerEntryType.REFUND, refund.balances)
     if ledger_ret.is_err:
         return Result.err(ledger_ret.err_value)
 
-    reversal_ret = save_ledger_entry_data(payment_transaction.id, event.id, LedgerEntryType.TRANSFER_REVERSAL, refund.transfer_balances)
+    reversal_ret = save_ledger_entry_data(event, payment_transaction.external_id, LedgerEntryType.TRANSFER_REVERSAL, refund.transfer_balances)
     if reversal_ret.is_err:
         return Result.err(reversal_ret.err_value)
 
@@ -319,23 +319,11 @@ def save_payout_data(event: PaymentEventData, payout: PayoutContentData) -> Resu
     if payout_ret.is_err:
         return Result.err(payout_ret.err_value)
 
-    payout_id = payout_ret.ok_value.id
-    ledger_repo = injector.get(LedgerEntryInterface)
-    entry_ids_ret = ledger_repo.get_ids(LedgerEntryFilterOption(external_ids=payout.balance_external_ids), LedgerEntrySortOption(), LedgerEntryPageOption())
-    if entry_ids_ret.is_err:
-        return Result.err(entry_ids_ret.err_value)
+    ledger_ret = save_linked_ledger_data(event.provider, event.external_id, payout.balance_external_ids, event.occurred_at)
+    if ledger_ret.is_err:
+        return Result.err(ledger_ret.err_value)
 
-    entry_ids = entry_ids_ret.ok_value
-    entries_ret = ledger_repo.bulk_get(entry_ids)
-    if entries_ret.is_err:
-        return Result.err(entries_ret.err_value)
-
-    entries = entries_ret.ok_value
-    entries_save_ret = ledger_repo.bulk_save([replace(e, payout_id=payout_id) for e in entries])
-    if entries_save_ret.is_err:
-        return Result.err(entries_save_ret.err_value)
-
-    log.info("recorded", external_id=event.external_id, amount=payout.amount, entries=len(entries))
+    log.info("recorded", external_id=event.external_id, amount=payout.amount)
     return Result.ok(None)
 
 
@@ -369,40 +357,22 @@ def save_failed_payment_event_data(event: PaymentEventData, error: str) -> Resul
 
 
 @Result.shield_exception()
-def save_ledger_entry_data(transaction_id: int, event_id: int, entry_type: LedgerEntryType, balances: list[BalanceData]) -> Result[None, FatalError]:
-    repo = injector.get(LedgerEntryInterface)
-    external_ids = [b.external_id for b in balances]
-    ids_ret = repo.get_ids(LedgerEntryFilterOption(transaction_id=transaction_id, external_ids=external_ids), LedgerEntrySortOption(), LedgerEntryPageOption())
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    ids = ids_ret.ok_value
-    entries_ret = repo.bulk_get(ids)
-    if entries_ret.is_err:
-        return Result.err(entries_ret.err_value)
-
-    entries = entries_ret.ok_value
-    recorded = {(e.external_id, e.entry_type) for e in entries}
-    new_entries: list[LedgerEntryData] = []
+def save_ledger_entry_data(event: PaymentEventData, transaction_external_id: str, entry_type: LedgerEntryType, balances: list[BalanceData]) -> Result[None, CommandError]:
+    entries: list[LedgerEntryRecorded] = []
     for balance in balances:
-        if (balance.external_id, entry_type) not in recorded:
-            new_entries.append(LedgerEntryData(
-                id=0,
-                transaction_id=transaction_id,
-                payout_id=0,
-                event_id=event_id,
-                external_id=balance.external_id,
-                entry_type=entry_type,
-                amount=balance.amount,
-                tax_amount=included_tax(balance.amount, TAX_RATE),
-                occurred_at=balance.occurred_at,
-            ))
-        if balance.fee != 0 and (balance.external_id, LedgerEntryType.FEE) not in recorded:
-            new_entries.append(LedgerEntryData(
-                id=0,
-                transaction_id=transaction_id,
-                payout_id=0,
-                event_id=event_id,
+        entries.append(LedgerEntryRecorded(
+            transaction_external_id=transaction_external_id,
+            event_id=event.event_id,
+            external_id=balance.external_id,
+            entry_type=entry_type,
+            amount=balance.amount,
+            tax_amount=included_tax(balance.amount, TAX_RATE),
+            occurred_at=balance.occurred_at,
+        ))
+        if balance.fee != 0:
+            entries.append(LedgerEntryRecorded(
+                transaction_external_id=transaction_external_id,
+                event_id=event.event_id,
                 external_id=balance.external_id,
                 entry_type=LedgerEntryType.FEE,
                 amount=-balance.fee,
@@ -410,9 +380,9 @@ def save_ledger_entry_data(transaction_id: int, event_id: int, entry_type: Ledge
                 occurred_at=balance.occurred_at,
             ))
 
-    save_ret = repo.bulk_save(new_entries)
-    if save_ret.is_err:
-        return Result.err(save_ret.err_value)
+    ledger_ret = save_recorded_ledger_data(event.provider, entries, event.occurred_at)
+    if ledger_ret.is_err:
+        return Result.err(ledger_ret.err_value)
 
     return Result.ok(None)
 
@@ -422,6 +392,22 @@ def save_payment_projection_data() -> Result[int, CommandError]:
     delete_ret = delete_payment_projection_data()
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
+
+    subscription_ret = save_subscription_projection_data()
+    if subscription_ret.is_err:
+        return Result.err(subscription_ret.err_value)
+
+    transaction_ret = save_transaction_projection_data()
+    if transaction_ret.is_err:
+        return Result.err(transaction_ret.err_value)
+
+    payout_ret = save_payout_projection_data()
+    if payout_ret.is_err:
+        return Result.err(payout_ret.err_value)
+
+    ledger_ret = save_ledger_projection_data()
+    if ledger_ret.is_err:
+        return Result.err(ledger_ret.err_value)
 
     repo = injector.get(PaymentEventInterface)
     ids_ret = repo.get_ids(PaymentEventFilterOption(is_processed=True), PaymentEventSortOption(), PaymentEventPageOption())
@@ -457,13 +443,7 @@ def delete_payment_projection_data() -> Result[None, FatalError]:
     if purchase_ret.is_err:
         return Result.err(purchase_ret.err_value)
 
-    ledger_repo = injector.get(LedgerEntryInterface)
-    ledger_ids_ret = ledger_repo.get_ids(LedgerEntryFilterOption(), LedgerEntrySortOption(), LedgerEntryPageOption())
-    if ledger_ids_ret.is_err:
-        return Result.err(ledger_ids_ret.err_value)
-
-    ledger_ids = ledger_ids_ret.ok_value
-    ledger_ret = ledger_repo.bulk_delete(ledger_ids)
+    ledger_ret = delete_ledger_projection_data()
     if ledger_ret.is_err:
         return Result.err(ledger_ret.err_value)
 

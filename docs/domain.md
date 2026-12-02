@@ -194,11 +194,11 @@ class ComicData:
 
 ## 集約
 
-Event Sourcing の集約は、`domain/<ドメイン>/<集約>/` に置く。どれも I/O を持たない関数にする。今は `domain/payment/subscription/`・`domain/payment/transaction/`・`domain/payment/payout/` の3つ。
+Event Sourcing の集約は、`domain/<ドメイン>/<集約>/` に置く。どれも I/O を持たない関数にする。今は `domain/payment/subscription/`・`domain/payment/transaction/`・`domain/payment/payout/`・`domain/payment/ledger/` の4つ。
 
 | ファイル | 置くもの |
 |---|---|
-| `state.py` | 状態の型。状態ごとに型を分ける。サブスクリプションは `IncompleteSubscription`・`ActiveSubscription`・`PastDueSubscription`・`EndedSubscription`、取引は `CapturedTransaction`・`RefundedTransaction`、入金は `OpenPayout`・`ClosedPayout` |
+| `state.py` | 状態の型。状態ごとに型を分ける。サブスクリプションは `IncompleteSubscription`・`ActiveSubscription`・`PastDueSubscription`・`EndedSubscription`、取引は `CapturedTransaction`・`RefundedTransaction`、入金は `OpenPayout`・`ClosedPayout`、帳簿は `OpenLedger`・`ClosedLedger` |
 | `event.py` | イベントの型 |
 | `decide.py` | 今の状態と入力から、起こすイベントを決める。遷移してよいかもここで決める |
 | `apply.py` | 状態にイベントを当てて次の状態を作る `apply` と、履歴から状態を作り直す `replay` |
@@ -211,4 +211,4 @@ Event Sourcing の集約は、`domain/<ドメイン>/<集約>/` に置く。ど�
 | 値のルール。長さ・範囲・必須など | `validation.py` の `validate` |
 | 状態遷移のルール。終わった状態からは遷移できない、など | 集約の `decide.py` |
 
-- 集約の状態から画面が読むテーブルを作る Projector は、usecase の `project_<集約>_data` に置く。反映した seq は `es_projection_progress` に、同じトランザクションで保存する
+- 集約の状態から画面が読むテーブルを作る Projector は、usecase の `project_<集約>_data` に置く。反映した seq は `es_projection_progress` に、同じトランザクションで保存する。帳簿のようにイベントが多い集約は、状態でなく、まだ反映していないイベントを読んで作る
