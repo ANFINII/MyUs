@@ -19,6 +19,7 @@ CHAT_PRICE_MAX = 50000
 CHAT_STANDARD_PRICE_MAX = 10000
 MEMBERSHIP_PRICE_MIN = 300
 MEMBERSHIP_PRICE_MAX = 10000
+PRICE_UNIT = 10
 
 
 def price_range(product_type: ProductType) -> tuple[int, int]:
@@ -82,5 +83,8 @@ def validate(obj: ProductData) -> Result[None, ValidationError]:
     price_min, price_max = price_range(obj.type)
     if not price_min <= obj.price.amount <= price_max:
         return Result.err(ValidationError(price_range_error(obj.type)))
+
+    if obj.price.amount % PRICE_UNIT != 0:
+        return Result.err(ValidationError("error.priceUnit"))
 
     return Result.ok(None)

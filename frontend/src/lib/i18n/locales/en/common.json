@@ -93,6 +93,7 @@
     "paidContentPlanRequired": "Selling content is available on the Standard plan or higher",
     "highPricePlanRequired": "Prices above ¥5,000 for blogs and pictures and ¥10,000 for paid chats are available on the Premium plan or higher",
     "priceRange": "Enter a price between 300 and 50,000. For USD, enter 3.00 to 500.00",
+    "priceUnit": "Enter the price in steps of 10. For USD, use steps of 0.10",
     "paidTextRequired": "Enter the paid section when you set a price",
     "freePagesRange": "Enter free pages from 0 up to one less than the number of pages",
     "comicPriceRange": "Enter a price between 300 and 5,000. For USD, enter 3.00 to 50.00",
