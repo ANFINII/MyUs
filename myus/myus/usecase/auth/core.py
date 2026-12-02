@@ -22,6 +22,7 @@ from myus.utils.functions.transaction import atomic_result
 from myus.utils.functions.validation import has_birthday, has_email, has_number, has_password, has_username, has_weak_password
 from .convert import get_active_user_data, is_same_password, create_user_data
 from .dto import SignupDTO, PasswordChangeDTO, PasswordResetDTO
+from ..payment.membership.convert import cancel_memberships_data
 from ..payment.subscription.core import cancel_subscription
 
 
@@ -475,6 +476,27 @@ def withdraw_user(user_id: int, password: str) -> Result[str, FatalError]:
                 return Result.ok("error.cancelFailed")
             case _:
                 assert_never(cancellation)
+
+    memberships_ret = cancel_memberships_data(user_id)
+    if memberships_ret.is_err:
+        match memberships_ret.err_value:
+            case NotFoundError():
+                log.info("no membership customer", user_id=user_id)
+            case FatalError():
+                return Result.err(memberships_ret.err_value)
+            case _:
+                assert_never(memberships_ret.err_value)
+    else:
+        membership_cancellations = memberships_ret.ok_value
+        for membership_cancellation in membership_cancellations:
+            match membership_cancellation:
+                case CancelSuccessData() | CancelFailedData(error=CancelError.NOT_FOUND):
+                    log.info("membership canceled", user_id=user_id)
+                case CancelFailedData(error=error, message=message):
+                    log.error("membership cancel failed", user_id=user_id, error=error.value, message=message)
+                    return Result.ok("error.cancelFailed")
+                case _:
+                    assert_never(membership_cancellation)
 
     new_user = replace(user_data.user, is_active=False)
     new_data = replace(user_data, user=new_user)

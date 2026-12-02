@@ -2,13 +2,14 @@ import pytest
 from collections.abc import Callable
 from dataclasses import replace
 from datetime import datetime, timezone
-from myus.db.models.payment import Subscription
+from myus.db.models.payment import Product, Subscription
 from myus.db.models.user import User
 from myus.domain.payment.provider.data import CancelFailedData
 from myus.usecase.auth.core import withdraw_user
 from myus.usecase.payment.subscription.convert import save_provider_subscription_data
 from myus.usecase.payment.subscription.core import cancel_subscription
-from myus.utils.enum.payment import CancelError, SubscriptionStatus
+from myus.utils.enum.i18n import Currency
+from myus.utils.enum.payment import CancelError, ProductType, SubscriptionStatus
 from myus.utils.enum.user import PlanName
 from tests.conftest import PASSWORD
 from tests.fakes import FakePayment, provider_subscription
@@ -18,6 +19,14 @@ def add_subscription(fake_payment: FakePayment, user: User, external_id: str, st
     subscription = replace(provider_subscription(external_id, user.ulid, PlanName.PREMIUM, status), started_at=datetime(2026, month, 1, tzinfo=timezone.utc))
     fake_payment.subscriptions[external_id] = subscription
     ret = save_provider_subscription_data(subscription, datetime(2026, month, 1, tzinfo=timezone.utc))
+    assert ret.is_ok, ret
+
+
+def add_membership(fake_payment: FakePayment, user: User, seller: User, external_id: str, status: SubscriptionStatus) -> None:
+    product = Product.objects.create(seller=seller, type=ProductType.MEMBERSHIP, object_id=1, currency=Currency.JPY, price=500)
+    subscription = replace(provider_subscription(external_id, user.ulid, str(product.ulid), status), started_at=datetime(2026, 9, 1, tzinfo=timezone.utc))
+    fake_payment.subscriptions[external_id] = subscription
+    ret = save_provider_subscription_data(subscription, datetime(2026, 9, 1, tzinfo=timezone.utc))
     assert ret.is_ok, ret
 
 
@@ -116,3 +125,26 @@ def test_scheduled_cancel_is_not_canceled_again(make_user: Callable[[str], User]
 
     assert fake_payment.canceled_ids == ["sub_1"]
     assert not is_active(user)
+
+
+@pytest.mark.django_db
+def test_membership_is_canceled_before_withdraw(make_user: Callable[[str], User], fake_payment: FakePayment) -> None:
+    user = make_user("alice")
+    add_subscription(fake_payment, user, "sub_plan", SubscriptionStatus.ACTIVE, 9)
+    add_membership(fake_payment, user, make_user("bob"), "sub_member", SubscriptionStatus.ACTIVE)
+
+    assert withdraw(user) == ""
+
+    assert sorted(fake_payment.canceled_ids) == ["sub_member", "sub_plan"]
+    assert not is_active(user)
+
+
+@pytest.mark.django_db
+def test_membership_cancel_failure_keeps_user_active(make_user: Callable[[str], User], fake_payment: FakePayment) -> None:
+    user = make_user("alice")
+    add_membership(fake_payment, user, make_user("bob"), "sub_member", SubscriptionStatus.ACTIVE)
+    fake_payment.cancel_result = CancelFailedData(error=CancelError.NETWORK_ERROR, message="timeout")
+
+    assert withdraw(user) == "error.cancelFailed"
+
+    assert is_active(user)
