@@ -403,9 +403,9 @@
     "reply": "{{nickname}}から返信がありました {{text}}",
     "mention": "{{nickname}}からメンションされました {{text}}",
     "views": "{{title}}の閲覧数が{{count}}になりました",
+    "relation": "{{title}}の新しい派生作品ができました {{childTitle}}",
     "extend": "{{title}}の参加できる期間が延びました",
-    "expire": "{{title}}の参加できる期限が3日以内に切れます",
-    "relation": "{{title}}の新しい派生作品ができました {{childTitle}}"
+    "expire": "{{title}}の参加できる期限が3日以内に切れます"
   },
   "searchTag": {
     "done": "完了",
