@@ -11,6 +11,7 @@ import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import AvatarLink from 'components/parts/Avatar/Link'
+import TextareaLine from 'components/parts/Input/Textarea/Line'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import { MediaDetailState } from 'components/widgets/Media/Detail/Left'
@@ -93,7 +94,11 @@ export default function CommentContent(props: Props): React.JSX.Element {
         {isReplyView && (
           <HStack gap="4" align="start">
             <AvatarLink size="s" src={user.avatar} ulid={user.ulid} title={user.nickname} className="m_2" />
-            <CommentForm value={replyText} name={t('action.reply')} color="blue" loading={loading} onChange={handleReply} onSubmit={handleMediaReply} onCancel={handleReplyCancel} />
+            {user.isActive ? (
+              <CommentForm value={replyText} name={t('action.reply')} color="blue" loading={loading} onChange={handleReply} onSubmit={handleMediaReply} onCancel={handleReplyCancel} />
+            ) : (
+              <TextareaLine name="text" placeholder={t('comment.loginRequired')} disabled />
+            )}
           </HStack>
         )}
       </CommentItem>
