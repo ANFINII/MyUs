@@ -396,7 +396,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 - メディアのテーブルには持たず、中間テーブル `MediaRelation` の `parent_type`・`parent_id`・`child_type`・`child_id` でつなぐ。投稿を削除すると、親作品としても派生作品としても外す
 - 親作品は1つの作品に10個まで。`domain/relation/validation.py` の `RELATION_PARENT_MAX_COUNT`
 - 親作品に選べるのは、公開中で、派生作品より先に作った作品だけ。先に作ったものだけにすることで、A が B の親作品で B が A の親作品のような輪ができない
-- 親作品の投稿者の承認は要らない。つながれたら親作品の投稿者に `Relation` の通知を送る。通知設定は `is_relation`
+- 親作品の投稿者の承認は要らない。つながれたら親作品の投稿者に `Relation` の通知を送る。通知設定は `is_relation`。通知の対象は子作品で、返すときに受け取る人の親作品のタイトルを `parent_title` に入れる。1つの子作品が同じ人の親作品を2つ以上つないだときは、その1つのタイトルを出す
 - 派生作品の投稿者は、親作品をまとめて入れ替える。`PUT /media/metadata/relation/{media_type}/{ulid}`
 - 親作品の投稿者は、自分の作品から派生作品を外せる。`DELETE /media/metadata/relation/{media_type}/{ulid}/children/{child_type}/{child_ulid}`
 - 詳細に出す親作品の一覧と派生作品の数は `GET /media/metadata/relation/{media_type}/{ulid}`、派生作品の一覧はホームと同じ形で `GET /media/metadata/relation/{media_type}/{ulid}/children` が返す。どちらも公開中の作品だけで、有料チャットは出さない

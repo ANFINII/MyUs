@@ -405,7 +405,7 @@
     "views": "{{title}}の閲覧数が{{count}}になりました",
     "extend": "{{title}}の参加できる期間が延びました",
     "expire": "{{title}}の参加できる期限が3日以内に切れます",
-    "relation": "{{nickname}}の新しい派生作品ができました {{title}}"
+    "relation": "{{parentTitle}}の新しい派生作品ができました {{title}}"
   },
   "searchTag": {
     "done": "完了",

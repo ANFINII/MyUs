@@ -414,7 +414,7 @@
     "views": "{{title}} reached {{count}} views",
     "extend": "You can now join {{title}} for longer",
     "expire": "Your access to {{title}} ends within 3 days",
-    "relation": "{{nickname}} made a new derivative work {{title}}"
+    "relation": "A new derivative work of {{parentTitle}} {{title}}"
   },
   "searchTag": {
     "done": "Done",
