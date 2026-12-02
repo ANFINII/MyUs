@@ -1,4 +1,9 @@
-import { AnalyticsMetric, AnalyticsSource, Currency, MediaType } from 'utils/constants/enum'
+import { AnalyticsMetric, AnalyticsPeriod, AnalyticsSource, Currency, MediaType } from 'utils/constants/enum'
+
+export interface AnalyticsIn {
+  period: AnalyticsPeriod
+  mediaType?: MediaType
+}
 
 export interface AnalyticsWatchIn {
   ulid: string

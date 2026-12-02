@@ -63,6 +63,12 @@ class AdvertiseViewOut(BaseModel):
     view_count: int
 
 
+class AdvertisePriceIn(BaseModel):
+    weeks: int
+    format: AdFormat
+    regions: list[Region]
+
+
 class AdvertisePriceOut(BaseModel):
     rate: int
     weekly: MoneyOut

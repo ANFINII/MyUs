@@ -97,7 +97,7 @@ camelSnake({ ...request, endsOn: request.endsOn ?? null })
 | BE の usecase | `DTO` | `CommentCreateDTO`・`CommentDTO` |
 | API の入出力 | `In`・`Out` | `CommentCreateIn`・`CommentOut` |
 | 画面の状態 | `State` | `MediaDetailState` |
-| FE だけの型 | `Params`・`Item`・`Type`・`Values`・`Value`・`OutProps` か名詞だけ | `AnalyticsParams`・`TabItem`・`AlertType`・`Option` |
+| FE だけの型 | `Item`・`Type`・`Values`・`Value`・`OutProps` か名詞だけ | `TabItem`・`AlertType`・`Option` |
 
 **API の型は BE の schema と同じ名前にする**
 
@@ -124,12 +124,12 @@ API の型を元に FE で作る型にも `In`・`Out` を付けない。API の
 ```typescript
 // よい
 interface MessageReply extends MessageOut { parentUlid: string }
-interface AnalyticsParams { ... }
+interface TabItem { ... }
 
 // だめ
 interface MessageReplyOut extends MessageOut { parentUlid: string }
 interface CommentDTO { ... }
-interface AnalyticsParamsIn { ... }
+interface TabItemIn { ... }
 ```
 
 **`State` は値をまとめた `useState` だけに付ける**
@@ -151,7 +151,6 @@ type CountState = number
 
 | 語 | 使う型 | 例 |
 |------|------|-----|
-| `Params` | URL・検索の条件 | `AnalyticsParams`・`AdvertisePriceParams` |
 | `Item` | 一覧の1つ | `TabItem`・`ActionItem` |
 | `Type` | 文字列の組み合わせ | `AlertType`・`ArrowType` |
 | `Values` | 入力のダイアログが返す値 | `LineValues`・`ImageValues` |
@@ -247,7 +246,7 @@ components/pages/media/video/
 | `lib/version.ts` | 新しい版が出たかの確認 |
 | `lib/sentry.ts` | 本番のエラーを Sentry に送る。`VITE_SENTRY_DSN` が無ければ何もしない |
 | `lib/source.ts` | 閲覧がどこから来たかを決める。ルーターが前の画面を覚え、メディアの詳細のローダーが閲覧に付けて送る |
-| `types/` | 画面だけで使う型。`Params`・`Option` など |
+| `types/` | 画面だけで使う型。`Item`・`Option` など |
 | `utils/` | 共通の関数 `functions/` と定数 `constants/` |
 | `components/hooks/` | カスタムフック |
 | `components/provider/` | Context の Provider。`UserProvider` など |

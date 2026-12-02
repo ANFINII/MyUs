@@ -1,5 +1,5 @@
 from typing import assert_never
-from ninja import Router
+from ninja import Query, Router
 from django.http import HttpRequest
 from myus.usecase.analytics.core import get_analytics, get_media_analytics, increment_media_watch
 from myus.utils.common.logger import log
@@ -7,7 +7,7 @@ from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from myus.utils.enum.analytics import AnalyticsPeriod
 from myus.utils.enum.error import ErrorType
 from myus.utils.enum.media import MediaType
-from .schema import AnalyticsWatchIn, AnalyticsSeriesOut, AnalyticsSourceOut, AnalyticsEarningOut, AnalyticsWorkOut, AnalyticsOut, AnalyticsMediaOut
+from .schema import AnalyticsIn, AnalyticsWatchIn, AnalyticsSeriesOut, AnalyticsSourceOut, AnalyticsEarningOut, AnalyticsWorkOut, AnalyticsOut, AnalyticsMediaOut
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut
 
@@ -19,8 +19,8 @@ class AnalyticsAPI:
 
     @staticmethod
     @router.get("", response={200: AnalyticsOut, 400: ErrorOut, 500: ErrorOut})
-    def get(request: HttpRequest, period: AnalyticsPeriod, media_type: MediaType | None = None):
-        log.info("request", period=period.value, media_type=media_type)
+    def get(request: HttpRequest, input: Query[AnalyticsIn]):
+        log.info("request", input=input)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -30,7 +30,7 @@ class AnalyticsAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        ret = get_analytics(user_id, period, media_type)
+        ret = get_analytics(user_id, input.period, input.media_type)
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:

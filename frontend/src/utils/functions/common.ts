@@ -1,5 +1,5 @@
 import { ParsedUrlQuery } from 'querystring'
-import { AnalyticsParams } from 'types/internal/analytics'
+import { AnalyticsIn } from 'api/schema/analytics'
 import { ChannelOut } from 'api/schema/channel'
 import { HomeOut } from 'api/schema/media'
 import { AnalyticsPeriod, MediaSort, MediaType } from 'utils/constants/enum'
@@ -32,7 +32,7 @@ export const mediaParams = (query: ParsedUrlQuery): { search?: string; sort: Med
   return { ...pageParams(query), sort }
 }
 
-export const analyticsParams = (query: ParsedUrlQuery): AnalyticsParams => {
+export const analyticsParams = (query: ParsedUrlQuery): AnalyticsIn => {
   const period = Object.values(AnalyticsPeriod).find((value) => value === query.period) ?? AnalyticsPeriod.Month
   const mediaType = Object.values(MediaType).find((value) => value === query.mediaType)
   return { period, mediaType }

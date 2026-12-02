@@ -200,6 +200,7 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | `AdvertiseOut` | あり | ulid・title・url・content・image・video・type・format・status・price・weeks・impression・viewCount・isPublished・endsOn・createdAt・updatedAt・regions・author |
 | `AdvertiseListOut` | あり | total・isAdvertise・items |
 | `AdvertiseViewOut` | あり | viewCount |
+| `AdvertisePriceIn` | あり | weeks・format・regions |
 | `AdvertisePriceOut` | あり | rate・weekly・price |
 
 ## AnalyticsAPI
@@ -216,6 +217,7 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 
 | 型 | FE | 項目 |
 |---|---|---|
+| `AnalyticsIn` | あり | period・mediaType |
 | `AnalyticsWatchIn` | あり | ulid・mediaType・seconds・positions |
 | `AnalyticsSeriesOut` | あり | metric・previousTotal・counts |
 | `AnalyticsSourceOut` | あり | source・count |

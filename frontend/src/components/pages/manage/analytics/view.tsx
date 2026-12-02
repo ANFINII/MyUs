@@ -1,7 +1,6 @@
 import { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { AnalyticsParams } from 'types/internal/analytics'
-import { AnalyticsOut, AnalyticsWorkOut } from 'api/schema/analytics'
+import { AnalyticsIn, AnalyticsOut, AnalyticsWorkOut } from 'api/schema/analytics'
 import { AnalyticsPeriod, MediaType } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
 import { WATCH_MEDIA_TYPES } from 'utils/functions/common'
@@ -19,7 +18,7 @@ import AnalyticsSources from './Sources'
 import AnalyticsSummary from './Summary'
 
 interface Props {
-  params: AnalyticsParams
+  params: AnalyticsIn
   isPlan: boolean
   data?: AnalyticsOut
 }

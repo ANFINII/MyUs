@@ -62,6 +62,12 @@ export interface AdvertiseViewOut {
   viewCount: number
 }
 
+export interface AdvertisePriceIn {
+  weeks: number
+  format: AdFormat
+  regions: Region[]
+}
+
 export interface AdvertisePriceOut {
   rate: number
   weekly: MoneyOut
