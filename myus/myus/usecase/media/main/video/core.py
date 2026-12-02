@@ -15,7 +15,7 @@ from myus.utils.enum.media import CommentType, EncodeStatus, MediaSort, MediaTyp
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
-from myus.utils.functions.file import create_upload_part_url, create_upload_token, file_extension, read_upload_token, start_multipart_upload, video_path
+from myus.utils.functions.file import create_upload_part_url, create_upload_token, file_extension, read_upload_token, start_multipart_upload, video_path, delete_stored_files, delete_video_files, public_storage
 from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.media import save_upload, upload_rule, validate_uploads
 from myus.utils.functions.transaction import atomic_result
@@ -410,8 +410,18 @@ def delete_videos(user_id: int, ulids: list[str]) -> Result[None, FindError]:
         log.warning("not found or owner mismatch", ulids=ulids, user_id=user_id)
         return Result.err(NotFoundError("error.deleteFailed"))
 
+    videos_ret = repo.bulk_get(delete_ids)
+    if videos_ret.is_err:
+        return Result.err(videos_ret.err_value)
+
+    videos = videos_ret.ok_value
     delete_ret = atomic_result(lambda: delete_video_data(delete_ids))
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
+
+    delete_stored_files([video.image for video in videos], public_storage())
+    for video in videos:
+        delete_video_files(video.video)
+        delete_video_files(video.convert)
 
     return Result.ok(None)

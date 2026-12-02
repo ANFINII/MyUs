@@ -16,7 +16,7 @@ from myus.utils.enum.notification import NotificationObjectType, NotificationTyp
 from myus.utils.enum.payment import ProductType
 from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.common import create_url
-from myus.utils.functions.file import create_download_url, picture_storage
+from myus.utils.functions.file import create_download_url, picture_storage, delete_stored_files, public_storage
 from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.media import save_picture_thumbnail, save_picture_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
@@ -436,8 +436,16 @@ def delete_pictures(user_id: int, ulids: list[str]) -> Result[None, InputError]:
         log.warning("purchased", ulids=ulids, user_id=user_id)
         return Result.err(ValidationError("error.deletePurchased"))
 
+    pictures_ret = repo.bulk_get(delete_ids)
+    if pictures_ret.is_err:
+        return Result.err(pictures_ret.err_value)
+
+    pictures = pictures_ret.ok_value
     delete_ret = atomic_result(lambda: delete_picture_data(delete_ids))
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
+
+    delete_stored_files([picture.image for picture in pictures], public_storage())
+    delete_stored_files([image.image for picture in pictures for image in picture.images], picture_storage())
 
     return Result.ok(None)
