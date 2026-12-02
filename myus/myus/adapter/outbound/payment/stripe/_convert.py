@@ -279,9 +279,9 @@ def convert_stripe_ad(session: stripe.checkout.Session, payment_intent: stripe.P
 
 def convert_stripe_payout(payout: stripe.Payout, balance_external_ids: list[str]) -> PayoutContentData:
     return PayoutContentData(
-        balance_external_ids=balance_external_ids,
         amount=payout.amount,
         currency=stripe_currency(payout.currency),
         status=stripe_payout_status(payout.status),
         arrives_at=stripe_datetime(payout.arrival_date),
+        balance_external_ids=balance_external_ids,
     )

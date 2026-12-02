@@ -99,10 +99,10 @@ def get_media_series_data(media_type: MediaType, media_id: int) -> Result[MediaS
 
     objs = objs_ret.ok_value
     if len(objs) == 0:
-        return Result.ok(MediaSeriesDTO(ulid="", media_ids=[], title=""))
+        return Result.ok(MediaSeriesDTO(ulid="", title="", media_ids=[]))
 
     obj = objs[0]
-    return Result.ok(MediaSeriesDTO(ulid=obj.ulid, media_ids=obj.media_ids, title=obj.title))
+    return Result.ok(MediaSeriesDTO(ulid=obj.ulid, title=obj.title, media_ids=obj.media_ids))
 
 
 @Result.shield_exception()

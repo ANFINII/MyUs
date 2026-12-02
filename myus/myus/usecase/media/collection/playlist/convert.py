@@ -126,7 +126,7 @@ def get_playlists_data(filter: FilterOption, user_id: int | None) -> Result[list
     for p in objs:
         audios = [audio_map[audio_id] for audio_id in p.audio_ids if audio_id in audio_map]
         image = playlist_image(audios, p.image)
-        data.append(PlaylistDTO(ulid=p.ulid, audio_ulids=[m.ulid for m in audios], title=p.title, description=p.description, image=image, count=len(audios), is_published=p.is_published, updated_at=p.updated_at))
+        data.append(PlaylistDTO(ulid=p.ulid, title=p.title, description=p.description, image=image, count=len(audios), is_published=p.is_published, updated_at=p.updated_at, audio_ulids=[m.ulid for m in audios]))
 
     return Result.ok(data)
 

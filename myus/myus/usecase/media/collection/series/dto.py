@@ -43,12 +43,12 @@ class SeriesCreateDTO:
 
 @dataclass(frozen=True, slots=True)
 class SeriesUpdateDTO:
-    media_ulids: list[str]
     title: str
+    media_ulids: list[str]
 
 
 @dataclass(frozen=True, slots=True)
 class MediaSeriesDTO:
     ulid: str
-    media_ids: list[int]
     title: str
+    media_ids: list[int]

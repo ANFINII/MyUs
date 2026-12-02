@@ -8,13 +8,13 @@ def convert_playlists(objs: list[PlaylistDTO]) -> list[PlaylistOut]:
     data = [
         PlaylistOut(
             ulid=x.ulid,
-            audio_ulids=x.audio_ulids,
             title=x.title,
             description=x.description,
             image=x.image,
             count=x.count,
             is_published=x.is_published,
             updated_at=x.updated_at,
+            audio_ulids=x.audio_ulids,
         ) for x in objs
     ]
     return data

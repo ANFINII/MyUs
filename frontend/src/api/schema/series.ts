@@ -8,8 +8,8 @@ export interface SeriesCreateIn {
 }
 
 export interface SeriesUpdateIn {
-  mediaUlids: string[]
   title: string
+  mediaUlids: string[]
 }
 
 export interface SeriesOut {

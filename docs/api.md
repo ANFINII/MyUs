@@ -589,7 +589,7 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | 型 | FE | 項目 |
 |---|---|---|
 | `SeriesCreateIn` | あり | channelUlid・mediaType・title |
-| `SeriesUpdateIn` | あり | mediaUlids・title |
+| `SeriesUpdateIn` | あり | title・mediaUlids |
 | `SeriesOut` | あり | ulid・mediaType・title・count・image・updatedAt |
 | `SeriesListOut` | あり | items |
 | `SeriesItemOut` | あり | ulid・title・image・viewCount・isPublished・publishedAt |
@@ -616,9 +616,9 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | 型 | FE | 項目 |
 |---|---|---|
 | `PlaylistCreateIn` | あり | audioUlid・title・isPublished |
-| `PlaylistUpdateIn` | あり | thumbnailUlid・audioUlids・title・description・isPublished |
+| `PlaylistUpdateIn` | あり | thumbnailUlid・title・description・isPublished・audioUlids |
 | `PlaylistAudioIn` | あり | audioUlid |
-| `PlaylistOut` | あり | ulid・audioUlids・title・description・image・count・isPublished・updatedAt |
+| `PlaylistOut` | あり | ulid・title・description・image・count・isPublished・updatedAt・audioUlids |
 | `PlaylistListOut` | あり | items |
 | `PlaylistDetailOut` | あり | ulid・thumbnailUlid・title・description・image・isPublished・isOwner・updatedAt・author・audios |
 | `PlaylistCreateOut` | あり | ulid |

@@ -67,7 +67,7 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
 
   const handleSave = async () => {
     handleLoading(true)
-    const ret = await putSeries(data.ulid, { mediaUlids: items.map((item) => item.ulid), title })
+    const ret = await putSeries(data.ulid, { title, mediaUlids: items.map((item) => item.ulid) })
     handleLoading(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Put), true)
     await queryClient.invalidateQueries({ queryKey: queryKeys.manageSeriesAll })
