@@ -396,16 +396,16 @@ def delete_comics(user_id: int, ulids: list[str]) -> Result[None, InputError]:
         log.warning("purchased", ulids=ulids, user_id=user_id)
         return Result.err(ValidationError("error.deletePurchased"))
 
-    comics_ret = repo.bulk_get(delete_ids)
-    if comics_ret.is_err:
-        return Result.err(comics_ret.err_value)
+    objs_ret = repo.bulk_get(delete_ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    comics = comics_ret.ok_value
+    objs = objs_ret.ok_value
     delete_ret = atomic_result(lambda: delete_comic_data(delete_ids))
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 
-    delete_stored_files([comic.image for comic in comics], public_storage())
-    delete_stored_files([page for comic in comics for page in comic.pages], comic_storage())
+    delete_stored_files([obj.image for obj in objs], public_storage())
+    delete_stored_files([page for obj in objs for page in obj.pages], comic_storage())
 
     return Result.ok(None)

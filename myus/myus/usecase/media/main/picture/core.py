@@ -436,16 +436,16 @@ def delete_pictures(user_id: int, ulids: list[str]) -> Result[None, InputError]:
         log.warning("purchased", ulids=ulids, user_id=user_id)
         return Result.err(ValidationError("error.deletePurchased"))
 
-    pictures_ret = repo.bulk_get(delete_ids)
-    if pictures_ret.is_err:
-        return Result.err(pictures_ret.err_value)
+    objs_ret = repo.bulk_get(delete_ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    pictures = pictures_ret.ok_value
+    objs = objs_ret.ok_value
     delete_ret = atomic_result(lambda: delete_picture_data(delete_ids))
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 
-    delete_stored_files([picture.image for picture in pictures], public_storage())
-    delete_stored_files([image.image for picture in pictures for image in picture.images], picture_storage())
+    delete_stored_files([obj.image for obj in objs], public_storage())
+    delete_stored_files([image.image for obj in objs for image in obj.images], picture_storage())
 
     return Result.ok(None)

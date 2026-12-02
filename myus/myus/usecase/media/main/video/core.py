@@ -410,18 +410,18 @@ def delete_videos(user_id: int, ulids: list[str]) -> Result[None, FindError]:
         log.warning("not found or owner mismatch", ulids=ulids, user_id=user_id)
         return Result.err(NotFoundError("error.deleteFailed"))
 
-    videos_ret = repo.bulk_get(delete_ids)
-    if videos_ret.is_err:
-        return Result.err(videos_ret.err_value)
+    objs_ret = repo.bulk_get(delete_ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    videos = videos_ret.ok_value
+    objs = objs_ret.ok_value
     delete_ret = atomic_result(lambda: delete_video_data(delete_ids))
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 
-    delete_stored_files([video.image for video in videos], public_storage())
-    for video in videos:
-        delete_video_files(video.video)
-        delete_video_files(video.convert)
+    delete_stored_files([obj.image for obj in objs], public_storage())
+    for obj in objs:
+        delete_video_files(obj.video)
+        delete_video_files(obj.convert)
 
     return Result.ok(None)

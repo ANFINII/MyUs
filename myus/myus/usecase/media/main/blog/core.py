@@ -414,15 +414,15 @@ def delete_blogs(user_id: int, ulids: list[str]) -> Result[None, InputError]:
         log.warning("purchased", ulids=ulids, user_id=user_id)
         return Result.err(ValidationError("error.deletePurchased"))
 
-    blogs_ret = repo.bulk_get(delete_ids)
-    if blogs_ret.is_err:
-        return Result.err(blogs_ret.err_value)
+    objs_ret = repo.bulk_get(delete_ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    blogs = blogs_ret.ok_value
+    objs = objs_ret.ok_value
     delete_ret = atomic_result(lambda: delete_blog_data(delete_ids))
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 
-    delete_stored_files([blog.image for blog in blogs], public_storage())
+    delete_stored_files([obj.image for obj in objs], public_storage())
 
     return Result.ok(None)
