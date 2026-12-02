@@ -67,27 +67,27 @@ def get_relation_children(user_id: int | None, media_type: MediaType, ulid: str)
         return Result.err(children_ret.err_value)
 
     children = children_ret.ok_value
-    videos_ret = get_videos("", sort=MediaSort.LATEST, media_ids=children[MediaType.VIDEO], limit=0)
+    videos_ret = get_videos(media_ids=children[MediaType.VIDEO], sort=MediaSort.LATEST, limit=0)
     if videos_ret.is_err:
         return Result.err(videos_ret.err_value)
 
-    audios_ret = get_audios("", sort=MediaSort.LATEST, media_ids=children[MediaType.AUDIO], limit=0)
+    audios_ret = get_audios(media_ids=children[MediaType.AUDIO], sort=MediaSort.LATEST, limit=0)
     if audios_ret.is_err:
         return Result.err(audios_ret.err_value)
 
-    blogs_ret = get_blogs("", sort=MediaSort.LATEST, media_ids=children[MediaType.BLOG], limit=0)
+    blogs_ret = get_blogs(media_ids=children[MediaType.BLOG], sort=MediaSort.LATEST, limit=0)
     if blogs_ret.is_err:
         return Result.err(blogs_ret.err_value)
 
-    comics_ret = get_comics("", sort=MediaSort.LATEST, media_ids=children[MediaType.COMIC], limit=0)
+    comics_ret = get_comics(media_ids=children[MediaType.COMIC], sort=MediaSort.LATEST, limit=0)
     if comics_ret.is_err:
         return Result.err(comics_ret.err_value)
 
-    pictures_ret = get_pictures("", sort=MediaSort.LATEST, media_ids=children[MediaType.PICTURE], limit=0)
+    pictures_ret = get_pictures(media_ids=children[MediaType.PICTURE], sort=MediaSort.LATEST, limit=0)
     if pictures_ret.is_err:
         return Result.err(pictures_ret.err_value)
 
-    chats_ret = get_chats("", sort=MediaSort.LATEST, media_ids=children[MediaType.CHAT], limit=0)
+    chats_ret = get_chats(media_ids=children[MediaType.CHAT], sort=MediaSort.LATEST, limit=0)
     if chats_ret.is_err:
         return Result.err(chats_ret.err_value)
 

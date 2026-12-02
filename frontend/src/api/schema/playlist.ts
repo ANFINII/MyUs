@@ -9,10 +9,10 @@ export interface PlaylistCreateIn {
 
 export interface PlaylistUpdateIn {
   thumbnailUlid: string
+  audioUlids: string[]
   title: string
   description: string
   isPublished: boolean
-  audioUlids: string[]
 }
 
 export interface PlaylistAudioIn {
@@ -21,13 +21,13 @@ export interface PlaylistAudioIn {
 
 export interface PlaylistOut {
   ulid: string
+  audioUlids: string[]
   title: string
   description: string
   image: string
   count: number
   isPublished: boolean
   updatedAt: Date
-  audioUlids: string[]
 }
 
 export interface PlaylistListOut {

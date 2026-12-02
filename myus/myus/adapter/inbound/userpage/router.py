@@ -67,6 +67,7 @@ class UserpageAPI:
             subscribe_channel_ulids = [c.ulid for c in subscribe_channels if c.owner.id == user.user.id]
 
         data = UserpageOut(
+            subscribe_channel_ulids=subscribe_channel_ulids,
             avatar=create_url(user.user.avatar),
             banner=create_url(user.mypage.banner),
             email=user.mypage.email,
@@ -76,7 +77,6 @@ class UserpageAPI:
             followee_count=user.mypage.followee_count,
             is_follow=is_follow,
             joined_at=user.user.joined_at,
-            subscribe_channel_ulids=subscribe_channel_ulids,
             channels=[
                 ChannelOut(
                     ulid=str(c.ulid),

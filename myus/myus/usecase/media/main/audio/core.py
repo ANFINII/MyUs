@@ -107,7 +107,7 @@ def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, image
 
 
 @Result.shield_exception()
-def get_audios(search: str, id: int = 0, channel_id: int = 0, owner_id: int = 0, user_id: int | None = None, sort: MediaSort = MediaSort.RECOMMEND, media_ids: list[int] | None = None, limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[AudioData], int], FatalError]:
+def get_audios(id: int = 0, channel_id: int = 0, owner_id: int = 0, user_id: int | None = None, media_ids: list[int] | None = None, search: str = "", sort: MediaSort = MediaSort.RECOMMEND, limit: int = MEDIA_PAGE_SIZE, offset: int = 0) -> Result[tuple[list[AudioData], int], FatalError]:
     repo = injector.get(AudioInterface)
     if media_ids is not None and len(media_ids) == 0:
         return Result.ok(([], 0))

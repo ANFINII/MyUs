@@ -116,7 +116,7 @@ class VideoAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        objs_ret = get_videos(input.search, user_id=user_id, sort=input.sort, limit=input.limit, offset=input.offset)
+        objs_ret = get_videos(user_id=user_id, search=input.search, sort=input.sort, limit=input.limit, offset=input.offset)
         if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -147,12 +147,12 @@ class VideoAPI:
 
         obj = detail_ret.ok_value
 
-        list_ret = get_videos(search, obj.id)
+        list_ret = get_videos(id=obj.id, search=search)
         if list_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs, _ = list_ret.ok_value
-        series_ret = get_videos("", media_ids=obj.series.media_ids, limit=0)
+        series_ret = get_videos(media_ids=obj.series.media_ids, limit=0)
         if series_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 

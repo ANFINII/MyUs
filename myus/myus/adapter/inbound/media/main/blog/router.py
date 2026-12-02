@@ -114,7 +114,7 @@ class BlogAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        objs_ret = get_blogs(input.search, user_id=user_id, sort=input.sort, limit=input.limit, offset=input.offset)
+        objs_ret = get_blogs(user_id=user_id, search=input.search, sort=input.sort, limit=input.limit, offset=input.offset)
         if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -145,12 +145,12 @@ class BlogAPI:
 
         obj = detail_ret.ok_value
 
-        list_ret = get_blogs(search, obj.id)
+        list_ret = get_blogs(id=obj.id, search=search)
         if list_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         objs, _ = list_ret.ok_value
-        series_ret = get_blogs("", media_ids=obj.series.media_ids, limit=0)
+        series_ret = get_blogs(media_ids=obj.series.media_ids, limit=0)
         if series_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 

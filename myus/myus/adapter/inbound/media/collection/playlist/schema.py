@@ -12,10 +12,10 @@ class PlaylistCreateIn(BaseModel):
 
 class PlaylistUpdateIn(BaseModel):
     thumbnail_ulid: str
+    audio_ulids: list[str]
     title: str
     description: str
     is_published: bool
-    audio_ulids: list[str]
 
 
 class PlaylistAudioIn(BaseModel):
@@ -24,13 +24,13 @@ class PlaylistAudioIn(BaseModel):
 
 class PlaylistOut(BaseModel):
     ulid: str
+    audio_ulids: list[str]
     title: str
     description: str
     image: str
     count: int
     is_published: bool
     updated_at: datetime
-    audio_ulids: list[str]
 
 
 class PlaylistListOut(BaseModel):

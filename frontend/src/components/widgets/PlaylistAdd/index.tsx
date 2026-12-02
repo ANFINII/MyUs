@@ -80,7 +80,7 @@ export default function PlaylistAdd(props: Props): React.JSX.Element {
     const ret = await postPlaylist({ audioUlid, title, isPublished })
     handleLoading(false)
     if (ret.isErr()) return handleError(errorMessage(ret.error, FetchError.Post))
-    const playlist = { ulid: ret.value.ulid, title, description: '', isPublished, count: 1, image: '', updatedAt: toDate(), audioUlids: [audioUlid] }
+    const playlist = { ulid: ret.value.ulid, audioUlids: [audioUlid], title, description: '', image: '', count: 1, isPublished, updatedAt: toDate() }
     setPlaylists((prev) => [playlist, ...prev])
     setSelectedUlid(playlist.ulid)
     setTitle('')

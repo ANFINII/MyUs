@@ -117,7 +117,7 @@ def create_series(user_id: int, input: SeriesCreateDTO) -> Result[str, AccessErr
         return Result.err(ForbiddenError("error.createFailed"))
 
     repo = injector.get(SeriesInterface)
-    new_data = SeriesData(id=0, ulid="", channel_id=channel.id, media_type=input.media_type, title=input.title, created_at=datetime.min, updated_at=datetime.min, media_ids=[])
+    new_data = SeriesData(id=0, ulid="", channel_id=channel.id, media_ids=[], media_type=input.media_type, title=input.title, created_at=datetime.min, updated_at=datetime.min)
     save_ret = repo.bulk_save([new_data])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
@@ -201,7 +201,7 @@ def update_series(user_id: int, ulid: str, input: SeriesUpdateDTO) -> Result[Non
         return Result.err(ForbiddenError("error.saveFailed"))
 
     repo = injector.get(SeriesInterface)
-    save_ret = repo.bulk_save([replace(obj, title=input.title, media_ids=list(dict.fromkeys(ulid_map[u] for u in input.media_ulids)))])
+    save_ret = repo.bulk_save([replace(obj, media_ids=list(dict.fromkeys(ulid_map[u] for u in input.media_ulids)), title=input.title)])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 

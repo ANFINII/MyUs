@@ -70,11 +70,11 @@ class RefundContentData:
 
 @dataclass(frozen=True, slots=True)
 class PayoutContentData:
+    balance_external_ids: list[str]
     amount: int
     currency: Currency
     status: PayoutStatus
     arrives_at: datetime
-    balance_external_ids: list[str]
 
 
 type PaymentEventContent = ProviderSubscriptionData | PaymentPaidContentData | PaymentFailedContentData | RefundContentData | PayoutContentData | PurchasePaidContentData | AdvertisePaidContentData

@@ -94,7 +94,7 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 
 | 型 | FE | 項目 |
 |---|---|---|
-| `UserpageOut` | あり | avatar・banner・email・nickname・bio・followerCount・followeeCount・isFollow・joinedAt・subscribeChannelUlids・channels |
+| `UserpageOut` | あり | subscribeChannelUlids・avatar・banner・email・nickname・bio・followerCount・followeeCount・isFollow・joinedAt・channels |
 | `UserpageMediaOut` | あり | videos・audios・blogs・comics・pictures・chats |
 
 ## ChannelAPI
@@ -589,7 +589,7 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | 型 | FE | 項目 |
 |---|---|---|
 | `SeriesCreateIn` | あり | channelUlid・mediaType・title |
-| `SeriesUpdateIn` | あり | title・mediaUlids |
+| `SeriesUpdateIn` | あり | mediaUlids・title |
 | `SeriesOut` | あり | ulid・mediaType・title・count・image・updatedAt |
 | `SeriesListOut` | あり | items |
 | `SeriesItemOut` | あり | ulid・title・image・viewCount・isPublished・publishedAt |
@@ -616,9 +616,9 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | 型 | FE | 項目 |
 |---|---|---|
 | `PlaylistCreateIn` | あり | audioUlid・title・isPublished |
-| `PlaylistUpdateIn` | あり | thumbnailUlid・title・description・isPublished・audioUlids |
+| `PlaylistUpdateIn` | あり | thumbnailUlid・audioUlids・title・description・isPublished |
 | `PlaylistAudioIn` | あり | audioUlid |
-| `PlaylistOut` | あり | ulid・title・description・image・count・isPublished・updatedAt・audioUlids |
+| `PlaylistOut` | あり | ulid・audioUlids・title・description・image・count・isPublished・updatedAt |
 | `PlaylistListOut` | あり | items |
 | `PlaylistDetailOut` | あり | ulid・thumbnailUlid・title・description・image・isPublished・isOwner・updatedAt・author・audios |
 | `PlaylistCreateOut` | あり | ulid |

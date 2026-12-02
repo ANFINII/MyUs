@@ -12,8 +12,8 @@ class SeriesCreateIn(BaseModel):
 
 
 class SeriesUpdateIn(BaseModel):
-    title: Title
     media_ulids: list[str]
+    title: Title
 
 
 class SeriesOut(BaseModel):
