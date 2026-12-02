@@ -43,16 +43,16 @@ class AnalyticsAPI:
                 case _:
                     assert_never(ret.err_value)
 
-        analytics = ret.ok_value
-        userpage = analytics.userpage
-        earning = analytics.earning
+        obj = ret.ok_value
+        userpage = obj.userpage
+        earning = obj.earning
         return 200, AnalyticsOut(
-            counted_from=analytics.counted_from,
-            counted_to=analytics.counted_to,
+            counted_from=obj.counted_from,
+            counted_to=obj.counted_to,
             userpage=AnalyticsSeriesOut(metric=userpage.metric, previous_total=userpage.previous_total, counts=userpage.counts),
-            series=[AnalyticsSeriesOut(metric=s.metric, previous_total=s.previous_total, counts=s.counts) for s in analytics.series],
-            sources=[AnalyticsSourceOut(source=s.source, count=s.count) for s in analytics.sources],
-            works=[AnalyticsWorkOut(media_type=w.media_type, ulid=w.ulid, title=w.title, image=w.image, period_view_count=w.period_view_count, view_count=w.view_count) for w in analytics.works],
+            series=[AnalyticsSeriesOut(metric=s.metric, previous_total=s.previous_total, counts=s.counts) for s in obj.series],
+            sources=[AnalyticsSourceOut(source=s.source, count=s.count) for s in obj.sources],
+            works=[AnalyticsWorkOut(media_type=w.media_type, ulid=w.ulid, title=w.title, image=w.image, period_view_count=w.period_view_count, view_count=w.view_count) for w in obj.works],
             earning=AnalyticsEarningOut(currency=earning.currency, previous_total=earning.previous_total, counts=earning.counts) if earning is not None else None,
         )
 
@@ -82,20 +82,20 @@ class AnalyticsAPI:
                 case _:
                     assert_never(ret.err_value)
 
-        analytics = ret.ok_value
+        obj = ret.ok_value
         return 200, AnalyticsMediaOut(
-            media_type=analytics.media_type,
-            ulid=analytics.ulid,
-            title=analytics.title,
-            image=analytics.image,
-            view_count=analytics.view_count,
-            like_count=analytics.like_count,
-            published_at=analytics.published_at,
-            counted_from=analytics.counted_from,
-            counted_to=analytics.counted_to,
-            series=[AnalyticsSeriesOut(metric=s.metric, previous_total=s.previous_total, counts=s.counts) for s in analytics.series],
-            sources=[AnalyticsSourceOut(source=s.source, count=s.count) for s in analytics.sources],
-            retention=analytics.retention,
+            media_type=obj.media_type,
+            ulid=obj.ulid,
+            title=obj.title,
+            image=obj.image,
+            view_count=obj.view_count,
+            like_count=obj.like_count,
+            published_at=obj.published_at,
+            counted_from=obj.counted_from,
+            counted_to=obj.counted_to,
+            series=[AnalyticsSeriesOut(metric=s.metric, previous_total=s.previous_total, counts=s.counts) for s in obj.series],
+            sources=[AnalyticsSourceOut(source=s.source, count=s.count) for s in obj.sources],
+            retention=obj.retention,
         )
 
     @staticmethod

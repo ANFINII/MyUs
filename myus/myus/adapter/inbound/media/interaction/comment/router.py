@@ -31,30 +31,30 @@ class CommentAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = CommentCreateDTO(**input.model_dump())
-        comment_ret = create_comment(user_id, dto)
-        if comment_ret.is_err:
-            message = comment_ret.err_value.message
-            match comment_ret.err_value:
+        obj_ret = create_comment(user_id, dto)
+        if obj_ret.is_err:
+            message = obj_ret.err_value.message
+            match obj_ret.err_value:
                 case NotFoundError():
                     return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case FatalError():
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:
-                    assert_never(comment_ret.err_value)
+                    assert_never(obj_ret.err_value)
 
-        comment = comment_ret.ok_value
+        obj = obj_ret.ok_value
         data = CommentOut(
-            ulid=comment.ulid,
-            text=comment.text,
-            like_count=comment.like_count,
-            is_comment_like=comment.is_comment_like,
-            created_at=comment.created_at,
-            updated_at=comment.updated_at,
+            ulid=obj.ulid,
+            text=obj.text,
+            like_count=obj.like_count,
+            is_comment_like=obj.is_comment_like,
+            created_at=obj.created_at,
+            updated_at=obj.updated_at,
             author=AuthorOut(
-                ulid=comment.author.ulid,
-                avatar=comment.author.avatar,
-                nickname=comment.author.nickname,
-                follower_count=comment.author.follower_count,
+                ulid=obj.author.ulid,
+                avatar=obj.author.avatar,
+                nickname=obj.author.nickname,
+                follower_count=obj.author.follower_count,
             ),
             replys=[],
         )

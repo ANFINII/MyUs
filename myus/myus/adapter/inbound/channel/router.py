@@ -59,11 +59,11 @@ class ChannelAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        channels_ret = get_user_channels(user_id)
-        if channels_ret.is_err:
+        objs_ret = get_user_channels(user_id)
+        if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        channels = channels_ret.ok_value
+        objs = objs_ret.ok_value
         data = [
             ChannelOut(
                 ulid=str(c.ulid),
@@ -74,7 +74,7 @@ class ChannelAPI:
                 is_default=c.is_default,
                 owner=ChannelOwnerOut(ulid=c.owner.ulid, nickname=c.owner.nickname, avatar=create_url(c.owner.avatar)),
             )
-            for c in channels
+            for c in objs
         ]
 
         return 200, data
@@ -151,11 +151,11 @@ class ChannelAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        channels_ret = get_subscribe_channels(user_id)
-        if channels_ret.is_err:
+        objs_ret = get_subscribe_channels(user_id)
+        if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        channels = channels_ret.ok_value
+        objs = objs_ret.ok_value
         data = [
             ChannelOut(
                 ulid=str(c.ulid),
@@ -166,7 +166,7 @@ class ChannelAPI:
                 is_default=c.is_default,
                 owner=ChannelOwnerOut(ulid=c.owner.ulid, nickname=c.owner.nickname, avatar=create_url(c.owner.avatar)),
             )
-            for c in channels
+            for c in objs
         ]
 
         return 200, data
