@@ -490,6 +490,7 @@
     },
     "encode": {
       "encoding": "変換中",
+      "upgrading": "完了（高画質を変換中）",
       "done": "完了",
       "failed": "変換に失敗しました",
       "lowBitRate": "音質が低いため公開できません。192kbps 以上のオーディオファイルか、WAV・FLAC を上げ直してください"

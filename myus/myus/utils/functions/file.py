@@ -224,6 +224,18 @@ def delete_stored_files(paths: list[str], storage: Storage) -> None:
             log.error("delete failed", exc=e, path=path)
 
 
+def original_video_path(path: str) -> str:
+    storage = public_storage()
+    directory, name = posixpath.split(path)
+    stem = name.split("_")[0].split(".")[0]
+    try:
+        _, names = storage.listdir(directory)
+    except (BotoCoreError, ClientError, OSError) as e:
+        log.error("list failed", exc=e, path=path)
+        return ""
+    return next((posixpath.join(directory, n) for n in names if n.split(".")[0] == stem), "")
+
+
 def delete_video_files(path: str) -> None:
     if path == "":
         return

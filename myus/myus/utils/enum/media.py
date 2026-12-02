@@ -34,6 +34,7 @@ class CommentType(str, Enum):
 
 class EncodeStatus(str, Enum):
     ENCODING = "Encoding"
+    UPGRADING = "Upgrading"
     DONE = "Done"
     FAILED = "Failed"
     LOW_BIT_RATE = "LowBitRate"

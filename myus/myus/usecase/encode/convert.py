@@ -24,7 +24,7 @@ def save_encoded_video_data(video_id: int, result: VideoConvert) -> Result[None,
         return Result.ok(None)
 
     video = videos[0]
-    save_ret = repo.bulk_save([replace(video, video=result.video, convert=result.convert, encode_status=EncodeStatus.DONE)])
+    save_ret = repo.bulk_save([replace(video, video=result.video, convert=result.convert, encode_status=EncodeStatus.UPGRADING)])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -37,7 +37,7 @@ def save_encoded_video_data(video_id: int, result: VideoConvert) -> Result[None,
 
 
 @Result.shield_exception()
-def save_video_master_data(video_id: int, video: str, master: str) -> Result[None, FatalError]:
+def save_upgraded_video_data(video_id: int, video: str) -> Result[None, FatalError]:
     repo = injector.get(VideoInterface)
     videos_ret = repo.bulk_get([video_id])
     if videos_ret.is_err:
@@ -49,11 +49,11 @@ def save_video_master_data(video_id: int, video: str, master: str) -> Result[Non
         return Result.ok(None)
 
     obj = videos[0]
-    if obj.video != video:
-        log.info("video replaced", video_id=video_id)
+    if obj.encode_status != EncodeStatus.UPGRADING:
+        log.info("not upgrading", video_id=video_id)
         return Result.ok(None)
 
-    save_ret = repo.bulk_save([replace(obj, video=master)])
+    save_ret = repo.bulk_save([replace(obj, video=video, encode_status=EncodeStatus.DONE)])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 

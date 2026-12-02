@@ -247,6 +247,7 @@ export enum UserpageTab {
 
 export enum EncodeStatus {
   Encoding = 'Encoding',
+  Upgrading = 'Upgrading',
   Done = 'Done',
   Failed = 'Failed',
   LowBitRate = 'LowBitRate',

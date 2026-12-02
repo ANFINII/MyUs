@@ -500,6 +500,7 @@
     },
     "encode": {
       "encoding": "Converting",
+      "upgrading": "Done (converting higher quality)",
       "done": "Done",
       "failed": "Conversion failed",
       "lowBitRate": "The audio quality is too low to publish. Upload a source of 192kbps or higher, or a WAV or FLAC file"
