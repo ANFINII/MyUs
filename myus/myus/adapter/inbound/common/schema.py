@@ -19,16 +19,16 @@ Url = Annotated[str, Field(max_length=URL_MAX_LENGTH)]
 UploadedFiles = list[UploadedFile]
 
 
-class BulkDeleteIn(BaseModel):
-    ulids: list[str]
-
-
 class SearchIn(BaseModel):
     channel: str = ""
     search: str = ""
     sort: MediaSort = MediaSort.LATEST
     limit: Limit = MEDIA_PAGE_SIZE
     offset: Offset = 0
+
+
+class BulkDeleteIn(BaseModel):
+    ulids: list[str]
 
 
 class ErrorOut(BaseModel):

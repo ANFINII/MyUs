@@ -1,15 +1,15 @@
 import { ErrorType, MediaSort } from 'utils/constants/enum'
 
-export interface BulkDeleteIn {
-  ulids: string[]
-}
-
 export interface SearchIn {
   channel?: string
   search?: string
   sort?: MediaSort
   limit?: number
   offset?: number
+}
+
+export interface BulkDeleteIn {
+  ulids: string[]
 }
 
 export interface ErrorOut {
