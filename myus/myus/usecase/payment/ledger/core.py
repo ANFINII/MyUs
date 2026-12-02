@@ -1,10 +1,13 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from myus.domain.payment.customer.interface import PaymentCustomerInterface
 from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
 from myus.domain.payment.payout.interface import PayoutInterface
 from myus.domain.payment.transaction.interface import TransactionInterface
 from myus.injectors.container import injector
-from myus.utils.common.result import FatalError, Result
+from myus.utils.common.result import CommandError, FatalError, Result
+from myus.utils.enum.payment import PaymentProvider
+from myus.utils.functions.transaction import atomic_result
+from .convert import save_closed_ledger_data, save_ledger_projection_data
 from .dto import LedgerRowDTO
 
 
@@ -60,3 +63,13 @@ def export_ledger(start: datetime, end: datetime) -> Result[list[LedgerRowDTO], 
         ))
 
     return Result.ok(rows)
+
+
+@Result.shield_exception()
+def close_ledger(provider: PaymentProvider, fiscal_year: int) -> Result[None, CommandError]:
+    return atomic_result(lambda: save_closed_ledger_data(provider, fiscal_year, datetime.now(timezone.utc)))
+
+
+@Result.shield_exception()
+def reproject_ledgers() -> Result[int, CommandError]:
+    return atomic_result(lambda: save_ledger_projection_data())

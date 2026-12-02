@@ -5,6 +5,7 @@ from myus.adapter.outbound.db.analytics.repository import AnalyticsCountReposito
 from myus.adapter.outbound.db.category.repository import CategoryRepository
 from myus.adapter.outbound.db.channel.repository import ChannelRepository
 from myus.adapter.outbound.db.comment.repository import CommentRepository
+from myus.adapter.outbound.db.es.ledger_index.repository import LedgerEntryIndexRepository
 from myus.adapter.outbound.db.es.projection.repository import ProjectionProgressRepository
 from myus.adapter.outbound.db.es.repository import EventStoreRepository
 from myus.adapter.outbound.db.follow.repository import FollowRepository
@@ -50,6 +51,7 @@ from myus.domain.category.interface import CategoryInterface
 from myus.domain.channel.interface import ChannelInterface
 from myus.domain.comment.interface import CommentInterface
 from myus.domain.es.interface import EventStoreInterface
+from myus.domain.es.ledger_index.interface import LedgerEntryIndexInterface
 from myus.domain.es.projection.interface import ProjectionProgressInterface
 from myus.domain.follow.interface import FollowInterface
 from myus.domain.hashtag.interface import HashtagInterface
@@ -68,6 +70,7 @@ from myus.domain.ng_word.interface import NgWordInterface
 from myus.domain.notification.interface import NotificationInterface
 from myus.domain.payment.customer.interface import PaymentCustomerInterface
 from myus.domain.payment.event.interface import PaymentEventInterface
+from myus.domain.payment.ledger.event import LEDGER_EVENT_CLASSES
 from myus.domain.payment.ledger.interface import LedgerEntryInterface
 from myus.domain.payment.payout.event import PAYOUT_EVENT_CLASSES
 from myus.domain.payment.payout.interface import PayoutInterface
@@ -301,8 +304,12 @@ class PaymentModule(Module):
 class EsModule(Module):
     @provider
     def provide_event_store_repository(self) -> EventStoreInterface:
-        return EventStoreRepository(SUBSCRIPTION_EVENT_CLASSES | TRANSACTION_EVENT_CLASSES | PAYOUT_EVENT_CLASSES)
+        return EventStoreRepository(SUBSCRIPTION_EVENT_CLASSES | TRANSACTION_EVENT_CLASSES | PAYOUT_EVENT_CLASSES | LEDGER_EVENT_CLASSES)
 
     @provider
     def provide_projection_progress_repository(self) -> ProjectionProgressInterface:
         return ProjectionProgressRepository()
+
+    @provider
+    def provide_ledger_entry_index_repository(self) -> LedgerEntryIndexInterface:
+        return LedgerEntryIndexRepository()

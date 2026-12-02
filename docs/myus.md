@@ -381,7 +381,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 - ユーザーがオーディオを集めて並べる。楽曲の並びは `PlaylistAudio` の `sequence` で持つ
 - 公開・非公開をプレイリストごとに選ぶ。非公開は作った人だけが見られる
 - 1つのプレイリストに入る楽曲は200曲まで。同じ楽曲は1回だけ入る
-- 作る・楽曲を足す・編集するのは `Plan.is_playlist` が真のプランだけ。作れる数は `Plan.max_playlist` で、超えると `error.playlistLimit`。解約したあとも、見る・再生・楽曲を外す・削除はできる
+- どのプランでも作れる。作れる数は `Plan.max_playlist` で、超えると `error.playlistLimit`。数は作るときだけ確かめるので、プランを下げても上限を超えた分は残り、編集もできる
 - 公開されていない楽曲は、楽曲の持ち主以外には出さない
 - 説明文は1000文字まで。サムネイルは中の楽曲の画像から選び、その画像を `image` に入れる。選んでいないときは1曲目の画像にする
 - 名前・説明文・サムネイル・公開・楽曲の並びは `PUT /media/collection/playlist/{ulid}` でまとめて保存し、楽曲を1つ足すのは `POST /media/collection/playlist/{ulid}/audio`
@@ -460,7 +460,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 |---|---|---|---|---|---|---|
 | `max_ad` | 個別広告の数 | 0 | 1 | 2 | 3 | 4 |
 | `max_video_size` | 動画の大きさの上限 | 5GB | 10GB | 20GB | 30GB | 30GB |
-| `is_playlist`・`max_playlist` | プレイリストを作れる数 | - | 2 | 上限なし | 上限なし | 上限なし |
+| `max_playlist` | プレイリストを作れる数 | 3 | ○ | ○ | ○ | ○ |
 | `is_series` | シリーズ | - | ○ | ○ | ○ | ○ |
 | `is_ai` | AI 連携 | - | ○ | ○ | ○ | ○ |
 | `is_hide_global_ad` | 全体広告を出さない | - | - | ○ | ○ | ○ |
@@ -597,13 +597,18 @@ flowchart TB
     PoCommand -->|必要なイベントだけ追記| ES
     PoCommand -->|追記後の状態| PoProj["project_payout_data"]
     PoProj --> PoTables[(PaymentPayout)]
-    Apply -->|支払・返金・入金・購入| PayProj["save_payment_data・record_refund<br/>save_payout_data など"]
-    PayProj --> PayTables[(PaymentLedgerEntry<br/>Purchase)]
+    Apply -->|支払・返金・入金・購入・広告| LeCommand["save_recorded_ledger_data<br/>save_linked_ledger_data<br/>Ledger 集約"]
+    LeCommand -->|必要なイベントだけ追記| ES
+    LeCommand -->|記帳した明細| Index[(es_ledger_entry_index)]
+    LeCommand -->|追記したイベント| LeProj["project_ledger_data"]
+    LeProj --> LeTables[(PaymentLedgerEntry)]
+    Apply -->|購入・返金| PayProj["save_purchase_data・record_refund"]
+    PayProj --> PayTables[(Purchase)]
 
     SubTables --> Screen[マイページ・料金プランの画面]
     TxTables --> Ledger[export_ledger<br/>帳簿の CSV]
     PoTables --> Ledger
-    PayTables --> Ledger
+    LeTables --> Ledger
 ```
 
 - `PaymentEvent` の届いた事実と `es_event` の集約の履歴が正で、ほかのテーブルはそこから作る投影。`replay_payment_events` で作り直せる
@@ -614,11 +619,11 @@ flowchart TB
 | 決済会社 | `PaymentInterface` の裏に隠し、Stripe の実装は `myus/adapter/outbound/payment/stripe/` に置く |
 | 受信 | webhook は検証と記録だけにし、反映は worker が行う（Inbox） |
 | 重複 | `PaymentEvent` の `(provider, event_id)` 一意制約。同じ webhook は1回だけ処理する |
-| 届く順番 | サブスクリプション・取引・入金は集約が判断する（古い事実・同じ状態ではイベントを生まない） |
+| 届く順番 | サブスクリプション・取引・入金・帳簿は集約が判断する（古い事実・同じ状態ではイベントを生まない） |
 | 同時に届いたとき | `es_event` の `(aggregate_type, aggregate_id, seq)` 一意制約でぶつけ、コマンドを取り直す（楽観ロック） |
 | 集約 | `state.py`・`event.py`・`decide.py`・`apply.py` に分けた、I/O を持たない関数 |
 | 失敗 | worker が再試行し、30回で諦めて `log.error`。直したら `requeue_payment_events` で戻す |
-| 帳簿 | 明細は追記だけ。売上・返金・決済手数料を符号付きの金額と消費税額で持つ |
+| 帳簿 | 明細は追記だけ。売上・返金・決済手数料を符号付きの金額と消費税額で持つ。決済会社と会計年度ごとの Ledger 集約に記帳し、閉じた年度には記帳しない |
 | イベントの形 | 保存した JSON スキーマと比べ、過去のイベントを読めなくなる変更を検査する |
 
 #### 通貨
@@ -721,8 +726,19 @@ flowchart TB
 - イベントは、入金が届いた `Payout.Opened.V1` と、状態・着金日・明細の ID が変わった `Payout.Updated.V1` の2つ。古い事実と、何も変わっていない事実ではイベントを生まない
 - 状態は、送金前・送金中の `OpenPayout` と、着金・失敗・取り消しの `ClosedPayout`。Stripe では着金のあとに失敗になることがあるので、`ClosedPayout` からの変化も受け付ける
 - `PaymentPayout` は、集約の状態から Projector の `project_payout_data` が同じトランザクションで作る。`last_event_at` には集約が最後に受け入れた日時を入れ、比べない
-- 明細を入金に紐付けるのは今のまま `save_payout_data` が行う。集約の ID は `stripe:po_xxx`
+- 明細を入金に紐付けるのは、Ledger 集約が行う。集約の ID は `stripe:po_xxx`
 - 既存の入金は、`replay_payment_events` で流し直すと集約が作られる
+
+帳簿のイベントの反映：
+
+- 売上・決済手数料・送金・返金・送金の取り消しの明細は、Ledger 集約に記帳する。集約は `myus/domain/payment/ledger/`、入口は `myus/usecase/payment/ledger/convert.py` の `save_recorded_ledger_data`
+- 集約は決済会社と会計年度ごとの1つで、ID は `stripe:2026` の形。会計年度は日本時間の1月〜12月で、明細の日時で決める
+- イベントは、明細1行の記帳 `Ledger.EntryRecorded.V1`、明細を入金に紐付ける `Ledger.PayoutLinked.V1`、年度を閉じる `Ledger.Closed.V1` の3つ
+- 同じ明細は2回記帳しない。明細の ID と種類 `txn_xxx:Sale` をキーにする。閉じた年度に記帳しようとするとエラーにし、worker が再試行のあと諦める。入金への紐付けは、閉じた年度にもできる
+- 記帳したキーは、同じトランザクションで事実索引 `es_ledger_entry_index` に追記する。`(ledger_id, idempotency_key)` で一意。入金の明細がどの年度の帳簿にあるかを、ここから探す
+- 入金が届いたら、`save_linked_ledger_data` が入金の明細の ID を事実索引で探し、見つかった年度の集約ごとに紐付けを記録する
+- `PaymentLedgerEntry` は、Projector の `project_ledger_data` が、まだ反映していないイベントを読んで同じトランザクションで作る。取引・入金・受信の記録の ID はここで引く
+- 既存の明細は、`replay_payment_events` で流し直すと集約が作られる
 
 料金プランの操作：
 
@@ -797,8 +813,10 @@ flowchart TB
 - `uv run python manage.py requeue_payment_events`：反映を諦めたイベントの失敗回数を 0 に戻し、worker がもう一度反映するようにする
 - `uv run python manage.py reproject --projector Transaction --confirm`：Projector の進捗を消し、`es_event` にある Transaction の集約から `PaymentTransaction` を上書きする。明細・購入・広告が取引を指しているので、行は消さない。worker を止めてから実行する
 - `uv run python manage.py reproject --projector Payout --confirm`：Projector の進捗を消し、`es_event` にある Payout の集約から `PaymentPayout` を上書きする。明細が入金を指しているので、行は消さない。worker を止めてから実行する
+- `uv run python manage.py reproject --projector Ledger --confirm`：`PaymentLedgerEntry` と Projector の進捗を消し、`es_event` にある Ledger の集約から作り直す。事実索引は消さない。worker を止めてから実行する
+- `uv run python manage.py close_ledger --provider stripe --year 2026 --confirm`：決済会社の会計年度の帳簿を閉じる。閉じた年度には記帳できない。`--confirm` が無いと何もしない
 - `uv run python manage.py reproject --projector Subscription --confirm`：`Subscription` と Projector の進捗を消し、`es_event` にある Subscription の集約を最初のイベントの古い順に作り直す。`UserPlan` は状態から上書きする。`--confirm` が無いと何もしない。途中で失敗したら全部元に戻る。worker を止めてから実行する
-- `uv run python manage.py replay_payment_events --confirm`：取引・明細・入金・サブスクリプションを消し、反映済みの `PaymentEvent` を古い順に流し直して作り直す。`--confirm` が無いと何もしない。途中で失敗したら全部元に戻る。worker を止めてから実行する
+- `uv run python manage.py replay_payment_events --confirm`：取引・明細・入金・サブスクリプションを消し、`es_event` から作り直してから、反映済みの `PaymentEvent` を古い順に流し直す。まだ集約の無い事実は、ここで集約が作られる。`--confirm` が無いと何もしない。途中で失敗したら全部元に戻る。worker を止めてから実行する
 - `uv run python manage.py export_ledger --from 2026-01-01 --to 2026-12-31`：期間の明細を日本時間の CSV で出す。`--to` の日も含む。列は日時・決済会社・種類・金額・消費税額・通貨・取引 ID・請求書番号・入金 ID・入金日
 - `uv run python manage.py export_event_schema`：`PaymentEvent` の `content` と集約のイベントの JSON スキーマを `tests/schema_compatibility/payment_event/`・`es_event/` に書き出す。過去のイベントを読めなくなる変更は書き出さず、テストでも落ちる。項目の削除・型の変更・必須の項目の追加・enum の値の削除がこれにあたる
 
