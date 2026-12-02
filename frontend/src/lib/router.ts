@@ -1,5 +1,5 @@
 import { createRouter, LocationRewrite } from '@tanstack/react-router'
-import { getLocale } from 'lib/i18n'
+import { applyLocale, getLocale } from 'lib/i18n'
 import { queryClient } from 'lib/query/client'
 import { routeTree } from 'lib/routes'
 import { savePreviousLocation } from 'lib/source'
@@ -36,6 +36,8 @@ const rewrite: LocationRewrite = {
     return url
   },
 }
+
+applyLocale()
 
 export const router = createRouter({
   routeTree,

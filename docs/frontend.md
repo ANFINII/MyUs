@@ -411,6 +411,7 @@ putVideo(ulid, values).then((ret) => { ... })
 - ルートは `components/pages/` のページの `index.tsx` を `lazyRouteComponent` で読み込むだけにする
 - 動的なパスパラメータは `$ulid` のように `$` で始める
 - 英語版 `/en/...` は、`src/lib/router.ts` の `rewrite` で URL の先頭の言語を取り除いてからルートに当てる。画面遷移では言語を付けずにパスを書けば、表示中の言語が自動で付く
+- URL に言語が無いときは、ルーターを作る前に `lib/i18n` の `applyLocale` がブラウザの言語を見る。日本語が無ければ `/en` を付ける。検索エンジンの巡回には付けない
 
 ```typescript
 // src/lib/routes.tsx

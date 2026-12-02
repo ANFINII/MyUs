@@ -11,6 +11,13 @@ export const getLocale = (path: string): string | undefined => {
   return LOCALES.includes(first) ? first : undefined
 }
 
+export const applyLocale = (): void => {
+  const { pathname, search, hash } = window.location
+  if (getLocale(pathname) || /bot|crawler|spider/i.test(navigator.userAgent)) return
+  if (navigator.languages.some((language) => language.startsWith(DEFAULT_LOCALE))) return
+  window.history.replaceState(window.history.state, '', `/en${pathname === '/' ? '' : pathname}${search}${hash}`)
+}
+
 export const resources = {
   ja: { common: ja },
   en: { common: en },
