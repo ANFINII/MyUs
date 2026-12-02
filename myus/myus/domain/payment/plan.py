@@ -13,7 +13,6 @@ class Plan:
     prices: list[MoneyData]
     max_ad: int
     max_video_size: int
-    is_playlist: bool
     is_series: bool
     is_ai: bool
     is_hide_global_ad: bool
@@ -33,7 +32,6 @@ PLANS = [
         prices=[MoneyData(amount=0, currency=Currency.JPY), MoneyData(amount=0, currency=Currency.USD)],
         max_ad=0,
         max_video_size=5 * GB,
-        is_playlist=False,
         is_series=False,
         is_ai=False,
         is_hide_global_ad=False,
@@ -43,15 +41,14 @@ PLANS = [
         is_high_price=False,
         is_membership=False,
         is_analytics=False,
-        description="・有料プランを解約します\n・アップロード機能\n・コメント機能\n・フォロー機能など",
-        max_playlist=0,
+        description="・有料プランを解約します\n・アップロード機能\n・コメント機能\n・プレイリスト作成 3つ\n・フォロー機能など",
+        max_playlist=3,
     ),
     Plan(
         name=PlanName.BASIC,
         prices=[MoneyData(amount=550, currency=Currency.JPY), MoneyData(amount=400, currency=Currency.USD)],
         max_ad=1,
         max_video_size=10 * GB,
-        is_playlist=True,
         is_series=True,
         is_ai=True,
         is_hide_global_ad=False,
@@ -61,15 +58,14 @@ PLANS = [
         is_high_price=False,
         is_membership=False,
         is_analytics=False,
-        description="・シリーズ作成\n・チャットで AI 連携\n・プレイリスト作成 2つ\n・個別広告表示 1つ",
-        max_playlist=2,
+        description="・シリーズ作成\n・チャットで AI 連携\n・プレイリスト作成\n・個別広告表示 1つ",
+        max_playlist=None,
     ),
     Plan(
         name=PlanName.STANDARD,
         prices=[MoneyData(amount=1100, currency=Currency.JPY), MoneyData(amount=800, currency=Currency.USD)],
         max_ad=2,
         max_video_size=20 * GB,
-        is_playlist=True,
         is_series=True,
         is_ai=True,
         is_hide_global_ad=True,
@@ -87,7 +83,6 @@ PLANS = [
         prices=[MoneyData(amount=1650, currency=Currency.JPY), MoneyData(amount=1200, currency=Currency.USD)],
         max_ad=3,
         max_video_size=30 * GB,
-        is_playlist=True,
         is_series=True,
         is_ai=True,
         is_hide_global_ad=True,
@@ -105,7 +100,6 @@ PLANS = [
         prices=[MoneyData(amount=3300, currency=Currency.JPY), MoneyData(amount=2400, currency=Currency.USD)],
         max_ad=4,
         max_video_size=30 * GB,
-        is_playlist=True,
         is_series=True,
         is_ai=True,
         is_hide_global_ad=True,

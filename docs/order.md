@@ -23,9 +23,10 @@
 
 ```json
 // よい例
+"seriesNotFound": "シリーズが見つかりません",
+"seriesPlanRequired": "シリーズは有料プランで作成できます",
 "playlistNotFound": "プレイリストが見つかりません",
-"playlistPlanRequired": "プレイリストは有料プランで作成できます",
-"playlistLimit": "Basic プランで作成できるプレイリストは2つまでです",
+"playlistLimit": "Free プランで作成できるプレイリストは3つまでです",
 
 // だめな例
 "membershipPlanRequired": "メンバーシップは Premium 以上のプランで開けます",

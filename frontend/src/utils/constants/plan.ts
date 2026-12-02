@@ -9,7 +9,7 @@ export const plans: Plan[] = [
       { key: 'videoUpload', value: '10GB', isDetailOnly: true },
       { key: 'series' },
       { key: 'aiChat' },
-      { key: 'playlist', count: 2 },
+      { key: 'playlist' },
       { key: 'individualAds', count: 1 },
     ],
   },
@@ -50,6 +50,6 @@ export const plans: Plan[] = [
   },
   {
     name: 'Free',
-    features: [{ key: 'basic' }, { key: 'mediaPost', isDetailOnly: true }, { key: 'withAds' }, { key: 'videoUpload', value: '5GB', isDetailOnly: true }],
+    features: [{ key: 'basic' }, { key: 'mediaPost', isDetailOnly: true }, { key: 'playlist', count: 3 }, { key: 'withAds' }, { key: 'videoUpload', value: '5GB', isDetailOnly: true }],
   },
 ]

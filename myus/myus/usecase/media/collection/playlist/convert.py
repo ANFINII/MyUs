@@ -46,21 +46,6 @@ def get_playlist_data(ulid: str) -> Result[PlaylistData | None, FatalError]:
 
 
 @Result.shield_exception()
-def check_playlist_plan_data(user_id: int) -> Result[None, AccessError]:
-    user_ret = get_user_data(user_id=user_id)
-    if user_ret.is_err:
-        return Result.err(user_ret.err_value)
-
-    user = user_ret.ok_value
-    plan = get_plan(user.user_plan.plan) if user is not None else None
-    if plan is None or not plan.is_playlist:
-        log.info("plan required", user_id=user_id)
-        return Result.err(ForbiddenError("error.playlistPlanRequired"))
-
-    return Result.ok(None)
-
-
-@Result.shield_exception()
 def check_playlist_limit_data(user_id: int) -> Result[None, AccessError]:
     user_ret = get_user_data(user_id=user_id)
     if user_ret.is_err:

@@ -6,7 +6,7 @@ from myus.domain.playlist.interface import FilterOption, PlaylistInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, NotFoundError, Result
-from .convert import audio_image, audio_urls, check_playlist_limit_data, check_playlist_plan_data, get_audio_data, get_audio_ids_data, get_hidden_audio_ids_data, get_own_playlist_data, get_playlist_data, get_playlists_data, is_visible_audio, keep_hidden_audio_ids, playlist_image
+from .convert import audio_image, audio_urls, check_playlist_limit_data, get_audio_data, get_audio_ids_data, get_hidden_audio_ids_data, get_own_playlist_data, get_playlist_data, get_playlists_data, is_visible_audio, keep_hidden_audio_ids, playlist_image
 from .dto import PlaylistCreateDTO, PlaylistDetailDTO, PlaylistDTO, PlaylistUpdateDTO
 from ....user.convert import get_author_data
 from ....user.core import get_user_data
@@ -19,10 +19,6 @@ def get_playlists_me(user_id: int) -> Result[list[PlaylistDTO], FatalError]:
 
 @Result.shield_exception()
 def create_playlist(user_id: int, input: PlaylistCreateDTO) -> Result[str, AccessError]:
-    plan_ret = check_playlist_plan_data(user_id)
-    if plan_ret.is_err:
-        return Result.err(plan_ret.err_value)
-
     limit_ret = check_playlist_limit_data(user_id)
     if limit_ret.is_err:
         return Result.err(limit_ret.err_value)
@@ -98,10 +94,6 @@ def get_playlist(user_id: int | None, ulid: str) -> Result[PlaylistDetailDTO, Fi
 
 @Result.shield_exception()
 def update_playlist(user_id: int, ulid: str, input: PlaylistUpdateDTO) -> Result[None, AccessError]:
-    plan_ret = check_playlist_plan_data(user_id)
-    if plan_ret.is_err:
-        return Result.err(plan_ret.err_value)
-
     obj_ret = get_own_playlist_data(user_id, ulid, "error.saveFailed")
     if obj_ret.is_err:
         return Result.err(obj_ret.err_value)
@@ -150,10 +142,6 @@ def delete_playlist(user_id: int, ulid: str) -> Result[None, AccessError]:
 
 @Result.shield_exception()
 def add_playlist_audio(user_id: int, ulid: str, audio_ulid: str) -> Result[None, AccessError]:
-    plan_ret = check_playlist_plan_data(user_id)
-    if plan_ret.is_err:
-        return Result.err(plan_ret.err_value)
-
     obj_ret = get_own_playlist_data(user_id, ulid, "error.saveFailed")
     if obj_ret.is_err:
         return Result.err(obj_ret.err_value)
