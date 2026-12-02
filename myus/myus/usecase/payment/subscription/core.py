@@ -45,12 +45,12 @@ def create_checkout(user_id: int, plan_name: str, locale: Locale) -> Result[Chec
         return Result.err(subscription_ids_ret.err_value)
 
     subscription_ids = subscription_ids_ret.ok_value
-    subscriptions_ret = subscription_repo.bulk_get(subscription_ids)
-    if subscriptions_ret.is_err:
-        return Result.err(subscriptions_ret.err_value)
+    objs_ret = subscription_repo.bulk_get(subscription_ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    subscriptions = subscriptions_ret.ok_value
-    if any(s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE) for s in subscriptions):
+    objs = objs_ret.ok_value
+    if any(s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE) for s in objs):
         log.warning("already subscribed", user_id=user_id, plan=plan_name)
         return Result.err(ValidationError("error.subscribed"))
 
@@ -87,12 +87,12 @@ def get_subscription(user_id: int) -> Result[SubscriptionData | None, FatalError
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
-    subscriptions_ret = repo.bulk_get(ids)
-    if subscriptions_ret.is_err:
-        return Result.err(subscriptions_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    subscriptions = subscriptions_ret.ok_value
-    current_subscriptions = [s for s in subscriptions if s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE)]
+    objs = objs_ret.ok_value
+    current_subscriptions = [s for s in objs if s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE)]
     if len(current_subscriptions) == 0:
         return Result.ok(None)
 
@@ -101,13 +101,13 @@ def get_subscription(user_id: int) -> Result[SubscriptionData | None, FatalError
 
 @Result.shield_exception()
 def get_plan_prices(user_id: int) -> Result[list[PaymentPlanDTO], FindError]:
-    subscription_ret = get_subscription(user_id)
-    if subscription_ret.is_err:
-        return Result.err(subscription_ret.err_value)
+    obj_ret = get_subscription(user_id)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
-    subscription = subscription_ret.ok_value
-    if subscription is not None:
-        currency = subscription.price.currency
+    obj = obj_ret.ok_value
+    if obj is not None:
+        currency = obj.price.currency
     else:
         user_ret = get_user_data(user_id=user_id)
         if user_ret.is_err:
@@ -124,15 +124,15 @@ def get_plan_prices(user_id: int) -> Result[list[PaymentPlanDTO], FindError]:
 
 @Result.shield_exception()
 def cancel_subscription(user_id: int) -> Result[CancelResult, FindError]:
-    subscription_ret = get_active_subscription_data(user_id)
-    if subscription_ret.is_err:
-        return Result.err(subscription_ret.err_value)
+    obj_ret = get_active_subscription_data(user_id)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
-    subscription = subscription_ret.ok_value
-    if subscription is None:
+    obj = obj_ret.ok_value
+    if obj is None:
         return Result.err(NotFoundError("error.subscriptionNotFound"))
 
-    cancel_ret = cancel_subscription_data(user_id, subscription)
+    cancel_ret = cancel_subscription_data(user_id, obj)
     if cancel_ret.is_err:
         return Result.err(cancel_ret.err_value)
 
@@ -142,25 +142,25 @@ def cancel_subscription(user_id: int) -> Result[CancelResult, FindError]:
 
 @Result.shield_exception()
 def revoke_cancellation(user_id: int) -> Result[RevokeResult, InputError]:
-    subscription_ret = get_subscription(user_id)
-    if subscription_ret.is_err:
-        return Result.err(subscription_ret.err_value)
+    obj_ret = get_subscription(user_id)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
-    subscription = subscription_ret.ok_value
-    if subscription is None:
+    obj = obj_ret.ok_value
+    if obj is None:
         return Result.err(NotFoundError("error.subscriptionNotFound"))
 
-    if subscription.canceled_at == datetime.min.replace(tzinfo=timezone.utc):
+    if obj.canceled_at == datetime.min.replace(tzinfo=timezone.utc):
         return Result.err(ValidationError("error.cancelNotScheduled"))
 
     customer_repo = injector.get(PaymentCustomerInterface)
-    customers_ret = customer_repo.bulk_get([subscription.payment_customer_id])
+    customers_ret = customer_repo.bulk_get([obj.payment_customer_id])
     if customers_ret.is_err:
         return Result.err(customers_ret.err_value)
 
     customers = customers_ret.ok_value
     repo = get_payment_repository(customers[0].provider)
-    revoke_ret = repo.revoke_cancellation(subscription.external_id)
+    revoke_ret = repo.revoke_cancellation(obj.external_id)
     if revoke_ret.is_err:
         return Result.err(revoke_ret.err_value)
 
@@ -168,10 +168,10 @@ def revoke_cancellation(user_id: int) -> Result[RevokeResult, InputError]:
     if isinstance(revoke, RevokeSuccessData):
         save_ret = atomic_result(lambda: save_provider_subscription_data(revoke.subscription, datetime.now(timezone.utc)))
         if save_ret.is_err:
-            log.error("cancel revoke not saved", user_id=user_id, external_id=subscription.external_id, error=str(save_ret.err_value))
+            log.error("cancel revoke not saved", user_id=user_id, external_id=obj.external_id, error=str(save_ret.err_value))
             return Result.err(FatalError("Payment cancel revoke not saved"))
 
-        log.info("cancel revoked", user_id=user_id, external_id=subscription.external_id)
+        log.info("cancel revoked", user_id=user_id, external_id=obj.external_id)
 
     return Result.ok(revoke)
 
@@ -190,25 +190,25 @@ def change_plan(user_id: int, plan_name: str) -> Result[PlanChangeResult, InputE
         log.warning("ultimate plan requested", user_id=user_id)
         return Result.err(ValidationError("error.planNotAvailable"))
 
-    subscription_ret = get_active_subscription_data(user_id)
-    if subscription_ret.is_err:
-        return Result.err(subscription_ret.err_value)
+    obj_ret = get_active_subscription_data(user_id)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
-    subscription = subscription_ret.ok_value
-    if subscription is None:
+    obj = obj_ret.ok_value
+    if obj is None:
         return Result.err(NotFoundError("error.subscriptionNotFound"))
 
-    if subscription.product_code == plan.name:
+    if obj.product_code == plan.name:
         return Result.err(ValidationError("error.planChangeSame"))
 
     customer_repo = injector.get(PaymentCustomerInterface)
-    customers_ret = customer_repo.bulk_get([subscription.payment_customer_id])
+    customers_ret = customer_repo.bulk_get([obj.payment_customer_id])
     if customers_ret.is_err:
         return Result.err(customers_ret.err_value)
 
     customers = customers_ret.ok_value
     repo = get_payment_repository(customers[0].provider)
-    change_ret = repo.change_plan(subscription.external_id, plan.name)
+    change_ret = repo.change_plan(obj.external_id, plan.name)
     if change_ret.is_err:
         return Result.err(change_ret.err_value)
 
@@ -216,26 +216,26 @@ def change_plan(user_id: int, plan_name: str) -> Result[PlanChangeResult, InputE
     if isinstance(change, PlanChangeSuccessData):
         save_ret = atomic_result(lambda: save_provider_subscription_data(change.subscription, datetime.now(timezone.utc)))
         if save_ret.is_err:
-            log.error("plan change not saved", user_id=user_id, external_id=subscription.external_id, error=str(save_ret.err_value))
+            log.error("plan change not saved", user_id=user_id, external_id=obj.external_id, error=str(save_ret.err_value))
             return Result.err(FatalError("Payment plan change not saved"))
 
-        log.info("plan changed", user_id=user_id, external_id=subscription.external_id, plan=plan_name)
+        log.info("plan changed", user_id=user_id, external_id=obj.external_id, plan=plan_name)
 
     return Result.ok(change)
 
 
 @Result.shield_exception()
 def create_payment_method_session(user_id: int, locale: Locale) -> Result[PaymentMethodSessionResult, FindError]:
-    subscription_ret = get_subscription(user_id)
-    if subscription_ret.is_err:
-        return Result.err(subscription_ret.err_value)
+    obj_ret = get_subscription(user_id)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
-    subscription = subscription_ret.ok_value
-    if subscription is None:
+    obj = obj_ret.ok_value
+    if obj is None:
         return Result.err(NotFoundError("error.subscriptionNotFound"))
 
     customer_repo = injector.get(PaymentCustomerInterface)
-    customers_ret = customer_repo.bulk_get([subscription.payment_customer_id])
+    customers_ret = customer_repo.bulk_get([obj.payment_customer_id])
     if customers_ret.is_err:
         return Result.err(customers_ret.err_value)
 

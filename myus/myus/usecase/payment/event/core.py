@@ -41,19 +41,19 @@ def process_payment_events(limit: int) -> Result[int, FatalError]:
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
-    events_ret = repo.bulk_get(ids)
-    if events_ret.is_err:
-        return Result.err(events_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    events = events_ret.ok_value
+    objs = objs_ret.ok_value
     processed_count = 0
-    for event in events:
-        process_ret = atomic_result(lambda: save_processed_payment_event_data(event))
+    for obj in objs:
+        process_ret = atomic_result(lambda: save_processed_payment_event_data(obj))
         if process_ret.is_ok:
             processed_count += 1
             continue
 
-        failed_ret = save_failed_payment_event_data(event, process_ret.err_value.message)
+        failed_ret = save_failed_payment_event_data(obj, process_ret.err_value.message)
         if failed_ret.is_err:
             return Result.err(failed_ret.err_value)
 
@@ -68,17 +68,17 @@ def requeue_payment_events() -> Result[int, FatalError]:
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
-    events_ret = repo.bulk_get(ids)
-    if events_ret.is_err:
-        return Result.err(events_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    events = events_ret.ok_value
-    save_ret = repo.bulk_save([replace(event, attempts=0) for event in events])
+    objs = objs_ret.ok_value
+    save_ret = repo.bulk_save([replace(obj, attempts=0) for obj in objs])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
-    log.info("requeued", count=len(events))
-    return Result.ok(len(events))
+    log.info("requeued", count=len(objs))
+    return Result.ok(len(objs))
 
 
 @Result.shield_exception()

@@ -18,15 +18,15 @@ def get_payment_seller_data(user_id: int) -> Result[PaymentSellerData | None, Fa
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
-    sellers_ret = repo.bulk_get(ids)
-    if sellers_ret.is_err:
-        return Result.err(sellers_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    sellers = sellers_ret.ok_value
-    if len(sellers) == 0:
+    objs = objs_ret.ok_value
+    if len(objs) == 0:
         return Result.ok(None)
 
-    return Result.ok(sellers[0])
+    return Result.ok(objs[0])
 
 
 @Result.shield_exception()
@@ -41,12 +41,12 @@ def get_seller_currency_data(user_id: int) -> Result[Currency, AccessError]:
         log.info("plan required", user_id=user_id)
         return Result.err(ForbiddenError("error.paidContentPlanRequired"))
 
-    seller_ret = get_payment_seller_data(user_id)
-    if seller_ret.is_err:
-        return Result.err(seller_ret.err_value)
+    obj_ret = get_payment_seller_data(user_id)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
-    seller = seller_ret.ok_value
-    if seller is None or not seller.is_enabled:
+    obj = obj_ret.ok_value
+    if obj is None or not obj.is_enabled:
         log.info("seller not enabled", user_id=user_id)
         return Result.err(ForbiddenError("error.sellerNotEnabled"))
 

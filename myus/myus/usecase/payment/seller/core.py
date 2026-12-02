@@ -35,33 +35,33 @@ def get_seller(user_id: int) -> Result[PaymentSellerDTO, FindError]:
     is_available = plan is not None and plan.is_paid_content
     currency = country_currency(user.profile.country)
 
-    seller_ret = get_payment_seller_data(user_id)
-    if seller_ret.is_err:
-        return Result.err(seller_ret.err_value)
+    obj_ret = get_payment_seller_data(user_id)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
-    seller = seller_ret.ok_value
-    if seller is None:
+    obj = obj_ret.ok_value
+    if obj is None:
         return Result.ok(PaymentSellerDTO(currency=currency, is_available=is_available, is_registered=False, is_enabled=False))
 
-    if seller.is_enabled:
+    if obj.is_enabled:
         return Result.ok(PaymentSellerDTO(currency=currency, is_available=is_available, is_registered=True, is_enabled=True))
 
-    repo = get_payment_repository(seller.provider)
-    status_ret = repo.get_seller(seller.external_id)
+    repo = get_payment_repository(obj.provider)
+    status_ret = repo.get_seller(obj.external_id)
     if status_ret.is_err:
         return Result.err(status_ret.err_value)
 
     status = status_ret.ok_value
     match status:
         case SellerStatusSuccessData(is_enabled=is_enabled):
-            if is_enabled != seller.is_enabled:
-                save_ret = save_payment_seller_data(replace(seller, is_enabled=is_enabled))
+            if is_enabled != obj.is_enabled:
+                save_ret = save_payment_seller_data(replace(obj, is_enabled=is_enabled))
                 if save_ret.is_err:
                     return Result.err(save_ret.err_value)
             return Result.ok(PaymentSellerDTO(currency=currency, is_available=is_available, is_registered=True, is_enabled=is_enabled))
         case SellerStatusFailedData(error=error, message=message):
             log.warning("seller status failed", user_id=user_id, error=error.value, message=message)
-            return Result.ok(PaymentSellerDTO(currency=currency, is_available=is_available, is_registered=True, is_enabled=seller.is_enabled))
+            return Result.ok(PaymentSellerDTO(currency=currency, is_available=is_available, is_registered=True, is_enabled=obj.is_enabled))
         case _:
             assert_never(status)
 
@@ -81,15 +81,15 @@ def onboard_seller(user_id: int, locale: Locale) -> Result[SellerOnboardResult, 
         log.info("plan required", user_id=user_id)
         return Result.err(ForbiddenError("error.paidContentPlanRequired"))
 
-    seller_ret = get_payment_seller_data(user_id)
-    if seller_ret.is_err:
-        return Result.err(seller_ret.err_value)
+    obj_ret = get_payment_seller_data(user_id)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
-    seller = seller_ret.ok_value
-    provider = seller.provider if seller is not None else CHECKOUT_PROVIDER
+    obj = obj_ret.ok_value
+    provider = obj.provider if obj is not None else CHECKOUT_PROVIDER
     return_url = f"{create_frontend_url(locale)}/setting/payment"
     data = SellerOnboardData(
-        external_id=seller.external_id if seller is not None else "",
+        external_id=obj.external_id if obj is not None else "",
         user_ulid=user.user.ulid,
         email=user.user.email,
         country=user.profile.country,
@@ -103,7 +103,7 @@ def onboard_seller(user_id: int, locale: Locale) -> Result[SellerOnboardResult, 
         return Result.err(onboard_ret.err_value)
 
     onboard = onboard_ret.ok_value
-    if isinstance(onboard, SellerOnboardCreatedData) and seller is None:
+    if isinstance(onboard, SellerOnboardCreatedData) and obj is None:
         save_ret = save_payment_seller_data(PaymentSellerData(id=0, user_id=user_id, external_id=onboard.external_id, provider=provider, is_enabled=False))
         if save_ret.is_err:
             return Result.err(save_ret.err_value)
