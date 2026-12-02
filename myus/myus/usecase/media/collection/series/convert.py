@@ -57,18 +57,18 @@ def check_series_plan_data(user_id: int) -> Result[None, AccessError]:
 
 @Result.shield_exception()
 def get_own_series_data(user_id: int, ulid: str, error: str) -> Result[tuple[SeriesData, ChannelData], AccessError]:
-    series_ret = get_series_list_data(FilterOption(ulid=ulid))
-    if series_ret.is_err:
-        return Result.err(series_ret.err_value)
+    objs_ret = get_series_list_data(FilterOption(ulid=ulid))
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    series_list = series_ret.ok_value
-    if len(series_list) == 0:
+    objs = objs_ret.ok_value
+    if len(objs) == 0:
         log.warning("not found", ulid=ulid)
         return Result.err(NotFoundError(error))
 
-    series = series_list[0]
+    obj = objs[0]
     channel_repo = injector.get(ChannelInterface)
-    channels_ret = channel_repo.bulk_get([series.channel_id])
+    channels_ret = channel_repo.bulk_get([obj.channel_id])
     if channels_ret.is_err:
         return Result.err(channels_ret.err_value)
 
@@ -77,7 +77,7 @@ def get_own_series_data(user_id: int, ulid: str, error: str) -> Result[tuple[Ser
         log.warning("owner mismatch", ulid=ulid, user_id=user_id)
         return Result.err(ForbiddenError(error))
 
-    return Result.ok((series, channels[0]))
+    return Result.ok((obj, channels[0]))
 
 
 @Result.shield_exception()
@@ -93,16 +93,16 @@ def get_series_items_data(media_type: MediaType, media_ids: list[int]) -> Result
 
 @Result.shield_exception()
 def get_media_series_data(media_type: MediaType, media_id: int) -> Result[MediaSeriesDTO, FatalError]:
-    series_ret = get_series_list_data(FilterOption(media_type=media_type, media_ids=[media_id]))
-    if series_ret.is_err:
-        return Result.err(series_ret.err_value)
+    objs_ret = get_series_list_data(FilterOption(media_type=media_type, media_ids=[media_id]))
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    series_list = series_ret.ok_value
-    if len(series_list) == 0:
+    objs = objs_ret.ok_value
+    if len(objs) == 0:
         return Result.ok(MediaSeriesDTO(ulid="", title="", media_ids=[]))
 
-    series = series_list[0]
-    return Result.ok(MediaSeriesDTO(ulid=series.ulid, title=series.title, media_ids=series.media_ids))
+    obj = objs[0]
+    return Result.ok(MediaSeriesDTO(ulid=obj.ulid, title=obj.title, media_ids=obj.media_ids))
 
 
 @Result.shield_exception()
@@ -110,13 +110,13 @@ def delete_series_media_data(media_type: MediaType, media_ids: list[int]) -> Res
     if len(media_ids) == 0:
         return Result.ok(None)
 
-    series_ret = get_series_list_data(FilterOption(media_type=media_type, media_ids=media_ids))
-    if series_ret.is_err:
-        return Result.err(series_ret.err_value)
+    objs_ret = get_series_list_data(FilterOption(media_type=media_type, media_ids=media_ids))
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    series_list = series_ret.ok_value
+    objs = objs_ret.ok_value
     delete_set = set(media_ids)
-    save_objs = [replace(s, media_ids=[i for i in s.media_ids if i not in delete_set]) for s in series_list]
+    save_objs = [replace(s, media_ids=[i for i in s.media_ids if i not in delete_set]) for s in objs]
     repo = injector.get(SeriesInterface)
     save_ret = repo.bulk_save(save_objs)
     if save_ret.is_err:

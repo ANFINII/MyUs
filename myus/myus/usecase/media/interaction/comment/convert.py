@@ -24,12 +24,12 @@ def get_comment_data(comment_ulid: str) -> Result[CommentData | None, FatalError
         log.warning("not found", comment_ulid=comment_ulid)
         return Result.ok(None)
 
-    comments_ret = repo.bulk_get(ids)
-    if comments_ret.is_err:
-        return Result.err(comments_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    comments = comments_ret.ok_value
-    return Result.ok(comments[0])
+    objs = objs_ret.ok_value
+    return Result.ok(objs[0])
 
 
 @Result.shield_exception()
@@ -81,12 +81,12 @@ def delete_comments_data(type_no: CommentTypeNo, object_ids: list[int]) -> Resul
     if len(ids) == 0:
         return Result.ok(None)
 
-    comments_ret = repo.bulk_get(ids)
-    if comments_ret.is_err:
-        return Result.err(comments_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    comments = comments_ret.ok_value
-    save_ret = repo.bulk_save([replace(c, deleted_at=timezone.now()) for c in comments])
+    objs = objs_ret.ok_value
+    save_ret = repo.bulk_save([replace(c, deleted_at=timezone.now()) for c in objs])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -110,9 +110,9 @@ def get_comments_data(type_no: CommentTypeNo, object_id: int, user_id: int | Non
         return Result.err(all_comments_ret.err_value)
 
     all_comments = all_comments_ret.ok_value
-    comments = [c for c in all_comments if c.parent_id is None]
+    objs = [c for c in all_comments if c.parent_id is None]
     replies = [c for c in all_comments if c.parent_id is not None]
-    author_ids = list({c.author_id for c in comments} | {r.author_id for r in replies})
+    author_ids = list({c.author_id for c in objs} | {r.author_id for r in replies})
     author_map_ret = get_author_map_data(author_ids)
     if author_map_ret.is_err:
         return Result.err(author_map_ret.err_value)
@@ -154,6 +154,6 @@ def get_comments_data(type_no: CommentTypeNo, object_id: int, user_id: int | Non
                 )
                 for r in reply_map.get(c.id, [])
             ],
-        ) for c in comments
+        ) for c in objs
     ]
     return Result.ok(data)

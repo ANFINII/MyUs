@@ -20,12 +20,12 @@ def get_watch_later_videos(user_id: int) -> Result[list[VideoData], FatalError]:
     if len(ids) == 0:
         return Result.ok([])
 
-    watch_laters_ret = repo.bulk_get(ids)
-    if watch_laters_ret.is_err:
-        return Result.err(watch_laters_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    watch_laters = watch_laters_ret.ok_value
-    video_ids = [w.video_id for w in watch_laters]
+    objs = objs_ret.ok_value
+    video_ids = [w.video_id for w in objs]
     videos_ret = get_videos("", media_ids=video_ids, limit=0)
     if videos_ret.is_err:
         return Result.err(videos_ret.err_value)

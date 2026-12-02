@@ -73,14 +73,14 @@ def get_relation_medias_data(media_type: MediaType, media_ids: list[int]) -> Res
 
 @Result.shield_exception()
 def get_parents_data(child_type: MediaType, child_id: int) -> Result[list[RelationItemDTO], FatalError]:
-    relations_ret = get_relations_data(FilterOption(child_type=child_type, child_ids=[child_id]))
-    if relations_ret.is_err:
-        return Result.err(relations_ret.err_value)
+    objs_ret = get_relations_data(FilterOption(child_type=child_type, child_ids=[child_id]))
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    relations = relations_ret.ok_value
+    objs = objs_ret.ok_value
     data: list[RelationItemDTO] = []
     for media_type in MediaType:
-        medias_ret = get_relation_medias_data(media_type, [r.parent_id for r in relations if r.parent_type == media_type])
+        medias_ret = get_relation_medias_data(media_type, [r.parent_id for r in objs if r.parent_type == media_type])
         if medias_ret.is_err:
             return Result.err(medias_ret.err_value)
 
@@ -92,14 +92,14 @@ def get_parents_data(child_type: MediaType, child_id: int) -> Result[list[Relati
 
 @Result.shield_exception()
 def get_children_ids_data(parent_type: MediaType, parent_id: int) -> Result[dict[MediaType, list[int]], FatalError]:
-    relations_ret = get_relations_data(FilterOption(parent_type=parent_type, parent_ids=[parent_id]))
-    if relations_ret.is_err:
-        return Result.err(relations_ret.err_value)
+    objs_ret = get_relations_data(FilterOption(parent_type=parent_type, parent_ids=[parent_id]))
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    relations = relations_ret.ok_value
+    objs = objs_ret.ok_value
     data: dict[MediaType, list[int]] = {}
     for media_type in MediaType:
-        medias_ret = get_relation_medias_data(media_type, [r.child_id for r in relations if r.child_type == media_type])
+        medias_ret = get_relation_medias_data(media_type, [r.child_id for r in objs if r.child_type == media_type])
         if medias_ret.is_err:
             return Result.err(medias_ret.err_value)
 

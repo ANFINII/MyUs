@@ -25,14 +25,14 @@ def get_series_list(channel_ulid: str) -> Result[list[SeriesDTO], FindError]:
         log.info("not found", channel_ulid=channel_ulid)
         return Result.err(NotFoundError("error.channelNotFound"))
 
-    series_ret = get_series_list_data(FilterOption(channel_id=channel.id))
-    if series_ret.is_err:
-        return Result.err(series_ret.err_value)
+    objs_ret = get_series_list_data(FilterOption(channel_id=channel.id))
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    series_list = series_ret.ok_value
+    objs = objs_ret.ok_value
     data: list[SeriesDTO] = []
-    for series in series_list:
-        medias_ret = get_published_media_data(series.media_type, series.media_ids)
+    for obj in objs:
+        medias_ret = get_published_media_data(obj.media_type, obj.media_ids)
         if medias_ret.is_err:
             return Result.err(medias_ret.err_value)
 
@@ -42,41 +42,41 @@ def get_series_list(channel_ulid: str) -> Result[list[SeriesDTO], FindError]:
 
         first = medias[0]
         image = media_image(first) or channel.avatar
-        data.append(SeriesDTO(ulid=series.ulid, media_type=series.media_type, title=series.title, count=len(medias), image=create_url(image), updated_at=series.updated_at))
+        data.append(SeriesDTO(ulid=obj.ulid, media_type=obj.media_type, title=obj.title, count=len(medias), image=create_url(image), updated_at=obj.updated_at))
 
     return Result.ok(data)
 
 
 @Result.shield_exception()
 def get_series(ulid: str) -> Result[SeriesDetailDTO, FindError]:
-    series_ret = get_series_list_data(FilterOption(ulid=ulid))
-    if series_ret.is_err:
-        return Result.err(series_ret.err_value)
+    objs_ret = get_series_list_data(FilterOption(ulid=ulid))
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    series_list = series_ret.ok_value
-    if len(series_list) == 0:
+    objs = objs_ret.ok_value
+    if len(objs) == 0:
         log.info("not found", ulid=ulid)
         return Result.err(NotFoundError("error.seriesNotFound"))
 
-    series = series_list[0]
+    obj = objs[0]
     channel_repo = injector.get(ChannelInterface)
-    channels_ret = channel_repo.bulk_get([series.channel_id])
+    channels_ret = channel_repo.bulk_get([obj.channel_id])
     if channels_ret.is_err:
         return Result.err(channels_ret.err_value)
 
     channels = channels_ret.ok_value
     if len(channels) == 0:
-        log.error("not found", ulid=ulid, channel_id=series.channel_id)
+        log.error("not found", ulid=ulid, channel_id=obj.channel_id)
         return Result.err(NotFoundError("error.channelNotFound"))
 
     channel = channels[0]
-    medias_ret = get_published_media_data(series.media_type, series.media_ids)
+    medias_ret = get_published_media_data(obj.media_type, obj.media_ids)
     if medias_ret.is_err:
         return Result.err(medias_ret.err_value)
 
     medias = medias_ret.ok_value
     items = [convert_series_item(m) for m in medias]
-    return Result.ok(SeriesDetailDTO(ulid=series.ulid, media_type=series.media_type, title=series.title, channel=channel, items=items, candidates=[]))
+    return Result.ok(SeriesDetailDTO(ulid=obj.ulid, media_type=obj.media_type, title=obj.title, channel=channel, items=items, candidates=[]))
 
 
 @Result.shield_exception()
@@ -90,12 +90,12 @@ def get_series_list_me(user_id: int, channel_ulid: str) -> Result[list[SeriesDTO
         log.info("not found", channel_ulid=channel_ulid, user_id=user_id)
         return Result.err(NotFoundError("error.channelNotFound"))
 
-    series_ret = get_series_list_data(FilterOption(channel_id=channel.id))
-    if series_ret.is_err:
-        return Result.err(series_ret.err_value)
+    objs_ret = get_series_list_data(FilterOption(channel_id=channel.id))
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    series_list = series_ret.ok_value
-    return Result.ok([SeriesDTO(ulid=s.ulid, media_type=s.media_type, title=s.title, count=len(s.media_ids), image="", updated_at=s.updated_at) for s in series_list])
+    objs = objs_ret.ok_value
+    return Result.ok([SeriesDTO(ulid=s.ulid, media_type=s.media_type, title=s.title, count=len(s.media_ids), image="", updated_at=s.updated_at) for s in objs])
 
 
 @Result.shield_exception()
@@ -138,30 +138,30 @@ def get_series_me(user_id: int, ulid: str) -> Result[SeriesDetailDTO, AccessErro
     if own_ret.is_err:
         return Result.err(own_ret.err_value)
 
-    series, channel = own_ret.ok_value
-    items_ret = get_series_items_data(series.media_type, series.media_ids)
+    obj, channel = own_ret.ok_value
+    items_ret = get_series_items_data(obj.media_type, obj.media_ids)
     if items_ret.is_err:
         return Result.err(items_ret.err_value)
 
     items = items_ret.ok_value
-    linked_ret = get_series_list_data(FilterOption(channel_id=channel.id, media_type=series.media_type))
+    linked_ret = get_series_list_data(FilterOption(channel_id=channel.id, media_type=obj.media_type))
     if linked_ret.is_err:
         return Result.err(linked_ret.err_value)
 
     linked_list = linked_ret.ok_value
     linked_ids = {media_id for s in linked_list for media_id in s.media_ids}
-    media_repo = get_media_repository(series.media_type)
+    media_repo = get_media_repository(obj.media_type)
     channel_ids_ret = media_repo.get_ids(MediaFilterOption(channel_id=channel.id), MediaSortOption(), MediaPageOption(limit=0))
     if channel_ids_ret.is_err:
         return Result.err(channel_ids_ret.err_value)
 
     channel_ids = channel_ids_ret.ok_value
-    candidates_ret = get_series_items_data(series.media_type, [i for i in channel_ids if i not in linked_ids])
+    candidates_ret = get_series_items_data(obj.media_type, [i for i in channel_ids if i not in linked_ids])
     if candidates_ret.is_err:
         return Result.err(candidates_ret.err_value)
 
     candidates = candidates_ret.ok_value
-    return Result.ok(SeriesDetailDTO(ulid=series.ulid, media_type=series.media_type, title=series.title, channel=channel, items=items, candidates=candidates))
+    return Result.ok(SeriesDetailDTO(ulid=obj.ulid, media_type=obj.media_type, title=obj.title, channel=channel, items=items, candidates=candidates))
 
 
 @Result.shield_exception()
@@ -174,8 +174,8 @@ def update_series(user_id: int, ulid: str, input: SeriesUpdateDTO) -> Result[Non
     if own_ret.is_err:
         return Result.err(own_ret.err_value)
 
-    series, channel = own_ret.ok_value
-    media_repo = get_media_repository(series.media_type)
+    obj, channel = own_ret.ok_value
+    media_repo = get_media_repository(obj.media_type)
     media_ids_ret = media_repo.get_ids(MediaFilterOption(ulids=input.media_ulids, channel_id=channel.id), MediaSortOption(), MediaPageOption(limit=0))
     if media_ids_ret.is_err:
         return Result.err(media_ids_ret.err_value)
@@ -191,17 +191,17 @@ def update_series(user_id: int, ulid: str, input: SeriesUpdateDTO) -> Result[Non
         log.warning("channel mismatch", ulid=ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.saveFailed"))
 
-    others_ret = get_series_list_data(FilterOption(media_type=series.media_type, media_ids=list(ulid_map.values())))
+    others_ret = get_series_list_data(FilterOption(media_type=obj.media_type, media_ids=list(ulid_map.values())))
     if others_ret.is_err:
         return Result.err(others_ret.err_value)
 
     others = others_ret.ok_value
-    if any(o.id != series.id for o in others):
+    if any(o.id != obj.id for o in others):
         log.warning("other series", ulid=ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.saveFailed"))
 
     repo = injector.get(SeriesInterface)
-    save_ret = repo.bulk_save([replace(series, title=input.title, media_ids=list(dict.fromkeys(ulid_map[u] for u in input.media_ulids)))])
+    save_ret = repo.bulk_save([replace(obj, title=input.title, media_ids=list(dict.fromkeys(ulid_map[u] for u in input.media_ulids)))])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -214,9 +214,9 @@ def delete_series(user_id: int, ulid: str) -> Result[None, AccessError]:
     if own_ret.is_err:
         return Result.err(own_ret.err_value)
 
-    series, _ = own_ret.ok_value
+    obj, _ = own_ret.ok_value
     repo = injector.get(SeriesInterface)
-    delete_ret = repo.bulk_delete([series.id])
+    delete_ret = repo.bulk_delete([obj.id])
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 
