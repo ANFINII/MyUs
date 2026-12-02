@@ -69,6 +69,7 @@ from myus.domain.notification.interface import NotificationInterface
 from myus.domain.payment.customer.interface import PaymentCustomerInterface
 from myus.domain.payment.event.interface import PaymentEventInterface
 from myus.domain.payment.ledger.interface import LedgerEntryInterface
+from myus.domain.payment.payout.event import PAYOUT_EVENT_CLASSES
 from myus.domain.payment.payout.interface import PayoutInterface
 from myus.domain.payment.product.interface import ProductInterface
 from myus.domain.payment.provider.interface import PaymentInterface
@@ -300,7 +301,7 @@ class PaymentModule(Module):
 class EsModule(Module):
     @provider
     def provide_event_store_repository(self) -> EventStoreInterface:
-        return EventStoreRepository(SUBSCRIPTION_EVENT_CLASSES | TRANSACTION_EVENT_CLASSES)
+        return EventStoreRepository(SUBSCRIPTION_EVENT_CLASSES | TRANSACTION_EVENT_CLASSES | PAYOUT_EVENT_CLASSES)
 
     @provider
     def provide_projection_progress_repository(self) -> ProjectionProgressInterface:

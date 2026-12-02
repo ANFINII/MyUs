@@ -7,8 +7,7 @@ from myus.domain.payment.event.data import AdvertisePaidContentData, BalanceData
 from myus.domain.payment.event.interface import FilterOption as PaymentEventFilterOption, PageOption as PaymentEventPageOption, SortOption as PaymentEventSortOption, PaymentEventInterface
 from myus.domain.payment.ledger.data import LedgerEntryData
 from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
-from myus.domain.payment.payout.data import PayoutData
-from myus.domain.payment.payout.interface import FilterOption as PayoutFilterOption, PageOption as PayoutPageOption, SortOption as PayoutSortOption, PayoutInterface
+from myus.domain.payment.payout.state import PayoutDetail
 from myus.domain.payment.product.interface import FilterOption as ProductFilterOption, PageOption as ProductPageOption, SortOption as ProductSortOption, ProductInterface
 from myus.domain.payment.purchase.data import PurchaseData
 from myus.domain.payment.purchase.interface import FilterOption as PurchaseFilterOption, PageOption as PurchasePageOption, SortOption as PurchaseSortOption, PurchaseInterface
@@ -21,6 +20,7 @@ from myus.utils.enum.advertise import AdStatus
 from myus.utils.enum.payment import LedgerEntryType
 from myus.utils.functions.payment import included_tax
 from ..common import TAX_RATE
+from ..payout.convert import save_provider_payout_data, delete_payout_projection_data
 from ..product.convert import get_purchase_expires_at_data
 from ..subscription.convert import save_provider_subscription_data, delete_subscription_projection_data
 from ..transaction.convert import save_captured_transaction_data, save_refunded_transaction_data, delete_transaction_projection_data
@@ -306,39 +306,20 @@ def record_refund(event: PaymentEventData, refund: RefundContentData) -> Result[
 
 
 @Result.shield_exception()
-def save_payout_data(event: PaymentEventData, payout: PayoutContentData) -> Result[None, FatalError]:
-    repo = injector.get(PayoutInterface)
-    ids_ret = repo.get_ids(PayoutFilterOption(provider=event.provider.value, external_id=event.external_id), PayoutSortOption(), PayoutPageOption(limit=1))
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    ids = ids_ret.ok_value
-    payouts_ret = repo.bulk_get(ids)
-    if payouts_ret.is_err:
-        return Result.err(payouts_ret.err_value)
-
-    payouts = payouts_ret.ok_value
-    if len(payouts) > 0 and payouts[0].last_event_at > event.occurred_at:
-        log.info("event is older than applied", external_id=event.external_id, event_id=event.event_id)
-        return Result.ok(None)
-
-    data = PayoutData(
-        id=ids[0] if len(ids) > 0 else 0,
+def save_payout_data(event: PaymentEventData, payout: PayoutContentData) -> Result[None, CommandError]:
+    detail = PayoutDetail(
         external_id=event.external_id,
         provider=event.provider,
-        status=payout.status,
         currency=payout.currency,
         amount=payout.amount,
         arrives_at=payout.arrives_at,
-        last_event_at=event.occurred_at,
+        balance_external_ids=payout.balance_external_ids,
     )
-    save_ret = repo.bulk_save([data])
-    if save_ret.is_err:
-        return Result.err(save_ret.err_value)
+    payout_ret = save_provider_payout_data(payout.status, detail, event.occurred_at)
+    if payout_ret.is_err:
+        return Result.err(payout_ret.err_value)
 
-    new_ids = save_ret.ok_value
-    payout_id = ids[0] if len(ids) > 0 else new_ids[0]
-
+    payout_id = payout_ret.ok_value.id
     ledger_repo = injector.get(LedgerEntryInterface)
     entry_ids_ret = ledger_repo.get_ids(LedgerEntryFilterOption(external_ids=payout.balance_external_ids), LedgerEntrySortOption(), LedgerEntryPageOption())
     if entry_ids_ret.is_err:
@@ -486,13 +467,7 @@ def delete_payment_projection_data() -> Result[None, FatalError]:
     if ledger_ret.is_err:
         return Result.err(ledger_ret.err_value)
 
-    payout_repo = injector.get(PayoutInterface)
-    payout_ids_ret = payout_repo.get_ids(PayoutFilterOption(), PayoutSortOption(), PayoutPageOption())
-    if payout_ids_ret.is_err:
-        return Result.err(payout_ids_ret.err_value)
-
-    payout_ids = payout_ids_ret.ok_value
-    payout_ret = payout_repo.bulk_delete(payout_ids)
+    payout_ret = delete_payout_projection_data()
     if payout_ret.is_err:
         return Result.err(payout_ret.err_value)
 
