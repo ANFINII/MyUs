@@ -92,6 +92,7 @@ class UserNotificationIn(BaseModel):
     is_mention: bool
     is_like: bool
     is_views: bool
+    is_relation: bool
 
 
 class UserNotificationOut(BaseModel):
@@ -106,3 +107,4 @@ class UserNotificationOut(BaseModel):
     is_mention: bool
     is_like: bool
     is_views: bool
+    is_relation: bool

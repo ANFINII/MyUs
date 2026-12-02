@@ -270,6 +270,7 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             is_mention=True,
             is_like=True,
             is_views=True,
+            is_relation=True,
         ),
         user_plan=UserPlanData(
             plan=PlanName.FREE,

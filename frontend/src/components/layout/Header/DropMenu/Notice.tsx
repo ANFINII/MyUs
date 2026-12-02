@@ -138,9 +138,9 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
                       {t('noticeMenu.expire', { title })}
                     </div>
                   )}
-                  {typeName === NotificationType.Derive && (
-                    <div className={style.content} title={t('noticeMenu.derive', { nickname, title })}>
-                      {t('noticeMenu.derive', { nickname, title })}
+                  {typeName === NotificationType.Relation && (
+                    <div className={style.content} title={t('noticeMenu.relation', { nickname, title })}>
+                      {t('noticeMenu.relation', { nickname, title })}
                     </div>
                   )}
                 </div>

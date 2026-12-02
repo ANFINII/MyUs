@@ -120,19 +120,20 @@ class UserCustom(models.Model):
 
 class UserNotification(models.Model):
     """UserNotification"""
-    id         = models.BigAutoField(primary_key=True)
-    user       = models.OneToOneField(User, on_delete=models.CASCADE, related_name="notification")
-    is_video   = models.BooleanField(default=False)
-    is_audio   = models.BooleanField(default=False)
-    is_blog    = models.BooleanField(default=False)
-    is_comic   = models.BooleanField(default=False)
-    is_picture = models.BooleanField(default=False)
-    is_chat    = models.BooleanField(default=False)
-    is_follow  = models.BooleanField(default=True)
-    is_reply   = models.BooleanField(default=True)
-    is_mention = models.BooleanField(default=True)
-    is_like    = models.BooleanField(default=True)
-    is_views   = models.BooleanField(default=True)
+    id          = models.BigAutoField(primary_key=True)
+    user        = models.OneToOneField(User, on_delete=models.CASCADE, related_name="notification")
+    is_video    = models.BooleanField(default=False)
+    is_audio    = models.BooleanField(default=False)
+    is_blog     = models.BooleanField(default=False)
+    is_comic    = models.BooleanField(default=False)
+    is_picture  = models.BooleanField(default=False)
+    is_chat     = models.BooleanField(default=False)
+    is_follow   = models.BooleanField(default=True)
+    is_reply    = models.BooleanField(default=True)
+    is_mention  = models.BooleanField(default=True)
+    is_like     = models.BooleanField(default=True)
+    is_views    = models.BooleanField(default=True)
+    is_relation = models.BooleanField(default=True)
 
     class Meta:
         db_table = "user_notification"
