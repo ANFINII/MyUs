@@ -12,3 +12,4 @@ products/myus/compute
 products/myus/dns
 products/myus/mail
 products/myus/monitoring
+common/chatbot

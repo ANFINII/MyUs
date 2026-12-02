@@ -54,8 +54,9 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 | メール | **SES** | SMTP の設定のまま、接続先を SES の SMTP（`email-smtp.ap-northeast-1.amazonaws.com`）にしている。`django-ses` は使わない。今はサンドボックスで、一般の宛先に送るには本番利用の申請が要る。SPF・DKIM・DMARC・MAIL FROM は `mail` のスタックが Route 53 に作る。SES は送るだけなので、`myus.media` に届くメールは転送サービスの ImprovMX で運営用の Gmail に転送する（MX も `mail` のスタックが作る） |
 | シークレット | **SSM Parameter Store**（SecureString） | Stripe キー・JWT シークレットなど。EC2 の IAM ロールで読み取る。デプロイのときに `deploy.sh` が `/myus/prod/` を読んで `django.env` を作る |
 | デプロイ | **GitHub Actions** → **ECR** → EC2（SSM Run Command） | 認証は OIDC で行う（アクセスキーを使わない）。`.github/workflows/deploy.yml` が arm64 のイメージを buildx で作って ECR に push し、ライブラリの層は GitHub Actions のキャッシュで使い回す。SSM Run Command で `compute/deploy/` の `compose.yml`・`deploy.sh` を EC2 に送って実行し、`docker compose pull` と `up -d` で入れ替える。`deploy.sh` はあわせて systemd のタイマー `myus-notify-chat-expiring.timer` を入れ、毎日 9 時と 21 時に `docker compose run --rm notifier` を動かす。フロントは `frontend.yml` が main でビルドし、`assets/` は長くキャッシュし、それ以外は毎回確かめるようにして S3 に送り、キャッシュを消す |
-| 監視 | **CloudWatch**（Agent・Alarms）+ **AWS Budgets** | `prod/products/myus/monitoring` が、EC2 のステータスチェック・CPU クレジット・メモリとディスクの使用率（CloudWatch Agent が送る）、RDS の空き容量・CPU、API の CloudFront の 5xx の割合にアラームを付け、SNS からメールで通知する。CloudFront のメトリクスは us-east-1 にあるので、5xx のアラームと SNS のトピックは us-east-1 にも作る。予算（月 $60）の超過と費用の異常は、`prod/general/cost` がメールで通知する |
-| 監査と検知 | **CloudTrail**・**GuardDuty**・**IAM Access Analyzer** | `prod/general/audit` が作る。CloudTrail は全リージョンの管理イベントを S3 の `myus-prod-cloudtrail` に1年残す。GuardDuty は東京だけで動かし、S3 と RDS のログインも見る。重要度が中以上の検出は、監視の SNS からメールで届く。us-east-1 は SCP で GuardDuty を使えないので入れない。あわせて、新しいディスクの既定の暗号化と、EBS のスナップショットと S3 の公開の遮断を、アカウント全体にかける |
+| 監視 | **CloudWatch**（Agent・Alarms）+ **AWS Budgets** | `prod/products/myus/monitoring` が、EC2 のステータスチェック・CPU クレジット・メモリとディスクの使用率（CloudWatch Agent が送る）、RDS の空き容量・CPU、API の CloudFront の 5xx の割合にアラームを付け、SNS からメールで通知する。CloudFront のメトリクスは us-east-1 にあるので、5xx のアラームと SNS のトピックは us-east-1 にも作る。予算（月 $60）の超過と費用の異常は、`prod/general/cost` がメールと us-east-1 の SNS で通知する |
+| Slack への通知 | **Amazon Q Developer in chat applications**（旧 AWS Chatbot） | `prod/common/chatbot` が、監視と費用の SNS を Slack のチャンネルにつなぐ。通知はリソースと死活・料金・セキュリティの 3 種類で、それぞれにチャンネルの ID を決める。ID が同じものは 1 つの設定にまとめ、今はすべて 1 つのチャンネルに送っている。アプリのエラーは Sentry から BE と FE で別のチャンネルに直接送る。メールの通知もそのまま残す。ワークスペースとチャンネルの ID は `TF_VAR_slack` で渡す |
+| 監査と検知 | **CloudTrail**・**GuardDuty**・**IAM Access Analyzer** | `prod/general/audit` が作る。CloudTrail は全リージョンの管理イベントを S3 の `myus-prod-cloudtrail` に1年残す。GuardDuty は東京だけで動かし、S3 と RDS のログインも見る。重要度が中以上の検出は、監視のセキュリティの SNS からメールと Slack に届く。us-east-1 は SCP で GuardDuty を使えないので入れない。あわせて、新しいディスクの既定の暗号化と、EBS のスナップショットと S3 の公開の遮断を、アカウント全体にかける |
 
 ### HLS 変換・MP3 変換の分離
 
@@ -164,7 +165,7 @@ infra/
         ├── variables.tf      # 環境の共通パラメータの params
         ├── outputs.tf
         ├── stacks.txt        # plan・apply するスタックの順
-        ├── common/           # 環境の共通基盤。network・parameters・ecr・acm
+        ├── common/           # 環境の共通基盤。network・parameters・ecr・acm・chatbot
         ├── general/          # アカウント全体にかかるもの。cost・iam-role・audit
         └── products/
             └── myus/         # MyUs のリソース。media・frontend・database・compute・dns・mail・monitoring
@@ -196,6 +197,7 @@ infra/
 | 環境変数の値 | 入れ物（`prod/common/parameters` の `/myus/prod/<名前>`）だけを Terraform で `FIXME` の値で作り、本当の値は `aws ssm put-parameter --overwrite` で入れる。Git にも state にも残らない（`value_wo`）。DB のパスワードは `prod/products/myus/database` が作って `/myus/prod/MYSQL_PASSWORD` に入れる。DB の接続先・メディアのバケットなど Terraform で決まる値は `prod/products/myus/compute` が `/myus/prod/` に入れる |
 | SES の SMTP 用の IAM ユーザー | 手作業で作り、認証情報を SSM の `EMAIL_HOST_USER`・`EMAIL_HOST_PASSWORD` に入れる |
 | SES の本番利用申請・サービスクォータの引き上げ | AWS に申請する |
+| Slack のワークスペースの認可 | AWS のコンソールの Amazon Q Developer in chat applications で、Slack のワークスペースを一度だけ認可する。チャンネルとのつなぎ方は `prod/common/chatbot` で管理する |
 | ドメインの購入 | 手作業で行う（DNS レコードはコードで管理する） |
 | DB・S3 のデータ | バックアップで守る（RDS の自動バックアップ、S3 のバージョニング） |
 
@@ -216,6 +218,7 @@ flowchart LR
         parameters[2. parameters<br/>SSM の入れ物]
         ecr[3. ecr<br/>myus-backend]
         acm[4. acm<br/>CloudFront の証明書<br/>myus.media・*.myus.media]
+        chatbot[15. chatbot<br/>Slack のチャンネル]
     end
     subgraph general[general]
         cost[5. cost<br/>Budgets・異常検知]
@@ -245,9 +248,11 @@ flowchart LR
     compute --> dns
     database --> monitoring
     compute --> monitoring
+    cost --> chatbot
+    monitoring --> chatbot
 ```
 
-`ecr`・`cost`・`iam-role`・`audit`・`mail` はほかのスタックの outputs を読まない。`iam-role` のデプロイ用のロールは、ECR のリポジトリ・EC2・フロントのバケットを名前の `myus-backend`・`myus-api-prod`・`myus-prod-frontend` で指している。
+`ecr`・`cost`・`iam-role`・`audit`・`mail` はほかのスタックの outputs を読まない。`chatbot` は監視と費用の SNS を読むので、`common` にあるが最後に apply する。`iam-role` のデプロイ用のロールは、ECR のリポジトリ・EC2・フロントのバケットを名前の `myus-backend`・`myus-api-prod`・`myus-prod-frontend` で指している。
 
 ### リクエストの流れ
 
@@ -341,7 +346,7 @@ sequenceDiagram
 
 ### 監視の流れ
 
-CloudFront のメトリクスは us-east-1 にしか無く、アラームの通知先は同じリージョンの SNS でないといけないので、SNS のトピックを東京と us-east-1 の 2 つ作っている。どちらも同じメールアドレスに送る。
+CloudFront のメトリクスは us-east-1 にしか無く、アラームの通知先は同じリージョンの SNS でないといけないので、アラームの SNS のトピックを東京と us-east-1 の 2 つ作っている。GuardDuty の検出は別のセキュリティの SNS に送る。どの SNS も同じメールアドレスに送り、Amazon Q Developer in chat applications で Slack のチャンネルにも流す。
 
 ```mermaid
 flowchart LR
@@ -353,22 +358,46 @@ flowchart LR
         SNS[SNS<br/>myus-prod-alarm]
         GD[GuardDuty<br/>general/audit]
         EB[EventBridge<br/>重要度が中以上]
+        SNS_SEC[SNS<br/>myus-prod-security]
     end
     subgraph virginia[us-east-1]
         CF[CloudFront API<br/>5xx の割合]
         Alarm_US[CloudWatch Alarms]
         SNS_US[SNS<br/>myus-prod-alarm]
+        Budgets[AWS Budgets・異常検知<br/>general/cost]
+        SNS_COST[SNS<br/>myus-prod-cost]
     end
-    Budgets[AWS Budgets・異常検知<br/>general/cost]
+    Chatbot[Amazon Q Developer<br/>in chat applications<br/>common/chatbot]
     Mail[メール]
+    subgraph slack[Slack]
+        Resource[リソースと死活]
+        Cost[料金]
+        Security[セキュリティ]
+        AppBE[BE のエラー]
+        AppFE[FE のエラー]
+    end
+    Sentry[Sentry<br/>BE・FE]
 
     EC2 --> Alarm
     Agent --> Alarm
     RDS --> Alarm
-    Alarm -->|鳴ったとき・戻ったとき| SNS --> Mail
-    GD -->|検出| EB --> SNS
-    CF --> Alarm_US -->|鳴ったとき・戻ったとき| SNS_US --> Mail
+    Alarm -->|鳴ったとき・戻ったとき| SNS
+    CF --> Alarm_US -->|鳴ったとき・戻ったとき| SNS_US
+    GD -->|検出| EB --> SNS_SEC
+    Budgets --> SNS_COST
     Budgets --> Mail
+    SNS --> Mail
+    SNS_US --> Mail
+    SNS_SEC --> Mail
+    SNS --> Chatbot
+    SNS_US --> Chatbot
+    SNS_SEC --> Chatbot
+    SNS_COST --> Chatbot
+    Chatbot --> Resource
+    Chatbot --> Cost
+    Chatbot --> Security
+    Sentry --> AppBE
+    Sentry --> AppFE
 ```
 
 ---

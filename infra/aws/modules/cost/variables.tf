@@ -8,6 +8,11 @@ variable "emails" {
   type        = list(string)
 }
 
+variable "sns_topic_arns" {
+  description = "予算の超過と異常を通知する SNS トピックの ARN"
+  type        = list(string)
+}
+
 variable "monthly_limit_dollar" {
   description = "月次の予算 (ドル)"
   type        = number

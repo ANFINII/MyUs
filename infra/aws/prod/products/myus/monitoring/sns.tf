@@ -25,39 +25,23 @@ resource "aws_sns_topic_subscription" "alarm_us_east_1" {
   endpoint  = var.emails_for_alarm[count.index]
 }
 
-data "aws_caller_identity" "current" {}
+resource "aws_sns_topic" "security" {
+  name = "${local.name}-security"
+}
 
-data "aws_iam_policy_document" "alarm" {
-  statement {
-    sid = "AccountOwner"
-    actions = [
-      "SNS:GetTopicAttributes",
-      "SNS:SetTopicAttributes",
-      "SNS:AddPermission",
-      "SNS:RemovePermission",
-      "SNS:DeleteTopic",
-      "SNS:Subscribe",
-      "SNS:ListSubscriptionsByTopic",
-      "SNS:Publish",
-    ]
-    resources = [aws_sns_topic.alarm.arn]
+resource "aws_sns_topic_subscription" "security" {
+  count = nonsensitive(length(var.emails_for_alarm))
 
-    principals {
-      type        = "AWS"
-      identifiers = ["*"]
-    }
+  topic_arn = aws_sns_topic.security.arn
+  protocol  = "email"
+  endpoint  = var.emails_for_alarm[count.index]
+}
 
-    condition {
-      test     = "StringEquals"
-      variable = "AWS:SourceOwner"
-      values   = [data.aws_caller_identity.current.account_id]
-    }
-  }
-
+data "aws_iam_policy_document" "security" {
   statement {
     sid       = "GuardDutyFindings"
     actions   = ["SNS:Publish"]
-    resources = [aws_sns_topic.alarm.arn]
+    resources = [aws_sns_topic.security.arn]
 
     principals {
       type        = "Service"
@@ -72,7 +56,7 @@ data "aws_iam_policy_document" "alarm" {
   }
 }
 
-resource "aws_sns_topic_policy" "alarm" {
-  arn    = aws_sns_topic.alarm.arn
-  policy = data.aws_iam_policy_document.alarm.json
+resource "aws_sns_topic_policy" "security" {
+  arn    = aws_sns_topic.security.arn
+  policy = data.aws_iam_policy_document.security.json
 }

@@ -269,7 +269,7 @@ flowchart LR
 
 - 環境は `prod` の 1 つで始める。`stg` は必要になってから足す
 - スタックの state は `infra/aws/prod/{general,common,products/myus}/<名前>/` に分ける
-- 通知は今はメールで送る。運用の通知は、あとで Slack にまとめる。予算・費用の異常・監視のアラームを SNS に送り、Amazon Q Developer in chat applications で Slack に流す。旧名は AWS Chatbot
+- 通知はメールと Slack に送る。予算・費用の異常・監視のアラームを SNS に送り、Amazon Q Developer in chat applications で Slack に流す。旧名は AWS Chatbot
 - NAT Gateway を使わない。EC2 は外から入る経路のない app サブネットに置き、CloudFront の VPC オリジンでつなぐ。外へは fck-nat の NAT インスタンスで出る。RDS は VPC の外に出られない datastore サブネットに置く
 
 ### AWS アカウントの今の形
@@ -285,6 +285,13 @@ flowchart LR
 - GitHub に `AWS_ACCOUNT_ID` と `TF_VAR_EMAILS_FOR_COST`・`TF_VAR_EMAILS_FOR_ALARM` を入れ、すべてのスタックを apply した。監視の SNS の確認のメールも、東京と us-east-1 の両方で開いた
 - SSM の `/myus/prod/` に、すべてのパラメータの本当の値を入れた。メールは SES の SMTP 用の IAM ユーザー `ses-smtp-myus-prod` を手で作り、その認証情報を入れた。このユーザーに許しているのは `myus.media` から送ることだけ。Stripe はテスト環境の値で、webhook の送り先は `https://api.myus.media/api/payment/webhook`
 - パラメータの値を変えるときは `aws ssm put-parameter --profile myus-prod --type SecureString --overwrite --name /myus/prod/<名前> --value '...'` で入れ、デプロイし直す
+
+### Slack の通知の手作業
+
+- Slack のチャンネルを作る。リソースと死活・料金・セキュリティは同じチャンネルでもよい
+- AWS のコンソールの Amazon Q Developer in chat applications で、Slack のワークスペースを認可する
+- GitHub の secrets に `TF_VAR_SLACK` を入れる。値は `{"workspace_id":"T…","channel_ids":{"resource":"C…","cost":"C…","security":"C…"}}` の形
+- プライベートのチャンネルにするときは、チャンネルで `/invite @Amazon Q` を打って招待する
 
 ### ドメインとメールの手作業
 
