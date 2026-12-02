@@ -412,9 +412,9 @@
     "reply": "{{nickname}} replied: {{text}}",
     "mention": "{{nickname}} mentioned you: {{text}}",
     "views": "{{title}} reached {{count}} views",
+    "relation": "A new derivative work of {{title}} {{childTitle}}",
     "extend": "You can now join {{title}} for longer",
-    "expire": "Your access to {{title}} ends within 3 days",
-    "derive": "{{nickname}} chose your work as an original for {{title}}"
+    "expire": "Your access to {{title}} ends within 3 days"
   },
   "searchTag": {
     "done": "Done",

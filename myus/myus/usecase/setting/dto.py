@@ -48,3 +48,4 @@ class UserNotificationDTO:
     is_mention: bool
     is_like: bool
     is_views: bool
+    is_relation: bool

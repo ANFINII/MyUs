@@ -5,10 +5,12 @@ from myus.domain.payment.product.interface import ProductInterface
 from myus.domain.payment.purchase.interface import FilterOption as PurchaseFilterOption, PageOption as PurchasePageOption, PurchaseInterface, SortOption as PurchaseSortOption
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.media import MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.payment import ProductType
 from .convert import create_notification_data, get_notification_data, get_notification_user_map_data, get_user_enabled_types_data, CHAT_EXPIRE_NOTICE_DAYS
 from .dto import NotificationItemDTO, NotificationDTO
+from ..media.metadata.relation.convert import get_parent_titles_data
 
 
 @Result.shield_exception()
@@ -44,10 +46,26 @@ def get_notification(user_id: int) -> Result[NotificationDTO, FatalError]:
 
     user_map = user_map_ret.ok_value
 
+    parent_titles: dict[int, str] = {}
+    for media_type in MediaType:
+        relations = [o for o in objs if o.type_no == NotificationTypeNo.RELATION and o.object_type == media_type.value]
+        if len(relations) == 0:
+            continue
+
+        titles_ret = get_parent_titles_data(user_id, media_type, [o.object_id for o in relations])
+        if titles_ret.is_err:
+            return Result.err(titles_ret.err_value)
+
+        titles = titles_ret.ok_value
+        parent_titles.update({o.id: titles[o.object_id] for o in relations if o.object_id in titles})
+
     items: list[NotificationItemDTO] = []
     for o in objs:
         sender = user_map.get(o.sender_id)
         if sender is None or o.content is None:
+            continue
+
+        if o.type_no == NotificationTypeNo.RELATION and o.id not in parent_titles:
             continue
 
         item = NotificationItemDTO(
@@ -63,7 +81,8 @@ def get_notification(user_id: int) -> Result[NotificationDTO, FatalError]:
                 media_type=o.content.media_type,
                 media_ulid=o.content.media_ulid,
                 thread_ulid=o.content.thread_ulid,
-                title=o.content.title,
+                title=parent_titles.get(o.id, o.content.title),
+                child_title=o.content.title if o.id in parent_titles else "",
                 text=o.content.text,
                 view_count=o.content.view_count,
             ),

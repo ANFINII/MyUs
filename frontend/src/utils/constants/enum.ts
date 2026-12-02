@@ -274,7 +274,7 @@ export enum NotificationType {
   Reply = 'Reply',
   Views = 'Views',
   Extend = 'Extend',
-  Derive = 'Derive',
+  Relation = 'Relation',
   Mention = 'Mention',
   Expire = 'Expire',
 }

@@ -209,6 +209,7 @@ def update_notification(user_id: int, input: UserNotificationDTO) -> Result[None
         is_mention=input.is_mention,
         is_like=input.is_like,
         is_views=input.is_views,
+        is_relation=input.is_relation,
     )
 
     save_data = replace(data, notification=notification)

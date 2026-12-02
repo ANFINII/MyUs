@@ -88,6 +88,7 @@ export interface UserNotificationIn {
   isMention: boolean
   isLike: boolean
   isViews: boolean
+  isRelation: boolean
 }
 
 export type UserNotificationOut = UserNotificationIn

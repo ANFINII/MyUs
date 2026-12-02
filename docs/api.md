@@ -75,7 +75,7 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | `FollowOut` | あり | followerCount・isFollow |
 | `NotificationIn` | あり | ulid |
 | `NotificationUserOut` | あり | ulid・avatar・nickname |
-| `NotificationContentOut` | あり | id・ulid・mediaType・mediaUlid・threadUlid・title・text・viewCount |
+| `NotificationContentOut` | あり | id・ulid・mediaType・mediaUlid・threadUlid・title・childTitle・text・viewCount |
 | `NotificationItemOut` | あり | ulid・objectType・typeNo・typeName・isConfirmed・sender・receiver・contentObject |
 | `NotificationOut` | あり | count・items |
 
@@ -246,8 +246,8 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | `UserCustomIn` | あり | barColor・playerColor・isAdShown |
 | `UserCustomAiIn` | あり | provider・apiKey |
 | `UserCustomOut` | あり | plan・barColor・playerColor・isAdShown・aiProvider・aiKeySuffix |
-| `UserNotificationIn` | あり | isVideo・isAudio・isBlog・isComic・isPicture・isChat・isFollow・isReply・isMention・isLike・isViews |
-| `UserNotificationOut` | あり | isVideo・isAudio・isBlog・isComic・isPicture・isChat・isFollow・isReply・isMention・isLike・isViews |
+| `UserNotificationIn` | あり | isVideo・isAudio・isBlog・isComic・isPicture・isChat・isFollow・isReply・isMention・isLike・isViews・isRelation |
+| `UserNotificationOut` | あり | isVideo・isAudio・isBlog・isComic・isPicture・isChat・isFollow・isReply・isMention・isLike・isViews・isRelation |
 
 ## SettingMypageAPI
 

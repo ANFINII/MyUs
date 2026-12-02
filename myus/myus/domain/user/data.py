@@ -80,6 +80,7 @@ class UserNotificationData:
     is_mention: bool
     is_like: bool
     is_views: bool
+    is_relation: bool
 
 
 @dataclass(frozen=True, slots=True)
