@@ -119,6 +119,7 @@
     "chatNotPurchased": "You need to buy this chat to join",
     "membershipPlanRequired": "You need the Premium plan or higher to open a membership",
     "membershipPriceRange": "Set the monthly price between 300 and 10,000",
+    "limitedNotOpen": "Open a membership to make posts members-only",
     "membershipNotFound": "This channel does not have a membership",
     "membershipClosed": "This channel is not accepting new members",
     "joinSelf": "You cannot become a member of your own channel",

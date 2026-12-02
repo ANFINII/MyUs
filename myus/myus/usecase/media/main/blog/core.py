@@ -30,7 +30,7 @@ from ...interaction.comment.convert import get_comments_data
 from ...metadata.category.convert import get_category_data
 from ....channel.core import get_channel_data
 from ....notification.convert import create_notification_data, create_publish_notification_data
-from ....payment.membership.convert import get_channel_member_data
+from ....payment.membership.convert import get_channel_member_data, check_limited_data
 from ....payment.product.convert import get_product_data, get_purchase_ids_data, get_product_purchase_ids_data
 from ....payment.seller.convert import get_seller_currency_data
 from ....payment.subscription.convert import get_high_price_data
@@ -57,6 +57,11 @@ def create_blog(user_id: int, input: BlogCreateDTO, image: UploadedFile) -> Resu
     if channel.owner.id != user_id:
         log.warning("owner mismatch", channel_ulid=channel.ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.createFailed"))
+
+    if input.is_limited:
+        limited_ret = check_limited_data(user_id, channel)
+        if limited_ret.is_err:
+            return Result.err(limited_ret.err_value)
 
     price: MoneyData | None = None
     if len(input.paid_text) > 0:
@@ -322,6 +327,11 @@ def update_blog(user_id: int, ulid: str, input: BlogUpdateDTO, image: UploadedFi
     if owner_id != user_id:
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
+
+    if input.is_limited and not obj.is_limited:
+        limited_ret = check_limited_data(user_id, obj.channel)
+        if limited_ret.is_err:
+            return Result.err(limited_ret.err_value)
 
     published_at_ret = update_published_at(obj.published_at, input.published_at, timezone.localtime())
     if published_at_ret.is_err:

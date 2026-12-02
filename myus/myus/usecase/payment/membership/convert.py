@@ -1,15 +1,17 @@
 from datetime import datetime, timezone
 from myus.domain.channel.data import ChannelData
 from myus.domain.media.chat.data import ChatData
-from myus.domain.payment.plan import PLAN_MAP
+from myus.domain.payment.plan import PLAN_MAP, get_plan
 from myus.domain.payment.provider.data import CancelResult
 from myus.domain.payment.subscription.data import SubscriptionData
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
 from myus.injectors.container import injector
-from myus.utils.common.result import FatalError, FindError, Result
+from myus.utils.common.logger import log
+from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, Result
 from myus.utils.enum.payment import ProductType, SubscriptionStatus
 from ..product.convert import get_product_data, get_purchase_ids_data
 from ..subscription.convert import cancel_subscription_data
+from ...user.core import get_user_data
 
 
 @Result.shield_exception()
@@ -79,6 +81,30 @@ def get_channel_member_data(channel: ChannelData, user_id: int | None) -> Result
 
     subscription = subscription_ret.ok_value
     return Result.ok(subscription is not None)
+
+
+@Result.shield_exception()
+def check_limited_data(user_id: int, channel: ChannelData) -> Result[None, AccessError]:
+    user_ret = get_user_data(user_id=user_id)
+    if user_ret.is_err:
+        return Result.err(user_ret.err_value)
+
+    user = user_ret.ok_value
+    plan = get_plan(user.user_plan.plan) if user is not None else None
+    if plan is None or not plan.is_membership:
+        log.info("plan required", user_id=user_id)
+        return Result.err(ForbiddenError("error.membershipPlanRequired"))
+
+    product_ret = get_product_data(ProductType.MEMBERSHIP, channel.id)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    product = product_ret.ok_value
+    if product is None:
+        log.info("membership not open", channel_ulid=channel.ulid)
+        return Result.err(ForbiddenError("error.limitedNotOpen"))
+
+    return Result.ok(None)
 
 
 @Result.shield_exception()
