@@ -8,7 +8,6 @@ import { useApiError } from 'components/hooks/useApiError'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
-import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import Alert from 'components/parts/Alert'
 import Button from 'components/parts/Button'
@@ -16,7 +15,6 @@ import Input from 'components/parts/Input'
 import Textarea from 'components/parts/Input/Textarea'
 import VStack from 'components/parts/Stack/Vertical'
 import AvatarInput from 'components/widgets/AvatarInput'
-import Unauthorized from 'components/widgets/Status/Unauthorized'
 import style from '../../../Setting.module.scss'
 
 const initChannel: ChannelIn = {
@@ -27,7 +25,6 @@ const initChannel: ChannelIn = {
 export default function ChannelCreate(): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
-  const { user } = useUser()
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const { message, handleError } = useApiError()
@@ -62,8 +59,6 @@ export default function ChannelCreate(): React.JSX.Element {
     }
     handleBack()
   }
-
-  if (!user.isActive) return <Unauthorized />
 
   return (
     <Main metaTitle={t('setting.channelCreate.title')} size="s" isFooter>
