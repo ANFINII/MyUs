@@ -251,6 +251,16 @@ def get_hires_url(user_id: int, ulid: str) -> Result[str, AccessError]:
         log.info("hires not found", ulid=ulid)
         return Result.err(NotFoundError("error.hiresNotFound"))
 
+    if obj.is_limited:
+        member_ret = get_channel_member_data(obj.channel, user_id)
+        if member_ret.is_err:
+            return Result.err(member_ret.err_value)
+
+        is_member = member_ret.ok_value
+        if not is_member:
+            log.warning("not member", ulid=ulid, user_id=user_id)
+            return Result.err(ForbiddenError("error.membersOnly"))
+
     if user_id != obj.channel.owner.id:
         purchase_ids_ret = get_product_purchase_ids_data(ProductType.HIRES, [obj.id], user_id)
         if purchase_ids_ret.is_err:
