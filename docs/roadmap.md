@@ -288,7 +288,7 @@ flowchart LR
 
 ### Slack の通知の手作業
 
-- Slack にリソースと死活・料金・セキュリティ・アプリのエラーの 4 つのチャンネルを作る
+- Slack のチャンネルを作る。リソースと死活・料金・セキュリティは同じチャンネルでもよい
 - AWS のコンソールの Amazon Q Developer in chat applications で、Slack のワークスペースを認可する
 - GitHub の secrets に `TF_VAR_SLACK` を入れる。値は `{"workspace_id":"T…","channel_ids":{"resource":"C…","cost":"C…","security":"C…"}}` の形
 - プライベートのチャンネルにするときは、チャンネルで `/invite @Amazon Q` を打って招待する
