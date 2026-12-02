@@ -753,7 +753,7 @@ flowchart TB
 #### メンバーシップ
 - 月額でチャンネルを応援する仕組み。チャンネルごとに1つで、段は1つだけ。月額は `Product` に種類 `Membership`、売る物の ID をチャンネルの id にして持つ
 - 開けるのは `Plan.is_membership` が真のプランで、口座の登録が済んでいるチャンネルの持ち主だけ。足りなければ `error.membershipPlanRequired`
-- 月額は 100〜10,000。範囲の外は `error.membershipPriceRange`。通貨の決め方は有料コンテンツと同じ。月額を変えると、これから入る人の月額だけが変わる
+- 月額は 500〜10,000。範囲の外は `error.membershipPriceRange`。通貨の決め方は有料コンテンツと同じ。月額を変えると、これから入る人の月額だけが変わる
 - 設定は `POST /payment/membership`・`save_membership`、状態は `GET /payment/membership`・`get_membership` で読む。月額と、持ち主のプランが下がって新しい加入を止めているか `is_closed`、見ている人が加入中か・解約予定か・期間の終わりを返す
 - 加入は `POST /payment/membership/checkout`・`create_membership_checkout`。自分のチャンネルでなく、持ち主のプランで開けて、まだ加入しておらず、持ち主の口座が使えるときだけ決済の画面を作る。月ごとの Price は Stripe の checkout の中で作る。有料コンテンツと同じ destination charge で、MyUs は月額の 15% `PLATFORM_FEE_RATE` を取る。決済が終わるとユーザーページに戻る
 - 毎月の支払 `invoice.paid` では、売上 `Sale` に加えて、投稿者への送金を `Transfer` で記録する。送金は `PaymentPaidContentData.transfer_balances` で受け取る
@@ -762,6 +762,7 @@ flowchart TB
 - メンバーでない人にも、一覧と詳細でタイトル・説明・サムネイルは出す。隠すのは中身で、動画の `video`・`convert`、オーディオの `audio`・`lyric`、ブログの `richtext`・`paid_text`、漫画の `pages`、画像の `images`、チャットの `messages`
 - 一覧では、見ている人によらず中身を空にする。中身を出すのは詳細だけで、持ち主の管理画面の一覧と詳細は `is_owner` で中身を出す
 - メンバー限定のチャットは、`get_chat_joinable_data` でメンバーでない人の投稿・スレッドの読み込み・AI への質問を断る
+- メンバー限定で有料のものは、メンバーにだけ売る。購入の `create_product_checkout` はメンバーでない人を `error.membersOnly` で断り、画面もメンバーでない人に購入ボタンを出さない。ハイレゾ音源のダウンロードの `get_hires_url` も、メンバー限定ならメンバーか確かめる
 - 持ち主のプランが下がって開けなくなると、新しく加入できなくなる `error.membershipClosed`。今のメンバーは、自分で解約するまで続く
 - 解約は `POST /payment/membership/cancel`・`cancel_membership`。料金プランと同じく期間の終わりの解約を予約する。解約の本体は料金プランの解約と同じ `cancel_subscription_data`
 - やめるのは `DELETE /payment/membership`・`delete_membership`。一度でも加入した人がいれば、やめられない `error.membershipHasMembers`。商品を消すと、`Subscription` を作り直すときに売る人が分からなくなるため
