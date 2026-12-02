@@ -1,0 +1,88 @@
+{
+  "$defs": {
+    "Currency": {
+      "enum": [
+        "JPY",
+        "USD",
+        "EUR",
+        "GBP",
+        "CNY",
+        "KRW"
+      ],
+      "title": "Currency",
+      "type": "string"
+    },
+    "PaymentProvider": {
+      "enum": [
+        "Stripe"
+      ],
+      "title": "PaymentProvider",
+      "type": "string"
+    },
+    "PayoutDetail": {
+      "properties": {
+        "amount": {
+          "title": "Amount",
+          "type": "integer"
+        },
+        "arrives_at": {
+          "format": "date-time",
+          "title": "Arrives At",
+          "type": "string"
+        },
+        "balance_external_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Balance External Ids",
+          "type": "array"
+        },
+        "currency": {
+          "$ref": "#/$defs/Currency"
+        },
+        "external_id": {
+          "title": "External Id",
+          "type": "string"
+        },
+        "provider": {
+          "$ref": "#/$defs/PaymentProvider"
+        }
+      },
+      "required": [
+        "external_id",
+        "provider",
+        "currency",
+        "amount",
+        "arrives_at",
+        "balance_external_ids"
+      ],
+      "title": "PayoutDetail",
+      "type": "object"
+    },
+    "PayoutStatus": {
+      "enum": [
+        "Pending",
+        "InTransit",
+        "Paid",
+        "Failed",
+        "Canceled"
+      ],
+      "title": "PayoutStatus",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "detail": {
+      "$ref": "#/$defs/PayoutDetail"
+    },
+    "status": {
+      "$ref": "#/$defs/PayoutStatus"
+    }
+  },
+  "required": [
+    "status",
+    "detail"
+  ],
+  "title": "PayoutOpened",
+  "type": "object"
+}

@@ -1,5 +1,6 @@
 from typing import assert_never
 from django.core.management.base import BaseCommand
+from myus.usecase.payment.payout.core import reproject_payouts
 from myus.usecase.payment.subscription.core import reproject_subscriptions
 from myus.usecase.payment.transaction.core import reproject_transactions
 from myus.utils.common.logger import log
@@ -24,6 +25,8 @@ class Command(BaseCommand):
                 ret = reproject_subscriptions()
             case ProjectorName.TRANSACTION:
                 ret = reproject_transactions()
+            case ProjectorName.PAYOUT:
+                ret = reproject_payouts()
             case _:
                 assert_never(projector)
 
