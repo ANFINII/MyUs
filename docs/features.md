@@ -11,7 +11,7 @@ MyUs の全機能をまとめる
 | Basic | Basic | 550円 | Chat の AI 連携、メディアをまとめる機能 |
 | Standard | Standard | 1,100円 | 広告の非表示、有料コンテンツの販売 |
 | Premium | Premium | 1,650円 | アナリティクス、メンバーシップ、高額コンテンツの販売 |
-| Ultimate | Ultimate | 3,300円 | 手厚いサポート、メディア詳細に出す個別広告が4つ |
+| Ultimate | Ultimate | ASK | 手厚いサポート、メディア詳細に出す個別広告が4つ |
 
 ## 一覧
 
