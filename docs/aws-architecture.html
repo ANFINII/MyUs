@@ -330,7 +330,7 @@ section { scroll-margin-top: 16px; }
 <rect x="656" y="262" width="168" height="28" rx="6" class="tile"/><text class="cs" x="740" y="280" text-anchor="middle">BE のエラー</text>
 <rect x="656" y="308" width="168" height="28" rx="6" class="tile"/><text class="cs" x="740" y="326" text-anchor="middle">FE のエラー</text>
 </svg></div>
-    <figcaption><ul class="notes"><li>CloudWatch のアラームは、EC2 のステータス・CPU クレジット・メモリ・ディスク、RDS の空き容量・CPU、API の CloudFront の 5xx を見る</li><li>CloudFront のメトリクスは us-east-1 にしかないので、アラームの SNS は 2 つある</li><li>GuardDuty の重要度が中以上の検出は、EventBridge からセキュリティの SNS に送る</li><li>予算と費用の異常は、Budgets からメールにも直接届く</li><li>リソースと死活・料金・セキュリティは、今は 1 つのチャンネルにまとめている。チャンネルの ID を変えれば分けられる</li><li>アプリのエラーは Sentry から、BE と FE で別のチャンネルに直接届く</li></ul></figcaption>
+    <figcaption><ul class="notes"><li>CloudWatch のアラームは、EC2 のステータス・CPU クレジット・メモリ・ディスク、RDS の空き容量・CPU、API の CloudFront の 5xx を見る</li><li>CloudFront のメトリクスは us-east-1 にしかないので、アラームの SNS は 2 つある</li><li>GuardDuty の重要度が中以上の検出は、EventBridge からセキュリティの SNS に送る</li><li>予算と費用の異常は、Budgets からメールにも直接届く</li><li>リソースと死活・セキュリティは同じチャンネルに、料金は別のチャンネルに届く。チャンネルの ID を変えれば分け方を変えられる</li><li>アプリのエラーは Sentry から、BE と FE で別のチャンネルに直接届く</li></ul></figcaption>
   </figure>
 </section>
 
