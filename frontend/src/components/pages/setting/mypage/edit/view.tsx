@@ -1,11 +1,17 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useQueryClient } from '@tanstack/react-query'
+import { queryKeys } from 'lib/query/keys'
 import { putChannel } from 'api/internal/channel'
+import { deletePaymentMembership, postPaymentMembership } from 'api/internal/payment'
 import { putSettingMypage } from 'api/internal/setting'
 import { ChannelIn, ChannelOut } from 'api/schema/channel'
+import { PaymentMembershipOut, PaymentSellerOut } from 'api/schema/payment'
 import { UserMypageIn, UserMypageOut } from 'api/schema/setting'
 import { FetchError } from 'utils/constants/enum'
 import { previewUrl } from 'utils/functions/file'
+import { priceAmount, priceText } from 'utils/functions/price'
+import { hasPlanFeature } from 'utils/functions/user'
 import { useApiError } from 'components/hooks/useApiError'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
@@ -18,21 +24,37 @@ import Input from 'components/parts/Input'
 import InputImage from 'components/parts/Input/Image'
 import SelectBox from 'components/parts/Input/SelectBox'
 import Textarea from 'components/parts/Input/Textarea'
+import ToggleCard from 'components/parts/Input/ToggleCard'
 import HStack from 'components/parts/Stack/Horizontal'
+import VStack from 'components/parts/Stack/Vertical'
 import Table from 'components/parts/Table'
 import TableRow from 'components/parts/Table/Row'
 import AvatarInput from 'components/widgets/AvatarInput'
+import PlanHint from 'components/widgets/PlanHint'
 import style from '../../Setting.module.scss'
 
 interface Props {
   channels: ChannelOut[]
   mypage: UserMypageOut
+  seller: PaymentSellerOut
+  memberships: PaymentMembershipOut[]
+}
+
+interface MembershipValue {
+  isOpen: boolean
+  text: string
+}
+
+const toMembershipValue = (membership?: PaymentMembershipOut): MembershipValue => {
+  const price = membership?.price
+  return { isOpen: price !== undefined, text: price ? priceText(price.amount, price.currency) : '' }
 }
 
 export default function SettingMypageEdit(props: Props): React.JSX.Element {
-  const { channels, mypage } = props
+  const { channels, mypage, seller, memberships } = props
 
   const router = useRouter()
+  const queryClient = useQueryClient()
   const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
   const { message, handleError } = useApiError()
@@ -43,8 +65,12 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
   const [avatarPreviews, setAvatarPreviews] = useState<Record<string, string>>({})
   const [mypageValues, setMypageValues] = useState<UserMypageOut>(mypage)
   const [channelValues, setChannelValues] = useState<Record<string, ChannelOut>>(Object.fromEntries(channels.map((c) => [c.ulid, c])))
+  const [membershipValues, setMembershipValues] = useState<Record<string, MembershipValue>>(Object.fromEntries(channels.map((c, i) => [c.ulid, toMembershipValue(memberships[i])])))
 
   const channel = channelValues[channelUlid]!
+  const membership = membershipValues[channelUlid]!
+  const currency = memberships[channels.findIndex((c) => c.ulid === channelUlid)]?.price?.currency ?? seller.currency
+  const isMembershipPlan = hasPlanFeature(mypage.plan, 'membership')
   const bannerUrl = bannerPreview ?? mypage.banner
   const avatarUrl = avatarPreviews[channelUlid] ?? channel.avatar
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
@@ -73,6 +99,9 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
     setChannelValues({ ...channelValues, [channelUlid]: { ...channel, [e.target.name]: e.target.value } })
   }
 
+  const handleMembershipOpen = () => setMembershipValues({ ...membershipValues, [channelUlid]: { ...membership, isOpen: !membership.isOpen } })
+  const handleMembershipPrice = (e: ChangeEvent<HTMLInputElement>) => setMembershipValues({ ...membershipValues, [channelUlid]: { ...membership, text: e.target.value } })
+
   const handleSubmit = async () => {
     handleLoading(true)
     const request: UserMypageIn = { ...mypageValues, bannerFile }
@@ -98,6 +127,27 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
     const channelRet = channelRets.find((ret) => ret.isErr())
     if (channelRet?.isErr()) {
       const message = channelRet.error.message
+      handleError(FetchError.Put, message)
+      handleLoading(false)
+      return
+    }
+
+    const changedMemberships = channels.filter((c, i) => {
+      const values = membershipValues[c.ulid]!
+      const initial = toMembershipValue(memberships[i])
+      return values.isOpen !== initial.isOpen || (values.isOpen && values.text !== initial.text)
+    })
+    const membershipRets = await Promise.all(
+      changedMemberships.map((c) => {
+        const { isOpen, text } = membershipValues[c.ulid]!
+        const channelCurrency = memberships[channels.indexOf(c)]?.price?.currency ?? seller.currency
+        return isOpen ? postPaymentMembership({ channelUlid: c.ulid, price: priceAmount(text, channelCurrency) }) : deletePaymentMembership({ channelUlid: c.ulid })
+      }),
+    )
+    await Promise.all(changedMemberships.map((c) => queryClient.invalidateQueries({ queryKey: queryKeys.paymentMembership(c.ulid) })))
+    const membershipRet = membershipRets.find((ret) => ret.isErr())
+    if (membershipRet?.isErr()) {
+      const message = membershipRet.error.message
       handleError(FetchError.Put, message)
       handleLoading(false)
       return
@@ -165,6 +215,18 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
         </TableRow>
         <TableRow label={t('setting.mypage.description')}>
           <Textarea name="description" defaultValue={channel.description} onChange={handleChannelText} />
+        </TableRow>
+        <TableRow label={t('setting.mypage.membership')}>
+          <VStack gap="8">
+            <ToggleCard label={t('setting.mypage.membershipOpen')} isActive={membership.isOpen} disable={!isMembershipPlan} onClick={isMembershipPlan ? handleMembershipOpen : undefined} />
+            {!isMembershipPlan && <PlanHint text={t('setting.mypage.membershipPlanHint')} />}
+            {membership.isOpen && (
+              <>
+                <Input label={t('setting.mypage.membershipPriceLabel', { currency })} type="number" name="price" value={membership.text} disabled={!isMembershipPlan} onChange={handleMembershipPrice} />
+                <span>{t('setting.mypage.membershipHint')}</span>
+              </>
+            )}
+          </VStack>
         </TableRow>
       </Table>
     </Main>

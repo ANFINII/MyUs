@@ -35,6 +35,7 @@ import {
   audiosQuery,
   passwordResetQuery,
   paymentAdPriceQuery,
+  paymentMembershipQuery,
   paymentPlansQuery,
   paymentSellerQuery,
   paymentSubscriptionQuery,
@@ -181,7 +182,10 @@ export const followeesLoader = ({ queryClient, search }: PageLoad<object>) => qu
 export const followersLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(followersQuery(searchParams(search)))
 
 export const settingProfileLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(settingProfileQuery())
-export const settingMypageLoader = ({ queryClient }: PageLoad<object>) => Promise.all([queryClient.query(settingMypageQuery()), queryClient.query(channelsQuery())])
+export const settingMypageLoader = async ({ queryClient }: PageLoad<object>) => {
+  const [, channels] = await Promise.all([queryClient.query(settingMypageQuery()), queryClient.query(channelsQuery()), queryClient.query(paymentSellerQuery())])
+  return Promise.all(channels.map((c) => queryClient.query(paymentMembershipQuery(c.ulid))))
+}
 export const settingCustomLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(settingCustomQuery())
 export const settingNotificationLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(settingNotificationQuery())
 export const settingPasswordLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(userQuery())
