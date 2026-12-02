@@ -10,7 +10,7 @@ class NotificationContentData:
     media_ulid: str
     thread_ulid: str
     title: str
-    parent_title: str
+    child_title: str
     text: str
     view_count: int
 

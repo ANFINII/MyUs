@@ -50,7 +50,7 @@ def get_content(object_type: NotificationObjectType, obj: Any | None, comment_me
         media_ulid=media_ulid,
         thread_ulid=thread_ulid,
         title=str(getattr(obj, "title", "")),
-        parent_title="",
+        child_title="",
         text=strip_tags(remove_ai_heads(str(getattr(obj, "text", getattr(obj, "content", ""))))),
         view_count=int(getattr(obj, "view_count", 0)),
     )

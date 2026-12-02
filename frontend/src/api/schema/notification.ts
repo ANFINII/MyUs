@@ -17,7 +17,7 @@ export interface NotificationContentOut {
   mediaUlid: string
   threadUlid: string
   title: string
-  parentTitle: string
+  childTitle: string
   text: string
   viewCount: number
 }

@@ -65,6 +65,9 @@ def get_notification(user_id: int) -> Result[NotificationDTO, FatalError]:
         if sender is None or o.content is None:
             continue
 
+        if o.type_no == NotificationTypeNo.RELATION and o.id not in parent_titles:
+            continue
+
         item = NotificationItemDTO(
             ulid=o.ulid,
             object_type=o.object_type,
@@ -78,8 +81,8 @@ def get_notification(user_id: int) -> Result[NotificationDTO, FatalError]:
                 media_type=o.content.media_type,
                 media_ulid=o.content.media_ulid,
                 thread_ulid=o.content.thread_ulid,
-                title=o.content.title,
-                parent_title=parent_titles.get(o.id, ""),
+                title=parent_titles.get(o.id, o.content.title),
+                child_title=o.content.title if o.id in parent_titles else "",
                 text=o.content.text,
                 view_count=o.content.view_count,
             ),

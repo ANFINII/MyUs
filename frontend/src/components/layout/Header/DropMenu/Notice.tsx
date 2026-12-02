@@ -93,7 +93,7 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
         {notifications?.items?.map((notification) => {
           const { ulid, typeName, isConfirmed, sender, contentObject } = notification
           const { avatar, nickname } = sender
-          const { title, parentTitle, text, viewCount } = contentObject
+          const { title, childTitle, text, viewCount } = contentObject
           return (
             <NavItem key={ulid}>
               <div className={style.notice_item}>
@@ -139,8 +139,8 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
                     </div>
                   )}
                   {typeName === NotificationType.Relation && (
-                    <div className={style.content} title={t('noticeMenu.relation', { parentTitle, title })}>
-                      {t('noticeMenu.relation', { parentTitle, title })}
+                    <div className={style.content} title={t('noticeMenu.relation', { title, childTitle })}>
+                      {t('noticeMenu.relation', { title, childTitle })}
                     </div>
                   )}
                 </div>

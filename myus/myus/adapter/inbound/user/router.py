@@ -310,7 +310,7 @@ class UserAPI:
                         media_ulid=item.content_object.media_ulid,
                         thread_ulid=item.content_object.thread_ulid,
                         title=item.content_object.title,
-                        parent_title=item.content_object.parent_title,
+                        child_title=item.content_object.child_title,
                         text=item.content_object.text,
                         view_count=item.content_object.view_count,
                     ),
