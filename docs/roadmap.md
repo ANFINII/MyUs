@@ -250,6 +250,10 @@ flowchart LR
 
 ## バックエンドの構成
 
+### 残っていること
+
+- 一覧の検索の条件を `Query[SearchIn]` で受ける形にそろえる。作品の `list` は済んだ。残りは作品の `list_me`・広告の `list_me`・ユーザーページの `list_media`・`list_advertise`・`list_follower`・`list_followee`・ホームの `get`
+
 ### 決めていないこと
 
 - `domain/es`・`adapter/outbound/db/es`・`usecase/es`・`utils/functions/es.py` の `es` を `event_store` にするか。`es_event` テーブルの名前は変えない

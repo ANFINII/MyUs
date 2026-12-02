@@ -1,8 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { SearchParams } from 'types/internal/search'
 import { AdvertiseListOut } from 'api/schema/advertise'
-import { SuccessOut } from 'api/schema/common'
+import { SearchIn, SuccessOut } from 'api/schema/common'
 import { FollowIn, FollowOut, FollowUserOut } from 'api/schema/follow'
 import { NotificationIn, NotificationOut } from 'api/schema/notification'
 import { LikeCommentIn, LikeMediaIn, LikeOut, SearchTagIn, SearchTagOut, UserOut } from 'api/schema/user'
@@ -35,11 +34,11 @@ export const postUserpageView = async (ulid: string): Promise<ApiOut<void>> => {
   return await apiOut(apiClient('json').post(apiUserpageView(ulid)))
 }
 
-export const getUserpageMedia = async (ulid: string, channelUlid: string, params: SearchParams): Promise<ApiOut<UserpageMediaOut>> => {
+export const getUserpageMedia = async (ulid: string, channelUlid: string, params: SearchIn): Promise<ApiOut<UserpageMediaOut>> => {
   return await apiOut(apiClient('json').get(apiUserpageMedia(ulid), { params: { ...params, channel: channelUlid } }))
 }
 
-export const getUserpageAdvertises = async (ulid: string, params: SearchParams): Promise<ApiOut<AdvertiseListOut>> => {
+export const getUserpageAdvertises = async (ulid: string, params: SearchIn): Promise<ApiOut<AdvertiseListOut>> => {
   return await apiOut(apiClient('json').get(apiUserpageAdvertises(ulid), { params }))
 }
 
@@ -55,11 +54,11 @@ export const postFollow = async (request: FollowIn): Promise<ApiOut<FollowOut>> 
   return await apiOut(apiClient('json').post(apiFollow, camelSnake(request)))
 }
 
-export const getFollowers = async (params: SearchParams): Promise<ApiOut<FollowUserOut[]>> => {
+export const getFollowers = async (params: SearchIn): Promise<ApiOut<FollowUserOut[]>> => {
   return await apiOut(apiClient('json').get(apiFollowers, { params }))
 }
 
-export const getFollowees = async (params: SearchParams): Promise<ApiOut<FollowUserOut[]>> => {
+export const getFollowees = async (params: SearchIn): Promise<ApiOut<FollowUserOut[]>> => {
   return await apiOut(apiClient('json').get(apiFollowees, { params }))
 }
 

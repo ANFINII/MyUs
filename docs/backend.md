@@ -62,6 +62,7 @@ ids: list[int] = ids_ret.ok_value
 - HTTP の名前・`toggle`・`manage` は使わない
 - 決済も上の動詞にする。解約は解約の予約を作る・消す `create_subscription_cancel`・`delete_subscription_cancel`、webhook は届いたイベントを記録する `create_webhook`
 - 上の動詞に当てはまらないのは認証だけで、その操作の動詞を使う: `signup`・`login`・`logout`・`refresh`・`withdrawal`・`reset_password`
+- 一覧の検索の条件は、引数に並べず `common/schema.py` の `SearchIn` を `Query[SearchIn]` で受ける: `def list(request: HttpRequest, input: Query[SearchIn])`
 
 ```python
 # よい例

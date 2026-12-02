@@ -2,7 +2,9 @@ from datetime import date
 from typing import Annotated
 from ninja import UploadedFile
 from pydantic import BaseModel, BeforeValidator, Field
+from myus.domain.media.common import MEDIA_PAGE_SIZE
 from myus.utils.enum.error import ErrorType
+from myus.utils.enum.media import MediaSort
 
 
 MAX_LIMIT = 50
@@ -19,6 +21,14 @@ UploadedFiles = list[UploadedFile]
 
 class BulkDeleteIn(BaseModel):
     ulids: list[str]
+
+
+class SearchIn(BaseModel):
+    channel: str = ""
+    search: str = ""
+    sort: MediaSort = MediaSort.LATEST
+    limit: Limit = MEDIA_PAGE_SIZE
+    offset: Offset = 0
 
 
 class ErrorOut(BaseModel):

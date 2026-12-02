@@ -655,6 +655,7 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | 型 | FE | 項目 |
 |---|---|---|
 | `BulkDeleteIn` | あり | ulids |
+| `SearchIn` | あり | channel・search・sort・limit・offset |
 | `ErrorOut` | あり | type・message |
 | `SuccessOut` | あり | message |
 

@@ -97,7 +97,7 @@ camelSnake({ ...request, endsOn: request.endsOn ?? null })
 | BE の usecase | `DTO` | `CommentCreateDTO`・`CommentDTO` |
 | API の入出力 | `In`・`Out` | `CommentCreateIn`・`CommentOut` |
 | 画面の状態 | `State` | `MediaDetailState` |
-| FE だけの型 | `Params`・`Item`・`Type`・`Values`・`Value`・`OutProps` か名詞だけ | `SearchParams`・`TabItem`・`AlertType`・`Option` |
+| FE だけの型 | `Params`・`Item`・`Type`・`Values`・`Value`・`OutProps` か名詞だけ | `AnalyticsParams`・`TabItem`・`AlertType`・`Option` |
 
 **API の型は BE の schema と同じ名前にする**
 
@@ -124,12 +124,12 @@ API の型を元に FE で作る型にも `In`・`Out` を付けない。API の
 ```typescript
 // よい
 interface MessageReply extends MessageOut { parentUlid: string }
-interface SearchParams { ... }
+interface AnalyticsParams { ... }
 
 // だめ
 interface MessageReplyOut extends MessageOut { parentUlid: string }
 interface CommentDTO { ... }
-interface SearchParamsIn { ... }
+interface AnalyticsParamsIn { ... }
 ```
 
 **`State` は値をまとめた `useState` だけに付ける**
@@ -151,7 +151,7 @@ type CountState = number
 
 | 語 | 使う型 | 例 |
 |------|------|-----|
-| `Params` | URL・検索の条件 | `SearchParams`・`AnalyticsParams` |
+| `Params` | URL・検索の条件 | `AnalyticsParams`・`AdvertisePriceParams` |
 | `Item` | 一覧の1つ | `TabItem`・`ActionItem` |
 | `Type` | 文字列の組み合わせ | `AlertType`・`ArrowType` |
 | `Values` | 入力のダイアログが返す値 | `LineValues`・`ImageValues` |
