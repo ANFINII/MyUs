@@ -715,12 +715,15 @@
       "channelName": "チャンネル名",
       "description": "説明",
       "membership": "メンバーシップ",
-      "membershipNone": "開いていません",
+      "membershipNone": "未開設",
+      "membershipCreate": "開設",
       "membershipPrice": "月 {{price}}",
       "membershipOpen": "メンバーシップを開く",
       "membershipPriceLabel": "月額 {{currency}}",
       "membershipHint": "300〜10,000 の間で決めます。変えると、これから入る人の月額だけが変わります。一度でも加入した人がいたら、閉じられません。",
-      "membershipPlanHint": "メンバーシップは Premium 以上のプランで開けます。"
+      "membershipPlanHint": "メンバーシップは Premium 以上のプランで開けます。",
+      "membershipSaved": "メンバーシップを保存しました",
+      "membershipDeleted": "メンバーシップを閉じました"
     },
     "channelCreate": {
       "title": "チャンネル作成",
