@@ -1,11 +1,10 @@
 from typing import assert_never
-from ninja import Router
+from ninja import Query, Router
 from django.http import HttpRequest
 from myus.usecase.media.core import get_home, increment_media_view
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError
 from myus.utils.enum.error import ErrorType
-from myus.utils.enum.media import MediaSort
 from myus.utils.functions.common import get_client_ip
 from .main.audio.convert import convert_audios
 from .main.blog.convert import convert_blogs
@@ -15,7 +14,7 @@ from .main.picture.convert import convert_pictures
 from .main.video.convert import convert_videos
 from .schema import MediaViewIn, MediaViewOut, HomeOut
 from ..auth.router import auth_check
-from ..common.schema import ErrorOut
+from ..common.schema import ErrorOut, SearchIn
 
 
 class HomeAPI:
@@ -25,10 +24,10 @@ class HomeAPI:
 
     @staticmethod
     @router.get("", response={200: HomeOut, 500: ErrorOut})
-    def get(request: HttpRequest, search: str = "", sort: MediaSort = MediaSort.RECOMMEND):
-        log.info("request", search=search, sort=sort)
+    def get(request: HttpRequest, input: Query[SearchIn]):
+        log.info("request", input=input)
 
-        ret = get_home(8, search, sort)
+        ret = get_home(8, input.search, input.sort)
         if ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 

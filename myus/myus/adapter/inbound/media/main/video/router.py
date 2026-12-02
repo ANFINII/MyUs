@@ -1,7 +1,6 @@
 from typing import assert_never
 from ninja import File, Form, Query, Router, UploadedFile
 from django.http import HttpRequest
-from myus.domain.media.common import MEDIA_PAGE_SIZE
 from myus.usecase.media.main.video.core import get_videos_me, get_video_me, update_video, delete_videos, create_video, start_video_upload, get_video_upload_part_urls, get_videos, get_video_detail
 from myus.usecase.media.main.video.dto import VideoCreateDTO, VideoUploadCreateDTO, VideoUploadPartDTO, VideoUpdateDTO
 from myus.utils.common.logger import log
@@ -14,7 +13,7 @@ from ...interaction.comment.convert import convert_comments
 from ...metadata.hashtag.convert import convert_hashtags
 from ....auth.router import auth_check
 from ....channel.convert import convert_channel
-from ....common.schema import BulkDeleteIn, ErrorOut, Limit, Offset, SearchIn, SuccessOut
+from ....common.schema import BulkDeleteIn, ErrorOut, SearchIn, SuccessOut
 from ....user.convert import convert_media_user
 
 
@@ -62,8 +61,8 @@ class VideoAPI:
 
     @staticmethod
     @router.get("/me", response={200: VideoListOut, 400: ErrorOut, 500: ErrorOut})
-    def list_me(request: HttpRequest, search: str = "", channel: str = "", limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
-        log.info("request", search=search, channel=channel, limit=limit, offset=offset)
+    def list_me(request: HttpRequest, input: Query[SearchIn]):
+        log.info("request", input=input)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -73,7 +72,7 @@ class VideoAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        objs_ret = get_videos_me(user_id, search, channel, limit, offset)
+        objs_ret = get_videos_me(user_id, input.search, input.channel, input.limit, input.offset)
         if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
