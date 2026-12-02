@@ -7,6 +7,7 @@ from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.media import EncodeStatus
 from myus.utils.functions.convert.audio_converter import AudioConvert, convert_audio, delete_audio
 from myus.utils.functions.convert.video_encoding import VideoConvert, convert_video_first, convert_video_rest
+from myus.utils.functions.file import delete_stored_files, public_storage
 from myus.utils.functions.transaction import atomic_result
 from .convert import save_encode_failed_data, save_encoded_video_data, save_video_master_data, save_audio_encode_failed_data, save_encoded_audio_data
 
@@ -56,6 +57,8 @@ def encode_videos(limit: int) -> Result[int, FatalError]:
         master_ret = atomic_result(lambda: save_video_master_data(video.id, result.video, master))
         if master_ret.is_err:
             return Result.err(master_ret.err_value)
+
+        delete_stored_files([video.video], public_storage())
 
     return Result.ok(encoded_count)
 

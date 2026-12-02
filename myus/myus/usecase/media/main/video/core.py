@@ -390,6 +390,9 @@ def update_video(user_id: int, ulid: str, input: VideoUpdateDTO, image: Uploaded
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
+    if update_data.video != obj.video:
+        delete_video_files(obj.video)
+
     if not obj.is_published and input.is_published and obj.convert != "":
         notification_ret = create_publish_notification_data(user_id, NotificationTypeNo.VIDEO, obj.id, NotificationObjectType.VIDEO)
         if notification_ret.is_err:
