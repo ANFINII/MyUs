@@ -61,7 +61,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 
 - アップロードされたら、API はファイルを S3 に置いて **動画・オーディオを変換前のまま保存するだけ**にする。`encode_status` は `Encoding` になる
 - `encoder` コンテナの `encode_videos` が DB を定期的に読み、1回のループで動画とオーディオの両方を処理する
-- 動画は、変換前のファイルを S3 から一時フォルダに取り出して ffmpeg で HLS に変換し、結果を S3 に置く。変換の処理は `myus/myus/utils/functions/convert/` にある
+- 動画は、変換前のファイルを S3 から一時フォルダに取り出して ffmpeg で HLS に変換し、結果を S3 に置く。先に 480p だけを変換して公開し、残りの画質はそのあとで足す。変換の処理は `myus/myus/utils/functions/convert/` にある
 - オーディオも S3 から一時フォルダに取り出し、ビットレートを確かめ、MP3 以外は MP3 に変換して S3 に置き、音の大きさを測る。変換したときは、`Done` に保存したあとで元のファイルを S3 から消す
 - `encoder` には `cpus: "1.0"` で CPU の上限を付け、同じ EC2 の API への影響を抑える
 - メモリが 2GB しかないので、コンテナごとにメモリの上限 `mem_limit` を付け、EC2 に 2GB のスワップを置いている。1 つのコンテナが使いすぎても、そのコンテナだけが落ちて `restart: always` で上がり直し、OS ごと固まらない

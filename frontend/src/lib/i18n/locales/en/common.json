@@ -1455,7 +1455,7 @@
           "howto": {
             "h1": "In Manage, open Video and choose a video file and a thumbnail.",
             "h2": "Large files are sent in parts, so uploads rarely stop midway.",
-            "h3": "After upload, the video is converted for smooth playback and then published."
+            "h3": "After upload, the video is first published at up to 480p. Higher qualities are added as soon as they finish converting."
           },
           "spec": {
             "s1": "← → skip 10 seconds, Space plays or pauses, ↑ ↓ change the volume, M mutes, F goes full screen, I opens picture-in-picture, and T toggles theater mode.",
@@ -1786,7 +1786,7 @@
         "items": {
           "encode": {
             "q": "My video or audio doesn't show up in the list right away",
-            "a": "After upload, it is converted for smooth playback. Once that finishes, it appears in the list and on the detail page. Check the progress in the Conversion status column of the list in Manage."
+            "a": "After upload, your file is converted for smooth playback. A video appears in lists and on its detail page as soon as a version at up to 480p is ready, and higher qualities are added later. Audio appears once its conversion finishes. You can check the progress under Conversion status in the Manage list."
           },
           "bitrate": {
             "q": "My audio was marked as low bitrate",

@@ -37,6 +37,30 @@ def save_encoded_video_data(video_id: int, result: VideoConvert) -> Result[None,
 
 
 @Result.shield_exception()
+def save_video_master_data(video_id: int, video: str, master: str) -> Result[None, FatalError]:
+    repo = injector.get(VideoInterface)
+    videos_ret = repo.bulk_get([video_id])
+    if videos_ret.is_err:
+        return Result.err(videos_ret.err_value)
+
+    videos = videos_ret.ok_value
+    if len(videos) == 0:
+        log.info("not found", video_id=video_id)
+        return Result.ok(None)
+
+    obj = videos[0]
+    if obj.video != video:
+        log.info("video replaced", video_id=video_id)
+        return Result.ok(None)
+
+    save_ret = repo.bulk_save([replace(obj, video=master)])
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
 def save_encode_failed_data(video_id: int) -> Result[None, FatalError]:
     repo = injector.get(VideoInterface)
     videos_ret = repo.bulk_get([video_id])

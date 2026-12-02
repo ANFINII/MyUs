@@ -7,7 +7,6 @@ import psutil
 import shutil
 import subprocess
 import time
-from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -48,6 +47,8 @@ class VideoConverter:
     ENCODER_CHECK_TIMEOUT = 5
     PROBE_TIMEOUT = 60
     MP4_TIMEOUT = 600
+    MIN_ENCODE_TIMEOUT = 600
+    ENCODE_TIMEOUT_RATE = 10
     SCENE_TIMEOUT = 600
     SCENE_COLUMNS = 10
     SCENE_MAX_COUNT = 100
@@ -392,10 +393,10 @@ class VideoConverter:
         input_path: str,
         output_dir: str,
         profile: OptimizedProfile,
+        timeout: float,
         accelerator: HardwareAccelerator | None = None,
-        progress_callback: Callable[[str, float], Awaitable[None]] | None = None
     ) -> tuple[str, float, dict]:
-        """非同期単一解像度変換（最適化版）"""
+        """非同期単一解像度変換"""
 
         start_time = time.time()
         stats = {'encoder': 'cpu', 'gpu_used': False}
@@ -427,10 +428,9 @@ class VideoConverter:
                 limit=1024*1024*10  # バッファサイズ増加
             )
 
-            # 非ブロッキング待機
             try:
-                await process.wait()
-            except asyncio.CancelledError:
+                await asyncio.wait_for(process.wait(), timeout=timeout)
+            except (asyncio.CancelledError, asyncio.TimeoutError):
                 process.kill()
                 await process.wait()
                 raise
@@ -440,10 +440,6 @@ class VideoConverter:
 
             elapsed = time.time() - start_time
             stats['time'] = elapsed
-
-            if progress_callback:
-                await progress_callback(profile.resolution, elapsed)
-
             return profile.resolution, elapsed, stats
 
         finally:
@@ -452,146 +448,59 @@ class VideoConverter:
             elif not accelerator and resource_lock:
                 self._cpu_semaphore.release()
 
-    async def convert_async(
-        self,
-        input_path: str,
-        output_dir: str,
-        resolutions: list[str] | None = None,
-        progress_callback: Callable[[str, float], Awaitable[None]] | None = None
-    ) -> dict:
-        """超高速非同期並列変換"""
+    def target_resolutions(self, input_path: str) -> list[str]:
+        """元の動画の高さから、変換する解像度を低い順に決める"""
 
-        start_time = time.time()
-        Path(output_dir).mkdir(parents=True, exist_ok=True)
-
-        # メタデータ取得（キャッシュ済み）
         metadata = self._get_video_metadata(input_path)
         video_stream = next((s for s in metadata['streams'] if s['codec_type'] == 'video'), None)
-
         if not video_stream:
             raise ValueError("映像ストリームが見つかりません")
 
         original_height = int(video_stream.get('height', 0))
+        resolutions = []
+        for res, profile in self.PROFILES.items():
+            if profile.height <= original_height:
+                resolutions.append(res)
+            if profile.height >= original_height * 1.2:  # 1.2倍で打ち切り
+                break
+        return resolutions
 
-        # 変換解像度決定（最適化）
-        if resolutions is None:
-            resolutions = []
-            for res, profile in self.PROFILES.items():
-                if profile.height <= original_height:
-                    resolutions.append(res)
-                if profile.height >= original_height * 1.2:  # 1.2倍で打ち切り
-                    break
+    def duration(self, input_path: str) -> float:
+        """動画の長さ（秒）"""
 
-        # 変換タスク作成（並列度増加）
-        tasks = []
+        metadata = self._get_video_metadata(input_path)
+        return float(metadata.get('format', {}).get('duration', 0) or 0)
+
+    async def convert_async(self, input_path: str, output_dir: str, resolutions: list[str]) -> dict:
+        """指定した解像度を並列で HLS に変換する"""
+
+        start_time = time.time()
+        Path(output_dir).mkdir(parents=True, exist_ok=True)
+        timeout = max(self.MIN_ENCODE_TIMEOUT, self.duration(input_path) * self.ENCODE_TIMEOUT_RATE)
+        accelerator = self.available_accelerators[0] if self.available_accelerators else None
         profiles = [self.PROFILES[res] for res in resolutions if res in self.PROFILES]
+        tasks = [self._convert_single_resolution_async(input_path, output_dir, profile, timeout, accelerator) for profile in profiles]
+        results: list[tuple[str, float, dict] | BaseException] = await asyncio.gather(*tasks, return_exceptions=True)
 
-        # アクセラレーター割り当て（改善版）
-        if self.available_accelerators:
-            # GPUがある場合、全解像度をGPUで処理
-            for profile in profiles:
-                accelerator = self.available_accelerators[0]
-                task = self._convert_single_resolution_async(
-                    input_path,
-                    output_dir,
-                    profile,
-                    accelerator,
-                    progress_callback
-                )
-                tasks.append(task)
-        else:
-            # CPUの場合も並列処理
-            for profile in profiles:
-                task = self._convert_single_resolution_async(
-                    input_path,
-                    output_dir,
-                    profile,
-                    None,
-                    progress_callback
-                )
-                tasks.append(task)
-
-        # 並列実行（タイムアウト付き）
-        results: list[tuple[str, float, dict] | BaseException]
-        try:
-            results = await asyncio.wait_for(
-                asyncio.gather(*tasks, return_exceptions=True),
-                timeout=300  # 5分タイムアウト
-            )
-        except asyncio.TimeoutError:
-            log.warning("timeout")
-            results = []
-
-        # 結果集計
         conversion_stats: dict[str, Any] = {
             'resolutions': {},
-            'total_time': time.time() - start_time,
-            'hardware_used': {},
+            'total_time': 0.0,
             'errors': []
         }
-
         for result in results:
             if isinstance(result, BaseException):
-                conversion_stats['errors'].append(str(result))
+                conversion_stats['errors'].append(repr(result))
             else:
                 resolution, elapsed, stats = result
-                conversion_stats['resolutions'][resolution] = {
-                    'time': elapsed,
-                    'encoder': stats['encoder'],
-                    'gpu_used': stats['gpu_used']
-                }
+                conversion_stats['resolutions'][resolution] = {'time': elapsed, 'encoder': stats['encoder']}
 
-                # ハードウェア使用統計
-                encoder = stats['encoder']
-                if encoder not in conversion_stats['hardware_used']:
-                    conversion_stats['hardware_used'][encoder] = 0
-                conversion_stats['hardware_used'][encoder] += 1
-
-        # 成功した解像度のリスト
-        successful_resolutions = [r for r in resolutions if r in conversion_stats['resolutions']]
-        base_name = Path(input_path).stem
-
-        # HLSマスタープレイリスト生成（簡略化）
-        if successful_resolutions:
-            self._create_master_playlist(
-                base_name,
-                successful_resolutions,
-                output_dir
-            )
-            conversion_stats['hls_path'] = os.path.join(output_dir, f"{base_name}_master.m3u8")
-        else:
-            conversion_stats['hls_path'] = None
-
-        # MP4生成（高速版）
-        try:
-            mp4_path = await self._create_mp4_file(
-                input_path,
-                output_dir,
-                base_name,
-                successful_resolutions
-            )
-            conversion_stats['mp4_path'] = mp4_path
-        except (OSError, KeyError, ValueError) as e:
-            log.error("generate failed", exc=e)
-            conversion_stats['mp4_path'] = None
-
-        duration = float(metadata.get('format', {}).get('duration', 0) or 0)
-        try:
-            await self._create_scene_file(input_path, output_dir, base_name, duration)
-        except (OSError, ValueError, asyncio.TimeoutError) as e:
-            log.error("generate failed", exc=e)
-
+        conversion_stats['total_time'] = time.time() - start_time
         return conversion_stats
 
-    async def _create_scene_file(
-        self,
-        input_path: str,
-        output_dir: str,
-        base_name: str,
-        duration: float
-    ) -> None:
+    def create_scene_file(self, input_path: str, output_dir: str, base_name: str) -> None:
         """シークバーに出す場面の画像を、横に並べた1枚の画像にする"""
 
+        duration = self.duration(input_path)
         if duration <= 0:
             return
 
@@ -610,88 +519,28 @@ class VideoConverter:
             '-q:v', '5',
             scene_path
         ]
+        result = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=self.SCENE_TIMEOUT)
+        if result.returncode != 0:
+            log.warning("generate failed", scene_path=scene_path, returncode=result.returncode)
 
-        process = await asyncio.create_subprocess_exec(
-            *cmd,
-            stdout=asyncio.subprocess.DEVNULL,
-            stderr=asyncio.subprocess.DEVNULL
-        )
-        try:
-            await asyncio.wait_for(process.wait(), timeout=self.SCENE_TIMEOUT)
-        except asyncio.TimeoutError:
-            process.kill()
-            await process.wait()
-            raise
+    def remux_mp4(self, playlist_path: str, mp4_path: str) -> None:
+        """変換した HLS を、エンコードし直さずに1つの MP4 にまとめる"""
 
-        if process.returncode != 0:
-            log.warning("generate failed", scene_path=scene_path, returncode=process.returncode)
-
-    async def _create_mp4_file(
-        self,
-        input_path: str,
-        output_dir: str,
-        base_name: str,
-        available_resolutions: list[str]
-    ) -> str:
-        """高速MP4ファイル生成"""
-
-        # 480p優先、なければ最低解像度
-        target_resolution = '480p' if '480p' in available_resolutions else (
-            sorted(available_resolutions, key=lambda x: int(x.rstrip('p')))[0]
-            if available_resolutions else None
-        )
-
-        if not target_resolution:
-            mp4_path = os.path.join(output_dir, f"{base_name}_convert.mp4")
-            if os.path.abspath(input_path) != os.path.abspath(mp4_path):
-                shutil.copy2(input_path, mp4_path)
-                return mp4_path
-            return input_path
-
-        profile = self.PROFILES[target_resolution]
-        mp4_path = os.path.join(output_dir, f"{base_name}_convert.mp4")
-
-        # 超高速MP4変換コマンド
         cmd = [
             self.ffmpeg_path,
             '-protocol_whitelist', 'file',
-            '-i', input_path,
+            '-i', playlist_path,
             '-y',
-            '-vf', f"scale={profile.width}:{profile.height}:force_original_aspect_ratio=decrease:force_divisible_by=2",
-            '-c:v', 'libx264',
-            '-preset', 'ultrafast',  # 最速
-            '-crf', '28',  # 品質下げて高速化
-            '-c:a', 'copy',  # 音声コピーで高速化
+            '-c', 'copy',
+            '-bsf:a', 'aac_adtstoasc',
             '-movflags', '+faststart',
             mp4_path
         ]
+        result = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=self.MP4_TIMEOUT)
+        if result.returncode != 0:
+            raise ValueError(f"MP4 remux failed: {playlist_path}")
 
-        # 非同期実行
-        process = await asyncio.create_subprocess_exec(
-            *cmd,
-            stdout=asyncio.subprocess.DEVNULL,
-            stderr=asyncio.subprocess.DEVNULL
-        )
-        try:
-            await asyncio.wait_for(process.wait(), timeout=self.MP4_TIMEOUT)
-        except asyncio.TimeoutError:
-            process.kill()
-            await process.wait()
-            raise
-
-        if process.returncode != 0:
-            # エラー時は元ファイルコピー
-            if os.path.abspath(input_path) != os.path.abspath(mp4_path):
-                shutil.copy2(input_path, mp4_path)
-
-        return mp4_path
-
-    def _create_master_playlist(
-        self,
-        base_name: str,
-        resolutions: list[str],
-        output_dir: str
-    ) -> None:
+    def create_master_playlist(self, base_name: str, resolutions: list[str], output_dir: str) -> None:
         """マスタープレイリスト生成"""
 
         master_path = os.path.join(output_dir, f"{base_name}_master.m3u8")
@@ -715,14 +564,6 @@ class VideoConverter:
         with open(master_path, 'w', encoding='utf-8') as f:
             f.write(content)
 
-        log.info(f"マスタープレイリスト生成: {master_path}")
-
-    def transcode(
-        self,
-        input_path: str,
-        output_dir: str,
-        resolutions: list[str] | None = None,
-        progress_callback: Callable[[str, float], Awaitable[None]] | None = None
-    ) -> dict:
-        """同期インターフェース（後方互換性）"""
-        return asyncio.run(self.convert_async(input_path, output_dir, resolutions, progress_callback))
+    def transcode(self, input_path: str, output_dir: str, resolutions: list[str]) -> dict:
+        """指定した解像度を HLS に変換する同期のインターフェース"""
+        return asyncio.run(self.convert_async(input_path, output_dir, resolutions))
