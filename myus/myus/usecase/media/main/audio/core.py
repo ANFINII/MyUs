@@ -391,17 +391,17 @@ def delete_audios(user_id: int, ulids: list[str]) -> Result[None, InputError]:
         log.warning("purchased", ulids=ulids, user_id=user_id)
         return Result.err(ValidationError("error.deletePurchased"))
 
-    audios_ret = repo.bulk_get(delete_ids)
-    if audios_ret.is_err:
-        return Result.err(audios_ret.err_value)
+    objs_ret = repo.bulk_get(delete_ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    audios = audios_ret.ok_value
+    objs = objs_ret.ok_value
     delete_ret = atomic_result(lambda: delete_audio_data(delete_ids))
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 
-    delete_stored_files([path for audio in audios for path in (audio.image, audio.audio)], public_storage())
-    delete_stored_files([audio.hires.file for audio in audios if audio.hires is not None], private_storage())
+    delete_stored_files([path for obj in objs for path in (obj.image, obj.audio)], public_storage())
+    delete_stored_files([obj.hires.file for obj in objs if obj.hires is not None], private_storage())
 
     return Result.ok(None)
 
