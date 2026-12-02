@@ -1,0 +1,21 @@
+{
+  "properties": {
+    "external_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "External Ids",
+      "type": "array"
+    },
+    "payout_external_id": {
+      "title": "Payout External Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "payout_external_id",
+    "external_ids"
+  ],
+  "title": "LedgerPayoutLinked",
+  "type": "object"
+}

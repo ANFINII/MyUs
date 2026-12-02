@@ -61,3 +61,21 @@ class EsProjectionProgress(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["projector", "aggregate_type", "aggregate_id"], name="uq_es_projection_progress_projector_aggregate"),
         ]
+
+
+class EsLedgerEntryIndex(models.Model):
+    """EsLedgerEntryIndex"""
+    id              = models.BigAutoField(primary_key=True)
+    ledger_id       = models.CharField(max_length=255)
+    idempotency_key = models.CharField(max_length=255)
+    created_at      = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.ledger_id}:{self.idempotency_key}"
+
+    class Meta:
+        db_table = "es_ledger_entry_index"
+        verbose_name_plural = "12 EsLedgerEntryIndex"
+        constraints = [
+            models.UniqueConstraint(fields=["ledger_id", "idempotency_key"], name="uq_es_ledger_entry_index_ledger_id_idempotency_key"),
+        ]

@@ -1,0 +1,56 @@
+{
+  "$defs": {
+    "LedgerEntryType": {
+      "enum": [
+        "Sale",
+        "Refund",
+        "Fee",
+        "Transfer",
+        "TransferReversal"
+      ],
+      "title": "LedgerEntryType",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "amount": {
+      "title": "Amount",
+      "type": "integer"
+    },
+    "entry_type": {
+      "$ref": "#/$defs/LedgerEntryType"
+    },
+    "event_id": {
+      "title": "Event Id",
+      "type": "string"
+    },
+    "external_id": {
+      "title": "External Id",
+      "type": "string"
+    },
+    "occurred_at": {
+      "format": "date-time",
+      "title": "Occurred At",
+      "type": "string"
+    },
+    "tax_amount": {
+      "title": "Tax Amount",
+      "type": "integer"
+    },
+    "transaction_external_id": {
+      "title": "Transaction External Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "transaction_external_id",
+    "event_id",
+    "external_id",
+    "entry_type",
+    "amount",
+    "tax_amount",
+    "occurred_at"
+  ],
+  "title": "LedgerEntryRecorded",
+  "type": "object"
+}
