@@ -7,9 +7,9 @@ from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.media import EncodeStatus
 from myus.utils.functions.convert.audio_converter import AudioConvert, convert_audio, delete_audio
 from myus.utils.functions.convert.video_encoding import VideoConvert, convert_video_first, convert_video_rest
-from myus.utils.functions.file import delete_stored_files, public_storage
+from myus.utils.functions.file import delete_stored_files, original_video_path, public_storage
 from myus.utils.functions.transaction import atomic_result
-from .convert import save_encode_failed_data, save_encoded_video_data, save_video_master_data, save_audio_encode_failed_data, save_encoded_audio_data
+from .convert import save_encode_failed_data, save_encoded_video_data, save_upgraded_video_data, save_audio_encode_failed_data, save_encoded_audio_data
 
 
 ENCODE_RETRY_COUNT = 3
@@ -49,18 +49,39 @@ def encode_videos(limit: int) -> Result[int, FatalError]:
             return Result.err(save_ret.err_value)
         encoded_count += 1
 
-        master = convert_video_rest(video.video)
-        if master == "":
-            log.error("rest gave up", video_id=video.id)
-            continue
-
-        master_ret = atomic_result(lambda: save_video_master_data(video.id, result.video, master))
-        if master_ret.is_err:
-            return Result.err(master_ret.err_value)
-
-        delete_stored_files([video.video], public_storage())
-
     return Result.ok(encoded_count)
+
+
+@Result.shield_exception()
+def upgrade_videos(limit: int) -> Result[int, FatalError]:
+    repo = injector.get(VideoInterface)
+    ids_ret = repo.get_ids(FilterOption(encode_status=EncodeStatus.UPGRADING), SortOption(is_asc=True), PageOption(limit=limit))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    videos_ret = repo.bulk_get(ids)
+    if videos_ret.is_err:
+        return Result.err(videos_ret.err_value)
+
+    videos = videos_ret.ok_value
+    upgraded_count = 0
+    for video in videos:
+        original = original_video_path(video.video)
+        master = convert_video_rest(original) if original != "" else ""
+        if master == "":
+            log.error("upgrade failed", video_id=video.id)
+
+        upgraded = master if master != "" else video.video
+        save_ret = atomic_result(lambda: save_upgraded_video_data(video.id, upgraded))
+        if save_ret.is_err:
+            return Result.err(save_ret.err_value)
+
+        if master != "":
+            delete_stored_files([original], public_storage())
+        upgraded_count += 1
+
+    return Result.ok(upgraded_count)
 
 
 @Result.shield_exception()

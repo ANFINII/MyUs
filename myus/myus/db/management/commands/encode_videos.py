@@ -1,11 +1,11 @@
 import time
 from django.core.management.base import BaseCommand
-from myus.usecase.encode.core import encode_audios, encode_videos
+from myus.usecase.encode.core import encode_audios, encode_videos, upgrade_videos
 from myus.utils.common.logger import log
 
 
 class Command(BaseCommand):
-    help = "まだ変換していない動画を古い順に HLS に、オーディオを MP3 に変換する。--once が無ければ繰り返す（worker）"
+    help = "まだ変換していない動画を古い順に HLS に、オーディオを MP3 に変換する。待っている動画が無いときに、残りの画質を足す。--once が無ければ繰り返す（worker）"
 
     def add_arguments(self, parser):
         parser.add_argument("--limit", type=int, default=1, help="一度に処理する最大件数")
@@ -14,6 +14,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         while True:
+            video_count = 0
             video_ret = encode_videos(options["limit"])
             if video_ret.is_err:
                 log.error("command failed", error=video_ret.err_value.message)
@@ -29,6 +30,15 @@ class Command(BaseCommand):
                 audio_count = audio_ret.ok_value
                 if audio_count > 0:
                     log.info("encoded", media_type="audio", count=audio_count)
+
+            if video_count == 0:
+                upgrade_ret = upgrade_videos(options["limit"])
+                if upgrade_ret.is_err:
+                    log.error("command failed", error=upgrade_ret.err_value.message)
+                else:
+                    upgrade_count = upgrade_ret.ok_value
+                    if upgrade_count > 0:
+                        log.info("upgraded", media_type="video", count=upgrade_count)
 
             if options["once"]:
                 return

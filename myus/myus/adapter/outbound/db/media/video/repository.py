@@ -22,7 +22,7 @@ class VideoRepository(VideoInterface):
     def filter_video_queryset(self, filter: FilterOption) -> QuerySet[Video]:
         qs = Video.objects.all()
         if filter.is_published:
-            qs = qs.filter(encode_status=EncodeStatus.DONE)
+            qs = qs.filter(encode_status__in=[EncodeStatus.UPGRADING, EncodeStatus.DONE])
         if filter.encode_status is not None:
             qs = qs.filter(encode_status=filter.encode_status)
         return qs
