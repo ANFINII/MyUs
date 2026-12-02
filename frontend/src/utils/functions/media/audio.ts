@@ -1,5 +1,6 @@
 import { LyricLine, ParsedLyric } from 'types/internal/media/common'
 import { HiresOut } from 'api/schema/media'
+import { PRICE_UNIT } from 'utils/functions/price'
 
 const TIME_TAG = /\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]/g
 const TIME_INPUT = /^\[?(\d{1,2}):([0-5]\d)(?:[.:](\d{1,3}))?\]?$/
@@ -67,5 +68,6 @@ export const hiresError = (hires: HiresOut | undefined, price: number): string =
   if (!hires || hires.bitDepth !== HIRES_BIT_DEPTH) return 'error.hiresInvalid'
   if (hires.sampleRate < HIRES_SAMPLE_RATE_MIN || hires.sampleRate > HIRES_SAMPLE_RATE_MAX) return 'error.hiresInvalid'
   if (price < HIRES_PRICE_MIN || price > HIRES_PRICE_MAX) return 'error.hiresPriceRange'
+  if (price % PRICE_UNIT !== 0) return 'error.priceUnit'
   return ''
 }
