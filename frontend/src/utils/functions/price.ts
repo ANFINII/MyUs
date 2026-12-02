@@ -21,26 +21,31 @@ const PICTURE_PRICE_MIN = 300
 const PICTURE_PRICE_MAX = 50000
 const CHAT_PRICE_MIN = 500
 const CHAT_PRICE_MAX = 50000
+export const PRICE_UNIT = 10
 
 export const paidTextError = (paidText: string, price: number): string => {
   if (price < BLOG_PRICE_MIN || price > BLOG_PRICE_MAX) return 'error.priceRange'
+  if (price % PRICE_UNIT !== 0) return 'error.priceUnit'
   if (paidText === '') return 'error.paidTextRequired'
   return ''
 }
 
 export const paidPagesError = (price: number, pageCount: number, freePages: number): string => {
   if (price < COMIC_PRICE_MIN || price > COMIC_PRICE_MAX) return 'error.comicPriceRange'
+  if (price % PRICE_UNIT !== 0) return 'error.priceUnit'
   if (freePages < 0 || freePages >= pageCount) return 'error.freePagesRange'
   return ''
 }
 
 export const picturePriceError = (price: number): string => {
   if (price < PICTURE_PRICE_MIN || price > PICTURE_PRICE_MAX) return 'error.picturePriceRange'
+  if (price % PRICE_UNIT !== 0) return 'error.priceUnit'
   return ''
 }
 
 export const chatPriceError = (price: number, endsOn?: Date, saleEndsOn?: Date): string => {
   if (price < CHAT_PRICE_MIN || price > CHAT_PRICE_MAX) return 'error.chatPriceRange'
+  if (price % PRICE_UNIT !== 0) return 'error.priceUnit'
   if (endsOn && !saleEndsOn) return 'error.salePeriodRequired'
   if (endsOn && saleEndsOn && saleEndsOn.getTime() >= endsOn.getTime()) return 'error.salePeriodAfterPeriod'
   return ''
