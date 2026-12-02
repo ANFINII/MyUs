@@ -27,16 +27,16 @@ def save_access_data(ip_address: str, access_type: AccessType, type_id: int) -> 
 
         return Result.ok(True)
 
-    access_logs_ret = repo.bulk_get(ids)
-    if access_logs_ret.is_err:
-        return Result.err(access_logs_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    access_logs = access_logs_ret.ok_value
-    access_log = access_logs[0]
-    if now - access_log.updated_at < ACCESS_INTERVAL:
+    objs = objs_ret.ok_value
+    obj = objs[0]
+    if now - obj.updated_at < ACCESS_INTERVAL:
         return Result.ok(False)
 
-    save_ret = repo.bulk_save([replace(access_log, updated_at=now)])
+    save_ret = repo.bulk_save([replace(obj, updated_at=now)])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -51,9 +51,9 @@ def get_active_user_count_data(updated_from: datetime) -> Result[int, FatalError
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
-    access_logs_ret = repo.bulk_get(ids)
-    if access_logs_ret.is_err:
-        return Result.err(access_logs_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    access_logs = access_logs_ret.ok_value
-    return Result.ok(len({a.ip_address for a in access_logs}))
+    objs = objs_ret.ok_value
+    return Result.ok(len({a.ip_address for a in objs}))

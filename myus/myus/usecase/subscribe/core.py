@@ -21,12 +21,12 @@ def get_subscribe_channels(user_id: int) -> Result[list[ChannelData], FatalError
     if len(subscribe_ids) == 0:
         return Result.ok([])
 
-    subscribes_ret = repo.bulk_get(subscribe_ids)
-    if subscribes_ret.is_err:
-        return Result.err(subscribes_ret.err_value)
+    objs_ret = repo.bulk_get(subscribe_ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    subscribes = subscribes_ret.ok_value
-    channel_ids = [s.channel_id for s in subscribes]
+    objs = objs_ret.ok_value
+    channel_ids = [s.channel_id for s in objs]
     channels_ret = channel_repo.bulk_get(channel_ids)
     if channels_ret.is_err:
         return Result.err(channels_ret.err_value)
@@ -51,14 +51,14 @@ def upsert_subscribe(user_id: int, channel_ulid: str, is_subscribe: bool) -> Res
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
-    subscribes_ret = repo.bulk_get(ids)
-    if subscribes_ret.is_err:
-        return Result.err(subscribes_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    subscribes = subscribes_ret.ok_value
-    subscribe = subscribes[0] if len(subscribes) > 0 else None
+    objs = objs_ret.ok_value
+    obj = objs[0] if len(objs) > 0 else None
 
-    save_ret = atomic_result(lambda: save_subscribe_data(user_id, channel, subscribe, is_subscribe))
+    save_ret = atomic_result(lambda: save_subscribe_data(user_id, channel, obj, is_subscribe))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 

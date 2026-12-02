@@ -81,7 +81,7 @@ def create_notification_data(sender_id: int, receiver_id: int, type_no: Notifica
             return Result.ok(None)
 
     repo = injector.get(NotificationInterface)
-    notification = NotificationData(
+    obj = NotificationData(
         id=0,
         ulid="",
         sender_id=sender_id,
@@ -92,7 +92,7 @@ def create_notification_data(sender_id: int, receiver_id: int, type_no: Notifica
         type_name=NotificationType[type_no.name],
         content=None,
     )
-    save_ret = repo.bulk_save([notification])
+    save_ret = repo.bulk_save([obj])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 

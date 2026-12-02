@@ -24,12 +24,12 @@ def get_channel_data(ulid: str) -> Result[ChannelData | None, FatalError]:
         log.warning("not found", ulid=ulid)
         return Result.ok(None)
 
-    channels_ret = repo.bulk_get(ids)
-    if channels_ret.is_err:
-        return Result.err(channels_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    channels = channels_ret.ok_value
-    data = channels[0]
+    objs = objs_ret.ok_value
+    data = objs[0]
     return Result.ok(data)
 
 
@@ -45,12 +45,12 @@ def get_user_channels(owner_id: int) -> Result[list[ChannelData], FatalError]:
         log.info("not found", owner_id=owner_id)
         return Result.ok([])
 
-    channels_ret = repo.bulk_get(ids)
-    if channels_ret.is_err:
-        return Result.err(channels_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    channels = channels_ret.ok_value
-    return Result.ok(channels)
+    objs = objs_ret.ok_value
+    return Result.ok(objs)
 
 
 @Result.shield_exception()
@@ -87,20 +87,20 @@ def update_user_channel(user_id: int, ulid: str, input: ChannelDTO, avatar_file:
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
 
-    channel_ret = get_channel_data(ulid)
-    if channel_ret.is_err:
-        return Result.err(channel_ret.err_value)
+    obj_ret = get_channel_data(ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
-    channel = channel_ret.ok_value
-    if channel is None:
+    obj = obj_ret.ok_value
+    if obj is None:
         return Result.err(NotFoundError("error.saveFailed"))
 
-    if channel.owner.id != user_id:
-        log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=channel.owner.id)
+    if obj.owner.id != user_id:
+        log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=obj.owner.id)
         return Result.err(ForbiddenError("error.saveFailed"))
 
-    avatar = save_upload(avatar_file, ImageUpload.CHANNEL, channel.ulid) if avatar_file else channel.avatar
-    update_data = replace(channel, avatar=avatar, name=input.name, description=input.description)
+    avatar = save_upload(avatar_file, ImageUpload.CHANNEL, obj.ulid) if avatar_file else obj.avatar
+    update_data = replace(obj, avatar=avatar, name=input.name, description=input.description)
     save_ret = save_channel_data(update_data)
     if save_ret.is_err:
         return Result.err(save_ret.err_value)

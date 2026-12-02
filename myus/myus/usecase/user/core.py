@@ -24,12 +24,12 @@ def get_user_data(user_id: int = 0, ulid: str = "") -> Result[UserAllData | None
     if len(ids) == 0:
         return Result.ok(None)
 
-    users_ret = repo.bulk_get(ids)
-    if users_ret.is_err:
-        return Result.err(users_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    users = users_ret.ok_value
-    return Result.ok(users[0])
+    objs = objs_ret.ok_value
+    return Result.ok(objs[0])
 
 
 @Result.shield_exception()
