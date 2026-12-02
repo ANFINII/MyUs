@@ -1,9 +1,10 @@
 import { createRouter, LocationRewrite } from '@tanstack/react-router'
-import { getLocale } from 'lib/i18n'
+import { DEFAULT_LOCALE, getLocale } from 'lib/i18n'
 import { queryClient } from 'lib/query/client'
 import { routeTree } from 'lib/routes'
 import { savePreviousLocation } from 'lib/source'
 import { isOutdated } from 'lib/version'
+import { Locale } from 'utils/constants/enum'
 import { AppProvider } from 'components/provider/AppProvider'
 import Custom404 from 'components/widgets/Status/Custom404'
 import PageLoading from 'components/widgets/Status/Loading'
@@ -36,6 +37,15 @@ const rewrite: LocationRewrite = {
     return url
   },
 }
+
+const redirectLocale = (): void => {
+  const { pathname, search, hash } = window.location
+  if (getLocale(pathname) || /bot|crawler|spider/i.test(navigator.userAgent)) return
+  if (navigator.languages.some((language) => language.startsWith(DEFAULT_LOCALE))) return
+  window.history.replaceState(window.history.state, '', `/${Locale.En}${pathname === '/' ? '' : pathname}${search}${hash}`)
+}
+
+redirectLocale()
 
 export const router = createRouter({
   routeTree,
