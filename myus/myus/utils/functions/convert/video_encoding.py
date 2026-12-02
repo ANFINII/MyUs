@@ -1,6 +1,5 @@
 import os
 import shutil
-import subprocess
 import tempfile
 import time
 from dataclasses import dataclass
@@ -84,16 +83,12 @@ def convert_video_rest(video_path: str) -> str:
             resolutions = converter.target_resolutions(input_path)
             first = first_resolution(resolutions)
             rest = [r for r in resolutions if r != first]
-            stats = converter.transcode(input_path, output_dir, rest)
+            stats = converter.transcode_rest(input_path, output_dir, rest)
             if len(stats["errors"]) > 0:
                 log.warning("encode failed", video_path=video_path, errors=stats["errors"])
 
             converted = [r for r in resolutions if r == first or r in stats["resolutions"]]
             converter.create_master_playlist(video_name, converted, output_dir)
-            try:
-                converter.create_scene_file(input_path, output_dir, video_name)
-            except (OSError, ValueError, subprocess.SubprocessError) as e:
-                log.error("generate failed", exc=e, video_path=video_path)
             upload_video_files(output_dir, video_dir)
 
         log.info("encoded rest", video_path=video_path, resolutions=converted, duration_sec=round(time.time() - start_time, 2))

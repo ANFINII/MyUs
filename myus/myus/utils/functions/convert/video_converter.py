@@ -283,53 +283,44 @@ class VideoConverter:
         metadata: dict[str, Any] = json.loads(result.stdout)
         return metadata
 
-    def _build_command(
-        self,
-        input_path: str,
-        output_path: str,
-        profile: OptimizedProfile,
-        segment_pattern: str,
-        accelerator: HardwareAccelerator | None = None
-    ) -> list[str]:
-        """超高速変換コマンド構築（最適化版）"""
-
-        cmd = [self.ffmpeg_path, '-hide_banner', '-loglevel', 'error', '-stats']
-        # 入力設定（最適化）
+    def _input_args(self, input_path: str, accelerator: HardwareAccelerator | None) -> list[str]:
+        cmd = [self.ffmpeg_path, '-hide_banner', '-loglevel', 'error', '-nostats']
         if accelerator:
             cmd.extend(accelerator.input_args)
-
-        # 入力バッファサイズとスレッド設定
         cmd.extend([
             '-thread_queue_size', '4096',  # 入力キューサイズ増加
             '-protocol_whitelist', 'file',
             '-i', input_path,
             '-y',
-            '-map', '0:v:0',  # 最初の映像ストリームのみ
-            '-map', '0:a:0?',  # 最初の音声ストリーム（あれば）
         ])
+        return cmd
 
-        # スケーリングフィルター（最適化）
+    def _scale_filter(self, profile: OptimizedProfile, accelerator: HardwareAccelerator | None) -> str:
         if accelerator and accelerator.scale_filter != 'scale':
             scale_filter = f"{accelerator.scale_filter}={profile.width}:{profile.height}:force_original_aspect_ratio=decrease"
-
-            # NVIDIAの場合は高速補間
             if 'cuda' in accelerator.scale_filter:
                 scale_filter += ":interp_algo=bilinear"  # より高速
-        else:
-            scale_filter = f"scale={profile.width}:{profile.height}:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=bilinear"  # 高速
+            return scale_filter
+        return f"scale={profile.width}:{profile.height}:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=bilinear"  # 高速
 
-        cmd.extend(['-vf', scale_filter]) # パディング処理を簡略化
-        encoder = accelerator.encoder if accelerator else 'libx264' # 映像エンコーダー設定
-        cmd.extend(['-c:v', encoder])
+    def _output_args(
+        self,
+        output_path: str,
+        profile: OptimizedProfile,
+        segment_pattern: str,
+        accelerator: HardwareAccelerator | None,
+    ) -> list[str]:
+        encoder = accelerator.encoder if accelerator else 'libx264'
+        cmd = ['-c:v', encoder]
 
-        # ビットレート設定（シンプル化）
+        # ビットレート設定
         cmd.extend([
             '-b:v', profile.bitrate,
             '-maxrate', profile.max_bitrate,
             '-bufsize', profile.buffer_size,
         ])
 
-        # エンコーダー固有設定（最適化）
+        # エンコーダー固有設定
         if accelerator:
             if 'nvenc' in encoder:
                 cmd.extend([
@@ -357,14 +348,14 @@ class VideoConverter:
                 '-x264-params', f'threads={profile.threads}:lookahead_threads=2:sliced_threads=1:ref=1:me=dia:subme=0:bframes=0:b-adapt=0:mixed-refs=0:trellis=0:weightp=0:scenecut=0:no-deblock=1',
             ])
 
-        # GOP設定（HLS用、増加）
+        # GOP設定（HLS用）
         cmd.extend([
             '-g', str(profile.gop_size),
             '-keyint_min', str(profile.gop_size),
             '-sc_threshold', '0',
         ])
 
-        # 音声設定（超高速化）
+        # 音声設定
         cmd.extend([
             '-c:a', 'aac',
             '-b:a', profile.audio_bitrate,
@@ -373,19 +364,65 @@ class VideoConverter:
             '-aac_coder', 'fast',  # 高速AACエンコーダー
         ])
 
-        # HLS出力設定（最適化）
+        # HLS出力設定
         cmd.extend([
             '-f', 'hls',
             '-hls_time', '2',  # セグメント時間を短くして品質切り替えを高速化
             '-hls_list_size', '0',
             '-hls_segment_type', 'mpegts',
-            '-hls_flags', 'independent_segments',  # temp_file削除して高速化
+            '-hls_flags', 'independent_segments',
             '-hls_playlist_type', 'vod',
             '-hls_segment_filename', segment_pattern,
-            '-threads', '0',  # 自動最適化
             output_path
         ])
+        return cmd
 
+    def _build_command(
+        self,
+        input_path: str,
+        output_path: str,
+        profile: OptimizedProfile,
+        segment_pattern: str,
+        accelerator: HardwareAccelerator | None = None
+    ) -> list[str]:
+        """1つの解像度に変換するコマンド"""
+
+        cmd = self._input_args(input_path, accelerator)
+        cmd.extend([
+            '-map', '0:v:0',  # 最初の映像ストリームのみ
+            '-map', '0:a:0?',  # 最初の音声ストリーム（あれば）
+            '-vf', self._scale_filter(profile, accelerator),
+        ])
+        cmd.extend(self._output_args(output_path, profile, segment_pattern, accelerator))
+        cmd.extend(['-threads', '0'])
+        return cmd
+
+    def _build_rest_command(self, input_path: str, output_dir: str, profiles: list[OptimizedProfile], duration: float) -> list[str]:
+        """元の動画を1回だけデコードし、複数の解像度の HLS と場面の画像を1つのコマンドで作る"""
+
+        base_name = Path(input_path).stem
+        labels = [f"v{i}" for i in range(len(profiles))]
+        is_scene = duration > 0
+        split_outputs = [f"[{label}_in]" for label in labels] + (["[scene_in]"] if is_scene else [])
+        filters = [f"[0:v:0]split={len(split_outputs)}" + "".join(split_outputs)]
+        for label, profile in zip(labels, profiles):
+            filters.append(f"[{label}_in]{self._scale_filter(profile, None)}[{label}]")
+        if is_scene:
+            interval = max(1, math.ceil(duration / self.SCENE_MAX_COUNT))
+            count = min(self.SCENE_MAX_COUNT, math.ceil(duration / interval))
+            rows = math.ceil(count / self.SCENE_COLUMNS)
+            size = f"{self.SCENE_WIDTH}:{self.SCENE_HEIGHT}"
+            filters.append(f"[scene_in]fps=1/{interval},scale={size}:force_original_aspect_ratio=decrease,pad={size}:(ow-iw)/2:(oh-ih)/2,tile={self.SCENE_COLUMNS}x{rows}[scene]")
+
+        cmd = self._input_args(input_path, None)
+        cmd.extend(['-filter_complex', ";".join(filters)])
+        for label, profile in zip(labels, profiles):
+            output_path = os.path.join(output_dir, f"{base_name}_{profile.resolution}.m3u8")
+            segment_pattern = os.path.join(output_dir, f"{base_name}_{profile.resolution}_%05d.ts")
+            cmd.extend(['-map', f"[{label}]", '-map', '0:a:0?', '-max_interleave_delta', '0'])
+            cmd.extend(self._output_args(output_path, profile, segment_pattern, None))
+        if is_scene:
+            cmd.extend(['-map', '[scene]', '-frames:v', '1', '-q:v', '5', os.path.join(output_dir, f"{base_name}_scene.jpg")])
         return cmd
 
     async def _convert_single_resolution_async(
@@ -496,6 +533,40 @@ class VideoConverter:
 
         conversion_stats['total_time'] = time.time() - start_time
         return conversion_stats
+
+    def transcode_rest(self, input_path: str, output_dir: str, resolutions: list[str]) -> dict:
+        """残りの解像度と場面の画像を、元の動画を1回だけデコードして作る。GPU を使うときは解像度ごとに変換する"""
+
+        if self.available_accelerators:
+            accelerated_stats = self.transcode(input_path, output_dir, resolutions)
+            self.create_scene_file(input_path, output_dir, Path(input_path).stem)
+            return accelerated_stats
+
+        start_time = time.time()
+        Path(output_dir).mkdir(parents=True, exist_ok=True)
+        profiles = [self.PROFILES[res] for res in resolutions if res in self.PROFILES]
+        duration = self.duration(input_path)
+        stats: dict[str, Any] = {'resolutions': {}, 'total_time': 0.0, 'errors': []}
+        cmd = self._build_rest_command(input_path, output_dir, profiles, duration)
+        if platform.system() != 'Windows':
+            cmd = ['nice', '-n', '-5'] + cmd
+
+        timeout = max(self.MIN_ENCODE_TIMEOUT, duration * self.ENCODE_TIMEOUT_RATE) * max(len(profiles), 1)
+        try:
+            result = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=timeout)
+        except subprocess.TimeoutExpired as e:
+            stats['errors'].append(repr(e))
+            return stats
+
+        elapsed = time.time() - start_time
+        if result.returncode != 0:
+            stats['errors'].append(result.stderr.decode(errors="replace")[-500:])
+            return stats
+
+        for profile in profiles:
+            stats['resolutions'][profile.resolution] = {'time': elapsed, 'encoder': 'libx264'}
+        stats['total_time'] = elapsed
+        return stats
 
     def create_scene_file(self, input_path: str, output_dir: str, base_name: str) -> None:
         """シークバーに出す場面の画像を、横に並べた1枚の画像にする"""
