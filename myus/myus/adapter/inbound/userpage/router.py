@@ -1,5 +1,5 @@
 from typing import assert_never
-from ninja import Router
+from ninja import Query, Router
 from django.http import HttpRequest
 from myus.usecase.channel.core import get_channel_data, get_user_channels
 from myus.usecase.subscribe.core import get_subscribe_channels
@@ -14,7 +14,7 @@ from ..advertise.convert import convert_advertises
 from ..advertise.schema import AdvertiseListOut
 from ..auth.router import auth_check
 from ..channel.schema import ChannelOut, ChannelOwnerOut
-from ..common.schema import ErrorOut
+from ..common.schema import ErrorOut, SearchIn
 from ..media.main.audio.convert import convert_audios
 from ..media.main.blog.convert import convert_blogs
 from ..media.main.chat.convert import convert_chats
@@ -113,8 +113,8 @@ class UserpageAPI:
 
     @staticmethod
     @router.get("/userpage/{ulid}/media", response={200: UserpageMediaOut, 400: ErrorOut, 500: ErrorOut})
-    def list_media(request: HttpRequest, ulid: str, channel: str = "", search: str = ""):
-        log.info("request", ulid=ulid, channel=channel, search=search)
+    def list_media(request: HttpRequest, ulid: str, input: Query[SearchIn]):
+        log.info("request", ulid=ulid, input=input)
 
         user_ret = get_user_data(ulid=ulid)
         if user_ret.is_err:
@@ -125,8 +125,8 @@ class UserpageAPI:
             return 400, ErrorOut(type=ErrorType.NOT_FOUND, message="error.userNotFound")
 
         channel_id = 0
-        if channel:
-            channel_ret = get_channel_data(channel)
+        if input.channel:
+            channel_ret = get_channel_data(input.channel)
             if channel_ret.is_err:
                 return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -135,7 +135,7 @@ class UserpageAPI:
                 return 400, ErrorOut(type=ErrorType.NOT_FOUND, message="error.channelNotFound")
             channel_id = obj.id
 
-        media_ret = get_userpage_media(8, search, owner_id=user.user.id, channel_id=channel_id)
+        media_ret = get_userpage_media(8, input.search, owner_id=user.user.id, channel_id=channel_id)
         if media_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -153,8 +153,8 @@ class UserpageAPI:
 
     @staticmethod
     @router.get("/userpage/{ulid}/advertise", response={200: AdvertiseListOut, 400: ErrorOut, 500: ErrorOut})
-    def list_advertise(request: HttpRequest, ulid: str, search: str = ""):
-        log.info("request", ulid=ulid, search=search)
+    def list_advertise(request: HttpRequest, ulid: str, input: Query[SearchIn]):
+        log.info("request", ulid=ulid, input=input)
 
         user_ret = get_user_data(ulid=ulid)
         if user_ret.is_err:
@@ -164,7 +164,7 @@ class UserpageAPI:
         if user is None:
             return 400, ErrorOut(type=ErrorType.NOT_FOUND, message="error.userNotFound")
 
-        advertises_ret = get_userpage_advertises(search, owner_id=user.user.id)
+        advertises_ret = get_userpage_advertises(input.search, owner_id=user.user.id)
         if advertises_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 

@@ -1,7 +1,7 @@
 from typing import assert_never
-from ninja import Router, File, Form, UploadedFile
+from ninja import Router, File, Form, Query, UploadedFile
 from django.http import HttpRequest
-from myus.domain.advertise.interface import AD_PAGE_SIZE, PageOption
+from myus.domain.advertise.interface import PageOption
 from myus.usecase.advertise.core import get_global_advertises, get_personal_advertises, increment_advertise_view, get_advertises_me, get_advertise_me, create_advertise, update_advertise, delete_advertises
 from myus.usecase.advertise.dto import AdvertiseCreateDTO, AdvertiseUpdateDTO
 from myus.utils.common.logger import log
@@ -11,7 +11,7 @@ from myus.utils.functions.common import get_client_ip
 from .convert import convert_advertises
 from .schema import AdvertiseListOut, AdvertiseViewOut, AdvertiseCreateIn, AdvertiseCreateOut, AdvertiseOut, AdvertiseUpdateIn
 from ..auth.router import auth_check
-from ..common.schema import BulkDeleteIn, ErrorOut, Limit, Offset, SuccessOut
+from ..common.schema import BulkDeleteIn, ErrorOut, SearchIn, SuccessOut
 
 
 class AdvertiseAPI:
@@ -51,8 +51,8 @@ class AdvertiseAPI:
 
     @staticmethod
     @router.get("/me", response={200: AdvertiseListOut, 400: ErrorOut, 500: ErrorOut})
-    def list_me(request: HttpRequest, search: str = "", limit: Limit = AD_PAGE_SIZE, offset: Offset = 0):
-        log.info("request", search=search, limit=limit, offset=offset)
+    def list_me(request: HttpRequest, input: Query[SearchIn]):
+        log.info("request", input=input)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -62,7 +62,7 @@ class AdvertiseAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        objs_ret = get_advertises_me(user_id, search, PageOption(limit=limit, offset=offset))
+        objs_ret = get_advertises_me(user_id, input.search, PageOption(limit=input.limit, offset=input.offset))
         if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 

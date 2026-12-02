@@ -1,7 +1,6 @@
 from typing import assert_never
 from ninja import Query, Router
 from django.http import HttpRequest
-from myus.domain.media.common import MEDIA_PAGE_SIZE
 from myus.usecase.media.main.chat.core import get_chats_me, get_chat_me, update_chat, delete_chats, create_chat, get_chats, get_chat_detail
 from myus.usecase.media.main.chat.dto import ChatCreateDTO, ChatUpdateDTO
 from myus.utils.common.logger import log
@@ -14,7 +13,7 @@ from ...interaction.message.convert import convert_messages
 from ...metadata.hashtag.convert import convert_hashtags
 from ....auth.router import auth_check
 from ....channel.convert import convert_channel
-from ....common.schema import BulkDeleteIn, ErrorOut, Limit, Offset, SearchIn, SuccessOut
+from ....common.schema import BulkDeleteIn, ErrorOut, SearchIn, SuccessOut
 from ....payment.convert import convert_product
 from ....user.convert import convert_media_user
 
@@ -59,8 +58,8 @@ class ChatAPI:
 
     @staticmethod
     @router.get("/me", response={200: ChatListOut, 400: ErrorOut, 500: ErrorOut})
-    def list_me(request: HttpRequest, search: str = "", channel: str = "", limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
-        log.info("request", search=search, channel=channel, limit=limit, offset=offset)
+    def list_me(request: HttpRequest, input: Query[SearchIn]):
+        log.info("request", input=input)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -70,7 +69,7 @@ class ChatAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        objs_ret = get_chats_me(user_id, search, channel, limit, offset)
+        objs_ret = get_chats_me(user_id, input.search, input.channel, input.limit, input.offset)
         if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
