@@ -15,6 +15,24 @@
 - 本物の Stripe のテスト環境で `invoice.paid`・`charge.refunded`・`payout.paid` を通し、取引・明細・入金が正しく作られるかを確かめる
 - Stripe CLI で `customer.subscription.*` を送り、`es_event` と `Subscription`・`UserPlan` が正しく作られるかを確かめる
 
+### 値段を円にまとめ、海外はアダプティブプライシングにする
+
+2026-11-25 に決めた方針。値段は円だけで決め、海外の買う人には Stripe Checkout のアダプティブプライシングで、その時の為替でその人の通貨に換算して見せ、その通貨で払ってもらう。換算の手数料 2〜4% は買う人が払う。料金プラン・有料コンテンツ・メンバーシップ・全体広告のすべてが対象。ユーザーガイドの文言は先にこの形に直してあり、今のコードと docs は円とドルの2通貨のまま。
+
+実装の前に確かめること：
+
+- 日本のアカウントで有効にできるか。Stripe の資料には事業者の国の書き方に分かりにくい所があるので、サポートに確かめる
+- Connect の destination charge で使えるか。プラットフォームの値段の通貨を、売上を受ける側の決済通貨に合わせる必要がある。`on_behalf_of` は使わず、円で決める
+- サブスクリプションの checkout で使えるか。料金プランとメンバーシップは、送金とプラットフォームの手数料の付け方まで確かめる
+- テスト環境では、`customer_email` を `test+location_US@example.com` のようにして国を変えて試す
+
+実装でやること：
+
+- 値段の通貨を円だけにする。ドルの値段・`Plan.prices` のドル・`country_currency`・ドルの値段の範囲の決まり・Stripe の Price の `currency_options` を消す
+- Checkout Sessions のままにする。Payment Intents API では使えない
+- 返金は、買った人の通貨で買ったときの為替で返る
+- `docs/myus.md` の「Adaptive Pricing は使わない」と、features.md の値段の範囲の文を直す
+
 ---
 
 ## Event Sourcing + CQRS
