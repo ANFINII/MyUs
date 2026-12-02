@@ -6,7 +6,7 @@ from django.utils import timezone
 from myus.domain.advertise.data import AdvertiseData
 from myus.domain.advertise.interface import AdvertiseInterface, FilterOption, PageOption, SortOption, AD_PAGE_SIZE
 from myus.domain.advertise.price import ad_format, format_rate, regions_price
-from myus.domain.advertise.validation import AD_VIDEO_MAX_SECONDS, AD_WEEKS
+from myus.domain.advertise.validation import AD_WEEKS, ad_video_max_seconds
 from myus.domain.payment.data import MoneyData
 from myus.domain.payment.plan import get_plan
 from myus.injectors.container import injector
@@ -47,7 +47,7 @@ def create_advertise(user_id: int, input: AdvertiseCreateDTO, image: UploadedFil
         return Result.err(upload_ret.err_value)
 
     duration = probe_upload(video, probe_duration) if video is not None else 0.0
-    if video is not None and not 0 < duration <= AD_VIDEO_MAX_SECONDS:
+    if video is not None and not 0 < duration <= ad_video_max_seconds(input.type):
         log.info("video too long", user_id=user_id, duration=duration)
         return Result.err(ValidationError("error.adVideoTooLong"))
 
@@ -291,7 +291,7 @@ def update_advertise(user_id: int, ulid: str, input: AdvertiseUpdateDTO, image: 
         return Result.err(ValidationError("error.adPeriodRequired"))
 
     duration = probe_upload(video, probe_duration) if video is not None else 0.0
-    if video is not None and not 0 < duration <= AD_VIDEO_MAX_SECONDS:
+    if video is not None and not 0 < duration <= ad_video_max_seconds(obj.type):
         log.info("video too long", ulid=ulid, duration=duration)
         return Result.err(ValidationError("error.adVideoTooLong"))
 
