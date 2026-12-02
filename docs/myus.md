@@ -589,11 +589,16 @@ flowchart TB
     Command -->|追記後の状態| SubProj["save_subscription_data<br/>save_user_plan_data"]
     SubProj --> SubTables[(Subscription<br/>UserPlan<br/>PaymentCustomer)]
 
+    Apply -->|支払・返金・購入・広告| TxCommand["save_captured_transaction_data<br/>save_refunded_transaction_data<br/>Transaction 集約"]
+    TxCommand -->|必要なイベントだけ追記| ES
+    TxCommand -->|追記後の状態| TxProj["project_transaction_data"]
+    TxProj --> TxTables[(PaymentTransaction)]
     Apply -->|支払・返金・入金・購入| PayProj["save_payment_data・record_refund<br/>save_payout_data など"]
-    PayProj --> PayTables[(PaymentTransaction<br/>PaymentLedgerEntry<br/>PaymentPayout<br/>Purchase)]
+    PayProj --> PayTables[(PaymentLedgerEntry<br/>PaymentPayout<br/>Purchase)]
 
     SubTables --> Screen[マイページ・料金プランの画面]
-    PayTables --> Ledger[export_ledger<br/>帳簿の CSV]
+    TxTables --> Ledger[export_ledger<br/>帳簿の CSV]
+    PayTables --> Ledger
 ```
 
 - `PaymentEvent` の届いた事実と `es_event` の集約の履歴が正で、ほかのテーブルはそこから作る投影。`replay_payment_events` で作り直せる
@@ -604,7 +609,7 @@ flowchart TB
 | 決済会社 | `PaymentInterface` の裏に隠し、Stripe の実装は `myus/adapter/outbound/payment/stripe/` に置く |
 | 受信 | webhook は検証と記録だけにし、反映は worker が行う（Inbox） |
 | 重複 | `PaymentEvent` の `(provider, event_id)` 一意制約。同じ webhook は1回だけ処理する |
-| 届く順番 | サブスクリプションは集約が判断する（古い事実・同じ状態ではイベントを生まない）。取引・入金は `last_event_at` を比べる |
+| 届く順番 | サブスクリプションと取引は集約が判断する（古い事実・同じ状態ではイベントを生まない）。入金は `last_event_at` を比べる |
 | 同時に届いたとき | `es_event` の `(aggregate_type, aggregate_id, seq)` 一意制約でぶつけ、コマンドを取り直す（楽観ロック） |
 | 集約 | `state.py`・`event.py`・`decide.py`・`apply.py` に分けた、I/O を持たない関数 |
 | 失敗 | worker が再試行し、30回で諦めて `log.error`。直したら `requeue_payment_events` で戻す |
@@ -695,6 +700,16 @@ flowchart TB
 - 集約の ID は決済会社のサブスクリプションの ID から `stripe:sub_xxx` の形で決めるので、ID を引くためのテーブルは持たない。同じサブスクリプションの最初のイベントが同時に届いても、`es_event` の一意制約でぶつかり、コマンドの再試行で片方にまとまる
 - `replay_payment_events` で流し直すと、まだ集約の無いサブスクリプションは古い順に集約が作られ、既にある集約はイベントが増えずに同じ状態から `Subscription`・`UserPlan` を作り直す。既存データの移行もこれで行う
 
+取引のイベントの反映：
+
+- 支払・購入・広告の支払・返金のイベントは、まず Transaction 集約に通す。集約は `myus/domain/payment/transaction/`、入口は `myus/usecase/payment/transaction/convert.py` の `save_captured_transaction_data`・`save_refunded_transaction_data`
+- イベントは確定 `Transaction.Captured.V1` と返金 `Transaction.Refunded.V1` の2つ。確定は最初の1回だけ、返金は確定のあとに1回だけ記録する。確定の前に返金が届いたらエラーにし、worker の再試行で確定を待つ
+- 確定のイベントには、決済会社の顧客の ID・ユーザーの ulid・サブスクリプションの ID・商品のコード・請求書番号・通貨・支払日時を入れる。サブスクリプションの支払では、そのときの `Subscription` の `product_code` を入れる
+- `PaymentTransaction` は、集約の状態から Projector の `project_transaction_data` が同じトランザクションで作る。顧客・サブスクリプション・売り手の ID はここで引く。`last_event_at` には集約が最後に受け入れた日時を入れ、比べない
+- 支払の失敗の webhook は、取引を変えないのでイベントにしない。ログだけ残す
+- 集約の ID は決済会社の PaymentIntent の ID から `stripe:pi_xxx` の形で決める
+- 既存の取引は、`replay_payment_events` で流し直すと集約が作られる
+
 料金プランの操作：
 
 - プランの変更 `PUT /payment/subscription`・`change_plan`：Stripe のサブスクリプションの料金を差し替え、Stripe が返したサブスクリプションを集約に通す `Subscription.PlanChanged.V1`。すぐに変わり、差額は日割りで次の請求で精算する。Stripe の `proration_behavior=create_prorations`。無料プランへの変更は解約で行う
@@ -766,6 +781,7 @@ flowchart TB
 #### 管理コマンド
 - `uv run python manage.py process_payment_events`：未反映のイベントを古い順に反映する worker。10秒ごとに繰り返し、`--once` で1回だけ。docker-compose の `myus_worker` で動かす。行をロックしていないので、同時に2つ動かさない
 - `uv run python manage.py requeue_payment_events`：反映を諦めたイベントの失敗回数を 0 に戻し、worker がもう一度反映するようにする
+- `uv run python manage.py reproject --projector Transaction --confirm`：Projector の進捗を消し、`es_event` にある Transaction の集約から `PaymentTransaction` を上書きする。明細・購入・広告が取引を指しているので、行は消さない。worker を止めてから実行する
 - `uv run python manage.py reproject --projector Subscription --confirm`：`Subscription` と Projector の進捗を消し、`es_event` にある Subscription の集約を最初のイベントの古い順に作り直す。`UserPlan` は状態から上書きする。`--confirm` が無いと何もしない。途中で失敗したら全部元に戻る。worker を止めてから実行する
 - `uv run python manage.py replay_payment_events --confirm`：取引・明細・入金・サブスクリプションを消し、反映済みの `PaymentEvent` を古い順に流し直して作り直す。`--confirm` が無いと何もしない。途中で失敗したら全部元に戻る。worker を止めてから実行する
 - `uv run python manage.py export_ledger --from 2026-01-01 --to 2026-12-31`：期間の明細を日本時間の CSV で出す。`--to` の日も含む。列は日時・決済会社・種類・金額・消費税額・通貨・取引 ID・請求書番号・入金 ID・入金日

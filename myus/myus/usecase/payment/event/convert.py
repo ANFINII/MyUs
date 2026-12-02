@@ -13,19 +13,17 @@ from myus.domain.payment.product.interface import FilterOption as ProductFilterO
 from myus.domain.payment.purchase.data import PurchaseData
 from myus.domain.payment.purchase.interface import FilterOption as PurchaseFilterOption, PageOption as PurchasePageOption, SortOption as PurchaseSortOption, PurchaseInterface
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
-from myus.domain.payment.transaction.data import TransactionData
-from myus.domain.payment.transaction.interface import FilterOption as TransactionFilterOption, PageOption as TransactionPageOption, SortOption as TransactionSortOption, TransactionInterface
+from myus.domain.payment.transaction.state import TransactionDetail
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import CommandError, FatalError, Result
 from myus.utils.enum.advertise import AdStatus
-from myus.utils.enum.payment import LedgerEntryType, PaymentStatus
-from myus.utils.functions.map import payment_status_rank
+from myus.utils.enum.payment import LedgerEntryType
 from myus.utils.functions.payment import included_tax
-from ..common import TAX_RATE, save_payment_customer_data
+from ..common import TAX_RATE
 from ..product.convert import get_purchase_expires_at_data
-from ..seller.convert import get_product_seller_id_data
 from ..subscription.convert import save_provider_subscription_data, delete_subscription_projection_data
+from ..transaction.convert import save_captured_transaction_data, save_refunded_transaction_data, delete_transaction_projection_data
 from ...user.core import get_user_data
 
 
@@ -75,11 +73,16 @@ def apply_payment_event(event: PaymentEventData) -> Result[None, CommandError]:
         case PaymentPaidContentData() as paid:
             ret = save_payment_data(event, paid)
         case PaymentFailedContentData():
-            ret = update_transaction_status(event, PaymentStatus.FAILED)
+            log.info("payment failed", external_id=event.external_id)
+            return Result.ok(None)
         case RefundContentData() as refund:
             ret = record_refund(event, refund)
         case PayoutContentData() as payout:
-            ret = save_payout_data(event, payout)
+            payout_ret = save_payout_data(event, payout)
+            if payout_ret.is_err:
+                return Result.err(payout_ret.err_value)
+
+            return Result.ok(None)
         case PurchasePaidContentData() as purchase:
             ret = save_purchase_data(event, purchase)
         case AdvertisePaidContentData() as advertise:
@@ -94,23 +97,8 @@ def apply_payment_event(event: PaymentEventData) -> Result[None, CommandError]:
 
 
 @Result.shield_exception()
-def save_payment_data(event: PaymentEventData, paid: PaymentPaidContentData) -> Result[None, FatalError]:
-    user_ret = get_user_data(ulid=paid.user_ulid)
-    if user_ret.is_err:
-        return Result.err(user_ret.err_value)
-
-    user = user_ret.ok_value
-    if user is None:
-        log.error("not found", external_id=event.external_id, user_ulid=paid.user_ulid)
-        return Result.err(FatalError("Payment user not found"))
-
-    customer_ret = save_payment_customer_data(user.user.id, event.provider, paid.customer_id)
-    if customer_ret.is_err:
-        return Result.err(customer_ret.err_value)
-
-    customer_id = customer_ret.ok_value
-    subscription_id = 0
-    seller_id = 0
+def save_payment_data(event: PaymentEventData, paid: PaymentPaidContentData) -> Result[None, CommandError]:
+    product_code = ""
     if len(paid.subscription_external_id) > 0:
         subscription_repo = injector.get(SubscriptionInterface)
         subscription_ids_ret = subscription_repo.get_ids(SubscriptionFilterOption(provider=event.provider.value, external_id=paid.subscription_external_id), SubscriptionSortOption(), SubscriptionPageOption(limit=1))
@@ -122,48 +110,29 @@ def save_payment_data(event: PaymentEventData, paid: PaymentPaidContentData) -> 
             log.warning("subscription not yet recorded", external_id=event.external_id, subscription=paid.subscription_external_id)
             return Result.err(FatalError("Payment subscription not yet recorded"))
 
-        subscription_id = subscription_ids[0]
-        subscriptions_ret = subscription_repo.bulk_get([subscription_id])
+        subscriptions_ret = subscription_repo.bulk_get(subscription_ids)
         if subscriptions_ret.is_err:
             return Result.err(subscriptions_ret.err_value)
 
         subscriptions = subscriptions_ret.ok_value
-        seller_ret = get_product_seller_id_data(subscriptions[0].product_code)
-        if seller_ret.is_err:
-            return Result.err(seller_ret.err_value)
+        product_code = subscriptions[0].product_code
 
-        seller_id = seller_ret.ok_value
-
-    transaction_ret = get_transaction_data(event)
+    detail = TransactionDetail(
+        external_id=event.external_id,
+        customer_id=paid.customer_id,
+        user_ulid=paid.user_ulid,
+        subscription_external_id=paid.subscription_external_id,
+        provider=event.provider,
+        product_code=product_code,
+        receipt_number=paid.receipt_number,
+        currency=paid.balance.currency,
+        paid_at=paid.balance.occurred_at,
+    )
+    transaction_ret = save_captured_transaction_data(detail, event.occurred_at)
     if transaction_ret.is_err:
         return Result.err(transaction_ret.err_value)
 
     payment_transaction = transaction_ret.ok_value
-    if payment_transaction is None or payment_transaction.last_event_at <= event.occurred_at:
-        status = PaymentStatus.CAPTURED
-        if payment_transaction is not None and payment_status_rank(payment_transaction.status) > payment_status_rank(status):
-            status = payment_transaction.status
-
-        transaction = TransactionData(
-            id=payment_transaction.id if payment_transaction is not None else 0,
-            payment_customer_id=customer_id,
-            subscription_id=subscription_id,
-            seller_id=seller_id,
-            external_id=event.external_id,
-            receipt_number=paid.receipt_number,
-            status=status,
-            currency=paid.balance.currency,
-            tax_rate=TAX_RATE,
-            paid_at=paid.balance.occurred_at,
-            last_event_at=event.occurred_at,
-        )
-        save_ret = save_transaction_data(transaction)
-        if save_ret.is_err:
-            return Result.err(save_ret.err_value)
-
-        transaction_id = save_ret.ok_value
-        payment_transaction = replace(transaction, id=transaction_id)
-
     ledger_ret = save_ledger_entry_data(payment_transaction.id, event.id, LedgerEntryType.SALE, [paid.balance])
     if ledger_ret.is_err:
         return Result.err(ledger_ret.err_value)
@@ -178,7 +147,7 @@ def save_payment_data(event: PaymentEventData, paid: PaymentPaidContentData) -> 
 
 
 @Result.shield_exception()
-def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContentData) -> Result[None, FatalError]:
+def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContentData) -> Result[None, CommandError]:
     user_ret = get_user_data(ulid=purchase.user_ulid)
     if user_ret.is_err:
         return Result.err(user_ret.err_value)
@@ -188,11 +157,6 @@ def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContentDat
         log.error("not found", external_id=event.external_id, user_ulid=purchase.user_ulid)
         return Result.err(FatalError("Purchase user not found"))
 
-    customer_ret = save_payment_customer_data(user.user.id, event.provider, purchase.customer_id)
-    if customer_ret.is_err:
-        return Result.err(customer_ret.err_value)
-
-    customer_id = customer_ret.ok_value
     product_repo = injector.get(ProductInterface)
     product_ids_ret = product_repo.get_ids(ProductFilterOption(ulid=purchase.product_code), ProductSortOption(), ProductPageOption(limit=1))
     if product_ids_ret.is_err:
@@ -204,32 +168,22 @@ def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContentDat
         return Result.err(products_ret.err_value)
 
     products = products_ret.ok_value
-    transaction_ret = get_transaction_data(event)
+    detail = TransactionDetail(
+        external_id=event.external_id,
+        customer_id=purchase.customer_id,
+        user_ulid=purchase.user_ulid,
+        subscription_external_id="",
+        provider=event.provider,
+        product_code=purchase.product_code,
+        receipt_number=purchase.receipt_number,
+        currency=purchase.balance.currency,
+        paid_at=purchase.balance.occurred_at,
+    )
+    transaction_ret = save_captured_transaction_data(detail, event.occurred_at)
     if transaction_ret.is_err:
         return Result.err(transaction_ret.err_value)
 
     payment_transaction = transaction_ret.ok_value
-    if payment_transaction is None:
-        transaction = TransactionData(
-            id=0,
-            payment_customer_id=customer_id,
-            subscription_id=0,
-            seller_id=products[0].seller_id if len(products) > 0 else 0,
-            external_id=event.external_id,
-            receipt_number=purchase.receipt_number,
-            status=PaymentStatus.CAPTURED,
-            currency=purchase.balance.currency,
-            tax_rate=TAX_RATE,
-            paid_at=purchase.balance.occurred_at,
-            last_event_at=event.occurred_at,
-        )
-        save_ret = save_transaction_data(transaction)
-        if save_ret.is_err:
-            return Result.err(save_ret.err_value)
-
-        transaction_id = save_ret.ok_value
-        payment_transaction = replace(transaction, id=transaction_id)
-
     sale_ret = save_ledger_entry_data(payment_transaction.id, event.id, LedgerEntryType.SALE, [purchase.balance])
     if sale_ret.is_err:
         return Result.err(sale_ret.err_value)
@@ -264,7 +218,7 @@ def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContentDat
 
 
 @Result.shield_exception()
-def save_ad_paid_data(event: PaymentEventData, paid: AdvertisePaidContentData) -> Result[None, FatalError]:
+def save_ad_paid_data(event: PaymentEventData, paid: AdvertisePaidContentData) -> Result[None, CommandError]:
     user_ret = get_user_data(ulid=paid.user_ulid)
     if user_ret.is_err:
         return Result.err(user_ret.err_value)
@@ -274,37 +228,22 @@ def save_ad_paid_data(event: PaymentEventData, paid: AdvertisePaidContentData) -
         log.error("not found", external_id=event.external_id, user_ulid=paid.user_ulid)
         return Result.err(FatalError("Advertise user not found"))
 
-    customer_ret = save_payment_customer_data(user.user.id, event.provider, paid.customer_id)
-    if customer_ret.is_err:
-        return Result.err(customer_ret.err_value)
-
-    customer_id = customer_ret.ok_value
-    transaction_ret = get_transaction_data(event)
+    detail = TransactionDetail(
+        external_id=event.external_id,
+        customer_id=paid.customer_id,
+        user_ulid=paid.user_ulid,
+        subscription_external_id="",
+        provider=event.provider,
+        product_code="",
+        receipt_number=paid.receipt_number,
+        currency=paid.balance.currency,
+        paid_at=paid.balance.occurred_at,
+    )
+    transaction_ret = save_captured_transaction_data(detail, event.occurred_at)
     if transaction_ret.is_err:
         return Result.err(transaction_ret.err_value)
 
     payment_transaction = transaction_ret.ok_value
-    if payment_transaction is None:
-        transaction = TransactionData(
-            id=0,
-            payment_customer_id=customer_id,
-            subscription_id=0,
-            seller_id=0,
-            external_id=event.external_id,
-            receipt_number=paid.receipt_number,
-            status=PaymentStatus.CAPTURED,
-            currency=paid.balance.currency,
-            tax_rate=TAX_RATE,
-            paid_at=paid.balance.occurred_at,
-            last_event_at=event.occurred_at,
-        )
-        save_ret = save_transaction_data(transaction)
-        if save_ret.is_err:
-            return Result.err(save_ret.err_value)
-
-        transaction_id = save_ret.ok_value
-        payment_transaction = replace(transaction, id=transaction_id)
-
     sale_ret = save_ledger_entry_data(payment_transaction.id, event.id, LedgerEntryType.SALE, [paid.balance])
     if sale_ret.is_err:
         return Result.err(sale_ret.err_value)
@@ -338,16 +277,12 @@ def save_ad_paid_data(event: PaymentEventData, paid: AdvertisePaidContentData) -
 
 
 @Result.shield_exception()
-def record_refund(event: PaymentEventData, refund: RefundContentData) -> Result[None, FatalError]:
-    transaction_ret = get_transaction_data(event)
+def record_refund(event: PaymentEventData, refund: RefundContentData) -> Result[None, CommandError]:
+    transaction_ret = save_refunded_transaction_data(event.provider, event.external_id, event.occurred_at)
     if transaction_ret.is_err:
         return Result.err(transaction_ret.err_value)
 
     payment_transaction = transaction_ret.ok_value
-    if payment_transaction is None:
-        log.warning("transaction not yet recorded", external_id=event.external_id)
-        return Result.err(FatalError("Refund transaction not yet recorded"))
-
     ledger_ret = save_ledger_entry_data(payment_transaction.id, event.id, LedgerEntryType.REFUND, refund.balances)
     if ledger_ret.is_err:
         return Result.err(ledger_ret.err_value)
@@ -355,10 +290,6 @@ def record_refund(event: PaymentEventData, refund: RefundContentData) -> Result[
     reversal_ret = save_ledger_entry_data(payment_transaction.id, event.id, LedgerEntryType.TRANSFER_REVERSAL, refund.transfer_balances)
     if reversal_ret.is_err:
         return Result.err(reversal_ret.err_value)
-
-    status_ret = update_transaction_status(event, PaymentStatus.REFUNDED)
-    if status_ret.is_err:
-        return Result.err(status_ret.err_value)
 
     purchase_repo = injector.get(PurchaseInterface)
     purchase_ids_ret = purchase_repo.get_ids(PurchaseFilterOption(transaction_id=payment_transaction.id), PurchaseSortOption(), PurchasePageOption())
@@ -428,52 +359,6 @@ def save_payout_data(event: PaymentEventData, payout: PayoutContentData) -> Resu
 
 
 @Result.shield_exception()
-def get_transaction_data(event: PaymentEventData) -> Result[TransactionData | None, FatalError]:
-    repo = injector.get(TransactionInterface)
-    ids_ret = repo.get_ids(TransactionFilterOption(provider=event.provider.value, external_id=event.external_id), TransactionSortOption(), TransactionPageOption(limit=1))
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    ids = ids_ret.ok_value
-    transactions_ret = repo.bulk_get(ids)
-    if transactions_ret.is_err:
-        return Result.err(transactions_ret.err_value)
-
-    transactions = transactions_ret.ok_value
-    if len(transactions) == 0:
-        return Result.ok(None)
-
-    return Result.ok(transactions[0])
-
-
-@Result.shield_exception()
-def update_transaction_status(event: PaymentEventData, status: PaymentStatus) -> Result[None, FatalError]:
-    transaction_ret = get_transaction_data(event)
-    if transaction_ret.is_err:
-        return Result.err(transaction_ret.err_value)
-
-    payment_transaction = transaction_ret.ok_value
-    if payment_transaction is None:
-        log.warning("not found", external_id=event.external_id, status=status.value)
-        return Result.ok(None)
-
-    if payment_status_rank(status) < payment_status_rank(payment_transaction.status):
-        log.info("status not downgraded", external_id=event.external_id, current=payment_transaction.status.value, status=status.value)
-        return Result.ok(None)
-
-    if payment_transaction.last_event_at > event.occurred_at:
-        log.info("event is older than applied", external_id=event.external_id, event_id=event.event_id)
-        return Result.ok(None)
-
-    save_ret = save_transaction_data(replace(payment_transaction, status=status, last_event_at=event.occurred_at))
-    if save_ret.is_err:
-        return Result.err(save_ret.err_value)
-
-    log.info("status updated", external_id=event.external_id, status=status.value)
-    return Result.ok(None)
-
-
-@Result.shield_exception()
 def save_processed_payment_event_data(event: PaymentEventData) -> Result[None, CommandError]:
     apply_ret = apply_payment_event(event)
     if apply_ret.is_err:
@@ -500,17 +385,6 @@ def save_failed_payment_event_data(event: PaymentEventData, error: str) -> Resul
     else:
         log.warning("process failed", event_id=event.event_id, event_type=event.event_type.value, attempts=attempts, error=error)
     return Result.ok(None)
-
-
-@Result.shield_exception()
-def save_transaction_data(data: TransactionData) -> Result[int, FatalError]:
-    repo = injector.get(TransactionInterface)
-    ret = repo.bulk_save([data])
-    if ret.is_err:
-        return Result.err(ret.err_value)
-
-    new_ids = ret.ok_value
-    return Result.ok(data.id if data.id != 0 else new_ids[0])
 
 
 @Result.shield_exception()
@@ -622,13 +496,7 @@ def delete_payment_projection_data() -> Result[None, FatalError]:
     if payout_ret.is_err:
         return Result.err(payout_ret.err_value)
 
-    transaction_repo = injector.get(TransactionInterface)
-    transaction_ids_ret = transaction_repo.get_ids(TransactionFilterOption(), TransactionSortOption(), TransactionPageOption())
-    if transaction_ids_ret.is_err:
-        return Result.err(transaction_ids_ret.err_value)
-
-    transaction_ids = transaction_ids_ret.ok_value
-    transaction_ret = transaction_repo.bulk_delete(transaction_ids)
+    transaction_ret = delete_transaction_projection_data()
     if transaction_ret.is_err:
         return Result.err(transaction_ret.err_value)
 
