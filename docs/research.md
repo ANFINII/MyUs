@@ -276,6 +276,31 @@
 - [Video resolution & aspect ratios - YouTube Help](https://support.google.com/youtube/answer/6375112)
 - [Upload High Dynamic Range videos - YouTube Help](https://support.google.com/youtube/answer/7126552)
 
+## プレイリスト
+
+調べた日：2026-12-02。確かめ方：検索した記事と公式のヘルプ。Spotify の無料プランの上限は、公式のページで確かめていない。
+
+| サービス | 無料で作れる数 | 有料で変わること |
+|---|---|---|
+| Spotify | 上限は見つからなかった | 広告なし・オフライン再生・好きな曲を選んで再生・スキップの回数・AI でプレイリストを作る |
+| YouTube Music | 無料で作れる。公開のプレイリストは1日に作れる数に上限がある | 広告なし・バックグラウンド再生・AI でプレイリストを作る |
+| SoundCloud | 無料と有料の違いは見つからなかった。1つのプレイリストは500曲まで | 有料で変わるのは、主にアップロードの上限 |
+
+- どのサービスも、プレイリストを作ることは無料で、数で分けていない。有料で売っているのは、聴き方の便利さと AI の機能
+- Spotify のユーザーが作ったプレイリストは、始めてからの合計で約96.7億。2024年の1年に作られたのは約7.25億。1人あたりの数は公表していない
+- 月に使う人を約7億人とすると、合計では1人あたり約14、1年では1人あたり約1つ作る計算。合計にはやめた人の分も入るので、今使っている人の数はこれより少ない。7億人は知識の値で、検索で裏を取っていない
+- 1人あたり一番多く作る国は韓国で、ほかの国より5割多い
+
+出典：
+
+- [Spotify Free vs Premium - What Hi-Fi?](https://www.whathifi.com/advice/spotify-free-vs-premium)
+- [Spotify Free vs. Premium - Tom's Guide](https://www.tomsguide.com/face-off/spotify-free-vs-premium)
+- [Make or edit a playlist - YouTube Music Help](https://support.google.com/youtubemusic/answer/7205933)
+- [YouTube rolls out an AI playlist generator for Premium users - TechCrunch](https://techcrunch.com/2026/02/10/youtube-rolls-out-an-ai-playlist-generator-for-premium-users)
+- [Playlist Limits - SoundCloud Help](https://help.soundcloud.com/hc/en-us/articles/360005673974-Playlist-Limits)
+- [Spotify Newsroom: data reveal](https://newsroom.spotify.com/tag/data-reveal/)
+- [There are 8bn user-curated playlists on Spotify - Music Business Worldwide](https://www.musicbusinessworldwide.com/there-are-8bn-user-curated-playlists-on-spotify-725m-created-this-year-alone-daniel-ek-says)
+
 ## 投稿の決まり
 
 調べた日：2026-11-15 と 2026-11-17。確かめ方：知識。
