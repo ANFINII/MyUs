@@ -575,15 +575,15 @@ def save_payment_projection_data() -> Result[int, CommandError]:
 
     ids = ids_ret.ok_value
     for start in range(0, len(ids), REPLAY_BATCH_SIZE):
-        events_ret = repo.bulk_get(ids[start:start + REPLAY_BATCH_SIZE])
-        if events_ret.is_err:
-            return Result.err(events_ret.err_value)
+        objs_ret = repo.bulk_get(ids[start:start + REPLAY_BATCH_SIZE])
+        if objs_ret.is_err:
+            return Result.err(objs_ret.err_value)
 
-        events = events_ret.ok_value
-        for event in events:
-            apply_ret = apply_payment_event(event)
+        objs = objs_ret.ok_value
+        for obj in objs:
+            apply_ret = apply_payment_event(obj)
             if apply_ret.is_err:
-                log.error("replay failed", event_id=event.event_id, error=apply_ret.err_value.message)
+                log.error("replay failed", event_id=obj.event_id, error=apply_ret.err_value.message)
                 return Result.err(apply_ret.err_value)
 
     log.info("replayed", count=len(ids))

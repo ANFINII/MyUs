@@ -36,12 +36,12 @@ def get_products_data(product_type: ProductType, object_ids: list[int]) -> Resul
 
 @Result.shield_exception()
 def get_product_data(product_type: ProductType, object_id: int) -> Result[ProductData | None, FatalError]:
-    products_ret = get_products_data(product_type, [object_id])
-    if products_ret.is_err:
-        return Result.err(products_ret.err_value)
+    objs_ret = get_products_data(product_type, [object_id])
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    products = products_ret.ok_value
-    return Result.ok(products[0] if len(products) > 0 else None)
+    objs = objs_ret.ok_value
+    return Result.ok(objs[0] if len(objs) > 0 else None)
 
 
 @Result.shield_exception()
@@ -89,12 +89,12 @@ def get_purchase_ids_data(product_ids: list[int], user_id: int = 0) -> Result[li
 
 @Result.shield_exception()
 def get_product_purchase_ids_data(product_type: ProductType, object_ids: list[int], user_id: int = 0) -> Result[list[int], FatalError]:
-    products_ret = get_products_data(product_type, object_ids)
-    if products_ret.is_err:
-        return Result.err(products_ret.err_value)
+    objs_ret = get_products_data(product_type, object_ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    products = products_ret.ok_value
-    purchase_ids_ret = get_purchase_ids_data([p.id for p in products], user_id)
+    objs = objs_ret.ok_value
+    purchase_ids_ret = get_purchase_ids_data([p.id for p in objs], user_id)
     if purchase_ids_ret.is_err:
         return Result.err(purchase_ids_ret.err_value)
 

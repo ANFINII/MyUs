@@ -37,13 +37,13 @@ def get_active_subscription_data(user_id: int) -> Result[SubscriptionData | None
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
-    subscriptions_ret = repo.bulk_get(ids)
-    if subscriptions_ret.is_err:
-        return Result.err(subscriptions_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    subscriptions = subscriptions_ret.ok_value
+    objs = objs_ret.ok_value
     not_canceled_at = datetime.min.replace(tzinfo=timezone.utc)
-    active_subscriptions = [s for s in subscriptions if s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE) and s.canceled_at == not_canceled_at]
+    active_subscriptions = [s for s in objs if s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE) and s.canceled_at == not_canceled_at]
     if len(active_subscriptions) == 0:
         return Result.ok(None)
 
@@ -288,9 +288,9 @@ def delete_subscription_projection_data() -> Result[None, FatalError]:
         return Result.err(subscription_ids_ret.err_value)
 
     subscription_ids = subscription_ids_ret.ok_value
-    subscription_ret = subscription_repo.bulk_delete(subscription_ids)
-    if subscription_ret.is_err:
-        return Result.err(subscription_ret.err_value)
+    obj_ret = subscription_repo.bulk_delete(subscription_ids)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
     progress_repo = injector.get(ProjectionProgressInterface)
     progress_ids_ret = progress_repo.get_ids(ProjectionProgressFilterOption(projector=ProjectorName.SUBSCRIPTION), ProjectionProgressSortOption(), ProjectionProgressPageOption())
@@ -338,7 +338,7 @@ def save_subscription_data(state: SubscriptionState) -> Result[None, FatalError]
 
     seller_ulid = seller_ulid_ret.ok_value
     status = convert_status(state)
-    subscription = SubscriptionData(
+    obj = SubscriptionData(
         id=ids[0] if len(ids) > 0 else 0,
         payment_customer_id=customer_id,
         seller_id=seller_ulid,
@@ -351,9 +351,9 @@ def save_subscription_data(state: SubscriptionState) -> Result[None, FatalError]
         canceled_at=detail.canceled_at,
         last_event_at=state.last_occurred_at,
     )
-    subscription_ret = repo.bulk_save([subscription])
-    if subscription_ret.is_err:
-        return Result.err(subscription_ret.err_value)
+    obj_ret = repo.bulk_save([obj])
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
     if detail.product_code in PLAN_MAP:
         user_plan_ret = save_user_plan_data(user, state)
@@ -383,12 +383,12 @@ def save_user_plan_data(user: UserAllData, state: SubscriptionState) -> Result[N
                 return Result.err(ids_ret.err_value)
 
             ids = ids_ret.ok_value
-            subscriptions_ret = repo.bulk_get(ids)
-            if subscriptions_ret.is_err:
-                return Result.err(subscriptions_ret.err_value)
+            objs_ret = repo.bulk_get(ids)
+            if objs_ret.is_err:
+                return Result.err(objs_ret.err_value)
 
-            subscriptions = subscriptions_ret.ok_value
-            active_subscriptions = [s for s in subscriptions if s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE)]
+            objs = objs_ret.ok_value
+            active_subscriptions = [s for s in objs if s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE)]
             if len(active_subscriptions) > 0:
                 return Result.ok(None)
 
