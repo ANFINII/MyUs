@@ -5,6 +5,7 @@ from django.core.management.base import BaseCommand
 from config.env import BASE_DIR
 from myus.domain.payment.event.data import PaymentEventContent
 from myus.domain.payment.subscription.event import SUBSCRIPTION_EVENT_CLASSES
+from myus.domain.payment.transaction.event import TRANSACTION_EVENT_CLASSES
 from myus.utils.functions.schema_compatibility import breaking_changes, read_schema, write_schema
 
 
@@ -13,7 +14,7 @@ SCHEMA_COMPATIBILITY_DIR = Path(BASE_DIR) / "tests" / "schema_compatibility"
 
 def event_schemas() -> dict[Path, dict[str, Any]]:
     payment_schemas = {SCHEMA_COMPATIBILITY_DIR / "payment_event" / f"{content.__name__}.json": TypeAdapter(content).json_schema() for content in get_args(PaymentEventContent.__value__)}
-    es_schemas = {SCHEMA_COMPATIBILITY_DIR / "es_event" / f"{event_type}.json": TypeAdapter(event_class).json_schema() for event_type, event_class in SUBSCRIPTION_EVENT_CLASSES.items()}
+    es_schemas = {SCHEMA_COMPATIBILITY_DIR / "es_event" / f"{event_type}.json": TypeAdapter(event_class).json_schema() for event_type, event_class in (SUBSCRIPTION_EVENT_CLASSES | TRANSACTION_EVENT_CLASSES).items()}
     return payment_schemas | es_schemas
 
 

@@ -194,11 +194,11 @@ class ComicData:
 
 ## 集約
 
-Event Sourcing の集約は、`domain/<ドメイン>/<集約>/` に置く。どれも I/O を持たない関数にする。今は `domain/payment/subscription/` だけ。
+Event Sourcing の集約は、`domain/<ドメイン>/<集約>/` に置く。どれも I/O を持たない関数にする。今は `domain/payment/subscription/`・`domain/payment/transaction/` の2つ。
 
 | ファイル | 置くもの |
 |---|---|
-| `state.py` | 状態の型。状態ごとに型を分ける。サブスクリプションは `IncompleteSubscription`・`ActiveSubscription`・`PastDueSubscription`・`EndedSubscription` |
+| `state.py` | 状態の型。状態ごとに型を分ける。サブスクリプションは `IncompleteSubscription`・`ActiveSubscription`・`PastDueSubscription`・`EndedSubscription`、取引は `CapturedTransaction`・`RefundedTransaction` |
 | `event.py` | イベントの型 |
 | `decide.py` | 今の状態と入力から、起こすイベントを決める。遷移してよいかもここで決める |
 | `apply.py` | 状態にイベントを当てて次の状態を作る `apply` と、履歴から状態を作り直す `replay` |

@@ -1,0 +1,85 @@
+{
+  "$defs": {
+    "Currency": {
+      "enum": [
+        "JPY",
+        "USD",
+        "EUR",
+        "GBP",
+        "CNY",
+        "KRW"
+      ],
+      "title": "Currency",
+      "type": "string"
+    },
+    "PaymentProvider": {
+      "enum": [
+        "Stripe"
+      ],
+      "title": "PaymentProvider",
+      "type": "string"
+    },
+    "TransactionDetail": {
+      "properties": {
+        "currency": {
+          "$ref": "#/$defs/Currency"
+        },
+        "customer_id": {
+          "title": "Customer Id",
+          "type": "string"
+        },
+        "external_id": {
+          "title": "External Id",
+          "type": "string"
+        },
+        "paid_at": {
+          "format": "date-time",
+          "title": "Paid At",
+          "type": "string"
+        },
+        "product_code": {
+          "title": "Product Code",
+          "type": "string"
+        },
+        "provider": {
+          "$ref": "#/$defs/PaymentProvider"
+        },
+        "receipt_number": {
+          "title": "Receipt Number",
+          "type": "string"
+        },
+        "subscription_external_id": {
+          "title": "Subscription External Id",
+          "type": "string"
+        },
+        "user_ulid": {
+          "title": "User Ulid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "external_id",
+        "customer_id",
+        "user_ulid",
+        "subscription_external_id",
+        "provider",
+        "product_code",
+        "receipt_number",
+        "currency",
+        "paid_at"
+      ],
+      "title": "TransactionDetail",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "detail": {
+      "$ref": "#/$defs/TransactionDetail"
+    }
+  },
+  "required": [
+    "detail"
+  ],
+  "title": "TransactionCaptured",
+  "type": "object"
+}

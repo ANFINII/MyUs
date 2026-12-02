@@ -27,7 +27,7 @@
 
 ### 今の状態
 
-Phase 1〜5 と Phase 6 の一部は完了した。済んだのは、ES の基盤・保存形式の検査・webhook の受け口と worker・Subscription 集約・解約の要求と結果の記録・Subscription の進捗つきの Projector と `reproject`。今の仕組みは [myus.md](myus.md) の「決済システム」、コードの決まりは [backend.md](backend.md) にある。
+Phase 1〜5 と Phase 6 の一部、Phase 7 の取引の集約は完了した。済んだのは、ES の基盤・保存形式の検査・webhook の受け口と worker・Subscription 集約・解約の要求と結果の記録・Subscription の進捗つきの Projector と `reproject`・Transaction 集約と Projector。今の仕組みは [myus.md](myus.md) の「決済システム」、コードの決まりは [backend.md](backend.md) にある。
 
 checkout を要求と結果に分けることと、Phase 6 の残り・Phase 7 以降は **保留**。進めるときは、その時点の規模と問題を見て Phase ごとに決める。解約で結果が分からないまま残った要求を自動で呼び直す worker は、必要になったら足す。今は次の解約で同じ冪等キーを使って呼び直す。
 
@@ -94,8 +94,8 @@ flowchart LR
 
 ### ⏸ Phase 7: 取引・入金・帳簿
 
-- `PaymentTransaction` の `Paid`・`Failed`・`Refunded` と `PaymentPayout` の `Paid` を集約にし、今のテーブルは query model にする
-- `Ledger` 集約は決済会社 × 会計年度の `Ledger(provider, fiscal_year)`。年度を閉じたら新しい記帳を拒否する
+- `PaymentPayout` を集約にし、今のテーブルは query model にする
+- `Ledger` 集約は決済会社 × 会計年度の `Ledger(provider, fiscal_year)`。会計年度は1月〜12月。年度を閉じたら新しい記帳を拒否する
 - 事実索引 `es_ledger_entry_index`：`(ledger_id, idempotency_key)` 一意。同じ明細を2回記帳しようとすると、2回目は重複のエラーになる
 - 帳簿の明細の query model を Projector で作り、`export_ledger` をそこから読む
 - ブログの有料部分で投影として作った売り手・購入・送金 `Transfer`・`TransferReversal` の明細も、このときに Ledger 集約のイベントに移す
