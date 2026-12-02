@@ -15,6 +15,10 @@
 - 本物の Stripe のテスト環境で `invoice.paid`・`charge.refunded`・`payout.paid` を通し、取引・明細・入金が正しく作られるかを確かめる
 - Stripe CLI で `customer.subscription.*` を送り、`es_event` と `Subscription`・`UserPlan` が正しく作られるかを確かめる
 
+### 直すもの
+
+- メンバー限定の有料のものを、メンバーでない人も買えてしまう。`create_product_checkout` がメンバーかどうかを確かめていない。買えても、中身を見るのにも、チャットに参加するのにもメンバーであることが要るので、使えない。決済を作る前に、メディアが `is_limited` ならメンバーか確かめ、メンバーでなければ断る。6つのメディアの有料のもの全部で同じ
+
 ---
 
 ## Event Sourcing + CQRS
