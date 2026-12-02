@@ -6,6 +6,7 @@ import { putSettingCustom } from 'api/internal/setting'
 import { UserCustomOut } from 'api/schema/setting'
 import { AiProvider, BarColor, FetchError, PlayerColor } from 'utils/constants/enum'
 import { barColorMap, playerColorMap } from 'utils/constants/map'
+import { hasPlanFeature } from 'utils/functions/user'
 import { useAi } from 'components/hooks/useAi'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
@@ -41,6 +42,7 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
   const barColorOptions = Object.values(BarColor).map((color) => ({ value: color, label: t(`setting.custom.barColors.${color}`), color: barColorMap[color] }))
   const playerColorOptions = Object.values(PlayerColor).map((color) => ({ value: color, label: t(`setting.custom.playerColors.${color}`), color: playerColorMap[color] }))
   const aiProviderOptions = Object.values(AiProvider).map((provider) => ({ value: provider, label: provider }))
+  const isAdHideable = hasPlanFeature(values.plan, 'hideGlobalAds')
   const isAiDisabled = values.plan === 'Free'
 
   const handleBack = () => router.push('/setting/custom')
@@ -76,7 +78,7 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
           {t('setting.custom.description')}
         </TableRow>
         <TableRow isIndent label={t('setting.custom.advertise')}>
-          {values.plan === 'Free' ? <Toggle isActive={values.isAdShown} disable /> : <Toggle isActive={values.isAdShown} onClick={handleAdShown} />}
+          {isAdHideable ? <Toggle isActive={values.isAdShown} onClick={handleAdShown} /> : <Toggle isActive={values.isAdShown} disable />}
         </TableRow>
         <TableRow isIndent label={t('setting.custom.barColor')}>
           <ColorSelect options={barColorOptions} value={values.barColor} className={style.color_select} onChange={handleBarColor} />
