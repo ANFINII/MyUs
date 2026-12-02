@@ -94,7 +94,7 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 
 | 型 | FE | 項目 |
 |---|---|---|
-| `UserpageOut` | あり | subscribeChannelUlids・avatar・banner・email・nickname・bio・followerCount・followeeCount・isFollow・joinedAt・channels |
+| `UserpageOut` | あり | avatar・banner・email・nickname・bio・followerCount・followeeCount・isFollow・joinedAt・subscribeChannelUlids・channels |
 | `UserpageMediaOut` | あり | videos・audios・blogs・comics・pictures・chats |
 
 ## ChannelAPI

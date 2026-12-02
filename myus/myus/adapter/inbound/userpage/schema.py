@@ -10,7 +10,6 @@ from ..media.main.video.schema import VideoOut
 
 
 class UserpageOut(BaseModel):
-    subscribe_channel_ulids: list[str]
     avatar: str
     banner: str
     email: str
@@ -20,6 +19,7 @@ class UserpageOut(BaseModel):
     followee_count: int
     is_follow: bool
     joined_at: datetime
+    subscribe_channel_ulids: list[str]
     channels: list[ChannelOut]
 
 

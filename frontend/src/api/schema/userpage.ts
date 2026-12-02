@@ -2,7 +2,6 @@ import { ChannelOut } from 'api/schema/channel'
 import { AudioOut, BlogOut, ChatOut, ComicOut, PictureOut, VideoOut } from 'api/schema/media'
 
 export interface UserpageOut {
-  subscribeChannelUlids: string[]
   avatar: string
   banner: string
   email: string
@@ -12,6 +11,7 @@ export interface UserpageOut {
   followeeCount: number
   isFollow: boolean
   joinedAt: Date
+  subscribeChannelUlids: string[]
   channels: ChannelOut[]
 }
 
