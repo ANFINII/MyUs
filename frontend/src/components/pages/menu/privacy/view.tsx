@@ -23,6 +23,8 @@ export default function Privacy(): React.JSX.Element {
           <p>{t('menu.privacy.purpose.p3')}</p>
           <p>{t('menu.privacy.purpose.p4')}</p>
           <p>{t('menu.privacy.purpose.p5')}</p>
+          <p>{t('menu.privacy.purpose.p6')}</p>
+          <p>{t('menu.privacy.purpose.p7')}</p>
         </section>
         <section>
           <h2>{t('menu.privacy.thirdParty.title')}</h2>
@@ -36,6 +38,9 @@ export default function Privacy(): React.JSX.Element {
           <p>{t('menu.privacy.external.p3')}</p>
           <p>{t('menu.privacy.external.p4')}</p>
           <p>{t('menu.privacy.external.p5')}</p>
+          <p>{t('menu.privacy.external.p6')}</p>
+          <p>{t('menu.privacy.external.p7')}</p>
+          <p>{t('menu.privacy.external.p8')}</p>
         </section>
         <section>
           <h2>{t('menu.privacy.security.title')}</h2>
