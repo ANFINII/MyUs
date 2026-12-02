@@ -1265,9 +1265,10 @@
         "p3": "ImprovMX, Gmail: forwarding and receiving contact emails",
         "p4": "zipcloud: looking up addresses from postal codes",
         "p5": "Google Fonts: displaying text",
-        "p6": "Google, OpenAI, Anthropic: when a user with AI integration asks the AI, the question and chat content are sent to the provider that user chose",
-        "p7": "The companies other than zipcloud are based in the United States, and personal information may be handled outside Japan.",
-        "p8": "Cookies are used to keep you logged in."
+        "p6": "Sentry: when an error occurs, the error details and the page and browser where it occurred are sent",
+        "p7": "Google, OpenAI, Anthropic: when a user with AI integration asks the AI, the question and chat content are sent to the provider that user chose",
+        "p8": "The companies other than zipcloud are based in the United States, and personal information may be handled outside Japan.",
+        "p9": "Cookies are used to keep you logged in."
       },
       "security": {
         "title": "Security",

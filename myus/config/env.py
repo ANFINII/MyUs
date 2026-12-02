@@ -59,6 +59,9 @@ class Environment:
     picture_bucket_name: str = ""
     comic_bucket_name: str = ""
 
+    # Sentry 本番だけ使う
+    sentry_dsn: str = ""
+
 
 def load_env(env_path: Path) -> None:
     """envファイルから環境変数を読み込む"""

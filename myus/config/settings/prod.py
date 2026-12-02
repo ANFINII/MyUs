@@ -1,4 +1,5 @@
 from config.env import env
+from config.sentry import init_sentry
 from config.settings.base import *
 
 DEBUG = False
@@ -86,3 +87,6 @@ STORAGES = {
     "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
 }
 MEDIA_BASE_URL = f"https://{env.media_domain}/"
+
+# Sentry
+init_sentry(env.sentry_dsn)

@@ -16,6 +16,7 @@
 | メディア | ffmpeg（HLS 変換） / video.js 10 / Tiptap |
 | 開発環境 | Docker Compose / uv / pnpm |
 | 静的解析・テスト | mypy / ruff / pytest / ESLint / Vitest |
+| エラーの監視 | Sentry（BE・FE。本番だけ） |
 | CI・配信 | GitHub Actions / S3 + CloudFront |
 | 本番のインフラ | AWS（EC2・RDS・S3・CloudFront・SSM）/ Terraform（[infrastructure.md](infrastructure.md)） |
 
