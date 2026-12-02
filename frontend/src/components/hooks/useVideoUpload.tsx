@@ -50,12 +50,20 @@ export function useVideoUpload(): OutProps {
     return ok(token)
   }
 
+  const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+    e.preventDefault()
+  }
+
   const handleUpload = async (file: File, channelUlid: string) => {
     setPercent(0)
     setIsUploading(true)
-    const ret = await upload(file, channelUlid)
-    setIsUploading(false)
-    return ret
+    window.addEventListener('beforeunload', handleBeforeUnload)
+    try {
+      return await upload(file, channelUlid)
+    } finally {
+      window.removeEventListener('beforeunload', handleBeforeUnload)
+      setIsUploading(false)
+    }
   }
 
   return { isUploading, percent, handleUpload }

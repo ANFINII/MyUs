@@ -1455,7 +1455,7 @@
           },
           "howto": {
             "h1": "In Manage, open Video and choose a video file and a thumbnail.",
-            "h2": "Large files are sent in parts, so uploads rarely stop midway.",
+            "h2": "Large files are sent in parts, so uploads rarely stop midway. Do not close or reload the tab until the upload finishes.",
             "h3": "After upload, the video is first published at up to 480p. Higher qualities are added as soon as they finish converting."
           },
           "spec": {
