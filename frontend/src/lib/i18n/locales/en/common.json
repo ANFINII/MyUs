@@ -123,6 +123,7 @@
     "membershipClosed": "This channel is not accepting new members",
     "joinSelf": "You cannot become a member of your own channel",
     "joined": "You are already a member",
+    "membersOnly": "Only members can buy this",
     "membershipHasMembers": "You cannot close a membership once anyone has joined",
     "sellerOnboardFailed": "Could not start the account registration. Please try again later",
     "sellerNotEnabled": "The account to receive earnings is not registered",

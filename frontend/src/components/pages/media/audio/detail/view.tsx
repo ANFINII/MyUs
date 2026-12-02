@@ -59,7 +59,7 @@ export default function AudioDetail(props: Props): React.JSX.Element {
             <HStack justify="between">
               <SpeedControl value={speed} onChange={handleSpeed} className={style.speed} />
               <div className={style.actions}>
-                {hires && product && <HiresDownload audioUlid={other.ulid} hires={hires} product={product} isPurchased={isOwner || isPurchased} />}
+                {hires && product && !isMemberLocked && <HiresDownload audioUlid={other.ulid} hires={hires} product={product} isPurchased={isOwner || isPurchased} />}
                 <PlaylistAdd audioUlid={other.ulid} />
               </div>
             </HStack>

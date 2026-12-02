@@ -12,6 +12,7 @@ from myus.utils.functions.common import create_frontend_url
 from myus.utils.functions.map import product_media_type
 from .convert import get_purchase_ids_data
 from ..common import PLATFORM_FEE_RATE, get_payment_repository
+from ..membership.convert import get_channel_member_data
 from ..seller.convert import get_payment_seller_data
 from ...media.common import get_media_repository
 from ...user.core import get_user_data
@@ -62,6 +63,16 @@ def create_product_checkout(user_id: int, product_ulid: str, locale: Locale) -> 
     if obj.seller_id == user_id:
         log.warning("own content", product_ulid=product_ulid, user_id=user_id)
         return Result.err(ValidationError("error.purchaseSelf"))
+
+    if media.is_limited:
+        member_ret = get_channel_member_data(media.channel, user_id)
+        if member_ret.is_err:
+            return Result.err(member_ret.err_value)
+
+        is_member = member_ret.ok_value
+        if not is_member:
+            log.info("not member", product_ulid=product_ulid, user_id=user_id)
+            return Result.err(ValidationError("error.membersOnly"))
 
     if isinstance(media, ChatData) and media.sale_ends_on is not None and localdate() > media.sale_ends_on:
         log.info("sale closed", product_ulid=product_ulid)
