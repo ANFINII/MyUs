@@ -1,13 +1,16 @@
 import os
 import shutil
+import subprocess
 import tempfile
 import time
 from dataclasses import dataclass
-from typing import Any
 from django.core.files import File
 from django.core.files.storage import default_storage
 from .video_converter import VideoConverter
 from ...common.logger import log
+
+
+FIRST_RESOLUTION = "480p"
 
 
 @dataclass(frozen=True, slots=True)
@@ -16,28 +19,49 @@ class VideoConvert:
     convert: str
 
 
-def convert_video(video_path: str) -> VideoConvert:
-    """保存済み動画を一時フォルダでエンコードして保存先に上げ、master.m3u8とconvert.mp4の相対パスを返す"""
+def first_resolution(resolutions: list[str]) -> str:
+    return FIRST_RESOLUTION if FIRST_RESOLUTION in resolutions else resolutions[0]
+
+
+def download_video(video_path: str, tmp_dir: str) -> str:
+    input_path = os.path.join(tmp_dir, os.path.basename(video_path))
+    with default_storage.open(video_path, "rb") as src, open(input_path, "wb") as dst:
+        shutil.copyfileobj(src, dst)
+    return input_path
+
+
+def upload_video_files(output_dir: str, video_dir: str) -> None:
+    for name in os.listdir(output_dir):
+        save_path = os.path.join(video_dir, name)
+        if default_storage.exists(save_path):
+            default_storage.delete(save_path)
+        with open(os.path.join(output_dir, name), "rb") as f:
+            default_storage.save(save_path, File(f))
+
+
+def convert_video_first(video_path: str) -> VideoConvert:
+    """先に1つの画質だけを HLS に変換し、一覧のプレビューの MP4 と一緒に上げる。公開はこの画質で始める"""
     video_dir = os.path.dirname(video_path)
     video_name = os.path.splitext(os.path.basename(video_path))[0]
+    start_time = time.time()
 
     try:
         with tempfile.TemporaryDirectory() as tmp_dir:
-            convert_path = os.path.join(tmp_dir, os.path.basename(video_path))
-            with default_storage.open(video_path, "rb") as src, open(convert_path, "wb") as dst:
-                shutil.copyfileobj(src, dst)
-
+            input_path = download_video(video_path, tmp_dir)
             output_dir = os.path.join(tmp_dir, "output")
-            encode_video(convert_path=convert_path, output_dir=output_dir)
-            for name in os.listdir(output_dir):
-                save_path = os.path.join(video_dir, name)
-                if default_storage.exists(save_path):
-                    default_storage.delete(save_path)
-                with open(os.path.join(output_dir, name), "rb") as f:
-                    default_storage.save(save_path, File(f))
+            converter = VideoConverter()
+            resolution = first_resolution(converter.target_resolutions(input_path))
+            stats = converter.transcode(input_path, output_dir, [resolution])
+            if resolution not in stats["resolutions"]:
+                raise ValueError(f"No resolution was converted: {stats['errors']}")
 
+            playlist_path = os.path.join(output_dir, f"{video_name}_{resolution}.m3u8")
+            converter.remux_mp4(playlist_path, os.path.join(output_dir, f"{video_name}_convert.mp4"))
+            upload_video_files(output_dir, video_dir)
+
+        log.info("encoded first", video_path=video_path, resolution=resolution, duration_sec=round(time.time() - start_time, 2))
         return VideoConvert(
-            video=os.path.join(video_dir, f"{video_name}_master.m3u8"),
+            video=os.path.join(video_dir, f"{video_name}_{resolution}.m3u8"),
             convert=os.path.join(video_dir, f"{video_name}_convert.mp4"),
         )
     except Exception as e:
@@ -45,64 +69,35 @@ def convert_video(video_path: str) -> VideoConvert:
         return VideoConvert(video="", convert="")
 
 
-def encode_video(convert_path: str, output_dir: str) -> dict[str, Any]:
-    """
-    動画をエンコードして統計情報を返す
+def convert_video_rest(video_path: str) -> str:
+    """残りの画質を HLS に変換し、全部の画質をまとめたマスタープレイリストと場面の画像を上げて、マスタープレイリストのパスを返す"""
+    video_dir = os.path.dirname(video_path)
+    video_name = os.path.splitext(os.path.basename(video_path))[0]
+    start_time = time.time()
 
-    Args:
-        convert_path: 変換元の動画ファイルパス
-        output_dir: 出力先ディレクトリ
+    try:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            input_path = download_video(video_path, tmp_dir)
+            output_dir = os.path.join(tmp_dir, "output")
+            os.makedirs(output_dir)
+            converter = VideoConverter()
+            resolutions = converter.target_resolutions(input_path)
+            first = first_resolution(resolutions)
+            rest = [r for r in resolutions if r != first]
+            stats = converter.transcode(input_path, output_dir, rest)
+            if len(stats["errors"]) > 0:
+                log.warning("encode failed", video_path=video_path, errors=stats["errors"])
 
-    Returns:
-        エンコード統計情報の辞書
+            converted = [r for r in resolutions if r == first or r in stats["resolutions"]]
+            converter.create_master_playlist(video_name, converted, output_dir)
+            try:
+                converter.create_scene_file(input_path, output_dir, video_name)
+            except (OSError, ValueError, subprocess.SubprocessError) as e:
+                log.error("generate failed", exc=e, video_path=video_path)
+            upload_video_files(output_dir, video_dir)
 
-    Raises:
-        ValueError: ファイルが存在しない場合や変換に失敗した場合
-    """
-    # ファイル存在チェック
-    if not os.path.exists(convert_path):
-        raise ValueError(f"Video file not found: {convert_path}")
-
-    # エンコード開始時刻を記録
-    encode_start_time = time.time()
-    log.info(
-        "========== エンコード開始 ==========",
-        name=os.path.basename(convert_path),
-        size=f"{os.path.getsize(convert_path) / 1024 / 1024:.2f} MB",
-        start_time=time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(encode_start_time))
-    )
-
-    # 動画変換実行
-    converter = VideoConverter()
-    conversion_stats = converter.transcode(input_path=convert_path, output_dir=output_dir, resolutions=None)
-    if conversion_stats.get("hls_path") is None:
-        raise ValueError(f"No resolution was converted: {conversion_stats.get('errors', [])}")
-
-    # エンコード終了時刻を記録
-    encode_end_time = time.time()
-    encode_duration = encode_end_time - encode_start_time
-
-    log.info(
-        "========== エンコード完了 ==========",
-        end_time=time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(encode_end_time)),
-        duration_sec=f"{encode_duration:.2f}秒",
-        duration_min=f"{encode_duration/60:.2f}分",
-        resolutions=list(conversion_stats.get('resolutions', {}).keys())
-    )
-
-    # 各解像度の処理時間
-    log.info("--- processing time by resolution ---")
-    if 'resolutions' in conversion_stats:
-        for res, info in conversion_stats['resolutions'].items():
-            log.info(f"  {res}: {info.get('time', 0):.2f}秒 (エンコーダ: {info.get('encoder', 'unknown')})")
-
-    log.info(f"ハードウェア使用統計: {conversion_stats.get('hardware_used', {})}")
-
-    # 統計情報に処理時間を追加
-    conversion_stats.update({
-        'encode_duration': encode_duration,
-        'encode_start_time': encode_start_time,
-        'encode_end_time': encode_end_time
-    })
-
-    return conversion_stats
+        log.info("encoded rest", video_path=video_path, resolutions=converted, duration_sec=round(time.time() - start_time, 2))
+        return os.path.join(video_dir, f"{video_name}_master.m3u8")
+    except Exception as e:
+        log.error("encode failed", exc=e, video_path=video_path)
+        return ""

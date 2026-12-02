@@ -6,9 +6,9 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.media import EncodeStatus
 from myus.utils.functions.convert.audio_converter import AudioConvert, convert_audio, delete_audio
-from myus.utils.functions.convert.video_encoding import VideoConvert, convert_video
+from myus.utils.functions.convert.video_encoding import VideoConvert, convert_video_first, convert_video_rest
 from myus.utils.functions.transaction import atomic_result
-from .convert import save_encode_failed_data, save_encoded_video_data, save_audio_encode_failed_data, save_encoded_audio_data
+from .convert import save_encode_failed_data, save_encoded_video_data, save_video_master_data, save_audio_encode_failed_data, save_encoded_audio_data
 
 
 ENCODE_RETRY_COUNT = 3
@@ -31,7 +31,7 @@ def encode_videos(limit: int) -> Result[int, FatalError]:
     for video in videos:
         result = VideoConvert(video="", convert="")
         for attempt in range(1, ENCODE_RETRY_COUNT + 1):
-            result = convert_video(video.video)
+            result = convert_video_first(video.video)
             if result.video != "":
                 break
             log.warning("encode failed", video_id=video.id, attempt=attempt)
@@ -47,6 +47,15 @@ def encode_videos(limit: int) -> Result[int, FatalError]:
         if save_ret.is_err:
             return Result.err(save_ret.err_value)
         encoded_count += 1
+
+        master = convert_video_rest(video.video)
+        if master == "":
+            log.error("rest gave up", video_id=video.id)
+            continue
+
+        master_ret = atomic_result(lambda: save_video_master_data(video.id, result.video, master))
+        if master_ret.is_err:
+            return Result.err(master_ret.err_value)
 
     return Result.ok(encoded_count)
 
