@@ -337,7 +337,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 - 詳細画面では、漫画と同じ `widgets/ImageViewer` で1枚ずつ切りかえる。選んだ画像の幅・高さ・形式を右に寄せて出す。画像の上では右クリックのメニューとドラッグを止める
 - 原寸の販売。値段を付けると `Product` を作り、買った人は投稿の全部の画像をダウンロードできる。保存しているのは上げた画像そのものなので、見せる画像とダウンロードする画像は同じファイル。見るのは誰でも全部できる
   - 売れる人の条件と通貨の決め方は「Product」の節。値段は作成のあと、編集画面で付ける
-  - 値段は 300〜5,000。ドルは 3.00〜50.00。範囲の外は `error.picturePriceRange`
+  - 値段は 300〜50,000。ドルは 3.00〜500.00。範囲の外は `error.picturePriceRange`。5,000 を超える値段を付けられるのは `Plan.is_high_price` が真のプランだけで、足りなければ `error.highPricePlanRequired`。値段を変えるときだけ確かめる
   - 買った人が商用で使ってよいかを、投稿者が `is_commercial` で決める。著作権の扱いは投稿者に任せる
   - 販売の入力は漫画と同じ `widgets/SaleInput` に、商用の可否の切り替えを入れる
   - 購入した人がいるときは、販売をやめることも、投稿を削除することもできない
@@ -753,7 +753,7 @@ flowchart TB
 #### メンバーシップ
 - 月額でチャンネルを応援する仕組み。チャンネルごとに1つで、段は1つだけ。月額は `Product` に種類 `Membership`、売る物の ID をチャンネルの id にして持つ
 - 開けるのは `Plan.is_membership` が真のプランで、口座の登録が済んでいるチャンネルの持ち主だけ。足りなければ `error.membershipPlanRequired`
-- 月額は 500〜10,000。範囲の外は `error.membershipPriceRange`。通貨の決め方は有料コンテンツと同じ。月額を変えると、これから入る人の月額だけが変わる
+- 月額は 300〜10,000。範囲の外は `error.membershipPriceRange`。通貨の決め方は有料コンテンツと同じ。月額を変えると、これから入る人の月額だけが変わる
 - 設定は `POST /payment/membership`・`save_membership`、状態は `GET /payment/membership`・`get_membership` で読む。月額と、持ち主のプランが下がって新しい加入を止めているか `is_closed`、見ている人が加入中か・解約予定か・期間の終わりを返す
 - 加入は `POST /payment/membership/checkout`・`create_membership_checkout`。自分のチャンネルでなく、持ち主のプランで開けて、まだ加入しておらず、持ち主の口座が使えるときだけ決済の画面を作る。月ごとの Price は Stripe の checkout の中で作る。有料コンテンツと同じ destination charge で、MyUs は月額の 15% `PLATFORM_FEE_RATE` を取る。決済が終わるとユーザーページに戻る
 - 毎月の支払 `invoice.paid` では、売上 `Sale` に加えて、投稿者への送金を `Transfer` で記録する。送金は `PaymentPaidContentData.transfer_balances` で受け取る

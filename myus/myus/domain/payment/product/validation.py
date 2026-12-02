@@ -12,11 +12,12 @@ HIRES_PRICE_MAX = 5000
 COMIC_PRICE_MIN = 300
 COMIC_PRICE_MAX = 5000
 PICTURE_PRICE_MIN = 300
-PICTURE_PRICE_MAX = 5000
+PICTURE_PRICE_MAX = 50000
+PICTURE_STANDARD_PRICE_MAX = 5000
 CHAT_PRICE_MIN = 500
 CHAT_PRICE_MAX = 50000
 CHAT_STANDARD_PRICE_MAX = 10000
-MEMBERSHIP_PRICE_MIN = 500
+MEMBERSHIP_PRICE_MIN = 300
 MEMBERSHIP_PRICE_MAX = 10000
 
 
@@ -42,9 +43,11 @@ def standard_price_max(product_type: ProductType) -> int:
     match product_type:
         case ProductType.BLOG:
             return BLOG_STANDARD_PRICE_MAX
+        case ProductType.PICTURE:
+            return PICTURE_STANDARD_PRICE_MAX
         case ProductType.CHAT:
             return CHAT_STANDARD_PRICE_MAX
-        case ProductType.HIRES | ProductType.COMIC | ProductType.PICTURE | ProductType.MEMBERSHIP:
+        case ProductType.HIRES | ProductType.COMIC | ProductType.MEMBERSHIP:
             _, price_max = price_range(product_type)
             return price_max
         case _:
