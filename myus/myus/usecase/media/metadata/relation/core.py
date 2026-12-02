@@ -170,7 +170,7 @@ def update_relation(user_id: int, media_type: MediaType, ulid: str, parents: lis
         if key in linked:
             continue
 
-        notification_ret = create_notification_data(user_id, owner_id, NotificationTypeNo.DERIVE, media.id, NotificationObjectType(media_type.value))
+        notification_ret = create_notification_data(user_id, owner_id, NotificationTypeNo.RELATION, media.id, NotificationObjectType(media_type.value))
         if notification_ret.is_err:
             return Result.err(notification_ret.err_value)
 

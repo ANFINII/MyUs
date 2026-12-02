@@ -334,6 +334,7 @@ class SettingNotificationAPI:
             is_mention=notification.is_mention,
             is_like=notification.is_like,
             is_views=notification.is_views,
+            is_relation=notification.is_relation,
         )
 
         return 200, data

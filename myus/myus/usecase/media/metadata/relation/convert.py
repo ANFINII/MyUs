@@ -91,6 +91,29 @@ def get_parents_data(child_type: MediaType, child_id: int) -> Result[list[Relati
 
 
 @Result.shield_exception()
+def get_parent_titles_data(owner_id: int, child_type: MediaType, child_ids: list[int]) -> Result[dict[int, str], FatalError]:
+    objs_ret = get_relations_data(FilterOption(child_type=child_type, child_ids=child_ids))
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    titles: dict[tuple[MediaType, int], str] = {}
+    for media_type in MediaType:
+        medias_ret = get_relation_medias_data(media_type, [r.parent_id for r in objs if r.parent_type == media_type])
+        if medias_ret.is_err:
+            return Result.err(medias_ret.err_value)
+
+        medias = medias_ret.ok_value
+        titles.update({(media_type, m.id): m.title for m in medias if m.channel.owner.id == owner_id})
+
+    data: dict[int, str] = {}
+    for r in objs:
+        title = titles.get((r.parent_type, r.parent_id))
+        if title is not None:
+            data.setdefault(r.child_id, title)
+    return Result.ok(data)
+
+@Result.shield_exception()
 def get_children_ids_data(parent_type: MediaType, parent_id: int) -> Result[dict[MediaType, list[int]], FatalError]:
     objs_ret = get_relations_data(FilterOption(parent_type=parent_type, parent_ids=[parent_id]))
     if objs_ret.is_err:
