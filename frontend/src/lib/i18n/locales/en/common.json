@@ -1173,7 +1173,7 @@
       },
       "article7": {
         "title": "Article 7. Paid Content",
-        "p1": "Users who have registered an account to receive earnings can sell paid sections of blogs, comics, and hi-res audio. What you can sell depends on your plan.",
+        "p1": "Users who have registered an account to receive earnings can sell paid sections of blogs, comics, hi-res audio, and original images. What you can sell depends on your plan.",
         "p2": "At the time of payment, the sale price minus 15% is sent to the poster. The operator pays the payment processing fees.",
         "p3": "Content that someone has bought cannot be deleted or taken off sale.",
         "p4": "You shall use purchased content only for your personal enjoyment.",
@@ -1186,12 +1186,13 @@
         "p2": "The poster sets the price and the sales deadline. The chat cannot be bought after the deadline.",
         "p3": "Buyers can join the chat until the end of its period. For a chat without a period, buyers can join for 30 days after buying.",
         "p4": "At the time of payment, the sale price minus 15% is sent to the poster. The operator pays the payment processing fees.",
-        "p5": "Refunds are not accepted after purchase. However, we will refund it if you cannot join because of a defect."
+        "p5": "Refunds are not accepted after purchase. However, we will refund it if you cannot join because of a defect.",
+        "p6": "After a refund, the buyer can no longer join the chat. The earnings sent to the poster are also reversed."
       },
       "article9": {
         "title": "Article 9. Membership",
         "p1": "Users on the Premium plan or higher who have registered an account to receive earnings can open a membership for each channel.",
-        "p2": "The poster sets the monthly price between ¥100 and ¥10,000. A new price applies only to people who join after the change.",
+        "p2": "The poster sets the monthly price between ¥100 and ¥10,000, or between $1 and $100 in US dollars. A new price applies only to people who join after the change.",
         "p3": "Members pay on the day they join, and the membership then renews automatically every month. Members can see the members-only posts and chats on that channel.",
         "p4": "Members can cancel at any time and can still see members-only content until the end of the paid period. No prorated refund is given.",
         "p5": "At the time of each monthly payment, the payment minus 15% is sent to the poster. The operator pays the payment processing fees.",
@@ -1203,25 +1204,31 @@
         "p2": "The price depends on the selected regions, the number of weeks, whether the ad has a video, and the number of people using the Service. It is shown on the application page.",
         "p3": "You pay when you apply, and the ad starts running on the day you pay.",
         "p4": "Within 3 days after the ad starts running, you can stop it. We refund the amount paid minus the days already used. No refund is given after 3 days.",
-        "p5": "The ad is shown to people in the selected regions. The number of impressions is not guaranteed.",
+        "p5": "The ad is shown to people in the selected regions. People who are not logged in and others see only ads that selected all regions. The number of impressions is not guaranteed.",
         "p6": "Ads shall follow the prohibited acts in Article 4. The operator may stop an ad that violates them without notice, and no refund is given in that case.",
         "p7": "The operator is not responsible for the content of the ad's link or for any dealings between the advertiser and people who see the ad."
       },
       "article11": {
         "title": "Article 11. AI Integration",
         "p1": "If you register your own AI API key in custom settings, you can write chat messages based on answers from the AI. Availability depends on your plan.",
-        "p2": "When you ask the AI, your question and the chat's title, description, and messages are sent to the AI provider you registered.",
+        "p2": "When you ask the AI, your question, the chat's title and description, and the latest 50 messages with their posters' names are sent to the AI provider you registered.",
         "p3": "Paying the AI provider and following its terms are the responsibility of the person who registered the API key.",
         "p4": "The operator does not guarantee that AI answers are correct. Check the content before posting.",
         "p5": "API keys are stored encrypted and are deleted when you stop the AI integration."
       },
       "article12": {
-        "title": "Article 12. Disclaimer",
+        "title": "Article 12. Withdrawal",
+        "p1": "You can withdraw from Withdraw in the menu. After you withdraw, your account can no longer be used, and this cannot be undone.",
+        "p2": "Your paid plan and memberships you have joined are canceled, and future billing stops. You can no longer use the remaining period, and no prorated refund is given.",
+        "p3": "Content you posted and your user page stay public after you withdraw. If you want to remove them, delete them before you withdraw."
+      },
+      "article13": {
+        "title": "Article 13. Disclaimer",
         "p1": "The operator is not responsible for the content of posts.",
         "p2": "The Service may be stopped without notice for maintenance, failures, and other reasons."
       },
-      "article13": {
-        "title": "Article 13. Changes and Governing Law",
+      "article14": {
+        "title": "Article 14. Changes and Governing Law",
         "p1": "The operator may change these Terms. Changed Terms take effect when they are posted on this page.",
         "p2": "These Terms shall be governed by and construed in accordance with the laws of Japan. The district court having jurisdiction over the operator's address shall have exclusive agreed jurisdiction as the court of first instance for any dispute concerning the Service."
       }
@@ -1242,7 +1249,9 @@
         "p2": "To process payments for paid plans and paid content, and to send earnings to posters",
         "p3": "To send notices and emails",
         "p4": "To prevent misuse and improve the Service",
-        "p5": "To provide the feature for asking AI in chat"
+        "p5": "To provide the feature for asking AI in chat",
+        "p6": "IP addresses are used to count views, set the price of site-wide ads, and limit login attempts",
+        "p7": "Country and prefecture are used to choose where site-wide ads are shown and for regional statistics"
       },
       "thirdParty": {
         "title": "Disclosure to Third Parties",
@@ -1251,11 +1260,14 @@
       },
       "external": {
         "title": "Use of External Services",
-        "p1": "Stripe: payments and sending earnings to posters",
+        "p1": "Stripe: payments, identity verification of posters, and sending earnings to posters",
         "p2": "Amazon Web Services: storing and delivering data, and sending emails",
-        "p3": "Google, OpenAI, Anthropic: when a user with AI integration asks the AI, the question and chat content are sent to the provider that user chose",
-        "p4": "These companies are based in the United States, and personal information may be handled outside Japan.",
-        "p5": "Cookies are used to keep you logged in."
+        "p3": "ImprovMX, Gmail: forwarding and receiving contact emails",
+        "p4": "zipcloud: looking up addresses from postal codes",
+        "p5": "Google Fonts: displaying text",
+        "p6": "Google, OpenAI, Anthropic: when a user with AI integration asks the AI, the question and chat content are sent to the provider that user chose",
+        "p7": "The companies other than zipcloud are based in the United States, and personal information may be handled outside Japan.",
+        "p8": "Cookies are used to keep you logged in."
       },
       "security": {
         "title": "Security",
@@ -1265,7 +1277,7 @@
       "request": {
         "title": "Requests for Disclosure, Correction, or Deletion",
         "p1": "When you request disclosure, correction, deletion, or suspension of use of your personal information, we will respond without delay after confirming your identity.",
-        "p2": "You can withdraw from the settings page. Requests to delete information after withdrawal are accepted at our contact address."
+        "p2": "You can withdraw from Withdraw in the menu. Requests to delete information after withdrawal are accepted at our contact address."
       },
       "change": {
         "title": "Changes to This Policy",
@@ -1293,7 +1305,7 @@
       },
       "price": {
         "label": "Price",
-        "content": "Prices of paid plans are shown on the plans page, prices of paid content and paid chats are shown on each page, monthly membership prices are shown on the user page and on members-only posts, and prices of site-wide ads are shown on the application page. All prices include tax."
+        "content": "Prices of paid plans are shown on the plans page, prices of paid content and paid chats are shown on each page, monthly membership prices are shown on the user page and on members-only posts, and prices of site-wide ads are shown on the application page. Prices are shown in yen in Japan and in US dollars in other countries. Paid content, paid chats, and memberships are priced in the creator's country's currency. All prices include tax."
       },
       "extraFee": {
         "label": "Additional fees",
@@ -1305,7 +1317,7 @@
       },
       "paymentTiming": {
         "label": "Payment timing",
-        "content": "Paid plans and memberships are charged when you subscribe and then renewed and charged automatically every month. Paid content and paid chats are charged at the time of purchase. Site-wide ads are charged when you apply."
+        "content": "For paid plans and memberships, the first payment is made when you apply, and the subscription then renews and is paid automatically every month. When you change your paid plan, the difference is prorated by day and settled on the next bill. Paid content and paid chats are paid for at purchase. Site-wide ads are paid for when you apply."
       },
       "delivery": {
         "label": "Delivery",
@@ -1372,7 +1384,7 @@
       },
       "manage": {
         "label": "Manage posts",
-        "content": "Edit, hide, or delete your posts. You can also manage series and ads."
+        "content": "Edit, hide, or delete your posts. You can also manage series, playlists, and ads, and check view counts."
       }
     },
     "guide": {
@@ -1403,7 +1415,7 @@
           },
           "post": {
             "title": "Post your work",
-            "text": "Choose a media type from the cloud icon at the top right. Add a title, description, category, and hashtags, then post.",
+            "text": "Choose a media type from the cloud icon at the top right. Add a title, description, and category, then post. Add hashtags on the work's page after posting.",
             "link": "Go to Manage"
           },
           "deliver": {
@@ -1417,7 +1429,7 @@
         "nav": "Six media",
         "eyebrow": "6 MEDIA",
         "title": "Six media",
-        "lead": "Every media type supports likes, comments, view counts, categories, hashtags, and public or private posts.",
+        "lead": "Every media type supports likes, view counts, categories, hashtags, and public or private posts. All but Chat also support comments.",
         "detailView": "Detail page",
         "listView": "List",
         "howto": "How to use",
@@ -1563,7 +1575,7 @@
             "h3": "Use the switch to choose whether commercial use is allowed."
           },
           "spec": {
-            "s1": "Images are stored as is without resizing. Only data such as the shooting location is removed.",
+            "s1": "Images are stored as is without resizing. Data such as the shooting location is removed, and only the orientation is kept.",
             "s2": "On the detail page you can switch between images and see their width, height, and format.",
             "s3": "People who get them can download all the images at once."
           }
@@ -1590,7 +1602,7 @@
             "h1": "In Manage, open Chat and write a topic and description to open a room.",
             "h2": "You can set a deadline for posting. Without one, there is no deadline.",
             "h3": "Reply to a message to start a thread.",
-            "h4": "To make it paid, set a price and when sales close."
+            "h4": "To make it paid, set a price on the edit page. If the chat has a deadline, also set when sales close."
           },
           "spec": {
             "s1": "Messages reach everyone in the room right away.",
@@ -1638,9 +1650,8 @@
             "i1": "Add songs with the + on the audio detail page, or the + that appears when you hover over a card. You can create a new playlist on the spot.",
             "i2": "A playlist holds up to 200 songs. Each song can be added once.",
             "i3": "Play all to hear them in order in the mini player.",
-            "i5": "After you cancel, you can still view, play, and delete them."
-          },
-          "role": "Collect favorite songs"
+            "i4": "After you cancel, you can still view, play, and delete them."
+          }
         },
         "nest": {
           "collector": "Collected by viewers",
@@ -1697,14 +1708,14 @@
         "begin": {
           "title": "How to start",
           "items": {
-            "i2": "Register an account to receive payouts from Selling content on the plans page.",
-            "i3": "Set a price on the create or edit page of a post."
+            "i1": "Register an account to receive payouts from Selling content on the plans page.",
+            "i2": "Set a price on the create or edit page of a post."
           }
         },
         "currency": {
           "title": "Currency and prices",
           "items": {
-            "i1": "Prices are set in yen. Buyers outside Japan see the amount converted into their local currency at the current exchange rate on the payment screen, and pay in that currency. The conversion fee is included in their payment.",
+            "i1": "Prices are set in the creator's country's currency: yen in Japan and US dollars elsewhere. Buyers pay in that currency.",
             "i2": "If you downgrade your plan, works that already have a price stay available."
           }
         },
@@ -1718,8 +1729,8 @@
         },
         "advertise": {
           "title": "Running a site-wide ad",
-          "text": "Anyone can apply for a site-wide ad. It appears across the site and before videos, and is shown more often to people in the categories and regions you choose.",
-          "price": "From ¥300 per week, based on the number of active users, the number of weeks, and the video length.",
+          "text": "Anyone can apply for a site-wide ad. It appears across the site, only to people in the regions you choose. With a video, it also plays before and during videos.",
+          "price": "From ¥100 per week, based on the number of active users, the number of weeks, the regions, and whether it is an image or a video.",
           "note": "The fee for a site-wide ad is paid to MyUs and is separate from the 85% that creators receive."
         }
       },
@@ -1731,7 +1742,7 @@
         "items": {
           "follow": {
             "title": "Follow",
-            "text": "Follow people you like to get notified of their new posts. See who you follow and your followers from the side menu."
+            "text": "Follow people you like to get notified of their new posts. See who you follow from the side menu, and your followers from that page."
           },
           "subscribe": {
             "title": "Subscribe",
@@ -1759,7 +1770,7 @@
         "nav": "Plans",
         "eyebrow": "PLANS",
         "title": "Plans",
-        "lead": "Basic features such as posting, comments, and follows are available on the Free plan. Paid plans renew automatically every month, and you can cancel anytime. From outside Japan, you pay in your local currency at the current exchange rate.",
+        "lead": "Basic features such as posting, comments, and follows are available on the Free plan. Paid plans renew automatically every month, and you can cancel anytime. You pay in yen from Japan and in US dollars from other countries.",
         "groups": {
           "post": "Posting",
           "advertise": "Ads",

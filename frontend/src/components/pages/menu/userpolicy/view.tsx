@@ -68,6 +68,7 @@ export default function UserPolicy(): React.JSX.Element {
           <p>{t('menu.userpolicy.article8.p3')}</p>
           <p>{t('menu.userpolicy.article8.p4')}</p>
           <p>{t('menu.userpolicy.article8.p5')}</p>
+          <p>{t('menu.userpolicy.article8.p6')}</p>
         </section>
         <section>
           <h2>{t('menu.userpolicy.article9.title')}</h2>
@@ -100,11 +101,17 @@ export default function UserPolicy(): React.JSX.Element {
           <h2>{t('menu.userpolicy.article12.title')}</h2>
           <p>{t('menu.userpolicy.article12.p1')}</p>
           <p>{t('menu.userpolicy.article12.p2')}</p>
+          <p>{t('menu.userpolicy.article12.p3')}</p>
         </section>
         <section>
           <h2>{t('menu.userpolicy.article13.title')}</h2>
           <p>{t('menu.userpolicy.article13.p1')}</p>
           <p>{t('menu.userpolicy.article13.p2')}</p>
+        </section>
+        <section>
+          <h2>{t('menu.userpolicy.article14.title')}</h2>
+          <p>{t('menu.userpolicy.article14.p1')}</p>
+          <p>{t('menu.userpolicy.article14.p2')}</p>
         </section>
       </article>
     </Main>
