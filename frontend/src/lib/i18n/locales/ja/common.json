@@ -119,6 +119,7 @@
     "chatNotPurchased": "このチャットに参加するには購入が必要です",
     "membershipPlanRequired": "メンバーシップは Premium 以上のプランで開けます",
     "membershipPriceRange": "月額は 300〜10,000 の間にしてください",
+    "limitedNotOpen": "メンバー限定は、メンバーシップを開くと選べます",
     "membershipNotFound": "このチャンネルはメンバーシップを開いていません",
     "membershipClosed": "このチャンネルはメンバーの受付を止めています",
     "joinSelf": "自分のチャンネルのメンバーにはなれません",

@@ -28,7 +28,7 @@ from ...interaction.comment.convert import get_comments_data
 from ...metadata.category.convert import get_category_data
 from ....channel.core import get_channel_data
 from ....notification.convert import create_publish_notification_data
-from ....payment.membership.convert import get_channel_member_data
+from ....payment.membership.convert import get_channel_member_data, check_limited_data
 from ....payment.subscription.convert import get_video_max_size_data, get_video_ad_off_data
 
 
@@ -53,6 +53,11 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Re
     if channel.owner.id != user_id:
         log.warning("owner mismatch", channel_ulid=channel.ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.createFailed"))
+
+    if input.is_limited:
+        limited_ret = check_limited_data(user_id, channel)
+        if limited_ret.is_err:
+            return Result.err(limited_ret.err_value)
 
     ad_off_ret = get_video_ad_off_data(user_id)
     if ad_off_ret.is_err:
@@ -354,6 +359,11 @@ def update_video(user_id: int, ulid: str, input: VideoUpdateDTO, image: Uploaded
     if owner_id != user_id:
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
+
+    if input.is_limited and not obj.is_limited:
+        limited_ret = check_limited_data(user_id, obj.channel)
+        if limited_ret.is_err:
+            return Result.err(limited_ret.err_value)
 
     published_at_ret = update_published_at(obj.published_at, input.published_at, timezone.localtime())
     if published_at_ret.is_err:

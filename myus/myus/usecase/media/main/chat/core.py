@@ -25,7 +25,7 @@ from ...interaction.message.convert import get_messages_data
 from ...metadata.category.convert import get_category_data
 from ....channel.core import get_channel_data
 from ....notification.convert import create_notification_data, create_publish_notification_data
-from ....payment.membership.convert import get_channel_member_data, get_chat_joinable_data
+from ....payment.membership.convert import get_channel_member_data, check_limited_data, get_chat_joinable_data
 from ....payment.product.convert import get_active_purchase_data, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data
 from ....payment.seller.convert import get_seller_currency_data
 from ....payment.subscription.convert import get_high_price_data
@@ -48,6 +48,11 @@ def create_chat(user_id: int, input: ChatCreateDTO) -> Result[MediaCreateDTO, Wr
     if channel.owner.id != user_id:
         log.warning("owner mismatch", channel_ulid=channel.ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.createFailed"))
+
+    if input.is_limited:
+        limited_ret = check_limited_data(user_id, channel)
+        if limited_ret.is_err:
+            return Result.err(limited_ret.err_value)
 
     if input.ends_on is not None and timezone.localdate(input.published_at) > input.ends_on:
         return Result.err(ValidationError("error.publishedAtAfterPeriod"))
@@ -317,6 +322,11 @@ def update_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[None, W
     if owner_id != user_id:
         log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=owner_id)
         return Result.err(ForbiddenError("error.saveFailed"))
+
+    if input.is_limited and not obj.is_limited:
+        limited_ret = check_limited_data(user_id, obj.channel)
+        if limited_ret.is_err:
+            return Result.err(limited_ret.err_value)
 
     published_at_ret = update_published_at(obj.published_at, input.published_at, timezone.localtime())
     if published_at_ret.is_err:
