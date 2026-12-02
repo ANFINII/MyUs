@@ -137,17 +137,17 @@ class NotificationRepository(NotificationInterface):
 
     @Result.shield_exception()
     def delete_by_user(self, ulid: str, user_id: int) -> Result[None, FatalError]:
-        notification = Notification.objects.filter(ulid=ulid).first()
-        if notification is None:
+        obj = Notification.objects.filter(ulid=ulid).first()
+        if obj is None:
             return Result.ok(None)
-        notification.confirmed.add(user_id)
-        notification.deleted.add(user_id)
+        obj.confirmed.add(user_id)
+        obj.deleted.add(user_id)
         return Result.ok(None)
 
     @Result.shield_exception()
     def confirm(self, ulid: str, user_id: int) -> Result[None, FatalError]:
-        notification = Notification.objects.filter(ulid=ulid).first()
-        if notification is None:
+        obj = Notification.objects.filter(ulid=ulid).first()
+        if obj is None:
             return Result.ok(None)
-        notification.confirmed.add(user_id)
+        obj.confirmed.add(user_id)
         return Result.ok(None)

@@ -22,7 +22,7 @@ def convert_data(obj: Comment) -> CommentData:
 
 
 def marshal_data(data: CommentData) -> Comment:
-    comment = Comment(
+    obj = Comment(
         id=data.id if data.id != 0 else None,
         ulid=data.ulid if data.ulid else ulid.new(),
         author_id=data.author_id,
@@ -33,4 +33,4 @@ def marshal_data(data: CommentData) -> Comment:
         text=data.text,
         deleted_at=data.deleted_at,
     )
-    return comment
+    return obj

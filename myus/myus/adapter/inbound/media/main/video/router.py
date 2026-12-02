@@ -74,11 +74,11 @@ class VideoAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        videos_ret = get_videos_me(user_id, search, channel, limit, offset)
-        if videos_ret.is_err:
+        objs_ret = get_videos_me(user_id, search, channel, limit, offset)
+        if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        objs, total = videos_ret.ok_value
+        objs, total = objs_ret.ok_value
         return 200, VideoListOut(total=total, items=convert_videos(objs, is_owner=True))
 
     @staticmethod
@@ -94,19 +94,19 @@ class VideoAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        video_ret = get_video_me(user_id, ulid)
-        if video_ret.is_err:
-            message = video_ret.err_value.message
-            match video_ret.err_value:
+        obj_ret = get_video_me(user_id, ulid)
+        if obj_ret.is_err:
+            message = obj_ret.err_value.message
+            match obj_ret.err_value:
                 case NotFoundError():
                     return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case FatalError():
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:
-                    assert_never(video_ret.err_value)
+                    assert_never(obj_ret.err_value)
 
-        video = video_ret.ok_value
-        return 200, convert_videos([video], is_owner=True)[0]
+        obj = obj_ret.ok_value
+        return 200, convert_videos([obj], is_owner=True)[0]
 
     @staticmethod
     @router.get("", response={200: VideoListOut, 500: ErrorOut})
@@ -117,11 +117,11 @@ class VideoAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        videos_ret = get_videos(search, user_id=user_id, sort=sort, limit=limit, offset=offset)
-        if videos_ret.is_err:
+        objs_ret = get_videos(search, user_id=user_id, sort=sort, limit=limit, offset=offset)
+        if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        objs, total = videos_ret.ok_value
+        objs, total = objs_ret.ok_value
         data = VideoListOut(total=total, items=convert_videos(objs))
         return 200, data
 

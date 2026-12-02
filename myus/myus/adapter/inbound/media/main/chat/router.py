@@ -71,11 +71,11 @@ class ChatAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        chats_ret = get_chats_me(user_id, search, channel, limit, offset)
-        if chats_ret.is_err:
+        objs_ret = get_chats_me(user_id, search, channel, limit, offset)
+        if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        objs, total = chats_ret.ok_value
+        objs, total = objs_ret.ok_value
         return 200, ChatListOut(total=total, items=convert_chats(objs))
 
     @staticmethod
@@ -91,19 +91,19 @@ class ChatAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        chat_ret = get_chat_me(user_id, ulid)
-        if chat_ret.is_err:
-            message = chat_ret.err_value.message
-            match chat_ret.err_value:
+        obj_ret = get_chat_me(user_id, ulid)
+        if obj_ret.is_err:
+            message = obj_ret.err_value.message
+            match obj_ret.err_value:
                 case NotFoundError():
                     return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case FatalError():
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:
-                    assert_never(chat_ret.err_value)
+                    assert_never(obj_ret.err_value)
 
-        chat, product = chat_ret.ok_value
-        chat_out = convert_chats([chat])[0]
+        obj, product = obj_ret.ok_value
+        chat_out = convert_chats([obj])[0]
         return 200, chat_out.model_copy(update={"product": convert_product(product)})
 
     @staticmethod
@@ -115,11 +115,11 @@ class ChatAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        chats_ret = get_chats(search, user_id=user_id, sort=sort, limit=limit, offset=offset)
-        if chats_ret.is_err:
+        objs_ret = get_chats(search, user_id=user_id, sort=sort, limit=limit, offset=offset)
+        if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        objs, total = chats_ret.ok_value
+        objs, total = objs_ret.ok_value
         data = ChatListOut(total=total, items=convert_chats(objs))
         return 200, data
 

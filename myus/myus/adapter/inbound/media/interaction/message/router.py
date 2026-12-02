@@ -35,10 +35,10 @@ class MessageAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         poll = MessagePollCreateDTO(vote_limit=input.poll.vote_limit, ends_at=input.poll.ends_at, options=input.poll.options) if input.poll else None
-        message_ret = create_message(user_id, input.chat_ulid, input.text, input.parent_ulid, poll)
-        if message_ret.is_err:
-            message = message_ret.err_value.message
-            match message_ret.err_value:
+        obj_ret = create_message(user_id, input.chat_ulid, input.text, input.parent_ulid, poll)
+        if obj_ret.is_err:
+            message = obj_ret.err_value.message
+            match obj_ret.err_value:
                 case ForbiddenError():
                     return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
                 case NotFoundError():
@@ -46,9 +46,9 @@ class MessageAPI:
                 case FatalError():
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:
-                    assert_never(message_ret.err_value)
+                    assert_never(obj_ret.err_value)
 
-        obj = message_ret.ok_value
+        obj = obj_ret.ok_value
         data = MessageOut(
             ulid=obj.ulid,
             text=obj.text,

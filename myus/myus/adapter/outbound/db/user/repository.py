@@ -105,14 +105,14 @@ class UserRepository(UserInterface):
 
     @Result.shield_exception()
     def authenticate(self, login_id: str, password: str) -> Result[int | None, FatalError]:
-        user = User.objects.filter(username=login_id).first()
-        if user is None:
-            user = User.objects.filter(email=login_id).first()
+        obj = User.objects.filter(username=login_id).first()
+        if obj is None:
+            obj = User.objects.filter(email=login_id).first()
 
-        if user is None or not user.check_password(password):
+        if obj is None or not obj.check_password(password):
             return Result.ok(None)
 
-        return Result.ok(user.id)
+        return Result.ok(obj.id)
 
     @Result.shield_exception()
     def media_like(self, user_id: int, media_type: MediaType, media_id: int) -> Result[tuple[bool, int], FatalError]:

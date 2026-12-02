@@ -42,18 +42,18 @@ class UserAPI:
         if user_data is None:
             return 400, ErrorOut(type=ErrorType.NOT_FOUND, message="error.userNotFound")
 
-        user = user_data.user
+        obj = user_data.user
         custom = user_data.custom
         plan = get_plan(user_data.user_plan.plan)
 
         data = UserOut(
-            ulid=str(user.ulid),
-            avatar=create_url(str(user.avatar)),
-            nickname=user.nickname,
+            ulid=str(obj.ulid),
+            avatar=create_url(str(obj.avatar)),
+            nickname=obj.nickname,
             bar_color=custom.bar_color,
             player_color=custom.player_color,
-            is_active=user.is_active,
-            is_staff=user.is_staff,
+            is_active=obj.is_active,
+            is_staff=obj.is_staff,
             is_video_ad_off=plan is not None and plan.is_video_ad_off,
             is_ai_connected=plan is not None and plan.is_ai and custom.ai is not None,
         )

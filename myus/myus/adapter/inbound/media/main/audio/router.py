@@ -71,11 +71,11 @@ class AudioAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        audios_ret = get_audios_me(user_id, search, channel, limit, offset)
-        if audios_ret.is_err:
+        objs_ret = get_audios_me(user_id, search, channel, limit, offset)
+        if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        objs, total = audios_ret.ok_value
+        objs, total = objs_ret.ok_value
         return 200, AudioListOut(total=total, items=convert_audios(objs, is_owner=True))
 
     @staticmethod
@@ -91,20 +91,20 @@ class AudioAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        audio_ret = get_audio_me(user_id, ulid)
-        if audio_ret.is_err:
-            message = audio_ret.err_value.message
-            match audio_ret.err_value:
+        obj_ret = get_audio_me(user_id, ulid)
+        if obj_ret.is_err:
+            message = obj_ret.err_value.message
+            match obj_ret.err_value:
                 case NotFoundError():
                     return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case FatalError():
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:
-                    assert_never(audio_ret.err_value)
+                    assert_never(obj_ret.err_value)
 
-        audio, product = audio_ret.ok_value
-        audio_out = convert_audios([audio], is_owner=True)[0]
-        return 200, audio_out.model_copy(update={"hires": convert_hires(audio.hires), "product": convert_product(product)})
+        obj, product = obj_ret.ok_value
+        audio_out = convert_audios([obj], is_owner=True)[0]
+        return 200, audio_out.model_copy(update={"hires": convert_hires(obj.hires), "product": convert_product(product)})
 
     @staticmethod
     @router.get("", response={200: AudioListOut, 500: ErrorOut})
@@ -115,11 +115,11 @@ class AudioAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        audios_ret = get_audios(search, user_id=user_id, sort=sort, limit=limit, offset=offset)
-        if audios_ret.is_err:
+        objs_ret = get_audios(search, user_id=user_id, sort=sort, limit=limit, offset=offset)
+        if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        objs, total = audios_ret.ok_value
+        objs, total = objs_ret.ok_value
         data = AudioListOut(total=total, items=convert_audios(objs))
         return 200, data
 

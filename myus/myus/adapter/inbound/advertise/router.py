@@ -46,8 +46,8 @@ class AdvertiseAPI:
                 case _:
                     assert_never(create_ret.err_value)
 
-        advertise = create_ret.ok_value
-        return 200, AdvertiseCreateOut(ulid=advertise.ulid)
+        obj = create_ret.ok_value
+        return 200, AdvertiseCreateOut(ulid=obj.ulid)
 
     @staticmethod
     @router.get("/me", response={200: AdvertiseListOut, 400: ErrorOut, 500: ErrorOut})
@@ -62,11 +62,11 @@ class AdvertiseAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        advertises_ret = get_advertises_me(user_id, search, PageOption(limit=limit, offset=offset))
-        if advertises_ret.is_err:
+        objs_ret = get_advertises_me(user_id, search, PageOption(limit=limit, offset=offset))
+        if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        objs, total = advertises_ret.ok_value
+        objs, total = objs_ret.ok_value
         return 200, AdvertiseListOut(total=total, is_advertise=True, items=convert_advertises(objs, {}))
 
     @staticmethod
@@ -122,8 +122,8 @@ class AdvertiseAPI:
                 case _:
                     assert_never(ad_ret.err_value)
 
-        advertise = ad_ret.ok_value
-        return 200, convert_advertises([advertise], {})[0]
+        obj = ad_ret.ok_value
+        return 200, convert_advertises([obj], {})[0]
 
     @staticmethod
     @router.put("/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})

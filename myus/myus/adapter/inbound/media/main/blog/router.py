@@ -71,11 +71,11 @@ class BlogAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        blogs_ret = get_blogs_me(user_id, search, channel, limit, offset)
-        if blogs_ret.is_err:
+        objs_ret = get_blogs_me(user_id, search, channel, limit, offset)
+        if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        objs, total = blogs_ret.ok_value
+        objs, total = objs_ret.ok_value
         return 200, BlogListOut(total=total, items=convert_blogs(objs, is_owner=True))
 
     @staticmethod
@@ -91,20 +91,20 @@ class BlogAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        blog_ret = get_blog_me(user_id, ulid)
-        if blog_ret.is_err:
-            message = blog_ret.err_value.message
-            match blog_ret.err_value:
+        obj_ret = get_blog_me(user_id, ulid)
+        if obj_ret.is_err:
+            message = obj_ret.err_value.message
+            match obj_ret.err_value:
                 case NotFoundError():
                     return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
                 case FatalError():
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:
-                    assert_never(blog_ret.err_value)
+                    assert_never(obj_ret.err_value)
 
-        blog, product = blog_ret.ok_value
-        blog_out = convert_blogs([blog], is_owner=True)[0]
-        return 200, blog_out.model_copy(update={"paid_text": blog.paid_text, "product": convert_product(product)})
+        obj, product = obj_ret.ok_value
+        blog_out = convert_blogs([obj], is_owner=True)[0]
+        return 200, blog_out.model_copy(update={"paid_text": obj.paid_text, "product": convert_product(product)})
 
     @staticmethod
     @router.get("", response={200: BlogListOut, 500: ErrorOut})
@@ -115,11 +115,11 @@ class BlogAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        blogs_ret = get_blogs(search, user_id=user_id, sort=sort, limit=limit, offset=offset)
-        if blogs_ret.is_err:
+        objs_ret = get_blogs(search, user_id=user_id, sort=sort, limit=limit, offset=offset)
+        if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        objs, total = blogs_ret.ok_value
+        objs, total = objs_ret.ok_value
         data = BlogListOut(total=total, items=convert_blogs(objs))
         return 200, data
 

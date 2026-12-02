@@ -29,12 +29,12 @@ class HashtagAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        hashtags_ret = get_master_hashtags()
-        if hashtags_ret.is_err:
+        objs_ret = get_master_hashtags()
+        if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        hashtags = hashtags_ret.ok_value
-        return 200, [HashtagOut(ulid=h.ulid, name=h.name) for h in hashtags]
+        objs = objs_ret.ok_value
+        return 200, [HashtagOut(ulid=h.ulid, name=h.name) for h in objs]
 
     @staticmethod
     @router.put("", response={200: HashtagsOut, 400: ErrorOut, 500: ErrorOut})
@@ -49,8 +49,8 @@ class HashtagAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        hashtags = [HashtagDTO(ulid=h.ulid, name=h.name) for h in input.hashtags]
-        update_ret = update_media_hashtags(user_id, input.media_type, input.media_ulid, hashtags)
+        objs = [HashtagDTO(ulid=h.ulid, name=h.name) for h in input.hashtags]
+        update_ret = update_media_hashtags(user_id, input.media_type, input.media_ulid, objs)
         if update_ret.is_err:
             message = update_ret.err_value.message
             match update_ret.err_value:
