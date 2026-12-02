@@ -4,7 +4,8 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 
 - 並びの決まりは [order.md](order.md)、router のメソッドの名前は [backend.md](backend.md) の「router のメソッド」、FE の型の置き場と並びは [frontend.md](frontend.md) の「型の名前」にある
 - 項目は FE の名前で書く。BE は snake_case にした名前
-- 作品の FE の入力は、共通の `MediaCreateIn`・`MediaUpdateIn` を継ぐ
+- 作品の FE の入力は、共通の `MediaCreateIn`・`MediaUpdateIn` を継ぐ。そのため項目の並びは BE と違い、共通の項目 → 作品ごとの項目の順になる。この例外は [frontend.md](frontend.md) の「型の名前」に書いてある
+- FE の関数が「なし」のメソッドと、FE が「なし」の型は、FE の `api/internal` から呼ばないので要らない
 
 ## AuthAPI
 
@@ -12,8 +13,8 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 
 | メソッド | HTTP | URL | FE の関数 |
 |---|---|---|---|
-| `get` | GET | `/api/auth` | なし |
-| `refresh` | POST | `/api/auth/refresh` | なし |
+| `get` | GET | `/api/auth` | なし（BE どうしの通信で使う） |
+| `refresh` | POST | `/api/auth/refresh` | なし（`lib/axios/refresh.ts` から呼ぶ） |
 | `signup_email` | POST | `/api/auth/signup/email` | `postSignupEmail`（auth.ts） |
 | `signup_verify` | GET | `/api/auth/signup/verify` | `getSignupVerify`（auth.ts） |
 | `signup` | POST | `/api/auth/signup` | `postSignup`（auth.ts） |
@@ -144,7 +145,7 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | `get_seller` | GET | `/api/payment/seller` | `getPaymentSeller`（payment.ts） |
 | `create_seller_onboard` | POST | `/api/payment/seller/onboard` | `postPaymentSellerOnboard`（payment.ts） |
 | `list_seller_sale` | GET | `/api/payment/seller/sale` | `getPaymentSellerSales`（payment.ts） |
-| `create_webhook` | POST | `/api/payment/webhook` | なし |
+| `create_webhook` | POST | `/api/payment/webhook` | なし（Stripe から呼ばれる） |
 
 `adapter/inbound/payment/schema.py` と `api/schema/payment.ts`
 
@@ -172,7 +173,7 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | `PaymentSellerOut` | あり | currency・isAvailable・isRegistered・isEnabled |
 | `PaymentSaleOut` | あり | entryType・paymentType・currency・amount・fee・earning・occurredAt |
 | `PaymentSellerOnboardOut` | あり | url |
-| `PaymentWebhookOut` | なし | message |
+| `PaymentWebhookOut` | なし（Stripe だけが受ける） | message |
 
 ## AdvertiseAPI
 
