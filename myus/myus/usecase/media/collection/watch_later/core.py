@@ -26,7 +26,7 @@ def get_watch_later_videos(user_id: int) -> Result[list[VideoData], FatalError]:
 
     objs = objs_ret.ok_value
     video_ids = [w.video_id for w in objs]
-    videos_ret = get_videos("", media_ids=video_ids, limit=0)
+    videos_ret = get_videos(media_ids=video_ids, limit=0)
     if videos_ret.is_err:
         return Result.err(videos_ret.err_value)
 

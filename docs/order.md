@@ -51,7 +51,7 @@ const [isModal, setIsModal] = useState<boolean>(false)
 
 ## 型の項目
 
-Data・DTO・In・Out・FE の型の項目は、次の順に並べる。対応するモデルがある型は、モデルの列の並びを一番の基準にし、モデルと同じ並びにする。作るときの引数と、`const { title, content } = data` のように取り出すときも、元の型の定義の順にする。FE のコンポーネントの Props は対象外。FE の `api/schema` の型は、BE の同じ名前の In・Out と同じ並びにし、画面から送るファイル `image?: File` などは一番下に置く。
+Data・DTO・In・Out・FE の型の項目は、次の順に並べる。対応するモデルがある型は、モデルの列の並びを一番の基準にし、モデルと同じ並びにする。作るときの引数と、`const { title, content } = data` のように取り出すときも、元の型の定義の順にする。関数の引数もこの順にする。ただし、絞り込みに使う ID のリストは ID の後ろに置く: `get_videos(id, owner_id, channel_id, user_id, media_ids, search, sort, limit, offset)`。FE のコンポーネントの Props は対象外。FE の `api/schema` の型は、BE の同じ名前の In・Out と同じ並びにし、画面から送るファイル `image?: File` などは一番下に置く。
 
 1. ID: `id` → `ulid` → つながりの ID。`author_id`・`parent_id`・`object_id` など。種類と ID の組は離さず、種類を ID のすぐ前に置く: `object_type`・`object_id`、`aggregate_type`・`aggregate_id`、`type`・`type_id`、`type`・`object_id`、`type_name`・`object_ulid`。空になりうる ID（空文字の `parent_ulid` など）は、API の入力の型（In と、それを受ける DTO）でだけ、空にならない ID の後ろに置く。Data はモデルと同じく外部キーの位置に置く。作品を指す `media_type`・`ulid` も組にする。シリーズの `media_type` のように、入れる作品の種類を表すものは組にしない
 2. 値: 意味の近いものを並べる。区分・数・本文・金額などで、`MoneyData` も値として扱う

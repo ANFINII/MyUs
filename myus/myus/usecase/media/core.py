@@ -18,27 +18,27 @@ from ..user.core import get_user_data
 
 @Result.shield_exception()
 def get_home(limit: int, search: str, sort: MediaSort) -> Result[HomeDTO, FatalError]:
-    videos_ret = get_videos(search, sort=sort, limit=limit)
+    videos_ret = get_videos(search=search, sort=sort, limit=limit)
     if videos_ret.is_err:
         return Result.err(videos_ret.err_value)
 
-    audios_ret = get_audios(search, sort=sort, limit=limit)
+    audios_ret = get_audios(search=search, sort=sort, limit=limit)
     if audios_ret.is_err:
         return Result.err(audios_ret.err_value)
 
-    blogs_ret = get_blogs(search, sort=sort, limit=limit)
+    blogs_ret = get_blogs(search=search, sort=sort, limit=limit)
     if blogs_ret.is_err:
         return Result.err(blogs_ret.err_value)
 
-    comics_ret = get_comics(search, sort=sort, limit=limit)
+    comics_ret = get_comics(search=search, sort=sort, limit=limit)
     if comics_ret.is_err:
         return Result.err(comics_ret.err_value)
 
-    pictures_ret = get_pictures(search, sort=sort, limit=limit)
+    pictures_ret = get_pictures(search=search, sort=sort, limit=limit)
     if pictures_ret.is_err:
         return Result.err(pictures_ret.err_value)
 
-    chats_ret = get_chats(search, sort=sort, limit=limit)
+    chats_ret = get_chats(search=search, sort=sort, limit=limit)
     if chats_ret.is_err:
         return Result.err(chats_ret.err_value)
 
