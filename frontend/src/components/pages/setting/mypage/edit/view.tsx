@@ -167,7 +167,7 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
         <TableRow label={t('setting.mypage.description')}>
           <Textarea name="description" defaultValue={channel.description} onChange={handleChannelText} />
         </TableRow>
-        <TableRow isIndent label={t('setting.mypage.membership')}>
+        <TableRow label={t('setting.mypage.membership')}>
           <MembershipSetting channelUlid={channelUlid} plan={mypage.plan} />
         </TableRow>
       </Table>

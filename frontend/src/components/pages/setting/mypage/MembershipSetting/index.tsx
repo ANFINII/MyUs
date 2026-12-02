@@ -39,6 +39,8 @@ export default function MembershipSetting(props: Props): React.JSX.Element {
   const price = membership.data?.price
   const currency = price?.currency ?? seller.data?.currency
   const isPlanOk = hasPlanFeature(plan, 'membership')
+  const isSellerOk = !!seller.data?.isEnabled || price !== undefined
+  const isOpenable = isPlanOk && isSellerOk
 
   const handleModal = () => {
     setIsOpen(price !== undefined)
@@ -65,7 +67,7 @@ export default function MembershipSetting(props: Props): React.JSX.Element {
 
   const save = { name: t('action.save'), color: 'blue' as const, loading, onClick: handleSave }
   const cancel = { name: t('action.cancel'), color: 'white' as const, onClick: handleModal }
-  const actions = isPlanOk ? [save, cancel] : [cancel]
+  const actions = isOpenable ? [save, cancel] : [cancel]
 
   return (
     <HStack gap="8" justify="between">
@@ -73,14 +75,10 @@ export default function MembershipSetting(props: Props): React.JSX.Element {
       <Button color="white" size="s" name={price ? t('action.edit') : t('setting.mypage.membershipCreate')} onClick={handleModal} />
       <Modal open={isModal} onClose={handleModal} title={t('setting.mypage.membership')} size="s" actions={actions}>
         <VStack gap="8">
-          <ToggleCard label={t('setting.mypage.membershipOpen')} isActive={isOpen} disable={!isPlanOk} onClick={isPlanOk ? handleOpen : undefined} />
-          {!isPlanOk && <PlanHint text={t('setting.mypage.membershipPlanHint')} />}
-          {isOpen && (
-            <>
-              <Input label={t('setting.mypage.membershipPriceLabel', { currency })} type="number" name="price" value={text} onChange={handlePrice} />
-              <span>{t('setting.mypage.membershipHint')}</span>
-            </>
-          )}
+          <ToggleCard label={t('setting.mypage.membershipOpen')} isActive={isOpen} disable={!isOpenable} onClick={isOpenable ? handleOpen : undefined} />
+          {!isOpenable && <PlanHint text={isPlanOk ? t('manage.form.saleSellerHint') : t('setting.mypage.membershipPlanHint')} />}
+          <Input label={t('setting.mypage.membershipPriceLabel', { currency })} type="number" name="price" value={text} disabled={!isOpen} onChange={handlePrice} />
+          <span>{t('setting.mypage.membershipHint')}</span>
         </VStack>
       </Modal>
     </HStack>
