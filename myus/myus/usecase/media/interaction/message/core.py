@@ -25,22 +25,22 @@ from ....user.convert import get_author_data, get_author_map_data
 
 @Result.shield_exception()
 def get_replies(user_id: int, message_ulid: str) -> Result[list[MessageDTO], AccessError]:
-    message_ret = get_message_data(message_ulid)
-    if message_ret.is_err:
-        return Result.err(message_ret.err_value)
+    obj_ret = get_message_data(message_ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
-    message = message_ret.ok_value
-    if message is None:
+    obj = obj_ret.ok_value
+    if obj is None:
         return Result.err(NotFoundError("error.messageNotFound"))
 
     chat_repo = injector.get(ChatInterface)
-    chats_ret = chat_repo.bulk_get([message.chat_id])
+    chats_ret = chat_repo.bulk_get([obj.chat_id])
     if chats_ret.is_err:
         return Result.err(chats_ret.err_value)
 
     chats = chats_ret.ok_value
     if len(chats) == 0:
-        log.error("not found", chat_id=message.chat_id)
+        log.error("not found", chat_id=obj.chat_id)
         return Result.err(NotFoundError("error.messageNotFound"))
 
     joinable_ret = get_chat_joinable_data(chats[0], user_id)
@@ -58,22 +58,22 @@ def get_replies(user_id: int, message_ulid: str) -> Result[list[MessageDTO], Acc
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
-    messages_ret = repo.bulk_get(ids)
-    if messages_ret.is_err:
-        return Result.err(messages_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    messages = messages_ret.ok_value
-    author_map_ret = get_author_map_data(list({m.author_id for m in messages}))
+    objs = objs_ret.ok_value
+    author_map_ret = get_author_map_data(list({m.author_id for m in objs}))
     if author_map_ret.is_err:
         return Result.err(author_map_ret.err_value)
 
     author_map = author_map_ret.ok_value
-    reaction_map_ret = get_reaction_map_data([m.id for m in messages], user_id)
+    reaction_map_ret = get_reaction_map_data([m.id for m in objs], user_id)
     if reaction_map_ret.is_err:
         return Result.err(reaction_map_ret.err_value)
 
     reaction_map = reaction_map_ret.ok_value
-    poll_map_ret = get_poll_map_data([m.id for m in messages], user_id)
+    poll_map_ret = get_poll_map_data([m.id for m in objs], user_id)
     if poll_map_ret.is_err:
         return Result.err(poll_map_ret.err_value)
 
@@ -89,7 +89,7 @@ def get_replies(user_id: int, message_ulid: str) -> Result[list[MessageDTO], Acc
             reply_authors=[],
             reactions=reaction_map[m.id],
             poll=poll_map.get(m.id),
-        ) for m in messages
+        ) for m in objs
     ]
 
     return Result.ok(data)
@@ -106,13 +106,13 @@ def get_message_links(user_id: int | None, message_ulids: list[str]) -> Result[l
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
-    messages_ret = repo.bulk_get(ids)
-    if messages_ret.is_err:
-        return Result.err(messages_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    messages = messages_ret.ok_value
+    objs = objs_ret.ok_value
     chat_repo = injector.get(ChatInterface)
-    chats_ret = chat_repo.bulk_get(list({m.chat_id for m in messages}))
+    chats_ret = chat_repo.bulk_get(list({m.chat_id for m in objs}))
     if chats_ret.is_err:
         return Result.err(chats_ret.err_value)
 
@@ -126,7 +126,7 @@ def get_message_links(user_id: int | None, message_ulids: list[str]) -> Result[l
 
         joinable_map[chat.id] = joinable_ret.ok_value
 
-    author_map_ret = get_author_map_data(list({m.author_id for m in messages}))
+    author_map_ret = get_author_map_data(list({m.author_id for m in objs}))
     if author_map_ret.is_err:
         return Result.err(author_map_ret.err_value)
 
@@ -139,7 +139,7 @@ def get_message_links(user_id: int | None, message_ulids: list[str]) -> Result[l
             is_joinable=joinable_map[m.chat_id],
             created_at=m.created_at,
             author=author_map[m.author_id],
-        ) for m in messages if m.chat_id in chat_map
+        ) for m in objs if m.chat_id in chat_map
     ]
 
     return Result.ok(data)
@@ -216,13 +216,13 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str, po
         return Result.err(new_ids_ret.err_value)
 
     new_ids = new_ids_ret.ok_value
-    messages_ret = repo.bulk_get(new_ids)
-    if messages_ret.is_err:
-        return Result.err(messages_ret.err_value)
+    objs_ret = repo.bulk_get(new_ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    messages = messages_ret.ok_value
-    assert len(messages) > 0, "error.messageCreateFailed"
-    message = messages[0]
+    objs = objs_ret.ok_value
+    assert len(objs) > 0, "error.messageCreateFailed"
+    obj = objs[0]
 
     reply_receiver_id = 0
     if parent_id is not None:
@@ -233,29 +233,29 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str, po
         parent_messages = parent_messages_ret.ok_value
         if len(parent_messages) > 0:
             reply_receiver_id = parent_messages[0].author_id
-            notification_ret = create_notification_data(user_id, reply_receiver_id, NotificationTypeNo.REPLY, message.id, NotificationObjectType.MESSAGE)
+            notification_ret = create_notification_data(user_id, reply_receiver_id, NotificationTypeNo.REPLY, obj.id, NotificationObjectType.MESSAGE)
             if notification_ret.is_err:
-                log.error("create failed", error=notification_ret.err_value.message, object_type=NotificationObjectType.MESSAGE.value, object_id=message.id)
+                log.error("create failed", error=notification_ret.err_value.message, object_type=NotificationObjectType.MESSAGE.value, object_id=obj.id)
 
-    mention_ret = create_mention_notification_data(user_id, chats[0], message, reply_receiver_id, "")
+    mention_ret = create_mention_notification_data(user_id, chats[0], obj, reply_receiver_id, "")
     if mention_ret.is_err:
-        log.error("create failed", error=mention_ret.err_value.message, object_type=NotificationObjectType.MESSAGE.value, object_id=message.id)
+        log.error("create failed", error=mention_ret.err_value.message, object_type=NotificationObjectType.MESSAGE.value, object_id=obj.id)
 
-    poll_map_ret = get_poll_map_data([message.id], user_id)
+    poll_map_ret = get_poll_map_data([obj.id], user_id)
     if poll_map_ret.is_err:
         return Result.err(poll_map_ret.err_value)
 
     poll_map = poll_map_ret.ok_value
     data = MessageDTO(
-        ulid=message.ulid,
-        text=message.text,
+        ulid=obj.ulid,
+        text=obj.text,
         reply_count=0,
-        created_at=message.created_at,
-        updated_at=message.updated_at,
+        created_at=obj.created_at,
+        updated_at=obj.updated_at,
         author=author,
         reply_authors=[],
         reactions=[],
-        poll=poll_map.get(message.id),
+        poll=poll_map.get(obj.id),
     )
     return Result.ok(data)
 
@@ -263,26 +263,26 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str, po
 @Result.shield_exception()
 def update_message(user_id: int, message_ulid: str, text: str) -> Result[str, AccessError]:
     repo = injector.get(MessageInterface)
-    message_ret = get_message_data(message_ulid)
-    if message_ret.is_err:
-        return Result.err(message_ret.err_value)
+    obj_ret = get_message_data(message_ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
-    message = message_ret.ok_value
-    if message is None:
+    obj = obj_ret.ok_value
+    if obj is None:
         return Result.err(NotFoundError("error.messageUpdateFailed"))
 
-    if message.author_id != user_id:
+    if obj.author_id != user_id:
         log.warning("author mismatch", message_ulid=message_ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.messageUpdateFailed"))
 
     chat_repo = injector.get(ChatInterface)
-    chats_ret = chat_repo.bulk_get([message.chat_id])
+    chats_ret = chat_repo.bulk_get([obj.chat_id])
     if chats_ret.is_err:
         return Result.err(chats_ret.err_value)
 
     chats = chats_ret.ok_value
     if len(chats) == 0:
-        log.error("not found", chat_id=message.chat_id)
+        log.error("not found", chat_id=obj.chat_id)
         return Result.err(NotFoundError("error.messageUpdateFailed"))
 
     joinable_ret = get_chat_joinable_data(chats[0], user_id)
@@ -294,14 +294,14 @@ def update_message(user_id: int, message_ulid: str, text: str) -> Result[str, Ac
         log.warning("not joinable", message_ulid=message_ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.chatNotPurchased"))
 
-    updated_message = replace(message, text=text)
+    updated_message = replace(obj, text=text)
     save_ret = save_message_data(updated_message)
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
     reply_receiver_id = 0
-    if message.parent_id is not None:
-        parent_messages_ret = repo.bulk_get([message.parent_id])
+    if obj.parent_id is not None:
+        parent_messages_ret = repo.bulk_get([obj.parent_id])
         if parent_messages_ret.is_err:
             return Result.err(parent_messages_ret.err_value)
 
@@ -309,38 +309,38 @@ def update_message(user_id: int, message_ulid: str, text: str) -> Result[str, Ac
         if len(parent_messages) > 0:
             reply_receiver_id = parent_messages[0].author_id
 
-    mention_ret = create_mention_notification_data(user_id, chats[0], updated_message, reply_receiver_id, message.text)
+    mention_ret = create_mention_notification_data(user_id, chats[0], updated_message, reply_receiver_id, obj.text)
     if mention_ret.is_err:
-        log.error("create failed", error=mention_ret.err_value.message, object_type=NotificationObjectType.MESSAGE.value, object_id=message.id)
+        log.error("create failed", error=mention_ret.err_value.message, object_type=NotificationObjectType.MESSAGE.value, object_id=obj.id)
 
     return Result.ok(chats[0].ulid)
 
 
 @Result.shield_exception()
 def delete_message(user_id: int, message_ulid: str) -> Result[str, AccessError]:
-    message_ret = get_message_data(message_ulid)
-    if message_ret.is_err:
-        return Result.err(message_ret.err_value)
+    obj_ret = get_message_data(message_ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
-    message = message_ret.ok_value
-    if message is None:
+    obj = obj_ret.ok_value
+    if obj is None:
         return Result.err(NotFoundError("error.messageDeleteFailed"))
 
-    if message.author_id != user_id:
+    if obj.author_id != user_id:
         log.warning("author mismatch", message_ulid=message_ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.messageDeleteFailed"))
 
     chat_repo = injector.get(ChatInterface)
-    chats_ret = chat_repo.bulk_get([message.chat_id])
+    chats_ret = chat_repo.bulk_get([obj.chat_id])
     if chats_ret.is_err:
         return Result.err(chats_ret.err_value)
 
     chats = chats_ret.ok_value
     if len(chats) == 0:
-        log.error("not found", chat_id=message.chat_id)
+        log.error("not found", chat_id=obj.chat_id)
         return Result.err(NotFoundError("error.messageDeleteFailed"))
 
-    delete_ret = atomic_result(lambda: delete_message_data(message, user_id))
+    delete_ret = atomic_result(lambda: delete_message_data(obj, user_id))
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 
@@ -349,22 +349,22 @@ def delete_message(user_id: int, message_ulid: str) -> Result[str, AccessError]:
 
 @Result.shield_exception()
 def toggle_message_reaction(user_id: int, message_ulid: str, emoji: ReactionEmoji) -> Result[MessageReactionToggleDTO, AccessError]:
-    message_ret = get_message_data(message_ulid)
-    if message_ret.is_err:
-        return Result.err(message_ret.err_value)
+    obj_ret = get_message_data(message_ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
-    message = message_ret.ok_value
-    if message is None:
+    obj = obj_ret.ok_value
+    if obj is None:
         return Result.err(NotFoundError("error.messageNotFound"))
 
     chat_repo = injector.get(ChatInterface)
-    chats_ret = chat_repo.bulk_get([message.chat_id])
+    chats_ret = chat_repo.bulk_get([obj.chat_id])
     if chats_ret.is_err:
         return Result.err(chats_ret.err_value)
 
     chats = chats_ret.ok_value
     if len(chats) == 0:
-        log.error("not found", chat_id=message.chat_id)
+        log.error("not found", chat_id=obj.chat_id)
         return Result.err(NotFoundError("error.messageNotFound"))
 
     joinable_ret = get_chat_joinable_data(chats[0], user_id)
@@ -382,14 +382,14 @@ def toggle_message_reaction(user_id: int, message_ulid: str, emoji: ReactionEmoj
 
     author = author_ret.ok_value
     repo = injector.get(MessageReactionInterface)
-    ids_ret = repo.get_ids(ReactionFilterOption(message_ids=[message.id], user_id=user_id, emoji=emoji), ReactionSortOption(), ReactionPageOption())
+    ids_ret = repo.get_ids(ReactionFilterOption(message_ids=[obj.id], user_id=user_id, emoji=emoji), ReactionSortOption(), ReactionPageOption())
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
     is_reacted = len(ids) == 0
     if is_reacted:
-        save_ret = repo.bulk_save([MessageReactionData(id=0, message_id=message.id, user_id=user_id, emoji=emoji, created_at=datetime.min)])
+        save_ret = repo.bulk_save([MessageReactionData(id=0, message_id=obj.id, user_id=user_id, emoji=emoji, created_at=datetime.min)])
         if save_ret.is_err:
             return Result.err(save_ret.err_value)
     else:
@@ -397,7 +397,7 @@ def toggle_message_reaction(user_id: int, message_ulid: str, emoji: ReactionEmoj
         if delete_ret.is_err:
             return Result.err(delete_ret.err_value)
 
-    count_ids_ret = repo.get_ids(ReactionFilterOption(message_ids=[message.id], emoji=emoji), ReactionSortOption(), ReactionPageOption())
+    count_ids_ret = repo.get_ids(ReactionFilterOption(message_ids=[obj.id], emoji=emoji), ReactionSortOption(), ReactionPageOption())
     if count_ids_ret.is_err:
         return Result.err(count_ids_ret.err_value)
 
@@ -412,22 +412,22 @@ def toggle_message_reaction(user_id: int, message_ulid: str, emoji: ReactionEmoj
 
 @Result.shield_exception()
 def vote_message_poll(user_id: int, message_ulid: str, option_ulids: list[str]) -> Result[MessagePollUpdateDTO, AccessError]:
-    message_ret = get_message_data(message_ulid)
-    if message_ret.is_err:
-        return Result.err(message_ret.err_value)
+    obj_ret = get_message_data(message_ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
-    message = message_ret.ok_value
-    if message is None:
+    obj = obj_ret.ok_value
+    if obj is None:
         return Result.err(NotFoundError("error.messageNotFound"))
 
     chat_repo = injector.get(ChatInterface)
-    chats_ret = chat_repo.bulk_get([message.chat_id])
+    chats_ret = chat_repo.bulk_get([obj.chat_id])
     if chats_ret.is_err:
         return Result.err(chats_ret.err_value)
 
     chats = chats_ret.ok_value
     if len(chats) == 0:
-        log.error("not found", chat_id=message.chat_id)
+        log.error("not found", chat_id=obj.chat_id)
         return Result.err(NotFoundError("error.messageNotFound"))
 
     joinable_ret = get_chat_joinable_data(chats[0], user_id)
@@ -439,7 +439,7 @@ def vote_message_poll(user_id: int, message_ulid: str, option_ulids: list[str]) 
         log.warning("not joinable", message_ulid=message_ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.chatNotPurchased"))
 
-    poll_ret = get_poll_data(message.id)
+    poll_ret = get_poll_data(obj.id)
     if poll_ret.is_err:
         return Result.err(poll_ret.err_value)
 
@@ -465,40 +465,40 @@ def vote_message_poll(user_id: int, message_ulid: str, option_ulids: list[str]) 
         return Result.err(author_ret.err_value)
 
     author = author_ret.ok_value
-    poll_map_ret = get_poll_map_data([message.id], user_id)
+    poll_map_ret = get_poll_map_data([obj.id], user_id)
     if poll_map_ret.is_err:
         return Result.err(poll_map_ret.err_value)
 
     poll_map = poll_map_ret.ok_value
-    data = MessagePollUpdateDTO(chat_ulid=chats[0].ulid, user_ulid=author.ulid, voted_option_ulids=voted_option_ulids, poll=poll_map[message.id])
+    data = MessagePollUpdateDTO(chat_ulid=chats[0].ulid, user_ulid=author.ulid, voted_option_ulids=voted_option_ulids, poll=poll_map[obj.id])
     return Result.ok(data)
 
 
 @Result.shield_exception()
 def close_message_poll(user_id: int, message_ulid: str) -> Result[MessagePollUpdateDTO, AccessError]:
-    message_ret = get_message_data(message_ulid)
-    if message_ret.is_err:
-        return Result.err(message_ret.err_value)
+    obj_ret = get_message_data(message_ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
-    message = message_ret.ok_value
-    if message is None:
+    obj = obj_ret.ok_value
+    if obj is None:
         return Result.err(NotFoundError("error.messageNotFound"))
 
-    if message.author_id != user_id:
+    if obj.author_id != user_id:
         log.warning("author mismatch", message_ulid=message_ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.pollCloseFailed"))
 
     chat_repo = injector.get(ChatInterface)
-    chats_ret = chat_repo.bulk_get([message.chat_id])
+    chats_ret = chat_repo.bulk_get([obj.chat_id])
     if chats_ret.is_err:
         return Result.err(chats_ret.err_value)
 
     chats = chats_ret.ok_value
     if len(chats) == 0:
-        log.error("not found", chat_id=message.chat_id)
+        log.error("not found", chat_id=obj.chat_id)
         return Result.err(NotFoundError("error.messageNotFound"))
 
-    poll_ret = get_poll_data(message.id)
+    poll_ret = get_poll_data(obj.id)
     if poll_ret.is_err:
         return Result.err(poll_ret.err_value)
 
@@ -511,11 +511,11 @@ def close_message_poll(user_id: int, message_ulid: str) -> Result[MessagePollUpd
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
-    poll_map_ret = get_poll_map_data([message.id], user_id)
+    poll_map_ret = get_poll_map_data([obj.id], user_id)
     if poll_map_ret.is_err:
         return Result.err(poll_map_ret.err_value)
 
     poll_map = poll_map_ret.ok_value
-    data = MessagePollUpdateDTO(chat_ulid=chats[0].ulid, user_ulid="", voted_option_ulids=[], poll=poll_map[message.id])
+    data = MessagePollUpdateDTO(chat_ulid=chats[0].ulid, user_ulid="", voted_option_ulids=[], poll=poll_map[obj.id])
     return Result.ok(data)
 

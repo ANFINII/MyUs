@@ -33,12 +33,12 @@ def get_message_data(message_ulid: str) -> Result[MessageData | None, FatalError
         log.warning("not found", message_ulid=message_ulid)
         return Result.ok(None)
 
-    messages_ret = repo.bulk_get(ids)
-    if messages_ret.is_err:
-        return Result.err(messages_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    messages = messages_ret.ok_value
-    return Result.ok(messages[0])
+    objs = objs_ret.ok_value
+    return Result.ok(objs[0])
 
 
 @Result.shield_exception()
@@ -261,11 +261,11 @@ def get_messages_data(chat_id: int, user_id: int | None) -> Result[list[MessageD
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
-    messages_ret = repo.bulk_get(ids)
-    if messages_ret.is_err:
-        return Result.err(messages_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    messages = messages_ret.ok_value
+    objs = objs_ret.ok_value
     reply_ids_ret = repo.get_ids(FilterOption(chat_id=chat_id, is_parent=False), SortOption(is_asc=False), PageOption())
     if reply_ids_ret.is_err:
         return Result.err(reply_ids_ret.err_value)
@@ -276,23 +276,23 @@ def get_messages_data(chat_id: int, user_id: int | None) -> Result[list[MessageD
         return Result.err(replies_ret.err_value)
 
     replies = replies_ret.ok_value
-    author_map_ret = get_author_map_data(list({m.author_id for m in messages} | {r.author_id for r in replies}))
+    author_map_ret = get_author_map_data(list({m.author_id for m in objs} | {r.author_id for r in replies}))
     if author_map_ret.is_err:
         return Result.err(author_map_ret.err_value)
 
     author_map = author_map_ret.ok_value
-    reaction_map_ret = get_reaction_map_data([m.id for m in messages], user_id)
+    reaction_map_ret = get_reaction_map_data([m.id for m in objs], user_id)
     if reaction_map_ret.is_err:
         return Result.err(reaction_map_ret.err_value)
 
     reaction_map = reaction_map_ret.ok_value
-    poll_map_ret = get_poll_map_data([m.id for m in messages], user_id)
+    poll_map_ret = get_poll_map_data([m.id for m in objs], user_id)
     if poll_map_ret.is_err:
         return Result.err(poll_map_ret.err_value)
 
     poll_map = poll_map_ret.ok_value
     data = []
-    for m in messages:
+    for m in objs:
         message_replies = [r for r in replies if r.parent_id == m.id]
         reply_author_ids = list(dict.fromkeys(r.author_id for r in message_replies))
         data.append(

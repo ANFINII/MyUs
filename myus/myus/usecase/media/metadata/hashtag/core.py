@@ -18,12 +18,12 @@ def get_master_hashtags() -> Result[list[HashtagDTO], FatalError]:
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
-    hashtags_ret = repo.bulk_get(ids)
-    if hashtags_ret.is_err:
-        return Result.err(hashtags_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    hashtags = hashtags_ret.ok_value
-    return Result.ok([HashtagDTO(ulid=h.ulid, name=h.name) for h in hashtags])
+    objs = objs_ret.ok_value
+    return Result.ok([HashtagDTO(ulid=h.ulid, name=h.name) for h in objs])
 
 
 @Result.shield_exception()

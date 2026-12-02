@@ -47,50 +47,50 @@ def create_playlist(user_id: int, input: PlaylistCreateDTO) -> Result[str, Acces
         return Result.err(save_ret.err_value)
 
     new_ids = save_ret.ok_value
-    playlists_ret = repo.bulk_get(new_ids)
-    if playlists_ret.is_err:
-        return Result.err(playlists_ret.err_value)
+    objs_ret = repo.bulk_get(new_ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    playlists = playlists_ret.ok_value
-    assert len(playlists) == 1, "作成に失敗しました"
-    return Result.ok(playlists[0].ulid)
+    objs = objs_ret.ok_value
+    assert len(objs) == 1, "作成に失敗しました"
+    return Result.ok(objs[0].ulid)
 
 
 @Result.shield_exception()
 def get_playlist(user_id: int | None, ulid: str) -> Result[PlaylistDetailDTO, FindError]:
-    playlist_ret = get_playlist_data(ulid)
-    if playlist_ret.is_err:
-        return Result.err(playlist_ret.err_value)
+    obj_ret = get_playlist_data(ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
-    playlist = playlist_ret.ok_value
-    is_owner = playlist is not None and playlist.author_id == user_id
-    if playlist is None or (not is_owner and not playlist.is_published):
+    obj = obj_ret.ok_value
+    is_owner = obj is not None and obj.author_id == user_id
+    if obj is None or (not is_owner and not obj.is_published):
         log.info("not found", ulid=ulid, user_id=user_id)
         return Result.err(NotFoundError("error.playlistNotFound"))
 
-    author_ret = get_author_data(playlist.author_id)
+    author_ret = get_author_data(obj.author_id)
     if author_ret.is_err:
         return Result.err(author_ret.err_value)
 
     author = author_ret.ok_value
 
     audio_repo = injector.get(AudioInterface)
-    audios_ret = audio_repo.bulk_get(playlist.audio_ids)
+    audios_ret = audio_repo.bulk_get(obj.audio_ids)
     if audios_ret.is_err:
         return Result.err(audios_ret.err_value)
 
     all_audios = audios_ret.ok_value
     audios = [m for m in all_audios if is_visible_audio(m, user_id)]
-    thumbnail_ulids = [m.ulid for m in audios if playlist.image and audio_image(m) == playlist.image]
+    thumbnail_ulids = [m.ulid for m in audios if obj.image and audio_image(m) == obj.image]
     return Result.ok(PlaylistDetailDTO(
-        ulid=playlist.ulid,
+        ulid=obj.ulid,
         thumbnail_ulid=thumbnail_ulids[0] if len(thumbnail_ulids) > 0 else "",
-        title=playlist.title,
-        description=playlist.description,
-        image=playlist_image(audios, playlist.image),
-        is_published=playlist.is_published,
+        title=obj.title,
+        description=obj.description,
+        image=playlist_image(audios, obj.image),
+        is_published=obj.is_published,
         is_owner=is_owner,
-        updated_at=playlist.updated_at,
+        updated_at=obj.updated_at,
         author=author,
         audios=audio_urls(audios),
     ))
@@ -102,16 +102,16 @@ def update_playlist(user_id: int, ulid: str, input: PlaylistUpdateDTO) -> Result
     if plan_ret.is_err:
         return Result.err(plan_ret.err_value)
 
-    playlist_ret = get_own_playlist_data(user_id, ulid, "error.saveFailed")
-    if playlist_ret.is_err:
-        return Result.err(playlist_ret.err_value)
+    obj_ret = get_own_playlist_data(user_id, ulid, "error.saveFailed")
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
     audio_ids_ret = get_audio_ids_data(input.audio_ulids, user_id)
     if audio_ids_ret.is_err:
         return Result.err(audio_ids_ret.err_value)
 
-    playlist = playlist_ret.ok_value
-    hidden_ids_ret = get_hidden_audio_ids_data(playlist.audio_ids, user_id)
+    obj = obj_ret.ok_value
+    hidden_ids_ret = get_hidden_audio_ids_data(obj.audio_ids, user_id)
     if hidden_ids_ret.is_err:
         return Result.err(hidden_ids_ret.err_value)
 
@@ -122,10 +122,10 @@ def update_playlist(user_id: int, ulid: str, input: PlaylistUpdateDTO) -> Result
     audio_ids = audio_ids_ret.ok_value
     hidden_ids = hidden_ids_ret.ok_value
     thumbnail = thumbnail_ret.ok_value
-    new_audio_ids = keep_hidden_audio_ids(playlist.audio_ids, audio_ids, hidden_ids)
+    new_audio_ids = keep_hidden_audio_ids(obj.audio_ids, audio_ids, hidden_ids)
     image = audio_image(thumbnail) if thumbnail is not None and thumbnail.id in audio_ids else ""
     repo = injector.get(PlaylistInterface)
-    new_playlist = replace(playlist, title=input.title, description=input.description, image=image, is_published=input.is_published, audio_ids=new_audio_ids)
+    new_playlist = replace(obj, title=input.title, description=input.description, image=image, is_published=input.is_published, audio_ids=new_audio_ids)
     save_ret = repo.bulk_save([new_playlist])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
@@ -135,13 +135,13 @@ def update_playlist(user_id: int, ulid: str, input: PlaylistUpdateDTO) -> Result
 
 @Result.shield_exception()
 def delete_playlist(user_id: int, ulid: str) -> Result[None, AccessError]:
-    playlist_ret = get_own_playlist_data(user_id, ulid, "error.deleteFailed")
-    if playlist_ret.is_err:
-        return Result.err(playlist_ret.err_value)
+    obj_ret = get_own_playlist_data(user_id, ulid, "error.deleteFailed")
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
-    playlist = playlist_ret.ok_value
+    obj = obj_ret.ok_value
     repo = injector.get(PlaylistInterface)
-    delete_ret = repo.bulk_delete([playlist.id])
+    delete_ret = repo.bulk_delete([obj.id])
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 
@@ -154,9 +154,9 @@ def add_playlist_audio(user_id: int, ulid: str, audio_ulid: str) -> Result[None,
     if plan_ret.is_err:
         return Result.err(plan_ret.err_value)
 
-    playlist_ret = get_own_playlist_data(user_id, ulid, "error.saveFailed")
-    if playlist_ret.is_err:
-        return Result.err(playlist_ret.err_value)
+    obj_ret = get_own_playlist_data(user_id, ulid, "error.saveFailed")
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
     audio_ret = get_audio_data(audio_ulid, user_id)
     if audio_ret.is_err:
@@ -167,12 +167,12 @@ def add_playlist_audio(user_id: int, ulid: str, audio_ulid: str) -> Result[None,
         log.warning("not found", audio_ulid=audio_ulid)
         return Result.err(NotFoundError("error.saveFailed"))
 
-    playlist = playlist_ret.ok_value
-    if audio.id in playlist.audio_ids:
+    obj = obj_ret.ok_value
+    if audio.id in obj.audio_ids:
         return Result.ok(None)
 
     repo = injector.get(PlaylistInterface)
-    save_ret = repo.bulk_save([replace(playlist, audio_ids=[*playlist.audio_ids, audio.id])])
+    save_ret = repo.bulk_save([replace(obj, audio_ids=[*obj.audio_ids, audio.id])])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -181,9 +181,9 @@ def add_playlist_audio(user_id: int, ulid: str, audio_ulid: str) -> Result[None,
 
 @Result.shield_exception()
 def remove_playlist_audio(user_id: int, ulid: str, audio_ulid: str) -> Result[None, AccessError]:
-    playlist_ret = get_own_playlist_data(user_id, ulid, "error.deleteFailed")
-    if playlist_ret.is_err:
-        return Result.err(playlist_ret.err_value)
+    obj_ret = get_own_playlist_data(user_id, ulid, "error.deleteFailed")
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
 
     audio_ret = get_audio_data(audio_ulid, user_id)
     if audio_ret.is_err:
@@ -194,12 +194,12 @@ def remove_playlist_audio(user_id: int, ulid: str, audio_ulid: str) -> Result[No
         log.warning("not found", audio_ulid=audio_ulid)
         return Result.err(NotFoundError("error.deleteFailed"))
 
-    playlist = playlist_ret.ok_value
-    if audio.id not in playlist.audio_ids:
+    obj = obj_ret.ok_value
+    if audio.id not in obj.audio_ids:
         return Result.ok(None)
 
     repo = injector.get(PlaylistInterface)
-    save_ret = repo.bulk_save([replace(playlist, audio_ids=[audio_id for audio_id in playlist.audio_ids if audio_id != audio.id])])
+    save_ret = repo.bulk_save([replace(obj, audio_ids=[audio_id for audio_id in obj.audio_ids if audio_id != audio.id])])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -217,9 +217,9 @@ def get_playlists(user_ulid: str) -> Result[list[PlaylistDTO], FindError]:
         log.info("not found", user_ulid=user_ulid)
         return Result.err(NotFoundError("error.userNotFound"))
 
-    playlists_ret = get_playlists_data(FilterOption(author_id=user.user.id, is_published=True), None)
-    if playlists_ret.is_err:
-        return Result.err(playlists_ret.err_value)
+    objs_ret = get_playlists_data(FilterOption(author_id=user.user.id, is_published=True), None)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    playlists = playlists_ret.ok_value
-    return Result.ok(playlists)
+    objs = objs_ret.ok_value
+    return Result.ok(objs)
