@@ -1,5 +1,5 @@
 from typing import assert_never
-from ninja import File, Form, Router, UploadedFile
+from ninja import File, Form, Query, Router, UploadedFile
 from django.http import HttpRequest
 from myus.domain.media.common import MEDIA_PAGE_SIZE
 from myus.usecase.media.main.blog.core import get_blogs_me, get_blog_me, update_blog, delete_blogs, create_blog, get_blogs, get_blog_detail
@@ -7,7 +7,6 @@ from myus.usecase.media.main.blog.dto import BlogCreateDTO, BlogUpdateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
-from myus.utils.enum.media import MediaSort
 from .convert import convert_blogs
 from .schema import BlogCreateIn, BlogListOut, BlogDetailOut, BlogDetailsOut, BlogUpdateIn, BlogOut
 from ..schema import MediaCreateOut, MediaSeriesOut
@@ -15,7 +14,7 @@ from ...interaction.comment.convert import convert_comments
 from ...metadata.hashtag.convert import convert_hashtags
 from ....auth.router import auth_check
 from ....channel.convert import convert_channel
-from ....common.schema import BulkDeleteIn, ErrorOut, Limit, Offset, SuccessOut
+from ....common.schema import BulkDeleteIn, ErrorOut, Limit, Offset, SearchIn, SuccessOut
 from ....payment.convert import convert_product
 from ....user.convert import convert_media_user
 
@@ -108,14 +107,14 @@ class BlogAPI:
 
     @staticmethod
     @router.get("", response={200: BlogListOut, 500: ErrorOut})
-    def list(request: HttpRequest, search: str = "", sort: MediaSort = MediaSort.LATEST, limit: Limit = MEDIA_PAGE_SIZE, offset: Offset = 0):
-        log.info("request", search=search, sort=sort, limit=limit, offset=offset)
+    def list(request: HttpRequest, input: Query[SearchIn]):
+        log.info("request", input=input)
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        objs_ret = get_blogs(search, user_id=user_id, sort=sort, limit=limit, offset=offset)
+        objs_ret = get_blogs(input.search, user_id=user_id, sort=input.sort, limit=input.limit, offset=input.offset)
         if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
