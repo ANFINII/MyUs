@@ -48,6 +48,7 @@ STORAGES = {
             "bucket_name": env.aws_storage_bucket_name,
             "region_name": env.aws_s3_region_name,
             "custom_domain": env.media_domain,
+            "signature_version": "s3v4",
             "querystring_auth": False,
             "file_overwrite": False,
         },
