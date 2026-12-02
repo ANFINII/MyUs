@@ -1799,7 +1799,7 @@
           },
           "picture": {
             "q": "Are my images resized or compressed?",
-            "a": "Images are stored as uploaded, without conversion. Only data such as the shooting location is removed. Only the list thumbnail is resized so it loads quickly."
+            "a": "Images are stored as uploaded, without conversion. Data such as the shooting location is removed, and only the orientation is kept. Only the list thumbnail is resized so it loads quickly."
           },
           "resume": {
             "q": "Can I continue a video where I left off?",
