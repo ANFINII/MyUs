@@ -128,6 +128,11 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
                     </div>
                   )}
                   {typeName === NotificationType.Views && <>{readNotification(viewCount, title)}</>}
+                  {typeName === NotificationType.Relation && (
+                    <div className={style.content} title={t('noticeMenu.relation', { title, childTitle })}>
+                      {t('noticeMenu.relation', { title, childTitle })}
+                    </div>
+                  )}
                   {typeName === NotificationType.Extend && (
                     <div className={style.content} title={t('noticeMenu.extend', { title })}>
                       {t('noticeMenu.extend', { title })}
@@ -136,11 +141,6 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
                   {typeName === NotificationType.Expire && (
                     <div className={style.content} title={t('noticeMenu.expire', { title })}>
                       {t('noticeMenu.expire', { title })}
-                    </div>
-                  )}
-                  {typeName === NotificationType.Relation && (
-                    <div className={style.content} title={t('noticeMenu.relation', { title, childTitle })}>
-                      {t('noticeMenu.relation', { title, childTitle })}
                     </div>
                   )}
                 </div>
