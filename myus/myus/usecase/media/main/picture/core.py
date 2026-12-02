@@ -8,6 +8,7 @@ from myus.domain.media.picture.interface import PictureInterface
 from myus.domain.media.validation import validate_published_at, update_published_at
 from myus.domain.payment.data import MoneyData
 from myus.domain.payment.product.data import ProductData
+from myus.domain.payment.product.validation import standard_price_max
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, WriteError, InputError, ValidationError
@@ -32,6 +33,7 @@ from ....notification.convert import create_notification_data, create_publish_no
 from ....payment.membership.convert import get_channel_member_data
 from ....payment.product.convert import get_product_data, get_purchase_ids_data, get_product_purchase_ids_data
 from ....payment.seller.convert import get_seller_currency_data
+from ....payment.subscription.convert import get_high_price_data
 
 
 @Result.shield_exception()
@@ -375,6 +377,16 @@ def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_images:
     save_product = product if input.price > 0 else None
     is_price_changed = product is None or input.price != product.price.amount
     if input.price > 0 and is_price_changed:
+        if input.price > standard_price_max(ProductType.PICTURE):
+            high_price_ret = get_high_price_data(user_id)
+            if high_price_ret.is_err:
+                return Result.err(high_price_ret.err_value)
+
+            is_high_price = high_price_ret.ok_value
+            if not is_high_price:
+                log.info("plan required", user_id=user_id, price=input.price)
+                return Result.err(ForbiddenError("error.highPricePlanRequired"))
+
         currency_ret = get_seller_currency_data(user_id)
         if currency_ret.is_err:
             return Result.err(currency_ret.err_value)

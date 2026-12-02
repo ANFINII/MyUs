@@ -91,12 +91,12 @@
     "cancelNotScheduled": "No cancellation is scheduled",
     "cancelRevokeFailed": "Failed to undo the cancellation. Please try again later",
     "paidContentPlanRequired": "Selling content is available on the Standard plan or higher",
-    "highPricePlanRequired": "Prices above ¥5,000 for blogs and ¥10,000 for paid chats are available on the Premium plan or higher",
+    "highPricePlanRequired": "Prices above ¥5,000 for blogs and pictures and ¥10,000 for paid chats are available on the Premium plan or higher",
     "priceRange": "Enter a price between 300 and 50,000. For USD, enter 3.00 to 500.00",
     "paidTextRequired": "Enter the paid section when you set a price",
     "freePagesRange": "Enter free pages from 0 up to one less than the number of pages",
     "comicPriceRange": "Enter a price between 300 and 5,000. For USD, enter 3.00 to 50.00",
-    "picturePriceRange": "Enter a price between 300 and 5,000. For USD, enter 3.00 to 50.00",
+    "picturePriceRange": "Enter a price between 300 and 50,000. For USD, enter 3.00 to 500.00",
     "hiresInvalid": "Choose a 24-bit FLAC file at 48kHz to 192kHz",
     "hiresPriceRange": "Enter a price between 300 and 5,000. For USD, enter 3.00 to 50.00",
     "hiresLongPlanRequired": "Hi-Res audio of 1 hour or longer can be posted on the Premium plan or higher",
@@ -118,7 +118,7 @@
     "pictureNotPurchased": "You have not bought this picture",
     "chatNotPurchased": "You need to buy this chat to join",
     "membershipPlanRequired": "You need the Premium plan or higher to open a membership",
-    "membershipPriceRange": "Set the monthly price between 500 and 10,000",
+    "membershipPriceRange": "Set the monthly price between 300 and 10,000",
     "membershipNotFound": "This channel does not have a membership",
     "membershipClosed": "This channel is not accepting new members",
     "joinSelf": "You cannot become a member of your own channel",
@@ -728,7 +728,7 @@
       "membershipPrice": "{{price}} / month",
       "membershipOpen": "Open a membership",
       "membershipPriceLabel": "Monthly price {{currency}}",
-      "membershipHint": "Set between 500 and 10,000. A new price applies only to people who join after the change. You cannot close a membership once anyone has joined.",
+      "membershipHint": "Set between 300 and 10,000. A new price applies only to people who join after the change. You cannot close a membership once anyone has joined.",
       "membershipPlanHint": "You need the Premium plan or higher to open a membership.",
       "membershipSaved": "Membership saved",
       "membershipDeleted": "Membership closed"
@@ -863,10 +863,10 @@
           "individualAds": "Create ads shown on your own posts. The number you can show depends on your plan.",
           "hideGlobalAds": "Site-wide ads and the ads played before videos are no longer shown.",
           "videoAdsOff": "On the Standard plan or higher, you can turn off the ads that play on each of your videos. On the Basic plan and below, this setting is not available, and ads play before the video and every 10 minutes.",
-          "paidContent": "Sell hi-res audio, paid parts of blogs, comics, and pictures. Blog prices go up to ¥5,000 on Standard and ¥50,000 on Premium or higher. You need to register a payout account, and 15% of sales is charged as a system fee.",
+          "paidContent": "Sell hi-res audio, paid parts of blogs, comics, and pictures. Blog and picture prices go up to ¥5,000 on Standard and ¥50,000 on Premium or higher. You need to register a payout account, and 15% of sales is charged as a system fee.",
           "paidChat": "Open chats that require a paid ticket to join. Buyers can join until the chat's period ends. For chats without a period, buyers can join for 30 days after purchase. You decide when sales close. Prices go up to ¥10,000 on Standard and ¥50,000 on Premium or higher. You need to register a payout account, and 15% of sales is charged as a system fee.",
           "longHires": "Also post and sell hi-res audio that is 1 hour or longer. On Standard, you can post only tracks under 1 hour.",
-          "membership": "Open a monthly membership for each channel. Set a price from ¥500 to ¥10,000 and make posts and chats that only members can see. You need to register a payout account, and 15% of sales is charged as a system fee.",
+          "membership": "Open a monthly membership for each channel. Set a price from ¥300 to ¥10,000 and make posts and chats that only members can see. You need to register a payout account, and 15% of sales is charged as a system fee.",
           "analytics": "See trends in views, likes, comments, subscriber and follower changes, and earnings, plus your most viewed works, by period and media."
         }
       }
@@ -1193,7 +1193,7 @@
       "article9": {
         "title": "Article 9. Membership",
         "p1": "Users on the Premium plan or higher who have registered an account to receive earnings can open a membership for each channel.",
-        "p2": "The poster sets the monthly price between ¥500 and ¥10,000, or between $5 and $100 in US dollars. A new price applies only to people who join after the change.",
+        "p2": "The poster sets the monthly price between ¥300 and ¥10,000, or between $3 and $100 in US dollars. A new price applies only to people who join after the change.",
         "p3": "Members pay on the day they join, and the membership then renews automatically every month. Members can see the members-only posts and chats on that channel.",
         "p4": "Members can cancel at any time and can still see members-only content until the end of the paid period. No prorated refund is given.",
         "p5": "At the time of each monthly payment, the payment minus 15% is sent to the poster. The operator pays the payment processing fees.",
@@ -1694,7 +1694,7 @@
           "picture": {
             "what": "Original images",
             "can": "Download all images",
-            "price": "¥300–5,000"
+            "price": "Standard: ¥300–5,000. Premium or higher: ¥300–50,000"
           },
           "chat": {
             "what": "Joining a chat",
@@ -1704,7 +1704,7 @@
           "membership": {
             "what": "Membership",
             "can": "See members-only posts and chats on the channel",
-            "price": "¥500–10,000 per month. Premium or higher can open one"
+            "price": "¥300–10,000 per month. Premium or higher can open one"
           }
         },
         "begin": {
