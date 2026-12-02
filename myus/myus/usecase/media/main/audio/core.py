@@ -19,7 +19,7 @@ from myus.utils.enum.payment import ProductType
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.convert.audio_converter import probe_audio
-from myus.utils.functions.file import create_download_url, private_storage
+from myus.utils.functions.file import create_download_url, private_storage, delete_stored_files, public_storage
 from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.media import save_upload, validate_uploads, probe_upload
 from myus.utils.functions.transaction import atomic_result
@@ -391,9 +391,17 @@ def delete_audios(user_id: int, ulids: list[str]) -> Result[None, InputError]:
         log.warning("purchased", ulids=ulids, user_id=user_id)
         return Result.err(ValidationError("error.deletePurchased"))
 
+    audios_ret = repo.bulk_get(delete_ids)
+    if audios_ret.is_err:
+        return Result.err(audios_ret.err_value)
+
+    audios = audios_ret.ok_value
     delete_ret = atomic_result(lambda: delete_audio_data(delete_ids))
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
+
+    delete_stored_files([path for audio in audios for path in (audio.image, audio.audio)], public_storage())
+    delete_stored_files([audio.hires.file for audio in audios if audio.hires is not None], private_storage())
 
     return Result.ok(None)
 

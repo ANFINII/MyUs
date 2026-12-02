@@ -1,11 +1,14 @@
+import posixpath
 import shutil
 from pathlib import Path
 from typing import Any
+from botocore.exceptions import BotoCoreError, ClientError
 from storages.backends.s3 import S3Storage
 from django.conf import settings
 from django.core import signing
 from django.core.files.storage import Storage, storages
 from .common import new_ulid
+from ..common.logger import log
 from ..constants.upload import UPLOAD_TOKEN_EXPIRE, UPLOAD_URL_EXPIRE, MultipartUploadData
 from ..enum.upload import ImageUpload, MediaUpload
 
@@ -98,6 +101,10 @@ def ad_image_upload(obj: Any, filename: str) -> str:
 
 def ad_video_upload(obj: Any, filename: str) -> str:
     return ad_video_path(str(obj.author.ulid), file_extension(filename))
+
+
+def public_storage() -> Storage:
+    return storages["default"]
 
 
 def private_storage() -> Storage:
@@ -205,3 +212,28 @@ def stored_file_size(path: str) -> int:
 
 def delete_stored_file(path: str) -> None:
     storages["default"].delete(path)
+
+
+def delete_stored_files(paths: list[str], storage: Storage) -> None:
+    for path in paths:
+        if path == "":
+            continue
+        try:
+            storage.delete(path)
+        except (BotoCoreError, ClientError, OSError) as e:
+            log.error("delete failed", exc=e, path=path)
+
+
+def delete_video_files(path: str) -> None:
+    if path == "":
+        return
+    storage = public_storage()
+    directory, name = posixpath.split(path)
+    stem = name.split("_")[0].split(".")[0]
+    try:
+        _, names = storage.listdir(directory)
+    except (BotoCoreError, ClientError, OSError) as e:
+        log.error("list failed", exc=e, path=path)
+        return
+    delete_stored_files([posixpath.join(directory, n) for n in names if n.startswith(stem)], storage)
+
