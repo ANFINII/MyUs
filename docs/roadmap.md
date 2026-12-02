@@ -293,6 +293,7 @@ flowchart LR
 ### Slack の通知の手作業
 
 - Slack のチャンネルを作る。リソースと死活・料金・セキュリティは同じチャンネルでもよい
+- 管理用のアカウントの組織の SCP で `chatbot:*` を許す。今は us-west-2・us-east-2 で拒否されていて、ワークスペースの認可も apply も通らない
 - AWS のコンソールの Amazon Q Developer in chat applications で、Slack のワークスペースを認可する
 - GitHub の secrets に `TF_VAR_SLACK` を入れる。値は `{"workspace_id":"T…","channel_ids":{"resource":"C…","cost":"C…","security":"C…"}}` の形
 - プライベートのチャンネルにするときは、チャンネルで `/invite @Amazon Q` を打って招待する
