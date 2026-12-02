@@ -28,8 +28,10 @@ def before_send(event: Any, hint: dict[str, Any]) -> Any:
     if not isinstance(payload, dict):
         return event
 
+    message = str(payload.get("message", ""))
+    exception = str(payload.get("exception", ""))
     event["fingerprint"] = fingerprint(payload)
-    event["logentry"] = {"message": str(payload.get("message", "")), "params": []}
+    event["logentry"] = {"message": f"{message}: {exception}" if exception else message, "params": []}
     event["extra"] = {**event.get("extra", {}), **payload}
     return event
 
