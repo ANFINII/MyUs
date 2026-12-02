@@ -19,12 +19,12 @@ def get_followees(user_id: int, search: str, limit: int) -> Result[list[FollowUs
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
-    follows_ret = repo.bulk_get(ids)
-    if follows_ret.is_err:
-        return Result.err(follows_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    follows = follows_ret.ok_value
-    followee_ids = [f.followee_id for f in follows]
+    objs = objs_ret.ok_value
+    followee_ids = [f.followee_id for f in objs]
     users_ret = user_repo.bulk_get(followee_ids)
     if users_ret.is_err:
         return Result.err(users_ret.err_value)
@@ -51,12 +51,12 @@ def get_followers(user_id: int, search: str, limit: int) -> Result[list[FollowUs
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
-    follows_ret = repo.bulk_get(ids)
-    if follows_ret.is_err:
-        return Result.err(follows_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    follows = follows_ret.ok_value
-    follower_ids = [f.follower_id for f in follows]
+    objs = objs_ret.ok_value
+    follower_ids = [f.follower_id for f in objs]
     users_ret = user_repo.bulk_get(follower_ids)
     if users_ret.is_err:
         return Result.err(users_ret.err_value)
@@ -95,14 +95,14 @@ def upsert_follow(follower: UserAllData, ulid: str, is_follow: bool) -> Result[F
         return Result.err(follow_ids_ret.err_value)
 
     follow_ids = follow_ids_ret.ok_value
-    follows_ret = repo.bulk_get(follow_ids)
-    if follows_ret.is_err:
-        return Result.err(follows_ret.err_value)
+    objs_ret = repo.bulk_get(follow_ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    follows = follows_ret.ok_value
-    follow = follows[0] if len(follows) > 0 else None
+    objs = objs_ret.ok_value
+    obj = objs[0] if len(objs) > 0 else None
 
-    save_ret = atomic_result(lambda: save_follow_data(follower, followee, follow, is_follow))
+    save_ret = atomic_result(lambda: save_follow_data(follower, followee, obj, is_follow))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 

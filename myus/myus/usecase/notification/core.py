@@ -143,9 +143,9 @@ def notify_chat_expiring() -> Result[int, FatalError]:
         if len(notified_ids) > 0:
             continue
 
-        notification_ret = create_notification_data(product.seller_id, purchase.user_id, NotificationTypeNo.EXPIRE, product.object_id, NotificationObjectType.CHAT)
-        if notification_ret.is_err:
-            return Result.err(notification_ret.err_value)
+        obj_ret = create_notification_data(product.seller_id, purchase.user_id, NotificationTypeNo.EXPIRE, product.object_id, NotificationObjectType.CHAT)
+        if obj_ret.is_err:
+            return Result.err(obj_ret.err_value)
 
         notified_count += 1
 
