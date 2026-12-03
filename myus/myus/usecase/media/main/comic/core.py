@@ -6,14 +6,13 @@ from myus.domain.media.comic.data import ComicData
 from myus.domain.media.comic.interface import ComicInterface
 from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, SortOption
 from myus.domain.media.validation import validate_published_at, update_published_at
-from myus.domain.payment.data import MoneyData
-from myus.domain.payment.product.data import ProductData
+from myus.domain.payment.product.data import PriceData, ProductData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, ForbiddenError, NotFoundError, Result, WriteError, InputError, ValidationError
 from myus.utils.enum.media import CommentType, MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
-from myus.utils.enum.payment import ProductType
+from myus.utils.enum.payment import PriceType, ProductType
 from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.file import create_comic_page_url, comic_storage, delete_stored_files, public_storage
@@ -355,7 +354,7 @@ def update_comic(user_id: int, ulid: str, input: ComicUpdateDTO, image: Uploaded
             owner_id=user_id,
             type=ProductType.COMIC,
             object_id=obj.id,
-            price=MoneyData(amount=input.price, currency=currency),
+            price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price),
         )
 
     new_paths = [save_upload(p, ImageUpload.COMIC_PAGE, obj.channel.ulid) for p in new_pages]

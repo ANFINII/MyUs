@@ -1,6 +1,6 @@
 from typing import assert_never
 from myus.utils.common.result import Result, ValidationError
-from myus.utils.enum.payment import ProductType
+from myus.utils.enum.payment import PriceType, ProductType
 from .data import ProductData
 
 
@@ -73,12 +73,28 @@ def price_range_error(product_type: ProductType) -> str:
             assert_never(product_type)
 
 
+def price_type(product_type: ProductType) -> PriceType:
+    match product_type:
+        case ProductType.BLOG | ProductType.HIRES | ProductType.COMIC | ProductType.PICTURE | ProductType.CHAT:
+            return PriceType.ONE_TIME
+        case ProductType.MEMBERSHIP:
+            return PriceType.RECURRING
+        case _:
+            assert_never(product_type)
+
+
 def validate(obj: ProductData) -> Result[None, ValidationError]:
     if obj.owner_id == 0:
         return Result.err(ValidationError("error.ownerRequired"))
 
     if obj.object_id == 0:
         return Result.err(ValidationError("error.objectRequired"))
+
+    if obj.price.type != price_type(obj.type):
+        return Result.err(ValidationError("error.priceType"))
+
+    if (obj.price.type == PriceType.RECURRING) != (obj.price.interval is not None):
+        return Result.err(ValidationError("error.priceInterval"))
 
     price_min, price_max = price_range(obj.type)
     if not price_min <= obj.price.amount <= price_max:

@@ -1,13 +1,13 @@
 from datetime import datetime, timezone
 from myus.domain.payment.plan import get_plan
-from myus.domain.payment.product.data import ProductData
+from myus.domain.payment.product.data import PriceData, ProductData
 from myus.domain.payment.product.interface import ProductInterface
 from myus.domain.payment.provider.data import CancelResult, CheckoutData, CheckoutResult, CustomerData, MarketplaceData, RedirectUrlsData
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FindError, ForbiddenError, NotFoundError, Result, ValidationError, InputError, WriteError
-from myus.utils.enum.payment import ProductType, PaymentType
+from myus.utils.enum.payment import PriceInterval, PriceType, ProductType, PaymentType
 from myus.domain.payment.data import MoneyData
 from myus.utils.enum.i18n import Locale
 from myus.utils.functions.common import create_frontend_url
@@ -47,7 +47,7 @@ def get_membership(user_id: int | None, channel_ulid: str) -> Result[PaymentMemb
     owner_plan = get_plan(owner.user_plan.plan) if owner is not None else None
     is_closed = owner_plan is None or not owner_plan.is_membership
     if user_id is None:
-        return Result.ok(PaymentMembershipDTO(price=product.price, is_closed=is_closed, is_member=False, is_canceled=False, period_ends_at=None))
+        return Result.ok(PaymentMembershipDTO(price=MoneyData(amount=product.price.amount, currency=product.price.currency), is_closed=is_closed, is_member=False, is_canceled=False, period_ends_at=None))
 
     subscription_ret = get_membership_subscription_data(user_id, product.ulid)
     if subscription_ret.is_err:
@@ -55,10 +55,10 @@ def get_membership(user_id: int | None, channel_ulid: str) -> Result[PaymentMemb
 
     subscription = subscription_ret.ok_value
     if subscription is None:
-        return Result.ok(PaymentMembershipDTO(price=product.price, is_closed=is_closed, is_member=False, is_canceled=False, period_ends_at=None))
+        return Result.ok(PaymentMembershipDTO(price=MoneyData(amount=product.price.amount, currency=product.price.currency), is_closed=is_closed, is_member=False, is_canceled=False, period_ends_at=None))
 
     is_canceled = subscription.canceled_at != datetime.min.replace(tzinfo=timezone.utc)
-    return Result.ok(PaymentMembershipDTO(price=product.price, is_closed=is_closed, is_member=True, is_canceled=is_canceled, period_ends_at=subscription.period_ends_at))
+    return Result.ok(PaymentMembershipDTO(price=MoneyData(amount=product.price.amount, currency=product.price.currency), is_closed=is_closed, is_member=True, is_canceled=is_canceled, period_ends_at=subscription.period_ends_at))
 
 
 @Result.shield_exception()
@@ -101,7 +101,7 @@ def save_membership(user_id: int, channel_ulid: str, price: int) -> Result[None,
         owner_id=user_id,
         type=ProductType.MEMBERSHIP,
         object_id=channel.id,
-        price=MoneyData(amount=price, currency=currency),
+        price=PriceData(id=0, ulid="", type=PriceType.RECURRING, interval=PriceInterval.MONTH, currency=currency, amount=price),
     )
     repo = injector.get(ProductInterface)
     save_ret = repo.bulk_save([data])
@@ -212,7 +212,7 @@ def create_membership_checkout(user_id: int, channel_ulid: str, locale: Locale) 
     data = CheckoutData(
         product_code=product.ulid,
         description=channel.name,
-        price=product.price,
+        price=MoneyData(amount=product.price.amount, currency=product.price.currency),
         payment_type=PaymentType.SUBSCRIPTION,
         locale=locale,
         customer=CustomerData(user_ulid=user.user.ulid, email=user.user.email),

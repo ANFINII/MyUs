@@ -19,6 +19,16 @@ class ProductType(str, Enum):
     MEMBERSHIP = "Membership"
 
 
+class PriceType(str, Enum):
+    ONE_TIME = "OneTime"
+    RECURRING = "Recurring"
+
+
+class PriceInterval(str, Enum):
+    MONTH = "Month"
+    YEAR = "Year"
+
+
 class CheckoutError(str, Enum):
     UNKNOWN_PRODUCT = "UnknownProduct"
     INVALID_AMOUNT = "InvalidAmount"

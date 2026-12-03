@@ -11,7 +11,7 @@ from myus.db.models.channel import Channel
 from myus.db.models.advertise import Advertise
 from myus.db.models.metadata import Category
 from myus.db.models.media import Chat
-from myus.db.models.payment import PaymentEvent, PaymentLedgerEntry, PaymentPayout, PaymentTransaction, Product, Purchase, Subscription
+from myus.db.models.payment import PaymentEvent, PaymentLedgerEntry, PaymentPayout, PaymentTransaction, Product, Price, Purchase, Subscription
 from myus.db.models.user import User, UserPlan
 from myus.domain.payment.event.data import AdvertisePaidContentData, BalanceData, PaymentEventContent, PaymentEventData, PaymentFailedContentData, PaymentPaidContentData, PayoutContentData, PurchasePaidContentData, RefundContentData
 from myus.usecase.payment.event.convert import PAYMENT_EVENT_MAX_ATTEMPTS
@@ -21,7 +21,7 @@ from myus.usecase.payment.ledger.core import export_ledger
 from myus.utils.common.result import FatalError, Result, ValidationError
 from myus.utils.enum.advertise import AdType, AdStatus, AdFormat
 from myus.utils.enum.i18n import Currency, Region
-from myus.utils.enum.payment import LedgerEntryType, PaymentProvider, PaymentStatus, PayoutStatus, ProductType, SubscriptionStatus, WebhookEventType
+from myus.utils.enum.payment import LedgerEntryType, PaymentProvider, PaymentStatus, PayoutStatus, ProductType, PriceType, PriceInterval, SubscriptionStatus, WebhookEventType
 from myus.utils.enum.user import PlanName
 from tests.fakes import FakePayment, provider_subscription
 
@@ -102,7 +102,8 @@ def ad_paid(user: User, ad_ulid: str) -> AdvertisePaidContentData:
 
 
 def make_product(seller: User, product_type: ProductType) -> Product:
-    created = Product.objects.create(owner=seller, type=product_type, object_id=1, price=500, currency=Currency.JPY)
+    created = Product.objects.create(owner=seller, type=product_type, object_id=1)
+    Price.objects.create(product=created, type=PriceType.RECURRING if product_type == ProductType.MEMBERSHIP else PriceType.ONE_TIME, interval=PriceInterval.MONTH if product_type == ProductType.MEMBERSHIP else "", currency=Currency.JPY, amount=500)
     product = Product.objects.get(id=created.id)
     return product
 
@@ -111,7 +112,8 @@ def make_chat_product(seller: User, period: date | None) -> Product:
     channel = Channel.objects.create(owner=seller, name="channel", is_default=False)
     category = Category.objects.create(jp_name="その他", en_name="Other")
     chat = Chat.objects.create(channel=channel, category=category, title="チャット", content="チャット", ends_on=period, is_limited=False, is_published=True, published_at=datetime.now(timezone.utc))
-    created = Product.objects.create(owner=seller, type=ProductType.CHAT, object_id=chat.id, price=500, currency=Currency.JPY)
+    created = Product.objects.create(owner=seller, type=ProductType.CHAT, object_id=chat.id)
+    Price.objects.create(product=created, type=PriceType.ONE_TIME, currency=Currency.JPY, amount=500)
     product = Product.objects.get(id=created.id)
     return product
 

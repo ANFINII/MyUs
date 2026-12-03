@@ -1,7 +1,7 @@
 import datetime
 from django_ulid.models import ulid
 from django.db import models
-from myus.utils.constants.choice import CURRENCY_CHOICES, PROVIDER_CHOICES, PRODUCT_TYPE_CHOICES, PAYMENT_STATUS_CHOICES, LEDGER_ENTRY_TYPE_CHOICES, PAYOUT_STATUS_CHOICES, SUBSCRIPTION_STATUS_CHOICES, WEBHOOK_EVENT_TYPE_CHOICES
+from myus.utils.constants.choice import CURRENCY_CHOICES, PROVIDER_CHOICES, PRODUCT_TYPE_CHOICES, PRICE_TYPE_CHOICES, PRICE_INTERVAL_CHOICES, PAYMENT_STATUS_CHOICES, LEDGER_ENTRY_TYPE_CHOICES, PAYOUT_STATUS_CHOICES, SUBSCRIPTION_STATUS_CHOICES, WEBHOOK_EVENT_TYPE_CHOICES
 from myus.utils.enum.payment import SubscriptionStatus, PaymentStatus, PayoutStatus
 from .user import User
 
@@ -196,8 +196,6 @@ class Product(models.Model):
     owner     = models.ForeignKey(User, on_delete=models.PROTECT, related_name="products", null=True, blank=True)
     type      = models.CharField(max_length=20, choices=PRODUCT_TYPE_CHOICES)
     object_id = models.BigIntegerField()
-    currency  = models.CharField(max_length=3, choices=CURRENCY_CHOICES)
-    price     = models.IntegerField()
 
     def __str__(self):
         return f"{self.type}:{self.object_id}"
@@ -207,6 +205,29 @@ class Product(models.Model):
         verbose_name_plural = "09 Product"
         constraints = [
             models.UniqueConstraint(fields=["type", "object_id"], name="uq_product_type_object_id"),
+        ]
+
+
+class Price(models.Model):
+    """Price"""
+    id         = models.BigAutoField(primary_key=True)
+    ulid       = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    product    = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="prices")
+    type       = models.CharField(max_length=20, choices=PRICE_TYPE_CHOICES)
+    interval   = models.CharField(max_length=10, choices=PRICE_INTERVAL_CHOICES, blank=True)
+    currency   = models.CharField(max_length=3, choices=CURRENCY_CHOICES)
+    amount     = models.IntegerField()
+    is_active  = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.product_id}:{self.currency}:{self.amount}"
+
+    class Meta:
+        db_table = "price"
+        verbose_name_plural = "09 Price"
+        indexes = [
+            models.Index(fields=["product", "is_active"], name="ix_price_product_active"),
         ]
 
 

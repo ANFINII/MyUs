@@ -1,7 +1,6 @@
 from myus.domain.media.blog.data import BlogData
 from myus.domain.media.blog.interface import BlogInterface
-from myus.domain.payment.data import MoneyData
-from myus.domain.payment.product.data import ProductData
+from myus.domain.payment.product.data import PriceData, ProductData
 from myus.domain.payment.product.interface import ProductInterface
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
@@ -16,7 +15,7 @@ from ....payment.product.convert import delete_products_data, save_product_data
 
 
 @Result.shield_exception()
-def create_blog_data(data: BlogData, price: MoneyData | None) -> Result[int, FatalError]:
+def create_blog_data(data: BlogData, price: PriceData | None) -> Result[int, FatalError]:
     repo = injector.get(BlogInterface)
     ids_ret = repo.bulk_save([data])
     if ids_ret.is_err:

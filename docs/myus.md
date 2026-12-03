@@ -674,7 +674,8 @@ flowchart TB
 - 状態 `GET /payment/seller`・`get_seller` は、まだ使えない口座のときだけ決済会社から取り直し、使えるようになっていれば `is_enabled` を保存する。Connect の webhook は使わない。今のプランで売れるか `is_available` と、値段に使う通貨 `currency` も返す。通貨は国/地域から決める
 
 #### Product
-- 売る物の共通のテーブル。商品のオーナー `owner`・種類 `type`・売る物の ID `object_id`・値段 `price`・`currency` を持つ。種類と売る物の ID の組で一意。行があれば販売中
+- 売る物の共通のテーブル。商品のオーナー `owner`・種類 `type`・売る物の ID `object_id` を持つ。種類と売る物の ID の組で一意。行があれば販売中
+- 値段は `Price` に分けて持つ。`ProductData` は今の値段を `price` に持ち、Product の repository の `bulk_get` が一緒に読む
 
 | 種類 `type` | 売る物の ID `object_id` | 売る物の中身 |
 |---|---|---|
@@ -692,6 +693,13 @@ flowchart TB
 - 売る物を増やすときは、`ProductType` に値を足し、`utils/functions/map.py` の `product_media_type` と、`domain/payment/product/validation.py` の値段の範囲に1か所ずつ足す。テーブル・checkout・webhook は変えない
 - 買う `POST /payment/product/checkout`・`create_product_checkout`：`Product` があり、売る物が公開中で、自分が売る物でなく、チャットなら販売の締め切りを過ぎておらず、今使える購入が無く、売る人の口座が使えるときだけ決済の画面を作る。Stripe の destination charge で、売上は売る人の口座に送り、MyUs は利用料として値段の 15% `PLATFORM_FEE_RATE` を取る。決済が終わると売る物の詳細に戻る
 - 決済の `product_code` は `Product` の ulid。webhook はこの ulid で `Product` を引いて `Purchase` を作る
+
+#### Price
+- 商品の料金・値段。商品 `product`・払い方 `type`・サブスクの間隔 `interval`・`currency`・`amount`・今の値段か `is_active` を持つ。名前は Stripe の Price に合わせた
+- 払い方 `type` は、買い切りの `OneTime` と、サブスクの `Recurring`。`interval` は `Recurring` のときだけ `Month`・`Year` を入れ、`OneTime` では空にする
+- 商品の種類ごとの払い方は `domain/payment/product/validation.py` の `price_type` が決める。メンバーシップは `Recurring`、ほかは `OneTime`。外れると `error.priceType`・`error.priceInterval`
+- 値段を変えても行を書き換えない。Product の repository の `bulk_save` が、今の値段と違えば前の行を `is_active=False` にし、新しい行を足す。同じなら何もしない。1つの商品で `is_active` が真の行は1つ
+- 商品を消すと値段の行も消える
 
 #### Purchase
 - 誰がどの `Product` を、どの取引で買ったか。`Product` に FK を PROTECT で張る。取引で一意。`checkout.session.completed` の反映で作り、返金されたら消す

@@ -1,17 +1,22 @@
-from django.db.models import Q
-from myus.db.models.payment import Product
+from django.db import transaction
+from django.db.models import Prefetch, Q
+from django.db.models.query import QuerySet
+from myus.db.models.payment import Price, Product
 from myus.domain.payment.product.data import ProductData
 from myus.domain.payment.product.interface import FilterOption, PageOption, SortOption, ProductInterface
 from myus.domain.payment.product.validation import validate
 from myus.utils.common.result import FatalError, Result
-from ._convert import convert_data, marshal_data
+from ._convert import convert_data, is_same_price, marshal_data, marshal_price
 from ...common import get_save_new_ids, page_queryset, sort_ids
 
 
-PRODUCT_FIELDS = ["owner_id", "type", "object_id", "price", "currency"]
+PRODUCT_FIELDS = ["owner_id", "type", "object_id"]
 
 
 class ProductRepository(ProductInterface):
+    def queryset(self) -> QuerySet[Product]:
+        return Product.objects.prefetch_related(Prefetch("prices", queryset=Price.objects.filter(is_active=True)))
+
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
         q_list: list[Q] = []
@@ -36,7 +41,7 @@ class ProductRepository(ProductInterface):
         if len(ids) == 0:
             return Result.ok([])
 
-        objs = list(Product.objects.filter(id__in=ids))
+        objs = list(self.queryset().filter(id__in=ids))
         sorted_objs = sort_ids(objs, ids)
         return Result.ok([convert_data(obj) for obj in sorted_objs])
 
@@ -49,8 +54,15 @@ class ProductRepository(ProductInterface):
         if len(errors) > 0:
             return Result.err(FatalError(f"Invalid Data: {errors}"))
 
-        models = [marshal_data(o) for o in objs]
-        new_ids = get_save_new_ids(models, PRODUCT_FIELDS)
+        with transaction.atomic():
+            models = [marshal_data(o) for o in objs]
+            new_ids = get_save_new_ids(models, PRODUCT_FIELDS)
+            new_id_iter = iter(new_ids)
+            product_ids = [o.id if o.id != 0 else next(new_id_iter) for o in objs]
+            active_prices = {p.product_id: p for p in Price.objects.filter(product_id__in=product_ids, is_active=True)}
+            changed = [(product_id, o.price) for product_id, o in zip(product_ids, objs) if o.price.id == 0 and not is_same_price(active_prices.get(product_id), o.price)]
+            Price.objects.filter(product_id__in=[product_id for product_id, _ in changed], is_active=True).update(is_active=False)
+            Price.objects.bulk_create([marshal_price(product_id, price) for product_id, price in changed])
 
         return Result.ok(new_ids)
 
@@ -60,3 +72,4 @@ class ProductRepository(ProductInterface):
             return Result.ok(None)
         Product.objects.filter(id__in=ids).delete()
         return Result.ok(None)
+
