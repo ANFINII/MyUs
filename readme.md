@@ -28,9 +28,15 @@ docs の目次は [docs/index.html](docs/index.html) にあります。
 
 ## ロゴ
 
-| ロゴ | アイコン |
-|:---:|:---:|
-| <picture><source media="(prefers-color-scheme: dark)" srcset="image/logo/myus-logo.svg"><img src="image/logo/myus-logo-black.svg" alt="MyUs のロゴ" height="96"></picture> | <img src="image/icon/myus-icon-round-15-270x270.png" alt="MyUs のアイコン" width="96"> |
+| | White | Black |
+|:---:|:---:|:---:|
+| **Regular** | <img src="image/logo/myus-logo-bg.svg" alt="MyUs のロゴ" width="320"> | <img src="image/logo/myus-logo-black-bg.svg" alt="MyUs の黒い文字のロゴ" width="320"> |
+| **Midnight** | <img src="image/logo/myus-logo-midnight-bg.svg" alt="MyUs の深夜のロゴ" width="320"> | <img src="image/logo/myus-logo-midnight-black-bg.svg" alt="MyUs の深夜の黒い文字のロゴ" width="320"> |
+
+| | White | Black |
+|:---:|:---:|:---:|
+| **Regular** | <img src="image/icon/myus-icon-round-15-270x270.png" alt="MyUs のアイコン" width="96"> | <img src="image/icon/myus-icon-round-15-black-270x270.png" alt="MyUs の Black のアイコン" width="96"> |
+| **Midnight** | <img src="image/icon/myus-icon-round-15-midnight-270x270.png" alt="MyUs の深夜のアイコン" width="96"> | <img src="image/icon/myus-icon-round-15-midnight-black-270x270.png" alt="MyUs の深夜の Black のアイコン" width="96"> |
 
 ## 技術
 
