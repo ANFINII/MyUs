@@ -71,10 +71,8 @@
   .media_detail {
     flex-direction: column;
     gap: 10px;
-    padding: 10px;
-    margin: 16px -12px -12px;
+    padding-top: 0;
     border-top: none;
-    background: rgb(240, 240, 245);
   }
 
   .media_detail_left,
@@ -86,15 +84,15 @@
     .head {
       order: 1;
       padding: 15px;
+      border: 1px solid rgb(225, 230, 240);
       border-radius: 10px;
-      background: rgb(255, 255, 255);
     }
 
     .comment {
       order: 3;
       padding: 15px;
+      border: 1px solid rgb(225, 230, 240);
       border-radius: 10px;
-      background: rgb(255, 255, 255);
 
       .comment_divide {
         display: none;
@@ -111,22 +109,20 @@
       order: 2;
       padding: 15px;
       margin-bottom: 0;
-      border-bottom: none;
+      border: 1px solid rgb(225, 230, 240);
       border-radius: 10px;
-      background: rgb(255, 255, 255);
     }
 
     .series {
       order: 4;
       margin-bottom: 0;
-      background: rgb(255, 255, 255);
     }
 
     .list {
       order: 5;
       padding: 15px;
+      border: 1px solid rgb(225, 230, 240);
       border-radius: 10px;
-      background: rgb(255, 255, 255);
     }
   }
 
