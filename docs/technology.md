@@ -1,8 +1,8 @@
 # アーキテクチャと技術の解説
 
-[README](../readme.md) / [目次](index.html) / 関連：[アーキテクチャ](architecture.md)・[ドメイン](domain.md)・[バックエンド](backend.md)・[フロントエンド](frontend.md)・[設計書](myus.md)・[ロードマップ](roadmap.md)
+[目次](index.html)
 
-MyUs で使っている設計の考え方と技術の名前を、「どんな技術か」「なぜ使うか」「MyUs のどこで使っているか」の3つでまとめる。どのディレクトリに何を置くかは [architecture.md](architecture.md)、コードの決まりは [backend.md](backend.md)・[domain.md](domain.md)・[frontend.md](frontend.md) にある。ここは、その決まりの元になっている考え方を知るためのもの。
+MyUs で使っている設計の考え方と技術の名前を、「どんな技術か」「なぜ使うか」「MyUs のどこで使っているか」の3つでまとめる。
 
 ## 一覧
 

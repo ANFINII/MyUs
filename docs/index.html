@@ -69,11 +69,6 @@ section > p.lead { margin: 0 0 14px; color: var(--muted); }
 .chip { padding: 1px 8px; border-radius: 999px; background: var(--panel2); font-size: 12px; text-decoration: none; border: 1px solid transparent; }
 .chip:hover { border-color: var(--accent, var(--teal)); }
 
-.terms { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
-.term { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); text-decoration: none; }
-.term:hover { border-color: var(--violet); }
-.term b { display: block; font-size: 13px; }
-.term small { color: var(--muted); font-size: 12px; }
 
 .flow { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow-x: auto; }
 .flow ol { margin: 0; padding-left: 20px; }
@@ -141,8 +136,6 @@ footer { color: var(--muted); font-size: 12px; }
     <div class="links">
       <a class="btn" href="../readme.md">README</a>
       <a class="btn" href="../CLAUDE.md">開発ルールの入口 CLAUDE.md</a>
-      <a class="btn" href="technology.md">技術の解説</a>
-      <a class="btn" href="aws-architecture.html">AWS 構成図</a>
     </div>
   </header>
 
@@ -154,7 +147,7 @@ footer { color: var(--muted); font-size: 12px; }
     </div>
   </div>
 
-  <input class="search" id="q" type="search" placeholder="docs と技術の言葉を絞り込む　例：Event Sourcing・決済・SCSS" aria-label="docs を絞り込む">
+  <input class="search" id="q" type="search" placeholder="docs を絞り込む　例：Event Sourcing・決済・SCSS" aria-label="docs を絞り込む">
 
   <section style="--accent: var(--teal)">
     <h2>はじめに読む</h2>
@@ -234,12 +227,6 @@ footer { color: var(--muted); font-size: 12px; }
     </div>
   </section>
 
-  <section style="--accent: var(--violet)">
-    <h2>技術の言葉から探す</h2>
-    <p class="lead">押すと <a href="technology.md">technology.md</a> のその節へ移ります。</p>
-    <div class="terms" id="terms"></div>
-  </section>
-
   <section style="--accent: var(--blue)">
     <h2>コードの決まり</h2>
     <p class="lead">コードを書いた後に必ず読んで確かめる docs。</p>
@@ -265,12 +252,12 @@ footer { color: var(--muted); font-size: 12px; }
         <div class="when">モデルや列を足すとき</div>
         <div class="chips"><span class="label">関連</span><a class="chip" href="backend.md">バックエンド</a><a class="chip" href="domain.md">ドメイン</a><a class="chip" href="order.md">並び順</a></div>
       </article>
-      <article class="card" data-k="並び順 順番 型の項目 モデルの列">
-        <h3><a href="order.md">並び順</a></h3>
-        <div class="file">order.md</div>
-        <p>型の項目・モデルの列・エラーの文言などを並べる順番。BE と FE で共通。</p>
-        <div class="when">項目や定義を足すとき</div>
-        <div class="chips"><span class="label">関連</span><a class="chip" href="backend.md">バックエンド</a><a class="chip" href="frontend.md">フロントエンド</a><a class="chip" href="database.md">DB の命名</a></div>
+      <article class="card" data-k="API 一覧 router schema エンドポイント">
+        <h3><a href="api.md">API の一覧</a></h3>
+        <div class="file">api.md</div>
+        <p>BE の router と schema と、FE の API の関数と型の対応。</p>
+        <div class="when">API を足す・直すとき</div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="backend.md">バックエンド</a><a class="chip" href="frontend.md">フロントエンド</a><a class="chip" href="order.md">並び順</a></div>
       </article>
       <article class="card" data-k="フロントエンド FE TypeScript React TanStack Query Router i18n hooks">
         <h3><a href="frontend.md">フロントエンド</a></h3>
@@ -286,12 +273,12 @@ footer { color: var(--muted); font-size: 12px; }
         <div class="when">スタイルを書いたとき</div>
         <div class="chips"><span class="label">関連</span><a class="chip" href="frontend.md">フロントエンド</a><a class="chip" href="order.md">並び順</a></div>
       </article>
-      <article class="card" data-k="API 一覧 router schema エンドポイント">
-        <h3><a href="api.md">API の一覧</a></h3>
-        <div class="file">api.md</div>
-        <p>BE の router と schema と、FE の API の関数と型の対応。</p>
-        <div class="when">API を足す・直すとき</div>
-        <div class="chips"><span class="label">関連</span><a class="chip" href="backend.md">バックエンド</a><a class="chip" href="frontend.md">フロントエンド</a><a class="chip" href="order.md">並び順</a></div>
+      <article class="card" data-k="並び順 順番 型の項目 モデルの列">
+        <h3><a href="order.md">並び順</a></h3>
+        <div class="file">order.md</div>
+        <p>型の項目・モデルの列・エラーの文言などを並べる順番。BE と FE で共通。</p>
+        <div class="when">項目や定義を足すとき</div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="backend.md">バックエンド</a><a class="chip" href="frontend.md">フロントエンド</a><a class="chip" href="database.md">DB の命名</a></div>
       </article>
     </div>
   </section>
@@ -319,7 +306,7 @@ footer { color: var(--muted); font-size: 12px; }
 
   <p id="empty" class="hidden">当てはまる docs はありません。</p>
 
-  <footer>docs を足したら、このページのカードと、各 docs の先頭の「関連」も直します。</footer>
+  <footer>docs を足したら、このページにカードを足します。</footer>
 </div>
 
 <div class="viewer hidden" id="viewer">
@@ -335,71 +322,22 @@ footer { color: var(--muted); font-size: 12px; }
 </div>
 
 <script>
-// 技術の言葉。見出しは technology.md の「###」と同じにする
-const TERMS = [
-  ["ヘキサゴナルアーキテクチャ", "inbound と outbound のアダプター"],
-  ["レイヤードアーキテクチャ", "adapter → usecase → domain"],
-  ["ドメイン駆動設計（DDD）", "ユビキタス言語・集約"],
-  ["Repository パターン", "get_ids と bulk_get"],
-  ["依存性の注入（DI）", "injector"],
-  ["DTO とデータの組み替え", "schema・DTO・Data"],
-  ["Result 型", "例外を投げない"],
-  ["判別共用体と網羅のチェック", "match と assert_never"],
-  ["Event Sourcing", "起きたことを追記する"],
-  ["集約", "Subscription など4つ"],
-  ["decide と apply", "純粋な関数の集約"],
-  ["CQRS", "書き込みと読むを分ける"],
-  ["Projector と投影", "reproject で作り直す"],
-  ["Inbox", "webhook を記録してから反映"],
-  ["Outbox", "es_outbox"],
-  ["冪等性と冪等キー", "二重の課金と解約を防ぐ"],
-  ["楽観ロック", "seq の一意制約"],
-  ["イベントの版とスキーマの検査", ".V1 と互換のテスト"],
-  ["帳簿と事実索引", "Ledger 集約"],
-  ["ASGI と WebSocket", "Django Channels"],
-  ["Webhook", "Stripe からの知らせ"],
-  ["worker による非同期の処理", "決済・変換・通知"],
-  ["JWT と Cookie", "access と refresh"],
-  ["HLS", "動画の配信"],
-  ["SPA", "React と Vite"],
-  ["サーバーの状態のキャッシュ", "TanStack Query"],
-  ["型のついたルーティングと loader", "TanStack Router"],
-  ["CSS Modules", ".module.scss"],
-  ["ULID", "外に見せる ID"],
-  ["IaC", "Terraform"],
-  ["CDN", "CloudFront"],
-];
-
 // GitHub の見出しのアンカーと同じ作り方：小文字にし、記号を消し、空白を - にする
 function slug(text) {
   return text.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").trim().replace(/\s/g, "-");
-}
-
-const termsEl = document.getElementById("terms");
-for (const [name, note] of TERMS) {
-  const a = document.createElement("a");
-  a.className = "term";
-  a.href = "technology.md#" + slug(name);
-  a.dataset.k = name + " " + note;
-  const b = document.createElement("b");
-  b.textContent = name;
-  const small = document.createElement("small");
-  small.textContent = note;
-  a.append(b, small);
-  termsEl.append(a);
 }
 
 const q = document.getElementById("q");
 q.addEventListener("input", () => {
   const word = q.value.trim().toLowerCase();
   let shown = 0;
-  for (const el of document.querySelectorAll(".card, .term")) {
+  for (const el of document.querySelectorAll(".card")) {
     const hit = word === "" || (el.dataset.k + " " + el.textContent).toLowerCase().includes(word);
     el.classList.toggle("hidden", !hit);
     if (hit) shown++;
   }
   for (const sec of document.querySelectorAll("section")) {
-    const items = sec.querySelectorAll(".card, .term");
+    const items = sec.querySelectorAll(".card");
     if (items.length === 0) {
       sec.classList.toggle("hidden", word !== "");
       continue;
@@ -657,6 +595,10 @@ async function render(path) {
       continue;
     }
     const target = resolve(path, file);
+    if (target === source.base + "index.html") {
+      a.href = "#";
+      continue;
+    }
     const url = new URL(target, root).href + (at ? "#" + at : "");
     a.href = file.endsWith(".md") ? hashOf(target, decodeURIComponent(at)) : isPage(file) ? pageHash(url) : url;
   }

@@ -1,6 +1,6 @@
 # 並び順の規約
 
-[README](../readme.md) / [目次](index.html) / 関連：[バックエンド](backend.md)・[フロントエンド](frontend.md)・[DB の命名](database.md)
+[目次](index.html)
 
 並び順には意味があるので、名前の a〜z の順にしない。項目や定義を足すときも末尾に足さず、決まりの位置に入れる。
 
