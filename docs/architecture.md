@@ -93,17 +93,6 @@ flowchart LR
 
 usecase は interface にだけ依存し、実装は `injector` から取得する。Django ORM や Stripe の SDK は usecase から直接使わない。テストでは repository を fake に差し替える。
 
-### エラーハンドリング
-
-repository と usecase は例外を投げず、`Result[T, E]` を返す。
-
-- 想定外の例外は `@Result.shield_exception()` で `FatalError` に変換する
-- エラー型は `ValidationError`・`ForbiddenError`・`NotFoundError`・`ConflictError`・`HistoryCorruptedError`・`FatalError` の共通型を使う
-- HTTP ステータスへの変換は adapter 層だけで行う
-- 複数の書き込みは `atomic_result` で1つのトランザクションにまとめ、Err が返ったらロールバックする
-
-詳細は [backend.md](backend.md) を参照。
-
 ## フロントエンド
 
 ### ディレクトリ構成（`frontend/src/`）
@@ -133,8 +122,6 @@ repository と usecase は例外を投げず、`Result[T, E]` を返す。
 
 ## 決済
 
-Stripe から届いたイベントの `PaymentEvent` と、サブスクリプションの集約の履歴の `es_event` を正とし、ほかのテーブルはそこから作る投影にする。イベントを流し直せば作り直せる。
-
 ```mermaid
 flowchart LR
     Stripe[Stripe] -->|webhook| Webhook[署名を検証して記録]
@@ -145,7 +132,7 @@ flowchart LR
     Worker -->|支払・返金・入金・購入| Pay[(PaymentTransaction<br/>PaymentLedgerEntry<br/>PaymentPayout<br/>Product<br/>Purchase)]
 ```
 
-詳細は [myus.md](myus.md) の「決済システム」と [roadmap.md](roadmap.md) を参照。
+- 仕組みは [myus.md](myus.md) の「決済システム」、残りは [roadmap.md](roadmap.md) の「Event Sourcing + CQRS」にある
 
 ## 静的解析・CI
 
