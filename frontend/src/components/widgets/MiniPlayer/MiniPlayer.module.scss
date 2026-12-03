@@ -122,11 +122,6 @@
       margin-left: 8px;
     }
 
-    .button {
-      width: 40px;
-      height: 40px;
-    }
-
     .shuffle {
       grid-area: shuffle;
     }
@@ -142,11 +137,6 @@
     .close {
       grid-area: close;
       margin: 0 10px;
-    }
-
-    .close.close {
-      width: 40px;
-      height: 40px;
     }
 
     .player {
