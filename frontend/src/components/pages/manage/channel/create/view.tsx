@@ -67,7 +67,7 @@ export default function ChannelCreate(): React.JSX.Element {
     <Main title="Channel" type="table" size="l" isFooter={false} button={button}>
       <form method="POST" action="">
         <VStack gap="8">
-          <div className={editStyle.avatar}>
+          <div className={editStyle.field}>
             <label className={editStyle.label}>{t('setting.channelCreate.avatar')}</label>
             <HStack gap="8">
               <Avatar src={avatarPreview ?? ''} title={values.name} size="48" color="grey" />

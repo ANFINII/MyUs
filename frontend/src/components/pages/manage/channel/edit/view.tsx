@@ -81,7 +81,7 @@ export default function ChannelEdit(props: Props): React.JSX.Element {
     <Main title="Channel" type="table" size="l" isFooter={false} button={button}>
       <form method="POST" action="">
         <VStack gap="8">
-          <div className={editStyle.avatar}>
+          <div className={editStyle.field}>
             <label className={editStyle.label}>{t('setting.channelCreate.avatar')}</label>
             <HStack gap="8">
               <Avatar src={avatarPreview ?? channel.avatar} title={channel.name} size="48" />
@@ -90,12 +90,12 @@ export default function ChannelEdit(props: Props): React.JSX.Element {
           </div>
           <Input label={t('setting.channelCreate.name')} name="name" value={values.name} maxLength={50} required error={error} onChange={handleInput} />
           <Textarea label={t('setting.channelCreate.description')} name="description" className={style.content} defaultValue={values.description} onChange={handleText} />
-          <div className={editStyle.member}>
-            <span>{t('setting.mypage.membership')}</span>
-            <HStack gap="8">
+          <div className={editStyle.field}>
+            <label className={editStyle.label}>{t('setting.mypage.membership')}</label>
+            <div className={editStyle.member}>
               <span>{price ? t('setting.mypage.membershipPrice', { price: formatPrice(price.amount, price.currency, i18n.language) }) : t('setting.mypage.membershipNone')}</span>
               <Button color="white" size="s" name={price ? t('action.edit') : t('setting.mypage.membershipCreate')} onClick={handleMembershipModal} />
-            </HStack>
+            </div>
           </div>
         </VStack>
       </form>
