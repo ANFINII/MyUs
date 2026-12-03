@@ -108,6 +108,10 @@
   border-bottom: 1px solid rgb(230, 235, 245);
   scroll-margin-top: 40px;
 
+  &:last-child {
+    border-bottom: none;
+  }
+
   h3 {
     margin: 0 0 4px;
     font-size: 17px;
