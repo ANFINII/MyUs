@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { createPortal } from 'react-dom'
 import ExImage from 'components/parts/ExImage'
 import LightBoxOverlay from './Overlay'
 
@@ -21,7 +22,7 @@ export default function LightBox(props: Props): React.JSX.Element {
   return (
     <>
       <ExImage {...props} onClick={handleToggle} />
-      {open && <LightBoxOverlay src={src} title={title} onClose={handleClose} />}
+      {open && createPortal(<LightBoxOverlay src={src} title={title} onClose={handleClose} />, document.body)}
     </>
   )
 }
