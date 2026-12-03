@@ -2,8 +2,6 @@
 
 <img src="frontend/public/image/mail-logo.png" alt="MyUs" width="320">
 
-# MyUs
-
 総合メディアプラットフォームを目指した SNS
 
 ![Python](https://img.shields.io/badge/Python-3.15-3776AB?logo=python&logoColor=white)
