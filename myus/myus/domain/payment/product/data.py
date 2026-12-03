@@ -16,5 +16,6 @@ class ProductData:
     owner_id: int
     type: ProductType
     name: str
+    is_active: bool
     price: PriceData
     items: list[ProductItemData]

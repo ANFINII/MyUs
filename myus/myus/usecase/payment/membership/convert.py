@@ -32,9 +32,9 @@ def get_membership_subscription_data(user_id: int, product_id: int) -> Result[Su
 
 
 @Result.shield_exception()
-def cancel_memberships_data(user_id: int) -> Result[list[CancelResult], FindError]:
+def cancel_memberships_data(user_id: int, filter: SubscriptionFilterOption) -> Result[list[CancelResult], FindError]:
     repo = injector.get(SubscriptionInterface)
-    ids_ret = repo.get_ids(SubscriptionFilterOption(customer_user_id=user_id, product_type=ProductType.MEMBERSHIP), SubscriptionSortOption(), SubscriptionPageOption())
+    ids_ret = repo.get_ids(filter, SubscriptionSortOption(), SubscriptionPageOption())
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -100,7 +100,7 @@ def check_limited_data(user_id: int, channel: ChannelData) -> Result[None, Acces
         return Result.err(product_ret.err_value)
 
     product = product_ret.ok_value
-    if product is None:
+    if product is None or not product.is_active:
         log.info("membership not open", channel_ulid=channel.ulid)
         return Result.err(ForbiddenError("error.limitedNotOpen"))
 

@@ -4,6 +4,7 @@ from typing import assert_never
 from django.conf import settings
 from django.contrib.auth.hashers import check_password, make_password
 from myus.domain.payment.provider.data import CancelFailedData, CancelSuccessData
+from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption
 from myus.domain.user.data import UserAllData, UserData, UserProfileData, UserMypageData, UserCustomData, UserNotificationData, UserPlanData
 from myus.domain.user.interface import FilterOption, PageOption, SortOption, UserInterface
 from myus.injectors.container import injector
@@ -11,7 +12,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError, Result, ValidateError, ValidationError
 from myus.utils.constants.auth import LOGIN_FAILURE_LIMIT
 from myus.utils.enum.i18n import Locale
-from myus.utils.enum.payment import CancelError
+from myus.utils.enum.payment import CancelError, ProductType
 from myus.utils.enum.user import PlanName, BarColor, PlayerColor
 from myus.utils.functions.auth import add_failure, clear_failures, get_failure_count
 from myus.utils.functions.common import create_frontend_url
@@ -478,7 +479,7 @@ def withdraw_user(user_id: int, password: str) -> Result[str, FatalError]:
             case _:
                 assert_never(cancellation)
 
-    memberships_ret = cancel_memberships_data(user_id)
+    memberships_ret = cancel_memberships_data(user_id, SubscriptionFilterOption(customer_user_id=user_id, product_type=ProductType.MEMBERSHIP))
     if memberships_ret.is_err:
         match memberships_ret.err_value:
             case NotFoundError():

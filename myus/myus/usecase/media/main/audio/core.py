@@ -497,6 +497,7 @@ def update_hires(user_id: int, ulid: str, price: int, hires: UploadedFile | None
         owner_id=user_id,
         type=ProductType.HIRES,
         name="",
+        is_active=True,
         price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=price),
         items=[ProductItemData(object_type=ProductItemType.AUDIO, object_id=obj.id)],
     )
