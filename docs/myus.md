@@ -663,7 +663,7 @@ flowchart TB
 - 値段は 10 の倍数 `PRICE_UNIT` にする。円は 10 円単位、ドルは 0.10 ドル単位になる。外れると `error.priceUnit`。`domain/payment/product/validation.py` が確かめ、FE も範囲と一緒に確かめる
 - 売る物を増やすときは、`ProductType` に値を足し、`utils/functions/map.py` の `product_media_type`・`product_item_type` と、`domain/payment/product/validation.py` の値段の範囲・払い方に1か所ずつ足す。新しい種類の対象なら、`ProductItem` に外部キーを、`ProductItemType` に値を足す。checkout・webhook は変えない
 - 買う `POST /payment/product/checkout`・`create_product_checkout`：`Product` があり、売る物が公開中で、自分が売る物でなく、チャットなら販売の締め切りを過ぎておらず、今使える購入が無く、売る人の口座が使えるときだけ決済の画面を作る。Stripe の destination charge で、売上は売る人の口座に送り、MyUs は利用料として値段の 15% `PLATFORM_FEE_RATE` を取る。決済が終わると売る物の詳細に戻る
-- 決済の `product_code` は `Product` の ulid。webhook はこの ulid で `Product` を引いて `Purchase` を作る
+- 決済の metadata に、`product_code` として `Product` の ulid と、`price_ulid` として今の値段の ulid を入れる。webhook はこの2つで `Product` と `Price` を引いて `Purchase` を作る
 
 #### ProductItem
 - 商品に何が含まれるか。対象ごとの外部キー `channel`・`audio`・`blog`・`comic`・`picture`・`chat` を持ち、1行に1つだけ入れる。1つだけ入るかは DB の制約 `ck_product_item_one_object` で守る
@@ -687,7 +687,8 @@ flowchart TB
 - 作れなかったときは、決済の結果を `CheckoutFailedData` にして返す
 
 #### Purchase
-- 誰がどの `Product` を、どの取引で買ったか。`Product` に FK を PROTECT で張る。取引で一意。`checkout.session.completed` の反映で作り、返金されたら消す
+- 誰がどの `Product` を、どの `Price` で、どの取引で買ったか。`Product` と `Price` に FK を PROTECT で張る。買ったかの判定は `Product` で引く。取引で一意。`checkout.session.completed` の反映で作り、返金されたら消す
+- どの値段で買ったかは、決済の metadata の `price_ulid` から `get_purchase_price_data` で引く。値段を変えた後に届いた webhook でも、払った値段が残る。`price_ulid` の無い前の webhook は、支払った日時より前に作られた一番新しい値段にする
 - 使える期限 `expires_at` が空なら、買ったものはずっと使える。期限を入れるのは、期限つきで売る物だけで、今は有料チャットだけ
 - 有料チャットの期限は、webhook で購入を作るときに `get_purchase_expires_at_data` で決める。チャットに期限 `ends_on` があれば、その日の終わり、つまり次の日の0時。期限が無ければ、支払った日時から30日 `CHAT_PURCHASE_DAYS`
 - 同じ人が同じ商品を何度も買える。期限が切れたら買い直せる。webhook の二重の反映は、取引ごとに1つの購入で防ぐ

@@ -285,6 +285,7 @@ class Purchase(models.Model):
     id          = models.BigAutoField(primary_key=True)
     user        = models.ForeignKey(User, on_delete=models.PROTECT, related_name="purchases")
     product     = models.ForeignKey(Product, on_delete=models.PROTECT, related_name="purchases")
+    price       = models.ForeignKey(Price, on_delete=models.PROTECT, related_name="purchases")
     transaction = models.ForeignKey(PaymentTransaction, on_delete=models.PROTECT, related_name="purchases")
     expires_at  = models.DateTimeField(blank=True, null=True)
     created_at  = models.DateTimeField(auto_now_add=True)

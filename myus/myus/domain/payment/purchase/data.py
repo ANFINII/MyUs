@@ -7,5 +7,6 @@ class PurchaseData:
     id: int
     user_id: int
     product_id: int
+    price_id: int
     transaction_id: int
     expires_at: datetime | None

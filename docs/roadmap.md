@@ -37,7 +37,7 @@
 
 ### 商品と値段の持ち方を作りかえる
 
-今の `product` は `type` と `object_id` でメディアやチャンネルを指し、値段の列を直に持つ。外部キーではないので DB がつながりを守れず、販売の状態は行があるかないかでしか表せない。そのため、売るのを止めても記録のために行を残す、という状態を表せない。メンバーシップを閉じられるようにする #2153 はこの理由で止めている。
+前の `product` は `type` と `object_id` でメディアやチャンネルを指し、値段の列を直に持っていた。外部キーではないので DB がつながりを守れず、販売の状態は行があるかないかでしか表せなかった。そのため、売るのを止めても記録のために行を残す、という状態を表せなかった。#2153・#2159・#2161・#2162・#2166 と、購入を price につなぐ PR まで作りかえた。
 
 一般的な形に寄せ、何を売るかの `product`・何が含まれるかの `product_item`・料金と値段の `price` に分ける。プランもメンバーシップもメディアの販売も同じ形にし、違うのは商品のオーナーだけにする。プランは MyUs 公式、メンバーシップとメディアはチャンネルの持ち主のユーザーがオーナーになる。
 
@@ -47,9 +47,9 @@
 |---|---|---|
 | product | `ulid`・`owner`・`type`・`name`・`is_active` | `type` は Plan・Membership・Blog・Hires・Comic・Picture・Chat・Bundle・Tip など。これからも増える。`owner` は商品のオーナーのユーザーで、null なら MyUs 公式 |
 | product_item | `product`・対象ごとの外部キー | 商品に何が含まれるか。対象ごとの外部キーは `blog`・`comic`・`picture`・`chat`・`audio`・`channel`・`series` などで、1行に1つだけ入れる。単品は1行、まとめ売りは複数行、プランは0行 |
-| price | `ulid`・`product`・`billing`・`pricing`・`currency`・`amount`・`amount_min`・`amount_max`・`interval`・`interval_count`・`is_active` | 下の「払い方」を参照 |
-| price_external | `price`・`provider`・`external_id` | 決済会社の Price の ID。別の決済会社を足せるように、決済会社ごとに分ける |
-| purchase | `product` の代わりに `price` | 一回払いで、どの値段で買ったか |
+| price | `ulid`・`product`・`type`・`pricing`・`interval`・`interval_count`・`currency`・`amount`・`amount_min`・`amount_max`・`is_active` | 下の「払い方」を参照。今あるのは `type`・`interval`・`currency`・`amount`・`is_active` |
+| price_external | `price`・`external_id`・`provider` | 決済会社の Price の ID。別の決済会社を足せるように、決済会社ごとに分ける。作るのはサブスクの値段だけ |
+| purchase | `product` を残し、`price` を足す | 一回払いで、何をどの値段で買ったか。買ったかの判定は今のまま `product` で引く |
 | subscription | `price` を足し、`product_code`・`seller_id`・`price_amount`・`price_currency` を消す | くり返し払いで、どの値段で契約しているか。オーナーと金額は price からたどる。値段を変えると契約も新しい price に替わるので、金額を写して持たない |
 | payment_transaction | `price` を足す。null 可 | 商品ごとの売上の明細を、イベントをたどらずに出せるようにする |
 
@@ -57,13 +57,13 @@
 
 | 列 | 値 | 意味 |
 |---|---|---|
-| `billing` | OneTime・Recurring | 一回払いか、くり返し払うか |
+| `type` | OneTime・Recurring | 一回払いか、くり返し払うか |
 | `pricing` | Fixed・Custom | 金額の決め方。Fixed は決めた金額、Custom は買う人が決める |
 | `amount` | | Fixed は金額、Custom は最初に出す金額 |
 | `amount_min`・`amount_max` | | Custom のときに入れられる金額の範囲 |
 | `interval`・`interval_count` | Month・Year と回数 | Recurring のときだけ使う |
 
-| 払い方 | `type` | `billing` | `pricing` | `product_item` |
+| 払い方 | product の `type` | price の `type` | `pricing` | `product_item` |
 |---|---|---|---|---|
 | 買い切り | Blog・Hires・Comic・Picture・Chat | OneTime | Fixed | 対象のメディア1行 |
 | サブスク | Plan・Membership | Recurring | Fixed | プランは0行、メンバーシップはチャンネル1行 |
@@ -81,25 +81,19 @@
 - 売るのを止める・メンバーシップを閉じるときは `is_active=False` にして行を残す。今のメンバーの webhook や購入の記録がたどれるようにするため
 - 料金・値段を変えるときは price を書き換えず、新しい行を作る
 - 月額の料金・値段を変えたら、Netflix と同じく今の契約者にも新しいものを当てる。前もって知らせ、その後の請求日から変える。プランもメンバーシップも同じ
-- price を作ったら、Stripe の Product と Price も API で作って `price_external` に入れ、決済はいつも Price の ID で行う。webhook も Price の ID から price を引く
+- Stripe の Price を作るのはサブスクの値段だけ。最初の決済のときに作って `price_external` に入れ、サブスクの決済は Price の ID で行う。買い切りは決済のたびに値段を送り、metadata の `price_ulid` で webhook が price を引く
 - プランごとの機能 `max_ad`・`is_membership` などはコードの `PLANS` のまま、`product.name` で引く。料金と Stripe の Price の ID は、コードと環境変数から price に移す
-- `billing` の値は OneTime と Recurring にする。Stripe の Price と同じ名前。Subscription は契約の `subscription` テーブルと紛れるので使わない
+- 払い方の列は Stripe の Price と同じく `type` にし、値は OneTime と Recurring にする。Subscription は契約の `subscription` テーブルと紛れるので使わない
 - イベントは `product_code` の代わりに `price_ulid` を持つ。`Subscription.PlanChanged` は、プランを変えるときも値段を変えるときも契約の price が替わるので、`Subscription.PriceChanged` にまとめる。`Transaction.Captured` も `price_ulid` を持つ
 - `user_plan` はそのまま残す。プランの機能の判定に使う控えで、契約の price の商品の `name` を入れる
 - 全体広告は入れない。週の数と地域でその都度金額が決まり、商品のカタログに載るものではないため
 
 PR の分け方：1つずつマージでき、その時点で今の決済が動き続ける大きさに切る。画面の直しは、それを要る PR に含める。列は使う PR で足す。
 
-1. product の `seller` を `owner` にする。#2153
-2. price を作り、値段の列を product から price に移す。値段の範囲の validation も price に移す
-3. product_item を作り、`type` と `object_id` で探すのをやめる。見られるかの判定を product_item の購入で行う
-4. product に `name` を足す。price_external を作り、price を作ったら Stripe の Product と Price を作る。メディアとメンバーシップの checkout を Price の ID で行う
-5. プランを product と price に載せる。環境変数の Price の ID と `PLANS` の料金をやめ、料金の一覧を price から返す
-6. purchase を price につなぐ。webhook は Stripe の Price の ID から price を引く
-7. subscription と payment_transaction を price につなぐ。イベントに `price_ulid` と `Subscription.PriceChanged` を足す
-8. 古い列を消す。product の `object_id`・`currency`・`price`、subscription の `product_code`・`seller_id`・`price_amount`・`price_currency`
-9. 料金・値段を変えたら、今の契約者にも知らせてから当てる
-10. product に `is_active` を足し、メンバーシップを閉じられるようにする。メディアの販売を止めるのも `is_active` にする
+1. subscription と payment_transaction を price につなぐ。イベントに `price_ulid` と `Subscription.PriceChanged` を足す
+2. 古い列を消す。subscription の `product_code`・`seller_id`・`price_amount`・`price_currency`
+3. 料金・値段を変えたら、今の契約者にも知らせてから当てる
+4. product に `is_active` を足し、メンバーシップを閉じられるようにする。メディアの販売を止めるのも `is_active` にする
 
 まとめ売りと投げ銭は、この作りかえの後に機能として別に作る。テーブルの形はこの作りかえで用意できている。
 
@@ -117,27 +111,6 @@ PR の分け方：1つずつマージでき、その時点で今の決済が動�
 - 知らせてから何日後の請求日から変えるか。例：30日
 - 今の契約者の値段の替え方。Stripe のサブスクのスケジュール機能で予約するか、自前で毎日動かすか
 - `amount` を税込にするか。日本の表示の決まりに合わせて税込にする案
-
----|---|---|
-| product | `ulid`・`type`・`owner`・`name`・`is_active` | `type` は Plan・Membership・Blog・Hires・Comic・Picture・Chat など。これからも増える。`owner` は商品のオーナーのユーザーで、null なら MyUs 公式 |
-| price | `ulid`・`product`・`currency`・`amount`・`interval`・`external_id`・`is_active` | `interval` が月なら月額、null なら一回払い。`external_id` は Stripe の Price の ID |
-| purchase | `product` の代わりに `price` | 一回払いで、どの値段で買ったか |
-| subscription | `product_code` の代わりに `price` | 月額で、どの値段で契約しているか |
-
-決めたこと：
-
-- 何の商品かは、対象の側から product を外部キーで指す。例：`blog.product`・`channel.membership_product`。プランは対象が無いので、`type` が Plan の product を `name` で引く。種類が増えたら、`type` の値と対象のテーブルの列を足すだけにする
-- 商品のオーナーはチャンネルではなくユーザーにする。口座の `payment_seller` も決済の記録の `payment_transaction.seller` もユーザーにひもづくため。チャンネルを消しても売上の記録のオーナーが分かる
-- 列の名前は `owner` にする。`user` は `purchase.user` の買った人と逆の意味になり、`seller` は口座の `payment_seller` と紛れるため。オーナーは値段を決め、閉じる・販売を止める人で、今は売上も受け取る。売上を複数の人に分けるときは別のテーブルで足す
-- 売るのを止める・メンバーシップを閉じるときは `is_active=False` にして行を残す。今のメンバーの webhook や購入の記録がたどれるようにするため
-- 料金・値段を変えるときは price を書き換えず、新しい行を作る
-- 月額の料金・値段を変えたら、Netflix と同じく今の契約者にも新しいものを当てる。前もって知らせ、その後の請求日から変える。プランもメンバーシップも同じ
-- プランごとの機能 `max_ad`・`is_membership` などはコードの `PLANS` のまま、`product.name` で引く。料金と Stripe の Price の ID は、コードと環境変数から price に移す
-
-決めていないこと：
-
-- 知らせてから何日後の請求日から変えるか。例：30日
-- 進める順。案は、メンバーシップとプランの月額を先にし、メディアの一回払いを後にする2段
 
 ---
 

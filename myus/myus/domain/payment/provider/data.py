@@ -51,6 +51,7 @@ type PriceCreateResult = PriceCreatedData | PriceCreateFailedData
 @dataclass(frozen=True, slots=True)
 class CheckoutData:
     product_code: str
+    price_ulid: str
     price_external_id: str
     description: str
     price: MoneyData

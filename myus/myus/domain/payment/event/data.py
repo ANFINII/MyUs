@@ -51,6 +51,7 @@ class PurchasePaidContentData:
     receipt_number: str
     balance: BalanceData
     transfer_balance: BalanceData
+    price_ulid: str = ""
 
 
 @dataclass(frozen=True, slots=True)
