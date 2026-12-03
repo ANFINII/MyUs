@@ -19,6 +19,7 @@
   --teal: #0b8a80;
   --violet: #6a4fd6;
   --pink: #c23b7d;
+  --amber: #c08020;
   --blue: #2f74d0;
   --hero-a: rgba(11,138,128,.10);
   --hero-b: rgba(194,59,125,.08);
@@ -28,14 +29,14 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0b1020; --panel: #121a30; --panel2: #18223d; --ink: #e8ecf6; --muted: #94a0bd; --line: #273356;
-    --teal: #4fd1c5; --violet: #a78bfa; --pink: #f472b6; --blue: #7fb8ff;
+    --teal: #4fd1c5; --violet: #a78bfa; --pink: #f472b6; --blue: #7fb8ff; --amber: #f0b040;
     --hero-a: rgba(79,209,197,.16); --hero-b: rgba(244,114,182,.14);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0b1020; --panel: #121a30; --panel2: #18223d; --ink: #e8ecf6; --muted: #94a0bd; --line: #273356;
-  --teal: #4fd1c5; --violet: #a78bfa; --pink: #f472b6; --blue: #7fb8ff;
+  --teal: #4fd1c5; --violet: #a78bfa; --pink: #f472b6; --blue: #7fb8ff; --amber: #f0b040;
   --hero-a: rgba(79,209,197,.16); --hero-b: rgba(244,114,182,.14);
   color-scheme: dark;
 }
@@ -50,7 +51,7 @@ a { color: inherit; }
 .btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel2); text-decoration: none; font-size: 13px; }
 .btn:hover { border-color: var(--teal); }
 
-.quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+.quick { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
 .quick .col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .quick b { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 12px; color: var(--muted); }
 .quick b::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
@@ -106,6 +107,9 @@ button.btn { color: var(--ink); font: inherit; font-size: 13px; cursor: pointer;
   .menu summary .long { display: none; }
   .menu summary .short { display: inline; }
   .pop { left: 0; right: 0; top: 100%; min-width: 0; margin-top: 8px; }
+}
+@media (max-width: 480px) {
+  .menu summary i { display: none; }
 }
 .doc { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 32px; margin-top: 16px; }
 .toc { position: sticky; top: 72px; align-self: start; display: flex; flex-direction: column; max-height: calc(100vh - 96px); padding-bottom: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font-size: 13px; overflow: hidden; }
@@ -216,31 +220,34 @@ button.btn { color: var(--ink); font: inherit; font-size: 13px; cursor: pointer;
 
   <nav class="quick" aria-label="すべての docs">
     <div class="col" style="--accent: var(--teal)">
-      <b>サービスと機能</b>
+      <b>サービス</b>
       <a href="../readme.md"><span>README</span><code>readme.md</code></a>
       <a href="myus.md" data-k="設計書 売り データモデル ユーザー チャンネル メディア 動画 オーディオ ブログ 漫画 画像 チャット シリーズ プレイリスト 通知 広告 アナリティクス セキュリティ"><span>設計書</span><code>myus.md</code></a>
-      <a href="payment.md" data-k="決済 決済システム Stripe webhook イベント 有料 商品 Product Price 購入 料金プラン サブスク Subscription メンバーシップ 取引 帳簿 入金 売上 手数料 通貨 返金 管理コマンド"><span>決済システム</span><code>payment.md</code></a>
       <a href="features.md" data-k="機能 プラン 料金プラン Free Basic Standard Premium 値段"><span>機能の全貌</span><code>features.md</code></a>
+      <a href="payment.md" data-k="決済 決済システム Stripe webhook イベント 有料 商品 Product Price 購入 料金プラン サブスク Subscription メンバーシップ 取引 帳簿 入金 売上 手数料 通貨 返金 管理コマンド"><span>決済システム</span><code>payment.md</code></a>
       <a href="ubiquitous.md" data-k="ユビキタス言語 用語 言葉 文言 表記"><span>ユビキタス言語</span><code>ubiquitous.md</code></a>
     </div>
     <div class="col" style="--accent: var(--violet)">
-      <b>アーキテクチャと技術</b>
+      <b>全体の技術</b>
+      <a href="../CLAUDE.md"><span>開発ルールの入口</span><code>CLAUDE.md</code></a>
       <a href="architecture.md" data-k="アーキテクチャ 技術スタック 全体構成 ローカル開発 CI 技術 解説 Event Sourcing イベントソーシング CQRS ヘキサゴナル DDD Repository DI Result 集約 Projector Inbox Outbox 冪等 楽観ロック HLS JWT ULID"><span>アーキテクチャ</span><code>architecture.md</code></a>
-      <a href="infrastructure.md" data-k="インフラ AWS Terraform EC2 RDS S3 CloudFront 運用 デプロイ"><span>インフラ</span><code>infrastructure.md</code></a>
-      <a href="aws-architecture.html" data-k="AWS 構成図 図 インフラ"><span>AWS 構成図</span><code>aws-architecture.html</code></a>
+      <a href="order.md" data-k="並び順 順番 エラーの文言 型の項目 モデルの列 決まった並び"><span>並び順</span><code>order.md</code></a>
     </div>
     <div class="col" style="--accent: var(--blue)">
-      <b>コードの決まり</b>
-      <a href="../CLAUDE.md"><span>開発ルールの入口</span><code>CLAUDE.md</code></a>
+      <b>バックエンド</b>
       <a href="backend.md" data-k="バックエンド BE Python Django 型ヒント 命名 import enum 例外 ロギング 層 router ディレクトリ ドメイン domain Data Interface ルール validate 集約 型定義 Result エラー テスト mypy ruff"><span>バックエンド</span><code>backend.md</code></a>
       <a href="database.md" data-k="DB データベース 命名 テーブル 列 インデックス 一意制約 MySQL"><span>DB の命名</span><code>database.md</code></a>
       <a href="api.md" data-k="API 一覧 router schema エンドポイント"><span>API の一覧</span><code>api.md</code></a>
-      <a href="frontend.md" data-k="フロントエンド FE TypeScript React 命名 コンポーネント ディレクトリ 依存 import hooks useState TanStack Query Router i18n 日付"><span>フロントエンド</span><code>frontend.md</code></a>
-      <a href="css.md" data-k="CSS SCSS スタイル CSS Modules レスポンシブ"><span>CSS</span><code>css.md</code></a>
-      <a href="order.md" data-k="並び順 順番 エラーの文言 型の項目 モデルの列 決まった並び"><span>並び順</span><code>order.md</code></a>
     </div>
     <div class="col" style="--accent: var(--pink)">
-      <b>計画と調査</b>
+      <b>フロントエンド</b>
+      <a href="frontend.md" data-k="フロントエンド FE TypeScript React 命名 コンポーネント ディレクトリ 依存 import hooks useState TanStack Query Router i18n 日付"><span>フロントエンド</span><code>frontend.md</code></a>
+      <a href="css.md" data-k="CSS SCSS スタイル CSS Modules レスポンシブ"><span>CSS</span><code>css.md</code></a>
+    </div>
+    <div class="col" style="--accent: var(--amber)">
+      <b>インフラと計画</b>
+      <a href="infrastructure.md" data-k="インフラ AWS Terraform EC2 RDS S3 CloudFront 運用 デプロイ"><span>インフラ</span><code>infrastructure.md</code></a>
+      <a href="aws-architecture.html" data-k="AWS 構成図 図 インフラ"><span>AWS 構成図</span><code>aws-architecture.html</code></a>
       <a href="roadmap.md" data-k="ロードマップ 残り 保留 Event Sourcing CQRS 決済 インフラ"><span>ロードマップ</span><code>roadmap.md</code></a>
       <a href="research.md" data-k="競合調査 調査 ほかのサービス 手数料 広告"><span>競合調査</span><code>research.md</code></a>
     </div>
@@ -254,42 +261,48 @@ button.btn { color: var(--ink); font: inherit; font-size: 13px; cursor: pointer;
     <button class="btn" id="back" type="button">← 目次</button>
     <nav class="jump" id="jump" aria-label="docs を切りかえる">
       <details class="menu" style="--accent: var(--teal)">
-        <summary><i></i><span class="long">サービスと機能</span><span class="short">サービス</span></summary>
+        <summary><i></i><span class="long">サービス</span><span class="short">サービス</span></summary>
         <div class="pop">
-          <b>サービスと機能</b>
+          <b>サービス</b>
           <a href="../readme.md"><span>README</span><code>readme.md</code></a>
           <a href="myus.md"><span>設計書</span><code>myus.md</code></a>
-          <a href="payment.md"><span>決済システム</span><code>payment.md</code></a>
           <a href="features.md"><span>機能の全貌</span><code>features.md</code></a>
+          <a href="payment.md"><span>決済システム</span><code>payment.md</code></a>
           <a href="ubiquitous.md"><span>ユビキタス言語</span><code>ubiquitous.md</code></a>
         </div>
       </details>
       <details class="menu" style="--accent: var(--violet)">
-        <summary><i></i><span class="long">アーキテクチャと技術</span><span class="short">技術</span></summary>
+        <summary><i></i><span class="long">全体の技術</span><span class="short">技術</span></summary>
         <div class="pop">
-          <b>アーキテクチャと技術</b>
-          <a href="architecture.md"><span>アーキテクチャ</span><code>architecture.md</code></a>
-          <a href="infrastructure.md"><span>インフラ</span><code>infrastructure.md</code></a>
-          <a href="aws-architecture.html"><span>AWS 構成図</span><code>aws-architecture.html</code></a>
-        </div>
-      </details>
-      <details class="menu" style="--accent: var(--blue)">
-        <summary><i></i><span class="long">コードの決まり</span><span class="short">コード</span></summary>
-        <div class="pop">
-          <b>コードの決まり</b>
+          <b>全体の技術</b>
           <a href="../CLAUDE.md"><span>開発ルールの入口</span><code>CLAUDE.md</code></a>
-          <a href="backend.md"><span>バックエンド</span><code>backend.md</code></a>
-          <a href="database.md"><span>DB の命名</span><code>database.md</code></a>
-          <a href="api.md"><span>API の一覧</span><code>api.md</code></a>
-          <a href="frontend.md"><span>フロントエンド</span><code>frontend.md</code></a>
-          <a href="css.md"><span>CSS</span><code>css.md</code></a>
+          <a href="architecture.md"><span>アーキテクチャ</span><code>architecture.md</code></a>
           <a href="order.md"><span>並び順</span><code>order.md</code></a>
         </div>
       </details>
-      <details class="menu" style="--accent: var(--pink)">
-        <summary><i></i><span class="long">計画と調査</span><span class="short">計画</span></summary>
+      <details class="menu" style="--accent: var(--blue)">
+        <summary><i></i><span class="long">バックエンド</span><span class="short">BE</span></summary>
         <div class="pop">
-          <b>計画と調査</b>
+          <b>バックエンド</b>
+          <a href="backend.md"><span>バックエンド</span><code>backend.md</code></a>
+          <a href="database.md"><span>DB の命名</span><code>database.md</code></a>
+          <a href="api.md"><span>API の一覧</span><code>api.md</code></a>
+        </div>
+      </details>
+      <details class="menu" style="--accent: var(--pink)">
+        <summary><i></i><span class="long">フロントエンド</span><span class="short">FE</span></summary>
+        <div class="pop">
+          <b>フロントエンド</b>
+          <a href="frontend.md"><span>フロントエンド</span><code>frontend.md</code></a>
+          <a href="css.md"><span>CSS</span><code>css.md</code></a>
+        </div>
+      </details>
+      <details class="menu" style="--accent: var(--amber)">
+        <summary><i></i><span class="long">インフラと計画</span><span class="short">インフラ</span></summary>
+        <div class="pop">
+          <b>インフラと計画</b>
+          <a href="infrastructure.md"><span>インフラ</span><code>infrastructure.md</code></a>
+          <a href="aws-architecture.html"><span>AWS 構成図</span><code>aws-architecture.html</code></a>
           <a href="roadmap.md"><span>ロードマップ</span><code>roadmap.md</code></a>
           <a href="research.md"><span>競合調査</span><code>research.md</code></a>
         </div>
