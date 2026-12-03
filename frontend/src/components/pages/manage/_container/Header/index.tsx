@@ -12,13 +12,14 @@ interface Props {
   ulid?: string
   options?: Option[]
   loading?: boolean
+  selectedAction?: React.ReactNode
   onDelete?: () => Promise<boolean>
   onChange?: (e: ChangeEvent<HTMLSelectElement>) => void
   children?: React.ReactNode
 }
 
 export default function ManageHeader(props: Props): React.JSX.Element {
-  const { count = 0, ulid = '', options, loading = false, onDelete, onChange, children } = props
+  const { count = 0, ulid = '', options, loading = false, selectedAction, onDelete, onChange, children } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -38,6 +39,7 @@ export default function ManageHeader(props: Props): React.JSX.Element {
         <>
           <span className={style.count}>{t('manage.header.selected', { count })}</span>
           <Button color="red" size="s" name={t('manage.header.bulkDelete')} onClick={handleModal} />
+          {selectedAction}
         </>
       )}
       <Button color="blue" size="s" name={t('manage.title')} onClick={() => router.push('/manage')} />
