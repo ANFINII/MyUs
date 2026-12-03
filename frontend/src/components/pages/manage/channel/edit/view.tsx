@@ -81,10 +81,13 @@ export default function ChannelEdit(props: Props): React.JSX.Element {
     <Main title="Channel" type="table" size="l" isFooter={false} button={button}>
       <form method="POST" action="">
         <VStack gap="8">
-          <HStack gap="8">
-            <Avatar src={avatarPreview ?? channel.avatar} title={channel.name} size="48" />
-            <InputFile label={t('setting.channelCreate.avatar')} accept="image/*" className={editStyle.file} onChange={handleAvatar} />
-          </HStack>
+          <div className={editStyle.avatar}>
+            <label className={editStyle.label}>{t('setting.channelCreate.avatar')}</label>
+            <HStack gap="8">
+              <Avatar src={avatarPreview ?? channel.avatar} title={channel.name} size="48" />
+              <InputFile accept="image/*" className={editStyle.file} onChange={handleAvatar} />
+            </HStack>
+          </div>
           <Input label={t('setting.channelCreate.name')} name="name" value={values.name} maxLength={50} required error={error} onChange={handleInput} />
           <div className={editStyle.member}>
             <span>{t('setting.mypage.membership')}</span>

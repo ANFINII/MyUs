@@ -11,3 +11,14 @@
 .file {
   flex: 1;
 }
+
+.avatar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  font-size: 14px;
+  color: rgb(50, 50, 50);
+}
