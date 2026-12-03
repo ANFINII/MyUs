@@ -734,7 +734,6 @@
       "membership": "メンバーシップ",
       "membershipNone": "未開設",
       "membershipCreate": "開設",
-      "channelManage": "チャンネルを編集",
       "membershipPrice": "月 {{price}}",
       "membershipOpen": "メンバーシップを開く",
       "membershipPriceLabel": "月額 {{currency}}",
