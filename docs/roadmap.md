@@ -37,11 +37,11 @@
 
 今の `product` は `type` と `object_id` でメディアやチャンネルを指し、値段の列を直に持つ。外部キーではないので DB がつながりを守れず、販売の状態は行があるかないかでしか表せない。そのため、売るのを止めても記録のために行を残す、という状態を表せない。メンバーシップを閉じられるようにする #2153 はこの理由で止めている。
 
-一般的な形に寄せ、何を売るかの `product` と、料金・値段の `price` に分ける。プランもメンバーシップもメディアの販売も同じ形にし、違うのは持ち主だけにする。プランは MyUs 公式、メンバーシップとメディアはチャンネルの持ち主のユーザーが売る。
+一般的な形に寄せ、何を売るかの `product` と、料金・値段の `price` に分ける。プランもメンバーシップもメディアの販売も同じ形にし、違うのは商品のオーナーだけにする。プランは MyUs 公式、メンバーシップとメディアはチャンネルの持ち主のユーザーがオーナーになる。
 
 | テーブル | 列 | 意味 |
 |---|---|---|
-| product | `ulid`・`type`・`seller`・`name`・`is_active` | `type` は Plan・Membership・Blog・Hires・Comic・Picture・Chat など。これからも増える。`seller` は売上を受け取るユーザーで、null なら MyUs 公式 |
+| product | `ulid`・`type`・`owner`・`name`・`is_active` | `type` は Plan・Membership・Blog・Hires・Comic・Picture・Chat など。これからも増える。`owner` は商品のオーナーのユーザーで、null なら MyUs 公式 |
 | price | `ulid`・`product`・`currency`・`amount`・`interval`・`external_id`・`is_active` | `interval` が月なら月額、null なら一回払い。`external_id` は Stripe の Price の ID |
 | purchase | `product` の代わりに `price` | 一回払いで、どの値段で買ったか |
 | subscription | `product_code` の代わりに `price` | 月額で、どの値段で契約しているか |
@@ -49,7 +49,8 @@
 決めたこと：
 
 - 何の商品かは、対象の側から product を外部キーで指す。例：`blog.product`・`channel.membership_product`。プランは対象が無いので、`type` が Plan の product を `name` で引く。種類が増えたら、`type` の値と対象のテーブルの列を足すだけにする
-- 持ち主はチャンネルではなくユーザーにする。口座の `payment_seller` も決済の記録の `payment_transaction.seller` もユーザーにひもづくため。チャンネルを消しても売上の記録の持ち主が分かる
+- 商品のオーナーはチャンネルではなくユーザーにする。口座の `payment_seller` も決済の記録の `payment_transaction.seller` もユーザーにひもづくため。チャンネルを消しても売上の記録のオーナーが分かる
+- 列の名前は `owner` にする。`user` は `purchase.user` の買った人と逆の意味になり、`seller` は口座の `payment_seller` と紛れるため。オーナーは値段を決め、閉じる・販売を止める人で、今は売上も受け取る。売上を複数の人に分けるときは別のテーブルで足す
 - 売るのを止める・メンバーシップを閉じるときは `is_active=False` にして行を残す。今のメンバーの webhook や購入の記録がたどれるようにするため
 - 料金・値段を変えるときは price を書き換えず、新しい行を作る
 - 月額の料金・値段を変えたら、Netflix と同じく今の契約者にも新しいものを当てる。前もって知らせ、その後の請求日から変える。プランもメンバーシップも同じ
