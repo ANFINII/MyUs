@@ -191,35 +191,6 @@ infra/
 - スタックは `infra/aws/prod/stacks.txt` の順に plan・apply する。ほかのスタックの outputs を読むスタックは、読まれる側より後に書く。スタックを足したら `stacks.txt` にも足す。足し忘れは `check` で止まる
 - コンソールでの手作業による変更は禁止する。`infra.yml` が毎週月曜 9:00 JST に main で全スタックの `plan` を流し、コードと AWS に差分があればジョブを失敗させる。GitHub の失敗の通知で気づく。plan のロール `github-actions-terraform-plan` は、そのために main からも使えるようにしている
 
-### DB のバックアップと戻し方
-
-決済の記録は、法人税法・所得税法の帳簿の保存と電子帳簿保存法のために7年残す。選んだ日の状態に簡単に戻せるようにする。
-
-| 仕組み | 残す期間 | 用途 |
-|---|---|---|
-| RDS の自動バックアップ | 7日 | 7日の中の好きな時刻に戻す（ポイントインタイムリカバリ） |
-| AWS Backup の日ごと（`prod/products/myus/database` の `backup.tf`） | 35日 | 毎日 5:00 JST の状態に戻す |
-| AWS Backup の月ごと | 7年 | 毎月1日 5:00 JST の状態に戻す。法律の保存の期間 |
-| 手動のスナップショット | 確かめたら消す | 本番に SQL を流す前に取り、失敗したらその直前に戻す |
-
-- 料金は保存した量だけかかる。スナップショットは前との差分だけ増える。AWS Backup のコールドストレージは RDS には使えない
-- 決済の記録はこのバックアップとは別に、`payment_event`・`es_event` を消さずに残す。契約・取引・帳簿のテーブルは、`reproject`・`replay_payment_events` でイベントから作り直せる
-
-本番に SQL を流す前のスナップショット：
-
-```bash
-aws rds create-db-snapshot --profile myus-prod --db-instance-identifier myus-prod --db-snapshot-identifier myus-prod-before-<PR番号>
-aws rds wait db-snapshot-available --profile myus-prod --db-snapshot-identifier myus-prod-before-<PR番号>
-```
-
-戻し方：スナップショットや AWS Backup の復旧ポイントから、別の名前の DB を作る。データを確かめてから、アプリの接続先を替えるか、必要な行だけ写す。今の DB は上書きしない。
-
-```bash
-aws rds restore-db-instance-from-db-snapshot --profile myus-prod --db-instance-identifier myus-prod-restore --db-snapshot-identifier <スナップショットの名前> --db-subnet-group-name myus-prod
-```
-
-確かめたら、手動のスナップショットと戻すために作った DB は消す。
-
 ### コード化しないもの（手作業）
 
 | 項目 | 対応 |
@@ -476,6 +447,35 @@ aws ssm start-session --profile myus-prod --target "$(aws ec2 describe-instances
   --filters Name=tag:Name,Values=myus-api-prod Name=instance-state-name,Values=running \
   --query 'Reservations[0].Instances[0].InstanceId' --output text)"
 ```
+
+### DB のバックアップと戻し方
+
+決済の記録は、法人税法・所得税法の帳簿の保存と電子帳簿保存法のために7年残す。選んだ日の状態に簡単に戻せるようにする。
+
+| 仕組み | 残す期間 | 用途 |
+|---|---|---|
+| RDS の自動バックアップ | 7日 | 7日の中の好きな時刻に戻す（ポイントインタイムリカバリ） |
+| AWS Backup の日ごと（`prod/products/myus/database` の `backup.tf`） | 35日 | 毎日 5:00 JST の状態に戻す |
+| AWS Backup の月ごと | 7年 | 毎月1日 5:00 JST の状態に戻す。法律の保存の期間 |
+| 手動のスナップショット | 確かめたら消す | 本番に SQL を流す前に取り、失敗したらその直前に戻す |
+
+- 料金は保存した量だけかかる。スナップショットは前との差分だけ増える。AWS Backup のコールドストレージは RDS には使えない
+- 決済の記録はこのバックアップとは別に、`payment_event`・`es_event` を消さずに残す。契約・取引・帳簿のテーブルは、`reproject`・`replay_payment_events` でイベントから作り直せる
+
+本番に SQL を流す前のスナップショット：
+
+```bash
+aws rds create-db-snapshot --profile myus-prod --db-instance-identifier myus-prod --db-snapshot-identifier myus-prod-before-<PR番号>
+aws rds wait db-snapshot-available --profile myus-prod --db-snapshot-identifier myus-prod-before-<PR番号>
+```
+
+戻し方：スナップショットや AWS Backup の復旧ポイントから、別の名前の DB を作る。データを確かめてから、アプリの接続先を替えるか、必要な行だけ写す。今の DB は上書きしない。
+
+```bash
+aws rds restore-db-instance-from-db-snapshot --profile myus-prod --db-instance-identifier myus-prod-restore --db-snapshot-identifier <スナップショットの名前> --db-subnet-group-name myus-prod
+```
+
+確かめたら、手動のスナップショットと戻すために作った DB は消す。
 
 ### DB のスキーマの変更
 
