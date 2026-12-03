@@ -96,13 +96,19 @@
         justify-content: center;
         align-items: center;
         flex-shrink: 0;
-        width: 30px;
-        height: 30px;
+        width: 32px;
+        height: 32px;
         padding: 0;
         color: rgb(100, 100, 100);
         border: none;
-        border-radius: 5px;
+        border-radius: 4px;
         background: none;
+        transition: background 0.1s;
+        cursor: pointer;
+
+        &:hover {
+          background: rgb(240, 240, 240);
+        }
       }
 
       h2 {

@@ -181,15 +181,15 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       color: rgb(95, 105, 120);
-      border-radius: 5px;
+      border-radius: 4px;
       transition: background 0.2s;
       cursor: pointer;
 
       &:hover {
-        background: rgb(240, 240, 245);
+        background: rgb(240, 240, 240);
       }
     }
 

@@ -168,7 +168,7 @@
     pointer-events: none;
 
     button {
-      border-radius: 5px;
+      border-radius: 4px;
 
       &:hover {
         background: rgb(240, 240, 240);
@@ -179,8 +179,8 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       color: rgb(100, 100, 100);
       border: none;
       background: none;
@@ -188,23 +188,23 @@
     }
 
     .message_menu {
-      top: 40px;
+      top: 42px;
       right: -5px;
       margin-right: 0;
 
       &.up {
         top: auto;
-        bottom: 40px;
+        bottom: 42px;
       }
     }
 
     .message_reaction_picker {
       position: absolute;
-      top: 45px;
+      top: 48px;
       right: 0;
       display: grid;
       gap: 5px;
-      grid-template-columns: repeat(6, 30px);
+      grid-template-columns: repeat(6, 32px);
       padding: 5px;
       border: 1px solid rgb(210, 210, 210);
       border-radius: 5px;
@@ -216,12 +216,12 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        width: 30px;
-        height: 30px;
+        width: 32px;
+        height: 32px;
         font-size: 18px;
         line-height: 1;
         border: none;
-        border-radius: 5px;
+        border-radius: 4px;
         background: none;
         cursor: pointer;
 
