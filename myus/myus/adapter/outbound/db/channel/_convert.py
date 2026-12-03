@@ -13,6 +13,7 @@ def convert_data(obj: Channel) -> ChannelData:
         subscriber_count=obj.subscriber_count,
         is_default=obj.is_default,
         archived_at=obj.archived_at,
+        created_at=obj.created_at,
         owner=ChannelOwnerData(
             id=obj.owner_id,
             ulid=obj.owner.ulid,

@@ -73,6 +73,7 @@ class ChannelAPI:
                 subscriber_count=c.subscriber_count,
                 is_default=c.is_default,
                 archived_at=c.archived_at,
+                created_at=c.created_at,
                 owner=ChannelOwnerOut(ulid=c.owner.ulid, nickname=c.owner.nickname, avatar=create_url(c.owner.avatar)),
             )
             for c in objs
@@ -196,6 +197,7 @@ class ChannelAPI:
                 subscriber_count=c.subscriber_count,
                 is_default=c.is_default,
                 archived_at=c.archived_at,
+                created_at=c.created_at,
                 owner=ChannelOwnerOut(ulid=c.owner.ulid, nickname=c.owner.nickname, avatar=create_url(c.owner.avatar)),
             )
             for c in objs

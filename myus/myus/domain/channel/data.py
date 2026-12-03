@@ -20,4 +20,5 @@ class ChannelData:
     subscriber_count: int
     is_default: bool
     archived_at: datetime | None
+    created_at: datetime
     owner: ChannelOwnerData

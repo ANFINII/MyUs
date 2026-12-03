@@ -31,6 +31,7 @@ def convert_data(obj: Picture) -> PictureData:
             subscriber_count=obj.channel.subscriber_count,
             is_default=obj.channel.is_default,
             archived_at=obj.channel.archived_at,
+            created_at=obj.channel.created_at,
             owner=ChannelOwnerData(
                 id=obj.channel.owner_id,
                 ulid=obj.channel.owner.ulid,

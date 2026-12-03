@@ -430,13 +430,12 @@
   "manage": {
     "title": "Manage posts",
     "channel": {
+      "default": "Default",
       "status": "Status",
       "publicStatus": "Public",
       "archivedStatus": "Archived",
       "subscribers": "Subscribers",
-      "archive": "Archive",
-      "archiveDefault": "You cannot archive your first channel.",
-      "archiveConfirm": "Archive {{name}}? The channel and its posts will be hidden from others.",
+      "unarchive": "Unarchive",
       "archived": "Archived",
       "unarchived": "Unarchived"
     },
