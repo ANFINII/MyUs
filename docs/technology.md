@@ -109,7 +109,7 @@ flowchart LR
 - 画面の文言・docs・コメント・PR は [ubiquitous.md](ubiquitous.md) の言葉で書く
 - ルールは `validation.py` の `validate` に置き、repository が保存の前に必ず呼ぶ
 
-DDD の部品のうち、MyUs で使っているのは「ユビキタス言語」「Repository」「集約」。Entity と Value Object は分けず、どれも `frozen` の dataclass の Data にしている。詳しくは [domain.md](domain.md)。
+DDD の部品のうち、MyUs で使っているのは「ユビキタス言語」「Repository」「集約」。Entity と Value Object は分けず、どれも `frozen` の dataclass の Data にしている。詳しくは [backend.md](backend.md) の「ドメイン」。
 
 ---
 
@@ -121,7 +121,7 @@ DDD の部品のうち、MyUs で使っているのは「ユビキタス言語�
 
 **なぜ使うか**：usecase が DB の書き方に依存しなくなる。テストでは、メモリの上で動く fake の repository に差し替えられる。
 
-**MyUs での使い方**：Interface は雛形の `domain/search_tag/interface.py` に合わせ、`get_ids`・`bulk_get`・`bulk_save`・`bulk_delete`・`count` の形にそろえる。まず `get_ids` で ID だけを取り、`bulk_get` でまとめて Data にする2段の形にする。ID の list をまとめて読むので、1件ずつ問い合わせずに済む。詳しくは [domain.md](domain.md) の「Interface」と [backend.md](backend.md) の「Repository層」。
+**MyUs での使い方**：Interface は雛形の `domain/search_tag/interface.py` に合わせ、`get_ids`・`bulk_get`・`bulk_save`・`bulk_delete`・`count` の形にそろえる。まず `get_ids` で ID だけを取り、`bulk_get` でまとめて Data にする2段の形にする。ID の list をまとめて読むので、1件ずつ問い合わせずに済む。詳しくは [backend.md](backend.md) の「ドメイン」 の「Interface」と [backend.md](backend.md) の「Repository層」。
 
 ### 依存性の注入（DI）
 
@@ -245,7 +245,7 @@ flowchart LR
 | Payout | `domain/payment/payout/` | 決済会社から銀行への入金 |
 | Ledger | `domain/payment/ledger/` | 決済会社と会計年度ごとの帳簿 |
 
-集約の ID は、決済会社の ID のように自然に決まるものから作る。たとえば `stripe:sub_xxx`。詳しくは [domain.md](domain.md) の「集約」。
+集約の ID は、決済会社の ID のように自然に決まるものから作る。たとえば `stripe:sub_xxx`。詳しくは [backend.md](backend.md) の「集約」。
 
 ### decide と apply
 
