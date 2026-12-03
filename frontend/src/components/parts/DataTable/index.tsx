@@ -23,12 +23,13 @@ interface Props<T> {
   rowKey: (row: T) => string
   selectable?: boolean
   selectedKeys?: Set<string>
+  canSelect?: (row: T) => boolean
   onSelection?: (selectedKeys: Set<string>) => void
   footer?: React.ReactNode
 }
 
 export default function DataTable<T>(props: Props<T>): React.JSX.Element {
-  const { datas, columns, rowKey, selectable, selectedKeys, onSelection, footer } = props
+  const { datas, columns, rowKey, selectable, selectedKeys, canSelect, onSelection, footer } = props
 
   const { t } = useTranslation()
   const [sortKey, setSortKey] = useState<string | null>(null)
@@ -64,7 +65,8 @@ export default function DataTable<T>(props: Props<T>): React.JSX.Element {
     return sortOrder === 'asc' ? '↑' : '↓'
   }
 
-  const isAllSelected = datas.length > 0 && selectedKeys?.size === datas.length
+  const selectableDatas = canSelect ? datas.filter(canSelect) : datas
+  const isAllSelected = selectableDatas.length > 0 && selectedKeys?.size === selectableDatas.length
 
   const handleSelectAll = () => {
     if (!onSelection) return
@@ -72,7 +74,7 @@ export default function DataTable<T>(props: Props<T>): React.JSX.Element {
       onSelection(new Set())
       return
     }
-    onSelection(new Set(datas.map((row) => rowKey(row))))
+    onSelection(new Set(selectableDatas.map((row) => rowKey(row))))
   }
 
   const handleSelectRow = (key: string) => {
@@ -127,7 +129,7 @@ export default function DataTable<T>(props: Props<T>): React.JSX.Element {
               <tr key={key} className={style.tr}>
                 {selectable && (
                   <td className={cx(style.td, style.checkbox)}>
-                    <input type="checkbox" checked={selectedKeys?.has(key) ?? false} onChange={() => handleSelectRow(key)} />
+                    <input type="checkbox" checked={selectedKeys?.has(key) ?? false} disabled={canSelect ? !canSelect(row) : false} onChange={() => handleSelectRow(key)} />
                   </td>
                 )}
                 {columns.map((column) => (

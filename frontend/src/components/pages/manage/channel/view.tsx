@@ -167,7 +167,7 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
 
   return (
     <Main title="Channel" type="table" isFooter={false} button={button}>
-      <ManageTable table={{ datas: rows, columns, rowKey: (r) => r.channel.ulid }} selection={{ keys: selectedKeys, onChange: setSelectedKeys }} />
+      <ManageTable table={{ datas: rows, columns, rowKey: (r) => r.channel.ulid }} selection={{ keys: selectedKeys, canSelect: (r) => !r.channel.isDefault, onChange: setSelectedKeys }} />
     </Main>
   )
 }

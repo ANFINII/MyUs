@@ -10,6 +10,7 @@ interface Props<T> {
   }
   selection: {
     keys: Set<string>
+    canSelect?: (row: T) => boolean
     onChange: (keys: Set<string>) => void
   }
   pagination?: {
@@ -30,6 +31,7 @@ export default function ManageTable<T>(props: Props<T>): React.JSX.Element {
         rowKey={table.rowKey}
         selectable
         selectedKeys={selection.keys}
+        canSelect={selection.canSelect}
         onSelection={selection.onChange}
         footer={pagination && <Pagination currentPage={pagination.current} totalPages={pagination.total} margin="mv_16" onChange={pagination.onChange} />}
       />
