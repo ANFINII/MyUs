@@ -172,15 +172,15 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
         <TableRow label={t('setting.mypage.channelName')}>
           <Input name="name" value={channel.name} maxLength={50} onChange={handleChannelInput} />
         </TableRow>
-        <TableRow label={t('setting.mypage.description')}>
-          <Textarea name="description" defaultValue={channel.description} onChange={handleChannelText} />
-        </TableRow>
         <TableRow label={t('setting.mypage.membership')}>
           <HStack gap="8" justify="between" className="ph_8">
             <span>{price ? t('setting.mypage.membershipPrice', { price: formatPrice(price.amount, price.currency, i18n.language) }) : t('setting.mypage.membershipNone')}</span>
             <Button color="white" size="s" name={price ? t('action.edit') : t('setting.mypage.membershipCreate')} onClick={handleModal} />
           </HStack>
           <MembershipModal open={isModal} onClose={handleModal} channelUlid={channelUlid} plan={mypage.plan} />
+        </TableRow>
+        <TableRow label={t('setting.mypage.description')}>
+          <Textarea name="description" defaultValue={channel.description} onChange={handleChannelText} />
         </TableRow>
       </Table>
     </Main>
