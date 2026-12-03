@@ -29,6 +29,17 @@ class ProductItemType(str, Enum):
     CHAT = "Chat"
 
 
+class ProductStatus(str, Enum):
+    ON_SALE = "OnSale"
+    STOPPED = "Stopped"
+
+
+class SaleStatus(str, Enum):
+    FREE = "Free"
+    ON_SALE = "OnSale"
+    STOPPED = "Stopped"
+
+
 class PriceType(str, Enum):
     ONE_TIME = "OneTime"
     RECURRING = "Recurring"

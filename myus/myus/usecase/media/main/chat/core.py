@@ -14,7 +14,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, ForbiddenError, NotFoundError, Result, ValidationError, WriteError, InputError
 from myus.utils.enum.media import MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
-from myus.utils.enum.payment import PriceType, ProductItemType, ProductType
+from myus.utils.enum.payment import PriceType, ProductItemType, ProductType, ProductStatus, SaleStatus
 from myus.utils.functions.transaction import atomic_result
 from .convert import create_chat_data, save_chat_data, delete_chat_data
 from .dto import ChatCreateDTO, ChatDetailDTO, ChatUpdateDTO
@@ -342,6 +342,8 @@ def update_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[None, W
         return Result.err(product_ret.err_value)
 
     product = product_ret.ok_value
+    is_sale = input.sale_status != SaleStatus.FREE
+    status = ProductStatus.STOPPED if input.sale_status == SaleStatus.STOPPED else ProductStatus.ON_SALE
     purchase_ids: list[int] = []
     if product is not None:
         purchase_ids_ret = get_purchase_ids_data([product.id])
@@ -350,12 +352,12 @@ def update_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[None, W
 
         purchase_ids = purchase_ids_ret.ok_value
 
-    if input.price == 0 and len(purchase_ids) > 0:
+    if not is_sale and len(purchase_ids) > 0:
         log.warning("purchased", ulid=ulid, user_id=user_id)
         return Result.err(ValidationError("error.saleStopPurchased"))
 
-    sale_ends_on = input.sale_ends_on if input.price > 0 else None
-    if input.price > 0 and input.ends_on is not None and sale_ends_on is None:
+    sale_ends_on = input.sale_ends_on if is_sale else None
+    if is_sale and input.ends_on is not None and sale_ends_on is None:
         return Result.err(ValidationError("error.salePeriodRequired"))
 
     is_sale_period_shortened = sale_ends_on is not None and (obj.sale_ends_on is None or sale_ends_on < obj.sale_ends_on)
@@ -368,9 +370,9 @@ def update_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[None, W
         log.warning("purchased", ulid=ulid, user_id=user_id)
         return Result.err(ValidationError("error.periodShortened"))
 
-    save_product = product if input.price > 0 else None
+    save_product = replace(product, status=status) if is_sale and product is not None else None
     is_price_changed = product is None or input.price != product.price.amount
-    if input.price > 0 and is_price_changed:
+    if is_sale and is_price_changed:
         currency_ret = get_seller_currency_data(user_id)
         if currency_ret.is_err:
             return Result.err(currency_ret.err_value)
@@ -392,7 +394,7 @@ def update_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[None, W
             owner_id=user_id,
             type=ProductType.CHAT,
             name="",
-            is_active=True,
+            status=status,
             price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price),
             items=[ProductItemData(object_type=ProductItemType.CHAT, object_id=obj.id)],
         )

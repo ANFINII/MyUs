@@ -1,7 +1,7 @@
 from datetime import datetime
 from pydantic import BaseModel
 from myus.utils.enum.i18n import Currency, Locale
-from myus.utils.enum.payment import LedgerEntryType, PaymentType
+from myus.utils.enum.payment import LedgerEntryType, PaymentType, ProductStatus
 
 
 class MoneyOut(BaseModel):
@@ -11,6 +11,7 @@ class MoneyOut(BaseModel):
 
 class ProductOut(BaseModel):
     ulid: str
+    status: ProductStatus
     price: MoneyOut
 
 

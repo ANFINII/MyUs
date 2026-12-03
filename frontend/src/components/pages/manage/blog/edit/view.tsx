@@ -7,7 +7,7 @@ import { ChannelOut } from 'api/schema/channel'
 import { BlogUpdateIn } from 'api/schema/media'
 import { BlogOut } from 'api/schema/media'
 import { PaymentSellerOut } from 'api/schema/payment'
-import { Fetch, FetchError } from 'utils/constants/enum'
+import { Fetch, FetchError, ProductStatus, SaleStatus } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { toDate } from 'utils/functions/datetime'
 import { normalizeRichtext } from 'utils/functions/media/blog'
@@ -44,6 +44,7 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
   const { title, content, richtext, paidText, isPromotion, isLimited, isPublished, publishedAt, category } = data
   const price = data.product?.price.amount ?? 0
   const currency = data.product?.price.currency ?? seller.currency
+  const saleStatus = data.product?.status === ProductStatus.Stopped ? SaleStatus.Stopped : SaleStatus.OnSale
   const categoryUlid = category.ulid
 
   const router = useRouter()
@@ -53,7 +54,7 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
   const { error, validate } = useRequired()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isSale, setIsSale] = useState<boolean>(paidText !== '')
-  const [values, setValues] = useState<BlogUpdateIn>({ categoryUlid, title, content, richtext, paidText, price, isPromotion, isLimited, isPublished, publishedAt })
+  const [values, setValues] = useState<BlogUpdateIn>({ categoryUlid, title, content, richtext, paidText, price, saleStatus, isPromotion, isLimited, isPublished, publishedAt })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -70,6 +71,7 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
   const handleSale = () => setIsSale(!isSale)
+  const handleStop = () => setValues({ ...values, saleStatus: values.saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped })
   const handlePaidText = (html: string) => setValues({ ...values, paidText: normalizeRichtext(html) })
   const handlePrice = (price: number) => setValues({ ...values, price })
 
@@ -86,7 +88,7 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
       handleToast(paidError, true)
       return
     }
-    const request = isSale ? values : { ...values, paidText: '', price: 0 }
+    const request = isSale ? values : { ...values, saleStatus: SaleStatus.Free, paidText: '', price: 0 }
     handleLoading(true)
     const ret = await putBlog(data.ulid, request)
     handleLoading(false)
@@ -121,12 +123,14 @@ export default function ManageBlogEdit(props: Props): React.JSX.Element {
           <TextEditor label={t('manage.form.richtext')} value={values.richtext} required error={error} onChange={handleRichtext} />
           <SaleInput
             isSale={isSale}
+            isStopped={values.saleStatus === SaleStatus.Stopped}
             price={values.price}
             currency={currency}
             isAvailable={seller.isAvailable || paidText !== ''}
             isEnabled={seller.isEnabled || paidText !== ''}
             onSale={handleSale}
             onPrice={handlePrice}
+            onStop={data.product ? handleStop : undefined}
           >
             <TextEditor label={t('manage.form.paidText')} value={values.paidText} onChange={handlePaidText} />
           </SaleInput>

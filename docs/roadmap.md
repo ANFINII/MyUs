@@ -45,7 +45,7 @@
 
 | テーブル | 列 | 意味 |
 |---|---|---|
-| product | `ulid`・`owner`・`type`・`name`・`is_active` | `type` は Plan・Membership・Blog・Hires・Comic・Picture・Chat・Bundle・Tip など。これからも増える。`owner` は商品のオーナーのユーザーで、null なら MyUs 公式 |
+| product | `ulid`・`owner`・`type`・`name`・`status` | `type` は Plan・Membership・Blog・Hires・Comic・Picture・Chat・Bundle・Tip など。これからも増える。`owner` は商品のオーナーのユーザーで、null なら MyUs 公式 |
 | product_item | `product`・対象ごとの外部キー | 商品に何が含まれるか。対象ごとの外部キーは `blog`・`comic`・`picture`・`chat`・`audio`・`channel`・`series` などで、1行に1つだけ入れる。単品は1行、まとめ売りは複数行、プランは0行 |
 | price | `ulid`・`product`・`type`・`pricing`・`interval`・`interval_count`・`currency`・`amount`・`amount_min`・`amount_max`・`is_active` | 下の「払い方」を参照。今あるのは `type`・`interval`・`currency`・`amount`・`is_active` |
 | price_external | `price`・`external_id`・`provider` | 決済会社の Price の ID。別の決済会社を足せるように、決済会社ごとに分ける。作るのはサブスクの値段だけ |
@@ -78,7 +78,7 @@
 - 列の名前は `owner` にする。`user` は `purchase.user` の買った人と逆の意味になり、`seller` は口座の `payment_seller` と紛れるため。オーナーは値段を決め、閉じる・販売を止める人で、今は売上も受け取る。売上を複数の人に分けるときは別のテーブルで足す
 - どの `type` にどの払い方を許すかは、domain の validation に書く。例：メディアは OneTime の Fixed だけ、Custom は OneTime だけ
 - 期間つきの買い切りは price で表さず、今と同じく購入の `expires_at` で持つ。期間がチャットごとに違うため
-- 売るのを止める・メンバーシップを閉じるときは `is_active=False` にして行を残す。今のメンバーの webhook や購入の記録がたどれるようにするため
+- 売るのを止める・メンバーシップを閉じるときは、状態 `status`（`ProductStatus`）を `Stopped` にして行を残す。状態が増えても真偽値を足さず、値を足す。今のメンバーの webhook や購入の記録がたどれるようにするため
 - 料金・値段を変えるときは price を書き換えず、新しい行を作る
 - 月額の料金・値段を変えたら、Netflix と同じく今の契約者にも新しいものを当てる。前もって知らせ、その後の請求日から変える。プランもメンバーシップも同じ
 - Stripe の Price を作るのはサブスクの値段だけ。最初の決済のときに作って `price_external` に入れ、サブスクの決済は Price の ID で行う。買い切りは決済のたびに値段を送り、metadata の `price_ulid` で webhook が price を引く
@@ -92,7 +92,6 @@
 PR の分け方：1つずつマージでき、その時点で今の決済が動き続ける大きさに切る。画面の直しは、それを要る PR に含める。列は使う PR で足す。
 
 1. 料金・値段を変えたら、今の契約者にも知らせてから当てる
-2. メディアの販売を止めるのも `is_active` にする。買った人がいても止められるようにし、買った人は見られるままにする
 
 まとめ売りと投げ銭は、この作りかえの後に機能として別に作る。テーブルの形はこの作りかえで用意できている。
 
@@ -335,7 +334,7 @@ flowchart LR
 - 一覧・検索・フォロー・通知・メディアの表示で、消したチャンネルを外す。Repository の `FilterOption` に条件を足してまとめて外す
 - 一番最初のチャンネル `is_default` は消せないようにする
 - メンバーシップの今のメンバーは、閉じるときと同じく解約の予約をして、期間の終わりまで見られるようにする
-- 商品は `is_active=False` にして残す。口座はユーザーが持つので影響しない
+- 商品は状態を `Stopped` にして残す。口座はユーザーが持つので影響しない
 
 決めていないこと：
 

@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from myus.utils.enum.payment import ProductItemType, ProductType
+from myus.utils.enum.payment import ProductItemType, ProductStatus, ProductType
 from ..price.data import PriceData
 
 
@@ -16,6 +16,6 @@ class ProductData:
     owner_id: int
     type: ProductType
     name: str
-    is_active: bool
+    status: ProductStatus
     price: PriceData
     items: list[ProductItemData]

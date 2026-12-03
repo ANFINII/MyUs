@@ -3,8 +3,8 @@ from functools import reduce
 from operator import or_
 from django_ulid.models import ulid
 from django.db import models
-from myus.utils.constants.choice import CURRENCY_CHOICES, PROVIDER_CHOICES, PRODUCT_TYPE_CHOICES, PRICE_TYPE_CHOICES, PRICE_INTERVAL_CHOICES, PAYMENT_STATUS_CHOICES, LEDGER_ENTRY_TYPE_CHOICES, PAYOUT_STATUS_CHOICES, SUBSCRIPTION_STATUS_CHOICES, WEBHOOK_EVENT_TYPE_CHOICES
-from myus.utils.enum.payment import SubscriptionStatus, PaymentStatus, PayoutStatus
+from myus.utils.constants.choice import CURRENCY_CHOICES, PROVIDER_CHOICES, PRODUCT_TYPE_CHOICES, PRODUCT_STATUS_CHOICES, PRICE_TYPE_CHOICES, PRICE_INTERVAL_CHOICES, PAYMENT_STATUS_CHOICES, LEDGER_ENTRY_TYPE_CHOICES, PAYOUT_STATUS_CHOICES, SUBSCRIPTION_STATUS_CHOICES, WEBHOOK_EVENT_TYPE_CHOICES
+from myus.utils.enum.payment import ProductStatus, SubscriptionStatus, PaymentStatus, PayoutStatus
 from .channel import Channel
 from .media import Audio, Blog, Chat, Comic, Picture
 from .user import User
@@ -198,7 +198,7 @@ class Product(models.Model):
     owner     = models.ForeignKey(User, on_delete=models.PROTECT, related_name="products", null=True, blank=True)
     type      = models.CharField(max_length=20, choices=PRODUCT_TYPE_CHOICES)
     name      = models.CharField(max_length=50, blank=True)
-    is_active = models.BooleanField(default=True)
+    status    = models.CharField(max_length=20, choices=PRODUCT_STATUS_CHOICES, default=ProductStatus.ON_SALE)
 
     def __str__(self):
         return f"{self.type}:{self.ulid}"

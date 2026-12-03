@@ -52,6 +52,17 @@ export enum PlayerColor {
   Black = 'Black',
 }
 
+export enum ProductStatus {
+  OnSale = 'OnSale',
+  Stopped = 'Stopped',
+}
+
+export enum SaleStatus {
+  Free = 'Free',
+  OnSale = 'OnSale',
+  Stopped = 'Stopped',
+}
+
 export enum Currency {
   Jpy = 'JPY',
   Usd = 'USD',

@@ -3,7 +3,7 @@ from typing import assert_never
 from myus.db.models.payment import Price, Product, ProductItem
 from myus.domain.payment.price.data import PriceData
 from myus.domain.payment.product.data import ProductData, ProductItemData
-from myus.utils.enum.payment import ProductItemType, ProductType
+from myus.utils.enum.payment import ProductItemType, ProductStatus, ProductType
 from ..price._convert import convert_data as convert_price
 
 
@@ -37,7 +37,7 @@ def convert_data(obj: Product) -> ProductData:
         owner_id=obj.owner_id or 0,
         type=ProductType(obj.type),
         name=obj.name,
-        is_active=obj.is_active,
+        status=ProductStatus(obj.status),
         price=convert_price(obj.prices.all()[0]),
         items=[convert_item(i) for i in obj.items.all()],
     )
@@ -50,7 +50,7 @@ def marshal_data(data: ProductData) -> Product:
         owner_id=data.owner_id if data.owner_id != 0 else None,
         type=data.type,
         name=data.name,
-        is_active=data.is_active,
+        status=data.status,
     )
 
 
