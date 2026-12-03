@@ -1,19 +1,32 @@
 import { useEffect } from 'react'
 
+type Axis = 'x' | 'y'
+
 const SCROLLBAR_HIDE_MS = 2000
-const SCROLLBAR_ATTR = 'data-scrollbar'
 const THUMB_CLASS = 'scrollbar_thumb'
 const THUMB_WIDTH = 14
-const THUMB_MIN_HEIGHT = 32
+const THUMB_MIN_LENGTH = 32
+const AXES: Axis[] = ['y', 'x']
+
+const metrics = (element: Element, axis: Axis) =>
+  axis === 'y'
+    ? { pos: element.scrollTop, size: element.scrollHeight, view: element.clientHeight }
+    : { pos: element.scrollLeft, size: element.scrollWidth, view: element.clientWidth }
+
+const isScrollable = (element: Element, axis: Axis) => {
+  const { size, view } = metrics(element, axis)
+  const overflow = axis === 'y' ? getComputedStyle(element).overflowY : getComputedStyle(element).overflowX
+  return size > view && /auto|scroll/.test(overflow)
+}
 
 export function useScrollbar(): void {
   useEffect(() => {
     const timers = new WeakMap<Element, number>()
-    const thumbs = new WeakMap<Element, HTMLDivElement>()
+    const thumbs = { x: new WeakMap<Element, HTMLDivElement>(), y: new WeakMap<Element, HTMLDivElement>() }
     const dragging = new WeakSet<Element>()
     let frame = 0
 
-    const createThumb = (element: Element) => {
+    const createThumb = (element: Element, axis: Axis) => {
       const thumb = document.createElement('div')
       thumb.className = THUMB_CLASS
 
@@ -21,11 +34,14 @@ export function useScrollbar(): void {
         e.preventDefault()
         thumb.setPointerCapture(e.pointerId)
         dragging.add(element)
-        const startY = e.clientY
-        const startTop = element.scrollTop
-        const ratio = (element.scrollHeight - element.clientHeight) / (element.clientHeight - thumb.offsetHeight)
+        const { pos, size, view } = metrics(element, axis)
+        const start = axis === 'y' ? e.clientY : e.clientX
+        const length = axis === 'y' ? thumb.offsetHeight : thumb.offsetWidth
+        const ratio = (size - view) / (view - length)
         const handleMove = (ev: PointerEvent) => {
-          element.scrollTop = startTop + (ev.clientY - startY) * ratio
+          const next = pos + ((axis === 'y' ? ev.clientY : ev.clientX) - start) * ratio
+          if (axis === 'y') element.scrollTop = next
+          else element.scrollLeft = next
         }
         const handleUp = () => {
           dragging.delete(element)
@@ -39,36 +55,44 @@ export function useScrollbar(): void {
 
       thumb.addEventListener('wheel', (e) => element.scrollBy({ top: e.deltaY, left: e.deltaX }), { passive: true })
 
-      thumbs.set(element, thumb)
+      thumbs[axis].set(element, thumb)
       return thumb
     }
 
-    const moveThumb = (element: Element) => {
-      const { scrollTop, scrollHeight, clientHeight } = element
-      if (scrollHeight <= clientHeight) return
+    const moveThumb = (element: Element, axis: Axis) => {
+      const { pos, size, view } = metrics(element, axis)
+      if (size <= view) return
       if (getComputedStyle(element).scrollbarWidth === 'none') return
-      const thumb = thumbs.get(element) ?? createThumb(element)
+      const thumb = thumbs[axis].get(element) ?? createThumb(element, axis)
       if (!thumb.isConnected) {
         const host = element.closest('dialog') ?? document.body
         host.append(thumb)
       }
       const rect = element.getBoundingClientRect()
-      const height = Math.max((clientHeight * clientHeight) / scrollHeight, THUMB_MIN_HEIGHT)
-      const top = rect.top + element.clientTop + ((clientHeight - height) * scrollTop) / (scrollHeight - clientHeight)
-      const left = rect.left + element.clientLeft + element.clientWidth - THUMB_WIDTH
-      thumb.style.top = `${top}px`
-      thumb.style.left = `${left}px`
-      thumb.style.height = `${height}px`
+      const length = Math.max((view * view) / size, THUMB_MIN_LENGTH)
+      const offset = ((view - length) * pos) / (size - view)
+      const left = rect.left + element.clientLeft
+      const top = rect.top + element.clientTop
+      if (axis === 'y') {
+        thumb.style.top = `${top + offset}px`
+        thumb.style.left = `${left + element.clientWidth - THUMB_WIDTH}px`
+        thumb.style.width = `${THUMB_WIDTH}px`
+        thumb.style.height = `${length}px`
+      } else {
+        thumb.style.top = `${top + element.clientHeight - THUMB_WIDTH}px`
+        thumb.style.left = `${left + offset}px`
+        thumb.style.width = `${length}px`
+        thumb.style.height = `${THUMB_WIDTH}px`
+      }
     }
 
     const hideThumb = (element: Element) => {
-      const thumb = thumbs.get(element)
-      if (dragging.has(element) || thumb?.matches(':hover')) {
+      const list = AXES.map((axis) => thumbs[axis].get(element))
+      if (dragging.has(element) || list.some((thumb) => thumb?.matches(':hover'))) {
         scheduleHide(element)
         return
       }
-      element.removeAttribute(SCROLLBAR_ATTR)
-      thumb?.remove()
+      list.forEach((thumb) => thumb?.remove())
     }
 
     const scheduleHide = (element: Element) => {
@@ -76,16 +100,15 @@ export function useScrollbar(): void {
       timers.set(element, window.setTimeout(() => hideThumb(element), SCROLLBAR_HIDE_MS))
     }
 
-    const showThumb = (element: Element) => {
-      element.setAttribute(SCROLLBAR_ATTR, '')
-      moveThumb(element)
+    const showThumb = (element: Element, axes: Axis[]) => {
+      axes.forEach((axis) => moveThumb(element, axis))
       scheduleHide(element)
     }
 
-    const findScrollable = (target: EventTarget | null) => {
+    const findScrollable = (target: EventTarget | null, axis: Axis) => {
       let element = target instanceof Element ? target : null
       while (element) {
-        if (element.scrollHeight > element.clientHeight && /auto|scroll/.test(getComputedStyle(element).overflowY)) return element
+        if (isScrollable(element, axis)) return element
         element = element.parentElement
       }
       return null
@@ -93,17 +116,17 @@ export function useScrollbar(): void {
 
     const handleScroll = (e: Event) => {
       if (!(e.target instanceof Element)) return
-      showThumb(e.target)
+      showThumb(e.target, AXES)
     }
 
     const handlePointerMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse' || frame) return
       frame = window.requestAnimationFrame(() => {
         frame = 0
-        const element = findScrollable(e.target)
-        if (!element) return
-        const rect = element.getBoundingClientRect()
-        if (e.clientX >= rect.right - THUMB_WIDTH) showThumb(element)
+        const elementY = findScrollable(e.target, 'y')
+        if (elementY && e.clientX >= elementY.getBoundingClientRect().right - THUMB_WIDTH) showThumb(elementY, ['y'])
+        const elementX = findScrollable(e.target, 'x')
+        if (elementX && e.clientY >= elementX.getBoundingClientRect().bottom - THUMB_WIDTH) showThumb(elementX, ['x'])
       })
     }
 
