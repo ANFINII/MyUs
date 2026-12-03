@@ -198,6 +198,12 @@ export const settingPaymentLoader = ({ queryClient }: PageLoad<object>) =>
   ])
 
 export const manageLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(userQuery())
+export const manageChannelsLoader = async ({ queryClient }: PageLoad<object>) => {
+  const channels = await queryClient.query(channelsQuery())
+  return Promise.all(channels.map((c) => queryClient.query(paymentMembershipQuery(c.ulid))))
+}
+export const manageChannelLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) =>
+  Promise.all([queryClient.query(channelsQuery()), queryClient.query(paymentMembershipQuery(params.ulid)), queryClient.query(settingMypageQuery()), queryClient.query(paymentSellerQuery())])
 export const manageCreateLoader = ({ queryClient }: PageLoad<object>) => Promise.all([queryClient.query(channelsQuery()), queryClient.query(categoriesQuery())])
 export const manageBlogCreateLoader = ({ queryClient }: PageLoad<object>) =>
   Promise.all([queryClient.query(channelsQuery()), queryClient.query(categoriesQuery()), queryClient.query(paymentSellerQuery())])

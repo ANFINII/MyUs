@@ -32,7 +32,7 @@ export default function SettingMypage(props: Props): React.JSX.Element {
 
   const handleEdit = () => router.push('/setting/mypage/edit')
   const handleUserpage = () => router.push(`/userpage/${mypage.ulid}`)
-  const handleCreateChannel = () => router.push('/setting/mypage/channel/create')
+  const handleManageChannel = () => router.push(`/manage/channel/${channelUlid}`)
   const handleSelectChannel = (e: ChangeEvent<HTMLSelectElement>) => setChannelUlid(e.target.value)
 
   const channel = channels.find((c) => c.ulid === channelUlid)
@@ -79,7 +79,7 @@ export default function SettingMypage(props: Props): React.JSX.Element {
 
       <HStack gap="8" justify="between" className={style.channel_area}>
         <SelectBox value={channelUlid} options={channelOptions} className={style.channel} size="s" onChange={handleSelectChannel} />
-        <Button color="green" size="s" name={t('setting.channelCreate.title')} onClick={handleCreateChannel} />
+        <Button color="green" size="s" name={t('setting.mypage.channelManage')} onClick={handleManageChannel} />
       </HStack>
 
       <Table>

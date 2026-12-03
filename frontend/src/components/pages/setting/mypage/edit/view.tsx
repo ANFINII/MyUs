@@ -1,13 +1,9 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { putChannel } from 'api/internal/channel'
 import { putSettingMypage } from 'api/internal/setting'
-import { ChannelIn, ChannelOut } from 'api/schema/channel'
-import { PaymentMembershipOut } from 'api/schema/payment'
 import { UserMypageIn, UserMypageOut } from 'api/schema/setting'
 import { FetchError } from 'utils/constants/enum'
 import { previewUrl } from 'utils/functions/file'
-import { formatPrice } from 'utils/functions/price'
 import { useApiError } from 'components/hooks/useApiError'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
@@ -18,42 +14,28 @@ import ExImage from 'components/parts/ExImage'
 import IconPicture from 'components/parts/Icon/Picture'
 import Input from 'components/parts/Input'
 import InputImage from 'components/parts/Input/Image'
-import SelectBox from 'components/parts/Input/SelectBox'
 import Textarea from 'components/parts/Input/Textarea'
 import HStack from 'components/parts/Stack/Horizontal'
 import Table from 'components/parts/Table'
 import TableRow from 'components/parts/Table/Row'
-import AvatarInput from 'components/widgets/AvatarInput'
 import style from '../../Setting.module.scss'
-import MembershipModal from '../MembershipModal'
 
 interface Props {
-  channels: ChannelOut[]
   mypage: UserMypageOut
-  memberships: PaymentMembershipOut[]
 }
 
 export default function SettingMypageEdit(props: Props): React.JSX.Element {
-  const { channels, mypage, memberships } = props
+  const { mypage } = props
 
   const router = useRouter()
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const { loading, handleLoading } = useLoading()
   const { message, handleError } = useApiError()
-  const [channelUlid, setChannelUlid] = useState<string>(channels.find((c) => c.isDefault)!.ulid)
   const [bannerFile, setBannerFile] = useState<File>()
   const [bannerPreview, setBannerPreview] = useState<string>()
-  const [avatarFiles, setAvatarFiles] = useState<Record<string, File>>({})
-  const [avatarPreviews, setAvatarPreviews] = useState<Record<string, string>>({})
   const [mypageValues, setMypageValues] = useState<UserMypageOut>(mypage)
-  const [channelValues, setChannelValues] = useState<Record<string, ChannelOut>>(Object.fromEntries(channels.map((c) => [c.ulid, c])))
-  const [isModal, setIsModal] = useState<boolean>(false)
 
-  const channel = channelValues[channelUlid]!
   const bannerUrl = bannerPreview ?? mypage.banner
-  const avatarUrl = avatarPreviews[channelUlid] ?? channel.avatar
-  const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
-  const price = memberships[channels.findIndex((c) => c.ulid === channelUlid)]?.price
 
   const handleBack = () => router.push('/setting/mypage')
   const handleMypageInput = (e: ChangeEvent<HTMLInputElement>) => setMypageValues({ ...mypageValues, [e.target.name]: e.target.value })
@@ -64,47 +46,12 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
     setBannerPreview(previewUrl(file, bannerPreview))
   }
 
-  const handleAvatar = (file: File) => {
-    setAvatarFiles({ ...avatarFiles, [channelUlid]: file })
-    setAvatarPreviews({ ...avatarPreviews, [channelUlid]: previewUrl(file, avatarPreviews[channelUlid]) })
-  }
-
-  const handleSelectChannel = (e: ChangeEvent<HTMLSelectElement>) => setChannelUlid(e.target.value)
-  const handleModal = () => setIsModal(!isModal)
-
-  const handleChannelInput = (e: ChangeEvent<HTMLInputElement>) => {
-    setChannelValues({ ...channelValues, [channelUlid]: { ...channel, [e.target.name]: e.target.value } })
-  }
-
-  const handleChannelText = (e: ChangeEvent<HTMLTextAreaElement>) => {
-    setChannelValues({ ...channelValues, [channelUlid]: { ...channel, [e.target.name]: e.target.value } })
-  }
-
   const handleSubmit = async () => {
     handleLoading(true)
     const request: UserMypageIn = { ...mypageValues, bannerFile }
     const ret = await putSettingMypage(request)
     if (ret.isErr()) {
       const message = ret.error.message
-      handleError(FetchError.Put, message)
-      handleLoading(false)
-      return
-    }
-
-    const changedChannels = channels.filter((c) => {
-      const values = channelValues[c.ulid]!
-      return values.name !== c.name || values.description !== c.description || avatarFiles[c.ulid]
-    })
-    const channelRets = await Promise.all(
-      changedChannels.map((c) => {
-        const { name, description } = channelValues[c.ulid]!
-        const channelRequest: ChannelIn = { name, description, avatarFile: avatarFiles[c.ulid] }
-        return putChannel(c.ulid, channelRequest)
-      }),
-    )
-    const channelRet = channelRets.find((ret) => ret.isErr())
-    if (channelRet?.isErr()) {
-      const message = channelRet.error.message
       handleError(FetchError.Put, message)
       handleLoading(false)
       return
@@ -160,27 +107,6 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
         </TableRow>
         <TableRow label={t('setting.mypage.bio')}>
           <Textarea name="bio" defaultValue={mypageValues.bio} onChange={handleMypageText} />
-        </TableRow>
-      </Table>
-
-      <SelectBox value={channelUlid} options={channelOptions} onChange={handleSelectChannel} className={style.channel} />
-
-      <Table key={channelUlid}>
-        <TableRow label={t('setting.mypage.avatar')}>
-          <AvatarInput src={avatarUrl} onChange={handleAvatar} />
-        </TableRow>
-        <TableRow label={t('setting.mypage.channelName')}>
-          <Input name="name" value={channel.name} maxLength={50} onChange={handleChannelInput} />
-        </TableRow>
-        <TableRow label={t('setting.mypage.membership')}>
-          <HStack gap="8" justify="between" className="ph_8">
-            <span>{price ? t('setting.mypage.membershipPrice', { price: formatPrice(price.amount, price.currency, i18n.language) }) : t('setting.mypage.membershipNone')}</span>
-            <Button color="white" size="s" name={price ? t('action.edit') : t('setting.mypage.membershipCreate')} onClick={handleModal} />
-          </HStack>
-          <MembershipModal open={isModal} onClose={handleModal} channelUlid={channelUlid} plan={mypage.plan} />
-        </TableRow>
-        <TableRow label={t('setting.mypage.description')}>
-          <Textarea name="description" defaultValue={channel.description} onChange={handleChannelText} />
         </TableRow>
       </Table>
     </Main>

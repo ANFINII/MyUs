@@ -32,6 +32,7 @@ export const apiUserpageAdvertises = (ulid: string) => base + `/user/userpage/${
 // Channel
 export const apiChannels = base + '/channel'
 export const apiChannel = (ulid: string) => base + `/channel/${ulid}`
+export const apiChannelArchive = (ulid: string) => base + `/channel/${ulid}/archive`
 export const apiChannelSubscribe = base + '/channel/subscribe'
 
 // Payment
