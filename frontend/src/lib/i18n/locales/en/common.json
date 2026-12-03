@@ -416,7 +416,9 @@
     "views": "{{title}} reached {{count}} views",
     "relation": "A new derivative work of {{title}} {{childTitle}}",
     "extend": "You can now join {{title}} for longer",
-    "expire": "Your access to {{title}} ends within 3 days"
+    "expire": "Your access to {{title}} ends within 3 days",
+    "priceUp": "The monthly price of {{title}} rises to {{price}} from your first bill 30 days later",
+    "priceDown": "The monthly price of {{title}} drops to {{price}} from your next bill"
   },
   "searchTag": {
     "done": "Done",

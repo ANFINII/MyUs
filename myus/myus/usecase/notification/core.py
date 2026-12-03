@@ -85,6 +85,7 @@ def get_notification(user_id: int) -> Result[NotificationDTO, FatalError]:
                 child_title=o.content.title if o.id in parent_titles else "",
                 text=o.content.text,
                 view_count=o.content.view_count,
+                price=o.content.price,
             ),
             receiver=user_map.get(o.receiver_id),
         )

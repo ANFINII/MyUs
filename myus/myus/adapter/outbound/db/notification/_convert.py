@@ -4,6 +4,8 @@ from django.utils.html import strip_tags
 from myus.db.models.media import Video, Audio, Blog, Comic, Picture, Chat
 from myus.db.models.notification import Notification
 from myus.domain.notification.data import NotificationContentData, NotificationData
+from myus.domain.payment.data import MoneyData
+from myus.utils.enum.i18n import Currency
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.notification import NotificationObjectType
 from myus.utils.functions.common import remove_ai_heads
@@ -42,6 +44,10 @@ def get_content(object_type: NotificationObjectType, obj: Any | None, comment_me
     if obj is None:
         return None
 
+    if object_type == NotificationObjectType.PRICE:
+        price, title = obj
+        return NotificationContentData(id=0, ulid=str(price.ulid), media_type=None, media_ulid="", thread_ulid="", title=title, child_title="", text="", view_count=0, price=MoneyData(amount=price.amount, currency=Currency(price.currency)))
+
     media_type, media_ulid, thread_ulid = get_link(object_type, obj, comment_media_ulids)
     return NotificationContentData(
         id=0,
@@ -53,6 +59,7 @@ def get_content(object_type: NotificationObjectType, obj: Any | None, comment_me
         child_title="",
         text=strip_tags(remove_ai_heads(str(getattr(obj, "text", getattr(obj, "content", ""))))),
         view_count=int(getattr(obj, "view_count", 0)),
+        price=None,
     )
 
 
@@ -65,7 +72,7 @@ def get_link(object_type: NotificationObjectType, obj: Any, comment_media_ulids:
         case NotificationObjectType.MESSAGE:
             thread_ulid = obj.parent.ulid if obj.parent_id else obj.ulid
             return MediaType.CHAT, str(obj.chat.ulid), str(thread_ulid)
-        case NotificationObjectType.FOLLOW:
+        case NotificationObjectType.FOLLOW | NotificationObjectType.PRICE:
             return None, "", ""
         case _:
             assert_never(object_type)

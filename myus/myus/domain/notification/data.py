@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from myus.utils.enum.media import MediaType
+from ..payment.data import MoneyData
 
 
 @dataclass(frozen=True, slots=True)
@@ -13,6 +14,7 @@ class NotificationContentData:
     child_title: str
     text: str
     view_count: int
+    price: MoneyData | None
 
 
 @dataclass(frozen=True, slots=True)

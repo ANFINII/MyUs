@@ -1,4 +1,5 @@
 import { MediaType, NotificationObjectType, NotificationType } from 'utils/constants/enum'
+import { MoneyOut } from './payment'
 
 export interface NotificationIn {
   ulid: string
@@ -20,6 +21,7 @@ export interface NotificationContentOut {
   childTitle: string
   text: string
   viewCount: number
+  price?: MoneyOut
 }
 
 export interface NotificationItemOut {

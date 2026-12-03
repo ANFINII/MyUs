@@ -16,6 +16,8 @@ class NotificationType(str, Enum):
     RELATION = "Relation"
     MENTION = "Mention"
     EXPIRE = "Expire"
+    PRICE_UP = "PriceUp"
+    PRICE_DOWN = "PriceDown"
 
 
 class NotificationTypeNo(int, Enum):
@@ -33,6 +35,8 @@ class NotificationTypeNo(int, Enum):
     RELATION = 12
     MENTION = 13
     EXPIRE = 14
+    PRICE_UP = 15
+    PRICE_DOWN = 16
 
 
 class NotificationObjectType(str, Enum):
@@ -45,3 +49,4 @@ class NotificationObjectType(str, Enum):
     FOLLOW = "Follow"
     COMMENT = "Comment"
     MESSAGE = "Message"
+    PRICE = "Price"

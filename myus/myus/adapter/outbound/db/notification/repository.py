@@ -5,6 +5,7 @@ from django.db.models.query import QuerySet
 from myus.db.models.interaction import Comment, Message
 from myus.db.models.media import Video, Audio, Blog, Comic, Picture, Chat
 from myus.db.models.notification import Notification
+from myus.db.models.payment import Price, ProductItem
 from myus.db.models.user import Follow
 from myus.domain.notification.data import NotificationData
 from myus.domain.notification.interface import FilterOption, NotificationInterface, PageOption, SortOption
@@ -110,6 +111,10 @@ class NotificationRepository(NotificationInterface):
                     content_map.update({f"{object_type.value}:{o.id}": o for o in comments if o.id in comment_media_ulids})
                 case NotificationObjectType.MESSAGE:
                     content_map.update({f"{object_type.value}:{o.id}": o for o in Message.objects.select_related("chat", "parent").filter(id__in=obj_ids)})
+                case NotificationObjectType.PRICE:
+                    prices = list(Price.objects.filter(id__in=obj_ids))
+                    channel_names = {i.product_id: i.channel.name for i in ProductItem.objects.select_related("channel").filter(product_id__in=[p.product_id for p in prices], channel__isnull=False) if i.channel is not None}
+                    content_map.update({f"{object_type.value}:{p.id}": (p, channel_names[p.product_id]) for p in prices if p.product_id in channel_names})
                 case _:
                     assert_never(object_type)
 

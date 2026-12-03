@@ -28,7 +28,7 @@ class Notification(models.Model):
     object_type = models.CharField(max_length=7)
     object_id   = models.PositiveBigIntegerField()
     type_no     = models.IntegerField()
-    type_name   = models.CharField(max_length=8)
+    type_name   = models.CharField(max_length=20)
     confirmed   = models.ManyToManyField(User, related_name="confirmed", blank=True)
     deleted     = models.ManyToManyField(User, related_name="deleted", blank=True)
     created_at  = models.DateTimeField(auto_now_add=True)
