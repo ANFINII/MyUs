@@ -4,11 +4,11 @@ import Main from 'components/layout/Main'
 import IconAdvertise from 'components/parts/Icon/Advertise'
 import IconAudio from 'components/parts/Icon/Audio'
 import IconBlog from 'components/parts/Icon/Blog'
+import IconChannel from 'components/parts/Icon/Channel'
 import IconChart from 'components/parts/Icon/Chart'
 import IconChat from 'components/parts/Icon/Chat'
 import IconComic from 'components/parts/Icon/Comic'
 import IconList from 'components/parts/Icon/List'
-import IconPerson from 'components/parts/Icon/Person'
 import IconPicture from 'components/parts/Icon/Picture'
 import IconPlaylist from 'components/parts/Icon/Playlist'
 import IconVideo from 'components/parts/Icon/Video'
@@ -25,7 +25,7 @@ export default function Manage(): React.JSX.Element {
     { label: 'Comic', icon: <IconComic size="2em" />, path: 'comic', description: t('manage.menu.comic') },
     { label: 'Picture', icon: <IconPicture size="2em" />, path: 'picture', description: t('manage.menu.picture') },
     { label: 'Chat', icon: <IconChat size="2em" />, path: 'chat', description: t('manage.menu.chat') },
-    { label: 'Channel', icon: <IconPerson size="2em" type="square" />, path: 'channel', description: t('manage.menu.channel') },
+    { label: 'Channel', icon: <IconChannel size="2em" />, path: 'channel', description: t('manage.menu.channel') },
     { label: 'Series', icon: <IconList size="2em" />, path: 'series', description: t('manage.menu.series') },
     { label: 'Playlist', icon: <IconPlaylist size="2em" />, path: 'playlist', description: t('manage.menu.playlist') },
     { label: 'Advertise', icon: <IconAdvertise size="2em" />, path: 'advertise', description: t('manage.menu.advertise') },
