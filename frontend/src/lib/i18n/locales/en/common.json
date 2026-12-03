@@ -745,7 +745,6 @@
       "membership": "Membership",
       "membershipNone": "Not open",
       "membershipCreate": "Open",
-      "channelManage": "Edit channel",
       "membershipPrice": "{{price}} / month",
       "membershipOpen": "Open a membership",
       "membershipPriceLabel": "Monthly price {{currency}}",
