@@ -159,6 +159,35 @@ button.btn { color: var(--ink); font: inherit; font-size: 13px; cursor: pointer;
 :root[data-theme="dark"] .md .light-only { display: none; }
 :root[data-theme="dark"] .md .dark-only { display: inline; }
 .md .mermaid { margin: 0 0 16px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; text-align: center; overflow-x: auto; }
+.md .ops { display: grid; gap: 8px; margin: 0 0 24px; }
+.md .op { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding: 8px 16px; border: 1px solid var(--line); border-left: 4px solid var(--verb); border-radius: 8px; background: var(--panel); }
+.md .op .verb { padding: 2px 0; border-radius: 4px; background: var(--verb); color: #ffffff; font-family: var(--mono); font-size: 12px; font-weight: 700; text-align: center; }
+.md .op .url { overflow-wrap: anywhere; font-family: var(--mono); font-size: 14px; font-weight: 600; }
+.md .op .name code { padding: 0; background: none; color: var(--muted); }
+.md .op .fe { grid-column: 2 / -1; color: var(--muted); font-size: 13px; }
+.md .op .fe code { color: var(--ink); }
+.md .op { cursor: pointer; }
+.md .op.open { background: var(--panel2); }
+.md .spec { grid-column: 1 / -1; margin-top: 8px; padding: 12px 16px; border-radius: 8px; background: var(--panel); cursor: auto; }
+.md .spec h5 { margin: 12px 0 4px; color: var(--muted); font-size: 12px; }
+.md .spec h5:first-child { margin-top: 0; }
+.md .spec .ref { color: var(--muted); font-family: var(--mono); font-size: 12px; font-weight: 400; }
+.md .spec .none { color: var(--muted); font-size: 13px; }
+.md .prop { display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr); gap: 2px 12px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.6; }
+.md .prop .key { overflow-wrap: anywhere; font-family: var(--mono); font-weight: 600; }
+.md .prop .req { margin-left: 4px; color: #d04545; font-size: 11px; font-weight: 400; }
+.md .prop .type { color: var(--violet); font-family: var(--mono); font-size: 12px; }
+.md .prop .note { color: var(--muted); font-size: 12px; }
+.md .prop > details { grid-column: 1 / -1; margin-left: 12px; padding-left: 12px; border-left: 2px solid var(--line); }
+.md .prop > details > summary { color: var(--blue); font-size: 12px; cursor: pointer; }
+.md .op.get { --verb: #30a050; }
+.md .op.post { --verb: #2580c0; }
+.md .op.put { --verb: #c08020; }
+.md .op.delete { --verb: #d04545; }
+@media (max-width: 480px) {
+  .md .op { grid-template-columns: 64px minmax(0, 1fr); }
+  .md .op .name { grid-column: 2; }
+}
 
 .hidden { display: none !important; }
 footer { color: var(--muted); font-size: 12px; }
@@ -310,7 +339,7 @@ footer { color: var(--muted); font-size: 12px; }
       <article class="card" data-k="API 一覧 router schema エンドポイント">
         <h3><a href="api.md">API の一覧</a></h3>
         <div class="file">api.md</div>
-        <p>BE の router と schema と、FE の API の関数と型の対応。</p>
+        <p>BE の router と FE の API の関数の対応。押すと request と response のスキーマが見られる。</p>
         <div class="when">API を足す・直すとき</div>
         <div class="chips"><span class="label">関連</span><a class="chip" href="backend.md">バックエンド</a><a class="chip" href="frontend.md">フロントエンド</a><a class="chip" href="order.md">並び順</a></div>
       </article>
@@ -452,6 +481,7 @@ const index = document.querySelector(".wrap");
 const viewer = document.getElementById("viewer");
 const mdEl = document.getElementById("md");
 const tocEl = document.getElementById("toc");
+let openapi = null;
 const headEl = document.getElementById("head");
 const docEl = document.querySelector(".doc");
 let pageEl = document.getElementById("page");
@@ -738,6 +768,12 @@ async function render(path) {
     if (f) el.srcset = URL.createObjectURL(f);
   }
 
+  if (mdEl.querySelector("table") && [...mdEl.querySelectorAll("thead")].some((t) => t.textContent.includes("HTTP"))) {
+    const f = await source.read(source.base + "openapi.json");
+    openapi = f ? JSON.parse(await f.text()) : null;
+  }
+  apiBlocks();
+
   const nodes = [];
   for (const code of mdEl.querySelectorAll("pre > code.language-mermaid")) {
     const div = document.createElement("div");
@@ -747,6 +783,167 @@ async function render(path) {
     nodes.push(div);
   }
   if (nodes.length > 0) await lib.mermaid.run({ nodes }).catch(() => {});
+}
+
+function specRef(ref) {
+  return openapi.components.schemas[ref.split("/").pop()];
+}
+
+function specType(sc) {
+  if (sc.$ref) {
+    const t = specRef(sc.$ref);
+    return t.enum ? t.enum.join(" | ") : sc.$ref.split("/").pop();
+  }
+  if (sc.allOf) return specType(sc.allOf[0]);
+  if (sc.anyOf) return sc.anyOf.map(specType).join(" | ");
+  if (sc.enum) return sc.enum.join(" | ");
+  if (sc.type === "array") return specType(sc.items ?? {}) + "[]";
+  return [sc.type ?? "any", sc.format].filter(Boolean).join(" ");
+}
+
+function specObject(sc) {
+  for (const c of [sc, ...(sc.allOf ?? []), ...(sc.anyOf ?? []), sc.items ?? {}]) {
+    if (c.$ref && specRef(c.$ref).properties) return specRef(c.$ref);
+    if (c.type === "array" && c.items) {
+      const o = specObject(c.items);
+      if (o) return o;
+    }
+  }
+  return null;
+}
+
+function specNote(sc) {
+  const notes = [];
+  if (sc.default !== undefined && sc.default !== "") notes.push(`初期値 ${JSON.stringify(sc.default)}`);
+  if (sc.minimum !== undefined) notes.push(`${sc.minimum} 以上`);
+  if (sc.maximum !== undefined) notes.push(`${sc.maximum} 以下`);
+  if (sc.maxLength !== undefined) notes.push(`${sc.maxLength} 文字まで`);
+  return notes.join("・");
+}
+
+function specProp(name, sc, required, depth) {
+  const row = document.createElement("div");
+  row.className = "prop";
+  const k = document.createElement("span");
+  k.className = "key";
+  k.textContent = name;
+  if (required) {
+    const r = document.createElement("span");
+    r.className = "req";
+    r.textContent = "必須";
+    k.append(r);
+  }
+  const d = document.createElement("span");
+  const t = document.createElement("span");
+  t.className = "type";
+  t.textContent = specType(sc);
+  const n = document.createElement("span");
+  n.className = "note";
+  const note = specNote(sc);
+  n.textContent = note ? "　" + note : "";
+  d.append(t, n);
+  row.append(k, d);
+  const obj = specObject(sc);
+  if (obj && depth < 4) {
+    const det = document.createElement("details");
+    const sum = document.createElement("summary");
+    sum.textContent = "中身";
+    det.append(sum);
+    det.addEventListener("toggle", () => {
+      if (det.open && det.children.length === 1) det.append(...specProps(obj, depth + 1));
+    }, { once: true });
+    row.append(det);
+  }
+  return row;
+}
+
+function specProps(sc, depth) {
+  const req = new Set(sc.required ?? []);
+  return Object.entries(sc.properties ?? {}).map(([name, p]) => specProp(name, p, req.has(name), depth));
+}
+
+function specBlock(title, sc) {
+  const out = [];
+  const h = document.createElement("h5");
+  h.textContent = title;
+  out.push(h);
+  if (!sc) {
+    const p = document.createElement("div");
+    p.className = "none";
+    p.textContent = "なし";
+    out.push(p);
+    return out;
+  }
+  const obj = sc.properties ? sc : specObject(sc);
+  const ref = document.createElement("span");
+  ref.className = "ref";
+  ref.textContent = "　" + specType(sc);
+  h.append(ref);
+  if (obj) out.push(...specProps(obj, 0));
+  return out;
+}
+
+function specOf(method, url) {
+  const spec = document.createElement("div");
+  spec.className = "spec";
+  const op = openapi?.paths[url]?.[method];
+  if (!op) {
+    spec.textContent = "docs/openapi.json にこの API がありません。myus で python manage.py export_openapi を流してください。";
+    return spec;
+  }
+  const params = op.parameters ?? [];
+  if (params.length > 0) {
+    const h = document.createElement("h5");
+    h.textContent = "パラメータ";
+    spec.append(h, ...params.map((p) => specProp(`${p.name}（${p.in === "path" ? "パス" : "クエリ"}）`, p.schema, p.required, 0)));
+  }
+  const body = op.requestBody?.content;
+  if (method !== "get") spec.append(...specBlock("リクエスト", body ? Object.values(body)[0].schema : null));
+  spec.append(...specBlock("レスポンス", op.responses["200"]?.content?.["application/json"]?.schema ?? null));
+  return spec;
+}
+
+function apiBlocks() {
+  for (const table of mdEl.querySelectorAll("table")) {
+    const head = [...table.querySelectorAll("thead th")].map((th) => th.textContent).join("|");
+    const rows = [...table.querySelectorAll("tbody tr")].map((tr) => [...tr.children]);
+    const list = document.createElement("div");
+    if (head === "メソッド|HTTP|URL|FE の関数") {
+      list.className = "ops";
+      for (const [name, verb, url, fe] of rows) {
+        const op = document.createElement("div");
+        op.className = "op " + verb.textContent.toLowerCase();
+        const v = document.createElement("span");
+        v.className = "verb";
+        v.textContent = verb.textContent;
+        const u = document.createElement("span");
+        u.className = "url";
+        u.textContent = url.textContent;
+        const n = document.createElement("span");
+        n.className = "name";
+        n.append(...name.childNodes);
+        const f = document.createElement("span");
+        f.className = "fe";
+        f.append("FE：", ...fe.childNodes);
+        op.append(v, u, n, f);
+        op.addEventListener("click", (e) => {
+          if (e.target.closest(".spec, a")) return;
+          const spec = op.querySelector(".spec");
+          if (spec) {
+            spec.remove();
+            op.classList.remove("open");
+            return;
+          }
+          op.classList.add("open");
+          op.append(specOf(verb.textContent.toLowerCase(), url.textContent));
+        });
+        list.append(op);
+      }
+    } else {
+      continue;
+    }
+    table.replaceWith(list);
+  }
 }
 
 function jump(at) {
