@@ -20,7 +20,7 @@
 | メディア | 開発は `MEDIA_ROOT` のローカルディスクに置く。本番は `config/settings/prod.py` で `django-storages` を使って S3 に保存し、CloudFront の `MEDIA_DOMAIN` から配信する。接続先は `AWS_STORAGE_BUCKET_NAME`・`AWS_S3_REGION_NAME`・`MEDIA_DOMAIN`。S3 へは EC2 のロールで書くのでキーは要らない |
 | 配信しないメディア | 販売するハイレゾの FLAC は `HIRES_BUCKET_NAME` のバケットに置き、5分だけ使える署名付き URL で渡す。`STORAGES["private"]` を使う。画像の投稿の画像は変換せずに `PICTURE_BUCKET_NAME` のバケットに置き、1時間だけ使える署名付き URL で見せる。原寸を買った人にも同じファイルを渡し、一覧のサムネイルだけは縮めて公開のバケットに置く。漫画のページは `COMIC_BUCKET_NAME` のバケットに置き、1時間だけ使える署名付き URL で渡す |
 | 決済 | Stripe（webhook あり） |
-| 非同期処理 | 決済の反映の `worker`、動画とオーディオの変換の `encoder`、有料チャットの期限の通知の `notifier`。どれも DB を定期的に読む。一覧は [technology.md](technology.md) の「worker による非同期の処理」 |
+| 非同期処理 | 決済の反映の `worker`、動画とオーディオの変換の `encoder`、有料チャットの期限の通知の `notifier`。どれも DB を定期的に読む。一覧は [architecture.md](architecture.md) の「worker による非同期の処理」 |
 | メール | 開発は `console.EmailBackend`（送信されない）。本番（`config/settings/prod.py`）は SMTP で送る。接続先は `EMAIL_HOST`・`EMAIL_PORT`・`EMAIL_HOST_USER`・`EMAIL_HOST_PASSWORD`、送信元は `EMAIL_FROM` |
 
 CI のワークフローは [architecture.md](architecture.md) の「静的解析・CI」、デプロイと Terraform のワークフローはこのページの「構成要素」と「運用ルール」にある。
