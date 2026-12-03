@@ -10,7 +10,7 @@ from ._convert import convert_data, is_same_price, item_field, marshal_data, mar
 from ...common import get_save_new_ids, page_queryset, sort_ids
 
 
-PRODUCT_FIELDS = ["owner_id", "type"]
+PRODUCT_FIELDS = ["owner_id", "type", "name"]
 
 
 class ProductRepository(ProductInterface):
@@ -26,6 +26,8 @@ class ProductRepository(ProductInterface):
             q_list.append(Q(owner_id=filter.owner_id))
         if filter.type is not None:
             q_list.append(Q(type=filter.type))
+        if filter.name != "":
+            q_list.append(Q(name=filter.name))
         if filter.object_type is not None:
             q_list.append(Q(**{f"items__{item_field(filter.object_type)}_id__in": filter.object_ids}))
 

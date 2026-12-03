@@ -101,6 +101,7 @@ def save_membership(user_id: int, channel_ulid: str, price: int) -> Result[None,
         ulid=product.ulid if product is not None else "",
         owner_id=user_id,
         type=ProductType.MEMBERSHIP,
+        name="",
         price=PriceData(id=0, ulid="", type=PriceType.RECURRING, interval=PriceInterval.MONTH, currency=currency, amount=price),
         items=[ProductItemData(object_type=ProductItemType.CHANNEL, object_id=channel.id)],
     )

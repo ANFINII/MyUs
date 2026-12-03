@@ -31,7 +31,7 @@ class PaymentInterface(ABC):
         ...
 
     @abstractmethod
-    def change_plan(self, external_id: str, product_code: str) -> Result[PlanChangeResult, FatalError]:
+    def change_plan(self, external_id: str, product_code: str, price_external_id: str) -> Result[PlanChangeResult, FatalError]:
         ...
 
     @abstractmethod

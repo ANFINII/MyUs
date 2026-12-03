@@ -12,7 +12,6 @@
 
 - Stripe のダッシュボードで Connect を有効にし、webhook のエンドポイントに `checkout.session.completed` を足す。テスト環境で、口座の登録 → 記事を有料にする → 別のユーザーで買う → 有料部分が読める → ダッシュボードで「送金を取り消す」付きで返金 → 読めなくなり `TransferReversal` が付く、を確かめる
 - テスト環境で、楽曲に 24bit の FLAC のハイレゾ音源を付けて販売する → 別のユーザーで買う → 詳細画面からダウンロードできる → 返金する → ダウンロードできなくなる、を確かめる。あわせて、1GB に近い FLAC を本番の構成で上げ、API の CloudFront の待ち時間で足りるかを確かめる。待ち時間の `origin_read_timeout` は #1641 で申請せずに上げられる上限の120秒にした。#1641 の測り方では 1GB の保存は約16秒なので足りる見込み。足りなければ、ブラウザから S3 に直接上げる形に変える
-- Stripe のダッシュボードで4つの Price `STRIPE_PRICE_ID_*` に USD の金額を足す。金額は `domain/payment/plan.py` の `Plan.prices` と同じ 400・800・1200・2400。そのうえで、テスト環境で国/地域が日本以外のユーザーがドルで checkout・プラン変更できるかを確かめる
 - Stripe のダッシュボードで Billing Portal の設定を保存し、支払方法の変更から決済の画面に戻ってくるかを確かめる。保存するまでは portal を開けない
 - 本物の Stripe のテスト環境で `invoice.paid`・`charge.refunded`・`payout.paid` を通し、取引・明細・入金が正しく作られるかを確かめる
 - Stripe CLI で `customer.subscription.*` を送り、`es_event` と `Subscription`・`UserPlan` が正しく作られるかを確かめる
@@ -30,7 +29,7 @@
 
 実装でやること：
 
-- 値段の通貨を円だけにする。ドルの値段・`Plan.prices` のドル・`country_currency`・ドルの値段の範囲の決まり・Stripe の Price の `currency_options` を消す
+- 値段の通貨を円だけにする。プランは円だけにした。残りの有料コンテンツとメンバーシップのドルの値段・`country_currency`・ドルの値段の範囲の決まりを消す
 - Checkout Sessions のままにする。Payment Intents API では使えない
 - 返金は、買った人の通貨で買ったときの為替で返る
 - `docs/myus.md` の「Adaptive Pricing は使わない」と、features.md の値段の範囲の文を直す

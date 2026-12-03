@@ -11,6 +11,7 @@ class PaymentType(str, Enum):
 
 
 class ProductType(str, Enum):
+    PLAN = "Plan"
     BLOG = "Blog"
     HIRES = "Hires"
     COMIC = "Comic"

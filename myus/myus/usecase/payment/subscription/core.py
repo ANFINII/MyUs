@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from myus.domain.payment.customer.interface import PaymentCustomerInterface
-from myus.domain.payment.plan import PLAN_MAP, get_plan, PLANS, plan_price
-from myus.domain.payment.provider.data import CancelResult, CheckoutData, CheckoutResult, CustomerData, MarketplaceData, PaymentMethodSessionResult, PlanChangeResult, PlanChangeSuccessData, RedirectUrlsData, RevokeResult, RevokeSuccessData
+from myus.domain.payment.plan import PLAN_MAP, get_plan, PLANS
+from myus.domain.payment.provider.data import CancelResult, CheckoutData, CheckoutFailedData, CheckoutResult, CustomerData, MarketplaceData, PaymentMethodSessionResult, PlanChangeFailedData, PlanChangeResult, PlanChangeSuccessData, PriceCreateFailedData, RedirectUrlsData, RevokeResult, RevokeSuccessData
 from myus.domain.payment.subscription.data import SubscriptionData
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
 from myus.injectors.container import injector
@@ -9,14 +9,15 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import CommandError, FatalError, FindError, NotFoundError, Result, ValidationError, InputError
 from myus.utils.enum.payment import SubscriptionStatus, PaymentType
 from myus.utils.enum.user import PlanName
-from myus.utils.functions.map import country_currency
+from myus.utils.functions.map import price_create_checkout_error, price_create_plan_change_error
 from myus.utils.functions.transaction import atomic_result
 from myus.domain.payment.data import MoneyData
-from myus.utils.enum.i18n import Locale
+from myus.utils.enum.i18n import Currency, Locale
 from myus.utils.functions.common import create_frontend_url
 from .convert import get_active_subscription_data, cancel_subscription_data, save_provider_subscription_data, save_subscription_projection_data
 from .dto import PaymentPlanDTO
 from ..common import get_payment_repository, CHECKOUT_PROVIDER
+from ..product.convert import get_plan_product_data, get_plan_products_data, get_price_external_id_data
 from ...user.core import get_user_data
 
 
@@ -54,13 +55,29 @@ def create_checkout(user_id: int, plan_name: str, locale: Locale) -> Result[Chec
         log.warning("already subscribed", user_id=user_id, plan=plan_name)
         return Result.err(ValidationError("error.subscribed"))
 
-    currency = country_currency(user.profile.country)
+    product_ret = get_plan_product_data(plan.name)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    product = product_ret.ok_value
+    if product is None:
+        log.error("plan product not found", plan=plan_name)
+        return Result.err(NotFoundError("error.planNotFound"))
+
+    price_external_ret = get_price_external_id_data(CHECKOUT_PROVIDER, product, plan.name)
+    if price_external_ret.is_err:
+        return Result.err(price_external_ret.err_value)
+
+    price_external_id = price_external_ret.ok_value
+    if isinstance(price_external_id, PriceCreateFailedData):
+        return Result.ok(CheckoutFailedData(error=price_create_checkout_error(price_external_id.error), message=price_external_id.message))
+
     frontend_url = create_frontend_url(locale)
     data = CheckoutData(
         product_code=plan.name,
-        price_external_id="",
+        price_external_id=price_external_id,
         description=plan.description,
-        price=plan_price(plan, currency),
+        price=MoneyData(amount=product.price.amount, currency=product.price.currency),
         payment_type=PaymentType.SUBSCRIPTION,
         locale=locale,
         customer=CustomerData(user_ulid=user.user.ulid, email=user.user.email),
@@ -68,7 +85,7 @@ def create_checkout(user_id: int, plan_name: str, locale: Locale) -> Result[Chec
             success_url=f"{frontend_url}/setting/payment/success",
             cancel_url=f"{frontend_url}/setting/payment/cancel",
         ),
-        marketplace=MarketplaceData(seller_id="", application_fee=MoneyData(amount=0, currency=currency)),
+        marketplace=MarketplaceData(seller_id="", application_fee=MoneyData(amount=0, currency=product.price.currency)),
     )
 
     repo = get_payment_repository(CHECKOUT_PROVIDER)
@@ -101,26 +118,14 @@ def get_subscription(user_id: int) -> Result[SubscriptionData | None, FatalError
 
 
 @Result.shield_exception()
-def get_plan_prices(user_id: int) -> Result[list[PaymentPlanDTO], FindError]:
-    obj_ret = get_subscription(user_id)
-    if obj_ret.is_err:
-        return Result.err(obj_ret.err_value)
+def get_plan_prices() -> Result[list[PaymentPlanDTO], FatalError]:
+    products_ret = get_plan_products_data()
+    if products_ret.is_err:
+        return Result.err(products_ret.err_value)
 
-    obj = obj_ret.ok_value
-    if obj is not None:
-        currency = obj.price.currency
-    else:
-        user_ret = get_user_data(user_id=user_id)
-        if user_ret.is_err:
-            return Result.err(user_ret.err_value)
-
-        user = user_ret.ok_value
-        if user is None:
-            return Result.err(NotFoundError("error.userNotFound"))
-
-        currency = country_currency(user.profile.country)
-
-    return Result.ok([PaymentPlanDTO(name=p.name, price=plan_price(p, currency)) for p in PLANS])
+    products = products_ret.ok_value
+    prices = {p.name: MoneyData(amount=p.price.amount, currency=p.price.currency) for p in products}
+    return Result.ok([PaymentPlanDTO(name=p.name, price=prices.get(p.name, MoneyData(amount=0, currency=Currency.JPY))) for p in PLANS])
 
 
 @Result.shield_exception()
@@ -207,9 +212,26 @@ def change_plan(user_id: int, plan_name: str) -> Result[PlanChangeResult, InputE
     if customers_ret.is_err:
         return Result.err(customers_ret.err_value)
 
+    product_ret = get_plan_product_data(plan.name)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    product = product_ret.ok_value
+    if product is None:
+        log.error("plan product not found", plan=plan_name)
+        return Result.err(NotFoundError("error.planNotFound"))
+
     customers = customers_ret.ok_value
+    price_external_ret = get_price_external_id_data(customers[0].provider, product, plan.name)
+    if price_external_ret.is_err:
+        return Result.err(price_external_ret.err_value)
+
+    price_external_id = price_external_ret.ok_value
+    if isinstance(price_external_id, PriceCreateFailedData):
+        return Result.ok(PlanChangeFailedData(error=price_create_plan_change_error(price_external_id.error), message=price_external_id.message))
+
     repo = get_payment_repository(customers[0].provider)
-    change_ret = repo.change_plan(obj.external_id, plan.name)
+    change_ret = repo.change_plan(obj.external_id, plan.name, price_external_id)
     if change_ret.is_err:
         return Result.err(change_ret.err_value)
 

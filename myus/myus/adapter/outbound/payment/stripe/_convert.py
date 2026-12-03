@@ -11,13 +11,11 @@ from stripe.params.checkout import (
     SessionCreateParamsSubscriptionData,
     SessionCreateParamsSubscriptionDataTransferData,
 )
-from django.conf import settings
 from myus.domain.payment.data import MoneyData
 from myus.domain.payment.event.data import AdvertisePaidContentData, BalanceData, PaymentEventContent, PaymentEventData, PaymentPaidContentData, PayoutContentData, ProviderSubscriptionData, PurchasePaidContentData
 from myus.domain.payment.provider.data import CheckoutData, CheckoutFailedData
 from myus.utils.enum.i18n import Currency, Locale
 from myus.utils.enum.payment import CheckoutError, PaymentProvider, PaymentType, PriceInterval, PayoutStatus, SubscriptionStatus, WebhookEventType
-from myus.utils.enum.user import PlanName
 
 
 def convert_stripe_event(event: stripe.Event, event_type: WebhookEventType, payload: bytes, external_id: str, content: PaymentEventContent) -> PaymentEventData:
@@ -34,16 +32,6 @@ def convert_stripe_event(event: stripe.Event, event_type: WebhookEventType, payl
         processed_at=datetime.min.replace(tzinfo=timezone.utc),
         content=content,
     )
-
-
-def stripe_price_id(product_code: str) -> str:
-    mapping: dict[str, str] = {
-        PlanName.BASIC: settings.STRIPE_PRICE_ID_BASIC,
-        PlanName.STANDARD: settings.STRIPE_PRICE_ID_STANDARD,
-        PlanName.PREMIUM: settings.STRIPE_PRICE_ID_PREMIUM,
-        PlanName.ULTIMATE: settings.STRIPE_PRICE_ID_ULTIMATE,
-    }
-    return mapping.get(product_code, "")
 
 
 def stripe_locale(locale: Locale) -> str:
@@ -93,10 +81,9 @@ def stripe_interval(interval: PriceInterval) -> Literal["month", "year"]:
 def convert_line_items(input: CheckoutData) -> list[SessionCreateParamsLineItem] | CheckoutFailedData:
     match input.payment_type:
         case PaymentType.SUBSCRIPTION:
-            price_id = input.price_external_id or stripe_price_id(input.product_code)
-            if len(price_id) == 0:
-                return CheckoutFailedData(error=CheckoutError.UNKNOWN_PRODUCT, message=f"price_id not configured for product_code={input.product_code}")
-            return [SessionCreateParamsLineItem(price=price_id, quantity=1)]
+            if len(input.price_external_id) == 0:
+                return CheckoutFailedData(error=CheckoutError.UNKNOWN_PRODUCT, message=f"price not created for product_code={input.product_code}")
+            return [SessionCreateParamsLineItem(price=input.price_external_id, quantity=1)]
         case PaymentType.ONE_TIME:
             if input.price.amount <= 0:
                 return CheckoutFailedData(error=CheckoutError.INVALID_AMOUNT, message=f"invalid amount={input.price.amount}")

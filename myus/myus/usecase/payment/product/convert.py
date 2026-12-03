@@ -51,6 +51,38 @@ def get_product_data(product_type: ProductType, object_id: int) -> Result[Produc
 
 
 @Result.shield_exception()
+def get_plan_products_data() -> Result[list[ProductData], FatalError]:
+    repo = injector.get(ProductInterface)
+    ids_ret = repo.get_ids(ProductFilterOption(type=ProductType.PLAN), ProductSortOption(), ProductPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(objs)
+
+
+@Result.shield_exception()
+def get_plan_product_data(plan_name: str) -> Result[ProductData | None, FatalError]:
+    repo = injector.get(ProductInterface)
+    ids_ret = repo.get_ids(ProductFilterOption(type=ProductType.PLAN, name=plan_name), ProductSortOption(), ProductPageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(objs[0] if len(objs) > 0 else None)
+
+
+@Result.shield_exception()
 def save_product_data(data: ProductData) -> Result[None, FatalError]:
     repo = injector.get(ProductInterface)
     save_ret = repo.bulk_save([data])
