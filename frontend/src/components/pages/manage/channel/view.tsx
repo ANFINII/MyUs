@@ -19,7 +19,6 @@ import Button from 'components/parts/Button'
 import { Column } from 'components/parts/DataTable'
 import IconArrow from 'components/parts/Icon/Arrow'
 import Link from 'components/parts/Link'
-import HStack from 'components/parts/Stack/Horizontal'
 import style from '../Media.module.scss'
 import ManageHeader from '../_container/Header'
 import ManageTable from '../_container/Table'
@@ -73,18 +72,21 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
 
   const columns: Column<ChannelRow>[] = [
     {
+      key: 'avatar',
+      header: t('manage.channel.avatar'),
+      className: style.narrow,
+      cell: (r) => <Avatar src={r.channel.avatar} title={r.channel.name} size="32" />,
+    },
+    {
       key: 'name',
       header: t('setting.channelCreate.name'),
       sortable: true,
       sortValue: (r) => r.channel.name,
       className: style.title,
       cell: (r) => (
-        <HStack gap="8">
-          <Avatar src={r.channel.avatar} title={r.channel.name} size="24" />
-          <a className={style.title_link} onClick={() => handleEdit(r.channel.ulid)}>
-            {r.channel.name}
-          </a>
-        </HStack>
+        <a className={style.title_link} onClick={() => handleEdit(r.channel.ulid)}>
+          {r.channel.name}
+        </a>
       ),
     },
     {

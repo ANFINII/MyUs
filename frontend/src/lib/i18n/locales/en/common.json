@@ -430,6 +430,7 @@
   "manage": {
     "title": "Manage posts",
     "channel": {
+      "avatar": "Avatar",
       "default": "Default",
       "status": "Status",
       "publicStatus": "Public",

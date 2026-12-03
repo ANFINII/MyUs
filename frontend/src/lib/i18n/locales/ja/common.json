@@ -421,6 +421,7 @@
   "manage": {
     "title": "投稿管理",
     "channel": {
+      "avatar": "アバター",
       "default": "デフォルト",
       "status": "状態",
       "publicStatus": "公開中",
