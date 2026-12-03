@@ -79,12 +79,55 @@ section > p.lead { margin: 0 0 14px; color: var(--muted); }
 .flow ol { margin: 0; padding-left: 20px; }
 .flow li { margin: 4px 0; }
 
+.loader { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 1px dashed var(--line); border-radius: 12px; background: var(--panel); }
+.loader p { margin: 0; color: var(--muted); }
+.loader .actions { display: flex; gap: 8px; }
+button.btn { color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
+
+.viewer { max-width: 1200px; margin: 0 auto; padding: 0 16px 64px; }
+.bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); background: var(--bg); }
+.bar .file { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.doc { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 32px; margin-top: 24px; }
+.toc { position: sticky; top: 72px; align-self: start; max-height: calc(100vh - 96px); overflow-y: auto; font-size: 13px; }
+.toc b { display: block; margin-bottom: 8px; font-size: 12px; color: var(--muted); }
+.toc a { display: block; padding: 4px 8px; border-left: 2px solid var(--line); color: var(--muted); line-height: 1.5; text-decoration: none; }
+.toc a.sub { padding-left: 20px; font-size: 12px; }
+.toc a:hover { border-color: var(--teal); color: var(--ink); }
+
+.md { min-width: 0; padding: 32px 40px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); font-size: 15px; line-height: 1.85; }
+.md > :first-child { margin-top: 0; }
+.md h1 { margin: 0 0 16px; font-size: 28px; line-height: 1.4; }
+.md h2 { margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 21px; line-height: 1.4; }
+.md h3 { margin: 32px 0 12px; font-size: 17px; line-height: 1.5; }
+.md h4 { margin: 24px 0 8px; font-size: 15px; }
+.md h2, .md h3, .md h4 { scroll-margin-top: 72px; }
+.md p, .md ul, .md ol, .md table, .md pre, .md blockquote { margin: 0 0 16px; }
+.md ul, .md ol { padding-left: 24px; }
+.md li + li { margin-top: 4px; }
+.md a { color: var(--blue); text-decoration: none; }
+.md a:hover { text-decoration: underline; }
+.md code { padding: 2px 6px; border-radius: 6px; background: var(--panel2); font-family: var(--mono); font-size: .9em; }
+.md pre { padding: 16px; border-radius: 12px; background: var(--panel2); line-height: 1.6; overflow-x: auto; }
+.md pre code { padding: 0; background: none; font-size: 13px; }
+.md table { display: block; border-collapse: collapse; font-size: 14px; overflow-x: auto; }
+.md th, .md td { padding: 8px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.md th { background: var(--panel2); white-space: nowrap; }
+.md blockquote { padding: 8px 16px; border-left: 4px solid var(--teal); border-radius: 0 8px 8px 0; background: var(--panel2); color: var(--muted); }
+.md hr { margin: 32px 0; border: 0; border-top: 1px solid var(--line); }
+.md img { max-width: 100%; }
+.md .mermaid { margin: 0 0 16px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; text-align: center; overflow-x: auto; }
+
 .hidden { display: none !important; }
 footer { color: var(--muted); font-size: 12px; }
 @media (max-width: 480px) {
   .hero { padding: 20px; }
   .hero h1 { font-size: 22px; }
   .grid { grid-template-columns: 1fr; }
+  .md { padding: 20px 16px; }
+}
+@media (max-width: 960px) {
+  .doc { grid-template-columns: 1fr; }
+  .toc { display: none; }
 }
 </style>
 </head>
@@ -101,6 +144,14 @@ footer { color: var(--muted); font-size: 12px; }
       <a class="btn" href="aws-architecture.html">AWS 構成図</a>
     </div>
   </header>
+
+  <div class="loader">
+    <p id="loaderText">MyUs か docs のフォルダを読み込むと、md をこのページの中で読めます。README も読むときは MyUs のフォルダを選びます。</p>
+    <div class="actions">
+      <button class="btn" id="load" type="button">docs を読み込む</button>
+      <button class="btn hidden" id="repick" type="button">フォルダを選び直す</button>
+    </div>
+  </div>
 
   <input class="search" id="q" type="search" placeholder="docs と技術の言葉を絞り込む　例：Event Sourcing・決済・SCSS" aria-label="docs を絞り込む">
 
@@ -270,6 +321,17 @@ footer { color: var(--muted); font-size: 12px; }
   <footer>docs を足したら、このページのカードと、各 docs の先頭の「関連」も直します。</footer>
 </div>
 
+<div class="viewer hidden" id="viewer">
+  <div class="bar">
+    <button class="btn" id="back" type="button">← 目次</button>
+    <span class="file" id="path"></span>
+  </div>
+  <div class="doc">
+    <article class="md" id="md"></article>
+    <nav class="toc" id="toc"></nav>
+  </div>
+</div>
+
 <script>
 // 技術の言葉。見出しは technology.md の「###」と同じにする
 const TERMS = [
@@ -344,6 +406,296 @@ q.addEventListener("input", () => {
   }
   document.getElementById("empty").classList.toggle("hidden", shown > 0);
 });
+
+const INDEX_TITLE = document.title;
+const index = document.querySelector(".wrap");
+const viewer = document.getElementById("viewer");
+const mdEl = document.getElementById("md");
+const tocEl = document.getElementById("toc");
+const pathEl = document.getElementById("path");
+const loaderText = document.getElementById("loaderText");
+const loadBtn = document.getElementById("load");
+const repickBtn = document.getElementById("repick");
+
+let source = null;
+let saved = null;
+let current = "";
+let indexScroll = 0;
+let libs = null;
+
+function openDb() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open("myus-docs", 1);
+    req.onupgradeneeded = () => req.result.createObjectStore("handle");
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveHandle(handle) {
+  const db = await openDb();
+  db.transaction("handle", "readwrite").objectStore("handle").put(handle, "dir");
+}
+
+async function loadHandle() {
+  const db = await openDb();
+  return new Promise((resolve) => {
+    const req = db.transaction("handle").objectStore("handle").get("dir");
+    req.onsuccess = () => resolve(req.result ?? null);
+    req.onerror = () => resolve(null);
+  });
+}
+
+function handleSource(dir) {
+  return {
+    name: dir.name,
+    async read(path) {
+      try {
+        const parts = path.split("/");
+        let d = dir;
+        for (const p of parts.slice(0, -1)) d = await d.getDirectoryHandle(p);
+        const fh = await d.getFileHandle(parts.at(-1));
+        return await fh.getFile();
+      } catch {
+        return null;
+      }
+    },
+  };
+}
+
+function filesSource(files) {
+  const map = new Map(files.map((f) => [f.webkitRelativePath.split("/").slice(1).join("/"), f]));
+  return {
+    name: files[0].webkitRelativePath.split("/")[0],
+    async read(path) {
+      return map.get(path) ?? null;
+    },
+  };
+}
+
+function pickFiles() {
+  return new Promise((resolve) => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.webkitdirectory = true;
+    input.onchange = () => resolve([...input.files]);
+    input.oncancel = () => resolve([]);
+    input.click();
+  });
+}
+
+async function useSource(next) {
+  const base = (await next.read("docs/index.html")) ? "docs/" : (await next.read("index.html")) ? "" : null;
+  if (base === null) {
+    loaderText.textContent = "MyUs か docs のフォルダを選んでください。";
+    return false;
+  }
+  source = { ...next, base };
+  current = "";
+  loaderText.textContent = `「${next.name}」を読み込みました。md を押すと、このページの中で読めます。`;
+  loadBtn.classList.add("hidden");
+  repickBtn.classList.remove("hidden");
+  return true;
+}
+
+async function pick() {
+  if (!("showDirectoryPicker" in window)) {
+    const files = await pickFiles();
+    return files.length > 0 && useSource(filesSource(files));
+  }
+  let dir;
+  try {
+    dir = await window.showDirectoryPicker({ id: "myus-docs", mode: "read" });
+  } catch {
+    return false;
+  }
+  if (!(await useSource(handleSource(dir)))) return false;
+  saved = dir;
+  await saveHandle(dir);
+  return true;
+}
+
+async function connect() {
+  if (source) return true;
+  if (saved && (await saved.requestPermission({ mode: "read" })) === "granted" && (await useSource(handleSource(saved)))) return true;
+  return pick();
+}
+
+function loadLibs() {
+  libs ??= Promise.all([
+    import("https://cdn.jsdelivr.net/npm/marked@15/lib/marked.esm.js"),
+    import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs"),
+  ]).then(([m, mm]) => {
+    const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    mm.default.initialize({ startOnLoad: false, theme: dark ? "dark" : "default" });
+    return { marked: m.marked, mermaid: mm.default };
+  });
+  libs.catch(() => {
+    libs = null;
+  });
+  return libs;
+}
+
+function resolve(from, href) {
+  return decodeURIComponent(new URL(href, "https://d/" + from).pathname.slice(1));
+}
+
+function hashOf(path, at) {
+  const p = new URLSearchParams({ md: path });
+  if (at) p.set("at", at);
+  return "#" + p.toString();
+}
+
+function isExternal(href) {
+  return /^[a-z]+:/i.test(href);
+}
+
+function showMessage(text) {
+  const p = document.createElement("p");
+  p.textContent = text;
+  mdEl.replaceChildren(p);
+}
+
+function showIndex() {
+  current = "";
+  if (viewer.classList.contains("hidden")) return;
+  viewer.classList.add("hidden");
+  index.classList.remove("hidden");
+  document.title = INDEX_TITLE;
+  scrollTo(0, indexScroll);
+}
+
+async function render(path) {
+  if (viewer.classList.contains("hidden")) {
+    indexScroll = scrollY;
+    index.classList.add("hidden");
+    viewer.classList.remove("hidden");
+  }
+  current = path;
+  pathEl.textContent = path;
+  tocEl.replaceChildren();
+  mdEl.replaceChildren();
+
+  const file = await source.read(path);
+  if (!file) {
+    showMessage(`${path} が見つかりません。docs の外の md は、MyUs のフォルダを読み込むと読めます。`);
+    return;
+  }
+  let lib;
+  try {
+    lib = await loadLibs();
+  } catch {
+    showMessage("md を表示する部品を読み込めませんでした。ネットにつながっているか確かめてください。");
+    return;
+  }
+  const text = await file.text();
+  if (current !== path) return;
+  mdEl.innerHTML = lib.marked.parse(text);
+  document.title = `${mdEl.querySelector("h1")?.textContent ?? path} | MyUs ドキュメント`;
+
+  const used = new Map();
+  for (const h of mdEl.querySelectorAll("h1, h2, h3, h4, h5, h6")) {
+    const s = slug(h.textContent);
+    const n = used.get(s) ?? 0;
+    used.set(s, n + 1);
+    h.id = n === 0 ? s : `${s}-${n}`;
+  }
+
+  const heads = mdEl.querySelectorAll("h2, h3");
+  if (heads.length > 0) {
+    const b = document.createElement("b");
+    b.textContent = "見出し";
+    tocEl.append(b);
+  }
+  for (const h of heads) {
+    const a = document.createElement("a");
+    a.href = hashOf(path, h.id);
+    a.textContent = h.textContent;
+    if (h.tagName === "H3") a.className = "sub";
+    tocEl.append(a);
+  }
+
+  const root = new URL(source.base === "docs/" ? "../" : "./", location.href);
+  for (const a of mdEl.querySelectorAll("a[href]")) {
+    const [file, at = ""] = a.getAttribute("href").split("#");
+    if (isExternal(file)) {
+      a.target = "_blank";
+      a.rel = "noopener";
+      continue;
+    }
+    if (file === "") {
+      a.href = hashOf(path, decodeURIComponent(at));
+      continue;
+    }
+    const target = resolve(path, file);
+    a.href = file.endsWith(".md") ? hashOf(target, decodeURIComponent(at)) : new URL(target, root).href + (at ? "#" + at : "");
+  }
+
+  for (const img of mdEl.querySelectorAll("img[src]")) {
+    const src = img.getAttribute("src");
+    if (isExternal(src)) continue;
+    const f = await source.read(resolve(path, src));
+    if (f) img.src = URL.createObjectURL(f);
+  }
+
+  const nodes = [];
+  for (const code of mdEl.querySelectorAll("pre > code.language-mermaid")) {
+    const div = document.createElement("div");
+    div.className = "mermaid";
+    div.textContent = code.textContent;
+    code.parentElement.replaceWith(div);
+    nodes.push(div);
+  }
+  if (nodes.length > 0) await lib.mermaid.run({ nodes }).catch(() => {});
+}
+
+function jump(at) {
+  const el = at ? mdEl.querySelector(`[id="${CSS.escape(at)}"]`) : null;
+  if (el) el.scrollIntoView();
+  else if (!at) scrollTo(0, 0);
+}
+
+async function route() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  const path = p.get("md");
+  if (!path || !source) {
+    showIndex();
+    return;
+  }
+  if (path !== current) await render(path);
+  jump(p.get("at") ?? "");
+}
+
+index.addEventListener("click", async (e) => {
+  const a = e.target.closest("a");
+  if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const [file, at = ""] = (a.getAttribute("href") ?? "").split("#");
+  if (isExternal(file) || !file.endsWith(".md")) return;
+  e.preventDefault();
+  if (!(await connect())) return;
+  const next = hashOf(resolve(source.base + "index.html", file), decodeURIComponent(at));
+  if (location.hash === next) route();
+  else location.hash = next;
+});
+
+addEventListener("hashchange", route);
+document.getElementById("back").addEventListener("click", () => {
+  location.hash = "";
+});
+loadBtn.addEventListener("click", async () => {
+  if (await connect()) route();
+});
+repickBtn.addEventListener("click", async () => {
+  if (await pick()) route();
+});
+
+(async () => {
+  if (!("showDirectoryPicker" in window)) return;
+  saved = await loadHandle().catch(() => null);
+  if (!saved) return;
+  repickBtn.classList.remove("hidden");
+  if ((await saved.queryPermission({ mode: "read" })) === "granted" && (await useSource(handleSource(saved)))) route();
+})();
 </script>
 </body>
 </html>
