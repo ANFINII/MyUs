@@ -10,7 +10,6 @@
 
 ### バックエンド（myus/）
 - ルールファイル: [docs/backend.md](docs/backend.md)
-- domain: [docs/domain.md](docs/domain.md)
 - DB の命名: [docs/database.md](docs/database.md)
 - 並び順: [docs/order.md](docs/order.md)
 - 対象: Python/Djangoコード

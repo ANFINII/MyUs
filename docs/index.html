@@ -194,7 +194,7 @@ footer { color: var(--muted); font-size: 12px; }
         <div class="file">ubiquitous.md</div>
         <p>画面の文言・docs・コメント・PR で使う言葉と、送り仮名・知らせの文の書き方。</p>
         <div class="when">文言や docs を書く前</div>
-        <div class="chips"><span class="label">関連</span><a class="chip" href="domain.md">ドメイン</a><a class="chip" href="features.md">機能の全貌</a><a class="chip" href="myus.md">設計書</a></div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="features.md">機能の全貌</a><a class="chip" href="myus.md">設計書</a></div>
       </article>
     </div>
   </section>
@@ -215,7 +215,7 @@ footer { color: var(--muted); font-size: 12px; }
         <div class="file">technology.md</div>
         <p>Event Sourcing・CQRS・ヘキサゴナルアーキテクチャ・Result 型などを、どんな技術か・なぜ使うか・MyUs のどこで使うかでまとめたもの。</p>
         <div class="when">設計の考え方や技術の名前を知りたいとき</div>
-        <div class="chips"><span class="label">関連</span><a class="chip" href="architecture.md">アーキテクチャ</a><a class="chip" href="domain.md">ドメイン</a><a class="chip" href="myus.md">設計書</a><a class="chip" href="roadmap.md">ロードマップ</a></div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="architecture.md">アーキテクチャ</a><a class="chip" href="backend.md">バックエンド</a><a class="chip" href="myus.md">設計書</a><a class="chip" href="roadmap.md">ロードマップ</a></div>
       </article>
       <article class="card" data-k="インフラ AWS Terraform EC2 RDS S3 CloudFront 運用 デプロイ">
         <h3><a href="infrastructure.md">インフラ</a></h3>
@@ -238,26 +238,19 @@ footer { color: var(--muted); font-size: 12px; }
     <h2>コードの決まり</h2>
     <p class="lead">コードを書いた後に必ず読んで確かめる docs。</p>
     <div class="grid">
-      <article class="card" data-k="バックエンド BE Python Django 型ヒント 命名 import 層 Result テスト mypy ruff">
+      <article class="card" data-k="バックエンド BE Python Django 型ヒント 命名 import 層 ドメイン domain Data Interface ルール validate 集約 Result テスト mypy ruff">
         <h3><a href="backend.md">バックエンド</a></h3>
         <div class="file">backend.md</div>
-        <p>Python と Django の書き方・層の責務・Repository・型定義・Result 型のエラーハンドリング・テスト。</p>
+        <p>Python と Django の書き方・層の責務・Repository・domain の Data・Interface・ルール・集約・型定義・Result 型のエラーハンドリング・テスト。</p>
         <div class="when">myus/ のコードを書いたとき</div>
-        <div class="chips"><span class="label">関連</span><a class="chip" href="domain.md">ドメイン</a><a class="chip" href="database.md">DB の命名</a><a class="chip" href="order.md">並び順</a><a class="chip" href="technology.md">技術の解説</a></div>
-      </article>
-      <article class="card" data-k="ドメイン domain Data Interface ルール validate 集約 decide apply">
-        <h3><a href="domain.md">ドメイン</a></h3>
-        <div class="file">domain.md</div>
-        <p>domain の Data・Interface・ルール・Event Sourcing の集約の置き方。</p>
-        <div class="when">myus/myus/domain/ を触るとき</div>
-        <div class="chips"><span class="label">関連</span><a class="chip" href="backend.md">バックエンド</a><a class="chip" href="architecture.md">アーキテクチャ</a><a class="chip" href="technology.md">技術の解説</a><a class="chip" href="ubiquitous.md">ユビキタス言語</a></div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="database.md">DB の命名</a><a class="chip" href="order.md">並び順</a><a class="chip" href="technology.md">技術の解説</a></div>
       </article>
       <article class="card" data-k="DB データベース 命名 テーブル 列 インデックス 一意制約 MySQL">
         <h3><a href="database.md">DB の命名</a></h3>
         <div class="file">database.md</div>
         <p>テーブル・列・初期値・インデックス・一意制約の名前の付け方。</p>
         <div class="when">モデルや列を足すとき</div>
-        <div class="chips"><span class="label">関連</span><a class="chip" href="backend.md">バックエンド</a><a class="chip" href="domain.md">ドメイン</a><a class="chip" href="order.md">並び順</a></div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="backend.md">バックエンド</a><a class="chip" href="order.md">並び順</a></div>
       </article>
       <article class="card" data-k="API 一覧 router schema エンドポイント">
         <h3><a href="api.md">API の一覧</a></h3>
