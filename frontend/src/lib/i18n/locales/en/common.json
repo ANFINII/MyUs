@@ -733,6 +733,7 @@
       "membershipPriceLabel": "Monthly price {{currency}}",
       "membershipHint": "Set between 300 and 10,000. A new price applies only to people who join after the change. You cannot close a membership once anyone has joined.",
       "membershipPlanHint": "You need the Premium plan or higher to open a membership.",
+      "membershipSellerHint": "To open a membership, register an account to receive your earnings.",
       "membershipSaved": "Membership saved",
       "membershipDeleted": "Membership closed"
     },

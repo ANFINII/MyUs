@@ -72,7 +72,7 @@ export default function MembershipModal(props: Props): React.JSX.Element {
     <Modal open={open} onClose={handleClose} title={t('setting.mypage.membership')} actions={actions}>
       <VStack gap="8">
         <ToggleCard label={t('setting.mypage.membershipOpen')} isActive={isOpen} disable={!isOpenable} onClick={isOpenable ? handleOpen : undefined} />
-        {!isOpenable && <PlanHint text={isPlanOk ? t('manage.form.saleSellerHint') : t('setting.mypage.membershipPlanHint')} />}
+        {!isOpenable && <PlanHint text={isPlanOk ? t('setting.mypage.membershipSellerHint') : t('setting.mypage.membershipPlanHint')} />}
         <Input label={t('setting.mypage.membershipPriceLabel', { currency })} type="number" name="price" value={text} disabled={!isOpen} onChange={handlePrice} />
         <span>{t('setting.mypage.membershipHint')}</span>
       </VStack>
