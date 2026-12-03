@@ -51,6 +51,8 @@
     "publishedAtAfterPeriod": "Set the publish date on or before the end of the period",
     "publishedAtPassed": "The publish date has passed and can no longer be changed",
     "channelNotFound": "Channel not found",
+    "channelArchiveDefault": "You cannot archive your first channel",
+    "channelArchiveMembership": "You cannot archive a channel with an open membership. Close the membership first",
     "seriesNotFound": "Series not found",
     "seriesPlanRequired": "Series are available on paid plans",
     "playlistNotFound": "Playlist not found",

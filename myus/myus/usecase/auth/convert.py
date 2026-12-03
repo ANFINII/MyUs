@@ -40,6 +40,7 @@ def create_user_data(data: UserAllData, channel_name: str) -> Result[None, Fatal
         description="",
         subscriber_count=0,
         is_default=True,
+        archived_at=None,
         owner=ChannelOwnerData(id=user_ids[0], ulid="", nickname="", avatar=""),
     )])
     if channel_ret.is_err:

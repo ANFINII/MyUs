@@ -1,14 +1,17 @@
 from dataclasses import replace
+from datetime import datetime, timezone
 from ninja import UploadedFile
 from myus.domain.channel.data import ChannelData, ChannelOwnerData
 from myus.domain.channel.interface import ChannelInterface, FilterOption, PageOption, SortOption
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
-from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, Result, ValidateError, WriteError
+from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, Result, ValidateError, ValidationError, WriteError
+from myus.utils.enum.payment import ProductStatus, ProductType
 from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.common import new_ulid
 from myus.utils.functions.media import save_upload, validate_uploads
 from .convert import save_channel_data
+from ..payment.product.convert import get_product_data
 from .dto import ChannelDTO
 
 
@@ -34,9 +37,9 @@ def get_channel_data(ulid: str) -> Result[ChannelData | None, FatalError]:
 
 
 @Result.shield_exception()
-def get_user_channels(owner_id: int) -> Result[list[ChannelData], FatalError]:
+def get_user_channels(owner_id: int, is_archived: bool | None = None) -> Result[list[ChannelData], FatalError]:
     repo = injector.get(ChannelInterface)
-    ids_ret = repo.get_ids(FilterOption(owner_id=owner_id), SortOption(), PageOption())
+    ids_ret = repo.get_ids(FilterOption(owner_id=owner_id, is_archived=is_archived), SortOption(), PageOption())
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -71,6 +74,7 @@ def create_user_channel(user_id: int, input: ChannelDTO, avatar_file: UploadedFi
         description=input.description,
         subscriber_count=0,
         is_default=False,
+        archived_at=None,
         owner=ChannelOwnerData(id=user_id, ulid="", nickname="", avatar=""),
     )
 
@@ -102,6 +106,40 @@ def update_user_channel(user_id: int, ulid: str, input: ChannelDTO, avatar_file:
     avatar = save_upload(avatar_file, ImageUpload.CHANNEL, obj.ulid) if avatar_file else obj.avatar
     update_data = replace(obj, avatar=avatar, name=input.name, description=input.description)
     save_ret = save_channel_data(update_data)
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
+def archive_user_channel(user_id: int, ulid: str, is_archived: bool) -> Result[None, WriteError]:
+    obj_ret = get_channel_data(ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
+
+    obj = obj_ret.ok_value
+    if obj is None:
+        return Result.err(NotFoundError("error.channelNotFound"))
+
+    if obj.owner.id != user_id:
+        log.error("owner mismatch", ulid=ulid, user_id=user_id, owner_id=obj.owner.id)
+        return Result.err(ForbiddenError("error.saveFailed"))
+
+    if is_archived and obj.is_default:
+        return Result.err(ValidationError("error.channelArchiveDefault"))
+
+    if is_archived:
+        product_ret = get_product_data(ProductType.MEMBERSHIP, obj.id)
+        if product_ret.is_err:
+            return Result.err(product_ret.err_value)
+
+        product = product_ret.ok_value
+        if product is not None and product.status == ProductStatus.ON_SALE:
+            return Result.err(ValidationError("error.channelArchiveMembership"))
+
+    archived_at = (obj.archived_at or datetime.now(timezone.utc)) if is_archived else None
+    save_ret = save_channel_data(replace(obj, archived_at=archived_at))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 

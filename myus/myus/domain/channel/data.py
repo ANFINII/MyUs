@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from datetime import datetime
 
 
 @dataclass(frozen=True, slots=True)
@@ -18,4 +19,5 @@ class ChannelData:
     description: str
     subscriber_count: int
     is_default: bool
+    archived_at: datetime | None
     owner: ChannelOwnerData

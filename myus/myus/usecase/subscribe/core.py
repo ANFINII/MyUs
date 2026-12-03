@@ -32,7 +32,7 @@ def get_subscribe_channels(user_id: int) -> Result[list[ChannelData], FatalError
         return Result.err(channels_ret.err_value)
 
     channels = channels_ret.ok_value
-    return Result.ok(channels)
+    return Result.ok([c for c in channels if c.archived_at is None])
 
 
 @Result.shield_exception()

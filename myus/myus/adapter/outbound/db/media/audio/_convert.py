@@ -34,6 +34,7 @@ def convert_data(obj: Audio) -> AudioData:
             description=obj.channel.description,
             subscriber_count=obj.channel.subscriber_count,
             is_default=obj.channel.is_default,
+            archived_at=obj.channel.archived_at,
             owner=ChannelOwnerData(
                 id=obj.channel.owner_id,
                 ulid=obj.channel.owner.ulid,

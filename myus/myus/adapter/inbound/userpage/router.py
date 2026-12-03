@@ -41,7 +41,7 @@ class UserpageAPI:
         if user is None:
             return 400, ErrorOut(type=ErrorType.NOT_FOUND, message="error.userNotFound")
 
-        channels_ret = get_user_channels(user.user.id)
+        channels_ret = get_user_channels(user.user.id, is_archived=False)
         if channels_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
@@ -85,6 +85,7 @@ class UserpageAPI:
                     description=c.description,
                     subscriber_count=c.subscriber_count,
                     is_default=c.is_default,
+                    archived_at=c.archived_at,
                     owner=ChannelOwnerOut(ulid=c.owner.ulid, nickname=c.owner.nickname, avatar=create_url(c.owner.avatar)),
                 )
                 for c in channels
