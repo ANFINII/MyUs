@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from datetime import datetime
-from myus.utils.enum.i18n import Country, Locale
-from myus.utils.enum.payment import CancelError, CheckoutError, PaymentMethodSessionError, PaymentProvider, PaymentType, PlanChangeError, RefundError, RevokeError, SellerOnboardError, SellerStatusError, WebhookVerifyError
+from myus.utils.enum.i18n import Country, Currency, Locale
+from myus.utils.enum.payment import CancelError, CheckoutError, PriceCreateError, PaymentMethodSessionError, PaymentProvider, PaymentType, PriceInterval, PlanChangeError, RefundError, RevokeError, SellerOnboardError, SellerStatusError, WebhookVerifyError
 from ..data import MoneyData
 from ..event.data import PaymentEventData, ProviderSubscriptionData
 
@@ -25,8 +25,33 @@ class RedirectUrlsData:
 
 
 @dataclass(frozen=True, slots=True)
+class PriceCreateData:
+    product_ulid: str
+    price_ulid: str
+    name: str
+    interval: PriceInterval
+    currency: Currency
+    amount: int
+
+
+@dataclass(frozen=True, slots=True)
+class PriceCreatedData:
+    external_id: str
+
+
+@dataclass(frozen=True, slots=True)
+class PriceCreateFailedData:
+    error: PriceCreateError
+    message: str
+
+
+type PriceCreateResult = PriceCreatedData | PriceCreateFailedData
+
+
+@dataclass(frozen=True, slots=True)
 class CheckoutData:
     product_code: str
+    price_external_id: str
     description: str
     price: MoneyData
     payment_type: PaymentType

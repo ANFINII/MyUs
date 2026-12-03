@@ -259,6 +259,26 @@ class Price(models.Model):
         ]
 
 
+class PriceExternal(models.Model):
+    """PriceExternal"""
+    id          = models.BigAutoField(primary_key=True)
+    price       = models.ForeignKey(Price, on_delete=models.CASCADE, related_name="externals")
+    external_id = models.CharField(max_length=255)
+    provider    = models.CharField(max_length=20, choices=PROVIDER_CHOICES)
+    created_at  = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.price_id}:{self.provider}:{self.external_id}"
+
+    class Meta:
+        db_table = "price_external"
+        verbose_name_plural = "09 PriceExternal"
+        constraints = [
+            models.UniqueConstraint(fields=["provider", "external_id"], name="uq_price_external_provider_external_id"),
+            models.UniqueConstraint(fields=["price", "provider"], name="uq_price_external_price_id_provider"),
+        ]
+
+
 class Purchase(models.Model):
     """Purchase"""
     id          = models.BigAutoField(primary_key=True)

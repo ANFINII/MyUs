@@ -1,11 +1,15 @@
 from abc import ABC, abstractmethod
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.i18n import Locale
-from .data import CancelResult, CheckoutData, CheckoutResult, PaymentMethodSessionResult, PlanChangeResult, RefundResult, RevokeResult, SellerOnboardData, SellerOnboardResult, SellerStatusResult, WebhookVerifyResult
+from .data import CancelResult, CheckoutData, CheckoutResult, PriceCreateData, PriceCreateResult, PaymentMethodSessionResult, PlanChangeResult, RefundResult, RevokeResult, SellerOnboardData, SellerOnboardResult, SellerStatusResult, WebhookVerifyResult
 from ..event.data import ProviderSubscriptionData
 
 
 class PaymentInterface(ABC):
+    @abstractmethod
+    def create_price(self, input: PriceCreateData) -> Result[PriceCreateResult, FatalError]:
+        ...
+
     @abstractmethod
     def create_checkout(self, input: CheckoutData) -> Result[CheckoutResult, FatalError]:
         ...

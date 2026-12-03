@@ -59,6 +59,7 @@ def create_ad_checkout(user_id: int, ad_ulid: str, locale: Locale) -> Result[Che
     ad_url = f"{create_frontend_url(locale)}/manage/advertise"
     data = CheckoutData(
         product_code=obj.ulid,
+        price_external_id="",
         description=obj.title,
         price=ad_price.price,
         payment_type=PaymentType.ONE_TIME,

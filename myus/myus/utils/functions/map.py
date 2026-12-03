@@ -2,7 +2,7 @@ from typing import assert_never
 from ..enum.ai import AiProvider
 from ..enum.i18n import Country, Currency, Locale, Region
 from ..enum.media import CommentType, CommentTypeNo, MediaType
-from ..enum.payment import ProductItemType, ProductType
+from ..enum.payment import CheckoutError, PriceCreateError, ProductItemType, ProductType
 
 
 def ai_model(provider: AiProvider) -> str:
@@ -83,6 +83,16 @@ def product_item_type(product_type: ProductType) -> ProductItemType:
             return ProductItemType.CHANNEL
         case _:
             assert_never(product_type)
+
+
+def price_create_checkout_error(error: PriceCreateError) -> CheckoutError:
+    match error:
+        case PriceCreateError.PROVIDER_REJECTED:
+            return CheckoutError.PROVIDER_REJECTED
+        case PriceCreateError.NETWORK_ERROR:
+            return CheckoutError.NETWORK_ERROR
+        case _:
+            assert_never(error)
 
 
 def prefecture_region(country: Country, prefecture: str) -> Region | None:

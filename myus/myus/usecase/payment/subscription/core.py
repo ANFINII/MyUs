@@ -58,6 +58,7 @@ def create_checkout(user_id: int, plan_name: str, locale: Locale) -> Result[Chec
     frontend_url = create_frontend_url(locale)
     data = CheckoutData(
         product_code=plan.name,
+        price_external_id="",
         description=plan.description,
         price=plan_price(plan, currency),
         payment_type=PaymentType.SUBSCRIPTION,

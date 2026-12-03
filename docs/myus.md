@@ -571,9 +571,25 @@ FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プラン�
 
 - **`None` を使わない**：`| None` の代わりに、判別共用体・初期値 `""`・`0`・`datetime.min`・`Failed` の型で表す
 - **金額は `MoneyData` で包む**：`amount: int` を単独で関数の引数にしない
-- **`provider` は `PaymentEvent`・`PaymentCustomer`・`PaymentSeller`・`PaymentPayout` だけが持つ**：サブスクリプション・取引は顧客からたどる
+- **`provider` は `PaymentEvent`・`PaymentCustomer`・`PaymentSeller`・`PaymentPayout`・`PriceExternal` だけが持つ**：サブスクリプション・取引は顧客からたどる
 - **決済会社の ID `external_id` は文字列として持つだけ**：ドメインの側で中身を解釈しない
 - **売り手は User**：別の `Merchant` テーブルは作らない。受け取り口座は `PaymentSeller` に、User と口座 ID の対応で持つ。MyUs のプランの課金は `seller_id=""` で表す
+
+#### 商品の責任の所在
+
+MyUs で売るものは、プラン・メンバーシップ・有料コンテンツのどれも、MyUs が売り手として決済の責任を持つ。Stripe Connect の destination charge で、決済は MyUs の Stripe のアカウントで行い、売上を商品のオーナーの口座に送る。YouTube のメンバーシップ・pixivFANBOX・Patreon も、プラットフォームが売り手になる同じ形。
+
+| 責任 | 持つ人 |
+|---|---|
+| 値段を決める・販売を止める・メンバーシップを閉じる | 商品のオーナー `Product.owner`。プランは MyUs |
+| 売るものの中身 | 商品のオーナー |
+| 決済・領収書・特定商取引法の表示 | MyUs |
+| 買った人からの問い合わせ・返金 | MyUs。返金では、オーナーに送ったお金も送金の取り消しで取り戻す |
+| チャージバック | MyUs。負けたお金はまず MyUs の残高から引かれる |
+| Stripe の Product・Price・サブスクリプション | MyUs の Stripe のアカウントに作る |
+| 売上の受け取り | 商品のオーナーの口座 `PaymentSeller`。MyUs は利用料 15% `PLATFORM_FEE_RATE` を引く |
+
+投稿者が自分の Stripe のアカウントで売り手になる direct charge にはしない。値段の変更・退会のときの解約・メンバーかの判定を、MyUs が一か所で扱えなくなるため。
 
 #### 全体像
 
@@ -708,6 +724,13 @@ flowchart TB
 - 値段を変えても行を書き換えない。Product の repository の `bulk_save` が、今の値段と違えば前の行を `is_active=False` にし、新しい行を足す。同じなら何もしない。1つの商品で `is_active` が真の行は1つ
 - 商品を消すと値段の行も消える
 
+#### PriceExternal
+- 値段と、決済会社の Price の ID `external_id` の対応。値段と決済会社の組で1つ、決済会社と ID の組で1つ
+- 作るのはサブスクの値段 `Recurring` だけ。買い切りは決済のたびに値段を送るので作らない。買ったあとに値段が替わることがないため
+- 値段を保存したときには作らず、最初の決済のときに `get_price_external_id_data` が作る。無ければ決済会社の `create_price` で作って保存し、あればそれを使う。決済会社が落ちていても値段の保存は止まらず、買われない値段の分は作らない
+- Stripe では、Product の ID を `prod_` に商品の ulid を付けた形 `stripe_product_id` にして作る。Product の ID を持つテーブルは作らない。名前はメンバーシップならチャンネル名。Price には metadata に `price_ulid` を入れ、作るときの冪等キーも price の ulid にする
+- 作れなかったときは、決済の結果を `CheckoutFailedData` にして返す
+
 #### Purchase
 - 誰がどの `Product` を、どの取引で買ったか。`Product` に FK を PROTECT で張る。取引で一意。`checkout.session.completed` の反映で作り、返金されたら消す
 - 使える期限 `expires_at` が空なら、買ったものはずっと使える。期限を入れるのは、期限つきで売る物だけで、今は有料チャットだけ
@@ -774,7 +797,7 @@ flowchart TB
 - 開けるのは `Plan.is_membership` が真のプランで、口座の登録が済んでいるチャンネルの持ち主だけ。足りなければ `error.membershipPlanRequired`
 - 月額は 300〜10,000。範囲の外は `error.membershipPriceRange`。通貨の決め方は有料コンテンツと同じ。月額を変えると、これから入る人の月額だけが変わる
 - 設定は `POST /payment/membership`・`save_membership`、状態は `GET /payment/membership`・`get_membership` で読む。月額と、持ち主のプランが下がって新しい加入を止めているか `is_closed`、見ている人が加入中か・解約予定か・期間の終わりを返す
-- 加入は `POST /payment/membership/checkout`・`create_membership_checkout`。自分のチャンネルでなく、持ち主のプランで開けて、まだ加入しておらず、持ち主の口座が使えるときだけ決済の画面を作る。月ごとの Price は Stripe の checkout の中で作る。有料コンテンツと同じ destination charge で、MyUs は月額の 15% `PLATFORM_FEE_RATE` を取る。決済が終わるとユーザーページに戻る
+- 加入は `POST /payment/membership/checkout`・`create_membership_checkout`。自分のチャンネルでなく、持ち主のプランで開けて、まだ加入しておらず、持ち主の口座が使えるときだけ決済の画面を作る。月ごとの Price は `PriceExternal` のものを使い、無ければ最初の決済のときに作る。有料コンテンツと同じ destination charge で、MyUs は月額の 15% `PLATFORM_FEE_RATE` を取る。決済が終わるとユーザーページに戻る
 - 毎月の支払 `invoice.paid` では、売上 `Sale` に加えて、投稿者への送金を `Transfer` で記録する。送金は `PaymentPaidContentData.transfer_balances` で受け取る
 - メンバーかどうかは `get_channel_member_data` で判定する。持ち主と、加入中か支払の遅れ中のメンバーシップがある人がメンバー。詳細の `mediaUser.is_member` で返す
 - メンバー限定の投稿は、メディアの `is_limited` で印を付ける。6つのメディアすべてで付けられ、有料の部分とは別に判定する

@@ -38,6 +38,11 @@ class PriceInterval(str, Enum):
     YEAR = "Year"
 
 
+class PriceCreateError(str, Enum):
+    PROVIDER_REJECTED = "ProviderRejected"
+    NETWORK_ERROR = "NetworkError"
+
+
 class CheckoutError(str, Enum):
     UNKNOWN_PRODUCT = "UnknownProduct"
     INVALID_AMOUNT = "InvalidAmount"
