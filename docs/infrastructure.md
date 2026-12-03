@@ -1,7 +1,5 @@
 # MyUs インフラ構成（AWS）
 
-本番インフラの構成。
-
 - Terraform は `infra/aws/` にある
 - 残りの作業は [roadmap.md](roadmap.md) の「インフラ」にある
 - 図にしたものは [aws-architecture.html](aws-architecture.html) にある。同じ中身を claude.ai のアーティファクト https://claude.ai/artifact/YPksTsPwxBfxxto7enMKoE として公開している
@@ -9,36 +7,33 @@
 
 ## アプリの構成
 
+技術スタックと開発の構成は [architecture.md](architecture.md) にある。
+
 | 領域 | 現状 |
 |---|---|
-| フロントエンド | Vite + React（SPA）。ビルドしたファイルを S3 に置き、CloudFront から `myus.media`・`www.myus.media` で配信する |
-| バックエンド | Django 6.1 + django-ninja。ASGI で HTTP と WebSocket（Channels）を処理する。本番は uvicorn で動かす。daphne は受け取ったファイルを丸ごとメモリに載せるので、大きいファイルを上げるとメモリの上限を超える。uvicorn は少しずつ渡し、Django がディスクの一時ファイルに書く。docker-compose では `runserver`（daphne が入っているので ASGI で動く）で `myus_backend:8000` を起動している |
-| DB | MySQL 9.7（開発は docker-compose のコンテナ、本番は RDS） |
-| キャッシュ・Channel Layer | Redis 8（開発も本番も docker compose のコンテナ） |
-| メディア | 開発は `MEDIA_ROOT` のローカルディスクに置く。本番は `config/settings/prod.py` で `django-storages` を使って S3 に保存し、CloudFront の `MEDIA_DOMAIN` から配信する。接続先は `AWS_STORAGE_BUCKET_NAME`・`AWS_S3_REGION_NAME`・`MEDIA_DOMAIN`。S3 へは EC2 のロールで書くのでキーは要らない |
+| バックエンド | 本番は uvicorn で動かす。daphne は受け取ったファイルを丸ごとメモリに載せ、大きいファイルでメモリの上限を超えるため。uvicorn は少しずつ渡し、Django がディスクの一時ファイルに書く |
+| メディア | 本番は `config/settings/prod.py` で `django-storages` を使って S3 に保存し、CloudFront の `MEDIA_DOMAIN` から配信する。接続先は `AWS_STORAGE_BUCKET_NAME`・`AWS_S3_REGION_NAME`・`MEDIA_DOMAIN`。S3 へは EC2 のロールで書くのでキーは要らない |
 | 配信しないメディア | 販売するハイレゾの FLAC は `HIRES_BUCKET_NAME` のバケットに置き、5分だけ使える署名付き URL で渡す。`STORAGES["private"]` を使う。画像の投稿の画像は変換せずに `PICTURE_BUCKET_NAME` のバケットに置き、1時間だけ使える署名付き URL で見せる。原寸を買った人にも同じファイルを渡し、一覧のサムネイルだけは縮めて公開のバケットに置く。漫画のページは `COMIC_BUCKET_NAME` のバケットに置き、1時間だけ使える署名付き URL で渡す |
-| 決済 | Stripe（webhook あり） |
-| 非同期処理 | 決済の反映の `worker`、動画とオーディオの変換の `encoder`、有料チャットの期限と値段の変更を知らせる `notifier`。どれも DB を定期的に読む。一覧は [architecture.md](architecture.md) の「worker による非同期の処理」 |
-| メール | 開発は `console.EmailBackend`（送信されない）。本番（`config/settings/prod.py`）は SMTP で送る。接続先は `EMAIL_HOST`・`EMAIL_PORT`・`EMAIL_HOST_USER`・`EMAIL_HOST_PASSWORD`、送信元は `EMAIL_FROM` |
+| メール | 本番（`config/settings/prod.py`）は SMTP で送る。接続先は `EMAIL_HOST`・`EMAIL_PORT`・`EMAIL_HOST_USER`・`EMAIL_HOST_PASSWORD`、送信元は `EMAIL_FROM`。開発は `console.EmailBackend` で送らない |
 
-CI のワークフローは [architecture.md](architecture.md) の「静的解析・CI」、デプロイと Terraform のワークフローはこのページの「構成要素」と「運用ルール」にある。
+CI のワークフローは [architecture.md](architecture.md) の「静的解析・CI」、デプロイと Terraform のワークフローはこのページの「デプロイ」と「運用ルール」にある。
 
 ---
 
 ## 方針
 
-**「フェーズ 1 で小さく安く本番化し、ユーザーが増えたらフェーズ 2 へ移行する」** 二段階の構成にする。
+フェーズ 1 で小さく安く本番化し、ユーザーが増えたらフェーズ 2 へ移行する。
 
 - リージョンは **東京の ap-northeast-1**
 - インフラはすべて **Terraform** で管理し、フェーズ 2 への移行もコードの差し替えで行う
-- フロントも **S3 + CloudFront** で配信する。SPA はビルドしたファイルを置くだけなので、外のサービスを増やさずに AWS と Terraform にまとめる
-- あとから移すとデータの移行が大変なので、メディアは最初から **S3 + CloudFront** に置く
+- フロントも **S3 + CloudFront** で配信し、外のサービスを増やさずに AWS と Terraform にまとめる
+- メディアは、あとからのデータの移行を避けるため最初から **S3 + CloudFront** に置く
 
 ---
 
 ## フェーズ 1：小さく本番化（月 $50〜55 目安）
 
-今の本番の構成。図は下の「構成図」にある。
+今の本番の構成。図は下の「構成図」にある。費用の目安は下の「コスト目安」。
 
 ### 構成要素
 
@@ -63,15 +58,12 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 
 #### フロント配信
 
-- `myus.media`・`www.myus.media` で配信する
 - SPA なので、`/` と S3 に無いパスには `index.html` を返す
 
 #### API の入口
 
-- WebSocket にも対応している
-- 月 $20 以上かかる ALB を使わずに HTTPS 化できる
-- オリジンは無料の CloudFront の **VPC オリジン**で、プライベートサブネットの EC2 に直接つなぐ
-- WebSocket も VPC オリジンを通る
+- 月 $20 以上かかる ALB は使わない
+- オリジンは無料の CloudFront の **VPC オリジン**で、プライベートサブネットの EC2 に直接つなぐ。WebSocket も通る
 - EC2 の SG の 80 番は、CloudFront のマネージドプレフィックスリストからだけ許可する
 - EC2 に証明書を置かないので、CloudFront → EC2 は 80 番の HTTP になる
 - 暗号化が要るようになったら ALB か EC2 側の TLS を足す
@@ -83,16 +75,16 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 
 #### ネットワーク
 
-- 外への通信（Stripe API・SES の SMTP・ECR・SSM・CloudWatch・Docker Hub・dnf・GitHub）は、パブリックサブネットの NAT インスタンス（fck-nat の AMI・t4g.nano）を通る
+- 外への通信は、パブリックサブネットの NAT インスタンスを通る。相手は Stripe API・SES の SMTP・ECR・SSM・CloudWatch・Docker Hub・dnf・GitHub。NAT インスタンスは fck-nat の AMI の t4g.nano
 - NAT Gateway は月 $45 以上かかるので使わない
 - S3 への通信と ECR のイメージの層は、無料の Gateway エンドポイントで NAT を通らずに S3 に行く
-- NAT インスタンスは 1 台なので、止まると EC2 から外に出られなくなる（API は CloudFront から届くので受け付けは続く）
+- NAT インスタンスは 1 台なので、止まると EC2 から外に出られなくなる。API は CloudFront から届くので受け付けは続く
 - RDS は外への経路のない `datastore` サブネットに置く
 
 #### API・WebSocket
 
-- `backend`（uvicorn。HTTP と WS）・`worker`（決済のイベントの反映）・`encoder`（動画の HLS 変換・オーディオの MP3 変換）・`redis` の 4 コンテナが常に動く
-- 有料チャットの期限の通知 `notifier` は常には動かさず、タイマーが1日2回起動する
+- `backend`・`worker`・`encoder`・`redis` の 4 コンテナが常に動く。それぞれのすることは [architecture.md](architecture.md) の「worker による非同期の処理」
+- `notifier` は常には動かさず、下の「デプロイ」のタイマーが1日2回起動する
 
 #### DB
 
@@ -120,7 +112,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 - `django-ses` は使わない
 - 今はサンドボックスで、一般の宛先に送るには本番利用の申請が要る
 - SPF・DKIM・DMARC・MAIL FROM は `mail` のスタックが Route 53 に作る
-- SES は送るだけなので、`myus.media` に届くメールは転送サービスの ImprovMX で運営用の Gmail に転送する（MX も `mail` のスタックが作る）
+- SES は送るだけなので、`myus.media` に届くメールは転送サービスの ImprovMX で運営用の Gmail に転送する。MX も `mail` のスタックが作る
 - 転送するのは `support@` だけで、転送されたメールは Gmail で迷惑メールに入りやすい
 
 #### シークレット
@@ -138,7 +130,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 #### 監視
 
 - CloudFront のメトリクスは us-east-1 にあるので、5xx のアラームと SNS のトピックは us-east-1 にも作る
-- 予算（月 $60）の超過と費用の異常は、`prod/general/cost` がメールと us-east-1 の SNS で通知する
+- 予算の月 $60 の超過と費用の異常は、`prod/general/cost` がメールと us-east-1 の SNS で通知する
 
 #### Slack への通知
 
@@ -161,10 +153,10 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 
 - アップロードされたら、API はファイルを S3 に置いて **動画・オーディオを変換前のまま保存するだけ**にする。`encode_status` は `Encoding` になる
 - `encoder` コンテナの `encode_videos` が DB を定期的に読み、1回のループで動画とオーディオの両方を処理する
-- 変換前のファイルを S3 から一時フォルダに取り出して変換し、結果を S3 に置く。変換の決まりは [myus.md](myus.md) の Video・Audio の節
+- 変換前のファイルを S3 から一時フォルダに取り出して変換し、結果を S3 に置く。変換の決まりは [myus.md](myus.md) の「Video（動画）」「Audio（オーディオ）」
 - `encoder` には `cpus: "1.0"` で CPU の上限を付け、同じ EC2 の API への影響を抑える
 - メモリが 2GB しかないので、コンテナごとにメモリの上限 `mem_limit` を付け、EC2 に 2GB のスワップを置いている。1 つのコンテナが使いすぎても、そのコンテナだけが落ちて `restart: always` で上がり直し、OS ごと固まらない
-- 1日に数回だけ動けばよい処理は、常に動くコンテナにしない。compose の `profiles: [job]` のサービスにして `up` では起動せず、systemd のタイマーから `docker compose run --rm` で起動して終わらせる。有料チャットの期限と値段の変更を知らせる `notifier` がこの形
+- 1日に数回だけ動けばよい処理は、常に動くコンテナにしない。compose の `profiles: [job]` のサービスにして `up` では起動せず、systemd のタイマーから `docker compose run --rm` で起動する。`notifier` がこの形
 
 ### コスト目安（東京リージョン・月額）
 
@@ -241,7 +233,7 @@ flowchart LR
 
 ### NAT Gateway を避ける工夫
 
-NAT Gateway は 1 個で月 $45 以上かかるため、フェーズ 1 では fck-nat の NAT インスタンスで外に出ている。フェーズ 2 でも、次の組み合わせで NAT Gateway を後回しにできる。
+フェーズ 2 でも、次の組み合わせで NAT Gateway を後回しにできる。
 
 - Fargate タスクも `app` サブネットに置き、今の NAT インスタンスと S3 の Gateway エンドポイントを使い続ける
 - 通信が増えて NAT インスタンスが細くなったら、ECR・SSM・SQS・CloudWatch Logs の VPC エンドポイントを足すか、NAT Gateway に替える。VPC エンドポイントは 1 個で月 $8 ほどかかる
@@ -290,7 +282,7 @@ infra/
 | 項目 | 対応 |
 |---|---|
 | AWS アカウントの作成・ルートユーザーの MFA・請求設定 | 最初に一度だけ手作業で行う |
-| AWS の組織・SCP・Identity Center | 管理用のアカウントで手作業で行う。SCP は使えるリージョンを絞っていたので、`RegionFloor` に `ap-northeast-1` を、`UsEast1Partitional` に `cloudwatch:*`・`sns:*` を手で足した。東京で急に権限のエラーが出たら、AWS に戻されていないかをまずここで見る |
+| AWS の組織・SCP・Identity Center | 管理用のアカウントで手作業で行う。SCP の `RegionFloor` に `ap-northeast-1` を、`UsEast1Partitional` に `cloudwatch:*`・`sns:*` を手で足してある。東京で急に権限のエラーが出たら、まずここが戻されていないかを見る |
 | state 用の S3 バケット（`terraform-myus-prod`） | 手作業で作り、バージョニングを有効にする |
 | 環境変数の値 | 入れ物（`prod/common/parameters` の `/myus/prod/<名前>`）だけを Terraform で `FIXME` の値で作り、本当の値は `aws ssm put-parameter --profile myus-prod --type SecureString --overwrite --name /myus/prod/<名前> --value '...'` で入れ、デプロイし直す。Git にも state にも残らない（`value_wo`）。DB のパスワードは `prod/products/myus/database` が作って `/myus/prod/MYSQL_PASSWORD` に入れる。DB の接続先・メディアのバケットなど Terraform で決まる値は `prod/products/myus/compute` が `/myus/prod/` に入れる |
 | SES の SMTP 用の IAM ユーザー | `ses-smtp-myus-prod` を手作業で作り、`myus.media` から送ることだけを許す。認証情報を SSM の `EMAIL_HOST_USER`・`EMAIL_HOST_PASSWORD` に入れる |
@@ -444,7 +436,7 @@ sequenceDiagram
 
 ### 監視の流れ
 
-CloudFront のメトリクスは us-east-1 にしか無く、アラームの通知先は同じリージョンの SNS でないといけないので、アラームの SNS のトピックを東京と us-east-1 の 2 つ作っている。GuardDuty の検出は別のセキュリティの SNS に送る。どの SNS も同じメールアドレスに送り、Amazon Q Developer in chat applications で Slack のチャンネルにも流す。
+アラームの SNS のトピックは、CloudFront のために東京と us-east-1 の 2 つある。GuardDuty の検出は別のセキュリティの SNS に送る。どの SNS も同じメールアドレスに送り、Amazon Q Developer in chat applications で Slack のチャンネルにも流す。
 
 ```mermaid
 flowchart LR
@@ -504,7 +496,7 @@ flowchart LR
 
 ### 手元から AWS に入る
 
-Identity Center はアカウントへの割り当てを管理できない形で作られたので、手元からは、IAM ユーザー `terraform` の鍵で MFA を使い、管理者のロール `myus-prod-admin` に切りかえて入る。`terraform` ユーザー自身は、このロールに入ることと自分の MFA の登録しかできない。ロールは `prod/general/iam-role` が作る。
+手元からは Identity Center を使わず、IAM ユーザー `terraform` の鍵で MFA を使い、管理者のロール `myus-prod-admin` に切りかえて入る。`terraform` ユーザー自身は、このロールに入ることと自分の MFA の登録しかできない。ロールは `prod/general/iam-role` が作る。
 
 - 12 時間に 1 回、次を流して MFA の 6 桁を入れる。そのあと 12 時間は、Terraform・aws コマンド・DB のポート転送が `myus-prod` で動く
 
@@ -593,7 +585,7 @@ aws rds restore-db-instance-from-db-snapshot --profile myus-prod --db-instance-i
 
 ### 本番の DB を読む
 
-RDS は外への経路がないサブネットにあり、3306 番に入れるのは API の EC2 だけなので、手元から直接はつなげない。TablePlus などで読むときは、Session Manager のポート転送で EC2 を通す。
+RDS には手元から直接つなげないので、TablePlus などで読むときは、Session Manager のポート転送で EC2 を通す。
 
 - 手元で使うのは、`SELECT` と `SHOW VIEW` だけを許した読むだけのユーザー `myus_readonly`。書き込みは DB の側で止まる
 - パスワードは database のスタックが作り、`/myus/prod/readonly/MYSQL_PASSWORD` に置く。デプロイは `/myus/prod/` の直下だけを読むので、アプリのコンテナには入らない

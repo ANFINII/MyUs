@@ -1,6 +1,6 @@
 # 決済システム
 
-決済会社から届いたイベントを `PaymentEvent` に追記し、これを正とする。イベントソーシングの形で、ほかのテーブルはイベントから作る投影にし、イベントを流し直せば作り直せる。確定申告・帳簿のために、期間ごとの売上・返金・決済手数料・消費税の集計と、銀行への入金の照合ができるようにする。
+決済会社から届いたイベントを `PaymentEvent` に追記し、これを正とする。イベントソーシングの形で、ほかのテーブルはイベントから作る投影にし、イベントを流し直せば作り直せる。帳簿は、期間ごとの売上・返金・決済手数料・消費税の集計と、銀行への入金の照合に使う。
 
 ## 方針
 
@@ -12,7 +12,7 @@
 
 ## 商品の責任の所在
 
-MyUs で売るものは、プラン・メンバーシップ・有料コンテンツのどれも、MyUs が売り手として決済の責任を持つ。Stripe Connect の destination charge で、決済は MyUs の Stripe のアカウントで行い、売上を商品のオーナーの口座に送る。YouTube のメンバーシップ・pixivFANBOX・Patreon も、プラットフォームが売り手になる同じ形。
+MyUs で売るものは、プラン・メンバーシップ・有料コンテンツのどれも、MyUs が売り手として決済の責任を持つ。Stripe Connect の destination charge で、決済は MyUs の Stripe のアカウントで行い、売上を商品のオーナーの口座に送る。
 
 | 責任 | 持つ人 |
 |---|---|
@@ -24,7 +24,7 @@ MyUs で売るものは、プラン・メンバーシップ・有料コンテン
 | Stripe の Product・Price・サブスクリプション | MyUs の Stripe のアカウントに作る |
 | 売上の受け取り | 商品のオーナーの口座 `PaymentSeller`。MyUs は利用料 15% `PLATFORM_FEE_RATE` を引く |
 
-投稿者が自分の Stripe のアカウントで売り手になる direct charge にはしない。値段の変更・退会のときの解約・メンバーかの判定を、MyUs が一か所で扱えなくなるため。
+投稿者が自分の Stripe のアカウントで売り手になる direct charge にはしない。
 
 ## 全体像
 
@@ -80,10 +80,11 @@ flowchart TB
 | イベントの形 | 保存した JSON スキーマと比べ、過去のイベントを読めなくなる変更を検査する |
 
 ## 通貨
-- プランの料金は円だけ。値段を円にまとめ、海外はアダプティブプライシングで換算する方針に合わせた。アダプティブプライシングを使えるようになるまでは、海外のユーザーも円で払う
-- 有料コンテンツとメンバーシップの値段は、まだ円とドル。値段を付けたときの投稿者の国/地域 `UserProfile.country` で決め、日本は円、それ以外はドル。`utils/functions/map.py` の `country_currency`
+- プランの料金は円だけで、海外のユーザーも円で払う。値段を円にまとめる予定は [roadmap.md](roadmap.md) の「値段を円にまとめ、海外はアダプティブプライシングにする」
+- 有料コンテンツとメンバーシップの値段は円とドル。値段を付けたときの投稿者の国/地域 `UserProfile.country` で決め、日本は円、それ以外はドル。`utils/functions/map.py` の `country_currency`
 - 金額は最小単位で持つ。$4.00 は 400
-- 国/地域の候補は YouTube Premium の対象国・地域に中国を足した121。`Country`
+- 値段は 10 の倍数 `PRICE_UNIT` にする。円は 10 円単位、ドルは 0.10 ドル単位になる。外れると `error.priceUnit`。`domain/payment/product/validation.py` が確かめ、FE も範囲と一緒に確かめる
+- 国/地域の候補は `Country` の121。YouTube Premium の対象国・地域に中国を足したもの
 
 ## PaymentEvent
 - 決済会社から届いたイベントの webhook を1件ずつ追記する。本文・内容は更新・削除しない。`provider` と `event_id` で一意。同じイベントが何度届いても1回だけ処理する
@@ -103,8 +104,8 @@ flowchart TB
 | `checkout.session.completed`（単発の決済で支払済みのときだけ） | `PurchaseSucceeded` | 取引・売上（`Sale`）・決済手数料（`Fee`）・送金（`Transfer`）・購入（`Purchase`） |
 | `checkout.session.completed` の、送金の無い全体広告の支払 | `PurchaseSucceeded` | 取引・売上（`Sale`）・決済手数料（`Fee`）・全体広告の掲載の開始 |
 
-- 売上を作るのは `invoice.paid` だけにする。`payment_intent.succeeded` からも作ると二重に数えてしまうため
-- 0円の請求や、支払の PaymentIntent の無い請求の失敗・返金は、お金が動いていないので記録せず、扱わないイベントとして 200 を返す
+- 売上を作るのは `invoice.paid` だけにし、`payment_intent.succeeded` からは作らない
+- 0円の請求や、支払の PaymentIntent の無い請求の失敗・返金は記録せず、扱わないイベントとして 200 を返す
 - 1つの請求に支払が複数あるときは、`invoice.paid` では支払済み `paid` の、`invoice.payment_failed` では支払中 `open` の支払を取引とする
 
 ## PaymentCustomer
@@ -113,7 +114,7 @@ flowchart TB
 ## PaymentSeller
 - 商品を売る人と、決済会社ごとの受け取り口座の対応。Stripe では Connect の Express のアカウント `acct_...`。ユーザーと決済会社の組で1つ
 - `is_enabled` は、決済会社がその口座での決済を認めているか。Stripe の `charges_enabled`
-- 登録 `POST /payment/seller/onboard`・`onboard_seller` は、`Plan.is_paid_content` が真のプランの人だけ。口座が無ければ作り、決済会社の登録の画面の URL を返す。登録が終わるか、URL の期限が切れると決済の画面に戻る
+- 登録 `POST /payment/seller/onboard`・`onboard_seller` は、`Plan.is_paid_content` が真のプランの人だけ。口座が無ければ作り、決済会社の登録の画面の URL を返す。銀行口座・本人確認・住所は決済会社の画面で入れ、MyUs は口座の番号を持たない。登録が終わるか、URL の期限が切れると決済の画面に戻る
 - 状態 `GET /payment/seller`・`get_seller` は、まだ使えない口座のときだけ決済会社から取り直し、使えるようになっていれば `is_enabled` を保存する。Connect の webhook は使わない。今のプランで売れるか `is_available` と、値段に使う通貨 `currency` も返す。通貨は国/地域から決める
 
 ## Product
@@ -129,17 +130,16 @@ flowchart TB
 | `Chat` | `chat` | チャットへの参加 |
 | `Membership` | `channel` | メンバー限定の投稿 |
 
-- 売っているかは状態 `status`（`ProductStatus`）で表す。販売中 `OnSale` と、止めている `Stopped`。状態を足すときは値を足す。行は消さない
-- 有料コンテンツの販売を止めるのは、更新の入力の販売の状態 `sale_status`（`SaleStatus`）を `Stopped` にしたとき。新しく買えなくなり `error.saleClosed`、買った人は今までどおり見られる。買っていない人には有料の部分を見せず、画面は「販売は終わりました」を出す。値段は残るので、もう一度売るときは `OnSale` に戻す。`sale_status` は無料 `Free`・販売中 `OnSale`・止めている `Stopped` の3つで、無料かどうかも値段ではなくこれで決める
-- 無料にするのは、`sale_status` を `Free` にしたとき。商品を消すので、買った人がいるとできない `error.saleStopPurchased`。そのときは販売を止める
+- 売っているかは状態 `status` の `ProductStatus` で表す。販売中 `OnSale` と、止めている `Stopped`。状態を足すときは値を足す。行は消さない
+- 有料コンテンツの販売を止めるのは、更新の入力の販売の状態 `sale_status` の `SaleStatus` を `Stopped` にしたとき。新しく買えなくなり `error.saleClosed`、買った人は今までどおり見られる。買っていない人には有料の部分を見せず、画面は「販売は終わりました」を出す。値段は残るので、もう一度売るときは `OnSale` に戻す。`sale_status` は無料 `Free`・販売中 `OnSale`・止めている `Stopped` の3つで、無料かどうかも値段ではなくこれで決める
+- 無料にするのは、`sale_status` を `Free` にしたときで、商品を消す。買った人がいるときは下の「有料コンテンツに共通の決まり」
 - メンバーシップは、閉じるときに `Stopped` にする
 - 商品のオーナー `owner` は、値段を決め、販売を止める人で、売上も受け取る。User への FK で、空なら MyUs 公式。MyUs 公式の商品はプランだけ
 - 名前 `name` は、今はプランだけが使い、プランの名前を入れる。プランの商品は `get_plan_product_data` で種類と名前から引く。プラン以外は空
-- 値段を付けられるのは `Plan.is_paid_content` が真のプランで、口座の登録が済んでいる人だけ。メンバーシップは `Plan.is_membership`
-- 通貨は、値段を付けたときの投稿者の国/地域から決める。円か米ドルで、ドルはセントで持つ
-- 値段は 10 の倍数 `PRICE_UNIT` にする。円は 10 円単位、ドルは 0.10 ドル単位になる。外れると `error.priceUnit`。`domain/payment/product/validation.py` が確かめ、FE も範囲と一緒に確かめる
+- 値段を付けられるのは `Plan.is_paid_content` が真のプランで、口座の登録が済んでいる人だけ。メンバーシップは「メンバーシップ」の節
+- 通貨と値段の単位は「通貨」の節
 - 売る物を増やすときは、`ProductType` に値を足し、`utils/functions/map.py` の `product_media_type`・`product_item_type` と、`domain/payment/product/validation.py` の値段の範囲・払い方に1か所ずつ足す。新しい種類の対象なら、`ProductItem` に外部キーを、`ProductItemType` に値を足す。checkout・webhook は変えない
-- 買う `POST /payment/product/checkout`・`create_product_checkout`：`Product` があり、売る物が公開中で、自分が売る物でなく、チャットなら販売の締め切りを過ぎておらず、今使える購入が無く、売る人の口座が使えるときだけ決済の画面を作る。Stripe の destination charge で、売上は売る人の口座に送り、MyUs は利用料として値段の 15% `PLATFORM_FEE_RATE` を取る。決済が終わると売る物の詳細に戻る
+- 買う `POST /payment/product/checkout`・`create_product_checkout`：`Product` があり、売る物が公開中で、自分が売る物でなく、チャットなら販売の締め切りを過ぎておらず、今使える購入が無く、売る人の口座が使えるときだけ決済の画面を作る。決済の形と利用料は「商品の責任の所在」。決済が終わると売る物の詳細に戻る
 - 決済の metadata に、`product_code` として `Product` の ulid と、`price_ulid` として今の値段の ulid を入れる。webhook はこの2つで `Product` と `Price` を引いて `Purchase` を作る
 
 有料コンテンツに共通の決まり：
@@ -152,7 +152,7 @@ flowchart TB
 
 ## ProductItem
 - 商品に何が含まれるか。対象ごとの外部キー `channel`・`audio`・`blog`・`comic`・`picture`・`chat` を持ち、1行に1つだけ入れる。1つだけ入るかは DB の制約 `ck_product_item_one_object` で守る
-- 単品の商品は1行。まとめ売りは複数行にする予定。domain では対象の種類 `object_type`（`ProductItemType`）と `object_id` の組 `ProductItemData` で表す
+- 単品の商品は1行。まとめ売りは複数行にする予定。domain では対象の種類 `object_type` の `ProductItemType` と `object_id` の組 `ProductItemData` で表す
 - 今は単品だけなので、`validate` が1行で、商品の種類に合う対象 `product_item_type` かを確かめる。外れると `error.productItem`
 - 商品の種類と対象の ID から商品を探すときは、`FilterOption` の `object_type`・`object_ids` で `ProductItem` をたどる
 - 対象を消すときは、先に商品を消す。対象への外部キーは PROTECT
@@ -166,20 +166,20 @@ flowchart TB
 
 ## PriceExternal
 - 値段と、決済会社の Price の ID `external_id` の対応。値段と決済会社の組で1つ、決済会社と ID の組で1つ
-- 作るのはサブスクの値段 `Recurring` だけ。買い切りは決済のたびに値段を送るので作らない。買ったあとに値段が替わることがないため
+- 作るのはサブスクの値段 `Recurring` だけ。買い切りは決済のたびに値段を送るので作らない
 - 値段を保存したときには作らず、最初の決済のときに `get_price_external_id_data` が作る。無ければ決済会社の `create_price` で作って保存し、あればそれを使う。決済会社が落ちていても値段の保存は止まらず、買われない値段の分は作らない
 - Stripe では、Product の ID を `prod_` に商品の ulid を付けた形 `stripe_product_id` にして作る。Product の ID を持つテーブルは作らない。名前はメンバーシップならチャンネル名。Price には metadata に `price_ulid` を入れ、作るときの冪等キーも price の ulid にする
 - 作れなかったときは、決済の結果を `CheckoutFailedData` にして返す
 
 ## PriceNotice
 - 値段が替わったことを、契約の人に知らせた記録。契約 `subscription`・新しい値段 `price`・知らせた日時 `notified_at` を持つ。契約と値段の組で1つ
-- 月額の料金・値段を変えたら、Netflix と同じく今の契約者にも新しい値段を当てる。前もって知らせ、値上げは知らせてから30日 `PRICE_NOTICE_DAYS` 後より後の請求から、値下げは次の請求から変える。差し替えは `apply_price_changes`
+- 月額の料金・値段を変えたら、今の契約者にも新しい値段を当てる。前もって知らせ、値上げは知らせてから30日 `PRICE_NOTICE_DAYS` 後より後の請求から、値下げは次の請求から変える。差し替えは `apply_price_changes`
 - 知らせるのは `notify_price_changes`。notifier が1日2回動かす。解約を予約していない加入中か支払の遅れ中の契約で、契約の値段が商品の今の値段と違い、まだ記録が無ければ、メール `registration/email/<言語>/price` を送って記録を残す。メールが送れなければ記録せず、次の回に送り直す
 - メールの言語は、ユーザーの国/地域が日本なら日本語、それ以外は英語 `country_locale`。値段の書き方は `price_text`
-- メンバーシップは、アプリの通知でも知らせる。送り手はチャンネルの持ち主で、値上げは `PriceUp`、値下げは `PriceDown`。対象は新しい値段 `Price` で、中身にチャンネル名と新しい月額を入れる。押すとチャンネルの持ち主のユーザーページに移る。大事なお知らせなので、通知設定ではオフにできない。プランは送り手のユーザーがいないので、メールだけで知らせる
-- 止めた商品 `Stopped` の契約は知らせない。閉じたメンバーシップは、期間の終わりで解約になるため
-- 差し替える `apply_price_changes`：notifier が知らせた後に動かす。記録があり、値上げなら知らせてから30日たった契約、値下げなら知らせた後の契約を、決済会社の `change_price` で新しい値段に替える。Stripe は日割りをしない `proration_behavior=none` で、今の期間はもう払ってあるので次の請求から新しい値段になる。冪等キーは契約と新しい値段の組。Stripe の Price はほかのサブスクと同じく `get_price_external_id_data` で引き、無ければ作る。替えたサブスクリプションは集約に通し、`Subscription.PriceChanged.V1` で契約の `price` が替わる
-- 解約・プラン変更は今の作りのまま使える。Stripe のスケジュール機能は使わない。使うと、解約とプラン変更もスケジュールの側から行う必要が出るため
+- メンバーシップは、アプリの通知でも知らせる。送り手はチャンネルの持ち主で、値上げは `PriceUp`、値下げは `PriceDown`。対象は新しい値段 `Price` で、中身にチャンネル名と新しい月額を入れる。押すとチャンネルの持ち主のユーザーページに移る。通知設定ではオフにできない。プランは送り手のユーザーがいないので、メールだけで知らせる
+- 止めた商品 `Stopped` の契約は知らせない
+- 差し替える `apply_price_changes`：notifier が知らせた後に動かす。記録があり、値上げなら知らせてから30日たった契約、値下げなら知らせた後の契約を、決済会社の `change_price` で新しい値段に替える。Stripe は日割りをしない `proration_behavior=none` で、次の請求から新しい値段になる。冪等キーは契約と新しい値段の組。Stripe の Price はほかのサブスクと同じく `get_price_external_id_data` で引き、無ければ作る。替えたサブスクリプションは集約に通し、`Subscription.PriceChanged.V1` で契約の `price` が替わる
+- Stripe のスケジュール機能は使わない
 
 ## Purchase
 - 誰がどの `Product` を、どの `Price` で、どの取引で買ったか。`Product` と `Price` に FK を PROTECT で張る。買ったかの判定は `Product` で引く。取引で一意。`checkout.session.completed` の反映で作り、返金されたら消す
@@ -195,7 +195,7 @@ flowchart TB
 - Stripe の Price は、ほかのサブスクと同じく `PriceExternal` に持つ。プランの決済・変更のときに `get_price_external_id_data` で引き、無ければ作る
 - 動画のアップロードの上限 `max_video_size` は `usecase/payment/subscription/convert.py` の `get_video_max_size_data` で取る
 - 機能ごとの使える・使えないは、下の表の項目で決める。説明の文にはプランの名前を書かず、この項目を書く
-- プランごとの値は [features.md](features.md) の「一覧」にある。Ultimate の値は、個別広告の数 `max_ad` が4のほかは Premium と同じ
+- プランごとの値は [features.md](features.md) の「一覧」にある
 
 | 項目 | 意味 |
 |---|---|
@@ -242,9 +242,9 @@ FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プラン�
 ## メンバーシップ
 - 月額でチャンネルを応援する仕組み。チャンネルごとに1つで、段は1つだけ。月額は `Product` に種類 `Membership`、売る物 `ProductItem` をチャンネルにして持つ
 - 開けるのは `Plan.is_membership` が真のプランで、口座の登録が済んでいるチャンネルの持ち主だけ。足りなければ `error.membershipPlanRequired`
-- 月額は 300〜10,000。範囲の外は `error.membershipPriceRange`。通貨の決め方は有料コンテンツと同じ。月額を変えると、これから入る人の月額だけが変わる
+- 月額の範囲は [features.md](features.md) の「値段の範囲」で、外れると `error.membershipPriceRange`。通貨は「通貨」の節
 - 設定は `POST /payment/membership`・`save_membership`、状態は `GET /payment/membership`・`get_membership` で読む。月額と、持ち主のプランが下がって新しい加入を止めているか `is_closed`、見ている人が加入中か・解約予定か・期間の終わりを返す
-- 加入は `POST /payment/membership/checkout`・`create_membership_checkout`。自分のチャンネルでなく、持ち主のプランで開けて、まだ加入しておらず、持ち主の口座が使えるときだけ決済の画面を作る。月ごとの Price は `PriceExternal` のものを使い、無ければ最初の決済のときに作る。有料コンテンツと同じ destination charge で、MyUs は月額の 15% `PLATFORM_FEE_RATE` を取る。決済が終わるとユーザーページに戻る
+- 加入は `POST /payment/membership/checkout`・`create_membership_checkout`。自分のチャンネルでなく、持ち主のプランで開けて、まだ加入しておらず、持ち主の口座が使えるときだけ決済の画面を作る。月ごとの Price は `PriceExternal` のものを使い、無ければ最初の決済のときに作る。決済の形と利用料は有料コンテンツと同じ。決済が終わるとユーザーページに戻る
 - 毎月の支払 `invoice.paid` では、売上 `Sale` に加えて、投稿者への送金を `Transfer` で記録する。送金は `PaymentPaidContentData.transfer_balances` で受け取る
 - メンバーかどうかは `get_channel_member_data` で判定する。持ち主と、加入中か支払の遅れ中のメンバーシップがある人がメンバー。詳細の `mediaUser.is_member` で返す
 - メンバー限定の投稿は、メディアの `is_limited` で印を付ける。6つのメディアすべてで付けられ、有料の部分とは別に判定する
@@ -274,7 +274,7 @@ FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プラン�
 
 ## PaymentLedgerEntry
 - 帳簿の明細。符号付きの金額と消費税額で1行ずつ追記する。金額・種類は更新・削除せず、あとから変えるのは入金 `payout` の紐づけだけ
-- 金額は入金の通貨の円で持つ。Stripe の残高の取引の金額なので、外貨の決済でも帳簿と入金の照合が合う
+- 金額は入金の通貨の円で持つ。Stripe の残高の取引の金額を使う
 - `external_id` は Stripe の残高の取引の ID `txn_...`。売上と決済手数料は同じ ID で、種類で分ける
 
 | 種類 | 金額 | 消費税額 |
@@ -309,27 +309,28 @@ FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プラン�
 - 明細を入金に紐付けるのは、Ledger 集約が行う。集約の ID は `stripe:po_xxx`
 
 ## 投稿者への支払
-決済の時点で投稿者に送金する Stripe の destination charge の形では、MyUs が決済の主体になり、全額がいったん MyUs に入る。受け取り口座は `PaymentSeller` にある。
+destination charge なので、全額がいったん MyUs に入る。
 - 決済のときに、値段から利用料を引いた額が投稿者の口座に送られる。送金は MyUs の残高の取引として `Transfer` −で記録する。決済手数料は MyUs が払う
-- 返金は画面に作らず、運営者が Stripe のダッシュボードで行う。全体広告のキャンセルだけは、広告主が画面から返金を頼める。そのとき「送金を取り消す」と「利用料を返す」を選ぶ。送金の取り消しは `TransferReversal` ＋で記録し、その取引の購入を消すので、買った人は有料部分を読めなくなる
-- MyUs の取り分は `Sale + Refund + Fee + Transfer + TransferReversal`。総額のまま残すので、売上を総額・純額のどちらで計上しても集計できる
+- 返金は画面に作らず、運営者が Stripe のダッシュボードで「送金を取り消す」と「利用料を返す」を選んで行う。送金の取り消しは `TransferReversal` ＋で記録し、その取引の購入を消すので、買った人は有料部分を読めなくなる
+- 全体広告のキャンセルだけは、広告主が画面から返金を頼める。[myus.md](myus.md) の「Advertise」
+- MyUs の取り分は `Sale + Refund + Fee + Transfer + TransferReversal`。明細は総額のまま残す
 
 ## 売上の明細
 - 投稿者は、決済の設定の画面で年を選び、自分の売上の明細を CSV でダウンロードできる。口座を登録した人に出し、プランでは絞らない
 - `GET /payment/seller/sale?year=2026`・`get_sales`。年の区切りは日本時間。取引の `seller` が自分の `Sale`・`Refund`・`Transfer`・`TransferReversal` を、取引とイベントごとに1行にまとめる
 - 列は日時・種類・内容・金額・手数料・売上・通貨。種類は販売か返金、内容はメンバーシップか有料コンテンツ。売上は送金の額の符号を返したもので、手数料は金額から売上を引いた MyUs の利用料
-- CSV は FE で作り、Excel で文字化けしないよう BOM を付ける
+- CSV は FE で作り、BOM を付ける
 
 ## 失敗とやり直し
 - 支払のイベントが、対象のサブスクリプションより先に届いたときは、反映を失敗にして、worker が次の回にもう一度反映する。返金が取引より先に届いたときも同じ
 - 失敗が30回に達したら反映を諦めて `log.error` を出す。10秒ごとなので約5分。原因を直したら `requeue_payment_events` で戻す
-- 顧客・取引・明細・イベントは消せない。帳簿は法律で一定期間残す必要があるので `on_delete=PROTECT` にする
+- 顧客・取引・明細・イベントは消せない。外部キーは `on_delete=PROTECT` にする
 
 ## 管理コマンド
 - `uv run python manage.py process_payment_events`：未反映のイベントを古い順に反映する worker。10秒ごとに繰り返し、`--once` で1回だけ。docker-compose の `myus_worker` で動かす。行をロックしていないので、同時に2つ動かさない
 - `uv run python manage.py requeue_payment_events`：反映を諦めたイベントの失敗回数を 0 に戻し、worker がもう一度反映するようにする
-- `uv run python manage.py reproject --projector Transaction --confirm`：Projector の進捗を消し、`es_event` にある Transaction の集約から `PaymentTransaction` を上書きする。明細・購入・広告が取引を指しているので、行は消さない。worker を止めてから実行する
-- `uv run python manage.py reproject --projector Payout --confirm`：Projector の進捗を消し、`es_event` にある Payout の集約から `PaymentPayout` を上書きする。明細が入金を指しているので、行は消さない。worker を止めてから実行する
+- `uv run python manage.py reproject --projector Transaction --confirm`：Projector の進捗を消し、`es_event` にある Transaction の集約から `PaymentTransaction` を上書きする。行は消さない。worker を止めてから実行する
+- `uv run python manage.py reproject --projector Payout --confirm`：Projector の進捗を消し、`es_event` にある Payout の集約から `PaymentPayout` を上書きする。行は消さない。worker を止めてから実行する
 - `uv run python manage.py reproject --projector Ledger --confirm`：`PaymentLedgerEntry` と Projector の進捗を消し、`es_event` にある Ledger の集約から作り直す。事実索引は消さない。worker を止めてから実行する
 - `uv run python manage.py close_ledger --provider stripe --year 2026 --confirm`：決済会社の会計年度の帳簿を閉じる。閉じた年度には記帳できない。`--confirm` が無いと何もしない
 - `uv run python manage.py reproject --projector Subscription --confirm`：`Subscription` と Projector の進捗を消し、`es_event` にある Subscription の集約を最初のイベントの古い順に作り直す。`UserPlan` は状態から上書きする。`--confirm` が無いと何もしない。途中で失敗したら全部元に戻る。worker を止めてから実行する
