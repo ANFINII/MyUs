@@ -396,10 +396,6 @@ flowchart LR
 
 構成案は [infrastructure.md](infrastructure.md) にある。Terraform の書き方は rcmr-studio の `infra/aws` に合わせ、個人開発に要らないものは入れない。
 
-### ドメインとメールの手作業
-
-- DMARC は `p=none` で始めている。問い合わせを受けるアドレスを決めたら、報告の宛先 `rua` を足し、届いた報告を見て `p=quarantine` に上げる
-
 ### あとで足すこと
 
 - 有料のメディアを CloudFront の署名付き Cookie で守る仕組みは、有料のメディアを出すときに `prod/products/myus/media` に足す
@@ -452,6 +448,7 @@ flowchart LR
 
 - 返信は、Gmail の「他のメールアドレスを追加」で `support@myus.media` を足し、SES の SMTP で送る。接続先は `email-smtp.ap-northeast-1.amazonaws.com`・587・TLS。ユーザー名とパスワードは SSM の `EMAIL_HOST_USER`・`EMAIL_HOST_PASSWORD` と同じ。一般の宛先に届くのは、SES の本番利用が通ってから
 - SES の本番利用の申請を出す。送るメールの種類と、バウンス・苦情の扱いを書く
+- DMARC は `p=none` で始めている。問い合わせを受けるアドレスを決めたら、報告の宛先 `rua` を足し、届いた報告を見て `p=quarantine` に上げる
 - 問い合わせの窓口をサイトのどこに出すかを決める
 
 ### アカウントと鍵の管理

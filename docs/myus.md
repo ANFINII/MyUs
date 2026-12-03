@@ -418,30 +418,6 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 
 ### マスターデータ・その他
 
-#### 料金プラン（`myus/domain/payment/plan.py`）
-- テーブルではなくコードの定数。Free・Basic・Standard・Premium・Ultimate
-- 料金は `Product` に種類 `Plan`・名前をプランの名前にして、`Price` に円で持つ。Free は料金が無いので商品を作らない。FE は `GET /payment/plan` から受け取り、料金を直書きしない
-- Stripe の Price は、ほかのサブスクと同じく `PriceExternal` に持つ。プランの決済・変更のときに `get_price_external_id_data` で引き、無ければ作る
-- 動画のアップロードの上限 `max_video_size` は `usecase/payment/subscription/convert.py` の `get_video_max_size_data` で取る
-- 機能ごとの使える・使えないは、下の表の項目で決める。説明の文にはプランの名前を書かず、この項目を書く
-
-| 項目 | 意味 | Free | Basic | Standard | Premium | Ultimate |
-|---|---|---|---|---|---|---|
-| `max_ad` | 個別広告の数 | 0 | 1 | 2 | 3 | 4 |
-| `max_video_size` | 動画の大きさの上限 | 5GB | 10GB | 20GB | 30GB | 30GB |
-| `max_playlist` | プレイリストを作れる数 | 3 | ○ | ○ | ○ | ○ |
-| `is_series` | シリーズ | - | ○ | ○ | ○ | ○ |
-| `is_ai` | AI 連携 | - | ○ | ○ | ○ | ○ |
-| `is_hide_global_ad` | 全体広告を出さない | - | - | ○ | ○ | ○ |
-| `is_video_ad_off` | 動画の全体広告を外す | - | - | ○ | ○ | ○ |
-| `is_paid_content` | 有料コンテンツ・有料チャットの販売と口座の登録 | - | - | ○ | ○ | ○ |
-| `is_long_hires` | 1時間以上のハイレゾ音源 | - | - | - | ○ | ○ |
-| `is_high_price` | 高い値段 | - | - | - | ○ | ○ |
-| `is_membership` | メンバーシップを開く | - | - | - | ○ | ○ |
-| `is_analytics` | アナリティクス | - | - | - | ○ | ○ |
-
-FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プランの画面に出すものだけを持ち、Ultimate を持たない。機能を使えるかは `utils/functions/user.ts` の `hasPlanFeature` で決め、Ultimate は Premium と同じ機能として判定する。
-
 #### Category / Hashtag
 - カテゴリーは日本語と英語の名前を持つ。ハッシュタグは入力された名前だけ
 - メディアはカテゴリーを必ず1つ持つ `ForeignKey`。メディアに使われているカテゴリーは削除できない
@@ -702,6 +678,30 @@ flowchart TB
 - 有料チャットの期限は、webhook で購入を作るときに `get_purchase_expires_at_data` で決める。チャットに期限 `ends_on` があれば、その日の終わり、つまり次の日の0時。期限が無ければ、支払った日時から30日 `CHAT_PURCHASE_DAYS`
 - 同じ人が同じ商品を何度も買える。期限が切れたら買い直せる。webhook の二重の反映は、取引ごとに1つの購入で防ぐ
 - その人が今使えるかを確かめるとき、つまり `get_purchase_ids_data` に `user_id` を渡したときは、期限が切れていない購入だけを見る。販売をやめる・削除するときの「買った人がいるか」は、期限に関係なく、一度でも買われていれば止める
+
+#### 料金プラン（`myus/domain/payment/plan.py`）
+- テーブルではなくコードの定数。Free・Basic・Standard・Premium・Ultimate
+- 料金は `Product` に種類 `Plan`・名前をプランの名前にして、`Price` に円で持つ。Free は料金が無いので商品を作らない。FE は `GET /payment/plan` から受け取り、料金を直書きしない
+- Stripe の Price は、ほかのサブスクと同じく `PriceExternal` に持つ。プランの決済・変更のときに `get_price_external_id_data` で引き、無ければ作る
+- 動画のアップロードの上限 `max_video_size` は `usecase/payment/subscription/convert.py` の `get_video_max_size_data` で取る
+- 機能ごとの使える・使えないは、下の表の項目で決める。説明の文にはプランの名前を書かず、この項目を書く
+
+| 項目 | 意味 | Free | Basic | Standard | Premium | Ultimate |
+|---|---|---|---|---|---|---|
+| `max_ad` | 個別広告の数 | 0 | 1 | 2 | 3 | 4 |
+| `max_video_size` | 動画の大きさの上限 | 5GB | 10GB | 20GB | 30GB | 30GB |
+| `max_playlist` | プレイリストを作れる数 | 3 | ○ | ○ | ○ | ○ |
+| `is_series` | シリーズ | - | ○ | ○ | ○ | ○ |
+| `is_ai` | AI 連携 | - | ○ | ○ | ○ | ○ |
+| `is_hide_global_ad` | 全体広告を出さない | - | - | ○ | ○ | ○ |
+| `is_video_ad_off` | 動画の全体広告を外す | - | - | ○ | ○ | ○ |
+| `is_paid_content` | 有料コンテンツ・有料チャットの販売と口座の登録 | - | - | ○ | ○ | ○ |
+| `is_long_hires` | 1時間以上のハイレゾ音源 | - | - | - | ○ | ○ |
+| `is_high_price` | 高い値段 | - | - | - | ○ | ○ |
+| `is_membership` | メンバーシップを開く | - | - | - | ○ | ○ |
+| `is_analytics` | アナリティクス | - | - | - | ○ | ○ |
+
+FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プランの画面に出すものだけを持ち、Ultimate を持たない。機能を使えるかは `utils/functions/user.ts` の `hasPlanFeature` で決め、Ultimate は Premium と同じ機能として判定する。
 
 #### Subscription
 - 継続課金の状態。顧客・決済会社のサブスクリプション ID・商品・今の値段 `price`・状態・期間を持つ
