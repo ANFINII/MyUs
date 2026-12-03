@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="frontend/public/image/mail-logo.png" alt="MyUs" width="320">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="frontend/src/components/parts/Logo/myus-logo.svg">
+  <img src="frontend/public/image/mail-logo.png" alt="MyUs" width="320">
+</picture>
 
 <img src="image/readme/tagline.svg" alt="総合メディアプラットフォームを目指した SNS" width="720">
 
@@ -27,7 +30,7 @@ docs の目次は [docs/index.html](docs/index.html) にあります。
 
 | ロゴ | アイコン |
 |:---:|:---:|
-| <img src="frontend/public/image/mail-logo.png" alt="MyUs のロゴ" height="96"> | <img src="frontend/public/favicon/myus-icon-round-15-270x270.png" alt="MyUs のアイコン" width="96"> |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="frontend/src/components/parts/Logo/myus-logo.svg"><img src="frontend/public/image/mail-logo.png" alt="MyUs のロゴ" height="96"></picture> | <img src="frontend/public/favicon/myus-icon-round-15-270x270.png" alt="MyUs のアイコン" width="96"> |
 
 ## 技術
 
