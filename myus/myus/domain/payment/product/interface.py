@@ -13,7 +13,7 @@ class SortType(Enum):
 @dataclass(frozen=True, slots=True)
 class FilterOption:
     ulid: str = ""
-    seller_id: int = 0
+    owner_id: int = 0
     type: ProductType | None = None
     object_ids: list[int] = field(default_factory=list)
 

@@ -7,7 +7,7 @@ from ..data import MoneyData
 class ProductData:
     id: int
     ulid: str
-    seller_id: int
+    owner_id: int
     type: ProductType
     object_id: int
     price: MoneyData

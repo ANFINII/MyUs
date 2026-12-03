@@ -8,7 +8,7 @@ from ._convert import convert_data, marshal_data
 from ...common import get_save_new_ids, page_queryset, sort_ids
 
 
-PRODUCT_FIELDS = ["seller_id", "type", "object_id", "price", "currency"]
+PRODUCT_FIELDS = ["owner_id", "type", "object_id", "price", "currency"]
 
 
 class ProductRepository(ProductInterface):
@@ -17,8 +17,8 @@ class ProductRepository(ProductInterface):
         q_list: list[Q] = []
         if filter.ulid != "":
             q_list.append(Q(ulid=filter.ulid))
-        if filter.seller_id != 0:
-            q_list.append(Q(seller_id=filter.seller_id))
+        if filter.owner_id != 0:
+            q_list.append(Q(owner_id=filter.owner_id))
         if filter.type is not None:
             q_list.append(Q(type=filter.type))
         if len(filter.object_ids) > 0:

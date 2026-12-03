@@ -74,8 +74,8 @@ def price_range_error(product_type: ProductType) -> str:
 
 
 def validate(obj: ProductData) -> Result[None, ValidationError]:
-    if obj.seller_id == 0:
-        return Result.err(ValidationError("error.sellerRequired"))
+    if obj.owner_id == 0:
+        return Result.err(ValidationError("error.ownerRequired"))
 
     if obj.object_id == 0:
         return Result.err(ValidationError("error.objectRequired"))
