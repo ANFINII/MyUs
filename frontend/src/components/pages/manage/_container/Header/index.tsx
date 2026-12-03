@@ -13,17 +13,20 @@ interface Props {
   options?: Option[]
   loading?: boolean
   selectedAction?: React.ReactNode
+  deleteName?: string
   onDelete?: () => Promise<boolean>
   onChange?: (e: ChangeEvent<HTMLSelectElement>) => void
   children?: React.ReactNode
 }
 
 export default function ManageHeader(props: Props): React.JSX.Element {
-  const { count = 0, ulid = '', options, loading = false, selectedAction, onDelete, onChange, children } = props
+  const { count = 0, ulid = '', options, loading = false, selectedAction, deleteName, onDelete, onChange, children } = props
 
   const router = useRouter()
   const { t } = useTranslation()
   const [isModal, setIsModal] = useState<boolean>(false)
+
+  const name = deleteName ?? t('manage.header.delete')
 
   const handleModal = () => setIsModal(!isModal)
 
@@ -35,10 +38,10 @@ export default function ManageHeader(props: Props): React.JSX.Element {
 
   return (
     <div className={style.header}>
-      {count > 0 && onDelete && (
+      {count > 0 && (
         <>
           <span className={style.count}>{t('manage.header.selected', { count })}</span>
-          <Button color="red" size="s" name={t('manage.header.bulkDelete')} onClick={handleModal} />
+          {onDelete && <Button color="red" size="s" name={name} onClick={handleModal} />}
           {selectedAction}
         </>
       )}
@@ -48,8 +51,9 @@ export default function ManageHeader(props: Props): React.JSX.Element {
       {onDelete && (
         <DeleteModal
           open={isModal}
-          title={t('manage.deleteModal.title')}
-          content={t('manage.deleteModal.content', { count })}
+          title={t('manage.deleteModal.title', { name })}
+          content={t('manage.deleteModal.content', { count, name })}
+          actionName={name}
           loading={loading}
           onClose={handleModal}
           onAction={handleDelete}

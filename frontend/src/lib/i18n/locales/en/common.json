@@ -436,12 +436,13 @@
       "publicStatus": "Public",
       "archivedStatus": "Archived",
       "subscribers": "Subscribers",
+      "archive": "Archive",
       "unarchive": "Unarchive",
       "archived": "Archived",
       "unarchived": "Unarchived"
     },
     "menu": {
-      "channel": "Create, edit and archive channels",
+      "channel": "Manage channels",
       "video": "Manage videos",
       "audio": "Manage audio",
       "blog": "Manage blogs",
@@ -479,7 +480,7 @@
     },
     "header": {
       "selected": "{{count}} selected",
-      "bulkDelete": "Delete selected"
+      "delete": "Delete"
     },
     "button": {
       "new": "New",
@@ -487,9 +488,9 @@
       "uploading": "Uploading {{percent}}%"
     },
     "deleteModal": {
-      "title": "Delete data",
-      "content_one": "Delete {{count}} item?",
-      "content_other": "Delete {{count}} items?"
+      "title": "{{name}} data",
+      "content_one": "{{name}} {{count}} item?",
+      "content_other": "{{name}} {{count}} items?"
     },
     "table": {
       "image": "Image",

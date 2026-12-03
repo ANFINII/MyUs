@@ -67,6 +67,10 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
     return true
   }
 
+  const selectedChannels = channels.filter((c) => selectedKeys.has(c.ulid))
+  const hasPublic = selectedChannels.some((c) => !c.archivedAt)
+  const hasArchived = selectedChannels.some((c) => !!c.archivedAt)
+
   const handleDeleteSubmit = () => handleArchive(true)
   const handleUnarchive = () => handleArchive(false)
 
@@ -96,6 +100,15 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
       cell: (r) => r.channel.description,
     },
     {
+      key: 'membership',
+      header: t('setting.mypage.membership'),
+      className: style.normal,
+      cell: (r) => {
+        const price = r.membership?.price
+        return price ? t('setting.mypage.membershipPrice', { price: formatPrice(price.amount, price.currency, i18n.language) }) : t('setting.mypage.membershipNone')
+      },
+    },
+    {
       key: 'subscriberCount',
       header: t('manage.channel.subscribers'),
       align: 'right',
@@ -106,13 +119,16 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
       cell: (r) => r.channel.subscriberCount,
     },
     {
-      key: 'membership',
-      header: t('setting.mypage.membership'),
-      className: style.normal,
-      cell: (r) => {
-        const price = r.membership?.price
-        return price ? t('setting.mypage.membershipPrice', { price: formatPrice(price.amount, price.currency, i18n.language) }) : t('setting.mypage.membershipNone')
-      },
+      key: 'detail',
+      header: t('manage.table.detail'),
+      align: 'center',
+      className: style.narrow,
+      cellClass: style.detail,
+      cell: (r) => (
+        <Link href={`/userpage/${r.channel.owner.ulid}?channel=${r.channel.ulid}`} className={style.detail_link}>
+          <IconArrow size="16" type="external" />
+        </Link>
+      ),
     },
     {
       key: 'isDefault',
@@ -132,18 +148,6 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
       cell: (r) => (r.channel.archivedAt ? t('manage.channel.archivedStatus') : t('manage.channel.publicStatus')),
     },
     {
-      key: 'detail',
-      header: t('manage.table.detail'),
-      align: 'center',
-      className: style.narrow,
-      cellClass: style.detail,
-      cell: (r) => (
-        <Link href={`/userpage/${r.channel.owner.ulid}`} className={style.detail_link}>
-          <IconArrow size="16" type="external" />
-        </Link>
-      ),
-    },
-    {
       key: 'createdAt',
       header: t('manage.table.createdAt'),
       sortable: true,
@@ -157,8 +161,9 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
     <ManageHeader
       count={selectedKeys.size}
       loading={loading}
-      selectedAction={<Button color="white" size="s" name={t('manage.channel.unarchive')} loading={loading} onClick={handleUnarchive} />}
-      onDelete={handleDeleteSubmit}
+      selectedAction={hasArchived && <Button color="white" size="s" name={t('manage.channel.unarchive')} loading={loading} onClick={handleUnarchive} />}
+      deleteName={t('manage.channel.archive')}
+      onDelete={hasPublic ? handleDeleteSubmit : undefined}
     >
       <Button color="green" size="s" name={t('manage.button.new')} onClick={handleCreate} />
     </ManageHeader>
@@ -166,7 +171,7 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
 
   return (
     <Main title="Channel" type="table" isFooter={false} button={button}>
-      <ManageTable table={{ datas: rows, columns, rowKey: (r) => r.channel.ulid }} selection={{ keys: selectedKeys, onChange: setSelectedKeys }} />
+      <ManageTable table={{ datas: rows, columns, rowKey: (r) => r.channel.ulid }} selection={{ keys: selectedKeys, canSelect: (r) => !r.channel.isDefault, onChange: setSelectedKeys }} />
     </Main>
   )
 }
