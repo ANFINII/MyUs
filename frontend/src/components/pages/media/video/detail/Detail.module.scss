@@ -23,6 +23,12 @@
 
 @media screen and (max-width: 760px) {
   .media_detail_video {
+    margin: -12px -12px 0;
+
+    .contents {
+      width: 100%;
+    }
+
     &.theater {
       margin: -12px -12px 0;
     }
