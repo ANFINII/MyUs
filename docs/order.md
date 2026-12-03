@@ -2,59 +2,24 @@
 
 [目次](index.html)
 
-並び順には意味があるので、名前の a〜z の順にしない。項目や定義を足すときも末尾に足さず、決まりの位置に入れる。
-
-## 時間の流れがあるもの
-
-文言のキー・エラー・関数・docs の箇条など、時間の流れがあるものは起きる順に並べる。
-
-```json
-// よい例
-"publishedAtPast": "公開日時は今日より前の日付にできません",
-"publishedAtAfterPeriod": "公開日時は期間の終わりより前にしてください",
-"publishedAtPassed": "公開日時を過ぎたので、公開日時は変えられません"
-
-// だめな例
-"publishedAtPassed": "公開日時を過ぎたので、公開日時は変えられません",
-"publishedAtPast": "公開日時は今日より前の日付にできません"
-```
+- 名前の a〜z の順にしない。項目や定義を足すときも末尾に足さず、決まりの位置に入れる
+- 文言のキー・エラー・関数・docs の箇条など、時間の流れがあるものは起きる順に並べる
+- 同じ型・同じ意味のものは近くにまとめる
 
 ## エラーの文言
 
-`common.json` の `error` は、まとまりごとに並べる。まとまりの順は、共通の `forbidden`・`createFailed` などを先頭にし、そのあとは [ubiquitous.md](ubiquitous.md) の章の順にする。ユーザー → 作品とメディア → まとめる → つながる → 数 → お金 → 広告。まとまりの中は起きる順にし、見つからない → プラン → 入力 → 状態 → 失敗 の流れにする。新しいキーは、そのまとまりの中の起きる順の位置に入れる。ほかのまとまりの途中に入れない。
-
-```json
-// よい例
-"seriesNotFound": "シリーズが見つかりません",
-"seriesPlanRequired": "シリーズは有料プランで作成できます",
-"playlistNotFound": "プレイリストが見つかりません",
-"playlistLimit": "Free プランで作成できるプレイリストは3つまでです",
-
-// だめな例
-"membershipPlanRequired": "メンバーシップは Premium 以上のプランで開けます",
-"analyticsPlanRequired": "アナリティクスは Premium 以上のプランで使えます",
-"membershipHasMembers": "一度でも加入した人がいたメンバーシップは閉じられません",
-```
-
-## 同じ形は近くに
-
-同じ型・同じ意味のものは近くにまとめる。
-
-```typescript
-// よい例
-const [isUploading, setIsUploading] = useState<boolean>(false)
-const [isModal, setIsModal] = useState<boolean>(false)
-const [percent, setPercent] = useState<number>(0)
-
-// だめな例
-const [isUploading, setIsUploading] = useState<boolean>(false)
-const [percent, setPercent] = useState<number>(0)
-const [isModal, setIsModal] = useState<boolean>(false)
-```
+- `common.json` の `error` は、まとまりごとに並べる
+- まとまりの順：共通の `forbidden`・`createFailed` など → [ubiquitous.md](ubiquitous.md) の章の順。ユーザー → 作品とメディア → まとめる → つながる → 数 → お金 → 広告
+- まとまりの中は起きる順。見つからない → プラン → 入力 → 状態 → 失敗
+- 新しいキーは、そのまとまりの中の起きる順の位置に入れる。ほかのまとまりの途中に入れない
 
 ## 型の項目
 
-Data・DTO・In・Out・FE の型の項目は、次の順に並べる。対応するモデルがある型は、モデルの列の並びを一番の基準にし、モデルと同じ並びにする。作るときの引数と、`const { title, content } = data` のように取り出すときも、元の型の定義の順にする。関数の引数もこの順にする。ただし、絞り込みに使う ID のリストは ID の後ろに置く: `get_videos(id, owner_id, channel_id, user_id, media_ids, search, sort, limit, offset)`。FE のコンポーネントの Props は対象外。FE の `api/schema` の型は、BE の同じ名前の In・Out と同じ並びにし、画面から送るファイル `image?: File` などは一番下に置く。
+- 対象：Data・DTO・In・Out・FE の型の項目、作るときの引数、`const { title, content } = data` の取り出し、関数の引数。FE のコンポーネントの Props は対象外
+- 対応するモデルがある型は、モデルの列の並びを一番の基準にする
+- 関数の引数で絞り込みに使う ID のリストは、ID の後ろに置く: `get_videos(id, owner_id, channel_id, user_id, media_ids, search, sort, limit, offset)`
+- FE の `api/schema` の型は、BE の同じ名前の In・Out と同じ並びにし、画面から送るファイル `image?: File` などは一番下に置く
+- それ以外は次の順にする
 
 1. ID: `id` → `ulid` → つながりの ID。`author_id`・`parent_id`・`object_id` など。種類と ID の組は離さず、種類を ID のすぐ前に置く: `object_type`・`object_id`、`aggregate_type`・`aggregate_id`、`type`・`type_id`、`type`・`object_id`、`type_name`・`object_ulid`。空になりうる ID（空文字の `parent_ulid` など）は、API の入力の型（In と、それを受ける DTO）でだけ、空にならない ID の後ろに置く。Data はモデルと同じく外部キーの位置に置く。作品を指す `media_type`・`ulid` も組にする。シリーズの `media_type` のように、入れる作品の種類を表すものは組にしない
 2. 値: 意味の近いものを並べる。区分・数・本文・金額などで、`MoneyData` も値として扱う
@@ -64,7 +29,6 @@ Data・DTO・In・Out・FE の型の項目は、次の順に並べる。対応�
 6. `None` になりうるオブジェクト
 
 ```python
-# よい例
 class ChatData:
     id: int
     ulid: str
@@ -91,15 +55,6 @@ class CommentData:
     deleted_at: datetime | None
     created_at: datetime
     updated_at: datetime
-
-# だめな例
-class ChatData:
-    id: int
-    ulid: str
-    channel: ChannelData
-    created_at: datetime
-    title: str
-    view_count: int
 ```
 
 ## モデルの列
@@ -116,7 +71,6 @@ ID → 関係 → 値 → 数 → ManyToMany → 状態 → 日時 → `created_
 - 日時の中は、日付 → `None` になりうる日付の順にする: `published_at`・`ends_on`
 
 ```python
-# よい例
 class PaymentEvent(models.Model):
     id           = models.BigAutoField(primary_key=True)
     provider     = models.CharField(max_length=20, choices=PROVIDER_CHOICES)
@@ -126,18 +80,6 @@ class PaymentEvent(models.Model):
     attempts     = models.PositiveIntegerField(default=0)
     occurred_at  = models.DateTimeField()
     processed_at = models.DateTimeField(default=DATETIME_MIN)
-    created_at   = models.DateTimeField(auto_now_add=True)
-
-# だめな例
-class PaymentEvent(models.Model):
-    id           = models.BigAutoField(primary_key=True)
-    provider     = models.CharField(max_length=20, choices=PROVIDER_CHOICES)
-    event_id     = models.CharField(max_length=255)
-    payload      = models.TextField(blank=True)
-    occurred_at  = models.DateTimeField()
-    processed_at = models.DateTimeField(default=DATETIME_MIN)
-    attempts     = models.PositiveIntegerField(default=0)
-    last_error   = models.TextField(blank=True)
     created_at   = models.DateTimeField(auto_now_add=True)
 ```
 
@@ -148,6 +90,10 @@ class PaymentEvent(models.Model):
 - 定義: 汎用のもの → 一覧 → 詳細。`lib/query/options.ts` などでは `user` を先頭に置く
 - 変換の関数: `convert` 系 → `marshal` 系 → それ以外
 - Interface と Repository のメソッド: `get_ids` → `bulk_get` → `bulk_save` → `bulk_delete` → 判定の `is_liked` など → `count` → 加算の `save_view_count` など
-- API の class のメソッド: `create` → `list_me` → `get_me` → `list` → `get` → `update` → `delete` → その API だけの操作。無いものは飛ばす。そのリソースのメインの操作を先にし、`create_view`・`create_watch` のような閲覧や視聴の記録を作る補助の操作は、その API だけの操作として後ろに置く。アナリティクスは `get` → `get_media` → `create_watch`。その API だけの操作は、流れのあるものを起きる順の `create_upload` → `create_upload_part` にし、下のリソースを同じ順の `get_hires` → `update_hires` → `delete_hires` にする。パスが `/upload`・`/global`・`/subscribe` のように固定の語で始まる操作も、基本のメソッドの後ろに置く。動画は `create` → `list_me` → `get_me` → `list` → `get` → `update` → `delete` → `create_upload` → `create_upload_part`、チャンネルは `create` → `list` → `update` → `save_subscribe` → `list_subscribe`、広告は `create` → `list_me` → `list_personal` → `list_global` → `get` → `update` → `delete` → `create_view`
+- API の class のメソッド: `create` → `list_me` → `get_me` → `list` → `get` → `update` → `delete` → その API だけの操作。無いものは飛ばす
+  - 閲覧や視聴の記録を作る補助の `create_view`・`create_watch` は、その API だけの操作として後ろに置く。アナリティクスは `get` → `get_media` → `create_watch`
+  - その API だけの操作は、流れのあるものを起きる順 `create_upload` → `create_upload_part`、下のリソースを `get_hires` → `update_hires` → `delete_hires` にする
+  - パスが `/upload`・`/global`・`/subscribe` のように固定の語で始まる操作も、基本のメソッドの後ろに置く
+  - 例: 動画は `create` → `list_me` → `get_me` → `list` → `get` → `update` → `delete` → `create_upload` → `create_upload_part`、チャンネルは `create` → `list` → `update` → `save_subscribe` → `list_subscribe`、広告は `create` → `list_me` → `list_personal` → `list_global` → `get` → `update` → `delete` → `create_view`
 - import: [backend.md](backend.md) の「インポート」と [frontend.md](frontend.md) の「インポート順序」に従う
 - FE の hooks と useState: [frontend.md](frontend.md) の「hooks の並び」「hooks の前後の変数」「useState」に従う
