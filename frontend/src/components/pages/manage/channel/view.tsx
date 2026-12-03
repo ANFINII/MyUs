@@ -100,6 +100,15 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
       cell: (r) => r.channel.description,
     },
     {
+      key: 'membership',
+      header: t('setting.mypage.membership'),
+      className: style.normal,
+      cell: (r) => {
+        const price = r.membership?.price
+        return price ? t('setting.mypage.membershipPrice', { price: formatPrice(price.amount, price.currency, i18n.language) }) : t('setting.mypage.membershipNone')
+      },
+    },
+    {
       key: 'subscriberCount',
       header: t('manage.channel.subscribers'),
       align: 'right',
@@ -108,15 +117,6 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
       className: style.normal,
       cellClass: style.number,
       cell: (r) => r.channel.subscriberCount,
-    },
-    {
-      key: 'membership',
-      header: t('setting.mypage.membership'),
-      className: style.normal,
-      cell: (r) => {
-        const price = r.membership?.price
-        return price ? t('setting.mypage.membershipPrice', { price: formatPrice(price.amount, price.currency, i18n.language) }) : t('setting.mypage.membershipNone')
-      },
     },
     {
       key: 'detail',
