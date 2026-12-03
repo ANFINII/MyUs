@@ -123,11 +123,18 @@ button.btn { color: var(--ink); font: inherit; font-size: 13px; cursor: pointer;
   .pop { left: 0; right: 0; top: 100%; min-width: 0; margin-top: 8px; }
 }
 .doc { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 32px; margin-top: 16px; }
-.toc { position: sticky; top: 72px; align-self: start; max-height: calc(100vh - 96px); overflow-y: auto; font-size: 13px; }
-.toc b { display: block; margin-bottom: 8px; font-size: 12px; color: var(--muted); }
-.toc a { display: block; padding: 4px 8px; border-left: 2px solid var(--line); color: var(--muted); line-height: 1.5; text-decoration: none; }
-.toc a.sub { padding-left: 20px; font-size: 12px; }
-.toc a:hover { border-color: var(--teal); color: var(--ink); }
+.toc { position: sticky; top: 72px; align-self: start; display: flex; flex-direction: column; max-height: calc(100vh - 96px); padding-bottom: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font-size: 13px; overflow: hidden; }
+.toc:empty { display: none; }
+.toc .t { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px 8px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.toc .t span { font-family: var(--mono); font-size: 11px; font-weight: 400; }
+.toc .progress { flex: none; height: 3px; margin: 0 16px 8px; border-radius: 2px; background: var(--panel2); }
+.toc .progress i { display: block; width: 0; height: 100%; border-radius: 2px; background: var(--accent, var(--blue)); transition: width .2s; }
+.toc .list { position: relative; padding: 0 8px; overflow-y: auto; }
+.toc a { position: relative; display: block; padding: 6px 10px 6px 14px; border-radius: 6px; color: var(--muted); line-height: 1.4; text-decoration: none; }
+.toc a.sub { padding-left: 26px; font-size: 12px; }
+.toc a:hover { background: var(--panel2); color: var(--ink); }
+.toc a.on { background: var(--panel2); color: var(--ink); font-weight: 600; }
+.toc a.on::before { content: ""; position: absolute; top: 6px; bottom: 6px; left: 4px; width: 3px; border-radius: 2px; background: var(--accent, var(--blue)); }
 
 .md { min-width: 0; padding: 32px 40px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); font-size: 15px; line-height: 1.85; }
 .page { display: block; width: 100%; height: calc(100vh - 112px); margin-top: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
@@ -484,8 +491,8 @@ const index = document.querySelector(".wrap");
 const viewer = document.getElementById("viewer");
 const mdEl = document.getElementById("md");
 const tocEl = document.getElementById("toc");
+let tocHeads = [];
 let openapi = null;
-const headEl = document.getElementById("head");
 const docEl = document.querySelector(".doc");
 let pageEl = document.getElementById("page");
 const here = new URL("./", location.href).href;
@@ -658,7 +665,7 @@ function openViewer(key, label, isDoc) {
   current = key;
   let title = label;
   let cat = "";
-  headEl.style.removeProperty("--accent");
+  viewer.style.removeProperty("--accent");
   for (const d of menus) {
     let has = false;
     for (const a of d.querySelectorAll("a")) {
@@ -669,7 +676,7 @@ function openViewer(key, label, isDoc) {
       has = true;
       title = a.firstElementChild.textContent;
       cat = d.querySelector(".long").textContent;
-      headEl.style.setProperty("--accent", d.style.getPropertyValue("--accent"));
+      viewer.style.setProperty("--accent", d.style.getPropertyValue("--accent"));
     }
     d.classList.toggle("has", has);
     d.open = false;
@@ -693,6 +700,7 @@ function showPage(page) {
 async function render(path) {
   openViewer(path, path, true);
   tocEl.replaceChildren();
+  tocHeads = [];
   mdEl.replaceChildren();
 
   const file = await source.read(path);
@@ -720,18 +728,25 @@ async function render(path) {
     h.id = n === 0 ? s : `${s}-${n}`;
   }
 
-  const heads = mdEl.querySelectorAll("h2, h3");
-  if (heads.length > 0) {
-    const b = document.createElement("b");
-    b.textContent = "見出し";
-    tocEl.append(b);
-  }
-  for (const h of heads) {
-    const a = document.createElement("a");
-    a.href = hashOf(path, h.id);
-    a.textContent = h.textContent;
-    if (h.tagName === "H3") a.className = "sub";
-    tocEl.append(a);
+  tocHeads = [...mdEl.querySelectorAll("h2, h3")];
+  if (tocHeads.length > 0) {
+    const t = document.createElement("div");
+    t.className = "t";
+    t.append("見出し", document.createElement("span"));
+    const progress = document.createElement("div");
+    progress.className = "progress";
+    progress.append(document.createElement("i"));
+    const list = document.createElement("div");
+    list.className = "list";
+    for (const h of tocHeads) {
+      const a = document.createElement("a");
+      a.href = hashOf(path, h.id);
+      a.textContent = h.textContent;
+      if (h.tagName === "H3") a.className = "sub";
+      list.append(a);
+    }
+    tocEl.append(t, progress, list);
+    spy();
   }
 
   const root = new URL(source.base === "docs/" ? "../" : "./", location.href);
@@ -971,6 +986,23 @@ function apiBlocks() {
   }
 }
 
+function spy() {
+  if (tocHeads.length === 0 || docEl.classList.contains("hidden")) return;
+  let i = 0;
+  for (const [n, h] of tocHeads.entries()) {
+    if (h.getBoundingClientRect().top > 160) break;
+    i = n;
+  }
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) i = tocHeads.length - 1;
+  const links = tocEl.querySelectorAll(".list a");
+  for (const [n, a] of links.entries()) a.classList.toggle("on", n === i);
+  tocEl.querySelector(".t span").textContent = `${i + 1} / ${tocHeads.length}`;
+  tocEl.querySelector(".progress i").style.width = `${((i + 1) / tocHeads.length) * 100}%`;
+  const list = tocEl.querySelector(".list");
+  const a = links[i];
+  if (a.offsetTop < list.scrollTop || a.offsetTop + a.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = a.offsetTop - list.clientHeight / 2;
+}
+
 function jump(at) {
   const el = at ? mdEl.querySelector(`[id="${CSS.escape(at)}"]`) : null;
   if (el) el.scrollIntoView();
@@ -1033,6 +1065,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 addEventListener("hashchange", route);
+addEventListener("scroll", () => requestAnimationFrame(spy), { passive: true });
 document.getElementById("back").addEventListener("click", () => {
   location.hash = "";
 });
