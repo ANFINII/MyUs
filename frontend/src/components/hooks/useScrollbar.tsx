@@ -1,9 +1,9 @@
 import { useEffect } from 'react'
 
-const SCROLLBAR_HIDE_MS = 1000
+const SCROLLBAR_HIDE_MS = 2000
 const SCROLLBAR_ATTR = 'data-scrollbar'
 const THUMB_CLASS = 'scrollbar_thumb'
-const THUMB_WIDTH = 10
+const THUMB_WIDTH = 14
 const THUMB_MIN_HEIGHT = 32
 
 export function useScrollbar(): void {
@@ -11,6 +11,7 @@ export function useScrollbar(): void {
     const timers = new WeakMap<Element, number>()
     const thumbs = new WeakMap<Element, HTMLDivElement>()
     const dragging = new WeakSet<Element>()
+    let frame = 0
 
     const createThumb = (element: Element) => {
       const thumb = document.createElement('div')
@@ -75,15 +76,43 @@ export function useScrollbar(): void {
       timers.set(element, window.setTimeout(() => hideThumb(element), SCROLLBAR_HIDE_MS))
     }
 
-    const handleScroll = (e: Event) => {
-      if (!(e.target instanceof Element)) return
-      const element = e.target
+    const showThumb = (element: Element) => {
       element.setAttribute(SCROLLBAR_ATTR, '')
       moveThumb(element)
       scheduleHide(element)
     }
 
+    const findScrollable = (target: EventTarget | null) => {
+      let element = target instanceof Element ? target : null
+      while (element) {
+        if (element.scrollHeight > element.clientHeight && /auto|scroll/.test(getComputedStyle(element).overflowY)) return element
+        element = element.parentElement
+      }
+      return null
+    }
+
+    const handleScroll = (e: Event) => {
+      if (!(e.target instanceof Element)) return
+      showThumb(e.target)
+    }
+
+    const handlePointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || frame) return
+      frame = window.requestAnimationFrame(() => {
+        frame = 0
+        const element = findScrollable(e.target)
+        if (!element) return
+        const rect = element.getBoundingClientRect()
+        if (e.clientX >= rect.right - THUMB_WIDTH) showThumb(element)
+      })
+    }
+
     document.addEventListener('scroll', handleScroll, true)
-    return () => document.removeEventListener('scroll', handleScroll, true)
+    document.addEventListener('pointermove', handlePointerMove, { passive: true })
+    return () => {
+      document.removeEventListener('scroll', handleScroll, true)
+      document.removeEventListener('pointermove', handlePointerMove)
+      window.cancelAnimationFrame(frame)
+    }
   }, [])
 }
