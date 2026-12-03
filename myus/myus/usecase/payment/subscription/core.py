@@ -1,13 +1,13 @@
 from datetime import datetime, timezone
 from myus.domain.payment.customer.interface import PaymentCustomerInterface
-from myus.domain.payment.plan import PLAN_MAP, get_plan, PLANS
+from myus.domain.payment.plan import get_plan, PLANS
 from myus.domain.payment.provider.data import CancelResult, CheckoutData, CheckoutFailedData, CheckoutResult, CustomerData, MarketplaceData, PaymentMethodSessionResult, PlanChangeFailedData, PlanChangeResult, PlanChangeSuccessData, PriceCreateFailedData, RedirectUrlsData, RevokeResult, RevokeSuccessData
 from myus.domain.payment.subscription.data import SubscriptionData
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import CommandError, FatalError, FindError, NotFoundError, Result, ValidationError, InputError
-from myus.utils.enum.payment import SubscriptionStatus, PaymentType
+from myus.utils.enum.payment import ProductType, SubscriptionStatus, PaymentType
 from myus.utils.enum.user import PlanName
 from myus.utils.functions.map import price_create_checkout_error, price_create_plan_change_error
 from myus.utils.functions.transaction import atomic_result
@@ -41,7 +41,7 @@ def create_checkout(user_id: int, plan_name: str, locale: Locale) -> Result[Chec
         return Result.err(ValidationError("error.planNotAvailable"))
 
     subscription_repo = injector.get(SubscriptionInterface)
-    subscription_ids_ret = subscription_repo.get_ids(SubscriptionFilterOption(customer_user_id=user_id, product_codes=list(PLAN_MAP)), SubscriptionSortOption(), SubscriptionPageOption())
+    subscription_ids_ret = subscription_repo.get_ids(SubscriptionFilterOption(customer_user_id=user_id, product_type=ProductType.PLAN), SubscriptionSortOption(), SubscriptionPageOption())
     if subscription_ids_ret.is_err:
         return Result.err(subscription_ids_ret.err_value)
 
@@ -101,7 +101,7 @@ def create_checkout(user_id: int, plan_name: str, locale: Locale) -> Result[Chec
 @Result.shield_exception()
 def get_subscription(user_id: int) -> Result[SubscriptionData | None, FatalError]:
     repo = injector.get(SubscriptionInterface)
-    ids_ret = repo.get_ids(SubscriptionFilterOption(customer_user_id=user_id, product_codes=list(PLAN_MAP)), SubscriptionSortOption(is_asc=False), SubscriptionPageOption())
+    ids_ret = repo.get_ids(SubscriptionFilterOption(customer_user_id=user_id, product_type=ProductType.PLAN), SubscriptionSortOption(is_asc=False), SubscriptionPageOption())
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -205,14 +205,6 @@ def change_plan(user_id: int, plan_name: str) -> Result[PlanChangeResult, InputE
     if obj is None:
         return Result.err(NotFoundError("error.subscriptionNotFound"))
 
-    if obj.product_code == plan.name:
-        return Result.err(ValidationError("error.planChangeSame"))
-
-    customer_repo = injector.get(PaymentCustomerInterface)
-    customers_ret = customer_repo.bulk_get([obj.payment_customer_id])
-    if customers_ret.is_err:
-        return Result.err(customers_ret.err_value)
-
     product_ret = get_plan_product_data(plan.name)
     if product_ret.is_err:
         return Result.err(product_ret.err_value)
@@ -221,6 +213,20 @@ def change_plan(user_id: int, plan_name: str) -> Result[PlanChangeResult, InputE
     if product is None:
         log.error("plan product not found", plan=plan_name)
         return Result.err(NotFoundError("error.planNotFound"))
+
+    subscription_repo = injector.get(SubscriptionInterface)
+    same_ids_ret = subscription_repo.get_ids(SubscriptionFilterOption(external_id=obj.external_id, product_ids=[product.id]), SubscriptionSortOption(), SubscriptionPageOption(limit=1))
+    if same_ids_ret.is_err:
+        return Result.err(same_ids_ret.err_value)
+
+    same_ids = same_ids_ret.ok_value
+    if len(same_ids) > 0:
+        return Result.err(ValidationError("error.planChangeSame"))
+
+    customer_repo = injector.get(PaymentCustomerInterface)
+    customers_ret = customer_repo.bulk_get([obj.payment_customer_id])
+    if customers_ret.is_err:
+        return Result.err(customers_ret.err_value)
 
     customers = customers_ret.ok_value
     price_external_ret = get_price_external_id_data(customers[0].provider, product, plan.name)

@@ -235,8 +235,6 @@ def test_membership_subscription_does_not_change_plan(make_user: Callable[[str],
     assert plan.plan == PlanName.FREE
     assert not plan.is_paid
     subscription = Subscription.objects.get(external_id="sub_m1")
-    assert subscription.product_code == product.ulid
-    assert subscription.seller_id == seller.ulid
     assert subscription.price_id == Price.objects.get(product=product).id
 
 
