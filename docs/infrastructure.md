@@ -53,7 +53,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 | ネットワーク | **VPC**・**NAT インスタンス**・**S3 の Gateway エンドポイント** | EC2 は外から入る経路のない `app` サブネットに置き、パブリック IP を持たない。外への通信（Stripe API・SES の SMTP・ECR・SSM・CloudWatch・Docker Hub・dnf・GitHub）は、パブリックサブネットの NAT インスタンス（fck-nat の AMI・t4g.nano）を通る。NAT Gateway は月 $45 以上かかるので使わない。S3 への通信と ECR のイメージの層は、無料の Gateway エンドポイントで NAT を通らずに S3 に行く。NAT インスタンスは 1 台なので、止まると EC2 から外に出られなくなる（API は CloudFront から届くので受け付けは続く）。RDS は外への経路のない `datastore` サブネットに置く |
 | API・WebSocket | **EC2 t4g.small**（ARM・2vCPU・2GB） | `compute/deploy/compose.yml` で動かす。`backend`（uvicorn。HTTP と WS）・`worker`（決済のイベントの反映）・`encoder`（動画の HLS 変換・オーディオの MP3 変換）・`redis` の 4 コンテナが常に動く。有料チャットの期限の通知 `notifier` は常には動かさず、タイマーが1日2回起動する |
 | キャッシュ・Channel Layer | EC2 上の **Redis コンテナ** | フェーズ 1 では ElastiCache を使わずにコストを抑える |
-| DB | **RDS for MySQL db.t4g.micro**。シングル AZ・gp3 20GB | 容量は 50GB まで自動で増える。自動バックアップの 7 日とパッチ適用を任せる。パスワードは Terraform の ephemeral な `random_password` で作り、RDS の `password_wo` と SSM の `/myus/prod/MYSQL_PASSWORD` の `value_wo` に同じ値を入れる。state には残らない |
+| DB | **RDS for MySQL db.t4g.micro**。シングル AZ・gp3 20GB | 容量は 50GB まで自動で増える。自動バックアップの 7 日とパッチ適用を任せる。長く残すバックアップは AWS Backup で取る。下の「DB のバックアップと戻し方」を見る。パスワードは Terraform の ephemeral な `random_password` で作り、RDS の `password_wo` と SSM の `/myus/prod/MYSQL_PASSWORD` の `value_wo` に同じ値を入れる。state には残らない |
 | メディア保存 | **S3** | `django-storages[s3]` の `S3Storage`（`config/settings/prod.py` の `STORAGES`）。バケットは非公開にし、EC2 のロールで書く。動画は、API がマルチパートのアップロードを始めて署名付き URL を渡し、ブラウザから S3 に分けて直接上げる。API の CloudFront の待ち時間と、1回で送れる 5GB の上限を超えるため。公開のメディアのバケットには `myus.media`・`www.myus.media` からの PUT を許す CORS を付ける。途中でやめた分割は7日で消える。EC2 のロールには、取り消すための `s3:AbortMultipartUpload` も許す |
 | メディア配信 | **CloudFront**（OAC） | HLS（`.m3u8`・`.ts`）と画像を配信する。有料のものは配信しないバケットに置き、署名付き URL で渡す。動画のプレーヤーは HLS をスクリプトで読むので、`myus.media`・`www.myus.media` からの読み込みに `Access-Control-Allow-Origin` を返す。要求のヘッダーはすべて許す。管理ポリシーの `Managed-SimpleCORS` は、Chrome が付ける `priority` などのヘッダーがあると返さないので使わない |
 | メール | **SES** | SMTP の設定のまま、接続先を SES の SMTP（`email-smtp.ap-northeast-1.amazonaws.com`）にしている。`django-ses` は使わない。今はサンドボックスで、一般の宛先に送るには本番利用の申請が要る。SPF・DKIM・DMARC・MAIL FROM は `mail` のスタックが Route 53 に作る。SES は送るだけなので、`myus.media` に届くメールは転送サービスの ImprovMX で運営用の Gmail に転送する（MX も `mail` のスタックが作る） |
@@ -192,6 +192,35 @@ infra/
 - スタックは `infra/aws/prod/stacks.txt` の順に plan・apply する。ほかのスタックの outputs を読むスタックは、読まれる側より後に書く。スタックを足したら `stacks.txt` にも足す。足し忘れは `check` で止まる
 - コンソールでの手作業による変更は禁止する。`infra.yml` が毎週月曜 9:00 JST に main で全スタックの `plan` を流し、コードと AWS に差分があればジョブを失敗させる。GitHub の失敗の通知で気づく。plan のロール `github-actions-terraform-plan` は、そのために main からも使えるようにしている
 
+### DB のバックアップと戻し方
+
+決済の記録は、法人税法・所得税法の帳簿の保存と電子帳簿保存法のために7年残す。選んだ日の状態に簡単に戻せるようにする。
+
+| 仕組み | 残す期間 | 用途 |
+|---|---|---|
+| RDS の自動バックアップ | 7日 | 7日の中の好きな時刻に戻す（ポイントインタイムリカバリ） |
+| AWS Backup の日ごと（`prod/products/myus/database` の `backup.tf`） | 35日 | 毎日 5:00 JST の状態に戻す |
+| AWS Backup の月ごと | 7年 | 毎月1日 5:00 JST の状態に戻す。法律の保存の期間 |
+| 手動のスナップショット | 確かめたら消す | 本番に SQL を流す前に取り、失敗したらその直前に戻す |
+
+- 料金は保存した量だけかかる。スナップショットは前との差分だけ増える。AWS Backup のコールドストレージは RDS には使えない
+- 決済の記録はこのバックアップとは別に、`payment_event`・`es_event` を消さずに残す。契約・取引・帳簿のテーブルは、`reproject`・`replay_payment_events` でイベントから作り直せる
+
+本番に SQL を流す前のスナップショット：
+
+```bash
+aws rds create-db-snapshot --profile myus-prod --db-instance-identifier myus-prod --db-snapshot-identifier myus-prod-before-<PR番号>
+aws rds wait db-snapshot-available --profile myus-prod --db-snapshot-identifier myus-prod-before-<PR番号>
+```
+
+戻し方：スナップショットや AWS Backup の復旧ポイントから、別の名前の DB を作る。データを確かめてから、アプリの接続先を替えるか、必要な行だけ写す。今の DB は上書きしない。
+
+```bash
+aws rds restore-db-instance-from-db-snapshot --profile myus-prod --db-instance-identifier myus-prod-restore --db-snapshot-identifier <スナップショットの名前> --db-subnet-group-name myus-prod
+```
+
+確かめたら、手動のスナップショットと戻すために作った DB は消す。
+
 ### コード化しないもの（手作業）
 
 | 項目 | 対応 |
@@ -204,7 +233,7 @@ infra/
 | SES の本番利用申請・サービスクォータの引き上げ | AWS に申請する |
 | Slack のワークスペースの認可 | AWS のコンソールの Amazon Q Developer in chat applications で、Slack のワークスペースを一度だけ認可する。チャンネルとのつなぎ方は `prod/common/chatbot` で管理する |
 | ドメインの購入 | 手作業で行う（DNS レコードはコードで管理する） |
-| DB・S3 のデータ | バックアップで守る（RDS の自動バックアップ、S3 のバージョニング） |
+| DB・S3 のデータ | バックアップで守る（RDS の自動バックアップと AWS Backup、S3 のバージョニング） |
 
 ---
 
