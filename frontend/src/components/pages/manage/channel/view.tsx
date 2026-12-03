@@ -125,7 +125,7 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
       className: style.narrow,
       cellClass: style.detail,
       cell: (r) => (
-        <Link href={`/userpage/${r.channel.owner.ulid}`} className={style.detail_link}>
+        <Link href={`/userpage/${r.channel.owner.ulid}?channel=${r.channel.ulid}`} className={style.detail_link}>
           <IconArrow size="16" type="external" />
         </Link>
       ),
