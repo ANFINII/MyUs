@@ -9,15 +9,6 @@
 - すべての関数・メソッドに型ヒントを付ける
 - 変数は、型が暗黙に分かるなら注釈しない。外すと型チェックが通らないときだけ書く
 
-```python
-# よい例
-ids = ids_ret.ok_value
-q_list: list[Q] = []
-
-# だめな例
-ids: list[int] = ids_ret.ok_value
-```
-
 ## 命名規則
 
 | 対象 | 規則 | 例 |
@@ -70,17 +61,6 @@ ids: list[int] = ids_ret.ok_value
 - 一覧の検索の条件は、引数に並べず `common/schema.py` の `SearchIn` を `Query[SearchIn]` で受ける: `def list(request: HttpRequest, input: Query[SearchIn])`
 - ほかにもクエリが2つ以上あるときは、`XxxIn` を作って `Query[XxxIn]` で受ける: `AnalyticsIn`・`AdvertisePriceIn`
 
-```python
-# よい例
-def update_notification(request: HttpRequest, input: NotificationIn): ...  # PUT
-def save_like_media(request: HttpRequest, input: LikeMediaIn): ...  # POST
-
-# だめな例
-def post_notification_confirmed(request: HttpRequest, input: NotificationIn): ...
-def toggle_like_media(request: HttpRequest, input: LikeMediaIn): ...
-def get_followers(request: HttpRequest): ...  # 一覧なのに get
-```
-
 ## インポート
 
 - ファイルの先頭で行う。ローカルインポートと `TYPE_CHECKING` は使わない
@@ -103,6 +83,7 @@ def get_followers(request: HttpRequest): ...  # 一覧なのに get
 ## 条件判定
 
 - 空チェック: `len(items) == 0`。truthy 判定は使わない
+- リスト内包表記は単純な変換だけ。複雑なら for 文
 - None 判定: `is None` / `is not None`
 - ブール値: 直接評価する。`if enabled:`
 - 存在チェック: `in` 演算子
@@ -118,10 +99,6 @@ def get_followers(request: HttpRequest): ...  # 一覧なのに get
 
 - f-string を使う。`.format()` や `%` は使わない
 - ログでは f-string を使わず、キーワード引数で渡す。「ロギング」を見る
-
-## リスト内包表記
-
-- シンプルな変換のみ使用、複雑なら for 文
 
 ## enum変換
 
@@ -235,13 +212,6 @@ domain の決まりは下の「ドメイン」にある。
   - 閲覧数・件数などのカウンタは入れない。カウンタは `save_view_count` の `F("view_count") + 1` や `save_subscriber_count` のような専用のメソッドで、その項目だけを `QuerySet.update()` で書く
   - `updated_at` の `auto_now=True` の列は入れる
 - ID を事前に採番しない。`ALTER TABLE ... AUTO_INCREMENT` を使わない
-
-```python
-models = [marshal_data(o) for o in objs]
-new_ids = get_save_new_ids(models, FOLLOW_FIELDS)
-
-return Result.ok(new_ids)
-```
 
 ### モデルの列を足すとき
 
@@ -429,19 +399,6 @@ NG ワードを含まない、同じものがまだない、のように DB を�
 
 `__post_init__` やファクトリで、Data を作るときに確かめない。`PositiveMoney` のように、正しくない値を型で表せなくする形も使わない。
 
-```python
-# よい例
-obj = replace(comic, free_pages=free_pages)
-
-# だめな例
-@dataclass(frozen=True, slots=True)
-class ComicData:
-    ...
-    def __post_init__(self) -> None:
-        if len(self.pages) == 0:
-            raise ValueError("error.pageRequired")
-```
-
 ### 集約
 
 Event Sourcing の集約は、`domain/<ドメイン>/<集約>/` に置く。どれも I/O を持たない関数にする。今は `domain/payment/subscription/`・`domain/payment/transaction/`・`domain/payment/payout/`・`domain/payment/ledger/` の4つ。
@@ -478,18 +435,8 @@ Event Sourcing の集約は、`domain/<ドメイン>/<集約>/` に置く。ど�
 - 置き場所: `adapter/inbound/<ドメイン>/schema.py`。router と同じディレクトリに置き、router の無い型は使う router の `schema.py` に入れる。adapter/inbound だけが使い、usecase からは import しない
 - schema から出力を作る関数は、返す型のドメインの `convert.py` に置く: `convert_author` は `user/convert.py`
 - サフィックス: 入力 `In`、出力 `Out`
-- 作成と更新で項目が違うときは `XxxCreateIn`・`XxxUpdateIn` に分ける: `VideoCreateIn`・`VideoUpdateIn`・`CommentCreateIn`・`CommentUpdateIn`。項目が同じか、片方しかないときは1つの `XxxIn` にする: `ChannelIn`・`MediaHashtagsIn`
+- 作成と更新で項目が違うときは、両方とも `XxxCreateIn`・`XxxUpdateIn` にする。作成だけ `XxxIn` にしない: `VideoCreateIn`・`VideoUpdateIn`・`CommentCreateIn`・`CommentUpdateIn`。項目が同じか、片方しかないときは1つの `XxxIn` にする: `ChannelIn`・`MediaHashtagsIn`
 - 語幹は DTO と同じにする: `VideoCreateIn` と `VideoCreateDTO`。片方しかなくても、DTO が `XxxCreateDTO` なら合わせる: `MessagePollCreateIn` と `MessagePollCreateDTO`
-
-```python
-# よい例
-class VideoCreateIn(BaseModel): ...
-class VideoUpdateIn(BaseModel): ...
-
-# だめな例: 作成だけ Create を付けない
-class VideoIn(BaseModel): ...
-class VideoUpdateIn(BaseModel): ...
-```
 
 ## エラーハンドリング（Result型）
 
@@ -510,20 +457,6 @@ class VideoUpdateIn(BaseModel): ...
 save_ret = atomic_result(lambda: save_follow_data(follower, followee, follow, is_follow))
 if save_ret.is_err:
     return Result.err(save_ret.err_value)
-```
-
-```python
-@Result.shield_exception()
-def is_followed(follower_id: int, followee_id: int) -> Result[bool, FatalError]:
-    repo = injector.get(FollowInterface)
-    ids_ret = repo.get_ids(FollowFilterOption(follower_id=follower_id, followee_id=followee_id), FollowSortOption(), FollowPageOption())
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    ids = ids_ret.ok_value
-    if len(ids) == 0:
-        return Result.ok(False)
-    ...
 ```
 
 ### エラー型
@@ -555,12 +488,6 @@ def is_followed(follower_id: int, followee_id: int) -> Result[bool, FatalError]:
 | `HistoryError` | `HistoryCorruptedError \| FatalError` | 集約の履歴を読む |
 | `AppendError` | `ConflictError \| FatalError` | 集約にイベントを追記する |
 | `CommandError` | `ValidationError \| ConflictError \| HistoryCorruptedError \| FatalError` | コマンドを処理する（取得 → 判断 → 保存） |
-
-```python
-@Result.shield_exception()
-def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Result[MediaCreateDTO, WriteError]:
-    ...
-```
 
 ### adapter
 - エラーレスポンスは `myus/adapter/inbound/common/schema.py` の `ErrorOut` で返す。`type` と `message` を持ち、`type` は必須
@@ -594,12 +521,6 @@ if update_ret.is_err:
         case _:
             assert_never(update_ret.err_value)
 ```
-
-## パフォーマンス
-
-- `select_related()` / `prefetch_related()` で N+1 を避ける
-- 要る列だけを取るときは `only()` を使う
-- QuerySet は遅延評価されるので、評価するタイミングに気を付ける
 
 ## テスト
 
