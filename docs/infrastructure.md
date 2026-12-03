@@ -47,21 +47,117 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 | 用途 | サービス | 内容 |
 |---|---|---|
 | DNS | **Route 53** | `myus.media`・`www.myus.media` はフロント、`api.myus.media` は API、`media.myus.media` はメディア |
-| フロント配信 | **S3** + **CloudFront** の OAC | `prod/products/myus/frontend`。`myus.media`・`www.myus.media` で配信する。SPA なので、`/` と S3 に無いパスには `index.html` を返す |
-| API の入口 | **CloudFront** + **ACM** | TLS を終える。WebSocket にも対応している。月 $20 以上かかる ALB を使わずに HTTPS 化できる。オリジンは無料の CloudFront の **VPC オリジン**で、プライベートサブネットの EC2 に直接つなぐ。WebSocket も VPC オリジンを通る。EC2 の SG の 80 番は、CloudFront のマネージドプレフィックスリストからだけ許可する。EC2 に証明書を置かないので、CloudFront → EC2 は 80 番の HTTP になる。暗号化が要るようになったら ALB か EC2 側の TLS を足す |
-| オリジンの待ち時間 | **CloudFront** | オリジンの応答を待つのは120秒で、申請せずに上げられる上限に合わせた。この待ち時間にアップロードを送る時間は入らず、送り終えてから返事が来るまでだけを数える。動画は受け取ったあとに一時ファイルへの書き写しと S3 への保存をするので、上限の 5GB では約80秒かかる |
-| ネットワーク | **VPC**・**NAT インスタンス**・**S3 の Gateway エンドポイント** | EC2 は外から入る経路のない `app` サブネットに置き、パブリック IP を持たない。外への通信（Stripe API・SES の SMTP・ECR・SSM・CloudWatch・Docker Hub・dnf・GitHub）は、パブリックサブネットの NAT インスタンス（fck-nat の AMI・t4g.nano）を通る。NAT Gateway は月 $45 以上かかるので使わない。S3 への通信と ECR のイメージの層は、無料の Gateway エンドポイントで NAT を通らずに S3 に行く。NAT インスタンスは 1 台なので、止まると EC2 から外に出られなくなる（API は CloudFront から届くので受け付けは続く）。RDS は外への経路のない `datastore` サブネットに置く |
-| API・WebSocket | **EC2 t4g.small**（ARM・2vCPU・2GB） | `compute/deploy/compose.yml` で動かす。`backend`（uvicorn。HTTP と WS）・`worker`（決済のイベントの反映）・`encoder`（動画の HLS 変換・オーディオの MP3 変換）・`redis` の 4 コンテナが常に動く。有料チャットの期限の通知 `notifier` は常には動かさず、タイマーが1日2回起動する |
+| フロント配信 | **S3** + **CloudFront** の OAC | `prod/products/myus/frontend` |
+| API の入口 | **CloudFront** + **ACM** | TLS を終える |
+| オリジンの待ち時間 | **CloudFront** | オリジンの応答を待つのは120秒で、申請せずに上げられる上限に合わせた |
+| ネットワーク | **VPC**・**NAT インスタンス**・**S3 の Gateway エンドポイント** | EC2 は外から入る経路のない `app` サブネットに置き、パブリック IP を持たない |
+| API・WebSocket | **EC2 t4g.small**（ARM・2vCPU・2GB） | `compute/deploy/compose.yml` で動かす |
 | キャッシュ・Channel Layer | EC2 上の **Redis コンテナ** | フェーズ 1 では ElastiCache を使わずにコストを抑える |
-| DB | **RDS for MySQL db.t4g.micro**。シングル AZ・gp3 20GB | 容量は 50GB まで自動で増える。自動バックアップの 7 日とパッチ適用を任せる。長く残すバックアップは AWS Backup で取る。下の「DB のバックアップと戻し方」を見る。パスワードは Terraform の ephemeral な `random_password` で作り、RDS の `password_wo` と SSM の `/myus/prod/MYSQL_PASSWORD` の `value_wo` に同じ値を入れる。state には残らない |
-| メディア保存 | **S3** | `django-storages[s3]` の `S3Storage`（`config/settings/prod.py` の `STORAGES`）。バケットは非公開にし、EC2 のロールで書く。動画は、API がマルチパートのアップロードを始めて署名付き URL を渡し、ブラウザから S3 に分けて直接上げる。API の CloudFront の待ち時間と、1回で送れる 5GB の上限を超えるため。公開のメディアのバケットには `myus.media`・`www.myus.media` からの PUT を許す CORS を付ける。途中でやめた分割は7日で消える。EC2 のロールには、取り消すための `s3:AbortMultipartUpload` も許す |
-| メディア配信 | **CloudFront**（OAC） | HLS（`.m3u8`・`.ts`）と画像を配信する。有料のものは配信しないバケットに置き、署名付き URL で渡す。動画のプレーヤーは HLS をスクリプトで読むので、`myus.media`・`www.myus.media` からの読み込みに `Access-Control-Allow-Origin` を返す。要求のヘッダーはすべて許す。管理ポリシーの `Managed-SimpleCORS` は、Chrome が付ける `priority` などのヘッダーがあると返さないので使わない |
-| メール | **SES** | SMTP の設定のまま、接続先を SES の SMTP（`email-smtp.ap-northeast-1.amazonaws.com`）にしている。`django-ses` は使わない。今はサンドボックスで、一般の宛先に送るには本番利用の申請が要る。SPF・DKIM・DMARC・MAIL FROM は `mail` のスタックが Route 53 に作る。SES は送るだけなので、`myus.media` に届くメールは転送サービスの ImprovMX で運営用の Gmail に転送する（MX も `mail` のスタックが作る）。転送するのは `support@` だけで、転送されたメールは Gmail で迷惑メールに入りやすい |
-| シークレット | **SSM Parameter Store**（SecureString） | Stripe キー・JWT シークレットなど。EC2 の IAM ロールで読み取る。デプロイのときに `deploy.sh` が `/myus/prod/` を読んで `django.env` を作る |
-| デプロイ | **GitHub Actions** → **ECR** → EC2（SSM Run Command） | 認証は OIDC で行う（アクセスキーを使わない）。`.github/workflows/deploy.yml` が arm64 のイメージを buildx で作って ECR に push し、ライブラリの層は GitHub Actions のキャッシュで使い回す。SSM Run Command で `compute/deploy/` の `compose.yml`・`deploy.sh` を EC2 に送って実行し、`docker compose pull` と `up -d` で入れ替える。`deploy.sh` はあわせて systemd のタイマー `myus-notify-chat-expiring.timer` を入れ、毎日 9 時と 21 時に `docker compose run --rm notifier` を動かす。フロントは `frontend.yml` が main でビルドし、`assets/` は長くキャッシュし、それ以外は毎回確かめるようにして S3 に送り、キャッシュを消す |
-| 監視 | **CloudWatch**（Agent・Alarms）+ **AWS Budgets** | `prod/products/myus/monitoring` が、EC2 のステータスチェック・CPU クレジット・メモリとディスクの使用率（CloudWatch Agent が送る）、RDS の空き容量・CPU、API の CloudFront の 5xx の割合にアラームを付け、SNS からメールで通知する。CloudFront のメトリクスは us-east-1 にあるので、5xx のアラームと SNS のトピックは us-east-1 にも作る。予算（月 $60）の超過と費用の異常は、`prod/general/cost` がメールと us-east-1 の SNS で通知する |
-| Slack への通知 | **Amazon Q Developer in chat applications**（旧 AWS Chatbot） | `prod/common/chatbot` が、監視と費用の SNS を Slack のチャンネルにつなぐ。通知はリソースと死活・料金・セキュリティの 3 種類で、それぞれにチャンネルの ID を決める。ID が同じものは 1 つの設定にまとめる。今はリソースと死活・セキュリティを同じチャンネルに、料金を別のチャンネルに送っている。アプリのエラーは Sentry から BE と FE で別のチャンネルに直接送る。メールの通知もそのまま残す。ワークスペースとチャンネルの ID は `TF_VAR_slack` で渡す |
-| 監査と検知 | **CloudTrail**・**GuardDuty**・**IAM Access Analyzer** | `prod/general/audit` が作る。CloudTrail は全リージョンの管理イベントを S3 の `myus-prod-cloudtrail` に1年残す。GuardDuty は東京だけで動かし、S3 と RDS のログインも見る。重要度が中以上の検出は、監視のセキュリティの SNS からメールと Slack に届く。us-east-1 は SCP で GuardDuty を使えないので入れない。あわせて、新しいディスクの既定の暗号化と、EBS のスナップショットと S3 の公開の遮断を、アカウント全体にかける |
+| DB | **RDS for MySQL db.t4g.micro**。シングル AZ・gp3 20GB | 容量は 50GB まで自動で増える |
+| メディア保存 | **S3** | `django-storages[s3]` の `S3Storage`（`config/settings/prod.py` の `STORAGES`） |
+| メディア配信 | **CloudFront**（OAC） | HLS（`.m3u8`・`.ts`）と画像を配信する |
+| メール | **SES** | SMTP の設定のまま、接続先を SES の SMTP（`email-smtp.ap-northeast-1.amazonaws.com`）にしている |
+| シークレット | **SSM Parameter Store**（SecureString） | Stripe キー・JWT シークレットなど |
+| デプロイ | **GitHub Actions** → **ECR** → EC2（SSM Run Command） | 認証は OIDC で行う（アクセスキーを使わない） |
+| 監視 | **CloudWatch**（Agent・Alarms）+ **AWS Budgets** | `prod/products/myus/monitoring` が、EC2 のステータスチェック・CPU クレジット・メモリとディスクの使用率（CloudWatch Agent が送る）、RDS の空き容量・CPU、API の CloudFront の 5xx の割合にアラームを付け、SNS からメールで通知する |
+| Slack への通知 | **Amazon Q Developer in chat applications**（旧 AWS Chatbot） | `prod/common/chatbot` が、監視と費用の SNS を Slack のチャンネルにつなぐ |
+| 監査と検知 | **CloudTrail**・**GuardDuty**・**IAM Access Analyzer** | `prod/general/audit` が作る |
+
+#### フロント配信
+
+- `myus.media`・`www.myus.media` で配信する
+- SPA なので、`/` と S3 に無いパスには `index.html` を返す
+
+#### API の入口
+
+- WebSocket にも対応している
+- 月 $20 以上かかる ALB を使わずに HTTPS 化できる
+- オリジンは無料の CloudFront の **VPC オリジン**で、プライベートサブネットの EC2 に直接つなぐ
+- WebSocket も VPC オリジンを通る
+- EC2 の SG の 80 番は、CloudFront のマネージドプレフィックスリストからだけ許可する
+- EC2 に証明書を置かないので、CloudFront → EC2 は 80 番の HTTP になる
+- 暗号化が要るようになったら ALB か EC2 側の TLS を足す
+
+#### オリジンの待ち時間
+
+- この待ち時間にアップロードを送る時間は入らず、送り終えてから返事が来るまでだけを数える
+- 動画は受け取ったあとに一時ファイルへの書き写しと S3 への保存をするので、上限の 5GB では約80秒かかる
+
+#### ネットワーク
+
+- 外への通信（Stripe API・SES の SMTP・ECR・SSM・CloudWatch・Docker Hub・dnf・GitHub）は、パブリックサブネットの NAT インスタンス（fck-nat の AMI・t4g.nano）を通る
+- NAT Gateway は月 $45 以上かかるので使わない
+- S3 への通信と ECR のイメージの層は、無料の Gateway エンドポイントで NAT を通らずに S3 に行く
+- NAT インスタンスは 1 台なので、止まると EC2 から外に出られなくなる（API は CloudFront から届くので受け付けは続く）
+- RDS は外への経路のない `datastore` サブネットに置く
+
+#### API・WebSocket
+
+- `backend`（uvicorn。HTTP と WS）・`worker`（決済のイベントの反映）・`encoder`（動画の HLS 変換・オーディオの MP3 変換）・`redis` の 4 コンテナが常に動く
+- 有料チャットの期限の通知 `notifier` は常には動かさず、タイマーが1日2回起動する
+
+#### DB
+
+- 自動バックアップの 7 日とパッチ適用を任せる
+- 長く残すバックアップは AWS Backup で取る。下の「DB のバックアップと戻し方」を見る
+- パスワードは Terraform の ephemeral な `random_password` で作り、RDS の `password_wo` と SSM の `/myus/prod/MYSQL_PASSWORD` の `value_wo` に同じ値を入れる。state には残らない
+
+#### メディア保存
+
+- バケットは非公開にし、EC2 のロールで書く
+- 動画は、API がマルチパートのアップロードを始めて署名付き URL を渡し、ブラウザから S3 に分けて直接上げる。API の CloudFront の待ち時間と、1回で送れる 5GB の上限を超えるため
+- 公開のメディアのバケットには `myus.media`・`www.myus.media` からの PUT を許す CORS を付ける
+- 途中でやめた分割は7日で消える
+- EC2 のロールには、取り消すための `s3:AbortMultipartUpload` も許す
+
+#### メディア配信
+
+- 有料のものは配信しないバケットに置き、署名付き URL で渡す
+- 動画のプレーヤーは HLS をスクリプトで読むので、`myus.media`・`www.myus.media` からの読み込みに `Access-Control-Allow-Origin` を返す
+- 要求のヘッダーはすべて許す
+- 管理ポリシーの `Managed-SimpleCORS` は、Chrome が付ける `priority` などのヘッダーがあると返さないので使わない
+
+#### メール
+
+- `django-ses` は使わない
+- 今はサンドボックスで、一般の宛先に送るには本番利用の申請が要る
+- SPF・DKIM・DMARC・MAIL FROM は `mail` のスタックが Route 53 に作る
+- SES は送るだけなので、`myus.media` に届くメールは転送サービスの ImprovMX で運営用の Gmail に転送する（MX も `mail` のスタックが作る）
+- 転送するのは `support@` だけで、転送されたメールは Gmail で迷惑メールに入りやすい
+
+#### シークレット
+
+- EC2 の IAM ロールで読み取る
+- デプロイのときに `deploy.sh` が `/myus/prod/` を読んで `django.env` を作る
+
+#### デプロイ
+
+- `.github/workflows/deploy.yml` が arm64 のイメージを buildx で作って ECR に push し、ライブラリの層は GitHub Actions のキャッシュで使い回す
+- SSM Run Command で `compute/deploy/` の `compose.yml`・`deploy.sh` を EC2 に送って実行し、`docker compose pull` と `up -d` で入れ替える
+- `deploy.sh` はあわせて systemd のタイマー `myus-notify-chat-expiring.timer` を入れ、毎日 9 時と 21 時に `docker compose run --rm notifier` を動かす
+- フロントは `frontend.yml` が main でビルドし、`assets/` は長くキャッシュし、それ以外は毎回確かめるようにして S3 に送り、キャッシュを消す
+
+#### 監視
+
+- CloudFront のメトリクスは us-east-1 にあるので、5xx のアラームと SNS のトピックは us-east-1 にも作る
+- 予算（月 $60）の超過と費用の異常は、`prod/general/cost` がメールと us-east-1 の SNS で通知する
+
+#### Slack への通知
+
+- 通知はリソースと死活・料金・セキュリティの 3 種類で、それぞれにチャンネルの ID を決める
+- ID が同じものは 1 つの設定にまとめる
+- 今はリソースと死活・セキュリティを同じチャンネルに、料金を別のチャンネルに送っている
+- アプリのエラーは Sentry から BE と FE で別のチャンネルに直接送る
+- メールの通知もそのまま残す
+- ワークスペースとチャンネルの ID は `TF_VAR_slack` で渡す
+
+#### 監査と検知
+
+- CloudTrail は全リージョンの管理イベントを S3 の `myus-prod-cloudtrail` に1年残す
+- GuardDuty は東京だけで動かし、S3 と RDS のログインも見る
+- 重要度が中以上の検出は、監視のセキュリティの SNS からメールと Slack に届く
+- us-east-1 は SCP で GuardDuty を使えないので入れない
+- あわせて、新しいディスクの既定の暗号化と、EBS のスナップショットと S3 の公開の遮断を、アカウント全体にかける
 
 ### HLS 変換・MP3 変換の分離
 
