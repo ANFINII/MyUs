@@ -1,7 +1,5 @@
 # MyUs インフラ構成（AWS）
 
-[目次](index.html)
-
 本番インフラの構成。
 
 - Terraform は `infra/aws/` にある

@@ -1,7 +1,5 @@
 # バックエンドの決まり
 
-[目次](index.html)
-
 ## 型ヒント
 
 - Python 3.15 の型構文を使う: `list[str]`・`str | None`・`type` 文

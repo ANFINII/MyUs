@@ -1,7 +1,5 @@
 # 競合調査
 
-[目次](index.html)
-
 ほかのサービスの作りや値段を調べた記録。ここには調べた事実だけを書き、MyUs で決めたことは [roadmap.md](roadmap.md)・[myus.md](myus.md)・[payment.md](payment.md) に書く。
 
 - 各節に調べた日を書く。値段や条件は変わるので、使う前に最新の値を確かめる

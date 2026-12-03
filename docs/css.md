@@ -1,7 +1,5 @@
 # CSS の決まり
 
-[目次](index.html)
-
 ## 基本原則
 
 - スタイルは SCSS で書き、コンポーネントとページのスタイルはすべて CSS Modules の `.module.scss` にする
