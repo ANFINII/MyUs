@@ -67,13 +67,13 @@ flowchart LR
 
 | ディレクトリ | 役割 |
 |---|---|
-| `adapter/inbound/<ドメイン>/` | django-ninja のエンドポイントと WebSocket の consumer。入力の検証と、`Result` から HTTP レスポンスへの変換。router は `router.py`、API の入出力スキーマは `schema.py`、出力への変換は `convert.py`。WebSocket の consumer は `websocket/consumer.py`。本人だけの API も公開の API と同じ class に置く。自分のものを読む API は `list_me`・`get_me` にし、URL は `/media/video/me` のようにする。公開のものが無いときは `/me` を付けない。広告の1件は `get`・`/advertise/{ulid}`、チャンネルの一覧は `list`・`/channel` にする。作成・更新・削除は公開と同じ URL に置く |
+| `adapter/inbound/<ドメイン>/` | django-ninja のエンドポイントと WebSocket の consumer。入力の検証と、`Result` から HTTP レスポンスへの変換。router は `router.py`、API の入出力スキーマは `schema.py`、出力への変換は `convert.py`。WebSocket の consumer は `websocket/consumer.py` |
 | `adapter/inbound/common/` | どの router も使うスキーマ。`ErrorOut`・`SuccessOut` など |
 | `adapter/inbound/routers.py` | django-ninja のルーターをまとめて登録する（`config/urls.py` が読む） |
 | `adapter/outbound/db/` | repository の実装（Django ORM）。共通の部品は `common.py`（`get_save_new_ids`・`page_queryset`・`sort_ids`） |
 | `adapter/outbound/payment/` | 決済会社の実装（`PaymentInterface` の Stripe 実装は `stripe/`） |
 | `adapter/outbound/ai/` | AI の会社ごとの `AiInterface` の実装。`gemini/`・`openai/`・`claude/` |
-| `usecase/<ドメイン>/` | 業務ロジック。adapter から呼ぶ関数は `core.py`、補助の関数は `convert.py`、入出力の DTO は `dto.py`。adapter/inbound も DTO で usecase の結果を受け取る。大きい `media/`・`payment/` は、`usecase/media/main/video/`・`usecase/payment/subscription/` のように、種類やすることごとのディレクトリに分ける。作品のまわりのものは `media/` の下に分ける。作品そのものの6種類は、adapter/inbound も usecase も `media/main/` に置く。管理画面から呼ぶ本人だけの関数も、公開の関数と同じ `core.py`・`convert.py` に置く。種類をまたぐ型は `adapter/inbound/media/main/schema.py`、ホームと閲覧は `media/` の直下に置く。作品に付ける情報のカテゴリー・ハッシュタグ・親作品と派生作品は `media/metadata/`、作品をきっかけにしたやりとりのコメント・メッセージは `media/interaction/`、作品を集めるシリーズ・プレイリスト・後で見るは `media/collection/` に置く。作品の値を変える閲覧数は `media/`、投稿者の集計にだけ書く視聴時間は `analytics/` に置く。いくつかで使う補助の関数は `usecase/media/common.py`・`usecase/payment/common.py` に置く |
+| `usecase/<ドメイン>/` | 業務ロジック。adapter から呼ぶ関数は `core.py`、補助の関数は `convert.py`、入出力の DTO は `dto.py` |
 | `domain/<ドメイン>/` | repository の interface（`interface.py`）と Data（`data.py`）、ルール（`validation.py`）。I/O を持たない |
 | `domain/<ドメイン>/<集約>/` | Event Sourcing の集約（状態・イベント・判断・適用）。I/O を持たない関数。いまは `domain/payment/subscription/` |
 | `domain/media/common.py` | メディアの検索の条件（`FilterOption`・`SortOption`・`PageOption`） |
@@ -86,12 +86,8 @@ flowchart LR
 
 - パッケージ名は製品名の `myus`。Django の app の `label` の `myus` とテーブル名は変えない
 - adapter は入ってくる側の `inbound/` と出ていく側の `outbound/` に分け、`outbound/` は出ていく先の `db/`・`payment/`・`ai/` で分ける
-- usecase は Pydantic の schema を受け取らない。adapter が schema を DTO に組み替えて渡す
 - domain はドメインごとのディレクトリにし、Data・Interface・ルール・集約を同じ場所に置く
-- `index.py` のような中身のわからない名前や、`types` のような標準ライブラリと同じ名前は使わない。複数のドメイン・ファイルで共通に使う部品は `common.py` にする
-- 同じ層の中の import は相対パス、層をまたぐものは `myus.` から始まる絶対パスにする。詳しくは [backend.md](backend.md) の「インポート」
-
-usecase は interface にだけ依存し、実装は `injector` から取得する。Django ORM や Stripe の SDK は usecase から直接使わない。テストでは repository を fake に差し替える。
+- 層の責務と依存の向きは [backend.md](backend.md) の「アーキテクチャ」にある
 
 ## フロントエンド
 
