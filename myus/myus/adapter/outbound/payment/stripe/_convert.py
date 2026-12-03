@@ -1,12 +1,11 @@
 import stripe
 from datetime import datetime, timezone
-from typing import assert_never
+from typing import Literal, assert_never
 from stripe.params.checkout import (
     SessionCreateParams,
     SessionCreateParamsLineItem,
     SessionCreateParamsLineItemPriceData,
     SessionCreateParamsLineItemPriceDataProductData,
-    SessionCreateParamsLineItemPriceDataRecurring,
     SessionCreateParamsPaymentIntentData,
     SessionCreateParamsPaymentIntentDataTransferData,
     SessionCreateParamsSubscriptionData,
@@ -17,7 +16,7 @@ from myus.domain.payment.data import MoneyData
 from myus.domain.payment.event.data import AdvertisePaidContentData, BalanceData, PaymentEventContent, PaymentEventData, PaymentPaidContentData, PayoutContentData, ProviderSubscriptionData, PurchasePaidContentData
 from myus.domain.payment.provider.data import CheckoutData, CheckoutFailedData
 from myus.utils.enum.i18n import Currency, Locale
-from myus.utils.enum.payment import CheckoutError, PaymentProvider, PaymentType, PayoutStatus, SubscriptionStatus, WebhookEventType
+from myus.utils.enum.payment import CheckoutError, PaymentProvider, PaymentType, PriceInterval, PayoutStatus, SubscriptionStatus, WebhookEventType
 from myus.utils.enum.user import PlanName
 
 
@@ -77,23 +76,27 @@ def fee_percent(fee: MoneyData, price: MoneyData) -> int:
     return int(fee.amount * 100 / price.amount)
 
 
+def stripe_product_id(product_ulid: str) -> str:
+    return f"prod_{product_ulid}"
+
+
+def stripe_interval(interval: PriceInterval) -> Literal["month", "year"]:
+    match interval:
+        case PriceInterval.MONTH:
+            return "month"
+        case PriceInterval.YEAR:
+            return "year"
+        case _:
+            assert_never(interval)
+
+
 def convert_line_items(input: CheckoutData) -> list[SessionCreateParamsLineItem] | CheckoutFailedData:
     match input.payment_type:
         case PaymentType.SUBSCRIPTION:
-            price_id = stripe_price_id(input.product_code)
-            if len(price_id) > 0:
-                return [SessionCreateParamsLineItem(price=price_id, quantity=1)]
-            if len(input.marketplace.seller_id) == 0:
+            price_id = input.price_external_id or stripe_price_id(input.product_code)
+            if len(price_id) == 0:
                 return CheckoutFailedData(error=CheckoutError.UNKNOWN_PRODUCT, message=f"price_id not configured for product_code={input.product_code}")
-            if input.price.amount <= 0:
-                return CheckoutFailedData(error=CheckoutError.INVALID_AMOUNT, message=f"invalid amount={input.price.amount}")
-            recurring_price_data = SessionCreateParamsLineItemPriceData(
-                currency=input.price.currency.value.lower(),
-                unit_amount=input.price.amount,
-                recurring=SessionCreateParamsLineItemPriceDataRecurring(interval="month"),
-                product_data=SessionCreateParamsLineItemPriceDataProductData(name=input.description),
-            )
-            return [SessionCreateParamsLineItem(price_data=recurring_price_data, quantity=1)]
+            return [SessionCreateParamsLineItem(price=price_id, quantity=1)]
         case PaymentType.ONE_TIME:
             if input.price.amount <= 0:
                 return CheckoutFailedData(error=CheckoutError.INVALID_AMOUNT, message=f"invalid amount={input.price.amount}")

@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 from myus.domain.payment.plan import get_plan
 from myus.domain.payment.product.data import PriceData, ProductData, ProductItemData
 from myus.domain.payment.product.interface import ProductInterface
-from myus.domain.payment.provider.data import CancelResult, CheckoutData, CheckoutResult, CustomerData, MarketplaceData, RedirectUrlsData
+from myus.domain.payment.provider.data import CancelResult, CheckoutData, CheckoutFailedData, CheckoutResult, CustomerData, MarketplaceData, PriceCreateFailedData, RedirectUrlsData
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
@@ -11,10 +11,11 @@ from myus.utils.enum.payment import PriceInterval, PriceType, ProductItemType, P
 from myus.domain.payment.data import MoneyData
 from myus.utils.enum.i18n import Locale
 from myus.utils.functions.common import create_frontend_url
+from myus.utils.functions.map import price_create_checkout_error
 from .convert import get_membership_subscription_data
 from .dto import PaymentMembershipDTO
 from ..common import PLATFORM_FEE_RATE, get_payment_repository
-from ..product.convert import get_product_data, delete_products_data
+from ..product.convert import get_price_external_id_data, get_product_data, delete_products_data
 from ..seller.convert import get_payment_seller_data, get_seller_currency_data
 from ..subscription.convert import cancel_subscription_data
 from ...channel.core import get_channel_data
@@ -208,9 +209,18 @@ def create_membership_checkout(user_id: int, channel_ulid: str, locale: Locale) 
         log.warning("seller not enabled", channel_ulid=channel_ulid, owner_id=product.owner_id)
         return Result.err(ValidationError("error.sellerNotEnabled"))
 
+    price_external_ret = get_price_external_id_data(seller.provider, product, channel.name)
+    if price_external_ret.is_err:
+        return Result.err(price_external_ret.err_value)
+
+    price_external_id = price_external_ret.ok_value
+    if isinstance(price_external_id, PriceCreateFailedData):
+        return Result.ok(CheckoutFailedData(error=price_create_checkout_error(price_external_id.error), message=price_external_id.message))
+
     userpage_url = f"{create_frontend_url(locale)}/userpage/{channel.owner.ulid}"
     data = CheckoutData(
         product_code=product.ulid,
+        price_external_id=price_external_id,
         description=channel.name,
         price=MoneyData(amount=product.price.amount, currency=product.price.currency),
         payment_type=PaymentType.SUBSCRIPTION,

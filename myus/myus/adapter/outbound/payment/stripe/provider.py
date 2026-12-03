@@ -4,17 +4,43 @@ from typing import Any, assert_never
 from django.conf import settings
 from myus.domain.payment.data import MoneyData
 from myus.domain.payment.event.data import PaymentEventContent, PaymentFailedContentData, ProviderSubscriptionData, RefundContentData
-from myus.domain.payment.provider.data import CancelFailedData, CancelResult, CancelSuccessData, CheckoutCreatedData, CheckoutData, CheckoutFailedData, CheckoutResult, CheckoutSessionData, PaymentMethodSessionCreatedData, PaymentMethodSessionFailedData, PaymentMethodSessionResult, PlanChangeFailedData, PlanChangeResult, PlanChangeSuccessData, RefundFailedData, RefundResult, RefundSuccessData, RevokeFailedData, RevokeResult, RevokeSuccessData, SellerOnboardCreatedData, SellerOnboardData, SellerOnboardFailedData, SellerOnboardResult, SellerStatusFailedData, SellerStatusResult, SellerStatusSuccessData, WebhookVerifiedData, WebhookVerifyFailedData, WebhookVerifyResult
+from myus.domain.payment.provider.data import PriceCreateData, PriceCreatedData, PriceCreateFailedData, PriceCreateResult, CancelFailedData, CancelResult, CancelSuccessData, CheckoutCreatedData, CheckoutData, CheckoutFailedData, CheckoutResult, CheckoutSessionData, PaymentMethodSessionCreatedData, PaymentMethodSessionFailedData, PaymentMethodSessionResult, PlanChangeFailedData, PlanChangeResult, PlanChangeSuccessData, RefundFailedData, RefundResult, RefundSuccessData, RevokeFailedData, RevokeResult, RevokeSuccessData, SellerOnboardCreatedData, SellerOnboardData, SellerOnboardFailedData, SellerOnboardResult, SellerStatusFailedData, SellerStatusResult, SellerStatusSuccessData, WebhookVerifiedData, WebhookVerifyFailedData, WebhookVerifyResult
 from myus.domain.payment.provider.interface import PaymentInterface
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.i18n import Locale
-from myus.utils.enum.payment import CancelError, CheckoutError, PaymentMethodSessionError, PaymentProvider, PlanChangeError, RefundError, RevokeError, SellerOnboardError, SellerStatusError, WebhookEventType, WebhookVerifyError
-from ._convert import convert_stripe_ad, convert_stripe_balance, convert_stripe_event, convert_stripe_paid, convert_stripe_params, convert_stripe_payout, convert_stripe_purchase, convert_stripe_subscription, stripe_currency, stripe_id, stripe_locale, stripe_period_end, stripe_price_id
+from myus.utils.enum.payment import PriceCreateError, CancelError, CheckoutError, PaymentMethodSessionError, PaymentProvider, PlanChangeError, RefundError, RevokeError, SellerOnboardError, SellerStatusError, WebhookEventType, WebhookVerifyError
+from ._convert import stripe_interval, stripe_product_id, convert_stripe_ad, convert_stripe_balance, convert_stripe_event, convert_stripe_paid, convert_stripe_params, convert_stripe_payout, convert_stripe_purchase, convert_stripe_subscription, stripe_currency, stripe_id, stripe_locale, stripe_period_end, stripe_price_id
 from ._type import stripe_event_type
 
 
 class StripeProvider(PaymentInterface):
+    @Result.shield_exception()
+    def create_price(self, input: PriceCreateData) -> Result[PriceCreateResult, FatalError]:
+        stripe.api_key = settings.STRIPE_SECRET_KEY
+        product_id = stripe_product_id(input.product_ulid)
+        try:
+            try:
+                stripe.Product.retrieve(product_id)
+            except stripe.InvalidRequestError:
+                stripe.Product.create(id=product_id, name=input.name, idempotency_key=f"product_{input.product_ulid}")
+            price = stripe.Price.create(
+                product=product_id,
+                currency=input.currency.value.lower(),
+                unit_amount=input.amount,
+                recurring={"interval": stripe_interval(input.interval)},
+                metadata={"price_ulid": input.price_ulid},
+                idempotency_key=f"price_{input.price_ulid}",
+            )
+        except stripe.APIConnectionError as e:
+            log.error("network error", exc=e)
+            return Result.ok(PriceCreateFailedData(error=PriceCreateError.NETWORK_ERROR, message=str(e)))
+        except stripe.StripeError as e:
+            log.error("api error", exc=e)
+            return Result.ok(PriceCreateFailedData(error=PriceCreateError.PROVIDER_REJECTED, message=str(e)))
+
+        return Result.ok(PriceCreatedData(external_id=price.id))
+
     @Result.shield_exception()
     def create_checkout(self, input: CheckoutData) -> Result[CheckoutResult, FatalError]:
         params = convert_stripe_params(input)
