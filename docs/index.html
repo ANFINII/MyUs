@@ -408,6 +408,7 @@ footer { color: var(--muted); font-size: 12px; }
         <summary><i></i><span class="long">サービスと機能</span><span class="short">サービス</span></summary>
         <div class="pop">
           <b>サービスと機能</b>
+          <a href="../readme.md"><span>README</span><code>readme.md</code></a>
           <a href="myus.md"><span>設計書</span><code>myus.md</code></a>
           <a href="payment.md"><span>決済システム</span><code>payment.md</code></a>
           <a href="features.md"><span>機能の全貌</span><code>features.md</code></a>
@@ -427,6 +428,7 @@ footer { color: var(--muted); font-size: 12px; }
         <summary><i></i><span class="long">コードの決まり</span><span class="short">コード</span></summary>
         <div class="pop">
           <b>コードの決まり</b>
+          <a href="../CLAUDE.md"><span>開発ルールの入口</span><code>CLAUDE.md</code></a>
           <a href="backend.md"><span>バックエンド</span><code>backend.md</code></a>
           <a href="database.md"><span>DB の命名</span><code>database.md</code></a>
           <a href="api.md"><span>API の一覧</span><code>api.md</code></a>
@@ -667,7 +669,7 @@ function openViewer(key, label, isDoc) {
     let has = false;
     for (const a of d.querySelectorAll("a")) {
       const f = a.getAttribute("href");
-      const on = key === source?.base + f || key === "page:" + f || key.endsWith("/" + f);
+      const on = (source && key === resolve(source.base + "index.html", f)) || key === "page:" + f || key.endsWith("/" + f);
       a.classList.toggle("on", on);
       if (!on) continue;
       has = true;
