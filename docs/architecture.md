@@ -65,49 +65,28 @@ flowchart LR
 
 ### レイヤー構成（`myus/myus/`）
 
+層ごとの責務と依存してよいもの、`adapter`・`usecase`・`domain` の中のファイルは [backend.md](backend.md) の「層の責務」と「ドメイン」にある。ここにはそれ以外の置き場を書く。
+
 | ディレクトリ | 役割 |
 |---|---|
-| `adapter/inbound/<ドメイン>/` | django-ninja のエンドポイントと WebSocket の consumer。入力の検証と、`Result` から HTTP レスポンスへの変換。router は `router.py`、API の入出力スキーマは `schema.py`、出力への変換は `convert.py`。WebSocket の consumer は `websocket/consumer.py` |
 | `adapter/inbound/common/` | どの router も使うスキーマ。`ErrorOut`・`SuccessOut` など |
-| `adapter/inbound/routers.py` | django-ninja のルーターをまとめて登録する（`config/urls.py` が読む） |
-| `adapter/outbound/db/` | repository の実装（Django ORM）。共通の部品は `common.py`（`get_save_new_ids`・`page_queryset`・`sort_ids`） |
-| `adapter/outbound/payment/` | 決済会社の実装（`PaymentInterface` の Stripe 実装は `stripe/`） |
-| `adapter/outbound/ai/` | AI の会社ごとの `AiInterface` の実装。`gemini/`・`openai/`・`claude/` |
-| `usecase/<ドメイン>/` | 業務ロジック。adapter から呼ぶ関数は `core.py`、補助の関数は `convert.py`、入出力の DTO は `dto.py` |
-| `domain/<ドメイン>/` | repository の interface（`interface.py`）と Data（`data.py`）、ルール（`validation.py`）。I/O を持たない |
-| `domain/<ドメイン>/<集約>/` | Event Sourcing の集約（状態・イベント・判断・適用）。I/O を持たない関数。いまは `domain/payment/subscription/` |
-| `domain/media/common.py` | メディアの検索の条件（`FilterOption`・`SortOption`・`PageOption`） |
-| `injectors/` | interface と実装の対応付け（`module.py`） |
-| `utils/` | どの層からも使う部品。`common/`（`Result`・logger）・`constants/`・`enum/`・`functions/`（汎用の関数は `functions/common.py`） |
-| `db/` | Django のモデル（`models/`）・マイグレーション（Git の管理外）・管理コマンド（`management/commands/`）・管理画面（`admin.py`） |
+| `adapter/inbound/websocket/consumer.py` | WebSocket の consumer |
+| `adapter/inbound/routers.py` | django-ninja のルーターをまとめて登録する。`config/urls.py` が読む |
+| `adapter/outbound/db/common.py` | repository の共通の部品。`get_save_new_ids`・`page_queryset`・`sort_ids` |
+| `injectors/` | interface と実装の対応付け `module.py` |
+| `utils/` | どの層からも使う部品。`common/` の `Result`・logger、`constants/`・`enum/`・`functions/`。汎用の関数は `functions/common.py` |
+| `db/` | Django のモデル `models/`・マイグレーション（Git の管理外）・管理コマンド `management/commands/`・管理画面 `admin.py` |
 | `backends.py` | 管理画面のログインの backend |
 
 ### 構成の方針
 
 - パッケージ名は製品名の `myus`。Django の app の `label` の `myus` とテーブル名は変えない
 - adapter は入ってくる側の `inbound/` と出ていく側の `outbound/` に分け、`outbound/` は出ていく先の `db/`・`payment/`・`ai/` で分ける
-- domain はドメインごとのディレクトリにし、Data・Interface・ルール・集約を同じ場所に置く
-- 層の責務と依存の向きは [backend.md](backend.md) の「アーキテクチャ」にある
 
 ## フロントエンド
 
-### ディレクトリ構成（`frontend/src/`）
-
-| ディレクトリ | 役割 |
-|---|---|
-| `api/` | API の呼び出し。結果は `neverthrow` の `Result` で返す |
-| `lib/` | axios・TanStack Query・i18n の設定とルーティング（`lib/routes.tsx`） |
-| `components/parts/` | ボタン・入力などの小さな部品 |
-| `components/widgets/` | 部品を組み合わせた単位（コメント・プレイヤー・モーダルなど） |
-| `components/layout/` | ヘッダー・サイドバー・フッター |
-| `components/pages/` | ページ |
-| `components/hooks/`・`components/provider/` | カスタムフック・Context |
-| `types/`・`utils/`・`styles/` | 型定義・共通関数・SCSS |
-
-- ルーティングは TanStack Router、データの取得とキャッシュは TanStack Query で行う
-- ページごとに loader でデータを先に取得する
-
-詳細は [frontend.md](frontend.md)・[css.md](css.md) を参照。
+- ディレクトリごとの置き場は [frontend.md](frontend.md) の「ディレクトリ構成の責務」、スタイルは [css.md](css.md) にある
+- ルーティングは TanStack Router、データの取得とキャッシュは TanStack Query で行う。決まりは frontend.md の「データ取得（TanStack Query）」
 
 ## リアルタイム通信・メディア配信
 
