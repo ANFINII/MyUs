@@ -8,20 +8,17 @@
   border-radius: 4px;
 }
 
-.archive {
+.file {
+  flex: 1;
+}
+
+.avatar {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid rgb(225, 230, 235);
+  gap: 4px;
+}
 
-  .archive_title {
-    font-weight: 500;
-  }
-
-  .archive_text {
-    font-size: 13px;
-    color: rgb(95, 105, 120);
-  }
+.label {
+  font-size: 14px;
+  color: rgb(50, 50, 50);
 }

@@ -1,15 +1,27 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useQueryClient } from '@tanstack/react-query'
+import { errorMessage } from 'lib/error'
+import { queryKeys } from 'lib/query/keys'
+import { putChannelArchive } from 'api/internal/channel'
 import { ChannelOut } from 'api/schema/channel'
 import { PaymentMembershipOut } from 'api/schema/payment'
+import { FetchError } from 'utils/constants/enum'
+import { toDate } from 'utils/functions/datetime'
 import { formatPrice } from 'utils/functions/price'
+import { useDatetime } from 'components/hooks/useDatetime'
+import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
+import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
+import Avatar from 'components/parts/Avatar'
 import Button from 'components/parts/Button'
-import DataTable, { Column } from 'components/parts/DataTable'
+import { Column } from 'components/parts/DataTable'
 import IconArrow from 'components/parts/Icon/Arrow'
 import Link from 'components/parts/Link'
 import style from '../Media.module.scss'
-import tableStyle from '../_container/Table/Table.module.scss'
+import ManageHeader from '../_container/Header'
+import ManageTable from '../_container/Table'
 
 interface Props {
   channels: ChannelOut[]
@@ -25,14 +37,46 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
   const { channels, memberships } = props
 
   const router = useRouter()
+  const queryClient = useQueryClient()
   const { t, i18n } = useTranslation()
+  const { formatDatetime } = useDatetime()
+  const { handleToast } = useToast()
+  const { loading, handleLoading } = useLoading()
+  const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
 
   const rows: ChannelRow[] = channels.map((channel, index) => ({ channel, membership: memberships[index] }))
 
   const handleEdit = (ulid: string) => router.push(`/manage/channel/${ulid}`)
   const handleCreate = () => router.push('/manage/channel/create')
 
+  const handleArchive = async (isArchived: boolean): Promise<boolean> => {
+    const ulids = channels.filter((c) => selectedKeys.has(c.ulid) && !c.isDefault && !!c.archivedAt !== isArchived).map((c) => c.ulid)
+    if (ulids.length === 0) return true
+
+    handleLoading(true)
+    const rets = await Promise.all(ulids.map((ulid) => putChannelArchive(ulid, { isArchived })))
+    handleLoading(false)
+    const ret = rets.find((r) => r.isErr())
+    if (ret?.isErr()) {
+      handleToast(errorMessage(ret.error, FetchError.Put), true)
+      return false
+    }
+    await queryClient.invalidateQueries({ queryKey: queryKeys.channels })
+    setSelectedKeys(new Set())
+    handleToast(t(isArchived ? 'manage.channel.archived' : 'manage.channel.unarchived'), false)
+    return true
+  }
+
+  const handleDeleteSubmit = () => handleArchive(true)
+  const handleUnarchive = () => handleArchive(false)
+
   const columns: Column<ChannelRow>[] = [
+    {
+      key: 'avatar',
+      header: t('manage.channel.avatar'),
+      className: style.narrow,
+      cell: (r) => <Avatar src={r.channel.avatar} title={r.channel.name} size="32" />,
+    },
     {
       key: 'name',
       header: t('setting.channelCreate.name'),
@@ -46,12 +90,10 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
       ),
     },
     {
-      key: 'status',
-      header: t('manage.channel.status'),
-      sortable: true,
-      sortValue: (r) => (r.channel.archivedAt ? 1 : 0),
-      className: style.normal,
-      cell: (r) => (r.channel.archivedAt ? t('manage.channel.archivedStatus') : t('manage.channel.publicStatus')),
+      key: 'description',
+      header: t('setting.channelCreate.description'),
+      className: style.content,
+      cell: (r) => r.channel.description,
     },
     {
       key: 'subscriberCount',
@@ -73,6 +115,23 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
       },
     },
     {
+      key: 'isDefault',
+      header: t('manage.channel.default'),
+      align: 'center',
+      sortable: true,
+      sortValue: (r) => (r.channel.isDefault ? 0 : 1),
+      className: style.narrow,
+      cell: (r) => (r.channel.isDefault ? '✓' : ''),
+    },
+    {
+      key: 'status',
+      header: t('manage.channel.status'),
+      sortable: true,
+      sortValue: (r) => (r.channel.archivedAt ? 1 : 0),
+      className: style.normal,
+      cell: (r) => (r.channel.archivedAt ? t('manage.channel.archivedStatus') : t('manage.channel.publicStatus')),
+    },
+    {
       key: 'detail',
       header: t('manage.table.detail'),
       align: 'center',
@@ -84,15 +143,30 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
         </Link>
       ),
     },
+    {
+      key: 'createdAt',
+      header: t('manage.table.createdAt'),
+      sortable: true,
+      sortValue: (r) => toDate(r.channel.createdAt).getTime(),
+      className: style.datetime,
+      cell: (r) => formatDatetime(r.channel.createdAt),
+    },
   ]
 
-  const button = <Button color="green" size="s" name={t('manage.button.new')} onClick={handleCreate} />
+  const button = (
+    <ManageHeader
+      count={selectedKeys.size}
+      loading={loading}
+      selectedAction={<Button color="white" size="s" name={t('manage.channel.unarchive')} loading={loading} onClick={handleUnarchive} />}
+      onDelete={handleDeleteSubmit}
+    >
+      <Button color="green" size="s" name={t('manage.button.new')} onClick={handleCreate} />
+    </ManageHeader>
+  )
 
   return (
     <Main title="Channel" type="table" isFooter={false} button={button}>
-      <div className={tableStyle.manage}>
-        <DataTable datas={rows} columns={columns} rowKey={(r) => r.channel.ulid} />
-      </div>
+      <ManageTable table={{ datas: rows, columns, rowKey: (r) => r.channel.ulid }} selection={{ keys: selectedKeys, onChange: setSelectedKeys }} />
     </Main>
   )
 }

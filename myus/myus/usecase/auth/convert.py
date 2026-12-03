@@ -1,4 +1,5 @@
 import hmac
+from django.utils import timezone
 from myus.domain.channel.data import ChannelData, ChannelOwnerData
 from myus.domain.channel.interface import ChannelInterface
 from myus.domain.user.data import UserAllData
@@ -41,6 +42,7 @@ def create_user_data(data: UserAllData, channel_name: str) -> Result[None, Fatal
         subscriber_count=0,
         is_default=True,
         archived_at=None,
+        created_at=timezone.now(),
         owner=ChannelOwnerData(id=user_ids[0], ulid="", nickname="", avatar=""),
     )])
     if channel_ret.is_err:

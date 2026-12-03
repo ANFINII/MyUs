@@ -22,6 +22,7 @@ export interface ChannelOut {
   subscriberCount: number
   isDefault: boolean
   archivedAt?: string
+  createdAt: Date
   owner: ChannelOwnerOut
 }
 
