@@ -98,11 +98,8 @@ export default function ChannelEdit(props: Props): React.JSX.Element {
     <Main title="Channel" type="table" size="l" isFooter={false} button={button}>
       <form method="POST" action="">
         <VStack gap="8">
-          <ToggleCard label={t('manage.channel.archivedStatus')} isActive={isArchived} disable={channel.isDefault} onClick={channel.isDefault ? undefined : handleArchiveToggle} />
-          {channel.isDefault && <p className={editStyle.hint}>{t('manage.channel.archiveDefault')}</p>}
-          <Input label={t('setting.channelCreate.name')} name="name" value={values.name} maxLength={50} required error={error} onChange={handleInput} />
-          <Textarea label={t('setting.channelCreate.description')} name="description" className={style.content} defaultValue={values.description} onChange={handleText} />
           <InputFile label={t('setting.channelCreate.avatar')} accept="image/*" onChange={handleAvatar} />
+          <Input label={t('setting.channelCreate.name')} name="name" value={values.name} maxLength={50} required error={error} onChange={handleInput} />
           <div className={editStyle.member}>
             <span>{t('setting.mypage.membership')}</span>
             <HStack gap="8">
@@ -110,6 +107,9 @@ export default function ChannelEdit(props: Props): React.JSX.Element {
               <Button color="white" size="s" name={price ? t('action.edit') : t('setting.mypage.membershipCreate')} onClick={handleMembershipModal} />
             </HStack>
           </div>
+          <Textarea label={t('setting.channelCreate.description')} name="description" className={style.content} defaultValue={values.description} onChange={handleText} />
+          <ToggleCard label={t('manage.channel.archivedStatus')} isActive={isArchived} disable={channel.isDefault} onClick={channel.isDefault ? undefined : handleArchiveToggle} />
+          {channel.isDefault && <p className={editStyle.hint}>{t('manage.channel.archiveDefault')}</p>}
         </VStack>
       </form>
       <MembershipModal open={isMembershipModal} onClose={handleMembershipModal} channelUlid={channel.ulid} plan={plan} />

@@ -60,9 +60,9 @@ export default function ChannelCreate(): React.JSX.Element {
     <Main title="Channel" type="table" size="l" isFooter={false} button={button}>
       <form method="POST" action="">
         <VStack gap="8">
+          <InputFile label={t('setting.channelCreate.avatar')} accept="image/*" onChange={handleAvatar} />
           <Input label={t('setting.channelCreate.name')} name="name" maxLength={50} required error={error} onChange={handleInput} />
           <Textarea label={t('setting.channelCreate.description')} name="description" className={style.content} onChange={handleText} />
-          <InputFile label={t('setting.channelCreate.avatar')} accept="image/*" onChange={handleAvatar} />
         </VStack>
       </form>
     </Main>
