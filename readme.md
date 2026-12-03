@@ -1,7 +1,7 @@
 <div align="center">
 
-<img src="image/logo/myus-logo-black.svg#gh-light-mode-only" alt="MyUs" width="320">
-<img src="image/logo/myus-logo.svg#gh-dark-mode-only" alt="MyUs" width="320">
+<img src="image/banner/myus-banner.svg#gh-light-mode-only" alt="MyUs" width="100%">
+<img src="image/banner/myus-banner-navy.svg#gh-dark-mode-only" alt="MyUs" width="100%">
 
 <img src="image/readme/tagline.svg" alt="総合メディアプラットフォームを目指した SNS" width="720">
 
