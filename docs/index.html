@@ -180,6 +180,8 @@ button.btn { color: var(--ink); font: inherit; font-size: 13px; cursor: pointer;
 .md .prop .note { color: var(--muted); font-size: 12px; }
 .md .prop .open-able { color: var(--blue); cursor: pointer; }
 .md .prop .arrow { margin-left: 4px; font-size: 10px; }
+.md .prop .values { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 0; }
+.md .prop .values code { font-size: 12px; }
 .md .prop > .nest { grid-column: 1 / -1; margin: 4px 0 0 12px; padding-left: 12px; border-left: 2px solid var(--line); }
 .md .op.get { --verb: #30a050; }
 .md .op.post { --verb: #2580c0; }
@@ -791,13 +793,10 @@ function specRef(ref) {
 }
 
 function specType(sc) {
-  if (sc.$ref) {
-    const t = specRef(sc.$ref);
-    return t.enum ? t.enum.join(" | ") : sc.$ref.split("/").pop();
-  }
+  if (sc.$ref) return sc.$ref.split("/").pop();
   if (sc.allOf) return specType(sc.allOf[0]);
   if (sc.anyOf) return sc.anyOf.map(specType).join(" | ");
-  if (sc.enum) return sc.enum.join(" | ");
+  if (sc.enum) return sc.title ?? "enum";
   if (sc.type === "array") return specType(sc.items ?? {}) + "[]";
   return [sc.type ?? "any", sc.format].filter(Boolean).join(" ");
 }
@@ -809,6 +808,14 @@ function specObject(sc) {
       const o = specObject(c.items);
       if (o) return o;
     }
+  }
+  return null;
+}
+
+function specEnum(sc) {
+  for (const c of [sc, ...(sc.allOf ?? []), ...(sc.anyOf ?? []), sc.items ?? {}]) {
+    if (c.enum) return c.enum;
+    if (c.$ref && specRef(c.$ref).enum) return specRef(c.$ref).enum;
   }
   return null;
 }
@@ -846,7 +853,8 @@ function specProp(name, sc, required, depth) {
   d.append(t, n);
   row.append(k, d);
   const obj = specObject(sc);
-  if (obj && depth < 4) {
+  const values = specEnum(sc);
+  if ((obj && depth < 4) || values) {
     const box = document.createElement("div");
     box.className = "nest hidden";
     const arrow = document.createElement("span");
@@ -855,12 +863,23 @@ function specProp(name, sc, required, depth) {
     k.insertBefore(arrow, k.firstChild.nextSibling);
     k.classList.add("open-able");
     k.addEventListener("click", () => {
-      if (box.children.length === 0) box.append(...specProps(obj, depth + 1));
+      if (box.children.length === 0) box.append(...(values ? specValues(values) : specProps(obj, depth + 1)));
       arrow.textContent = box.classList.toggle("hidden") ? "▶" : "▼";
     });
     row.append(box);
   }
   return row;
+}
+
+function specValues(values) {
+  const row = document.createElement("div");
+  row.className = "values";
+  for (const v of values) {
+    const c = document.createElement("code");
+    c.textContent = JSON.stringify(v);
+    row.append(c);
+  }
+  return [row];
 }
 
 function specProps(sc, depth) {
