@@ -7,7 +7,8 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 - 並びの決まりは [order.md](order.md)、router のメソッドの名前は [backend.md](backend.md) の「router のメソッド」、FE の型の置き場と並びは [frontend.md](frontend.md) の「型の名前」にある
 - 項目は FE の名前で書く。BE は snake_case にした名前
 - 作品の FE の入力は、共通の `MediaCreateIn`・`MediaUpdateIn` を継ぐ。そのため項目の並びは BE と違い、共通の項目 → 作品ごとの項目の順になる。この例外は [frontend.md](frontend.md) の「型の名前」に書いてある
-- FE の関数が「なし」のメソッドと、FE が「なし」の型は、FE の `api/internal` から呼ばないので要らない
+- FE の関数が「なし」のメソッドと、FE が「なし」の型は、FE の `api/internal` から呼ばないので要らない。「なし」の後ろに理由を書いたものは除く
+- チャットの WebSocket `ws/chat/detail/<ulid>` は router ではないので載せない。consumer は `adapter/inbound/websocket/consumer.py`
 
 ## AuthAPI
 
@@ -60,7 +61,7 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | `update_notification` | PUT | `/api/user/notification` | `putNotification`（user.ts） |
 | `delete_notification` | DELETE | `/api/user/notification` | `deleteNotification`（user.ts） |
 
-`adapter/inbound/user/schema.py` と `api/schema/user.ts`
+`adapter/inbound/user/schema.py` と `api/schema/user.ts`。`Follow*` は `api/schema/follow.ts`、`Notification*` は `api/schema/notification.ts`
 
 | 型 | FE | 項目 |
 |---|---|---|
@@ -111,7 +112,7 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | `save_subscribe` | POST | `/api/channel/subscribe` | `postChannelSubscribe`（channel.ts） |
 | `list_subscribe` | GET | `/api/channel/subscribe` | `getChannelSubscribe`（channel.ts） |
 
-`adapter/inbound/channel/schema.py` と `api/schema/channel.ts`
+`adapter/inbound/channel/schema.py` と `api/schema/channel.ts`。`SubscribeIn`・`SubscribeOut` は `api/schema/subscribe.ts`。一覧は `ChannelsOut = list[ChannelOut]`
 
 | 型 | FE | 項目 |
 |---|---|---|
@@ -154,7 +155,7 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | 型 | FE | 項目 |
 |---|---|---|
 | `MoneyOut` | あり | amount・currency |
-| `ProductOut` | あり | ulid・price |
+| `ProductOut` | あり | ulid・status・price |
 | `PaymentSubscriptionCheckoutIn` | あり | plan・locale |
 | `PaymentSubscriptionIn` | あり | plan |
 | `PaymentMethodIn` | あり | locale |
@@ -237,20 +238,6 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | `get` | GET | `/api/setting/profile` | `getSettingProfile`（setting.ts） |
 | `update` | PUT | `/api/setting/profile` | `putSettingProfile`（setting.ts） |
 
-`adapter/inbound/setting/schema.py` と `api/schema/setting.ts`
-
-| 型 | FE | 項目 |
-|---|---|---|
-| `UserProfileIn` | あり | email・username・nickname・lastName・firstName・year・month・day・gender・phone・country・postalCode・prefecture・city・street・avatarFile |
-| `UserProfileOut` | あり | avatar・email・username・nickname・lastName・firstName・year・month・day・gender・phone・country・postalCode・prefecture・city・street |
-| `UserMypageIn` | あり | email・bio・bannerFile |
-| `UserMypageOut` | あり | ulid・banner・email・bio・followerCount・followeeCount・plan・planStartedAt・planEndsAt |
-| `UserCustomIn` | あり | barColor・playerColor・isAdShown |
-| `UserCustomAiIn` | あり | provider・apiKey |
-| `UserCustomOut` | あり | plan・barColor・playerColor・isAdShown・aiProvider・aiKeySuffix |
-| `UserNotificationIn` | あり | isVideo・isAudio・isBlog・isComic・isPicture・isChat・isFollow・isReply・isMention・isLike・isViews・isRelation |
-| `UserNotificationOut` | あり | isVideo・isAudio・isBlog・isComic・isPicture・isChat・isFollow・isReply・isMention・isLike・isViews・isRelation |
-
 ## SettingMypageAPI
 
 `adapter/inbound/setting/router.py`
@@ -280,6 +267,20 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | `get` | GET | `/api/setting/notification` | `getSettingNotification`（setting.ts） |
 | `update` | PUT | `/api/setting/notification` | `putSettingNotification`（setting.ts） |
 
+`adapter/inbound/setting/schema.py` と `api/schema/setting.ts`
+
+| 型 | FE | 項目 |
+|---|---|---|
+| `UserProfileIn` | あり | email・username・nickname・lastName・firstName・year・month・day・gender・phone・country・postalCode・prefecture・city・street・avatarFile |
+| `UserProfileOut` | あり | avatar・email・username・nickname・lastName・firstName・year・month・day・gender・phone・country・postalCode・prefecture・city・street |
+| `UserMypageIn` | あり | email・bio・bannerFile |
+| `UserMypageOut` | あり | ulid・banner・email・bio・followerCount・followeeCount・plan・planStartedAt・planEndsAt |
+| `UserCustomIn` | あり | barColor・playerColor・isAdShown |
+| `UserCustomAiIn` | あり | provider・apiKey |
+| `UserCustomOut` | あり | plan・barColor・playerColor・isAdShown・aiProvider・aiKeySuffix |
+| `UserNotificationIn` | あり | isVideo・isAudio・isBlog・isComic・isPicture・isChat・isFollow・isReply・isMention・isLike・isViews・isRelation |
+| `UserNotificationOut` | あり | isVideo・isAudio・isBlog・isComic・isPicture・isChat・isFollow・isReply・isMention・isLike・isViews・isRelation |
+
 ## HomeAPI
 
 `adapter/inbound/media/router.py`
@@ -288,14 +289,6 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 |---|---|---|---|
 | `get` | GET | `/api/media/home` | `getHome`（media/list.ts） |
 
-`adapter/inbound/media/schema.py` と `api/schema/media.ts`
-
-| 型 | FE | 項目 |
-|---|---|---|
-| `MediaViewIn` | あり | ulid・mediaType・source |
-| `MediaViewOut` | あり | viewCount |
-| `HomeOut` | あり | videos・audios・blogs・comics・pictures・chats |
-
 ## MediaViewAPI
 
 `adapter/inbound/media/router.py`
@@ -303,6 +296,14 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | メソッド | HTTP | URL | FE の関数 |
 |---|---|---|---|
 | `create` | POST | `/api/media/view` | `postMediaView`（media/common.ts） |
+
+`adapter/inbound/media/schema.py` と `api/schema/media.ts`
+
+| 型 | FE | 項目 |
+|---|---|---|
+| `MediaViewIn` | あり | ulid・mediaType・source |
+| `MediaViewOut` | あり | viewCount |
+| `HomeOut` | あり | videos・audios・blogs・comics・pictures・chats |
 
 ## VideoAPI
 
@@ -319,6 +320,8 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | `delete` | DELETE | `/api/media/video` | `deleteVideos`（media/delete.ts） |
 | `create_upload` | POST | `/api/media/video/upload` | `postVideoUpload`（media/upload.ts） |
 | `create_upload_part` | POST | `/api/media/video/upload/part` | `postVideoUploadPart`（media/upload.ts） |
+
+- 返された署名付き URL への PUT は BE の API ではなく、FE だけの `putVideoUploadPart`（media/upload.ts）で送る
 
 `adapter/inbound/media/main/video/schema.py` と `api/schema/media.ts`
 
@@ -358,7 +361,7 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 |---|---|---|
 | `AudioCreateIn` | あり | channelUlid・categoryUlid・title・content・isLimited・isPublished・publishedAt・lyric・image・audio |
 | `AudioUpdateIn` | あり | categoryUlid・title・content・isLimited・isPublished・publishedAt・lyric・image・audio |
-| `HiresIn` | あり | price・hires |
+| `HiresIn` | あり | price・saleStatus・hires |
 | `HiresUrlOut` | あり | url |
 | `HiresOut` | あり | sampleRate・bitDepth |
 | `AudioOut` | あり | ulid・title・content・viewCount・likeCount・isLimited・isPublished・publishedAt・createdAt・updatedAt・channel・category・lyric・image・audio・gain・encodeStatus・hires・product |
@@ -385,7 +388,7 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | 型 | FE | 項目 |
 |---|---|---|
 | `BlogCreateIn` | あり | channelUlid・categoryUlid・title・content・isLimited・isPublished・publishedAt・richtext・paidText・price・isPromotion・image |
-| `BlogUpdateIn` | あり | categoryUlid・title・content・isLimited・isPublished・publishedAt・richtext・paidText・price・isPromotion・image |
+| `BlogUpdateIn` | あり | categoryUlid・title・content・isLimited・isPublished・publishedAt・richtext・paidText・price・saleStatus・isPromotion・image |
 | `BlogOut` | あり | ulid・title・content・viewCount・likeCount・isLimited・isPublished・publishedAt・createdAt・updatedAt・channel・category・richtext・paidText・image・isPromotion・product |
 | `BlogListOut` | あり | total・items |
 | `BlogDetailOut` | あり | ulid・title・content・viewCount・likeCount・isLimited・isPublished・publishedAt・createdAt・updatedAt・channel・mediaUser・hashtags・richtext・paidText・image・isPromotion・isPurchased・comments・product |
@@ -410,7 +413,7 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | 型 | FE | 項目 |
 |---|---|---|
 | `ComicCreateIn` | あり | channelUlid・categoryUlid・title・content・isLimited・isPublished・publishedAt・image・pages |
-| `ComicUpdateIn` | あり | categoryUlid・title・content・isLimited・isPublished・publishedAt・price・freePages・pages・image・newPages |
+| `ComicUpdateIn` | あり | categoryUlid・title・content・isLimited・isPublished・publishedAt・price・saleStatus・freePages・pages・image・newPages |
 | `ComicPageOut` | あり | path・url |
 | `ComicOut` | あり | ulid・title・content・viewCount・likeCount・isLimited・isPublished・publishedAt・createdAt・updatedAt・channel・category・image・freePages・pages・product |
 | `ComicListOut` | あり | total・items |
@@ -437,7 +440,7 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | 型 | FE | 項目 |
 |---|---|---|
 | `PictureCreateIn` | あり | channelUlid・categoryUlid・title・content・isLimited・isPublished・publishedAt・images |
-| `PictureUpdateIn` | あり | categoryUlid・title・content・isLimited・isPublished・publishedAt・price・isCommercial・images・newImages |
+| `PictureUpdateIn` | あり | categoryUlid・title・content・isLimited・isPublished・publishedAt・price・saleStatus・isCommercial・images・newImages |
 | `PictureUrlOut` | あり | urls |
 | `PictureImageOut` | あり | path・url・format・width・height |
 | `PictureOut` | あり | ulid・title・content・viewCount・likeCount・isLimited・isPublished・publishedAt・createdAt・updatedAt・channel・category・image・isCommercial・images・product |
@@ -464,7 +467,7 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | 型 | FE | 項目 |
 |---|---|---|
 | `ChatCreateIn` | あり | channelUlid・categoryUlid・title・content・isLimited・isPublished・publishedAt・endsOn |
-| `ChatUpdateIn` | あり | categoryUlid・title・content・isLimited・isPublished・publishedAt・price・endsOn・saleEndsOn |
+| `ChatUpdateIn` | あり | categoryUlid・title・content・isLimited・isPublished・publishedAt・price・saleStatus・endsOn・saleEndsOn |
 | `ChatOut` | あり | ulid・title・content・viewCount・likeCount・isLimited・isPublished・publishedAt・createdAt・updatedAt・channel・category・threadCount・joinedCount・endsOn・saleEndsOn・product |
 | `ChatListOut` | あり | total・items |
 | `ChatDetailOut` | あり | ulid・title・content・viewCount・likeCount・isLimited・isPublished・publishedAt・createdAt・updatedAt・channel・mediaUser・hashtags・threadCount・joinedCount・isPurchased・endsOn・saleEndsOn・expiresAt・messages・product |
@@ -493,7 +496,7 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | `list` | GET | `/api/media/metadata/hashtag` | `getHashtags`（hashtag.ts） |
 | `update` | PUT | `/api/media/metadata/hashtag` | `putHashtags`（hashtag.ts） |
 
-`adapter/inbound/media/metadata/hashtag/schema.py` と `api/schema/hashtag.ts`
+`adapter/inbound/media/metadata/hashtag/schema.py` と `api/schema/hashtag.ts`。一覧は `HashtagsOut = list[HashtagOut]`
 
 | 型 | FE | 項目 |
 |---|---|---|
@@ -664,6 +667,8 @@ BE の `adapter/inbound` の router と schema と、FE の `api/internal` の�
 | `SuccessOut` | あり | message |
 
 ## FE だけの型
+
+- 郵便番号の検索は外の API で、FE の `getAddress`（external/address.ts）が呼ぶ
 
 | 型 | ファイル | 項目 |
 |---|---|---|
