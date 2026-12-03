@@ -814,11 +814,11 @@ function specObject(sc) {
 
 function specNote(sc) {
   const notes = [];
-  if (sc.default !== undefined && sc.default !== "") notes.push(`初期値 ${JSON.stringify(sc.default)}`);
-  if (sc.minimum !== undefined) notes.push(`${sc.minimum} 以上`);
-  if (sc.maximum !== undefined) notes.push(`${sc.maximum} 以下`);
-  if (sc.maxLength !== undefined) notes.push(`${sc.maxLength} 文字まで`);
-  return notes.join("・");
+  if (sc.default !== undefined && sc.default !== "") notes.push(`default: ${JSON.stringify(sc.default)}`);
+  if (sc.minimum !== undefined) notes.push(`min: ${sc.minimum}`);
+  if (sc.maximum !== undefined) notes.push(`max: ${sc.maximum}`);
+  if (sc.maxLength !== undefined) notes.push(`maxLength: ${sc.maxLength}`);
+  return notes.join(", ");
 }
 
 function specProp(name, sc, required, depth) {
@@ -831,7 +831,7 @@ function specProp(name, sc, required, depth) {
     const r = document.createElement("span");
     r.className = "req";
     r.textContent = "※";
-    r.title = "必須";
+    r.title = "required";
     k.append(r);
   }
   const d = document.createElement("span");
@@ -848,7 +848,7 @@ function specProp(name, sc, required, depth) {
   if (obj && depth < 4) {
     const det = document.createElement("details");
     const sum = document.createElement("summary");
-    sum.textContent = "中身";
+    sum.textContent = "Schema";
     det.append(sum);
     det.addEventListener("toggle", () => {
       if (det.open && det.children.length === 1) det.append(...specProps(obj, depth + 1));
@@ -871,7 +871,7 @@ function specBlock(title, sc) {
   if (!sc) {
     const p = document.createElement("div");
     p.className = "none";
-    p.textContent = "なし";
+    p.textContent = "None";
     out.push(p);
     return out;
   }
@@ -895,12 +895,12 @@ function specOf(method, url) {
   const params = op.parameters ?? [];
   if (params.length > 0) {
     const h = document.createElement("h5");
-    h.textContent = "パラメータ";
-    spec.append(h, ...params.map((p) => specProp(`${p.name}（${p.in === "path" ? "パス" : "クエリ"}）`, p.schema, p.required, 0)));
+    h.textContent = "Parameters";
+    spec.append(h, ...params.map((p) => specProp(`${p.name} (${p.in})`, p.schema, p.required, 0)));
   }
   const body = op.requestBody?.content;
-  if (method !== "get") spec.append(...specBlock("リクエスト", body ? Object.values(body)[0].schema : null));
-  spec.append(...specBlock("レスポンス", op.responses["200"]?.content?.["application/json"]?.schema ?? null));
+  if (method !== "get") spec.append(...specBlock("Request", body ? Object.values(body)[0].schema : null));
+  spec.append(...specBlock("Response", op.responses["200"]?.content?.["application/json"]?.schema ?? null));
   return spec;
 }
 
