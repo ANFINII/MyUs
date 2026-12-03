@@ -111,6 +111,13 @@ button.btn { color: var(--ink); font: inherit; font-size: 13px; cursor: pointer;
 .md blockquote { padding: 8px 16px; border-left: 4px solid var(--teal); border-radius: 0 8px 8px 0; background: var(--panel2); color: var(--muted); }
 .md hr { margin: 32px 0; border: 0; border-top: 1px solid var(--line); }
 .md img { max-width: 100%; }
+.md .dark-only { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .md .light-only { display: none; }
+  :root:not([data-theme="light"]) .md .dark-only { display: inline; }
+}
+:root[data-theme="dark"] .md .light-only { display: none; }
+:root[data-theme="dark"] .md .dark-only { display: inline; }
 .md .mermaid { margin: 0 0 16px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; text-align: center; overflow-x: auto; }
 
 .hidden { display: none !important; }
@@ -606,6 +613,8 @@ async function render(path) {
   for (const img of mdEl.querySelectorAll("img[src]")) {
     const src = img.getAttribute("src");
     if (isExternal(src)) continue;
+    if (src.endsWith("#gh-light-mode-only")) img.classList.add("light-only");
+    if (src.endsWith("#gh-dark-mode-only")) img.classList.add("dark-only");
     const f = await source.read(resolve(path, src));
     if (f) img.src = URL.createObjectURL(f);
   }
