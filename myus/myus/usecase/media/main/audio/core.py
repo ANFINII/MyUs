@@ -8,13 +8,13 @@ from myus.domain.media.audio.validation import HIRES_LONG_SECONDS
 from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, SortOption
 from myus.domain.media.validation import validate_published_at, update_published_at
 from myus.domain.payment.plan import get_plan
-from myus.domain.payment.product.data import PriceData, ProductData
+from myus.domain.payment.product.data import PriceData, ProductData, ProductItemData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, WriteError, InputError, ValidationError
 from myus.utils.enum.media import CommentType, EncodeStatus, MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
-from myus.utils.enum.payment import PriceType, ProductType
+from myus.utils.enum.payment import PriceType, ProductItemType, ProductType
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.convert.audio_converter import probe_audio
@@ -495,8 +495,8 @@ def update_hires(user_id: int, ulid: str, price: int, hires: UploadedFile | None
         ulid=product.ulid if product is not None else "",
         owner_id=user_id,
         type=ProductType.HIRES,
-        object_id=obj.id,
         price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=price),
+        items=[ProductItemData(object_type=ProductItemType.AUDIO, object_id=obj.id)],
     )
     save_ret = atomic_result(lambda: save_hires_data(replace(obj, hires=save_data), save_product))
     if save_ret.is_err:

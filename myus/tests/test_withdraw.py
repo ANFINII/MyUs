@@ -2,7 +2,8 @@ import pytest
 from collections.abc import Callable
 from dataclasses import replace
 from datetime import datetime, timezone
-from myus.db.models.payment import Product, Price, Subscription
+from myus.db.models.channel import Channel
+from myus.db.models.payment import Product, ProductItem, Price, Subscription
 from myus.db.models.user import User
 from myus.domain.payment.provider.data import CancelFailedData
 from myus.usecase.auth.core import withdraw_user
@@ -23,7 +24,9 @@ def add_subscription(fake_payment: FakePayment, user: User, external_id: str, st
 
 
 def add_membership(fake_payment: FakePayment, user: User, seller: User, external_id: str, status: SubscriptionStatus) -> None:
-    product = Product.objects.create(owner=seller, type=ProductType.MEMBERSHIP, object_id=1)
+    channel = Channel.objects.create(owner=seller, name="channel", is_default=False)
+    product = Product.objects.create(owner=seller, type=ProductType.MEMBERSHIP)
+    ProductItem.objects.create(product=product, channel=channel)
     Price.objects.create(product=product, type=PriceType.RECURRING, interval=PriceInterval.MONTH, currency=Currency.JPY, amount=500)
     subscription = replace(provider_subscription(external_id, user.ulid, str(product.ulid), status), started_at=datetime(2026, 9, 1, tzinfo=timezone.utc))
     fake_payment.subscriptions[external_id] = subscription

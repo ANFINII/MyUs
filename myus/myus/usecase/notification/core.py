@@ -153,7 +153,7 @@ def notify_chat_expiring() -> Result[int, FatalError]:
         if len(later_ids) > 0:
             continue
 
-        notified_filter = FilterOption(type_no=NotificationTypeNo.EXPIRE, object_type=NotificationObjectType.CHAT, object_ids=[product.object_id], receiver_id=purchase.user_id, created_after=now - timedelta(days=CHAT_EXPIRE_NOTICE_DAYS))
+        notified_filter = FilterOption(type_no=NotificationTypeNo.EXPIRE, object_type=NotificationObjectType.CHAT, object_ids=[product.items[0].object_id], receiver_id=purchase.user_id, created_after=now - timedelta(days=CHAT_EXPIRE_NOTICE_DAYS))
         notified_ids_ret = repo.get_ids(notified_filter, SortOption(), PageOption(limit=1))
         if notified_ids_ret.is_err:
             return Result.err(notified_ids_ret.err_value)
@@ -162,7 +162,7 @@ def notify_chat_expiring() -> Result[int, FatalError]:
         if len(notified_ids) > 0:
             continue
 
-        obj_ret = create_notification_data(product.owner_id, purchase.user_id, NotificationTypeNo.EXPIRE, product.object_id, NotificationObjectType.CHAT)
+        obj_ret = create_notification_data(product.owner_id, purchase.user_id, NotificationTypeNo.EXPIRE, product.items[0].object_id, NotificationObjectType.CHAT)
         if obj_ret.is_err:
             return Result.err(obj_ret.err_value)
 

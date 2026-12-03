@@ -50,7 +50,7 @@ def create_product_checkout(user_id: int, product_ulid: str, locale: Locale) -> 
         return Result.err(ValidationError("error.notForSale"))
 
     media_repo = get_media_repository(media_type)
-    medias_ret = media_repo.bulk_get([obj.object_id])
+    medias_ret = media_repo.bulk_get([obj.items[0].object_id])
     if medias_ret.is_err:
         return Result.err(medias_ret.err_value)
 

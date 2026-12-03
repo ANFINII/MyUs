@@ -19,6 +19,15 @@ class ProductType(str, Enum):
     MEMBERSHIP = "Membership"
 
 
+class ProductItemType(str, Enum):
+    CHANNEL = "Channel"
+    AUDIO = "Audio"
+    BLOG = "Blog"
+    COMIC = "Comic"
+    PICTURE = "Picture"
+    CHAT = "Chat"
+
+
 class PriceType(str, Enum):
     ONE_TIME = "OneTime"
     RECURRING = "Recurring"

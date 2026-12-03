@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from myus.utils.enum.i18n import Currency
-from myus.utils.enum.payment import PriceInterval, PriceType, ProductType
+from myus.utils.enum.payment import PriceInterval, PriceType, ProductItemType, ProductType
 
 
 @dataclass(frozen=True, slots=True)
@@ -14,10 +14,16 @@ class PriceData:
 
 
 @dataclass(frozen=True, slots=True)
+class ProductItemData:
+    object_type: ProductItemType
+    object_id: int
+
+
+@dataclass(frozen=True, slots=True)
 class ProductData:
     id: int
     ulid: str
     owner_id: int
     type: ProductType
-    object_id: int
     price: PriceData
+    items: list[ProductItemData]

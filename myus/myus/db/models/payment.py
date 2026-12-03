@@ -1,8 +1,12 @@
 import datetime
+from functools import reduce
+from operator import or_
 from django_ulid.models import ulid
 from django.db import models
 from myus.utils.constants.choice import CURRENCY_CHOICES, PROVIDER_CHOICES, PRODUCT_TYPE_CHOICES, PRICE_TYPE_CHOICES, PRICE_INTERVAL_CHOICES, PAYMENT_STATUS_CHOICES, LEDGER_ENTRY_TYPE_CHOICES, PAYOUT_STATUS_CHOICES, SUBSCRIPTION_STATUS_CHOICES, WEBHOOK_EVENT_TYPE_CHOICES
 from myus.utils.enum.payment import SubscriptionStatus, PaymentStatus, PayoutStatus
+from .channel import Channel
+from .media import Audio, Blog, Chat, Comic, Picture
 from .user import User
 
 DATETIME_MIN = datetime.datetime.min.replace(tzinfo=datetime.timezone.utc)
@@ -195,16 +199,40 @@ class Product(models.Model):
     ulid      = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
     owner     = models.ForeignKey(User, on_delete=models.PROTECT, related_name="products", null=True, blank=True)
     type      = models.CharField(max_length=20, choices=PRODUCT_TYPE_CHOICES)
-    object_id = models.BigIntegerField()
 
     def __str__(self):
-        return f"{self.type}:{self.object_id}"
+        return f"{self.type}:{self.ulid}"
 
     class Meta:
         db_table = "product"
         verbose_name_plural = "09 Product"
+
+
+PRODUCT_ITEM_OBJECTS = ["channel", "audio", "blog", "comic", "picture", "chat"]
+
+
+class ProductItem(models.Model):
+    """ProductItem"""
+    id      = models.BigAutoField(primary_key=True)
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="items")
+    channel = models.ForeignKey(Channel, on_delete=models.PROTECT, related_name="product_items", null=True, blank=True)
+    audio   = models.ForeignKey(Audio, on_delete=models.PROTECT, related_name="product_items", null=True, blank=True)
+    blog    = models.ForeignKey(Blog, on_delete=models.PROTECT, related_name="product_items", null=True, blank=True)
+    comic   = models.ForeignKey(Comic, on_delete=models.PROTECT, related_name="product_items", null=True, blank=True)
+    picture = models.ForeignKey(Picture, on_delete=models.PROTECT, related_name="product_items", null=True, blank=True)
+    chat    = models.ForeignKey(Chat, on_delete=models.PROTECT, related_name="product_items", null=True, blank=True)
+
+    def __str__(self):
+        return f"{self.product_id}"
+
+    class Meta:
+        db_table = "product_item"
+        verbose_name_plural = "09 ProductItem"
         constraints = [
-            models.UniqueConstraint(fields=["type", "object_id"], name="uq_product_type_object_id"),
+            models.CheckConstraint(
+                condition=reduce(or_, [models.Q(**{f"{o}__isnull": o != target for o in PRODUCT_ITEM_OBJECTS}) for target in PRODUCT_ITEM_OBJECTS]),
+                name="ck_product_item_one_object",
+            ),
         ]
 
 

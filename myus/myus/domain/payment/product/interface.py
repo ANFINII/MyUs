@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
-from myus.utils.enum.payment import ProductType
+from myus.utils.enum.payment import ProductItemType, ProductType
 from .data import ProductData
 
 
@@ -15,6 +15,7 @@ class FilterOption:
     ulid: str = ""
     owner_id: int = 0
     type: ProductType | None = None
+    object_type: ProductItemType | None = None
     object_ids: list[int] = field(default_factory=list)
 
 
