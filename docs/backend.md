@@ -28,6 +28,7 @@ ids: list[int] = ids_ret.ok_value
 | プライベート | 先頭に `_` | `_internal_method()` |
 | Django Model | 単数形 | `User`・`Video` |
 | テーブル・列・インデックス | [database.md](database.md) の決まり | `created_at`・`is_published`・`ix_comment_parent` |
+| 中身のわからない名前・標準ライブラリと同じ名前 | 使わない | `index.py`・`types` にしない |
 | 複数のドメイン・ファイルで共通に使う部品 | `common.py` | `domain/media/common.py` の `FilterOption`・`SortOption`・`PageOption`、`adapter/outbound/db/common.py` の `get_save_new_ids`・`page_queryset`・`sort_ids`、`utils/functions/common.py` |
 
 ### `_data` の付く関数
@@ -58,6 +59,8 @@ ids: list[int] = ids_ret.ok_value
 | 作る・書き換える・消すのどれになるかが、今の状態で決まる | `save` | POST | `save_follow`・`save_subscribe`・`save_like_media`・`save_reaction` |
 
 - 自分のものは `_me` を付ける: `list_me`・`get_me`。公開のものが無ければ付けない
+- 本人だけの API も公開の API と同じ class に置く。URL は `/media/video/me` のようにし、公開のものが無ければ `/me` を付けない。作成・更新・削除は公開と同じ URL に置く
+- 広告の1件は `get`・`/advertise/{ulid}`、チャンネルの一覧は `list`・`/channel` にする
 - 下のリソースは「動詞_名詞」にする: `get_hires`・`update_hires`・`create_poll_vote`
 - 一覧を返すものを `get` にしない
 - 名詞は単数にする。`list` が複数を表す: `list_follower`・`list_subscribe`・`list_child`。`list_followers` にしない
@@ -194,6 +197,20 @@ domain の Data・Interface・ルール・集約の決まりは [domain.md](doma
   - `convert.py` は同じディレクトリの `core.py` を import しない。`core.py` が `convert.py` を使う向きだけにする
   - ほかのドメインからも読むので、頭に `_` を付けない。`_convert.py` は、同じディレクトリの中だけで読む adapter/outbound のもの
   - adapter からも呼ぶ関数は、ほかの usecase から使っていても `core.py` に置く: `get_user_data`・`get_channel_data`・`get_search_tag_data`。adapter から呼ばないものだけを `convert.py` に置く: `get_author_data`・`get_author_map_data`
+  - 管理画面から呼ぶ本人だけの関数も、公開の関数と同じ `core.py`・`convert.py` に置く
+  - いくつかで使う補助の関数は `usecase/media/common.py`・`usecase/payment/common.py` に置く
+- 大きい `media/`・`payment/` は、種類やすることごとのディレクトリに分ける: `usecase/media/main/video/`・`usecase/payment/subscription/`
+- `media/` の下は次のように分ける。adapter/inbound も同じにする
+
+| ディレクトリ | 置くもの |
+|------|------|
+| `media/` の直下 | ホーム・閲覧・閲覧数 |
+| `media/main/` | 作品そのものの6種類。種類をまたぐ型は `adapter/inbound/media/main/schema.py` |
+| `media/metadata/` | 作品に付ける情報。カテゴリー・ハッシュタグ・親作品と派生作品 |
+| `media/interaction/` | 作品をきっかけにしたやりとり。コメント・メッセージ |
+| `media/collection/` | 作品を集めるもの。シリーズ・プレイリスト・後で見る |
+
+- 投稿者の集計にだけ書く視聴時間は `media/` ではなく `analytics/` に置く
 
 ### Repository層
 
