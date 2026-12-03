@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from typing import assert_never
 from myus.utils.common.result import HistoryCorruptedError, Result
 from myus.utils.enum.payment import SubscriptionStatus
-from .event import SubscriptionActivated, SubscriptionCancellationScheduled, SubscriptionCancellationRevoked, SubscriptionCancellationRequested, SubscriptionCancellationFailed, SubscriptionEnded, SubscriptionEvent, SubscriptionOpened, SubscriptionPaymentPastDue, SubscriptionPlanChanged, SubscriptionRenewed
+from .event import SubscriptionActivated, SubscriptionCancellationScheduled, SubscriptionCancellationRevoked, SubscriptionCancellationRequested, SubscriptionCancellationFailed, SubscriptionEnded, SubscriptionEvent, SubscriptionOpened, SubscriptionPaymentPastDue, SubscriptionPlanChanged, SubscriptionPriceChanged, SubscriptionRenewed
 from .state import ActiveSubscription, EndedSubscription, IncompleteSubscription, PastDueSubscription, SubscriptionDetail, SubscriptionState
 from ...es.data import EventEnvelopeData
 
@@ -39,6 +39,8 @@ def apply(state: SubscriptionState | None, envelope: EventEnvelopeData[Subscript
             return Result.ok(replace(state, detail=replace(state.detail, period_ends_at=period_ends_at), seq=seq, last_occurred_at=occurred_at))
         case IncompleteSubscription() | ActiveSubscription() | PastDueSubscription(), SubscriptionPlanChanged(product_code=product_code, price=price):
             return Result.ok(replace(state, detail=replace(state.detail, product_code=product_code, price=price), seq=seq, last_occurred_at=occurred_at))
+        case IncompleteSubscription() | ActiveSubscription() | PastDueSubscription(), SubscriptionPriceChanged(product_code=product_code, price_ulid=price_ulid, price=price):
+            return Result.ok(replace(state, detail=replace(state.detail, product_code=product_code, price_ulid=price_ulid, price=price), seq=seq, last_occurred_at=occurred_at))
         case IncompleteSubscription(), SubscriptionCancellationScheduled(canceled_at=canceled_at):
             return Result.ok(replace(state, detail=replace(state.detail, canceled_at=canceled_at), seq=seq, last_occurred_at=occurred_at))
         case ActiveSubscription() | PastDueSubscription(), SubscriptionCancellationScheduled(canceled_at=canceled_at):

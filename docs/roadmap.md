@@ -84,17 +84,16 @@
 - Stripe の Price を作るのはサブスクの値段だけ。最初の決済のときに作って `price_external` に入れ、サブスクの決済は Price の ID で行う。買い切りは決済のたびに値段を送り、metadata の `price_ulid` で webhook が price を引く
 - プランごとの機能 `max_ad`・`is_membership` などはコードの `PLANS` のまま、`product.name` で引く。料金と Stripe の Price の ID は、コードと環境変数から price に移す
 - 払い方の列は Stripe の Price と同じく `type` にし、値は OneTime と Recurring にする。Subscription は契約の `subscription` テーブルと紛れるので使わない
-- イベントは `product_code` の代わりに `price_ulid` を持つ。`Subscription.PlanChanged` は、プランを変えるときも値段を変えるときも契約の price が替わるので、`Subscription.PriceChanged` にまとめる。`Transaction.Captured` も `price_ulid` を持つ
+- イベントに `price_ulid` を初期値付きで足す。`product_code` は前のイベントを読むために残す。`Subscription.PlanChanged` は、プランを変えるときも値段を変えるときも契約の price が替わるので、`Subscription.PriceChanged` にまとめる。`Transaction.Captured` も `price_ulid` を持つ
 - `user_plan` はそのまま残す。プランの機能の判定に使う控えで、契約の price の商品の `name` を入れる
 - 本番の決済の記録はすべて残す。法人税法・所得税法の帳簿の7年の保存と、電子帳簿保存法の電子取引のデータの保存のため。イベントの形を変えるときは新しい版を足し、前の版も読み替えて読めるようにする。DB は AWS Backup で月ごとに7年残し、本番に SQL を流す前には手動のスナップショットを取る。手順は [infrastructure.md](infrastructure.md) の「DB のバックアップと戻し方」（#2174）
 - 全体広告は入れない。週の数と地域でその都度金額が決まり、商品のカタログに載るものではないため
 
 PR の分け方：1つずつマージでき、その時点で今の決済が動き続ける大きさに切る。画面の直しは、それを要る PR に含める。列は使う PR で足す。
 
-1. subscription と payment_transaction を price につなぐ。イベントに `price_ulid` と `Subscription.PriceChanged` を足す
-2. 古い列を消す。subscription の `product_code`・`seller_id`・`price_amount`・`price_currency`
-3. 料金・値段を変えたら、今の契約者にも知らせてから当てる
-4. product に `is_active` を足し、メンバーシップを閉じられるようにする。メディアの販売を止めるのも `is_active` にする
+1. 古い列を消す。subscription の `product_code`・`seller_id`・`price_amount`・`price_currency`
+2. 料金・値段を変えたら、今の契約者にも知らせてから当てる
+3. product に `is_active` を足し、メンバーシップを閉じられるようにする。メディアの販売を止めるのも `is_active` にする
 
 まとめ売りと投げ銭は、この作りかえの後に機能として別に作る。テーブルの形はこの作りかえで用意できている。
 

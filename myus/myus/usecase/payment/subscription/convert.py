@@ -23,6 +23,7 @@ from myus.utils.enum.payment import CancelError, PaymentProvider, SubscriptionSt
 from myus.utils.enum.user import PlanName
 from myus.utils.functions.transaction import atomic_result
 from ..common import get_payment_repository, save_payment_customer_data
+from ..product.convert import get_price_data, get_subscription_price_data
 from ..seller.convert import get_seller_ulid_data
 from ...es.convert import handle_command
 from ...user.convert import save_user_data
@@ -104,9 +105,15 @@ def get_subscription_state_data(aggregate_id: str) -> Result[SubscriptionState, 
 
 @Result.shield_exception()
 def save_subscription_event_data(provider_subscription: ProviderSubscriptionData, occurred_at: datetime) -> Result[SubscriptionState, CommandError]:
+    price_ret = get_subscription_price_data(provider_subscription.provider, provider_subscription.price_external_id, provider_subscription.product_code, provider_subscription.started_at)
+    if price_ret.is_err:
+        return Result.err(price_ret.err_value)
+
+    price = price_ret.ok_value
+    price_ulid = price.ulid if price is not None else ""
     repo = injector.get(EventStoreInterface)
     aggregate_id = subscription_aggregate_id(provider_subscription.provider, provider_subscription.external_id)
-    command_ret = handle_command(repo, SUBSCRIPTION_AGGREGATE_TYPE, aggregate_id, replay, lambda state: accept_provider_state(state, provider_subscription, occurred_at), occurred_at)
+    command_ret = handle_command(repo, SUBSCRIPTION_AGGREGATE_TYPE, aggregate_id, replay, lambda state: accept_provider_state(state, provider_subscription, price_ulid, occurred_at), occurred_at)
     if command_ret.is_err:
         return Result.err(command_ret.err_value)
 
@@ -337,6 +344,11 @@ def save_subscription_data(state: SubscriptionState) -> Result[None, FatalError]
         return Result.err(seller_ulid_ret.err_value)
 
     seller_ulid = seller_ulid_ret.ok_value
+    price_ret = get_price_data(detail.price_ulid) if detail.price_ulid != "" else get_subscription_price_data(detail.provider, "", detail.product_code, detail.started_at)
+    if price_ret.is_err:
+        return Result.err(price_ret.err_value)
+
+    price = price_ret.ok_value
     status = convert_status(state)
     obj = SubscriptionData(
         id=ids[0] if len(ids) > 0 else 0,
@@ -344,6 +356,7 @@ def save_subscription_data(state: SubscriptionState) -> Result[None, FatalError]
         seller_id=seller_ulid,
         external_id=detail.external_id,
         product_code=detail.product_code,
+        price_id=price.id if price is not None else 0,
         status=status,
         price=detail.price,
         started_at=detail.started_at,

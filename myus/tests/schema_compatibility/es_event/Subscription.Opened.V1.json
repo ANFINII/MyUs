@@ -59,6 +59,11 @@
         "price": {
           "$ref": "#/$defs/MoneyData"
         },
+        "price_ulid": {
+          "default": "",
+          "title": "Price Ulid",
+          "type": "string"
+        },
         "product_code": {
           "title": "Product Code",
           "type": "string"
@@ -77,10 +82,10 @@
         }
       },
       "required": [
-        "provider",
         "external_id",
         "customer_id",
         "user_ulid",
+        "provider",
         "product_code",
         "price",
         "started_at",
@@ -111,8 +116,8 @@
     }
   },
   "required": [
-    "detail",
-    "status"
+    "status",
+    "detail"
   ],
   "title": "SubscriptionOpened",
   "type": "object"

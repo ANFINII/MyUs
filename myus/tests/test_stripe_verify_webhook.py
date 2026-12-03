@@ -26,7 +26,7 @@ SUBSCRIPTION_OBJECT: dict[str, Any] = {
     "object": "subscription",
     "customer": "cus_1",
     "metadata": {"user_ulid": "01USER", "product_code": "Premium"},
-    "items": {"object": "list", "data": [{"object": "subscription_item", "current_period_end": 1702592000, "price": {"object": "price", "unit_amount": 1200, "currency": "jpy"}}]},
+    "items": {"object": "list", "data": [{"object": "subscription_item", "current_period_end": 1702592000, "price": {"id": "price_1", "object": "price", "unit_amount": 1200, "currency": "jpy"}}]},
     "status": "active",
     "start_date": 1700000000,
     "canceled_at": None,

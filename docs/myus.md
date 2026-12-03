@@ -695,7 +695,8 @@ flowchart TB
 - その人が今使えるかを確かめるとき、つまり `get_purchase_ids_data` に `user_id` を渡したときは、期限が切れていない購入だけを見る。販売をやめる・削除するときの「買った人がいるか」は、期限に関係なく、一度でも買われていれば止める
 
 #### Subscription
-- 継続課金の状態。顧客・決済会社のサブスクリプション ID・商品・契約時の値段・状態・期間を持つ
+- 継続課金の状態。顧客・決済会社のサブスクリプション ID・商品・今の値段 `price`・状態・期間を持つ
+- 今の値段 `price` は、決済会社の Price の ID `price_external_id` から `PriceExternal` をたどって決める。たどれない前の契約は、商品と契約を始めた日時から `get_subscription_price_data` で決める。集約は値段の ulid `price_ulid` を持ち、投影で `price` にする。`price_ulid` の無い前のイベントでも、投影のときに同じように引き直すので、`reproject` で空にならない
 - 料金プランとメンバーシップの両方を持つ。料金プランは `product_code` がプランの名前で、`seller_id` が空。メンバーシップは `product_code` がメンバーシップの `Product` の ulid で、`seller_id` がチャンネルの持ち主の ulid
 - 料金プランの処理は、`SubscriptionFilterOption` の `product_codes` にプランの名前を渡して、プランのサブスクリプションだけを読む。メンバーシップのサブスクリプションは `UserPlan` を変えない
 
@@ -740,7 +741,7 @@ flowchart TB
 
 料金プランの操作：
 
-- プランの変更 `PUT /payment/subscription`・`change_plan`：Stripe のサブスクリプションの料金を差し替え、Stripe が返したサブスクリプションを集約に通す `Subscription.PlanChanged.V1`。すぐに変わり、差額は日割りで次の請求で精算する。Stripe の `proration_behavior=create_prorations`。無料プランへの変更は解約で行う
+- プランの変更 `PUT /payment/subscription`・`change_plan`：Stripe のサブスクリプションの料金を差し替え、Stripe が返したサブスクリプションを集約に通す `Subscription.PriceChanged.V1`。前の `Subscription.PlanChanged.V1` は読むだけで、もう追記しない。すぐに変わり、差額は日割りで次の請求で精算する。Stripe の `proration_behavior=create_prorations`。無料プランへの変更は解約で行う
 - 決済の画面は `GET /payment/subscription`・`get_subscription` で今のサブスクリプションが解約予定かどうかと期間の終わりを読み、解約予定なら「〇〇に解約されます」と出して、変更・解約のボタンを隠す
 - 解約 `POST /payment/subscription/cancel`・`cancel_subscription`：まず集約に解約の要求 `Subscription.CancellationRequested.V1` を記録し、そのイベントの ID を冪等キーにして Stripe で期間の終わりの解約を予約する。成功したら Stripe から今のサブスクリプションを取り直して同じように集約に通し、`Subscription` を直接書かない。webhook を待たずに `canceled_at` が入るので、2回目の解約は Stripe を呼ばずに止まる
   - Stripe に断られたら `Subscription.CancellationFailed.V1` を記録する。通信に失敗して結果が分からないときは要求を残し、次の解約で同じ冪等キーを使って呼び直すので、Stripe 側で二重にならない

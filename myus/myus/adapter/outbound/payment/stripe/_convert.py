@@ -174,6 +174,13 @@ def stripe_price(subscription: stripe.Subscription) -> MoneyData:
     return MoneyData(amount=price.unit_amount or 0, currency=Currency(price.currency.upper()))
 
 
+def stripe_price_external_id(subscription: stripe.Subscription) -> str:
+    items = subscription["items"].data
+    if len(items) == 0:
+        return ""
+    return str(items[0].price.id)
+
+
 def stripe_metadata(subscription: stripe.Subscription, key: str) -> str:
     metadata = subscription.metadata
     return metadata[key] if key in metadata else ""
@@ -192,6 +199,7 @@ def convert_stripe_subscription(subscription: stripe.Subscription) -> ProviderSu
         started_at=stripe_datetime(subscription.start_date),
         period_ends_at=stripe_period_end(subscription),
         canceled_at=stripe_datetime(subscription.canceled_at),
+        price_external_id=stripe_price_external_id(subscription),
     )
 
 

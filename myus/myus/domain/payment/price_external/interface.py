@@ -12,6 +12,7 @@ class SortType(Enum):
 @dataclass(frozen=True, slots=True)
 class FilterOption:
     price_id: int = 0
+    external_id: str = ""
     provider: str = ""
 
 

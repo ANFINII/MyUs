@@ -2,13 +2,13 @@ from datetime import datetime, timezone
 from typing import assert_never
 from myus.utils.common.result import Result, ValidateError, ValidationError
 from myus.utils.enum.payment import CancelError, SubscriptionStatus
-from .event import SubscriptionActivated, SubscriptionCancellationScheduled, SubscriptionCancellationRevoked, SubscriptionCancellationRequested, SubscriptionCancellationFailed, SubscriptionEnded, SubscriptionEvent, SubscriptionOpened, SubscriptionPaymentPastDue, SubscriptionPlanChanged, SubscriptionRenewed
+from .event import SubscriptionActivated, SubscriptionCancellationScheduled, SubscriptionCancellationRevoked, SubscriptionCancellationRequested, SubscriptionCancellationFailed, SubscriptionEnded, SubscriptionEvent, SubscriptionOpened, SubscriptionPaymentPastDue, SubscriptionPriceChanged, SubscriptionRenewed
 from .state import ActiveSubscription, EndedSubscription, IncompleteSubscription, PastDueSubscription, SubscriptionDetail, SubscriptionState
 from ..event.data import ProviderSubscriptionData
 
 
-def accept_provider_state(state: SubscriptionState | None, provider: ProviderSubscriptionData, occurred_at: datetime) -> Result[list[SubscriptionEvent], ValidateError]:
-    detail = convert_detail(provider)
+def accept_provider_state(state: SubscriptionState | None, provider: ProviderSubscriptionData, price_ulid: str, occurred_at: datetime) -> Result[list[SubscriptionEvent], ValidateError]:
+    detail = convert_detail(provider, price_ulid)
     if state is None:
         return Result.ok([SubscriptionOpened(status=provider.status, detail=detail)])
 
@@ -16,8 +16,8 @@ def accept_provider_state(state: SubscriptionState | None, provider: ProviderSub
         return Result.ok([])
 
     events: list[SubscriptionEvent] = []
-    if detail.product_code != state.detail.product_code or detail.price != state.detail.price:
-        events.append(SubscriptionPlanChanged(product_code=detail.product_code, price=detail.price))
+    if detail.product_code != state.detail.product_code or detail.price_ulid != state.detail.price_ulid or detail.price != state.detail.price:
+        events.append(SubscriptionPriceChanged(product_code=detail.product_code, price_ulid=detail.price_ulid, price=detail.price))
 
     is_period_changed = detail.period_ends_at != state.detail.period_ends_at
     match provider.status:
@@ -84,7 +84,7 @@ def fail_cancellation(state: SubscriptionState | None, error: CancelError) -> Re
             assert_never(state)
 
 
-def convert_detail(provider: ProviderSubscriptionData) -> SubscriptionDetail:
+def convert_detail(provider: ProviderSubscriptionData, price_ulid: str) -> SubscriptionDetail:
     return SubscriptionDetail(
         external_id=provider.external_id,
         customer_id=provider.customer_id,
@@ -95,4 +95,5 @@ def convert_detail(provider: ProviderSubscriptionData) -> SubscriptionDetail:
         started_at=provider.started_at,
         period_ends_at=provider.period_ends_at,
         canceled_at=provider.canceled_at,
+        price_ulid=price_ulid,
     )

@@ -17,6 +17,8 @@ class PriceExternalRepository(PriceExternalInterface):
         q_list: list[Q] = []
         if filter.price_id != 0:
             q_list.append(Q(price_id=filter.price_id))
+        if filter.external_id != "":
+            q_list.append(Q(external_id=filter.external_id))
         if len(filter.provider) > 0:
             q_list.append(Q(provider=filter.provider))
 
