@@ -39,11 +39,88 @@
 
 今の `product` は `type` と `object_id` でメディアやチャンネルを指し、値段の列を直に持つ。外部キーではないので DB がつながりを守れず、販売の状態は行があるかないかでしか表せない。そのため、売るのを止めても記録のために行を残す、という状態を表せない。メンバーシップを閉じられるようにする #2153 はこの理由で止めている。
 
-一般的な形に寄せ、何を売るかの `product` と、料金・値段の `price` に分ける。プランもメンバーシップもメディアの販売も同じ形にし、違うのは持ち主だけにする。プランは MyUs 公式、メンバーシップとメディアはチャンネルの持ち主のユーザーが売る。
+一般的な形に寄せ、何を売るかの `product`・何が含まれるかの `product_item`・料金と値段の `price` に分ける。プランもメンバーシップもメディアの販売も同じ形にし、違うのは商品のオーナーだけにする。プランは MyUs 公式、メンバーシップとメディアはチャンネルの持ち主のユーザーがオーナーになる。
+
+今から対応する払い方は、買い切り・サブスク・まとめ売り・投げ銭の4つ。まとめ売りはほぼ実装の予定、投げ銭は実装するかもしれないので、作りかえの時点で表せる形にしておく。
 
 | テーブル | 列 | 意味 |
 |---|---|---|
-| product | `ulid`・`type`・`seller`・`name`・`is_active` | `type` は Plan・Membership・Blog・Hires・Comic・Picture・Chat など。これからも増える。`seller` は売上を受け取るユーザーで、null なら MyUs 公式 |
+| product | `ulid`・`owner`・`type`・`name`・`is_active` | `type` は Plan・Membership・Blog・Hires・Comic・Picture・Chat・Bundle・Tip など。これからも増える。`owner` は商品のオーナーのユーザーで、null なら MyUs 公式 |
+| product_item | `product`・対象ごとの外部キー | 商品に何が含まれるか。対象ごとの外部キーは `blog`・`comic`・`picture`・`chat`・`audio`・`channel`・`series` などで、1行に1つだけ入れる。単品は1行、まとめ売りは複数行、プランは0行 |
+| price | `ulid`・`product`・`billing`・`pricing`・`currency`・`amount`・`amount_min`・`amount_max`・`interval`・`interval_count`・`is_active` | 下の「払い方」を参照 |
+| price_external | `price`・`provider`・`external_id` | 決済会社の Price の ID。別の決済会社を足せるように、決済会社ごとに分ける |
+| purchase | `product` の代わりに `price` | 一回払いで、どの値段で買ったか |
+| subscription | `price` を足し、`product_code`・`seller_id`・`price_amount`・`price_currency` を消す | くり返し払いで、どの値段で契約しているか。オーナーと金額は price からたどる。値段を変えると契約も新しい price に替わるので、金額を写して持たない |
+| payment_transaction | `price` を足す。null 可 | 商品ごとの売上の明細を、イベントをたどらずに出せるようにする |
+
+払い方：
+
+| 列 | 値 | 意味 |
+|---|---|---|
+| `billing` | OneTime・Recurring | 一回払いか、くり返し払うか |
+| `pricing` | Fixed・Custom | 金額の決め方。Fixed は決めた金額、Custom は買う人が決める |
+| `amount` | | Fixed は金額、Custom は最初に出す金額 |
+| `amount_min`・`amount_max` | | Custom のときに入れられる金額の範囲 |
+| `interval`・`interval_count` | Month・Year と回数 | Recurring のときだけ使う |
+
+| 払い方 | `type` | `billing` | `pricing` | `product_item` |
+|---|---|---|---|---|
+| 買い切り | Blog・Hires・Comic・Picture・Chat | OneTime | Fixed | 対象のメディア1行 |
+| サブスク | Plan・Membership | Recurring | Fixed | プランは0行、メンバーシップはチャンネル1行 |
+| まとめ売り | Bundle | OneTime | Fixed | 含めるメディアの行、またはシリーズ1行 |
+| 投げ銭 | Tip | OneTime | Custom | チャンネル1行 |
+
+決めたこと：
+
+- 何の商品かは `product_item` で表す。対象ごとの外部キーにして DB がつながりを守れるようにし、1行に1つだけ入る決まりは DB の制約で守る。種類が増えたら、`type` の値と `product_item` の外部キーを足す
+- 買ったものを見られるかは、そのメディアを含む `product_item` の商品の購入があるかで決める。単品で買っても、まとめ売りで買っても同じ判定になる
+- 商品のオーナーはチャンネルではなくユーザーにする。口座の `payment_seller` も決済の記録の `payment_transaction.seller` もユーザーにひもづくため。チャンネルを消しても売上の記録のオーナーが分かる
+- 列の名前は `owner` にする。`user` は `purchase.user` の買った人と逆の意味になり、`seller` は口座の `payment_seller` と紛れるため。オーナーは値段を決め、閉じる・販売を止める人で、今は売上も受け取る。売上を複数の人に分けるときは別のテーブルで足す
+- どの `type` にどの払い方を許すかは、domain の validation に書く。例：メディアは OneTime の Fixed だけ、Custom は OneTime だけ
+- 期間つきの買い切りは price で表さず、今と同じく購入の `expires_at` で持つ。期間がチャットごとに違うため
+- 売るのを止める・メンバーシップを閉じるときは `is_active=False` にして行を残す。今のメンバーの webhook や購入の記録がたどれるようにするため
+- 料金・値段を変えるときは price を書き換えず、新しい行を作る
+- 月額の料金・値段を変えたら、Netflix と同じく今の契約者にも新しいものを当てる。前もって知らせ、その後の請求日から変える。プランもメンバーシップも同じ
+- price を作ったら、Stripe の Product と Price も API で作って `price_external` に入れ、決済はいつも Price の ID で行う。webhook も Price の ID から price を引く
+- プランごとの機能 `max_ad`・`is_membership` などはコードの `PLANS` のまま、`product.name` で引く。料金と Stripe の Price の ID は、コードと環境変数から price に移す
+- `billing` の値は OneTime と Recurring にする。Stripe の Price と同じ名前。Subscription は契約の `subscription` テーブルと紛れるので使わない
+- イベントは `product_code` の代わりに `price_ulid` を持つ。`Subscription.PlanChanged` は、プランを変えるときも値段を変えるときも契約の price が替わるので、`Subscription.PriceChanged` にまとめる。`Transaction.Captured` も `price_ulid` を持つ
+- `user_plan` はそのまま残す。プランの機能の判定に使う控えで、契約の price の商品の `name` を入れる
+- 全体広告は入れない。週の数と地域でその都度金額が決まり、商品のカタログに載るものではないため
+
+PR の分け方：1つずつマージでき、その時点で今の決済が動き続ける大きさに切る。画面の直しは、それを要る PR に含める。
+
+1. product の `seller` を `owner` にし、`name`・`is_active` を足す
+2. price を作り、値段の列を product から price に移す。値段の範囲の validation も price に移す
+3. product_item を作り、`type` と `object_id` で探すのをやめる。見られるかの判定を product_item の購入で行う
+4. price_external を作り、price を作ったら Stripe の Product と Price を作る。メディアとメンバーシップの checkout を Price の ID で行う
+5. プランを product と price に載せる。環境変数の Price の ID と `PLANS` の料金をやめ、料金の一覧を price から返す
+6. purchase を price につなぐ。webhook は Stripe の Price の ID から price を引く
+7. subscription と payment_transaction を price につなぐ。イベントに `price_ulid` と `Subscription.PriceChanged` を足す
+8. 古い列を消す。product の `object_id`・`currency`・`price`、subscription の `product_code`・`seller_id`・`price_amount`・`price_currency`
+9. 料金・値段を変えたら、今の契約者にも知らせてから当てる
+10. メンバーシップを `product.is_active` で閉じられるようにする。#2153 をこの形に作り直す
+
+まとめ売りと投げ銭は、この作りかえの後に機能として別に作る。テーブルの形はこの作りかえで用意できている。
+
+あとで足すもの：今は作らず、使うときに足す。どれも今の列の意味を変えずに足せる。
+
+- 無料のお試し期間：price に `trial_days` を足す。例：メンバーシップの初月無料
+- 使った分だけ払う：`pricing` に Metered を足す。Recurring だけで使う。例：AI の利用分
+- 割引・クーポン：price を書き換えず、クーポンのテーブルを足して checkout で当てる
+- ポイント・プリペイド：お金とは別の仕組みなので、入れるときに別に設計する
+- 売上を複数の人に分ける：分け方のテーブルを足す。例：派生の作品の売上を親作品の投稿者にも分ける
+
+決めていないこと：
+
+- 本番の決済の記録を残す必要があるか。本物の決済がまだ無ければ、決済のテーブルとイベントを作り直せる
+- 知らせてから何日後の請求日から変えるか。例：30日
+- 今の契約者の値段の替え方。Stripe のサブスクのスケジュール機能で予約するか、自前で毎日動かすか
+- `amount` を税込にするか。日本の表示の決まりに合わせて税込にする案
+- #2153 は `is_closed` をやめ、この作りかえの後に `product.is_active` で閉じる形に直す
+
+---|---|---|
+| product | `ulid`・`type`・`owner`・`name`・`is_active` | `type` は Plan・Membership・Blog・Hires・Comic・Picture・Chat など。これからも増える。`owner` は商品のオーナーのユーザーで、null なら MyUs 公式 |
 | price | `ulid`・`product`・`currency`・`amount`・`interval`・`external_id`・`is_active` | `interval` が月なら月額、null なら一回払い。`external_id` は Stripe の Price の ID |
 | purchase | `product` の代わりに `price` | 一回払いで、どの値段で買ったか |
 | subscription | `product_code` の代わりに `price` | 月額で、どの値段で契約しているか |
@@ -51,7 +128,8 @@
 決めたこと：
 
 - 何の商品かは、対象の側から product を外部キーで指す。例：`blog.product`・`channel.membership_product`。プランは対象が無いので、`type` が Plan の product を `name` で引く。種類が増えたら、`type` の値と対象のテーブルの列を足すだけにする
-- 持ち主はチャンネルではなくユーザーにする。口座の `payment_seller` も決済の記録の `payment_transaction.seller` もユーザーにひもづくため。チャンネルを消しても売上の記録の持ち主が分かる
+- 商品のオーナーはチャンネルではなくユーザーにする。口座の `payment_seller` も決済の記録の `payment_transaction.seller` もユーザーにひもづくため。チャンネルを消しても売上の記録のオーナーが分かる
+- 列の名前は `owner` にする。`user` は `purchase.user` の買った人と逆の意味になり、`seller` は口座の `payment_seller` と紛れるため。オーナーは値段を決め、閉じる・販売を止める人で、今は売上も受け取る。売上を複数の人に分けるときは別のテーブルで足す
 - 売るのを止める・メンバーシップを閉じるときは `is_active=False` にして行を残す。今のメンバーの webhook や購入の記録がたどれるようにするため
 - 料金・値段を変えるときは price を書き換えず、新しい行を作る
 - 月額の料金・値段を変えたら、Netflix と同じく今の契約者にも新しいものを当てる。前もって知らせ、その後の請求日から変える。プランもメンバーシップも同じ
