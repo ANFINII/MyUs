@@ -89,6 +89,7 @@ export default function ChannelEdit(props: Props): React.JSX.Element {
             </HStack>
           </div>
           <Input label={t('setting.channelCreate.name')} name="name" value={values.name} maxLength={50} required error={error} onChange={handleInput} />
+          <Textarea label={t('setting.channelCreate.description')} name="description" className={style.content} defaultValue={values.description} onChange={handleText} />
           <div className={editStyle.member}>
             <span>{t('setting.mypage.membership')}</span>
             <HStack gap="8">
@@ -96,7 +97,6 @@ export default function ChannelEdit(props: Props): React.JSX.Element {
               <Button color="white" size="s" name={price ? t('action.edit') : t('setting.mypage.membershipCreate')} onClick={handleMembershipModal} />
             </HStack>
           </div>
-          <Textarea label={t('setting.channelCreate.description')} name="description" className={style.content} defaultValue={values.description} onChange={handleText} />
         </VStack>
       </form>
       <MembershipModal open={isMembershipModal} onClose={handleMembershipModal} channelUlid={channel.ulid} plan={plan} />
