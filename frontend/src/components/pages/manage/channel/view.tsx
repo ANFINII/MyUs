@@ -115,6 +115,18 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
       },
     },
     {
+      key: 'detail',
+      header: t('manage.table.detail'),
+      align: 'center',
+      className: style.narrow,
+      cellClass: style.detail,
+      cell: (r) => (
+        <Link href={`/userpage/${r.channel.owner.ulid}`} className={style.detail_link}>
+          <IconArrow size="16" type="external" />
+        </Link>
+      ),
+    },
+    {
       key: 'isDefault',
       header: t('manage.channel.default'),
       align: 'center',
@@ -130,18 +142,6 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
       sortValue: (r) => (r.channel.archivedAt ? 1 : 0),
       className: style.normal,
       cell: (r) => (r.channel.archivedAt ? t('manage.channel.archivedStatus') : t('manage.channel.publicStatus')),
-    },
-    {
-      key: 'detail',
-      header: t('manage.table.detail'),
-      align: 'center',
-      className: style.narrow,
-      cellClass: style.detail,
-      cell: (r) => (
-        <Link href={`/userpage/${r.channel.owner.ulid}`} className={style.detail_link}>
-          <IconArrow size="16" type="external" />
-        </Link>
-      ),
     },
     {
       key: 'createdAt',
