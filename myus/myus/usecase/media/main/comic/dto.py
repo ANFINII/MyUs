@@ -22,6 +22,7 @@ class ComicUpdateDTO:
     title: str
     content: str
     price: int
+    is_on_sale: bool
     free_pages: int
     is_limited: bool
     is_published: bool

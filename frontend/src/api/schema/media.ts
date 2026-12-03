@@ -142,6 +142,7 @@ export interface AudioUpdateIn extends MediaUpdateIn {
 
 export interface HiresIn {
   price: number
+  isOnSale: boolean
   hires?: File
 }
 
@@ -198,6 +199,7 @@ export interface BlogUpdateIn extends MediaUpdateIn {
   richtext: string
   paidText: string
   price: number
+  isOnSale: boolean
   isPromotion: boolean
   image?: File
 }
@@ -238,6 +240,7 @@ export interface ComicCreateIn extends MediaCreateIn {
 
 export interface ComicUpdateIn extends MediaUpdateIn {
   price: number
+  isOnSale: boolean
   freePages: number
   pages: string[]
   image?: File
@@ -282,6 +285,7 @@ export interface PictureCreateIn extends MediaCreateIn {
 
 export interface PictureUpdateIn extends MediaUpdateIn {
   price: number
+  isOnSale: boolean
   isCommercial: boolean
   images: string[]
   newImages?: File[]
@@ -332,6 +336,7 @@ export interface ChatCreateIn extends MediaCreateIn {
 
 export interface ChatUpdateIn extends MediaUpdateIn {
   price: number
+  isOnSale: boolean
   endsOn?: Date
   saleEndsOn?: Date
 }

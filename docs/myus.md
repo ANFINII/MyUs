@@ -260,7 +260,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
   - ハイレゾ音源はオーディオの集約の中に置く。`AudioData.hires: HiresData | None`。オーディオの Repository が一緒に取り、`bulk_save` でハイレゾ音源の作成・更新・削除まで行う。`hires` を `None` にして保存すると、ハイレゾ音源の行も消える
   - 値段は 300〜5,000。ドルは 3.00〜50.00。値段は `Product` に持つ
   - 長さが1時間以上のハイレゾ音源を投稿できるのは `Plan.is_long_hires` が真のプランだけ。アップロードのときに ffprobe で長さを読み、`HIRES_LONG_SECONDS` 以上でプランが足りなければ `error.hiresLongPlanRequired` にする。長さは保存しないので、プランを下げても、上げてあるハイレゾ音源はそのまま売れる
-  - 購入した人がいるときは、販売をやめることも、楽曲を削除することもできない。`error.saleStopPurchased`・`error.deletePurchased`
+  - 購入した人がいるときは、ハイレゾ音源を外すことも、楽曲を削除することもできない。`error.saleStopPurchased`・`error.deletePurchased`。販売を止めることはできる
   - ファイルは変換せずに、公開しない置き場 `STORAGES["private"]` に置く。開発は `myus/private`、本番は別の S3 のバケット
   - 詳細 `GET /media/audio/{ulid}` は、`hires`・`product`・`is_purchased` を返す。`hires` はサンプリングレートとビット深度で、売っていなければ null。`product` は `ulid`・`price`。ファイルの場所は返さない
   - ダウンロード `GET /media/audio/{ulid}/hires`・`get_hires_url`：投稿者と購入した人にだけ、5分 `PRIVATE_URL_EXPIRE` だけ使える URL を返す。購入していなければ `error.hiresNotPurchased`
@@ -277,7 +277,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
   - 売れる人の条件と通貨の決め方は「Product」の節。有料部分か値段を変えるときだけ確かめるので、プランを下げても、付けてある有料部分はそのまま売れ、ほかの項目の編集もできる
   - 値段は 300〜50,000。ドルはセントで同じ数。値段の範囲は `domain/payment/product/validation.py` が確かめる。有料部分と値段の組み合わせの誤りは FE で出す
   - 5,000 を超える値段を付けられるのは `Plan.is_high_price` が真のプランだけで、足りなければ `error.highPricePlanRequired` にする。境の値は `standard_price_max`。値段を変えるときだけ確かめるので、プランを下げても、付けてある値段のまま売れる
-  - 購入した人がいるときは、有料部分を空にすることも、記事を削除することもできない。`error.saleStopPurchased`・`error.deletePurchased`
+  - 購入した人がいるときは、有料部分を空にして無料にすることも、記事を削除することもできない。`error.saleStopPurchased`・`error.deletePurchased`。販売を止めることはできる
   - 詳細 `GET /media/blog/{ulid}` は、投稿者本人と買った人にだけ `paid_text` を返す。ほかの人には空にして、`product` と `is_purchased` を返す。`product` は `ulid`・`price` で、売っていなければ null。一覧には有料部分を入れない
   - 買う：`POST /payment/product/checkout` に `product.ulid` を送る。「Product」の節
 
@@ -329,7 +329,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
     - スレッドの返信 `GET /media/interaction/message/{message_ulid}`・メッセージの作成・編集は、参加できない人には `error.chatNotPurchased` を返す。自分のメッセージの削除は、参加できる期限が切れてもできる
     - WebSocket は、Cookie の `access_token` でユーザーを確かめ、参加できない人の接続を閉じる
   - 詳細画面では、参加できない人にはメッセージの欄の代わりに購入の枠 `widgets/Paywall` を出し、WebSocket につながない。販売の締め切りがあれば枠に出す。締め切りを過ぎたら、購入のボタンの代わりに「販売は終わりました」と出す。締め切りの日は、日付だけを今日の日付と比べる
-  - 購入した人がいるときは、販売をやめることも、販売の締め切りを早めることも、チャットを削除することもできない。`error.saleStopPurchased`・`error.salePeriodShortened`・`error.deletePurchased`
+  - 購入した人がいるときは、無料にすることも、販売の締め切りを早めることも、チャットを削除することもできない。販売を止めることはできる。`error.saleStopPurchased`・`error.salePeriodShortened`・`error.deletePurchased`
   - 購入した人がいるときは、期限は延ばすことしかできない。早める・外す・期限の無いチャットに付けるのは `error.periodShortened`
   - 期限を延ばすと、前の期限を参加できる期限にしている購入の `expires_at` を、新しい期限まで延ばす。チャットの保存と同じトランザクションで行う `extend_chat_purchase_data`。延びた人には、投稿者から通知 `Extend` を送る。通知設定はチャットの通知 `is_chat` に従う
   - 参加できる期限が3日以内に切れる人には、投稿者から通知 `Expire` を送る。`notify_chat_expiring` が1日2回探す。同じチャットをもっと先の期限で買い直した人には送らず、3日以内に同じ通知を送っていれば送り直さない。通知設定はチャットの通知 `is_chat` に従う
@@ -661,7 +661,10 @@ flowchart TB
 | `Chat` | `chat` | チャットへの参加 |
 | `Membership` | `channel` | メンバー限定の投稿 |
 
-- 売っているかは `is_active` で表す。今はメンバーシップを閉じるときだけ `False` にする。行は消さない
+- 売っているかは `is_active` で表す。行は消さない
+- 有料コンテンツの販売を止めるのは、更新の入力の `is_on_sale` を偽にしたとき。新しく買えなくなり `error.saleClosed`、買った人は今までどおり見られる。買っていない人には有料の部分を見せず、画面は「販売は終わりました」を出す。値段は残るので、もう一度売るときは `is_on_sale` を真に戻す
+- 無料にするのは、値段を 0 にするか有料部分を空にしたとき。商品を消すので、買った人がいるとできない `error.saleStopPurchased`。そのときは販売を止める
+- メンバーシップは、閉じるときに `False` にする
 - 商品のオーナー `owner` は、値段を決め、販売を止める人で、売上も受け取る。User への FK で、空なら MyUs 公式。MyUs 公式の商品はプランだけ
 - 名前 `name` は、今はプランだけが使い、プランの名前を入れる。プランの商品は `get_plan_product_data` で種類と名前から引く。プラン以外は空
 - 値段を付けられるのは `Plan.is_paid_content` が真のプランで、口座の登録が済んでいる人だけ。メンバーシップは `Plan.is_membership`

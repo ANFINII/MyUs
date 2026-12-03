@@ -23,6 +23,7 @@ class ChatUpdateDTO:
     title: str
     content: str
     price: int
+    is_on_sale: bool
     ends_on: date | None
     sale_ends_on: date | None
     is_limited: bool

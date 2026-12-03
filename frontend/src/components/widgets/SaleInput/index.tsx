@@ -8,6 +8,7 @@ import PlanHint from 'components/widgets/PlanHint'
 
 interface Props {
   isSale: boolean
+  isStopped?: boolean
   price: number
   currency: Currency
   isAvailable: boolean
@@ -15,10 +16,11 @@ interface Props {
   children?: React.ReactNode
   onSale: () => void
   onPrice: (price: number) => void
+  onStop?: () => void
 }
 
 export default function SaleInput(props: Props): React.JSX.Element {
-  const { isSale, price, currency, isAvailable, isEnabled, children, onSale, onPrice } = props
+  const { isSale, isStopped = false, price, currency, isAvailable, isEnabled, children, onSale, onPrice, onStop } = props
 
   const { t } = useTranslation()
   const [text, setText] = useState<string>(priceText(price, currency))
@@ -37,6 +39,8 @@ export default function SaleInput(props: Props): React.JSX.Element {
       {isSale && (
         <>
           <Input label={t('manage.form.price', { currency })} type="number" name="price" value={text} onChange={handlePrice} />
+          {onStop && <ToggleCard label={t('manage.form.saleStop')} isActive={isStopped} onClick={onStop} />}
+          {onStop && <span>{t('manage.form.saleStopHint')}</span>}
           {children}
         </>
       )}

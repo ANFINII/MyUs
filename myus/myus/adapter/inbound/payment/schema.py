@@ -11,6 +11,7 @@ class MoneyOut(BaseModel):
 
 class ProductOut(BaseModel):
     ulid: str
+    is_active: bool
     price: MoneyOut
 
 

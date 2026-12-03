@@ -23,6 +23,7 @@ class PictureUpdateDTO:
     title: str
     content: str
     price: int
+    is_on_sale: bool
     is_commercial: bool
     is_limited: bool
     is_published: bool

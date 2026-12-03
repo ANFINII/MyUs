@@ -43,6 +43,7 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const { title, content, isCommercial, isLimited, isPublished, publishedAt, category } = data
   const price = data.product?.price.amount ?? 0
   const currency = data.product?.price.currency ?? seller.currency
+  const isOnSale = data.product?.isActive ?? true
   const categoryUlid = category.ulid
 
   const router = useRouter()
@@ -52,7 +53,7 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const { error, validate } = useRequired()
   const [isSale, setIsSale] = useState<boolean>(!!data.product)
   const [images, setImages] = useState<ImageItem[]>(data.images.map((image) => ({ key: image.path, src: image.url })))
-  const [values, setValues] = useState<Omit<PictureUpdateIn, 'images'>>({ title, content, price, isCommercial, isLimited, isPublished, publishedAt, categoryUlid })
+  const [values, setValues] = useState<Omit<PictureUpdateIn, 'images'>>({ title, content, price, isOnSale, isCommercial, isLimited, isPublished, publishedAt, categoryUlid })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -63,6 +64,7 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleSale = () => setIsSale(!isSale)
+  const handleStop = () => setValues({ ...values, isOnSale: !values.isOnSale })
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleCommercial = () => setValues({ ...values, isCommercial: !values.isCommercial })
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
@@ -111,12 +113,14 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
           <ImageListEditor label={t('manage.form.image')} addLabel={t('manage.form.imageAdd')} hint={t('manage.form.imageHint')} items={images} max={PICTURE_IMAGE_MAX} required error={error} onChange={setImages} />
           <SaleInput
             isSale={isSale}
+            isStopped={!values.isOnSale}
             price={values.price}
             currency={currency}
             isAvailable={seller.isAvailable || !!data.product}
             isEnabled={seller.isEnabled || !!data.product}
             onSale={handleSale}
             onPrice={handlePrice}
+            onStop={data.product ? handleStop : undefined}
           >
             <ToggleCard label={t('manage.form.commercial')} isActive={values.isCommercial} onClick={handleCommercial} />
           </SaleInput>

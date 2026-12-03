@@ -39,6 +39,7 @@ export default function HiresSale(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const [text, setText] = useState<string>(priceText(product?.price.amount ?? 0, currency))
   const [isSale, setIsSale] = useState<boolean>(!!hires)
+  const [isOnSale, setIsOnSale] = useState<boolean>(product?.isActive ?? true)
   const [file, setFile] = useState<File | null>(null)
   const [fileHires, setFileHires] = useState<HiresOut | undefined>(undefined)
 
@@ -48,6 +49,7 @@ export default function HiresSale(props: Props): React.JSX.Element {
   const selectedHires = file === null ? hires : fileHires
 
   const handleSale = () => setIsSale(!isSale)
+  const handleSaleStop = () => setIsOnSale(!isOnSale)
   const handlePrice = (e: ChangeEvent<HTMLInputElement>) => setText(e.target.value)
 
   const handleFile = async (selected: File) => {
@@ -62,7 +64,7 @@ export default function HiresSale(props: Props): React.JSX.Element {
       handleToast(error, true)
       return
     }
-    const request: HiresIn = file === null ? { price } : { price, hires: file }
+    const request: HiresIn = file === null ? { price, isOnSale } : { price, isOnSale, hires: file }
     handleLoading(true)
     const ret = await putHires(ulid, request)
     handleLoading(false)
@@ -100,6 +102,8 @@ export default function HiresSale(props: Props): React.JSX.Element {
           <InputFile label={t('manage.hires.file')} accept=".flac,audio/flac" onChange={handleFile} />
           <p className={style.hires_note}>{selectedHires ? hiresLabel(selectedHires) : t('manage.hires.fileHint')}</p>
           <Input label={t('manage.form.price', { currency })} type="number" name="hiresPrice" value={text} onChange={handlePrice} />
+          {product && <ToggleCard label={t('manage.form.saleStop')} isActive={!isOnSale} onClick={handleSaleStop} />}
+          {product && <span>{t('manage.form.saleStopHint')}</span>}
           <HStack gap="4">
             <Button color="green" size="s" name={t('action.save')} loading={loading} onClick={handleSave} />
             {hires && <Button color="red" size="s" name={t('manage.hires.stop')} loading={loading} onClick={handleStop} />}

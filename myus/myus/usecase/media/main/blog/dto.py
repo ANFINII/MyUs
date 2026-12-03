@@ -28,6 +28,7 @@ class BlogUpdateDTO:
     richtext: str
     paid_text: str
     price: int
+    is_on_sale: bool
     is_promotion: bool
     is_limited: bool
     is_published: bool

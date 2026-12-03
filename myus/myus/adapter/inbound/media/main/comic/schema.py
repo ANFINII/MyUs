@@ -21,6 +21,7 @@ class ComicUpdateIn(BaseModel):
     title: Title
     content: str
     price: int
+    is_on_sale: bool
     free_pages: int
     is_limited: bool
     is_published: bool

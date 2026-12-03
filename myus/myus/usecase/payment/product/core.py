@@ -44,6 +44,10 @@ def create_product_checkout(user_id: int, product_ulid: str, locale: Locale) -> 
 
     objs = objs_ret.ok_value
     obj = objs[0]
+    if not obj.is_active:
+        log.info("sale stopped", product_ulid=product_ulid)
+        return Result.err(ValidationError("error.saleClosed"))
+
     media_type = product_media_type(obj.type)
     if media_type is None:
         log.warning("not media product", product_ulid=product_ulid)

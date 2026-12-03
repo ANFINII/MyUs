@@ -40,6 +40,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   const { title, content, endsOn, saleEndsOn, isLimited, isPublished, publishedAt, category } = data
   const price = data.product?.price.amount ?? 0
   const currency = data.product?.price.currency ?? seller.currency
+  const isOnSale = data.product?.isActive ?? true
   const categoryUlid = category.ulid
 
   const router = useRouter()
@@ -48,7 +49,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [isSale, setIsSale] = useState<boolean>(!!data.product)
-  const [values, setValues] = useState<ChatUpdateIn>({ categoryUlid, title, content, price, endsOn, saleEndsOn, isLimited, isPublished, publishedAt })
+  const [values, setValues] = useState<ChatUpdateIn>({ categoryUlid, title, content, price, isOnSale, endsOn, saleEndsOn, isLimited, isPublished, publishedAt })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -61,6 +62,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   const handleEndsOn = (endsOn: Date) => setValues({ ...values, endsOn })
   const handleEndsOnClear = () => setValues({ ...values, endsOn: undefined })
   const handleSale = () => setIsSale(!isSale)
+  const handleStop = () => setValues({ ...values, isOnSale: !values.isOnSale })
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleSaleEndsOn = (saleEndsOn: Date) => setValues({ ...values, saleEndsOn })
   const handleSaleEndsOnClear = () => setValues({ ...values, saleEndsOn: undefined })
@@ -108,12 +110,14 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
           <DateSelect label={t('manage.form.period')} value={values.endsOn} mode="future" onChange={handleEndsOn} onClear={handleEndsOnClear} />
           <SaleInput
             isSale={isSale}
+            isStopped={!values.isOnSale}
             price={values.price}
             currency={currency}
             isAvailable={seller.isAvailable || !!data.product}
             isEnabled={seller.isEnabled || !!data.product}
             onSale={handleSale}
             onPrice={handlePrice}
+            onStop={data.product ? handleStop : undefined}
           >
             <DateSelect label={t('manage.form.salePeriod')} value={values.saleEndsOn} mode="future" maxDate={values.endsOn} onChange={handleSaleEndsOn} onClear={handleSaleEndsOnClear} />
           </SaleInput>

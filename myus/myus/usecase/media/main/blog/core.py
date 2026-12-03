@@ -354,7 +354,7 @@ def update_blog(user_id: int, ulid: str, input: BlogUpdateDTO, image: UploadedFi
             log.warning("purchased", ulid=ulid, user_id=user_id)
             return Result.err(ValidationError("error.saleStopPurchased"))
 
-    save_product = product if len(input.paid_text) > 0 else None
+    save_product = replace(product, is_active=input.is_on_sale) if len(input.paid_text) > 0 and product is not None else None
     is_paid_changed = input.paid_text != obj.paid_text or product is None or input.price != product.price.amount
     if len(input.paid_text) > 0 and is_paid_changed:
         currency_ret = get_seller_currency_data(user_id)
@@ -378,7 +378,7 @@ def update_blog(user_id: int, ulid: str, input: BlogUpdateDTO, image: UploadedFi
             owner_id=user_id,
             type=ProductType.BLOG,
             name="",
-            is_active=True,
+            is_active=input.is_on_sale,
             price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price),
             items=[ProductItemData(object_type=ProductItemType.BLOG, object_id=obj.id)],
         )

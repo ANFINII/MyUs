@@ -7,6 +7,7 @@ export interface MoneyOut {
 
 export interface ProductOut {
   ulid: string
+  isActive: boolean
   price: MoneyOut
 }
 

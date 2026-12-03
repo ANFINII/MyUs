@@ -427,7 +427,7 @@ def delete_audios(user_id: int, ulids: list[str]) -> Result[None, InputError]:
 
 
 @Result.shield_exception()
-def update_hires(user_id: int, ulid: str, price: int, hires: UploadedFile | None = None) -> Result[None, WriteError]:
+def update_hires(user_id: int, ulid: str, price: int, is_on_sale: bool, hires: UploadedFile | None = None) -> Result[None, WriteError]:
     upload_ret = validate_uploads([(hires, MediaUpload.HIRES)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
@@ -497,7 +497,7 @@ def update_hires(user_id: int, ulid: str, price: int, hires: UploadedFile | None
         owner_id=user_id,
         type=ProductType.HIRES,
         name="",
-        is_active=True,
+        is_active=is_on_sale,
         price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=price),
         items=[ProductItemData(object_type=ProductItemType.AUDIO, object_id=obj.id)],
     )

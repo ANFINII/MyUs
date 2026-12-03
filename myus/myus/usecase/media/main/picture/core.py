@@ -384,7 +384,7 @@ def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_images:
             log.warning("purchased", ulid=ulid, user_id=user_id)
             return Result.err(ValidationError("error.saleStopPurchased"))
 
-    save_product = product if input.price > 0 else None
+    save_product = replace(product, is_active=input.is_on_sale) if input.price > 0 and product is not None else None
     is_price_changed = product is None or input.price != product.price.amount
     if input.price > 0 and is_price_changed:
         if input.price > standard_price_max(ProductType.PICTURE):
@@ -408,7 +408,7 @@ def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_images:
             owner_id=user_id,
             type=ProductType.PICTURE,
             name="",
-            is_active=True,
+            is_active=input.is_on_sale,
             price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price),
             items=[ProductItemData(object_type=ProductItemType.PICTURE, object_id=obj.id)],
         )

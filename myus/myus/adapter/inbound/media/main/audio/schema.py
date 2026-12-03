@@ -30,6 +30,7 @@ class AudioUpdateIn(BaseModel):
 
 class HiresIn(BaseModel):
     price: int
+    is_on_sale: bool
 
 
 class HiresUrlOut(BaseModel):

@@ -21,6 +21,7 @@ class PictureUpdateIn(BaseModel):
     title: Title
     content: str
     price: int
+    is_on_sale: bool
     is_commercial: bool
     is_limited: bool
     is_published: bool
