@@ -91,19 +91,42 @@ section > p.lead { margin: 0 0 14px; color: var(--muted); }
 button.btn { color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
 
 .viewer { max-width: 1200px; margin: 0 auto; padding: 0 16px 64px; }
-.bar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); background: var(--bg); }
-.bar .btn { flex: none; white-space: nowrap; }
-.bar .file { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
-.jump { order: 1; flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
-@media (max-width: 960px) {
-  .jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(to right, #000 85%, transparent); }
-  .jump::-webkit-scrollbar { display: none; }
+.bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); background: var(--bg); }
+.bar .btn { flex: none; height: 34px; padding: 0 12px; border-radius: 10px; background: var(--panel); white-space: nowrap; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 24px; }
+.head .cat { display: flex; align-items: center; gap: 8px; flex-basis: 100%; font-size: 12px; color: var(--muted); }
+.head .cat::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--accent, var(--line)); }
+.head .cat:empty { display: none; }
+.head h1 { margin: 0; font-size: 24px; line-height: 1.4; }
+.head .file { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.jump { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.menu { position: relative; }
+.menu summary { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 24px; border-radius: 7px; font-size: 13px; color: var(--muted); white-space: nowrap; list-style: none; cursor: pointer; user-select: none; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::after { content: ""; width: 5px; height: 5px; margin: -3px 0 0 auto; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); opacity: .6; transition: transform .15s; }
+.menu[open] summary::after { margin-top: 3px; transform: rotate(-135deg); }
+.menu summary:hover, .menu[open] summary { background: var(--panel2); color: var(--ink); }
+.menu summary i { flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+.menu summary .short { display: none; }
+.menu.has summary { background: var(--panel2); color: var(--ink); font-weight: 600; }
+.pop { position: absolute; top: calc(100% + 10px); left: -4px; z-index: 20; display: flex; flex-direction: column; gap: 2px; min-width: 320px; padding: 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: 0 12px 32px rgba(15, 25, 45, .14), 0 2px 6px rgba(15, 25, 45, .06); }
+.pop b { display: flex; align-items: center; gap: 8px; padding: 4px 10px 6px; font-size: 11px; color: var(--muted); }
+.pop b::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); }
+.pop a { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 8px 10px; border-radius: 8px; text-decoration: none; }
+.pop a:hover { background: var(--panel2); }
+.pop a.on { background: color-mix(in srgb, var(--accent) 12%, transparent); font-weight: 600; }
+.pop a.on code { color: var(--accent); }
+.pop a code { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+@media (max-width: 720px) {
+  .jump { flex: 1; min-width: 0; gap: 2px; }
+  .menu { position: static; min-width: 0; }
+  .menu summary { justify-content: center; gap: 4px; padding: 0 2px; font-size: 12px; }
+  .menu summary::after { display: none; }
+  .menu summary .long { display: none; }
+  .menu summary .short { display: inline; }
+  .pop { left: 0; right: 0; top: 100%; min-width: 0; margin-top: 8px; }
 }
-.jump a { flex: none; padding: 4px 10px; border: 1px solid transparent; border-radius: 999px; font-size: 12px; color: var(--muted); text-decoration: none; white-space: nowrap; }
-.jump a:hover { border-color: var(--accent); color: var(--ink); }
-.jump a.on { border-color: var(--accent); background: var(--panel); color: var(--ink); font-weight: 600; }
-.jump i { flex: none; width: 1px; height: 16px; margin: 0 4px; background: var(--line); }
-.doc { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 32px; margin-top: 24px; }
+.doc { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 32px; margin-top: 16px; }
 .toc { position: sticky; top: 72px; align-self: start; max-height: calc(100vh - 96px); overflow-y: auto; font-size: 13px; }
 .toc b { display: block; margin-bottom: 8px; font-size: 12px; color: var(--muted); }
 .toc a { display: block; padding: 4px 8px; border-left: 2px solid var(--line); color: var(--muted); line-height: 1.5; text-decoration: none; }
@@ -364,25 +387,50 @@ footer { color: var(--muted); font-size: 12px; }
   <div class="bar">
     <button class="btn" id="back" type="button">← 目次</button>
     <nav class="jump" id="jump" aria-label="docs を切りかえる">
-      <a href="myus.md" style="--accent: var(--teal)">設計書</a>
-      <a href="payment.md" style="--accent: var(--teal)">決済システム</a>
-      <a href="features.md" style="--accent: var(--teal)">機能の全貌</a>
-      <a href="ubiquitous.md" style="--accent: var(--teal)">ユビキタス言語</a>
-      <i></i>
-      <a href="architecture.md" style="--accent: var(--violet)">アーキテクチャ</a>
-      <a href="infrastructure.md" style="--accent: var(--violet)">インフラ</a>
-      <a href="aws-architecture.html" style="--accent: var(--violet)">AWS 構成図</a>
-      <i></i>
-      <a href="backend.md" style="--accent: var(--blue)">バックエンド</a>
-      <a href="database.md" style="--accent: var(--blue)">DB の命名</a>
-      <a href="api.md" style="--accent: var(--blue)">API の一覧</a>
-      <a href="frontend.md" style="--accent: var(--blue)">フロントエンド</a>
-      <a href="css.md" style="--accent: var(--blue)">CSS</a>
-      <a href="order.md" style="--accent: var(--blue)">並び順</a>
-      <i></i>
-      <a href="roadmap.md" style="--accent: var(--pink)">ロードマップ</a>
-      <a href="research.md" style="--accent: var(--pink)">競合調査</a>
+      <details class="menu" style="--accent: var(--teal)">
+        <summary><i></i><span class="long">サービスと機能</span><span class="short">サービス</span></summary>
+        <div class="pop">
+          <b>サービスと機能</b>
+          <a href="myus.md"><span>設計書</span><code>myus.md</code></a>
+          <a href="payment.md"><span>決済システム</span><code>payment.md</code></a>
+          <a href="features.md"><span>機能の全貌</span><code>features.md</code></a>
+          <a href="ubiquitous.md"><span>ユビキタス言語</span><code>ubiquitous.md</code></a>
+        </div>
+      </details>
+      <details class="menu" style="--accent: var(--violet)">
+        <summary><i></i><span class="long">アーキテクチャと技術</span><span class="short">技術</span></summary>
+        <div class="pop">
+          <b>アーキテクチャと技術</b>
+          <a href="architecture.md"><span>アーキテクチャ</span><code>architecture.md</code></a>
+          <a href="infrastructure.md"><span>インフラ</span><code>infrastructure.md</code></a>
+          <a href="aws-architecture.html"><span>AWS 構成図</span><code>aws-architecture.html</code></a>
+        </div>
+      </details>
+      <details class="menu" style="--accent: var(--blue)">
+        <summary><i></i><span class="long">コードの決まり</span><span class="short">コード</span></summary>
+        <div class="pop">
+          <b>コードの決まり</b>
+          <a href="backend.md"><span>バックエンド</span><code>backend.md</code></a>
+          <a href="database.md"><span>DB の命名</span><code>database.md</code></a>
+          <a href="api.md"><span>API の一覧</span><code>api.md</code></a>
+          <a href="frontend.md"><span>フロントエンド</span><code>frontend.md</code></a>
+          <a href="css.md"><span>CSS</span><code>css.md</code></a>
+          <a href="order.md"><span>並び順</span><code>order.md</code></a>
+        </div>
+      </details>
+      <details class="menu" style="--accent: var(--pink)">
+        <summary><i></i><span class="long">計画と調査</span><span class="short">計画</span></summary>
+        <div class="pop">
+          <b>計画と調査</b>
+          <a href="roadmap.md"><span>ロードマップ</span><code>roadmap.md</code></a>
+          <a href="research.md"><span>競合調査</span><code>research.md</code></a>
+        </div>
+      </details>
     </nav>
+  </div>
+  <div class="head" id="head">
+    <span class="cat" id="headCat"></span>
+    <h1 id="headTitle"></h1>
     <span class="file" id="path"></span>
   </div>
   <div class="doc">
@@ -399,6 +447,7 @@ function slug(text) {
 }
 
 const q = document.getElementById("q");
+const menus = document.querySelectorAll("#jump details");
 q.addEventListener("input", () => {
   const word = q.value.trim().toLowerCase();
   let shown = 0;
@@ -424,6 +473,7 @@ const viewer = document.getElementById("viewer");
 const mdEl = document.getElementById("md");
 const tocEl = document.getElementById("toc");
 const pathEl = document.getElementById("path");
+const headEl = document.getElementById("head");
 const docEl = document.querySelector(".doc");
 let pageEl = document.getElementById("page");
 const here = new URL("./", location.href).href;
@@ -595,10 +645,26 @@ function openViewer(key, label, isDoc) {
   }
   current = key;
   pathEl.textContent = label;
-  for (const a of document.querySelectorAll("#jump a")) {
-    const f = a.getAttribute("href");
-    a.classList.toggle("on", key === source?.base + f || key === "page:" + f || key.endsWith("/" + f));
+  let title = label;
+  let cat = "";
+  headEl.style.removeProperty("--accent");
+  for (const d of menus) {
+    let has = false;
+    for (const a of d.querySelectorAll("a")) {
+      const f = a.getAttribute("href");
+      const on = key === source?.base + f || key === "page:" + f || key.endsWith("/" + f);
+      a.classList.toggle("on", on);
+      if (!on) continue;
+      has = true;
+      title = a.firstElementChild.textContent;
+      cat = d.querySelector(".long").textContent;
+      headEl.style.setProperty("--accent", d.style.getPropertyValue("--accent"));
+    }
+    d.classList.toggle("has", has);
+    d.open = false;
   }
+  document.getElementById("headTitle").textContent = title;
+  document.getElementById("headCat").textContent = cat;
   docEl.classList.toggle("hidden", !isDoc);
   pageEl.classList.toggle("hidden", isDoc);
 }
@@ -749,7 +815,22 @@ async function follow(e) {
 }
 
 index.addEventListener("click", follow);
-document.getElementById("jump").addEventListener("click", follow);
+const jumpEl = document.getElementById("jump");
+jumpEl.addEventListener("click", (e) => {
+  if (e.target.closest("a")) for (const d of menus) d.open = false;
+  follow(e);
+});
+for (const d of menus) {
+  d.addEventListener("toggle", () => {
+    if (d.open) for (const o of menus) if (o !== d) o.open = false;
+  });
+}
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#jump")) for (const d of menus) d.open = false;
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") for (const d of menus) d.open = false;
+});
 
 addEventListener("hashchange", route);
 document.getElementById("back").addEventListener("click", () => {
