@@ -213,13 +213,6 @@ domain の決まりは下の「ドメイン」にある。
   - `updated_at` の `auto_now=True` の列は入れる
 - ID を事前に採番しない。`ALTER TABLE ... AUTO_INCREMENT` を使わない
 
-### モデルの列を足すとき
-
-- マイグレーションは Git の管理外なので、PR には `sqlmigrate` で出した SQL を必ず書く。公開する前でも本番の DB は空にせず SQL で変える。流し方は [infrastructure.md](infrastructure.md) の「DB のスキーマの変更」にある
-- `default` の決まりは [database.md](database.md) の「初期値」にある。作る人が決める列でも、足す PR では一時的に `default` を付けてよく、後の PR で消す
-- 既存の行を埋める値は、SQL で `ADD COLUMN ... DEFAULT 'JPY'` のあとに `DROP DEFAULT` する
-- `default=Currency.JPY` のように enum を初期値にすると、`sqlmigrate` の SQL では `'Currency.JPY'` になる。PR の SQL では値の `'JPY'` に直す
-
 ## ドメイン
 
 `myus/myus/domain/` の決まり。domain はドメインごとのディレクトリに、Data・Interface・ルール・集約を置く。ほかの層には依存せず、I/O を持たない。
@@ -521,6 +514,13 @@ if update_ret.is_err:
         case _:
             assert_never(update_ret.err_value)
 ```
+
+## モデルの列を足すとき
+
+- マイグレーションは Git の管理外なので、PR には `sqlmigrate` で出した SQL を必ず書く。公開する前でも本番の DB は空にせず SQL で変える。流し方は [infrastructure.md](infrastructure.md) の「DB のスキーマの変更」にある
+- `default` の決まりは [database.md](database.md) の「初期値」にある。作る人が決める列でも、足す PR では一時的に `default` を付けてよく、後の PR で消す
+- 既存の行を埋める値は、SQL で `ADD COLUMN ... DEFAULT 'JPY'` のあとに `DROP DEFAULT` する
+- `default=Currency.JPY` のように enum を初期値にすると、`sqlmigrate` の SQL では `'Currency.JPY'` になる。PR の SQL では値の `'JPY'` に直す
 
 ## テスト
 
