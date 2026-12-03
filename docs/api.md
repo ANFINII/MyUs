@@ -1,11 +1,11 @@
 # API の一覧
 
-BE の `adapter/inbound` の router と、FE の `api/internal` の関数の対応。
+BE の router と FE の `api/internal` の関数の対応。
 
-- docs/index.html で開くと、API を押して request と response のスキーマが見られる。スキーマは `docs/openapi.json` から出す。router と schema を変えたら、myus で `python manage.py export_openapi` を流して書き出し直す
-- 並びの決まりは [order.md](order.md)、router のメソッドの名前は [backend.md](backend.md) の「router のメソッド」、FE の型の置き場と並びは [frontend.md](frontend.md) の「型の名前」にある
-- FE の関数が「なし」のメソッドは、FE の `api/internal` から呼ばないので要らない。「なし」の後ろに理由を書いたものは除く
-- チャットの WebSocket `ws/chat/detail/<ulid>` は router ではないので載せない。consumer は `adapter/inbound/websocket/consumer.py`
+- API を押すと `docs/openapi.json` のスキーマが開く。router・schema を変えたら `python manage.py export_openapi` で書き出し直す
+- 並びは [order.md](order.md)、メソッドの名前は [backend.md](backend.md)、FE の型は [frontend.md](frontend.md)
+- FE が「なし」のメソッドは要らない。理由を書いたものは除く
+- WebSocket `ws/chat/detail/<ulid>` は router ではないので載せない
 
 ## AuthAPI
 
