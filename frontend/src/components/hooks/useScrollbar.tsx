@@ -105,10 +105,10 @@ export function useScrollbar(): void {
       scheduleHide(element)
     }
 
-    const findScrollable = (target: EventTarget | null, axis: Axis) => {
+    const findScrollable = (target: EventTarget | null) => {
       let element = target instanceof Element ? target : null
       while (element) {
-        if (isScrollable(element, axis)) return element
+        if (isScrollable(element, 'y')) return element
         element = element.parentElement
       }
       return null
@@ -123,10 +123,8 @@ export function useScrollbar(): void {
       if (e.pointerType !== 'mouse' || frame) return
       frame = window.requestAnimationFrame(() => {
         frame = 0
-        const elementY = findScrollable(e.target, 'y')
-        if (elementY && e.clientX >= elementY.getBoundingClientRect().right - THUMB_WIDTH) showThumb(elementY, ['y'])
-        const elementX = findScrollable(e.target, 'x')
-        if (elementX && e.clientY >= elementX.getBoundingClientRect().bottom - THUMB_WIDTH) showThumb(elementX, ['x'])
+        const element = findScrollable(e.target)
+        if (element && e.clientX >= element.getBoundingClientRect().right - THUMB_WIDTH) showThumb(element, ['y'])
       })
     }
 
