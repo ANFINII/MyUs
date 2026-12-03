@@ -175,7 +175,7 @@ button.btn { color: var(--ink); font: inherit; font-size: 13px; cursor: pointer;
 .md .spec .none { color: var(--muted); font-size: 13px; }
 .md .prop { display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr); gap: 2px 12px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.6; }
 .md .prop .key { overflow-wrap: anywhere; font-family: var(--mono); font-weight: 600; }
-.md .prop .req { margin-left: 4px; color: #d04545; font-size: 11px; font-weight: 400; }
+.md .prop .req { margin-left: 4px; color: #d04545; font-size: 12px; font-weight: 400; }
 .md .prop .type { color: var(--violet); font-family: var(--mono); font-size: 12px; }
 .md .prop .note { color: var(--muted); font-size: 12px; }
 .md .prop > details { grid-column: 1 / -1; margin-left: 12px; padding-left: 12px; border-left: 2px solid var(--line); }
@@ -830,7 +830,8 @@ function specProp(name, sc, required, depth) {
   if (required) {
     const r = document.createElement("span");
     r.className = "req";
-    r.textContent = "必須";
+    r.textContent = "※";
+    r.title = "必須";
     k.append(r);
   }
   const d = document.createElement("span");
