@@ -95,6 +95,7 @@ button.btn { color: var(--ink); font: inherit; font-size: 13px; cursor: pointer;
 .toc a:hover { border-color: var(--teal); color: var(--ink); }
 
 .md { min-width: 0; padding: 32px 40px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); font-size: 15px; line-height: 1.85; }
+.page { display: block; width: 100%; height: calc(100vh - 112px); margin-top: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
 .md > :first-child { margin-top: 0; }
 .md h1 { margin: 0 0 16px; font-size: 28px; line-height: 1.4; }
 .md h2 { margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 21px; line-height: 1.4; }
@@ -330,6 +331,7 @@ footer { color: var(--muted); font-size: 12px; }
     <article class="md" id="md"></article>
     <nav class="toc" id="toc"></nav>
   </div>
+  <iframe class="page hidden" id="page" title="ページ"></iframe>
 </div>
 
 <script>
@@ -413,6 +415,9 @@ const viewer = document.getElementById("viewer");
 const mdEl = document.getElementById("md");
 const tocEl = document.getElementById("toc");
 const pathEl = document.getElementById("path");
+const docEl = document.querySelector(".doc");
+let pageEl = document.getElementById("page");
+const here = new URL("./", location.href).href;
 const loaderText = document.getElementById("loaderText");
 const loadBtn = document.getElementById("load");
 const repickBtn = document.getElementById("repick");
@@ -550,6 +555,14 @@ function isExternal(href) {
   return /^[a-z]+:/i.test(href);
 }
 
+function pageHash(url) {
+  return "#" + new URLSearchParams({ page: url.startsWith(here) ? url.slice(here.length) : url }).toString();
+}
+
+function isPage(file) {
+  return file.endsWith(".html") && file !== "index.html";
+}
+
 function showMessage(text) {
   const p = document.createElement("p");
   p.textContent = text;
@@ -565,14 +578,30 @@ function showIndex() {
   scrollTo(0, indexScroll);
 }
 
-async function render(path) {
+function openViewer(key, label, isDoc) {
   if (viewer.classList.contains("hidden")) {
     indexScroll = scrollY;
     index.classList.add("hidden");
     viewer.classList.remove("hidden");
   }
-  current = path;
-  pathEl.textContent = path;
+  current = key;
+  pathEl.textContent = label;
+  docEl.classList.toggle("hidden", !isDoc);
+  pageEl.classList.toggle("hidden", isDoc);
+}
+
+function showPage(page) {
+  openViewer("page:" + page, decodeURIComponent(page), false);
+  const frame = pageEl.cloneNode();
+  frame.src = new URL(page, location.href).href;
+  pageEl.replaceWith(frame);
+  pageEl = frame;
+  document.title = `${decodeURIComponent(page)} | MyUs ドキュメント`;
+  scrollTo(0, 0);
+}
+
+async function render(path) {
+  openViewer(path, path, true);
   tocEl.replaceChildren();
   mdEl.replaceChildren();
 
@@ -628,7 +657,8 @@ async function render(path) {
       continue;
     }
     const target = resolve(path, file);
-    a.href = file.endsWith(".md") ? hashOf(target, decodeURIComponent(at)) : new URL(target, root).href + (at ? "#" + at : "");
+    const url = new URL(target, root).href + (at ? "#" + at : "");
+    a.href = file.endsWith(".md") ? hashOf(target, decodeURIComponent(at)) : isPage(file) ? pageHash(url) : url;
   }
 
   for (const img of mdEl.querySelectorAll("img[src]")) {
@@ -657,6 +687,11 @@ function jump(at) {
 
 async function route() {
   const p = new URLSearchParams(location.hash.slice(1));
+  const page = p.get("page");
+  if (page) {
+    if (current !== "page:" + page) showPage(page);
+    return;
+  }
   const path = p.get("md");
   if (!path || !source) {
     showIndex();
@@ -669,8 +704,17 @@ async function route() {
 index.addEventListener("click", async (e) => {
   const a = e.target.closest("a");
   if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
-  const [file, at = ""] = (a.getAttribute("href") ?? "").split("#");
-  if (isExternal(file) || !file.endsWith(".md")) return;
+  const href = a.getAttribute("href") ?? "";
+  const [file, at = ""] = href.split("#");
+  if (isExternal(file)) return;
+  if (isPage(file)) {
+    e.preventDefault();
+    const next = pageHash(new URL(href, location.href).href);
+    if (location.hash === next) route();
+    else location.hash = next;
+    return;
+  }
+  if (!file.endsWith(".md")) return;
   e.preventDefault();
   if (!(await connect())) return;
   const next = hashOf(resolve(source.base + "index.html", file), decodeURIComponent(at));
