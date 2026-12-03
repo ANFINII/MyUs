@@ -674,25 +674,32 @@ flowchart TB
 - 状態 `GET /payment/seller`・`get_seller` は、まだ使えない口座のときだけ決済会社から取り直し、使えるようになっていれば `is_enabled` を保存する。Connect の webhook は使わない。今のプランで売れるか `is_available` と、値段に使う通貨 `currency` も返す。通貨は国/地域から決める
 
 #### Product
-- 売る物の共通のテーブル。商品のオーナー `owner`・種類 `type`・売る物の ID `object_id` を持つ。種類と売る物の ID の組で一意。行があれば販売中
-- 値段は `Price` に分けて持つ。`ProductData` は今の値段を `price` に持ち、Product の repository の `bulk_get` が一緒に読む
+- 売る物の共通のテーブル。商品のオーナー `owner`・種類 `type` を持つ。行があれば販売中
+- 値段は `Price` に、何を売るかは `ProductItem` に分けて持つ。`ProductData` は今の値段を `price`、売る物を `items` に持ち、Product の repository の `bulk_get` が一緒に読む
 
-| 種類 `type` | 売る物の ID `object_id` | 売る物の中身 |
+| 種類 `type` | 売る物 `ProductItem` | 売る物の中身 |
 |---|---|---|
-| `Hires` | オーディオの id | `Hires.file` |
-| `Blog` | ブログの id | `Blog.paid_text` |
-| `Comic` | 漫画の id | 試し読みの先の `ComicPage` |
-| `Picture` | 画像の id | `PictureImage.image` |
-| `Chat` | チャットの id | チャットへの参加 |
-| `Membership` | チャンネルの id | メンバー限定の投稿 |
+| `Hires` | `audio` | `Hires.file` |
+| `Blog` | `blog` | `Blog.paid_text` |
+| `Comic` | `comic` | 試し読みの先の `ComicPage` |
+| `Picture` | `picture` | `PictureImage.image` |
+| `Chat` | `chat` | チャットへの参加 |
+| `Membership` | `channel` | メンバー限定の投稿 |
 
 - 商品のオーナー `owner` は、値段を決め、販売を止める人で、売上も受け取る。User への FK で、空なら MyUs 公式。今は MyUs 公式の商品は無い
 - 値段を付けられるのは `Plan.is_paid_content` が真のプランで、口座の登録が済んでいる人だけ。メンバーシップは `Plan.is_membership`
 - 通貨は、値段を付けたときの投稿者の国/地域から決める。円か米ドルで、ドルはセントで持つ
 - 値段は 10 の倍数 `PRICE_UNIT` にする。円は 10 円単位、ドルは 0.10 ドル単位になる。外れると `error.priceUnit`。`domain/payment/product/validation.py` が確かめ、FE も範囲と一緒に確かめる
-- 売る物を増やすときは、`ProductType` に値を足し、`utils/functions/map.py` の `product_media_type` と、`domain/payment/product/validation.py` の値段の範囲に1か所ずつ足す。テーブル・checkout・webhook は変えない
+- 売る物を増やすときは、`ProductType` に値を足し、`utils/functions/map.py` の `product_media_type`・`product_item_type` と、`domain/payment/product/validation.py` の値段の範囲・払い方に1か所ずつ足す。新しい種類の対象なら、`ProductItem` に外部キーを、`ProductItemType` に値を足す。checkout・webhook は変えない
 - 買う `POST /payment/product/checkout`・`create_product_checkout`：`Product` があり、売る物が公開中で、自分が売る物でなく、チャットなら販売の締め切りを過ぎておらず、今使える購入が無く、売る人の口座が使えるときだけ決済の画面を作る。Stripe の destination charge で、売上は売る人の口座に送り、MyUs は利用料として値段の 15% `PLATFORM_FEE_RATE` を取る。決済が終わると売る物の詳細に戻る
 - 決済の `product_code` は `Product` の ulid。webhook はこの ulid で `Product` を引いて `Purchase` を作る
+
+#### ProductItem
+- 商品に何が含まれるか。対象ごとの外部キー `channel`・`audio`・`blog`・`comic`・`picture`・`chat` を持ち、1行に1つだけ入れる。1つだけ入るかは DB の制約 `ck_product_item_one_object` で守る
+- 単品の商品は1行。まとめ売りは複数行にする予定。domain では対象の種類 `object_type`（`ProductItemType`）と `object_id` の組 `ProductItemData` で表す
+- 今は単品だけなので、`validate` が1行で、商品の種類に合う対象 `product_item_type` かを確かめる。外れると `error.productItem`
+- 商品の種類と対象の ID から商品を探すときは、`FilterOption` の `object_type`・`object_ids` で `ProductItem` をたどる
+- 対象を消すときは、先に商品を消す。対象への外部キーは PROTECT
 
 #### Price
 - 商品の料金・値段。商品 `product`・払い方 `type`・サブスクの間隔 `interval`・`currency`・`amount`・今の値段か `is_active` を持つ。名前は Stripe の Price に合わせた
@@ -763,7 +770,7 @@ flowchart TB
 - 支払方法の変更 `POST /payment/method`・`create_payment_method_session`：決済会社が用意する画面に送る。Stripe の Billing Portal を、支払方法の変更だけの流れ `payment_method_update` で開く。変更が終わると決済の画面に戻る
 
 #### メンバーシップ
-- 月額でチャンネルを応援する仕組み。チャンネルごとに1つで、段は1つだけ。月額は `Product` に種類 `Membership`、売る物の ID をチャンネルの id にして持つ
+- 月額でチャンネルを応援する仕組み。チャンネルごとに1つで、段は1つだけ。月額は `Product` に種類 `Membership`、売る物 `ProductItem` をチャンネルにして持つ
 - 開けるのは `Plan.is_membership` が真のプランで、口座の登録が済んでいるチャンネルの持ち主だけ。足りなければ `error.membershipPlanRequired`
 - 月額は 300〜10,000。範囲の外は `error.membershipPriceRange`。通貨の決め方は有料コンテンツと同じ。月額を変えると、これから入る人の月額だけが変わる
 - 設定は `POST /payment/membership`・`save_membership`、状態は `GET /payment/membership`・`get_membership` で読む。月額と、持ち主のプランが下がって新しい加入を止めているか `is_closed`、見ている人が加入中か・解約予定か・期間の終わりを返す

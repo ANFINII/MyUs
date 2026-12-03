@@ -2,7 +2,7 @@ from typing import assert_never
 from ..enum.ai import AiProvider
 from ..enum.i18n import Country, Currency, Locale, Region
 from ..enum.media import CommentType, CommentTypeNo, MediaType
-from ..enum.payment import ProductType
+from ..enum.payment import ProductItemType, ProductType
 
 
 def ai_model(provider: AiProvider) -> str:
@@ -63,6 +63,24 @@ def product_media_type(product_type: ProductType) -> MediaType | None:
             return MediaType.CHAT
         case ProductType.MEMBERSHIP:
             return None
+        case _:
+            assert_never(product_type)
+
+
+def product_item_type(product_type: ProductType) -> ProductItemType:
+    match product_type:
+        case ProductType.BLOG:
+            return ProductItemType.BLOG
+        case ProductType.HIRES:
+            return ProductItemType.AUDIO
+        case ProductType.COMIC:
+            return ProductItemType.COMIC
+        case ProductType.PICTURE:
+            return ProductItemType.PICTURE
+        case ProductType.CHAT:
+            return ProductItemType.CHAT
+        case ProductType.MEMBERSHIP:
+            return ProductItemType.CHANNEL
         case _:
             assert_never(product_type)
 

@@ -1,13 +1,13 @@
 from datetime import datetime, timezone
 from myus.domain.payment.plan import get_plan
-from myus.domain.payment.product.data import PriceData, ProductData
+from myus.domain.payment.product.data import PriceData, ProductData, ProductItemData
 from myus.domain.payment.product.interface import ProductInterface
 from myus.domain.payment.provider.data import CancelResult, CheckoutData, CheckoutResult, CustomerData, MarketplaceData, RedirectUrlsData
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FindError, ForbiddenError, NotFoundError, Result, ValidationError, InputError, WriteError
-from myus.utils.enum.payment import PriceInterval, PriceType, ProductType, PaymentType
+from myus.utils.enum.payment import PriceInterval, PriceType, ProductItemType, ProductType, PaymentType
 from myus.domain.payment.data import MoneyData
 from myus.utils.enum.i18n import Locale
 from myus.utils.functions.common import create_frontend_url
@@ -100,8 +100,8 @@ def save_membership(user_id: int, channel_ulid: str, price: int) -> Result[None,
         ulid=product.ulid if product is not None else "",
         owner_id=user_id,
         type=ProductType.MEMBERSHIP,
-        object_id=channel.id,
         price=PriceData(id=0, ulid="", type=PriceType.RECURRING, interval=PriceInterval.MONTH, currency=currency, amount=price),
+        items=[ProductItemData(object_type=ProductItemType.CHANNEL, object_id=channel.id)],
     )
     repo = injector.get(ProductInterface)
     save_ret = repo.bulk_save([data])

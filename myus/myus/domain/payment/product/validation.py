@@ -1,6 +1,7 @@
 from typing import assert_never
 from myus.utils.common.result import Result, ValidationError
 from myus.utils.enum.payment import PriceType, ProductType
+from myus.utils.functions.map import product_item_type
 from .data import ProductData
 
 
@@ -87,8 +88,8 @@ def validate(obj: ProductData) -> Result[None, ValidationError]:
     if obj.owner_id == 0:
         return Result.err(ValidationError("error.ownerRequired"))
 
-    if obj.object_id == 0:
-        return Result.err(ValidationError("error.objectRequired"))
+    if len(obj.items) != 1 or obj.items[0].object_type != product_item_type(obj.type) or obj.items[0].object_id == 0:
+        return Result.err(ValidationError("error.productItem"))
 
     if obj.price.type != price_type(obj.type):
         return Result.err(ValidationError("error.priceType"))

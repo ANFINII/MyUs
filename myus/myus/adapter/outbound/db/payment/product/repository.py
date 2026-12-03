@@ -1,21 +1,21 @@
 from django.db import transaction
 from django.db.models import Prefetch, Q
 from django.db.models.query import QuerySet
-from myus.db.models.payment import Price, Product
+from myus.db.models.payment import Price, Product, ProductItem
 from myus.domain.payment.product.data import ProductData
 from myus.domain.payment.product.interface import FilterOption, PageOption, SortOption, ProductInterface
 from myus.domain.payment.product.validation import validate
 from myus.utils.common.result import FatalError, Result
-from ._convert import convert_data, is_same_price, marshal_data, marshal_price
+from ._convert import convert_data, is_same_price, item_field, marshal_data, marshal_item, marshal_price
 from ...common import get_save_new_ids, page_queryset, sort_ids
 
 
-PRODUCT_FIELDS = ["owner_id", "type", "object_id"]
+PRODUCT_FIELDS = ["owner_id", "type"]
 
 
 class ProductRepository(ProductInterface):
     def queryset(self) -> QuerySet[Product]:
-        return Product.objects.prefetch_related(Prefetch("prices", queryset=Price.objects.filter(is_active=True)))
+        return Product.objects.prefetch_related(Prefetch("prices", queryset=Price.objects.filter(is_active=True)), "items")
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
@@ -26,12 +26,12 @@ class ProductRepository(ProductInterface):
             q_list.append(Q(owner_id=filter.owner_id))
         if filter.type is not None:
             q_list.append(Q(type=filter.type))
-        if len(filter.object_ids) > 0:
-            q_list.append(Q(object_id__in=filter.object_ids))
+        if filter.object_type is not None:
+            q_list.append(Q(**{f"items__{item_field(filter.object_type)}_id__in": filter.object_ids}))
 
         field_name = sort.sort_type.name.lower()
         order_by_key = field_name if sort.is_asc else f"-{field_name}"
-        qs = Product.objects.filter(*q_list).order_by(order_by_key)
+        qs = Product.objects.filter(*q_list).distinct().order_by(order_by_key)
         qs = page_queryset(qs, page)
 
         return Result.ok(list(qs.values_list("id", flat=True)))
@@ -63,6 +63,8 @@ class ProductRepository(ProductInterface):
             changed = [(product_id, o.price) for product_id, o in zip(product_ids, objs) if o.price.id == 0 and not is_same_price(active_prices.get(product_id), o.price)]
             Price.objects.filter(product_id__in=[product_id for product_id, _ in changed], is_active=True).update(is_active=False)
             Price.objects.bulk_create([marshal_price(product_id, price) for product_id, price in changed])
+            new_objs = [o for o in objs if o.id == 0]
+            ProductItem.objects.bulk_create([marshal_item(product_id, item) for product_id, obj in zip(new_ids, new_objs) for item in obj.items])
 
         return Result.ok(new_ids)
 

@@ -50,7 +50,7 @@ def get_paid_chat_ids_data(chat_ids: list[int]) -> Result[set[int], FatalError]:
         return Result.err(products_ret.err_value)
 
     products = products_ret.ok_value
-    return Result.ok({p.object_id for p in products})
+    return Result.ok({p.items[0].object_id for p in products})
 
 
 @Result.shield_exception()

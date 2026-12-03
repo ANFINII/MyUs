@@ -10,6 +10,7 @@ from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.payment import ProductType
+from myus.utils.functions.map import product_item_type
 
 
 CHAT_PURCHASE_DAYS = 30
@@ -21,7 +22,7 @@ def get_products_data(product_type: ProductType, object_ids: list[int]) -> Resul
         return Result.ok([])
 
     repo = injector.get(ProductInterface)
-    ids_ret = repo.get_ids(ProductFilterOption(type=product_type, object_ids=object_ids), ProductSortOption(), ProductPageOption(limit=len(object_ids)))
+    ids_ret = repo.get_ids(ProductFilterOption(type=product_type, object_type=product_item_type(product_type), object_ids=object_ids), ProductSortOption(), ProductPageOption(limit=len(object_ids)))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -60,7 +61,7 @@ def delete_products_data(product_type: ProductType, object_ids: list[int]) -> Re
         return Result.ok(None)
 
     repo = injector.get(ProductInterface)
-    ids_ret = repo.get_ids(ProductFilterOption(type=product_type, object_ids=object_ids), ProductSortOption(), ProductPageOption(limit=len(object_ids)))
+    ids_ret = repo.get_ids(ProductFilterOption(type=product_type, object_type=product_item_type(product_type), object_ids=object_ids), ProductSortOption(), ProductPageOption(limit=len(object_ids)))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -108,13 +109,13 @@ def get_purchase_expires_at_data(product: ProductData, paid_at: datetime) -> Res
         return Result.ok(None)
 
     repo = injector.get(ChatInterface)
-    chats_ret = repo.bulk_get([product.object_id])
+    chats_ret = repo.bulk_get([product.items[0].object_id])
     if chats_ret.is_err:
         return Result.err(chats_ret.err_value)
 
     chats = chats_ret.ok_value
     if len(chats) == 0:
-        log.error("not found", chat_id=product.object_id)
+        log.error("not found", chat_id=product.items[0].object_id)
 
     period = chats[0].ends_on if len(chats) > 0 else None
     if period is None:

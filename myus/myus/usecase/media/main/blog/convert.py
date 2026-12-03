@@ -1,12 +1,12 @@
 from myus.domain.media.blog.data import BlogData
 from myus.domain.media.blog.interface import BlogInterface
-from myus.domain.payment.product.data import PriceData, ProductData
+from myus.domain.payment.product.data import PriceData, ProductData, ProductItemData
 from myus.domain.payment.product.interface import ProductInterface
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.media import CommentTypeNo, MediaType
 from myus.utils.enum.notification import NotificationObjectType
-from myus.utils.enum.payment import ProductType
+from myus.utils.enum.payment import ProductItemType, ProductType
 from ...collection.series.convert import delete_series_media_data
 from ...interaction.comment.convert import delete_comments_data
 from ...metadata.relation.convert import delete_media_relation_data
@@ -26,7 +26,7 @@ def create_blog_data(data: BlogData, price: PriceData | None) -> Result[int, Fat
 
     if price is not None:
         product_repo = injector.get(ProductInterface)
-        product = ProductData(id=0, ulid="", owner_id=data.channel.owner.id, type=ProductType.BLOG, object_id=new_ids[0], price=price)
+        product = ProductData(id=0, ulid="", owner_id=data.channel.owner.id, type=ProductType.BLOG, price=price, items=[ProductItemData(object_type=ProductItemType.BLOG, object_id=new_ids[0])])
         product_ret = product_repo.bulk_save([product])
         if product_ret.is_err:
             return Result.err(product_ret.err_value)
