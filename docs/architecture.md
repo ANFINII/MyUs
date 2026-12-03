@@ -62,9 +62,8 @@ flowchart LR
 
 ## リアルタイム通信・メディア配信
 
-- チャットのメッセージとスレッドは Django Channels の WebSocket で送受信する
-- 動画は変換前のまま保存し、`encode_videos` の encoder が ffmpeg で HLS に変換して、video.js で再生する
-- オーディオは変換前のまま保存し、動画と同じ encoder が ffmpeg で MP3 に変換して、音の大きさを測る
+- WebSocket は下の「ASGI と WebSocket」、動画の配信は「HLS」にある
+- 動画とオーディオの変換の手順は [myus.md](myus.md) の「Video（動画）」「Audio（オーディオ）」にある
 - ブログなどの本文は Tiptap で編集し、表示時に DOMPurify で無害化する
 
 ## 決済
@@ -425,11 +424,7 @@ flowchart LR
 
 **なぜ使うか**：通信が切れて結果がわからないとき、もう一度頼んでも二重に課金や解約がされないようにする。
 
-**MyUs での使い方**：
-
-- 解約は、まず集約に解約の要求を記録し、そのイベントの ID を冪等キーにして Stripe を呼ぶ。結果がわからないまま残った要求は、次の解約で同じキーで呼び直す
-- 同じ webhook は `PaymentEvent` の `(provider, event_id)` の一意制約で1回だけ処理する
-- 集約は、古い事実や同じ状態ではイベントを生まないので、同じ事実が2回届いても状態は変わらない
+**MyUs での使い方**：webhook の重複と届く順番は [myus.md](myus.md) の「決済システム」の「方針」、解約の冪等キーは「料金プランの操作」にある。
 
 #### 楽観ロック
 
@@ -453,7 +448,7 @@ flowchart LR
 
 **なぜ使うか**：確定申告や入金の照合のときに、いつ何を記帳したかがそのまま残る。同じ支払を二重に記帳しない。
 
-**MyUs での使い方**：Ledger 集約は決済会社と会計年度ごとに分け、閉じた年度には記帳しない。売上・返金・決済手数料を、符号付きの金額と消費税額で持つ。記帳した明細は `es_ledger_entry_index` に残し、`export_ledger` で CSV に出す。
+**MyUs での使い方**：Ledger 集約と明細の決まりは [myus.md](myus.md) の「PaymentLedgerEntry」にある。
 
 ---
 
@@ -497,7 +492,7 @@ flowchart LR
 
 **なぜ使うか**：毎回 DB でセッションを引かずに、ログインを確かめられる。Cookie に入れて JavaScript から読めなくすれば、トークンを盗まれにくい。
 
-**MyUs での使い方**：access は1日、refresh は30日。ログアウトでトークンの `jti` を Redis で失効させ、パスワードを変えると前のトークンは使えなくなる。詳しくは [myus.md](myus.md) の「セキュリティ設計」。
+**MyUs での使い方**：Cookie で渡す。期限と失効のさせ方は [myus.md](myus.md) の「セキュリティ設計」にある。
 
 ---
 
@@ -509,7 +504,7 @@ flowchart LR
 
 **なぜ使うか**：全部を落とす前に再生を始められ、見たい所へ飛んでもその部分だけを落とせばよい。CDN にそのまま載せられる。
 
-**MyUs での使い方**：動画は変換する前のまま保存し、`myus_encoder` が ffmpeg で HLS に変換する。再生は video.js。
+**MyUs での使い方**：`myus_encoder` が ffmpeg で HLS に変換し、video.js で再生する。変換の手順は [myus.md](myus.md) の「Video（動画）」にある。
 
 #### SPA
 
