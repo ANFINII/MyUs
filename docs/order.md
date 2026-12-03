@@ -3,6 +3,7 @@
 [目次](index.html)
 
 - 名前の a〜z の順にしない。項目や定義を足すときも末尾に足さず、決まりの位置に入れる
+- import は除く。BE は [backend.md](backend.md) の「インポート」、FE は [frontend.md](frontend.md) の「インポート順序」に従う
 - 文言のキー・エラー・関数・docs の箇条など、時間の流れがあるものは起きる順に並べる
 - 同じ型・同じ意味のものは近くにまとめる
 
@@ -73,9 +74,12 @@ ID → 関係 → 値 → 数 → ManyToMany → 状態 → 日時 → `created_
 ```python
 class PaymentEvent(models.Model):
     id           = models.BigAutoField(primary_key=True)
-    provider     = models.CharField(max_length=20, choices=PROVIDER_CHOICES)
+    event_type   = models.CharField(max_length=30, choices=WEBHOOK_EVENT_TYPE_CHOICES)
     event_id     = models.CharField(max_length=255)
+    external_id  = models.CharField(max_length=255)
+    provider     = models.CharField(max_length=20, choices=PROVIDER_CHOICES)
     payload      = models.TextField(blank=True)
+    content      = models.TextField(blank=True)
     last_error   = models.TextField(blank=True)
     attempts     = models.PositiveIntegerField(default=0)
     occurred_at  = models.DateTimeField()

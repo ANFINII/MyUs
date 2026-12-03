@@ -222,7 +222,7 @@ flowchart LR
 - 出ていく側は `adapter/outbound/`。DB の `db/`、決済の `payment/`、AI の `ai/` に分ける
 - 窓口は domain の `interface.py`。決済は `PaymentInterface`、AI は `AiInterface`
 
-詳しくは [architecture.md](architecture.md) の「レイヤー構成」。
+詳しくは [backend.md](backend.md) の「層の責務」。
 
 #### レイヤードアーキテクチャ
 

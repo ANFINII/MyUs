@@ -102,7 +102,7 @@
 
 ## enum変換
 
-- 対応がずれうる変換は、`utils/functions/map.py` に `match-case` の関数を書き、最後を `case _: assert_never(...)` にする。値の範囲が違う・1対1でない・別の値に読み替えるものが当たる。例: `payment_status_rank`・`locale_path`
+- 対応がずれうる変換は、`utils/functions/map.py` に `match-case` の関数を書き、最後を `case _: assert_never(...)` にする。値の範囲が違う・1対1でない・別の値に読み替えるものが当たる。例: `price_create_checkout_error`・`locale_path`
   - 残りをすべて同じ値にする変換は、`case _:` でその値を返してよい。例: `country_currency` は日本以外をドルにする
 - 名前・値が同じ enum どうしの変換は、`AccessType(media_type.value)`・`NotificationType[type_no.name]` のようにそのまま変換してよい。`map.py` の `comment_type_no_map` も同じ書き方
 - ISO で決まっているコードは、enum の値を ISO の書き方にする。国は ISO 3166-1 の `"JP"`、通貨は ISO 4217 の `"JPY"`、言語は ISO 639-1 の `"ja"`。頭だけ大文字にする `"Video"` の書き方は当てはめない
@@ -376,17 +376,17 @@ NG ワードを含まない、同じものがまだない、のように DB を�
 
 #### プランで決まるルール
 
-1時間以上のハイレゾは Premium 以上のように、ユーザーのプランで決まるルールは `validate` に入れない。境の値は domain の定数にし、usecase がプランを読んで確かめる。
+1時間以上のハイレゾのように、ユーザーのプランで決まるルールは `validate` に入れない。境の値は domain の定数にし、usecase がプランを読んで確かめる。
 
 - 境の値：`domain/media/audio/validation.py` の `HIRES_LONG_SECONDS`
 - プランの項目：`domain/payment/plan.py` の `Plan.is_long_hires`
 - 確かめる所：`usecase/media/main/audio/core.py` の `update_hires`
 
-ブログ・画像・有料チャットの値段も同じ形にする。Standard で付けられる上限より高い値段は、Premium 以上だけが付けられる。
+ブログ・画像・有料チャットの値段も同じ形にする。`standard_price_max` より高い値段は、`Plan.is_high_price` のユーザーだけが付けられる。
 
-- 境の値：`domain/payment/product/validation.py` の `standard_price_max`。`price_range` は Premium 以上で付けられる全体の範囲を返す
+- 境の値：`domain/payment/product/validation.py` の `standard_price_max`。`price_range` は `Plan.is_high_price` で付けられる全体の範囲を返す
 - プランの項目：`domain/payment/plan.py` の `Plan.is_high_price`
-- 確かめる所：`usecase/media/main/blog/core.py` の `create_blog`、`usecase/media/main/blog/core.py` の `update_blog`、`usecase/media/main/chat/core.py` の `update_chat`
+- 確かめる所：`usecase/media/main/blog/core.py` の `create_blog`・`update_blog`、`usecase/media/main/picture/core.py` の `update_picture`、`usecase/media/main/chat/core.py` の `update_chat`
 
 #### Data を作るときに確かめない
 

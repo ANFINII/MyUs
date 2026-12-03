@@ -174,10 +174,10 @@ footer { color: var(--muted); font-size: 12px; }
     <h2>サービスと機能</h2>
     <p class="lead">MyUs が何をするサービスで、何ができるか。</p>
     <div class="grid">
-      <article class="card" data-k="設計書 サービス 機能 データモデル 決済 セキュリティ 通貨 webhook">
+      <article class="card" data-k="設計書 売り データモデル ユーザー チャンネル メディア 動画 オーディオ シリーズ 通知 広告 アナリティクス 決済 Stripe 有料 メンバーシップ 料金プラン セキュリティ 通貨 webhook">
         <h3><a href="myus.md">設計書</a></h3>
         <div class="file">myus.md</div>
-        <p>サービスの概要・売り・主な機能・データモデル・決済システム・セキュリティ設計。</p>
+        <p>MyUs の売り・データモデルの詳細・決済システム・セキュリティ設計。</p>
         <div class="when">仕様と決済の仕組みを知りたいとき</div>
         <div class="chips"><span class="label">関連</span><a class="chip" href="features.md">機能の全貌</a><a class="chip" href="architecture.md">アーキテクチャ</a><a class="chip" href="api.md">API の一覧</a><a class="chip" href="roadmap.md">ロードマップ</a></div>
       </article>
@@ -230,10 +230,10 @@ footer { color: var(--muted); font-size: 12px; }
     <h2>コードの決まり</h2>
     <p class="lead">コードを書いた後に必ず読んで確かめる docs。</p>
     <div class="grid">
-      <article class="card" data-k="バックエンド BE Python Django 型ヒント 命名 import 層 ドメイン domain Data Interface ルール validate 集約 Result テスト mypy ruff">
+      <article class="card" data-k="バックエンド BE Python Django 型ヒント 命名 import enum 例外 ロギング 層 router ディレクトリ ドメイン domain Data Interface ルール validate 集約 型定義 Result エラー テスト mypy ruff">
         <h3><a href="backend.md">バックエンド</a></h3>
         <div class="file">backend.md</div>
-        <p>Python と Django の書き方・層の責務・Repository・domain の Data・Interface・ルール・集約・型定義・Result 型のエラーハンドリング・テスト。</p>
+        <p>Python と Django の書き方・ロギング・層の責務とディレクトリ・domain の Data・Interface・ルール・集約・型定義・Result 型のエラーハンドリング・テスト。</p>
         <div class="when">myus/ のコードを書いたとき</div>
         <div class="chips"><span class="label">関連</span><a class="chip" href="database.md">DB の命名</a><a class="chip" href="order.md">並び順</a></div>
       </article>
@@ -251,10 +251,10 @@ footer { color: var(--muted); font-size: 12px; }
         <div class="when">API を足す・直すとき</div>
         <div class="chips"><span class="label">関連</span><a class="chip" href="backend.md">バックエンド</a><a class="chip" href="frontend.md">フロントエンド</a><a class="chip" href="order.md">並び順</a></div>
       </article>
-      <article class="card" data-k="フロントエンド FE TypeScript React TanStack Query Router i18n hooks">
+      <article class="card" data-k="フロントエンド FE TypeScript React 命名 コンポーネント ディレクトリ 依存 import hooks useState TanStack Query Router i18n 日付">
         <h3><a href="frontend.md">フロントエンド</a></h3>
         <div class="file">frontend.md</div>
-        <p>TypeScript と React の書き方・ディレクトリの責務・依存の向き・TanStack Query・多言語対応。</p>
+        <p>TypeScript と React の書き方・ディレクトリの責務・依存の向き・hooks の並び・TanStack Query・多言語対応・日付の入力。</p>
         <div class="when">frontend/ のコードを書いたとき</div>
         <div class="chips"><span class="label">関連</span><a class="chip" href="css.md">CSS</a><a class="chip" href="order.md">並び順</a><a class="chip" href="api.md">API の一覧</a></div>
       </article>
@@ -265,10 +265,10 @@ footer { color: var(--muted); font-size: 12px; }
         <div class="when">スタイルを書いたとき</div>
         <div class="chips"><span class="label">関連</span><a class="chip" href="frontend.md">フロントエンド</a><a class="chip" href="order.md">並び順</a></div>
       </article>
-      <article class="card" data-k="並び順 順番 型の項目 モデルの列">
+      <article class="card" data-k="並び順 順番 エラーの文言 型の項目 モデルの列 決まった並び">
         <h3><a href="order.md">並び順</a></h3>
         <div class="file">order.md</div>
-        <p>型の項目・モデルの列・エラーの文言などを並べる順番。BE と FE で共通。</p>
+        <p>エラーの文言・型の項目・モデルの列などを並べる順番。BE と FE で共通。</p>
         <div class="when">項目や定義を足すとき</div>
         <div class="chips"><span class="label">関連</span><a class="chip" href="backend.md">バックエンド</a><a class="chip" href="frontend.md">フロントエンド</a><a class="chip" href="database.md">DB の命名</a></div>
       </article>

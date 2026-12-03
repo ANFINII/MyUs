@@ -190,7 +190,7 @@ flowchart LR
 
 ### ⏸ Phase 8: 旧構成の撤去
 
-- `apply_payment_event`・`last_event_at` の比較・`replay_payment_events` を消す
+- `apply_payment_event`・`replay_payment_events` を消す
 - query model にしなかった旧テーブル・カラムを消す
 - 終わったら、決済まわりの usecase が Django ORM・Stripe SDK を直接使わず、`es_event` から全 query model を作り直せる
 
