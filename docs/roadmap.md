@@ -48,7 +48,8 @@
 | price | `ulid`・`product`・`billing`・`pricing`・`currency`・`amount`・`amount_min`・`amount_max`・`interval`・`interval_count`・`is_active` | 下の「払い方」を参照 |
 | price_external | `price`・`provider`・`external_id` | 決済会社の Price の ID。別の決済会社を足せるように、決済会社ごとに分ける |
 | purchase | `product` の代わりに `price` | 一回払いで、どの値段で買ったか |
-| subscription | `product_code` の代わりに `price` | くり返し払いで、どの値段で契約しているか |
+| subscription | `price` を足し、`product_code`・`seller_id`・`price_amount`・`price_currency` を消す | くり返し払いで、どの値段で契約しているか。オーナーと金額は price からたどる。値段を変えると契約も新しい price に替わるので、金額を写して持たない |
+| payment_transaction | `price` を足す。null 可 | 商品ごとの売上の明細を、イベントをたどらずに出せるようにする |
 
 払い方：
 
@@ -80,7 +81,25 @@
 - 月額の料金・値段を変えたら、Netflix と同じく今の契約者にも新しいものを当てる。前もって知らせ、その後の請求日から変える。プランもメンバーシップも同じ
 - price を作ったら、Stripe の Product と Price も API で作って `price_external` に入れ、決済はいつも Price の ID で行う。webhook も Price の ID から price を引く
 - プランごとの機能 `max_ad`・`is_membership` などはコードの `PLANS` のまま、`product.name` で引く。料金と Stripe の Price の ID は、コードと環境変数から price に移す
+- `billing` の値は OneTime と Recurring にする。Stripe の Price と同じ名前。Subscription は契約の `subscription` テーブルと紛れるので使わない
+- イベントは `product_code` の代わりに `price_ulid` を持つ。`Subscription.PlanChanged` は、プランを変えるときも値段を変えるときも契約の price が替わるので、`Subscription.PriceChanged` にまとめる。`Transaction.Captured` も `price_ulid` を持つ
+- `user_plan` はそのまま残す。プランの機能の判定に使う控えで、契約の price の商品の `name` を入れる
 - 全体広告は入れない。週の数と地域でその都度金額が決まり、商品のカタログに載るものではないため
+
+PR の分け方：1つずつマージでき、その時点で今の決済が動き続ける大きさに切る。画面の直しは、それを要る PR に含める。
+
+1. product の `seller` を `owner` にし、`name`・`is_active` を足す
+2. price を作り、値段の列を product から price に移す。値段の範囲の validation も price に移す
+3. product_item を作り、`type` と `object_id` で探すのをやめる。見られるかの判定を product_item の購入で行う
+4. price_external を作り、price を作ったら Stripe の Product と Price を作る。メディアとメンバーシップの checkout を Price の ID で行う
+5. プランを product と price に載せる。環境変数の Price の ID と `PLANS` の料金をやめ、料金の一覧を price から返す
+6. purchase を price につなぐ。webhook は Stripe の Price の ID から price を引く
+7. subscription と payment_transaction を price につなぐ。イベントに `price_ulid` と `Subscription.PriceChanged` を足す
+8. 古い列を消す。product の `object_id`・`currency`・`price`、subscription の `product_code`・`seller_id`・`price_amount`・`price_currency`
+9. 料金・値段を変えたら、今の契約者にも知らせてから当てる
+10. メンバーシップを `product.is_active` で閉じられるようにする。#2153 をこの形に作り直す
+
+まとめ売りと投げ銭は、この作りかえの後に機能として別に作る。テーブルの形はこの作りかえで用意できている。
 
 あとで足すもの：今は作らず、使うときに足す。どれも今の列の意味を変えずに足せる。
 
@@ -96,7 +115,6 @@
 - 知らせてから何日後の請求日から変えるか。例：30日
 - 今の契約者の値段の替え方。Stripe のサブスクのスケジュール機能で予約するか、自前で毎日動かすか
 - `amount` を税込にするか。日本の表示の決まりに合わせて税込にする案
-- PR の分け方
 - #2153 は `is_closed` をやめ、この作りかえの後に `product.is_active` で閉じる形に直す
 
 ---|---|---|
