@@ -20,13 +20,14 @@ interface Props {
     text: string
   }
   isHtml?: boolean
+  actionName?: string
   loading?: boolean
   onClose: () => void
   onAction: () => void
 }
 
 export default function DeleteModal(props: Props): React.JSX.Element {
-  const { open, title, content, item, isHtml = false, loading, onClose, onAction } = props
+  const { open, title, content, item, isHtml = false, actionName, loading, onClose, onAction } = props
 
   const { t } = useTranslation()
   const { formatDatetime } = useDatetime()
@@ -40,7 +41,7 @@ export default function DeleteModal(props: Props): React.JSX.Element {
       onClose={onClose}
       title={title}
       actions={[
-        { name: t('action.delete'), color: 'red', loading, onClick: onAction },
+        { name: actionName ?? t('action.delete'), color: 'red', loading, onClick: onAction },
         { name: t('action.cancel'), color: 'white', onClick: onClose },
       ]}
     >

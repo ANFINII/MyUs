@@ -158,6 +158,7 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
       count={selectedKeys.size}
       loading={loading}
       selectedAction={<Button color="white" size="s" name={t('manage.channel.unarchive')} loading={loading} onClick={handleUnarchive} />}
+      deleteText={{ name: t('manage.channel.archive'), title: t('manage.channel.archiveTitle'), content: t('manage.channel.archiveContent', { count: selectedKeys.size }) }}
       onDelete={handleDeleteSubmit}
     >
       <Button color="green" size="s" name={t('manage.button.new')} onClick={handleCreate} />

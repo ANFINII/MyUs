@@ -436,6 +436,9 @@
       "publicStatus": "Public",
       "archivedStatus": "Archived",
       "subscribers": "Subscribers",
+      "archive": "Archive",
+      "archiveTitle": "Archive channels",
+      "archiveContent": "Archive {{count}} channels? They will be hidden from others. You can unarchive them later.",
       "unarchive": "Unarchive",
       "archived": "Archived",
       "unarchived": "Unarchived"
@@ -479,7 +482,7 @@
     },
     "header": {
       "selected": "{{count}} selected",
-      "bulkDelete": "Delete selected"
+      "delete": "Delete"
     },
     "button": {
       "new": "New",

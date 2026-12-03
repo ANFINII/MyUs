@@ -427,6 +427,9 @@
       "publicStatus": "公開中",
       "archivedStatus": "アーカイブ",
       "subscribers": "登録者",
+      "archive": "アーカイブ",
+      "archiveTitle": "チャンネルのアーカイブ",
+      "archiveContent": "{{count}}件のチャンネルをアーカイブしますか？ほかの人から見えなくなります。あとで解除できます。",
       "unarchive": "アーカイブ解除",
       "archived": "アーカイブしました",
       "unarchived": "アーカイブを解除しました"
@@ -470,7 +473,7 @@
     },
     "header": {
       "selected": "{{count}}件選択",
-      "bulkDelete": "一括削除"
+      "delete": "削除"
     },
     "button": {
       "new": "新規作成",
