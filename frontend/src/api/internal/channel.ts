@@ -1,9 +1,9 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { ChannelOut, ChannelCreateOut, ChannelIn } from 'api/schema/channel'
+import { ChannelArchiveIn, ChannelOut, ChannelCreateOut, ChannelIn } from 'api/schema/channel'
 import { SuccessOut } from 'api/schema/common'
 import { SubscribeIn, SubscribeOut } from 'api/schema/subscribe'
-import { apiChannels, apiChannel, apiChannelSubscribe } from 'api/uri'
+import { apiChannels, apiChannel, apiChannelArchive, apiChannelSubscribe } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const postChannel = async (request: ChannelIn): Promise<ApiOut<ChannelCreateOut>> => {
@@ -16,6 +16,10 @@ export const getChannels = async (): Promise<ApiOut<ChannelOut[]>> => {
 
 export const putChannel = async (ulid: string, request: ChannelIn): Promise<ApiOut<SuccessOut>> => {
   return await apiOut(apiClient('form').put(apiChannel(ulid), camelSnake(request)))
+}
+
+export const putChannelArchive = async (ulid: string, request: ChannelArchiveIn): Promise<ApiOut<SuccessOut>> => {
+  return await apiOut(apiClient('json').put(apiChannelArchive(ulid), camelSnake(request)))
 }
 
 export const postChannelSubscribe = async (request: SubscribeIn): Promise<ApiOut<SubscribeOut>> => {

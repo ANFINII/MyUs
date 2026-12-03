@@ -8,6 +8,7 @@ import IconChart from 'components/parts/Icon/Chart'
 import IconChat from 'components/parts/Icon/Chat'
 import IconComic from 'components/parts/Icon/Comic'
 import IconList from 'components/parts/Icon/List'
+import IconPerson from 'components/parts/Icon/Person'
 import IconPicture from 'components/parts/Icon/Picture'
 import IconPlaylist from 'components/parts/Icon/Playlist'
 import IconVideo from 'components/parts/Icon/Video'
@@ -18,6 +19,7 @@ export default function Manage(): React.JSX.Element {
   const { t } = useTranslation()
 
   const menus = [
+    { label: 'Channel', icon: <IconPerson size="2em" type="square" />, path: 'channel', description: t('manage.menu.channel') },
     { label: 'Video', icon: <IconVideo size="2em" />, path: 'video', description: t('manage.menu.video') },
     { label: 'Audio', icon: <IconAudio size="2em" />, path: 'audio', description: t('manage.menu.audio') },
     { label: 'Blog', icon: <IconBlog size="2em" />, path: 'blog', description: t('manage.menu.blog') },

@@ -1,4 +1,4 @@
-import { ChangeEvent, FormEvent, useState } from 'react'
+import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { postChannel } from 'api/internal/channel'
 import { ChannelIn } from 'api/schema/channel'
@@ -9,13 +9,9 @@ import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
-import Alert from 'components/parts/Alert'
 import Button from 'components/parts/Button'
-import Input from 'components/parts/Input'
-import Textarea from 'components/parts/Input/Textarea'
-import VStack from 'components/parts/Stack/Vertical'
-import AvatarInput from 'components/widgets/AvatarInput'
-import style from '../../../Setting.module.scss'
+import HStack from 'components/parts/Stack/Horizontal'
+import ChannelForm from '../ChannelForm'
 
 const initChannel: ChannelIn = {
   name: '',
@@ -32,9 +28,7 @@ export default function ChannelCreate(): React.JSX.Element {
   const [avatarPreview, setAvatarPreview] = useState<string>()
   const [values, setValues] = useState<ChannelIn>(initChannel)
 
-  const avatarUrl = avatarPreview ?? ''
-
-  const handleBack = () => router.push('/setting/mypage')
+  const handleBack = () => router.push('/manage/channel')
 
   const handleAvatar = (file: File) => {
     setAvatarFile(file)
@@ -44,8 +38,7 @@ export default function ChannelCreate(): React.JSX.Element {
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault()
+  const handleSubmit = async () => {
     if (loading) return
     const { name } = values
     if (!validate({ name })) return
@@ -60,33 +53,26 @@ export default function ChannelCreate(): React.JSX.Element {
     handleBack()
   }
 
+  const button = (
+    <HStack gap="4">
+      <Button color="green" size="s" name={t('action.create')} loading={loading} onClick={handleSubmit} />
+      <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
+    </HStack>
+  )
+
   return (
     <Main metaTitle={t('setting.channelCreate.title')} size="s" isFooter>
-      <article className={style.account}>
-        <form method="POST" action="" className={style.form} onSubmit={handleSubmit}>
-          <h1 className={style.signup_title}>{t('setting.channelCreate.title')}</h1>
-          <div className={style.message}>
-            {message && (
-              <Alert type="error" isPlain className={style.error}>{message}</Alert>
-            )}
-          </div>
-
-          <VStack gap="8">
-            <VStack gap="4" align="center">
-              <p>{t('setting.channelCreate.avatar')}</p>
-              <AvatarInput src={avatarUrl} onChange={handleAvatar} />
-            </VStack>
-
-            <Input name="name" placeholder={t('setting.channelCreate.name')} maxLength={50} required error={error} onChange={handleInput} />
-            <Textarea name="description" placeholder={t('setting.channelCreate.description')} onChange={handleText} />
-          </VStack>
-
-          <VStack gap="12" className="mv_40">
-            <Button color="green" size="l" name={t('action.create')} type="submit" loading={loading} />
-            <Button color="blue" size="l" name={t('status.back')} onClick={handleBack} />
-          </VStack>
-        </form>
-      </article>
+      <ChannelForm
+        title={t('setting.channelCreate.title')}
+        message={message}
+        values={values}
+        avatarUrl={avatarPreview ?? ''}
+        error={error}
+        button={button}
+        onAvatar={handleAvatar}
+        onInput={handleInput}
+        onText={handleText}
+      />
     </Main>
   )
 }

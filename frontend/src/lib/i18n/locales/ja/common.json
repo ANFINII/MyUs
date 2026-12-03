@@ -420,7 +420,24 @@
   },
   "manage": {
     "title": "投稿管理",
+    "channel": {
+      "edit": "チャンネルの編集",
+      "status": "状態",
+      "publicStatus": "公開中",
+      "archivedStatus": "アーカイブ",
+      "subscribers": "登録者",
+      "archive": "アーカイブする",
+      "unarchive": "アーカイブを解除",
+      "archiveHint": "チャンネルとその作品を、ほかの人から見えなくします。消えずに残り、あとで解除できます。",
+      "unarchiveHint": "チャンネルとその作品を、またほかの人に見せます。",
+      "archiveDefault": "最初のチャンネルはアーカイブできません。",
+      "archiveConfirm": "「{{name}}」をアーカイブします。チャンネルとその作品は、ほかの人から見えなくなります。",
+      "archivedNotice": "このチャンネルはアーカイブ中です。ほかの人には見えません。",
+      "archived": "アーカイブしました",
+      "unarchived": "アーカイブを解除しました"
+    },
     "menu": {
+      "channel": "チャンネルの作成と編集、アーカイブ",
       "video": "動画の投稿管理",
       "audio": "オーディオの投稿管理",
       "blog": "ブログの投稿管理",
@@ -722,6 +739,7 @@
       "membership": "メンバーシップ",
       "membershipNone": "未開設",
       "membershipCreate": "開設",
+      "channelManage": "チャンネルを編集",
       "membershipPrice": "月 {{price}}",
       "membershipOpen": "メンバーシップを開く",
       "membershipPriceLabel": "月額 {{currency}}",

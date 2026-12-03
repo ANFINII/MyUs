@@ -4,6 +4,10 @@ export interface ChannelIn {
   avatarFile?: File
 }
 
+export interface ChannelArchiveIn {
+  isArchived: boolean
+}
+
 export interface ChannelOwnerOut {
   ulid: string
   nickname: string
@@ -17,6 +21,7 @@ export interface ChannelOut {
   description: string
   subscriberCount: number
   isDefault: boolean
+  archivedAt?: string
   owner: ChannelOwnerOut
 }
 
