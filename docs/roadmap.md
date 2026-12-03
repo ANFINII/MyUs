@@ -88,18 +88,18 @@
 - `user_plan` はそのまま残す。プランの機能の判定に使う控えで、契約の price の商品の `name` を入れる
 - 全体広告は入れない。週の数と地域でその都度金額が決まり、商品のカタログに載るものではないため
 
-PR の分け方：1つずつマージでき、その時点で今の決済が動き続ける大きさに切る。画面の直しは、それを要る PR に含める。
+PR の分け方：1つずつマージでき、その時点で今の決済が動き続ける大きさに切る。画面の直しは、それを要る PR に含める。列は使う PR で足す。
 
-1. product の `seller` を `owner` にし、`name`・`is_active` を足す
+1. product の `seller` を `owner` にする。#2153
 2. price を作り、値段の列を product から price に移す。値段の範囲の validation も price に移す
 3. product_item を作り、`type` と `object_id` で探すのをやめる。見られるかの判定を product_item の購入で行う
-4. price_external を作り、price を作ったら Stripe の Product と Price を作る。メディアとメンバーシップの checkout を Price の ID で行う
+4. product に `name` を足す。price_external を作り、price を作ったら Stripe の Product と Price を作る。メディアとメンバーシップの checkout を Price の ID で行う
 5. プランを product と price に載せる。環境変数の Price の ID と `PLANS` の料金をやめ、料金の一覧を price から返す
 6. purchase を price につなぐ。webhook は Stripe の Price の ID から price を引く
 7. subscription と payment_transaction を price につなぐ。イベントに `price_ulid` と `Subscription.PriceChanged` を足す
 8. 古い列を消す。product の `object_id`・`currency`・`price`、subscription の `product_code`・`seller_id`・`price_amount`・`price_currency`
 9. 料金・値段を変えたら、今の契約者にも知らせてから当てる
-10. メンバーシップを `product.is_active` で閉じられるようにする。#2153 をこの形に作り直す
+10. product に `is_active` を足し、メンバーシップを閉じられるようにする。メディアの販売を止めるのも `is_active` にする
 
 まとめ売りと投げ銭は、この作りかえの後に機能として別に作る。テーブルの形はこの作りかえで用意できている。
 
@@ -117,7 +117,6 @@ PR の分け方：1つずつマージでき、その時点で今の決済が動�
 - 知らせてから何日後の請求日から変えるか。例：30日
 - 今の契約者の値段の替え方。Stripe のサブスクのスケジュール機能で予約するか、自前で毎日動かすか
 - `amount` を税込にするか。日本の表示の決まりに合わせて税込にする案
-- #2153 は `is_closed` をやめ、この作りかえの後に `product.is_active` で閉じる形に直す
 
 ---|---|---|
 | product | `ulid`・`type`・`owner`・`name`・`is_active` | `type` は Plan・Membership・Blog・Hires・Comic・Picture・Chat など。これからも増える。`owner` は商品のオーナーのユーザーで、null なら MyUs 公式 |
@@ -139,7 +138,6 @@ PR の分け方：1つずつマージでき、その時点で今の決済が動�
 
 - 知らせてから何日後の請求日から変えるか。例：30日
 - 進める順。案は、メンバーシップとプランの月額を先にし、メディアの一回払いを後にする2段
-- #2153 は `is_closed` をやめ、この作りかえの後に `product.is_active` で閉じる形に直す
 
 ---
 
