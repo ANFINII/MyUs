@@ -2,7 +2,12 @@
 
 <img src="frontend/public/image/mail-logo.png" alt="MyUs" width="320">
 
-総合メディアプラットフォームを目指した SNS
+<br>
+<br>
+
+**総合メディアプラットフォームを目指した SNS**
+
+<br>
 
 ![Python](https://img.shields.io/badge/Python-3.15-3776AB?logo=python&logoColor=white)
 ![Django](https://img.shields.io/badge/Django-6-092E20?logo=django&logoColor=white)
