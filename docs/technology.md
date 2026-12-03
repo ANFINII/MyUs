@@ -14,7 +14,7 @@ MyUs で使っている設計の考え方と技術の名前を、「どんな技
 | 部品の作り方 | [Repository パターン](#repository-パターン) | `domain/<ドメイン>/interface.py`・`adapter/outbound/db/` |
 | 部品の作り方 | [依存性の注入（DI）](#依存性の注入di) | `injectors/module.py` |
 | 部品の作り方 | [DTO とデータの組み替え](#dto-とデータの組み替え) | `usecase/<ドメイン>/dto.py`・`schema.py` |
-| エラー | [Result 型](#result-型) | BE の `utils/common/result.py`・FE の `neverthrow` |
+| エラー | [Result 型](#result-型) | BE の `utils/common/result/`・FE の `neverthrow` |
 | 型 | [判別共用体と網羅のチェック](#判別共用体と網羅のチェック) | 集約の `state.py`・`match` と `assert_never` |
 | 決済 | [Event Sourcing](#event-sourcing) | `es_event`・集約 |
 | 決済 | [集約](#集約) | `domain/payment/subscription/` など4つ |

@@ -26,7 +26,7 @@
 
 ## グローバルな CSS
 
-- `styles/` には、全体のスタイル `reset.scss`・`style.scss`・`index.scss`・`scrollbar.scss` と、mixin の `mixin/tiptap.scss`・`mixin/select.scss` だけを置く
+- `styles/` には、全体のスタイル `reset.scss`・`style.scss`・`index.scss`・`scrollbar.scss` と、mixin の `mixin/tiptap.scss` だけを置く
 - `reset.scss` はブラウザの初期の見た目をそろえるためだけのファイルにし、新しいコードを足さない。全体に効かせる指定は `index.scss` に書く
 - スクロールバーは全画面で共通にし、`scrollbar.scss` に1か所だけ書く。部品ごとにスクロールバーの見た目を書かない。出し方はレイアウトの `useScrollbar` が受け持つ
 - ブログの本文の見た目は `tiptap.article` の1つにまとめる。入力画面の `TextEditor`、プレビューと詳細画面の `BlogArticle` の両方がこれを使う

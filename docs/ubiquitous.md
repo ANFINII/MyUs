@@ -159,8 +159,8 @@ Videoの投稿管理
 | 金額 | `amount` | 決済で動いた額 | |
 | 決済 | `payment` | カードでお金を払う処理 | |
 | 商品のオーナー | `Product` の `owner` | 商品の値段を決め、閉じる・販売を止める人。null なら MyUs 公式 | 売り手・販売者 |
-| 買い切り | `Price` の `billing` の `OneTime` | 一回払いの値段 | |
-| サブスク | `Price` の `billing` の `Recurring` | くり返し払う値段。契約は `Subscription` | |
+| 買い切り | `Price` の `type` の `OneTime` | 一回払いの値段 | |
+| サブスク | `Price` の `type` の `Recurring` | くり返し払う値段。契約は `Subscription` | |
 | 支払 | | ユーザーがお金を払うこと。文を続ける動詞は「支払い、」と送る | 支払い |
 | 購入 | `Purchase` | 有料のものを買うこと。ボタンは「購入する」で、英語は「Buy」 | |
 | 販売 | `sale_ends_on` など | 有料のものを売ること | |
