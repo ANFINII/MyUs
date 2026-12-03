@@ -3,9 +3,11 @@ import { useTranslation } from 'react-i18next'
 import { putChannel } from 'api/internal/channel'
 import { putSettingMypage } from 'api/internal/setting'
 import { ChannelIn, ChannelOut } from 'api/schema/channel'
+import { PaymentMembershipOut } from 'api/schema/payment'
 import { UserMypageIn, UserMypageOut } from 'api/schema/setting'
 import { FetchError } from 'utils/constants/enum'
 import { previewUrl } from 'utils/functions/file'
+import { formatPrice } from 'utils/functions/price'
 import { useApiError } from 'components/hooks/useApiError'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
@@ -23,18 +25,19 @@ import Table from 'components/parts/Table'
 import TableRow from 'components/parts/Table/Row'
 import AvatarInput from 'components/widgets/AvatarInput'
 import style from '../../Setting.module.scss'
-import MembershipSetting from '../MembershipSetting'
+import MembershipModal from '../MembershipModal'
 
 interface Props {
   channels: ChannelOut[]
   mypage: UserMypageOut
+  memberships: PaymentMembershipOut[]
 }
 
 export default function SettingMypageEdit(props: Props): React.JSX.Element {
-  const { channels, mypage } = props
+  const { channels, mypage, memberships } = props
 
   const router = useRouter()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { loading, handleLoading } = useLoading()
   const { message, handleError } = useApiError()
   const [channelUlid, setChannelUlid] = useState<string>(channels.find((c) => c.isDefault)!.ulid)
@@ -44,11 +47,13 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
   const [avatarPreviews, setAvatarPreviews] = useState<Record<string, string>>({})
   const [mypageValues, setMypageValues] = useState<UserMypageOut>(mypage)
   const [channelValues, setChannelValues] = useState<Record<string, ChannelOut>>(Object.fromEntries(channels.map((c) => [c.ulid, c])))
+  const [isModal, setIsModal] = useState<boolean>(false)
 
   const channel = channelValues[channelUlid]!
   const bannerUrl = bannerPreview ?? mypage.banner
   const avatarUrl = avatarPreviews[channelUlid] ?? channel.avatar
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
+  const price = memberships[channels.findIndex((c) => c.ulid === channelUlid)]?.price
 
   const handleBack = () => router.push('/setting/mypage')
   const handleMypageInput = (e: ChangeEvent<HTMLInputElement>) => setMypageValues({ ...mypageValues, [e.target.name]: e.target.value })
@@ -65,6 +70,7 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
   }
 
   const handleSelectChannel = (e: ChangeEvent<HTMLSelectElement>) => setChannelUlid(e.target.value)
+  const handleModal = () => setIsModal(!isModal)
 
   const handleChannelInput = (e: ChangeEvent<HTMLInputElement>) => {
     setChannelValues({ ...channelValues, [channelUlid]: { ...channel, [e.target.name]: e.target.value } })
@@ -116,7 +122,9 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
   return (
     <Main title={t('setting.mypage.title')} type="table" size="l" button={button}>
       {message && (
-        <Alert type="error" isPlain className="mb_8">{message}</Alert>
+        <Alert type="error" isPlain className="mb_8">
+          {message}
+        </Alert>
       )}
 
       <Table>
@@ -168,9 +176,14 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
           <Textarea name="description" defaultValue={channel.description} onChange={handleChannelText} />
         </TableRow>
         <TableRow label={t('setting.mypage.membership')}>
-          <MembershipSetting channelUlid={channelUlid} plan={mypage.plan} />
+          <HStack gap="8" justify="between" className="ph_8">
+            <span>{price ? t('setting.mypage.membershipPrice', { price: formatPrice(price.amount, price.currency, i18n.language) }) : t('setting.mypage.membershipNone')}</span>
+            <Button color="white" size="s" name={price ? t('action.edit') : t('setting.mypage.membershipCreate')} onClick={handleModal} />
+          </HStack>
         </TableRow>
       </Table>
+
+      <MembershipModal key={channelUlid} open={isModal} onClose={handleModal} channelUlid={channelUlid} plan={mypage.plan} />
     </Main>
   )
 }
