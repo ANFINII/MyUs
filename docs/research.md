@@ -371,6 +371,14 @@
 - [Business Insider Japan：note.com 取得の経緯](https://www.businessinsider.jp/post-184352)
 - [note のサービス URL を note.com へ移行](https://newscast.jp/news/692041)
 
+## 商標
+
+調べた日：2026-11-19。確かめ方：J-PlatPat と米国の USPTO で検索。
+
+- 日本では「myus」の登録は見つからなかった
+- 米国の「MYUS」は MyUS.com の運営会社のもので、区分は 39 の運送・保管だけ。投稿サービスとは重ならない
+- ロゴや見た目は MyUS.com に似せない
+
 ## 法律の決まり
 
 調べた日：2026-11-20。確かめ方：知識。一般的な読み方なので、始める前に専門家に確かめる。
