@@ -2,9 +2,12 @@
 
 [目次](index.html)
 
-本番インフラの構成。Terraform は `infra/aws/` にあり、残りの作業は [roadmap.md](roadmap.md) の「インフラ」にある。
+本番インフラの構成。
 
-今の本番の構成を図にしたものは [aws-architecture.html](aws-architecture.html) にある。同じ中身を claude.ai のアーティファクト https://claude.ai/artifact/YPksTsPwxBfxxto7enMKoE として公開している。構成を変えたらこの md と一緒に直し、アーティファクトも同じ URL で出し直す。
+- Terraform は `infra/aws/` にある
+- 残りの作業は [roadmap.md](roadmap.md) の「インフラ」にある
+- 図にしたものは [aws-architecture.html](aws-architecture.html) にある。同じ中身を claude.ai のアーティファクト https://claude.ai/artifact/YPksTsPwxBfxxto7enMKoE として公開している
+- 構成を変えたらこの md と aws-architecture.html を一緒に直し、アーティファクトも同じ URL で出し直す
 
 ## アプリの構成
 
