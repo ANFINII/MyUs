@@ -610,6 +610,13 @@ async function render(path) {
     if (f) img.src = URL.createObjectURL(f);
   }
 
+  for (const el of mdEl.querySelectorAll("source[srcset]")) {
+    const src = el.getAttribute("srcset");
+    if (isExternal(src)) continue;
+    const f = await source.read(resolve(path, src));
+    if (f) el.srcset = URL.createObjectURL(f);
+  }
+
   const nodes = [];
   for (const code of mdEl.querySelectorAll("pre > code.language-mermaid")) {
     const div = document.createElement("div");
