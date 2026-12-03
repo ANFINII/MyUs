@@ -163,8 +163,7 @@ footer { color: var(--muted); font-size: 12px; }
       <ol>
         <li><a href="../readme.md">README</a>：MyUs でできること</li>
         <li><a href="myus.md">設計書</a>：機能・データモデル・決済の仕組み</li>
-        <li><a href="architecture.md">アーキテクチャ</a>：技術スタックと、どこに何を置くか</li>
-        <li><a href="technology.md">技術の解説</a>：Event Sourcing・CQRS などの考え方</li>
+        <li><a href="architecture.md">アーキテクチャ</a>：技術スタック・どこに何を置くか・Event Sourcing などの考え方</li>
         <li><a href="ubiquitous.md">ユビキタス言語</a>：画面・docs・コードで使う言葉</li>
         <li>コードを書く前に、<a href="backend.md">バックエンド</a>か<a href="frontend.md">フロントエンド</a>の決まり</li>
       </ol>
@@ -180,7 +179,7 @@ footer { color: var(--muted); font-size: 12px; }
         <div class="file">myus.md</div>
         <p>サービスの概要・売り・主な機能・データモデル・決済システム・セキュリティ設計。</p>
         <div class="when">仕様と決済の仕組みを知りたいとき</div>
-        <div class="chips"><span class="label">関連</span><a class="chip" href="features.md">機能の全貌</a><a class="chip" href="architecture.md">アーキテクチャ</a><a class="chip" href="technology.md">技術の解説</a><a class="chip" href="api.md">API の一覧</a><a class="chip" href="roadmap.md">ロードマップ</a></div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="features.md">機能の全貌</a><a class="chip" href="architecture.md">アーキテクチャ</a><a class="chip" href="api.md">API の一覧</a><a class="chip" href="roadmap.md">ロードマップ</a></div>
       </article>
       <article class="card" data-k="機能 プラン 料金プラン Free Basic Standard Premium 値段">
         <h3><a href="features.md">機能の全貌</a></h3>
@@ -203,19 +202,12 @@ footer { color: var(--muted); font-size: 12px; }
     <h2>アーキテクチャと技術</h2>
     <p class="lead">システムの作りと、使っている技術の考え方。</p>
     <div class="grid">
-      <article class="card" data-k="アーキテクチャ 技術スタック レイヤー 構成 ディレクトリ ローカル開発 CI">
+      <article class="card" data-k="アーキテクチャ 技術スタック レイヤー 構成 ディレクトリ ローカル開発 CI 技術 解説 Event Sourcing イベントソーシング CQRS ヘキサゴナル DDD Repository DI Result 集約 Projector Inbox Outbox 冪等 楽観ロック HLS JWT ULID">
         <h3><a href="architecture.md">アーキテクチャ</a></h3>
         <div class="file">architecture.md</div>
-        <p>技術スタック・全体構成・BE と FE のディレクトリとレイヤー・静的解析と CI・ローカル開発。</p>
-        <div class="when">どこに何を置くかを知りたいとき</div>
-        <div class="chips"><span class="label">関連</span><a class="chip" href="technology.md">技術の解説</a><a class="chip" href="infrastructure.md">インフラ</a><a class="chip" href="backend.md">バックエンド</a><a class="chip" href="frontend.md">フロントエンド</a></div>
-      </article>
-      <article class="card" data-k="技術 解説 Event Sourcing イベントソーシング CQRS ヘキサゴナル DDD Repository DI Result 集約 Projector Inbox Outbox 冪等 楽観ロック HLS JWT ULID">
-        <h3><a href="technology.md">技術の解説</a></h3>
-        <div class="file">technology.md</div>
-        <p>Event Sourcing・CQRS・ヘキサゴナルアーキテクチャ・Result 型などを、どんな技術か・なぜ使うか・MyUs のどこで使うかでまとめたもの。</p>
-        <div class="when">設計の考え方や技術の名前を知りたいとき</div>
-        <div class="chips"><span class="label">関連</span><a class="chip" href="architecture.md">アーキテクチャ</a><a class="chip" href="backend.md">バックエンド</a><a class="chip" href="myus.md">設計書</a><a class="chip" href="roadmap.md">ロードマップ</a></div>
+        <p>技術スタック・全体構成・BE と FE のディレクトリとレイヤー・静的解析と CI・ローカル開発と、Event Sourcing・CQRS・Result 型などの技術の解説。</p>
+        <div class="when">どこに何を置くか、設計の考え方を知りたいとき</div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="infrastructure.md">インフラ</a><a class="chip" href="backend.md">バックエンド</a><a class="chip" href="frontend.md">フロントエンド</a></div>
       </article>
       <article class="card" data-k="インフラ AWS Terraform EC2 RDS S3 CloudFront 運用 デプロイ">
         <h3><a href="infrastructure.md">インフラ</a></h3>
@@ -243,7 +235,7 @@ footer { color: var(--muted); font-size: 12px; }
         <div class="file">backend.md</div>
         <p>Python と Django の書き方・層の責務・Repository・domain の Data・Interface・ルール・集約・型定義・Result 型のエラーハンドリング・テスト。</p>
         <div class="when">myus/ のコードを書いたとき</div>
-        <div class="chips"><span class="label">関連</span><a class="chip" href="database.md">DB の命名</a><a class="chip" href="order.md">並び順</a><a class="chip" href="technology.md">技術の解説</a></div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="database.md">DB の命名</a><a class="chip" href="order.md">並び順</a></div>
       </article>
       <article class="card" data-k="DB データベース 命名 テーブル 列 インデックス 一意制約 MySQL">
         <h3><a href="database.md">DB の命名</a></h3>
@@ -264,7 +256,7 @@ footer { color: var(--muted); font-size: 12px; }
         <div class="file">frontend.md</div>
         <p>TypeScript と React の書き方・ディレクトリの責務・依存の向き・TanStack Query・多言語対応。</p>
         <div class="when">frontend/ のコードを書いたとき</div>
-        <div class="chips"><span class="label">関連</span><a class="chip" href="css.md">CSS</a><a class="chip" href="order.md">並び順</a><a class="chip" href="api.md">API の一覧</a><a class="chip" href="technology.md">技術の解説</a></div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="css.md">CSS</a><a class="chip" href="order.md">並び順</a><a class="chip" href="api.md">API の一覧</a></div>
       </article>
       <article class="card" data-k="CSS SCSS スタイル CSS Modules レスポンシブ">
         <h3><a href="css.md">CSS</a></h3>
@@ -292,7 +284,7 @@ footer { color: var(--muted); font-size: 12px; }
         <div class="file">roadmap.md</div>
         <p>まだ終わっていないもの・保留しているもの。Event Sourcing + CQRS の進め方もここ。</p>
         <div class="when">次に何をするかを知りたいとき</div>
-        <div class="chips"><span class="label">関連</span><a class="chip" href="myus.md">設計書</a><a class="chip" href="features.md">機能の全貌</a><a class="chip" href="technology.md">技術の解説</a><a class="chip" href="infrastructure.md">インフラ</a></div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="myus.md">設計書</a><a class="chip" href="features.md">機能の全貌</a><a class="chip" href="infrastructure.md">インフラ</a></div>
       </article>
       <article class="card" data-k="競合調査 調査 ほかのサービス 手数料 広告">
         <h3><a href="research.md">競合調査</a></h3>
