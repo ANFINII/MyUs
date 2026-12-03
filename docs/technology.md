@@ -91,11 +91,7 @@ flowchart LR
 
 **どんな技術か**：コードを役目ごとの層に分け、依存してよい向きを1方向に決める作り方。上の層は下の層を使ってよいが、下の層は上の層を知らない。
 
-| 層 | 役目 | 知ってよいもの |
-|---|---|---|
-| adapter | 入力の検証と、結果を HTTP のレスポンスに変える | usecase |
-| usecase | 業務の段取り。いくつかの repository をまとめて動かす | domain の Interface |
-| domain | データの形とルール。I/O を持たない | utils だけ |
+層ごとの役目と依存してよいものは [backend.md](backend.md) の「層の責務」にある。
 
 **なぜ使うか**：変更の影響が広がる向きが決まるので、どこを直せばよいか迷わない。domain は I/O を持たないので、DB を立てずにテストできる。
 
@@ -303,7 +299,7 @@ flowchart LR
 
 **なぜ使うか**：webhook の中で重い処理をすると、時間がかかって決済会社に失敗と見なされ、送り直される。受け取りと処理を分ければ、受け取りはすぐ返事をでき、処理に失敗しても記録から何度でもやり直せる。
 
-**MyUs での使い方**：`/payment/webhook` は署名を確かめて `PaymentEvent` に記録し、すぐ 200 を返す。worker の `process_payment_events` が10秒ごとに古い順に反映する。失敗したら再試行し、30回で諦めてログに出す。直したら `requeue_payment_events` で戻す。
+**MyUs での使い方**：`/payment/webhook` は署名を確かめて `PaymentEvent` に記録し、すぐ 200 を返す。worker の `process_payment_events` があとで反映し、失敗したら再試行する。間隔・回数・戻し方は [myus.md](myus.md) の「決済システム」。
 
 ### Outbox
 
