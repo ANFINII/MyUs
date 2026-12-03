@@ -1,7 +1,5 @@
 # フロントエンドの決まり
 
-[目次](index.html)
-
 ## TypeScript
 
 - `any` 型は使わない

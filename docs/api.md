@@ -1,7 +1,5 @@
 # API の一覧
 
-[目次](index.html)
-
 BE の `adapter/inbound` の router と schema と、FE の `api/internal` の関数と `api/schema` の型の対応。
 
 - 並びの決まりは [order.md](order.md)、router のメソッドの名前は [backend.md](backend.md) の「router のメソッド」、FE の型の置き場と並びは [frontend.md](frontend.md) の「型の名前」にある
