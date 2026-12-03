@@ -430,18 +430,13 @@
   "manage": {
     "title": "Manage posts",
     "channel": {
-      "edit": "Edit channel",
       "status": "Status",
       "publicStatus": "Public",
       "archivedStatus": "Archived",
       "subscribers": "Subscribers",
       "archive": "Archive",
-      "unarchive": "Unarchive",
-      "archiveHint": "Hides the channel and its posts from others. Nothing is deleted, and you can unarchive it later.",
-      "unarchiveHint": "Shows the channel and its posts to others again.",
       "archiveDefault": "You cannot archive your first channel.",
       "archiveConfirm": "Archive {{name}}? The channel and its posts will be hidden from others.",
-      "archivedNotice": "This channel is archived. Others cannot see it.",
       "archived": "Archived",
       "unarchived": "Unarchived"
     },
