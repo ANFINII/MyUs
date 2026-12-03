@@ -97,10 +97,13 @@
 - 円とドルの料金・値段
 
 ### ドキュメント
+- ドキュメントの目次は [docs/index.html](docs/index.html) にあります。
 - 構成・設計・アーキテクチャは [docs/architecture.md](docs/architecture.md) にまとめています。
+- 使っている Event Sourcing・CQRS などの設計の考え方と技術の説明は [docs/technology.md](docs/technology.md) にまとめています。
 - 本番の AWS の構成は [docs/infrastructure.md](docs/infrastructure.md) と [docs/aws-architecture.html](docs/aws-architecture.html) にまとめています。
 - 機能・データモデル・決済の仕組みは [docs/myus.md](docs/myus.md) にまとめています。
 - まだ終わっていないもの・保留しているものは [docs/roadmap.md](docs/roadmap.md) にまとめています。
 - 画面の文言・docs で使う言葉は [docs/ubiquitous.md](docs/ubiquitous.md) にまとめています。
+- API の一覧は [docs/api.md](docs/api.md)、プランごとの機能の全貌は [docs/features.md](docs/features.md) にまとめています。
 - コードの決まりは [docs/backend.md](docs/backend.md)・[docs/domain.md](docs/domain.md)・[docs/database.md](docs/database.md)・[docs/order.md](docs/order.md)・[docs/frontend.md](docs/frontend.md)・[docs/css.md](docs/css.md) にまとめています。
 - ほかのサービスの調査は [docs/research.md](docs/research.md) にまとめています。

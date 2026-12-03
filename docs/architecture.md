@@ -1,8 +1,10 @@
 # MyUs アーキテクチャ
 
-[README](../readme.md)
+[README](../readme.md) / [目次](index.html) / 関連：[技術の解説](technology.md)・[インフラ](infrastructure.md)・[AWS 構成図](aws-architecture.html)・[バックエンド](backend.md)・[フロントエンド](frontend.md)・[設計書](myus.md)
 
 本番の AWS の構成は [infrastructure.md](infrastructure.md) と、図にした [aws-architecture.html](aws-architecture.html) にある。
+
+ここで使っている Event Sourcing・CQRS・ヘキサゴナルアーキテクチャなどの考え方と技術の説明は [technology.md](technology.md) にある。
 
 ## 技術スタック
 

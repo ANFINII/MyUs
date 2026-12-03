@@ -1,5 +1,7 @@
 # 機能の全貌
 
+[README](../readme.md) / [目次](index.html) / 関連：[設計書](myus.md)・[ロードマップ](roadmap.md)・[競合調査](research.md)
+
 MyUs の全機能をまとめる
 
 ## プランごとの大まかな機能

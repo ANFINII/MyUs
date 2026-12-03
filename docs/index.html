@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyUs ドキュメント目次</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* MyUs の docs の目次。色は aws-architecture.html にそろえる */
+:root {
+  --bg: #f3f6fb;
+  --panel: #ffffff;
+  --panel2: #eef2f9;
+  --ink: #18213a;
+  --muted: #56627e;
+  --line: #d6deeb;
+  --teal: #0b8a80;
+  --violet: #6a4fd6;
+  --pink: #c23b7d;
+  --blue: #2f74d0;
+  --hero-a: rgba(11,138,128,.10);
+  --hero-b: rgba(194,59,125,.08);
+  --sans: "IBM Plex Sans JP", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1020; --panel: #121a30; --panel2: #18223d; --ink: #e8ecf6; --muted: #94a0bd; --line: #273356;
+    --teal: #4fd1c5; --violet: #a78bfa; --pink: #f472b6; --blue: #7fb8ff;
+    --hero-a: rgba(79,209,197,.16); --hero-b: rgba(244,114,182,.14);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1020; --panel: #121a30; --panel2: #18223d; --ink: #e8ecf6; --muted: #94a0bd; --line: #273356;
+  --teal: #4fd1c5; --violet: #a78bfa; --pink: #f472b6; --blue: #7fb8ff;
+  --hero-a: rgba(79,209,197,.16); --hero-b: rgba(244,114,182,.14);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.75; }
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 40px 16px 64px; display: flex; flex-direction: column; gap: 40px; }
+
+.hero { padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: radial-gradient(circle at 0 0, var(--hero-a), transparent 60%), radial-gradient(circle at 100% 100%, var(--hero-b), transparent 55%), var(--panel); }
+.hero h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.4; }
+.hero p { margin: 0; color: var(--muted); }
+.hero .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel2); text-decoration: none; font-size: 13px; }
+.btn:hover { border-color: var(--teal); }
+
+.search { width: 100%; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); font: inherit; }
+.search:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+
+section > h2 { margin: 0 0 4px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+section > h2::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--accent, var(--teal)); }
+section > p.lead { margin: 0 0 14px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.card { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.card:hover { border-color: var(--accent, var(--teal)); }
+.card h3 { margin: 0; font-size: 15px; }
+.card h3 a { text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.card .file { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.card p { margin: 0; }
+.card .when { font-size: 12px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+.chips span.label { font-size: 12px; color: var(--muted); margin-right: 2px; }
+.chip { padding: 1px 8px; border-radius: 999px; background: var(--panel2); font-size: 12px; text-decoration: none; border: 1px solid transparent; }
+.chip:hover { border-color: var(--accent, var(--teal)); }
+
+.terms { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.term { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); text-decoration: none; }
+.term:hover { border-color: var(--violet); }
+.term b { display: block; font-size: 13px; }
+.term small { color: var(--muted); font-size: 12px; }
+
+.flow { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow-x: auto; }
+.flow ol { margin: 0; padding-left: 20px; }
+.flow li { margin: 4px 0; }
+
+.hidden { display: none !important; }
+footer { color: var(--muted); font-size: 12px; }
+@media (max-width: 480px) {
+  .hero { padding: 20px; }
+  .hero h1 { font-size: 22px; }
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>MyUs ドキュメント目次</h1>
+    <p>MyUs の docs をまとめた入口です。知りたいことから、どの docs を読めばよいかを探せます。各カードの「関連」から、つながっている docs へ移れます。</p>
+    <div class="links">
+      <a class="btn" href="../readme.md">README</a>
+      <a class="btn" href="../CLAUDE.md">開発ルールの入口 CLAUDE.md</a>
+      <a class="btn" href="technology.md">技術の解説</a>
+      <a class="btn" href="aws-architecture.html">AWS 構成図</a>
+    </div>
+  </header>
+
+  <input class="search" id="q" type="search" placeholder="docs と技術の言葉を絞り込む　例：Event Sourcing・決済・SCSS" aria-label="docs を絞り込む">
+
+  <section style="--accent: var(--teal)">
+    <h2>はじめに読む</h2>
+    <p class="lead">初めての人は上から順に読みます。</p>
+    <div class="flow">
+      <ol>
+        <li><a href="../readme.md">README</a>：MyUs でできること</li>
+        <li><a href="myus.md">設計書</a>：機能・データモデル・決済の仕組み</li>
+        <li><a href="architecture.md">アーキテクチャ</a>：技術スタックと、どこに何を置くか</li>
+        <li><a href="technology.md">技術の解説</a>：Event Sourcing・CQRS などの考え方</li>
+        <li><a href="ubiquitous.md">ユビキタス言語</a>：画面・docs・コードで使う言葉</li>
+        <li>コードを書く前に、<a href="backend.md">バックエンド</a>か<a href="frontend.md">フロントエンド</a>の決まり</li>
+      </ol>
+    </div>
+  </section>
+
+  <section style="--accent: var(--teal)">
+    <h2>サービスと機能</h2>
+    <p class="lead">MyUs が何をするサービスで、何ができるか。</p>
+    <div class="grid">
+      <article class="card" data-k="設計書 サービス 機能 データモデル 決済 セキュリティ 通貨 webhook">
+        <h3><a href="myus.md">設計書</a></h3>
+        <div class="file">myus.md</div>
+        <p>サービスの概要・売り・主な機能・データモデル・決済システム・セキュリティ設計。</p>
+        <div class="when">仕様と決済の仕組みを知りたいとき</div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="features.md">機能の全貌</a><a class="chip" href="architecture.md">アーキテクチャ</a><a class="chip" href="technology.md">技術の解説</a><a class="chip" href="api.md">API の一覧</a><a class="chip" href="roadmap.md">ロードマップ</a></div>
+      </article>
+      <article class="card" data-k="機能 プラン 料金プラン Free Basic Standard Premium 値段">
+        <h3><a href="features.md">機能の全貌</a></h3>
+        <div class="file">features.md</div>
+        <p>料金プランごとに使える機能と、値段の範囲の一覧。</p>
+        <div class="when">どのプランで何ができるかを知りたいとき</div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="myus.md">設計書</a><a class="chip" href="roadmap.md">ロードマップ</a><a class="chip" href="research.md">競合調査</a></div>
+      </article>
+      <article class="card" data-k="ユビキタス言語 用語 言葉 文言 表記">
+        <h3><a href="ubiquitous.md">ユビキタス言語</a></h3>
+        <div class="file">ubiquitous.md</div>
+        <p>画面の文言・docs・コメント・PR で使う言葉と、送り仮名・知らせの文の書き方。</p>
+        <div class="when">文言や docs を書く前</div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="domain.md">ドメイン</a><a class="chip" href="features.md">機能の全貌</a><a class="chip" href="myus.md">設計書</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section style="--accent: var(--violet)">
+    <h2>アーキテクチャと技術</h2>
+    <p class="lead">システムの作りと、使っている技術の考え方。</p>
+    <div class="grid">
+      <article class="card" data-k="アーキテクチャ 技術スタック レイヤー 構成 ディレクトリ ローカル開発 CI">
+        <h3><a href="architecture.md">アーキテクチャ</a></h3>
+        <div class="file">architecture.md</div>
+        <p>技術スタック・全体構成・BE と FE のディレクトリとレイヤー・静的解析と CI・ローカル開発。</p>
+        <div class="when">どこに何を置くかを知りたいとき</div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="technology.md">技術の解説</a><a class="chip" href="infrastructure.md">インフラ</a><a class="chip" href="backend.md">バックエンド</a><a class="chip" href="frontend.md">フロントエンド</a></div>
+      </article>
+      <article class="card" data-k="技術 解説 Event Sourcing イベントソーシング CQRS ヘキサゴナル DDD Repository DI Result 集約 Projector Inbox Outbox 冪等 楽観ロック HLS JWT ULID">
+        <h3><a href="technology.md">技術の解説</a></h3>
+        <div class="file">technology.md</div>
+        <p>Event Sourcing・CQRS・ヘキサゴナルアーキテクチャ・Result 型などを、どんな技術か・なぜ使うか・MyUs のどこで使うかでまとめたもの。</p>
+        <div class="when">設計の考え方や技術の名前を知りたいとき</div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="architecture.md">アーキテクチャ</a><a class="chip" href="domain.md">ドメイン</a><a class="chip" href="myus.md">設計書</a><a class="chip" href="roadmap.md">ロードマップ</a></div>
+      </article>
+      <article class="card" data-k="インフラ AWS Terraform EC2 RDS S3 CloudFront 運用 デプロイ">
+        <h3><a href="infrastructure.md">インフラ</a></h3>
+        <div class="file">infrastructure.md</div>
+        <p>本番の AWS の構成・フェーズごとの費用・Terraform・運用。</p>
+        <div class="when">本番の構成やデプロイを知りたいとき</div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="aws-architecture.html">AWS 構成図</a><a class="chip" href="architecture.md">アーキテクチャ</a><a class="chip" href="roadmap.md">ロードマップ</a></div>
+      </article>
+      <article class="card" data-k="AWS 構成図 図 インフラ">
+        <h3><a href="aws-architecture.html">AWS 構成図</a></h3>
+        <div class="file">aws-architecture.html</div>
+        <p>今の本番の構成を図にしたページ。infrastructure.md と同じ中身。</p>
+        <div class="when">構成をひと目で見たいとき</div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="infrastructure.md">インフラ</a><a class="chip" href="architecture.md">アーキテクチャ</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section style="--accent: var(--violet)">
+    <h2>技術の言葉から探す</h2>
+    <p class="lead">押すと <a href="technology.md">technology.md</a> のその節へ移ります。</p>
+    <div class="terms" id="terms"></div>
+  </section>
+
+  <section style="--accent: var(--blue)">
+    <h2>コードの決まり</h2>
+    <p class="lead">コードを書いた後に必ず読んで確かめる docs。</p>
+    <div class="grid">
+      <article class="card" data-k="バックエンド BE Python Django 型ヒント 命名 import 層 Result テスト mypy ruff">
+        <h3><a href="backend.md">バックエンド</a></h3>
+        <div class="file">backend.md</div>
+        <p>Python と Django の書き方・層の責務・Repository・型定義・Result 型のエラーハンドリング・テスト。</p>
+        <div class="when">myus/ のコードを書いたとき</div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="domain.md">ドメイン</a><a class="chip" href="database.md">DB の命名</a><a class="chip" href="order.md">並び順</a><a class="chip" href="technology.md">技術の解説</a></div>
+      </article>
+      <article class="card" data-k="ドメイン domain Data Interface ルール validate 集約 decide apply">
+        <h3><a href="domain.md">ドメイン</a></h3>
+        <div class="file">domain.md</div>
+        <p>domain の Data・Interface・ルール・Event Sourcing の集約の置き方。</p>
+        <div class="when">myus/myus/domain/ を触るとき</div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="backend.md">バックエンド</a><a class="chip" href="architecture.md">アーキテクチャ</a><a class="chip" href="technology.md">技術の解説</a><a class="chip" href="ubiquitous.md">ユビキタス言語</a></div>
+      </article>
+      <article class="card" data-k="DB データベース 命名 テーブル 列 インデックス 一意制約 MySQL">
+        <h3><a href="database.md">DB の命名</a></h3>
+        <div class="file">database.md</div>
+        <p>テーブル・列・初期値・インデックス・一意制約の名前の付け方。</p>
+        <div class="when">モデルや列を足すとき</div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="backend.md">バックエンド</a><a class="chip" href="domain.md">ドメイン</a><a class="chip" href="order.md">並び順</a></div>
+      </article>
+      <article class="card" data-k="並び順 順番 型の項目 モデルの列">
+        <h3><a href="order.md">並び順</a></h3>
+        <div class="file">order.md</div>
+        <p>型の項目・モデルの列・エラーの文言などを並べる順番。BE と FE で共通。</p>
+        <div class="when">項目や定義を足すとき</div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="backend.md">バックエンド</a><a class="chip" href="frontend.md">フロントエンド</a><a class="chip" href="database.md">DB の命名</a></div>
+      </article>
+      <article class="card" data-k="フロントエンド FE TypeScript React TanStack Query Router i18n hooks">
+        <h3><a href="frontend.md">フロントエンド</a></h3>
+        <div class="file">frontend.md</div>
+        <p>TypeScript と React の書き方・ディレクトリの責務・依存の向き・TanStack Query・多言語対応。</p>
+        <div class="when">frontend/ のコードを書いたとき</div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="css.md">CSS</a><a class="chip" href="order.md">並び順</a><a class="chip" href="api.md">API の一覧</a><a class="chip" href="technology.md">技術の解説</a></div>
+      </article>
+      <article class="card" data-k="CSS SCSS スタイル CSS Modules レスポンシブ">
+        <h3><a href="css.md">CSS</a></h3>
+        <div class="file">css.md</div>
+        <p>SCSS と CSS Modules の書き方・プロパティの順番・レスポンシブ。</p>
+        <div class="when">スタイルを書いたとき</div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="frontend.md">フロントエンド</a><a class="chip" href="order.md">並び順</a></div>
+      </article>
+      <article class="card" data-k="API 一覧 router schema エンドポイント">
+        <h3><a href="api.md">API の一覧</a></h3>
+        <div class="file">api.md</div>
+        <p>BE の router と schema と、FE の API の関数と型の対応。</p>
+        <div class="when">API を足す・直すとき</div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="backend.md">バックエンド</a><a class="chip" href="frontend.md">フロントエンド</a><a class="chip" href="order.md">並び順</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section style="--accent: var(--pink)">
+    <h2>計画と調査</h2>
+    <p class="lead">これからやることと、決めるために調べたこと。</p>
+    <div class="grid">
+      <article class="card" data-k="ロードマップ 残り 保留 Event Sourcing CQRS 決済 インフラ">
+        <h3><a href="roadmap.md">ロードマップ</a></h3>
+        <div class="file">roadmap.md</div>
+        <p>まだ終わっていないもの・保留しているもの。Event Sourcing + CQRS の進め方もここ。</p>
+        <div class="when">次に何をするかを知りたいとき</div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="myus.md">設計書</a><a class="chip" href="features.md">機能の全貌</a><a class="chip" href="technology.md">技術の解説</a><a class="chip" href="infrastructure.md">インフラ</a></div>
+      </article>
+      <article class="card" data-k="競合調査 調査 ほかのサービス 手数料 広告">
+        <h3><a href="research.md">競合調査</a></h3>
+        <div class="file">research.md</div>
+        <p>ほかのサービスの作りや値段を調べた記録。調べた事実だけを書く。</p>
+        <div class="when">値段や仕様を決める前</div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="roadmap.md">ロードマップ</a><a class="chip" href="myus.md">設計書</a><a class="chip" href="features.md">機能の全貌</a></div>
+      </article>
+    </div>
+  </section>
+
+  <p id="empty" class="hidden">当てはまる docs はありません。</p>
+
+  <footer>docs を足したら、このページのカードと、各 docs の先頭の「関連」も直します。</footer>
+</div>
+
+<script>
+// 技術の言葉。見出しは technology.md の「###」と同じにする
+const TERMS = [
+  ["ヘキサゴナルアーキテクチャ", "inbound と outbound のアダプター"],
+  ["レイヤードアーキテクチャ", "adapter → usecase → domain"],
+  ["ドメイン駆動設計（DDD）", "ユビキタス言語・集約"],
+  ["Repository パターン", "get_ids と bulk_get"],
+  ["依存性の注入（DI）", "injector"],
+  ["DTO とデータの組み替え", "schema・DTO・Data"],
+  ["Result 型", "例外を投げない"],
+  ["判別共用体と網羅のチェック", "match と assert_never"],
+  ["Event Sourcing", "起きたことを追記する"],
+  ["集約", "Subscription など4つ"],
+  ["decide と apply", "純粋な関数の集約"],
+  ["CQRS", "書き込みと読むを分ける"],
+  ["Projector と投影", "reproject で作り直す"],
+  ["Inbox", "webhook を記録してから反映"],
+  ["Outbox", "es_outbox"],
+  ["冪等性と冪等キー", "二重の課金と解約を防ぐ"],
+  ["楽観ロック", "seq の一意制約"],
+  ["イベントの版とスキーマの検査", ".V1 と互換のテスト"],
+  ["帳簿と事実索引", "Ledger 集約"],
+  ["ASGI と WebSocket", "Django Channels"],
+  ["Webhook", "Stripe からの知らせ"],
+  ["worker による非同期の処理", "決済・変換・通知"],
+  ["JWT と Cookie", "access と refresh"],
+  ["HLS", "動画の配信"],
+  ["SPA", "React と Vite"],
+  ["サーバーの状態のキャッシュ", "TanStack Query"],
+  ["型のついたルーティングと loader", "TanStack Router"],
+  ["CSS Modules", ".module.scss"],
+  ["ULID", "外に見せる ID"],
+  ["IaC", "Terraform"],
+  ["CDN", "CloudFront"],
+];
+
+// GitHub の見出しのアンカーと同じ作り方：小文字にし、記号を消し、空白を - にする
+function slug(text) {
+  return text.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").trim().replace(/\s/g, "-");
+}
+
+const termsEl = document.getElementById("terms");
+for (const [name, note] of TERMS) {
+  const a = document.createElement("a");
+  a.className = "term";
+  a.href = "technology.md#" + slug(name);
+  a.dataset.k = name + " " + note;
+  const b = document.createElement("b");
+  b.textContent = name;
+  const small = document.createElement("small");
+  small.textContent = note;
+  a.append(b, small);
+  termsEl.append(a);
+}
+
+const q = document.getElementById("q");
+q.addEventListener("input", () => {
+  const word = q.value.trim().toLowerCase();
+  let shown = 0;
+  for (const el of document.querySelectorAll(".card, .term")) {
+    const hit = word === "" || (el.dataset.k + " " + el.textContent).toLowerCase().includes(word);
+    el.classList.toggle("hidden", !hit);
+    if (hit) shown++;
+  }
+  for (const sec of document.querySelectorAll("section")) {
+    const items = sec.querySelectorAll(".card, .term");
+    if (items.length === 0) {
+      sec.classList.toggle("hidden", word !== "");
+      continue;
+    }
+    sec.classList.toggle("hidden", [...items].every((el) => el.classList.contains("hidden")));
+  }
+  document.getElementById("empty").classList.toggle("hidden", shown > 0);
+});
+</script>
+</body>
+</html>
