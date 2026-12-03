@@ -471,6 +471,7 @@ flowchart LR
 
 ### 公開の前に
 
+- ロゴや見た目が MyUS.com に似ていないかを確かめる。商標の調べは [research.md](research.md) の「商標」
 - Google Search Console にドメインを登録し、サイトマップ `https://myus.media/sitemap.xml` を送る。サイトマップと `robots.txt` は `frontend/public/` にある。新しい一覧の画面を足したら、サイトマップにも足す
 - 公式の SNS アカウントの名前を押さえる
 - 障害のときの告知先を決める
