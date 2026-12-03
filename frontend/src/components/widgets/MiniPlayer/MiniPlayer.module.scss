@@ -79,6 +79,7 @@
 }
 
 :global(body):has(.mini_player) :global(main) {
+  --mini-player-height: 48px;
   padding-bottom: 64px;
 }
 
@@ -96,6 +97,7 @@
 
 @media screen and (max-width: 880px) {
   :global(body):has(.mini_player) :global(main) {
+    --mini-player-height: 103px;
     padding-bottom: 119px;
   }
 
