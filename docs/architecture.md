@@ -68,7 +68,7 @@ flowchart LR
 
 ## 決済
 
-- 仕組みは [myus.md](myus.md) の「決済システム」、残りは [roadmap.md](roadmap.md) の「Event Sourcing + CQRS」にある
+- 仕組みは [payment.md](payment.md)、残りは [roadmap.md](roadmap.md) の「Event Sourcing + CQRS」にある
 
 ## 静的解析・CI
 
@@ -299,7 +299,7 @@ match state:
 
 **なぜ使うか**：1つの型に `status` と `None` になりうる項目をたくさん持たせると、「解約済みなのに次の更新日がある」のような、ありえない組み合わせを作れてしまう。状態ごとに型を分ければ、その状態にある項目だけを持てる。状態を足したときに、扱い忘れの `match` を mypy が教えてくれる。
 
-**MyUs での使い方**：集約の `state.py` で、サブスクリプションは `IncompleteSubscription`・`ActiveSubscription`・`PastDueSubscription`・`EndedSubscription` に分ける。決済は `| None` の代わりに判別共用体や `Failed` の型で表す。詳しくは [myus.md](myus.md) の「決済システム」の「方針」。
+**MyUs での使い方**：集約の `state.py` で、サブスクリプションは `IncompleteSubscription`・`ActiveSubscription`・`PastDueSubscription`・`EndedSubscription` に分ける。決済は `| None` の代わりに判別共用体や `Failed` の型で表す。詳しくは [payment.md](payment.md) の「方針」。
 
 ---
 
@@ -336,7 +336,7 @@ flowchart LR
 - 決済会社から届いた事実は `PaymentEvent` に、集約の履歴は `es_event` に残し、この2つを正とする
 - 集約に書き込む共通の手順は `usecase/es/convert.py` の `handle_command`。履歴を読み、`replay` で状態を作り、`decide` でイベントを決め、追記する
 
-詳しくは [myus.md](myus.md) の「決済システム」と、[roadmap.md](roadmap.md) の「Event Sourcing + CQRS」。
+詳しくは [payment.md](payment.md)と、[roadmap.md](roadmap.md) の「Event Sourcing + CQRS」。
 
 #### 集約
 
@@ -408,7 +408,7 @@ flowchart LR
 
 **なぜ使うか**：webhook の中で重い処理をすると、時間がかかって決済会社に失敗と見なされ、送り直される。受け取りと処理を分ければ、受け取りはすぐ返事をでき、処理に失敗しても記録から何度でもやり直せる。
 
-**MyUs での使い方**：`/payment/webhook` は署名を確かめて `PaymentEvent` に記録し、すぐ 200 を返す。worker の `process_payment_events` があとで反映し、失敗したら再試行する。間隔・回数・戻し方は [myus.md](myus.md) の「決済システム」。
+**MyUs での使い方**：`/payment/webhook` は署名を確かめて `PaymentEvent` に記録し、すぐ 200 を返す。worker の `process_payment_events` があとで反映し、失敗したら再試行する。間隔・回数・戻し方は [payment.md](payment.md)。
 
 #### Outbox
 
@@ -424,7 +424,7 @@ flowchart LR
 
 **なぜ使うか**：通信が切れて結果がわからないとき、もう一度頼んでも二重に課金や解約がされないようにする。
 
-**MyUs での使い方**：webhook の重複と届く順番は [myus.md](myus.md) の「決済システム」の「方針」、解約の冪等キーは「料金プランの操作」にある。
+**MyUs での使い方**：webhook の重複と届く順番は [payment.md](payment.md) の「方針」、解約の冪等キーは「料金プランの操作」にある。
 
 #### 楽観ロック
 
@@ -448,7 +448,7 @@ flowchart LR
 
 **なぜ使うか**：確定申告や入金の照合のときに、いつ何を記帳したかがそのまま残る。同じ支払を二重に記帳しない。
 
-**MyUs での使い方**：Ledger 集約と明細の決まりは [myus.md](myus.md) の「PaymentLedgerEntry」にある。
+**MyUs での使い方**：Ledger 集約と明細の決まりは [payment.md](payment.md) の「PaymentLedgerEntry」にある。
 
 ---
 

@@ -162,7 +162,8 @@ footer { color: var(--muted); font-size: 12px; }
     <div class="flow">
       <ol>
         <li><a href="../readme.md">README</a>：MyUs でできること</li>
-        <li><a href="myus.md">設計書</a>：機能・データモデル・決済の仕組み</li>
+        <li><a href="myus.md">設計書</a>：機能・データモデル</li>
+        <li><a href="payment.md">決済システム</a>：決済・帳簿・プランとメンバーシップの仕組み</li>
         <li><a href="architecture.md">アーキテクチャ</a>：技術スタック・どこに何を置くか・Event Sourcing などの考え方</li>
         <li><a href="ubiquitous.md">ユビキタス言語</a>：画面・docs・コードで使う言葉</li>
         <li>コードを書く前に、<a href="backend.md">バックエンド</a>か<a href="frontend.md">フロントエンド</a>の決まり</li>
@@ -174,12 +175,19 @@ footer { color: var(--muted); font-size: 12px; }
     <h2>サービスと機能</h2>
     <p class="lead">MyUs が何をするサービスで、何ができるか。</p>
     <div class="grid">
-      <article class="card" data-k="設計書 売り データモデル ユーザー チャンネル メディア 動画 オーディオ シリーズ 通知 広告 アナリティクス 決済 Stripe 有料 メンバーシップ 料金プラン セキュリティ 通貨 webhook">
+      <article class="card" data-k="設計書 売り データモデル ユーザー チャンネル メディア 動画 オーディオ ブログ 漫画 画像 チャット シリーズ プレイリスト 通知 広告 アナリティクス セキュリティ">
         <h3><a href="myus.md">設計書</a></h3>
         <div class="file">myus.md</div>
-        <p>MyUs の売り・データモデルの詳細・決済システム・セキュリティ設計。</p>
-        <div class="when">仕様と決済の仕組みを知りたいとき</div>
-        <div class="chips"><span class="label">関連</span><a class="chip" href="features.md">機能の全貌</a><a class="chip" href="architecture.md">アーキテクチャ</a><a class="chip" href="api.md">API の一覧</a><a class="chip" href="roadmap.md">ロードマップ</a></div>
+        <p>MyUs の売り・データモデルの詳細・セキュリティ設計。</p>
+        <div class="when">機能の仕様を知りたいとき</div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="payment.md">決済システム</a><a class="chip" href="features.md">機能の全貌</a><a class="chip" href="architecture.md">アーキテクチャ</a><a class="chip" href="api.md">API の一覧</a><a class="chip" href="roadmap.md">ロードマップ</a></div>
+      </article>
+      <article class="card" data-k="決済 決済システム Stripe webhook イベント 有料 商品 Product Price 購入 料金プラン サブスク Subscription メンバーシップ 取引 帳簿 入金 売上 手数料 通貨 返金 管理コマンド">
+        <h3><a href="payment.md">決済システム</a></h3>
+        <div class="file">payment.md</div>
+        <p>決済の方針・商品と値段・購入・料金プラン・メンバーシップ・取引と帳簿と入金・管理コマンド・別の決済会社を足す手順。</p>
+        <div class="when">決済・有料コンテンツ・プランの仕組みを知りたいとき</div>
+        <div class="chips"><span class="label">関連</span><a class="chip" href="myus.md">設計書</a><a class="chip" href="features.md">機能の全貌</a><a class="chip" href="architecture.md">アーキテクチャ</a><a class="chip" href="roadmap.md">ロードマップ</a></div>
       </article>
       <article class="card" data-k="機能 プラン 料金プラン Free Basic Standard Premium 値段">
         <h3><a href="features.md">機能の全貌</a></h3>
