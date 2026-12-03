@@ -33,7 +33,7 @@ docker image prune -f
 
 cat > /etc/systemd/system/myus-notify-chat-expiring.service <<'UNIT'
 [Unit]
-Description=Notify buyers whose paid chat access expires soon
+Description=Notify buyers whose paid chat access expires soon and subscribers whose price changes
 Requires=docker.service
 After=docker.service
 

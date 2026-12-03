@@ -121,7 +121,7 @@ docker compose exec myus_backend sh -c "python manage.py makemigrations myus --s
 # http://127.0.0.1:8000
 ```
 
-- `docker compose up -d` の1つで、BE・決済の worker・動画とオーディオの encoder・有料チャットの期限の通知の notifier・MySQL・Redis が立ち上がる。止めるときは `docker compose down`
+- `docker compose up -d` の1つで、BE・決済の worker・動画とオーディオの encoder・有料チャットの期限と値段の変更を知らせる notifier・MySQL・Redis が立ち上がる。止めるときは `docker compose down`
 - イメージ `myus-local` は BE だけがビルドし、worker・encoder・notifier も同じイメージを使う
 - コンテナの中の MySQL・Redis の接続先は、`docker-compose.yml` の `environment` で `mysql`・`myus_redis` に上書きする。`django.env` は Mac で直接動かすときの `127.0.0.1` のまま
 - Mac から docker の MySQL には `127.0.0.1:3356`、Redis には `127.0.0.1:6356` でつなぐ
@@ -514,7 +514,7 @@ flowchart LR
 |---|---|---|
 | `myus_worker` | `process_payment_events` | 決済のイベントを反映する |
 | `myus_encoder` | `encode_videos` | 動画を HLS に、オーディオを MP3 に変換する |
-| `myus_notifier` | `notify_chat_expiring` | 有料チャットの期限を知らせる |
+| `myus_notifier` | `notify_chat_expiring`・`notify_price_changes` | 有料チャットの期限を知らせる。値段が替わった契約の人にメールで知らせる |
 
 どれも DB を決まった間隔で読む形で始めている。件数が増えたら Redis Streams か SQS を考える。
 

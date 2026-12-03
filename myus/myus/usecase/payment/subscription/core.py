@@ -14,7 +14,7 @@ from myus.utils.functions.transaction import atomic_result
 from myus.domain.payment.data import MoneyData
 from myus.utils.enum.i18n import Currency, Locale
 from myus.utils.functions.common import create_frontend_url
-from .convert import get_active_subscription_data, cancel_subscription_data, save_provider_subscription_data, save_subscription_projection_data
+from .convert import get_active_subscription_data, notify_price_change_data, cancel_subscription_data, save_provider_subscription_data, save_subscription_projection_data
 from .dto import PaymentPlanDTO
 from ..common import get_payment_repository, CHECKOUT_PROVIDER
 from ..product.convert import get_plan_product_data, get_plan_products_data, get_price_external_id_data
@@ -284,3 +284,33 @@ def create_payment_method_session(user_id: int, locale: Locale) -> Result[Paymen
 @Result.shield_exception()
 def reproject_subscriptions() -> Result[int, CommandError]:
     return atomic_result(lambda: save_subscription_projection_data())
+
+
+@Result.shield_exception()
+def notify_price_changes() -> Result[int, FatalError]:
+    repo = injector.get(SubscriptionInterface)
+    ids_ret = repo.get_ids(SubscriptionFilterOption(), SubscriptionSortOption(), SubscriptionPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    not_canceled_at = datetime.min.replace(tzinfo=timezone.utc)
+    notified_count = 0
+    for obj in objs:
+        if obj.price_id == 0 or obj.status not in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE) or obj.canceled_at != not_canceled_at:
+            continue
+
+        notified_ret = notify_price_change_data(obj)
+        if notified_ret.is_err:
+            return Result.err(notified_ret.err_value)
+
+        is_notified = notified_ret.ok_value
+        if is_notified:
+            notified_count += 1
+
+    return Result.ok(notified_count)

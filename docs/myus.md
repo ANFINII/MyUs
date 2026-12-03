@@ -671,6 +671,13 @@ flowchart TB
 - Stripe では、Product の ID を `prod_` に商品の ulid を付けた形 `stripe_product_id` にして作る。Product の ID を持つテーブルは作らない。名前はメンバーシップならチャンネル名。Price には metadata に `price_ulid` を入れ、作るときの冪等キーも price の ulid にする
 - 作れなかったときは、決済の結果を `CheckoutFailedData` にして返す
 
+#### PriceNotice
+- 値段が替わったことを、契約の人に知らせた記録。契約 `subscription`・新しい値段 `price`・知らせた日時 `notified_at` を持つ。契約と値段の組で1つ
+- 月額の料金・値段を変えたら、Netflix と同じく今の契約者にも新しい値段を当てる。前もって知らせ、値上げは知らせてから30日 `PRICE_NOTICE_DAYS` 後より後の請求から、値下げは次の請求から変える。新しい値段に差し替える処理は別に作る
+- 知らせるのは `notify_price_changes`。notifier が1日2回動かす。解約を予約していない加入中か支払の遅れ中の契約で、契約の値段が商品の今の値段と違い、まだ記録が無ければ、メール `registration/email/<言語>/price` を送って記録を残す。メールが送れなければ記録せず、次の回に送り直す
+- メールの言語は、ユーザーの国/地域が日本なら日本語、それ以外は英語 `country_locale`。値段の書き方は `price_text`
+- 止めた商品 `Stopped` の契約は知らせない。閉じたメンバーシップは、期間の終わりで解約になるため
+
 #### Purchase
 - 誰がどの `Product` を、どの `Price` で、どの取引で買ったか。`Product` と `Price` に FK を PROTECT で張る。買ったかの判定は `Product` で引く。取引で一意。`checkout.session.completed` の反映で作り、返金されたら消す
 - どの値段で買ったかは、決済の metadata の `price_ulid` から `get_purchase_price_data` で引く。値段を変えた後に届いた webhook でも、払った値段が残る。`price_ulid` の無い前の webhook は、支払った日時より前に作られた一番新しい値段にする

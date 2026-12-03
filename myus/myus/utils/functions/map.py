@@ -41,6 +41,14 @@ def mail_locale(locale: Locale) -> Locale:
             assert_never(locale)
 
 
+def country_locale(country: Country) -> Locale:
+    match country:
+        case Country.JP:
+            return Locale.JA
+        case _:
+            return Locale.EN
+
+
 def country_currency(country: Country) -> Currency:
     match country:
         case Country.JP:
