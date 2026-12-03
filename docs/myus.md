@@ -105,12 +105,16 @@ PaymentCustomer
   └─ PaymentTransaction
        ├─ PaymentLedgerEntry
        └─ Purchase (誰がどの商品を買ったか)
-Product 売る物の種類と ID・値段。ブログの有料部分・ハイレゾ音源・漫画・画像の原寸・チャット・メンバーシップ
-  └─ Purchase
+Product 売る物の種類。ブログの有料部分・ハイレゾ音源・漫画・画像の原寸・チャット・メンバーシップ
+  ├─ ProductItem 売る物のメディア・チャンネル
+  └─ Price 値段
+       ├─ PriceExternal 決済会社の値段の ID
+       └─ Purchase
 PaymentSeller 商品を売る人の受け取り口座
 PaymentPayout
 EsEvent / EsOutbox 集約のイベント
 EsProjectionProgress Projector が反映した集約のイベントの位置
+EsLedgerEntryIndex 帳簿に同じ明細を二重に記帳しないための索引
 
 【Master & Others】
 Category
@@ -119,6 +123,7 @@ NgWord
 SearchTag ユーザー検索タグ
 AccessLog
 ViewLog
+AnalyticsCount
 Advertise
 ※ 料金プランはテーブルではなく `myus/domain/payment/plan.py` の定数
 ```
@@ -208,10 +213,10 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 - 詳細のプレーヤーの操作
   - 再生ボタンの横に10秒戻すボタンと10秒送るボタンを出す。秒数はオーディオのプレーヤーと同じ `SKIP_SECONDS`
   - 設定のメニューで速度と画質を選ぶ。速度は 0.5〜2 倍、画質は HLS のときだけ出す
-  - キーボード：プレーヤーを押してから、← → と J L で10秒、Space と K で再生・一時停止、↑ ↓ で音量、M でミュート、F で全画面
+  - キーボードは、プレーヤーを押してから使う。キーは features.md の[ショートカット](features.md#ショートカット)
   - 画面の左右をダブルクリック、スマホではダブルタップで10秒戻す・送る
   - ボタンにカーソルを乗せると、何のボタンかとキーを出す
-  - ピクチャーインピクチャーは I のキーとボタン。AirPlay は Safari で近くに端末があるときだけボタンが出る
+  - ピクチャーインピクチャーのボタンを出す。AirPlay は Safari で近くに端末があるときだけボタンが出る
   - 進み具合のバーにカーソルを乗せると、その位置の時刻と場面の画像を出す。画像を読み込めない動画は時刻だけ
   - シアターモード。サイドバーを残したまま、動画を画面の高さいっぱいに広げる
 - 続きから再生：見た位置を5秒ごとと一時停止のときにブラウザに保存し、次に開いたときに知らせを出す。10秒より前と、終わりの10秒は保存しない。最後まで見たら消す。保存は動画50本まで。保存する関数は `utils/functions/media/video.ts` にある
@@ -826,7 +831,7 @@ flowchart TB
 1. `myus/utils/enum/payment.py` の `PaymentProvider` に値を足す。DB の `provider` の選択肢も変わるので、マイグレーションを作る
 2. `myus/adapter/outbound/payment/<provider>/` に `PaymentInterface` の実装の `provider.py`・`_convert.py` を置く
 3. `injectors/module.py` の `provide_payment_providers` の辞書に1行足す
-4. `adapter/inbound/payment/router.py` に、その決済会社の webhook の入口を足し、署名を取り出して `verify_webhook(PaymentProvider.XXX, payload, signature)` を呼ぶ。例は `/payment/webhook/gmo`
+4. `adapter/inbound/payment/router.py` に、その決済会社の webhook の入口を足し、署名を取り出して `verify_webhook(PaymentProvider.XXX, payload, signature)` を呼ぶ。例えば `/payment/webhook/<provider>`
 5. キーなどを `config/env.py` と `envs/sample.env` に足す
 6. 新しく始める決済をその会社にするなら、`usecase/payment/common.py` の `CHECKOUT_PROVIDER` を変える。ユーザーや契約ごとに選ぶなら、そこを選ぶ処理に置き換える
 
