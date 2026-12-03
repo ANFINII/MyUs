@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 104" width="720" height="104" role="img" aria-label="総合メディアプラットフォームを目指した SNS">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="rgb(0,200,210)"/>
+      <stop offset=".5" stop-color="rgb(160,90,255)"/>
+      <stop offset="1" stop-color="rgb(255,0,130)"/>
+    </linearGradient>
+  </defs>
+  <text x="360" y="64" text-anchor="middle" font-family="'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', sans-serif" font-size="28" font-weight="700" letter-spacing="3" fill="url(#g)">総合メディアプラットフォームを目指した SNS</text>
+  <rect x="300" y="86" width="120" height="3" rx="1.5" fill="url(#g)"/>
+</svg>
