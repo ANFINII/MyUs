@@ -8,7 +8,7 @@ from ._convert import convert_data, marshal_data
 from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
-CHANNEL_FIELDS = ["owner_id", "avatar", "name", "description", "is_default", "updated_at"]
+CHANNEL_FIELDS = ["owner_id", "avatar", "name", "description", "is_default", "archived_at", "updated_at"]
 
 
 class ChannelRepository(ChannelInterface):
@@ -24,6 +24,8 @@ class ChannelRepository(ChannelInterface):
             q_list.append(Q(owner_id=filter.owner_id))
         if filter.is_default is not None:
             q_list.append(Q(is_default=filter.is_default))
+        if filter.is_archived is not None:
+            q_list.append(Q(archived_at__isnull=not filter.is_archived))
 
         field_name = sort.sort_type.name.lower()
         order_by_key = field_name if sort.is_asc else f"-{field_name}"

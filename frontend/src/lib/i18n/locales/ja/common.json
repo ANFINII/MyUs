@@ -51,6 +51,8 @@
     "publishedAtAfterPeriod": "公開日時は期間の終わりより前にしてください",
     "publishedAtPassed": "公開日時を過ぎたので、公開日時は変えられません",
     "channelNotFound": "チャンネルが見つかりません",
+    "channelArchiveDefault": "最初のチャンネルはアーカイブできません",
+    "channelArchiveMembership": "メンバーシップを開いているチャンネルはアーカイブできません。先にメンバーシップを閉じてください",
     "seriesNotFound": "シリーズが見つかりません",
     "seriesPlanRequired": "シリーズは有料プランで作成できます",
     "playlistNotFound": "プレイリストが見つかりません",

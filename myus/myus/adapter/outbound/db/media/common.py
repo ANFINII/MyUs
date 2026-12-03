@@ -40,6 +40,7 @@ def filter_q_list(filter: FilterOption) -> list[Q]:
         q_list.append(Q(is_published=filter.is_published))
     if filter.is_published:
         q_list.append(Q(published_at__lte=Now()))
+        q_list.append(Q(channel__archived_at__isnull=True))
     if filter.owner_id:
         q_list.append(Q(channel__owner_id=filter.owner_id))
     if filter.channel_id:
