@@ -54,6 +54,11 @@
       "title": "Customer Id",
       "type": "string"
     },
+    "price_ulid": {
+      "default": "",
+      "title": "Price Ulid",
+      "type": "string"
+    },
     "product_code": {
       "title": "Product Code",
       "type": "string"

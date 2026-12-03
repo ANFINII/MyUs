@@ -1,6 +1,7 @@
 from myus.domain.media.blog.data import BlogData
 from myus.domain.media.blog.interface import BlogInterface
-from myus.domain.payment.product.data import PriceData, ProductData, ProductItemData
+from myus.domain.payment.price.data import PriceData
+from myus.domain.payment.product.data import ProductData, ProductItemData
 from myus.domain.payment.product.interface import ProductInterface
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result

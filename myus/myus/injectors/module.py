@@ -28,6 +28,7 @@ from myus.adapter.outbound.db.payment.event.repository import PaymentEventReposi
 from myus.adapter.outbound.db.payment.ledger.repository import LedgerEntryRepository
 from myus.adapter.outbound.db.payment.payout.repository import PayoutRepository
 from myus.adapter.outbound.db.payment.product.repository import ProductRepository
+from myus.adapter.outbound.db.payment.price.repository import PriceRepository
 from myus.adapter.outbound.db.payment.price_external.repository import PriceExternalRepository
 from myus.adapter.outbound.db.payment.purchase.repository import PurchaseRepository
 from myus.adapter.outbound.db.payment.seller.repository import PaymentSellerRepository
@@ -76,6 +77,7 @@ from myus.domain.payment.ledger.interface import LedgerEntryInterface
 from myus.domain.payment.payout.event import PAYOUT_EVENT_CLASSES
 from myus.domain.payment.payout.interface import PayoutInterface
 from myus.domain.payment.product.interface import ProductInterface
+from myus.domain.payment.price.interface import PriceInterface
 from myus.domain.payment.price_external.interface import PriceExternalInterface
 from myus.domain.payment.provider.interface import PaymentInterface
 from myus.domain.payment.purchase.interface import PurchaseInterface
@@ -281,6 +283,10 @@ class PaymentModule(Module):
     @provider
     def provide_product_repository(self) -> ProductInterface:
         return ProductRepository()
+
+    @provider
+    def provide_price_repository(self) -> PriceInterface:
+        return PriceRepository()
 
     @provider
     def provide_price_external_repository(self) -> PriceExternalInterface:

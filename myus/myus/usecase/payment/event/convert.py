@@ -21,7 +21,7 @@ from myus.utils.functions.payment import included_tax
 from ..common import TAX_RATE
 from ..ledger.convert import save_recorded_ledger_data, save_linked_ledger_data, save_ledger_projection_data, delete_ledger_projection_data
 from ..payout.convert import save_provider_payout_data, save_payout_projection_data, delete_payout_projection_data
-from ..product.convert import get_purchase_expires_at_data
+from ..product.convert import get_purchase_expires_at_data, get_purchase_price_data
 from ..subscription.convert import save_provider_subscription_data, save_subscription_projection_data, delete_subscription_projection_data
 from ..transaction.convert import save_captured_transaction_data, save_refunded_transaction_data, save_transaction_projection_data, delete_transaction_projection_data
 from ...user.core import get_user_data
@@ -203,12 +203,21 @@ def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContentDat
 
     purchase_ids = purchase_ids_ret.ok_value
     if len(purchase_ids) == 0:
+        price_ret = get_purchase_price_data(products[0], purchase.price_ulid, payment_transaction.paid_at)
+        if price_ret.is_err:
+            return Result.err(price_ret.err_value)
+
+        price = price_ret.ok_value
+        if price is None:
+            log.error("not found", external_id=event.external_id, price_ulid=purchase.price_ulid)
+            return Result.ok(None)
+
         expires_at_ret = get_purchase_expires_at_data(products[0], payment_transaction.paid_at)
         if expires_at_ret.is_err:
             return Result.err(expires_at_ret.err_value)
 
         expires_at = expires_at_ret.ok_value
-        purchase_data = PurchaseData(id=0, user_id=user.user.id, product_id=products[0].id, transaction_id=payment_transaction.id, expires_at=expires_at)
+        purchase_data = PurchaseData(id=0, user_id=user.user.id, product_id=products[0].id, price_id=price.id, transaction_id=payment_transaction.id, expires_at=expires_at)
         purchase_save_ret = repo.bulk_save([purchase_data])
         if purchase_save_ret.is_err:
             return Result.err(purchase_save_ret.err_value)

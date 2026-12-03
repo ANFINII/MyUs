@@ -3,6 +3,8 @@ from datetime import date, datetime, time, timedelta, timezone
 from typing import assert_never
 from django.utils.timezone import make_aware
 from myus.domain.media.chat.interface import ChatInterface
+from myus.domain.payment.price.data import PriceData
+from myus.domain.payment.price.interface import FilterOption as PriceFilterOption, PageOption as PricePageOption, SortOption as PriceSortOption, PriceInterface
 from myus.domain.payment.price_external.data import PriceExternalData
 from myus.domain.payment.price_external.interface import FilterOption as PriceExternalFilterOption, PageOption as PriceExternalPageOption, SortOption as PriceExternalSortOption, PriceExternalInterface
 from myus.domain.payment.product.data import ProductData
@@ -147,6 +149,32 @@ def get_price_external_id_data(provider: PaymentProvider, product: ProductData, 
             return Result.ok(created)
         case _:
             assert_never(created)
+
+
+@Result.shield_exception()
+def get_purchase_price_data(product: ProductData, price_ulid: str, paid_at: datetime) -> Result[PriceData | None, FatalError]:
+    repo = injector.get(PriceInterface)
+    if price_ulid != "":
+        ids_ret = repo.get_ids(PriceFilterOption(ulid=price_ulid, product_id=product.id), PriceSortOption(), PricePageOption(limit=1))
+    else:
+        ids_ret = repo.get_ids(PriceFilterOption(product_id=product.id, created_before=paid_at), PriceSortOption(is_asc=False), PricePageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    if len(ids) == 0 and price_ulid == "":
+        ids_ret = repo.get_ids(PriceFilterOption(product_id=product.id), PriceSortOption(), PricePageOption(limit=1))
+        if ids_ret.is_err:
+            return Result.err(ids_ret.err_value)
+
+        ids = ids_ret.ok_value
+
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(objs[0] if len(objs) > 0 else None)
 
 
 @Result.shield_exception()

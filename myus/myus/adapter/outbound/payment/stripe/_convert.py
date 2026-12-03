@@ -98,7 +98,7 @@ def convert_line_items(input: CheckoutData) -> list[SessionCreateParamsLineItem]
 
 
 def convert_payment_params(input: CheckoutData) -> SessionCreateParams:
-    metadata = {"user_ulid": input.customer.user_ulid, "product_code": input.product_code}
+    metadata = {"user_ulid": input.customer.user_ulid, "product_code": input.product_code, "price_ulid": input.price_ulid}
     is_marketplace = len(input.marketplace.seller_id) > 0
 
     match input.payment_type:
@@ -250,6 +250,7 @@ def convert_stripe_purchase(session: stripe.checkout.Session, payment_intent: st
         customer_id=stripe_id(session.customer),
         user_ulid=session.client_reference_id or "",
         product_code=str(metadata["product_code"]) if "product_code" in metadata else "",
+        price_ulid=str(metadata["price_ulid"]) if "price_ulid" in metadata else "",
         receipt_number=charge.receipt_number or "",
         balance=convert_stripe_balance(balance),
         transfer_balance=convert_stripe_balance(transfer_balance),

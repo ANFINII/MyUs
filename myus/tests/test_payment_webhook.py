@@ -80,7 +80,7 @@ def paid(user: User, subscription_external_id: str = "sub_1") -> PaymentPaidCont
     )
 
 
-def purchase_paid(user: User, product_code: str) -> PurchasePaidContentData:
+def purchase_paid(user: User, product_code: str, price_ulid: str = "") -> PurchasePaidContentData:
     return PurchasePaidContentData(
         customer_id="cus_buyer",
         user_ulid=user.ulid,
@@ -88,6 +88,7 @@ def purchase_paid(user: User, product_code: str) -> PurchasePaidContentData:
         receipt_number="",
         balance=balance("txn_p1", 500, 40),
         transfer_balance=balance("txn_t1", -425, 0),
+        price_ulid=price_ulid,
     )
 
 
@@ -485,8 +486,23 @@ def test_purchase_is_recorded_by_product_ulid(make_user: Callable[[str], User], 
 
     assert send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_p1", "evt_1", purchase_paid(buyer, product.ulid))
 
-    assert list(Purchase.objects.values_list("user_id", "product_id")) == [(buyer.id, product.id)]
+    price = Price.objects.get(product=product)
+    assert list(Purchase.objects.values_list("user_id", "product_id", "price_id")) == [(buyer.id, product.id, price.id)]
     assert ledger(LedgerEntryType.SALE) == [("txn_p1", 500, 45)]
+
+
+@pytest.mark.django_db
+def test_purchase_records_paid_price(make_user: Callable[[str], User]) -> None:
+    seller = make_user("bob")
+    buyer = make_user("alice")
+    product = make_product(seller, ProductType.BLOG)
+    paid_price = Price.objects.get(product=product)
+    Price.objects.filter(product=product).update(is_active=False)
+    Price.objects.create(product=product, type=PriceType.ONE_TIME, currency=Currency.JPY, amount=800)
+
+    assert send(WebhookEventType.PURCHASE_SUCCEEDED, "pi_p1", "evt_1", purchase_paid(buyer, product.ulid, paid_price.ulid))
+
+    assert list(Purchase.objects.values_list("price_id", flat=True)) == [paid_price.id]
 
 
 @pytest.mark.django_db

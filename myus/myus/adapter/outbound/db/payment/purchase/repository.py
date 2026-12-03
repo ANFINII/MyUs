@@ -8,7 +8,7 @@ from ._convert import convert_data, marshal_data
 from ...common import get_save_new_ids, page_queryset, sort_ids
 
 
-PURCHASE_FIELDS = ["user_id", "product_id", "transaction_id", "expires_at"]
+PURCHASE_FIELDS = ["user_id", "product_id", "price_id", "transaction_id", "expires_at"]
 
 
 class PurchaseRepository(PurchaseInterface):

@@ -99,6 +99,7 @@ def create_product_checkout(user_id: int, product_ulid: str, locale: Locale) -> 
     media_url = f"{create_frontend_url(locale)}/media/{media_type.value.lower()}/{media.ulid}"
     data = CheckoutData(
         product_code=obj.ulid,
+        price_ulid=obj.price.ulid,
         price_external_id="",
         description=media.title,
         price=MoneyData(amount=obj.price.amount, currency=obj.price.currency),

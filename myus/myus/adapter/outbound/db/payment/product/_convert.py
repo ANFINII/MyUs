@@ -1,20 +1,10 @@
 from django_ulid.models import ulid
 from typing import assert_never
 from myus.db.models.payment import Price, Product, ProductItem
-from myus.domain.payment.product.data import PriceData, ProductData, ProductItemData
-from myus.utils.enum.i18n import Currency
-from myus.utils.enum.payment import PriceInterval, PriceType, ProductItemType, ProductType
-
-
-def convert_price(obj: Price) -> PriceData:
-    return PriceData(
-        id=obj.id,
-        ulid=obj.ulid,
-        type=PriceType(obj.type),
-        interval=PriceInterval(obj.interval) if obj.interval else None,
-        currency=Currency(obj.currency),
-        amount=obj.amount,
-    )
+from myus.domain.payment.price.data import PriceData
+from myus.domain.payment.product.data import ProductData, ProductItemData
+from myus.utils.enum.payment import ProductItemType, ProductType
+from ..price._convert import convert_data as convert_price
 
 
 def item_field(object_type: ProductItemType) -> str:

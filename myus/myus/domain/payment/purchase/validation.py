@@ -9,6 +9,9 @@ def validate(obj: PurchaseData) -> Result[None, ValidationError]:
     if obj.product_id == 0:
         return Result.err(ValidationError("error.productRequired"))
 
+    if obj.price_id == 0:
+        return Result.err(ValidationError("error.priceRequired"))
+
     if obj.transaction_id == 0:
         return Result.err(ValidationError("error.transactionRequired"))
 

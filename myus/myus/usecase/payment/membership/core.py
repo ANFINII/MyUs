@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 from myus.domain.payment.plan import get_plan
-from myus.domain.payment.product.data import PriceData, ProductData, ProductItemData
+from myus.domain.payment.price.data import PriceData
+from myus.domain.payment.product.data import ProductData, ProductItemData
 from myus.domain.payment.product.interface import ProductInterface
 from myus.domain.payment.provider.data import CancelResult, CheckoutData, CheckoutFailedData, CheckoutResult, CustomerData, MarketplaceData, PriceCreateFailedData, RedirectUrlsData
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
@@ -221,6 +222,7 @@ def create_membership_checkout(user_id: int, channel_ulid: str, locale: Locale) 
     userpage_url = f"{create_frontend_url(locale)}/userpage/{channel.owner.ulid}"
     data = CheckoutData(
         product_code=product.ulid,
+        price_ulid=product.price.ulid,
         price_external_id=price_external_id,
         description=channel.name,
         price=MoneyData(amount=product.price.amount, currency=product.price.currency),
