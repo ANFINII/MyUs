@@ -12,7 +12,7 @@
 ### 確認が残っているもの
 
 - Stripe のダッシュボードで Connect を有効にし、webhook のエンドポイントに `checkout.session.completed` を足す。テスト環境で、口座の登録 → 記事を有料にする → 別のユーザーで買う → 有料部分が読める → ダッシュボードで「送金を取り消す」付きで返金 → 読めなくなり `TransferReversal` が付く、を確かめる
-- テスト環境で、楽曲に 24bit の FLAC のハイレゾ音源を付けて販売する → 別のユーザーで買う → 詳細画面からダウンロードできる → 返金する → ダウンロードできなくなる、を確かめる。あわせて、1GB に近い FLAC を本番の構成で上げ、API の CloudFront の待ち時間で足りるかを確かめる。待ち時間の `origin_read_timeout` は #1641 で申請せずに上げられる上限の120秒にした。#1641 の測り方では 1GB の保存は約16秒なので足りる見込み。足りなければ、ブラウザから S3 に直接上げる形に変える
+- テスト環境で、楽曲に 24bit の FLAC のハイレゾ音源を付けて販売する → 別のユーザーで買う → 詳細画面からダウンロードできる → 返金する → ダウンロードできなくなる、を確かめる。あわせて、1GB に近い FLAC を本番の構成で上げ、API の CloudFront の待ち時間で足りるかを確かめる。待ち時間は120秒で、#1641 の測り方では 1GB の保存は約16秒なので足りる見込み。足りなければ、ブラウザから S3 に直接上げる形に変える
 - Stripe のダッシュボードで Billing Portal の設定を保存し、支払方法の変更から決済の画面に戻ってくるかを確かめる。保存するまでは portal を開けない
 - 本物の Stripe のテスト環境で `invoice.paid`・`charge.refunded`・`payout.paid` を通し、取引・明細・入金が正しく作られるかを確かめる
 - Stripe CLI で `customer.subscription.*` を送り、`es_event` と `Subscription`・`UserPlan` が正しく作られるかを確かめる
@@ -86,7 +86,7 @@
 - 払い方の列は Stripe の Price と同じく `type` にし、値は OneTime と Recurring にする。Subscription は契約の `subscription` テーブルと紛れるので使わない
 - イベントに `price_ulid` を初期値付きで足す。`product_code` は前のイベントを読むために残す。`Subscription.PlanChanged` は、プランを変えるときも値段を変えるときも契約の price が替わるので、`Subscription.PriceChanged` にまとめる。`Transaction.Captured` も `price_ulid` を持つ
 - `user_plan` はそのまま残す。プランの機能の判定に使う控えで、契約の price の商品の `name` を入れる
-- 本番の決済の記録はすべて残す。法人税法・所得税法の帳簿の7年の保存と、電子帳簿保存法の電子取引のデータの保存のため。イベントの形を変えるときは新しい版を足し、前の版も読み替えて読めるようにする。DB は AWS Backup で月ごとに7年残し、本番に SQL を流す前には手動のスナップショットを取る。手順は [infrastructure.md](infrastructure.md) の「DB のバックアップと戻し方」（#2174）
+- 本番の決済の記録はすべて残す。法人税法・所得税法の帳簿の7年の保存と、電子帳簿保存法の電子取引のデータの保存のため。イベントの形を変えるときは新しい版を足し、前の版も読み替えて読めるようにする。DB の残し方は [infrastructure.md](infrastructure.md) の「DB のバックアップと戻し方」
 - 全体広告は入れない。週の数と地域でその都度金額が決まり、商品のカタログに載るものではないため
 
 PR の分け方：1つずつマージでき、その時点で今の決済が動き続ける大きさに切る。画面の直しは、それを要る PR に含める。列は使う PR で足す。
@@ -122,9 +122,9 @@ PR の分け方：1つずつマージでき、その時点で今の決済が動�
 
 ### 今の状態
 
-Phase 1〜5 と Phase 6 の一部、Phase 7 の取引・入金・帳簿の集約は完了した。済んだのは、ES の基盤・保存形式の検査・webhook の受け口と worker・Subscription 集約・解約の要求と結果の記録・Subscription の進捗つきの Projector と `reproject`・Transaction 集約・Payout 集約・Ledger 集約と、それぞれの Projector・帳簿の事実索引。今の仕組みは [myus.md](myus.md) の「決済システム」、コードの決まりは [backend.md](backend.md) にある。
-
-checkout を要求と結果に分けることと、Phase 6 の残り・Phase 7 以降は **保留**。進めるときは、その時点の規模と問題を見て Phase ごとに決める。解約で結果が分からないまま残った要求を自動で呼び直す worker は、必要になったら足す。今は次の解約で同じ冪等キーを使って呼び直す。
+- 作った仕組みは [myus.md](myus.md) の「決済システム」、コードの決まりは [backend.md](backend.md) にある
+- 下の ⏸ の項目は **保留**。進めるときは、その時点の規模と問題を見て Phase ごとに決める
+- 解約で結果が分からないまま残った要求を自動で呼び直す worker は、必要になったら足す。今は次の解約で同じ冪等キーを使って呼び直す
 
 ### 進め方の原則
 
@@ -180,8 +180,6 @@ flowchart LR
 - 進めるときは、解約と同じく要求の EventId を冪等キーにする。解約の形は myus.md の「決済システム」にある
 
 ### ⏸ Phase 6 の残り: 非同期の Projector と世代
-
-済んだこと：Subscription の Projector は、追記と同じトランザクションで投影と `last_applied_seq` を保存し、反映済みより進んでいないときは保存しない。`reproject --projector Subscription --confirm` で `es_event` から作り直せる。worker を止め、消してから1つのトランザクションで作る。
 
 - 投影を追記と別に作りたくなったら、`es_outbox` を読む worker を作る。通知は「どの集約に新しいイベントがあるか」だけに使い、イベントはイベントストアから取り直す
 - 動かしたまま作り直したくなったら、query model と進捗に世代 `generation` を持たせ、新しい世代を並行して作ってから切り替える
@@ -263,7 +261,7 @@ flowchart LR
 
 ## アナリティクス
 
-投稿者が、閲覧数・いいね・コメント・登録者とフォロワーの増減・売上の推移と、よく見られた作品を確かめられる画面。Premium 以上で使える。YouTube の調べは [research.md](research.md) の「YouTube のアナリティクス」にある。日ごとの数を残す `AnalyticsCount`・読む API・画面 `/manage/analytics` と、1つの作品の画面 `/manage/analytics/$type/$ulid`、どこから来たか、ユーザーページの閲覧数、動画とオーディオの視聴時間と平均視聴時間、視聴者維持率は作った。グラフはライブラリを入れず、`parts/Chart` で SVG を描く。
+投稿者が、閲覧数・いいね・コメント・登録者とフォロワーの増減・売上の推移と、よく見られた作品を確かめられる画面。Premium 以上で使える。YouTube の調べは [research.md](research.md) の「YouTube のアナリティクス」にある。
 
 ### あとで入れること
 
@@ -326,8 +324,6 @@ flowchart LR
 ## 親作品と派生作品
 
 ボカロの楽曲から歌ってみた・MV・イラスト・漫画が生まれるように、親作品と、それを使った作品をつなぐ。MyUs の売りの「種類を問わず1か所に置ける」を強める。ニコニコのコンテンツツリーの調べは [research.md](research.md) の「親作品と子作品」にある。決まりは [myus.md](myus.md) の「MediaRelation 親作品と派生作品」にある。
-
-つなぐ・外す・通知・親の一覧・派生作品の一覧は、BE と画面の両方を作った。親は10個まで、承認は要らず、親の投稿者があとから外せる。チャットもつなげるが、有料チャットは今は外している。
 
 ### 決めていないこと
 
@@ -409,38 +405,7 @@ flowchart LR
 
 構成案は [infrastructure.md](infrastructure.md) にある。Terraform の書き方は rcmr-studio の `infra/aws` に合わせ、個人開発に要らないものは入れない。
 
-### 方針（決めたこと）
-
-- 環境は `prod` の 1 つで始める。`stg` は必要になってから足す
-- スタックの state は `infra/aws/prod/{general,common,products/myus}/<名前>/` に分ける
-- 通知はメールと Slack に送る。予算・費用の異常・監視のアラームを SNS に送り、Amazon Q Developer in chat applications で Slack に流す。旧名は AWS Chatbot
-- NAT Gateway を使わない。EC2 は外から入る経路のない app サブネットに置き、CloudFront の VPC オリジンでつなぐ。外へは fck-nat の NAT インスタンスで出る。RDS は VPC の外に出られない datastore サブネットに置く
-
-### AWS アカウントの今の形
-
-2026-11-19 に次のところまで済ませた。
-
-- AWS の組織は 3 つのアカウントでできている。サービスを置くのは `MyUs`。`MyUs Management Account` は組織と請求、`MyUs Identity Delegated Admin` は Identity Center を持つ
-- Identity Center はアカウントへの割り当てを管理できない形で作られたので、手元からは `MyUs` の IAM ユーザー `terraform` のアクセスキーで、MFA を使ってロール `myus-prod-admin` に入る。手順は infrastructure.md の「手元から AWS に入る」。キーは `~/.aws/credentials` の `[myus-terraform]` にあり、作り直すときはキーの説明 `Mac terraform myus-prod` を目印にする
-- 管理用のアカウントにある組織の SCP は、アカウントを作ったときに使えるリージョンを `ap-southeast-2`・`us-east-1`・`us-west-2` に絞っていた。`RegionFloor` に `ap-northeast-1` を、`UsEast1Partitional` に `cloudwatch:*`・`sns:*` を手で足した。東京で急に権限のエラーが出たら、AWS に戻されていないかをまずここで見る
-- state 用の S3 バケット `terraform-myus-prod` を作り、バージョニングと公開の遮断を有効にした
-- `prod/general/iam-role` と `prod/general/cost` を手元から apply した。予算の通知先は運営用の Gmail
-- 管理用のアカウントのルートユーザーと、普段「AWS sign-ins」から入るときの AWS Builder ID に MFA を付けた。Builder ID のメールは運営用の Gmail に `+builderid` を付けたもので、回復用のメールは個人のもの
-- GitHub に `AWS_ACCOUNT_ID` と `TF_VAR_EMAILS_FOR_COST`・`TF_VAR_EMAILS_FOR_ALARM` を入れ、すべてのスタックを apply した。監視の SNS の確認のメールも、東京と us-east-1 の両方で開いた
-- SSM の `/myus/prod/` に、すべてのパラメータの本当の値を入れた。メールは SES の SMTP 用の IAM ユーザー `ses-smtp-myus-prod` を手で作り、その認証情報を入れた。このユーザーに許しているのは `myus.media` から送ることだけ。Stripe はテスト環境の値で、webhook の送り先は `https://api.myus.media/api/payment/webhook`
-- パラメータの値を変えるときは `aws ssm put-parameter --profile myus-prod --type SecureString --overwrite --name /myus/prod/<名前> --value '...'` で入れ、デプロイし直す
-
-### Slack の通知の手作業
-
-- Slack のチャンネルを作る。リソースと死活・料金・セキュリティは同じチャンネルでもよい
-- 管理用のアカウントの組織の SCP で `chatbot:*` を許す。今は us-west-2・us-east-2 で拒否されていて、ワークスペースの認可も apply も通らない
-- AWS のコンソールの Amazon Q Developer in chat applications で、Slack のワークスペースを認可する
-- GitHub の secrets に `TF_VAR_SLACK` を入れる。値は `{"workspace_id":"T…","channel_ids":{"resource":"C…","cost":"C…","security":"C…"}}` の形
-- プライベートのチャンネルにするときは、チャンネルで `/invite @Amazon Q` を打って招待する
-
 ### ドメインとメールの手作業
-
-SES の `myus.media` の DKIM と MAIL FROM は確認済みになっている。
 
 - DMARC は `p=none` で始めている。問い合わせを受けるアドレスを決めたら、報告の宛先 `rua` を足し、届いた報告を見て `p=quarantine` に上げる
 
@@ -460,12 +425,6 @@ SES の `myus.media` の DKIM と MAIL FROM は確認済みになっている。
 
 コードの外で、本番を始めるまでに済ませることをまとめる。上から順に進める。インフラの手作業は「インフラ」の章にある。
 
-### ドメイン
-
-`myus.media` を 2026-11-19 に Route 53 Domains で取った。年 50 USD で、自動更新・移管ロック・WHOIS の代理公開を有効にし、連絡先のメールの確認も済んでいる。
-
-商標は J-PlatPat と米国の USPTO で確かめた。日本では「myus」の登録は見つからなかった。米国の「MYUS」は MyUS.com の運営会社のもので、区分は 39 の運送・保管だけなので、投稿サービスの MyUs とは重ならない。ロゴや見た目は MyUS.com に似せない。
-
 ### 事業者としての手続き
 
 - 開業届は、アプリの開発の個人事業として出してある。MyUs の売上もこの事業に含めるので、出し直しは要らない
@@ -476,7 +435,7 @@ SES の `myus.media` の DKIM と MAIL FROM は確認済みになっている。
 
 ### 法律まわりの文書
 
-利用規約・プライバシーポリシー・特定商取引法に基づく表記の文案は、画面の `/menu/userpolicy`・`/menu/privacy`・`/menu/commerce` に入れた。利用規約は、アカウント・投稿と著作権・オーディオの投稿・禁止事項・ブログの広告・有料プラン・有料コンテンツ・有料チャット・メンバーシップ・全体広告・AI 連携・免責・規約の変更と準拠法の13条にまとめた。
+文案は画面の `/menu/userpolicy`・`/menu/privacy`・`/menu/commerce` にある。
 
 - 公開する前に、弁護士などの専門家に文案を見てもらう
 - 特定商取引法に基づく表記の、販売事業者・運営責任者・所在地・電話番号は「請求があった場合に遅滞なく開示」と書いている。請求が来たときに出せるよう準備しておく
@@ -485,7 +444,7 @@ SES の `myus.media` の DKIM と MAIL FROM は確認済みになっている。
 
 ### 楽曲の権利
 
-利用規約の第3条では、オリジナルの楽曲は、作詞・作曲・演奏・録音に関わった権利者全員の許諾を得たうえで投稿できる。カバー曲は、作者がカバーを自由に許可している楽曲に限って投稿でき、著作権管理団体が管理している楽曲は今は投稿できない。他人の音源を使うことは禁止で、カバーのために作者が配布しているオケだけは使える。ハイレゾの販売は、権利者全員から販売の許諾を得たオリジナルの楽曲だけ。
+今は、著作権管理団体が管理している楽曲のカバーは投稿できない。決まりは利用規約の第3条にある。
 
 - 管理団体の楽曲のカバーを受け付けるなら、JASRAC・NexTone とインタラクティブ配信の UGC サービスとしての利用許諾契約を結ぶ。結んだら、第3条を管理団体の楽曲も投稿できる形に直し、契約先の団体を書く
 - 契約のあとは、どの楽曲がどれだけ再生されたかを団体に報告する必要がある。投稿のときにカバー曲かどうかと原曲を入力してもらう仕組みが要るかを、契約の内容を見て決める
@@ -499,8 +458,6 @@ SES の `myus.media` の DKIM と MAIL FROM は確認済みになっている。
 - 本番を有効にしたら、本番の Price と webhook を作り、SSM の `STRIPE_*` を本番の値に差し替えてデプロイし直す
 
 ### メールと問い合わせ
-
-`myus.media` に届くメールは、転送サービスの ImprovMX で運営用の Gmail に転送している。転送するのは `support@` だけ。MX と SPF は `mail` のスタックが作っている。ImprovMX のアカウントは運営用の Gmail で作った。ImprovMX から転送されたメールは、Gmail で迷惑メールに入りやすい。
 
 - 返信は、Gmail の「他のメールアドレスを追加」で `support@myus.media` を足し、SES の SMTP で送る。接続先は `email-smtp.ap-northeast-1.amazonaws.com`・587・TLS。ユーザー名とパスワードは SSM の `EMAIL_HOST_USER`・`EMAIL_HOST_PASSWORD` と同じ。一般の宛先に届くのは、SES の本番利用が通ってから
 - SES の本番利用の申請を出す。送るメールの種類と、バウンス・苦情の扱いを書く

@@ -56,7 +56,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 | DB | **RDS for MySQL db.t4g.micro**。シングル AZ・gp3 20GB | 容量は 50GB まで自動で増える。自動バックアップの 7 日とパッチ適用を任せる。長く残すバックアップは AWS Backup で取る。下の「DB のバックアップと戻し方」を見る。パスワードは Terraform の ephemeral な `random_password` で作り、RDS の `password_wo` と SSM の `/myus/prod/MYSQL_PASSWORD` の `value_wo` に同じ値を入れる。state には残らない |
 | メディア保存 | **S3** | `django-storages[s3]` の `S3Storage`（`config/settings/prod.py` の `STORAGES`）。バケットは非公開にし、EC2 のロールで書く。動画は、API がマルチパートのアップロードを始めて署名付き URL を渡し、ブラウザから S3 に分けて直接上げる。API の CloudFront の待ち時間と、1回で送れる 5GB の上限を超えるため。公開のメディアのバケットには `myus.media`・`www.myus.media` からの PUT を許す CORS を付ける。途中でやめた分割は7日で消える。EC2 のロールには、取り消すための `s3:AbortMultipartUpload` も許す |
 | メディア配信 | **CloudFront**（OAC） | HLS（`.m3u8`・`.ts`）と画像を配信する。有料のものは配信しないバケットに置き、署名付き URL で渡す。動画のプレーヤーは HLS をスクリプトで読むので、`myus.media`・`www.myus.media` からの読み込みに `Access-Control-Allow-Origin` を返す。要求のヘッダーはすべて許す。管理ポリシーの `Managed-SimpleCORS` は、Chrome が付ける `priority` などのヘッダーがあると返さないので使わない |
-| メール | **SES** | SMTP の設定のまま、接続先を SES の SMTP（`email-smtp.ap-northeast-1.amazonaws.com`）にしている。`django-ses` は使わない。今はサンドボックスで、一般の宛先に送るには本番利用の申請が要る。SPF・DKIM・DMARC・MAIL FROM は `mail` のスタックが Route 53 に作る。SES は送るだけなので、`myus.media` に届くメールは転送サービスの ImprovMX で運営用の Gmail に転送する（MX も `mail` のスタックが作る） |
+| メール | **SES** | SMTP の設定のまま、接続先を SES の SMTP（`email-smtp.ap-northeast-1.amazonaws.com`）にしている。`django-ses` は使わない。今はサンドボックスで、一般の宛先に送るには本番利用の申請が要る。SPF・DKIM・DMARC・MAIL FROM は `mail` のスタックが Route 53 に作る。SES は送るだけなので、`myus.media` に届くメールは転送サービスの ImprovMX で運営用の Gmail に転送する（MX も `mail` のスタックが作る）。転送するのは `support@` だけで、転送されたメールは Gmail で迷惑メールに入りやすい |
 | シークレット | **SSM Parameter Store**（SecureString） | Stripe キー・JWT シークレットなど。EC2 の IAM ロールで読み取る。デプロイのときに `deploy.sh` が `/myus/prod/` を読んで `django.env` を作る |
 | デプロイ | **GitHub Actions** → **ECR** → EC2（SSM Run Command） | 認証は OIDC で行う（アクセスキーを使わない）。`.github/workflows/deploy.yml` が arm64 のイメージを buildx で作って ECR に push し、ライブラリの層は GitHub Actions のキャッシュで使い回す。SSM Run Command で `compute/deploy/` の `compose.yml`・`deploy.sh` を EC2 に送って実行し、`docker compose pull` と `up -d` で入れ替える。`deploy.sh` はあわせて systemd のタイマー `myus-notify-chat-expiring.timer` を入れ、毎日 9 時と 21 時に `docker compose run --rm notifier` を動かす。フロントは `frontend.yml` が main でビルドし、`assets/` は長くキャッシュし、それ以外は毎回確かめるようにして S3 に送り、キャッシュを消す |
 | 監視 | **CloudWatch**（Agent・Alarms）+ **AWS Budgets** | `prod/products/myus/monitoring` が、EC2 のステータスチェック・CPU クレジット・メモリとディスクの使用率（CloudWatch Agent が送る）、RDS の空き容量・CPU、API の CloudFront の 5xx の割合にアラームを付け、SNS からメールで通知する。CloudFront のメトリクスは us-east-1 にあるので、5xx のアラームと SNS のトピックは us-east-1 にも作る。予算（月 $60）の超過と費用の異常は、`prod/general/cost` がメールと us-east-1 の SNS で通知する |
@@ -226,13 +226,13 @@ aws rds restore-db-instance-from-db-snapshot --profile myus-prod --db-instance-i
 | 項目 | 対応 |
 |---|---|
 | AWS アカウントの作成・ルートユーザーの MFA・請求設定 | 最初に一度だけ手作業で行う |
-| AWS の組織・SCP・Identity Center | 管理用のアカウントで手作業で行う |
+| AWS の組織・SCP・Identity Center | 管理用のアカウントで手作業で行う。SCP は使えるリージョンを絞っていたので、`RegionFloor` に `ap-northeast-1` を、`UsEast1Partitional` に `cloudwatch:*`・`sns:*` を手で足した。東京で急に権限のエラーが出たら、AWS に戻されていないかをまずここで見る |
 | state 用の S3 バケット（`terraform-myus-prod`） | 手作業で作り、バージョニングを有効にする |
-| 環境変数の値 | 入れ物（`prod/common/parameters` の `/myus/prod/<名前>`）だけを Terraform で `FIXME` の値で作り、本当の値は `aws ssm put-parameter --overwrite` で入れる。Git にも state にも残らない（`value_wo`）。DB のパスワードは `prod/products/myus/database` が作って `/myus/prod/MYSQL_PASSWORD` に入れる。DB の接続先・メディアのバケットなど Terraform で決まる値は `prod/products/myus/compute` が `/myus/prod/` に入れる |
-| SES の SMTP 用の IAM ユーザー | 手作業で作り、認証情報を SSM の `EMAIL_HOST_USER`・`EMAIL_HOST_PASSWORD` に入れる |
+| 環境変数の値 | 入れ物（`prod/common/parameters` の `/myus/prod/<名前>`）だけを Terraform で `FIXME` の値で作り、本当の値は `aws ssm put-parameter --profile myus-prod --type SecureString --overwrite --name /myus/prod/<名前> --value '...'` で入れ、デプロイし直す。Git にも state にも残らない（`value_wo`）。DB のパスワードは `prod/products/myus/database` が作って `/myus/prod/MYSQL_PASSWORD` に入れる。DB の接続先・メディアのバケットなど Terraform で決まる値は `prod/products/myus/compute` が `/myus/prod/` に入れる |
+| SES の SMTP 用の IAM ユーザー | `ses-smtp-myus-prod` を手作業で作り、`myus.media` から送ることだけを許す。認証情報を SSM の `EMAIL_HOST_USER`・`EMAIL_HOST_PASSWORD` に入れる |
 | SES の本番利用申請・サービスクォータの引き上げ | AWS に申請する |
 | Slack のワークスペースの認可 | AWS のコンソールの Amazon Q Developer in chat applications で、Slack のワークスペースを一度だけ認可する。チャンネルとのつなぎ方は `prod/common/chatbot` で管理する |
-| ドメインの購入 | 手作業で行う（DNS レコードはコードで管理する） |
+| ドメインの購入 | `myus.media` を Route 53 Domains で取った。自動更新・移管ロック・WHOIS の代理公開を有効にしてある（DNS レコードはコードで管理する） |
 | DB・S3 のデータ | バックアップで守る（RDS の自動バックアップと AWS Backup、S3 のバージョニング） |
 
 ---
@@ -440,7 +440,7 @@ flowchart LR
 
 ### 手元から AWS に入る
 
-手元からは、IAM ユーザー `terraform` の鍵で MFA を使い、管理者のロール `myus-prod-admin` に切りかえて入る。`terraform` ユーザー自身は、このロールに入ることと自分の MFA の登録しかできない。ロールは `prod/general/iam-role` が作る。
+Identity Center はアカウントへの割り当てを管理できない形で作られたので、手元からは、IAM ユーザー `terraform` の鍵で MFA を使い、管理者のロール `myus-prod-admin` に切りかえて入る。`terraform` ユーザー自身は、このロールに入ることと自分の MFA の登録しかできない。ロールは `prod/general/iam-role` が作る。
 
 - 12 時間に 1 回、次を流して MFA の 6 桁を入れる。そのあと 12 時間は、Terraform・aws コマンド・DB のポート転送が `myus-prod` で動く
 
@@ -448,7 +448,7 @@ flowchart LR
   aws sts get-caller-identity --profile myus-admin
   ```
 
-- `~/.aws/config` は次の形にする。鍵は `~/.aws/credentials` の `[myus-terraform]` に置く。Terraform は MFA の入力を受けられないので、`myus-prod` は CLI が残した認証を `credential_process` で渡す
+- `~/.aws/config` は次の形にする。鍵は `~/.aws/credentials` の `[myus-terraform]` に置く。作り直すときは、鍵の説明 `Mac terraform myus-prod` を目印にする。Terraform は MFA の入力を受けられないので、`myus-prod` は CLI が残した認証を `credential_process` で渡す
 
   ```ini
   [profile myus-terraform]
