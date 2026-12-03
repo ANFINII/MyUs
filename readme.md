@@ -33,6 +33,6 @@ docs の目次は [docs/index.html](docs/index.html) にあります。
 
 ## ロゴ
 
-| ロゴ | アイコン | アイコン（角丸） |
-|:---:|:---:|:---:|
-| <img src="frontend/public/image/mail-logo.png" alt="MyUs のロゴ" height="96"> | <img src="frontend/public/favicon/myus-icon-270x270.png" alt="MyUs のアイコン" width="96"> | <img src="frontend/public/favicon/myus-icon-round-15-270x270.png" alt="MyUs のアイコン（角丸）" width="96"> |
+| ロゴ | アイコン |
+|:---:|:---:|
+| <img src="frontend/public/image/mail-logo.png" alt="MyUs のロゴ" height="96"> | <img src="frontend/public/favicon/myus-icon-round-15-270x270.png" alt="MyUs のアイコン" width="96"> |
