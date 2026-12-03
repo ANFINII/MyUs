@@ -8,6 +8,7 @@ import { FetchError, NotificationType } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
+import { formatPrice } from 'utils/functions/price'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import AvatarLink from 'components/parts/Avatar/Link'
@@ -30,7 +31,7 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const queryClient = useQueryClient()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { handleToast } = useToast()
 
   const updateNotifications = (update: (prev: NotificationOut) => NotificationOut): void => {
@@ -93,7 +94,8 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
         {notifications?.items?.map((notification) => {
           const { ulid, typeName, isConfirmed, sender, contentObject } = notification
           const { avatar, nickname } = sender
-          const { title, childTitle, text, viewCount } = contentObject
+          const { title, childTitle, text, viewCount, price } = contentObject
+          const priceText = price ? formatPrice(price.amount, price.currency, i18n.language) : ''
           return (
             <NavItem key={ulid}>
               <div className={style.notice_item}>
@@ -141,6 +143,16 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
                   {typeName === NotificationType.Expire && (
                     <div className={style.content} title={t('noticeMenu.expire', { title })}>
                       {t('noticeMenu.expire', { title })}
+                    </div>
+                  )}
+                  {typeName === NotificationType.PriceUp && priceText && (
+                    <div className={style.content} title={t('noticeMenu.priceUp', { title, price: priceText })}>
+                      {t('noticeMenu.priceUp', { title, price: priceText })}
+                    </div>
+                  )}
+                  {typeName === NotificationType.PriceDown && priceText && (
+                    <div className={style.content} title={t('noticeMenu.priceDown', { title, price: priceText })}>
+                      {t('noticeMenu.priceDown', { title, price: priceText })}
                     </div>
                   )}
                 </div>

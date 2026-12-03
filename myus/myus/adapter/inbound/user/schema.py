@@ -2,6 +2,7 @@ from typing import Annotated
 from pydantic import BaseModel, Field
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.user import BarColor, PlayerColor
+from ..payment.schema import MoneyOut
 
 
 class UserOut(BaseModel):
@@ -92,6 +93,7 @@ class NotificationContentOut(BaseModel):
     child_title: str
     text: str
     view_count: int
+    price: MoneyOut | None
 
 
 class NotificationItemOut(BaseModel):

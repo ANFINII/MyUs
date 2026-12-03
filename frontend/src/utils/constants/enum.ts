@@ -288,6 +288,8 @@ export enum NotificationType {
   Relation = 'Relation',
   Mention = 'Mention',
   Expire = 'Expire',
+  PriceUp = 'PriceUp',
+  PriceDown = 'PriceDown',
 }
 
 export enum NotificationObjectType {
@@ -300,6 +302,7 @@ export enum NotificationObjectType {
   Follow = 'Follow',
   Comment = 'Comment',
   Message = 'Message',
+  Price = 'Price',
 }
 
 export enum AdType {

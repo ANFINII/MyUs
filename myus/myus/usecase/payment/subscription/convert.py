@@ -25,6 +25,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import CommandError, ConflictError, FatalError, FindError, HistoryCorruptedError, HistoryError, NotFoundError, Result, ValidationError
 from myus.utils.enum.es import ProjectorName
 from myus.utils.enum.i18n import Locale
+from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.payment import CancelError, PaymentProvider, ProductStatus, ProductType, SubscriptionStatus
 from myus.utils.enum.user import PlanName
 from myus.utils.functions.common import create_frontend_url
@@ -35,6 +36,7 @@ from myus.utils.functions.transaction import atomic_result
 from ..common import get_payment_repository, save_payment_customer_data
 from ..product.convert import get_price_data, get_price_external_id_data, get_price_product_data, get_subscription_price_data
 from ...es.convert import handle_command
+from ...notification.convert import create_notification_data
 from ...user.convert import save_user_data
 from ...user.core import get_user_data
 
@@ -508,6 +510,12 @@ def notify_price_change_data(subscription: SubscriptionData) -> Result[bool, Fat
     save_ret = notice_repo.bulk_save([PriceNoticeData(id=0, subscription_id=subscription.id, price_id=new_price.id, notified_at=datetime.now(timezone.utc))])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
+
+    if product.type == ProductType.MEMBERSHIP:
+        type_no = NotificationTypeNo.PRICE_UP if is_raised else NotificationTypeNo.PRICE_DOWN
+        notification_ret = create_notification_data(product.owner_id, user.user.id, type_no, new_price.id, NotificationObjectType.PRICE)
+        if notification_ret.is_err:
+            return Result.err(notification_ret.err_value)
 
     log.info("price notice sent", subscription_id=subscription.id, price_id=new_price.id)
     return Result.ok(True)

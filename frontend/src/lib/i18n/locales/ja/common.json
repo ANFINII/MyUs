@@ -407,7 +407,9 @@
     "views": "{{title}}の閲覧数が{{count}}になりました",
     "relation": "{{title}}の新しい派生作品ができました {{childTitle}}",
     "extend": "{{title}}の参加できる期間が延びました",
-    "expire": "{{title}}の参加できる期限が3日以内に切れます"
+    "expire": "{{title}}の参加できる期限が3日以内に切れます",
+    "priceUp": "{{title}}の月額が{{price}}に上がります。30日後より後の請求からです",
+    "priceDown": "{{title}}の月額が{{price}}に下がります。次の請求からです"
   },
   "searchTag": {
     "done": "完了",

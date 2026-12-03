@@ -4,11 +4,13 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from django.core.mail import EmailMessage
 from myus.db.models.channel import Channel
+from myus.db.models.notification import Notification
 from myus.db.models.payment import Price, PriceNotice, Product, ProductItem
 from myus.db.models.user import User
 from myus.usecase.payment.subscription.convert import save_provider_subscription_data
 from myus.usecase.payment.subscription.core import notify_price_changes
 from myus.utils.enum.i18n import Currency
+from myus.utils.enum.notification import NotificationObjectType, NotificationType
 from myus.utils.enum.payment import PriceInterval, PriceType, ProductType, SubscriptionStatus
 from tests.fakes import FakePayment, provider_subscription
 
@@ -47,6 +49,7 @@ def test_price_change_is_notified_once(make_user: Callable[[str], User], fake_pa
     assert len(mailoutbox) == 1
     assert "500円" in str(mailoutbox[0].body) and "600円" in str(mailoutbox[0].body)
     assert list(PriceNotice.objects.values_list("price_id", flat=True)) == [new_price.id]
+    assert list(Notification.objects.values_list("type_name", "object_type", "object_id")) == [(NotificationType.PRICE_UP, NotificationObjectType.PRICE, new_price.id)]
 
 
 @pytest.mark.django_db

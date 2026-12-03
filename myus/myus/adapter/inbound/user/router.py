@@ -14,6 +14,7 @@ from myus.utils.functions.common import create_url
 from .schema import FollowIn, FollowOut, FollowUserOut, NotificationContentOut, NotificationIn, NotificationItemOut, NotificationOut, NotificationUserOut, LikeCommentIn, LikeMediaIn, LikeOut, SearchTagIn, SearchTagOut, UserOut
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut, SearchIn, SuccessOut
+from ..payment.schema import MoneyOut
 
 
 class UserAPI:
@@ -313,6 +314,7 @@ class UserAPI:
                         child_title=item.content_object.child_title,
                         text=item.content_object.text,
                         view_count=item.content_object.view_count,
+                        price=MoneyOut(amount=item.content_object.price.amount, currency=item.content_object.price.currency) if item.content_object.price is not None else None,
                     ),
                 )
                 for item in notification.items
