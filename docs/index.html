@@ -227,6 +227,14 @@ footer { color: var(--muted); font-size: 12px; }
 
   <input class="search" id="q" type="search" placeholder="ドキュメントを検索する" aria-label="ドキュメントを検索する">
 
+  <div class="loader">
+    <p id="loaderText">MyUs のフォルダを読み込むと、docs をこのページで開けます。docs のフォルダでも開けますが、README は開けません。</p>
+    <div class="actions">
+      <button class="btn" id="load" type="button">docs を読み込む</button>
+      <button class="btn hidden" id="repick" type="button">フォルダを選び直す</button>
+    </div>
+  </div>
+
   <nav class="quick" aria-label="すべての docs">
     <div class="col" style="--accent: var(--teal)">
       <b>サービスと機能</b>
@@ -256,14 +264,6 @@ footer { color: var(--muted); font-size: 12px; }
       <a href="research.md"><span>競合調査</span><code>research.md</code></a>
     </div>
   </nav>
-
-  <div class="loader">
-    <p id="loaderText">MyUs か docs のフォルダを読み込むと、md をこのページの中で読めます。README も読むときは MyUs のフォルダを選びます。</p>
-    <div class="actions">
-      <button class="btn" id="load" type="button">docs を読み込む</button>
-      <button class="btn hidden" id="repick" type="button">フォルダを選び直す</button>
-    </div>
-  </div>
 
   <section style="--accent: var(--teal)">
     <h2>サービスと機能</h2>
@@ -570,12 +570,12 @@ function pickFiles() {
 async function useSource(next) {
   const base = (await next.read("docs/index.html")) ? "docs/" : (await next.read("index.html")) ? "" : null;
   if (base === null) {
-    loaderText.textContent = "MyUs か docs のフォルダを選んでください。";
+    loaderText.textContent = "MyUs のフォルダか docs のフォルダを選んでください。";
     return false;
   }
   source = { ...next, base };
   current = "";
-  loaderText.textContent = `「${next.name}」を読み込みました。md を押すと、このページの中で読めます。`;
+  loaderText.textContent = `「${next.name}」のフォルダを読み込みました。docs を押すと、このページで開きます。`;
   loadBtn.classList.add("hidden");
   repickBtn.classList.remove("hidden");
   return true;
