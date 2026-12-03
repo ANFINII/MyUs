@@ -368,7 +368,7 @@ flowchart LR
 
 **なぜ使うか**：DB も Stripe も要らずにテストでき、同じ履歴からはいつも同じ状態になる。今の日時や採番は呼び出し側が渡すので、結果がぶれない。
 
-**MyUs での使い方**：集約のディレクトリを `state.py`・`event.py`・`decide.py`・`apply.py` に分ける。値のルールは `validate`、状態遷移のルールは `decide.py` に置く。
+**MyUs での使い方**：置き場とルールの分け方は [backend.md](backend.md) の「集約」にある。
 
 #### CQRS
 
@@ -400,6 +400,7 @@ flowchart LR
 
 - Projector は usecase の `project_<集約>_data` に置く
 - どのイベントまで反映したかを `es_projection_progress` に、投影と同じトランザクションで保存する。反映済みより進んでいないときは保存しないので、同じイベントを2回当てても結果が変わらない
+- 帳簿のようにイベントが多い集約は、状態でなく、まだ反映していないイベントを読んで作る
 - `reproject` コマンドで `es_event` から作り直せる。worker を止めてから流す
 
 #### Inbox

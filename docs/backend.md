@@ -272,7 +272,7 @@ domain の決まりは下の「ドメイン」にある。
 - `@dataclass(frozen=True, slots=True)` にし、名前は `Data` で終える。入力や結果の型も `SellerOnboardData`・`CheckoutCreatedData` のように `Data` で終える。`Data` を付けないのは、`db/models/` の Django のモデルだけ
 - フィールドに初期値を付けない
 - フィールドの並びは [order.md](order.md) の「型の項目」に従う
-- メソッドを持たない。ルールは `validation.py` に、判断は集約の `decide.py` に書く
+- メソッドを持たない。ルールの置き場は下の「集約」の表
 
 ### Interface
 
@@ -432,14 +432,12 @@ Event Sourcing の集約は、`domain/<ドメイン>/<集約>/` に置く。ど�
 | `apply.py` | 状態にイベントを当てて次の状態を作る `apply` と、履歴から状態を作り直す `replay` |
 
 - `aggregate/aggregate.py` のような1つのファイルや、いろいろな型を混ぜた `data.py` にしない
-- 値のルールは `validate`、状態遷移のルールは `decide.py` に置く。`validate` で状態遷移を確かめない
-
 | ルール | 置く場所 |
 |---|---|
 | 値のルール。長さ・範囲・必須など | `validation.py` の `validate` |
-| 状態遷移のルール。終わった状態からは遷移できない、など | 集約の `decide.py` |
+| 状態遷移のルール。終わった状態からは遷移できない、など。`validate` では確かめない | 集約の `decide.py` |
 
-- 集約の状態から画面が読むテーブルを作る Projector は、usecase の `project_<集約>_data` に置く。反映した seq は `es_projection_progress` に、同じトランザクションで保存する。帳簿のようにイベントが多い集約は、状態でなく、まだ反映していないイベントを読んで作る
+- 集約の状態から画面が読むテーブルを作る Projector の決まりは、[architecture.md](architecture.md) の「Projector と投影」にある
 
 ## 型定義
 
