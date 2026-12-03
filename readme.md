@@ -41,3 +41,9 @@ docs の目次は [docs/index.html](docs/index.html) にあります。
 ![MySQL](https://img.shields.io/badge/MySQL-9.7-4479A1?logo=mysql&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-8-FF4438?logo=redis&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS-232F3E)
+
+## ライセンス
+
+Copyright (c) 2026 ANFINII. All rights reserved.
+
+このリポジトリは見るためだけに公開しています。許可なく使う・写す・変える・配ることはできません。くわしくは [LICENSE](LICENSE) にあります。
