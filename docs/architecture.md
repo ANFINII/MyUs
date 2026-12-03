@@ -281,7 +281,7 @@ objs = ret.ok_value
 - エラーの種類は `ValidationError`・`ForbiddenError`・`NotFoundError`・`ConflictError`・`HistoryCorruptedError`・`FatalError` の共通の型を使い、HTTP のステータスに変えるのは adapter だけ
 - FE の `api/` は `neverthrow` の `Result` で返す
 
-詳しくは [backend.md](backend.md) の「エラーハンドリング（Result型）」。
+詳しくは [backend.md](backend.md) の「エラーハンドリング（Result 型）」。
 
 #### 判別共用体と網羅のチェック
 

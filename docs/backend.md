@@ -1,4 +1,4 @@
-# バックエンド開発ルール
+# バックエンドの決まり
 
 [目次](index.html)
 
@@ -89,7 +89,7 @@
 - 存在チェック: `in` 演算子
 - 型チェック: `isinstance()`
 
-## return文
+## return 文
 
 - 戻り値を変数として利用する場合: `return None` を明示
 - ガード節・ループ脱出: `return` のみ
@@ -100,7 +100,7 @@
 - f-string を使う。`.format()` や `%` は使わない
 - ログでは f-string を使わず、キーワード引数で渡す。「ロギング」を見る
 
-## enum変換
+## enum の変換
 
 - 対応がずれうる変換は、`utils/functions/map.py` に `match-case` の関数を書き、最後を `case _: assert_never(...)` にする。値の範囲が違う・1対1でない・別の値に読み替えるものが当たる。例: `price_create_checkout_error`・`locale_path`
   - 残りをすべて同じ値にする変換は、`case _:` でその値を返してよい。例: `country_currency` は日本以外をドルにする
@@ -111,7 +111,7 @@
 
 - 素の `except:` や `except Exception:` でキャッチしない。想定する例外型を書く
 - 広くキャッチするしかない所は、`log.error` でスタックトレースを残し、`pyproject.toml` の `per-file-ignores` で `BLE001` を外す
-- HTTP ステータスとエラーレスポンスは adapter 層だけで返す。usecase・domain 層は `Result` で伝える。「エラーハンドリング（Result型）」を見る
+- HTTP ステータスとエラーレスポンスは adapter 層だけで返す。usecase・domain 層は `Result` で伝える。「エラーハンドリング（Result 型）」を見る
 
 ## ロギング
 
@@ -206,7 +206,7 @@ domain の決まりは下の「ドメイン」にある。
 | `adapter/inbound/common/` | どの router も使うスキーマ。`ErrorOut`・`SuccessOut` など |
 | `adapter/inbound/websocket/consumer.py` | WebSocket の consumer |
 | `adapter/inbound/routers.py` | django-ninja のルーターをまとめて登録する。`config/urls.py` が読む |
-| `adapter/outbound/db/common.py` | repository の共通の部品。使い方は下の「Repository層」「bulk操作」 |
+| `adapter/outbound/db/common.py` | repository の共通の部品。使い方は下の「Repository 層」「bulk 操作」 |
 | `injectors/` | interface と実装の対応付け `module.py` |
 | `utils/` | どの層からも使う部品。`common/` の `Result`・logger、`constants/`・`enum/`・`functions/`。汎用の関数は `functions/common.py` |
 | `db/` | Django のモデル `models/`・マイグレーション（Git の管理外）・管理コマンド `management/commands/`・管理画面 `admin.py` |
@@ -217,20 +217,20 @@ domain の決まりは下の「ドメイン」にある。
 - パッケージ名は製品名の `myus`。Django の app の `label` の `myus` とテーブル名は変えない
 - adapter は入ってくる側の `inbound/` と出ていく側の `outbound/` に分け、`outbound/` は出ていく先の `db/`・`payment/`・`ai/` で分ける
 
-### Repository層
+### Repository 層
 
 - 入出力は Data にする。Django ORM のモデルを返さない
 - `get_ids` は `page_queryset` でページを切り、`values_list("id", flat=True)` で ID だけを返す
 - `bulk_get` は `sort_ids` で、受け取った `ids` の順に並べ直して返す
 - `bulk_get`・`bulk_save` は、空の list を受けたら DB を読まずに `Result.ok([])` を返す
 
-### Converterパターン
+### Converter パターン
 
 - 変換の関数は `convert.py` に置く。名前は「`_data` の付く関数」の表にある
 - 並び順は、`convert` 系 → `marshal` 系 → それ以外
   - `convert` 系は Model → Data の `convert_data`・`xxx_data`・`convert_content`、`marshal` 系は Data → Model、それ以外は `get_media_model`・`get_through_model` など
 
-### bulk操作
+### bulk 操作
 
 - `bulk_save` は `myus/adapter/outbound/db/common.py` の `get_save_new_ids` で保存する
   - id が未設定の `pk is None` の行は `save(force_insert=True)` で INSERT し、ID は DB の自動採番にする。既存の行は `bulk_create(update_conflicts=True)` で upsert する
@@ -457,7 +457,7 @@ Event Sourcing の集約は、`domain/<ドメイン>/<集約>/` に置く。ど�
 - 作成と更新で項目が違うときは、両方とも `XxxCreateIn`・`XxxUpdateIn` にする。作成だけ `XxxIn` にしない: `VideoCreateIn`・`VideoUpdateIn`・`CommentCreateIn`・`CommentUpdateIn`。項目が同じか、片方しかないときは1つの `XxxIn` にする: `ChannelIn`・`MediaHashtagsIn`
 - 語幹は DTO と同じにする: `VideoCreateIn` と `VideoCreateDTO`。片方しかなくても、DTO が `XxxCreateDTO` なら合わせる: `MessagePollCreateIn` と `MessagePollCreateDTO`
 
-## エラーハンドリング（Result型）
+## エラーハンドリング（Result 型）
 
 ### Repository・usecase
 - Interface・Repository・usecase は `Result[T, E]` を返す: `from myus.utils.common.result import FatalError, NotFoundError, Result`

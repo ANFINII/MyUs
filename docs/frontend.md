@@ -1,4 +1,4 @@
-# フロントエンド開発ルール
+# フロントエンドの決まり
 
 [目次](index.html)
 
@@ -150,7 +150,7 @@ components/pages/media/video/
 3. **下の部品を包むだけの入力**: `Input/SelectBox` が `Select` を使う
 4. **閉じるボタンを含む部品**: `Modal`・`Toast` が `Button`・`Button/Close` を使う
 
-## インポート順序
+## インポート
 
 `eslint.config.mjs` の `import/order` で決まっていて、`pnpm check` で検出する。
 
@@ -297,9 +297,9 @@ export default function ManageVideoEditPage(): React.JSX.Element {
 - チャットのスレッドとメッセージの URL は `chatThreadLoader` で取り、閲覧数を加算しない。加算はチャットの `chatLoader` だけで行う
 - 取得が終わるまで前のページを表示したまま、ヘッダーのバーで待つ。画面全体のスピナーは、最初にサイトを開いて1秒を超えたときだけ出る
 
-### 用途別のルール
+### 用途ごとの決まり
 
-| 用途 | ルール |
+| 用途 | 決まり |
 |------|------|
 | 取得したデータを `useState` の初期値に使う作成・編集のフォーム | そのまま使う |
 | ページ送り・検索などで `queryKey` が変わる一覧 | `keepPreviousData` は使わない |

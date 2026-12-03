@@ -1,9 +1,9 @@
-# 並び順の規約
+# 並び順の決まり
 
 [目次](index.html)
 
 - 名前の a〜z の順にしない。項目や定義を足すときも末尾に足さず、決まりの位置に入れる
-- import は除く。BE は [backend.md](backend.md) の「インポート」、FE は [frontend.md](frontend.md) の「インポート順序」に従う
+- import は除く。BE は [backend.md](backend.md) の「インポート」、FE は [frontend.md](frontend.md) の「インポート」に従う
 - 文言のキー・エラー・関数・docs の箇条など、時間の流れがあるものは起きる順に並べる
 - 同じ型・同じ意味のものは近くにまとめる
 
@@ -99,5 +99,5 @@ class PaymentEvent(models.Model):
   - その API だけの操作は、流れのあるものを起きる順 `create_upload` → `create_upload_part`、下のリソースを `get_hires` → `update_hires` → `delete_hires` にする
   - パスが `/upload`・`/global`・`/subscribe` のように固定の語で始まる操作も、基本のメソッドの後ろに置く
   - 例: 動画は `create` → `list_me` → `get_me` → `list` → `get` → `update` → `delete` → `create_upload` → `create_upload_part`、チャンネルは `create` → `list` → `update` → `save_subscribe` → `list_subscribe`、広告は `create` → `list_me` → `list_personal` → `list_global` → `get` → `update` → `delete` → `create_view`
-- import: [backend.md](backend.md) の「インポート」と [frontend.md](frontend.md) の「インポート順序」に従う
+- import: [backend.md](backend.md) の「インポート」と [frontend.md](frontend.md) の「インポート」に従う
 - FE の hooks と useState: [frontend.md](frontend.md) の「hooks の並び」「hooks の前後の変数」「useState」に従う
