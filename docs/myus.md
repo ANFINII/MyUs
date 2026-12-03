@@ -672,7 +672,7 @@ flowchart TB
 - 状態 `GET /payment/seller`・`get_seller` は、まだ使えない口座のときだけ決済会社から取り直し、使えるようになっていれば `is_enabled` を保存する。Connect の webhook は使わない。今のプランで売れるか `is_available` と、値段に使う通貨 `currency` も返す。通貨は国/地域から決める
 
 #### Product
-- 売る物の共通のテーブル。売る人 `seller`・種類 `type`・売る物の ID `object_id`・値段 `price`・`currency` を持つ。種類と売る物の ID の組で一意。行があれば販売中
+- 売る物の共通のテーブル。商品のオーナー `owner`・種類 `type`・売る物の ID `object_id`・値段 `price`・`currency` を持つ。種類と売る物の ID の組で一意。行があれば販売中
 
 | 種類 `type` | 売る物の ID `object_id` | 売る物の中身 |
 |---|---|---|
@@ -683,6 +683,7 @@ flowchart TB
 | `Chat` | チャットの id | チャットへの参加 |
 | `Membership` | チャンネルの id | メンバー限定の投稿 |
 
+- 商品のオーナー `owner` は、値段を決め、販売を止める人で、売上も受け取る。User への FK で、空なら MyUs 公式。今は MyUs 公式の商品は無い
 - 値段を付けられるのは `Plan.is_paid_content` が真のプランで、口座の登録が済んでいる人だけ。メンバーシップは `Plan.is_membership`
 - 通貨は、値段を付けたときの投稿者の国/地域から決める。円か米ドルで、ドルはセントで持つ
 - 値段は 10 の倍数 `PRICE_UNIT` にする。円は 10 円単位、ドルは 0.10 ドル単位になる。外れると `error.priceUnit`。`domain/payment/product/validation.py` が確かめ、FE も範囲と一緒に確かめる

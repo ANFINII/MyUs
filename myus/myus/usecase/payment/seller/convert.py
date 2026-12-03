@@ -83,7 +83,7 @@ def get_seller_ulid_data(product_code: str) -> Result[str, FatalError]:
         log.error("not found", product_code=product_code)
         return Result.err(FatalError("Membership product not found"))
 
-    user_ret = get_user_data(user_id=products[0].seller_id)
+    user_ret = get_user_data(user_id=products[0].owner_id)
     if user_ret.is_err:
         return Result.err(user_ret.err_value)
 
@@ -107,4 +107,4 @@ def get_product_seller_id_data(product_code: str) -> Result[int, FatalError]:
         return Result.err(products_ret.err_value)
 
     products = products_ret.ok_value
-    return Result.ok(products[0].seller_id if len(products) > 0 else 0)
+    return Result.ok(products[0].owner_id if len(products) > 0 else 0)

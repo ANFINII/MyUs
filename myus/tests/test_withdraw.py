@@ -23,7 +23,7 @@ def add_subscription(fake_payment: FakePayment, user: User, external_id: str, st
 
 
 def add_membership(fake_payment: FakePayment, user: User, seller: User, external_id: str, status: SubscriptionStatus) -> None:
-    product = Product.objects.create(seller=seller, type=ProductType.MEMBERSHIP, object_id=1, currency=Currency.JPY, price=500)
+    product = Product.objects.create(owner=seller, type=ProductType.MEMBERSHIP, object_id=1, currency=Currency.JPY, price=500)
     subscription = replace(provider_subscription(external_id, user.ulid, str(product.ulid), status), started_at=datetime(2026, 9, 1, tzinfo=timezone.utc))
     fake_payment.subscriptions[external_id] = subscription
     ret = save_provider_subscription_data(subscription, datetime(2026, 9, 1, tzinfo=timezone.utc))

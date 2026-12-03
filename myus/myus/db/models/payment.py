@@ -193,7 +193,7 @@ class Product(models.Model):
     """Product"""
     id        = models.BigAutoField(primary_key=True)
     ulid      = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
-    seller    = models.ForeignKey(User, on_delete=models.PROTECT, related_name="products")
+    owner     = models.ForeignKey(User, on_delete=models.PROTECT, related_name="products", null=True, blank=True)
     type      = models.CharField(max_length=20, choices=PRODUCT_TYPE_CHOICES)
     object_id = models.BigIntegerField()
     currency  = models.CharField(max_length=3, choices=CURRENCY_CHOICES)

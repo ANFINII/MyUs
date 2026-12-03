@@ -60,7 +60,7 @@ def create_product_checkout(user_id: int, product_ulid: str, locale: Locale) -> 
         return Result.err(NotFoundError("error.mediaNotFound"))
 
     media = medias[0]
-    if obj.seller_id == user_id:
+    if obj.owner_id == user_id:
         log.warning("own content", product_ulid=product_ulid, user_id=user_id)
         return Result.err(ValidationError("error.purchaseSelf"))
 
@@ -87,13 +87,13 @@ def create_product_checkout(user_id: int, product_ulid: str, locale: Locale) -> 
         log.warning("already purchased", product_ulid=product_ulid, user_id=user_id)
         return Result.err(ValidationError("error.purchased"))
 
-    seller_ret = get_payment_seller_data(obj.seller_id)
+    seller_ret = get_payment_seller_data(obj.owner_id)
     if seller_ret.is_err:
         return Result.err(seller_ret.err_value)
 
     seller = seller_ret.ok_value
     if seller is None or not seller.is_enabled:
-        log.warning("seller not enabled", product_ulid=product_ulid, seller_id=obj.seller_id)
+        log.warning("seller not enabled", product_ulid=product_ulid, owner_id=obj.owner_id)
         return Result.err(ValidationError("error.sellerNotReady"))
 
     media_url = f"{create_frontend_url(locale)}/media/{media_type.value.lower()}/{media.ulid}"

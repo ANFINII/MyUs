@@ -98,7 +98,7 @@ def save_membership(user_id: int, channel_ulid: str, price: int) -> Result[None,
     data = ProductData(
         id=product.id if product is not None else 0,
         ulid=product.ulid if product is not None else "",
-        seller_id=user_id,
+        owner_id=user_id,
         type=ProductType.MEMBERSHIP,
         object_id=channel.id,
         price=MoneyData(amount=price, currency=currency),
@@ -199,13 +199,13 @@ def create_membership_checkout(user_id: int, channel_ulid: str, locale: Locale) 
         log.warning("already member", channel_ulid=channel_ulid, user_id=user_id)
         return Result.err(ValidationError("error.joined"))
 
-    seller_ret = get_payment_seller_data(product.seller_id)
+    seller_ret = get_payment_seller_data(product.owner_id)
     if seller_ret.is_err:
         return Result.err(seller_ret.err_value)
 
     seller = seller_ret.ok_value
     if seller is None or not seller.is_enabled:
-        log.warning("seller not enabled", channel_ulid=channel_ulid, seller_id=product.seller_id)
+        log.warning("seller not enabled", channel_ulid=channel_ulid, owner_id=product.owner_id)
         return Result.err(ValidationError("error.sellerNotEnabled"))
 
     userpage_url = f"{create_frontend_url(locale)}/userpage/{channel.owner.ulid}"
