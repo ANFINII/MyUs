@@ -19,10 +19,20 @@ const isScrollable = (element: Element, axis: Axis) => {
   return size > view && /auto|scroll/.test(overflow)
 }
 
+const coveredBottom = (element: Element, x: number, bottom: number) => {
+  const hit = document.elementsFromPoint(x, bottom - 1).find((e) => !e.classList.contains(THUMB_CLASS))
+  if (!hit || element.contains(hit)) return bottom
+  let cover: Element | null = hit
+  while (cover && getComputedStyle(cover).position !== 'fixed') cover = cover.parentElement
+  if (!cover || cover.contains(element)) return bottom
+  return Math.min(bottom, cover.getBoundingClientRect().top)
+}
+
 export function useScrollbar(): void {
   useEffect(() => {
     const timers = new WeakMap<Element, number>()
     const thumbs = { x: new WeakMap<Element, HTMLDivElement>(), y: new WeakMap<Element, HTMLDivElement>() }
+    const tracks = new WeakMap<HTMLDivElement, number>()
     const dragging = new WeakSet<Element>()
     let frame = 0
 
@@ -37,7 +47,7 @@ export function useScrollbar(): void {
         const { pos, size, view } = metrics(element, axis)
         const start = axis === 'y' ? e.clientY : e.clientX
         const length = axis === 'y' ? thumb.offsetHeight : thumb.offsetWidth
-        const ratio = (size - view) / (view - length)
+        const ratio = (size - view) / ((tracks.get(thumb) ?? view) - length)
         const handleMove = (ev: PointerEvent) => {
           const next = pos + ((axis === 'y' ? ev.clientY : ev.clientX) - start) * ratio
           if (axis === 'y') element.scrollTop = next
@@ -69,17 +79,21 @@ export function useScrollbar(): void {
         host.append(thumb)
       }
       const rect = element.getBoundingClientRect()
-      const length = Math.max((view * view) / size, THUMB_MIN_LENGTH)
-      const offset = ((view - length) * pos) / (size - view)
       const left = rect.left + element.clientLeft
       const top = rect.top + element.clientTop
+      const right = left + element.clientWidth
+      const bottom = coveredBottom(element, axis === 'y' ? right - THUMB_WIDTH / 2 : left + element.clientWidth / 2, top + element.clientHeight)
+      const track = axis === 'y' ? bottom - top : view
+      const length = Math.max((track * view) / size, THUMB_MIN_LENGTH)
+      const offset = ((track - length) * pos) / (size - view)
+      tracks.set(thumb, track)
       if (axis === 'y') {
         thumb.style.top = `${top + offset}px`
-        thumb.style.left = `${left + element.clientWidth - THUMB_WIDTH}px`
+        thumb.style.left = `${right - THUMB_WIDTH}px`
         thumb.style.width = `${THUMB_WIDTH}px`
         thumb.style.height = `${length}px`
       } else {
-        thumb.style.top = `${top + element.clientHeight - THUMB_WIDTH}px`
+        thumb.style.top = `${bottom - THUMB_WIDTH}px`
         thumb.style.left = `${left + offset}px`
         thumb.style.width = `${length}px`
         thumb.style.height = `${THUMB_WIDTH}px`
