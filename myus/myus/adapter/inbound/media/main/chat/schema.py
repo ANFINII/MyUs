@@ -1,5 +1,6 @@
 from datetime import date, datetime
 from pydantic import BaseModel
+from myus.utils.enum.payment import SaleStatus
 from ..schema import MediaOut, MediaDetailOut, MediaSeriesOut
 from ...interaction.message.schema import MessageOut
 from ....common.schema import Title
@@ -22,7 +23,7 @@ class ChatUpdateIn(BaseModel):
     title: Title
     content: str
     price: int
-    is_on_sale: bool
+    sale_status: SaleStatus
     ends_on: date | None
     sale_ends_on: date | None
     is_limited: bool

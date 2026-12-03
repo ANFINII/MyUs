@@ -14,7 +14,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, ForbiddenError, NotFoundError, Result, WriteError, InputError, ValidationError
 from myus.utils.enum.media import CommentType, MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
-from myus.utils.enum.payment import PriceType, ProductItemType, ProductType
+from myus.utils.enum.payment import PriceType, ProductItemType, ProductType, ProductStatus, SaleStatus
 from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.file import delete_stored_files, public_storage
@@ -344,7 +344,9 @@ def update_blog(user_id: int, ulid: str, input: BlogUpdateDTO, image: UploadedFi
         return Result.err(product_ret.err_value)
 
     product = product_ret.ok_value
-    if len(input.paid_text) == 0 and product is not None:
+    is_sale = input.sale_status != SaleStatus.FREE
+    status = ProductStatus.STOPPED if input.sale_status == SaleStatus.STOPPED else ProductStatus.ON_SALE
+    if not is_sale and product is not None:
         purchase_ids_ret = get_purchase_ids_data([product.id])
         if purchase_ids_ret.is_err:
             return Result.err(purchase_ids_ret.err_value)
@@ -354,9 +356,9 @@ def update_blog(user_id: int, ulid: str, input: BlogUpdateDTO, image: UploadedFi
             log.warning("purchased", ulid=ulid, user_id=user_id)
             return Result.err(ValidationError("error.saleStopPurchased"))
 
-    save_product = replace(product, is_active=input.is_on_sale) if len(input.paid_text) > 0 and product is not None else None
+    save_product = replace(product, status=status) if is_sale and product is not None else None
     is_paid_changed = input.paid_text != obj.paid_text or product is None or input.price != product.price.amount
-    if len(input.paid_text) > 0 and is_paid_changed:
+    if is_sale and is_paid_changed:
         currency_ret = get_seller_currency_data(user_id)
         if currency_ret.is_err:
             return Result.err(currency_ret.err_value)
@@ -378,12 +380,12 @@ def update_blog(user_id: int, ulid: str, input: BlogUpdateDTO, image: UploadedFi
             owner_id=user_id,
             type=ProductType.BLOG,
             name="",
-            is_active=input.is_on_sale,
+            status=status,
             price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price),
             items=[ProductItemData(object_type=ProductItemType.BLOG, object_id=obj.id)],
         )
 
-    update_data = replace(obj, title=input.title, content=input.content, richtext=input.richtext, paid_text=input.paid_text, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at, is_promotion=input.is_promotion)
+    update_data = replace(obj, title=input.title, content=input.content, richtext=input.richtext, paid_text=input.paid_text if is_sale else "", is_limited=input.is_limited, is_published=input.is_published, published_at=published_at, is_promotion=input.is_promotion)
     if image is not None:
         update_data = replace(update_data, image=save_upload(image, ImageUpload.BLOG, obj.channel.ulid))
 

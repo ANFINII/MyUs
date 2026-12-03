@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from datetime import datetime
 from myus.domain.payment.product.data import ProductData
+from myus.utils.enum.payment import SaleStatus
 from ...dto import MediaDetailDTO
 from ...interaction.comment.dto import CommentDTO
 
@@ -22,7 +23,7 @@ class ComicUpdateDTO:
     title: str
     content: str
     price: int
-    is_on_sale: bool
+    sale_status: SaleStatus
     free_pages: int
     is_limited: bool
     is_published: bool

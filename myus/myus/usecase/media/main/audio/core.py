@@ -15,7 +15,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, WriteError, InputError, ValidationError
 from myus.utils.enum.media import CommentType, EncodeStatus, MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
-from myus.utils.enum.payment import PriceType, ProductItemType, ProductType
+from myus.utils.enum.payment import PriceType, ProductItemType, ProductType, ProductStatus, SaleStatus
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.convert.audio_converter import probe_audio
@@ -427,7 +427,11 @@ def delete_audios(user_id: int, ulids: list[str]) -> Result[None, InputError]:
 
 
 @Result.shield_exception()
-def update_hires(user_id: int, ulid: str, price: int, is_on_sale: bool, hires: UploadedFile | None = None) -> Result[None, WriteError]:
+def update_hires(user_id: int, ulid: str, price: int, sale_status: SaleStatus, hires: UploadedFile | None = None) -> Result[None, WriteError]:
+    if sale_status == SaleStatus.FREE:
+        log.warning("hires free", ulid=ulid, user_id=user_id)
+        return Result.err(ValidationError("error.saveFailed"))
+
     upload_ret = validate_uploads([(hires, MediaUpload.HIRES)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
@@ -497,7 +501,7 @@ def update_hires(user_id: int, ulid: str, price: int, is_on_sale: bool, hires: U
         owner_id=user_id,
         type=ProductType.HIRES,
         name="",
-        is_active=is_on_sale,
+        status=ProductStatus.STOPPED if sale_status == SaleStatus.STOPPED else ProductStatus.ON_SALE,
         price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=price),
         items=[ProductItemData(object_type=ProductItemType.AUDIO, object_id=obj.id)],
     )

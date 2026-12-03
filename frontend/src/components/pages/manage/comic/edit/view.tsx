@@ -8,7 +8,7 @@ import { ChannelOut } from 'api/schema/channel'
 import { ComicUpdateIn } from 'api/schema/media'
 import { ComicOut } from 'api/schema/media'
 import { PaymentSellerOut } from 'api/schema/payment'
-import { Fetch, FetchError } from 'utils/constants/enum'
+import { Fetch, FetchError, ProductStatus, SaleStatus } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { toDate } from 'utils/functions/datetime'
 import { previewUrl } from 'utils/functions/file'
@@ -45,7 +45,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
   const { title, content, freePages, isLimited, isPublished, publishedAt, category } = data
   const price = data.product?.price.amount ?? 0
   const currency = data.product?.price.currency ?? seller.currency
-  const isOnSale = data.product?.isActive ?? true
+  const saleStatus = data.product?.status === ProductStatus.Stopped ? SaleStatus.Stopped : SaleStatus.OnSale
   const categoryUlid = category.ulid
 
   const router = useRouter()
@@ -57,7 +57,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
   const [isSale, setIsSale] = useState<boolean>(!!data.product)
   const [previewCover, setPreviewCover] = useState<string>('')
   const [pages, setPages] = useState<ImageItem[]>(data.pages.map((page) => ({ key: page.path, src: page.url })))
-  const [values, setValues] = useState<Omit<ComicUpdateIn, 'pages'>>({ title, content, price, isOnSale, isLimited, isPublished, publishedAt, freePages, categoryUlid })
+  const [values, setValues] = useState<Omit<ComicUpdateIn, 'pages'>>({ title, content, price, saleStatus, isLimited, isPublished, publishedAt, freePages, categoryUlid })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -69,7 +69,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleFile = (file: File) => setValues({ ...values, image: file })
   const handleSale = () => setIsSale(!isSale)
-  const handleStop = () => setValues({ ...values, isOnSale: !values.isOnSale })
+  const handleStop = () => setValues({ ...values, saleStatus: values.saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped })
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleFreePages = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, freePages: Number(e.target.value) })
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
@@ -94,7 +94,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
       handleToast(paidError, true)
       return
     }
-    const sale = isSale ? values : { ...values, price: 0, freePages: 0 }
+    const sale = isSale ? values : { ...values, saleStatus: SaleStatus.Free, price: 0, freePages: 0 }
     const newPages = pages.flatMap((page) => (page.file ? [page.file] : []))
     const request = { ...sale, pages: pages.map((page) => (page.file ? '' : page.key)), newPages }
     handleLoading(true)
@@ -130,7 +130,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
           <ImageListEditor label={t('manage.form.pages')} addLabel={t('manage.form.pageAdd')} hint={t('manage.form.pageHint')} items={pages} required error={error} onChange={setPages} />
           <SaleInput
             isSale={isSale}
-            isStopped={!values.isOnSale}
+            isStopped={values.saleStatus === SaleStatus.Stopped}
             price={values.price}
             currency={currency}
             isAvailable={seller.isAvailable || !!data.product}

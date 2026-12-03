@@ -10,7 +10,7 @@ from ._convert import convert_data, is_same_price, item_field, marshal_data, mar
 from ...common import get_save_new_ids, page_queryset, sort_ids
 
 
-PRODUCT_FIELDS = ["owner_id", "type", "name", "is_active"]
+PRODUCT_FIELDS = ["owner_id", "type", "name", "status"]
 
 
 class ProductRepository(ProductInterface):

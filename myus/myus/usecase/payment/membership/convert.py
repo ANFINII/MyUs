@@ -8,7 +8,7 @@ from myus.domain.payment.subscription.interface import FilterOption as Subscript
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, Result
-from myus.utils.enum.payment import ProductType, SubscriptionStatus
+from myus.utils.enum.payment import ProductStatus, ProductType, SubscriptionStatus
 from ..product.convert import get_product_data, get_purchase_ids_data
 from ..subscription.convert import cancel_subscription_data
 from ...user.core import get_user_data
@@ -100,7 +100,7 @@ def check_limited_data(user_id: int, channel: ChannelData) -> Result[None, Acces
         return Result.err(product_ret.err_value)
 
     product = product_ret.ok_value
-    if product is None or not product.is_active:
+    if product is None or product.status != ProductStatus.ON_SALE:
         log.info("membership not open", channel_ulid=channel.ulid)
         return Result.err(ForbiddenError("error.limitedNotOpen"))
 

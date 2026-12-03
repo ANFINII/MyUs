@@ -8,7 +8,7 @@ import { ChannelOut } from 'api/schema/channel'
 import { PictureUpdateIn } from 'api/schema/media'
 import { PictureOut } from 'api/schema/media'
 import { PaymentSellerOut } from 'api/schema/payment'
-import { Fetch, FetchError } from 'utils/constants/enum'
+import { Fetch, FetchError, ProductStatus, SaleStatus } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { toDate } from 'utils/functions/datetime'
 import { PICTURE_IMAGE_MAX } from 'utils/functions/media/picture'
@@ -43,7 +43,7 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const { title, content, isCommercial, isLimited, isPublished, publishedAt, category } = data
   const price = data.product?.price.amount ?? 0
   const currency = data.product?.price.currency ?? seller.currency
-  const isOnSale = data.product?.isActive ?? true
+  const saleStatus = data.product?.status === ProductStatus.Stopped ? SaleStatus.Stopped : SaleStatus.OnSale
   const categoryUlid = category.ulid
 
   const router = useRouter()
@@ -53,7 +53,7 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const { error, validate } = useRequired()
   const [isSale, setIsSale] = useState<boolean>(!!data.product)
   const [images, setImages] = useState<ImageItem[]>(data.images.map((image) => ({ key: image.path, src: image.url })))
-  const [values, setValues] = useState<Omit<PictureUpdateIn, 'images'>>({ title, content, price, isOnSale, isCommercial, isLimited, isPublished, publishedAt, categoryUlid })
+  const [values, setValues] = useState<Omit<PictureUpdateIn, 'images'>>({ title, content, price, saleStatus, isCommercial, isLimited, isPublished, publishedAt, categoryUlid })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -64,7 +64,7 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleSale = () => setIsSale(!isSale)
-  const handleStop = () => setValues({ ...values, isOnSale: !values.isOnSale })
+  const handleStop = () => setValues({ ...values, saleStatus: values.saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped })
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleCommercial = () => setValues({ ...values, isCommercial: !values.isCommercial })
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
@@ -79,7 +79,7 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
       handleToast(priceError, true)
       return
     }
-    const sale = isSale ? values : { ...values, price: 0, isCommercial: false }
+    const sale = isSale ? values : { ...values, saleStatus: SaleStatus.Free, price: 0, isCommercial: false }
     const newImages = images.flatMap((image) => (image.file ? [image.file] : []))
     const request = { ...sale, images: images.map((image) => (image.file ? '' : image.key)), newImages }
     handleLoading(true)
@@ -113,7 +113,7 @@ export default function ManagePictureEdit(props: Props): React.JSX.Element {
           <ImageListEditor label={t('manage.form.image')} addLabel={t('manage.form.imageAdd')} hint={t('manage.form.imageHint')} items={images} max={PICTURE_IMAGE_MAX} required error={error} onChange={setImages} />
           <SaleInput
             isSale={isSale}
-            isStopped={!values.isOnSale}
+            isStopped={values.saleStatus === SaleStatus.Stopped}
             price={values.price}
             currency={currency}
             isAvailable={seller.isAvailable || !!data.product}

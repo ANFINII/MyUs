@@ -286,7 +286,7 @@ class AudioAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        update_ret = update_hires(user_id, ulid, input.price, input.is_on_sale, hires)
+        update_ret = update_hires(user_id, ulid, input.price, input.sale_status, hires)
         if update_ret.is_err:
             message = update_ret.err_value.message
             match update_ret.err_value:

@@ -1,4 +1,4 @@
-import { Currency, Locale } from 'utils/constants/enum'
+import { Currency, Locale, ProductStatus } from 'utils/constants/enum'
 
 export interface MoneyOut {
   amount: number
@@ -7,7 +7,7 @@ export interface MoneyOut {
 
 export interface ProductOut {
   ulid: string
-  isActive: boolean
+  status: ProductStatus
   price: MoneyOut
 }
 

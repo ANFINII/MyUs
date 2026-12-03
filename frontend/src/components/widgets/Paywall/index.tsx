@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { postPaymentProductCheckout } from 'api/internal/payment'
 import { ProductOut } from 'api/schema/payment'
-import { FetchError } from 'utils/constants/enum'
+import { FetchError, ProductStatus } from 'utils/constants/enum'
 import { toLocale } from 'utils/functions/convert'
 import { formatPrice } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
@@ -47,7 +47,7 @@ export default function Paywall(props: Props): React.JSX.Element {
       <p className={style.paywall_title}>{title}</p>
       {label && <p className={style.paywall_label}>{label}</p>}
       <p className={style.paywall_price}>{formatPrice(product.price.amount, product.price.currency, i18n.language)}</p>
-      {isSaleClosed || !product.isActive ? (
+      {isSaleClosed || product.status === ProductStatus.Stopped ? (
         <p className={style.paywall_label}>{t('media.saleClosed')}</p>
       ) : user.isActive ? (
         <Button color="green" name={t('action.purchase')} loading={loading} onClick={handlePurchase} />

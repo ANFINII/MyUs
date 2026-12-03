@@ -14,7 +14,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, WriteError, InputError, ValidationError
 from myus.utils.enum.media import CommentType, MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
-from myus.utils.enum.payment import PriceType, ProductItemType, ProductType
+from myus.utils.enum.payment import PriceType, ProductItemType, ProductType, ProductStatus, SaleStatus
 from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.file import create_download_url, picture_storage, delete_stored_files, public_storage
@@ -374,7 +374,9 @@ def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_images:
         return Result.err(product_ret.err_value)
 
     product = product_ret.ok_value
-    if input.price == 0 and product is not None:
+    is_sale = input.sale_status != SaleStatus.FREE
+    status = ProductStatus.STOPPED if input.sale_status == SaleStatus.STOPPED else ProductStatus.ON_SALE
+    if not is_sale and product is not None:
         purchase_ids_ret = get_purchase_ids_data([product.id])
         if purchase_ids_ret.is_err:
             return Result.err(purchase_ids_ret.err_value)
@@ -384,9 +386,9 @@ def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_images:
             log.warning("purchased", ulid=ulid, user_id=user_id)
             return Result.err(ValidationError("error.saleStopPurchased"))
 
-    save_product = replace(product, is_active=input.is_on_sale) if input.price > 0 and product is not None else None
+    save_product = replace(product, status=status) if is_sale and product is not None else None
     is_price_changed = product is None or input.price != product.price.amount
-    if input.price > 0 and is_price_changed:
+    if is_sale and is_price_changed:
         if input.price > standard_price_max(ProductType.PICTURE):
             high_price_ret = get_high_price_data(user_id)
             if high_price_ret.is_err:
@@ -408,7 +410,7 @@ def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_images:
             owner_id=user_id,
             type=ProductType.PICTURE,
             name="",
-            is_active=input.is_on_sale,
+            status=status,
             price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price),
             items=[ProductItemData(object_type=ProductItemType.PICTURE, object_id=obj.id)],
         )

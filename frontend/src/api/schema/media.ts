@@ -5,7 +5,7 @@ import { HashtagOut } from 'api/schema/hashtag'
 import { MessageOut } from 'api/schema/message'
 import { ProductOut } from 'api/schema/payment'
 import { MediaUserOut } from 'api/schema/user'
-import { AnalyticsSource, EncodeStatus, MediaType } from 'utils/constants/enum'
+import { AnalyticsSource, EncodeStatus, MediaType, SaleStatus } from 'utils/constants/enum'
 
 export interface MediaCreateIn {
   channelUlid: string
@@ -142,7 +142,7 @@ export interface AudioUpdateIn extends MediaUpdateIn {
 
 export interface HiresIn {
   price: number
-  isOnSale: boolean
+  saleStatus: SaleStatus
   hires?: File
 }
 
@@ -199,7 +199,7 @@ export interface BlogUpdateIn extends MediaUpdateIn {
   richtext: string
   paidText: string
   price: number
-  isOnSale: boolean
+  saleStatus: SaleStatus
   isPromotion: boolean
   image?: File
 }
@@ -240,7 +240,7 @@ export interface ComicCreateIn extends MediaCreateIn {
 
 export interface ComicUpdateIn extends MediaUpdateIn {
   price: number
-  isOnSale: boolean
+  saleStatus: SaleStatus
   freePages: number
   pages: string[]
   image?: File
@@ -285,7 +285,7 @@ export interface PictureCreateIn extends MediaCreateIn {
 
 export interface PictureUpdateIn extends MediaUpdateIn {
   price: number
-  isOnSale: boolean
+  saleStatus: SaleStatus
   isCommercial: boolean
   images: string[]
   newImages?: File[]
@@ -336,7 +336,7 @@ export interface ChatCreateIn extends MediaCreateIn {
 
 export interface ChatUpdateIn extends MediaUpdateIn {
   price: number
-  isOnSale: boolean
+  saleStatus: SaleStatus
   endsOn?: Date
   saleEndsOn?: Date
 }

@@ -10,7 +10,7 @@ from myus.usecase.payment.membership.core import delete_membership
 from myus.usecase.payment.subscription.convert import save_provider_subscription_data
 from myus.utils.common.result import ValidationError
 from myus.utils.enum.i18n import Currency
-from myus.utils.enum.payment import CancelError, PriceInterval, PriceType, ProductType, SubscriptionStatus
+from myus.utils.enum.payment import CancelError, PriceInterval, PriceType, ProductStatus, ProductType, SubscriptionStatus
 from tests.fakes import FakePayment, provider_subscription
 
 
@@ -40,7 +40,7 @@ def test_close_cancels_members_and_stops_sale(make_user: Callable[[str], User], 
 
     assert ret.is_ok, ret
     assert sorted(fake_payment.canceled_ids) == ["sub_m1", "sub_m2"]
-    assert not Product.objects.get(id=product.id).is_active
+    assert Product.objects.get(id=product.id).status == ProductStatus.STOPPED
 
 
 @pytest.mark.django_db
@@ -55,4 +55,4 @@ def test_close_cancel_failure_keeps_sale(make_user: Callable[[str], User], fake_
     assert ret.is_err
     assert isinstance(ret.err_value, ValidationError)
     assert ret.err_value.message == "error.cancelFailed"
-    assert Product.objects.get(id=product.id).is_active
+    assert Product.objects.get(id=product.id).status == ProductStatus.ON_SALE

@@ -7,7 +7,7 @@ import { ChannelOut } from 'api/schema/channel'
 import { ChatUpdateIn } from 'api/schema/media'
 import { ChatOut } from 'api/schema/media'
 import { PaymentSellerOut } from 'api/schema/payment'
-import { Fetch, FetchError } from 'utils/constants/enum'
+import { Fetch, FetchError, ProductStatus, SaleStatus } from 'utils/constants/enum'
 import { MEDIA_TITLE_MAX } from 'utils/functions/common'
 import { toDate } from 'utils/functions/datetime'
 import { chatPriceError } from 'utils/functions/price'
@@ -40,7 +40,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   const { title, content, endsOn, saleEndsOn, isLimited, isPublished, publishedAt, category } = data
   const price = data.product?.price.amount ?? 0
   const currency = data.product?.price.currency ?? seller.currency
-  const isOnSale = data.product?.isActive ?? true
+  const saleStatus = data.product?.status === ProductStatus.Stopped ? SaleStatus.Stopped : SaleStatus.OnSale
   const categoryUlid = category.ulid
 
   const router = useRouter()
@@ -49,7 +49,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [isSale, setIsSale] = useState<boolean>(!!data.product)
-  const [values, setValues] = useState<ChatUpdateIn>({ categoryUlid, title, content, price, isOnSale, endsOn, saleEndsOn, isLimited, isPublished, publishedAt })
+  const [values, setValues] = useState<ChatUpdateIn>({ categoryUlid, title, content, price, saleStatus, endsOn, saleEndsOn, isLimited, isPublished, publishedAt })
 
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
   const categoryOptions = [{ label: t('manage.form.unselected'), value: '' }, ...categories.map((c) => ({ label: c.jpName, value: c.ulid }))]
@@ -62,7 +62,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   const handleEndsOn = (endsOn: Date) => setValues({ ...values, endsOn })
   const handleEndsOnClear = () => setValues({ ...values, endsOn: undefined })
   const handleSale = () => setIsSale(!isSale)
-  const handleStop = () => setValues({ ...values, isOnSale: !values.isOnSale })
+  const handleStop = () => setValues({ ...values, saleStatus: values.saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped })
   const handlePrice = (price: number) => setValues({ ...values, price })
   const handleSaleEndsOn = (saleEndsOn: Date) => setValues({ ...values, saleEndsOn })
   const handleSaleEndsOnClear = () => setValues({ ...values, saleEndsOn: undefined })
@@ -78,7 +78,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
       handleToast(priceError, true)
       return
     }
-    const request = isSale ? values : { ...values, price: 0, saleEndsOn: undefined }
+    const request = isSale ? values : { ...values, saleStatus: SaleStatus.Free, price: 0, saleEndsOn: undefined }
     handleLoading(true)
     const ret = await putChat(data.ulid, request)
     handleLoading(false)
@@ -110,7 +110,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
           <DateSelect label={t('manage.form.period')} value={values.endsOn} mode="future" onChange={handleEndsOn} onClear={handleEndsOnClear} />
           <SaleInput
             isSale={isSale}
-            isStopped={!values.isOnSale}
+            isStopped={values.saleStatus === SaleStatus.Stopped}
             price={values.price}
             currency={currency}
             isAvailable={seller.isAvailable || !!data.product}

@@ -661,10 +661,10 @@ flowchart TB
 | `Chat` | `chat` | チャットへの参加 |
 | `Membership` | `channel` | メンバー限定の投稿 |
 
-- 売っているかは `is_active` で表す。行は消さない
-- 有料コンテンツの販売を止めるのは、更新の入力の `is_on_sale` を偽にしたとき。新しく買えなくなり `error.saleClosed`、買った人は今までどおり見られる。買っていない人には有料の部分を見せず、画面は「販売は終わりました」を出す。値段は残るので、もう一度売るときは `is_on_sale` を真に戻す
-- 無料にするのは、値段を 0 にするか有料部分を空にしたとき。商品を消すので、買った人がいるとできない `error.saleStopPurchased`。そのときは販売を止める
-- メンバーシップは、閉じるときに `False` にする
+- 売っているかは状態 `status`（`ProductStatus`）で表す。販売中 `OnSale` と、止めている `Stopped`。状態を足すときは値を足す。行は消さない
+- 有料コンテンツの販売を止めるのは、更新の入力の販売の状態 `sale_status`（`SaleStatus`）を `Stopped` にしたとき。新しく買えなくなり `error.saleClosed`、買った人は今までどおり見られる。買っていない人には有料の部分を見せず、画面は「販売は終わりました」を出す。値段は残るので、もう一度売るときは `OnSale` に戻す。`sale_status` は無料 `Free`・販売中 `OnSale`・止めている `Stopped` の3つで、無料かどうかも値段ではなくこれで決める
+- 無料にするのは、`sale_status` を `Free` にしたとき。商品を消すので、買った人がいるとできない `error.saleStopPurchased`。そのときは販売を止める
+- メンバーシップは、閉じるときに `Stopped` にする
 - 商品のオーナー `owner` は、値段を決め、販売を止める人で、売上も受け取る。User への FK で、空なら MyUs 公式。MyUs 公式の商品はプランだけ
 - 名前 `name` は、今はプランだけが使い、プランの名前を入れる。プランの商品は `get_plan_product_data` で種類と名前から引く。プラン以外は空
 - 値段を付けられるのは `Plan.is_paid_content` が真のプランで、口座の登録が済んでいる人だけ。メンバーシップは `Plan.is_membership`
@@ -774,9 +774,9 @@ flowchart TB
 - メンバー限定で有料のものは、メンバーにだけ売る。購入の `create_product_checkout` はメンバーでない人を `error.membersOnly` で断り、画面もメンバーでない人に購入ボタンを出さない。ハイレゾ音源のダウンロードの `get_hires_url` も、メンバー限定ならメンバーか確かめる
 - 持ち主のプランが下がって開けなくなると、新しく加入できなくなる `error.membershipClosed`。今のメンバーは、自分で解約するまで続く
 - 解約は `POST /payment/membership/cancel`・`cancel_membership`。料金プランと同じく期間の終わりの解約を予約する。解約の本体は料金プランの解約と同じ `cancel_subscription_data`
-- 閉じるのは `DELETE /payment/membership`・`delete_membership`。今のメンバーの契約をすべて期間の終わりの解約にし、商品を `is_active=False` にする。商品と値段の行は残すので、今のメンバーは期間の終わりまで見られ、webhook も売る人をたどれる。解約に失敗した契約があれば閉じずに `error.cancelFailed` を返す。解約の本体は退会のときと同じ `cancel_memberships_data`
+- 閉じるのは `DELETE /payment/membership`・`delete_membership`。今のメンバーの契約をすべて期間の終わりの解約にし、商品の状態を `Stopped` にする。商品と値段の行は残すので、今のメンバーは期間の終わりまで見られ、webhook も売る人をたどれる。解約に失敗した契約があれば閉じずに `error.cancelFailed` を返す。解約の本体は退会のときと同じ `cancel_memberships_data`
 - 閉じたメンバーシップは、メンバーでない人には開いていないものとして返す `get_membership`。新しく加入できず `error.membershipNotFound`、メンバー限定の投稿も新しく作れない `check_limited_data`
-- もう一度開くと `save_membership`、同じ商品を `is_active=True` に戻し、月額を決め直せる
+- もう一度開くと `save_membership`、同じ商品の状態を `OnSale` に戻し、月額を決め直せる
 
 #### PaymentTransaction
 - 1回の請求・支払の取引。顧客・サブスクリプション・売った投稿者・通貨・税率・状態・支払日・請求書の番号を持つ

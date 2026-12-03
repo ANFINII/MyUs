@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from datetime import date, datetime
 from myus.domain.payment.product.data import ProductData
+from myus.utils.enum.payment import SaleStatus
 from ...dto import MediaDetailDTO
 from ...interaction.message.dto import MessageDTO
 
@@ -23,7 +24,7 @@ class ChatUpdateDTO:
     title: str
     content: str
     price: int
-    is_on_sale: bool
+    sale_status: SaleStatus
     ends_on: date | None
     sale_ends_on: date | None
     is_limited: bool

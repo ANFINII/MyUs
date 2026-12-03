@@ -5,7 +5,7 @@ import { getHires } from 'api/internal/media/common'
 import { postPaymentProductCheckout } from 'api/internal/payment'
 import { HiresOut } from 'api/schema/media'
 import { ProductOut } from 'api/schema/payment'
-import { FetchError } from 'utils/constants/enum'
+import { FetchError, ProductStatus } from 'utils/constants/enum'
 import { toLocale } from 'utils/functions/convert'
 import { hiresLabel } from 'utils/functions/media/audio'
 import { formatPrice } from 'utils/functions/price'
@@ -65,7 +65,7 @@ export default function HiresDownload(props: Props): React.JSX.Element {
   const cancel = { name: t('action.cancel'), color: 'white' as const, onClick: handleModal }
   const download = { name: t('action.download'), color: 'blue' as const, loading, onClick: handleDownload }
   const purchase = { name: t('action.purchase'), color: 'blue' as const, loading, onClick: handlePurchase }
-  const actions = isPurchased ? [download, cancel] : user.isActive && product.isActive ? [purchase, cancel] : [cancel]
+  const actions = isPurchased ? [download, cancel] : user.isActive && product.status === ProductStatus.OnSale ? [purchase, cancel] : [cancel]
 
   return (
     <>
@@ -77,8 +77,8 @@ export default function HiresDownload(props: Props): React.JSX.Element {
           {!isPurchased && (
             <>
               <p className={style.price}>{formatPrice(product.price.amount, product.price.currency, i18n.language)}</p>
-              {!product.isActive && <p className={style.notice}>{t('media.saleClosed')}</p>}
-              {product.isActive && !user.isActive && <LoginRequired />}
+              {product.status === ProductStatus.Stopped && <p className={style.notice}>{t('media.saleClosed')}</p>}
+              {product.status === ProductStatus.OnSale && !user.isActive && <LoginRequired />}
               <p className={style.notice}>{t('media.audio.hiresNotice')}</p>
             </>
           )}

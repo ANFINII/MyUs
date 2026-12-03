@@ -1,5 +1,6 @@
 from datetime import datetime
 from pydantic import BaseModel
+from myus.utils.enum.payment import SaleStatus
 from ..schema import MediaOut, MediaDetailOut, MediaSeriesOut
 from ...interaction.comment.schema import CommentOut
 from ....common.schema import Title
@@ -27,7 +28,7 @@ class BlogUpdateIn(BaseModel):
     richtext: str
     paid_text: str
     price: int
-    is_on_sale: bool
+    sale_status: SaleStatus
     is_promotion: bool
     is_limited: bool
     is_published: bool

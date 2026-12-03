@@ -1,5 +1,6 @@
 from datetime import datetime
 from pydantic import BaseModel
+from myus.utils.enum.payment import SaleStatus
 from ..schema import MediaOut, MediaDetailOut, MediaSeriesOut
 from ...interaction.comment.schema import CommentOut
 from ....common.schema import Title
@@ -21,7 +22,7 @@ class PictureUpdateIn(BaseModel):
     title: Title
     content: str
     price: int
-    is_on_sale: bool
+    sale_status: SaleStatus
     is_commercial: bool
     is_limited: bool
     is_published: bool

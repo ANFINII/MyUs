@@ -7,7 +7,7 @@ from myus.utils.common.result import NotFoundError, Result, ValidationError, Inp
 from myus.domain.payment.data import MoneyData
 from myus.domain.payment.provider.data import CheckoutData, CheckoutResult, CustomerData, MarketplaceData, RedirectUrlsData
 from myus.utils.enum.i18n import Locale
-from myus.utils.enum.payment import PaymentType
+from myus.utils.enum.payment import PaymentType, ProductStatus
 from myus.utils.functions.common import create_frontend_url
 from myus.utils.functions.map import product_media_type
 from .convert import get_purchase_ids_data
@@ -44,7 +44,7 @@ def create_product_checkout(user_id: int, product_ulid: str, locale: Locale) -> 
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    if not obj.is_active:
+    if obj.status != ProductStatus.ON_SALE:
         log.info("sale stopped", product_ulid=product_ulid)
         return Result.err(ValidationError("error.saleClosed"))
 
