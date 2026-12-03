@@ -20,7 +20,7 @@
 | メディア | 開発は `MEDIA_ROOT` のローカルディスクに置く。本番は `config/settings/prod.py` で `django-storages` を使って S3 に保存し、CloudFront の `MEDIA_DOMAIN` から配信する。接続先は `AWS_STORAGE_BUCKET_NAME`・`AWS_S3_REGION_NAME`・`MEDIA_DOMAIN`。S3 へは EC2 のロールで書くのでキーは要らない |
 | 配信しないメディア | 販売するハイレゾの FLAC は `HIRES_BUCKET_NAME` のバケットに置き、5分だけ使える署名付き URL で渡す。`STORAGES["private"]` を使う。画像の投稿の画像は変換せずに `PICTURE_BUCKET_NAME` のバケットに置き、1時間だけ使える署名付き URL で見せる。原寸を買った人にも同じファイルを渡し、一覧のサムネイルだけは縮めて公開のバケットに置く。漫画のページは `COMIC_BUCKET_NAME` のバケットに置き、1時間だけ使える署名付き URL で渡す |
 | 決済 | Stripe（webhook あり） |
-| 非同期処理 | 決済の webhook は記録だけして、`worker`（`process_payment_events`）が DB を定期的に読んで反映する。動画の HLS 変換とオーディオの MP3 への変換・音の大きさの測定は、`encoder`（`encode_videos`）が行う。有料チャットの期限が近い人への通知は、`notifier`（`notify_chat_expiring`）が1日2回 DB を読んで送る。docker-compose では `myus_notifier` が12時間ごとに回し、本番は EC2 のタイマーが起動して1回で終わる |
+| 非同期処理 | 決済の反映の `worker`、動画とオーディオの変換の `encoder`、有料チャットの期限の通知の `notifier`。どれも DB を定期的に読む。一覧は [technology.md](technology.md) の「worker による非同期の処理」 |
 | メール | 開発は `console.EmailBackend`（送信されない）。本番（`config/settings/prod.py`）は SMTP で送る。接続先は `EMAIL_HOST`・`EMAIL_PORT`・`EMAIL_HOST_USER`・`EMAIL_HOST_PASSWORD`、送信元は `EMAIL_FROM` |
 
 CI のワークフローは [architecture.md](architecture.md) の「静的解析・CI」、デプロイと Terraform のワークフローはこのページの「構成要素」と「運用ルール」にある。
@@ -67,8 +67,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 
 - アップロードされたら、API はファイルを S3 に置いて **動画・オーディオを変換前のまま保存するだけ**にする。`encode_status` は `Encoding` になる
 - `encoder` コンテナの `encode_videos` が DB を定期的に読み、1回のループで動画とオーディオの両方を処理する
-- 動画は、変換前のファイルを S3 から一時フォルダに取り出して ffmpeg で HLS に変換し、結果を S3 に置く。先に 480p だけを変換して公開し、残りの画質はそのあとで足す。変換の処理は `myus/myus/utils/functions/convert/` にある
-- オーディオも S3 から一時フォルダに取り出し、ビットレートを確かめ、MP3 以外は MP3 に変換して S3 に置き、音の大きさを測る。変換したときは、`Done` に保存したあとで元のファイルを S3 から消す
+- 変換前のファイルを S3 から一時フォルダに取り出して変換し、結果を S3 に置く。変換の決まりは [myus.md](myus.md) の Video・Audio の節
 - `encoder` には `cpus: "1.0"` で CPU の上限を付け、同じ EC2 の API への影響を抑える
 - メモリが 2GB しかないので、コンテナごとにメモリの上限 `mem_limit` を付け、EC2 に 2GB のスワップを置いている。1 つのコンテナが使いすぎても、そのコンテナだけが落ちて `restart: always` で上がり直し、OS ごと固まらない
 - 1日に数回だけ動けばよい処理は、常に動くコンテナにしない。compose の `profiles: [job]` のサービスにして `up` では起動せず、systemd のタイマーから `docker compose run --rm` で起動して終わらせる。有料チャットの期限の通知 `notifier` がこの形

@@ -118,16 +118,6 @@ flowchart LR
 
 ## 決済
 
-```mermaid
-flowchart LR
-    Stripe[Stripe] -->|webhook| Webhook[署名を検証して記録]
-    Webhook --> PE[(PaymentEvent)]
-    PE --> Worker[worker<br/>process_payment_events]
-    Worker -->|サブスクリプション| Agg[Subscription 集約] --> ES[(es_event)]
-    Agg --> Sub[(Subscription<br/>UserPlan)]
-    Worker -->|支払・返金・入金・購入| Pay[(PaymentTransaction<br/>PaymentLedgerEntry<br/>PaymentPayout<br/>Product<br/>Purchase)]
-```
-
 - 仕組みは [myus.md](myus.md) の「決済システム」、残りは [roadmap.md](roadmap.md) の「Event Sourcing + CQRS」にある
 
 ## 静的解析・CI

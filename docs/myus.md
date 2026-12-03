@@ -332,7 +332,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
   - 購入した人がいるときは、販売をやめることも、販売の締め切りを早めることも、チャットを削除することもできない。`error.saleStopPurchased`・`error.salePeriodShortened`・`error.deletePurchased`
   - 購入した人がいるときは、期限は延ばすことしかできない。早める・外す・期限の無いチャットに付けるのは `error.periodShortened`
   - 期限を延ばすと、前の期限を参加できる期限にしている購入の `expires_at` を、新しい期限まで延ばす。チャットの保存と同じトランザクションで行う `extend_chat_purchase_data`。延びた人には、投稿者から通知 `Extend` を送る。通知設定はチャットの通知 `is_chat` に従う
-  - 参加できる期限が3日以内に切れる人には、投稿者から通知 `Expire` を送る。`notify_chat_expiring` が1日2回探す。docker-compose では `myus_notifier` が12時間ごとに回し、本番は EC2 のタイマーが1日2回起動する。同じチャットをもっと先の期限で買い直した人には送らず、3日以内に同じ通知を送っていれば送り直さない。通知設定はチャットの通知 `is_chat` に従う
+  - 参加できる期限が3日以内に切れる人には、投稿者から通知 `Expire` を送る。`notify_chat_expiring` が1日2回探す。同じチャットをもっと先の期限で買い直した人には送らず、3日以内に同じ通知を送っていれば送り直さない。通知設定はチャットの通知 `is_chat` に従う
 
 #### Series（シリーズ）
 - 投稿者が、同じチャンネル・同じ種類の投稿をまとめる。6種類すべてで使える
@@ -566,7 +566,7 @@ flowchart TB
     API -->|PaymentInterface| Stripe[Stripe]
     Stripe -->|webhook| Webhook["API /payment/webhook<br/>署名を検証して記録し、すぐ 200 を返す"]
     Webhook --> PE[(PaymentEvent<br/>受信の記録)]
-    PE --> Worker["worker<br/>process_payment_events<br/>10秒ごとに古い順に反映"]
+    PE --> Worker["worker<br/>process_payment_events"]
     Worker --> Apply{apply_payment_event<br/>イベントの種類}
 
     Apply -->|サブスクリプション| Command["save_subscription_event_data<br/>Subscription 集約"]
@@ -607,7 +607,7 @@ flowchart TB
 | 届く順番 | サブスクリプション・取引・入金・帳簿は集約が判断する（古い事実・同じ状態ではイベントを生まない） |
 | 同時に届いたとき | `es_event` の `(aggregate_type, aggregate_id, seq)` 一意制約でぶつけ、コマンドを取り直す（楽観ロック） |
 | 集約 | `state.py`・`event.py`・`decide.py`・`apply.py` に分けた、I/O を持たない関数 |
-| 失敗 | worker が再試行し、30回で諦めて `log.error`。直したら `requeue_payment_events` で戻す |
+| 失敗 | worker が再試行する。回数と戻し方は下の「失敗とやり直し」 |
 | 帳簿 | 明細は追記だけ。売上・返金・決済手数料を符号付きの金額と消費税額で持つ。決済会社と会計年度ごとの Ledger 集約に記帳し、閉じた年度には記帳しない |
 | イベントの形 | 保存した JSON スキーマと比べ、過去のイベントを読めなくなる変更を検査する |
 
@@ -827,7 +827,7 @@ flowchart TB
 - `uv run python manage.py reproject --projector Subscription --confirm`：`Subscription` と Projector の進捗を消し、`es_event` にある Subscription の集約を最初のイベントの古い順に作り直す。`UserPlan` は状態から上書きする。`--confirm` が無いと何もしない。途中で失敗したら全部元に戻る。worker を止めてから実行する
 - `uv run python manage.py replay_payment_events --confirm`：取引・明細・入金・サブスクリプションを消し、`es_event` から作り直してから、反映済みの `PaymentEvent` を古い順に流し直す。まだ集約の無い事実は、ここで集約が作られる。`--confirm` が無いと何もしない。途中で失敗したら全部元に戻る。worker を止めてから実行する
 - `uv run python manage.py export_ledger --from 2026-01-01 --to 2026-12-31`：期間の明細を日本時間の CSV で出す。`--to` の日も含む。列は日時・決済会社・種類・金額・消費税額・通貨・取引 ID・請求書番号・入金 ID・入金日
-- `uv run python manage.py export_event_schema`：`PaymentEvent` の `content` と集約のイベントの JSON スキーマを `tests/schema_compatibility/payment_event/`・`es_event/` に書き出す。過去のイベントを読めなくなる変更は書き出さず、テストでも落ちる。項目の削除・型の変更・必須の項目の追加・enum の値の削除がこれにあたる
+- `uv run python manage.py export_event_schema`：`PaymentEvent` の `content` と集約のイベントの JSON スキーマを `tests/schema_compatibility/payment_event/`・`es_event/` に書き出す。過去のイベントを読めなくなる変更は書き出さない。どの変更が当たるかは [backend.md](backend.md) の「テスト」
 
 #### 別の決済会社を足すとき
 
