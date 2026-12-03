@@ -3,6 +3,7 @@ from datetime import date, datetime, time, timedelta, timezone
 from typing import assert_never
 from django.utils.timezone import make_aware
 from myus.domain.media.chat.interface import ChatInterface
+from myus.domain.payment.plan import get_plan
 from myus.domain.payment.price.data import PriceData
 from myus.domain.payment.price.interface import FilterOption as PriceFilterOption, PageOption as PricePageOption, SortOption as PriceSortOption, PriceInterface
 from myus.domain.payment.price_external.data import PriceExternalData
@@ -149,6 +150,75 @@ def get_price_external_id_data(provider: PaymentProvider, product: ProductData, 
             return Result.ok(created)
         case _:
             assert_never(created)
+
+
+@Result.shield_exception()
+def get_price_data(price_ulid: str) -> Result[PriceData | None, FatalError]:
+    if price_ulid == "":
+        return Result.ok(None)
+
+    repo = injector.get(PriceInterface)
+    ids_ret = repo.get_ids(PriceFilterOption(ulid=price_ulid), PriceSortOption(), PricePageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(objs[0] if len(objs) > 0 else None)
+
+
+@Result.shield_exception()
+def get_subscription_price_data(provider: PaymentProvider, price_external_id: str, product_code: str, started_at: datetime) -> Result[PriceData | None, FatalError]:
+    if price_external_id != "":
+        external_repo = injector.get(PriceExternalInterface)
+        ids_ret = external_repo.get_ids(PriceExternalFilterOption(external_id=price_external_id, provider=provider.value), PriceExternalSortOption(), PriceExternalPageOption(limit=1))
+        if ids_ret.is_err:
+            return Result.err(ids_ret.err_value)
+
+        ids = ids_ret.ok_value
+        externals_ret = external_repo.bulk_get(ids)
+        if externals_ret.is_err:
+            return Result.err(externals_ret.err_value)
+
+        externals = externals_ret.ok_value
+        if len(externals) > 0:
+            repo = injector.get(PriceInterface)
+            objs_ret = repo.bulk_get([externals[0].price_id])
+            if objs_ret.is_err:
+                return Result.err(objs_ret.err_value)
+
+            objs = objs_ret.ok_value
+            return Result.ok(objs[0] if len(objs) > 0 else None)
+
+    product_ret = get_plan_product_data(product_code) if get_plan(product_code) is not None else get_product_by_ulid_data(product_code)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    product = product_ret.ok_value
+    if product is None:
+        return Result.ok(None)
+
+    return get_purchase_price_data(product, "", started_at)
+
+
+@Result.shield_exception()
+def get_product_by_ulid_data(product_ulid: str) -> Result[ProductData | None, FatalError]:
+    repo = injector.get(ProductInterface)
+    ids_ret = repo.get_ids(ProductFilterOption(ulid=product_ulid), ProductSortOption(), ProductPageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(objs[0] if len(objs) > 0 else None)
 
 
 @Result.shield_exception()

@@ -2,6 +2,7 @@ from datetime import datetime
 from myus.domain.es.interface import EventStoreInterface
 from myus.domain.es.projection.data import ProjectionProgressData
 from myus.domain.es.projection.interface import FilterOption as ProjectionProgressFilterOption, PageOption as ProjectionProgressPageOption, ProjectionProgressInterface, SortOption as ProjectionProgressSortOption
+from myus.domain.payment.purchase.interface import FilterOption as PurchaseFilterOption, PageOption as PurchasePageOption, SortOption as PurchaseSortOption, PurchaseInterface
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
 from myus.domain.payment.transaction.apply import replay
 from myus.domain.payment.transaction.data import TransactionData
@@ -15,6 +16,7 @@ from myus.utils.common.result import CommandError, FatalError, HistoryError, Res
 from myus.utils.enum.es import ProjectorName
 from myus.utils.enum.payment import PaymentProvider
 from ..common import TAX_RATE, save_payment_customer_data
+from ..product.convert import get_price_data
 from ..seller.convert import get_product_seller_id_data
 from ...es.convert import handle_command
 from ...user.core import get_user_data
@@ -167,6 +169,7 @@ def save_transaction_data(state: TransactionState) -> Result[None, FatalError]:
 
     customer_id = customer_ret.ok_value
     subscription_id = 0
+    price_id = 0
     if len(detail.subscription_external_id) > 0:
         subscription_repo = injector.get(SubscriptionInterface)
         subscription_ids_ret = subscription_repo.get_ids(SubscriptionFilterOption(provider=detail.provider.value, external_id=detail.subscription_external_id), SubscriptionSortOption(), SubscriptionPageOption(limit=1))
@@ -179,22 +182,53 @@ def save_transaction_data(state: TransactionState) -> Result[None, FatalError]:
             return Result.err(FatalError("Payment subscription not yet recorded"))
 
         subscription_id = subscription_ids[0]
+        if detail.price_ulid == "":
+            subscriptions_ret = subscription_repo.bulk_get(subscription_ids)
+            if subscriptions_ret.is_err:
+                return Result.err(subscriptions_ret.err_value)
+
+            subscriptions = subscriptions_ret.ok_value
+            price_id = subscriptions[0].price_id
 
     seller_ret = get_product_seller_id_data(detail.product_code)
     if seller_ret.is_err:
         return Result.err(seller_ret.err_value)
 
     seller_id = seller_ret.ok_value
+    price_ret = get_price_data(detail.price_ulid)
+    if price_ret.is_err:
+        return Result.err(price_ret.err_value)
+
+    price = price_ret.ok_value
+    if price is not None:
+        price_id = price.id
+
     obj_ret = get_transaction_data(detail.provider, detail.external_id)
     if obj_ret.is_err:
         return Result.err(obj_ret.err_value)
 
     obj = obj_ret.ok_value
+    if price_id == 0 and obj is not None:
+        purchase_repo = injector.get(PurchaseInterface)
+        purchase_ids_ret = purchase_repo.get_ids(PurchaseFilterOption(transaction_id=obj.id), PurchaseSortOption(), PurchasePageOption(limit=1))
+        if purchase_ids_ret.is_err:
+            return Result.err(purchase_ids_ret.err_value)
+
+        purchase_ids = purchase_ids_ret.ok_value
+        purchases_ret = purchase_repo.bulk_get(purchase_ids)
+        if purchases_ret.is_err:
+            return Result.err(purchases_ret.err_value)
+
+        purchases = purchases_ret.ok_value
+        if len(purchases) > 0:
+            price_id = purchases[0].price_id
+
     status = convert_status(state)
     data = TransactionData(
         id=obj.id if obj is not None else 0,
         payment_customer_id=customer_id,
         subscription_id=subscription_id,
+        price_id=price_id,
         seller_id=seller_id,
         external_id=detail.external_id,
         receipt_number=detail.receipt_number,

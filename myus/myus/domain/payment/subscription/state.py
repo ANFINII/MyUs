@@ -16,6 +16,7 @@ class SubscriptionDetail:
     started_at: datetime
     period_ends_at: datetime
     canceled_at: datetime
+    price_ulid: str = ""
 
 
 @dataclass(frozen=True, slots=True)

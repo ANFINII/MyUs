@@ -7,6 +7,8 @@ from myus.domain.payment.event.data import AdvertisePaidContentData, BalanceData
 from myus.domain.payment.event.interface import FilterOption as PaymentEventFilterOption, PageOption as PaymentEventPageOption, SortOption as PaymentEventSortOption, PaymentEventInterface
 from myus.domain.payment.ledger.event import LedgerEntryRecorded
 from myus.domain.payment.payout.state import PayoutDetail
+from myus.domain.payment.price.data import PriceData
+from myus.domain.payment.price.interface import PriceInterface
 from myus.domain.payment.product.interface import FilterOption as ProductFilterOption, PageOption as ProductPageOption, SortOption as ProductSortOption, ProductInterface
 from myus.domain.payment.purchase.data import PurchaseData
 from myus.domain.payment.purchase.interface import FilterOption as PurchaseFilterOption, PageOption as PurchasePageOption, SortOption as PurchaseSortOption, PurchaseInterface
@@ -99,6 +101,7 @@ def apply_payment_event(event: PaymentEventData) -> Result[None, CommandError]:
 @Result.shield_exception()
 def save_payment_data(event: PaymentEventData, paid: PaymentPaidContentData) -> Result[None, CommandError]:
     product_code = ""
+    price_ulid = ""
     if len(paid.subscription_external_id) > 0:
         subscription_repo = injector.get(SubscriptionInterface)
         subscription_ids_ret = subscription_repo.get_ids(SubscriptionFilterOption(provider=event.provider.value, external_id=paid.subscription_external_id), SubscriptionSortOption(), SubscriptionPageOption(limit=1))
@@ -116,6 +119,13 @@ def save_payment_data(event: PaymentEventData, paid: PaymentPaidContentData) -> 
 
         subscriptions = subscriptions_ret.ok_value
         product_code = subscriptions[0].product_code
+        price_repo = injector.get(PriceInterface)
+        prices_ret = price_repo.bulk_get([subscriptions[0].price_id] if subscriptions[0].price_id != 0 else [])
+        if prices_ret.is_err:
+            return Result.err(prices_ret.err_value)
+
+        prices = prices_ret.ok_value
+        price_ulid = prices[0].ulid if len(prices) > 0 else ""
 
     detail = TransactionDetail(
         external_id=event.external_id,
@@ -127,6 +137,7 @@ def save_payment_data(event: PaymentEventData, paid: PaymentPaidContentData) -> 
         receipt_number=paid.receipt_number,
         currency=paid.balance.currency,
         paid_at=paid.balance.occurred_at,
+        price_ulid=price_ulid,
     )
     transaction_ret = save_captured_transaction_data(detail, event.occurred_at)
     if transaction_ret.is_err:
@@ -168,6 +179,14 @@ def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContentDat
         return Result.err(products_ret.err_value)
 
     products = products_ret.ok_value
+    price: PriceData | None = None
+    if len(products) > 0:
+        price_ret = get_purchase_price_data(products[0], purchase.price_ulid, purchase.balance.occurred_at)
+        if price_ret.is_err:
+            return Result.err(price_ret.err_value)
+
+        price = price_ret.ok_value
+
     detail = TransactionDetail(
         external_id=event.external_id,
         customer_id=purchase.customer_id,
@@ -178,6 +197,7 @@ def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContentDat
         receipt_number=purchase.receipt_number,
         currency=purchase.balance.currency,
         paid_at=purchase.balance.occurred_at,
+        price_ulid=price.ulid if price is not None else "",
     )
     transaction_ret = save_captured_transaction_data(detail, event.occurred_at)
     if transaction_ret.is_err:
@@ -203,11 +223,6 @@ def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContentDat
 
     purchase_ids = purchase_ids_ret.ok_value
     if len(purchase_ids) == 0:
-        price_ret = get_purchase_price_data(products[0], purchase.price_ulid, payment_transaction.paid_at)
-        if price_ret.is_err:
-            return Result.err(price_ret.err_value)
-
-        price = price_ret.ok_value
         if price is None:
             log.error("not found", external_id=event.external_id, price_ulid=purchase.price_ulid)
             return Result.ok(None)

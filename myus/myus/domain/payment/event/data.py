@@ -17,6 +17,7 @@ class ProviderSubscriptionData:
     started_at: datetime
     period_ends_at: datetime
     canceled_at: datetime
+    price_external_id: str = ""
 
 
 @dataclass(frozen=True, slots=True)

@@ -9,6 +9,7 @@ class TransactionData:
     id: int
     payment_customer_id: int
     subscription_id: int
+    price_id: int
     seller_id: int
     external_id: str
     receipt_number: str

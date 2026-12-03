@@ -1,0 +1,53 @@
+{
+  "$defs": {
+    "Currency": {
+      "enum": [
+        "JPY",
+        "USD",
+        "EUR",
+        "GBP",
+        "CNY",
+        "KRW"
+      ],
+      "title": "Currency",
+      "type": "string"
+    },
+    "MoneyData": {
+      "properties": {
+        "amount": {
+          "title": "Amount",
+          "type": "integer"
+        },
+        "currency": {
+          "$ref": "#/$defs/Currency"
+        }
+      },
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "title": "MoneyData",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "price": {
+      "$ref": "#/$defs/MoneyData"
+    },
+    "price_ulid": {
+      "title": "Price Ulid",
+      "type": "string"
+    },
+    "product_code": {
+      "title": "Product Code",
+      "type": "string"
+    }
+  },
+  "required": [
+    "product_code",
+    "price_ulid",
+    "price"
+  ],
+  "title": "SubscriptionPriceChanged",
+  "type": "object"
+}

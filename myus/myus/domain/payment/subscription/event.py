@@ -31,6 +31,13 @@ class SubscriptionPlanChanged:
 
 
 @dataclass(frozen=True, slots=True)
+class SubscriptionPriceChanged:
+    product_code: str
+    price_ulid: str
+    price: MoneyData
+
+
+@dataclass(frozen=True, slots=True)
 class SubscriptionPaymentPastDue:
     pass
 
@@ -61,7 +68,7 @@ class SubscriptionEnded:
     canceled_at: datetime
 
 
-type SubscriptionEvent = SubscriptionOpened | SubscriptionActivated | SubscriptionRenewed | SubscriptionPlanChanged | SubscriptionPaymentPastDue | SubscriptionCancellationScheduled | SubscriptionCancellationRevoked | SubscriptionCancellationRequested | SubscriptionCancellationFailed | SubscriptionEnded
+type SubscriptionEvent = SubscriptionOpened | SubscriptionActivated | SubscriptionRenewed | SubscriptionPlanChanged | SubscriptionPriceChanged | SubscriptionPaymentPastDue | SubscriptionCancellationScheduled | SubscriptionCancellationRevoked | SubscriptionCancellationRequested | SubscriptionCancellationFailed | SubscriptionEnded
 
 
 SUBSCRIPTION_EVENT_CLASSES = {
@@ -69,6 +76,7 @@ SUBSCRIPTION_EVENT_CLASSES = {
     "Subscription.Activated.V1": SubscriptionActivated,
     "Subscription.Renewed.V1": SubscriptionRenewed,
     "Subscription.PlanChanged.V1": SubscriptionPlanChanged,
+    "Subscription.PriceChanged.V1": SubscriptionPriceChanged,
     "Subscription.PaymentPastDue.V1": SubscriptionPaymentPastDue,
     "Subscription.CancellationScheduled.V1": SubscriptionCancellationScheduled,
     "Subscription.CancellationRevoked.V1": SubscriptionCancellationRevoked,

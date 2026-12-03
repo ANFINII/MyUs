@@ -8,7 +8,7 @@ from ._convert import convert_data, marshal_data
 from ...common import get_save_new_ids, page_queryset, sort_ids
 
 
-TRANSACTION_FIELDS = ["payment_customer_id", "subscription_id", "seller_id", "external_id", "currency", "tax_rate", "receipt_number", "status", "paid_at", "last_event_at"]
+TRANSACTION_FIELDS = ["payment_customer_id", "subscription_id", "price_id", "seller_id", "external_id", "currency", "tax_rate", "receipt_number", "status", "paid_at", "last_event_at"]
 
 
 class TransactionRepository(TransactionInterface):

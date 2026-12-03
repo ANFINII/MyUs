@@ -70,6 +70,11 @@
     "price": {
       "$ref": "#/$defs/MoneyData"
     },
+    "price_external_id": {
+      "default": "",
+      "title": "Price External Id",
+      "type": "string"
+    },
     "product_code": {
       "title": "Product Code",
       "type": "string"
@@ -91,10 +96,10 @@
     }
   },
   "required": [
-    "provider",
     "external_id",
     "customer_id",
     "user_ulid",
+    "provider",
     "product_code",
     "status",
     "price",

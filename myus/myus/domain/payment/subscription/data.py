@@ -11,6 +11,7 @@ class SubscriptionData:
     seller_id: str
     external_id: str
     product_code: str
+    price_id: int
     status: SubscriptionStatus
     price: MoneyData
     started_at: datetime

@@ -16,6 +16,7 @@ class TransactionDetail:
     receipt_number: str
     currency: Currency
     paid_at: datetime
+    price_ulid: str = ""
 
 
 @dataclass(frozen=True, slots=True)
