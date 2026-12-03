@@ -206,6 +206,29 @@ def get_subscription_price_data(provider: PaymentProvider, price_external_id: st
 
 
 @Result.shield_exception()
+def get_price_product_data(price_id: int) -> Result[ProductData | None, FatalError]:
+    if price_id == 0:
+        return Result.ok(None)
+
+    repo = injector.get(ProductInterface)
+    ids_ret = repo.get_ids(ProductFilterOption(price_ids=[price_id]), ProductSortOption(), ProductPageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(objs[0] if len(objs) > 0 else None)
+
+
+def product_code(product: ProductData) -> str:
+    return product.name if product.type == ProductType.PLAN else product.ulid
+
+
+@Result.shield_exception()
 def get_product_by_ulid_data(product_ulid: str) -> Result[ProductData | None, FatalError]:
     repo = injector.get(ProductInterface)
     ids_ret = repo.get_ids(ProductFilterOption(ulid=product_ulid), ProductSortOption(), ProductPageOption(limit=1))

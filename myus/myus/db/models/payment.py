@@ -87,20 +87,16 @@ class Subscription(models.Model):
     """Subscription"""
     id               = models.BigAutoField(primary_key=True)
     payment_customer = models.ForeignKey(PaymentCustomer, on_delete=models.PROTECT, related_name="subscriptions")
-    seller_id        = models.CharField(max_length=26, blank=True)
     external_id      = models.CharField(max_length=255)
-    product_code     = models.CharField(max_length=30)
     price            = models.ForeignKey("Price", on_delete=models.PROTECT, related_name="subscriptions", null=True, blank=True)
     status           = models.CharField(max_length=20, choices=SUBSCRIPTION_STATUS_CHOICES, default=SubscriptionStatus.INCOMPLETE)
-    price_currency   = models.CharField(max_length=3, choices=CURRENCY_CHOICES)
-    price_amount     = models.IntegerField()
     started_at       = models.DateTimeField()
     period_ends_at   = models.DateTimeField()
     canceled_at      = models.DateTimeField(default=DATETIME_MIN)
     last_event_at    = models.DateTimeField(default=DATETIME_MIN)
 
     def __str__(self):
-        return f"{self.payment_customer_id}:{self.product_code}:{self.status}"
+        return f"{self.payment_customer_id}:{self.external_id}:{self.status}"
 
     class Meta:
         db_table = "subscription"

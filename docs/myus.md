@@ -535,7 +535,7 @@ FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プラン�
 - **金額は `MoneyData` で包む**：`amount: int` を単独で関数の引数にしない
 - **`provider` は `PaymentEvent`・`PaymentCustomer`・`PaymentSeller`・`PaymentPayout`・`PriceExternal` だけが持つ**：サブスクリプション・取引は顧客からたどる
 - **決済会社の ID `external_id` は文字列として持つだけ**：ドメインの側で中身を解釈しない
-- **売り手は User**：別の `Merchant` テーブルは作らない。受け取り口座は `PaymentSeller` に、User と口座 ID の対応で持つ。MyUs のプランの課金は `seller_id=""` で表す
+- **売り手は User**：別の `Merchant` テーブルは作らない。受け取り口座は `PaymentSeller` に、User と口座 ID の対応で持つ。MyUs のプランは、商品のオーナー `Product.owner` が空の商品で表す
 
 #### 商品の責任の所在
 
@@ -697,8 +697,9 @@ flowchart TB
 #### Subscription
 - 継続課金の状態。顧客・決済会社のサブスクリプション ID・商品・今の値段 `price`・状態・期間を持つ
 - 今の値段 `price` は、決済会社の Price の ID `price_external_id` から `PriceExternal` をたどって決める。たどれない前の契約は、商品と契約を始めた日時から `get_subscription_price_data` で決める。集約は値段の ulid `price_ulid` を持ち、投影で `price` にする。`price_ulid` の無い前のイベントでも、投影のときに同じように引き直すので、`reproject` で空にならない
-- 料金プランとメンバーシップの両方を持つ。料金プランは `product_code` がプランの名前で、`seller_id` が空。メンバーシップは `product_code` がメンバーシップの `Product` の ulid で、`seller_id` がチャンネルの持ち主の ulid
-- 料金プランの処理は、`SubscriptionFilterOption` の `product_codes` にプランの名前を渡して、プランのサブスクリプションだけを読む。メンバーシップのサブスクリプションは `UserPlan` を変えない
+- 料金プランとメンバーシップの両方を持つ。何の契約かは、今の値段 `price` の商品の種類で分かる。売り手は商品のオーナーからたどる
+- 料金プランの処理は、`SubscriptionFilterOption` の `product_type` に `Plan` を渡して、プランのサブスクリプションだけを読む。メンバーシップは `Membership` を渡すか、`product_ids` にメンバーシップの商品を渡す。メンバーシップのサブスクリプションは `UserPlan` を変えない
+- 集約のイベントの `product_code` は、前のイベントを読むために残す。料金プランはプランの名前、メンバーシップは商品の ulid
 
 サブスクリプションのイベントの反映：
 
@@ -713,7 +714,7 @@ flowchart TB
 
 - 支払・購入・広告の支払・返金のイベントは、まず Transaction 集約に通す。集約は `myus/domain/payment/transaction/`、入口は `myus/usecase/payment/transaction/convert.py` の `save_captured_transaction_data`・`save_refunded_transaction_data`
 - イベントは確定 `Transaction.Captured.V1` と返金 `Transaction.Refunded.V1` の2つ。確定は最初の1回だけ、返金は確定のあとに1回だけ記録する。確定の前に返金が届いたらエラーにし、worker の再試行で確定を待つ
-- 確定のイベントには、決済会社の顧客の ID・ユーザーの ulid・サブスクリプションの ID・商品のコード・請求書番号・通貨・支払日時を入れる。サブスクリプションの支払では、そのときの `Subscription` の `product_code` を入れる
+- 確定のイベントには、決済会社の顧客の ID・ユーザーの ulid・サブスクリプションの ID・商品のコード・請求書番号・通貨・支払日時を入れる。サブスクリプションの支払では、そのときの `Subscription` の値段の商品から `product_code` を作り、値段の ulid `price_ulid` も入れる
 - `PaymentTransaction` は、集約の状態から Projector の `project_transaction_data` が同じトランザクションで作る。顧客・サブスクリプション・売り手の ID はここで引く。`last_event_at` には集約が最後に受け入れた日時を入れ、比べない
 - 支払の失敗の webhook は、取引を変えないのでイベントにしない。ログだけ残す
 - 集約の ID は決済会社の PaymentIntent の ID から `stripe:pi_xxx` の形で決める

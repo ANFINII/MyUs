@@ -19,12 +19,11 @@ from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import CommandError, ConflictError, FatalError, FindError, HistoryCorruptedError, HistoryError, NotFoundError, Result, ValidationError
 from myus.utils.enum.es import ProjectorName
-from myus.utils.enum.payment import CancelError, PaymentProvider, SubscriptionStatus
+from myus.utils.enum.payment import CancelError, PaymentProvider, ProductType, SubscriptionStatus
 from myus.utils.enum.user import PlanName
 from myus.utils.functions.transaction import atomic_result
 from ..common import get_payment_repository, save_payment_customer_data
 from ..product.convert import get_price_data, get_subscription_price_data
-from ..seller.convert import get_seller_ulid_data
 from ...es.convert import handle_command
 from ...user.convert import save_user_data
 from ...user.core import get_user_data
@@ -33,7 +32,7 @@ from ...user.core import get_user_data
 @Result.shield_exception()
 def get_active_subscription_data(user_id: int) -> Result[SubscriptionData | None, FatalError]:
     repo = injector.get(SubscriptionInterface)
-    ids_ret = repo.get_ids(SubscriptionFilterOption(customer_user_id=user_id, product_codes=list(PLAN_MAP)), SubscriptionSortOption(is_asc=False), SubscriptionPageOption())
+    ids_ret = repo.get_ids(SubscriptionFilterOption(customer_user_id=user_id, product_type=ProductType.PLAN), SubscriptionSortOption(is_asc=False), SubscriptionPageOption())
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -339,11 +338,6 @@ def save_subscription_data(state: SubscriptionState) -> Result[None, FatalError]
         return Result.err(customer_ret.err_value)
 
     customer_id = customer_ret.ok_value
-    seller_ulid_ret = get_seller_ulid_data(detail.product_code)
-    if seller_ulid_ret.is_err:
-        return Result.err(seller_ulid_ret.err_value)
-
-    seller_ulid = seller_ulid_ret.ok_value
     price_ret = get_price_data(detail.price_ulid) if detail.price_ulid != "" else get_subscription_price_data(detail.provider, "", detail.product_code, detail.started_at)
     if price_ret.is_err:
         return Result.err(price_ret.err_value)
@@ -353,12 +347,9 @@ def save_subscription_data(state: SubscriptionState) -> Result[None, FatalError]
     obj = SubscriptionData(
         id=ids[0] if len(ids) > 0 else 0,
         payment_customer_id=customer_id,
-        seller_id=seller_ulid,
         external_id=detail.external_id,
-        product_code=detail.product_code,
         price_id=price.id if price is not None else 0,
         status=status,
-        price=detail.price,
         started_at=detail.started_at,
         period_ends_at=detail.period_ends_at,
         canceled_at=detail.canceled_at,
@@ -391,7 +382,7 @@ def save_user_plan_data(user: UserAllData, state: SubscriptionState) -> Result[N
             )
         case EndedSubscription():
             repo = injector.get(SubscriptionInterface)
-            ids_ret = repo.get_ids(SubscriptionFilterOption(customer_user_id=user.user.id, product_codes=list(PLAN_MAP)), SubscriptionSortOption(), SubscriptionPageOption())
+            ids_ret = repo.get_ids(SubscriptionFilterOption(customer_user_id=user.user.id, product_type=ProductType.PLAN), SubscriptionSortOption(), SubscriptionPageOption())
             if ids_ret.is_err:
                 return Result.err(ids_ret.err_value)
 

@@ -28,6 +28,8 @@ class ProductRepository(ProductInterface):
             q_list.append(Q(type=filter.type))
         if filter.name != "":
             q_list.append(Q(name=filter.name))
+        if len(filter.price_ids) > 0:
+            q_list.append(Q(prices__id__in=filter.price_ids))
         if filter.object_type is not None:
             q_list.append(Q(**{f"items__{item_field(filter.object_type)}_id__in": filter.object_ids}))
 

@@ -23,7 +23,7 @@ from myus.utils.functions.payment import included_tax
 from ..common import TAX_RATE
 from ..ledger.convert import save_recorded_ledger_data, save_linked_ledger_data, save_ledger_projection_data, delete_ledger_projection_data
 from ..payout.convert import save_provider_payout_data, save_payout_projection_data, delete_payout_projection_data
-from ..product.convert import get_purchase_expires_at_data, get_purchase_price_data
+from ..product.convert import get_price_product_data, get_purchase_expires_at_data, get_purchase_price_data, product_code
 from ..subscription.convert import save_provider_subscription_data, save_subscription_projection_data, delete_subscription_projection_data
 from ..transaction.convert import save_captured_transaction_data, save_refunded_transaction_data, save_transaction_projection_data, delete_transaction_projection_data
 from ...user.core import get_user_data
@@ -100,7 +100,7 @@ def apply_payment_event(event: PaymentEventData) -> Result[None, CommandError]:
 
 @Result.shield_exception()
 def save_payment_data(event: PaymentEventData, paid: PaymentPaidContentData) -> Result[None, CommandError]:
-    product_code = ""
+    code = ""
     price_ulid = ""
     if len(paid.subscription_external_id) > 0:
         subscription_repo = injector.get(SubscriptionInterface)
@@ -118,7 +118,12 @@ def save_payment_data(event: PaymentEventData, paid: PaymentPaidContentData) -> 
             return Result.err(subscriptions_ret.err_value)
 
         subscriptions = subscriptions_ret.ok_value
-        product_code = subscriptions[0].product_code
+        product_ret = get_price_product_data(subscriptions[0].price_id)
+        if product_ret.is_err:
+            return Result.err(product_ret.err_value)
+
+        product = product_ret.ok_value
+        code = product_code(product) if product is not None else ""
         price_repo = injector.get(PriceInterface)
         prices_ret = price_repo.bulk_get([subscriptions[0].price_id] if subscriptions[0].price_id != 0 else [])
         if prices_ret.is_err:
@@ -133,7 +138,7 @@ def save_payment_data(event: PaymentEventData, paid: PaymentPaidContentData) -> 
         user_ulid=paid.user_ulid,
         subscription_external_id=paid.subscription_external_id,
         provider=event.provider,
-        product_code=product_code,
+        product_code=code,
         receipt_number=paid.receipt_number,
         currency=paid.balance.currency,
         paid_at=paid.balance.occurred_at,

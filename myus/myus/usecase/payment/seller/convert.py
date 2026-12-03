@@ -64,34 +64,6 @@ def save_payment_seller_data(data: PaymentSellerData) -> Result[None, FatalError
 
 
 @Result.shield_exception()
-def get_seller_ulid_data(product_code: str) -> Result[str, FatalError]:
-    if product_code in PLAN_MAP:
-        return Result.ok("")
-
-    repo = injector.get(ProductInterface)
-    ids_ret = repo.get_ids(ProductFilterOption(ulid=product_code), ProductSortOption(), ProductPageOption(limit=1))
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    ids = ids_ret.ok_value
-    products_ret = repo.bulk_get(ids)
-    if products_ret.is_err:
-        return Result.err(products_ret.err_value)
-
-    products = products_ret.ok_value
-    if len(products) == 0:
-        log.error("not found", product_code=product_code)
-        return Result.err(FatalError("Membership product not found"))
-
-    user_ret = get_user_data(user_id=products[0].owner_id)
-    if user_ret.is_err:
-        return Result.err(user_ret.err_value)
-
-    user = user_ret.ok_value
-    return Result.ok(user.user.ulid if user is not None else "")
-
-
-@Result.shield_exception()
 def get_product_seller_id_data(product_code: str) -> Result[int, FatalError]:
     if product_code in PLAN_MAP:
         return Result.ok(0)

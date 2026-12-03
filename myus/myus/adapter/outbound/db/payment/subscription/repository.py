@@ -8,7 +8,7 @@ from ._convert import convert_data, marshal_data
 from ...common import get_save_new_ids, page_queryset, sort_ids
 
 
-SUBSCRIPTION_FIELDS = ["payment_customer_id", "seller_id", "external_id", "product_code", "price_id", "price_amount", "price_currency", "status", "started_at", "period_ends_at", "canceled_at", "last_event_at"]
+SUBSCRIPTION_FIELDS = ["payment_customer_id", "external_id", "price_id", "status", "started_at", "period_ends_at", "canceled_at", "last_event_at"]
 
 
 class SubscriptionRepository(SubscriptionInterface):
@@ -21,8 +21,10 @@ class SubscriptionRepository(SubscriptionInterface):
             q_list.append(Q(payment_customer__provider=filter.provider))
         if len(filter.external_id) > 0:
             q_list.append(Q(external_id=filter.external_id))
-        if len(filter.product_codes) > 0:
-            q_list.append(Q(product_code__in=filter.product_codes))
+        if filter.product_type is not None:
+            q_list.append(Q(price__product__type=filter.product_type))
+        if len(filter.product_ids) > 0:
+            q_list.append(Q(price__product_id__in=filter.product_ids))
 
         field_name = sort.sort_type.name.lower()
         order_by_key = field_name if sort.is_asc else f"-{field_name}"

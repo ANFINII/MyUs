@@ -51,7 +51,7 @@ def get_membership(user_id: int | None, channel_ulid: str) -> Result[PaymentMemb
     if user_id is None:
         return Result.ok(PaymentMembershipDTO(price=MoneyData(amount=product.price.amount, currency=product.price.currency), is_closed=is_closed, is_member=False, is_canceled=False, period_ends_at=None))
 
-    subscription_ret = get_membership_subscription_data(user_id, product.ulid)
+    subscription_ret = get_membership_subscription_data(user_id, product.id)
     if subscription_ret.is_err:
         return Result.err(subscription_ret.err_value)
 
@@ -137,7 +137,7 @@ def delete_membership(user_id: int, channel_ulid: str) -> Result[None, WriteErro
         return Result.err(NotFoundError("error.membershipNotFound"))
 
     repo = injector.get(SubscriptionInterface)
-    ids_ret = repo.get_ids(SubscriptionFilterOption(product_codes=[product.ulid]), SubscriptionSortOption(), SubscriptionPageOption(limit=1))
+    ids_ret = repo.get_ids(SubscriptionFilterOption(product_ids=[product.id]), SubscriptionSortOption(), SubscriptionPageOption(limit=1))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -193,7 +193,7 @@ def create_membership_checkout(user_id: int, channel_ulid: str, locale: Locale) 
         log.info("owner plan not membership", channel_ulid=channel_ulid)
         return Result.err(ValidationError("error.membershipClosed"))
 
-    subscription_ret = get_membership_subscription_data(user_id, product.ulid)
+    subscription_ret = get_membership_subscription_data(user_id, product.id)
     if subscription_ret.is_err:
         return Result.err(subscription_ret.err_value)
 
@@ -260,7 +260,7 @@ def cancel_membership(user_id: int, channel_ulid: str) -> Result[CancelResult, F
     if product is None:
         return Result.err(NotFoundError("error.membershipNotFound"))
 
-    subscription_ret = get_membership_subscription_data(user_id, product.ulid)
+    subscription_ret = get_membership_subscription_data(user_id, product.id)
     if subscription_ret.is_err:
         return Result.err(subscription_ret.err_value)
 

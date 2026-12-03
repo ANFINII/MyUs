@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from myus.domain.channel.data import ChannelData
 from myus.domain.media.chat.data import ChatData
-from myus.domain.payment.plan import PLAN_MAP, get_plan
+from myus.domain.payment.plan import get_plan
 from myus.domain.payment.provider.data import CancelResult
 from myus.domain.payment.subscription.data import SubscriptionData
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
@@ -15,9 +15,9 @@ from ...user.core import get_user_data
 
 
 @Result.shield_exception()
-def get_membership_subscription_data(user_id: int, product_code: str) -> Result[SubscriptionData | None, FatalError]:
+def get_membership_subscription_data(user_id: int, product_id: int) -> Result[SubscriptionData | None, FatalError]:
     repo = injector.get(SubscriptionInterface)
-    ids_ret = repo.get_ids(SubscriptionFilterOption(customer_user_id=user_id, product_codes=[product_code]), SubscriptionSortOption(is_asc=False), SubscriptionPageOption())
+    ids_ret = repo.get_ids(SubscriptionFilterOption(customer_user_id=user_id, product_ids=[product_id]), SubscriptionSortOption(is_asc=False), SubscriptionPageOption())
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -34,7 +34,7 @@ def get_membership_subscription_data(user_id: int, product_code: str) -> Result[
 @Result.shield_exception()
 def cancel_memberships_data(user_id: int) -> Result[list[CancelResult], FindError]:
     repo = injector.get(SubscriptionInterface)
-    ids_ret = repo.get_ids(SubscriptionFilterOption(customer_user_id=user_id), SubscriptionSortOption(), SubscriptionPageOption())
+    ids_ret = repo.get_ids(SubscriptionFilterOption(customer_user_id=user_id, product_type=ProductType.MEMBERSHIP), SubscriptionSortOption(), SubscriptionPageOption())
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -45,7 +45,7 @@ def cancel_memberships_data(user_id: int) -> Result[list[CancelResult], FindErro
 
     subscriptions = subscriptions_ret.ok_value
     not_canceled_at = datetime.min.replace(tzinfo=timezone.utc)
-    memberships = [s for s in subscriptions if s.product_code not in PLAN_MAP and s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE) and s.canceled_at == not_canceled_at]
+    memberships = [s for s in subscriptions if s.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE) and s.canceled_at == not_canceled_at]
 
     cancellations: list[CancelResult] = []
     for subscription in memberships:
@@ -75,7 +75,7 @@ def get_channel_member_data(channel: ChannelData, user_id: int | None) -> Result
     if product is None:
         return Result.ok(False)
 
-    subscription_ret = get_membership_subscription_data(user_id, product.ulid)
+    subscription_ret = get_membership_subscription_data(user_id, product.id)
     if subscription_ret.is_err:
         return Result.err(subscription_ret.err_value)
 
