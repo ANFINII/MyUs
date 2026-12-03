@@ -226,35 +226,31 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
   - シアターモード。サイドバーを残したまま、動画を画面の高さいっぱいに広げる
 - 続きから再生：見た位置を5秒ごとと一時停止のときにブラウザに保存し、次に開いたときに知らせを出す。10秒より前と、終わりの10秒は保存しない。最後まで見たら消す。保存は動画50本まで。保存する関数は `utils/functions/media/video.ts` にある
 - ピクチャーインピクチャーで続ける：再生中に詳細から別のページに移ると、同じ位置からピクチャーインピクチャーで再生を続ける。詳細のプレーヤーが消えるときに URL と位置を `VideoPipProvider` に渡し、レイアウトの `widgets/VideoPip` が見えない `<video>` で鳴らす。止めてから移ったとき・動画の詳細に移ったときは出さない。閉じたら終わり、タブに戻すとその動画の詳細に移る。どちらも見た位置を保存するので、詳細で続きから再生できる。ブラウザが許さないときは出さずに終える
-
 - アップロード
   - 動画のファイルは API を通さず、ブラウザから保存先に分けて直接上げる。API の CloudFront の待ち時間と、1回で S3 に送れる 5GB の上限を超えるため
   - 本番は S3 のマルチパートのアップロード。開発は、DEBUG のときだけの `upload_part` が `MEDIA_ROOT/.multipart/` に部分を受け取り、作成と編集のときにつなげる
   - 処理は `utils/functions/file.py` の `start_multipart_upload` などで、`S3Storage` かどうかで分ける
   - 途中でやめた分割は、S3 の設定で7日で消える
-
-1. `POST /media/video/upload`：持ち主・拡張子と、大きさがプランの上限を超えないかを確かめ、分割のアップロードを始める。保存先と ID を署名した札 `token`・1つの大きさ・数を返す
-2. `POST /media/video/upload/part`：番号ごとに、1時間だけ使える PUT の URL を返す。EC2 のロールの鍵が数時間で切れるので、FE は送る直前に10個ずつ取る
-3. FE の `useVideoUpload` が 100MB ずつ3つ並べて PUT する。送った量をボタンに出す
-4. 作成と編集の API には、ファイルの代わりに札を `video_upload` で渡す。ほかの確かめのあと、札の持ち主を確かめ、保存先に届いた部分を調べてつなげ、本当の大きさと ffprobe で中身を確かめる。だめなら消して `error.fileTooLarge`・`error.fileTypeInvalid`
-
+  - 手順
+    1. `POST /media/video/upload`：持ち主・拡張子と、大きさがプランの上限を超えないかを確かめ、分割のアップロードを始める。保存先と ID を署名した札 `token`・1つの大きさ・数を返す
+    2. `POST /media/video/upload/part`：番号ごとに、1時間だけ使える PUT の URL を返す。EC2 のロールの鍵が数時間で切れるので、FE は送る直前に10個ずつ取る
+    3. FE の `useVideoUpload` が 100MB ずつ3つ並べて PUT する。送った量をボタンに出す
+    4. 作成と編集の API には、ファイルの代わりに札を `video_upload` で渡す。ほかの確かめのあと、札の持ち主を確かめ、保存先に届いた部分を調べてつなげ、本当の大きさと ffprobe で中身を確かめる。だめなら消して `error.fileTooLarge`・`error.fileTypeInvalid`
 - 変換
   - 動画は変換前の `Encoding` のまま保存し、worker の `encode_videos` が古い順に ffmpeg で HLS に変換する。docker-compose では `myus_encoder` で動かす
   - 処理は `utils/functions/convert/video_encoding.py` の `convert_video_first`・`convert_video_rest`
   - 1つの画質の変換の時間切れは、動画の長さの10倍で、短くても10分
   - 変換は次の2段に分ける
-
-1. 先に 480p だけを HLS に変換し、そのプレイリスト `{名前}_480p.m3u8` を `video` に入れて `Upgrading` にする
-   - 元の動画が 480p より小さいときは、一番低い画質を使う
-   - 一覧のプレビューの `{名前}_convert.mp4` は、この HLS をエンコードし直さずに MP4 にまとめて作る
-   - 続けて3回失敗したら壊れたファイルとみなして `Failed` にし、それ以上は試さない
-2. `Encoding` の動画が無いときに、`upgrade_videos` が `Upgrading` の動画を古い順に処理する。待っている動画の 480p を先に全部作るため
-   - 元の動画は、`video` と同じ名前で始まり `_` の付かないファイルを `original_video_path` で探す
-   - 残りの画質を変換し、全部の画質をまとめた `{名前}_master.m3u8` と場面の画像を上げて、`video` をマスタープレイリストに替えて `Done` にする。替えたら、元の動画を保存先から消す
-   - 失敗したときは 480p のまま `Done` にし、元の動画は残す
-   - 元の動画を1回だけデコードして `split` で分け、残りの画質と場面の画像を1回の ffmpeg で作る。画質ごとに別々に変換するより、CPU の時間が約4割少ない
-   - GPU を使うときだけは、画質ごとに変換し、場面の画像は `create_scene_file` で作る
-
+    1. 先に 480p だけを HLS に変換し、そのプレイリスト `{名前}_480p.m3u8` を `video` に入れて `Upgrading` にする
+       - 元の動画が 480p より小さいときは、一番低い画質を使う
+       - 一覧のプレビューの `{名前}_convert.mp4` は、この HLS をエンコードし直さずに MP4 にまとめて作る
+       - 続けて3回失敗したら壊れたファイルとみなして `Failed` にし、それ以上は試さない
+    2. `Encoding` の動画が無いときに、`upgrade_videos` が `Upgrading` の動画を古い順に処理する。待っている動画の 480p を先に全部作るため
+       - 元の動画は、`video` と同じ名前で始まり `_` の付かないファイルを `original_video_path` で探す
+       - 残りの画質を変換し、全部の画質をまとめた `{名前}_master.m3u8` と場面の画像を上げて、`video` をマスタープレイリストに替えて `Done` にする。替えたら、元の動画を保存先から消す
+       - 失敗したときは 480p のまま `Done` にし、元の動画は残す
+       - 元の動画を1回だけデコードして `split` で分け、残りの画質と場面の画像を1回の ffmpeg で作る。画質ごとに別々に変換するより、CPU の時間が約4割少ない
+       - GPU を使うときだけは、画質ごとに変換し、場面の画像は `create_scene_file` で作る
 - 変換の状態の出し方
   - 公開の一覧・詳細には `Upgrading` と `Done` の動画を出す
   - 管理画面の一覧では、`Upgrading` を「完了（高画質を変換中）」と出す
@@ -269,7 +265,10 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 #### Audio（オーディオ）
 - オーディオファイル。編集画面で差し替えられ、差し替えたときは楽曲の大きさも測り直す
 - 変換の状態 `encode_status`。`Encoding`・`Done`・`Failed`・`LowBitRate`
-- オーディオは変換前の `Encoding` のまま保存し、動画と同じ worker の `encode_videos` が古い順に処理する。ffprobe で音声の形式とビットレートを読み、MP3 への変換と音の大きさの測定をして `Done` にする。処理は `utils/functions/convert/audio_converter.py`。続けて3回失敗したら `Failed` にする。公開の一覧・詳細には `Done` のオーディオだけを出し、`Failed` のオーディオは管理画面の一覧に「変換に失敗しました」と出す。編集でファイルを差し替えると `Encoding` に戻る
+- 変換：変換前の `Encoding` のまま保存し、動画と同じ worker の `encode_videos` が古い順に処理する。処理は `utils/functions/convert/audio_converter.py`
+  - ffprobe で音声の形式とビットレートを読み、MP3 への変換と音の大きさの測定をして `Done` にする
+  - 続けて3回失敗したら `Failed` にする。編集でファイルを差し替えると `Encoding` に戻る
+  - 公開の一覧・詳細には `Done` のオーディオだけを出す。`Failed` のオーディオは管理画面の一覧に「変換に失敗しました」と出す
   - MP3 は変換せずにそのまま使う。変換し直すと音が悪くなるため
   - MP3 以外は、WAV・FLAC・AAC・Ogg などどれも、320kbps の MP3 に変換する。`Done` に保存できたら元のファイルは消す。`Failed` のときは、動画と同じく元のファイルを残す
   - WAV・AIFF の `pcm_*`・FLAC のように音を削らない形式を除き、ビットレートが 192kbps より低いものは、リトライせずに `LowBitRate` にし、管理画面の一覧に上げ直すよう出す。元のファイルは `Failed` と同じく残す。測った値は作ったときの値より少し低く出るので、180kbps を境にしている
@@ -281,14 +280,12 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 - 歌詞テキスト。行の頭に LRC の書き方の時刻 `[mm:ss.xx]` があれば、詳細画面で再生に合わせて今の行を光らせて自動でスクロールし、行を押すとそこから再生する。時刻が無ければそのまま出す。`widgets/Lyric`・`utils/functions/media/audio.ts`
 - 時刻は、オーディオの作成・編集画面の「歌詞の時刻を付ける」のモーダル `pages/manage/audio/LyricEditor` で、楽曲を再生しながら行ごとに記録できる。歌詞と時刻もその場で直せ、±0.1 秒の調整・同期の見え方の確認ができる。「反映する」で歌詞の欄に戻し、フォームの保存で保存する。作成画面では選んだオーディオファイルをそのまま再生する
 - ハイレゾ音源の販売。再生用のオーディオとは別に、販売用の FLAC を編集画面で上げると、その楽曲が有料の販売データ `Hires` になる
-  - 売れる人の条件と通貨の決め方は「Product」の節
   - 音質は 24bit で、サンプリングレートは 48kHz〜192kHz。アップロードのときに ffprobe で読んで保存し、決まりは `domain/media/audio/validation.py` の `validate_hires` が保存の前に確かめる
   - ハイレゾ音源はオーディオの集約の中に置く。`AudioData.hires: HiresData | None`。オーディオの Repository が一緒に取り、`bulk_save` でハイレゾ音源の作成・更新・削除まで行う。`hires` を `None` にして保存すると、ハイレゾ音源の行も消える
-  - 値段は 300〜5,000。ドルは 3.00〜50.00。値段は `Product` に持つ
   - 長さが1時間以上のハイレゾ音源を投稿できるのは `Plan.is_long_hires` が真のプランだけ。アップロードのときに ffprobe で長さを読み、`HIRES_LONG_SECONDS` 以上でプランが足りなければ `error.hiresLongPlanRequired` にする。長さは保存しないので、プランを下げても、上げてあるハイレゾ音源はそのまま売れる
-  - 購入した人がいるときは、ハイレゾ音源を外すことも、楽曲を削除することもできない。`error.saleStopPurchased`・`error.deletePurchased`。販売を止めることはできる
+  - 購入した人がいるときに外せないのは、ハイレゾ音源と楽曲。「Product」の共通の決まり
   - ファイルは変換せずに、公開しない置き場 `STORAGES["private"]` に置く。開発は `myus/private`、本番は別の S3 のバケット
-  - 詳細 `GET /media/audio/{ulid}` は、`hires`・`product`・`is_purchased` を返す。`hires` はサンプリングレートとビット深度で、売っていなければ null。`product` は `ulid`・`price`。ファイルの場所は返さない
+  - 詳細 `GET /media/audio/{ulid}` は、`hires` にサンプリングレートとビット深度を返し、売っていなければ null。ファイルの場所は返さない
   - ダウンロード `GET /media/audio/{ulid}/hires`・`get_hires_url`：投稿者と購入した人にだけ、5分 `PRIVATE_URL_EXPIRE` だけ使える URL を返す。購入していなければ `error.hiresNotPurchased`
   - 編集画面の「ハイレゾ音源の販売」`pages/manage/audio/HiresSale`：FLAC の先頭の STREAMINFO を読んで、24bit・48kHz〜192kHz かと値段の範囲を確かめてから送る。`utils/functions/media/audio.ts` の `flacHires`・`hiresError`。この送信だけタイムアウトを30分 `LARGE_UPLOAD_TIMEOUT_MS` にする。販売中は切り替えを入れたまま固定し、止めるのは「販売をやめる」のボタンにする。プランが足りないときや口座が無いときは切り替えを押せなくし、案内 `widgets/PlanHint` を出す
   - 詳細画面：投稿者と購入した人には「ダウンロード」、ほかの人には購入の枠 `widgets/Paywall` を出す。ブログの有料部分と同じ部品
@@ -300,11 +297,8 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 - プロモーションを含むか `is_promotion`。投稿者が作成と編集の画面で決め、真なら詳細画面に「この記事はプロモーションを含みます」と出し、一覧のカードに PR の印を付ける
 - 詳細画面に見出しの目次 `widgets/Toc` を出す。見出しにはリンクをコピーするボタン、コードの枠にはコピーのボタンを付ける
 - 有料部分 `paid_text` と値段。有料部分があれば `Product` を作り、値段はそこに持つ。有料部分を空にすると `Product` を消す
-  - 売れる人の条件と通貨の決め方は「Product」の節。有料部分か値段を変えるときだけ確かめるので、プランを下げても、付けてある有料部分はそのまま売れ、ほかの項目の編集もできる
-  - 値段は 300〜50,000。ドルはセントで同じ数。値段の範囲は `domain/payment/product/validation.py` が確かめる。有料部分と値段の組み合わせの誤りは FE で出す
-  - 5,000 を超える値段を付けられるのは `Plan.is_high_price` が真のプランだけで、足りなければ `error.highPricePlanRequired` にする。境の値は `standard_price_max`。値段を変えるときだけ確かめるので、プランを下げても、付けてある値段のまま売れる
-  - 購入した人がいるときは、有料部分を空にして無料にすることも、記事を削除することもできない。`error.saleStopPurchased`・`error.deletePurchased`。販売を止めることはできる
-  - 詳細 `GET /media/blog/{ulid}` は、投稿者本人と買った人にだけ `paid_text` を返す。ほかの人には空にして、`product` と `is_purchased` を返す。`product` は `ulid`・`price` で、売っていなければ null。一覧には有料部分を入れない
+  - 有料部分か値段を変えるときだけ、プランと口座を確かめる。有料部分と値段の組み合わせの誤りは FE で出す
+  - 詳細 `GET /media/blog/{ulid}` は、投稿者本人と買った人にだけ `paid_text` を返し、ほかの人には空にする。一覧には有料部分を入れない
   - 買う：`POST /payment/product/checkout` に `product.ulid` を送る。「Product」の節
 
 #### Comic（漫画）
@@ -313,8 +307,7 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 - ページ順序制御
 - 作成・編集画面のページのエディタ `widgets/ImageListEditor` で、ページを足す・外す・並べ替える。画像と同じ部品。編集では `PUT /media/comic/{ulid}` に、残すページの保存先のパスと新しいページの目印の空の文字を並べた `pages` と、新しいページのファイル `new_pages` を送る。外したページの行は消し、残すページの行は消さずに並びだけ変える。行を作り直すと、django_cleanup が残すページのファイルまで消すため
 - 販売するときは、投稿者が決めたページ数までを試し読みにし、その先は購入した人と投稿者だけに URL を返す
-  - 売れる人の条件と通貨の決め方は「Product」の節。値段は作成のあと、編集画面で付ける
-  - 値段は 300〜5,000。ドルは 3.00〜50.00。範囲の外は `error.comicPriceRange`
+  - 値段は作成のあと、編集画面で付ける。範囲の外は `error.comicPriceRange`
 - 表紙を除く全部のページは、配信しない保存先 `STORAGES["comic"]` に置く。開発は `myus/private` の `comics/`、本番は別の S3 のバケット `COMIC_BUCKET_NAME`。表紙は一覧に出すので公開の保存先のまま
   - ページの URL は `create_comic_page_url` で作る、1時間 `COMIC_URL_EXPIRE` だけ使える署名付き URL。URL が外に出ても、期限が過ぎれば見られない
   - 署名付き URL は取るたびに変わるので、管理画面の取得はページを `path`・`url` の組で返し、編集では `path` で残すページを送る。一覧ではページを返さない
@@ -330,12 +323,10 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 - 作成・編集画面では、漫画のページと同じ部品 `widgets/ImageListEditor` で5枚まで足す・外す・並べ替える。編集では `PUT /media/picture/{ulid}` に、残す画像の保存先のパスと新しい画像の目印の空の文字を並べた `images` と、新しい画像のファイル `new_images` を送る。残す画像の行は消さずに並びだけ変える。管理画面の一覧では画像を返さない。画像をまとめて送るので、作成と編集の送信だけタイムアウトを30分 `LARGE_UPLOAD_TIMEOUT_MS` にする
 - 詳細画面では、漫画と同じ `widgets/ImageViewer` で1枚ずつ切りかえる。選んだ画像の幅・高さ・形式を右に寄せて出す。画像の上では右クリックのメニューとドラッグを止める
 - 原寸の販売。値段を付けると `Product` を作り、買った人は投稿の全部の画像をダウンロードできる。保存しているのは上げた画像そのものなので、見せる画像とダウンロードする画像は同じファイル。見るのは誰でも全部できる
-  - 売れる人の条件と通貨の決め方は「Product」の節。値段は作成のあと、編集画面で付ける
-  - 値段は 300〜50,000。ドルは 3.00〜500.00。範囲の外は `error.picturePriceRange`。5,000 を超える値段を付けられるのは `Plan.is_high_price` が真のプランだけで、足りなければ `error.highPricePlanRequired`。値段を変えるときだけ確かめる
+  - 値段は作成のあと、編集画面で付ける。範囲の外は `error.picturePriceRange`
   - 買った人が商用で使ってよいかを、投稿者が `is_commercial` で決める。著作権の扱いは投稿者に任せる
   - 販売の入力は漫画と同じ `widgets/SaleInput` に、商用の可否の切り替えを入れる
-  - 購入した人がいるときは、販売をやめることも、投稿を削除することもできない
-  - 詳細 `GET /media/picture/{ulid}` は、`images`・`is_commercial`・`product`・`is_purchased` を返す
+  - 詳細 `GET /media/picture/{ulid}` は、`images`・`is_commercial` も返す
   - ダウンロード `GET /media/picture/{ulid}/url`・`get_picture_url`：投稿者と購入した人にだけ、全部の画像の1時間だけ使える、ダウンロードとして渡す URL を返す。販売していなければ `error.pictureNotForSale`、購入していなければ `error.pictureNotPurchased`
   - URL には、タブで開かずに保存されるよう、ダウンロードとして渡す指定 `response-content-disposition` を付ける。ハイレゾ音源の URL も同じ関数 `create_download_url` で作る
   - 詳細画面では、投稿者と購入した人には「ダウンロード」、ほかの人には購入の枠 `widgets/Paywall` を出す。どちらにも枚数と商用の可否を出す。ダウンロードは全部の画像を、少しずつ間を空けて続けて落とす
@@ -346,16 +337,15 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 - スレッド数、参加者数カウント
 - 通知音。開いているチャットに、ほかの人のメッセージが届いたときに鳴らす。チャットの上の欄で、鳴らさない・すべてのメッセージ・メンションのときだけ `ChatSound` から選ぶ
 - 有料チャット。チャットへの参加を有料コンテンツとして売る。値段を付けると `Product` を作り、行があれば有料。チャットに有料の印のカラムは持たない
-  - 売れる人の条件と通貨の決め方は「Product」の節。値段は作成のあと、編集画面で付ける
-  - 値段は 500〜50,000。ドルは 5.00〜500.00。範囲の外は `error.chatPriceRange`。10,000 を超える値段を付けられるのは `Plan.is_high_price` が真のプランだけで、足りなければ `error.highPricePlanRequired`
+  - 値段は作成のあと、編集画面で付ける。範囲の外は `error.chatPriceRange`
   - 販売の締め切り `sale_ends_on` は投稿者が決める。期限 `ends_on` があるときは必須で `error.salePeriodRequired`、期限より前の日にする。期限より前かは `domain/media/chat/validation.py` が確かめる。締め切りを過ぎると買えない `error.saleClosed`
   - 買った人は、期限まで参加できる。期限が無ければ、買ってから30日。参加できる期限が切れたら買い直せる。参加できる期限は `Purchase.expires_at` に持つ
   - 参加できるのは、期限内の購入がある人と投稿者だけ。判定は `get_chat_joinable_data`。読む・書き込む・WebSocket でつなぐのすべてで確かめる
-    - 詳細 `GET /media/chat/{ulid}` は、`product`・`is_purchased`・`sale_ends_on` と、買った人には参加できる期限 `expires_at` を返す。参加できる期限はチャットの詳細の欄に出す。参加できない人には、題名・説明など外側だけ返し、`messages` を空にする
+    - 詳細 `GET /media/chat/{ulid}` は、`sale_ends_on` と、買った人には参加できる期限 `expires_at` も返す。参加できる期限はチャットの詳細の欄に出す。参加できない人には、題名・説明など外側だけ返し、`messages` を空にする
     - スレッドの返信 `GET /media/interaction/message/{message_ulid}`・メッセージの作成・編集は、参加できない人には `error.chatNotPurchased` を返す。自分のメッセージの削除は、参加できる期限が切れてもできる
     - WebSocket は、Cookie の `access_token` でユーザーを確かめ、参加できない人の接続を閉じる
   - 詳細画面では、参加できない人にはメッセージの欄の代わりに購入の枠 `widgets/Paywall` を出し、WebSocket につながない。販売の締め切りがあれば枠に出す。締め切りを過ぎたら、購入のボタンの代わりに「販売は終わりました」と出す。締め切りの日は、日付だけを今日の日付と比べる
-  - 購入した人がいるときは、無料にすることも、販売の締め切りを早めることも、チャットを削除することもできない。販売を止めることはできる。`error.saleStopPurchased`・`error.salePeriodShortened`・`error.deletePurchased`
+  - 購入した人がいるときは、販売の締め切りを早めることもできない `error.salePeriodShortened`
   - 購入した人がいるときは、期限は延ばすことしかできない。早める・外す・期限の無いチャットに付けるのは `error.periodShortened`
   - 期限を延ばすと、前の期限を参加できる期限にしている購入の `expires_at` を、新しい期限まで延ばす。チャットの保存と同じトランザクションで行う `extend_chat_purchase_data`。延びた人には、投稿者から通知 `Extend` を送る。通知設定はチャットの通知 `is_chat` に従う
   - 参加できる期限が3日以内に切れる人には、投稿者から通知 `Expire` を送る。`notify_chat_expiring` が1日2回探す。同じチャットをもっと先の期限で買い直した人には送らず、3日以内に同じ通知を送っていれば送り直さない。通知設定はチャットの通知 `is_chat` に従う
@@ -492,7 +482,6 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
   - メディアで絞ると、閲覧・いいね・コメントと作品ごとの閲覧数が絞られる。登録とフォローは絞らない
   - 売上は口座を登録した人にだけ返す。帳簿の `Transfer`・`TransferReversal` を日ごとに足す。帳簿の金額は円なので通貨は円
 - 1つの作品は `GET /analytics/{media_type}/{ulid}?period=28`・`get_media_analytics`。持ち主の作品だけ返し、ほかの人の作品は `error.forbidden` で断る。閲覧・いいね・コメントの推移と、どこから来たか、区間ごとに通った回数 `retention`、作品の閲覧数・いいねの合計を返す。`retention` は期間の行を `get_ids` → `bulk_get` で読んで足す。1つの作品の行は1年でも約 7,300 行なので、DB で足すメソッドは足さない。売上は、取引が作品につながっていないので返さない
-  - 作品を引く処理は `usecase/media/common.py` を使い、そちらが数を足すのに `usecase/analytics/convert.py` を使うので、import が循環しないよう `usecase/analytics/core.py` に置いた
 
 #### Advertise
 - 広告コンテンツ管理
@@ -676,6 +665,14 @@ flowchart TB
 - 買う `POST /payment/product/checkout`・`create_product_checkout`：`Product` があり、売る物が公開中で、自分が売る物でなく、チャットなら販売の締め切りを過ぎておらず、今使える購入が無く、売る人の口座が使えるときだけ決済の画面を作る。Stripe の destination charge で、売上は売る人の口座に送り、MyUs は利用料として値段の 15% `PLATFORM_FEE_RATE` を取る。決済が終わると売る物の詳細に戻る
 - 決済の metadata に、`product_code` として `Product` の ulid と、`price_ulid` として今の値段の ulid を入れる。webhook はこの2つで `Product` と `Price` を引いて `Purchase` を作る
 
+有料コンテンツに共通の決まり：
+
+- 値段の範囲は [features.md](features.md) の「値段の範囲」。`domain/payment/product/validation.py` が確かめ、範囲の外はメディアごとのエラーにする。例: `error.comicPriceRange`
+- `standard_price_max` より高い値段を付けられるのは `Plan.is_high_price` が真のプランだけで、足りなければ `error.highPricePlanRequired`
+- プランと口座は、値段を付ける・変えるときだけ確かめる。プランを下げても、付けてある値段のまま売れ、ほかの項目の編集もできる
+- 購入した人がいるときは、無料にすることも、投稿を削除することもできない `error.saleStopPurchased`・`error.deletePurchased`。販売を止めることはできる
+- 詳細の API は `product` と `is_purchased` を返す。`product` は `ulid`・`price` で、売っていなければ null。有料の中身は、投稿者と買った人にだけ返す
+
 #### ProductItem
 - 商品に何が含まれるか。対象ごとの外部キー `channel`・`audio`・`blog`・`comic`・`picture`・`chat` を持ち、1行に1つだけ入れる。1つだけ入るかは DB の制約 `ck_product_item_one_object` で守る
 - 単品の商品は1行。まとめ売りは複数行にする予定。domain では対象の種類 `object_type`（`ProductItemType`）と `object_id` の組 `ProductItemData` で表す
@@ -721,23 +718,34 @@ flowchart TB
 - Stripe の Price は、ほかのサブスクと同じく `PriceExternal` に持つ。プランの決済・変更のときに `get_price_external_id_data` で引き、無ければ作る
 - 動画のアップロードの上限 `max_video_size` は `usecase/payment/subscription/convert.py` の `get_video_max_size_data` で取る
 - 機能ごとの使える・使えないは、下の表の項目で決める。説明の文にはプランの名前を書かず、この項目を書く
+- プランごとの値は [features.md](features.md) の「一覧」にある。Ultimate の値は、個別広告の数 `max_ad` が4のほかは Premium と同じ
 
-| 項目 | 意味 | Free | Basic | Standard | Premium | Ultimate |
-|---|---|---|---|---|---|---|
-| `max_ad` | 個別広告の数 | 0 | 1 | 2 | 3 | 4 |
-| `max_video_size` | 動画の大きさの上限 | 5GB | 10GB | 20GB | 30GB | 30GB |
-| `max_playlist` | プレイリストを作れる数 | 3 | ○ | ○ | ○ | ○ |
-| `is_series` | シリーズ | - | ○ | ○ | ○ | ○ |
-| `is_ai` | AI 連携 | - | ○ | ○ | ○ | ○ |
-| `is_hide_global_ad` | 全体広告を出さない | - | - | ○ | ○ | ○ |
-| `is_video_ad_off` | 動画の全体広告を外す | - | - | ○ | ○ | ○ |
-| `is_paid_content` | 有料コンテンツ・有料チャットの販売と口座の登録 | - | - | ○ | ○ | ○ |
-| `is_long_hires` | 1時間以上のハイレゾ音源 | - | - | - | ○ | ○ |
-| `is_high_price` | 高い値段 | - | - | - | ○ | ○ |
-| `is_membership` | メンバーシップを開く | - | - | - | ○ | ○ |
-| `is_analytics` | アナリティクス | - | - | - | ○ | ○ |
+| 項目 | 意味 |
+|---|---|
+| `max_ad` | 個別広告の数 |
+| `max_video_size` | 動画の大きさの上限 |
+| `max_playlist` | プレイリストを作れる数 |
+| `is_series` | シリーズ |
+| `is_ai` | AI 連携 |
+| `is_hide_global_ad` | 全体広告を出さない |
+| `is_video_ad_off` | 動画の全体広告を外す |
+| `is_paid_content` | 有料コンテンツ・有料チャットの販売と口座の登録 |
+| `is_long_hires` | 1時間以上のハイレゾ音源 |
+| `is_high_price` | 高い値段 |
+| `is_membership` | メンバーシップを開く |
+| `is_analytics` | アナリティクス |
 
 FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プランの画面に出すものだけを持ち、Ultimate を持たない。機能を使えるかは `utils/functions/user.ts` の `hasPlanFeature` で決め、Ultimate は Premium と同じ機能として判定する。
+
+料金プランの操作：
+
+- プランの変更 `PUT /payment/subscription`・`change_plan`：Stripe のサブスクリプションの料金を差し替え、Stripe が返したサブスクリプションを集約に通す `Subscription.PriceChanged.V1`。前の `Subscription.PlanChanged.V1` は読むだけで、もう追記しない。すぐに変わり、差額は日割りで次の請求で精算する。Stripe の `proration_behavior=create_prorations`。無料プランへの変更は解約で行う
+- 決済の画面は `GET /payment/subscription`・`get_subscription` で今のサブスクリプションが解約予定かどうかと期間の終わりを読み、解約予定なら「〇〇に解約されます」と出して、変更・解約のボタンを隠す
+- 解約 `POST /payment/subscription/cancel`・`cancel_subscription`：まず集約に解約の要求 `Subscription.CancellationRequested.V1` を記録し、そのイベントの ID を冪等キーにして Stripe で期間の終わりの解約を予約する。成功したら Stripe から今のサブスクリプションを取り直して同じように集約に通し、`Subscription` を直接書かない。webhook を待たずに `canceled_at` が入るので、2回目の解約は Stripe を呼ばずに止まる
+  - Stripe に断られたら `Subscription.CancellationFailed.V1` を記録する。通信に失敗して結果が分からないときは要求を残し、次の解約で同じ冪等キーを使って呼び直すので、Stripe 側で二重にならない
+  - 要求や失敗の記録は、届く順番の判断に使う日時 `last_occurred_at` を変えない
+- 解約の取り消し `DELETE /payment/subscription/cancel`・`revoke_cancellation`：解約予定のときだけ受け付け、Stripe の期間の終わりの解約の予約を `cancel_at_period_end=false` で外して、Stripe が返したサブスクリプションを集約に通す。集約は、決済会社の側で解約の日時が空に戻ったら `Subscription.CancellationRevoked.V1` を記録する。Stripe のダッシュボードで取り消したときも同じ
+- 支払方法の変更 `POST /payment/method`・`create_payment_method_session`：決済会社が用意する画面に送る。Stripe の Billing Portal を、支払方法の変更だけの流れ `payment_method_update` で開く。変更が終わると決済の画面に戻る
 
 #### Subscription
 - 継続課金の状態。顧客・決済会社のサブスクリプション ID・商品・今の値段 `price`・状態・期間を持つ
@@ -753,47 +761,6 @@ FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プラン�
 - `Subscription`・`UserPlan` は、この集約の状態から Projector の `project_subscription_data` が同じトランザクションで作る。どの seq まで反映したかを `es_projection_progress` に Projector・集約ごとに1行で保存し、反映済みより進んでいない状態では書かない
 - 届く順番の判断は集約だけが行い、`Subscription` は `last_event_at` を比べない。`last_event_at` には集約が最後に受け入れた日時を入れる。画面は今まで通り `Subscription`・`UserPlan` を読む
 - 集約の ID は決済会社のサブスクリプションの ID から `stripe:sub_xxx` の形で決めるので、ID を引くためのテーブルは持たない。同じサブスクリプションの最初のイベントが同時に届いても、`es_event` の一意制約でぶつかり、コマンドの再試行で片方にまとまる
-- `replay_payment_events` で流し直すと、まだ集約の無いサブスクリプションは古い順に集約が作られ、既にある集約はイベントが増えずに同じ状態から `Subscription`・`UserPlan` を作り直す。既存データの移行もこれで行う
-
-取引のイベントの反映：
-
-- 支払・購入・広告の支払・返金のイベントは、まず Transaction 集約に通す。集約は `myus/domain/payment/transaction/`、入口は `myus/usecase/payment/transaction/convert.py` の `save_captured_transaction_data`・`save_refunded_transaction_data`
-- イベントは確定 `Transaction.Captured.V1` と返金 `Transaction.Refunded.V1` の2つ。確定は最初の1回だけ、返金は確定のあとに1回だけ記録する。確定の前に返金が届いたらエラーにし、worker の再試行で確定を待つ
-- 確定のイベントには、決済会社の顧客の ID・ユーザーの ulid・サブスクリプションの ID・商品のコード・請求書番号・通貨・支払日時を入れる。サブスクリプションの支払では、そのときの `Subscription` の値段の商品から `product_code` を作り、値段の ulid `price_ulid` も入れる
-- `PaymentTransaction` は、集約の状態から Projector の `project_transaction_data` が同じトランザクションで作る。顧客・サブスクリプション・売り手の ID はここで引く。`last_event_at` には集約が最後に受け入れた日時を入れ、比べない
-- 支払の失敗の webhook は、取引を変えないのでイベントにしない。ログだけ残す
-- 集約の ID は決済会社の PaymentIntent の ID から `stripe:pi_xxx` の形で決める
-- 既存の取引は、`replay_payment_events` で流し直すと集約が作られる
-
-入金のイベントの反映：
-
-- 入金のイベントは、まず Payout 集約に通す。集約は `myus/domain/payment/payout/`、入口は `myus/usecase/payment/payout/convert.py` の `save_provider_payout_data`
-- イベントは、入金が届いた `Payout.Opened.V1` と、状態・着金日・明細の ID が変わった `Payout.Updated.V1` の2つ。古い事実と、何も変わっていない事実ではイベントを生まない
-- 状態は、送金前・送金中の `OpenPayout` と、着金・失敗・取り消しの `ClosedPayout`。Stripe では着金のあとに失敗になることがあるので、`ClosedPayout` からの変化も受け付ける
-- `PaymentPayout` は、集約の状態から Projector の `project_payout_data` が同じトランザクションで作る。`last_event_at` には集約が最後に受け入れた日時を入れ、比べない
-- 明細を入金に紐付けるのは、Ledger 集約が行う。集約の ID は `stripe:po_xxx`
-- 既存の入金は、`replay_payment_events` で流し直すと集約が作られる
-
-帳簿のイベントの反映：
-
-- 売上・決済手数料・送金・返金・送金の取り消しの明細は、Ledger 集約に記帳する。集約は `myus/domain/payment/ledger/`、入口は `myus/usecase/payment/ledger/convert.py` の `save_recorded_ledger_data`
-- 集約は決済会社と会計年度ごとの1つで、ID は `stripe:2026` の形。会計年度は日本時間の1月〜12月で、明細の日時で決める
-- イベントは、明細1行の記帳 `Ledger.EntryRecorded.V1`、明細を入金に紐付ける `Ledger.PayoutLinked.V1`、年度を閉じる `Ledger.Closed.V1` の3つ
-- 同じ明細は2回記帳しない。明細の ID と種類 `txn_xxx:Sale` をキーにする。閉じた年度に記帳しようとするとエラーにし、worker が再試行のあと諦める。入金への紐付けは、閉じた年度にもできる
-- 記帳したキーは、同じトランザクションで事実索引 `es_ledger_entry_index` に追記する。`(ledger_id, idempotency_key)` で一意。入金の明細がどの年度の帳簿にあるかを、ここから探す
-- 入金が届いたら、`save_linked_ledger_data` が入金の明細の ID を事実索引で探し、見つかった年度の集約ごとに紐付けを記録する
-- `PaymentLedgerEntry` は、Projector の `project_ledger_data` が、まだ反映していないイベントを読んで同じトランザクションで作る。取引・入金・受信の記録の ID はここで引く
-- 既存の明細は、`replay_payment_events` で流し直すと集約が作られる
-
-料金プランの操作：
-
-- プランの変更 `PUT /payment/subscription`・`change_plan`：Stripe のサブスクリプションの料金を差し替え、Stripe が返したサブスクリプションを集約に通す `Subscription.PriceChanged.V1`。前の `Subscription.PlanChanged.V1` は読むだけで、もう追記しない。すぐに変わり、差額は日割りで次の請求で精算する。Stripe の `proration_behavior=create_prorations`。無料プランへの変更は解約で行う
-- 決済の画面は `GET /payment/subscription`・`get_subscription` で今のサブスクリプションが解約予定かどうかと期間の終わりを読み、解約予定なら「〇〇に解約されます」と出して、変更・解約のボタンを隠す
-- 解約 `POST /payment/subscription/cancel`・`cancel_subscription`：まず集約に解約の要求 `Subscription.CancellationRequested.V1` を記録し、そのイベントの ID を冪等キーにして Stripe で期間の終わりの解約を予約する。成功したら Stripe から今のサブスクリプションを取り直して同じように集約に通し、`Subscription` を直接書かない。webhook を待たずに `canceled_at` が入るので、2回目の解約は Stripe を呼ばずに止まる
-  - Stripe に断られたら `Subscription.CancellationFailed.V1` を記録する。通信に失敗して結果が分からないときは要求を残し、次の解約で同じ冪等キーを使って呼び直すので、Stripe 側で二重にならない
-  - 要求や失敗の記録は、届く順番の判断に使う日時 `last_occurred_at` を変えない
-- 解約の取り消し `DELETE /payment/subscription/cancel`・`revoke_cancellation`：解約予定のときだけ受け付け、Stripe の期間の終わりの解約の予約を `cancel_at_period_end=false` で外して、Stripe が返したサブスクリプションを集約に通す。集約は、決済会社の側で解約の日時が空に戻ったら `Subscription.CancellationRevoked.V1` を記録する。Stripe のダッシュボードで取り消したときも同じ
-- 支払方法の変更 `POST /payment/method`・`create_payment_method_session`：決済会社が用意する画面に送る。Stripe の Billing Portal を、支払方法の変更だけの流れ `payment_method_update` で開く。変更が終わると決済の画面に戻る
 
 #### メンバーシップ
 - 月額でチャンネルを応援する仕組み。チャンネルごとに1つで、段は1つだけ。月額は `Product` に種類 `Membership`、売る物 `ProductItem` をチャンネルにして持つ
@@ -819,6 +786,15 @@ FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プラン�
 - 売った投稿者 `seller` は、有料コンテンツの購入では商品の持ち主、メンバーシップの支払ではサブスクリプションの商品の持ち主を入れる。料金プランと全体広告では空にする。購入は返金で消えるので、返金の明細も取引から投稿者をたどる
 - 金額は持たず、明細 `PaymentLedgerEntry` の合計で表す
 
+取引のイベントの反映：
+
+- 支払・購入・広告の支払・返金のイベントは、まず Transaction 集約に通す。集約は `myus/domain/payment/transaction/`、入口は `myus/usecase/payment/transaction/convert.py` の `save_captured_transaction_data`・`save_refunded_transaction_data`
+- イベントは確定 `Transaction.Captured.V1` と返金 `Transaction.Refunded.V1` の2つ。確定は最初の1回だけ、返金は確定のあとに1回だけ記録する。確定の前に返金が届いたらエラーにし、worker の再試行で確定を待つ
+- 確定のイベントには、決済会社の顧客の ID・ユーザーの ulid・サブスクリプションの ID・商品のコード・請求書番号・通貨・支払日時を入れる。サブスクリプションの支払では、そのときの `Subscription` の値段の商品から `product_code` を作り、値段の ulid `price_ulid` も入れる
+- `PaymentTransaction` は、集約の状態から Projector の `project_transaction_data` が同じトランザクションで作る。顧客・サブスクリプション・売り手の ID はここで引く。`last_event_at` には集約が最後に受け入れた日時を入れ、比べない
+- 支払の失敗の webhook は、取引を変えないのでイベントにしない。ログだけ残す
+- 集約の ID は決済会社の PaymentIntent の ID から `stripe:pi_xxx` の形で決める
+
 #### PaymentLedgerEntry
 - 帳簿の明細。符号付きの金額と消費税額で1行ずつ追記する。金額・種類は更新・削除せず、あとから変えるのは入金 `payout` の紐づけだけ
 - 金額は入金の通貨の円で持つ。Stripe の残高の取引の金額なので、外貨の決済でも帳簿と入金の照合が合う
@@ -834,10 +810,26 @@ FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プラン�
 
 `Sale` と `Transfer` の消費税額を足すと、MyUs の取り分の利用料にかかる消費税額になる。
 
+帳簿のイベントの反映：
+
+- 売上・決済手数料・送金・返金・送金の取り消しの明細は、Ledger 集約に記帳する。集約は `myus/domain/payment/ledger/`、入口は `myus/usecase/payment/ledger/convert.py` の `save_recorded_ledger_data`
+- 集約は決済会社と会計年度ごとの1つで、ID は `stripe:2026` の形。会計年度は日本時間の1月〜12月で、明細の日時で決める
+- イベントは、明細1行の記帳 `Ledger.EntryRecorded.V1`、明細を入金に紐付ける `Ledger.PayoutLinked.V1`、年度を閉じる `Ledger.Closed.V1` の3つ
+- 明細は届いた順に関係なく、まだ無いものだけ追記する。同じ明細は2回記帳しない。明細の ID と種類 `txn_xxx:Sale` をキーにする。閉じた年度に記帳しようとするとエラーにし、worker が再試行のあと諦める。入金への紐付けは、閉じた年度にもできる
+- 記帳したキーは、同じトランザクションで事実索引 `es_ledger_entry_index` に追記する。`(ledger_id, idempotency_key)` で一意。入金の明細がどの年度の帳簿にあるかを、ここから探す
+- 入金が届いたら、`save_linked_ledger_data` が入金の明細の ID を事実索引で探し、見つかった年度の集約ごとに紐付けを記録する
+- `PaymentLedgerEntry` は、Projector の `project_ledger_data` が、まだ反映していないイベントを読んで同じトランザクションで作る。取引・入金・受信の記録の ID はここで引く
+
 #### PaymentPayout
 - 決済会社から銀行口座への入金。金額・入金日・状態を持ち、通帳との照合に使う。どの明細がこの入金に含まれるかは、明細の `payout` で分かる
 
-明細は届いた順に関係なく、まだ無いものだけ追記する。
+入金のイベントの反映：
+
+- 入金のイベントは、まず Payout 集約に通す。集約は `myus/domain/payment/payout/`、入口は `myus/usecase/payment/payout/convert.py` の `save_provider_payout_data`
+- イベントは、入金が届いた `Payout.Opened.V1` と、状態・着金日・明細の ID が変わった `Payout.Updated.V1` の2つ。古い事実と、何も変わっていない事実ではイベントを生まない
+- 状態は、送金前・送金中の `OpenPayout` と、着金・失敗・取り消しの `ClosedPayout`。Stripe では着金のあとに失敗になることがあるので、`ClosedPayout` からの変化も受け付ける
+- `PaymentPayout` は、集約の状態から Projector の `project_payout_data` が同じトランザクションで作る。`last_event_at` には集約が最後に受け入れた日時を入れ、比べない
+- 明細を入金に紐付けるのは、Ledger 集約が行う。集約の ID は `stripe:po_xxx`
 
 #### 投稿者への支払
 決済の時点で投稿者に送金する Stripe の destination charge の形では、MyUs が決済の主体になり、全額がいったん MyUs に入る。受け取り口座は `PaymentSeller` にある。
@@ -864,7 +856,7 @@ FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プラン�
 - `uv run python manage.py reproject --projector Ledger --confirm`：`PaymentLedgerEntry` と Projector の進捗を消し、`es_event` にある Ledger の集約から作り直す。事実索引は消さない。worker を止めてから実行する
 - `uv run python manage.py close_ledger --provider stripe --year 2026 --confirm`：決済会社の会計年度の帳簿を閉じる。閉じた年度には記帳できない。`--confirm` が無いと何もしない
 - `uv run python manage.py reproject --projector Subscription --confirm`：`Subscription` と Projector の進捗を消し、`es_event` にある Subscription の集約を最初のイベントの古い順に作り直す。`UserPlan` は状態から上書きする。`--confirm` が無いと何もしない。途中で失敗したら全部元に戻る。worker を止めてから実行する
-- `uv run python manage.py replay_payment_events --confirm`：取引・明細・入金・サブスクリプションを消し、`es_event` から作り直してから、反映済みの `PaymentEvent` を古い順に流し直す。まだ集約の無い事実は、ここで集約が作られる。`--confirm` が無いと何もしない。途中で失敗したら全部元に戻る。worker を止めてから実行する
+- `uv run python manage.py replay_payment_events --confirm`：取引・明細・入金・サブスクリプションを消し、`es_event` から作り直してから、反映済みの `PaymentEvent` を古い順に流し直す。まだ集約の無い事実は、ここで集約が作られ、既にある集約はイベントを増やさずに同じ状態から作り直す。`--confirm` が無いと何もしない。途中で失敗したら全部元に戻る。worker を止めてから実行する
 - `uv run python manage.py export_ledger --from 2026-01-01 --to 2026-12-31`：期間の明細を日本時間の CSV で出す。`--to` の日も含む。列は日時・決済会社・種類・金額・消費税額・通貨・取引 ID・請求書番号・入金 ID・入金日
 - `uv run python manage.py export_event_schema`：`PaymentEvent` の `content` と集約のイベントの JSON スキーマを `tests/schema_compatibility/payment_event/`・`es_event/` に書き出す。過去のイベントを読めなくなる変更は書き出さない。どの変更が当たるかは [backend.md](backend.md) の「テスト」
 
