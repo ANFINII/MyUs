@@ -5,24 +5,10 @@
 ## 基本原則
 
 - スタイルは SCSS で書き、コンポーネントとページのスタイルはすべて CSS Modules の `.module.scss` にする
-- ネスト構文で書く。子要素は親クラスの中にネストし、5階層までにする。`&:hover`・`&.active` のように `&` で始まるものは階層に数えない
+- ネスト構文で書く。子要素は親クラスの中にネストし、`.box .title` のように親とつないで1行にしない。5階層までにする。`&:hover`・`&.active` のように `&` で始まるものは階層に数えない
 - インラインスタイルは使わない。再生位置のバーの幅や、ユーザーが選んだ色のように、動かすまで値が決まらないものだけは `style` で渡してよい
 - 動的なスタイルは `utils/functions/cx.ts` の `cx()` でクラスを切り替える
 - 画面の幅は、画面ごとの SCSS に `max-width` を書かず、`layout/Main` の `size` で決める。`s` は380px、`m` は1020px、`l` は1280px
-
-```scss
-// よい例
-.box {
-  .title {
-    font-size: 15px;
-  }
-}
-
-// だめな例
-.box .title {
-  font-size: 15px;
-}
-```
 
 ## グローバルな CSS
 
@@ -44,21 +30,6 @@
 - 色や大きさは `rgb(...)`・`px` で直接書く
 - `@use 'sass:math'` のような SCSS の組み込みはよい
 
-```scss
-// だめな例: parts の scss がグローバルに依存
-@use 'styles/mixin/tiptap';
-.box {
-  @include tiptap.tiptap;
-}
-
-// よい例: parts の scss は単体で完結
-.box {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-```
-
 ## 命名規則
 
 - クラス名: `snake_case`
@@ -66,41 +37,7 @@
 
 ## プロパティ記述順序
 
-次の順でプロパティを並べる。`// 1. レイアウト` のような分類のコメントはこの文書の中だけのもので、実際の SCSS ファイルには書かない。
-
-```scss
-.element {
-  // 1. レイアウト
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  // 2. ボックスモデル
-  width: 100px;
-  padding: 4px 8px;
-  margin: 0;
-  // 3. テキスト
-  font-size: 13px;
-  text-align: left;
-  white-space: nowrap;
-  color: rgb(80, 80, 80);
-  // 4. 装飾
-  border: 1px solid rgb(220, 220, 220);
-  border-radius: 5px;
-  background: rgb(245, 245, 245);
-  // 5. その他
-  overflow-x: hidden;
-  overflow-y: auto;
-  transition: all 0.2s;
-  z-index: 80;
-  cursor: pointer;
-}
-```
-
-MyUs でよく使うプロパティは、次の分類に入れる。同じ分類の中も、この表の順に並べる。
+プロパティは次の表の分類の順に並べ、同じ分類の中も表の順にする。分類のコメントは SCSS に書かない。
 
 | 分類 | プロパティ |
 | --- | --- |
@@ -118,36 +55,6 @@ MyUs でよく使うプロパティは、次の分類に入れる。同じ分類
 
 - 同じセレクタの中のプロパティの間には空行を入れない
 - ネストを含め、違うセレクタの間には空行を1行入れる
-
-```scss
-.alert {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 8px 12px;
-  font-size: 13px;
-  border: 1px solid transparent;
-  border-radius: 5px;
-
-  &.info {
-    color: rgb(30, 90, 180);
-    border-color: rgb(200, 220, 250);
-    background: rgb(235, 245, 255);
-  }
-
-  &.warning {
-    color: rgb(150, 100, 10);
-    border-color: rgb(240, 210, 120);
-    background: rgb(255, 250, 225);
-  }
-
-  .icon {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-  }
-}
-```
 
 ## 値の記述
 
