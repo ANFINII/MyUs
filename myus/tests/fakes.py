@@ -2,7 +2,7 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from myus.domain.payment.data import MoneyData
 from myus.domain.payment.event.data import ProviderSubscriptionData
-from myus.domain.payment.provider.data import PriceCreateData, PriceCreateResult, CancelResult, CancelSuccessData, CheckoutData, CheckoutResult, PaymentMethodSessionResult, PlanChangeResult, RefundResult, RefundSuccessData, RevokeResult, SellerOnboardData, SellerOnboardResult, SellerStatusResult, WebhookVerifyResult
+from myus.domain.payment.provider.data import PriceCreateData, PriceCreatedData, PriceCreateResult, CancelResult, CancelSuccessData, CheckoutData, CheckoutResult, PaymentMethodSessionResult, PlanChangeResult, PlanChangeSuccessData, RefundResult, RefundSuccessData, RevokeResult, SellerOnboardData, SellerOnboardResult, SellerStatusResult, WebhookVerifyResult
 from myus.domain.payment.provider.interface import PaymentInterface
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.i18n import Currency, Locale
@@ -21,7 +21,7 @@ class FakePayment(PaymentInterface):
         )
 
     def create_price(self, input: PriceCreateData) -> Result[PriceCreateResult, FatalError]:
-        raise NotImplementedError
+        return Result.ok(PriceCreatedData(external_id=f"price_{input.price_ulid}"))
 
     def create_checkout(self, input: CheckoutData) -> Result[CheckoutResult, FatalError]:
         raise NotImplementedError
@@ -46,6 +46,12 @@ class FakePayment(PaymentInterface):
 
     def change_plan(self, external_id: str, product_code: str, price_external_id: str) -> Result[PlanChangeResult, FatalError]:
         raise NotImplementedError
+
+    def change_price(self, external_id: str, price_external_id: str, idempotency_key: str) -> Result[PlanChangeResult, FatalError]:
+        subscription = replace(self.subscriptions[external_id], price_external_id=price_external_id)
+        self.subscriptions[external_id] = subscription
+        self.idempotency_keys.append(idempotency_key)
+        return Result.ok(PlanChangeSuccessData(subscription=subscription))
 
     def get_subscription(self, external_id: str) -> Result[ProviderSubscriptionData, FatalError]:
         return Result.ok(self.subscriptions[external_id])

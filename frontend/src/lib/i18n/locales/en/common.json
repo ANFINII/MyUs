@@ -732,7 +732,7 @@
       "membershipPrice": "{{price}} / month",
       "membershipOpen": "Open a membership",
       "membershipPriceLabel": "Monthly price {{currency}}",
-      "membershipHint": "Set between 300 and 10,000. A new price applies only to people who join after the change. After closing, current members keep access until the end of their period.",
+      "membershipHint": "Set between 300 and 10,000. If you change it, current members are notified by email and pay the new price from their first bill 30 days later. A lower price applies from the next bill. After closing, current members keep access until the end of their period.",
       "membershipPlanHint": "You need the Premium plan or higher to open a membership.",
       "membershipSellerHint": "To open a membership, register an account to receive your earnings.",
       "membershipSaved": "Membership saved",

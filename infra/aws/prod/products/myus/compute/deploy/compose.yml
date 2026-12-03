@@ -37,7 +37,7 @@ services:
     mem_limit: 256m
     profiles:
       - job
-    command: sh -c 'python manage.py notify_chat_expiring --once; python manage.py notify_price_changes --once'
+    command: sh -c 'python manage.py notify_chat_expiring --once; python manage.py notify_price_changes --once; python manage.py apply_price_changes --once'
 
   redis:
     image: redis:8-alpine
