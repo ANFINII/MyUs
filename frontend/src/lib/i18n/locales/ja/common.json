@@ -428,8 +428,6 @@
       "archivedStatus": "アーカイブ",
       "subscribers": "登録者",
       "archive": "アーカイブ",
-      "archiveTitle": "チャンネルのアーカイブ",
-      "archiveContent": "{{count}}件のチャンネルをアーカイブしますか？ほかの人から見えなくなります。あとで解除できます。",
       "unarchive": "アーカイブ解除",
       "archived": "アーカイブしました",
       "unarchived": "アーカイブを解除しました"
@@ -481,8 +479,8 @@
       "uploading": "アップロード中 {{percent}}%"
     },
     "deleteModal": {
-      "title": "データの削除",
-      "content": "{{count}}件のデータを削除しますか？"
+      "title": "データの{{name}}",
+      "content": "{{count}}件のデータを{{name}}しますか？"
     },
     "table": {
       "image": "画像",

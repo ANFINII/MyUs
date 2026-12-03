@@ -437,8 +437,6 @@
       "archivedStatus": "Archived",
       "subscribers": "Subscribers",
       "archive": "Archive",
-      "archiveTitle": "Archive channels",
-      "archiveContent": "Archive {{count}} channels? They will be hidden from others. You can unarchive them later.",
       "unarchive": "Unarchive",
       "archived": "Archived",
       "unarchived": "Unarchived"
@@ -490,9 +488,9 @@
       "uploading": "Uploading {{percent}}%"
     },
     "deleteModal": {
-      "title": "Delete data",
-      "content_one": "Delete {{count}} item?",
-      "content_other": "Delete {{count}} items?"
+      "title": "{{name}} data",
+      "content_one": "{{name}} {{count}} item?",
+      "content_other": "{{name}} {{count}} items?"
     },
     "table": {
       "image": "Image",
