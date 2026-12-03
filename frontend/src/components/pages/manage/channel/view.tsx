@@ -67,6 +67,10 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
     return true
   }
 
+  const selectedChannels = channels.filter((c) => selectedKeys.has(c.ulid))
+  const hasPublic = selectedChannels.some((c) => !c.archivedAt)
+  const hasArchived = selectedChannels.some((c) => !!c.archivedAt)
+
   const handleDeleteSubmit = () => handleArchive(true)
   const handleUnarchive = () => handleArchive(false)
 
@@ -157,9 +161,9 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
     <ManageHeader
       count={selectedKeys.size}
       loading={loading}
-      selectedAction={<Button color="white" size="s" name={t('manage.channel.unarchive')} loading={loading} onClick={handleUnarchive} />}
+      selectedAction={hasArchived && <Button color="white" size="s" name={t('manage.channel.unarchive')} loading={loading} onClick={handleUnarchive} />}
       deleteName={t('manage.channel.archive')}
-      onDelete={handleDeleteSubmit}
+      onDelete={hasPublic ? handleDeleteSubmit : undefined}
     >
       <Button color="green" size="s" name={t('manage.button.new')} onClick={handleCreate} />
     </ManageHeader>

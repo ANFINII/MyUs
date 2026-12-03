@@ -38,10 +38,10 @@ export default function ManageHeader(props: Props): React.JSX.Element {
 
   return (
     <div className={style.header}>
-      {count > 0 && onDelete && (
+      {count > 0 && (
         <>
           <span className={style.count}>{t('manage.header.selected', { count })}</span>
-          <Button color="red" size="s" name={name} onClick={handleModal} />
+          {onDelete && <Button color="red" size="s" name={name} onClick={handleModal} />}
           {selectedAction}
         </>
       )}
