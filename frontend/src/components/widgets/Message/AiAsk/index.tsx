@@ -1,8 +1,11 @@
-import { ChangeEvent, KeyboardEvent, useState } from 'react'
+import { ChangeEvent, KeyboardEvent, useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ButtonClose from 'components/parts/Button/Close'
 import style from './AiAsk.module.scss'
+import MicButton from '../MicButton'
 import SendButton from '../SendButton'
+
+const QUESTION_LIMIT = 1000
 
 interface Props {
   isAsking: boolean
@@ -19,6 +22,8 @@ export default function AiAsk(props: Props): React.JSX.Element {
   const isDisabled = isAsking || question.trim() === ''
 
   const handleQuestion = (e: ChangeEvent<HTMLTextAreaElement>) => setQuestion(e.target.value)
+
+  const handleSpeechResult = useCallback((transcript: string) => setQuestion((q) => (q + transcript).slice(0, QUESTION_LIMIT)), [])
 
   const handleAsk = () => {
     if (isDisabled) return
@@ -39,8 +44,9 @@ export default function AiAsk(props: Props): React.JSX.Element {
         <ButtonClose title={t('action.close')} size="s" onClick={onClose} />
       </div>
       <div className={style.editor}>
-        <textarea value={question} maxLength={1000} rows={2} disabled={isAsking} className={style.input} onChange={handleQuestion} onKeyDown={handleKeyDown} />
+        <textarea value={question} maxLength={QUESTION_LIMIT} rows={2} disabled={isAsking} className={style.input} onChange={handleQuestion} onKeyDown={handleKeyDown} />
         <div className={style.actions}>
+          <MicButton disabled={isAsking} onResult={handleSpeechResult} />
           <SendButton title={isAsking ? t('message.ai.asking') : t('message.ai.submit')} color="purple" disabled={isDisabled} onClick={handleAsk} />
         </div>
       </div>

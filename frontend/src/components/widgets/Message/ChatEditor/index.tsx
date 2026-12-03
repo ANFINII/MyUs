@@ -12,13 +12,11 @@ import cx from 'utils/functions/cx'
 import { aiBlockHtml, appendMessageLinks, messageLinkHrefs, messageLinkUlid, removeMessageLinks, shortUrl, isEmptyHtml } from 'utils/functions/media/chat'
 import { useAi } from 'components/hooks/useAi'
 import { useMessageLinks } from 'components/hooks/useMessageLinks'
-import { useRecording } from 'components/hooks/useRecording'
 import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
 import Button from 'components/parts/Button'
 import ButtonClose from 'components/parts/Button/Close'
 import IconAi from 'components/parts/Icon/Ai'
-import IconMic from 'components/parts/Icon/Mic'
 import IconPoll from 'components/parts/Icon/Poll'
 import HStack from 'components/parts/Stack/Horizontal'
 import PollCreateModal from 'components/widgets/Modal/PollCreate'
@@ -27,6 +25,7 @@ import style from './ChatEditor.module.scss'
 import AiAsk from '../AiAsk'
 import MentionList from '../MentionList'
 import MessageLink from '../MessageLink'
+import MicButton from '../MicButton'
 import SendButton from '../SendButton'
 
 const aiAttr = (name: string) => ({
@@ -250,7 +249,6 @@ export default function ChatEditor(props: Props): React.JSX.Element {
     [editor],
   )
 
-  const { isRecording, isSpeaking, isSupported, handleToggle } = useRecording({ onResult: handleSpeechResult })
   const { links, handleLinkClick } = useMessageLinks(value)
 
   const handleLinkRemove = (href: string) => onChange?.(removeMessageLinks(value, [href]))
@@ -294,11 +292,7 @@ export default function ChatEditor(props: Props): React.JSX.Element {
           </div>
         )}
         <div className={style.actions}>
-          {isSupported && (
-            <button type="button" className={cx(style.action_button, isRecording && style.recording, isSpeaking && style.speaking)} onClick={handleToggle}>
-              <IconMic size="16" />
-            </button>
-          )}
+          <MicButton onResult={handleSpeechResult} />
           {!disabled && (
             <button type="button" className={style.action_button} title={user.isAiConnected ? t('message.ai.ask') : t('error.aiNotConnected')} disabled={!user.isAiConnected} onClick={handleAi}>
               <IconAi size="18" />
