@@ -378,6 +378,7 @@ def update_blog(user_id: int, ulid: str, input: BlogUpdateDTO, image: UploadedFi
             owner_id=user_id,
             type=ProductType.BLOG,
             name="",
+            is_active=True,
             price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price),
             items=[ProductItemData(object_type=ProductItemType.BLOG, object_id=obj.id)],
         )

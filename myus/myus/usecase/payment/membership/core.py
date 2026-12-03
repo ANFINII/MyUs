@@ -1,22 +1,25 @@
+from dataclasses import replace
 from datetime import datetime, timezone
+from typing import assert_never
 from myus.domain.payment.plan import get_plan
 from myus.domain.payment.price.data import PriceData
 from myus.domain.payment.product.data import ProductData, ProductItemData
 from myus.domain.payment.product.interface import ProductInterface
-from myus.domain.payment.provider.data import CancelResult, CheckoutData, CheckoutFailedData, CheckoutResult, CustomerData, MarketplaceData, PriceCreateFailedData, RedirectUrlsData
-from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
+from myus.domain.payment.provider.data import CancelFailedData, CancelResult, CancelSuccessData, CheckoutData, CheckoutFailedData, CheckoutResult, CustomerData, MarketplaceData, PriceCreateFailedData, RedirectUrlsData
+from myus.domain.payment.subscription.data import SubscriptionData
+from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FindError, ForbiddenError, NotFoundError, Result, ValidationError, InputError, WriteError
-from myus.utils.enum.payment import PriceInterval, PriceType, ProductItemType, ProductType, PaymentType
+from myus.utils.enum.payment import CancelError, PriceInterval, PriceType, ProductItemType, ProductType, PaymentType
 from myus.domain.payment.data import MoneyData
 from myus.utils.enum.i18n import Locale
 from myus.utils.functions.common import create_frontend_url
 from myus.utils.functions.map import price_create_checkout_error
-from .convert import get_membership_subscription_data
+from .convert import cancel_memberships_data, get_membership_subscription_data
 from .dto import PaymentMembershipDTO
 from ..common import PLATFORM_FEE_RATE, get_payment_repository
-from ..product.convert import get_price_external_id_data, get_product_data, delete_products_data
+from ..product.convert import get_price_external_id_data, get_product_data
 from ..seller.convert import get_payment_seller_data, get_seller_currency_data
 from ..subscription.convert import cancel_subscription_data
 from ...channel.core import get_channel_data
@@ -41,21 +44,24 @@ def get_membership(user_id: int | None, channel_ulid: str) -> Result[PaymentMemb
     if product is None:
         return Result.ok(PaymentMembershipDTO(price=None, is_closed=False, is_member=False, is_canceled=False, period_ends_at=None))
 
+    subscription: SubscriptionData | None = None
+    if user_id is not None:
+        subscription_ret = get_membership_subscription_data(user_id, product.id)
+        if subscription_ret.is_err:
+            return Result.err(subscription_ret.err_value)
+
+        subscription = subscription_ret.ok_value
+
+    if not product.is_active and subscription is None:
+        return Result.ok(PaymentMembershipDTO(price=None, is_closed=False, is_member=False, is_canceled=False, period_ends_at=None))
+
     owner_ret = get_user_data(user_id=channel.owner.id)
     if owner_ret.is_err:
         return Result.err(owner_ret.err_value)
 
     owner = owner_ret.ok_value
     owner_plan = get_plan(owner.user_plan.plan) if owner is not None else None
-    is_closed = owner_plan is None or not owner_plan.is_membership
-    if user_id is None:
-        return Result.ok(PaymentMembershipDTO(price=MoneyData(amount=product.price.amount, currency=product.price.currency), is_closed=is_closed, is_member=False, is_canceled=False, period_ends_at=None))
-
-    subscription_ret = get_membership_subscription_data(user_id, product.id)
-    if subscription_ret.is_err:
-        return Result.err(subscription_ret.err_value)
-
-    subscription = subscription_ret.ok_value
+    is_closed = owner_plan is None or not owner_plan.is_membership or not product.is_active
     if subscription is None:
         return Result.ok(PaymentMembershipDTO(price=MoneyData(amount=product.price.amount, currency=product.price.currency), is_closed=is_closed, is_member=False, is_canceled=False, period_ends_at=None))
 
@@ -103,6 +109,7 @@ def save_membership(user_id: int, channel_ulid: str, price: int) -> Result[None,
         owner_id=user_id,
         type=ProductType.MEMBERSHIP,
         name="",
+        is_active=True,
         price=PriceData(id=0, ulid="", type=PriceType.RECURRING, interval=PriceInterval.MONTH, currency=currency, amount=price),
         items=[ProductItemData(object_type=ProductItemType.CHANNEL, object_id=channel.id)],
     )
@@ -136,19 +143,28 @@ def delete_membership(user_id: int, channel_ulid: str) -> Result[None, WriteErro
     if product is None:
         return Result.err(NotFoundError("error.membershipNotFound"))
 
-    repo = injector.get(SubscriptionInterface)
-    ids_ret = repo.get_ids(SubscriptionFilterOption(product_ids=[product.id]), SubscriptionSortOption(), SubscriptionPageOption(limit=1))
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
+    if not product.is_active:
+        return Result.err(NotFoundError("error.membershipNotFound"))
 
-    ids = ids_ret.ok_value
-    if len(ids) > 0:
-        log.info("members exist", channel_ulid=channel_ulid)
-        return Result.err(ValidationError("error.membershipHasMembers"))
+    cancellations_ret = cancel_memberships_data(user_id, SubscriptionFilterOption(product_ids=[product.id]))
+    if cancellations_ret.is_err:
+        return Result.err(cancellations_ret.err_value)
 
-    delete_ret = delete_products_data(ProductType.MEMBERSHIP, [channel.id])
-    if delete_ret.is_err:
-        return Result.err(delete_ret.err_value)
+    cancellations = cancellations_ret.ok_value
+    for cancellation in cancellations:
+        match cancellation:
+            case CancelSuccessData() | CancelFailedData(error=CancelError.NOT_FOUND):
+                continue
+            case CancelFailedData(error=error, message=message):
+                log.error("membership cancel failed", channel_ulid=channel_ulid, error=error.value, message=message)
+                return Result.err(ValidationError("error.cancelFailed"))
+            case _:
+                assert_never(cancellation)
+
+    repo = injector.get(ProductInterface)
+    save_ret = repo.bulk_save([replace(product, is_active=False)])
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
 
     return Result.ok(None)
 
@@ -180,7 +196,7 @@ def create_membership_checkout(user_id: int, channel_ulid: str, locale: Locale) 
         return Result.err(product_ret.err_value)
 
     product = product_ret.ok_value
-    if product is None:
+    if product is None or not product.is_active:
         return Result.err(NotFoundError("error.membershipNotFound"))
 
     owner_ret = get_user_data(user_id=channel.owner.id)

@@ -408,6 +408,7 @@ def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_images:
             owner_id=user_id,
             type=ProductType.PICTURE,
             name="",
+            is_active=True,
             price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price),
             items=[ProductItemData(object_type=ProductItemType.PICTURE, object_id=obj.id)],
         )
