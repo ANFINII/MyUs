@@ -6,15 +6,14 @@ from myus.domain.media.blog.data import BlogData
 from myus.domain.media.blog.interface import BlogInterface
 from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, SortOption
 from myus.domain.media.validation import validate_published_at, update_published_at
-from myus.domain.payment.data import MoneyData
-from myus.domain.payment.product.data import ProductData
+from myus.domain.payment.product.data import PriceData, ProductData
 from myus.domain.payment.product.validation import standard_price_max
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, ForbiddenError, NotFoundError, Result, WriteError, InputError, ValidationError
 from myus.utils.enum.media import CommentType, MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
-from myus.utils.enum.payment import ProductType
+from myus.utils.enum.payment import PriceType, ProductType
 from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.file import delete_stored_files, public_storage
@@ -63,7 +62,7 @@ def create_blog(user_id: int, input: BlogCreateDTO, image: UploadedFile) -> Resu
         if limited_ret.is_err:
             return Result.err(limited_ret.err_value)
 
-    price: MoneyData | None = None
+    price: PriceData | None = None
     if len(input.paid_text) > 0:
         currency_ret = get_seller_currency_data(user_id)
         if currency_ret.is_err:
@@ -80,7 +79,7 @@ def create_blog(user_id: int, input: BlogCreateDTO, image: UploadedFile) -> Resu
                 log.info("plan required", user_id=user_id, price=input.price)
                 return Result.err(ForbiddenError("error.highPricePlanRequired"))
 
-        price = MoneyData(amount=input.price, currency=currency)
+        price = PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price)
 
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
@@ -378,7 +377,7 @@ def update_blog(user_id: int, ulid: str, input: BlogUpdateDTO, image: UploadedFi
             owner_id=user_id,
             type=ProductType.BLOG,
             object_id=obj.id,
-            price=MoneyData(amount=input.price, currency=currency),
+            price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price),
         )
 
     update_data = replace(obj, title=input.title, content=input.content, richtext=input.richtext, paid_text=input.paid_text, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at, is_promotion=input.is_promotion)

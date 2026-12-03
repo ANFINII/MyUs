@@ -6,15 +6,14 @@ from myus.domain.media.chat.interface import ChatInterface
 from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, SortOption
 from myus.domain.media.validation import validate_published_at, update_published_at
 from myus.domain.message.interface import FilterOption as MessageFilterOption, MessageInterface, PageOption as MessagePageOption, SortOption as MessageSortOption
-from myus.domain.payment.data import MoneyData
-from myus.domain.payment.product.data import ProductData
+from myus.domain.payment.product.data import PriceData, ProductData
 from myus.domain.payment.product.validation import standard_price_max
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, ForbiddenError, NotFoundError, Result, ValidationError, WriteError, InputError
 from myus.utils.enum.media import MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
-from myus.utils.enum.payment import ProductType
+from myus.utils.enum.payment import PriceType, ProductType
 from myus.utils.functions.transaction import atomic_result
 from .convert import create_chat_data, save_chat_data, delete_chat_data
 from .dto import ChatCreateDTO, ChatDetailDTO, ChatUpdateDTO
@@ -392,7 +391,7 @@ def update_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[None, W
             owner_id=user_id,
             type=ProductType.CHAT,
             object_id=obj.id,
-            price=MoneyData(amount=input.price, currency=currency),
+            price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price),
         )
 
     update_data = replace(obj, title=input.title, content=input.content, ends_on=input.ends_on, sale_ends_on=sale_ends_on, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at)

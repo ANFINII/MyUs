@@ -2,14 +2,14 @@ import pytest
 from collections.abc import Callable
 from dataclasses import replace
 from datetime import datetime, timezone
-from myus.db.models.payment import Product, Subscription
+from myus.db.models.payment import Product, Price, Subscription
 from myus.db.models.user import User
 from myus.domain.payment.provider.data import CancelFailedData
 from myus.usecase.auth.core import withdraw_user
 from myus.usecase.payment.subscription.convert import save_provider_subscription_data
 from myus.usecase.payment.subscription.core import cancel_subscription
 from myus.utils.enum.i18n import Currency
-from myus.utils.enum.payment import CancelError, ProductType, SubscriptionStatus
+from myus.utils.enum.payment import CancelError, ProductType, PriceType, PriceInterval, SubscriptionStatus
 from myus.utils.enum.user import PlanName
 from tests.conftest import PASSWORD
 from tests.fakes import FakePayment, provider_subscription
@@ -23,7 +23,8 @@ def add_subscription(fake_payment: FakePayment, user: User, external_id: str, st
 
 
 def add_membership(fake_payment: FakePayment, user: User, seller: User, external_id: str, status: SubscriptionStatus) -> None:
-    product = Product.objects.create(owner=seller, type=ProductType.MEMBERSHIP, object_id=1, currency=Currency.JPY, price=500)
+    product = Product.objects.create(owner=seller, type=ProductType.MEMBERSHIP, object_id=1)
+    Price.objects.create(product=product, type=PriceType.RECURRING, interval=PriceInterval.MONTH, currency=Currency.JPY, amount=500)
     subscription = replace(provider_subscription(external_id, user.ulid, str(product.ulid), status), started_at=datetime(2026, 9, 1, tzinfo=timezone.utc))
     fake_payment.subscriptions[external_id] = subscription
     ret = save_provider_subscription_data(subscription, datetime(2026, 9, 1, tzinfo=timezone.utc))

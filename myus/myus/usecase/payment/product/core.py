@@ -100,7 +100,7 @@ def create_product_checkout(user_id: int, product_ulid: str, locale: Locale) -> 
     data = CheckoutData(
         product_code=obj.ulid,
         description=media.title,
-        price=obj.price,
+        price=MoneyData(amount=obj.price.amount, currency=obj.price.currency),
         payment_type=PaymentType.ONE_TIME,
         locale=locale,
         customer=CustomerData(user_ulid=user.user.ulid, email=user.user.email),
