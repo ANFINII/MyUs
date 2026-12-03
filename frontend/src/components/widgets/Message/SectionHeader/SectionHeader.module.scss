@@ -71,6 +71,12 @@
       border: none;
       border-radius: 5px;
       background: none;
+      transition: background 0.1s;
+      cursor: pointer;
+
+      &:hover {
+        background: rgb(245, 245, 245);
+      }
     }
   }
 }
