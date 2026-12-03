@@ -1,4 +1,4 @@
-import { ChangeEvent, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
@@ -7,22 +7,15 @@ import { putChannel } from 'api/internal/channel'
 import { ChannelIn, ChannelOut } from 'api/schema/channel'
 import { PaymentMembershipOut } from 'api/schema/payment'
 import { FetchError } from 'utils/constants/enum'
-import { previewUrl } from 'utils/functions/file'
 import { formatPrice } from 'utils/functions/price'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRequired } from 'components/hooks/useRequired'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
-import Avatar from 'components/parts/Avatar'
 import Button from 'components/parts/Button'
-import Input from 'components/parts/Input'
-import InputFile from 'components/parts/Input/File'
-import Textarea from 'components/parts/Input/Textarea'
 import HStack from 'components/parts/Stack/Horizontal'
-import VStack from 'components/parts/Stack/Vertical'
-import editStyle from './ChannelEdit.module.scss'
-import style from '../../Form.module.scss'
+import ChannelForm from '../Form'
 import MembershipModal from '../MembershipModal'
 
 interface Props {
@@ -41,19 +34,18 @@ export default function ChannelEdit(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { error, validate } = useRequired()
   const [values, setValues] = useState<ChannelIn>({ name: channel.name, description: channel.description })
-  const [avatarPreview, setAvatarPreview] = useState<string>()
   const [isMembershipModal, setIsMembershipModal] = useState<boolean>(false)
 
   const price = membership.price
 
   const handleBack = () => router.push('/manage/channel')
   const handleMembershipModal = () => setIsMembershipModal(!isMembershipModal)
-  const handleAvatar = (file: File) => {
-    setValues({ ...values, avatarFile: file })
-    setAvatarPreview(previewUrl(file, avatarPreview))
+
+  const member = {
+    price: price ? t('setting.mypage.membershipPrice', { price: formatPrice(price.amount, price.currency, i18n.language) }) : t('setting.mypage.membershipNone'),
+    action: price ? t('action.edit') : t('setting.mypage.membershipCreate'),
+    onClick: handleMembershipModal,
   }
-  const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
 
   const handleForm = async () => {
     if (loading) return
@@ -79,26 +71,7 @@ export default function ChannelEdit(props: Props): React.JSX.Element {
 
   return (
     <Main title="Channel" type="table" size="l" isFooter={false} button={button}>
-      <form method="POST" action="">
-        <VStack gap="8">
-          <div className={editStyle.avatar}>
-            <label className={editStyle.label}>{t('setting.channelCreate.avatar')}</label>
-            <HStack gap="8">
-              <Avatar src={avatarPreview ?? channel.avatar} title={channel.name} size="48" />
-              <InputFile accept="image/*" className={editStyle.file} onChange={handleAvatar} />
-            </HStack>
-          </div>
-          <Input label={t('setting.channelCreate.name')} name="name" value={values.name} maxLength={50} required error={error} onChange={handleInput} />
-          <div className={editStyle.member}>
-            <span>{t('setting.mypage.membership')}</span>
-            <HStack gap="8">
-              <span>{price ? t('setting.mypage.membershipPrice', { price: formatPrice(price.amount, price.currency, i18n.language) }) : t('setting.mypage.membershipNone')}</span>
-              <Button color="white" size="s" name={price ? t('action.edit') : t('setting.mypage.membershipCreate')} onClick={handleMembershipModal} />
-            </HStack>
-          </div>
-          <Textarea label={t('setting.channelCreate.description')} name="description" className={style.content} defaultValue={values.description} onChange={handleText} />
-        </VStack>
-      </form>
+      <ChannelForm values={values} avatar={channel.avatar} error={error} membership={member} onChange={setValues} />
       <MembershipModal open={isMembershipModal} onClose={handleMembershipModal} channelUlid={channel.ulid} plan={plan} />
     </Main>
   )

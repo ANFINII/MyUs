@@ -1,4 +1,4 @@
-import { ChangeEvent, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { postChannel } from 'api/internal/channel'
@@ -10,12 +10,8 @@ import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
-import Input from 'components/parts/Input'
-import InputFile from 'components/parts/Input/File'
-import Textarea from 'components/parts/Input/Textarea'
 import HStack from 'components/parts/Stack/Horizontal'
-import VStack from 'components/parts/Stack/Vertical'
-import style from '../../Form.module.scss'
+import ChannelForm from '../Form'
 
 const initChannel: ChannelIn = {
   name: '',
@@ -31,9 +27,6 @@ export default function ChannelCreate(): React.JSX.Element {
   const [values, setValues] = useState<ChannelIn>(initChannel)
 
   const handleBack = () => router.push('/manage/channel')
-  const handleAvatar = (file: File) => setValues({ ...values, avatarFile: file })
-  const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
 
   const handleForm = async () => {
     if (loading) return
@@ -58,13 +51,7 @@ export default function ChannelCreate(): React.JSX.Element {
 
   return (
     <Main title="Channel" type="table" size="l" isFooter={false} button={button}>
-      <form method="POST" action="">
-        <VStack gap="8">
-          <InputFile label={t('setting.channelCreate.avatar')} accept="image/*" onChange={handleAvatar} />
-          <Input label={t('setting.channelCreate.name')} name="name" maxLength={50} required error={error} onChange={handleInput} />
-          <Textarea label={t('setting.channelCreate.description')} name="description" className={style.content} onChange={handleText} />
-        </VStack>
-      </form>
+      <ChannelForm values={values} avatar="" error={error} onChange={setValues} />
     </Main>
   )
 }

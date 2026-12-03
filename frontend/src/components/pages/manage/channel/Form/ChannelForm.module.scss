@@ -3,19 +3,20 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  padding: 4px 8px;
+  padding: 4px 4px 4px 12px;
+  font-size: 14px;
   border: 1px solid rgb(205, 210, 215);
   border-radius: 4px;
 }
 
-.file {
-  flex: 1;
-}
-
-.avatar {
+.field {
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+.file {
+  flex: 1;
 }
 
 .label {
