@@ -95,7 +95,6 @@ button.btn { color: var(--ink); font: inherit; font-size: 13px; cursor: pointer;
 .head .cat::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--accent, var(--line)); }
 .head .cat:empty { display: none; }
 .head h1 { margin: 0; font-size: 24px; line-height: 1.4; }
-.head .file { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .jump { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
 .menu { position: relative; }
 .menu summary { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 24px; border-radius: 7px; font-size: 13px; color: var(--muted); white-space: nowrap; list-style: none; cursor: pointer; user-select: none; }
@@ -160,6 +159,38 @@ button.btn { color: var(--ink); font: inherit; font-size: 13px; cursor: pointer;
 :root[data-theme="dark"] .md .light-only { display: none; }
 :root[data-theme="dark"] .md .dark-only { display: inline; }
 .md .mermaid { margin: 0 0 16px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; text-align: center; overflow-x: auto; }
+.md .ops { display: grid; gap: 8px; margin: 0 0 24px; }
+.md .op { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding: 8px 16px; border: 1px solid var(--line); border-left: 4px solid var(--verb); border-radius: 8px; background: var(--panel); }
+.md .op .verb { padding: 2px 0; border-radius: 4px; background: var(--verb); color: #ffffff; font-family: var(--mono); font-size: 12px; font-weight: 700; text-align: center; }
+.md .op .url { overflow-wrap: anywhere; font-family: var(--mono); font-size: 14px; font-weight: 600; }
+.md .op .name code { padding: 0; background: none; color: var(--muted); }
+.md .op .fe { grid-column: 2 / -1; color: var(--muted); font-size: 13px; }
+.md .op .fe code { color: var(--ink); }
+.md .op { cursor: pointer; }
+.md .op.open { background: var(--panel2); }
+.md .spec { grid-column: 1 / -1; margin-top: 8px; padding: 12px 16px; border-radius: 8px; background: var(--panel); cursor: auto; }
+.md .spec h5 { margin: 32px 0 8px; color: var(--muted); font-size: 13px; }
+.md .spec h5:first-child { margin-top: 0; }
+.md .spec .ref { color: var(--muted); font-family: var(--mono); font-size: 12px; font-weight: 400; }
+.md .spec .none { color: var(--muted); font-size: 13px; }
+.md .prop { display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr); gap: 2px 12px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.6; }
+.md .prop .key { overflow-wrap: anywhere; font-family: var(--mono); font-weight: 600; }
+.md .prop .req { margin-left: 4px; color: #d04545; font-size: 12px; font-weight: 400; }
+.md .prop .type { color: var(--violet); font-family: var(--mono); font-size: 12px; }
+.md .prop .note { color: var(--muted); font-size: 12px; }
+.md .prop .open-able { color: var(--blue); cursor: pointer; }
+.md .prop .arrow { margin-left: 4px; font-size: 10px; }
+.md .prop .values { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 0; }
+.md .prop .values code { font-size: 12px; }
+.md .prop > .nest { grid-column: 1 / -1; margin: 4px 0 0 12px; padding-left: 12px; border-left: 2px solid var(--line); }
+.md .op.get { --verb: #30a050; }
+.md .op.post { --verb: #2580c0; }
+.md .op.put { --verb: #c08020; }
+.md .op.delete { --verb: #d04545; }
+@media (max-width: 480px) {
+  .md .op { grid-template-columns: 64px minmax(0, 1fr); }
+  .md .op .name { grid-column: 2; }
+}
 
 .hidden { display: none !important; }
 footer { color: var(--muted); font-size: 12px; }
@@ -311,7 +342,7 @@ footer { color: var(--muted); font-size: 12px; }
       <article class="card" data-k="API 一覧 router schema エンドポイント">
         <h3><a href="api.md">API の一覧</a></h3>
         <div class="file">api.md</div>
-        <p>BE の router と schema と、FE の API の関数と型の対応。</p>
+        <p>BE の router と FE の API の関数の対応。押すと request と response のスキーマが見られる。</p>
         <div class="when">API を足す・直すとき</div>
         <div class="chips"><span class="label">関連</span><a class="chip" href="backend.md">バックエンド</a><a class="chip" href="frontend.md">フロントエンド</a><a class="chip" href="order.md">並び順</a></div>
       </article>
@@ -413,7 +444,6 @@ footer { color: var(--muted); font-size: 12px; }
   <div class="head" id="head">
     <span class="cat" id="headCat"></span>
     <h1 id="headTitle"></h1>
-    <span class="file" id="path"></span>
   </div>
   <div class="doc">
     <article class="md" id="md"></article>
@@ -454,7 +484,7 @@ const index = document.querySelector(".wrap");
 const viewer = document.getElementById("viewer");
 const mdEl = document.getElementById("md");
 const tocEl = document.getElementById("toc");
-const pathEl = document.getElementById("path");
+let openapi = null;
 const headEl = document.getElementById("head");
 const docEl = document.querySelector(".doc");
 let pageEl = document.getElementById("page");
@@ -626,7 +656,6 @@ function openViewer(key, label, isDoc) {
     viewer.classList.remove("hidden");
   }
   current = key;
-  pathEl.textContent = label;
   let title = label;
   let cat = "";
   headEl.style.removeProperty("--accent");
@@ -742,6 +771,12 @@ async function render(path) {
     if (f) el.srcset = URL.createObjectURL(f);
   }
 
+  if (mdEl.querySelector("table") && [...mdEl.querySelectorAll("thead")].some((t) => t.textContent.includes("HTTP"))) {
+    const f = await source.read(source.base + "openapi.json");
+    openapi = f ? JSON.parse(await f.text()) : null;
+  }
+  apiBlocks();
+
   const nodes = [];
   for (const code of mdEl.querySelectorAll("pre > code.language-mermaid")) {
     const div = document.createElement("div");
@@ -751,6 +786,189 @@ async function render(path) {
     nodes.push(div);
   }
   if (nodes.length > 0) await lib.mermaid.run({ nodes }).catch(() => {});
+}
+
+function specRef(ref) {
+  return openapi.components.schemas[ref.split("/").pop()];
+}
+
+function specType(sc) {
+  if (sc.$ref) return sc.$ref.split("/").pop();
+  if (sc.allOf) return specType(sc.allOf[0]);
+  if (sc.anyOf) return sc.anyOf.map(specType).join(" | ");
+  if (sc.enum) return sc.title ?? "enum";
+  if (sc.type === "array") return specType(sc.items ?? {}) + "[]";
+  return [sc.type ?? "any", sc.format].filter(Boolean).join(" ");
+}
+
+function specObject(sc) {
+  for (const c of [sc, ...(sc.allOf ?? []), ...(sc.anyOf ?? []), sc.items ?? {}]) {
+    if (c.$ref && specRef(c.$ref).properties) return specRef(c.$ref);
+    if (c.type === "array" && c.items) {
+      const o = specObject(c.items);
+      if (o) return o;
+    }
+  }
+  return null;
+}
+
+function specEnum(sc) {
+  for (const c of [sc, ...(sc.allOf ?? []), ...(sc.anyOf ?? []), sc.items ?? {}]) {
+    if (c.enum) return c.enum;
+    if (c.$ref && specRef(c.$ref).enum) return specRef(c.$ref).enum;
+  }
+  return null;
+}
+
+function specNote(sc) {
+  const notes = [];
+  if (sc.default !== undefined && sc.default !== "") notes.push(`default: ${JSON.stringify(sc.default)}`);
+  if (sc.minimum !== undefined) notes.push(`min: ${sc.minimum}`);
+  if (sc.maximum !== undefined) notes.push(`max: ${sc.maximum}`);
+  if (sc.maxLength !== undefined) notes.push(`maxLength: ${sc.maxLength}`);
+  return notes.join(", ");
+}
+
+function specProp(name, sc, required, depth) {
+  const row = document.createElement("div");
+  row.className = "prop";
+  const k = document.createElement("span");
+  k.className = "key";
+  k.textContent = name;
+  if (required) {
+    const r = document.createElement("span");
+    r.className = "req";
+    r.textContent = "※";
+    r.title = "required";
+    k.append(r);
+  }
+  const d = document.createElement("span");
+  const t = document.createElement("span");
+  t.className = "type";
+  t.textContent = specType(sc);
+  const n = document.createElement("span");
+  n.className = "note";
+  const note = specNote(sc);
+  n.textContent = note ? "　" + note : "";
+  d.append(t, n);
+  row.append(k, d);
+  const obj = specObject(sc);
+  const values = specEnum(sc);
+  if ((obj && depth < 4) || values) {
+    const box = document.createElement("div");
+    box.className = "nest hidden";
+    const arrow = document.createElement("span");
+    arrow.className = "arrow";
+    arrow.textContent = "▶";
+    k.insertBefore(arrow, k.firstChild.nextSibling);
+    k.classList.add("open-able");
+    k.addEventListener("click", () => {
+      if (box.children.length === 0) box.append(...(values ? specValues(values) : specProps(obj, depth + 1)));
+      arrow.textContent = box.classList.toggle("hidden") ? "▶" : "▼";
+    });
+    row.append(box);
+  }
+  return row;
+}
+
+function specValues(values) {
+  const row = document.createElement("div");
+  row.className = "values";
+  for (const v of values) {
+    const c = document.createElement("code");
+    c.textContent = JSON.stringify(v);
+    row.append(c);
+  }
+  return [row];
+}
+
+function specProps(sc, depth) {
+  const req = new Set(sc.required ?? []);
+  return Object.entries(sc.properties ?? {}).map(([name, p]) => specProp(name, p, req.has(name), depth));
+}
+
+function specBlock(title, sc) {
+  const out = [];
+  const h = document.createElement("h5");
+  h.textContent = title;
+  out.push(h);
+  if (!sc) {
+    const p = document.createElement("div");
+    p.className = "none";
+    p.textContent = "None";
+    out.push(p);
+    return out;
+  }
+  const obj = sc.properties ? sc : specObject(sc);
+  const ref = document.createElement("span");
+  ref.className = "ref";
+  ref.textContent = "　" + specType(sc);
+  h.append(ref);
+  if (obj) out.push(...specProps(obj, 0));
+  return out;
+}
+
+function specOf(method, url) {
+  const spec = document.createElement("div");
+  spec.className = "spec";
+  const op = openapi?.paths[url]?.[method];
+  if (!op) {
+    spec.textContent = "docs/openapi.json にこの API がありません。myus で python manage.py export_openapi を流してください。";
+    return spec;
+  }
+  const params = op.parameters ?? [];
+  if (params.length > 0) {
+    const h = document.createElement("h5");
+    h.textContent = "Parameters";
+    spec.append(h, ...params.map((p) => specProp(`${p.name} (${p.in})`, p.schema, p.required, 0)));
+  }
+  const body = op.requestBody?.content;
+  if (method !== "get") spec.append(...specBlock("Request", body ? Object.values(body)[0].schema : null));
+  spec.append(...specBlock("Response", op.responses["200"]?.content?.["application/json"]?.schema ?? null));
+  return spec;
+}
+
+function apiBlocks() {
+  for (const table of mdEl.querySelectorAll("table")) {
+    const head = [...table.querySelectorAll("thead th")].map((th) => th.textContent).join("|");
+    const rows = [...table.querySelectorAll("tbody tr")].map((tr) => [...tr.children]);
+    const list = document.createElement("div");
+    if (head === "メソッド|HTTP|URL|FE の関数") {
+      list.className = "ops";
+      for (const [name, verb, url, fe] of rows) {
+        const op = document.createElement("div");
+        op.className = "op " + verb.textContent.toLowerCase();
+        const v = document.createElement("span");
+        v.className = "verb";
+        v.textContent = verb.textContent;
+        const u = document.createElement("span");
+        u.className = "url";
+        u.textContent = url.textContent;
+        const n = document.createElement("span");
+        n.className = "name";
+        n.append(...name.childNodes);
+        const f = document.createElement("span");
+        f.className = "fe";
+        f.append("FE：", ...fe.childNodes);
+        op.append(v, u, n, f);
+        op.addEventListener("click", (e) => {
+          if (e.target.closest(".spec, a")) return;
+          const spec = op.querySelector(".spec");
+          if (spec) {
+            spec.remove();
+            op.classList.remove("open");
+            return;
+          }
+          op.classList.add("open");
+          op.append(specOf(verb.textContent.toLowerCase(), url.textContent));
+        });
+        list.append(op);
+      }
+    } else {
+      continue;
+    }
+    table.replaceWith(list);
+  }
 }
 
 function jump(at) {

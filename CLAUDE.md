@@ -14,6 +14,7 @@
 - 並び順: [docs/order.md](docs/order.md)
 - 対象: Python/Djangoコード
 - 確認後: `uv run mypy myus config tests` と `uv run ruff check myus config tests --extend-ignore I` でリンターチェックを実行（ruff の `I`（import の並べ替え）は `docs/backend.md` の import の決まりと合わないため除く）
+- router・schema を変えたら: myus で `uv run python manage.py export_openapi` を流し、`docs/openapi.json` を書き出し直す
 
 ### フロントエンド（frontend/）
 - ルールファイル: [docs/frontend.md](docs/frontend.md)
