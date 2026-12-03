@@ -1,5 +1,7 @@
 # バックエンド開発ルール
 
+[README](../readme.md) / [目次](index.html) / 関連：[ドメイン](domain.md)・[DB の命名](database.md)・[並び順](order.md)・[アーキテクチャ](architecture.md)・[技術の解説](technology.md)
+
 ## 型ヒント
 
 - Python 3.15 の型構文を使う: `list[str]`・`str | None`・`type` 文

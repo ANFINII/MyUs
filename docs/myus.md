@@ -1,5 +1,7 @@
 # MyUs - 総合メディアプラットフォーム SNS 設計書
 
+[README](../readme.md) / [目次](index.html) / 関連：[機能の全貌](features.md)・[アーキテクチャ](architecture.md)・[技術の解説](technology.md)・[API の一覧](api.md)・[ロードマップ](roadmap.md)・[競合調査](research.md)
+
 ## サービス概要
 
 MyUs は「My Idea Know Us」を由来とする総合メディアプラットフォーム SNS です。画面は YouTube などの動画のサービスを参考にし、手を加えて作っています。動画・オーディオ・ブログ・漫画・画像・チャットの投稿と共有ができ、チャットは WebSocket でリアルタイムに届きます。
@@ -835,7 +837,7 @@ flowchart TB
 
 ## 技術アーキテクチャ
 
-技術スタック・構成・レイヤーは [architecture.md](architecture.md)、本番のインフラは [infrastructure.md](infrastructure.md)、コードの決まりは [backend.md](backend.md)・[frontend.md](frontend.md) にある。
+技術スタック・構成・レイヤーは [architecture.md](architecture.md)、使っている設計の考え方と技術の説明は [technology.md](technology.md)、本番のインフラは [infrastructure.md](infrastructure.md)、コードの決まりは [backend.md](backend.md)・[frontend.md](frontend.md) にある。
 
 ## セキュリティ設計
 

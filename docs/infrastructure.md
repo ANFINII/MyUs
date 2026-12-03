@@ -1,5 +1,7 @@
 # MyUs インフラ構成（AWS）
 
+[README](../readme.md) / [目次](index.html) / 関連：[AWS 構成図](aws-architecture.html)・[アーキテクチャ](architecture.md)・[ロードマップ](roadmap.md)
+
 本番インフラの構成。Terraform は `infra/aws/` にあり、残りの作業は [roadmap.md](roadmap.md) の「インフラ」にある。アプリの作りは [architecture.md](architecture.md) にある。
 
 今の本番の構成を図にしたものは [aws-architecture.html](aws-architecture.html) にある。同じ中身を claude.ai のアーティファクト https://claude.ai/artifact/YPksTsPwxBfxxto7enMKoE として公開している。構成を変えたらこの md と一緒に直し、アーティファクトも同じ URL で出し直す。
