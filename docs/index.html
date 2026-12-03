@@ -178,8 +178,8 @@ button.btn { color: var(--ink); font: inherit; font-size: 13px; cursor: pointer;
 .md .prop .req { margin-left: 4px; color: #d04545; font-size: 12px; font-weight: 400; }
 .md .prop .type { color: var(--violet); font-family: var(--mono); font-size: 12px; }
 .md .prop .note { color: var(--muted); font-size: 12px; }
-.md .prop > details { grid-column: 1 / -1; margin-left: 12px; padding-left: 12px; border-left: 2px solid var(--line); }
-.md .prop > details > summary { color: var(--blue); font-size: 12px; cursor: pointer; }
+.md .prop .open-able { color: var(--blue); cursor: pointer; }
+.md .prop > .nest { grid-column: 1 / -1; margin: 4px 0 0 12px; padding-left: 12px; border-left: 2px solid var(--line); }
 .md .op.get { --verb: #30a050; }
 .md .op.post { --verb: #2580c0; }
 .md .op.put { --verb: #c08020; }
@@ -846,14 +846,16 @@ function specProp(name, sc, required, depth) {
   row.append(k, d);
   const obj = specObject(sc);
   if (obj && depth < 4) {
-    const det = document.createElement("details");
-    const sum = document.createElement("summary");
-    sum.textContent = "Schema";
-    det.append(sum);
-    det.addEventListener("toggle", () => {
-      if (det.open && det.children.length === 1) det.append(...specProps(obj, depth + 1));
-    }, { once: true });
-    row.append(det);
+    const box = document.createElement("div");
+    box.className = "nest hidden";
+    t.classList.add("open-able");
+    t.textContent += " ▶";
+    t.addEventListener("click", () => {
+      if (box.children.length === 0) box.append(...specProps(obj, depth + 1));
+      const open = box.classList.toggle("hidden");
+      t.textContent = t.textContent.slice(0, -1) + (open ? "▶" : "▼");
+    });
+    row.append(box);
   }
   return row;
 }
