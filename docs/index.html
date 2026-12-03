@@ -49,6 +49,17 @@ a { color: inherit; }
 .btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel2); text-decoration: none; font-size: 13px; }
 .btn:hover { border-color: var(--teal); }
 
+.quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+.quick .col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.quick b { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 12px; color: var(--muted); }
+.quick b::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+.quick a { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 4px 8px; border-left: 2px solid var(--line); text-decoration: none; }
+.quick a:hover { border-color: var(--accent); background: var(--panel2); }
+.quick a span { font-weight: 600; white-space: nowrap; }
+.quick a code { overflow: hidden; font-family: var(--mono); font-size: 11px; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 960px) { .quick { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .quick { grid-template-columns: 1fr; } }
+
 .search { width: 100%; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); font: inherit; }
 .search:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
 
@@ -80,8 +91,18 @@ section > p.lead { margin: 0 0 14px; color: var(--muted); }
 button.btn { color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
 
 .viewer { max-width: 1200px; margin: 0 auto; padding: 0 16px 64px; }
-.bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); background: var(--bg); }
-.bar .file { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.bar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); background: var(--bg); }
+.bar .btn { flex: none; white-space: nowrap; }
+.bar .file { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.jump { order: 1; flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
+@media (max-width: 960px) {
+  .jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(to right, #000 85%, transparent); }
+  .jump::-webkit-scrollbar { display: none; }
+}
+.jump a { flex: none; padding: 4px 10px; border: 1px solid transparent; border-radius: 999px; font-size: 12px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.jump a:hover { border-color: var(--accent); color: var(--ink); }
+.jump a.on { border-color: var(--accent); background: var(--panel); color: var(--ink); font-weight: 600; }
+.jump i { flex: none; width: 1px; height: 16px; margin: 0 4px; background: var(--line); }
 .doc { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 32px; margin-top: 24px; }
 .toc { position: sticky; top: 72px; align-self: start; max-height: calc(100vh - 96px); overflow-y: auto; font-size: 13px; }
 .toc b { display: block; margin-bottom: 8px; font-size: 12px; color: var(--muted); }
@@ -145,6 +166,36 @@ footer { color: var(--muted); font-size: 12px; }
       <a class="btn" href="../CLAUDE.md">開発ルールの入口 CLAUDE.md</a>
     </div>
   </header>
+
+  <nav class="quick" aria-label="すべての docs">
+    <div class="col" style="--accent: var(--teal)">
+      <b>サービスと機能</b>
+      <a href="myus.md"><span>設計書</span><code>myus.md</code></a>
+      <a href="payment.md"><span>決済システム</span><code>payment.md</code></a>
+      <a href="features.md"><span>機能の全貌</span><code>features.md</code></a>
+      <a href="ubiquitous.md"><span>ユビキタス言語</span><code>ubiquitous.md</code></a>
+    </div>
+    <div class="col" style="--accent: var(--violet)">
+      <b>アーキテクチャと技術</b>
+      <a href="architecture.md"><span>アーキテクチャ</span><code>architecture.md</code></a>
+      <a href="infrastructure.md"><span>インフラ</span><code>infrastructure.md</code></a>
+      <a href="aws-architecture.html"><span>AWS 構成図</span><code>aws-architecture.html</code></a>
+    </div>
+    <div class="col" style="--accent: var(--blue)">
+      <b>コードの決まり</b>
+      <a href="backend.md"><span>バックエンド</span><code>backend.md</code></a>
+      <a href="database.md"><span>DB の命名</span><code>database.md</code></a>
+      <a href="api.md"><span>API の一覧</span><code>api.md</code></a>
+      <a href="frontend.md"><span>フロントエンド</span><code>frontend.md</code></a>
+      <a href="css.md"><span>CSS</span><code>css.md</code></a>
+      <a href="order.md"><span>並び順</span><code>order.md</code></a>
+    </div>
+    <div class="col" style="--accent: var(--pink)">
+      <b>計画と調査</b>
+      <a href="roadmap.md"><span>ロードマップ</span><code>roadmap.md</code></a>
+      <a href="research.md"><span>競合調査</span><code>research.md</code></a>
+    </div>
+  </nav>
 
   <div class="loader">
     <p id="loaderText">MyUs か docs のフォルダを読み込むと、md をこのページの中で読めます。README も読むときは MyUs のフォルダを選びます。</p>
@@ -312,6 +363,26 @@ footer { color: var(--muted); font-size: 12px; }
 <div class="viewer hidden" id="viewer">
   <div class="bar">
     <button class="btn" id="back" type="button">← 目次</button>
+    <nav class="jump" id="jump" aria-label="docs を切りかえる">
+      <a href="myus.md" style="--accent: var(--teal)">設計書</a>
+      <a href="payment.md" style="--accent: var(--teal)">決済システム</a>
+      <a href="features.md" style="--accent: var(--teal)">機能の全貌</a>
+      <a href="ubiquitous.md" style="--accent: var(--teal)">ユビキタス言語</a>
+      <i></i>
+      <a href="architecture.md" style="--accent: var(--violet)">アーキテクチャ</a>
+      <a href="infrastructure.md" style="--accent: var(--violet)">インフラ</a>
+      <a href="aws-architecture.html" style="--accent: var(--violet)">AWS 構成図</a>
+      <i></i>
+      <a href="backend.md" style="--accent: var(--blue)">バックエンド</a>
+      <a href="database.md" style="--accent: var(--blue)">DB の命名</a>
+      <a href="api.md" style="--accent: var(--blue)">API の一覧</a>
+      <a href="frontend.md" style="--accent: var(--blue)">フロントエンド</a>
+      <a href="css.md" style="--accent: var(--blue)">CSS</a>
+      <a href="order.md" style="--accent: var(--blue)">並び順</a>
+      <i></i>
+      <a href="roadmap.md" style="--accent: var(--pink)">ロードマップ</a>
+      <a href="research.md" style="--accent: var(--pink)">競合調査</a>
+    </nav>
     <span class="file" id="path"></span>
   </div>
   <div class="doc">
@@ -524,6 +595,10 @@ function openViewer(key, label, isDoc) {
   }
   current = key;
   pathEl.textContent = label;
+  for (const a of document.querySelectorAll("#jump a")) {
+    const f = a.getAttribute("href");
+    a.classList.toggle("on", key === source?.base + f || key === "page:" + f || key.endsWith("/" + f));
+  }
   docEl.classList.toggle("hidden", !isDoc);
   pageEl.classList.toggle("hidden", isDoc);
 }
@@ -652,7 +727,7 @@ async function route() {
   jump(p.get("at") ?? "");
 }
 
-index.addEventListener("click", async (e) => {
+async function follow(e) {
   const a = e.target.closest("a");
   if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
   const href = a.getAttribute("href") ?? "";
@@ -671,7 +746,10 @@ index.addEventListener("click", async (e) => {
   const next = hashOf(resolve(source.base + "index.html", file), decodeURIComponent(at));
   if (location.hash === next) route();
   else location.hash = next;
-});
+}
+
+index.addEventListener("click", follow);
+document.getElementById("jump").addEventListener("click", follow);
 
 addEventListener("hashchange", route);
 document.getElementById("back").addEventListener("click", () => {
