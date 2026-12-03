@@ -1,6 +1,6 @@
 # MyUs - 総合メディアプラットフォーム SNS 設計書
 
-[README](../readme.md) / [目次](index.html) / 関連：[機能の全貌](features.md)・[アーキテクチャ](architecture.md)・[技術の解説](technology.md)・[API の一覧](api.md)・[ロードマップ](roadmap.md)・[競合調査](research.md)
+[目次](index.html)
 
 ## サービス概要
 
@@ -873,10 +873,6 @@ flowchart TB
 6. 新しく始める決済をその会社にするなら、`usecase/payment/common.py` の `CHECKOUT_PROVIDER` を変える。ユーザーや契約ごとに選ぶなら、そこを選ぶ処理に置き換える
 
 どの決済会社を使うかは、決済の画面の作成は `CHECKOUT_PROVIDER`、解約は顧客 `PaymentCustomer` の `provider`、webhook は受けたイベントの `provider` で決まる。
-
-## 技術アーキテクチャ
-
-技術スタック・構成・レイヤーは [architecture.md](architecture.md)、使っている設計の考え方と技術の説明は [technology.md](technology.md)、本番のインフラは [infrastructure.md](infrastructure.md)、コードの決まりは [backend.md](backend.md)・[frontend.md](frontend.md) にある。
 
 ## セキュリティ設計
 

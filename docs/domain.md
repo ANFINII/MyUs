@@ -1,6 +1,6 @@
 # ドメイン
 
-[README](../readme.md) / [目次](index.html) / 関連：[バックエンド](backend.md)・[アーキテクチャ](architecture.md)・[技術の解説](technology.md)・[ユビキタス言語](ubiquitous.md)
+[目次](index.html)
 
 `myus/myus/domain/` の決まり。domain はドメインごとのディレクトリに、Data・Interface・ルール・集約を置く。ほかの層には依存せず、I/O を持たない。
 

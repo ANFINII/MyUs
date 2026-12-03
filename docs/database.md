@@ -1,6 +1,6 @@
 # DB の命名規約
 
-[README](../readme.md) / [目次](index.html) / 関連：[バックエンド](backend.md)・[ドメイン](domain.md)・[並び順](order.md)
+[目次](index.html)
 
 モデルのフィールド名が列名になる。Data・DTO・Out・FE の型の項目も列と同じ名前にする。
 

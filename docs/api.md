@@ -1,6 +1,6 @@
 # API の一覧
 
-[README](../readme.md) / [目次](index.html) / 関連：[バックエンド](backend.md)・[フロントエンド](frontend.md)・[並び順](order.md)
+[目次](index.html)
 
 BE の `adapter/inbound` の router と schema と、FE の `api/internal` の関数と `api/schema` の型の対応。
 

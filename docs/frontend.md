@@ -1,6 +1,6 @@
 # フロントエンド開発ルール
 
-[README](../readme.md) / [目次](index.html) / 関連：[CSS](css.md)・[並び順](order.md)・[API の一覧](api.md)・[アーキテクチャ](architecture.md)・[技術の解説](technology.md)
+[目次](index.html)
 
 ## TypeScript
 

@@ -1,6 +1,6 @@
 # SCSS コーディングルール
 
-[README](../readme.md) / [目次](index.html) / 関連：[フロントエンド](frontend.md)・[並び順](order.md)
+[目次](index.html)
 
 ## 基本原則
 

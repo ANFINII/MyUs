@@ -1,6 +1,6 @@
 # ロードマップ（残り）
 
-[README](../readme.md) / [目次](index.html) / 関連：[設計書](myus.md)・[機能の全貌](features.md)・[技術の解説](technology.md)・[インフラ](infrastructure.md)・[競合調査](research.md)
+[目次](index.html)
 
 まだ終わっていないものをここにまとめる。保留・未定・確認待ちのものも含む。終わった項目は消す。
 
