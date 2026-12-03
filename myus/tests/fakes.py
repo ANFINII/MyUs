@@ -44,7 +44,7 @@ class FakePayment(PaymentInterface):
         self.idempotency_keys.append(idempotency_key)
         return Result.ok(RefundSuccessData(amount=MoneyData(amount=amount, currency=Currency.JPY)))
 
-    def change_plan(self, external_id: str, product_code: str) -> Result[PlanChangeResult, FatalError]:
+    def change_plan(self, external_id: str, product_code: str, price_external_id: str) -> Result[PlanChangeResult, FatalError]:
         raise NotImplementedError
 
     def get_subscription(self, external_id: str) -> Result[ProviderSubscriptionData, FatalError]:

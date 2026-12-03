@@ -15,6 +15,7 @@ class FilterOption:
     ulid: str = ""
     owner_id: int = 0
     type: ProductType | None = None
+    name: str = ""
     object_type: ProductItemType | None = None
     object_ids: list[int] = field(default_factory=list)
 

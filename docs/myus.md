@@ -419,7 +419,8 @@ YouTube のチャンネルと同様の概念。1人のユーザーが複数の�
 
 #### 料金プラン（`myus/domain/payment/plan.py`）
 - テーブルではなくコードの定数。Free・Basic・Standard・Premium・Ultimate
-- 料金は通貨ごとの `MoneyData` で、円とドル。Stripe の Price の ID は環境変数 `STRIPE_PRICE_ID_*`
+- 料金は `Product` に種類 `Plan`・名前をプランの名前にして、`Price` に円で持つ。Free は料金が無いので商品を作らない。FE は `GET /payment/plan` から受け取り、料金を直書きしない
+- Stripe の Price は、ほかのサブスクと同じく `PriceExternal` に持つ。プランの決済・変更のときに `get_price_external_id_data` で引き、無ければ作る
 - 動画のアップロードの上限 `max_video_size` は `usecase/payment/subscription/convert.py` の `get_video_max_size_data` で取る
 - 機能ごとの使える・使えないは、下の表の項目で決める。説明の文にはプランの名前を書かず、この項目を書く
 
@@ -610,18 +611,10 @@ flowchart TB
 | イベントの形 | 保存した JSON スキーマと比べ、過去のイベントを読めなくなる変更を検査する |
 
 #### 通貨
-- 円とドルに対応する。ユーザーの国/地域 `UserProfile.country` で決め、日本は円、それ以外はドル。`utils/functions/map.py` の `country_currency`
-- 契約中は契約の通貨を使う。国/地域を変えても、契約中のプランの請求の通貨は変わらない。契約が無ければ国/地域で決める
-- 料金は `domain/payment/plan.py` の `Plan.prices` に、通貨ごとの `MoneyData` で持つ。金額は最小単位で、$4.00 は 400。FE は `GET /payment/plan` から受け取り、料金を直書きしない
-- ドルの料金は、円の料金を為替で換算してきりのよい額にそろえた決まった値。550円 → $4.00・1,100円 → $8.00・1,650円 → $12.00・3,300円 → $24.00。為替が大きく動いたら見直す。Stripe の Price の金額を変えても、契約中の人の金額は変わらず、新しく契約する人から変わる。Stripe の Adaptive Pricing は、料金が毎月変わり、画面に正確な金額を出せないので使わない
-- Stripe は Price ID `STRIPE_PRICE_ID_*` をそのまま使い、Price の `currency_options` に通貨ごとの金額を持たせる。checkout で `currency` を渡す。プラン変更は契約の通貨を引き継ぐ
+- プランの料金は円だけ。値段を円にまとめ、海外はアダプティブプライシングで換算する方針に合わせた。アダプティブプライシングを使えるようになるまでは、海外のユーザーも円で払う
+- 有料コンテンツとメンバーシップの値段は、まだ円とドル。値段を付けたときの投稿者の国/地域 `UserProfile.country` で決め、日本は円、それ以外はドル。`utils/functions/map.py` の `country_currency`
+- 金額は最小単位で持つ。$4.00 は 400
 - 国/地域の候補は YouTube Premium の対象国・地域に中国を足した121。`Country`
-
-通貨を足すときは次の3か所を変える。
-
-1. `domain/payment/plan.py` の各プランの `prices` に、その通貨の `MoneyData` を足す
-2. `utils/functions/map.py` の `country_currency` に、国/地域 → 通貨を1行足す
-3. Stripe のダッシュボードで、4つの Price にその通貨の金額を足す
 
 #### PaymentEvent
 - 決済会社から届いたイベントの webhook を1件ずつ追記する。本文・内容は更新・削除しない。`provider` と `event_id` で一意。同じイベントが何度届いても1回だけ処理する
@@ -667,7 +660,8 @@ flowchart TB
 | `Chat` | `chat` | チャットへの参加 |
 | `Membership` | `channel` | メンバー限定の投稿 |
 
-- 商品のオーナー `owner` は、値段を決め、販売を止める人で、売上も受け取る。User への FK で、空なら MyUs 公式。今は MyUs 公式の商品は無い
+- 商品のオーナー `owner` は、値段を決め、販売を止める人で、売上も受け取る。User への FK で、空なら MyUs 公式。MyUs 公式の商品はプランだけ
+- 名前 `name` は、今はプランだけが使い、プランの名前を入れる。プランの商品は `get_plan_product_data` で種類と名前から引く。プラン以外は空
 - 値段を付けられるのは `Plan.is_paid_content` が真のプランで、口座の登録が済んでいる人だけ。メンバーシップは `Plan.is_membership`
 - 通貨は、値段を付けたときの投稿者の国/地域から決める。円か米ドルで、ドルはセントで持つ
 - 値段は 10 の倍数 `PRICE_UNIT` にする。円は 10 円単位、ドルは 0.10 ドル単位になる。外れると `error.priceUnit`。`domain/payment/product/validation.py` が確かめ、FE も範囲と一緒に確かめる

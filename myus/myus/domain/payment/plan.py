@@ -1,7 +1,5 @@
 from dataclasses import dataclass
-from myus.utils.enum.i18n import Currency
 from myus.utils.enum.user import PlanName
-from .data import MoneyData
 
 
 GB = 1024 * 1024 * 1024
@@ -10,7 +8,6 @@ GB = 1024 * 1024 * 1024
 @dataclass(frozen=True, slots=True)
 class Plan:
     name: str
-    prices: list[MoneyData]
     max_ad: int
     max_video_size: int
     is_series: bool
@@ -29,7 +26,6 @@ class Plan:
 PLANS = [
     Plan(
         name=PlanName.FREE,
-        prices=[MoneyData(amount=0, currency=Currency.JPY), MoneyData(amount=0, currency=Currency.USD)],
         max_ad=0,
         max_video_size=5 * GB,
         is_series=False,
@@ -46,7 +42,6 @@ PLANS = [
     ),
     Plan(
         name=PlanName.BASIC,
-        prices=[MoneyData(amount=550, currency=Currency.JPY), MoneyData(amount=400, currency=Currency.USD)],
         max_ad=1,
         max_video_size=10 * GB,
         is_series=True,
@@ -63,7 +58,6 @@ PLANS = [
     ),
     Plan(
         name=PlanName.STANDARD,
-        prices=[MoneyData(amount=1100, currency=Currency.JPY), MoneyData(amount=800, currency=Currency.USD)],
         max_ad=2,
         max_video_size=20 * GB,
         is_series=True,
@@ -80,7 +74,6 @@ PLANS = [
     ),
     Plan(
         name=PlanName.PREMIUM,
-        prices=[MoneyData(amount=1650, currency=Currency.JPY), MoneyData(amount=1200, currency=Currency.USD)],
         max_ad=3,
         max_video_size=30 * GB,
         is_series=True,
@@ -97,7 +90,6 @@ PLANS = [
     ),
     Plan(
         name=PlanName.ULTIMATE,
-        prices=[MoneyData(amount=3300, currency=Currency.JPY), MoneyData(amount=2400, currency=Currency.USD)],
         max_ad=4,
         max_video_size=30 * GB,
         is_series=True,
@@ -120,7 +112,3 @@ PLAN_MAP = {p.name: p for p in PLANS}
 
 def get_plan(name: str) -> Plan | None:
     return PLAN_MAP.get(name)
-
-
-def plan_price(plan: Plan, currency: Currency) -> MoneyData:
-    return next(p for p in plan.prices if p.currency == currency)

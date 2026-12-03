@@ -10,7 +10,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.i18n import Locale
 from myus.utils.enum.payment import PriceCreateError, CancelError, CheckoutError, PaymentMethodSessionError, PaymentProvider, PlanChangeError, RefundError, RevokeError, SellerOnboardError, SellerStatusError, WebhookEventType, WebhookVerifyError
-from ._convert import stripe_interval, stripe_product_id, convert_stripe_ad, convert_stripe_balance, convert_stripe_event, convert_stripe_paid, convert_stripe_params, convert_stripe_payout, convert_stripe_purchase, convert_stripe_subscription, stripe_currency, stripe_id, stripe_locale, stripe_period_end, stripe_price_id
+from ._convert import stripe_interval, stripe_product_id, convert_stripe_ad, convert_stripe_balance, convert_stripe_event, convert_stripe_paid, convert_stripe_params, convert_stripe_payout, convert_stripe_purchase, convert_stripe_subscription, stripe_currency, stripe_id, stripe_locale, stripe_period_end
 from ._type import stripe_event_type
 
 
@@ -145,18 +145,14 @@ class StripeProvider(PaymentInterface):
         return Result.ok(RefundSuccessData(amount=MoneyData(amount=refund.amount, currency=stripe_currency(refund.currency))))
 
     @Result.shield_exception()
-    def change_plan(self, external_id: str, product_code: str) -> Result[PlanChangeResult, FatalError]:
-        price_id = stripe_price_id(product_code)
-        if len(price_id) == 0:
-            return Result.ok(PlanChangeFailedData(error=PlanChangeError.UNKNOWN_PRODUCT, message=f"price_id not configured for product_code={product_code}"))
-
+    def change_plan(self, external_id: str, product_code: str, price_external_id: str) -> Result[PlanChangeResult, FatalError]:
         stripe.api_key = settings.STRIPE_SECRET_KEY
         try:
             current = stripe.Subscription.retrieve(external_id)
             item_id = current["items"]["data"][0]["id"]
             subscription = stripe.Subscription.modify(
                 external_id,
-                items=[{"id": item_id, "price": price_id}],
+                items=[{"id": item_id, "price": price_external_id}],
                 metadata={"product_code": product_code},
                 proration_behavior="create_prorations",
             )

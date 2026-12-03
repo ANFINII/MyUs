@@ -2,7 +2,7 @@ from typing import assert_never
 from ..enum.ai import AiProvider
 from ..enum.i18n import Country, Currency, Locale, Region
 from ..enum.media import CommentType, CommentTypeNo, MediaType
-from ..enum.payment import CheckoutError, PriceCreateError, ProductItemType, ProductType
+from ..enum.payment import CheckoutError, PlanChangeError, PriceCreateError, ProductItemType, ProductType
 
 
 def ai_model(provider: AiProvider) -> str:
@@ -51,6 +51,8 @@ def country_currency(country: Country) -> Currency:
 
 def product_media_type(product_type: ProductType) -> MediaType | None:
     match product_type:
+        case ProductType.PLAN:
+            return None
         case ProductType.BLOG:
             return MediaType.BLOG
         case ProductType.HIRES:
@@ -67,8 +69,10 @@ def product_media_type(product_type: ProductType) -> MediaType | None:
             assert_never(product_type)
 
 
-def product_item_type(product_type: ProductType) -> ProductItemType:
+def product_item_type(product_type: ProductType) -> ProductItemType | None:
     match product_type:
+        case ProductType.PLAN:
+            return None
         case ProductType.BLOG:
             return ProductItemType.BLOG
         case ProductType.HIRES:
@@ -91,6 +95,16 @@ def price_create_checkout_error(error: PriceCreateError) -> CheckoutError:
             return CheckoutError.PROVIDER_REJECTED
         case PriceCreateError.NETWORK_ERROR:
             return CheckoutError.NETWORK_ERROR
+        case _:
+            assert_never(error)
+
+
+def price_create_plan_change_error(error: PriceCreateError) -> PlanChangeError:
+    match error:
+        case PriceCreateError.PROVIDER_REJECTED:
+            return PlanChangeError.PROVIDER_REJECTED
+        case PriceCreateError.NETWORK_ERROR:
+            return PlanChangeError.NETWORK_ERROR
         case _:
             assert_never(error)
 

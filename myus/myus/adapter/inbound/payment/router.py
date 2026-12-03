@@ -59,16 +59,9 @@ class PaymentAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        plans_ret = get_plan_prices(user_id)
+        plans_ret = get_plan_prices()
         if plans_ret.is_err:
-            message = plans_ret.err_value.message
-            match plans_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(plans_ret.err_value)
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         plans = plans_ret.ok_value
         return 200, [PaymentPlanOut(name=p.name, price=MoneyOut(amount=p.price.amount, currency=p.price.currency)) for p in plans]

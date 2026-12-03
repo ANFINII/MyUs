@@ -2,6 +2,7 @@ from typing import assert_never
 from myus.utils.common.result import Result, ValidationError
 from myus.utils.enum.payment import PriceType, ProductType
 from myus.utils.functions.map import product_item_type
+from ..plan import get_plan
 from .data import ProductData
 
 
@@ -20,11 +21,15 @@ CHAT_PRICE_MAX = 50000
 CHAT_STANDARD_PRICE_MAX = 10000
 MEMBERSHIP_PRICE_MIN = 300
 MEMBERSHIP_PRICE_MAX = 10000
+PLAN_PRICE_MIN = 100
+PLAN_PRICE_MAX = 10000
 PRICE_UNIT = 10
 
 
 def price_range(product_type: ProductType) -> tuple[int, int]:
     match product_type:
+        case ProductType.PLAN:
+            return PLAN_PRICE_MIN, PLAN_PRICE_MAX
         case ProductType.BLOG:
             return BLOG_PRICE_MIN, BLOG_PRICE_MAX
         case ProductType.HIRES:
@@ -49,7 +54,7 @@ def standard_price_max(product_type: ProductType) -> int:
             return PICTURE_STANDARD_PRICE_MAX
         case ProductType.CHAT:
             return CHAT_STANDARD_PRICE_MAX
-        case ProductType.HIRES | ProductType.COMIC | ProductType.MEMBERSHIP:
+        case ProductType.PLAN | ProductType.HIRES | ProductType.COMIC | ProductType.MEMBERSHIP:
             _, price_max = price_range(product_type)
             return price_max
         case _:
@@ -58,6 +63,8 @@ def standard_price_max(product_type: ProductType) -> int:
 
 def price_range_error(product_type: ProductType) -> str:
     match product_type:
+        case ProductType.PLAN:
+            return "error.planPriceRange"
         case ProductType.BLOG:
             return "error.priceRange"
         case ProductType.HIRES:
@@ -78,17 +85,24 @@ def price_type(product_type: ProductType) -> PriceType:
     match product_type:
         case ProductType.BLOG | ProductType.HIRES | ProductType.COMIC | ProductType.PICTURE | ProductType.CHAT:
             return PriceType.ONE_TIME
-        case ProductType.MEMBERSHIP:
+        case ProductType.PLAN | ProductType.MEMBERSHIP:
             return PriceType.RECURRING
         case _:
             assert_never(product_type)
 
 
 def validate(obj: ProductData) -> Result[None, ValidationError]:
-    if obj.owner_id == 0:
+    if obj.type == ProductType.PLAN:
+        if obj.owner_id != 0 or get_plan(obj.name) is None:
+            return Result.err(ValidationError("error.planProduct"))
+    elif obj.owner_id == 0:
         return Result.err(ValidationError("error.ownerRequired"))
 
-    if len(obj.items) != 1 or obj.items[0].object_type != product_item_type(obj.type) or obj.items[0].object_id == 0:
+    object_type = product_item_type(obj.type)
+    if object_type is None:
+        if len(obj.items) != 0:
+            return Result.err(ValidationError("error.productItem"))
+    elif len(obj.items) != 1 or obj.items[0].object_type != object_type or obj.items[0].object_id == 0:
         return Result.err(ValidationError("error.productItem"))
 
     if obj.price.type != price_type(obj.type):

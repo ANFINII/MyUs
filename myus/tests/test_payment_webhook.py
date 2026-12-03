@@ -477,7 +477,7 @@ def test_export_ledger_command_writes_csv_in_japan_time(make_user: Callable[[str
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("product_type", list(ProductType))
+@pytest.mark.parametrize("product_type", [t for t in ProductType if t != ProductType.PLAN])
 def test_purchase_is_recorded_by_product_ulid(make_user: Callable[[str], User], product_type: ProductType) -> None:
     seller = make_user("bob")
     buyer = make_user("alice")
