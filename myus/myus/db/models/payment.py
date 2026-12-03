@@ -279,6 +279,24 @@ class PriceExternal(models.Model):
         ]
 
 
+class PriceNotice(models.Model):
+    """PriceNotice"""
+    id           = models.BigAutoField(primary_key=True)
+    subscription = models.ForeignKey(Subscription, on_delete=models.CASCADE, related_name="price_notices")
+    price        = models.ForeignKey(Price, on_delete=models.PROTECT, related_name="notices")
+    notified_at  = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.subscription_id}:{self.price_id}"
+
+    class Meta:
+        db_table = "price_notice"
+        verbose_name_plural = "09 PriceNotice"
+        constraints = [
+            models.UniqueConstraint(fields=["subscription", "price"], name="uq_price_notice_subscription_id_price_id"),
+        ]
+
+
 class Purchase(models.Model):
     """Purchase"""
     id          = models.BigAutoField(primary_key=True)

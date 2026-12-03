@@ -45,7 +45,7 @@ services:
     <<: *app
     container_name: myus_notifier
     pull_policy: never
-    command: sh -c 'python manage.py notify_chat_expiring --settings config.settings.local'
+    command: sh -c 'python manage.py notify_price_changes --settings config.settings.local & python manage.py notify_chat_expiring --settings config.settings.local'
 
   mysql:
     container_name: myus_mysql

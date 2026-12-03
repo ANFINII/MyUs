@@ -20,7 +20,7 @@
 | メディア | 開発は `MEDIA_ROOT` のローカルディスクに置く。本番は `config/settings/prod.py` で `django-storages` を使って S3 に保存し、CloudFront の `MEDIA_DOMAIN` から配信する。接続先は `AWS_STORAGE_BUCKET_NAME`・`AWS_S3_REGION_NAME`・`MEDIA_DOMAIN`。S3 へは EC2 のロールで書くのでキーは要らない |
 | 配信しないメディア | 販売するハイレゾの FLAC は `HIRES_BUCKET_NAME` のバケットに置き、5分だけ使える署名付き URL で渡す。`STORAGES["private"]` を使う。画像の投稿の画像は変換せずに `PICTURE_BUCKET_NAME` のバケットに置き、1時間だけ使える署名付き URL で見せる。原寸を買った人にも同じファイルを渡し、一覧のサムネイルだけは縮めて公開のバケットに置く。漫画のページは `COMIC_BUCKET_NAME` のバケットに置き、1時間だけ使える署名付き URL で渡す |
 | 決済 | Stripe（webhook あり） |
-| 非同期処理 | 決済の反映の `worker`、動画とオーディオの変換の `encoder`、有料チャットの期限の通知の `notifier`。どれも DB を定期的に読む。一覧は [architecture.md](architecture.md) の「worker による非同期の処理」 |
+| 非同期処理 | 決済の反映の `worker`、動画とオーディオの変換の `encoder`、有料チャットの期限と値段の変更を知らせる `notifier`。どれも DB を定期的に読む。一覧は [architecture.md](architecture.md) の「worker による非同期の処理」 |
 | メール | 開発は `console.EmailBackend`（送信されない）。本番（`config/settings/prod.py`）は SMTP で送る。接続先は `EMAIL_HOST`・`EMAIL_PORT`・`EMAIL_HOST_USER`・`EMAIL_HOST_PASSWORD`、送信元は `EMAIL_FROM` |
 
 CI のワークフローは [architecture.md](architecture.md) の「静的解析・CI」、デプロイと Terraform のワークフローはこのページの「構成要素」と「運用ルール」にある。
@@ -70,7 +70,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 - 変換前のファイルを S3 から一時フォルダに取り出して変換し、結果を S3 に置く。変換の決まりは [myus.md](myus.md) の Video・Audio の節
 - `encoder` には `cpus: "1.0"` で CPU の上限を付け、同じ EC2 の API への影響を抑える
 - メモリが 2GB しかないので、コンテナごとにメモリの上限 `mem_limit` を付け、EC2 に 2GB のスワップを置いている。1 つのコンテナが使いすぎても、そのコンテナだけが落ちて `restart: always` で上がり直し、OS ごと固まらない
-- 1日に数回だけ動けばよい処理は、常に動くコンテナにしない。compose の `profiles: [job]` のサービスにして `up` では起動せず、systemd のタイマーから `docker compose run --rm` で起動して終わらせる。有料チャットの期限の通知 `notifier` がこの形
+- 1日に数回だけ動けばよい処理は、常に動くコンテナにしない。compose の `profiles: [job]` のサービスにして `up` では起動せず、systemd のタイマーから `docker compose run --rm` で起動して終わらせる。有料チャットの期限と値段の変更を知らせる `notifier` がこの形
 
 ### コスト目安（東京リージョン・月額）
 

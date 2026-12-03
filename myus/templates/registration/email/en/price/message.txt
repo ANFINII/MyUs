@@ -1,0 +1,14 @@
+Hi {{ nickname }},
+
+The monthly price of {{ name }} is changing from {{ old_price }} to {{ new_price }}.
+{{ applies }}
+
+If you do not want to continue at the new price, please cancel before then.
+
+▼ Check your subscription
+{{ action_url }}
+
+--
+MyUs
+https://myus.media
+This is a send-only address. For questions, contact support@myus.media.

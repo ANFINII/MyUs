@@ -1,12 +1,17 @@
 from dataclasses import replace
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import assert_never
+from myus.domain.channel.interface import ChannelInterface
 from myus.domain.es.interface import EventStoreInterface
 from myus.domain.es.projection.data import ProjectionProgressData
 from myus.domain.es.projection.interface import FilterOption as ProjectionProgressFilterOption, PageOption as ProjectionProgressPageOption, ProjectionProgressInterface, SortOption as ProjectionProgressSortOption
 from myus.domain.payment.customer.interface import PaymentCustomerInterface
 from myus.domain.payment.event.data import ProviderSubscriptionData
 from myus.domain.payment.plan import PLAN_MAP, get_plan
+from myus.domain.payment.price.interface import PriceInterface
+from myus.domain.payment.price_notice.data import PriceNoticeData
+from myus.domain.payment.price_notice.interface import FilterOption as PriceNoticeFilterOption, PageOption as PriceNoticePageOption, SortOption as PriceNoticeSortOption, PriceNoticeInterface
+from myus.domain.payment.product.data import ProductData
 from myus.domain.payment.provider.data import CancelFailedData, CancelResult, CancelSuccessData
 from myus.domain.payment.subscription.apply import replay
 from myus.domain.payment.subscription.data import SubscriptionData
@@ -19,14 +24,22 @@ from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import CommandError, ConflictError, FatalError, FindError, HistoryCorruptedError, HistoryError, NotFoundError, Result, ValidationError
 from myus.utils.enum.es import ProjectorName
-from myus.utils.enum.payment import CancelError, PaymentProvider, ProductType, SubscriptionStatus
+from myus.utils.enum.i18n import Locale
+from myus.utils.enum.payment import CancelError, PaymentProvider, ProductStatus, ProductType, SubscriptionStatus
 from myus.utils.enum.user import PlanName
+from myus.utils.functions.common import create_frontend_url
+from myus.utils.functions.mail import send_template_mail
+from myus.utils.functions.map import country_locale, mail_locale
+from myus.utils.functions.payment import price_text
 from myus.utils.functions.transaction import atomic_result
 from ..common import get_payment_repository, save_payment_customer_data
-from ..product.convert import get_price_data, get_subscription_price_data
+from ..product.convert import get_price_data, get_price_product_data, get_subscription_price_data
 from ...es.convert import handle_command
 from ...user.convert import save_user_data
 from ...user.core import get_user_data
+
+
+PRICE_NOTICE_DAYS = 30
 
 
 @Result.shield_exception()
@@ -407,3 +420,103 @@ def save_user_plan_data(user: UserAllData, state: SubscriptionState) -> Result[N
         return Result.err(ret.err_value)
 
     return Result.ok(None)
+
+
+@Result.shield_exception()
+def notify_price_change_data(subscription: SubscriptionData) -> Result[bool, FatalError]:
+    product_ret = get_price_product_data(subscription.price_id)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    product = product_ret.ok_value
+    if product is None or product.status != ProductStatus.ON_SALE or product.price.id == subscription.price_id:
+        return Result.ok(False)
+
+    notice_repo = injector.get(PriceNoticeInterface)
+    notice_ids_ret = notice_repo.get_ids(PriceNoticeFilterOption(subscription_id=subscription.id, price_id=product.price.id), PriceNoticeSortOption(), PriceNoticePageOption(limit=1))
+    if notice_ids_ret.is_err:
+        return Result.err(notice_ids_ret.err_value)
+
+    notice_ids = notice_ids_ret.ok_value
+    if len(notice_ids) > 0:
+        return Result.ok(False)
+
+    price_repo = injector.get(PriceInterface)
+    prices_ret = price_repo.bulk_get([subscription.price_id])
+    if prices_ret.is_err:
+        return Result.err(prices_ret.err_value)
+
+    prices = prices_ret.ok_value
+    customer_repo = injector.get(PaymentCustomerInterface)
+    customers_ret = customer_repo.bulk_get([subscription.payment_customer_id])
+    if customers_ret.is_err:
+        return Result.err(customers_ret.err_value)
+
+    customers = customers_ret.ok_value
+    if len(prices) == 0 or len(customers) == 0:
+        log.error("not found", subscription_id=subscription.id)
+        return Result.ok(False)
+
+    user_ret = get_user_data(user_id=customers[0].user_id)
+    if user_ret.is_err:
+        return Result.err(user_ret.err_value)
+
+    user = user_ret.ok_value
+    if user is None:
+        log.error("not found", subscription_id=subscription.id)
+        return Result.ok(False)
+
+    name_ret = get_product_name_data(product)
+    if name_ret.is_err:
+        return Result.err(name_ret.err_value)
+
+    name, path = name_ret.ok_value
+    old_price = prices[0]
+    new_price = product.price
+    locale = country_locale(user.profile.country)
+    is_raised = new_price.amount > old_price.amount
+    applies_on = (datetime.now(timezone.utc) + timedelta(days=PRICE_NOTICE_DAYS)).date()
+    context = {
+        "nickname": user.user.nickname,
+        "name": name,
+        "old_price": price_text(old_price.amount, old_price.currency, locale),
+        "new_price": price_text(new_price.amount, new_price.currency, locale),
+        "applies": price_applies_text(is_raised, applies_on, locale),
+        "action_url": f"{create_frontend_url(locale)}{path}",
+    }
+    if not send_template_mail(f"registration/email/{mail_locale(locale).value}/price", context, user.user.email):
+        log.error("price notice not sent", subscription_id=subscription.id)
+        return Result.ok(False)
+
+    save_ret = notice_repo.bulk_save([PriceNoticeData(id=0, subscription_id=subscription.id, price_id=new_price.id, notified_at=datetime.now(timezone.utc))])
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    log.info("price notice sent", subscription_id=subscription.id, price_id=new_price.id)
+    return Result.ok(True)
+
+
+@Result.shield_exception()
+def get_product_name_data(product: ProductData) -> Result[tuple[str, str], FatalError]:
+    if product.type == ProductType.PLAN:
+        return Result.ok((product.name, "/setting/payment"))
+
+    repo = injector.get(ChannelInterface)
+    channels_ret = repo.bulk_get([product.items[0].object_id] if len(product.items) > 0 else [])
+    if channels_ret.is_err:
+        return Result.err(channels_ret.err_value)
+
+    channels = channels_ret.ok_value
+    if len(channels) == 0:
+        return Result.ok((product.name, "/setting/payment"))
+
+    channel = channels[0]
+    return Result.ok((channel.name, f"/userpage/{channel.owner.ulid}"))
+
+
+def price_applies_text(is_raised: bool, applies_on: date, locale: Locale) -> str:
+    if not is_raised:
+        return "次の請求から変わります。" if locale == Locale.JA else "It changes from your next bill."
+    if locale == Locale.JA:
+        return f"{applies_on.year}年{applies_on.month}月{applies_on.day}日 以降の請求から変わります。"
+    return f"It changes from your first bill on or after {applies_on.isoformat()}."

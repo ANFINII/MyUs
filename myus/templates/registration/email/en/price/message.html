@@ -1,0 +1,12 @@
+{% extends "registration/email/base.html" %}
+{% block lang %}en{% endblock %}
+{% block title %}Your monthly price is changing{% endblock %}
+{% block preheader %}The monthly price of {{ name }} is changing to {{ new_price }}.{% endblock %}
+{% block heading %}Your monthly price is changing{% endblock %}
+{% block lead %}Hi {{ nickname }}, the monthly price of {{ name }} is changing from {{ old_price }} to {{ new_price }}. If you do not want to continue at the new price, please cancel before then.{% endblock %}
+{% block button %}Check your subscription{% endblock %}
+{% block limit_label %}When{% endblock %}
+{% block limit %}{{ applies }}{% endblock %}
+{% block fallback %}If the button does not work, paste this URL into your browser.{% endblock %}
+{% block ignore %}We are sending this notice to current subscribers.{% endblock %}
+{% block footer %}This is a send-only address. For questions, contact support@myus.media.{% endblock %}

@@ -1,0 +1,14 @@
+{{ nickname }} さん
+
+{{ name }} の月額が {{ old_price }} から {{ new_price }} に変わります。
+{{ applies }}
+
+新しい月額で続けない場合は、それまでに解約してください。
+
+▼ 契約を確かめる
+{{ action_url }}
+
+--
+MyUs
+https://myus.media
+このメールは送信専用です。お問い合わせは support@myus.media まで。

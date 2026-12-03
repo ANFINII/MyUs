@@ -30,6 +30,7 @@ from myus.adapter.outbound.db.payment.payout.repository import PayoutRepository
 from myus.adapter.outbound.db.payment.product.repository import ProductRepository
 from myus.adapter.outbound.db.payment.price.repository import PriceRepository
 from myus.adapter.outbound.db.payment.price_external.repository import PriceExternalRepository
+from myus.adapter.outbound.db.payment.price_notice.repository import PriceNoticeRepository
 from myus.adapter.outbound.db.payment.purchase.repository import PurchaseRepository
 from myus.adapter.outbound.db.payment.seller.repository import PaymentSellerRepository
 from myus.adapter.outbound.db.payment.subscription.repository import SubscriptionRepository
@@ -79,6 +80,7 @@ from myus.domain.payment.payout.interface import PayoutInterface
 from myus.domain.payment.product.interface import ProductInterface
 from myus.domain.payment.price.interface import PriceInterface
 from myus.domain.payment.price_external.interface import PriceExternalInterface
+from myus.domain.payment.price_notice.interface import PriceNoticeInterface
 from myus.domain.payment.provider.interface import PaymentInterface
 from myus.domain.payment.purchase.interface import PurchaseInterface
 from myus.domain.payment.seller.interface import PaymentSellerInterface
@@ -291,6 +293,10 @@ class PaymentModule(Module):
     @provider
     def provide_price_external_repository(self) -> PriceExternalInterface:
         return PriceExternalRepository()
+
+    @provider
+    def provide_price_notice_repository(self) -> PriceNoticeInterface:
+        return PriceNoticeRepository()
 
     @provider
     def provide_purchase_repository(self) -> PurchaseInterface:
