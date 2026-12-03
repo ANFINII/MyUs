@@ -53,35 +53,7 @@ flowchart LR
 
 ## バックエンド
 
-### ディレクトリ構成（`myus/`）
-
-| ディレクトリ | 役割 |
-|---|---|
-| `config/` | Django の設定・`urls.py`・`asgi.py`・ミドルウェア |
-| `myus/` | アプリのパッケージ（下の「レイヤー構成」） |
-| `tests/` | テスト（pytest）。本番で動くコードではないのでパッケージの外に置く |
-| `static/` | 管理画面の CSS・画像の初期値 |
-| `templates/` | 管理画面の上書き・メールの文面 |
-
-### レイヤー構成（`myus/myus/`）
-
-層ごとの責務と依存してよいもの、`adapter`・`usecase`・`domain` の中のファイルは [backend.md](backend.md) の「層の責務」と「ドメイン」にある。ここにはそれ以外の置き場を書く。
-
-| ディレクトリ | 役割 |
-|---|---|
-| `adapter/inbound/common/` | どの router も使うスキーマ。`ErrorOut`・`SuccessOut` など |
-| `adapter/inbound/websocket/consumer.py` | WebSocket の consumer |
-| `adapter/inbound/routers.py` | django-ninja のルーターをまとめて登録する。`config/urls.py` が読む |
-| `adapter/outbound/db/common.py` | repository の共通の部品。`get_save_new_ids`・`page_queryset`・`sort_ids` |
-| `injectors/` | interface と実装の対応付け `module.py` |
-| `utils/` | どの層からも使う部品。`common/` の `Result`・logger、`constants/`・`enum/`・`functions/`。汎用の関数は `functions/common.py` |
-| `db/` | Django のモデル `models/`・マイグレーション（Git の管理外）・管理コマンド `management/commands/`・管理画面 `admin.py` |
-| `backends.py` | 管理画面のログインの backend |
-
-### 構成の方針
-
-- パッケージ名は製品名の `myus`。Django の app の `label` の `myus` とテーブル名は変えない
-- adapter は入ってくる側の `inbound/` と出ていく側の `outbound/` に分け、`outbound/` は出ていく先の `db/`・`payment/`・`ai/` で分ける
+- ディレクトリと層の置き場は [backend.md](backend.md) の「アーキテクチャ」、domain の決まりは「ドメイン」にある
 
 ## フロントエンド
 
