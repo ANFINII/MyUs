@@ -42,19 +42,19 @@
     justify-content: center;
     align-items: center;
     flex-shrink: 0;
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     padding: 0;
     color: rgb(220, 220, 220);
     border: none;
     border-radius: 4px;
     background: none;
-    transition: background 0.2s, color 0.2s;
+    transition: background 0.1s, color 0.1s;
     cursor: pointer;
 
     &:hover {
       color: rgb(255, 255, 255);
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.15);
     }
 
     &.active {
