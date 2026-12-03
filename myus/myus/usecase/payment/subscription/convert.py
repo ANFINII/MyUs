@@ -12,7 +12,7 @@ from myus.domain.payment.price.interface import PriceInterface
 from myus.domain.payment.price_notice.data import PriceNoticeData
 from myus.domain.payment.price_notice.interface import FilterOption as PriceNoticeFilterOption, PageOption as PriceNoticePageOption, SortOption as PriceNoticeSortOption, PriceNoticeInterface
 from myus.domain.payment.product.data import ProductData
-from myus.domain.payment.provider.data import CancelFailedData, CancelResult, CancelSuccessData
+from myus.domain.payment.provider.data import CancelFailedData, CancelResult, CancelSuccessData, PlanChangeFailedData, PlanChangeSuccessData, PriceCreateFailedData
 from myus.domain.payment.subscription.apply import replay
 from myus.domain.payment.subscription.data import SubscriptionData
 from myus.domain.payment.subscription.decide import accept_provider_state, request_cancellation, fail_cancellation
@@ -33,7 +33,7 @@ from myus.utils.functions.map import country_locale, mail_locale
 from myus.utils.functions.payment import price_text
 from myus.utils.functions.transaction import atomic_result
 from ..common import get_payment_repository, save_payment_customer_data
-from ..product.convert import get_price_data, get_price_product_data, get_subscription_price_data
+from ..product.convert import get_price_data, get_price_external_id_data, get_price_product_data, get_subscription_price_data
 from ...es.convert import handle_command
 from ...user.convert import save_user_data
 from ...user.core import get_user_data
@@ -423,6 +423,23 @@ def save_user_plan_data(user: UserAllData, state: SubscriptionState) -> Result[N
 
 
 @Result.shield_exception()
+def get_live_subscriptions_data() -> Result[list[SubscriptionData], FatalError]:
+    repo = injector.get(SubscriptionInterface)
+    ids_ret = repo.get_ids(SubscriptionFilterOption(), SubscriptionSortOption(), SubscriptionPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    not_canceled_at = datetime.min.replace(tzinfo=timezone.utc)
+    return Result.ok([o for o in objs if o.price_id != 0 and o.status in (SubscriptionStatus.ACTIVE, SubscriptionStatus.PAST_DUE) and o.canceled_at == not_canceled_at])
+
+
+@Result.shield_exception()
 def notify_price_change_data(subscription: SubscriptionData) -> Result[bool, FatalError]:
     product_ret = get_price_product_data(subscription.price_id)
     if product_ret.is_err:
@@ -494,6 +511,88 @@ def notify_price_change_data(subscription: SubscriptionData) -> Result[bool, Fat
 
     log.info("price notice sent", subscription_id=subscription.id, price_id=new_price.id)
     return Result.ok(True)
+
+
+@Result.shield_exception()
+def apply_price_change_data(subscription: SubscriptionData) -> Result[bool, FatalError]:
+    product_ret = get_price_product_data(subscription.price_id)
+    if product_ret.is_err:
+        return Result.err(product_ret.err_value)
+
+    product = product_ret.ok_value
+    if product is None or product.status != ProductStatus.ON_SALE or product.price.id == subscription.price_id:
+        return Result.ok(False)
+
+    notice_repo = injector.get(PriceNoticeInterface)
+    notice_ids_ret = notice_repo.get_ids(PriceNoticeFilterOption(subscription_id=subscription.id, price_id=product.price.id), PriceNoticeSortOption(), PriceNoticePageOption(limit=1))
+    if notice_ids_ret.is_err:
+        return Result.err(notice_ids_ret.err_value)
+
+    notice_ids = notice_ids_ret.ok_value
+    notices_ret = notice_repo.bulk_get(notice_ids)
+    if notices_ret.is_err:
+        return Result.err(notices_ret.err_value)
+
+    notices = notices_ret.ok_value
+    price_repo = injector.get(PriceInterface)
+    prices_ret = price_repo.bulk_get([subscription.price_id])
+    if prices_ret.is_err:
+        return Result.err(prices_ret.err_value)
+
+    prices = prices_ret.ok_value
+    if len(notices) == 0 or len(prices) == 0:
+        return Result.ok(False)
+
+    now = datetime.now(timezone.utc)
+    is_raised = product.price.amount > prices[0].amount
+    if is_raised and notices[0].notified_at > now - timedelta(days=PRICE_NOTICE_DAYS):
+        return Result.ok(False)
+
+    customer_repo = injector.get(PaymentCustomerInterface)
+    customers_ret = customer_repo.bulk_get([subscription.payment_customer_id])
+    if customers_ret.is_err:
+        return Result.err(customers_ret.err_value)
+
+    customers = customers_ret.ok_value
+    if len(customers) == 0:
+        log.error("not found", subscription_id=subscription.id)
+        return Result.ok(False)
+
+    name_ret = get_product_name_data(product)
+    if name_ret.is_err:
+        return Result.err(name_ret.err_value)
+
+    name, _ = name_ret.ok_value
+    provider = customers[0].provider
+    price_external_ret = get_price_external_id_data(provider, product, name)
+    if price_external_ret.is_err:
+        return Result.err(price_external_ret.err_value)
+
+    price_external_id = price_external_ret.ok_value
+    if isinstance(price_external_id, PriceCreateFailedData):
+        log.error("price not created", subscription_id=subscription.id, error=price_external_id.error.value, message=price_external_id.message)
+        return Result.ok(False)
+
+    payment_repo = get_payment_repository(provider)
+    change_ret = payment_repo.change_price(subscription.external_id, price_external_id, f"price_change_{subscription.external_id}_{product.price.ulid}")
+    if change_ret.is_err:
+        return Result.err(change_ret.err_value)
+
+    change = change_ret.ok_value
+    match change:
+        case PlanChangeSuccessData(subscription=provider_subscription):
+            save_ret = atomic_result(lambda: save_provider_subscription_data(provider_subscription, now))
+            if save_ret.is_err:
+                log.error("price change not saved", subscription_id=subscription.id, error=str(save_ret.err_value))
+                return Result.err(FatalError("Price change not saved"))
+
+            log.info("price changed", subscription_id=subscription.id, price_id=product.price.id)
+            return Result.ok(True)
+        case PlanChangeFailedData(error=error, message=message):
+            log.error("price change failed", subscription_id=subscription.id, error=error.value, message=message)
+            return Result.ok(False)
+        case _:
+            assert_never(change)
 
 
 @Result.shield_exception()

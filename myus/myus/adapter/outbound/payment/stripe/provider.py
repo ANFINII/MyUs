@@ -169,6 +169,30 @@ class StripeProvider(PaymentInterface):
         return Result.ok(PlanChangeSuccessData(subscription=convert_stripe_subscription(subscription)))
 
     @Result.shield_exception()
+    def change_price(self, external_id: str, price_external_id: str, idempotency_key: str) -> Result[PlanChangeResult, FatalError]:
+        stripe.api_key = settings.STRIPE_SECRET_KEY
+        try:
+            current = stripe.Subscription.retrieve(external_id)
+            item_id = current["items"]["data"][0]["id"]
+            subscription = stripe.Subscription.modify(
+                external_id,
+                items=[{"id": item_id, "price": price_external_id}],
+                proration_behavior="none",
+                idempotency_key=idempotency_key,
+            )
+        except stripe.InvalidRequestError as e:
+            log.warning("not found", external_id=external_id, exc=e)
+            return Result.ok(PlanChangeFailedData(error=PlanChangeError.NOT_FOUND, message=str(e)))
+        except stripe.APIConnectionError as e:
+            log.error("network error", exc=e)
+            return Result.ok(PlanChangeFailedData(error=PlanChangeError.NETWORK_ERROR, message=str(e)))
+        except stripe.StripeError as e:
+            log.error("api error", exc=e)
+            return Result.ok(PlanChangeFailedData(error=PlanChangeError.PROVIDER_REJECTED, message=str(e)))
+
+        return Result.ok(PlanChangeSuccessData(subscription=convert_stripe_subscription(subscription)))
+
+    @Result.shield_exception()
     def get_subscription(self, external_id: str) -> Result[ProviderSubscriptionData, FatalError]:
         stripe.api_key = settings.STRIPE_SECRET_KEY
         subscription = stripe.Subscription.retrieve(external_id)

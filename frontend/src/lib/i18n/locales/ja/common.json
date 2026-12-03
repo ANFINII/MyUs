@@ -721,7 +721,7 @@
       "membershipPrice": "月 {{price}}",
       "membershipOpen": "メンバーシップを開く",
       "membershipPriceLabel": "月額 {{currency}}",
-      "membershipHint": "300〜10,000 の間で決めます。変えると、これから入る人の月額だけが変わります。閉じると、今のメンバーは期間の終わりまで見られます。",
+      "membershipHint": "300〜10,000 の間で決めます。変えると、今のメンバーにはメールで知らせ、30日後より後の請求から新しい月額になります。値下げは次の請求からです。閉じると、今のメンバーは期間の終わりまで見られます。",
       "membershipPlanHint": "メンバーシップは Premium 以上のプランで開けます。",
       "membershipSellerHint": "開設するには、売上を受け取る口座の登録が必要です。",
       "membershipSaved": "メンバーシップを保存しました",

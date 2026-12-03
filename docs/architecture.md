@@ -514,7 +514,7 @@ flowchart LR
 |---|---|---|
 | `myus_worker` | `process_payment_events` | 決済のイベントを反映する |
 | `myus_encoder` | `encode_videos` | 動画を HLS に、オーディオを MP3 に変換する |
-| `myus_notifier` | `notify_chat_expiring`・`notify_price_changes` | 有料チャットの期限を知らせる。値段が替わった契約の人にメールで知らせる |
+| `myus_notifier` | `notify_chat_expiring`・`notify_price_changes`・`apply_price_changes` | 有料チャットの期限を知らせる。値段が替わった契約の人にメールで知らせ、知らせてから30日たった契約の値段を差し替える |
 
 どれも DB を決まった間隔で読む形で始めている。件数が増えたら Redis Streams か SQS を考える。
 

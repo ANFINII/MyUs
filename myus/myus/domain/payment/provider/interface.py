@@ -35,6 +35,10 @@ class PaymentInterface(ABC):
         ...
 
     @abstractmethod
+    def change_price(self, external_id: str, price_external_id: str, idempotency_key: str) -> Result[PlanChangeResult, FatalError]:
+        ...
+
+    @abstractmethod
     def get_subscription(self, external_id: str) -> Result[ProviderSubscriptionData, FatalError]:
         ...
 
