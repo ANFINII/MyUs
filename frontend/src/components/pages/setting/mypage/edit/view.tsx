@@ -180,10 +180,9 @@ export default function SettingMypageEdit(props: Props): React.JSX.Element {
             <span>{price ? t('setting.mypage.membershipPrice', { price: formatPrice(price.amount, price.currency, i18n.language) }) : t('setting.mypage.membershipNone')}</span>
             <Button color="white" size="s" name={price ? t('action.edit') : t('setting.mypage.membershipCreate')} onClick={handleModal} />
           </HStack>
+          <MembershipModal open={isModal} onClose={handleModal} channelUlid={channelUlid} plan={mypage.plan} />
         </TableRow>
       </Table>
-
-      <MembershipModal key={channelUlid} open={isModal} onClose={handleModal} channelUlid={channelUlid} plan={mypage.plan} />
     </Main>
   )
 }

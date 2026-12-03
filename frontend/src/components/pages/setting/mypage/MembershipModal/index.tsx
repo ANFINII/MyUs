@@ -69,7 +69,7 @@ export default function MembershipModal(props: Props): React.JSX.Element {
   const actions = isOpenable ? [save, cancel] : [cancel]
 
   return (
-    <Modal open={open} onClose={handleClose} title={t('setting.mypage.membership')} size="s" actions={actions}>
+    <Modal open={open} onClose={handleClose} title={t('setting.mypage.membership')} actions={actions}>
       <VStack gap="8">
         <ToggleCard label={t('setting.mypage.membershipOpen')} isActive={isOpen} disable={!isOpenable} onClick={isOpenable ? handleOpen : undefined} />
         {!isOpenable && <PlanHint text={isPlanOk ? t('manage.form.saleSellerHint') : t('setting.mypage.membershipPlanHint')} />}
