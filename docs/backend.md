@@ -542,7 +542,7 @@ if update_ret.is_err:
 ## テスト
 
 - pytest を使う。Django の TestCase は使わない
-- 今は決済など絶対に失敗できない所だけテストを書く: webhook・Stripe の署名の検証・退会時のサブスク解約・決済のイベントの反映
+- 今は決済など絶対に失敗できない所だけテストを書く: webhook・Stripe の署名の検証・決済のイベントの反映・退会時のサブスク解約・メンバーシップを閉じたときの解約・値段の変更の知らせと差し替え・止めた商品を売らないこと
 - `@pytest.mark.django_db` で DB につなぐ
 - 実行: `uv run pytest`。対象は `tests/` で、CI でも実行する
 - テスト用 DB は `--nomigrations` でモデルから直接作る。DB を作る権限のあるユーザーで実行する
