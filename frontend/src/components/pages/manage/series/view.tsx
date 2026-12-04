@@ -21,6 +21,7 @@ import Input from 'components/parts/Input'
 import SelectBox from 'components/parts/Input/SelectBox'
 import Link from 'components/parts/Link'
 import Modal from 'components/parts/Modal'
+import SelectionBar from 'components/widgets/SelectionBar'
 import style from '../Media.module.scss'
 import ManageHeader from '../_container/Header'
 import ManageTable from '../_container/Table'
@@ -135,7 +136,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
   ]
 
   const button = (
-    <ManageHeader count={selectedKeys.size} ulid={channel} options={channelOptions} loading={loading} onDelete={handleDeleteSubmit} onChange={handleChannel}>
+    <ManageHeader ulid={channel} options={channelOptions} onChange={handleChannel}>
       <Button color="green" size="s" name={t('manage.button.new')} onClick={handleModal} />
     </ManageHeader>
   )
@@ -146,6 +147,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
         table={{ datas: data.items, columns, rowKey: (s) => s.ulid }}
         selection={{ keys: selectedKeys, onChange: setSelectedKeys }}
       />
+      <SelectionBar count={selectedKeys.size} loading={loading} onClear={() => setSelectedKeys(new Set())} onDelete={handleDeleteSubmit} />
       <Modal
         open={isModal}
         onClose={handleModal}

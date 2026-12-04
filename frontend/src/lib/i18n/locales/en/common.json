@@ -482,6 +482,7 @@
     },
     "header": {
       "selected": "{{count}} selected",
+      "clear": "Clear selection",
       "delete": "Delete"
     },
     "button": {

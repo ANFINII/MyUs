@@ -1,0 +1,44 @@
+.selection_bar {
+  position: sticky;
+  bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 520px;
+  padding: 8px 12px;
+  margin: 16px auto 0;
+  box-sizing: border-box;
+  font-size: 13px;
+  color: rgb(255, 255, 255);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(20, 30, 50, 0.25);
+  background: rgb(35, 40, 45);
+
+  .left,
+  .right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .clear {
+    padding: 4px 12px;
+    font: inherit;
+    color: inherit;
+    border: 1px solid rgb(110, 115, 130);
+    border-radius: 5px;
+    background: transparent;
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  .count {
+    white-space: nowrap;
+  }
+}

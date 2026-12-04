@@ -19,6 +19,7 @@ import ExImage from 'components/parts/ExImage'
 import IconArrow from 'components/parts/Icon/Arrow'
 import Toggle from 'components/parts/Input/Toggle'
 import Link from 'components/parts/Link'
+import SelectionBar from 'components/widgets/SelectionBar'
 import style from '../../Media.module.scss'
 import ManageEncodeStatus from '../EncodeStatus'
 import ManageHeader from '../Header'
@@ -181,7 +182,7 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
   }
 
   const button = (
-    <ManageHeader count={selectedKeys.size} ulid={channelUlid} options={channelOptions} loading={loading} onDelete={handleDeleteSubmit} onChange={handleChannel}>
+    <ManageHeader ulid={channelUlid} options={channelOptions} onChange={handleChannel}>
       <Button color="green" size="s" name={t('manage.button.new')} onClick={handleCreate} />
     </ManageHeader>
   )
@@ -193,6 +194,7 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
         selection={{ keys: selectedKeys, onChange: setSelectedKeys }}
         pagination={{ current: currentPage, total: totalPages, onChange: handlePage }}
       />
+      <SelectionBar count={selectedKeys.size} loading={loading} onClear={() => setSelectedKeys(new Set())} onDelete={handleDeleteSubmit} />
     </Main>
   )
 }

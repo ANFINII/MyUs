@@ -473,6 +473,7 @@
     },
     "header": {
       "selected": "{{count}}件選択",
+      "clear": "選択を解除",
       "delete": "削除"
     },
     "button": {
