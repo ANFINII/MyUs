@@ -1,14 +1,12 @@
 from django.db import transaction
 from django.db.models import Q
 from django.db.models.query import QuerySet
-from myus.db.models.interaction import Comment
 from myus.db.models.user import User, UserProfile, UserMypage, UserCustom, UserNotification, UserPlan
 from myus.domain.user.data import UserAllData
 from myus.domain.user.interface import FilterOption, PageOption, SortOption, UserInterface
 from myus.domain.user.validation import validate
 from myus.utils.common.result import FatalError, Result
-from myus.utils.enum.media import MediaType
-from ._convert import convert_data, get_media_model, marshal_mypage_data, marshal_user_custom_data, marshal_user_notification_data, marshal_profile_data, marshal_user_data, marshal_user_plan_data
+from ._convert import convert_data, marshal_mypage_data, marshal_user_custom_data, marshal_user_notification_data, marshal_profile_data, marshal_user_data, marshal_user_plan_data
 from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
@@ -113,27 +111,6 @@ class UserRepository(UserInterface):
             return Result.ok(None)
 
         return Result.ok(obj.id)
-
-    @Result.shield_exception()
-    def media_like(self, user_id: int, media_type: MediaType, media_id: int) -> Result[tuple[bool, int], FatalError]:
-        model_class = get_media_model(media_type)
-        obj = model_class.objects.only("id").get(id=media_id)
-        is_like = obj.like.filter(id=user_id).exists()
-        if is_like:
-            obj.like.remove(user_id)
-        else:
-            obj.like.add(user_id)
-        return Result.ok((not is_like, obj.like.count()))
-
-    @Result.shield_exception()
-    def comment_like(self, user_id: int, comment_id: int) -> Result[tuple[bool, int], FatalError]:
-        obj = Comment.objects.only("id").get(id=comment_id)
-        is_like = obj.like.filter(id=user_id).exists()
-        if is_like:
-            obj.like.remove(user_id)
-        else:
-            obj.like.add(user_id)
-        return Result.ok((not is_like, obj.like.count()))
 
     @Result.shield_exception()
     def save_follow_count(self, follower_id: int, followee_id: int, follower_count: int, followee_count: int) -> Result[None, FatalError]:

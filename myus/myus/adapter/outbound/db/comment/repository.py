@@ -5,7 +5,7 @@ from myus.domain.comment.data import CommentData
 from myus.domain.comment.interface import CommentInterface, FilterOption, PageOption, SortOption
 from myus.utils.common.result import FatalError, Result
 from ._convert import convert_data, marshal_data
-from ..common import get_save_new_ids, page_queryset, sort_ids
+from ..common import get_save_new_ids, page_queryset, sort_ids, toggle_like
 
 
 COMMENT_FIELDS = ["author_id", "parent_id", "type_no", "type_name", "object_id", "text", "deleted_at", "updated_at"]
@@ -64,3 +64,8 @@ class CommentRepository(CommentInterface):
 
         liked_ids = set(Comment.objects.filter(id__in=ids, like__id=user_id).values_list("id", flat=True))
         return Result.ok(list(liked_ids))
+
+    @Result.shield_exception()
+    def save_like(self, comment_id: int, user_id: int) -> Result[tuple[bool, int], FatalError]:
+        obj = Comment.objects.only("id").get(id=comment_id)
+        return Result.ok(toggle_like(obj.like, user_id))

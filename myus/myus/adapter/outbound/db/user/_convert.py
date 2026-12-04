@@ -1,12 +1,9 @@
-from typing import assert_never
 from django_ulid.models import ulid
 from django.contrib.auth.hashers import make_password
-from myus.db.models.media import Video, Audio, Blog, Comic, Picture, Chat
 from myus.db.models.user import User, UserProfile, UserMypage, UserCustom, UserNotification, UserPlan
 from myus.domain.user.data import UserMypageData, UserProfileData, UserAllData, UserCustomData, UserCustomAiData, UserData, UserNotificationData, UserPlanData
 from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.i18n import Country
-from myus.utils.enum.media import MediaType
 from myus.utils.enum.user import BarColor, PlayerColor
 
 
@@ -193,21 +190,3 @@ def marshal_user_plan_data(user: User, data: UserAllData) -> UserPlan:
         started_at=user_plan.started_at,
         ends_at=user_plan.ends_at,
     )
-
-
-def get_media_model(media_type: MediaType) -> type[Video] | type[Audio] | type[Blog] | type[Comic] | type[Picture] | type[Chat]:
-    match media_type:
-        case MediaType.VIDEO:
-            return Video
-        case MediaType.AUDIO:
-            return Audio
-        case MediaType.BLOG:
-            return Blog
-        case MediaType.COMIC:
-            return Comic
-        case MediaType.PICTURE:
-            return Picture
-        case MediaType.CHAT:
-            return Chat
-        case _:
-            assert_never(media_type)

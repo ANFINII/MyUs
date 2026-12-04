@@ -34,7 +34,6 @@ def get_user_data(user_id: int = 0, ulid: str = "") -> Result[UserAllData | None
 
 @Result.shield_exception()
 def like_media(user_id: int, media_type: MediaType, ulid: str) -> Result[LikeDTO, FindError]:
-    repo = injector.get(UserInterface)
     media_repo = get_media_repository(media_type)
     ids_ret = media_repo.get_ids(MediaFilterOption(ulid=ulid, is_published=True), MediaSortOption(), MediaPageOption())
     if ids_ret.is_err:
@@ -49,7 +48,7 @@ def like_media(user_id: int, media_type: MediaType, ulid: str) -> Result[LikeDTO
         return Result.err(medias_ret.err_value)
 
     medias = medias_ret.ok_value
-    like_ret = repo.media_like(user_id, media_type, ids[0])
+    like_ret = media_repo.save_like(ids[0], user_id)
     if like_ret.is_err:
         return Result.err(like_ret.err_value)
 
@@ -64,7 +63,6 @@ def like_media(user_id: int, media_type: MediaType, ulid: str) -> Result[LikeDTO
 
 @Result.shield_exception()
 def like_comment(user_id: int, ulid: str) -> Result[LikeDTO, FindError]:
-    repo = injector.get(UserInterface)
     comment_repo = injector.get(CommentInterface)
     ids_ret = comment_repo.get_ids(CommentFilterOption(ulid=ulid), CommentSortOption(), CommentPageOption())
     if ids_ret.is_err:
@@ -74,7 +72,7 @@ def like_comment(user_id: int, ulid: str) -> Result[LikeDTO, FindError]:
     if len(ids) == 0:
         return Result.err(NotFoundError("error.commentNotFound"))
 
-    like_ret = repo.comment_like(user_id, ids[0])
+    like_ret = comment_repo.save_like(ids[0], user_id)
     if like_ret.is_err:
         return Result.err(like_ret.err_value)
 
