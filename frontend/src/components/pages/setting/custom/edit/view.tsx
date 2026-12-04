@@ -47,7 +47,7 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
 
   const handleBack = () => router.push('/setting/custom')
   const handleAdShown = () => setValues((prev) => ({ ...prev, isAdShown: !prev.isAdShown }))
-  const handleHistoryRecorded = () => setValues((prev) => ({ ...prev, isHistoryRecorded: !prev.isHistoryRecorded }))
+  const handleHistorySaved = () => setValues((prev) => ({ ...prev, isHistorySaved: !prev.isHistorySaved }))
   const handleBarColor = (barColor: BarColor) => setValues((prev) => ({ ...prev, barColor }))
   const handlePlayerColor = (playerColor: PlayerColor) => setValues((prev) => ({ ...prev, playerColor }))
 
@@ -86,7 +86,7 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
         </TableRow>
         <TableRow isIndent label={t('setting.custom.historyRecord')}>
           <HStack gap="6">
-            <Toggle isActive={values.isHistoryRecorded} onClick={handleHistoryRecorded} />
+            <Toggle isActive={values.isHistorySaved} onClick={handleHistorySaved} />
             <span>{t('setting.custom.historyRecordDescription')}</span>
           </HStack>
         </TableRow>

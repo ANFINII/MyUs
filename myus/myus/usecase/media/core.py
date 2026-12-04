@@ -55,7 +55,7 @@ def get_home(limit: int, search: str, sort: MediaSort) -> Result[HomeDTO, FatalE
 @Result.shield_exception()
 def increment_media_view(user_id: int | None, media_type: MediaType, ulid: str, source: AnalyticsSource, ip_address: str) -> Result[int, FindError]:
     region = None
-    is_history_recorded = True
+    is_history_saved = True
     if user_id is not None:
         user_ret = get_user_data(user_id=user_id)
         if user_ret.is_err:
@@ -64,7 +64,7 @@ def increment_media_view(user_id: int | None, media_type: MediaType, ulid: str, 
         user = user_ret.ok_value
         if user is not None:
             region = prefecture_region(user.profile.country, user.profile.prefecture)
-            is_history_recorded = user.custom.is_history_recorded
+            is_history_saved = user.custom.is_history_saved
 
     repo = get_media_repository(media_type)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid, is_published=True), SortOption(), PageOption(limit=1))
@@ -86,12 +86,12 @@ def increment_media_view(user_id: int | None, media_type: MediaType, ulid: str, 
     if view_ret.is_err:
         return Result.err(view_ret.err_value)
 
-    if user_id is not None and is_history_recorded and media_type not in (MediaType.VIDEO, MediaType.AUDIO):
+    if user_id is not None and is_history_saved and media_type not in (MediaType.VIDEO, MediaType.AUDIO):
         history_ret = save_watch_history_data(user_id, media_type, obj.id, 0)
         if history_ret.is_err:
             return Result.err(history_ret.err_value)
 
-    if user_id is not None and user_id != obj.channel.owner.id and is_history_recorded:
+    if user_id is not None and user_id != obj.channel.owner.id and is_history_saved:
         view_channel_ret = atomic_result(lambda: save_analytics_viewer_data(channel_analytics_data(obj.channel), user_id))
         if view_channel_ret.is_err:
             return Result.err(view_channel_ret.err_value)

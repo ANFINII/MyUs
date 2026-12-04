@@ -16,7 +16,7 @@ PROFILE_FIELDS = [
     "country", "postal_code", "prefecture", "city", "street",
 ]
 MYPAGE_FIELDS = ["banner", "email", "bio"]
-CUSTOM_FIELDS = ["is_ad_shown", "is_history_recorded", "bar_color", "player_color", "ai_provider", "ai_encrypted_key", "ai_key_suffix"]
+CUSTOM_FIELDS = ["is_ad_shown", "is_history_saved", "bar_color", "player_color", "ai_provider", "ai_encrypted_key", "ai_key_suffix"]
 NOTIFICATION_FIELDS = [
     "is_video", "is_audio", "is_blog", "is_comic", "is_picture",
     "is_chat", "is_follow", "is_reply", "is_mention", "is_like", "is_views", "is_relation",

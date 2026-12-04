@@ -69,7 +69,7 @@ def user_custom_data(user_custom: UserCustom) -> UserCustomData:
         bar_color=BarColor(user_custom.bar_color),
         player_color=PlayerColor(user_custom.player_color),
         is_ad_shown=user_custom.is_ad_shown,
-        is_history_recorded=user_custom.is_history_recorded,
+        is_history_saved=user_custom.is_history_saved,
         ai=user_custom_ai_data(user_custom) if user_custom.ai_provider else None,
     )
 
@@ -157,7 +157,7 @@ def marshal_user_custom_data(user: User, data: UserAllData) -> UserCustom:
         bar_color=custom.bar_color,
         player_color=custom.player_color,
         is_ad_shown=custom.is_ad_shown,
-        is_history_recorded=custom.is_history_recorded,
+        is_history_saved=custom.is_history_saved,
         ai_provider=custom.ai.provider.value if custom.ai else "",
         ai_encrypted_key=custom.ai.encrypted_key if custom.ai else "",
         ai_key_suffix=custom.ai.key_suffix if custom.ai else "",

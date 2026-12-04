@@ -104,15 +104,15 @@ class UserMypage(models.Model):
 
 class UserCustom(models.Model):
     """UserCustom"""
-    id                  = models.BigAutoField(primary_key=True)
-    user                = models.OneToOneField(User, on_delete=models.CASCADE, related_name="custom")
-    bar_color           = models.CharField(max_length=20, choices=BAR_COLOR_CHOICES)
-    player_color        = models.CharField(max_length=20, choices=PLAYER_COLOR_CHOICES)
-    is_ad_shown         = models.BooleanField()
-    is_history_recorded = models.BooleanField(default=True)
-    ai_provider         = models.CharField(max_length=20, choices=AI_PROVIDER_CHOICES, blank=True, default="")
-    ai_encrypted_key    = models.TextField(blank=True, default="")
-    ai_key_suffix       = models.CharField(max_length=4, blank=True, default="")
+    id               = models.BigAutoField(primary_key=True)
+    user             = models.OneToOneField(User, on_delete=models.CASCADE, related_name="custom")
+    bar_color        = models.CharField(max_length=20, choices=BAR_COLOR_CHOICES)
+    player_color     = models.CharField(max_length=20, choices=PLAYER_COLOR_CHOICES)
+    is_ad_shown      = models.BooleanField()
+    is_history_saved = models.BooleanField(default=True)
+    ai_provider      = models.CharField(max_length=20, choices=AI_PROVIDER_CHOICES, blank=True, default="")
+    ai_encrypted_key = models.TextField(blank=True, default="")
+    ai_key_suffix    = models.CharField(max_length=4, blank=True, default="")
 
     class Meta:
         db_table = "user_custom"
