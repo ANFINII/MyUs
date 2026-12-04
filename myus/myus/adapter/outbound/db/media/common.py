@@ -1,22 +1,29 @@
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from typing import TypeVar, cast
-from django.db.models import Case, Exists, ExpressionWrapper, F, FloatField, Func, Model, OuterRef, Q, Subquery, Value, When
+from django.db.models import Case, Exists, ExpressionWrapper, F, FloatField, Func, IntegerField, Model, OuterRef, Q, Subquery, Sum, Value, When
 from django.db.models.expressions import Combinable, CombinedExpression
 from django.db.models.functions import Coalesce, Greatest, Least, Now
 from django.db.models.query import QuerySet
 from django.utils import timezone
+from django.utils.timezone import localdate
+from myus.db.models.analytics import AnalyticsDaily
 from myus.db.models.channel import Subscribe
 from myus.db.models.interaction import Like
 from myus.db.models.collection import WatchHistory
 from myus.db.models.metadata import MediaHashtag
 from myus.domain.hashtag.data import HashtagData
 from myus.domain.media.common import FilterOption, PageOption, SortOption, SortType
+from myus.utils.enum.analytics import AnalyticsMetric
 from myus.utils.enum.like import LikeObjectType
 from myus.utils.enum.media import MediaType
 from ..common import like_count_expression, page_queryset
 
 
-RECOMMEND_DAYS = 200
+TRENDING_DAYS = 7
+TRENDING_MIN_VIEWS = 10
+TRENDING_VIEW_WEIGHT = 1
+TRENDING_LIKE_WEIGHT = 10
+TRENDING_COMMENT_WEIGHT = 5
 SUBSCRIBE_BOOST = 2.0
 PREFERENCE_DAYS = 30
 CATEGORY_BOOST = 1.5
@@ -33,9 +40,10 @@ class DaysSince(Func):
     template = "(TIMESTAMPDIFF(DAY, %(expressions)s) + 1)"
 
 
-def filter_recommend(media_type: MediaType) -> Q:
-    is_liked = Exists(Like.objects.filter(object_type=media_type, object_id=OuterRef("pk")))
-    return Q(is_liked, created_at__gte=timezone.now() - timedelta(days=RECOMMEND_DAYS))
+def filter_trending(media_type: MediaType) -> Q:
+    since = localdate() - timedelta(days=TRENDING_DAYS - 1)
+    viewed = AnalyticsDaily.objects.filter(analytics__object_type=media_type.value, metric=AnalyticsMetric.VIEW, counted_on__gte=since).values("analytics__object_id").annotate(total=Sum("count")).filter(total__gte=TRENDING_MIN_VIEWS).values("analytics__object_id")
+    return Q(id__in=viewed)
 
 
 def filter_search(search: str, media_type: MediaType) -> Q:
@@ -64,8 +72,8 @@ def filter_q_list(filter: FilterOption, media_type: MediaType) -> list[Q]:
         q_list.append(Q(channel__ulid=filter.channel_ulid))
     if filter.category_id:
         q_list.append(Q(category__id=filter.category_id))
-    if filter.is_recommend:
-        q_list.append(filter_recommend(media_type))
+    if filter.is_trending:
+        q_list.append(filter_trending(media_type))
     if filter.search:
         q_list.append(filter_search(filter.search, media_type))
     if filter.exclude_id:
@@ -75,7 +83,7 @@ def filter_q_list(filter: FilterOption, media_type: MediaType) -> list[Q]:
 
 def filter_queryset(qs: QuerySet[T], filter: FilterOption) -> QuerySet[T]:
     filtered_qs = qs.filter(*filter_q_list(filter, MediaType(qs.model.__name__)))
-    if filter.search or filter.is_recommend or filter.category_id:
+    if filter.search or filter.is_trending or filter.category_id:
         return qs.filter(id__in=filtered_qs.values("id"))
     return filtered_qs
 
@@ -117,11 +125,31 @@ def preference_expression(model: type[Model], media_type: MediaType, user_id: in
     return boost_by_strength(CATEGORY_BOOST, Subquery(category_strength, output_field=FloatField())) * boost_by_strength(HASHTAG_BOOST, Subquery(hashtag_strength, output_field=FloatField())) * boost_expression(is_watched, WATCHED_PENALTY)
 
 
-def score_expression(model: type[Model], media_type: MediaType, sort: SortOption, is_recommend: bool) -> CombinedExpression:
+def trending_total_expression(media_type: MediaType, from_on: date, to_on: date) -> Greatest:
+    weighted = Case(
+        When(metric=AnalyticsMetric.VIEW, then=F("count") * TRENDING_VIEW_WEIGHT),
+        When(metric=AnalyticsMetric.LIKE, then=F("count") * TRENDING_LIKE_WEIGHT),
+        When(metric=AnalyticsMetric.UNLIKE, then=F("count") * -TRENDING_LIKE_WEIGHT),
+        When(metric=AnalyticsMetric.COMMENT, then=F("count") * TRENDING_COMMENT_WEIGHT),
+        default=Value(0),
+        output_field=IntegerField(),
+    )
+    totals = AnalyticsDaily.objects.filter(analytics__object_type=media_type.value, analytics__object_id=OuterRef("pk"), counted_on__gte=from_on, counted_on__lte=to_on).values("analytics__object_id").annotate(total=Sum(weighted)).values("total")
+    return Greatest(Coalesce(Subquery(totals, output_field=FloatField()), Value(0.0)), Value(0.0))
+
+
+def trending_score_expression(media_type: MediaType) -> CombinedExpression:
+    today = localdate()
+    recent = trending_total_expression(media_type, today - timedelta(days=TRENDING_DAYS - 1), today)
+    previous = trending_total_expression(media_type, today - timedelta(days=TRENDING_DAYS * 2 - 1), today - timedelta(days=TRENDING_DAYS))
+    return recent / Greatest(previous, Value(1.0))
+
+
+def score_expression(model: type[Model], media_type: MediaType, sort: SortOption, is_trending: bool) -> CombinedExpression:
+    if is_trending:
+        return trending_score_expression(media_type)
+
     like_count = like_count_expression(LikeObjectType(media_type.value))
-    if is_recommend:
-        days_since = DaysSince(F("created_at"), Now(), output_field=FloatField())
-        return like_count * 1000.0 / (F("view_count") + 1) / days_since
 
     base = F("view_count") + like_count * 10 + F("view_count") * like_count / (F("view_count") + 1) * 20
     user_id = sort.user_id
@@ -133,9 +161,9 @@ def score_expression(model: type[Model], media_type: MediaType, sort: SortOption
     return base * multiplier * preference_expression(model, media_type, user_id)
 
 
-def sort_queryset(qs: QuerySet[T], sort: SortOption, is_recommend: bool = False) -> QuerySet[T]:
+def sort_queryset(qs: QuerySet[T], sort: SortOption, is_trending: bool = False) -> QuerySet[T]:
     if sort.sort_type == SortType.SCORE:
-        score = ExpressionWrapper(score_expression(qs.model, MediaType(qs.model.__name__), sort, is_recommend), output_field=FloatField())
+        score = ExpressionWrapper(score_expression(qs.model, MediaType(qs.model.__name__), sort, is_trending), output_field=FloatField())
         qs = cast(QuerySet[T], qs.annotate(score=score))
         key = "score"
     else:
@@ -148,7 +176,7 @@ def sort_queryset(qs: QuerySet[T], sort: SortOption, is_recommend: bool = False)
 
 def get_ids_queryset(qs: QuerySet[T], filter: FilterOption, sort: SortOption, page: PageOption) -> QuerySet[T]:
     qs = filter_queryset(qs, filter)
-    qs = sort_queryset(qs, sort, filter.is_recommend)
+    qs = sort_queryset(qs, sort, filter.is_trending)
     return page_queryset(qs, page)
 
 
