@@ -1,9 +1,14 @@
+from dataclasses import replace
+from django.utils import timezone
 from django.utils.timezone import localdate
 from myus.domain.analytics.data import AnalyticsCountData
 from myus.domain.analytics.interface import AnalyticsCountInterface
+from myus.domain.watch_history.data import WatchHistoryData
+from myus.domain.watch_history.interface import FilterOption, PageOption, SortOption, WatchHistoryInterface
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsSource
+from myus.utils.enum.media import MediaType
 
 
 @Result.shield_exception()
@@ -27,5 +32,31 @@ def save_watch_data(owner_id: int, object_type: AnalyticsObjectType, object_id: 
         retention_ret = save_analytics_count_data(owner_id, object_type, object_id, AnalyticsMetric.RETENTION, position=position)
         if retention_ret.is_err:
             return Result.err(retention_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
+def save_watch_history_data(user_id: int, media_type: MediaType, object_id: int, seconds: int) -> Result[None, FatalError]:
+    repo = injector.get(WatchHistoryInterface)
+    ids_ret = repo.get_ids(FilterOption(user_id=user_id, media_type=media_type, object_id=object_id), SortOption(), PageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    now = timezone.now()
+    if len(objs) == 0:
+        obj = WatchHistoryData(id=0, user_id=user_id, media_type=media_type, object_id=object_id, seconds=seconds, watched_at=now)
+    else:
+        obj = replace(objs[0], seconds=objs[0].seconds + seconds, watched_at=now)
+
+    save_ret = repo.bulk_save([obj])
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
 
     return Result.ok(None)

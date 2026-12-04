@@ -14,7 +14,7 @@ from myus.utils.enum.media import MediaType
 from myus.utils.enum.payment import LedgerEntryType
 from myus.utils.functions.common import create_url
 from myus.utils.functions.transaction import atomic_result
-from .convert import save_watch_data
+from .convert import save_watch_data, save_watch_history_data
 from .dto import AnalyticsSeriesDTO, AnalyticsSourceDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
 from ..media.collection.series.convert import MediaDataType, media_image
 from ..media.common import get_media_repository
@@ -253,7 +253,7 @@ def get_analytics_earning_data(seller_id: int, previous_from: date, counted_from
 
 
 @Result.shield_exception()
-def increment_media_watch(media_type: MediaType, ulid: str, seconds: int, positions: list[int]) -> Result[None, FindError]:
+def increment_media_watch(user_id: int | None, media_type: MediaType, ulid: str, seconds: int, positions: list[int]) -> Result[None, FindError]:
     repo = get_media_repository(media_type)
     ids_ret = repo.get_ids(MediaFilterOption(ulid=ulid, is_published=True), MediaSortOption(), MediaPageOption(limit=1))
     if ids_ret.is_err:
@@ -273,5 +273,10 @@ def increment_media_watch(media_type: MediaType, ulid: str, seconds: int, positi
     save_ret = atomic_result(lambda: save_watch_data(obj.channel.owner.id, AnalyticsObjectType(media_type.value), obj.id, seconds, positions))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
+
+    if user_id is not None and seconds > 0:
+        history_ret = save_watch_history_data(user_id, media_type, obj.id, seconds)
+        if history_ret.is_err:
+            return Result.err(history_ret.err_value)
 
     return Result.ok(None)

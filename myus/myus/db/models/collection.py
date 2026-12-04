@@ -90,3 +90,22 @@ class WatchLater(models.Model):
         verbose_name_plural = "06 WatchLater"
         indexes = [models.Index(fields=["user", "-created_at"], name="ix_watch_later_user_created")]
         constraints = [models.UniqueConstraint(fields=["user", "video"], name="uq_watch_later_user_id_video_id")]
+
+
+class WatchHistory(models.Model):
+    """WatchHistory"""
+    id         = models.BigAutoField(primary_key=True)
+    user       = models.ForeignKey(User, on_delete=models.CASCADE)
+    media_type = models.CharField(max_length=7, choices=MEDIA_TYPE_CHOICES)
+    object_id  = models.PositiveBigIntegerField()
+    seconds    = models.PositiveIntegerField()
+    watched_at = models.DateTimeField()
+
+    def __str__(self):
+        return f"{self.user} : {self.media_type} {self.object_id}"
+
+    class Meta:
+        db_table = "watch_history"
+        verbose_name_plural = "06 WatchHistory"
+        indexes = [models.Index(fields=["user", "-watched_at"], name="ix_watch_history_user_watched")]
+        constraints = [models.UniqueConstraint(fields=["user", "media_type", "object_id"], name="uq_watch_history_user_id_media_type_object_id")]
