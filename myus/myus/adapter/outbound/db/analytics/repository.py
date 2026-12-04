@@ -1,7 +1,7 @@
 from django.db.models import Count, F, Min, OuterRef, Q, Subquery, Sum
 from django.db.models.query import QuerySet
 from myus.db.models.analytics import Analytics, AnalyticsDaily, AnalyticsViewer
-from myus.domain.analytics.data import AnalyticsData, AnalyticsDailyData, AnalyticsDayTotalData, AnalyticsObjectTotalData, AnalyticsSourceTotalData, AnalyticsSourceDayTotalData, AnalyticsViewerData
+from myus.domain.analytics.data import AnalyticsData, AnalyticsDailyData, AnalyticsDayTotalData, AnalyticsObjectTotalData, AnalyticsPositionTotalData, AnalyticsSourceTotalData, AnalyticsSourceDayTotalData, AnalyticsViewerData
 from myus.domain.analytics.interface import AnalyticsInterface, DailyFilterOption, DailySortOption, FilterOption, PageOption, SortOption, ViewerFilterOption, ViewerSortOption
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsSource
@@ -125,6 +125,11 @@ class AnalyticsRepository(AnalyticsInterface):
         qs = self.daily_queryset(filter).values(object_type=F("analytics__object_type"), object_id=F("analytics__object_id")).annotate(total=Sum("count")).order_by("-total", "object_id")
         rows = qs[page.offset:page.offset + page.limit] if page.limit != 0 else qs[page.offset:]
         return Result.ok([AnalyticsObjectTotalData(object_type=AnalyticsObjectType(row["object_type"]), object_id=row["object_id"], count=row["total"]) for row in rows])
+
+    @Result.shield_exception()
+    def sum_daily_by_position(self, filter: DailyFilterOption) -> Result[list[AnalyticsPositionTotalData], FatalError]:
+        rows = self.daily_queryset(filter).values("position").annotate(total=Sum("count")).order_by("position")
+        return Result.ok([AnalyticsPositionTotalData(position=row["position"], count=row["total"]) for row in rows])
 
     @Result.shield_exception()
     def sum_daily_by_source(self, filter: DailyFilterOption) -> Result[list[AnalyticsSourceTotalData], FatalError]:

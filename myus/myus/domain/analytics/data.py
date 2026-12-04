@@ -49,6 +49,12 @@ class AnalyticsObjectTotalData:
 
 
 @dataclass(frozen=True, slots=True)
+class AnalyticsPositionTotalData:
+    position: int
+    count: int
+
+
+@dataclass(frozen=True, slots=True)
 class AnalyticsSourceTotalData:
     source: AnalyticsSource
     count: int

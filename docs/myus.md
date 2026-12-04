@@ -479,7 +479,7 @@
 
 ##### 1つの作品の読み方
 
-- 1つの作品は `GET /analytics/{media_type}/{ulid}?period=28`・`get_media_analytics`。持ち主の作品だけ返し、ほかの人の作品は `error.forbidden` で断る。閲覧・いいね・コメントの推移と、どこから来たか、区間ごとに通った回数 `retention`、作品の閲覧数・いいねの合計を返す。`retention` は期間の行を `get_ids` → `bulk_get` で読んで足す。売上は返さない
+- 1つの作品は `GET /analytics/{media_type}/{ulid}?period=28`・`get_media_analytics`。持ち主の作品だけ返し、ほかの人の作品は `error.forbidden` で断る。閲覧・いいね・コメントの推移と、どこから来たか、区間ごとに通った回数 `retention`、作品の閲覧数・いいねの合計を返す。`retention` は期間の行を `get_ids` → `bulk_get` で読んで足す。同じ持ち主の、同じ種類の作品すべての区間ごとの回数 `average_retention` も返す。DB で区間ごとに足す `sum_daily_by_position`。FE は2つを、最初の区間に対する割合にして重ね、前の区間から一番下がった所に印を付ける。売上は返さない
 
 #### AnalyticsViewer
 

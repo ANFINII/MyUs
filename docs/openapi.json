@@ -13867,6 +13867,13 @@
             },
             "title": "Retention",
             "type": "array"
+          },
+          "average_retention": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Average Retention",
+            "type": "array"
           }
         },
         "required": [
@@ -13881,7 +13888,8 @@
           "counted_to",
           "series",
           "sources",
-          "retention"
+          "retention",
+          "average_retention"
         ],
         "title": "AnalyticsMediaOut",
         "type": "object"
