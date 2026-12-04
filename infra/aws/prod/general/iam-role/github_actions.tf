@@ -60,27 +60,27 @@ data "aws_iam_policy_document" "deploy" {
   }
 
   statement {
-    actions   = ["ssm:SendCommand"]
-    resources = ["arn:aws:ssm:${local.p.region}::document/AWS-RunShellScript"]
-  }
-
-  statement {
-    actions   = ["ssm:SendCommand"]
-    resources = ["arn:aws:ec2:${local.p.region}:${data.aws_caller_identity.current.account_id}:instance/*"]
-
-    condition {
-      test     = "StringEquals"
-      variable = "ssm:resourceTag/Name"
-      values   = ["myus-api-${local.p.env}"]
-    }
+    actions = [
+      "ecs:DescribeTaskDefinition",
+      "ecs:RegisterTaskDefinition",
+    ]
+    resources = ["*"]
   }
 
   statement {
     actions = [
-      "ssm:GetCommandInvocation",
-      "ec2:DescribeInstances",
+      "ecs:DescribeServices",
+      "ecs:UpdateService",
     ]
-    resources = ["*"]
+    resources = ["arn:aws:ecs:${local.p.region}:${data.aws_caller_identity.current.account_id}:service/myus-${local.p.env}/*"]
+  }
+
+  statement {
+    actions = ["iam:PassRole"]
+    resources = [
+      "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/myus-ecs-execution-${local.p.env}",
+      "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/myus-ecs-task-${local.p.env}",
+    ]
   }
 
   statement {
