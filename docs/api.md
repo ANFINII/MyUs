@@ -118,6 +118,7 @@ BE の router と FE の `api/internal` の関数の対応。
 | `get` | GET | `/api/analytics` | `getAnalytics`（analytics.ts） |
 | `get_media` | GET | `/api/analytics/{media_type}/{ulid}` | `getAnalyticsMedia`（analytics.ts） |
 | `create_watch` | POST | `/api/analytics/watch` | `postAnalyticsWatch`（analytics.ts） |
+| `create_impression` | POST | `/api/analytics/impression` | `postAnalyticsImpression`（analytics.ts） |
 
 ## SettingProfileAPI
 

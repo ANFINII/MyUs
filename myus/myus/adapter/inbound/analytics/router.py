@@ -1,13 +1,13 @@
 from typing import assert_never
 from ninja import Query, Router
 from django.http import HttpRequest
-from myus.usecase.analytics.core import get_analytics, get_media_analytics, increment_media_watch
+from myus.usecase.analytics.core import get_analytics, get_media_analytics, increment_media_impression, increment_media_watch
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from myus.utils.enum.analytics import AnalyticsPeriod
 from myus.utils.enum.error import ErrorType
 from myus.utils.enum.media import MediaType
-from .schema import AnalyticsIn, AnalyticsWatchIn, AnalyticsSeriesOut, AnalyticsSourceOut, AnalyticsEarningOut, AnalyticsWorkOut, AnalyticsOut, AnalyticsMediaOut
+from .schema import AnalyticsImpressionIn, AnalyticsIn, AnalyticsWatchIn, AnalyticsSeriesOut, AnalyticsSourceOut, AnalyticsEarningOut, AnalyticsWorkOut, AnalyticsOut, AnalyticsMediaOut
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut
 
@@ -118,5 +118,20 @@ class AnalyticsAPI:
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:
                     assert_never(ret.err_value)
+
+        return 200, None
+
+    @staticmethod
+    @router.post("/impression", response={200: None, 500: ErrorOut})
+    def create_impression(request: HttpRequest, input: AnalyticsImpressionIn):
+        log.info("request", input=input)
+
+        media_ulids: dict[MediaType, list[str]] = {media_type: [] for media_type in MediaType}
+        for item in input.items:
+            media_ulids[item.media_type].append(item.ulid)
+
+        ret = increment_media_impression(media_ulids, input.source)
+        if ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         return 200, None

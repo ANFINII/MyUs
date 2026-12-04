@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { AnalyticsCard } from 'types/internal/analytics'
-import { AnalyticsEarningOut, AnalyticsSeriesOut } from 'api/schema/analytics'
-import { AnalyticsMetric, AnalyticsPeriod } from 'utils/constants/enum'
+import { AnalyticsEarningOut, AnalyticsSeriesOut, AnalyticsSourceOut } from 'api/schema/analytics'
+import { AnalyticsMetric, AnalyticsPeriod, AnalyticsSource } from 'utils/constants/enum'
 import { formatTime } from 'utils/functions/datetime'
 import { formatPrice } from 'utils/functions/price'
 
@@ -13,12 +13,15 @@ interface PeriodItem {
 interface OutProps {
   periodItems: PeriodItem[]
   formatCount: (value: number) => string
+  reachCards: (series: AnalyticsSeriesOut[], sources: AnalyticsSourceOut[]) => AnalyticsCard[]
   countCards: (series: AnalyticsSeriesOut[]) => AnalyticsCard[]
   watchCards: (series: AnalyticsSeriesOut[]) => AnalyticsCard[]
   gainedLostCards: (series: AnalyticsSeriesOut[]) => AnalyticsCard[]
   userpageCard: (userpage: AnalyticsSeriesOut) => AnalyticsCard
   earningCard: (earning: AnalyticsEarningOut) => AnalyticsCard
 }
+
+const CLICK_SOURCES = [AnalyticsSource.Home, AnalyticsSource.Search, AnalyticsSource.Userpage, AnalyticsSource.Collection, AnalyticsSource.Relation]
 
 const sum = (values: number[]): number => values.reduce((a, b) => a + b, 0)
 
@@ -43,6 +46,21 @@ export function useAnalytics(): OutProps {
 
   const countCard = (key: string, label: string, values: number[], previousTotal: number): AnalyticsCard => {
     return { key, label, total: formatCount(sum(values)), ...rateNote(sum(values), previousTotal), values, formatValue: formatCount }
+  }
+
+  const formatPercent = (value: number): string => `${(value * 100).toLocaleString(i18n.language, { maximumFractionDigits: 1 })}%`
+
+  const reachCards = (series: AnalyticsSeriesOut[], sources: AnalyticsSourceOut[]): AnalyticsCard[] => {
+    const impressions = counts(series, AnalyticsMetric.Impression)
+    const impressionTotal = sum(impressions)
+    const clickTotal = sum(sources.filter((s) => CLICK_SOURCES.includes(s.source)).map((s) => s.count))
+    const rate = impressionTotal > 0 ? clickTotal / impressionTotal : 0
+    const views = counts(series, AnalyticsMetric.View)
+    const rates = impressions.map((impression, i) => (impression > 0 ? (views[i] ?? 0) / impression : 0))
+    return [
+      countCard('impression', t('manage.analytics.impression'), impressions, previous(series, AnalyticsMetric.Impression)),
+      { key: 'ctr', label: t('manage.analytics.ctr'), total: formatPercent(rate), note: '', values: rates, formatValue: formatPercent },
+    ]
   }
 
   const countCards = (series: AnalyticsSeriesOut[]): AnalyticsCard[] => [
@@ -94,5 +112,5 @@ export function useAnalytics(): OutProps {
     return { key: 'earning', label: t('manage.analytics.earning'), total: formatEarning(total), ...rateNote(total, earning.previousTotal), values: earning.counts, formatValue: formatEarning }
   }
 
-  return { periodItems, formatCount, countCards, watchCards, gainedLostCards, userpageCard, earningCard }
+  return { periodItems, formatCount, reachCards, countCards, watchCards, gainedLostCards, userpageCard, earningCard }
 }

@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { BlogOut } from 'api/schema/media'
+import { MediaType } from 'utils/constants/enum'
 import ImageCard from '../Image'
 
 interface Props {
@@ -12,5 +13,5 @@ export default function BlogCard(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
 
-  return <ImageCard href={`/media/blog/${ulid}`} image={image} media={item} badge={isPromotion ? t('media.blog.promotionBadge') : ''} />
+  return <ImageCard mediaType={MediaType.Blog} href={`/media/blog/${ulid}`} image={image} media={item} badge={isPromotion ? t('media.blog.promotionBadge') : ''} />
 }

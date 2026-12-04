@@ -1,4 +1,5 @@
 import { MediaOut } from 'api/schema/media'
+import { MediaType } from 'utils/constants/enum'
 import Card from 'components/parts/Card'
 import ExImage from 'components/parts/ExImage'
 import Link from 'components/parts/Link'
@@ -6,6 +7,7 @@ import style from './Image.module.scss'
 import CardMediaContent from '../Content'
 
 interface Props {
+  mediaType: MediaType
   href: string
   image: string
   media: MediaOut
@@ -13,7 +15,7 @@ interface Props {
 }
 
 export default function ImageCard(props: Props): React.JSX.Element {
-  const { href, image, media, badge } = props
+  const { mediaType, href, image, media, badge } = props
 
   return (
     <Card className={style.card}>
@@ -23,7 +25,7 @@ export default function ImageCard(props: Props): React.JSX.Element {
         </Link>
         {badge && <span className={style.badge}>{badge}</span>}
       </div>
-      <CardMediaContent href={href} media={media} />
+      <CardMediaContent mediaType={mediaType} href={href} media={media} />
     </Card>
   )
 }

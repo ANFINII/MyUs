@@ -28,7 +28,7 @@ export default function ManageAnalyticsMedia(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
   const { formatDatetime } = useDatetime()
-  const { periodItems, formatCount, countCards, watchCards } = useAnalytics()
+  const { periodItems, formatCount, reachCards, countCards, watchCards } = useAnalytics()
 
   const handlePeriod = (value: AnalyticsPeriod) => router.push({ pathname: router.pathname, query: { ...router.query, period: value } })
 
@@ -45,7 +45,7 @@ export default function ManageAnalyticsMedia(props: Props): React.JSX.Element {
     const total = totals[card.key]
     return total === undefined ? card : { ...card, sub: t('manage.analytics.total', { count: formatCount(total) }) }
   })
-  const cards = [viewCard!, ...(WATCH_MEDIA_TYPES.includes(data.mediaType) ? watchCards(data.series) : []), ...reactionCards]
+  const cards = [...reachCards(data.series, data.sources), viewCard!, ...(WATCH_MEDIA_TYPES.includes(data.mediaType) ? watchCards(data.series) : []), ...reactionCards]
 
   return (
     <Main title="Analytics" type="table" isFooter={false}>

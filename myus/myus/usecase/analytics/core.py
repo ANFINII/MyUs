@@ -8,13 +8,13 @@ from myus.domain.payment.plan import get_plan
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result
-from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsPeriod
+from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsPeriod, AnalyticsSource
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.payment import LedgerEntryType
 from myus.utils.functions.common import create_url
 from myus.utils.functions.transaction import atomic_result
-from .convert import save_watch_data, save_watch_history_data
+from .convert import save_analytics_count_data, save_watch_data, save_watch_history_data
 from .dto import AnalyticsSeriesDTO, AnalyticsSourceDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
 from ..media.collection.series.convert import MediaDataType, media_image
 from ..media.common import get_media_repository
@@ -284,5 +284,39 @@ def increment_media_watch(user_id: int | None, media_type: MediaType, ulid: str,
             history_ret = save_watch_history_data(user_id, media_type, obj.id, seconds)
             if history_ret.is_err:
                 return Result.err(history_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
+def save_impression_data(media_type: MediaType, ulids: list[str], source: AnalyticsSource) -> Result[None, FatalError]:
+    repo = get_media_repository(media_type)
+    ids_ret = repo.get_ids(MediaFilterOption(ulids=ulids, is_published=True), MediaSortOption(), MediaPageOption(limit=0))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    for obj in objs:
+        count_ret = save_analytics_count_data(obj.channel.owner.id, AnalyticsObjectType(media_type.value), obj.id, AnalyticsMetric.IMPRESSION, source)
+        if count_ret.is_err:
+            return Result.err(count_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
+def increment_media_impression(media_ulids: dict[MediaType, list[str]], source: AnalyticsSource) -> Result[None, FatalError]:
+    for media_type, ulids in media_ulids.items():
+        if len(ulids) == 0:
+            continue
+
+        save_ret = atomic_result(lambda: save_impression_data(media_type, ulids, source))
+        if save_ret.is_err:
+            return Result.err(save_ret.err_value)
 
     return Result.ok(None)
