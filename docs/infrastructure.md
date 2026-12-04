@@ -131,7 +131,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 - `.github/workflows/deploy.yml` が arm64 のイメージを buildx で作って ECR に push し、ライブラリの層は GitHub Actions のキャッシュで使い回す
 - `backend`・`worker`・`encoder`・`notifier` のタスク定義を新しいイメージで登録し直し、`backend`・`worker` のサービスを更新する。`encoder` は起動のたびに、`notifier` は定期実行のたびに最新のタスク定義を使う
 - 新しいタスクが ALB のヘルスチェックを通ってから古いタスクを止めるので、デプロイで API は止まらない。新しいタスクが起動できなければ前のタスク定義に戻る
-- タスク定義とサービスは Terraform が作るが、サービスのタスク定義は `ignore_changes` にしてデプロイに任せる
+- タスク定義とサービスは Terraform が作るが、サービスのタスク定義は `ignore_changes` にしてデプロイに任せる。タスク定義は `track_latest` で最新の版と比べるので、デプロイが登録した版が plan の差分にならない
 - フロントは `frontend.yml` が main でビルドし、`assets/` は長くキャッシュし、それ以外は毎回確かめるようにして S3 に送り、キャッシュを消す
 
 #### 監視

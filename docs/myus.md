@@ -19,13 +19,13 @@
 | チャンネル | `Channel`。1人のユーザーが複数持ち、`is_default` が最初のチャンネル |
 | メディア | `Video`・`Audio`（`Hires`）・`Blog`・`Comic`（`ComicPage`）・`Picture`（`PictureImage`）・`Chat` |
 | まとめる・つなぐ | `Series`（`SeriesMedia`）・`Playlist`（`PlaylistAudio`）・`MediaRelation` |
-| やりとり | `Comment`・`Message`（`MessageReaction`・`MessagePoll`・`MessagePollOption`・`MessagePollVote`）・`Follow`・`Subscribe`・`WatchLater`・`Notification` |
+| やりとり | `Like`・`Comment`・`Message`（`MessageReaction`・`MessagePoll`・`MessagePollOption`・`MessagePollVote`）・`Follow`・`Subscribe`・`WatchLater`・`WatchHistory`・`Notification` |
 | 決済 | `PaymentEvent`・`PaymentCustomer`・`Subscription`・`PaymentTransaction`・`PaymentLedgerEntry`・`Purchase`・`Product`・`ProductItem`・`Price`・`PriceExternal`・`PriceNotice`・`PaymentSeller`・`PaymentPayout`。詳しくは [payment.md](payment.md) |
 | イベントソーシング | `EsEvent`・`EsOutbox`（集約のイベント）・`EsProjectionProgress`（Projector が反映した位置）・`EsLedgerEntryIndex`（帳簿の二重記帳を防ぐ索引） |
-| マスター・その他 | `Category`・`Hashtag`・`NgWord`・`SearchTag`・`AccessLog`・`ViewLog`・`Analytics`・`AnalyticsDaily`・`AnalyticsViewer`・`Advertise` |
+| マスター・その他 | `Category`・`Hashtag`・`MediaHashtag`・`NgWord`・`SearchTag`・`AccessLog`・`ViewLog`・`Analytics`・`AnalyticsDaily`・`AnalyticsViewer`・`Advertise` |
 
 - 料金プランはテーブルではなく `myus/domain/payment/plan.py` の定数
-- `Product` は売る物の種類（ブログの有料部分・ハイレゾ音源・漫画・画像の原寸・チャット・メンバーシップ）を表し、`Price` に値段、`Purchase` に誰が何を買ったかを持つ
+- `Product` は売る物の種類を表す。種類はブログの有料部分・ハイレゾ音源・漫画・画像の原寸・チャット・メンバーシップ。`Price` に値段、`Purchase` に誰が何を買ったかを持つ
 
 ## データモデル詳細
 
@@ -51,6 +51,7 @@
 - 再生バーの色 `bar_color`
 - オーディオのプレーヤーの色 `player_color`
 - 全体広告を出すか `is_ad_shown`。出さないにできるのは `Plan.is_hide_global_ad` が真のプランだけ
+- 視聴履歴を記録するか `is_history_saved`。初めは記録する。止めると `WatchHistory` と、アナリティクスの新しい視聴者とリピーターに貯めない
 - AI 連携 `ai_provider`。ユーザーが自分の API キーを入れ、Gemini・OpenAI・Claude から選ぶ。キーは暗号にして `ai_encrypted_key` に持ち、画面には末尾の4文字 `ai_key_suffix` だけを出す。設定は `PUT`・`DELETE /setting/custom/ai`
 
 #### UserNotification
@@ -93,8 +94,8 @@
 - **channel**: 所属チャンネル
 - **ulid**: ユニーク識別子
 - タイトル、説明文
-- カテゴリー、ハッシュタグ
-- いいね機能
+- カテゴリー、ハッシュタグ。ハッシュタグは `MediaHashtag` で1作品20個まで
+- いいね機能。`Like`
 - 閲覧数カウント
 - メンバー限定 `is_limited`。[payment.md](payment.md) の「メンバーシップ」
 - 公開/非公開設定
@@ -103,6 +104,17 @@
   - 公開日時を過ぎたら、公開日時だけ変えられない。違う日時が送られたら `error.publishedAtPassed` にする。題名・説明・公開と非公開の切りかえは変えられる
 - 作成/更新日時
 - 検索対応
+
+#### 一覧の並び
+
+- 並び替えは「新しい」「おすすめ」「急上昇」。実装は `adapter/outbound/db/media/common.py` の `sort_queryset`・`score_expression`。倍率などの数値は同じファイルの定数で、使いながら調整する
+- 「おすすめ」の元のスコアは、閲覧数といいね数から出す。ログインしている人には、登録しているチャンネルの作品を2倍にする
+- 「おすすめ」は、ログインしている人に好みの倍率を掛ける。`WatchHistory` と `Like` のうち、直近30日の同じメディアの種類の分だけを使う
+  - 見たりいいねしたりした作品と同じカテゴリーの作品を最大1.5倍、同じハッシュタグの作品を最大1.5倍にする。2つは掛け合わせる。同じカテゴリー・ハッシュタグに複数の手がかりがあるときは、強いほうを使う
+  - 強さは、動画とオーディオは見た秒数で決め、0秒が0、60秒以上が1。ブログ・漫画・画像・チャットは開いただけで1
+  - いいねの強さは、直近7日が1で、30日目に向けて0.5まで下がる
+  - もう見た作品は0.5倍にする
+- 「急上昇」は、`AnalyticsDaily` の直近7日の閲覧 + いいね × 10 + コメント × 5 を、前の7日と比べた伸びで並べる。いいねの取り消しは同じ重みで引く。前の7日が0のときは直近の値をそのまま使う。直近7日の閲覧が10未満の作品は出さない
 
 #### Video（動画）
 
@@ -333,10 +345,16 @@
 
 ### インタラクションシステム
 
+#### Like
+- メディアとコメントのいいねを1つのテーブルで持つ。ユーザー・対象の種類 `object_type`・対象の ID `object_id` を1行で持ち、この組で一意。押した日時 `created_at` を持つ
+- `object_type` はメディアの6種類と `Comment`。`domain/like/` の `LikeInterface` の1つで読み書きする
+- `POST /user/like/media`・`like_media` と `POST /user/like/comment`・`like_comment` で、いいねと取り消しを切りかえる。メディアは `AnalyticsMetric` の `Like`・`Unlike` を数え、コメントは持ち主に通知 `Like` を送る。取り消すと通知も消す
+- いいねの数は `Like` の行を数える。列には持たない
+
 #### Comment
 - 階層構造
 - メディアタイプと ID による汎用的な関連付け
-- いいね機能
+- いいね機能。`Like`
 - 返信数カウント
 
 #### Message
@@ -371,6 +389,14 @@
 - 一覧は `GET /media/collection/watch-later` が入れた日時の新しい順で返す。公開中の動画だけを出す
 - 画面はサイドメニューの「後で見る」から開く `/menu/watch-later`
 
+#### WatchHistory
+- 見た作品の履歴。ユーザー・メディアの種類・作品の ID を1行で持ち、この組で一意。見た秒数 `seconds` と見た日時 `watched_at` を持つ
+- 動画とオーディオは、`POST /analytics/watch` で視聴時間を送るたびに `seconds` を足し、`watched_at` を新しくする。ブログ・漫画・画像・チャットは、詳細を開いたときに `watched_at` だけを新しくする
+- 記録するのはログインしている人で、カスタム設定の `is_history_saved` が真のときだけ。記録を止めても、貯めた履歴は残る
+- 一覧は `GET /media/collection/watch-history` が見た日時の新しい順で返し、メディアの種類で絞れる。公開中でなくなった作品は出さない。`DELETE /media/collection/watch-history` に `ids` を送ると、自分の履歴だけを消す
+- 画面はサイドメニューの「視聴履歴」から開く `/menu/watch-history`。表で並べ、チェックを付けた履歴をまとめて消す
+- 「おすすめ」の並びに使う。[一覧の並び](#一覧の並び)
+
 #### Notification
 - 送信者 `sender`/受信者 `receiver`
 - 通知タイプとオブジェクトの汎用的な関連付け
@@ -381,7 +407,7 @@
 #### Category / Hashtag
 - カテゴリーは日本語と英語の名前を持つ。ハッシュタグは入力された名前だけ
 - メディアはカテゴリーを必ず1つ持つ `ForeignKey`。メディアに使われているカテゴリーは削除できない
-- ハッシュタグはメディアと多対多
+- ハッシュタグは `MediaHashtag` で作品とつなぐ。メディアの種類 `media_type`・作品の ID `object_id`・`hashtag`・並び `sequence` を1行で持ち、メディアの集約が一緒に読み書きする。1作品に20個まで
 
 #### NgWord
 - ハッシュタグに使えない語
@@ -457,7 +483,7 @@
 
 #### AnalyticsViewer
 
-- ログインしている人が、チャンネルの作品を見た日 `viewed_on` を1日1行で持つ。`Analytics`（対象がチャンネルのもの）・ユーザー・日で一意
+- ログインしている人が、チャンネルの作品を見た日 `viewed_on` を1日1行で持つ。対象がチャンネルの `Analytics`・ユーザー・日で一意
 - 新しい視聴者とリピーターは `AnalyticsDaily` に足さず、この行から画面を開くたびに数える。`NewViewer`・`ReturningViewer` は数える結果の名前
 - ログインしている人が作品を開くたびに、`increment_media_view` が、その日の行が無いときだけ足す。ある日に見た人は、期間より前に行が無ければ新しい視聴者、あればリピーターにする
 - 自分のチャンネルと、カスタム設定で視聴履歴を止めている人と、ログインしていない人は数えない
@@ -480,7 +506,7 @@
 ##### 基本
 
 - 広告コンテンツ管理
-- 画像/動画対応。動画は個別広告も全体広告も5分まで
+- 画像/動画対応。動画は全体広告が5分まで、個別広告が30秒まで
 - 表示期間設定
 - 全体/個別配信設定。`type` が `All` のものが全体広告、`One` のものが個別広告
 
@@ -496,9 +522,9 @@
 
 | 地方 | 1週間の料金 |
 |---|---|
-| 関東 | 300円・$2 |
-| 近畿・中部 | 200円・$1.5 |
-| 東北・中国・四国・九州・海外 | 100円・$1 |
+| 関東 | 300円 |
+| 近畿・中部 | 200円 |
+| 東北・中国・四国・九州・海外 | 100円 |
 
 | 直近30日に使った人 | 段の倍率 |
 |---|---|

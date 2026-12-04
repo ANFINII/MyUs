@@ -257,7 +257,9 @@
 
 雛形と違う形を認めるのは次の場合だけ。
 
-- `bulk_save` で表せない更新: `save_view_count`・`save_subscriber_count`・`save_follow_count`、通知の `delete_by_user`・`confirm`
+- `bulk_save` で表せない更新: `save_view_count`・`save_subscriber_count`・`save_follow_count`・`save_impression`、通知の `delete_by_user`・`confirm`
+- 集約の中の子のテーブル: 親と同じ形のメソッドに子の名前を付けて同じ Interface に足す。集計は `sum_xxx`。`FilterOption` などにも子の名前を前に付ける: `AnalyticsInterface` の `get_daily_ids`・`bulk_get_daily`・`sum_daily_by_day`・`DailyFilterOption`
+- 集約の履歴: `EventStoreInterface` は `get_aggregate_ids`・`load`・`append`
 - 認証: `UserInterface.authenticate`
 - メディアの `SortOption`・`FilterOption`: `user_id`・`exclude_id`
 - 広告の検索の条件: `domain/advertise/interface.py` に広告用を置く。`SortType` は `ID`・`CREATED_AT` だけで、`FilterOption` に `advertise_type` を持つ
