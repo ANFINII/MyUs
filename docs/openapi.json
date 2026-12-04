@@ -10503,14 +10503,54 @@
       "get": {
         "operationId": "myus_adapter_inbound_media_collection_watch_history_router_list",
         "summary": "List",
-        "parameters": [],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "media_type",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MediaType"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 50,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "default": 0,
+              "maximum": 10000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            },
+            "required": false
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HomeOut"
+                  "$ref": "#/components/schemas/WatchHistoryListOut"
                 }
               }
             }
@@ -10578,7 +10618,17 @@
         },
         "tags": [
           "Media Collection Watch History"
-        ]
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WatchHistoryDeleteIn"
+              }
+            }
+          },
+          "required": true
+        }
       }
     }
   },
@@ -17491,6 +17541,116 @@
           "is_watch_later"
         ],
         "title": "WatchLaterIn",
+        "type": "object"
+      },
+      "WatchHistoryIn": {
+        "properties": {
+          "media_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MediaType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "default": 50,
+            "maximum": 50,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "maximum": 10000,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "title": "WatchHistoryIn",
+        "type": "object"
+      },
+      "WatchHistoryListOut": {
+        "properties": {
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/WatchHistoryOut"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "total",
+          "items"
+        ],
+        "title": "WatchHistoryListOut",
+        "type": "object"
+      },
+      "WatchHistoryOut": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "media_type": {
+            "$ref": "#/components/schemas/MediaType"
+          },
+          "ulid": {
+            "title": "Ulid",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "image": {
+            "title": "Image",
+            "type": "string"
+          },
+          "channel_name": {
+            "title": "Channel Name",
+            "type": "string"
+          },
+          "watched_at": {
+            "format": "date-time",
+            "title": "Watched At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "media_type",
+          "ulid",
+          "title",
+          "image",
+          "channel_name",
+          "watched_at"
+        ],
+        "title": "WatchHistoryOut",
+        "type": "object"
+      },
+      "WatchHistoryDeleteIn": {
+        "properties": {
+          "ids": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "title": "WatchHistoryDeleteIn",
         "type": "object"
       }
     }

@@ -2,6 +2,7 @@ import { ParsedUrlQuery } from 'querystring'
 import { AnalyticsIn } from 'api/schema/analytics'
 import { ChannelOut } from 'api/schema/channel'
 import { HomeOut } from 'api/schema/media'
+import { WatchHistoryIn } from 'api/schema/watchHistory'
 import { AnalyticsPeriod, MediaSort, MediaType } from 'utils/constants/enum'
 
 export const PAGE_SIZE = 50
@@ -30,6 +31,12 @@ export const pageParams = (query: ParsedUrlQuery): { search?: string; limit: num
 export const mediaParams = (query: ParsedUrlQuery): { search?: string; sort: MediaSort; limit: number; offset: number; page: number } => {
   const sort = MEDIA_SORTS.find((value) => value === query.sort) ?? MediaSort.Latest
   return { ...pageParams(query), sort }
+}
+
+export const watchHistoryParams = (query: ParsedUrlQuery): WatchHistoryIn & { page: number } => {
+  const mediaType = Object.values(MediaType).find((value) => value === query.mediaType)
+  const { limit, offset, page } = pageParams(query)
+  return { mediaType, limit, offset, page }
 }
 
 export const analyticsParams = (query: ParsedUrlQuery): AnalyticsIn => {

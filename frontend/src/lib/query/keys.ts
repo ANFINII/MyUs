@@ -1,6 +1,7 @@
 import { AdvertisePriceIn } from 'api/schema/advertise'
 import { AnalyticsIn } from 'api/schema/analytics'
 import { SearchIn } from 'api/schema/common'
+import { WatchHistoryIn } from 'api/schema/watchHistory'
 import { AnalyticsPeriod } from 'utils/constants/enum'
 
 // invalidateQueries で前方一致させるため、配列の先頭から粒度が細かくなるように定義する
@@ -51,7 +52,7 @@ export const queryKeys = {
 
   subscribeChannels: ['subscribe', 'channels'] as const,
   watchLaterVideos: ['watchLater', 'videos'] as const,
-  watchHistory: ['watchHistory'] as const,
+  watchHistory: (params: WatchHistoryIn) => ['watchHistory', params] as const,
   followees: (params: SearchIn) => ['followees', params] as const,
   followers: (params: SearchIn) => ['followers', params] as const,
 

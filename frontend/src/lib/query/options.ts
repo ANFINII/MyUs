@@ -19,6 +19,7 @@ import { getFollowees, getFollowers, getUserMe, getUserpage, getUserpageAdvertis
 import { AdvertisePriceIn } from 'api/schema/advertise'
 import { AnalyticsIn } from 'api/schema/analytics'
 import { SearchIn } from 'api/schema/common'
+import { WatchHistoryIn } from 'api/schema/watchHistory'
 import { AnalyticsPeriod } from 'utils/constants/enum'
 
 export const userQuery = () => queryOptions({ queryKey: queryKeys.user, queryFn: () => toQuery(getUserMe()), refetchOnMount: false })
@@ -27,7 +28,7 @@ export const passwordResetQuery = (token: string) => queryOptions({ queryKey: qu
 export const channelsQuery = () => queryOptions({ queryKey: queryKeys.channels, queryFn: () => toQuery(getChannels()), refetchOnMount: false })
 export const subscribeChannelsQuery = () => queryOptions({ queryKey: queryKeys.subscribeChannels, queryFn: () => toQuery(getChannelSubscribe()), refetchOnMount: false })
 export const watchLaterVideosQuery = () => queryOptions({ queryKey: queryKeys.watchLaterVideos, queryFn: () => toQuery(getWatchLater()), refetchOnMount: false })
-export const watchHistoryQuery = () => queryOptions({ queryKey: queryKeys.watchHistory, queryFn: () => toQuery(getWatchHistory()), refetchOnMount: false })
+export const watchHistoryQuery = (params: WatchHistoryIn) => queryOptions({ queryKey: queryKeys.watchHistory(params), queryFn: () => toQuery(getWatchHistory(params)), refetchOnMount: false })
 export const categoriesQuery = () => queryOptions({ queryKey: queryKeys.categories, queryFn: () => toQuery(getCategories()), refetchOnMount: false })
 
 export const homeQuery = (params: SearchIn) => queryOptions({ queryKey: queryKeys.home(params), queryFn: () => toQuery(getHome(params)), refetchOnMount: false })

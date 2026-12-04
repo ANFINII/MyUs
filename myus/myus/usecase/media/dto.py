@@ -8,6 +8,7 @@ from myus.domain.media.chat.data import ChatData
 from myus.domain.media.comic.data import ComicData
 from myus.domain.media.picture.data import PictureData
 from myus.domain.media.video.data import VideoData
+from myus.utils.enum.media import MediaType
 from .collection.series.dto import MediaSeriesDTO
 from ..user.dto import MediaUserDTO
 
@@ -20,6 +21,17 @@ class HomeDTO:
     comics: list[ComicData]
     pictures: list[PictureData]
     chats: list[ChatData]
+
+
+@dataclass(frozen=True, slots=True)
+class WatchHistoryDTO:
+    id: int
+    media_type: MediaType
+    ulid: str
+    title: str
+    image: str
+    channel_name: str
+    watched_at: datetime
 
 
 @dataclass(frozen=True, slots=True)
