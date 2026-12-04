@@ -1,5 +1,5 @@
 from myus.db.models.interaction import MessagePollVote
-from myus.domain.message.poll.vote.data import MessagePollVoteData
+from myus.domain.message.vote.data import MessagePollVoteData
 
 
 def convert_data(obj: MessagePollVote) -> MessagePollVoteData:

@@ -4,8 +4,8 @@ from myus.domain.media.chat.data import ChatData
 from myus.domain.message.data import MessageData, MessagePollData
 from myus.domain.message.interface import FilterOption, MessageInterface, PageOption, SortOption
 from myus.domain.message.validation import is_poll_closed
-from myus.domain.message.poll.vote.data import MessagePollVoteData
-from myus.domain.message.poll.vote.interface import FilterOption as VoteFilterOption, MessagePollVoteInterface, PageOption as VotePageOption, SortOption as VoteSortOption
+from myus.domain.message.vote.data import MessagePollVoteData
+from myus.domain.message.vote.interface import FilterOption as VoteFilterOption, MessagePollVoteInterface, PageOption as VotePageOption, SortOption as VoteSortOption
 from myus.domain.message.reaction.interface import FilterOption as ReactionFilterOption, MessageReactionInterface, PageOption as ReactionPageOption, SortOption as ReactionSortOption
 from myus.domain.user.interface import FilterOption as UserFilterOption, PageOption as UserPageOption, SortOption as UserSortOption, UserInterface
 from myus.injectors.container import injector

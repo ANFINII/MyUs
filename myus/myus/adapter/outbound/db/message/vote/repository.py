@@ -1,11 +1,11 @@
 from django.db.models import Q
 from django.db.models.query import QuerySet
 from myus.db.models.interaction import MessagePollVote
-from myus.domain.message.poll.vote.data import MessagePollVoteData
-from myus.domain.message.poll.vote.interface import FilterOption, MessagePollVoteInterface, PageOption, SortOption
+from myus.domain.message.vote.data import MessagePollVoteData
+from myus.domain.message.vote.interface import FilterOption, MessagePollVoteInterface, PageOption, SortOption
 from myus.utils.common.result import FatalError, Result
 from ._convert import convert_data, marshal_data
-from ....common import get_save_new_ids, page_queryset, sort_ids
+from ...common import get_save_new_ids, page_queryset, sort_ids
 
 
 MESSAGE_POLL_VOTE_FIELDS = ["option_id", "user_id"]
