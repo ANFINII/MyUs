@@ -12,11 +12,12 @@ const IDLE_MS = 2500
 interface Props {
   pages: string[]
   isFillScreen?: boolean
+  isRtl?: boolean
   onPage?: (page: number) => void
 }
 
 export default function ImageViewer(props: Props): React.JSX.Element {
-  const { pages, isFillScreen = false, onPage } = props
+  const { pages, isFillScreen = false, isRtl = false, onPage } = props
 
   const viewerRef = useRef<HTMLDivElement>(null)
   const idleRef = useRef<number>(0)
@@ -55,13 +56,13 @@ export default function ImageViewer(props: Props): React.JSX.Element {
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement
       if (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return
-      if (e.key === 'ArrowLeft') handlePrev()
-      if (e.key === 'ArrowRight') handleNext()
+      if (e.key === 'ArrowLeft') (isRtl ? handleNext : handlePrev)()
+      if (e.key === 'ArrowRight') (isRtl ? handlePrev : handleNext)()
       if (e.key === 'Escape' && isFull) setIsFull(false)
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [handlePrev, handleNext, isFull])
+  }, [handlePrev, handleNext, isFull, isRtl])
 
   useEffect(() => {
     const handleChange = () => {
@@ -86,17 +87,17 @@ export default function ImageViewer(props: Props): React.JSX.Element {
   return (
     <div
       ref={viewerRef}
-      className={cx(style.viewer, isFull && style.full, isFillScreen && style.fill, isIdle && style.idle)}
+      className={cx(style.viewer, isFull && style.full, isRtl && style.rtl, isFillScreen && style.fill, isIdle && style.idle)}
       onMouseMove={isFull && isFillScreen ? handleIdle : undefined}
     >
       <div className={style.display}>
-        <div className={style.prev} onClick={handlePrev}>
+        <div className={style.prev} onClick={isRtl ? handleNext : handlePrev}>
           <IconChevront width="32" height="32" type="left" />
         </div>
         <div className={cx(style.page, isFillScreen && !isFull && style.zoom)} onClick={isFillScreen && !isFull ? handleFull : undefined}>
           <ExImage src={pages[page]} />
         </div>
-        <div className={style.next} onClick={handleNext}>
+        <div className={style.next} onClick={isRtl ? handlePrev : handleNext}>
           <IconChevront width="32" height="32" type="right" />
         </div>
       </div>

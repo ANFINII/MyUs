@@ -122,6 +122,14 @@
     }
   }
 
+  &.rtl {
+    .footer {
+      .thumbnails {
+        flex-direction: row-reverse;
+      }
+    }
+  }
+
   .display {
     display: flex;
     align-items: center;

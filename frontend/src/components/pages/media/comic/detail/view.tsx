@@ -25,7 +25,7 @@ export default function ComicDetail(props: Props): React.JSX.Element {
   return (
     <Main metaTitle="Comic">
       <MediaDetail isPublished={isPublished}>
-        <ImageViewer pages={[image, ...pages]} />
+        <ImageViewer pages={[image, ...pages]} isRtl />
         {isMemberLocked && <PaywallMembership channelUlid={other.channel.ulid} />}
         {isLocked && product && <Paywall title={t('media.comic.paywallTitle')} notice={t('media.comic.paywallNotice')} product={product} />}
         <MediaDetailCommon media={{ mediaPath: MediaPath.Comic, ...other }} list={list} series={series} />

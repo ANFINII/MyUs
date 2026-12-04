@@ -15,7 +15,7 @@ export default function ComicModal(props: Props): React.JSX.Element {
 
   return (
     <Modal open={open} onClose={onClose} title={t('manage.button.preview')} size="l">
-      <ImageViewer pages={pages} />
+      <ImageViewer pages={pages} isRtl />
     </Modal>
   )
 }
