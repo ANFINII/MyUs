@@ -55,6 +55,23 @@ class AnalyticsDaily(models.Model):
         ]
 
 
+class AnalyticsViewer(models.Model):
+    """AnalyticsViewer"""
+    id        = models.BigAutoField(primary_key=True)
+    analytics = models.ForeignKey(Analytics, on_delete=models.CASCADE, related_name="viewers")
+    user      = models.ForeignKey(User, on_delete=models.CASCADE)
+    viewed_on = models.DateField()
+
+    def __str__(self):
+        return f"{self.analytics} : {self.user}"
+
+    class Meta:
+        db_table = "analytics_viewer"
+        verbose_name_plural = "10 AnalyticsViewer"
+        constraints = [models.UniqueConstraint(fields=["analytics", "user", "viewed_on"], name="uq_analytics_viewer_analytics_user_viewed_on")]
+        indexes = [models.Index(fields=["analytics", "viewed_on"], name="ix_analytics_viewer_viewed")]
+
+
 class AccessLog(models.Model):
     """AccessLog"""
     id         = models.BigAutoField(primary_key=True)

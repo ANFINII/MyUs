@@ -16,6 +16,7 @@ interface OutProps {
   reachCards: (series: AnalyticsSeriesOut[], sources: AnalyticsSourceOut[]) => AnalyticsCard[]
   countCards: (series: AnalyticsSeriesOut[]) => AnalyticsCard[]
   watchCards: (series: AnalyticsSeriesOut[]) => AnalyticsCard[]
+  viewerCards: (series: AnalyticsSeriesOut[]) => AnalyticsCard[]
   gainedLostCards: (series: AnalyticsSeriesOut[]) => AnalyticsCard[]
   userpageCard: (userpage: AnalyticsSeriesOut) => AnalyticsCard
   earningCard: (earning: AnalyticsEarningOut) => AnalyticsCard
@@ -74,6 +75,11 @@ export function useAnalytics(): OutProps {
     countCard('comment', t('manage.analytics.comment'), counts(series, AnalyticsMetric.Comment), previous(series, AnalyticsMetric.Comment)),
   ]
 
+  const viewerCards = (series: AnalyticsSeriesOut[]): AnalyticsCard[] => [
+    countCard('newViewer', t('manage.analytics.newViewer'), counts(series, AnalyticsMetric.NewViewer), previous(series, AnalyticsMetric.NewViewer)),
+    countCard('returningViewer', t('manage.analytics.returningViewer'), counts(series, AnalyticsMetric.ReturningViewer), previous(series, AnalyticsMetric.ReturningViewer)),
+  ]
+
   const formatHours = (seconds: number): string => t('manage.analytics.hours', { hours: (seconds / 3600).toLocaleString(i18n.language, { maximumFractionDigits: 1 }) })
 
   const watchCards = (series: AnalyticsSeriesOut[]): AnalyticsCard[] => {
@@ -112,5 +118,5 @@ export function useAnalytics(): OutProps {
     return { key: 'earning', label: t('manage.analytics.earning'), total: formatEarning(total), ...rateNote(total, earning.previousTotal), values: earning.counts, formatValue: formatEarning }
   }
 
-  return { periodItems, formatCount, reachCards, countCards, watchCards, gainedLostCards, userpageCard, earningCard }
+  return { periodItems, formatCount, reachCards, countCards, watchCards, viewerCards, gainedLostCards, userpageCard, earningCard }
 }

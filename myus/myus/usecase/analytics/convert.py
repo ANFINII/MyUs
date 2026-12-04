@@ -6,6 +6,8 @@ from myus.domain.analytics.data import AnalyticsDailyData
 from myus.domain.analytics.interface import AnalyticsDailyInterface
 from myus.domain.analytics.base.data import AnalyticsData
 from myus.domain.analytics.base.interface import AnalyticsInterface, FilterOption as AnalyticsFilterOption, PageOption as AnalyticsPageOption, SortOption as AnalyticsSortOption
+from myus.domain.analytics.viewer.data import AnalyticsViewerData
+from myus.domain.analytics.viewer.interface import AnalyticsViewerInterface, FilterOption as AnalyticsViewerFilterOption, PageOption as AnalyticsViewerPageOption, SortOption as AnalyticsViewerSortOption
 from myus.domain.channel.data import ChannelData
 from myus.domain.media.audio.data import AudioData
 from myus.domain.media.blog.data import BlogData
@@ -179,6 +181,30 @@ def save_watch_history_data(user_id: int, media_type: MediaType, object_id: int,
         obj = replace(objs[0], seconds=objs[0].seconds + seconds, watched_at=now)
 
     save_ret = repo.bulk_save([obj])
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
+def save_analytics_viewer_data(analytics: AnalyticsData, user_id: int) -> Result[None, FatalError]:
+    analytics_ret = save_analytics_ids_data([analytics])
+    if analytics_ret.is_err:
+        return Result.err(analytics_ret.err_value)
+
+    analytics_ids = analytics_ret.ok_value
+    repo = injector.get(AnalyticsViewerInterface)
+    today = localdate()
+    ids_ret = repo.get_ids(AnalyticsViewerFilterOption(analytics_id=analytics_ids[0], user_id=user_id, viewed_on=today), AnalyticsViewerSortOption(), AnalyticsViewerPageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    if len(ids) > 0:
+        return Result.ok(None)
+
+    save_ret = repo.bulk_save([AnalyticsViewerData(id=0, analytics_id=analytics_ids[0], user_id=user_id, viewed_on=today)])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
