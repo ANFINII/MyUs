@@ -275,8 +275,14 @@ def increment_media_watch(user_id: int | None, media_type: MediaType, ulid: str,
         return Result.err(save_ret.err_value)
 
     if user_id is not None and seconds > 0:
-        history_ret = save_watch_history_data(user_id, media_type, obj.id, seconds)
-        if history_ret.is_err:
-            return Result.err(history_ret.err_value)
+        user_ret = get_user_data(user_id=user_id)
+        if user_ret.is_err:
+            return Result.err(user_ret.err_value)
+
+        user = user_ret.ok_value
+        if user is not None and not user.custom.is_history_paused:
+            history_ret = save_watch_history_data(user_id, media_type, obj.id, seconds)
+            if history_ret.is_err:
+                return Result.err(history_ret.err_value)
 
     return Result.ok(None)
