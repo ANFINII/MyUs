@@ -21,30 +21,6 @@ from ...collection.series.convert import MediaDataType
 
 
 @Result.shield_exception()
-def get_ng_words_data() -> Result[list[str], FatalError]:
-    repo = injector.get(NgWordInterface)
-    ids_ret = repo.get_ids(FilterOption(), SortOption(), PageOption())
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    ids = ids_ret.ok_value
-    ng_words_ret = repo.bulk_get(ids)
-    if ng_words_ret.is_err:
-        return Result.err(ng_words_ret.err_value)
-
-    ng_words = ng_words_ret.ok_value
-    return Result.ok([n.word for n in ng_words])
-
-
-def normalize_name(name: str) -> str:
-    return name.strip().lstrip("#").lower()
-
-
-def has_ng_word(name: str, ng_words: list[str]) -> bool:
-    return any(ng in name for ng in ng_words)
-
-
-@Result.shield_exception()
 def save_hashtag_data(media: MediaDataType, objs: list[HashtagData]) -> Result[list[HashtagData], FatalError]:
     repo = injector.get(HashtagInterface)
     names = [o.name for o in objs if o.id == 0]
@@ -99,3 +75,27 @@ def save_media_data(media: MediaDataType) -> Result[list[int], FatalError]:
             return injector.get(ChatInterface).bulk_save([media])
         case _:
             assert_never(media)
+
+
+@Result.shield_exception()
+def get_ng_words_data() -> Result[list[str], FatalError]:
+    repo = injector.get(NgWordInterface)
+    ids_ret = repo.get_ids(FilterOption(), SortOption(), PageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    ng_words_ret = repo.bulk_get(ids)
+    if ng_words_ret.is_err:
+        return Result.err(ng_words_ret.err_value)
+
+    ng_words = ng_words_ret.ok_value
+    return Result.ok([n.word for n in ng_words])
+
+
+def has_ng_word(name: str, ng_words: list[str]) -> bool:
+    return any(ng in name for ng in ng_words)
+
+
+def normalize_name(name: str) -> str:
+    return name.strip().lstrip("#").lower()
