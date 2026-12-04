@@ -22,7 +22,7 @@
 | やりとり | `Comment`・`Message`（`MessageReaction`・`MessagePoll`・`MessagePollOption`・`MessagePollVote`）・`Follow`・`Subscribe`・`WatchLater`・`Notification` |
 | 決済 | `PaymentEvent`・`PaymentCustomer`・`Subscription`・`PaymentTransaction`・`PaymentLedgerEntry`・`Purchase`・`Product`・`ProductItem`・`Price`・`PriceExternal`・`PriceNotice`・`PaymentSeller`・`PaymentPayout`。詳しくは [payment.md](payment.md) |
 | イベントソーシング | `EsEvent`・`EsOutbox`（集約のイベント）・`EsProjectionProgress`（Projector が反映した位置）・`EsLedgerEntryIndex`（帳簿の二重記帳を防ぐ索引） |
-| マスター・その他 | `Category`・`Hashtag`・`NgWord`・`SearchTag`・`AccessLog`・`ViewLog`・`Analytics`・`AnalyticsCount`・`Advertise` |
+| マスター・その他 | `Category`・`Hashtag`・`NgWord`・`SearchTag`・`AccessLog`・`ViewLog`・`Analytics`・`AnalyticsDaily`・`Advertise` |
 
 - 料金プランはテーブルではなく `myus/domain/payment/plan.py` の定数
 - `Product` は売る物の種類（ブログの有料部分・ハイレゾ音源・漫画・画像の原寸・チャット・メンバーシップ）を表し、`Price` に値段、`Purchase` に誰が何を買ったかを持つ
@@ -402,13 +402,13 @@
 
 #### Analytics
 
-- アナリティクスの土台。分析する対象 `object_type`・`object_id` ごとに1行で、`AnalyticsCount` などの記録がここにつながる
+- アナリティクスの土台。分析する対象 `object_type`・`object_id` ごとに1行で、`AnalyticsDaily` などの記録がここにつながる
 - 対象は6つのメディアとチャンネルとユーザー。投稿者 `owner`・チャンネル `channel`・カテゴリー `category`・公開日時 `published_at`・消えた日時 `deleted_at` を持つ。ユーザーの対象は `channel`・`category` が空で、チャンネルの対象は `category` が空。公開日時は、メディアは公開日時、チャンネルは作成日時、ユーザーは登録日時
 - 行は、その対象に初めて数を足すときに作る
 - `channel`・`category`・`published_at` は、メディアを保存したとき `save_analytics_data` で合わせる。メディアを消したとき `delete_analytics_data` が `deleted_at` に消した日時を入れ、行と数は残す
 - 投稿者 `owner` は、作品を消しても投稿者の合計から抜けないように行に持つ
 
-#### AnalyticsCount
+#### AnalyticsDaily
 
 ##### 数えるもの
 

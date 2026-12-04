@@ -2,8 +2,8 @@ from dataclasses import replace
 from datetime import datetime
 from django.utils import timezone
 from django.utils.timezone import localdate
-from myus.domain.analytics.data import AnalyticsCountData
-from myus.domain.analytics.interface import AnalyticsCountInterface
+from myus.domain.analytics.data import AnalyticsDailyData
+from myus.domain.analytics.interface import AnalyticsDailyInterface
 from myus.domain.analytics.base.data import AnalyticsData
 from myus.domain.analytics.base.interface import AnalyticsInterface, FilterOption as AnalyticsFilterOption, PageOption as AnalyticsPageOption, SortOption as AnalyticsSortOption
 from myus.domain.channel.data import ChannelData
@@ -130,14 +130,14 @@ def delete_analytics_data(object_type: AnalyticsObjectType, object_ids: list[int
 
 
 @Result.shield_exception()
-def save_analytics_count_data(analytics: AnalyticsData, metric: AnalyticsMetric, source: AnalyticsSource | None = None, position: int = 0, count: int = 1) -> Result[None, FatalError]:
+def save_analytics_daily_data(analytics: AnalyticsData, metric: AnalyticsMetric, source: AnalyticsSource | None = None, position: int = 0, count: int = 1) -> Result[None, FatalError]:
     ids_ret = save_analytics_ids_data([analytics])
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
-    repo = injector.get(AnalyticsCountInterface)
-    save_ret = repo.save_count(AnalyticsCountData(id=0, analytics_id=ids[0], metric=metric, source=source, position=position, count=count, counted_on=localdate()))
+    repo = injector.get(AnalyticsDailyInterface)
+    save_ret = repo.save_count(AnalyticsDailyData(id=0, analytics_id=ids[0], metric=metric, source=source, position=position, count=count, counted_on=localdate()))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -147,12 +147,12 @@ def save_analytics_count_data(analytics: AnalyticsData, metric: AnalyticsMetric,
 @Result.shield_exception()
 def save_watch_data(analytics: AnalyticsData, seconds: int, positions: list[int]) -> Result[None, FatalError]:
     if seconds > 0:
-        watch_ret = save_analytics_count_data(analytics, AnalyticsMetric.WATCH, count=seconds)
+        watch_ret = save_analytics_daily_data(analytics, AnalyticsMetric.WATCH, count=seconds)
         if watch_ret.is_err:
             return Result.err(watch_ret.err_value)
 
     for position in sorted(set(positions)):
-        retention_ret = save_analytics_count_data(analytics, AnalyticsMetric.RETENTION, position=position)
+        retention_ret = save_analytics_daily_data(analytics, AnalyticsMetric.RETENTION, position=position)
         if retention_ret.is_err:
             return Result.err(retention_ret.err_value)
 

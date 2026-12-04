@@ -4,7 +4,7 @@ from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric, Anal
 
 
 @dataclass(frozen=True, slots=True)
-class AnalyticsCountData:
+class AnalyticsDailyData:
     id: int
     analytics_id: int
     metric: AnalyticsMetric

@@ -20,7 +20,7 @@ from myus.utils.enum.media import MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from .metadata.category.convert import get_category_data
 from ..access_log.convert import save_access_data
-from ..analytics.convert import save_analytics_count_data
+from ..analytics.convert import save_analytics_daily_data
 from ..notification.convert import create_notification_data, delete_notification_data
 from ..user.dto import MediaUserDTO
 
@@ -122,7 +122,7 @@ def save_view_count_data(media_type: MediaType, media_id: int, view_count: int, 
     if view_ret.is_err:
         return Result.err(view_ret.err_value)
 
-    count_ret = save_analytics_count_data(analytics, AnalyticsMetric.VIEW, source)
+    count_ret = save_analytics_daily_data(analytics, AnalyticsMetric.VIEW, source)
     if count_ret.is_err:
         return Result.err(count_ret.err_value)
 

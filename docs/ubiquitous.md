@@ -131,7 +131,7 @@ Videoの投稿管理
 | 投稿数 | `SeriesOut` の `count` | シリーズに入った作品の数 | |
 | 曲数 | `PlaylistOut` の `count` | プレイリストに入った楽曲の数 | |
 | 件 | `count` | 検索結果や選んだ数 | |
-| アナリティクス | `/manage/analytics`・分析する対象は `Analytics`・日ごとの数は `AnalyticsCount` | 投稿者が閲覧数・登録者・売上などの推移を確かめる画面 | 分析・統計 |
+| アナリティクス | `/manage/analytics`・分析する対象は `Analytics`・日ごとの数は `AnalyticsDaily` | 投稿者が閲覧数・登録者・売上などの推移を確かめる画面 | 分析・統計 |
 
 ## 日時と期間
 

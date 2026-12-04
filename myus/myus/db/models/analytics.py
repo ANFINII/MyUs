@@ -31,10 +31,10 @@ class Analytics(models.Model):
         ]
 
 
-class AnalyticsCount(models.Model):
-    """AnalyticsCount"""
+class AnalyticsDaily(models.Model):
+    """AnalyticsDaily"""
     id         = models.BigAutoField(primary_key=True)
-    analytics  = models.ForeignKey(Analytics, on_delete=models.CASCADE, related_name="counts")
+    analytics  = models.ForeignKey(Analytics, on_delete=models.CASCADE, related_name="dailies")
     metric     = models.CharField(max_length=20, choices=ANALYTICS_METRIC_CHOICES)
     source     = models.CharField(max_length=20, choices=ANALYTICS_SOURCE_CHOICES, blank=True)
     position   = models.PositiveSmallIntegerField()
@@ -45,13 +45,13 @@ class AnalyticsCount(models.Model):
         return f"{self.analytics}:{self.metric}:{self.counted_on}"
 
     class Meta:
-        db_table = "analytics_count"
-        verbose_name_plural = "10 AnalyticsCount"
+        db_table = "analytics_daily"
+        verbose_name_plural = "10 AnalyticsDaily"
         constraints = [
-            models.UniqueConstraint(fields=["analytics", "metric", "source", "position", "counted_on"], name="uq_analytics_count_analytics_metric_source_position_counted_on"),
+            models.UniqueConstraint(fields=["analytics", "metric", "source", "position", "counted_on"], name="uq_analytics_daily_analytics_metric_source_position_counted_on"),
         ]
         indexes = [
-            models.Index(fields=["analytics", "counted_on"], name="ix_analytics_count_analytics_counted"),
+            models.Index(fields=["analytics", "counted_on"], name="ix_analytics_daily_analytics_counted"),
         ]
 
 

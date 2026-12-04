@@ -2,7 +2,7 @@ from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.access_log import AccessType
 from myus.utils.enum.analytics import AnalyticsMetric
 from ..access_log.convert import save_access_data
-from ..analytics.convert import save_analytics_count_data, user_analytics_data
+from ..analytics.convert import save_analytics_daily_data, user_analytics_data
 
 
 @Result.shield_exception()
@@ -20,7 +20,7 @@ def save_userpage_view_data(user_id: int, ip_address: str) -> Result[None, Fatal
         return Result.err(analytics_ret.err_value)
 
     analytics = analytics_ret.ok_value
-    count_ret = save_analytics_count_data(analytics, AnalyticsMetric.VIEW)
+    count_ret = save_analytics_daily_data(analytics, AnalyticsMetric.VIEW)
     if count_ret.is_err:
         return Result.err(count_ret.err_value)
 
