@@ -293,7 +293,7 @@ def save_ad_paid_data(event: PaymentEventData, paid: AdvertisePaidContentData) -
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    if obj.status == AdStatus.ACTIVE:
+    if obj.status == AdStatus.ACTIVE and obj.transaction_id != 0:
         return Result.ok(None)
 
     period = localdate(paid.balance.occurred_at) + timedelta(days=obj.weeks * 7 - 1)
@@ -480,6 +480,10 @@ def delete_payment_projection_data() -> Result[None, FatalError]:
     if payout_ret.is_err:
         return Result.err(payout_ret.err_value)
 
+    advertise_ret = delete_advertise_projection_data()
+    if advertise_ret.is_err:
+        return Result.err(advertise_ret.err_value)
+
     transaction_ret = delete_transaction_projection_data()
     if transaction_ret.is_err:
         return Result.err(transaction_ret.err_value)
@@ -487,5 +491,25 @@ def delete_payment_projection_data() -> Result[None, FatalError]:
     subscription_ret = delete_subscription_projection_data()
     if subscription_ret.is_err:
         return Result.err(subscription_ret.err_value)
+
+    return Result.ok(None)
+
+
+@Result.shield_exception()
+def delete_advertise_projection_data() -> Result[None, FatalError]:
+    repo = injector.get(AdvertiseInterface)
+    ids_ret = repo.get_ids(AdvertiseFilterOption(), AdvertiseSortOption(), AdvertisePageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    ad_ret = repo.bulk_save([replace(obj, transaction_id=0) for obj in objs if obj.transaction_id != 0])
+    if ad_ret.is_err:
+        return Result.err(ad_ret.err_value)
 
     return Result.ok(None)
