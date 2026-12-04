@@ -220,6 +220,7 @@ export enum AnalyticsPeriod {
 }
 
 export enum AnalyticsMetric {
+  Impression = 'Impression',
   View = 'View',
   Watch = 'Watch',
   Like = 'Like',

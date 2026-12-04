@@ -64,6 +64,7 @@ export const apiAdvertiseView = (ulid: string) => base + `/advertise/${ulid}/vie
 export const apiAnalytics = base + '/analytics'
 export const apiAnalyticsMedia = (mediaType: string, ulid: string) => base + `/analytics/${mediaType}/${ulid}`
 export const apiAnalyticsWatch = base + '/analytics/watch'
+export const apiAnalyticsImpression = base + '/analytics/impression'
 
 // Setting
 export const apiSettingProfile = base + '/setting/profile'

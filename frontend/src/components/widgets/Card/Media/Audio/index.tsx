@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { AudioOut } from 'api/schema/media'
+import { MediaType } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { formatTime } from 'utils/functions/datetime'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
@@ -54,7 +55,7 @@ export default function AudioCard(props: Props): React.JSX.Element {
         {duration > 0 && <span className={style.duration}>{formatTime(duration)}</span>}
       </div>
       <PlaylistAdd audioUlid={ulid} className={style.playlist_add} />
-      <CardMediaContent href={`/media/audio/${ulid}`} media={item} />
+      <CardMediaContent mediaType={MediaType.Audio} href={`/media/audio/${ulid}`} media={item} />
     </Card>
   )
 }

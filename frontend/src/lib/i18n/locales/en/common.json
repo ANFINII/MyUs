@@ -620,6 +620,8 @@
         "Quarter": "90 days",
         "Year": "1 year"
       },
+      "impression": "Impressions",
+      "ctr": "Click-through rate",
       "watch": "Watch time",
       "average": "Average view duration",
       "hours": "{{hours}} hours",

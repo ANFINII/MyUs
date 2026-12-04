@@ -1,5 +1,6 @@
 import { SyntheticEvent, useRef, useState } from 'react'
 import { VideoOut } from 'api/schema/media'
+import { MediaType } from 'utils/constants/enum'
 import { formatTime } from 'utils/functions/datetime'
 import { useRouter } from 'components/hooks/useRouter'
 import Card from 'components/parts/Card'
@@ -43,7 +44,7 @@ export default function VideoCard(props: Props): React.JSX.Element {
         {duration > 0 && <span className={style.duration}>{formatTime(duration)}</span>}
       </div>
       <WatchLaterAdd videoUlid={ulid} isWatchLater={isWatchLater} className={style.watch_later_add} />
-      <CardMediaContent href={`/media/video/${ulid}`} media={item} />
+      <CardMediaContent mediaType={MediaType.Video} href={`/media/video/${ulid}`} media={item} />
     </Card>
   )
 }

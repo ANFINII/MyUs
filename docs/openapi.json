@@ -3724,6 +3724,41 @@
         }
       }
     },
+    "/api/analytics/impression": {
+      "post": {
+        "operationId": "myus_adapter_inbound_analytics_router_create_impression",
+        "summary": "Create Impression",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Analytics"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyticsImpressionIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
     "/api/setting/profile": {
       "get": {
         "operationId": "myus_adapter_inbound_setting_router_get",
@@ -13404,6 +13439,7 @@
       },
       "AnalyticsMetric": {
         "enum": [
+          "Impression",
           "View",
           "Watch",
           "Retention",
@@ -13682,6 +13718,44 @@
           "positions"
         ],
         "title": "AnalyticsWatchIn",
+        "type": "object"
+      },
+      "AnalyticsImpressionIn": {
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/AnalyticsSource"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsImpressionItemIn"
+            },
+            "maxItems": 50,
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "source",
+          "items"
+        ],
+        "title": "AnalyticsImpressionIn",
+        "type": "object"
+      },
+      "AnalyticsImpressionItemIn": {
+        "properties": {
+          "ulid": {
+            "title": "Ulid",
+            "type": "string"
+          },
+          "media_type": {
+            "$ref": "#/components/schemas/MediaType"
+          }
+        },
+        "required": [
+          "ulid",
+          "media_type"
+        ],
+        "title": "AnalyticsImpressionItemIn",
         "type": "object"
       },
       "UserProfileOut": {

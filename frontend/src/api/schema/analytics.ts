@@ -12,6 +12,16 @@ export interface AnalyticsWatchIn {
   positions: number[]
 }
 
+export interface AnalyticsImpressionItemIn {
+  ulid: string
+  mediaType: MediaType
+}
+
+export interface AnalyticsImpressionIn {
+  source: AnalyticsSource
+  items: AnalyticsImpressionItemIn[]
+}
+
 export interface AnalyticsSeriesOut {
   metric: AnalyticsMetric
   previousTotal: number

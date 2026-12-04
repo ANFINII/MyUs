@@ -1,7 +1,7 @@
 from datetime import date, datetime
 from typing import Annotated
 from pydantic import BaseModel, Field
-from myus.domain.analytics.interface import RETENTION_POSITIONS
+from myus.domain.analytics.interface import IMPRESSION_ITEMS_MAX, RETENTION_POSITIONS
 from myus.utils.enum.analytics import AnalyticsMetric, AnalyticsSource, AnalyticsPeriod
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.media import MediaType
@@ -17,6 +17,16 @@ class AnalyticsWatchIn(BaseModel):
     media_type: MediaType
     seconds: Annotated[int, Field(ge=0, le=60)]
     positions: Annotated[list[Annotated[int, Field(ge=0, lt=RETENTION_POSITIONS)]], Field(max_length=RETENTION_POSITIONS)]
+
+
+class AnalyticsImpressionItemIn(BaseModel):
+    ulid: str
+    media_type: MediaType
+
+
+class AnalyticsImpressionIn(BaseModel):
+    source: AnalyticsSource
+    items: Annotated[list[AnalyticsImpressionItemIn], Field(max_length=IMPRESSION_ITEMS_MAX)]
 
 
 class AnalyticsSeriesOut(BaseModel):
