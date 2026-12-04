@@ -125,7 +125,7 @@ def make_chat_product(seller: User, period: date | None) -> Product:
 def make_ad(author: User) -> Advertise:
     created = Advertise.objects.create(
         author=author,
-        transaction_id=0,
+        transaction=None,
         title="広告",
         url="https://example.com",
         content="広告",

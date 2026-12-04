@@ -2,33 +2,34 @@ from django_ulid.models import ulid
 from django.db import models
 from myus.utils.constants.choice import AD_TYPE_CHOICES, AD_FORMAT_CHOICES, AD_STATUS_CHOICES, CURRENCY_CHOICES
 from myus.utils.functions.file import ad_image_upload, ad_video_upload
+from .payment import PaymentTransaction
 from .user import User
 
 
 class Advertise(models.Model):
     """Advertise"""
-    id             = models.BigAutoField(primary_key=True)
-    ulid           = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
-    author         = models.ForeignKey(User, on_delete=models.CASCADE)
-    transaction_id = models.BigIntegerField()
-    title          = models.CharField(max_length=100)
-    url            = models.URLField(max_length=500)
-    content        = models.TextField()
-    image          = models.ImageField(upload_to=ad_image_upload, max_length=255, blank=True)
-    video          = models.FileField(upload_to=ad_video_upload, max_length=255, blank=True)
-    type           = models.CharField(choices=AD_TYPE_CHOICES, max_length=3)
-    format         = models.CharField(choices=AD_FORMAT_CHOICES, max_length=10)
-    status         = models.CharField(choices=AD_STATUS_CHOICES, max_length=10)
-    currency       = models.CharField(choices=CURRENCY_CHOICES, max_length=3)
-    price          = models.IntegerField()
-    weeks          = models.IntegerField()
-    impression     = models.IntegerField()
-    view_count     = models.IntegerField(default=0)
-    is_published   = models.BooleanField()
-    regions        = models.JSONField()
-    ends_on        = models.DateField(blank=True, null=True)
-    created_at     = models.DateTimeField(auto_now_add=True)
-    updated_at     = models.DateTimeField(auto_now=True)
+    id           = models.BigAutoField(primary_key=True)
+    ulid         = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    author       = models.ForeignKey(User, on_delete=models.CASCADE)
+    transaction  = models.ForeignKey(PaymentTransaction, on_delete=models.PROTECT, related_name="advertises", null=True, blank=True)
+    title        = models.CharField(max_length=100)
+    url          = models.URLField(max_length=500)
+    content      = models.TextField()
+    image        = models.ImageField(upload_to=ad_image_upload, max_length=255, blank=True)
+    video        = models.FileField(upload_to=ad_video_upload, max_length=255, blank=True)
+    type         = models.CharField(choices=AD_TYPE_CHOICES, max_length=3)
+    format       = models.CharField(choices=AD_FORMAT_CHOICES, max_length=10)
+    status       = models.CharField(choices=AD_STATUS_CHOICES, max_length=10)
+    currency     = models.CharField(choices=CURRENCY_CHOICES, max_length=3)
+    price        = models.IntegerField()
+    weeks        = models.IntegerField()
+    impression   = models.IntegerField()
+    view_count   = models.IntegerField(default=0)
+    is_published = models.BooleanField()
+    regions      = models.JSONField()
+    ends_on      = models.DateField(blank=True, null=True)
+    created_at   = models.DateTimeField(auto_now_add=True)
+    updated_at   = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return self.title
