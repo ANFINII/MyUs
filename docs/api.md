@@ -5,7 +5,7 @@ BE の router と FE の `api/internal` の関数の対応。
 - API を押すと `docs/openapi.json` のスキーマが開く。router・schema を変えたら `python manage.py export_openapi` で書き出し直す
 - 並びは [order.md](order.md)、メソッドの名前は [backend.md](backend.md)、FE の型は [frontend.md](frontend.md)
 - FE が「なし」のメソッドは要らない。理由を書いたものは除く
-- WebSocket `ws/chat/detail/<ulid>` は router ではないので載せない
+- WebSocket `ws/chat/detail/<ulid>` は載せない
 
 ## AuthAPI
 

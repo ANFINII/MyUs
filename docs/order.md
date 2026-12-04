@@ -20,9 +20,9 @@
 - FE の `api/schema` の型は、BE の同じ名前の In・Out と同じ並びにし、画面から送るファイル `image?: File` などは一番下に置く
 - それ以外は次の順にする
 
-1. ID: `id` → `ulid` → つながりの ID。`author_id`・`parent_id`・`object_id` など。種類と ID の組は離さず、種類を ID のすぐ前に置く: `object_type`・`object_id`、`aggregate_type`・`aggregate_id`、`type`・`type_id`、`type`・`object_id`、`type_name`・`object_ulid`。空になりうる ID（空文字の `parent_ulid` など）は、API の入力の型（In と、それを受ける DTO）でだけ、空にならない ID の後ろに置く。Data はモデルと同じく外部キーの位置に置く。作品を指す `media_type`・`ulid` も組にする。シリーズの `media_type` のように、入れる作品の種類を表すものは組にしない
+1. ID: `id` → `ulid` → つながりの ID。`author_id`・`parent_id`・`object_id` など。種類と ID の組は離さず、種類を ID のすぐ前に置く: `object_type`・`object_id`、`aggregate_type`・`aggregate_id`、`type`・`type_id`、`type`・`object_id`、`type_name`・`object_ulid`。空文字の `parent_ulid` のような空になりうる ID は、API の入力の型でだけ、空にならない ID の後ろに置く。入力の型は In と、それを受ける DTO。Data はモデルと同じく外部キーの位置に置く。作品を指す `media_type`・`ulid` も組にする。シリーズの `media_type` のように、入れる作品の種類を表すものは組にしない
 2. 値: 意味の近いものを並べる。区分・数・本文・金額などで、`MoneyData` も値として扱う
-3. 状態と日時: 公開の状態と公開日時 `is_published`・`published_at`、掲載の状態と期間 `is_published`・`ends_on` など。`None` になりうる日時 `deleted_at` もここ。`None` になりうる値 `ai_provider` と、生年月日 `born_on` のような日付の値は、値に置く。状態と日時の中は、真偽値 → 日付 → `None` になりうる日付の順にする。真偽値どうしは Data（モデル）と同じ並びにする
+3. 状態と日時: 公開の状態と公開日時 `is_published`・`published_at`、掲載の状態と期間 `is_published`・`ends_on` など。`None` になりうる日時 `deleted_at` もここ。`None` になりうる値 `ai_provider` と、生年月日 `born_on` のような日付の値は、値に置く。状態と日時の中は、真偽値 → 日付 → `None` になりうる日付の順にする。真偽値どうしは Data と同じ並び、つまりモデルの列の並びにする
 4. `created_at` → `updated_at`
 5. オブジェクトとリスト。`list[int]` のような値のリストもここ
 6. `None` になりうるオブジェクト
@@ -65,7 +65,7 @@ ID → 関係 → 値 → 数 → ManyToMany → 状態 → 日時 → `created_
 - 数: 金額・回数・数・順番。通貨と金額のように組になる値は離さない
 - 状態: `is_` で始まる真偽値
 - JSON や一覧の値は、状態の後ろ、日時の前に置く
-- メディアの6つのモデルは、共通の列をどれも同じ並びにする: `id`・`ulid`・`channel`・`category`・`title`・`content` →（メディアごとの列）→ `view_count`・`like`・`hashtag`・`is_limited`・`is_published`・`published_at`・`created_at`・`updated_at`。メディアごとの列は `content` の後ろにまとめ、共通の列の間には入れない。その中は値 → 状態 → 日付の順にする: 動画は `image`・`video`・`convert`・`encode_status`・`is_ad_shown`、チャットは `ends_on`・`sale_ends_on`
+- メディアの6つのモデルは、共通の列をどれも同じ並びにする: `id`・`ulid`・`channel`・`category`・`title`・`content` → メディアごとの列 → `view_count`・`like`・`hashtag`・`is_limited`・`is_published`・`published_at`・`created_at`・`updated_at`。メディアごとの列は `content` の後ろにまとめ、共通の列の間には入れない。その中は値 → 状態 → 日付の順にする: 動画は `image`・`video`・`convert`・`encode_status`・`is_ad_shown`、チャットは `ends_on`・`sale_ends_on`
 - 種類と ID の組は離さず、種類を ID のすぐ前に置く: `object_type`・`object_id`、`event_type`・`event_id`。外の ID の `external_id` は関係に置く
 - 日時の中は、日付 → `None` になりうる日付の順にする: `published_at`・`ends_on`
 
@@ -90,12 +90,11 @@ class PaymentEvent(models.Model):
 - ユーザーのモデル: `User` → `UserProfile` → `UserMypage` → `UserCustom` → `UserNotification` → `UserPlan`
 - メディア: `MediaType` の定義の順。`Video` → `Audio` → `Blog` → `Comic` → `Picture` → `Chat`
 - 定義: 汎用のもの → 一覧 → 詳細。`lib/query/options.ts` などでは `user` を先頭に置く
-- 変換の関数: `convert` 系 → `marshal` 系 → それ以外
+- 変換の関数: `convert` 系 → `marshal` 系 → それ以外。`convert` 系は Model → Data の `convert_data`・`xxx_data`・`convert_content`、`marshal` 系は Data → Model、それ以外は `get_media_model`・`get_through_model` など
 - Interface と Repository のメソッド: `get_ids` → `bulk_get` → `bulk_save` → `bulk_delete` → 判定の `is_liked` など → `count` → 加算の `save_view_count` など
 - API の class のメソッド: `create` → `list_me` → `get_me` → `list` → `get` → `update` → `delete` → その API だけの操作。無いものは飛ばす
   - 閲覧や視聴の記録を作る補助の `create_view`・`create_watch` は、その API だけの操作として後ろに置く。アナリティクスは `get` → `get_media` → `create_watch`
   - その API だけの操作は、流れのあるものを起きる順 `create_upload` → `create_upload_part`、下のリソースを `get_hires` → `update_hires` → `delete_hires` にする
   - パスが `/upload`・`/global`・`/subscribe` のように固定の語で始まる操作も、基本のメソッドの後ろに置く
   - 例: 動画は `create` → `list_me` → `get_me` → `list` → `get` → `update` → `delete` → `create_upload` → `create_upload_part`、チャンネルは `create` → `list` → `update` → `save_subscribe` → `list_subscribe`、広告は `create` → `list_me` → `list_personal` → `list_global` → `get` → `update` → `delete` → `create_view`
-- import: [backend.md](backend.md) の「インポート」と [frontend.md](frontend.md) の「インポート」に従う
 - FE の hooks と useState: [frontend.md](frontend.md) の「hooks の並び」「hooks の前後の変数」「useState」に従う

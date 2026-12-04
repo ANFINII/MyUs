@@ -95,8 +95,7 @@
 
 ## 文字列
 
-- f-string を使う。`.format()` や `%` は使わない
-- ログでは f-string を使わず、キーワード引数で渡す。「ロギング」を見る
+- f-string を使う。`.format()` や `%` は使わない。ログは「ロギング」に従う
 
 ## enum の変換
 
@@ -114,7 +113,7 @@
 ## ロギング
 
 - `print()` は使わず、`myus.utils.common.logger` の `log` を使う
-- 値はキーワード引数で渡す: `log.info("created", user_id=123)`。キーワード引数の名前は自由につけてよい
+- 値は f-string に入れず、キーワード引数で渡す: `log.info("created", user_id=123)`。キーワード引数の名前は自由につけてよい
 - エラーのログには `exc=e` を渡す
 - 本番は1行の JSON を標準出力にだけ出し、開発は色付きの文字列で出す。`logs/error.log` にエラーを書くのは開発だけ
   - JSON の項目は `timestamp`・`level`・`file`・`line`・`func`・`message` の順。例外は `exception`・`traceback`、キーワード引数は `data` にまとめる
@@ -132,7 +131,7 @@
 | `log.warning()` | 警告、軽度の異常系ガード節 |
 | `log.error()` | エラー、危険度が高いガード節 |
 
-- ガード節のメッセージは、`Video`・`コメント` のような対象の名前を付けずに決まった文言にそろえる。何の話かは `ulid=`・`media_type=` などのキーワード引数で分かるようにする
+- ガード節のメッセージは次の文言にそろえ、対象は `ulid=`・`media_type=` などのキーワード引数で表す
   - 見つからない: `"not found"`
   - 持ち主の `owner_id` が違う: `"owner mismatch"`
   - 書いた人の `author_id` が違う: `"author mismatch"`
@@ -170,7 +169,7 @@ domain の決まりは下の「ドメイン」にある。
   - `core.py`: adapter・コマンドから呼ぶ関数
   - `convert.py`: 補助の関数。`save_xxx_data`・`delete_xxx_data`、Repository を取り出す `get_media_repository`、ほかの usecase から使う `create_notification_data`・`save_access_data` など。補助の関数がなければ作らない
   - `convert.py` は同じディレクトリの `core.py` を import しない。`core.py` が `convert.py` を使う向きだけにする
-  - ほかのドメインからも読むので、頭に `_` を付けない。`_convert.py` は、同じディレクトリの中だけで読む adapter/outbound のもの
+  - `convert.py` の頭に `_` を付けない。`_` を付けた `_convert.py` は、adapter/outbound で同じディレクトリの中だけで読むもの
   - adapter からも呼ぶ関数は、ほかの usecase から使っていても `core.py` に置く: `get_user_data`・`get_channel_data`・`get_search_tag_data`。adapter から呼ばないものだけを `convert.py` に置く: `get_author_data`・`get_author_map_data`
   - 管理画面から呼ぶ本人だけの関数も、公開の関数と同じ `core.py`・`convert.py` に置く
   - いくつかで使う補助の関数は `usecase/media/common.py`・`usecase/payment/common.py` に置く
@@ -193,7 +192,7 @@ domain の決まりは下の「ドメイン」にある。
 |---|---|
 | `config/` | Django の設定・`urls.py`・`asgi.py`・ミドルウェア |
 | `myus/` | アプリのパッケージ。層は上の「層の責務」、ほかは下の「ほかの置き場」 |
-| `tests/` | テスト（pytest）。本番で動くコードではないのでパッケージの外に置く |
+| `tests/` | テスト（pytest）。パッケージの外に置く |
 | `static/` | 管理画面の CSS・画像の初期値 |
 | `templates/` | 管理画面の上書き・メールの文面 |
 
@@ -224,9 +223,7 @@ domain の決まりは下の「ドメイン」にある。
 
 ### Converter パターン
 
-- 変換の関数は `convert.py` に置く。名前は「`_data` の付く関数」の表にある
-- 並び順は、`convert` 系 → `marshal` 系 → それ以外
-  - `convert` 系は Model → Data の `convert_data`・`xxx_data`・`convert_content`、`marshal` 系は Data → Model、それ以外は `get_media_model`・`get_through_model` など
+- 変換の関数は `_convert.py` に置く。名前は「`_data` の付く関数」の表、並び順は [order.md](order.md) の「決まった並び」にある
 
 ### bulk 操作
 
@@ -285,7 +282,7 @@ domain の決まりは下の「ドメイン」にある。
 | `count(filter)` | usecase で要るときだけ足す |
 
 - 戻り値は `Result[T, FatalError]`。例外を投げない
-- 使わないメソッドは足さない。いったん足したメソッドは、使わなくなっても消さない
+- いったん足したメソッドは、使わなくなっても消さない
 - 条件で消す・取る専用のメソッド、たとえば `delete(type_no, object_id)` は作らない。`FilterOption` に条件を足し、`get_ids` で ID を取ってから `bulk_delete`・`bulk_get` する
 - 今あるメソッドの組み合わせで足りるなら、新しいメソッドを足さない。足す前に確かめる
 - `_` で始まる private メソッドを Interface に書かない
@@ -352,8 +349,6 @@ def bulk_save(self, objs: list[ComicData]) -> Result[list[int], FatalError]:
         return Result.err(FatalError(f"Invalid Data: {errors}"))
     ...
 ```
-
-`ComicData(...)` や `replace(...)` で直接作っても、保存するときに止まる。
 
 #### 数・重複のルール
 
@@ -430,6 +425,7 @@ Event Sourcing の集約は、`domain/<ドメイン>/<集約>/` に置く。ど�
 | `apply.py` | 状態にイベントを当てて次の状態を作る `apply` と、履歴から状態を作り直す `replay` |
 
 - `aggregate/aggregate.py` のような1つのファイルや、いろいろな型を混ぜた `data.py` にしない
+
 | ルール | 置く場所 |
 |---|---|
 | 値のルール。長さ・範囲・必須など | `validation.py` の `validate` |
@@ -441,7 +437,6 @@ Event Sourcing の集約は、`domain/<ドメイン>/<集約>/` に置く。ど�
 
 ### usecase の入出力: dataclass（`usecase/<ドメイン>/dto.py`）
 - `@dataclass(frozen=True, slots=True)`
-- サフィックス: `DTO`
 - 入力は `XxxDTO` にする: `SignupDTO`・`UserProfileDTO`・`SearchTagDTO`。項目は schema の `XxxIn` と同じ名前にする
 - 作成と更新で項目が違い、両方の入力があるときだけ `XxxCreateDTO`・`XxxUpdateDTO` に分ける: `VideoCreateDTO`・`VideoUpdateDTO`・`AdvertiseCreateDTO`・`AdvertiseUpdateDTO`。作成と更新で項目が同じなら1つの `XxxDTO` にする: `ChannelDTO`
 - `XxxDTO` が既に出力などに使われているときは、`XxxCreateDTO` のように付けて分ける。`CommentDTO` があるので `CommentCreateDTO`
@@ -467,7 +462,7 @@ Event Sourcing の集約は、`domain/<ドメイン>/<集約>/` に置く。ど�
   - 外部サービスの `PaymentInterface` も同じ。メインなら `repo`、ほかにメインがあれば `payment_repo`
 - `ok_value` は直接使わず、`ids = ids_ret.ok_value` のように1行で変数に取り出してから使う
 - 複数の書き込みを1つのトランザクションにまとめるときは、書き込みを `Result` を返す関数に切り出し、`myus/utils/functions/transaction.py` の `atomic_result` に渡す。関数が Err を返すか例外が出ると、ロールバックする
-  - 切り出す関数は、作成なら `create_xxx_data`、保存なら `save_xxx_data`、削除なら `delete_xxx_data` と名付け、`@Result.shield_exception()` を付ける。頭に `_` は付けない。置き場所は、似た関数があればその隣、無ければファイルの末尾にまとめる
+  - 切り出す関数は「`_data` の付く関数」の usecase の補助の関数と同じく `create_xxx_data`・`save_xxx_data`・`delete_xxx_data` と名付け、`@Result.shield_exception()` を付ける。頭に `_` は付けない。置き場所は、似た関数があればその隣、無ければファイルの末尾にまとめる
   - usecase で `with transaction.atomic():` と `transaction.set_rollback(True)` は使わない。`set_rollback` は ruff の `TID251` で禁止している
 
 ```python
@@ -541,7 +536,7 @@ if update_ret.is_err:
 
 ## モデルの列を足すとき
 
-- マイグレーションは Git の管理外なので、PR には `sqlmigrate` で出した SQL を必ず書く。公開する前でも本番の DB は空にせず SQL で変える。流し方は [infrastructure.md](infrastructure.md) の「DB のスキーマの変更」にある
+- マイグレーションは Git の管理外なので、PR には `sqlmigrate` で出した SQL を必ず書く。本番の DB の変え方は [infrastructure.md](infrastructure.md) の「DB のスキーマの変更」にある
 - `default` の決まりは [database.md](database.md) の「初期値」にある。作る人が決める列でも、足す PR では一時的に `default` を付けてよく、後の PR で消す
 - 既存の行を埋める値は、SQL で `ADD COLUMN ... DEFAULT 'JPY'` のあとに `DROP DEFAULT` する
 - `default=Currency.JPY` のように enum を初期値にすると、`sqlmigrate` の SQL では `'Currency.JPY'` になる。PR の SQL では値の `'JPY'` に直す

@@ -4,15 +4,15 @@
 
 - `any` 型は使わない
 - すべての関数の引数と戻り値に型を付ける
-- 無いかもしれない値は `?.` や `??` で扱う
 - `console.log` は使わない。エラーは画面で知らせるか、何も出さずに終える
 - ISO で決まっているコードは、enum の値を ISO の書き方にし、BE と同じ値にする。例: `Country.Jp = 'JP'`・`Locale.Ja = 'ja'`
 
 ### 無いかもしれない値
 
 - 値が無いことは `undefined` だけで表す。`null` は使わない
+- 無いかもしれない値は `?.` や `??` で扱う
 - 型は `product?: Product`。`product: Product | null` にしない
-- BE が返す `null` の項目は、`lib/axios` の `snakeCamel` が取り除くので、FE では `undefined` になる
+- BE が返す `null` の項目は、`lib/axios` の `snakeCamel` が取り除き、FE では `undefined` になる
 - 有るかどうかは `!`・`&&`・`!!` で判定し、`undefined`・`null` と比べない: `if (!product) return`・`{product && <Paywall product={product} />}`
 - `0`・`''`・`false` も値として扱う項目だけは `!== undefined` で比べる
 - BE に「値が無い」を伝える項目は、型は `?:` のまま、`api/` の関数で `?? null` にして送る: `camelSnake({ ...request, endsOn: request.endsOn ?? null })`
@@ -33,7 +33,7 @@
 
 ### 型の名前
 
-型の名前は、何のものかを表す語幹と、どの層の型かを表す接尾辞でできている。語幹は BE と FE のどの層でも同じにする。
+型の名前は、何のものかを表す語幹に、どの層の型かを表す接尾辞を付ける。語幹は BE と FE のどの層でも同じにする。
 
 | 層 | 接尾辞 | 例 |
 |------|------|-----|
@@ -45,8 +45,8 @@
 
 - API の型は `api/schema` に置き、`adapter/inbound/<ドメイン>/schema.py` の型と同じ名前にし、`In`・`Out` も省かない。`Comment`・`CommentIn` のように変えない
 - `api/schema` のファイルはドメインごとに分け、名前は camelCase にする: `FollowOut` は `api/schema/follow.ts`、`WatchLaterOut` は `api/schema/watchLater.ts`。作品の型は `api/schema/media.ts` の1つにまとめる。外の API の型も `api/schema` に置く: 郵便番号の検索の `Address` は `api/schema/address.ts`
-- ファイルの中は、BE の `schema.py` の定義の順にする。作品の型は、FE だけの共通の入力 `MediaCreateIn`・`MediaUpdateIn` → `media/main/schema.py` → 動画 → オーディオ → ブログ → 漫画 → 画像 → チャット → `media/schema.py`（閲覧・ホーム）の順にし、それぞれの中は BE の定義の順にする
-- 型の項目は BE と同じ並びにする。作品の入力だけは例外で、共通の `MediaCreateIn`・`MediaUpdateIn` を継ぐので、共通の項目（ID → タイトル・説明 → 限定・公開の状態・公開日時）→ 作品ごとの項目の順になる。それぞれの中は BE の順にし、画面から送るファイルは一番下に置く
+- ファイルの中は、BE の `schema.py` の定義の順にする。作品の型は、FE だけの共通の入力 `MediaCreateIn`・`MediaUpdateIn` → `media/main/schema.py` → 動画 → オーディオ → ブログ → 漫画 → 画像 → チャット → 閲覧・ホームの `media/schema.py` の順にし、それぞれの中は BE の定義の順にする
+- 型の項目の並びは [order.md](order.md) の「型の項目」に従う。作品の入力だけは、共通の `MediaCreateIn`・`MediaUpdateIn` を継ぐので、共通の項目 → 作品ごとの項目の順になる。共通の項目は ID → タイトル・説明 → 限定・公開の状態・公開日時の順で、それぞれの中は BE の順にする
 - 値を組み立てるときは、型の定義の順ではなく BE の並びにする: `{ categoryUlid, title, content, lyric, isLimited, isPublished, publishedAt }`
 - `Data`・`DTO` は FE で使わない
 - `In`・`Out` は API の型だけに付ける。API の型を元に FE で作る型にも付けない: `MessageReply extends MessageOut`。付けてよいのは、API の型の共通の項目をまとめた土台の `MediaCreateIn`・`MediaUpdateIn` だけ
@@ -80,8 +80,8 @@ export const postVideos = ...  // POST apiVideos
 - 関数コンポーネントだけを使う
 - Props は分割代入せず `props` で受け取り、中で展開する
 - `interface Props` は `export default function` の直前に定義する
-- コンポーネントは `null` を返さない。何も出さないときは `return <></>` にする
 - ほかの型定義や定数は `interface Props` より上に書く
+- コンポーネントは `null` を返さない。何も出さないときは `return <></>` にする
 
 ## コンポーネント設計
 
@@ -217,7 +217,6 @@ const [values, setValues] = useState<VideoCreateIn>({ channelUlid, title: '', co
 - API の呼び出しは `async/await` で書き、`.then` を使わない
 - 結果は `const ret = await xxx()` で受け、`if (ret.isErr())` で失敗を先に扱う
 - ローディングの状態は `useLoading` で管理する
-- ページを開くときのデータの取得は「データ取得」に従う
 
 ## データ取得（TanStack Query）
 
@@ -228,6 +227,7 @@ const [values, setValues] = useState<VideoCreateIn>({ channelUlid, title: '', co
 - URL とページの対応は `src/lib/routes.tsx` の1ファイルにまとめる。ページを足すときは、その領域に `page()` を1行足す
 - ルートは `components/pages/` のページの `index.tsx` を `lazyRouteComponent` で読み込むだけにする
 - 動的なパスパラメータは `$ulid` のように `$` で始める
+- 新しい一覧の画面を足したら、`frontend/public/sitemap.xml` にも足す
 - 英語版 `/en/...` は、`src/lib/router.ts` の `rewrite` で URL の先頭の言語を取り除いてからルートに当てる。画面遷移では言語を付けずにパスを書けば、表示中の言語が自動で付く
 - URL に言語が無いときは、ルーターを作る前に `src/lib/router.ts` の `redirectLocale` がブラウザの言語を見る。日本語が無ければ `/en` を付ける。検索エンジンの巡回には付けない
 
@@ -317,7 +317,6 @@ export default function ManageVideoEditPage(): React.JSX.Element {
 - `src/lib/i18n/locales/{ja,en}/common.json` に、日本語と英語を同じキーで書く。ファイルは分けない
 - 画面ごとの文言は、エリア名のキーの下にまとめる。例: `setting.profile.title`・`manage.form.title`。複数のエリアで使う文言はトップレベルに置く。例: `status.back`・`fetch.save`
 - キーは camelCase で書く
-- キーの型は日本語の JSON から作られるため、無いキーは型エラーになる。英語の JSON にも同じキーを必ず足す
 - 文中に値を入れるときは `{{name}}` で補間し、文字列をつないで組み立てない
 - 英語の単数・複数形は `_one`・`_other` を使う
 
@@ -331,7 +330,7 @@ const { t } = useTranslation()
 - トーストの文言は `Fetch`・`FetchError` の値をそのまま `handleToast` に渡す。`useToast` の中で翻訳する
 - API のエラーは、トーストでは `handleToast(errorMessage(ret.error, FetchError.Xxx), true)`、`useApiError` の `message` で画面に出すときは `handleError(FetchError.Xxx, ret.error.message)` と書く。BE は `message` を i18n のキー `error.*` で返し、`useToast`・`useApiError` が翻訳する
 - BE がエラーの文言を増やしたときは、同じキーを `error` の下に ja・en とも足す
-- `error` のキーは、短い camelCase にする。「対象 → 動作 → 状態」の順で、画面や文脈で分かる対象と動作は省く。対象は `docs/ubiquitous.md` のコードの言葉にする。状態は次の言葉から選ぶ
+- `error` のキーは、短い camelCase にする。「対象 → 動作 → 状態」の順で、画面や文脈で分かる対象と動作は省く。対象は [ubiquitous.md](ubiquitous.md) のコードの言葉にする。状態は次の言葉から選ぶ
 
 | 状態 | 意味 | 例 |
 |---|---|---|
@@ -346,6 +345,7 @@ const { t } = useTranslation()
 | 過去分詞 | 既に済んでいる | `purchased`・`joined`・`subscribed` |
 | `Closed`・`Expired`・`Locked` | 締め切った・期限を過ぎた・止めている | `pollClosed`・`linkExpired`・`loginLocked` |
 | 動詞 + `Failed` | 処理に失敗した | `commentCreateFailed` |
+
 - 日時の表示は `useDatetime` の `formatDatetime`・`formatDate`・`formatTimeAgo` を使う
 - 金額の表示は `utils/functions/price.ts` の `formatPrice(amount, currency, i18n.language)` を使う。`¥` などの通貨記号を直書きしない
 - 金額は最小単位の整数で持ち、小数にしない。円は1円、ドルはセントが単位になる。入力の欄には通貨の単位で入れてもらい、`priceAmount(text, currency)` で最小単位にする。欄に出すときは `priceText(amount, currency)` を使う
