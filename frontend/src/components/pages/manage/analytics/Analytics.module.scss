@@ -265,6 +265,50 @@
     text-align: right;
   }
 
+  .funnel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .funnel_step {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .funnel_rate {
+    padding-left: 72px;
+    font-size: 12px;
+    color: rgb(110, 110, 110);
+  }
+
+  .funnel_row {
+    display: grid;
+    align-items: center;
+    gap: 12px;
+    grid-template-columns: 60px minmax(0, 1fr) 96px;
+    font-size: 13px;
+  }
+
+  .funnel_track {
+    height: 28px;
+    border-radius: 6px;
+    background: rgb(240, 240, 240);
+  }
+
+  .funnel_bar {
+    height: 28px;
+    border-radius: 6px;
+    background: rgb(50, 110, 200);
+  }
+
+  .funnel_value {
+    font-weight: bold;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
   .sources {
     display: flex;
     flex-direction: column;
