@@ -1,0 +1,54 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .count {
+    font-size: 13px;
+    white-space: nowrap;
+    color: rgb(80, 80, 80);
+  }
+
+  .select_box {
+    width: 200px;
+
+    @media screen and (max-width: 760px) {
+      width: 120px;
+    }
+  }
+}
+
+.title {
+  width: auto;
+}
+
+.work {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+
+  .thumbnail {
+    flex-shrink: 0;
+    width: 96px;
+    height: 54px;
+  }
+
+  .title_link {
+    overflow-wrap: anywhere;
+    font-weight: bold;
+  }
+}
+
+.type {
+  width: 100px;
+}
+
+.channel {
+  width: 160px;
+}
+
+.datetime {
+  width: 160px;
+  white-space: nowrap;
+}
