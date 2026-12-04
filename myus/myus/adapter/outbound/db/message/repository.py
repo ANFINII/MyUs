@@ -1,19 +1,22 @@
+from django.db import transaction
 from django.db.models import Count, Q
 from django.db.models.query import QuerySet
-from myus.db.models.interaction import Message
+from myus.db.models.interaction import Message, MessagePollOption
 from myus.domain.message.data import MessageData
 from myus.domain.message.interface import FilterOption, MessageInterface, PageOption, SortOption
+from myus.domain.message.validation import validate
 from myus.utils.common.result import FatalError, Result
-from ._convert import convert_data, marshal_data
+from ._convert import convert_data, marshal_data, marshal_option, marshal_poll
 from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
 MESSAGE_FIELDS = ["author_id", "parent_id", "chat_id", "text", "updated_at"]
+MESSAGE_POLL_FIELDS = ["is_closed"]
 
 
 class MessageRepository(MessageInterface):
     def queryset(self) -> QuerySet[Message]:
-        qs: QuerySet[Message] = Message.objects.select_related("author", "chat").annotate(reply_count=Count("reply"))
+        qs: QuerySet[Message] = Message.objects.select_related("author", "chat", "poll").prefetch_related("poll__option").annotate(reply_count=Count("reply"))
         return qs
 
     @Result.shield_exception()
@@ -57,8 +60,21 @@ class MessageRepository(MessageInterface):
         if len(objs) == 0:
             return Result.ok([])
 
+        errors = [ret.err_value.message for obj in objs if (ret := validate(obj)).is_err]
+        if len(errors) > 0:
+            return Result.err(FatalError(f"Invalid Data: {errors}"))
+
         models = [marshal_data(o) for o in objs]
-        new_ids = get_save_new_ids(models, MESSAGE_FIELDS)
+
+        with transaction.atomic():
+            new_ids = get_save_new_ids(models, MESSAGE_FIELDS)
+            polls = [(obj.poll, marshal_poll(model.id, obj.poll)) for obj, model in zip(objs, models) if obj.poll is not None]
+            get_save_new_ids([poll_model for _, poll_model in polls], MESSAGE_POLL_FIELDS)
+            MessagePollOption.objects.bulk_create([
+                marshal_option(poll_model.id, option)
+                for poll, poll_model in polls if poll.id == 0
+                for option in poll.options
+            ])
 
         return Result.ok(new_ids)
 

@@ -3,6 +3,24 @@ from datetime import datetime
 
 
 @dataclass(frozen=True, slots=True)
+class MessagePollOptionData:
+    id: int
+    ulid: str
+    text: str
+    sequence: int
+
+
+@dataclass(frozen=True, slots=True)
+class MessagePollData:
+    id: int
+    vote_limit: int
+    is_closed: bool
+    ends_at: datetime | None
+    created_at: datetime
+    options: list[MessagePollOptionData]
+
+
+@dataclass(frozen=True, slots=True)
 class MessageData:
     id: int
     ulid: str
@@ -13,3 +31,4 @@ class MessageData:
     reply_count: int
     created_at: datetime
     updated_at: datetime
+    poll: MessagePollData | None

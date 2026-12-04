@@ -1,6 +1,6 @@
 from datetime import datetime
 from myus.utils.common.result import Result, ValidationError
-from .data import MessagePollData
+from .data import MessageData, MessagePollData
 
 
 POLL_OPTION_MIN = 2
@@ -8,14 +8,17 @@ POLL_OPTION_MAX = 10
 POLL_OPTION_TEXT_MAX = 100
 
 
-def validate(obj: MessagePollData) -> Result[None, ValidationError]:
-    if not POLL_OPTION_MIN <= len(obj.options) <= POLL_OPTION_MAX:
+def validate(obj: MessageData) -> Result[None, ValidationError]:
+    if obj.poll is None:
+        return Result.ok(None)
+
+    if not POLL_OPTION_MIN <= len(obj.poll.options) <= POLL_OPTION_MAX:
         return Result.err(ValidationError("error.pollOptionCount"))
 
-    if any(len(o.text.strip()) == 0 or len(o.text) > POLL_OPTION_TEXT_MAX for o in obj.options):
+    if any(len(o.text.strip()) == 0 or len(o.text) > POLL_OPTION_TEXT_MAX for o in obj.poll.options):
         return Result.err(ValidationError("error.pollOptionText"))
 
-    if not 1 <= obj.vote_limit <= len(obj.options):
+    if not 1 <= obj.poll.vote_limit <= len(obj.poll.options):
         return Result.err(ValidationError("error.pollVoteLimit"))
 
     return Result.ok(None)
