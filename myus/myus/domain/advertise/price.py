@@ -42,11 +42,11 @@ def format_rate(format: AdFormat) -> int:
 def region_prices(region: Region) -> list[MoneyData]:
     match region:
         case Region.KANTO:
-            return [MoneyData(amount=300, currency=Currency.JPY), MoneyData(amount=200, currency=Currency.USD)]
+            return [MoneyData(amount=300, currency=Currency.JPY)]
         case Region.KINKI | Region.CHUBU:
-            return [MoneyData(amount=200, currency=Currency.JPY), MoneyData(amount=150, currency=Currency.USD)]
+            return [MoneyData(amount=200, currency=Currency.JPY)]
         case Region.TOHOKU | Region.CHUGOKU | Region.SHIKOKU | Region.KYUSHU | Region.OVERSEAS:
-            return [MoneyData(amount=100, currency=Currency.JPY), MoneyData(amount=100, currency=Currency.USD)]
+            return [MoneyData(amount=100, currency=Currency.JPY)]
         case _:
             assert_never(region)
 

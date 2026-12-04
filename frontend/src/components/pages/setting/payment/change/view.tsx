@@ -16,7 +16,6 @@ import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import Link from 'components/parts/Link'
 import Modal from 'components/parts/Modal'
-import CurrencyNotice from '../CurrencyNotice'
 import CurrentBanner from '../CurrentBanner'
 import style from '../Payment.module.scss'
 import PlanCard from '../PlanCard'
@@ -107,8 +106,6 @@ export default function PaymentChange(props: Props): React.JSX.Element {
         <Link href="/menu/guide#plan" className={style.detail_link} isNewTab>
           {t('setting.payment.detail.open')}
         </Link>
-
-        <CurrencyNotice isPaid={isPaid} />
 
         <div className={style.actions}>
           {isPaid ? (

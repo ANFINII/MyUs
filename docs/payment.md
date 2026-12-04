@@ -80,10 +80,9 @@ flowchart TB
 | イベントの形 | 保存した JSON スキーマと比べ、過去のイベントを読めなくなる変更を検査する |
 
 ## 通貨
-- プランの料金は円だけで、海外のユーザーも円で払う。値段を円にまとめる予定は [roadmap.md](roadmap.md) の「値段を円にまとめ、海外はアダプティブプライシングにする」
-- 有料コンテンツとメンバーシップの値段は円とドル。値段を付けたときの投稿者の国/地域 `UserProfile.country` で決め、日本は円、それ以外はドル。`utils/functions/map.py` の `country_currency`
+- 値段は円だけで、海外のユーザーも円で払う。通貨は `utils/functions/map.py` の `country_currency` で決め、値段の `Price.currency` に持つ。ドルに対応する予定は [roadmap.md](roadmap.md) の「ドルに対応する」
 - 金額は最小単位で持つ。$4.00 は 400
-- 値段は 10 の倍数 `PRICE_UNIT` にする。円は 10 円単位、ドルは 0.10 ドル単位になる。外れると `error.priceUnit`。`domain/payment/product/validation.py` が確かめ、FE も範囲と一緒に確かめる
+- 値段は 10 の倍数 `PRICE_UNIT` にする。外れると `error.priceUnit`。`domain/payment/product/validation.py` が確かめ、FE も範囲と一緒に確かめる
 - 国/地域の候補は `Country` の121。YouTube Premium の対象国・地域に中国を足したもの
 
 ## PaymentEvent
@@ -114,8 +113,8 @@ flowchart TB
 ## PaymentSeller
 - 商品を売る人と、決済会社ごとの受け取り口座の対応。Stripe では Connect の Express のアカウント `acct_...`。ユーザーと決済会社の組で1つ
 - `is_enabled` は、決済会社がその口座での決済を認めているか。Stripe の `charges_enabled`
-- 登録 `POST /payment/seller/onboard`・`onboard_seller` は、`Plan.is_paid_content` が真のプランの人だけ。口座が無ければ作り、決済会社の登録の画面の URL を返す。登録が終わるか、URL の期限が切れると決済の画面に戻る
-- 状態 `GET /payment/seller`・`get_seller` は、まだ使えない口座のときだけ決済会社から取り直し、使えるようになっていれば `is_enabled` を保存する。Connect の webhook は使わない。今のプランで売れるか `is_available` と、値段に使う通貨 `currency` も返す。通貨は国/地域から決める
+- 登録 `POST /payment/seller/onboard`・`onboard_seller` は、`Plan.is_paid_content` が真のプランで、国/地域が `SELLER_COUNTRIES` にある人だけ。今は日本だけで、外れると `error.sellerCountryUnavailable`。口座が無ければ作り、決済会社の登録の画面の URL を返す。登録が終わるか、URL の期限が切れると決済の画面に戻る
+- 状態 `GET /payment/seller`・`get_seller` は、まだ使えない口座のときだけ決済会社から取り直し、使えるようになっていれば `is_enabled` を保存する。Connect の webhook は使わない。今のプランと国/地域で売れるか `is_available` と、値段に使う通貨 `currency` も返す
 
 ## Product
 - 売る物の共通のテーブル。商品のオーナー `owner`・種類 `type` を持つ。行があれば販売中
