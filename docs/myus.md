@@ -22,7 +22,7 @@
 | やりとり | `Comment`・`Message`（`MessageReaction`・`MessagePoll`・`MessagePollOption`・`MessagePollVote`）・`Follow`・`Subscribe`・`WatchLater`・`Notification` |
 | 決済 | `PaymentEvent`・`PaymentCustomer`・`Subscription`・`PaymentTransaction`・`PaymentLedgerEntry`・`Purchase`・`Product`・`ProductItem`・`Price`・`PriceExternal`・`PriceNotice`・`PaymentSeller`・`PaymentPayout`。詳しくは [payment.md](payment.md) |
 | イベントソーシング | `EsEvent`・`EsOutbox`（集約のイベント）・`EsProjectionProgress`（Projector が反映した位置）・`EsLedgerEntryIndex`（帳簿の二重記帳を防ぐ索引） |
-| マスター・その他 | `Category`・`Hashtag`・`NgWord`・`SearchTag`・`AccessLog`・`ViewLog`・`AnalyticsCount`・`Advertise` |
+| マスター・その他 | `Category`・`Hashtag`・`NgWord`・`SearchTag`・`AccessLog`・`ViewLog`・`Analytics`・`AnalyticsCount`・`Advertise` |
 
 - 料金プランはテーブルではなく `myus/domain/payment/plan.py` の定数
 - `Product` は売る物の種類（ブログの有料部分・ハイレゾ音源・漫画・画像の原寸・チャット・メンバーシップ）を表し、`Price` に値段、`Purchase` に誰が何を買ったかを持つ
@@ -400,13 +400,20 @@
 - 地方は、ログインしている人のプロフィールの国と都道府県から決める。ログインしていない人とプロフィールが空の人は空
 - 全体広告の料金を、カテゴリーごと・地方ごとの閲覧数から決めるときの元にする。今は貯めるだけで、どこからも読まない
 
+#### Analytics
+
+- アナリティクスの土台。分析する対象 `object_type`・`object_id` ごとに1行で、`AnalyticsCount` などの記録がここにつながる
+- 対象は6つのメディアとチャンネルとユーザー。投稿者 `owner`・チャンネル `channel`・カテゴリー `category`・公開日時 `published_at`・消えた日時 `deleted_at` を持つ。ユーザーの対象は `channel`・`category` が空で、チャンネルの対象は `category` が空。公開日時は、メディアは公開日時、チャンネルは作成日時、ユーザーは登録日時
+- 行は、その対象に初めて数を足すときに作る
+- `channel`・`category`・`published_at` は、メディアを保存したとき `save_analytics_data` で合わせる。メディアを消したとき `delete_analytics_data` が `deleted_at` に消した日時を入れ、行と数は残す
+- 投稿者 `owner` は、作品を消しても投稿者の合計から抜けないように行に持つ
+
 #### AnalyticsCount
 
 ##### 数えるもの
 
-- アナリティクスの元になる、日ごとの数。対象 `object_type`・`object_id`、何の数か `metric`、日付 `counted_on` ごとに1行で、起きるたびに `count` を1つ足す
+- アナリティクスの元になる、日ごとの数。`Analytics`、何の数か `metric`、日付 `counted_on` ごとに1行で、起きるたびに `count` を1つ足す
 - 対象は6つのメディアとチャンネルとユーザー。何の数かは表示・閲覧・いいね・いいねの取り消し・コメント・登録・登録解除・フォロー・フォロー解除
-- 行に投稿者 `owner` を持つ。作品を消しても、投稿者の合計から抜けない
 - 解除は、行を消さずに解除として数える
 - 日付は日本時間で区切る
 - プランに関わらず全員の数を残す。見られるのを `Plan.is_analytics` で決めるのは、読む側

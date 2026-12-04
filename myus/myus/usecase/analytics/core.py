@@ -1,6 +1,6 @@
 from datetime import date, datetime, time, timedelta
 from django.utils.timezone import localdate, make_aware
-from myus.domain.analytics.data import AnalyticsDayTotalData
+from myus.domain.analytics.data import AnalyticsCountData, AnalyticsDayTotalData
 from myus.domain.analytics.interface import ANALYTICS_WORK_LIMIT, RETENTION_POSITIONS, AnalyticsCountInterface, FilterOption, PageOption, SortOption
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
@@ -14,7 +14,7 @@ from myus.utils.enum.media import MediaType
 from myus.utils.enum.payment import LedgerEntryType
 from myus.utils.functions.common import create_url
 from myus.utils.functions.transaction import atomic_result
-from .convert import save_analytics_count_data, save_watch_data, save_watch_history_data
+from .convert import media_analytics_data, save_analytics_ids_data, save_watch_data, save_watch_history_data
 from .dto import AnalyticsSeriesDTO, AnalyticsSourceDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
 from ..media.collection.series.convert import MediaDataType, media_image
 from ..media.common import get_media_repository
@@ -270,7 +270,7 @@ def increment_media_watch(user_id: int | None, media_type: MediaType, ulid: str,
         return Result.err(NotFoundError("error.mediaNotFound"))
 
     obj = objs[0]
-    save_ret = atomic_result(lambda: save_watch_data(obj.channel.owner.id, AnalyticsObjectType(media_type.value), obj.id, seconds, positions))
+    save_ret = atomic_result(lambda: save_watch_data(media_analytics_data(media_type, obj), seconds, positions))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
@@ -301,8 +301,14 @@ def save_impression_data(media_type: MediaType, ulids: list[str], source: Analyt
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    for obj in objs:
-        count_ret = save_analytics_count_data(obj.channel.owner.id, AnalyticsObjectType(media_type.value), obj.id, AnalyticsMetric.IMPRESSION, source)
+    analytics_ret = save_analytics_ids_data([media_analytics_data(media_type, obj) for obj in objs])
+    if analytics_ret.is_err:
+        return Result.err(analytics_ret.err_value)
+
+    analytics_ids = analytics_ret.ok_value
+    count_repo = injector.get(AnalyticsCountInterface)
+    for analytics_id in analytics_ids:
+        count_ret = count_repo.save_count(AnalyticsCountData(id=0, analytics_id=analytics_id, metric=AnalyticsMetric.IMPRESSION, source=source, position=0, count=1, counted_on=localdate()))
         if count_ret.is_err:
             return Result.err(count_ret.err_value)
 

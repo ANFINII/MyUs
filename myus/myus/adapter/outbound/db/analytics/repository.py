@@ -13,11 +13,11 @@ class AnalyticsCountRepository(AnalyticsCountInterface):
     def queryset(self, filter: FilterOption) -> QuerySet[AnalyticsCount]:
         q_list: list[Q] = []
         if filter.owner_id != 0:
-            q_list.append(Q(owner_id=filter.owner_id))
+            q_list.append(Q(analytics__owner_id=filter.owner_id))
         if filter.object_id != 0:
-            q_list.append(Q(object_id=filter.object_id))
+            q_list.append(Q(analytics__object_id=filter.object_id))
         if len(filter.object_types) > 0:
-            q_list.append(Q(object_type__in=filter.object_types))
+            q_list.append(Q(analytics__object_type__in=filter.object_types))
         if len(filter.metrics) > 0:
             q_list.append(Q(metric__in=filter.metrics))
         if filter.counted_from is not None:
@@ -52,7 +52,7 @@ class AnalyticsCountRepository(AnalyticsCountInterface):
 
     @Result.shield_exception()
     def sum_by_object(self, filter: FilterOption, page: PageOption) -> Result[list[AnalyticsObjectTotalData], FatalError]:
-        qs = self.queryset(filter).values("object_type", "object_id").annotate(total=Sum("count")).order_by("-total", "object_id")
+        qs = self.queryset(filter).values(object_type=F("analytics__object_type"), object_id=F("analytics__object_id")).annotate(total=Sum("count")).order_by("-total", "object_id")
         rows = qs[page.offset:page.offset + page.limit] if page.limit != 0 else qs[page.offset:]
         return Result.ok([AnalyticsObjectTotalData(object_type=AnalyticsObjectType(row["object_type"]), object_id=row["object_id"], count=row["total"]) for row in rows])
 
@@ -64,13 +64,11 @@ class AnalyticsCountRepository(AnalyticsCountInterface):
     @Result.shield_exception()
     def save_count(self, obj: AnalyticsCountData) -> Result[None, FatalError]:
         model, _ = AnalyticsCount.objects.get_or_create(
-            object_type=obj.object_type.value,
-            object_id=obj.object_id,
+            analytics_id=obj.analytics_id,
             metric=obj.metric.value,
             source=obj.source.value if obj.source is not None else "",
             position=obj.position,
             counted_on=obj.counted_on,
-            defaults={"owner_id": obj.owner_id},
         )
         AnalyticsCount.objects.filter(id=model.id).update(count=F("count") + obj.count)
         return Result.ok(None)

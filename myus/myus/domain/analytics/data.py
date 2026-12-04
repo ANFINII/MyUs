@@ -6,9 +6,7 @@ from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric, Anal
 @dataclass(frozen=True, slots=True)
 class AnalyticsCountData:
     id: int
-    owner_id: int
-    object_type: AnalyticsObjectType
-    object_id: int
+    analytics_id: int
     metric: AnalyticsMetric
     source: AnalyticsSource | None
     position: int
