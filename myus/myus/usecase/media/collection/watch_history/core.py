@@ -1,9 +1,8 @@
-from myus.domain.media.common import MEDIA_PAGE_SIZE
 from myus.domain.watch_history.interface import FilterOption, PageOption, SortOption, WatchHistoryInterface
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.media import MediaType
-from ...dto import HomeDTO
+from ...dto import WatchHistoryDTO
 from ...main.audio.core import get_audios
 from ...main.blog.core import get_blogs
 from ...main.chat.core import get_chats
@@ -13,14 +12,15 @@ from ...main.video.core import get_videos
 
 
 @Result.shield_exception()
-def get_watch_history(user_id: int) -> Result[HomeDTO, FatalError]:
+def get_watch_history(user_id: int, media_type: MediaType | None, limit: int, offset: int) -> Result[tuple[list[WatchHistoryDTO], int], FatalError]:
     repo = injector.get(WatchHistoryInterface)
-    ids_ret = repo.get_ids(FilterOption(user_id=user_id), SortOption(), PageOption(limit=MEDIA_PAGE_SIZE))
+    ids_ret = repo.get_ids(FilterOption(user_id=user_id, media_type=media_type), SortOption(), PageOption())
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
-    ids = ids_ret.ok_value
-    objs_ret = repo.bulk_get(ids)
+    all_ids = ids_ret.ok_value
+    total = len(all_ids)
+    objs_ret = repo.bulk_get(all_ids[offset:offset + limit])
     if objs_ret.is_err:
         return Result.err(objs_ret.err_value)
 
@@ -56,18 +56,31 @@ def get_watch_history(user_id: int) -> Result[HomeDTO, FatalError]:
     comics, _ = comics_ret.ok_value
     pictures, _ = pictures_ret.ok_value
     chats, _ = chats_ret.ok_value
-    return Result.ok(HomeDTO(videos=videos, audios=audios, blogs=blogs, comics=comics, pictures=pictures, chats=chats))
+    medias = {
+        **{(MediaType.VIDEO, x.id): (x.ulid, x.title, x.image, x.channel.name) for x in videos},
+        **{(MediaType.AUDIO, x.id): (x.ulid, x.title, x.image, x.channel.name) for x in audios},
+        **{(MediaType.BLOG, x.id): (x.ulid, x.title, x.image, x.channel.name) for x in blogs},
+        **{(MediaType.COMIC, x.id): (x.ulid, x.title, x.image, x.channel.name) for x in comics},
+        **{(MediaType.PICTURE, x.id): (x.ulid, x.title, x.image, x.channel.name) for x in pictures},
+        **{(MediaType.CHAT, x.id): (x.ulid, x.title, "", x.channel.name) for x in chats},
+    }
+    data = [
+        WatchHistoryDTO(id=o.id, media_type=o.media_type, ulid=medias[key][0], title=medias[key][1], image=medias[key][2], channel_name=medias[key][3], watched_at=o.watched_at)
+        for o in objs
+        if (key := (o.media_type, o.object_id)) in medias
+    ]
+    return Result.ok((data, total))
 
 
 @Result.shield_exception()
-def delete_watch_history(user_id: int) -> Result[None, FatalError]:
+def delete_watch_history(user_id: int, ids: list[int]) -> Result[None, FatalError]:
     repo = injector.get(WatchHistoryInterface)
-    ids_ret = repo.get_ids(FilterOption(user_id=user_id), SortOption(), PageOption())
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    ids = ids_ret.ok_value
-    delete_ret = repo.bulk_delete(ids)
+    objs = objs_ret.ok_value
+    delete_ret = repo.bulk_delete([o.id for o in objs if o.user_id == user_id])
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 

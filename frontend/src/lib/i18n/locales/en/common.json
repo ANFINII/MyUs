@@ -20,7 +20,7 @@
     "fileTooLarge": "The file is too large",
     "uploadFailed": "Upload failed",
     "userNotFound": "User not found",
-    "loginFailed": "The username, email address, or password is incorrect",
+    "loginFailed": "The login information is incorrect",
     "loginLocked": "Too many failed login attempts. Please try again in 15 minutes",
     "tokenCreateFailed": "Failed to create the login token",
     "logoutFailed": "Failed to log out",
@@ -949,9 +949,8 @@
     "removedToast": "Removed from watch later"
   },
   "watchHistory": {
-    "none": "No history yet",
-    "delete": "Clear history",
-    "deleteConfirm": "All of your watch history will be cleared. This cannot be undone"
+    "channel": "Channel",
+    "watchedAt": "Watched at"
   },
   "follow": {
     "follow": "Follow",

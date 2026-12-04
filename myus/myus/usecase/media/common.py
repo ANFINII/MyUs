@@ -8,18 +8,19 @@ from myus.domain.media.common import SortType
 from myus.domain.media.picture.interface import PictureInterface
 from myus.domain.media.video.interface import VideoInterface
 from myus.domain.subscribe.interface import FilterOption, PageOption, SortOption, SubscribeInterface
+from myus.domain.analytics.base.data import AnalyticsData
 from myus.domain.view_log.data import ViewLogData
 from myus.domain.view_log.interface import ViewLogInterface
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.access_log import AccessType
-from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsSource
+from myus.utils.enum.analytics import AnalyticsMetric, AnalyticsSource
 from myus.utils.enum.i18n import Region
 from myus.utils.enum.media import MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from .metadata.category.convert import get_category_data
 from ..access_log.convert import save_access_data
-from ..analytics.convert import save_analytics_count_data
+from ..analytics.convert import save_analytics_daily_data
 from ..notification.convert import create_notification_data, delete_notification_data
 from ..user.dto import MediaUserDTO
 
@@ -102,7 +103,7 @@ def save_view_log_data(media_type: MediaType, category_ulid: str, region: Region
 
 
 @Result.shield_exception()
-def save_view_count_data(media_type: MediaType, media_id: int, view_count: int, owner_id: int, ip_address: str, category_ulid: str, region: Region | None, source: AnalyticsSource) -> Result[int, FatalError]:
+def save_view_count_data(media_type: MediaType, media_id: int, view_count: int, analytics: AnalyticsData, ip_address: str, category_ulid: str, region: Region | None, source: AnalyticsSource) -> Result[int, FatalError]:
     repo = get_media_repository(media_type)
     access_ret = save_access_data(ip_address, AccessType(media_type.value), media_id)
     if access_ret.is_err:
@@ -121,12 +122,12 @@ def save_view_count_data(media_type: MediaType, media_id: int, view_count: int, 
     if view_ret.is_err:
         return Result.err(view_ret.err_value)
 
-    count_ret = save_analytics_count_data(owner_id, AnalyticsObjectType(media_type.value), media_id, AnalyticsMetric.VIEW, source)
+    count_ret = save_analytics_daily_data(analytics, AnalyticsMetric.VIEW, source)
     if count_ret.is_err:
         return Result.err(count_ret.err_value)
 
     if new_view_count in VIEWS_THRESHOLDS:
-        notification_ret = create_views_notification_data(owner_id, NotificationObjectType(media_type.value), media_id)
+        notification_ret = create_views_notification_data(analytics.owner_id, NotificationObjectType(media_type.value), media_id)
         if notification_ret.is_err:
             return Result.err(notification_ret.err_value)
 

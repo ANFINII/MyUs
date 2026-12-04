@@ -1,7 +1,9 @@
 from injector import Module, multiprovider, provider, singleton
 from myus.adapter.outbound.db.access_log.repository import AccessLogRepository
 from myus.adapter.outbound.db.advertise.repository import AdvertiseRepository
-from myus.adapter.outbound.db.analytics.repository import AnalyticsCountRepository
+from myus.adapter.outbound.db.analytics.base.repository import AnalyticsRepository
+from myus.adapter.outbound.db.analytics.repository import AnalyticsDailyRepository
+from myus.adapter.outbound.db.analytics.viewer.repository import AnalyticsViewerRepository
 from myus.adapter.outbound.db.category.repository import CategoryRepository
 from myus.adapter.outbound.db.channel.repository import ChannelRepository
 from myus.adapter.outbound.db.comment.repository import CommentRepository
@@ -39,7 +41,6 @@ from myus.adapter.outbound.db.relation.repository import RelationRepository
 from myus.adapter.outbound.db.search_tag.repository import SearchTagRepository
 from myus.adapter.outbound.db.series.repository import SeriesRepository
 from myus.adapter.outbound.db.subscribe.repository import SubscribeRepository
-from myus.adapter.outbound.db.analytics.channel_view.repository import ChannelViewRepository
 from myus.adapter.outbound.db.user.repository import UserRepository
 from myus.adapter.outbound.db.watch_later.repository import WatchLaterRepository
 from myus.adapter.outbound.db.like.repository import LikeRepository
@@ -51,7 +52,9 @@ from myus.adapter.outbound.payment.stripe.provider import StripeProvider
 from myus.domain.access_log.interface import AccessLogInterface
 from myus.domain.ai.interface import AiInterface
 from myus.domain.advertise.interface import AdvertiseInterface
-from myus.domain.analytics.interface import AnalyticsCountInterface
+from myus.domain.analytics.base.interface import AnalyticsInterface
+from myus.domain.analytics.interface import AnalyticsDailyInterface
+from myus.domain.analytics.viewer.interface import AnalyticsViewerInterface
 from myus.domain.category.interface import CategoryInterface
 from myus.domain.channel.interface import ChannelInterface
 from myus.domain.comment.interface import CommentInterface
@@ -94,7 +97,6 @@ from myus.domain.relation.interface import RelationInterface
 from myus.domain.search_tag.interface import SearchTagInterface
 from myus.domain.series.interface import SeriesInterface
 from myus.domain.subscribe.interface import SubscribeInterface
-from myus.domain.analytics.channel_view.interface import ChannelViewInterface
 from myus.domain.user.interface import UserInterface
 from myus.domain.watch_later.interface import WatchLaterInterface
 from myus.domain.like.interface import LikeInterface
@@ -227,12 +229,16 @@ class ViewLogModule(Module):
 
 class AnalyticsModule(Module):
     @provider
-    def provide_analytics_count_repository(self) -> AnalyticsCountInterface:
-        return AnalyticsCountRepository()
+    def provide_analytics_repository(self) -> AnalyticsInterface:
+        return AnalyticsRepository()
 
     @provider
-    def provide_channel_view_repository(self) -> ChannelViewInterface:
-        return ChannelViewRepository()
+    def provide_analytics_daily_repository(self) -> AnalyticsDailyInterface:
+        return AnalyticsDailyRepository()
+
+    @provider
+    def provide_analytics_viewer_repository(self) -> AnalyticsViewerInterface:
+        return AnalyticsViewerRepository()
 
 
 class FollowModule(Module):

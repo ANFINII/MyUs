@@ -1,10 +1,9 @@
 from abc import ABC, abstractmethod
-from dataclasses import dataclass
-from datetime import date
+from dataclasses import dataclass, field
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
-from ..data import AnalyticsDayTotalData
-from .data import ChannelViewData
+from myus.utils.enum.analytics import AnalyticsObjectType
+from .data import AnalyticsData
 
 
 class SortType(Enum):
@@ -13,12 +12,10 @@ class SortType(Enum):
 
 @dataclass(frozen=True, slots=True)
 class FilterOption:
-    user_id: int = 0
-    channel_id: int = 0
     owner_id: int = 0
-    viewed_on: date | None = None
-    viewed_from: date | None = None
-    viewed_to: date | None = None
+    channel_id: int = 0
+    object_type: AnalyticsObjectType | None = None
+    object_ids: list[int] = field(default_factory=list)
 
 
 @dataclass(frozen=True, slots=True)
@@ -33,19 +30,15 @@ class PageOption:
     offset: int = 0
 
 
-class ChannelViewInterface(ABC):
+class AnalyticsInterface(ABC):
     @abstractmethod
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
         ...
 
     @abstractmethod
-    def bulk_get(self, ids: list[int]) -> Result[list[ChannelViewData], FatalError]:
+    def bulk_get(self, ids: list[int]) -> Result[list[AnalyticsData], FatalError]:
         ...
 
     @abstractmethod
-    def bulk_save(self, objs: list[ChannelViewData]) -> Result[list[int], FatalError]:
-        ...
-
-    @abstractmethod
-    def sum_by_day(self, filter: FilterOption) -> Result[list[AnalyticsDayTotalData], FatalError]:
+    def bulk_save(self, objs: list[AnalyticsData]) -> Result[list[int], FatalError]:
         ...

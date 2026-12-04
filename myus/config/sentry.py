@@ -2,6 +2,7 @@ import json
 import logging
 import re
 import sentry_sdk
+from django.core.exceptions import DisallowedHost
 from typing import Any
 from sentry_sdk.integrations.logging import LoggingIntegration, ignore_logger
 
@@ -47,4 +48,5 @@ def init_sentry(dsn: str) -> None:
         integrations=[LoggingIntegration(level=None, event_level=logging.ERROR)],
         data_collection={"user_info": False, "http_bodies": []},
         before_send=before_send,
+        ignore_errors=[DisallowedHost],
     )

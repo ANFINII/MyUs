@@ -1,4 +1,4 @@
-# MyUs - 総合メディアプラットフォーム SNS 設計書
+# MyUs 設計書
 
 ## MyUs の売り
 
@@ -9,117 +9,23 @@
 - 作品は変換せずに渡す。画像は上げたまま保存し、ハイレゾ音源は FLAC のまま売る
 - 投稿者の取り分と手数料は [payment.md](payment.md) の「商品の責任の所在」
 
-## システム設計図
+## データモデルの全体
 
-### データモデル構造
+詳しくは、次の「データモデル詳細」に同じ順で書く。メディアはすべてチャンネルに紐づく。
 
-```
-【User System】
-User
-  ├─ UserProfile (個人情報)
-  ├─ UserMypage (公開情報)
-  ├─ UserCustom
-  ├─ UserNotification
-  ├─ UserPlan
-  └─ Channel
-        └─ is_default
+| 領域 | モデル |
+| --- | --- |
+| ユーザー | `User`・`UserProfile`（個人情報）・`UserMypage`（公開情報）・`UserCustom`・`UserNotification`・`UserPlan` |
+| チャンネル | `Channel`。1人のユーザーが複数持ち、`is_default` が最初のチャンネル |
+| メディア | `Video`・`Audio`（`Hires`）・`Blog`・`Comic`（`ComicPage`）・`Picture`（`PictureImage`）・`Chat` |
+| まとめる・つなぐ | `Series`（`SeriesMedia`）・`Playlist`（`PlaylistAudio`）・`MediaRelation` |
+| やりとり | `Comment`・`Message`（`MessageReaction`・`MessagePoll`・`MessagePollOption`・`MessagePollVote`）・`Follow`・`Subscribe`・`WatchLater`・`Notification` |
+| 決済 | `PaymentEvent`・`PaymentCustomer`・`Subscription`・`PaymentTransaction`・`PaymentLedgerEntry`・`Purchase`・`Product`・`ProductItem`・`Price`・`PriceExternal`・`PriceNotice`・`PaymentSeller`・`PaymentPayout`。詳しくは [payment.md](payment.md) |
+| イベントソーシング | `EsEvent`・`EsOutbox`（集約のイベント）・`EsProjectionProgress`（Projector が反映した位置）・`EsLedgerEntryIndex`（帳簿の二重記帳を防ぐ索引） |
+| マスター・その他 | `Category`・`Hashtag`・`NgWord`・`SearchTag`・`AccessLog`・`ViewLog`・`Analytics`・`AnalyticsDaily`・`AnalyticsViewer`・`Advertise` |
 
-【Channel System】
-Channel
-  ├─ owner
-  ├─ avatar
-  ├─ name
-  ├─ description
-  ├─ is_default
-  └─ メディアコンテンツ
-        ├─ videos
-        ├─ audios
-        ├─ blogs
-        ├─ comics
-        ├─ pictures
-        └─ chats
-
-【Media Contents】
-※ 全メディアは Channel に紐づく
-
-Video
-  ├─ channel
-  ├─ 動画ファイル、変換ファイル、サムネイル、変換の状態
-  └─ カテゴリー、ハッシュタグ、いいね、閲覧数
-
-Audio
-  ├─ オーディオファイル、ジャケット画像、歌詞
-  └─ Hires (販売するハイレゾ音源。1曲に1つ)
-
-Blog
-
-Comic
-  ├─ ComicPage
-  └─ ページ順序管理
-
-Picture
-  └─ PictureImage 1回の投稿に5枚まで。縮めた画像・原寸・幅・高さ・ファイルの大きさ・形式
-
-Chat
-
-Series チャンネルの同じ種類の投稿をまとめる。メディアとは独立
-  └─ SeriesMedia (media_type・object_id・並び順)
-
-Playlist ユーザーが作るオーディオの並び
-  ├─ PlaylistAudio
-  └─ 楽曲の順序管理、公開・非公開
-
-MediaRelation 親作品と派生作品をつなぐ。親と子それぞれの種類と ID
-
-【Interaction System】
-Comment
-  ├─ 階層構造
-  └─ いいね機能付き
-
-Message
-  ├─ スレッド対応
-  ├─ TipTap エディタ対応
-  ├─ MessageReaction (絵文字のリアクション)
-  └─ MessagePoll (投票)
-        ├─ MessagePollOption (選択肢)
-        └─ MessagePollVote (票)
-
-Follow
-Subscribe チャンネル登録
-WatchLater 後で見る動画
-Notification
-  └─ 確認済み/削除済み管理
-
-【Payment】詳しくは [payment.md](payment.md)
-PaymentEvent 決済会社から届いたイベント
-PaymentCustomer
-  ├─ Subscription
-  └─ PaymentTransaction
-       ├─ PaymentLedgerEntry
-       └─ Purchase (誰がどの商品を買ったか)
-Product 売る物の種類。ブログの有料部分・ハイレゾ音源・漫画・画像の原寸・チャット・メンバーシップ
-  ├─ ProductItem 売る物のメディア・チャンネル
-  └─ Price 値段
-       ├─ PriceExternal 決済会社の値段の ID
-       ├─ PriceNotice 値段が替わったことを契約者に知らせた記録
-       └─ Purchase
-PaymentSeller 商品を売る人の受け取り口座
-PaymentPayout
-EsEvent / EsOutbox 集約のイベント
-EsProjectionProgress Projector が反映した集約のイベントの位置
-EsLedgerEntryIndex 帳簿に同じ明細を二重に記帳しないための索引
-
-【Master & Others】
-Category
-Hashtag
-NgWord
-SearchTag ユーザー検索タグ
-AccessLog
-ViewLog
-AnalyticsCount
-Advertise
-※ 料金プランはテーブルではなく `myus/domain/payment/plan.py` の定数
-```
+- 料金プランはテーブルではなく `myus/domain/payment/plan.py` の定数
+- `Product` は売る物の種類（ブログの有料部分・ハイレゾ音源・漫画・画像の原寸・チャット・メンバーシップ）を表し、`Price` に値段、`Purchase` に誰が何を買ったかを持つ
 
 ## データモデル詳細
 
@@ -199,11 +105,20 @@ Advertise
 - 検索対応
 
 #### Video（動画）
+
+##### 基本
+
 - 動画ファイル、変換済みファイル
 - サムネイル画像
 - 変換の状態 `encode_status`。`Encoding`・`Done`・`Failed`
+
+##### 全体広告
+
 - 全体広告を入れるか `is_ad_shown`。投稿者が投稿と編集の画面で決める。外せるのは `Plan.is_video_ad_off` が真のプランだけ。そうでないプランでは、外す設定を送っても入れるとして保存し、あとでプランを下げた投稿者の動画も、詳しい画面では入れるとして返す
 - 全体広告は本編の前に1本と、再生10分ごとに1本流す。途中の広告は、プレーヤーが本編を止めて上に重ね、終わるか飛ばすと続きから再生する。終わりまで10秒を切った所では流さない
+
+##### 再生
+
 - 詳細のプレーヤーは video.js 10 の `@videojs/react` で組み、部品は `widgets/Video/` に置く。本番の HLS は MPEG-TS で、再生には `HlsJsVideo` を使う
 - 一覧のカードは `<video>` をそのまま使い、カーソルを乗せたら音を消して再生し、外したら最初に戻す
 - 詳細のプレーヤーの操作
@@ -217,70 +132,93 @@ Advertise
   - シアターモード。サイドバーを残したまま、動画を画面の高さいっぱいに広げる
 - 続きから再生：見た位置を5秒ごとと一時停止のときにブラウザに保存し、次に開いたときに知らせを出す。10秒より前と、終わりの10秒は保存しない。最後まで見たら消す。保存は動画50本まで。保存する関数は `utils/functions/media/video.ts` にある
 - ピクチャーインピクチャーで続ける：再生中に詳細から別のページに移ると、同じ位置からピクチャーインピクチャーで再生を続ける。詳細のプレーヤーが消えるときに URL と位置を `VideoPipProvider` に渡し、レイアウトの `widgets/VideoPip` が見えない `<video>` で鳴らす。止めてから移ったとき・動画の詳細に移ったときは出さない。閉じたら終わり、タブに戻すとその動画の詳細に移る。どちらも見た位置を保存する。ブラウザが許さないときは出さずに終える
-- アップロード
-  - 動画のファイルは API を通さず、ブラウザから保存先に分けて直接上げる
-  - 本番は S3 のマルチパートのアップロード。開発は、DEBUG のときだけの `upload_part` が `MEDIA_ROOT/.multipart/` に部分を受け取り、作成と編集のときにつなげる
-  - 処理は `utils/functions/file.py` の `start_multipart_upload` などで、`S3Storage` かどうかで分ける
-  - 途中でやめた分割は、S3 の設定で7日で消える
-  - 手順
-    1. `POST /media/video/upload`：持ち主・拡張子と、大きさがプランの上限を超えないかを確かめ、分割のアップロードを始める。保存先と ID を署名した札 `token`・1つの大きさ・数を返す
-    2. `POST /media/video/upload/part`：番号ごとに、1時間だけ使える PUT の URL を返す。FE は送る直前に10個ずつ取る
-    3. FE の `useVideoUpload` が 100MB ずつ3つ並べて PUT する。送った量をボタンに出す
-    4. 作成と編集の API には、ファイルの代わりに札を `video_upload` で渡す。ほかの確かめのあと、札の持ち主を確かめ、保存先に届いた部分を調べてつなげ、本当の大きさと ffprobe で中身を確かめる。だめなら消して `error.fileTooLarge`・`error.fileTypeInvalid`
-- 変換
-  - 動画は変換前の `Encoding` のまま保存し、worker の `encode_videos` が古い順に ffmpeg で HLS に変換する。docker-compose では `myus_encoder` で動かす
-  - 処理は `utils/functions/convert/video_encoding.py` の `convert_video_first`・`convert_video_rest`
-  - 1つの画質の変換の時間切れは、動画の長さの10倍で、短くても10分
-  - 変換は次の2段に分ける
-    1. 先に 480p だけを HLS に変換し、そのプレイリスト `{名前}_480p.m3u8` を `video` に入れて `Upgrading` にする
-       - 元の動画が 480p より小さいときは、一番低い画質を使う
-       - 一覧のプレビューの `{名前}_convert.mp4` は、この HLS をエンコードし直さずに MP4 にまとめて作る
-       - 続けて3回失敗したら壊れたファイルとみなして `Failed` にし、それ以上は試さない
-    2. `Encoding` の動画が無いときに、`upgrade_videos` が `Upgrading` の動画を古い順に処理する
-       - 元の動画は、`video` と同じ名前で始まり `_` の付かないファイルを `original_video_path` で探す
-       - 残りの画質を変換し、全部の画質をまとめた `{名前}_master.m3u8` と場面の画像を上げて、`video` をマスタープレイリストに替えて `Done` にする。替えたら、元の動画を保存先から消す
-       - 失敗したときは 480p のまま `Done` にし、元の動画は残す
-       - 元の動画を1回だけデコードして `split` で分け、残りの画質と場面の画像を1回の ffmpeg で作る
-       - GPU を使うときだけは、画質ごとに変換し、場面の画像は `create_scene_file` で作る
-- 変換の状態の出し方
-  - 公開の一覧・詳細には `Upgrading` と `Done` の動画を出す
-  - 管理画面の一覧では、`Upgrading` を「完了（高画質を変換中）」と出す
-  - `Failed` の動画は、管理画面の一覧に「変換に失敗しました」と出す。編集で動画のファイルを上げ直すと `Encoding` に戻り、失敗した前の動画のファイルは消す
-- 場面の画像
-  - 進み具合のバーの上に出す
-  - 一定の間隔で場面を取り、160×90 の画像を横10列に並べた1枚の JPEG にして、動画と同じ場所に `{名前}_scene.jpg` で置く
-  - 場面は100枚までで、間隔は動画の長さを100で割って切り上げた秒数、短い動画は1秒
-  - DB には持たず、FE が動画の URL から画像の場所を、動画の長さから間隔を決める。間隔の決め方を変えるときは FE の `utils/functions/media/video.ts` の `sceneInterval` も合わせる
-  - 作れなかったときは変換を止めず、画像なしで終える
+
+##### アップロード
+
+- 動画のファイルは API を通さず、ブラウザから保存先に分けて直接上げる
+- 本番は S3 のマルチパートのアップロード。開発は、DEBUG のときだけの `upload_part` が `MEDIA_ROOT/.multipart/` に部分を受け取り、作成と編集のときにつなげる
+- 処理は `utils/functions/file.py` の `start_multipart_upload` などで、`S3Storage` かどうかで分ける
+- 途中でやめた分割は、S3 の設定で7日で消える
+- 手順
+  1. `POST /media/video/upload`：持ち主・拡張子と、大きさがプランの上限を超えないかを確かめ、分割のアップロードを始める。保存先と ID を署名した札 `token`・1つの大きさ・数を返す
+  2. `POST /media/video/upload/part`：番号ごとに、1時間だけ使える PUT の URL を返す。FE は送る直前に10個ずつ取る
+  3. FE の `useVideoUpload` が 100MB ずつ3つ並べて PUT する。送った量をボタンに出す
+  4. 作成と編集の API には、ファイルの代わりに札を `video_upload` で渡す。ほかの確かめのあと、札の持ち主を確かめ、保存先に届いた部分を調べてつなげ、本当の大きさと ffprobe で中身を確かめる。だめなら消して `error.fileTooLarge`・`error.fileTypeInvalid`
+
+##### 変換
+
+- 動画は変換前の `Encoding` のまま保存し、worker の `encode_videos` が古い順に ffmpeg で HLS に変換する。docker-compose では `myus_encoder` で動かす
+- 処理は `utils/functions/convert/video_encoding.py` の `convert_video_first`・`convert_video_rest`
+- 1つの画質の変換の時間切れは、動画の長さの10倍で、短くても10分
+- 変換は次の2段に分ける
+  1. 先に 480p だけを HLS に変換し、そのプレイリスト `{名前}_480p.m3u8` を `video` に入れて `Upgrading` にする
+     - 元の動画が 480p より小さいときは、一番低い画質を使う
+     - 一覧のプレビューの `{名前}_convert.mp4` は、この HLS をエンコードし直さずに MP4 にまとめて作る
+     - 続けて3回失敗したら壊れたファイルとみなして `Failed` にし、それ以上は試さない
+  2. `Encoding` の動画が無いときに、`upgrade_videos` が `Upgrading` の動画を古い順に処理する
+     - 元の動画は、`video` と同じ名前で始まり `_` の付かないファイルを `original_video_path` で探す
+     - 残りの画質を変換し、全部の画質をまとめた `{名前}_master.m3u8` と場面の画像を上げて、`video` をマスタープレイリストに替えて `Done` にする。替えたら、元の動画を保存先から消す
+     - 失敗したときは 480p のまま `Done` にし、元の動画は残す
+     - 元の動画を1回だけデコードして `split` で分け、残りの画質と場面の画像を1回の ffmpeg で作る
+     - GPU を使うときだけは、画質ごとに変換し、場面の画像は `create_scene_file` で作る
+
+##### 変換の状態の出し方
+
+- 公開の一覧・詳細には `Upgrading` と `Done` の動画を出す
+- 管理画面の一覧では、`Upgrading` を「完了（高画質を変換中）」と出す
+- `Failed` の動画は、管理画面の一覧に「変換に失敗しました」と出す。編集で動画のファイルを上げ直すと `Encoding` に戻り、失敗した前の動画のファイルは消す
+
+##### 場面の画像
+
+- 進み具合のバーの上に出す
+- 一定の間隔で場面を取り、160×90 の画像を横10列に並べた1枚の JPEG にして、動画と同じ場所に `{名前}_scene.jpg` で置く
+- 場面は100枚までで、間隔は動画の長さを100で割って切り上げた秒数、短い動画は1秒
+- DB には持たず、FE が動画の URL から画像の場所を、動画の長さから間隔を決める。間隔の決め方を変えるときは FE の `utils/functions/media/video.ts` の `sceneInterval` も合わせる
+- 作れなかったときは変換を止めず、画像なしで終える
 
 #### Audio（オーディオ）
+
+##### 基本
+
 - オーディオファイル。編集画面で差し替えられ、差し替えたときは楽曲の大きさも測り直す
 - 変換の状態 `encode_status`。`Encoding`・`Done`・`Failed`・`LowBitRate`
-- 変換：変換前の `Encoding` のまま保存し、動画と同じ worker の `encode_videos` が古い順に処理する。処理は `utils/functions/convert/audio_converter.py`
+- ジャケット画像。無ければチャンネルのアバターを出す
+
+##### 変換
+
+- 変換前の `Encoding` のまま保存し、動画と同じ worker の `encode_videos` が古い順に処理する。処理は `utils/functions/convert/audio_converter.py`
   - ffprobe で音声の形式とビットレートを読み、MP3 への変換と音の大きさの測定をして `Done` にする
   - 続けて3回失敗したら `Failed` にする。編集でファイルを差し替えると `Encoding` に戻る
   - 公開の一覧・詳細には `Done` のオーディオだけを出す。`Failed` のオーディオは管理画面の一覧に「変換に失敗しました」と出す
   - MP3 は変換せずにそのまま使う
   - MP3 以外は、WAV・FLAC・AAC・Ogg などどれも、320kbps の MP3 に変換する。`Done` に保存できたら元のファイルは消す。`Failed` のときは、動画と同じく元のファイルを残す
   - WAV・AIFF の `pcm_*`・FLAC のように音を削らない形式を除き、ビットレートが 180kbps `MIN_BIT_RATE` より低いものは、リトライせずに `LowBitRate` にし、管理画面の一覧に上げ直すよう出す。元のファイルは `Failed` と同じく残す
+
+##### 音量
+
 - 楽曲ごとの音の大きさの違いをならす。アップロードのときに ffmpeg の loudnorm で大きさ LUFS を測り、-14 LUFS より大きい楽曲だけ、その差を dB で `gain` に入れる。範囲は 0〜-20。再生するときは、音量にその分を掛けて下げる。`utils/functions/media/common.ts` の `gainVolume`。ファイルは書き換えない。小さい楽曲を上げることはしない
-- ジャケット画像。無ければチャンネルのアバターを出す
+
+##### 再生と歌詞
+
 - 再生時間は DB に持たない。一覧のカードにカーソルを乗せたとき・再生したときに、ブラウザが楽曲の情報の metadata だけを読んで出す。再生中の楽曲のカードは出したままにする
 - 一覧のカードのジャケットを押すと、画面の下のミニプレイヤーで再生する。ページを移っても再生を続け、楽曲が終わったら同じ一覧の次の楽曲に進む。`AudioPlayerProvider`・`widgets/MiniPlayer`
 - 詳細のプレイヤーの横と、一覧のカードにカーソルを乗せると出る「＋」から、プレイリストに足す。その場で新しいプレイリストも作れる。`widgets/PlaylistAdd`
 - 歌詞テキスト。行の頭に LRC の書き方の時刻 `[mm:ss.xx]` があれば、詳細画面で再生に合わせて今の行を光らせて自動でスクロールし、行を押すとそこから再生する。時刻が無ければそのまま出す。`widgets/Lyric`・`utils/functions/media/audio.ts`
 - 時刻は、オーディオの作成・編集画面の「歌詞の時刻を付ける」のモーダル `pages/manage/audio/LyricEditor` で、楽曲を再生しながら行ごとに記録できる。歌詞と時刻もその場で直せ、±0.1 秒の調整・同期の見え方の確認ができる。「反映する」で歌詞の欄に戻し、フォームの保存で保存する。作成画面では選んだオーディオファイルをそのまま再生する
-- ハイレゾ音源の販売。再生用のオーディオとは別に、販売用の FLAC を編集画面で上げると、その楽曲が有料の販売データ `Hires` になる
-  - 音質は 24bit で、サンプリングレートは 48kHz〜192kHz。アップロードのときに ffprobe で読んで保存し、決まりは `domain/media/audio/validation.py` の `validate_hires` が保存の前に確かめる
-  - ハイレゾ音源はオーディオの集約の中に置く。`AudioData.hires: HiresData | None`。オーディオの Repository が一緒に取り、`bulk_save` でハイレゾ音源の作成・更新・削除まで行う。`hires` を `None` にして保存すると、ハイレゾ音源の行も消える
-  - 長さが1時間以上のハイレゾ音源を投稿できるのは `Plan.is_long_hires` が真のプランだけ。アップロードのときに ffprobe で長さを読み、`HIRES_LONG_SECONDS` 以上でプランが足りなければ `error.hiresLongPlanRequired` にする。長さは保存しない。プランを下げても、上げてあるハイレゾ音源はそのまま売れる
-  - 購入した人がいるときに外せないのは、ハイレゾ音源と楽曲。[payment.md](payment.md) の「Product」の共通の決まり
-  - ファイルは変換せずに、公開しない置き場 `STORAGES["private"]` に置く。開発は `myus/private`、本番は別の S3 のバケット
-  - 詳細 `GET /media/audio/{ulid}` は、`hires` にサンプリングレートとビット深度を返し、売っていなければ null。ファイルの場所は返さない
-  - ダウンロード `GET /media/audio/{ulid}/hires`・`get_hires_url`：投稿者と購入した人にだけ、5分 `PRIVATE_URL_EXPIRE` だけ使える URL を返す。購入していなければ `error.hiresNotPurchased`
-  - 編集画面の「ハイレゾ音源の販売」`pages/manage/audio/HiresSale`：FLAC の先頭の STREAMINFO を読んで、24bit・48kHz〜192kHz かと値段の範囲を確かめてから送る。`utils/functions/media/audio.ts` の `flacHires`・`hiresError`。この送信だけタイムアウトを30分 `LARGE_UPLOAD_TIMEOUT_MS` にする。販売中は切り替えを入れたまま固定し、止めるのは「販売をやめる」のボタンにする。プランが足りないときや口座が無いときは切り替えを押せなくし、案内 `widgets/PlanHint` を出す
-  - 詳細画面：投稿者と購入した人には「ダウンロード」、ほかの人には購入の枠 `widgets/Paywall` を出す。ブログの有料部分と同じ部品
-  - 本番は S3 の署名付き URL。開発は `config/storages.py` の `SignedFileSystemStorage` が署名付きの URL `/private/{token}` を作り、DEBUG のときだけの `serve_private` が署名と期限を確かめて渡す
+
+##### ハイレゾ音源の販売
+
+- 再生用のオーディオとは別に、販売用の FLAC を編集画面で上げると、その楽曲が有料の販売データ `Hires` になる
+- 音質は 24bit で、サンプリングレートは 48kHz〜192kHz。アップロードのときに ffprobe で読んで保存し、決まりは `domain/media/audio/validation.py` の `validate_hires` が保存の前に確かめる
+- ハイレゾ音源はオーディオの集約の中に置く。`AudioData.hires: HiresData | None`。オーディオの Repository が一緒に取り、`bulk_save` でハイレゾ音源の作成・更新・削除まで行う。`hires` を `None` にして保存すると、ハイレゾ音源の行も消える
+- 長さが1時間以上のハイレゾ音源を投稿できるのは `Plan.is_long_hires` が真のプランだけ。アップロードのときに ffprobe で長さを読み、`HIRES_LONG_SECONDS` 以上でプランが足りなければ `error.hiresLongPlanRequired` にする。長さは保存しない。プランを下げても、上げてあるハイレゾ音源はそのまま売れる
+- 購入した人がいるときに外せないのは、ハイレゾ音源と楽曲。[payment.md](payment.md) の「Product」の共通の決まり
+- ファイルは変換せずに、公開しない置き場 `STORAGES["private"]` に置く。開発は `myus/private`、本番は別の S3 のバケット
+- 詳細 `GET /media/audio/{ulid}` は、`hires` にサンプリングレートとビット深度を返し、売っていなければ null。ファイルの場所は返さない
+- ダウンロード `GET /media/audio/{ulid}/hires`・`get_hires_url`：投稿者と購入した人にだけ、5分 `PRIVATE_URL_EXPIRE` だけ使える URL を返す。購入していなければ `error.hiresNotPurchased`
+- 編集画面の「ハイレゾ音源の販売」`pages/manage/audio/HiresSale`：FLAC の先頭の STREAMINFO を読んで、24bit・48kHz〜192kHz かと値段の範囲を確かめてから送る。`utils/functions/media/audio.ts` の `flacHires`・`hiresError`。この送信だけタイムアウトを30分 `LARGE_UPLOAD_TIMEOUT_MS` にする。販売中は切り替えを入れたまま固定し、止めるのは「販売をやめる」のボタンにする。プランが足りないときや口座が無いときは切り替えを押せなくし、案内 `widgets/PlanHint` を出す
+- 詳細画面：投稿者と購入した人には「ダウンロード」、ほかの人には購入の枠 `widgets/Paywall` を出す。ブログの有料部分と同じ部品
+- 本番は S3 の署名付き URL。開発は `config/storages.py` の `SignedFileSystemStorage` が署名付きの URL `/private/{token}` を作り、DEBUG のときだけの `serve_private` が署名と期限を確かめて渡す
 
 #### Blog（ブログ）
 - リッチテキスト `richtext`
@@ -305,41 +243,56 @@ Advertise
 - 詳細画面では `widgets/ImageViewer` で1ページずつ切りかえる
 
 #### Picture（画像）
+
+##### 保存と配信
+
 - 1回の投稿に5枚まで上げられる。1枚は20MBまで。行は `PictureImage` に持つ
 - 上げた画像は変換しない。縮めず、作り直さず、配信しない保存先 `STORAGES["picture"]` にそのまま置く。開発は `myus/private` の `pictures/`、本番は別の S3 のバケット `PICTURE_BUCKET_NAME`
   - 撮った場所などの情報だけを消す。JPEG・PNG・WebP の EXIF・XMP・IPTC・テキストを外し、画素はそのまま残す。向きだけの EXIF は入れ直す。GIF はそのまま
   - Pillow でファイルの頭だけを読み、画面に出る向きでの幅・高さと形式を保存する
   - 見せる URL は `create_picture_image_url` で作る、1時間 `PICTURE_URL_EXPIRE` だけ使える署名付き URL。漫画のページと同じく、取得は画像を `path`・`url` の組で返す
 - 一覧のカードに出すサムネイルは、1枚目から長い辺を 1280 に縮めて作り直し、公開の保存先に置いて `Picture.image` に入れる。変換するのはサムネイルだけ。編集で1枚目が変わったときだけ作り直す
+
+##### 作成・編集と詳細の画面
+
 - 作成・編集画面では、漫画のページと同じ部品 `widgets/ImageListEditor` で5枚まで足す・外す・並べ替える。編集では `PUT /media/picture/{ulid}` に、残す画像の保存先のパスと新しい画像の目印の空の文字を並べた `images` と、新しい画像のファイル `new_images` を送る。残す画像の行は消さずに並びだけ変える。管理画面の一覧では画像を返さない。作成と編集の送信だけタイムアウトを30分 `LARGE_UPLOAD_TIMEOUT_MS` にする
 - 詳細画面では、漫画と同じ `widgets/ImageViewer` で1枚ずつ切りかえる。選んだ画像の幅・高さ・形式を右に寄せて出す。画像の上では右クリックのメニューとドラッグを止める
-- 原寸の販売。値段を付けると `Product` を作り、買った人は投稿の全部の画像をダウンロードできる。見せる画像とダウンロードする画像は同じファイルで、見るのは誰でも全部できる
-  - 値段は作成のあと、編集画面で付ける。範囲の外は `error.picturePriceRange`
-  - 買った人が商用で使ってよいかを、投稿者が `is_commercial` で決める。著作権の扱いは投稿者に任せる
-  - 販売の入力は漫画と同じ `widgets/SaleInput` に、商用の可否の切り替えを入れる
-  - 詳細 `GET /media/picture/{ulid}` は、`images`・`is_commercial` も返す
-  - ダウンロード `GET /media/picture/{ulid}/url`・`get_picture_url`：投稿者と購入した人にだけ、全部の画像の1時間だけ使える、ダウンロードとして渡す URL を返す。販売していなければ `error.pictureNotForSale`、購入していなければ `error.pictureNotPurchased`
-  - URL には、ダウンロードとして渡す指定 `response-content-disposition` を付ける。ハイレゾ音源の URL も同じ関数 `create_download_url` で作る
-  - 詳細画面では、投稿者と購入した人には「ダウンロード」、ほかの人には購入の枠 `widgets/Paywall` を出す。どちらにも枚数と商用の可否を出す。ダウンロードは全部の画像を、少しずつ間を空けて続けて落とす
+
+##### 原寸の販売
+
+- 値段を付けると `Product` を作り、買った人は投稿の全部の画像をダウンロードできる。見せる画像とダウンロードする画像は同じファイルで、見るのは誰でも全部できる
+- 値段は作成のあと、編集画面で付ける。範囲の外は `error.picturePriceRange`
+- 買った人が商用で使ってよいかを、投稿者が `is_commercial` で決める。著作権の扱いは投稿者に任せる
+- 販売の入力は漫画と同じ `widgets/SaleInput` に、商用の可否の切り替えを入れる
+- 詳細 `GET /media/picture/{ulid}` は、`images`・`is_commercial` も返す
+- ダウンロード `GET /media/picture/{ulid}/url`・`get_picture_url`：投稿者と購入した人にだけ、全部の画像の1時間だけ使える、ダウンロードとして渡す URL を返す。販売していなければ `error.pictureNotForSale`、購入していなければ `error.pictureNotPurchased`
+- URL には、ダウンロードとして渡す指定 `response-content-disposition` を付ける。ハイレゾ音源の URL も同じ関数 `create_download_url` で作る
+- 詳細画面では、投稿者と購入した人には「ダウンロード」、ほかの人には購入の枠 `widgets/Paywall` を出す。どちらにも枚数と商用の可否を出す。ダウンロードは全部の画像を、少しずつ間を空けて続けて落とす
 
 #### Chat（チャット）
+
+##### 基本
+
 - 期限 `ends_on`。空のときは無期限で、期限を過ぎると書き込めなくなる
 - メッセージは WebSocket `ws/chat/detail/<ulid>` でリアルタイムに届く。メッセージは「Message」の節
 - スレッド数、参加者数カウント
 - 通知音。開いているチャットに、ほかの人のメッセージが届いたときに鳴らす。チャットの上の欄で、鳴らさない・すべてのメッセージ・メンションのときだけ `ChatSound` から選ぶ
-- 有料チャット。チャットへの参加を売る。値段を付けると `Product` を作り、行があれば有料。チャットに有料の印のカラムは持たない
-  - 値段は作成のあと、編集画面で付ける。範囲の外は `error.chatPriceRange`
-  - 販売の締め切り `sale_ends_on` は投稿者が決める。期限 `ends_on` があるときは必須で `error.salePeriodRequired`、期限より前の日にする。期限より前かは `domain/media/chat/validation.py` が確かめる。締め切りを過ぎると買えない `error.saleClosed`
-  - 買った人は、期限まで参加できる。期限が無ければ、買ってから30日。参加できる期限が切れたら買い直せる。参加できる期限は `Purchase.expires_at` に持つ
-  - 参加できるのは、期限内の購入がある人と投稿者だけ。判定は `get_chat_joinable_data`。読む・書き込む・WebSocket でつなぐのすべてで確かめる
-    - 詳細 `GET /media/chat/{ulid}` は、`sale_ends_on` と、買った人には参加できる期限 `expires_at` も返す。参加できる期限はチャットの詳細の欄に出す。参加できない人には、題名・説明など外側だけ返し、`messages` を空にする
-    - スレッドの返信 `GET /media/interaction/message/{message_ulid}`・メッセージの作成・編集は、参加できない人には `error.chatNotPurchased` を返す。自分のメッセージの削除は、参加できる期限が切れてもできる
-    - WebSocket は、Cookie の `access_token` でユーザーを確かめ、参加できない人の接続を閉じる
-  - 詳細画面では、参加できない人にはメッセージの欄の代わりに購入の枠 `widgets/Paywall` を出し、WebSocket につながない。販売の締め切りがあれば枠に出す。締め切りを過ぎたら、購入のボタンの代わりに「販売は終わりました」と出す。締め切りの日は、日付だけを今日の日付と比べる
-  - 購入した人がいるときは、販売の締め切りを早めることもできない `error.salePeriodShortened`
-  - 購入した人がいるときは、期限は延ばすことしかできない。早める・外す・期限の無いチャットに付けるのは `error.periodShortened`
-  - 期限を延ばすと、前の期限を参加できる期限にしている購入の `expires_at` を、新しい期限まで延ばす。チャットの保存と同じトランザクションで行う `extend_chat_purchase_data`。延びた人には、投稿者から通知 `Extend` を送る。通知設定はチャットの通知 `is_chat` に従う
-  - 参加できる期限が3日以内に切れる人には、投稿者から通知 `Expire` を送る。`notify_chat_expiring` が1日2回探す。同じチャットをもっと先の期限で買い直した人には送らず、3日以内に同じ通知を送っていれば送り直さない。通知設定はチャットの通知 `is_chat` に従う
+
+##### 有料チャット
+
+- チャットへの参加を売る。値段を付けると `Product` を作り、行があれば有料。チャットに有料の印のカラムは持たない
+- 値段は作成のあと、編集画面で付ける。範囲の外は `error.chatPriceRange`
+- 販売の締め切り `sale_ends_on` は投稿者が決める。期限 `ends_on` があるときは必須で `error.salePeriodRequired`、期限より前の日にする。期限より前かは `domain/media/chat/validation.py` が確かめる。締め切りを過ぎると買えない `error.saleClosed`
+- 買った人は、期限まで参加できる。期限が無ければ、買ってから30日。参加できる期限が切れたら買い直せる。参加できる期限は `Purchase.expires_at` に持つ
+- 参加できるのは、期限内の購入がある人と投稿者だけ。判定は `get_chat_joinable_data`。読む・書き込む・WebSocket でつなぐのすべてで確かめる
+  - 詳細 `GET /media/chat/{ulid}` は、`sale_ends_on` と、買った人には参加できる期限 `expires_at` も返す。参加できる期限はチャットの詳細の欄に出す。参加できない人には、題名・説明など外側だけ返し、`messages` を空にする
+  - スレッドの返信 `GET /media/interaction/message/{message_ulid}`・メッセージの作成・編集は、参加できない人には `error.chatNotPurchased` を返す。自分のメッセージの削除は、参加できる期限が切れてもできる
+  - WebSocket は、Cookie の `access_token` でユーザーを確かめ、参加できない人の接続を閉じる
+- 詳細画面では、参加できない人にはメッセージの欄の代わりに購入の枠 `widgets/Paywall` を出し、WebSocket につながない。販売の締め切りがあれば枠に出す。締め切りを過ぎたら、購入のボタンの代わりに「販売は終わりました」と出す。締め切りの日は、日付だけを今日の日付と比べる
+- 購入した人がいるときは、販売の締め切りを早めることもできない `error.salePeriodShortened`
+- 購入した人がいるときは、期限は延ばすことしかできない。早める・外す・期限の無いチャットに付けるのは `error.periodShortened`
+- 期限を延ばすと、前の期限を参加できる期限にしている購入の `expires_at` を、新しい期限まで延ばす。チャットの保存と同じトランザクションで行う `extend_chat_purchase_data`。延びた人には、投稿者から通知 `Extend` を送る。通知設定はチャットの通知 `is_chat` に従う
+- 参加できる期限が3日以内に切れる人には、投稿者から通知 `Expire` を送る。`notify_chat_expiring` が1日2回探す。同じチャットをもっと先の期限で買い直した人には送らず、3日以内に同じ通知を送っていれば送り直さない。通知設定はチャットの通知 `is_chat` に従う
 
 #### Series（シリーズ）
 - 投稿者が、同じチャンネル・同じ種類の投稿をまとめる。6種類すべてで使える
@@ -412,10 +365,6 @@ Advertise
 #### Subscribe
 - ユーザーのチャンネル登録
 
-#### ChannelView
-- ログインしている人が、チャンネルの作品を見た日 `viewed_on` を1日1行で持つ。ユーザー・チャンネル・日で一意。新しい視聴者とリピーターは、この行から数える
-- `domain/analytics/channel_view/` に置く。アナリティクスの元になる事実で、`AnalyticsCount` の集約に入れる
-
 #### WatchLater
 - 後で見る動画。ユーザーと動画を1行で持ち、この組で一意。プランで制限せず、誰でも使える
 - 動画の詳細で `POST /media/collection/watch-later` に `is_watch_later` を送って入れ外しする。入れたかどうかは詳細の `mediaUser.is_watch_later` で返す
@@ -438,7 +387,7 @@ Advertise
 - ハッシュタグに使えない語
 
 #### SearchTag
-- ユーザー毎の検索タグ管理
+- ユーザーごとの検索タグ管理
 - 表示順序制御
 
 #### AccessLog
@@ -451,26 +400,47 @@ Advertise
 - 地方は、ログインしている人のプロフィールの国と都道府県から決める。ログインしていない人とプロフィールが空の人は空
 - 全体広告の料金を、カテゴリーごと・地方ごとの閲覧数から決めるときの元にする。今は貯めるだけで、どこからも読まない
 
-#### AnalyticsCount
-- アナリティクスの元になる、日ごとの数。対象 `object_type`・`object_id`、何の数か `metric`、日付 `counted_on` ごとに1行で、起きるたびに `count` を1つ足す
+#### Analytics
+
+- アナリティクスの土台。分析する対象 `object_type`・`object_id` ごとに1行で、`AnalyticsDaily` などの記録がここにつながる
+- 対象は6つのメディアとチャンネルとユーザー。投稿者 `owner`・チャンネル `channel`・カテゴリー `category`・公開日時 `published_at`・消えた日時 `deleted_at` を持つ。ユーザーの対象は `channel`・`category` が空で、チャンネルの対象は `category` が空。公開日時は、メディアは公開日時、チャンネルは作成日時、ユーザーは登録日時
+- 行は、その対象に初めて数を足すときに作る
+- `channel`・`category`・`published_at` は、メディアを保存したとき `save_analytics_data` で合わせる。メディアを消したとき `delete_analytics_data` が `deleted_at` に消した日時を入れ、行と数は残す
+- 投稿者 `owner` は、作品を消しても投稿者の合計から抜けないように行に持つ
+
+#### AnalyticsDaily
+
+##### 数えるもの
+
+- アナリティクスの元になる、日ごとの数。`Analytics`、何の数か `metric`、日付 `counted_on` ごとに1行で、起きるたびに `count` を1つ足す
 - 対象は6つのメディアとチャンネルとユーザー。何の数かは表示・閲覧・いいね・いいねの取り消し・コメント・登録・登録解除・フォロー・フォロー解除
-- 行に投稿者 `owner` を持つ。作品を消しても、投稿者の合計から抜けない
 - 解除は、行を消さずに解除として数える
 - 日付は日本時間で区切る
 - プランに関わらず全員の数を残す。見られるのを `Plan.is_analytics` で決めるのは、読む側
 - 閲覧は `view_count` を足したときだけ数える。フォローと登録は、状態が変わったときだけ数える
-- 動画とオーディオの視聴時間は、何の数かを視聴 `Watch` にし、`count` に秒数を足す。FE の `useWatch` が再生している実際の時間をため、15秒ごとと、止めたとき・終わったときに `POST /analytics/watch`・`increment_media_watch` で送る。1回に送れるのは1〜60秒。画面を離れたときの、送る前の秒数は数えない。広告の動画は数えない
-- 視聴者維持率のために、動画とオーディオの長さを20に分けた区間 `position` ごとに、何の数かを `Retention` にして数える。`useWatch` が1回の再生で通った区間を覚え、視聴時間と一緒に、まだ送っていない区間を `positions` で送る。同じ再生の中では、1つの区間を1回しか数えない。ほかの数の `position` は 0
-- 表示回数は、何の数かを表示 `Impression` にし、どこから来たかの `source` を付ける。FE の `useImpression` が、一覧のカードが半分以上見えたときに1回だけ積み、1秒ごとにまとめて `POST /analytics/impression`・`increment_media_impression` で送る。1回に送れるのは50件まで。ログインしていない人も数える。公開されていない作品は数えない
-- クリック率は、API の日ごとの数と閲覧の `source` から、FE で出す。分子は `Home`・`Search`・`Userpage`・`Collection`・`Relation` から開かれた閲覧、分母は表示回数。`Direct`・`External`・`Other` の閲覧は分子に入れない
-- 新しい視聴者とリピーターは `AnalyticsCount` に足さず、`ChannelView` の行から画面を開くたびに数える。`NewViewer`・`ReturningViewer` は数える結果の名前。ログインしている人が作品を開くたびに、`increment_media_view` が、その日の行が無いときだけ `ChannelView` を足す。ある日に見た人は、期間より前に行が無ければ新しい視聴者、あればリピーターにする。自分のチャンネルと、カスタム設定で視聴履歴を止めている人と、ログインしていない人は数えない。カードは作品ごとの画面には出さず、メディアを絞っても同じ数
-- 視聴時間は、ほかの数と同じく API の日ごとの数で返す。平均視聴時間は、FE で視聴時間を閲覧数で割って出す。カードは、メディアを絞っていないときと、動画・オーディオのときだけ出す
 - ユーザーページの閲覧は、対象をユーザーにして閲覧として数える。FE がユーザーページを開くたびに `POST /user/userpage/{ulid}/view`・`increment_userpage_view` を送り、同じ IP アドレスからは `AccessLog` で間を空けたものしか数えない
 - 数を足すときは `AnalyticsMetric` に値を足す。テーブルは変えない
+
+##### 視聴時間と視聴者維持率
+
+- 動画とオーディオの視聴時間は、何の数かを視聴 `Watch` にし、`count` に秒数を足す。FE の `useWatch` が再生している実際の時間をため、15秒ごとと、止めたとき・終わったときに `POST /analytics/watch`・`increment_media_watch` で送る。1回に送れるのは1〜60秒。画面を離れたときの、送る前の秒数は数えない。広告の動画は数えない
+- 視聴者維持率のために、動画とオーディオの長さを20に分けた区間 `position` ごとに、何の数かを `Retention` にして数える。`useWatch` が1回の再生で通った区間を覚え、視聴時間と一緒に、まだ送っていない区間を `positions` で送る。同じ再生の中では、1つの区間を1回しか数えない。ほかの数の `position` は 0
+- 視聴時間は、ほかの数と同じく API の日ごとの数で返す。平均視聴時間は、FE で視聴時間を閲覧数で割って出す。カードは、メディアを絞っていないときと、動画・オーディオのときだけ出す
+
+##### 表示回数とクリック率
+
+- 表示回数は、何の数かを表示 `Impression` にし、どこから来たかの `source` を付ける。FE の `useImpression` が、一覧のカードが半分以上見えたときに1回だけ積み、1秒ごとにまとめて `POST /analytics/impression`・`increment_media_impression` で送る。1回に送れるのは50件まで。ログインしていない人も数える。公開されていない作品は数えない
+- クリック率は、API の日ごとの数と閲覧の `source` から、FE で出す。分子は `Home`・`Search`・`Userpage`・`Collection`・`Relation` から開かれた閲覧、分母は表示回数。`Direct`・`External`・`Other` の閲覧は分子に入れない
+
+##### どこから来たか
+
 - メディアの閲覧には、どこから来たか `source` を持たせる。ほかの数は空。一意の決まりに `source` を含めるので、閲覧の行は入口ごとに分かれる
   - 入口 `AnalyticsSource` は、ホーム・メディアの一覧の Home、そこで検索していた Search、ユーザーページの Userpage、シリーズ・プレイリスト・後で見るの Collection、ほかの作品の詳細の Relation、そのほかの画面の Other、ほかのサイトの External、URL を直接開いた Direct
   - FE の `lib/source.ts` が、アプリの中の前の画面から決める。最初に開いた画面では `document.referrer` が別のサイトなら External、空か同じサイトなら Direct
   - 記録を始める前の閲覧は空のまま
+
+##### 読み方
+
 - 読むのは `GET /analytics?period=28&media_type=Video`・`get_analytics`。料金プランの `is_analytics` が無い人は断る `error.analyticsPlanRequired`
   - 期間 `AnalyticsPeriod` は 7・28・90・365 日。今日までの期間と、その前の同じ長さの期間を読む
   - 何の数かごとに、日ごとの数 `counts` と前の期間の合計 `previous_total` を返す。合計は DB で日ごとに足す `sum_by_day`
@@ -479,16 +449,35 @@ Advertise
   - どこから来たか `sources` は、期間の作品の閲覧を入口ごとに足し、多い順に返す。DB で入口ごとに足す `sum_by_source`。入口が空の、記録を始める前の行は数えない
   - メディアで絞ると、閲覧・いいね・コメントと作品ごとの閲覧数が絞られる。登録とフォローは絞らない
   - 売上は口座を登録した人にだけ返す。帳簿の `Transfer`・`TransferReversal` を日ごとに足す。通貨は円
+
+##### 1つの作品の読み方
+
 - 1つの作品は `GET /analytics/{media_type}/{ulid}?period=28`・`get_media_analytics`。持ち主の作品だけ返し、ほかの人の作品は `error.forbidden` で断る。閲覧・いいね・コメントの推移と、どこから来たか、区間ごとに通った回数 `retention`、作品の閲覧数・いいねの合計を返す。`retention` は期間の行を `get_ids` → `bulk_get` で読んで足す。売上は返さない
 
+#### AnalyticsViewer
+
+- ログインしている人が、チャンネルの作品を見た日 `viewed_on` を1日1行で持つ。`Analytics`（対象がチャンネルのもの）・ユーザー・日で一意
+- 新しい視聴者とリピーターは `AnalyticsDaily` に足さず、この行から画面を開くたびに数える。`NewViewer`・`ReturningViewer` は数える結果の名前
+- ログインしている人が作品を開くたびに、`increment_media_view` が、その日の行が無いときだけ足す。ある日に見た人は、期間より前に行が無ければ新しい視聴者、あればリピーターにする
+- 自分のチャンネルと、カスタム設定で視聴履歴を止めている人と、ログインしていない人は数えない
+- カードは作品ごとの画面には出さず、メディアを絞っても同じ数
+
 #### Advertise
+
+##### 基本
+
 - 広告コンテンツ管理
 - 画像/動画対応。動画は個別広告も全体広告も5分まで
 - 表示期間設定
 - 全体/個別配信設定。`type` が `All` のものが全体広告、`One` のものが個別広告
+
+##### 全体広告の申し込みと掲載
+
 - 全体広告は有料で、誰でも投稿管理の広告の画面から申し込める。掲載期間は1週間・2週間・4週間から選ぶ。作ると支払待ち `Pending` になり、払うと支払済み `Active` になって、払った日から掲載が始まる。審査はない
 - 全体広告は、出す地域を1つ以上選ぶ。選んだ地域の人にだけ出す。全部を選べば、どこにでも出す
 - 地域は `Region` の8つの地方で、東北・関東・中部・近畿・中国・四国・九州・海外。北海道は東北に、沖縄は九州に入れ、日本の外はすべて海外にする
+
+##### 料金
 
 料金は `domain/advertise/price.py` の定数で決める。料金 = 選んだ地方の料金の合計 × 段の倍率 × 週の数 × 形式の倍率。使った人の数は、`AccessLog` の直近30日の IP アドレスの数で数える。
 
@@ -512,10 +501,16 @@ Advertise
 - 動画の長さで倍率を分けない
 - 作成の画面は `GET /payment/advertise/price` で見積もりを出す。支払の `POST /payment/advertise/checkout` は、送られた額を使わずにサーバーで計算し直し、払う額を広告の `price`・`currency` に残す
 - 支払待ちのうちは、動画や地域を替えると料金を計算し直す。払ったあとは、画像だけの広告に動画を足せず、料金の高くなる地域にも替えられない
+
+##### 表示
+
 - 全体広告は表示のたびに、見る人の地域を選んだものから1件を選ぶ。払った額に比べて表示が遅れている広告を先に選び、どの広告も表示回数が1週間あたりの料金に比例するようにする。表示の進み具合は `usecase/advertise/convert.py` の `ad_pace` で、表示回数 ÷ 1週間あたりの料金と掲載が始まってからの日数の積で出す。同じなら、その中からランダムに選ぶ
 - 見る人の地域は、ログインしている人のプロフィールの国と都道府県から `utils/functions/map.py` の `prefecture_region` で決める。ログインしていない人や、都道府県を入れていない人には、全部の地域を選んだ広告だけを出す
 - 全体広告を選んで返したときに、表示回数 `impression` を1つ増やす。全体広告を出さない設定の人には出さないので数えない。クリック数 `view_count` とは別に数え、投稿管理の広告の一覧に両方を出す
 - 動画の詳細では、動画のある全体広告だけから選ぶ。本編の前と途中に流し、右の欄にも同じ広告を出す。動画のある全体広告が無ければ、全体広告は出さない。`GET /advertise/global` の `is_video` で分ける
+
+##### キャンセルと返金
+
 - 掲載が始まってから3日以内なら、広告主が編集の画面から掲載をやめられる。返す額 = 払った額 × 残りの日数 ÷ 掲載の日数で、使った日数の分を引く。`POST /payment/advertise/cancel` が Stripe に一部の返金を頼み、広告をキャンセル済み `Canceled` にする。決済手数料は Stripe が返さず、MyUs が持つ
 - 払ったときの取引の id を広告の `transaction_id` に残し、返金に使う。返金の webhook は、ほかの返金と同じく帳簿に記録する
 

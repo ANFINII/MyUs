@@ -1,7 +1,8 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { MediaViewIn } from 'api/schema/media'
-import { HiresUrlOut, PictureUrlOut, MediaViewOut, VideoOut, HomeOut } from 'api/schema/media'
+import { HiresUrlOut, PictureUrlOut, MediaViewOut, VideoOut } from 'api/schema/media'
+import { WatchHistoryDeleteIn, WatchHistoryIn, WatchHistoryListOut } from 'api/schema/watchHistory'
 import { WatchLaterIn, WatchLaterOut } from 'api/schema/watchLater'
 import { apiHires, apiPictureUrl, apiMediaView, apiWatchLater, apiWatchHistory } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
@@ -26,10 +27,10 @@ export const getWatchLater = async (): Promise<ApiOut<VideoOut[]>> => {
   return await apiOut(apiClient('json').get(apiWatchLater))
 }
 
-export const getWatchHistory = async (): Promise<ApiOut<HomeOut>> => {
-  return await apiOut(apiClient('json').get(apiWatchHistory))
+export const getWatchHistory = async (params: WatchHistoryIn): Promise<ApiOut<WatchHistoryListOut>> => {
+  return await apiOut(apiClient('json').get(apiWatchHistory, { params: camelSnake(params) }))
 }
 
-export const deleteWatchHistory = async (): Promise<ApiOut<void>> => {
-  return await apiOut(apiClient('json').delete(apiWatchHistory))
+export const deleteWatchHistory = async (request: WatchHistoryDeleteIn): Promise<ApiOut<void>> => {
+  return await apiOut(apiClient('json').delete(apiWatchHistory, { data: request }))
 }

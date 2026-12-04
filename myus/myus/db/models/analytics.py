@@ -5,47 +5,71 @@ from .metadata import Category
 from .user import User
 
 
-class AnalyticsCount(models.Model):
-    """AnalyticsCount"""
-    id          = models.BigAutoField(primary_key=True)
-    owner       = models.ForeignKey(User, on_delete=models.CASCADE, related_name="analytics_counts")
-    object_type = models.CharField(max_length=20, choices=ANALYTICS_OBJECT_TYPE_CHOICES)
-    object_id   = models.BigIntegerField()
-    metric      = models.CharField(max_length=20, choices=ANALYTICS_METRIC_CHOICES)
-    source      = models.CharField(max_length=20, choices=ANALYTICS_SOURCE_CHOICES, blank=True)
-    position    = models.PositiveSmallIntegerField()
-    count       = models.IntegerField(default=0)
-    counted_on  = models.DateField()
+class Analytics(models.Model):
+    """Analytics"""
+    id           = models.BigAutoField(primary_key=True)
+    owner        = models.ForeignKey(User, on_delete=models.CASCADE, related_name="analytics")
+    channel      = models.ForeignKey(Channel, on_delete=models.CASCADE, blank=True, null=True)
+    category     = models.ForeignKey(Category, on_delete=models.SET_NULL, blank=True, null=True)
+    object_type  = models.CharField(max_length=20, choices=ANALYTICS_OBJECT_TYPE_CHOICES)
+    object_id    = models.BigIntegerField()
+    published_at = models.DateTimeField()
+    deleted_at   = models.DateTimeField(blank=True, null=True)
 
     def __str__(self):
-        return f"{self.object_type}:{self.object_id}:{self.metric}:{self.counted_on}"
+        return f"{self.object_type}:{self.object_id}"
 
     class Meta:
-        db_table = "analytics_count"
-        verbose_name_plural = "10 AnalyticsCount"
+        db_table = "analytics"
+        verbose_name_plural = "10 Analytics"
         constraints = [
-            models.UniqueConstraint(fields=["object_type", "object_id", "metric", "source", "position", "counted_on"], name="uq_analytics_count_object_metric_source_position_counted_on"),
+            models.UniqueConstraint(fields=["object_type", "object_id"], name="uq_analytics_object_type_object_id"),
         ]
         indexes = [
-            models.Index(fields=["owner", "counted_on"], name="ix_analytics_count_owner"),
+            models.Index(fields=["owner", "object_type"], name="ix_analytics_owner_type"),
+            models.Index(fields=["channel"], name="ix_analytics_channel"),
         ]
 
 
-class ChannelView(models.Model):
-    """ChannelView"""
+class AnalyticsDaily(models.Model):
+    """AnalyticsDaily"""
+    id         = models.BigAutoField(primary_key=True)
+    analytics  = models.ForeignKey(Analytics, on_delete=models.CASCADE, related_name="dailies")
+    metric     = models.CharField(max_length=20, choices=ANALYTICS_METRIC_CHOICES)
+    source     = models.CharField(max_length=20, choices=ANALYTICS_SOURCE_CHOICES, blank=True)
+    position   = models.PositiveSmallIntegerField()
+    count      = models.IntegerField(default=0)
+    counted_on = models.DateField()
+
+    def __str__(self):
+        return f"{self.analytics}:{self.metric}:{self.counted_on}"
+
+    class Meta:
+        db_table = "analytics_daily"
+        verbose_name_plural = "10 AnalyticsDaily"
+        constraints = [
+            models.UniqueConstraint(fields=["analytics", "metric", "source", "position", "counted_on"], name="uq_analytics_daily_analytics_metric_source_position_counted_on"),
+        ]
+        indexes = [
+            models.Index(fields=["analytics", "counted_on"], name="ix_analytics_daily_counted"),
+        ]
+
+
+class AnalyticsViewer(models.Model):
+    """AnalyticsViewer"""
     id        = models.BigAutoField(primary_key=True)
+    analytics = models.ForeignKey(Analytics, on_delete=models.CASCADE, related_name="viewers")
     user      = models.ForeignKey(User, on_delete=models.CASCADE)
-    channel   = models.ForeignKey(Channel, on_delete=models.CASCADE)
     viewed_on = models.DateField()
 
     def __str__(self):
-        return f"{self.user} : {self.channel}"
+        return f"{self.analytics} : {self.user}"
 
     class Meta:
-        db_table = "channel_view"
-        verbose_name_plural = "10 ChannelView"
-        constraints = [models.UniqueConstraint(fields=["user", "channel", "viewed_on"], name="uq_channel_view_user_id_channel_id_viewed_on")]
-        indexes = [models.Index(fields=["channel", "viewed_on"], name="ix_channel_view_channel_viewed")]
+        db_table = "analytics_viewer"
+        verbose_name_plural = "10 AnalyticsViewer"
+        constraints = [models.UniqueConstraint(fields=["analytics", "user", "viewed_on"], name="uq_analytics_viewer_analytics_user_viewed_on")]
+        indexes = [models.Index(fields=["analytics", "viewed_on"], name="ix_analytics_viewer_viewed")]
 
 
 class AccessLog(models.Model):

@@ -20,7 +20,7 @@
     "fileTooLarge": "ファイルサイズが大きすぎます",
     "uploadFailed": "アップロードに失敗しました",
     "userNotFound": "ユーザーが見つかりません",
-    "loginFailed": "ユーザー名かメールアドレス、またはパスワードが違います",
+    "loginFailed": "ログイン情報が違います",
     "loginLocked": "ログインの失敗が続いたため、しばらくログインできません。15分後にお試しください",
     "tokenCreateFailed": "認証トークンの生成に失敗しました",
     "logoutFailed": "ログアウトに失敗しました",
@@ -938,9 +938,8 @@
     "removedToast": "後で見るから外しました"
   },
   "watchHistory": {
-    "none": "まだ見た作品がありません",
-    "delete": "履歴を消す",
-    "deleteConfirm": "視聴履歴をすべて消します。消した履歴は元に戻せません"
+    "channel": "チャンネル",
+    "watchedAt": "見た日時"
   },
   "follow": {
     "follow": "フォローする",

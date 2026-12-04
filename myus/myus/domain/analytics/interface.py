@@ -4,7 +4,7 @@ from datetime import date
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric
-from .data import AnalyticsCountData, AnalyticsDayTotalData, AnalyticsObjectTotalData, AnalyticsSourceTotalData
+from .data import AnalyticsDailyData, AnalyticsDayTotalData, AnalyticsObjectTotalData, AnalyticsSourceTotalData
 
 
 ANALYTICS_WORK_LIMIT = 10
@@ -38,13 +38,13 @@ class PageOption:
     offset: int = 0
 
 
-class AnalyticsCountInterface(ABC):
+class AnalyticsDailyInterface(ABC):
     @abstractmethod
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
         ...
 
     @abstractmethod
-    def bulk_get(self, ids: list[int]) -> Result[list[AnalyticsCountData], FatalError]:
+    def bulk_get(self, ids: list[int]) -> Result[list[AnalyticsDailyData], FatalError]:
         ...
 
     @abstractmethod
@@ -60,5 +60,5 @@ class AnalyticsCountInterface(ABC):
         ...
 
     @abstractmethod
-    def save_count(self, obj: AnalyticsCountData) -> Result[None, FatalError]:
+    def save_count(self, obj: AnalyticsDailyData) -> Result[None, FatalError]:
         ...
