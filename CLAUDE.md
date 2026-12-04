@@ -2,7 +2,7 @@
 
 ## 用語
 
-画面の文言・docs・コメント・PR・返事は [docs/ubiquitous.md](docs/ubiquitous.md) の言葉で書く。
+画面の文言・docs・コメント・PR・返事は [docs/ubiquitous.md](docs/ubiquitous.md) の言葉で書く。書き方は [docs/writing.md](docs/writing.md) に従う。
 
 ## コーディングルール
 
