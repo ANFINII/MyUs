@@ -20,7 +20,7 @@
     "fileTooLarge": "ファイルサイズが大きすぎます",
     "uploadFailed": "アップロードに失敗しました",
     "userNotFound": "ユーザーが見つかりません",
-    "loginFailed": "ユーザー名かメールアドレス、またはパスワードが違います",
+    "loginFailed": "ユーザー名かパスワードが違います",
     "loginLocked": "ログインの失敗が続いたため、しばらくログインできません。15分後にお試しください",
     "tokenCreateFailed": "認証トークンの生成に失敗しました",
     "logoutFailed": "ログアウトに失敗しました",
