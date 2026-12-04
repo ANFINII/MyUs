@@ -8,7 +8,7 @@ from myus.domain.media.common import SortType
 from myus.domain.media.picture.interface import PictureInterface
 from myus.domain.media.video.interface import VideoInterface
 from myus.domain.subscribe.interface import FilterOption, PageOption, SortOption, SubscribeInterface
-from myus.domain.analytics.base.data import AnalyticsData
+from myus.domain.analytics.data import AnalyticsData
 from myus.domain.view_log.data import ViewLogData
 from myus.domain.view_log.interface import ViewLogInterface
 from myus.injectors.container import injector

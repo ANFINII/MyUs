@@ -1,8 +1,7 @@
 from datetime import date, datetime, time, timedelta
 from django.utils.timezone import localdate, make_aware
 from myus.domain.analytics.data import AnalyticsDailyData, AnalyticsDayTotalData
-from myus.domain.analytics.interface import ANALYTICS_WORK_LIMIT, RETENTION_POSITIONS, AnalyticsDailyInterface, FilterOption, PageOption, SortOption
-from myus.domain.analytics.viewer.interface import AnalyticsViewerInterface, FilterOption as AnalyticsViewerFilterOption
+from myus.domain.analytics.interface import ANALYTICS_WORK_LIMIT, RETENTION_POSITIONS, AnalyticsInterface, DailyFilterOption, DailySortOption, PageOption, ViewerFilterOption
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
 from myus.domain.payment.plan import get_plan
@@ -36,24 +35,24 @@ def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType |
     object_types = [AnalyticsObjectType(t.value) for t in media_types]
     social_types = [AnalyticsObjectType.CHANNEL, AnalyticsObjectType.USER]
     social_metrics = [AnalyticsMetric.SUBSCRIBE, AnalyticsMetric.UNSUBSCRIBE, AnalyticsMetric.FOLLOW, AnalyticsMetric.UNFOLLOW]
-    repo = injector.get(AnalyticsDailyInterface)
-    media_ret = repo.sum_by_day(FilterOption(owner_id=user_id, object_types=object_types, counted_from=previous_from, counted_to=counted_to))
+    repo = injector.get(AnalyticsInterface)
+    media_ret = repo.sum_daily_by_day(DailyFilterOption(owner_id=user_id, object_types=object_types, counted_from=previous_from, counted_to=counted_to))
     if media_ret.is_err:
         return Result.err(media_ret.err_value)
 
-    social_ret = repo.sum_by_day(FilterOption(owner_id=user_id, object_types=social_types, metrics=social_metrics, counted_from=previous_from, counted_to=counted_to))
+    social_ret = repo.sum_daily_by_day(DailyFilterOption(owner_id=user_id, object_types=social_types, metrics=social_metrics, counted_from=previous_from, counted_to=counted_to))
     if social_ret.is_err:
         return Result.err(social_ret.err_value)
 
-    viewer_ret = injector.get(AnalyticsViewerInterface).sum_by_day(AnalyticsViewerFilterOption(owner_id=user_id, object_type=AnalyticsObjectType.CHANNEL, viewed_from=previous_from, viewed_to=counted_to))
-    if viewer_ret.is_err:
-        return Result.err(viewer_ret.err_value)
-
-    userpage_ret = repo.sum_by_day(FilterOption(owner_id=user_id, object_types=[AnalyticsObjectType.USER], metrics=[AnalyticsMetric.VIEW], counted_from=previous_from, counted_to=counted_to))
+    userpage_ret = repo.sum_daily_by_day(DailyFilterOption(owner_id=user_id, object_types=[AnalyticsObjectType.USER], metrics=[AnalyticsMetric.VIEW], counted_from=previous_from, counted_to=counted_to))
     if userpage_ret.is_err:
         return Result.err(userpage_ret.err_value)
 
-    sources_ret = repo.sum_by_source(FilterOption(owner_id=user_id, object_types=object_types, metrics=[AnalyticsMetric.VIEW], counted_from=counted_from, counted_to=counted_to))
+    viewer_ret = repo.sum_viewer_by_day(ViewerFilterOption(owner_id=user_id, object_type=AnalyticsObjectType.CHANNEL, viewed_from=previous_from, viewed_to=counted_to))
+    if viewer_ret.is_err:
+        return Result.err(viewer_ret.err_value)
+
+    sources_ret = repo.sum_daily_by_source(DailyFilterOption(owner_id=user_id, object_types=object_types, metrics=[AnalyticsMetric.VIEW], counted_from=counted_from, counted_to=counted_to))
     if sources_ret.is_err:
         return Result.err(sources_ret.err_value)
 
@@ -115,22 +114,22 @@ def get_media_analytics(user_id: int, media_type: MediaType, ulid: str, period: 
     counted_to = localdate()
     counted_from = counted_to - timedelta(days=period.value - 1)
     previous_from = counted_from - timedelta(days=period.value)
-    repo = injector.get(AnalyticsDailyInterface)
+    repo = injector.get(AnalyticsInterface)
     object_types = [AnalyticsObjectType(media_type.value)]
-    totals_ret = repo.sum_by_day(FilterOption(owner_id=user_id, object_id=media.id, object_types=object_types, counted_from=previous_from, counted_to=counted_to))
+    totals_ret = repo.sum_daily_by_day(DailyFilterOption(owner_id=user_id, object_id=media.id, object_types=object_types, counted_from=previous_from, counted_to=counted_to))
     if totals_ret.is_err:
         return Result.err(totals_ret.err_value)
 
-    sources_ret = repo.sum_by_source(FilterOption(owner_id=user_id, object_id=media.id, object_types=object_types, metrics=[AnalyticsMetric.VIEW], counted_from=counted_from, counted_to=counted_to))
+    sources_ret = repo.sum_daily_by_source(DailyFilterOption(owner_id=user_id, object_id=media.id, object_types=object_types, metrics=[AnalyticsMetric.VIEW], counted_from=counted_from, counted_to=counted_to))
     if sources_ret.is_err:
         return Result.err(sources_ret.err_value)
 
-    retention_ids_ret = repo.get_ids(FilterOption(owner_id=user_id, object_id=media.id, object_types=object_types, metrics=[AnalyticsMetric.RETENTION], counted_from=counted_from, counted_to=counted_to), SortOption(), PageOption())
+    retention_ids_ret = repo.get_daily_ids(DailyFilterOption(owner_id=user_id, object_id=media.id, object_types=object_types, metrics=[AnalyticsMetric.RETENTION], counted_from=counted_from, counted_to=counted_to), DailySortOption(), PageOption())
     if retention_ids_ret.is_err:
         return Result.err(retention_ids_ret.err_value)
 
     retention_ids = retention_ids_ret.ok_value
-    retention_ret = repo.bulk_get(retention_ids)
+    retention_ret = repo.bulk_get_daily(retention_ids)
     if retention_ret.is_err:
         return Result.err(retention_ret.err_value)
 
@@ -188,9 +187,9 @@ def convert_analytics_dailys(totals: list[AnalyticsDayTotalData], metric: Analyt
 
 @Result.shield_exception()
 def get_analytics_works_data(owner_id: int, media_types: list[MediaType], counted_from: date, counted_to: date) -> Result[list[AnalyticsWorkDTO], FatalError]:
-    repo = injector.get(AnalyticsDailyInterface)
+    repo = injector.get(AnalyticsInterface)
     object_types = [AnalyticsObjectType(t.value) for t in media_types]
-    totals_ret = repo.sum_by_object(FilterOption(owner_id=owner_id, object_types=object_types, metrics=[AnalyticsMetric.VIEW], counted_from=counted_from, counted_to=counted_to), PageOption(limit=ANALYTICS_WORK_LIMIT))
+    totals_ret = repo.sum_daily_by_object(DailyFilterOption(owner_id=owner_id, object_types=object_types, metrics=[AnalyticsMetric.VIEW], counted_from=counted_from, counted_to=counted_to), PageOption(limit=ANALYTICS_WORK_LIMIT))
     if totals_ret.is_err:
         return Result.err(totals_ret.err_value)
 
@@ -312,9 +311,9 @@ def save_impression_data(media_type: MediaType, ulids: list[str], source: Analyt
         return Result.err(analytics_ret.err_value)
 
     analytics_ids = analytics_ret.ok_value
-    count_repo = injector.get(AnalyticsDailyInterface)
+    analytics_repo = injector.get(AnalyticsInterface)
     for analytics_id in analytics_ids:
-        count_ret = count_repo.save_count(AnalyticsDailyData(id=0, analytics_id=analytics_id, metric=AnalyticsMetric.IMPRESSION, source=source, position=0, count=1, counted_on=localdate()))
+        count_ret = analytics_repo.save_daily(AnalyticsDailyData(id=0, analytics_id=analytics_id, metric=AnalyticsMetric.IMPRESSION, source=source, position=0, count=1, counted_on=localdate()))
         if count_ret.is_err:
             return Result.err(count_ret.err_value)
 
