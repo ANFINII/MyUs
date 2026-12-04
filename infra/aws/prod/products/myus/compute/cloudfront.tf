@@ -9,7 +9,7 @@ data "aws_cloudfront_origin_request_policy" "all_viewer_and_cloudfront_headers" 
 resource "aws_cloudfront_vpc_origin" "api" {
   vpc_origin_endpoint_config {
     name                   = "myus-api-${local.p.env}"
-    arn                    = aws_instance.api.arn
+    arn                    = aws_lb.api.arn
     http_port              = 80
     https_port             = 443
     origin_protocol_policy = "http-only"
@@ -34,7 +34,7 @@ resource "aws_cloudfront_distribution" "api" {
 
   origin {
     origin_id   = "api"
-    domain_name = aws_instance.api.private_dns
+    domain_name = aws_lb.api.dns_name
 
     vpc_origin_config {
       vpc_origin_id       = aws_cloudfront_vpc_origin.api.id

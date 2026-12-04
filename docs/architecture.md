@@ -14,7 +14,7 @@
 | 静的解析・テスト | mypy / ruff / pytest / ESLint / Vitest |
 | エラーの監視 | Sentry（BE・FE。本番だけ） |
 | CI・配信 | GitHub Actions / S3 + CloudFront |
-| 本番のインフラ | AWS（EC2・RDS・S3・CloudFront・SSM）/ Terraform（[infrastructure.md](infrastructure.md)） |
+| 本番のインフラ | AWS（ECS Fargate・ALB・RDS・S3・CloudFront・SSM）/ Terraform（[infrastructure.md](infrastructure.md)） |
 
 ## 全体構成
 

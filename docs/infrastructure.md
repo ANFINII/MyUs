@@ -12,7 +12,7 @@
 | 領域 | 現状 |
 |---|---|
 | バックエンド | 本番は uvicorn で動かす。daphne は受け取ったファイルを丸ごとメモリに載せ、大きいファイルでメモリの上限を超えるため。uvicorn は少しずつ渡し、Django がディスクの一時ファイルに書く |
-| メディア | 本番は `config/settings/prod.py` で `django-storages` を使って S3 に保存し、CloudFront の `MEDIA_DOMAIN` から配信する。接続先は `AWS_STORAGE_BUCKET_NAME`・`AWS_S3_REGION_NAME`・`MEDIA_DOMAIN`。S3 へは EC2 のロールで書くのでキーは要らない |
+| メディア | 本番は `config/settings/prod.py` で `django-storages` を使って S3 に保存し、CloudFront の `MEDIA_DOMAIN` から配信する。接続先は `AWS_STORAGE_BUCKET_NAME`・`AWS_S3_REGION_NAME`・`MEDIA_DOMAIN`。S3 へは ECS のタスクロールで書くのでキーは要らない |
 | 配信しないメディア | 販売するハイレゾの FLAC は `HIRES_BUCKET_NAME` のバケットに置き、5分だけ使える署名付き URL で渡す。`STORAGES["private"]` を使う。画像の投稿の画像は変換せずに `PICTURE_BUCKET_NAME` のバケットに置き、1時間だけ使える署名付き URL で見せる。原寸を買った人にも同じファイルを渡し、一覧のサムネイルだけは縮めて公開のバケットに置く。漫画のページは `COMIC_BUCKET_NAME` のバケットに置き、1時間だけ使える署名付き URL で渡す |
 | メール | 本番（`config/settings/prod.py`）は SMTP で送る。接続先は `EMAIL_HOST`・`EMAIL_PORT`・`EMAIL_HOST_USER`・`EMAIL_HOST_PASSWORD`、送信元は `EMAIL_FROM`。開発は `console.EmailBackend` で送らない |
 
@@ -31,7 +31,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 
 ---
 
-## フェーズ 1：小さく本番化（月 $50〜55 目安）
+## フェーズ 1：小さく本番化（月 $125〜130 目安）
 
 今の本番の構成。図は下の「構成図」にある。費用の目安は下の「コスト目安」。
 
@@ -43,15 +43,15 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 | フロント配信 | **S3** + **CloudFront** の OAC | `prod/products/myus/frontend` |
 | API の入口 | **CloudFront** + **ACM** | TLS を終える |
 | オリジンの待ち時間 | **CloudFront** | オリジンの応答を待つのは120秒で、申請せずに上げられる上限に合わせた |
-| ネットワーク | **VPC**・**NAT インスタンス**・**S3 の Gateway エンドポイント** | EC2 は外から入る経路のない `app` サブネットに置き、パブリック IP を持たない |
-| API・WebSocket | **EC2 t4g.small**（ARM・2vCPU・2GB） | `compute/deploy/compose.yml` で動かす |
-| キャッシュ・Channel Layer | EC2 上の **Redis コンテナ** | フェーズ 1 では ElastiCache を使わずにコストを抑える |
+| ネットワーク | **VPC**・**NAT インスタンス**・**S3 の Gateway エンドポイント** | ALB と ECS のタスクは外から入る経路のない `app` サブネットに置き、パブリック IP を持たない |
+| API・WebSocket | **ECS Fargate**（ARM）+ 内部の **ALB** | クラスター `myus-prod`。`prod/products/myus/compute` の `ecs.tf`・`service.tf`・`alb.tf` |
+| キャッシュ・Channel Layer | ECS の **Redis のタスク** | フェーズ 1 では ElastiCache を使わずにコストを抑える。ほかのタスクは Service Connect の `redis` でつなぐ |
 | DB | **RDS for MySQL db.t4g.micro**。シングル AZ・gp3 20GB | 容量は 50GB まで自動で増える |
 | メディア保存 | **S3** | `django-storages[s3]` の `S3Storage`（`config/settings/prod.py` の `STORAGES`） |
 | メディア配信 | **CloudFront**（OAC） | HLS（`.m3u8`・`.ts`）と画像を配信する |
 | メール | **SES** | SMTP の設定のまま、接続先を SES の SMTP（`email-smtp.ap-northeast-1.amazonaws.com`）にしている |
 | シークレット | **SSM Parameter Store**（SecureString） | Stripe キー・JWT シークレットなど |
-| デプロイ | **GitHub Actions** → **ECR** → EC2（SSM Run Command） | 認証は OIDC で行う（アクセスキーを使わない） |
+| デプロイ | **GitHub Actions** → **ECR** → ECS のサービスの更新 | 認証は OIDC で行う（アクセスキーを使わない） |
 | 監視 | **CloudWatch**（Agent・Alarms）+ **AWS Budgets** | `prod/products/myus/monitoring` が、EC2 のステータスチェック・CPU クレジット・メモリとディスクの使用率（CloudWatch Agent が送る）、RDS の空き容量・CPU、API の CloudFront の 5xx の割合にアラームを付け、SNS からメールで通知する |
 | Slack への通知 | **Amazon Q Developer in chat applications**（旧 AWS Chatbot） | `prod/common/chatbot` が、監視と費用の SNS を Slack のチャンネルにつなぐ |
 | 監査と検知 | **CloudTrail**・**GuardDuty**・**IAM Access Analyzer** | `prod/general/audit` が作る |
@@ -62,11 +62,11 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 
 #### API の入口
 
-- 月 $20 以上かかる ALB は使わない
-- オリジンは無料の CloudFront の **VPC オリジン**で、プライベートサブネットの EC2 に直接つなぐ。WebSocket も通る
-- EC2 の SG の 80 番は、CloudFront のマネージドプレフィックスリストからだけ許可する
-- EC2 に証明書を置かないので、CloudFront → EC2 は 80 番の HTTP になる
-- 暗号化が要るようになったら ALB か EC2 側の TLS を足す
+- オリジンは CloudFront の **VPC オリジン**で、プライベートサブネットの内部の ALB `myus-api-prod` につなぐ。WebSocket も通る
+- ALB の SG の 80 番は、CloudFront のマネージドプレフィックスリストからだけ許可する。タスクの SG の 8000 番は ALB からだけ許可する
+- ALB に証明書を置かないので、CloudFront → ALB は 80 番の HTTP になる
+- ALB の待ち時間は、CloudFront と同じ120秒。`backend` の keep-alive はそれより長い130秒にする
+- ヘルスチェックは `/` で、200〜499 を正常にする。Django の `ALLOWED_HOSTS` がタスクの IP を 400 で返すため
 
 #### オリジンの待ち時間
 
@@ -78,14 +78,16 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 - 外への通信は、パブリックサブネットの NAT インスタンスを通る。相手は Stripe API・SES の SMTP・ECR・SSM・CloudWatch・Docker Hub・dnf・GitHub。NAT インスタンスは fck-nat の AMI の t4g.nano
 - NAT Gateway は月 $45 以上かかるので使わない
 - S3 への通信と ECR のイメージの層は、無料の Gateway エンドポイントで NAT を通らずに S3 に行く
-- NAT インスタンスは 1 台なので、止まると EC2 から外に出られなくなる。API は CloudFront から届くので受け付けは続く
+- NAT インスタンスは 1 台なので、止まるとタスクから外に出られなくなる。API は CloudFront から届くので受け付けは続く
 - RDS は外への経路のない `datastore` サブネットに置く
 
 #### API・WebSocket
 
-- `backend`・`worker`・`encoder`・`redis` の 4 コンテナが常に動く。それぞれのすることは [architecture.md](architecture.md) の「worker による非同期の処理」
-- `notifier` は常には動かさず、下の「デプロイ」のタイマーが1日2回起動する
-- ECS Fargate に移している途中。クラスター `myus-prod`・タスク定義・内部の ALB `myus-api-prod` は作ってあるが、サービスはまだ動かしていない。進め方は [roadmap.md](roadmap.md) の「ECS Fargate に移す」
+- `backend`・`worker`・`encoder`・`redis` の 4 つのサービスが常に動く。それぞれのすることは [architecture.md](architecture.md) の「worker による非同期の処理」
+- `notifier` は常には動かさず、EventBridge Scheduler の `myus-notifier-prod` が毎日 9 時と 21 時にタスクを起動する
+- タスクの大きさ：`backend` は 0.5 vCPU・1GB、`worker`・`redis`・`notifier` は 0.25 vCPU・0.5GB、`encoder` は 1 vCPU・2GB と作業用のディスク 100GB
+- ログは CloudWatch Logs の `/ecs/myus-prod` に30日残す
+- 前の EC2 `myus-api-prod` はコンテナを止め、DB に入るための踏み台としてだけ残す。次の PR で消す。`encoder` を要るときだけ起動する形は [roadmap.md](roadmap.md) の「ECS Fargate に移す」
 
 #### DB
 
@@ -95,11 +97,11 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 
 #### メディア保存
 
-- バケットは非公開にし、EC2 のロールで書く
+- バケットは非公開にし、ECS のタスクロールで書く
 - 動画は、API がマルチパートのアップロードを始めて署名付き URL を渡し、ブラウザから S3 に分けて直接上げる。API の CloudFront の待ち時間と、1回で送れる 5GB の上限を超えるため
 - 公開のメディアのバケットには `myus.media`・`www.myus.media` からの PUT を許す CORS を付ける
 - 途中でやめた分割は7日で消える
-- EC2 のロールには、取り消すための `s3:AbortMultipartUpload` も許す
+- タスクロールには、取り消すための `s3:AbortMultipartUpload` も許す
 
 #### メディア配信
 
@@ -118,14 +120,15 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 
 #### シークレット
 
-- EC2 の IAM ロールで読み取る
-- デプロイのときに `deploy.sh` が `/myus/prod/` を読んで `django.env` を作る
+- タスク定義の `secrets` に `/myus/prod/` のパラメータを並べ、タスクの起動のときに ECS の実行ロールが読んで環境変数にする
+- 値を変えたら、サービスを新しくデプロイし直すまでタスクに反映されない
 
 #### デプロイ
 
 - `.github/workflows/deploy.yml` が arm64 のイメージを buildx で作って ECR に push し、ライブラリの層は GitHub Actions のキャッシュで使い回す
-- SSM Run Command で `compute/deploy/` の `compose.yml`・`deploy.sh` を EC2 に送って実行し、`docker compose pull` と `up -d` で入れ替える
-- `deploy.sh` はあわせて systemd のタイマー `myus-notify-chat-expiring.timer` を入れ、毎日 9 時と 21 時に `docker compose run --rm notifier` を動かす
+- `backend`・`worker`・`encoder`・`notifier` のタスク定義を新しいイメージで登録し直し、サービスを更新する。`notifier` は定期実行が最新のタスク定義を使う
+- 新しいタスクが ALB のヘルスチェックを通ってから古いタスクを止めるので、デプロイで API は止まらない。新しいタスクが起動できなければ前のタスク定義に戻る
+- タスク定義とサービスは Terraform が作るが、サービスのタスク定義は `ignore_changes` にしてデプロイに任せる
 - フロントは `frontend.yml` が main でビルドし、`assets/` は長くキャッシュし、それ以外は毎回確かめるようにして S3 に送り、キャッシュを消す
 
 #### 監視
@@ -155,23 +158,24 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 - アップロードされたら、API はファイルを S3 に置いて **動画・オーディオを変換前のまま保存するだけ**にする。`encode_status` は `Encoding` になる
 - `encoder` コンテナの `encode_videos` が DB を定期的に読み、1回のループで動画とオーディオの両方を処理する
 - 変換前のファイルを S3 から一時フォルダに取り出して変換し、結果を S3 に置く。変換の決まりは [myus.md](myus.md) の「Video（動画）」「Audio（オーディオ）」
-- `encoder` には `cpus: "1.0"` で CPU の上限を付け、同じ EC2 の API への影響を抑える
-- メモリが 2GB しかないので、コンテナごとにメモリの上限 `mem_limit` を付け、EC2 に 2GB のスワップを置いている。1 つのコンテナが使いすぎても、そのコンテナだけが落ちて `restart: always` で上がり直し、OS ごと固まらない
-- 1日に数回だけ動けばよい処理は、常に動くコンテナにしない。compose の `profiles: [job]` のサービスにして `up` では起動せず、systemd のタイマーから `docker compose run --rm` で起動する。`notifier` がこの形
+- `encoder` は自分のタスクで動くので、変換が重くても API の CPU とメモリには響かない
+- 1日に数回だけ動けばよい処理は、常に動くサービスにしない。EventBridge Scheduler からタスクを起動する。`notifier` がこの形
 
 ### コスト目安（東京リージョン・月額）
 
 | 項目 | 目安 |
 |---|---|
-| EC2 t4g.small + EBS 30GB | $18 |
+| ECS Fargate の `backend`（0.5 vCPU・1GB） | $18 |
+| ECS Fargate の `worker`・`redis`（0.25 vCPU・0.5GB を2つ） | $18 |
+| ECS Fargate の `encoder`（1 vCPU・2GB） | $36 |
+| 内部の ALB | $20 |
 | NAT インスタンス t4g.nano + EBS 4GB | $4 |
 | パブリック IPv4（1 個・NAT インスタンス） | $4 |
-| 内部の ALB（ECS Fargate への移行のため） | $20 |
 | RDS db.t4g.micro + 20GB | $20 |
 | S3（100GB） | $3 |
 | CloudFront | 無料枠（月 1TB）内なら $0 |
 | Route 53・SES・SSM・CloudWatch | $2〜5 |
-| **合計** | **約 $70〜75** |
+| **合計** | **約 $125〜130** |
 
 ※ 料金は目安。正確な金額は AWS Pricing Calculator で確認する。
 
@@ -181,7 +185,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 
 次のどれかに当てはまったら移行する。
 
-- EC2 1 台の CPU・メモリが常に逼迫している。特に HLS 変換
+- タスクの CPU・メモリが常に逼迫している。特に HLS 変換
 - ダウンタイムを許容できなくなった。有料プランのユーザーが増えたときなど
 - WebSocket の同時接続数が増えた
 
@@ -223,10 +227,10 @@ flowchart LR
 
 | 項目 | フェーズ 1 | フェーズ 2 |
 |---|---|---|
-| 実行環境 | EC2 1 台 | **ECS Fargate**（`api` / `ws` / `worker` の 3 サービス、オートスケール） |
-| 入口 | CloudFront → EC2 | CloudFront + **WAF** → **ALB**（パスで `api` / `ws` に振り分け） |
+| 実行環境 | ECS Fargate（`backend`・`worker`・`encoder`・`redis`） | **ECS Fargate**（`api` / `ws` / `worker` の 3 サービス、オートスケール） |
+| 入口 | CloudFront → 内部の ALB | CloudFront + **WAF** → **ALB**（パスで `api` / `ws` に振り分け） |
 | DB | RDS シングル AZ | RDS **Multi-AZ**（さらに伸びたら Aurora MySQL Serverless v2） |
-| Redis | EC2 上のコンテナ | **ElastiCache for Valkey** |
+| Redis | ECS のタスク | **ElastiCache for Valkey** |
 | 非同期処理 | `worker`・`encoder`・`notifier` が DB を定期的に読む | **SQS** と DLQ → `worker` |
 | 動画変換 | ffmpeg（`encoder` コンテナ） | **MediaConvert**（S3 へのアップロードをきっかけに実行、ABR 対応） |
 | 有料のメディア | 配信しないバケットと署名付き URL | CloudFront の **署名付き Cookie** |
@@ -321,7 +325,7 @@ flowchart LR
         media[8. media<br/>S3・CloudFront<br/>media.myus.media]
         frontend[9. frontend<br/>S3・CloudFront<br/>myus.media・www.myus.media]
         database[10. database<br/>RDS MySQL]
-        compute[11. compute<br/>EC2・CloudFront・VPC オリジン・IAM<br/>api.myus.media]
+        compute[11. compute<br/>ECS・ALB・CloudFront・VPC オリジン・IAM<br/>api.myus.media]
         dns[12. dns<br/>Route 53 のレコード<br/>フロント・api・media]
         mail[13. mail<br/>SES・DKIM・MAIL FROM・DMARC]
         monitoring[14. monitoring<br/>CloudWatch Alarms・SNS]
@@ -344,7 +348,7 @@ flowchart LR
     monitoring --> chatbot
 ```
 
-`ecr`・`cost`・`iam-role`・`audit`・`mail` はほかのスタックの outputs を読まない。`chatbot` は監視と費用の SNS を読むので、`common` にあるが最後に apply する。`iam-role` のデプロイ用のロールは、ECR のリポジトリ・EC2・フロントのバケットを名前の `myus-backend`・`myus-api-prod`・`myus-prod-frontend` で指している。
+`ecr`・`cost`・`iam-role`・`audit`・`mail` はほかのスタックの outputs を読まない。`chatbot` は監視と費用の SNS を読むので、`common` にあるが最後に apply する。`iam-role` のデプロイ用のロールは、ECR のリポジトリ・ECS のサービス・タスクのロール・フロントのバケットを名前の `myus-backend`・`myus-prod`・`myus-ecs-*-prod`・`myus-prod-frontend` で指している。
 
 ### リクエストの流れ
 
@@ -370,11 +374,13 @@ flowchart LR
                 NAT[NAT インスタンス<br/>myus-prod-nat・SG nat]
             end
             subgraph app[app サブネット・パブリック IP なし]
-                subgraph ec2[EC2 myus-api-prod・SG api]
-                    backend[backend<br/>uvicorn :80]
+                ALB[内部の ALB<br/>myus-api-prod・SG alb]
+                subgraph ecs[ECS Fargate myus-prod・SG task]
+                    backend[backend<br/>uvicorn :8000]
                     worker[worker<br/>決済のイベント]
                     encoder[encoder<br/>HLS・MP3 の変換]
                     redis[(redis)]
+                    notifier[notifier<br/>1日2回]
                 end
             end
             subgraph datastore[datastore サブネット・外への経路なし]
@@ -386,12 +392,13 @@ flowchart LR
     User -->|HTTPS| CF_FRONT -->|OAC| S3_FRONT
     User -->|HTTPS / WSS| CF_API
     Stripe -->|webhook| CF_API
-    CF_API -->|VPC オリジン・HTTP :80<br/>CloudFront のプレフィックスリストだけ許可| backend
+    CF_API -->|VPC オリジン・HTTP :80<br/>CloudFront のプレフィックスリストだけ許可| ALB -->|:8000| backend
     User -->|HTTPS| CF_MEDIA -->|OAC| S3
     backend --> redis
-    backend -->|:3306<br/>SG api からだけ許可| RDS
+    backend -->|:3306<br/>SG task からだけ許可| RDS
     worker --> RDS
     encoder --> RDS
+    notifier --> RDS
     backend -->|アップロード| S3
     backend -->|ハイレゾの保存・署名付き URL| S3_HIRES
     User -->|署名付き URL で取得| S3_HIRES
@@ -400,8 +407,8 @@ flowchart LR
     backend -->|漫画のページの保存・署名付き URL| S3_COMIC
     User -->|署名付き URL で取得| S3_COMIC
     encoder -->|元のファイルを取り出し・変換結果を置く| S3
-    ec2 -.デプロイのときに読む.-> SSM
-    ec2 -->|0.0.0.0/0| NAT --> Internet
+    ecs -.起動のときに読む.-> SSM
+    ecs -->|0.0.0.0/0| NAT --> Internet
 ```
 
 ### デプロイの流れ
@@ -413,8 +420,7 @@ sequenceDiagram
     participant GH as GitHub Actions
     participant AWS as AWS・Terraform の対象
     participant ECR as ECR<br/>myus-backend
-    participant EC2 as EC2<br/>/opt/myus
-    participant SSM as SSM Parameter Store
+    participant ECS as ECS<br/>myus-prod
     participant S3F as S3<br/>myus-prod-frontend
 
     Dev->>GH: PR を出す
@@ -424,12 +430,10 @@ sequenceDiagram
     Note over GH: BE が変わったら deploy.yml・github-actions-deploy
     GH->>GH: arm64 のイメージを作る
     GH->>ECR: コミットの SHA のタグで push
-    GH->>EC2: SSM Run Command で compose.yml・deploy.sh を送って実行
-    EC2->>SSM: /myus/prod/ を読む
-    EC2->>EC2: django.env を作る。FIXME が残っていたら止まる
-    EC2->>ECR: docker compose pull
-    EC2->>EC2: docker compose up -d
-    GH->>EC2: 終わるまで get-command-invocation で待つ
+    GH->>ECS: 新しいイメージでタスク定義を登録し直す
+    GH->>ECS: backend・worker・encoder のサービスを更新する
+    ECS->>ECR: 新しいタスクがイメージを取る
+    GH->>ECS: services-stable になるまで待つ
     Note over GH: FE が変わったら frontend.yml・github-actions-deploy
     GH->>GH: vite build
     GH->>S3F: assets/ と、それ以外を分けて sync
