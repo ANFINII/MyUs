@@ -7,6 +7,7 @@ from django.db.models.query import QuerySet
 from django.utils import timezone
 from myus.db.models.channel import Subscribe
 from myus.db.models.interaction import Like
+from myus.db.models.collection import WatchHistory
 from myus.db.models.metadata import MediaHashtag
 from myus.domain.hashtag.data import HashtagData
 from myus.domain.media.common import FilterOption, PageOption, SortOption, SortType
@@ -17,6 +18,10 @@ from ..common import like_count_expression, page_queryset
 
 RECOMMEND_DAYS = 200
 SUBSCRIBE_BOOST = 2.0
+PREFERENCE_DAYS = 30
+CATEGORY_BOOST = 1.5
+HASHTAG_BOOST = 1.5
+WATCHED_PENALTY = 0.5
 
 T = TypeVar("T", bound=Model)
 
@@ -72,7 +77,23 @@ def filter_queryset(qs: QuerySet[T], filter: FilterOption) -> QuerySet[T]:
     return filtered_qs
 
 
-def score_expression(media_type: MediaType, sort: SortOption, is_recommend: bool) -> CombinedExpression:
+def boost_expression(condition: Exists, boost: float) -> Case:
+    return Case(When(condition, then=Value(boost)), default=Value(1.0), output_field=FloatField())
+
+
+def preference_expression(model: type[Model], media_type: MediaType, user_id: int) -> CombinedExpression:
+    since = timezone.now() - timedelta(days=PREFERENCE_DAYS)
+    watched_ids = WatchHistory.objects.filter(user_id=user_id, media_type=media_type, watched_at__gte=since).values("object_id")
+    liked_ids = Like.objects.filter(user_id=user_id, object_type=media_type, created_at__gte=since).values("object_id")
+    interest_ids = model._default_manager.filter(Q(id__in=watched_ids) | Q(id__in=liked_ids))
+    interest_hashtag_ids = MediaHashtag.objects.filter(Q(object_id__in=watched_ids) | Q(object_id__in=liked_ids), media_type=media_type).values("hashtag_id")
+    is_category = Exists(interest_ids.filter(category_id=OuterRef("category_id")))
+    is_hashtag = Exists(MediaHashtag.objects.filter(media_type=media_type, object_id=OuterRef("pk"), hashtag_id__in=interest_hashtag_ids))
+    is_watched = Exists(WatchHistory.objects.filter(user_id=user_id, media_type=media_type, object_id=OuterRef("pk")))
+    return boost_expression(is_category, CATEGORY_BOOST) * boost_expression(is_hashtag, HASHTAG_BOOST) * boost_expression(is_watched, WATCHED_PENALTY)
+
+
+def score_expression(model: type[Model], media_type: MediaType, sort: SortOption, is_recommend: bool) -> CombinedExpression:
     like_count = like_count_expression(LikeObjectType(media_type.value))
     if is_recommend:
         days_since = DaysSince(F("created_at"), Now(), output_field=FloatField())
@@ -85,12 +106,12 @@ def score_expression(media_type: MediaType, sort: SortOption, is_recommend: bool
 
     is_subscribed = Exists(Subscribe.objects.filter(user_id=user_id, channel=OuterRef("channel"), is_active=True))
     multiplier = Case(When(is_subscribed, then=Value(SUBSCRIBE_BOOST)), default=Value(1.0), output_field=FloatField())
-    return base * multiplier
+    return base * multiplier * preference_expression(model, media_type, user_id)
 
 
 def sort_queryset(qs: QuerySet[T], sort: SortOption, is_recommend: bool = False) -> QuerySet[T]:
     if sort.sort_type == SortType.SCORE:
-        score = ExpressionWrapper(score_expression(MediaType(qs.model.__name__), sort, is_recommend), output_field=FloatField())
+        score = ExpressionWrapper(score_expression(qs.model, MediaType(qs.model.__name__), sort, is_recommend), output_field=FloatField())
         qs = cast(QuerySet[T], qs.annotate(score=score))
         key = "score"
     else:
