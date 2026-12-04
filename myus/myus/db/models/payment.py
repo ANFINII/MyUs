@@ -193,12 +193,12 @@ class PaymentLedgerEntry(models.Model):
 
 class Product(models.Model):
     """Product"""
-    id        = models.BigAutoField(primary_key=True)
-    ulid      = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
-    owner     = models.ForeignKey(User, on_delete=models.PROTECT, related_name="products", null=True, blank=True)
-    type      = models.CharField(max_length=20, choices=PRODUCT_TYPE_CHOICES)
-    name      = models.CharField(max_length=50, blank=True)
-    status    = models.CharField(max_length=20, choices=PRODUCT_STATUS_CHOICES, default=ProductStatus.ON_SALE)
+    id     = models.BigAutoField(primary_key=True)
+    ulid   = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    owner  = models.ForeignKey(User, on_delete=models.PROTECT, related_name="products", null=True, blank=True)
+    type   = models.CharField(max_length=20, choices=PRODUCT_TYPE_CHOICES)
+    name   = models.CharField(max_length=50, blank=True)
+    status = models.CharField(max_length=20, choices=PRODUCT_STATUS_CHOICES, default=ProductStatus.ON_SALE)
 
     def __str__(self):
         return f"{self.type}:{self.ulid}"
