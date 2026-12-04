@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { AnalyticsCard } from 'types/internal/analytics'
 import cx from 'utils/functions/cx'
 import Chart from 'components/parts/Chart'
+import IconCaret from 'components/parts/Icon/Caret'
+import Sparkline from 'components/parts/Sparkline'
 import style from '../Analytics.module.scss'
 
 interface Props {
@@ -31,7 +33,17 @@ export default function AnalyticsSummary(props: Props): React.JSX.Element {
           <button key={c.key} type="button" className={cx(style.card, c.key === card.key && style.active)} onClick={() => setCardKey(c.key)}>
             <span className={style.card_label}>{c.label}</span>
             <span className={style.card_total}>{c.total}</span>
-            {c.note && <span className={cx(style.card_note, c.isUp === true && style.up, c.isUp === false && style.down)}>{c.note}</span>}
+            <span className={style.card_foot}>
+              {c.isUp !== undefined ? (
+                <span className={style.chip} title={t('manage.analytics.rate', { rate: c.note })}>
+                  <IconCaret size="10" type={c.isUp ? 'up' : 'down'} />
+                  {c.note}
+                </span>
+              ) : (
+                <span className={style.card_note}>{c.note}</span>
+              )}
+              <Sparkline values={c.values} />
+            </span>
             {c.sub && <span className={style.card_note}>{c.sub}</span>}
           </button>
         ))}

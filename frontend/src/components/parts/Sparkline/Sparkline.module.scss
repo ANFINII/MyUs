@@ -1,0 +1,15 @@
+.sparkline {
+  flex-shrink: 0;
+  width: 96px;
+  height: 28px;
+  overflow: visible;
+
+  .line {
+    fill: none;
+    stroke: rgb(50, 110, 200);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+}
