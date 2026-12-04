@@ -662,6 +662,8 @@
       "compareTrend": "Views since publication",
       "compareNote": "Compares your latest 5 works, aligned by the day they were published.",
       "compareTable": "Views by day",
+      "weekday": "Average views by day of the week",
+      "weekdayBest": "{{day}} has the most",
       "days": "Day {{count}}",
       "afterDays": "After {{count}} days",
       "rank": "Rank",

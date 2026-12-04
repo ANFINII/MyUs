@@ -18,6 +18,7 @@ import AnalyticsSources from './Sources'
 import AnalyticsSubscriber from './Subscriber'
 import AnalyticsSummary from './Summary'
 import AnalyticsViewer from './Viewer'
+import AnalyticsWeekday from './Weekday'
 
 interface Props {
   params: AnalyticsIn
@@ -98,6 +99,8 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
         </div>
 
         <AnalyticsSubscriber series={data.series} period={params.period} countedFrom={data.countedFrom} />
+
+        <AnalyticsWeekday series={data.series} countedFrom={data.countedFrom} />
 
         <section className={style.section}>
           <div className={style.section_head}>

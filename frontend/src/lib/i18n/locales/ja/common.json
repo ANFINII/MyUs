@@ -652,6 +652,8 @@
       "compareTrend": "公開してからの閲覧数",
       "compareNote": "直近の5作品を、公開した日をそろえて比べます。",
       "compareTable": "日数ごとの数",
+      "weekday": "曜日ごとの平均閲覧数",
+      "weekdayBest": "{{day}}曜がいちばん多い",
       "days": "{{count}}日",
       "afterDays": "公開後 {{count}}日",
       "rank": "順位",

@@ -32,6 +32,10 @@
     background: rgb(240, 115, 50);
   }
 
+  .muted {
+    background: rgb(200, 205, 210);
+  }
+
   .body {
     position: relative;
     height: 200px;
@@ -98,5 +102,15 @@
     padding-left: 48px;
     font-size: 11px;
     color: rgb(130, 130, 130);
+
+    &.each {
+      justify-content: stretch;
+      gap: 4px;
+
+      span {
+        flex: 1;
+        text-align: center;
+      }
+    }
   }
 }
