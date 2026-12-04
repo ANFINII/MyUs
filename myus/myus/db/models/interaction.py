@@ -42,8 +42,8 @@ class Comment(models.Model):
 class CommentLike(models.Model):
     """CommentLike"""
     id         = models.BigAutoField(primary_key=True)
-    comment    = models.ForeignKey(Comment, on_delete=models.CASCADE, related_name="comment_likes")
     user       = models.ForeignKey(User, on_delete=models.CASCADE, related_name="comment_likes")
+    comment    = models.ForeignKey(Comment, on_delete=models.CASCADE, related_name="comment_likes")
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
