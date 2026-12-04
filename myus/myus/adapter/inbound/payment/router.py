@@ -26,29 +26,6 @@ class PaymentAPI:
     router = Router()
 
     @staticmethod
-    @router.get("/subscription", response={200: PaymentSubscriptionOut, 400: ErrorOut, 500: ErrorOut})
-    def get_subscription(request: HttpRequest):
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        subscription_ret = get_subscription(user_id)
-        if subscription_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        subscription = subscription_ret.ok_value
-        if subscription is None:
-            return 200, PaymentSubscriptionOut(is_canceled=False, is_past_due=False, period_ends_at=datetime.min.replace(tzinfo=timezone.utc))
-
-        is_canceled = subscription.canceled_at != datetime.min.replace(tzinfo=timezone.utc)
-        is_past_due = subscription.status == SubscriptionStatus.PAST_DUE
-        return 200, PaymentSubscriptionOut(is_canceled=is_canceled, is_past_due=is_past_due, period_ends_at=subscription.period_ends_at)
-
-    @staticmethod
     @router.get("/plan", response={200: list[PaymentPlanOut], 400: ErrorOut, 500: ErrorOut})
     def list_plan(request: HttpRequest):
         user_id_ret = auth_check(request)
@@ -101,6 +78,29 @@ class PaymentAPI:
                 return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.checkoutFailed")
 
     @staticmethod
+    @router.get("/subscription", response={200: PaymentSubscriptionOut, 400: ErrorOut, 500: ErrorOut})
+    def get_subscription(request: HttpRequest):
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        subscription_ret = get_subscription(user_id)
+        if subscription_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        subscription = subscription_ret.ok_value
+        if subscription is None:
+            return 200, PaymentSubscriptionOut(is_canceled=False, is_past_due=False, period_ends_at=datetime.min.replace(tzinfo=timezone.utc))
+
+        is_canceled = subscription.canceled_at != datetime.min.replace(tzinfo=timezone.utc)
+        is_past_due = subscription.status == SubscriptionStatus.PAST_DUE
+        return 200, PaymentSubscriptionOut(is_canceled=is_canceled, is_past_due=is_past_due, period_ends_at=subscription.period_ends_at)
+
+    @staticmethod
     @router.put("/subscription", response={200: None, 400: ErrorOut, 500: ErrorOut})
     def update_subscription(request: HttpRequest, input: PaymentSubscriptionIn):
         log.info("request", plan=input.plan)
@@ -133,36 +133,6 @@ class PaymentAPI:
             case PlanChangeFailedData(error=error, message=message):
                 log.error("plan change failed", error=error.value, message=message)
                 return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.planChangeFailed")
-
-    @staticmethod
-    @router.post("/method", response={200: PaymentMethodOut, 400: ErrorOut, 500: ErrorOut})
-    def create_method(request: HttpRequest, input: PaymentMethodIn):
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        session_ret = create_payment_method_session(user_id, input.locale)
-        if session_ret.is_err:
-            message = session_ret.err_value.message
-            match session_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(session_ret.err_value)
-
-        session = session_ret.ok_value
-        match session:
-            case PaymentMethodSessionCreatedData(redirect_url=redirect_url):
-                return 200, PaymentMethodOut(url=redirect_url)
-            case PaymentMethodSessionFailedData(error=error, message=message):
-                log.error("payment method session failed", error=error.value, message=message)
-                return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.paymentMethodFailed")
 
     @staticmethod
     @router.post("/subscription/cancel", response={200: PaymentCancelOut, 400: ErrorOut, 500: ErrorOut})
@@ -227,6 +197,36 @@ class PaymentAPI:
                 return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.cancelRevokeFailed")
 
     @staticmethod
+    @router.post("/method", response={200: PaymentMethodOut, 400: ErrorOut, 500: ErrorOut})
+    def create_method(request: HttpRequest, input: PaymentMethodIn):
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        session_ret = create_payment_method_session(user_id, input.locale)
+        if session_ret.is_err:
+            message = session_ret.err_value.message
+            match session_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(session_ret.err_value)
+
+        session = session_ret.ok_value
+        match session:
+            case PaymentMethodSessionCreatedData(redirect_url=redirect_url):
+                return 200, PaymentMethodOut(url=redirect_url)
+            case PaymentMethodSessionFailedData(error=error, message=message):
+                log.error("payment method session failed", error=error.value, message=message)
+                return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.paymentMethodFailed")
+
+    @staticmethod
     @router.post("/product/checkout", response={200: PaymentCheckoutOut, 400: ErrorOut, 500: ErrorOut})
     def create_product_checkout(request: HttpRequest, input: PaymentProductCheckoutIn):
         log.info("request", product_ulid=input.product_ulid, locale=input.locale.value)
@@ -286,66 +286,6 @@ class PaymentAPI:
         return 200, PaymentMembershipOut(price=price, is_closed=membership.is_closed, is_member=membership.is_member, is_canceled=membership.is_canceled, period_ends_at=membership.period_ends_at)
 
     @staticmethod
-    @router.post("/membership", response={200: None, 400: ErrorOut, 500: ErrorOut})
-    def save_membership(request: HttpRequest, input: PaymentMembershipIn):
-        log.info("request", channel_ulid=input.channel_ulid, price=input.price)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        save_ret = save_membership(user_id, input.channel_ulid, input.price)
-        if save_ret.is_err:
-            message = save_ret.err_value.message
-            match save_ret.err_value:
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case ForbiddenError():
-                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(save_ret.err_value)
-
-        return 200, None
-
-    @staticmethod
-    @router.delete("/membership", response={200: None, 400: ErrorOut, 500: ErrorOut})
-    def delete_membership(request: HttpRequest, input: PaymentMembershipChannelIn):
-        log.info("request", channel_ulid=input.channel_ulid)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        delete_ret = delete_membership(user_id, input.channel_ulid)
-        if delete_ret.is_err:
-            message = delete_ret.err_value.message
-            match delete_ret.err_value:
-                case ValidationError():
-                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case ForbiddenError():
-                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(delete_ret.err_value)
-
-        return 200, None
-
-    @staticmethod
     @router.post("/membership/checkout", response={200: PaymentCheckoutOut, 400: ErrorOut, 500: ErrorOut})
     def create_membership_checkout(request: HttpRequest, input: PaymentMembershipCheckoutIn):
         log.info("request", channel_ulid=input.channel_ulid, locale=input.locale.value)
@@ -380,6 +320,36 @@ class PaymentAPI:
                 return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.checkoutFailed")
 
     @staticmethod
+    @router.post("/membership", response={200: None, 400: ErrorOut, 500: ErrorOut})
+    def save_membership(request: HttpRequest, input: PaymentMembershipIn):
+        log.info("request", channel_ulid=input.channel_ulid, price=input.price)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        save_ret = save_membership(user_id, input.channel_ulid, input.price)
+        if save_ret.is_err:
+            message = save_ret.err_value.message
+            match save_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(save_ret.err_value)
+
+        return 200, None
+
+    @staticmethod
     @router.post("/membership/cancel", response={200: PaymentCancelOut, 400: ErrorOut, 500: ErrorOut})
     def create_membership_cancel(request: HttpRequest, input: PaymentMembershipChannelIn):
         log.info("request", channel_ulid=input.channel_ulid)
@@ -410,6 +380,36 @@ class PaymentAPI:
             case CancelFailedData(error=error, message=message):
                 log.error("cancel failed", error=error.value, message=message)
                 return 500, ErrorOut(type=ErrorType.INTERNAL, message="error.cancelFailed")
+
+    @staticmethod
+    @router.delete("/membership", response={200: None, 400: ErrorOut, 500: ErrorOut})
+    def delete_membership(request: HttpRequest, input: PaymentMembershipChannelIn):
+        log.info("request", channel_ulid=input.channel_ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        delete_ret = delete_membership(user_id, input.channel_ulid)
+        if delete_ret.is_err:
+            message = delete_ret.err_value.message
+            match delete_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(delete_ret.err_value)
+
+        return 200, None
 
     @staticmethod
     @router.get("/advertise/price", response={200: AdvertisePriceOut, 400: ErrorOut, 500: ErrorOut})

@@ -71,6 +71,37 @@ class MessageAPI:
         return 200, data
 
     @staticmethod
+    @router.get("/{message_ulid}", response={200: list[MessageOut], 400: ErrorOut, 500: ErrorOut})
+    def list_reply(request: HttpRequest, message_ulid: str):
+        log.info("request", message_ulid=message_ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        replies_ret = get_replies(user_id, message_ulid)
+        if replies_ret.is_err:
+            message = replies_ret.err_value.message
+            match replies_ret.err_value:
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(replies_ret.err_value)
+
+        replies = replies_ret.ok_value
+        data = convert_messages(replies)
+
+        return 200, data
+
+    @staticmethod
     @router.put("/{message_ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
     def update(request: HttpRequest, message_ulid: str, input: MessageUpdateIn):
         log.info("request", message_ulid=message_ulid, input=input)
@@ -131,37 +162,6 @@ class MessageAPI:
         broadcast_delete_message(chat_ulid, message_ulid)
 
         return 200, SuccessOut(message="OK")
-
-    @staticmethod
-    @router.get("/{message_ulid}", response={200: list[MessageOut], 400: ErrorOut, 500: ErrorOut})
-    def list_reply(request: HttpRequest, message_ulid: str):
-        log.info("request", message_ulid=message_ulid)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        replies_ret = get_replies(user_id, message_ulid)
-        if replies_ret.is_err:
-            message = replies_ret.err_value.message
-            match replies_ret.err_value:
-                case ForbiddenError():
-                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(replies_ret.err_value)
-
-        replies = replies_ret.ok_value
-        data = convert_messages(replies)
-
-        return 200, data
 
     @staticmethod
     @router.post("/{message_ulid}/reaction", response={200: MessageReactionOut, 400: ErrorOut, 500: ErrorOut})

@@ -96,24 +96,6 @@ class UserpageAPI:
         return 200, data
 
     @staticmethod
-    @router.post("/userpage/{ulid}/view", response={200: None, 400: ErrorOut, 500: ErrorOut})
-    def create_view(request: HttpRequest, ulid: str):
-        log.info("request", ulid=ulid)
-
-        ret = increment_userpage_view(ulid, get_client_ip(request))
-        if ret.is_err:
-            message = ret.err_value.message
-            match ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(ret.err_value)
-
-        return 200, None
-
-    @staticmethod
     @router.get("/userpage/{ulid}/media", response={200: UserpageMediaOut, 400: ErrorOut, 500: ErrorOut})
     def list_media(request: HttpRequest, ulid: str, input: Query[SearchIn]):
         log.info("request", ulid=ulid, input=input)
@@ -172,3 +154,21 @@ class UserpageAPI:
 
         advertises = advertises_ret.ok_value
         return 200, AdvertiseListOut(total=len(advertises), is_advertise=True, items=convert_advertises(advertises, {}))
+
+    @staticmethod
+    @router.post("/userpage/{ulid}/view", response={200: None, 400: ErrorOut, 500: ErrorOut})
+    def create_view(request: HttpRequest, ulid: str):
+        log.info("request", ulid=ulid)
+
+        ret = increment_userpage_view(ulid, get_client_ip(request))
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        return 200, None

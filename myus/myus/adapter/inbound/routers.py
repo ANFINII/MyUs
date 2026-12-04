@@ -29,16 +29,14 @@ api = NinjaAPI(title="MyUs API")
 
 api.add_router("/auth", AuthAPI().router, tags=["auth"])
 api.add_router("/user", UserAPI().router, tags=["user"])
-api.add_router("/user", UserpageAPI().router, tags=["user"])
-api.add_router("/channel", ChannelAPI().router, tags=["Channel"])
-api.add_router("/payment", PaymentAPI().router, tags=["Payment"])
-api.add_router("/advertise", AdvertiseAPI().router, tags=["Advertise"])
-api.add_router("/analytics", AnalyticsAPI().router, tags=["Analytics"])
 
 api.add_router("/setting/profile", SettingProfileAPI().router, tags=["Setting"])
 api.add_router("/setting/mypage", SettingMypageAPI().router, tags=["Setting"])
 api.add_router("/setting/custom", SettingCustomAPI().router, tags=["Setting"])
 api.add_router("/setting/notification", SettingNotificationAPI().router, tags=["Setting"])
+
+api.add_router("/channel", ChannelAPI().router, tags=["Channel"])
+api.add_router("/user", UserpageAPI().router, tags=["user"])
 
 api.add_router("/media/home", HomeAPI().router, tags=["Media Home"])
 api.add_router("/media/view", MediaViewAPI().router, tags=["Media View"])
@@ -54,10 +52,14 @@ api.add_router("/media/metadata/category", CategoryAPI().router, tags=["Media Me
 api.add_router("/media/metadata/hashtag", HashtagAPI().router, tags=["Media Metadata Hashtag"])
 api.add_router("/media/metadata/relation", RelationAPI().router, tags=["Media Metadata Relation"])
 
-api.add_router("/media/interaction/comment", CommentAPI().router, tags=["Media Interaction Comment"])
-api.add_router("/media/interaction/message", MessageAPI().router, tags=["Media Interaction Message"])
-
 api.add_router("/media/collection/series", SeriesAPI().router, tags=["Media Collection Series"])
 api.add_router("/media/collection/playlist", PlaylistAPI().router, tags=["Media Collection Playlist"])
 api.add_router("/media/collection/watch-later", WatchLaterAPI().router, tags=["Media Collection Watch Later"])
 api.add_router("/media/collection/watch-history", WatchHistoryAPI().router, tags=["Media Collection Watch History"])
+
+api.add_router("/media/interaction/comment", CommentAPI().router, tags=["Media Interaction Comment"])
+api.add_router("/media/interaction/message", MessageAPI().router, tags=["Media Interaction Message"])
+
+api.add_router("/advertise", AdvertiseAPI().router, tags=["Advertise"])
+api.add_router("/payment", PaymentAPI().router, tags=["Payment"])
+api.add_router("/analytics", AnalyticsAPI().router, tags=["Analytics"])
