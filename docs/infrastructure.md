@@ -1,5 +1,7 @@
 # MyUs インフラ構成（AWS）
 
+何をどの値で作っているかの一覧は [aws.md](aws.md) にある。
+
 - Terraform は `infra/aws/` にある
 - 残りの作業は [roadmap.md](roadmap.md) の「インフラ」にある
 - 図にしたものは [aws-architecture.html](aws-architecture.html) にある。同じ中身を claude.ai のアーティファクト https://claude.ai/artifact/YPksTsPwxBfxxto7enMKoE として公開している
@@ -290,12 +292,12 @@ infra/
 | 項目 | 対応 |
 |---|---|
 | AWS アカウントの作成・ルートユーザーの MFA・請求設定 | 最初に一度だけ手作業で行う |
-| AWS の組織・SCP・Identity Center | 管理用のアカウントで手作業で行う。SCP の `RegionFloor` に `ap-northeast-1` を、`UsEast1Partitional` に `cloudwatch:*`・`sns:*` を手で足してある。東京で急に権限のエラーが出たら、まずここが戻されていないかを見る |
+| AWS の組織・SCP・Identity Center | 管理用のアカウントで手作業で行う。SCP の `RegionFloor` に `ap-northeast-1`・`chatbot:*`・`iam:PassRole` を、`UsEast1Partitional` に `cloudwatch:*`・`sns:*` を手で足してある。Chatbot の API は us-east-2 で動くため。東京で急に権限のエラーが出たら、まずここが戻されていないかを見る |
 | state 用の S3 バケット（`terraform-myus-prod`） | 手作業で作り、バージョニングを有効にする |
 | 環境変数の値 | 入れ物（`prod/common/parameters` の `/myus/prod/<名前>`）だけを Terraform で `FIXME` の値で作り、本当の値は `aws ssm put-parameter --profile myus-prod --type SecureString --overwrite --name /myus/prod/<名前> --value '...'` で入れ、デプロイし直す。Git にも state にも残らない（`value_wo`）。DB のパスワードは `prod/products/myus/database` が作って `/myus/prod/MYSQL_PASSWORD` に入れる。DB の接続先・メディアのバケットなど Terraform で決まる値は `prod/products/myus/compute` が `/myus/prod/` に入れる |
 | SES の SMTP 用の IAM ユーザー | `ses-smtp-myus-prod` を手作業で作り、`myus.media` から送ることだけを許す。認証情報を SSM の `EMAIL_HOST_USER`・`EMAIL_HOST_PASSWORD` に入れる |
 | SES の本番利用申請・サービスクォータの引き上げ | AWS に申請する |
-| Slack のワークスペースの認可 | AWS のコンソールの Amazon Q Developer in chat applications で、Slack のワークスペースを一度だけ認可する。チャンネルとのつなぎ方は `prod/common/chatbot` で管理する |
+| Slack のワークスペースの認可 | AWS のコンソールの Amazon Q Developer in chat applications で、Slack のワークスペースを一度だけ認可する。通知を受けるチャンネルには、Slack で `/invite @Amazon Q` を送ってアプリを入れる。チャンネルとのつなぎ方は `prod/common/chatbot` で管理する |
 | ドメインの購入 | `myus.media` を Route 53 Domains で取った。自動更新・移管ロック・WHOIS の代理公開を有効にしてある（DNS レコードはコードで管理する） |
 | DB・S3 のデータ | バックアップで守る（RDS の自動バックアップと AWS Backup、S3 のバージョニング） |
 
