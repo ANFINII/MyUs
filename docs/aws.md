@@ -6,7 +6,7 @@
 
 | 項目 | 値 |
 |---|---|
-| アカウント | 本番 `996601532051`。管理用 `386997838557` が Organizations と SCP を持つ |
+| アカウント | 本番と管理用の2つ。管理用が Organizations と SCP を持つ |
 | リージョン | 東京 `ap-northeast-1`。CloudFront の証明書・アラーム・費用だけ `us-east-1` |
 | ドメイン | `myus.media` |
 | 名前の頭 | `myus-prod` |
@@ -175,7 +175,7 @@
 
 | 項目 | どこで | 中身 |
 |---|---|---|
-| Organizations・SCP | 管理用のアカウント | SCP `p-0z0siykq` が使えるリージョンを絞る。`RegionFloor` に `ap-northeast-1`・`chatbot:*`・`iam:PassRole` を足してある |
+| Organizations・SCP | 管理用のアカウント | SCP が使えるリージョンを絞る。`RegionFloor` に `ap-northeast-1`・`chatbot:*`・`iam:PassRole` を足してある |
 | state のバケット | 本番 | `terraform-myus-prod`。版を残す |
 | 秘密の値 | 本番の SSM | Stripe の鍵・SECRET_KEY など。CLI で入れる |
 | SES の SMTP のユーザー | 本番の IAM | `ses-smtp-myus-prod`。`myus.media` から送ることだけ許す |
