@@ -70,37 +70,3 @@ class AnalyticsViewer(models.Model):
         verbose_name_plural = "10 AnalyticsViewer"
         constraints = [models.UniqueConstraint(fields=["analytics", "user", "viewed_on"], name="uq_analytics_viewer_analytics_user_viewed_on")]
         indexes = [models.Index(fields=["analytics", "viewed_on"], name="ix_analytics_viewer_viewed")]
-
-
-class AccessLog(models.Model):
-    """AccessLog"""
-    id         = models.BigAutoField(primary_key=True)
-    type       = models.CharField(max_length=10)
-    type_id    = models.BigIntegerField()
-    ip_address = models.GenericIPAddressField()
-    updated_at = models.DateTimeField(auto_now=True)
-
-    def __str__(self):
-        return str(self.ip_address)
-
-    class Meta:
-        db_table = "access_log"
-        verbose_name_plural = "10 Access Log"
-        indexes = [models.Index(fields=["type", "type_id", "ip_address"], name="ix_access_log_type_ip_address")]
-
-
-class ViewLog(models.Model):
-    """ViewLog"""
-    id         = models.BigAutoField(primary_key=True)
-    category   = models.ForeignKey(Category, on_delete=models.SET_NULL, blank=True, null=True)
-    media_type = models.CharField(max_length=10)
-    region     = models.CharField(max_length=10, blank=True, null=True)
-    created_at = models.DateTimeField()
-
-    def __str__(self):
-        return str(self.media_type)
-
-    class Meta:
-        db_table = "view_log"
-        verbose_name_plural = "10 View Log"
-        indexes = [models.Index(fields=["created_at"], name="ix_view_log_created")]

@@ -1,6 +1,6 @@
 from django.db.models import Q
 from django.db.models.query import QuerySet
-from myus.db.models.analytics import ViewLog
+from myus.db.models.log import ViewLog
 from myus.domain.view_log.data import ViewLogData
 from myus.domain.view_log.interface import FilterOption, ViewLogInterface, PageOption, SortOption
 from myus.utils.common.result import FatalError, Result
