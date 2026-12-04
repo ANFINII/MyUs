@@ -40,11 +40,11 @@ resource "aws_ecs_service" "redis" {
 resource "aws_ecs_service" "app" {
   for_each = local.services
 
-  name                   = each.key
-  cluster                = aws_ecs_cluster.main.id
-  task_definition        = aws_ecs_task_definition.app[each.key].arn
-  desired_count          = each.value.desired_count
-  launch_type            = "FARGATE"
+  name            = each.key
+  cluster         = aws_ecs_cluster.main.id
+  task_definition = aws_ecs_task_definition.app[each.key].arn
+  desired_count   = each.value.desired_count
+  launch_type     = "FARGATE"
 
   network_configuration {
     subnets          = values(local.vpc.app_subnet_ids)
