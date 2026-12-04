@@ -4,10 +4,9 @@ from django.utils import timezone
 from myus.domain.media.chat.interface import ChatInterface
 from myus.domain.media.chat.validation import is_chat_ended
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
-from myus.domain.message.data import MessageData
+from myus.domain.message.data import MessageData, MessagePollData, MessagePollOptionData
 from myus.domain.message.interface import FilterOption, MessageInterface, PageOption, SortOption
-from myus.domain.message.poll.interface import MessagePollInterface
-from myus.domain.message.poll.validation import is_poll_closed, validate_ends_at
+from myus.domain.message.validation import is_poll_closed, validate_ends_at
 from myus.domain.message.reaction.data import MessageReactionData
 from myus.domain.message.reaction.interface import FilterOption as ReactionFilterOption, MessageReactionInterface, PageOption as ReactionPageOption, SortOption as ReactionSortOption
 from myus.injectors.container import injector
@@ -16,7 +15,7 @@ from myus.utils.common.result import AccessError, FatalError, ForbiddenError, No
 from myus.utils.enum.message import ReactionEmoji
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.functions.transaction import atomic_result
-from .convert import create_mention_notification_data, get_message_data, save_new_message_data, save_message_data, delete_message_data, get_reaction_map_data, get_poll_data, get_poll_map_data, save_poll_votes_data
+from .convert import create_mention_notification_data, get_message_data, save_message_data, delete_message_data, get_reaction_map_data, get_poll_map_data, save_poll_votes_data
 from .dto import MessageDTO, MessageLinkDTO, MessagePollCreateDTO, MessagePollUpdateDTO, MessageReactionDTO, MessageReactionToggleDTO
 from ....notification.convert import create_notification_data
 from ....payment.membership.convert import get_chat_joinable_data
@@ -73,7 +72,7 @@ def get_replies(user_id: int, message_ulid: str) -> Result[list[MessageDTO], Acc
         return Result.err(reaction_map_ret.err_value)
 
     reaction_map = reaction_map_ret.ok_value
-    poll_map_ret = get_poll_map_data([m.id for m in objs], user_id)
+    poll_map_ret = get_poll_map_data(objs, user_id)
     if poll_map_ret.is_err:
         return Result.err(poll_map_ret.err_value)
 
@@ -209,9 +208,17 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str, po
         reply_count=0,
         created_at=datetime.min,
         updated_at=datetime.min,
+        poll=MessagePollData(
+            id=0,
+            vote_limit=poll.vote_limit,
+            is_closed=False,
+            ends_at=poll.ends_at,
+            created_at=datetime.min,
+            options=[MessagePollOptionData(id=0, ulid="", text=t.strip(), sequence=i) for i, t in enumerate(poll.options)],
+        ) if poll is not None else None,
     )
 
-    new_ids_ret = atomic_result(lambda: save_new_message_data(new_message, poll))
+    new_ids_ret = repo.bulk_save([new_message])
     if new_ids_ret.is_err:
         return Result.err(new_ids_ret.err_value)
 
@@ -241,7 +248,7 @@ def create_message(user_id: int, chat_ulid: str, text: str, parent_ulid: str, po
     if mention_ret.is_err:
         log.error("create failed", error=mention_ret.err_value.message, object_type=NotificationObjectType.MESSAGE.value, object_id=obj.id)
 
-    poll_map_ret = get_poll_map_data([obj.id], user_id)
+    poll_map_ret = get_poll_map_data([obj], user_id)
     if poll_map_ret.is_err:
         return Result.err(poll_map_ret.err_value)
 
@@ -439,11 +446,7 @@ def vote_message_poll(user_id: int, message_ulid: str, option_ulids: list[str]) 
         log.warning("not joinable", message_ulid=message_ulid, user_id=user_id)
         return Result.err(ForbiddenError("error.chatNotPurchased"))
 
-    poll_ret = get_poll_data(obj.id)
-    if poll_ret.is_err:
-        return Result.err(poll_ret.err_value)
-
-    poll = poll_ret.ok_value
+    poll = obj.poll
     if poll is None:
         return Result.err(NotFoundError("error.messageNotFound"))
 
@@ -465,7 +468,7 @@ def vote_message_poll(user_id: int, message_ulid: str, option_ulids: list[str]) 
         return Result.err(author_ret.err_value)
 
     author = author_ret.ok_value
-    poll_map_ret = get_poll_map_data([obj.id], user_id)
+    poll_map_ret = get_poll_map_data([obj], user_id)
     if poll_map_ret.is_err:
         return Result.err(poll_map_ret.err_value)
 
@@ -498,20 +501,20 @@ def close_message_poll(user_id: int, message_ulid: str) -> Result[MessagePollUpd
         log.error("not found", chat_id=obj.chat_id)
         return Result.err(NotFoundError("error.messageNotFound"))
 
-    poll_ret = get_poll_data(obj.id)
-    if poll_ret.is_err:
-        return Result.err(poll_ret.err_value)
-
-    poll = poll_ret.ok_value
+    poll = obj.poll
     if poll is None:
         return Result.err(NotFoundError("error.messageNotFound"))
 
-    repo = injector.get(MessagePollInterface)
-    save_ret = repo.bulk_save([replace(poll, is_closed=True)])
+    if is_poll_closed(poll, timezone.now()):
+        return Result.err(ForbiddenError("error.pollClosed"))
+
+    closed_message = replace(obj, poll=replace(poll, is_closed=True))
+    repo = injector.get(MessageInterface)
+    save_ret = repo.bulk_save([closed_message])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
-    poll_map_ret = get_poll_map_data([obj.id], user_id)
+    poll_map_ret = get_poll_map_data([closed_message], user_id)
     if poll_map_ret.is_err:
         return Result.err(poll_map_ret.err_value)
 

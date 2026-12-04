@@ -1,11 +1,9 @@
 from datetime import datetime
 from django.utils import timezone
 from myus.domain.media.chat.data import ChatData
-from myus.domain.message.data import MessageData
+from myus.domain.message.data import MessageData, MessagePollData
 from myus.domain.message.interface import FilterOption, MessageInterface, PageOption, SortOption
-from myus.domain.message.poll.data import MessagePollData, MessagePollOptionData
-from myus.domain.message.poll.interface import FilterOption as PollFilterOption, MessagePollInterface, PageOption as PollPageOption, SortOption as PollSortOption
-from myus.domain.message.poll.validation import is_poll_closed
+from myus.domain.message.validation import is_poll_closed
 from myus.domain.message.poll.vote.data import MessagePollVoteData
 from myus.domain.message.poll.vote.interface import FilterOption as VoteFilterOption, MessagePollVoteInterface, PageOption as VotePageOption, SortOption as VoteSortOption
 from myus.domain.message.reaction.interface import FilterOption as ReactionFilterOption, MessageReactionInterface, PageOption as ReactionPageOption, SortOption as ReactionSortOption
@@ -16,7 +14,7 @@ from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.message import ReactionEmoji
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.functions.common import get_mention_ulids
-from .dto import MessageDTO, MessagePollCreateDTO, MessagePollDTO, MessagePollOptionDTO, MessageReactionDTO
+from .dto import MessageDTO, MessagePollDTO, MessagePollOptionDTO, MessageReactionDTO
 from ....notification.convert import create_notification_data, delete_notification_data
 from ....user.convert import get_author_map_data
 
@@ -39,33 +37,6 @@ def get_message_data(message_ulid: str) -> Result[MessageData | None, FatalError
 
     objs = objs_ret.ok_value
     return Result.ok(objs[0])
-
-
-@Result.shield_exception()
-def save_new_message_data(data: MessageData, poll: MessagePollCreateDTO | None) -> Result[list[int], FatalError]:
-    repo = injector.get(MessageInterface)
-    new_ids_ret = repo.bulk_save([data])
-    if new_ids_ret.is_err:
-        return Result.err(new_ids_ret.err_value)
-
-    new_ids = new_ids_ret.ok_value
-    if poll is None:
-        return Result.ok(new_ids)
-
-    poll_repo = injector.get(MessagePollInterface)
-    poll_ret = poll_repo.bulk_save([MessagePollData(
-        id=0,
-        message_id=new_ids[0],
-        vote_limit=poll.vote_limit,
-        is_closed=False,
-        ends_at=poll.ends_at,
-        created_at=datetime.min,
-        options=[MessagePollOptionData(id=0, ulid="", text=t.strip(), sequence=i) for i, t in enumerate(poll.options)],
-    )])
-    if poll_ret.is_err:
-        return Result.err(poll_ret.err_value)
-
-    return Result.ok(new_ids)
 
 
 @Result.shield_exception()
@@ -167,42 +138,13 @@ def get_reaction_map_data(message_ids: list[int], user_id: int | None) -> Result
 
 
 @Result.shield_exception()
-def get_poll_data(message_id: int) -> Result[MessagePollData | None, FatalError]:
-    repo = injector.get(MessagePollInterface)
-    ids_ret = repo.get_ids(PollFilterOption(message_ids=[message_id]), PollSortOption(), PollPageOption())
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    ids = ids_ret.ok_value
-    polls_ret = repo.bulk_get(ids)
-    if polls_ret.is_err:
-        return Result.err(polls_ret.err_value)
-
-    polls = polls_ret.ok_value
-    return Result.ok(polls[0] if len(polls) > 0 else None)
-
-
-@Result.shield_exception()
-def get_poll_map_data(message_ids: list[int], user_id: int | None) -> Result[dict[int, MessagePollDTO], FatalError]:
-    if len(message_ids) == 0:
+def get_poll_map_data(objs: list[MessageData], user_id: int | None) -> Result[dict[int, MessagePollDTO], FatalError]:
+    polls = {m.id: m.poll for m in objs if m.poll is not None}
+    if len(polls) == 0:
         return Result.ok({})
 
-    repo = injector.get(MessagePollInterface)
-    ids_ret = repo.get_ids(PollFilterOption(message_ids=message_ids), PollSortOption(), PollPageOption())
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
-
-    ids = ids_ret.ok_value
-    if len(ids) == 0:
-        return Result.ok({})
-
-    polls_ret = repo.bulk_get(ids)
-    if polls_ret.is_err:
-        return Result.err(polls_ret.err_value)
-
-    polls = polls_ret.ok_value
     vote_repo = injector.get(MessagePollVoteInterface)
-    vote_ids_ret = vote_repo.get_ids(VoteFilterOption(option_ids=[o.id for p in polls for o in p.options]), VoteSortOption(), VotePageOption())
+    vote_ids_ret = vote_repo.get_ids(VoteFilterOption(option_ids=[o.id for p in polls.values() for o in p.options]), VoteSortOption(), VotePageOption())
     if vote_ids_ret.is_err:
         return Result.err(vote_ids_ret.err_value)
 
@@ -212,7 +154,7 @@ def get_poll_map_data(message_ids: list[int], user_id: int | None) -> Result[dic
         return Result.err(votes_ret.err_value)
 
     votes = votes_ret.ok_value
-    return Result.ok({p.message_id: convert_poll(p, votes, user_id) for p in polls})
+    return Result.ok({message_id: convert_poll(p, votes, user_id) for message_id, p in polls.items()})
 
 
 @Result.shield_exception()
@@ -286,7 +228,7 @@ def get_messages_data(chat_id: int, user_id: int | None) -> Result[list[MessageD
         return Result.err(reaction_map_ret.err_value)
 
     reaction_map = reaction_map_ret.ok_value
-    poll_map_ret = get_poll_map_data([m.id for m in objs], user_id)
+    poll_map_ret = get_poll_map_data(objs, user_id)
     if poll_map_ret.is_err:
         return Result.err(poll_map_ret.err_value)
 
