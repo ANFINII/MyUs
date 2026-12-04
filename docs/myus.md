@@ -405,6 +405,7 @@
 - アナリティクスの土台。分析する対象 `object_type`・`object_id` ごとに1行で、`AnalyticsDaily` などの記録がここにつながる
 - 対象は6つのメディアとチャンネルとユーザー。投稿者 `owner`・チャンネル `channel`・カテゴリー `category`・公開日時 `published_at`・消えた日時 `deleted_at` を持つ。ユーザーの対象は `channel`・`category` が空で、チャンネルの対象は `category` が空。公開日時は、メディアは公開日時、チャンネルは作成日時、ユーザーは登録日時
 - 行は、その対象に初めて数を足すときに作る
+- `AnalyticsDaily` は `Analytics` の集約に入れる。`domain/analytics/` の `AnalyticsInterface` の1つで、`Analytics` の読み書きと、日ごとの数の足し方・合計の読み方をまとめる。日ごとの数は行が多いので、`AnalyticsData` の中には持たせず、`save_daily`・`sum_daily_by_day` などで扱う
 - `channel`・`category`・`published_at` は、メディアを保存したとき `save_analytics_data` で合わせる。メディアを消したとき `delete_analytics_data` が `deleted_at` に消した日時を入れ、行と数は残す
 - 投稿者 `owner` は、作品を消しても投稿者の合計から抜けないように行に持つ
 
