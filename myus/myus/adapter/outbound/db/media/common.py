@@ -6,6 +6,7 @@ from django.db.models.functions import Now
 from django.db.models.query import QuerySet
 from django.utils import timezone
 from myus.db.models.channel import Subscribe
+from myus.domain.hashtag.data import HashtagData
 from myus.domain.media.common import FilterOption, PageOption, SortOption, SortType
 from ..common import page_queryset
 
@@ -98,3 +99,12 @@ def get_ids_queryset(qs: QuerySet[T], filter: FilterOption, sort: SortOption, pa
     qs = filter_queryset(qs, filter)
     qs = sort_queryset(qs, sort, filter.is_recommend)
     return page_queryset(qs, page)
+
+
+def save_hashtags(model_class: type[Model], fk_name: str, media_hashtags: list[tuple[int, list[HashtagData]]]) -> None:
+    model_class._default_manager.filter(**{f"{fk_name}__in": [media_id for media_id, _ in media_hashtags]}).delete()
+    model_class._default_manager.bulk_create([
+        model_class(**{fk_name: media_id}, hashtag_id=hashtag.id, sequence=seq)
+        for media_id, hashtags in media_hashtags
+        for seq, hashtag in enumerate(hashtags)
+    ])

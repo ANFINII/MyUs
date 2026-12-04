@@ -2,13 +2,14 @@ from django.db import transaction
 from django.db.models import Count, Prefetch, F
 from django.db.models.query import QuerySet
 from myus.db.models.media import Comic, ComicPage
+from myus.db.models.metadata import ComicHashtag
 from myus.domain.media.comic.data import ComicData
 from myus.domain.media.comic.interface import ComicInterface
 from myus.domain.media.comic.validation import validate
 from myus.domain.media.common import FilterOption, PageOption, SortOption
 from myus.utils.common.result import FatalError, Result
 from ._convert import convert_data, marshal_data
-from ..common import filter_queryset, get_ids_queryset
+from ..common import filter_queryset, get_ids_queryset, save_hashtags
 from ...common import get_save_new_ids, sort_ids
 
 
@@ -17,8 +18,9 @@ COMIC_FIELDS = ["channel_id", "category_id", "title", "content", "image", "free_
 
 class ComicRepository(ComicInterface):
     def queryset(self) -> QuerySet[Comic]:
+        hashtags_prefetch = Prefetch("comic_hashtags", queryset=ComicHashtag.objects.select_related("hashtag"))
         pages_prefetch = Prefetch("comic", queryset=ComicPage.objects.order_by("sequence"))
-        return Comic.objects.select_related("channel", "channel__owner", "category").prefetch_related("hashtag", pages_prefetch).annotate(like_count=Count("like"))
+        return Comic.objects.select_related("channel", "channel__owner", "category").prefetch_related(hashtags_prefetch, pages_prefetch).annotate(like_count=Count("like"))
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
@@ -47,6 +49,7 @@ class ComicRepository(ComicInterface):
 
         with transaction.atomic():
             new_ids = get_save_new_ids(models, COMIC_FIELDS)
+            save_hashtags(ComicHashtag, "comic_id", [(model.pk, obj.hashtags) for obj, model in zip(objs, models)])
             new_id_set = set(new_ids)
             ComicPage.objects.bulk_create([
                 ComicPage(comic_id=model.id, image=page_path, sequence=seq)

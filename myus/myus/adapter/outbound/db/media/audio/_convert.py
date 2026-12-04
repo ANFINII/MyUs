@@ -49,7 +49,7 @@ def convert_data(obj: Audio) -> AudioData:
             jp_name=obj.category.jp_name,
             en_name=obj.category.en_name,
         ),
-        hashtags=[HashtagData(id=t.id, ulid=t.ulid, name=t.name) for t in obj.hashtag.all()],
+        hashtags=[HashtagData(id=h.hashtag.id, ulid=h.hashtag.ulid, name=h.hashtag.name) for h in obj.audio_hashtags.all()],
         hires=hires_data(obj.hires) if hasattr(obj, "hires") else None,
     )
 

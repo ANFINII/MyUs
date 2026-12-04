@@ -1,13 +1,15 @@
-from django.db.models import Count, F
+from django.db import transaction
+from django.db.models import Count, Prefetch, F
 from django.db.models.query import QuerySet
 from myus.db.models.media import Blog
+from myus.db.models.metadata import BlogHashtag
 from myus.domain.media.blog.data import BlogData
 from myus.domain.media.blog.interface import BlogInterface
 from myus.domain.media.blog.validation import validate
 from myus.domain.media.common import FilterOption, PageOption, SortOption
 from myus.utils.common.result import FatalError, Result
 from ._convert import convert_data, marshal_data
-from ..common import filter_queryset, get_ids_queryset
+from ..common import filter_queryset, get_ids_queryset, save_hashtags
 from ...common import get_save_new_ids, sort_ids
 
 
@@ -16,7 +18,8 @@ BLOG_FIELDS = ["channel_id", "category_id", "title", "content", "richtext", "pai
 
 class BlogRepository(BlogInterface):
     def queryset(self) -> QuerySet[Blog]:
-        return Blog.objects.select_related("channel", "channel__owner", "category").prefetch_related("hashtag").annotate(like_count=Count("like"))
+        hashtags_prefetch = Prefetch("blog_hashtags", queryset=BlogHashtag.objects.select_related("hashtag"))
+        return Blog.objects.select_related("channel", "channel__owner", "category").prefetch_related(hashtags_prefetch).annotate(like_count=Count("like"))
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
@@ -42,7 +45,9 @@ class BlogRepository(BlogInterface):
             return Result.err(FatalError(f"Invalid Data: {errors}"))
 
         models = [marshal_data(o) for o in objs]
-        new_ids = get_save_new_ids(models, BLOG_FIELDS)
+        with transaction.atomic():
+            new_ids = get_save_new_ids(models, BLOG_FIELDS)
+            save_hashtags(BlogHashtag, "blog_id", [(model.pk, obj.hashtags) for obj, model in zip(objs, models)])
 
         return Result.ok(new_ids)
 

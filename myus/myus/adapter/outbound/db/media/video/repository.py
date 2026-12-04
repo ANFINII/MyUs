@@ -1,6 +1,8 @@
-from django.db.models import Count, F
+from django.db import transaction
+from django.db.models import Count, Prefetch, F
 from django.db.models.query import QuerySet
 from myus.db.models.media import Video
+from myus.db.models.metadata import VideoHashtag
 from myus.domain.media.common import FilterOption, PageOption, SortOption
 from myus.domain.media.video.data import VideoData
 from myus.domain.media.video.interface import VideoInterface
@@ -8,7 +10,7 @@ from myus.domain.media.video.validation import validate
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.media import EncodeStatus
 from ._convert import convert_data, marshal_data
-from ..common import filter_queryset, get_ids_queryset
+from ..common import filter_queryset, get_ids_queryset, save_hashtags
 from ...common import get_save_new_ids, sort_ids
 
 
@@ -17,7 +19,8 @@ VIDEO_FIELDS = ["channel_id", "category_id", "title", "content", "image", "video
 
 class VideoRepository(VideoInterface):
     def queryset(self) -> QuerySet[Video]:
-        return Video.objects.select_related("channel", "channel__owner", "category").prefetch_related("hashtag").annotate(like_count=Count("like"))
+        hashtags_prefetch = Prefetch("video_hashtags", queryset=VideoHashtag.objects.select_related("hashtag"))
+        return Video.objects.select_related("channel", "channel__owner", "category").prefetch_related(hashtags_prefetch).annotate(like_count=Count("like"))
 
     def filter_video_queryset(self, filter: FilterOption) -> QuerySet[Video]:
         qs = Video.objects.all()
@@ -51,7 +54,9 @@ class VideoRepository(VideoInterface):
             return Result.err(FatalError(f"Invalid Data: {errors}"))
 
         models = [marshal_data(o) for o in objs]
-        new_ids = get_save_new_ids(models, VIDEO_FIELDS)
+        with transaction.atomic():
+            new_ids = get_save_new_ids(models, VIDEO_FIELDS)
+            save_hashtags(VideoHashtag, "video_id", [(model.pk, obj.hashtags) for obj, model in zip(objs, models)])
 
         return Result.ok(new_ids)
 

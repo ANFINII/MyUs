@@ -1,6 +1,6 @@
 from myus.utils.common.result import Result, ValidationError
 from .data import AudioData, HiresData
-from ..common import MEDIA_TITLE_MAX
+from ..common import MEDIA_HASHTAG_MAX, MEDIA_TITLE_MAX
 
 
 HIRES_BIT_DEPTH = 24
@@ -12,6 +12,9 @@ HIRES_LONG_SECONDS = 3600
 def validate(obj: AudioData) -> Result[None, ValidationError]:
     if len(obj.title) > MEDIA_TITLE_MAX:
         return Result.err(ValidationError("error.titleLength"))
+
+    if len(obj.hashtags) > MEDIA_HASHTAG_MAX:
+        return Result.err(ValidationError("error.hashtagLimit"))
 
     if len(obj.audio) == 0:
         return Result.err(ValidationError("error.audioRequired"))

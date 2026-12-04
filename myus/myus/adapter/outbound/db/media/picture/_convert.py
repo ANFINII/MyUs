@@ -46,7 +46,7 @@ def convert_data(obj: Picture) -> PictureData:
             en_name=obj.category.en_name,
         ),
         images=[image_data(i) for i in obj.images.all()],
-        hashtags=[HashtagData(id=t.id, ulid=t.ulid, name=t.name) for t in obj.hashtag.all()],
+        hashtags=[HashtagData(id=h.hashtag.id, ulid=h.hashtag.ulid, name=h.hashtag.name) for h in obj.picture_hashtags.all()],
     )
 
 
