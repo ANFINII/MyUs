@@ -6,6 +6,7 @@ from .channel.router import ChannelAPI
 from .media.collection.playlist.router import PlaylistAPI
 from .media.collection.series.router import SeriesAPI
 from .media.collection.watch_later.router import WatchLaterAPI
+from .media.collection.watch_history.router import WatchHistoryAPI
 from .media.interaction.comment.router import CommentAPI
 from .media.interaction.message.router import MessageAPI
 from .media.main.audio.router import AudioAPI
@@ -59,3 +60,4 @@ api.add_router("/media/interaction/message", MessageAPI().router, tags=["Media I
 api.add_router("/media/collection/series", SeriesAPI().router, tags=["Media Collection Series"])
 api.add_router("/media/collection/playlist", PlaylistAPI().router, tags=["Media Collection Playlist"])
 api.add_router("/media/collection/watch-later", WatchLaterAPI().router, tags=["Media Collection Watch Later"])
+api.add_router("/media/collection/watch-history", WatchHistoryAPI().router, tags=["Media Collection Watch History"])

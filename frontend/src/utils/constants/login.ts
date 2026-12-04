@@ -1,6 +1,7 @@
 export const loginPages = [
   { path: '/menu/channel', title: 'Channel' },
   { path: '/menu/watch-later', title: 'Watch Later' },
+  { path: '/menu/watch-history', title: 'Watch History' },
   { path: '/menu/followee', title: 'Followee' },
   { path: '/menu/follower', title: 'Follower' },
   { path: '/manage/channel/create', titleKey: 'setting.channelCreate.title' },

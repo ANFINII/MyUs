@@ -144,6 +144,7 @@ export const apiPlaylistAudios = (ulid: string) => base + `/media/collection/pla
 export const apiPlaylistAudio = (ulid: string, audioUlid: string) => base + `/media/collection/playlist/${ulid}/audio/${audioUlid}`
 
 export const apiWatchLater = base + '/media/collection/watch-later'
+export const apiWatchHistory = base + '/media/collection/watch-history'
 
 // 外部API
 export const apiAddress = base + '/search'

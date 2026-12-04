@@ -385,6 +385,7 @@
     "home": "ホーム",
     "channel": "チャンネル",
     "watchLater": "後で見る",
+    "watchHistory": "視聴履歴",
     "overview": "機能概要",
     "guide": "ユーザーガイド",
     "userpolicy": "利用規約",
@@ -930,6 +931,9 @@
     "remove": "後で見るから外す",
     "addedToast": "後で見るに入れました",
     "removedToast": "後で見るから外しました"
+  },
+  "watchHistory": {
+    "none": "まだ見た作品がありません"
   },
   "follow": {
     "follow": "フォローする",
