@@ -20,7 +20,7 @@
     "fileTooLarge": "The file is too large",
     "uploadFailed": "Upload failed",
     "userNotFound": "User not found",
-    "loginFailed": "The username or password is incorrect",
+    "loginFailed": "The login information is incorrect",
     "loginLocked": "Too many failed login attempts. Please try again in 15 minutes",
     "tokenCreateFailed": "Failed to create the login token",
     "logoutFailed": "Failed to log out",
