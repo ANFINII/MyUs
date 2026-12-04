@@ -126,6 +126,7 @@ class AnalyticsAPI:
             series=[AnalyticsSeriesOut(metric=s.metric, previous_counts=s.previous_counts, counts=s.counts) for s in obj.series],
             sources=[AnalyticsSourceOut(source=s.source, count=s.count, counts=s.counts) for s in obj.sources],
             retention=obj.retention,
+            average_retention=obj.average_retention,
         )
 
     @staticmethod

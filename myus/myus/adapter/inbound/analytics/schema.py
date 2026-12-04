@@ -100,3 +100,4 @@ class AnalyticsMediaOut(BaseModel):
     series: list[AnalyticsSeriesOut]
     sources: list[AnalyticsSourceOut]
     retention: list[int]
+    average_retention: list[int]

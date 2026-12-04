@@ -80,3 +80,4 @@ class AnalyticsMediaDTO:
     series: list[AnalyticsSeriesDTO]
     sources: list[AnalyticsSourceDTO]
     retention: list[int]
+    average_retention: list[int]

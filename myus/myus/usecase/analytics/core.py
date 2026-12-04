@@ -145,6 +145,14 @@ def get_media_analytics(user_id: int, media_type: MediaType, ulid: str, period: 
     for row in retention_counts:
         retention[row.position] += row.count
 
+    average_ret = repo.sum_daily_by_position(DailyFilterOption(owner_id=user_id, object_types=object_types, metrics=[AnalyticsMetric.RETENTION], counted_from=counted_from, counted_to=counted_to))
+    if average_ret.is_err:
+        return Result.err(average_ret.err_value)
+
+    average_retention = [0] * RETENTION_POSITIONS
+    for position_total in average_ret.ok_value:
+        average_retention[position_total.position] += position_total.count
+
     return Result.ok(AnalyticsMediaDTO(
         media_type=media_type,
         ulid=media.ulid,
@@ -158,6 +166,7 @@ def get_media_analytics(user_id: int, media_type: MediaType, ulid: str, period: 
         series=[convert_analytics_dailys(totals, metric, counted_from, period) for metric in AnalyticsMetric],
         sources=convert_analytics_sources(source_totals, counted_from, period),
         retention=retention,
+        average_retention=average_retention,
     ))
 
 
