@@ -403,7 +403,7 @@ def increment_media_watch(user_id: int | None, media_type: MediaType, ulid: str,
             return Result.err(user_ret.err_value)
 
         user = user_ret.ok_value
-        if user is not None and not user.custom.is_history_paused:
+        if user is not None and user.custom.is_history_recorded:
             history_ret = save_watch_history_data(user_id, media_type, obj.id, seconds)
             if history_ret.is_err:
                 return Result.err(history_ret.err_value)

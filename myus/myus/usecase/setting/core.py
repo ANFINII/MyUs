@@ -124,7 +124,7 @@ def update_custom(user_id: int, input: UserCustomDTO) -> Result[None, FindError]
     if data is None:
         return Result.err(NotFoundError("error.saveFailed"))
 
-    custom = replace(data.custom, bar_color=input.bar_color, player_color=input.player_color, is_ad_shown=input.is_ad_shown, is_history_paused=input.is_history_paused)
+    custom = replace(data.custom, bar_color=input.bar_color, player_color=input.player_color, is_ad_shown=input.is_ad_shown, is_history_recorded=input.is_history_recorded)
     save_data = replace(data, custom=custom)
     save_ret = save_user_data(save_data)
     if save_ret.is_err:

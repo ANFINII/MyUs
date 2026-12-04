@@ -204,7 +204,7 @@ class SettingCustomAPI:
             bar_color=custom.bar_color,
             player_color=custom.player_color,
             is_ad_shown=custom.is_ad_shown,
-            is_history_paused=custom.is_history_paused,
+            is_history_recorded=custom.is_history_recorded,
             ai_provider=custom.ai.provider if custom.ai else None,
             ai_key_suffix=custom.ai.key_suffix if custom.ai else "",
         )
