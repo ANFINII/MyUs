@@ -28,6 +28,32 @@
     }
   }
 
+  &.pill {
+    padding: 4px;
+    border: 1px solid rgb(225, 225, 225);
+    border-radius: 20px;
+    background: rgb(255, 255, 255);
+
+    a {
+      height: 32px;
+      padding: 0 16px;
+      font-size: 13px;
+      border-bottom: none;
+      border-radius: 16px;
+
+      &:hover {
+        background: rgb(240, 240, 240);
+        border-bottom: none;
+      }
+
+      &.active {
+        color: rgb(255, 255, 255);
+        border-bottom: none;
+        background: rgb(40, 40, 40);
+      }
+    }
+  }
+
   &.icon {
     a {
       height: auto;
