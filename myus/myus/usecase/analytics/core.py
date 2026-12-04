@@ -1,7 +1,7 @@
 from datetime import date, datetime, time, timedelta
 from django.utils.timezone import localdate, make_aware
 from myus.domain.analytics.data import AnalyticsData, AnalyticsDailyData, AnalyticsDayTotalData
-from myus.domain.analytics.interface import ANALYTICS_COMPARE_DAYS, ANALYTICS_COMPARE_LIMIT, ANALYTICS_WORK_LIMIT, RETENTION_POSITIONS, AnalyticsInterface, DailyFilterOption, DailySortOption, FilterOption, PageOption, SortOption, SortType, ViewerFilterOption
+from myus.domain.analytics.interface import ANALYTICS_COMPARE_DAYS, ANALYTICS_COMPARE_LIMIT, ANALYTICS_POST_LIMIT, ANALYTICS_WORK_LIMIT, RETENTION_POSITIONS, AnalyticsInterface, DailyFilterOption, DailySortOption, FilterOption, PageOption, SortOption, SortType, ViewerFilterOption
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
 from myus.domain.payment.plan import get_plan
@@ -15,7 +15,7 @@ from myus.utils.enum.payment import LedgerEntryType
 from myus.utils.functions.common import create_url
 from myus.utils.functions.transaction import atomic_result
 from .convert import media_analytics_data, save_analytics_ids_data, save_watch_data, save_watch_history_data
-from .dto import AnalyticsSeriesDTO, AnalyticsSourceDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsCompareWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
+from .dto import AnalyticsSeriesDTO, AnalyticsSourceDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsPostDTO, AnalyticsCompareWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
 from ..media.collection.series.convert import MediaDataType, media_image
 from ..media.common import get_media_repository
 from ..payment.seller.convert import get_payment_seller_data
@@ -69,20 +69,25 @@ def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType |
         return Result.err(works_ret.err_value)
 
     works = works_ret.ok_value
+    posts_ret = get_analytics_posts_data(user_id, media_types, counted_from, counted_to)
+    if posts_ret.is_err:
+        return Result.err(posts_ret.err_value)
+
+    posts = posts_ret.ok_value
     seller_ret = get_payment_seller_data(user_id)
     if seller_ret.is_err:
         return Result.err(seller_ret.err_value)
 
     seller = seller_ret.ok_value
     if seller is None:
-        return Result.ok(AnalyticsDTO(counted_from=counted_from, counted_to=counted_to, userpage=userpage, series=series, sources=sources, works=works, earning=None))
+        return Result.ok(AnalyticsDTO(counted_from=counted_from, counted_to=counted_to, userpage=userpage, series=series, sources=sources, works=works, posts=posts, earning=None))
 
     earning_ret = get_analytics_earning_data(user_id, previous_from, counted_from, counted_to)
     if earning_ret.is_err:
         return Result.err(earning_ret.err_value)
 
     earning = earning_ret.ok_value
-    return Result.ok(AnalyticsDTO(counted_from=counted_from, counted_to=counted_to, userpage=userpage, series=series, sources=sources, works=works, earning=earning))
+    return Result.ok(AnalyticsDTO(counted_from=counted_from, counted_to=counted_to, userpage=userpage, series=series, sources=sources, works=works, posts=posts, earning=earning))
 
 
 @Result.shield_exception()
@@ -293,6 +298,43 @@ def get_analytics_works_data(owner_id: int, media_types: list[MediaType], counte
         ))
 
     return Result.ok(works)
+
+
+@Result.shield_exception()
+def get_analytics_posts_data(owner_id: int, media_types: list[MediaType], counted_from: date, counted_to: date) -> Result[list[AnalyticsPostDTO], FatalError]:
+    repo = injector.get(AnalyticsInterface)
+    published_from = make_aware(datetime.combine(counted_from, time.min))
+    published_to = make_aware(datetime.combine(counted_to + timedelta(days=1), time.min))
+    analytics: list[AnalyticsData] = []
+    for media_type in media_types:
+        filter = FilterOption(owner_id=owner_id, object_type=AnalyticsObjectType(media_type.value), is_deleted=False, published_from=published_from, published_to=published_to)
+        ids_ret = repo.get_ids(filter, SortOption(is_asc=False, sort_type=SortType.PUBLISHED_AT), PageOption(limit=ANALYTICS_POST_LIMIT))
+        if ids_ret.is_err:
+            return Result.err(ids_ret.err_value)
+
+        ids = ids_ret.ok_value
+        objs_ret = repo.bulk_get(ids)
+        if objs_ret.is_err:
+            return Result.err(objs_ret.err_value)
+
+        analytics.extend(objs_ret.ok_value)
+
+    recents = sorted(analytics, key=lambda a: a.published_at, reverse=True)[:ANALYTICS_POST_LIMIT]
+    media_map_ret = get_analytics_media_map_data([(MediaType(a.object_type.value), a.object_id) for a in recents])
+    if media_map_ret.is_err:
+        return Result.err(media_map_ret.err_value)
+
+    media_map = media_map_ret.ok_value
+    posts: list[AnalyticsPostDTO] = []
+    for obj in sorted(recents, key=lambda a: a.published_at):
+        media_type = MediaType(obj.object_type.value)
+        media = media_map.get((media_type, obj.object_id))
+        if media is None:
+            continue
+
+        posts.append(AnalyticsPostDTO(media_type=media_type, ulid=media.ulid, title=media.title, published_at=obj.published_at))
+
+    return Result.ok(posts)
 
 
 @Result.shield_exception()

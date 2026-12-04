@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric
@@ -10,6 +10,7 @@ from .data import AnalyticsData, AnalyticsDailyData, AnalyticsDayTotalData, Anal
 ANALYTICS_WORK_LIMIT = 10
 ANALYTICS_COMPARE_LIMIT = 5
 ANALYTICS_COMPARE_DAYS = 28
+ANALYTICS_POST_LIMIT = 10
 RETENTION_POSITIONS = 20
 IMPRESSION_ITEMS_MAX = 50
 
@@ -34,6 +35,8 @@ class FilterOption:
     object_type: AnalyticsObjectType | None = None
     object_ids: list[int] = field(default_factory=list)
     is_deleted: bool | None = None
+    published_from: datetime | None = None
+    published_to: datetime | None = None
 
 
 @dataclass(frozen=True, slots=True)

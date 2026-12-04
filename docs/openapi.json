@@ -13587,6 +13587,13 @@
             "title": "Works",
             "type": "array"
           },
+          "posts": {
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsPostOut"
+            },
+            "title": "Posts",
+            "type": "array"
+          },
           "earning": {
             "anyOf": [
               {
@@ -13605,9 +13612,38 @@
           "series",
           "sources",
           "works",
+          "posts",
           "earning"
         ],
         "title": "AnalyticsOut",
+        "type": "object"
+      },
+      "AnalyticsPostOut": {
+        "properties": {
+          "media_type": {
+            "$ref": "#/components/schemas/MediaType"
+          },
+          "ulid": {
+            "title": "Ulid",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "published_at": {
+            "format": "date-time",
+            "title": "Published At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "media_type",
+          "ulid",
+          "title",
+          "published_at"
+        ],
+        "title": "AnalyticsPostOut",
         "type": "object"
       },
       "AnalyticsSeriesOut": {
