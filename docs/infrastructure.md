@@ -85,6 +85,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 
 - `backend`・`worker`・`encoder`・`redis` の 4 コンテナが常に動く。それぞれのすることは [architecture.md](architecture.md) の「worker による非同期の処理」
 - `notifier` は常には動かさず、下の「デプロイ」のタイマーが1日2回起動する
+- ECS Fargate に移している途中。クラスター `myus-prod`・タスク定義・内部の ALB `myus-api-prod` は作ってあるが、サービスはまだ動かしていない。進め方は [roadmap.md](roadmap.md) の「ECS Fargate に移す」
 
 #### DB
 
@@ -165,11 +166,12 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 | EC2 t4g.small + EBS 30GB | $18 |
 | NAT インスタンス t4g.nano + EBS 4GB | $4 |
 | パブリック IPv4（1 個・NAT インスタンス） | $4 |
+| 内部の ALB（ECS Fargate への移行のため） | $20 |
 | RDS db.t4g.micro + 20GB | $20 |
 | S3（100GB） | $3 |
 | CloudFront | 無料枠（月 1TB）内なら $0 |
 | Route 53・SES・SSM・CloudWatch | $2〜5 |
-| **合計** | **約 $50〜55** |
+| **合計** | **約 $70〜75** |
 
 ※ 料金は目安。正確な金額は AWS Pricing Calculator で確認する。
 

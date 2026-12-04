@@ -25,5 +25,6 @@ locals {
 
   app_subnets = {
     a = { availability_zone = "${var.region}a", cidr_block = "${var.vpc_cidr16}.20.0/24" }
+    c = { availability_zone = "${var.region}c", cidr_block = "${var.vpc_cidr16}.21.0/24" }
   }
 }
