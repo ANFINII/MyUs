@@ -17,38 +17,38 @@
 
 ## ユーザー
 
-| 言葉 | コード | 意味 |
-| --- | --- | --- |
-| ユーザー | `User` | アカウントを持つ人 |
-| 投稿者 | `author`・`owner` | 作品を出した人 |
-| 運営者 | | MyUs を運営する側 |
-| ユーザー名 | `username` | ログインと URL に使う名前 |
-| 投稿者名 | `nickname` | 画面に出す名前 |
-| 名前 | `UserProfile` の `last_name`・`first_name` | 入力欄は「姓」と「名」 |
-| 国/地域 | `UserProfile` の `country` | |
-| マイページ | `UserMypage` | 自分のページの設定 |
-| ユーザーページ | `/userpage` | ほかの人に見せるページ |
-| アカウント登録 | `signup` | |
-| ログイン・ログアウト | `login`・`logout` | |
-| パスワード再設定 | `reset` | |
-| 退会 | `withdrawal` | |
+| 言葉 | コード |
+| --- | --- |
+| ユーザー | `User`（アカウントを持つ人） |
+| 投稿者 | `author`・`owner`（作品を出した人） |
+| 運営者 | MyUs を運営する側 |
+| ユーザー名 | `username`（ログインと URL に使う名前） |
+| 投稿者名 | `nickname`（画面に出す名前） |
+| 名前 | `UserProfile` の `last_name`・`first_name`（入力欄は「姓」と「名」） |
+| 国/地域 | `UserProfile` の `country` |
+| マイページ | `UserMypage`（自分のページの設定） |
+| ユーザーページ | `/userpage`（ほかの人に見せるページ） |
+| アカウント登録 | `signup` |
+| ログイン・ログアウト | `login`・`logout` |
+| パスワード再設定 | `reset` |
+| 退会 | `withdrawal` |
 
 ## 作品とメディア
 
-| 言葉 | コード | 意味 |
-| --- | --- | --- |
-| 作品 | 各メディアの model | 投稿された1つ1つ |
-| 投稿 | `post`・`posts` | 作品を出すこと |
-| 公開・非公開 | `is_published` | |
-| メディア | `MediaType` | 作品の6つの種類 |
-| 動画 | `Video` | |
-| オーディオ | `Audio` | 楽曲やオーディオブック |
-| ブログ | `Blog` | |
-| 漫画 | `Comic` | |
-| 画像 | `Picture` | 写真やイラスト |
-| チャット | `Chat` | |
-| オーディオファイル | `audio` | |
-| ハイレゾ音源 | `Hires` | 英語は「Hi-Res audio」で、文の中は「hi-res audio」 |
+| 言葉 | コード |
+| --- | --- |
+| 作品 | 各メディアの model（投稿された1つ1つ） |
+| 投稿 | `post`・`posts`（作品を出すこと） |
+| 公開・非公開 | `is_published` |
+| メディア | `MediaType`（作品の6つの種類） |
+| 動画 | `Video` |
+| オーディオ | `Audio`（楽曲やオーディオブック） |
+| ブログ | `Blog` |
+| 漫画 | `Comic` |
+| 画像 | `Picture`（写真やイラスト） |
+| チャット | `Chat` |
+| オーディオファイル | `audio` |
+| ハイレゾ音源 | `Hires`（英語は「Hi-Res audio」で、文の中は「hi-res audio」） |
 
 ページのタイトル・サイドバー・管理画面の列では英語の名前 `Video`・`Audio`・`Blog`・`Comic`・`Picture`・`Chat` を使い、文の中とボタンでは日本語の名前を使う。
 
@@ -66,110 +66,110 @@ Video ← ページのタイトル
 
 ## まとめる
 
-| 言葉 | コード | 意味 |
-| --- | --- | --- |
-| チャンネル | `Channel` | 作品を置く場所。1人がいくつも持てる |
-| シリーズ | `Series` | 作品を続きものとして並べたもの。1つのメディアだけ入る |
-| プレイリスト | `Playlist` | オーディオを集めたもの |
-| 楽曲 | `PlaylistAudio` | プレイリストに入ったオーディオ |
-| 後で見る | `WatchLater` | 外すボタンは「後で見るから外す」 |
-| 視聴履歴 | `WatchHistory` | ログインした人が見た作品の履歴 |
+| 言葉 | コード |
+| --- | --- |
+| チャンネル | `Channel`（作品を置く場所。1人がいくつも持てる） |
+| シリーズ | `Series`（作品を続きものとして並べたもの。1つのメディアだけ入る） |
+| プレイリスト | `Playlist`（オーディオを集めたもの） |
+| 楽曲 | `PlaylistAudio`（プレイリストに入ったオーディオ） |
+| 後で見る | `WatchLater`（外すボタンは「後で見るから外す」） |
+| 視聴履歴 | `WatchHistory`（ログインした人が見た作品の履歴） |
 
 ## つながる
 
-| 言葉 | コード | 意味 |
-| --- | --- | --- |
-| フォロー | `Follow` | |
-| フォロワー | `Follow` の `follower` | 自分をフォローしている人 |
-| フォローしている人 | `Follow` の `followee` | 自分がフォローしている人 |
-| チャンネル登録 | `Subscribe` | ボタンは「登録する」 |
-| 解除 | `Follow`・`Subscribe` の `is_active` | 文言のキーは `followRemove`・`subscribeRemove` |
-| いいね | `like` | |
-| コメント | `Comment` | 作品につける文 |
-| 返信 | `reply` | |
-| メッセージ | `Message` | チャットに書く文 |
-| スレッド | `thread` | |
-| メンション | `mention` | `@` を付けて人を呼ぶこと |
-| 投票 | `MessagePoll` | |
-| 選択肢 | `MessagePollOption` | |
-| 票 | `MessagePollVote` | |
-| AI 連携 | `UserCustom` の `ai_provider` | 自分の API キーでチャットの AI を使うこと |
-| 通知 | `Notification` | 送る人は `sender`、受け取る人は `receiver` |
-| 通知音 | `playChatSound` | |
-| ハッシュタグ | `Hashtag` | 編集のボタンは「#タグ」 |
-| 検索タグ | `SearchTag` | |
-| カテゴリー | `Category` | |
-| 親作品 | `MediaRelation` の `parent_id` | |
-| 派生作品 | `MediaRelation` の `child_id` | |
+| 言葉 | コード |
+| --- | --- |
+| フォロー | `Follow` |
+| フォロワー | `Follow` の `follower`（自分をフォローしている人） |
+| フォローしている人 | `Follow` の `followee`（自分がフォローしている人） |
+| チャンネル登録 | `Subscribe`（ボタンは「登録する」） |
+| 解除 | `Follow`・`Subscribe` の `is_active`（文言のキーは `followRemove`・`subscribeRemove`） |
+| いいね | `like` |
+| コメント | `Comment`（作品につける文） |
+| 返信 | `reply` |
+| メッセージ | `Message`（チャットに書く文） |
+| スレッド | `thread` |
+| メンション | `mention`（`@` を付けて人を呼ぶこと） |
+| 投票 | `MessagePoll` |
+| 選択肢 | `MessagePollOption` |
+| 票 | `MessagePollVote` |
+| AI 連携 | `UserCustom` の `ai_provider`（自分の API キーでチャットの AI を使うこと） |
+| 通知 | `Notification`（送る人は `sender`、受け取る人は `receiver`） |
+| 通知音 | `playChatSound` |
+| ハッシュタグ | `Hashtag`（編集のボタンは「#タグ」） |
+| 検索タグ | `SearchTag` |
+| カテゴリー | `Category` |
+| 親作品 | `MediaRelation` の `parent_id` |
+| 派生作品 | `MediaRelation` の `child_id` |
 
 ## 数
 
-| 言葉 | コード | 意味 |
-| --- | --- | --- |
-| 閲覧数 | `view_count` | オーディオも同じ |
-| 登録者数 | `subscriber_count` | |
-| フォロワー数・フォロー数 | `follower_count`・`followee_count` | |
-| 表示回数 | `impression` | |
-| クリック数 | `Advertise` の `view_count` | |
-| 投稿数 | `SeriesOut` の `count` | |
-| 曲数 | `PlaylistOut` の `count` | |
-| 件 | `count` | |
-| アナリティクス | `/manage/analytics`・分析する対象は `Analytics`・日ごとの数は `AnalyticsDaily` | 推移を確かめる画面 |
+| 言葉 | コード |
+| --- | --- |
+| 閲覧数 | `view_count`（オーディオも同じ） |
+| 登録者数 | `subscriber_count` |
+| フォロワー数・フォロー数 | `follower_count`・`followee_count` |
+| 表示回数 | `impression` |
+| クリック数 | `Advertise` の `view_count` |
+| 投稿数 | `SeriesOut` の `count` |
+| 曲数 | `PlaylistOut` の `count` |
+| 件 | `count` |
+| アナリティクス | `/manage/analytics`・分析する対象は `Analytics`・日ごとの数は `AnalyticsDaily`（推移を確かめる画面） |
 
 ## 日時と期間
 
-| 言葉 | コード | 意味 |
-| --- | --- | --- |
-| 公開日時 | `published_at` | |
-| 作成日時 | `created_at` | |
-| 更新日時 | `updated_at` | |
-| 登録日 | `joined_at` | |
-| 掲載期間 | `weeks` | |
-| 表示期限 | `Advertise` の `ends_on` | |
-| 期限 | `Chat` の `ends_on` | |
-| 販売の締め切り | `sale_ends_on` | |
-| 投票の締め切り | `MessagePoll` の `ends_at` | |
+| 言葉 | コード |
+| --- | --- |
+| 公開日時 | `published_at` |
+| 作成日時 | `created_at` |
+| 更新日時 | `updated_at` |
+| 登録日 | `joined_at` |
+| 掲載期間 | `weeks` |
+| 表示期限 | `Advertise` の `ends_on` |
+| 期限 | `Chat` の `ends_on` |
+| 販売の締め切り | `sale_ends_on` |
+| 投票の締め切り | `MessagePoll` の `ends_at` |
 
 ## お金
 
-| 言葉 | コード | 意味 |
-| --- | --- | --- |
-| 料金プラン | `UserPlan`・`PlanName` | Free・Basic・Standard・Premium・Ultimate |
-| 料金 | `price` | 料金プランと全体広告 |
-| 値段 | `price` | 有料コンテンツと有料チャット |
-| 金額 | `amount` | |
-| 決済 | `payment` | |
-| 商品のオーナー | `Product` の `owner` | null なら MyUs 公式 |
-| 買い切り | `PriceType.ONE_TIME` | |
-| サブスク | `PriceType.RECURRING` | 契約は `Subscription` |
-| 支払 | | 文を続けるときは「支払い、」 |
-| 購入 | `Purchase` | ボタンは「購入する」、英語は「Buy」 |
-| 販売 | `sale_ends_on` など | |
-| 有料コンテンツ | `Product` | ハイレゾ音源・ブログの有料部分・漫画・画像の販売 |
-| 有料部分 | `Blog` の `paid_text` | |
-| 試し読み | `Comic` の `free_pages` | |
-| 有料チャット | `Chat` | |
-| メンバーシップ | `ProductType.MEMBERSHIP` | チャンネルごとに、月額で投稿者を応援してもらう仕組み |
-| メンバー | | ボタンは「メンバーになる」 |
-| 加入 | | |
-| メンバー限定 | `is_limited` | |
-| 口座 | `PaymentSeller` | |
-| 売上 | `earning` | |
-| 売上の明細 | `list_seller_sale`・`PaymentSaleOut` | 年ごとの販売と返金の一覧 |
-| 手数料 | `fee` | |
-| 返金 | `refund` | |
-| 解約 | `cancel` | |
+| 言葉 | コード |
+| --- | --- |
+| 料金プラン | `UserPlan`・`PlanName`（Free・Basic・Standard・Premium・Ultimate） |
+| 料金 | `price`（料金プランと全体広告） |
+| 値段 | `price`（有料コンテンツと有料チャット） |
+| 金額 | `amount` |
+| 決済 | `payment` |
+| 商品のオーナー | `Product` の `owner`（null なら MyUs 公式） |
+| 買い切り | `PriceType.ONE_TIME` |
+| サブスク | `PriceType.RECURRING`（契約は `Subscription`） |
+| 支払 | 文を続けるときは「支払い、」 |
+| 購入 | `Purchase`（ボタンは「購入する」、英語は「Buy」） |
+| 販売 | `sale_ends_on` など |
+| 有料コンテンツ | `Product`（ハイレゾ音源・ブログの有料部分・漫画・画像の販売） |
+| 有料部分 | `Blog` の `paid_text` |
+| 試し読み | `Comic` の `free_pages` |
+| 有料チャット | `Chat` |
+| メンバーシップ | `ProductType.MEMBERSHIP`（チャンネルごとに、月額で投稿者を応援してもらう仕組み） |
+| メンバー | ボタンは「メンバーになる」 |
+| 加入 |  |
+| メンバー限定 | `is_limited` |
+| 口座 | `PaymentSeller` |
+| 売上 | `earning` |
+| 売上の明細 | `list_seller_sale`・`PaymentSaleOut`（年ごとの販売と返金の一覧） |
+| 手数料 | `fee` |
+| 返金 | `refund` |
+| 解約 | `cancel` |
 
 - 価格は特定商取引法の表示の項目名だけで使う
 - 決済の役目の「売り手」は BE の `PaymentSeller` の説明だけで使い、画面では使わない
 
 ## 広告
 
-| 言葉 | コード | 意味 |
-| --- | --- | --- |
-| 全体広告 | `AdType.ALL` | MyUs 全体に出す広告 |
-| 個別広告 | `AdType.ONE` | 自分の作品に出す広告 |
-| 掲載 | `is_published` | やめるときは「掲載をやめる」 |
+| 言葉 | コード |
+| --- | --- |
+| 全体広告 | `AdType.ALL`（MyUs 全体に出す広告） |
+| 個別広告 | `AdType.ONE`（自分の作品に出す広告） |
+| 掲載 | `is_published`（やめるときは「掲載をやめる」） |
 
 ## 操作
 
