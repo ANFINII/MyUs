@@ -25,7 +25,7 @@ class Product(models.Model):
 
     class Meta:
         db_table = "product"
-        verbose_name_plural = "09 Product"
+        verbose_name_plural = "10 Product"
 
 class ProductItem(models.Model):
     """ProductItem"""
@@ -43,7 +43,7 @@ class ProductItem(models.Model):
 
     class Meta:
         db_table = "product_item"
-        verbose_name_plural = "09 ProductItem"
+        verbose_name_plural = "10 ProductItem"
         constraints = [
             models.CheckConstraint(
                 condition=reduce(or_, [models.Q(**{f"{o}__isnull": o != target for o in PRODUCT_ITEM_OBJECTS}) for target in PRODUCT_ITEM_OBJECTS]),
@@ -69,7 +69,7 @@ class Price(models.Model):
 
     class Meta:
         db_table = "price"
-        verbose_name_plural = "09 Price"
+        verbose_name_plural = "10 Price"
         indexes = [
             models.Index(fields=["product", "is_active"], name="ix_price_product_active"),
         ]
@@ -88,7 +88,7 @@ class PriceExternal(models.Model):
 
     class Meta:
         db_table = "price_external"
-        verbose_name_plural = "09 PriceExternal"
+        verbose_name_plural = "10 PriceExternal"
         constraints = [
             models.UniqueConstraint(fields=["provider", "external_id"], name="uq_price_external_provider_external_id"),
             models.UniqueConstraint(fields=["price", "provider"], name="uq_price_external_price_id_provider"),

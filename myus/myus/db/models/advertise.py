@@ -36,5 +36,5 @@ class Advertise(models.Model):
 
     class Meta:
         db_table = "advertise"
-        verbose_name_plural = "11 Advertise"
+        verbose_name_plural = "08 Advertise"
         indexes = [models.Index(fields=["author", "type", "is_published"], name="ix_advertise_author_type")]

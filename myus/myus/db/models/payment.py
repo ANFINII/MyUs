@@ -28,7 +28,7 @@ class PaymentEvent(models.Model):
 
     class Meta:
         db_table = "payment_event"
-        verbose_name_plural = "10 PaymentEvent"
+        verbose_name_plural = "11 PaymentEvent"
         constraints = [
             models.UniqueConstraint(fields=["provider", "event_id"], name="uq_payment_event_provider_event_id"),
         ]
@@ -51,7 +51,7 @@ class PaymentCustomer(models.Model):
 
     class Meta:
         db_table = "payment_customer"
-        verbose_name_plural = "10 PaymentCustomer"
+        verbose_name_plural = "11 PaymentCustomer"
         constraints = [
             models.UniqueConstraint(fields=["provider", "external_id"], name="uq_payment_customer_provider_external_id"),
             models.UniqueConstraint(fields=["user", "provider"], name="uq_payment_customer_user_id_provider"),
@@ -72,7 +72,7 @@ class PaymentSeller(models.Model):
 
     class Meta:
         db_table = "payment_seller"
-        verbose_name_plural = "10 PaymentSeller"
+        verbose_name_plural = "11 PaymentSeller"
         constraints = [
             models.UniqueConstraint(fields=["provider", "external_id"], name="uq_payment_seller_provider_external_id"),
             models.UniqueConstraint(fields=["user", "provider"], name="uq_payment_seller_user_id_provider"),
@@ -96,7 +96,7 @@ class Subscription(models.Model):
 
     class Meta:
         db_table = "subscription"
-        verbose_name_plural = "10 Subscription"
+        verbose_name_plural = "11 Subscription"
         constraints = [
             models.UniqueConstraint(fields=["payment_customer", "external_id"], name="uq_subscription_payment_customer_id_external_id"),
         ]
@@ -117,7 +117,7 @@ class PriceNotice(models.Model):
 
     class Meta:
         db_table = "price_notice"
-        verbose_name_plural = "10 PriceNotice"
+        verbose_name_plural = "11 PriceNotice"
         constraints = [
             models.UniqueConstraint(fields=["subscription", "price"], name="uq_price_notice_subscription_id_price_id"),
         ]
@@ -138,7 +138,7 @@ class Purchase(models.Model):
 
     class Meta:
         db_table = "purchase"
-        verbose_name_plural = "10 Purchase"
+        verbose_name_plural = "11 Purchase"
         constraints = [
             models.UniqueConstraint(fields=["transaction"], name="uq_purchase_transaction_id"),
         ]
@@ -164,7 +164,7 @@ class PaymentTransaction(models.Model):
 
     class Meta:
         db_table = "payment_transaction"
-        verbose_name_plural = "10 PaymentTransaction"
+        verbose_name_plural = "11 PaymentTransaction"
         constraints = [
             models.UniqueConstraint(fields=["payment_customer", "external_id"], name="uq_payment_transaction_payment_customer_id_external_id"),
         ]
@@ -190,7 +190,7 @@ class PaymentPayout(models.Model):
 
     class Meta:
         db_table = "payment_payout"
-        verbose_name_plural = "10 PaymentPayout"
+        verbose_name_plural = "11 PaymentPayout"
         constraints = [
             models.UniqueConstraint(fields=["provider", "external_id"], name="uq_payment_payout_provider_external_id"),
         ]
@@ -217,7 +217,7 @@ class PaymentLedgerEntry(models.Model):
 
     class Meta:
         db_table = "payment_ledger_entry"
-        verbose_name_plural = "10 PaymentLedgerEntry"
+        verbose_name_plural = "11 PaymentLedgerEntry"
         constraints = [
             models.UniqueConstraint(fields=["transaction", "external_id", "entry_type"], name="uq_payment_ledger_entry_transaction_id_external_id_entry_type"),
         ]
