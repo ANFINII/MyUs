@@ -7,7 +7,7 @@ from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from myus.utils.enum.analytics import AnalyticsPeriod
 from myus.utils.enum.error import ErrorType
 from myus.utils.enum.media import MediaType
-from .schema import AnalyticsImpressionIn, AnalyticsIn, AnalyticsWatchIn, AnalyticsSeriesOut, AnalyticsSourceOut, AnalyticsEarningOut, AnalyticsWorkOut, AnalyticsOut, AnalyticsCompareWorkOut, AnalyticsCompareOut, AnalyticsMediaOut
+from .schema import AnalyticsImpressionIn, AnalyticsIn, AnalyticsWatchIn, AnalyticsSeriesOut, AnalyticsSourceOut, AnalyticsEarningOut, AnalyticsWorkOut, AnalyticsOut, AnalyticsPostOut, AnalyticsCompareWorkOut, AnalyticsCompareOut, AnalyticsMediaOut
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut
 
@@ -53,6 +53,7 @@ class AnalyticsAPI:
             series=[AnalyticsSeriesOut(metric=s.metric, previous_counts=s.previous_counts, counts=s.counts) for s in obj.series],
             sources=[AnalyticsSourceOut(source=s.source, count=s.count) for s in obj.sources],
             works=[AnalyticsWorkOut(media_type=w.media_type, ulid=w.ulid, title=w.title, image=w.image, period_view_count=w.period_view_count, view_count=w.view_count) for w in obj.works],
+            posts=[AnalyticsPostOut(media_type=p.media_type, ulid=p.ulid, title=p.title, published_at=p.published_at) for p in obj.posts],
             earning=AnalyticsEarningOut(currency=earning.currency, previous_counts=earning.previous_counts, counts=earning.counts) if earning is not None else None,
         )
 

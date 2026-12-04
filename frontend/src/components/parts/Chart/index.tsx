@@ -1,6 +1,12 @@
 import { PointerEvent, useState } from 'react'
 import { niceStep } from 'utils/functions/chart'
+import cx from 'utils/functions/cx'
 import style from './Chart.module.scss'
+
+interface ChartMarker {
+  index: number
+  label: string
+}
 
 interface Props {
   label: string
@@ -8,11 +14,12 @@ interface Props {
   previousValues?: number[]
   labels: string[]
   previousLabel?: string
+  markers?: ChartMarker[]
   formatValue?: (value: number) => string
 }
 
 export default function Chart(props: Props): React.JSX.Element {
-  const { label, values, previousValues = [], labels, previousLabel, formatValue = String } = props
+  const { label, values, previousValues = [], labels, previousLabel, markers = [], formatValue = String } = props
 
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
 
@@ -57,6 +64,11 @@ export default function Chart(props: Props): React.JSX.Element {
             <polyline points={points} className={style.line} />
             {activeIndex !== null && <line x1={toX(activeIndex)} x2={toX(activeIndex)} y1="0" y2="100" className={style.cursor} />}
           </svg>
+          {markers.map((marker) => (
+            <div key={marker.index} className={style.marker} style={{ left: `${toX(marker.index)}%` }}>
+              <span className={cx(style.marker_label, toX(marker.index) > 80 && style.reverse)}>{marker.label}</span>
+            </div>
+          ))}
           {activeIndex !== null && activeValue !== undefined && (
             <>
               <span className={style.dot} style={{ left: `${toX(activeIndex)}%`, top: `${toY(activeValue)}%` }} />

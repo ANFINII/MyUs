@@ -70,6 +70,31 @@
     vector-effect: non-scaling-stroke;
   }
 
+  .marker {
+    position: absolute;
+    top: -16px;
+    bottom: 0;
+    border-left: 1px dashed rgb(150, 150, 150);
+    pointer-events: none;
+
+    .marker_label {
+      position: absolute;
+      top: 0;
+      left: 4px;
+      max-width: 96px;
+      font-size: 11px;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: rgb(60, 60, 60);
+      overflow: hidden;
+
+      &.reverse {
+        right: 4px;
+        left: auto;
+      }
+    }
+  }
+
   .dot {
     position: absolute;
     width: 10px;

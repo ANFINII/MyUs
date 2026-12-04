@@ -26,6 +26,10 @@ class AnalyticsRepository(AnalyticsInterface):
             q_list.append(Q(object_id__in=filter.object_ids))
         if filter.is_deleted is not None:
             q_list.append(Q(deleted_at__isnull=not filter.is_deleted))
+        if filter.published_from is not None:
+            q_list.append(Q(published_at__gte=filter.published_from))
+        if filter.published_to is not None:
+            q_list.append(Q(published_at__lt=filter.published_to))
 
         return Analytics.objects.filter(*q_list)
 
