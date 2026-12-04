@@ -35,6 +35,7 @@
 ## 初期値
 
 - `default` は、作るときに必ず同じ値で始まる列だけに付ける。数の 0・最初の状態・まだ起きていない日時の印: `default=0`・`default=PaymentStatus.PENDING`
+- `ulid` の `default=ulid.new` は付ける
 - 作る人が決める列には付けない: `is_published`・`published_at` に `default=True`・`default=timezone.now` を付けない
 - あとから列を足すときは、[backend.md](backend.md) の「モデルの列を足すとき」に従う
 

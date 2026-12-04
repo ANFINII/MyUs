@@ -64,6 +64,7 @@ BE の router と FE の `api/internal` の関数の対応。
 | `create` | POST | `/api/channel` | `postChannel`（channel.ts） |
 | `list` | GET | `/api/channel` | `getChannels`（channel.ts） |
 | `update` | PUT | `/api/channel/{ulid}` | `putChannel`（channel.ts） |
+| `archive` | PUT | `/api/channel/{ulid}/archive` | `putChannelArchive`（channel.ts） |
 | `save_subscribe` | POST | `/api/channel/subscribe` | `postChannelSubscribe`（channel.ts） |
 | `list_subscribe` | GET | `/api/channel/subscribe` | `getChannelSubscribe`（channel.ts） |
 
@@ -116,6 +117,7 @@ BE の router と FE の `api/internal` の関数の対応。
 | メソッド | HTTP | URL | FE の関数 |
 |---|---|---|---|
 | `get` | GET | `/api/analytics` | `getAnalytics`（analytics.ts） |
+| `get_compare` | GET | `/api/analytics/compare` | `getAnalyticsCompare`（analytics.ts） |
 | `get_media` | GET | `/api/analytics/{media_type}/{ulid}` | `getAnalyticsMedia`（analytics.ts） |
 | `create_watch` | POST | `/api/analytics/watch` | `postAnalyticsWatch`（analytics.ts） |
 | `create_impression` | POST | `/api/analytics/impression` | `postAnalyticsImpression`（analytics.ts） |
@@ -357,6 +359,15 @@ BE の router と FE の `api/internal` の関数の対応。
 |---|---|---|---|
 | `create` | POST | `/api/media/collection/watch-later` | `postWatchLater`（media/common.ts） |
 | `list` | GET | `/api/media/collection/watch-later` | `getWatchLater`（media/common.ts） |
+
+## WatchHistoryAPI
+
+`adapter/inbound/media/collection/watch_history/router.py`
+
+| メソッド | HTTP | URL | FE の関数 |
+|---|---|---|---|
+| `list` | GET | `/api/media/collection/watch-history` | `getWatchHistory`（media/common.ts） |
+| `delete` | DELETE | `/api/media/collection/watch-history` | `deleteWatchHistory`（media/common.ts） |
 
 ## FE だけの型
 

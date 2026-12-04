@@ -11,7 +11,7 @@
 
 - 値が無いことは `undefined` だけで表し、`null` は使わない。型は `product?: Product` にし、`Product | null` にしない
 - 扱うときは `?.` や `??` を使う
-- BE が返す `null` の項目は、`lib/axios` の `snakeCamel` が取り除き、FE では `undefined` になる
+- BE が返す `null` の項目は、`lib/axios` が `utils/functions/convert.ts` の `snakeCamel` で取り除き、FE では `undefined` になる
 - 有るかどうかは `!`・`&&`・`!!` で判定し、`undefined`・`null` と比べない: `if (!product) return`
 - `0`・`''`・`false` も値として扱う項目だけは `!== undefined` で比べる
 - BE に「値が無い」を伝える項目は、型は `?:` のまま、`api/` の関数で `?? null` にして送る: `camelSnake({ ...request, endsOn: request.endsOn ?? null })`
@@ -135,7 +135,7 @@ components/pages/media/video/
 次の場合だけ、parts から parts を import してよい。
 
 1. 表示だけの部品: `Icon`・`Spinner`・`ExImage`
-2. 同じ部品の派生: `Avatar/Link` が `Avatar` を使う
+2. 同じ部品の派生: `Avatar/Link` が `Avatar` と `Link` を使う
 3. 下の部品を包むだけの入力: `Input/SelectBox` が `Select` を使う
 4. 閉じるボタンを含む部品: `Modal`・`Toast` が `Button`・`Button/Close` を使う
 
@@ -232,7 +232,7 @@ page('/manage/video', () => import('components/pages/manage/video'), manageVideo
 page('/manage/video/$ulid', () => import('components/pages/manage/video/edit'), manageVideoLoader),
 ```
 
-- ルーターの機能は `components/hooks/useRouter` の `useRouter` を通して使う。`@tanstack/react-router`・`window.location`・`window.history` を直接使わない。例外は `main.tsx`・`lib/`・`useRouter`・`usePageLoading`・`layout/PageLayout` の `Outlet`・`Status/RouteError` の型
+- ルーターの機能は `components/hooks/useRouter` の `useRouter` を通して使う。`@tanstack/react-router`・`window.location`・`window.history` を直接使わない。例外は `main.tsx`・`lib/`・`useRouter`・`usePageLoading`・`layout/PageLayout` の `Outlet`・`Status/Loading` の `useRouterState`・`Status/RouteError` の型。URL の `window.location.origin` を読むだけの所もよい
 
 | やりたいこと | 書き方 |
 | --- | --- |

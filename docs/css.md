@@ -12,7 +12,7 @@
 
 - `styles/` に置くのは、`reset.scss`・`style.scss`・`index.scss`・`scrollbar.scss` と、mixin の `mixin/tiptap.scss` だけ
 - `reset.scss` は初期の見た目をそろえるだけにし、足さない。全体に効かせる指定は `index.scss` に書く
-- スクロールバーは `scrollbar.scss` の1か所だけに書く。部品ごとに書かない。出し方は `useScrollbar` が受け持つ
+- スクロールバーの見た目は `scrollbar.scss` の1か所だけに書く。出し方は `useScrollbar` が受け持つ。隠すだけの `scrollbar-width: none` と `&::-webkit-scrollbar { display: none }` は部品に書いてよい
 - ブログの本文は `tiptap.article` にまとめる。`TextEditor`・`BlogArticle` が使う
 - チャットの本文は `tiptap.chat` にまとめる。`ChatEditor`・`MessageItem`・メッセージの削除モーダルが使う
   - 文字の大きさ・行の高さ・色・段落の間と、URL・メンション・AI の返答の箱の見た目は `tiptap.chat` に置く
@@ -28,7 +28,7 @@
 - `:global(.foo)` を使わない
 - `className="text_sub"` のようなグローバルなクラスを前提にしない
 - 色や大きさは `rgb(...)`・`px` で直接書く
-- `@use 'sass:math'` のような組み込みはよい
+- `@use 'sass:math'` のような組み込みと、`Input/mixin.scss` のように同じ `parts/` の中の mixin はよい
 
 ## 命名規則
 
@@ -69,7 +69,7 @@
 
 ## 詳細度
 
-- `!important` は使わない
+- `!important` は使わない。`reset.scss` の `prefers-reduced-motion` だけは例外
 - 上書きが要るときはセレクタを重ねる: `.empty.empty`
 - CSS Modules の読み込み順に頼らず、汎用のコンポーネントの側に上書き用のクラスを用意する
 

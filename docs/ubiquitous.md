@@ -51,7 +51,8 @@ MyUs で決まった用語と、その説明。
 | プレイリスト | `Playlist` | 見る人がオーディオを集めたもの |
 | 楽曲 | `PlaylistAudio` | プレイリストに入ったオーディオ |
 | 後で見る | `WatchLater` | 外すボタンは「後で見るから外す」 |
-| 視聴履歴 | `WatchHistory` | ログインした人が見た作品の履歴 |
+| 視聴履歴 | `WatchHistory` | ログインした人が見た作品の履歴。カスタム設定の `is_history_saved` がオンのときだけ残る |
+| アーカイブ | `Channel` の `archived_at` | チャンネルを使わなくすること。解除もできる |
 
 ## つながる
 
@@ -62,7 +63,7 @@ MyUs で決まった用語と、その説明。
 | フォローしている人 | `Follow` の `followee` | 自分がフォローしている人 |
 | チャンネル登録 | `Subscribe` | ボタンは「登録する」 |
 | 解除 | `Follow`・`Subscribe` の `is_active` | 文言のキーは `followRemove`・`subscribeRemove` |
-| いいね | `like` |  |
+| いいね | `Like` | 作品とコメントに付ける |
 | コメント | `Comment` | 作品につける文 |
 | 返信 | `reply` |  |
 | メッセージ | `Message` | チャットに書く文 |
@@ -94,6 +95,8 @@ MyUs で決まった用語と、その説明。
 | 曲数 | `PlaylistOut` の `count` | プレイリストに入った楽曲の数 |
 | 件 | `count` | 検索結果や選んだ数 |
 | アナリティクス | `/manage/analytics`・分析する対象は `Analytics`・日ごとの数は `AnalyticsDaily` | 投稿者が閲覧数・登録者・売上などの推移を確かめる画面 |
+| 流入元 | `AnalyticsSource` | 作品を見る前にいた場所。画面の見出しは「どこから来たか」 |
+| 視聴時間 | `watch` | 作品を見ていた時間 |
 
 ## 日時と期間
 
