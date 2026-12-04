@@ -399,3 +399,24 @@
 - [Get started with YouTube Analytics - YouTube Help](https://support.google.com/youtube/answer/9002587?hl=en)
 - [Get an overview of channel performance - YouTube Help](https://support.google.com/youtube/answer/9314414?hl=en-GB)
 - [Understand your YouTube content performance - YouTube Help](https://support.google.com/youtube/answer/12220281)
+
+## YouTube のおすすめ
+
+調べた日：2026-12-04。確かめ方：検索した YouTube のヘルプ・公式ブログ・2016年の論文の要旨。ヘルプとブログの本文は開いておらず、検索の抜粋で確かめた。論文は要旨と一部だけで、全文は読んでいない。
+
+- ホームのおすすめは、主に視聴履歴から作る。次の動画は、今見ている動画をもとにする
+- 使う手がかりは、視聴履歴・検索履歴・高く評価・「興味なし」・見た後のアンケート。どれだけ見たか、どのくらいの頻度で見たかも使う
+- 視聴履歴と検索履歴は、ユーザーが止めたり消したりできる
+- ブログでは、手がかりを800億を超える情報と書いている
+- 見た時間だけでなく満足したかを測るために、見た動画を星1〜5で評価してもらうアンケートを使う。アンケートで満足と答えた時間を「価値のある再生時間」と呼ぶ
+- 2016年の論文では、作りは2段に分かれる。1段目で全部の動画から数百本の候補を選び、2段目でその候補を並べ替える
+- 論文の並べ替えは、クリックされるかどうかではなく、見てもらえる時間の見込みで決める
+- 「興味なし」は、学術の研究で、要らないおすすめを平均で約88%減らした。参加者の44%はこのボタンを知らなかった。YouTube の公式の数字ではない
+
+出典：
+
+- [How YouTube recommendations work - YouTube Help](https://support.google.com/youtube/answer/16089387?hl=en)
+- [YouTube's Recommendation System - YouTube Help](https://support.google.com/youtube/answer/16533387?hl=en)
+- [On YouTube's recommendation system - YouTube Official Blog](https://blog.youtube/inside-youtube/on-youtubes-recommendation-system/)
+- [Deep Neural Networks for YouTube Recommendations - Google Research](https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/)
+- [How to Train Your YouTube Recommender to Avoid Unwanted Videos - arXiv](https://arxiv.org/html/2307.14551v3)
