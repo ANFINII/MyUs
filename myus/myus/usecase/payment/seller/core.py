@@ -5,7 +5,7 @@ from django.utils.timezone import make_aware
 from myus.domain.payment.ledger.data import LedgerEntryData
 from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
 from myus.domain.payment.plan import get_plan
-from myus.domain.payment.seller.data import PaymentSellerData
+from myus.domain.payment.seller.data import SELLER_COUNTRIES, PaymentSellerData
 from myus.domain.payment.transaction.interface import TransactionInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
@@ -32,7 +32,7 @@ def get_seller(user_id: int) -> Result[PaymentSellerDTO, FindError]:
         return Result.err(NotFoundError("error.userNotFound"))
 
     plan = get_plan(user.user_plan.plan)
-    is_available = plan is not None and plan.is_paid_content
+    is_available = plan is not None and plan.is_paid_content and user.profile.country in SELLER_COUNTRIES
     currency = country_currency(user.profile.country)
 
     obj_ret = get_payment_seller_data(user_id)
@@ -80,6 +80,10 @@ def onboard_seller(user_id: int, locale: Locale) -> Result[SellerOnboardResult, 
     if plan is None or not plan.is_paid_content:
         log.info("plan required", user_id=user_id)
         return Result.err(ForbiddenError("error.paidContentPlanRequired"))
+
+    if user.profile.country not in SELLER_COUNTRIES:
+        log.info("seller country unavailable", user_id=user_id)
+        return Result.err(ForbiddenError("error.sellerCountryUnavailable"))
 
     obj_ret = get_payment_seller_data(user_id)
     if obj_ret.is_err:

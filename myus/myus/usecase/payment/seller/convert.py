@@ -1,6 +1,6 @@
 from myus.domain.payment.plan import PLAN_MAP, get_plan
 from myus.domain.payment.product.interface import FilterOption as ProductFilterOption, PageOption as ProductPageOption, SortOption as ProductSortOption, ProductInterface
-from myus.domain.payment.seller.data import PaymentSellerData
+from myus.domain.payment.seller.data import SELLER_COUNTRIES, PaymentSellerData
 from myus.domain.payment.seller.interface import FilterOption as PaymentSellerFilterOption, PageOption as PaymentSellerPageOption, SortOption as PaymentSellerSortOption, PaymentSellerInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
@@ -40,6 +40,10 @@ def get_seller_currency_data(user_id: int) -> Result[Currency, AccessError]:
     if user is None or plan is None or not plan.is_paid_content:
         log.info("plan required", user_id=user_id)
         return Result.err(ForbiddenError("error.paidContentPlanRequired"))
+
+    if user.profile.country not in SELLER_COUNTRIES:
+        log.info("seller country unavailable", user_id=user_id)
+        return Result.err(ForbiddenError("error.sellerCountryUnavailable"))
 
     obj_ret = get_payment_seller_data(user_id)
     if obj_ret.is_err:

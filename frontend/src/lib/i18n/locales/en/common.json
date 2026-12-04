@@ -94,16 +94,16 @@
     "cancelRevokeFailed": "Failed to undo the cancellation. Please try again later",
     "paidContentPlanRequired": "Selling content is available on the Standard plan or higher",
     "highPricePlanRequired": "Prices above ¥5,000 for blogs and pictures and ¥10,000 for paid chats are available on the Premium plan or higher",
-    "priceRange": "Enter a price between 300 and 50,000. For USD, enter 3.00 to 500.00",
-    "priceUnit": "Enter the price in steps of 10. For USD, use steps of 0.10",
+    "priceRange": "Enter a price between 300 and 50,000",
+    "priceUnit": "Enter the price in steps of 10",
     "paidTextRequired": "Enter the paid section when you set a price",
     "freePagesRange": "Enter free pages from 0 up to one less than the number of pages",
-    "comicPriceRange": "Enter a price between 300 and 5,000. For USD, enter 3.00 to 50.00",
-    "picturePriceRange": "Enter a price between 300 and 50,000. For USD, enter 3.00 to 500.00",
+    "comicPriceRange": "Enter a price between 300 and 5,000",
+    "picturePriceRange": "Enter a price between 300 and 50,000",
     "hiresInvalid": "Choose a 24-bit FLAC file at 48kHz to 192kHz",
-    "hiresPriceRange": "Enter a price between 300 and 5,000. For USD, enter 3.00 to 50.00",
+    "hiresPriceRange": "Enter a price between 300 and 5,000",
     "hiresLongPlanRequired": "Hi-Res audio of 1 hour or longer can be posted on the Premium plan or higher",
-    "chatPriceRange": "Enter a price between 500 and 50,000. For USD, enter 5.00 to 500.00",
+    "chatPriceRange": "Enter a price between 500 and 50,000",
     "salePeriodRequired": "To sell a chat with a period, enter when sales close",
     "salePeriodAfterPeriod": "Set the sales close date before the end of the period",
     "salePeriodShortened": "You cannot move the sales close date earlier because someone has bought it",
@@ -128,6 +128,7 @@
     "joinSelf": "You cannot become a member of your own channel",
     "joined": "You are already a member",
     "membersOnly": "Only members can buy this",
+    "sellerCountryUnavailable": "Only users whose country/region is Japan can register an account",
     "sellerOnboardFailed": "Could not start the account registration. Please try again later",
     "sellerNotEnabled": "The account to receive earnings is not registered",
     "adNotFound": "Advertisement not found",
@@ -812,9 +813,6 @@
       "cancelConfirm": "Are you sure you want to cancel?",
       "cancelNotice": "You can keep using your current plan until the next renewal date, after which you will be on the Free plan.",
       "renewalNotice": "Paid plans renew automatically every month. You can cancel at any time and keep using your plan until the next renewal date.",
-      "currencyByCountry": "Prices are shown in the currency for your country/region.",
-      "currencyBySubscription": "Prices are shown in your subscription currency.",
-      "changeCountry": "Change country/region",
       "cancelReserved": "Cancellation scheduled. You can use your plan until {{periodEnd}}",
       "cancelScheduled": "Your plan will be canceled on {{periodEnd}}",
       "revoke": "Undo cancellation",
@@ -1215,7 +1213,7 @@
       "article9": {
         "title": "Article 9. Membership",
         "p1": "Users on the Premium plan or higher who have registered an account to receive earnings can open a membership for each channel.",
-        "p2": "The poster sets the monthly price between ¥300 and ¥10,000, or between $3 and $100 in US dollars. A new price applies only to people who join after the change.",
+        "p2": "The poster sets the monthly price between ¥300 and ¥10,000. A new price applies only to people who join after the change.",
         "p3": "Members pay on the day they join, and the membership then renews automatically every month. Members can see the members-only posts and chats on that channel.",
         "p4": "Members can cancel at any time and can still see members-only content until the end of the paid period. No prorated refund is given.",
         "p5": "At the time of each monthly payment, the payment minus 15% is sent to the poster. The operator pays the payment processing fees.",
@@ -1329,7 +1327,7 @@
       },
       "price": {
         "label": "Price",
-        "content": "Prices of paid plans are shown on the plans page, prices of paid content and paid chats are shown on each page, monthly membership prices are shown on the user page and on members-only posts, and prices of site-wide ads are shown on the application page. Prices are shown in yen in Japan and in US dollars in other countries. Paid content, paid chats, and memberships are priced in the creator's country's currency. All prices include tax."
+        "content": "Prices of paid plans are shown on the plans page, prices of paid content and paid chats are shown on each page, monthly membership prices are shown on the user page and on members-only posts, and prices of site-wide ads are shown on the application page. Prices are shown in yen and include tax."
       },
       "extraFee": {
         "label": "Additional fees",
@@ -1739,7 +1737,7 @@
         "currency": {
           "title": "Currency and prices",
           "items": {
-            "i1": "Prices are set in the creator's country's currency: yen in Japan and US dollars elsewhere. Buyers pay in that currency.",
+            "i1": "Prices are set in yen. Only users whose country/region is Japan can register an account and sell.",
             "i2": "If you downgrade your plan, works that already have a price stay available."
           }
         },
@@ -1794,7 +1792,7 @@
         "nav": "Plans",
         "eyebrow": "PLANS",
         "title": "Plans",
-        "lead": "Basic features such as posting, comments, and follows are available on the Free plan. Paid plans renew automatically every month, and you can cancel anytime. You pay in yen from Japan and in US dollars from other countries.",
+        "lead": "Basic features such as posting, comments, and follows are available on the Free plan. Paid plans renew automatically every month, and you can cancel anytime. You pay in yen.",
         "groups": {
           "post": "Posting",
           "advertise": "Ads",

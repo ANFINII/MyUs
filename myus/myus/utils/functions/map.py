@@ -50,11 +50,7 @@ def country_locale(country: Country) -> Locale:
 
 
 def country_currency(country: Country) -> Currency:
-    match country:
-        case Country.JP:
-            return Currency.JPY
-        case _:
-            return Currency.USD
+    return Currency.JPY
 
 
 def product_media_type(product_type: ProductType) -> MediaType | None:
