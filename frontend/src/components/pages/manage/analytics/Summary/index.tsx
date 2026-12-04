@@ -31,14 +31,13 @@ export default function AnalyticsSummary(props: Props): React.JSX.Element {
           <button key={c.key} type="button" className={cx(style.card, c.key === card.key && style.active)} onClick={() => setCardKey(c.key)}>
             <span className={style.card_label}>{c.label}</span>
             <span className={style.card_total}>{c.total}</span>
+            {c.isUp === undefined && c.note && <span className={style.card_note}>{c.note}</span>}
             <span className={style.card_foot}>
-              {c.isUp !== undefined ? (
+              {c.isUp !== undefined && (
                 <span className={style.chip} title={t('manage.analytics.rate', { rate: c.note })}>
                   <IconCaret size="10" type={c.isUp ? 'up' : 'down'} />
                   {c.note}
                 </span>
-              ) : (
-                <span className={style.card_note}>{c.note}</span>
               )}
               <Sparkline values={c.values} />
             </span>

@@ -9,8 +9,8 @@ import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
 import DataTable, { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
-import SelectBox from 'components/parts/Input/SelectBox'
 import Link from 'components/parts/Link'
+import Select from 'components/parts/Select'
 import Tabs from 'components/parts/Tabs'
 import PlanHint from 'components/widgets/PlanHint'
 import style from './Analytics.module.scss'
@@ -83,8 +83,11 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
     <Main title="Analytics" type="table" isFooter={false}>
       <div className={style.analytics}>
         <div className={style.filter}>
-          <SelectBox label={t('manage.analytics.media')} value={params.mediaType ?? ''} options={mediaTypeOptions} size="s" onChange={handleMediaType} />
-          <Tabs items={periodItems} selected={params.period} onSelect={handlePeriod} />
+          <label className={style.media_filter}>
+            {t('manage.analytics.media')}
+            <Select value={params.mediaType ?? ''} options={mediaTypeOptions} className={style.media_select} onChange={handleMediaType} />
+          </label>
+          <Tabs items={periodItems} selected={params.period} type="pill" onSelect={handlePeriod} />
         </div>
 
         <AnalyticsSummary cards={cards} countedFrom={data.countedFrom} />

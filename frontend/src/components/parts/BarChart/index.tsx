@@ -38,7 +38,7 @@ export default function BarChart(props: Props): React.JSX.Element {
       </div>
       <div className={style.body}>
         <span className={style.max}>{formatValue(max)}</span>
-        <div className={style.plot}>
+        <div className={cx(style.plot, type === 'diverge' && style.diverge)}>
           {labels.map((_, i) => (
             <div key={i} className={cx(style.column, type === 'stack' && style.stack)} title={title(i)}>
               {type === 'stack' && series.map((s, k) => <span key={k} className={cx(style.bar, style[`series_${k}`])} style={{ height: percent(s.values[i] ?? 0) }} />)}

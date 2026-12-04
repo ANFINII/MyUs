@@ -8,8 +8,30 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: flex-end;
+    align-items: center;
     gap: 12px;
+  }
+
+  .media_filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 12px;
+    font-size: 13px;
+    color: rgb(100, 100, 100);
+    border: 1px solid rgb(225, 225, 225);
+    border-radius: 8px;
+    background: rgb(255, 255, 255);
+  }
+
+  .media_select.media_select {
+    font-size: 13px;
+    font-weight: bold;
+    color: rgb(40, 40, 40);
+    border: none;
+    background: transparent;
+    cursor: pointer;
   }
 
   .back {
@@ -64,7 +86,7 @@
   .cards {
     display: grid;
     gap: 12px;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   }
 
   .card {
@@ -72,12 +94,13 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
-    padding: 16px 20px;
+    min-width: 0;
+    padding: 16px 18px;
     font: inherit;
     text-align: left;
     color: rgb(60, 60, 60);
-    border: 2px solid rgb(220, 220, 220);
-    border-radius: 8px;
+    border: 2px solid rgb(230, 230, 230);
+    border-radius: 12px;
     background: rgb(255, 255, 255);
     cursor: pointer;
 
@@ -127,8 +150,8 @@
     flex-direction: column;
     gap: 12px;
     padding: 20px 24px;
-    border: 1px solid rgb(220, 220, 220);
-    border-radius: 8px;
+    border: 1px solid rgb(230, 230, 230);
+    border-radius: 12px;
     background: rgb(255, 255, 255);
 
     .section_head {

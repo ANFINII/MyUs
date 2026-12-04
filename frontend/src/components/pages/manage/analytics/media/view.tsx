@@ -67,7 +67,7 @@ export default function ManageAnalyticsMedia(props: Props): React.JSX.Element {
               </Link>
             </div>
           </div>
-          <Tabs items={periodItems} selected={period} onSelect={handlePeriod} />
+          <Tabs items={periodItems} selected={period} type="pill" onSelect={handlePeriod} />
         </div>
 
         <AnalyticsSummary cards={cards} countedFrom={data.countedFrom} />
