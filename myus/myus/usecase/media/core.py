@@ -13,7 +13,7 @@ from .main.chat.core import get_chats
 from .main.comic.core import get_comics
 from .main.picture.core import get_pictures
 from .main.video.core import get_videos
-from ..analytics.convert import save_watch_history_data
+from ..analytics.convert import media_analytics_data, save_watch_history_data
 from ..user.core import get_user_data
 
 
@@ -82,7 +82,7 @@ def increment_media_view(user_id: int | None, media_type: MediaType, ulid: str, 
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    view_ret = atomic_result(lambda: save_view_count_data(media_type, obj.id, obj.view_count, obj.channel.owner.id, ip_address, obj.category.ulid, region, source))
+    view_ret = atomic_result(lambda: save_view_count_data(media_type, obj.id, obj.view_count, media_analytics_data(media_type, obj), ip_address, obj.category.ulid, region, source))
     if view_ret.is_err:
         return Result.err(view_ret.err_value)
 

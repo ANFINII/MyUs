@@ -5,8 +5,8 @@ from myus.domain.subscribe.data import SubscribeData
 from myus.domain.subscribe.interface import FilterOption, SubscribeInterface
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
-from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric
-from ..analytics.convert import save_analytics_count_data
+from myus.utils.enum.analytics import AnalyticsMetric
+from ..analytics.convert import channel_analytics_data, save_analytics_daily_data
 
 
 @Result.shield_exception()
@@ -30,7 +30,7 @@ def save_subscribe_data(user_id: int, channel: ChannelData, subscribe: Subscribe
     is_active = subscribe.is_active if subscribe is not None else False
     if is_active != is_subscribe:
         metric = AnalyticsMetric.SUBSCRIBE if is_subscribe else AnalyticsMetric.UNSUBSCRIBE
-        analytics_ret = save_analytics_count_data(channel.owner.id, AnalyticsObjectType.CHANNEL, channel.id, metric)
+        analytics_ret = save_analytics_daily_data(channel_analytics_data(channel), metric)
         if analytics_ret.is_err:
             return Result.err(analytics_ret.err_value)
 

@@ -3,6 +3,7 @@ from myus.domain.media.video.interface import VideoInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result, ValidateError, ValidationError
+from myus.utils.enum.analytics import AnalyticsObjectType
 from myus.utils.enum.media import CommentTypeNo, MediaType
 from myus.utils.enum.notification import NotificationObjectType
 from myus.utils.enum.upload import MediaUpload
@@ -11,6 +12,7 @@ from myus.utils.functions.media import is_stored_media
 from ...collection.series.convert import delete_series_media_data
 from ...interaction.comment.convert import delete_comments_data
 from ...metadata.relation.convert import delete_media_relation_data
+from ....analytics.convert import delete_analytics_data, save_analytics_data
 from ....notification.convert import delete_notification_data
 from ....payment.subscription.convert import get_video_max_size_data
 
@@ -35,6 +37,10 @@ def save_video_data(data: VideoData) -> Result[None, FatalError]:
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
+    analytics_ret = save_analytics_data(AnalyticsObjectType.VIDEO, data.id, data.category.id, data.published_at)
+    if analytics_ret.is_err:
+        return Result.err(analytics_ret.err_value)
+
 
     return Result.ok(None)
 
@@ -45,6 +51,10 @@ def delete_video_data(ids: list[int]) -> Result[None, FatalError]:
     delete_ret = repo.bulk_delete(ids)
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
+
+    analytics_ret = delete_analytics_data(AnalyticsObjectType.VIDEO, ids)
+    if analytics_ret.is_err:
+        return Result.err(analytics_ret.err_value)
 
     notification_ret = delete_notification_data(NotificationObjectType.VIDEO, ids)
     if notification_ret.is_err:

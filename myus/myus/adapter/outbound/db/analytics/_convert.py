@@ -1,14 +1,12 @@
-from myus.db.models.analytics import AnalyticsCount
-from myus.domain.analytics.data import AnalyticsCountData
-from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsSource
+from myus.db.models.analytics import AnalyticsDaily
+from myus.domain.analytics.data import AnalyticsDailyData
+from myus.utils.enum.analytics import AnalyticsMetric, AnalyticsSource
 
 
-def convert_data(obj: AnalyticsCount) -> AnalyticsCountData:
-    return AnalyticsCountData(
+def convert_data(obj: AnalyticsDaily) -> AnalyticsDailyData:
+    return AnalyticsDailyData(
         id=obj.id,
-        owner_id=obj.owner_id,
-        object_type=AnalyticsObjectType(obj.object_type),
-        object_id=obj.object_id,
+        analytics_id=obj.analytics_id,
         metric=AnalyticsMetric(obj.metric),
         source=AnalyticsSource(obj.source) if obj.source != "" else None,
         position=obj.position,

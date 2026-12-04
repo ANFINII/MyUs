@@ -6,7 +6,7 @@ from myus.domain.media.common import FilterOption as MediaFilterOption, PageOpti
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FindError, ForbiddenError, NotFoundError, Result
-from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric
+from myus.utils.enum.analytics import AnalyticsMetric
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.functions.map import comment_type_no_map
@@ -14,7 +14,7 @@ from myus.utils.functions.transaction import atomic_result
 from .convert import get_comment_data, save_comment_data, delete_comment_data
 from .dto import CommentCreateDTO, CommentDTO
 from ...common import get_media_repository
-from ....analytics.convert import save_analytics_count_data
+from ....analytics.convert import media_analytics_data, save_analytics_daily_data
 from ....notification.convert import create_notification_data
 from ....user.convert import get_author_data
 
@@ -90,7 +90,7 @@ def create_comment(user_id: int, input: CommentCreateDTO) -> Result[CommentDTO, 
     assert len(objs) > 0, "error.commentCreateFailed"
     obj = objs[0]
 
-    count_ret = save_analytics_count_data(medias[0].channel.owner.id, AnalyticsObjectType(input.type_name.value), media_ids[0], AnalyticsMetric.COMMENT)
+    count_ret = save_analytics_daily_data(media_analytics_data(MediaType(input.type_name.value), medias[0]), AnalyticsMetric.COMMENT)
     if count_ret.is_err:
         return Result.err(count_ret.err_value)
 

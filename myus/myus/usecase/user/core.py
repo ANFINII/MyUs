@@ -4,12 +4,12 @@ from myus.domain.user.data import UserAllData
 from myus.domain.user.interface import FilterOption, PageOption, SortOption, UserInterface
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, FindError, NotFoundError, Result
-from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric
+from myus.utils.enum.analytics import AnalyticsMetric
 from myus.utils.enum.like import LikeObjectType
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from .dto import LikeDTO
-from ..analytics.convert import save_analytics_count_data
+from ..analytics.convert import media_analytics_data, save_analytics_daily_data
 from ..like.convert import save_like_data
 from ..media.common import get_media_repository
 from ..notification.convert import create_notification_data, delete_notification_data
@@ -56,7 +56,7 @@ def like_media(user_id: int, media_type: MediaType, ulid: str) -> Result[LikeDTO
 
     is_like, like_count = like_ret.ok_value
     metric = AnalyticsMetric.LIKE if is_like else AnalyticsMetric.UNLIKE
-    count_ret = save_analytics_count_data(medias[0].channel.owner.id, AnalyticsObjectType(media_type.value), ids[0], metric)
+    count_ret = save_analytics_daily_data(media_analytics_data(media_type, medias[0]), metric)
     if count_ret.is_err:
         return Result.err(count_ret.err_value)
 
