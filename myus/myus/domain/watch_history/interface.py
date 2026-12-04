@@ -41,3 +41,7 @@ class WatchHistoryInterface(ABC):
     @abstractmethod
     def bulk_save(self, objs: list[WatchHistoryData]) -> Result[list[int], FatalError]:
         ...
+
+    @abstractmethod
+    def bulk_delete(self, ids: list[int]) -> Result[None, FatalError]:
+        ...

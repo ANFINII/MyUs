@@ -945,7 +945,9 @@
     "removedToast": "Removed from watch later"
   },
   "watchHistory": {
-    "none": "No history yet"
+    "none": "No history yet",
+    "delete": "Clear history",
+    "deleteConfirm": "All of your watch history will be cleared. This cannot be undone"
   },
   "follow": {
     "follow": "Follow",

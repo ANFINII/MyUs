@@ -57,3 +57,18 @@ def get_watch_history(user_id: int) -> Result[HomeDTO, FatalError]:
     pictures, _ = pictures_ret.ok_value
     chats, _ = chats_ret.ok_value
     return Result.ok(HomeDTO(videos=videos, audios=audios, blogs=blogs, comics=comics, pictures=pictures, chats=chats))
+
+
+@Result.shield_exception()
+def delete_watch_history(user_id: int) -> Result[None, FatalError]:
+    repo = injector.get(WatchHistoryInterface)
+    ids_ret = repo.get_ids(FilterOption(user_id=user_id), SortOption(), PageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    delete_ret = repo.bulk_delete(ids)
+    if delete_ret.is_err:
+        return Result.err(delete_ret.err_value)
+
+    return Result.ok(None)

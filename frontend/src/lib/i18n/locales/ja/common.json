@@ -934,7 +934,9 @@
     "removedToast": "後で見るから外しました"
   },
   "watchHistory": {
-    "none": "まだ見た作品がありません"
+    "none": "まだ見た作品がありません",
+    "delete": "履歴を消す",
+    "deleteConfirm": "視聴履歴をすべて消します。消した履歴は元に戻せません"
   },
   "follow": {
     "follow": "フォローする",
