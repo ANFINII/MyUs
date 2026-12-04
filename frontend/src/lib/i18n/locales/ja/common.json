@@ -760,7 +760,7 @@
       "title": "カスタム設定",
       "description": "全体広告の自動再生、再生バーの色、プレイヤーの色など、自分の見え方を設定",
       "advertise": "全体広告",
-      "historyPaused": "視聴履歴を止める",
+      "historyPaused": "視聴履歴を停止",
       "barColor": "再生バーの色",
       "playerColor": "プレイヤーの色",
       "barColors": {
