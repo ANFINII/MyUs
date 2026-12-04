@@ -4,6 +4,7 @@ from .channel import *
 from .collection import *
 from .es import *
 from .interaction import *
+from .log import *
 from .media import *
 from .metadata import *
 from .moderation import *
