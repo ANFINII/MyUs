@@ -152,7 +152,7 @@ section { scroll-margin-top: 16px; }
     <li><b>4</b><span>常に動くサービス</span></li>
     <li><b>3</b><span>CloudFront の配信</span></li>
     <li><b>15</b><span>Terraform のスタック</span></li>
-    <li><b>$130</b><span>月の費用の目安</span></li>
+    <li><b>$100</b><span>月の費用の目安</span></li>
   </ul>
   <nav aria-label="目次"><ul class="toc">
     <li><a href="#request">リクエストの流れ</a></li>
@@ -392,7 +392,7 @@ section { scroll-margin-top: 16px; }
   <div class="sh"><h2>変更の記録</h2><span class="k">changelog</span></div>
   <p class="sub">本番の構成を変えた日と内容。新しい順</p>
   <ul class="log">
-    <li><span class="d">2026-12-04</span><ul class="items"><li>API・worker・encoder・Redis を、EC2 の Docker Compose から ECS Fargate のサービスに移した。CloudFront の VPC オリジンは内部の ALB につなぐ。notifier は EventBridge Scheduler が起動する</li><li>EC2 を消した。DB へのトンネルと SQL を流す作業は ECS のタスクに移した。予算の通知は月 $140 にした</li></ul></li>
+    <li><span class="d">2026-12-04</span><ul class="items"><li>API・worker・encoder・Redis を、EC2 の Docker Compose から ECS Fargate のサービスに移した。CloudFront の VPC オリジンは内部の ALB につなぐ。notifier は EventBridge Scheduler が起動する</li><li>EC2 を消した。DB へのトンネルと SQL を流す作業は ECS のタスクに移した。予算の通知は月 $140 にした</li><li>encoder を Fargate Spot にした</li></ul></li>
   </ul>
 </section>
 <p class="lead" style="font-size:12px">AWS のアイコンは AWS Architecture Icons、技術のロゴは Simple Icons（CC0）を使っている。</p>

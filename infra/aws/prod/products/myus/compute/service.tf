@@ -1,8 +1,8 @@
 locals {
   services = {
-    backend = { desired_count = 1 }
-    worker  = { desired_count = 1 }
-    encoder = { desired_count = 1 }
+    backend = { desired_count = 1, is_spot = false }
+    worker  = { desired_count = 1, is_spot = false }
+    encoder = { desired_count = 1, is_spot = true }
   }
 }
 
@@ -44,7 +44,18 @@ resource "aws_ecs_service" "app" {
   cluster         = aws_ecs_cluster.main.id
   task_definition = aws_ecs_task_definition.app[each.key].arn
   desired_count   = each.value.desired_count
-  launch_type     = "FARGATE"
+  launch_type     = each.value.is_spot ? null : "FARGATE"
+
+  force_new_deployment = each.value.is_spot
+
+  dynamic "capacity_provider_strategy" {
+    for_each = each.value.is_spot ? [1] : []
+
+    content {
+      capacity_provider = "FARGATE_SPOT"
+      weight            = 1
+    }
+  }
 
   enable_execute_command = each.key == "backend"
 
