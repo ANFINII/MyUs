@@ -63,6 +63,7 @@ locals {
 
   # parameters variables
   parameter_store_name_prefix = data.terraform_remote_state.parameters.outputs.parameter_store_name_prefix
+  ssm_secret_parameters       = data.terraform_remote_state.parameters.outputs.ssm_secret_parameters
 
   # database variables
   mysql = data.terraform_remote_state.database.outputs.mysql
