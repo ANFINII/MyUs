@@ -56,9 +56,9 @@ class CommentLike(models.Model):
 class MediaLike(models.Model):
     """MediaLike"""
     id         = models.BigAutoField(primary_key=True)
+    user       = models.ForeignKey(User, on_delete=models.CASCADE, related_name="media_likes")
     media_type = models.CharField(max_length=7, choices=MEDIA_TYPE_CHOICES)
     object_id  = models.PositiveBigIntegerField()
-    user       = models.ForeignKey(User, on_delete=models.CASCADE, related_name="media_likes")
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
