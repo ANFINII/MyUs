@@ -88,9 +88,9 @@ jobs:
             ' current.json > next.json
             arn=$(aws ecs register-task-definition --cli-input-json file://next.json --query taskDefinition.taskDefinitionArn --output text)
             echo "$name: $arn"
-            if [ "$name" != notifier ]; then
+            if [ "$name" != notifier ] && [ "$name" != encoder ]; then
               aws ecs update-service --cluster "$CLUSTER" --service "$name" --task-definition "$arn" > /dev/null
             fi
           done
 
-          aws ecs wait services-stable --cluster "$CLUSTER" --services backend worker encoder
+          aws ecs wait services-stable --cluster "$CLUSTER" --services backend worker
