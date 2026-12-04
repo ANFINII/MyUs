@@ -1,4 +1,4 @@
-from typing import Any, Protocol, TypeVar
+from typing import Protocol, TypeVar
 from django.db import transaction
 from django.db.models import Model
 from django.db.models.query import QuerySet
@@ -38,12 +38,3 @@ def get_save_new_ids(models: list[T], update_fields: list[str]) -> list[int]:
             type(existing_models[0])._default_manager.bulk_create(existing_models, update_conflicts=True, update_fields=update_fields)
 
     return [m.pk for m in new_models]
-
-
-def toggle_like(like: Any, user_id: int) -> tuple[bool, int]:
-    is_like = like.filter(id=user_id).exists()
-    if is_like:
-        like.remove(user_id)
-    else:
-        like.add(user_id)
-    return (not is_like, like.count())

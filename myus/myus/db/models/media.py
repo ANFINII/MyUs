@@ -7,7 +7,6 @@ from myus.utils.functions.file import audio_upload, comic_storage, comic_upload,
 from .base import MediaModel
 from .channel import Channel
 from .metadata import Category
-from .user import User
 
 
 # Video
@@ -25,7 +24,6 @@ class Video(MediaModel, models.Model):
     encode_status = models.CharField(max_length=10, choices=ENCODE_STATUS_CHOICES, default=EncodeStatus.ENCODING)
     is_ad_shown   = models.BooleanField()
     view_count    = models.IntegerField(default=0)
-    like          = models.ManyToManyField(User, related_name="video_like", blank=True)
     is_limited    = models.BooleanField()
     is_published  = models.BooleanField()
     published_at  = models.DateTimeField()
@@ -57,7 +55,6 @@ class Audio(MediaModel, models.Model):
     gain          = models.FloatField(default=0)
     encode_status = models.CharField(max_length=10, choices=ENCODE_STATUS_CHOICES)
     view_count    = models.IntegerField(default=0)
-    like          = models.ManyToManyField(User, related_name="audio_like", blank=True)
     is_limited    = models.BooleanField()
     is_published  = models.BooleanField()
     published_at  = models.DateTimeField()
@@ -103,7 +100,6 @@ class Blog(MediaModel, models.Model):
     image        = models.ImageField(upload_to=image_upload, max_length=255, blank=True)
     is_promotion = models.BooleanField()
     view_count   = models.IntegerField(default=0)
-    like         = models.ManyToManyField(User, related_name="blog_like", blank=True)
     is_limited   = models.BooleanField()
     is_published = models.BooleanField()
     published_at = models.DateTimeField()
@@ -131,7 +127,6 @@ class Comic(MediaModel, models.Model):
     image        = models.ImageField(upload_to=image_upload, max_length=255, blank=True)
     free_pages   = models.IntegerField()
     view_count   = models.IntegerField(default=0)
-    like         = models.ManyToManyField(User, related_name="comic_like", blank=True)
     is_limited   = models.BooleanField()
     is_published = models.BooleanField()
     published_at = models.DateTimeField()
@@ -174,7 +169,6 @@ class Picture(MediaModel, models.Model):
     image         = models.ImageField(upload_to=image_upload, max_length=255, blank=True)
     is_commercial = models.BooleanField()
     view_count    = models.IntegerField(default=0)
-    like          = models.ManyToManyField(User, related_name="picture_like", blank=True)
     is_limited    = models.BooleanField()
     is_published  = models.BooleanField()
     published_at  = models.DateTimeField()
@@ -220,7 +214,6 @@ class Chat(MediaModel, models.Model):
     ends_on      = models.DateField(blank=True, null=True)
     sale_ends_on = models.DateField(blank=True, null=True)
     view_count   = models.IntegerField(default=0)
-    like         = models.ManyToManyField(User, related_name="chat_like", blank=True)
     is_limited   = models.BooleanField()
     is_published = models.BooleanField()
     published_at = models.DateTimeField()

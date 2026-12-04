@@ -213,13 +213,12 @@ class VideoAdmin(ImportExportModelAdmin):
     list_select_related = ("channel",)
     search_fields = ("title", "channel__owner__nickname", "created_at")
     ordering = ("channel", "-created_at")
-    filter_horizontal = ("like",)
     readonly_fields = ("total_like", "comment_count", "created_at", "updated_at")
     # inlines = [CommentInlineAdmin]
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "title", "content", "image", "video", "convert", "like", "view_count", "is_limited", "is_published", "published_at")}),
+        ("編集項目", {"fields": ("channel", "title", "content", "image", "video", "convert", "view_count", "is_limited", "is_published", "published_at")}),
         ("確認項目", {"fields": ("total_like", "comment_count", "created_at", "updated_at")})
     ]
 
@@ -230,13 +229,12 @@ class AudioAdmin(ImportExportModelAdmin):
     list_select_related = ("channel",)
     search_fields = ("title", "channel__owner__nickname", "created_at")
     ordering = ("channel", "-created_at")
-    filter_horizontal = ("like",)
     readonly_fields = ("total_like", "comment_count", "created_at", "updated_at")
     # inlines = [CommentInlineAdmin]
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "title", "content", "lyric", "audio", "like", "view_count", "is_limited", "is_published", "published_at")}),
+        ("編集項目", {"fields": ("channel", "title", "content", "lyric", "audio", "view_count", "is_limited", "is_published", "published_at")}),
         ("確認項目", {"fields": ("total_like", "comment_count", "created_at", "updated_at")})
     ]
 
@@ -247,13 +245,12 @@ class ComicAdmin(ImportExportModelAdmin):
     list_select_related = ("channel",)
     search_fields = ("title", "channel__owner__nickname", "created_at")
     ordering = ("channel", "-created_at")
-    filter_horizontal = ("like",)
     readonly_fields = ("total_like", "comment_count", "created_at", "updated_at")
     # inlines = [CommentInlineAdmin, ComicPageInlineAdmin]
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "title", "content", "image", "like", "view_count", "is_limited", "is_published", "published_at")}),
+        ("編集項目", {"fields": ("channel", "title", "content", "image", "view_count", "is_limited", "is_published", "published_at")}),
         ("確認項目", {"fields": ("total_like", "comment_count", "created_at", "updated_at")})
     ]
 
@@ -264,13 +261,12 @@ class PictureAdmin(ImportExportModelAdmin):
     list_select_related = ("channel",)
     search_fields = ("title", "channel__owner__nickname", "created_at")
     ordering = ("channel", "-created_at")
-    filter_horizontal = ("like",)
     readonly_fields = ("total_like", "comment_count", "created_at", "updated_at")
     # inlines = [CommentInlineAdmin]
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "title", "content", "image", "is_commercial", "like", "view_count", "is_limited", "is_published", "published_at")}),
+        ("編集項目", {"fields": ("channel", "title", "content", "image", "is_commercial", "view_count", "is_limited", "is_published", "published_at")}),
         ("確認項目", {"fields": ("total_like", "comment_count", "created_at", "updated_at")})
     ]
 
@@ -281,13 +277,12 @@ class BlogAdmin(ImportExportModelAdmin):
     list_select_related = ("channel",)
     search_fields = ("title", "channel__owner__nickname", "created_at")
     ordering = ("channel", "-created_at")
-    filter_horizontal = ("like",)
     readonly_fields = ("total_like", "comment_count", "created_at", "updated_at")
     # inlines = [CommentInlineAdmin]
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "title", "content", "richtext", "image", "like", "view_count", "is_limited", "is_published", "published_at", "is_promotion")}),
+        ("編集項目", {"fields": ("channel", "title", "content", "richtext", "image", "view_count", "is_limited", "is_published", "published_at", "is_promotion")}),
         ("確認項目", {"fields": ("total_like", "comment_count", "created_at", "updated_at")})
     ]
 
@@ -298,13 +293,12 @@ class ChatAdmin(ImportExportModelAdmin):
     list_select_related = ("channel",)
     search_fields = ("title", "channel__owner__nickname", "created_at")
     ordering = ("channel", "-created_at")
-    filter_horizontal = ("like",)
     readonly_fields = ("total_like", "thread_count", "joined_count", "created_at", "updated_at")
     inlines = [MessageInlineAdmin]
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("channel", "title", "content", "like", "view_count", "ends_on", "sale_ends_on", "is_limited", "is_published", "published_at")}),
+        ("編集項目", {"fields": ("channel", "title", "content", "view_count", "ends_on", "sale_ends_on", "is_limited", "is_published", "published_at")}),
         ("確認項目", {"fields": ("total_like", "thread_count", "joined_count", "created_at", "updated_at")})
     ]
 
@@ -365,12 +359,11 @@ class CommentAdmin(ImportExportModelAdmin):
     list_select_related = ("author", "parent")
     search_fields = ("text", "author__nickname", "created_at", "updated_at")
     ordering = ("created_at",)
-    filter_horizontal = ("like",)
     readonly_fields = ("total_like", "reply_count", "created_at", "updated_at")
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("author", "parent", "text", "like", "type_no", "type_name", "object_id")}),
+        ("編集項目", {"fields": ("author", "parent", "text", "type_no", "type_name", "object_id")}),
         ("確認項目", {"fields": ("total_like", "reply_count", "created_at", "updated_at")})
     ]
 
