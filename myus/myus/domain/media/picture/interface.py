@@ -26,6 +26,10 @@ class PictureInterface(ABC):
         ...
 
     @abstractmethod
+    def save_like(self, media_id: int, user_id: int) -> Result[tuple[bool, int], FatalError]:
+        ...
+
+    @abstractmethod
     def count(self, filter: FilterOption) -> Result[int, FatalError]:
         ...
 

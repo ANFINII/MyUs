@@ -2,7 +2,6 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
-from myus.utils.enum.media import MediaType
 from .data import UserAllData
 
 
@@ -48,14 +47,6 @@ class UserInterface(ABC):
 
     @abstractmethod
     def authenticate(self, login_id: str, password: str) -> Result[int | None, FatalError]:
-        ...
-
-    @abstractmethod
-    def media_like(self, user_id: int, media_type: MediaType, media_id: int) -> Result[tuple[bool, int], FatalError]:
-        ...
-
-    @abstractmethod
-    def comment_like(self, user_id: int, comment_id: int) -> Result[tuple[bool, int], FatalError]:
         ...
 
     @abstractmethod
