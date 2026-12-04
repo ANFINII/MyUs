@@ -50,19 +50,3 @@ class Subscribe(models.Model):
             models.UniqueConstraint(fields=["user", "channel"], name="uq_subscribe_user_id_channel_id"),
         ]
 
-
-class ChannelView(models.Model):
-    """ChannelView"""
-    id        = models.BigAutoField(primary_key=True)
-    user      = models.ForeignKey(User, on_delete=models.CASCADE)
-    channel   = models.ForeignKey(Channel, on_delete=models.CASCADE)
-    viewed_on = models.DateField()
-
-    def __str__(self):
-        return f"{self.user} : {self.channel}"
-
-    class Meta:
-        db_table = "channel_view"
-        verbose_name_plural = "02 ChannelView"
-        constraints = [models.UniqueConstraint(fields=["user", "channel", "viewed_on"], name="uq_channel_view_user_id_channel_id_viewed_on")]
-        indexes = [models.Index(fields=["channel", "viewed_on"], name="ix_channel_view_channel_viewed")]

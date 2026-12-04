@@ -1,6 +1,6 @@
 from django.db.models import Count, F, Min, OuterRef, Q, Subquery
 from django.db.models.query import QuerySet
-from myus.db.models.channel import ChannelView
+from myus.db.models.analytics import ChannelView
 from myus.domain.analytics.channel_view.data import ChannelViewData
 from myus.domain.analytics.channel_view.interface import ChannelViewInterface, FilterOption, PageOption, SortOption
 from myus.domain.analytics.data import AnalyticsDayTotalData

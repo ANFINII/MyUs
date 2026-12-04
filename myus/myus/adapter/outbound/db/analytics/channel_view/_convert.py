@@ -1,4 +1,4 @@
-from myus.db.models.channel import ChannelView
+from myus.db.models.analytics import ChannelView
 from myus.domain.analytics.channel_view.data import ChannelViewData
 
 
