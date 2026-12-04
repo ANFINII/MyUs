@@ -1,5 +1,5 @@
 from django.db import transaction
-from django.db.models import Count, Prefetch, F
+from django.db.models import Prefetch, F
 from django.db.models.query import QuerySet
 from myus.db.models.media import Picture, PictureImage
 from myus.domain.media.common import FilterOption, PageOption, SortOption
@@ -9,8 +9,8 @@ from myus.domain.media.picture.validation import validate
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.media import MediaType
 from ._convert import convert_data, marshal_data, marshal_image_data
-from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_queryset, save_hashtags
-from ...common import get_save_new_ids, sort_ids, toggle_like
+from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_queryset, is_media_liked, like_count_expression, save_hashtags, toggle_media_like
+from ...common import get_save_new_ids, sort_ids
 
 
 PICTURE_FIELDS = ["channel_id", "category_id", "title", "content", "image", "is_commercial", "is_limited", "is_published", "published_at", "updated_at"]
@@ -20,7 +20,7 @@ PICTURE_IMAGE_FIELDS = ["sequence"]
 class PictureRepository(PictureInterface):
     def queryset(self) -> QuerySet[Picture]:
         images_prefetch = Prefetch("images", queryset=PictureImage.objects.order_by("sequence"))
-        return Picture.objects.select_related("channel", "channel__owner", "category").prefetch_related(images_prefetch).annotate(like_count=Count("like"))
+        return Picture.objects.select_related("channel", "channel__owner", "category").prefetch_related(images_prefetch).annotate(like_count=like_count_expression(MediaType.PICTURE))
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
@@ -65,12 +65,11 @@ class PictureRepository(PictureInterface):
 
     @Result.shield_exception()
     def is_liked(self, media_id: int, user_id: int) -> Result[bool, FatalError]:
-        return Result.ok(Picture.objects.filter(id=media_id, like__id=user_id).exists())
+        return Result.ok(is_media_liked(MediaType.PICTURE, media_id, user_id))
 
     @Result.shield_exception()
     def save_like(self, media_id: int, user_id: int) -> Result[tuple[bool, int], FatalError]:
-        obj = Picture.objects.only("id").get(id=media_id)
-        return Result.ok(toggle_like(obj.like, user_id))
+        return Result.ok(toggle_media_like(MediaType.PICTURE, media_id, user_id))
 
     @Result.shield_exception()
     def count(self, filter: FilterOption) -> Result[int, FatalError]:

@@ -1,11 +1,12 @@
+from django.db import transaction
 from django.db.models import Count, Q
 from django.db.models.query import QuerySet
-from myus.db.models.interaction import Comment
+from myus.db.models.interaction import Comment, CommentLike
 from myus.domain.comment.data import CommentData
 from myus.domain.comment.interface import CommentInterface, FilterOption, PageOption, SortOption
 from myus.utils.common.result import FatalError, Result
 from ._convert import convert_data, marshal_data
-from ..common import get_save_new_ids, page_queryset, sort_ids, toggle_like
+from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
 COMMENT_FIELDS = ["author_id", "parent_id", "type_no", "type_name", "object_id", "text", "deleted_at", "updated_at"]
@@ -13,7 +14,7 @@ COMMENT_FIELDS = ["author_id", "parent_id", "type_no", "type_name", "object_id",
 
 class CommentRepository(CommentInterface):
     def queryset(self) -> QuerySet[Comment]:
-        return Comment.objects.select_related("author", "parent").annotate(like_count=Count("like"))
+        return Comment.objects.select_related("author", "parent").annotate(like_count=Count("comment_likes"))
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
@@ -62,10 +63,14 @@ class CommentRepository(CommentInterface):
         if len(ids) == 0:
             return Result.ok([])
 
-        liked_ids = set(Comment.objects.filter(id__in=ids, like__id=user_id).values_list("id", flat=True))
+        liked_ids = set(Comment.objects.filter(id__in=ids, comment_likes__user_id=user_id).values_list("id", flat=True))
         return Result.ok(list(liked_ids))
 
     @Result.shield_exception()
     def save_like(self, comment_id: int, user_id: int) -> Result[tuple[bool, int], FatalError]:
-        obj = Comment.objects.only("id").get(id=comment_id)
-        return Result.ok(toggle_like(obj.like, user_id))
+        likes = CommentLike.objects.filter(comment_id=comment_id)
+        with transaction.atomic():
+            is_liked = likes.filter(user_id=user_id).delete()[0] == 0
+            if is_liked:
+                CommentLike.objects.create(comment_id=comment_id, user_id=user_id)
+        return Result.ok((is_liked, likes.count()))

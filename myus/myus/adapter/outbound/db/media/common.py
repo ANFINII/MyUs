@@ -1,11 +1,13 @@
 from datetime import timedelta
 from typing import TypeVar, cast
-from django.db.models import Case, Count, Exists, ExpressionWrapper, F, FloatField, Func, Model, OuterRef, Q, Value, When
+from django.db import transaction
+from django.db.models import Case, Count, Exists, ExpressionWrapper, F, FloatField, Func, IntegerField, Model, OuterRef, Q, Subquery, Value, When
 from django.db.models.expressions import CombinedExpression
-from django.db.models.functions import Now
+from django.db.models.functions import Coalesce, Now
 from django.db.models.query import QuerySet
 from django.utils import timezone
 from myus.db.models.channel import Subscribe
+from myus.db.models.interaction import MediaLike
 from myus.db.models.metadata import MediaHashtag
 from myus.domain.hashtag.data import HashtagData
 from myus.domain.media.common import FilterOption, PageOption, SortOption, SortType
@@ -23,8 +25,14 @@ class DaysSince(Func):
     template = "(TIMESTAMPDIFF(DAY, %(expressions)s) + 1)"
 
 
-def filter_recommend() -> Q:
-    return Q(created_at__gte=timezone.now() - timedelta(days=RECOMMEND_DAYS), like__isnull=False)
+def like_count_expression(media_type: MediaType) -> Coalesce:
+    likes = MediaLike.objects.filter(media_type=media_type, object_id=OuterRef("pk")).order_by().values("media_type").annotate(count=Count("id")).values("count")
+    return Coalesce(Subquery(likes, output_field=IntegerField()), Value(0))
+
+
+def filter_recommend(media_type: MediaType) -> Q:
+    is_liked = Exists(MediaLike.objects.filter(media_type=media_type, object_id=OuterRef("pk")))
+    return Q(is_liked, created_at__gte=timezone.now() - timedelta(days=RECOMMEND_DAYS))
 
 
 def filter_search(search: str, media_type: MediaType) -> Q:
@@ -54,7 +62,7 @@ def filter_q_list(filter: FilterOption, media_type: MediaType) -> list[Q]:
     if filter.category_id:
         q_list.append(Q(category__id=filter.category_id))
     if filter.is_recommend:
-        q_list.append(filter_recommend())
+        q_list.append(filter_recommend(media_type))
     if filter.search:
         q_list.append(filter_search(filter.search, media_type))
     if filter.exclude_id:
@@ -69,8 +77,8 @@ def filter_queryset(qs: QuerySet[T], filter: FilterOption) -> QuerySet[T]:
     return filtered_qs
 
 
-def score_expression(sort: SortOption, is_recommend: bool) -> CombinedExpression:
-    like_count = Count("like", distinct=True)
+def score_expression(media_type: MediaType, sort: SortOption, is_recommend: bool) -> CombinedExpression:
+    like_count = like_count_expression(media_type)
     if is_recommend:
         days_since = DaysSince(F("created_at"), Now(), output_field=FloatField())
         return like_count * 1000.0 / (F("view_count") + 1) / days_since
@@ -87,7 +95,7 @@ def score_expression(sort: SortOption, is_recommend: bool) -> CombinedExpression
 
 def sort_queryset(qs: QuerySet[T], sort: SortOption, is_recommend: bool = False) -> QuerySet[T]:
     if sort.sort_type == SortType.SCORE:
-        score = ExpressionWrapper(score_expression(sort, is_recommend), output_field=FloatField())
+        score = ExpressionWrapper(score_expression(MediaType(qs.model.__name__), sort, is_recommend), output_field=FloatField())
         qs = cast(QuerySet[T], qs.annotate(score=score))
         key = "score"
     else:
@@ -122,3 +130,16 @@ def save_hashtags(media_type: MediaType, media_hashtags: list[tuple[int, list[Ha
 
 def delete_hashtags(media_type: MediaType, ids: list[int]) -> None:
     MediaHashtag.objects.filter(media_type=media_type, object_id__in=ids).delete()
+
+
+def is_media_liked(media_type: MediaType, media_id: int, user_id: int) -> bool:
+    return MediaLike.objects.filter(media_type=media_type, object_id=media_id, user_id=user_id).exists()
+
+
+def toggle_media_like(media_type: MediaType, media_id: int, user_id: int) -> tuple[bool, int]:
+    likes = MediaLike.objects.filter(media_type=media_type, object_id=media_id)
+    with transaction.atomic():
+        is_liked = likes.filter(user_id=user_id).delete()[0] == 0
+        if is_liked:
+            MediaLike.objects.create(media_type=media_type, object_id=media_id, user_id=user_id)
+    return (is_liked, likes.count())
