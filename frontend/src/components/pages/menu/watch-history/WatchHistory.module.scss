@@ -18,26 +18,25 @@
   }
 }
 
+.thumbnail {
+  width: 120px;
+  min-width: 120px;
+
+  img {
+    width: 96px;
+    height: 54px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+}
+
 .title {
   width: auto;
 }
 
-.work {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-
-  .thumbnail {
-    flex-shrink: 0;
-    width: 96px;
-    height: 54px;
-  }
-
-  .title_link {
-    overflow-wrap: anywhere;
-    font-weight: bold;
-  }
+.title_link {
+  overflow-wrap: anywhere;
+  font-weight: bold;
 }
 
 .type {
