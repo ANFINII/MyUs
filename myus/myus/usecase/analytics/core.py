@@ -1,5 +1,6 @@
 from datetime import date, datetime, time, timedelta
 from django.utils.timezone import localdate, make_aware
+from myus.domain.analytics.channel_view.interface import ChannelViewInterface, FilterOption as ChannelViewFilterOption
 from myus.domain.analytics.data import AnalyticsDayTotalData
 from myus.domain.analytics.interface import ANALYTICS_WORK_LIMIT, RETENTION_POSITIONS, AnalyticsCountInterface, FilterOption, PageOption, SortOption
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
@@ -34,7 +35,7 @@ def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType |
     media_types = [media_type] if media_type is not None else list(MediaType)
     object_types = [AnalyticsObjectType(t.value) for t in media_types]
     social_types = [AnalyticsObjectType.CHANNEL, AnalyticsObjectType.USER]
-    social_metrics = [AnalyticsMetric.NEW_VIEWER, AnalyticsMetric.RETURNING_VIEWER, AnalyticsMetric.SUBSCRIBE, AnalyticsMetric.UNSUBSCRIBE, AnalyticsMetric.FOLLOW, AnalyticsMetric.UNFOLLOW]
+    social_metrics = [AnalyticsMetric.SUBSCRIBE, AnalyticsMetric.UNSUBSCRIBE, AnalyticsMetric.FOLLOW, AnalyticsMetric.UNFOLLOW]
     repo = injector.get(AnalyticsCountInterface)
     media_ret = repo.sum_by_day(FilterOption(owner_id=user_id, object_types=object_types, counted_from=previous_from, counted_to=counted_to))
     if media_ret.is_err:
@@ -43,6 +44,10 @@ def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType |
     social_ret = repo.sum_by_day(FilterOption(owner_id=user_id, object_types=social_types, metrics=social_metrics, counted_from=previous_from, counted_to=counted_to))
     if social_ret.is_err:
         return Result.err(social_ret.err_value)
+
+    viewer_ret = injector.get(ChannelViewInterface).sum_by_day(ChannelViewFilterOption(owner_id=user_id, viewed_from=previous_from, viewed_to=counted_to))
+    if viewer_ret.is_err:
+        return Result.err(viewer_ret.err_value)
 
     userpage_ret = repo.sum_by_day(FilterOption(owner_id=user_id, object_types=[AnalyticsObjectType.USER], metrics=[AnalyticsMetric.VIEW], counted_from=previous_from, counted_to=counted_to))
     if userpage_ret.is_err:
@@ -53,10 +58,11 @@ def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType |
         return Result.err(sources_ret.err_value)
 
     media_totals = media_ret.ok_value
+    viewer_totals = viewer_ret.ok_value
     social_totals = social_ret.ok_value
     userpage_totals = userpage_ret.ok_value
     source_totals = sources_ret.ok_value
-    series = [convert_analytics_counts(media_totals + social_totals, metric, counted_from, period) for metric in AnalyticsMetric]
+    series = [convert_analytics_counts(media_totals + viewer_totals + social_totals, metric, counted_from, period) for metric in AnalyticsMetric]
     userpage = convert_analytics_counts(userpage_totals, AnalyticsMetric.VIEW, counted_from, period)
     sources = [AnalyticsSourceDTO(source=t.source, count=t.count) for t in source_totals]
     works_ret = get_analytics_works_data(user_id, media_types, counted_from, counted_to)

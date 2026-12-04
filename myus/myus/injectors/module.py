@@ -39,7 +39,7 @@ from myus.adapter.outbound.db.relation.repository import RelationRepository
 from myus.adapter.outbound.db.search_tag.repository import SearchTagRepository
 from myus.adapter.outbound.db.series.repository import SeriesRepository
 from myus.adapter.outbound.db.subscribe.repository import SubscribeRepository
-from myus.adapter.outbound.db.channel_viewer.repository import ChannelViewerRepository
+from myus.adapter.outbound.db.analytics.channel_view.repository import ChannelViewRepository
 from myus.adapter.outbound.db.user.repository import UserRepository
 from myus.adapter.outbound.db.watch_later.repository import WatchLaterRepository
 from myus.adapter.outbound.db.like.repository import LikeRepository
@@ -94,7 +94,7 @@ from myus.domain.relation.interface import RelationInterface
 from myus.domain.search_tag.interface import SearchTagInterface
 from myus.domain.series.interface import SeriesInterface
 from myus.domain.subscribe.interface import SubscribeInterface
-from myus.domain.channel_viewer.interface import ChannelViewerInterface
+from myus.domain.analytics.channel_view.interface import ChannelViewInterface
 from myus.domain.user.interface import UserInterface
 from myus.domain.watch_later.interface import WatchLaterInterface
 from myus.domain.like.interface import LikeInterface
@@ -230,17 +230,15 @@ class AnalyticsModule(Module):
     def provide_analytics_count_repository(self) -> AnalyticsCountInterface:
         return AnalyticsCountRepository()
 
+    @provider
+    def provide_channel_view_repository(self) -> ChannelViewInterface:
+        return ChannelViewRepository()
+
 
 class FollowModule(Module):
     @provider
     def provide_follow_repository(self) -> FollowInterface:
         return FollowRepository()
-
-
-class ChannelViewerModule(Module):
-    @provider
-    def provide_channel_viewer_repository(self) -> ChannelViewerInterface:
-        return ChannelViewerRepository()
 
 
 class SubscribeModule(Module):

@@ -3,8 +3,8 @@ from datetime import date
 
 
 @dataclass(frozen=True, slots=True)
-class ChannelViewerData:
+class ChannelViewData:
     id: int
     user_id: int
     channel_id: int
-    last_viewed_on: date
+    viewed_on: date

@@ -13,7 +13,7 @@ from .main.chat.core import get_chats
 from .main.comic.core import get_comics
 from .main.picture.core import get_pictures
 from .main.video.core import get_videos
-from ..analytics.convert import save_channel_viewer_data, save_watch_history_data
+from ..analytics.convert import save_channel_view_data, save_watch_history_data
 from ..user.core import get_user_data
 
 
@@ -92,9 +92,9 @@ def increment_media_view(user_id: int | None, media_type: MediaType, ulid: str, 
             return Result.err(history_ret.err_value)
 
     if user_id is not None and user_id != obj.channel.owner.id and not is_history_paused:
-        viewer_ret = atomic_result(lambda: save_channel_viewer_data(obj.channel.owner.id, obj.channel.id, user_id))
-        if viewer_ret.is_err:
-            return Result.err(viewer_ret.err_value)
+        view_channel_ret = atomic_result(lambda: save_channel_view_data(obj.channel.id, user_id))
+        if view_channel_ret.is_err:
+            return Result.err(view_channel_ret.err_value)
 
     view_count = view_ret.ok_value
     return Result.ok(view_count)
