@@ -8,6 +8,8 @@ from .channel import Channel
 from .media import Audio, Blog, Chat, Comic, Picture
 from .user import User
 
+PRODUCT_ITEM_OBJECTS = ["channel", "audio", "blog", "comic", "picture", "chat"]
+
 
 class Product(models.Model):
     """Product"""
@@ -24,10 +26,6 @@ class Product(models.Model):
     class Meta:
         db_table = "product"
         verbose_name_plural = "09 Product"
-
-
-PRODUCT_ITEM_OBJECTS = ["channel", "audio", "blog", "comic", "picture", "chat"]
-
 
 class ProductItem(models.Model):
     """ProductItem"""
