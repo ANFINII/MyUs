@@ -626,6 +626,8 @@
       "gainedLost": "増えた {{gained}}・減った {{lost}}",
       "total": "合計 {{count}}",
       "trend": "{{name}}の推移",
+      "currentPeriod": "今の期間",
+      "previousPeriod": "前の期間",
       "note": "推移は記録を始めた日から出ます。",
       "sources": "どこから来たか",
       "empty": "この期間の記録はありません",

@@ -172,17 +172,18 @@ def check_analytics_plan_data(user_id: int) -> Result[None, AccessError]:
 
 
 def convert_analytics_dailys(totals: list[AnalyticsDayTotalData], metric: AnalyticsMetric, counted_from: date, period: AnalyticsPeriod) -> AnalyticsSeriesDTO:
+    previous_from = counted_from - timedelta(days=period.value)
     counts = [0] * period.value
-    previous_total = 0
+    previous_counts = [0] * period.value
     for total in totals:
         if total.metric != metric:
             continue
         if total.counted_on >= counted_from:
             counts[(total.counted_on - counted_from).days] += total.count
         else:
-            previous_total += total.count
+            previous_counts[(total.counted_on - previous_from).days] += total.count
 
-    return AnalyticsSeriesDTO(metric=metric, previous_total=previous_total, counts=counts)
+    return AnalyticsSeriesDTO(metric=metric, previous_counts=previous_counts, counts=counts)
 
 
 @Result.shield_exception()
@@ -246,15 +247,15 @@ def get_analytics_earning_data(seller_id: int, previous_from: date, counted_from
 
     entries = entries_ret.ok_value
     counts = [0] * ((counted_to - counted_from).days + 1)
-    previous_total = 0
+    previous_counts = [0] * len(counts)
     for entry in entries:
         counted_on = localdate(entry.occurred_at)
         if counted_on >= counted_from:
             counts[(counted_on - counted_from).days] -= entry.amount
         else:
-            previous_total -= entry.amount
+            previous_counts[(counted_on - previous_from).days] -= entry.amount
 
-    return Result.ok(AnalyticsEarningDTO(currency=Currency.JPY, previous_total=previous_total, counts=counts))
+    return Result.ok(AnalyticsEarningDTO(currency=Currency.JPY, previous_counts=previous_counts, counts=counts))
 
 
 @Result.shield_exception()

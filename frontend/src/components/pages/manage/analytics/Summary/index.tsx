@@ -38,8 +38,20 @@ export default function AnalyticsSummary(props: Props): React.JSX.Element {
       </div>
 
       <section className={style.section}>
-        <h2 className={style.section_title}>{title}</h2>
-        <Chart label={title} values={card.values} labels={labels} formatValue={card.formatValue} />
+        <div className={style.section_head}>
+          <h2 className={style.section_title}>{title}</h2>
+          <div className={style.legend}>
+            <span className={style.legend_item}>
+              <span className={style.legend_line} />
+              {t('manage.analytics.currentPeriod')}
+            </span>
+            <span className={style.legend_item}>
+              <span className={cx(style.legend_line, style.dash)} />
+              {t('manage.analytics.previousPeriod')}
+            </span>
+          </div>
+        </div>
+        <Chart label={title} values={card.values} previousValues={card.previousValues} labels={labels} previousLabel={t('manage.analytics.previousPeriod')} formatValue={card.formatValue} />
         <p className={style.note}>{t('manage.analytics.note')}</p>
       </section>
     </>

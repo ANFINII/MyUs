@@ -8,7 +8,7 @@ from myus.utils.enum.media import MediaType
 @dataclass(frozen=True, slots=True)
 class AnalyticsSeriesDTO:
     metric: AnalyticsMetric
-    previous_total: int
+    previous_counts: list[int]
     counts: list[int]
 
 
@@ -21,7 +21,7 @@ class AnalyticsSourceDTO:
 @dataclass(frozen=True, slots=True)
 class AnalyticsEarningDTO:
     currency: Currency
-    previous_total: int
+    previous_counts: list[int]
     counts: list[int]
 
 
