@@ -1,11 +1,12 @@
-from django.db.models import Count, Q
+from django.db.models import Q
 from django.db.models.query import QuerySet
 from myus.db.models.interaction import Comment
 from myus.domain.comment.data import CommentData
 from myus.domain.comment.interface import CommentInterface, FilterOption, PageOption, SortOption
 from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.like import LikeObjectType
 from ._convert import convert_data, marshal_data
-from ..common import get_save_new_ids, page_queryset, sort_ids
+from ..common import get_save_new_ids, like_count_expression, page_queryset, sort_ids
 
 
 COMMENT_FIELDS = ["author_id", "parent_id", "type_no", "type_name", "object_id", "text", "deleted_at", "updated_at"]
@@ -13,7 +14,7 @@ COMMENT_FIELDS = ["author_id", "parent_id", "type_no", "type_name", "object_id",
 
 class CommentRepository(CommentInterface):
     def queryset(self) -> QuerySet[Comment]:
-        return Comment.objects.select_related("author", "parent").annotate(like_count=Count("comment_likes"))
+        return Comment.objects.select_related("author", "parent").annotate(like_count=like_count_expression(LikeObjectType.COMMENT))
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:

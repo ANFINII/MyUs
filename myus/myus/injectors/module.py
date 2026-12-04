@@ -41,8 +41,7 @@ from myus.adapter.outbound.db.series.repository import SeriesRepository
 from myus.adapter.outbound.db.subscribe.repository import SubscribeRepository
 from myus.adapter.outbound.db.user.repository import UserRepository
 from myus.adapter.outbound.db.watch_later.repository import WatchLaterRepository
-from myus.adapter.outbound.db.comment_like.repository import CommentLikeRepository
-from myus.adapter.outbound.db.media_like.repository import MediaLikeRepository
+from myus.adapter.outbound.db.like.repository import LikeRepository
 from myus.adapter.outbound.db.watch_history.repository import WatchHistoryRepository
 from myus.adapter.outbound.ai.claude.provider import ClaudeProvider
 from myus.adapter.outbound.ai.gemini.provider import GeminiProvider
@@ -96,8 +95,7 @@ from myus.domain.series.interface import SeriesInterface
 from myus.domain.subscribe.interface import SubscribeInterface
 from myus.domain.user.interface import UserInterface
 from myus.domain.watch_later.interface import WatchLaterInterface
-from myus.domain.comment_like.interface import CommentLikeInterface
-from myus.domain.media_like.interface import MediaLikeInterface
+from myus.domain.like.interface import LikeInterface
 from myus.domain.watch_history.interface import WatchHistoryInterface
 from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.payment import PaymentProvider
@@ -257,12 +255,8 @@ class WatchHistoryModule(Module):
 
 class LikeModule(Module):
     @provider
-    def provide_media_like_repository(self) -> MediaLikeInterface:
-        return MediaLikeRepository()
-
-    @provider
-    def provide_comment_like_repository(self) -> CommentLikeInterface:
-        return CommentLikeRepository()
+    def provide_like_repository(self) -> LikeInterface:
+        return LikeRepository()
 
 
 class AdvertiseModule(Module):

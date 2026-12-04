@@ -1,7 +1,7 @@
 from django.contrib import admin
 from myus.utils.enum.media import CommentType
 from myus.utils.functions.map import comment_type_no_map
-from .interaction import Comment, MediaLike
+from .interaction import Comment, Like
 
 
 class MediaModel:
@@ -14,7 +14,7 @@ class MediaModel:
 
     @admin.display(description="like")
     def total_like(self) -> int:
-        return MediaLike.objects.filter(media_type=self.__class__.__name__, object_id=self.id).count()
+        return Like.objects.filter(object_type=self.__class__.__name__, object_id=self.id).count()
 
     @admin.display(description="comment")
     def comment_count(self) -> int:

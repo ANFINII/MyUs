@@ -7,10 +7,11 @@ from myus.domain.media.video.data import VideoData
 from myus.domain.media.video.interface import VideoInterface
 from myus.domain.media.video.validation import validate
 from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.like import LikeObjectType
 from myus.utils.enum.media import EncodeStatus, MediaType
 from ._convert import convert_data, marshal_data
-from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_queryset, like_count_expression, save_hashtags
-from ...common import get_save_new_ids, sort_ids
+from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_queryset, save_hashtags
+from ...common import get_save_new_ids, like_count_expression, sort_ids
 
 
 VIDEO_FIELDS = ["channel_id", "category_id", "title", "content", "image", "video", "convert", "encode_status", "is_ad_shown", "is_limited", "is_published", "published_at", "updated_at"]
@@ -18,7 +19,7 @@ VIDEO_FIELDS = ["channel_id", "category_id", "title", "content", "image", "video
 
 class VideoRepository(VideoInterface):
     def queryset(self) -> QuerySet[Video]:
-        return Video.objects.select_related("channel", "channel__owner", "category").annotate(like_count=like_count_expression(MediaType.VIDEO))
+        return Video.objects.select_related("channel", "channel__owner", "category").annotate(like_count=like_count_expression(LikeObjectType.VIDEO))
 
     def filter_video_queryset(self, filter: FilterOption) -> QuerySet[Video]:
         qs = Video.objects.all()

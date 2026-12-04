@@ -7,10 +7,11 @@ from myus.domain.media.comic.interface import ComicInterface
 from myus.domain.media.comic.validation import validate
 from myus.domain.media.common import FilterOption, PageOption, SortOption
 from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.like import LikeObjectType
 from myus.utils.enum.media import MediaType
 from ._convert import convert_data, marshal_data
-from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_queryset, like_count_expression, save_hashtags
-from ...common import get_save_new_ids, sort_ids
+from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_queryset, save_hashtags
+from ...common import get_save_new_ids, like_count_expression, sort_ids
 
 
 COMIC_FIELDS = ["channel_id", "category_id", "title", "content", "image", "free_pages", "is_limited", "is_published", "published_at", "updated_at"]
@@ -19,7 +20,7 @@ COMIC_FIELDS = ["channel_id", "category_id", "title", "content", "image", "free_
 class ComicRepository(ComicInterface):
     def queryset(self) -> QuerySet[Comic]:
         pages_prefetch = Prefetch("comic", queryset=ComicPage.objects.order_by("sequence"))
-        return Comic.objects.select_related("channel", "channel__owner", "category").prefetch_related(pages_prefetch).annotate(like_count=like_count_expression(MediaType.COMIC))
+        return Comic.objects.select_related("channel", "channel__owner", "category").prefetch_related(pages_prefetch).annotate(like_count=like_count_expression(LikeObjectType.COMIC))
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:

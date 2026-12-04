@@ -7,10 +7,11 @@ from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.picture.interface import PictureInterface
 from myus.domain.media.picture.validation import validate
 from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.like import LikeObjectType
 from myus.utils.enum.media import MediaType
 from ._convert import convert_data, marshal_data, marshal_image_data
-from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_queryset, like_count_expression, save_hashtags
-from ...common import get_save_new_ids, sort_ids
+from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_queryset, save_hashtags
+from ...common import get_save_new_ids, like_count_expression, sort_ids
 
 
 PICTURE_FIELDS = ["channel_id", "category_id", "title", "content", "image", "is_commercial", "is_limited", "is_published", "published_at", "updated_at"]
@@ -20,7 +21,7 @@ PICTURE_IMAGE_FIELDS = ["sequence"]
 class PictureRepository(PictureInterface):
     def queryset(self) -> QuerySet[Picture]:
         images_prefetch = Prefetch("images", queryset=PictureImage.objects.order_by("sequence"))
-        return Picture.objects.select_related("channel", "channel__owner", "category").prefetch_related(images_prefetch).annotate(like_count=like_count_expression(MediaType.PICTURE))
+        return Picture.objects.select_related("channel", "channel__owner", "category").prefetch_related(images_prefetch).annotate(like_count=like_count_expression(LikeObjectType.PICTURE))
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:

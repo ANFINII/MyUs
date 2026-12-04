@@ -3,6 +3,7 @@ from ..enum.ai import AiProvider
 from ..enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsSource
 from ..enum.es import ProjectorName
 from ..enum.i18n import Country, Currency
+from ..enum.like import LikeObjectType
 from ..enum.media import EncodeStatus, MediaType
 from ..enum.message import ReactionEmoji
 from ..enum.payment import PaymentProvider, ProductType, ProductStatus, PriceType, PriceInterval, SubscriptionStatus, PaymentStatus, LedgerEntryType, PayoutStatus, WebhookEventType
@@ -22,6 +23,7 @@ CURRENCY_CHOICES = [(c, c) for c in Currency]
 COUNTRY_CHOICES = [(c, c) for c in Country]
 ENCODE_STATUS_CHOICES = [(s, s) for s in EncodeStatus]
 MEDIA_TYPE_CHOICES = [(t, t) for t in MediaType]
+LIKE_OBJECT_TYPE_CHOICES = [(t, t) for t in LikeObjectType]
 REACTION_EMOJI_CHOICES = [(e, e) for e in ReactionEmoji]
 PROVIDER_CHOICES = [(p, p) for p in PaymentProvider]
 PROJECTOR_CHOICES = [(p, p) for p in ProjectorName]

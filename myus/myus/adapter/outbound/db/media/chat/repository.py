@@ -7,10 +7,11 @@ from myus.domain.media.chat.interface import ChatInterface
 from myus.domain.media.chat.validation import validate
 from myus.domain.media.common import FilterOption, PageOption, SortOption
 from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.like import LikeObjectType
 from myus.utils.enum.media import MediaType
 from ._convert import convert_data, marshal_data
-from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_queryset, like_count_expression, save_hashtags
-from ...common import get_save_new_ids, sort_ids
+from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_queryset, save_hashtags
+from ...common import get_save_new_ids, like_count_expression, sort_ids
 
 
 CHAT_FIELDS = ["channel_id", "category_id", "title", "content", "ends_on", "sale_ends_on", "is_limited", "is_published", "published_at", "updated_at"]
@@ -19,7 +20,7 @@ CHAT_FIELDS = ["channel_id", "category_id", "title", "content", "ends_on", "sale
 class ChatRepository(ChatInterface):
     def queryset(self) -> QuerySet[Chat]:
         return Chat.objects.select_related("channel", "channel__owner", "category").annotate(
-            like_count=like_count_expression(MediaType.CHAT),
+            like_count=like_count_expression(LikeObjectType.CHAT),
             thread_total=Count("message", distinct=True, filter=Q(message__parent__isnull=True)),
             joined_total=Count("message__author", distinct=True),
         )

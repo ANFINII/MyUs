@@ -1,7 +1,8 @@
 from django_ulid.models import ulid
 from django.contrib import admin
 from django.db import models
-from myus.utils.constants.choice import MEDIA_TYPE_CHOICES, REACTION_EMOJI_CHOICES
+from myus.utils.constants.choice import LIKE_OBJECT_TYPE_CHOICES, REACTION_EMOJI_CHOICES
+from myus.utils.enum.like import LikeObjectType
 from .user import User
 
 
@@ -24,7 +25,7 @@ class Comment(models.Model):
 
     @admin.display(description="like")
     def total_like(self) -> int:
-        return self.comment_likes.count()
+        return Like.objects.filter(object_type=LikeObjectType.COMMENT, object_id=self.id).count()
 
     @admin.display(description="reply")
     def reply_count(self) -> int:
@@ -39,33 +40,19 @@ class Comment(models.Model):
         ]
 
 
-class CommentLike(models.Model):
-    """CommentLike"""
-    id         = models.BigAutoField(primary_key=True)
-    user       = models.ForeignKey(User, on_delete=models.CASCADE, related_name="comment_likes")
-    comment    = models.ForeignKey(Comment, on_delete=models.CASCADE, related_name="comment_likes")
-    created_at = models.DateTimeField(auto_now_add=True)
+class Like(models.Model):
+    """Like"""
+    id          = models.BigAutoField(primary_key=True)
+    user        = models.ForeignKey(User, on_delete=models.CASCADE, related_name="likes")
+    object_type = models.CharField(max_length=7, choices=LIKE_OBJECT_TYPE_CHOICES)
+    object_id   = models.PositiveBigIntegerField()
+    created_at  = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        db_table = "comment_like"
-        verbose_name_plural = "05 CommentLike"
-        constraints = [models.UniqueConstraint(fields=["comment", "user"], name="uq_comment_like_comment_id_user_id")]
-        indexes = [models.Index(fields=["user", "-created_at"], name="ix_comment_like_user_created")]
-
-
-class MediaLike(models.Model):
-    """MediaLike"""
-    id         = models.BigAutoField(primary_key=True)
-    user       = models.ForeignKey(User, on_delete=models.CASCADE, related_name="media_likes")
-    media_type = models.CharField(max_length=7, choices=MEDIA_TYPE_CHOICES)
-    object_id  = models.PositiveBigIntegerField()
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    class Meta:
-        db_table = "media_like"
-        verbose_name_plural = "05 MediaLike"
-        constraints = [models.UniqueConstraint(fields=["media_type", "object_id", "user"], name="uq_media_like_media_type_object_id_user_id")]
-        indexes = [models.Index(fields=["user", "-created_at"], name="ix_media_like_user_created")]
+        db_table = "like"
+        verbose_name_plural = "05 Like"
+        constraints = [models.UniqueConstraint(fields=["object_type", "object_id", "user"], name="uq_like_object_type_object_id_user_id")]
+        indexes = [models.Index(fields=["user", "-created_at"], name="ix_like_user_created")]
 
 
 class MessageManager(models.Manager):

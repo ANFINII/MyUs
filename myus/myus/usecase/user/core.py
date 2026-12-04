@@ -5,11 +5,12 @@ from myus.domain.user.interface import FilterOption, PageOption, SortOption, Use
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, FindError, NotFoundError, Result
 from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric
+from myus.utils.enum.like import LikeObjectType
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from .dto import LikeDTO
 from ..analytics.convert import save_analytics_count_data
-from ..like.convert import save_comment_like_data, save_media_like_data
+from ..like.convert import save_like_data
 from ..media.common import get_media_repository
 from ..notification.convert import create_notification_data, delete_notification_data
 
@@ -49,7 +50,7 @@ def like_media(user_id: int, media_type: MediaType, ulid: str) -> Result[LikeDTO
         return Result.err(medias_ret.err_value)
 
     medias = medias_ret.ok_value
-    like_ret = save_media_like_data(media_type, ids[0], user_id)
+    like_ret = save_like_data(LikeObjectType(media_type.value), ids[0], user_id)
     if like_ret.is_err:
         return Result.err(like_ret.err_value)
 
@@ -73,7 +74,7 @@ def like_comment(user_id: int, ulid: str) -> Result[LikeDTO, FindError]:
     if len(ids) == 0:
         return Result.err(NotFoundError("error.commentNotFound"))
 
-    like_ret = save_comment_like_data(ids[0], user_id)
+    like_ret = save_like_data(LikeObjectType.COMMENT, ids[0], user_id)
     if like_ret.is_err:
         return Result.err(like_ret.err_value)
 
