@@ -146,7 +146,7 @@ flowchart TB
 
 - 値段の範囲は [features.md](features.md) の「値段の範囲」。`domain/payment/product/validation.py` が確かめ、範囲の外はメディアごとのエラーにする。例: `error.comicPriceRange`
 - `standard_price_max` より高い値段を付けられるのは `Plan.is_high_price` が真のプランだけで、足りなければ `error.highPricePlanRequired`
-- プランと口座は、値段を付ける・変えるときだけ確かめる。プランを下げても、付けてある値段のまま売れ、ほかの項目の編集もできる
+- プランと口座を確かめるときと、プランを下げたあとの売り方は [features.md](features.md) の「料金プラン」
 - 購入した人がいるときは、無料にすることも、投稿を削除することもできない `error.saleStopPurchased`・`error.deletePurchased`。販売を止めることはできる
 - 詳細の API は `product` と `is_purchased` を返す。`product` は `ulid`・`price` で、売っていなければ null。有料の中身は、投稿者と買った人にだけ返す
 
