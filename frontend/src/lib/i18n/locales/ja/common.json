@@ -657,6 +657,8 @@
       "postEffect": "投稿の前と後",
       "postBefore": "前の{{count}}日の平均",
       "postAfter": "後の{{count}}日の平均",
+      "weekday": "曜日ごとの平均閲覧数",
+      "weekdayBest": "{{day}}曜がいちばん多い",
       "days": "{{count}}日",
       "afterDays": "公開後 {{count}}日",
       "rank": "順位",
