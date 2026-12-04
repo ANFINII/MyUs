@@ -1,6 +1,5 @@
 from datetime import timedelta
 from typing import TypeVar, cast
-from django.db import transaction
 from django.db.models import Case, Count, Exists, ExpressionWrapper, F, FloatField, Func, IntegerField, Model, OuterRef, Q, Subquery, Value, When
 from django.db.models.expressions import CombinedExpression
 from django.db.models.functions import Coalesce, Now
@@ -130,16 +129,3 @@ def save_hashtags(media_type: MediaType, media_hashtags: list[tuple[int, list[Ha
 
 def delete_hashtags(media_type: MediaType, ids: list[int]) -> None:
     MediaHashtag.objects.filter(media_type=media_type, object_id__in=ids).delete()
-
-
-def is_media_liked(media_type: MediaType, media_id: int, user_id: int) -> bool:
-    return MediaLike.objects.filter(media_type=media_type, object_id=media_id, user_id=user_id).exists()
-
-
-def toggle_media_like(media_type: MediaType, media_id: int, user_id: int) -> tuple[bool, int]:
-    likes = MediaLike.objects.filter(media_type=media_type, object_id=media_id)
-    with transaction.atomic():
-        is_liked = likes.filter(user_id=user_id).delete()[0] == 0
-        if is_liked:
-            MediaLike.objects.create(media_type=media_type, object_id=media_id, user_id=user_id)
-    return (is_liked, likes.count())

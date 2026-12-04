@@ -45,11 +45,3 @@ class CommentInterface(ABC):
     @abstractmethod
     def bulk_save(self, objs: list[CommentData]) -> Result[list[int], FatalError]:
         ...
-
-    @abstractmethod
-    def get_liked_ids(self, ids: list[int], user_id: int) -> Result[list[int], FatalError]:
-        ...
-
-    @abstractmethod
-    def save_like(self, comment_id: int, user_id: int) -> Result[tuple[bool, int], FatalError]:
-        ...

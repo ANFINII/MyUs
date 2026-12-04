@@ -9,7 +9,7 @@ from myus.domain.media.common import FilterOption, PageOption, SortOption
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.media import MediaType
 from ._convert import convert_data, marshal_data
-from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_queryset, is_media_liked, like_count_expression, save_hashtags, toggle_media_like
+from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_queryset, like_count_expression, save_hashtags
 from ...common import get_save_new_ids, sort_ids
 
 
@@ -61,14 +61,6 @@ class ChatRepository(ChatInterface):
             delete_hashtags(MediaType.CHAT, ids)
             Chat.objects.filter(id__in=ids).delete()
         return Result.ok(None)
-
-    @Result.shield_exception()
-    def is_liked(self, media_id: int, user_id: int) -> Result[bool, FatalError]:
-        return Result.ok(is_media_liked(MediaType.CHAT, media_id, user_id))
-
-    @Result.shield_exception()
-    def save_like(self, media_id: int, user_id: int) -> Result[tuple[bool, int], FatalError]:
-        return Result.ok(toggle_media_like(MediaType.CHAT, media_id, user_id))
 
     @Result.shield_exception()
     def count(self, filter: FilterOption) -> Result[int, FatalError]:
