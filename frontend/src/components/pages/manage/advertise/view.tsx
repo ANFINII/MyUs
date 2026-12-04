@@ -21,6 +21,7 @@ import Button from 'components/parts/Button'
 import { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
 import Toggle from 'components/parts/Input/Toggle'
+import SelectionBar from 'components/widgets/SelectionBar'
 import style from '../Media.module.scss'
 import ManageHeader from '../_container/Header'
 import ManageTable from '../_container/Table'
@@ -181,7 +182,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
   ]
 
   const button = (
-    <ManageHeader count={selectedKeys.size} loading={loading} onDelete={handleDeleteSubmit}>
+    <ManageHeader>
       <Button color="green" size="s" name={t('manage.button.new')} onClick={handleCreate} />
     </ManageHeader>
   )
@@ -193,6 +194,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
         selection={{ keys: selectedKeys, onChange: setSelectedKeys }}
         pagination={{ current: currentPage, total: totalPages, onChange: handlePage }}
       />
+      <SelectionBar count={selectedKeys.size} loading={loading} onClear={() => setSelectedKeys(new Set())} onDelete={handleDeleteSubmit} />
     </Main>
   )
 }

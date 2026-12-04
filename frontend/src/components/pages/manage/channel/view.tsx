@@ -19,6 +19,7 @@ import Button from 'components/parts/Button'
 import { Column } from 'components/parts/DataTable'
 import IconArrow from 'components/parts/Icon/Arrow'
 import Link from 'components/parts/Link'
+import SelectionBar from 'components/widgets/SelectionBar'
 import style from '../Media.module.scss'
 import ManageHeader from '../_container/Header'
 import ManageTable from '../_container/Table'
@@ -158,13 +159,7 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
   ]
 
   const button = (
-    <ManageHeader
-      count={selectedKeys.size}
-      loading={loading}
-      selectedAction={hasArchived && <Button color="white" size="s" name={t('manage.channel.unarchive')} loading={loading} onClick={handleUnarchive} />}
-      deleteName={t('manage.channel.archive')}
-      onDelete={hasPublic ? handleDeleteSubmit : undefined}
-    >
+    <ManageHeader>
       <Button color="green" size="s" name={t('manage.button.new')} onClick={handleCreate} />
     </ManageHeader>
   )
@@ -172,6 +167,15 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
   return (
     <Main title="Channel" type="table" isFooter={false} button={button}>
       <ManageTable table={{ datas: rows, columns, rowKey: (r) => r.channel.ulid }} selection={{ keys: selectedKeys, canSelect: (r) => !r.channel.isDefault, onChange: setSelectedKeys }} />
+      <SelectionBar
+        count={selectedKeys.size}
+        loading={loading}
+        deleteName={t('manage.channel.archive')}
+        onClear={() => setSelectedKeys(new Set())}
+        onDelete={hasPublic ? handleDeleteSubmit : undefined}
+      >
+        {hasArchived && <Button color="white" size="s" name={t('manage.channel.unarchive')} loading={loading} onClick={handleUnarchive} />}
+      </SelectionBar>
     </Main>
   )
 }

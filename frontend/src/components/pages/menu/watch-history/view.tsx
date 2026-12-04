@@ -12,13 +12,12 @@ import { usePagination } from 'components/hooks/usePagination'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
-import Button from 'components/parts/Button'
 import DataTable, { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
 import SelectBox from 'components/parts/Input/SelectBox'
 import Link from 'components/parts/Link'
 import Pagination from 'components/parts/Pagination'
-import DeleteModal from 'components/widgets/Modal/Delete'
+import SelectionBar from 'components/widgets/SelectionBar'
 import style from './WatchHistory.module.scss'
 
 interface Props {
@@ -38,11 +37,8 @@ export default function WatchHistory(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const { currentPage, totalPages, handlePage } = usePagination(total, params.page)
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
-  const [isModal, setIsModal] = useState<boolean>(false)
 
   const mediaTypeOptions = [{ label: t('manage.analytics.all'), value: '' }, ...Object.values(MediaType).map((type) => ({ label: type, value: type }))]
-
-  const handleModal = () => setIsModal(!isModal)
 
   const handleMediaType = (e: ChangeEvent<HTMLSelectElement>) => {
     setSelectedKeys(new Set())
@@ -54,6 +50,8 @@ export default function WatchHistory(props: Props): React.JSX.Element {
     handlePage(page)
   }
 
+  const handleClear = () => setSelectedKeys(new Set())
+
   const handleDelete = async () => {
     const ids = Array.from(selectedKeys).map(Number)
     handleLoading(true)
@@ -61,13 +59,13 @@ export default function WatchHistory(props: Props): React.JSX.Element {
     handleLoading(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Delete), true)
-      return
+      return false
     }
     await queryClient.invalidateQueries({ queryKey: ['watchHistory'] })
     setSelectedKeys(new Set())
-    setIsModal(false)
     handleToast(Fetch.Delete, false)
     if (ids.length === items.length && currentPage > 1) handlePage(currentPage - 1)
+    return true
   }
 
   const columns: Column<WatchHistoryOut>[] = [
@@ -89,12 +87,6 @@ export default function WatchHistory(props: Props): React.JSX.Element {
 
   const button = (
     <div className={style.header}>
-      {selectedKeys.size > 0 && (
-        <>
-          <span className={style.count}>{t('manage.header.selected', { count: selectedKeys.size })}</span>
-          <Button color="red" size="s" name={t('manage.header.delete')} onClick={handleModal} />
-        </>
-      )}
       <SelectBox value={params.mediaType ?? ''} options={mediaTypeOptions} className={style.select_box} size="s" onChange={handleMediaType} />
     </div>
   )
@@ -110,15 +102,7 @@ export default function WatchHistory(props: Props): React.JSX.Element {
         onSelection={setSelectedKeys}
         footer={<Pagination currentPage={currentPage} totalPages={totalPages} margin="mv_16" onChange={handleChangePage} />}
       />
-      <DeleteModal
-        open={isModal}
-        title={t('manage.deleteModal.title', { name: t('manage.header.delete') })}
-        content={t('manage.deleteModal.content', { count: selectedKeys.size, name: t('manage.header.delete') })}
-        actionName={t('manage.header.delete')}
-        loading={loading}
-        onClose={handleModal}
-        onAction={handleDelete}
-      />
+      <SelectionBar count={selectedKeys.size} loading={loading} onClear={handleClear} onDelete={handleDelete} />
     </Main>
   )
 }

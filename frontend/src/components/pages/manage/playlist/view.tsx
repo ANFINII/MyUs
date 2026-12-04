@@ -21,6 +21,7 @@ import CheckBox from 'components/parts/Input/CheckBox'
 import Toggle from 'components/parts/Input/Toggle'
 import Link from 'components/parts/Link'
 import Modal from 'components/parts/Modal'
+import SelectionBar from 'components/widgets/SelectionBar'
 import style from '../Media.module.scss'
 import ManageHeader from '../_container/Header'
 import ManageTable from '../_container/Table'
@@ -147,7 +148,7 @@ export default function Playlists(props: Props): React.JSX.Element {
   ]
 
   const button = (
-    <ManageHeader count={selectedKeys.size} loading={loading} onDelete={handleDeleteSubmit}>
+    <ManageHeader>
       <Button name={t('manage.button.new')} color="green" size="s" onClick={handleModal} />
     </ManageHeader>
   )
@@ -158,6 +159,7 @@ export default function Playlists(props: Props): React.JSX.Element {
         table={{ datas: items, columns, rowKey: (p) => p.ulid }}
         selection={{ keys: selectedKeys, onChange: setSelectedKeys }}
       />
+      <SelectionBar count={selectedKeys.size} loading={loading} onClear={() => setSelectedKeys(new Set())} onDelete={handleDeleteSubmit} />
       <Modal
         open={isModal}
         onClose={handleModal}
