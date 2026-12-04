@@ -7,6 +7,7 @@ import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import ColorSelect from 'components/parts/Input/ColorSelect'
 import Toggle from 'components/parts/Input/Toggle'
+import HStack from 'components/parts/Stack/Horizontal'
 import Table from 'components/parts/Table'
 import TableRow from 'components/parts/Table/Row'
 import style from '../Setting.module.scss'
@@ -35,10 +36,16 @@ export default function SettingCustom(props: Props): React.JSX.Element {
           {t('setting.custom.description')}
         </TableRow>
         <TableRow isIndent label={t('setting.custom.advertise')}>
-          <Toggle isActive={userCustom.isAdShown} disable />
+          <HStack gap="6">
+            <Toggle isActive={userCustom.isAdShown} disable />
+            <span>{t('setting.custom.advertiseDescription')}</span>
+          </HStack>
         </TableRow>
-        <TableRow isIndent label={t('setting.custom.historyPaused')}>
-          <Toggle isActive={userCustom.isHistoryPaused} disable />
+        <TableRow isIndent label={t('setting.custom.historyRecord')}>
+          <HStack gap="6">
+            <Toggle isActive={!userCustom.isHistoryPaused} disable />
+            <span>{t('setting.custom.historyRecordDescription')}</span>
+          </HStack>
         </TableRow>
         <TableRow isIndent label={t('setting.custom.barColor')}>
           <ColorSelect options={barColorOptions} value={userCustom.barColor} disable className={style.color_select} />

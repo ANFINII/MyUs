@@ -615,6 +615,9 @@
       "ctr": "クリック率",
       "newViewer": "新しい視聴者",
       "returningViewer": "リピーター",
+      "viewer": "新しい視聴者とリピーター",
+      "subscribed": "登録",
+      "unsubscribed": "解除",
       "watch": "視聴時間",
       "average": "平均視聴時間",
       "hours": "{{hours}} 時間",
@@ -769,7 +772,9 @@
       "title": "カスタム設定",
       "description": "全体広告の自動再生、再生バーの色、プレイヤーの色など、自分の見え方を設定",
       "advertise": "全体広告",
-      "historyPaused": "視聴履歴を停止",
+      "advertiseDescription": "オンにすると、全体広告が流れます",
+      "historyRecord": "視聴履歴を記録",
+      "historyRecordDescription": "オンにすると、閲覧した作品が視聴履歴に残ります",
       "barColor": "再生バーの色",
       "playerColor": "プレイヤーの色",
       "barColors": {
@@ -803,8 +808,22 @@
     },
     "notification": {
       "title": "通知設定",
-      "description": "フォローしているユーザーの投稿通知などを設定",
-      "item": "{{name}}通知"
+      "description": "必要な通知だけ届くように設定できます",
+      "item": "{{name}}通知",
+      "itemDescription": {
+        "isVideo": "フォローしている人がビデオを投稿したとき",
+        "isAudio": "フォローしている人がオーディオを投稿したとき",
+        "isBlog": "フォローしている人がブログを投稿したとき",
+        "isComic": "フォローしている人がコミックを投稿したとき",
+        "isPicture": "フォローしている人がピクチャーを投稿したとき",
+        "isChat": "フォローしている人がチャットを投稿したとき",
+        "isFollow": "フォローされたとき",
+        "isReply": "コメントとチャットのメッセージに返信されたとき",
+        "isMention": "チャットのメッセージで呼ばれたとき",
+        "isLike": "コメントにいいねされたとき",
+        "isViews": "自分のメディアの閲覧数が区切りのよい数に届いたとき",
+        "isRelation": "自分の作品が親作品につながれたとき"
+      }
     },
     "payment": {
       "title": "料金プラン",

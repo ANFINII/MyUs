@@ -625,6 +625,9 @@
       "ctr": "Click-through rate",
       "newViewer": "New viewers",
       "returningViewer": "Returning viewers",
+      "viewer": "New and returning viewers",
+      "subscribed": "Subscribed",
+      "unsubscribed": "Unsubscribed",
       "watch": "Watch time",
       "average": "Average view duration",
       "hours": "{{hours}} hours",
@@ -780,7 +783,9 @@
       "title": "Custom settings",
       "description": "Set how things look for you, such as site-wide ad autoplay, the progress bar color and the player color",
       "advertise": "Site-wide ads",
-      "historyPaused": "Pause watch history",
+      "advertiseDescription": "When on, site-wide ads are shown",
+      "historyRecord": "Record watch history",
+      "historyRecordDescription": "When on, the works you view are saved to your watch history",
       "barColor": "Progress bar color",
       "playerColor": "Player color",
       "barColors": {
@@ -814,8 +819,22 @@
     },
     "notification": {
       "title": "Notification settings",
-      "description": "Choose notifications, such as new posts from users you follow",
-      "item": "{{name}} notifications"
+      "description": "Set it up so that only the notifications you need arrive",
+      "item": "{{name}} notifications",
+      "itemDescription": {
+        "isVideo": "When someone you follow posts a video",
+        "isAudio": "When someone you follow posts audio",
+        "isBlog": "When someone you follow posts a blog",
+        "isComic": "When someone you follow posts a comic",
+        "isPicture": "When someone you follow posts a picture",
+        "isChat": "When someone you follow posts a chat",
+        "isFollow": "When someone follows you",
+        "isReply": "When someone replies to your comment or chat message",
+        "isMention": "When someone mentions you in a chat message",
+        "isLike": "When someone likes your comment",
+        "isViews": "When the views of your media reach a round number",
+        "isRelation": "When your work is linked to a parent work"
+      }
     },
     "payment": {
       "title": "Plans",
