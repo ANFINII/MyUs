@@ -6,5 +6,6 @@ export interface AnalyticsCard {
   sub?: string
   isUp?: boolean
   values: number[]
+  previousValues: number[]
   formatValue: (value: number) => string
 }

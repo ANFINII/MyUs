@@ -31,7 +31,7 @@ class AnalyticsImpressionIn(BaseModel):
 
 class AnalyticsSeriesOut(BaseModel):
     metric: AnalyticsMetric
-    previous_total: int
+    previous_counts: list[int]
     counts: list[int]
 
 
@@ -42,7 +42,7 @@ class AnalyticsSourceOut(BaseModel):
 
 class AnalyticsEarningOut(BaseModel):
     currency: Currency
-    previous_total: int
+    previous_counts: list[int]
     counts: list[int]
 
 

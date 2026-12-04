@@ -54,6 +54,15 @@
     vector-effect: non-scaling-stroke;
   }
 
+  .previous {
+    fill: none;
+    stroke: rgb(150, 150, 150);
+    stroke-width: 2;
+    stroke-dasharray: 5 4;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
   .cursor {
     stroke: rgb(180, 180, 180);
     stroke-width: 1;

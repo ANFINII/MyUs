@@ -24,7 +24,7 @@ export interface AnalyticsImpressionIn {
 
 export interface AnalyticsSeriesOut {
   metric: AnalyticsMetric
-  previousTotal: number
+  previousCounts: number[]
   counts: number[]
 }
 
@@ -35,7 +35,7 @@ export interface AnalyticsSourceOut {
 
 export interface AnalyticsEarningOut {
   currency: Currency
-  previousTotal: number
+  previousCounts: number[]
   counts: number[]
 }
 

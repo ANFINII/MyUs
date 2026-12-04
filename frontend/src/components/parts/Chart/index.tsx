@@ -13,12 +13,14 @@ const niceStep = (range: number): number => {
 interface Props {
   label: string
   values: number[]
+  previousValues?: number[]
   labels: string[]
+  previousLabel?: string
   formatValue?: (value: number) => string
 }
 
 export default function Chart(props: Props): React.JSX.Element {
-  const { label, values, labels, formatValue = String } = props
+  const { label, values, previousValues = [], labels, previousLabel, formatValue = String } = props
 
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
 
@@ -29,8 +31,8 @@ export default function Chart(props: Props): React.JSX.Element {
   }
   const handleLeave = () => setActiveIndex(null)
 
-  const max = Math.max(0, ...values)
-  const min = Math.min(0, ...values)
+  const max = Math.max(0, ...values, ...previousValues)
+  const min = Math.min(0, ...values, ...previousValues)
   const step = niceStep(max - min || 1)
   const top = Math.ceil(max / step) * step || step
   const bottom = Math.floor(min / step) * step
@@ -38,10 +40,12 @@ export default function Chart(props: Props): React.JSX.Element {
   const toY = (value: number) => ((top - value) / (top - bottom)) * 100
   const toX = (index: number) => (values.length > 1 ? (index / (values.length - 1)) * 100 : 50)
   const points = values.map((value, i) => `${toX(i)},${toY(value)}`).join(' ')
+  const previousPoints = previousValues.map((value, i) => `${toX(i)},${toY(value)}`).join(' ')
   const area = `0,${toY(bottom)} ${points} 100,${toY(bottom)}`
   const lastIndex = labels.length - 1
   const axisLabels = [labels[0], labels[Math.floor(lastIndex / 2)], labels[lastIndex]]
   const activeValue = activeIndex !== null ? values[activeIndex] : undefined
+  const activePrevious = activeIndex !== null ? previousValues[activeIndex] : undefined
 
   return (
     <div className={style.chart}>
@@ -57,6 +61,7 @@ export default function Chart(props: Props): React.JSX.Element {
               <line key={tick} x1="0" x2="100" y1={toY(tick)} y2={toY(tick)} className={style.grid} />
             ))}
             <polygon points={area} className={style.area} />
+            {previousValues.length > 0 && <polyline points={previousPoints} className={style.previous} />}
             <polyline points={points} className={style.line} />
             {activeIndex !== null && <line x1={toX(activeIndex)} x2={toX(activeIndex)} y1="0" y2="100" className={style.cursor} />}
           </svg>
@@ -66,6 +71,11 @@ export default function Chart(props: Props): React.JSX.Element {
               <div className={style.tooltip} style={{ left: `${toX(activeIndex)}%` }}>
                 <span className={style.tooltip_label}>{labels[activeIndex]}</span>
                 <span className={style.tooltip_value}>{formatValue(activeValue)}</span>
+                {activePrevious !== undefined && (
+                  <span className={style.tooltip_label}>
+                    {previousLabel} {formatValue(activePrevious)}
+                  </span>
+                )}
               </div>
             </>
           )}

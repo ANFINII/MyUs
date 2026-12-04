@@ -636,6 +636,8 @@
       "gainedLost": "Gained {{gained}} · Lost {{lost}}",
       "total": "Total {{count}}",
       "trend": "{{name}} over time",
+      "currentPeriod": "This period",
+      "previousPeriod": "Previous period",
       "note": "Trends start from the day recording began.",
       "sources": "Traffic sources",
       "empty": "There are no records for this period",
