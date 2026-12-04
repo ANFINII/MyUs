@@ -4,7 +4,7 @@ from datetime import date, datetime
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric
-from .data import AnalyticsData, AnalyticsDailyData, AnalyticsDayTotalData, AnalyticsObjectTotalData, AnalyticsSourceTotalData, AnalyticsViewerData
+from .data import AnalyticsData, AnalyticsDailyData, AnalyticsDayTotalData, AnalyticsObjectTotalData, AnalyticsSourceTotalData, AnalyticsSourceDayTotalData, AnalyticsViewerData
 
 
 ANALYTICS_WORK_LIMIT = 10
@@ -115,6 +115,10 @@ class AnalyticsInterface(ABC):
 
     @abstractmethod
     def sum_daily_by_source(self, filter: DailyFilterOption) -> Result[list[AnalyticsSourceTotalData], FatalError]:
+        ...
+
+    @abstractmethod
+    def sum_daily_by_source_day(self, filter: DailyFilterOption) -> Result[list[AnalyticsSourceDayTotalData], FatalError]:
         ...
 
     @abstractmethod

@@ -16,6 +16,7 @@ class AnalyticsSeriesDTO:
 class AnalyticsSourceDTO:
     source: AnalyticsSource
     count: int
+    counts: list[int]
 
 
 @dataclass(frozen=True, slots=True)

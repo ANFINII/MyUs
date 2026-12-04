@@ -51,7 +51,7 @@ class AnalyticsAPI:
             counted_to=obj.counted_to,
             userpage=AnalyticsSeriesOut(metric=userpage.metric, previous_counts=userpage.previous_counts, counts=userpage.counts),
             series=[AnalyticsSeriesOut(metric=s.metric, previous_counts=s.previous_counts, counts=s.counts) for s in obj.series],
-            sources=[AnalyticsSourceOut(source=s.source, count=s.count) for s in obj.sources],
+            sources=[AnalyticsSourceOut(source=s.source, count=s.count, counts=s.counts) for s in obj.sources],
             works=[AnalyticsWorkOut(media_type=w.media_type, ulid=w.ulid, title=w.title, image=w.image, period_view_count=w.period_view_count, view_count=w.view_count) for w in obj.works],
             posts=[AnalyticsPostOut(media_type=p.media_type, ulid=p.ulid, title=p.title, published_at=p.published_at) for p in obj.posts],
             earning=AnalyticsEarningOut(currency=earning.currency, previous_counts=earning.previous_counts, counts=earning.counts) if earning is not None else None,
@@ -124,7 +124,7 @@ class AnalyticsAPI:
             counted_from=obj.counted_from,
             counted_to=obj.counted_to,
             series=[AnalyticsSeriesOut(metric=s.metric, previous_counts=s.previous_counts, counts=s.counts) for s in obj.series],
-            sources=[AnalyticsSourceOut(source=s.source, count=s.count) for s in obj.sources],
+            sources=[AnalyticsSourceOut(source=s.source, count=s.count, counts=s.counts) for s in obj.sources],
             retention=obj.retention,
         )
 

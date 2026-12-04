@@ -1,0 +1,103 @@
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .legend_item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: rgb(110, 110, 110);
+  }
+
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+  }
+
+  .series_0 {
+    background: rgb(35, 125, 225);
+    fill: rgb(35, 125, 225);
+  }
+
+  .series_1 {
+    background: rgb(245, 115, 50);
+    fill: rgb(245, 115, 50);
+  }
+
+  .series_2 {
+    background: rgb(0, 185, 145);
+    fill: rgb(0, 185, 145);
+  }
+
+  .series_3 {
+    background: rgb(240, 165, 0);
+    fill: rgb(240, 165, 0);
+  }
+
+  .series_4 {
+    background: rgb(235, 125, 170);
+    fill: rgb(235, 125, 170);
+  }
+
+  .body {
+    display: flex;
+    gap: 8px;
+    height: 240px;
+  }
+
+  .ticks {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    min-width: 40px;
+    margin: -8px 0;
+    font-size: 11px;
+    line-height: 16px;
+    color: rgb(130, 130, 130);
+  }
+
+  .plot {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+  }
+
+  .svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .grid {
+    stroke: rgb(235, 235, 235);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .area {
+    fill-opacity: 0.9;
+    stroke: rgb(255, 255, 255);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .labels {
+    display: flex;
+    justify-content: space-between;
+    padding-left: 48px;
+    font-size: 11px;
+    color: rgb(130, 130, 130);
+  }
+}

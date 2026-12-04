@@ -31,6 +31,7 @@ export interface AnalyticsSeriesOut {
 export interface AnalyticsSourceOut {
   source: AnalyticsSource
   count: number
+  counts: number[]
 }
 
 export interface AnalyticsEarningOut {

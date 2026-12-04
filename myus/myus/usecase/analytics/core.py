@@ -1,6 +1,6 @@
 from datetime import date, datetime, time, timedelta
 from django.utils.timezone import localdate, make_aware
-from myus.domain.analytics.data import AnalyticsData, AnalyticsDailyData, AnalyticsDayTotalData
+from myus.domain.analytics.data import AnalyticsData, AnalyticsDailyData, AnalyticsDayTotalData, AnalyticsSourceDayTotalData
 from myus.domain.analytics.interface import ANALYTICS_COMPARE_DAYS, ANALYTICS_COMPARE_LIMIT, ANALYTICS_POST_LIMIT, ANALYTICS_WORK_LIMIT, RETENTION_POSITIONS, AnalyticsInterface, DailyFilterOption, DailySortOption, FilterOption, PageOption, SortOption, SortType, ViewerFilterOption
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
@@ -52,7 +52,7 @@ def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType |
     if viewer_ret.is_err:
         return Result.err(viewer_ret.err_value)
 
-    sources_ret = repo.sum_daily_by_source(DailyFilterOption(owner_id=user_id, object_types=object_types, metrics=[AnalyticsMetric.VIEW], counted_from=counted_from, counted_to=counted_to))
+    sources_ret = repo.sum_daily_by_source_day(DailyFilterOption(owner_id=user_id, object_types=object_types, metrics=[AnalyticsMetric.VIEW], counted_from=counted_from, counted_to=counted_to))
     if sources_ret.is_err:
         return Result.err(sources_ret.err_value)
 
@@ -63,7 +63,7 @@ def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType |
     source_totals = sources_ret.ok_value
     series = [convert_analytics_dailys(media_totals + viewer_totals + social_totals, metric, counted_from, period) for metric in AnalyticsMetric]
     userpage = convert_analytics_dailys(userpage_totals, AnalyticsMetric.VIEW, counted_from, period)
-    sources = [AnalyticsSourceDTO(source=t.source, count=t.count) for t in source_totals]
+    sources = convert_analytics_sources(source_totals, counted_from, period)
     works_ret = get_analytics_works_data(user_id, media_types, counted_from, counted_to)
     if works_ret.is_err:
         return Result.err(works_ret.err_value)
@@ -125,7 +125,7 @@ def get_media_analytics(user_id: int, media_type: MediaType, ulid: str, period: 
     if totals_ret.is_err:
         return Result.err(totals_ret.err_value)
 
-    sources_ret = repo.sum_daily_by_source(DailyFilterOption(owner_id=user_id, object_id=media.id, object_types=object_types, metrics=[AnalyticsMetric.VIEW], counted_from=counted_from, counted_to=counted_to))
+    sources_ret = repo.sum_daily_by_source_day(DailyFilterOption(owner_id=user_id, object_id=media.id, object_types=object_types, metrics=[AnalyticsMetric.VIEW], counted_from=counted_from, counted_to=counted_to))
     if sources_ret.is_err:
         return Result.err(sources_ret.err_value)
 
@@ -156,7 +156,7 @@ def get_media_analytics(user_id: int, media_type: MediaType, ulid: str, period: 
         counted_from=counted_from,
         counted_to=counted_to,
         series=[convert_analytics_dailys(totals, metric, counted_from, period) for metric in AnalyticsMetric],
-        sources=[AnalyticsSourceDTO(source=t.source, count=t.count) for t in source_totals],
+        sources=convert_analytics_sources(source_totals, counted_from, period),
         retention=retention,
     ))
 
@@ -244,6 +244,16 @@ def get_analytics_compare(user_id: int) -> Result[list[AnalyticsCompareWorkDTO],
         works.append(AnalyticsCompareWorkDTO(media_type=media_type, ulid=media.ulid, title=media.title, image=create_url(media_image(media)), published_at=obj.published_at, counts=counts))
 
     return Result.ok(works)
+
+
+def convert_analytics_sources(totals: list[AnalyticsSourceDayTotalData], counted_from: date, period: AnalyticsPeriod) -> list[AnalyticsSourceDTO]:
+    counts_map: dict[AnalyticsSource, list[int]] = {}
+    for total in totals:
+        counts = counts_map.setdefault(total.source, [0] * period.value)
+        counts[(total.counted_on - counted_from).days] += total.count
+
+    sources = [AnalyticsSourceDTO(source=source, count=sum(counts), counts=counts) for source, counts in counts_map.items()]
+    return sorted(sources, key=lambda s: (-s.count, s.source.value))
 
 
 @Result.shield_exception()

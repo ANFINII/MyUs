@@ -634,6 +634,8 @@
       "previousPeriod": "前の期間",
       "note": "推移は記録を始めた日から出ます。",
       "sources": "どこから来たか",
+      "sourceTrend": "どこから来たかの推移",
+      "sourceRest": "ほかの流入元",
       "empty": "この期間の記録はありません",
       "source": {
         "Home": "ホーム・メディアの一覧",
