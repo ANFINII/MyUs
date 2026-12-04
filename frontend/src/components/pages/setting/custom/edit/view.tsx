@@ -79,10 +79,16 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
           {t('setting.custom.description')}
         </TableRow>
         <TableRow isIndent label={t('setting.custom.advertise')}>
-          {isAdHideable ? <Toggle isActive={values.isAdShown} onClick={handleAdShown} /> : <Toggle isActive={values.isAdShown} disable />}
+          <HStack gap="6">
+            {isAdHideable ? <Toggle isActive={values.isAdShown} onClick={handleAdShown} /> : <Toggle isActive={values.isAdShown} disable />}
+            <span>{t('setting.custom.advertiseDescription')}</span>
+          </HStack>
         </TableRow>
-        <TableRow isIndent label={t('setting.custom.historyPaused')}>
-          <Toggle isActive={values.isHistoryPaused} onClick={handleHistoryPaused} />
+        <TableRow isIndent label={t('setting.custom.historyRecord')}>
+          <HStack gap="6">
+            <Toggle isActive={!values.isHistoryPaused} onClick={handleHistoryPaused} />
+            <span>{t('setting.custom.historyRecordDescription')}</span>
+          </HStack>
         </TableRow>
         <TableRow isIndent label={t('setting.custom.barColor')}>
           <ColorSelect options={barColorOptions} value={values.barColor} className={style.color_select} onChange={handleBarColor} />
