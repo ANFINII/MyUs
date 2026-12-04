@@ -16,7 +16,7 @@ class Like(models.Model):
 
     class Meta:
         db_table = "like"
-        verbose_name_plural = "05 Like"
+        verbose_name_plural = "06 Like"
         constraints = [models.UniqueConstraint(fields=["object_type", "object_id", "user"], name="uq_like_object_type_object_id_user_id")]
         indexes = [models.Index(fields=["user", "-created_at"], name="ix_like_user_created")]
 
@@ -48,7 +48,7 @@ class Comment(models.Model):
 
     class Meta:
         db_table = "comment"
-        verbose_name_plural = "05 コメント"
+        verbose_name_plural = "06 Comment"
         indexes = [
             models.Index(fields=["parent"], name="ix_comment_parent"),
             models.Index(fields=["type_no", "object_id"], name="ix_comment_type_object"),
@@ -82,7 +82,7 @@ class Message(models.Model):
 
     class Meta:
         db_table = "message"
-        verbose_name_plural = "05 メッセージ"
+        verbose_name_plural = "06 Message"
         indexes = [models.Index(fields=["parent"], name="ix_message_parent")]
 
 
@@ -99,7 +99,7 @@ class MessageReaction(models.Model):
 
     class Meta:
         db_table = "message_reaction"
-        verbose_name_plural = "05 メッセージのリアクション"
+        verbose_name_plural = "06 MessageReaction"
         constraints = [models.UniqueConstraint(fields=["message", "user", "emoji"], name="uq_message_reaction_message_id_user_id_emoji")]
 
 
@@ -117,7 +117,7 @@ class MessagePoll(models.Model):
 
     class Meta:
         db_table = "message_poll"
-        verbose_name_plural = "05 メッセージの投票"
+        verbose_name_plural = "06 MessagePoll"
 
 
 class MessagePollOption(models.Model):
@@ -133,7 +133,7 @@ class MessagePollOption(models.Model):
 
     class Meta:
         db_table = "message_poll_option"
-        verbose_name_plural = "05 メッセージの投票の選択肢"
+        verbose_name_plural = "06 MessagePollOption"
         constraints = [models.UniqueConstraint(fields=["poll", "sequence"], name="uq_message_poll_option_poll_id_sequence")]
 
 
@@ -149,5 +149,5 @@ class MessagePollVote(models.Model):
 
     class Meta:
         db_table = "message_poll_vote"
-        verbose_name_plural = "05 メッセージの投票の票"
+        verbose_name_plural = "06 MessagePollVote"
         constraints = [models.UniqueConstraint(fields=["option", "user"], name="uq_message_poll_vote_option_id_user_id")]

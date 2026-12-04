@@ -11,7 +11,8 @@ from myus.db.models.channel import Channel
 from myus.db.models.advertise import Advertise
 from myus.db.models.metadata import Category
 from myus.db.models.media import Chat
-from myus.db.models.payment import PaymentEvent, PaymentLedgerEntry, PaymentPayout, PaymentTransaction, Product, ProductItem, Price, Purchase, Subscription
+from myus.db.models.payment import PaymentEvent, PaymentLedgerEntry, PaymentPayout, PaymentTransaction, Purchase, Subscription
+from myus.db.models.product import Product, ProductItem, Price
 from myus.db.models.user import User, UserPlan
 from myus.domain.payment.event.data import AdvertisePaidContentData, BalanceData, PaymentEventContent, PaymentEventData, PaymentFailedContentData, PaymentPaidContentData, PayoutContentData, PurchasePaidContentData, RefundContentData
 from myus.usecase.payment.event.convert import PAYMENT_EVENT_MAX_ATTEMPTS

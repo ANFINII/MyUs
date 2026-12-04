@@ -5,7 +5,7 @@ from django.db.models.query import QuerySet
 from myus.db.models.interaction import Comment, Message
 from myus.db.models.media import Video, Audio, Blog, Comic, Picture, Chat
 from myus.db.models.notification import Notification
-from myus.db.models.payment import Price, ProductItem
+from myus.db.models.product import Price, ProductItem
 from myus.db.models.user import Follow
 from myus.domain.notification.data import NotificationData
 from myus.domain.notification.interface import FilterOption, NotificationInterface, PageOption, SortOption

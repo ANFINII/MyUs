@@ -19,7 +19,7 @@ class EsEvent(models.Model):
 
     class Meta:
         db_table = "es_event"
-        verbose_name_plural = "12 EsEvent"
+        verbose_name_plural = "14 EsEvent"
         constraints = [
             models.UniqueConstraint(fields=["aggregate_type", "aggregate_id", "seq"], name="uq_es_event_aggregate_seq"),
         ]
@@ -38,7 +38,7 @@ class EsOutbox(models.Model):
 
     class Meta:
         db_table = "es_outbox"
-        verbose_name_plural = "12 EsOutbox"
+        verbose_name_plural = "14 EsOutbox"
         constraints = [
             models.UniqueConstraint(fields=["aggregate_type", "aggregate_id", "seq"], name="uq_es_outbox_aggregate_seq"),
         ]
@@ -57,7 +57,7 @@ class EsProjectionProgress(models.Model):
 
     class Meta:
         db_table = "es_projection_progress"
-        verbose_name_plural = "12 EsProjectionProgress"
+        verbose_name_plural = "14 EsProjectionProgress"
         constraints = [
             models.UniqueConstraint(fields=["projector", "aggregate_type", "aggregate_id"], name="uq_es_projection_progress_projector_aggregate"),
         ]
@@ -75,7 +75,7 @@ class EsLedgerEntryIndex(models.Model):
 
     class Meta:
         db_table = "es_ledger_entry_index"
-        verbose_name_plural = "12 EsLedgerEntryIndex"
+        verbose_name_plural = "14 EsLedgerEntryIndex"
         constraints = [
             models.UniqueConstraint(fields=["ledger_id", "idempotency_key"], name="uq_es_ledger_entry_index_ledger_id_idempotency_key"),
         ]

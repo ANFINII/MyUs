@@ -1,7 +1,7 @@
 import pytest
 from collections.abc import Callable
 from datetime import date
-from myus.db.models.payment import Price, Product
+from myus.db.models.product import Price, Product
 from myus.db.models.user import User, UserProfile, UserMypage, UserCustom, UserNotification, UserPlan
 from myus.domain.payment.provider.interface import PaymentInterface
 from myus.injectors.container import injector

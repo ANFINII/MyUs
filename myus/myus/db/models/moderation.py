@@ -11,4 +11,4 @@ class NgWord(models.Model):
 
     class Meta:
         db_table = "ng_word"
-        verbose_name_plural = "11 NGワード"
+        verbose_name_plural = "07 NgWord"

@@ -1,5 +1,5 @@
 from django.db.models import Q
-from myus.db.models.payment import PriceExternal
+from myus.db.models.product import PriceExternal
 from myus.domain.payment.price_external.data import PriceExternalData
 from myus.domain.payment.price_external.interface import FilterOption, PageOption, SortOption, PriceExternalInterface
 from myus.domain.payment.price_external.validation import validate

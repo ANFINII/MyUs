@@ -14,6 +14,12 @@
 - `t_`・`m_` のような接頭辞は付けない
 - 中間テーブルは、持ち主のテーブル名と中身のテーブル名をつなぐ: `playlist_audio`
 
+## 管理画面の名前
+
+- `verbose_name_plural` は `"番号 クラス名"` にする: `"01 User"`・`"10 PaymentLedgerEntry"`。日本語にしない
+- 番号はファイルごとに 1 つ振る。順は user → channel → media → metadata → collection → interaction → moderation → notification → product → payment → advertise → analytics → log → es
+- クラスは、ファイルの中でも関係の深いものを隣にする。決済は起きる順: `PaymentEvent` → `PaymentCustomer` → `PaymentSeller` → `Subscription` → `PriceNotice` → `Purchase` → `PaymentTransaction` → `PaymentPayout` → `PaymentLedgerEntry`
+
 ## 列
 
 - 並びは [order.md](order.md) の「モデルの列」に従う

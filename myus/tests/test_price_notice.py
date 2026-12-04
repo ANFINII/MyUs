@@ -5,7 +5,8 @@ from datetime import datetime, timezone
 from django.core.mail import EmailMessage
 from myus.db.models.channel import Channel
 from myus.db.models.notification import Notification
-from myus.db.models.payment import Price, PriceNotice, Product, ProductItem
+from myus.db.models.payment import PriceNotice
+from myus.db.models.product import Price, Product, ProductItem
 from myus.db.models.user import User
 from myus.usecase.payment.subscription.convert import save_provider_subscription_data
 from myus.usecase.payment.subscription.core import notify_price_changes

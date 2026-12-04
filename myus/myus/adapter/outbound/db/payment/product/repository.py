@@ -1,7 +1,7 @@
 from django.db import transaction
 from django.db.models import Prefetch, Q
 from django.db.models.query import QuerySet
-from myus.db.models.payment import Price, Product, ProductItem
+from myus.db.models.product import Price, Product, ProductItem
 from myus.domain.payment.product.data import ProductData
 from myus.domain.payment.product.interface import FilterOption, PageOption, SortOption, ProductInterface
 from myus.domain.payment.product.validation import validate

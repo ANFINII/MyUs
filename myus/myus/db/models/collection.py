@@ -21,7 +21,7 @@ class Series(models.Model):
 
     class Meta:
         db_table = "series"
-        verbose_name_plural = "06 Series"
+        verbose_name_plural = "05 Series"
         indexes = [models.Index(fields=["channel", "media_type"], name="ix_series_channel_media_type")]
 
 
@@ -35,7 +35,7 @@ class SeriesMedia(models.Model):
 
     class Meta:
         db_table = "series_media"
-        verbose_name_plural = "06 SeriesMedia"
+        verbose_name_plural = "05 SeriesMedia"
         constraints = [models.UniqueConstraint(fields=["media_type", "object_id"], name="uq_series_media_type_object_id")]
         indexes = [models.Index(fields=["series", "sequence"], name="ix_series_media_sequence")]
 
@@ -57,7 +57,7 @@ class Playlist(models.Model):
 
     class Meta:
         db_table = "playlist"
-        verbose_name_plural = "06 Playlist"
+        verbose_name_plural = "05 Playlist"
         indexes = [models.Index(fields=["author", "-updated_at"], name="ix_playlist_author_updated")]
 
 
@@ -70,7 +70,7 @@ class PlaylistAudio(models.Model):
 
     class Meta:
         db_table = "playlist_audio"
-        verbose_name_plural = "06 PlaylistAudio"
+        verbose_name_plural = "05 PlaylistAudio"
         constraints = [models.UniqueConstraint(fields=["playlist", "audio"], name="uq_playlist_audio_playlist_id_audio_id")]
         indexes = [models.Index(fields=["playlist", "sequence"], name="ix_playlist_audio_sequence")]
 
@@ -87,7 +87,7 @@ class WatchLater(models.Model):
 
     class Meta:
         db_table = "watch_later"
-        verbose_name_plural = "06 WatchLater"
+        verbose_name_plural = "05 WatchLater"
         indexes = [models.Index(fields=["user", "-created_at"], name="ix_watch_later_user_created")]
         constraints = [models.UniqueConstraint(fields=["user", "video"], name="uq_watch_later_user_id_video_id")]
 
@@ -106,6 +106,6 @@ class WatchHistory(models.Model):
 
     class Meta:
         db_table = "watch_history"
-        verbose_name_plural = "06 WatchHistory"
+        verbose_name_plural = "05 WatchHistory"
         indexes = [models.Index(fields=["user", "-watched_at"], name="ix_watch_history_user_watched")]
         constraints = [models.UniqueConstraint(fields=["user", "media_type", "object_id"], name="uq_watch_history_user_id_media_type_object_id")]
