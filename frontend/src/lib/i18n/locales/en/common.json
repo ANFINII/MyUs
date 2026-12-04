@@ -774,7 +774,9 @@
       "title": "Custom settings",
       "description": "Set how things look for you, such as site-wide ad autoplay, the progress bar color and the player color",
       "advertise": "Site-wide ads",
-      "historyPaused": "Pause watch history",
+      "advertiseDescription": "When on, site-wide ads are shown",
+      "historyRecord": "Record watch history",
+      "historyRecordDescription": "When on, what you watch is saved to your watch history",
       "barColor": "Progress bar color",
       "playerColor": "Player color",
       "barColors": {
