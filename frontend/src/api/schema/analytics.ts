@@ -48,6 +48,19 @@ export interface AnalyticsWorkOut {
   viewCount: number
 }
 
+export interface AnalyticsCompareWorkOut {
+  mediaType: MediaType
+  ulid: string
+  title: string
+  image: string
+  publishedAt: Date
+  counts: number[]
+}
+
+export interface AnalyticsCompareOut {
+  works: AnalyticsCompareWorkOut[]
+}
+
 export interface AnalyticsOut {
   countedFrom: Date
   countedTo: Date

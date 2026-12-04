@@ -45,6 +45,11 @@ export const analyticsParams = (query: ParsedUrlQuery): AnalyticsIn => {
   return { period, mediaType }
 }
 
+export const cumulativeSum = (values: number[]): number[] => {
+  let total = 0
+  return values.map((value) => (total += value))
+}
+
 export const capitalize = (str: string): string => {
   if (!str) return str
   return str.charAt(0).toUpperCase() + str.slice(1)

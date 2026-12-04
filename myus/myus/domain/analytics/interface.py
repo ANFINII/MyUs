@@ -8,12 +8,15 @@ from .data import AnalyticsData, AnalyticsDailyData, AnalyticsDayTotalData, Anal
 
 
 ANALYTICS_WORK_LIMIT = 10
+ANALYTICS_COMPARE_LIMIT = 5
+ANALYTICS_COMPARE_DAYS = 28
 RETENTION_POSITIONS = 20
 IMPRESSION_ITEMS_MAX = 50
 
 
 class SortType(Enum):
     ID = auto()
+    PUBLISHED_AT = auto()
 
 
 class DailySortType(Enum):
@@ -30,6 +33,7 @@ class FilterOption:
     channel_id: int = 0
     object_type: AnalyticsObjectType | None = None
     object_ids: list[int] = field(default_factory=list)
+    is_deleted: bool | None = None
 
 
 @dataclass(frozen=True, slots=True)

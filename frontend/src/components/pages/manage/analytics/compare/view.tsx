@@ -1,0 +1,83 @@
+import { useTranslation } from 'react-i18next'
+import { AnalyticsCompareOut, AnalyticsCompareWorkOut } from 'api/schema/analytics'
+import { mediaPathMap } from 'utils/constants/map'
+import { cumulativeSum } from 'utils/functions/common'
+import { useAnalytics } from 'components/hooks/useAnalytics'
+import { useDatetime } from 'components/hooks/useDatetime'
+import Main from 'components/layout/Main'
+import DataTable, { Column } from 'components/parts/DataTable'
+import LineChart from 'components/parts/LineChart'
+import Link from 'components/parts/Link'
+import PlanHint from 'components/widgets/PlanHint'
+import style from '../Analytics.module.scss'
+
+const COMPARE_DAYS = [1, 7, 28]
+
+interface Props {
+  isPlan: boolean
+  data?: AnalyticsCompareOut
+}
+
+export default function ManageAnalyticsCompare(props: Props): React.JSX.Element {
+  const { isPlan, data } = props
+
+  const { t } = useTranslation()
+  const { formatDate } = useDatetime()
+  const { formatCount } = useAnalytics()
+
+  if (!isPlan || !data) {
+    return (
+      <Main title="Analytics" type="table" isFooter={false}>
+        <PlanHint text={t('error.analyticsPlanRequired')} />
+      </Main>
+    )
+  }
+
+  const works = data.works.map((work) => ({ ...work, totals: cumulativeSum(work.counts) }))
+  const length = Math.max(0, ...works.map((work) => work.totals.length))
+  const labels = Array.from({ length }, (_, i) => t('manage.analytics.days', { count: i + 1 }))
+  const title = t('manage.analytics.compareTrend')
+  const columns: Column<AnalyticsCompareWorkOut & { totals: number[] }>[] = [
+    {
+      key: 'title',
+      header: t('manage.table.title'),
+      className: style.title,
+      cell: (w) => (
+        <Link href={`/manage/analytics/${mediaPathMap[w.mediaType]}/${w.ulid}`} className={style.title_link}>
+          {w.title}
+        </Link>
+      ),
+    },
+    { key: 'publishedAt', header: t('manage.table.publishedAt'), className: style.count, cell: (w) => formatDate(w.publishedAt) },
+    ...COMPARE_DAYS.map((days) => ({
+      key: `day${days}`,
+      header: t('manage.analytics.afterDays', { count: days }),
+      align: 'right' as const,
+      className: style.count,
+      cellClass: style.number,
+      cell: (w: AnalyticsCompareWorkOut & { totals: number[] }) => (w.totals[days - 1] === undefined ? '—' : formatCount(w.totals[days - 1]!)),
+    })),
+  ]
+
+  return (
+    <Main title="Analytics" type="table" isFooter={false}>
+      <div className={style.analytics}>
+        <Link href="/manage/analytics" className={style.back}>
+          {t('status.back')}
+        </Link>
+
+        <section className={style.section}>
+          <h2 className={style.section_title}>{title}</h2>
+          {works.length === 0 && <p className={style.note}>{t('manage.analytics.empty')}</p>}
+          {works.length > 0 && <LineChart label={title} labels={labels} series={works.map((w) => ({ label: w.title, values: w.totals }))} formatValue={formatCount} />}
+          <p className={style.note}>{t('manage.analytics.compareNote')}</p>
+        </section>
+
+        <section className={style.section}>
+          <h2 className={style.section_title}>{t('manage.analytics.compareTable')}</h2>
+          <DataTable datas={works} columns={columns} rowKey={(w) => `${w.mediaType}-${w.ulid}`} />
+        </section>
+      </div>
+    </Main>
+  )
+}

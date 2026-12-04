@@ -645,6 +645,12 @@
       "retention": "視聴者維持率",
       "retentionNote": "作品の位置ごとに、最初から見た人のうち、そこまで見た人の割合です。",
       "works": "作品ごとの閲覧数",
+      "compareLink": "作品を比べる",
+      "compareTrend": "公開してからの閲覧数",
+      "compareNote": "直近の5作品を、公開した日をそろえて比べます。",
+      "compareTable": "日数ごとの数",
+      "days": "{{count}}日",
+      "afterDays": "公開後 {{count}}日",
       "rank": "順位",
       "periodView": "期間の閲覧数",
       "viewMedia": "作品を見る"

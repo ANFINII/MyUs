@@ -81,5 +81,6 @@ export const queryKeys = {
   manageAdvertises: (params: SearchIn) => ['manage', 'advertise', params] as const,
   manageAdvertise: (ulid: string) => ['manage', 'advertise', ulid] as const,
   manageAnalytics: (params: AnalyticsIn) => ['manage', 'analytics', params] as const,
+  manageAnalyticsCompare: ['manage', 'analytics', 'compare'] as const,
   manageAnalyticsMedia: (mediaType: string, ulid: string, period: AnalyticsPeriod) => ['manage', 'analytics', mediaType, ulid, period] as const,
 }

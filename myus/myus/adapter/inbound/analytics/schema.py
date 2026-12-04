@@ -55,6 +55,19 @@ class AnalyticsWorkOut(BaseModel):
     view_count: int
 
 
+class AnalyticsCompareWorkOut(BaseModel):
+    media_type: MediaType
+    ulid: str
+    title: str
+    image: str
+    published_at: datetime
+    counts: list[int]
+
+
+class AnalyticsCompareOut(BaseModel):
+    works: list[AnalyticsCompareWorkOut]
+
+
 class AnalyticsOut(BaseModel):
     counted_from: date
     counted_to: date

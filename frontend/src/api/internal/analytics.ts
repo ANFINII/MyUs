@@ -1,12 +1,16 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { AnalyticsImpressionIn, AnalyticsIn, AnalyticsWatchIn, AnalyticsOut, AnalyticsMediaOut } from 'api/schema/analytics'
-import { apiAnalytics, apiAnalyticsImpression, apiAnalyticsMedia, apiAnalyticsWatch } from 'api/uri'
+import { AnalyticsImpressionIn, AnalyticsIn, AnalyticsWatchIn, AnalyticsOut, AnalyticsCompareOut, AnalyticsMediaOut } from 'api/schema/analytics'
+import { apiAnalytics, apiAnalyticsCompare, apiAnalyticsImpression, apiAnalyticsMedia, apiAnalyticsWatch } from 'api/uri'
 import { AnalyticsPeriod } from 'utils/constants/enum'
 import { camelSnake } from 'utils/functions/convert'
 
 export const getAnalytics = async (params: AnalyticsIn): Promise<ApiOut<AnalyticsOut>> => {
   return await apiOut(apiClient('json').get(apiAnalytics, { params: camelSnake(params) }))
+}
+
+export const getAnalyticsCompare = async (): Promise<ApiOut<AnalyticsCompareOut>> => {
+  return await apiOut(apiClient('json').get(apiAnalyticsCompare))
 }
 
 export const getAnalyticsMedia = async (mediaType: string, ulid: string, period: AnalyticsPeriod): Promise<ApiOut<AnalyticsMediaOut>> => {
