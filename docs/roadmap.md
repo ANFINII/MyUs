@@ -310,6 +310,7 @@ flowchart LR
 
 - `domain/es`・`adapter/outbound/db/es`・`usecase/es`・`utils/functions/es.py` の `es` を `event_store` にするか。`es_event` テーブルの名前は変えない
 - `usecase/<ドメイン>/core.py` の名前
+- ハッシュタグの NG ワードを、`usecase/media/metadata/hashtag/convert.py` の `has_ng_word` から `domain/hashtag/validation.py` の `validate_ng_word(name, ng_words)` に移すか。移しても、だめな名前はエラーにせず読み飛ばす
 
 ### やらないこと
 
@@ -324,6 +325,7 @@ flowchart LR
 ### あとで足すこと
 
 - 有料のメディアを CloudFront の署名付き Cookie で守る仕組みは、有料のメディアを出すときに `prod/products/myus/media` に足す
+- HSTS の `SECURE_HSTS_SECONDS` は、問題なく動いたら1日 → 1週間 → 1年と延ばす
 
 ### やらないこと
 

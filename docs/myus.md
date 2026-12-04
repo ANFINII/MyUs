@@ -520,7 +520,7 @@ Advertise
 - パスワードは Django の `validate_password` で確かめ、よくあるパスワードや、ユーザー名に似たものを弾く
 - ログイン・メール送信に IP ごとの回数の制限を付ける。ログインはアカウントごとにも失敗の回数で止める。本番は回数を Redis に記録し、プロセスをまたいで数える
 - 管理画面は Django admin の `/admin/` だけ
-- 本番は HTTP を HTTPS へ転送する `SECURE_SSL_REDIRECT`。HSTS は1時間 `SECURE_HSTS_SECONDS = 3600` で返し、問題なく動いたら1日 → 1週間 → 1年と延ばす。サブドメインの `SECURE_HSTS_INCLUDE_SUBDOMAINS` と `SECURE_HSTS_PRELOAD` は、ドメインの全サブドメインが HTTPS だと確かめるまで入れない
+- 本番は HTTP を HTTPS へ転送する `SECURE_SSL_REDIRECT`。HSTS は1時間 `SECURE_HSTS_SECONDS = 3600` で返す。サブドメインの `SECURE_HSTS_INCLUDE_SUBDOMAINS` と `SECURE_HSTS_PRELOAD` は、ドメインの全サブドメインが HTTPS だと確かめるまで入れない
 - AI 連携の API キーは [UserCustom](#usercustom) のとおり暗号にして保存する
 
 ### データ保護
