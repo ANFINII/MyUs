@@ -1,4 +1,4 @@
-from myus.db.models.payment import PriceExternal
+from myus.db.models.product import PriceExternal
 from myus.domain.payment.price_external.data import PriceExternalData
 from myus.utils.enum.payment import PaymentProvider
 

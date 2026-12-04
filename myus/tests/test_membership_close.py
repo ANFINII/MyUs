@@ -3,7 +3,7 @@ from collections.abc import Callable
 from dataclasses import replace
 from datetime import datetime, timezone
 from myus.db.models.channel import Channel
-from myus.db.models.payment import Price, Product, ProductItem
+from myus.db.models.product import Price, Product, ProductItem
 from myus.db.models.user import User
 from myus.domain.payment.provider.data import CancelFailedData
 from myus.usecase.payment.membership.core import delete_membership

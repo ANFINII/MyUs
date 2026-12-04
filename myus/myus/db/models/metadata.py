@@ -15,7 +15,7 @@ class Category(models.Model):
 
     class Meta:
         db_table = "category"
-        verbose_name_plural = "04 カテゴリー"
+        verbose_name_plural = "04 Category"
 
 
 class Hashtag(models.Model):
@@ -29,7 +29,7 @@ class Hashtag(models.Model):
 
     class Meta:
         db_table = "hashtag"
-        verbose_name_plural = "04 ハッシュタグ"
+        verbose_name_plural = "04 Hashtag"
 
 
 class MediaHashtag(models.Model):

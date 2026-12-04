@@ -1,5 +1,5 @@
 from django.db.models import Q
-from myus.db.models.payment import Price
+from myus.db.models.product import Price
 from myus.domain.payment.price.data import PriceData
 from myus.domain.payment.price.interface import FilterOption, PageOption, SortOption, PriceInterface
 from myus.utils.common.result import FatalError, Result

@@ -21,7 +21,7 @@ class Analytics(models.Model):
 
     class Meta:
         db_table = "analytics"
-        verbose_name_plural = "10 Analytics"
+        verbose_name_plural = "12 Analytics"
         constraints = [
             models.UniqueConstraint(fields=["object_type", "object_id"], name="uq_analytics_object_type_object_id"),
         ]
@@ -46,7 +46,7 @@ class AnalyticsDaily(models.Model):
 
     class Meta:
         db_table = "analytics_daily"
-        verbose_name_plural = "10 AnalyticsDaily"
+        verbose_name_plural = "12 AnalyticsDaily"
         constraints = [
             models.UniqueConstraint(fields=["analytics", "metric", "source", "position", "counted_on"], name="uq_analytics_daily_analytics_metric_source_position_counted_on"),
         ]
@@ -67,6 +67,6 @@ class AnalyticsViewer(models.Model):
 
     class Meta:
         db_table = "analytics_viewer"
-        verbose_name_plural = "10 AnalyticsViewer"
+        verbose_name_plural = "12 AnalyticsViewer"
         constraints = [models.UniqueConstraint(fields=["analytics", "user", "viewed_on"], name="uq_analytics_viewer_analytics_user_viewed_on")]
         indexes = [models.Index(fields=["analytics", "viewed_on"], name="ix_analytics_viewer_viewed")]

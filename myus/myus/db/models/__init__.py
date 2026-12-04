@@ -10,4 +10,5 @@ from .metadata import *
 from .moderation import *
 from .notification import *
 from .payment import *
+from .product import *
 from .user import *

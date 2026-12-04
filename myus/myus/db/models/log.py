@@ -15,7 +15,7 @@ class AccessLog(models.Model):
 
     class Meta:
         db_table = "access_log"
-        verbose_name_plural = "13 Access Log"
+        verbose_name_plural = "13 AccessLog"
         indexes = [models.Index(fields=["type", "type_id", "ip_address"], name="ix_access_log_type_ip_address")]
 
 
@@ -32,5 +32,5 @@ class ViewLog(models.Model):
 
     class Meta:
         db_table = "view_log"
-        verbose_name_plural = "13 View Log"
+        verbose_name_plural = "13 ViewLog"
         indexes = [models.Index(fields=["created_at"], name="ix_view_log_created")]
