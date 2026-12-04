@@ -76,6 +76,4 @@ locals {
   hires   = data.terraform_remote_state.media.outputs.hires
   picture = data.terraform_remote_state.media.outputs.picture
   comic   = data.terraform_remote_state.media.outputs.comic
-
-  compose_version = "v5.8.0"
 }

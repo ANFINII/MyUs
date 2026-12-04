@@ -35,6 +35,7 @@ locals {
 
   # compute variables
   api = data.terraform_remote_state.compute.outputs.api
+  ecs = data.terraform_remote_state.compute.outputs.ecs
 
   name = "myus-${local.p.env}"
 }

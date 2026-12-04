@@ -52,7 +52,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 | メール | **SES** | SMTP の設定のまま、接続先を SES の SMTP（`email-smtp.ap-northeast-1.amazonaws.com`）にしている |
 | シークレット | **SSM Parameter Store**（SecureString） | Stripe キー・JWT シークレットなど |
 | デプロイ | **GitHub Actions** → **ECR** → ECS のサービスの更新 | 認証は OIDC で行う（アクセスキーを使わない） |
-| 監視 | **CloudWatch**（Agent・Alarms）+ **AWS Budgets** | `prod/products/myus/monitoring` が、EC2 のステータスチェック・CPU クレジット・メモリとディスクの使用率（CloudWatch Agent が送る）、RDS の空き容量・CPU、API の CloudFront の 5xx の割合にアラームを付け、SNS からメールで通知する |
+| 監視 | **CloudWatch**（Alarms）+ **AWS Budgets** | `prod/products/myus/monitoring` が、ALB のヘルスチェックを通る backend の数・ECS のサービスごとのメモリの使用率、RDS の空き容量・CPU、API の CloudFront の 5xx の割合にアラームを付け、SNS からメールで通知する |
 | Slack への通知 | **Amazon Q Developer in chat applications**（旧 AWS Chatbot） | `prod/common/chatbot` が、監視と費用の SNS を Slack のチャンネルにつなぐ |
 | 監査と検知 | **CloudTrail**・**GuardDuty**・**IAM Access Analyzer** | `prod/general/audit` が作る |
 
@@ -87,7 +87,8 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 - `notifier` は常には動かさず、EventBridge Scheduler の `myus-notifier-prod` が毎日 9 時と 21 時にタスクを起動する
 - タスクの大きさ：`backend` は 0.5 vCPU・1GB、`worker`・`redis`・`notifier` は 0.25 vCPU・0.5GB、`encoder` は 1 vCPU・2GB と作業用のディスク 100GB
 - ログは CloudWatch Logs の `/ecs/myus-prod` に30日残す
-- 前の EC2 `myus-api-prod` はコンテナを止め、DB に入るための踏み台としてだけ残す。次の PR で消す。`encoder` を要るときだけ起動する形は [roadmap.md](roadmap.md) の「ECS Fargate に移す」
+- `backend` だけ ECS Exec を有効にし、タスクに入るときと DB へのポート転送の踏み台に使う
+- `encoder` を要るときだけ起動する形は [roadmap.md](roadmap.md) の「encoder を要るときだけ起動する」
 
 #### DB
 
@@ -134,7 +135,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 #### 監視
 
 - CloudFront のメトリクスは us-east-1 にあるので、5xx のアラームと SNS のトピックは us-east-1 にも作る
-- 予算の月 $60 の超過と費用の異常は、`prod/general/cost` がメールと us-east-1 の SNS で通知する
+- 予算の月 $140 の超過と費用の異常は、`prod/general/cost` がメールと us-east-1 の SNS で通知する
 
 #### Slack への通知
 
@@ -447,8 +448,8 @@ sequenceDiagram
 ```mermaid
 flowchart LR
     subgraph tokyo[ap-northeast-1]
-        EC2[EC2<br/>ステータスチェック・CPU クレジット]
-        Agent[CloudWatch Agent<br/>メモリ・ディスクの使用率]
+        ALB[ALB<br/>ヘルスチェックを通る数]
+        ECS[ECS<br/>サービスごとのメモリ]
         RDS[(RDS<br/>空き容量・CPU)]
         Alarm[CloudWatch Alarms]
         SNS[SNS<br/>myus-prod-alarm]
@@ -474,8 +475,8 @@ flowchart LR
     end
     Sentry[Sentry<br/>BE・FE]
 
-    EC2 --> Alarm
-    Agent --> Alarm
+    ALB --> Alarm
+    ECS --> Alarm
     RDS --> Alarm
     Alarm -->|鳴ったとき・戻ったとき| SNS
     CF --> Alarm_US -->|鳴ったとき・戻ったとき| SNS_US
@@ -530,14 +531,13 @@ flowchart LR
 
 - GitHub Actions は OIDC で入るので、この手順は関係しない
 
-### EC2 に入る
+### タスクに入る
 
-EC2 には SSM のセッションで入る。EC2 は作り直すとインスタンス ID が変わるので、`Name` のタグから引く。
+`backend` のタスクには ECS Exec で入る。タスクはデプロイのたびに替わるので、サービスから引く。手元に Session Manager のプラグインが要る。
 
 ```bash
-aws ssm start-session --profile myus-prod --target "$(aws ec2 describe-instances --profile myus-prod \
-  --filters Name=tag:Name,Values=myus-api-prod Name=instance-state-name,Values=running \
-  --query 'Reservations[0].Instances[0].InstanceId' --output text)"
+aws ecs execute-command --profile myus-prod --cluster myus-prod --container backend --interactive --command sh \
+  --task "$(aws ecs list-tasks --profile myus-prod --cluster myus-prod --service-name backend --query 'taskArns[0]' --output text)"
 ```
 
 ### DB のバックアップと戻し方
@@ -571,27 +571,20 @@ aws rds restore-db-instance-from-db-snapshot --profile myus-prod --db-instance-i
 
 ### DB のスキーマの変更
 
-`myus/myus/db/migrations/` は Git の管理外なので、デプロイではマイグレーションを流さない。本番の DB は次の手順で手作業で変える。EC2 に入り、`/opt/myus` で行う。
+`myus/myus/db/migrations/` は Git の管理外なので、デプロイではマイグレーションを流さない。本番の DB は次の手順で手作業で変える。最初のマイグレーションは流してある。本番の DB は、運営者の指示があるまで空にしない。
 
-1. 最初のデプロイ：空の DB に、使い捨てのコンテナでマイグレーションを作って流す。イメージの中は `app` ユーザーでは書けないので root で動かす。作ったファイルはコンテナと一緒に消える
-
-   ```bash
-   docker compose run --rm -u root backend sh -c "python manage.py makemigrations myus && python manage.py migrate"
-   ```
-
-   本番の DB は、運営者の指示があるまで空にしない。公開する前でも、モデルを変えたら 2 の SQL のやり方で、データを残したままテーブルを変える
-
-2. その後のモデルの変更：PR に書いた `sqlmigrate` の SQL を、デプロイの前に `run_sql` で流す。SQL は標準入力で渡し、1文ずつ流す。テーブルを消す・列を消す変更は、新しいコードが使わなくなってから流す
+1. モデルを変えたら、PR に書いた `sqlmigrate` の SQL を、デプロイの前に `run_sql` で流す。テーブルを消す・列を消す変更は、新しいコードが使わなくなってから流す
+2. `compute/run-task.sh` が、`backend` のタスク定義で使い捨てのタスクを起動し、終わるまで待ってログと終了コードを出す。SQL は環境変数 `SQL` で渡し、`run_sql` が1文ずつ流す。ECS の上書きは 8KB までなので、大きい SQL は分けて流す
 
    ```bash
-   docker compose exec -T backend python manage.py run_sql < change.sql
+   SQL="$(cat change.sql)" infra/aws/prod/products/myus/compute/run-task.sh 'printf "%s" "$SQL" | python manage.py run_sql'
    ```
 
 3. 流したら、その PR に「本番に流した」と日時をコメントで残す。どの SQL を流したかの記録は PR で持つ
 
 ### 本番の DB を読む
 
-RDS には手元から直接つなげないので、TablePlus などで読むときは、Session Manager のポート転送で EC2 を通す。
+RDS には手元から直接つなげないので、TablePlus などで読むときは、Session Manager のポート転送で `backend` のタスクを通す。タスクがデプロイで替わると切れるが、つなぎ直すときに新しいタスクを引く。
 
 - 手元で使うのは、`SELECT` と `SHOW VIEW` だけを許した読むだけのユーザー `myus_readonly`。書き込みは DB の側で止まる
 - パスワードは database のスタックが作り、`/myus/prod/readonly/MYSQL_PASSWORD` に置く。デプロイは `/myus/prod/` の直下だけを読むので、アプリのコンテナには入らない
@@ -609,7 +602,7 @@ RDS には手元から直接つなげないので、TablePlus などで読むと
    launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/media.myus.db-tunnel.plist
    ```
 
-2. database のスタックを apply したあと、ポート転送を通して読むだけのユーザーを作る。親のユーザーのパスワードは `/myus/prod/MYSQL_PASSWORD` から読む。パスワードを SSM の命令の履歴に残さないよう、EC2 の上では流さない
+2. database のスタックを apply したあと、ポート転送を通して読むだけのユーザーを作る。親のユーザーのパスワードは `/myus/prod/MYSQL_PASSWORD` から読む。パスワードをタスクのログに残さないよう、`run-task.sh` では流さない
 
    ```sql
    CREATE USER 'myus_readonly'@'%' IDENTIFIED BY '<readonly のパスワード>';
