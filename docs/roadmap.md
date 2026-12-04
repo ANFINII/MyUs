@@ -327,6 +327,18 @@ flowchart LR
 - 有料のメディアを CloudFront の署名付き Cookie で守る仕組みは、有料のメディアを出すときに `prod/products/myus/media` に足す
 - HSTS の `SECURE_HSTS_SECONDS` は、問題なく動いたら1日 → 1週間 → 1年と延ばす
 
+### ECS Fargate に移す
+
+- 本番を EC2 1台の docker compose から ECS Fargate に移す。イメージは今の ECR を使う
+- `backend`・`worker`・`redis` は常に動かす。CloudFront の VPC オリジンと Fargate の間に内部の ALB を置く
+- `notifier` は EventBridge Scheduler の定期タスクにする
+- `encoder` は常には動かさず、要るときだけタスクを起動する
+  - 動画は、アップロードを始める `create_upload` でタスクを起動し、アップロードが終わるのを待ってから変換する
+  - 待つ間は S3 の `ListParts` でパートが増えているかを見る。一定の時間増えなければ止める。アップロードの全体の時間には上限を付けない
+  - 止めたあとでアップロードが終わったときは、終わったときにもう一度タスクを起動する
+  - 起動を速くするため、`encoder` は ffmpeg と変換に要るものだけの小さいイメージにし、Fargate の SOCI で読み込みを待たずに起動する
+  - 動画は最大 30GB なので、作業用のディスク `ephemeralStorage` を広げる
+
 ### やらないこと
 
 - Config・Macie・Inspector など、月額がかかる監査系のサービス
