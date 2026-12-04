@@ -13,6 +13,7 @@ interface PeriodItem {
 interface OutProps {
   periodItems: PeriodItem[]
   formatCount: (value: number) => string
+  dateLabels: (countedFrom: Date, count: number, step: number) => string[]
   reachCards: (series: AnalyticsSeriesOut[], sources: AnalyticsSourceOut[]) => AnalyticsCard[]
   countCards: (series: AnalyticsSeriesOut[]) => AnalyticsCard[]
   watchCards: (series: AnalyticsSeriesOut[]) => AnalyticsCard[]
@@ -34,6 +35,14 @@ export function useAnalytics(): OutProps {
   const periodItems = (Object.keys(AnalyticsPeriod) as (keyof typeof AnalyticsPeriod)[]).map((name) => ({ key: AnalyticsPeriod[name], label: t(`manage.analytics.period.${name}`) }))
 
   const formatCount = (value: number): string => value.toLocaleString(i18n.language)
+
+  const dateLabels = (countedFrom: Date, count: number, step: number): string[] => {
+    return Array.from({ length: count }, (_, i) => {
+      const date = new Date(countedFrom)
+      date.setDate(date.getDate() + i * step)
+      return date.toLocaleDateString(i18n.language, { month: 'numeric', day: 'numeric' })
+    })
+  }
 
   const rateNote = (total: number, previous: number): { note: string; isUp?: boolean } => {
     if (previous === 0) return { note: '' }
@@ -124,5 +133,5 @@ export function useAnalytics(): OutProps {
     return { key: 'earning', label: t('manage.analytics.earning'), total: formatEarning(total), ...rateNote(total, sum(earning.previousCounts)), values: earning.counts, previousValues: earning.previousCounts, formatValue: formatEarning }
   }
 
-  return { periodItems, formatCount, reachCards, countCards, watchCards, viewerCards, gainedLostCards, userpageCard, earningCard }
+  return { periodItems, formatCount, dateLabels, reachCards, countCards, watchCards, viewerCards, gainedLostCards, userpageCard, earningCard }
 }
