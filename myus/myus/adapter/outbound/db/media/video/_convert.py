@@ -7,7 +7,7 @@ from myus.domain.media.video.data import VideoData
 from myus.utils.enum.media import EncodeStatus
 
 
-def convert_data(obj: Video) -> VideoData:
+def convert_data(obj: Video, hashtags: list[HashtagData]) -> VideoData:
     assert hasattr(obj, "like_count"), "like_count is required"
     return VideoData(
         id=obj.id,
@@ -49,7 +49,7 @@ def convert_data(obj: Video) -> VideoData:
             jp_name=obj.category.jp_name,
             en_name=obj.category.en_name,
         ),
-        hashtags=[HashtagData(id=t.id, ulid=t.ulid, name=t.name) for t in obj.hashtag.all()],
+        hashtags=hashtags,
     )
 
 

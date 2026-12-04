@@ -1,3 +1,4 @@
+from django.db import transaction
 from django.db.models import Count, F
 from django.db.models.query import QuerySet
 from myus.db.models.media import Video
@@ -6,9 +7,9 @@ from myus.domain.media.video.data import VideoData
 from myus.domain.media.video.interface import VideoInterface
 from myus.domain.media.video.validation import validate
 from myus.utils.common.result import FatalError, Result
-from myus.utils.enum.media import EncodeStatus
+from myus.utils.enum.media import EncodeStatus, MediaType
 from ._convert import convert_data, marshal_data
-from ..common import filter_queryset, get_ids_queryset
+from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_queryset, save_hashtags
 from ...common import get_save_new_ids, sort_ids
 
 
@@ -17,7 +18,7 @@ VIDEO_FIELDS = ["channel_id", "category_id", "title", "content", "image", "video
 
 class VideoRepository(VideoInterface):
     def queryset(self) -> QuerySet[Video]:
-        return Video.objects.select_related("channel", "channel__owner", "category").prefetch_related("hashtag").annotate(like_count=Count("like"))
+        return Video.objects.select_related("channel", "channel__owner", "category").annotate(like_count=Count("like"))
 
     def filter_video_queryset(self, filter: FilterOption) -> QuerySet[Video]:
         qs = Video.objects.all()
@@ -39,7 +40,8 @@ class VideoRepository(VideoInterface):
 
         objs = list(self.queryset().filter(id__in=ids))
         sorted_objs = sort_ids(objs, ids)
-        return Result.ok([convert_data(obj) for obj in sorted_objs])
+        hashtags = get_hashtags(MediaType.VIDEO, ids)
+        return Result.ok([convert_data(obj, hashtags[obj.id]) for obj in sorted_objs])
 
     @Result.shield_exception()
     def bulk_save(self, objs: list[VideoData]) -> Result[list[int], FatalError]:
@@ -51,13 +53,17 @@ class VideoRepository(VideoInterface):
             return Result.err(FatalError(f"Invalid Data: {errors}"))
 
         models = [marshal_data(o) for o in objs]
-        new_ids = get_save_new_ids(models, VIDEO_FIELDS)
+        with transaction.atomic():
+            new_ids = get_save_new_ids(models, VIDEO_FIELDS)
+            save_hashtags(MediaType.VIDEO, [(model.pk, obj.hashtags) for obj, model in zip(objs, models)])
 
         return Result.ok(new_ids)
 
     @Result.shield_exception()
     def bulk_delete(self, ids: list[int]) -> Result[None, FatalError]:
-        Video.objects.filter(id__in=ids).delete()
+        with transaction.atomic():
+            delete_hashtags(MediaType.VIDEO, ids)
+            Video.objects.filter(id__in=ids).delete()
         return Result.ok(None)
 
     @Result.shield_exception()

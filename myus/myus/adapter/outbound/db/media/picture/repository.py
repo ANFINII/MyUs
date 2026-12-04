@@ -7,8 +7,9 @@ from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.picture.interface import PictureInterface
 from myus.domain.media.picture.validation import validate
 from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.media import MediaType
 from ._convert import convert_data, marshal_data, marshal_image_data
-from ..common import filter_queryset, get_ids_queryset
+from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_queryset, save_hashtags
 from ...common import get_save_new_ids, sort_ids
 
 
@@ -19,7 +20,7 @@ PICTURE_IMAGE_FIELDS = ["sequence"]
 class PictureRepository(PictureInterface):
     def queryset(self) -> QuerySet[Picture]:
         images_prefetch = Prefetch("images", queryset=PictureImage.objects.order_by("sequence"))
-        return Picture.objects.select_related("channel", "channel__owner", "category").prefetch_related("hashtag", images_prefetch).annotate(like_count=Count("like"))
+        return Picture.objects.select_related("channel", "channel__owner", "category").prefetch_related(images_prefetch).annotate(like_count=Count("like"))
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
@@ -33,7 +34,8 @@ class PictureRepository(PictureInterface):
 
         objs = list(self.queryset().filter(id__in=ids))
         sorted_objs = sort_ids(objs, ids)
-        return Result.ok([convert_data(obj) for obj in sorted_objs])
+        hashtags = get_hashtags(MediaType.PICTURE, ids)
+        return Result.ok([convert_data(obj, hashtags[obj.id]) for obj in sorted_objs])
 
     @Result.shield_exception()
     def bulk_save(self, objs: list[PictureData]) -> Result[list[int], FatalError]:
@@ -48,6 +50,7 @@ class PictureRepository(PictureInterface):
 
         with transaction.atomic():
             new_ids = get_save_new_ids(models, PICTURE_FIELDS)
+            save_hashtags(MediaType.PICTURE, [(model.pk, obj.hashtags) for obj, model in zip(objs, models)])
             for obj, model in zip(objs, models):
                 save_images(model.id, obj.images)
 
@@ -55,7 +58,9 @@ class PictureRepository(PictureInterface):
 
     @Result.shield_exception()
     def bulk_delete(self, ids: list[int]) -> Result[None, FatalError]:
-        Picture.objects.filter(id__in=ids).delete()
+        with transaction.atomic():
+            delete_hashtags(MediaType.PICTURE, ids)
+            Picture.objects.filter(id__in=ids).delete()
         return Result.ok(None)
 
     @Result.shield_exception()

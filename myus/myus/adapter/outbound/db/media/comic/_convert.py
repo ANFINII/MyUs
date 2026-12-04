@@ -6,7 +6,7 @@ from myus.domain.hashtag.data import HashtagData
 from myus.domain.media.comic.data import ComicData
 
 
-def convert_data(obj: Comic) -> ComicData:
+def convert_data(obj: Comic, hashtags: list[HashtagData]) -> ComicData:
     assert hasattr(obj, "like_count"), "like_count is required"
     return ComicData(
         id=obj.id,
@@ -46,7 +46,7 @@ def convert_data(obj: Comic) -> ComicData:
             jp_name=obj.category.jp_name,
             en_name=obj.category.en_name,
         ),
-        hashtags=[HashtagData(id=t.id, ulid=t.ulid, name=t.name) for t in obj.hashtag.all()],
+        hashtags=hashtags,
     )
 
 

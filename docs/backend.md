@@ -295,7 +295,6 @@ domain の決まりは下の「ドメイン」にある。
 - 認証：`UserInterface.authenticate`
 - メディアの `SortOption`・`FilterOption`：スコア順で登録しているチャンネルの投稿を上げる `user_id`、詳細ページで今のメディアを外す `exclude_id`
 - 広告の検索の条件：`domain/advertise/interface.py` に広告用を置く。`SortType` は `ID`・`CREATED_AT` だけで、`FilterOption` に広告の種類の `advertise_type` を持つ
-- ハッシュタグの `bulk_save(media_type, media_id, objs)`：メディアへの紐づけの保存
 - 外部サービスの窓口 `PaymentInterface`・`AiInterface`：`get_ids`・`bulk_get` を持たない
 
 ### ルール
@@ -376,7 +375,7 @@ if len(errors) > 0:
 ```
 
 - `bulk_save` に渡す list が、ルールの対象をすべて含んでいるときだけ使える。検索タグは、`update_search_tags` が作者の検索タグをすべて渡している
-- Data 1つのルールもあるときは、list を受け取る方を `validate_xxx` にする。ハッシュタグは、名前の `validate(obj)` と、1つのメディアに20個までの `validate_count(objs)` に分けている
+- Data 1つのルールもあるときは、list を受け取る方を `validate_xxx` にする。関連付けは、自分を親にしない `validate(obj)` と、1つの作品に親は10個までの `validate_count(objs)` に分けている
 
 #### DB を見ないと決まらないルール
 

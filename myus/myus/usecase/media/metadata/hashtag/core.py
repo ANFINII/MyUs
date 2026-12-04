@@ -5,7 +5,8 @@ from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, ForbiddenError, NotFoundError, Result
 from myus.utils.enum.media import MediaType
-from .convert import normalize_name, has_ng_word, get_ng_words_data
+from myus.utils.functions.transaction import atomic_result
+from .convert import normalize_name, has_ng_word, get_ng_words_data, save_hashtag_data
 from .dto import HashtagDTO
 from ...common import get_media_repository
 
@@ -90,14 +91,9 @@ def update_media_hashtags(user_id: int, media_type: MediaType, media_ulid: str, 
         seen_name.add(normalized)
         update_hashtags.append(HashtagData(id=0, ulid="", name=normalized))
 
-    save_ret = repo.bulk_save(media_type, media.id, update_hashtags)
+    save_ret = atomic_result(lambda: save_hashtag_data(media, update_hashtags))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
-    new_ids = save_ret.ok_value
-    saved_ret = repo.bulk_get(new_ids)
-    if saved_ret.is_err:
-        return Result.err(saved_ret.err_value)
-
-    saved = saved_ret.ok_value
+    saved = save_ret.ok_value
     return Result.ok([HashtagDTO(ulid=h.ulid, name=h.name) for h in saved])

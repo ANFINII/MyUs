@@ -2,7 +2,6 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
-from myus.utils.enum.media import MediaType
 from .data import HashtagData
 
 
@@ -39,5 +38,5 @@ class HashtagInterface(ABC):
         ...
 
     @abstractmethod
-    def bulk_save(self, media_type: MediaType, media_id: int, objs: list[HashtagData]) -> Result[list[int], FatalError]:
+    def bulk_save(self, objs: list[HashtagData]) -> Result[list[int], FatalError]:
         ...

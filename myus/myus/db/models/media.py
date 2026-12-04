@@ -6,7 +6,7 @@ from myus.utils.enum.media import EncodeStatus
 from myus.utils.functions.file import audio_upload, comic_storage, comic_upload, hires_upload, image_upload, picture_storage, private_storage, video_upload
 from .base import MediaModel
 from .channel import Channel
-from .metadata import Hashtag, VideoHashtag, AudioHashtag, BlogHashtag, ComicHashtag, PictureHashtag, ChatHashtag, Category
+from .metadata import Category
 from .user import User
 
 
@@ -26,7 +26,6 @@ class Video(MediaModel, models.Model):
     is_ad_shown   = models.BooleanField()
     view_count    = models.IntegerField(default=0)
     like          = models.ManyToManyField(User, related_name="video_like", blank=True)
-    hashtag       = models.ManyToManyField(Hashtag, through=VideoHashtag, blank=True)
     is_limited    = models.BooleanField()
     is_published  = models.BooleanField()
     published_at  = models.DateTimeField()
@@ -59,7 +58,6 @@ class Audio(MediaModel, models.Model):
     encode_status = models.CharField(max_length=10, choices=ENCODE_STATUS_CHOICES)
     view_count    = models.IntegerField(default=0)
     like          = models.ManyToManyField(User, related_name="audio_like", blank=True)
-    hashtag       = models.ManyToManyField(Hashtag, through=AudioHashtag, blank=True)
     is_limited    = models.BooleanField()
     is_published  = models.BooleanField()
     published_at  = models.DateTimeField()
@@ -106,7 +104,6 @@ class Blog(MediaModel, models.Model):
     is_promotion = models.BooleanField()
     view_count   = models.IntegerField(default=0)
     like         = models.ManyToManyField(User, related_name="blog_like", blank=True)
-    hashtag      = models.ManyToManyField(Hashtag, through=BlogHashtag, blank=True)
     is_limited   = models.BooleanField()
     is_published = models.BooleanField()
     published_at = models.DateTimeField()
@@ -135,7 +132,6 @@ class Comic(MediaModel, models.Model):
     free_pages   = models.IntegerField()
     view_count   = models.IntegerField(default=0)
     like         = models.ManyToManyField(User, related_name="comic_like", blank=True)
-    hashtag      = models.ManyToManyField(Hashtag, through=ComicHashtag, blank=True)
     is_limited   = models.BooleanField()
     is_published = models.BooleanField()
     published_at = models.DateTimeField()
@@ -179,7 +175,6 @@ class Picture(MediaModel, models.Model):
     is_commercial = models.BooleanField()
     view_count    = models.IntegerField(default=0)
     like          = models.ManyToManyField(User, related_name="picture_like", blank=True)
-    hashtag       = models.ManyToManyField(Hashtag, through=PictureHashtag, blank=True)
     is_limited    = models.BooleanField()
     is_published  = models.BooleanField()
     published_at  = models.DateTimeField()
@@ -226,7 +221,6 @@ class Chat(MediaModel, models.Model):
     sale_ends_on = models.DateField(blank=True, null=True)
     view_count   = models.IntegerField(default=0)
     like         = models.ManyToManyField(User, related_name="chat_like", blank=True)
-    hashtag      = models.ManyToManyField(Hashtag, through=ChatHashtag, blank=True)
     is_limited   = models.BooleanField()
     is_published = models.BooleanField()
     published_at = models.DateTimeField()
