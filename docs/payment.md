@@ -83,7 +83,6 @@ flowchart TB
 - 値段は円だけで、海外のユーザーも円で払う。通貨は `utils/functions/map.py` の `country_currency` で決め、値段の `Price.currency` に持つ。ドルに対応する予定は [roadmap.md](roadmap.md) の「ドルに対応する」
 - 金額は最小単位で持つ。$4.00 は 400
 - 値段は 10 の倍数 `PRICE_UNIT` にする。外れると `error.priceUnit`。`domain/payment/product/validation.py` が確かめ、FE も範囲と一緒に確かめる
-- 国/地域の候補は `Country` の121。YouTube Premium の対象国・地域に中国を足したもの
 
 ## PaymentEvent
 - 決済会社から届いたイベントの webhook を1件ずつ追記する。本文・内容は更新・削除しない。`provider` と `event_id` で一意。同じイベントが何度届いても1回だけ処理する
@@ -130,7 +129,7 @@ flowchart TB
 | `Membership` | `channel` | メンバー限定の投稿 |
 
 - 売っているかは状態 `status` の `ProductStatus` で表す。販売中 `OnSale` と、止めている `Stopped`。状態を足すときは値を足す。行は消さない
-- 有料コンテンツの販売を止めるのは、更新の入力の販売の状態 `sale_status` の `SaleStatus` を `Stopped` にしたとき。新しく買えなくなり `error.saleClosed`、買った人は今までどおり見られる。買っていない人には有料の部分を見せず、画面は「販売は終わりました」を出す。値段は残るので、もう一度売るときは `OnSale` に戻す。`sale_status` は無料 `Free`・販売中 `OnSale`・止めている `Stopped` の3つで、無料かどうかも値段ではなくこれで決める
+- 有料コンテンツの販売を止めるのは、更新の入力の販売の状態 `sale_status` の `SaleStatus` を `Stopped` にしたとき。新しく買えなくなり `error.saleClosed`、買った人は今までどおり見られる。値段は残るので、もう一度売るときは `OnSale` に戻す。`sale_status` は無料 `Free`・販売中 `OnSale`・止めている `Stopped` の3つで、無料かどうかも値段ではなくこれで決める
 - 無料にするのは、`sale_status` を `Free` にしたときで、商品を消す。買った人がいるときは下の「有料コンテンツに共通の決まり」
 - メンバーシップは、閉じるときに `Stopped` にする
 - 商品のオーナー `owner` は、値段を決め、販売を止める人で、売上も受け取る。User への FK で、空なら MyUs 公式。MyUs 公式の商品はプランだけ
@@ -147,7 +146,6 @@ flowchart TB
 - `standard_price_max` より高い値段を付けられるのは `Plan.is_high_price` が真のプランだけで、足りなければ `error.highPricePlanRequired`
 - プランと口座を確かめるときと、プランを下げたあとの売り方は [features.md](features.md) の「料金プラン」
 - 購入した人がいるときは、無料にすることも、投稿を削除することもできない `error.saleStopPurchased`・`error.deletePurchased`。販売を止めることはできる
-- 詳細の API は `product` と `is_purchased` を返す。`product` は `ulid`・`price` で、売っていなければ null。有料の中身は、投稿者と買った人にだけ返す
 
 ## ProductItem
 - 商品に何が含まれるか。対象ごとの外部キー `channel`・`audio`・`blog`・`comic`・`picture`・`chat` を持ち、1行に1つだけ入れる。1つだけ入るかは DB の制約 `ck_product_item_one_object` で守る
@@ -175,7 +173,7 @@ flowchart TB
 - 月額の料金・値段を変えたら、今の契約者にも新しい値段を当てる。前もって知らせ、値上げは知らせてから30日 `PRICE_NOTICE_DAYS` 後より後の請求から、値下げは次の請求から変える。差し替えは `apply_price_changes`
 - 知らせるのは `notify_price_changes`。notifier が1日2回動かす。解約を予約していない加入中か支払の遅れ中の契約で、契約の値段が商品の今の値段と違い、まだ記録が無ければ、メール `registration/email/<言語>/price` を送って記録を残す。メールが送れなければ記録せず、次の回に送り直す
 - メールの言語は、ユーザーの国/地域が日本なら日本語、それ以外は英語 `country_locale`。値段の書き方は `price_text`
-- メンバーシップは、アプリの通知でも知らせる。送り手はチャンネルの持ち主で、値上げは `PriceUp`、値下げは `PriceDown`。対象は新しい値段 `Price` で、中身にチャンネル名と新しい月額を入れる。押すとチャンネルの持ち主のユーザーページに移る。通知設定ではオフにできない。プランは送り手のユーザーがいないので、メールだけで知らせる
+- メンバーシップは、アプリの通知でも知らせる。送り手はチャンネルの持ち主で、値上げは `PriceUp`、値下げは `PriceDown`。対象は新しい値段 `Price` で、中身にチャンネル名と新しい月額を入れる。プランは送り手のユーザーがいないので、メールだけで知らせる
 - 止めた商品 `Stopped` の契約は知らせない
 - 差し替える `apply_price_changes`：notifier が知らせた後に動かす。記録があり、値上げなら知らせてから30日たった契約、値下げなら知らせた後の契約を、決済会社の `change_price` で新しい値段に替える。Stripe は日割りをしない `proration_behavior=none` で、次の請求から新しい値段になる。冪等キーは契約と新しい値段の組。Stripe の Price はほかのサブスクと同じく `get_price_external_id_data` で引き、無ければ作る。替えたサブスクリプションは集約に通し、`Subscription.PriceChanged.V1` で契約の `price` が替わる
 - Stripe のスケジュール機能は使わない
@@ -192,31 +190,12 @@ flowchart TB
 - テーブルではなくコードの定数。Free・Basic・Standard・Premium・Ultimate
 - 料金は `Product` に種類 `Plan`・名前をプランの名前にして、`Price` に円で持つ。Free は料金が無いので商品を作らない。FE は `GET /payment/plan` から受け取り、料金を直書きしない
 - Stripe の Price は、ほかのサブスクと同じく `PriceExternal` に持つ。プランの決済・変更のときに `get_price_external_id_data` で引き、無ければ作る
-- 動画のアップロードの上限 `max_video_size` は `usecase/payment/subscription/convert.py` の `get_video_max_size_data` で取る
-- 機能ごとの使える・使えないは、下の表の項目で決める。説明の文にはプランの名前を書かず、この項目を書く
-- プランごとの値は [features.md](features.md) の「一覧」にある
-
-| 項目 | 意味 |
-|---|---|
-| `max_ad` | 個別広告の数 |
-| `max_video_size` | 動画の大きさの上限 |
-| `max_playlist` | プレイリストを作れる数 |
-| `is_series` | シリーズ |
-| `is_ai` | AI 連携 |
-| `is_hide_global_ad` | 全体広告を出さない |
-| `is_video_ad_off` | 動画の全体広告を外す |
-| `is_paid_content` | 有料コンテンツ・有料チャットの販売と口座の登録 |
-| `is_long_hires` | 1時間以上のハイレゾ音源 |
-| `is_high_price` | 高い値段 |
-| `is_membership` | メンバーシップを開く |
-| `is_analytics` | アナリティクス |
-
-FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プランの画面に出すものだけを持ち、Ultimate を持たない。機能を使えるかは `utils/functions/user.ts` の `hasPlanFeature` で決め、Ultimate は Premium と同じ機能として判定する。
+- プランごとの値は [features.md](features.md) の「一覧」にある。決済に関わる項目は `is_paid_content`・`is_high_price`・`is_membership`
 
 料金プランの操作：
 
 - プランの変更 `PUT /payment/subscription`・`change_plan`：Stripe のサブスクリプションの料金を差し替え、Stripe が返したサブスクリプションを集約に通す `Subscription.PriceChanged.V1`。前の `Subscription.PlanChanged.V1` は読むだけで、もう追記しない。すぐに変わり、差額は日割りで次の請求で精算する。Stripe の `proration_behavior=create_prorations`。無料プランへの変更は解約で行う
-- 決済の画面は `GET /payment/subscription`・`get_subscription` で今のサブスクリプションが解約予定かどうかと期間の終わりを読み、解約予定なら「〇〇に解約されます」と出して、変更・解約のボタンを隠す
+- 今のサブスクリプションが解約予定かどうかと期間の終わりは `GET /payment/subscription`・`get_subscription` で読む
 - 解約 `POST /payment/subscription/cancel`・`cancel_subscription`：まず集約に解約の要求 `Subscription.CancellationRequested.V1` を記録し、そのイベントの ID を冪等キーにして Stripe で期間の終わりの解約を予約する。成功したら Stripe から今のサブスクリプションを取り直して同じように集約に通し、`Subscription` を直接書かない。webhook を待たずに `canceled_at` が入るので、2回目の解約は Stripe を呼ばずに止まる
   - Stripe に断られたら `Subscription.CancellationFailed.V1` を記録する。通信に失敗して結果が分からないときは要求を残し、次の解約で同じ冪等キーを使って呼び直すので、Stripe 側で二重にならない
   - 要求や失敗の記録は、届く順番の判断に使う日時 `last_occurred_at` を変えない
@@ -246,15 +225,11 @@ FE のプランの定数 `utils/constants/plan.ts` の `plans` は、プラン�
 - 加入は `POST /payment/membership/checkout`・`create_membership_checkout`。自分のチャンネルでなく、持ち主のプランで開けて、まだ加入しておらず、持ち主の口座が使えるときだけ決済の画面を作る。月ごとの Price は `PriceExternal` のものを使い、無ければ最初の決済のときに作る。決済の形と利用料は有料コンテンツと同じ。決済が終わるとユーザーページに戻る
 - 毎月の支払 `invoice.paid` では、売上 `Sale` に加えて、投稿者への送金を `Transfer` で記録する。送金は `PaymentPaidContentData.transfer_balances` で受け取る
 - メンバーかどうかは `get_channel_member_data` で判定する。持ち主と、加入中か支払の遅れ中のメンバーシップがある人がメンバー。詳細の `mediaUser.is_member` で返す
-- メンバー限定の投稿は、メディアの `is_limited` で印を付ける。6つのメディアすべてで付けられ、有料の部分とは別に判定する
-- メンバーでない人にも、一覧と詳細でタイトル・説明・サムネイルは出す。隠すのは中身で、動画の `video`・`convert`、オーディオの `audio`・`lyric`、ブログの `richtext`・`paid_text`、漫画の `pages`、画像の `images`、チャットの `messages`
-- 一覧では、見ている人によらず中身を空にする。中身を出すのは詳細だけで、持ち主の管理画面の一覧と詳細は `is_owner` で中身を出す
-- メンバー限定のチャットは、`get_chat_joinable_data` でメンバーでない人の投稿・スレッドの読み込み・AI への質問を断る
-- メンバー限定で有料のものは、メンバーにだけ売る。購入の `create_product_checkout` はメンバーでない人を `error.membersOnly` で断り、画面もメンバーでない人に購入ボタンを出さない。ハイレゾ音源のダウンロードの `get_hires_url` も、メンバー限定ならメンバーか確かめる
+- メンバー限定で有料のものは、メンバーにだけ売る。購入の `create_product_checkout` はメンバーでない人を `error.membersOnly` で断る
 - 持ち主のプランが下がって開けなくなると、新しく加入できなくなる `error.membershipClosed`。今のメンバーは、自分で解約するまで続く
 - 解約は `POST /payment/membership/cancel`・`cancel_membership`。料金プランと同じく期間の終わりの解約を予約する。解約の本体は料金プランの解約と同じ `cancel_subscription_data`
 - 閉じるのは `DELETE /payment/membership`・`delete_membership`。今のメンバーの契約をすべて期間の終わりの解約にし、商品の状態を `Stopped` にする。商品と値段の行は残すので、今のメンバーは期間の終わりまで見られ、webhook も売る人をたどれる。解約に失敗した契約があれば閉じずに `error.cancelFailed` を返す。解約の本体は退会のときと同じ `cancel_memberships_data`
-- 閉じたメンバーシップは、メンバーでない人には開いていないものとして返す `get_membership`。新しく加入できず `error.membershipNotFound`、メンバー限定の投稿も新しく作れない `check_limited_data`
+- 閉じたメンバーシップは、メンバーでない人には開いていないものとして返す `get_membership`。新しく加入できず `error.membershipNotFound`
 - もう一度開くと `save_membership`、同じ商品の状態を `OnSale` に戻し、月額を決め直せる
 
 ## PaymentTransaction
