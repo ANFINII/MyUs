@@ -54,6 +54,10 @@ locals {
       { name = "MYSQL_ENGINE", value = "django.db.backends.mysql" },
       { name = "REDIS_HOST", value = "redis" },
       { name = "REDIS_PORT", value = "6379" },
+      { name = "ECS_CLUSTER", value = "myus-${local.p.env}" },
+      { name = "ECS_ENCODER_TASK", value = "myus-encoder-${local.p.env}" },
+      { name = "ECS_SUBNETS", value = join(",", values(local.vpc.app_subnet_ids)) },
+      { name = "ECS_SECURITY_GROUP", value = local.security_group_ids.task },
     ]
 
     secrets = [for k, arn in local.secret_arns : { name = k, valueFrom = arn }]
@@ -78,7 +82,7 @@ locals {
       cpu     = 1024
       memory  = 2048
       storage = 100
-      command = ["python", "manage.py", "encode_videos"]
+      command = ["python", "manage.py", "encode_videos", "--exit-idle"]
       ports   = []
     }
     notifier = {

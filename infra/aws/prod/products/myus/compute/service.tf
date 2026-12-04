@@ -2,7 +2,6 @@ locals {
   services = {
     backend = { desired_count = 1, is_spot = false }
     worker  = { desired_count = 1, is_spot = false }
-    encoder = { desired_count = 1, is_spot = true }
   }
 }
 

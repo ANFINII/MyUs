@@ -73,7 +73,7 @@
 |---|---|---|---|
 | `backend` | 0.5 vCPU・1GB | 1 | API と WebSocket。uvicorn :8000 |
 | `worker` | 0.25 vCPU・0.5GB | 1 | 決済のイベントを処理する |
-| `encoder` | 1 vCPU・2GB・ディスク 100GB | 1 | 動画の HLS とオーディオの MP3 への変換。Fargate Spot |
+| `encoder` | 1 vCPU・2GB・ディスク 100GB | 要るとき | 動画の HLS とオーディオの MP3 への変換。動画かオーディオを作ったときに `backend` がタスクを起動し、変換するものが無くなったら終わる |
 | `redis` | 0.25 vCPU・0.5GB | 1 | キャッシュと WebSocket の Channel Layer |
 | `notifier` | 0.25 vCPU・0.5GB | 毎日 9 時・21 時 | 期限と値段の変更のお知らせ。EventBridge Scheduler が起動する |
 

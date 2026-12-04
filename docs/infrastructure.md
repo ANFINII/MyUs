@@ -85,12 +85,12 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 
 #### API・WebSocket
 
-- `backend`・`worker`・`encoder`・`redis` の 4 つのサービスが常に動く。それぞれのすることは [architecture.md](architecture.md) の「worker による非同期の処理」
+- `backend`・`worker`・`redis` の 3 つのサービスが常に動く。それぞれのすることは [architecture.md](architecture.md) の「worker による非同期の処理」
+- `encoder` は常には動かさず、動画かオーディオを作ったときに `backend` が `RunTask` でタスクを起動する。動いているタスクがあれば起動しない
 - `notifier` は常には動かさず、EventBridge Scheduler の `myus-notifier-prod` が毎日 9 時と 21 時にタスクを起動する
 - タスクの大きさ：`backend` は 0.5 vCPU・1GB、`worker`・`redis`・`notifier` は 0.25 vCPU・0.5GB、`encoder` は 1 vCPU・2GB と作業用のディスク 100GB
 - ログは CloudWatch Logs の `/ecs/myus-prod` に30日残す
 - `backend` だけ ECS Exec を有効にし、タスクに入るときと DB へのポート転送の踏み台に使う
-- `encoder` を要るときだけ起動する形は [roadmap.md](roadmap.md) の「encoder を要るときだけ起動する」
 
 #### DB
 
@@ -129,7 +129,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 #### デプロイ
 
 - `.github/workflows/deploy.yml` が arm64 のイメージを buildx で作って ECR に push し、ライブラリの層は GitHub Actions のキャッシュで使い回す
-- `backend`・`worker`・`encoder`・`notifier` のタスク定義を新しいイメージで登録し直し、サービスを更新する。`notifier` は定期実行が最新のタスク定義を使う
+- `backend`・`worker`・`encoder`・`notifier` のタスク定義を新しいイメージで登録し直し、`backend`・`worker` のサービスを更新する。`encoder` は起動のたびに、`notifier` は定期実行のたびに最新のタスク定義を使う
 - 新しいタスクが ALB のヘルスチェックを通ってから古いタスクを止めるので、デプロイで API は止まらない。新しいタスクが起動できなければ前のタスク定義に戻る
 - タスク定義とサービスは Terraform が作るが、サービスのタスク定義は `ignore_changes` にしてデプロイに任せる
 - フロントは `frontend.yml` が main でビルドし、`assets/` は長くキャッシュし、それ以外は毎回確かめるようにして S3 に送り、キャッシュを消す
@@ -159,10 +159,11 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 ### HLS 変換・MP3 変換の分離
 
 - アップロードされたら、API はファイルを S3 に置いて **動画・オーディオを変換前のまま保存するだけ**にする。`encode_status` は `Encoding` になる
-- `encoder` コンテナの `encode_videos` が DB を定期的に読み、1回のループで動画とオーディオの両方を処理する
+- `encoder` のタスクが `encode_videos --exit-idle` で DB を読み、1回のループで動画とオーディオの両方を処理する。変換するものが無くなったら終わる
 - 変換前のファイルを S3 から一時フォルダに取り出して変換し、結果を S3 に置く。変換の決まりは [myus.md](myus.md) の「Video（動画）」「Audio（オーディオ）」
 - `encoder` は自分のタスクで動くので、変換が重くても API の CPU とメモリには響かない
-- `encoder` は Fargate Spot で動かす。AWS の都合で止められても、`encode_status` は変換が終わってから書き換えるので、変換中の動画は次のタスクがもう一度拾う
+- `encoder` は通常の Fargate で動かす。止められても、`encode_status` は変換が終わってから書き換えるので、変換中の動画は次のタスクがもう一度拾う
+- 終わる直前に作られた動画は、次に動画かオーディオを作ったときのタスクが拾う
 - 1日に数回だけ動けばよい処理は、常に動くサービスにしない。EventBridge Scheduler からタスクを起動する。`notifier` がこの形
 
 ### コスト目安（東京リージョン・月額）
@@ -171,7 +172,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 |---|---|
 | ECS Fargate の `backend`（0.5 vCPU・1GB） | $18 |
 | ECS Fargate の `worker`・`redis`（0.25 vCPU・0.5GB を2つ） | $18 |
-| ECS Fargate Spot の `encoder`（1 vCPU・2GB） | $11 |
+| ECS Fargate の `encoder`（1 vCPU・2GB）。変換する間だけ | 使った分 |
 | 内部の ALB | $20 |
 | NAT インスタンス t4g.nano + EBS 4GB | $4 |
 | パブリック IPv4（1 個・NAT インスタンス） | $4 |
@@ -435,7 +436,7 @@ sequenceDiagram
     GH->>GH: arm64 のイメージを作る
     GH->>ECR: コミットの SHA のタグで push
     GH->>ECS: 新しいイメージでタスク定義を登録し直す
-    GH->>ECS: backend・worker・encoder のサービスを更新する
+    GH->>ECS: backend・worker のサービスを更新する
     ECS->>ECR: 新しいタスクがイメージを取る
     GH->>ECS: services-stable になるまで待つ
     Note over GH: FE が変わったら frontend.yml・github-actions-deploy

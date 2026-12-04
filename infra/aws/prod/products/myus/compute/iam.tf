@@ -98,6 +98,21 @@ data "aws_iam_policy_document" "ecs_task" {
     ]
     resources = ["*"]
   }
+
+  statement {
+    actions   = ["ecs:ListTasks"]
+    resources = ["*"]
+  }
+
+  statement {
+    actions   = ["ecs:RunTask"]
+    resources = ["${aws_ecs_task_definition.app["encoder"].arn_without_revision}:*"]
+  }
+
+  statement {
+    actions   = ["iam:PassRole"]
+    resources = [aws_iam_role.ecs_execution.arn, aws_iam_role.ecs_task.arn]
+  }
 }
 
 resource "aws_iam_role_policy" "ecs_task" {
