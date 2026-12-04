@@ -327,10 +327,6 @@ flowchart LR
 - 有料のメディアを CloudFront の署名付き Cookie で守る仕組みは、有料のメディアを出すときに `prod/products/myus/media` に足す
 - HSTS の `SECURE_HSTS_SECONDS` は、問題なく動いたら1日 → 1週間 → 1年と延ばす
 
-### encoder の起動を速くする
-
-- 起動を速くするため、Fargate の SOCI で、イメージを読み終える前に起動する。`encoder` は Django の DB を使うので、イメージは `backend` と分けない
-
 ### やらないこと
 
 - Config・Macie・Inspector など、月額がかかる監査系のサービス
