@@ -6,9 +6,9 @@ data "aws_cloudfront_origin_request_policy" "all_viewer_and_cloudfront_headers" 
   name = "Managed-AllViewerAndCloudFrontHeaders-2022-06"
 }
 
-resource "aws_cloudfront_vpc_origin" "api" {
+resource "aws_cloudfront_vpc_origin" "alb" {
   vpc_origin_endpoint_config {
-    name                   = "myus-api-${local.p.env}"
+    name                   = "myus-alb-${local.p.env}"
     arn                    = aws_lb.api.arn
     http_port              = 80
     https_port             = 443
@@ -21,7 +21,7 @@ resource "aws_cloudfront_vpc_origin" "api" {
   }
 
   tags = {
-    Name = "myus-api-${local.p.env}"
+    Name = "myus-alb-${local.p.env}"
   }
 }
 
@@ -37,7 +37,7 @@ resource "aws_cloudfront_distribution" "api" {
     domain_name = aws_lb.api.dns_name
 
     vpc_origin_config {
-      vpc_origin_id       = aws_cloudfront_vpc_origin.api.id
+      vpc_origin_id       = aws_cloudfront_vpc_origin.alb.id
       origin_read_timeout = 120
     }
   }
