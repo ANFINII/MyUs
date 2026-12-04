@@ -71,17 +71,15 @@ export default function WatchHistory(props: Props): React.JSX.Element {
   }
 
   const columns: Column<WatchHistoryOut>[] = [
+    { key: 'thumbnail', header: t('manage.table.thumbnail'), className: style.thumbnail, cell: (w) => w.image && <ExImage src={w.image} width="96" height="54" /> },
     {
       key: 'title',
       header: t('manage.table.title'),
       className: style.title,
       cell: (w) => (
-        <div className={style.work}>
-          <div className={style.thumbnail}>{w.image && <ExImage src={w.image} width="96" height="54" />}</div>
-          <Link href={`/media/${mediaPathMap[w.mediaType]}/${w.ulid}`} className={style.title_link}>
-            {w.title}
-          </Link>
-        </div>
+        <Link href={`/media/${mediaPathMap[w.mediaType]}/${w.ulid}`} className={style.title_link}>
+          {w.title}
+        </Link>
       ),
     },
     { key: 'type', header: t('manage.table.type'), className: style.type, cell: (w) => w.mediaType },
