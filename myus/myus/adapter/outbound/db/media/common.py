@@ -1,18 +1,18 @@
 from datetime import timedelta
 from typing import TypeVar, cast
-from django.db import transaction
-from django.db.models import Case, Count, Exists, ExpressionWrapper, F, FloatField, Func, IntegerField, Model, OuterRef, Q, Subquery, Value, When
+from django.db.models import Case, Exists, ExpressionWrapper, F, FloatField, Func, Model, OuterRef, Q, Value, When
 from django.db.models.expressions import CombinedExpression
-from django.db.models.functions import Coalesce, Now
+from django.db.models.functions import Now
 from django.db.models.query import QuerySet
 from django.utils import timezone
 from myus.db.models.channel import Subscribe
-from myus.db.models.interaction import MediaLike
+from myus.db.models.interaction import Like
 from myus.db.models.metadata import MediaHashtag
 from myus.domain.hashtag.data import HashtagData
 from myus.domain.media.common import FilterOption, PageOption, SortOption, SortType
+from myus.utils.enum.like import LikeObjectType
 from myus.utils.enum.media import MediaType
-from ..common import page_queryset
+from ..common import like_count_expression, page_queryset
 
 
 RECOMMEND_DAYS = 200
@@ -25,13 +25,8 @@ class DaysSince(Func):
     template = "(TIMESTAMPDIFF(DAY, %(expressions)s) + 1)"
 
 
-def like_count_expression(media_type: MediaType) -> Coalesce:
-    likes = MediaLike.objects.filter(media_type=media_type, object_id=OuterRef("pk")).order_by().values("media_type").annotate(count=Count("id")).values("count")
-    return Coalesce(Subquery(likes, output_field=IntegerField()), Value(0))
-
-
 def filter_recommend(media_type: MediaType) -> Q:
-    is_liked = Exists(MediaLike.objects.filter(media_type=media_type, object_id=OuterRef("pk")))
+    is_liked = Exists(Like.objects.filter(object_type=media_type, object_id=OuterRef("pk")))
     return Q(is_liked, created_at__gte=timezone.now() - timedelta(days=RECOMMEND_DAYS))
 
 
@@ -78,7 +73,7 @@ def filter_queryset(qs: QuerySet[T], filter: FilterOption) -> QuerySet[T]:
 
 
 def score_expression(media_type: MediaType, sort: SortOption, is_recommend: bool) -> CombinedExpression:
-    like_count = like_count_expression(media_type)
+    like_count = like_count_expression(LikeObjectType(media_type.value))
     if is_recommend:
         days_since = DaysSince(F("created_at"), Now(), output_field=FloatField())
         return like_count * 1000.0 / (F("view_count") + 1) / days_since
@@ -130,16 +125,3 @@ def save_hashtags(media_type: MediaType, media_hashtags: list[tuple[int, list[Ha
 
 def delete_hashtags(media_type: MediaType, ids: list[int]) -> None:
     MediaHashtag.objects.filter(media_type=media_type, object_id__in=ids).delete()
-
-
-def is_media_liked(media_type: MediaType, media_id: int, user_id: int) -> bool:
-    return MediaLike.objects.filter(media_type=media_type, object_id=media_id, user_id=user_id).exists()
-
-
-def toggle_media_like(media_type: MediaType, media_id: int, user_id: int) -> tuple[bool, int]:
-    likes = MediaLike.objects.filter(media_type=media_type, object_id=media_id)
-    with transaction.atomic():
-        is_liked = likes.filter(user_id=user_id).delete()[0] == 0
-        if is_liked:
-            MediaLike.objects.create(media_type=media_type, object_id=media_id, user_id=user_id)
-    return (is_liked, likes.count())

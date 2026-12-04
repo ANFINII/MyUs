@@ -26,6 +26,7 @@ from ...collection.series.convert import get_media_series_data
 from ...common import media_sort_type, get_media_user_data
 from ...dto import MediaCreateDTO
 from ...interaction.comment.convert import get_comments_data
+from ....like.convert import is_media_liked_data
 from ...metadata.category.convert import get_category_data
 from ....channel.core import get_channel_data
 from ....notification.convert import create_notification_data, create_publish_notification_data
@@ -165,7 +166,7 @@ def get_comic_detail(user_id: int | None, ulid: str, is_published: bool = True) 
     comments = comments_ret.ok_value
     is_like = False
     if user_id is not None:
-        like_ret = repo.is_liked(obj.id, user_id)
+        like_ret = is_media_liked_data(MediaType.COMIC, obj.id, user_id)
         if like_ret.is_err:
             return Result.err(like_ret.err_value)
 

@@ -24,6 +24,7 @@ from ...dto import MediaCreateDTO
 from ...interaction.message.convert import get_messages_data
 from ...metadata.category.convert import get_category_data
 from ....channel.core import get_channel_data
+from ....like.convert import is_media_liked_data
 from ....notification.convert import create_notification_data, create_publish_notification_data
 from ....payment.membership.convert import get_channel_member_data, check_limited_data, get_chat_joinable_data
 from ....payment.product.convert import get_active_purchase_data, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data
@@ -169,7 +170,7 @@ def get_chat_detail(user_id: int | None, ulid: str, is_published: bool = True) -
 
     is_like = False
     if user_id is not None:
-        like_ret = repo.is_liked(obj.id, user_id)
+        like_ret = is_media_liked_data(MediaType.CHAT, obj.id, user_id)
         if like_ret.is_err:
             return Result.err(like_ret.err_value)
 
