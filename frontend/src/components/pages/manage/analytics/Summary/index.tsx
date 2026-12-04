@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AnalyticsCard } from 'types/internal/analytics'
 import cx from 'utils/functions/cx'
+import { useAnalytics } from 'components/hooks/useAnalytics'
 import Chart from 'components/parts/Chart'
 import IconCaret from 'components/parts/Icon/Caret'
 import Sparkline from 'components/parts/Sparkline'
@@ -15,16 +16,13 @@ interface Props {
 export default function AnalyticsSummary(props: Props): React.JSX.Element {
   const { cards, countedFrom } = props
 
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
+  const { dateLabels } = useAnalytics()
   const [cardKey, setCardKey] = useState<string>('view')
 
   const card = cards.find((c) => c.key === cardKey) ?? cards[0]!
   const title = t('manage.analytics.trend', { name: card.label })
-  const labels = card.values.map((_, i) => {
-    const date = new Date(countedFrom)
-    date.setDate(date.getDate() + i)
-    return date.toLocaleDateString(i18n.language, { month: 'numeric', day: 'numeric' })
-  })
+  const labels = dateLabels(countedFrom, card.values.length, 1)
 
   return (
     <>

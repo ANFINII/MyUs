@@ -45,6 +45,10 @@ export const analyticsParams = (query: ParsedUrlQuery): AnalyticsIn => {
   return { period, mediaType }
 }
 
+export const sumEvery = (values: number[], size: number): number[] => {
+  return Array.from({ length: Math.ceil(values.length / size) }, (_, i) => values.slice(i * size, (i + 1) * size).reduce((sum, value) => sum + value, 0))
+}
+
 export const capitalize = (str: string): string => {
   if (!str) return str
   return str.charAt(0).toUpperCase() + str.slice(1)
