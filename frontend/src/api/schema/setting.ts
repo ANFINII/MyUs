@@ -60,6 +60,7 @@ export interface UserCustomIn {
   barColor: BarColor
   playerColor: PlayerColor
   isAdShown: boolean
+  isHistoryPaused: boolean
 }
 
 export interface UserCustomAiIn {
@@ -72,6 +73,7 @@ export interface UserCustomOut {
   barColor: BarColor
   playerColor: PlayerColor
   isAdShown: boolean
+  isHistoryPaused: boolean
   aiProvider?: AiProvider
   aiKeySuffix: string
 }

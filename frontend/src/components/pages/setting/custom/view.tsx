@@ -37,6 +37,9 @@ export default function SettingCustom(props: Props): React.JSX.Element {
         <TableRow isIndent label={t('setting.custom.advertise')}>
           <Toggle isActive={userCustom.isAdShown} disable />
         </TableRow>
+        <TableRow isIndent label={t('setting.custom.historyPaused')}>
+          <Toggle isActive={userCustom.isHistoryPaused} disable />
+        </TableRow>
         <TableRow isIndent label={t('setting.custom.barColor')}>
           <ColorSelect options={barColorOptions} value={userCustom.barColor} disable className={style.color_select} />
         </TableRow>

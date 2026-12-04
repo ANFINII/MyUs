@@ -13934,6 +13934,10 @@
             "title": "Is Ad Shown",
             "type": "boolean"
           },
+          "is_history_paused": {
+            "title": "Is History Paused",
+            "type": "boolean"
+          },
           "ai_provider": {
             "anyOf": [
               {
@@ -13954,6 +13958,7 @@
           "bar_color",
           "player_color",
           "is_ad_shown",
+          "is_history_paused",
           "ai_provider",
           "ai_key_suffix"
         ],
@@ -13971,12 +13976,17 @@
           "is_ad_shown": {
             "title": "Is Ad Shown",
             "type": "boolean"
+          },
+          "is_history_paused": {
+            "title": "Is History Paused",
+            "type": "boolean"
           }
         },
         "required": [
           "bar_color",
           "player_color",
-          "is_ad_shown"
+          "is_ad_shown",
+          "is_history_paused"
         ],
         "title": "UserCustomIn",
         "type": "object"

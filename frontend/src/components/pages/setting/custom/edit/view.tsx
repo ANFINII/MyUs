@@ -47,6 +47,7 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
 
   const handleBack = () => router.push('/setting/custom')
   const handleAdShown = () => setValues((prev) => ({ ...prev, isAdShown: !prev.isAdShown }))
+  const handleHistoryPaused = () => setValues((prev) => ({ ...prev, isHistoryPaused: !prev.isHistoryPaused }))
   const handleBarColor = (barColor: BarColor) => setValues((prev) => ({ ...prev, barColor }))
   const handlePlayerColor = (playerColor: PlayerColor) => setValues((prev) => ({ ...prev, playerColor }))
 
@@ -79,6 +80,9 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
         </TableRow>
         <TableRow isIndent label={t('setting.custom.advertise')}>
           {isAdHideable ? <Toggle isActive={values.isAdShown} onClick={handleAdShown} /> : <Toggle isActive={values.isAdShown} disable />}
+        </TableRow>
+        <TableRow isIndent label={t('setting.custom.historyPaused')}>
+          <Toggle isActive={values.isHistoryPaused} onClick={handleHistoryPaused} />
         </TableRow>
         <TableRow isIndent label={t('setting.custom.barColor')}>
           <ColorSelect options={barColorOptions} value={values.barColor} className={style.color_select} onChange={handleBarColor} />
