@@ -1,4 +1,4 @@
-type CaretType = 'square' | 'right' | 'left' | 'down'
+type CaretType = 'square' | 'right' | 'left' | 'up' | 'down'
 
 interface Props {
   size: string
@@ -25,6 +25,11 @@ export default function IconCaret(props: Props): React.JSX.Element {
       {type === 'left' && (
         <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width={size} height={size} className={className}>
           <path d="m3.86 8.753 5.482 4.796c.646.566 1.658.106 1.658-.753V3.204a1 1 0 0 0-1.659-.753l-5.48 4.796a1 1 0 0 0 0 1.506z" />
+        </svg>
+      )}
+      {type === 'up' && (
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width={size} height={size} className={className}>
+          <path d="m7.247 4.86-4.796 5.481c-.566.647-.106 1.659.753 1.659h9.592a1 1 0 0 0 .753-1.659l-4.796-5.48a1 1 0 0 0-1.506 0z" />
         </svg>
       )}
       {type === 'down' && (

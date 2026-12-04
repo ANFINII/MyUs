@@ -38,7 +38,7 @@ export function useAnalytics(): OutProps {
   const rateNote = (total: number, previous: number): { note: string; isUp?: boolean } => {
     if (previous === 0) return { note: '' }
     const rate = Math.round(((total - previous) / Math.abs(previous)) * 100)
-    return { note: t('manage.analytics.rate', { rate: `${rate >= 0 ? '+' : ''}${rate}%` }), isUp: rate >= 0 }
+    return { note: `${rate >= 0 ? '+' : ''}${rate}%`, isUp: rate >= 0 }
   }
 
   const seriesOf = (series: AnalyticsSeriesOut[], metric: AnalyticsMetric) => series.find((s) => s.metric === metric)
