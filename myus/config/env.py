@@ -55,6 +55,12 @@ class Environment:
     picture_bucket_name: str = ""
     comic_bucket_name: str = ""
 
+    # encoder を起動する ECS 本番だけ使う
+    ecs_cluster: str = ""
+    ecs_encoder_task: str = ""
+    ecs_subnets: str = ""
+    ecs_security_group: str = ""
+
     # Sentry 本番だけ使う
     sentry_dsn: str = ""
 

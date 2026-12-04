@@ -11,6 +11,7 @@ class Command(BaseCommand):
         parser.add_argument("--limit", type=int, default=1, help="一度に処理する最大件数")
         parser.add_argument("--interval", type=int, default=5, help="繰り返すときの間隔（秒）")
         parser.add_argument("--once", action="store_true", help="1回だけ処理して終わる")
+        parser.add_argument("--exit-idle", action="store_true", help="変換するものが無くなったら終わる")
 
     def handle(self, *args, **options):
         while True:
@@ -23,6 +24,7 @@ class Command(BaseCommand):
                 if video_count > 0:
                     log.info("encoded", media_type="video", count=video_count)
 
+            audio_count = 0
             audio_ret = encode_audios(options["limit"])
             if audio_ret.is_err:
                 log.error("command failed", error=audio_ret.err_value.message)
@@ -31,6 +33,7 @@ class Command(BaseCommand):
                 if audio_count > 0:
                     log.info("encoded", media_type="audio", count=audio_count)
 
+            upgrade_count = 0
             if video_count == 0:
                 upgrade_ret = upgrade_videos(options["limit"])
                 if upgrade_ret.is_err:
@@ -41,6 +44,9 @@ class Command(BaseCommand):
                         log.info("upgraded", media_type="video", count=upgrade_count)
 
             if options["once"]:
+                return
+
+            if options["exit_idle"] and video_count + audio_count + upgrade_count == 0:
                 return
 
             time.sleep(options["interval"])

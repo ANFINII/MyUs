@@ -19,6 +19,7 @@ from myus.utils.enum.payment import PriceType, ProductItemType, ProductType, Pro
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.convert.audio_converter import probe_audio
+from myus.utils.functions.encoder import start_encoder
 from myus.utils.functions.file import create_download_url, private_storage, delete_stored_files, public_storage
 from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.media import save_upload, validate_uploads, probe_upload
@@ -99,6 +100,8 @@ def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, image
     create_ret = atomic_result(lambda: create_audio_data(new_data))
     if create_ret.is_err:
         return Result.err(create_ret.err_value)
+
+    start_encoder()
 
     new_id = create_ret.ok_value
     objs_ret = repo.bulk_get([new_id])
