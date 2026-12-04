@@ -114,7 +114,7 @@ flowchart TB
 ## PaymentSeller
 - 商品を売る人と、決済会社ごとの受け取り口座の対応。Stripe では Connect の Express のアカウント `acct_...`。ユーザーと決済会社の組で1つ
 - `is_enabled` は、決済会社がその口座での決済を認めているか。Stripe の `charges_enabled`
-- 登録 `POST /payment/seller/onboard`・`onboard_seller` は、`Plan.is_paid_content` が真のプランの人だけ。口座が無ければ作り、決済会社の登録の画面の URL を返す。銀行口座・本人確認・住所は決済会社の画面で入れ、MyUs は口座の番号を持たない。登録が終わるか、URL の期限が切れると決済の画面に戻る
+- 登録 `POST /payment/seller/onboard`・`onboard_seller` は、`Plan.is_paid_content` が真のプランの人だけ。口座が無ければ作り、決済会社の登録の画面の URL を返す。登録が終わるか、URL の期限が切れると決済の画面に戻る
 - 状態 `GET /payment/seller`・`get_seller` は、まだ使えない口座のときだけ決済会社から取り直し、使えるようになっていれば `is_enabled` を保存する。Connect の webhook は使わない。今のプランで売れるか `is_available` と、値段に使う通貨 `currency` も返す。通貨は国/地域から決める
 
 ## Product
