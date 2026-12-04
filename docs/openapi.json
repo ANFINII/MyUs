@@ -13696,11 +13696,19 @@
           "count": {
             "title": "Count",
             "type": "integer"
+          },
+          "counts": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Counts",
+            "type": "array"
           }
         },
         "required": [
           "source",
-          "count"
+          "count",
+          "counts"
         ],
         "title": "AnalyticsSourceOut",
         "type": "object"

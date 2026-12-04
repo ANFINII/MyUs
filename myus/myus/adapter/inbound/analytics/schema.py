@@ -38,6 +38,7 @@ class AnalyticsSeriesOut(BaseModel):
 class AnalyticsSourceOut(BaseModel):
     source: AnalyticsSource
     count: int
+    counts: list[int]
 
 
 class AnalyticsEarningOut(BaseModel):

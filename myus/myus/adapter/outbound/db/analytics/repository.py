@@ -1,7 +1,7 @@
 from django.db.models import Count, F, Min, OuterRef, Q, Subquery, Sum
 from django.db.models.query import QuerySet
 from myus.db.models.analytics import Analytics, AnalyticsDaily, AnalyticsViewer
-from myus.domain.analytics.data import AnalyticsData, AnalyticsDailyData, AnalyticsDayTotalData, AnalyticsObjectTotalData, AnalyticsSourceTotalData, AnalyticsViewerData
+from myus.domain.analytics.data import AnalyticsData, AnalyticsDailyData, AnalyticsDayTotalData, AnalyticsObjectTotalData, AnalyticsSourceTotalData, AnalyticsSourceDayTotalData, AnalyticsViewerData
 from myus.domain.analytics.interface import AnalyticsInterface, DailyFilterOption, DailySortOption, FilterOption, PageOption, SortOption, ViewerFilterOption, ViewerSortOption
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsSource
@@ -130,6 +130,11 @@ class AnalyticsRepository(AnalyticsInterface):
     def sum_daily_by_source(self, filter: DailyFilterOption) -> Result[list[AnalyticsSourceTotalData], FatalError]:
         rows = self.daily_queryset(filter).exclude(source="").values("source").annotate(total=Sum("count")).order_by("-total", "source")
         return Result.ok([AnalyticsSourceTotalData(source=AnalyticsSource(row["source"]), count=row["total"]) for row in rows])
+
+    @Result.shield_exception()
+    def sum_daily_by_source_day(self, filter: DailyFilterOption) -> Result[list[AnalyticsSourceDayTotalData], FatalError]:
+        rows = self.daily_queryset(filter).exclude(source="").values("source", "counted_on").annotate(total=Sum("count")).order_by("counted_on", "source")
+        return Result.ok([AnalyticsSourceDayTotalData(source=AnalyticsSource(row["source"]), count=row["total"], counted_on=row["counted_on"]) for row in rows])
 
     @Result.shield_exception()
     def save_daily(self, obj: AnalyticsDailyData) -> Result[None, FatalError]:

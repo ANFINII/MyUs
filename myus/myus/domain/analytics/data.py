@@ -52,3 +52,10 @@ class AnalyticsObjectTotalData:
 class AnalyticsSourceTotalData:
     source: AnalyticsSource
     count: int
+
+
+@dataclass(frozen=True, slots=True)
+class AnalyticsSourceDayTotalData:
+    source: AnalyticsSource
+    count: int
+    counted_on: date

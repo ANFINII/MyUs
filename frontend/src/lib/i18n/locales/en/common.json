@@ -644,6 +644,8 @@
       "previousPeriod": "Previous period",
       "note": "Trends start from the day recording began.",
       "sources": "Traffic sources",
+      "sourceTrend": "Where views came from over time",
+      "sourceRest": "Other sources",
       "empty": "There are no records for this period",
       "source": {
         "Home": "Home and media lists",
