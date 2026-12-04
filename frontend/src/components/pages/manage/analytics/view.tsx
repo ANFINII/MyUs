@@ -14,6 +14,7 @@ import Select from 'components/parts/Select'
 import Tabs from 'components/parts/Tabs'
 import PlanHint from 'components/widgets/PlanHint'
 import style from './Analytics.module.scss'
+import AnalyticsPost from './Post'
 import AnalyticsSources from './Sources'
 import AnalyticsSubscriber from './Subscriber'
 import AnalyticsSummary from './Summary'
@@ -98,6 +99,8 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
         </div>
 
         <AnalyticsSubscriber series={data.series} period={params.period} countedFrom={data.countedFrom} />
+
+        {data.posts.length > 0 && <AnalyticsPost series={data.series} posts={data.posts} countedFrom={data.countedFrom} />}
 
         <section className={style.section}>
           <div className={style.section_head}>

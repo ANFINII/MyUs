@@ -36,6 +36,14 @@ class AnalyticsWorkDTO:
 
 
 @dataclass(frozen=True, slots=True)
+class AnalyticsPostDTO:
+    media_type: MediaType
+    ulid: str
+    title: str
+    published_at: datetime
+
+
+@dataclass(frozen=True, slots=True)
 class AnalyticsCompareWorkDTO:
     media_type: MediaType
     ulid: str
@@ -53,6 +61,7 @@ class AnalyticsDTO:
     series: list[AnalyticsSeriesDTO]
     sources: list[AnalyticsSourceDTO]
     works: list[AnalyticsWorkDTO]
+    posts: list[AnalyticsPostDTO]
     earning: AnalyticsEarningDTO | None
 
 

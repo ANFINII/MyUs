@@ -55,6 +55,13 @@ class AnalyticsWorkOut(BaseModel):
     view_count: int
 
 
+class AnalyticsPostOut(BaseModel):
+    media_type: MediaType
+    ulid: str
+    title: str
+    published_at: datetime
+
+
 class AnalyticsCompareWorkOut(BaseModel):
     media_type: MediaType
     ulid: str
@@ -75,6 +82,7 @@ class AnalyticsOut(BaseModel):
     series: list[AnalyticsSeriesOut]
     sources: list[AnalyticsSourceOut]
     works: list[AnalyticsWorkOut]
+    posts: list[AnalyticsPostOut]
     earning: AnalyticsEarningOut | None
 
 

@@ -48,6 +48,13 @@ export interface AnalyticsWorkOut {
   viewCount: number
 }
 
+export interface AnalyticsPostOut {
+  mediaType: MediaType
+  ulid: string
+  title: string
+  publishedAt: Date
+}
+
 export interface AnalyticsCompareWorkOut {
   mediaType: MediaType
   ulid: string
@@ -68,6 +75,7 @@ export interface AnalyticsOut {
   series: AnalyticsSeriesOut[]
   sources: AnalyticsSourceOut[]
   works: AnalyticsWorkOut[]
+  posts: AnalyticsPostOut[]
   earning?: AnalyticsEarningOut
 }
 
