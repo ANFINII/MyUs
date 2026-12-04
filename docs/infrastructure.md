@@ -31,7 +31,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 
 ---
 
-## フェーズ 1：小さく本番化（月 $125〜130 目安）
+## フェーズ 1：小さく本番化（月 $100 目安）
 
 今の本番の構成。図は下の「構成図」にある。費用の目安は下の「コスト目安」。
 
@@ -160,6 +160,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 - `encoder` コンテナの `encode_videos` が DB を定期的に読み、1回のループで動画とオーディオの両方を処理する
 - 変換前のファイルを S3 から一時フォルダに取り出して変換し、結果を S3 に置く。変換の決まりは [myus.md](myus.md) の「Video（動画）」「Audio（オーディオ）」
 - `encoder` は自分のタスクで動くので、変換が重くても API の CPU とメモリには響かない
+- `encoder` は Fargate Spot で動かす。AWS の都合で止められても、`encode_status` は変換が終わってから書き換えるので、変換中の動画は次のタスクがもう一度拾う
 - 1日に数回だけ動けばよい処理は、常に動くサービスにしない。EventBridge Scheduler からタスクを起動する。`notifier` がこの形
 
 ### コスト目安（東京リージョン・月額）
@@ -168,7 +169,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 |---|---|
 | ECS Fargate の `backend`（0.5 vCPU・1GB） | $18 |
 | ECS Fargate の `worker`・`redis`（0.25 vCPU・0.5GB を2つ） | $18 |
-| ECS Fargate の `encoder`（1 vCPU・2GB） | $36 |
+| ECS Fargate Spot の `encoder`（1 vCPU・2GB） | $11 |
 | 内部の ALB | $20 |
 | NAT インスタンス t4g.nano + EBS 4GB | $4 |
 | パブリック IPv4（1 個・NAT インスタンス） | $4 |
@@ -176,7 +177,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 | S3（100GB） | $3 |
 | CloudFront | 無料枠（月 1TB）内なら $0 |
 | Route 53・SES・SSM・CloudWatch | $2〜5 |
-| **合計** | **約 $125〜130** |
+| **合計** | **約 $100** |
 
 ※ 料金は目安。正確な金額は AWS Pricing Calculator で確認する。
 
