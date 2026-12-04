@@ -209,3 +209,10 @@ MAILERS: dict[str, dict[str, object]] = {
         "BACKEND": "django.core.mail.backends.console.EmailBackend",
     },
 }
+
+# Encoder
+ECS_REGION = env.aws_s3_region_name
+ECS_CLUSTER = env.ecs_cluster
+ECS_ENCODER_TASK = env.ecs_encoder_task
+ECS_SUBNETS = [s for s in env.ecs_subnets.split(",") if s != ""]
+ECS_SECURITY_GROUP = env.ecs_security_group

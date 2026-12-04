@@ -15,6 +15,7 @@ from myus.utils.enum.media import CommentType, EncodeStatus, MediaSort, MediaTyp
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
+from myus.utils.functions.encoder import start_encoder
 from myus.utils.functions.file import create_upload_part_url, create_upload_token, file_extension, read_upload_token, start_multipart_upload, video_path, delete_stored_files, delete_video_files, public_storage
 from myus.utils.functions.map import comment_type_no_map
 from myus.utils.functions.media import save_upload, upload_rule, validate_uploads
@@ -101,6 +102,8 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Re
     create_ret = atomic_result(lambda: create_video_data(new_data))
     if create_ret.is_err:
         return Result.err(create_ret.err_value)
+
+    start_encoder()
 
     new_id = create_ret.ok_value
     objs_ret = repo.bulk_get([new_id])
