@@ -61,7 +61,10 @@ export default function SettingNotification(props: Props): React.JSX.Element {
         </TableRow>
         {notificationKeys.map((key) => (
           <TableRow key={key} isIndent label={t('setting.notification.item', { name: key.slice(2) })}>
-            <Toggle isActive={values[key]} onClick={() => handleToggle(key)} />
+            <HStack gap="6">
+              <Toggle isActive={values[key]} onClick={() => handleToggle(key)} />
+              <span>{t(`setting.notification.itemDescription.${key}`)}</span>
+            </HStack>
           </TableRow>
         ))}
       </Table>
