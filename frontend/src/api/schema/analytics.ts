@@ -93,4 +93,5 @@ export interface AnalyticsMediaOut {
   series: AnalyticsSeriesOut[]
   sources: AnalyticsSourceOut[]
   retention: number[]
+  averageRetention: number[]
 }

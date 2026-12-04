@@ -72,7 +72,7 @@ export default function ManageAnalyticsMedia(props: Props): React.JSX.Element {
 
         <AnalyticsSummary cards={cards} countedFrom={data.countedFrom} />
 
-        {WATCH_MEDIA_TYPES.includes(data.mediaType) && <AnalyticsRetention retention={data.retention} />}
+        {WATCH_MEDIA_TYPES.includes(data.mediaType) && <AnalyticsRetention retention={data.retention} averageRetention={data.averageRetention} />}
 
         <AnalyticsSources sources={data.sources} />
       </div>
