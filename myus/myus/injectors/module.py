@@ -41,6 +41,7 @@ from myus.adapter.outbound.db.series.repository import SeriesRepository
 from myus.adapter.outbound.db.subscribe.repository import SubscribeRepository
 from myus.adapter.outbound.db.user.repository import UserRepository
 from myus.adapter.outbound.db.watch_later.repository import WatchLaterRepository
+from myus.adapter.outbound.db.watch_history.repository import WatchHistoryRepository
 from myus.adapter.outbound.ai.claude.provider import ClaudeProvider
 from myus.adapter.outbound.ai.gemini.provider import GeminiProvider
 from myus.adapter.outbound.ai.openai.provider import OpenAiProvider
@@ -93,6 +94,7 @@ from myus.domain.series.interface import SeriesInterface
 from myus.domain.subscribe.interface import SubscribeInterface
 from myus.domain.user.interface import UserInterface
 from myus.domain.watch_later.interface import WatchLaterInterface
+from myus.domain.watch_history.interface import WatchHistoryInterface
 from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.payment import PaymentProvider
 
@@ -241,6 +243,12 @@ class WatchLaterModule(Module):
     @provider
     def provide_watch_later_repository(self) -> WatchLaterInterface:
         return WatchLaterRepository()
+
+
+class WatchHistoryModule(Module):
+    @provider
+    def provide_watch_history_repository(self) -> WatchHistoryInterface:
+        return WatchHistoryRepository()
 
 
 class AdvertiseModule(Module):

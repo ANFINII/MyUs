@@ -103,7 +103,12 @@ class AnalyticsAPI:
     def create_watch(request: HttpRequest, input: AnalyticsWatchIn):
         log.info("request", input=input)
 
-        ret = increment_media_watch(input.media_type, input.ulid, input.seconds, input.positions)
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        ret = increment_media_watch(user_id, input.media_type, input.ulid, input.seconds, input.positions)
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:
