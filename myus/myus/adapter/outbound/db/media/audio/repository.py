@@ -1,16 +1,15 @@
 from django.db import transaction
-from django.db.models import Count, Prefetch, F
+from django.db.models import Count, F
 from django.db.models.query import QuerySet
 from myus.db.models.media import Audio, Hires
-from myus.db.models.metadata import AudioHashtag
 from myus.domain.media.audio.data import AudioData, HiresData
 from myus.domain.media.audio.interface import AudioInterface
 from myus.domain.media.audio.validation import validate
 from myus.domain.media.common import FilterOption, PageOption, SortOption
 from myus.utils.common.result import FatalError, Result
-from myus.utils.enum.media import EncodeStatus
+from myus.utils.enum.media import EncodeStatus, MediaType
 from ._convert import convert_data, marshal_data, marshal_hires_data
-from ..common import filter_queryset, get_ids_queryset, save_hashtags
+from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_queryset, save_hashtags
 from ...common import get_save_new_ids, sort_ids
 
 
@@ -20,8 +19,7 @@ HIRES_FIELDS = ["audio_id", "file", "sample_rate", "bit_depth"]
 
 class AudioRepository(AudioInterface):
     def queryset(self) -> QuerySet[Audio]:
-        hashtags_prefetch = Prefetch("audio_hashtags", queryset=AudioHashtag.objects.select_related("hashtag"))
-        return Audio.objects.select_related("channel", "channel__owner", "category", "hires").prefetch_related(hashtags_prefetch).annotate(like_count=Count("like"))
+        return Audio.objects.select_related("channel", "channel__owner", "category", "hires").annotate(like_count=Count("like"))
 
     def filter_audio_queryset(self, filter: FilterOption) -> QuerySet[Audio]:
         qs = Audio.objects.all()
@@ -43,7 +41,8 @@ class AudioRepository(AudioInterface):
 
         objs = list(self.queryset().filter(id__in=ids))
         sorted_objs = sort_ids(objs, ids)
-        return Result.ok([convert_data(obj) for obj in sorted_objs])
+        hashtags = get_hashtags(MediaType.AUDIO, ids)
+        return Result.ok([convert_data(obj, hashtags[obj.id]) for obj in sorted_objs])
 
     @Result.shield_exception()
     def bulk_save(self, objs: list[AudioData]) -> Result[list[int], FatalError]:
@@ -57,7 +56,7 @@ class AudioRepository(AudioInterface):
         models = [marshal_data(o) for o in objs]
         with transaction.atomic():
             new_ids = get_save_new_ids(models, AUDIO_FIELDS)
-            save_hashtags(AudioHashtag, "audio_id", [(model.pk, obj.hashtags) for obj, model in zip(objs, models)])
+            save_hashtags(MediaType.AUDIO, [(model.pk, obj.hashtags) for obj, model in zip(objs, models)])
             for obj, model in zip(objs, models):
                 save_hires(model.pk, obj.hires)
 
@@ -65,7 +64,9 @@ class AudioRepository(AudioInterface):
 
     @Result.shield_exception()
     def bulk_delete(self, ids: list[int]) -> Result[None, FatalError]:
-        Audio.objects.filter(id__in=ids).delete()
+        with transaction.atomic():
+            delete_hashtags(MediaType.AUDIO, ids)
+            Audio.objects.filter(id__in=ids).delete()
         return Result.ok(None)
 
     @Result.shield_exception()

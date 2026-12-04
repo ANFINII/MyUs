@@ -6,8 +6,10 @@ from django.db.models.functions import Now
 from django.db.models.query import QuerySet
 from django.utils import timezone
 from myus.db.models.channel import Subscribe
+from myus.db.models.metadata import MediaHashtag
 from myus.domain.hashtag.data import HashtagData
 from myus.domain.media.common import FilterOption, PageOption, SortOption, SortType
+from myus.utils.enum.media import MediaType
 from ..common import page_queryset
 
 
@@ -25,11 +27,12 @@ def filter_recommend() -> Q:
     return Q(created_at__gte=timezone.now() - timedelta(days=RECOMMEND_DAYS), like__isnull=False)
 
 
-def filter_search(search: str) -> Q:
-    return Q(title__icontains=search) | Q(hashtag__name=search)
+def filter_search(search: str, media_type: MediaType) -> Q:
+    object_ids = MediaHashtag.objects.filter(media_type=media_type, hashtag__name=search).values("object_id")
+    return Q(title__icontains=search) | Q(id__in=object_ids)
 
 
-def filter_q_list(filter: FilterOption) -> list[Q]:
+def filter_q_list(filter: FilterOption, media_type: MediaType) -> list[Q]:
     q_list: list[Q] = []
     if filter.ulid:
         q_list.append(Q(ulid=filter.ulid))
@@ -53,14 +56,14 @@ def filter_q_list(filter: FilterOption) -> list[Q]:
     if filter.is_recommend:
         q_list.append(filter_recommend())
     if filter.search:
-        q_list.append(filter_search(filter.search))
+        q_list.append(filter_search(filter.search, media_type))
     if filter.exclude_id:
         q_list.append(~Q(id=filter.exclude_id))
     return q_list
 
 
 def filter_queryset(qs: QuerySet[T], filter: FilterOption) -> QuerySet[T]:
-    filtered_qs = qs.filter(*filter_q_list(filter))
+    filtered_qs = qs.filter(*filter_q_list(filter, MediaType(qs.model.__name__)))
     if filter.search or filter.is_recommend or filter.category_id:
         return qs.filter(id__in=filtered_qs.values("id"))
     return filtered_qs
@@ -101,10 +104,21 @@ def get_ids_queryset(qs: QuerySet[T], filter: FilterOption, sort: SortOption, pa
     return page_queryset(qs, page)
 
 
-def save_hashtags(model_class: type[Model], fk_name: str, media_hashtags: list[tuple[int, list[HashtagData]]]) -> None:
-    model_class._default_manager.filter(**{f"{fk_name}__in": [media_id for media_id, _ in media_hashtags]}).delete()
-    model_class._default_manager.bulk_create([
-        model_class(**{fk_name: media_id}, hashtag_id=hashtag.id, sequence=seq)
+def get_hashtags(media_type: MediaType, ids: list[int]) -> dict[int, list[HashtagData]]:
+    hashtags: dict[int, list[HashtagData]] = {id: [] for id in ids}
+    for obj in MediaHashtag.objects.filter(media_type=media_type, object_id__in=ids).select_related("hashtag").order_by("sequence"):
+        hashtags[obj.object_id].append(HashtagData(id=obj.hashtag.id, ulid=obj.hashtag.ulid, name=obj.hashtag.name))
+    return hashtags
+
+
+def save_hashtags(media_type: MediaType, media_hashtags: list[tuple[int, list[HashtagData]]]) -> None:
+    delete_hashtags(media_type, [media_id for media_id, _ in media_hashtags])
+    MediaHashtag.objects.bulk_create([
+        MediaHashtag(media_type=media_type, object_id=media_id, hashtag_id=hashtag.id, sequence=seq)
         for media_id, hashtags in media_hashtags
         for seq, hashtag in enumerate(hashtags)
     ])
+
+
+def delete_hashtags(media_type: MediaType, ids: list[int]) -> None:
+    MediaHashtag.objects.filter(media_type=media_type, object_id__in=ids).delete()

@@ -1,15 +1,15 @@
 from django.db import transaction
-from django.db.models import Count, Prefetch, Q, F
+from django.db.models import Count, Q, F
 from django.db.models.query import QuerySet
 from myus.db.models.media import Chat
-from myus.db.models.metadata import ChatHashtag
 from myus.domain.media.chat.data import ChatData
 from myus.domain.media.chat.interface import ChatInterface
 from myus.domain.media.chat.validation import validate
 from myus.domain.media.common import FilterOption, PageOption, SortOption
 from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.media import MediaType
 from ._convert import convert_data, marshal_data
-from ..common import filter_queryset, get_ids_queryset, save_hashtags
+from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_queryset, save_hashtags
 from ...common import get_save_new_ids, sort_ids
 
 
@@ -18,8 +18,7 @@ CHAT_FIELDS = ["channel_id", "category_id", "title", "content", "ends_on", "sale
 
 class ChatRepository(ChatInterface):
     def queryset(self) -> QuerySet[Chat]:
-        hashtags_prefetch = Prefetch("chat_hashtags", queryset=ChatHashtag.objects.select_related("hashtag"))
-        return Chat.objects.select_related("channel", "channel__owner", "category").prefetch_related(hashtags_prefetch).annotate(
+        return Chat.objects.select_related("channel", "channel__owner", "category").annotate(
             like_count=Count("like", distinct=True),
             thread_total=Count("message", distinct=True, filter=Q(message__parent__isnull=True)),
             joined_total=Count("message__author", distinct=True),
@@ -37,7 +36,8 @@ class ChatRepository(ChatInterface):
 
         objs = list(self.queryset().filter(id__in=ids))
         sorted_objs = sort_ids(objs, ids)
-        return Result.ok([convert_data(obj) for obj in sorted_objs])
+        hashtags = get_hashtags(MediaType.CHAT, ids)
+        return Result.ok([convert_data(obj, hashtags[obj.id]) for obj in sorted_objs])
 
     @Result.shield_exception()
     def bulk_save(self, objs: list[ChatData]) -> Result[list[int], FatalError]:
@@ -51,13 +51,15 @@ class ChatRepository(ChatInterface):
         models = [marshal_data(o) for o in objs]
         with transaction.atomic():
             new_ids = get_save_new_ids(models, CHAT_FIELDS)
-            save_hashtags(ChatHashtag, "chat_id", [(model.pk, obj.hashtags) for obj, model in zip(objs, models)])
+            save_hashtags(MediaType.CHAT, [(model.pk, obj.hashtags) for obj, model in zip(objs, models)])
 
         return Result.ok(new_ids)
 
     @Result.shield_exception()
     def bulk_delete(self, ids: list[int]) -> Result[None, FatalError]:
-        Chat.objects.filter(id__in=ids).delete()
+        with transaction.atomic():
+            delete_hashtags(MediaType.CHAT, ids)
+            Chat.objects.filter(id__in=ids).delete()
         return Result.ok(None)
 
     @Result.shield_exception()

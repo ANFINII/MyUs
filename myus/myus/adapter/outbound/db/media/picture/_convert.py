@@ -6,7 +6,7 @@ from myus.domain.hashtag.data import HashtagData
 from myus.domain.media.picture.data import PictureData, PictureImageData
 
 
-def convert_data(obj: Picture) -> PictureData:
+def convert_data(obj: Picture, hashtags: list[HashtagData]) -> PictureData:
     assert hasattr(obj, "like_count"), "like_count is required"
     return PictureData(
         id=obj.id,
@@ -46,7 +46,7 @@ def convert_data(obj: Picture) -> PictureData:
             en_name=obj.category.en_name,
         ),
         images=[image_data(i) for i in obj.images.all()],
-        hashtags=[HashtagData(id=h.hashtag.id, ulid=h.hashtag.ulid, name=h.hashtag.name) for h in obj.picture_hashtags.all()],
+        hashtags=hashtags,
     )
 
 

@@ -6,7 +6,7 @@ from myus.domain.hashtag.data import HashtagData
 from myus.domain.media.chat.data import ChatData
 
 
-def convert_data(obj: Chat) -> ChatData:
+def convert_data(obj: Chat, hashtags: list[HashtagData]) -> ChatData:
     assert hasattr(obj, "like_count"), "like_count is required"
     assert hasattr(obj, "thread_total"), "thread_total is required"
     assert hasattr(obj, "joined_total"), "joined_total is required"
@@ -49,7 +49,7 @@ def convert_data(obj: Chat) -> ChatData:
             jp_name=obj.category.jp_name,
             en_name=obj.category.en_name,
         ),
-        hashtags=[HashtagData(id=h.hashtag.id, ulid=h.hashtag.ulid, name=h.hashtag.name) for h in obj.chat_hashtags.all()],
+        hashtags=hashtags,
     )
 
 

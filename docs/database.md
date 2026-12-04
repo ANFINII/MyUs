@@ -12,7 +12,7 @@
 - 単数形にする: `video`。`videos` にしない
 - `db_table` はクラス名をスネークケースにした名前にする: `PaymentLedgerEntry` は `payment_ledger_entry`。`Profile` に `user_profile` を付けない
 - `t_`・`m_` のような接頭辞は付けない
-- 中間テーブルは、持ち主のテーブル名と中身のテーブル名をつなぐ: `video_hashtag`
+- 中間テーブルは、持ち主のテーブル名と中身のテーブル名をつなぐ: `playlist_audio`
 
 ## 列
 

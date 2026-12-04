@@ -7,7 +7,7 @@ from myus.domain.media.audio.data import AudioData, HiresData
 from myus.utils.enum.media import EncodeStatus
 
 
-def convert_data(obj: Audio) -> AudioData:
+def convert_data(obj: Audio, hashtags: list[HashtagData]) -> AudioData:
     assert hasattr(obj, "like_count"), "like_count is required"
     return AudioData(
         id=obj.id,
@@ -49,7 +49,7 @@ def convert_data(obj: Audio) -> AudioData:
             jp_name=obj.category.jp_name,
             en_name=obj.category.en_name,
         ),
-        hashtags=[HashtagData(id=h.hashtag.id, ulid=h.hashtag.ulid, name=h.hashtag.name) for h in obj.audio_hashtags.all()],
+        hashtags=hashtags,
         hires=hires_data(obj.hires) if hasattr(obj, "hires") else None,
     )
 

@@ -32,94 +32,19 @@ class Hashtag(models.Model):
         verbose_name_plural = "04 ハッシュタグ"
 
 
-class VideoHashtag(models.Model):
-    """VideoHashtag"""
-    id       = models.BigAutoField(primary_key=True)
-    video    = models.ForeignKey("Video", on_delete=models.CASCADE, related_name="video_hashtags")
-    hashtag  = models.ForeignKey(Hashtag, on_delete=models.CASCADE, related_name="video_hashtags")
-    sequence = models.PositiveIntegerField()
+class MediaHashtag(models.Model):
+    """MediaHashtag"""
+    id         = models.BigAutoField(primary_key=True)
+    media_type = models.CharField(max_length=7, choices=MEDIA_TYPE_CHOICES)
+    object_id  = models.PositiveBigIntegerField()
+    hashtag    = models.ForeignKey(Hashtag, on_delete=models.CASCADE, related_name="media_hashtags")
+    sequence   = models.PositiveIntegerField()
 
     class Meta:
-        db_table = "video_hashtag"
-        constraints = [
-            models.UniqueConstraint(fields=["video", "hashtag"], name="uq_video_hashtag_video_id_hashtag_id"),
-        ]
-        ordering = ["sequence"]
-
-
-class AudioHashtag(models.Model):
-    """AudioHashtag"""
-    id       = models.BigAutoField(primary_key=True)
-    audio    = models.ForeignKey("Audio", on_delete=models.CASCADE, related_name="audio_hashtags")
-    hashtag  = models.ForeignKey(Hashtag, on_delete=models.CASCADE, related_name="audio_hashtags")
-    sequence = models.PositiveIntegerField()
-
-    class Meta:
-        db_table = "audio_hashtag"
-        constraints = [
-            models.UniqueConstraint(fields=["audio", "hashtag"], name="uq_audio_hashtag_audio_id_hashtag_id"),
-        ]
-        ordering = ["sequence"]
-
-
-class BlogHashtag(models.Model):
-    """BlogHashtag"""
-    id       = models.BigAutoField(primary_key=True)
-    blog     = models.ForeignKey("Blog", on_delete=models.CASCADE, related_name="blog_hashtags")
-    hashtag  = models.ForeignKey(Hashtag, on_delete=models.CASCADE, related_name="blog_hashtags")
-    sequence = models.PositiveIntegerField()
-
-    class Meta:
-        db_table = "blog_hashtag"
-        constraints = [
-            models.UniqueConstraint(fields=["blog", "hashtag"], name="uq_blog_hashtag_blog_id_hashtag_id"),
-        ]
-        ordering = ["sequence"]
-
-
-class ComicHashtag(models.Model):
-    """ComicHashtag"""
-    id       = models.BigAutoField(primary_key=True)
-    comic    = models.ForeignKey("Comic", on_delete=models.CASCADE, related_name="comic_hashtags")
-    hashtag  = models.ForeignKey(Hashtag, on_delete=models.CASCADE, related_name="comic_hashtags")
-    sequence = models.PositiveIntegerField()
-
-    class Meta:
-        db_table = "comic_hashtag"
-        constraints = [
-            models.UniqueConstraint(fields=["comic", "hashtag"], name="uq_comic_hashtag_comic_id_hashtag_id"),
-        ]
-        ordering = ["sequence"]
-
-
-class PictureHashtag(models.Model):
-    """PictureHashtag"""
-    id       = models.BigAutoField(primary_key=True)
-    picture  = models.ForeignKey("Picture", on_delete=models.CASCADE, related_name="picture_hashtags")
-    hashtag  = models.ForeignKey(Hashtag, on_delete=models.CASCADE, related_name="picture_hashtags")
-    sequence = models.PositiveIntegerField()
-
-    class Meta:
-        db_table = "picture_hashtag"
-        constraints = [
-            models.UniqueConstraint(fields=["picture", "hashtag"], name="uq_picture_hashtag_picture_id_hashtag_id"),
-        ]
-        ordering = ["sequence"]
-
-
-class ChatHashtag(models.Model):
-    """ChatHashtag"""
-    id       = models.BigAutoField(primary_key=True)
-    chat     = models.ForeignKey("Chat", on_delete=models.CASCADE, related_name="chat_hashtags")
-    hashtag  = models.ForeignKey(Hashtag, on_delete=models.CASCADE, related_name="chat_hashtags")
-    sequence = models.PositiveIntegerField()
-
-    class Meta:
-        db_table = "chat_hashtag"
-        constraints = [
-            models.UniqueConstraint(fields=["chat", "hashtag"], name="uq_chat_hashtag_chat_id_hashtag_id"),
-        ]
-        ordering = ["sequence"]
+        db_table = "media_hashtag"
+        verbose_name_plural = "04 MediaHashtag"
+        constraints = [models.UniqueConstraint(fields=["media_type", "object_id", "hashtag"], name="uq_media_hashtag_media_type_object_id_hashtag_id")]
+        indexes = [models.Index(fields=["media_type", "object_id", "sequence"], name="ix_media_hashtag_object")]
 
 
 class MediaRelation(models.Model):
