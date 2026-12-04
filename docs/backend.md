@@ -252,7 +252,7 @@ domain の決まりは下の「ドメイン」にある。
 | `domain/payment/plan.py` | 料金プラン。テーブルではなくコードの定数で持つ |
 | `domain/advertise/price.py` | 全体広告の料金。テーブルではなくコードの定数で持つ |
 
-- ドメインの中を分けるときは、`domain/payment/customer/`・`domain/message/poll/` のように入れ子にし、同じファイルの置き方にする
+- ドメインの中を分けるときは、`domain/payment/customer/`・`domain/message/reaction/` のように入れ子にし、同じファイルの置き方にする
 - `validation.py` は、確かめるルールがないドメインには作らない
 - 外部サービスとやりとりする実装は domain に置かず、`adapter/outbound/<外の相手>/` に置く。domain には Interface と、やりとりする Data だけを置く。決済は `domain/payment/provider/` の Interface を `adapter/outbound/payment/stripe/` が、AI は `domain/ai/` の Interface を `adapter/outbound/ai/` が実装する
 - DB に触れない処理、たとえばキャッシュには Interface を作らず、`utils/functions` の関数にする
