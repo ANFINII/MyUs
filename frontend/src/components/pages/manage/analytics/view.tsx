@@ -97,7 +97,12 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
         <AnalyticsSubscriber series={data.series} period={params.period} countedFrom={data.countedFrom} />
 
         <section className={style.section}>
-          <h2 className={style.section_title}>{t('manage.analytics.works')}</h2>
+          <div className={style.section_head}>
+            <h2 className={style.section_title}>{t('manage.analytics.works')}</h2>
+            <Link href="/manage/analytics/compare" className={style.title_link}>
+              {t('manage.analytics.compareLink')}
+            </Link>
+          </div>
           <DataTable datas={works} columns={columns} rowKey={(w) => `${w.mediaType}-${w.ulid}`} />
         </section>
       </div>

@@ -16,6 +16,7 @@ import {
   manageAdvertiseQuery,
   manageAdvertisesQuery,
   manageAnalyticsQuery,
+  manageAnalyticsCompareQuery,
   manageAnalyticsMediaQuery,
   manageBlogQuery,
   manageBlogsQuery,
@@ -223,6 +224,11 @@ export const manageAnalyticsLoader = async ({ queryClient, search }: PageLoad<ob
   const mypage = await queryClient.query(settingMypageQuery())
   if (!hasPlanFeature(mypage.plan, 'analytics')) return mypage
   return queryClient.query(manageAnalyticsQuery(analyticsParams(search)))
+}
+export const manageAnalyticsCompareLoader = async ({ queryClient }: PageLoad<object>) => {
+  const mypage = await queryClient.query(settingMypageQuery())
+  if (!hasPlanFeature(mypage.plan, 'analytics')) return mypage
+  return queryClient.query(manageAnalyticsCompareQuery())
 }
 export const manageAnalyticsMediaLoader = async ({ queryClient, params, search }: PageLoad<{ type: string; ulid: string }>) => {
   const mypage = await queryClient.query(settingMypageQuery())

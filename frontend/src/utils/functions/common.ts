@@ -49,6 +49,11 @@ export const sumEvery = (values: number[], size: number): number[] => {
   return Array.from({ length: Math.ceil(values.length / size) }, (_, i) => values.slice(i * size, (i + 1) * size).reduce((sum, value) => sum + value, 0))
 }
 
+export const cumulativeSum = (values: number[]): number[] => {
+  let total = 0
+  return values.map((value) => (total += value))
+}
+
 export const capitalize = (str: string): string => {
   if (!str) return str
   return str.charAt(0).toUpperCase() + str.slice(1)

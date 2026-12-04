@@ -1,13 +1,13 @@
 from typing import assert_never
 from ninja import Query, Router
 from django.http import HttpRequest
-from myus.usecase.analytics.core import get_analytics, get_media_analytics, increment_media_impression, increment_media_watch
+from myus.usecase.analytics.core import get_analytics, get_analytics_compare, get_media_analytics, increment_media_impression, increment_media_watch
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from myus.utils.enum.analytics import AnalyticsPeriod
 from myus.utils.enum.error import ErrorType
 from myus.utils.enum.media import MediaType
-from .schema import AnalyticsImpressionIn, AnalyticsIn, AnalyticsWatchIn, AnalyticsSeriesOut, AnalyticsSourceOut, AnalyticsEarningOut, AnalyticsWorkOut, AnalyticsOut, AnalyticsMediaOut
+from .schema import AnalyticsImpressionIn, AnalyticsIn, AnalyticsWatchIn, AnalyticsSeriesOut, AnalyticsSourceOut, AnalyticsEarningOut, AnalyticsWorkOut, AnalyticsOut, AnalyticsCompareWorkOut, AnalyticsCompareOut, AnalyticsMediaOut
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut
 
@@ -55,6 +55,35 @@ class AnalyticsAPI:
             works=[AnalyticsWorkOut(media_type=w.media_type, ulid=w.ulid, title=w.title, image=w.image, period_view_count=w.period_view_count, view_count=w.view_count) for w in obj.works],
             earning=AnalyticsEarningOut(currency=earning.currency, previous_counts=earning.previous_counts, counts=earning.counts) if earning is not None else None,
         )
+
+    @staticmethod
+    @router.get("/compare", response={200: AnalyticsCompareOut, 400: ErrorOut, 500: ErrorOut})
+    def get_compare(request: HttpRequest):
+        log.info("request")
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ret = get_analytics_compare(user_id)
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        works = ret.ok_value
+        return 200, AnalyticsCompareOut(works=[AnalyticsCompareWorkOut(media_type=w.media_type, ulid=w.ulid, title=w.title, image=w.image, published_at=w.published_at, counts=w.counts) for w in works])
 
     @staticmethod
     @router.get("/{media_type}/{ulid}", response={200: AnalyticsMediaOut, 400: ErrorOut, 500: ErrorOut})

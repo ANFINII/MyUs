@@ -1,7 +1,7 @@
 from datetime import date, datetime, time, timedelta
 from django.utils.timezone import localdate, make_aware
-from myus.domain.analytics.data import AnalyticsDailyData, AnalyticsDayTotalData
-from myus.domain.analytics.interface import ANALYTICS_WORK_LIMIT, RETENTION_POSITIONS, AnalyticsInterface, DailyFilterOption, DailySortOption, PageOption, ViewerFilterOption
+from myus.domain.analytics.data import AnalyticsData, AnalyticsDailyData, AnalyticsDayTotalData
+from myus.domain.analytics.interface import ANALYTICS_COMPARE_DAYS, ANALYTICS_COMPARE_LIMIT, ANALYTICS_WORK_LIMIT, RETENTION_POSITIONS, AnalyticsInterface, DailyFilterOption, DailySortOption, FilterOption, PageOption, SortOption, SortType, ViewerFilterOption
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
 from myus.domain.payment.plan import get_plan
@@ -15,7 +15,7 @@ from myus.utils.enum.payment import LedgerEntryType
 from myus.utils.functions.common import create_url
 from myus.utils.functions.transaction import atomic_result
 from .convert import media_analytics_data, save_analytics_ids_data, save_watch_data, save_watch_history_data
-from .dto import AnalyticsSeriesDTO, AnalyticsSourceDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
+from .dto import AnalyticsSeriesDTO, AnalyticsSourceDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsCompareWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
 from ..media.collection.series.convert import MediaDataType, media_image
 from ..media.common import get_media_repository
 from ..payment.seller.convert import get_payment_seller_data
@@ -187,17 +187,65 @@ def convert_analytics_dailys(totals: list[AnalyticsDayTotalData], metric: Analyt
 
 
 @Result.shield_exception()
-def get_analytics_works_data(owner_id: int, media_types: list[MediaType], counted_from: date, counted_to: date) -> Result[list[AnalyticsWorkDTO], FatalError]:
-    repo = injector.get(AnalyticsInterface)
-    object_types = [AnalyticsObjectType(t.value) for t in media_types]
-    totals_ret = repo.sum_daily_by_object(DailyFilterOption(owner_id=owner_id, object_types=object_types, metrics=[AnalyticsMetric.VIEW], counted_from=counted_from, counted_to=counted_to), PageOption(limit=ANALYTICS_WORK_LIMIT))
-    if totals_ret.is_err:
-        return Result.err(totals_ret.err_value)
+def get_analytics_compare(user_id: int) -> Result[list[AnalyticsCompareWorkDTO], AccessError]:
+    plan_ret = check_analytics_plan_data(user_id)
+    if plan_ret.is_err:
+        return Result.err(plan_ret.err_value)
 
-    totals = totals_ret.ok_value
+    repo = injector.get(AnalyticsInterface)
+    analytics: list[AnalyticsData] = []
+    for media_type in MediaType:
+        ids_ret = repo.get_ids(FilterOption(owner_id=user_id, object_type=AnalyticsObjectType(media_type.value), is_deleted=False), SortOption(is_asc=False, sort_type=SortType.PUBLISHED_AT), PageOption(limit=ANALYTICS_COMPARE_LIMIT))
+        if ids_ret.is_err:
+            return Result.err(ids_ret.err_value)
+
+        ids = ids_ret.ok_value
+        objs_ret = repo.bulk_get(ids)
+        if objs_ret.is_err:
+            return Result.err(objs_ret.err_value)
+
+        analytics.extend(objs_ret.ok_value)
+
+    recents = sorted(analytics, key=lambda a: a.published_at, reverse=True)[:ANALYTICS_COMPARE_LIMIT]
+    media_map_ret = get_analytics_media_map_data([(MediaType(a.object_type.value), a.object_id) for a in recents])
+    if media_map_ret.is_err:
+        return Result.err(media_map_ret.err_value)
+
+    media_map = media_map_ret.ok_value
+    today = localdate()
+    works: list[AnalyticsCompareWorkDTO] = []
+    for obj in recents:
+        media_type = MediaType(obj.object_type.value)
+        media = media_map.get((media_type, obj.object_id))
+        if media is None:
+            continue
+
+        published_on = localdate(obj.published_at)
+        counted_to = min(published_on + timedelta(days=ANALYTICS_COMPARE_DAYS), today)
+        filter = DailyFilterOption(owner_id=user_id, object_id=obj.object_id, object_types=[obj.object_type], metrics=[AnalyticsMetric.VIEW], counted_from=published_on, counted_to=counted_to)
+        daily_ids_ret = repo.get_daily_ids(filter, DailySortOption(), PageOption())
+        if daily_ids_ret.is_err:
+            return Result.err(daily_ids_ret.err_value)
+
+        daily_ids = daily_ids_ret.ok_value
+        dailys_ret = repo.bulk_get_daily(daily_ids)
+        if dailys_ret.is_err:
+            return Result.err(dailys_ret.err_value)
+
+        counts = [0] * ((counted_to - published_on).days + 1)
+        for daily in dailys_ret.ok_value:
+            counts[(daily.counted_on - published_on).days] += daily.count
+
+        works.append(AnalyticsCompareWorkDTO(media_type=media_type, ulid=media.ulid, title=media.title, image=create_url(media_image(media)), published_at=obj.published_at, counts=counts))
+
+    return Result.ok(works)
+
+
+@Result.shield_exception()
+def get_analytics_media_map_data(objects: list[tuple[MediaType, int]]) -> Result[dict[tuple[MediaType, int], MediaDataType], FatalError]:
     media_map: dict[tuple[MediaType, int], MediaDataType] = {}
-    for media_type in media_types:
-        ids = [t.object_id for t in totals if t.object_type.value == media_type.value]
+    for media_type in MediaType:
+        ids = [object_id for t, object_id in objects if t == media_type]
         if len(ids) == 0:
             continue
 
@@ -209,6 +257,23 @@ def get_analytics_works_data(owner_id: int, media_types: list[MediaType], counte
         for media in medias:
             media_map[(media_type, media.id)] = media
 
+    return Result.ok(media_map)
+
+
+@Result.shield_exception()
+def get_analytics_works_data(owner_id: int, media_types: list[MediaType], counted_from: date, counted_to: date) -> Result[list[AnalyticsWorkDTO], FatalError]:
+    repo = injector.get(AnalyticsInterface)
+    object_types = [AnalyticsObjectType(t.value) for t in media_types]
+    totals_ret = repo.sum_daily_by_object(DailyFilterOption(owner_id=owner_id, object_types=object_types, metrics=[AnalyticsMetric.VIEW], counted_from=counted_from, counted_to=counted_to), PageOption(limit=ANALYTICS_WORK_LIMIT))
+    if totals_ret.is_err:
+        return Result.err(totals_ret.err_value)
+
+    totals = totals_ret.ok_value
+    media_map_ret = get_analytics_media_map_data([(MediaType(t.object_type.value), t.object_id) for t in totals])
+    if media_map_ret.is_err:
+        return Result.err(media_map_ret.err_value)
+
+    media_map = media_map_ret.ok_value
     works: list[AnalyticsWorkDTO] = []
     for total in totals:
         media_type = MediaType(total.object_type.value)

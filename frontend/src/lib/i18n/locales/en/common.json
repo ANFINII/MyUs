@@ -658,6 +658,12 @@
       "retention": "Audience retention",
       "retentionNote": "For each position in the work, the share of people who started from the beginning and watched up to that point.",
       "works": "Views by work",
+      "compareLink": "Compare works",
+      "compareTrend": "Views since publication",
+      "compareNote": "Compares your latest 5 works, aligned by the day they were published.",
+      "compareTable": "Views by day",
+      "days": "Day {{count}}",
+      "afterDays": "After {{count}} days",
       "rank": "Rank",
       "periodView": "Views in period",
       "viewMedia": "View work"

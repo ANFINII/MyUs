@@ -3595,6 +3595,48 @@
         ]
       }
     },
+    "/api/analytics/compare": {
+      "get": {
+        "operationId": "myus_adapter_inbound_analytics_router_get_compare",
+        "summary": "Get Compare",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsCompareOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Analytics"
+        ]
+      }
+    },
     "/api/analytics/{media_type}/{ulid}": {
       "get": {
         "operationId": "myus_adapter_inbound_analytics_router_get_media",
@@ -13662,6 +13704,63 @@
           "view_count"
         ],
         "title": "AnalyticsWorkOut",
+        "type": "object"
+      },
+      "AnalyticsCompareOut": {
+        "properties": {
+          "works": {
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsCompareWorkOut"
+            },
+            "title": "Works",
+            "type": "array"
+          }
+        },
+        "required": [
+          "works"
+        ],
+        "title": "AnalyticsCompareOut",
+        "type": "object"
+      },
+      "AnalyticsCompareWorkOut": {
+        "properties": {
+          "media_type": {
+            "$ref": "#/components/schemas/MediaType"
+          },
+          "ulid": {
+            "title": "Ulid",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "image": {
+            "title": "Image",
+            "type": "string"
+          },
+          "published_at": {
+            "format": "date-time",
+            "title": "Published At",
+            "type": "string"
+          },
+          "counts": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Counts",
+            "type": "array"
+          }
+        },
+        "required": [
+          "media_type",
+          "ulid",
+          "title",
+          "image",
+          "published_at",
+          "counts"
+        ],
+        "title": "AnalyticsCompareWorkOut",
         "type": "object"
       },
       "AnalyticsMediaOut": {

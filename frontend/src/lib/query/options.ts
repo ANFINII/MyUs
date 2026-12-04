@@ -2,7 +2,7 @@ import { queryOptions } from '@tanstack/react-query'
 import { toQuery } from 'lib/query/client'
 import { queryKeys } from 'lib/query/keys'
 import { getAdvertisesMe, getAdvertise, getGlobalAdvertises } from 'api/internal/advertise'
-import { getAnalytics, getAnalyticsMedia } from 'api/internal/analytics'
+import { getAnalytics, getAnalyticsCompare, getAnalyticsMedia } from 'api/internal/analytics'
 import { getPasswordResetVerify, getSignupVerify } from 'api/internal/auth'
 import { getCategories } from 'api/internal/category'
 import { getChannels, getChannelSubscribe } from 'api/internal/channel'
@@ -114,5 +114,6 @@ export const manageAdvertiseQuery = (ulid: string) =>
   queryOptions({ queryKey: queryKeys.manageAdvertise(ulid), queryFn: () => toQuery(getAdvertise(ulid)), refetchOnMount: false })
 export const manageAnalyticsQuery = (params: AnalyticsIn) =>
   queryOptions({ queryKey: queryKeys.manageAnalytics(params), queryFn: () => toQuery(getAnalytics(params)), refetchOnMount: false })
+export const manageAnalyticsCompareQuery = () => queryOptions({ queryKey: queryKeys.manageAnalyticsCompare, queryFn: () => toQuery(getAnalyticsCompare()), refetchOnMount: false })
 export const manageAnalyticsMediaQuery = (mediaType: string, ulid: string, period: AnalyticsPeriod) =>
   queryOptions({ queryKey: queryKeys.manageAnalyticsMedia(mediaType, ulid, period), queryFn: () => toQuery(getAnalyticsMedia(mediaType, ulid, period)), refetchOnMount: false })
