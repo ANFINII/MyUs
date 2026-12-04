@@ -308,13 +308,13 @@ flowchart LR
 
 ### 決めていないこと
 
-- `domain/es`・`adapter/outbound/db/es`・`usecase/es`・`utils/functions/es.py` の `es` を `event_store` にするか。`es_event` テーブルの名前は変えない
 - `usecase/<ドメイン>/core.py` の名前
 - ハッシュタグの NG ワードを、`usecase/media/metadata/hashtag/convert.py` の `has_ng_word` から `domain/hashtag/validation.py` の `validate_ng_word(name, ng_words)` に移すか。移しても、だめな名前はエラーにせず読み飛ばす
 
 ### やらないこと
 
 - `db/models/` の `users.py`・`common.py`・`master.py` をモデルごとのファイルに分ける
+- `es` を `event_store` に改名する。Elasticsearch は使っておらず、`es` で通じている
 
 ---
 
