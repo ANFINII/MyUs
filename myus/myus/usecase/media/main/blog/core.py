@@ -136,7 +136,7 @@ def get_blogs(id: int = 0, owner_id: int = 0, channel_id: int = 0, user_id: int 
     if media_ids is not None and len(media_ids) == 0:
         return Result.ok(([], 0))
 
-    filter = FilterOption(exclude_id=id, ids=media_ids or [], search=search, is_published=True, owner_id=owner_id, channel_id=channel_id, is_recommend=sort == MediaSort.TRENDING)
+    filter = FilterOption(exclude_id=id, ids=media_ids or [], search=search, is_published=True, owner_id=owner_id, channel_id=channel_id, is_trending=sort == MediaSort.TRENDING)
     count_ret = repo.count(filter)
     if count_ret.is_err:
         return Result.err(count_ret.err_value)

@@ -25,7 +25,7 @@ class FilterOption:
     channel_id: int = 0
     channel_ulid: str = ""
     category_id: int = 0
-    is_recommend: bool = False
+    is_trending: bool = False
     encode_status: EncodeStatus | None = None
     search: str = ""
 
