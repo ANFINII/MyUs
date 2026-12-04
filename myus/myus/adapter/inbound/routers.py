@@ -54,10 +54,10 @@ api.add_router("/media/metadata/category", CategoryAPI().router, tags=["Media Me
 api.add_router("/media/metadata/hashtag", HashtagAPI().router, tags=["Media Metadata Hashtag"])
 api.add_router("/media/metadata/relation", RelationAPI().router, tags=["Media Metadata Relation"])
 
-api.add_router("/media/interaction/comment", CommentAPI().router, tags=["Media Interaction Comment"])
-api.add_router("/media/interaction/message", MessageAPI().router, tags=["Media Interaction Message"])
-
 api.add_router("/media/collection/series", SeriesAPI().router, tags=["Media Collection Series"])
 api.add_router("/media/collection/playlist", PlaylistAPI().router, tags=["Media Collection Playlist"])
 api.add_router("/media/collection/watch-later", WatchLaterAPI().router, tags=["Media Collection Watch Later"])
 api.add_router("/media/collection/watch-history", WatchHistoryAPI().router, tags=["Media Collection Watch History"])
+
+api.add_router("/media/interaction/comment", CommentAPI().router, tags=["Media Interaction Comment"])
+api.add_router("/media/interaction/message", MessageAPI().router, tags=["Media Interaction Message"])

@@ -1271,51 +1271,6 @@
         ]
       }
     },
-    "/api/user/userpage/{ulid}/view": {
-      "post": {
-        "operationId": "myus_adapter_inbound_userpage_router_create_view",
-        "summary": "Create View",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "ulid",
-            "schema": {
-              "title": "Ulid",
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "user"
-        ]
-      }
-    },
     "/api/user/userpage/{ulid}/media": {
       "get": {
         "operationId": "myus_adapter_inbound_userpage_router_list_media",
@@ -1519,6 +1474,51 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "user"
+        ]
+      }
+    },
+    "/api/user/userpage/{ulid}/view": {
+      "post": {
+        "operationId": "myus_adapter_inbound_userpage_router_create_view",
+        "summary": "Create View",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ulid",
+            "schema": {
+              "title": "Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
           },
           "400": {
             "description": "Bad Request",
@@ -1904,91 +1904,6 @@
         ]
       }
     },
-    "/api/payment/subscription": {
-      "get": {
-        "operationId": "myus_adapter_inbound_payment_router_get_subscription",
-        "summary": "Get Subscription",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PaymentSubscriptionOut"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Payment"
-        ]
-      },
-      "put": {
-        "operationId": "myus_adapter_inbound_payment_router_update_subscription",
-        "summary": "Update Subscription",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Payment"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PaymentSubscriptionIn"
-              }
-            }
-          },
-          "required": true
-        }
-      }
-    },
     "/api/payment/plan": {
       "get": {
         "operationId": "myus_adapter_inbound_payment_router_list_plan",
@@ -2087,10 +2002,10 @@
         }
       }
     },
-    "/api/payment/method": {
-      "post": {
-        "operationId": "myus_adapter_inbound_payment_router_create_method",
-        "summary": "Create Method",
+    "/api/payment/subscription": {
+      "get": {
+        "operationId": "myus_adapter_inbound_payment_router_get_subscription",
+        "summary": "Get Subscription",
         "parameters": [],
         "responses": {
           "200": {
@@ -2098,10 +2013,43 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PaymentMethodOut"
+                  "$ref": "#/components/schemas/PaymentSubscriptionOut"
                 }
               }
             }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Payment"
+        ]
+      },
+      "put": {
+        "operationId": "myus_adapter_inbound_payment_router_update_subscription",
+        "summary": "Update Subscription",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
           },
           "400": {
             "description": "Bad Request",
@@ -2131,7 +2079,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PaymentMethodIn"
+                "$ref": "#/components/schemas/PaymentSubscriptionIn"
               }
             }
           },
@@ -2212,6 +2160,58 @@
         "tags": [
           "Payment"
         ]
+      }
+    },
+    "/api/payment/method": {
+      "post": {
+        "operationId": "myus_adapter_inbound_payment_router_create_method",
+        "summary": "Create Method",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentMethodOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Payment"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaymentMethodIn"
+              }
+            }
+          },
+          "required": true
+        }
       }
     },
     "/api/payment/product/checkout": {
@@ -8989,665 +8989,6 @@
         ]
       }
     },
-    "/api/media/interaction/comment": {
-      "post": {
-        "operationId": "myus_adapter_inbound_media_interaction_comment_router_create",
-        "summary": "Create",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CommentOut"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Media Interaction Comment"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CommentCreateIn"
-              }
-            }
-          },
-          "required": true
-        }
-      }
-    },
-    "/api/media/interaction/comment/{comment_ulid}": {
-      "put": {
-        "operationId": "myus_adapter_inbound_media_interaction_comment_router_update",
-        "summary": "Update",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "comment_ulid",
-            "schema": {
-              "title": "Comment Ulid",
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SuccessOut"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Media Interaction Comment"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CommentUpdateIn"
-              }
-            }
-          },
-          "required": true
-        }
-      },
-      "delete": {
-        "operationId": "myus_adapter_inbound_media_interaction_comment_router_delete",
-        "summary": "Delete",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "comment_ulid",
-            "schema": {
-              "title": "Comment Ulid",
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SuccessOut"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Media Interaction Comment"
-        ]
-      }
-    },
-    "/api/media/interaction/message": {
-      "post": {
-        "operationId": "myus_adapter_inbound_media_interaction_message_router_create",
-        "summary": "Create",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MessageOut"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Media Interaction Message"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/MessageCreateIn"
-              }
-            }
-          },
-          "required": true
-        }
-      }
-    },
-    "/api/media/interaction/message/{message_ulid}": {
-      "put": {
-        "operationId": "myus_adapter_inbound_media_interaction_message_router_update",
-        "summary": "Update",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "message_ulid",
-            "schema": {
-              "title": "Message Ulid",
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SuccessOut"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Media Interaction Message"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/MessageUpdateIn"
-              }
-            }
-          },
-          "required": true
-        }
-      },
-      "delete": {
-        "operationId": "myus_adapter_inbound_media_interaction_message_router_delete",
-        "summary": "Delete",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "message_ulid",
-            "schema": {
-              "title": "Message Ulid",
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SuccessOut"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Media Interaction Message"
-        ]
-      },
-      "get": {
-        "operationId": "myus_adapter_inbound_media_interaction_message_router_list_reply",
-        "summary": "List Reply",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "message_ulid",
-            "schema": {
-              "title": "Message Ulid",
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/MessageOut"
-                  },
-                  "title": "Response",
-                  "type": "array"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Media Interaction Message"
-        ]
-      }
-    },
-    "/api/media/interaction/message/{message_ulid}/reaction": {
-      "post": {
-        "operationId": "myus_adapter_inbound_media_interaction_message_router_save_reaction",
-        "summary": "Save Reaction",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "message_ulid",
-            "schema": {
-              "title": "Message Ulid",
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MessageReactionOut"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Media Interaction Message"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/MessageReactionIn"
-              }
-            }
-          },
-          "required": true
-        }
-      }
-    },
-    "/api/media/interaction/message/{message_ulid}/poll/vote": {
-      "post": {
-        "operationId": "myus_adapter_inbound_media_interaction_message_router_create_poll_vote",
-        "summary": "Create Poll Vote",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "message_ulid",
-            "schema": {
-              "title": "Message Ulid",
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MessagePollOut"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Media Interaction Message"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/MessagePollVoteIn"
-              }
-            }
-          },
-          "required": true
-        }
-      }
-    },
-    "/api/media/interaction/message/{message_ulid}/poll/close": {
-      "put": {
-        "operationId": "myus_adapter_inbound_media_interaction_message_router_update_poll_close",
-        "summary": "Update Poll Close",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "message_ulid",
-            "schema": {
-              "title": "Message Ulid",
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MessagePollOut"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Media Interaction Message"
-        ]
-      }
-    },
-    "/api/media/interaction/message/link": {
-      "get": {
-        "operationId": "myus_adapter_inbound_media_interaction_message_router_list_link",
-        "summary": "List Link",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "ulids",
-            "schema": {
-              "items": {
-                "type": "string"
-              },
-              "title": "Ulids",
-              "type": "array"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/MessageLinkOut"
-                  },
-                  "title": "Response",
-                  "type": "array"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Media Interaction Message"
-        ]
-      }
-    },
-    "/api/media/interaction/message/ai": {
-      "post": {
-        "operationId": "myus_adapter_inbound_media_interaction_message_router_create_ai_reply",
-        "summary": "Create Ai Reply",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MessageAiOut"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Media Interaction Message"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/MessageAiIn"
-              }
-            }
-          },
-          "required": true
-        }
-      }
-    },
     "/api/media/collection/series": {
       "post": {
         "operationId": "myus_adapter_inbound_media_collection_series_router_create",
@@ -10666,6 +10007,665 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/WatchHistoryDeleteIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/media/interaction/comment": {
+      "post": {
+        "operationId": "myus_adapter_inbound_media_interaction_comment_router_create",
+        "summary": "Create",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommentOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Interaction Comment"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentCreateIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/media/interaction/comment/{comment_ulid}": {
+      "put": {
+        "operationId": "myus_adapter_inbound_media_interaction_comment_router_update",
+        "summary": "Update",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "comment_ulid",
+            "schema": {
+              "title": "Comment Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Interaction Comment"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentUpdateIn"
+              }
+            }
+          },
+          "required": true
+        }
+      },
+      "delete": {
+        "operationId": "myus_adapter_inbound_media_interaction_comment_router_delete",
+        "summary": "Delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "comment_ulid",
+            "schema": {
+              "title": "Comment Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Interaction Comment"
+        ]
+      }
+    },
+    "/api/media/interaction/message": {
+      "post": {
+        "operationId": "myus_adapter_inbound_media_interaction_message_router_create",
+        "summary": "Create",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Interaction Message"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MessageCreateIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/media/interaction/message/{message_ulid}": {
+      "get": {
+        "operationId": "myus_adapter_inbound_media_interaction_message_router_list_reply",
+        "summary": "List Reply",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "message_ulid",
+            "schema": {
+              "title": "Message Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MessageOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Interaction Message"
+        ]
+      },
+      "put": {
+        "operationId": "myus_adapter_inbound_media_interaction_message_router_update",
+        "summary": "Update",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "message_ulid",
+            "schema": {
+              "title": "Message Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Interaction Message"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MessageUpdateIn"
+              }
+            }
+          },
+          "required": true
+        }
+      },
+      "delete": {
+        "operationId": "myus_adapter_inbound_media_interaction_message_router_delete",
+        "summary": "Delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "message_ulid",
+            "schema": {
+              "title": "Message Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Interaction Message"
+        ]
+      }
+    },
+    "/api/media/interaction/message/{message_ulid}/reaction": {
+      "post": {
+        "operationId": "myus_adapter_inbound_media_interaction_message_router_save_reaction",
+        "summary": "Save Reaction",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "message_ulid",
+            "schema": {
+              "title": "Message Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageReactionOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Interaction Message"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MessageReactionIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/media/interaction/message/{message_ulid}/poll/vote": {
+      "post": {
+        "operationId": "myus_adapter_inbound_media_interaction_message_router_create_poll_vote",
+        "summary": "Create Poll Vote",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "message_ulid",
+            "schema": {
+              "title": "Message Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessagePollOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Interaction Message"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MessagePollVoteIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/media/interaction/message/{message_ulid}/poll/close": {
+      "put": {
+        "operationId": "myus_adapter_inbound_media_interaction_message_router_update_poll_close",
+        "summary": "Update Poll Close",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "message_ulid",
+            "schema": {
+              "title": "Message Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessagePollOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Interaction Message"
+        ]
+      }
+    },
+    "/api/media/interaction/message/link": {
+      "get": {
+        "operationId": "myus_adapter_inbound_media_interaction_message_router_list_link",
+        "summary": "List Link",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "ulids",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Ulids",
+              "type": "array"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MessageLinkOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Interaction Message"
+        ]
+      }
+    },
+    "/api/media/interaction/message/ai": {
+      "post": {
+        "operationId": "myus_adapter_inbound_media_interaction_message_router_create_ai_reply",
+        "summary": "Create Ai Reply",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageAiOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Interaction Message"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MessageAiIn"
               }
             }
           },
@@ -12832,43 +12832,6 @@
         "title": "SubscribeIn",
         "type": "object"
       },
-      "PaymentSubscriptionOut": {
-        "properties": {
-          "is_canceled": {
-            "title": "Is Canceled",
-            "type": "boolean"
-          },
-          "is_past_due": {
-            "title": "Is Past Due",
-            "type": "boolean"
-          },
-          "period_ends_at": {
-            "format": "date-time",
-            "title": "Period Ends At",
-            "type": "string"
-          }
-        },
-        "required": [
-          "is_canceled",
-          "is_past_due",
-          "period_ends_at"
-        ],
-        "title": "PaymentSubscriptionOut",
-        "type": "object"
-      },
-      "PaymentSubscriptionIn": {
-        "properties": {
-          "plan": {
-            "title": "Plan",
-            "type": "string"
-          }
-        },
-        "required": [
-          "plan"
-        ],
-        "title": "PaymentSubscriptionIn",
-        "type": "object"
-      },
       "PaymentPlanOut": {
         "properties": {
           "name": {
@@ -12916,6 +12879,63 @@
         "title": "PaymentSubscriptionCheckoutIn",
         "type": "object"
       },
+      "PaymentSubscriptionOut": {
+        "properties": {
+          "is_canceled": {
+            "title": "Is Canceled",
+            "type": "boolean"
+          },
+          "is_past_due": {
+            "title": "Is Past Due",
+            "type": "boolean"
+          },
+          "period_ends_at": {
+            "format": "date-time",
+            "title": "Period Ends At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "is_canceled",
+          "is_past_due",
+          "period_ends_at"
+        ],
+        "title": "PaymentSubscriptionOut",
+        "type": "object"
+      },
+      "PaymentSubscriptionIn": {
+        "properties": {
+          "plan": {
+            "title": "Plan",
+            "type": "string"
+          }
+        },
+        "required": [
+          "plan"
+        ],
+        "title": "PaymentSubscriptionIn",
+        "type": "object"
+      },
+      "PaymentCancelOut": {
+        "properties": {
+          "canceled_at": {
+            "format": "date-time",
+            "title": "Canceled At",
+            "type": "string"
+          },
+          "period_ends_at": {
+            "format": "date-time",
+            "title": "Period Ends At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "canceled_at",
+          "period_ends_at"
+        ],
+        "title": "PaymentCancelOut",
+        "type": "object"
+      },
       "PaymentMethodOut": {
         "properties": {
           "url": {
@@ -12939,26 +12959,6 @@
           "locale"
         ],
         "title": "PaymentMethodIn",
-        "type": "object"
-      },
-      "PaymentCancelOut": {
-        "properties": {
-          "canceled_at": {
-            "format": "date-time",
-            "title": "Canceled At",
-            "type": "string"
-          },
-          "period_ends_at": {
-            "format": "date-time",
-            "title": "Period Ends At",
-            "type": "string"
-          }
-        },
-        "required": [
-          "canceled_at",
-          "period_ends_at"
-        ],
-        "title": "PaymentCancelOut",
         "type": "object"
       },
       "PaymentProductCheckoutIn": {
@@ -17024,246 +17024,6 @@
         "title": "RelationChildrenOut",
         "type": "object"
       },
-      "CommentCreateIn": {
-        "properties": {
-          "type_name": {
-            "$ref": "#/components/schemas/CommentType"
-          },
-          "object_ulid": {
-            "title": "Object Ulid",
-            "type": "string"
-          },
-          "parent_ulid": {
-            "title": "Parent Ulid",
-            "type": "string"
-          },
-          "text": {
-            "title": "Text",
-            "type": "string"
-          }
-        },
-        "required": [
-          "type_name",
-          "object_ulid",
-          "parent_ulid",
-          "text"
-        ],
-        "title": "CommentCreateIn",
-        "type": "object"
-      },
-      "CommentType": {
-        "enum": [
-          "Video",
-          "Audio",
-          "Blog",
-          "Comic",
-          "Picture"
-        ],
-        "title": "CommentType",
-        "type": "string"
-      },
-      "CommentUpdateIn": {
-        "properties": {
-          "text": {
-            "title": "Text",
-            "type": "string"
-          }
-        },
-        "required": [
-          "text"
-        ],
-        "title": "CommentUpdateIn",
-        "type": "object"
-      },
-      "MessageCreateIn": {
-        "properties": {
-          "chat_ulid": {
-            "title": "Chat Ulid",
-            "type": "string"
-          },
-          "parent_ulid": {
-            "title": "Parent Ulid",
-            "type": "string"
-          },
-          "text": {
-            "title": "Text",
-            "type": "string"
-          },
-          "poll": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/MessagePollCreateIn"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "required": [
-          "chat_ulid",
-          "parent_ulid",
-          "text",
-          "poll"
-        ],
-        "title": "MessageCreateIn",
-        "type": "object"
-      },
-      "MessagePollCreateIn": {
-        "properties": {
-          "vote_limit": {
-            "title": "Vote Limit",
-            "type": "integer"
-          },
-          "ends_at": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Ends At"
-          },
-          "options": {
-            "items": {
-              "type": "string"
-            },
-            "title": "Options",
-            "type": "array"
-          }
-        },
-        "required": [
-          "vote_limit",
-          "ends_at",
-          "options"
-        ],
-        "title": "MessagePollCreateIn",
-        "type": "object"
-      },
-      "MessageUpdateIn": {
-        "properties": {
-          "text": {
-            "title": "Text",
-            "type": "string"
-          }
-        },
-        "required": [
-          "text"
-        ],
-        "title": "MessageUpdateIn",
-        "type": "object"
-      },
-      "MessageReactionIn": {
-        "properties": {
-          "emoji": {
-            "$ref": "#/components/schemas/ReactionEmoji"
-          }
-        },
-        "required": [
-          "emoji"
-        ],
-        "title": "MessageReactionIn",
-        "type": "object"
-      },
-      "MessagePollVoteIn": {
-        "properties": {
-          "option_ulids": {
-            "items": {
-              "type": "string"
-            },
-            "title": "Option Ulids",
-            "type": "array"
-          }
-        },
-        "required": [
-          "option_ulids"
-        ],
-        "title": "MessagePollVoteIn",
-        "type": "object"
-      },
-      "MessageLinkOut": {
-        "properties": {
-          "ulid": {
-            "title": "Ulid",
-            "type": "string"
-          },
-          "chat_title": {
-            "title": "Chat Title",
-            "type": "string"
-          },
-          "text": {
-            "title": "Text",
-            "type": "string"
-          },
-          "is_joinable": {
-            "title": "Is Joinable",
-            "type": "boolean"
-          },
-          "created_at": {
-            "format": "date-time",
-            "title": "Created At",
-            "type": "string"
-          },
-          "author": {
-            "$ref": "#/components/schemas/AuthorOut"
-          }
-        },
-        "required": [
-          "ulid",
-          "chat_title",
-          "text",
-          "is_joinable",
-          "created_at",
-          "author"
-        ],
-        "title": "MessageLinkOut",
-        "type": "object"
-      },
-      "MessageAiOut": {
-        "properties": {
-          "provider": {
-            "$ref": "#/components/schemas/AiProvider"
-          },
-          "model": {
-            "title": "Model",
-            "type": "string"
-          },
-          "text": {
-            "title": "Text",
-            "type": "string"
-          }
-        },
-        "required": [
-          "provider",
-          "model",
-          "text"
-        ],
-        "title": "MessageAiOut",
-        "type": "object"
-      },
-      "MessageAiIn": {
-        "properties": {
-          "chat_ulid": {
-            "title": "Chat Ulid",
-            "type": "string"
-          },
-          "question": {
-            "maxLength": 1000,
-            "minLength": 1,
-            "title": "Question",
-            "type": "string"
-          }
-        },
-        "required": [
-          "chat_ulid",
-          "question"
-        ],
-        "title": "MessageAiIn",
-        "type": "object"
-      },
       "SeriesCreateOut": {
         "properties": {
           "ulid": {
@@ -17810,6 +17570,246 @@
           "ids"
         ],
         "title": "WatchHistoryDeleteIn",
+        "type": "object"
+      },
+      "CommentCreateIn": {
+        "properties": {
+          "type_name": {
+            "$ref": "#/components/schemas/CommentType"
+          },
+          "object_ulid": {
+            "title": "Object Ulid",
+            "type": "string"
+          },
+          "parent_ulid": {
+            "title": "Parent Ulid",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type_name",
+          "object_ulid",
+          "parent_ulid",
+          "text"
+        ],
+        "title": "CommentCreateIn",
+        "type": "object"
+      },
+      "CommentType": {
+        "enum": [
+          "Video",
+          "Audio",
+          "Blog",
+          "Comic",
+          "Picture"
+        ],
+        "title": "CommentType",
+        "type": "string"
+      },
+      "CommentUpdateIn": {
+        "properties": {
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "CommentUpdateIn",
+        "type": "object"
+      },
+      "MessageCreateIn": {
+        "properties": {
+          "chat_ulid": {
+            "title": "Chat Ulid",
+            "type": "string"
+          },
+          "parent_ulid": {
+            "title": "Parent Ulid",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "poll": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MessagePollCreateIn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "chat_ulid",
+          "parent_ulid",
+          "text",
+          "poll"
+        ],
+        "title": "MessageCreateIn",
+        "type": "object"
+      },
+      "MessagePollCreateIn": {
+        "properties": {
+          "vote_limit": {
+            "title": "Vote Limit",
+            "type": "integer"
+          },
+          "ends_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ends At"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Options",
+            "type": "array"
+          }
+        },
+        "required": [
+          "vote_limit",
+          "ends_at",
+          "options"
+        ],
+        "title": "MessagePollCreateIn",
+        "type": "object"
+      },
+      "MessageUpdateIn": {
+        "properties": {
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "MessageUpdateIn",
+        "type": "object"
+      },
+      "MessageReactionIn": {
+        "properties": {
+          "emoji": {
+            "$ref": "#/components/schemas/ReactionEmoji"
+          }
+        },
+        "required": [
+          "emoji"
+        ],
+        "title": "MessageReactionIn",
+        "type": "object"
+      },
+      "MessagePollVoteIn": {
+        "properties": {
+          "option_ulids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Option Ulids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "option_ulids"
+        ],
+        "title": "MessagePollVoteIn",
+        "type": "object"
+      },
+      "MessageLinkOut": {
+        "properties": {
+          "ulid": {
+            "title": "Ulid",
+            "type": "string"
+          },
+          "chat_title": {
+            "title": "Chat Title",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "is_joinable": {
+            "title": "Is Joinable",
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "author": {
+            "$ref": "#/components/schemas/AuthorOut"
+          }
+        },
+        "required": [
+          "ulid",
+          "chat_title",
+          "text",
+          "is_joinable",
+          "created_at",
+          "author"
+        ],
+        "title": "MessageLinkOut",
+        "type": "object"
+      },
+      "MessageAiOut": {
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/AiProvider"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider",
+          "model",
+          "text"
+        ],
+        "title": "MessageAiOut",
+        "type": "object"
+      },
+      "MessageAiIn": {
+        "properties": {
+          "chat_ulid": {
+            "title": "Chat Ulid",
+            "type": "string"
+          },
+          "question": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "chat_ulid",
+          "question"
+        ],
+        "title": "MessageAiIn",
         "type": "object"
       }
     }

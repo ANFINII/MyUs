@@ -51,9 +51,9 @@ BE の router と FE の `api/internal` の関数の対応。
 | メソッド | HTTP | URL | FE の関数 |
 |---|---|---|---|
 | `get` | GET | `/api/user/userpage/{ulid}` | `getUserpage`（user.ts） |
-| `create_view` | POST | `/api/user/userpage/{ulid}/view` | `postUserpageView`（user.ts） |
 | `list_media` | GET | `/api/user/userpage/{ulid}/media` | `getUserpageMedia`（user.ts） |
 | `list_advertise` | GET | `/api/user/userpage/{ulid}/advertise` | `getUserpageAdvertises`（user.ts） |
+| `create_view` | POST | `/api/user/userpage/{ulid}/view` | `postUserpageView`（user.ts） |
 
 ## ChannelAPI
 
@@ -74,19 +74,19 @@ BE の router と FE の `api/internal` の関数の対応。
 
 | メソッド | HTTP | URL | FE の関数 |
 |---|---|---|---|
-| `get_subscription` | GET | `/api/payment/subscription` | `getPaymentSubscription`（payment.ts） |
 | `list_plan` | GET | `/api/payment/plan` | `getPaymentPlans`（payment.ts） |
 | `create_subscription_checkout` | POST | `/api/payment/subscription/checkout` | `postPaymentSubscriptionCheckout`（payment.ts） |
+| `get_subscription` | GET | `/api/payment/subscription` | `getPaymentSubscription`（payment.ts） |
 | `update_subscription` | PUT | `/api/payment/subscription` | `putPaymentSubscription`（payment.ts） |
-| `create_method` | POST | `/api/payment/method` | `postPaymentMethod`（payment.ts） |
 | `create_subscription_cancel` | POST | `/api/payment/subscription/cancel` | `postPaymentSubscriptionCancel`（payment.ts） |
 | `delete_subscription_cancel` | DELETE | `/api/payment/subscription/cancel` | `deletePaymentSubscriptionCancel`（payment.ts） |
+| `create_method` | POST | `/api/payment/method` | `postPaymentMethod`（payment.ts） |
 | `create_product_checkout` | POST | `/api/payment/product/checkout` | `postPaymentProductCheckout`（payment.ts） |
 | `get_membership` | GET | `/api/payment/membership` | `getPaymentMembership`（payment.ts） |
-| `save_membership` | POST | `/api/payment/membership` | `postPaymentMembership`（payment.ts） |
-| `delete_membership` | DELETE | `/api/payment/membership` | `deletePaymentMembership`（payment.ts） |
 | `create_membership_checkout` | POST | `/api/payment/membership/checkout` | `postPaymentMembershipCheckout`（payment.ts） |
+| `save_membership` | POST | `/api/payment/membership` | `postPaymentMembership`（payment.ts） |
 | `create_membership_cancel` | POST | `/api/payment/membership/cancel` | `postPaymentMembershipCancel`（payment.ts） |
+| `delete_membership` | DELETE | `/api/payment/membership` | `deletePaymentMembership`（payment.ts） |
 | `get_advertise_price` | GET | `/api/payment/advertise/price` | `getPaymentAdPrice`（payment.ts） |
 | `create_advertise_checkout` | POST | `/api/payment/advertise/checkout` | `postPaymentAdCheckout`（payment.ts） |
 | `create_advertise_cancel` | POST | `/api/payment/advertise/cancel` | `postPaymentAdCancel`（payment.ts） |
@@ -296,32 +296,6 @@ BE の router と FE の `api/internal` の関数の対応。
 | `list_child` | GET | `/api/media/metadata/relation/{media_type}/{ulid}/children` | `getRelationChildren`（relation.ts） |
 | `delete_child` | DELETE | `/api/media/metadata/relation/{media_type}/{ulid}/children/{child_type}/{child_ulid}` | `deleteRelationChild`（relation.ts） |
 
-## CommentAPI
-
-`adapter/inbound/media/interaction/comment/router.py`
-
-| メソッド | HTTP | URL | FE の関数 |
-|---|---|---|---|
-| `create` | POST | `/api/media/interaction/comment` | `postComment`（comment.ts） |
-| `update` | PUT | `/api/media/interaction/comment/{comment_ulid}` | `putComment`（comment.ts） |
-| `delete` | DELETE | `/api/media/interaction/comment/{comment_ulid}` | `deleteComment`（comment.ts） |
-
-## MessageAPI
-
-`adapter/inbound/media/interaction/message/router.py`
-
-| メソッド | HTTP | URL | FE の関数 |
-|---|---|---|---|
-| `create` | POST | `/api/media/interaction/message` | `postMessage`（message.ts） |
-| `update` | PUT | `/api/media/interaction/message/{message_ulid}` | `putMessage`（message.ts） |
-| `delete` | DELETE | `/api/media/interaction/message/{message_ulid}` | `deleteMessage`（message.ts） |
-| `list_reply` | GET | `/api/media/interaction/message/{message_ulid}` | `getMessageReplies`（message.ts） |
-| `save_reaction` | POST | `/api/media/interaction/message/{message_ulid}/reaction` | `postMessageReaction`（message.ts） |
-| `create_poll_vote` | POST | `/api/media/interaction/message/{message_ulid}/poll/vote` | `postMessagePollVote`（message.ts） |
-| `update_poll_close` | PUT | `/api/media/interaction/message/{message_ulid}/poll/close` | `putMessagePollClose`（message.ts） |
-| `list_link` | GET | `/api/media/interaction/message/link` | `getMessageLinks`（message.ts） |
-| `create_ai_reply` | POST | `/api/media/interaction/message/ai` | `postMessageAi`（message.ts） |
-
 ## SeriesAPI
 
 `adapter/inbound/media/collection/series/router.py`
@@ -368,6 +342,32 @@ BE の router と FE の `api/internal` の関数の対応。
 |---|---|---|---|
 | `list` | GET | `/api/media/collection/watch-history` | `getWatchHistory`（media/common.ts） |
 | `delete` | DELETE | `/api/media/collection/watch-history` | `deleteWatchHistory`（media/common.ts） |
+
+## CommentAPI
+
+`adapter/inbound/media/interaction/comment/router.py`
+
+| メソッド | HTTP | URL | FE の関数 |
+|---|---|---|---|
+| `create` | POST | `/api/media/interaction/comment` | `postComment`（comment.ts） |
+| `update` | PUT | `/api/media/interaction/comment/{comment_ulid}` | `putComment`（comment.ts） |
+| `delete` | DELETE | `/api/media/interaction/comment/{comment_ulid}` | `deleteComment`（comment.ts） |
+
+## MessageAPI
+
+`adapter/inbound/media/interaction/message/router.py`
+
+| メソッド | HTTP | URL | FE の関数 |
+|---|---|---|---|
+| `create` | POST | `/api/media/interaction/message` | `postMessage`（message.ts） |
+| `list_reply` | GET | `/api/media/interaction/message/{message_ulid}` | `getMessageReplies`（message.ts） |
+| `update` | PUT | `/api/media/interaction/message/{message_ulid}` | `putMessage`（message.ts） |
+| `delete` | DELETE | `/api/media/interaction/message/{message_ulid}` | `deleteMessage`（message.ts） |
+| `save_reaction` | POST | `/api/media/interaction/message/{message_ulid}/reaction` | `postMessageReaction`（message.ts） |
+| `create_poll_vote` | POST | `/api/media/interaction/message/{message_ulid}/poll/vote` | `postMessagePollVote`（message.ts） |
+| `update_poll_close` | PUT | `/api/media/interaction/message/{message_ulid}/poll/close` | `putMessagePollClose`（message.ts） |
+| `list_link` | GET | `/api/media/interaction/message/link` | `getMessageLinks`（message.ts） |
+| `create_ai_reply` | POST | `/api/media/interaction/message/ai` | `postMessageAi`（message.ts） |
 
 ## FE だけの型
 
