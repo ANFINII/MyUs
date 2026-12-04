@@ -622,6 +622,8 @@
       },
       "impression": "Impressions",
       "ctr": "Click-through rate",
+      "newViewer": "New viewers",
+      "returningViewer": "Returning viewers",
       "watch": "Watch time",
       "average": "Average view duration",
       "hours": "{{hours}} hours",

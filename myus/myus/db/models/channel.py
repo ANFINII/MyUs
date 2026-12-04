@@ -49,3 +49,20 @@ class Subscribe(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["user", "channel"], name="uq_subscribe_user_id_channel_id"),
         ]
+
+
+class ChannelViewer(models.Model):
+    """ChannelViewer"""
+    id             = models.BigAutoField(primary_key=True)
+    user           = models.ForeignKey(User, on_delete=models.CASCADE)
+    channel        = models.ForeignKey(Channel, on_delete=models.CASCADE)
+    last_viewed_on = models.DateField()
+    created_at     = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.user} : {self.channel}"
+
+    class Meta:
+        db_table = "channel_viewer"
+        verbose_name_plural = "02 ChannelViewer"
+        constraints = [models.UniqueConstraint(fields=["user", "channel"], name="uq_channel_viewer_user_id_channel_id")]

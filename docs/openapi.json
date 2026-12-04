@@ -13441,6 +13441,8 @@
         "enum": [
           "Impression",
           "View",
+          "NewViewer",
+          "ReturningViewer",
           "Watch",
           "Retention",
           "Like",

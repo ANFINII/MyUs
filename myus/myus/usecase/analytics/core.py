@@ -34,7 +34,7 @@ def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType |
     media_types = [media_type] if media_type is not None else list(MediaType)
     object_types = [AnalyticsObjectType(t.value) for t in media_types]
     social_types = [AnalyticsObjectType.CHANNEL, AnalyticsObjectType.USER]
-    social_metrics = [AnalyticsMetric.SUBSCRIBE, AnalyticsMetric.UNSUBSCRIBE, AnalyticsMetric.FOLLOW, AnalyticsMetric.UNFOLLOW]
+    social_metrics = [AnalyticsMetric.NEW_VIEWER, AnalyticsMetric.RETURNING_VIEWER, AnalyticsMetric.SUBSCRIBE, AnalyticsMetric.UNSUBSCRIBE, AnalyticsMetric.FOLLOW, AnalyticsMetric.UNFOLLOW]
     repo = injector.get(AnalyticsCountInterface)
     media_ret = repo.sum_by_day(FilterOption(owner_id=user_id, object_types=object_types, counted_from=previous_from, counted_to=counted_to))
     if media_ret.is_err:

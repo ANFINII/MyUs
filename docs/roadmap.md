@@ -193,14 +193,6 @@ flowchart LR
 
 ---
 
-## アナリティクス
-
-- 今の機能は [features.md](features.md) の「アナリティクス」、YouTube の調べは [research.md](research.md) の「YouTube のアナリティクス」にある
-
-### あとで入れること
-
-- 新しい視聴者とリピーター
-
 ## ユーザーに合わせたおすすめ
 
 - YouTube の調べは [research.md](research.md) の「YouTube のおすすめ」にある。主な手がかりは視聴履歴と見た時間で、いいねはその1つ
