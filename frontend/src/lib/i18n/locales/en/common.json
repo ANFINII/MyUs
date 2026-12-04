@@ -394,6 +394,7 @@
     "home": "Home",
     "channel": "Channels",
     "watchLater": "Watch later",
+    "watchHistory": "History",
     "overview": "Features",
     "guide": "User Guide",
     "userpolicy": "Terms of Service",
@@ -941,6 +942,9 @@
     "remove": "Remove from watch later",
     "addedToast": "Added to watch later",
     "removedToast": "Removed from watch later"
+  },
+  "watchHistory": {
+    "none": "No history yet"
   },
   "follow": {
     "follow": "Follow",

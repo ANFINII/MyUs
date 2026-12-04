@@ -2,7 +2,7 @@ import { AnalyticsSource } from 'utils/constants/enum'
 
 const MEDIA_LIST = /^\/media\/(video|audio|blog|comic|picture|chat)\/?$/
 const MEDIA_DETAIL = /^\/media\/[a-z]+\/[^/]+/
-const COLLECTION = /^\/(userpage\/(series|playlist)\/|menu\/watch-later)/
+const COLLECTION = /^\/(userpage\/(series|playlist)\/|menu\/(watch-later|watch-history))/
 const USERPAGE = /^\/userpage\/[^/]+\/?$/
 
 let previous: { pathname: string; isSearch: boolean } | undefined

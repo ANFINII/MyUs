@@ -54,6 +54,7 @@ import {
   signupLoader,
   subscribeChannelsLoader,
   watchLaterVideosLoader,
+  watchHistoryLoader,
   userpageLoader,
   videoLoader,
   videosLoader,
@@ -111,6 +112,7 @@ export const routeTree = rootRoute.addChildren([
 
   page('/menu/channel', () => import('components/pages/menu/channel'), subscribeChannelsLoader),
   page('/menu/watch-later', () => import('components/pages/menu/watch-later'), watchLaterVideosLoader),
+  page('/menu/watch-history', () => import('components/pages/menu/watch-history'), watchHistoryLoader),
   page('/menu/followee', () => import('components/pages/menu/followee'), followeesLoader),
   page('/menu/follower', () => import('components/pages/menu/follower'), followersLoader),
   page('/menu/overview', () => import('components/pages/menu/overview')),

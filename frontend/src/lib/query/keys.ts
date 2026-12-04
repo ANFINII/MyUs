@@ -51,6 +51,7 @@ export const queryKeys = {
 
   subscribeChannels: ['subscribe', 'channels'] as const,
   watchLaterVideos: ['watchLater', 'videos'] as const,
+  watchHistory: ['watchHistory'] as const,
   followees: (params: SearchIn) => ['followees', params] as const,
   followers: (params: SearchIn) => ['followers', params] as const,
 

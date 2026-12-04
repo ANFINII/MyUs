@@ -8,6 +8,7 @@ import IconDocument from 'components/parts/Icon/Document'
 import IconFile from 'components/parts/Icon/File'
 import IconGlobe from 'components/parts/Icon/Globe'
 import IconGrid from 'components/parts/Icon/Grid'
+import IconHistory from 'components/parts/Icon/History'
 import IconHouse from 'components/parts/Icon/House'
 import IconInfo from 'components/parts/Icon/Info'
 import IconPerson from 'components/parts/Icon/Person'
@@ -42,6 +43,7 @@ export default function SideMenu(props: Props): React.JSX.Element {
           <NavItem label={t('follow.followee')} icon={<IconPerson size="1.5em" type="check" />} className={style.item} onClick={handleClick('/menu/followee')} />
           <NavItem label={t('sideMenu.channel')} icon={<IconGrid size="1.5em" />} className={style.item} onClick={handleClick('/menu/channel')} />
           <NavItem label={t('sideMenu.watchLater')} icon={<IconClock size="1.5em" />} className={style.item} onClick={handleClick('/menu/watch-later')} />
+          <NavItem label={t('sideMenu.watchHistory')} icon={<IconHistory size="1.5em" />} className={style.item} onClick={handleClick('/menu/watch-history')} />
         </ul>
 
         <ul className={style.footer}>
