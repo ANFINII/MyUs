@@ -49,3 +49,4 @@ class Subscribe(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["user", "channel"], name="uq_subscribe_user_id_channel_id"),
         ]
+

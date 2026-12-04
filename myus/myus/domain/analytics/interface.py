@@ -4,7 +4,7 @@ from datetime import date
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric
-from .data import AnalyticsData, AnalyticsDailyData, AnalyticsDayTotalData, AnalyticsObjectTotalData, AnalyticsSourceTotalData
+from .data import AnalyticsData, AnalyticsDailyData, AnalyticsDayTotalData, AnalyticsObjectTotalData, AnalyticsSourceTotalData, AnalyticsViewerData
 
 
 ANALYTICS_WORK_LIMIT = 10
@@ -18,6 +18,10 @@ class SortType(Enum):
 
 class DailySortType(Enum):
     COUNTED_ON = auto()
+
+
+class ViewerSortType(Enum):
+    ID = auto()
 
 
 @dataclass(frozen=True, slots=True)
@@ -39,6 +43,17 @@ class DailyFilterOption:
 
 
 @dataclass(frozen=True, slots=True)
+class ViewerFilterOption:
+    analytics_id: int = 0
+    user_id: int = 0
+    owner_id: int = 0
+    object_type: AnalyticsObjectType | None = None
+    viewed_on: date | None = None
+    viewed_from: date | None = None
+    viewed_to: date | None = None
+
+
+@dataclass(frozen=True, slots=True)
 class SortOption:
     is_asc: bool = True
     sort_type: SortType = SortType.ID
@@ -48,6 +63,12 @@ class SortOption:
 class DailySortOption:
     is_asc: bool = True
     sort_type: DailySortType = DailySortType.COUNTED_ON
+
+
+@dataclass(frozen=True, slots=True)
+class ViewerSortOption:
+    is_asc: bool = True
+    sort_type: ViewerSortType = ViewerSortType.ID
 
 
 @dataclass(frozen=True, slots=True)
@@ -91,4 +112,20 @@ class AnalyticsInterface(ABC):
 
     @abstractmethod
     def save_daily(self, obj: AnalyticsDailyData) -> Result[None, FatalError]:
+        ...
+
+    @abstractmethod
+    def get_viewer_ids(self, filter: ViewerFilterOption, sort: ViewerSortOption, page: PageOption) -> Result[list[int], FatalError]:
+        ...
+
+    @abstractmethod
+    def bulk_get_viewer(self, ids: list[int]) -> Result[list[AnalyticsViewerData], FatalError]:
+        ...
+
+    @abstractmethod
+    def bulk_save_viewer(self, objs: list[AnalyticsViewerData]) -> Result[list[int], FatalError]:
+        ...
+
+    @abstractmethod
+    def sum_viewer_by_day(self, filter: ViewerFilterOption) -> Result[list[AnalyticsDayTotalData], FatalError]:
         ...

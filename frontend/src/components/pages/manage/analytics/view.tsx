@@ -28,7 +28,7 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t } = useTranslation()
-  const { periodItems, formatCount, reachCards, countCards, watchCards, gainedLostCards, userpageCard, earningCard } = useAnalytics()
+  const { periodItems, formatCount, reachCards, countCards, watchCards, viewerCards, gainedLostCards, userpageCard, earningCard } = useAnalytics()
 
   const handlePeriod = (period: AnalyticsPeriod) => router.push({ pathname: router.pathname, query: { ...router.query, period } })
   const handleMediaType = (e: ChangeEvent<HTMLSelectElement>) => {
@@ -51,6 +51,7 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
     ...reachCards(data.series, data.sources),
     viewCard!,
     ...(isWatch ? watchCards(data.series) : []),
+    ...viewerCards(data.series),
     ...reactionCards,
     ...gainedLostCards(data.series),
     userpageCard(data.userpage),

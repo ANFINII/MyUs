@@ -27,6 +27,14 @@ class AnalyticsDailyData:
 
 
 @dataclass(frozen=True, slots=True)
+class AnalyticsViewerData:
+    id: int
+    analytics_id: int
+    user_id: int
+    viewed_on: date
+
+
+@dataclass(frozen=True, slots=True)
 class AnalyticsDayTotalData:
     metric: AnalyticsMetric
     count: int

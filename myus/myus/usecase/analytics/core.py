@@ -1,7 +1,7 @@
 from datetime import date, datetime, time, timedelta
 from django.utils.timezone import localdate, make_aware
 from myus.domain.analytics.data import AnalyticsDailyData, AnalyticsDayTotalData
-from myus.domain.analytics.interface import ANALYTICS_WORK_LIMIT, RETENTION_POSITIONS, AnalyticsInterface, DailyFilterOption, DailySortOption, PageOption
+from myus.domain.analytics.interface import ANALYTICS_WORK_LIMIT, RETENTION_POSITIONS, AnalyticsInterface, DailyFilterOption, DailySortOption, PageOption, ViewerFilterOption
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
 from myus.domain.payment.plan import get_plan
@@ -48,15 +48,20 @@ def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType |
     if userpage_ret.is_err:
         return Result.err(userpage_ret.err_value)
 
+    viewer_ret = repo.sum_viewer_by_day(ViewerFilterOption(owner_id=user_id, object_type=AnalyticsObjectType.CHANNEL, viewed_from=previous_from, viewed_to=counted_to))
+    if viewer_ret.is_err:
+        return Result.err(viewer_ret.err_value)
+
     sources_ret = repo.sum_daily_by_source(DailyFilterOption(owner_id=user_id, object_types=object_types, metrics=[AnalyticsMetric.VIEW], counted_from=counted_from, counted_to=counted_to))
     if sources_ret.is_err:
         return Result.err(sources_ret.err_value)
 
     media_totals = media_ret.ok_value
+    viewer_totals = viewer_ret.ok_value
     social_totals = social_ret.ok_value
     userpage_totals = userpage_ret.ok_value
     source_totals = sources_ret.ok_value
-    series = [convert_analytics_dailys(media_totals + social_totals, metric, counted_from, period) for metric in AnalyticsMetric]
+    series = [convert_analytics_dailys(media_totals + viewer_totals + social_totals, metric, counted_from, period) for metric in AnalyticsMetric]
     userpage = convert_analytics_dailys(userpage_totals, AnalyticsMetric.VIEW, counted_from, period)
     sources = [AnalyticsSourceDTO(source=t.source, count=t.count) for t in source_totals]
     works_ret = get_analytics_works_data(user_id, media_types, counted_from, counted_to)

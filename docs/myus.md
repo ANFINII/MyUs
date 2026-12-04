@@ -22,7 +22,7 @@
 | やりとり | `Comment`・`Message`（`MessageReaction`・`MessagePoll`・`MessagePollOption`・`MessagePollVote`）・`Follow`・`Subscribe`・`WatchLater`・`Notification` |
 | 決済 | `PaymentEvent`・`PaymentCustomer`・`Subscription`・`PaymentTransaction`・`PaymentLedgerEntry`・`Purchase`・`Product`・`ProductItem`・`Price`・`PriceExternal`・`PriceNotice`・`PaymentSeller`・`PaymentPayout`。詳しくは [payment.md](payment.md) |
 | イベントソーシング | `EsEvent`・`EsOutbox`（集約のイベント）・`EsProjectionProgress`（Projector が反映した位置）・`EsLedgerEntryIndex`（帳簿の二重記帳を防ぐ索引） |
-| マスター・その他 | `Category`・`Hashtag`・`NgWord`・`SearchTag`・`AccessLog`・`ViewLog`・`Analytics`・`AnalyticsDaily`・`Advertise` |
+| マスター・その他 | `Category`・`Hashtag`・`NgWord`・`SearchTag`・`AccessLog`・`ViewLog`・`Analytics`・`AnalyticsDaily`・`AnalyticsViewer`・`Advertise` |
 
 - 料金プランはテーブルではなく `myus/domain/payment/plan.py` の定数
 - `Product` は売る物の種類（ブログの有料部分・ハイレゾ音源・漫画・画像の原寸・チャット・メンバーシップ）を表し、`Price` に値段、`Purchase` に誰が何を買ったかを持つ
@@ -405,7 +405,7 @@
 - アナリティクスの土台。分析する対象 `object_type`・`object_id` ごとに1行で、`AnalyticsDaily` などの記録がここにつながる
 - 対象は6つのメディアとチャンネルとユーザー。投稿者 `owner`・チャンネル `channel`・カテゴリー `category`・公開日時 `published_at`・消えた日時 `deleted_at` を持つ。ユーザーの対象は `channel`・`category` が空で、チャンネルの対象は `category` が空。公開日時は、メディアは公開日時、チャンネルは作成日時、ユーザーは登録日時
 - 行は、その対象に初めて数を足すときに作る
-- `AnalyticsDaily` は `Analytics` の集約に入れる。`domain/analytics/` の `AnalyticsInterface` の1つで、`Analytics` の読み書きと、日ごとの数の足し方・合計の読み方をまとめる。日ごとの数は行が多いので、`AnalyticsData` の中には持たせず、`save_daily`・`sum_daily_by_day` などで扱う
+- `AnalyticsDaily` と `AnalyticsViewer` は `Analytics` の集約に入れる。`domain/analytics/` の `AnalyticsInterface` の1つで、`Analytics` の読み書きと、日ごとの数の足し方・合計の読み方をまとめる。日ごとの数と視聴者は行が多いので、`AnalyticsData` の中には持たせず、`save_daily`・`sum_daily_by_day`・`bulk_save_viewer`・`sum_viewer_by_day` などで扱う
 - `channel`・`category`・`published_at` は、メディアを保存したとき `save_analytics_data` で合わせる。メディアを消したとき `delete_analytics_data` が `deleted_at` に消した日時を入れ、行と数は残す
 - 投稿者 `owner` は、作品を消しても投稿者の合計から抜けないように行に持つ
 
@@ -454,6 +454,14 @@
 ##### 1つの作品の読み方
 
 - 1つの作品は `GET /analytics/{media_type}/{ulid}?period=28`・`get_media_analytics`。持ち主の作品だけ返し、ほかの人の作品は `error.forbidden` で断る。閲覧・いいね・コメントの推移と、どこから来たか、区間ごとに通った回数 `retention`、作品の閲覧数・いいねの合計を返す。`retention` は期間の行を `get_ids` → `bulk_get` で読んで足す。売上は返さない
+
+#### AnalyticsViewer
+
+- ログインしている人が、チャンネルの作品を見た日 `viewed_on` を1日1行で持つ。`Analytics`（対象がチャンネルのもの）・ユーザー・日で一意
+- 新しい視聴者とリピーターは `AnalyticsDaily` に足さず、この行から画面を開くたびに数える。`NewViewer`・`ReturningViewer` は数える結果の名前
+- ログインしている人が作品を開くたびに、`increment_media_view` が、その日の行が無いときだけ足す。ある日に見た人は、期間より前に行が無ければ新しい視聴者、あればリピーターにする
+- 自分のチャンネルと、カスタム設定で視聴履歴を止めている人と、ログインしていない人は数えない
+- カードは作品ごとの画面には出さず、メディアを絞っても同じ数
 
 #### Advertise
 
