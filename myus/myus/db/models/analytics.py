@@ -26,7 +26,7 @@ class Analytics(models.Model):
             models.UniqueConstraint(fields=["object_type", "object_id"], name="uq_analytics_object_type_object_id"),
         ]
         indexes = [
-            models.Index(fields=["owner", "object_type"], name="ix_analytics_owner_object_type"),
+            models.Index(fields=["owner", "object_type"], name="ix_analytics_owner_type"),
             models.Index(fields=["channel"], name="ix_analytics_channel"),
         ]
 
@@ -51,7 +51,7 @@ class AnalyticsDaily(models.Model):
             models.UniqueConstraint(fields=["analytics", "metric", "source", "position", "counted_on"], name="uq_analytics_daily_analytics_metric_source_position_counted_on"),
         ]
         indexes = [
-            models.Index(fields=["analytics", "counted_on"], name="ix_analytics_daily_analytics_counted"),
+            models.Index(fields=["analytics", "counted_on"], name="ix_analytics_daily_counted"),
         ]
 
 
