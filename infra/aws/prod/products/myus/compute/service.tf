@@ -46,6 +46,8 @@ resource "aws_ecs_service" "app" {
   desired_count   = each.value.desired_count
   launch_type     = "FARGATE"
 
+  enable_execute_command = each.key == "backend"
+
   network_configuration {
     subnets          = values(local.vpc.app_subnet_ids)
     security_groups  = [local.security_group_ids.task]
