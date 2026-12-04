@@ -257,7 +257,7 @@ def signup_user(input: SignupDTO) -> Result[None, FatalError]:
             bar_color=BarColor.DEFAULT,
             player_color=PlayerColor.DEFAULT,
             is_ad_shown=False,
-            is_history_paused=False,
+            is_history_saved=True,
             ai=None,
         ),
         notification=UserNotificationData(

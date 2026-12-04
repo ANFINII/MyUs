@@ -64,7 +64,7 @@ class UserCustomIn(BaseModel):
     bar_color: BarColor
     player_color: PlayerColor
     is_ad_shown: bool
-    is_history_paused: bool
+    is_history_saved: bool
 
 
 class UserCustomAiIn(BaseModel):
@@ -77,7 +77,7 @@ class UserCustomOut(BaseModel):
     bar_color: BarColor
     player_color: PlayerColor
     is_ad_shown: bool
-    is_history_paused: bool
+    is_history_saved: bool
     ai_provider: AiProvider | None
     ai_key_suffix: str
 

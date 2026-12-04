@@ -33,7 +33,7 @@ class UserCustomDTO:
     bar_color: BarColor
     player_color: PlayerColor
     is_ad_shown: bool
-    is_history_paused: bool
+    is_history_saved: bool
 
 
 @dataclass(frozen=True, slots=True)

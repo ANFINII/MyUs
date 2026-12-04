@@ -43,7 +43,7 @@ export default function SettingCustom(props: Props): React.JSX.Element {
         </TableRow>
         <TableRow isIndent label={t('setting.custom.historyRecord')}>
           <HStack gap="6">
-            <Toggle isActive={!userCustom.isHistoryPaused} disable />
+            <Toggle isActive={userCustom.isHistorySaved} disable />
             <span>{t('setting.custom.historyRecordDescription')}</span>
           </HStack>
         </TableRow>
