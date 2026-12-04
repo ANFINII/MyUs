@@ -29,3 +29,7 @@ export const getWatchLater = async (): Promise<ApiOut<VideoOut[]>> => {
 export const getWatchHistory = async (): Promise<ApiOut<HomeOut>> => {
   return await apiOut(apiClient('json').get(apiWatchHistory))
 }
+
+export const deleteWatchHistory = async (): Promise<ApiOut<void>> => {
+  return await apiOut(apiClient('json').delete(apiWatchHistory))
+}
