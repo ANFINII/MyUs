@@ -776,7 +776,7 @@
       "advertise": "Site-wide ads",
       "advertiseDescription": "When on, site-wide ads are shown",
       "historyRecord": "Record watch history",
-      "historyRecordDescription": "When on, what you watch is saved to your watch history",
+      "historyRecordDescription": "When on, the works you view are saved to your watch history",
       "barColor": "Progress bar color",
       "playerColor": "Player color",
       "barColors": {

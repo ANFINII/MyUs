@@ -765,7 +765,7 @@
       "advertise": "全体広告",
       "advertiseDescription": "オンにすると、全体広告が流れます",
       "historyRecord": "視聴履歴を記録",
-      "historyRecordDescription": "オンにすると、見たものが視聴履歴に残ります",
+      "historyRecordDescription": "オンにすると、閲覧した作品が視聴履歴に残ります",
       "barColor": "再生バーの色",
       "playerColor": "プレイヤーの色",
       "barColors": {
