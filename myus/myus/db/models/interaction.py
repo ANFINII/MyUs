@@ -6,6 +6,21 @@ from myus.utils.enum.like import LikeObjectType
 from .user import User
 
 
+class Like(models.Model):
+    """Like"""
+    id          = models.BigAutoField(primary_key=True)
+    user        = models.ForeignKey(User, on_delete=models.CASCADE, related_name="likes")
+    object_type = models.CharField(max_length=7, choices=LIKE_OBJECT_TYPE_CHOICES)
+    object_id   = models.PositiveBigIntegerField()
+    created_at  = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "like"
+        verbose_name_plural = "05 Like"
+        constraints = [models.UniqueConstraint(fields=["object_type", "object_id", "user"], name="uq_like_object_type_object_id_user_id")]
+        indexes = [models.Index(fields=["user", "-created_at"], name="ix_like_user_created")]
+
+
 class Comment(models.Model):
     """Comment"""
     id         = models.BigAutoField(primary_key=True)
@@ -38,21 +53,6 @@ class Comment(models.Model):
             models.Index(fields=["parent"], name="ix_comment_parent"),
             models.Index(fields=["type_no", "object_id"], name="ix_comment_type_object"),
         ]
-
-
-class Like(models.Model):
-    """Like"""
-    id          = models.BigAutoField(primary_key=True)
-    user        = models.ForeignKey(User, on_delete=models.CASCADE, related_name="likes")
-    object_type = models.CharField(max_length=7, choices=LIKE_OBJECT_TYPE_CHOICES)
-    object_id   = models.PositiveBigIntegerField()
-    created_at  = models.DateTimeField(auto_now_add=True)
-
-    class Meta:
-        db_table = "like"
-        verbose_name_plural = "05 Like"
-        constraints = [models.UniqueConstraint(fields=["object_type", "object_id", "user"], name="uq_like_object_type_object_id_user_id")]
-        indexes = [models.Index(fields=["user", "-created_at"], name="ix_like_user_created")]
 
 
 class MessageManager(models.Manager):
