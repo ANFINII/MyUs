@@ -7,16 +7,17 @@ import style from '../Analytics.module.scss'
 
 interface Props {
   params: AnalyticsIn
+  ulid?: string
 }
 
 export default function AnalyticsAi(props: Props): React.JSX.Element {
-  const { params } = props
+  const { params, ulid } = props
 
   const { t } = useTranslation()
   const { user } = useUser()
   const { isAsking, aiAnalytics, handleAiAnalytics } = useAi()
 
-  const handleAsk = async () => await handleAiAnalytics(params)
+  const handleAsk = async () => await handleAiAnalytics(params, ulid)
 
   return (
     <section className={style.section}>

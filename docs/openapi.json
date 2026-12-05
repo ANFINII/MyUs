@@ -3764,6 +3764,90 @@
         }
       }
     },
+    "/api/analytics/{media_type}/{ulid}/ai": {
+      "post": {
+        "operationId": "myus_adapter_inbound_analytics_router_create_media_ai",
+        "summary": "Create Media Ai",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "media_type",
+            "schema": {
+              "enum": [
+                "Video",
+                "Audio",
+                "Blog",
+                "Comic",
+                "Picture",
+                "Chat"
+              ],
+              "title": "MediaType",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "ulid",
+            "schema": {
+              "title": "Ulid",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "period",
+            "schema": {
+              "enum": [
+                7,
+                28,
+                90,
+                365
+              ],
+              "title": "AnalyticsPeriod",
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsAiOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Analytics"
+        ]
+      }
+    },
     "/api/setting/profile": {
       "get": {
         "operationId": "myus_adapter_inbound_setting_router_get",
