@@ -4,6 +4,7 @@ from typing import assert_never
 from myus.domain.payment.plan import get_plan
 from myus.domain.product.data import PriceData, ProductData, ProductItemData
 from myus.domain.product.interface import ProductInterface
+from myus.domain.product.validation import validate_membership_open
 from myus.domain.payment.provider.data import CancelFailedData, CancelResult, CancelSuccessData, CheckoutData, CheckoutFailedData, CheckoutResult, CustomerData, MarketplaceData, PriceCreateFailedData, RedirectUrlsData
 from myus.domain.payment.subscription.data import SubscriptionData
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption
@@ -102,6 +103,12 @@ def save_membership(user_id: int, channel_ulid: str, price: int) -> Result[None,
         return Result.err(product_ret.err_value)
 
     product = product_ret.ok_value
+    if product is None or product.status != ProductStatus.ON_SALE:
+        open_ret = validate_membership_open(channel.subscriber_count)
+        if open_ret.is_err:
+            log.info("subscriber required", channel_ulid=channel_ulid, subscriber_count=channel.subscriber_count)
+            return Result.err(open_ret.err_value)
+
     data = ProductData(
         id=product.id if product is not None else 0,
         ulid=product.ulid if product is not None else "",
