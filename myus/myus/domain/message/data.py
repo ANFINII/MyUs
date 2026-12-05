@@ -3,11 +3,17 @@ from datetime import datetime
 
 
 @dataclass(frozen=True, slots=True)
-class MessagePollOptionData:
+class MessageData:
     id: int
     ulid: str
+    author_id: int
+    chat_id: int
+    parent_id: int | None
     text: str
-    sequence: int
+    reply_count: int
+    created_at: datetime
+    updated_at: datetime
+    poll: MessagePollData | None
 
 
 @dataclass(frozen=True, slots=True)
@@ -21,14 +27,8 @@ class MessagePollData:
 
 
 @dataclass(frozen=True, slots=True)
-class MessageData:
+class MessagePollOptionData:
     id: int
     ulid: str
-    author_id: int
-    chat_id: int
-    parent_id: int | None
     text: str
-    reply_count: int
-    created_at: datetime
-    updated_at: datetime
-    poll: MessagePollData | None
+    sequence: int

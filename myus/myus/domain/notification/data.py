@@ -4,6 +4,19 @@ from ..payment.data import MoneyData
 
 
 @dataclass(frozen=True, slots=True)
+class NotificationData:
+    id: int
+    ulid: str
+    sender_id: int
+    receiver_id: int
+    object_type: str
+    object_id: int
+    type_no: int
+    type_name: str
+    content: NotificationContentData | None
+
+
+@dataclass(frozen=True, slots=True)
 class NotificationContentData:
     id: int
     ulid: str
@@ -15,16 +28,3 @@ class NotificationContentData:
     text: str
     view_count: int
     price: MoneyData | None
-
-
-@dataclass(frozen=True, slots=True)
-class NotificationData:
-    id: int
-    ulid: str
-    sender_id: int
-    receiver_id: int
-    object_type: str
-    object_id: int
-    type_no: int
-    type_name: str
-    content: NotificationContentData | None

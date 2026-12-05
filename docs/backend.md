@@ -236,6 +236,7 @@
 - `@dataclass(frozen=True, slots=True)` にし、名前は `Data` で終える。入力や結果の型も同じ: `SellerOnboardData`・`CheckoutCreatedData`。Data を付けないのは `db/models/` の Django のモデルだけ
 - フィールドに初期値を付けない
 - フィールドの並びは [order.md](order.md) の「型の項目」
+- 1 つのファイルに複数の Data があるときは、ルートの Data を一番上に置き、子の Data をフィールドの出てくる順に続ける: `ProductData` → `ProductItemData` → `PriceData` → `PriceExternalData`。あとで定義する型を参照してよい
 - メソッドを持たない
 - 作るときに確かめない。`__post_init__`・ファクトリ・`PositiveMoney` のような型は使わない
 

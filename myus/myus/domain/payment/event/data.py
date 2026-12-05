@@ -6,6 +6,21 @@ from ..data import MoneyData
 
 
 @dataclass(frozen=True, slots=True)
+class PaymentEventData:
+    id: int
+    event_type: WebhookEventType
+    event_id: str
+    external_id: str
+    provider: PaymentProvider
+    payload: str
+    last_error: str
+    attempts: int
+    occurred_at: datetime
+    processed_at: datetime
+    content: PaymentEventContent
+
+
+@dataclass(frozen=True, slots=True)
 class ProviderSubscriptionData:
     external_id: str
     customer_id: str
@@ -80,18 +95,3 @@ class PayoutContentData:
 
 
 type PaymentEventContent = ProviderSubscriptionData | PaymentPaidContentData | PaymentFailedContentData | RefundContentData | PayoutContentData | PurchasePaidContentData | AdvertisePaidContentData
-
-
-@dataclass(frozen=True, slots=True)
-class PaymentEventData:
-    id: int
-    event_type: WebhookEventType
-    event_id: str
-    external_id: str
-    provider: PaymentProvider
-    payload: str
-    last_error: str
-    attempts: int
-    occurred_at: datetime
-    processed_at: datetime
-    content: PaymentEventContent
