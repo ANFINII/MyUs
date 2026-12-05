@@ -12,6 +12,7 @@ import LineChart from 'components/parts/LineChart'
 import Link from 'components/parts/Link'
 import Tabs from 'components/parts/Tabs'
 import PlanHint from 'components/widgets/PlanHint'
+import AnalyticsAi from '../Ai'
 import style from '../Analytics.module.scss'
 
 const COMPARE_DAYS = [1, 7, 28]
@@ -82,6 +83,8 @@ export default function ManageAnalyticsCompare(props: Props): React.JSX.Element 
         <div className={style.filter}>
           <Tabs items={metricItems} selected={params.metric} type="pill" onSelect={handleMetric} />
         </div>
+
+        <AnalyticsAi key={params.metric} target={{ type: 'compare', params }} />
 
         <section className={style.section}>
           <h2 className={style.section_title}>{title}</h2>

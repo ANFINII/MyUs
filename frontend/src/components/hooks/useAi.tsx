@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
-import { postAnalyticsAi, postAnalyticsMediaAi } from 'api/internal/analytics'
+import { postAnalyticsAi, postAnalyticsCompareAi, postAnalyticsMediaAi } from 'api/internal/analytics'
 import { postMessageAi } from 'api/internal/media/interaction/message'
 import { deleteSettingCustomAi, putSettingCustomAi } from 'api/internal/user/setting'
-import { AnalyticsIn } from 'api/schema/analytics'
+import { AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { MessageAiOut } from 'api/schema/media/interaction/message'
 import { UserCustomOut } from 'api/schema/user/setting'
 import { AiProvider, FetchError } from 'utils/constants/enum'
@@ -14,6 +14,8 @@ import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 
 const AI_KEY_SUFFIX_LENGTH = 4
+
+export type AiAnalyticsTarget = { type: 'all'; params: AnalyticsIn } | { type: 'media'; params: AnalyticsIn; ulid: string } | { type: 'compare'; params: AnalyticsCompareIn }
 
 interface Props {
   userCustom?: UserCustomOut
@@ -31,7 +33,18 @@ interface OutProps {
   handleAiConnect: () => Promise<void>
   handleAiDisconnect: () => Promise<void>
   handleAiAsk: (chatUlid: string, question: string) => Promise<MessageAiOut | undefined>
-  handleAiAnalytics: (params: AnalyticsIn, ulid?: string) => Promise<void>
+  handleAiAnalytics: (target: AiAnalyticsTarget) => Promise<void>
+}
+
+const postAiAnalytics = async (target: AiAnalyticsTarget) => {
+  switch (target.type) {
+    case 'all':
+      return await postAnalyticsAi(target.params)
+    case 'media':
+      return await postAnalyticsMediaAi(target.params.mediaType ?? '', target.ulid, target.params.period)
+    case 'compare':
+      return await postAnalyticsCompareAi(target.params)
+  }
 }
 
 export function useAi(props: Props = {}): OutProps {
@@ -82,9 +95,9 @@ export function useAi(props: Props = {}): OutProps {
     return ret.value
   }
 
-  const handleAiAnalytics = async (params: AnalyticsIn, ulid?: string) => {
+  const handleAiAnalytics = async (target: AiAnalyticsTarget) => {
     setIsAsking(true)
-    const ret = ulid && params.mediaType ? await postAnalyticsMediaAi(params.mediaType, ulid, params.period) : await postAnalyticsAi(params)
+    const ret = await postAiAnalytics(target)
     setIsAsking(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     setAiAnalytics(ret.value.text)

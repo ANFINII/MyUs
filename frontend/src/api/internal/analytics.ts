@@ -1,7 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { AnalyticsAiOut, AnalyticsImpressionIn, AnalyticsIn, AnalyticsWatchIn, AnalyticsOut, AnalyticsCompareIn, AnalyticsCompareOut, AnalyticsMediaOut } from 'api/schema/analytics'
-import { apiAnalytics, apiAnalyticsAi, apiAnalyticsCompare, apiAnalyticsImpression, apiAnalyticsMedia, apiAnalyticsMediaAi, apiAnalyticsWatch } from 'api/uri'
+import { apiAnalytics, apiAnalyticsAi, apiAnalyticsCompare, apiAnalyticsCompareAi, apiAnalyticsImpression, apiAnalyticsMedia, apiAnalyticsMediaAi, apiAnalyticsWatch } from 'api/uri'
 import { AnalyticsPeriod } from 'utils/constants/enum'
 import { camelSnake } from 'utils/functions/convert'
 
@@ -23,6 +23,10 @@ export const postAnalyticsWatch = async (request: AnalyticsWatchIn): Promise<Api
 
 export const postAnalyticsImpression = async (request: AnalyticsImpressionIn): Promise<ApiOut<void>> => {
   return await apiOut(apiClient('json').post(apiAnalyticsImpression, camelSnake(request)))
+}
+
+export const postAnalyticsCompareAi = async (request: AnalyticsCompareIn): Promise<ApiOut<AnalyticsAiOut>> => {
+  return await apiOut(apiClient('json').post(apiAnalyticsCompareAi, camelSnake(request)))
 }
 
 export const postAnalyticsMediaAi = async (mediaType: string, ulid: string, period: AnalyticsPeriod): Promise<ApiOut<AnalyticsAiOut>> => {
