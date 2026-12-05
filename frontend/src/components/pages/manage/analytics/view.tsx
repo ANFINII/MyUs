@@ -1,4 +1,4 @@
-import { ChangeEvent } from 'react'
+import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AnalyticsIn, AnalyticsOut, AnalyticsWorkOut } from 'api/schema/analytics'
 import { AnalyticsPeriod, MediaType } from 'utils/constants/enum'
@@ -7,6 +7,7 @@ import { WATCH_MEDIA_TYPES } from 'utils/functions/common'
 import { useAnalytics } from 'components/hooks/useAnalytics'
 import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
+import Button from 'components/parts/Button'
 import DataTable, { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
 import Link from 'components/parts/Link'
@@ -15,6 +16,7 @@ import Tabs from 'components/parts/Tabs'
 import PlanHint from 'components/widgets/PlanHint'
 import AnalyticsAi from './Ai'
 import style from './Analytics.module.scss'
+import AnalyticsBlock from './Block'
 import AnalyticsFunnel from './Funnel'
 import AnalyticsHighlight from './Highlight'
 import AnalyticsLayer from './Layer'
@@ -27,6 +29,8 @@ import AnalyticsSummary from './Summary'
 import AnalyticsViewer from './Viewer'
 import AnalyticsWeekday from './Weekday'
 
+type BlockKey = 'highlight' | 'ai' | 'summary' | 'sources' | 'viewer' | 'layer' | 'funnel' | 'sourceTrend' | 'subscriber' | 'post' | 'weekday' | 'works' | 'sales'
+
 interface Props {
   params: AnalyticsIn
   isPlan: boolean
@@ -38,7 +42,27 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t } = useTranslation()
+  const [hiddens, setHiddens] = useState<BlockKey[]>([])
   const { periodItems, formatCount, reachCards, countCards, watchCards, viewerCards, gainedLostCards, userpageCard, earningCard } = useAnalytics()
+
+  const blockLabels: Record<BlockKey, string> = {
+    highlight: t('manage.analytics.highlight'),
+    ai: t('manage.analytics.ai'),
+    summary: t('manage.analytics.blockSummary'),
+    sources: t('manage.analytics.sources'),
+    viewer: t('manage.analytics.viewer'),
+    layer: t('manage.analytics.layer'),
+    funnel: t('manage.analytics.funnel'),
+    sourceTrend: t('manage.analytics.sourceTrend'),
+    subscriber: t('manage.analytics.subscriber'),
+    post: t('manage.analytics.post'),
+    weekday: t('manage.analytics.weekday'),
+    works: t('manage.analytics.works'),
+    sales: t('manage.analytics.sales'),
+  }
+  const isShown = (key: BlockKey) => !hiddens.includes(key)
+  const handleHide = (key: BlockKey) => () => setHiddens([...hiddens, key])
+  const handleShow = (key: BlockKey) => () => setHiddens(hiddens.filter((hidden) => hidden !== key))
 
   const handlePeriod = (period: AnalyticsPeriod) => router.push({ pathname: router.pathname, query: { ...router.query, period } })
   const handleMediaType = (e: ChangeEvent<HTMLSelectElement>) => {
@@ -98,40 +122,105 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
           <Tabs items={periodItems} selected={params.period} type="pill" onSelect={handlePeriod} />
         </div>
 
-        <AnalyticsHighlight series={data.series} sources={data.sources} works={data.works} />
+        {isShown('highlight') && (
+          <AnalyticsBlock onHide={handleHide('highlight')}>
+            <AnalyticsHighlight series={data.series} sources={data.sources} works={data.works} />
+          </AnalyticsBlock>
+        )}
 
-        <AnalyticsAi key={`${params.period}-${params.mediaType}`} target={{ type: 'all', params }} />
+        {isShown('ai') && (
+          <AnalyticsBlock onHide={handleHide('ai')}>
+            <AnalyticsAi key={`${params.period}-${params.mediaType}`} target={{ type: 'all', params }} />
+          </AnalyticsBlock>
+        )}
 
-        <AnalyticsSummary cards={cards} countedFrom={data.countedFrom} />
+        {isShown('summary') && (
+          <AnalyticsBlock onHide={handleHide('summary')}>
+            <AnalyticsSummary cards={cards} countedFrom={data.countedFrom} />
+          </AnalyticsBlock>
+        )}
 
-        <div className={style.columns}>
-          <AnalyticsSources sources={data.sources} />
-          <AnalyticsViewer series={data.series} period={params.period} countedFrom={data.countedFrom} />
-        </div>
-
-        <AnalyticsLayer layer={data.viewerLayer} previousLayer={data.previousViewerLayer} />
-
-        <AnalyticsFunnel series={data.series} />
-
-        <AnalyticsSourceTrend sources={data.sources} countedFrom={data.countedFrom} />
-
-        <AnalyticsSubscriber series={data.series} period={params.period} countedFrom={data.countedFrom} />
-
-        {data.posts.length > 0 && <AnalyticsPost series={data.series} posts={data.posts} countedFrom={data.countedFrom} />}
-
-        <AnalyticsWeekday series={data.series} countedFrom={data.countedFrom} />
-
-        <section className={style.section}>
-          <div className={style.section_head}>
-            <h2 className={style.section_title}>{t('manage.analytics.works')}</h2>
-            <Link href="/manage/analytics/compare" className={style.title_link}>
-              {t('manage.analytics.compareLink')}
-            </Link>
+        {(isShown('sources') || isShown('viewer')) && (
+          <div className={style.columns}>
+            {isShown('sources') && (
+              <AnalyticsBlock onHide={handleHide('sources')}>
+                <AnalyticsSources sources={data.sources} />
+              </AnalyticsBlock>
+            )}
+            {isShown('viewer') && (
+              <AnalyticsBlock onHide={handleHide('viewer')}>
+                <AnalyticsViewer series={data.series} period={params.period} countedFrom={data.countedFrom} />
+              </AnalyticsBlock>
+            )}
           </div>
-          <DataTable datas={works} columns={columns} rowKey={(w) => `${w.mediaType}-${w.ulid}`} />
-        </section>
+        )}
 
-        {data.sales.length > 0 && <AnalyticsSale sales={data.sales} period={params.period} />}
+        {isShown('layer') && (
+          <AnalyticsBlock onHide={handleHide('layer')}>
+            <AnalyticsLayer layer={data.viewerLayer} previousLayer={data.previousViewerLayer} />
+          </AnalyticsBlock>
+        )}
+
+        {isShown('funnel') && (
+          <AnalyticsBlock onHide={handleHide('funnel')}>
+            <AnalyticsFunnel series={data.series} />
+          </AnalyticsBlock>
+        )}
+
+        {isShown('sourceTrend') && (
+          <AnalyticsBlock onHide={handleHide('sourceTrend')}>
+            <AnalyticsSourceTrend sources={data.sources} countedFrom={data.countedFrom} />
+          </AnalyticsBlock>
+        )}
+
+        {isShown('subscriber') && (
+          <AnalyticsBlock onHide={handleHide('subscriber')}>
+            <AnalyticsSubscriber series={data.series} period={params.period} countedFrom={data.countedFrom} />
+          </AnalyticsBlock>
+        )}
+
+        {isShown('post') && data.posts.length > 0 && (
+          <AnalyticsBlock onHide={handleHide('post')}>
+            <AnalyticsPost series={data.series} posts={data.posts} countedFrom={data.countedFrom} />
+          </AnalyticsBlock>
+        )}
+
+        {isShown('weekday') && (
+          <AnalyticsBlock onHide={handleHide('weekday')}>
+            <AnalyticsWeekday series={data.series} countedFrom={data.countedFrom} />
+          </AnalyticsBlock>
+        )}
+
+        {isShown('works') && (
+          <AnalyticsBlock onHide={handleHide('works')}>
+            <section className={style.section}>
+              <div className={style.section_head}>
+                <h2 className={style.section_title}>{t('manage.analytics.works')}</h2>
+                <Link href="/manage/analytics/compare" className={style.title_link}>
+                  {t('manage.analytics.compareLink')}
+                </Link>
+              </div>
+              <DataTable datas={works} columns={columns} rowKey={(w) => `${w.mediaType}-${w.ulid}`} />
+            </section>
+          </AnalyticsBlock>
+        )}
+
+        {isShown('sales') && data.sales.length > 0 && (
+          <AnalyticsBlock onHide={handleHide('sales')}>
+            <AnalyticsSale sales={data.sales} period={params.period} />
+          </AnalyticsBlock>
+        )}
+
+        {hiddens.length > 0 && (
+          <section className={style.section}>
+            <h2 className={style.section_title}>{t('manage.analytics.hidden')}</h2>
+            <div className={style.hidden_list}>
+              {hiddens.map((key) => (
+                <Button key={key} name={t('manage.analytics.show', { name: blockLabels[key] })} size="s" onClick={handleShow(key)} />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </Main>
   )

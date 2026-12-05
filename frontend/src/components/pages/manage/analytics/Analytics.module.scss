@@ -330,6 +330,43 @@
     list-style: disc;
   }
 
+  .block {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    > section {
+      flex: 1;
+    }
+
+    &:not(:has(section)) .block_hide {
+      display: none;
+    }
+  }
+
+  .block_hide {
+    position: absolute;
+    top: 4px;
+    right: 12px;
+    padding: 2px 8px;
+    font-size: 12px;
+    color: rgb(100, 100, 100);
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+
+    &:hover {
+      background: rgb(240, 240, 240);
+    }
+  }
+
+  .hidden_list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
   .ai_hint {
     font-size: 14px;
   }
