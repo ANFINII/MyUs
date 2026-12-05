@@ -39,6 +39,12 @@ class AnalyticsSource(str, Enum):
     DIRECT = "Direct"
 
 
+class AnalyticsCompareMetric(str, Enum):
+    VIEW = "View"
+    LIKE = "Like"
+    WATCH = "Watch"
+
+
 class AnalyticsPeriod(int, Enum):
     WEEK = 7
     MONTH = 28

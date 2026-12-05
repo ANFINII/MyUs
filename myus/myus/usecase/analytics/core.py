@@ -8,11 +8,12 @@ from myus.domain.payment.plan import get_plan
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result
-from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsPeriod, AnalyticsSource
+from myus.utils.enum.analytics import AnalyticsCompareMetric, AnalyticsObjectType, AnalyticsMetric, AnalyticsPeriod, AnalyticsSource
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.payment import LedgerEntryType
 from myus.utils.functions.common import create_url
+from myus.utils.functions.map import analytics_compare_metrics
 from myus.utils.functions.transaction import atomic_result
 from .convert import media_analytics_data, save_analytics_ids_data, save_watch_data, save_watch_history_data
 from .dto import AnalyticsSeriesDTO, AnalyticsSourceDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsPostDTO, AnalyticsCompareWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
@@ -201,7 +202,7 @@ def convert_analytics_dailys(totals: list[AnalyticsDayTotalData], metric: Analyt
 
 
 @Result.shield_exception()
-def get_analytics_compare(user_id: int) -> Result[list[AnalyticsCompareWorkDTO], AccessError]:
+def get_analytics_compare(user_id: int, metric: AnalyticsCompareMetric) -> Result[list[AnalyticsCompareWorkDTO], AccessError]:
     plan_ret = check_analytics_plan_data(user_id)
     if plan_ret.is_err:
         return Result.err(plan_ret.err_value)
@@ -236,7 +237,7 @@ def get_analytics_compare(user_id: int) -> Result[list[AnalyticsCompareWorkDTO],
 
         published_on = localdate(obj.published_at)
         counted_to = min(published_on + timedelta(days=ANALYTICS_COMPARE_DAYS), today)
-        filter = DailyFilterOption(owner_id=user_id, object_id=obj.object_id, object_types=[obj.object_type], metrics=[AnalyticsMetric.VIEW], counted_from=published_on, counted_to=counted_to)
+        filter = DailyFilterOption(owner_id=user_id, object_id=obj.object_id, object_types=[obj.object_type], metrics=analytics_compare_metrics(metric), counted_from=published_on, counted_to=counted_to)
         daily_ids_ret = repo.get_daily_ids(filter, DailySortOption(), PageOption())
         if daily_ids_ret.is_err:
             return Result.err(daily_ids_ret.err_value)
@@ -248,7 +249,7 @@ def get_analytics_compare(user_id: int) -> Result[list[AnalyticsCompareWorkDTO],
 
         counts = [0] * ((counted_to - published_on).days + 1)
         for daily in dailys_ret.ok_value:
-            counts[(daily.counted_on - published_on).days] += daily.count
+            counts[(daily.counted_on - published_on).days] += -daily.count if daily.metric == AnalyticsMetric.UNLIKE else daily.count
 
         works.append(AnalyticsCompareWorkDTO(media_type=media_type, ulid=media.ulid, title=media.title, image=create_url(media_image(media)), published_at=obj.published_at, counts=counts))
 

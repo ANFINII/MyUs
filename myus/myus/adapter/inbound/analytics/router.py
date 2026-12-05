@@ -7,7 +7,7 @@ from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from myus.utils.enum.analytics import AnalyticsPeriod
 from myus.utils.enum.error import ErrorType
 from myus.utils.enum.media import MediaType
-from .schema import AnalyticsImpressionIn, AnalyticsIn, AnalyticsWatchIn, AnalyticsSeriesOut, AnalyticsSourceOut, AnalyticsEarningOut, AnalyticsWorkOut, AnalyticsOut, AnalyticsPostOut, AnalyticsCompareWorkOut, AnalyticsCompareOut, AnalyticsMediaOut
+from .schema import AnalyticsImpressionIn, AnalyticsIn, AnalyticsWatchIn, AnalyticsSeriesOut, AnalyticsSourceOut, AnalyticsEarningOut, AnalyticsWorkOut, AnalyticsOut, AnalyticsPostOut, AnalyticsCompareIn, AnalyticsCompareWorkOut, AnalyticsCompareOut, AnalyticsMediaOut
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut
 
@@ -59,8 +59,8 @@ class AnalyticsAPI:
 
     @staticmethod
     @router.get("/compare", response={200: AnalyticsCompareOut, 400: ErrorOut, 500: ErrorOut})
-    def get_compare(request: HttpRequest):
-        log.info("request")
+    def get_compare(request: HttpRequest, input: Query[AnalyticsCompareIn]):
+        log.info("request", input=input)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -70,7 +70,7 @@ class AnalyticsAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        ret = get_analytics_compare(user_id)
+        ret = get_analytics_compare(user_id, input.metric)
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:

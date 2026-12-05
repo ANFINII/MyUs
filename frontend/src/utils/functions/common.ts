@@ -1,9 +1,9 @@
 import { ParsedUrlQuery } from 'querystring'
-import { AnalyticsIn } from 'api/schema/analytics'
+import { AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { ChannelOut } from 'api/schema/channel'
 import { HomeOut } from 'api/schema/media'
 import { WatchHistoryIn } from 'api/schema/watchHistory'
-import { AnalyticsPeriod, MediaSort, MediaType } from 'utils/constants/enum'
+import { AnalyticsCompareMetric, AnalyticsPeriod, MediaSort, MediaType } from 'utils/constants/enum'
 
 export const PAGE_SIZE = 50
 export const MEDIA_TITLE_MAX = 100
@@ -43,6 +43,11 @@ export const analyticsParams = (query: ParsedUrlQuery): AnalyticsIn => {
   const period = Object.values(AnalyticsPeriod).find((value) => value === query.period) ?? AnalyticsPeriod.Month
   const mediaType = Object.values(MediaType).find((value) => value === query.mediaType)
   return { period, mediaType }
+}
+
+export const analyticsCompareParams = (query: ParsedUrlQuery): AnalyticsCompareIn => {
+  const metric = Object.values(AnalyticsCompareMetric).find((value) => value === query.metric) ?? AnalyticsCompareMetric.View
+  return { metric }
 }
 
 export const sumEvery = (values: number[], size: number): number[] => {

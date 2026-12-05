@@ -2,7 +2,7 @@ from datetime import date, datetime
 from typing import Annotated
 from pydantic import BaseModel, Field
 from myus.domain.analytics.interface import IMPRESSION_ITEMS_MAX, RETENTION_POSITIONS
-from myus.utils.enum.analytics import AnalyticsMetric, AnalyticsSource, AnalyticsPeriod
+from myus.utils.enum.analytics import AnalyticsCompareMetric, AnalyticsMetric, AnalyticsSource, AnalyticsPeriod
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.media import MediaType
 
@@ -54,6 +54,10 @@ class AnalyticsWorkOut(BaseModel):
     image: str
     period_view_count: int
     view_count: int
+
+
+class AnalyticsCompareIn(BaseModel):
+    metric: AnalyticsCompareMetric
 
 
 class AnalyticsPostOut(BaseModel):

@@ -68,7 +68,7 @@ import { postMediaView } from 'api/internal/media/common'
 import { postUserpageView } from 'api/internal/user'
 import { MediaType } from 'utils/constants/enum'
 import { AD_PRICE_PARAMS } from 'utils/functions/advertise'
-import { analyticsParams, capitalize, homeParams, mediaParams, pageParams, searchParams, selectChannelUlid, watchHistoryParams } from 'utils/functions/common'
+import { analyticsCompareParams, analyticsParams, capitalize, homeParams, mediaParams, pageParams, searchParams, selectChannelUlid, watchHistoryParams } from 'utils/functions/common'
 import { hasPlanFeature } from 'utils/functions/user'
 
 export interface PageLoad<TParams> {
@@ -225,10 +225,10 @@ export const manageAnalyticsLoader = async ({ queryClient, search }: PageLoad<ob
   if (!hasPlanFeature(mypage.plan, 'analytics')) return mypage
   return queryClient.query(manageAnalyticsQuery(analyticsParams(search)))
 }
-export const manageAnalyticsCompareLoader = async ({ queryClient }: PageLoad<object>) => {
+export const manageAnalyticsCompareLoader = async ({ queryClient, search }: PageLoad<object>) => {
   const mypage = await queryClient.query(settingMypageQuery())
   if (!hasPlanFeature(mypage.plan, 'analytics')) return mypage
-  return queryClient.query(manageAnalyticsCompareQuery())
+  return queryClient.query(manageAnalyticsCompareQuery(analyticsCompareParams(search)))
 }
 export const manageAnalyticsMediaLoader = async ({ queryClient, params, search }: PageLoad<{ type: string; ulid: string }>) => {
   const mypage = await queryClient.query(settingMypageQuery())

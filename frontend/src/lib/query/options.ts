@@ -17,7 +17,7 @@ import { getSeriesListMe, getSeriesMe, getSeriesList, getSeries } from 'api/inte
 import { getSettingCustom, getSettingMypage, getSettingNotification, getSettingProfile } from 'api/internal/setting'
 import { getFollowees, getFollowers, getUserMe, getUserpage, getUserpageAdvertises, getUserpageMedia } from 'api/internal/user'
 import { AdvertisePriceIn } from 'api/schema/advertise'
-import { AnalyticsIn } from 'api/schema/analytics'
+import { AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { SearchIn } from 'api/schema/common'
 import { WatchHistoryIn } from 'api/schema/watchHistory'
 import { AnalyticsPeriod } from 'utils/constants/enum'
@@ -114,6 +114,7 @@ export const manageAdvertiseQuery = (ulid: string) =>
   queryOptions({ queryKey: queryKeys.manageAdvertise(ulid), queryFn: () => toQuery(getAdvertise(ulid)), refetchOnMount: false })
 export const manageAnalyticsQuery = (params: AnalyticsIn) =>
   queryOptions({ queryKey: queryKeys.manageAnalytics(params), queryFn: () => toQuery(getAnalytics(params)), refetchOnMount: false })
-export const manageAnalyticsCompareQuery = () => queryOptions({ queryKey: queryKeys.manageAnalyticsCompare, queryFn: () => toQuery(getAnalyticsCompare()), refetchOnMount: false })
+export const manageAnalyticsCompareQuery = (params: AnalyticsCompareIn) =>
+  queryOptions({ queryKey: queryKeys.manageAnalyticsCompare(params), queryFn: () => toQuery(getAnalyticsCompare(params)), refetchOnMount: false })
 export const manageAnalyticsMediaQuery = (mediaType: string, ulid: string, period: AnalyticsPeriod) =>
   queryOptions({ queryKey: queryKeys.manageAnalyticsMedia(mediaType, ulid, period), queryFn: () => toQuery(getAnalyticsMedia(mediaType, ulid, period)), refetchOnMount: false })

@@ -1,4 +1,4 @@
-import { AnalyticsMetric, AnalyticsPeriod, AnalyticsSource, Currency, MediaType } from 'utils/constants/enum'
+import { AnalyticsCompareMetric, AnalyticsMetric, AnalyticsPeriod, AnalyticsSource, Currency, MediaType } from 'utils/constants/enum'
 
 export interface AnalyticsIn {
   period: AnalyticsPeriod
@@ -47,6 +47,10 @@ export interface AnalyticsWorkOut {
   image: string
   periodViewCount: number
   viewCount: number
+}
+
+export interface AnalyticsCompareIn {
+  metric: AnalyticsCompareMetric
 }
 
 export interface AnalyticsPostOut {

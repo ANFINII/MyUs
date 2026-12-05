@@ -1,5 +1,6 @@
 from typing import assert_never
 from ..enum.ai import AiProvider
+from ..enum.analytics import AnalyticsCompareMetric, AnalyticsMetric
 from ..enum.i18n import Country, Currency, Locale, Region
 from ..enum.media import CommentType, CommentTypeNo, MediaType
 from ..enum.payment import CheckoutError, PlanChangeError, PriceCreateError, ProductItemType, ProductType
@@ -15,6 +16,18 @@ def ai_model(provider: AiProvider) -> str:
             return "claude-opus-5-5"
         case _:
             assert_never(provider)
+
+
+def analytics_compare_metrics(metric: AnalyticsCompareMetric) -> list[AnalyticsMetric]:
+    match metric:
+        case AnalyticsCompareMetric.VIEW:
+            return [AnalyticsMetric.VIEW]
+        case AnalyticsCompareMetric.LIKE:
+            return [AnalyticsMetric.LIKE, AnalyticsMetric.UNLIKE]
+        case AnalyticsCompareMetric.WATCH:
+            return [AnalyticsMetric.WATCH]
+        case _:
+            assert_never(metric)
 
 
 def comment_type_no_map(type_name: CommentType) -> CommentTypeNo:
