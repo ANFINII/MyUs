@@ -615,6 +615,13 @@
       "ctr": "クリック率",
       "newViewer": "新しい視聴者",
       "returningViewer": "リピーター",
+      "layer": "視聴者の層",
+      "layerNote": "期間の中で見に来た日が、1日・2〜3日・4日以上の人の割合です。ログインしている人だけを数えます。",
+      "layerType": {
+        "once": "一度だけ",
+        "occasional": "ときどき",
+        "frequent": "よく"
+      },
       "viewer": "新しい視聴者とリピーター",
       "subscribed": "登録",
       "unsubscribed": "解除",

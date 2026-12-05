@@ -73,11 +73,19 @@ export interface AnalyticsCompareOut {
   works: AnalyticsCompareWorkOut[]
 }
 
+export interface AnalyticsViewerLayerOut {
+  once: number
+  occasional: number
+  frequent: number
+}
+
 export interface AnalyticsOut {
   countedFrom: Date
   countedTo: Date
   userpage: AnalyticsSeriesOut
   series: AnalyticsSeriesOut[]
+  viewerLayer: AnalyticsViewerLayerOut
+  previousViewerLayer: AnalyticsViewerLayerOut
   sources: AnalyticsSourceOut[]
   works: AnalyticsWorkOut[]
   posts: AnalyticsPostOut[]

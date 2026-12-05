@@ -1,7 +1,8 @@
+from collections import Counter
 from django.db.models import Count, F, Min, OuterRef, Q, Subquery, Sum
 from django.db.models.query import QuerySet
 from myus.db.models.analytics import Analytics, AnalyticsDaily, AnalyticsViewer
-from myus.domain.analytics.data import AnalyticsData, AnalyticsDailyData, AnalyticsDayTotalData, AnalyticsObjectTotalData, AnalyticsPositionTotalData, AnalyticsSourceTotalData, AnalyticsSourceDayTotalData, AnalyticsViewerData
+from myus.domain.analytics.data import AnalyticsData, AnalyticsDailyData, AnalyticsDayTotalData, AnalyticsObjectTotalData, AnalyticsPositionTotalData, AnalyticsSourceTotalData, AnalyticsSourceDayTotalData, AnalyticsViewerData, AnalyticsViewerDaysTotalData
 from myus.domain.analytics.interface import AnalyticsInterface, DailyFilterOption, DailySortOption, FilterOption, PageOption, SortOption, ViewerFilterOption, ViewerSortOption
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsSource
@@ -199,3 +200,9 @@ class AnalyticsRepository(AnalyticsInterface):
                 totals.append(AnalyticsDayTotalData(metric=AnalyticsMetric.RETURNING_VIEWER, count=row["returning_count"], counted_on=row["viewed_on"]))
 
         return Result.ok(totals)
+
+    @Result.shield_exception()
+    def count_viewer_by_days(self, filter: ViewerFilterOption) -> Result[list[AnalyticsViewerDaysTotalData], FatalError]:
+        rows = self.viewer_queryset(filter).values("user_id").annotate(days=Count("viewed_on", distinct=True)).values_list("days", flat=True)
+        counts = Counter(rows)
+        return Result.ok([AnalyticsViewerDaysTotalData(days=days, count=count) for days, count in sorted(counts.items())])

@@ -625,6 +625,13 @@
       "ctr": "Click-through rate",
       "newViewer": "New viewers",
       "returningViewer": "Returning viewers",
+      "layer": "Viewer groups",
+      "layerNote": "Shows viewers by the number of days they visited in the period: 1 day, 2 to 3 days, 4 days or more. Only signed-in viewers are counted.",
+      "layerType": {
+        "once": "Once",
+        "occasional": "Occasionally",
+        "frequent": "Often"
+      },
       "viewer": "New and returning viewers",
       "subscribed": "Subscribed",
       "unsubscribed": "Unsubscribed",

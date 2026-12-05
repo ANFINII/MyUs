@@ -265,6 +265,62 @@
     text-align: right;
   }
 
+  .layer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .layer_row {
+    display: grid;
+    align-items: center;
+    gap: 12px;
+    grid-template-columns: 72px minmax(0, 1fr) 72px;
+    font-size: 13px;
+  }
+
+  .layer_bar {
+    display: flex;
+    gap: 2px;
+    height: 28px;
+    border-radius: 6px;
+    background: rgb(240, 240, 240);
+    overflow: hidden;
+  }
+
+  .layer_segment {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    font-weight: bold;
+    color: rgb(255, 255, 255);
+  }
+
+  .layer_swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+  }
+
+  .layer_once {
+    color: rgb(40, 40, 40);
+    background: rgb(190, 215, 245);
+  }
+
+  .layer_occasional {
+    background: rgb(100, 150, 225);
+  }
+
+  .layer_frequent {
+    background: rgb(40, 90, 170);
+  }
+
+  .layer_total {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
   .funnel {
     display: flex;
     flex-direction: column;

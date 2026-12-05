@@ -489,6 +489,12 @@
 - 自分のチャンネルと、カスタム設定で視聴履歴を止めている人と、ログインしていない人は数えない
 - カードは作品ごとの画面には出さず、メディアを絞っても同じ数
 
+##### 視聴者の層
+
+- `GET /analytics` の `viewer_layer`・`previous_viewer_layer` が、ログインしている人を、期間の中で見に来た日の数で3つに分けた人数を返す。1日だけ `once`・2〜3日 `occasional`・4日以上 `frequent`。境目は `ANALYTICS_VIEWER_OCCASIONAL_DAYS`・`ANALYTICS_VIEWER_FREQUENT_DAYS`
+- `AnalyticsViewer` の行から、持ち主のチャンネルの視聴者を、人ごとの見に来た日の数で数える `count_viewer_by_days`。前の期間は、同じ長さのすぐ前の期間
+- 「新しい視聴者」（初めて来た人）とは別の分け方。FE は割合の帯にして、今の期間と前の期間を並べる
+
 ##### 投稿の効果
 
 - `GET /analytics` の `posts` が、期間の中に公開した作品を、公開日の古い順に返す。メディアの種類で絞ったときは、その種類だけ。消えた作品は出さない。多くても `ANALYTICS_POST_LIMIT` 件

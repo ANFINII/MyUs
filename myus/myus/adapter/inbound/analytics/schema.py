@@ -80,11 +80,19 @@ class AnalyticsCompareOut(BaseModel):
     works: list[AnalyticsCompareWorkOut]
 
 
+class AnalyticsViewerLayerOut(BaseModel):
+    once: int
+    occasional: int
+    frequent: int
+
+
 class AnalyticsOut(BaseModel):
     counted_from: date
     counted_to: date
     userpage: AnalyticsSeriesOut
     series: list[AnalyticsSeriesOut]
+    viewer_layer: AnalyticsViewerLayerOut
+    previous_viewer_layer: AnalyticsViewerLayerOut
     sources: list[AnalyticsSourceOut]
     works: list[AnalyticsWorkOut]
     posts: list[AnalyticsPostOut]
