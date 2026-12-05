@@ -7,12 +7,8 @@ from myus.domain.payment.plan import get_plan
 from myus.domain.payment.provider.data import PriceCreateData, PriceCreatedData, PriceCreateFailedData
 from myus.domain.payment.purchase.data import PurchaseData
 from myus.domain.payment.purchase.interface import FilterOption as PurchaseFilterOption, PageOption as PurchasePageOption, SortOption as PurchaseSortOption, PurchaseInterface
-from myus.domain.product.price.data import PriceData
-from myus.domain.product.price.interface import FilterOption as PriceFilterOption, PageOption as PricePageOption, SortOption as PriceSortOption, PriceInterface
-from myus.domain.product.price_external.data import PriceExternalData
-from myus.domain.product.price_external.interface import FilterOption as PriceExternalFilterOption, PageOption as PriceExternalPageOption, SortOption as PriceExternalSortOption, PriceExternalInterface
-from myus.domain.product.product.data import ProductData
-from myus.domain.product.product.interface import FilterOption as ProductFilterOption, PageOption as ProductPageOption, SortOption as ProductSortOption, ProductInterface
+from myus.domain.product.data import PriceData, PriceExternalData, ProductData
+from myus.domain.product.interface import FilterOption as ProductFilterOption, PageOption as ProductPageOption, PriceExternalFilterOption, PriceExternalSortOption, PriceFilterOption, PriceSortOption, SortOption as ProductSortOption, ProductInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result
@@ -115,13 +111,13 @@ def delete_products_data(product_type: ProductType, object_ids: list[int]) -> Re
 
 @Result.shield_exception()
 def get_price_external_id_data(provider: PaymentProvider, product: ProductData, name: str) -> Result[str | PriceCreateFailedData, FatalError]:
-    repo = injector.get(PriceExternalInterface)
-    ids_ret = repo.get_ids(PriceExternalFilterOption(price_id=product.price.id, provider=provider.value), PriceExternalSortOption(), PriceExternalPageOption(limit=1))
+    repo = injector.get(ProductInterface)
+    ids_ret = repo.get_price_external_ids(PriceExternalFilterOption(price_id=product.price.id, provider=provider.value), PriceExternalSortOption(), ProductPageOption(limit=1))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
-    objs_ret = repo.bulk_get(ids)
+    objs_ret = repo.bulk_get_price_external(ids)
     if objs_ret.is_err:
         return Result.err(objs_ret.err_value)
 
@@ -141,7 +137,7 @@ def get_price_external_id_data(provider: PaymentProvider, product: ProductData, 
     created = create_ret.ok_value
     match created:
         case PriceCreatedData(external_id=external_id):
-            save_ret = repo.bulk_save([PriceExternalData(id=0, price_id=product.price.id, external_id=external_id, provider=provider)])
+            save_ret = repo.bulk_save_price_external([PriceExternalData(id=0, price_id=product.price.id, external_id=external_id, provider=provider)])
             if save_ret.is_err:
                 return Result.err(save_ret.err_value)
 
@@ -157,13 +153,13 @@ def get_price_data(price_ulid: str) -> Result[PriceData | None, FatalError]:
     if price_ulid == "":
         return Result.ok(None)
 
-    repo = injector.get(PriceInterface)
-    ids_ret = repo.get_ids(PriceFilterOption(ulid=price_ulid), PriceSortOption(), PricePageOption(limit=1))
+    repo = injector.get(ProductInterface)
+    ids_ret = repo.get_price_ids(PriceFilterOption(ulid=price_ulid), PriceSortOption(), ProductPageOption(limit=1))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
-    objs_ret = repo.bulk_get(ids)
+    objs_ret = repo.bulk_get_price(ids)
     if objs_ret.is_err:
         return Result.err(objs_ret.err_value)
 
@@ -174,20 +170,19 @@ def get_price_data(price_ulid: str) -> Result[PriceData | None, FatalError]:
 @Result.shield_exception()
 def get_subscription_price_data(provider: PaymentProvider, price_external_id: str, product_code: str, started_at: datetime) -> Result[PriceData | None, FatalError]:
     if price_external_id != "":
-        external_repo = injector.get(PriceExternalInterface)
-        ids_ret = external_repo.get_ids(PriceExternalFilterOption(external_id=price_external_id, provider=provider.value), PriceExternalSortOption(), PriceExternalPageOption(limit=1))
+        repo = injector.get(ProductInterface)
+        ids_ret = repo.get_price_external_ids(PriceExternalFilterOption(external_id=price_external_id, provider=provider.value), PriceExternalSortOption(), ProductPageOption(limit=1))
         if ids_ret.is_err:
             return Result.err(ids_ret.err_value)
 
         ids = ids_ret.ok_value
-        externals_ret = external_repo.bulk_get(ids)
+        externals_ret = repo.bulk_get_price_external(ids)
         if externals_ret.is_err:
             return Result.err(externals_ret.err_value)
 
         externals = externals_ret.ok_value
         if len(externals) > 0:
-            repo = injector.get(PriceInterface)
-            objs_ret = repo.bulk_get([externals[0].price_id])
+            objs_ret = repo.bulk_get_price([externals[0].price_id])
             if objs_ret.is_err:
                 return Result.err(objs_ret.err_value)
 
@@ -246,23 +241,23 @@ def get_product_by_ulid_data(product_ulid: str) -> Result[ProductData | None, Fa
 
 @Result.shield_exception()
 def get_purchase_price_data(product: ProductData, price_ulid: str, paid_at: datetime) -> Result[PriceData | None, FatalError]:
-    repo = injector.get(PriceInterface)
+    repo = injector.get(ProductInterface)
     if price_ulid != "":
-        ids_ret = repo.get_ids(PriceFilterOption(ulid=price_ulid, product_id=product.id), PriceSortOption(), PricePageOption(limit=1))
+        ids_ret = repo.get_price_ids(PriceFilterOption(ulid=price_ulid, product_id=product.id), PriceSortOption(), ProductPageOption(limit=1))
     else:
-        ids_ret = repo.get_ids(PriceFilterOption(product_id=product.id, created_before=paid_at), PriceSortOption(is_asc=False), PricePageOption(limit=1))
+        ids_ret = repo.get_price_ids(PriceFilterOption(product_id=product.id, created_before=paid_at), PriceSortOption(is_asc=False), ProductPageOption(limit=1))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
     if len(ids) == 0 and price_ulid == "":
-        ids_ret = repo.get_ids(PriceFilterOption(product_id=product.id), PriceSortOption(), PricePageOption(limit=1))
+        ids_ret = repo.get_price_ids(PriceFilterOption(product_id=product.id), PriceSortOption(), ProductPageOption(limit=1))
         if ids_ret.is_err:
             return Result.err(ids_ret.err_value)
 
         ids = ids_ret.ok_value
 
-    objs_ret = repo.bulk_get(ids)
+    objs_ret = repo.bulk_get_price(ids)
     if objs_ret.is_err:
         return Result.err(objs_ret.err_value)
 
