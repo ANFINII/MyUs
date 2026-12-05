@@ -89,3 +89,19 @@ export const pathMediaName = (pathname: string): string => capitalize(pathname.s
 export const selectChannelUlid = (channels: ChannelOut[], ulid?: string): string => {
   return (channels.find((c) => c.ulid === ulid) ?? channels.find((c) => c.isDefault))?.ulid ?? ''
 }
+
+const AI_ANALYTICS_HEADS = ['気づき', '次にやるとよいこと']
+
+export const aiAnalyticsSections = (text: string): { head: string; items: string[] }[] => {
+  const sections: { head: string; items: string[] }[] = []
+  for (const line of text.split('\n').map((l) => l.trim())) {
+    if (line === '') continue
+    const head = line.replace(/^[#*【[\s]+|[】\]:：*\s]+$/g, '')
+    if (AI_ANALYTICS_HEADS.includes(head)) {
+      sections.push({ head, items: [] })
+      continue
+    }
+    sections.at(-1)?.items.push(line.replace(/^[-・*•]\s*/, ''))
+  }
+  return sections
+}
