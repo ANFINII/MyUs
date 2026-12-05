@@ -92,7 +92,7 @@ class PaymentEvent(models.Model):
 - 定義: 汎用のもの → 一覧 → 詳細。`lib/query/options.ts` などでは `user` を先頭に置く
 - 変換の関数: `convert` 系 → `marshal` 系 → それ以外。`convert` 系は Model → Data の `convert_data`・`xxx_data`・`convert_content`、`marshal` 系は Data → Model、それ以外は `get_media_model` など
 - Interface と Repository のメソッド: `get_ids` → `bulk_get` → `bulk_save` → `bulk_delete` → `count` → 加算の `save_view_count` など。集約の子のテーブルのメソッドは、親のメソッドの後ろに子ごとにまとめる
-- API の class: `routers.py` の `add_router` と [api.md](api.md) の節は同じ順にする。Auth → User → Userpage → Channel → Payment → Advertise → Analytics → Setting → Home・MediaView → Video・Audio・Blog・Comic・Picture・Chat → Category・Hashtag・Relation → Series・Playlist・WatchLater・WatchHistory → Comment・Message
+- API の class: `routers.py` の `add_router` と [api.md](api.md) の節は、モデルの番号の順に近づけて同じ順にする。Auth → User → Setting → Channel → Userpage → Home・MediaView → Video・Audio・Blog・Comic・Picture・Chat → Category・Hashtag・Relation → Series・Playlist・WatchLater・WatchHistory → Comment・Message → Advertise → Payment → Analytics
 - API の class のメソッド: `create` → `list_me` → `get_me` → `list` → `get` → `update` → `delete` → その API だけの操作。無いものは飛ばす
   - 閲覧や視聴の記録を作る補助の `create_view`・`create_watch` は、その API だけの操作として後ろに置く。アナリティクスは `get` → `get_compare` → `get_media` → `create_watch` → `create_impression`
   - その API だけの操作は、流れのあるものを起きる順 `create_upload` → `create_upload_part`、下のリソースを `get_hires` → `update_hires` → `delete_hires` にする

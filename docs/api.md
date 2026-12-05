@@ -44,84 +44,6 @@ BE の router と FE の `api/internal` の関数の対応。
 | `update_notification` | PUT | `/api/user/notification` | `putNotification`（user.ts） |
 | `delete_notification` | DELETE | `/api/user/notification` | `deleteNotification`（user.ts） |
 
-## UserpageAPI
-
-`adapter/inbound/userpage/router.py`
-
-| メソッド | HTTP | URL | FE の関数 |
-|---|---|---|---|
-| `get` | GET | `/api/user/userpage/{ulid}` | `getUserpage`（user.ts） |
-| `list_media` | GET | `/api/user/userpage/{ulid}/media` | `getUserpageMedia`（user.ts） |
-| `list_advertise` | GET | `/api/user/userpage/{ulid}/advertise` | `getUserpageAdvertises`（user.ts） |
-| `create_view` | POST | `/api/user/userpage/{ulid}/view` | `postUserpageView`（user.ts） |
-
-## ChannelAPI
-
-`adapter/inbound/channel/router.py`
-
-| メソッド | HTTP | URL | FE の関数 |
-|---|---|---|---|
-| `create` | POST | `/api/channel` | `postChannel`（channel.ts） |
-| `list` | GET | `/api/channel` | `getChannels`（channel.ts） |
-| `update` | PUT | `/api/channel/{ulid}` | `putChannel`（channel.ts） |
-| `archive` | PUT | `/api/channel/{ulid}/archive` | `putChannelArchive`（channel.ts） |
-| `save_subscribe` | POST | `/api/channel/subscribe` | `postChannelSubscribe`（channel.ts） |
-| `list_subscribe` | GET | `/api/channel/subscribe` | `getChannelSubscribe`（channel.ts） |
-
-## PaymentAPI
-
-`adapter/inbound/payment/router.py`
-
-| メソッド | HTTP | URL | FE の関数 |
-|---|---|---|---|
-| `list_plan` | GET | `/api/payment/plan` | `getPaymentPlans`（payment.ts） |
-| `create_subscription_checkout` | POST | `/api/payment/subscription/checkout` | `postPaymentSubscriptionCheckout`（payment.ts） |
-| `get_subscription` | GET | `/api/payment/subscription` | `getPaymentSubscription`（payment.ts） |
-| `update_subscription` | PUT | `/api/payment/subscription` | `putPaymentSubscription`（payment.ts） |
-| `create_subscription_cancel` | POST | `/api/payment/subscription/cancel` | `postPaymentSubscriptionCancel`（payment.ts） |
-| `delete_subscription_cancel` | DELETE | `/api/payment/subscription/cancel` | `deletePaymentSubscriptionCancel`（payment.ts） |
-| `create_method` | POST | `/api/payment/method` | `postPaymentMethod`（payment.ts） |
-| `create_product_checkout` | POST | `/api/payment/product/checkout` | `postPaymentProductCheckout`（payment.ts） |
-| `get_membership` | GET | `/api/payment/membership` | `getPaymentMembership`（payment.ts） |
-| `create_membership_checkout` | POST | `/api/payment/membership/checkout` | `postPaymentMembershipCheckout`（payment.ts） |
-| `save_membership` | POST | `/api/payment/membership` | `postPaymentMembership`（payment.ts） |
-| `create_membership_cancel` | POST | `/api/payment/membership/cancel` | `postPaymentMembershipCancel`（payment.ts） |
-| `delete_membership` | DELETE | `/api/payment/membership` | `deletePaymentMembership`（payment.ts） |
-| `get_advertise_price` | GET | `/api/payment/advertise/price` | `getPaymentAdPrice`（payment.ts） |
-| `create_advertise_checkout` | POST | `/api/payment/advertise/checkout` | `postPaymentAdCheckout`（payment.ts） |
-| `create_advertise_cancel` | POST | `/api/payment/advertise/cancel` | `postPaymentAdCancel`（payment.ts） |
-| `get_seller` | GET | `/api/payment/seller` | `getPaymentSeller`（payment.ts） |
-| `create_seller_onboard` | POST | `/api/payment/seller/onboard` | `postPaymentSellerOnboard`（payment.ts） |
-| `list_seller_sale` | GET | `/api/payment/seller/sale` | `getPaymentSellerSales`（payment.ts） |
-| `create_webhook` | POST | `/api/payment/webhook` | なし（Stripe から呼ばれる） |
-
-## AdvertiseAPI
-
-`adapter/inbound/advertise/router.py`
-
-| メソッド | HTTP | URL | FE の関数 |
-|---|---|---|---|
-| `create` | POST | `/api/advertise` | `postAdvertise`（advertise.ts） |
-| `list_me` | GET | `/api/advertise/me` | `getAdvertisesMe`（advertise.ts） |
-| `list_personal` | GET | `/api/advertise/personal/{user_ulid}` | `getPersonalAdvertises`（advertise.ts） |
-| `list_global` | GET | `/api/advertise/global` | `getGlobalAdvertises`（advertise.ts） |
-| `get` | GET | `/api/advertise/{ulid}` | `getAdvertise`（advertise.ts） |
-| `update` | PUT | `/api/advertise/{ulid}` | `putAdvertise`（advertise.ts） |
-| `delete` | DELETE | `/api/advertise` | `deleteAdvertises`（advertise.ts） |
-| `create_view` | POST | `/api/advertise/{ulid}/view` | `postAdvertiseView`（advertise.ts） |
-
-## AnalyticsAPI
-
-`adapter/inbound/analytics/router.py`
-
-| メソッド | HTTP | URL | FE の関数 |
-|---|---|---|---|
-| `get` | GET | `/api/analytics` | `getAnalytics`（analytics.ts） |
-| `get_compare` | GET | `/api/analytics/compare` | `getAnalyticsCompare`（analytics.ts） |
-| `get_media` | GET | `/api/analytics/{media_type}/{ulid}` | `getAnalyticsMedia`（analytics.ts） |
-| `create_watch` | POST | `/api/analytics/watch` | `postAnalyticsWatch`（analytics.ts） |
-| `create_impression` | POST | `/api/analytics/impression` | `postAnalyticsImpression`（analytics.ts） |
-
 ## SettingProfileAPI
 
 `adapter/inbound/setting/router.py`
@@ -159,6 +81,30 @@ BE の router と FE の `api/internal` の関数の対応。
 |---|---|---|---|
 | `get` | GET | `/api/setting/notification` | `getSettingNotification`（setting.ts） |
 | `update` | PUT | `/api/setting/notification` | `putSettingNotification`（setting.ts） |
+
+## ChannelAPI
+
+`adapter/inbound/channel/router.py`
+
+| メソッド | HTTP | URL | FE の関数 |
+|---|---|---|---|
+| `create` | POST | `/api/channel` | `postChannel`（channel.ts） |
+| `list` | GET | `/api/channel` | `getChannels`（channel.ts） |
+| `update` | PUT | `/api/channel/{ulid}` | `putChannel`（channel.ts） |
+| `archive` | PUT | `/api/channel/{ulid}/archive` | `putChannelArchive`（channel.ts） |
+| `save_subscribe` | POST | `/api/channel/subscribe` | `postChannelSubscribe`（channel.ts） |
+| `list_subscribe` | GET | `/api/channel/subscribe` | `getChannelSubscribe`（channel.ts） |
+
+## UserpageAPI
+
+`adapter/inbound/userpage/router.py`
+
+| メソッド | HTTP | URL | FE の関数 |
+|---|---|---|---|
+| `get` | GET | `/api/user/userpage/{ulid}` | `getUserpage`（user.ts） |
+| `list_media` | GET | `/api/user/userpage/{ulid}/media` | `getUserpageMedia`（user.ts） |
+| `list_advertise` | GET | `/api/user/userpage/{ulid}/advertise` | `getUserpageAdvertises`（user.ts） |
+| `create_view` | POST | `/api/user/userpage/{ulid}/view` | `postUserpageView`（user.ts） |
 
 ## HomeAPI
 
@@ -368,6 +314,60 @@ BE の router と FE の `api/internal` の関数の対応。
 | `update_poll_close` | PUT | `/api/media/interaction/message/{message_ulid}/poll/close` | `putMessagePollClose`（message.ts） |
 | `list_link` | GET | `/api/media/interaction/message/link` | `getMessageLinks`（message.ts） |
 | `create_ai_reply` | POST | `/api/media/interaction/message/ai` | `postMessageAi`（message.ts） |
+
+## AdvertiseAPI
+
+`adapter/inbound/advertise/router.py`
+
+| メソッド | HTTP | URL | FE の関数 |
+|---|---|---|---|
+| `create` | POST | `/api/advertise` | `postAdvertise`（advertise.ts） |
+| `list_me` | GET | `/api/advertise/me` | `getAdvertisesMe`（advertise.ts） |
+| `list_personal` | GET | `/api/advertise/personal/{user_ulid}` | `getPersonalAdvertises`（advertise.ts） |
+| `list_global` | GET | `/api/advertise/global` | `getGlobalAdvertises`（advertise.ts） |
+| `get` | GET | `/api/advertise/{ulid}` | `getAdvertise`（advertise.ts） |
+| `update` | PUT | `/api/advertise/{ulid}` | `putAdvertise`（advertise.ts） |
+| `delete` | DELETE | `/api/advertise` | `deleteAdvertises`（advertise.ts） |
+| `create_view` | POST | `/api/advertise/{ulid}/view` | `postAdvertiseView`（advertise.ts） |
+
+## PaymentAPI
+
+`adapter/inbound/payment/router.py`
+
+| メソッド | HTTP | URL | FE の関数 |
+|---|---|---|---|
+| `list_plan` | GET | `/api/payment/plan` | `getPaymentPlans`（payment.ts） |
+| `create_subscription_checkout` | POST | `/api/payment/subscription/checkout` | `postPaymentSubscriptionCheckout`（payment.ts） |
+| `get_subscription` | GET | `/api/payment/subscription` | `getPaymentSubscription`（payment.ts） |
+| `update_subscription` | PUT | `/api/payment/subscription` | `putPaymentSubscription`（payment.ts） |
+| `create_subscription_cancel` | POST | `/api/payment/subscription/cancel` | `postPaymentSubscriptionCancel`（payment.ts） |
+| `delete_subscription_cancel` | DELETE | `/api/payment/subscription/cancel` | `deletePaymentSubscriptionCancel`（payment.ts） |
+| `create_method` | POST | `/api/payment/method` | `postPaymentMethod`（payment.ts） |
+| `create_product_checkout` | POST | `/api/payment/product/checkout` | `postPaymentProductCheckout`（payment.ts） |
+| `get_membership` | GET | `/api/payment/membership` | `getPaymentMembership`（payment.ts） |
+| `create_membership_checkout` | POST | `/api/payment/membership/checkout` | `postPaymentMembershipCheckout`（payment.ts） |
+| `save_membership` | POST | `/api/payment/membership` | `postPaymentMembership`（payment.ts） |
+| `create_membership_cancel` | POST | `/api/payment/membership/cancel` | `postPaymentMembershipCancel`（payment.ts） |
+| `delete_membership` | DELETE | `/api/payment/membership` | `deletePaymentMembership`（payment.ts） |
+| `get_advertise_price` | GET | `/api/payment/advertise/price` | `getPaymentAdPrice`（payment.ts） |
+| `create_advertise_checkout` | POST | `/api/payment/advertise/checkout` | `postPaymentAdCheckout`（payment.ts） |
+| `create_advertise_cancel` | POST | `/api/payment/advertise/cancel` | `postPaymentAdCancel`（payment.ts） |
+| `get_seller` | GET | `/api/payment/seller` | `getPaymentSeller`（payment.ts） |
+| `create_seller_onboard` | POST | `/api/payment/seller/onboard` | `postPaymentSellerOnboard`（payment.ts） |
+| `list_seller_sale` | GET | `/api/payment/seller/sale` | `getPaymentSellerSales`（payment.ts） |
+| `create_webhook` | POST | `/api/payment/webhook` | なし（Stripe から呼ばれる） |
+
+## AnalyticsAPI
+
+`adapter/inbound/analytics/router.py`
+
+| メソッド | HTTP | URL | FE の関数 |
+|---|---|---|---|
+| `get` | GET | `/api/analytics` | `getAnalytics`（analytics.ts） |
+| `get_compare` | GET | `/api/analytics/compare` | `getAnalyticsCompare`（analytics.ts） |
+| `get_media` | GET | `/api/analytics/{media_type}/{ulid}` | `getAnalyticsMedia`（analytics.ts） |
+| `create_watch` | POST | `/api/analytics/watch` | `postAnalyticsWatch`（analytics.ts） |
+| `create_impression` | POST | `/api/analytics/impression` | `postAnalyticsImpression`（analytics.ts） |
 
 ## FE だけの型
 
