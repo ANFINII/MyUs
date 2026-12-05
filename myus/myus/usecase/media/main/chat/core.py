@@ -6,9 +6,9 @@ from myus.domain.media.chat.interface import ChatInterface
 from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, SortOption
 from myus.domain.media.validation import validate_published_at, update_published_at
 from myus.domain.message.interface import FilterOption as MessageFilterOption, MessageInterface, PageOption as MessagePageOption, SortOption as MessageSortOption
-from myus.domain.payment.price.data import PriceData
-from myus.domain.payment.product.data import ProductData, ProductItemData
-from myus.domain.payment.product.validation import standard_price_max
+from myus.domain.product.price.data import PriceData
+from myus.domain.product.product.data import ProductData, ProductItemData
+from myus.domain.product.product.validation import standard_price_max
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, ForbiddenError, NotFoundError, Result, ValidationError, WriteError, InputError
@@ -27,9 +27,9 @@ from ....channel.core import get_channel_data
 from ....like.convert import is_media_liked_data
 from ....notification.convert import create_notification_data, create_publish_notification_data
 from ....payment.membership.convert import get_channel_member_data, check_limited_data, get_chat_joinable_data
-from ....payment.product.convert import get_active_purchase_data, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data
 from ....payment.seller.convert import get_seller_currency_data
 from ....payment.subscription.convert import get_high_price_data
+from ....product.convert import get_active_purchase_data, get_product_data, get_product_purchase_ids_data, get_purchase_ids_data
 
 
 @Result.shield_exception()

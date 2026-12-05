@@ -8,7 +8,7 @@ from myus.utils.enum.payment import ProductType
 from .dto import RelationItemDTO
 from ...collection.series.convert import MediaDataType, get_published_media_data
 from ...common import get_media_repository
-from ....payment.product.convert import get_products_data
+from ....product.convert import get_products_data
 
 
 @Result.shield_exception()
