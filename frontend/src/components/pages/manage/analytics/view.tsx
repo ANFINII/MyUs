@@ -13,6 +13,7 @@ import Link from 'components/parts/Link'
 import Select from 'components/parts/Select'
 import Tabs from 'components/parts/Tabs'
 import PlanHint from 'components/widgets/PlanHint'
+import AnalyticsAi from './Ai'
 import style from './Analytics.module.scss'
 import AnalyticsFunnel from './Funnel'
 import AnalyticsHighlight from './Highlight'
@@ -97,6 +98,8 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
         </div>
 
         <AnalyticsHighlight series={data.series} sources={data.sources} works={data.works} />
+
+        <AnalyticsAi key={`${params.period}-${params.mediaType}`} params={params} />
 
         <AnalyticsSummary cards={cards} countedFrom={data.countedFrom} />
 

@@ -3712,6 +3712,58 @@
         }
       }
     },
+    "/api/analytics/ai": {
+      "post": {
+        "operationId": "myus_adapter_inbound_analytics_router_create_ai",
+        "summary": "Create Ai",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsAiOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Analytics"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyticsIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
     "/api/setting/profile": {
       "get": {
         "operationId": "myus_adapter_inbound_setting_router_get",
@@ -13986,6 +14038,37 @@
         "title": "AnalyticsImpressionItemIn",
         "type": "object"
       },
+      "AiProvider": {
+        "enum": [
+          "Gemini",
+          "OpenAI",
+          "Claude"
+        ],
+        "title": "AiProvider",
+        "type": "string"
+      },
+      "AnalyticsAiOut": {
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/AiProvider"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider",
+          "model",
+          "text"
+        ],
+        "title": "AnalyticsAiOut",
+        "type": "object"
+      },
       "UserProfileOut": {
         "properties": {
           "avatar": {
@@ -14250,15 +14333,6 @@
         ],
         "title": "UserMypageIn",
         "type": "object"
-      },
-      "AiProvider": {
-        "enum": [
-          "Gemini",
-          "OpenAI",
-          "Claude"
-        ],
-        "title": "AiProvider",
-        "type": "string"
       },
       "UserCustomOut": {
         "properties": {

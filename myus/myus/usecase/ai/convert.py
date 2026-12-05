@@ -1,0 +1,50 @@
+from myus.domain.payment.plan import get_plan
+from myus.domain.user.data import UserCustomAiData
+from myus.utils.common.logger import log
+from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, Result
+from ..analytics.dto import AnalyticsDTO
+from ..user.core import get_user_data
+
+
+@Result.shield_exception()
+def get_ai_data(user_id: int) -> Result[UserCustomAiData, NotFoundError | ForbiddenError | FatalError]:
+    user_ret = get_user_data(user_id)
+    if user_ret.is_err:
+        return Result.err(user_ret.err_value)
+
+    user = user_ret.ok_value
+    if user is None:
+        return Result.err(NotFoundError("error.userNotFound"))
+
+    plan = get_plan(user.user_plan.plan)
+    if plan is None or not plan.is_ai:
+        log.info("plan required", user_id=user_id)
+        return Result.err(ForbiddenError("error.aiPlanRequired"))
+
+    ai = user.custom.ai
+    if ai is None or ai.encrypted_key == "":
+        return Result.err(ForbiddenError("error.aiNotConnected"))
+
+    return Result.ok(ai)
+
+
+def convert_analytics_prompt(obj: AnalyticsDTO) -> str:
+    lines = [f"期間: {obj.counted_from} から {obj.counted_to}（前の期間と同じ日数で比べる）", "", "指標（この期間の合計 / 前の期間の合計）:"]
+    lines += [f"- {s.metric.value}: {sum(s.counts)} / {sum(s.previous_counts)}" for s in obj.series]
+    lines += [f"- ユーザーページの閲覧: {sum(obj.userpage.counts)} / {sum(obj.userpage.previous_counts)}", "", "視聴者の層（この期間 / 前の期間）:"]
+    lines += [
+        f"- 1日だけ見に来た: {obj.viewer_layer.once} / {obj.previous_viewer_layer.once}",
+        f"- ときどき見に来る: {obj.viewer_layer.occasional} / {obj.previous_viewer_layer.occasional}",
+        f"- よく見に来る: {obj.viewer_layer.frequent} / {obj.previous_viewer_layer.frequent}",
+        "",
+        "閲覧の流入元:",
+    ]
+    lines += [f"- {s.source.value}: {s.count}" for s in obj.sources]
+    lines += ["", "閲覧の多い作品:"]
+    lines += [f"- {w.title}（{w.media_type.value}）: この期間 {w.period_view_count}・全体 {w.view_count}" for w in obj.works]
+    lines += ["", "この期間に投稿した作品:"]
+    lines += [f"- {p.title}（{p.media_type.value}）: {p.published_at.date()}" for p in obj.posts]
+    if obj.earning is not None:
+        lines += ["", f"収益（{obj.earning.currency.value}）: {sum(obj.earning.counts)} / {sum(obj.earning.previous_counts)}"]
+
+    return "\n".join(lines)

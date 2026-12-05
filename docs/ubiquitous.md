@@ -72,7 +72,7 @@ MyUs で決まった用語と、その説明。
 | 投票 | `MessagePoll` | チャットのメッセージに付ける、問いと選択肢 |
 | 選択肢 | `MessagePollOption` | 投票で選べるもの |
 | 票 | `MessagePollVote` | 参加者が選択肢を選んだ記録 |
-| AI 連携 | `UserCustom` の `ai_provider` | 自分の API キーでチャットの AI を使うこと |
+| AI 連携 | `UserCustom` の `ai_provider` | 自分の API キーでチャットとアナリティクスの AI を使うこと |
 | 通知 | `Notification` | 送る人は `sender`、受け取る人は `receiver` |
 | 通知音 | `playChatSound` | チャットにほかの人のメッセージが届いたときの音 |
 | ハッシュタグ | `Hashtag` | 編集のボタンは「#タグ」 |

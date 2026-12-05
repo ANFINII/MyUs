@@ -3,8 +3,10 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
+import { postAnalyticsAi } from 'api/internal/analytics'
 import { postMessageAi } from 'api/internal/media/interaction/message'
 import { deleteSettingCustomAi, putSettingCustomAi } from 'api/internal/user/setting'
+import { AnalyticsIn } from 'api/schema/analytics'
 import { MessageAiOut } from 'api/schema/media/interaction/message'
 import { UserCustomOut } from 'api/schema/user/setting'
 import { AiProvider, FetchError } from 'utils/constants/enum'
@@ -23,11 +25,13 @@ interface OutProps {
   aiKey: string
   isAiLoading: boolean
   isAsking: boolean
+  aiAnalytics: string
   handleAiProvider: (e: ChangeEvent<HTMLSelectElement>) => void
   handleAiKey: (e: ChangeEvent<HTMLInputElement>) => void
   handleAiConnect: () => Promise<void>
   handleAiDisconnect: () => Promise<void>
   handleAiAsk: (chatUlid: string, question: string) => Promise<MessageAiOut | undefined>
+  handleAiAnalytics: (params: AnalyticsIn) => Promise<void>
 }
 
 export function useAi(props: Props = {}): OutProps {
@@ -41,6 +45,7 @@ export function useAi(props: Props = {}): OutProps {
   const [isAsking, setIsAsking] = useState<boolean>(false)
   const [aiProvider, setAiProvider] = useState<AiProvider>(userCustom?.aiProvider ?? AiProvider.Gemini)
   const [aiKey, setAiKey] = useState<string>('')
+  const [aiAnalytics, setAiAnalytics] = useState<string>('')
 
   const handleAiProvider = (e: ChangeEvent<HTMLSelectElement>) => setAiProvider(e.target.value as AiProvider)
   const handleAiKey = (e: ChangeEvent<HTMLInputElement>) => setAiKey(e.target.value)
@@ -77,5 +82,13 @@ export function useAi(props: Props = {}): OutProps {
     return ret.value
   }
 
-  return { aiProvider, aiKey, isAiLoading, isAsking, handleAiProvider, handleAiKey, handleAiConnect, handleAiDisconnect, handleAiAsk }
+  const handleAiAnalytics = async (params: AnalyticsIn) => {
+    setIsAsking(true)
+    const ret = await postAnalyticsAi(params)
+    setIsAsking(false)
+    if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
+    setAiAnalytics(ret.value.text)
+  }
+
+  return { aiProvider, aiKey, isAiLoading, isAsking, aiAnalytics, handleAiProvider, handleAiKey, handleAiConnect, handleAiDisconnect, handleAiAsk, handleAiAnalytics }
 }

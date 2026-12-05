@@ -623,6 +623,8 @@
       },
       "impression": "Impressions",
       "highlight": "Summary of this period",
+      "ai": "AI analysis",
+      "aiAsk": "Analyze",
       "highlightView": "Views: {{count}}",
       "highlightViewUp": "Views: {{count}}, up {{rate}}% from the previous period",
       "highlightViewDown": "Views: {{count}}, down {{rate}}% from the previous period",
@@ -1300,7 +1302,7 @@
       "article11": {
         "title": "Article 11. AI Integration",
         "p1": "If you register your own AI API key in custom settings, you can write chat messages based on answers from the AI. Availability depends on your plan.",
-        "p2": "When you ask the AI, your question, the chat's title and description, and the latest 50 messages with their posters' names are sent to the AI provider you registered.",
+        "p2": "When you ask the AI, your question, the chat's title and description, and the latest 50 messages with their posters' names are sent to the AI provider you registered. When you have the AI analyze your analytics, the numbers for that period and the titles of your most viewed and newly posted works are sent to the AI provider you registered.",
         "p3": "Paying the AI provider and following its terms are the responsibility of the person who registered the API key.",
         "p4": "The operator does not guarantee that AI answers are correct. Check the content before posting.",
         "p5": "API keys are stored encrypted and are deleted when you stop the AI integration."

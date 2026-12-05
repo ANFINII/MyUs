@@ -1,13 +1,14 @@
 from typing import assert_never
 from ninja import Query, Router
 from django.http import HttpRequest
+from myus.usecase.ai.core import ask_analytics_ai
 from myus.usecase.analytics.core import get_analytics, get_analytics_compare, get_media_analytics, increment_media_impression, increment_media_watch
 from myus.utils.common.logger import log
-from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
+from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.analytics import AnalyticsPeriod
 from myus.utils.enum.error import ErrorType
 from myus.utils.enum.media import MediaType
-from .schema import AnalyticsImpressionIn, AnalyticsIn, AnalyticsWatchIn, AnalyticsSeriesOut, AnalyticsSourceOut, AnalyticsEarningOut, AnalyticsWorkOut, AnalyticsOut, AnalyticsPostOut, AnalyticsViewerLayerOut, AnalyticsCompareIn, AnalyticsCompareWorkOut, AnalyticsCompareOut, AnalyticsMediaOut
+from .schema import AnalyticsAiOut, AnalyticsImpressionIn, AnalyticsIn, AnalyticsWatchIn, AnalyticsSeriesOut, AnalyticsSourceOut, AnalyticsEarningOut, AnalyticsWorkOut, AnalyticsOut, AnalyticsPostOut, AnalyticsViewerLayerOut, AnalyticsCompareIn, AnalyticsCompareWorkOut, AnalyticsCompareOut, AnalyticsMediaOut
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut
 
@@ -168,3 +169,34 @@ class AnalyticsAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         return 200, None
+
+    @staticmethod
+    @router.post("/ai", response={200: AnalyticsAiOut, 400: ErrorOut, 500: ErrorOut})
+    def create_ai(request: HttpRequest, input: AnalyticsIn):
+        log.info("request", input=input)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ret = ask_analytics_ai(user_id, input.period, input.media_type)
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        ai = ret.ok_value
+        return 200, AnalyticsAiOut(provider=ai.provider, model=ai.model, text=ai.text)
