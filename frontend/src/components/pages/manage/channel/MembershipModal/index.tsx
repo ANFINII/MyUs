@@ -16,15 +16,18 @@ import Modal from 'components/parts/Modal'
 import VStack from 'components/parts/Stack/Vertical'
 import PlanHint from 'components/widgets/PlanHint'
 
+const MEMBERSHIP_SUBSCRIBER_MIN = 1000
+
 interface Props {
   open: boolean
   onClose: () => void
   channelUlid: string
+  subscriberCount: number
   plan: string
 }
 
 export default function MembershipModal(props: Props): React.JSX.Element {
-  const { open, onClose, channelUlid, plan } = props
+  const { open, onClose, channelUlid, subscriberCount, plan } = props
 
   const queryClient = useQueryClient()
   const { t } = useTranslation()
@@ -39,7 +42,8 @@ export default function MembershipModal(props: Props): React.JSX.Element {
   const currency = price?.currency ?? seller.data?.currency
   const isPlanOk = hasPlanFeature(plan, 'membership')
   const isSellerOk = !!seller.data?.isEnabled || price !== undefined
-  const isOpenable = isPlanOk && isSellerOk
+  const isSubscriberOk = subscriberCount >= MEMBERSHIP_SUBSCRIBER_MIN || price !== undefined
+  const isOpenable = isPlanOk && isSellerOk && isSubscriberOk
 
   const handleClose = () => {
     setIsOpen(price !== undefined)
@@ -64,6 +68,12 @@ export default function MembershipModal(props: Props): React.JSX.Element {
     handleToast(t(isOpen ? 'setting.mypage.membershipSaved' : 'setting.mypage.membershipDeleted'), false)
   }
 
+  const membershipHint = () => {
+    if (!isPlanOk) return t('setting.mypage.membershipPlanHint')
+    if (!isSubscriberOk) return t('setting.mypage.membershipSubscriberHint', { count: MEMBERSHIP_SUBSCRIBER_MIN.toLocaleString() })
+    return t('setting.mypage.membershipSellerHint')
+  }
+
   const save = { name: t('action.save'), color: 'blue' as const, loading, onClick: handleSave }
   const cancel = { name: t('action.cancel'), color: 'white' as const, onClick: handleClose }
   const actions = isOpenable ? [save, cancel] : [cancel]
@@ -72,7 +82,7 @@ export default function MembershipModal(props: Props): React.JSX.Element {
     <Modal open={open} onClose={handleClose} title={t('setting.mypage.membership')} actions={actions}>
       <VStack gap="8">
         <ToggleCard label={t('setting.mypage.membershipOpen')} isActive={isOpen} disable={!isOpenable} onClick={isOpenable ? handleOpen : undefined} />
-        {!isOpenable && <PlanHint text={isPlanOk ? t('setting.mypage.membershipSellerHint') : t('setting.mypage.membershipPlanHint')} />}
+        {!isOpenable && <PlanHint text={membershipHint()} />}
         <Input label={t('setting.mypage.membershipPriceLabel', { currency })} type="number" name="price" value={text} disabled={!isOpen} onChange={handlePrice} />
         <span>{t('setting.mypage.membershipHint')}</span>
       </VStack>

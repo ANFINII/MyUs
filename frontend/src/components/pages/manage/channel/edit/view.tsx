@@ -72,7 +72,7 @@ export default function ChannelEdit(props: Props): React.JSX.Element {
   return (
     <Main title="Channel" type="table" size="l" isFooter={false} button={button}>
       <ChannelForm values={values} avatar={channel.avatar} error={error} membership={member} onChange={setValues} />
-      <MembershipModal open={isMembershipModal} onClose={handleMembershipModal} channelUlid={channel.ulid} plan={plan} />
+      <MembershipModal open={isMembershipModal} onClose={handleMembershipModal} channelUlid={channel.ulid} subscriberCount={channel.subscriberCount} plan={plan} />
     </Main>
   )
 }

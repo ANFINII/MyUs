@@ -21,6 +21,7 @@ CHAT_PRICE_MAX = 50000
 CHAT_STANDARD_PRICE_MAX = 10000
 MEMBERSHIP_PRICE_MIN = 300
 MEMBERSHIP_PRICE_MAX = 10000
+MEMBERSHIP_SUBSCRIBER_MIN = 1000
 PLAN_PRICE_MIN = 100
 PLAN_PRICE_MAX = 10000
 PRICE_UNIT = 10
@@ -89,6 +90,13 @@ def price_type(product_type: ProductType) -> PriceType:
             return PriceType.RECURRING
         case _:
             assert_never(product_type)
+
+
+def validate_membership_open(subscriber_count: int) -> Result[None, ValidationError]:
+    if subscriber_count < MEMBERSHIP_SUBSCRIBER_MIN:
+        return Result.err(ValidationError("error.membershipSubscriberRequired"))
+
+    return Result.ok(None)
 
 
 def validate(obj: ProductData) -> Result[None, ValidationError]:
