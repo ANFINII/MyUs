@@ -1,8 +1,8 @@
 from django_ulid.models import ulid
 from typing import assert_never
 from myus.db.models.product import Price, Product, ProductItem
-from myus.domain.payment.price.data import PriceData
-from myus.domain.payment.product.data import ProductData, ProductItemData
+from myus.domain.product.price.data import PriceData
+from myus.domain.product.product.data import ProductData, ProductItemData
 from myus.utils.enum.payment import ProductItemType, ProductStatus, ProductType
 from ..price._convert import convert_data as convert_price
 

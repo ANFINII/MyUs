@@ -2,9 +2,9 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from typing import assert_never
 from myus.domain.payment.plan import get_plan
-from myus.domain.payment.price.data import PriceData
-from myus.domain.payment.product.data import ProductData, ProductItemData
-from myus.domain.payment.product.interface import ProductInterface
+from myus.domain.product.price.data import PriceData
+from myus.domain.product.product.data import ProductData, ProductItemData
+from myus.domain.product.product.interface import ProductInterface
 from myus.domain.payment.provider.data import CancelFailedData, CancelResult, CancelSuccessData, CheckoutData, CheckoutFailedData, CheckoutResult, CustomerData, MarketplaceData, PriceCreateFailedData, RedirectUrlsData
 from myus.domain.payment.subscription.data import SubscriptionData
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption
@@ -19,10 +19,10 @@ from myus.utils.functions.map import price_create_checkout_error
 from .convert import cancel_memberships_data, get_membership_subscription_data
 from .dto import PaymentMembershipDTO
 from ..common import PLATFORM_FEE_RATE, get_payment_repository
-from ..product.convert import get_price_external_id_data, get_product_data
 from ..seller.convert import get_payment_seller_data, get_seller_currency_data
 from ..subscription.convert import cancel_subscription_data
 from ...channel.core import get_channel_data
+from ...product.convert import get_price_external_id_data, get_product_data
 from ...user.core import get_user_data
 
 

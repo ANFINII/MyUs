@@ -1,7 +1,7 @@
 from datetime import date
 from myus.domain.media.chat.data import ChatData
 from myus.domain.media.chat.interface import ChatInterface
-from myus.domain.payment.product.data import ProductData
+from myus.domain.product.product.data import ProductData
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.analytics import AnalyticsObjectType
@@ -12,7 +12,7 @@ from ...collection.series.convert import delete_series_media_data
 from ...metadata.relation.convert import delete_media_relation_data
 from ....analytics.convert import delete_analytics_data, save_analytics_data
 from ....notification.convert import delete_notification_data
-from ....payment.product.convert import delete_products_data, extend_chat_purchase_data, save_product_data
+from ....product.convert import delete_products_data, extend_chat_purchase_data, save_product_data
 
 
 @Result.shield_exception()

@@ -1,8 +1,8 @@
 from typing import assert_never
+from myus.domain.payment.plan import get_plan
 from myus.utils.common.result import Result, ValidationError
 from myus.utils.enum.payment import PriceType, ProductType
 from myus.utils.functions.map import product_item_type
-from ..plan import get_plan
 from .data import ProductData
 
 

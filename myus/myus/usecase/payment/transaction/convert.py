@@ -16,9 +16,9 @@ from myus.utils.common.result import CommandError, FatalError, HistoryError, Res
 from myus.utils.enum.es import ProjectorName
 from myus.utils.enum.payment import PaymentProvider
 from ..common import TAX_RATE, save_payment_customer_data
-from ..product.convert import get_price_data
 from ..seller.convert import get_product_seller_id_data
 from ...es.convert import handle_command
+from ...product.convert import get_price_data
 from ...user.core import get_user_data
 
 

@@ -11,7 +11,7 @@ from ....common.schema import ErrorOut
 
 
 class LikeAPI:
-    """いいねAPI"""
+    """LikeAPI"""
 
     router = Router()
 
