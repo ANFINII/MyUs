@@ -89,5 +89,5 @@ export const analyticsCardTabMap: Record<string, string> = {
   comment: 'growth',
   subscriber: 'growth',
   follower: 'growth',
-  earning: 'growth',
+  earning: 'earning',
 }

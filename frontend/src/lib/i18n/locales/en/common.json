@@ -630,7 +630,8 @@
       "cardTab": {
         "reach": "Reach",
         "watch": "Watching and viewers",
-        "growth": "Reactions and growth"
+        "growth": "Reactions and growth",
+        "earning": "Earnings"
       },
       "periodLabel": "Period",
       "kind": "Type",
