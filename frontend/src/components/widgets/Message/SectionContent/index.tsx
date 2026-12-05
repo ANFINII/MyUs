@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { SubscribeOut } from 'api/schema/channel/subscribe'
-import { ChatOut, ChatDetailOut, MediaSeriesOut } from 'api/schema/media'
+import { ChatOut, ChatDetailOut } from 'api/schema/media'
+import { MediaSeriesOut } from 'api/schema/media/common'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaPath } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'

@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { BlogOut, ChatOut, ComicOut, MediaSeriesOut, AudioOut, PictureOut, VideoOut } from 'api/schema/media'
+import { BlogOut, ChatOut, ComicOut, AudioOut, PictureOut, VideoOut } from 'api/schema/media'
+import { MediaSeriesOut } from 'api/schema/media/common'
 import { MediaPath, UserpageTab } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'

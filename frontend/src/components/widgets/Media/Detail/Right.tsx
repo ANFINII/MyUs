@@ -1,4 +1,5 @@
-import { MediaSeriesOut, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut } from 'api/schema/media'
+import { VideoOut, AudioOut, BlogOut, ComicOut, PictureOut } from 'api/schema/media'
+import { MediaSeriesOut } from 'api/schema/media/common'
 import { MediaPath } from 'utils/constants/enum'
 import VStack from 'components/parts/Stack/Vertical'
 import Advertise from 'components/widgets/Advertise'

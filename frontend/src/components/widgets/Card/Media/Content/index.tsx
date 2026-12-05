@@ -1,4 +1,4 @@
-import { MediaOut } from 'api/schema/media'
+import { MediaOut } from 'api/schema/media/common'
 import { MediaType } from 'utils/constants/enum'
 import { useImpression } from 'components/hooks/useImpression'
 import AvatarLink from 'components/parts/Avatar/Link'

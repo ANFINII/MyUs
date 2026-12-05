@@ -384,5 +384,5 @@ BE の router と FE の `api/internal` の関数の対応。
 |---|---|---|
 | `AddressResult` | `api/schema/address.ts` | zipcode・prefcode・address1・address2・address3・kana1・kana2・kana3 |
 | `Address` | `api/schema/address.ts` | status・message・results |
-| `MediaCreateIn` | `api/schema/media/index.ts` | channelUlid・categoryUlid・title・content・isLimited・isPublished・publishedAt |
-| `MediaUpdateIn` | `api/schema/media/index.ts` | categoryUlid・title・content・isLimited・isPublished・publishedAt |
+| `MediaCreateIn` | `api/schema/media/common.ts` | channelUlid・categoryUlid・title・content・isLimited・isPublished・publishedAt |
+| `MediaUpdateIn` | `api/schema/media/common.ts` | categoryUlid・title・content・isLimited・isPublished・publishedAt |
