@@ -79,14 +79,18 @@ export default function AnalyticsSummary(props: Props): React.JSX.Element {
             {onToggle && <ButtonExpand title={isOpen ? t('action.collapse') : t('action.expand')} size="l" isExpand={isOpen} onClick={onToggle} />}
           </div>
         </div>
-        <Chart
-          label={title}
-          values={card.values}
-          previousValues={card.previousValues}
-          labels={labels}
-          previousLabel={t('manage.analytics.previousPeriod')}
-          formatValue={card.formatValue}
-        />
+        {card.values.length === 0 ? (
+          <p className={style.note}>{t('manage.analytics.earningEmpty')}</p>
+        ) : (
+          <Chart
+            label={title}
+            values={card.values}
+            previousValues={card.previousValues}
+            labels={labels}
+            previousLabel={t('manage.analytics.previousPeriod')}
+            formatValue={card.formatValue}
+          />
+        )}
         <p className={style.note}>{t('manage.analytics.note')}</p>
       </section>
     </>

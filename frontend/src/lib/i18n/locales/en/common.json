@@ -625,6 +625,8 @@
       },
       "impression": "Impressions",
       "highlight": "Summary of this period",
+      "earningEmpty": "Register an account to see your earnings",
+      "saleEmpty": "No works were sold in this period",
       "cardTab": {
         "reach": "Reach",
         "watch": "Watching and viewers",

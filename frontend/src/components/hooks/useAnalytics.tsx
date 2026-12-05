@@ -22,6 +22,7 @@ interface OutProps {
   gainedLostCards: (series: AnalyticsSeriesOut[]) => AnalyticsCard[]
   userpageCard: (userpage: AnalyticsSeriesOut) => AnalyticsCard
   earningCard: (earning: AnalyticsEarningOut) => AnalyticsCard
+  earningEmptyCard: () => AnalyticsCard
 }
 
 const CLICK_SOURCES = [AnalyticsSource.Home, AnalyticsSource.Search, AnalyticsSource.Userpage, AnalyticsSource.Collection, AnalyticsSource.Relation]
@@ -134,5 +135,7 @@ export function useAnalytics(): OutProps {
     return { key: 'earning', label: t('manage.analytics.earning'), total: formatEarning(total), ...rateNote(total, sum(earning.previousCounts)), values: earning.counts, previousValues: earning.previousCounts, formatValue: formatEarning }
   }
 
-  return { periodItems, formatCount, formatHours, dateLabels, reachCards, countCards, watchCards, viewerCards, gainedLostCards, userpageCard, earningCard }
+  const earningEmptyCard = (): AnalyticsCard => ({ key: 'earning', label: t('manage.analytics.earning'), total: '—', note: '', sub: t('manage.analytics.earningEmpty'), values: [], previousValues: [], formatValue: formatCount })
+
+  return { periodItems, formatCount, formatHours, dateLabels, reachCards, countCards, watchCards, viewerCards, gainedLostCards, userpageCard, earningCard, earningEmptyCard }
 }
