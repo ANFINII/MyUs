@@ -1,7 +1,7 @@
 from datetime import date
 from myus.domain.media.chat.data import ChatData
 from myus.domain.media.chat.interface import ChatInterface
-from myus.domain.product.data import ProductData
+from myus.domain.product.product.data import ProductData
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.analytics import AnalyticsObjectType

@@ -1,6 +1,6 @@
 from django.utils.timezone import localdate
 from myus.domain.media.chat.data import ChatData
-from myus.domain.product.interface import FilterOption as ProductFilterOption, PageOption as ProductPageOption, SortOption as ProductSortOption, ProductInterface
+from myus.domain.product.product.interface import FilterOption as ProductFilterOption, PageOption as ProductPageOption, SortOption as ProductSortOption, ProductInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import NotFoundError, Result, ValidationError, InputError

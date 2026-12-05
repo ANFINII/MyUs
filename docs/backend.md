@@ -328,7 +328,7 @@ if len(errors) > 0:
 | ルール | 境の値 | プランの項目 | 確かめる所 |
 |---|---|---|---|
 | 1時間以上のハイレゾ | `domain/media/audio/validation.py` の `HIRES_LONG_SECONDS` | `Plan.is_long_hires` | `usecase/media/main/audio/core.py` の `update_hires` |
-| `standard_price_max` より高い値段。ブログ・画像・有料チャット | `domain/product/validation.py` の `standard_price_max` | `Plan.is_high_price` | blog の `create_blog`・`update_blog`、picture の `update_picture`、chat の `update_chat` |
+| `standard_price_max` より高い値段。ブログ・画像・有料チャット | `domain/product/product/validation.py` の `standard_price_max` | `Plan.is_high_price` | blog の `create_blog`・`update_blog`、picture の `update_picture`、chat の `update_chat` |
 
 ### 集約
 
