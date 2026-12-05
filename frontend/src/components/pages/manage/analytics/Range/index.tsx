@@ -62,7 +62,7 @@ export default function AnalyticsRange(props: Props): React.JSX.Element {
             <DateSelect label={t('manage.analytics.rangeTo')} value={toLocalDate(to)} mode="past" onChange={handleTo} />
           </div>
           <p className={style.range_note}>{t('manage.analytics.rangeNote', { days: RANGE_MAX_DAYS })}</p>
-          <Button name={t('manage.analytics.rangeApply')} color="purple" size="s" disabled={!isValid} onClick={handleApply} />
+          <Button name={t('manage.analytics.rangeApply')} color="blue" size="s" disabled={!isValid} onClick={handleApply} />
         </div>
       )}
     </div>

@@ -83,14 +83,14 @@
     cursor: pointer;
 
     &:hover {
-      color: rgb(100, 50, 180);
-      background: rgb(245, 240, 255);
+      color: rgb(30, 120, 200);
+      background: rgb(245, 250, 255);
     }
 
     &.toc_on {
       font-weight: bold;
-      color: rgb(100, 50, 180);
-      background: rgb(245, 240, 255);
+      color: rgb(30, 120, 200);
+      background: rgb(245, 250, 255);
     }
   }
 
@@ -102,23 +102,23 @@
   }
 
   .toc_dot_main {
-    background: rgb(100, 50, 180);
+    background: rgb(30, 120, 200);
   }
 
   .toc_dot_reach {
-    background: rgb(50, 110, 200);
+    background: rgb(55, 160, 235);
   }
 
   .toc_dot_watch {
-    background: rgb(30, 150, 140);
+    background: rgb(75, 190, 190);
   }
 
   .toc_dot_reaction {
-    background: rgb(215, 80, 140);
+    background: rgb(255, 100, 130);
   }
 
   .toc_dot_viewer {
-    background: rgb(230, 140, 50);
+    background: rgb(255, 205, 85);
   }
 
   .range {
@@ -175,7 +175,7 @@
   .back {
     align-self: flex-start;
     font-size: 13px;
-    color: rgb(50, 110, 200);
+    color: rgb(30, 120, 200);
   }
 
   .media {
@@ -238,17 +238,17 @@
     font: inherit;
     text-align: left;
     color: rgb(60, 60, 60);
-    border: 2px solid rgb(230, 230, 230);
+    border: 1px solid rgb(225, 225, 225);
     border-radius: 12px;
     background: rgb(255, 255, 255);
     cursor: pointer;
 
     &.active {
-      border-color: rgb(100, 50, 180);
-      background: rgb(245, 240, 255);
+      border-color: rgb(55, 160, 235);
+      background: rgb(245, 250, 255);
 
       .card_total {
-        color: rgb(100, 50, 180);
+        color: rgb(30, 120, 200);
       }
     }
 
@@ -285,28 +285,28 @@
     }
 
     .card_dot_reach {
-      background: rgb(50, 110, 200);
+      background: rgb(55, 160, 235);
     }
 
     .card_dot_watch {
-      background: rgb(30, 150, 140);
+      background: rgb(75, 190, 190);
     }
 
     .card_dot_reaction {
-      background: rgb(215, 80, 140);
+      background: rgb(255, 100, 130);
     }
 
     .card_dot_viewer {
-      background: rgb(230, 140, 50);
+      background: rgb(255, 205, 85);
     }
 
     .card_dot_earning {
-      background: rgb(160, 130, 220);
+      background: rgb(255, 160, 65);
     }
 
     .card_total {
       flex-shrink: 0;
-      font-size: 22px;
+      font-size: 18px;
       font-weight: bold;
       white-space: nowrap;
       color: rgb(40, 40, 40);
@@ -381,10 +381,10 @@
     .legend_line {
       width: 16px;
       height: 0;
-      border-top: 2px solid rgb(50, 110, 200);
+      border-top: 1.5px solid rgb(55, 160, 235);
 
       &.dash {
-        border-top: 2px dashed rgb(150, 150, 150);
+        border-top: 1.5px dashed rgb(150, 150, 150);
       }
     }
 
@@ -449,7 +449,7 @@
   }
 
   .dot_active {
-    background: rgb(100, 50, 180);
+    background: rgb(30, 120, 200);
   }
 
   .post_track .dot,
@@ -503,15 +503,15 @@
 
   .layer_once {
     color: rgb(40, 40, 40);
-    background: rgb(200, 185, 235);
+    background: rgb(170, 215, 250);
   }
 
   .layer_occasional {
-    background: rgb(160, 130, 220);
+    background: rgb(110, 185, 245);
   }
 
   .layer_frequent {
-    background: rgb(100, 50, 180);
+    background: rgb(55, 160, 235);
   }
 
   .layer_total {
@@ -674,7 +674,7 @@
   .funnel_bar {
     height: 28px;
     border-radius: 6px;
-    background: rgb(50, 110, 200);
+    background: rgb(55, 160, 235);
   }
 
   .funnel_value {
@@ -708,31 +708,31 @@
       background: rgb(150, 150, 150);
 
       &.source_home {
-        background: rgb(100, 50, 180);
+        background: rgb(55, 160, 235);
       }
 
       &.source_search {
-        background: rgb(50, 110, 200);
+        background: rgb(75, 190, 190);
       }
 
       &.source_userpage {
-        background: rgb(160, 130, 220);
+        background: rgb(255, 160, 65);
       }
 
       &.source_collection {
-        background: rgb(215, 80, 140);
+        background: rgb(255, 100, 130);
       }
 
       &.source_relation {
-        background: rgb(230, 140, 50);
+        background: rgb(255, 205, 85);
       }
 
       &.source_external {
-        background: rgb(30, 150, 140);
+        background: rgb(120, 130, 150);
       }
 
       &.source_direct {
-        background: rgb(100, 150, 225);
+        background: rgb(180, 185, 195);
       }
     }
 
