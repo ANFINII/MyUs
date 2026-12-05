@@ -973,110 +973,6 @@
         ]
       }
     },
-    "/api/user/like/media": {
-      "post": {
-        "operationId": "myus_adapter_inbound_user_router_save_like_media",
-        "summary": "Save Like Media",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LikeOut"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "user"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/LikeMediaIn"
-              }
-            }
-          },
-          "required": true
-        }
-      }
-    },
-    "/api/user/like/comment": {
-      "post": {
-        "operationId": "myus_adapter_inbound_user_router_save_like_comment",
-        "summary": "Save Like Comment",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LikeOut"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorOut"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "user"
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/LikeCommentIn"
-              }
-            }
-          },
-          "required": true
-        }
-      }
-    },
     "/api/user/notification": {
       "get": {
         "operationId": "myus_adapter_inbound_user_router_list_notification",
@@ -10014,6 +9910,110 @@
         }
       }
     },
+    "/api/media/interaction/like/media": {
+      "post": {
+        "operationId": "myus_adapter_inbound_media_interaction_like_router_save_media",
+        "summary": "Save Media",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LikeOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Interaction Like"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LikeMediaIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/media/interaction/like/comment": {
+      "post": {
+        "operationId": "myus_adapter_inbound_media_interaction_like_router_save_comment",
+        "summary": "Save Comment",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LikeOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Interaction Like"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LikeCommentIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
     "/api/media/interaction/comment": {
       "post": {
         "operationId": "myus_adapter_inbound_media_interaction_comment_router_create",
@@ -11317,40 +11317,17 @@
         "title": "FollowUserOut",
         "type": "object"
       },
-      "LikeOut": {
-        "properties": {
-          "like_count": {
-            "title": "Like Count",
-            "type": "integer"
-          },
-          "is_like": {
-            "title": "Is Like",
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "like_count",
-          "is_like"
+      "Currency": {
+        "enum": [
+          "JPY",
+          "USD",
+          "EUR",
+          "GBP",
+          "CNY",
+          "KRW"
         ],
-        "title": "LikeOut",
-        "type": "object"
-      },
-      "LikeMediaIn": {
-        "properties": {
-          "ulid": {
-            "title": "Ulid",
-            "type": "string"
-          },
-          "media_type": {
-            "$ref": "#/components/schemas/MediaType"
-          }
-        },
-        "required": [
-          "ulid",
-          "media_type"
-        ],
-        "title": "LikeMediaIn",
-        "type": "object"
+        "title": "Currency",
+        "type": "string"
       },
       "MediaType": {
         "enum": [
@@ -11362,31 +11339,6 @@
           "Chat"
         ],
         "title": "MediaType",
-        "type": "string"
-      },
-      "LikeCommentIn": {
-        "properties": {
-          "ulid": {
-            "title": "Ulid",
-            "type": "string"
-          }
-        },
-        "required": [
-          "ulid"
-        ],
-        "title": "LikeCommentIn",
-        "type": "object"
-      },
-      "Currency": {
-        "enum": [
-          "JPY",
-          "USD",
-          "EUR",
-          "GBP",
-          "CNY",
-          "KRW"
-        ],
-        "title": "Currency",
         "type": "string"
       },
       "MoneyOut": {
@@ -17570,6 +17522,54 @@
           "ids"
         ],
         "title": "WatchHistoryDeleteIn",
+        "type": "object"
+      },
+      "LikeOut": {
+        "properties": {
+          "like_count": {
+            "title": "Like Count",
+            "type": "integer"
+          },
+          "is_like": {
+            "title": "Is Like",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "like_count",
+          "is_like"
+        ],
+        "title": "LikeOut",
+        "type": "object"
+      },
+      "LikeMediaIn": {
+        "properties": {
+          "ulid": {
+            "title": "Ulid",
+            "type": "string"
+          },
+          "media_type": {
+            "$ref": "#/components/schemas/MediaType"
+          }
+        },
+        "required": [
+          "ulid",
+          "media_type"
+        ],
+        "title": "LikeMediaIn",
+        "type": "object"
+      },
+      "LikeCommentIn": {
+        "properties": {
+          "ulid": {
+            "title": "Ulid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ulid"
+        ],
+        "title": "LikeCommentIn",
         "type": "object"
       },
       "CommentCreateIn": {

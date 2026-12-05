@@ -19,8 +19,6 @@ export const apiSearchTags = base + '/user/search_tag'
 export const apiFollow = base + '/user/follow'
 export const apiFollowers = base + '/user/followers'
 export const apiFollowees = base + '/user/followees'
-export const apiLikeMedia = base + '/user/like/media'
-export const apiLikeComment = base + '/user/like/comment'
 export const apiNotifications = base + '/user/notification'
 
 // Userpage
@@ -122,6 +120,9 @@ export const apiRelationChild = (mediaType: string, ulid: string, childType: str
   base + `/media/metadata/relation/${mediaType}/${ulid}/children/${childType}/${childUlid}`
 
 // Interaction
+export const apiLikeMedia = base + '/media/interaction/like/media'
+export const apiLikeComment = base + '/media/interaction/like/comment'
+
 export const apiComments = base + '/media/interaction/comment'
 export const apiComment = (ulid: string) => base + `/media/interaction/comment/${ulid}`
 

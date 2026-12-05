@@ -348,7 +348,7 @@
 #### Like
 - メディアとコメントのいいねを1つのテーブルで持つ。ユーザー・対象の種類 `object_type`・対象の ID `object_id` を1行で持ち、この組で一意。押した日時 `created_at` を持つ
 - `object_type` はメディアの6種類と `Comment`。`domain/like/` の `LikeInterface` の1つで読み書きする
-- `POST /user/like/media`・`like_media` と `POST /user/like/comment`・`like_comment` で、いいねと取り消しを切りかえる。メディアは `AnalyticsMetric` の `Like`・`Unlike` を数え、コメントは持ち主に通知 `Like` を送る。取り消すと通知も消す
+- `POST /media/interaction/like/media`・`like_media` と `POST /media/interaction/like/comment`・`like_comment` で、いいねと取り消しを切りかえる。メディアは `AnalyticsMetric` の `Like`・`Unlike` を数え、コメントは持ち主に通知 `Like` を送る。取り消すと通知も消す
 - いいねの数は `Like` の行を数える。列には持たない
 
 #### Comment

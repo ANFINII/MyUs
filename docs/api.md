@@ -38,8 +38,6 @@ BE の router と FE の `api/internal` の関数の対応。
 | `save_follow` | POST | `/api/user/follow` | `postFollow`（user.ts） |
 | `list_follower` | GET | `/api/user/followers` | `getFollowers`（user.ts） |
 | `list_followee` | GET | `/api/user/followees` | `getFollowees`（user.ts） |
-| `save_like_media` | POST | `/api/user/like/media` | `postLikeMedia`（user.ts） |
-| `save_like_comment` | POST | `/api/user/like/comment` | `postLikeComment`（user.ts） |
 | `list_notification` | GET | `/api/user/notification` | `getNotifications`（user.ts） |
 | `update_notification` | PUT | `/api/user/notification` | `putNotification`（user.ts） |
 | `delete_notification` | DELETE | `/api/user/notification` | `deleteNotification`（user.ts） |
@@ -288,6 +286,15 @@ BE の router と FE の `api/internal` の関数の対応。
 |---|---|---|---|
 | `list` | GET | `/api/media/collection/watch-history` | `getWatchHistory`（media/common.ts） |
 | `delete` | DELETE | `/api/media/collection/watch-history` | `deleteWatchHistory`（media/common.ts） |
+
+## LikeAPI
+
+`adapter/inbound/media/interaction/like/router.py`
+
+| メソッド | HTTP | URL | FE の関数 |
+|---|---|---|---|
+| `save_media` | POST | `/api/media/interaction/like/media` | `postLikeMedia`（like.ts） |
+| `save_comment` | POST | `/api/media/interaction/like/comment` | `postLikeComment`（like.ts） |
 
 ## CommentAPI
 

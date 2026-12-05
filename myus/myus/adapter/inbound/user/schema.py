@@ -40,20 +40,6 @@ class SearchTagOut(BaseModel):
     sequence: int
 
 
-class LikeOut(BaseModel):
-    like_count: int
-    is_like: bool
-
-
-class LikeMediaIn(BaseModel):
-    ulid: str
-    media_type: MediaType
-
-
-class LikeCommentIn(BaseModel):
-    ulid: str
-
-
 class FollowIn(BaseModel):
     ulid: str
     is_follow: bool
