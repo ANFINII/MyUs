@@ -99,7 +99,7 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
 
         <AnalyticsHighlight series={data.series} sources={data.sources} works={data.works} />
 
-        <AnalyticsAi key={`${params.period}-${params.mediaType}`} params={params} />
+        <AnalyticsAi key={`${params.period}-${params.mediaType}`} target={{ type: 'all', params }} />
 
         <AnalyticsSummary cards={cards} countedFrom={data.countedFrom} />
 

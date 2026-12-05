@@ -3848,6 +3848,58 @@
         ]
       }
     },
+    "/api/analytics/compare/ai": {
+      "post": {
+        "operationId": "myus_adapter_inbound_analytics_router_create_compare_ai",
+        "summary": "Create Compare Ai",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsAiOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Analytics"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyticsCompareIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
     "/api/setting/profile": {
       "get": {
         "operationId": "myus_adapter_inbound_setting_router_get",

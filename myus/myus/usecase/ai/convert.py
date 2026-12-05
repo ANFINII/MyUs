@@ -2,7 +2,8 @@ from myus.domain.payment.plan import get_plan
 from myus.domain.user.data import UserCustomAiData
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, Result
-from ..analytics.dto import AnalyticsDTO, AnalyticsMediaDTO
+from myus.utils.enum.analytics import AnalyticsCompareMetric
+from ..analytics.dto import AnalyticsCompareWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
 from ..user.core import get_user_data
 
 
@@ -56,5 +57,15 @@ def convert_media_analytics_prompt(obj: AnalyticsMediaDTO) -> str:
     lines += ["", "閲覧の流入元:"]
     lines += [f"- {s.source.value}: {s.count}" for s in obj.sources]
     lines += ["", f"見られた位置の分布（先頭から終わりまで）: {obj.retention}", f"投稿者の同じ種類の作品の平均: {obj.average_retention}"]
+    return "\n".join(lines)
+
+
+def convert_compare_prompt(works: list[AnalyticsCompareWorkDTO], metric: AnalyticsCompareMetric) -> str:
+    unit = "（秒）" if metric == AnalyticsCompareMetric.WATCH else ""
+    lines = [f"比べる指標: {metric.value}{unit}", "最近の作品の、投稿してからの日数ごとの累計:"]
+    for w in works:
+        totals = [sum(w.counts[: days]) for days in (1, 7, 28) if len(w.counts) >= days]
+        lines.append(f"- {w.title}（{w.media_type.value}）: 投稿日 {w.published_at.date()}・1日後・7日後・28日後の順に {totals}")
+
     return "\n".join(lines)
 

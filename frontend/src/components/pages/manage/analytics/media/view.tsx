@@ -71,7 +71,7 @@ export default function ManageAnalyticsMedia(props: Props): React.JSX.Element {
           <Tabs items={periodItems} selected={period} type="pill" onSelect={handlePeriod} />
         </div>
 
-        <AnalyticsAi key={`${period}-${data.ulid}`} params={{ period, mediaType: data.mediaType }} ulid={data.ulid} />
+        <AnalyticsAi key={`${period}-${data.ulid}`} target={{ type: 'media', params: { period, mediaType: data.mediaType }, ulid: data.ulid }} />
 
         <AnalyticsSummary cards={cards} countedFrom={data.countedFrom} />
 

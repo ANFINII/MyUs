@@ -1,23 +1,21 @@
 import { useTranslation } from 'react-i18next'
-import { AnalyticsIn } from 'api/schema/analytics'
-import { useAi } from 'components/hooks/useAi'
+import { AiAnalyticsTarget, useAi } from 'components/hooks/useAi'
 import { useUser } from 'components/hooks/useUser'
 import Button from 'components/parts/Button'
 import style from '../Analytics.module.scss'
 
 interface Props {
-  params: AnalyticsIn
-  ulid?: string
+  target: AiAnalyticsTarget
 }
 
 export default function AnalyticsAi(props: Props): React.JSX.Element {
-  const { params, ulid } = props
+  const { target } = props
 
   const { t } = useTranslation()
   const { user } = useUser()
   const { isAsking, aiAnalytics, handleAiAnalytics } = useAi()
 
-  const handleAsk = async () => await handleAiAnalytics(params, ulid)
+  const handleAsk = async () => await handleAiAnalytics(target)
 
   return (
     <section className={style.section}>
