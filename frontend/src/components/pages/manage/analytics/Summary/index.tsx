@@ -44,8 +44,8 @@ export default function AnalyticsSummary(props: Props): React.JSX.Element {
                   {c.note}
                 </span>
               )}
+              {c.isUp === undefined && c.note && <span className={style.card_note}>{c.note}</span>}
             </span>
-            {c.isUp === undefined && c.note && <span className={style.card_note}>{c.note}</span>}
             {c.sub && <span className={style.card_note}>{c.sub}</span>}
           </button>
         ))}
