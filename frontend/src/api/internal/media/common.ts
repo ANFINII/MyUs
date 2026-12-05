@@ -1,9 +1,10 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { MediaViewIn } from 'api/schema/media'
-import { HiresUrlOut, PictureUrlOut, MediaViewOut, VideoOut } from 'api/schema/media'
+import { HiresUrlOut, PictureUrlOut, VideoOut } from 'api/schema/media'
 import { WatchHistoryDeleteIn, WatchHistoryIn, WatchHistoryListOut } from 'api/schema/media/collection/watchHistory'
 import { WatchLaterIn, WatchLaterOut } from 'api/schema/media/collection/watchLater'
+import { MediaViewOut } from 'api/schema/media/common'
+import { MediaViewIn } from 'api/schema/media/common'
 import { apiHires, apiPictureUrl, apiMediaView, apiWatchLater, apiWatchHistory } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 

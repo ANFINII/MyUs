@@ -1,5 +1,6 @@
 import { ChannelOut } from 'api/schema/channel'
-import { MediaSeriesOut, VideoOut, AudioOut, BlogOut, ComicOut, PictureOut } from 'api/schema/media'
+import { VideoOut, AudioOut, BlogOut, ComicOut, PictureOut } from 'api/schema/media'
+import { MediaSeriesOut } from 'api/schema/media/common'
 import { CommentOut } from 'api/schema/media/interaction/comment'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaUserOut } from 'api/schema/user'

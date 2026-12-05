@@ -1,4 +1,4 @@
-import { MediaOut } from 'api/schema/media'
+import { MediaOut } from 'api/schema/media/common'
 import { MediaType } from 'utils/constants/enum'
 import Card from 'components/parts/Card'
 import ExImage from 'components/parts/ExImage'

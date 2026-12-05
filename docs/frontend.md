@@ -43,7 +43,7 @@
 | FE だけの型 | `Item`・`Type`・`Values`・`Value`・`OutProps` か名詞だけ | `TabItem`・`AlertType`・`Option` |
 
 - API の型は `api/schema` に置き、`adapter/inbound/<ドメイン>/schema.py` の型と同じ名前にする。`In`・`Out` を省かない
-- `api/schema` のファイルはドメインごとに分け、名前は camelCase にする: `api/schema/user/follow.ts`・`api/schema/media/collection/watchLater.ts`。作品の型は `api/schema/media/index.ts` の1つにまとめる。外の API の型も置く: `api/schema/address.ts`
+- `api/schema` のファイルはドメインごとに分け、名前は camelCase にする: `api/schema/user/follow.ts`・`api/schema/media/collection/watchLater.ts`。作品の種類ごとの型は `api/schema/media/index.ts` に、全部の種類が `extends` する `MediaCreateIn`・`MediaOut` などの共通の型は `api/schema/media/common.ts` に置く。外の API の型も置く: `api/schema/address.ts`
 - `api/schema` は、BE の `adapter/inbound` に合わせて、ファイルが 2 つ以上になるときだけディレクトリに分ける: `user/`・`channel/`・`media/`・`media/metadata/`・`media/collection/`・`media/interaction/`。1 つだけのファイルは `api/schema` の直下に置く: `auth.ts`・`advertise.ts`・`payment.ts`・`analytics.ts`・`common.ts`。ディレクトリと同じ名前のファイルは `index.ts` にする: `api/schema/user/index.ts`・`api/schema/channel/index.ts`・`api/schema/media/index.ts`。読むときは `'api/schema/user'` と書く
 - ファイルの中は BE の `schema.py` の定義の順にする。作品の型は次の順にし、それぞれの中は BE の定義の順にする
   - `MediaCreateIn`・`MediaUpdateIn` → `media/main/schema.py` → 動画 → オーディオ → ブログ → 漫画 → 画像 → チャット → `media/schema.py`
