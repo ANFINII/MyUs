@@ -15,6 +15,7 @@ import Tabs from 'components/parts/Tabs'
 import PlanHint from 'components/widgets/PlanHint'
 import style from './Analytics.module.scss'
 import AnalyticsFunnel from './Funnel'
+import AnalyticsHighlight from './Highlight'
 import AnalyticsLayer from './Layer'
 import AnalyticsPost from './Post'
 import AnalyticsSourceTrend from './SourceTrend'
@@ -94,6 +95,8 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
           </label>
           <Tabs items={periodItems} selected={params.period} type="pill" onSelect={handlePeriod} />
         </div>
+
+        <AnalyticsHighlight series={data.series} sources={data.sources} works={data.works} />
 
         <AnalyticsSummary cards={cards} countedFrom={data.countedFrom} />
 
