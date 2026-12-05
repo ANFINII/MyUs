@@ -11,9 +11,8 @@ from myus.domain.payment.purchase.data import PurchaseData
 from myus.domain.payment.purchase.interface import FilterOption as PurchaseFilterOption, PageOption as PurchasePageOption, SortOption as PurchaseSortOption, PurchaseInterface
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
 from myus.domain.payment.transaction.state import TransactionDetail
-from myus.domain.product.price.data import PriceData
-from myus.domain.product.price.interface import PriceInterface
-from myus.domain.product.product.interface import FilterOption as ProductFilterOption, PageOption as ProductPageOption, SortOption as ProductSortOption, ProductInterface
+from myus.domain.product.data import PriceData
+from myus.domain.product.interface import FilterOption as ProductFilterOption, PageOption as ProductPageOption, SortOption as ProductSortOption, ProductInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import CommandError, FatalError, Result
@@ -124,8 +123,8 @@ def save_payment_data(event: PaymentEventData, paid: PaymentPaidContentData) -> 
 
         product = product_ret.ok_value
         code = product_code(product) if product is not None else ""
-        price_repo = injector.get(PriceInterface)
-        prices_ret = price_repo.bulk_get([subscriptions[0].price_id] if subscriptions[0].price_id != 0 else [])
+        product_repo = injector.get(ProductInterface)
+        prices_ret = product_repo.bulk_get_price([subscriptions[0].price_id] if subscriptions[0].price_id != 0 else [])
         if prices_ret.is_err:
             return Result.err(prices_ret.err_value)
 
