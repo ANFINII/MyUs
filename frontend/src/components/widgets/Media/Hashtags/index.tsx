@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { getHashtags } from 'api/internal/hashtag'
+import { getHashtags } from 'api/internal/media/metadata/hashtag'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaPath } from 'utils/constants/enum'
 import { useRouter } from 'components/hooks/useRouter'

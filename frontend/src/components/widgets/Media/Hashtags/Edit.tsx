@@ -1,6 +1,6 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { putHashtags } from 'api/internal/hashtag'
+import { putHashtags } from 'api/internal/media/metadata/hashtag'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaPath } from 'utils/constants/enum'
 import { mediaTypeMap } from 'utils/constants/map'

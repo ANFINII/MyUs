@@ -1,7 +1,7 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getAddress } from 'api/external/address'
-import { putSettingProfile } from 'api/internal/setting'
+import { putSettingProfile } from 'api/internal/user/setting'
 import { UserProfileOut, UserProfileIn } from 'api/schema/user/setting'
 import { prefectures } from 'utils/constants/address'
 import { FetchError, GenderType } from 'utils/constants/enum'
