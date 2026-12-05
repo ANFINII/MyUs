@@ -59,3 +59,19 @@ export const reactionEmojiMap: Record<ReactionEmoji, string> = {
   [ReactionEmoji.Cry]: '😢',
   [ReactionEmoji.Thinking]: '🤔',
 }
+
+export const analyticsCardGroupMap: Record<string, string> = {
+  impression: 'reach',
+  ctr: 'reach',
+  view: 'reach',
+  userpage: 'reach',
+  watch: 'watch',
+  average: 'watch',
+  like: 'reaction',
+  comment: 'reaction',
+  newViewer: 'viewer',
+  returningViewer: 'viewer',
+  subscriber: 'viewer',
+  follower: 'viewer',
+  earning: 'earning',
+}
