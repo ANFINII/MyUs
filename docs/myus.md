@@ -481,6 +481,12 @@
 
 - 1つの作品は `GET /analytics/{media_type}/{ulid}?period=28`・`get_media_analytics`。持ち主の作品だけ返し、ほかの人の作品は `error.forbidden` で断る。閲覧・いいね・コメントの推移と、どこから来たか、区間ごとに通った回数 `retention`、作品の閲覧数・いいねの合計を返す。`retention` は期間の行を `get_ids` → `bulk_get` で読んで足す。同じ持ち主の、同じ種類の作品すべての区間ごとの回数 `average_retention` も返す。DB で区間ごとに足す `sum_by_position`。FE は2つを、最初の区間に対する割合にして重ね、前の区間から一番下がった所に印を付ける。売上は返さない
 
+##### AI の解析
+
+- AI 連携を設定した人が、アナリティクスの数字を AI に読み解いてもらう。全体は `POST /analytics/ai`・`ask_analytics_ai`、1つの作品は `POST /analytics/{media_type}/{ulid}/ai`・`ask_media_analytics_ai`。期間 `period` とメディアの種類は、読み方の API と同じ
+- 数字は `get_analytics`・`get_media_analytics` で読み、`convert_analytics_prompt`・`convert_media_analytics_prompt` で文にして `<analytics>` に入れて渡す。プランと持ち主の確かめも、その API のとおり。AI の側は `get_ai_data` で、`is_ai` が無い人は `error.aiPlanRequired`、キーが無い人は `error.aiNotConnected` で断る
+- 返すのは `provider`・`model`・`text`。気づきを3つまでと、次にやることを2つまで、数字から言える範囲で書く。使うモデルは、チャットの AI への質問と同じ `ai_model`
+
 #### AnalyticsViewer
 
 - ログインしている人が、チャンネルの作品を見た日 `viewed_on` を1日1行で持つ。対象がチャンネルの `Analytics`・ユーザー・日で一意
