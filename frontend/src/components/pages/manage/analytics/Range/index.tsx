@@ -44,7 +44,7 @@ export default function AnalyticsRange(props: Props): React.JSX.Element {
 
   return (
     <div className={style.range}>
-      <Button name={t('manage.analytics.range')} size="s" onClick={handleOpen} />
+      <Button name={t('manage.analytics.range')} className={style.side_button} onClick={handleOpen} />
       {isOpen && (
         <div className={style.range_panel}>
           <div className={style.range_presets}>
