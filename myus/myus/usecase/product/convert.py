@@ -7,8 +7,8 @@ from myus.domain.payment.plan import get_plan
 from myus.domain.payment.provider.data import PriceCreateData, PriceCreatedData, PriceCreateFailedData
 from myus.domain.payment.purchase.data import PurchaseData
 from myus.domain.payment.purchase.interface import FilterOption as PurchaseFilterOption, PageOption as PurchasePageOption, SortOption as PurchaseSortOption, PurchaseInterface
-from myus.domain.product.product.data import PriceData, PriceExternalData, ProductData
-from myus.domain.product.product.interface import FilterOption as ProductFilterOption, PageOption as ProductPageOption, SortOption as ProductSortOption, ProductInterface
+from myus.domain.product.data import PriceData, PriceExternalData, ProductData
+from myus.domain.product.interface import FilterOption as ProductFilterOption, PageOption as ProductPageOption, SortOption as ProductSortOption, ProductInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result

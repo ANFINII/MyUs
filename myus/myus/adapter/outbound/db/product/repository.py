@@ -2,12 +2,12 @@ from django.db import transaction
 from django.db.models import Prefetch, Q
 from django.db.models.query import QuerySet
 from myus.db.models.product import Price, PriceExternal, Product, ProductItem
-from myus.domain.product.product.data import ProductData
-from myus.domain.product.product.interface import FilterOption, PageOption, ProductInterface, SortOption
-from myus.domain.product.product.validation import validate
+from myus.domain.product.data import ProductData
+from myus.domain.product.interface import FilterOption, PageOption, ProductInterface, SortOption
+from myus.domain.product.validation import validate
 from myus.utils.common.result import FatalError, Result
 from ._convert import convert_data, is_same_price, item_field, marshal_data, marshal_item, marshal_price, marshal_price_external
-from ...common import get_save_new_ids, page_queryset, sort_ids
+from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
 PRODUCT_FIELDS = ["owner_id", "type", "name", "status"]
