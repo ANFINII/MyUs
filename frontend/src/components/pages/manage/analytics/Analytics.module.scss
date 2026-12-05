@@ -330,6 +330,19 @@
     list-style: disc;
   }
 
+  .ai_hint {
+    font-size: 14px;
+  }
+
+  .ai_text {
+    padding: 12px 16px;
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    border-radius: 8px;
+    background: rgb(245, 240, 255);
+  }
+
   .funnel {
     display: flex;
     flex-direction: column;
