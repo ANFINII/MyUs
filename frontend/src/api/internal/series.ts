@@ -1,7 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { SuccessOut } from 'api/schema/common'
-import { SeriesCreateOut, SeriesDetailOut, SeriesCreateIn, SeriesListOut, SeriesUpdateIn } from 'api/schema/series'
+import { SeriesCreateOut, SeriesDetailOut, SeriesCreateIn, SeriesListOut, SeriesUpdateIn } from 'api/schema/media/collection/series'
 import { apiSeriesListMe, apiSeriesMe, apiSeriesList, apiSeries } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 

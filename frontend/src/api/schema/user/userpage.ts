@@ -1,5 +1,5 @@
-import { ChannelOut } from 'api/schema/channel'
-import { AudioOut, BlogOut, ChatOut, ComicOut, PictureOut, VideoOut } from 'api/schema/media'
+import { ChannelOut } from 'api/schema/channel/channel'
+import { AudioOut, BlogOut, ChatOut, ComicOut, PictureOut, VideoOut } from 'api/schema/media/media'
 
 export interface UserpageOut {
   avatar: string

@@ -1,7 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { SearchIn } from 'api/schema/common'
-import { HomeOut, VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut } from 'api/schema/media'
+import { HomeOut, VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut } from 'api/schema/media/media'
 import {
   apiHome,
   apiVideosMe,

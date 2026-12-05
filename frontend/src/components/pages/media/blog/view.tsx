@@ -1,4 +1,4 @@
-import { BlogListOut } from 'api/schema/media'
+import { BlogListOut } from 'api/schema/media/media'
 import { MediaSort } from 'utils/constants/enum'
 import BlogCard from 'components/widgets/Card/Media/Blog'
 import MediaList from '../_container/List'

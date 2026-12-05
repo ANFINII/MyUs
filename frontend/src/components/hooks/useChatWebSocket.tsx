@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent } from 'react'
 import { API_URL } from 'lib/config'
 import { MessageReply } from 'types/internal/message'
-import { MessageOut, MessagePollOut, MessageReactionOut } from 'api/schema/message'
+import { MessageOut, MessagePollOut, MessageReactionOut } from 'api/schema/media/interaction/message'
 import { WsCommand } from 'utils/constants/enum'
 import { snakeCamel } from 'utils/functions/convert'
 

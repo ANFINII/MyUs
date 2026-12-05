@@ -1,8 +1,8 @@
 import { ParsedUrlQuery } from 'querystring'
 import { AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
-import { ChannelOut } from 'api/schema/channel'
-import { HomeOut } from 'api/schema/media'
-import { WatchHistoryIn } from 'api/schema/watchHistory'
+import { ChannelOut } from 'api/schema/channel/channel'
+import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
+import { HomeOut } from 'api/schema/media/media'
 import { AnalyticsCompareMetric, AnalyticsPeriod, MediaSort, MediaType } from 'utils/constants/enum'
 
 export const PAGE_SIZE = 50

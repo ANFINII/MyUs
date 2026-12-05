@@ -1,7 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut } from 'api/schema/media'
-import { VideoDetailsOut, AudioDetailsOut, BlogDetailsOut, ComicDetailsOut, PictureDetailsOut, ChatDetailsOut } from 'api/schema/media'
+import { VideoOut, AudioOut, BlogOut, ComicOut, PictureOut, ChatOut } from 'api/schema/media/media'
+import { VideoDetailsOut, AudioDetailsOut, BlogDetailsOut, ComicDetailsOut, PictureDetailsOut, ChatDetailsOut } from 'api/schema/media/media'
 import { apiVideoMe, apiAudioMe, apiBlogMe, apiComicMe, apiPictureMe, apiChatMe, apiVideo, apiAudio, apiBlog, apiComic, apiPicture, apiChat } from 'api/uri'
 
 export const getVideoMe = async (ulid: string): Promise<ApiOut<VideoOut>> => {

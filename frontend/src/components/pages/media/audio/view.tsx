@@ -1,4 +1,4 @@
-import { AudioListOut } from 'api/schema/media'
+import { AudioListOut } from 'api/schema/media/media'
 import { MediaSort } from 'utils/constants/enum'
 import AudioCard from 'components/widgets/Card/Media/Audio'
 import MediaList from '../_container/List'

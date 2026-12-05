@@ -1,7 +1,7 @@
 import { MouseEvent, RefCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MentionUser, MessageReply } from 'types/internal/message'
-import { MessageOut, MessagePollCreateIn } from 'api/schema/message'
+import { MessageOut, MessagePollCreateIn } from 'api/schema/media/interaction/message'
 import { ReactionEmoji } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import ButtonClose from 'components/parts/Button/Close'

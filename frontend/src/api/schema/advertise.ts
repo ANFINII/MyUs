@@ -1,5 +1,5 @@
 import { MoneyOut } from 'api/schema/payment'
-import { AuthorOut } from 'api/schema/user'
+import { AuthorOut } from 'api/schema/user/user'
 import { AdFormat, AdStatus, AdType, Region } from 'utils/constants/enum'
 
 export interface AdvertiseCreateIn {

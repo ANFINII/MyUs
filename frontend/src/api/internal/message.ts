@@ -1,6 +1,6 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { MessageOut, MessageLinkOut, MessageCreateIn, MessageUpdateIn, MessageReactionOut, MessageReactionIn, MessagePollOut, MessagePollVoteIn, MessageAiIn, MessageAiOut } from 'api/schema/message'
+import { MessageOut, MessageLinkOut, MessageCreateIn, MessageUpdateIn, MessageReactionOut, MessageReactionIn, MessagePollOut, MessagePollVoteIn, MessageAiIn, MessageAiOut } from 'api/schema/media/interaction/message'
 import { apiMessages, apiMessageLinks, apiMessageAi, apiMessage, apiMessageReaction, apiMessagePollVote, apiMessagePollClose } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 

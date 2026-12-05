@@ -1,5 +1,5 @@
 import { LyricLine, ParsedLyric } from 'types/internal/media/common'
-import { HiresOut } from 'api/schema/media'
+import { HiresOut } from 'api/schema/media/media'
 import { PRICE_UNIT } from 'utils/functions/price'
 
 const TIME_TAG = /\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]/g

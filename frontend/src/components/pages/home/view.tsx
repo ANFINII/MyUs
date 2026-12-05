@@ -1,4 +1,4 @@
-import { HomeOut } from 'api/schema/media'
+import { HomeOut } from 'api/schema/media/media'
 import { MediaSort } from 'utils/constants/enum'
 import { mediaCount } from 'utils/functions/common'
 import { useSearch } from 'components/hooks/useSearch'

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { BlogOut } from 'api/schema/media'
+import { BlogOut } from 'api/schema/media/media'
 import { MediaType } from 'utils/constants/enum'
 import ImageCard from '../Image'
 

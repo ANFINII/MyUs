@@ -1,7 +1,7 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { putHashtags } from 'api/internal/hashtag'
-import { HashtagOut } from 'api/schema/hashtag'
+import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaPath } from 'utils/constants/enum'
 import { mediaTypeMap } from 'utils/constants/map'
 import { useDragSort } from 'components/hooks/useDragSort'

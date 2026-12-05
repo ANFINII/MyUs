@@ -1,7 +1,7 @@
 import { queryKeys } from 'lib/query/keys'
 import { deleteComics } from 'api/internal/media/delete'
-import { ChannelOut } from 'api/schema/channel'
-import { ComicListOut } from 'api/schema/media'
+import { ChannelOut } from 'api/schema/channel/channel'
+import { ComicListOut } from 'api/schema/media/media'
 import ManageMediaList from '../_container/MediaList'
 
 interface Props {

@@ -1,6 +1,6 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChannelIn } from 'api/schema/channel'
+import { ChannelIn } from 'api/schema/channel/channel'
 import { previewUrl } from 'utils/functions/file'
 import Avatar from 'components/parts/Avatar'
 import Button from 'components/parts/Button'

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { ChannelOut } from 'api/schema/channel'
+import { ChannelOut } from 'api/schema/channel/channel'
 import Main from 'components/layout/Main'
 import ChannelCard from 'components/widgets/Card/Channel'
 import CardList from 'components/widgets/Card/List'

@@ -1,5 +1,5 @@
+import { MoneyOut } from 'api/schema/payment'
 import { MediaType, NotificationObjectType, NotificationType } from 'utils/constants/enum'
-import { MoneyOut } from './payment'
 
 export interface NotificationIn {
   ulid: string

@@ -1,7 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { SuccessOut } from 'api/schema/common'
-import { UserProfileOut, UserProfileIn, UserMypageOut, UserMypageIn, UserCustomOut, UserCustomIn, UserCustomAiIn, UserNotificationOut, UserNotificationIn } from 'api/schema/setting'
+import { UserProfileOut, UserProfileIn, UserMypageOut, UserMypageIn, UserCustomOut, UserCustomIn, UserCustomAiIn, UserNotificationOut, UserNotificationIn } from 'api/schema/user/setting'
 import { apiSettingProfile, apiSettingMypage, apiSettingCustom, apiSettingCustomAi, apiSettingNotification } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 

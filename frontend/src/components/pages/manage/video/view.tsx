@@ -1,7 +1,7 @@
 import { queryKeys } from 'lib/query/keys'
 import { deleteVideos } from 'api/internal/media/delete'
-import { ChannelOut } from 'api/schema/channel'
-import { VideoListOut } from 'api/schema/media'
+import { ChannelOut } from 'api/schema/channel/channel'
+import { VideoListOut } from 'api/schema/media/media'
 import ManageMediaList from '../_container/MediaList'
 
 interface Props {

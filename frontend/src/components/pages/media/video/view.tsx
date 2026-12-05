@@ -1,4 +1,4 @@
-import { VideoListOut } from 'api/schema/media'
+import { VideoListOut } from 'api/schema/media/media'
 import { MediaSort } from 'utils/constants/enum'
 import VideoCard from 'components/widgets/Card/Media/Video'
 import MediaList from '../_container/List'

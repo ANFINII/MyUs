@@ -1,7 +1,7 @@
 import { queryKeys } from 'lib/query/keys'
 import { deleteAudios } from 'api/internal/media/delete'
-import { ChannelOut } from 'api/schema/channel'
-import { AudioListOut } from 'api/schema/media'
+import { ChannelOut } from 'api/schema/channel/channel'
+import { AudioListOut } from 'api/schema/media/media'
 import ExImage from 'components/parts/ExImage'
 import ManageMediaList from '../_container/MediaList'
 

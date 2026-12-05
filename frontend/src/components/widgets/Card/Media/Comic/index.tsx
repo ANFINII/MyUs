@@ -1,4 +1,4 @@
-import { ComicOut } from 'api/schema/media'
+import { ComicOut } from 'api/schema/media/media'
 import { MediaType } from 'utils/constants/enum'
 import ImageCard from '../Image'
 

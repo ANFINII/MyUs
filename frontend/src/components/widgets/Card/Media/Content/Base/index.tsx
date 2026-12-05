@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { MediaOut } from 'api/schema/media'
+import { MediaOut } from 'api/schema/media/media'
 import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'

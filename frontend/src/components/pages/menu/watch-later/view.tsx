@@ -1,4 +1,4 @@
-import { VideoOut } from 'api/schema/media'
+import { VideoOut } from 'api/schema/media/media'
 import Main from 'components/layout/Main'
 import CardList from 'components/widgets/Card/List'
 import WatchLaterCard from './WatchLaterCard'

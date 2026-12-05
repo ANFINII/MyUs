@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChatDetailOut } from 'api/schema/media'
+import { ChatDetailOut } from 'api/schema/media/media'
 import { ChatSound } from 'utils/constants/enum'
 import ActionList from 'components/parts/Action/List'
 import IconInfo from 'components/parts/Icon/Info'
