@@ -212,6 +212,12 @@ export enum MediaType {
   Chat = 'Chat',
 }
 
+export enum AnalyticsCompareMetric {
+  View = 'View',
+  Like = 'Like',
+  Watch = 'Watch',
+}
+
 export enum AnalyticsPeriod {
   Week = '7',
   Month = '28',

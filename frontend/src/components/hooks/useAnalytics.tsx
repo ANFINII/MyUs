@@ -13,6 +13,7 @@ interface PeriodItem {
 interface OutProps {
   periodItems: PeriodItem[]
   formatCount: (value: number) => string
+  formatHours: (seconds: number) => string
   dateLabels: (countedFrom: Date, count: number, step: number) => string[]
   reachCards: (series: AnalyticsSeriesOut[], sources: AnalyticsSourceOut[]) => AnalyticsCard[]
   countCards: (series: AnalyticsSeriesOut[]) => AnalyticsCard[]
@@ -133,5 +134,5 @@ export function useAnalytics(): OutProps {
     return { key: 'earning', label: t('manage.analytics.earning'), total: formatEarning(total), ...rateNote(total, sum(earning.previousCounts)), values: earning.counts, previousValues: earning.previousCounts, formatValue: formatEarning }
   }
 
-  return { periodItems, formatCount, dateLabels, reachCards, countCards, watchCards, viewerCards, gainedLostCards, userpageCard, earningCard }
+  return { periodItems, formatCount, formatHours, dateLabels, reachCards, countCards, watchCards, viewerCards, gainedLostCards, userpageCard, earningCard }
 }

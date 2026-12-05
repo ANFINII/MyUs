@@ -1,29 +1,36 @@
 import { useTranslation } from 'react-i18next'
-import { AnalyticsCompareOut, AnalyticsCompareWorkOut } from 'api/schema/analytics'
+import { AnalyticsCompareIn, AnalyticsCompareOut, AnalyticsCompareWorkOut } from 'api/schema/analytics'
+import { AnalyticsCompareMetric } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
 import { cumulativeSum } from 'utils/functions/common'
 import { useAnalytics } from 'components/hooks/useAnalytics'
 import { useDatetime } from 'components/hooks/useDatetime'
+import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
 import DataTable, { Column } from 'components/parts/DataTable'
 import LineChart from 'components/parts/LineChart'
 import Link from 'components/parts/Link'
+import Tabs from 'components/parts/Tabs'
 import PlanHint from 'components/widgets/PlanHint'
 import style from '../Analytics.module.scss'
 
 const COMPARE_DAYS = [1, 7, 28]
 
 interface Props {
+  params: AnalyticsCompareIn
   isPlan: boolean
   data?: AnalyticsCompareOut
 }
 
 export default function ManageAnalyticsCompare(props: Props): React.JSX.Element {
-  const { isPlan, data } = props
+  const { params, isPlan, data } = props
 
+  const router = useRouter()
   const { t } = useTranslation()
   const { formatDate } = useDatetime()
-  const { formatCount } = useAnalytics()
+  const { formatCount, formatHours } = useAnalytics()
+
+  const handleMetric = (metric: AnalyticsCompareMetric) => router.push({ pathname: router.pathname, query: { ...router.query, metric } })
 
   if (!isPlan || !data) {
     return (
@@ -36,7 +43,13 @@ export default function ManageAnalyticsCompare(props: Props): React.JSX.Element 
   const works = data.works.map((work) => ({ ...work, totals: cumulativeSum(work.counts) }))
   const length = Math.max(0, ...works.map((work) => work.totals.length))
   const labels = Array.from({ length }, (_, i) => t('manage.analytics.days', { count: i + 1 }))
-  const title = t('manage.analytics.compareTrend')
+  const metricItems = [
+    { key: AnalyticsCompareMetric.View, label: t('manage.table.view') },
+    { key: AnalyticsCompareMetric.Like, label: t('manage.table.like') },
+    { key: AnalyticsCompareMetric.Watch, label: t('manage.analytics.watch') },
+  ]
+  const formatValue = params.metric === AnalyticsCompareMetric.Watch ? formatHours : formatCount
+  const title = t('manage.analytics.compareTrend', { name: metricItems.find((item) => item.key === params.metric)?.label })
   const columns: Column<AnalyticsCompareWorkOut & { totals: number[] }>[] = [
     {
       key: 'title',
@@ -55,7 +68,7 @@ export default function ManageAnalyticsCompare(props: Props): React.JSX.Element 
       align: 'right' as const,
       className: style.count,
       cellClass: style.number,
-      cell: (w: AnalyticsCompareWorkOut & { totals: number[] }) => (w.totals[days - 1] === undefined ? '—' : formatCount(w.totals[days - 1]!)),
+      cell: (w: AnalyticsCompareWorkOut & { totals: number[] }) => (w.totals[days - 1] === undefined ? '—' : formatValue(w.totals[days - 1]!)),
     })),
   ]
 
@@ -66,10 +79,14 @@ export default function ManageAnalyticsCompare(props: Props): React.JSX.Element 
           {t('status.back')}
         </Link>
 
+        <div className={style.filter}>
+          <Tabs items={metricItems} selected={params.metric} type="pill" onSelect={handleMetric} />
+        </div>
+
         <section className={style.section}>
           <h2 className={style.section_title}>{title}</h2>
           {works.length === 0 && <p className={style.note}>{t('manage.analytics.empty')}</p>}
-          {works.length > 0 && <LineChart label={title} labels={labels} series={works.map((w) => ({ label: w.title, values: w.totals }))} formatValue={formatCount} />}
+          {works.length > 0 && <LineChart label={title} labels={labels} series={works.map((w) => ({ label: w.title, values: w.totals }))} formatValue={formatValue} />}
           <p className={style.note}>{t('manage.analytics.compareNote')}</p>
         </section>
 

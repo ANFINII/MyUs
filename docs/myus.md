@@ -498,8 +498,9 @@
 ##### 作品の比べ方
 
 - `GET /analytics/compare` が、投稿者の直近5作品を公開日の新しい順に返す。メディアの種類は混ぜる。消えた作品は出さない
-- 作品ごとに、公開した日から28日までの日ごとの閲覧数 `counts` を返す。公開から28日たっていないときは、今日まで。足して累計にするのは FE
-- 公開した日は `Analytics.published_at`。`AnalyticsDaily` の閲覧だけを使う。プランで制限する
+- 作品ごとに、公開した日から28日までの日ごとの数 `counts` を返す。公開から28日たっていないときは、今日まで。足して累計にするのは FE
+- 比べる数は `metric` で選ぶ。閲覧 `View`・いいね `Like`（いいねの取り消しを引く）・視聴時間 `Watch`。数え方は `analytics_compare_metrics`
+- 公開した日は `Analytics.published_at`。`AnalyticsDaily` を使う。プランで制限する
 
 #### Advertise
 

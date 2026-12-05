@@ -3495,7 +3495,22 @@
       "get": {
         "operationId": "myus_adapter_inbound_analytics_router_get_compare",
         "summary": "Get Compare",
-        "parameters": [],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "metric",
+            "schema": {
+              "enum": [
+                "View",
+                "Like",
+                "Watch"
+              ],
+              "title": "AnalyticsCompareMetric",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -13701,6 +13716,27 @@
         ],
         "title": "AnalyticsWorkOut",
         "type": "object"
+      },
+      "AnalyticsCompareIn": {
+        "properties": {
+          "metric": {
+            "$ref": "#/components/schemas/AnalyticsCompareMetric"
+          }
+        },
+        "required": [
+          "metric"
+        ],
+        "title": "AnalyticsCompareIn",
+        "type": "object"
+      },
+      "AnalyticsCompareMetric": {
+        "enum": [
+          "View",
+          "Like",
+          "Watch"
+        ],
+        "title": "AnalyticsCompareMetric",
+        "type": "string"
       },
       "AnalyticsCompareOut": {
         "properties": {
