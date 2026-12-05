@@ -11,6 +11,7 @@ import ExImage from 'components/parts/ExImage'
 import Link from 'components/parts/Link'
 import Tabs from 'components/parts/Tabs'
 import PlanHint from 'components/widgets/PlanHint'
+import AnalyticsAi from '../Ai'
 import style from '../Analytics.module.scss'
 import AnalyticsRetention from '../Retention'
 import AnalyticsSources from '../Sources'
@@ -69,6 +70,8 @@ export default function ManageAnalyticsMedia(props: Props): React.JSX.Element {
           </div>
           <Tabs items={periodItems} selected={period} type="pill" onSelect={handlePeriod} />
         </div>
+
+        <AnalyticsAi key={`${period}-${data.ulid}`} params={{ period, mediaType: data.mediaType }} ulid={data.ulid} />
 
         <AnalyticsSummary cards={cards} countedFrom={data.countedFrom} />
 

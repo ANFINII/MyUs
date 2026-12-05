@@ -2,7 +2,7 @@ from myus.domain.payment.plan import get_plan
 from myus.domain.user.data import UserCustomAiData
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, Result
-from ..analytics.dto import AnalyticsDTO
+from ..analytics.dto import AnalyticsDTO, AnalyticsMediaDTO
 from ..user.core import get_user_data
 
 
@@ -48,3 +48,13 @@ def convert_analytics_prompt(obj: AnalyticsDTO) -> str:
         lines += ["", f"収益（{obj.earning.currency.value}）: {sum(obj.earning.counts)} / {sum(obj.earning.previous_counts)}"]
 
     return "\n".join(lines)
+
+
+def convert_media_analytics_prompt(obj: AnalyticsMediaDTO) -> str:
+    lines = [f"作品: {obj.title}（{obj.media_type.value}）", f"投稿日: {obj.published_at.date()}", f"全体の閲覧: {obj.view_count}・いいね: {obj.like_count}", f"期間: {obj.counted_from} から {obj.counted_to}（前の期間と同じ日数で比べる）", "", "指標（この期間の合計 / 前の期間の合計）:"]
+    lines += [f"- {s.metric.value}: {sum(s.counts)} / {sum(s.previous_counts)}" for s in obj.series]
+    lines += ["", "閲覧の流入元:"]
+    lines += [f"- {s.source.value}: {s.count}" for s in obj.sources]
+    lines += ["", f"見られた位置の分布（先頭から終わりまで）: {obj.retention}", f"投稿者の同じ種類の作品の平均: {obj.average_retention}"]
+    return "\n".join(lines)
+

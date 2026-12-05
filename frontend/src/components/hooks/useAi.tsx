@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
-import { postAnalyticsAi } from 'api/internal/analytics'
+import { postAnalyticsAi, postAnalyticsMediaAi } from 'api/internal/analytics'
 import { postMessageAi } from 'api/internal/media/interaction/message'
 import { deleteSettingCustomAi, putSettingCustomAi } from 'api/internal/user/setting'
 import { AnalyticsIn } from 'api/schema/analytics'
@@ -31,7 +31,7 @@ interface OutProps {
   handleAiConnect: () => Promise<void>
   handleAiDisconnect: () => Promise<void>
   handleAiAsk: (chatUlid: string, question: string) => Promise<MessageAiOut | undefined>
-  handleAiAnalytics: (params: AnalyticsIn) => Promise<void>
+  handleAiAnalytics: (params: AnalyticsIn, ulid?: string) => Promise<void>
 }
 
 export function useAi(props: Props = {}): OutProps {
@@ -82,9 +82,9 @@ export function useAi(props: Props = {}): OutProps {
     return ret.value
   }
 
-  const handleAiAnalytics = async (params: AnalyticsIn) => {
+  const handleAiAnalytics = async (params: AnalyticsIn, ulid?: string) => {
     setIsAsking(true)
-    const ret = await postAnalyticsAi(params)
+    const ret = ulid && params.mediaType ? await postAnalyticsMediaAi(params.mediaType, ulid, params.period) : await postAnalyticsAi(params)
     setIsAsking(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     setAiAnalytics(ret.value.text)
