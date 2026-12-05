@@ -14,7 +14,7 @@ from ..common.schema import ErrorOut, SuccessOut
 
 
 class ChannelAPI:
-    """チャンネルAPI"""
+    """ChannelAPI"""
 
     router = Router()
 

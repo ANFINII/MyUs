@@ -18,7 +18,7 @@ from ..payment.schema import MoneyOut
 
 
 class UserAPI:
-    """ユーザーAPI"""
+    """UserAPI"""
 
     router = Router()
 

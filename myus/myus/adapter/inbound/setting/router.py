@@ -15,7 +15,7 @@ from ..common.schema import ErrorOut, SuccessOut
 
 
 class SettingProfileAPI:
-    """プロフィール設定API"""
+    """SettingProfileAPI"""
 
     router = Router()
 
@@ -99,7 +99,7 @@ class SettingProfileAPI:
 
 
 class SettingMypageAPI:
-    """マイページ設定API"""
+    """SettingMypageAPI"""
 
     router = Router()
 
@@ -172,7 +172,7 @@ class SettingMypageAPI:
 
 
 class SettingCustomAPI:
-    """カスタム設定API"""
+    """SettingCustomAPI"""
 
     router = Router()
 
@@ -296,7 +296,7 @@ class SettingCustomAPI:
 
 
 class SettingNotificationAPI:
-    """通知設定API"""
+    """SettingNotificationAPI"""
 
     router = Router()
 

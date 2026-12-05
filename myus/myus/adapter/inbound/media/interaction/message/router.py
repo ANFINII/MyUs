@@ -17,7 +17,7 @@ from ....user.schema import AuthorOut
 
 
 class MessageAPI:
-    """メッセージAPI"""
+    """MessageAPI"""
 
     router = Router()
 

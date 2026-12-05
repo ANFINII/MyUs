@@ -21,7 +21,7 @@ from ..common.schema import ErrorOut
 
 
 class PaymentAPI:
-    """料金プランAPI"""
+    """PaymentAPI"""
 
     router = Router()
 
