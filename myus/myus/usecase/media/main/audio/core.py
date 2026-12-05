@@ -506,8 +506,8 @@ def update_hires(user_id: int, ulid: str, price: int, sale_status: SaleStatus, h
         name="",
         status=ProductStatus.STOPPED if sale_status == SaleStatus.STOPPED else ProductStatus.ON_SALE,
         price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=price, created_at=datetime.min),
-        items=[ProductItemData(object_type=ProductItemType.AUDIO, object_id=obj.id)],
         past_prices=[],
+        items=[ProductItemData(object_type=ProductItemType.AUDIO, object_id=obj.id)],
     )
     save_ret = atomic_result(lambda: save_hires_data(replace(obj, hires=save_data), save_product))
     if save_ret.is_err:

@@ -412,8 +412,8 @@ def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_images:
             name="",
             status=status,
             price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price, created_at=datetime.min),
-            items=[ProductItemData(object_type=ProductItemType.PICTURE, object_id=obj.id)],
             past_prices=[],
+            items=[ProductItemData(object_type=ProductItemType.PICTURE, object_id=obj.id)],
         )
 
     uploaded_images = [convert_picture_upload(save_picture_upload(i, obj.channel.ulid)) for i in new_images]

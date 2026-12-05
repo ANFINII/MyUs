@@ -111,8 +111,8 @@ def save_membership(user_id: int, channel_ulid: str, price: int) -> Result[None,
         name="",
         status=ProductStatus.ON_SALE,
         price=PriceData(id=0, ulid="", type=PriceType.RECURRING, interval=PriceInterval.MONTH, currency=currency, amount=price, created_at=datetime.min),
-        items=[ProductItemData(object_type=ProductItemType.CHANNEL, object_id=channel.id)],
         past_prices=[],
+        items=[ProductItemData(object_type=ProductItemType.CHANNEL, object_id=channel.id)],
     )
     repo = injector.get(ProductInterface)
     save_ret = repo.bulk_save([data])
