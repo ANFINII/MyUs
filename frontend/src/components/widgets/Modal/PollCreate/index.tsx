@@ -1,6 +1,6 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MessagePollCreateIn } from 'api/schema/message'
+import { MessagePollCreateIn } from 'api/schema/media/interaction/message'
 import ButtonClose from 'components/parts/Button/Close'
 import Input from 'components/parts/Input'
 import DateSelect from 'components/parts/Input/DateSelect'

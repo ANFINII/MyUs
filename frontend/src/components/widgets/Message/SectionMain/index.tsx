@@ -1,7 +1,7 @@
 import { RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MentionUser } from 'types/internal/message'
-import { MessageOut, MessagePollCreateIn } from 'api/schema/message'
+import { MessageOut, MessagePollCreateIn } from 'api/schema/media/interaction/message'
 import { ReactionEmoji } from 'utils/constants/enum'
 import style from './SectionMain.module.scss'
 import ChatEditor from '../ChatEditor'

@@ -7,7 +7,7 @@ import { Editor, EditorContent, getMarkRange, mergeAttributes, Node, useEditor }
 import StarterKit from '@tiptap/starter-kit'
 import { SuggestionKeyDownProps, SuggestionProps } from '@tiptap/suggestion'
 import { MentionUser } from 'types/internal/message'
-import { MessagePollCreateIn } from 'api/schema/message'
+import { MessagePollCreateIn } from 'api/schema/media/interaction/message'
 import cx from 'utils/functions/cx'
 import { aiBlockHtml, appendMessageLinks, messageLinkHrefs, messageLinkUlid, removeMessageLinks, shortUrl, isEmptyHtml } from 'utils/functions/media/chat'
 import { useAi } from 'components/hooks/useAi'

@@ -1,4 +1,4 @@
-import { MessageOut } from 'api/schema/message'
+import { MessageOut } from 'api/schema/media/interaction/message'
 
 export interface MessageReply extends MessageOut {
   parentUlid: string

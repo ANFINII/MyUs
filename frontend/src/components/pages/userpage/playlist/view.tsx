@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { PlaylistDetailOut } from 'api/schema/playlist'
+import { PlaylistDetailOut } from 'api/schema/media/collection/playlist'
 import { UserpageTab } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { formatTime } from 'utils/functions/datetime'

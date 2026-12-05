@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { PlaylistOut } from 'api/schema/playlist'
+import { PlaylistOut } from 'api/schema/media/collection/playlist'
 import IconPlaylist from 'components/parts/Icon/Playlist'
 import CollectionCard from 'components/widgets/Card/Collection'
 

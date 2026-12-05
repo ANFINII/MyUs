@@ -1,7 +1,7 @@
 import { AdvertisePriceIn } from 'api/schema/advertise'
 import { AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { SearchIn } from 'api/schema/common'
-import { WatchHistoryIn } from 'api/schema/watchHistory'
+import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
 import { AnalyticsPeriod } from 'utils/constants/enum'
 
 // invalidateQueries で前方一致させるため、配列の先頭から粒度が細かくなるように定義する

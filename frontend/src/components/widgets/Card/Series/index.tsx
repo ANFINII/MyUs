@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { SeriesOut } from 'api/schema/series'
+import { SeriesOut } from 'api/schema/media/collection/series'
 import CollectionCard from 'components/widgets/Card/Collection'
 
 interface Props {

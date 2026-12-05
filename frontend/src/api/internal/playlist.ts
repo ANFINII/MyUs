@@ -1,7 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { SuccessOut } from 'api/schema/common'
-import { PlaylistListOut, PlaylistCreateIn, PlaylistCreateOut, PlaylistDetailOut, PlaylistUpdateIn, PlaylistAudioIn } from 'api/schema/playlist'
+import { PlaylistListOut, PlaylistCreateIn, PlaylistCreateOut, PlaylistDetailOut, PlaylistUpdateIn, PlaylistAudioIn } from 'api/schema/media/collection/playlist'
 import { apiPlaylistsMe, apiPlaylists, apiPlaylist, apiPlaylistAudios, apiPlaylistAudio } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 

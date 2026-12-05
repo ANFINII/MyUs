@@ -2,7 +2,7 @@ import { ParsedUrlQuery } from 'querystring'
 import { AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { ChannelOut } from 'api/schema/channel'
 import { HomeOut } from 'api/schema/media'
-import { WatchHistoryIn } from 'api/schema/watchHistory'
+import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
 import { AnalyticsCompareMetric, AnalyticsPeriod, MediaSort, MediaType } from 'utils/constants/enum'
 
 export const PAGE_SIZE = 50

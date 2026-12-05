@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { UserCustomOut } from 'api/schema/setting'
+import { UserCustomOut } from 'api/schema/user/setting'
 import { BarColor, PlayerColor } from 'utils/constants/enum'
 import { barColorMap, playerColorMap } from 'utils/constants/map'
 import { useRouter } from 'components/hooks/useRouter'

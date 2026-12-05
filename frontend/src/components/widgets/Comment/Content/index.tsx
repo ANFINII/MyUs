@@ -1,7 +1,7 @@
 import { useState, SetStateAction, ChangeEvent, Dispatch } from 'react'
 import { useTranslation } from 'react-i18next'
 import { postComment } from 'api/internal/comment'
-import { ReplyOut, CommentOut, CommentCreateIn } from 'api/schema/comment'
+import { ReplyOut, CommentOut, CommentCreateIn } from 'api/schema/media/interaction/comment'
 import { FetchError } from 'utils/constants/enum'
 import { pathMediaName } from 'utils/functions/common'
 import cx from 'utils/functions/cx'

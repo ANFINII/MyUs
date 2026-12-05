@@ -1,6 +1,6 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { LikeCommentIn, LikeMediaIn, LikeOut } from 'api/schema/like'
+import { LikeCommentIn, LikeMediaIn, LikeOut } from 'api/schema/media/interaction/like'
 import { apiLikeComment, apiLikeMedia } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 

@@ -1,6 +1,6 @@
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query'
 import { userpageAdvertisesQuery, userpageMediaQuery, userpagePlaylistsQuery, userpageQuery, userpageSeriesListQuery } from 'lib/query/options'
-import { UserpageMediaOut } from 'api/schema/userpage'
+import { UserpageMediaOut } from 'api/schema/user/userpage'
 import { searchParams, selectChannelUlid } from 'utils/functions/common'
 import { useRouter } from 'components/hooks/useRouter'
 import Userpage from './view'
