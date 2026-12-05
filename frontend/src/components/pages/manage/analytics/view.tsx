@@ -30,20 +30,16 @@ import AnalyticsSummary from './Summary'
 import AnalyticsViewer from './Viewer'
 import AnalyticsWeekday from './Weekday'
 
-const TOC_GROUP: Record<string, string> = {
-  highlight: 'main',
-  ai: 'main',
-  summary: 'main',
-  sources: 'reach',
+const TAB_KEYS = ['overview', 'viewer', 'source', 'works', 'earning'] as const
+
+type TabKey = (typeof TAB_KEYS)[number]
+
+const TAB_COLORS: Record<TabKey, string> = {
+  overview: 'main',
   viewer: 'viewer',
-  layer: 'viewer',
-  funnel: 'reach',
-  sourceTrend: 'reach',
-  subscriber: 'viewer',
-  post: 'reaction',
-  weekday: 'watch',
+  source: 'reach',
   works: 'reaction',
-  sales: 'watch',
+  earning: 'watch',
 }
 
 const BLOCK_KEYS = ['highlight', 'ai', 'summary', 'sources', 'viewer', 'layer', 'funnel', 'sourceTrend', 'subscriber', 'post', 'weekday', 'works', 'sales'] as const
@@ -61,6 +57,7 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
 
   const router = useRouter()
   const { t } = useTranslation()
+  const [tab, setTab] = useState<TabKey>('overview')
   const [closeds, setCloseds] = useState<BlockKey[]>([])
   const { periodItems, formatCount, reachCards, countCards, watchCards, viewerCards, gainedLostCards, userpageCard, earningCard } = useAnalytics()
 
@@ -72,9 +69,7 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
   const isRange = params.countedFrom !== undefined
   const handlePeriod = (period: AnalyticsPeriod) => router.push({ pathname: router.pathname, query: { ...router.query, period, countedFrom: undefined, countedTo: undefined } })
   const handleRange = (countedFrom: string, countedTo: string) => router.push({ pathname: router.pathname, query: { ...router.query, countedFrom, countedTo } })
-  const handleGo = (key: BlockKey) => () => {
-    if (!isOpen(key)) handleToggle(key)()
-  }
+  const handleTab = (key: TabKey) => () => setTab(key)
   const handleMediaType = (e: ChangeEvent<HTMLSelectElement>) => {
     router.push({ pathname: router.pathname, query: { ...router.query, mediaType: e.target.value || undefined } })
   }
@@ -102,22 +97,15 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
     ...(data.earning ? [earningCard(data.earning)] : []),
   ]
 
-  const blockLabels: Record<BlockKey, string> = {
-    highlight: t('manage.analytics.highlight'),
-    ai: t('manage.analytics.ai'),
-    summary: t('manage.analytics.tocSummary'),
-    sources: t('manage.analytics.sources'),
-    viewer: t('manage.analytics.viewer'),
-    layer: t('manage.analytics.layer'),
-    funnel: t('manage.analytics.funnel'),
-    sourceTrend: t('manage.analytics.sourceTrend'),
-    subscriber: t('manage.analytics.subscriber'),
-    post: t('manage.analytics.post'),
-    weekday: t('manage.analytics.weekday'),
-    works: t('manage.analytics.works'),
-    sales: t('manage.analytics.sales'),
+  const tabKeys = TAB_KEYS.filter((key) => key !== 'earning' || data.sales.length > 0)
+  const currentTab = tabKeys.includes(tab) ? tab : 'overview'
+  const tabLabels: Record<TabKey, string> = {
+    overview: t('manage.analytics.tabOverview'),
+    viewer: t('manage.analytics.tabViewer'),
+    source: t('manage.analytics.tabSource'),
+    works: t('manage.analytics.tabWorks'),
+    earning: t('manage.analytics.tabEarning'),
   }
-  const tocKeys = BLOCK_KEYS.filter((key) => (key === 'post' ? data.posts.length > 0 : key === 'sales' ? data.sales.length > 0 : true))
 
   const works = data.works.map((work, i) => ({ ...work, rank: i + 1 }))
   const columns: Column<AnalyticsWorkOut & { rank: number }>[] = [
@@ -158,84 +146,92 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
             <Select value={params.mediaType ?? ''} options={mediaTypeOptions} className={style.side_select} onChange={handleMediaType} />
           </label>
           <nav className={style.toc}>
-            <span className={style.side_label}>{t('manage.analytics.toc')}</span>
-            {tocKeys.map((key) => (
-              <a key={key} href={`#${key}`} className={style.toc_link} onClick={handleGo(key)}>
-                <span className={cx(style.toc_dot, style[`toc_dot_${TOC_GROUP[key]}`])} />
-                {blockLabels[key]}
-              </a>
+            <span className={style.side_label}>{t('manage.analytics.kind')}</span>
+            {tabKeys.map((key) => (
+              <button key={key} type="button" className={cx(style.toc_link, key === currentTab && style.toc_on)} onClick={handleTab(key)}>
+                <span className={cx(style.toc_dot, style[`toc_dot_${TAB_COLORS[key]}`])} />
+                {tabLabels[key]}
+              </button>
             ))}
           </nav>
-          <a href="#ai" className={style.side_ai} onClick={handleGo('ai')}>
-            {t('manage.analytics.aiOpen')}
-          </a>
           <Button name={t(isAllClosed ? 'manage.analytics.openAll' : 'manage.analytics.closeAll')} size="s" onClick={handleToggleAll} />
         </aside>
 
         <div className={style.analytics}>
-          <AnalyticsBlock id="highlight" isOpen={isOpen('highlight')} onToggle={handleToggle('highlight')}>
-            <AnalyticsHighlight series={data.series} sources={data.sources} works={data.works} />
-          </AnalyticsBlock>
+          {currentTab === 'overview' && (
+            <>
+              <AnalyticsBlock isOpen={isOpen('highlight')} onToggle={handleToggle('highlight')}>
+                <AnalyticsHighlight series={data.series} sources={data.sources} works={data.works} />
+              </AnalyticsBlock>
 
-          <AnalyticsBlock id="ai" isOpen={isOpen('ai')} onToggle={handleToggle('ai')}>
-            <AnalyticsAi key={`${params.period}-${params.mediaType}`} target={{ type: 'all', params }} />
-          </AnalyticsBlock>
+              <AnalyticsBlock isOpen={isOpen('ai')} onToggle={handleToggle('ai')}>
+                <AnalyticsAi key={`${params.period}-${params.mediaType}`} target={{ type: 'all', params }} />
+              </AnalyticsBlock>
 
-          <div id="summary" className={style.anchor}>
-            <AnalyticsSummary cards={cards} countedFrom={data.countedFrom} isOpen={isOpen('summary')} onToggle={handleToggle('summary')} />
-          </div>
+              <AnalyticsSummary cards={cards} countedFrom={data.countedFrom} isOpen={isOpen('summary')} onToggle={handleToggle('summary')} />
 
-          <div className={style.columns}>
-            <AnalyticsBlock id="sources" isOpen={isOpen('sources')} onToggle={handleToggle('sources')}>
-              <AnalyticsSources sources={data.sources} />
-            </AnalyticsBlock>
-            <AnalyticsBlock id="viewer" isOpen={isOpen('viewer')} onToggle={handleToggle('viewer')}>
-              <AnalyticsViewer series={data.series} countedFrom={data.countedFrom} />
-            </AnalyticsBlock>
-          </div>
-
-          <AnalyticsBlock id="layer" isOpen={isOpen('layer')} onToggle={handleToggle('layer')}>
-            <AnalyticsLayer layer={data.viewerLayer} previousLayer={data.previousViewerLayer} />
-          </AnalyticsBlock>
-
-          <AnalyticsBlock id="funnel" isOpen={isOpen('funnel')} onToggle={handleToggle('funnel')}>
-            <AnalyticsFunnel series={data.series} />
-          </AnalyticsBlock>
-
-          <AnalyticsBlock id="sourceTrend" isOpen={isOpen('sourceTrend')} onToggle={handleToggle('sourceTrend')}>
-            <AnalyticsSourceTrend sources={data.sources} countedFrom={data.countedFrom} />
-          </AnalyticsBlock>
-
-          <AnalyticsBlock id="subscriber" isOpen={isOpen('subscriber')} onToggle={handleToggle('subscriber')}>
-            <AnalyticsSubscriber series={data.series} countedFrom={data.countedFrom} />
-          </AnalyticsBlock>
-
-          {data.posts.length > 0 && (
-            <AnalyticsBlock id="post" isOpen={isOpen('post')} onToggle={handleToggle('post')}>
-              <AnalyticsPost series={data.series} posts={data.posts} countedFrom={data.countedFrom} />
-            </AnalyticsBlock>
+              <AnalyticsBlock isOpen={isOpen('funnel')} onToggle={handleToggle('funnel')}>
+                <AnalyticsFunnel series={data.series} />
+              </AnalyticsBlock>
+            </>
           )}
+          {currentTab === 'viewer' && (
+            <>
+              <AnalyticsBlock isOpen={isOpen('viewer')} onToggle={handleToggle('viewer')}>
+                <AnalyticsViewer series={data.series} countedFrom={data.countedFrom} />
+              </AnalyticsBlock>
 
-          <AnalyticsBlock id="weekday" isOpen={isOpen('weekday')} onToggle={handleToggle('weekday')}>
-            <AnalyticsWeekday series={data.series} countedFrom={data.countedFrom} />
-          </AnalyticsBlock>
+              <AnalyticsBlock isOpen={isOpen('layer')} onToggle={handleToggle('layer')}>
+                <AnalyticsLayer layer={data.viewerLayer} previousLayer={data.previousViewerLayer} />
+              </AnalyticsBlock>
 
-          <AnalyticsBlock id="works" isOpen={isOpen('works')} onToggle={handleToggle('works')}>
-            <section className={style.section}>
-              <div className={style.section_head}>
-                <h2 className={style.section_title}>{t('manage.analytics.works')}</h2>
-                <Link href="/manage/analytics/compare" className={style.title_link}>
-                  {t('manage.analytics.compareLink')}
-                </Link>
-              </div>
-              <DataTable datas={works} columns={columns} rowKey={(w) => `${w.mediaType}-${w.ulid}`} />
-            </section>
-          </AnalyticsBlock>
+              <AnalyticsBlock isOpen={isOpen('subscriber')} onToggle={handleToggle('subscriber')}>
+                <AnalyticsSubscriber series={data.series} countedFrom={data.countedFrom} />
+              </AnalyticsBlock>
 
-          {data.sales.length > 0 && (
-            <AnalyticsBlock id="sales" isOpen={isOpen('sales')} onToggle={handleToggle('sales')}>
-              <AnalyticsSale sales={data.sales} period={params.period} />
-            </AnalyticsBlock>
+              <AnalyticsBlock isOpen={isOpen('weekday')} onToggle={handleToggle('weekday')}>
+                <AnalyticsWeekday series={data.series} countedFrom={data.countedFrom} />
+              </AnalyticsBlock>
+            </>
+          )}
+          {currentTab === 'source' && (
+            <>
+              <AnalyticsBlock isOpen={isOpen('sources')} onToggle={handleToggle('sources')}>
+                <AnalyticsSources sources={data.sources} />
+              </AnalyticsBlock>
+
+              <AnalyticsBlock isOpen={isOpen('sourceTrend')} onToggle={handleToggle('sourceTrend')}>
+                <AnalyticsSourceTrend sources={data.sources} countedFrom={data.countedFrom} />
+              </AnalyticsBlock>
+            </>
+          )}
+          {currentTab === 'works' && (
+            <>
+              <AnalyticsBlock isOpen={isOpen('works')} onToggle={handleToggle('works')}>
+                <section className={style.section}>
+                  <div className={style.section_head}>
+                    <h2 className={style.section_title}>{t('manage.analytics.works')}</h2>
+                    <Link href="/manage/analytics/compare" className={style.title_link}>
+                      {t('manage.analytics.compareLink')}
+                    </Link>
+                  </div>
+                  <DataTable datas={works} columns={columns} rowKey={(w) => `${w.mediaType}-${w.ulid}`} />
+                </section>
+              </AnalyticsBlock>
+
+              {data.posts.length > 0 && (
+                <AnalyticsBlock isOpen={isOpen('post')} onToggle={handleToggle('post')}>
+                  <AnalyticsPost series={data.series} posts={data.posts} countedFrom={data.countedFrom} />
+                </AnalyticsBlock>
+              )}
+            </>
+          )}
+          {currentTab === 'earning' && (
+            <>
+              <AnalyticsBlock isOpen={isOpen('sales')} onToggle={handleToggle('sales')}>
+                <AnalyticsSale sales={data.sales} period={params.period} />
+              </AnalyticsBlock>
+            </>
           )}
         </div>
       </div>

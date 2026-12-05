@@ -84,11 +84,22 @@
     align-items: center;
     gap: 8px;
     padding: 8px 12px;
+    font: inherit;
     font-size: 14px;
+    text-align: left;
     color: rgb(60, 60, 60);
+    border: none;
     border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
 
     &:hover {
+      color: rgb(100, 50, 180);
+      background: rgb(245, 240, 255);
+    }
+
+    &.toc_on {
+      font-weight: bold;
       color: rgb(100, 50, 180);
       background: rgb(245, 240, 255);
     }
@@ -119,17 +130,6 @@
 
   .toc_dot_viewer {
     background: rgb(230, 140, 50);
-  }
-
-  .side_ai {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 36px;
-    font-size: 13px;
-    color: rgb(255, 255, 255);
-    border-radius: 8px;
-    background: rgb(100, 50, 180);
   }
 
   .range {
@@ -516,16 +516,11 @@
     list-style: disc;
   }
 
-  .anchor {
-    scroll-margin-top: 20px;
-  }
-
   .block {
     position: relative;
     display: flex;
     flex-direction: column;
     min-width: 0;
-    scroll-margin-top: 20px;
 
     > section {
       flex: 1;
