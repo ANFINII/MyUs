@@ -1,7 +1,7 @@
 from dataclasses import replace
 from myus.domain.media.audio.data import AudioData
 from myus.domain.media.audio.interface import AudioInterface
-from myus.domain.product.product.data import ProductData
+from myus.domain.product.data import ProductData
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.analytics import AnalyticsObjectType

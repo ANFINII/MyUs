@@ -1,7 +1,7 @@
 from django_ulid.models import ulid
 from typing import assert_never
 from myus.db.models.product import Price, PriceExternal, Product, ProductItem
-from myus.domain.product.product.data import PriceData, PriceExternalData, ProductData, ProductItemData
+from myus.domain.product.data import PriceData, PriceExternalData, ProductData, ProductItemData
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.payment import PaymentProvider, PriceInterval, PriceType, ProductItemType, ProductStatus, ProductType
 

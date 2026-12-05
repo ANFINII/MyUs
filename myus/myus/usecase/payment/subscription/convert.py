@@ -17,7 +17,7 @@ from myus.domain.payment.subscription.decide import accept_provider_state, reque
 from myus.domain.payment.subscription.event import SUBSCRIPTION_AGGREGATE_TYPE, subscription_aggregate_id
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
 from myus.domain.payment.subscription.state import ActiveSubscription, EndedSubscription, IncompleteSubscription, PastDueSubscription, SubscriptionState, convert_status
-from myus.domain.product.product.data import ProductData
+from myus.domain.product.data import ProductData
 from myus.domain.user.data import UserAllData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
