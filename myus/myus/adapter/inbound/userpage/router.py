@@ -24,7 +24,7 @@ from ..media.main.video.convert import convert_videos
 
 
 class UserpageAPI:
-    """ユーザーページAPI"""
+    """UserpageAPI"""
 
     router = Router()
 

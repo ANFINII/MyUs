@@ -13,7 +13,7 @@ from ....user.schema import AuthorOut
 
 
 class CommentAPI:
-    """コメントAPI"""
+    """CommentAPI"""
 
     router = Router()
 
