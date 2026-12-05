@@ -483,7 +483,7 @@
 
 ##### AI の解析
 
-- AI 連携を設定した人が、アナリティクスの数字を AI に読み解いてもらう。全体は `POST /analytics/ai`・`ask_analytics_ai`、1つの作品は `POST /analytics/{media_type}/{ulid}/ai`・`ask_media_analytics_ai`。期間 `period` とメディアの種類は、読み方の API と同じ
+- AI 連携を設定した人が、アナリティクスの数字を AI に読み解いてもらう。全体は `POST /analytics/ai`・`ask_analytics_ai`、1つの作品は `POST /analytics/{media_type}/{ulid}/ai`・`ask_media_analytics_ai`、作品の比較は `POST /analytics/compare/ai`・`ask_compare_analytics_ai`。期間 `period`・メディアの種類・比べる数 `metric` は、読み方の API と同じ
 - 数字は `get_analytics`・`get_media_analytics` で読み、`convert_analytics_prompt`・`convert_media_analytics_prompt` で文にして `<analytics>` に入れて渡す。プランと持ち主の確かめも、その API のとおり。AI の側は `get_ai_data` で、`is_ai` が無い人は `error.aiPlanRequired`、キーが無い人は `error.aiNotConnected` で断る
 - 返すのは `provider`・`model`・`text`。気づきを3つまでと、次にやることを2つまで、数字から言える範囲で書く。使うモデルは、チャットの AI への質問と同じ `ai_model`
 
