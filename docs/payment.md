@@ -162,7 +162,7 @@ flowchart TB
 - 商品を消すと値段の行も消える
 
 ## PriceExternal
-- 値段と、決済会社の Price の ID `external_id` の対応。値段と決済会社の組で1つ、決済会社と ID の組で1つ
+- 値段と、決済会社の Price の ID `external_id` の対応。`Product` の集約の外で、`domain/price_external/` の `PriceExternalInterface` が読み書きする。値段と決済会社の組で1つ、決済会社と ID の組で1つ
 - 作るのはサブスクの値段 `Recurring` だけ。買い切りは決済のたびに値段を送るので作らない
 - 値段を保存したときには作らず、最初の決済のときに `get_price_external_id_data` が作る。無ければ決済会社の `create_price` で作って保存し、あればそれを使う。決済会社が落ちていても値段の保存は止まらず、買われない値段の分は作らない
 - Stripe では、Product の ID を `prod_` に商品の ulid を付けた形 `stripe_product_id` にして作る。Product の ID を持つテーブルは作らない。名前はメンバーシップならチャンネル名。Price には metadata に `price_ulid` を入れ、作るときの冪等キーも price の ulid にする

@@ -224,6 +224,7 @@
 - ドメインの中を分けるときは `domain/payment/customer/` のように入れ子にし、同じファイルの置き方にする
 - テーブルごとに domain を作らない。持ち主がいるものは、持ち主のドメインの集約に入れる
 - 集約のルートに入らない子のテーブルは、持ち主のディレクトリの下に子のディレクトリを切り、別の Interface と Repository を持たせる: `domain/analytics/daily/`・`domain/analytics/viewer/`、`adapter/outbound/db/analytics/daily/`・`viewer/`。ルートの Data に含めるものだけ、持ち主の集約に入れる
+- 集約の外で、持ち主の不変条件に関わらず、別に保存するものは、別のドメインとして独立したディレクトリに置く: `domain/price_external/`・`adapter/outbound/db/price_external/`・`usecase/price_external/`
 - `validation.py` は、ルールがないドメインには作らない
 - 外部サービスの実装は domain に置かず `adapter/outbound/<外の相手>/` に置く。domain には Interface とやりとりする Data だけを置く
 - DB に触れない処理、たとえばキャッシュは Interface を作らず `utils/functions` の関数にする

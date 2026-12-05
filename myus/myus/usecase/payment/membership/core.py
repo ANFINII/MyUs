@@ -21,7 +21,8 @@ from ..common import PLATFORM_FEE_RATE, get_payment_repository
 from ..seller.convert import get_payment_seller_data, get_seller_currency_data
 from ..subscription.convert import cancel_subscription_data
 from ...channel.core import get_channel_data
-from ...product.convert import get_price_external_id_data, get_product_data
+from ...price_external.convert import get_price_external_id_data
+from ...product.convert import get_product_data
 from ...user.core import get_user_data
 
 

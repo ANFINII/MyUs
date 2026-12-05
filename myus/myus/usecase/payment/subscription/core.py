@@ -17,7 +17,8 @@ from myus.utils.functions.common import create_frontend_url
 from .convert import apply_price_change_data, get_live_subscriptions_data, get_active_subscription_data, notify_price_change_data, cancel_subscription_data, save_provider_subscription_data, save_subscription_projection_data
 from .dto import PaymentPlanDTO
 from ..common import get_payment_repository, CHECKOUT_PROVIDER
-from ...product.convert import get_plan_product_data, get_plan_products_data, get_price_external_id_data
+from ...price_external.convert import get_price_external_id_data
+from ...product.convert import get_plan_product_data, get_plan_products_data
 from ...user.core import get_user_data
 
 
