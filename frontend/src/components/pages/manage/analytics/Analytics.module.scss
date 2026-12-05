@@ -286,7 +286,9 @@
     .card_main {
       display: flex;
       flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
+      align-self: stretch;
       gap: 4px 8px;
     }
 
