@@ -4,14 +4,12 @@ import { AdvertiseListOut } from 'api/schema/advertise'
 import { SearchIn, SuccessOut } from 'api/schema/common'
 import { FollowIn, FollowOut, FollowUserOut } from 'api/schema/follow'
 import { NotificationIn, NotificationOut } from 'api/schema/notification'
-import { LikeCommentIn, LikeMediaIn, LikeOut, SearchTagIn, SearchTagOut, UserOut } from 'api/schema/user'
+import { SearchTagIn, SearchTagOut, UserOut } from 'api/schema/user'
 import { UserpageMediaOut, UserpageOut } from 'api/schema/userpage'
 import {
   apiFollowees,
   apiFollowers,
   apiFollow,
-  apiLikeComment,
-  apiLikeMedia,
   apiNotifications,
   apiSearchTags,
   apiUserMe,
@@ -60,14 +58,6 @@ export const getFollowers = async (params: SearchIn): Promise<ApiOut<FollowUserO
 
 export const getFollowees = async (params: SearchIn): Promise<ApiOut<FollowUserOut[]>> => {
   return await apiOut(apiClient('json').get(apiFollowees, { params }))
-}
-
-export const postLikeMedia = async (request: LikeMediaIn): Promise<ApiOut<LikeOut>> => {
-  return await apiOut(apiClient('json').post(apiLikeMedia, camelSnake(request)))
-}
-
-export const postLikeComment = async (request: LikeCommentIn): Promise<ApiOut<LikeOut>> => {
-  return await apiOut(apiClient('json').post(apiLikeComment, camelSnake(request)))
 }
 
 export const getNotifications = async (): Promise<ApiOut<NotificationOut>> => {

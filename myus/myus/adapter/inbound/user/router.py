@@ -6,12 +6,12 @@ from myus.usecase.follow.core import get_followers, get_followees, upsert_follow
 from myus.usecase.notification.core import get_notification, notification_confirm, notification_delete
 from myus.usecase.search_tag.core import get_search_tag_data, update_search_tags
 from myus.usecase.search_tag.dto import SearchTagDTO
-from myus.usecase.user.core import get_user_data, like_comment, like_media
+from myus.usecase.user.core import get_user_data
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
 from myus.utils.functions.common import create_url
-from .schema import FollowIn, FollowOut, FollowUserOut, NotificationContentOut, NotificationIn, NotificationItemOut, NotificationOut, NotificationUserOut, LikeCommentIn, LikeMediaIn, LikeOut, SearchTagIn, SearchTagOut, UserOut
+from .schema import FollowIn, FollowOut, FollowUserOut, NotificationContentOut, NotificationIn, NotificationItemOut, NotificationOut, NotificationUserOut, SearchTagIn, SearchTagOut, UserOut
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut, SearchIn, SuccessOut
 from ..payment.schema import MoneyOut
@@ -209,62 +209,6 @@ class UserAPI:
             for x in followees
         ]
 
-        return 200, data
-
-    @staticmethod
-    @router.post("/like/media", response={200: LikeOut, 400: ErrorOut, 500: ErrorOut})
-    def save_like_media(request: HttpRequest, input: LikeMediaIn):
-        log.info("request", input=input)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        like_ret = like_media(user_id, input.media_type, input.ulid)
-        if like_ret.is_err:
-            message = like_ret.err_value.message
-            match like_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(like_ret.err_value)
-
-        like = like_ret.ok_value
-        data = LikeOut(like_count=like.like_count, is_like=like.is_like)
-        return 200, data
-
-    @staticmethod
-    @router.post("/like/comment", response={200: LikeOut, 400: ErrorOut, 500: ErrorOut})
-    def save_like_comment(request: HttpRequest, input: LikeCommentIn):
-        log.info("request", input=input)
-
-        user_id_ret = auth_check(request)
-        if user_id_ret.is_err:
-            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-
-        user_id = user_id_ret.ok_value
-        if user_id is None:
-            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
-
-        like_ret = like_comment(user_id, input.ulid)
-        if like_ret.is_err:
-            message = like_ret.err_value.message
-            match like_ret.err_value:
-                case NotFoundError():
-                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
-                case FatalError():
-                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
-                case _:
-                    assert_never(like_ret.err_value)
-
-        like = like_ret.ok_value
-        data = LikeOut(like_count=like.like_count, is_like=like.is_like)
         return 200, data
 
     @staticmethod
