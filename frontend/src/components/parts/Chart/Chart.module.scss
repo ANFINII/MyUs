@@ -140,4 +140,12 @@
     font-size: 11px;
     color: rgb(130, 130, 130);
   }
+
+  @media screen and (max-width: 760px) {
+    .marker {
+      .marker_label {
+        display: none;
+      }
+    }
+  }
 }
