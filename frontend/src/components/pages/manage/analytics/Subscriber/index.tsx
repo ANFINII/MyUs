@@ -8,17 +8,17 @@ import style from '../Analytics.module.scss'
 
 interface Props {
   series: AnalyticsSeriesOut[]
-  period: AnalyticsPeriod
   countedFrom: Date
 }
 
 export default function AnalyticsSubscriber(props: Props): React.JSX.Element {
-  const { series, period, countedFrom } = props
+  const { series, countedFrom } = props
 
   const { t } = useTranslation()
   const { formatCount, dateLabels } = useAnalytics()
 
-  const step = Number(period) > Number(AnalyticsPeriod.Month) ? 7 : 1
+  const days = series[0]?.counts.length ?? 0
+  const step = days > Number(AnalyticsPeriod.Month) ? 7 : 1
   const counts = (metric: AnalyticsMetric) => sumEvery(series.find((s) => s.metric === metric)?.counts ?? [], step)
   const subscribed = counts(AnalyticsMetric.Subscribe)
   const unsubscribed = counts(AnalyticsMetric.Unsubscribe)

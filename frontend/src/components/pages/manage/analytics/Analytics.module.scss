@@ -423,6 +423,41 @@
     background: rgb(245, 240, 255);
   }
 
+  .range {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .range_panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 20px;
+    border: 1px solid rgb(230, 230, 230);
+    border-radius: 12px;
+    background: rgb(255, 255, 255);
+  }
+
+  .range_presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .range_dates {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .range_sep {
+    padding-bottom: 8px;
+  }
+
   .ai_hint {
     display: flex;
     flex-wrap: wrap;

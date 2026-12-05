@@ -42,6 +42,8 @@ export const watchHistoryParams = (query: ParsedUrlQuery): WatchHistoryIn & { pa
 export const analyticsParams = (query: ParsedUrlQuery): AnalyticsIn => {
   const period = Object.values(AnalyticsPeriod).find((value) => value === query.period) ?? AnalyticsPeriod.Month
   const mediaType = Object.values(MediaType).find((value) => value === query.mediaType)
+  const isDate = (value: unknown): value is string => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
+  if (isDate(query.countedFrom) && isDate(query.countedTo)) return { period, mediaType, countedFrom: query.countedFrom, countedTo: query.countedTo }
   return { period, mediaType }
 }
 

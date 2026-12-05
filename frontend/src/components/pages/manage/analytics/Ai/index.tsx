@@ -23,7 +23,8 @@ export default function AnalyticsAi(props: Props): React.JSX.Element {
   const handleAsk = async () => await handleAiAnalytics(target)
 
   const sections = aiAnalytics ? aiAnalyticsSections(aiAnalytics.text) : []
-  const period = target.type === 'compare' ? undefined : periodItems.find((item) => item.key === target.params.period)?.label
+  const range = target.type === 'compare' || target.params.countedFrom === undefined ? undefined : `${target.params.countedFrom}〜${target.params.countedTo}`
+  const period = target.type === 'compare' ? undefined : (range ?? periodItems.find((item) => item.key === target.params.period)?.label)
 
   return (
     <section className={style.section}>

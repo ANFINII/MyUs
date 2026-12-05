@@ -1,3 +1,4 @@
+from datetime import date
 from myus.domain.media.chat.interface import ChatInterface
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.message.interface import FilterOption, MessageInterface, PageOption, SortOption
@@ -110,13 +111,13 @@ def ask_chat_ai(user_id: int, chat_ulid: str, question: str) -> Result[MessageAi
 
 
 @Result.shield_exception()
-def ask_analytics_ai(user_id: int, period: AnalyticsPeriod, media_type: MediaType | None) -> Result[AnalyticsAiDTO, WriteError]:
+def ask_analytics_ai(user_id: int, period: AnalyticsPeriod, media_type: MediaType | None, counted_from: date | None, counted_to: date | None) -> Result[AnalyticsAiDTO, WriteError]:
     ai_ret = get_ai_data(user_id)
     if ai_ret.is_err:
         return Result.err(ai_ret.err_value)
 
     ai = ai_ret.ok_value
-    analytics_ret = get_analytics(user_id, period, media_type)
+    analytics_ret = get_analytics(user_id, period, media_type, counted_from, counted_to)
     if analytics_ret.is_err:
         return Result.err(analytics_ret.err_value)
 

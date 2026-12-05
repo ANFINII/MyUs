@@ -21,6 +21,7 @@ import AnalyticsFunnel from './Funnel'
 import AnalyticsHighlight from './Highlight'
 import AnalyticsLayer from './Layer'
 import AnalyticsPost from './Post'
+import AnalyticsRange from './Range'
 import AnalyticsSale from './Sale'
 import AnalyticsSourceTrend from './SourceTrend'
 import AnalyticsSources from './Sources'
@@ -52,7 +53,9 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
   const handleToggle = (key: BlockKey) => () => setCloseds(isOpen(key) ? [...closeds, key] : closeds.filter((closed) => closed !== key))
   const handleToggleAll = () => setCloseds(isAllClosed ? [] : [...BLOCK_KEYS])
 
-  const handlePeriod = (period: AnalyticsPeriod) => router.push({ pathname: router.pathname, query: { ...router.query, period } })
+  const isRange = params.countedFrom !== undefined
+  const handlePeriod = (period: AnalyticsPeriod) => router.push({ pathname: router.pathname, query: { ...router.query, period, countedFrom: undefined, countedTo: undefined } })
+  const handleRange = (countedFrom: string, countedTo: string) => router.push({ pathname: router.pathname, query: { ...router.query, countedFrom, countedTo } })
   const handleMediaType = (e: ChangeEvent<HTMLSelectElement>) => {
     router.push({ pathname: router.pathname, query: { ...router.query, mediaType: e.target.value || undefined } })
   }
@@ -107,8 +110,10 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
             {t('manage.analytics.media')}
             <Select value={params.mediaType ?? ''} options={mediaTypeOptions} className={style.media_select} onChange={handleMediaType} />
           </label>
-          <Tabs items={periodItems} selected={params.period} type="pill" onSelect={handlePeriod} />
+          <Tabs items={periodItems} selected={isRange ? undefined : params.period} type="pill" onSelect={handlePeriod} />
         </div>
+
+        <AnalyticsRange params={params} onApply={handleRange} />
 
         <div className={style.fold_all}>
           <Button name={t(isAllClosed ? 'manage.analytics.openAll' : 'manage.analytics.closeAll')} size="s" onClick={handleToggleAll} />
@@ -129,7 +134,7 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
             <AnalyticsSources sources={data.sources} />
           </AnalyticsBlock>
           <AnalyticsBlock isOpen={isOpen('viewer')} onToggle={handleToggle('viewer')}>
-            <AnalyticsViewer series={data.series} period={params.period} countedFrom={data.countedFrom} />
+            <AnalyticsViewer series={data.series} countedFrom={data.countedFrom} />
           </AnalyticsBlock>
         </div>
 
@@ -146,7 +151,7 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
         </AnalyticsBlock>
 
         <AnalyticsBlock isOpen={isOpen('subscriber')} onToggle={handleToggle('subscriber')}>
-          <AnalyticsSubscriber series={data.series} period={params.period} countedFrom={data.countedFrom} />
+          <AnalyticsSubscriber series={data.series} countedFrom={data.countedFrom} />
         </AnalyticsBlock>
 
         {data.posts.length > 0 && (

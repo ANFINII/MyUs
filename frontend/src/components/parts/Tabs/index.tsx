@@ -9,7 +9,7 @@ interface TabItem<T extends string> {
 
 interface Props<T extends string> {
   items: TabItem<T>[]
-  selected: T
+  selected?: T
   type?: 'line' | 'pill'
   onSelect: (key: T) => void
 }

@@ -3452,6 +3452,40 @@
               ]
             },
             "required": false
+          },
+          {
+            "in": "query",
+            "name": "counted_from",
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Counted From"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
+            "name": "counted_to",
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Counted To"
+            },
+            "required": false
           }
         ],
         "responses": {
@@ -13641,6 +13675,30 @@
                 "type": "null"
               }
             ]
+          },
+          "counted_from": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Counted From"
+          },
+          "counted_to": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Counted To"
           }
         },
         "required": [
