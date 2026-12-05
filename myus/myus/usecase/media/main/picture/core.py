@@ -6,8 +6,7 @@ from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, 
 from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.picture.interface import PictureInterface
 from myus.domain.media.validation import validate_published_at, update_published_at
-from myus.domain.product.price.data import PriceData
-from myus.domain.product.product.data import ProductData, ProductItemData
+from myus.domain.product.product.data import PriceData, ProductData, ProductItemData
 from myus.domain.product.product.validation import standard_price_max
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
@@ -412,8 +411,9 @@ def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_images:
             type=ProductType.PICTURE,
             name="",
             status=status,
-            price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price),
             items=[ProductItemData(object_type=ProductItemType.PICTURE, object_id=obj.id)],
+            price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price, created_at=datetime.min),
+            past_prices=[],
         )
 
     uploaded_images = [convert_picture_upload(save_picture_upload(i, obj.channel.ulid)) for i in new_images]

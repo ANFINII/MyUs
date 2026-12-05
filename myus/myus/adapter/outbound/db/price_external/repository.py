@@ -1,11 +1,11 @@
 from django.db.models import Q
 from myus.db.models.product import PriceExternal
-from myus.domain.product.price_external.data import PriceExternalData
-from myus.domain.product.price_external.interface import FilterOption, PageOption, SortOption, PriceExternalInterface
-from myus.domain.product.price_external.validation import validate
+from myus.domain.price_external.data import PriceExternalData
+from myus.domain.price_external.interface import FilterOption, PageOption, SortOption, PriceExternalInterface
+from myus.domain.price_external.validation import validate
 from myus.utils.common.result import FatalError, Result
 from ._convert import convert_data, marshal_data
-from ...common import get_save_new_ids, page_queryset, sort_ids
+from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
 PRICE_EXTERNAL_FIELDS = ["price_id", "external_id", "provider"]

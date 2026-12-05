@@ -3,7 +3,7 @@ from django.db.models import Prefetch, Q
 from django.db.models.query import QuerySet
 from myus.db.models.product import Price, Product, ProductItem
 from myus.domain.product.product.data import ProductData
-from myus.domain.product.product.interface import FilterOption, PageOption, SortOption, ProductInterface
+from myus.domain.product.product.interface import FilterOption, PageOption, ProductInterface, SortOption
 from myus.domain.product.product.validation import validate
 from myus.utils.common.result import FatalError, Result
 from ._convert import convert_data, is_same_price, item_field, marshal_data, marshal_item, marshal_price
@@ -15,7 +15,7 @@ PRODUCT_FIELDS = ["owner_id", "type", "name", "status"]
 
 class ProductRepository(ProductInterface):
     def queryset(self) -> QuerySet[Product]:
-        return Product.objects.prefetch_related(Prefetch("prices", queryset=Price.objects.filter(is_active=True)), "items")
+        return Product.objects.prefetch_related(Prefetch("prices", queryset=Price.objects.order_by("created_at", "id")), "items")
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
@@ -30,6 +30,8 @@ class ProductRepository(ProductInterface):
             q_list.append(Q(name=filter.name))
         if len(filter.price_ids) > 0:
             q_list.append(Q(prices__id__in=filter.price_ids))
+        if len(filter.price_ulids) > 0:
+            q_list.append(Q(prices__ulid__in=filter.price_ulids))
         if filter.object_type is not None:
             q_list.append(Q(**{f"items__{item_field(filter.object_type)}_id__in": filter.object_ids}))
 
@@ -78,4 +80,3 @@ class ProductRepository(ProductInterface):
             return Result.ok(None)
         Product.objects.filter(id__in=ids).delete()
         return Result.ok(None)
-

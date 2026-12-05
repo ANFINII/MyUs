@@ -11,8 +11,7 @@ from myus.domain.payment.purchase.data import PurchaseData
 from myus.domain.payment.purchase.interface import FilterOption as PurchaseFilterOption, PageOption as PurchasePageOption, SortOption as PurchaseSortOption, PurchaseInterface
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
 from myus.domain.payment.transaction.state import TransactionDetail
-from myus.domain.product.price.data import PriceData
-from myus.domain.product.price.interface import PriceInterface
+from myus.domain.product.product.data import PriceData
 from myus.domain.product.product.interface import FilterOption as ProductFilterOption, PageOption as ProductPageOption, SortOption as ProductSortOption, ProductInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
@@ -25,7 +24,7 @@ from ..ledger.convert import save_recorded_ledger_data, save_linked_ledger_data,
 from ..payout.convert import save_provider_payout_data, save_payout_projection_data, delete_payout_projection_data
 from ..subscription.convert import save_provider_subscription_data, save_subscription_projection_data, delete_subscription_projection_data
 from ..transaction.convert import save_captured_transaction_data, save_refunded_transaction_data, save_transaction_projection_data, delete_transaction_projection_data
-from ...product.convert import get_price_product_data, get_purchase_expires_at_data, get_purchase_price_data, product_code
+from ...product.convert import find_price, get_price_product_data, get_purchase_expires_at_data, product_code, purchase_price
 from ...user.core import get_user_data
 
 
@@ -124,13 +123,8 @@ def save_payment_data(event: PaymentEventData, paid: PaymentPaidContentData) -> 
 
         product = product_ret.ok_value
         code = product_code(product) if product is not None else ""
-        price_repo = injector.get(PriceInterface)
-        prices_ret = price_repo.bulk_get([subscriptions[0].price_id] if subscriptions[0].price_id != 0 else [])
-        if prices_ret.is_err:
-            return Result.err(prices_ret.err_value)
-
-        prices = prices_ret.ok_value
-        price_ulid = prices[0].ulid if len(prices) > 0 else ""
+        price = find_price(product, subscriptions[0].price_id) if product is not None else None
+        price_ulid = price.ulid if price is not None else ""
 
     detail = TransactionDetail(
         external_id=event.external_id,
@@ -186,11 +180,7 @@ def save_purchase_data(event: PaymentEventData, purchase: PurchasePaidContentDat
     products = products_ret.ok_value
     price: PriceData | None = None
     if len(products) > 0:
-        price_ret = get_purchase_price_data(products[0], purchase.price_ulid, purchase.balance.occurred_at)
-        if price_ret.is_err:
-            return Result.err(price_ret.err_value)
-
-        price = price_ret.ok_value
+        price = purchase_price(products[0], purchase.price_ulid, purchase.balance.occurred_at)
 
     detail = TransactionDetail(
         external_id=event.external_id,

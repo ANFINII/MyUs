@@ -1,7 +1,6 @@
 from myus.domain.media.blog.data import BlogData
 from myus.domain.media.blog.interface import BlogInterface
-from myus.domain.product.price.data import PriceData
-from myus.domain.product.product.data import ProductData, ProductItemData
+from myus.domain.product.product.data import PriceData, ProductData, ProductItemData
 from myus.domain.product.product.interface import ProductInterface
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
@@ -29,7 +28,7 @@ def create_blog_data(data: BlogData, price: PriceData | None) -> Result[int, Fat
 
     if price is not None:
         product_repo = injector.get(ProductInterface)
-        product = ProductData(id=0, ulid="", owner_id=data.channel.owner.id, type=ProductType.BLOG, name="", status=ProductStatus.ON_SALE, price=price, items=[ProductItemData(object_type=ProductItemType.BLOG, object_id=new_ids[0])])
+        product = ProductData(id=0, ulid="", owner_id=data.channel.owner.id, type=ProductType.BLOG, name="", status=ProductStatus.ON_SALE, items=[ProductItemData(object_type=ProductItemType.BLOG, object_id=new_ids[0])], price=price, past_prices=[])
         product_ret = product_repo.bulk_save([product])
         if product_ret.is_err:
             return Result.err(product_ret.err_value)

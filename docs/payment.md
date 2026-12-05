@@ -158,11 +158,11 @@ flowchart TB
 - 商品の料金・値段。商品 `product`・払い方 `type`・サブスクの間隔 `interval`・`currency`・`amount`・今の値段か `is_active` を持つ。名前は Stripe の Price に合わせた
 - 払い方 `type` は、買い切りの `OneTime` と、サブスクの `Recurring`。`interval` は `Recurring` のときだけ `Month`・`Year` を入れ、`OneTime` では空にする
 - 商品の種類ごとの払い方は `domain/product/product/validation.py` の `price_type` が決める。メンバーシップは `Recurring`、ほかは `OneTime`。外れると `error.priceType`・`error.priceInterval`
-- 値段を変えても行を書き換えない。Product の repository の `bulk_save` が、今の値段と違えば前の行を `is_active=False` にし、新しい行を足す。同じなら何もしない。1つの商品で `is_active` が真の行は1つ
+- 値段を変えても行を書き換えない。Product の repository の `bulk_save` が、今の値段と違えば前の行を `is_active=False` にし、新しい行を足す。同じなら何もしない。1つの商品で `is_active` が真の行は1つ。`ProductData` は、今の値段 `price` と、前の値段 `past_prices` を持つ。値段の版を読む専用のメソッドは持たない
 - 商品を消すと値段の行も消える
 
 ## PriceExternal
-- 値段と、決済会社の Price の ID `external_id` の対応。値段と決済会社の組で1つ、決済会社と ID の組で1つ
+- 値段と、決済会社の Price の ID `external_id` の対応。`Product` の集約の外で、`domain/price_external/` の `PriceExternalInterface` が読み書きする。値段と決済会社の組で1つ、決済会社と ID の組で1つ
 - 作るのはサブスクの値段 `Recurring` だけ。買い切りは決済のたびに値段を送るので作らない
 - 値段を保存したときには作らず、最初の決済のときに `get_price_external_id_data` が作る。無ければ決済会社の `create_price` で作って保存し、あればそれを使う。決済会社が落ちていても値段の保存は止まらず、買われない値段の分は作らない
 - Stripe では、Product の ID を `prod_` に商品の ulid を付けた形 `stripe_product_id` にして作る。Product の ID を持つテーブルは作らない。名前はメンバーシップならチャンネル名。Price には metadata に `price_ulid` を入れ、作るときの冪等キーも price の ulid にする
@@ -180,7 +180,7 @@ flowchart TB
 
 ## Purchase
 - 誰がどの `Product` を、どの `Price` で、どの取引で買ったか。`Product` と `Price` に FK を PROTECT で張る。買ったかの判定は `Product` で引く。取引で一意。`checkout.session.completed` の反映で作り、返金されたら消す
-- どの値段で買ったかは、決済の metadata の `price_ulid` から `get_purchase_price_data` で引く。値段を変えた後に届いた webhook でも、払った値段が残る。`price_ulid` の無い前の webhook は、支払った日時より前に作られた一番新しい値段にする
+- どの値段で買ったかは、決済の metadata の `price_ulid` から、`ProductData` の値段の中を `purchase_price` で選ぶ。値段を変えた後に届いた webhook でも、払った値段が残る。`price_ulid` の無い前の webhook は、支払った日時より前に作られた一番新しい値段にする
 - 使える期限 `expires_at` が空なら、買ったものはずっと使える。期限を入れるのは、期限つきで売る物だけで、今は有料チャットだけ
 - 有料チャットの期限は、webhook で購入を作るときに `get_purchase_expires_at_data` で決める。チャットに期限 `ends_on` があれば、その日の終わり、つまり次の日の0時。期限が無ければ、支払った日時から30日 `CHAT_PURCHASE_DAYS`
 - 同じ人が同じ商品を何度も買える。期限が切れたら買い直せる。webhook の二重の反映は、取引ごとに1つの購入で防ぐ

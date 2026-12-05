@@ -17,6 +17,7 @@ class FilterOption:
     type: ProductType | None = None
     name: str = ""
     price_ids: list[int] = field(default_factory=list)
+    price_ulids: list[str] = field(default_factory=list)
     object_type: ProductItemType | None = None
     object_ids: list[int] = field(default_factory=list)
 
