@@ -237,6 +237,7 @@
 - フィールドに初期値を付けない
 - フィールドの並びは [order.md](order.md) の「型の項目」
 - 1 つのファイルに複数の Data があるときは、ルートの Data を一番上に置き、子の Data をフィールドの出てくる順に続ける: `ProductData` → `ProductItemData` → `PriceData` → `PriceExternalData`。あとで定義する型を参照してよい
+- 依頼と結果の組は、Interface のメソッドの順に並べる。組の中は、依頼 → 成功 → 失敗 → `type XxxResult`: `PriceCreateData` → `PriceCreatedData` → `PriceCreateFailedData` → `PriceCreateResult`
 - メソッドを持たない
 - 作るときに確かめない。`__post_init__`・ファクトリ・`PositiveMoney` のような型は使わない
 

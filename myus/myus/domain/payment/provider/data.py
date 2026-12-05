@@ -7,24 +7,6 @@ from ..event.data import PaymentEventData, ProviderSubscriptionData
 
 
 @dataclass(frozen=True, slots=True)
-class MarketplaceData:
-    seller_id: str
-    application_fee: MoneyData
-
-
-@dataclass(frozen=True, slots=True)
-class CustomerData:
-    user_ulid: str
-    email: str
-
-
-@dataclass(frozen=True, slots=True)
-class RedirectUrlsData:
-    success_url: str
-    cancel_url: str
-
-
-@dataclass(frozen=True, slots=True)
 class PriceCreateData:
     product_ulid: str
     price_ulid: str
@@ -63,15 +45,33 @@ class CheckoutData:
 
 
 @dataclass(frozen=True, slots=True)
-class CheckoutSessionData:
-    external_id: str
-    provider: PaymentProvider
-    redirect_url: str
+class CustomerData:
+    user_ulid: str
+    email: str
+
+
+@dataclass(frozen=True, slots=True)
+class RedirectUrlsData:
+    success_url: str
+    cancel_url: str
+
+
+@dataclass(frozen=True, slots=True)
+class MarketplaceData:
+    seller_id: str
+    application_fee: MoneyData
 
 
 @dataclass(frozen=True, slots=True)
 class CheckoutCreatedData:
     session: CheckoutSessionData
+
+
+@dataclass(frozen=True, slots=True)
+class CheckoutSessionData:
+    external_id: str
+    provider: PaymentProvider
+    redirect_url: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -113,20 +113,6 @@ type CancelResult = CancelSuccessData | CancelFailedData
 
 
 @dataclass(frozen=True, slots=True)
-class RefundSuccessData:
-    amount: MoneyData
-
-
-@dataclass(frozen=True, slots=True)
-class RefundFailedData:
-    error: RefundError
-    message: str
-
-
-type RefundResult = RefundSuccessData | RefundFailedData
-
-
-@dataclass(frozen=True, slots=True)
 class RevokeSuccessData:
     subscription: ProviderSubscriptionData
 
@@ -138,6 +124,20 @@ class RevokeFailedData:
 
 
 type RevokeResult = RevokeSuccessData | RevokeFailedData
+
+
+@dataclass(frozen=True, slots=True)
+class RefundSuccessData:
+    amount: MoneyData
+
+
+@dataclass(frozen=True, slots=True)
+class RefundFailedData:
+    error: RefundError
+    message: str
+
+
+type RefundResult = RefundSuccessData | RefundFailedData
 
 
 @dataclass(frozen=True, slots=True)
