@@ -3,7 +3,7 @@ from collections.abc import Callable
 from myus.db.models.channel import Channel
 from myus.db.models.product import Price, Product, ProductItem
 from myus.db.models.user import User
-from myus.usecase.payment.product.core import create_product_checkout
+from myus.usecase.product.core import create_product_checkout
 from myus.utils.common.result import ValidationError
 from myus.utils.enum.i18n import Currency, Locale
 from myus.utils.enum.payment import PriceType, ProductStatus, ProductType

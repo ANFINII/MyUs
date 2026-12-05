@@ -1,4 +1,4 @@
-from myus.domain.payment.product.data import ProductData
+from myus.domain.product.product.data import ProductData
 from .schema import MoneyOut, ProductOut
 
 

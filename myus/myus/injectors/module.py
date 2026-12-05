@@ -26,14 +26,14 @@ from myus.adapter.outbound.db.payment.customer.repository import PaymentCustomer
 from myus.adapter.outbound.db.payment.event.repository import PaymentEventRepository
 from myus.adapter.outbound.db.payment.ledger.repository import LedgerEntryRepository
 from myus.adapter.outbound.db.payment.payout.repository import PayoutRepository
-from myus.adapter.outbound.db.payment.product.repository import ProductRepository
-from myus.adapter.outbound.db.payment.price.repository import PriceRepository
-from myus.adapter.outbound.db.payment.price_external.repository import PriceExternalRepository
 from myus.adapter.outbound.db.payment.price_notice.repository import PriceNoticeRepository
 from myus.adapter.outbound.db.payment.purchase.repository import PurchaseRepository
 from myus.adapter.outbound.db.payment.seller.repository import PaymentSellerRepository
 from myus.adapter.outbound.db.payment.subscription.repository import SubscriptionRepository
 from myus.adapter.outbound.db.payment.transaction.repository import TransactionRepository
+from myus.adapter.outbound.db.product.product.repository import ProductRepository
+from myus.adapter.outbound.db.product.price.repository import PriceRepository
+from myus.adapter.outbound.db.product.price_external.repository import PriceExternalRepository
 from myus.adapter.outbound.db.playlist.repository import PlaylistRepository
 from myus.adapter.outbound.db.relation.repository import RelationRepository
 from myus.adapter.outbound.db.search_tag.repository import SearchTagRepository
@@ -77,9 +77,6 @@ from myus.domain.payment.ledger.event import LEDGER_EVENT_CLASSES
 from myus.domain.payment.ledger.interface import LedgerEntryInterface
 from myus.domain.payment.payout.event import PAYOUT_EVENT_CLASSES
 from myus.domain.payment.payout.interface import PayoutInterface
-from myus.domain.payment.product.interface import ProductInterface
-from myus.domain.payment.price.interface import PriceInterface
-from myus.domain.payment.price_external.interface import PriceExternalInterface
 from myus.domain.payment.price_notice.interface import PriceNoticeInterface
 from myus.domain.payment.provider.interface import PaymentInterface
 from myus.domain.payment.purchase.interface import PurchaseInterface
@@ -88,6 +85,9 @@ from myus.domain.payment.subscription.event import SUBSCRIPTION_EVENT_CLASSES
 from myus.domain.payment.transaction.event import TRANSACTION_EVENT_CLASSES
 from myus.domain.payment.subscription.interface import SubscriptionInterface
 from myus.domain.payment.transaction.interface import TransactionInterface
+from myus.domain.product.product.interface import ProductInterface
+from myus.domain.product.price.interface import PriceInterface
+from myus.domain.product.price_external.interface import PriceExternalInterface
 from myus.domain.playlist.interface import PlaylistInterface
 from myus.domain.relation.interface import RelationInterface
 from myus.domain.search_tag.interface import SearchTagInterface

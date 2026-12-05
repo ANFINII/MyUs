@@ -1,5 +1,5 @@
 from myus.db.models.product import Price
-from myus.domain.payment.price.data import PriceData
+from myus.domain.product.price.data import PriceData
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.payment import PriceInterval, PriceType
 

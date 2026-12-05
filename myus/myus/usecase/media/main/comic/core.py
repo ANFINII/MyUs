@@ -6,8 +6,8 @@ from myus.domain.media.comic.data import ComicData
 from myus.domain.media.comic.interface import ComicInterface
 from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, SortOption
 from myus.domain.media.validation import validate_published_at, update_published_at
-from myus.domain.payment.price.data import PriceData
-from myus.domain.payment.product.data import ProductData, ProductItemData
+from myus.domain.product.price.data import PriceData
+from myus.domain.product.product.data import ProductData, ProductItemData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, ForbiddenError, NotFoundError, Result, WriteError, InputError, ValidationError
@@ -31,8 +31,8 @@ from ...metadata.category.convert import get_category_data
 from ....channel.core import get_channel_data
 from ....notification.convert import create_notification_data, create_publish_notification_data
 from ....payment.membership.convert import get_channel_member_data, check_limited_data
-from ....payment.product.convert import get_product_data, get_purchase_ids_data, get_product_purchase_ids_data
 from ....payment.seller.convert import get_seller_currency_data
+from ....product.convert import get_product_data, get_purchase_ids_data, get_product_purchase_ids_data
 
 
 @Result.shield_exception()

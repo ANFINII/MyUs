@@ -1,6 +1,6 @@
 from myus.domain.media.comic.data import ComicData
 from myus.domain.media.comic.interface import ComicInterface
-from myus.domain.payment.product.data import ProductData
+from myus.domain.product.product.data import ProductData
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.analytics import AnalyticsObjectType
@@ -12,7 +12,7 @@ from ...interaction.comment.convert import delete_comments_data
 from ...metadata.relation.convert import delete_media_relation_data
 from ....analytics.convert import delete_analytics_data, save_analytics_data
 from ....notification.convert import delete_notification_data
-from ....payment.product.convert import delete_products_data, save_product_data
+from ....product.convert import delete_products_data, save_product_data
 
 
 @Result.shield_exception()

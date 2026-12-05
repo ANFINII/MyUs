@@ -1,7 +1,7 @@
 from django.db.models import Q
 from myus.db.models.product import Price
-from myus.domain.payment.price.data import PriceData
-from myus.domain.payment.price.interface import FilterOption, PageOption, SortOption, PriceInterface
+from myus.domain.product.price.data import PriceData
+from myus.domain.product.price.interface import FilterOption, PageOption, SortOption, PriceInterface
 from myus.utils.common.result import FatalError, Result
 from ._convert import convert_data
 from ...common import page_queryset, sort_ids
