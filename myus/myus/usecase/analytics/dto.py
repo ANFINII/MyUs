@@ -38,6 +38,16 @@ class AnalyticsWorkDTO:
 
 
 @dataclass(frozen=True, slots=True)
+class AnalyticsSaleDTO:
+    media_type: MediaType
+    ulid: str
+    title: str
+    image: str
+    sale_count: int
+    amount: int
+
+
+@dataclass(frozen=True, slots=True)
 class AnalyticsPostDTO:
     media_type: MediaType
     ulid: str
@@ -72,6 +82,7 @@ class AnalyticsDTO:
     previous_viewer_layer: AnalyticsViewerLayerDTO
     sources: list[AnalyticsSourceDTO]
     works: list[AnalyticsWorkDTO]
+    sales: list[AnalyticsSaleDTO]
     posts: list[AnalyticsPostDTO]
     earning: AnalyticsEarningDTO | None
 

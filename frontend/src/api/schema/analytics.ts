@@ -49,6 +49,15 @@ export interface AnalyticsWorkOut {
   viewCount: number
 }
 
+export interface AnalyticsSaleOut {
+  mediaType: MediaType
+  ulid: string
+  title: string
+  image: string
+  saleCount: number
+  amount: number
+}
+
 export interface AnalyticsCompareIn {
   metric: AnalyticsCompareMetric
 }
@@ -88,6 +97,7 @@ export interface AnalyticsOut {
   previousViewerLayer: AnalyticsViewerLayerOut
   sources: AnalyticsSourceOut[]
   works: AnalyticsWorkOut[]
+  sales: AnalyticsSaleOut[]
   posts: AnalyticsPostOut[]
   earning?: AnalyticsEarningOut
 }
