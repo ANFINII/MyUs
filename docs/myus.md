@@ -431,7 +431,7 @@
 - アナリティクスの土台。分析する対象 `object_type`・`object_id` ごとに1行で、`AnalyticsDaily` などの記録がここにつながる
 - 対象は6つのメディアとチャンネルとユーザー。投稿者 `owner`・チャンネル `channel`・カテゴリー `category`・公開日時 `published_at`・消えた日時 `deleted_at` を持つ。ユーザーの対象は `channel`・`category` が空で、チャンネルの対象は `category` が空。公開日時は、メディアは公開日時、チャンネルは作成日時、ユーザーは登録日時
 - 行は、その対象に初めて数を足すときに作る
-- `AnalyticsDaily` と `AnalyticsViewer` は `Analytics` の集約に入れる。`domain/analytics/` の `AnalyticsInterface` の1つで、`Analytics` の読み書きと、日ごとの数の足し方・合計の読み方をまとめる。日ごとの数と視聴者は行が多いので、`AnalyticsData` の中には持たせず、`save_daily`・`sum_daily_by_day`・`bulk_save_viewer`・`sum_viewer_by_day` などで扱う
+- `AnalyticsDaily` と `AnalyticsViewer` は `Analytics` の集約のルートに入らない。`domain/analytics/daily/` の `AnalyticsDailyInterface` と、`domain/analytics/viewer/` の `AnalyticsViewerInterface` が、それぞれ読み書きする。日ごとの数と視聴者は行が多いので、`AnalyticsData` の中には持たせず、`AnalyticsDailyInterface` の `save`・`sum_by_day`、`AnalyticsViewerInterface` の `bulk_save`・`sum_by_day` などで扱う
 - `channel`・`category`・`published_at` は、メディアを保存したとき `save_analytics_data` で合わせる。メディアを消したとき `delete_analytics_data` が `deleted_at` に消した日時を入れ、行と数は残す
 - 投稿者 `owner` は、作品を消しても投稿者の合計から抜けないように行に持つ
 
@@ -470,16 +470,16 @@
 
 - 読むのは `GET /analytics?period=28&media_type=Video`・`get_analytics`。料金プランの `is_analytics` が無い人は断る `error.analyticsPlanRequired`
   - 期間 `AnalyticsPeriod` は 7・28・90・365 日。今日までの期間と、その前の同じ長さの期間を読む
-  - 何の数かごとに、日ごとの数 `counts` と前の期間の日ごとの数 `previous_counts` を返す。合計は DB で日ごとに足す `sum_daily_by_day`
+  - 何の数かごとに、日ごとの数 `counts` と前の期間の日ごとの数 `previous_counts` を返す。合計は DB で日ごとに足す `sum_by_day`
   - 作品ごとの閲覧数は、期間に多く見られた上位10件。DB で作品ごとに足す `sum_by_object`。消した作品は出さない
   - 作品の閲覧と、ユーザーページの閲覧 `userpage` は分けて返す。日ごとに足すときは、メディアの行と、チャンネル・ユーザーの登録とフォローの行と、ユーザーページの閲覧の行を別々に読む
-  - どこから来たか `sources` は、期間の作品の閲覧を入口ごとに足し、多い順に返す。入口ごとの合計 `count` と、日ごとの数 `counts` を持つ。DB で入口と日ごとに足す `sum_daily_by_source_day`。入口が空の、記録を始める前の行は数えない。FE は多い4つと、残りをまとめた「ほかの流入元」を積み上げ面にする
+  - どこから来たか `sources` は、期間の作品の閲覧を入口ごとに足し、多い順に返す。入口ごとの合計 `count` と、日ごとの数 `counts` を持つ。DB で入口と日ごとに足す `sum_by_source_day`。入口が空の、記録を始める前の行は数えない。FE は多い4つと、残りをまとめた「ほかの流入元」を積み上げ面にする
   - メディアで絞ると、閲覧・いいね・コメントと作品ごとの閲覧数が絞られる。登録とフォローは絞らない
   - 売上は口座を登録した人にだけ返す。帳簿の `Transfer`・`TransferReversal` を日ごとに足す。通貨は円
 
 ##### 1つの作品の読み方
 
-- 1つの作品は `GET /analytics/{media_type}/{ulid}?period=28`・`get_media_analytics`。持ち主の作品だけ返し、ほかの人の作品は `error.forbidden` で断る。閲覧・いいね・コメントの推移と、どこから来たか、区間ごとに通った回数 `retention`、作品の閲覧数・いいねの合計を返す。`retention` は期間の行を `get_ids` → `bulk_get` で読んで足す。同じ持ち主の、同じ種類の作品すべての区間ごとの回数 `average_retention` も返す。DB で区間ごとに足す `sum_daily_by_position`。FE は2つを、最初の区間に対する割合にして重ね、前の区間から一番下がった所に印を付ける。売上は返さない
+- 1つの作品は `GET /analytics/{media_type}/{ulid}?period=28`・`get_media_analytics`。持ち主の作品だけ返し、ほかの人の作品は `error.forbidden` で断る。閲覧・いいね・コメントの推移と、どこから来たか、区間ごとに通った回数 `retention`、作品の閲覧数・いいねの合計を返す。`retention` は期間の行を `get_ids` → `bulk_get` で読んで足す。同じ持ち主の、同じ種類の作品すべての区間ごとの回数 `average_retention` も返す。DB で区間ごとに足す `sum_by_position`。FE は2つを、最初の区間に対する割合にして重ね、前の区間から一番下がった所に印を付ける。売上は返さない
 
 #### AnalyticsViewer
 
@@ -492,7 +492,7 @@
 ##### 視聴者の層
 
 - `GET /analytics` の `viewer_layer`・`previous_viewer_layer` が、ログインしている人を、期間の中で見に来た日の数で3つに分けた人数を返す。1日だけ `once`・2〜3日 `occasional`・4日以上 `frequent`。境目は `ANALYTICS_VIEWER_OCCASIONAL_DAYS`・`ANALYTICS_VIEWER_FREQUENT_DAYS`
-- `AnalyticsViewer` の行から、持ち主のチャンネルの視聴者を、人ごとの見に来た日の数で数える `count_viewer_by_days`。前の期間は、同じ長さのすぐ前の期間
+- `AnalyticsViewer` の行から、持ち主のチャンネルの視聴者を、人ごとの見に来た日の数で数える `AnalyticsViewerInterface` の `count_by_days`。前の期間は、同じ長さのすぐ前の期間
 - 「新しい視聴者」（初めて来た人）とは別の分け方。FE は割合の帯にして、今の期間と前の期間を並べる
 
 ##### 投稿の効果
