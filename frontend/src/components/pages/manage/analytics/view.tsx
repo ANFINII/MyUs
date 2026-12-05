@@ -4,6 +4,7 @@ import { AnalyticsIn, AnalyticsOut, AnalyticsWorkOut } from 'api/schema/analytic
 import { AnalyticsPeriod, MediaType } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
 import { WATCH_MEDIA_TYPES } from 'utils/functions/common'
+import cx from 'utils/functions/cx'
 import { useAnalytics } from 'components/hooks/useAnalytics'
 import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
@@ -29,7 +30,21 @@ import AnalyticsSummary from './Summary'
 import AnalyticsViewer from './Viewer'
 import AnalyticsWeekday from './Weekday'
 
-const RANGE_VALUE = 'range'
+const TOC_GROUP: Record<string, string> = {
+  highlight: 'main',
+  ai: 'main',
+  summary: 'main',
+  sources: 'reach',
+  viewer: 'viewer',
+  layer: 'viewer',
+  funnel: 'reach',
+  sourceTrend: 'reach',
+  subscriber: 'viewer',
+  post: 'reaction',
+  weekday: 'watch',
+  works: 'reaction',
+  sales: 'watch',
+}
 
 const BLOCK_KEYS = ['highlight', 'ai', 'summary', 'sources', 'viewer', 'layer', 'funnel', 'sourceTrend', 'subscriber', 'post', 'weekday', 'works', 'sales'] as const
 
@@ -57,9 +72,6 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
   const isRange = params.countedFrom !== undefined
   const handlePeriod = (period: AnalyticsPeriod) => router.push({ pathname: router.pathname, query: { ...router.query, period, countedFrom: undefined, countedTo: undefined } })
   const handleRange = (countedFrom: string, countedTo: string) => router.push({ pathname: router.pathname, query: { ...router.query, countedFrom, countedTo } })
-  const handlePeriodSelect = (e: ChangeEvent<HTMLSelectElement>) => {
-    if (e.target.value !== RANGE_VALUE) handlePeriod(e.target.value as AnalyticsPeriod)
-  }
   const handleGo = (key: BlockKey) => () => {
     if (!isOpen(key)) handleToggle(key)()
   }
@@ -67,10 +79,6 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
     router.push({ pathname: router.pathname, query: { ...router.query, mediaType: e.target.value || undefined } })
   }
 
-  const periodOptions = [
-    ...periodItems.map((item) => ({ label: item.label, value: item.key })),
-    ...(isRange ? [{ label: t('manage.analytics.rangeSelected'), value: RANGE_VALUE }] : []),
-  ]
   const mediaTypeOptions = [{ label: t('manage.analytics.all'), value: '' }, ...Object.values(MediaType).map((type) => ({ label: type, value: type }))]
 
   if (!isPlan || !data) {
@@ -134,10 +142,16 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
     <Main title="Analytics" type="table" isFooter={false}>
       <div className={style.layout}>
         <aside className={style.side}>
-          <label className={style.side_field}>
+          <div className={style.side_field}>
             <span className={style.side_label}>{t('manage.analytics.periodLabel')}</span>
-            <Select value={isRange ? RANGE_VALUE : params.period} options={periodOptions} className={style.side_select} onChange={handlePeriodSelect} />
-          </label>
+            <div className={style.pills}>
+              {periodItems.map((item) => (
+                <button key={item.key} type="button" className={cx(style.pill, !isRange && params.period === item.key && style.pill_on)} onClick={() => handlePeriod(item.key)}>
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
           <AnalyticsRange params={params} onApply={handleRange} />
           <label className={style.side_field}>
             <span className={style.side_label}>{t('manage.analytics.media')}</span>
@@ -147,10 +161,14 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
             <span className={style.side_label}>{t('manage.analytics.toc')}</span>
             {tocKeys.map((key) => (
               <a key={key} href={`#${key}`} className={style.toc_link} onClick={handleGo(key)}>
+                <span className={cx(style.toc_dot, style[`toc_dot_${TOC_GROUP[key]}`])} />
                 {blockLabels[key]}
               </a>
             ))}
           </nav>
+          <a href="#ai" className={style.side_ai} onClick={handleGo('ai')}>
+            {t('manage.analytics.aiOpen')}
+          </a>
           <Button name={t(isAllClosed ? 'manage.analytics.openAll' : 'manage.analytics.closeAll')} size="s" onClick={handleToggleAll} />
         </aside>
 
