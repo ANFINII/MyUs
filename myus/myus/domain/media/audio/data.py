@@ -7,14 +7,6 @@ from ...hashtag.data import HashtagData
 
 
 @dataclass(frozen=True, slots=True)
-class HiresData:
-    id: int
-    file: str
-    sample_rate: int
-    bit_depth: int
-
-
-@dataclass(frozen=True, slots=True)
 class AudioData:
     id: int
     ulid: str
@@ -36,3 +28,11 @@ class AudioData:
     category: CategoryData
     hashtags: list[HashtagData]
     hires: HiresData | None
+
+
+@dataclass(frozen=True, slots=True)
+class HiresData:
+    id: int
+    file: str
+    sample_rate: int
+    bit_depth: int

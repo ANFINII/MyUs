@@ -5,16 +5,22 @@ from myus.utils.enum.payment import PaymentProvider, PriceInterval, PriceType, P
 
 
 @dataclass(frozen=True, slots=True)
-class ProductItemData:
-    object_type: ProductItemType
-    object_id: int
+class ProductData:
+    id: int
+    ulid: str
+    owner_id: int
+    type: ProductType
+    name: str
+    status: ProductStatus
+    items: list[ProductItemData]
+    price: PriceData
+    past_prices: list[PriceData]
 
 
 @dataclass(frozen=True, slots=True)
-class PriceExternalData:
-    id: int
-    external_id: str
-    provider: PaymentProvider
+class ProductItemData:
+    object_type: ProductItemType
+    object_id: int
 
 
 @dataclass(frozen=True, slots=True)
@@ -30,13 +36,7 @@ class PriceData:
 
 
 @dataclass(frozen=True, slots=True)
-class ProductData:
+class PriceExternalData:
     id: int
-    ulid: str
-    owner_id: int
-    type: ProductType
-    name: str
-    status: ProductStatus
-    items: list[ProductItemData]
-    price: PriceData
-    past_prices: list[PriceData]
+    external_id: str
+    provider: PaymentProvider

@@ -3,14 +3,6 @@ from datetime import datetime
 
 
 @dataclass(frozen=True, slots=True)
-class ChannelOwnerData:
-    id: int
-    ulid: str
-    nickname: str
-    avatar: str
-
-
-@dataclass(frozen=True, slots=True)
 class ChannelData:
     id: int
     ulid: str
@@ -22,3 +14,11 @@ class ChannelData:
     archived_at: datetime | None
     created_at: datetime
     owner: ChannelOwnerData
+
+
+@dataclass(frozen=True, slots=True)
+class ChannelOwnerData:
+    id: int
+    ulid: str
+    nickname: str
+    avatar: str
