@@ -377,6 +377,7 @@ BE の router と FE の `api/internal` の関数の対応。
 | `create_impression` | POST | `/api/analytics/impression` | `postAnalyticsImpression`（analytics.ts） |
 | `create_ai` | POST | `/api/analytics/ai` | `postAnalyticsAi`（analytics.ts） |
 | `create_media_ai` | POST | `/api/analytics/{media_type}/{ulid}/ai` | `postAnalyticsMediaAi`（analytics.ts） |
+| `create_compare_ai` | POST | `/api/analytics/compare/ai` | `postAnalyticsCompareAi`（analytics.ts） |
 
 ## FE だけの型
 
