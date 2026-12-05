@@ -61,7 +61,7 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const [tab, setTab] = useState<TabKey>('overview')
   const [closeds, setCloseds] = useState<BlockKey[]>([])
-  const { periodItems, formatCount, reachCards, countCards, watchCards, viewerCards, gainedLostCards, userpageCard, earningCard } = useAnalytics()
+  const { periodItems, formatCount, reachCards, countCards, watchCards, viewerCards, gainedLostCards, userpageCard, earningCard, earningEmptyCard } = useAnalytics()
 
   const isAllClosed = closeds.length === BLOCK_KEYS.length
   const isOpen = (key: BlockKey) => !closeds.includes(key)
@@ -96,10 +96,10 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
     ...reactionCards,
     ...gainedLostCards(data.series),
     userpageCard(data.userpage),
-    ...(data.earning ? [earningCard(data.earning)] : []),
+    data.earning ? earningCard(data.earning) : earningEmptyCard(),
   ]
 
-  const tabKeys = TAB_KEYS.filter((key) => key !== 'earning' || data.sales.length > 0)
+  const tabKeys = TAB_KEYS
   const currentTab = tabKeys.includes(tab) ? tab : 'overview'
   const tabLabels: Record<TabKey, string> = {
     overview: t('manage.analytics.tabOverview'),
@@ -228,9 +228,16 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
           )}
           {currentTab === 'earning' && (
             <>
-              <AnalyticsBlock isOpen={isOpen('sales')} onToggle={handleToggle('sales')}>
-                <AnalyticsSale sales={data.sales} period={params.period} />
-              </AnalyticsBlock>
+              {data.sales.length > 0 ? (
+                <AnalyticsBlock isOpen={isOpen('sales')} onToggle={handleToggle('sales')}>
+                  <AnalyticsSale sales={data.sales} period={params.period} />
+                </AnalyticsBlock>
+              ) : (
+                <section className={style.section}>
+                  <h2 className={style.section_title}>{t('manage.analytics.sales')}</h2>
+                  <p className={style.note}>{t(data.earning ? 'manage.analytics.saleEmpty' : 'manage.analytics.earningEmpty')}</p>
+                </section>
+              )}
             </>
           )}
         </div>

@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AnalyticsCard } from 'types/internal/analytics'
-import { analyticsCardGroupMap } from 'utils/constants/map'
+import { analyticsCardGroupMap, analyticsCardTabMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
 import { useAnalytics } from 'components/hooks/useAnalytics'
 import ButtonExpand from 'components/parts/Button/Expand'
 import Chart from 'components/parts/Chart'
 import IconCaret from 'components/parts/Icon/Caret'
-import Sparkline from 'components/parts/Sparkline'
+import Tabs from 'components/parts/Tabs'
 import style from '../Analytics.module.scss'
 
 interface Props {
@@ -22,31 +22,42 @@ export default function AnalyticsSummary(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
   const { dateLabels } = useAnalytics()
+  const [tabKey, setTabKey] = useState<string>('reach')
   const [cardKey, setCardKey] = useState<string>('view')
 
-  const card = cards.find((c) => c.key === cardKey) ?? cards[0]!
+  const tabItems = (['reach', 'watch', 'growth'] as const)
+    .filter((key) => cards.some((c) => analyticsCardTabMap[c.key] === key))
+    .map((key) => ({ key, label: t(`manage.analytics.cardTab.${key}`) }))
+  const currentTab = tabItems.some((item) => item.key === tabKey) ? tabKey : (tabItems[0]?.key ?? 'reach')
+  const tabCards = cards.filter((c) => analyticsCardTabMap[c.key] === currentTab)
+  const handleTab = (key: string) => {
+    setTabKey(key)
+    setCardKey(cards.find((c) => analyticsCardTabMap[c.key] === key)?.key ?? '')
+  }
+
+  const card = tabCards.find((c) => c.key === cardKey) ?? tabCards[0] ?? cards[0]!
   const title = t('manage.analytics.trend', { name: card.label })
   const labels = dateLabels(countedFrom, card.values.length, 1)
 
   return (
     <>
+      <Tabs items={tabItems} selected={currentTab} type="pill" onSelect={handleTab} />
       <div className={style.cards}>
-        {cards.map((c) => (
+        {tabCards.map((c) => (
           <button key={c.key} type="button" className={cx(style.card, c.key === card.key && style.active)} onClick={() => setCardKey(c.key)}>
             <span className={style.card_label}>
               <span className={cx(style.card_dot, style[`card_dot_${analyticsCardGroupMap[c.key] ?? 'reach'}`])} />
-              {c.label}
+              <span className={style.card_name}>{c.label}</span>
             </span>
-            <span className={style.card_total}>{c.total}</span>
-            {c.isUp === undefined && c.note && <span className={style.card_note}>{c.note}</span>}
-            <span className={style.card_foot}>
+            <span className={style.card_main}>
+              <span className={style.card_total}>{c.total}</span>
               {c.isUp !== undefined && (
                 <span className={cx(style.chip, c.isUp ? style.chip_up : style.chip_down)} title={t('manage.analytics.rate', { rate: c.note })}>
                   <IconCaret size="10" type={c.isUp ? 'up' : 'down'} />
                   {c.note}
                 </span>
               )}
-              <Sparkline values={c.values} />
+              {c.isUp === undefined && c.note && <span className={style.card_note}>{c.note}</span>}
             </span>
             {c.sub && <span className={style.card_note}>{c.sub}</span>}
           </button>
@@ -68,7 +79,18 @@ export default function AnalyticsSummary(props: Props): React.JSX.Element {
             {onToggle && <ButtonExpand title={isOpen ? t('action.collapse') : t('action.expand')} size="l" isExpand={isOpen} onClick={onToggle} />}
           </div>
         </div>
-        <Chart label={title} values={card.values} previousValues={card.previousValues} labels={labels} previousLabel={t('manage.analytics.previousPeriod')} formatValue={card.formatValue} />
+        {card.values.length === 0 ? (
+          <p className={style.note}>{t('manage.analytics.earningEmpty')}</p>
+        ) : (
+          <Chart
+            label={title}
+            values={card.values}
+            previousValues={card.previousValues}
+            labels={labels}
+            previousLabel={t('manage.analytics.previousPeriod')}
+            formatValue={card.formatValue}
+          />
+        )}
         <p className={style.note}>{t('manage.analytics.note')}</p>
       </section>
     </>

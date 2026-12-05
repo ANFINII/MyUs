@@ -75,3 +75,19 @@ export const analyticsCardGroupMap: Record<string, string> = {
   follower: 'viewer',
   earning: 'earning',
 }
+
+export const analyticsCardTabMap: Record<string, string> = {
+  impression: 'reach',
+  ctr: 'reach',
+  view: 'reach',
+  userpage: 'reach',
+  watch: 'watch',
+  average: 'watch',
+  newViewer: 'watch',
+  returningViewer: 'watch',
+  like: 'growth',
+  comment: 'growth',
+  subscriber: 'growth',
+  follower: 'growth',
+  earning: 'growth',
+}

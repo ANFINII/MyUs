@@ -217,8 +217,9 @@
 
   .cards {
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    align-items: start;
     gap: 12px;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   }
 
   .card {
@@ -227,7 +228,7 @@
     align-items: flex-start;
     gap: 4px;
     min-width: 0;
-    padding: 16px 18px;
+    padding: 12px 16px;
     font: inherit;
     text-align: left;
     color: rgb(60, 60, 60);
@@ -249,11 +250,29 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      align-self: stretch;
+      min-width: 0;
       font-size: 13px;
       color: rgb(100, 100, 100);
     }
 
+    .card_name {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card_main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      align-self: stretch;
+      gap: 8px;
+    }
+
     .card_dot {
+      flex-shrink: 0;
       width: 8px;
       height: 8px;
       border-radius: 50%;
@@ -280,25 +299,20 @@
     }
 
     .card_total {
-      font-size: 24px;
+      flex-shrink: 0;
+      font-size: 22px;
       font-weight: bold;
+      white-space: nowrap;
       color: rgb(40, 40, 40);
-    }
-
-    .card_foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      align-self: stretch;
-      gap: 8px;
     }
 
     .chip {
       display: flex;
+      flex-shrink: 0;
       align-items: center;
       gap: 4px;
-      padding: 2px 8px;
-      font-size: 12px;
+      padding: 1px 6px;
+      font-size: 11px;
       font-weight: bold;
       color: rgb(40, 40, 40);
       border-radius: 12px;
@@ -314,7 +328,11 @@
     }
 
     .card_note {
+      min-width: 0;
+      overflow: hidden;
       font-size: 12px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
       color: rgb(100, 100, 100);
     }
   }

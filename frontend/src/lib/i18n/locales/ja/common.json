@@ -615,6 +615,13 @@
       },
       "impression": "表示回数",
       "highlight": "この期間のまとめ",
+      "earningEmpty": "口座を登録すると、収益を確かめられます",
+      "saleEmpty": "この期間に売れた作品はありません",
+      "cardTab": {
+        "reach": "見られ方",
+        "watch": "視聴と視聴者",
+        "growth": "反応と成長"
+      },
       "periodLabel": "期間",
       "kind": "種類",
       "tabOverview": "概要",
