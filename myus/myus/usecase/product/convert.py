@@ -1,18 +1,20 @@
 from dataclasses import replace
 from datetime import date, datetime, time, timedelta, timezone
+from typing import assert_never
 from django.utils.timezone import make_aware
 from myus.domain.media.chat.interface import ChatInterface
 from myus.domain.payment.plan import get_plan
+from myus.domain.payment.provider.data import PriceCreateData, PriceCreatedData, PriceCreateFailedData
 from myus.domain.payment.purchase.data import PurchaseData
 from myus.domain.payment.purchase.interface import FilterOption as PurchaseFilterOption, PageOption as PurchasePageOption, SortOption as PurchaseSortOption, PurchaseInterface
-from myus.domain.price_external.interface import FilterOption as PriceExternalFilterOption, PageOption as PriceExternalPageOption, SortOption as PriceExternalSortOption, PriceExternalInterface
-from myus.domain.product.product.data import PriceData, ProductData
+from myus.domain.product.product.data import PriceData, PriceExternalData, ProductData
 from myus.domain.product.product.interface import FilterOption as ProductFilterOption, PageOption as ProductPageOption, SortOption as ProductSortOption, ProductInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.payment import PaymentProvider, ProductType
 from myus.utils.functions.map import product_item_type
+from ..payment.common import get_payment_repository
 
 
 CHAT_PURCHASE_DAYS = 30
@@ -130,26 +132,53 @@ def get_price_data(price_ulid: str) -> Result[PriceData | None, FatalError]:
 
 
 @Result.shield_exception()
+def get_price_external_id_data(provider: PaymentProvider, product: ProductData, name: str) -> Result[str | PriceCreateFailedData, FatalError]:
+    external = next((e for e in product.price.externals if e.provider == provider), None)
+    if external is not None:
+        return Result.ok(external.external_id)
+
+    interval = product.price.interval
+    if interval is None:
+        return Result.err(FatalError(f"not recurring price_ulid={product.price.ulid}"))
+
+    payment_repo = get_payment_repository(provider)
+    create_ret = payment_repo.create_price(PriceCreateData(product_ulid=product.ulid, price_ulid=product.price.ulid, name=name, interval=interval, currency=product.price.currency, amount=product.price.amount))
+    if create_ret.is_err:
+        return Result.err(create_ret.err_value)
+
+    created = create_ret.ok_value
+    match created:
+        case PriceCreatedData(external_id=external_id):
+            repo = injector.get(ProductInterface)
+            externals = [*product.price.externals, PriceExternalData(id=0, external_id=external_id, provider=provider)]
+            save_ret = repo.bulk_save([replace(product, price=replace(product.price, externals=externals))])
+            if save_ret.is_err:
+                return Result.err(save_ret.err_value)
+
+            return Result.ok(external_id)
+        case PriceCreateFailedData():
+            return Result.ok(created)
+        case _:
+            assert_never(created)
+
+
+@Result.shield_exception()
 def get_subscription_price_data(provider: PaymentProvider, price_external_id: str, product_code: str, started_at: datetime) -> Result[PriceData | None, FatalError]:
     if price_external_id != "":
-        external_repo = injector.get(PriceExternalInterface)
-        ids_ret = external_repo.get_ids(PriceExternalFilterOption(external_id=price_external_id, provider=provider.value), PriceExternalSortOption(), PriceExternalPageOption(limit=1))
+        repo = injector.get(ProductInterface)
+        ids_ret = repo.get_ids(ProductFilterOption(price_external_id=price_external_id, provider=provider), ProductSortOption(), ProductPageOption(limit=1))
         if ids_ret.is_err:
             return Result.err(ids_ret.err_value)
 
         ids = ids_ret.ok_value
-        externals_ret = external_repo.bulk_get(ids)
-        if externals_ret.is_err:
-            return Result.err(externals_ret.err_value)
+        objs_ret = repo.bulk_get(ids)
+        if objs_ret.is_err:
+            return Result.err(objs_ret.err_value)
 
-        externals = externals_ret.ok_value
-        if len(externals) > 0:
-            price_product_ret = get_price_product_data(externals[0].price_id)
-            if price_product_ret.is_err:
-                return Result.err(price_product_ret.err_value)
-
-            price_product = price_product_ret.ok_value
-            return Result.ok(find_price(price_product, externals[0].price_id) if price_product is not None else None)
+        objs = objs_ret.ok_value
+        if len(objs) > 0:
+            prices = [objs[0].price, *objs[0].past_prices]
+            return Result.ok(next((p for p in prices if any(e.external_id == price_external_id and e.provider == provider for e in p.externals)), None))
 
     product_ret = get_plan_product_data(product_code) if get_plan(product_code) is not None else get_product_by_ulid_data(product_code)
     if product_ret.is_err:

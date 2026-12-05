@@ -35,8 +35,7 @@ from myus.utils.functions.transaction import atomic_result
 from ..common import get_payment_repository, save_payment_customer_data
 from ...es.convert import handle_command
 from ...notification.convert import create_notification_data
-from ...price_external.convert import get_price_external_id_data
-from ...product.convert import find_price, get_price_data, get_price_product_data, get_subscription_price_data
+from ...product.convert import find_price, get_price_data, get_price_external_id_data, get_price_product_data, get_subscription_price_data
 from ...user.convert import save_user_data
 from ...user.core import get_user_data
 

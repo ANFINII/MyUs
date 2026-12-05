@@ -1,12 +1,12 @@
 from django.db import transaction
 from django.db.models import Prefetch, Q
 from django.db.models.query import QuerySet
-from myus.db.models.product import Price, Product, ProductItem
+from myus.db.models.product import Price, PriceExternal, Product, ProductItem
 from myus.domain.product.product.data import ProductData
 from myus.domain.product.product.interface import FilterOption, PageOption, ProductInterface, SortOption
 from myus.domain.product.product.validation import validate
 from myus.utils.common.result import FatalError, Result
-from ._convert import convert_data, is_same_price, item_field, marshal_data, marshal_item, marshal_price
+from ._convert import convert_data, is_same_price, item_field, marshal_data, marshal_item, marshal_price, marshal_price_external
 from ...common import get_save_new_ids, page_queryset, sort_ids
 
 
@@ -15,7 +15,7 @@ PRODUCT_FIELDS = ["owner_id", "type", "name", "status"]
 
 class ProductRepository(ProductInterface):
     def queryset(self) -> QuerySet[Product]:
-        return Product.objects.prefetch_related(Prefetch("prices", queryset=Price.objects.order_by("created_at", "id")), "items")
+        return Product.objects.prefetch_related(Prefetch("prices", queryset=Price.objects.order_by("created_at", "id").prefetch_related("externals")), "items")
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
@@ -32,6 +32,10 @@ class ProductRepository(ProductInterface):
             q_list.append(Q(prices__id__in=filter.price_ids))
         if len(filter.price_ulids) > 0:
             q_list.append(Q(prices__ulid__in=filter.price_ulids))
+        if filter.price_external_id != "":
+            q_list.append(Q(prices__externals__external_id=filter.price_external_id))
+        if filter.provider is not None:
+            q_list.append(Q(prices__externals__provider=filter.provider.value))
         if filter.object_type is not None:
             q_list.append(Q(**{f"items__{item_field(filter.object_type)}_id__in": filter.object_ids}))
 
@@ -69,6 +73,7 @@ class ProductRepository(ProductInterface):
             changed = [(product_id, o.price) for product_id, o in zip(product_ids, objs) if o.price.id == 0 and not is_same_price(active_prices.get(product_id), o.price)]
             Price.objects.filter(product_id__in=[product_id for product_id, _ in changed], is_active=True).update(is_active=False)
             Price.objects.bulk_create([marshal_price(product_id, price) for product_id, price in changed])
+            PriceExternal.objects.bulk_create([marshal_price_external(o.price.id, e) for o in objs if o.price.id != 0 for e in o.price.externals if e.id == 0])
             new_objs = [o for o in objs if o.id == 0]
             ProductItem.objects.bulk_create([marshal_item(product_id, item) for product_id, obj in zip(new_ids, new_objs) for item in obj.items])
 
