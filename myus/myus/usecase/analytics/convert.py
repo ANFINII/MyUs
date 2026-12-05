@@ -1,11 +1,12 @@
 from dataclasses import replace
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from django.utils import timezone
 from django.utils.timezone import localdate
 from myus.domain.analytics.daily.data import AnalyticsDailyData
 from myus.domain.analytics.daily.interface import AnalyticsDailyInterface
 from myus.domain.analytics.data import AnalyticsData
 from myus.domain.analytics.interface import AnalyticsInterface, FilterOption as AnalyticsFilterOption, PageOption as AnalyticsPageOption, SortOption as AnalyticsSortOption
+from myus.domain.analytics.validation import validate_analytics_range
 from myus.domain.analytics.viewer.data import AnalyticsViewerData
 from myus.domain.analytics.viewer.interface import AnalyticsViewerInterface, FilterOption as ViewerFilterOption, PageOption as ViewerPageOption, SortOption as ViewerSortOption
 from myus.domain.channel.data import ChannelData
@@ -19,8 +20,8 @@ from myus.domain.watch_history.data import WatchHistoryData
 from myus.domain.user.interface import UserInterface
 from myus.domain.watch_history.interface import FilterOption, PageOption, SortOption, WatchHistoryInterface
 from myus.injectors.container import injector
-from myus.utils.common.result import FatalError, Result
-from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsSource
+from myus.utils.common.result import FatalError, Result, ValidationError
+from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsPeriod, AnalyticsSource
 from myus.utils.enum.media import MediaType
 
 
@@ -38,6 +39,19 @@ def media_analytics_data(media_type: MediaType, media: MediaData) -> AnalyticsDa
         published_at=media.published_at,
         deleted_at=None,
     )
+
+
+def convert_analytics_range(period: AnalyticsPeriod, counted_from: date | None, counted_to: date | None) -> Result[tuple[date, date], ValidationError]:
+    today = localdate()
+    if counted_from is None and counted_to is None:
+        return Result.ok((today - timedelta(days=period.value - 1), today))
+
+    validate_ret = validate_analytics_range(counted_from, counted_to, today)
+    if validate_ret.is_err:
+        return Result.err(validate_ret.err_value)
+
+    assert counted_from is not None and counted_to is not None
+    return Result.ok((counted_from, counted_to))
 
 
 def channel_analytics_data(channel: ChannelData) -> AnalyticsData:

@@ -31,7 +31,7 @@ class AnalyticsAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        ret = get_analytics(user_id, input.period, input.media_type)
+        ret = get_analytics(user_id, input.period, input.media_type, input.counted_from, input.counted_to)
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:
@@ -39,6 +39,8 @@ class AnalyticsAPI:
                     return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
                 case NotFoundError():
                     return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
                 case FatalError():
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
                 case _:
@@ -184,7 +186,7 @@ class AnalyticsAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        ret = ask_analytics_ai(user_id, input.period, input.media_type)
+        ret = ask_analytics_ai(user_id, input.period, input.media_type, input.counted_from, input.counted_to)
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:

@@ -11,6 +11,8 @@ from myus.utils.enum.media import MediaType
 class AnalyticsIn(BaseModel):
     period: AnalyticsPeriod
     media_type: MediaType | None = None
+    counted_from: date | None = None
+    counted_to: date | None = None
 
 
 class AnalyticsWatchIn(BaseModel):

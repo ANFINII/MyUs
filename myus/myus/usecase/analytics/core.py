@@ -12,7 +12,7 @@ from myus.domain.payment.transaction.interface import TransactionInterface
 from myus.domain.product.interface import FilterOption as ProductFilterOption, PageOption as ProductPageOption, ProductInterface, SortOption as ProductSortOption
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
-from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result
+from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, WriteError
 from myus.utils.enum.analytics import AnalyticsCompareMetric, AnalyticsObjectType, AnalyticsMetric, AnalyticsPeriod, AnalyticsSource
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.media import MediaType
@@ -20,7 +20,7 @@ from myus.utils.enum.payment import LedgerEntryType, ProductItemType
 from myus.utils.functions.common import create_url
 from myus.utils.functions.map import analytics_compare_metrics
 from myus.utils.functions.transaction import atomic_result
-from .convert import media_analytics_data, save_analytics_ids_data, save_watch_data, save_watch_history_data
+from .convert import convert_analytics_range, media_analytics_data, save_analytics_ids_data, save_watch_data, save_watch_history_data
 from .dto import AnalyticsSeriesDTO, AnalyticsSourceDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsSaleDTO, AnalyticsPostDTO, AnalyticsViewerLayerDTO, AnalyticsCompareWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
 from ..media.collection.series.convert import MediaDataType, media_image
 from ..media.common import get_media_repository
@@ -29,14 +29,18 @@ from ..user.core import get_user_data
 
 
 @Result.shield_exception()
-def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType | None) -> Result[AnalyticsDTO, AccessError]:
+def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType | None, counted_from: date | None, counted_to: date | None) -> Result[AnalyticsDTO, WriteError]:
     plan_ret = check_analytics_plan_data(user_id)
     if plan_ret.is_err:
         return Result.err(plan_ret.err_value)
 
-    counted_to = localdate()
-    counted_from = counted_to - timedelta(days=period.value - 1)
-    previous_from = counted_from - timedelta(days=period.value)
+    range_ret = convert_analytics_range(period, counted_from, counted_to)
+    if range_ret.is_err:
+        return Result.err(range_ret.err_value)
+
+    counted_from, counted_to = range_ret.ok_value
+    days = (counted_to - counted_from).days + 1
+    previous_from = counted_from - timedelta(days=days)
     media_types = [media_type] if media_type is not None else list(MediaType)
     object_types = [AnalyticsObjectType(t.value) for t in media_types]
     social_types = [AnalyticsObjectType.CHANNEL, AnalyticsObjectType.USER]
@@ -76,9 +80,9 @@ def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType |
     social_totals = social_ret.ok_value
     userpage_totals = userpage_ret.ok_value
     source_totals = sources_ret.ok_value
-    series = [convert_analytics_dailys(media_totals + viewer_totals + social_totals, metric, counted_from, period) for metric in AnalyticsMetric]
-    userpage = convert_analytics_dailys(userpage_totals, AnalyticsMetric.VIEW, counted_from, period)
-    sources = convert_analytics_sources(source_totals, counted_from, period)
+    series = [convert_analytics_dailys(media_totals + viewer_totals + social_totals, metric, counted_from, days) for metric in AnalyticsMetric]
+    userpage = convert_analytics_dailys(userpage_totals, AnalyticsMetric.VIEW, counted_from, days)
+    sources = convert_analytics_sources(source_totals, counted_from, days)
     works_ret = get_analytics_works_data(user_id, media_types, counted_from, counted_to)
     if works_ret.is_err:
         return Result.err(works_ret.err_value)
@@ -182,8 +186,8 @@ def get_media_analytics(user_id: int, media_type: MediaType, ulid: str, period: 
         published_at=media.published_at,
         counted_from=counted_from,
         counted_to=counted_to,
-        series=[convert_analytics_dailys(totals, metric, counted_from, period) for metric in AnalyticsMetric],
-        sources=convert_analytics_sources(source_totals, counted_from, period),
+        series=[convert_analytics_dailys(totals, metric, counted_from, period.value) for metric in AnalyticsMetric],
+        sources=convert_analytics_sources(source_totals, counted_from, period.value),
         retention=retention,
         average_retention=average_retention,
     ))
@@ -204,10 +208,10 @@ def check_analytics_plan_data(user_id: int) -> Result[None, AccessError]:
     return Result.ok(None)
 
 
-def convert_analytics_dailys(totals: list[AnalyticsDayTotalData], metric: AnalyticsMetric, counted_from: date, period: AnalyticsPeriod) -> AnalyticsSeriesDTO:
-    previous_from = counted_from - timedelta(days=period.value)
-    counts = [0] * period.value
-    previous_counts = [0] * period.value
+def convert_analytics_dailys(totals: list[AnalyticsDayTotalData], metric: AnalyticsMetric, counted_from: date, days: int) -> AnalyticsSeriesDTO:
+    previous_from = counted_from - timedelta(days=days)
+    counts = [0] * days
+    previous_counts = [0] * days
     for total in totals:
         if total.metric != metric:
             continue
@@ -275,10 +279,10 @@ def get_analytics_compare(user_id: int, metric: AnalyticsCompareMetric) -> Resul
     return Result.ok(works)
 
 
-def convert_analytics_sources(totals: list[AnalyticsSourceDayTotalData], counted_from: date, period: AnalyticsPeriod) -> list[AnalyticsSourceDTO]:
+def convert_analytics_sources(totals: list[AnalyticsSourceDayTotalData], counted_from: date, days: int) -> list[AnalyticsSourceDTO]:
     counts_map: dict[AnalyticsSource, list[int]] = {}
     for total in totals:
-        counts = counts_map.setdefault(total.source, [0] * period.value)
+        counts = counts_map.setdefault(total.source, [0] * days)
         counts[(total.counted_on - counted_from).days] += total.count
 
     sources = [AnalyticsSourceDTO(source=source, count=sum(counts), counts=counts) for source, counts in counts_map.items()]

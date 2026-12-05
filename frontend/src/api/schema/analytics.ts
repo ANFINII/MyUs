@@ -3,6 +3,8 @@ import { AiProvider, AnalyticsCompareMetric, AnalyticsMetric, AnalyticsPeriod, A
 export interface AnalyticsIn {
   period: AnalyticsPeriod
   mediaType?: MediaType
+  countedFrom?: string
+  countedTo?: string
 }
 
 export interface AnalyticsWatchIn {
