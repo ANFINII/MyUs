@@ -1,4 +1,4 @@
-import { niceStep } from 'utils/functions/chart'
+import { niceStep, smoothPath } from 'utils/functions/chart'
 import cx from 'utils/functions/cx'
 import style from './AreaChart.module.scss'
 
@@ -32,9 +32,9 @@ export default function AreaChart(props: Props): React.JSX.Element {
     const lower = [...bases]
     const upper = bases.map((base, i) => base + (s.values[i] ?? 0))
     upper.forEach((value, i) => (bases[i] = value))
-    const forward = upper.map((value, i) => `${toX(i)},${toY(value)}`)
-    const backward = lower.map((value, i) => `${toX(i)},${toY(value)}`).reverse()
-    return { label: s.label, points: [...forward, ...backward].join(' ') }
+    const forward = smoothPath(upper.map((value, i) => [toX(i), toY(value)]))
+    const backward = smoothPath(lower.map((value, i): [number, number] => [toX(i), toY(value)]).reverse()).replace('M', 'L')
+    return { label: s.label, path: `${forward}${backward}Z` }
   })
 
   return (
@@ -59,9 +59,9 @@ export default function AreaChart(props: Props): React.JSX.Element {
               <line key={tick} x1="0" x2="100" y1={toY(tick)} y2={toY(tick)} className={style.grid} />
             ))}
             {areas.map((area, i) => (
-              <polygon key={area.label} points={area.points} className={cx(style.area, style[`series_${i}`])}>
+              <path key={area.label} d={area.path} className={cx(style.area, style[`series_${i}`])}>
                 <title>{area.label}</title>
-              </polygon>
+              </path>
             ))}
           </svg>
         </div>

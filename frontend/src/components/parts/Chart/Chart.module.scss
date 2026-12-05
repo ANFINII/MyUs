@@ -37,19 +37,19 @@
   }
 
   .grid {
-    stroke: rgb(235, 235, 235);
+    stroke: rgb(230, 230, 230);
     stroke-width: 1;
     vector-effect: non-scaling-stroke;
   }
 
   .area {
-    fill: rgba(100, 50, 180, 0.1);
+    fill: rgba(55, 160, 235, 0.2);
   }
 
   .line {
     fill: none;
-    stroke: rgb(100, 50, 180);
-    stroke-width: 3;
+    stroke: rgb(55, 160, 235);
+    stroke-width: 1.5;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
   }
@@ -57,7 +57,7 @@
   .previous {
     fill: none;
     stroke: rgb(150, 150, 150);
-    stroke-width: 2;
+    stroke-width: 1.5;
     stroke-dasharray: 5 4;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
@@ -102,8 +102,8 @@
     margin: -5px 0 0 -5px;
     border: 2px solid rgb(255, 255, 255);
     border-radius: 50%;
-    background: rgb(100, 50, 180);
-    box-shadow: 0 0 0 1px rgb(100, 50, 180);
+    background: rgb(55, 160, 235);
+    box-shadow: 0 0 0 1px rgb(55, 160, 235);
     pointer-events: none;
   }
 
@@ -118,7 +118,7 @@
     white-space: nowrap;
     color: rgb(255, 255, 255);
     border-radius: 6px;
-    background: rgba(40, 40, 40, 0.9);
+    background: rgba(0, 0, 0, 0.8);
     transform: translate(-50%, -100%);
     pointer-events: none;
     z-index: 10;

@@ -1,5 +1,5 @@
 import { PointerEvent, useState } from 'react'
-import { niceStep } from 'utils/functions/chart'
+import { niceStep, smoothPath } from 'utils/functions/chart'
 import cx from 'utils/functions/cx'
 import style from './Chart.module.scss'
 
@@ -38,9 +38,9 @@ export default function Chart(props: Props): React.JSX.Element {
   const ticks = Array.from({ length: Math.round((top - bottom) / step) + 1 }, (_, i) => top - i * step)
   const toY = (value: number) => ((top - value) / (top - bottom)) * 100
   const toX = (index: number) => (values.length > 1 ? (index / (values.length - 1)) * 100 : 50)
-  const points = values.map((value, i) => `${toX(i)},${toY(value)}`).join(' ')
-  const previousPoints = previousValues.map((value, i) => `${toX(i)},${toY(value)}`).join(' ')
-  const area = `0,${toY(bottom)} ${points} 100,${toY(bottom)}`
+  const line = smoothPath(values.map((value, i) => [toX(i), toY(value)]))
+  const previousLine = smoothPath(previousValues.map((value, i) => [toX(i), toY(value)]))
+  const area = `${line}L100,${toY(bottom)}L0,${toY(bottom)}Z`
   const lastIndex = labels.length - 1
   const axisLabels = [labels[0], labels[Math.floor(lastIndex / 2)], labels[lastIndex]]
   const activeValue = activeIndex !== null ? values[activeIndex] : undefined
@@ -59,9 +59,9 @@ export default function Chart(props: Props): React.JSX.Element {
             {ticks.map((tick) => (
               <line key={tick} x1="0" x2="100" y1={toY(tick)} y2={toY(tick)} className={style.grid} />
             ))}
-            <polygon points={area} className={style.area} />
-            {previousValues.length > 0 && <polyline points={previousPoints} className={style.previous} />}
-            <polyline points={points} className={style.line} />
+            <path d={area} className={style.area} />
+            {previousValues.length > 0 && <path d={previousLine} className={style.previous} />}
+            <path d={line} className={style.line} />
             {activeIndex !== null && <line x1={toX(activeIndex)} x2={toX(activeIndex)} y1="0" y2="100" className={style.cursor} />}
           </svg>
           {markers.map((marker) => (
