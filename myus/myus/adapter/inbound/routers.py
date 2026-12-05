@@ -29,14 +29,16 @@ api = NinjaAPI(title="MyUs API")
 
 api.add_router("/auth", AuthAPI().router, tags=["auth"])
 api.add_router("/user", UserAPI().router, tags=["user"])
+api.add_router("/user", UserpageAPI().router, tags=["user"])
+api.add_router("/channel", ChannelAPI().router, tags=["Channel"])
+api.add_router("/payment", PaymentAPI().router, tags=["Payment"])
+api.add_router("/advertise", AdvertiseAPI().router, tags=["Advertise"])
+api.add_router("/analytics", AnalyticsAPI().router, tags=["Analytics"])
 
 api.add_router("/setting/profile", SettingProfileAPI().router, tags=["Setting"])
 api.add_router("/setting/mypage", SettingMypageAPI().router, tags=["Setting"])
 api.add_router("/setting/custom", SettingCustomAPI().router, tags=["Setting"])
 api.add_router("/setting/notification", SettingNotificationAPI().router, tags=["Setting"])
-
-api.add_router("/channel", ChannelAPI().router, tags=["Channel"])
-api.add_router("/user", UserpageAPI().router, tags=["user"])
 
 api.add_router("/media/home", HomeAPI().router, tags=["Media Home"])
 api.add_router("/media/view", MediaViewAPI().router, tags=["Media View"])
@@ -59,7 +61,3 @@ api.add_router("/media/collection/watch-history", WatchHistoryAPI().router, tags
 
 api.add_router("/media/interaction/comment", CommentAPI().router, tags=["Media Interaction Comment"])
 api.add_router("/media/interaction/message", MessageAPI().router, tags=["Media Interaction Message"])
-
-api.add_router("/advertise", AdvertiseAPI().router, tags=["Advertise"])
-api.add_router("/payment", PaymentAPI().router, tags=["Payment"])
-api.add_router("/analytics", AnalyticsAPI().router, tags=["Analytics"])
