@@ -1,4 +1,4 @@
-import { AuthorOut } from 'api/schema/user/user'
+import { AuthorOut } from 'api/schema/user'
 import { CommentType } from 'utils/constants/enum'
 
 export interface CommentCreateIn {

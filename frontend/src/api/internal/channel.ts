@@ -1,6 +1,6 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { ChannelArchiveIn, ChannelOut, ChannelCreateOut, ChannelIn } from 'api/schema/channel/channel'
+import { ChannelArchiveIn, ChannelOut, ChannelCreateOut, ChannelIn } from 'api/schema/channel'
 import { SubscribeIn, SubscribeOut } from 'api/schema/channel/subscribe'
 import { SuccessOut } from 'api/schema/common'
 import { apiChannels, apiChannel, apiChannelArchive, apiChannelSubscribe } from 'api/uri'

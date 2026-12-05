@@ -1,4 +1,4 @@
-import { HomeOut } from 'api/schema/media/media'
+import { HomeOut } from 'api/schema/media'
 import { RelationItemOut } from 'api/schema/media/metadata/relation'
 import { CommentType, MediaType } from 'utils/constants/enum'
 import { assertUnexpected } from 'utils/functions/common'

@@ -1,10 +1,10 @@
-import { ChannelOut } from 'api/schema/channel/channel'
+import { ChannelOut } from 'api/schema/channel'
 import { CommentOut } from 'api/schema/media/interaction/comment'
 import { MessageOut } from 'api/schema/media/interaction/message'
 import { CategoryOut } from 'api/schema/media/metadata/category'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { ProductOut } from 'api/schema/payment'
-import { MediaUserOut } from 'api/schema/user/user'
+import { MediaUserOut } from 'api/schema/user'
 import { AnalyticsSource, EncodeStatus, MediaType, SaleStatus } from 'utils/constants/enum'
 
 export interface MediaCreateIn {

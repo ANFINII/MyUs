@@ -1,6 +1,6 @@
 import { useRef, useState, createContext, useCallback } from 'react'
 import { RepeatMode } from 'types/internal/media/common'
-import { AudioOut } from 'api/schema/media/media'
+import { AudioOut } from 'api/schema/media'
 import { shuffleItems } from 'utils/functions/common'
 
 export interface AudioPlayerContextValue {

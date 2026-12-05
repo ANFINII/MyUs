@@ -1,4 +1,4 @@
-import { ChatOut } from 'api/schema/media/media'
+import { ChatOut } from 'api/schema/media'
 import { MediaType } from 'utils/constants/enum'
 import Card from 'components/parts/Card'
 import style from './Chat.module.scss'

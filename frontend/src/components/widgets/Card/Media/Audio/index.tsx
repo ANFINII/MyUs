@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AudioOut } from 'api/schema/media/media'
+import { AudioOut } from 'api/schema/media'
 import { MediaType } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { formatTime } from 'utils/functions/datetime'

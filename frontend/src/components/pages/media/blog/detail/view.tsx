@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { BlogDetailsOut } from 'api/schema/media/media'
+import { BlogDetailsOut } from 'api/schema/media'
 import { MediaPath } from 'utils/constants/enum'
 import { buildToc } from 'utils/functions/media/blog'
 import Main from 'components/layout/Main'

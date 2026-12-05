@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { queryKeys } from 'lib/query/keys'
 import { deletePictures } from 'api/internal/media/delete'
-import { ChannelOut } from 'api/schema/channel/channel'
-import { PictureListOut } from 'api/schema/media/media'
+import { ChannelOut } from 'api/schema/channel'
+import { PictureListOut } from 'api/schema/media'
 import ManageMediaList from '../_container/MediaList'
 
 interface Props {

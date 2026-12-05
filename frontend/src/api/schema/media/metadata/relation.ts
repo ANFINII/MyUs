@@ -1,4 +1,4 @@
-import { HomeOut } from 'api/schema/media/media'
+import { HomeOut } from 'api/schema/media'
 import { MediaType } from 'utils/constants/enum'
 
 export interface RelationParentIn {

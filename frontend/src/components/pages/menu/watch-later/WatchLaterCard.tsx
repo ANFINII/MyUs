@@ -1,4 +1,4 @@
-import { VideoOut } from 'api/schema/media/media'
+import { VideoOut } from 'api/schema/media'
 import VideoCard from 'components/widgets/Card/Media/Video'
 
 interface Props {

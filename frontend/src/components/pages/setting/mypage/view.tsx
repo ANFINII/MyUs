@@ -1,6 +1,6 @@
 import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChannelOut } from 'api/schema/channel/channel'
+import { ChannelOut } from 'api/schema/channel'
 import { PaymentMembershipOut } from 'api/schema/payment'
 import { UserMypageOut } from 'api/schema/user/setting'
 import cx from 'utils/functions/cx'

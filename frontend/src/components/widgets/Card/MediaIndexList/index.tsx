@@ -1,4 +1,4 @@
-import { HomeOut } from 'api/schema/media/media'
+import { HomeOut } from 'api/schema/media'
 import CardIndexList from 'components/widgets/Card/IndexList'
 import AudioCard from 'components/widgets/Card/Media/Audio'
 import BlogCard from 'components/widgets/Card/Media/Blog'

@@ -1,5 +1,5 @@
 import { SyntheticEvent, useRef, useState } from 'react'
-import { VideoOut } from 'api/schema/media/media'
+import { VideoOut } from 'api/schema/media'
 import { MediaType } from 'utils/constants/enum'
 import { formatTime } from 'utils/functions/datetime'
 import { useRouter } from 'components/hooks/useRouter'

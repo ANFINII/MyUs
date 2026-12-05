@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { ComicDetailsOut } from 'api/schema/media/media'
+import { ComicDetailsOut } from 'api/schema/media'
 import { MediaPath } from 'utils/constants/enum'
 import Main from 'components/layout/Main'
 import ImageViewer from 'components/widgets/ImageViewer'

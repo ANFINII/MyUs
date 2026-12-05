@@ -1,6 +1,6 @@
 import { MouseEvent, RefCallback } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChatOut } from 'api/schema/media/media'
+import { ChatOut } from 'api/schema/media'
 import cx from 'utils/functions/cx'
 import { useRouter } from 'components/hooks/useRouter'
 import Avatar from 'components/parts/Avatar'

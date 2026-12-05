@@ -1,5 +1,5 @@
-import { AudioOut } from 'api/schema/media/media'
-import { AuthorOut } from 'api/schema/user/user'
+import { AudioOut } from 'api/schema/media'
+import { AuthorOut } from 'api/schema/user'
 
 export interface PlaylistCreateIn {
   audioUlid: string

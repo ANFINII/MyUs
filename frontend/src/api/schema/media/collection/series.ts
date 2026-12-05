@@ -1,4 +1,4 @@
-import { ChannelOut } from 'api/schema/channel/channel'
+import { ChannelOut } from 'api/schema/channel'
 import { MediaType } from 'utils/constants/enum'
 
 export interface SeriesCreateIn {
