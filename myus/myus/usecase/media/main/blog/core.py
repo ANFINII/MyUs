@@ -80,7 +80,7 @@ def create_blog(user_id: int, input: BlogCreateDTO, image: UploadedFile) -> Resu
                 log.info("plan required", user_id=user_id, price=input.price)
                 return Result.err(ForbiddenError("error.highPricePlanRequired"))
 
-        price = PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price)
+        price = PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price, created_at=datetime.min)
 
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
@@ -381,8 +381,9 @@ def update_blog(user_id: int, ulid: str, input: BlogUpdateDTO, image: UploadedFi
             type=ProductType.BLOG,
             name="",
             status=status,
-            price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price),
+            price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price, created_at=datetime.min),
             items=[ProductItemData(object_type=ProductItemType.BLOG, object_id=obj.id)],
+            past_prices=[],
         )
 
     update_data = replace(obj, title=input.title, content=input.content, richtext=input.richtext, paid_text=input.paid_text if is_sale else "", is_limited=input.is_limited, is_published=input.is_published, published_at=published_at, is_promotion=input.is_promotion)

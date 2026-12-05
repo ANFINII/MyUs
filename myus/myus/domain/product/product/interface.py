@@ -1,18 +1,13 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from datetime import datetime
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.payment import ProductItemType, ProductType
-from .data import PriceData, ProductData
+from .data import ProductData
 
 
 class SortType(Enum):
     ID = auto()
-
-
-class PriceSortType(Enum):
-    CREATED_AT = auto()
 
 
 @dataclass(frozen=True, slots=True)
@@ -22,27 +17,15 @@ class FilterOption:
     type: ProductType | None = None
     name: str = ""
     price_ids: list[int] = field(default_factory=list)
+    price_ulids: list[str] = field(default_factory=list)
     object_type: ProductItemType | None = None
     object_ids: list[int] = field(default_factory=list)
-
-
-@dataclass(frozen=True, slots=True)
-class PriceFilterOption:
-    ulid: str = ""
-    product_id: int = 0
-    created_before: datetime | None = None
 
 
 @dataclass(frozen=True, slots=True)
 class SortOption:
     is_asc: bool = True
     sort_type: SortType = SortType.ID
-
-
-@dataclass(frozen=True, slots=True)
-class PriceSortOption:
-    is_asc: bool = True
-    sort_type: PriceSortType = PriceSortType.CREATED_AT
 
 
 @dataclass(frozen=True, slots=True)
@@ -66,12 +49,4 @@ class ProductInterface(ABC):
 
     @abstractmethod
     def bulk_delete(self, ids: list[int]) -> Result[None, FatalError]:
-        ...
-
-    @abstractmethod
-    def get_price_ids(self, filter: PriceFilterOption, sort: PriceSortOption, page: PageOption) -> Result[list[int], FatalError]:
-        ...
-
-    @abstractmethod
-    def bulk_get_price(self, ids: list[int]) -> Result[list[PriceData], FatalError]:
         ...

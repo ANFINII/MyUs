@@ -18,7 +18,6 @@ from myus.domain.payment.subscription.event import SUBSCRIPTION_AGGREGATE_TYPE, 
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
 from myus.domain.payment.subscription.state import ActiveSubscription, EndedSubscription, IncompleteSubscription, PastDueSubscription, SubscriptionState, convert_status
 from myus.domain.product.product.data import ProductData
-from myus.domain.product.product.interface import ProductInterface
 from myus.domain.user.data import UserAllData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
@@ -37,7 +36,7 @@ from ..common import get_payment_repository, save_payment_customer_data
 from ...es.convert import handle_command
 from ...notification.convert import create_notification_data
 from ...price_external.convert import get_price_external_id_data
-from ...product.convert import get_price_data, get_price_product_data, get_subscription_price_data
+from ...product.convert import find_price, get_price_data, get_price_product_data, get_subscription_price_data
 from ...user.convert import save_user_data
 from ...user.core import get_user_data
 
@@ -461,19 +460,14 @@ def notify_price_change_data(subscription: SubscriptionData) -> Result[bool, Fat
     if len(notice_ids) > 0:
         return Result.ok(False)
 
-    product_repo = injector.get(ProductInterface)
-    prices_ret = product_repo.bulk_get_price([subscription.price_id])
-    if prices_ret.is_err:
-        return Result.err(prices_ret.err_value)
-
-    prices = prices_ret.ok_value
+    old_price = find_price(product, subscription.price_id)
     customer_repo = injector.get(PaymentCustomerInterface)
     customers_ret = customer_repo.bulk_get([subscription.payment_customer_id])
     if customers_ret.is_err:
         return Result.err(customers_ret.err_value)
 
     customers = customers_ret.ok_value
-    if len(prices) == 0 or len(customers) == 0:
+    if old_price is None or len(customers) == 0:
         log.error("not found", subscription_id=subscription.id)
         return Result.ok(False)
 
@@ -491,7 +485,6 @@ def notify_price_change_data(subscription: SubscriptionData) -> Result[bool, Fat
         return Result.err(name_ret.err_value)
 
     name, path = name_ret.ok_value
-    old_price = prices[0]
     new_price = product.price
     locale = country_locale(user.profile.country)
     is_raised = new_price.amount > old_price.amount
@@ -543,17 +536,12 @@ def apply_price_change_data(subscription: SubscriptionData) -> Result[bool, Fata
         return Result.err(notices_ret.err_value)
 
     notices = notices_ret.ok_value
-    product_repo = injector.get(ProductInterface)
-    prices_ret = product_repo.bulk_get_price([subscription.price_id])
-    if prices_ret.is_err:
-        return Result.err(prices_ret.err_value)
-
-    prices = prices_ret.ok_value
-    if len(notices) == 0 or len(prices) == 0:
+    old_price = find_price(product, subscription.price_id)
+    if len(notices) == 0 or old_price is None:
         return Result.ok(False)
 
     now = datetime.now(timezone.utc)
-    is_raised = product.price.amount > prices[0].amount
+    is_raised = product.price.amount > old_price.amount
     if is_raised and notices[0].notified_at > now - timedelta(days=PRICE_NOTICE_DAYS):
         return Result.ok(False)
 

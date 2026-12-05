@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from datetime import datetime
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.payment import PriceInterval, PriceType, ProductItemType, ProductStatus, ProductType
 
@@ -17,6 +18,7 @@ class PriceData:
     interval: PriceInterval | None
     currency: Currency
     amount: int
+    created_at: datetime
 
 
 @dataclass(frozen=True, slots=True)
@@ -29,3 +31,4 @@ class ProductData:
     status: ProductStatus
     price: PriceData
     items: list[ProductItemData]
+    past_prices: list[PriceData]

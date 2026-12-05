@@ -2,11 +2,11 @@ from django.db import transaction
 from django.db.models import Prefetch, Q
 from django.db.models.query import QuerySet
 from myus.db.models.product import Price, Product, ProductItem
-from myus.domain.product.product.data import PriceData, ProductData
-from myus.domain.product.product.interface import FilterOption, PageOption, PriceFilterOption, PriceSortOption, ProductInterface, SortOption
+from myus.domain.product.product.data import ProductData
+from myus.domain.product.product.interface import FilterOption, PageOption, ProductInterface, SortOption
 from myus.domain.product.product.validation import validate
 from myus.utils.common.result import FatalError, Result
-from ._convert import convert_data, convert_price_data, is_same_price, item_field, marshal_data, marshal_item, marshal_price
+from ._convert import convert_data, is_same_price, item_field, marshal_data, marshal_item, marshal_price
 from ...common import get_save_new_ids, page_queryset, sort_ids
 
 
@@ -15,7 +15,7 @@ PRODUCT_FIELDS = ["owner_id", "type", "name", "status"]
 
 class ProductRepository(ProductInterface):
     def queryset(self) -> QuerySet[Product]:
-        return Product.objects.prefetch_related(Prefetch("prices", queryset=Price.objects.filter(is_active=True)), "items")
+        return Product.objects.prefetch_related(Prefetch("prices", queryset=Price.objects.order_by("created_at", "id")), "items")
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
@@ -30,6 +30,8 @@ class ProductRepository(ProductInterface):
             q_list.append(Q(name=filter.name))
         if len(filter.price_ids) > 0:
             q_list.append(Q(prices__id__in=filter.price_ids))
+        if len(filter.price_ulids) > 0:
+            q_list.append(Q(prices__ulid__in=filter.price_ulids))
         if filter.object_type is not None:
             q_list.append(Q(**{f"items__{item_field(filter.object_type)}_id__in": filter.object_ids}))
 
@@ -78,29 +80,3 @@ class ProductRepository(ProductInterface):
             return Result.ok(None)
         Product.objects.filter(id__in=ids).delete()
         return Result.ok(None)
-
-    @Result.shield_exception()
-    def get_price_ids(self, filter: PriceFilterOption, sort: PriceSortOption, page: PageOption) -> Result[list[int], FatalError]:
-        q_list: list[Q] = []
-        if filter.ulid != "":
-            q_list.append(Q(ulid=filter.ulid))
-        if filter.product_id != 0:
-            q_list.append(Q(product_id=filter.product_id))
-        if filter.created_before is not None:
-            q_list.append(Q(created_at__lte=filter.created_before))
-
-        field_name = sort.sort_type.name.lower()
-        order_by_key = field_name if sort.is_asc else f"-{field_name}"
-        qs = Price.objects.filter(*q_list).order_by(order_by_key)
-        qs = page_queryset(qs, page)
-
-        return Result.ok(list(qs.values_list("id", flat=True)))
-
-    @Result.shield_exception()
-    def bulk_get_price(self, ids: list[int]) -> Result[list[PriceData], FatalError]:
-        if len(ids) == 0:
-            return Result.ok([])
-
-        objs = list(Price.objects.filter(id__in=ids))
-        sorted_objs = sort_ids(objs, ids)
-        return Result.ok([convert_price_data(obj) for obj in sorted_objs])

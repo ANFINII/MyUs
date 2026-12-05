@@ -395,8 +395,9 @@ def update_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[None, W
             type=ProductType.CHAT,
             name="",
             status=status,
-            price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price),
+            price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price, created_at=datetime.min),
             items=[ProductItemData(object_type=ProductItemType.CHAT, object_id=obj.id)],
+            past_prices=[],
         )
 
     update_data = replace(obj, title=input.title, content=input.content, ends_on=input.ends_on, sale_ends_on=sale_ends_on, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at)
