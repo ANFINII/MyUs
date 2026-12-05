@@ -381,9 +381,9 @@ def update_blog(user_id: int, ulid: str, input: BlogUpdateDTO, image: UploadedFi
             type=ProductType.BLOG,
             name="",
             status=status,
+            items=[ProductItemData(object_type=ProductItemType.BLOG, object_id=obj.id)],
             price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price, created_at=datetime.min),
             past_prices=[],
-            items=[ProductItemData(object_type=ProductItemType.BLOG, object_id=obj.id)],
         )
 
     update_data = replace(obj, title=input.title, content=input.content, richtext=input.richtext, paid_text=input.paid_text if is_sale else "", is_limited=input.is_limited, is_published=input.is_published, published_at=published_at, is_promotion=input.is_promotion)

@@ -15,9 +15,9 @@ def convert_data(obj: Product) -> ProductData:
         type=ProductType(obj.type),
         name=obj.name,
         status=ProductStatus(obj.status),
+        items=[convert_item(i) for i in obj.items.all()],
         price=convert_price_data(next(p for p in prices if p.is_active)),
         past_prices=[convert_price_data(p) for p in prices if not p.is_active],
-        items=[convert_item(i) for i in obj.items.all()],
     )
 
 

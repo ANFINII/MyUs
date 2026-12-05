@@ -29,6 +29,6 @@ class ProductData:
     type: ProductType
     name: str
     status: ProductStatus
+    items: list[ProductItemData]
     price: PriceData
     past_prices: list[PriceData]
-    items: list[ProductItemData]

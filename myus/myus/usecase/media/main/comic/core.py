@@ -358,9 +358,9 @@ def update_comic(user_id: int, ulid: str, input: ComicUpdateDTO, image: Uploaded
             type=ProductType.COMIC,
             name="",
             status=status,
+            items=[ProductItemData(object_type=ProductItemType.COMIC, object_id=obj.id)],
             price=PriceData(id=0, ulid="", type=PriceType.ONE_TIME, interval=None, currency=currency, amount=input.price, created_at=datetime.min),
             past_prices=[],
-            items=[ProductItemData(object_type=ProductItemType.COMIC, object_id=obj.id)],
         )
 
     new_paths = [save_upload(p, ImageUpload.COMIC_PAGE, obj.channel.ulid) for p in new_pages]
