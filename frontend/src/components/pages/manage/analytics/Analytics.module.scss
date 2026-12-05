@@ -2,7 +2,6 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding: 16px 0;
 
   .filter {
     display: flex;
@@ -328,6 +327,40 @@
     padding-left: 20px;
     font-size: 14px;
     list-style: disc;
+  }
+
+  .block {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    > section {
+      flex: 1;
+
+      > :first-child {
+        padding-right: 40px;
+      }
+    }
+
+    &.folded > section > :not(:first-child) {
+      display: none;
+    }
+  }
+
+  .block_fold {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+  }
+
+  .closed > :not(:first-child) {
+    display: none;
+  }
+
+  .fold_all {
+    display: flex;
+    justify-content: flex-end;
   }
 
   .ai_title {

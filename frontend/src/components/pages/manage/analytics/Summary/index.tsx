@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { AnalyticsCard } from 'types/internal/analytics'
 import cx from 'utils/functions/cx'
 import { useAnalytics } from 'components/hooks/useAnalytics'
+import ButtonExpand from 'components/parts/Button/Expand'
 import Chart from 'components/parts/Chart'
 import IconCaret from 'components/parts/Icon/Caret'
 import Sparkline from 'components/parts/Sparkline'
@@ -11,10 +12,12 @@ import style from '../Analytics.module.scss'
 interface Props {
   cards: AnalyticsCard[]
   countedFrom: Date
+  isOpen?: boolean
+  onToggle?: () => void
 }
 
 export default function AnalyticsSummary(props: Props): React.JSX.Element {
-  const { cards, countedFrom } = props
+  const { cards, countedFrom, isOpen = true, onToggle } = props
 
   const { t } = useTranslation()
   const { dateLabels } = useAnalytics()
@@ -46,7 +49,7 @@ export default function AnalyticsSummary(props: Props): React.JSX.Element {
         ))}
       </div>
 
-      <section className={style.section}>
+      <section className={cx(style.section, !isOpen && style.closed)}>
         <div className={style.section_head}>
           <h2 className={style.section_title}>{title}</h2>
           <div className={style.legend}>
@@ -58,6 +61,7 @@ export default function AnalyticsSummary(props: Props): React.JSX.Element {
               <span className={cx(style.legend_line, style.dash)} />
               {t('manage.analytics.previousPeriod')}
             </span>
+            {onToggle && <ButtonExpand title={isOpen ? t('action.collapse') : t('action.expand')} size="l" isExpand={isOpen} onClick={onToggle} />}
           </div>
         </div>
         <Chart label={title} values={card.values} previousValues={card.previousValues} labels={labels} previousLabel={t('manage.analytics.previousPeriod')} formatValue={card.formatValue} />

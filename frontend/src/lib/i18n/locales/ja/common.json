@@ -614,6 +614,8 @@
       },
       "impression": "表示回数",
       "highlight": "この期間のまとめ",
+      "closeAll": "すべて閉じる",
+      "openAll": "すべて開く",
       "ai": "AI の解析",
       "aiAsk": "解析する",
       "aiRetry": "もう一度解析する",
