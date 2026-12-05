@@ -1,13 +1,18 @@
-import { ChangeEvent, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AnalyticsIn } from 'api/schema/analytics'
 import { dateLocal } from 'utils/functions/datetime'
 import Button from 'components/parts/Button'
-import Input from 'components/parts/Input'
+import DateSelect from 'components/parts/Input/DateSelect'
 import style from '../Analytics.module.scss'
 
 const RANGE_MAX_DAYS = 365
 const DAY_MS = 24 * 60 * 60 * 1000
+
+const toLocalDate = (value: string): Date | undefined => {
+  const [year, month, day] = value.split('-').map(Number)
+  return year && month && day ? new Date(year, month - 1, day) : undefined
+}
 
 interface Props {
   params: AnalyticsIn
@@ -33,8 +38,8 @@ export default function AnalyticsRange(props: Props): React.JSX.Element {
   ]
 
   const handleOpen = () => setIsOpen(!isOpen)
-  const handleFrom = (e: ChangeEvent<HTMLInputElement>) => setFrom(e.target.value)
-  const handleTo = (e: ChangeEvent<HTMLInputElement>) => setTo(e.target.value)
+  const handleFrom = (date: Date) => setFrom(dateLocal(date))
+  const handleTo = (date: Date) => setTo(dateLocal(date))
   const handlePreset = (presetFrom: string, presetTo: string) => () => {
     setFrom(presetFrom)
     setTo(presetTo)
@@ -53,8 +58,8 @@ export default function AnalyticsRange(props: Props): React.JSX.Element {
             ))}
           </div>
           <div className={style.range_dates}>
-            <Input label={t('manage.analytics.rangeFrom')} type="date" name="countedFrom" value={from} onChange={handleFrom} />
-            <Input label={t('manage.analytics.rangeTo')} type="date" name="countedTo" value={to} onChange={handleTo} />
+            <DateSelect label={t('manage.analytics.rangeFrom')} value={toLocalDate(from)} mode="past" onChange={handleFrom} />
+            <DateSelect label={t('manage.analytics.rangeTo')} value={toLocalDate(to)} mode="past" onChange={handleTo} />
           </div>
           <p className={style.range_note}>{t('manage.analytics.rangeNote', { days: RANGE_MAX_DAYS })}</p>
           <Button name={t('manage.analytics.rangeApply')} color="purple" size="s" disabled={!isValid} onClick={handleApply} />
