@@ -625,6 +625,11 @@
       },
       "impression": "Impressions",
       "highlight": "Summary of this period",
+      "cardTab": {
+        "reach": "Reach",
+        "watch": "Watching and viewers",
+        "growth": "Reactions and growth"
+      },
       "periodLabel": "Period",
       "kind": "Type",
       "tabOverview": "Overview",

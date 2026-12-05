@@ -229,29 +229,18 @@
 
   .cards {
     display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(180px, 1fr);
-    grid-template-rows: repeat(2, auto);
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     align-items: start;
-    gap: 8px;
-    overflow-x: auto;
-
-    @media screen and (max-width: 760px) {
-      grid-auto-flow: row;
-      grid-auto-columns: auto;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: none;
-      overflow-x: visible;
-    }
+    gap: 12px;
   }
 
   .card {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0;
+    gap: 4px;
     min-width: 0;
-    padding: 8px 12px;
+    padding: 12px 16px;
     font: inherit;
     text-align: left;
     color: rgb(60, 60, 60);
@@ -323,7 +312,7 @@
 
     .card_total {
       flex-shrink: 0;
-      font-size: 18px;
+      font-size: 22px;
       font-weight: bold;
       white-space: nowrap;
       color: rgb(40, 40, 40);
