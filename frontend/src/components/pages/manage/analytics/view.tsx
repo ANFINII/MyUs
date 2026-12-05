@@ -12,8 +12,8 @@ import Button from 'components/parts/Button'
 import DataTable, { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
 import IconCollapse from 'components/parts/Icon/Collapse'
+import SelectBox from 'components/parts/Input/SelectBox'
 import Link from 'components/parts/Link'
-import Select from 'components/parts/Select'
 import Tabs from 'components/parts/Tabs'
 import PlanHint from 'components/widgets/PlanHint'
 import AnalyticsAi from './Ai'
@@ -137,10 +137,7 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
             <Tabs items={periodItems} selected={isRange ? undefined : params.period} type="pill" className={style.side_tabs} onSelect={handlePeriod} />
             <AnalyticsRange params={params} onApply={handleRange} />
           </div>
-          <label className={style.side_field}>
-            <span className={style.side_label}>{t('manage.analytics.media')}</span>
-            <Select value={params.mediaType ?? ''} options={mediaTypeOptions} className={style.side_select} onChange={handleMediaType} />
-          </label>
+          <SelectBox label={t('manage.analytics.media')} value={params.mediaType ?? ''} options={mediaTypeOptions} onChange={handleMediaType} />
           <div className={style.side_line} />
           <nav className={style.toc}>
             <span className={style.side_label}>{t('manage.analytics.kind')}</span>
