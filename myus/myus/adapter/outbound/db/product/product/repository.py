@@ -2,11 +2,11 @@ from django.db import transaction
 from django.db.models import Prefetch, Q
 from django.db.models.query import QuerySet
 from myus.db.models.product import Price, Product, ProductItem
-from myus.domain.product.product.data import ProductData
-from myus.domain.product.product.interface import FilterOption, PageOption, SortOption, ProductInterface
+from myus.domain.product.product.data import PriceData, ProductData
+from myus.domain.product.product.interface import FilterOption, PageOption, PriceFilterOption, PriceSortOption, ProductInterface, SortOption
 from myus.domain.product.product.validation import validate
 from myus.utils.common.result import FatalError, Result
-from ._convert import convert_data, is_same_price, item_field, marshal_data, marshal_item, marshal_price
+from ._convert import convert_data, convert_price_data, is_same_price, item_field, marshal_data, marshal_item, marshal_price
 from ...common import get_save_new_ids, page_queryset, sort_ids
 
 
@@ -79,3 +79,28 @@ class ProductRepository(ProductInterface):
         Product.objects.filter(id__in=ids).delete()
         return Result.ok(None)
 
+    @Result.shield_exception()
+    def get_price_ids(self, filter: PriceFilterOption, sort: PriceSortOption, page: PageOption) -> Result[list[int], FatalError]:
+        q_list: list[Q] = []
+        if filter.ulid != "":
+            q_list.append(Q(ulid=filter.ulid))
+        if filter.product_id != 0:
+            q_list.append(Q(product_id=filter.product_id))
+        if filter.created_before is not None:
+            q_list.append(Q(created_at__lte=filter.created_before))
+
+        field_name = sort.sort_type.name.lower()
+        order_by_key = field_name if sort.is_asc else f"-{field_name}"
+        qs = Price.objects.filter(*q_list).order_by(order_by_key)
+        qs = page_queryset(qs, page)
+
+        return Result.ok(list(qs.values_list("id", flat=True)))
+
+    @Result.shield_exception()
+    def bulk_get_price(self, ids: list[int]) -> Result[list[PriceData], FatalError]:
+        if len(ids) == 0:
+            return Result.ok([])
+
+        objs = list(Price.objects.filter(id__in=ids))
+        sorted_objs = sort_ids(objs, ids)
+        return Result.ok([convert_price_data(obj) for obj in sorted_objs])

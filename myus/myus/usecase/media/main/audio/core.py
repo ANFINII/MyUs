@@ -8,8 +8,7 @@ from myus.domain.media.audio.validation import HIRES_LONG_SECONDS
 from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, SortOption
 from myus.domain.media.validation import validate_published_at, update_published_at
 from myus.domain.payment.plan import get_plan
-from myus.domain.product.price.data import PriceData
-from myus.domain.product.product.data import ProductData, ProductItemData
+from myus.domain.product.product.data import PriceData, ProductData, ProductItemData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, WriteError, InputError, ValidationError

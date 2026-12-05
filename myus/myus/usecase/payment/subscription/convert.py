@@ -17,8 +17,8 @@ from myus.domain.payment.subscription.decide import accept_provider_state, reque
 from myus.domain.payment.subscription.event import SUBSCRIPTION_AGGREGATE_TYPE, subscription_aggregate_id
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption, PageOption as SubscriptionPageOption, SortOption as SubscriptionSortOption, SubscriptionInterface
 from myus.domain.payment.subscription.state import ActiveSubscription, EndedSubscription, IncompleteSubscription, PastDueSubscription, SubscriptionState, convert_status
-from myus.domain.product.price.interface import PriceInterface
 from myus.domain.product.product.data import ProductData
+from myus.domain.product.product.interface import ProductInterface
 from myus.domain.user.data import UserAllData
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
@@ -460,8 +460,8 @@ def notify_price_change_data(subscription: SubscriptionData) -> Result[bool, Fat
     if len(notice_ids) > 0:
         return Result.ok(False)
 
-    price_repo = injector.get(PriceInterface)
-    prices_ret = price_repo.bulk_get([subscription.price_id])
+    product_repo = injector.get(ProductInterface)
+    prices_ret = product_repo.bulk_get_price([subscription.price_id])
     if prices_ret.is_err:
         return Result.err(prices_ret.err_value)
 
@@ -542,8 +542,8 @@ def apply_price_change_data(subscription: SubscriptionData) -> Result[bool, Fata
         return Result.err(notices_ret.err_value)
 
     notices = notices_ret.ok_value
-    price_repo = injector.get(PriceInterface)
-    prices_ret = price_repo.bulk_get([subscription.price_id])
+    product_repo = injector.get(ProductInterface)
+    prices_ret = product_repo.bulk_get_price([subscription.price_id])
     if prices_ret.is_err:
         return Result.err(prices_ret.err_value)
 

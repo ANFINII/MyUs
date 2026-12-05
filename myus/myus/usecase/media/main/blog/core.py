@@ -6,8 +6,7 @@ from myus.domain.media.blog.data import BlogData
 from myus.domain.media.blog.interface import BlogInterface
 from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, SortOption
 from myus.domain.media.validation import validate_published_at, update_published_at
-from myus.domain.product.price.data import PriceData
-from myus.domain.product.product.data import ProductData, ProductItemData
+from myus.domain.product.product.data import PriceData, ProductData, ProductItemData
 from myus.domain.product.product.validation import standard_price_max
 from myus.injectors.container import injector
 from myus.utils.common.logger import log

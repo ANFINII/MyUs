@@ -1,10 +1,9 @@
 from django_ulid.models import ulid
 from typing import assert_never
 from myus.db.models.product import Price, Product, ProductItem
-from myus.domain.product.price.data import PriceData
-from myus.domain.product.product.data import ProductData, ProductItemData
-from myus.utils.enum.payment import ProductItemType, ProductStatus, ProductType
-from ..price._convert import convert_data as convert_price
+from myus.domain.product.product.data import PriceData, ProductData, ProductItemData
+from myus.utils.enum.i18n import Currency
+from myus.utils.enum.payment import PriceInterval, PriceType, ProductItemType, ProductStatus, ProductType
 
 
 def item_field(object_type: ProductItemType) -> str:
@@ -30,6 +29,17 @@ def convert_item(obj: ProductItem) -> ProductItemData:
     return ProductItemData(object_type=object_type, object_id=getattr(obj, f"{item_field(object_type)}_id"))
 
 
+def convert_price_data(obj: Price) -> PriceData:
+    return PriceData(
+        id=obj.id,
+        ulid=obj.ulid,
+        type=PriceType(obj.type),
+        interval=PriceInterval(obj.interval) if obj.interval else None,
+        currency=Currency(obj.currency),
+        amount=obj.amount,
+    )
+
+
 def convert_data(obj: Product) -> ProductData:
     return ProductData(
         id=obj.id,
@@ -38,7 +48,7 @@ def convert_data(obj: Product) -> ProductData:
         type=ProductType(obj.type),
         name=obj.name,
         status=ProductStatus(obj.status),
-        price=convert_price(obj.prices.all()[0]),
+        price=convert_price_data(obj.prices.all()[0]),
         items=[convert_item(i) for i in obj.items.all()],
     )
 
