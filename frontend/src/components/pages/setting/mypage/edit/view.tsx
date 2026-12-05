@@ -1,6 +1,6 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { putSettingMypage } from 'api/internal/setting'
+import { putSettingMypage } from 'api/internal/user/setting'
 import { UserMypageIn, UserMypageOut } from 'api/schema/user/setting'
 import { FetchError } from 'utils/constants/enum'
 import { previewUrl } from 'utils/functions/file'

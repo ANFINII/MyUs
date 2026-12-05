@@ -32,15 +32,15 @@ BE の router と FE の `api/internal` の関数の対応。
 
 | メソッド | HTTP | URL | FE の関数 |
 |---|---|---|---|
-| `get_me` | GET | `/api/user/me` | `getUserMe`（user.ts） |
-| `list_search_tag` | GET | `/api/user/search_tag` | `getSearchTags`（user.ts） |
-| `update_search_tag` | PUT | `/api/user/search_tag` | `putSearchTags`（user.ts） |
-| `save_follow` | POST | `/api/user/follow` | `postFollow`（user.ts） |
-| `list_follower` | GET | `/api/user/followers` | `getFollowers`（user.ts） |
-| `list_followee` | GET | `/api/user/followees` | `getFollowees`（user.ts） |
-| `list_notification` | GET | `/api/user/notification` | `getNotifications`（user.ts） |
-| `update_notification` | PUT | `/api/user/notification` | `putNotification`（user.ts） |
-| `delete_notification` | DELETE | `/api/user/notification` | `deleteNotification`（user.ts） |
+| `get_me` | GET | `/api/user/me` | `getUserMe`（user/index.ts） |
+| `list_search_tag` | GET | `/api/user/search_tag` | `getSearchTags`（user/index.ts） |
+| `update_search_tag` | PUT | `/api/user/search_tag` | `putSearchTags`（user/index.ts） |
+| `save_follow` | POST | `/api/user/follow` | `postFollow`（user/index.ts） |
+| `list_follower` | GET | `/api/user/followers` | `getFollowers`（user/index.ts） |
+| `list_followee` | GET | `/api/user/followees` | `getFollowees`（user/index.ts） |
+| `list_notification` | GET | `/api/user/notification` | `getNotifications`（user/index.ts） |
+| `update_notification` | PUT | `/api/user/notification` | `putNotification`（user/index.ts） |
+| `delete_notification` | DELETE | `/api/user/notification` | `deleteNotification`（user/index.ts） |
 
 ## SettingProfileAPI
 
@@ -48,8 +48,8 @@ BE の router と FE の `api/internal` の関数の対応。
 
 | メソッド | HTTP | URL | FE の関数 |
 |---|---|---|---|
-| `get` | GET | `/api/setting/profile` | `getSettingProfile`（setting.ts） |
-| `update` | PUT | `/api/setting/profile` | `putSettingProfile`（setting.ts） |
+| `get` | GET | `/api/setting/profile` | `getSettingProfile`（user/setting.ts） |
+| `update` | PUT | `/api/setting/profile` | `putSettingProfile`（user/setting.ts） |
 
 ## SettingMypageAPI
 
@@ -57,8 +57,8 @@ BE の router と FE の `api/internal` の関数の対応。
 
 | メソッド | HTTP | URL | FE の関数 |
 |---|---|---|---|
-| `get` | GET | `/api/setting/mypage` | `getSettingMypage`（setting.ts） |
-| `update` | PUT | `/api/setting/mypage` | `putSettingMypage`（setting.ts） |
+| `get` | GET | `/api/setting/mypage` | `getSettingMypage`（user/setting.ts） |
+| `update` | PUT | `/api/setting/mypage` | `putSettingMypage`（user/setting.ts） |
 
 ## SettingCustomAPI
 
@@ -66,10 +66,10 @@ BE の router と FE の `api/internal` の関数の対応。
 
 | メソッド | HTTP | URL | FE の関数 |
 |---|---|---|---|
-| `get` | GET | `/api/setting/custom` | `getSettingCustom`（setting.ts） |
-| `update` | PUT | `/api/setting/custom` | `putSettingCustom`（setting.ts） |
-| `update_ai` | PUT | `/api/setting/custom/ai` | `putSettingCustomAi`（setting.ts） |
-| `delete_ai` | DELETE | `/api/setting/custom/ai` | `deleteSettingCustomAi`（setting.ts） |
+| `get` | GET | `/api/setting/custom` | `getSettingCustom`（user/setting.ts） |
+| `update` | PUT | `/api/setting/custom` | `putSettingCustom`（user/setting.ts） |
+| `update_ai` | PUT | `/api/setting/custom/ai` | `putSettingCustomAi`（user/setting.ts） |
+| `delete_ai` | DELETE | `/api/setting/custom/ai` | `deleteSettingCustomAi`（user/setting.ts） |
 
 ## SettingNotificationAPI
 
@@ -77,8 +77,8 @@ BE の router と FE の `api/internal` の関数の対応。
 
 | メソッド | HTTP | URL | FE の関数 |
 |---|---|---|---|
-| `get` | GET | `/api/setting/notification` | `getSettingNotification`（setting.ts） |
-| `update` | PUT | `/api/setting/notification` | `putSettingNotification`（setting.ts） |
+| `get` | GET | `/api/setting/notification` | `getSettingNotification`（user/setting.ts） |
+| `update` | PUT | `/api/setting/notification` | `putSettingNotification`（user/setting.ts） |
 
 ## ChannelAPI
 
@@ -99,10 +99,10 @@ BE の router と FE の `api/internal` の関数の対応。
 
 | メソッド | HTTP | URL | FE の関数 |
 |---|---|---|---|
-| `get` | GET | `/api/user/userpage/{ulid}` | `getUserpage`（user.ts） |
-| `list_media` | GET | `/api/user/userpage/{ulid}/media` | `getUserpageMedia`（user.ts） |
-| `list_advertise` | GET | `/api/user/userpage/{ulid}/advertise` | `getUserpageAdvertises`（user.ts） |
-| `create_view` | POST | `/api/user/userpage/{ulid}/view` | `postUserpageView`（user.ts） |
+| `get` | GET | `/api/user/userpage/{ulid}` | `getUserpage`（user/index.ts） |
+| `list_media` | GET | `/api/user/userpage/{ulid}/media` | `getUserpageMedia`（user/index.ts） |
+| `list_advertise` | GET | `/api/user/userpage/{ulid}/advertise` | `getUserpageAdvertises`（user/index.ts） |
+| `create_view` | POST | `/api/user/userpage/{ulid}/view` | `postUserpageView`（user/index.ts） |
 
 ## HomeAPI
 
@@ -218,7 +218,7 @@ BE の router と FE の `api/internal` の関数の対応。
 
 | メソッド | HTTP | URL | FE の関数 |
 |---|---|---|---|
-| `list` | GET | `/api/media/metadata/category` | `getCategories`（category.ts） |
+| `list` | GET | `/api/media/metadata/category` | `getCategories`（media/metadata/category.ts） |
 
 ## HashtagAPI
 
@@ -226,8 +226,8 @@ BE の router と FE の `api/internal` の関数の対応。
 
 | メソッド | HTTP | URL | FE の関数 |
 |---|---|---|---|
-| `list` | GET | `/api/media/metadata/hashtag` | `getHashtags`（hashtag.ts） |
-| `update` | PUT | `/api/media/metadata/hashtag` | `putHashtags`（hashtag.ts） |
+| `list` | GET | `/api/media/metadata/hashtag` | `getHashtags`（media/metadata/hashtag.ts） |
+| `update` | PUT | `/api/media/metadata/hashtag` | `putHashtags`（media/metadata/hashtag.ts） |
 
 ## RelationAPI
 
@@ -235,10 +235,10 @@ BE の router と FE の `api/internal` の関数の対応。
 
 | メソッド | HTTP | URL | FE の関数 |
 |---|---|---|---|
-| `get` | GET | `/api/media/metadata/relation/{media_type}/{ulid}` | `getRelation`（relation.ts） |
-| `update` | PUT | `/api/media/metadata/relation/{media_type}/{ulid}` | `putRelation`（relation.ts） |
-| `list_child` | GET | `/api/media/metadata/relation/{media_type}/{ulid}/children` | `getRelationChildren`（relation.ts） |
-| `delete_child` | DELETE | `/api/media/metadata/relation/{media_type}/{ulid}/children/{child_type}/{child_ulid}` | `deleteRelationChild`（relation.ts） |
+| `get` | GET | `/api/media/metadata/relation/{media_type}/{ulid}` | `getRelation`（media/metadata/relation.ts） |
+| `update` | PUT | `/api/media/metadata/relation/{media_type}/{ulid}` | `putRelation`（media/metadata/relation.ts） |
+| `list_child` | GET | `/api/media/metadata/relation/{media_type}/{ulid}/children` | `getRelationChildren`（media/metadata/relation.ts） |
+| `delete_child` | DELETE | `/api/media/metadata/relation/{media_type}/{ulid}/children/{child_type}/{child_ulid}` | `deleteRelationChild`（media/metadata/relation.ts） |
 
 ## SeriesAPI
 
@@ -246,13 +246,13 @@ BE の router と FE の `api/internal` の関数の対応。
 
 | メソッド | HTTP | URL | FE の関数 |
 |---|---|---|---|
-| `create` | POST | `/api/media/collection/series` | `postSeries`（series.ts） |
-| `list_me` | GET | `/api/media/collection/series/me` | `getSeriesListMe`（series.ts） |
-| `get_me` | GET | `/api/media/collection/series/me/{ulid}` | `getSeriesMe`（series.ts） |
-| `list` | GET | `/api/media/collection/series` | `getSeriesList`（series.ts） |
-| `get` | GET | `/api/media/collection/series/{ulid}` | `getSeries`（series.ts） |
-| `update` | PUT | `/api/media/collection/series/{ulid}` | `putSeries`（series.ts） |
-| `delete` | DELETE | `/api/media/collection/series/{ulid}` | `deleteSeries`（series.ts） |
+| `create` | POST | `/api/media/collection/series` | `postSeries`（media/collection/series.ts） |
+| `list_me` | GET | `/api/media/collection/series/me` | `getSeriesListMe`（media/collection/series.ts） |
+| `get_me` | GET | `/api/media/collection/series/me/{ulid}` | `getSeriesMe`（media/collection/series.ts） |
+| `list` | GET | `/api/media/collection/series` | `getSeriesList`（media/collection/series.ts） |
+| `get` | GET | `/api/media/collection/series/{ulid}` | `getSeries`（media/collection/series.ts） |
+| `update` | PUT | `/api/media/collection/series/{ulid}` | `putSeries`（media/collection/series.ts） |
+| `delete` | DELETE | `/api/media/collection/series/{ulid}` | `deleteSeries`（media/collection/series.ts） |
 
 ## PlaylistAPI
 
@@ -260,14 +260,14 @@ BE の router と FE の `api/internal` の関数の対応。
 
 | メソッド | HTTP | URL | FE の関数 |
 |---|---|---|---|
-| `create` | POST | `/api/media/collection/playlist` | `postPlaylist`（playlist.ts） |
-| `list_me` | GET | `/api/media/collection/playlist/me` | `getPlaylistsMe`（playlist.ts） |
-| `list` | GET | `/api/media/collection/playlist` | `getPlaylists`（playlist.ts） |
-| `get` | GET | `/api/media/collection/playlist/{ulid}` | `getPlaylist`（playlist.ts） |
-| `update` | PUT | `/api/media/collection/playlist/{ulid}` | `putPlaylist`（playlist.ts） |
-| `delete` | DELETE | `/api/media/collection/playlist/{ulid}` | `deletePlaylist`（playlist.ts） |
-| `create_audio` | POST | `/api/media/collection/playlist/{ulid}/audio` | `postPlaylistAudio`（playlist.ts） |
-| `delete_audio` | DELETE | `/api/media/collection/playlist/{ulid}/audio/{audio_ulid}` | `deletePlaylistAudio`（playlist.ts） |
+| `create` | POST | `/api/media/collection/playlist` | `postPlaylist`（media/collection/playlist.ts） |
+| `list_me` | GET | `/api/media/collection/playlist/me` | `getPlaylistsMe`（media/collection/playlist.ts） |
+| `list` | GET | `/api/media/collection/playlist` | `getPlaylists`（media/collection/playlist.ts） |
+| `get` | GET | `/api/media/collection/playlist/{ulid}` | `getPlaylist`（media/collection/playlist.ts） |
+| `update` | PUT | `/api/media/collection/playlist/{ulid}` | `putPlaylist`（media/collection/playlist.ts） |
+| `delete` | DELETE | `/api/media/collection/playlist/{ulid}` | `deletePlaylist`（media/collection/playlist.ts） |
+| `create_audio` | POST | `/api/media/collection/playlist/{ulid}/audio` | `postPlaylistAudio`（media/collection/playlist.ts） |
+| `delete_audio` | DELETE | `/api/media/collection/playlist/{ulid}/audio/{audio_ulid}` | `deletePlaylistAudio`（media/collection/playlist.ts） |
 
 ## WatchLaterAPI
 
@@ -293,8 +293,8 @@ BE の router と FE の `api/internal` の関数の対応。
 
 | メソッド | HTTP | URL | FE の関数 |
 |---|---|---|---|
-| `save_media` | POST | `/api/media/interaction/like/media` | `postLikeMedia`（like.ts） |
-| `save_comment` | POST | `/api/media/interaction/like/comment` | `postLikeComment`（like.ts） |
+| `save_media` | POST | `/api/media/interaction/like/media` | `postLikeMedia`（media/interaction/like.ts） |
+| `save_comment` | POST | `/api/media/interaction/like/comment` | `postLikeComment`（media/interaction/like.ts） |
 
 ## CommentAPI
 
@@ -302,9 +302,9 @@ BE の router と FE の `api/internal` の関数の対応。
 
 | メソッド | HTTP | URL | FE の関数 |
 |---|---|---|---|
-| `create` | POST | `/api/media/interaction/comment` | `postComment`（comment.ts） |
-| `update` | PUT | `/api/media/interaction/comment/{comment_ulid}` | `putComment`（comment.ts） |
-| `delete` | DELETE | `/api/media/interaction/comment/{comment_ulid}` | `deleteComment`（comment.ts） |
+| `create` | POST | `/api/media/interaction/comment` | `postComment`（media/interaction/comment.ts） |
+| `update` | PUT | `/api/media/interaction/comment/{comment_ulid}` | `putComment`（media/interaction/comment.ts） |
+| `delete` | DELETE | `/api/media/interaction/comment/{comment_ulid}` | `deleteComment`（media/interaction/comment.ts） |
 
 ## MessageAPI
 
@@ -312,15 +312,15 @@ BE の router と FE の `api/internal` の関数の対応。
 
 | メソッド | HTTP | URL | FE の関数 |
 |---|---|---|---|
-| `create` | POST | `/api/media/interaction/message` | `postMessage`（message.ts） |
-| `list_reply` | GET | `/api/media/interaction/message/{message_ulid}` | `getMessageReplies`（message.ts） |
-| `update` | PUT | `/api/media/interaction/message/{message_ulid}` | `putMessage`（message.ts） |
-| `delete` | DELETE | `/api/media/interaction/message/{message_ulid}` | `deleteMessage`（message.ts） |
-| `save_reaction` | POST | `/api/media/interaction/message/{message_ulid}/reaction` | `postMessageReaction`（message.ts） |
-| `create_poll_vote` | POST | `/api/media/interaction/message/{message_ulid}/poll/vote` | `postMessagePollVote`（message.ts） |
-| `update_poll_close` | PUT | `/api/media/interaction/message/{message_ulid}/poll/close` | `putMessagePollClose`（message.ts） |
-| `list_link` | GET | `/api/media/interaction/message/link` | `getMessageLinks`（message.ts） |
-| `create_ai_reply` | POST | `/api/media/interaction/message/ai` | `postMessageAi`（message.ts） |
+| `create` | POST | `/api/media/interaction/message` | `postMessage`（media/interaction/message.ts） |
+| `list_reply` | GET | `/api/media/interaction/message/{message_ulid}` | `getMessageReplies`（media/interaction/message.ts） |
+| `update` | PUT | `/api/media/interaction/message/{message_ulid}` | `putMessage`（media/interaction/message.ts） |
+| `delete` | DELETE | `/api/media/interaction/message/{message_ulid}` | `deleteMessage`（media/interaction/message.ts） |
+| `save_reaction` | POST | `/api/media/interaction/message/{message_ulid}/reaction` | `postMessageReaction`（media/interaction/message.ts） |
+| `create_poll_vote` | POST | `/api/media/interaction/message/{message_ulid}/poll/vote` | `postMessagePollVote`（media/interaction/message.ts） |
+| `update_poll_close` | PUT | `/api/media/interaction/message/{message_ulid}/poll/close` | `putMessagePollClose`（media/interaction/message.ts） |
+| `list_link` | GET | `/api/media/interaction/message/link` | `getMessageLinks`（media/interaction/message.ts） |
+| `create_ai_reply` | POST | `/api/media/interaction/message/ai` | `postMessageAi`（media/interaction/message.ts） |
 
 ## AdvertiseAPI
 
