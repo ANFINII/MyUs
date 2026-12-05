@@ -3,7 +3,7 @@ from myus.domain.payment.plan import get_plan
 from myus.utils.common.result import Result, ValidationError
 from myus.utils.enum.payment import PriceType, ProductType
 from myus.utils.functions.map import product_item_type
-from .data import PriceExternalData, ProductData
+from .data import ProductData
 
 
 BLOG_PRICE_MIN = 300
@@ -117,15 +117,5 @@ def validate(obj: ProductData) -> Result[None, ValidationError]:
 
     if obj.price.amount % PRICE_UNIT != 0:
         return Result.err(ValidationError("error.priceUnit"))
-
-    return Result.ok(None)
-
-
-def validate_price_external(obj: PriceExternalData) -> Result[None, ValidationError]:
-    if obj.price_id == 0:
-        return Result.err(ValidationError("error.priceRequired"))
-
-    if len(obj.external_id) == 0:
-        return Result.err(ValidationError("error.externalIdRequired"))
 
     return Result.ok(None)

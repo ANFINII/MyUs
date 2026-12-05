@@ -82,7 +82,7 @@ flowchart TB
 ## 通貨
 - 値段は円だけで、海外のユーザーも円で払う。通貨は `utils/functions/map.py` の `country_currency` で決め、値段の `Price.currency` に持つ。ドルに対応する予定は [roadmap.md](roadmap.md) の「ドルに対応する」
 - 金額は最小単位で持つ。$4.00 は 400
-- 値段は 10 の倍数 `PRICE_UNIT` にする。外れると `error.priceUnit`。`domain/product/validation.py` が確かめ、FE も範囲と一緒に確かめる
+- 値段は 10 の倍数 `PRICE_UNIT` にする。外れると `error.priceUnit`。`domain/product/product/validation.py` が確かめ、FE も範囲と一緒に確かめる
 
 ## PaymentEvent
 - 決済会社から届いたイベントの webhook を1件ずつ追記する。本文・内容は更新・削除しない。`provider` と `event_id` で一意。同じイベントが何度届いても1回だけ処理する
@@ -136,13 +136,13 @@ flowchart TB
 - 名前 `name` は、今はプランだけが使い、プランの名前を入れる。プランの商品は `get_plan_product_data` で種類と名前から引く。プラン以外は空
 - 値段を付けられるのは `Plan.is_paid_content` が真のプランで、口座の登録が済んでいる人だけ。メンバーシップは「メンバーシップ」の節
 - 通貨と値段の単位は「通貨」の節
-- 売る物を増やすときは、`ProductType` に値を足し、`utils/functions/map.py` の `product_media_type`・`product_item_type` と、`domain/product/validation.py` の値段の範囲・払い方に1か所ずつ足す。新しい種類の対象なら、`ProductItem` に外部キーを、`ProductItemType` に値を足す。checkout・webhook は変えない
+- 売る物を増やすときは、`ProductType` に値を足し、`utils/functions/map.py` の `product_media_type`・`product_item_type` と、`domain/product/product/validation.py` の値段の範囲・払い方に1か所ずつ足す。新しい種類の対象なら、`ProductItem` に外部キーを、`ProductItemType` に値を足す。checkout・webhook は変えない
 - 買う `POST /payment/product/checkout`・`create_product_checkout`：`Product` があり、売る物が公開中で、自分が売る物でなく、チャットなら販売の締め切りを過ぎておらず、今使える購入が無く、売る人の口座が使えるときだけ決済の画面を作る。決済の形と利用料は「商品の責任の所在」。決済が終わると売る物の詳細に戻る
 - 決済の metadata に、`product_code` として `Product` の ulid と、`price_ulid` として今の値段の ulid を入れる。webhook はこの2つで `Product` と `Price` を引いて `Purchase` を作る
 
 有料コンテンツに共通の決まり：
 
-- 値段の範囲は [features.md](features.md) の「値段の範囲」。`domain/product/validation.py` が確かめ、範囲の外はメディアごとのエラーにする。例: `error.comicPriceRange`
+- 値段の範囲は [features.md](features.md) の「値段の範囲」。`domain/product/product/validation.py` が確かめ、範囲の外はメディアごとのエラーにする。例: `error.comicPriceRange`
 - `standard_price_max` より高い値段を付けられるのは `Plan.is_high_price` が真のプランだけで、足りなければ `error.highPricePlanRequired`
 - プランと口座を確かめるときと、プランを下げたあとの売り方は [features.md](features.md) の「料金プラン」
 - 購入した人がいるときは、無料にすることも、投稿を削除することもできない `error.saleStopPurchased`・`error.deletePurchased`。販売を止めることはできる
@@ -157,7 +157,7 @@ flowchart TB
 ## Price
 - 商品の料金・値段。商品 `product`・払い方 `type`・サブスクの間隔 `interval`・`currency`・`amount`・今の値段か `is_active` を持つ。名前は Stripe の Price に合わせた
 - 払い方 `type` は、買い切りの `OneTime` と、サブスクの `Recurring`。`interval` は `Recurring` のときだけ `Month`・`Year` を入れ、`OneTime` では空にする
-- 商品の種類ごとの払い方は `domain/product/validation.py` の `price_type` が決める。メンバーシップは `Recurring`、ほかは `OneTime`。外れると `error.priceType`・`error.priceInterval`
+- 商品の種類ごとの払い方は `domain/product/product/validation.py` の `price_type` が決める。メンバーシップは `Recurring`、ほかは `OneTime`。外れると `error.priceType`・`error.priceInterval`
 - 値段を変えても行を書き換えない。Product の repository の `bulk_save` が、今の値段と違えば前の行を `is_active=False` にし、新しい行を足す。同じなら何もしない。1つの商品で `is_active` が真の行は1つ
 - 商品を消すと値段の行も消える
 

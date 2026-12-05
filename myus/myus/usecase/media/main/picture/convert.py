@@ -1,6 +1,6 @@
 from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.picture.interface import PictureInterface
-from myus.domain.product.data import ProductData
+from myus.domain.product.product.data import ProductData
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.constants.upload import PictureUploadData

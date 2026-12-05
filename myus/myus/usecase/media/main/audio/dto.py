@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from datetime import datetime
 from myus.domain.media.audio.data import HiresData
-from myus.domain.product.data import ProductData
+from myus.domain.product.product.data import ProductData
 from ...dto import MediaDetailDTO
 from ...interaction.comment.dto import CommentDTO
 
