@@ -11,8 +11,10 @@ import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import DataTable, { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
+import IconCollapse from 'components/parts/Icon/Collapse'
 import Link from 'components/parts/Link'
 import Select from 'components/parts/Select'
+import Tabs from 'components/parts/Tabs'
 import PlanHint from 'components/widgets/PlanHint'
 import AnalyticsAi from './Ai'
 import style from './Analytics.module.scss'
@@ -132,19 +134,14 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
         <aside className={style.side}>
           <div className={style.side_field}>
             <span className={style.side_label}>{t('manage.analytics.periodLabel')}</span>
-            <div className={style.pills}>
-              {periodItems.map((item) => (
-                <button key={item.key} type="button" className={cx(style.pill, !isRange && params.period === item.key && style.pill_on)} onClick={() => handlePeriod(item.key)}>
-                  {item.label}
-                </button>
-              ))}
-            </div>
+            <Tabs items={periodItems} selected={isRange ? undefined : params.period} type="pill" className={style.side_tabs} onSelect={handlePeriod} />
+            <AnalyticsRange params={params} onApply={handleRange} />
           </div>
-          <AnalyticsRange params={params} onApply={handleRange} />
           <label className={style.side_field}>
             <span className={style.side_label}>{t('manage.analytics.media')}</span>
             <Select value={params.mediaType ?? ''} options={mediaTypeOptions} className={style.side_select} onChange={handleMediaType} />
           </label>
+          <div className={style.side_line} />
           <nav className={style.toc}>
             <span className={style.side_label}>{t('manage.analytics.kind')}</span>
             {tabKeys.map((key) => (
@@ -154,7 +151,13 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
               </button>
             ))}
           </nav>
-          <Button name={t(isAllClosed ? 'manage.analytics.openAll' : 'manage.analytics.closeAll')} size="s" onClick={handleToggleAll} />
+          <div className={style.side_line} />
+          <Button
+            name={t(isAllClosed ? 'manage.analytics.openAll' : 'manage.analytics.closeAll')}
+            icon={<IconCollapse size="16" />}
+            className={style.side_button}
+            onClick={handleToggleAll}
+          />
         </aside>
 
         <div className={style.analytics}>
