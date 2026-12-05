@@ -43,13 +43,13 @@
   }
 
   .area {
-    fill: rgba(50, 110, 200, 0.1);
+    fill: rgba(100, 50, 180, 0.1);
   }
 
   .line {
     fill: none;
-    stroke: rgb(50, 110, 200);
-    stroke-width: 2;
+    stroke: rgb(100, 50, 180);
+    stroke-width: 3;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
   }
@@ -102,8 +102,8 @@
     margin: -5px 0 0 -5px;
     border: 2px solid rgb(255, 255, 255);
     border-radius: 50%;
-    background: rgb(50, 110, 200);
-    box-shadow: 0 0 0 1px rgb(50, 110, 200);
+    background: rgb(100, 50, 180);
+    box-shadow: 0 0 0 1px rgb(100, 50, 180);
     pointer-events: none;
   }
 

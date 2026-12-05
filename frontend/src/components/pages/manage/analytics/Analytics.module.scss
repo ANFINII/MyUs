@@ -105,12 +105,46 @@
     cursor: pointer;
 
     &.active {
-      border-color: rgb(50, 110, 200);
+      border-color: rgb(100, 50, 180);
+      background: rgb(245, 240, 255);
+
+      .card_total {
+        color: rgb(100, 50, 180);
+      }
     }
 
     .card_label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       font-size: 13px;
       color: rgb(100, 100, 100);
+    }
+
+    .card_dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .card_dot_reach {
+      background: rgb(50, 110, 200);
+    }
+
+    .card_dot_watch {
+      background: rgb(30, 150, 140);
+    }
+
+    .card_dot_reaction {
+      background: rgb(215, 80, 140);
+    }
+
+    .card_dot_viewer {
+      background: rgb(230, 140, 50);
+    }
+
+    .card_dot_earning {
+      background: rgb(160, 130, 220);
     }
 
     .card_total {
@@ -137,6 +171,14 @@
       color: rgb(40, 40, 40);
       border-radius: 12px;
       background: rgb(240, 240, 240);
+
+      &.chip_up {
+        color: rgb(40, 130, 75);
+      }
+
+      &.chip_down {
+        color: rgb(200, 60, 60);
+      }
     }
 
     .card_note {
@@ -251,7 +293,7 @@
   }
 
   .dot_active {
-    background: rgb(50, 110, 200);
+    background: rgb(100, 50, 180);
   }
 
   .post_track .dot,
@@ -305,15 +347,15 @@
 
   .layer_once {
     color: rgb(40, 40, 40);
-    background: rgb(190, 215, 245);
+    background: rgb(200, 185, 235);
   }
 
   .layer_occasional {
-    background: rgb(100, 150, 225);
+    background: rgb(160, 130, 220);
   }
 
   .layer_frequent {
-    background: rgb(40, 90, 170);
+    background: rgb(100, 50, 180);
   }
 
   .layer_total {
@@ -478,7 +520,35 @@
     .source_bar {
       height: 10px;
       border-radius: 5px;
-      background: rgb(50, 110, 200);
+      background: rgb(150, 150, 150);
+
+      &.source_home {
+        background: rgb(100, 50, 180);
+      }
+
+      &.source_search {
+        background: rgb(50, 110, 200);
+      }
+
+      &.source_userpage {
+        background: rgb(160, 130, 220);
+      }
+
+      &.source_collection {
+        background: rgb(215, 80, 140);
+      }
+
+      &.source_relation {
+        background: rgb(230, 140, 50);
+      }
+
+      &.source_external {
+        background: rgb(30, 150, 140);
+      }
+
+      &.source_direct {
+        background: rgb(100, 150, 225);
+      }
     }
 
     .source_count {

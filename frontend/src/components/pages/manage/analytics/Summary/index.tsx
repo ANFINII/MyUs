@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AnalyticsCard } from 'types/internal/analytics'
+import { analyticsCardGroupMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
 import { useAnalytics } from 'components/hooks/useAnalytics'
 import Chart from 'components/parts/Chart'
@@ -29,12 +30,15 @@ export default function AnalyticsSummary(props: Props): React.JSX.Element {
       <div className={style.cards}>
         {cards.map((c) => (
           <button key={c.key} type="button" className={cx(style.card, c.key === card.key && style.active)} onClick={() => setCardKey(c.key)}>
-            <span className={style.card_label}>{c.label}</span>
+            <span className={style.card_label}>
+              <span className={cx(style.card_dot, style[`card_dot_${analyticsCardGroupMap[c.key] ?? 'reach'}`])} />
+              {c.label}
+            </span>
             <span className={style.card_total}>{c.total}</span>
             {c.isUp === undefined && c.note && <span className={style.card_note}>{c.note}</span>}
             <span className={style.card_foot}>
               {c.isUp !== undefined && (
-                <span className={style.chip} title={t('manage.analytics.rate', { rate: c.note })}>
+                <span className={cx(style.chip, c.isUp ? style.chip_up : style.chip_down)} title={t('manage.analytics.rate', { rate: c.note })}>
                   <IconCaret size="10" type={c.isUp ? 'up' : 'down'} />
                   {c.note}
                 </span>
