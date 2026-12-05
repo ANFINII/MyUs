@@ -8,18 +8,20 @@ from myus.domain.analytics.viewer.interface import AnalyticsViewerInterface, Fil
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
 from myus.domain.payment.plan import get_plan
+from myus.domain.payment.transaction.interface import TransactionInterface
+from myus.domain.product.interface import FilterOption as ProductFilterOption, PageOption as ProductPageOption, ProductInterface, SortOption as ProductSortOption
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result
 from myus.utils.enum.analytics import AnalyticsCompareMetric, AnalyticsObjectType, AnalyticsMetric, AnalyticsPeriod, AnalyticsSource
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.media import MediaType
-from myus.utils.enum.payment import LedgerEntryType
+from myus.utils.enum.payment import LedgerEntryType, ProductItemType
 from myus.utils.functions.common import create_url
 from myus.utils.functions.map import analytics_compare_metrics
 from myus.utils.functions.transaction import atomic_result
 from .convert import media_analytics_data, save_analytics_ids_data, save_watch_data, save_watch_history_data
-from .dto import AnalyticsSeriesDTO, AnalyticsSourceDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsPostDTO, AnalyticsViewerLayerDTO, AnalyticsCompareWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
+from .dto import AnalyticsSeriesDTO, AnalyticsSourceDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsSaleDTO, AnalyticsPostDTO, AnalyticsViewerLayerDTO, AnalyticsCompareWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
 from ..media.collection.series.convert import MediaDataType, media_image
 from ..media.common import get_media_repository
 from ..payment.seller.convert import get_payment_seller_data
@@ -93,14 +95,18 @@ def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType |
 
     seller = seller_ret.ok_value
     if seller is None:
-        return Result.ok(AnalyticsDTO(counted_from=counted_from, counted_to=counted_to, userpage=userpage, series=series, viewer_layer=viewer_layer_ret.ok_value, previous_viewer_layer=previous_layer_ret.ok_value, sources=sources, works=works, posts=posts, earning=None))
+        return Result.ok(AnalyticsDTO(counted_from=counted_from, counted_to=counted_to, userpage=userpage, series=series, viewer_layer=viewer_layer_ret.ok_value, previous_viewer_layer=previous_layer_ret.ok_value, sources=sources, works=works, sales=[], posts=posts, earning=None))
+
+    sales_ret = get_analytics_sales_data(user_id, media_types, counted_from, counted_to)
+    if sales_ret.is_err:
+        return Result.err(sales_ret.err_value)
 
     earning_ret = get_analytics_earning_data(user_id, previous_from, counted_from, counted_to)
     if earning_ret.is_err:
         return Result.err(earning_ret.err_value)
 
     earning = earning_ret.ok_value
-    return Result.ok(AnalyticsDTO(counted_from=counted_from, counted_to=counted_to, userpage=userpage, series=series, viewer_layer=viewer_layer_ret.ok_value, previous_viewer_layer=previous_layer_ret.ok_value, sources=sources, works=works, posts=posts, earning=earning))
+    return Result.ok(AnalyticsDTO(counted_from=counted_from, counted_to=counted_to, userpage=userpage, series=series, viewer_layer=viewer_layer_ret.ok_value, previous_viewer_layer=previous_layer_ret.ok_value, sources=sources, works=works, sales=sales_ret.ok_value, posts=posts, earning=earning))
 
 
 @Result.shield_exception()
@@ -345,6 +351,73 @@ def get_analytics_viewer_layer_data(owner_id: int, viewed_from: date, viewed_to:
     occasional = sum(t.count for t in totals if ANALYTICS_VIEWER_OCCASIONAL_DAYS <= t.days < ANALYTICS_VIEWER_FREQUENT_DAYS)
     frequent = sum(t.count for t in totals if t.days >= ANALYTICS_VIEWER_FREQUENT_DAYS)
     return Result.ok(AnalyticsViewerLayerDTO(once=once, occasional=occasional, frequent=frequent))
+
+
+@Result.shield_exception()
+def get_analytics_sales_data(seller_id: int, media_types: list[MediaType], counted_from: date, counted_to: date) -> Result[list[AnalyticsSaleDTO], FatalError]:
+    ledger_repo = injector.get(LedgerEntryInterface)
+    occurred_from = make_aware(datetime.combine(counted_from, time.min))
+    occurred_to = make_aware(datetime.combine(counted_to + timedelta(days=1), time.min))
+    entry_types = [LedgerEntryType.SALE, LedgerEntryType.REFUND]
+    ids_ret = ledger_repo.get_ids(LedgerEntryFilterOption(seller_id=seller_id, entry_types=entry_types, occurred_from=occurred_from, occurred_to=occurred_to), LedgerEntrySortOption(), LedgerEntryPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    entries_ret = ledger_repo.bulk_get(ids_ret.ok_value)
+    if entries_ret.is_err:
+        return Result.err(entries_ret.err_value)
+
+    entries = entries_ret.ok_value
+    if len(entries) == 0:
+        return Result.ok([])
+
+    transactions_ret = injector.get(TransactionInterface).bulk_get(list({e.transaction_id for e in entries}))
+    if transactions_ret.is_err:
+        return Result.err(transactions_ret.err_value)
+
+    price_map = {t.id: t.price_id for t in transactions_ret.ok_value}
+    product_repo = injector.get(ProductInterface)
+    product_ids_ret = product_repo.get_ids(ProductFilterOption(price_ids=list(set(price_map.values()))), ProductSortOption(), ProductPageOption())
+    if product_ids_ret.is_err:
+        return Result.err(product_ids_ret.err_value)
+
+    products_ret = product_repo.bulk_get(product_ids_ret.ok_value)
+    if products_ret.is_err:
+        return Result.err(products_ret.err_value)
+
+    object_map: dict[int, tuple[MediaType, int]] = {}
+    for product in products_ret.ok_value:
+        if len(product.items) != 1 or product.items[0].object_type == ProductItemType.CHANNEL:
+            continue
+
+        item = product.items[0]
+        object_map.update({price.id: (MediaType(item.object_type.value), item.object_id) for price in [product.price, *product.past_prices]})
+
+    totals: dict[tuple[MediaType, int], list[int]] = {}
+    for entry in entries:
+        obj = object_map.get(price_map[entry.transaction_id])
+        if obj is None or obj[0] not in media_types:
+            continue
+
+        total = totals.setdefault(obj, [0, 0])
+        total[0] += -1 if entry.entry_type == LedgerEntryType.REFUND else 1
+        total[1] += entry.amount
+
+    ranks = sorted(totals.items(), key=lambda item: item[1][1], reverse=True)[:ANALYTICS_WORK_LIMIT]
+    media_map_ret = get_analytics_media_map_data([obj for obj, _ in ranks])
+    if media_map_ret.is_err:
+        return Result.err(media_map_ret.err_value)
+
+    media_map = media_map_ret.ok_value
+    sales: list[AnalyticsSaleDTO] = []
+    for obj, (sale_count, amount) in ranks:
+        media = media_map.get(obj)
+        if media is None:
+            continue
+
+        sales.append(AnalyticsSaleDTO(media_type=obj[0], ulid=media.ulid, title=media.title, image=create_url(media_image(media)), sale_count=sale_count, amount=amount))
+
+    return Result.ok(sales)
 
 
 @Result.shield_exception()

@@ -13748,6 +13748,13 @@
             "title": "Works",
             "type": "array"
           },
+          "sales": {
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsSaleOut"
+            },
+            "title": "Sales",
+            "type": "array"
+          },
           "posts": {
             "items": {
               "$ref": "#/components/schemas/AnalyticsPostOut"
@@ -13775,6 +13782,7 @@
           "previous_viewer_layer",
           "sources",
           "works",
+          "sales",
           "posts",
           "earning"
         ],
@@ -13807,6 +13815,43 @@
           "published_at"
         ],
         "title": "AnalyticsPostOut",
+        "type": "object"
+      },
+      "AnalyticsSaleOut": {
+        "properties": {
+          "media_type": {
+            "$ref": "#/components/schemas/MediaType"
+          },
+          "ulid": {
+            "title": "Ulid",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "image": {
+            "title": "Image",
+            "type": "string"
+          },
+          "sale_count": {
+            "title": "Sale Count",
+            "type": "integer"
+          },
+          "amount": {
+            "title": "Amount",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "media_type",
+          "ulid",
+          "title",
+          "image",
+          "sale_count",
+          "amount"
+        ],
+        "title": "AnalyticsSaleOut",
         "type": "object"
       },
       "AnalyticsSeriesOut": {

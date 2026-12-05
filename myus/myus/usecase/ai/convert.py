@@ -43,6 +43,10 @@ def convert_analytics_prompt(obj: AnalyticsDTO) -> str:
     lines += [f"- {s.source.value}: {s.count}" for s in obj.sources]
     lines += ["", "閲覧の多い作品:"]
     lines += [f"- {w.title}（{w.media_type.value}）: この期間 {w.period_view_count}・全体 {w.view_count}" for w in obj.works]
+    if len(obj.sales) > 0:
+        lines += ["", "よく売れた作品（円）:"]
+        lines += [f"- {s.title}（{s.media_type.value}）: {s.sale_count}件・{s.amount}" for s in obj.sales]
+
     lines += ["", "この期間に投稿した作品:"]
     lines += [f"- {p.title}（{p.media_type.value}）: {p.published_at.date()}" for p in obj.posts]
     if obj.earning is not None:

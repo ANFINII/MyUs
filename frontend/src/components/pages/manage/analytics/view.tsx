@@ -19,6 +19,7 @@ import AnalyticsFunnel from './Funnel'
 import AnalyticsHighlight from './Highlight'
 import AnalyticsLayer from './Layer'
 import AnalyticsPost from './Post'
+import AnalyticsSale from './Sale'
 import AnalyticsSourceTrend from './SourceTrend'
 import AnalyticsSources from './Sources'
 import AnalyticsSubscriber from './Subscriber'
@@ -129,6 +130,8 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
           </div>
           <DataTable datas={works} columns={columns} rowKey={(w) => `${w.mediaType}-${w.ulid}`} />
         </section>
+
+        {data.sales.length > 0 && <AnalyticsSale sales={data.sales} period={params.period} />}
       </div>
     </Main>
   )

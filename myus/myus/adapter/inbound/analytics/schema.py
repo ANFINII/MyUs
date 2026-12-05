@@ -57,6 +57,15 @@ class AnalyticsWorkOut(BaseModel):
     view_count: int
 
 
+class AnalyticsSaleOut(BaseModel):
+    media_type: MediaType
+    ulid: str
+    title: str
+    image: str
+    sale_count: int
+    amount: int
+
+
 class AnalyticsCompareIn(BaseModel):
     metric: AnalyticsCompareMetric
 
@@ -96,6 +105,7 @@ class AnalyticsOut(BaseModel):
     previous_viewer_layer: AnalyticsViewerLayerOut
     sources: list[AnalyticsSourceOut]
     works: list[AnalyticsWorkOut]
+    sales: list[AnalyticsSaleOut]
     posts: list[AnalyticsPostOut]
     earning: AnalyticsEarningOut | None
 
