@@ -55,11 +55,20 @@ class AnalyticsCompareWorkDTO:
 
 
 @dataclass(frozen=True, slots=True)
+class AnalyticsViewerLayerDTO:
+    once: int
+    occasional: int
+    frequent: int
+
+
+@dataclass(frozen=True, slots=True)
 class AnalyticsDTO:
     counted_from: date
     counted_to: date
     userpage: AnalyticsSeriesDTO
     series: list[AnalyticsSeriesDTO]
+    viewer_layer: AnalyticsViewerLayerDTO
+    previous_viewer_layer: AnalyticsViewerLayerDTO
     sources: list[AnalyticsSourceDTO]
     works: list[AnalyticsWorkDTO]
     posts: list[AnalyticsPostDTO]

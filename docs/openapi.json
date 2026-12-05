@@ -13540,6 +13540,12 @@
             "title": "Series",
             "type": "array"
           },
+          "viewer_layer": {
+            "$ref": "#/components/schemas/AnalyticsViewerLayerOut"
+          },
+          "previous_viewer_layer": {
+            "$ref": "#/components/schemas/AnalyticsViewerLayerOut"
+          },
           "sources": {
             "items": {
               "$ref": "#/components/schemas/AnalyticsSourceOut"
@@ -13577,6 +13583,8 @@
           "counted_to",
           "userpage",
           "series",
+          "viewer_layer",
+          "previous_viewer_layer",
           "sources",
           "works",
           "posts",
@@ -13678,6 +13686,29 @@
           "counts"
         ],
         "title": "AnalyticsSourceOut",
+        "type": "object"
+      },
+      "AnalyticsViewerLayerOut": {
+        "properties": {
+          "once": {
+            "title": "Once",
+            "type": "integer"
+          },
+          "occasional": {
+            "title": "Occasional",
+            "type": "integer"
+          },
+          "frequent": {
+            "title": "Frequent",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "once",
+          "occasional",
+          "frequent"
+        ],
+        "title": "AnalyticsViewerLayerOut",
         "type": "object"
       },
       "AnalyticsWorkOut": {

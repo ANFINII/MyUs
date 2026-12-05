@@ -4,13 +4,15 @@ from datetime import date, datetime
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.analytics import AnalyticsObjectType, AnalyticsMetric
-from .data import AnalyticsData, AnalyticsDailyData, AnalyticsDayTotalData, AnalyticsObjectTotalData, AnalyticsPositionTotalData, AnalyticsSourceTotalData, AnalyticsSourceDayTotalData, AnalyticsViewerData
+from .data import AnalyticsData, AnalyticsDailyData, AnalyticsDayTotalData, AnalyticsObjectTotalData, AnalyticsPositionTotalData, AnalyticsSourceTotalData, AnalyticsSourceDayTotalData, AnalyticsViewerData, AnalyticsViewerDaysTotalData
 
 
 ANALYTICS_WORK_LIMIT = 10
 ANALYTICS_COMPARE_LIMIT = 5
 ANALYTICS_COMPARE_DAYS = 28
 ANALYTICS_POST_LIMIT = 10
+ANALYTICS_VIEWER_OCCASIONAL_DAYS = 2
+ANALYTICS_VIEWER_FREQUENT_DAYS = 4
 RETENTION_POSITIONS = 20
 IMPRESSION_ITEMS_MAX = 50
 
@@ -143,4 +145,8 @@ class AnalyticsInterface(ABC):
 
     @abstractmethod
     def sum_viewer_by_day(self, filter: ViewerFilterOption) -> Result[list[AnalyticsDayTotalData], FatalError]:
+        ...
+
+    @abstractmethod
+    def count_viewer_by_days(self, filter: ViewerFilterOption) -> Result[list[AnalyticsViewerDaysTotalData], FatalError]:
         ...

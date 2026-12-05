@@ -1,7 +1,7 @@
 from datetime import date, datetime, time, timedelta
 from django.utils.timezone import localdate, make_aware
 from myus.domain.analytics.data import AnalyticsData, AnalyticsDailyData, AnalyticsDayTotalData, AnalyticsSourceDayTotalData
-from myus.domain.analytics.interface import ANALYTICS_COMPARE_DAYS, ANALYTICS_COMPARE_LIMIT, ANALYTICS_POST_LIMIT, ANALYTICS_WORK_LIMIT, RETENTION_POSITIONS, AnalyticsInterface, DailyFilterOption, DailySortOption, FilterOption, PageOption, SortOption, SortType, ViewerFilterOption
+from myus.domain.analytics.interface import ANALYTICS_COMPARE_DAYS, ANALYTICS_COMPARE_LIMIT, ANALYTICS_POST_LIMIT, ANALYTICS_VIEWER_FREQUENT_DAYS, ANALYTICS_VIEWER_OCCASIONAL_DAYS, ANALYTICS_WORK_LIMIT, RETENTION_POSITIONS, AnalyticsInterface, DailyFilterOption, DailySortOption, FilterOption, PageOption, SortOption, SortType, ViewerFilterOption
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
 from myus.domain.payment.plan import get_plan
@@ -16,7 +16,7 @@ from myus.utils.functions.common import create_url
 from myus.utils.functions.map import analytics_compare_metrics
 from myus.utils.functions.transaction import atomic_result
 from .convert import media_analytics_data, save_analytics_ids_data, save_watch_data, save_watch_history_data
-from .dto import AnalyticsSeriesDTO, AnalyticsSourceDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsPostDTO, AnalyticsCompareWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
+from .dto import AnalyticsSeriesDTO, AnalyticsSourceDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsPostDTO, AnalyticsViewerLayerDTO, AnalyticsCompareWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
 from ..media.collection.series.convert import MediaDataType, media_image
 from ..media.common import get_media_repository
 from ..payment.seller.convert import get_payment_seller_data
@@ -48,6 +48,14 @@ def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType |
     userpage_ret = repo.sum_daily_by_day(DailyFilterOption(owner_id=user_id, object_types=[AnalyticsObjectType.USER], metrics=[AnalyticsMetric.VIEW], counted_from=previous_from, counted_to=counted_to))
     if userpage_ret.is_err:
         return Result.err(userpage_ret.err_value)
+
+    viewer_layer_ret = get_analytics_viewer_layer_data(user_id, counted_from, counted_to)
+    if viewer_layer_ret.is_err:
+        return Result.err(viewer_layer_ret.err_value)
+
+    previous_layer_ret = get_analytics_viewer_layer_data(user_id, previous_from, counted_from - timedelta(days=1))
+    if previous_layer_ret.is_err:
+        return Result.err(previous_layer_ret.err_value)
 
     viewer_ret = repo.sum_viewer_by_day(ViewerFilterOption(owner_id=user_id, object_type=AnalyticsObjectType.CHANNEL, viewed_from=previous_from, viewed_to=counted_to))
     if viewer_ret.is_err:
@@ -81,14 +89,14 @@ def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType |
 
     seller = seller_ret.ok_value
     if seller is None:
-        return Result.ok(AnalyticsDTO(counted_from=counted_from, counted_to=counted_to, userpage=userpage, series=series, sources=sources, works=works, posts=posts, earning=None))
+        return Result.ok(AnalyticsDTO(counted_from=counted_from, counted_to=counted_to, userpage=userpage, series=series, viewer_layer=viewer_layer_ret.ok_value, previous_viewer_layer=previous_layer_ret.ok_value, sources=sources, works=works, posts=posts, earning=None))
 
     earning_ret = get_analytics_earning_data(user_id, previous_from, counted_from, counted_to)
     if earning_ret.is_err:
         return Result.err(earning_ret.err_value)
 
     earning = earning_ret.ok_value
-    return Result.ok(AnalyticsDTO(counted_from=counted_from, counted_to=counted_to, userpage=userpage, series=series, sources=sources, works=works, posts=posts, earning=earning))
+    return Result.ok(AnalyticsDTO(counted_from=counted_from, counted_to=counted_to, userpage=userpage, series=series, viewer_layer=viewer_layer_ret.ok_value, previous_viewer_layer=previous_layer_ret.ok_value, sources=sources, works=works, posts=posts, earning=earning))
 
 
 @Result.shield_exception()
@@ -318,6 +326,20 @@ def get_analytics_works_data(owner_id: int, media_types: list[MediaType], counte
         ))
 
     return Result.ok(works)
+
+
+@Result.shield_exception()
+def get_analytics_viewer_layer_data(owner_id: int, viewed_from: date, viewed_to: date) -> Result[AnalyticsViewerLayerDTO, FatalError]:
+    repo = injector.get(AnalyticsInterface)
+    totals_ret = repo.count_viewer_by_days(ViewerFilterOption(owner_id=owner_id, object_type=AnalyticsObjectType.CHANNEL, viewed_from=viewed_from, viewed_to=viewed_to))
+    if totals_ret.is_err:
+        return Result.err(totals_ret.err_value)
+
+    totals = totals_ret.ok_value
+    once = sum(t.count for t in totals if t.days < ANALYTICS_VIEWER_OCCASIONAL_DAYS)
+    occasional = sum(t.count for t in totals if ANALYTICS_VIEWER_OCCASIONAL_DAYS <= t.days < ANALYTICS_VIEWER_FREQUENT_DAYS)
+    frequent = sum(t.count for t in totals if t.days >= ANALYTICS_VIEWER_FREQUENT_DAYS)
+    return Result.ok(AnalyticsViewerLayerDTO(once=once, occasional=occasional, frequent=frequent))
 
 
 @Result.shield_exception()

@@ -7,7 +7,7 @@ from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
 from myus.utils.enum.analytics import AnalyticsPeriod
 from myus.utils.enum.error import ErrorType
 from myus.utils.enum.media import MediaType
-from .schema import AnalyticsImpressionIn, AnalyticsIn, AnalyticsWatchIn, AnalyticsSeriesOut, AnalyticsSourceOut, AnalyticsEarningOut, AnalyticsWorkOut, AnalyticsOut, AnalyticsPostOut, AnalyticsCompareIn, AnalyticsCompareWorkOut, AnalyticsCompareOut, AnalyticsMediaOut
+from .schema import AnalyticsImpressionIn, AnalyticsIn, AnalyticsWatchIn, AnalyticsSeriesOut, AnalyticsSourceOut, AnalyticsEarningOut, AnalyticsWorkOut, AnalyticsOut, AnalyticsPostOut, AnalyticsViewerLayerOut, AnalyticsCompareIn, AnalyticsCompareWorkOut, AnalyticsCompareOut, AnalyticsMediaOut
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut
 
@@ -51,6 +51,8 @@ class AnalyticsAPI:
             counted_to=obj.counted_to,
             userpage=AnalyticsSeriesOut(metric=userpage.metric, previous_counts=userpage.previous_counts, counts=userpage.counts),
             series=[AnalyticsSeriesOut(metric=s.metric, previous_counts=s.previous_counts, counts=s.counts) for s in obj.series],
+            viewer_layer=AnalyticsViewerLayerOut(once=obj.viewer_layer.once, occasional=obj.viewer_layer.occasional, frequent=obj.viewer_layer.frequent),
+            previous_viewer_layer=AnalyticsViewerLayerOut(once=obj.previous_viewer_layer.once, occasional=obj.previous_viewer_layer.occasional, frequent=obj.previous_viewer_layer.frequent),
             sources=[AnalyticsSourceOut(source=s.source, count=s.count, counts=s.counts) for s in obj.sources],
             works=[AnalyticsWorkOut(media_type=w.media_type, ulid=w.ulid, title=w.title, image=w.image, period_view_count=w.period_view_count, view_count=w.view_count) for w in obj.works],
             posts=[AnalyticsPostOut(media_type=p.media_type, ulid=p.ulid, title=p.title, published_at=p.published_at) for p in obj.posts],

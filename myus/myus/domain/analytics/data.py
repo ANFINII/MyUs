@@ -35,6 +35,12 @@ class AnalyticsViewerData:
 
 
 @dataclass(frozen=True, slots=True)
+class AnalyticsViewerDaysTotalData:
+    days: int
+    count: int
+
+
+@dataclass(frozen=True, slots=True)
 class AnalyticsDayTotalData:
     metric: AnalyticsMetric
     count: int

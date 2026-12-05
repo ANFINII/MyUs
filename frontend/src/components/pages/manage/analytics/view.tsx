@@ -15,6 +15,7 @@ import Tabs from 'components/parts/Tabs'
 import PlanHint from 'components/widgets/PlanHint'
 import style from './Analytics.module.scss'
 import AnalyticsFunnel from './Funnel'
+import AnalyticsLayer from './Layer'
 import AnalyticsPost from './Post'
 import AnalyticsSourceTrend from './SourceTrend'
 import AnalyticsSources from './Sources'
@@ -100,6 +101,8 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
           <AnalyticsSources sources={data.sources} />
           <AnalyticsViewer series={data.series} period={params.period} countedFrom={data.countedFrom} />
         </div>
+
+        <AnalyticsLayer layer={data.viewerLayer} previousLayer={data.previousViewerLayer} />
 
         <AnalyticsFunnel series={data.series} />
 
