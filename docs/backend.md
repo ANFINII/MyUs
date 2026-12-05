@@ -223,6 +223,7 @@
 
 - ドメインの中を分けるときは `domain/payment/customer/` のように入れ子にし、同じファイルの置き方にする
 - テーブルごとに domain を作らない。持ち主がいるものは、持ち主のドメインの集約に入れる
+- 集約のルートに入らない子のテーブルは、持ち主のディレクトリの下に子のディレクトリを切り、別の Interface と Repository を持たせる: `domain/analytics/daily/`・`domain/analytics/viewer/`、`adapter/outbound/db/analytics/daily/`・`viewer/`。ルートの Data に含めるものだけ、持ち主の集約に入れる
 - `validation.py` は、ルールがないドメインには作らない
 - 外部サービスの実装は domain に置かず `adapter/outbound/<外の相手>/` に置く。domain には Interface とやりとりする Data だけを置く
 - DB に触れない処理、たとえばキャッシュは Interface を作らず `utils/functions` の関数にする
@@ -258,7 +259,6 @@
 雛形と違う形を認めるのは次の場合だけ。
 
 - `bulk_save` で表せない更新: `save_view_count`・`save_subscriber_count`・`save_follow_count`・`save_impression`、通知の `delete_by_user`・`confirm`
-- 集約の中の子のテーブル: 親と同じ形のメソッドに子の名前を付けて同じ Interface に足す。集計は `sum_xxx`。`FilterOption` などにも子の名前を前に付ける: `AnalyticsInterface` の `get_daily_ids`・`bulk_get_daily`・`sum_daily_by_day`・`DailyFilterOption`、`ProductInterface` の `get_price_ids`・`bulk_get_price_external`・`PriceFilterOption`
 - 集約の履歴: `EventStoreInterface` は `get_aggregate_ids`・`load`・`append`
 - 認証: `UserInterface.authenticate`
 - メディアの `SortOption`・`FilterOption`: `user_id`・`exclude_id`
