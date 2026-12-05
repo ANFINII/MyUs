@@ -63,7 +63,8 @@
     gap: 4px;
 
     @media screen and (max-width: 760px) {
-      display: none;
+      flex-direction: row;
+      overflow-x: auto;
     }
   }
 
@@ -81,6 +82,11 @@
     border-radius: 8px;
     background: transparent;
     cursor: pointer;
+
+    @media screen and (max-width: 760px) {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
 
     &:hover {
       color: rgb(30, 120, 200);
