@@ -1,6 +1,8 @@
-import { niceStep } from 'utils/functions/chart'
+import { niceStep, smoothPath } from 'utils/functions/chart'
 import cx from 'utils/functions/cx'
 import style from './LineChart.module.scss'
+
+const DOT_MAX = 31
 
 interface LineSeries {
   label: string
@@ -23,6 +25,7 @@ export default function LineChart(props: Props): React.JSX.Element {
   const ticks = Array.from({ length: Math.round(top / step) + 1 }, (_, i) => top - i * step)
   const toY = (value: number) => ((top - value) / top) * 100
   const toX = (index: number) => (labels.length > 1 ? (index / (labels.length - 1)) * 100 : 50)
+  const isDot = labels.length <= DOT_MAX
   const axisLabels = labels.filter((_, i) => i % 7 === 0)
 
   return (
@@ -47,10 +50,14 @@ export default function LineChart(props: Props): React.JSX.Element {
               <line key={tick} x1="0" x2="100" y1={toY(tick)} y2={toY(tick)} className={style.grid} />
             ))}
             {series.map((s, i) => (
-              <polyline key={s.label} points={s.values.map((value, k) => `${toX(k)},${toY(value)}`).join(' ')} className={cx(style.line, style[`series_${i}`])}>
+              <path key={s.label} d={smoothPath(s.values.map((value, k) => [toX(k), toY(value)]))} className={cx(style.line, style[`series_${i}`])}>
                 <title>{s.label}</title>
-              </polyline>
+              </path>
             ))}
+            {isDot &&
+              series.map((s, i) => (
+                <path key={s.label} d={s.values.map((value, k) => `M${toX(k)},${toY(value)}h0`).join('')} className={cx(style.dot, style[`series_${i}`])} />
+              ))}
           </svg>
         </div>
       </div>

@@ -25,28 +25,33 @@
   }
 
   .series_0 {
-    background: rgb(35, 125, 225);
-    fill: rgb(35, 125, 225);
+    background: rgb(55, 160, 235);
+    fill: rgb(55, 160, 235);
+    stroke: rgb(55, 160, 235);
   }
 
   .series_1 {
-    background: rgb(245, 115, 50);
-    fill: rgb(245, 115, 50);
+    background: rgb(255, 100, 130);
+    fill: rgb(255, 100, 130);
+    stroke: rgb(255, 100, 130);
   }
 
   .series_2 {
-    background: rgb(0, 185, 145);
-    fill: rgb(0, 185, 145);
+    background: rgb(255, 205, 85);
+    fill: rgb(255, 205, 85);
+    stroke: rgb(255, 205, 85);
   }
 
   .series_3 {
-    background: rgb(240, 165, 0);
-    fill: rgb(240, 165, 0);
+    background: rgb(75, 190, 190);
+    fill: rgb(75, 190, 190);
+    stroke: rgb(75, 190, 190);
   }
 
   .series_4 {
-    background: rgb(235, 125, 170);
-    fill: rgb(235, 125, 170);
+    background: rgb(155, 100, 255);
+    fill: rgb(155, 100, 255);
+    stroke: rgb(155, 100, 255);
   }
 
   .body {
@@ -80,15 +85,14 @@
   }
 
   .grid {
-    stroke: rgb(235, 235, 235);
+    stroke: rgb(230, 230, 230);
     stroke-width: 1;
     vector-effect: non-scaling-stroke;
   }
 
   .area {
-    fill-opacity: 0.9;
-    stroke: rgb(255, 255, 255);
-    stroke-width: 2;
+    fill-opacity: 0.5;
+    stroke-width: 1.5;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
   }

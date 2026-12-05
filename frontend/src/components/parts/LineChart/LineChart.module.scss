@@ -19,39 +19,41 @@
   }
 
   .legend_line {
-    width: 16px;
-    height: 0;
-    border-top: 2px solid;
+    width: 10px;
+    height: 10px;
+    border: 1px solid;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.5);
   }
 
   .series_0 {
-    color: rgb(35, 125, 225);
-    border-color: rgb(35, 125, 225);
-    stroke: rgb(35, 125, 225);
+    color: rgb(55, 160, 235);
+    border-color: rgb(55, 160, 235);
+    stroke: rgb(55, 160, 235);
   }
 
   .series_1 {
-    color: rgb(245, 115, 50);
-    border-color: rgb(245, 115, 50);
-    stroke: rgb(245, 115, 50);
+    color: rgb(255, 100, 130);
+    border-color: rgb(255, 100, 130);
+    stroke: rgb(255, 100, 130);
   }
 
   .series_2 {
-    color: rgb(0, 185, 145);
-    border-color: rgb(0, 185, 145);
-    stroke: rgb(0, 185, 145);
+    color: rgb(255, 205, 85);
+    border-color: rgb(255, 205, 85);
+    stroke: rgb(255, 205, 85);
   }
 
   .series_3 {
-    color: rgb(240, 165, 0);
-    border-color: rgb(240, 165, 0);
-    stroke: rgb(240, 165, 0);
+    color: rgb(75, 190, 190);
+    border-color: rgb(75, 190, 190);
+    stroke: rgb(75, 190, 190);
   }
 
   .series_4 {
-    color: rgb(235, 125, 170);
-    border-color: rgb(235, 125, 170);
-    stroke: rgb(235, 125, 170);
+    color: rgb(155, 100, 255);
+    border-color: rgb(155, 100, 255);
+    stroke: rgb(155, 100, 255);
   }
 
   .body {
@@ -85,15 +87,22 @@
   }
 
   .grid {
-    stroke: rgb(235, 235, 235);
+    stroke: rgb(230, 230, 230);
     stroke-width: 1;
     vector-effect: non-scaling-stroke;
   }
 
   .line {
     fill: none;
-    stroke-width: 2;
+    stroke-width: 1.5;
     stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .dot {
+    fill: none;
+    stroke-width: 5;
+    stroke-linecap: round;
     vector-effect: non-scaling-stroke;
   }
 
