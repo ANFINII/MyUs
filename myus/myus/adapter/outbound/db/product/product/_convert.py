@@ -6,6 +6,21 @@ from myus.utils.enum.i18n import Currency
 from myus.utils.enum.payment import PriceInterval, PriceType, ProductItemType, ProductStatus, ProductType
 
 
+def convert_data(obj: Product) -> ProductData:
+    prices = list(obj.prices.all())
+    return ProductData(
+        id=obj.id,
+        ulid=obj.ulid,
+        owner_id=obj.owner_id or 0,
+        type=ProductType(obj.type),
+        name=obj.name,
+        status=ProductStatus(obj.status),
+        items=[convert_item(i) for i in obj.items.all()],
+        price=convert_price_data(next(p for p in prices if p.is_active)),
+        past_prices=[convert_price_data(p) for p in prices if not p.is_active],
+    )
+
+
 def item_field(object_type: ProductItemType) -> str:
     match object_type:
         case ProductItemType.CHANNEL:
@@ -38,21 +53,6 @@ def convert_price_data(obj: Price) -> PriceData:
         currency=Currency(obj.currency),
         amount=obj.amount,
         created_at=obj.created_at,
-    )
-
-
-def convert_data(obj: Product) -> ProductData:
-    prices = list(obj.prices.all())
-    return ProductData(
-        id=obj.id,
-        ulid=obj.ulid,
-        owner_id=obj.owner_id or 0,
-        type=ProductType(obj.type),
-        name=obj.name,
-        status=ProductStatus(obj.status),
-        items=[convert_item(i) for i in obj.items.all()],
-        price=convert_price_data(next(p for p in prices if p.is_active)),
-        past_prices=[convert_price_data(p) for p in prices if not p.is_active],
     )
 
 
