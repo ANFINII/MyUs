@@ -332,6 +332,18 @@ if len(errors) > 0:
 | 1時間以上のハイレゾ | `domain/media/audio/validation.py` の `HIRES_LONG_SECONDS` | `Plan.is_long_hires` | `usecase/media/main/audio/core.py` の `update_hires` |
 | `standard_price_max` より高い値段。ブログ・画像・有料チャット | `domain/product/validation.py` の `standard_price_max` | `Plan.is_high_price` | blog の `create_blog`・`update_blog`、picture の `update_picture`、chat の `update_chat` |
 
+### テーブルの集約の見本
+
+見本は `domain/product/` と `adapter/outbound/db/product/`。集約に入れるものは、この形にそろえる。
+
+- ルートの Data が、子の Data を持つ: `ProductData` の `items`・`price`・`past_prices`・`price.externals`
+- Interface は `get_ids`・`bulk_get`・`bulk_save`・`bulk_delete` の 4 つにする。子のメソッドは足さない
+- 子を探す条件は `FilterOption` の項目に足す: `price_ulids`・`price_external_id`・`provider`
+- `bulk_save` が、`validation.py` の `validate` で検証し、1 つのトランザクションで子まで保存する
+- 読むときは、`queryset()` の `Prefetch` で子を読む
+- `_convert.py` は、`convert_data` を一番上にし、あとは定義順にする。`marshal_data` も同じ
+- 集約に入らない子は、見本にならわず、上の「ルール」に従う
+
 ### 集約
 
 Event Sourcing の集約は `domain/<ドメイン>/<集約>/` に置き、どれも I/O を持たない関数にする。今は `domain/payment/` の `subscription`・`transaction`・`payout`・`ledger`。
