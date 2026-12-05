@@ -1,13 +1,20 @@
 from dataclasses import dataclass
 from datetime import datetime
 from myus.utils.enum.i18n import Currency
-from myus.utils.enum.payment import PriceInterval, PriceType, ProductItemType, ProductStatus, ProductType
+from myus.utils.enum.payment import PaymentProvider, PriceInterval, PriceType, ProductItemType, ProductStatus, ProductType
 
 
 @dataclass(frozen=True, slots=True)
 class ProductItemData:
     object_type: ProductItemType
     object_id: int
+
+
+@dataclass(frozen=True, slots=True)
+class PriceExternalData:
+    id: int
+    external_id: str
+    provider: PaymentProvider
 
 
 @dataclass(frozen=True, slots=True)
@@ -19,6 +26,7 @@ class PriceData:
     currency: Currency
     amount: int
     created_at: datetime
+    externals: list[PriceExternalData]
 
 
 @dataclass(frozen=True, slots=True)

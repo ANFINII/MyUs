@@ -118,4 +118,10 @@ def validate(obj: ProductData) -> Result[None, ValidationError]:
     if obj.price.amount % PRICE_UNIT != 0:
         return Result.err(ValidationError("error.priceUnit"))
 
+    if len(obj.price.externals) > 0 and obj.price.id == 0:
+        return Result.err(ValidationError("error.priceRequired"))
+
+    if any(len(e.external_id) == 0 for e in obj.price.externals):
+        return Result.err(ValidationError("error.externalIdRequired"))
+
     return Result.ok(None)

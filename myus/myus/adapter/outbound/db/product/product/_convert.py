@@ -1,9 +1,9 @@
 from django_ulid.models import ulid
 from typing import assert_never
-from myus.db.models.product import Price, Product, ProductItem
-from myus.domain.product.product.data import PriceData, ProductData, ProductItemData
+from myus.db.models.product import Price, PriceExternal, Product, ProductItem
+from myus.domain.product.product.data import PriceData, PriceExternalData, ProductData, ProductItemData
 from myus.utils.enum.i18n import Currency
-from myus.utils.enum.payment import PriceInterval, PriceType, ProductItemType, ProductStatus, ProductType
+from myus.utils.enum.payment import PaymentProvider, PriceInterval, PriceType, ProductItemType, ProductStatus, ProductType
 
 
 def convert_data(obj: Product) -> ProductData:
@@ -53,7 +53,12 @@ def convert_price_data(obj: Price) -> PriceData:
         currency=Currency(obj.currency),
         amount=obj.amount,
         created_at=obj.created_at,
+        externals=[convert_price_external(e) for e in obj.externals.all()],
     )
+
+
+def convert_price_external(obj: PriceExternal) -> PriceExternalData:
+    return PriceExternalData(id=obj.id, external_id=obj.external_id, provider=PaymentProvider(obj.provider))
 
 
 def marshal_data(data: ProductData) -> Product:
@@ -80,6 +85,10 @@ def marshal_price(product_id: int, data: PriceData) -> Price:
         currency=data.currency,
         amount=data.amount,
     )
+
+
+def marshal_price_external(price_id: int, data: PriceExternalData) -> PriceExternal:
+    return PriceExternal(price_id=price_id, external_id=data.external_id, provider=data.provider)
 
 
 def is_same_price(obj: Price | None, data: PriceData) -> bool:
