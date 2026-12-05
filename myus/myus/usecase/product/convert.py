@@ -149,9 +149,21 @@ def get_price_external_id_data(provider: PaymentProvider, product: ProductData, 
     created = create_ret.ok_value
     match created:
         case PriceCreatedData(external_id=external_id):
+            latest_ret = get_price_product_data(product.price.id)
+            if latest_ret.is_err:
+                return Result.err(latest_ret.err_value)
+
+            latest = latest_ret.ok_value
+            if latest is None or latest.price.id != product.price.id:
+                log.warning("price changed", product_id=product.id, price_id=product.price.id)
+                return Result.ok(external_id)
+
+            if any(e.provider == provider for e in latest.price.externals):
+                return Result.ok(external_id)
+
             repo = injector.get(ProductInterface)
-            externals = [*product.price.externals, PriceExternalData(id=0, external_id=external_id, provider=provider)]
-            save_ret = repo.bulk_save([replace(product, price=replace(product.price, externals=externals))])
+            externals = [*latest.price.externals, PriceExternalData(id=0, external_id=external_id, provider=provider)]
+            save_ret = repo.bulk_save([replace(latest, price=replace(latest.price, externals=externals))])
             if save_ret.is_err:
                 return Result.err(save_ret.err_value)
 
