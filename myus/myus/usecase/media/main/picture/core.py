@@ -6,9 +6,8 @@ from myus.domain.media.common import MEDIA_PAGE_SIZE, FilterOption, PageOption, 
 from myus.domain.media.picture.data import PictureData, PictureImageData
 from myus.domain.media.picture.interface import PictureInterface
 from myus.domain.media.validation import validate_published_at, update_published_at
-from myus.domain.product.price.data import PriceData
-from myus.domain.product.product.data import ProductData, ProductItemData
-from myus.domain.product.product.validation import standard_price_max
+from myus.domain.product.data import PriceData, ProductData, ProductItemData
+from myus.domain.product.validation import standard_price_max
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, WriteError, InputError, ValidationError

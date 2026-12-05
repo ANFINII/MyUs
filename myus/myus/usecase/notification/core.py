@@ -2,7 +2,7 @@ from datetime import datetime, timedelta, timezone
 from myus.domain.notification.data import NotificationContentData
 from myus.domain.notification.interface import FilterOption, NotificationInterface, PageOption, SortOption
 from myus.domain.payment.purchase.interface import FilterOption as PurchaseFilterOption, PageOption as PurchasePageOption, PurchaseInterface, SortOption as PurchaseSortOption
-from myus.domain.product.product.interface import ProductInterface
+from myus.domain.product.interface import ProductInterface
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.media import MediaType

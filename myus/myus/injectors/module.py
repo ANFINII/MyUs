@@ -31,9 +31,7 @@ from myus.adapter.outbound.db.payment.purchase.repository import PurchaseReposit
 from myus.adapter.outbound.db.payment.seller.repository import PaymentSellerRepository
 from myus.adapter.outbound.db.payment.subscription.repository import SubscriptionRepository
 from myus.adapter.outbound.db.payment.transaction.repository import TransactionRepository
-from myus.adapter.outbound.db.product.product.repository import ProductRepository
-from myus.adapter.outbound.db.product.price.repository import PriceRepository
-from myus.adapter.outbound.db.product.price_external.repository import PriceExternalRepository
+from myus.adapter.outbound.db.product.repository import ProductRepository
 from myus.adapter.outbound.db.playlist.repository import PlaylistRepository
 from myus.adapter.outbound.db.relation.repository import RelationRepository
 from myus.adapter.outbound.db.search_tag.repository import SearchTagRepository
@@ -85,9 +83,7 @@ from myus.domain.payment.subscription.event import SUBSCRIPTION_EVENT_CLASSES
 from myus.domain.payment.transaction.event import TRANSACTION_EVENT_CLASSES
 from myus.domain.payment.subscription.interface import SubscriptionInterface
 from myus.domain.payment.transaction.interface import TransactionInterface
-from myus.domain.product.product.interface import ProductInterface
-from myus.domain.product.price.interface import PriceInterface
-from myus.domain.product.price_external.interface import PriceExternalInterface
+from myus.domain.product.interface import ProductInterface
 from myus.domain.playlist.interface import PlaylistInterface
 from myus.domain.relation.interface import RelationInterface
 from myus.domain.search_tag.interface import SearchTagInterface
@@ -293,14 +289,6 @@ class PaymentModule(Module):
     @provider
     def provide_product_repository(self) -> ProductInterface:
         return ProductRepository()
-
-    @provider
-    def provide_price_repository(self) -> PriceInterface:
-        return PriceRepository()
-
-    @provider
-    def provide_price_external_repository(self) -> PriceExternalInterface:
-        return PriceExternalRepository()
 
     @provider
     def provide_price_notice_repository(self) -> PriceNoticeInterface:

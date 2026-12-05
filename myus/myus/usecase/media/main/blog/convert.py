@@ -1,8 +1,7 @@
 from myus.domain.media.blog.data import BlogData
 from myus.domain.media.blog.interface import BlogInterface
-from myus.domain.product.price.data import PriceData
-from myus.domain.product.product.data import ProductData, ProductItemData
-from myus.domain.product.product.interface import ProductInterface
+from myus.domain.product.data import PriceData, ProductData, ProductItemData
+from myus.domain.product.interface import ProductInterface
 from myus.injectors.container import injector
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.analytics import AnalyticsObjectType

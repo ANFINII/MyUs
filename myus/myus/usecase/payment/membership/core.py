@@ -2,9 +2,8 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from typing import assert_never
 from myus.domain.payment.plan import get_plan
-from myus.domain.product.price.data import PriceData
-from myus.domain.product.product.data import ProductData, ProductItemData
-from myus.domain.product.product.interface import ProductInterface
+from myus.domain.product.data import PriceData, ProductData, ProductItemData
+from myus.domain.product.interface import ProductInterface
 from myus.domain.payment.provider.data import CancelFailedData, CancelResult, CancelSuccessData, CheckoutData, CheckoutFailedData, CheckoutResult, CustomerData, MarketplaceData, PriceCreateFailedData, RedirectUrlsData
 from myus.domain.payment.subscription.data import SubscriptionData
 from myus.domain.payment.subscription.interface import FilterOption as SubscriptionFilterOption
