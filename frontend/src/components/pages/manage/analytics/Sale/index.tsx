@@ -12,10 +12,11 @@ import style from '../Analytics.module.scss'
 interface Props {
   sales: AnalyticsSaleOut[]
   period: AnalyticsPeriod
+  isEarning: boolean
 }
 
 export default function AnalyticsSale(props: Props): React.JSX.Element {
-  const { sales, period } = props
+  const { sales, period, isEarning } = props
 
   const { t, i18n } = useTranslation()
   const { formatCount } = useAnalytics()
@@ -42,7 +43,11 @@ export default function AnalyticsSale(props: Props): React.JSX.Element {
   return (
     <section className={style.section}>
       <h2 className={style.section_title}>{t('manage.analytics.sales')}</h2>
-      <DataTable datas={rows} columns={columns} rowKey={(s) => `${s.mediaType}-${s.ulid}`} />
+      {sales.length === 0 ? (
+        <p className={style.note}>{t(isEarning ? 'manage.analytics.saleEmpty' : 'manage.analytics.earningEmpty')}</p>
+      ) : (
+        <DataTable datas={rows} columns={columns} rowKey={(s) => `${s.mediaType}-${s.ulid}`} />
+      )}
     </section>
   )
 }

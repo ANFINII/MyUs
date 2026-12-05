@@ -1,0 +1,52 @@
+import { useTranslation } from 'react-i18next'
+import { AnalyticsWorkOut } from 'api/schema/analytics'
+import { AnalyticsPeriod } from 'utils/constants/enum'
+import { mediaPathMap } from 'utils/constants/map'
+import { useAnalytics } from 'components/hooks/useAnalytics'
+import DataTable, { Column } from 'components/parts/DataTable'
+import ExImage from 'components/parts/ExImage'
+import Link from 'components/parts/Link'
+import style from '../Analytics.module.scss'
+
+interface Props {
+  works: AnalyticsWorkOut[]
+  period: AnalyticsPeriod
+}
+
+export default function AnalyticsWorks(props: Props): React.JSX.Element {
+  const { works, period } = props
+
+  const { t } = useTranslation()
+  const { formatCount } = useAnalytics()
+
+  const rows = works.map((work, i) => ({ ...work, rank: i + 1 }))
+  const columns: Column<AnalyticsWorkOut & { rank: number }>[] = [
+    { key: 'rank', header: t('manage.analytics.rank'), className: style.rank, cell: (w) => w.rank },
+    { key: 'thumbnail', header: t('manage.table.thumbnail'), className: style.thumbnail, cell: (w) => w.image && <ExImage src={w.image} width="96" height="54" /> },
+    {
+      key: 'title',
+      header: t('manage.table.title'),
+      className: style.title,
+      cell: (w) => (
+        <Link href={`/manage/analytics/${mediaPathMap[w.mediaType]}/${w.ulid}?period=${period}`} className={style.title_link}>
+          {w.title}
+        </Link>
+      ),
+    },
+    { key: 'type', header: t('manage.table.type'), className: style.type, cell: (w) => w.mediaType },
+    { key: 'periodView', header: t('manage.analytics.periodView'), align: 'right', className: style.count, cellClass: style.number, cell: (w) => formatCount(w.periodViewCount) },
+    { key: 'view', header: t('manage.table.view'), align: 'right', className: style.count, cellClass: style.number, cell: (w) => formatCount(w.viewCount) },
+  ]
+
+  return (
+    <section className={style.section}>
+      <div className={style.section_head}>
+        <h2 className={style.section_title}>{t('manage.analytics.works')}</h2>
+        <Link href="/manage/analytics/compare" className={style.title_link}>
+          {t('manage.analytics.compareLink')}
+        </Link>
+      </div>
+      <DataTable datas={rows} columns={columns} rowKey={(w) => `${w.mediaType}-${w.ulid}`} />
+    </section>
+  )
+}
