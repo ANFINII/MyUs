@@ -7,6 +7,10 @@ export interface QuipCreateIn {
   images?: File[]
 }
 
+export interface QuipNoteCreateIn {
+  text: string
+}
+
 export interface QuipListIn {
   author?: string
   parent?: string
@@ -25,6 +29,12 @@ export interface QuipImageOut {
   height: number
 }
 
+export interface QuipNoteOut {
+  ulid: string
+  text: string
+  createdAt: Date
+}
+
 export interface QuipChannelOut {
   ulid: string
   avatar: string
@@ -35,10 +45,20 @@ export interface QuipOut {
   ulid: string
   text: string
   likeCount: number
+  repostCount: number
   isLike: boolean
+  isRepost: boolean
+  repostedAt?: Date
   createdAt: Date
   updatedAt: Date
   author: AuthorOut
   images: QuipImageOut[]
+  notes: QuipNoteOut[]
   channel?: QuipChannelOut
+  reposter?: AuthorOut
+}
+
+export interface QuipRepostOut {
+  repostCount: number
+  isRepost: boolean
 }

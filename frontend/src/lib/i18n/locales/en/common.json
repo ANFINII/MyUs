@@ -1127,6 +1127,15 @@
     "create": "New quip",
     "placeholder": "Write a quip",
     "submit": "Quip",
+    "repost": "Repost",
+    "reposted": "{{nickname}} reposted",
+    "note": {
+      "label": "Update",
+      "add": "Add an update",
+      "title": "Add an update",
+      "placeholder": "Write an update",
+      "submit": "Add"
+    },
     "more": "Show more",
     "empty": "No quips yet",
     "tab": {
