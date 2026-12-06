@@ -35,8 +35,8 @@
 
   .colors {
     display: grid;
-    grid-template-columns: repeat(5, 20px);
     gap: 10px;
+    grid-template-columns: repeat(5, 20px);
   }
 
   .swatch {

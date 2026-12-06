@@ -118,9 +118,9 @@
   .column {
     display: flex;
     flex-direction: column;
-    flex: 1;
     justify-content: flex-end;
     gap: 2px;
+    flex: 1;
     min-width: 0;
   }
 
@@ -131,9 +131,9 @@
 
   .half {
     display: flex;
-    flex: 1;
     flex-direction: column;
     justify-content: flex-end;
+    flex: 1;
     min-height: 0;
 
     &.down {

@@ -95,25 +95,25 @@
 
     .date {
       display: flex;
-      flex: 3.2 1 0;
       align-items: center;
       gap: 5px;
+      flex: 3.2 1 0;
       min-width: 0;
     }
 
     .time {
       display: flex;
-      flex: 1.8 1 0;
       align-items: center;
       gap: 5px;
+      flex: 1.8 1 0;
       min-width: 0;
     }
 
     .select_item {
       display: flex;
-      flex: 1 1 0;
       align-items: center;
       gap: 5px;
+      flex: 1 1 0;
       min-width: 0;
 
       &:first-child {
@@ -206,9 +206,9 @@
 
     .actions {
       display: flex;
-      flex-shrink: 0;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .clear {
