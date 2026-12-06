@@ -20,7 +20,7 @@ class Product(models.Model):
     name   = models.CharField(max_length=50, blank=True)
     status = models.CharField(max_length=20, choices=PRODUCT_STATUS_CHOICES, default=ProductStatus.ON_SALE)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.type}:{self.ulid}"
 
     class Meta:
@@ -38,7 +38,7 @@ class ProductItem(models.Model):
     picture = models.ForeignKey(Picture, on_delete=models.PROTECT, related_name="product_items", null=True, blank=True)
     chat    = models.ForeignKey(Chat, on_delete=models.PROTECT, related_name="product_items", null=True, blank=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.product_id}"
 
     class Meta:
@@ -64,7 +64,7 @@ class Price(models.Model):
     is_active  = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.product_id}:{self.currency}:{self.amount}"
 
     class Meta:
@@ -83,7 +83,7 @@ class PriceExternal(models.Model):
     provider    = models.CharField(max_length=20, choices=PROVIDER_CHOICES)
     created_at  = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.price_id}:{self.provider}:{self.external_id}"
 
     class Meta:

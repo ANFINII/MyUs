@@ -131,7 +131,7 @@ class VideoConverter:
         ),
     }
 
-    def __init__(self, force_cpu: bool = False, max_parallel_gpus: int = 8):
+    def __init__(self, force_cpu: bool = False, max_parallel_gpus: int = 8) -> None:
         """
         初期化
 

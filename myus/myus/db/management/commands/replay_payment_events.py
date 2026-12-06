@@ -1,4 +1,5 @@
-from django.core.management.base import BaseCommand
+from typing import Any
+from django.core.management.base import BaseCommand, CommandParser
 from myus.usecase.payment.event.core import replay_payment_events
 from myus.utils.common.logger import log
 
@@ -6,10 +7,10 @@ from myus.utils.common.logger import log
 class Command(BaseCommand):
     help = "決済の取引・明細・入金・サブスクリプションを消し、PaymentEvent を古い順に流し直して作り直す"
 
-    def add_arguments(self, parser):
+    def add_arguments(self, parser: CommandParser) -> None:
         parser.add_argument("--confirm", action="store_true", help="取引・明細・入金・サブスクリプションを消して作り直すことに同意する")
 
-    def handle(self, *args, **options):
+    def handle(self, *args: Any, **options: Any) -> None:
         if not options["confirm"]:
             self.stdout.write(self.style.WARNING("取引・明細・入金・サブスクリプションを消して作り直します。実行するには --confirm を付けてください"))
             return

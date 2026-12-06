@@ -17,7 +17,7 @@ class Analytics(models.Model):
     published_at = models.DateTimeField()
     deleted_at   = models.DateTimeField(blank=True, null=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.object_type}:{self.object_id}"
 
     class Meta:
@@ -42,7 +42,7 @@ class AnalyticsDaily(models.Model):
     count      = models.IntegerField(default=0)
     counted_on = models.DateField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.analytics}:{self.metric}:{self.counted_on}"
 
     class Meta:
@@ -63,7 +63,7 @@ class AnalyticsViewer(models.Model):
     user      = models.ForeignKey(User, on_delete=models.CASCADE)
     viewed_on = models.DateField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.analytics} : {self.user}"
 
     class Meta:
@@ -85,7 +85,7 @@ class AnalyticsAiHistory(models.Model):
     text       = models.TextField()
     created_at = models.DateTimeField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.user} : {self.target}"
 
     class Meta:

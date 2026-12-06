@@ -35,7 +35,7 @@ class Comment(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return str(self.id)
 
     @admin.display(description="like")
@@ -56,7 +56,7 @@ class Comment(models.Model):
 
 
 class MessageManager(models.Manager):
-    def get_queryset(self):
+    def get_queryset(self) -> models.QuerySet[Message]:
         return super().get_queryset().select_related("author", "parent", "chat")
 
 
@@ -73,11 +73,11 @@ class Message(models.Model):
 
     objects = MessageManager()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return str(self.id)
 
     @admin.display(description="reply")
-    def reply_count(self):
+    def reply_count(self) -> int:
        return self.reply.filter(parent=self).count()
 
     class Meta:
@@ -94,7 +94,7 @@ class MessageReaction(models.Model):
     emoji      = models.CharField(max_length=10, choices=REACTION_EMOJI_CHOICES)
     created_at = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return str(self.emoji)
 
     class Meta:
@@ -112,7 +112,7 @@ class MessagePoll(models.Model):
     ends_at    = models.DateTimeField(null=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return str(self.id)
 
     class Meta:
@@ -128,7 +128,7 @@ class MessagePollOption(models.Model):
     text     = models.CharField(max_length=100)
     sequence = models.PositiveSmallIntegerField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return str(self.text)
 
     class Meta:
@@ -144,7 +144,7 @@ class MessagePollVote(models.Model):
     user       = models.ForeignKey(User, on_delete=models.CASCADE)
     created_at = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return str(self.id)
 
     class Meta:

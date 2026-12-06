@@ -23,7 +23,7 @@ def event_schemas() -> dict[Path, dict[str, Any]]:
 class Command(BaseCommand):
     help = "PaymentEvent の content と集約のイベントの JSON スキーマを tests/schema_compatibility に出す。過去のイベントを読めなくなる変更は書き出さない"
 
-    def handle(self, *args, **options):
+    def handle(self, *args: Any, **options: Any) -> None:
         for path, schema in event_schemas().items():
             saved = read_schema(path)
             changes = breaking_changes(saved, schema) if len(saved) > 0 else []

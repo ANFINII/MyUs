@@ -10,7 +10,7 @@ class AccessLog(models.Model):
     ip_address = models.GenericIPAddressField()
     updated_at = models.DateTimeField(auto_now=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return str(self.ip_address)
 
     class Meta:
@@ -27,7 +27,7 @@ class ViewLog(models.Model):
     region     = models.CharField(max_length=10, blank=True, null=True)
     created_at = models.DateTimeField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return str(self.media_type)
 
     class Meta:

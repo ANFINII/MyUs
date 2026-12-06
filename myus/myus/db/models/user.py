@@ -1,3 +1,4 @@
+from typing import Any
 from django_ulid.models import ulid
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
 from django.core.validators import RegexValidator, MaxValueValidator, MinValueValidator
@@ -22,7 +23,7 @@ class UserManager(BaseUserManager["User"]):
         user.save(using=self._db)
         return user
 
-    def create_superuser(self, email, username, nickname, password):
+    def create_superuser(self, email: str, username: str, nickname: str, password: str) -> User:
         user = self.create_user(email, username, nickname, password)
         user.is_staff = True
         user.save(using=self._db)
@@ -50,13 +51,13 @@ class User(AbstractBaseUser):
     USERNAME_FIELD = "username"
     REQUIRED_FIELDS = ["email"]
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.nickname
 
-    def has_perm(self, perm, obj=None):
+    def has_perm(self, perm: str, obj: Any = None) -> bool:
         return True
 
-    def has_module_perms(self, app_label):
+    def has_module_perms(self, app_label: str) -> bool:
         return True
 
     class Meta(AbstractBaseUser.Meta):
@@ -150,7 +151,7 @@ class UserPlan(models.Model):
     started_at = models.DateTimeField(blank=True, null=True)
     ends_at    = models.DateTimeField(blank=True, null=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.plan
 
     class Meta:
@@ -165,7 +166,7 @@ class SearchTag(models.Model):
     name     = models.CharField(max_length=30)
     sequence = models.IntegerField(validators=[MinValueValidator(1), MaxValueValidator(20)])
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     class Meta:
@@ -182,7 +183,7 @@ class Follow(models.Model):
     is_active  = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.follower} : {self.followee}"
 
     class Meta:
