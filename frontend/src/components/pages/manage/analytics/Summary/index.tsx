@@ -9,6 +9,9 @@ import Chart from 'components/parts/Chart'
 import IconCaret from 'components/parts/Icon/Caret'
 import Tabs from 'components/parts/Tabs'
 import style from '../Analytics.module.scss'
+import AnalyticsLegend, { AnalyticsLegendItem, AnalyticsLegendLine } from '../Legend'
+import AnalyticsNote from '../Note'
+import AnalyticsSection from '../Section'
 
 interface Props {
   cards: AnalyticsCard[]
@@ -64,23 +67,25 @@ export default function AnalyticsSummary(props: Props): React.JSX.Element {
         ))}
       </div>
 
-      <section className={cx(style.section, !isOpen && style.closed)}>
-        <div className={style.section_head}>
-          <h2 className={style.section_title}>{title}</h2>
-          <div className={style.legend}>
-            <span className={style.legend_item}>
-              <span className={style.legend_line} />
+      <AnalyticsSection
+        title={title}
+        className={!isOpen ? style.closed : undefined}
+        head={
+          <AnalyticsLegend>
+            <AnalyticsLegendItem>
+              <AnalyticsLegendLine />
               {t('manage.analytics.currentPeriod')}
-            </span>
-            <span className={style.legend_item}>
-              <span className={cx(style.legend_line, style.dash)} />
+            </AnalyticsLegendItem>
+            <AnalyticsLegendItem>
+              <AnalyticsLegendLine isDash />
               {t('manage.analytics.previousPeriod')}
-            </span>
+            </AnalyticsLegendItem>
             {onToggle && <ButtonExpand title={isOpen ? t('action.collapse') : t('action.expand')} size="l" isExpand={isOpen} onClick={onToggle} />}
-          </div>
-        </div>
+          </AnalyticsLegend>
+        }
+      >
         {card.values.length === 0 ? (
-          <p className={style.note}>{t('manage.analytics.earningEmpty')}</p>
+          <AnalyticsNote>{t('manage.analytics.earningEmpty')}</AnalyticsNote>
         ) : (
           <Chart
             label={title}
@@ -91,8 +96,8 @@ export default function AnalyticsSummary(props: Props): React.JSX.Element {
             formatValue={card.formatValue}
           />
         )}
-        <p className={style.note}>{t('manage.analytics.note')}</p>
-      </section>
+        <AnalyticsNote>{t('manage.analytics.note')}</AnalyticsNote>
+      </AnalyticsSection>
     </>
   )
 }
