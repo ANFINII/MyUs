@@ -7,8 +7,8 @@ import { mediaTypeMap } from 'utils/constants/map'
 import { useDragSort } from 'components/hooks/useDragSort'
 import { useToast } from 'components/hooks/useToast'
 import Input from 'components/parts/Input'
-import MediaEditArea from '../EditArea'
 import style from './Hashtags.module.scss'
+import MediaEditArea from '../EditArea'
 
 const HASHTAG_MAX_COUNT = 20
 const HASHTAG_MAX_LENGTH = 30

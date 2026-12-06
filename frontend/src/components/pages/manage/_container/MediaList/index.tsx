@@ -20,10 +20,10 @@ import IconArrow from 'components/parts/Icon/Arrow'
 import Toggle from 'components/parts/Input/Toggle'
 import Link from 'components/parts/Link'
 import SelectionBar from 'components/widgets/SelectionBar'
+import style from '../../Media.module.scss'
 import ManageEncodeStatus from '../EncodeStatus'
 import ManageHeader from '../Header'
 import ManageTable from '../Table'
-import style from '../../Media.module.scss'
 
 type ManageMedia = MediaOut & { image?: string; encodeStatus?: EncodeStatus }
 
