@@ -1,4 +1,4 @@
-import axios from 'axios'
+import axios, { AxiosInstance } from 'axios'
 import { API_URL } from 'lib/config'
 import { axiosInterceptor } from '.'
 
@@ -23,4 +23,4 @@ const axiosInstance = (baseURL: string, contentType: ContentType, timeout: numbe
   return client
 }
 
-export const apiClient = (type: ContentType, timeout = type === 'json' ? JSON_TIMEOUT_MS : FILE_UPLOAD_TIMEOUT_MS) => axiosInstance(API_URL, type, timeout)
+export const apiClient = (type: ContentType, timeout = type === 'json' ? JSON_TIMEOUT_MS : FILE_UPLOAD_TIMEOUT_MS): AxiosInstance => axiosInstance(API_URL, type, timeout)

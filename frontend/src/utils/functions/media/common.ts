@@ -31,7 +31,7 @@ export const saveVolume = (volume: number): void => {
 
 export const gainVolume = (volume: number, gain: number): number => volume * Math.pow(10, gain / 20)
 
-export const commentTypeNameEnum = (typeName: string) => {
+export const commentTypeNameEnum = (typeName: string): CommentType => {
   switch (typeName) {
     case CommentType.Video:
       return CommentType.Video
