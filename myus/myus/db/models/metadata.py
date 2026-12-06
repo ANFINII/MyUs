@@ -10,7 +10,7 @@ class Category(models.Model):
     jp_name = models.CharField(max_length=120)
     en_name = models.CharField(max_length=120)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.jp_name
 
     class Meta:
@@ -24,7 +24,7 @@ class Hashtag(models.Model):
     ulid = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
     name = models.CharField(max_length=30, unique=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
     class Meta:

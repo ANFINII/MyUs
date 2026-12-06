@@ -78,7 +78,7 @@ class Hires(models.Model):
     sample_rate = models.IntegerField()
     bit_depth   = models.IntegerField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return str(self.audio_id)
 
     class Meta:

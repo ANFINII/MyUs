@@ -5,7 +5,8 @@ from django.contrib.admin.forms import AdminAuthenticationForm
 from django.contrib.auth.models import Group
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
-from django.db.models import Count
+from django.db.models import Count, QuerySet
+from django.http import HttpRequest
 from .models import Notification, AccessLog, Comment, Message, Follow, Advertise, ComicPage, User, UserProfile, UserMypage, UserCustom, UserNotification, SearchTag, Hashtag, Category, NgWord, Video, Audio, Blog, Comic, Picture, Chat
 
 
@@ -45,7 +46,7 @@ class UserProfileInline(admin.StackedInline):
     readonly_fields = ("country",)
     verbose_name = "プロファイル情報"
 
-    def has_delete_permission(self, request, obj=None):
+    def has_delete_permission(self, request: HttpRequest, obj: Any = None) -> bool:
         return False
 
 
@@ -54,7 +55,7 @@ class UserMypageInline(admin.StackedInline):
     readonly_fields = ("follower_count", "followee_count")
     verbose_name = "マイページ情報"
 
-    def has_delete_permission(self, request, obj=None):
+    def has_delete_permission(self, request: HttpRequest, obj: Any = None) -> bool:
         return False
 
 
@@ -63,7 +64,7 @@ class UserCustomInline(admin.TabularInline):
     readonly_fields = ("is_ad_shown",)
     verbose_name = "カスタム設定"
 
-    def has_delete_permission(self, request, obj=None):
+    def has_delete_permission(self, request: HttpRequest, obj: Any = None) -> bool:
         return False
 
 
@@ -71,7 +72,7 @@ class UserNotificationInline(admin.TabularInline):
     model = UserNotification
     verbose_name = "通知設定"
 
-    def has_delete_permission(self, request, obj=None):
+    def has_delete_permission(self, request: HttpRequest, obj: Any = None) -> bool:
         return False
 
 
@@ -112,7 +113,7 @@ class ComicPageInlineAdmin(admin.StackedInline):
     readonly_fields = ("image", "sequence")
     verbose_name_plural = "コミックページ情報"
 
-    def has_delete_permission(self, request, obj=None):
+    def has_delete_permission(self, request: HttpRequest, obj: Any = None) -> bool:
         return False
 
 
@@ -159,7 +160,7 @@ class SearchTagAdmin(ImportExportModelAdmin):
         ("確認項目", {"fields": ("author",)})
     ]
 
-    def save_model(self, request, obj, form, change):
+    def save_model(self, request: HttpRequest, obj: Any, form: Any, change: bool) -> None:
         obj.author = request.user
         super(SearchTagAdmin, self).save_model(request, obj, form, change)
 
@@ -333,8 +334,8 @@ class NotificationAdmin(ImportExportModelAdmin):
         ("確認項目", {"fields": ("title", "confirmed_count", "deleted_count", "created_at")})
     ]
 
-    def get_queryset(self, request):
-        qs = super().get_queryset(request)
+    def get_queryset(self, request: HttpRequest) -> QuerySet[Any]:
+        qs: QuerySet[Any] = super().get_queryset(request)
         return qs.prefetch_related("confirmed", "deleted")
 
 
@@ -367,7 +368,7 @@ class CommentAdmin(ImportExportModelAdmin):
         ("確認項目", {"fields": ("total_like", "reply_count", "created_at", "updated_at")})
     ]
 
-    def get_queryset(self, request):
+    def get_queryset(self, request: HttpRequest) -> Any:
         return super().get_queryset(request).annotate(reply_count=Count("reply"))
 
 
@@ -385,5 +386,5 @@ class MessageAdmin(ImportExportModelAdmin):
         ("確認項目", {"fields": ("reply_count", "created_at", "updated_at")})
     ]
 
-    def get_queryset(self, request):
+    def get_queryset(self, request: HttpRequest) -> Any:
         return super().get_queryset(request).annotate(reply_count=Count("reply"))

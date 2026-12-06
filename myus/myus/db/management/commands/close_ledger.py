@@ -1,4 +1,5 @@
-from django.core.management.base import BaseCommand
+from typing import Any
+from django.core.management.base import BaseCommand, CommandParser
 from myus.usecase.payment.ledger.core import close_ledger
 from myus.utils.common.logger import log
 from myus.utils.enum.payment import PaymentProvider
@@ -7,12 +8,12 @@ from myus.utils.enum.payment import PaymentProvider
 class Command(BaseCommand):
     help = "決済会社の会計年度の帳簿を閉じる。閉じた年度には記帳できない"
 
-    def add_arguments(self, parser):
+    def add_arguments(self, parser: CommandParser) -> None:
         parser.add_argument("--provider", required=True, choices=[p.value for p in PaymentProvider], help="決済会社")
         parser.add_argument("--year", type=int, required=True, help="会計年度（例: 2026）")
         parser.add_argument("--confirm", action="store_true", help="帳簿を閉じることに同意する")
 
-    def handle(self, *args, **options):
+    def handle(self, *args: Any, **options: Any) -> None:
         provider = PaymentProvider(options["provider"])
         fiscal_year = options["year"]
         if not options["confirm"]:

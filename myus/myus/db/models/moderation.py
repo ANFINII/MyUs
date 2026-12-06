@@ -6,7 +6,7 @@ class NgWord(models.Model):
     id   = models.BigAutoField(primary_key=True)
     word = models.CharField(max_length=30, unique=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.word
 
     class Meta:

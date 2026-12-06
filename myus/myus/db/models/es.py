@@ -14,7 +14,7 @@ class EsEvent(models.Model):
     occurred_at    = models.DateTimeField()
     created_at     = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.aggregate_type}:{self.aggregate_id}:{self.seq}:{self.event_type}"
 
     class Meta:
@@ -33,7 +33,7 @@ class EsOutbox(models.Model):
     seq            = models.PositiveIntegerField()
     created_at     = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.aggregate_type}:{self.aggregate_id}:{self.seq}"
 
     class Meta:
@@ -52,7 +52,7 @@ class EsProjectionProgress(models.Model):
     projector        = models.CharField(max_length=50, choices=PROJECTOR_CHOICES)
     last_applied_seq = models.PositiveIntegerField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.projector}:{self.aggregate_type}:{self.aggregate_id}:{self.last_applied_seq}"
 
     class Meta:
@@ -70,7 +70,7 @@ class EsLedgerEntryIndex(models.Model):
     idempotency_key = models.CharField(max_length=255)
     created_at      = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.ledger_id}:{self.idempotency_key}"
 
     class Meta:

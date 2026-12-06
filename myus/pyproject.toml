@@ -111,6 +111,12 @@ line-length = 200
 select = [
     "I",       # isort
     "F401",    # 使っていない import
+    "ANN001",  # 引数の型ヒント
+    "ANN002",  # *args の型ヒント
+    "ANN003",  # **kwargs の型ヒント
+    "ANN201",  # 戻り値の型ヒント
+    "ANN202",  # 内部の関数の戻り値の型ヒント
+    "ANN204",  # 特殊メソッドの戻り値の型ヒント
     "E402",    # import はファイルの先頭
     "PLC0415", # ローカルインポートの禁止
     "E711",    # None との比較は is None・is not None

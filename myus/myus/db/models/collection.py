@@ -16,7 +16,7 @@ class Series(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.title
 
     class Meta:
@@ -52,7 +52,7 @@ class Playlist(models.Model):
     created_at   = models.DateTimeField(auto_now_add=True)
     updated_at   = models.DateTimeField(auto_now=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.title
 
     class Meta:
@@ -82,7 +82,7 @@ class WatchLater(models.Model):
     video      = models.ForeignKey(Video, on_delete=models.CASCADE)
     created_at = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.user} : {self.video}"
 
     class Meta:
@@ -101,7 +101,7 @@ class WatchHistory(models.Model):
     seconds    = models.PositiveIntegerField()
     watched_at = models.DateTimeField()
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.user} : {self.media_type} {self.object_id}"
 
     class Meta:

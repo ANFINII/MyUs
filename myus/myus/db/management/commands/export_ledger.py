@@ -1,6 +1,7 @@
+from typing import Any
 import csv
 from datetime import date, datetime, time, timedelta
-from django.core.management.base import BaseCommand
+from django.core.management.base import BaseCommand, CommandParser
 from django.utils import timezone
 from myus.usecase.payment.ledger.core import export_ledger
 from myus.utils.common.logger import log
@@ -12,11 +13,11 @@ LEDGER_CSV_HEADER = ["日時", "決済会社", "種類", "金額", "消費税額
 class Command(BaseCommand):
     help = "期間を指定して、帳簿の明細を CSV で出す（日付は日本時間。--to の日も含む）"
 
-    def add_arguments(self, parser):
+    def add_arguments(self, parser: CommandParser) -> None:
         parser.add_argument("--from", dest="date_from", type=date.fromisoformat, required=True, help="開始日（例: 2026-01-01）")
         parser.add_argument("--to", dest="date_to", type=date.fromisoformat, required=True, help="終了日（例: 2026-12-31）")
 
-    def handle(self, *args, **options):
+    def handle(self, *args: Any, **options: Any) -> None:
         start = timezone.make_aware(datetime.combine(options["date_from"], time.min))
         end = timezone.make_aware(datetime.combine(options["date_to"] + timedelta(days=1), time.min))
 

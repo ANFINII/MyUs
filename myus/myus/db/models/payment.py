@@ -23,7 +23,7 @@ class PaymentEvent(models.Model):
     processed_at = models.DateTimeField(default=DATETIME_MIN)
     created_at   = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.provider}:{self.event_id}:{self.event_type}"
 
     class Meta:
@@ -46,7 +46,7 @@ class PaymentCustomer(models.Model):
     provider    = models.CharField(max_length=20, choices=PROVIDER_CHOICES)
     created_at  = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.user_id}:{self.provider}:{self.external_id}"
 
     class Meta:
@@ -67,7 +67,7 @@ class PaymentSeller(models.Model):
     is_enabled  = models.BooleanField(default=False)
     created_at  = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.user_id}:{self.provider}:{self.external_id}"
 
     class Meta:
@@ -91,7 +91,7 @@ class Subscription(models.Model):
     canceled_at      = models.DateTimeField(default=DATETIME_MIN)
     last_event_at    = models.DateTimeField(default=DATETIME_MIN)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.payment_customer_id}:{self.external_id}:{self.status}"
 
     class Meta:
@@ -112,7 +112,7 @@ class PriceNotice(models.Model):
     price        = models.ForeignKey(Price, on_delete=models.PROTECT, related_name="notices")
     notified_at  = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.subscription_id}:{self.price_id}"
 
     class Meta:
@@ -133,7 +133,7 @@ class Purchase(models.Model):
     expires_at  = models.DateTimeField(blank=True, null=True)
     created_at  = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.user_id}:{self.product_id}"
 
     class Meta:
@@ -159,7 +159,7 @@ class PaymentTransaction(models.Model):
     paid_at          = models.DateTimeField(default=DATETIME_MIN)
     last_event_at    = models.DateTimeField(default=DATETIME_MIN)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.payment_customer_id}:{self.external_id}:{self.status}"
 
     class Meta:
@@ -185,7 +185,7 @@ class PaymentPayout(models.Model):
     arrives_at    = models.DateTimeField()
     last_event_at = models.DateTimeField(default=DATETIME_MIN)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.provider}:{self.external_id}:{self.status}"
 
     class Meta:
@@ -212,7 +212,7 @@ class PaymentLedgerEntry(models.Model):
     occurred_at = models.DateTimeField()
     created_at  = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.transaction_id}:{self.entry_type}:{self.amount}"
 
     class Meta:

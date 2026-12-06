@@ -33,22 +33,22 @@ class Notification(models.Model):
     deleted     = models.ManyToManyField(User, related_name="deleted", blank=True)
     created_at  = models.DateTimeField(auto_now_add=True)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return str(self.type_name)
 
     @admin.display(description="title")
-    def title(self):
+    def title(self) -> models.Model:
         object_type = self.object_type.lower()
         model = notification_type_model[object_type]
         obj = model._default_manager.get(id=self.object_id)
         return obj
 
     @admin.display(description="confirmed")
-    def confirmed_count(self):
+    def confirmed_count(self) -> int:
         return self.confirmed.count()
 
     @admin.display(description="deleted")
-    def deleted_count(self):
+    def deleted_count(self) -> int:
         return self.deleted.count()
 
     class Meta:
