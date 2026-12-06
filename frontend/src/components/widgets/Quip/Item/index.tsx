@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { postLikeQuip } from 'api/internal/media/interaction/like'
-import { deleteQuip } from 'api/internal/quip'
-import { QuipOut } from 'api/schema/quip'
+import { deleteQuip, deleteQuipNote, postQuipRepost } from 'api/internal/quip'
+import { QuipNoteOut, QuipOut } from 'api/schema/quip'
 import { FetchError } from 'utils/constants/enum'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
@@ -11,12 +11,17 @@ import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import ActionButton from 'components/parts/Action/Button'
 import AvatarLink from 'components/parts/Avatar/Link'
+import ButtonClose from 'components/parts/Button/Close'
 import CountLike from 'components/parts/Count/Like'
+import CountRepost from 'components/parts/Count/Repost'
 import ExImage from 'components/parts/ExImage'
+import IconEdit from 'components/parts/Icon/Edit'
+import IconRepost from 'components/parts/Icon/Repost'
 import IconTrash from 'components/parts/Icon/Trash'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import DeleteModal from 'components/widgets/Modal/Delete'
+import QuipNoteCreateModal from 'components/widgets/Modal/QuipNoteCreate'
 import style from './QuipItem.module.scss'
 
 interface Props {
@@ -26,7 +31,7 @@ interface Props {
 
 export default function QuipItem(props: Props): React.JSX.Element {
   const { quip, onDelete } = props
-  const { ulid, author, channel, text, images, createdAt } = quip
+  const { ulid, author, channel, reposter, text, images, createdAt } = quip
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -34,13 +39,18 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const [isMenu, setIsMenu] = useState<boolean>(false)
-  const [isModal, setIsModal] = useState<boolean>(false)
+  const [isDeleteModal, setIsDeleteModal] = useState<boolean>(false)
+  const [isNoteModal, setIsNoteModal] = useState<boolean>(false)
   const [isLike, setIsLike] = useState<boolean>(quip.isLike)
+  const [isRepost, setIsRepost] = useState<boolean>(quip.isRepost)
   const [likeCount, setLikeCount] = useState<number>(quip.likeCount)
+  const [repostCount, setRepostCount] = useState<number>(quip.repostCount)
+  const [notes, setNotes] = useState<QuipNoteOut[]>(quip.notes)
 
-  const disabled = author.ulid !== user.ulid
+  const isAuthor = author.ulid === user.ulid
   const handleMenu = () => setIsMenu(!isMenu)
-  const handleModal = () => setIsModal(!isModal)
+  const handleDeleteModal = () => setIsDeleteModal(!isDeleteModal)
+  const handleNoteModal = () => setIsNoteModal(!isNoteModal)
 
   const handleLike = async () => {
     const ret = await postLikeQuip({ ulid })
@@ -50,19 +60,47 @@ export default function QuipItem(props: Props): React.JSX.Element {
     setLikeCount(data.likeCount)
   }
 
+  const handleRepost = async () => {
+    const ret = await postQuipRepost(ulid)
+    if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
+    const data = ret.value
+    setIsRepost(data.isRepost)
+    setRepostCount(data.repostCount)
+  }
+
+  const handleNoteCreate = (items: QuipNoteOut[]) => {
+    setNotes(items)
+    setIsNoteModal(false)
+  }
+
+  const handleNoteDelete = (noteUlid: string) => async () => {
+    const ret = await deleteQuipNote(ulid, noteUlid)
+    if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Delete), true)
+    setNotes(notes.filter((n) => n.ulid !== noteUlid))
+  }
+
   const handleDelete = async () => {
     handleLoading(true)
     const ret = await deleteQuip(ulid)
     handleLoading(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Delete), true)
     onDelete(ulid)
-    handleModal()
+    handleDeleteModal()
   }
 
-  const actionItems = [{ icon: <IconTrash size="16" />, label: t('action.delete'), onClick: handleModal, danger: true }]
+  const actionItems = [
+    { icon: <IconEdit size="16" />, label: t('quip.note.add'), onClick: handleNoteModal },
+    { icon: <IconTrash size="16" />, label: t('action.delete'), onClick: handleDeleteModal, danger: true },
+  ]
 
   return (
     <article className={style.item}>
+      {reposter && (
+        <div className={style.reposter}>
+          <IconRepost size="14" />
+          <span>{t('quip.reposted', { nickname: reposter.nickname })}</span>
+        </div>
+      )}
       <HStack gap="4" align="start">
         <AvatarLink src={author.avatar} ulid={author.ulid} title={author.nickname} />
         <VStack gap="2" className="w_full">
@@ -79,13 +117,29 @@ export default function QuipItem(props: Props): React.JSX.Element {
               ))}
             </div>
           )}
-          <HStack gap="4" className="fs_12">
+          {notes.length > 0 && (
+            <ul className={style.notes}>
+              {notes.map((note) => (
+                <li key={note.ulid} className={style.note}>
+                  <div className={style.note_info}>
+                    <span>{t('quip.note.label')}</span>
+                    <time>{formatTimeAgo(note.createdAt)}</time>
+                    {isAuthor && <ButtonClose title={t('action.delete')} size="s" className={style.note_close} onClick={handleNoteDelete(note.ulid)} />}
+                  </div>
+                  <p className={style.text}>{note.text}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+          <HStack gap="6" className="fs_12">
             <CountLike isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
+            <CountRepost isRepost={isRepost} disable={!user.isActive || isAuthor} count={repostCount} title={t('quip.repost')} onClick={handleRepost} />
           </HStack>
         </VStack>
-        <ActionButton open={isMenu} onMenu={handleMenu} size="s" isRound disabled={disabled} actionItems={actionItems} />
+        <ActionButton open={isMenu} onMenu={handleMenu} size="s" isRound disabled={!isAuthor} actionItems={actionItems} />
       </HStack>
-      <DeleteModal open={isModal} title={t('modal.quipDelete.title')} content={t('modal.quipDelete.confirm')} item={{ author, createdAt, text }} loading={loading} onClose={handleModal} onAction={handleDelete} />
+      <QuipNoteCreateModal open={isNoteModal} ulid={ulid} onClose={handleNoteModal} onCreate={handleNoteCreate} />
+      <DeleteModal open={isDeleteModal} title={t('modal.quipDelete.title')} content={t('modal.quipDelete.confirm')} item={{ author, createdAt, text }} loading={loading} onClose={handleDeleteModal} onAction={handleDelete} />
     </article>
   )
 }
