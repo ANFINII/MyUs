@@ -2,14 +2,11 @@ import os
 from dataclasses import fields, is_dataclass
 from enum import Enum
 from pathlib import Path
-from typing import Any, TypeVar, cast, get_args, get_origin
+from typing import Any, cast, get_args, get_origin
 from dacite import Config, from_dict
 
 
-T = TypeVar("T")
-
-
-def new(dataclass_type: type[T], src: dict[str, Any] | None = None, enums: list[type[Enum]] | None = None) -> T:
+def new[T](dataclass_type: type[T], src: dict[str, Any] | None = None, enums: list[type[Enum]] | None = None) -> T:
     """環境変数からdataclassのインスタンスを生成する"""
 
     if src is None:

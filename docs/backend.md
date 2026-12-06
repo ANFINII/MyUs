@@ -2,8 +2,6 @@
 
 ## 型ヒント
 
-- Python 3.15 の型構文を使う: `list[str]`・`str | None`・`type` 文
-- `Callable` は `collections.abc` から import する
 - すべての関数・メソッドに型ヒントを付ける
 - 変数は、型が暗黙に分かるなら注釈しない。外すと型チェックが通らないときだけ書く
 
@@ -11,15 +9,13 @@
 
 | 対象 | 規則 | 例 |
 |------|------|-----|
-| 変数・関数 | snake_case | `user_name`・`get_user()` |
-| クラス | PascalCase | `VideoConverter` |
 | 定数 | UPPER_SNAKE_CASE | `MAX_FILE_SIZE` |
 | プライベート | 先頭に `_` | `_internal_method()` |
 | Django Model | 単数形 | `User`・`Video` |
 | テーブル・列・インデックス | [database.md](database.md) | `created_at`・`ix_comment_parent` |
 | 共通の部品 | `common.py` | `domain/media/common.py`・`adapter/outbound/db/common.py`・`utils/functions/common.py` |
 
-- 中身が分からない名前と標準ライブラリと同じ名前は使わない: `index.py`・`types`
+- 中身が分からない名前は使わない: `index.py`
 
 ### `_data` の付く関数
 
@@ -61,7 +57,6 @@
 
 ## インポート
 
-- ファイルの先頭で行う。ローカルインポートと `TYPE_CHECKING` は使わない。例外は `config/asgi.py` だけ
 - `import X` は section に関係なく、すべて `from` より上に置く
 - `from X import Y` は section 順: 標準ライブラリ → サードパーティ → Django → プロジェクト内の絶対パス → 同じ層の相対パス
   - 各 section の中はモジュールのパスの名前順
@@ -76,10 +71,7 @@
 ## 書き方
 
 - 空チェックは `len(items) == 0`。truthy 判定は使わない
-- None 判定は `is None`・`is not None`
 - リスト内包表記は単純な変換だけ。複雑なら for 文
-- 戻り値を変数として使う関数は `return None` を明示する。ガード節は `return` のみ。使わない関数の末尾は省略する
-- 文字列は f-string。`.format()`・`%` は使わない
 
 ## enum の変換
 
@@ -90,13 +82,12 @@
 
 ## 例外処理
 
-- 素の `except:`・`except Exception:` を使わない。想定する例外型を書く
 - 広く捕まえるしかない所は `log.error` でスタックトレースを残し、`pyproject.toml` の `per-file-ignores` で `BLE001` を外す
 - HTTP ステータスとエラーレスポンスは adapter だけで返す。usecase・domain は `Result` で伝える
 
 ## ロギング
 
-- `print()` を使わず、`myus.utils.common.logger` の `log` を使う
+- `myus.utils.common.logger` の `log` を使う
 - 値は f-string に入れず、キーワード引数で渡す: `log.info("created", user_id=123)`
 - エラーのログには `exc=e` を渡す
 - 本番は1行の JSON を標準出力にだけ出し、開発は色付きの文字列で出す
@@ -397,7 +388,6 @@ Event Sourcing の集約は `domain/<ドメイン>/<集約>/` に置き、どれ
 
 - `utils/common/result/errors.py` の共通型を使う。usecase ごとの `errors.py` は作らない
 - 条件の意味で型を選ぶ。エンドポイントの種類では決めない
-- `@final` は付けない
 
 | エラー型 | 使う条件 | `ErrorType` | HTTP | message |
 |---|---|---|---|---|
@@ -467,7 +457,7 @@ if update_ret.is_err:
 
 ## テスト
 
-- pytest を使う。Django の TestCase は使わない
+- pytest を使う
 - 書くのは決済など失敗できない所だけ: webhook・Stripe の署名の検証・決済のイベントの反映・退会時のサブスク解約・メンバーシップを閉じたときの解約・値段の変更の知らせと差し替え・止めた商品を売らないこと
 - `@pytest.mark.django_db` で DB につなぐ。実行は `uv run pytest`。CI でも実行する
 - テスト用 DB は `--nomigrations` でモデルから作る。DB を作る権限のあるユーザーで実行する
@@ -490,3 +480,6 @@ uv run ruff check myus config tests --extend-ignore I
 
 - import の並べ替え `I` は除く。import は「インポート」に従う
 - `# noqa` は書かない。外すときは例外を絞るか、`per-file-ignores` に書く
+- 次の決まりは設定で検出するので、ここには書かない。設定は `pyproject.toml`
+  - ruff: 型構文 `list[str]`・`str | None`・`type` 文・`def f[T]()`、`Callable` は `collections.abc`、import はファイルの先頭にし `TYPE_CHECKING` を使わない、命名（変数・関数・クラス・例外）、標準ライブラリと同じ名前のモジュール、`is None`、素の `except:`・`except Exception:`、`print`、`.format()`・`%`、`return None` の書き方、`@final`、Django の `TestCase`
+  - mypy: `match` の網羅（`assert_never`）、型の厳密なチェック

@@ -108,7 +108,37 @@ django_settings_module = "config.settings.base"
 line-length = 200
 
 [tool.ruff.lint]
-select = ["I", "F401", "T201", "TID251", "BLE001"]  # isort・使っていない import・print の禁止・使わない API の禁止・except Exception の禁止
+select = [
+    "I",       # isort
+    "F401",    # 使っていない import
+    "E402",    # import はファイルの先頭
+    "PLC0415", # ローカルインポートの禁止
+    "E711",    # None との比較は is None・is not None
+    "E712",    # True・False との比較の禁止
+    "E722",    # 素の except: の禁止
+    "BLE001",  # except Exception の禁止
+    "T201",    # print の禁止
+    "TID251",  # 使わない API の禁止
+    "UP006",   # list[str] など組み込みのジェネリクス
+    "UP007",   # X | Y の書き方
+    "UP035",   # Callable などは collections.abc から import
+    "UP040",   # type 文
+    "UP045",   # str | None の書き方
+    "UP046",   # class Foo[T] の書き方
+    "UP047",   # def foo[T]() の書き方
+    "UP031",   # % の文字列の禁止
+    "UP032",   # .format() の禁止
+    "RET501",  # 値を返さない関数に return None を書かない
+    "RET502",  # 値を返す関数のガード節も return None を明示
+    "RET503",  # 値を返す関数の末尾に return None を明示
+    "N801",    # クラスは PascalCase
+    "N802",    # 関数は snake_case
+    "N803",    # 引数は snake_case
+    "N806",    # 関数の中の変数は snake_case
+    "N816",    # モジュールの変数は snake_case
+    "N818",    # 例外のクラスは Error で終える
+    "A005",    # 標準ライブラリと同じ名前のモジュールの禁止
+]
 
 [tool.ruff.lint.isort]
 combine-as-imports = true
@@ -118,6 +148,8 @@ section-order = ["future", "standard-library", "third-party", "first-party", "lo
 known-first-party = ["myus", "app", "config"]
 
 [tool.ruff.lint.per-file-ignores]
+"config/asgi.py" = ["E402"]                                     # Django の初期化のあとに consumer を import する
+"myus/utils/functions/convert/video_converter.py" = ["PLC0415"]  # wmi は Windows だけで使える
 "myus/utils/common/result/result.py" = ["BLE001"]               # shield_exception：想定外の例外を FatalError に変える
 "myus/utils/functions/convert/video_encoding.py" = ["BLE001"]   # 動画の変換の一番外側（失敗したら空の結果を返す）
 "myus/utils/functions/convert/audio_converter.py" = ["BLE001"]  # オーディオの変換の一番外側（失敗したら空の結果を返す）
@@ -127,4 +159,6 @@ known-first-party = ["myus", "app", "config"]
 [tool.ruff.lint.flake8-tidy-imports.banned-api]
 "django.test.TestCase".msg = "pytest を使う（docs/backend.md の「テスト」）"
 "unittest.TestCase".msg = "pytest を使う（docs/backend.md の「テスト」）"
+"typing.TYPE_CHECKING".msg = "TYPE_CHECKING を使わず、ファイルの先頭で import する（docs/backend.md の「インポート」）"
+"typing.final".msg = "@final を付けない（docs/backend.md の「エラー型」）"
 "django.db.transaction.set_rollback".msg = "Result を返す関数を atomic_result に渡す（docs/backend.md の「エラーハンドリング（Result型）」）"

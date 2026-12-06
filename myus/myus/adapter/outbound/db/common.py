@@ -1,13 +1,10 @@
-from typing import Protocol, TypeVar
+from typing import Protocol
 from django.db import transaction
 from django.db.models import Count, IntegerField, Model, OuterRef, Subquery, Value
 from django.db.models.functions import Coalesce
 from django.db.models.query import QuerySet
 from myus.db.models.interaction import Like
 from myus.utils.enum.like import LikeObjectType
-
-
-T = TypeVar("T", bound=Model)
 
 
 class PageOption(Protocol):
@@ -18,18 +15,18 @@ class PageOption(Protocol):
     def offset(self) -> int: ...
 
 
-def sort_ids(objs: list[T], ids: list[int]) -> list[T]:
+def sort_ids[T: Model](objs: list[T], ids: list[int]) -> list[T]:
     obj_map = {obj.pk: obj for obj in objs}
     return [obj_map[id] for id in ids if id in obj_map]
 
 
-def page_queryset(qs: QuerySet[T], page: PageOption) -> QuerySet[T]:
+def page_queryset[T: Model](qs: QuerySet[T], page: PageOption) -> QuerySet[T]:
     if page.limit == 0:
         return qs[page.offset:]
     return qs[page.offset:page.offset + page.limit]
 
 
-def get_save_new_ids(models: list[T], update_fields: list[str]) -> list[int]:
+def get_save_new_ids[T: Model](models: list[T], update_fields: list[str]) -> list[int]:
     new_models = [m for m in models if m.pk is None]
     existing_models = [m for m in models if m.pk is not None]
 
