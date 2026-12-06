@@ -81,6 +81,7 @@
     "repostReply": "You cannot repost a reply",
     "quipCreateFailed": "Failed to post the quip",
     "noteCreateFailed": "Failed to add the note",
+    "quipUpdateFailed": "Failed to edit the quip",
     "quipDeleteFailed": "Failed to delete the quip",
     "noteDeleteFailed": "Failed to delete the note",
     "aiPlanRequired": "AI is available on paid plans",

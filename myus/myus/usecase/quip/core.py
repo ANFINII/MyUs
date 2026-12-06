@@ -1,5 +1,6 @@
 from dataclasses import replace
 from datetime import datetime
+from django.utils import timezone
 from ninja import UploadedFile
 from myus.domain.subscribe.interface import FilterOption as SubscribeFilterOption, PageOption as SubscribePageOption, SortOption as SubscribeSortOption, SubscribeInterface
 from myus.domain.follow.interface import FilterOption as FollowFilterOption, FollowInterface, PageOption as FollowPageOption, SortOption as FollowSortOption
@@ -7,7 +8,7 @@ from myus.domain.quip.data import QuipData, QuipNoteData
 from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption
 from myus.domain.quip.repost.data import QuipRepostData
 from myus.domain.quip.repost.interface import FilterOption as RepostFilterOption, PageOption as RepostPageOption, QuipRepostInterface, SortOption as RepostSortOption
-from myus.domain.quip.validation import validate_image_count, validate_note_count
+from myus.domain.quip.validation import validate_image_count, validate_note_count, validate_text
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, ValidationError, WriteError
@@ -81,6 +82,7 @@ def create_quip(user_id: int, input: QuipCreateDTO, images: list[UploadedFile]) 
         text=input.text,
         like_count=0,
         repost_count=0,
+        edited_at=None,
         deleted_at=None,
         created_at=datetime.min,
         updated_at=datetime.min,
@@ -205,6 +207,37 @@ def get_quip(user_id: int | None, quip_ulid: str) -> Result[QuipDTO, FindError]:
     obj = obj_ret.ok_value
     if obj is None:
         return Result.err(NotFoundError("error.quipNotFound"))
+
+    objs_ret = get_quips_data([obj.id], user_id)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(objs[0])
+
+
+@Result.shield_exception()
+def update_quip(user_id: int, quip_ulid: str, text: str) -> Result[QuipDTO, WriteError]:
+    obj_ret = get_quip_data(quip_ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
+
+    obj = obj_ret.ok_value
+    if obj is None:
+        return Result.err(NotFoundError("error.quipNotFound"))
+
+    if obj.author_id != user_id:
+        log.warning("author mismatch", quip_ulid=quip_ulid, user_id=user_id)
+        return Result.err(ForbiddenError("error.quipUpdateFailed"))
+
+    text_ret = validate_text(text, len(obj.images))
+    if text_ret.is_err:
+        return Result.err(text_ret.err_value)
+
+    if text != obj.text:
+        save_ret = save_quip_data(replace(obj, text=text, edited_at=timezone.now()))
+        if save_ret.is_err:
+            return Result.err(save_ret.err_value)
 
     objs_ret = get_quips_data([obj.id], user_id)
     if objs_ret.is_err:

@@ -162,6 +162,7 @@ class Quip(models.Model):
     channel    = models.ForeignKey(Channel, on_delete=models.CASCADE, null=True)
     parent     = models.ForeignKey("self", on_delete=models.CASCADE, related_name="reply", null=True)
     text       = models.TextField()
+    edited_at  = models.DateTimeField(blank=True, null=True)
     deleted_at = models.DateTimeField(blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

@@ -11420,6 +11420,66 @@
           "Quip"
         ]
       },
+      "put": {
+        "operationId": "myus_adapter_inbound_quip_router_update",
+        "summary": "Update",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "quip_ulid",
+            "schema": {
+              "title": "Quip Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuipOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Quip"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuipUpdateIn"
+              }
+            }
+          },
+          "required": true
+        }
+      },
       "delete": {
         "operationId": "myus_adapter_inbound_quip_router_delete",
         "summary": "Delete",
@@ -19177,6 +19237,18 @@
             ],
             "title": "Reposted At"
           },
+          "edited_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Edited At"
+          },
           "created_at": {
             "format": "date-time",
             "title": "Created At",
@@ -19233,6 +19305,7 @@
           "is_like",
           "is_repost",
           "reposted_at",
+          "edited_at",
           "created_at",
           "updated_at",
           "author",
@@ -19316,6 +19389,20 @@
           }
         },
         "title": "QuipTimelineIn",
+        "type": "object"
+      },
+      "QuipUpdateIn": {
+        "properties": {
+          "text": {
+            "maxLength": 300,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "QuipUpdateIn",
         "type": "object"
       },
       "QuipNoteCreateIn": {
