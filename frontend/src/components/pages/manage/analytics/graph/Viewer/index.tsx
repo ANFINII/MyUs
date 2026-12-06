@@ -22,6 +22,9 @@ export default function AnalyticsViewer(props: Props): React.JSX.Element {
   const counts = (metric: AnalyticsMetric) => sumEvery(series.find((s) => s.metric === metric)?.counts ?? [], step)
   const newViewers = counts(AnalyticsMetric.NewViewer)
   const returningViewers = counts(AnalyticsMetric.ReturningViewer)
+  const previousCounts = (metric: AnalyticsMetric) => sumEvery(series.find((s) => s.metric === metric)?.previousCounts ?? [], step)
+  const previousReturning = previousCounts(AnalyticsMetric.ReturningViewer)
+  const previousTotals = previousCounts(AnalyticsMetric.NewViewer).map((value, i) => value + (previousReturning[i] ?? 0))
   const title = t('manage.analytics.viewer')
 
   return (
@@ -34,6 +37,8 @@ export default function AnalyticsViewer(props: Props): React.JSX.Element {
           { label: t('manage.analytics.newViewer'), values: newViewers },
           { label: t('manage.analytics.returningViewer'), values: returningViewers },
         ]}
+        previous={previousTotals}
+        previousLabel={t('manage.analytics.previousPeriod')}
         formatValue={formatCount}
       />
     </AnalyticsSection>
