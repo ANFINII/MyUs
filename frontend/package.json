@@ -14,7 +14,7 @@
     "start": "vite preview",
     "test": "vitest run",
     "prebuild": "pnpm run check",
-    "lint": "eslint src && stylelint \"src/**/*.scss\"",
+    "lint": "eslint src && stylelint \"src/**/*.scss\" && node scripts/check-locales.mjs",
     "format": "eslint --fix src && stylelint --fix \"src/**/*.scss\"",
     "typecheck": "tsc --noEmit",
     "check": "pnpm run lint && pnpm run typecheck",

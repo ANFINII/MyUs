@@ -284,7 +284,7 @@ export default function ManageVideoEditPage(): React.JSX.Element {
 
 ### 翻訳ファイル
 
-- `src/lib/i18n/locales/{ja,en}/common.json` に、日本語と英語を同じキーで書く。ファイルは分けない
+- `src/lib/i18n/locales/{ja,en}/common.json` に、日本語と英語を同じキーで書く。キーが揃っているかは `pnpm lint` が検出する。ファイルは分けない
 - 画面ごとの文言はエリア名のキーの下にまとめる: `setting.profile.title`。複数のエリアで使う文言はトップレベルに置く: `status.back`
 - キーは camelCase
 - 文中に値を入れるときは `{{name}}` で補間し、文字列をつながない
