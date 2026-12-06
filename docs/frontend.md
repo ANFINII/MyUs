@@ -2,7 +2,6 @@
 
 ## TypeScript
 
-- export する関数の引数と戻り値に型を付ける。`lib/query/` と `api/uri.ts` は除く
 - ISO で決まっているコードは、enum の値を ISO の書き方にし、BE と同じ値にする: `Country.Jp = 'JP'`・`Locale.Ja = 'ja'`
 
 ### 無いかもしれない値
@@ -76,7 +75,6 @@ export const getMessageReplies = ...  // GET apiMessage
 - 関数コンポーネントだけを使う
 - Props は分割代入せず `props` で受け取り、中で展開する
 - `interface Props` は `export default function` の直前に定義する。ほかの型定義や定数はその上に書く
-- 何も出さないときは `return <></>`
 
 ## コンポーネント設計
 
@@ -131,10 +129,6 @@ components/pages/media/video/
 - `parts/` は他の `parts/` を import せず、縦並びや間隔は `<div>` と `display: flex`・`gap` で作る
 - 例外は `Icon`・`Spinner`・`ExImage` と、`Avatar/Link`（`Avatar`・`Link`）・`Input/SelectBox`（`Select`）・`Modal`・`Toast`（`Button`・`Button/Close`）
 - `widgets/`・`pages/` から複数の parts を組み合わせるのはよい
-
-## インポート
-
-並びは `eslint.config.mjs` の `import/order` が決める。
 
 ## hooks の並び
 
@@ -193,7 +187,6 @@ const [values, setValues] = useState<VideoCreateIn>({ channelUlid, title: '', co
 
 ## 非同期処理
 
-- API の呼び出しは `async/await` で書く
 - 結果は `const ret = await xxx()` で受け、`if (ret.isErr())` で失敗を先に扱う
 - ローディングの状態は `useLoading` で管理する
 
@@ -214,8 +207,6 @@ const [values, setValues] = useState<VideoCreateIn>({ channelUlid, title: '', co
 page('/manage/video', () => import('components/pages/manage/video'), manageVideosLoader),
 page('/manage/video/$ulid', () => import('components/pages/manage/video/edit'), manageVideoLoader),
 ```
-
-- ルーターの機能は `components/hooks/useRouter` の `useRouter` を通して使う
 
 | やりたいこと | 書き方 |
 | --- | --- |
@@ -329,7 +320,6 @@ const { t } = useTranslation()
 - 日付と日時は、出力も入力も `Date` にする。API にも `DateSelect` にも `Date` のまま渡す
 - 文字列は `toDate(x)`、今の日時は `toDate()`、分を切り捨てた今の日時は `datetimeHour()` で作る
 - 日付だけを比べるときは `dateLocal(x) <= dateLocal()` のように `dateLocal` を使う
-- `new Date` は年月日を別々に渡すときだけ使う
 
 ### 入力
 
