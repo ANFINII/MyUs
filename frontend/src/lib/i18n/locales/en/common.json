@@ -1111,8 +1111,8 @@
   },
   "toc": "Contents",
   "quip": {
+    "create": "New quip",
     "placeholder": "Write a quip",
-    "loginRequired": "Log in to post a quip",
     "submit": "Quip",
     "more": "Show more",
     "empty": "No quips yet",
