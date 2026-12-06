@@ -25,7 +25,7 @@ interface OutProps {
   earningEmptyCard: () => AnalyticsCard
 }
 
-const CLICK_SOURCES = [AnalyticsSource.Home, AnalyticsSource.Search, AnalyticsSource.Userpage, AnalyticsSource.Collection, AnalyticsSource.Relation]
+const CLICK_SOURCES = [AnalyticsSource.Home, AnalyticsSource.Search, AnalyticsSource.Userpage, AnalyticsSource.Collection, AnalyticsSource.Series, AnalyticsSource.Playlist, AnalyticsSource.WatchLater, AnalyticsSource.Relation]
 
 const sum = (values: number[]): number => values.reduce((a, b) => a + b, 0)
 
