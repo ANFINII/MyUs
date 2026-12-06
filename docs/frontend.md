@@ -336,7 +336,7 @@ const { t } = useTranslation()
 - 日付と日時は、出力も入力も `Date` にする。API にも `DateSelect` にも `Date` のまま渡す
 - 文字列は `toDate(x)`、今の日時は `toDate()`、分を切り捨てた今の日時は `datetimeHour()` で作る
 - 日付だけを比べるときは `dateLocal(x) <= dateLocal()` のように `dateLocal` を使う
-- `new Date` は年月日を別々に渡して組み立てるときだけ使う
+- `new Date` は年月日を別々に渡すときだけ使う。`eslint.config.mjs` が検出する
 
 ### 入力
 

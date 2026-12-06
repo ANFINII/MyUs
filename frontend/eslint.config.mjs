@@ -91,6 +91,7 @@ export default [
         { selector: "FunctionDeclaration[id.name=/^[A-Z]/] > BlockStatement > IfStatement > ReturnStatement > Literal[raw='null']", message: 'コンポーネントは null を返さず、<></> を返す' },
         { selector: "CallExpression[callee.property.name='then']", message: 'async/await を使い、.then は使わない' },
         { selector: "CallExpression[callee.name='useState']:not([typeArguments])", message: 'useState には型引数を指定する' },
+        { selector: "NewExpression[callee.name='Date'][arguments.length<2]", message: 'toDate・datetimeHour を使う。new Date は年月日を別々に渡すときだけ' },
         { selector: "MemberExpression[object.name='window'][property.name='history']", message: 'useRouter を通す' },
         { selector: "MemberExpression[object.object.name='window'][object.property.name='location'][property.name!='origin']", message: 'useRouter を通す。使ってよいのは window.location.origin だけ' },
       ],
@@ -144,6 +145,15 @@ export default [
     files: ['src/lib/**', 'src/components/hooks/useRouter.tsx'],
     rules: {
       'no-restricted-syntax': ['error',
+        { selector: "CallExpression[callee.name='useState']:not([typeArguments])", message: 'useState には型引数を指定する' },
+      ],
+    },
+  },
+  {
+    files: ['src/utils/functions/datetime.ts', 'src/components/hooks/useDatetime.tsx', 'src/components/parts/Input/DateSelect/func.ts'],
+    rules: {
+      'no-restricted-syntax': ['error',
+        { selector: "CallExpression[callee.property.name='then']", message: 'async/await を使い、.then は使わない' },
         { selector: "CallExpression[callee.name='useState']:not([typeArguments])", message: 'useState には型引数を指定する' },
       ],
     },

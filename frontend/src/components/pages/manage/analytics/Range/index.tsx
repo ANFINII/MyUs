@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AnalyticsIn } from 'api/schema/analytics'
-import { dateLocal } from 'utils/functions/datetime'
+import { dateLocal, toDate } from 'utils/functions/datetime'
 import Button from 'components/parts/Button'
 import DateSelect from 'components/parts/Input/DateSelect'
 import style from '../Analytics.module.scss'
@@ -27,9 +27,9 @@ export default function AnalyticsRange(props: Props): React.JSX.Element {
   const [from, setFrom] = useState<string>(params.countedFrom ?? '')
   const [to, setTo] = useState<string>(params.countedTo ?? '')
 
-  const now = new Date()
+  const now = toDate()
   const today = dateLocal(now)
-  const days = Math.round((new Date(to).getTime() - new Date(from).getTime()) / DAY_MS) + 1
+  const days = Math.round((toDate(to).getTime() - toDate(from).getTime()) / DAY_MS) + 1
   const isValid = from !== '' && to !== '' && from <= to && to <= today && days <= RANGE_MAX_DAYS
   const presets = [
     { key: 'yesterday', label: t('manage.analytics.yesterday'), from: dateLocal(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1)), to: dateLocal(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1)) },

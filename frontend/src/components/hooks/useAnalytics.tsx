@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { AnalyticsCard } from 'types/internal/analytics'
 import { AnalyticsEarningOut, AnalyticsSeriesOut, AnalyticsSourceOut } from 'api/schema/analytics'
 import { AnalyticsMetric, AnalyticsPeriod, AnalyticsSource } from 'utils/constants/enum'
-import { formatTime } from 'utils/functions/datetime'
+import { formatTime, toDate } from 'utils/functions/datetime'
 import { formatPrice } from 'utils/functions/price'
 
 interface PeriodItem {
@@ -40,7 +40,7 @@ export function useAnalytics(): OutProps {
 
   const dateLabels = (countedFrom: Date, count: number, step: number): string[] => {
     return Array.from({ length: count }, (_, i) => {
-      const date = new Date(countedFrom)
+      const date = toDate(countedFrom)
       date.setDate(date.getDate() + i * step)
       return date.toLocaleDateString(i18n.language, { month: 'numeric', day: 'numeric' })
     })
