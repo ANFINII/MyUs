@@ -53,7 +53,9 @@ export default function AnalyticsPost(props: Props): React.JSX.Element {
       <Chart
         label={title}
         values={views}
+        previousValues={previousViews}
         labels={dateLabels(countedFrom, views.length, 1)}
+        previousLabel={t('manage.analytics.previousPeriod')}
         markers={items.map((item) => ({ index: item.index, label: item.post.title }))}
         formatValue={formatCount}
       />

@@ -1,5 +1,6 @@
 import time
 from django.core.management.base import BaseCommand
+from django.db import close_old_connections
 from myus.usecase.payment.event.core import process_payment_events
 from myus.utils.common.logger import log
 
@@ -14,6 +15,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         while True:
+            close_old_connections()
             ret = process_payment_events(options["limit"])
             if ret.is_err:
                 log.error("command failed", error=ret.err_value.message)
