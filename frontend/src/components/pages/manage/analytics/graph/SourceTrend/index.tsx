@@ -3,7 +3,7 @@ import { AnalyticsSourceOut } from 'api/schema/analytics'
 import { sumEvery } from 'utils/functions/common'
 import { useAnalytics } from 'components/hooks/useAnalytics'
 import AreaChart from 'components/parts/AreaChart'
-import style from '../Analytics.module.scss'
+import style from '../../Analytics.module.scss'
 
 const SOURCE_COUNT = 4
 

@@ -4,7 +4,7 @@ import { AnalyticsMetric } from 'utils/constants/enum'
 import { toDate } from 'utils/functions/datetime'
 import { useAnalytics } from 'components/hooks/useAnalytics'
 import BarChart from 'components/parts/BarChart'
-import style from '../Analytics.module.scss'
+import style from '../../Analytics.module.scss'
 
 const WEEK_DAYS = [1, 2, 3, 4, 5, 6, 0]
 const MONDAY = new Date(2024, 0, 1)

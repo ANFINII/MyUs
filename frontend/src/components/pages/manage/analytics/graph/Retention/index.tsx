@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import cx from 'utils/functions/cx'
 import Chart from 'components/parts/Chart'
-import style from '../Analytics.module.scss'
+import style from '../../Analytics.module.scss'
 
 interface Props {
   retention: number[]

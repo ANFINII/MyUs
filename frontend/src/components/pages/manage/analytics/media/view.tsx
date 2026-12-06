@@ -13,9 +13,9 @@ import Tabs from 'components/parts/Tabs'
 import PlanHint from 'components/widgets/PlanHint'
 import AnalyticsAi from '../Ai'
 import style from '../Analytics.module.scss'
-import AnalyticsRetention from '../Retention'
-import AnalyticsSources from '../Sources'
 import AnalyticsSummary from '../Summary'
+import AnalyticsRetention from '../graph/Retention'
+import AnalyticsSources from '../graph/Sources'
 
 interface Props {
   period: AnalyticsPeriod
