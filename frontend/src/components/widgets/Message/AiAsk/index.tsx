@@ -1,9 +1,9 @@
 import { ChangeEvent, KeyboardEvent, useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ButtonClose from 'components/parts/Button/Close'
-import style from './AiAsk.module.scss'
 import MicButton from '../MicButton'
 import SendButton from '../SendButton'
+import style from './AiAsk.module.scss'
 
 const QUESTION_LIMIT = 1000
 

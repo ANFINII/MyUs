@@ -2,8 +2,8 @@ import { useTranslation } from 'react-i18next'
 import { AnalyticsSeriesOut, AnalyticsSourceOut, AnalyticsWorkOut } from 'api/schema/analytics'
 import { AnalyticsMetric } from 'utils/constants/enum'
 import { useAnalytics } from 'components/hooks/useAnalytics'
-import style from '../Analytics.module.scss'
 import AnalyticsSection from '../Section'
+import style from '../Analytics.module.scss'
 
 interface Props {
   series: AnalyticsSeriesOut[]

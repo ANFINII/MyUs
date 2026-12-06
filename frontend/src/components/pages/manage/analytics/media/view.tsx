@@ -12,10 +12,10 @@ import Link from 'components/parts/Link'
 import Tabs from 'components/parts/Tabs'
 import PlanHint from 'components/widgets/PlanHint'
 import AnalyticsAi from '../Ai'
-import style from '../Analytics.module.scss'
 import AnalyticsSummary from '../Summary'
 import AnalyticsRetention from '../graph/Retention'
 import AnalyticsSources from '../graph/Sources'
+import style from '../Analytics.module.scss'
 
 interface Props {
   period: AnalyticsPeriod

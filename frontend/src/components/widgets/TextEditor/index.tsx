@@ -11,8 +11,8 @@ import { EditorContent, Extension, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import cx from 'utils/functions/cx'
 import VStack from 'components/parts/Stack/Vertical'
-import style from './TextEditor.module.scss'
 import Toolbar from './Toolbar'
+import style from './TextEditor.module.scss'
 
 const RoundedImage = Image.extend({
   addAttributes() {

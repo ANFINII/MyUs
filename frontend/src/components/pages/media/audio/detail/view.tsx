@@ -14,8 +14,8 @@ import MediaDetail from 'components/widgets/Media/Detail'
 import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
 import PaywallMembership from 'components/widgets/Paywall/Membership'
 import PlaylistAdd from 'components/widgets/PlaylistAdd'
-import style from './Detail.module.scss'
 import HiresDownload from '../HiresDownload'
+import style from './Detail.module.scss'
 
 interface Props {
   data: AudioDetailsOut

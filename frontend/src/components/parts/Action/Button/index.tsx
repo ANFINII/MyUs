@@ -1,8 +1,8 @@
 import { useRef } from 'react'
 import cx from 'utils/functions/cx'
 import IconDots from 'components/parts/Icon/Dots'
-import style from './ActionButton.module.scss'
 import ActionList, { ActionItem } from '../List'
+import style from './ActionButton.module.scss'
 
 interface Props {
   open: boolean

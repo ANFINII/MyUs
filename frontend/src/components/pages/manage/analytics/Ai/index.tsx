@@ -9,8 +9,8 @@ import { useUser } from 'components/hooks/useUser'
 import Button from 'components/parts/Button'
 import IconAi from 'components/parts/Icon/Ai'
 import Link from 'components/parts/Link'
-import style from '../Analytics.module.scss'
 import AnalyticsSection from '../Section'
+import style from '../Analytics.module.scss'
 
 interface Props {
   target: AiAnalyticsTarget
