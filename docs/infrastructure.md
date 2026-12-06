@@ -300,6 +300,7 @@ infra/
 | SES の本番利用申請・サービスクォータの引き上げ | AWS に申請する |
 | Slack のワークスペースの認可 | AWS のコンソールの Amazon Q Developer in chat applications で、Slack のワークスペースを一度だけ認可する。通知を受けるチャンネルには、Slack で `/invite @Amazon Q` を送ってアプリを入れる。チャンネルとのつなぎ方は `prod/common/chatbot` で管理する |
 | ドメインの購入 | `myus.media` を Route 53 Domains で取った。自動更新・移管ロック・WHOIS の代理公開を有効にしてある（DNS レコードはコードで管理する） |
+| main のブランチ保護 | GitHub の Settings の Rules で main に ruleset を作る。直接 push の禁止・管理者も例外にしない・ブランチが最新であること・必須チェックは `backend`・`frontend`・`infra`・`github-actions` の4つ。各ワークフローは PR で必ず動き、変更がない範囲のジョブはスキップされて成功になるので、docs だけの PR もマージできる |
 | DB・S3 のデータ | バックアップで守る（RDS の自動バックアップと AWS Backup、S3 のバージョニング） |
 
 ---
