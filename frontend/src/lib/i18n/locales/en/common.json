@@ -688,6 +688,16 @@
         "occasional": "Occasionally",
         "frequent": "Often"
       },
+      "age": "Age groups",
+      "ageNote": "Shows viewers by their age on the last day of the period. Only signed-in viewers are counted.",
+      "ageType": {
+        "under18": "Under 18",
+        "age18": "18 to 24",
+        "age25": "25 to 34",
+        "age35": "35 to 44",
+        "age45": "45 to 54",
+        "over55": "55 or older"
+      },
       "viewer": "New and returning viewers",
       "subscribed": "Subscribed",
       "unsubscribed": "Unsubscribed",

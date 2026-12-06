@@ -5,7 +5,7 @@ from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.analytics import AnalyticsObjectType
 from ..data import AnalyticsDayTotalData
-from .data import AnalyticsViewerData, AnalyticsViewerDaysTotalData
+from .data import AnalyticsViewerBornTotalData, AnalyticsViewerData, AnalyticsViewerDaysTotalData
 
 
 class SortType(Enum):
@@ -54,4 +54,8 @@ class AnalyticsViewerInterface(ABC):
 
     @abstractmethod
     def count_by_days(self, filter: FilterOption) -> Result[list[AnalyticsViewerDaysTotalData], FatalError]:
+        ...
+
+    @abstractmethod
+    def count_by_born_on(self, filter: FilterOption) -> Result[list[AnalyticsViewerBornTotalData], FatalError]:
         ...

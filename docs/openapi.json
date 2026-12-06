@@ -14529,6 +14529,20 @@
           "previous_viewer_layer": {
             "$ref": "#/components/schemas/AnalyticsViewerLayerOut"
           },
+          "viewer_age": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Viewer Age",
+            "type": "array"
+          },
+          "previous_viewer_age": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Previous Viewer Age",
+            "type": "array"
+          },
           "view_hours": {
             "items": {
               "type": "integer"
@@ -14582,6 +14596,8 @@
           "series",
           "viewer_layer",
           "previous_viewer_layer",
+          "viewer_age",
+          "previous_viewer_age",
           "view_hours",
           "sources",
           "works",

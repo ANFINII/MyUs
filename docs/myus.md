@@ -503,6 +503,12 @@
 - `AnalyticsViewer` の行から、持ち主のチャンネルの視聴者を、人ごとの見に来た日の数で数える `AnalyticsViewerInterface` の `count_by_days`。前の期間は、同じ長さのすぐ前の期間
 - 「新しい視聴者」（初めて来た人）とは別の分け方。FE は割合の帯にして、今の期間と前の期間を並べる
 
+##### 年齢層
+
+- `GET /analytics` の `viewer_age`・`previous_viewer_age` が、ログインしている人を、期間の最後の日の年齢で分けた人数を、若い順のリストで返す。17歳まで・18〜24・25〜34・35〜44・45〜54・55歳から。境目は `ANALYTICS_VIEWER_AGES`。前の期間は、視聴者の層と同じ
+- 年齢は `UserProfile.born_on` から出す。`AnalyticsViewerInterface` の `count_by_born_on` が、持ち主のチャンネルの視聴者を生年月日ごとの人数で数え、usecase が年齢の区切りに振り分ける
+- 視聴者の層とは別のカード。FE は割合の帯にして、今の期間と前の期間を並べる
+
 ##### 投稿の効果
 
 - `GET /analytics` の `posts` が、期間の中に公開した作品を、公開日の古い順に返す。メディアの種類で絞ったときは、その種類だけ。消えた作品は出さない。多くても `ANALYTICS_POST_LIMIT` 件

@@ -14,3 +14,9 @@ class AnalyticsViewerData:
 class AnalyticsViewerDaysTotalData:
     days: int
     count: int
+
+
+@dataclass(frozen=True, slots=True)
+class AnalyticsViewerBornTotalData:
+    born_on: date
+    count: int

@@ -3,7 +3,7 @@ from django.db.models import Count, F, Min, OuterRef, Q, Subquery
 from django.db.models.query import QuerySet
 from myus.db.models.analytics import AnalyticsViewer
 from myus.domain.analytics.data import AnalyticsDayTotalData
-from myus.domain.analytics.viewer.data import AnalyticsViewerData, AnalyticsViewerDaysTotalData
+from myus.domain.analytics.viewer.data import AnalyticsViewerBornTotalData, AnalyticsViewerData, AnalyticsViewerDaysTotalData
 from myus.domain.analytics.viewer.interface import AnalyticsViewerInterface, FilterOption, PageOption, SortOption
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.analytics import AnalyticsMetric
@@ -86,3 +86,8 @@ class AnalyticsViewerRepository(AnalyticsViewerInterface):
         rows = self.queryset(filter).values("user_id").annotate(days=Count("viewed_on", distinct=True)).values_list("days", flat=True)
         counts = Counter(rows)
         return Result.ok([AnalyticsViewerDaysTotalData(days=days, count=count) for days, count in sorted(counts.items())])
+
+    @Result.shield_exception()
+    def count_by_born_on(self, filter: FilterOption) -> Result[list[AnalyticsViewerBornTotalData], FatalError]:
+        rows = self.queryset(filter).filter(user__profile__born_on__isnull=False).values("user__profile__born_on").annotate(count=Count("user_id", distinct=True)).order_by("user__profile__born_on")
+        return Result.ok([AnalyticsViewerBornTotalData(born_on=row["user__profile__born_on"], count=row["count"]) for row in rows])

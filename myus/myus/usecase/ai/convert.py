@@ -30,6 +30,7 @@ def get_ai_data(user_id: int) -> Result[UserCustomAiData, NotFoundError | Forbid
 
 
 def convert_analytics_prompt(obj: AnalyticsDTO) -> str:
+    age_labels = ["17歳まで", "18〜24歳", "25〜34歳", "35〜44歳", "45〜54歳", "55歳から"]
     lines = [f"期間: {obj.counted_from} から {obj.counted_to}（前の期間と同じ日数で比べる）", "", "指標（この期間の合計 / 前の期間の合計）:"]
     lines += [f"- {s.metric.value}: {sum(s.counts)} / {sum(s.previous_counts)}" for s in obj.series]
     lines += [f"- ユーザーページの閲覧: {sum(obj.userpage.counts)} / {sum(obj.userpage.previous_counts)}", "", "視聴者の層（この期間 / 前の期間）:"]
@@ -37,6 +38,11 @@ def convert_analytics_prompt(obj: AnalyticsDTO) -> str:
         f"- 1日だけ見に来た: {obj.viewer_layer.once} / {obj.previous_viewer_layer.once}",
         f"- ときどき見に来る: {obj.viewer_layer.occasional} / {obj.previous_viewer_layer.occasional}",
         f"- よく見に来る: {obj.viewer_layer.frequent} / {obj.previous_viewer_layer.frequent}",
+        "",
+        "視聴者の年齢層（この期間 / 前の期間）:",
+    ]
+    lines += [f"- {label}: {count} / {previous}" for label, count, previous in zip(age_labels, obj.viewer_age, obj.previous_viewer_age)]
+    lines += [
         "",
         "閲覧の流入元:",
     ]

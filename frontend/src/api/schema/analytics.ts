@@ -97,6 +97,8 @@ export interface AnalyticsOut {
   series: AnalyticsSeriesOut[]
   viewerLayer: AnalyticsViewerLayerOut
   previousViewerLayer: AnalyticsViewerLayerOut
+  viewerAge: number[]
+  previousViewerAge: number[]
   viewHours: number[]
   sources: AnalyticsSourceOut[]
   works: AnalyticsWorkOut[]
