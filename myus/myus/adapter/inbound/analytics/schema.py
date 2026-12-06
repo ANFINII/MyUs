@@ -106,6 +106,8 @@ class AnalyticsOut(BaseModel):
     series: list[AnalyticsSeriesOut]
     viewer_layer: AnalyticsViewerLayerOut
     previous_viewer_layer: AnalyticsViewerLayerOut
+    viewer_age: list[int]
+    previous_viewer_age: list[int]
     view_hours: list[int]
     sources: list[AnalyticsSourceOut]
     works: list[AnalyticsWorkOut]

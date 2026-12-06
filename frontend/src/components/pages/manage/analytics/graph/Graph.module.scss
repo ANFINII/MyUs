@@ -105,17 +105,33 @@
   border-radius: 2px;
 }
 
-.layer_once {
+.layer_0,
+.layer_1 {
   color: rgb(40, 40, 40);
+}
+
+.layer_0 {
   background: rgb(170, 215, 250);
 }
 
-.layer_occasional {
+.layer_1 {
+  background: rgb(140, 200, 250);
+}
+
+.layer_2 {
   background: rgb(110, 185, 245);
 }
 
-.layer_frequent {
+.layer_3 {
+  background: rgb(85, 170, 240);
+}
+
+.layer_4 {
   background: rgb(55, 160, 235);
+}
+
+.layer_5 {
+  background: rgb(30, 130, 220);
 }
 
 .layer_total {

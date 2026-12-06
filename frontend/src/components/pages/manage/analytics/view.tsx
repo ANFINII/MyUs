@@ -23,9 +23,24 @@ import AnalyticsViewer from './graph/Viewer'
 import AnalyticsWeekday from './graph/Weekday'
 import style from './Analytics.module.scss'
 
-const BLOCK_KEYS = ['highlight', 'ai', 'summary', 'sources', 'viewer', 'layer', 'funnel', 'sourceTrend', 'subscriber', 'post', 'weekday', 'hour', 'works', 'sales'] as const
+const BLOCK_KEYS = ['highlight', 'ai', 'summary', 'sources', 'viewer', 'layer', 'age', 'funnel', 'sourceTrend', 'subscriber', 'post', 'weekday', 'hour', 'works', 'sales'] as const
 
 type BlockKey = (typeof BLOCK_KEYS)[number]
+
+const LAYER_TYPES = [
+  { key: 'once', tone: 0 },
+  { key: 'occasional', tone: 2 },
+  { key: 'frequent', tone: 4 },
+] as const
+
+const AGE_TYPES = [
+  { key: 'under18', tone: 0 },
+  { key: 'age18', tone: 1 },
+  { key: 'age25', tone: 2 },
+  { key: 'age35', tone: 3 },
+  { key: 'age45', tone: 4 },
+  { key: 'over55', tone: 5 },
+] as const
 
 interface Props {
   params: AnalyticsIn
@@ -101,7 +116,23 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
               </AnalyticsBlock>
 
               <AnalyticsBlock isOpen={isOpen('layer')} onToggle={handleToggle('layer')}>
-                <AnalyticsLayer layer={data.viewerLayer} previousLayer={data.previousViewerLayer} />
+                <AnalyticsLayer
+                  title={t('manage.analytics.layer')}
+                  note={t('manage.analytics.layerNote')}
+                  items={LAYER_TYPES.map((type) => ({ label: t(`manage.analytics.layerType.${type.key}`), tone: type.tone }))}
+                  layers={[data.viewerLayer.once, data.viewerLayer.occasional, data.viewerLayer.frequent]}
+                  previousLayers={[data.previousViewerLayer.once, data.previousViewerLayer.occasional, data.previousViewerLayer.frequent]}
+                />
+              </AnalyticsBlock>
+
+              <AnalyticsBlock isOpen={isOpen('age')} onToggle={handleToggle('age')}>
+                <AnalyticsLayer
+                  title={t('manage.analytics.age')}
+                  note={t('manage.analytics.ageNote')}
+                  items={AGE_TYPES.map((type) => ({ label: t(`manage.analytics.ageType.${type.key}`), tone: type.tone }))}
+                  layers={data.viewerAge}
+                  previousLayers={data.previousViewerAge}
+                />
               </AnalyticsBlock>
 
               <div className={style.columns}>
