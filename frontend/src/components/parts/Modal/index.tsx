@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import cx from 'utils/functions/cx'
 import Button from 'components/parts/Button'
 import ButtonClose from 'components/parts/Button/Close'
@@ -27,7 +27,7 @@ export default function Modal(props: Props): React.JSX.Element {
 
   const ref = useRef<HTMLDialogElement>(null)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = ref.current
     if (!dialog) return
     if (open && !dialog.open) dialog.showModal()
