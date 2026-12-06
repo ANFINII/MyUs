@@ -5,6 +5,7 @@ import { postLikeQuip } from 'api/internal/media/interaction/like'
 import { deleteQuip, deleteQuipNote, postQuipRepost } from 'api/internal/quip'
 import { QuipNoteOut, QuipOut } from 'api/schema/quip'
 import { FetchError } from 'utils/constants/enum'
+import cx from 'utils/functions/cx'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
@@ -16,7 +17,6 @@ import CountLike from 'components/parts/Count/Like'
 import CountRepost from 'components/parts/Count/Repost'
 import ExImage from 'components/parts/ExImage'
 import IconEdit from 'components/parts/Icon/Edit'
-import IconInfo from 'components/parts/Icon/Info'
 import IconPlus from 'components/parts/Icon/Plus'
 import IconRepost from 'components/parts/Icon/Repost'
 import IconTrash from 'components/parts/Icon/Trash'
@@ -115,9 +115,12 @@ export default function QuipItem(props: Props): React.JSX.Element {
           <span>{t('quip.reposted', { nickname: reposter.nickname })}</span>
         </div>
       )}
-      <HStack gap="4" align="start">
-        <AvatarLink src={author.avatar} ulid={author.ulid} title={author.nickname} />
-        <VStack gap="2" className="w_full">
+      <div className={style.row}>
+        <div className={style.side}>
+          <AvatarLink src={author.avatar} ulid={author.ulid} title={author.nickname} />
+          {notes.length > 0 && <div className={style.line} />}
+        </div>
+        <VStack gap="2" className={cx(style.body, notes.length > 0 && style.has_next)}>
           <div className={style.info}>
             <span className={style.name}>{author.nickname}</span>
             {channel && <span className={style.channel}>{channel.name}</span>}
@@ -132,28 +135,30 @@ export default function QuipItem(props: Props): React.JSX.Element {
               ))}
             </div>
           )}
-          {notes.length > 0 && (
-            <ul className={style.notes}>
-              {notes.map((note) => (
-                <li key={note.ulid} className={style.note}>
-                  <div className={style.note_info}>
-                    <IconInfo size="14" className={style.note_icon} />
-                    <span className={style.note_label}>{t('quip.note.label')}</span>
-                    <time title={formatDatetime(note.createdAt)}>{formatTimeAgo(note.createdAt)}</time>
-                    {isAuthor && <ButtonClose title={t('action.delete')} size="s" className={style.note_close} onClick={handleNoteDelete(note.ulid)} />}
-                  </div>
-                  <p className={style.note_text}>{note.text}</p>
-                </li>
-              ))}
-            </ul>
-          )}
           <HStack gap="6" className="fs_12">
             <CountLike isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
             <CountRepost isRepost={isRepost} disable={!user.isActive || isAuthor} count={repostCount} title={t('quip.repost')} onClick={handleRepost} />
           </HStack>
         </VStack>
         <ActionButton open={isMenu} onMenu={handleMenu} size="s" isRound disabled={!isAuthor} actionItems={actionItems} />
-      </HStack>
+      </div>
+      {notes.map((note, index) => (
+        <div key={note.ulid} className={style.row}>
+          <div className={style.side}>
+            <AvatarLink size="s" src={author.avatar} ulid={author.ulid} title={author.nickname} />
+            {index < notes.length - 1 && <div className={style.line} />}
+          </div>
+          <VStack gap="1" className={cx(style.body, index < notes.length - 1 && style.has_next)}>
+            <div className={style.note_info}>
+              <span className={style.name}>{author.nickname}</span>
+              <span>{t('quip.note.label')}</span>
+              <time title={formatDatetime(note.createdAt)}>{formatTimeAgo(note.createdAt)}</time>
+              {isAuthor && <ButtonClose title={t('action.delete')} size="s" className={style.note_close} onClick={handleNoteDelete(note.ulid)} />}
+            </div>
+            <p className={style.text}>{note.text}</p>
+          </VStack>
+        </div>
+      ))}
       <QuipEditModal open={isEditModal} ulid={ulid} text={text} hasImage={images.length > 0} onClose={handleEditModal} onUpdate={handleUpdate} />
       <QuipNoteCreateModal open={isNoteModal} ulid={ulid} onClose={handleNoteModal} onCreate={handleNoteCreate} />
       <DeleteModal open={isDeleteModal} title={t('modal.quipDelete.title')} content={t('modal.quipDelete.confirm')} item={{ author, createdAt, text }} loading={loading} onClose={handleDeleteModal} onAction={handleDelete} />
