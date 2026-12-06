@@ -63,7 +63,7 @@ export default function Quips(props: Props): React.JSX.Element {
   return (
     <Main title="Quip" size="m">
       <div className={style.quip}>
-        {user.isActive && <Tabs items={tabItems} selected={tab} onSelect={handleTab} />}
+        {user.isActive && <Tabs items={tabItems} selected={tab} className={style.tabs} onSelect={handleTab} />}
         {quips.length === 0 && <p className={style.empty}>{t('quip.empty')}</p>}
         {quips.map((quip) => (
           <QuipItem key={quip.ulid} quip={quip} onDelete={handleDelete} />
@@ -75,9 +75,9 @@ export default function Quips(props: Props): React.JSX.Element {
         )}
       </div>
       {user.isActive && (
-        <button type="button" className={style.fab} onClick={handleModal}>
+        <button type="button" className={style.fab} aria-label={t('quip.submit')} onClick={handleModal}>
           <IconPlus size="20" />
-          {t('quip.submit')}
+          <span className={style.label}>{t('quip.submit')}</span>
         </button>
       )}
       <QuipCreateModal open={isModal} onClose={handleModal} onCreate={handleCreate} />

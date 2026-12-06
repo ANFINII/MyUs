@@ -172,7 +172,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
               ))}
             </div>
           )}
-          <HStack gap="6" className="fs_12">
+          <HStack gap="6" className={cx(style.actions, 'fs_12')}>
             <CountLike isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
             {!isReply && <CountReply disable={isDetail} count={replyCount} title={t('quip.reply.label')} onClick={handleReply} />}
             {!isReply && <CountRepost isRepost={isRepost} disable={!user.isActive || isAuthor} count={repostCount} title={t('quip.repost')} onClick={handleRepost} />}

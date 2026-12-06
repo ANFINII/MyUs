@@ -40,3 +40,39 @@
     background-color: rgb(50, 110, 235);
   }
 }
+
+@media screen and (max-width: 760px) {
+  .quip {
+    gap: 0;
+    width: calc(100% + 24px);
+    padding-bottom: 88px;
+    margin: -12px -12px 0;
+
+    .tabs.tabs {
+      position: sticky;
+      top: 0;
+      border-bottom: 1px solid rgb(230, 230, 230);
+      background: rgb(255, 255, 255);
+      z-index: 2;
+
+      a {
+        flex: 1;
+        height: 44px;
+      }
+    }
+  }
+
+  .fab {
+    right: 16px;
+    bottom: 72px;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border-radius: 50%;
+
+    .label {
+      display: none;
+    }
+  }
+}
