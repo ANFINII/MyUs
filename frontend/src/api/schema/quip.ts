@@ -47,9 +47,11 @@ export interface QuipChannelOut {
 
 export interface QuipOut {
   ulid: string
+  parentUlid?: string
   text: string
   likeCount: number
   repostCount: number
+  replyCount: number
   isLike: boolean
   isRepost: boolean
   repostedAt?: Date

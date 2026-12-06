@@ -1,0 +1,17 @@
+.count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .button {
+    display: flex;
+    padding: 0;
+    color: rgb(120, 120, 120);
+    border: 0;
+    background: transparent;
+
+    &:hover:enabled {
+      color: rgb(70, 130, 255);
+    }
+  }
+}

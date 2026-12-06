@@ -1123,6 +1123,15 @@
     "edit": {
       "title": "Quip の編集"
     },
+    "reply": {
+      "label": "返信",
+      "title": "返信",
+      "submit": "返信する",
+      "placeholder": "返信を入力",
+      "empty": "まだ返信がありません",
+      "back": "元の Quip を見る"
+    },
+    "back": "Quip の一覧に戻る",
     "note": {
       "label": "追記",
       "add": "追記する",

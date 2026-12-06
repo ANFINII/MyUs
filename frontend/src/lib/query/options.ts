@@ -14,7 +14,7 @@ import { getHome, getVideosMe, getAudiosMe, getBlogsMe, getComicsMe, getPictures
 import { getCategories } from 'api/internal/media/metadata/category'
 import { getRelation, getRelationChildren } from 'api/internal/media/metadata/relation'
 import { getPaymentAdPrice, getPaymentMembership, getPaymentPlans, getPaymentSeller, getPaymentSubscription } from 'api/internal/payment'
-import { getQuips, getQuipTimeline } from 'api/internal/quip'
+import { getQuip, getQuips, getQuipTimeline } from 'api/internal/quip'
 import { getFollowees, getFollowers, getUserMe, getUserpage, getUserpageAdvertises, getUserpageMedia } from 'api/internal/user'
 import { getSettingCustom, getSettingMypage, getSettingNotification, getSettingProfile } from 'api/internal/user/setting'
 import { AdvertisePriceIn } from 'api/schema/advertise'
@@ -54,6 +54,8 @@ export const messageLinksQuery = (ulids: string[]) =>
   queryOptions({ queryKey: queryKeys.messageLinks(ulids), queryFn: () => toQuery(getMessageLinks(ulids)), enabled: ulids.length > 0, refetchOnMount: false })
 
 export const quipsQuery = (tab: QuipTab) => queryOptions({ queryKey: queryKeys.quips(tab), queryFn: () => toQuery(tab === QuipTab.Follow ? getQuipTimeline(quipParams) : getQuips(quipParams)), refetchOnMount: false })
+export const quipQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.quip(ulid), queryFn: () => toQuery(getQuip(ulid)), refetchOnMount: false })
+export const quipRepliesQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.quipReplies(ulid), queryFn: () => toQuery(getQuips({ parent: ulid, ...quipParams })), refetchOnMount: false })
 
 export const seriesQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaSeries(ulid), queryFn: () => toQuery(getSeries(ulid)), refetchOnMount: false })
 
