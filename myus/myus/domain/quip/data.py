@@ -7,6 +7,7 @@ class QuipData:
     id: int
     ulid: str
     author_id: int
+    channel_id: int | None
     parent_id: int | None
     text: str
     like_count: int

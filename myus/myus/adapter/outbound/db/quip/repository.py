@@ -10,12 +10,12 @@ from ._convert import convert_data, marshal_data
 from ..common import get_save_new_ids, like_count_expression, page_queryset, sort_ids
 
 
-QUIP_FIELDS = ["author_id", "parent_id", "text", "deleted_at", "updated_at"]
+QUIP_FIELDS = ["author_id", "channel_id", "parent_id", "text", "deleted_at", "updated_at"]
 
 
 class QuipRepository(QuipInterface):
     def queryset(self) -> QuerySet[Quip]:
-        return Quip.objects.select_related("author", "parent").annotate(like_count=like_count_expression(LikeObjectType.QUIP))
+        return Quip.objects.select_related("author", "channel", "parent").annotate(like_count=like_count_expression(LikeObjectType.QUIP))
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
@@ -26,8 +26,12 @@ class QuipRepository(QuipInterface):
             q_list.append(Q(ulid=filter.ulid))
         if filter.author_id:
             q_list.append(Q(author_id=filter.author_id))
-        if filter.author_ids:
+        if filter.author_ids and filter.channel_ids:
+            q_list.append(Q(author_id__in=filter.author_ids) | Q(channel_id__in=filter.channel_ids))
+        elif filter.author_ids:
             q_list.append(Q(author_id__in=filter.author_ids))
+        elif filter.channel_ids:
+            q_list.append(Q(channel_id__in=filter.channel_ids))
         if filter.parent_id:
             q_list.append(Q(parent_id=filter.parent_id))
         if filter.is_parent is not None:

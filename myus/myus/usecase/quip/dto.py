@@ -4,6 +4,13 @@ from ..user.dto import AuthorDTO
 
 
 @dataclass(frozen=True, slots=True)
+class QuipChannelDTO:
+    ulid: str
+    avatar: str
+    name: str
+
+
+@dataclass(frozen=True, slots=True)
 class QuipDTO:
     ulid: str
     text: str
@@ -12,9 +19,11 @@ class QuipDTO:
     created_at: datetime
     updated_at: datetime
     author: AuthorDTO
+    channel: QuipChannelDTO | None
 
 
 @dataclass(frozen=True, slots=True)
 class QuipCreateDTO:
+    channel_ulid: str
     parent_ulid: str
     text: str

@@ -1,5 +1,5 @@
 from myus.usecase.quip.dto import QuipDTO
-from .schema import QuipOut
+from .schema import QuipChannelOut, QuipOut
 from ..user.convert import convert_author
 
 
@@ -12,6 +12,7 @@ def convert_quip(obj: QuipDTO) -> QuipOut:
         created_at=obj.created_at,
         updated_at=obj.updated_at,
         author=convert_author(obj.author),
+        channel=QuipChannelOut(ulid=obj.channel.ulid, avatar=obj.channel.avatar, name=obj.channel.name) if obj.channel is not None else None,
     )
 
 

@@ -392,15 +392,15 @@ class MessageAdmin(ImportExportModelAdmin):
 
 @admin.register(Quip)
 class QuipAdmin(ImportExportModelAdmin):
-    list_display = ("id", "author", "parent", "text", "reply_count", "created_at", "updated_at")
-    list_select_related = ("author", "parent")
+    list_display = ("id", "author", "channel", "parent", "text", "reply_count", "created_at", "updated_at")
+    list_select_related = ("author", "channel", "parent")
     search_fields = ("text", "author__nickname", "created_at", "updated_at")
     ordering = ("created_at",)
     readonly_fields = ("reply_count", "created_at", "updated_at")
 
     # 詳細画面
     fieldsets = [
-        ("編集項目", {"fields": ("author", "parent", "text")}),
+        ("編集項目", {"fields": ("author", "channel", "parent", "text")}),
         ("確認項目", {"fields": ("reply_count", "created_at", "updated_at")})
     ]
 
