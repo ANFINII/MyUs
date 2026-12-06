@@ -421,6 +421,7 @@
     "post": "{{nickname}}が{{title}}を投稿しました",
     "follow": "{{nickname}}にフォローされました",
     "like": "{{text}}が{{nickname}}にいいねされました",
+    "repost": "{{text}}が{{nickname}}にリポストされました",
     "reply": "{{nickname}}から返信がありました {{text}}",
     "mention": "{{nickname}}からメンションされました {{text}}",
     "views": "{{title}}の閲覧数が{{count}}になりました",
@@ -907,7 +908,7 @@
         "isFollow": "フォローされたとき",
         "isReply": "コメントとチャットのメッセージに返信されたとき",
         "isMention": "チャットのメッセージで呼ばれたとき",
-        "isLike": "コメントにいいねされたとき",
+        "isLike": "コメントと Quip にいいね・リポストされたとき",
         "isViews": "自分のメディアの閲覧数が区切りのよい数に届いたとき",
         "isRelation": "自分の作品が親作品につながれたとき"
       }
