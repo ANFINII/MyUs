@@ -3,7 +3,7 @@ from django.utils.timezone import localdate, make_aware
 from myus.domain.analytics.daily.data import AnalyticsDailyData, AnalyticsSourceDayTotalData
 from myus.domain.analytics.daily.interface import AnalyticsDailyInterface, FilterOption as DailyFilterOption, PageOption as DailyPageOption, SortOption as DailySortOption
 from myus.domain.analytics.data import AnalyticsData, AnalyticsDayTotalData
-from myus.domain.analytics.interface import ANALYTICS_COMPARE_DAYS, ANALYTICS_COMPARE_LIMIT, ANALYTICS_POST_LIMIT, ANALYTICS_VIEWER_AGES, ANALYTICS_VIEWER_FREQUENT_DAYS, ANALYTICS_VIEWER_OCCASIONAL_DAYS, ANALYTICS_WORK_LIMIT, RETENTION_POSITIONS, VIEW_HOURS, AnalyticsInterface, FilterOption, PageOption, SortOption, SortType
+from myus.domain.analytics.interface import ANALYTICS_COMPARE_DAYS, ANALYTICS_COMPARE_LIMIT, ANALYTICS_POST_LIMIT, ANALYTICS_VIEWER_AGE_MIN, ANALYTICS_VIEWER_AGES, ANALYTICS_VIEWER_FREQUENT_DAYS, ANALYTICS_VIEWER_OCCASIONAL_DAYS, ANALYTICS_WORK_LIMIT, RETENTION_POSITIONS, VIEW_HOURS, AnalyticsInterface, FilterOption, PageOption, SortOption, SortType
 from myus.domain.analytics.viewer.interface import AnalyticsViewerInterface, FilterOption as ViewerFilterOption
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
@@ -384,6 +384,9 @@ def get_analytics_viewer_age_data(owner_id: int, viewed_from: date, viewed_to: d
     for total in totals_ret.ok_value:
         age = viewed_to.year - total.born_on.year - ((viewed_to.month, viewed_to.day) < (total.born_on.month, total.born_on.day))
         counts[sum(age >= bound for bound in ANALYTICS_VIEWER_AGES)] += total.count
+
+    if sum(counts) < ANALYTICS_VIEWER_AGE_MIN:
+        return Result.ok([0] * len(counts))
 
     return Result.ok(counts)
 

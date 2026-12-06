@@ -506,6 +506,7 @@
 ##### 年齢層
 
 - `GET /analytics` の `viewer_age`・`previous_viewer_age` が、ログインしている人を、期間の最後の日の年齢で分けた人数を、若い順のリストで返す。17歳まで・18〜24・25〜34・35〜44・45〜54・55歳から。境目は `ANALYTICS_VIEWER_AGES`。前の期間は、視聴者の層と同じ
+- 人数の合計が `ANALYTICS_VIEWER_AGE_MIN` 人に満たない期間は、誰の年齢か分かってしまうので、すべて 0 を返す
 - 年齢は `UserProfile.born_on` から出す。`AnalyticsViewerInterface` の `count_by_born_on` が、持ち主のチャンネルの視聴者を生年月日ごとの人数で数え、usecase が年齢の区切りに振り分ける
 - 視聴者の層とは別のカード。FE は割合の帯にして、今の期間と前の期間を並べる
 

@@ -690,7 +690,7 @@
         "frequent": "Often"
       },
       "age": "Age groups",
-      "ageNote": "Shows viewers by their age on the last day of the period. Only signed-in viewers are counted.",
+      "ageNote": "Shows viewers by their age on the last day of the period. Only signed-in viewers are counted. Nothing is shown when there are too few viewers.",
       "ageType": {
         "under18": "Under 18",
         "age18": "18 to 24",
