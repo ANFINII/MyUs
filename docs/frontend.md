@@ -128,16 +128,9 @@ components/pages/media/video/
 
 ### parts は他の parts に依存しない
 
-- `parts/` は他の `parts/` を import しない
-- 縦並びや間隔は `VStack`・`HStack` に頼らず、`<div>` と `display: flex`・`gap` で作る
+- `parts/` は他の `parts/` を import せず、縦並びや間隔は `<div>` と `display: flex`・`gap` で作る。`eslint.config.mjs` が検出する
+- 例外は `Icon`・`Spinner`・`ExImage` と、`Avatar/Link`（`Avatar`・`Link`）・`Input/SelectBox`（`Select`）・`Modal`・`Toast`（`Button`・`Button/Close`）
 - `widgets/`・`pages/` から複数の parts を組み合わせるのはよい
-
-次の場合だけ、parts から parts を import してよい。
-
-1. 表示だけの部品: `Icon`・`Spinner`・`ExImage`
-2. 同じ部品の派生: `Avatar/Link` が `Avatar` と `Link` を使う
-3. 下の部品を包むだけの入力: `Input/SelectBox` が `Select` を使う
-4. 閉じるボタンを含む部品: `Modal`・`Toast` が `Button`・`Button/Close` を使う
 
 ## インポート
 
