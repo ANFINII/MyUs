@@ -9,12 +9,14 @@ import cx from 'utils/functions/cx'
 import { mediaLinkItems, removeMediaLinks } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
+import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import ActionButton from 'components/parts/Action/Button'
 import AvatarLink from 'components/parts/Avatar/Link'
 import ButtonClose from 'components/parts/Button/Close'
 import CountLike from 'components/parts/Count/Like'
+import CountReply from 'components/parts/Count/Reply'
 import CountRepost from 'components/parts/Count/Repost'
 import ExImage from 'components/parts/ExImage'
 import IconEdit from 'components/parts/Icon/Edit'
@@ -31,13 +33,17 @@ import style from './QuipItem.module.scss'
 
 interface Props {
   quip: QuipOut
+  isReply?: boolean
+  isDetail?: boolean
+  replyCount?: number
   onDelete: (ulid: string) => void
 }
 
 export default function QuipItem(props: Props): React.JSX.Element {
-  const { quip, onDelete } = props
+  const { quip, isReply = false, isDetail = false, replyCount = quip.replyCount, onDelete } = props
   const { ulid, author, channel, reposter, images, createdAt } = quip
 
+  const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
   const { formatDatetime, formatTimeAgo } = useDatetime()
@@ -62,6 +68,8 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const handleEditModal = () => setIsEditModal(!isEditModal)
   const handleDeleteModal = () => setIsDeleteModal(!isDeleteModal)
   const handleNoteModal = () => setIsNoteModal(!isNoteModal)
+
+  const handleReply = () => router.push(`/quip/${ulid}`)
 
   const handleLike = async () => {
     const ret = await postLikeQuip({ ulid })
@@ -144,7 +152,8 @@ export default function QuipItem(props: Props): React.JSX.Element {
           )}
           <HStack gap="6" className="fs_12">
             <CountLike isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
-            <CountRepost isRepost={isRepost} disable={!user.isActive || isAuthor} count={repostCount} title={t('quip.repost')} onClick={handleRepost} />
+            {!isReply && <CountReply disable={isDetail} count={replyCount} title={t('quip.reply.label')} onClick={handleReply} />}
+            {!isReply && <CountRepost isRepost={isRepost} disable={!user.isActive || isAuthor} count={repostCount} title={t('quip.repost')} onClick={handleRepost} />}
           </HStack>
         </VStack>
         <ActionButton open={isMenu} onMenu={handleMenu} size="s" isRound disabled={!isAuthor} actionItems={actionItems} />

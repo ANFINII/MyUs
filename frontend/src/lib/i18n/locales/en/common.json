@@ -1135,6 +1135,15 @@
     "edit": {
       "title": "Edit quip"
     },
+    "reply": {
+      "label": "Reply",
+      "title": "Reply",
+      "submit": "Reply",
+      "placeholder": "Write a reply",
+      "empty": "No replies yet",
+      "back": "View the original quip"
+    },
+    "back": "Back to quips",
     "note": {
       "label": "Update",
       "add": "Add an update",

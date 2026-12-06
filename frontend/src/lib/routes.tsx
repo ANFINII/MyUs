@@ -42,6 +42,7 @@ import {
   passwordResetLoader,
   pictureLoader,
   picturesLoader,
+  quipLoader,
   quipsLoader,
   seriesLoader,
   playlistLoader,
@@ -113,6 +114,7 @@ export const routeTree = rootRoute.addChildren([
   page('/media/$type/$ulid/relation', () => import('components/pages/media/relation'), relationChildrenLoader),
 
   page('/quip', () => import('components/pages/quip'), quipsLoader),
+  page('/quip/$ulid', () => import('components/pages/quip/detail'), quipLoader),
 
   page('/menu/channel', () => import('components/pages/menu/channel'), subscribeChannelsLoader),
   page('/menu/watch-later', () => import('components/pages/menu/watch-later'), watchLaterVideosLoader),

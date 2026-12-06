@@ -42,6 +42,8 @@ import {
   paymentSubscriptionQuery,
   pictureQuery,
   picturesQuery,
+  quipQuery,
+  quipRepliesQuery,
   quipsQuery,
   settingMypageQuery,
   settingCustomQuery,
@@ -186,6 +188,7 @@ export const quipsLoader = async ({ queryClient, search }: PageLoad<object>) => 
   const user = await queryClient.query(userQuery())
   return queryClient.query(quipsQuery(quipTab(search, user.isActive)))
 }
+export const quipLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => Promise.all([queryClient.query(quipRepliesQuery(params.ulid)), queryClient.query(quipQuery(params.ulid))])
 
 export const followeesLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(followeesQuery(searchParams(search)))
 export const followersLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(followersQuery(searchParams(search)))
