@@ -95,17 +95,18 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
                 <AnalyticsViewer series={data.series} countedFrom={data.countedFrom} />
               </AnalyticsBlock>
 
-              <AnalyticsBlock isOpen={isOpen('layer')} onToggle={handleToggle('layer')}>
-                <AnalyticsLayer layer={data.viewerLayer} previousLayer={data.previousViewerLayer} />
-              </AnalyticsBlock>
-
               <AnalyticsBlock isOpen={isOpen('subscriber')} onToggle={handleToggle('subscriber')}>
                 <AnalyticsSubscriber series={data.series} countedFrom={data.countedFrom} />
               </AnalyticsBlock>
 
-              <AnalyticsBlock isOpen={isOpen('weekday')} onToggle={handleToggle('weekday')}>
-                <AnalyticsWeekday series={data.series} countedFrom={data.countedFrom} />
-              </AnalyticsBlock>
+              <div className={style.columns}>
+                <AnalyticsBlock isOpen={isOpen('layer')} onToggle={handleToggle('layer')}>
+                  <AnalyticsLayer layer={data.viewerLayer} previousLayer={data.previousViewerLayer} />
+                </AnalyticsBlock>
+                <AnalyticsBlock isOpen={isOpen('weekday')} onToggle={handleToggle('weekday')}>
+                  <AnalyticsWeekday series={data.series} countedFrom={data.countedFrom} />
+                </AnalyticsBlock>
+              </div>
             </>
           )}
           {tab === 'source' && (
