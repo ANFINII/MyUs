@@ -4,7 +4,7 @@ import { AnalyticsMetric, AnalyticsPeriod } from 'utils/constants/enum'
 import { sumEvery } from 'utils/functions/common'
 import { useAnalytics } from 'components/hooks/useAnalytics'
 import BarChart from 'components/parts/BarChart'
-import style from '../Graph.module.scss'
+import AnalyticsSection from '../../Section'
 
 interface Props {
   series: AnalyticsSeriesOut[]
@@ -25,8 +25,7 @@ export default function AnalyticsSubscriber(props: Props): React.JSX.Element {
   const title = t('manage.analytics.subscriber')
 
   return (
-    <section className={style.section}>
-      <h2 className={style.section_title}>{title}</h2>
+    <AnalyticsSection title={title}>
       <BarChart
         label={title}
         type="diverge"
@@ -37,6 +36,6 @@ export default function AnalyticsSubscriber(props: Props): React.JSX.Element {
         ]}
         formatValue={formatCount}
       />
-    </section>
+    </AnalyticsSection>
   )
 }

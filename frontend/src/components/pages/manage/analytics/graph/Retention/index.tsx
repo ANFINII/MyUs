@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next'
-import cx from 'utils/functions/cx'
 import Chart from 'components/parts/Chart'
-import style from '../Graph.module.scss'
+import AnalyticsLegend, { AnalyticsLegendItem, AnalyticsLegendLine } from '../../Legend'
+import AnalyticsNote from '../../Note'
+import AnalyticsSection from '../../Section'
 
 interface Props {
   retention: number[]
@@ -23,23 +24,24 @@ export default function AnalyticsRetention(props: Props): React.JSX.Element {
   const title = t('manage.analytics.retention')
 
   return (
-    <section className={style.section}>
-      <div className={style.section_head}>
-        <h2 className={style.section_title}>{title}</h2>
-        {start > 0 && (
-          <div className={style.legend}>
-            <span className={style.legend_item}>
-              <span className={style.legend_line} />
+    <AnalyticsSection
+      title={title}
+      head={
+        start > 0 && (
+          <AnalyticsLegend>
+            <AnalyticsLegendItem>
+              <AnalyticsLegendLine />
               {t('manage.analytics.retentionThis')}
-            </span>
-            <span className={style.legend_item}>
-              <span className={cx(style.legend_line, style.dash)} />
+            </AnalyticsLegendItem>
+            <AnalyticsLegendItem>
+              <AnalyticsLegendLine isDash />
               {t('manage.analytics.retentionAverage')}
-            </span>
-          </div>
-        )}
-      </div>
-      {start === 0 && <p className={style.note}>{t('manage.analytics.empty')}</p>}
+            </AnalyticsLegendItem>
+          </AnalyticsLegend>
+        )
+      }
+    >
+      {start === 0 && <AnalyticsNote>{t('manage.analytics.empty')}</AnalyticsNote>}
       {start > 0 && (
         <Chart
           label={title}
@@ -51,7 +53,7 @@ export default function AnalyticsRetention(props: Props): React.JSX.Element {
           formatValue={(value) => `${value}%`}
         />
       )}
-      <p className={style.note}>{t('manage.analytics.retentionNote')}</p>
-    </section>
+      <AnalyticsNote>{t('manage.analytics.retentionNote')}</AnalyticsNote>
+    </AnalyticsSection>
   )
 }

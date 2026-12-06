@@ -4,6 +4,9 @@ import { AnalyticsMetric } from 'utils/constants/enum'
 import { toDate } from 'utils/functions/datetime'
 import { useAnalytics } from 'components/hooks/useAnalytics'
 import Chart from 'components/parts/Chart'
+import AnalyticsLegend, { AnalyticsLegendItem } from '../../Legend'
+import AnalyticsNote from '../../Note'
+import AnalyticsSection from '../../Section'
 import style from '../Graph.module.scss'
 
 const COMPARE_DAYS = 3
@@ -45,8 +48,7 @@ export default function AnalyticsPost(props: Props): React.JSX.Element {
   const title = t('manage.analytics.post')
 
   return (
-    <section className={style.section}>
-      <h2 className={style.section_title}>{title}</h2>
+    <AnalyticsSection title={title}>
       <Chart
         label={title}
         values={views}
@@ -54,20 +56,20 @@ export default function AnalyticsPost(props: Props): React.JSX.Element {
         markers={items.map((item) => ({ index: item.index, label: item.post.title }))}
         formatValue={formatCount}
       />
-      <p className={style.note}>{t('manage.analytics.postNote')}</p>
+      <AnalyticsNote>{t('manage.analytics.postNote')}</AnalyticsNote>
 
       <div className={style.post_head}>
         <h3 className={style.post_title}>{t('manage.analytics.postEffect')}</h3>
-        <div className={style.legend}>
-          <span className={style.legend_item}>
+        <AnalyticsLegend>
+          <AnalyticsLegendItem>
             <span className={style.dot} />
             {t('manage.analytics.postBefore', { count: COMPARE_DAYS })}
-          </span>
-          <span className={style.legend_item}>
+          </AnalyticsLegendItem>
+          <AnalyticsLegendItem>
             <span className={style.dot_active} />
             {t('manage.analytics.postAfter', { count: COMPARE_DAYS })}
-          </span>
-        </div>
+          </AnalyticsLegendItem>
+        </AnalyticsLegend>
       </div>
       {items
         .filter((item) => item.isEnough)
@@ -82,6 +84,6 @@ export default function AnalyticsPost(props: Props): React.JSX.Element {
             <span className={style.post_rate}>{item.before > 0 ? `${item.after >= item.before ? '+' : ''}${Math.round(((item.after - item.before) / item.before) * 100)}%` : '—'}</span>
           </div>
         ))}
-    </section>
+    </AnalyticsSection>
   )
 }
