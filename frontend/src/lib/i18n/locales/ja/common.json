@@ -1114,6 +1114,7 @@
   "toc": "目次",
   "quip": {
     "create": "Quip を発信する",
+    "content": "内容",
     "placeholder": "いま伝えたいことを入力",
     "submit": "発信する",
     "repost": "リポスト",

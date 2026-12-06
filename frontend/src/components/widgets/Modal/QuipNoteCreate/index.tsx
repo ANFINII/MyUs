@@ -8,7 +8,7 @@ import { QUIP_TEXT_MAX } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
-import TextareaLine from 'components/parts/Input/Textarea/Line'
+import Textarea from 'components/parts/Input/Textarea'
 import Modal from 'components/parts/Modal'
 import VStack from 'components/parts/Stack/Vertical'
 import style from './QuipNoteCreate.module.scss'
@@ -54,7 +54,7 @@ export default function QuipNoteCreateModal(props: Props): React.JSX.Element {
       ]}
     >
       <VStack gap="2">
-        <TextareaLine name="text" placeholder={t('quip.note.placeholder')} value={text} height={96} autoFocus onChange={handleText} onSubmit={handleSubmit} />
+        <Textarea label={t('quip.content')} name="content" placeholder={t('quip.note.placeholder')} value={text} height={96} autoFocus onChange={handleText} />
         <span className={cx(style.count, isOver && style.over)}>
           {text.length} / {QUIP_TEXT_MAX}
         </span>
