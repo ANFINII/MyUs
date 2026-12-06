@@ -2,7 +2,7 @@ import { queryOptions } from '@tanstack/react-query'
 import { toQuery } from 'lib/query/client'
 import { queryKeys } from 'lib/query/keys'
 import { getAdvertisesMe, getAdvertise, getGlobalAdvertises } from 'api/internal/advertise'
-import { getAnalytics, getAnalyticsCompare, getAnalyticsMedia } from 'api/internal/analytics'
+import { getAnalytics, getAnalyticsAiHistory, getAnalyticsCompare, getAnalyticsMedia } from 'api/internal/analytics'
 import { getPasswordResetVerify, getSignupVerify } from 'api/internal/auth'
 import { getChannels, getChannelSubscribe } from 'api/internal/channel'
 import { getPlaylistsMe, getPlaylists, getPlaylist } from 'api/internal/media/collection/playlist'
@@ -17,7 +17,7 @@ import { getPaymentAdPrice, getPaymentMembership, getPaymentPlans, getPaymentSel
 import { getFollowees, getFollowers, getUserMe, getUserpage, getUserpageAdvertises, getUserpageMedia } from 'api/internal/user'
 import { getSettingCustom, getSettingMypage, getSettingNotification, getSettingProfile } from 'api/internal/user/setting'
 import { AdvertisePriceIn } from 'api/schema/advertise'
-import { AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
+import { AnalyticsAiHistoryIn, AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { SearchIn } from 'api/schema/common'
 import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
 import { AnalyticsPeriod } from 'utils/constants/enum'
@@ -118,3 +118,5 @@ export const manageAnalyticsCompareQuery = (params: AnalyticsCompareIn) =>
   queryOptions({ queryKey: queryKeys.manageAnalyticsCompare(params), queryFn: () => toQuery(getAnalyticsCompare(params)), refetchOnMount: false })
 export const manageAnalyticsMediaQuery = (mediaType: string, ulid: string, period: AnalyticsPeriod) =>
   queryOptions({ queryKey: queryKeys.manageAnalyticsMedia(mediaType, ulid, period), queryFn: () => toQuery(getAnalyticsMedia(mediaType, ulid, period)), refetchOnMount: false })
+export const manageAnalyticsAiHistoryQuery = (params: AnalyticsAiHistoryIn) =>
+  queryOptions({ queryKey: queryKeys.manageAnalyticsAiHistory(params), queryFn: () => toQuery(getAnalyticsAiHistory(params)), refetchOnMount: false })

@@ -1,6 +1,7 @@
 from injector import Module, multiprovider, provider, singleton
 from myus.adapter.outbound.db.access_log.repository import AccessLogRepository
 from myus.adapter.outbound.db.advertise.repository import AdvertiseRepository
+from myus.adapter.outbound.db.analytics.ai.repository import AnalyticsAiHistoryRepository
 from myus.adapter.outbound.db.analytics.daily.repository import AnalyticsDailyRepository
 from myus.adapter.outbound.db.analytics.repository import AnalyticsRepository
 from myus.adapter.outbound.db.analytics.viewer.repository import AnalyticsViewerRepository
@@ -50,6 +51,7 @@ from myus.adapter.outbound.payment.stripe.provider import StripeProvider
 from myus.domain.access_log.interface import AccessLogInterface
 from myus.domain.ai.interface import AiInterface
 from myus.domain.advertise.interface import AdvertiseInterface
+from myus.domain.analytics.ai.interface import AnalyticsAiHistoryInterface
 from myus.domain.analytics.daily.interface import AnalyticsDailyInterface
 from myus.domain.analytics.interface import AnalyticsInterface
 from myus.domain.analytics.viewer.interface import AnalyticsViewerInterface
@@ -227,6 +229,12 @@ class AnalyticsModule(Module):
     @provider
     def provide_analytics_repository(self) -> AnalyticsInterface:
         return AnalyticsRepository()
+
+
+class AnalyticsAiHistoryModule(Module):
+    @provider
+    def provide_analytics_ai_history_repository(self) -> AnalyticsAiHistoryInterface:
+        return AnalyticsAiHistoryRepository()
 
 
 class AnalyticsDailyModule(Module):

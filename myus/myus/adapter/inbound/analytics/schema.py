@@ -1,9 +1,10 @@
 from datetime import date, datetime
 from typing import Annotated
 from pydantic import BaseModel, Field
+from myus.domain.analytics.ai.validation import ANALYTICS_AI_HISTORY_TEXT_MAX
 from myus.domain.analytics.interface import IMPRESSION_ITEMS_MAX, RETENTION_POSITIONS
 from myus.utils.enum.ai import AiProvider
-from myus.utils.enum.analytics import AnalyticsCompareMetric, AnalyticsMetric, AnalyticsSource, AnalyticsPeriod
+from myus.utils.enum.analytics import AnalyticsAiTarget, AnalyticsCompareMetric, AnalyticsMetric, AnalyticsSource, AnalyticsPeriod
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.media import MediaType
 
@@ -132,3 +133,26 @@ class AnalyticsAiOut(BaseModel):
     provider: AiProvider
     model: str
     text: str
+
+
+class AnalyticsAiHistoryIn(BaseModel):
+    target: AnalyticsAiTarget
+    media_ulid: str
+
+
+class AnalyticsAiHistoryCreateIn(BaseModel):
+    target: AnalyticsAiTarget
+    media_ulid: str
+    provider: AiProvider
+    model: str
+    text: str = Field(max_length=ANALYTICS_AI_HISTORY_TEXT_MAX)
+
+
+class AnalyticsAiHistoryOut(BaseModel):
+    ulid: str
+    target: AnalyticsAiTarget
+    media_ulid: str
+    provider: AiProvider
+    model: str
+    text: str
+    created_at: datetime

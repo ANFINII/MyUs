@@ -1,17 +1,20 @@
 from datetime import date
+from django.utils import timezone
+from myus.domain.analytics.ai.data import AnalyticsAiHistoryData
+from myus.domain.analytics.ai.interface import ANALYTICS_AI_HISTORY_MAX_COUNT, AnalyticsAiHistoryInterface, FilterOption as HistoryFilterOption, PageOption as HistoryPageOption, SortOption as HistorySortOption
 from myus.domain.media.chat.interface import ChatInterface
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.message.interface import FilterOption, MessageInterface, PageOption, SortOption
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
-from myus.utils.common.result import ForbiddenError, NotFoundError, Result, ValidationError, WriteError
-from myus.utils.enum.analytics import AnalyticsCompareMetric, AnalyticsPeriod
+from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, Result, ValidationError, WriteError
+from myus.utils.enum.analytics import AnalyticsAiTarget, AnalyticsCompareMetric, AnalyticsPeriod
 from myus.utils.enum.media import MediaType
 from myus.utils.functions.common import remove_ai_heads, html_text
 from myus.utils.functions.crypto import decrypt_secret
 from myus.utils.functions.map import ai_model
 from ..analytics.core import get_analytics, get_analytics_compare, get_media_analytics
-from ..analytics.dto import AnalyticsAiDTO
+from ..analytics.dto import AnalyticsAiDTO, AnalyticsAiHistoryCreateDTO
 from ..media.interaction.message.dto import MessageAiDTO
 from ..payment.membership.convert import get_chat_joinable_data
 from ..user.convert import get_ai_repository, get_author_map_data
@@ -178,3 +181,72 @@ def ask_compare_analytics_ai(user_id: int, metric: AnalyticsCompareMetric) -> Re
     data = AnalyticsAiDTO(provider=ai.provider, model=ai_model(ai.provider), text=text)
     return Result.ok(data)
 
+
+
+@Result.shield_exception()
+def list_analytics_ai_history(user_id: int, target: AnalyticsAiTarget, media_ulid: str) -> Result[list[AnalyticsAiHistoryData], FatalError]:
+    repo = injector.get(AnalyticsAiHistoryInterface)
+    ids_ret = repo.get_ids(HistoryFilterOption(user_id=user_id, target=target, media_ulid=media_ulid), HistorySortOption(), HistoryPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    return Result.ok(objs_ret.ok_value)
+
+
+@Result.shield_exception()
+def create_analytics_ai_history(user_id: int, input: AnalyticsAiHistoryCreateDTO) -> Result[AnalyticsAiHistoryData, FatalError]:
+    repo = injector.get(AnalyticsAiHistoryInterface)
+    obj = AnalyticsAiHistoryData(
+        id=0,
+        ulid="",
+        user_id=user_id,
+        target=input.target,
+        media_ulid=input.media_ulid,
+        provider=input.provider,
+        model=input.model,
+        text=input.text,
+        created_at=timezone.localtime(),
+    )
+    new_ids_ret = repo.bulk_save([obj])
+    if new_ids_ret.is_err:
+        return Result.err(new_ids_ret.err_value)
+
+    new_ids = new_ids_ret.ok_value
+    old_ids_ret = repo.get_ids(HistoryFilterOption(user_id=user_id), HistorySortOption(), HistoryPageOption(offset=ANALYTICS_AI_HISTORY_MAX_COUNT))
+    if old_ids_ret.is_err:
+        return Result.err(old_ids_ret.err_value)
+
+    old_ids = old_ids_ret.ok_value
+    delete_ret = repo.bulk_delete(old_ids)
+    if delete_ret.is_err:
+        return Result.err(delete_ret.err_value)
+
+    objs_ret = repo.bulk_get(new_ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    return Result.ok(objs_ret.ok_value[0])
+
+
+@Result.shield_exception()
+def delete_analytics_ai_history(user_id: int, ulid: str) -> Result[None, NotFoundError | FatalError]:
+    repo = injector.get(AnalyticsAiHistoryInterface)
+    ids_ret = repo.get_ids(HistoryFilterOption(ulid=ulid, user_id=user_id), HistorySortOption(), HistoryPageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    if len(ids) == 0:
+        log.warning("not found or owner mismatch", ulid=ulid, user_id=user_id)
+        return Result.err(NotFoundError("error.aiHistoryNotFound"))
+
+    delete_ret = repo.bulk_delete(ids)
+    if delete_ret.is_err:
+        return Result.err(delete_ret.err_value)
+
+    return Result.ok(None)

@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from datetime import date, datetime
 from myus.utils.enum.ai import AiProvider
-from myus.utils.enum.analytics import AnalyticsMetric, AnalyticsSource
+from myus.utils.enum.analytics import AnalyticsAiTarget, AnalyticsMetric, AnalyticsSource
 from myus.utils.enum.i18n import Currency
 from myus.utils.enum.media import MediaType
 
@@ -106,6 +106,15 @@ class AnalyticsMediaDTO:
 
 @dataclass(frozen=True, slots=True)
 class AnalyticsAiDTO:
+    provider: AiProvider
+    model: str
+    text: str
+
+
+@dataclass(frozen=True, slots=True)
+class AnalyticsAiHistoryCreateDTO:
+    target: AnalyticsAiTarget
+    media_ulid: str
     provider: AiProvider
     model: str
     text: str

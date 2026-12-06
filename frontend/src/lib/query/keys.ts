@@ -1,5 +1,5 @@
 import { AdvertisePriceIn } from 'api/schema/advertise'
-import { AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
+import { AnalyticsAiHistoryIn, AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { SearchIn } from 'api/schema/common'
 import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
 import { AnalyticsPeriod } from 'utils/constants/enum'
@@ -83,4 +83,5 @@ export const queryKeys = {
   manageAnalytics: (params: AnalyticsIn) => ['manage', 'analytics', params] as const,
   manageAnalyticsCompare: (params: AnalyticsCompareIn) => ['manage', 'analytics', 'compare', params] as const,
   manageAnalyticsMedia: (mediaType: string, ulid: string, period: AnalyticsPeriod) => ['manage', 'analytics', mediaType, ulid, period] as const,
+  manageAnalyticsAiHistory: (params: AnalyticsAiHistoryIn) => ['manage', 'analytics', 'ai', 'history', params] as const,
 }

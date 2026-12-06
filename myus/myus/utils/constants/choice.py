@@ -1,6 +1,6 @@
 from ..enum.advertise import AdType, AdStatus, AdFormat
 from ..enum.ai import AiProvider
-from ..enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsSource
+from ..enum.analytics import AnalyticsObjectType, AnalyticsMetric, AnalyticsSource, AnalyticsAiTarget
 from ..enum.es import ProjectorName
 from ..enum.i18n import Country, Currency
 from ..enum.like import LikeObjectType
@@ -39,3 +39,4 @@ WEBHOOK_EVENT_TYPE_CHOICES = [(t, t) for t in WebhookEventType]
 ANALYTICS_OBJECT_TYPE_CHOICES = [(t, t) for t in AnalyticsObjectType]
 ANALYTICS_METRIC_CHOICES = [(m, m) for m in AnalyticsMetric]
 ANALYTICS_SOURCE_CHOICES = [(s, s) for s in AnalyticsSource]
+ANALYTICS_AI_TARGET_CHOICES = [(t, t) for t in AnalyticsAiTarget]
