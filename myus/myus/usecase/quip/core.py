@@ -1,0 +1,167 @@
+from datetime import datetime
+from myus.domain.follow.interface import FilterOption as FollowFilterOption, FollowInterface, PageOption as FollowPageOption, SortOption as FollowSortOption
+from myus.domain.quip.data import QuipData
+from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption
+from myus.injectors.container import injector
+from myus.utils.common.logger import log
+from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result
+from myus.utils.functions.transaction import atomic_result
+from .convert import delete_quip_data, get_quip_data, get_quips_data, save_quip_data
+from .dto import QuipCreateDTO, QuipDTO
+from ..user.convert import get_author_data
+from ..user.core import get_user_data
+
+
+@Result.shield_exception()
+def create_quip(user_id: int, input: QuipCreateDTO) -> Result[QuipDTO, FindError]:
+    parent_id: int | None = None
+    if input.parent_ulid:
+        parent_ret = get_quip_data(input.parent_ulid)
+        if parent_ret.is_err:
+            return Result.err(parent_ret.err_value)
+
+        parent = parent_ret.ok_value
+        if parent is None or parent.parent_id is not None:
+            return Result.err(NotFoundError("error.quipNotFound"))
+
+        parent_id = parent.id
+
+    new_quip = QuipData(
+        id=0,
+        ulid="",
+        author_id=user_id,
+        parent_id=parent_id,
+        text=input.text,
+        deleted_at=None,
+        created_at=datetime.min,
+        updated_at=datetime.min,
+    )
+
+    new_id_ret = save_quip_data(new_quip)
+    if new_id_ret.is_err:
+        return Result.err(new_id_ret.err_value)
+
+    new_id = new_id_ret.ok_value
+    objs_ret = get_quips_data([new_id])
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    assert len(objs) > 0, "error.quipCreateFailed"
+    return Result.ok(objs[0])
+
+
+@Result.shield_exception()
+def list_quip(author_ulid: str, parent_ulid: str, limit: int, offset: int) -> Result[list[QuipDTO], FindError]:
+    repo = injector.get(QuipInterface)
+    author_id = 0
+    if author_ulid:
+        author_ret = get_user_data(ulid=author_ulid)
+        if author_ret.is_err:
+            return Result.err(author_ret.err_value)
+
+        author = author_ret.ok_value
+        if author is None:
+            return Result.err(NotFoundError("error.userNotFound"))
+
+        author_id = author.user.id
+
+    parent_id = 0
+    if parent_ulid:
+        parent_ret = get_quip_data(parent_ulid)
+        if parent_ret.is_err:
+            return Result.err(parent_ret.err_value)
+
+        parent = parent_ret.ok_value
+        if parent is None:
+            return Result.err(NotFoundError("error.quipNotFound"))
+
+        parent_id = parent.id
+
+    is_parent = True if parent_id == 0 else None
+    is_asc = parent_id != 0
+    ids_ret = repo.get_ids(FilterOption(author_id=author_id, parent_id=parent_id, is_parent=is_parent), SortOption(is_asc=is_asc), PageOption(limit=limit, offset=offset))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = get_quips_data(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(objs)
+
+
+@Result.shield_exception()
+def list_timeline(user_id: int, limit: int, offset: int) -> Result[list[QuipDTO], FatalError]:
+    repo = injector.get(QuipInterface)
+    follow_repo = injector.get(FollowInterface)
+    follow_ids_ret = follow_repo.get_ids(FollowFilterOption(follower_id=user_id, is_active=True), FollowSortOption(), FollowPageOption())
+    if follow_ids_ret.is_err:
+        return Result.err(follow_ids_ret.err_value)
+
+    follow_ids = follow_ids_ret.ok_value
+    follows_ret = follow_repo.bulk_get(follow_ids)
+    if follows_ret.is_err:
+        return Result.err(follows_ret.err_value)
+
+    follows = follows_ret.ok_value
+    author_ids = [user_id, *[f.followee_id for f in follows]]
+    ids_ret = repo.get_ids(FilterOption(author_ids=author_ids, is_parent=True), SortOption(), PageOption(limit=limit, offset=offset))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = get_quips_data(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(objs)
+
+
+@Result.shield_exception()
+def get_quip(quip_ulid: str) -> Result[QuipDTO, FindError]:
+    obj_ret = get_quip_data(quip_ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
+
+    obj = obj_ret.ok_value
+    if obj is None:
+        return Result.err(NotFoundError("error.quipNotFound"))
+
+    author_ret = get_author_data(obj.author_id)
+    if author_ret.is_err:
+        return Result.err(author_ret.err_value)
+
+    author = author_ret.ok_value
+    data = QuipDTO(
+        ulid=obj.ulid,
+        text=obj.text,
+        created_at=obj.created_at,
+        updated_at=obj.updated_at,
+        author=author,
+    )
+    return Result.ok(data)
+
+
+@Result.shield_exception()
+def delete_quip(user_id: int, quip_ulid: str) -> Result[None, AccessError]:
+    obj_ret = get_quip_data(quip_ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
+
+    obj = obj_ret.ok_value
+    if obj is None:
+        return Result.err(NotFoundError("error.quipNotFound"))
+
+    if obj.author_id != user_id:
+        log.warning("author mismatch", quip_ulid=quip_ulid, user_id=user_id)
+        return Result.err(ForbiddenError("error.quipDeleteFailed"))
+
+    delete_ret = atomic_result(lambda: delete_quip_data(obj))
+    if delete_ret.is_err:
+        return Result.err(delete_ret.err_value)
+
+    return Result.ok(None)

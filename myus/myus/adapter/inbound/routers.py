@@ -21,6 +21,7 @@ from .media.metadata.hashtag.router import HashtagAPI
 from .media.metadata.relation.router import RelationAPI
 from .media.router import HomeAPI, MediaViewAPI
 from .payment.router import PaymentAPI
+from .quip.router import QuipAPI
 from .setting.router import SettingProfileAPI, SettingMypageAPI, SettingCustomAPI, SettingNotificationAPI
 from .user.router import UserAPI
 from .userpage.router import UserpageAPI
@@ -63,3 +64,5 @@ api.add_router("/media/collection/watch-history", WatchHistoryAPI().router, tags
 api.add_router("/media/interaction/like", LikeAPI().router, tags=["Media Interaction Like"])
 api.add_router("/media/interaction/comment", CommentAPI().router, tags=["Media Interaction Comment"])
 api.add_router("/media/interaction/message", MessageAPI().router, tags=["Media Interaction Message"])
+
+api.add_router("/quip", QuipAPI().router, tags=["Quip"])

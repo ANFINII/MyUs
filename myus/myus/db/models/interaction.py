@@ -151,3 +151,30 @@ class MessagePollVote(models.Model):
         db_table = "message_poll_vote"
         verbose_name_plural = "06 MessagePollVote"
         constraints = [models.UniqueConstraint(fields=["option", "user"], name="uq_message_poll_vote_option_id_user_id")]
+
+
+class Quip(models.Model):
+    """Quip"""
+    id         = models.BigAutoField(primary_key=True)
+    ulid       = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    author     = models.ForeignKey(User, on_delete=models.CASCADE)
+    parent     = models.ForeignKey("self", on_delete=models.CASCADE, related_name="reply", null=True)
+    text       = models.TextField()
+    deleted_at = models.DateTimeField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self) -> str:
+        return str(self.id)
+
+    @admin.display(description="reply")
+    def reply_count(self) -> int:
+        return self.reply.filter(parent=self).count()
+
+    class Meta:
+        db_table = "quip"
+        verbose_name_plural = "06 Quip"
+        indexes = [
+            models.Index(fields=["parent"], name="ix_quip_parent"),
+            models.Index(fields=["author", "-created_at"], name="ix_quip_author_created"),
+        ]

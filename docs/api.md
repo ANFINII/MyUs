@@ -322,6 +322,18 @@ BE の router と FE の `api/internal` の関数の対応。
 | `list_link` | GET | `/api/media/interaction/message/link` | `getMessageLinks`（media/interaction/message.ts） |
 | `create_ai_reply` | POST | `/api/media/interaction/message/ai` | `postMessageAi`（media/interaction/message.ts） |
 
+## QuipAPI
+
+`adapter/inbound/quip/router.py`
+
+| メソッド | HTTP | URL | FE の関数 |
+|---|---|---|---|
+| `create` | POST | `/api/quip` | なし（FE の PR で足す） |
+| `list_timeline` | GET | `/api/quip/timeline` | なし（FE の PR で足す） |
+| `list` | GET | `/api/quip` | なし（FE の PR で足す） |
+| `get` | GET | `/api/quip/{quip_ulid}` | なし（FE の PR で足す） |
+| `delete` | DELETE | `/api/quip/{quip_ulid}` | なし（FE の PR で足す） |
+
 ## AdvertiseAPI
 
 `adapter/inbound/advertise/router.py`

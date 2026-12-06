@@ -1,0 +1,132 @@
+from typing import assert_never
+from ninja import Query, Router
+from django.http import HttpRequest
+from myus.usecase.quip.core import create_quip, delete_quip, get_quip, list_quip, list_timeline
+from myus.usecase.quip.dto import QuipCreateDTO
+from myus.utils.common.logger import log
+from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
+from myus.utils.enum.error import ErrorType
+from .convert import convert_quip, convert_quips
+from .schema import QuipCreateIn, QuipListIn, QuipOut, QuipTimelineIn
+from ..auth.router import auth_check
+from ..common.schema import ErrorOut, SuccessOut
+
+
+class QuipAPI:
+    """QuipAPI"""
+
+    router = Router()
+
+    @staticmethod
+    @router.post("", response={200: QuipOut, 400: ErrorOut, 500: ErrorOut})
+    def create(request: HttpRequest, input: QuipCreateIn):
+        log.info("request", input=input)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        dto = QuipCreateDTO(**input.model_dump())
+        obj_ret = create_quip(user_id, dto)
+        if obj_ret.is_err:
+            message = obj_ret.err_value.message
+            match obj_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(obj_ret.err_value)
+
+        obj = obj_ret.ok_value
+        return 200, convert_quip(obj)
+
+    @staticmethod
+    @router.get("/timeline", response={200: list[QuipOut], 400: ErrorOut, 500: ErrorOut})
+    def list_timeline(request: HttpRequest, input: Query[QuipTimelineIn]):
+        log.info("request", input=input)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        objs_ret = list_timeline(user_id, input.limit, input.offset)
+        if objs_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        objs = objs_ret.ok_value
+        return 200, convert_quips(objs)
+
+    @staticmethod
+    @router.get("", response={200: list[QuipOut], 400: ErrorOut, 500: ErrorOut})
+    def list(request: HttpRequest, input: Query[QuipListIn]):
+        log.info("request", input=input)
+
+        objs_ret = list_quip(input.author, input.parent, input.limit, input.offset)
+        if objs_ret.is_err:
+            message = objs_ret.err_value.message
+            match objs_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(objs_ret.err_value)
+
+        objs = objs_ret.ok_value
+        return 200, convert_quips(objs)
+
+    @staticmethod
+    @router.get("/{quip_ulid}", response={200: QuipOut, 400: ErrorOut, 500: ErrorOut})
+    def get(request: HttpRequest, quip_ulid: str):
+        log.info("request", quip_ulid=quip_ulid)
+
+        obj_ret = get_quip(quip_ulid)
+        if obj_ret.is_err:
+            message = obj_ret.err_value.message
+            match obj_ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(obj_ret.err_value)
+
+        obj = obj_ret.ok_value
+        return 200, convert_quip(obj)
+
+    @staticmethod
+    @router.delete("/{quip_ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
+    def delete(request: HttpRequest, quip_ulid: str):
+        log.info("request", quip_ulid=quip_ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        delete_ret = delete_quip(user_id, quip_ulid)
+        if delete_ret.is_err:
+            message = delete_ret.err_value.message
+            match delete_ret.err_value:
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(delete_ret.err_value)
+
+        return 200, SuccessOut(message="OK")
