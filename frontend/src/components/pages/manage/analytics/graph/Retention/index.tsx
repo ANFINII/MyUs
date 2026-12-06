@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import Chart from 'components/parts/Chart'
-import AnalyticsLegend, { AnalyticsLegendItem, AnalyticsLegendLine } from '../../Legend'
+import AnalyticsLegend from '../../Legend'
+import AnalyticsLegendItem from '../../Legend/Item'
+import AnalyticsLegendLine from '../../Legend/Line'
 import AnalyticsNote from '../../Note'
 import AnalyticsSection from '../../Section'
 

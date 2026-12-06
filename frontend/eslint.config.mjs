@@ -69,6 +69,7 @@ export default [
       'object-curly-newline': ['error', { 'consistent': true }], // オブジェクトの括弧内での改行を一貫性を持たせる
       'eol-last': ['error', 'always'], // ファイル末尾に空行を強制
       'react/jsx-uses-react': 'off', // Reactのimportが不要
+      'react/no-multi-comp': ['error', { ignoreStateless: false }],
       'react/react-in-jsx-scope': 'off', // Reactのimportが不要
       ...reactHooks.configs.flat.recommended.rules,
       'react-hooks/exhaustive-deps': 'error', // Hooksの依存配列の漏れを禁止
@@ -86,6 +87,8 @@ export default [
         { property: 'ensureQueryData', message: 'queryClient.query を使う' },
       ],
       'no-restricted-syntax': ['error',
+        { selector: "FunctionDeclaration[id.name=/^[A-Z]/] > BlockStatement > ReturnStatement > Literal[raw='null']", message: 'コンポーネントは null を返さず、<></> を返す' },
+        { selector: "FunctionDeclaration[id.name=/^[A-Z]/] > BlockStatement > IfStatement > ReturnStatement > Literal[raw='null']", message: 'コンポーネントは null を返さず、<></> を返す' },
         { selector: "CallExpression[callee.property.name='then']", message: 'async/await を使い、.then は使わない' },
         { selector: "CallExpression[callee.name='useState']:not([typeArguments])", message: 'useState には型引数を指定する' },
         { selector: "MemberExpression[object.name='window'][property.name='history']", message: 'useRouter を通す' },
