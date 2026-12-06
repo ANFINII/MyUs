@@ -8,7 +8,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    margin: -4px 0 8px 48px;
+    margin: -4px 0 8px 52px;
     font-size: 12px;
     color: rgb(120, 120, 120);
   }
@@ -68,50 +68,54 @@
     }
   }
 
-  .notes {
+  .row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .side {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    align-self: stretch;
+    flex: none;
+    width: 40px;
+
+    .line {
+      flex: 1;
+      width: 2px;
+      min-height: 12px;
+      margin-top: 4px;
+      background-color: rgb(215, 220, 230);
+    }
+  }
+
+  .body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .has_next {
+    padding-bottom: 16px;
+  }
+
+  .note_info {
+    display: flex;
+    align-items: baseline;
     gap: 8px;
-    padding: 0;
-    margin: 0;
-    list-style: none;
+    font-size: 12px;
+    line-height: 1;
+    color: rgb(120, 120, 120);
 
-    .note {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding: 12px;
-      background-color: rgb(250, 250, 250);
-      border: 1px solid rgb(230, 230, 230);
-      border-radius: 12px;
+    .name {
+      font-size: 13px;
+      font-weight: bold;
+      color: rgb(30, 30, 30);
     }
 
-    .note_info {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: rgb(120, 120, 120);
-
-      .note_icon {
-        color: rgb(70, 130, 255);
-      }
-
-      .note_label {
-        font-weight: bold;
-        color: rgb(30, 30, 30);
-      }
-
-      .note_close {
-        margin-left: auto;
-      }
-    }
-
-    .note_text {
-      font-size: 14px;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
+    .note_close {
+      margin-left: auto;
     }
   }
 }
