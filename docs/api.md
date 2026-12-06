@@ -336,7 +336,7 @@ BE の router と FE の `api/internal` の関数の対応。
 | `update` | PUT | `/api/quip/{quip_ulid}` | `putQuip`（quip.ts） |
 | `delete` | DELETE | `/api/quip/{quip_ulid}` | `deleteQuip`（quip.ts） |
 | `create_note` | POST | `/api/quip/{quip_ulid}/note` | `postQuipNote`（quip.ts） |
-| `update_note` | PUT | `/api/quip/{quip_ulid}/note/{note_ulid}` | なし（FE の PR で足す） |
+| `update_note` | PUT | `/api/quip/{quip_ulid}/note/{note_ulid}` | `putQuipNote`（quip.ts） |
 | `delete_note` | DELETE | `/api/quip/{quip_ulid}/note/{note_ulid}` | `deleteQuipNote`（quip.ts） |
 | `save_repost` | POST | `/api/quip/{quip_ulid}/repost` | `postQuipRepost`（quip.ts） |
 

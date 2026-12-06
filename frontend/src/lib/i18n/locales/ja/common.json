@@ -1134,6 +1134,7 @@
     },
     "back": "Quip の一覧に戻る",
     "note": {
+      "edit": "追記の編集",
       "label": "追記",
       "add": "追記する",
       "title": "追記",
@@ -1223,6 +1224,10 @@
     "quipDelete": {
       "title": "Quip の削除",
       "confirm": "この Quip を削除しますか？返信も一緒に消えます"
+    },
+    "quipNoteDelete": {
+      "title": "追記の削除",
+      "confirm": "この追記を削除しますか？"
     },
     "messageDelete": {
       "title": "メッセージの削除",

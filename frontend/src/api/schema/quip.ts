@@ -11,7 +11,7 @@ export interface QuipUpdateIn {
   text: string
 }
 
-export interface QuipNoteCreateIn {
+export interface QuipNoteIn {
   text: string
 }
 
