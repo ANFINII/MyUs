@@ -14,3 +14,13 @@ class QuipData:
     deleted_at: datetime | None
     created_at: datetime
     updated_at: datetime
+    images: list[QuipImageData]
+
+
+@dataclass(frozen=True, slots=True)
+class QuipImageData:
+    id: int
+    image: str
+    format: str
+    width: int
+    height: int

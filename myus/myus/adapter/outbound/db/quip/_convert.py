@@ -1,6 +1,6 @@
 from django_ulid.models import ulid
-from myus.db.models.interaction import Quip
-from myus.domain.quip.data import QuipData
+from myus.db.models.interaction import Quip, QuipImage
+from myus.domain.quip.data import QuipData, QuipImageData
 
 
 def convert_data(obj: Quip) -> QuipData:
@@ -16,6 +16,17 @@ def convert_data(obj: Quip) -> QuipData:
         deleted_at=obj.deleted_at,
         created_at=obj.created_at,
         updated_at=obj.updated_at,
+        images=[image_data(i) for i in obj.images.all()],
+    )
+
+
+def image_data(obj: QuipImage) -> QuipImageData:
+    return QuipImageData(
+        id=obj.id,
+        image=obj.image.name or "",
+        format=obj.format,
+        width=obj.width,
+        height=obj.height,
     )
 
 
@@ -30,3 +41,15 @@ def marshal_data(data: QuipData) -> Quip:
         deleted_at=data.deleted_at,
     )
     return obj
+
+
+def marshal_image_data(data: QuipImageData, quip_id: int, sequence: int) -> QuipImage:
+    return QuipImage(
+        id=data.id if data.id != 0 else None,
+        quip_id=quip_id,
+        image=data.image,
+        format=data.format,
+        width=data.width,
+        height=data.height,
+        sequence=sequence,
+    )

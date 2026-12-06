@@ -18,6 +18,7 @@
     "deleteFailed": "削除に失敗しました",
     "fileTypeInvalid": "対応していないファイル形式です",
     "fileTooLarge": "ファイルサイズが大きすぎます",
+    "imageLimit": "画像の枚数が上限を超えています",
     "uploadFailed": "アップロードに失敗しました",
     "userNotFound": "ユーザーが見つかりません",
     "loginFailed": "ログイン情報が違います",

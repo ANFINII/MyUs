@@ -1,17 +1,29 @@
 from dataclasses import replace
 from django.utils import timezone
 from myus.domain.channel.interface import ChannelInterface
-from myus.domain.quip.data import QuipData
+from myus.domain.quip.data import QuipData, QuipImageData
 from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result
+from myus.utils.constants.upload import PictureUploadData
 from myus.utils.enum.like import LikeObjectType
 from myus.utils.enum.notification import NotificationObjectType
-from .dto import QuipChannelDTO, QuipDTO
+from myus.utils.functions.common import create_url
+from .dto import QuipChannelDTO, QuipDTO, QuipImageDTO
 from ..like.convert import get_liked_ids_data
 from ..notification.convert import delete_notification_data
 from ..user.convert import get_author_map_data
+
+
+def convert_quip_upload(data: PictureUploadData) -> QuipImageData:
+    return QuipImageData(
+        id=0,
+        image=data.image,
+        format=data.format,
+        width=data.width,
+        height=data.height,
+    )
 
 
 @Result.shield_exception()
@@ -54,7 +66,7 @@ def get_quips_data(ids: list[int], user_id: int | None) -> Result[list[QuipDTO],
         return Result.err(channels_ret.err_value)
 
     channels = channels_ret.ok_value
-    channel_map = {c.id: QuipChannelDTO(ulid=c.ulid, avatar=c.avatar, name=c.name) for c in channels}
+    channel_map = {c.id: QuipChannelDTO(ulid=c.ulid, avatar=create_url(c.avatar), name=c.name) for c in channels}
 
     liked_ids: set[int] = set()
     if user_id is not None:
@@ -74,6 +86,7 @@ def get_quips_data(ids: list[int], user_id: int | None) -> Result[list[QuipDTO],
             created_at=o.created_at,
             updated_at=o.updated_at,
             author=author_map[o.author_id],
+            images=[QuipImageDTO(image=create_url(i.image), width=i.width, height=i.height) for i in o.images],
             channel=channel_map.get(o.channel_id) if o.channel_id is not None else None,
         ) for o in objs
     ]
@@ -92,7 +105,7 @@ def save_quip_data(data: QuipData) -> Result[int, FatalError]:
 
 
 @Result.shield_exception()
-def delete_quip_data(data: QuipData) -> Result[None, FatalError]:
+def delete_quip_data(data: QuipData) -> Result[list[str], FatalError]:
     repo = injector.get(QuipInterface)
     reply_ids_ret = repo.get_ids(FilterOption(parent_id=data.id), SortOption(), PageOption())
     if reply_ids_ret.is_err:
@@ -113,4 +126,5 @@ def delete_quip_data(data: QuipData) -> Result[None, FatalError]:
     if notification_ret.is_err:
         return Result.err(notification_ret.err_value)
 
-    return Result.ok(None)
+    image_paths = [i.image for o in [data, *replies] for i in o.images]
+    return Result.ok(image_paths)

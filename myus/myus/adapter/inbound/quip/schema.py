@@ -8,7 +8,7 @@ from ..user.schema import AuthorOut
 class QuipCreateIn(BaseModel):
     channel_ulid: str
     parent_ulid: str
-    text: str = Field(min_length=1, max_length=QUIP_TEXT_MAX)
+    text: str = Field(max_length=QUIP_TEXT_MAX)
 
 
 class QuipListIn(BaseModel):
@@ -21,6 +21,12 @@ class QuipListIn(BaseModel):
 class QuipTimelineIn(BaseModel):
     limit: Limit = 20
     offset: Offset = 0
+
+
+class QuipImageOut(BaseModel):
+    image: str
+    width: int
+    height: int
 
 
 class QuipChannelOut(BaseModel):
@@ -37,4 +43,5 @@ class QuipOut(BaseModel):
     created_at: datetime
     updated_at: datetime
     author: AuthorOut
+    images: list[QuipImageOut]
     channel: QuipChannelOut | None

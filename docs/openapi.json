@@ -11169,9 +11169,39 @@
         ],
         "requestBody": {
           "content": {
-            "application/json": {
+            "multipart/form-data": {
               "schema": {
-                "$ref": "#/components/schemas/QuipCreateIn"
+                "title": "MultiPartBodyParams",
+                "type": "object",
+                "properties": {
+                  "channel_ulid": {
+                    "title": "Channel Ulid",
+                    "type": "string"
+                  },
+                  "parent_ulid": {
+                    "title": "Parent Ulid",
+                    "type": "string"
+                  },
+                  "text": {
+                    "maxLength": 300,
+                    "title": "Text",
+                    "type": "string"
+                  },
+                  "images": {
+                    "default": [],
+                    "items": {
+                      "format": "binary",
+                      "type": "string"
+                    },
+                    "title": "Images",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "channel_ulid",
+                  "parent_ulid",
+                  "text"
+                ]
               }
             }
           },
@@ -18871,6 +18901,29 @@
         "title": "QuipChannelOut",
         "type": "object"
       },
+      "QuipImageOut": {
+        "properties": {
+          "image": {
+            "title": "Image",
+            "type": "string"
+          },
+          "width": {
+            "title": "Width",
+            "type": "integer"
+          },
+          "height": {
+            "title": "Height",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "image",
+          "width",
+          "height"
+        ],
+        "title": "QuipImageOut",
+        "type": "object"
+      },
       "QuipOut": {
         "properties": {
           "ulid": {
@@ -18902,6 +18955,13 @@
           "author": {
             "$ref": "#/components/schemas/AuthorOut"
           },
+          "images": {
+            "items": {
+              "$ref": "#/components/schemas/QuipImageOut"
+            },
+            "title": "Images",
+            "type": "array"
+          },
           "channel": {
             "anyOf": [
               {
@@ -18921,6 +18981,7 @@
           "created_at",
           "updated_at",
           "author",
+          "images",
           "channel"
         ],
         "title": "QuipOut",
@@ -18938,7 +18999,6 @@
           },
           "text": {
             "maxLength": 300,
-            "minLength": 1,
             "title": "Text",
             "type": "string"
           }
