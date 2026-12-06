@@ -13,9 +13,9 @@ import Link from 'components/parts/Link'
 import Tabs from 'components/parts/Tabs'
 import PlanHint from 'components/widgets/PlanHint'
 import AnalyticsAi from '../Ai'
-import style from '../Analytics.module.scss'
 import AnalyticsNote from '../Note'
 import AnalyticsSection from '../Section'
+import style from '../Analytics.module.scss'
 
 const COMPARE_DAYS = [1, 7, 28]
 

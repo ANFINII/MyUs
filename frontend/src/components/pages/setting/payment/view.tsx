@@ -20,8 +20,8 @@ import Button from 'components/parts/Button'
 import SelectBox from 'components/parts/Input/SelectBox'
 import Link from 'components/parts/Link'
 import CurrentBanner from './CurrentBanner'
-import style from './Payment.module.scss'
 import PlanCard from './PlanCard'
+import style from './Payment.module.scss'
 
 const SALES_START_YEAR = 2026
 

@@ -20,9 +20,9 @@ import { Column } from 'components/parts/DataTable'
 import IconArrow from 'components/parts/Icon/Arrow'
 import Link from 'components/parts/Link'
 import SelectionBar from 'components/widgets/SelectionBar'
-import style from '../Media.module.scss'
 import ManageHeader from '../_container/Header'
 import ManageTable from '../_container/Table'
+import style from '../Media.module.scss'
 
 interface Props {
   channels: ChannelOut[]

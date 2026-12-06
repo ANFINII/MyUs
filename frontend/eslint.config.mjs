@@ -99,6 +99,7 @@ export default [
             { pattern: 'components/parts/**', group: 'sibling', position: 'before' },
             { pattern: 'components/widgets/**', group: 'sibling', position: 'before' },
             { pattern: 'components/pages/**', group: 'sibling', position: 'before' },
+            { pattern: '*.module.scss', patternOptions: { matchBase: true }, group: 'parent', position: 'after' },
           ],
         },
       ],

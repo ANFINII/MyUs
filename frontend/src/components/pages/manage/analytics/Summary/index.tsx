@@ -8,10 +8,10 @@ import ButtonExpand from 'components/parts/Button/Expand'
 import Chart from 'components/parts/Chart'
 import IconCaret from 'components/parts/Icon/Caret'
 import Tabs from 'components/parts/Tabs'
-import style from '../Analytics.module.scss'
 import AnalyticsLegend, { AnalyticsLegendItem, AnalyticsLegendLine } from '../Legend'
 import AnalyticsNote from '../Note'
 import AnalyticsSection from '../Section'
+import style from '../Analytics.module.scss'
 
 interface Props {
   cards: AnalyticsCard[]

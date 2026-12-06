@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next'
 import cx from 'utils/functions/cx'
 import { useClickOutside } from 'components/hooks/useClickOutside'
 import IconCalendar from 'components/parts/Icon/Calendar'
-import style from './DateSelect.module.scss'
 import { pad, range, fromValue, toValue, toParts, partsDate, dateBounds, clampDate, initialDate, isAllowed, clipArea } from './func'
+import style from './DateSelect.module.scss'
 
 export const PAST_YEARS = 120
 export const FUTURE_YEARS = 5

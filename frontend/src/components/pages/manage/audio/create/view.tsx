@@ -25,8 +25,8 @@ import ToggleCard from 'components/parts/Input/ToggleCard'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import LimitedToggle from 'components/widgets/LimitedToggle'
-import style from '../../Form.module.scss'
 import LyricEditor from '../LyricEditor'
+import style from '../../Form.module.scss'
 
 interface Props {
   channels: ChannelOut[]
