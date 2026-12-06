@@ -76,11 +76,11 @@ export const getMessageReplies = ...  // GET apiMessage
 - 関数コンポーネントだけを使う
 - Props は分割代入せず `props` で受け取り、中で展開する
 - `interface Props` は `export default function` の直前に定義する。ほかの型定義や定数はその上に書く
-- コンポーネントは `null` を返さない。何も出さないときは `return <></>`
+- 何も出さないときは `return <></>`
 
 ## コンポーネント設計
 
-- 1ファイルに1コンポーネントを置き、default export にする
+- コンポーネントは default export にする
 - ロジックが複雑になったらカスタムフックに切り出す
 - 1ページを1フォルダにし、`components/pages/` の下に URL と同じ階層で置く
 - `index.tsx` はデータの取得と `view.tsx` の呼び出しだけにする。ルートが読み込む入口になる
