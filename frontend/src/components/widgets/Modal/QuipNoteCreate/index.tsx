@@ -12,6 +12,7 @@ import Textarea from 'components/parts/Input/Textarea'
 import Modal from 'components/parts/Modal'
 import VStack from 'components/parts/Stack/Vertical'
 import style from './QuipNoteCreate.module.scss'
+import quipStyle from '../../Quip/Quip.module.scss'
 
 interface Props {
   open: boolean
@@ -54,7 +55,7 @@ export default function QuipNoteCreateModal(props: Props): React.JSX.Element {
       ]}
     >
       <VStack gap="2">
-        <Textarea label={t('quip.content')} name="content" placeholder={t('quip.note.placeholder')} value={text} height={96} autoFocus onChange={handleText} />
+        <Textarea key={String(open)} label={t('quip.content')} name="content" placeholder={t('quip.note.placeholder')} value={text} className={quipStyle.content} onChange={handleText} />
         <span className={cx(style.count, isOver && style.over)}>
           {text.length} / {QUIP_TEXT_MAX}
         </span>

@@ -14,6 +14,7 @@ import Modal from 'components/parts/Modal'
 import VStack from 'components/parts/Stack/Vertical'
 import ImageListEditor from 'components/widgets/ImageListEditor'
 import style from './QuipCreate.module.scss'
+import quipStyle from '../../Quip/Quip.module.scss'
 
 interface Props {
   open: boolean
@@ -58,7 +59,7 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
       ]}
     >
       <VStack gap="4">
-        <Textarea label={t('quip.content')} name="content" placeholder={t('quip.placeholder')} value={text} height={96} autoFocus onChange={handleText} />
+        <Textarea key={String(open)} label={t('quip.content')} name="content" placeholder={t('quip.placeholder')} value={text} className={quipStyle.content} onChange={handleText} />
         <ImageListEditor label={t('quip.image.label')} addLabel={t('quip.image.add')} hint={t('quip.image.hint', { count: QUIP_IMAGE_MAX })} items={images} max={QUIP_IMAGE_MAX} onChange={setImages} />
         <span className={cx(style.count, isOver && style.over)}>
           {text.length} / {QUIP_TEXT_MAX}
