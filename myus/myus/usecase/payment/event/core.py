@@ -41,6 +41,7 @@ def process_payment_events(limit: int) -> Result[int, FatalError]:
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
+    log.info("worker alive", pending=len(ids))
     objs_ret = repo.bulk_get(ids)
     if objs_ret.is_err:
         return Result.err(objs_ret.err_value)
