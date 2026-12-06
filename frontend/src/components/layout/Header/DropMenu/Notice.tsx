@@ -119,6 +119,11 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
                       {t('noticeMenu.like', { text, nickname })}
                     </div>
                   )}
+                  {typeName === NotificationType.Repost && (
+                    <div className={style.content} title={t('noticeMenu.repost', { text, nickname })}>
+                      {t('noticeMenu.repost', { text, nickname })}
+                    </div>
+                  )}
                   {typeName === NotificationType.Reply && (
                     <div className={style.content} title={t('noticeMenu.reply', { nickname, text })}>
                       {text}

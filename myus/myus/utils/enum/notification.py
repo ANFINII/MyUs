@@ -18,6 +18,7 @@ class NotificationType(str, Enum):
     EXPIRE = "Expire"
     PRICE_UP = "PriceUp"
     PRICE_DOWN = "PriceDown"
+    REPOST = "Repost"
 
 
 class NotificationTypeNo(int, Enum):
@@ -37,6 +38,7 @@ class NotificationTypeNo(int, Enum):
     EXPIRE = 14
     PRICE_UP = 15
     PRICE_DOWN = 16
+    REPOST = 17
 
 
 class NotificationObjectType(str, Enum):

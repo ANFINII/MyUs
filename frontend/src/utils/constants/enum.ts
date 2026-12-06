@@ -313,6 +313,7 @@ export enum NotificationType {
   Expire = 'Expire',
   PriceUp = 'PriceUp',
   PriceDown = 'PriceDown',
+  Repost = 'Repost',
 }
 
 export enum NotificationObjectType {

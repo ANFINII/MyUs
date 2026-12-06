@@ -328,6 +328,15 @@ def repost_quip(user_id: int, quip_ulid: str) -> Result[QuipRepostDTO, WriteErro
     if count_ret.is_err:
         return Result.err(count_ret.err_value)
 
+    if is_repost:
+        create_ret = create_notification_data(user_id, obj.author_id, NotificationTypeNo.REPOST, obj.id, NotificationObjectType.QUIP)
+        if create_ret.is_err:
+            return Result.err(create_ret.err_value)
+    else:
+        delete_ret = delete_notification_data(NotificationObjectType.QUIP, [obj.id], NotificationTypeNo.REPOST, user_id)
+        if delete_ret.is_err:
+            return Result.err(delete_ret.err_value)
+
     repost_count = count_ret.ok_value
     return Result.ok(QuipRepostDTO(repost_count=repost_count, is_repost=is_repost))
 

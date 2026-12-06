@@ -430,6 +430,7 @@
     "post": "{{nickname}} posted {{title}}",
     "follow": "{{nickname}} followed you",
     "like": "{{nickname}} liked {{text}}",
+    "repost": "{{nickname}} reposted {{text}}",
     "reply": "{{nickname}} replied: {{text}}",
     "mention": "{{nickname}} mentioned you: {{text}}",
     "views": "{{title}} reached {{count}} views",
@@ -918,7 +919,7 @@
         "isFollow": "When someone follows you",
         "isReply": "When someone replies to your comment or chat message",
         "isMention": "When someone mentions you in a chat message",
-        "isLike": "When someone likes your comment",
+        "isLike": "When someone likes or reposts your comment or quip",
         "isViews": "When the views of your media reach a round number",
         "isRelation": "When your work is linked to a parent work"
       }
