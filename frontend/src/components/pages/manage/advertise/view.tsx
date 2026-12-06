@@ -88,7 +88,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
       key: 'thumbnail',
       header: t('manage.table.image'),
       className: style.thumbnail,
-      cell: (a) => a.image && <ExImage src={a.image} width="96" height="54" />,
+      cell: (a) => <ExImage src={a.image} width="96" height="54" />,
     },
     {
       key: 'title',

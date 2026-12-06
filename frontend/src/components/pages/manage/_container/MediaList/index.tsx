@@ -98,7 +98,7 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
       key: 'thumbnail',
       header: t('manage.table.thumbnail'),
       className: style.thumbnail,
-      cell: (m) => m.image && <ExImage src={m.image} width="96" height="54" />,
+      cell: (m) => <ExImage src={m.image} width="96" height="54" />,
     },
     title: {
       key: 'title',

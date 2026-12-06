@@ -26,7 +26,7 @@ export default function AnalyticsSale(props: Props): React.JSX.Element {
   const rows = sales.map((sale, i) => ({ ...sale, rank: i + 1 }))
   const columns: Column<AnalyticsSaleOut & { rank: number }>[] = [
     { key: 'rank', header: t('manage.analytics.rank'), className: style.rank, cell: (s) => s.rank },
-    { key: 'thumbnail', header: t('manage.table.thumbnail'), className: style.thumbnail, cell: (s) => s.image && <ExImage src={s.image} width="96" height="54" /> },
+    { key: 'thumbnail', header: t('manage.table.thumbnail'), className: style.thumbnail, cell: (s) => <ExImage src={s.image} width="96" height="54" /> },
     {
       key: 'title',
       header: t('manage.table.title'),
