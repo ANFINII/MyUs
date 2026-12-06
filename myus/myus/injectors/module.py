@@ -30,6 +30,7 @@ from myus.adapter.outbound.db.payment.event.repository import PaymentEventReposi
 from myus.adapter.outbound.db.payment.ledger.repository import LedgerEntryRepository
 from myus.adapter.outbound.db.payment.payout.repository import PayoutRepository
 from myus.adapter.outbound.db.payment.price_notice.repository import PriceNoticeRepository
+from myus.adapter.outbound.db.quip.repository import QuipRepository
 from myus.adapter.outbound.db.payment.purchase.repository import PurchaseRepository
 from myus.adapter.outbound.db.payment.seller.repository import PaymentSellerRepository
 from myus.adapter.outbound.db.payment.subscription.repository import SubscriptionRepository
@@ -91,6 +92,7 @@ from myus.domain.payment.subscription.interface import SubscriptionInterface
 from myus.domain.payment.transaction.interface import TransactionInterface
 from myus.domain.product.interface import ProductInterface
 from myus.domain.playlist.interface import PlaylistInterface
+from myus.domain.quip.interface import QuipInterface
 from myus.domain.relation.interface import RelationInterface
 from myus.domain.search_tag.interface import SearchTagInterface
 from myus.domain.series.interface import SeriesInterface
@@ -175,6 +177,12 @@ class MessagePollVoteModule(Module):
     @provider
     def provide_message_poll_vote_repository(self) -> MessagePollVoteInterface:
         return MessagePollVoteRepository()
+
+
+class QuipModule(Module):
+    @provider
+    def provide_quip_repository(self) -> QuipInterface:
+        return QuipRepository()
 
 
 class NgWordModule(Module):

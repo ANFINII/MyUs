@@ -1,0 +1,30 @@
+from datetime import datetime
+from pydantic import BaseModel, Field
+from myus.domain.quip.validation import QUIP_TEXT_MAX
+from ..common.schema import Limit, Offset
+from ..user.schema import AuthorOut
+
+
+class QuipCreateIn(BaseModel):
+    parent_ulid: str
+    text: str = Field(min_length=1, max_length=QUIP_TEXT_MAX)
+
+
+class QuipListIn(BaseModel):
+    author: str = ""
+    parent: str = ""
+    limit: Limit = 20
+    offset: Offset = 0
+
+
+class QuipTimelineIn(BaseModel):
+    limit: Limit = 20
+    offset: Offset = 0
+
+
+class QuipOut(BaseModel):
+    ulid: str
+    text: str
+    created_at: datetime
+    updated_at: datetime
+    author: AuthorOut

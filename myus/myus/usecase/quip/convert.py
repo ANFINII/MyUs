@@ -1,0 +1,86 @@
+from dataclasses import replace
+from django.utils import timezone
+from myus.domain.quip.data import QuipData
+from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption
+from myus.injectors.container import injector
+from myus.utils.common.logger import log
+from myus.utils.common.result import FatalError, Result
+from .dto import QuipDTO
+from ..user.convert import get_author_map_data
+
+
+@Result.shield_exception()
+def get_quip_data(quip_ulid: str) -> Result[QuipData | None, FatalError]:
+    repo = injector.get(QuipInterface)
+    ids_ret = repo.get_ids(FilterOption(ulid=quip_ulid), SortOption(), PageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    if len(ids) == 0:
+        log.info("not found", quip_ulid=quip_ulid)
+        return Result.ok(None)
+
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(objs[0])
+
+
+@Result.shield_exception()
+def get_quips_data(ids: list[int]) -> Result[list[QuipDTO], FatalError]:
+    repo = injector.get(QuipInterface)
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    author_map_ret = get_author_map_data(list({o.author_id for o in objs}))
+    if author_map_ret.is_err:
+        return Result.err(author_map_ret.err_value)
+
+    author_map = author_map_ret.ok_value
+    data = [
+        QuipDTO(
+            ulid=o.ulid,
+            text=o.text,
+            created_at=o.created_at,
+            updated_at=o.updated_at,
+            author=author_map[o.author_id],
+        ) for o in objs
+    ]
+    return Result.ok(data)
+
+
+@Result.shield_exception()
+def save_quip_data(data: QuipData) -> Result[int, FatalError]:
+    repo = injector.get(QuipInterface)
+    ids_ret = repo.bulk_save([data])
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    return Result.ok(ids[0])
+
+
+@Result.shield_exception()
+def delete_quip_data(data: QuipData) -> Result[None, FatalError]:
+    repo = injector.get(QuipInterface)
+    reply_ids_ret = repo.get_ids(FilterOption(parent_id=data.id), SortOption(), PageOption())
+    if reply_ids_ret.is_err:
+        return Result.err(reply_ids_ret.err_value)
+
+    reply_ids = reply_ids_ret.ok_value
+    replies_ret = repo.bulk_get(reply_ids)
+    if replies_ret.is_err:
+        return Result.err(replies_ret.err_value)
+
+    replies = replies_ret.ok_value
+    deleted_at = timezone.now()
+    save_ret = repo.bulk_save([replace(o, deleted_at=deleted_at) for o in [data, *replies]])
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    return Result.ok(None)

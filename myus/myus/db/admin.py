@@ -7,7 +7,7 @@ from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.db.models import Count, QuerySet
 from django.http import HttpRequest
-from .models import Notification, AccessLog, Comment, Message, Follow, Advertise, ComicPage, User, UserProfile, UserMypage, UserCustom, UserNotification, SearchTag, Hashtag, Category, NgWord, Video, Audio, Blog, Comic, Picture, Chat
+from .models import Notification, AccessLog, Comment, Message, Quip, Follow, Advertise, ComicPage, User, UserProfile, UserMypage, UserCustom, UserNotification, SearchTag, Hashtag, Category, NgWord, Video, Audio, Blog, Comic, Picture, Chat
 
 
 ADMIN_LOGIN_FAILURE_LIMIT = 5
@@ -383,6 +383,24 @@ class MessageAdmin(ImportExportModelAdmin):
     # 詳細画面
     fieldsets = [
         ("編集項目", {"fields": ("author", "chat", "parent", "content")}),
+        ("確認項目", {"fields": ("reply_count", "created_at", "updated_at")})
+    ]
+
+    def get_queryset(self, request: HttpRequest) -> Any:
+        return super().get_queryset(request).annotate(reply_count=Count("reply"))
+
+
+@admin.register(Quip)
+class QuipAdmin(ImportExportModelAdmin):
+    list_display = ("id", "author", "parent", "text", "reply_count", "created_at", "updated_at")
+    list_select_related = ("author", "parent")
+    search_fields = ("text", "author__nickname", "created_at", "updated_at")
+    ordering = ("created_at",)
+    readonly_fields = ("reply_count", "created_at", "updated_at")
+
+    # 詳細画面
+    fieldsets = [
+        ("編集項目", {"fields": ("author", "parent", "text")}),
         ("確認項目", {"fields": ("reply_count", "created_at", "updated_at")})
     ]
 
