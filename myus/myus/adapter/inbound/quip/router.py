@@ -79,7 +79,7 @@ class QuipAPI:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        objs_ret = list_quip(user_id, input.author, input.parent, input.limit, input.offset)
+        objs_ret = list_quip(user_id, input.author, input.channel, input.parent, input.limit, input.offset)
         if objs_ret.is_err:
             message = objs_ret.err_value.message
             match objs_ret.err_value:
