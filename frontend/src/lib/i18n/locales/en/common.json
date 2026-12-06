@@ -1146,6 +1146,7 @@
     },
     "back": "Back to quips",
     "note": {
+      "edit": "Edit update",
       "label": "Update",
       "add": "Add an update",
       "title": "Add an update",
@@ -1239,6 +1240,10 @@
     "quipDelete": {
       "title": "Delete quip",
       "confirm": "Delete this quip? Its replies will be deleted too"
+    },
+    "quipNoteDelete": {
+      "title": "Delete update",
+      "confirm": "Delete this update?"
     },
     "messageDelete": {
       "title": "Delete message",

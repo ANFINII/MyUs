@@ -14,7 +14,6 @@ import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import ActionButton from 'components/parts/Action/Button'
 import AvatarLink from 'components/parts/Avatar/Link'
-import ButtonClose from 'components/parts/Button/Close'
 import CountLike from 'components/parts/Count/Like'
 import CountReply from 'components/parts/Count/Reply'
 import CountRepost from 'components/parts/Count/Repost'
@@ -28,7 +27,7 @@ import VStack from 'components/parts/Stack/Vertical'
 import MediaLink from 'components/widgets/Media/Link'
 import DeleteModal from 'components/widgets/Modal/Delete'
 import QuipEditModal from 'components/widgets/Modal/QuipEdit'
-import QuipNoteCreateModal from 'components/widgets/Modal/QuipNoteCreate'
+import QuipNoteModal from 'components/widgets/Modal/QuipNote'
 import style from './QuipItem.module.scss'
 
 interface Props {
@@ -53,6 +52,9 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const [isEditModal, setIsEditModal] = useState<boolean>(false)
   const [isDeleteModal, setIsDeleteModal] = useState<boolean>(false)
   const [isNoteModal, setIsNoteModal] = useState<boolean>(false)
+  const [menuNoteUlid, setMenuNoteUlid] = useState<string>('')
+  const [editNote, setEditNote] = useState<QuipNoteOut>()
+  const [deleteNote, setDeleteNote] = useState<QuipNoteOut>()
   const [isLike, setIsLike] = useState<boolean>(quip.isLike)
   const [isRepost, setIsRepost] = useState<boolean>(quip.isRepost)
   const [likeCount, setLikeCount] = useState<number>(quip.likeCount)
@@ -98,10 +100,25 @@ export default function QuipItem(props: Props): React.JSX.Element {
     setIsNoteModal(false)
   }
 
-  const handleNoteDelete = (noteUlid: string) => async () => {
-    const ret = await deleteQuipNote(ulid, noteUlid)
+  const handleNoteMenu = (noteUlid: string) => () => setMenuNoteUlid(menuNoteUlid === noteUlid ? '' : noteUlid)
+  const handleNoteEdit = (note: QuipNoteOut) => () => setEditNote(note)
+  const handleNoteEditClose = () => setEditNote(undefined)
+  const handleNoteDeleteModal = (note: QuipNoteOut) => () => setDeleteNote(note)
+  const handleNoteDeleteClose = () => setDeleteNote(undefined)
+
+  const handleNoteUpdate = (items: QuipNoteOut[]) => {
+    setNotes(items)
+    setEditNote(undefined)
+  }
+
+  const handleNoteDelete = async () => {
+    if (!deleteNote) return
+    handleLoading(true)
+    const ret = await deleteQuipNote(ulid, deleteNote.ulid)
+    handleLoading(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Delete), true)
-    setNotes(notes.filter((n) => n.ulid !== noteUlid))
+    setNotes(notes.filter((n) => n.ulid !== deleteNote.ulid))
+    setDeleteNote(undefined)
   }
 
   const handleDelete = async () => {
@@ -117,6 +134,11 @@ export default function QuipItem(props: Props): React.JSX.Element {
     { icon: <IconEdit size="16" />, label: t('action.edit'), onClick: handleEditModal },
     { icon: <IconPlus size="16" />, label: t('quip.note.add'), onClick: handleNoteModal },
     { icon: <IconTrash size="16" />, label: t('action.delete'), onClick: handleDeleteModal, danger: true },
+  ]
+
+  const noteActionItems = (note: QuipNoteOut) => [
+    { icon: <IconEdit size="16" />, label: t('action.edit'), onClick: handleNoteEdit(note) },
+    { icon: <IconTrash size="16" />, label: t('action.delete'), onClick: handleNoteDeleteModal(note), danger: true },
   ]
 
   return (
@@ -169,14 +191,16 @@ export default function QuipItem(props: Props): React.JSX.Element {
               <span className={style.name}>{author.nickname}</span>
               <span>{t('quip.note.label')}</span>
               <time title={formatDatetime(note.createdAt)}>{formatTimeAgo(note.createdAt)}</time>
-              {isAuthor && <ButtonClose title={t('action.delete')} size="s" className={style.note_close} onClick={handleNoteDelete(note.ulid)} />}
             </div>
             <p className={style.text}>{note.text}</p>
           </VStack>
+          <ActionButton open={menuNoteUlid === note.ulid} onMenu={handleNoteMenu(note.ulid)} size="s" isRound disabled={!isAuthor} actionItems={noteActionItems(note)} />
         </div>
       ))}
       <QuipEditModal open={isEditModal} ulid={ulid} text={text} hasImage={images.length > 0} onClose={handleEditModal} onUpdate={handleUpdate} />
-      <QuipNoteCreateModal open={isNoteModal} ulid={ulid} onClose={handleNoteModal} onCreate={handleNoteCreate} />
+      <QuipNoteModal open={isNoteModal} ulid={ulid} onClose={handleNoteModal} onSave={handleNoteCreate} />
+      {editNote && <QuipNoteModal key={editNote.ulid} open ulid={ulid} note={editNote} onClose={handleNoteEditClose} onSave={handleNoteUpdate} />}
+      {deleteNote && <DeleteModal open title={t('modal.quipNoteDelete.title')} content={t('modal.quipNoteDelete.confirm')} item={{ author, createdAt: deleteNote.createdAt, text: deleteNote.text }} loading={loading} onClose={handleNoteDeleteClose} onAction={handleNoteDelete} />}
       <DeleteModal open={isDeleteModal} title={t('modal.quipDelete.title')} content={t('modal.quipDelete.confirm')} item={{ author, createdAt, text }} loading={loading} onClose={handleDeleteModal} onAction={handleDelete} />
     </article>
   )
