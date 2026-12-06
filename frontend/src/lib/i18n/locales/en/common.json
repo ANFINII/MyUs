@@ -2089,6 +2089,8 @@
       "series": "Series",
       "seriesEmpty": "No series",
       "playlist": "Playlists",
+      "quip": "Quip",
+      "quipEmpty": "No quips yet",
       "playlistEmpty": "No public playlists",
       "advertise": "Ads",
       "adEmpty": "No ads",

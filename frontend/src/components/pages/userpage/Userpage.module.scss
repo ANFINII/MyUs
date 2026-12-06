@@ -269,3 +269,16 @@
     }
   }
 }
+
+.quips {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(600px, 100%);
+  margin: 16px auto;
+}
+
+.quip_more {
+  display: flex;
+  justify-content: center;
+}

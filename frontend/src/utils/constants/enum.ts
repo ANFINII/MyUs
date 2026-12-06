@@ -274,6 +274,7 @@ export enum QuipTab {
 export enum UserpageTab {
   Info = 'info',
   Posts = 'posts',
+  Quip = 'quip',
   Series = 'series',
   Playlist = 'playlist',
   Advertise = 'advertise',

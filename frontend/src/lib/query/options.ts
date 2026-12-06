@@ -71,6 +71,8 @@ export const relationChildrenQuery = (mediaType: string, ulid: string) =>
 export const userpageQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.userpage(ulid), queryFn: () => toQuery(getUserpage(ulid)), refetchOnMount: false })
 export const userpageMediaQuery = (ulid: string, channelUlid: string, params: SearchIn) =>
   queryOptions({ queryKey: queryKeys.userpageMedia(ulid, channelUlid, params), queryFn: () => toQuery(getUserpageMedia(ulid, channelUlid, params)), refetchOnMount: false })
+export const userpageQuipsQuery = (ulid: string) =>
+  queryOptions({ queryKey: queryKeys.userpageQuips(ulid), queryFn: () => toQuery(getQuips({ author: ulid, ...quipParams })), refetchOnMount: false })
 export const userpageSeriesListQuery = (ulid: string, channelUlid: string) =>
   queryOptions({ queryKey: queryKeys.userpageSeriesList(ulid, channelUlid), queryFn: () => toQuery(getSeriesList(channelUlid)), refetchOnMount: false })
 export const userpagePlaylistsQuery = (ulid: string) =>

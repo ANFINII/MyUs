@@ -1,27 +1,34 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { errorMessage } from 'lib/error'
 import { Search } from 'types/internal/search'
+import { getQuips } from 'api/internal/quip'
 import { AdvertiseOut } from 'api/schema/advertise'
 import { ChannelOut } from 'api/schema/channel'
 import { SubscribeOut } from 'api/schema/channel/subscribe'
 import { PlaylistOut } from 'api/schema/media/collection/playlist'
 import { SeriesOut } from 'api/schema/media/collection/series'
+import { QuipOut } from 'api/schema/quip'
 import { FollowOut } from 'api/schema/user/follow'
 import { UserpageMediaOut, UserpageOut } from 'api/schema/user/userpage'
-import { MediaType, UserpageTab } from 'utils/constants/enum'
-import { mediaCount } from 'utils/functions/common'
+import { FetchError, MediaType, UserpageTab } from 'utils/constants/enum'
+import { mediaCount, QUIP_PAGE_SIZE } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { toDate } from 'utils/functions/datetime'
+import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useSearch } from 'components/hooks/useSearch'
+import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
+import Button from 'components/parts/Button'
 import ExImage from 'components/parts/ExImage'
 import IconAdvertise from 'components/parts/Icon/Advertise'
 import IconGrid from 'components/parts/Icon/Grid'
 import IconInfo from 'components/parts/Icon/Info'
 import IconList from 'components/parts/Icon/List'
 import IconPlaylist from 'components/parts/Icon/Playlist'
+import IconQuip from 'components/parts/Icon/Quip'
 import VStack from 'components/parts/Stack/Vertical'
 import Tabs from 'components/parts/Tabs'
 import FollowButton from 'components/widgets/Button/Follow'
@@ -34,6 +41,7 @@ import PlaylistCard from 'components/widgets/Card/Playlist'
 import SeriesCard from 'components/widgets/Card/Series'
 import MediaDescription from 'components/widgets/Media/Description'
 import MembershipButton from 'components/widgets/MembershipButton'
+import QuipItem from 'components/widgets/Quip/Item'
 import Empty from 'components/widgets/Status/Empty'
 import style from './Userpage.module.scss'
 
@@ -42,19 +50,25 @@ interface Props {
   ulid: string
   channelUlid: string
   media: UserpageMediaOut
+  quips: QuipOut[]
   series: SeriesOut[]
   playlists: PlaylistOut[]
   advertises: AdvertiseOut[]
 }
 
 export default function Userpage(props: Props): React.JSX.Element {
-  const { userpage, ulid, channelUlid, media, series, playlists, advertises } = props
+  const { userpage, ulid, channelUlid, media, quips, series, playlists, advertises } = props
   const { avatar, banner, email, nickname, bio, joinedAt, channels } = userpage
 
   const router = useRouter()
   const { t, i18n } = useTranslation()
   const { user } = useUser()
+  const { handleToast } = useToast()
+  const { loading, handleLoading } = useLoading()
   const search = useSearch(mediaCount(media))
+  const [isQuipEnd, setIsQuipEnd] = useState<boolean>(false)
+  const [deletedQuipUlids, setDeletedQuipUlids] = useState<string[]>([])
+  const [moreQuips, setMoreQuips] = useState<QuipOut[]>([])
   const [isBioView, setIsBioView] = useState<boolean>(false)
   const [isDescriptionView, setIsDescriptionView] = useState<boolean>(false)
   const [isFollow, setIsFollow] = useState<boolean>(userpage.isFollow)
@@ -74,6 +88,7 @@ export default function Userpage(props: Props): React.JSX.Element {
   const tabItems = [
     { key: UserpageTab.Info, label: t('media.userpage.info'), icon: <IconInfo size="18" type="line" /> },
     { key: UserpageTab.Posts, label: t('media.posts'), icon: <IconGrid size="18" /> },
+    { key: UserpageTab.Quip, label: t('media.userpage.quip'), icon: <IconQuip size="18" /> },
     { key: UserpageTab.Series, label: t('media.userpage.series'), icon: <IconList size="18" /> },
     { key: UserpageTab.Playlist, label: t('media.userpage.playlist'), icon: <IconPlaylist size="18" /> },
     { key: UserpageTab.Advertise, label: t('media.userpage.advertise'), icon: <IconAdvertise size="18" /> },
@@ -82,6 +97,7 @@ export default function Userpage(props: Props): React.JSX.Element {
   const tabSearch: Record<UserpageTab, Search | undefined> = {
     [UserpageTab.Info]: undefined,
     [UserpageTab.Posts]: search,
+    [UserpageTab.Quip]: undefined,
     [UserpageTab.Series]: undefined,
     [UserpageTab.Playlist]: undefined,
     [UserpageTab.Advertise]: { ...search, count: advertises.length },
@@ -104,6 +120,21 @@ export default function Userpage(props: Props): React.JSX.Element {
 
   const handleTab = (key: UserpageTab) => {
     router.replace({ pathname: `/userpage/${ulid}`, query: { search: router.query.search, channel: router.query.channel, tab: key } })
+  }
+
+  const quipItems = [...quips, ...moreQuips].filter((q) => !deletedQuipUlids.includes(q.ulid))
+  const isQuipMore = !isQuipEnd && quips.length >= QUIP_PAGE_SIZE
+
+  const handleQuipDelete = (quipUlid: string) => setDeletedQuipUlids([...deletedQuipUlids, quipUlid])
+
+  const handleQuipMore = async () => {
+    handleLoading(true)
+    const ret = await getQuips({ author: ulid, limit: QUIP_PAGE_SIZE, offset: quips.length + moreQuips.length })
+    handleLoading(false)
+    if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Get), true)
+    const items = ret.value.filter((item) => !quipItems.some((q) => q.ulid === item.ulid))
+    setMoreQuips([...moreQuips, ...items])
+    setIsQuipEnd(ret.value.length < QUIP_PAGE_SIZE)
   }
 
   const handleChannel = (value: string) => {
@@ -211,6 +242,22 @@ export default function Userpage(props: Props): React.JSX.Element {
         )}
 
         {selectedTab === UserpageTab.Posts && <MediaIndexList media={media} />}
+
+        {selectedTab === UserpageTab.Quip &&
+          (quipItems.length === 0 ? (
+            <Empty content={t('media.userpage.quipEmpty')} />
+          ) : (
+            <div className={style.quips}>
+              {quipItems.map((quip) => (
+                <QuipItem key={quip.ulid} quip={quip} onDelete={handleQuipDelete} />
+              ))}
+              {isQuipMore && (
+                <div className={style.quip_more}>
+                  <Button color="white" size="s" name={t('quip.more')} loading={loading} onClick={handleQuipMore} />
+                </div>
+              )}
+            </div>
+          ))}
 
         {selectedTab === UserpageTab.Series &&
           (seriesGroups.length === 0 ? (
