@@ -71,7 +71,7 @@ flowchart LR
 
 | 対象 | 内容 |
 |---|---|
-| バックエンド | mypy（strict）・ruff・`manage.py check`・pytest（`.github/workflows/backend.yml`） |
+| バックエンド | mypy（strict）・ruff・`manage.py check --tag myus_db`・pytest（`.github/workflows/backend.yml`） |
 | フロントエンド | ESLint・tsc・Vitest・ビルド・main では S3 へのデプロイ（`.github/workflows/frontend.yml`） |
 | ワークフロー | actionlint・zizmor でワークフロー自体を検査する。`.github/workflows/github-actions.yml` |
 

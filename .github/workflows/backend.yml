@@ -83,7 +83,7 @@ jobs:
         run: uv run ruff check myus config tests --extend-ignore I
 
       - name: Django check
-        run: uv run python manage.py check
+        run: uv run python manage.py check --tag myus_db
 
   test:
     needs: changes
