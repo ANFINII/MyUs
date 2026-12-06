@@ -43,7 +43,7 @@ export default function AnalyticsWeekday(props: Props): React.JSX.Element {
 
   return (
     <AnalyticsSection title={title} head={<AnalyticsNote>{t('manage.analytics.weekdayBest', { day: labels[best] })}</AnalyticsNote>}>
-      <BarChart label={title} type="bar" labels={labels} series={[{ label: title, values: averages }]} activeIndex={best} formatValue={formatCount} />
+      <BarChart label={title} type="bar" labels={labels} series={[{ label: title, values: averages }]} activeIndex={best} isValue formatValue={formatCount} />
     </AnalyticsSection>
   )
 }
