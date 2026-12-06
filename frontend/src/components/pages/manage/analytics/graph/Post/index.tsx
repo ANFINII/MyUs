@@ -4,8 +4,7 @@ import { AnalyticsMetric } from 'utils/constants/enum'
 import { toDate } from 'utils/functions/datetime'
 import { useAnalytics } from 'components/hooks/useAnalytics'
 import Chart from 'components/parts/Chart'
-import style from '../../Analytics.module.scss'
-import graph from '../Graph.module.scss'
+import style from '../Graph.module.scss'
 
 const COMPARE_DAYS = 3
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -57,15 +56,15 @@ export default function AnalyticsPost(props: Props): React.JSX.Element {
       />
       <p className={style.note}>{t('manage.analytics.postNote')}</p>
 
-      <div className={graph.post_head}>
-        <h3 className={graph.post_title}>{t('manage.analytics.postEffect')}</h3>
+      <div className={style.post_head}>
+        <h3 className={style.post_title}>{t('manage.analytics.postEffect')}</h3>
         <div className={style.legend}>
           <span className={style.legend_item}>
-            <span className={graph.dot} />
+            <span className={style.dot} />
             {t('manage.analytics.postBefore', { count: COMPARE_DAYS })}
           </span>
           <span className={style.legend_item}>
-            <span className={graph.dot_active} />
+            <span className={style.dot_active} />
             {t('manage.analytics.postAfter', { count: COMPARE_DAYS })}
           </span>
         </div>
@@ -73,14 +72,14 @@ export default function AnalyticsPost(props: Props): React.JSX.Element {
       {items
         .filter((item) => item.isEnough)
         .map((item) => (
-          <div key={`${item.post.mediaType}-${item.post.ulid}`} className={graph.post}>
-            <span className={graph.post_name}>{item.post.title}</span>
-            <div className={graph.post_track}>
-              <span className={graph.post_line} style={{ left: `${(Math.min(item.before, item.after) / max) * 100}%`, width: `${(Math.abs(item.after - item.before) / max) * 100}%` }} />
-              <span className={graph.dot} style={{ left: `${(item.before / max) * 100}%` }} />
-              <span className={graph.dot_active} style={{ left: `${(item.after / max) * 100}%` }} />
+          <div key={`${item.post.mediaType}-${item.post.ulid}`} className={style.post}>
+            <span className={style.post_name}>{item.post.title}</span>
+            <div className={style.post_track}>
+              <span className={style.post_line} style={{ left: `${(Math.min(item.before, item.after) / max) * 100}%`, width: `${(Math.abs(item.after - item.before) / max) * 100}%` }} />
+              <span className={style.dot} style={{ left: `${(item.before / max) * 100}%` }} />
+              <span className={style.dot_active} style={{ left: `${(item.after / max) * 100}%` }} />
             </div>
-            <span className={graph.post_rate}>{item.before > 0 ? `${item.after >= item.before ? '+' : ''}${Math.round(((item.after - item.before) / item.before) * 100)}%` : '—'}</span>
+            <span className={style.post_rate}>{item.before > 0 ? `${item.after >= item.before ? '+' : ''}${Math.round(((item.after - item.before) / item.before) * 100)}%` : '—'}</span>
           </div>
         ))}
     </section>

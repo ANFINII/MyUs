@@ -2,8 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { AnalyticsViewerLayerOut } from 'api/schema/analytics'
 import cx from 'utils/functions/cx'
 import { useAnalytics } from 'components/hooks/useAnalytics'
-import style from '../../Analytics.module.scss'
-import graph from '../Graph.module.scss'
+import style from '../Graph.module.scss'
 
 const LAYERS = ['once', 'occasional', 'frequent'] as const
 
@@ -31,24 +30,24 @@ export default function AnalyticsLayer(props: Props): React.JSX.Element {
         <div className={style.legend}>
           {LAYERS.map((key) => (
             <span key={key} className={style.legend_item}>
-              <span className={cx(graph.layer_swatch, graph[`layer_${key}`])} />
+              <span className={cx(style.layer_swatch, style[`layer_${key}`])} />
               {t(`manage.analytics.layerType.${key}`)}
             </span>
           ))}
         </div>
       </div>
-      <div className={graph.layer}>
+      <div className={style.layer}>
         {rows.map((row) => {
           const total = row.value.once + row.value.occasional + row.value.frequent
           return (
-            <div key={row.label} className={graph.layer_row}>
+            <div key={row.label} className={style.layer_row}>
               <span>{row.label}</span>
-              <div className={graph.layer_bar} role="img" aria-label={`${title} ${row.label}`}>
+              <div className={style.layer_bar} role="img" aria-label={`${title} ${row.label}`}>
                 {total > 0 &&
                   LAYERS.filter((key) => row.value[key] > 0).map((key) => (
                     <span
                       key={key}
-                      className={cx(graph.layer_segment, graph[`layer_${key}`])}
+                      className={cx(style.layer_segment, style[`layer_${key}`])}
                       style={{ width: `${(row.value[key] / total) * 100}%` }}
                       title={`${t(`manage.analytics.layerType.${key}`)} ${formatCount(row.value[key])}`}
                     >
@@ -56,7 +55,7 @@ export default function AnalyticsLayer(props: Props): React.JSX.Element {
                     </span>
                   ))}
               </div>
-              <span className={graph.layer_total}>{formatCount(total)}</span>
+              <span className={style.layer_total}>{formatCount(total)}</span>
             </div>
           )
         })}

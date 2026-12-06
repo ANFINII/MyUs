@@ -4,7 +4,7 @@ import { AnalyticsMetric, AnalyticsPeriod } from 'utils/constants/enum'
 import { sumEvery } from 'utils/functions/common'
 import { useAnalytics } from 'components/hooks/useAnalytics'
 import BarChart from 'components/parts/BarChart'
-import style from '../../Analytics.module.scss'
+import style from '../Graph.module.scss'
 
 interface Props {
   series: AnalyticsSeriesOut[]

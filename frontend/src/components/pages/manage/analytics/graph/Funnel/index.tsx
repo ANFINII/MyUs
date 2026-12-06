@@ -2,8 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { AnalyticsSeriesOut } from 'api/schema/analytics'
 import { AnalyticsMetric } from 'utils/constants/enum'
 import { useAnalytics } from 'components/hooks/useAnalytics'
-import style from '../../Analytics.module.scss'
-import graph from '../Graph.module.scss'
+import style from '../Graph.module.scss'
 
 const MIN_WIDTH = 3
 
@@ -32,16 +31,16 @@ export default function AnalyticsFunnel(props: Props): React.JSX.Element {
       <h2 className={style.section_title}>{title}</h2>
       {first === 0 && <p className={style.note}>{t('manage.analytics.empty')}</p>}
       {first > 0 && (
-        <div className={graph.funnel}>
+        <div className={style.funnel}>
           {steps.map((step, i) => (
-            <div key={step.label} className={graph.funnel_step}>
-              {i > 0 && <span className={graph.funnel_rate}>{t('manage.analytics.funnelRate', { rate: (((step.value / (steps[i - 1]?.value || 1)) * 100).toFixed(1)) })}</span>}
-              <div className={graph.funnel_row}>
+            <div key={step.label} className={style.funnel_step}>
+              {i > 0 && <span className={style.funnel_rate}>{t('manage.analytics.funnelRate', { rate: (((step.value / (steps[i - 1]?.value || 1)) * 100).toFixed(1)) })}</span>}
+              <div className={style.funnel_row}>
                 <span>{step.label}</span>
-                <div className={graph.funnel_track}>
-                  <div className={graph.funnel_bar} style={{ width: `${Math.max((step.value / first) * 100, MIN_WIDTH)}%` }} />
+                <div className={style.funnel_track}>
+                  <div className={style.funnel_bar} style={{ width: `${Math.max((step.value / first) * 100, MIN_WIDTH)}%` }} />
                 </div>
-                <span className={graph.funnel_value}>{formatCount(step.value)}</span>
+                <span className={style.funnel_value}>{formatCount(step.value)}</span>
               </div>
             </div>
           ))}
