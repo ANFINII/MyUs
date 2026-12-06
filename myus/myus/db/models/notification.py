@@ -1,4 +1,4 @@
-from django_ulid.models import ulid
+from myus.utils.functions.common import new_ulid
 from django.contrib import admin
 from django.db import models
 from .interaction import Message, Comment
@@ -22,7 +22,7 @@ notification_type_model = {
 class Notification(models.Model):
     """Notification"""
     id          = models.BigAutoField(primary_key=True)
-    ulid        = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    ulid        = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
     sender      = models.ForeignKey(User, related_name="sender", on_delete=models.CASCADE)
     receiver    = models.ForeignKey(User, related_name="receiver", on_delete=models.CASCADE, null=True)
     object_type = models.CharField(max_length=7)

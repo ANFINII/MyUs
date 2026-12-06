@@ -1,6 +1,6 @@
 from functools import reduce
 from operator import or_
-from django_ulid.models import ulid
+from myus.utils.functions.common import new_ulid
 from django.db import models
 from myus.utils.constants.choice import CURRENCY_CHOICES, PROVIDER_CHOICES, PRODUCT_TYPE_CHOICES, PRODUCT_STATUS_CHOICES, PRICE_TYPE_CHOICES, PRICE_INTERVAL_CHOICES
 from myus.utils.enum.payment import ProductStatus
@@ -14,7 +14,7 @@ PRODUCT_ITEM_OBJECTS = ["channel", "audio", "blog", "comic", "picture", "chat"]
 class Product(models.Model):
     """Product"""
     id     = models.BigAutoField(primary_key=True)
-    ulid   = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    ulid   = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
     owner  = models.ForeignKey(User, on_delete=models.PROTECT, related_name="products", null=True, blank=True)
     type   = models.CharField(max_length=20, choices=PRODUCT_TYPE_CHOICES)
     name   = models.CharField(max_length=50, blank=True)
@@ -55,7 +55,7 @@ class ProductItem(models.Model):
 class Price(models.Model):
     """Price"""
     id         = models.BigAutoField(primary_key=True)
-    ulid       = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    ulid       = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
     product    = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="prices")
     type       = models.CharField(max_length=20, choices=PRICE_TYPE_CHOICES)
     interval   = models.CharField(max_length=10, choices=PRICE_INTERVAL_CHOICES, blank=True)

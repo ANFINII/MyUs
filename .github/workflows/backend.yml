@@ -102,6 +102,12 @@ jobs:
       - name: Django check
         run: uv run python manage.py check
 
+      - name: Migrations
+        run: uv run python manage.py makemigrations --check --dry-run
+
+      - name: Migrate
+        run: uv run python manage.py migrate
+
       - name: pytest
         env:
           MYSQL_USER: root

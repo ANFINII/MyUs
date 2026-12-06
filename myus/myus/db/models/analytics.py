@@ -1,5 +1,5 @@
 from django.db import models
-from django_ulid.models import ulid
+from myus.utils.functions.common import new_ulid
 from myus.utils.constants.choice import AI_PROVIDER_CHOICES, ANALYTICS_AI_TARGET_CHOICES, ANALYTICS_OBJECT_TYPE_CHOICES, ANALYTICS_METRIC_CHOICES, ANALYTICS_SOURCE_CHOICES
 from .channel import Channel
 from .metadata import Category
@@ -76,7 +76,7 @@ class AnalyticsViewer(models.Model):
 class AnalyticsAiHistory(models.Model):
     """AnalyticsAiHistory"""
     id         = models.BigAutoField(primary_key=True)
-    ulid       = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    ulid       = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
     user       = models.ForeignKey(User, on_delete=models.CASCADE)
     target     = models.CharField(max_length=20, choices=ANALYTICS_AI_TARGET_CHOICES)
     media_ulid = models.CharField(max_length=26, blank=True)

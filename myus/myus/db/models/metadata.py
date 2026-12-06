@@ -1,4 +1,4 @@
-from django_ulid.models import ulid
+from myus.utils.functions.common import new_ulid
 from django.db import models
 from myus.utils.constants.choice import MEDIA_TYPE_CHOICES
 
@@ -6,7 +6,7 @@ from myus.utils.constants.choice import MEDIA_TYPE_CHOICES
 class Category(models.Model):
     """Category"""
     id      = models.BigAutoField(primary_key=True)
-    ulid    = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    ulid    = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
     jp_name = models.CharField(max_length=120)
     en_name = models.CharField(max_length=120)
 
@@ -21,7 +21,7 @@ class Category(models.Model):
 class Hashtag(models.Model):
     """Hashtag"""
     id   = models.BigAutoField(primary_key=True)
-    ulid = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    ulid = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
     name = models.CharField(max_length=30, unique=True)
 
     def __str__(self) -> str:

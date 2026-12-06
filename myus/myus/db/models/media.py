@@ -1,4 +1,4 @@
-from django_ulid.models import ulid
+from myus.utils.functions.common import new_ulid
 from django.contrib import admin
 from django.db import models
 from myus.utils.constants.choice import ENCODE_STATUS_CHOICES
@@ -13,7 +13,7 @@ from .metadata import Category
 class Video(MediaModel, models.Model):
     """Video"""
     id            = models.BigAutoField(primary_key=True)
-    ulid          = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    ulid          = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
     channel       = models.ForeignKey(Channel, on_delete=models.CASCADE, related_name="videos")
     category      = models.ForeignKey(Category, on_delete=models.PROTECT)
     title         = models.CharField(max_length=100)
@@ -44,7 +44,7 @@ class Video(MediaModel, models.Model):
 class Audio(MediaModel, models.Model):
     """Audio"""
     id            = models.BigAutoField(primary_key=True)
-    ulid          = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    ulid          = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
     channel       = models.ForeignKey(Channel, on_delete=models.CASCADE, related_name="audios")
     category      = models.ForeignKey(Category, on_delete=models.PROTECT)
     title         = models.CharField(max_length=100)
@@ -90,7 +90,7 @@ class Hires(models.Model):
 class Blog(MediaModel, models.Model):
     """Blog"""
     id           = models.BigAutoField(primary_key=True)
-    ulid         = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    ulid         = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
     channel      = models.ForeignKey(Channel, on_delete=models.CASCADE, related_name="blogs")
     category     = models.ForeignKey(Category, on_delete=models.PROTECT)
     title        = models.CharField(max_length=100)
@@ -119,7 +119,7 @@ class Blog(MediaModel, models.Model):
 class Comic(MediaModel, models.Model):
     """Comic"""
     id           = models.BigAutoField(primary_key=True)
-    ulid         = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    ulid         = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
     channel      = models.ForeignKey(Channel, on_delete=models.CASCADE, related_name="comics")
     category     = models.ForeignKey(Category, on_delete=models.PROTECT)
     title        = models.CharField(max_length=100)
@@ -161,7 +161,7 @@ class ComicPage(models.Model):
 class Picture(MediaModel, models.Model):
     """Picture"""
     id            = models.BigAutoField(primary_key=True)
-    ulid          = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    ulid          = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
     channel       = models.ForeignKey(Channel, on_delete=models.CASCADE, related_name="pictures")
     category      = models.ForeignKey(Category, on_delete=models.PROTECT)
     title         = models.CharField(max_length=100)
@@ -206,7 +206,7 @@ class PictureImage(models.Model):
 class Chat(MediaModel, models.Model):
     """Chat"""
     id           = models.BigAutoField(primary_key=True)
-    ulid         = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    ulid         = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
     channel      = models.ForeignKey(Channel, on_delete=models.CASCADE, related_name="chats")
     category     = models.ForeignKey(Category, on_delete=models.PROTECT)
     title        = models.CharField(max_length=100)

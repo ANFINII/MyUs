@@ -1,4 +1,4 @@
-from django_ulid.models import ulid
+from myus.utils.functions.common import new_ulid
 from django.contrib import admin
 from django.db import models
 from myus.utils.constants.choice import LIKE_OBJECT_TYPE_CHOICES, REACTION_EMOJI_CHOICES
@@ -24,7 +24,7 @@ class Like(models.Model):
 class Comment(models.Model):
     """Comment"""
     id         = models.BigAutoField(primary_key=True)
-    ulid       = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    ulid       = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
     author     = models.ForeignKey(User, on_delete=models.CASCADE)
     parent     = models.ForeignKey("self", on_delete=models.CASCADE, related_name="reply", null=True)
     type_no    = models.IntegerField()
@@ -63,7 +63,7 @@ class MessageManager(models.Manager):
 class Message(models.Model):
     """Message"""
     id         = models.BigAutoField(primary_key=True)
-    ulid       = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    ulid       = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
     author     = models.ForeignKey(User, on_delete=models.CASCADE)
     chat       = models.ForeignKey("Chat", on_delete=models.CASCADE, related_name="message")
     parent     = models.ForeignKey("self", on_delete=models.CASCADE, related_name="reply", null=True)
@@ -123,7 +123,7 @@ class MessagePoll(models.Model):
 class MessagePollOption(models.Model):
     """MessagePollOption"""
     id       = models.BigAutoField(primary_key=True)
-    ulid     = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    ulid     = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
     poll     = models.ForeignKey(MessagePoll, on_delete=models.CASCADE, related_name="option")
     text     = models.CharField(max_length=100)
     sequence = models.PositiveSmallIntegerField()
