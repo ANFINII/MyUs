@@ -1,5 +1,6 @@
 from django.db import transaction
-from django.db.models import F, Prefetch, Q
+from django.db.models import Count, F, IntegerField, OuterRef, Prefetch, Q, Subquery, Value
+from django.db.models.functions import Coalesce
 from django.db.models.query import QuerySet
 from myus.db.models.interaction import Quip, QuipImage, QuipNote
 from myus.domain.quip.data import QuipData, QuipImageData, QuipNoteData
@@ -16,11 +17,16 @@ QUIP_NOTE_FIELDS = ["sequence"]
 QUIP_FIELDS = ["author_id", "channel_id", "parent_id", "text", "edited_at", "deleted_at", "updated_at"]
 
 
+def reply_count_expression() -> Coalesce:
+    replies = Quip.objects.filter(parent_id=OuterRef("pk"), deleted_at__isnull=True).order_by().values("parent_id").annotate(count=Count("id")).values("count")
+    return Coalesce(Subquery(replies, output_field=IntegerField()), Value(0))
+
+
 class QuipRepository(QuipInterface):
     def queryset(self) -> QuerySet[Quip]:
         images_prefetch = Prefetch("images", queryset=QuipImage.objects.order_by("sequence"))
         notes_prefetch = Prefetch("notes", queryset=QuipNote.objects.order_by("sequence"))
-        return Quip.objects.select_related("author", "channel", "parent").prefetch_related(images_prefetch, notes_prefetch).annotate(like_count=like_count_expression(LikeObjectType.QUIP), repost_count=repost_count_expression())
+        return Quip.objects.select_related("author", "channel", "parent").prefetch_related(images_prefetch, notes_prefetch).annotate(like_count=like_count_expression(LikeObjectType.QUIP), repost_count=repost_count_expression(), reply_count=reply_count_expression())
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:

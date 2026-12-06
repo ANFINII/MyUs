@@ -405,4 +405,8 @@ class QuipAdmin(ImportExportModelAdmin):
     ]
 
     def get_queryset(self, request: HttpRequest) -> Any:
-        return super().get_queryset(request).annotate(reply_count=Count("reply"))
+        return super().get_queryset(request).annotate(reply_total=Count("reply"))
+
+    @admin.display(description="reply")
+    def reply_count(self, obj: Quip) -> int:
+        return int(getattr(obj, "reply_total", 0))

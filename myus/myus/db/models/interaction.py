@@ -170,10 +170,6 @@ class Quip(models.Model):
     def __str__(self) -> str:
         return str(self.id)
 
-    @admin.display(description="reply")
-    def reply_count(self) -> int:
-        return self.reply.filter(parent=self).count()
-
     class Meta:
         db_table = "quip"
         verbose_name_plural = "06 Quip"

@@ -19205,6 +19205,17 @@
             "title": "Ulid",
             "type": "string"
           },
+          "parent_ulid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Ulid"
+          },
           "text": {
             "title": "Text",
             "type": "string"
@@ -19215,6 +19226,10 @@
           },
           "repost_count": {
             "title": "Repost Count",
+            "type": "integer"
+          },
+          "reply_count": {
+            "title": "Reply Count",
             "type": "integer"
           },
           "is_like": {
@@ -19299,9 +19314,11 @@
         },
         "required": [
           "ulid",
+          "parent_ulid",
           "text",
           "like_count",
           "repost_count",
+          "reply_count",
           "is_like",
           "is_repost",
           "reposted_at",
