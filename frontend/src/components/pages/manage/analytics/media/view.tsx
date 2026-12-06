@@ -15,6 +15,7 @@ import AnalyticsAi from '../Ai'
 import AnalyticsSummary from '../Summary'
 import AnalyticsRetention from '../graph/Retention'
 import AnalyticsSources from '../graph/Sources'
+import AnalyticsTrend from '../graph/Trend'
 import style from '../Analytics.module.scss'
 
 interface Props {
@@ -74,6 +75,8 @@ export default function ManageAnalyticsMedia(props: Props): React.JSX.Element {
         <AnalyticsAi key={`${period}-${data.ulid}`} target={{ type: 'media', params: { period, mediaType: data.mediaType }, ulid: data.ulid }} />
 
         <AnalyticsSummary cards={cards} countedFrom={data.countedFrom} />
+
+        <AnalyticsTrend series={data.series} countedFrom={data.countedFrom} />
 
         {WATCH_MEDIA_TYPES.includes(data.mediaType) && <AnalyticsRetention retention={data.retention} averageRetention={data.averageRetention} />}
 
