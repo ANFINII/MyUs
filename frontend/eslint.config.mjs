@@ -8,6 +8,20 @@ import unusedPlugin from 'eslint-plugin-unused-imports'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
+const restrictedPaths = [
+  { name: '@tanstack/react-query', importNames: ['keepPreviousData'], message: 'keepPreviousData は使わない' },
+]
+
+const partsAllowed = ['Icon', 'Spinner', 'ExImage']
+
+const partsImports = (allowed) => ['error', {
+  paths: restrictedPaths,
+  patterns: [{
+    group: ['components/parts/**', ...[...partsAllowed, ...allowed].flatMap((name) => [`!components/parts/${name}`, `!components/parts/${name}/**`])],
+    message: 'parts/ は他の parts/ を import しない。使ってよいのは Icon・Spinner・ExImage と、docs/frontend.md の例外だけ',
+  }],
+}]
+
 /** @type {import('eslint').Linter.Config[]} */
 export default [
   js.configs.recommended,
@@ -147,5 +161,21 @@ export default [
         { selector: "CallExpression[callee.name='useState']:not([typeArguments])", message: 'useState には型引数を指定する' },
       ],
     },
+  },
+  {
+    files: ['src/components/parts/**'],
+    rules: { 'no-restricted-imports': partsImports([]) },
+  },
+  {
+    files: ['src/components/parts/Avatar/Link/**'],
+    rules: { 'no-restricted-imports': partsImports(['Avatar', 'Link']) },
+  },
+  {
+    files: ['src/components/parts/Input/SelectBox/**'],
+    rules: { 'no-restricted-imports': partsImports(['Select']) },
+  },
+  {
+    files: ['src/components/parts/Modal/**', 'src/components/parts/Toast/**'],
+    rules: { 'no-restricted-imports': partsImports(['Button']) },
   },
 ]
