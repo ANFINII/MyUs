@@ -2,12 +2,7 @@
 
 モデルのフィールド名が列名になる。Data・DTO・Out・FE の型の項目も列と同じ名前にする。
 
-次の決まりは `uv run python manage.py check` が検出する。検出のコードは `myus/db/checks.py`。
-- `db_table` をクラス名のスネークケースにする
-- `verbose_name_plural` を `"番号 クラス名"` にする
-- 列名をスネークケースにし、頭にテーブル名を付けない
-- 真偽値は `is_`・`has_`・`can_` で始める。日時は `_at`、日付は `_on` で終える
-- インデックスは `ix_テーブル名`、一意制約は `uq_テーブル名` で始める。インデックスの名前は 30 文字まで
+命名の機械で分かる部分は `uv run python manage.py check` が検出する。検出は `myus/db/checks.py`。
 
 ## 共通
 

@@ -3,7 +3,7 @@
 ## 基本原則
 
 - スタイルは SCSS で書き、コンポーネントとページのスタイルは CSS Modules の `.module.scss` にする
-- ネスト構文で書く。`.box .title` のように親とつないで1行にしない。5階層までにする。`&` で始まるものは数えない。階層は stylelint が検出する
+- ネスト構文で書く。`.box .title` のように親とつないで1行にしない。5階層までにする。`&` で始まるものは数えない
 - インラインスタイルは使わない。再生位置のバーの幅やユーザーが選んだ色のように、動かすまで値が決まらないものだけ `style` で渡してよい
 - 動的なスタイルは `utils/functions/cx.ts` の `cx()` でクラスを切り替える
 - 画面の幅は `max-width` を書かず、`layout/Main` の `size` で決める。`s` は380px、`m` は1020px、`l` は1280px
@@ -32,30 +32,30 @@
 
 ## 命名規則
 
-- クラス名は `snake_case`。stylelint が検出する
+- クラス名は `snake_case`
 - ファイル名は `ComponentName.module.scss`
 
 ## プロパティ記述順序
 
-分類の順は `stylelint.config.mjs` が検出する。分類のコメントは書かない。
+分類の順は `stylelint.config.mjs` に書いてある。分類のコメントは書かない。
 
 - 表にないプロパティは、近い役目のものと同じ分類に入れる
-- 同じセレクタの中のプロパティの間には空行を入れない。違うセレクタの間には空行を1行入れる。stylelint が検出する
+- 同じセレクタの中のプロパティの間には空行を入れない。違うセレクタの間には空行を1行入れる
 
 ## 値の記述
 
 - 単位は `px` を基本にする
 - `padding`・`margin`・`gap` は4の倍数を基本にし、合わなければ偶数にする: `padding: 8px 12px`
 - `font-size` は奇数を使ってよい: `font-size: 13px`
-- 色は `rgb()` で書く。16進数とカラーネームは stylelint が検出する。`transparent` はよい
+- 色は `rgb()` で書く。16進数とカラーネームは使わない。`transparent` はよい
 - 色の値は1桁目を 0 か 5 にする: `rgb(230, 235, 245)`
-- `disabled` などは、`cursor` を変えず背景の色などで表す。`cursor: not-allowed` は stylelint が検出する
+- `disabled` などは、`cursor` を変えず背景の色などで表す。`cursor: not-allowed` を足さない
 - `z-index` は100が一番上。ヘッダー・サイドバーの値は変えず、上に出てしまう側を下げる
 - 同じプロパティを持つ複数のセレクタは、カンマ区切りでまとめる
 
 ## 詳細度
 
-- `!important` は使わない。stylelint が検出する。`reset.scss` だけは例外
+- `!important` は使わない。`reset.scss` だけは例外
 - 上書きが要るときはセレクタを重ねる: `.empty.empty`
 - CSS Modules の読み込み順に頼らず、汎用のコンポーネントの側に上書き用のクラスを用意する
 
