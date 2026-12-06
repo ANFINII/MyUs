@@ -1099,8 +1099,8 @@
   },
   "toc": "目次",
   "quip": {
+    "create": "Quip を発信する",
     "placeholder": "いま伝えたいことを入力",
-    "loginRequired": "発信するにはログインが必要です",
     "submit": "発信する",
     "more": "もっと見る",
     "empty": "まだ発信がありません",

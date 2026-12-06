@@ -11,19 +11,21 @@ import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import AvatarLink from 'components/parts/Avatar/Link'
-import Button from 'components/parts/Button'
 import TextareaLine from 'components/parts/Input/Textarea/Line'
+import Modal from 'components/parts/Modal'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import ImageListEditor from 'components/widgets/ImageListEditor'
-import style from './QuipForm.module.scss'
+import style from './QuipCreate.module.scss'
 
 interface Props {
+  open: boolean
+  onClose: () => void
   onCreate: (quip: QuipOut) => void
 }
 
-export default function QuipForm(props: Props): React.JSX.Element {
-  const { onCreate } = props
+export default function QuipCreateModal(props: Props): React.JSX.Element {
+  const { open, onClose, onCreate } = props
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -50,24 +52,25 @@ export default function QuipForm(props: Props): React.JSX.Element {
   }
 
   return (
-    <form method="POST" action="" className={style.form}>
+    <Modal
+      open={open}
+      onClose={onClose}
+      title={t('quip.create')}
+      actions={[
+        { name: t('quip.submit'), color: 'blue', loading, disabled: isEmpty || isOver, onClick: handleSubmit },
+        { name: t('action.cancel'), color: 'white', onClick: onClose },
+      ]}
+    >
       <HStack gap="4" align="start">
         <AvatarLink src={user.avatar} ulid={user.ulid} title={user.nickname} />
         <VStack gap="2" className="w_full">
-          {user.isActive ? (
-            <TextareaLine name="text" placeholder={t('quip.placeholder')} value={text} onChange={handleText} onSubmit={handleSubmit} />
-          ) : (
-            <TextareaLine name="text" placeholder={t('quip.loginRequired')} disabled />
-          )}
-          {user.isActive && <ImageListEditor label={t('quip.image.label')} addLabel={t('quip.image.add')} hint={t('quip.image.hint', { count: QUIP_IMAGE_MAX })} items={images} max={QUIP_IMAGE_MAX} onChange={setImages} />}
-          <HStack justify="end" gap="4" align="center">
-            <span className={cx(style.count, isOver && style.over)}>
-              {text.length} / {QUIP_TEXT_MAX}
-            </span>
-            <Button color="blue" size="s" name={t('quip.submit')} disabled={!user.isActive || isEmpty || isOver} loading={loading} onClick={handleSubmit} />
-          </HStack>
+          <TextareaLine name="text" placeholder={t('quip.placeholder')} value={text} height={96} autoFocus onChange={handleText} onSubmit={handleSubmit} />
+          <ImageListEditor label={t('quip.image.label')} addLabel={t('quip.image.add')} hint={t('quip.image.hint', { count: QUIP_IMAGE_MAX })} items={images} max={QUIP_IMAGE_MAX} onChange={setImages} />
+          <span className={cx(style.count, isOver && style.over)}>
+            {text.length} / {QUIP_TEXT_MAX}
+          </span>
         </VStack>
       </HStack>
-    </form>
+    </Modal>
   )
 }

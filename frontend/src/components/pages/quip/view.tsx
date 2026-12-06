@@ -11,8 +11,9 @@ import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
+import IconPlus from 'components/parts/Icon/Plus'
 import Tabs from 'components/parts/Tabs'
-import QuipForm from 'components/widgets/Quip/Form'
+import QuipCreateModal from 'components/widgets/Modal/QuipCreate'
 import QuipItem from 'components/widgets/Quip/Item'
 import style from './Quip.module.scss'
 
@@ -29,6 +30,7 @@ export default function Quips(props: Props): React.JSX.Element {
   const { user } = useUser()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
+  const [isModal, setIsModal] = useState<boolean>(false)
   const [isMore, setIsMore] = useState<boolean>(data.length === QUIP_PAGE_SIZE)
   const [quips, setQuips] = useState<QuipOut[]>(data)
 
@@ -38,7 +40,13 @@ export default function Quips(props: Props): React.JSX.Element {
   ]
 
   const handleTab = (key: QuipTab) => router.push({ pathname: '/quip', query: { tab: key } })
-  const handleCreate = (quip: QuipOut) => setQuips([quip, ...quips])
+  const handleModal = () => setIsModal(!isModal)
+
+  const handleCreate = (quip: QuipOut) => {
+    setQuips([quip, ...quips])
+    setIsModal(false)
+  }
+
   const handleDelete = (ulid: string) => setQuips(quips.filter((q) => q.ulid !== ulid))
 
   const handleMore = async () => {
@@ -56,7 +64,6 @@ export default function Quips(props: Props): React.JSX.Element {
     <Main title="Quip" size="m">
       <div className={style.quip}>
         {user.isActive && <Tabs items={tabItems} selected={tab} onSelect={handleTab} />}
-        <QuipForm onCreate={handleCreate} />
         {quips.length === 0 && <p className={style.empty}>{t('quip.empty')}</p>}
         {quips.map((quip) => (
           <QuipItem key={quip.ulid} quip={quip} onDelete={handleDelete} />
@@ -67,6 +74,13 @@ export default function Quips(props: Props): React.JSX.Element {
           </div>
         )}
       </div>
+      {user.isActive && (
+        <button type="button" className={style.fab} onClick={handleModal}>
+          <IconPlus size="20" />
+          {t('quip.submit')}
+        </button>
+      )}
+      <QuipCreateModal open={isModal} onClose={handleModal} onCreate={handleCreate} />
     </Main>
   )
 }

@@ -17,3 +17,26 @@
     justify-content: center;
   }
 }
+
+.fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: bold;
+  color: rgb(255, 255, 255);
+  border: 0;
+  border-radius: 28px;
+  box-shadow: 0 6px 16px rgba(30, 70, 200, 0.35);
+  z-index: 50;
+  cursor: pointer;
+  background-color: rgb(70, 130, 255);
+
+  &:hover {
+    background-color: rgb(50, 110, 235);
+  }
+}
