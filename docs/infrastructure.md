@@ -54,7 +54,7 @@ CI のワークフローは [architecture.md](architecture.md) の「静的解�
 | メール | **SES** | SMTP の設定のまま、接続先を SES の SMTP（`email-smtp.ap-northeast-1.amazonaws.com`）にしている |
 | シークレット | **SSM Parameter Store**（SecureString） | Stripe キー・JWT シークレットなど |
 | デプロイ | **GitHub Actions** → **ECR** → ECS のサービスの更新 | 認証は OIDC で行う（アクセスキーを使わない） |
-| 監視 | **CloudWatch**（Alarms）+ **AWS Budgets** | `prod/products/myus/monitoring` が、ALB のヘルスチェックを通る backend の数・ECS のサービスごとのメモリの使用率、RDS の空き容量・CPU、API の CloudFront の 5xx の割合にアラームを付け、SNS からメールで通知する |
+| 監視 | **CloudWatch**（Alarms）+ **AWS Budgets** | `prod/products/myus/monitoring` が、ALB のヘルスチェックを通る backend の数・ECS のサービスごとのメモリの使用率、RDS の空き容量・CPU、API の CloudFront の 5xx の割合、アプリのエラーのログ・worker の生存ログの途絶・決済のイベントの滞留にアラームを付け、SNS からメールで通知する |
 | Slack への通知 | **Amazon Q Developer in chat applications**（旧 AWS Chatbot） | `prod/common/chatbot` が、監視と費用の SNS を Slack のチャンネルにつなぐ |
 | 監査と検知 | **CloudTrail**・**GuardDuty**・**IAM Access Analyzer** | `prod/general/audit` が作る |
 

@@ -600,6 +600,7 @@ class PaymentAPI:
 
         verify_ret = verify_webhook(PaymentProvider.STRIPE, payload, signature)
         if verify_ret.is_err:
+            log.error("webhook verify failed", message=verify_ret.err_value.message)
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         verification = verify_ret.ok_value
@@ -615,6 +616,7 @@ class PaymentAPI:
 
                 receive_ret = receive_payment_event(event)
                 if receive_ret.is_err:
+                    log.error("webhook receive failed", event_id=event.event_id, message=receive_ret.err_value.message)
                     return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
                 is_received = receive_ret.ok_value
