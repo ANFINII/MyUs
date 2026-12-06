@@ -7,6 +7,7 @@ import Button from 'components/parts/Button'
 import IconAi from 'components/parts/Icon/Ai'
 import Link from 'components/parts/Link'
 import style from '../Analytics.module.scss'
+import AnalyticsSection from '../Section'
 
 interface Props {
   target: AiAnalyticsTarget
@@ -27,15 +28,12 @@ export default function AnalyticsAi(props: Props): React.JSX.Element {
   const period = target.type === 'compare' ? undefined : (range ?? periodItems.find((item) => item.key === target.params.period)?.label)
 
   return (
-    <section className={style.section}>
-      <div className={style.section_head}>
-        <div className={style.ai_title}>
-          <IconAi size="1.25em" className={style.ai_icon} />
-          <h2 className={style.section_title}>{t('manage.analytics.ai')}</h2>
-          {aiAnalytics && <span className={style.ai_provider}>{aiAnalytics.provider}</span>}
-        </div>
-        {user.isAiConnected && <Button name={t(aiAnalytics ? 'manage.analytics.aiRetry' : 'manage.analytics.aiAsk')} color={aiAnalytics ? 'white' : 'purple'} size="s" loading={isAsking} onClick={handleAsk} />}
-      </div>
+    <AnalyticsSection
+      title={t('manage.analytics.ai')}
+      icon={<IconAi size="1.25em" className={style.ai_icon} />}
+      badge={aiAnalytics && <span className={style.ai_provider}>{aiAnalytics.provider}</span>}
+      head={user.isAiConnected && <Button name={t(aiAnalytics ? 'manage.analytics.aiRetry' : 'manage.analytics.aiAsk')} color={aiAnalytics ? 'white' : 'purple'} size="s" loading={isAsking} onClick={handleAsk} />}
+    >
       {!user.isAiConnected && (
         <div className={style.ai_hint}>
           <span>{t('manage.analytics.aiHint')}</span>
@@ -65,6 +63,6 @@ export default function AnalyticsAi(props: Props): React.JSX.Element {
           {t('manage.analytics.aiNote')}
         </p>
       )}
-    </section>
+    </AnalyticsSection>
   )
 }
