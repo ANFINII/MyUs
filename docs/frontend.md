@@ -2,7 +2,7 @@
 
 ## TypeScript
 
-- すべての関数の引数と戻り値に型を付ける
+- export する関数の引数と戻り値に型を付ける。`lib/query/` と `api/uri.ts` は除く。eslint が検出する
 - ISO で決まっているコードは、enum の値を ISO の書き方にし、BE と同じ値にする: `Country.Jp = 'JP'`・`Locale.Ja = 'ja'`
 
 ### 無いかもしれない値

@@ -88,6 +88,7 @@ export default [
       ...reactHooks.configs.flat.recommended.rules,
       'react-hooks/exhaustive-deps': 'error', // Hooksの依存配列の漏れを禁止
       '@typescript-eslint/no-explicit-any': 'error', // anyの使用を禁止
+      '@typescript-eslint/explicit-module-boundary-types': 'error', // export する関数の引数と戻り値の型を必須に // 関数の戻り値の型を必須に
       'unused-imports/no-unused-imports': 'error', // 未使用のimportを禁止
       'no-restricted-imports': ['error', {
         paths: [
@@ -187,5 +188,9 @@ export default [
   {
     files: ['src/components/parts/Modal/**', 'src/components/parts/Toast/**'],
     rules: { 'no-restricted-imports': partsImports(['Button']) },
+  },
+  {
+    files: ['src/lib/query/**', 'src/api/uri.ts'],
+    rules: { '@typescript-eslint/explicit-module-boundary-types': 'off' },
   },
 ]
