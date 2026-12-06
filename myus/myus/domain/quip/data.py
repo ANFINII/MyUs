@@ -15,6 +15,7 @@ class QuipData:
     created_at: datetime
     updated_at: datetime
     images: list[QuipImageData]
+    notes: list[QuipNoteData]
 
 
 @dataclass(frozen=True, slots=True)
@@ -24,3 +25,11 @@ class QuipImageData:
     format: str
     width: int
     height: int
+
+
+@dataclass(frozen=True, slots=True)
+class QuipNoteData:
+    id: int
+    ulid: str
+    text: str
+    created_at: datetime

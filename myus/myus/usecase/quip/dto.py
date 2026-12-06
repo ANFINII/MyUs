@@ -13,6 +13,7 @@ class QuipDTO:
     updated_at: datetime
     author: AuthorDTO
     images: list[QuipImageDTO]
+    notes: list[QuipNoteDTO]
     channel: QuipChannelDTO | None
 
 
@@ -21,6 +22,13 @@ class QuipImageDTO:
     image: str
     width: int
     height: int
+
+
+@dataclass(frozen=True, slots=True)
+class QuipNoteDTO:
+    ulid: str
+    text: str
+    created_at: datetime
 
 
 @dataclass(frozen=True, slots=True)

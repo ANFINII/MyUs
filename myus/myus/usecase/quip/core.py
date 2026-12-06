@@ -1,10 +1,11 @@
+from dataclasses import replace
 from datetime import datetime
 from ninja import UploadedFile
 from myus.domain.subscribe.interface import FilterOption as SubscribeFilterOption, PageOption as SubscribePageOption, SortOption as SubscribeSortOption, SubscribeInterface
 from myus.domain.follow.interface import FilterOption as FollowFilterOption, FollowInterface, PageOption as FollowPageOption, SortOption as FollowSortOption
-from myus.domain.quip.data import QuipData
+from myus.domain.quip.data import QuipData, QuipNoteData
 from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption
-from myus.domain.quip.validation import validate_image_count
+from myus.domain.quip.validation import validate_image_count, validate_note_count
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, WriteError
@@ -81,6 +82,7 @@ def create_quip(user_id: int, input: QuipCreateDTO, images: list[UploadedFile]) 
         created_at=datetime.min,
         updated_at=datetime.min,
         images=quip_images,
+        notes=[],
     )
 
     new_id_ret = save_quip_data(new_quip)
@@ -224,6 +226,61 @@ def delete_quip(user_id: int, quip_ulid: str) -> Result[None, AccessError]:
 
     image_paths = delete_ret.ok_value
     delete_stored_files(image_paths, public_storage())
+    return Result.ok(None)
+
+
+@Result.shield_exception()
+def create_quip_note(user_id: int, quip_ulid: str, text: str) -> Result[QuipDTO, WriteError]:
+    obj_ret = get_quip_data(quip_ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
+
+    obj = obj_ret.ok_value
+    if obj is None:
+        return Result.err(NotFoundError("error.quipNotFound"))
+
+    if obj.author_id != user_id:
+        log.warning("author mismatch", quip_ulid=quip_ulid, user_id=user_id)
+        return Result.err(ForbiddenError("error.noteCreateFailed"))
+
+    count_ret = validate_note_count(len(obj.notes) + 1)
+    if count_ret.is_err:
+        return Result.err(count_ret.err_value)
+
+    new_note = QuipNoteData(id=0, ulid="", text=text, created_at=datetime.min)
+    save_ret = save_quip_data(replace(obj, notes=[*obj.notes, new_note]))
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    objs_ret = get_quips_data([obj.id], user_id)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(objs[0])
+
+
+@Result.shield_exception()
+def delete_quip_note(user_id: int, quip_ulid: str, note_ulid: str) -> Result[None, AccessError]:
+    obj_ret = get_quip_data(quip_ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
+
+    obj = obj_ret.ok_value
+    if obj is None:
+        return Result.err(NotFoundError("error.quipNotFound"))
+
+    if obj.author_id != user_id:
+        log.warning("author mismatch", quip_ulid=quip_ulid, user_id=user_id)
+        return Result.err(ForbiddenError("error.noteDeleteFailed"))
+
+    if all(n.ulid != note_ulid for n in obj.notes):
+        return Result.err(NotFoundError("error.noteNotFound"))
+
+    save_ret = save_quip_data(replace(obj, notes=[n for n in obj.notes if n.ulid != note_ulid]))
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
     return Result.ok(None)
 
 

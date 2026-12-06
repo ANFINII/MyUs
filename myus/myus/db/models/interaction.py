@@ -199,3 +199,20 @@ class QuipImage(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["quip", "sequence"], name="uq_quip_image_quip_id_sequence"),
         ]
+
+
+class QuipNote(models.Model):
+    """QuipNote"""
+    id         = models.BigAutoField(primary_key=True)
+    ulid       = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
+    quip       = models.ForeignKey(Quip, on_delete=models.CASCADE, related_name="notes")
+    text       = models.TextField()
+    sequence   = models.IntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "quip_note"
+        verbose_name_plural = "06 QuipNote"
+        constraints = [
+            models.UniqueConstraint(fields=["quip", "sequence"], name="uq_quip_note_quip_id_sequence"),
+        ]
