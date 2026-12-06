@@ -7,6 +7,7 @@
   background: rgb(255, 255, 255);
 
   /* reset input[type="search"] */
+
   input[type='search']:-webkit-autofill {
     height: 32px;
     margin-top: auto;
@@ -21,8 +22,8 @@
 
   input[type='search']:focus {
     height: 32px;
-    margin-bottom: auto;
     margin-top: auto;
+    margin-bottom: auto;
     font-size: 16px;
     border-radius: 32px;
   }
@@ -56,20 +57,20 @@
 
 .icon {
   display: flex;
-  float: right;
   justify-content: center;
   align-items: center;
   width: 32px;
   height: 32px;
   margin: 0 -2px 0 0;
   color: rgb(255, 255, 255);
-  appearance: none;
-  -moz-appearance: none;
-  -webkit-appearance: none;
   border: none;
   border-radius: 50%;
   background: rgb(30, 75, 165);
   cursor: pointer;
+  float: right;
+  -moz-appearance: none;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 /* メディアクエリ */

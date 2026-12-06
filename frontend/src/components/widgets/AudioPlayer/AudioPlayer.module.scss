@@ -58,6 +58,7 @@
   }
 
   // 再生アイコン（三角形）
+
   &:not(.playing) .playpause .icon {
     position: absolute;
     top: 50%;
@@ -71,6 +72,7 @@
   }
 
   // 一時停止アイコン（二本線）
+
   &.playing .playpause .icon {
     position: absolute;
     top: 50%;
@@ -334,6 +336,7 @@
   }
 
   // 音量波アイコン（ミュートでない時のみ）
+
   &:not(.muted) .volume_button .icon::after {
     content: "";
     position: absolute;

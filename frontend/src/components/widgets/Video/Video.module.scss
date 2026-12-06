@@ -225,16 +225,16 @@
 
 .resume {
   position: absolute;
-  left: 15px;
   bottom: 70px;
+  left: 15px;
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 5px 5px 5px 15px;
   border-radius: 10px;
   background: rgba(10, 15, 25, 0.8);
-  backdrop-filter: blur(10px);
   z-index: 2;
+  backdrop-filter: blur(10px);
 
   .resume_play {
     padding: 5px 10px;
@@ -349,8 +349,8 @@
 
   .preview {
     position: absolute;
-    left: var(--media-slider-pointer);
     bottom: 20px;
+    left: var(--media-slider-pointer);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -445,18 +445,18 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 0;
   padding: 5px 10px;
+  margin: 0;
   font-size: 12px;
   white-space: nowrap;
   color: rgb(255, 255, 255);
   border: none;
   border-radius: 5px;
   background: rgba(10, 15, 25, 0.8);
-  backdrop-filter: blur(10px);
   transition: opacity 0.15s;
   z-index: 3;
   pointer-events: none;
+  backdrop-filter: blur(10px);
 
   &[data-starting-style],
   &[data-ending-style] {
@@ -474,22 +474,22 @@
 
 .menu {
   position: relative;
-  box-sizing: border-box;
   width: var(--media-menu-width);
   min-width: 200px;
   height: var(--media-menu-height);
-  margin: 0;
   padding: 0;
+  margin: 0;
+  box-sizing: border-box;
   font-size: 13px;
   color: rgb(255, 255, 255);
   border: none;
   border-radius: 5px;
-  background: rgba(10, 15, 25, 0.8);
   outline: none;
-  backdrop-filter: blur(10px);
+  background: rgba(10, 15, 25, 0.8);
   overflow: hidden;
   transition: width 0.2s, height 0.2s, opacity 0.2s;
   z-index: 3;
+  backdrop-filter: blur(10px);
 
   .menu_content {
     position: absolute;

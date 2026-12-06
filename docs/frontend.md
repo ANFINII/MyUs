@@ -358,4 +358,4 @@ const { t } = useTranslation()
 
 ## リンターチェック
 
-コードを書いたら `pnpm check` を実行し、ESLint と `tsc --noEmit` のエラーを0件にする。
+コードを書いたら `pnpm check` を実行し、ESLint・stylelint・`tsc --noEmit` のエラーを0件にする。

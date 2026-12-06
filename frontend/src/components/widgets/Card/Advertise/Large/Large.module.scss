@@ -1,8 +1,8 @@
 .large {
   border: 1px solid rgb(225, 230, 240);
   border-radius: 10px;
-  background: rgb(255, 255, 255);
   box-shadow: 0 2px 10px rgba(20, 30, 60, 0.1);
+  background: rgb(255, 255, 255);
   overflow: hidden;
 
   .header {
@@ -63,8 +63,8 @@
   .text {
     display: flex;
     flex-direction: column;
-    flex: 1;
     gap: 2px;
+    flex: 1;
     min-width: 0;
   }
 

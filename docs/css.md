@@ -3,7 +3,7 @@
 ## 基本原則
 
 - スタイルは SCSS で書き、コンポーネントとページのスタイルは CSS Modules の `.module.scss` にする
-- ネスト構文で書く。`.box .title` のように親とつないで1行にしない。5階層までにする。`&:hover`・`&.active` のように `&` で始まるものは数えない
+- ネスト構文で書く。`.box .title` のように親とつないで1行にしない。5階層までにする。`&` で始まるものは数えない。階層は stylelint が検出する
 - インラインスタイルは使わない。再生位置のバーの幅やユーザーが選んだ色のように、動かすまで値が決まらないものだけ `style` で渡してよい
 - 動的なスタイルは `utils/functions/cx.ts` の `cx()` でクラスを切り替える
 - 画面の幅は `max-width` を書かず、`layout/Main` の `size` で決める。`s` は380px、`m` は1020px、`l` は1280px
@@ -32,44 +32,30 @@
 
 ## 命名規則
 
-- クラス名は `snake_case`
+- クラス名は `snake_case`。stylelint が検出する
 - ファイル名は `ComponentName.module.scss`
 
 ## プロパティ記述順序
 
-プロパティは次の表の分類の順に並べ、同じ分類の中も表の順にする。分類のコメントは書かない。
+分類の順は `stylelint.config.mjs` が検出する。分類のコメントは書かない。
 
-| 分類 | プロパティ |
-| --- | --- |
-| 1. レイアウト | `position`・`top`・`right`・`bottom`・`left`・`display`・`flex-direction`・`flex-wrap`・`justify-content`・`align-items`・`align-self`・`gap`・`flex`・`flex-shrink`・`grid-template-columns`・`grid-template-rows`・`grid-column`・`grid-row` |
-| 2. ボックスモデル | `width`・`min-width`・`max-width`・`height`・`min-height`・`max-height`・`padding`・`margin`・`box-sizing`・`object-fit` |
-| 3. テキスト | `font-family`・`font-size`・`font-weight`・`line-height`・`text-align`・`text-decoration`・`text-overflow`・`text-indent`・`white-space`・`word-break`・`overflow-wrap`・`list-style`・`color` |
-| 4. 装飾 | `border`・`border-radius`・`outline`・`box-shadow`・`background` |
-| 5. その他 | `overflow`・`overflow-x`・`overflow-y`・`opacity`・`transform`・`transition`・`animation`・`z-index`・`pointer-events`・`user-select`・`cursor` |
-
-- `padding-top`・`border-bottom` のような一辺だけのものは、もとのプロパティと同じ分類に入れる
 - 表にないプロパティは、近い役目のものと同じ分類に入れる
-- `cursor` は、どのセレクタでも一番下に書く
-
-## 空行
-
-- 同じセレクタの中のプロパティの間には空行を入れない
-- ネストを含め、違うセレクタの間には空行を1行入れる
+- 同じセレクタの中のプロパティの間には空行を入れない。違うセレクタの間には空行を1行入れる。stylelint が検出する
 
 ## 値の記述
 
-- 単位は `px` を基本にし、`0` には単位を付けない
+- 単位は `px` を基本にする
 - `padding`・`margin`・`gap` は4の倍数を基本にし、合わなければ偶数にする: `padding: 8px 12px`
 - `font-size` は奇数を使ってよい: `font-size: 13px`
-- 色は `rgb()` で書き、16進数とカラーネームは使わない。`transparent` はよい
+- 色は `rgb()` で書く。16進数とカラーネームは stylelint が検出する。`transparent` はよい
 - 色の値は1桁目を 0 か 5 にする: `rgb(230, 235, 245)`
-- `cursor: not-allowed` を足さない。`disabled` などは背景の色などで表す
+- `disabled` などは、`cursor` を変えず背景の色などで表す。`cursor: not-allowed` は stylelint が検出する
 - `z-index` は100が一番上。ヘッダー・サイドバーの値は変えず、上に出てしまう側を下げる
 - 同じプロパティを持つ複数のセレクタは、カンマ区切りでまとめる
 
 ## 詳細度
 
-- `!important` は使わない。`reset.scss` の `prefers-reduced-motion` だけは例外
+- `!important` は使わない。stylelint が検出する。`reset.scss` だけは例外
 - 上書きが要るときはセレクタを重ねる: `.empty.empty`
 - CSS Modules の読み込み順に頼らず、汎用のコンポーネントの側に上書き用のクラスを用意する
 

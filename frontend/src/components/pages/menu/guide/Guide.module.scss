@@ -1,8 +1,8 @@
 .hero {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 48px;
+  grid-template-columns: 1fr 1fr;
   padding: 48px;
   color: rgb(30, 35, 55);
   border-radius: 14px;
@@ -80,9 +80,9 @@
 
 .body {
   display: grid;
-  grid-template-columns: 1fr 260px;
   align-items: start;
   gap: 40px;
+  grid-template-columns: 1fr 260px;
 
   .toc {
     order: 2;
@@ -165,8 +165,8 @@
     padding: 5px 15px;
     font-size: 13px;
     font-weight: bold;
-    white-space: nowrap;
     text-decoration: none;
+    white-space: nowrap;
     color: rgb(40, 60, 130);
     border: 1px solid rgb(40, 60, 130);
     border-radius: 20px;
@@ -238,8 +238,8 @@
 
 .steps {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
+  grid-template-columns: repeat(4, 1fr);
   padding: 0;
   margin: 0;
   list-style: none;
@@ -291,9 +291,9 @@
 
   .media_panel {
     display: grid;
-    grid-template-columns: 1.25fr 1fr;
     align-items: start;
     gap: 28px;
+    grid-template-columns: 1.25fr 1fr;
   }
 
   .shot,
@@ -390,9 +390,9 @@
 
   .nest {
     display: grid;
-    grid-template-columns: 1fr 1fr;
     align-items: start;
     gap: 15px;
+    grid-template-columns: 1fr 1fr;
   }
 
   .shot {
@@ -453,8 +453,8 @@
 
   .col_notes {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
     gap: 25px;
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .col_note {
@@ -491,8 +491,8 @@
 
   .spec_cols {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
+    grid-template-columns: repeat(3, 1fr);
     padding: 4px 15px 15px;
 
     h4 {
@@ -521,9 +521,9 @@
 
 .support {
   display: grid;
-  grid-template-columns: 240px 1fr;
   align-items: start;
   gap: 28px;
+  grid-template-columns: 240px 1fr;
 
   .share {
     padding: 24px;
@@ -651,8 +651,8 @@
 
 .connect {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
 
   .connect_item {
     padding: 16px;
@@ -807,8 +807,8 @@
 
 @media screen and (max-width: 880px) {
   .body {
-    grid-template-columns: 1fr;
     gap: 0;
+    grid-template-columns: 1fr;
 
     .toc {
       display: none;

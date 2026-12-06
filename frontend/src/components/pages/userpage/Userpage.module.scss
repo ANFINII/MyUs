@@ -15,9 +15,9 @@
 
   .profile {
     display: grid;
-    grid-template-columns: auto 1fr auto;
     align-items: center;
     gap: 15px;
+    grid-template-columns: auto 1fr auto;
     padding: 12px 12px 0 12px;
 
     .avatar {
@@ -116,8 +116,8 @@
 
 .information {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 20px;
+  grid-template-columns: 1fr 1fr;
 
   .info_card {
     display: grid;
@@ -183,9 +183,9 @@
 
     div {
       display: grid;
-      grid-template-columns: 80px 1fr;
       gap: 10px;
       flex-shrink: 0;
+      grid-template-columns: 80px 1fr;
       padding: 10px 20px;
       margin: 0 -20px;
       border-top: 1px solid rgb(240, 240, 240);
@@ -247,8 +247,8 @@
   }
 
   .information {
-    grid-template-columns: 1fr;
     gap: 15px;
+    grid-template-columns: 1fr;
 
     .info_card {
       display: flex;
