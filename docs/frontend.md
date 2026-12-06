@@ -2,7 +2,7 @@
 
 ## TypeScript
 
-- export する関数の引数と戻り値に型を付ける。`lib/query/` と `api/uri.ts` は除く。eslint が検出する
+- export する関数の引数と戻り値に型を付ける。`lib/query/` と `api/uri.ts` は除く
 - ISO で決まっているコードは、enum の値を ISO の書き方にし、BE と同じ値にする: `Country.Jp = 'JP'`・`Locale.Ja = 'ja'`
 
 ### 無いかもしれない値
@@ -128,7 +128,7 @@ components/pages/media/video/
 
 ### parts は他の parts に依存しない
 
-- `parts/` は他の `parts/` を import せず、縦並びや間隔は `<div>` と `display: flex`・`gap` で作る。`eslint.config.mjs` が検出する
+- `parts/` は他の `parts/` を import せず、縦並びや間隔は `<div>` と `display: flex`・`gap` で作る
 - 例外は `Icon`・`Spinner`・`ExImage` と、`Avatar/Link`（`Avatar`・`Link`）・`Input/SelectBox`（`Select`）・`Modal`・`Toast`（`Button`・`Button/Close`）
 - `widgets/`・`pages/` から複数の parts を組み合わせるのはよい
 
@@ -215,7 +215,7 @@ page('/manage/video', () => import('components/pages/manage/video'), manageVideo
 page('/manage/video/$ulid', () => import('components/pages/manage/video/edit'), manageVideoLoader),
 ```
 
-- ルーターの機能は `components/hooks/useRouter` の `useRouter` を通して使う。直接使うと `eslint.config.mjs` が検出する
+- ルーターの機能は `components/hooks/useRouter` の `useRouter` を通して使う
 
 | やりたいこと | 書き方 |
 | --- | --- |
@@ -284,7 +284,7 @@ export default function ManageVideoEditPage(): React.JSX.Element {
 
 ### 翻訳ファイル
 
-- `src/lib/i18n/locales/{ja,en}/common.json` に、日本語と英語を同じキーで書く。キーが揃っているかは `pnpm lint` が検出する。ファイルは分けない
+- `src/lib/i18n/locales/{ja,en}/common.json` に、日本語と英語を同じキーで書く。ファイルは分けない
 - 画面ごとの文言はエリア名のキーの下にまとめる: `setting.profile.title`。複数のエリアで使う文言はトップレベルに置く: `status.back`
 - キーは camelCase
 - 文中に値を入れるときは `{{name}}` で補間し、文字列をつながない
@@ -329,7 +329,7 @@ const { t } = useTranslation()
 - 日付と日時は、出力も入力も `Date` にする。API にも `DateSelect` にも `Date` のまま渡す
 - 文字列は `toDate(x)`、今の日時は `toDate()`、分を切り捨てた今の日時は `datetimeHour()` で作る
 - 日付だけを比べるときは `dateLocal(x) <= dateLocal()` のように `dateLocal` を使う
-- `new Date` は年月日を別々に渡すときだけ使う。`eslint.config.mjs` が検出する
+- `new Date` は年月日を別々に渡すときだけ使う
 
 ### 入力
 
@@ -359,3 +359,5 @@ const { t } = useTranslation()
 ## リンターチェック
 
 コードを書いたら `pnpm check` を実行し、ESLint・stylelint・`tsc --noEmit` のエラーを0件にする。
+
+- 書き方・import の並び・依存方向・CSS・翻訳ファイルのキーなどは、`eslint.config.mjs`・`stylelint.config.mjs`・`scripts/check-locales.mjs` が検出する。ここには書かない

@@ -2,7 +2,7 @@
 
 ## 型ヒント
 
-- すべての関数・メソッドに型ヒントを付ける。ruff が検出する。router の関数 `@staticmethod` の戻り値だけは、API の型を `response={...}` に書くので付けない
+- すべての関数・メソッドに型ヒントを付ける。router の関数 `@staticmethod` の戻り値だけは、API の型を `response={...}` に書くので付けない
 - 変数は、型が暗黙に分かるなら注釈しない。外すと型チェックが通らないときだけ書く
 
 ## 命名規則
@@ -480,6 +480,4 @@ uv run ruff check myus config tests --extend-ignore I
 
 - import の並べ替え `I` は除く。import は「インポート」に従う
 - `# noqa` は書かない。外すときは例外を絞るか、`per-file-ignores` に書く
-- 次の決まりは設定で検出するので、ここには書かない。設定は `pyproject.toml`
-  - ruff: 型構文 `list[str]`・`str | None`・`type` 文・`def f[T]()`、`Callable` は `collections.abc`、import はファイルの先頭にし `TYPE_CHECKING` を使わない、命名（変数・関数・クラス・例外）、標準ライブラリと同じ名前のモジュール、`is None`、素の `except:`・`except Exception:`、`print`、`.format()`・`%`、`return None` の書き方、`@final`、Django の `TestCase`
-  - mypy: `match` の網羅（`assert_never`）、型の厳密なチェック
+- 型・import・命名・例外・`print` などの書き方は ruff が、`match` の網羅と型の厳密さは mypy が検出する。ここには書かない。設定は `pyproject.toml`
