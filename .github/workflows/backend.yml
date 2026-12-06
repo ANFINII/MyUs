@@ -58,8 +58,10 @@ jobs:
 
       - name: Install MySQL client library
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends default-libmysqlclient-dev pkg-config
+          sudo apt-get install -y --no-install-recommends default-libmysqlclient-dev pkg-config || {
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends default-libmysqlclient-dev pkg-config
+          }
 
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
@@ -103,7 +105,7 @@ jobs:
           - 3306:3306
         options: >-
           --health-cmd="mysqladmin ping -h 127.0.0.1 -ppassword"
-          --health-interval=5s
+          --health-interval=2s
           --health-timeout=5s
           --health-retries=20
 
@@ -118,8 +120,10 @@ jobs:
 
       - name: Install MySQL client library
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends default-libmysqlclient-dev pkg-config
+          sudo apt-get install -y --no-install-recommends default-libmysqlclient-dev pkg-config || {
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends default-libmysqlclient-dev pkg-config
+          }
 
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
