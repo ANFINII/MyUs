@@ -10416,6 +10416,58 @@
         }
       }
     },
+    "/api/media/interaction/like/quip": {
+      "post": {
+        "operationId": "myus_adapter_inbound_media_interaction_like_router_save_quip",
+        "summary": "Save Quip",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LikeOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Interaction Like"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LikeQuipIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
     "/api/media/interaction/comment": {
       "post": {
         "operationId": "myus_adapter_inbound_media_interaction_comment_router_create",
@@ -18543,6 +18595,19 @@
         "title": "LikeCommentIn",
         "type": "object"
       },
+      "LikeQuipIn": {
+        "properties": {
+          "ulid": {
+            "title": "Ulid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ulid"
+        ],
+        "title": "LikeQuipIn",
+        "type": "object"
+      },
       "CommentCreateIn": {
         "properties": {
           "type_name": {
@@ -18793,6 +18858,14 @@
             "title": "Text",
             "type": "string"
           },
+          "like_count": {
+            "title": "Like Count",
+            "type": "integer"
+          },
+          "is_like": {
+            "title": "Is Like",
+            "type": "boolean"
+          },
           "created_at": {
             "format": "date-time",
             "title": "Created At",
@@ -18810,6 +18883,8 @@
         "required": [
           "ulid",
           "text",
+          "like_count",
+          "is_like",
           "created_at",
           "updated_at",
           "author"

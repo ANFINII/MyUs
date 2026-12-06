@@ -63,7 +63,7 @@ MyUs で決まった用語と、その説明。
 | フォローしている人 | `Follow` の `followee` | 自分がフォローしている人 |
 | チャンネル登録 | `Subscribe` | ボタンは「登録する」 |
 | 解除 | `Follow`・`Subscribe` の `is_active` | 文言のキーは `followRemove`・`subscribeRemove` |
-| いいね | `Like` | 作品とコメントに付ける |
+| いいね | `Like` | 作品・コメント・ひとことに付ける |
 | コメント | `Comment` | 作品につける文 |
 | 返信 | `reply` |  |
 | メッセージ | `Message` | チャットに書く文 |

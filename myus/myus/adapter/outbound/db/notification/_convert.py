@@ -72,6 +72,9 @@ def get_link(object_type: NotificationObjectType, obj: Any, comment_media_ulids:
         case NotificationObjectType.MESSAGE:
             thread_ulid = obj.parent.ulid if obj.parent_id else obj.ulid
             return MediaType.CHAT, str(obj.chat.ulid), str(thread_ulid)
+        case NotificationObjectType.QUIP:
+            thread_ulid = obj.parent.ulid if obj.parent_id else obj.ulid
+            return None, "", str(thread_ulid)
         case NotificationObjectType.FOLLOW | NotificationObjectType.PRICE:
             return None, "", ""
         case _:

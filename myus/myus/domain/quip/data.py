@@ -9,6 +9,7 @@ class QuipData:
     author_id: int
     parent_id: int | None
     text: str
+    like_count: int
     deleted_at: datetime | None
     created_at: datetime
     updated_at: datetime

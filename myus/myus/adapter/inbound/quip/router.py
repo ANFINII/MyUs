@@ -70,7 +70,12 @@ class QuipAPI:
     def list(request: HttpRequest, input: Query[QuipListIn]):
         log.info("request", input=input)
 
-        objs_ret = list_quip(input.author, input.parent, input.limit, input.offset)
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        objs_ret = list_quip(user_id, input.author, input.parent, input.limit, input.offset)
         if objs_ret.is_err:
             message = objs_ret.err_value.message
             match objs_ret.err_value:
@@ -89,7 +94,12 @@ class QuipAPI:
     def get(request: HttpRequest, quip_ulid: str):
         log.info("request", quip_ulid=quip_ulid)
 
-        obj_ret = get_quip(quip_ulid)
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        obj_ret = get_quip(user_id, quip_ulid)
         if obj_ret.is_err:
             message = obj_ret.err_value.message
             match obj_ret.err_value:

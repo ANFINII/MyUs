@@ -2,7 +2,7 @@ from typing import Any, assert_never
 from django.db.models import Exists, OuterRef, Q
 from django.db.models.functions import Now
 from django.db.models.query import QuerySet
-from myus.db.models.interaction import Comment, Message
+from myus.db.models.interaction import Comment, Message, Quip
 from myus.db.models.media import Video, Audio, Blog, Comic, Picture, Chat
 from myus.db.models.notification import Notification
 from myus.db.models.product import Price, ProductItem
@@ -111,6 +111,8 @@ class NotificationRepository(NotificationInterface):
                     content_map.update({f"{object_type.value}:{o.id}": o for o in comments if o.id in comment_media_ulids})
                 case NotificationObjectType.MESSAGE:
                     content_map.update({f"{object_type.value}:{o.id}": o for o in Message.objects.select_related("chat", "parent").filter(id__in=obj_ids)})
+                case NotificationObjectType.QUIP:
+                    content_map.update({f"{object_type.value}:{o.id}": o for o in Quip.objects.select_related("parent").filter(id__in=obj_ids, deleted_at__isnull=True)})
                 case NotificationObjectType.PRICE:
                     prices = list(Price.objects.filter(id__in=obj_ids))
                     channel_names = {i.product_id: i.channel.name for i in ProductItem.objects.select_related("channel").filter(product_id__in=[p.product_id for p in prices], channel__isnull=False) if i.channel is not None}

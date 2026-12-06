@@ -7,6 +7,8 @@ def convert_quip(obj: QuipDTO) -> QuipOut:
     return QuipOut(
         ulid=obj.ulid,
         text=obj.text,
+        like_count=obj.like_count,
+        is_like=obj.is_like,
         created_at=obj.created_at,
         updated_at=obj.updated_at,
         author=convert_author(obj.author),

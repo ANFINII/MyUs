@@ -156,7 +156,7 @@ class MessagePollVote(models.Model):
 class Quip(models.Model):
     """Quip"""
     id         = models.BigAutoField(primary_key=True)
-    ulid       = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    ulid       = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
     author     = models.ForeignKey(User, on_delete=models.CASCADE)
     parent     = models.ForeignKey("self", on_delete=models.CASCADE, related_name="reply", null=True)
     text       = models.TextField()

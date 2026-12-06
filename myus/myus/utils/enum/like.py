@@ -9,3 +9,4 @@ class LikeObjectType(str, Enum):
     PICTURE = "Picture"
     CHAT = "Chat"
     COMMENT = "Comment"
+    QUIP = "Quip"
