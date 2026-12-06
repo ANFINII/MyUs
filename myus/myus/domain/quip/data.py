@@ -11,6 +11,7 @@ class QuipData:
     parent_id: int | None
     text: str
     like_count: int
+    repost_count: int
     deleted_at: datetime | None
     created_at: datetime
     updated_at: datetime

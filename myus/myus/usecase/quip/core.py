@@ -5,22 +5,24 @@ from myus.domain.subscribe.interface import FilterOption as SubscribeFilterOptio
 from myus.domain.follow.interface import FilterOption as FollowFilterOption, FollowInterface, PageOption as FollowPageOption, SortOption as FollowSortOption
 from myus.domain.quip.data import QuipData, QuipNoteData
 from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption
+from myus.domain.quip.repost.data import QuipRepostData
+from myus.domain.quip.repost.interface import FilterOption as RepostFilterOption, PageOption as RepostPageOption, QuipRepostInterface, SortOption as RepostSortOption
 from myus.domain.quip.validation import validate_image_count, validate_note_count
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
-from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, WriteError
+from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, ValidationError, WriteError
 from myus.utils.enum.like import LikeObjectType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.file import delete_stored_files, public_storage
 from myus.utils.functions.media import save_quip_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
-from .convert import convert_quip_upload, delete_quip_data, get_quip_data, get_quips_data, save_quip_data
-from .dto import QuipCreateDTO, QuipDTO
+from .convert import convert_quip_upload, delete_quip_data, get_quip_data, get_quips_data, get_timeline_entries_data, save_quip_data
+from .dto import QuipCreateDTO, QuipDTO, QuipRepostDTO
 from ..channel.core import get_channel_data
 from ..like.convert import save_like_data
 from ..notification.convert import create_notification_data, delete_notification_data
-from ..user.convert import get_author_data
+from ..user.convert import get_author_data, get_author_map_data
 from ..user.core import get_user_data
 from ..user.dto import LikeDTO
 
@@ -78,6 +80,7 @@ def create_quip(user_id: int, input: QuipCreateDTO, images: list[UploadedFile]) 
         parent_id=parent_id,
         text=input.text,
         like_count=0,
+        repost_count=0,
         deleted_at=None,
         created_at=datetime.min,
         updated_at=datetime.min,
@@ -149,7 +152,6 @@ def list_quip(user_id: int | None, author_ulid: str, parent_ulid: str, limit: in
 
 @Result.shield_exception()
 def list_timeline(user_id: int, limit: int, offset: int) -> Result[list[QuipDTO], FatalError]:
-    repo = injector.get(QuipInterface)
     follow_repo = injector.get(FollowInterface)
     follow_ids_ret = follow_repo.get_ids(FollowFilterOption(follower_id=user_id, is_active=True), FollowSortOption(), FollowPageOption())
     if follow_ids_ret.is_err:
@@ -175,17 +177,23 @@ def list_timeline(user_id: int, limit: int, offset: int) -> Result[list[QuipDTO]
 
     subscribes = subscribes_ret.ok_value
     channel_ids = [s.channel_id for s in subscribes]
-    ids_ret = repo.get_ids(FilterOption(author_ids=author_ids, channel_ids=channel_ids, is_parent=True), SortOption(), PageOption(limit=limit, offset=offset))
-    if ids_ret.is_err:
-        return Result.err(ids_ret.err_value)
+    entries_ret = get_timeline_entries_data(author_ids, channel_ids, offset + limit)
+    if entries_ret.is_err:
+        return Result.err(entries_ret.err_value)
 
-    ids = ids_ret.ok_value
-    objs_ret = get_quips_data(ids, user_id)
+    entries = entries_ret.ok_value[offset:offset + limit]
+    objs_ret = get_quips_data([e[0] for e in entries], user_id)
     if objs_ret.is_err:
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    return Result.ok(objs)
+    reposter_map_ret = get_author_map_data(list({e[2] for e in entries if e[2] is not None}))
+    if reposter_map_ret.is_err:
+        return Result.err(reposter_map_ret.err_value)
+
+    reposter_map = reposter_map_ret.ok_value
+    data = [replace(o, reposter=reposter_map[e[2]], reposted_at=e[1]) if e[2] is not None else o for o, e in zip(objs, entries)]
+    return Result.ok(data)
 
 
 @Result.shield_exception()
@@ -282,6 +290,46 @@ def delete_quip_note(user_id: int, quip_ulid: str, note_ulid: str) -> Result[Non
         return Result.err(save_ret.err_value)
 
     return Result.ok(None)
+
+
+@Result.shield_exception()
+def repost_quip(user_id: int, quip_ulid: str) -> Result[QuipRepostDTO, WriteError]:
+    repo = injector.get(QuipRepostInterface)
+    obj_ret = get_quip_data(quip_ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
+
+    obj = obj_ret.ok_value
+    if obj is None:
+        return Result.err(NotFoundError("error.quipNotFound"))
+
+    if obj.author_id == user_id:
+        return Result.err(ForbiddenError("error.repostSelf"))
+
+    if obj.parent_id is not None:
+        return Result.err(ValidationError("error.repostReply"))
+
+    ids_ret = repo.get_ids(RepostFilterOption(user_id=user_id, quip_id=obj.id), RepostSortOption(), RepostPageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    is_repost = len(ids) == 0
+    if is_repost:
+        save_ret = repo.bulk_save([QuipRepostData(id=0, user_id=user_id, quip_id=obj.id, created_at=datetime.min)])
+        if save_ret.is_err:
+            return Result.err(save_ret.err_value)
+    else:
+        delete_ret = repo.bulk_delete(ids)
+        if delete_ret.is_err:
+            return Result.err(delete_ret.err_value)
+
+    count_ret = repo.count(RepostFilterOption(quip_id=obj.id))
+    if count_ret.is_err:
+        return Result.err(count_ret.err_value)
+
+    repost_count = count_ret.ok_value
+    return Result.ok(QuipRepostDTO(repost_count=repost_count, is_repost=is_repost))
 
 
 @Result.shield_exception()

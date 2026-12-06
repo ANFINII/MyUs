@@ -11593,6 +11593,58 @@
           "Quip"
         ]
       }
+    },
+    "/api/quip/{quip_ulid}/repost": {
+      "post": {
+        "operationId": "myus_adapter_inbound_quip_router_save_repost",
+        "summary": "Save Repost",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "quip_ulid",
+            "schema": {
+              "title": "Quip Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuipRepostOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Quip"
+        ]
+      }
     }
   },
   "components": {
@@ -19085,9 +19137,29 @@
             "title": "Like Count",
             "type": "integer"
           },
+          "repost_count": {
+            "title": "Repost Count",
+            "type": "integer"
+          },
           "is_like": {
             "title": "Is Like",
             "type": "boolean"
+          },
+          "is_repost": {
+            "title": "Is Repost",
+            "type": "boolean"
+          },
+          "reposted_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reposted At"
           },
           "created_at": {
             "format": "date-time",
@@ -19125,19 +19197,33 @@
                 "type": "null"
               }
             ]
+          },
+          "reposter": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AuthorOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
           "ulid",
           "text",
           "like_count",
+          "repost_count",
           "is_like",
+          "is_repost",
+          "reposted_at",
           "created_at",
           "updated_at",
           "author",
           "images",
           "notes",
-          "channel"
+          "channel",
+          "reposter"
         ],
         "title": "QuipOut",
         "type": "object"
@@ -19229,6 +19315,24 @@
           "text"
         ],
         "title": "QuipNoteCreateIn",
+        "type": "object"
+      },
+      "QuipRepostOut": {
+        "properties": {
+          "repost_count": {
+            "title": "Repost Count",
+            "type": "integer"
+          },
+          "is_repost": {
+            "title": "Is Repost",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "repost_count",
+          "is_repost"
+        ],
+        "title": "QuipRepostOut",
         "type": "object"
       }
     }

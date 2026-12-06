@@ -77,6 +77,8 @@
     "quipNotFound": "Quip not found",
     "noteNotFound": "Note not found",
     "noteLimit": "You can add up to 5 notes",
+    "repostSelf": "You cannot repost your own quip",
+    "repostReply": "You cannot repost a reply",
     "quipCreateFailed": "Failed to post the quip",
     "noteCreateFailed": "Failed to add the note",
     "quipDeleteFailed": "Failed to delete the quip",

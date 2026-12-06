@@ -1,13 +1,13 @@
 from typing import assert_never
 from ninja import File, Form, Query, Router
 from django.http import HttpRequest
-from myus.usecase.quip.core import create_quip, create_quip_note, delete_quip, delete_quip_note, get_quip, list_quip, list_timeline
+from myus.usecase.quip.core import create_quip, create_quip_note, delete_quip, delete_quip_note, get_quip, list_quip, list_timeline, repost_quip
 from myus.usecase.quip.dto import QuipCreateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
 from .convert import convert_quip, convert_quips
-from .schema import QuipCreateIn, QuipListIn, QuipNoteCreateIn, QuipOut, QuipTimelineIn
+from .schema import QuipCreateIn, QuipListIn, QuipNoteCreateIn, QuipOut, QuipRepostOut, QuipTimelineIn
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut, SuccessOut, UploadedFiles
 
@@ -203,4 +203,35 @@ class QuipAPI:
                     assert_never(delete_ret.err_value)
 
         return 200, SuccessOut(message="OK")
+
+    @staticmethod
+    @router.post("/{quip_ulid}/repost", response={200: QuipRepostOut, 400: ErrorOut, 500: ErrorOut})
+    def save_repost(request: HttpRequest, quip_ulid: str):
+        log.info("request", quip_ulid=quip_ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        repost_ret = repost_quip(user_id, quip_ulid)
+        if repost_ret.is_err:
+            message = repost_ret.err_value.message
+            match repost_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(repost_ret.err_value)
+
+        repost = repost_ret.ok_value
+        return 200, QuipRepostOut(repost_count=repost.repost_count, is_repost=repost.is_repost)
 

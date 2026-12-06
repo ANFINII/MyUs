@@ -216,3 +216,20 @@ class QuipNote(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["quip", "sequence"], name="uq_quip_note_quip_id_sequence"),
         ]
+
+
+class QuipRepost(models.Model):
+    """QuipRepost"""
+    id         = models.BigAutoField(primary_key=True)
+    user       = models.ForeignKey(User, on_delete=models.CASCADE, related_name="quip_reposts")
+    quip       = models.ForeignKey(Quip, on_delete=models.CASCADE, related_name="reposts")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "quip_repost"
+        verbose_name_plural = "06 QuipRepost"
+        constraints = [models.UniqueConstraint(fields=["user", "quip"], name="uq_quip_repost_user_id_quip_id")]
+        indexes = [
+            models.Index(fields=["quip"], name="ix_quip_repost_quip"),
+            models.Index(fields=["user", "-created_at"], name="ix_quip_repost_user_created"),
+        ]

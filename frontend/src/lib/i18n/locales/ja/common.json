@@ -77,6 +77,8 @@
     "quipNotFound": "Quip が見つかりません",
     "noteNotFound": "追記が見つかりません",
     "noteLimit": "追記は5件までです",
+    "repostSelf": "自分の Quip はリポストできません",
+    "repostReply": "返信はリポストできません",
     "quipCreateFailed": "Quip を送れませんでした",
     "noteCreateFailed": "追記できませんでした",
     "quipDeleteFailed": "Quip を削除できませんでした",
