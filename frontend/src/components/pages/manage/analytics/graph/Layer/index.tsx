@@ -2,10 +2,10 @@ import { useTranslation } from 'react-i18next'
 import { AnalyticsViewerLayerOut } from 'api/schema/analytics'
 import cx from 'utils/functions/cx'
 import { useAnalytics } from 'components/hooks/useAnalytics'
+import style from '../Graph.module.scss'
 import AnalyticsLegend, { AnalyticsLegendItem } from '../../Legend'
 import AnalyticsNote from '../../Note'
 import AnalyticsSection from '../../Section'
-import style from '../Graph.module.scss'
 
 const LAYERS = ['once', 'occasional', 'frequent'] as const
 

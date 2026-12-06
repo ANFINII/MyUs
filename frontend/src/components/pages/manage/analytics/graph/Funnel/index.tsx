@@ -2,9 +2,9 @@ import { useTranslation } from 'react-i18next'
 import { AnalyticsSeriesOut } from 'api/schema/analytics'
 import { AnalyticsMetric } from 'utils/constants/enum'
 import { useAnalytics } from 'components/hooks/useAnalytics'
+import style from '../Graph.module.scss'
 import AnalyticsNote from '../../Note'
 import AnalyticsSection from '../../Section'
-import style from '../Graph.module.scss'
 
 const MIN_WIDTH = 3
 

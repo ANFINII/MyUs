@@ -2,9 +2,9 @@ import { useTranslation } from 'react-i18next'
 import { AnalyticsSourceOut } from 'api/schema/analytics'
 import cx from 'utils/functions/cx'
 import { useAnalytics } from 'components/hooks/useAnalytics'
+import style from '../Graph.module.scss'
 import AnalyticsNote from '../../Note'
 import AnalyticsSection from '../../Section'
-import style from '../Graph.module.scss'
 
 interface Props {
   sources: AnalyticsSourceOut[]

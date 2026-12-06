@@ -4,10 +4,10 @@ import { AnalyticsMetric } from 'utils/constants/enum'
 import { toDate } from 'utils/functions/datetime'
 import { useAnalytics } from 'components/hooks/useAnalytics'
 import Chart from 'components/parts/Chart'
+import style from '../Graph.module.scss'
 import AnalyticsLegend, { AnalyticsLegendItem } from '../../Legend'
 import AnalyticsNote from '../../Note'
 import AnalyticsSection from '../../Section'
-import style from '../Graph.module.scss'
 
 const COMPARE_DAYS = 3
 const DAY_MS = 24 * 60 * 60 * 1000
