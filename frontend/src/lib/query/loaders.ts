@@ -68,7 +68,7 @@ import {
 } from 'lib/query/options'
 import { viewSource } from 'lib/source'
 import { postMediaView } from 'api/internal/media/common'
-import { postUserpageView } from 'api/internal/user'
+import { getUserMe, postUserpageView } from 'api/internal/user'
 import { MediaType } from 'utils/constants/enum'
 import { AD_PRICE_PARAMS } from 'utils/functions/advertise'
 import { analyticsCompareParams, analyticsParams, capitalize, homeParams, mediaParams, pageParams, quipTab, searchParams, selectChannelUlid, watchHistoryParams } from 'utils/functions/common'
@@ -185,8 +185,8 @@ export const subscribeChannelsLoader = ({ queryClient }: PageLoad<object>) => qu
 export const watchLaterVideosLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(watchLaterVideosQuery())
 export const watchHistoryLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(watchHistoryQuery(watchHistoryParams(search)))
 export const quipsLoader = async ({ queryClient, search }: PageLoad<object>) => {
-  const user = await queryClient.query(userQuery())
-  return queryClient.query(quipsQuery(quipTab(search, user.isActive)))
+  const userRet = await getUserMe()
+  return queryClient.query(quipsQuery(quipTab(search, !userRet.isErr())))
 }
 export const quipLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => Promise.all([queryClient.query(quipRepliesQuery(params.ulid)), queryClient.query(quipQuery(params.ulid))])
 
