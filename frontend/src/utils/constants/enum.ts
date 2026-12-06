@@ -266,6 +266,11 @@ export enum MediaSort {
   Trending = 'Trending',
 }
 
+export enum QuipTab {
+  Follow = 'follow',
+  New = 'new',
+}
+
 export enum UserpageTab {
   Info = 'info',
   Posts = 'posts',

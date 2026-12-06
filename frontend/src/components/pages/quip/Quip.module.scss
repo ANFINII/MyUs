@@ -1,0 +1,19 @@
+.quip {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(600px, 100%);
+  margin: 16px auto;
+
+  .empty {
+    padding: 32px 0;
+    font-size: 14px;
+    text-align: center;
+    color: rgb(120, 120, 120);
+  }
+
+  .more {
+    display: flex;
+    justify-content: center;
+  }
+}

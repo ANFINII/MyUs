@@ -295,7 +295,7 @@ BE の router と FE の `api/internal` の関数の対応。
 |---|---|---|---|
 | `save_media` | POST | `/api/media/interaction/like/media` | `postLikeMedia`（media/interaction/like.ts） |
 | `save_comment` | POST | `/api/media/interaction/like/comment` | `postLikeComment`（media/interaction/like.ts） |
-| `save_quip` | POST | `/api/media/interaction/like/quip` | なし（FE の PR で足す） |
+| `save_quip` | POST | `/api/media/interaction/like/quip` | `postLikeQuip`（media/interaction/like.ts） |
 
 ## CommentAPI
 
@@ -329,11 +329,11 @@ BE の router と FE の `api/internal` の関数の対応。
 
 | メソッド | HTTP | URL | FE の関数 |
 |---|---|---|---|
-| `create` | POST | `/api/quip` | なし（FE の PR で足す） |
-| `list_timeline` | GET | `/api/quip/timeline` | なし（FE の PR で足す） |
-| `list` | GET | `/api/quip` | なし（FE の PR で足す） |
-| `get` | GET | `/api/quip/{quip_ulid}` | なし（FE の PR で足す） |
-| `delete` | DELETE | `/api/quip/{quip_ulid}` | なし（FE の PR で足す） |
+| `create` | POST | `/api/quip` | `postQuip`（quip.ts） |
+| `list_timeline` | GET | `/api/quip/timeline` | `getQuipTimeline`（quip.ts） |
+| `list` | GET | `/api/quip` | `getQuips`（quip.ts） |
+| `get` | GET | `/api/quip/{quip_ulid}` | `getQuip`（quip.ts） |
+| `delete` | DELETE | `/api/quip/{quip_ulid}` | `deleteQuip`（quip.ts） |
 
 ## AdvertiseAPI
 

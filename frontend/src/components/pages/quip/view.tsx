@@ -1,0 +1,72 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { errorMessage } from 'lib/error'
+import { getQuips, getQuipTimeline } from 'api/internal/quip'
+import { QuipOut } from 'api/schema/quip'
+import { FetchError, QuipTab } from 'utils/constants/enum'
+import { QUIP_PAGE_SIZE } from 'utils/functions/common'
+import { useLoading } from 'components/hooks/useLoading'
+import { useRouter } from 'components/hooks/useRouter'
+import { useToast } from 'components/hooks/useToast'
+import { useUser } from 'components/hooks/useUser'
+import Main from 'components/layout/Main'
+import Button from 'components/parts/Button'
+import Tabs from 'components/parts/Tabs'
+import QuipForm from 'components/widgets/Quip/Form'
+import QuipItem from 'components/widgets/Quip/Item'
+import style from './Quip.module.scss'
+
+interface Props {
+  data: QuipOut[]
+  tab: QuipTab
+}
+
+export default function Quips(props: Props): React.JSX.Element {
+  const { data, tab } = props
+
+  const router = useRouter()
+  const { t } = useTranslation()
+  const { user } = useUser()
+  const { handleToast } = useToast()
+  const { loading, handleLoading } = useLoading()
+  const [isMore, setIsMore] = useState<boolean>(data.length === QUIP_PAGE_SIZE)
+  const [quips, setQuips] = useState<QuipOut[]>(data)
+
+  const tabItems = [
+    { key: QuipTab.Follow, label: t('quip.tab.follow') },
+    { key: QuipTab.New, label: t('quip.tab.new') },
+  ]
+
+  const handleTab = (key: QuipTab) => router.push({ pathname: '/quip', query: { tab: key } })
+  const handleCreate = (quip: QuipOut) => setQuips([quip, ...quips])
+  const handleDelete = (ulid: string) => setQuips(quips.filter((q) => q.ulid !== ulid))
+
+  const handleMore = async () => {
+    handleLoading(true)
+    const params = { limit: QUIP_PAGE_SIZE, offset: quips.length }
+    const ret = tab === QuipTab.Follow ? await getQuipTimeline(params) : await getQuips(params)
+    handleLoading(false)
+    if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Get), true)
+    const items = ret.value.filter((item) => !quips.some((q) => q.ulid === item.ulid))
+    setQuips([...quips, ...items])
+    setIsMore(ret.value.length === QUIP_PAGE_SIZE)
+  }
+
+  return (
+    <Main title="Quip" size="m">
+      <div className={style.quip}>
+        {user.isActive && <Tabs items={tabItems} selected={tab} onSelect={handleTab} />}
+        <QuipForm onCreate={handleCreate} />
+        {quips.length === 0 && <p className={style.empty}>{t('quip.empty')}</p>}
+        {quips.map((quip) => (
+          <QuipItem key={quip.ulid} quip={quip} onDelete={handleDelete} />
+        ))}
+        {isMore && (
+          <div className={style.more}>
+            <Button color="white" size="s" name={t('quip.more')} loading={loading} onClick={handleMore} />
+          </div>
+        )}
+      </div>
+    </Main>
+  )
+}

@@ -42,6 +42,7 @@ import {
   passwordResetLoader,
   pictureLoader,
   picturesLoader,
+  quipsLoader,
   seriesLoader,
   playlistLoader,
   playlistsLoader,
@@ -110,6 +111,8 @@ export const routeTree = rootRoute.addChildren([
   page('/media/chat/$ulid/thread/$messageUlid', () => import('components/pages/media/chat/detail'), chatThreadLoader),
   page('/media/chat/$ulid/thread/$messageUlid/$focusUlid', () => import('components/pages/media/chat/detail'), chatThreadLoader),
   page('/media/$type/$ulid/relation', () => import('components/pages/media/relation'), relationChildrenLoader),
+
+  page('/quip', () => import('components/pages/quip'), quipsLoader),
 
   page('/menu/channel', () => import('components/pages/menu/channel'), subscribeChannelsLoader),
   page('/menu/watch-later', () => import('components/pages/menu/watch-later'), watchLaterVideosLoader),

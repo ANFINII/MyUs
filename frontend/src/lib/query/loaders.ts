@@ -42,6 +42,7 @@ import {
   paymentSubscriptionQuery,
   pictureQuery,
   picturesQuery,
+  quipsQuery,
   settingMypageQuery,
   settingCustomQuery,
   settingNotificationQuery,
@@ -68,7 +69,7 @@ import { postMediaView } from 'api/internal/media/common'
 import { postUserpageView } from 'api/internal/user'
 import { MediaType } from 'utils/constants/enum'
 import { AD_PRICE_PARAMS } from 'utils/functions/advertise'
-import { analyticsCompareParams, analyticsParams, capitalize, homeParams, mediaParams, pageParams, searchParams, selectChannelUlid, watchHistoryParams } from 'utils/functions/common'
+import { analyticsCompareParams, analyticsParams, capitalize, homeParams, mediaParams, pageParams, quipTab, searchParams, selectChannelUlid, watchHistoryParams } from 'utils/functions/common'
 import { hasPlanFeature } from 'utils/functions/user'
 
 export interface PageLoad<TParams> {
@@ -181,6 +182,11 @@ export const userpageLoader = ({ queryClient, params, search }: PageLoad<{ ulid:
 export const subscribeChannelsLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(subscribeChannelsQuery())
 export const watchLaterVideosLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(watchLaterVideosQuery())
 export const watchHistoryLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(watchHistoryQuery(watchHistoryParams(search)))
+export const quipsLoader = async ({ queryClient, search }: PageLoad<object>) => {
+  const user = await queryClient.query(userQuery())
+  return queryClient.query(quipsQuery(quipTab(search, user.isActive)))
+}
+
 export const followeesLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(followeesQuery(searchParams(search)))
 export const followersLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(followersQuery(searchParams(search)))
 

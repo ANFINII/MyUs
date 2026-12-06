@@ -74,9 +74,9 @@
     "pollClosed": "この投票は締め切られています",
     "pollVoteFailed": "投票に失敗しました",
     "pollCloseFailed": "投票を締め切れませんでした",
-    "quipNotFound": "ひとことが見つかりません",
-    "quipCreateFailed": "ひとことの投稿に失敗しました",
-    "quipDeleteFailed": "ひとことの削除に失敗しました",
+    "quipNotFound": "Quip が見つかりません",
+    "quipCreateFailed": "Quip を送れませんでした",
+    "quipDeleteFailed": "Quip を削除できませんでした",
     "aiPlanRequired": "AI 連携は有料プランで使えます",
     "aiKeyInvalid": "API キーが正しくありません",
     "aiNotConnected": "カスタム設定で AI 連携をしてください",
@@ -1094,6 +1094,22 @@
     "unpublished": "非公開に設定されています"
   },
   "toc": "目次",
+  "quip": {
+    "placeholder": "いま伝えたいことを入力",
+    "loginRequired": "発信するにはログインが必要です",
+    "submit": "発信する",
+    "more": "もっと見る",
+    "empty": "まだ発信がありません",
+    "tab": {
+      "follow": "フォロー中",
+      "new": "新着"
+    },
+    "image": {
+      "label": "画像",
+      "add": "画像を追加",
+      "hint": "{{count}}枚まで。JPEG・PNG・GIF・WEBP"
+    }
+  },
   "comment": {
     "total": "コメント総数",
     "placeholder": "コメントを入力",
@@ -1161,6 +1177,10 @@
     "commentDelete": {
       "title": "コメントの削除",
       "confirm": "このコメントを削除しますか？"
+    },
+    "quipDelete": {
+      "title": "Quip の削除",
+      "confirm": "この Quip を削除しますか？返信も一緒に消えます"
     },
     "messageDelete": {
       "title": "メッセージの削除",

@@ -13,3 +13,7 @@ export interface LikeMediaIn {
 export interface LikeCommentIn {
   ulid: string
 }
+
+export interface LikeQuipIn {
+  ulid: string
+}
