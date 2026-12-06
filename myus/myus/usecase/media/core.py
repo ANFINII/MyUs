@@ -1,3 +1,4 @@
+from myus.domain.media.chat.data import ChatData
 from myus.domain.media.common import FilterOption, PageOption, SortOption
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, NotFoundError, Result
@@ -6,7 +7,7 @@ from myus.utils.enum.media import MediaSort, MediaType
 from myus.utils.functions.map import prefecture_region
 from myus.utils.functions.transaction import atomic_result
 from .common import get_media_repository, save_view_count_data
-from .dto import HomeDTO
+from .dto import HomeDTO, MediaLinkDTO
 from .main.audio.core import get_audios
 from .main.blog.core import get_blogs
 from .main.chat.core import get_chats
@@ -50,6 +51,28 @@ def get_home(limit: int, search: str, sort: MediaSort) -> Result[HomeDTO, FatalE
     pictures, _ = pictures_ret.ok_value
     chats, _ = chats_ret.ok_value
     return Result.ok(HomeDTO(videos=videos, audios=audios, blogs=blogs, comics=comics, pictures=pictures, chats=chats))
+
+
+@Result.shield_exception()
+def get_media_link(media_type: MediaType, ulid: str) -> Result[MediaLinkDTO, FindError]:
+    repo = get_media_repository(media_type)
+    ids_ret = repo.get_ids(FilterOption(ulid=ulid, is_published=True), SortOption(), PageOption(limit=1))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    if len(ids) == 0:
+        log.info("not found", ulid=ulid)
+        return Result.err(NotFoundError("error.mediaNotFound"))
+
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    obj = objs[0]
+    image = "" if isinstance(obj, ChatData) else obj.image
+    return Result.ok(MediaLinkDTO(media_type=media_type, ulid=obj.ulid, title=obj.title, image=image, channel_name=obj.channel.name))
 
 
 @Result.shield_exception()

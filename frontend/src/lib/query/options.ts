@@ -7,7 +7,7 @@ import { getPasswordResetVerify, getSignupVerify } from 'api/internal/auth'
 import { getChannels, getChannelSubscribe } from 'api/internal/channel'
 import { getPlaylistsMe, getPlaylists, getPlaylist } from 'api/internal/media/collection/playlist'
 import { getSeriesListMe, getSeriesMe, getSeriesList, getSeries } from 'api/internal/media/collection/series'
-import { getWatchLater, getWatchHistory } from 'api/internal/media/common'
+import { getMediaLink, getWatchLater, getWatchHistory } from 'api/internal/media/common'
 import { getVideoMe, getAudioMe, getBlogMe, getComicMe, getPictureMe, getChatMe, getVideo, getAudio, getBlog, getComic, getPicture, getChat } from 'api/internal/media/detail'
 import { getMessageLinks } from 'api/internal/media/interaction/message'
 import { getHome, getVideosMe, getAudiosMe, getBlogsMe, getComicsMe, getPicturesMe, getChatsMe, getVideos, getAudios, getBlogs, getComics, getPictures, getChats } from 'api/internal/media/list'
@@ -21,7 +21,7 @@ import { AdvertisePriceIn } from 'api/schema/advertise'
 import { AnalyticsAiHistoryIn, AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { SearchIn } from 'api/schema/common'
 import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
-import { AnalyticsPeriod, QuipTab } from 'utils/constants/enum'
+import { AnalyticsPeriod, MediaType, QuipTab } from 'utils/constants/enum'
 import { quipParams } from 'utils/functions/common'
 
 export const userQuery = () => queryOptions({ queryKey: queryKeys.user, queryFn: () => toQuery(getUserMe()), refetchOnMount: false })
@@ -49,6 +49,8 @@ export const blogQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.me
 export const comicQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaComic(ulid), queryFn: () => toQuery(getComic(ulid)), refetchOnMount: false })
 export const pictureQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaPicture(ulid), queryFn: () => toQuery(getPicture(ulid)), refetchOnMount: false })
 export const chatQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaChat(ulid), queryFn: () => toQuery(getChat(ulid)), refetchOnMount: false })
+
+export const mediaLinkQuery = (mediaType: MediaType, ulid: string) => queryOptions({ queryKey: queryKeys.mediaLink(mediaType, ulid), queryFn: () => toQuery(getMediaLink(mediaType, ulid)), refetchOnMount: false })
 
 export const messageLinksQuery = (ulids: string[]) =>
   queryOptions({ queryKey: queryKeys.messageLinks(ulids), queryFn: () => toQuery(getMessageLinks(ulids)), enabled: ulids.length > 0, refetchOnMount: false })

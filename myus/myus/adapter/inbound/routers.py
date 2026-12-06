@@ -19,7 +19,7 @@ from .media.main.video.router import VideoAPI
 from .media.metadata.category.router import CategoryAPI
 from .media.metadata.hashtag.router import HashtagAPI
 from .media.metadata.relation.router import RelationAPI
-from .media.router import HomeAPI, MediaViewAPI
+from .media.router import HomeAPI, MediaLinkAPI, MediaViewAPI
 from .payment.router import PaymentAPI
 from .quip.router import QuipAPI
 from .setting.router import SettingProfileAPI, SettingMypageAPI, SettingCustomAPI, SettingNotificationAPI
@@ -43,6 +43,7 @@ api.add_router("/setting/custom", SettingCustomAPI().router, tags=["Setting"])
 api.add_router("/setting/notification", SettingNotificationAPI().router, tags=["Setting"])
 
 api.add_router("/media/home", HomeAPI().router, tags=["Media Home"])
+api.add_router("/media/link", MediaLinkAPI().router, tags=["Media Link"])
 api.add_router("/media/view", MediaViewAPI().router, tags=["Media View"])
 
 api.add_router("/media/video", VideoAPI().router, tags=["Media Video"])

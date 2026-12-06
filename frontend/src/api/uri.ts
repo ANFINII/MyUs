@@ -79,6 +79,7 @@ export const apiSettingNotification = base + '/setting/notification'
 
 // Media
 export const apiHome = base + '/media/home'
+export const apiMediaLink = base + '/media/link'
 export const apiMediaView = base + '/media/view'
 
 export const apiVideosMe = base + '/media/video/me'

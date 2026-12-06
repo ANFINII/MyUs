@@ -3,9 +3,10 @@ import { ApiOut, apiOut } from 'lib/error'
 import { HiresUrlOut, PictureUrlOut, VideoOut } from 'api/schema/media'
 import { WatchHistoryDeleteIn, WatchHistoryIn, WatchHistoryListOut } from 'api/schema/media/collection/watchHistory'
 import { WatchLaterIn, WatchLaterOut } from 'api/schema/media/collection/watchLater'
-import { MediaViewOut } from 'api/schema/media/common'
+import { MediaLinkOut, MediaViewOut } from 'api/schema/media/common'
 import { MediaViewIn } from 'api/schema/media/common'
-import { apiHires, apiPictureUrl, apiMediaView, apiWatchLater, apiWatchHistory } from 'api/uri'
+import { apiHires, apiPictureUrl, apiMediaLink, apiMediaView, apiWatchLater, apiWatchHistory } from 'api/uri'
+import { MediaType } from 'utils/constants/enum'
 import { camelSnake } from 'utils/functions/convert'
 
 export const getHires = async (ulid: string): Promise<ApiOut<HiresUrlOut>> => {
@@ -14,6 +15,10 @@ export const getHires = async (ulid: string): Promise<ApiOut<HiresUrlOut>> => {
 
 export const getPictureUrl = async (ulid: string): Promise<ApiOut<PictureUrlOut>> => {
   return await apiOut(apiClient('json').get(apiPictureUrl(ulid)))
+}
+
+export const getMediaLink = async (mediaType: MediaType, ulid: string): Promise<ApiOut<MediaLinkOut>> => {
+  return await apiOut(apiClient('json').get(apiMediaLink, { params: camelSnake({ mediaType, ulid }) }))
 }
 
 export const postMediaView = async (request: MediaViewIn): Promise<ApiOut<MediaViewOut>> => {

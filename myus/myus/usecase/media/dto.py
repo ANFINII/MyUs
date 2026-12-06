@@ -35,6 +35,15 @@ class WatchHistoryDTO:
 
 
 @dataclass(frozen=True, slots=True)
+class MediaLinkDTO:
+    media_type: MediaType
+    ulid: str
+    title: str
+    image: str
+    channel_name: str
+
+
+@dataclass(frozen=True, slots=True)
 class MediaCreateDTO:
     ulid: str
 
