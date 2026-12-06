@@ -16,6 +16,7 @@ import CountLike from 'components/parts/Count/Like'
 import CountRepost from 'components/parts/Count/Repost'
 import ExImage from 'components/parts/ExImage'
 import IconEdit from 'components/parts/Icon/Edit'
+import IconInfo from 'components/parts/Icon/Info'
 import IconPlus from 'components/parts/Icon/Plus'
 import IconRepost from 'components/parts/Icon/Repost'
 import IconTrash from 'components/parts/Icon/Trash'
@@ -136,11 +137,12 @@ export default function QuipItem(props: Props): React.JSX.Element {
               {notes.map((note) => (
                 <li key={note.ulid} className={style.note}>
                   <div className={style.note_info}>
-                    <span>{t('quip.note.label')}</span>
-                    <time>{formatTimeAgo(note.createdAt)}</time>
+                    <IconInfo size="14" className={style.note_icon} />
+                    <span className={style.note_label}>{t('quip.note.label')}</span>
+                    <time title={formatDatetime(note.createdAt)}>{formatTimeAgo(note.createdAt)}</time>
                     {isAuthor && <ButtonClose title={t('action.delete')} size="s" className={style.note_close} onClick={handleNoteDelete(note.ulid)} />}
                   </div>
-                  <p className={style.text}>{note.text}</p>
+                  <p className={style.note_text}>{note.text}</p>
                 </li>
               ))}
             </ul>

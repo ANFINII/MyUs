@@ -9,11 +9,8 @@ import { QUIP_IMAGE_MAX, QUIP_TEXT_MAX } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
-import { useUser } from 'components/hooks/useUser'
-import AvatarLink from 'components/parts/Avatar/Link'
-import TextareaLine from 'components/parts/Input/Textarea/Line'
+import Textarea from 'components/parts/Input/Textarea'
 import Modal from 'components/parts/Modal'
-import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import ImageListEditor from 'components/widgets/ImageListEditor'
 import style from './QuipCreate.module.scss'
@@ -28,7 +25,6 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
   const { open, onClose, onCreate } = props
 
   const { t } = useTranslation()
-  const { user } = useUser()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const [text, setText] = useState<string>('')
@@ -61,16 +57,13 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
         { name: t('action.cancel'), color: 'white', onClick: onClose },
       ]}
     >
-      <HStack gap="4" align="start">
-        <AvatarLink src={user.avatar} ulid={user.ulid} title={user.nickname} />
-        <VStack gap="2" className="w_full">
-          <TextareaLine name="text" placeholder={t('quip.placeholder')} value={text} height={96} autoFocus onChange={handleText} onSubmit={handleSubmit} />
-          <ImageListEditor label={t('quip.image.label')} addLabel={t('quip.image.add')} hint={t('quip.image.hint', { count: QUIP_IMAGE_MAX })} items={images} max={QUIP_IMAGE_MAX} onChange={setImages} />
-          <span className={cx(style.count, isOver && style.over)}>
-            {text.length} / {QUIP_TEXT_MAX}
-          </span>
-        </VStack>
-      </HStack>
+      <VStack gap="4">
+        <Textarea label={t('quip.content')} name="content" placeholder={t('quip.placeholder')} value={text} height={96} autoFocus onChange={handleText} />
+        <ImageListEditor label={t('quip.image.label')} addLabel={t('quip.image.add')} hint={t('quip.image.hint', { count: QUIP_IMAGE_MAX })} items={images} max={QUIP_IMAGE_MAX} onChange={setImages} />
+        <span className={cx(style.count, isOver && style.over)}>
+          {text.length} / {QUIP_TEXT_MAX}
+        </span>
+      </VStack>
     </Modal>
   )
 }
