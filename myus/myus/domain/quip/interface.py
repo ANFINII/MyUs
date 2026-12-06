@@ -15,6 +15,7 @@ class FilterOption:
     ulid: str = ""
     author_id: int = 0
     author_ids: list[int] = field(default_factory=list)
+    channel_ids: list[int] = field(default_factory=list)
     parent_id: int = 0
     is_parent: bool | None = None
 

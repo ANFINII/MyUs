@@ -18848,6 +18848,29 @@
         "title": "MessageAiIn",
         "type": "object"
       },
+      "QuipChannelOut": {
+        "properties": {
+          "ulid": {
+            "title": "Ulid",
+            "type": "string"
+          },
+          "avatar": {
+            "title": "Avatar",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ulid",
+          "avatar",
+          "name"
+        ],
+        "title": "QuipChannelOut",
+        "type": "object"
+      },
       "QuipOut": {
         "properties": {
           "ulid": {
@@ -18878,6 +18901,16 @@
           },
           "author": {
             "$ref": "#/components/schemas/AuthorOut"
+          },
+          "channel": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuipChannelOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -18887,13 +18920,18 @@
           "is_like",
           "created_at",
           "updated_at",
-          "author"
+          "author",
+          "channel"
         ],
         "title": "QuipOut",
         "type": "object"
       },
       "QuipCreateIn": {
         "properties": {
+          "channel_ulid": {
+            "title": "Channel Ulid",
+            "type": "string"
+          },
           "parent_ulid": {
             "title": "Parent Ulid",
             "type": "string"
@@ -18906,6 +18944,7 @@
           }
         },
         "required": [
+          "channel_ulid",
           "parent_ulid",
           "text"
         ],

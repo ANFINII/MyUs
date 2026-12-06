@@ -1,4 +1,5 @@
 from datetime import datetime
+from myus.domain.subscribe.interface import FilterOption as SubscribeFilterOption, PageOption as SubscribePageOption, SortOption as SubscribeSortOption, SubscribeInterface
 from myus.domain.follow.interface import FilterOption as FollowFilterOption, FollowInterface, PageOption as FollowPageOption, SortOption as FollowSortOption
 from myus.domain.quip.data import QuipData
 from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption
@@ -10,6 +11,7 @@ from myus.utils.enum.notification import NotificationObjectType, NotificationTyp
 from myus.utils.functions.transaction import atomic_result
 from .convert import delete_quip_data, get_quip_data, get_quips_data, save_quip_data
 from .dto import QuipCreateDTO, QuipDTO
+from ..channel.core import get_channel_data
 from ..like.convert import save_like_data
 from ..notification.convert import create_notification_data, delete_notification_data
 from ..user.core import get_user_data
@@ -17,7 +19,23 @@ from ..user.dto import LikeDTO
 
 
 @Result.shield_exception()
-def create_quip(user_id: int, input: QuipCreateDTO) -> Result[QuipDTO, FindError]:
+def create_quip(user_id: int, input: QuipCreateDTO) -> Result[QuipDTO, AccessError]:
+    channel_id: int | None = None
+    if input.channel_ulid:
+        channel_ret = get_channel_data(input.channel_ulid)
+        if channel_ret.is_err:
+            return Result.err(channel_ret.err_value)
+
+        channel = channel_ret.ok_value
+        if channel is None or channel.archived_at is not None:
+            return Result.err(NotFoundError("error.channelNotFound"))
+
+        if channel.owner.id != user_id:
+            log.warning("owner mismatch", channel_ulid=input.channel_ulid, user_id=user_id)
+            return Result.err(ForbiddenError("error.quipCreateFailed"))
+
+        channel_id = channel.id
+
     parent: QuipData | None = None
     parent_id: int | None = None
     if input.parent_ulid:
@@ -35,6 +53,7 @@ def create_quip(user_id: int, input: QuipCreateDTO) -> Result[QuipDTO, FindError
         id=0,
         ulid="",
         author_id=user_id,
+        channel_id=channel_id,
         parent_id=parent_id,
         text=input.text,
         like_count=0,
@@ -120,7 +139,20 @@ def list_timeline(user_id: int, limit: int, offset: int) -> Result[list[QuipDTO]
 
     follows = follows_ret.ok_value
     author_ids = [user_id, *[f.followee_id for f in follows]]
-    ids_ret = repo.get_ids(FilterOption(author_ids=author_ids, is_parent=True), SortOption(), PageOption(limit=limit, offset=offset))
+
+    subscribe_repo = injector.get(SubscribeInterface)
+    subscribe_ids_ret = subscribe_repo.get_ids(SubscribeFilterOption(user_id=user_id, is_active=True), SubscribeSortOption(), SubscribePageOption())
+    if subscribe_ids_ret.is_err:
+        return Result.err(subscribe_ids_ret.err_value)
+
+    subscribe_ids = subscribe_ids_ret.ok_value
+    subscribes_ret = subscribe_repo.bulk_get(subscribe_ids)
+    if subscribes_ret.is_err:
+        return Result.err(subscribes_ret.err_value)
+
+    subscribes = subscribes_ret.ok_value
+    channel_ids = [s.channel_id for s in subscribes]
+    ids_ret = repo.get_ids(FilterOption(author_ids=author_ids, channel_ids=channel_ids, is_parent=True), SortOption(), PageOption(limit=limit, offset=offset))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 

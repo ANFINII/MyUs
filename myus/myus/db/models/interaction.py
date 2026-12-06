@@ -3,6 +3,7 @@ from django.contrib import admin
 from django.db import models
 from myus.utils.constants.choice import LIKE_OBJECT_TYPE_CHOICES, REACTION_EMOJI_CHOICES
 from myus.utils.enum.like import LikeObjectType
+from .channel import Channel
 from .user import User
 
 
@@ -158,6 +159,7 @@ class Quip(models.Model):
     id         = models.BigAutoField(primary_key=True)
     ulid       = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
     author     = models.ForeignKey(User, on_delete=models.CASCADE)
+    channel    = models.ForeignKey(Channel, on_delete=models.CASCADE, null=True)
     parent     = models.ForeignKey("self", on_delete=models.CASCADE, related_name="reply", null=True)
     text       = models.TextField()
     deleted_at = models.DateTimeField(blank=True, null=True)
@@ -177,4 +179,5 @@ class Quip(models.Model):
         indexes = [
             models.Index(fields=["parent"], name="ix_quip_parent"),
             models.Index(fields=["author", "-created_at"], name="ix_quip_author_created"),
+            models.Index(fields=["channel", "-created_at"], name="ix_quip_channel_created"),
         ]

@@ -1,5 +1,6 @@
 from dataclasses import replace
 from django.utils import timezone
+from myus.domain.channel.interface import ChannelInterface
 from myus.domain.quip.data import QuipData
 from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption
 from myus.injectors.container import injector
@@ -7,7 +8,7 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.like import LikeObjectType
 from myus.utils.enum.notification import NotificationObjectType
-from .dto import QuipDTO
+from .dto import QuipChannelDTO, QuipDTO
 from ..like.convert import get_liked_ids_data
 from ..notification.convert import delete_notification_data
 from ..user.convert import get_author_map_data
@@ -47,6 +48,14 @@ def get_quips_data(ids: list[int], user_id: int | None) -> Result[list[QuipDTO],
 
     author_map = author_map_ret.ok_value
 
+    channel_ids = list({o.channel_id for o in objs if o.channel_id is not None})
+    channels_ret = injector.get(ChannelInterface).bulk_get(channel_ids)
+    if channels_ret.is_err:
+        return Result.err(channels_ret.err_value)
+
+    channels = channels_ret.ok_value
+    channel_map = {c.id: QuipChannelDTO(ulid=c.ulid, avatar=c.avatar, name=c.name) for c in channels}
+
     liked_ids: set[int] = set()
     if user_id is not None:
         liked_ids_ret = get_liked_ids_data(LikeObjectType.QUIP, ids, user_id)
@@ -65,6 +74,7 @@ def get_quips_data(ids: list[int], user_id: int | None) -> Result[list[QuipDTO],
             created_at=o.created_at,
             updated_at=o.updated_at,
             author=author_map[o.author_id],
+            channel=channel_map.get(o.channel_id) if o.channel_id is not None else None,
         ) for o in objs
     ]
     return Result.ok(data)
