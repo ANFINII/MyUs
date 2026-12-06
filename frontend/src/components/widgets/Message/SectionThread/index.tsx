@@ -8,9 +8,9 @@ import ButtonClose from 'components/parts/Button/Close'
 import Divide from 'components/parts/Divide'
 import IconArrow from 'components/parts/Icon/Arrow'
 import Resizer from 'components/parts/Resizer'
-import style from './SectionThread.module.scss'
 import ChatEditor from '../ChatEditor'
 import MessageItem from '../MessageItem'
+import style from './SectionThread.module.scss'
 
 interface Props {
   selectedMessage: MessageOut | null

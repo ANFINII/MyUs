@@ -3,8 +3,8 @@ import { MediaType } from 'utils/constants/enum'
 import Card from 'components/parts/Card'
 import ExImage from 'components/parts/ExImage'
 import Link from 'components/parts/Link'
-import style from './Image.module.scss'
 import CardMediaContent from '../Content'
+import style from './Image.module.scss'
 
 interface Props {
   mediaType: MediaType

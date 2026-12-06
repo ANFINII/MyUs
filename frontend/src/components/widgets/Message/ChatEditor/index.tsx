@@ -21,12 +21,12 @@ import IconPoll from 'components/parts/Icon/Poll'
 import HStack from 'components/parts/Stack/Horizontal'
 import PollCreateModal from 'components/widgets/Modal/PollCreate'
 import Toolbar, { ToolbarConfig } from 'components/widgets/TextEditor/Toolbar'
-import style from './ChatEditor.module.scss'
 import AiAsk from '../AiAsk'
 import MentionList from '../MentionList'
 import MessageLink from '../MessageLink'
 import MicButton from '../MicButton'
 import SendButton from '../SendButton'
+import style from './ChatEditor.module.scss'
 
 const aiAttr = (name: string) => ({
   default: '',

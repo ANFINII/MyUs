@@ -22,9 +22,9 @@ import Toggle from 'components/parts/Input/Toggle'
 import Link from 'components/parts/Link'
 import Modal from 'components/parts/Modal'
 import SelectionBar from 'components/widgets/SelectionBar'
-import style from '../Media.module.scss'
 import ManageHeader from '../_container/Header'
 import ManageTable from '../_container/Table'
+import style from '../Media.module.scss'
 
 interface Props {
   data: PlaylistListOut
