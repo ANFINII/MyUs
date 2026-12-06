@@ -1106,6 +1106,22 @@
     "unpublished": "This content is private."
   },
   "toc": "Contents",
+  "quip": {
+    "placeholder": "Write a quip",
+    "loginRequired": "Log in to post a quip",
+    "submit": "Quip",
+    "more": "Show more",
+    "empty": "No quips yet",
+    "tab": {
+      "follow": "Following",
+      "new": "Latest"
+    },
+    "image": {
+      "label": "Images",
+      "add": "Add images",
+      "hint": "Up to {{count}} images. JPEG, PNG, GIF or WEBP"
+    }
+  },
   "comment": {
     "total": "Comments",
     "placeholder": "Add a comment",
@@ -1177,6 +1193,10 @@
     "commentDelete": {
       "title": "Delete comment",
       "confirm": "Delete this comment?"
+    },
+    "quipDelete": {
+      "title": "Delete quip",
+      "confirm": "Delete this quip? Its replies will be deleted too"
     },
     "messageDelete": {
       "title": "Delete message",

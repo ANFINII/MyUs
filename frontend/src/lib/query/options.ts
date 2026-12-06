@@ -14,13 +14,15 @@ import { getHome, getVideosMe, getAudiosMe, getBlogsMe, getComicsMe, getPictures
 import { getCategories } from 'api/internal/media/metadata/category'
 import { getRelation, getRelationChildren } from 'api/internal/media/metadata/relation'
 import { getPaymentAdPrice, getPaymentMembership, getPaymentPlans, getPaymentSeller, getPaymentSubscription } from 'api/internal/payment'
+import { getQuips, getQuipTimeline } from 'api/internal/quip'
 import { getFollowees, getFollowers, getUserMe, getUserpage, getUserpageAdvertises, getUserpageMedia } from 'api/internal/user'
 import { getSettingCustom, getSettingMypage, getSettingNotification, getSettingProfile } from 'api/internal/user/setting'
 import { AdvertisePriceIn } from 'api/schema/advertise'
 import { AnalyticsAiHistoryIn, AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { SearchIn } from 'api/schema/common'
 import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
-import { AnalyticsPeriod } from 'utils/constants/enum'
+import { AnalyticsPeriod, QuipTab } from 'utils/constants/enum'
+import { quipParams } from 'utils/functions/common'
 
 export const userQuery = () => queryOptions({ queryKey: queryKeys.user, queryFn: () => toQuery(getUserMe()), refetchOnMount: false })
 export const signupQuery = (token: string) => queryOptions({ queryKey: queryKeys.signupVerify(token), queryFn: () => toQuery(getSignupVerify(token)) })
@@ -50,6 +52,8 @@ export const chatQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.me
 
 export const messageLinksQuery = (ulids: string[]) =>
   queryOptions({ queryKey: queryKeys.messageLinks(ulids), queryFn: () => toQuery(getMessageLinks(ulids)), enabled: ulids.length > 0, refetchOnMount: false })
+
+export const quipsQuery = (tab: QuipTab) => queryOptions({ queryKey: queryKeys.quips(tab), queryFn: () => toQuery(tab === QuipTab.Follow ? getQuipTimeline(quipParams) : getQuips(quipParams)), refetchOnMount: false })
 
 export const seriesQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaSeries(ulid), queryFn: () => toQuery(getSeries(ulid)), refetchOnMount: false })
 

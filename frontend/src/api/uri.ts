@@ -127,6 +127,7 @@ export const apiRelationChild = (mediaType: string, ulid: string, childType: str
 // Interaction
 export const apiLikeMedia = base + '/media/interaction/like/media'
 export const apiLikeComment = base + '/media/interaction/like/comment'
+export const apiLikeQuip = base + '/media/interaction/like/quip'
 
 export const apiComments = base + '/media/interaction/comment'
 export const apiComment = (ulid: string) => base + `/media/interaction/comment/${ulid}`
@@ -138,6 +139,11 @@ export const apiMessagePollVote = (ulid: string) => base + `/media/interaction/m
 export const apiMessagePollClose = (ulid: string) => base + `/media/interaction/message/${ulid}/poll/close`
 export const apiMessageLinks = base + '/media/interaction/message/link'
 export const apiMessageAi = base + '/media/interaction/message/ai'
+
+// Quip
+export const apiQuips = base + '/quip'
+export const apiQuipTimeline = base + '/quip/timeline'
+export const apiQuip = (ulid: string) => base + `/quip/${ulid}`
 
 // Collection
 export const apiSeriesListMe = base + '/media/collection/series/me'

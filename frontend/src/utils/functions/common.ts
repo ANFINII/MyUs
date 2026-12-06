@@ -3,9 +3,13 @@ import { AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { ChannelOut } from 'api/schema/channel'
 import { HomeOut } from 'api/schema/media'
 import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
-import { AnalyticsCompareMetric, AnalyticsPeriod, MediaSort, MediaType } from 'utils/constants/enum'
+import { AnalyticsCompareMetric, AnalyticsPeriod, MediaSort, MediaType, QuipTab } from 'utils/constants/enum'
 
 export const PAGE_SIZE = 50
+export const QUIP_PAGE_SIZE = 20
+export const QUIP_TEXT_MAX = 300
+export const quipParams = { limit: QUIP_PAGE_SIZE, offset: 0 }
+export const QUIP_IMAGE_MAX = 4
 export const MEDIA_TITLE_MAX = 100
 export const MEDIA_SORTS = [MediaSort.Latest, MediaSort.Recommend]
 export const WATCH_MEDIA_TYPES = [MediaType.Video, MediaType.Audio]
@@ -26,6 +30,11 @@ export const pageParams = (query: ParsedUrlQuery): { search?: string; limit: num
   const raw = typeof query.page === 'string' ? Number(query.page) : 1
   const page = Number.isInteger(raw) && raw > 0 ? raw : 1
   return { search, limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE, page }
+}
+
+export const quipTab = (query: ParsedUrlQuery, isActive: boolean): QuipTab => {
+  const tab = Object.values(QuipTab).find((value) => value === query.tab)
+  return isActive ? (tab ?? QuipTab.Follow) : QuipTab.New
 }
 
 export const mediaParams = (query: ParsedUrlQuery): { search?: string; sort: MediaSort; limit: number; offset: number; page: number } => {

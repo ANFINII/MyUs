@@ -5,6 +5,7 @@ import IconBlog from 'components/parts/Icon/Blog'
 import IconChat from 'components/parts/Icon/Chat'
 import IconComic from 'components/parts/Icon/Comic'
 import IconPicture from 'components/parts/Icon/Picture'
+import IconQuip from 'components/parts/Icon/Quip'
 import IconVideo from 'components/parts/Icon/Video'
 import SideBarItem from './SideBarItem'
 import style from './SideBar.module.scss'
@@ -22,6 +23,7 @@ export default function SideBar(): React.JSX.Element {
     { path: '/media/comic', label: 'Comic', icon: <IconComic size="25" /> },
     { path: '/media/picture', label: 'Picture', icon: <IconPicture size="25" /> },
     { path: '/media/chat', label: 'Chat', icon: <IconChat size="25" /> },
+    { path: '/quip', label: 'Quip', icon: <IconQuip size="25" /> },
   ]
 
   return (
