@@ -8,7 +8,7 @@ from myus.domain.quip.validation import validate
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.like import LikeObjectType
 from ._convert import convert_data, marshal_data, marshal_image_data, marshal_note_data
-from ..common import get_save_new_ids, like_count_expression, page_queryset, sort_ids
+from ..common import get_save_new_ids, like_count_expression, page_queryset, repost_count_expression, sort_ids
 
 
 QUIP_IMAGE_FIELDS = ["sequence"]
@@ -20,7 +20,7 @@ class QuipRepository(QuipInterface):
     def queryset(self) -> QuerySet[Quip]:
         images_prefetch = Prefetch("images", queryset=QuipImage.objects.order_by("sequence"))
         notes_prefetch = Prefetch("notes", queryset=QuipNote.objects.order_by("sequence"))
-        return Quip.objects.select_related("author", "channel", "parent").prefetch_related(images_prefetch, notes_prefetch).annotate(like_count=like_count_expression(LikeObjectType.QUIP))
+        return Quip.objects.select_related("author", "channel", "parent").prefetch_related(images_prefetch, notes_prefetch).annotate(like_count=like_count_expression(LikeObjectType.QUIP), repost_count=repost_count_expression())
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:

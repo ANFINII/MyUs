@@ -51,10 +51,19 @@ class QuipOut(BaseModel):
     ulid: str
     text: str
     like_count: int
+    repost_count: int
     is_like: bool
+    is_repost: bool
+    reposted_at: datetime | None
     created_at: datetime
     updated_at: datetime
     author: AuthorOut
     images: list[QuipImageOut]
     notes: list[QuipNoteOut]
     channel: QuipChannelOut | None
+    reposter: AuthorOut | None
+
+
+class QuipRepostOut(BaseModel):
+    repost_count: int
+    is_repost: bool

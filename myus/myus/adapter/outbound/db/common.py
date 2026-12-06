@@ -3,7 +3,7 @@ from django.db import transaction
 from django.db.models import Count, IntegerField, Model, OuterRef, Subquery, Value
 from django.db.models.functions import Coalesce
 from django.db.models.query import QuerySet
-from myus.db.models.interaction import Like
+from myus.db.models.interaction import Like, QuipRepost
 from myus.utils.enum.like import LikeObjectType
 
 
@@ -43,3 +43,8 @@ def get_save_new_ids[T: Model](models: list[T], update_fields: list[str]) -> lis
 def like_count_expression(object_type: LikeObjectType) -> Coalesce:
     likes = Like.objects.filter(object_type=object_type, object_id=OuterRef("pk")).order_by().values("object_type").annotate(count=Count("id")).values("count")
     return Coalesce(Subquery(likes, output_field=IntegerField()), Value(0))
+
+
+def repost_count_expression() -> Coalesce:
+    reposts = QuipRepost.objects.filter(quip_id=OuterRef("pk")).order_by().values("quip_id").annotate(count=Count("id")).values("count")
+    return Coalesce(Subquery(reposts, output_field=IntegerField()), Value(0))

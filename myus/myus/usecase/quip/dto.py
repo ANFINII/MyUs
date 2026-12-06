@@ -8,13 +8,17 @@ class QuipDTO:
     ulid: str
     text: str
     like_count: int
+    repost_count: int
     is_like: bool
+    is_repost: bool
+    reposted_at: datetime | None
     created_at: datetime
     updated_at: datetime
     author: AuthorDTO
     images: list[QuipImageDTO]
     notes: list[QuipNoteDTO]
     channel: QuipChannelDTO | None
+    reposter: AuthorDTO | None
 
 
 @dataclass(frozen=True, slots=True)
@@ -43,3 +47,9 @@ class QuipCreateDTO:
     channel_ulid: str
     parent_ulid: str
     text: str
+
+
+@dataclass(frozen=True, slots=True)
+class QuipRepostDTO:
+    repost_count: int
+    is_repost: bool

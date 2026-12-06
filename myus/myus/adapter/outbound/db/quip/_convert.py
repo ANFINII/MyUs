@@ -5,6 +5,7 @@ from myus.domain.quip.data import QuipData, QuipImageData, QuipNoteData
 
 def convert_data(obj: Quip) -> QuipData:
     assert hasattr(obj, "like_count"), "like_count is required"
+    assert hasattr(obj, "repost_count"), "repost_count is required"
     return QuipData(
         id=obj.id,
         ulid=obj.ulid,
@@ -13,6 +14,7 @@ def convert_data(obj: Quip) -> QuipData:
         parent_id=obj.parent_id,
         text=obj.text,
         like_count=obj.like_count,
+        repost_count=obj.repost_count,
         deleted_at=obj.deleted_at,
         created_at=obj.created_at,
         updated_at=obj.updated_at,

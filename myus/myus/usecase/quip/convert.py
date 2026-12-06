@@ -1,8 +1,10 @@
 from dataclasses import replace
+from datetime import datetime
 from django.utils import timezone
 from myus.domain.channel.interface import ChannelInterface
 from myus.domain.quip.data import QuipData, QuipImageData
 from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption
+from myus.domain.quip.repost.interface import FilterOption as RepostFilterOption, PageOption as RepostPageOption, QuipRepostInterface, SortOption as RepostSortOption
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result
@@ -69,6 +71,7 @@ def get_quips_data(ids: list[int], user_id: int | None) -> Result[list[QuipDTO],
     channel_map = {c.id: QuipChannelDTO(ulid=c.ulid, avatar=create_url(c.avatar), name=c.name) for c in channels}
 
     liked_ids: set[int] = set()
+    reposted_ids: set[int] = set()
     if user_id is not None:
         liked_ids_ret = get_liked_ids_data(LikeObjectType.QUIP, ids, user_id)
         if liked_ids_ret.is_err:
@@ -77,21 +80,91 @@ def get_quips_data(ids: list[int], user_id: int | None) -> Result[list[QuipDTO],
         liked_quip_ids = liked_ids_ret.ok_value
         liked_ids = set(liked_quip_ids)
 
+        reposted_ids_ret = get_reposted_ids_data(ids, user_id)
+        if reposted_ids_ret.is_err:
+            return Result.err(reposted_ids_ret.err_value)
+
+        reposted_quip_ids = reposted_ids_ret.ok_value
+        reposted_ids = set(reposted_quip_ids)
+
     data = [
         QuipDTO(
             ulid=o.ulid,
             text=o.text,
             like_count=o.like_count,
+            repost_count=o.repost_count,
             is_like=o.id in liked_ids,
+            is_repost=o.id in reposted_ids,
+            reposted_at=None,
             created_at=o.created_at,
             updated_at=o.updated_at,
             author=author_map[o.author_id],
             images=[QuipImageDTO(image=create_url(i.image), width=i.width, height=i.height) for i in o.images],
             notes=[QuipNoteDTO(ulid=n.ulid, text=n.text, created_at=n.created_at) for n in o.notes],
             channel=channel_map.get(o.channel_id) if o.channel_id is not None else None,
+            reposter=None,
         ) for o in objs
     ]
     return Result.ok(data)
+
+
+@Result.shield_exception()
+def get_reposted_ids_data(quip_ids: list[int], user_id: int) -> Result[list[int], FatalError]:
+    if len(quip_ids) == 0:
+        return Result.ok([])
+
+    repo = injector.get(QuipRepostInterface)
+    ids_ret = repo.get_ids(RepostFilterOption(user_id=user_id, quip_ids=quip_ids), RepostSortOption(), RepostPageOption())
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = repo.bulk_get(ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok([o.quip_id for o in objs])
+
+
+@Result.shield_exception()
+def get_timeline_entries_data(author_ids: list[int], channel_ids: list[int], window: int) -> Result[list[tuple[int, datetime, int | None]], FatalError]:
+    repo = injector.get(QuipInterface)
+    repost_repo = injector.get(QuipRepostInterface)
+    quip_ids_ret = repo.get_ids(FilterOption(author_ids=author_ids, channel_ids=channel_ids, is_parent=True), SortOption(), PageOption(limit=window))
+    if quip_ids_ret.is_err:
+        return Result.err(quip_ids_ret.err_value)
+
+    quip_ids = quip_ids_ret.ok_value
+    quips_ret = repo.bulk_get(quip_ids)
+    if quips_ret.is_err:
+        return Result.err(quips_ret.err_value)
+
+    quips = quips_ret.ok_value
+    repost_ids_ret = repost_repo.get_ids(RepostFilterOption(user_ids=author_ids), RepostSortOption(), RepostPageOption(limit=window))
+    if repost_ids_ret.is_err:
+        return Result.err(repost_ids_ret.err_value)
+
+    repost_ids = repost_ids_ret.ok_value
+    reposts_ret = repost_repo.bulk_get(repost_ids)
+    if reposts_ret.is_err:
+        return Result.err(reposts_ret.err_value)
+
+    reposts = reposts_ret.ok_value
+    reposted_quips_ret = repo.bulk_get(list({r.quip_id for r in reposts}))
+    if reposted_quips_ret.is_err:
+        return Result.err(reposted_quips_ret.err_value)
+
+    reposted_quips = reposted_quips_ret.ok_value
+    visible_ids = {q.id for q in reposted_quips if q.deleted_at is None and q.parent_id is None}
+    entries: dict[int, tuple[datetime, int | None]] = {q.id: (q.created_at, None) for q in quips}
+    for r in reposts:
+        entry = entries.get(r.quip_id)
+        if r.quip_id in visible_ids and (entry is None or r.created_at > entry[0]):
+            entries[r.quip_id] = (r.created_at, r.user_id)
+
+    sorted_entries = sorted(entries.items(), key=lambda e: e[1][0], reverse=True)
+    return Result.ok([(quip_id, time, reposter_id) for quip_id, (time, reposter_id) in sorted_entries])
 
 
 @Result.shield_exception()
