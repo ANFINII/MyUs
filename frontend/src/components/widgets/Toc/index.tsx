@@ -16,7 +16,7 @@ export default function Toc(props: Props): React.JSX.Element {
   const { headings, className } = props
 
   const { t } = useTranslation()
-  const [activeId, setActiveId] = useState(headings[0]?.id ?? '')
+  const [activeId, setActiveId] = useState<string>(headings[0]?.id ?? '')
   const scrollRef = useRef<HTMLDivElement>(null)
 
   const topLevel = Math.min(...headings.map((heading) => heading.level))
