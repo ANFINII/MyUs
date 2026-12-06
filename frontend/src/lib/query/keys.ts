@@ -38,6 +38,7 @@ export const queryKeys = {
   quipReplies: (ulid: string) => ['quip', 'reply', ulid] as const,
   userpage: (ulid: string) => ['userpage', ulid] as const,
   userpageMedia: (ulid: string, channelUlid: string, params: SearchIn) => ['userpage', ulid, 'media', channelUlid, params] as const,
+  userpageQuips: (ulid: string) => ['userpage', ulid, 'quip'] as const,
   userpageSeriesList: (ulid: string, channelUlid: string) => ['userpage', ulid, 'series', channelUlid] as const,
   userpagePlaylists: (ulid: string) => ['userpage', ulid, 'playlist'] as const,
   userpageAdvertises: (ulid: string, params: SearchIn) => ['userpage', ulid, 'advertise', params] as const,
