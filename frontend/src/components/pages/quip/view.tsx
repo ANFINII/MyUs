@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
+import { getChannels } from 'api/internal/channel'
 import { getQuips, getQuipTimeline } from 'api/internal/quip'
+import { ChannelOut } from 'api/schema/channel'
 import { QuipOut } from 'api/schema/quip'
 import { FetchError, QuipTab } from 'utils/constants/enum'
 import { QUIP_PAGE_SIZE } from 'utils/functions/common'
@@ -32,6 +34,7 @@ export default function Quips(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isMore, setIsMore] = useState<boolean>(data.length === QUIP_PAGE_SIZE)
+  const [channels, setChannels] = useState<ChannelOut[]>([])
   const [quips, setQuips] = useState<QuipOut[]>(data)
 
   const tabItems = [
@@ -40,7 +43,14 @@ export default function Quips(props: Props): React.JSX.Element {
   ]
 
   const handleTab = (key: QuipTab) => router.push({ pathname: '/quip', query: { tab: key } })
-  const handleModal = () => setIsModal(!isModal)
+  const handleModal = async () => {
+    if (!isModal && channels.length === 0) {
+      const ret = await getChannels()
+      if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Get), true)
+      setChannels(ret.value.filter((c) => !c.archivedAt))
+    }
+    setIsModal(!isModal)
+  }
 
   const handleCreate = (quip: QuipOut) => {
     setQuips([quip, ...quips])
@@ -80,7 +90,7 @@ export default function Quips(props: Props): React.JSX.Element {
           {t('quip.submit')}
         </button>
       )}
-      <QuipCreateModal open={isModal} onClose={handleModal} onCreate={handleCreate} />
+      <QuipCreateModal open={isModal} channels={channels} onClose={handleModal} onCreate={handleCreate} />
     </Main>
   )
 }

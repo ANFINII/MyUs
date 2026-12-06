@@ -1115,6 +1115,10 @@
   "toc": "目次",
   "quip": {
     "create": "Quip を発信する",
+    "channel": {
+      "label": "発信する名前",
+      "personal": "{{nickname}}（個人）"
+    },
     "content": "内容",
     "placeholder": "いま伝えたいことを入力",
     "submit": "発信する",
