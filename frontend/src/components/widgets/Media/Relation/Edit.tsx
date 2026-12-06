@@ -10,8 +10,8 @@ import { useToast } from 'components/hooks/useToast'
 import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
 import HStack from 'components/parts/Stack/Horizontal'
-import MediaEditArea from '../EditArea'
 import style from './Relation.module.scss'
+import MediaEditArea from '../EditArea'
 
 const RELATION_PARENT_MAX_COUNT = 10
 

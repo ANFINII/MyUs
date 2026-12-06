@@ -5,8 +5,8 @@ import { formatTime } from 'utils/functions/datetime'
 import { useRouter } from 'components/hooks/useRouter'
 import Card from 'components/parts/Card'
 import WatchLaterAdd from 'components/widgets/WatchLaterAdd'
-import CardMediaContent from '../Content'
 import style from './Video.module.scss'
+import CardMediaContent from '../Content'
 
 interface Props {
   item: VideoOut

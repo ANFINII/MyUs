@@ -21,11 +21,11 @@ import IconEdit from 'components/parts/Icon/Edit'
 import IconSmile from 'components/parts/Icon/Smile'
 import IconTrash from 'components/parts/Icon/Trash'
 import DeleteModal from 'components/widgets/Modal/Delete'
+import style from './MessageItem.module.scss'
 import ChatEditor from '../ChatEditor'
 import MessageLink from '../MessageLink'
 import MessagePoll from '../MessagePoll'
 import MessageSheet from '../MessageSheet'
-import style from './MessageItem.module.scss'
 
 const REPLY_AUTHOR_MAX = 3
 const POPUP_HEIGHT = 120

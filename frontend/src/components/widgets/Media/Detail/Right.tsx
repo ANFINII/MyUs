@@ -3,9 +3,9 @@ import { MediaSeriesOut } from 'api/schema/media/common'
 import { MediaPath } from 'utils/constants/enum'
 import VStack from 'components/parts/Stack/Vertical'
 import Advertise from 'components/widgets/Advertise'
+import style from './Common.module.scss'
 import MediaDetailSeries from '../Series'
 import MediaSide from '../Side'
-import style from './Common.module.scss'
 
 type MediaItem = VideoOut | AudioOut | BlogOut | ComicOut | PictureOut
 
