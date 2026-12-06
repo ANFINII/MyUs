@@ -1,6 +1,7 @@
 import { ChangeEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import cx from 'utils/functions/cx'
+import { toDate } from 'utils/functions/datetime'
 import { useClickOutside } from 'components/hooks/useClickOutside'
 import IconCalendar from 'components/parts/Icon/Calendar'
 import { pad, range, fromValue, toValue, toParts, partsDate, dateBounds, clampDate, initialDate, isAllowed, clipArea } from './func'
@@ -73,7 +74,7 @@ export default function DateSelect(props: Props): React.JSX.Element {
   }
 
   const relativeText = (date: Date): string => {
-    const now = new Date()
+    const now = toDate()
     if (mode === 'past' && !isTime) {
       const age = now.getFullYear() - date.getFullYear() - (now < new Date(now.getFullYear(), date.getMonth(), date.getDate()) ? 1 : 0)
       return t('input.age', { count: age })
