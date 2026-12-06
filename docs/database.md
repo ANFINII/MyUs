@@ -2,7 +2,7 @@
 
 モデルのフィールド名が列名になる。Data・DTO・Out・FE の型の項目も列と同じ名前にする。
 
-命名の機械で分かる部分は `uv run python manage.py check` が検出する。検出は `myus/db/checks.py`。
+命名の機械で分かる部分は `uv run python manage.py check --tag myus_db` が検出する。検出は `myus/db/checks.py`。
 
 ## 共通
 

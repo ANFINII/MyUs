@@ -10,4 +10,4 @@ class MyusConfig(AppConfig):
     verbose_name = "myus"
 
     def ready(self) -> None:
-        register(check_db_naming)
+        register(check_db_naming, "myus_db")
