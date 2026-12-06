@@ -49,6 +49,10 @@ def picture_path(ulid: str, extension: str) -> str:
     return f"pictures/channel_{ulid}/{new_ulid()}{extension}"
 
 
+def quip_image_path(ulid: str, extension: str) -> str:
+    return f"images/quip/user_{ulid}/{new_ulid()}{extension}"
+
+
 def ad_image_path(ulid: str, extension: str) -> str:
     return f"images/advertise/user_{ulid}/{new_ulid()}{extension}"
 

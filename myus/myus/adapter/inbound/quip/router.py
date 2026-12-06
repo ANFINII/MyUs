@@ -1,15 +1,15 @@
 from typing import assert_never
-from ninja import Query, Router
+from ninja import File, Form, Query, Router
 from django.http import HttpRequest
 from myus.usecase.quip.core import create_quip, delete_quip, get_quip, list_quip, list_timeline
 from myus.usecase.quip.dto import QuipCreateDTO
 from myus.utils.common.logger import log
-from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError
+from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
 from .convert import convert_quip, convert_quips
 from .schema import QuipCreateIn, QuipListIn, QuipOut, QuipTimelineIn
 from ..auth.router import auth_check
-from ..common.schema import ErrorOut, SuccessOut
+from ..common.schema import ErrorOut, SuccessOut, UploadedFiles
 
 
 class QuipAPI:
@@ -19,8 +19,8 @@ class QuipAPI:
 
     @staticmethod
     @router.post("", response={200: QuipOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: QuipCreateIn):
-        log.info("request", input=input)
+    def create(request: HttpRequest, input: QuipCreateIn = Form(...), images: UploadedFiles = File([])):
+        log.info("request", input=input, images=images)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -31,10 +31,12 @@ class QuipAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = QuipCreateDTO(**input.model_dump())
-        obj_ret = create_quip(user_id, dto)
+        obj_ret = create_quip(user_id, dto, images)
         if obj_ret.is_err:
             message = obj_ret.err_value.message
             match obj_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
                 case ForbiddenError():
                     return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
                 case NotFoundError():

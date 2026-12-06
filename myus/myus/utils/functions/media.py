@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 import zlib
 from collections.abc import Callable
+from dataclasses import replace
 from io import BytesIO
 from typing import assert_never
 from PIL import Image, ImageOps, UnidentifiedImageError
@@ -12,7 +13,7 @@ from ninja import UploadedFile
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
 from django.core.files.uploadedfile import TemporaryUploadedFile
-from .file import ad_image_path, ad_video_path, audios_path, avatar_path, comic_path, comic_storage, create_stored_file_source, file_extension, hires_path, image_path, picture_path, picture_storage, private_storage, video_path
+from .file import ad_image_path, ad_video_path, audios_path, avatar_path, comic_path, comic_storage, create_stored_file_source, file_extension, hires_path, image_path, picture_path, picture_storage, private_storage, quip_image_path, video_path
 from ..common.logger import log
 from ..common.result import Result, ValidationError
 from ..constants.upload import HIRES_EXTENSIONS, HIRES_FORMATS, HIRES_MAX_SIZE, IMAGE_EXTENSIONS, IMAGE_FORMATS, IMAGE_MAX_SIZE, AUDIO_EXTENSIONS, AUDIO_FORMATS, AUDIO_MAX_SIZE, VIDEO_EXTENSIONS, VIDEO_FORMATS, VIDEO_MAX_SIZE, PICTURE_THUMBNAIL_MAX_SIDE, PICTURE_THUMBNAIL_QUALITY, PictureUploadData, UploadRuleData
@@ -179,8 +180,7 @@ def save_upload(file: UploadedFile, upload_type: UploadType, ulid: str) -> str:
     return default_storage.save(path, file)
 
 
-def save_picture_upload(file: UploadedFile, ulid: str) -> PictureUploadData:
-    extension = file_extension(file.name or "upload")
+def strip_image_upload(file: UploadedFile) -> tuple[ContentFile, PictureUploadData]:
     with Image.open(file) as image:
         image_format = image.format or ""
         orientation = image.getexif().get(EXIF_ORIENTATION, 1)
@@ -189,8 +189,21 @@ def save_picture_upload(file: UploadedFile, ulid: str) -> PictureUploadData:
         width, height = height, width
     file.seek(0)
     content = ContentFile(remove_image_metadata(file.read(), image_format, orientation))
+    return content, PictureUploadData(image="", width=width, height=height, format=image_format)
+
+
+def save_picture_upload(file: UploadedFile, ulid: str) -> PictureUploadData:
+    extension = file_extension(file.name or "upload")
+    content, data = strip_image_upload(file)
     path = picture_storage().save(picture_path(ulid, extension), content)
-    return PictureUploadData(image=path, width=width, height=height, format=image_format)
+    return replace(data, image=path)
+
+
+def save_quip_upload(file: UploadedFile, ulid: str) -> PictureUploadData:
+    extension = file_extension(file.name or "upload")
+    content, data = strip_image_upload(file)
+    path = default_storage.save(quip_image_path(ulid, extension), content)
+    return replace(data, image=path)
 
 
 def save_picture_thumbnail(path: str, ulid: str) -> str:
@@ -297,6 +310,8 @@ def image_upload_path(upload_type: ImageUpload, ulid: str, extension: str) -> st
             return avatar_path(upload_type, ulid, extension)
         case ImageUpload.VIDEO | ImageUpload.AUDIO | ImageUpload.BLOG | ImageUpload.COMIC | ImageUpload.PICTURE:
             return image_path(upload_type, ulid, extension)
+        case ImageUpload.QUIP:
+            return quip_image_path(ulid, extension)
         case ImageUpload.ADVERTISE:
             return ad_image_path(ulid, extension)
         case _:

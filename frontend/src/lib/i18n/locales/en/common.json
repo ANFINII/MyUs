@@ -18,6 +18,7 @@
     "deleteFailed": "Failed to delete",
     "fileTypeInvalid": "Unsupported file type",
     "fileTooLarge": "The file is too large",
+    "imageLimit": "Too many images",
     "uploadFailed": "Upload failed",
     "userNotFound": "User not found",
     "loginFailed": "The login information is incorrect",

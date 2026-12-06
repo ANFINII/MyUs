@@ -181,3 +181,21 @@ class Quip(models.Model):
             models.Index(fields=["author", "-created_at"], name="ix_quip_author_created"),
             models.Index(fields=["channel", "-created_at"], name="ix_quip_channel_created"),
         ]
+
+
+class QuipImage(models.Model):
+    """QuipImage"""
+    id       = models.BigAutoField(primary_key=True)
+    quip     = models.ForeignKey(Quip, on_delete=models.CASCADE, related_name="images")
+    image    = models.ImageField(max_length=255)
+    format   = models.CharField(max_length=10)
+    width    = models.IntegerField()
+    height   = models.IntegerField()
+    sequence = models.IntegerField()
+
+    class Meta:
+        db_table = "quip_image"
+        verbose_name_plural = "06 QuipImage"
+        constraints = [
+            models.UniqueConstraint(fields=["quip", "sequence"], name="uq_quip_image_quip_id_sequence"),
+        ]

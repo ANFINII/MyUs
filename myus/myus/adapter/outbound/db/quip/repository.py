@@ -1,21 +1,24 @@
-from django.db.models import Q
+from django.db import transaction
+from django.db.models import F, Prefetch, Q
 from django.db.models.query import QuerySet
-from myus.db.models.interaction import Quip
-from myus.domain.quip.data import QuipData
+from myus.db.models.interaction import Quip, QuipImage
+from myus.domain.quip.data import QuipData, QuipImageData
 from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption
 from myus.domain.quip.validation import validate
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.like import LikeObjectType
-from ._convert import convert_data, marshal_data
+from ._convert import convert_data, marshal_data, marshal_image_data
 from ..common import get_save_new_ids, like_count_expression, page_queryset, sort_ids
 
 
+QUIP_IMAGE_FIELDS = ["sequence"]
 QUIP_FIELDS = ["author_id", "channel_id", "parent_id", "text", "deleted_at", "updated_at"]
 
 
 class QuipRepository(QuipInterface):
     def queryset(self) -> QuerySet[Quip]:
-        return Quip.objects.select_related("author", "channel", "parent").annotate(like_count=like_count_expression(LikeObjectType.QUIP))
+        images_prefetch = Prefetch("images", queryset=QuipImage.objects.order_by("sequence"))
+        return Quip.objects.select_related("author", "channel", "parent").prefetch_related(images_prefetch).annotate(like_count=like_count_expression(LikeObjectType.QUIP))
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
@@ -63,6 +66,20 @@ class QuipRepository(QuipInterface):
             return Result.err(FatalError(f"Invalid Data: {errors}"))
 
         models = [marshal_data(o) for o in objs]
-        new_ids = get_save_new_ids(models, QUIP_FIELDS)
+
+        with transaction.atomic():
+            new_ids = get_save_new_ids(models, QUIP_FIELDS)
+            for obj, model in zip(objs, models):
+                save_images(model.id, obj.images)
 
         return Result.ok(new_ids)
+
+
+def save_images(quip_id: int, images: list[QuipImageData]) -> None:
+    kept_ids = [i.id for i in images if i.id != 0]
+    QuipImage.objects.filter(quip_id=quip_id).exclude(id__in=kept_ids).delete()
+    QuipImage.objects.filter(quip_id=quip_id).update(sequence=-F("sequence") - 1)
+
+    models = [marshal_image_data(image, quip_id, seq) for seq, image in enumerate(images)]
+    get_save_new_ids([m for m in models if m.id is not None], QUIP_IMAGE_FIELDS)
+    QuipImage.objects.bulk_create([m for m in models if m.id is None])

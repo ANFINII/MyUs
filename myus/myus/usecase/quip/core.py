@@ -1,25 +1,39 @@
 from datetime import datetime
+from ninja import UploadedFile
 from myus.domain.subscribe.interface import FilterOption as SubscribeFilterOption, PageOption as SubscribePageOption, SortOption as SubscribeSortOption, SubscribeInterface
 from myus.domain.follow.interface import FilterOption as FollowFilterOption, FollowInterface, PageOption as FollowPageOption, SortOption as FollowSortOption
 from myus.domain.quip.data import QuipData
 from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption
+from myus.domain.quip.validation import validate_image_count
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
-from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result
+from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, WriteError
 from myus.utils.enum.like import LikeObjectType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
+from myus.utils.enum.upload import ImageUpload
+from myus.utils.functions.file import delete_stored_files, public_storage
+from myus.utils.functions.media import save_quip_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
-from .convert import delete_quip_data, get_quip_data, get_quips_data, save_quip_data
+from .convert import convert_quip_upload, delete_quip_data, get_quip_data, get_quips_data, save_quip_data
 from .dto import QuipCreateDTO, QuipDTO
 from ..channel.core import get_channel_data
 from ..like.convert import save_like_data
 from ..notification.convert import create_notification_data, delete_notification_data
+from ..user.convert import get_author_data
 from ..user.core import get_user_data
 from ..user.dto import LikeDTO
 
 
 @Result.shield_exception()
-def create_quip(user_id: int, input: QuipCreateDTO) -> Result[QuipDTO, AccessError]:
+def create_quip(user_id: int, input: QuipCreateDTO, images: list[UploadedFile]) -> Result[QuipDTO, WriteError]:
+    count_ret = validate_image_count(len(images))
+    if count_ret.is_err:
+        return Result.err(count_ret.err_value)
+
+    upload_ret = validate_uploads([(i, ImageUpload.QUIP) for i in images])
+    if upload_ret.is_err:
+        return Result.err(upload_ret.err_value)
+
     channel_id: int | None = None
     if input.channel_ulid:
         channel_ret = get_channel_data(input.channel_ulid)
@@ -49,6 +63,12 @@ def create_quip(user_id: int, input: QuipCreateDTO) -> Result[QuipDTO, AccessErr
 
         parent_id = parent.id
 
+    author_ret = get_author_data(user_id)
+    if author_ret.is_err:
+        return Result.err(author_ret.err_value)
+
+    author = author_ret.ok_value
+    quip_images = [convert_quip_upload(save_quip_upload(i, author.ulid)) for i in images]
     new_quip = QuipData(
         id=0,
         ulid="",
@@ -60,6 +80,7 @@ def create_quip(user_id: int, input: QuipCreateDTO) -> Result[QuipDTO, AccessErr
         deleted_at=None,
         created_at=datetime.min,
         updated_at=datetime.min,
+        images=quip_images,
     )
 
     new_id_ret = save_quip_data(new_quip)
@@ -201,6 +222,8 @@ def delete_quip(user_id: int, quip_ulid: str) -> Result[None, AccessError]:
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 
+    image_paths = delete_ret.ok_value
+    delete_stored_files(image_paths, public_storage())
     return Result.ok(None)
 
 
