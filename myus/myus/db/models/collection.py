@@ -1,4 +1,4 @@
-from django_ulid.models import ulid
+from myus.utils.functions.common import new_ulid
 from django.db import models
 from myus.utils.constants.choice import MEDIA_TYPE_CHOICES
 from .channel import Channel
@@ -9,7 +9,7 @@ from .user import User
 class Series(models.Model):
     """Series"""
     id         = models.BigAutoField(primary_key=True)
-    ulid       = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    ulid       = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
     channel    = models.ForeignKey(Channel, on_delete=models.CASCADE, related_name="series")
     media_type = models.CharField(max_length=7, choices=MEDIA_TYPE_CHOICES)
     title      = models.CharField(max_length=100)
@@ -43,7 +43,7 @@ class SeriesMedia(models.Model):
 class Playlist(models.Model):
     """Playlist"""
     id           = models.BigAutoField(primary_key=True)
-    ulid         = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    ulid         = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
     author       = models.ForeignKey(User, on_delete=models.CASCADE, related_name="playlists")
     title        = models.CharField(max_length=100)
     description  = models.TextField(blank=True, default="")

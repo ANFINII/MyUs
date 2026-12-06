@@ -173,7 +173,7 @@
 | `myus/adapter/inbound/routers.py` | ルーターをまとめて登録する |
 | `myus/injectors/` | interface と実装の対応付け `module.py` |
 | `myus/utils/` | `common/` の `Result`・logger、`constants/`・`enum/`・`functions/` |
-| `myus/db/` | `models/`・マイグレーション（Git の管理外）・`management/commands/`・`admin.py` |
+| `myus/db/` | `models/`・`migrations/`・`management/commands/`・`admin.py` |
 | `myus/backends.py` | 管理画面のログインの backend |
 
 - Django の app の `label` の `myus` とテーブル名は変えない
@@ -450,7 +450,7 @@ if update_ret.is_err:
 
 ## モデルの列を足すとき
 
-- マイグレーションは Git の管理外。PR には `sqlmigrate` で出した SQL を書く。本番の変え方は [infrastructure.md](infrastructure.md) の「DB のスキーマの変更」
+- モデルを変えたら `makemigrations` で作ったマイグレーションを同じ PR に入れる。CI が `makemigrations --check` でモデルとのずれを止める。PR には `sqlmigrate` で出した SQL も書く。本番の変え方は [infrastructure.md](infrastructure.md) の「DB のスキーマの変更」
 - `default` の決まりは [database.md](database.md) の「初期値」。足す PR では一時的に `default` を付けてよく、後の PR で消す
 - 既存の行を埋める値は、SQL で `ADD COLUMN ... DEFAULT 'JPY'` のあとに `DROP DEFAULT` する
 - enum を初期値にすると SQL が `'Currency.JPY'` になる。PR の SQL では `'JPY'` に直す

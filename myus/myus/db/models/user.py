@@ -1,5 +1,5 @@
 from typing import Any
-from django_ulid.models import ulid
+from myus.utils.functions.common import new_ulid
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
 from django.core.validators import RegexValidator, MaxValueValidator, MinValueValidator
 from django.db import models
@@ -33,7 +33,7 @@ class User(AbstractBaseUser):
     """User"""
     img       = "../static/img/user_icon.png"
     id        = models.BigAutoField(primary_key=True)
-    ulid      = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    ulid      = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
     avatar    = models.ImageField(upload_to=avatar_upload, max_length=255, default=img, blank=True)
     password  = models.CharField(max_length=255)
     email     = models.EmailField(max_length=255, unique=True)

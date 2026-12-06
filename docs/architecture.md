@@ -81,7 +81,7 @@ flowchart LR
 
 ### バックエンド
 
-`myus/envs/` に `django.env`・`mysql.env`・`redis.env` を用意する。中身はリポジトリのルートの `envs/sample.env` を参考にする。マイグレーションは Git の管理外なので、最初に作ってから流す。
+`myus/envs/` に `django.env`・`mysql.env`・`redis.env` を用意する。中身はリポジトリのルートの `envs/sample.env` を参考にする。マイグレーションは `myus/myus/db/migrations/` にある。`migrate` で流す。
 
 ```bash
 docker compose up -d --build

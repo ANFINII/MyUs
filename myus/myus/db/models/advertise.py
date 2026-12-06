@@ -1,4 +1,4 @@
-from django_ulid.models import ulid
+from myus.utils.functions.common import new_ulid
 from django.db import models
 from myus.utils.constants.choice import AD_TYPE_CHOICES, AD_FORMAT_CHOICES, AD_STATUS_CHOICES, CURRENCY_CHOICES
 from myus.utils.functions.file import ad_image_upload, ad_video_upload
@@ -9,7 +9,7 @@ from .user import User
 class Advertise(models.Model):
     """Advertise"""
     id           = models.BigAutoField(primary_key=True)
-    ulid         = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    ulid         = models.CharField(max_length=26, unique=True, editable=False, default=new_ulid)
     author       = models.ForeignKey(User, on_delete=models.CASCADE)
     transaction  = models.ForeignKey(PaymentTransaction, on_delete=models.PROTECT, related_name="advertises", null=True, blank=True)
     title        = models.CharField(max_length=100)
