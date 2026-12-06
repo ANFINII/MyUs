@@ -1127,6 +1127,10 @@
   "toc": "Contents",
   "quip": {
     "create": "New quip",
+    "channel": {
+      "label": "Post as",
+      "personal": "{{nickname}} (personal)"
+    },
     "content": "Content",
     "placeholder": "Write a quip",
     "submit": "Quip",
