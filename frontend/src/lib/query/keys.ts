@@ -31,6 +31,7 @@ export const queryKeys = {
   mediaPicture: (ulid: string) => ['media', 'picture', ulid] as const,
   mediaChats: (params: SearchIn) => ['media', 'chat', params] as const,
   mediaChat: (ulid: string) => ['media', 'chat', ulid] as const,
+  mediaLink: (mediaType: string, ulid: string) => ['media', 'link', mediaType, ulid] as const,
   messageLinks: (ulids: string[]) => ['message', 'link', ulids] as const,
   quips: (tab: QuipTab) => ['quip', tab] as const,
   userpage: (ulid: string) => ['userpage', ulid] as const,

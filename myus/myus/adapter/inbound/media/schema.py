@@ -19,6 +19,14 @@ class MediaViewOut(BaseModel):
     view_count: int
 
 
+class MediaLinkOut(BaseModel):
+    media_type: MediaType
+    ulid: str
+    title: str
+    image: str
+    channel_name: str
+
+
 class HomeOut(BaseModel):
     videos: list[VideoOut]
     audios: list[AudioOut]

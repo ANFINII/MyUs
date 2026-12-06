@@ -73,3 +73,11 @@ export interface MediaViewIn {
 export interface MediaViewOut {
   viewCount: number
 }
+
+export interface MediaLinkOut {
+  mediaType: MediaType
+  ulid: string
+  title: string
+  image: string
+  channelName: string
+}

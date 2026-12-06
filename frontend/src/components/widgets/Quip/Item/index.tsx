@@ -6,6 +6,7 @@ import { deleteQuip, deleteQuipNote, postQuipRepost } from 'api/internal/quip'
 import { QuipNoteOut, QuipOut } from 'api/schema/quip'
 import { FetchError } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
+import { mediaLinkItems, removeMediaLinks } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
@@ -22,6 +23,7 @@ import IconRepost from 'components/parts/Icon/Repost'
 import IconTrash from 'components/parts/Icon/Trash'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
+import MediaLink from 'components/widgets/Media/Link'
 import DeleteModal from 'components/widgets/Modal/Delete'
 import QuipEditModal from 'components/widgets/Modal/QuipEdit'
 import QuipNoteCreateModal from 'components/widgets/Modal/QuipNoteCreate'
@@ -53,6 +55,8 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const [editedAt, setEditedAt] = useState<Date | undefined>(quip.editedAt)
   const [notes, setNotes] = useState<QuipNoteOut[]>(quip.notes)
 
+  const mediaLinks = mediaLinkItems(text)
+  const bodyText = removeMediaLinks(text, mediaLinks)
   const isAuthor = author.ulid === user.ulid
   const handleMenu = () => setIsMenu(!isMenu)
   const handleEditModal = () => setIsEditModal(!isEditModal)
@@ -127,7 +131,10 @@ export default function QuipItem(props: Props): React.JSX.Element {
             <time>{formatTimeAgo(createdAt)}</time>
             {editedAt && <time title={formatDatetime(editedAt)}>{t('quip.edited')}</time>}
           </div>
-          {text && <p className={style.text}>{text}</p>}
+          {bodyText && <p className={style.text}>{bodyText}</p>}
+          {mediaLinks.map((item) => (
+            <MediaLink key={item.href} item={item} />
+          ))}
           {images.length > 0 && (
             <div className={style.images} data-count={images.length}>
               {images.map((image) => (

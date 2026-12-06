@@ -4898,6 +4898,75 @@
         ]
       }
     },
+    "/api/media/link": {
+      "get": {
+        "operationId": "myus_adapter_inbound_media_router_get_link",
+        "summary": "Get Link",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "media_type",
+            "schema": {
+              "enum": [
+                "Video",
+                "Audio",
+                "Blog",
+                "Comic",
+                "Picture",
+                "Chat"
+              ],
+              "title": "MediaType",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "ulid",
+            "schema": {
+              "title": "Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaLinkOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Link"
+        ]
+      }
+    },
     "/api/media/view": {
       "post": {
         "operationId": "myus_adapter_inbound_media_router_create",
@@ -15778,6 +15847,38 @@
           "chats"
         ],
         "title": "HomeOut",
+        "type": "object"
+      },
+      "MediaLinkOut": {
+        "properties": {
+          "media_type": {
+            "$ref": "#/components/schemas/MediaType"
+          },
+          "ulid": {
+            "title": "Ulid",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "image": {
+            "title": "Image",
+            "type": "string"
+          },
+          "channel_name": {
+            "title": "Channel Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "media_type",
+          "ulid",
+          "title",
+          "image",
+          "channel_name"
+        ],
+        "title": "MediaLinkOut",
         "type": "object"
       },
       "MediaViewOut": {
