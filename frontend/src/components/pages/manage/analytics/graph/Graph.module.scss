@@ -204,7 +204,19 @@
     }
 
     &.source_collection {
+      background: rgb(215, 150, 170);
+    }
+
+    &.source_series {
       background: rgb(255, 100, 130);
+    }
+
+    &.source_playlist {
+      background: rgb(110, 200, 110);
+    }
+
+    &.source_watchlater {
+      background: rgb(160, 110, 60);
     }
 
     &.source_relation {

@@ -457,12 +457,13 @@
 ##### 表示回数とクリック率
 
 - 表示回数は、何の数かを表示 `Impression` にし、どこから来たかの `source` を付ける。FE の `useImpression` が、一覧のカードが半分以上見えたときに1回だけ積み、1秒ごとにまとめて `POST /analytics/impression`・`increment_media_impression` で送る。1回に送れるのは50件まで。ログインしていない人も数える。公開されていない作品は数えない
-- クリック率は、API の日ごとの数と閲覧の `source` から、FE で出す。分子は `Home`・`Search`・`Userpage`・`Collection`・`Relation` から開かれた閲覧、分母は表示回数。`Direct`・`External`・`Other` の閲覧は分子に入れない
+- クリック率は、API の日ごとの数と閲覧の `source` から、FE で出す。分子は `Home`・`Search`・`Userpage`・`Collection`・`Series`・`Playlist`・`WatchLater`・`Relation` から開かれた閲覧、分母は表示回数。`Direct`・`External`・`Other` の閲覧は分子に入れない
 
 ##### どこから来たか
 
 - メディアの閲覧には、どこから来たか `source` を持たせる。ほかの数は空。一意の決まりに `source` を含めるので、閲覧の行は入口ごとに分かれる
-  - 入口 `AnalyticsSource` は、ホーム・メディアの一覧の Home、そこで検索していた Search、ユーザーページの Userpage、シリーズ・プレイリスト・後で見るの Collection、ほかの作品の詳細の Relation、そのほかの画面の Other、ほかのサイトの External、URL を直接開いた Direct
+  - 入口 `AnalyticsSource` は、ホーム・メディアの一覧の Home、そこで検索していた Search、ユーザーページの Userpage、シリーズの Series、プレイリストの Playlist、後で見るの WatchLater、ほかの作品の詳細の Relation、そのほかの画面の Other、ほかのサイトの External、URL を直接開いた Direct
+  - `Collection` は、シリーズ・プレイリスト・後で見るを分ける前の記録で、新しくは記録しない。視聴履歴は Other
   - FE の `lib/source.ts` が、アプリの中の前の画面から決める。最初に開いた画面では `document.referrer` が別のサイトなら External、空か同じサイトなら Direct
   - 記録を始める前の閲覧は空のまま
 
