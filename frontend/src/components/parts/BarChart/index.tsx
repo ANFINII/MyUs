@@ -1,6 +1,8 @@
 import cx from 'utils/functions/cx'
 import style from './BarChart.module.scss'
 
+const DENSE_MIN = 60
+
 type BarType = 'stack' | 'diverge' | 'bar'
 
 interface BarSeries {
@@ -40,7 +42,7 @@ export default function BarChart(props: Props): React.JSX.Element {
       </div>
       <div className={style.body}>
         <span className={style.max}>{formatValue(max)}</span>
-        <div className={cx(style.plot, type === 'diverge' && style.diverge)}>
+        <div className={cx(style.plot, type === 'diverge' && style.diverge, labels.length > DENSE_MIN && style.dense)}>
           {labels.map((_, i) => (
             <div key={i} className={cx(style.column, type === 'stack' && style.stack)} title={title(i)}>
               {type === 'bar' && <span className={cx(style.bar, activeIndex === undefined || activeIndex === i ? style.series_0 : style.muted)} style={{ height: percent(series[0]?.values[i] ?? 0) }} />}

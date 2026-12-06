@@ -77,6 +77,14 @@
     padding-left: 48px;
     border-bottom: 1px solid rgb(220, 220, 220);
 
+    &.dense {
+      gap: 0;
+
+      .bar {
+        border-radius: 1px;
+      }
+    }
+
     &.diverge {
       border-bottom: none;
       background: linear-gradient(rgb(220, 220, 220), rgb(220, 220, 220)) center / 100% 1px no-repeat;
@@ -111,6 +119,9 @@
 
   .bar {
     display: block;
+    align-self: center;
+    width: 100%;
+    max-width: 28px;
     min-height: 0;
     border: 1px solid;
     border-radius: 4px;
