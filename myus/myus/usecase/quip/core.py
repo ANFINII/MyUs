@@ -112,7 +112,7 @@ def create_quip(user_id: int, input: QuipCreateDTO, images: list[UploadedFile]) 
 
 
 @Result.shield_exception()
-def list_quip(user_id: int | None, author_ulid: str, parent_ulid: str, limit: int, offset: int) -> Result[list[QuipDTO], FindError]:
+def list_quip(user_id: int | None, author_ulid: str, channel_ulid: str, parent_ulid: str, limit: int, offset: int) -> Result[list[QuipDTO], FindError]:
     repo = injector.get(QuipInterface)
     author_id = 0
     if author_ulid:
@@ -125,6 +125,18 @@ def list_quip(user_id: int | None, author_ulid: str, parent_ulid: str, limit: in
             return Result.err(NotFoundError("error.userNotFound"))
 
         author_id = author.user.id
+
+    channel_id = 0
+    if channel_ulid:
+        channel_ret = get_channel_data(channel_ulid)
+        if channel_ret.is_err:
+            return Result.err(channel_ret.err_value)
+
+        channel = channel_ret.ok_value
+        if channel is None:
+            return Result.err(NotFoundError("error.channelNotFound"))
+
+        channel_id = channel.id
 
     parent_id = 0
     if parent_ulid:
@@ -140,7 +152,7 @@ def list_quip(user_id: int | None, author_ulid: str, parent_ulid: str, limit: in
 
     is_parent = True if parent_id == 0 else None
     is_asc = parent_id != 0
-    ids_ret = repo.get_ids(FilterOption(author_id=author_id, parent_id=parent_id, is_parent=is_parent), SortOption(is_asc=is_asc), PageOption(limit=limit, offset=offset))
+    ids_ret = repo.get_ids(FilterOption(author_id=author_id, channel_ids=[channel_id] if channel_id else [], parent_id=parent_id, is_parent=is_parent), SortOption(is_asc=is_asc), PageOption(limit=limit, offset=offset))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 

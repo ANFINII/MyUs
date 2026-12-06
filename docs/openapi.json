@@ -11293,6 +11293,16 @@
           },
           {
             "in": "query",
+            "name": "channel",
+            "schema": {
+              "default": "",
+              "title": "Channel",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "parent",
             "schema": {
               "default": "",
@@ -19464,6 +19474,11 @@
           "author": {
             "default": "",
             "title": "Author",
+            "type": "string"
+          },
+          "channel": {
+            "default": "",
+            "title": "Channel",
             "type": "string"
           },
           "parent": {
