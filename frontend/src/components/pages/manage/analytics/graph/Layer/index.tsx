@@ -58,7 +58,7 @@ export default function AnalyticsLayer(props: Props): React.JSX.Element {
                     const value = row.values[i] ?? 0
                     return (
                       value > 0 && (
-                        <span key={item.label} className={cx(style.layer_segment, style[`layer_${item.tone}`])} style={{ width: `${(value / total) * 100}%` }} title={`${item.label} ${formatCount(value)}`}>
+                        <span key={item.label} className={cx(style.layer_segment, style[`layer_${item.tone}`])} style={{ width: `${(value / total) * 100}%` }} title={`${item.label} ${Math.round((value / total) * 1000) / 10}% ${formatCount(value)}`}>
                           {value / total >= 0.1 && `${Math.round((value / total) * 100)}%`}
                         </span>
                       )

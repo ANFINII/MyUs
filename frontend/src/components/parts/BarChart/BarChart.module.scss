@@ -142,6 +142,7 @@
   }
 
   .bar {
+    position: relative;
     display: block;
     align-self: center;
     width: 100%;
@@ -149,6 +150,17 @@
     min-height: 0;
     border: 1px solid;
     border-radius: 4px;
+  }
+
+  .value {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    padding-bottom: 2px;
+    font-size: 11px;
+    white-space: nowrap;
+    color: rgb(100, 100, 100);
+    transform: translateX(-50%);
   }
 
   .labels {
