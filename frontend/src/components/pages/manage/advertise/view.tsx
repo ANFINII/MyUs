@@ -22,9 +22,9 @@ import { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
 import Toggle from 'components/parts/Input/Toggle'
 import SelectionBar from 'components/widgets/SelectionBar'
+import style from '../Media.module.scss'
 import ManageHeader from '../_container/Header'
 import ManageTable from '../_container/Table'
-import style from '../Media.module.scss'
 
 interface Props {
   data: AdvertiseListOut

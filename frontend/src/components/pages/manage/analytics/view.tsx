@@ -6,6 +6,7 @@ import { useAnalytics } from 'components/hooks/useAnalytics'
 import Main from 'components/layout/Main'
 import PlanHint from 'components/widgets/PlanHint'
 import AnalyticsAi from './Ai'
+import style from './Analytics.module.scss'
 import AnalyticsBlock from './Block'
 import AnalyticsHighlight from './Highlight'
 import AnalyticsSale from './Sale'
@@ -20,7 +21,6 @@ import AnalyticsSources from './graph/Sources'
 import AnalyticsSubscriber from './graph/Subscriber'
 import AnalyticsViewer from './graph/Viewer'
 import AnalyticsWeekday from './graph/Weekday'
-import style from './Analytics.module.scss'
 
 const BLOCK_KEYS = ['highlight', 'ai', 'summary', 'sources', 'viewer', 'layer', 'funnel', 'sourceTrend', 'subscriber', 'post', 'weekday', 'works', 'sales'] as const
 

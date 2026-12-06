@@ -8,8 +8,8 @@ import { useRouter } from 'components/hooks/useRouter'
 import Card from 'components/parts/Card'
 import ExImage from 'components/parts/ExImage'
 import PlaylistAdd from 'components/widgets/PlaylistAdd'
-import CardMediaContent from '../Content'
 import style from './Audio.module.scss'
+import CardMediaContent from '../Content'
 
 interface Props {
   item: AudioOut

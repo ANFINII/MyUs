@@ -22,9 +22,9 @@ import SelectBox from 'components/parts/Input/SelectBox'
 import Link from 'components/parts/Link'
 import Modal from 'components/parts/Modal'
 import SelectionBar from 'components/widgets/SelectionBar'
+import style from '../Media.module.scss'
 import ManageHeader from '../_container/Header'
 import ManageTable from '../_container/Table'
-import style from '../Media.module.scss'
 
 const mediaTypeOptions: Option[] = Object.values(MediaType).map((type) => ({ label: type, value: type }))
 

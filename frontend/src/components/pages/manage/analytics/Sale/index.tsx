@@ -7,9 +7,9 @@ import { useAnalytics } from 'components/hooks/useAnalytics'
 import DataTable, { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
 import Link from 'components/parts/Link'
+import style from '../Analytics.module.scss'
 import AnalyticsNote from '../Note'
 import AnalyticsSection from '../Section'
-import style from '../Analytics.module.scss'
 
 interface Props {
   sales: AnalyticsSaleOut[]

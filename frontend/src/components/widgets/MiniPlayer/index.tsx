@@ -8,8 +8,8 @@ import ExImage from 'components/parts/ExImage'
 import IconChevront from 'components/parts/Icon/Chevront'
 import IconShuffle from 'components/parts/Icon/Shuffle'
 import AudioPlayer from 'components/widgets/AudioPlayer'
-import MiniPlayerTitle from './Title'
 import style from './MiniPlayer.module.scss'
+import MiniPlayerTitle from './Title'
 
 const PLAYER_DETAIL_PATH = /^\/media\/(video|audio)\/[^/]+$/
 

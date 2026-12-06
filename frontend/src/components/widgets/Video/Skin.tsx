@@ -47,8 +47,8 @@ import IconSkip from 'components/parts/Icon/Skip'
 import IconTheater from 'components/parts/Icon/Theater'
 import VideoButtonTooltip from './ButtonTooltip'
 import VideoSettingsMenu from './SettingsMenu'
-import { usePlayer } from './player'
 import style from './Video.module.scss'
+import { usePlayer } from './player'
 
 const RESUME_MIN_SECONDS = 10
 const RESUME_SAVE_SECONDS = 5

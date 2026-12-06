@@ -151,8 +151,7 @@ components/pages/media/video/
 3. lib → types → api → utils
 4. components/hooks → components/provider → components/layout
 5. components/parts → components/widgets → components/pages
-6. 同じフォルダのファイル
-7. `.module.scss`。一番下に置く
+6. 同じフォルダのファイル。スタイルなど
 ```
 
 ## hooks の並び

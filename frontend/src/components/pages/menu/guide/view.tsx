@@ -5,10 +5,10 @@ import Link from 'components/parts/Link'
 import Toc from 'components/widgets/Toc'
 import TocMobile from 'components/widgets/Toc/Mobile'
 import CollectGuide from './CollectGuide'
+import style from './Guide.module.scss'
 import MediaGuide from './MediaGuide'
 import PlanCompare from './PlanCompare'
 import GuideSection from './Section'
-import style from './Guide.module.scss'
 
 const NAV_KEYS = ['start', 'media', 'collect', 'support', 'connect', 'plan', 'faq'] as const
 const STEPS = [

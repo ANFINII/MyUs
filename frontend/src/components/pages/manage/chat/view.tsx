@@ -6,8 +6,8 @@ import { ChatOut, ChatListOut } from 'api/schema/media'
 import { toDate } from 'utils/functions/datetime'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { Column } from 'components/parts/DataTable'
-import ManageMediaList from '../_container/MediaList'
 import style from '../Media.module.scss'
+import ManageMediaList from '../_container/MediaList'
 
 interface Props {
   channels: ChannelOut[]

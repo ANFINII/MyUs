@@ -17,8 +17,8 @@ import Button from 'components/parts/Button'
 import Link from 'components/parts/Link'
 import Modal from 'components/parts/Modal'
 import CurrentBanner from '../CurrentBanner'
-import PlanCard from '../PlanCard'
 import style from '../Payment.module.scss'
+import PlanCard from '../PlanCard'
 
 interface Props {
   mypage: UserMypageOut

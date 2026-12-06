@@ -5,9 +5,9 @@ import { CommentOut } from 'api/schema/media/interaction/comment'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaUserOut } from 'api/schema/user'
 import { MediaPath } from 'utils/constants/enum'
+import style from './Common.module.scss'
 import MediaDetailLeft from './Left'
 import MediaDetailRight from './Right'
-import style from './Common.module.scss'
 
 interface Props {
   media: {

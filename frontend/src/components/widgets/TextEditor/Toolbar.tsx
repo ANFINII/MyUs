@@ -21,8 +21,8 @@ import IconUnderline from './Icon/Underline'
 import ImageInput, { ImageValues, MAX_WIDTH } from './ImageInput'
 import LineInput, { LineValues } from './LineInput'
 import LinkInput from './LinkInput'
-import UnderlineInput, { UnderlineValues } from './UnderlineInput'
 import style from './TextEditor.module.scss'
+import UnderlineInput, { UnderlineValues } from './UnderlineInput'
 
 export interface ToolbarConfig {
   heading?: boolean

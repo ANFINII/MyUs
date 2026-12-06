@@ -9,8 +9,8 @@ import Button from 'components/parts/Button'
 import IconCollapse from 'components/parts/Icon/Collapse'
 import SelectBox from 'components/parts/Input/SelectBox'
 import Tabs from 'components/parts/Tabs'
-import AnalyticsRange from '../Range'
 import style from '../Analytics.module.scss'
+import AnalyticsRange from '../Range'
 
 export const TAB_KEYS = ['overview', 'viewer', 'source', 'works', 'earning'] as const
 
