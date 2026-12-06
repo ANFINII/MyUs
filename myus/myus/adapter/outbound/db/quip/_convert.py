@@ -1,6 +1,6 @@
 from django_ulid.models import ulid
-from myus.db.models.interaction import Quip, QuipImage
-from myus.domain.quip.data import QuipData, QuipImageData
+from myus.db.models.interaction import Quip, QuipImage, QuipNote
+from myus.domain.quip.data import QuipData, QuipImageData, QuipNoteData
 
 
 def convert_data(obj: Quip) -> QuipData:
@@ -17,6 +17,7 @@ def convert_data(obj: Quip) -> QuipData:
         created_at=obj.created_at,
         updated_at=obj.updated_at,
         images=[image_data(i) for i in obj.images.all()],
+        notes=[note_data(n) for n in obj.notes.all()],
     )
 
 
@@ -27,6 +28,15 @@ def image_data(obj: QuipImage) -> QuipImageData:
         format=obj.format,
         width=obj.width,
         height=obj.height,
+    )
+
+
+def note_data(obj: QuipNote) -> QuipNoteData:
+    return QuipNoteData(
+        id=obj.id,
+        ulid=obj.ulid,
+        text=obj.text,
+        created_at=obj.created_at,
     )
 
 
@@ -51,5 +61,15 @@ def marshal_image_data(data: QuipImageData, quip_id: int, sequence: int) -> Quip
         format=data.format,
         width=data.width,
         height=data.height,
+        sequence=sequence,
+    )
+
+
+def marshal_note_data(data: QuipNoteData, quip_id: int, sequence: int) -> QuipNote:
+    return QuipNote(
+        id=data.id if data.id != 0 else None,
+        ulid=data.ulid if data.ulid else ulid.new(),
+        quip_id=quip_id,
+        text=data.text,
         sequence=sequence,
     )

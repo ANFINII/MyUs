@@ -11470,6 +11470,129 @@
           "Quip"
         ]
       }
+    },
+    "/api/quip/{quip_ulid}/note": {
+      "post": {
+        "operationId": "myus_adapter_inbound_quip_router_create_note",
+        "summary": "Create Note",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "quip_ulid",
+            "schema": {
+              "title": "Quip Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuipOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Quip"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuipNoteCreateIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/quip/{quip_ulid}/note/{note_ulid}": {
+      "delete": {
+        "operationId": "myus_adapter_inbound_quip_router_delete_note",
+        "summary": "Delete Note",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "quip_ulid",
+            "schema": {
+              "title": "Quip Ulid",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "note_ulid",
+            "schema": {
+              "title": "Note Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Quip"
+        ]
+      }
     }
   },
   "components": {
@@ -18924,6 +19047,30 @@
         "title": "QuipImageOut",
         "type": "object"
       },
+      "QuipNoteOut": {
+        "properties": {
+          "ulid": {
+            "title": "Ulid",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ulid",
+          "text",
+          "created_at"
+        ],
+        "title": "QuipNoteOut",
+        "type": "object"
+      },
       "QuipOut": {
         "properties": {
           "ulid": {
@@ -18962,6 +19109,13 @@
             "title": "Images",
             "type": "array"
           },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/QuipNoteOut"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
           "channel": {
             "anyOf": [
               {
@@ -18982,6 +19136,7 @@
           "updated_at",
           "author",
           "images",
+          "notes",
           "channel"
         ],
         "title": "QuipOut",
@@ -19059,6 +19214,21 @@
           }
         },
         "title": "QuipTimelineIn",
+        "type": "object"
+      },
+      "QuipNoteCreateIn": {
+        "properties": {
+          "text": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "QuipNoteCreateIn",
         "type": "object"
       }
     }
