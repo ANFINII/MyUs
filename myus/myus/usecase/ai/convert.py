@@ -41,6 +41,9 @@ def convert_analytics_prompt(obj: AnalyticsDTO) -> str:
         "閲覧の流入元:",
     ]
     lines += [f"- {s.source.value}: {s.count}" for s in obj.sources]
+    if sum(obj.view_hours) > 0:
+        lines += ["", f"時間帯ごとの閲覧（0時から23時、日本時間）: {obj.view_hours}"]
+
     lines += ["", "閲覧の多い作品:"]
     lines += [f"- {w.title}（{w.media_type.value}）: この期間 {w.period_view_count}・全体 {w.view_count}" for w in obj.works]
     if len(obj.sales) > 0:
