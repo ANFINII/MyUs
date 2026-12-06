@@ -14,3 +14,7 @@ class LikeMediaIn(BaseModel):
 
 class LikeCommentIn(BaseModel):
     ulid: str
+
+
+class LikeQuipIn(BaseModel):
+    ulid: str

@@ -5,15 +5,20 @@ from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, 
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result
+from myus.utils.enum.like import LikeObjectType
+from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.functions.transaction import atomic_result
 from .convert import delete_quip_data, get_quip_data, get_quips_data, save_quip_data
 from .dto import QuipCreateDTO, QuipDTO
-from ..user.convert import get_author_data
+from ..like.convert import save_like_data
+from ..notification.convert import create_notification_data, delete_notification_data
 from ..user.core import get_user_data
+from ..user.dto import LikeDTO
 
 
 @Result.shield_exception()
 def create_quip(user_id: int, input: QuipCreateDTO) -> Result[QuipDTO, FindError]:
+    parent: QuipData | None = None
     parent_id: int | None = None
     if input.parent_ulid:
         parent_ret = get_quip_data(input.parent_ulid)
@@ -32,6 +37,7 @@ def create_quip(user_id: int, input: QuipCreateDTO) -> Result[QuipDTO, FindError
         author_id=user_id,
         parent_id=parent_id,
         text=input.text,
+        like_count=0,
         deleted_at=None,
         created_at=datetime.min,
         updated_at=datetime.min,
@@ -42,17 +48,23 @@ def create_quip(user_id: int, input: QuipCreateDTO) -> Result[QuipDTO, FindError
         return Result.err(new_id_ret.err_value)
 
     new_id = new_id_ret.ok_value
-    objs_ret = get_quips_data([new_id])
+    objs_ret = get_quips_data([new_id], user_id)
     if objs_ret.is_err:
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
     assert len(objs) > 0, "error.quipCreateFailed"
+
+    if parent is not None:
+        notification_ret = create_notification_data(user_id, parent.author_id, NotificationTypeNo.REPLY, new_id, NotificationObjectType.QUIP)
+        if notification_ret.is_err:
+            log.error("create failed", error=notification_ret.err_value.message, object_type=NotificationObjectType.QUIP.value, object_id=new_id)
+
     return Result.ok(objs[0])
 
 
 @Result.shield_exception()
-def list_quip(author_ulid: str, parent_ulid: str, limit: int, offset: int) -> Result[list[QuipDTO], FindError]:
+def list_quip(user_id: int | None, author_ulid: str, parent_ulid: str, limit: int, offset: int) -> Result[list[QuipDTO], FindError]:
     repo = injector.get(QuipInterface)
     author_id = 0
     if author_ulid:
@@ -85,7 +97,7 @@ def list_quip(author_ulid: str, parent_ulid: str, limit: int, offset: int) -> Re
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
-    objs_ret = get_quips_data(ids)
+    objs_ret = get_quips_data(ids, user_id)
     if objs_ret.is_err:
         return Result.err(objs_ret.err_value)
 
@@ -113,7 +125,7 @@ def list_timeline(user_id: int, limit: int, offset: int) -> Result[list[QuipDTO]
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
-    objs_ret = get_quips_data(ids)
+    objs_ret = get_quips_data(ids, user_id)
     if objs_ret.is_err:
         return Result.err(objs_ret.err_value)
 
@@ -122,7 +134,7 @@ def list_timeline(user_id: int, limit: int, offset: int) -> Result[list[QuipDTO]
 
 
 @Result.shield_exception()
-def get_quip(quip_ulid: str) -> Result[QuipDTO, FindError]:
+def get_quip(user_id: int | None, quip_ulid: str) -> Result[QuipDTO, FindError]:
     obj_ret = get_quip_data(quip_ulid)
     if obj_ret.is_err:
         return Result.err(obj_ret.err_value)
@@ -131,19 +143,12 @@ def get_quip(quip_ulid: str) -> Result[QuipDTO, FindError]:
     if obj is None:
         return Result.err(NotFoundError("error.quipNotFound"))
 
-    author_ret = get_author_data(obj.author_id)
-    if author_ret.is_err:
-        return Result.err(author_ret.err_value)
+    objs_ret = get_quips_data([obj.id], user_id)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
 
-    author = author_ret.ok_value
-    data = QuipDTO(
-        ulid=obj.ulid,
-        text=obj.text,
-        created_at=obj.created_at,
-        updated_at=obj.updated_at,
-        author=author,
-    )
-    return Result.ok(data)
+    objs = objs_ret.ok_value
+    return Result.ok(objs[0])
 
 
 @Result.shield_exception()
@@ -165,3 +170,30 @@ def delete_quip(user_id: int, quip_ulid: str) -> Result[None, AccessError]:
         return Result.err(delete_ret.err_value)
 
     return Result.ok(None)
+
+
+@Result.shield_exception()
+def like_quip(user_id: int, quip_ulid: str) -> Result[LikeDTO, FindError]:
+    obj_ret = get_quip_data(quip_ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
+
+    obj = obj_ret.ok_value
+    if obj is None:
+        return Result.err(NotFoundError("error.quipNotFound"))
+
+    like_ret = save_like_data(LikeObjectType.QUIP, obj.id, user_id)
+    if like_ret.is_err:
+        return Result.err(like_ret.err_value)
+
+    is_like, like_count = like_ret.ok_value
+    if is_like:
+        create_ret = create_notification_data(user_id, obj.author_id, NotificationTypeNo.LIKE, obj.id, NotificationObjectType.QUIP)
+        if create_ret.is_err:
+            return Result.err(create_ret.err_value)
+    else:
+        delete_ret = delete_notification_data(NotificationObjectType.QUIP, [obj.id], NotificationTypeNo.LIKE, user_id)
+        if delete_ret.is_err:
+            return Result.err(delete_ret.err_value)
+
+    return Result.ok(LikeDTO(like_count=like_count, is_like=is_like))

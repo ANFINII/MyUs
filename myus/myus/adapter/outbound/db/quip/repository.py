@@ -5,8 +5,9 @@ from myus.domain.quip.data import QuipData
 from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption
 from myus.domain.quip.validation import validate
 from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.like import LikeObjectType
 from ._convert import convert_data, marshal_data
-from ..common import get_save_new_ids, page_queryset, sort_ids
+from ..common import get_save_new_ids, like_count_expression, page_queryset, sort_ids
 
 
 QUIP_FIELDS = ["author_id", "parent_id", "text", "deleted_at", "updated_at"]
@@ -14,7 +15,7 @@ QUIP_FIELDS = ["author_id", "parent_id", "text", "deleted_at", "updated_at"]
 
 class QuipRepository(QuipInterface):
     def queryset(self) -> QuerySet[Quip]:
-        return Quip.objects.select_related("author", "parent")
+        return Quip.objects.select_related("author", "parent").annotate(like_count=like_count_expression(LikeObjectType.QUIP))
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:

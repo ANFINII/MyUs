@@ -5,7 +5,11 @@ from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, 
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.like import LikeObjectType
+from myus.utils.enum.notification import NotificationObjectType
 from .dto import QuipDTO
+from ..like.convert import get_liked_ids_data
+from ..notification.convert import delete_notification_data
 from ..user.convert import get_author_map_data
 
 
@@ -30,7 +34,7 @@ def get_quip_data(quip_ulid: str) -> Result[QuipData | None, FatalError]:
 
 
 @Result.shield_exception()
-def get_quips_data(ids: list[int]) -> Result[list[QuipDTO], FatalError]:
+def get_quips_data(ids: list[int], user_id: int | None) -> Result[list[QuipDTO], FatalError]:
     repo = injector.get(QuipInterface)
     objs_ret = repo.bulk_get(ids)
     if objs_ret.is_err:
@@ -42,10 +46,22 @@ def get_quips_data(ids: list[int]) -> Result[list[QuipDTO], FatalError]:
         return Result.err(author_map_ret.err_value)
 
     author_map = author_map_ret.ok_value
+
+    liked_ids: set[int] = set()
+    if user_id is not None:
+        liked_ids_ret = get_liked_ids_data(LikeObjectType.QUIP, ids, user_id)
+        if liked_ids_ret.is_err:
+            return Result.err(liked_ids_ret.err_value)
+
+        liked_quip_ids = liked_ids_ret.ok_value
+        liked_ids = set(liked_quip_ids)
+
     data = [
         QuipDTO(
             ulid=o.ulid,
             text=o.text,
+            like_count=o.like_count,
+            is_like=o.id in liked_ids,
             created_at=o.created_at,
             updated_at=o.updated_at,
             author=author_map[o.author_id],
@@ -82,5 +98,9 @@ def delete_quip_data(data: QuipData) -> Result[None, FatalError]:
     save_ret = repo.bulk_save([replace(o, deleted_at=deleted_at) for o in [data, *replies]])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
+
+    notification_ret = delete_notification_data(NotificationObjectType.QUIP, [data.id, *reply_ids])
+    if notification_ret.is_err:
+        return Result.err(notification_ret.err_value)
 
     return Result.ok(None)

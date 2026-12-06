@@ -25,6 +25,8 @@ class QuipTimelineIn(BaseModel):
 class QuipOut(BaseModel):
     ulid: str
     text: str
+    like_count: int
+    is_like: bool
     created_at: datetime
     updated_at: datetime
     author: AuthorOut

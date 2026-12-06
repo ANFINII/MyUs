@@ -295,6 +295,7 @@ BE の router と FE の `api/internal` の関数の対応。
 |---|---|---|---|
 | `save_media` | POST | `/api/media/interaction/like/media` | `postLikeMedia`（media/interaction/like.ts） |
 | `save_comment` | POST | `/api/media/interaction/like/comment` | `postLikeComment`（media/interaction/like.ts） |
+| `save_quip` | POST | `/api/media/interaction/like/quip` | なし（FE の PR で足す） |
 
 ## CommentAPI
 

@@ -49,4 +49,5 @@ class NotificationObjectType(str, Enum):
     FOLLOW = "Follow"
     COMMENT = "Comment"
     MESSAGE = "Message"
+    QUIP = "Quip"
     PRICE = "Price"

@@ -4,12 +4,14 @@ from myus.domain.quip.data import QuipData
 
 
 def convert_data(obj: Quip) -> QuipData:
+    assert hasattr(obj, "like_count"), "like_count is required"
     return QuipData(
         id=obj.id,
         ulid=obj.ulid,
         author_id=obj.author_id,
         parent_id=obj.parent_id,
         text=obj.text,
+        like_count=obj.like_count,
         deleted_at=obj.deleted_at,
         created_at=obj.created_at,
         updated_at=obj.updated_at,

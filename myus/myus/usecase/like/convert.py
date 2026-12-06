@@ -19,12 +19,12 @@ def is_media_liked_data(media_type: MediaType, media_id: int, user_id: int) -> R
 
 
 @Result.shield_exception()
-def get_comment_liked_ids_data(comment_ids: list[int], user_id: int) -> Result[list[int], FatalError]:
-    if len(comment_ids) == 0:
+def get_liked_ids_data(object_type: LikeObjectType, object_ids: list[int], user_id: int) -> Result[list[int], FatalError]:
+    if len(object_ids) == 0:
         return Result.ok([])
 
     repo = injector.get(LikeInterface)
-    ids_ret = repo.get_ids(FilterOption(user_id=user_id, object_type=LikeObjectType.COMMENT, object_ids=comment_ids), SortOption(), PageOption())
+    ids_ret = repo.get_ids(FilterOption(user_id=user_id, object_type=object_type, object_ids=object_ids), SortOption(), PageOption())
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 

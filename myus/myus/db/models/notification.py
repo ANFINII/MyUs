@@ -1,7 +1,7 @@
 from myus.utils.functions.common import new_ulid
 from django.contrib import admin
 from django.db import models
-from .interaction import Message, Comment
+from .interaction import Message, Comment, Quip
 from .media import Video, Audio, Blog, Comic, Picture, Chat
 from .user import User, Follow
 
@@ -16,6 +16,7 @@ notification_type_model = {
     "follow" : Follow,
     "comment": Comment,
     "message": Message,
+    "quip"   : Quip,
 }
 
 

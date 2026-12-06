@@ -5,10 +5,11 @@ from myus.domain.comment.interface import CommentInterface, FilterOption, PageOp
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, Result
+from myus.utils.enum.like import LikeObjectType
 from myus.utils.enum.media import CommentTypeNo
 from myus.utils.enum.notification import NotificationObjectType
 from .dto import CommentDTO, ReplyDTO
-from ....like.convert import get_comment_liked_ids_data
+from ....like.convert import get_liked_ids_data
 from ....notification.convert import delete_notification_data
 from ....user.convert import get_author_map_data
 
@@ -127,7 +128,7 @@ def get_comments_data(type_no: CommentTypeNo, object_id: int, user_id: int | Non
 
     liked_ids: set[int] = set()
     if user_id is not None:
-        liked_ids_ret = get_comment_liked_ids_data(ids, user_id)
+        liked_ids_ret = get_liked_ids_data(LikeObjectType.COMMENT, ids, user_id)
         if liked_ids_ret.is_err:
             return Result.err(liked_ids_ret.err_value)
 
