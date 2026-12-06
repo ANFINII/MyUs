@@ -3,7 +3,7 @@ from django.utils.timezone import localdate, make_aware
 from myus.domain.analytics.daily.data import AnalyticsDailyData, AnalyticsSourceDayTotalData
 from myus.domain.analytics.daily.interface import AnalyticsDailyInterface, FilterOption as DailyFilterOption, PageOption as DailyPageOption, SortOption as DailySortOption
 from myus.domain.analytics.data import AnalyticsData, AnalyticsDayTotalData
-from myus.domain.analytics.interface import ANALYTICS_COMPARE_DAYS, ANALYTICS_COMPARE_LIMIT, ANALYTICS_POST_LIMIT, ANALYTICS_VIEWER_FREQUENT_DAYS, ANALYTICS_VIEWER_OCCASIONAL_DAYS, ANALYTICS_WORK_LIMIT, RETENTION_POSITIONS, AnalyticsInterface, FilterOption, PageOption, SortOption, SortType
+from myus.domain.analytics.interface import ANALYTICS_COMPARE_DAYS, ANALYTICS_COMPARE_LIMIT, ANALYTICS_POST_LIMIT, ANALYTICS_VIEWER_FREQUENT_DAYS, ANALYTICS_VIEWER_OCCASIONAL_DAYS, ANALYTICS_WORK_LIMIT, RETENTION_POSITIONS, VIEW_HOURS, AnalyticsInterface, FilterOption, PageOption, SortOption, SortType
 from myus.domain.analytics.viewer.interface import AnalyticsViewerInterface, FilterOption as ViewerFilterOption
 from myus.domain.media.common import FilterOption as MediaFilterOption, PageOption as MediaPageOption, SortOption as MediaSortOption
 from myus.domain.payment.ledger.interface import FilterOption as LedgerEntryFilterOption, PageOption as LedgerEntryPageOption, SortOption as LedgerEntrySortOption, LedgerEntryInterface
@@ -75,6 +75,14 @@ def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType |
     if sources_ret.is_err:
         return Result.err(sources_ret.err_value)
 
+    hours_ret = daily_repo.sum_by_position(DailyFilterOption(owner_id=user_id, object_types=object_types, metrics=[AnalyticsMetric.VIEW_HOUR], counted_from=counted_from, counted_to=counted_to))
+    if hours_ret.is_err:
+        return Result.err(hours_ret.err_value)
+
+    view_hours = [0] * VIEW_HOURS
+    for position_total in hours_ret.ok_value:
+        view_hours[position_total.position] += position_total.count
+
     media_totals = media_ret.ok_value
     viewer_totals = viewer_ret.ok_value
     social_totals = social_ret.ok_value
@@ -99,7 +107,7 @@ def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType |
 
     seller = seller_ret.ok_value
     if seller is None:
-        return Result.ok(AnalyticsDTO(counted_from=counted_from, counted_to=counted_to, userpage=userpage, series=series, viewer_layer=viewer_layer_ret.ok_value, previous_viewer_layer=previous_layer_ret.ok_value, sources=sources, works=works, sales=[], posts=posts, earning=None))
+        return Result.ok(AnalyticsDTO(counted_from=counted_from, counted_to=counted_to, userpage=userpage, series=series, viewer_layer=viewer_layer_ret.ok_value, previous_viewer_layer=previous_layer_ret.ok_value, view_hours=view_hours, sources=sources, works=works, sales=[], posts=posts, earning=None))
 
     sales_ret = get_analytics_sales_data(user_id, media_types, counted_from, counted_to)
     if sales_ret.is_err:
@@ -110,7 +118,7 @@ def get_analytics(user_id: int, period: AnalyticsPeriod, media_type: MediaType |
         return Result.err(earning_ret.err_value)
 
     earning = earning_ret.ok_value
-    return Result.ok(AnalyticsDTO(counted_from=counted_from, counted_to=counted_to, userpage=userpage, series=series, viewer_layer=viewer_layer_ret.ok_value, previous_viewer_layer=previous_layer_ret.ok_value, sources=sources, works=works, sales=sales_ret.ok_value, posts=posts, earning=earning))
+    return Result.ok(AnalyticsDTO(counted_from=counted_from, counted_to=counted_to, userpage=userpage, series=series, viewer_layer=viewer_layer_ret.ok_value, previous_viewer_layer=previous_layer_ret.ok_value, view_hours=view_hours, sources=sources, works=works, sales=sales_ret.ok_value, posts=posts, earning=earning))
 
 
 @Result.shield_exception()

@@ -80,6 +80,7 @@ class AnalyticsDTO:
     series: list[AnalyticsSeriesDTO]
     viewer_layer: AnalyticsViewerLayerDTO
     previous_viewer_layer: AnalyticsViewerLayerDTO
+    view_hours: list[int]
     sources: list[AnalyticsSourceDTO]
     works: list[AnalyticsWorkDTO]
     sales: list[AnalyticsSaleDTO]

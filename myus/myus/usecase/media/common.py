@@ -126,6 +126,10 @@ def save_view_count_data(media_type: MediaType, media_id: int, view_count: int, 
     if count_ret.is_err:
         return Result.err(count_ret.err_value)
 
+    hour_ret = save_analytics_daily_data(analytics, AnalyticsMetric.VIEW_HOUR, position=timezone.localtime().hour)
+    if hour_ret.is_err:
+        return Result.err(hour_ret.err_value)
+
     if new_view_count in VIEWS_THRESHOLDS:
         notification_ret = create_views_notification_data(analytics.owner_id, NotificationObjectType(media_type.value), media_id)
         if notification_ret.is_err:

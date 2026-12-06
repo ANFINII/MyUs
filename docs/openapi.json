@@ -14228,6 +14228,7 @@
         "enum": [
           "Impression",
           "View",
+          "ViewHour",
           "NewViewer",
           "ReturningViewer",
           "Watch",
@@ -14270,6 +14271,13 @@
           },
           "previous_viewer_layer": {
             "$ref": "#/components/schemas/AnalyticsViewerLayerOut"
+          },
+          "view_hours": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "View Hours",
+            "type": "array"
           },
           "sources": {
             "items": {
@@ -14317,6 +14325,7 @@
           "series",
           "viewer_layer",
           "previous_viewer_layer",
+          "view_hours",
           "sources",
           "works",
           "sales",

@@ -13,6 +13,7 @@ import AnalyticsSide, { TabKey } from './Side'
 import AnalyticsSummary from './Summary'
 import AnalyticsWorks from './Works'
 import AnalyticsFunnel from './graph/Funnel'
+import AnalyticsHour from './graph/Hour'
 import AnalyticsLayer from './graph/Layer'
 import AnalyticsPost from './graph/Post'
 import AnalyticsSourceTrend from './graph/SourceTrend'
@@ -22,7 +23,7 @@ import AnalyticsViewer from './graph/Viewer'
 import AnalyticsWeekday from './graph/Weekday'
 import style from './Analytics.module.scss'
 
-const BLOCK_KEYS = ['highlight', 'ai', 'summary', 'sources', 'viewer', 'layer', 'funnel', 'sourceTrend', 'subscriber', 'post', 'weekday', 'works', 'sales'] as const
+const BLOCK_KEYS = ['highlight', 'ai', 'summary', 'sources', 'viewer', 'layer', 'funnel', 'sourceTrend', 'subscriber', 'post', 'weekday', 'hour', 'works', 'sales'] as const
 
 type BlockKey = (typeof BLOCK_KEYS)[number]
 
@@ -99,12 +100,16 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
                 <AnalyticsSubscriber series={data.series} countedFrom={data.countedFrom} />
               </AnalyticsBlock>
 
+              <AnalyticsBlock isOpen={isOpen('layer')} onToggle={handleToggle('layer')}>
+                <AnalyticsLayer layer={data.viewerLayer} previousLayer={data.previousViewerLayer} />
+              </AnalyticsBlock>
+
               <div className={style.columns}>
-                <AnalyticsBlock isOpen={isOpen('layer')} onToggle={handleToggle('layer')}>
-                  <AnalyticsLayer layer={data.viewerLayer} previousLayer={data.previousViewerLayer} />
-                </AnalyticsBlock>
                 <AnalyticsBlock isOpen={isOpen('weekday')} onToggle={handleToggle('weekday')}>
                   <AnalyticsWeekday series={data.series} countedFrom={data.countedFrom} />
+                </AnalyticsBlock>
+                <AnalyticsBlock isOpen={isOpen('hour')} onToggle={handleToggle('hour')}>
+                  <AnalyticsHour viewHours={data.viewHours} />
                 </AnalyticsBlock>
               </div>
             </>

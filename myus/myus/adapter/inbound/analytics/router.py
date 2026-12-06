@@ -57,6 +57,7 @@ class AnalyticsAPI:
             series=[AnalyticsSeriesOut(metric=s.metric, previous_counts=s.previous_counts, counts=s.counts) for s in obj.series],
             viewer_layer=AnalyticsViewerLayerOut(once=obj.viewer_layer.once, occasional=obj.viewer_layer.occasional, frequent=obj.viewer_layer.frequent),
             previous_viewer_layer=AnalyticsViewerLayerOut(once=obj.previous_viewer_layer.once, occasional=obj.previous_viewer_layer.occasional, frequent=obj.previous_viewer_layer.frequent),
+            view_hours=obj.view_hours,
             sources=[AnalyticsSourceOut(source=s.source, count=s.count, counts=s.counts) for s in obj.sources],
             works=[AnalyticsWorkOut(media_type=w.media_type, ulid=w.ulid, title=w.title, image=w.image, period_view_count=w.period_view_count, view_count=w.view_count) for w in obj.works],
             sales=[AnalyticsSaleOut(media_type=s.media_type, ulid=s.ulid, title=s.title, image=s.image, sale_count=s.sale_count, amount=s.amount) for s in obj.sales],
