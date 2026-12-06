@@ -1,6 +1,7 @@
 import { MouseEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { addHeadingLinks, decorateCodeBlocks } from 'utils/functions/media/blog'
+import { useRouter } from 'components/hooks/useRouter'
 import Alert from 'components/parts/Alert'
 import FormatHtml from 'components/parts/FormatHtml'
 import LightBoxOverlay from 'components/widgets/LightBox/Overlay'
@@ -17,8 +18,9 @@ interface Props {
 export default function BlogArticle(props: Props): React.JSX.Element {
   const { richtext, paidText, isPromotion } = props
 
+  const router = useRouter()
   const { t } = useTranslation()
-  const [zoomSrc, setZoomSrc] = useState('')
+  const [zoomSrc, setZoomSrc] = useState<string>('')
 
   const decorate = (html: string) => addHeadingLinks(decorateCodeBlocks(html, t('action.copy')), t('action.copyLink'))
 
@@ -50,7 +52,7 @@ export default function BlogArticle(props: Props): React.JSX.Element {
     }
     if (button.hasAttribute('data-heading-link')) {
       const id = button.parentElement?.id ?? ''
-      await copyText(button, `${window.location.origin}${window.location.pathname}#${id}`)
+      await copyText(button, router.buildUrl(`${router.pathname}#${id}`))
     }
   }
 

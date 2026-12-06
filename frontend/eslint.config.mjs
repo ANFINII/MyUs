@@ -48,7 +48,7 @@ export default [
       quotes: ['error', 'single'], // シングルクォートを強制
       eqeqeq: ['error', 'always'], // 厳密な等価演算子を強制
       camelcase: ['error', { properties: 'always' }], // キャメルケースを強制
-      'no-console': ['warn'], // console.log の使用を警告
+      'no-console': ['error'], // console の使用を禁止
       'no-multi-spaces': ['error'], // 複数スペースを禁止
       'no-multiple-empty-lines': ['error', { max: 1, maxBOF: 0, maxEOF: 0 }], // 連続する空行を禁止
       'no-magic-numbers': ['off', { ignore: [0, 1, 2] }], // マジックナンバーの使用を警告
@@ -72,8 +72,25 @@ export default [
       'react/react-in-jsx-scope': 'off', // Reactのimportが不要
       ...reactHooks.configs.flat.recommended.rules,
       'react-hooks/exhaustive-deps': 'error', // Hooksの依存配列の漏れを禁止
-      '@typescript-eslint/no-explicit-any': 'warn', // anyの使用を警告
+      '@typescript-eslint/no-explicit-any': 'error', // anyの使用を禁止
       'unused-imports/no-unused-imports': 'error', // 未使用のimportを禁止
+      'no-restricted-imports': ['error', {
+        paths: [
+          { name: '@tanstack/react-router', message: 'components/hooks/useRouter の useRouter を通す' },
+          { name: '@tanstack/react-query', importNames: ['keepPreviousData'], message: 'keepPreviousData は使わない' },
+        ],
+      }],
+      'no-restricted-properties': ['error',
+        { property: 'prefetchQuery', message: 'queryClient.query を使う' },
+        { property: 'fetchQuery', message: 'queryClient.query を使う' },
+        { property: 'ensureQueryData', message: 'queryClient.query を使う' },
+      ],
+      'no-restricted-syntax': ['error',
+        { selector: "CallExpression[callee.property.name='then']", message: 'async/await を使い、.then は使わない' },
+        { selector: "CallExpression[callee.name='useState']:not([typeArguments])", message: 'useState には型引数を指定する' },
+        { selector: "MemberExpression[object.name='window'][property.name='history']", message: 'useRouter を通す' },
+        { selector: "MemberExpression[object.object.name='window'][object.property.name='location'][property.name!='origin']", message: 'useRouter を通す。使ってよいのは window.location.origin だけ' },
+      ],
       'import/no-restricted-paths': ['error', {
         zones: [
           { target: './src/components/parts', from: './src/components/widgets', message: 'parts/ から widgets/ を import しない' },
@@ -109,6 +126,22 @@ export default [
             { pattern: '../../../../*.module.scss', patternOptions: { dot: true }, group: 'parent', position: 'after' },
           ],
         },
+      ],
+    },
+  },
+  {
+    files: ['src/main.tsx', 'src/lib/**', 'src/components/hooks/useRouter.tsx', 'src/components/hooks/usePageLoading.tsx', 'src/components/layout/PageLayout/index.tsx', 'src/components/widgets/Status/Loading.tsx', 'src/components/widgets/Status/RouteError.tsx'],
+    rules: {
+      'no-restricted-imports': ['error', {
+        paths: [{ name: '@tanstack/react-query', importNames: ['keepPreviousData'], message: 'keepPreviousData は使わない' }],
+      }],
+    },
+  },
+  {
+    files: ['src/lib/**', 'src/components/hooks/useRouter.tsx'],
+    rules: {
+      'no-restricted-syntax': ['error',
+        { selector: "CallExpression[callee.name='useState']:not([typeArguments])", message: 'useState には型引数を指定する' },
       ],
     },
   },

@@ -2,9 +2,7 @@
 
 ## TypeScript
 
-- `any` 型は使わない
 - すべての関数の引数と戻り値に型を付ける
-- `console.log` は使わない
 - ISO で決まっているコードは、enum の値を ISO の書き方にし、BE と同じ値にする: `Country.Jp = 'JP'`・`Locale.Ja = 'ja'`
 
 ### 無いかもしれない値
@@ -126,7 +124,7 @@ components/pages/media/video/
 
 ## 依存方向
 
-`parts/` ← `widgets/` ← `pages/` の片方向だけに依存する。逆方向の import は `eslint.config.mjs` の `import/no-restricted-paths` で検出する。`widgets/` の中の同じフォルダへの依存はよい: `Status/RouteError` が `Status/Check` を使う。
+`parts/` ← `widgets/` ← `pages/` の片方向だけに依存する。`widgets/` の中の同じフォルダへの依存はよい: `Status/RouteError` が `Status/Check` を使う。
 
 ### parts は他の parts に依存しない
 
@@ -143,17 +141,7 @@ components/pages/media/video/
 
 ## インポート
 
-`eslint.config.mjs` の `import/order` で決まっていて、`pnpm check` で検出する。
-
-```
-1. React 関連
-2. 外部ライブラリ
-3. lib → types → api → utils
-4. components/hooks → components/provider → components/layout
-5. components/parts → components/widgets → components/pages
-6. 相対パスのファイル。`./` → `../` → `../../` の順で、遠いほど下に置く
-7. 相対パスの深さが同じなら、`.module.scss` を一番下に置く
-```
+並びは `eslint.config.mjs` の `import/order` が決める。
 
 ## hooks の並び
 
@@ -197,7 +185,6 @@ const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
 
 ## useState
 
-- 必ず型引数を指定する: `useState<number>(0)`・`useState<File>()`
 - ほかの hooks の下に置く
 - 並びは、数・真偽値・文字列・enum などの値の型を先に、オブジェクトの型をその下にする。同じ型どうしはまとめる
 - `avatarFile`・`avatarPreview` のように組になっているものは、型が違っても離さない
@@ -213,7 +200,7 @@ const [values, setValues] = useState<VideoCreateIn>({ channelUlid, title: '', co
 
 ## 非同期処理
 
-- API の呼び出しは `async/await` で書き、`.then` を使わない
+- API の呼び出しは `async/await` で書く
 - 結果は `const ret = await xxx()` で受け、`if (ret.isErr())` で失敗を先に扱う
 - ローディングの状態は `useLoading` で管理する
 
@@ -235,7 +222,7 @@ page('/manage/video', () => import('components/pages/manage/video'), manageVideo
 page('/manage/video/$ulid', () => import('components/pages/manage/video/edit'), manageVideoLoader),
 ```
 
-- ルーターの機能は `components/hooks/useRouter` の `useRouter` を通して使う。`@tanstack/react-router`・`window.location`・`window.history` を直接使わない。例外は `main.tsx`・`lib/`・`useRouter`・`usePageLoading`・`layout/PageLayout` の `Outlet`・`Status/Loading` の `useRouterState`・`Status/RouteError` の型。URL の `window.location.origin` を読むだけの所もよい
+- ルーターの機能は `components/hooks/useRouter` の `useRouter` を通して使う。直接使うと `eslint.config.mjs` が検出する
 
 | やりたいこと | 書き方 |
 | --- | --- |
@@ -284,17 +271,13 @@ export default function ManageVideoEditPage(): React.JSX.Element {
 - `queryKey` は `lib/query/keys.ts` の `queryKeys` に、先頭から細かくなる順で定義する
 - `queryKeys` と `queryOptions` の名前は、一覧を複数形 `manageVideos`・`manageVideosQuery`、詳細を単数形 `manageVideo`・`manageVideoQuery` にする。一覧と詳細をまとめて `invalidateQueries` するキーは `All` を付ける: `manageVideoAll`
 - `lib/query/options.ts` の `queryOptions` には `refetchOnMount: false` を含める。これを `lib/query/loaders.ts` の `xxxLoader` とページの `useSuspenseQuery` で共有し、`routes.tsx` に `page('/path', () => import(...), xxxLoader)` で登録する
-- ローダーは `queryClient.query(xxxQuery(...))` で取る。`prefetchQuery`・`fetchQuery`・`ensureQueryData` は使わない
+- ローダーは `queryClient.query(xxxQuery(...))` で取る
 - ローダーは取得の失敗を `.catch(noop)` で握りつぶさない
 - 表示を待たないデータだけは、ページで `useQuery` を使い、ローダーでは `.catch(noop)` を付ける: ユーザーページの投稿・広告
 - 閲覧数の加算など、遷移のたびに1回だけ行う処理は `queryFn` ではなく `xxxLoader` の中で呼ぶ
 - チャットのスレッドとメッセージの URL は `chatThreadLoader` で取り、閲覧数を加算しない。加算は `chatLoader` だけで行う
 - 取得が終わるまで前のページを表示したまま、ヘッダーのバーで待つ。画面全体のスピナーは、最初にサイトを開いて1秒を超えたときだけ出る
-
-| 用途 | 決まり |
-|------|------|
-| 取得したデータを `useState` の初期値に使う作成・編集のフォーム | そのまま使う |
-| ページ送り・検索などで `queryKey` が変わる一覧 | `keepPreviousData` は使わない |
+- 取得したデータは、`useState` の初期値に使う作成・編集のフォームでもそのまま使う
 
 ### キャッシュ
 
