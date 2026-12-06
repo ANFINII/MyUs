@@ -3,6 +3,7 @@ import { AnalyticsSeriesOut, AnalyticsSourceOut, AnalyticsWorkOut } from 'api/sc
 import { AnalyticsMetric } from 'utils/constants/enum'
 import { useAnalytics } from 'components/hooks/useAnalytics'
 import style from '../Analytics.module.scss'
+import AnalyticsSection from '../Section'
 
 interface Props {
   series: AnalyticsSeriesOut[]
@@ -40,13 +41,12 @@ export default function AnalyticsHighlight(props: Props): React.JSX.Element {
   if (lines.length === 0) return <></>
 
   return (
-    <section className={style.section}>
-      <h2 className={style.section_title}>{t('manage.analytics.highlight')}</h2>
+    <AnalyticsSection title={t('manage.analytics.highlight')}>
       <ul className={style.highlight}>
         {lines.map((line) => (
           <li key={line}>{line}</li>
         ))}
       </ul>
-    </section>
+    </AnalyticsSection>
   )
 }

@@ -7,6 +7,7 @@ import DataTable, { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
 import Link from 'components/parts/Link'
 import style from '../Analytics.module.scss'
+import AnalyticsSection from '../Section'
 
 interface Props {
   works: AnalyticsWorkOut[]
@@ -39,14 +40,15 @@ export default function AnalyticsWorks(props: Props): React.JSX.Element {
   ]
 
   return (
-    <section className={style.section}>
-      <div className={style.section_head}>
-        <h2 className={style.section_title}>{t('manage.analytics.works')}</h2>
+    <AnalyticsSection
+      title={t('manage.analytics.works')}
+      head={
         <Link href="/manage/analytics/compare" className={style.title_link}>
           {t('manage.analytics.compareLink')}
         </Link>
-      </div>
+      }
+    >
       <DataTable datas={rows} columns={columns} rowKey={(w) => `${w.mediaType}-${w.ulid}`} />
-    </section>
+    </AnalyticsSection>
   )
 }

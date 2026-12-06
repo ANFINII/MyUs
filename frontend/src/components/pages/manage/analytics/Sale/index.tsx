@@ -8,6 +8,8 @@ import DataTable, { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
 import Link from 'components/parts/Link'
 import style from '../Analytics.module.scss'
+import AnalyticsNote from '../Note'
+import AnalyticsSection from '../Section'
 
 interface Props {
   sales: AnalyticsSaleOut[]
@@ -41,13 +43,12 @@ export default function AnalyticsSale(props: Props): React.JSX.Element {
   ]
 
   return (
-    <section className={style.section}>
-      <h2 className={style.section_title}>{t('manage.analytics.sales')}</h2>
+    <AnalyticsSection title={t('manage.analytics.sales')}>
       {sales.length === 0 ? (
-        <p className={style.note}>{t(isEarning ? 'manage.analytics.saleEmpty' : 'manage.analytics.earningEmpty')}</p>
+        <AnalyticsNote>{t(isEarning ? 'manage.analytics.saleEmpty' : 'manage.analytics.earningEmpty')}</AnalyticsNote>
       ) : (
         <DataTable datas={rows} columns={columns} rowKey={(s) => `${s.mediaType}-${s.ulid}`} />
       )}
-    </section>
+    </AnalyticsSection>
   )
 }

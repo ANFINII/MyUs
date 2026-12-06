@@ -2,7 +2,9 @@ import { useTranslation } from 'react-i18next'
 import { AnalyticsSourceOut } from 'api/schema/analytics'
 import cx from 'utils/functions/cx'
 import { useAnalytics } from 'components/hooks/useAnalytics'
-import style from '../Analytics.module.scss'
+import AnalyticsNote from '../../Note'
+import AnalyticsSection from '../../Section'
+import style from '../Graph.module.scss'
 
 interface Props {
   sources: AnalyticsSourceOut[]
@@ -18,9 +20,8 @@ export default function AnalyticsSources(props: Props): React.JSX.Element {
   const max = sources[0]?.count ?? 0
 
   return (
-    <section className={style.section}>
-      <h2 className={style.section_title}>{t('manage.analytics.sources')}</h2>
-      {sources.length === 0 && <p className={style.note}>{t('manage.analytics.empty')}</p>}
+    <AnalyticsSection title={t('manage.analytics.sources')}>
+      {sources.length === 0 && <AnalyticsNote>{t('manage.analytics.empty')}</AnalyticsNote>}
       <div className={style.sources}>
         {sources.map((s) => (
           <div key={s.source} className={style.source}>
@@ -35,6 +36,6 @@ export default function AnalyticsSources(props: Props): React.JSX.Element {
           </div>
         ))}
       </div>
-    </section>
+    </AnalyticsSection>
   )
 }

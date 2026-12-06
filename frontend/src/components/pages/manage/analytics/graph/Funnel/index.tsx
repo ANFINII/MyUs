@@ -2,7 +2,9 @@ import { useTranslation } from 'react-i18next'
 import { AnalyticsSeriesOut } from 'api/schema/analytics'
 import { AnalyticsMetric } from 'utils/constants/enum'
 import { useAnalytics } from 'components/hooks/useAnalytics'
-import style from '../Analytics.module.scss'
+import AnalyticsNote from '../../Note'
+import AnalyticsSection from '../../Section'
+import style from '../Graph.module.scss'
 
 const MIN_WIDTH = 3
 
@@ -27,9 +29,8 @@ export default function AnalyticsFunnel(props: Props): React.JSX.Element {
   const title = t('manage.analytics.funnel')
 
   return (
-    <section className={style.section}>
-      <h2 className={style.section_title}>{title}</h2>
-      {first === 0 && <p className={style.note}>{t('manage.analytics.empty')}</p>}
+    <AnalyticsSection title={title}>
+      {first === 0 && <AnalyticsNote>{t('manage.analytics.empty')}</AnalyticsNote>}
       {first > 0 && (
         <div className={style.funnel}>
           {steps.map((step, i) => (
@@ -46,7 +47,7 @@ export default function AnalyticsFunnel(props: Props): React.JSX.Element {
           ))}
         </div>
       )}
-      <p className={style.note}>{t('manage.analytics.funnelNote')}</p>
-    </section>
+      <AnalyticsNote>{t('manage.analytics.funnelNote')}</AnalyticsNote>
+    </AnalyticsSection>
   )
 }

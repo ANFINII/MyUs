@@ -4,7 +4,8 @@ import { AnalyticsMetric } from 'utils/constants/enum'
 import { toDate } from 'utils/functions/datetime'
 import { useAnalytics } from 'components/hooks/useAnalytics'
 import BarChart from 'components/parts/BarChart'
-import style from '../Analytics.module.scss'
+import AnalyticsNote from '../../Note'
+import AnalyticsSection from '../../Section'
 
 const WEEK_DAYS = [1, 2, 3, 4, 5, 6, 0]
 const MONDAY = new Date(2024, 0, 1)
@@ -41,12 +42,8 @@ export default function AnalyticsWeekday(props: Props): React.JSX.Element {
   const title = t('manage.analytics.weekday')
 
   return (
-    <section className={style.section}>
-      <div className={style.section_head}>
-        <h2 className={style.section_title}>{title}</h2>
-        <span className={style.note}>{t('manage.analytics.weekdayBest', { day: labels[best] })}</span>
-      </div>
+    <AnalyticsSection title={title} head={<AnalyticsNote>{t('manage.analytics.weekdayBest', { day: labels[best] })}</AnalyticsNote>}>
       <BarChart label={title} type="bar" labels={labels} series={[{ label: title, values: averages }]} activeIndex={best} formatValue={formatCount} />
-    </section>
+    </AnalyticsSection>
   )
 }

@@ -3,7 +3,7 @@ import { AnalyticsSourceOut } from 'api/schema/analytics'
 import { sumEvery } from 'utils/functions/common'
 import { useAnalytics } from 'components/hooks/useAnalytics'
 import AreaChart from 'components/parts/AreaChart'
-import style from '../Analytics.module.scss'
+import AnalyticsSection from '../../Section'
 
 const SOURCE_COUNT = 4
 
@@ -28,9 +28,8 @@ export default function AnalyticsSourceTrend(props: Props): React.JSX.Element {
   const title = t('manage.analytics.sourceTrend')
 
   return (
-    <section className={style.section}>
-      <h2 className={style.section_title}>{title}</h2>
+    <AnalyticsSection title={title}>
       <AreaChart label={title} labels={dateLabels(countedFrom, series[0]?.values.length ?? 0, step)} series={series} formatValue={formatCount} />
-    </section>
+    </AnalyticsSection>
   )
 }

@@ -14,6 +14,8 @@ import Tabs from 'components/parts/Tabs'
 import PlanHint from 'components/widgets/PlanHint'
 import AnalyticsAi from '../Ai'
 import style from '../Analytics.module.scss'
+import AnalyticsNote from '../Note'
+import AnalyticsSection from '../Section'
 
 const COMPARE_DAYS = [1, 7, 28]
 
@@ -86,17 +88,15 @@ export default function ManageAnalyticsCompare(props: Props): React.JSX.Element 
 
         <AnalyticsAi key={params.metric} target={{ type: 'compare', params }} />
 
-        <section className={style.section}>
-          <h2 className={style.section_title}>{title}</h2>
-          {works.length === 0 && <p className={style.note}>{t('manage.analytics.empty')}</p>}
+        <AnalyticsSection title={title}>
+          {works.length === 0 && <AnalyticsNote>{t('manage.analytics.empty')}</AnalyticsNote>}
           {works.length > 0 && <LineChart label={title} labels={labels} series={works.map((w) => ({ label: w.title, values: w.totals }))} formatValue={formatValue} />}
-          <p className={style.note}>{t('manage.analytics.compareNote')}</p>
-        </section>
+          <AnalyticsNote>{t('manage.analytics.compareNote')}</AnalyticsNote>
+        </AnalyticsSection>
 
-        <section className={style.section}>
-          <h2 className={style.section_title}>{t('manage.analytics.compareTable')}</h2>
+        <AnalyticsSection title={t('manage.analytics.compareTable')}>
           <DataTable datas={works} columns={columns} rowKey={(w) => `${w.mediaType}-${w.ulid}`} />
-        </section>
+        </AnalyticsSection>
       </div>
     </Main>
   )
