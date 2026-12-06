@@ -3582,6 +3582,171 @@
         ]
       }
     },
+    "/api/analytics/ai/history": {
+      "get": {
+        "operationId": "myus_adapter_inbound_analytics_router_list_ai_history",
+        "summary": "List Ai History",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "target",
+            "schema": {
+              "enum": [
+                "All",
+                "Media",
+                "Compare"
+              ],
+              "title": "AnalyticsAiTarget",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "media_ulid",
+            "schema": {
+              "title": "Media Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AnalyticsAiHistoryOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Analytics"
+        ]
+      },
+      "post": {
+        "operationId": "myus_adapter_inbound_analytics_router_create_ai_history",
+        "summary": "Create Ai History",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsAiHistoryOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Analytics"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyticsAiHistoryCreateIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/analytics/ai/history/{ulid}": {
+      "delete": {
+        "operationId": "myus_adapter_inbound_analytics_router_delete_ai_history",
+        "summary": "Delete Ai History",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ulid",
+            "schema": {
+              "title": "Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Analytics"
+        ]
+      }
+    },
     "/api/analytics/{media_type}/{ulid}": {
       "get": {
         "operationId": "myus_adapter_inbound_analytics_router_get_media",
@@ -14117,6 +14282,115 @@
         "title": "AnalyticsCompareWorkOut",
         "type": "object"
       },
+      "AnalyticsAiHistoryIn": {
+        "properties": {
+          "target": {
+            "$ref": "#/components/schemas/AnalyticsAiTarget"
+          },
+          "media_ulid": {
+            "title": "Media Ulid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target",
+          "media_ulid"
+        ],
+        "title": "AnalyticsAiHistoryIn",
+        "type": "object"
+      },
+      "AnalyticsAiTarget": {
+        "enum": [
+          "All",
+          "Media",
+          "Compare"
+        ],
+        "title": "AnalyticsAiTarget",
+        "type": "string"
+      },
+      "AiProvider": {
+        "enum": [
+          "Gemini",
+          "OpenAI",
+          "Claude"
+        ],
+        "title": "AiProvider",
+        "type": "string"
+      },
+      "AnalyticsAiHistoryOut": {
+        "properties": {
+          "ulid": {
+            "title": "Ulid",
+            "type": "string"
+          },
+          "target": {
+            "$ref": "#/components/schemas/AnalyticsAiTarget"
+          },
+          "media_ulid": {
+            "title": "Media Ulid",
+            "type": "string"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/AiProvider"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ulid",
+          "target",
+          "media_ulid",
+          "provider",
+          "model",
+          "text",
+          "created_at"
+        ],
+        "title": "AnalyticsAiHistoryOut",
+        "type": "object"
+      },
+      "AnalyticsAiHistoryCreateIn": {
+        "properties": {
+          "target": {
+            "$ref": "#/components/schemas/AnalyticsAiTarget"
+          },
+          "media_ulid": {
+            "title": "Media Ulid",
+            "type": "string"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/AiProvider"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 10000,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target",
+          "media_ulid",
+          "provider",
+          "model",
+          "text"
+        ],
+        "title": "AnalyticsAiHistoryCreateIn",
+        "type": "object"
+      },
       "AnalyticsMediaOut": {
         "properties": {
           "media_type": {
@@ -14276,15 +14550,6 @@
         ],
         "title": "AnalyticsImpressionItemIn",
         "type": "object"
-      },
-      "AiProvider": {
-        "enum": [
-          "Gemini",
-          "OpenAI",
-          "Claude"
-        ],
-        "title": "AiProvider",
-        "type": "string"
       },
       "AnalyticsAiOut": {
         "properties": {

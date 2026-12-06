@@ -1,6 +1,9 @@
 import { useTranslation } from 'react-i18next'
+import { useQuery } from '@tanstack/react-query'
+import { manageAnalyticsAiHistoryQuery } from 'lib/query/options'
 import { aiAnalyticsSections } from 'utils/functions/common'
-import { AiAnalyticsTarget, useAi } from 'components/hooks/useAi'
+import { datetimeLocal } from 'utils/functions/datetime'
+import { AiAnalyticsTarget, aiHistoryParams, useAi } from 'components/hooks/useAi'
 import { useAnalytics } from 'components/hooks/useAnalytics'
 import { useUser } from 'components/hooks/useUser'
 import Button from 'components/parts/Button'
@@ -19,11 +22,31 @@ export default function AnalyticsAi(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { user } = useUser()
   const { periodItems } = useAnalytics()
-  const { isAsking, aiAnalytics, handleAiAnalytics } = useAi()
+  const { isAsking, aiAnalytics, isAiSaved, handleAiAnalytics, handleAiHistorySave, handleAiHistoryDelete } = useAi()
+  const { data: histories = [] } = useQuery(manageAnalyticsAiHistoryQuery(aiHistoryParams(target)))
 
   const handleAsk = async () => await handleAiAnalytics(target)
+  const handleSave = async () => await handleAiHistorySave(target)
+  const handleDelete = (ulid: string) => async () => await handleAiHistoryDelete(target, ulid)
 
-  const sections = aiAnalytics ? aiAnalyticsSections(aiAnalytics.text) : []
+  const renderText = (text: string) => {
+    const sections = aiAnalyticsSections(text)
+    return (
+      <div className={style.ai_text}>
+        {sections.length === 0 && <p className={style.ai_raw}>{text}</p>}
+        {sections.map((section) => (
+          <div key={section.head} className={style.ai_block}>
+            <span className={style.ai_head}>{section.head}</span>
+            <ul className={style.ai_list}>
+              {section.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    )
+  }
   const range = target.type === 'compare' || target.params.countedFrom === undefined ? undefined : `${target.params.countedFrom}〜${target.params.countedTo}`
   const period = target.type === 'compare' ? undefined : (range ?? periodItems.find((item) => item.key === target.params.period)?.label)
 
@@ -42,26 +65,30 @@ export default function AnalyticsAi(props: Props): React.JSX.Element {
           </Link>
         </div>
       )}
+      {aiAnalytics && renderText(aiAnalytics.text)}
       {aiAnalytics && (
-        <div className={style.ai_text}>
-          {sections.length === 0 && <p className={style.ai_raw}>{aiAnalytics.text}</p>}
-          {sections.map((section) => (
-            <div key={section.head} className={style.ai_block}>
-              <span className={style.ai_head}>{section.head}</span>
-              <ul className={style.ai_list}>
-                {section.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+        <div className={style.ai_foot}>
+          <p className={style.ai_note}>
+            {period ? `${period}。` : ''}
+            {t('manage.analytics.aiNote')}
+          </p>
+          <Button name={t('action.save')} size="s" disabled={isAiSaved} onClick={handleSave} />
+        </div>
+      )}
+      {histories.length > 0 && (
+        <div className={style.ai_histories}>
+          <span className={style.ai_head}>{t('manage.analytics.aiHistory')}</span>
+          {histories.map((history) => (
+            <div key={history.ulid} className={style.ai_history}>
+              <div className={style.ai_history_head}>
+                <span className={style.ai_note}>{datetimeLocal(history.createdAt).replace('T', ' ')}</span>
+                <span className={style.ai_provider}>{history.provider}</span>
+                <Button name={t('action.delete')} size="s" onClick={handleDelete(history.ulid)} />
+              </div>
+              {renderText(history.text)}
             </div>
           ))}
         </div>
-      )}
-      {aiAnalytics && (
-        <p className={style.ai_note}>
-          {period ? `${period}。` : ''}
-          {t('manage.analytics.aiNote')}
-        </p>
       )}
     </AnalyticsSection>
   )

@@ -1,4 +1,4 @@
-import { AiProvider, AnalyticsCompareMetric, AnalyticsMetric, AnalyticsPeriod, AnalyticsSource, Currency, MediaType } from 'utils/constants/enum'
+import { AiProvider, AnalyticsAiTarget, AnalyticsCompareMetric, AnalyticsMetric, AnalyticsPeriod, AnalyticsSource, Currency, MediaType } from 'utils/constants/enum'
 
 export interface AnalyticsIn {
   period: AnalyticsPeriod
@@ -124,4 +124,27 @@ export interface AnalyticsAiOut {
   provider: AiProvider
   model: string
   text: string
+}
+
+export interface AnalyticsAiHistoryIn {
+  target: AnalyticsAiTarget
+  mediaUlid: string
+}
+
+export interface AnalyticsAiHistoryCreateIn {
+  target: AnalyticsAiTarget
+  mediaUlid: string
+  provider: AiProvider
+  model: string
+  text: string
+}
+
+export interface AnalyticsAiHistoryOut {
+  ulid: string
+  target: AnalyticsAiTarget
+  mediaUlid: string
+  provider: AiProvider
+  model: string
+  text: string
+  createdAt: string
 }

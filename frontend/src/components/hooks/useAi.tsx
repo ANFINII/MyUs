@@ -3,19 +3,30 @@ import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
-import { postAnalyticsAi, postAnalyticsCompareAi, postAnalyticsMediaAi } from 'api/internal/analytics'
+import { deleteAnalyticsAiHistory, postAnalyticsAi, postAnalyticsAiHistory, postAnalyticsCompareAi, postAnalyticsMediaAi } from 'api/internal/analytics'
 import { postMessageAi } from 'api/internal/media/interaction/message'
 import { deleteSettingCustomAi, putSettingCustomAi } from 'api/internal/user/setting'
-import { AnalyticsAiOut, AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
+import { AnalyticsAiHistoryIn, AnalyticsAiOut, AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { MessageAiOut } from 'api/schema/media/interaction/message'
 import { UserCustomOut } from 'api/schema/user/setting'
-import { AiProvider, FetchError } from 'utils/constants/enum'
+import { AiProvider, AnalyticsAiTarget, Fetch, FetchError } from 'utils/constants/enum'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 
 const AI_KEY_SUFFIX_LENGTH = 4
 
 export type AiAnalyticsTarget = { type: 'all'; params: AnalyticsIn } | { type: 'media'; params: AnalyticsIn; ulid: string } | { type: 'compare'; params: AnalyticsCompareIn }
+
+export const aiHistoryParams = (target: AiAnalyticsTarget): AnalyticsAiHistoryIn => {
+  switch (target.type) {
+    case 'all':
+      return { target: AnalyticsAiTarget.All, mediaUlid: '' }
+    case 'media':
+      return { target: AnalyticsAiTarget.Media, mediaUlid: target.ulid }
+    case 'compare':
+      return { target: AnalyticsAiTarget.Compare, mediaUlid: '' }
+  }
+}
 
 interface Props {
   userCustom?: UserCustomOut
@@ -28,12 +39,15 @@ interface OutProps {
   isAiLoading: boolean
   isAsking: boolean
   aiAnalytics?: AnalyticsAiOut
+  isAiSaved: boolean
   handleAiProvider: (e: ChangeEvent<HTMLSelectElement>) => void
   handleAiKey: (e: ChangeEvent<HTMLInputElement>) => void
   handleAiConnect: () => Promise<void>
   handleAiDisconnect: () => Promise<void>
   handleAiAsk: (chatUlid: string, question: string) => Promise<MessageAiOut | undefined>
   handleAiAnalytics: (target: AiAnalyticsTarget) => Promise<void>
+  handleAiHistorySave: (target: AiAnalyticsTarget) => Promise<void>
+  handleAiHistoryDelete: (target: AiAnalyticsTarget, ulid: string) => Promise<void>
 }
 
 const postAiAnalytics = async (target: AiAnalyticsTarget) => {
@@ -59,6 +73,7 @@ export function useAi(props: Props = {}): OutProps {
   const [aiProvider, setAiProvider] = useState<AiProvider>(userCustom?.aiProvider ?? AiProvider.Gemini)
   const [aiKey, setAiKey] = useState<string>('')
   const [aiAnalytics, setAiAnalytics] = useState<AnalyticsAiOut>()
+  const [isAiSaved, setIsAiSaved] = useState<boolean>(false)
 
   const handleAiProvider = (e: ChangeEvent<HTMLSelectElement>) => setAiProvider(e.target.value as AiProvider)
   const handleAiKey = (e: ChangeEvent<HTMLInputElement>) => setAiKey(e.target.value)
@@ -101,7 +116,25 @@ export function useAi(props: Props = {}): OutProps {
     setIsAsking(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     setAiAnalytics(ret.value)
+    setIsAiSaved(false)
   }
 
-  return { aiProvider, aiKey, isAiLoading, isAsking, aiAnalytics, handleAiProvider, handleAiKey, handleAiConnect, handleAiDisconnect, handleAiAsk, handleAiAnalytics }
+  const handleAiHistorySave = async (target: AiAnalyticsTarget) => {
+    if (!aiAnalytics) return
+    const params = aiHistoryParams(target)
+    const ret = await postAnalyticsAiHistory({ ...params, provider: aiAnalytics.provider, model: aiAnalytics.model, text: aiAnalytics.text })
+    if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
+    setIsAiSaved(true)
+    await queryClient.invalidateQueries({ queryKey: queryKeys.manageAnalyticsAiHistory(params) })
+    handleToast(Fetch.Save, false)
+  }
+
+  const handleAiHistoryDelete = async (target: AiAnalyticsTarget, ulid: string) => {
+    const ret = await deleteAnalyticsAiHistory(ulid)
+    if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Delete), true)
+    await queryClient.invalidateQueries({ queryKey: queryKeys.manageAnalyticsAiHistory(aiHistoryParams(target)) })
+    handleToast(Fetch.Delete, false)
+  }
+
+  return { aiProvider, aiKey, isAiLoading, isAsking, aiAnalytics, isAiSaved, handleAiProvider, handleAiKey, handleAiConnect, handleAiDisconnect, handleAiAsk, handleAiAnalytics, handleAiHistorySave, handleAiHistoryDelete }
 }

@@ -463,6 +463,40 @@
     color: rgb(100, 100, 100);
   }
 
+  .ai_foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ai_histories {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid rgb(240, 240, 240);
+  }
+
+  .ai_history {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid rgb(230, 230, 230);
+    border-radius: 12px;
+  }
+
+  .ai_history_head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    button {
+      margin-left: auto;
+    }
+  }
+
   .rank {
     width: 56px;
   }

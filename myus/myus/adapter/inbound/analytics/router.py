@@ -1,14 +1,15 @@
 from typing import assert_never
 from ninja import Query, Router
 from django.http import HttpRequest
-from myus.usecase.ai.core import ask_analytics_ai, ask_compare_analytics_ai, ask_media_analytics_ai
+from myus.usecase.ai.core import ask_analytics_ai, ask_compare_analytics_ai, ask_media_analytics_ai, create_analytics_ai_history, delete_analytics_ai_history, list_analytics_ai_history
+from myus.usecase.analytics.dto import AnalyticsAiHistoryCreateDTO
 from myus.usecase.analytics.core import get_analytics, get_analytics_compare, get_media_analytics, increment_media_impression, increment_media_watch
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.analytics import AnalyticsPeriod
 from myus.utils.enum.error import ErrorType
 from myus.utils.enum.media import MediaType
-from .schema import AnalyticsAiOut, AnalyticsImpressionIn, AnalyticsIn, AnalyticsWatchIn, AnalyticsSeriesOut, AnalyticsSourceOut, AnalyticsEarningOut, AnalyticsWorkOut, AnalyticsSaleOut, AnalyticsOut, AnalyticsPostOut, AnalyticsViewerLayerOut, AnalyticsCompareIn, AnalyticsCompareWorkOut, AnalyticsCompareOut, AnalyticsMediaOut
+from .schema import AnalyticsAiHistoryCreateIn, AnalyticsAiHistoryIn, AnalyticsAiHistoryOut, AnalyticsAiOut, AnalyticsImpressionIn, AnalyticsIn, AnalyticsWatchIn, AnalyticsSeriesOut, AnalyticsSourceOut, AnalyticsEarningOut, AnalyticsWorkOut, AnalyticsSaleOut, AnalyticsOut, AnalyticsPostOut, AnalyticsViewerLayerOut, AnalyticsCompareIn, AnalyticsCompareWorkOut, AnalyticsCompareOut, AnalyticsMediaOut
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut
 
@@ -91,6 +92,72 @@ class AnalyticsAPI:
 
         works = ret.ok_value
         return 200, AnalyticsCompareOut(works=[AnalyticsCompareWorkOut(media_type=w.media_type, ulid=w.ulid, title=w.title, image=w.image, published_at=w.published_at, counts=w.counts) for w in works])
+
+    @staticmethod
+    @router.get("/ai/history", response={200: list[AnalyticsAiHistoryOut], 400: ErrorOut, 500: ErrorOut})
+    def list_ai_history(request: HttpRequest, input: Query[AnalyticsAiHistoryIn]):
+        log.info("request", input=input)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ret = list_analytics_ai_history(user_id, input.target, input.media_ulid)
+        if ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        objs = ret.ok_value
+        return 200, [AnalyticsAiHistoryOut(ulid=o.ulid, target=o.target, media_ulid=o.media_ulid, provider=o.provider, model=o.model, text=o.text, created_at=o.created_at) for o in objs]
+
+    @staticmethod
+    @router.post("/ai/history", response={200: AnalyticsAiHistoryOut, 400: ErrorOut, 500: ErrorOut})
+    def create_ai_history(request: HttpRequest, input: AnalyticsAiHistoryCreateIn):
+        log.info("request", target=input.target, media_ulid=input.media_ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ret = create_analytics_ai_history(user_id, AnalyticsAiHistoryCreateDTO(**input.model_dump()))
+        if ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        obj = ret.ok_value
+        return 200, AnalyticsAiHistoryOut(ulid=obj.ulid, target=obj.target, media_ulid=obj.media_ulid, provider=obj.provider, model=obj.model, text=obj.text, created_at=obj.created_at)
+
+    @staticmethod
+    @router.delete("/ai/history/{ulid}", response={200: None, 400: ErrorOut, 500: ErrorOut})
+    def delete_ai_history(request: HttpRequest, ulid: str):
+        log.info("request", ulid=ulid)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        ret = delete_analytics_ai_history(user_id, ulid)
+        if ret.is_err:
+            message = ret.err_value.message
+            match ret.err_value:
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(ret.err_value)
+
+        return 200, None
 
     @staticmethod
     @router.get("/{media_type}/{ulid}", response={200: AnalyticsMediaOut, 400: ErrorOut, 500: ErrorOut})

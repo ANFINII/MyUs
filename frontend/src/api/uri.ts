@@ -67,6 +67,8 @@ export const apiAnalyticsMediaAi = (mediaType: string, ulid: string) => base + `
 export const apiAnalyticsWatch = base + '/analytics/watch'
 export const apiAnalyticsImpression = base + '/analytics/impression'
 export const apiAnalyticsAi = base + '/analytics/ai'
+export const apiAnalyticsAiHistory = base + '/analytics/ai/history'
+export const apiAnalyticsAiHistoryItem = (ulid: string) => base + `/analytics/ai/history/${ulid}`
 
 // Setting
 export const apiSettingProfile = base + '/setting/profile'

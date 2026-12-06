@@ -212,6 +212,12 @@ export enum MediaType {
   Chat = 'Chat',
 }
 
+export enum AnalyticsAiTarget {
+  All = 'All',
+  Media = 'Media',
+  Compare = 'Compare',
+}
+
 export enum AnalyticsCompareMetric {
   View = 'View',
   Like = 'Like',

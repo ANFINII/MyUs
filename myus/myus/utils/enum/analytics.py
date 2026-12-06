@@ -39,6 +39,12 @@ class AnalyticsSource(str, Enum):
     DIRECT = "Direct"
 
 
+class AnalyticsAiTarget(str, Enum):
+    ALL = "All"
+    MEDIA = "Media"
+    COMPARE = "Compare"
+
+
 class AnalyticsCompareMetric(str, Enum):
     VIEW = "View"
     LIKE = "Like"

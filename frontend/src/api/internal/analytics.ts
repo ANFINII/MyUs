@@ -1,7 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { AnalyticsAiOut, AnalyticsImpressionIn, AnalyticsIn, AnalyticsWatchIn, AnalyticsOut, AnalyticsCompareIn, AnalyticsCompareOut, AnalyticsMediaOut } from 'api/schema/analytics'
-import { apiAnalytics, apiAnalyticsAi, apiAnalyticsCompare, apiAnalyticsCompareAi, apiAnalyticsImpression, apiAnalyticsMedia, apiAnalyticsMediaAi, apiAnalyticsWatch } from 'api/uri'
+import { AnalyticsAiHistoryCreateIn, AnalyticsAiHistoryIn, AnalyticsAiHistoryOut, AnalyticsAiOut, AnalyticsImpressionIn, AnalyticsIn, AnalyticsWatchIn, AnalyticsOut, AnalyticsCompareIn, AnalyticsCompareOut, AnalyticsMediaOut } from 'api/schema/analytics'
+import { apiAnalytics, apiAnalyticsAi, apiAnalyticsAiHistory, apiAnalyticsAiHistoryItem, apiAnalyticsCompare, apiAnalyticsCompareAi, apiAnalyticsImpression, apiAnalyticsMedia, apiAnalyticsMediaAi, apiAnalyticsWatch } from 'api/uri'
 import { AnalyticsPeriod } from 'utils/constants/enum'
 import { camelSnake } from 'utils/functions/convert'
 
@@ -35,4 +35,16 @@ export const postAnalyticsMediaAi = async (mediaType: string, ulid: string, peri
 
 export const postAnalyticsAi = async (request: AnalyticsIn): Promise<ApiOut<AnalyticsAiOut>> => {
   return await apiOut(apiClient('json').post(apiAnalyticsAi, camelSnake(request)))
+}
+
+export const getAnalyticsAiHistory = async (params: AnalyticsAiHistoryIn): Promise<ApiOut<AnalyticsAiHistoryOut[]>> => {
+  return await apiOut(apiClient('json').get(apiAnalyticsAiHistory, { params: camelSnake(params) }))
+}
+
+export const postAnalyticsAiHistory = async (request: AnalyticsAiHistoryCreateIn): Promise<ApiOut<AnalyticsAiHistoryOut>> => {
+  return await apiOut(apiClient('json').post(apiAnalyticsAiHistory, camelSnake(request)))
+}
+
+export const deleteAnalyticsAiHistory = async (ulid: string): Promise<ApiOut<void>> => {
+  return await apiOut(apiClient('json').delete(apiAnalyticsAiHistoryItem(ulid)))
 }

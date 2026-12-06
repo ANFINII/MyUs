@@ -1,5 +1,6 @@
 from django.db import models
-from myus.utils.constants.choice import ANALYTICS_OBJECT_TYPE_CHOICES, ANALYTICS_METRIC_CHOICES, ANALYTICS_SOURCE_CHOICES
+from django_ulid.models import ulid
+from myus.utils.constants.choice import AI_PROVIDER_CHOICES, ANALYTICS_AI_TARGET_CHOICES, ANALYTICS_OBJECT_TYPE_CHOICES, ANALYTICS_METRIC_CHOICES, ANALYTICS_SOURCE_CHOICES
 from .channel import Channel
 from .metadata import Category
 from .user import User
@@ -70,3 +71,24 @@ class AnalyticsViewer(models.Model):
         verbose_name_plural = "12 AnalyticsViewer"
         constraints = [models.UniqueConstraint(fields=["analytics", "user", "viewed_on"], name="uq_analytics_viewer_analytics_user_viewed_on")]
         indexes = [models.Index(fields=["analytics", "viewed_on"], name="ix_analytics_viewer_viewed")]
+
+
+class AnalyticsAiHistory(models.Model):
+    """AnalyticsAiHistory"""
+    id         = models.BigAutoField(primary_key=True)
+    ulid       = models.CharField(max_length=26, unique=True, editable=False, default=ulid.new)
+    user       = models.ForeignKey(User, on_delete=models.CASCADE)
+    target     = models.CharField(max_length=20, choices=ANALYTICS_AI_TARGET_CHOICES)
+    media_ulid = models.CharField(max_length=26, blank=True)
+    provider   = models.CharField(max_length=20, choices=AI_PROVIDER_CHOICES)
+    model      = models.CharField(max_length=50)
+    text       = models.TextField()
+    created_at = models.DateTimeField()
+
+    def __str__(self):
+        return f"{self.user} : {self.target}"
+
+    class Meta:
+        db_table = "analytics_ai_history"
+        verbose_name_plural = "12 AnalyticsAiHistory"
+        indexes = [models.Index(fields=["user", "target", "media_ulid", "-created_at"], name="ix_analytics_ai_history_user")]
