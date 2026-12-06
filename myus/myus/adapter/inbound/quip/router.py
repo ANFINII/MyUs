@@ -1,13 +1,13 @@
 from typing import assert_never
 from ninja import File, Form, Query, Router
 from django.http import HttpRequest
-from myus.usecase.quip.core import create_quip, create_quip_note, delete_quip, delete_quip_note, get_quip, list_quip, list_timeline, repost_quip, update_quip
+from myus.usecase.quip.core import create_quip, create_quip_note, delete_quip, delete_quip_note, get_quip, list_quip, list_timeline, repost_quip, update_quip, update_quip_note
 from myus.usecase.quip.dto import QuipCreateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
 from .convert import convert_quip, convert_quips
-from .schema import QuipCreateIn, QuipListIn, QuipNoteCreateIn, QuipOut, QuipRepostOut, QuipTimelineIn, QuipUpdateIn
+from .schema import QuipCreateIn, QuipListIn, QuipNoteIn, QuipOut, QuipRepostOut, QuipTimelineIn, QuipUpdateIn
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut, SuccessOut, UploadedFiles
 
@@ -178,7 +178,7 @@ class QuipAPI:
 
     @staticmethod
     @router.post("/{quip_ulid}/note", response={200: QuipOut, 400: ErrorOut, 500: ErrorOut})
-    def create_note(request: HttpRequest, quip_ulid: str, input: QuipNoteCreateIn):
+    def create_note(request: HttpRequest, quip_ulid: str, input: QuipNoteIn):
         log.info("request", quip_ulid=quip_ulid, input=input)
 
         user_id_ret = auth_check(request)
@@ -190,6 +190,37 @@ class QuipAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         obj_ret = create_quip_note(user_id, quip_ulid, input.text)
+        if obj_ret.is_err:
+            message = obj_ret.err_value.message
+            match obj_ret.err_value:
+                case ValidationError():
+                    return 400, ErrorOut(type=ErrorType.VALIDATION, message=message)
+                case ForbiddenError():
+                    return 400, ErrorOut(type=ErrorType.FORBIDDEN, message=message)
+                case NotFoundError():
+                    return 400, ErrorOut(type=ErrorType.NOT_FOUND, message=message)
+                case FatalError():
+                    return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+                case _:
+                    assert_never(obj_ret.err_value)
+
+        obj = obj_ret.ok_value
+        return 200, convert_quip(obj)
+
+    @staticmethod
+    @router.put("/{quip_ulid}/note/{note_ulid}", response={200: QuipOut, 400: ErrorOut, 500: ErrorOut})
+    def update_note(request: HttpRequest, quip_ulid: str, note_ulid: str, input: QuipNoteIn):
+        log.info("request", quip_ulid=quip_ulid, note_ulid=note_ulid, input=input)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        if user_id is None:
+            return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
+
+        obj_ret = update_quip_note(user_id, quip_ulid, note_ulid, input.text)
         if obj_ret.is_err:
             message = obj_ret.err_value.message
             match obj_ret.err_value:

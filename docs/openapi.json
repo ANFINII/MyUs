@@ -11654,7 +11654,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/QuipNoteCreateIn"
+                "$ref": "#/components/schemas/QuipNoteIn"
               }
             }
           },
@@ -11663,6 +11663,75 @@
       }
     },
     "/api/quip/{quip_ulid}/note/{note_ulid}": {
+      "put": {
+        "operationId": "myus_adapter_inbound_quip_router_update_note",
+        "summary": "Update Note",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "quip_ulid",
+            "schema": {
+              "title": "Quip Ulid",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "note_ulid",
+            "schema": {
+              "title": "Note Ulid",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuipOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Quip"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuipNoteIn"
+              }
+            }
+          },
+          "required": true
+        }
+      },
       "delete": {
         "operationId": "myus_adapter_inbound_quip_router_delete_note",
         "summary": "Delete Note",
@@ -19523,7 +19592,7 @@
         "title": "QuipUpdateIn",
         "type": "object"
       },
-      "QuipNoteCreateIn": {
+      "QuipNoteIn": {
         "properties": {
           "text": {
             "maxLength": 300,
@@ -19535,7 +19604,7 @@
         "required": [
           "text"
         ],
-        "title": "QuipNoteCreateIn",
+        "title": "QuipNoteIn",
         "type": "object"
       },
       "QuipRepostOut": {

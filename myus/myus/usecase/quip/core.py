@@ -8,7 +8,7 @@ from myus.domain.quip.data import QuipData, QuipNoteData
 from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption
 from myus.domain.quip.repost.data import QuipRepostData
 from myus.domain.quip.repost.interface import FilterOption as RepostFilterOption, PageOption as RepostPageOption, QuipRepostInterface, SortOption as RepostSortOption
-from myus.domain.quip.validation import validate_image_count, validate_note_count, validate_text
+from myus.domain.quip.validation import validate_image_count, validate_note, validate_note_count, validate_text
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, ForbiddenError, NotFoundError, Result, ValidationError, WriteError
@@ -291,6 +291,41 @@ def create_quip_note(user_id: int, quip_ulid: str, text: str) -> Result[QuipDTO,
 
     new_note = QuipNoteData(id=0, ulid="", text=text, created_at=datetime.min)
     save_ret = save_quip_data(replace(obj, notes=[*obj.notes, new_note]))
+    if save_ret.is_err:
+        return Result.err(save_ret.err_value)
+
+    objs_ret = get_quips_data([obj.id], user_id)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(objs[0])
+
+
+@Result.shield_exception()
+def update_quip_note(user_id: int, quip_ulid: str, note_ulid: str, text: str) -> Result[QuipDTO, WriteError]:
+    obj_ret = get_quip_data(quip_ulid)
+    if obj_ret.is_err:
+        return Result.err(obj_ret.err_value)
+
+    obj = obj_ret.ok_value
+    if obj is None:
+        return Result.err(NotFoundError("error.quipNotFound"))
+
+    if obj.author_id != user_id:
+        log.warning("author mismatch", quip_ulid=quip_ulid, user_id=user_id)
+        return Result.err(ForbiddenError("error.noteUpdateFailed"))
+
+    notes = [n for n in obj.notes if n.ulid == note_ulid]
+    if len(notes) == 0:
+        return Result.err(NotFoundError("error.noteNotFound"))
+
+    new_note = replace(notes[0], text=text)
+    note_ret = validate_note(new_note)
+    if note_ret.is_err:
+        return Result.err(note_ret.err_value)
+
+    save_ret = save_quip_data(replace(obj, notes=[new_note if n.ulid == note_ulid else n for n in obj.notes]))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
