@@ -55,9 +55,11 @@ class QuipChannelOut(BaseModel):
 
 class QuipOut(BaseModel):
     ulid: str
+    parent_ulid: str | None
     text: str
     like_count: int
     repost_count: int
+    reply_count: int
     is_like: bool
     is_repost: bool
     reposted_at: datetime | None

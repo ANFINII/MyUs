@@ -6,9 +6,11 @@ from ..user.convert import convert_author
 def convert_quip(obj: QuipDTO) -> QuipOut:
     return QuipOut(
         ulid=obj.ulid,
+        parent_ulid=obj.parent_ulid,
         text=obj.text,
         like_count=obj.like_count,
         repost_count=obj.repost_count,
+        reply_count=obj.reply_count,
         is_like=obj.is_like,
         is_repost=obj.is_repost,
         reposted_at=obj.reposted_at,

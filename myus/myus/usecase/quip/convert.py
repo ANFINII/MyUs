@@ -70,6 +70,14 @@ def get_quips_data(ids: list[int], user_id: int | None) -> Result[list[QuipDTO],
     channels = channels_ret.ok_value
     channel_map = {c.id: QuipChannelDTO(ulid=c.ulid, avatar=create_url(c.avatar), name=c.name) for c in channels}
 
+    parent_ids = list({o.parent_id for o in objs if o.parent_id is not None})
+    parents_ret = repo.bulk_get(parent_ids)
+    if parents_ret.is_err:
+        return Result.err(parents_ret.err_value)
+
+    parents = parents_ret.ok_value
+    parent_ulid_map = {q.id: q.ulid for q in parents}
+
     liked_ids: set[int] = set()
     reposted_ids: set[int] = set()
     if user_id is not None:
@@ -90,9 +98,11 @@ def get_quips_data(ids: list[int], user_id: int | None) -> Result[list[QuipDTO],
     data = [
         QuipDTO(
             ulid=o.ulid,
+            parent_ulid=parent_ulid_map.get(o.parent_id) if o.parent_id is not None else None,
             text=o.text,
             like_count=o.like_count,
             repost_count=o.repost_count,
+            reply_count=o.reply_count,
             is_like=o.id in liked_ids,
             is_repost=o.id in reposted_ids,
             reposted_at=None,

@@ -82,6 +82,7 @@ def create_quip(user_id: int, input: QuipCreateDTO, images: list[UploadedFile]) 
         text=input.text,
         like_count=0,
         repost_count=0,
+        reply_count=0,
         edited_at=None,
         deleted_at=None,
         created_at=datetime.min,

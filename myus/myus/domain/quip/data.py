@@ -12,6 +12,7 @@ class QuipData:
     text: str
     like_count: int
     repost_count: int
+    reply_count: int
     edited_at: datetime | None
     deleted_at: datetime | None
     created_at: datetime
