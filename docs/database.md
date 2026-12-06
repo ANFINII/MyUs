@@ -2,6 +2,13 @@
 
 モデルのフィールド名が列名になる。Data・DTO・Out・FE の型の項目も列と同じ名前にする。
 
+次の決まりは `uv run python manage.py check` が検出する。検出のコードは `myus/db/checks.py`。
+- `db_table` をクラス名のスネークケースにする
+- `verbose_name_plural` を `"番号 クラス名"` にする
+- 列名をスネークケースにし、頭にテーブル名を付けない
+- 真偽値は `is_`・`has_`・`can_` で始める。日時は `_at`、日付は `_on` で終える
+- インデックスは `ix_テーブル名`、一意制約は `uq_テーブル名` で始める。インデックスの名前は 30 文字まで
+
 ## 共通
 
 - 英小文字・数字・`_` のスネークケースで、英字で始める。単語の間は `_` で区切る: `search_tag`。`searchtag` にしない
@@ -10,7 +17,7 @@
 ## テーブル
 
 - 単数形にする: `video`。`videos` にしない
-- `db_table` はクラス名をスネークケースにした名前にする: `PaymentLedgerEntry` は `payment_ledger_entry`。`Profile` に `user_profile` を付けない
+- `Profile` に `user_profile` を付けない。`db_table` はクラス名のスネークケースにする: `PaymentLedgerEntry` は `payment_ledger_entry`
 - `t_`・`m_` のような接頭辞は付けない
 - 中間テーブルは、持ち主のテーブル名と中身のテーブル名をつなぐ: `playlist_audio`
 

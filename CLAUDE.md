@@ -12,6 +12,7 @@
 - DB の命名: [docs/database.md](docs/database.md)
 - 並び順: [docs/order.md](docs/order.md)
 - リンターチェック: `uv run mypy myus config tests` と `uv run ruff check myus config tests --extend-ignore I`
+- モデルの命名チェック: `uv run python manage.py check`
 - router・schema を変えたら: myus で `uv run python manage.py export_openapi` を流し、`docs/openapi.json` を書き出し直す
 
 ### フロントエンド（frontend/）
