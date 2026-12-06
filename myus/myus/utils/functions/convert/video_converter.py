@@ -1,4 +1,5 @@
 import asyncio
+import json
 import math
 import multiprocessing
 import os
@@ -279,7 +280,6 @@ class VideoConverter:
         if result.returncode != 0:
             raise ValueError(f"動画情報取得失敗: {input_path}")
 
-        import json
         metadata: dict[str, Any] = json.loads(result.stdout)
         return metadata
 

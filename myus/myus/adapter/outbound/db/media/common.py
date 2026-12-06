@@ -1,5 +1,5 @@
 from datetime import date, datetime, timedelta
-from typing import TypeVar, cast
+from typing import cast
 from django.db.models import Case, Exists, ExpressionWrapper, F, FloatField, Func, IntegerField, Model, OuterRef, Q, Subquery, Sum, Value, When
 from django.db.models.expressions import Combinable, CombinedExpression
 from django.db.models.functions import Coalesce, Greatest, Least, Now
@@ -32,8 +32,6 @@ WATCHED_PENALTY = 0.5
 WATCH_FULL_SECONDS = 60
 LIKE_FRESH_DAYS = 7
 LIKE_MIN_STRENGTH = 0.5
-
-T = TypeVar("T", bound=Model)
 
 
 class DaysSince(Func):
@@ -81,7 +79,7 @@ def filter_q_list(filter: FilterOption, media_type: MediaType) -> list[Q]:
     return q_list
 
 
-def filter_queryset(qs: QuerySet[T], filter: FilterOption) -> QuerySet[T]:
+def filter_queryset[T: Model](qs: QuerySet[T], filter: FilterOption) -> QuerySet[T]:
     filtered_qs = qs.filter(*filter_q_list(filter, MediaType(qs.model.__name__)))
     if filter.search or filter.is_trending or filter.category_id:
         return qs.filter(id__in=filtered_qs.values("id"))
@@ -161,7 +159,7 @@ def score_expression(model: type[Model], media_type: MediaType, sort: SortOption
     return base * multiplier * preference_expression(model, media_type, user_id)
 
 
-def sort_queryset(qs: QuerySet[T], sort: SortOption, is_trending: bool = False) -> QuerySet[T]:
+def sort_queryset[T: Model](qs: QuerySet[T], sort: SortOption, is_trending: bool = False) -> QuerySet[T]:
     if sort.sort_type == SortType.SCORE:
         score = ExpressionWrapper(score_expression(qs.model, MediaType(qs.model.__name__), sort, is_trending), output_field=FloatField())
         qs = cast(QuerySet[T], qs.annotate(score=score))
@@ -174,7 +172,7 @@ def sort_queryset(qs: QuerySet[T], sort: SortOption, is_trending: bool = False) 
     return qs.order_by(*order_by_keys)
 
 
-def get_ids_queryset(qs: QuerySet[T], filter: FilterOption, sort: SortOption, page: PageOption) -> QuerySet[T]:
+def get_ids_queryset[T: Model](qs: QuerySet[T], filter: FilterOption, sort: SortOption, page: PageOption) -> QuerySet[T]:
     qs = filter_queryset(qs, filter)
     qs = sort_queryset(qs, sort, filter.is_trending)
     return page_queryset(qs, page)

@@ -6,7 +6,7 @@ import tempfile
 import zlib
 from collections.abc import Callable
 from io import BytesIO
-from typing import TypeVar, assert_never
+from typing import assert_never
 from PIL import Image, ImageOps, UnidentifiedImageError
 from ninja import UploadedFile
 from django.core.files.base import ContentFile
@@ -34,8 +34,6 @@ PNG_METADATA_CHUNKS = {b"eXIf", b"tEXt", b"iTXt", b"zTXt"}
 WEBP_METADATA_CHUNKS = {b"EXIF", b"XMP "}
 WEBP_EXIF_FLAG = 0x08
 WEBP_XMP_FLAG = 0x04
-
-T = TypeVar("T")
 
 
 def upload_rule(upload_type: UploadType) -> UploadRuleData:
@@ -103,7 +101,7 @@ def media_formats(upload_type: MediaUpload) -> set[str]:
             assert_never(upload_type)
 
 
-def probe_upload(file: UploadedFile, probe: Callable[[str], T]) -> T:
+def probe_upload[T](file: UploadedFile, probe: Callable[[str], T]) -> T:
     if isinstance(file, TemporaryUploadedFile):
         result = probe(file.temporary_file_path())
     else:
@@ -147,7 +145,6 @@ def probe_formats(path: str, protocols: str = PROBE_LOCAL_PROTOCOLS) -> set[str]
         log.warning("ffprobe output invalid", exc=e, path=path.split("?")[0])
         return set()
     return set(format_name.split(","))
-
 
 
 def probe_duration(path: str) -> float:
