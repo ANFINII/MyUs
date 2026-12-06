@@ -113,3 +113,9 @@
   font-size: 14px;
   overflow-wrap: anywhere;
 }
+
+@media screen and (max-width: 760px) {
+  .media_link .thumb {
+    width: 96px;
+  }
+}
