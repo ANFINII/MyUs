@@ -13,7 +13,7 @@ from ..common import get_save_new_ids, like_count_expression, page_queryset, rep
 
 QUIP_IMAGE_FIELDS = ["sequence"]
 QUIP_NOTE_FIELDS = ["sequence"]
-QUIP_FIELDS = ["author_id", "channel_id", "parent_id", "text", "deleted_at", "updated_at"]
+QUIP_FIELDS = ["author_id", "channel_id", "parent_id", "text", "edited_at", "deleted_at", "updated_at"]
 
 
 class QuipRepository(QuipInterface):

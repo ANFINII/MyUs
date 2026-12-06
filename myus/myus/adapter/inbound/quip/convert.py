@@ -12,6 +12,7 @@ def convert_quip(obj: QuipDTO) -> QuipOut:
         is_like=obj.is_like,
         is_repost=obj.is_repost,
         reposted_at=obj.reposted_at,
+        edited_at=obj.edited_at,
         created_at=obj.created_at,
         updated_at=obj.updated_at,
         author=convert_author(obj.author),

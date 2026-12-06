@@ -333,6 +333,7 @@ BE の router と FE の `api/internal` の関数の対応。
 | `list_timeline` | GET | `/api/quip/timeline` | `getQuipTimeline`（quip.ts） |
 | `list` | GET | `/api/quip` | `getQuips`（quip.ts） |
 | `get` | GET | `/api/quip/{quip_ulid}` | `getQuip`（quip.ts） |
+| `update` | PUT | `/api/quip/{quip_ulid}` | なし（FE の PR で足す） |
 | `delete` | DELETE | `/api/quip/{quip_ulid}` | `deleteQuip`（quip.ts） |
 | `create_note` | POST | `/api/quip/{quip_ulid}/note` | なし（FE の PR で足す） |
 | `delete_note` | DELETE | `/api/quip/{quip_ulid}/note/{note_ulid}` | なし（FE の PR で足す） |

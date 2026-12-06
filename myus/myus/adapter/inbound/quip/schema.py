@@ -11,6 +11,12 @@ class QuipCreateIn(BaseModel):
     text: str = Field(max_length=QUIP_TEXT_MAX)
 
 
+class QuipUpdateIn(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    text: str = Field(max_length=QUIP_TEXT_MAX)
+
+
 class QuipNoteCreateIn(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
@@ -55,6 +61,7 @@ class QuipOut(BaseModel):
     is_like: bool
     is_repost: bool
     reposted_at: datetime | None
+    edited_at: datetime | None
     created_at: datetime
     updated_at: datetime
     author: AuthorOut

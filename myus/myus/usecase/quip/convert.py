@@ -96,6 +96,7 @@ def get_quips_data(ids: list[int], user_id: int | None) -> Result[list[QuipDTO],
             is_like=o.id in liked_ids,
             is_repost=o.id in reposted_ids,
             reposted_at=None,
+            edited_at=o.edited_at,
             created_at=o.created_at,
             updated_at=o.updated_at,
             author=author_map[o.author_id],
@@ -175,7 +176,7 @@ def save_quip_data(data: QuipData) -> Result[int, FatalError]:
         return Result.err(ids_ret.err_value)
 
     ids = ids_ret.ok_value
-    return Result.ok(ids[0])
+    return Result.ok(ids[0] if len(ids) > 0 else data.id)
 
 
 @Result.shield_exception()

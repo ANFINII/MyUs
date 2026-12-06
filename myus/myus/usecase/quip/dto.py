@@ -12,6 +12,7 @@ class QuipDTO:
     is_like: bool
     is_repost: bool
     reposted_at: datetime | None
+    edited_at: datetime | None
     created_at: datetime
     updated_at: datetime
     author: AuthorDTO
