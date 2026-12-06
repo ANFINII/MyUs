@@ -1,6 +1,6 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { QuipCreateIn, QuipListIn, QuipNoteCreateIn, QuipOut, QuipRepostOut, QuipTimelineIn } from 'api/schema/quip'
+import { QuipCreateIn, QuipListIn, QuipNoteCreateIn, QuipOut, QuipRepostOut, QuipTimelineIn, QuipUpdateIn } from 'api/schema/quip'
 import { apiQuip, apiQuipNote, apiQuipNotes, apiQuipRepost, apiQuips, apiQuipTimeline } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
@@ -18,6 +18,10 @@ export const getQuips = async (params: QuipListIn): Promise<ApiOut<QuipOut[]>> =
 
 export const getQuip = async (ulid: string): Promise<ApiOut<QuipOut>> => {
   return await apiOut(apiClient('json').get(apiQuip(ulid)))
+}
+
+export const putQuip = async (ulid: string, request: QuipUpdateIn): Promise<ApiOut<QuipOut>> => {
+  return await apiOut(apiClient('json').put(apiQuip(ulid), request))
 }
 
 export const deleteQuip = async (ulid: string): Promise<ApiOut<void>> => {

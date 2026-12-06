@@ -16,11 +16,13 @@ import CountLike from 'components/parts/Count/Like'
 import CountRepost from 'components/parts/Count/Repost'
 import ExImage from 'components/parts/ExImage'
 import IconEdit from 'components/parts/Icon/Edit'
+import IconPlus from 'components/parts/Icon/Plus'
 import IconRepost from 'components/parts/Icon/Repost'
 import IconTrash from 'components/parts/Icon/Trash'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import DeleteModal from 'components/widgets/Modal/Delete'
+import QuipEditModal from 'components/widgets/Modal/QuipEdit'
 import QuipNoteCreateModal from 'components/widgets/Modal/QuipNoteCreate'
 import style from './QuipItem.module.scss'
 
@@ -31,24 +33,28 @@ interface Props {
 
 export default function QuipItem(props: Props): React.JSX.Element {
   const { quip, onDelete } = props
-  const { ulid, author, channel, reposter, text, images, createdAt } = quip
+  const { ulid, author, channel, reposter, images, createdAt } = quip
 
   const { t } = useTranslation()
   const { user } = useUser()
-  const { formatTimeAgo } = useDatetime()
+  const { formatDatetime, formatTimeAgo } = useDatetime()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const [isMenu, setIsMenu] = useState<boolean>(false)
+  const [isEditModal, setIsEditModal] = useState<boolean>(false)
   const [isDeleteModal, setIsDeleteModal] = useState<boolean>(false)
   const [isNoteModal, setIsNoteModal] = useState<boolean>(false)
   const [isLike, setIsLike] = useState<boolean>(quip.isLike)
   const [isRepost, setIsRepost] = useState<boolean>(quip.isRepost)
   const [likeCount, setLikeCount] = useState<number>(quip.likeCount)
   const [repostCount, setRepostCount] = useState<number>(quip.repostCount)
+  const [text, setText] = useState<string>(quip.text)
+  const [editedAt, setEditedAt] = useState<Date | undefined>(quip.editedAt)
   const [notes, setNotes] = useState<QuipNoteOut[]>(quip.notes)
 
   const isAuthor = author.ulid === user.ulid
   const handleMenu = () => setIsMenu(!isMenu)
+  const handleEditModal = () => setIsEditModal(!isEditModal)
   const handleDeleteModal = () => setIsDeleteModal(!isDeleteModal)
   const handleNoteModal = () => setIsNoteModal(!isNoteModal)
 
@@ -66,6 +72,12 @@ export default function QuipItem(props: Props): React.JSX.Element {
     const data = ret.value
     setIsRepost(data.isRepost)
     setRepostCount(data.repostCount)
+  }
+
+  const handleUpdate = (data: QuipOut) => {
+    setText(data.text)
+    setEditedAt(data.editedAt)
+    setIsEditModal(false)
   }
 
   const handleNoteCreate = (items: QuipNoteOut[]) => {
@@ -89,7 +101,8 @@ export default function QuipItem(props: Props): React.JSX.Element {
   }
 
   const actionItems = [
-    { icon: <IconEdit size="16" />, label: t('quip.note.add'), onClick: handleNoteModal },
+    { icon: <IconEdit size="16" />, label: t('action.edit'), onClick: handleEditModal },
+    { icon: <IconPlus size="16" />, label: t('quip.note.add'), onClick: handleNoteModal },
     { icon: <IconTrash size="16" />, label: t('action.delete'), onClick: handleDeleteModal, danger: true },
   ]
 
@@ -108,6 +121,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
             <span className={style.name}>{author.nickname}</span>
             {channel && <span className={style.channel}>{channel.name}</span>}
             <time>{formatTimeAgo(createdAt)}</time>
+            {editedAt && <time title={formatDatetime(editedAt)}>{t('quip.edited')}</time>}
           </div>
           {text && <p className={style.text}>{text}</p>}
           {images.length > 0 && (
@@ -138,6 +152,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
         </VStack>
         <ActionButton open={isMenu} onMenu={handleMenu} size="s" isRound disabled={!isAuthor} actionItems={actionItems} />
       </HStack>
+      <QuipEditModal open={isEditModal} ulid={ulid} text={text} hasImage={images.length > 0} onClose={handleEditModal} onUpdate={handleUpdate} />
       <QuipNoteCreateModal open={isNoteModal} ulid={ulid} onClose={handleNoteModal} onCreate={handleNoteCreate} />
       <DeleteModal open={isDeleteModal} title={t('modal.quipDelete.title')} content={t('modal.quipDelete.confirm')} item={{ author, createdAt, text }} loading={loading} onClose={handleDeleteModal} onAction={handleDelete} />
     </article>

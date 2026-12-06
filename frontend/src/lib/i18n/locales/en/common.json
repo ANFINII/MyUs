@@ -1130,6 +1130,10 @@
     "submit": "Quip",
     "repost": "Repost",
     "reposted": "{{nickname}} reposted",
+    "edited": "Edited",
+    "edit": {
+      "title": "Edit quip"
+    },
     "note": {
       "label": "Update",
       "add": "Add an update",

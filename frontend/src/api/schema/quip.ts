@@ -7,6 +7,10 @@ export interface QuipCreateIn {
   images?: File[]
 }
 
+export interface QuipUpdateIn {
+  text: string
+}
+
 export interface QuipNoteCreateIn {
   text: string
 }
@@ -49,6 +53,7 @@ export interface QuipOut {
   isLike: boolean
   isRepost: boolean
   repostedAt?: Date
+  editedAt?: Date
   createdAt: Date
   updatedAt: Date
   author: AuthorOut
