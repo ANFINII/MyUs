@@ -136,20 +136,6 @@ $values: 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 
   }
 }
 
-.radius {
-  &_6 {
-    border-radius: 6px;
-  }
-
-  &_8 {
-    border-radius: 8px;
-  }
-
-  &_90 {
-    border-radius: 90px;
-  }
-}
-
 .ws {
   &_nowrap {
     white-space: nowrap;

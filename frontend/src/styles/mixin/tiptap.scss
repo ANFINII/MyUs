@@ -42,7 +42,7 @@
     padding: 0.2em 0.4em;
     font-size: 0.85em;
     color: rgb(60, 65, 90);
-    border-radius: 3px;
+    border-radius: 4px;
     background: rgb(240, 240, 245);
   }
 
@@ -71,7 +71,7 @@
   span[data-type='mention'] {
     padding: 0 2px;
     color: rgb(20, 100, 165);
-    border-radius: 3px;
+    border-radius: 4px;
     background: rgba(30, 155, 210, 0.1);
     transition: background 0.1s;
 
@@ -237,7 +237,7 @@
 
   mark {
     padding: 0 2px;
-    border-radius: 3px;
+    border-radius: 4px;
   }
 
   sub {
