@@ -119,7 +119,7 @@
 
 .pause_indicator {
   background: rgba(0, 105, 255, 0.4);
-  transition: opacity 0.3s;
+  transition: opacity 0.2s;
   pointer-events: none;
 
   &:not([data-open]),
@@ -167,7 +167,7 @@
   border-radius: calc(infinity * 1px);
   background: rgba(0, 0, 0, 0.35);
   transform: translateY(-50%);
-  transition: opacity 0.3s;
+  transition: opacity 0.2s;
   pointer-events: none;
 
   &[data-direction='backward'] {
@@ -196,7 +196,7 @@
   background: rgba(10, 15, 25, 0.8);
   backdrop-filter: blur(10px);
   transform: translateX(-50%);
-  transition: opacity 0.3s;
+  transition: opacity 0.2s;
   z-index: 2;
   pointer-events: none;
 
@@ -265,7 +265,7 @@
   flex-direction: column;
   padding: 0 10px 5px;
   background: linear-gradient(180deg, rgba(5, 10, 20, 0), rgba(5, 10, 20, 0.8));
-  transition: opacity 0.25s;
+  transition: opacity 0.2s;
   z-index: 1;
 
   &:not([data-visible]):not(:has(:focus-visible)) {
@@ -313,7 +313,7 @@
     width: 100%;
     height: 3px;
     background: rgba(255, 255, 255, 0.2);
-    transition: height 0.15s;
+    transition: height 0.2s;
   }
 
   .buffer,
@@ -343,7 +343,7 @@
     border-radius: calc(infinity * 1px);
     background: var(--bar-color);
     transform: translate(-50%, -50%);
-    transition: transform 0.15s;
+    transition: transform 0.2s;
     pointer-events: none;
   }
 
@@ -407,7 +407,7 @@
     width: 0;
     height: 40px;
     overflow: hidden;
-    transition: width 0.15s, margin 0.15s;
+    transition: width 0.2s, margin 0.2s;
     cursor: pointer;
   }
 
@@ -453,7 +453,7 @@
   border: none;
   border-radius: 6px;
   background: rgba(10, 15, 25, 0.8);
-  transition: opacity 0.15s;
+  transition: opacity 0.2s;
   z-index: 3;
   pointer-events: none;
   backdrop-filter: blur(10px);
