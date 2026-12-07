@@ -268,6 +268,7 @@ export enum MediaSort {
 
 export enum QuipTab {
   Follow = 'follow',
+  Trend = 'trend',
   New = 'new',
 }
 

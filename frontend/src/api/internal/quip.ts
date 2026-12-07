@@ -1,7 +1,9 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { QuipCreateIn, QuipListIn, QuipNoteIn, QuipOut, QuipRepostOut, QuipTimelineIn, QuipUpdateIn } from 'api/schema/quip'
-import { apiQuip, apiQuipNote, apiQuipNotes, apiQuipRepost, apiQuips, apiQuipTimeline } from 'api/uri'
+import { apiQuip, apiQuipNote, apiQuipNotes, apiQuipRepost, apiQuips, apiQuipTimeline, apiQuipTrend } from 'api/uri'
+import { QuipTab } from 'utils/constants/enum'
+import { assertUnexpected } from 'utils/functions/common'
 import { camelSnake } from 'utils/functions/convert'
 
 export const postQuip = async (request: QuipCreateIn): Promise<ApiOut<QuipOut>> => {
@@ -10,6 +12,10 @@ export const postQuip = async (request: QuipCreateIn): Promise<ApiOut<QuipOut>> 
 
 export const getQuipTimeline = async (params: QuipTimelineIn): Promise<ApiOut<QuipOut[]>> => {
   return await apiOut(apiClient('json').get(apiQuipTimeline, { params }))
+}
+
+export const getQuipTrend = async (params: QuipTimelineIn): Promise<ApiOut<QuipOut[]>> => {
+  return await apiOut(apiClient('json').get(apiQuipTrend, { params }))
 }
 
 export const getQuips = async (params: QuipListIn): Promise<ApiOut<QuipOut[]>> => {
@@ -42,4 +48,17 @@ export const deleteQuipNote = async (ulid: string, noteUlid: string): Promise<Ap
 
 export const postQuipRepost = async (ulid: string): Promise<ApiOut<QuipRepostOut>> => {
   return await apiOut(apiClient('json').post(apiQuipRepost(ulid)))
+}
+
+export const getQuipsByTab = async (tab: QuipTab, params: QuipTimelineIn): Promise<ApiOut<QuipOut[]>> => {
+  switch (tab) {
+    case QuipTab.Follow:
+      return await getQuipTimeline(params)
+    case QuipTab.Trend:
+      return await getQuipTrend(params)
+    case QuipTab.New:
+      return await getQuips(params)
+    default:
+      return assertUnexpected(tab)
+  }
 }
