@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyUs スタイルガイド</title>
+<link rel="icon" type="image/png" sizes="16x16" href="../frontend/public/favicon/myus-icon-round-15-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../frontend/public/favicon/myus-icon-round-15-32x32.png">
+<style>
+/* MyUs の色・文字・ボタン・バッジ・アイコンの見本。ボタンとバッジの CSS は frontend/src/components/parts の SCSS から作った */
+*{box-sizing:border-box;margin:0}
+body{padding:32px 24px 64px;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;background:#f5f6f8;color:#222}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:24px;margin-bottom:6px}
+.lead{font-size:13px;color:#666;line-height:1.7;margin-bottom:12px}
+.back{font-size:12px}
+a{color:rgb(50,110,200);text-decoration:none}
+section{background:#fff;border:1px solid #e3e5e8;border-radius:12px;padding:20px;margin-top:20px}
+h2{font-size:18px;font-weight:600;padding-bottom:8px;margin-bottom:12px;border-bottom:1px solid rgb(220,225,235)}
+h3{font-size:13px;color:#666;margin:14px 0 8px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#8a909a}
+small{font-size:11px;color:#8a909a}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.sw{display:flex;flex-direction:column;gap:2px}
+.sw b{font-size:12px;font-weight:500}
+.chip{display:block;height:40px;border:1px solid rgb(220,225,235);border-radius:6px;margin-bottom:4px}
+.font{display:flex;align-items:baseline;gap:16px;padding:4px 0}
+.font code{min-width:48px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.row>code{min-width:84px}
+.row>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.dark{padding:8px 12px;border-radius:8px;background:rgb(25,25,25)}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.icon{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px 8px;border:1px solid rgb(240,240,245);border-radius:8px;color:#222}
+.icon span{font-size:11px;color:#6a7080;text-align:center}
+button{font-family:inherit}
+.sg-button .button {
+  height: fit-content;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.sg-button .button .flex {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+}
+.sg-button .button .flex span {
+  word-break: keep-all;
+}
+.sg-button .button.s {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.sg-button .button.m {
+  padding: 7px 14px;
+  font-size: 14px;
+}
+.sg-button .button.l {
+  padding: 9px 20px;
+  font-size: 16px;
+}
+.sg-button .button.white {
+  color: rgb(100, 100, 100);
+  border: 1px solid rgb(200, 200, 200);
+  background: rgb(255, 255, 255);
+}
+.sg-button .button.white:hover {
+  background: rgb(248, 248, 248);
+}
+.sg-button .button.white:active {
+  background: rgb(240, 240, 240);
+}
+.sg-button .button.white:disabled {
+  color: rgb(140, 145, 150);
+  background: rgb(240, 240, 240);
+  cursor: initial;
+}
+.sg-button .button.black {
+  color: rgb(255, 255, 255);
+  border: 1px solid rgb(0, 0, 0);
+  background: rgb(0, 0, 0);
+}
+.sg-button .button.black:hover {
+  background: rgb(60, 60, 60);
+}
+.sg-button .button.black:active {
+  background: rgb(80, 80, 80);
+}
+.sg-button .button.black:disabled {
+  border: 1px solid rgb(130, 130, 130);
+  background: rgb(130, 130, 130);
+  cursor: initial;
+}
+.sg-button .button.blue {
+  color: rgb(255, 255, 255);
+  border: 1px solid rgb(40, 130, 255);
+  background: rgb(40, 130, 255);
+}
+.sg-button .button.blue:hover {
+  background: rgb(30, 120, 240);
+}
+.sg-button .button.blue:active {
+  background: rgb(20, 110, 220);
+}
+.sg-button .button.blue:disabled {
+  border: 1px solid rgb(150, 200, 255);
+  background: rgb(150, 200, 255);
+  cursor: initial;
+}
+.sg-button .button.purple {
+  color: rgb(255, 255, 255);
+  border: 1px solid rgb(145, 30, 255);
+  background: rgb(145, 30, 255);
+}
+.sg-button .button.purple:hover {
+  background: rgb(135, 30, 235);
+}
+.sg-button .button.purple:active {
+  background: rgb(115, 30, 215);
+}
+.sg-button .button.purple:disabled {
+  border: 1px solid rgb(200, 150, 255);
+  background: rgb(200, 150, 255);
+  cursor: initial;
+}
+.sg-button .button.red {
+  color: rgb(255, 255, 255);
+  border: 1px solid rgb(240, 60, 70);
+  background: rgb(240, 60, 70);
+}
+.sg-button .button.red:hover {
+  background: rgb(230, 50, 60);
+}
+.sg-button .button.red:active {
+  background: rgb(210, 40, 40);
+}
+.sg-button .button.red:disabled {
+  border: 1px solid rgb(255, 170, 180);
+  background: rgb(255, 170, 180);
+  cursor: initial;
+}
+.sg-button .button.green {
+  color: rgb(255, 255, 255);
+  border: 1px solid rgb(40, 160, 100);
+  background: rgb(40, 160, 100);
+}
+.sg-button .button.green:hover {
+  background: rgb(40, 140, 90);
+}
+.sg-button .button.green:active {
+  background: rgb(40, 120, 80);
+}
+.sg-button .button.green:disabled {
+  border: 1px solid rgb(150, 220, 210);
+  background: rgb(150, 220, 210);
+  cursor: initial;
+}
+.sg-button .button.gold {
+  color: rgb(175, 120, 0);
+  border: 1px solid rgb(215, 160, 40);
+  background: rgb(255, 245, 215);
+}
+.sg-button .button.gold:hover {
+  background: rgb(255, 235, 185);
+}
+.sg-button .button.gold:active {
+  background: rgb(255, 225, 160);
+}
+.sg-button .button.gold:disabled {
+  color: rgb(200, 170, 110);
+  border: 1px solid rgb(235, 215, 165);
+  background: rgb(255, 250, 235);
+  cursor: initial;
+}
+.sg-button .button .spinner {
+  position: absolute;
+}
+.sg-button .button .invisible {
+  color: transparent;
+}
+.sg-square .button {
+  width: 52px;
+  height: 26px;
+  font-size: 14px;
+  line-height: 1.2;
+  color: rgb(255, 255, 255);
+  border: 0;
+  cursor: pointer;
+}
+.sg-square .button .flex {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.sg-square .button .spinner {
+  position: absolute;
+}
+.sg-square .button .invisible {
+  color: transparent;
+}
+.sg-square .button.emerald {
+  background: rgb(0, 175, 170);
+}
+.sg-square .button.emerald:hover {
+  background: rgb(0, 165, 160);
+}
+.sg-square .button.emerald:active {
+  background: rgb(0, 145, 140);
+}
+.sg-square .button.sakura {
+  background: rgb(230, 0, 140);
+}
+.sg-square .button.sakura:hover {
+  background: rgb(220, 0, 130);
+}
+.sg-square .button.sakura:active {
+  background: rgb(190, 0, 110);
+}
+.sg-close .close {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 4px;
+  color: rgb(150, 150, 150);
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  transition: background 0.2s, color 0.2s;
+  cursor: pointer;
+}
+.sg-close .close svg path {
+  stroke-width: 1.56px;
+}
+.sg-close .close.xs {
+  width: 20px;
+  height: 20px;
+}
+.sg-close .close.s {
+  width: 24px;
+  height: 24px;
+}
+.sg-close .close.m {
+  width: 32px;
+  height: 32px;
+}
+.sg-close .close.l {
+  width: 34px;
+  height: 34px;
+}
+.sg-close .close.xl {
+  width: 40px;
+  height: 40px;
+}
+.sg-close .close.thin svg path {
+  stroke-width: 1.2px;
+}
+.sg-close .close:hover {
+  color: rgb(100, 100, 100);
+  background: rgb(240, 240, 240);
+}
+.sg-close .close.dark {
+  color: rgb(220, 220, 220);
+}
+.sg-close .close.dark:hover {
+  color: rgb(255, 255, 255);
+  background: rgba(255, 255, 255, 0.15);
+}
+.sg-expand .expand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 0;
+  color: rgb(150, 150, 150);
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  transition: background 0.2s, color 0.2s;
+  cursor: pointer;
+}
+.sg-expand .expand.s {
+  width: 24px;
+  height: 24px;
+}
+.sg-expand .expand.l {
+  width: 35px;
+  height: 35px;
+}
+.sg-expand .expand:hover {
+  color: rgb(100, 100, 100);
+  background: rgb(245, 245, 245);
+}
+.sg-expand .expand.dark {
+  color: rgb(255, 255, 255);
+}
+.sg-expand .expand.dark:hover {
+  color: rgb(255, 255, 255);
+  background: rgba(255, 255, 255, 0.1);
+}
+.sg-circle .circle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: rgb(255, 255, 255);
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  transition: background-color 0.1s;
+  cursor: pointer;
+}
+.sg-circle .circle:hover {
+  background: rgba(0, 105, 255, 0.6);
+}
+.sg-circle .circle:active {
+  background: rgba(0, 105, 255, 0.8);
+}
+.sg-badge .badge {
+  display: inline-block;
+  padding: 1px 10px;
+  font-size: 11px;
+  border-radius: 10px;
+}
+.sg-badge .badge.success {
+  color: rgb(40, 140, 80);
+  background: rgb(230, 245, 235);
+}
+.sg-badge .badge.warning {
+  color: rgb(185, 115, 25);
+  background: rgb(255, 245, 225);
+}
+.sg-badge .badge.error {
+  color: rgb(180, 40, 55);
+  background: rgb(255, 235, 240);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="back"><a href="index.html">← docs の目次</a></p>
+<h1>MyUs スタイルガイド</h1>
+<p class="lead">色・文字・ボタン・バッジ・アイコンの見本です。ボタンとバッジの見た目は <code>frontend/src/components/parts</code> の SCSS から作りました。部品の見た目を変えたら、このファイルも作り直します。</p>
+
+<section><h2>色</h2><h3>青</h3><div class="swatches"><div class="sw"><span class="chip" style="background:rgb(10, 110, 250)"></span><b>青</b><code>rgb(10, 110, 250)</code><small>アイコンのホバー・選んだ状態</small></div><div class="sw"><span class="chip" style="background:rgb(0, 105, 255)"></span><b>青（ボタン・ホバー）</b><code>rgb(0, 105, 255)</code><small></small></div><div class="sw"><span class="chip" style="background:rgb(40, 130, 255)"></span><b>青（ボタン）</b><code>rgb(40, 130, 255)</code><small>Button の blue</small></div><div class="sw"><span class="chip" style="background:rgb(50, 110, 200)"></span><b>リンクの青</b><code>rgb(50, 110, 200)</code><small></small></div><div class="sw"><span class="chip" style="background:rgb(235, 245, 255)"></span><b>ホバーの背景の青</b><code>rgb(235, 245, 255)</code><small></small></div></div><h3>状態</h3><div class="swatches"><div class="sw"><span class="chip" style="background:rgb(40, 140, 80)"></span><b>成功の文字</b><code>rgb(40, 140, 80)</code><small>Badge success</small></div><div class="sw"><span class="chip" style="background:rgb(230, 245, 235)"></span><b>成功の背景</b><code>rgb(230, 245, 235)</code><small></small></div><div class="sw"><span class="chip" style="background:rgb(185, 115, 25)"></span><b>注意の文字</b><code>rgb(185, 115, 25)</code><small>Badge warning</small></div><div class="sw"><span class="chip" style="background:rgb(255, 245, 225)"></span><b>注意の背景</b><code>rgb(255, 245, 225)</code><small></small></div><div class="sw"><span class="chip" style="background:rgb(180, 40, 55)"></span><b>エラーの文字</b><code>rgb(180, 40, 55)</code><small>Badge error</small></div><div class="sw"><span class="chip" style="background:rgb(255, 235, 240)"></span><b>エラーの背景</b><code>rgb(255, 235, 240)</code><small></small></div></div><h3>灰色</h3><div class="swatches"><div class="sw"><span class="chip" style="background:rgb(220, 225, 235)"></span><b>枠</b><code>rgb(220, 225, 235)</code><small>表・カードの枠</small></div><div class="sw"><span class="chip" style="background:rgb(195, 200, 210)"></span><b>チェックボックスの枠</b><code>rgb(195, 200, 210)</code><small></small></div><div class="sw"><span class="chip" style="background:rgb(150, 150, 150)"></span><b>アイコン（ふだん）</b><code>rgb(150, 150, 150)</code><small>ButtonClose・ButtonExpand</small></div><div class="sw"><span class="chip" style="background:rgb(100, 100, 100)"></span><b>アイコン（ホバー）</b><code>rgb(100, 100, 100)</code><small></small></div><div class="sw"><span class="chip" style="background:rgb(240, 240, 240)"></span><b>背景（グレー）</b><code>rgb(240, 240, 240)</code><small>メディアの説明</small></div><div class="sw"><span class="chip" style="background:rgb(245, 245, 245)"></span><b>背景（見出し・ホバー）</b><code>rgb(245, 245, 245)</code><small>表の見出し</small></div></div><h3>黒</h3><div class="swatches"><div class="sw"><span class="chip" style="background:rgb(15, 15, 15)"></span><b>黒の背景</b><code>rgb(15, 15, 15)</code><small>ミニプレイヤー・オーディオ詳細</small></div><div class="sw"><span class="chip" style="background:rgb(20, 20, 20)"></span><b>歌詞の背景</b><code>rgb(20, 20, 20)</code><small></small></div><div class="sw"><span class="chip" style="background:rgb(25, 25, 25)"></span><b>トーストの背景</b><code>rgb(25, 25, 25)</code><small></small></div><div class="sw"><span class="chip" style="background:rgb(30, 30, 30)"></span><b>カードの暗い面</b><code>rgb(30, 30, 30)</code><small>オーディオカードのサムネイル</small></div></div></section>
+<section><h2>文字</h2><div class="font"><code>11px</code><span style="font-size:11px">あいうえお ABC abc 0123</span><small>見出しの小さい文字・補足</small></div><div class="font"><code>12px</code><span style="font-size:12px">あいうえお ABC abc 0123</span><small>ボタン（s）・注釈</small></div><div class="font"><code>13px</code><span style="font-size:13px">あいうえお ABC abc 0123</span><small>表・本文の小さい文字</small></div><div class="font"><code>14px</code><span style="font-size:14px">あいうえお ABC abc 0123</span><small>ボタン（m）</small></div><div class="font"><code>15px</code><span style="font-size:15px">あいうえお ABC abc 0123</span><small>本文</small></div><div class="font"><code>16px</code><span style="font-size:16px">あいうえお ABC abc 0123</span><small>ボタン（l）</small></div></section>
+<section><h2>ボタン</h2><div class="row"><code>s</code><div class="sg-button"><button class="button white s"><span class="flex"><span>white</span></span></button><button class="button black s"><span class="flex"><span>black</span></span></button><button class="button blue s"><span class="flex"><span>blue</span></span></button><button class="button purple s"><span class="flex"><span>purple</span></span></button><button class="button red s"><span class="flex"><span>red</span></span></button><button class="button green s"><span class="flex"><span>green</span></span></button><button class="button gold s"><span class="flex"><span>gold</span></span></button></div></div><div class="row"><code>m</code><div class="sg-button"><button class="button white m"><span class="flex"><span>white</span></span></button><button class="button black m"><span class="flex"><span>black</span></span></button><button class="button blue m"><span class="flex"><span>blue</span></span></button><button class="button purple m"><span class="flex"><span>purple</span></span></button><button class="button red m"><span class="flex"><span>red</span></span></button><button class="button green m"><span class="flex"><span>green</span></span></button><button class="button gold m"><span class="flex"><span>gold</span></span></button></div></div><div class="row"><code>l</code><div class="sg-button"><button class="button white l"><span class="flex"><span>white</span></span></button><button class="button black l"><span class="flex"><span>black</span></span></button><button class="button blue l"><span class="flex"><span>blue</span></span></button><button class="button purple l"><span class="flex"><span>purple</span></span></button><button class="button red l"><span class="flex"><span>red</span></span></button><button class="button green l"><span class="flex"><span>green</span></span></button><button class="button gold l"><span class="flex"><span>gold</span></span></button></div></div><div class="row"><code>disabled</code><div class="sg-button"><button class="button white m" disabled><span class="flex"><span>white</span></span></button><button class="button black m" disabled><span class="flex"><span>black</span></span></button><button class="button blue m" disabled><span class="flex"><span>blue</span></span></button><button class="button purple m" disabled><span class="flex"><span>purple</span></span></button><button class="button red m" disabled><span class="flex"><span>red</span></span></button><button class="button green m" disabled><span class="flex"><span>green</span></span></button><button class="button gold m" disabled><span class="flex"><span>gold</span></span></button></div></div><div class="row"><code>square</code><div class="sg-square"><button class="button sakura"><span class="flex"><span>sakura</span></span></button> <button class="button emerald"><span class="flex"><span>emerald</span></span></button></div></div></section>
+<section><h2>アイコンのボタン</h2><div class="row"><code>閉じる</code><div class="sg-close"><button class="close xs "><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" viewBox="0 0 16 16" width="10" height="10" class=""><path d="M2.5 2.5l11 11M13.5 2.5l-11 11" vector-effect="non-scaling-stroke"></path></svg></button><button class="close s "><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" viewBox="0 0 16 16" width="12" height="12" class=""><path d="M2.5 2.5l11 11M13.5 2.5l-11 11" vector-effect="non-scaling-stroke"></path></svg></button><button class="close m "><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" viewBox="0 0 16 16" width="14" height="14" class=""><path d="M2.5 2.5l11 11M13.5 2.5l-11 11" vector-effect="non-scaling-stroke"></path></svg></button><button class="close l "><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" viewBox="0 0 16 16" width="16" height="16" class=""><path d="M2.5 2.5l11 11M13.5 2.5l-11 11" vector-effect="non-scaling-stroke"></path></svg></button><button class="close xl "><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" viewBox="0 0 16 16" width="28" height="28" class=""><path d="M2.5 2.5l11 11M13.5 2.5l-11 11" vector-effect="non-scaling-stroke"></path></svg></button><button class="close m thin"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" viewBox="0 0 16 16" width="14" height="14" class=""><path d="M2.5 2.5l11 11M13.5 2.5l-11 11" vector-effect="non-scaling-stroke"></path></svg></button></div></div><div class="row"><code>開く・閉じる</code><div class="sg-expand"><button class="expand s "><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="12" height="12"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"></path></svg></button><button class="expand s "><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="12" height="12"><path stroke-linecap="round" stroke-linejoin="round" d="M9 4v3a2 2 0 0 1-2 2H4M15 4v3a2 2 0 0 0 2 2h3M20 15h-3a2 2 0 0 0-2 2v3M4 15h3a2 2 0 0 1 2 2v3"></path></svg></button><button class="expand l "><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"></path></svg></button><button class="expand l "><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M9 4v3a2 2 0 0 1-2 2H4M15 4v3a2 2 0 0 0 2 2h3M20 15h-3a2 2 0 0 0-2 2v3M4 15h3a2 2 0 0 1 2 2v3"></path></svg></button></div></div><div class="row"><code>丸（黒の上）</code><div class="dark"><div class="sg-circle"><button class="circle"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2Z"></path></svg></button></div><div class="sg-circle"><button class="circle"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><ellipse cx="3.4" cy="12.2" rx="2.6" ry="2" transform="rotate(-20 3.4 12.2)"></ellipse><rect x="5" y="1.5" width="1" height="10.6"></rect><path d="M6 1.5C6.4 4 9.1 4.6 10.1 6.8C10.8 8.3 10.5 9.6 9.8 10.6C10.1 9.2 9.8 8.1 8.7 7.2C7.9 6.5 6.8 6.1 6 5.6Z"></path><path d="M13.3 8.3v5.7M11.4 12.1l1.9 1.9 1.9-1.9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div></div></div><div class="row"><code>黒い背景</code><div class="dark"><div class="sg-close"><button class="close m dark"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" viewBox="0 0 16 16" width="14" height="14" class=""><path d="M2.5 2.5l11 11M13.5 2.5l-11 11" vector-effect="non-scaling-stroke"></path></svg></button></div><div class="sg-expand"><button class="expand l dark"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"></path></svg></button></div></div></div></section>
+<section><h2>バッジ</h2><div class="row"><div class="sg-badge"><span class="badge success">完了</span> <span class="badge warning">変換中</span> <span class="badge error">失敗</span></div></div></section>
+<section><h2>アイコン</h2><div class="icons">
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M13 2.5a1.5 1.5 0 0 1 3 0v11a1.5 1.5 0 0 1-3 0v-.214c-2.162-1.241-4.49-1.843-6.912-2.083l.405 2.712A1 1 0 0 1 5.51 15.1h-.548a1 1 0 0 1-.916-.599l-1.85-3.49-.202-.003A2.014 2.014 0 0 1 0 9V7a2.02 2.02 0 0 1 1.992-2.013 75 75 0 0 0 2.483-.075c3.043-.154 6.148-.849 8.525-2.199zm1 0v11a.5.5 0 0 0 1 0v-11a.5.5 0 0 0-1 0m-1 1.35c-2.344 1.205-5.209 1.842-8 2.033v4.233q.27.015.537.036c2.568.189 5.093.744 7.463 1.993zm-9 6.215v-4.13a95 95 0 0 1-1.992.052A1.02 1.02 0 0 0 1 7v2c0 .55.448 1.002 1.006 1.009A61 61 0 0 1 4 10.065m-.657.975 1.609 3.037.01.024h.548l-.002-.014-.443-2.966a68 68 0 0 0-1.722-.082z"></path></svg><span>Advertise</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M3 .5h10A2.5 2.5 0 0 1 15.5 3v10a2.5 2.5 0 0 1-2.5 2.5H3A2.5 2.5 0 0 1 .5 13V3A2.5 2.5 0 0 1 3 .5zm0 1.3A1.2 1.2 0 0 0 1.8 3v10c0 .66.54 1.2 1.2 1.2h10c.66 0 1.2-.54 1.2-1.2V3c0-.66-.54-1.2-1.2-1.2z"></path><path transform="translate(8.05 8) scale(1.15) translate(-8.05 -8)" d="M6.2 4.6h1.3l2 6.8H8.2l-.4-1.5H5.9l-.4 1.5H4.2zm.7 1.7L6.2 8.8h1.3zM10.6 4.6h1.3v6.8h-1.3z"></path></svg><span>Ai</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"></path></svg><span>Arrow left</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path fill-rule="evenodd" d="M10 3.5a.5.5 0 0 0-.5-.5h-8a.5.5 0 0 0-.5.5v9a.5.5 0 0 0 .5.5h8a.5.5 0 0 0 .5-.5v-2a.5.5 0 0 1 1 0v2A1.5 1.5 0 0 1 9.5 14h-8A1.5 1.5 0 0 1 0 12.5v-9A1.5 1.5 0 0 1 1.5 2h8A1.5 1.5 0 0 1 11 3.5v2a.5.5 0 0 1-1 0z"></path><path fill-rule="evenodd" d="M4.146 8.354a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5H14.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708z"></path></svg><span>Arrow in</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0z"></path><path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z"></path></svg><span>Arrow out</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path fill-rule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5"></path><path fill-rule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z"></path></svg><span>Arrow external</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0M4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5z"></path></svg><span>Arrow circle</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M8 3a5 5 0 0 0-5 5v1h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a6 6 0 1 1 12 0v5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1V8a5 5 0 0 0-5-5z"></path></svg><span>Audio</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2zm.995-14.901a1 1 0 1 0-1.99 0A5.002 5.002 0 0 0 3 6c0 1.098-.5 6-2 7h14c-1.5-1-2-5.902-2-7 0-2.42-1.72-4.44-4.005-4.901z"></path></svg><span>Bell</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M7 4.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0zm-.861 1.542 1.33.886 1.854-1.855a.25.25 0 0 1 .289-.047l1.888.974V7.5a.5.5 0 0 1-.5.5H5a.5.5 0 0 1-.5-.5V7s1.54-1.274 1.639-1.208zM5 9a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1H5zm0 2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1H5z"></path><path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2zm10-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1z"></path></svg><span>Blog</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 16 16" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M5 1v2M11 1v2M2 6h12M3 3h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"></path></svg><span>Calendar</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2z"></path><path d="M5.795 12.456A.5.5 0 0 1 5.5 12V4a.5.5 0 0 1 .832-.374l4.5 4a.5.5 0 0 1 0 .748l-4.5 4a.5.5 0 0 1-.537.082z"></path></svg><span>Caret square</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z"></path></svg><span>Caret right</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="m3.86 8.753 5.482 4.796c.646.566 1.658.106 1.658-.753V3.204a1 1 0 0 0-1.659-.753l-5.48 4.796a1 1 0 0 0 0 1.506z"></path></svg><span>Caret left</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="m7.247 4.86-4.796 5.481c-.566.647-.106 1.659.753 1.659h9.592a1 1 0 0 0 .753-1.659l-4.796-5.48a1 1 0 0 0-1.506 0z"></path></svg><span>Caret up</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"></path></svg><span>Caret down</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M2.5 13.5A.5.5 0 0 1 3 13h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5M13.991 3l.024.001a1.5 1.5 0 0 1 .538.143.76.76 0 0 1 .302.254c.067.1.145.277.145.602v5.991l-.001.024a1.5 1.5 0 0 1-.143.538.76.76 0 0 1-.254.302c-.1.067-.277.145-.602.145H2.009l-.024-.001a1.5 1.5 0 0 1-.538-.143.76.76 0 0 1-.302-.254C1.078 10.502 1 10.325 1 10V4.009l.001-.024a1.5 1.5 0 0 1 .143-.538.76.76 0 0 1 .254-.302C1.498 3.078 1.675 3 2 3zM14 2H2C0 2 0 4 0 4v6c0 2 2 2 2 2h12c2 0 2-2 2-2V4c0-2-2-2-2-2"></path></svg><span>Channel</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path fill-rule="evenodd" d="M0 0h1v15h15v1H0V0Zm14.817 3.113a.5.5 0 0 1 .07.704l-4.5 5.5a.5.5 0 0 1-.74.037L7.06 6.767l-3.656 5.027a.5.5 0 0 1-.808-.588l4-5.5a.5.5 0 0 1 .758-.06l2.609 2.61 4.15-5.073a.5.5 0 0 1 .704-.07Z"></path></svg><span>Chart</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"></path><path d="m2.165 15.803.02-.004c1.83-.363 2.948-.842 3.468-1.105A9.06 9.06 0 0 0 8 15c4.418 0 8-3.134 8-7s-3.582-7-8-7-8 3.134-8 7c0 1.76.743 3.37 1.97 4.6a10.437 10.437 0 0 1-.524 2.318l-.003.011a10.722 10.722 0 0 1-.244.637c-.079.186.074.394.273.362a21.673 21.673 0 0 0 .693-.125zm.8-3.108a1 1 0 0 0-.287-.801C1.618 10.83 1 9.468 1 8c0-3.192 3.004-6 7-6s7 2.808 7 6c0 3.193-3.004 6-7 6a8.06 8.06 0 0 1-2.088-.272 1 1 0 0 0-.711.074c-.387.196-1.24.57-2.634.893a10.97 10.97 0 0 0 .398-2z"></path></svg><span>Chat</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path fill-rule="evenodd" d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0Z"></path></svg><span>Check</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"></path></svg><span>Chevront left</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"></path></svg><span>Chevront right</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><circle cx="8" cy="8" r="8"></circle></svg><span>Circle</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 16 16" width="20" height="20"><circle cx="8" cy="8" r="7.5"></circle><path stroke-linecap="round" stroke-linejoin="round" d="M8 4V8l3 1.75"></path></svg><span>Clock</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M4.406 3.342A5.53 5.53 0 0 1 8 2c2.69 0 4.923 2 5.166 4.579C14.758 6.804 16 8.137 16 9.773 16 11.569 14.502 13 12.687 13H3.781C1.708 13 0 11.366 0 9.318c0-1.763 1.266-3.223 2.942-3.593.143-.863.698-1.723 1.464-2.383z"></path></svg><span>Cloud</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M9 4v3a2 2 0 0 1-2 2H4M15 4v3a2 2 0 0 0 2 2h3M20 15h-3a2 2 0 0 0-2 2v3M4 15h3a2 2 0 0 1 2 2v3"></path></svg><span>Collapse</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M4.502 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"></path><path d="M14.002 13a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2V5A2 2 0 0 1 2 3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-1.998 2zM14 2H4a1 1 0 0 0-1 1h9.002a2 2 0 0 1 2 2v7A1 1 0 0 0 15 11V3a1 1 0 0 0-1-1zM2.002 4a1 1 0 0 0-1 1v8l2.646-2.354a.5.5 0 0 1 .63-.062l2.66 1.773 3.71-3.71a.5.5 0 0 1 .577-.094l1.777 1.947V5a1 1 0 0 0-1-1h-10z"></path></svg><span>Comic</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path fill-rule="evenodd" d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z"></path></svg><span>Copy</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v1h14V4a1 1 0 0 0-1-1H2zm13 4H1v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7z"></path><path d="M2 10a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-1z"></path></svg><span>Credit</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20" class="bi bi-x"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"></path></svg><span>Cross defalt</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" viewBox="0 0 16 16" width="20" height="20" class=""><path d="M2.5 2.5l11 11M13.5 2.5l-11 11" vector-effect="non-scaling-stroke"></path></svg><span>Cross line</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M5 4a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1H5zm-.5 2.5A.5.5 0 0 1 5 6h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zM5 8a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1H5zm0 2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1H5z"></path><path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2zm10-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1z"></path></svg><span>Document</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"></path></svg><span>Dots</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"></path><path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"></path></svg><span>Edit</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8 4a.905.905 0 0 0-.9.995l.35 3.507a.552.552 0 0 0 1.1 0l.35-3.507A.905.905 0 0 0 8 4zm.002 6a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"></path></svg><span>Error</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M7.005 3.1a1 1 0 1 1 1.99 0l-.388 6.35a.61.61 0 0 1-1.214 0L7.005 3.1ZM7 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0Z"></path></svg><span>Exclamation</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"></path></svg><span>Expand</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1h-5zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5z"></path><path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5L9.5 0zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5z"></path></svg><span>File earmark</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm7.5-6.923c-.67.204-1.335.82-1.887 1.855A7.97 7.97 0 0 0 5.145 4H7.5V1.077zM4.09 4a9.267 9.267 0 0 1 .64-1.539 6.7 6.7 0 0 1 .597-.933A7.025 7.025 0 0 0 2.255 4H4.09zm-.582 3.5c.03-.877.138-1.718.312-2.5H1.674a6.958 6.958 0 0 0-.656 2.5h2.49zM4.847 5a12.5 12.5 0 0 0-.338 2.5H7.5V5H4.847zM8.5 5v2.5h2.99a12.495 12.495 0 0 0-.337-2.5H8.5zM4.51 8.5a12.5 12.5 0 0 0 .337 2.5H7.5V8.5H4.51zm3.99 0V11h2.653c.187-.765.306-1.608.338-2.5H8.5zM5.145 12c.138.386.295.744.468 1.068.552 1.035 1.218 1.65 1.887 1.855V12H5.145zm.182 2.472a6.696 6.696 0 0 1-.597-.933A9.268 9.268 0 0 1 4.09 12H2.255a7.024 7.024 0 0 0 3.072 2.472zM3.82 11a13.652 13.652 0 0 1-.312-2.5h-2.49c.062.89.291 1.733.656 2.5H3.82zm6.853 3.472A7.024 7.024 0 0 0 13.745 12H11.91a9.27 9.27 0 0 1-.64 1.539 6.688 6.688 0 0 1-.597.933zM8.5 12v2.923c.67-.204 1.335-.82 1.887-1.855.173-.324.33-.682.468-1.068H8.5zm3.68-1h2.146c.365-.767.594-1.61.656-2.5h-2.49a13.65 13.65 0 0 1-.312 2.5zm2.802-3.5a6.959 6.959 0 0 0-.656-2.5H12.18c.174.782.282 1.623.312 2.5h2.49zM11.27 2.461c.247.464.462.98.64 1.539h1.835a7.024 7.024 0 0 0-3.072-2.472c.218.284.418.598.597.933zM10.855 4a7.966 7.966 0 0 0-.468-1.068C9.835 1.897 9.17 1.282 8.5 1.077V4h2.355z"></path></svg><span>Globe</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zM2.5 2a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zM1 10.5A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3z"></path></svg><span>Grid</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20" class=""><circle cx="5" cy="3" r="1.5"></circle><circle cx="11" cy="3" r="1.5"></circle><circle cx="5" cy="8" r="1.5"></circle><circle cx="11" cy="8" r="1.5"></circle><circle cx="5" cy="13" r="1.5"></circle><circle cx="11" cy="13" r="1.5"></circle></svg><span>Grip</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M6.956 1.745C7.021.81 7.908.087 8.864.325l.261.066c.463.116.874.456 1.012.965.22.816.533 2.511.062 4.51a9.84 9.84 0 0 1 .443-.051c.713-.065 1.669-.072 2.516.21.518.173.994.681 1.2 1.273.184.532.16 1.162-.234 1.733.058.119.103.242.138.363.077.27.113.567.113.856 0 .289-.036.586-.113.856-.039.135-.09.273-.16.404.169.387.107.819-.003 1.148a3.163 3.163 0 0 1-.488.901c.054.152.076.312.076.465 0 .305-.089.625-.253.912C13.1 15.522 12.437 16 11.5 16H8c-.605 0-1.07-.081-1.466-.218a4.82 4.82 0 0 1-.97-.484l-.048-.03c-.504-.307-.999-.609-2.068-.722C2.682 14.464 2 13.846 2 13V9c0-.85.685-1.432 1.357-1.615.849-.232 1.574-.787 2.132-1.41.56-.627.914-1.28 1.039-1.639.199-.575.356-1.539.428-2.59z"></path></svg><span>Hand on</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M8.864.046C7.908-.193 7.02.53 6.956 1.466c-.072 1.051-.23 2.016-.428 2.59-.125.36-.479 1.013-1.04 1.639-.557.623-1.282 1.178-2.131 1.41C2.685 7.288 2 7.87 2 8.72v4.001c0 .845.682 1.464 1.448 1.545 1.07.114 1.564.415 2.068.723l.048.03c.272.165.578.348.97.484.397.136.861.217 1.466.217h3.5c.937 0 1.599-.477 1.934-1.064a1.86 1.86 0 0 0 .254-.912c0-.152-.023-.312-.077-.464.201-.263.38-.578.488-.901.11-.33.172-.762.004-1.149.069-.13.12-.269.159-.403.077-.27.113-.568.113-.857 0-.288-.036-.585-.113-.856a2.144 2.144 0 0 0-.138-.362 1.9 1.9 0 0 0 .234-1.734c-.206-.592-.682-1.1-1.2-1.272-.847-.282-1.803-.276-2.516-.211a9.84 9.84 0 0 0-.443.05 9.365 9.365 0 0 0-.062-4.509A1.38 1.38 0 0 0 9.125.111L8.864.046zM11.5 14.721H8c-.51 0-.863-.069-1.14-.164-.281-.097-.506-.228-.776-.393l-.04-.024c-.555-.339-1.198-.731-2.49-.868-.333-.036-.554-.29-.554-.55V8.72c0-.254.226-.543.62-.65 1.095-.3 1.977-.996 2.614-1.708.635-.71 1.064-1.475 1.238-1.978.243-.7.407-1.768.482-2.85.025-.362.36-.594.667-.518l.262.066c.16.04.258.143.288.255a8.34 8.34 0 0 1-.145 4.725.5.5 0 0 0 .595.644l.003-.001.014-.003.058-.014a8.908 8.908 0 0 1 1.036-.157c.663-.06 1.457-.054 2.11.164.175.058.45.3.57.65.107.308.087.67-.266 1.022l-.353.353.353.354c.043.043.105.141.154.315.048.167.075.37.075.581 0 .212-.027.414-.075.582-.05.174-.111.272-.154.315l-.353.353.353.354c.047.047.109.177.005.488a2.224 2.224 0 0 1-.505.805l-.353.353.353.354c.006.005.041.05.041.17a.866.866 0 0 1-.121.416c-.165.288-.503.56-1.066.56z"></path></svg><span>Hand off</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 16 16" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M1.5 8a6.5 6.5 0 1 0 1.9-4.6"></path><path stroke-linecap="round" stroke-linejoin="round" d="M1.5 1.5V4H4"></path><path stroke-linecap="round" stroke-linejoin="round" d="M8 4.5V8l2.5 1.5"></path></svg><span>History</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146zM2.5 14V7.707l5.5-5.5 5.5 5.5V14H10v-4a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5v4H2.5z"></path></svg><span>House</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"></path></svg><span>Info fill</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"></path><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0"></path></svg><span>Info line</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"></path></svg><span>List</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20" class=""><path d="M5 3a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0z"></path><path d="M3.5 6.5A.5.5 0 0 1 4 7v1a4 4 0 0 0 8 0V7a.5.5 0 0 1 1 0v1a5 5 0 0 1-4.5 4.975V15h3a.5.5 0 0 1 0 1h-7a.5.5 0 0 1 0-1h3v-2.025A5 5 0 0 1 3 8V7a.5.5 0 0 1 .5-.5"></path></svg><span>Mic</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><ellipse cx="3.4" cy="12.2" rx="2.6" ry="2" transform="rotate(-20 3.4 12.2)"></ellipse><rect x="5" y="1.5" width="1" height="10.6"></rect><path d="M6 1.5C6.4 4 9.1 4.6 10.1 6.8C10.8 8.3 10.5 9.6 9.8 10.6C10.1 9.2 9.8 8.1 8.7 7.2C7.9 6.5 6.8 6.1 6 5.6Z"></path><path d="M13.3 8.3v5.7M11.4 12.1l1.9 1.9 1.9-1.9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Note</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M8 5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3m4 3a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M5.5 7a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m.5 6a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"></path><path d="M16 8c0 3.15-1.866 2.585-3.567 2.07C11.42 9.763 10.465 9.473 10 10c-.603.683-.475 1.819-.351 2.92C9.826 14.495 9.996 16 8 16a8 8 0 1 1 8-8m-8 7c.611 0 .654-.171.655-.176.078-.146.124-.464.07-1.119-.014-.168-.037-.37-.061-.591-.052-.464-.112-1.005-.118-1.462-.01-.707.083-1.61.704-2.314.369-.417.845-.578 1.272-.618.404-.038.812.026 1.16.104.343.077.702.186 1.025.284l.028.008c.346.105.658.199.953.266.653.148.904.083.991.024C14.717 9.38 15 9.161 15 8a7 7 0 1 0-7 7"></path></svg><span>Palette</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"></path></svg><span>Person base</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"></path><path d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2zm12 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1v-1c0-1-1-4-6-4s-6 3-6 4v1a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12z"></path></svg><span>Person square</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"></path><path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"></path></svg><span>Person circle</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H1s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C9.516 10.68 8.289 10 6 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z"></path><path d="M12.146 5.146a.5.5 0 0 1 .708 0L14 6.293l1.146-1.147a.5.5 0 0 1 .708.708L14.707 7l1.147 1.146a.5.5 0 0 1-.708.708L14 7.707l-1.146 1.147a.5.5 0 0 1-.708-.708L13.293 7l-1.147-1.146a.5.5 0 0 1 0-.708z"></path></svg><span>Person cross</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H1s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C9.516 10.68 8.289 10 6 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z"></path><path fill-rule="evenodd" d="M15.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L12.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0z"></path></svg><span>Person check</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"></path><path d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2h-12zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1h12z"></path></svg><span>Picture</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M12 13c0 1.105-1.12 2-2.5 2S7 14.105 7 13s1.12-2 2.5-2 2.5.895 2.5 2z"></path><path fill-rule="evenodd" d="M12 3v10h-1V3h1z"></path><path d="M11 2.82a1 1 0 0 1 .804-.98l3-.6A1 1 0 0 1 16 2.22V4l-5 1V2.82z"></path><path fill-rule="evenodd" d="M0 11.5a.5.5 0 0 1 .5-.5H4a.5.5 0 0 1 0 1H.5a.5.5 0 0 1-.5-.5zm0-4A.5.5 0 0 1 .5 7H8a.5.5 0 0 1 0 1H.5a.5.5 0 0 1-.5-.5zm0-4A.5.5 0 0 1 .5 3H8a.5.5 0 0 1 0 1H.5a.5.5 0 0 1-.5-.5z"></path></svg><span>Playlist</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2Z"></path></svg><span>Plus</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><circle cx="2.5" cy="3" r="1.5"></circle><circle cx="2.5" cy="8" r="1.5"></circle><circle cx="2.5" cy="13" r="1.5"></circle><rect x="5.5" y="1.8" width="9.5" height="2.4" rx="1.2"></rect><rect x="5.5" y="6.8" width="6.5" height="2.4" rx="1.2"></rect><rect x="5.5" y="11.8" width="4" height="2.4" rx="1.2"></rect></svg><span>Poll</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path fill-rule="evenodd" d="M3.5 1.5h9a3 3 0 0 1 3 3v4a3 3 0 0 1 -3 3H7.2l-3.1 3.05a.55.55 0 0 1-.95-.4V11.5H3.5a3 3 0 0 1 -3-3V4.5a3 3 0 0 1 3-3zM4.6 4.1h6.8a0.6 0.6 0 0 1 0 1.2h-6.8a0.6 0.6 0 0 1 0 -1.2zM4.6 6.7h3.8a0.6 0.6 0 0 1 0 1.2h-3.8a0.6 0.6 0 0 1 0 -1.2z"></path></svg><span>Quip fill</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 16 16" width="20" height="20"><path d="M3.7 1.1h8.6a2.6 2.6 0 0 1 2.6 2.6v4.6a2.6 2.6 0 0 1 -2.6 2.6H7.1l-2.9 2.9a.4.4 0 0 1-.7-.28V10.9H3.7a2.6 2.6 0 0 1 -2.6-2.6V3.7a2.6 2.6 0 0 1 2.6-2.6z"></path><path d="M4.4 4.6h7.2M4.4 7.2h4.4"></path></svg><span>Quip line</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M11 5.466V4H5a4 4 0 0 0-3.584 5.777.5.5 0 1 1-.896.446A5 5 0 0 1 5 3h6V1.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384l-2.36 1.966a.25.25 0 0 1-.41-.192m3.81.086a.5.5 0 0 1 .67.225A5 5 0 0 1 11 13H5v1.466a.25.25 0 0 1-.41.192l-2.36-1.966a.25.25 0 0 1 0-.384l2.36-1.966a.25.25 0 0 1 .41.192V12h6a4 4 0 0 0 3.585-5.777.5.5 0 0 1 .225-.67Z"></path></svg><span>Repeat all</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M11 4v1.466a.25.25 0 0 0 .41.192l2.36-1.966a.25.25 0 0 0 0-.384l-2.36-1.966a.25.25 0 0 0-.41.192V3H5a5 5 0 0 0-4.48 7.223.5.5 0 0 0 .896-.446A4 4 0 0 1 5 4zm4.48 1.777a.5.5 0 0 0-.896.446A4 4 0 0 1 11 12H5.001v-1.466a.25.25 0 0 0-.41-.192l-2.36 1.966a.25.25 0 0 0 0 .384l2.36 1.966a.25.25 0 0 0 .41-.192V13h6a5 5 0 0 0 4.48-7.223Z"></path><path d="M9 5.5a.5.5 0 0 0-.854-.354l-1.75 1.75a.5.5 0 1 0 .708.708L8 6.707V10.5a.5.5 0 0 0 1 0z"></path></svg><span>Repeat one</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M11.534 7h3.932a.25.25 0 0 1 .192.41l-1.966 2.36a.25.25 0 0 1-.384 0l-1.966-2.36a.25.25 0 0 1 .192-.41zm-11 2h3.932a.25.25 0 0 0 .192-.41L2.692 6.23a.25.25 0 0 0-.384 0L.342 8.59A.25.25 0 0 0 .534 9zM8 3c-1.552 0-2.94.707-3.857 1.818a.5.5 0 1 1-.771-.636A6.002 6.002 0 0 1 13.917 7H12.9A5.002 5.002 0 0 0 8 3zM3.1 9a5.002 5.002 0 0 0 8.757 2.182.5.5 0 1 1 .771.636A6.002 6.002 0 0 1 2.083 9H3.1z"></path></svg><span>Repost</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path fill-rule="evenodd" d="M1 11.5a.5.5 0 0 0 .5.5h11.793l-3.147 3.146a.5.5 0 0 0 .708.708l4-4a.5.5 0 0 0 0-.708l-4-4a.5.5 0 0 0-.708.708L13.293 11H1.5a.5.5 0 0 0-.5.5zm14-7a.5.5 0 0 1-.5.5H2.707l3.147 3.146a.5.5 0 1 1-.708.708l-4-4a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 4H14.5a.5.5 0 0 1 .5.5z"></path></svg><span>Resize</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"></path></svg><span>Search</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M13.5 1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.5 2.5 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5m-8.5 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m11 5.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3"></path></svg><span>Share</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path fill-rule="evenodd" d="M0 3.5A.5.5 0 0 1 .5 3H1c2.202 0 3.827 1.24 4.874 2.418.49.552.865 1.102 1.126 1.532.26-.43.636-.98 1.126-1.532C9.173 4.24 10.798 3 13 3v1c-1.798 0-3.173 1.01-4.126 2.082A9.6 9.6 0 0 0 7.556 8a9.6 9.6 0 0 0 1.317 1.918C9.828 10.99 11.204 12 13 12v1c-2.202 0-3.827-1.24-4.874-2.418A10.6 10.6 0 0 1 7 9.05c-.26.43-.636.98-1.126 1.532C4.827 11.76 3.202 13 1 13H.5a.5.5 0 0 1 0-1H1c1.798 0 3.173-1.01 4.126-2.082A9.6 9.6 0 0 0 6.444 8a9.6 9.6 0 0 0-1.317-1.918C4.172 5.01 2.796 4 1 4H.5a.5.5 0 0 1-.5-.5"></path><path d="M13 5.466V1.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384l-2.36 1.966a.25.25 0 0 1-.41-.192m0 9v-3.932a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384l-2.36 1.966a.25.25 0 0 1-.41-.192"></path></svg><span>Shuffle</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path fill-rule="evenodd" d="M8 3a5 5 0 1 1-4.546 2.914.5.5 0 0 0-.908-.417A6 6 0 1 0 8 2v1z"></path><path d="M8 4.466V.534a.25.25 0 0 0-.41-.192L5.23 2.308a.25.25 0 0 0 0 .384l2.36 1.966A.25.25 0 0 0 8 4.466z"></path></svg><span>Skip back</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"></path><path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"></path></svg><span>Skip forward</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path><path d="M4.285 9.567a.5.5 0 0 1 .683.183A3.498 3.498 0 0 0 8 11.5a3.498 3.498 0 0 0 3.032-1.75.5.5 0 1 1 .866.5A4.498 4.498 0 0 1 8 12.5a4.498 4.498 0 0 1-3.898-2.25.5.5 0 0 1 .183-.683zM7 6.5C7 7.328 6.552 8 6 8s-1-.672-1-1.5S5.448 5 6 5s1 .672 1 1.5zm4 0c0 .828-.448 1.5-1 1.5s-1-.672-1-1.5S9.448 5 10 5s1 .672 1 1.5z"></path></svg><span>Smile</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M11.536 14.01A8.47 8.47 0 0 0 14.026 8a8.47 8.47 0 0 0-2.49-6.01l-.708.707A7.48 7.48 0 0 1 13.025 8c0 2.071-.84 3.946-2.197 5.303z"></path><path d="M10.121 12.596A6.48 6.48 0 0 0 12.025 8a6.48 6.48 0 0 0-1.904-4.596l-.707.707A5.48 5.48 0 0 1 11.025 8a5.48 5.48 0 0 1-1.61 3.89z"></path><path d="M10.025 8a4.5 4.5 0 0 1-1.318 3.182L8 10.475A3.5 3.5 0 0 0 9.025 8c0-.966-.392-1.841-1.025-2.475l.707-.707A4.5 4.5 0 0 1 10.025 8M7 4a.5.5 0 0 0-.812-.39L3.825 5.5H1.5A.5.5 0 0 0 1 6v4a.5.5 0 0 0 .5.5h2.325l2.363 1.89A.5.5 0 0 0 7 12zM4.312 6.39 6 5.04v5.92L4.312 9.61A.5.5 0 0 0 4 9.5H2v-3h2a.5.5 0 0 0 .312-.11"></path></svg><span>Sound on</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06M6 5.04 4.312 6.39A.5.5 0 0 1 4 6.5H2v3h2a.5.5 0 0 1 .312.11L6 10.96zm7.854.606a.5.5 0 0 1 0 .708L12.207 8l1.647 1.646a.5.5 0 0 1-.708.708L11.5 8.707l-1.646 1.647a.5.5 0 0 1-.708-.708L10.793 8 9.146 6.354a.5.5 0 1 1 .708-.708L11.5 7.293l1.646-1.647a.5.5 0 0 1 .708 0"></path></svg><span>Sound off</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20" height="20"><rect x="2" y="6" width="20" height="12" rx="2"></rect></svg><span>Theater</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M5 3a5 5 0 0 0 0 10h6a5 5 0 0 0 0-10H5zm6 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"></path></svg><span>Toggle on</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M11 4a4 4 0 0 1 0 8H8a4.992 4.992 0 0 0 2-4 4.992 4.992 0 0 0-2-4h3zm-6 8a4 4 0 1 1 0-8 4 4 0 0 1 0 8zM0 8a5 5 0 0 0 5 5h6a5 5 0 0 0 0-10H5a5 5 0 0 0-5 5z"></path></svg><span>Toggle off</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"></path><path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"></path></svg><span>Trash</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M0 5a2 2 0 0 1 2-2h7.5a2 2 0 0 1 1.983 1.738l3.11-1.382A1 1 0 0 1 16 4.269v7.462a1 1 0 0 1-1.406.913l-3.111-1.382A2 2 0 0 1 9.5 13H2a2 2 0 0 1-2-2V5zm11.5 5.175 3.5 1.556V4.269l-3.5 1.556v4.35zM2 4a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H2z"></path></svg><span>Video</span></div>
+<div class="icon"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="20" height="20"><path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"></path></svg><span>Warning</span></div>
+</div></section>
+</div>
+</body>
+</html>
