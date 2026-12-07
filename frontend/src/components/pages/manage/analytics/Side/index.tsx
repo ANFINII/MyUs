@@ -7,6 +7,7 @@ import { useAnalytics } from 'components/hooks/useAnalytics'
 import { useRouter } from 'components/hooks/useRouter'
 import Button from 'components/parts/Button'
 import IconCollapse from 'components/parts/Icon/Collapse'
+import IconExpand from 'components/parts/Icon/Expand'
 import SelectBox from 'components/parts/Input/SelectBox'
 import Tabs from 'components/parts/Tabs'
 import AnalyticsRange from '../Range'
@@ -77,7 +78,7 @@ export default function AnalyticsSide(props: Props): React.JSX.Element {
       <div className={style.side_line} />
       <Button
         name={t(isAllClosed ? 'manage.analytics.openAll' : 'manage.analytics.closeAll')}
-        icon={<IconCollapse size="16" />}
+        icon={isAllClosed ? <IconExpand size="16" /> : <IconCollapse size="16" />}
         className={style.side_button}
         onClick={onToggleAll}
       />

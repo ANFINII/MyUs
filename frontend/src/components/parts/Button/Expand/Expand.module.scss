@@ -17,21 +17,21 @@
   }
 
   &.l {
-    width: 35px;
-    height: 35px;
+    width: 32px;
+    height: 32px;
   }
 
   &:hover {
     color: rgb(100, 100, 100);
-    background: rgb(245, 245, 245);
+    background: rgb(240, 240, 240);
   }
 
   &.dark {
-    color: rgb(255, 255, 255);
+    color: rgb(220, 220, 220);
 
     &:hover {
       color: rgb(255, 255, 255);
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.15);
     }
   }
 }
