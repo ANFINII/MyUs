@@ -67,6 +67,7 @@ export default function DataTable<T>(props: Props<T>): React.JSX.Element {
 
   const selectableDatas = canSelect ? datas.filter(canSelect) : datas
   const isAllSelected = selectableDatas.length > 0 && selectedKeys?.size === selectableDatas.length
+  const isPartSelected = !isAllSelected && (selectedKeys?.size ?? 0) > 0
 
   const handleSelectAll = () => {
     if (!onSelection) return
@@ -95,7 +96,14 @@ export default function DataTable<T>(props: Props<T>): React.JSX.Element {
           <tr>
             {selectable && (
               <th className={cx(style.th, style.checkbox)}>
-                <input type="checkbox" checked={isAllSelected} onChange={handleSelectAll} />
+                <input
+                  type="checkbox"
+                  checked={isAllSelected}
+                  ref={(el) => {
+                    if (el) el.indeterminate = isPartSelected
+                  }}
+                  onChange={handleSelectAll}
+                />
               </th>
             )}
             {columns.map((column) => (
@@ -126,7 +134,7 @@ export default function DataTable<T>(props: Props<T>): React.JSX.Element {
           {sortedDatas.map((row) => {
             const key = rowKey(row)
             return (
-              <tr key={key} className={style.tr}>
+              <tr key={key} className={cx(style.tr, selectedKeys?.has(key) && style.selected)}>
                 {selectable && (
                   <td className={cx(style.td, style.checkbox)}>
                     <input type="checkbox" checked={selectedKeys?.has(key) ?? false} disabled={canSelect ? !canSelect(row) : false} onChange={() => handleSelectRow(key)} />

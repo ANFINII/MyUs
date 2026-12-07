@@ -6,6 +6,7 @@ import { ChannelOut } from 'api/schema/channel'
 import { BulkDeleteIn, SuccessOut } from 'api/schema/common'
 import { MediaOut } from 'api/schema/media/common'
 import { EncodeStatus, FetchError } from 'utils/constants/enum'
+import cx from 'utils/functions/cx'
 import { toDate } from 'utils/functions/datetime'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
@@ -132,7 +133,7 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
       sortValue: (m) => m.viewCount,
       className: style.normal,
       cellClass: style.number,
-      cell: (m) => m.viewCount,
+      cell: (m) => <span className={cx(m.viewCount === 0 && style.zero)}>{m.viewCount}</span>,
     },
     like: {
       key: 'likeCount',
@@ -142,7 +143,7 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
       sortValue: (m) => m.likeCount,
       className: style.normal,
       cellClass: style.number,
-      cell: (m) => m.likeCount,
+      cell: (m) => <span className={cx(m.likeCount === 0 && style.zero)}>{m.likeCount}</span>,
     },
     detail: {
       key: 'detail',
