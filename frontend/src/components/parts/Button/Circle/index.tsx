@@ -1,6 +1,7 @@
-import { ButtonBackground } from 'types/internal/common'
 import cx from 'utils/functions/cx'
 import style from './Circle.module.scss'
+
+type ButtonBackground = 'white' | 'gray' | 'dark' | 'image'
 
 interface Props {
   title: string

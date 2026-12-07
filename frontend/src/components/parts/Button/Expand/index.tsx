@@ -1,10 +1,10 @@
-import { ButtonBackground } from 'types/internal/common'
 import cx from 'utils/functions/cx'
 import IconCollapse from 'components/parts/Icon/Collapse'
 import IconExpand from 'components/parts/Icon/Expand'
 import style from './Expand.module.scss'
 
 type Size = 's' | 'l'
+type ButtonBackground = 'white' | 'gray' | 'dark' | 'image'
 
 const ICON_SIZE: Record<Size, string> = { s: '12', l: '18' }
 

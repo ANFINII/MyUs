@@ -1,11 +1,11 @@
 import { MouseEvent } from 'react'
-import { ButtonBackground } from 'types/internal/common'
 import cx from 'utils/functions/cx'
 import IconCross from 'components/parts/Icon/Cross'
 import style from './Close.module.scss'
 
 type Size = 'xs' | 's' | 'm' | 'xl'
 type Weight = 'thin' | 'regular'
+type ButtonBackground = 'white' | 'gray' | 'dark' | 'image'
 
 const ICON_SIZE: Record<Size, string> = { xs: '10', s: '12', m: '14', xl: '28' }
 
