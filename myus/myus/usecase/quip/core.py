@@ -5,7 +5,7 @@ from ninja import UploadedFile
 from myus.domain.subscribe.interface import FilterOption as SubscribeFilterOption, PageOption as SubscribePageOption, SortOption as SubscribeSortOption, SubscribeInterface
 from myus.domain.follow.interface import FilterOption as FollowFilterOption, FollowInterface, PageOption as FollowPageOption, SortOption as FollowSortOption
 from myus.domain.quip.data import QuipData, QuipNoteData
-from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption
+from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption, SortType
 from myus.domain.quip.repost.data import QuipRepostData
 from myus.domain.quip.repost.interface import FilterOption as RepostFilterOption, PageOption as RepostPageOption, QuipRepostInterface, SortOption as RepostSortOption
 from myus.domain.quip.validation import validate_image_count, validate_note, validate_note_count, validate_text
@@ -153,6 +153,22 @@ def list_quip(user_id: int | None, author_ulid: str, channel_ulid: str, parent_u
     is_parent = True if parent_id == 0 else None
     is_asc = parent_id != 0
     ids_ret = repo.get_ids(FilterOption(author_id=author_id, channel_ids=[channel_id] if channel_id else [], parent_id=parent_id, is_parent=is_parent), SortOption(is_asc=is_asc), PageOption(limit=limit, offset=offset))
+    if ids_ret.is_err:
+        return Result.err(ids_ret.err_value)
+
+    ids = ids_ret.ok_value
+    objs_ret = get_quips_data(ids, user_id)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(objs)
+
+
+@Result.shield_exception()
+def list_trend(user_id: int | None, limit: int, offset: int) -> Result[list[QuipDTO], FatalError]:
+    repo = injector.get(QuipInterface)
+    ids_ret = repo.get_ids(FilterOption(is_parent=True), SortOption(sort_type=SortType.TRENDING), PageOption(limit=limit, offset=offset))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 

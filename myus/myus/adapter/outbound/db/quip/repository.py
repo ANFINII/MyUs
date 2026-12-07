@@ -1,19 +1,25 @@
+from datetime import timedelta
 from django.db import transaction
 from django.db.models import Count, F, IntegerField, OuterRef, Prefetch, Q, Subquery, Value
 from django.db.models.functions import Coalesce
 from django.db.models.query import QuerySet
+from django.utils import timezone
 from myus.db.models.interaction import Quip, QuipImage, QuipNote
 from myus.domain.quip.data import QuipData, QuipImageData, QuipNoteData
-from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption
+from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption, SortType
 from myus.domain.quip.validation import validate
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.like import LikeObjectType
 from ._convert import convert_data, marshal_data, marshal_image_data, marshal_note_data
-from ..common import get_save_new_ids, like_count_expression, page_queryset, repost_count_expression, sort_ids
+from ..common import get_save_new_ids, like_count_expression, like_recent_expression, page_queryset, reply_recent_expression, repost_count_expression, repost_recent_expression, sort_ids
 
 
 QUIP_IMAGE_FIELDS = ["sequence"]
 QUIP_NOTE_FIELDS = ["text", "sequence"]
+TRENDING_DAYS = 7
+TRENDING_LIKE_WEIGHT = 10
+TRENDING_REPLY_WEIGHT = 5
+TRENDING_REPOST_WEIGHT = 8
 QUIP_FIELDS = ["author_id", "channel_id", "parent_id", "text", "edited_at", "deleted_at", "updated_at"]
 
 
@@ -48,9 +54,15 @@ class QuipRepository(QuipInterface):
         if filter.is_parent is not None:
             q_list.append(Q(parent__isnull=filter.is_parent))
 
-        field_name = sort.sort_type.name.lower()
-        order_by_key = field_name if sort.is_asc else f"-{field_name}"
-        qs = Quip.objects.filter(deleted_at__isnull=True, *q_list).order_by(order_by_key)
+        qs = Quip.objects.filter(deleted_at__isnull=True, *q_list)
+        if sort.sort_type == SortType.TRENDING:
+            since = timezone.now() - timedelta(days=TRENDING_DAYS)
+            score = like_recent_expression(LikeObjectType.QUIP, since) * TRENDING_LIKE_WEIGHT + reply_recent_expression(since) * TRENDING_REPLY_WEIGHT + repost_recent_expression(since) * TRENDING_REPOST_WEIGHT
+            qs = qs.annotate(trend_score=score).filter(trend_score__gt=0).order_by("-trend_score", "-created_at")
+        else:
+            field_name = sort.sort_type.name.lower()
+            order_by_key = field_name if sort.is_asc else f"-{field_name}"
+            qs = qs.order_by(order_by_key)
         qs = page_queryset(qs, page)
 
         return Result.ok(list(qs.values_list("id", flat=True)))

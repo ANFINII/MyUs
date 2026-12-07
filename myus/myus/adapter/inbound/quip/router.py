@@ -1,7 +1,7 @@
 from typing import assert_never
 from ninja import File, Form, Query, Router
 from django.http import HttpRequest
-from myus.usecase.quip.core import create_quip, create_quip_note, delete_quip, delete_quip_note, get_quip, list_quip, list_timeline, repost_quip, update_quip, update_quip_note
+from myus.usecase.quip.core import create_quip, create_quip_note, delete_quip, delete_quip_note, get_quip, list_quip, list_timeline, list_trend, repost_quip, update_quip, update_quip_note
 from myus.usecase.quip.dto import QuipCreateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
@@ -63,6 +63,23 @@ class QuipAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         objs_ret = list_timeline(user_id, input.limit, input.offset)
+        if objs_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        objs = objs_ret.ok_value
+        return 200, convert_quips(objs)
+
+    @staticmethod
+    @router.get("/trend", response={200: list[QuipOut], 500: ErrorOut})
+    def list_trend(request: HttpRequest, input: Query[QuipTimelineIn]):
+        log.info("request", input=input)
+
+        user_id_ret = auth_check(request)
+        if user_id_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        user_id = user_id_ret.ok_value
+        objs_ret = list_trend(user_id, input.limit, input.offset)
         if objs_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 

@@ -1,9 +1,10 @@
+from datetime import datetime
 from typing import Protocol
 from django.db import transaction
 from django.db.models import Count, IntegerField, Model, OuterRef, Subquery, Value
 from django.db.models.functions import Coalesce
 from django.db.models.query import QuerySet
-from myus.db.models.interaction import Like, QuipRepost
+from myus.db.models.interaction import Like, Quip, QuipRepost
 from myus.utils.enum.like import LikeObjectType
 
 
@@ -48,3 +49,18 @@ def like_count_expression(object_type: LikeObjectType) -> Coalesce:
 def repost_count_expression() -> Coalesce:
     reposts = QuipRepost.objects.filter(quip_id=OuterRef("pk")).order_by().values("quip_id").annotate(count=Count("id")).values("count")
     return Coalesce(Subquery(reposts, output_field=IntegerField()), Value(0))
+
+
+def like_recent_expression(object_type: LikeObjectType, since: datetime) -> Coalesce:
+    likes = Like.objects.filter(object_type=object_type, object_id=OuterRef("pk"), created_at__gte=since).order_by().values("object_type").annotate(count=Count("id")).values("count")
+    return Coalesce(Subquery(likes, output_field=IntegerField()), Value(0))
+
+
+def repost_recent_expression(since: datetime) -> Coalesce:
+    reposts = QuipRepost.objects.filter(quip_id=OuterRef("pk"), created_at__gte=since).order_by().values("quip_id").annotate(count=Count("id")).values("count")
+    return Coalesce(Subquery(reposts, output_field=IntegerField()), Value(0))
+
+
+def reply_recent_expression(since: datetime) -> Coalesce:
+    replies = Quip.objects.filter(parent_id=OuterRef("pk"), deleted_at__isnull=True, created_at__gte=since).order_by().values("parent_id").annotate(count=Count("id")).values("count")
+    return Coalesce(Subquery(replies, output_field=IntegerField()), Value(0))

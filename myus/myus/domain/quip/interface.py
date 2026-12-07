@@ -7,6 +7,7 @@ from .data import QuipData
 
 class SortType(Enum):
     CREATED_AT = auto()
+    TRENDING = auto()
 
 
 @dataclass(frozen=True, slots=True)
