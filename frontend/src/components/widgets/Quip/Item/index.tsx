@@ -4,7 +4,7 @@ import { errorMessage } from 'lib/error'
 import { postLikeQuip } from 'api/internal/media/interaction/like'
 import { deleteQuip, deleteQuipNote, postQuipRepost } from 'api/internal/quip'
 import { QuipNoteOut, QuipOut } from 'api/schema/quip'
-import { FetchError } from 'utils/constants/enum'
+import { FetchError, UserpageTab } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { mediaLinkItems, removeMediaLinks } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -151,7 +151,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
       )}
       <div className={style.row}>
         <div className={style.side}>
-          <AvatarLink src={author.avatar} ulid={author.ulid} title={author.nickname} />
+          <AvatarLink src={author.avatar} ulid={author.ulid} title={author.nickname} tab={UserpageTab.Quip} />
           {notes.length > 0 && <div className={style.line} />}
         </div>
         <VStack gap="2" className={cx(style.body, notes.length > 0 && style.has_next)}>
@@ -183,7 +183,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
       {notes.map((note, index) => (
         <div key={note.ulid} className={style.row}>
           <div className={style.side}>
-            <AvatarLink size="s" src={author.avatar} ulid={author.ulid} title={author.nickname} />
+            <AvatarLink size="s" src={author.avatar} ulid={author.ulid} title={author.nickname} tab={UserpageTab.Quip} />
             {index < notes.length - 1 && <div className={style.line} />}
           </div>
           <VStack gap="1" className={cx(style.body, index < notes.length - 1 && style.has_next)}>
