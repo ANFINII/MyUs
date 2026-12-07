@@ -52,6 +52,10 @@
       background: rgb(245, 245, 245);
     }
 
+    &:active {
+      background: rgb(235, 235, 235);
+    }
+
     &.selected {
       box-shadow: inset 3px 0 0 rgb(40, 130, 255);
       background: rgb(235, 243, 255);

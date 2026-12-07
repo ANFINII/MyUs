@@ -25,6 +25,10 @@
       color: rgb(0, 100, 255);
       background: rgb(245, 245, 245);
     }
+
+    &:active {
+      background: rgb(235, 235, 235);
+    }
   }
 
   .nav_area {
@@ -47,6 +51,10 @@
 
       &:hover {
         background: rgb(245, 245, 245);
+      }
+
+      &:active {
+        background: rgb(235, 235, 235);
       }
 
       .nav_text {
@@ -123,6 +131,10 @@
       &:hover {
         color: rgb(0, 100, 255);
         background: rgb(245, 245, 245);
+      }
+
+      &:active {
+        background: rgb(235, 235, 235);
       }
     }
 

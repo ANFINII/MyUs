@@ -8,6 +8,10 @@
     background: rgb(245, 245, 245);
   }
 
+  &:active {
+    background: rgb(235, 235, 235);
+  }
+
   .content {
     flex: 1;
     min-width: 0;

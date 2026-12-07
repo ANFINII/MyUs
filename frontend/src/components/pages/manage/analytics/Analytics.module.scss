@@ -93,6 +93,10 @@
       background: rgb(245, 245, 245);
     }
 
+    &:active {
+      background: rgb(235, 235, 235);
+    }
+
     &.toc_on {
       font-weight: bold;
       color: rgb(30, 120, 200);

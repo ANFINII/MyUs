@@ -62,6 +62,10 @@
       background: rgb(245, 245, 245);
     }
 
+    &:active {
+      background: rgb(235, 235, 235);
+    }
+
     &.current {
       background: rgb(235, 243, 255);
     }
