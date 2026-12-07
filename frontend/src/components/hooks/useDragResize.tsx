@@ -15,8 +15,9 @@ export function useDragResize(): OutProps {
     e.preventDefault()
     cleanupRef.current?.()
     const cursorStyle = document.createElement('style')
-    cursorStyle.textContent = '* { cursor: col-resize !important; scrollbar-width: none !important; } *::-webkit-scrollbar { display: none !important; }'
+    cursorStyle.textContent = '* { cursor: col-resize !important; scrollbar-width: none !important; } *::-webkit-scrollbar, .scrollbar_thumb { display: none !important; }'
     document.head.appendChild(cursorStyle)
+    document.querySelectorAll('.scrollbar_thumb').forEach((thumb) => thumb.remove())
     document.body.style.userSelect = 'none'
 
     const handleMouseMove = (moveEvent: globalThis.MouseEvent): void => onMove(moveEvent.clientX)
