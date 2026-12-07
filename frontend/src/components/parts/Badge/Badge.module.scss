@@ -1,0 +1,21 @@
+.badge {
+  display: inline-block;
+  padding: 1px 10px;
+  font-size: 11px;
+  border-radius: 10px;
+
+  &.success {
+    color: rgb(40, 140, 80);
+    background: rgb(230, 245, 235);
+  }
+
+  &.warning {
+    color: rgb(185, 115, 25);
+    background: rgb(255, 245, 225);
+  }
+
+  &.error {
+    color: rgb(180, 40, 55);
+    background: rgb(255, 235, 240);
+  }
+}
