@@ -49,26 +49,6 @@
     }
   }
 
-  &.black {
-    color: rgb(255, 255, 255);
-    border: 1px solid rgb(0, 0, 0);
-    background: rgb(0, 0, 0);
-
-    &:hover {
-      background: rgb(60, 60, 60);
-    }
-
-    &:active {
-      background: rgb(80, 80, 80);
-    }
-
-    &:disabled {
-      border: 1px solid rgb(130, 130, 130);
-      background: rgb(130, 130, 130);
-      cursor: initial;
-    }
-  }
-
   &.blue {
     color: rgb(255, 255, 255);
     border: 1px solid rgb(40, 130, 255);
