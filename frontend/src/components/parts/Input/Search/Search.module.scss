@@ -52,7 +52,6 @@
   border: 0;
   outline: 0;
   background: none;
-  transition: width 0.1s linear;
 }
 
 .icon {
@@ -78,7 +77,6 @@
 @media screen and (max-width: 1376px) {
   .input {
     width: 500px;
-    transition: width 0.1s linear;
   }
 }
 
@@ -86,7 +84,6 @@
 @media screen and (max-width: 1024px) {
   .input {
     width: 330px;
-    transition: width 0.1s linear;
   }
 }
 
@@ -94,7 +91,6 @@
 @media screen and (max-width: 768px) {
   .input {
     width: 230px;
-    transition: width 0.01s linear;
   }
 }
 
