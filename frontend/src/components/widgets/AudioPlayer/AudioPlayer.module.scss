@@ -6,7 +6,7 @@
   text-shadow: 1px 1px 0 rgb(0, 0, 0);
   color: rgb(255, 255, 255);
   border: 1px solid var(--player-color);
-  border-radius: 5px;
+  border-radius: 6px;
   background: var(--player-color);
   z-index: 40;
 
@@ -237,7 +237,7 @@
       bottom: 100%;
       left: 0;
       height: 6.25em;
-      border-radius: 5px;
+      border-radius: 6px;
       box-shadow: -1px -1px 1px rgba(0, 0, 0, 0.15), 1px -1px 1px rgba(0, 0, 0, 0.15);
       background: var(--player-color);
       opacity: 0;
