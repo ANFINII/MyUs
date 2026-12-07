@@ -14,13 +14,15 @@ export function useDragResize(): OutProps {
   const handleDrag = useCallback((e: MouseEvent, onMove: (clientX: number) => void): void => {
     e.preventDefault()
     cleanupRef.current?.()
-    document.body.style.cursor = 'col-resize'
+    const cursorStyle = document.createElement('style')
+    cursorStyle.textContent = '* { cursor: col-resize !important; }'
+    document.head.appendChild(cursorStyle)
     document.body.style.userSelect = 'none'
 
     const handleMouseMove = (moveEvent: globalThis.MouseEvent): void => onMove(moveEvent.clientX)
 
     const handleMouseUp = (): void => {
-      document.body.style.cursor = ''
+      cursorStyle.remove()
       document.body.style.userSelect = ''
       document.removeEventListener('mousemove', handleMouseMove)
       document.removeEventListener('mouseup', handleMouseUp)
