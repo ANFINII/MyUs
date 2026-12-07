@@ -14,7 +14,7 @@
     white-space: nowrap;
     color: rgb(150, 150, 150);
     border-bottom: 2px solid transparent;
-    transition: all 20ms 0s ease;
+    transition: color 0.1s, border-bottom-color 0.1s;
     cursor: pointer;
 
     &:hover {

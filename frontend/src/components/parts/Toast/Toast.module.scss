@@ -10,7 +10,7 @@
   visibility: hidden;
   opacity: 0;
   transform: translateY(20px);
-  transition: all 0.2s 0s linear;
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
   z-index: 100;
   pointer-events: none;
 
@@ -18,7 +18,7 @@
     visibility: visible;
     opacity: 1;
     transform: none;
-    transition: all 0.3s 0s linear;
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
     pointer-events: auto;
   }
 
