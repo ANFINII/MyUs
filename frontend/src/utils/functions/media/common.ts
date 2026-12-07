@@ -49,7 +49,7 @@ export const commentTypeNameEnum = (typeName: string): CommentType => {
   }
 }
 
-const MEDIA_LINK_MAX = 3
+export const MEDIA_LINK_MAX = 3
 const MEDIA_LINK_PATTERN = new RegExp(`/media/(${Object.values(mediaPathMap).join('|')})/([^/]+)$`)
 
 export interface MediaLinkItem {

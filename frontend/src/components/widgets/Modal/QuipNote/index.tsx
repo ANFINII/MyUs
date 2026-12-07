@@ -1,4 +1,4 @@
-import { ChangeEvent, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { postQuipNote, putQuipNote } from 'api/internal/quip'
@@ -8,11 +8,10 @@ import { QUIP_TEXT_MAX } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
-import Textarea from 'components/parts/Input/Textarea'
 import Modal from 'components/parts/Modal'
 import VStack from 'components/parts/Stack/Vertical'
+import QuipEditor from 'components/widgets/Quip/Editor'
 import style from './QuipNote.module.scss'
-import quipStyle from '../../Quip/Quip.module.scss'
 
 interface Props {
   open: boolean
@@ -33,8 +32,6 @@ export default function QuipNoteModal(props: Props): React.JSX.Element {
   const isEmpty = !text.trim()
   const isOver = text.length > QUIP_TEXT_MAX
   const isSame = !!note && text.trim() === note.text
-
-  const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setText(e.target.value)
 
   const handleSubmit = async () => {
     if (loading || isEmpty || isOver || isSame) return
@@ -57,7 +54,7 @@ export default function QuipNoteModal(props: Props): React.JSX.Element {
       ]}
     >
       <VStack gap="2">
-        <Textarea key={String(open)} label={t('quip.content')} name="content" placeholder={t('quip.note.placeholder')} value={text} className={quipStyle.content} onChange={handleText} />
+        <QuipEditor key={String(open)} label={t('quip.content')} placeholder={t('quip.note.placeholder')} value={text} onChange={setText} />
         <span className={cx(style.count, isOver && style.over)}>
           {text.length} / {QUIP_TEXT_MAX}
         </span>
