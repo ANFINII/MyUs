@@ -38,7 +38,7 @@
     border: none;
     background: none;
     opacity: 0;
-    transition: opacity 0.15s;
+    transition: opacity 0.2s;
     cursor: pointer;
 
     [data-icon='hash'] {
@@ -95,7 +95,7 @@
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 6px;
     background: rgba(255, 255, 255, 0.08);
-    transition: background 0.2s;
+    transition: background 0.1s;
     cursor: pointer;
 
     &:hover {
