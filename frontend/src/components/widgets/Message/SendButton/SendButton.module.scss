@@ -33,20 +33,20 @@
   }
 
   &.purple {
-    border: 1px solid rgb(120, 85, 230);
-    background: rgb(120, 85, 230);
+    border: 1px solid rgb(145, 30, 255);
+    background: rgb(145, 30, 255);
 
     &:hover {
-      background: rgb(110, 75, 215);
+      background: rgb(135, 30, 235);
     }
 
     &:active {
-      background: rgb(100, 65, 200);
+      background: rgb(115, 30, 215);
     }
 
     &:disabled {
-      border: 1px solid rgb(195, 180, 245);
-      background: rgb(195, 180, 245);
+      border: 1px solid rgb(200, 150, 255);
+      background: rgb(200, 150, 255);
     }
   }
 }

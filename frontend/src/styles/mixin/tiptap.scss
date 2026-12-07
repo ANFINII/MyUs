@@ -73,19 +73,10 @@
     color: rgb(20, 100, 165);
     border-radius: 4px;
     background: rgba(30, 155, 210, 0.1);
-    transition: background 0.1s;
-
-    &:hover {
-      background: rgba(30, 155, 210, 0.2);
-    }
 
     &[data-self] {
       color: rgb(115, 80, 0);
       background: rgb(255, 240, 190);
-
-      &:hover {
-        background: rgb(255, 230, 150);
-      }
     }
   }
 }
