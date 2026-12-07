@@ -57,7 +57,7 @@
     font-size: 12px;
     white-space: nowrap;
     color: rgb(80, 80, 80);
-    border-radius: 999px;
+    border-radius: calc(infinity * 1px);
     background: rgb(240, 240, 240);
 
     &.paid {

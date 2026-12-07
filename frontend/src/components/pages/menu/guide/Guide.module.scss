@@ -41,7 +41,7 @@
       font-size: 12px;
       font-weight: bold;
       color: rgb(40, 60, 130);
-      border-radius: 999px;
+      border-radius: calc(infinity * 1px);
       background: rgb(255, 255, 255);
     }
   }
@@ -156,7 +156,7 @@
     font-size: 12px;
     color: rgb(40, 60, 130);
     border: 1px solid rgb(40, 60, 130);
-    border-radius: 999px;
+    border-radius: calc(infinity * 1px);
     background: rgb(255, 255, 255);
     cursor: pointer;
   }
@@ -169,7 +169,7 @@
     white-space: nowrap;
     color: rgb(40, 60, 130);
     border: 1px solid rgb(40, 60, 130);
-    border-radius: 999px;
+    border-radius: calc(infinity * 1px);
 
     &:hover {
       color: rgb(255, 255, 255);
@@ -325,7 +325,7 @@
     font-size: 12px;
     color: rgb(110, 115, 140);
     border: 1px solid rgb(230, 235, 245);
-    border-radius: 999px;
+    border-radius: calc(infinity * 1px);
     background: rgb(255, 255, 255);
     cursor: pointer;
 

@@ -6,7 +6,7 @@
 .scrollbar_thumb {
   position: fixed;
   border: 3px solid transparent;
-  border-radius: 999px;
+  border-radius: calc(infinity * 1px);
   background: rgb(160, 160, 160);
   z-index: 100;
   background-clip: padding-box;
