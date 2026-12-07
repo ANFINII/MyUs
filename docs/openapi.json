@@ -11313,6 +11313,16 @@
           },
           {
             "in": "query",
+            "name": "hashtag",
+            "schema": {
+              "default": "",
+              "title": "Hashtag",
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "in": "query",
             "name": "limit",
             "schema": {
               "default": 20,
@@ -19614,6 +19624,11 @@
           "parent": {
             "default": "",
             "title": "Parent",
+            "type": "string"
+          },
+          "hashtag": {
+            "default": "",
+            "title": "Hashtag",
             "type": "string"
           },
           "limit": {

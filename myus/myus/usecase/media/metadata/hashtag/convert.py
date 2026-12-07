@@ -21,7 +21,7 @@ from ...collection.series.convert import MediaDataType
 
 
 @Result.shield_exception()
-def save_hashtag_data(media: MediaDataType, objs: list[HashtagData]) -> Result[list[HashtagData], FatalError]:
+def save_new_hashtags_data(objs: list[HashtagData]) -> Result[list[HashtagData], FatalError]:
     repo = injector.get(HashtagInterface)
     names = [o.name for o in objs if o.id == 0]
     name_map: dict[str, HashtagData] = {}
@@ -49,8 +49,16 @@ def save_hashtag_data(media: MediaDataType, objs: list[HashtagData]) -> Result[l
 
     created = created_ret.ok_value
     name_map |= {h.name: h for h in created}
-    hashtags = [o if o.id != 0 else name_map[o.name] for o in objs]
+    return Result.ok([o if o.id != 0 else name_map[o.name] for o in objs])
 
+
+@Result.shield_exception()
+def save_hashtag_data(media: MediaDataType, objs: list[HashtagData]) -> Result[list[HashtagData], FatalError]:
+    hashtags_ret = save_new_hashtags_data(objs)
+    if hashtags_ret.is_err:
+        return Result.err(hashtags_ret.err_value)
+
+    hashtags = hashtags_ret.ok_value
     save_ret = save_media_data(replace(media, hashtags=hashtags))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
