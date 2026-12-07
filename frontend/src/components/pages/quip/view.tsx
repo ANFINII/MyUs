@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { getChannels } from 'api/internal/channel'
-import { getQuips, getQuipTimeline } from 'api/internal/quip'
+import { getQuipsByTab } from 'api/internal/quip'
 import { ChannelOut } from 'api/schema/channel'
 import { QuipOut } from 'api/schema/quip'
 import { FetchError, QuipTab } from 'utils/constants/enum'
@@ -38,7 +38,8 @@ export default function Quips(props: Props): React.JSX.Element {
   const [quips, setQuips] = useState<QuipOut[]>(data)
 
   const tabItems = [
-    { key: QuipTab.Follow, label: t('quip.tab.follow') },
+    ...(user.isActive ? [{ key: QuipTab.Follow, label: t('quip.tab.follow') }] : []),
+    { key: QuipTab.Trend, label: t('quip.tab.trend') },
     { key: QuipTab.New, label: t('quip.tab.new') },
   ]
 
@@ -62,7 +63,7 @@ export default function Quips(props: Props): React.JSX.Element {
   const handleMore = async () => {
     handleLoading(true)
     const params = { limit: QUIP_PAGE_SIZE, offset: quips.length }
-    const ret = tab === QuipTab.Follow ? await getQuipTimeline(params) : await getQuips(params)
+    const ret = await getQuipsByTab(tab, params)
     handleLoading(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Get), true)
     const items = ret.value.filter((item) => !quips.some((q) => q.ulid === item.ulid))
@@ -73,7 +74,7 @@ export default function Quips(props: Props): React.JSX.Element {
   return (
     <Main title="Quip" size="m">
       <div className={style.quip}>
-        {user.isActive && <Tabs items={tabItems} selected={tab} className={style.tabs} onSelect={handleTab} />}
+        <Tabs items={tabItems} selected={tab} className={style.tabs} onSelect={handleTab} />
         {quips.length === 0 && <p className={style.empty}>{t('quip.empty')}</p>}
         {quips.map((quip) => (
           <QuipItem key={quip.ulid} quip={quip} onDelete={handleDelete} />

@@ -34,7 +34,8 @@ export const pageParams = (query: ParsedUrlQuery): { search?: string; limit: num
 
 export const quipTab = (query: ParsedUrlQuery, isActive: boolean): QuipTab => {
   const tab = Object.values(QuipTab).find((value) => value === query.tab)
-  return isActive ? (tab ?? QuipTab.Follow) : QuipTab.New
+  if (isActive) return tab ?? QuipTab.Follow
+  return tab === QuipTab.New ? QuipTab.New : QuipTab.Trend
 }
 
 export const mediaParams = (query: ParsedUrlQuery): { search?: string; sort: MediaSort; limit: number; offset: number; page: number } => {
