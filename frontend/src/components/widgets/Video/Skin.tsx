@@ -41,6 +41,7 @@ import { clearResumeTime, getResumeTime, saveResumeTime, sceneThumbnails } from 
 import { useUser } from 'components/hooks/useUser'
 import { useVideoPip } from 'components/hooks/useVideoPip'
 import { useWatch } from 'components/hooks/useWatch'
+import ButtonClose from 'components/parts/Button/Close'
 import IconFullscreen from 'components/parts/Icon/Fullscreen'
 import IconSkip from 'components/parts/Icon/Skip'
 import IconTheater from 'components/parts/Icon/Theater'
@@ -201,9 +202,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
           <button type="button" className={style.resume_play} onClick={handleResume}>
             {t('video.resumePlay')}
           </button>
-          <button type="button" className={style.resume_close} aria-label={t('action.close')} onClick={handleResumeClose}>
-            ×
-          </button>
+          <ButtonClose title={t('action.close')} size="s" background="dark" onClick={handleResumeClose} />
         </div>
       )}
 

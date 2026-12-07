@@ -1,5 +1,6 @@
 import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import ButtonClose from 'components/parts/Button/Close'
 import Select from 'components/parts/Select'
 import ColorMenu, { COLORS } from '../ColorMenu'
 import style from '../Popup.module.scss'
@@ -42,9 +43,7 @@ export default function UnderlineInput(props: Props): React.JSX.Element {
       <button type="button" className={style.submit} onClick={handleSubmit}>
         {t('textEditor.apply')}
       </button>
-      <button type="button" className={style.cancel} onClick={onCancel}>
-        ✕
-      </button>
+      <ButtonClose title={t('action.close')} className={style.cancel} onClick={onCancel} />
     </div>
   )
 }
