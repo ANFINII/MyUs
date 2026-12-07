@@ -153,7 +153,7 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
       cell: (m) =>
         (m.encodeStatus === undefined || m.encodeStatus === EncodeStatus.Upgrading || m.encodeStatus === EncodeStatus.Done) && (
           <Link href={`/media/${path}/${m.ulid}`} className={style.detail_link}>
-            <IconArrow size="18" type="square" />
+            <IconArrow size="20" type="square" />
           </Link>
         ),
     },

@@ -34,8 +34,8 @@
   text-align: center;
 
   .detail_link {
-    display: inline-flex;
-    vertical-align: middle;
+    display: flex;
+    justify-content: center;
     color: rgb(50, 110, 200);
 
     &:hover {
