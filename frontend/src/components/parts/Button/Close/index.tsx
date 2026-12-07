@@ -7,6 +7,8 @@ type Size = 's' | 'm' | 'l' | 'xl'
 type Weight = 'thin' | 'regular'
 type Background = 'white' | 'gray' | 'dark' | 'image'
 
+const ICON_SIZE: Record<Size, string> = { s: '10', m: '12', l: '16', xl: '24' }
+
 interface Props {
   title?: string
   size?: Size
@@ -21,7 +23,7 @@ export default function ButtonClose(props: Props): React.JSX.Element {
 
   return (
     <button type="button" aria-label={title} title={title} className={cx(style.close, style[size], style[weight], style[background], className)} onClick={onClick}>
-      <IconCross size="100%" />
+      <IconCross size={ICON_SIZE[size]} />
     </button>
   )
 }
