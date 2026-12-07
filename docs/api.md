@@ -331,6 +331,7 @@ BE の router と FE の `api/internal` の関数の対応。
 |---|---|---|---|
 | `create` | POST | `/api/quip` | `postQuip`（quip.ts） |
 | `list_timeline` | GET | `/api/quip/timeline` | `getQuipTimeline`（quip.ts） |
+| `list_trend` | GET | `/api/quip/trend` | `getQuipTrend`（quip.ts） |
 | `list` | GET | `/api/quip` | `getQuips`（quip.ts） |
 | `get` | GET | `/api/quip/{quip_ulid}` | `getQuip`（quip.ts） |
 | `update` | PUT | `/api/quip/{quip_ulid}` | `putQuip`（quip.ts） |
