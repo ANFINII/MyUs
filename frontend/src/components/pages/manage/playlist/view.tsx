@@ -119,7 +119,7 @@ export default function Playlists(props: Props): React.JSX.Element {
       cellClass: style.detail,
       cell: (p) => (
         <Link href={`/userpage/playlist/${p.ulid}`} className={style.detail_link}>
-          <IconChevront width="14" height="14" type="right" />
+          <IconChevront width="12" height="12" type="right" />
         </Link>
       ),
     },

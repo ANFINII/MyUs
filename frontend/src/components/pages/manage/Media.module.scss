@@ -37,12 +37,12 @@
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     vertical-align: middle;
     color: rgb(50, 110, 200);
     border: 1px solid rgb(220, 225, 235);
-    border-radius: 7px;
+    border-radius: 6px;
     transition: background 0.1s, border-color 0.1s, color 0.1s;
 
     &:hover {
