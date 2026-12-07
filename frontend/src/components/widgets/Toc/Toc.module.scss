@@ -40,7 +40,7 @@
     height: 100%;
     border-radius: 2px;
     background: linear-gradient(to right, rgb(10, 115, 120), rgb(255, 0, 130));
-    transition: width 0.3s ease;
+    transition: width 0.2s;
   }
 
   .scroll {
@@ -96,7 +96,7 @@
       border: 2px solid rgb(206, 210, 224);
       border-radius: calc(infinity * 1px);
       background: rgb(255, 255, 255);
-      transition: all 0.2s;
+      transition: border-color 0.1s, background 0.1s;
       z-index: 1;
     }
 
