@@ -3,11 +3,11 @@ import cx from 'utils/functions/cx'
 import IconCross from 'components/parts/Icon/Cross'
 import style from './Close.module.scss'
 
-type Size = 'xs' | 's' | 'm' | 'xl'
+type Size = 's' | 'm' | 'l' | 'xl'
 type Weight = 'thin' | 'regular'
 type Background = 'white' | 'gray' | 'dark' | 'image'
 
-const ICON_SIZE: Record<Size, string> = { xs: '10', s: '12', m: '14', xl: '28' }
+const ICON_SIZE: Record<Size, string> = { s: '10', m: '12', l: '14', xl: '24' }
 
 interface Props {
   title?: string

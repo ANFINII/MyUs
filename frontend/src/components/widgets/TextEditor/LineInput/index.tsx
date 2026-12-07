@@ -1,6 +1,7 @@
 import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import Button from 'components/parts/Button'
+import ButtonClose from 'components/parts/Button/Close'
 import Select from 'components/parts/Select'
 import ColorMenu, { COLORS } from '../ColorMenu'
 import style from '../Popup.module.scss'
@@ -63,9 +64,7 @@ export default function LineInput(props: Props): React.JSX.Element {
       {isLine && (
         <Button name={t('action.remove')} color="white" size="s" onClick={onRemove} />
       )}
-      <button type="button" className={style.cancel} onClick={onCancel}>
-        ✕
-      </button>
+      <ButtonClose title={t('action.close')} size="l" className={style.cancel} onClick={onCancel} />
     </div>
   )
 }

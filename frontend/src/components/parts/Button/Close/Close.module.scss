@@ -13,20 +13,24 @@
   cursor: pointer;
 
   svg path {
-    stroke-width: 1.56px;
+    stroke-width: 1.5px;
   }
 
-  &.xs {
+  &.thin svg path {
+    stroke-width: 1.2px;
+  }
+
+  &.s {
     width: 20px;
     height: 20px;
   }
 
-  &.s {
+  &.m {
     width: 24px;
     height: 24px;
   }
 
-  &.m {
+  &.l {
     width: 32px;
     height: 32px;
   }
@@ -34,10 +38,6 @@
   &.xl {
     width: 40px;
     height: 40px;
-  }
-
-  &.thin svg path {
-    stroke-width: 1.2px;
   }
 
   @include button.icon_colors;
