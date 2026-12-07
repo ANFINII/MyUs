@@ -65,10 +65,8 @@
   }
 
   .th {
-    font-size: 11px;
-    font-weight: 600;
+    font-weight: 500;
     text-align: left;
-    color: rgb(140, 145, 155);
     border-bottom: 1px solid rgb(220, 225, 235);
 
     .sort_button {
@@ -84,12 +82,12 @@
       cursor: pointer;
 
       &:hover {
-        color: rgb(10, 110, 250);
+        color: rgb(50, 110, 200);
       }
 
       .sort_mark {
         font-size: 11px;
-        color: rgb(10, 110, 250);
+        color: rgb(130, 130, 130);
       }
     }
   }
