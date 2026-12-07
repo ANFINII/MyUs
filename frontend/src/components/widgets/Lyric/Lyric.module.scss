@@ -5,7 +5,7 @@
   border-radius: 8px;
   background: rgb(20, 20, 20);
   overflow: hidden;
-  transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: max-height 0.2s;
 
   &.expand {
     max-height: 528px;
