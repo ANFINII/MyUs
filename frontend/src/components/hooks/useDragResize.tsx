@@ -15,7 +15,7 @@ export function useDragResize(): OutProps {
     e.preventDefault()
     cleanupRef.current?.()
     const cursorStyle = document.createElement('style')
-    cursorStyle.textContent = '* { cursor: none !important; }'
+    cursorStyle.textContent = '* { cursor: col-resize !important; scrollbar-width: none !important; } *::-webkit-scrollbar { display: none !important; }'
     document.head.appendChild(cursorStyle)
     document.body.style.userSelect = 'none'
 
