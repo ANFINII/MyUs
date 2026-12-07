@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { EncodeStatus } from 'utils/constants/enum'
-import cx from 'utils/functions/cx'
-import style from './EncodeStatus.module.scss'
+import Badge from 'components/parts/Badge'
 
 interface Props {
   status: EncodeStatus
@@ -14,11 +13,11 @@ export default function ManageEncodeStatus(props: Props): React.JSX.Element {
 
   return (
     <>
-      {status === EncodeStatus.Failed && <span className={cx(style.badge, style.encode_failed)}>{t('manage.encode.failed')}</span>}
-      {status === EncodeStatus.LowBitRate && <span className={cx(style.badge, style.encode_failed)}>{t('manage.encode.lowBitRate')}</span>}
-      {status === EncodeStatus.Encoding && <span className={cx(style.badge, style.encode_running)}>{t('manage.encode.encoding')}</span>}
-      {status === EncodeStatus.Upgrading && <span className={cx(style.badge, style.encode_running)}>{t('manage.encode.upgrading')}</span>}
-      {status === EncodeStatus.Done && <span className={cx(style.badge, style.encode_done)}>{t('manage.encode.done')}</span>}
+      {status === EncodeStatus.Failed && <Badge type="error">{t('manage.encode.failed')}</Badge>}
+      {status === EncodeStatus.LowBitRate && <Badge type="error">{t('manage.encode.lowBitRate')}</Badge>}
+      {status === EncodeStatus.Encoding && <Badge type="warning">{t('manage.encode.encoding')}</Badge>}
+      {status === EncodeStatus.Upgrading && <Badge type="warning">{t('manage.encode.upgrading')}</Badge>}
+      {status === EncodeStatus.Done && <Badge type="success">{t('manage.encode.done')}</Badge>}
     </>
   )
 }
