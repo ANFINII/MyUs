@@ -1,7 +1,7 @@
 @mixin image_border() {
   img {
     border: 4px solid rgb(200, 200, 200);
-    border-radius: 8px;
+    border-radius: 6px;
 
     &:hover {
       border-color: rgb(100, 220, 150);

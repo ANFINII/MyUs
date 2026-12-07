@@ -27,7 +27,7 @@
     font-family: monospace;
     white-space: pre-wrap;
     color: rgb(225, 230, 245);
-    border-radius: 8px;
+    border-radius: 6px;
     background: rgb(15, 20, 50);
 
     code {
@@ -60,7 +60,7 @@
     text-decoration: none;
     text-overflow: ellipsis;
     white-space: nowrap;
-    border-radius: 8px;
+    border-radius: 6px;
     background: rgb(235, 245, 255);
     overflow: hidden;
     vertical-align: bottom;
@@ -94,7 +94,7 @@
   div[data-type='ai-block'] {
     padding: 6px 10px 8px;
     border: 1px solid rgb(210, 195, 250);
-    border-radius: 8px;
+    border-radius: 6px;
     background: rgb(245, 240, 255);
 
     div[data-ai-head] {
