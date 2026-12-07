@@ -1,5 +1,6 @@
 import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import Button from 'components/parts/Button'
 import Select from 'components/parts/Select'
 import ColorMenu, { COLORS } from '../ColorMenu'
 import style from '../Popup.module.scss'
@@ -60,9 +61,7 @@ export default function LineInput(props: Props): React.JSX.Element {
         {t('textEditor.apply')}
       </button>
       {isLine && (
-        <button type="button" className={style.remove} onClick={onRemove}>
-          {t('action.remove')}
-        </button>
+        <Button name={t('action.remove')} color="white" size="s" onClick={onRemove} />
       )}
       <button type="button" className={style.cancel} onClick={onCancel}>
         ✕
