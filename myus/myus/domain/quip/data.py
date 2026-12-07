@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from datetime import datetime
+from myus.domain.hashtag.data import HashtagData
 
 
 @dataclass(frozen=True, slots=True)
@@ -19,6 +20,7 @@ class QuipData:
     updated_at: datetime
     images: list[QuipImageData]
     notes: list[QuipNoteData]
+    hashtags: list[HashtagData]
 
 
 @dataclass(frozen=True, slots=True)

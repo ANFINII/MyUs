@@ -4,13 +4,14 @@ from django.db.models import Count, F, IntegerField, OuterRef, Prefetch, Q, Subq
 from django.db.models.functions import Coalesce
 from django.db.models.query import QuerySet
 from django.utils import timezone
-from myus.db.models.interaction import Quip, QuipImage, QuipNote
+from myus.db.models.interaction import Quip, QuipHashtag, QuipImage, QuipNote
+from myus.domain.hashtag.data import HashtagData
 from myus.domain.quip.data import QuipData, QuipImageData, QuipNoteData
 from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption, SortType
 from myus.domain.quip.validation import validate
 from myus.utils.common.result import FatalError, Result
 from myus.utils.enum.like import LikeObjectType
-from ._convert import convert_data, marshal_data, marshal_image_data, marshal_note_data
+from ._convert import convert_data, marshal_data, marshal_hashtag_data, marshal_image_data, marshal_note_data
 from ..common import get_save_new_ids, like_count_expression, like_recent_expression, page_queryset, reply_recent_expression, repost_count_expression, repost_recent_expression, sort_ids
 
 
@@ -32,7 +33,8 @@ class QuipRepository(QuipInterface):
     def queryset(self) -> QuerySet[Quip]:
         images_prefetch = Prefetch("images", queryset=QuipImage.objects.order_by("sequence"))
         notes_prefetch = Prefetch("notes", queryset=QuipNote.objects.order_by("sequence"))
-        return Quip.objects.select_related("author", "channel", "parent").prefetch_related(images_prefetch, notes_prefetch).annotate(like_count=like_count_expression(LikeObjectType.QUIP), repost_count=repost_count_expression(), reply_count=reply_count_expression())
+        hashtags_prefetch = Prefetch("hashtags", queryset=QuipHashtag.objects.select_related("hashtag").order_by("sequence"))
+        return Quip.objects.select_related("author", "channel", "parent").prefetch_related(images_prefetch, notes_prefetch, hashtags_prefetch).annotate(like_count=like_count_expression(LikeObjectType.QUIP), repost_count=repost_count_expression(), reply_count=reply_count_expression())
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
@@ -49,6 +51,8 @@ class QuipRepository(QuipInterface):
             q_list.append(Q(author_id__in=filter.author_ids))
         elif filter.channel_ids:
             q_list.append(Q(channel_id__in=filter.channel_ids))
+        if filter.hashtag_id:
+            q_list.append(Q(hashtags__hashtag_id=filter.hashtag_id))
         if filter.parent_id:
             q_list.append(Q(parent_id=filter.parent_id))
         if filter.is_parent is not None:
@@ -92,6 +96,7 @@ class QuipRepository(QuipInterface):
             for obj, model in zip(objs, models):
                 save_images(model.id, obj.images)
                 save_notes(model.id, obj.notes)
+                save_hashtags(model.id, obj.hashtags)
 
         return Result.ok(new_ids)
 
@@ -114,3 +119,8 @@ def save_notes(quip_id: int, notes: list[QuipNoteData]) -> None:
     models = [marshal_note_data(note, quip_id, seq) for seq, note in enumerate(notes)]
     get_save_new_ids([m for m in models if m.id is not None], QUIP_NOTE_FIELDS)
     QuipNote.objects.bulk_create([m for m in models if m.id is None])
+
+
+def save_hashtags(quip_id: int, hashtags: list[HashtagData]) -> None:
+    QuipHashtag.objects.filter(quip_id=quip_id).delete()
+    QuipHashtag.objects.bulk_create([marshal_hashtag_data(h, quip_id, seq) for seq, h in enumerate(hashtags)])

@@ -1,5 +1,6 @@
 from django_ulid.models import ulid
-from myus.db.models.interaction import Quip, QuipImage, QuipNote
+from myus.db.models.interaction import Quip, QuipHashtag, QuipImage, QuipNote
+from myus.domain.hashtag.data import HashtagData
 from myus.domain.quip.data import QuipData, QuipImageData, QuipNoteData
 
 
@@ -23,6 +24,7 @@ def convert_data(obj: Quip) -> QuipData:
         updated_at=obj.updated_at,
         images=[image_data(i) for i in obj.images.all()],
         notes=[note_data(n) for n in obj.notes.all()],
+        hashtags=[hashtag_data(h) for h in obj.hashtags.all()],
     )
 
 
@@ -42,6 +44,14 @@ def note_data(obj: QuipNote) -> QuipNoteData:
         ulid=obj.ulid,
         text=obj.text,
         created_at=obj.created_at,
+    )
+
+
+def hashtag_data(obj: QuipHashtag) -> HashtagData:
+    return HashtagData(
+        id=obj.hashtag.id,
+        ulid=obj.hashtag.ulid,
+        name=obj.hashtag.name,
     )
 
 
@@ -77,5 +87,13 @@ def marshal_note_data(data: QuipNoteData, quip_id: int, sequence: int) -> QuipNo
         ulid=data.ulid if data.ulid else ulid.new(),
         quip_id=quip_id,
         text=data.text,
+        sequence=sequence,
+    )
+
+
+def marshal_hashtag_data(data: HashtagData, quip_id: int, sequence: int) -> QuipHashtag:
+    return QuipHashtag(
+        quip_id=quip_id,
+        hashtag_id=data.id,
         sequence=sequence,
     )
