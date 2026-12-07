@@ -85,7 +85,7 @@
   display: flex;
   gap: 2px;
   height: 28px;
-  border-radius: 6px;
+  border-radius: 8px;
   background: rgb(240, 240, 240);
   overflow: hidden;
 }
@@ -171,13 +171,13 @@
 
 .funnel_track {
   height: 28px;
-  border-radius: 6px;
+  border-radius: 8px;
   background: rgb(240, 240, 240);
 }
 
 .funnel_bar {
   height: 28px;
-  border-radius: 6px;
+  border-radius: 8px;
   background: rgb(55, 160, 235);
 }
 
@@ -202,13 +202,13 @@
 
   .source_track {
     height: 10px;
-    border-radius: 6px;
+    border-radius: 8px;
     background: rgb(240, 240, 240);
   }
 
   .source_bar {
     height: 10px;
-    border-radius: 6px;
+    border-radius: 8px;
     background: rgb(150, 150, 150);
 
     &.source_home {
