@@ -7,7 +7,7 @@ type Size = 's' | 'm' | 'l' | 'xl'
 type Weight = 'thin' | 'regular'
 type Background = 'white' | 'gray' | 'dark' | 'image'
 
-const ICON_SIZE: Record<Size, string> = { s: '10', m: '12', l: '16', xl: '24' }
+const ICON_SIZE: Record<Size, string> = { s: '10', m: '12', l: '14', xl: '24' }
 
 interface Props {
   title?: string
