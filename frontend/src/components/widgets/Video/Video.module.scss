@@ -197,7 +197,7 @@
   backdrop-filter: blur(10px);
   transform: translateX(-50%);
   transition: opacity 0.2s;
-  z-index: 2;
+  z-index: 10;
   pointer-events: none;
 
   &:not([data-open]),
@@ -233,7 +233,7 @@
   padding: 5px 5px 5px 15px;
   border-radius: 8px;
   background: rgba(10, 15, 25, 0.8);
-  z-index: 2;
+  z-index: 10;
   backdrop-filter: blur(10px);
 
   .resume_play {
@@ -255,7 +255,7 @@
   padding: 0 10px 5px;
   background: linear-gradient(180deg, rgba(5, 10, 20, 0), rgba(5, 10, 20, 0.8));
   transition: opacity 0.2s;
-  z-index: 1;
+  z-index: 5;
 
   &:not([data-visible]):not(:has(:focus-visible)) {
     opacity: 0;
@@ -272,7 +272,7 @@
   display: flex;
   align-items: center;
   background: rgb(0, 0, 0);
-  z-index: 5;
+  z-index: 25;
 }
 
 .time_slider {
@@ -443,7 +443,7 @@
   border-radius: 6px;
   background: rgba(10, 15, 25, 0.8);
   transition: opacity 0.2s;
-  z-index: 3;
+  z-index: 15;
   pointer-events: none;
   backdrop-filter: blur(10px);
 
@@ -477,7 +477,7 @@
   background: rgba(10, 15, 25, 0.8);
   overflow: hidden;
   transition: width 0.2s, height 0.2s, opacity 0.2s;
-  z-index: 3;
+  z-index: 15;
   backdrop-filter: blur(10px);
 
   .menu_content {
@@ -552,7 +552,7 @@
   padding: 25px;
   text-align: center;
   background: rgba(0, 0, 0, 0.85);
-  z-index: 4;
+  z-index: 20;
 
   &:not([data-open]) {
     display: none;
