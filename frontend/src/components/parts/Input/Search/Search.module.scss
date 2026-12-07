@@ -64,7 +64,7 @@
   margin: 0 -2px 0 0;
   color: rgb(255, 255, 255);
   border: none;
-  border-radius: 50%;
+  border-radius: calc(infinity * 1px);
   background: rgb(30, 75, 165);
   cursor: pointer;
   float: right;

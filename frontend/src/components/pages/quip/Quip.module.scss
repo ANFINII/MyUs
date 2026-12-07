@@ -69,7 +69,7 @@
     width: 52px;
     height: 52px;
     padding: 0;
-    border-radius: 50%;
+    border-radius: calc(infinity * 1px);
 
     .label {
       display: none;

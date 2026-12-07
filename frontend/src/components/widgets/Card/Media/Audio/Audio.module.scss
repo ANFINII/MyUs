@@ -38,7 +38,7 @@
     left: 50%;
     width: 56px;
     height: 56px;
-    border-radius: 50%;
+    border-radius: calc(infinity * 1px);
     background: rgba(0, 0, 0, 0.1);
     opacity: 0;
     transform: translate(-50%, -50%);

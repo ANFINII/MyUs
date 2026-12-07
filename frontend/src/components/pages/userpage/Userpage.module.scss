@@ -25,7 +25,7 @@
       width: 80px;
       height: 80px;
       object-fit: cover;
-      border-radius: 50%;
+      border-radius: calc(infinity * 1px);
       background: rgb(200, 200, 200);
     }
 
@@ -107,7 +107,7 @@
         width: 22px;
         height: 22px;
         object-fit: cover;
-        border-radius: 50%;
+        border-radius: calc(infinity * 1px);
         background: rgb(200, 215, 240);
       }
     }
@@ -148,7 +148,7 @@
       width: 50px;
       height: 50px;
       object-fit: cover;
-      border-radius: 50%;
+      border-radius: calc(infinity * 1px);
       background: rgb(200, 200, 200);
     }
 

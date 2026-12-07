@@ -104,7 +104,7 @@
     flex-shrink: 0;
     width: 8px;
     height: 8px;
-    border-radius: 50%;
+    border-radius: calc(infinity * 1px);
   }
 
   .toc_dot_main {
@@ -288,7 +288,7 @@
       flex-shrink: 0;
       width: 8px;
       height: 8px;
-      border-radius: 50%;
+      border-radius: calc(infinity * 1px);
     }
 
     .card_dot_reach {

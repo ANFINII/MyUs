@@ -94,7 +94,7 @@
       height: 12px;
       content: '';
       border: 2px solid rgb(206, 210, 224);
-      border-radius: 50%;
+      border-radius: calc(infinity * 1px);
       background: rgb(255, 255, 255);
       transition: all 0.2s;
       z-index: 1;

@@ -85,7 +85,7 @@
   left: 50%;
   width: 55px;
   height: 55px;
-  border-radius: 50%;
+  border-radius: calc(infinity * 1px);
   transform: translate(-50%, -50%);
 
   &::after {
@@ -138,7 +138,7 @@
   height: 40px;
   border: 3px solid rgba(255, 255, 255, 0.25);
   border-top-color: rgb(50, 150, 255);
-  border-radius: 50%;
+  border-radius: calc(infinity * 1px);
   transform: translate(-50%, -50%);
   animation: spin 0.8s linear infinite;
   pointer-events: none;
@@ -164,7 +164,7 @@
   font-size: 15px;
   font-weight: 700;
   text-shadow: 0 1px 5px rgba(0, 0, 0, 0.6);
-  border-radius: 50%;
+  border-radius: calc(infinity * 1px);
   background: rgba(0, 0, 0, 0.35);
   transform: translateY(-50%);
   transition: opacity 0.3s;
@@ -340,7 +340,7 @@
     left: var(--media-slider-fill);
     width: 12px;
     height: 12px;
-    border-radius: 50%;
+    border-radius: calc(infinity * 1px);
     background: var(--bar-color);
     transform: translate(-50%, -50%);
     transition: transform 0.15s;

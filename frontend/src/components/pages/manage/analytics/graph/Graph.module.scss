@@ -48,7 +48,7 @@
   height: 12px;
   margin-left: -6px;
   border: 2px solid rgb(255, 255, 255);
-  border-radius: 50%;
+  border-radius: calc(infinity * 1px);
   background: rgb(150, 150, 150);
 }
 

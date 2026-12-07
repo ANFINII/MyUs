@@ -59,7 +59,7 @@
       bottom: 4px;
       width: 20px;
       height: 20px;
-      border-radius: 50%;
+      border-radius: calc(infinity * 1px);
       background: rgba(0, 0, 0, 0.6);
 
       &::after {
