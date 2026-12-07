@@ -82,7 +82,7 @@ export default function UserpageSeries(props: Props): React.JSX.Element {
                   <span className={style.view}>{formatCount(item.viewCount)}</span>
                   <span className={style.detail} onClick={handleStop}>
                     <Link href={`/media/${mediaPath}/${item.ulid}`} className={style.detail_link}>
-                      <IconArrow size="16" type="external" />
+                      <IconArrow size="20" type="circle" />
                     </Link>
                   </span>
                   <time className={style.date}>{formatNumericDate(item.publishedAt)}</time>
