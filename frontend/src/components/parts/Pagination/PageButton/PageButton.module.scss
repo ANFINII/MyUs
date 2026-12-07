@@ -16,6 +16,10 @@
     background: rgb(245, 245, 245);
   }
 
+  &:active:not(.active) {
+    background: rgb(235, 235, 235);
+  }
+
   &.active {
     color: rgb(255, 255, 255);
     border-color: rgb(0, 120, 255);
