@@ -16,7 +16,7 @@
     gap: 20px;
     padding: 20px 16px;
     border: 1px solid rgb(230, 230, 230);
-    border-radius: 12px;
+    border-radius: 8px;
     background: rgb(255, 255, 255);
     z-index: 1;
 
@@ -246,7 +246,7 @@
     text-align: left;
     color: rgb(60, 60, 60);
     border: 1px solid rgb(225, 225, 225);
-    border-radius: 12px;
+    border-radius: 8px;
     background: rgb(255, 255, 255);
     cursor: pointer;
 
@@ -328,7 +328,7 @@
       font-size: 11px;
       font-weight: bold;
       color: rgb(40, 40, 40);
-      border-radius: 12px;
+      border-radius: 8px;
       background: rgb(240, 240, 240);
 
       &.chip_up {
@@ -396,7 +396,7 @@
     padding: 2px 8px;
     font-size: 12px;
     color: rgb(100, 50, 180);
-    border-radius: 12px;
+    border-radius: 8px;
     background: rgb(245, 240, 255);
   }
 
@@ -409,7 +409,7 @@
     padding: 16px;
     font-size: 14px;
     line-height: 1.6;
-    border-radius: 12px;
+    border-radius: 8px;
     background: rgb(245, 245, 245);
   }
 
@@ -426,7 +426,7 @@
     flex-direction: column;
     gap: 12px;
     padding: 16px;
-    border-radius: 12px;
+    border-radius: 8px;
     background: rgb(245, 240, 255);
   }
 
@@ -485,7 +485,7 @@
     gap: 8px;
     padding: 12px;
     border: 1px solid rgb(230, 230, 230);
-    border-radius: 12px;
+    border-radius: 8px;
   }
 
   .ai_history_head {
