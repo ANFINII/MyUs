@@ -5,7 +5,7 @@ import style from './Close.module.scss'
 
 type Size = 'xs' | 's' | 'm' | 'xl'
 type Weight = 'thin' | 'regular'
-type ButtonBackground = 'white' | 'gray' | 'dark' | 'image'
+type Background = 'white' | 'gray' | 'dark' | 'image'
 
 const ICON_SIZE: Record<Size, string> = { xs: '10', s: '12', m: '14', xl: '28' }
 
@@ -13,7 +13,7 @@ interface Props {
   title?: string
   size?: Size
   weight?: Weight
-  background?: ButtonBackground
+  background?: Background
   className?: string
   onClick: (e: MouseEvent<HTMLButtonElement>) => void
 }
