@@ -39,7 +39,7 @@
       padding: 0 16px;
       font-size: 13px;
       border-bottom: none;
-      border-radius: 16px;
+      border-radius: calc(infinity * 1px);
 
       &:hover {
         border-bottom: none;
