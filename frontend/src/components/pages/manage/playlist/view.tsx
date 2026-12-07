@@ -15,7 +15,7 @@ import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
-import IconChevront from 'components/parts/Icon/Chevront'
+import IconArrow from 'components/parts/Icon/Arrow'
 import Input from 'components/parts/Input'
 import CheckBox from 'components/parts/Input/CheckBox'
 import Toggle from 'components/parts/Input/Toggle'
@@ -119,7 +119,7 @@ export default function Playlists(props: Props): React.JSX.Element {
       cellClass: style.detail,
       cell: (p) => (
         <Link href={`/userpage/playlist/${p.ulid}`} className={style.detail_link}>
-          <IconChevront width="12" height="12" type="right" />
+          <IconArrow size="16" type="square" />
         </Link>
       ),
     },

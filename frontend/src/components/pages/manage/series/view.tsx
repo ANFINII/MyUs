@@ -16,7 +16,7 @@ import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import { Column } from 'components/parts/DataTable'
-import IconChevront from 'components/parts/Icon/Chevront'
+import IconArrow from 'components/parts/Icon/Arrow'
 import Input from 'components/parts/Input'
 import SelectBox from 'components/parts/Input/SelectBox'
 import Link from 'components/parts/Link'
@@ -121,7 +121,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
       cellClass: style.detail,
       cell: (s) => (
         <Link href={`/userpage/series/${s.ulid}`} className={style.detail_link}>
-          <IconChevront width="12" height="12" type="right" />
+          <IconArrow size="16" type="square" />
         </Link>
       ),
     },

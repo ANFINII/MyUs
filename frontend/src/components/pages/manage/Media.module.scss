@@ -35,20 +35,11 @@
 
   .detail_link {
     display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    width: 24px;
-    height: 24px;
     vertical-align: middle;
     color: rgb(50, 110, 200);
-    border: 1px solid rgb(220, 225, 235);
-    border-radius: 6px;
-    transition: background 0.1s, border-color 0.1s, color 0.1s;
 
     &:hover {
-      color: rgb(10, 110, 250);
-      border-color: rgb(10, 110, 250);
-      background: rgb(235, 245, 255);
+      color: rgb(0, 105, 255);
     }
   }
 }
