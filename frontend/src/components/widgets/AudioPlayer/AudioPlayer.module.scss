@@ -37,7 +37,13 @@
 
     &:hover {
       &::before {
-        background: rgba(255, 255, 255, 0.15);
+        background: rgba(0, 105, 255, 0.6);
+      }
+    }
+
+    &:active {
+      &::before {
+        background: rgba(0, 105, 255, 0.8);
       }
     }
   }
@@ -358,7 +364,8 @@
     .playpause,
     .skip,
     .volume_button {
-      &:hover {
+      &:hover,
+      &:active {
         &::before {
           background: rgba(0, 0, 0, 0.1);
         }
