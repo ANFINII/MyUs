@@ -121,7 +121,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
       cellClass: style.detail,
       cell: (s) => (
         <Link href={`/userpage/series/${s.ulid}`} className={style.detail_link}>
-          <IconArrow size="16" type="square" />
+          <IconArrow size="20" type="square" />
         </Link>
       ),
     },
