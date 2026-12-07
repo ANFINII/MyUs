@@ -1,0 +1,44 @@
+@mixin icon_colors {
+  &.white {
+    color: rgb(150, 150, 150);
+
+    &:hover {
+      color: rgb(100, 100, 100);
+      background: rgb(240, 240, 240);
+    }
+  }
+
+  &.gray {
+    color: rgb(120, 120, 120);
+
+    &:hover {
+      color: rgb(70, 70, 70);
+      background: rgb(225, 225, 225);
+    }
+  }
+
+  &.dark {
+    color: rgb(255, 255, 255);
+
+    &:hover {
+      background: rgba(0, 105, 255, 0.6);
+    }
+
+    &:active {
+      background: rgba(0, 105, 255, 0.8);
+    }
+  }
+
+  &.image {
+    color: rgb(255, 255, 255);
+    background: rgba(0, 0, 0, 0.6);
+
+    &:hover {
+      background: rgba(0, 105, 255, 0.6);
+    }
+
+    &:active {
+      background: rgba(0, 105, 255, 0.8);
+    }
+  }
+}

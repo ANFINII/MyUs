@@ -1,4 +1,5 @@
 import { MouseEvent } from 'react'
+import { ButtonBackground } from 'types/internal/common'
 import cx from 'utils/functions/cx'
 import IconCross from 'components/parts/Icon/Cross'
 import style from './Close.module.scss'
@@ -12,16 +13,16 @@ interface Props {
   title?: string
   size?: Size
   weight?: Weight
-  isDark?: boolean
+  background?: ButtonBackground
   className?: string
   onClick: (e: MouseEvent<HTMLButtonElement>) => void
 }
 
 export default function ButtonClose(props: Props): React.JSX.Element {
-  const { title, size = 'm', weight = 'regular', isDark = false, className, onClick } = props
+  const { title, size = 'm', weight = 'regular', background = 'white', className, onClick } = props
 
   return (
-    <button type="button" aria-label={title} title={title} className={cx(style.close, style[size], style[weight], isDark && style.dark, className)} onClick={onClick}>
+    <button type="button" aria-label={title} title={title} className={cx(style.close, style[size], style[weight], style[background], className)} onClick={onClick}>
       <IconCross size={ICON_SIZE[size]} />
     </button>
   )

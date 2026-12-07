@@ -57,7 +57,7 @@ export default function Lyric(props: Props): React.JSX.Element {
       {onExpand && (
         <div className={style.header}>
           <span className={style.title}>{t('manage.form.lyric')}</span>
-          <ButtonExpand title={isExpand ? t('action.collapse') : t('action.expand')} size="l" isExpand={isExpand} isDark onClick={onExpand} />
+          <ButtonExpand title={isExpand ? t('action.collapse') : t('action.expand')} size="l" isExpand={isExpand} background="dark" onClick={onExpand} />
         </div>
       )}
       <div ref={boxRef} className={style.body} onWheel={handleUserScroll} onTouchMove={handleUserScroll}>

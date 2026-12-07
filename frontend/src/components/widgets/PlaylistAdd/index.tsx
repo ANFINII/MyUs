@@ -89,7 +89,7 @@ export default function PlaylistAdd(props: Props): React.JSX.Element {
 
   return (
     <>
-      <ButtonCircle title={t('playlist.add')} icon={<IconPlus size="1.25em" />} className={className} onClick={handleModal} />
+      <ButtonCircle title={t('playlist.add')} icon={<IconPlus size="1.25em" />} background="dark" className={className} onClick={handleModal} />
 
       <Modal open={isModal} onClose={handleModal} title={t('playlist.add')} size="s">
         {user.isActive ? (
