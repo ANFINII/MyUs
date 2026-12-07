@@ -71,7 +71,7 @@ export default function MediaEditArea(props: Props): React.JSX.Element {
               </span>
             )}
             {c.label}
-            <ButtonClose title={t('action.delete')} size="xs" onClick={c.onDelete} />
+            <ButtonClose title={t('action.delete')} size="xs" background="gray" onClick={c.onDelete} />
           </span>
         ))}
       </HStack>

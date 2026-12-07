@@ -118,7 +118,7 @@ export default function SearchTagBar(): React.JSX.Element {
                         <IconGrip size="12" />
                       </span>
                       <span className={styles.tag_name}>{tag.name}</span>
-                      <ButtonClose size="xs" className={styles.delete_button} onClick={() => handleDelete(index)} />
+                      <ButtonClose size="xs" background="gray" className={styles.delete_button} onClick={() => handleDelete(index)} />
                     </div>
                   ))
                 : visibleTags.map((tag) => (
