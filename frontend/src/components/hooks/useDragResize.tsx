@@ -15,7 +15,7 @@ export function useDragResize(): OutProps {
     e.preventDefault()
     cleanupRef.current?.()
     const cursorStyle = document.createElement('style')
-    cursorStyle.textContent = '* { cursor: col-resize !important; }'
+    cursorStyle.textContent = '* { cursor: none !important; }'
     document.head.appendChild(cursorStyle)
     document.body.style.userSelect = 'none'
 
