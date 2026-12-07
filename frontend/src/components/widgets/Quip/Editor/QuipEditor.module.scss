@@ -1,0 +1,50 @@
+@use 'components/parts/Input/mixin' as input;
+
+.box {
+  @include input.box;
+
+  .editor {
+    font-size: 14px;
+    line-height: 1.5;
+    border: 1px solid rgb(200, 200, 200);
+    border-radius: 5px;
+    background: rgb(255, 255, 255);
+
+    &:focus-within {
+      border-color: rgb(40, 130, 250);
+    }
+
+    :global(.tiptap) {
+      min-height: calc(3 * 1.5em + 14px);
+      max-height: 368px;
+      padding: 6px 12px;
+      outline: none;
+      overflow-y: auto;
+
+      p {
+        margin: 0;
+      }
+
+      :global(p.is-editor-empty:first-child::before) {
+        content: attr(data-placeholder);
+        float: left;
+        height: 0;
+        color: rgb(160, 160, 160);
+        pointer-events: none;
+      }
+    }
+  }
+
+  .link {
+    position: relative;
+    display: block;
+    max-width: 400px;
+    margin: 4px 0;
+
+    .link_close {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+    }
+  }
+}

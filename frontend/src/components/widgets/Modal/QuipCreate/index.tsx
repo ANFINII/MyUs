@@ -12,12 +12,11 @@ import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import SelectBox from 'components/parts/Input/SelectBox'
-import Textarea from 'components/parts/Input/Textarea'
 import Modal from 'components/parts/Modal'
 import VStack from 'components/parts/Stack/Vertical'
 import ImageListEditor from 'components/widgets/ImageListEditor'
+import QuipEditor from 'components/widgets/Quip/Editor'
 import style from './QuipCreate.module.scss'
-import quipStyle from '../../Quip/Quip.module.scss'
 
 interface Props {
   open: boolean
@@ -43,7 +42,6 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
   const isOver = text.length > QUIP_TEXT_MAX
 
   const handleChannel = (e: ChangeEvent<HTMLSelectElement>) => setChannelUlid(e.target.value)
-  const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setText(e.target.value)
 
   const handleSubmit = async () => {
     if (loading || isEmpty || isOver) return
@@ -69,7 +67,7 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
     >
       <VStack gap="4">
         {!parentUlid && channels.length > 0 && <SelectBox label={t('quip.channel.label')} name="channelUlid" value={channelUlid} options={channelOptions} onChange={handleChannel} />}
-        <Textarea key={String(open)} label={t('quip.content')} name="content" placeholder={parentUlid ? t('quip.reply.placeholder') : t('quip.placeholder')} value={text} className={quipStyle.content} onChange={handleText} />
+        <QuipEditor key={String(open)} label={t('quip.content')} placeholder={parentUlid ? t('quip.reply.placeholder') : t('quip.placeholder')} value={text} onChange={setText} />
         <ImageListEditor label={t('quip.image.label')} addLabel={t('quip.image.add')} hint={t('quip.image.hint', { count: QUIP_IMAGE_MAX })} items={images} max={QUIP_IMAGE_MAX} onChange={setImages} />
         <span className={cx(style.count, isOver && style.over)}>
           {text.length} / {QUIP_TEXT_MAX}
