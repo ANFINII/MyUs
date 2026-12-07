@@ -21,7 +21,7 @@ export default function ButtonClose(props: Props): React.JSX.Element {
 
   return (
     <button type="button" aria-label={title} title={title} className={cx(style.close, style[size], style[weight], style[background], className)} onClick={onClick}>
-      <IconCross />
+      <IconCross size="100%" />
     </button>
   )
 }
