@@ -38,7 +38,7 @@
       padding: 8px;
 
       &:hover {
-        border-radius: 50px;
+        border-radius: calc(infinity * 1px);
       }
     }
   }

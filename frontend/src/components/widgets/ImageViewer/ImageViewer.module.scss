@@ -53,7 +53,7 @@
           min-width: 0;
           height: 55px;
           color: rgb(255, 255, 255);
-          border-radius: 50%;
+          border-radius: calc(infinity * 1px);
           background: rgba(0, 0, 0, 0.5);
           transform: translateY(-50%);
           transition: opacity 0.3s, background 0.2s;
@@ -209,7 +209,7 @@
         width: 48px;
         height: 32px;
         border: 2px solid transparent;
-        border-radius: 3px;
+        border-radius: 4px;
         overflow: hidden;
         opacity: 0.4;
         transition: opacity 0.2s, border-color 0.2s;

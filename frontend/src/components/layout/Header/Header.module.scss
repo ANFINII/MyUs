@@ -110,7 +110,7 @@
   }
 
   .account {
-    border-radius: 50%;
+    border-radius: calc(infinity * 1px);
 
     &.active {
       outline: 1px solid rgb(255, 220, 0);

@@ -11,7 +11,7 @@
     display: flex;
     justify-content: center;
     height: 176px;
-    border-radius: 9px 9px 0 0;
+    border-radius: 11px 11px 0 0;
     background: rgb(20, 20, 20);
     overflow: hidden;
     cursor: pointer;
@@ -38,7 +38,7 @@
     left: 50%;
     width: 56px;
     height: 56px;
-    border-radius: 50%;
+    border-radius: calc(infinity * 1px);
     background: rgba(0, 0, 0, 0.1);
     opacity: 0;
     transform: translate(-50%, -50%);

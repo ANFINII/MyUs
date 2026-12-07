@@ -27,7 +27,7 @@
     font-family: monospace;
     white-space: pre-wrap;
     color: rgb(225, 230, 245);
-    border-radius: 5px;
+    border-radius: 6px;
     background: rgb(15, 20, 50);
 
     code {
@@ -42,7 +42,7 @@
     padding: 0.2em 0.4em;
     font-size: 0.85em;
     color: rgb(60, 65, 90);
-    border-radius: 3px;
+    border-radius: 4px;
     background: rgb(240, 240, 245);
   }
 
@@ -60,7 +60,7 @@
     text-decoration: none;
     text-overflow: ellipsis;
     white-space: nowrap;
-    border-radius: 5px;
+    border-radius: 6px;
     background: rgb(235, 245, 255);
     overflow: hidden;
     vertical-align: bottom;
@@ -71,7 +71,7 @@
   span[data-type='mention'] {
     padding: 0 2px;
     color: rgb(20, 100, 165);
-    border-radius: 3px;
+    border-radius: 4px;
     background: rgba(30, 155, 210, 0.1);
     transition: background 0.1s;
 
@@ -131,7 +131,7 @@
       line-height: 14px;
       color: rgb(120, 85, 230);
       border: 1px solid rgb(210, 195, 250);
-      border-radius: 10px;
+      border-radius: calc(infinity * 1px);
       background: rgb(255, 255, 255);
     }
   }
@@ -227,7 +227,7 @@
     font-size: 14px;
     line-height: 1.7;
     letter-spacing: 0;
-    border-radius: 10px;
+    border-radius: 8px;
     overflow-x: auto;
   }
 
@@ -237,7 +237,7 @@
 
   mark {
     padding: 0 2px;
-    border-radius: 3px;
+    border-radius: 4px;
   }
 
   sub {
@@ -347,7 +347,7 @@
     }
 
     &[data-rounded='l'] {
-      border-radius: 16px;
+      border-radius: 12px;
     }
   }
 

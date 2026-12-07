@@ -101,7 +101,7 @@
     height: 10px;
     margin: -5px 0 0 -5px;
     border: 2px solid rgb(255, 255, 255);
-    border-radius: 50%;
+    border-radius: calc(infinity * 1px);
     box-shadow: 0 0 0 1px rgb(55, 160, 235);
     background: rgb(55, 160, 235);
     pointer-events: none;

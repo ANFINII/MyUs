@@ -31,7 +31,7 @@
   &.pill {
     padding: 4px;
     border: 1px solid rgb(225, 225, 225);
-    border-radius: 20px;
+    border-radius: calc(infinity * 1px);
     background: rgb(255, 255, 255);
 
     a {
@@ -39,7 +39,7 @@
       padding: 0 16px;
       font-size: 13px;
       border-bottom: none;
-      border-radius: 16px;
+      border-radius: calc(infinity * 1px);
 
       &:hover {
         border-bottom: none;

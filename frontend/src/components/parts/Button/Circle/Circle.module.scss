@@ -8,7 +8,7 @@
   height: 32px;
   padding: 0;
   border: none;
-  border-radius: 50%;
+  border-radius: calc(infinity * 1px);
   background: transparent;
   transition: background-color 0.1s;
   cursor: pointer;

@@ -3,7 +3,7 @@
   margin-top: auto;
   margin-bottom: auto;
   font-size: 16px;
-  border-radius: 32px;
+  border-radius: calc(infinity * 1px);
   background: rgb(255, 255, 255);
 
   /* reset input[type="search"] */
@@ -12,7 +12,7 @@
     height: 32px;
     margin-top: auto;
     margin-bottom: auto;
-    border-radius: 32px;
+    border-radius: calc(infinity * 1px);
     box-shadow: 0 0 0 1000px rgb(255, 255, 255) inset;
   }
 
@@ -25,7 +25,7 @@
     margin-top: auto;
     margin-bottom: auto;
     font-size: 16px;
-    border-radius: 32px;
+    border-radius: calc(infinity * 1px);
   }
 
   input[type='search']::-webkit-search-decoration {
@@ -64,7 +64,7 @@
   margin: 0 -2px 0 0;
   color: rgb(255, 255, 255);
   border: none;
-  border-radius: 50%;
+  border-radius: calc(infinity * 1px);
   background: rgb(30, 75, 165);
   cursor: pointer;
   float: right;

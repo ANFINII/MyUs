@@ -64,7 +64,7 @@
       height: 14px;
       margin-top: 7px;
       appearance: none;
-      border-radius: 50%;
+      border-radius: calc(infinity * 1px);
       box-shadow: 0 0 0 3px rgba(255, 0, 130, 0.35);
       background: rgb(255, 255, 255);
     }
@@ -73,7 +73,7 @@
       width: 14px;
       height: 14px;
       border: 0;
-      border-radius: 50%;
+      border-radius: calc(infinity * 1px);
       box-shadow: 0 0 0 3px rgba(255, 0, 130, 0.35);
       background: rgb(255, 255, 255);
     }
@@ -94,7 +94,7 @@
     font-size: 12px;
     font-weight: bold;
     text-align: center;
-    border-radius: 12px;
+    border-radius: 8px;
     background: rgba(255, 255, 255, 0.1);
   }
 }

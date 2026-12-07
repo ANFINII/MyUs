@@ -11,7 +11,7 @@
   bottom: 0;
   left: 0;
   padding: 10px 0 calc(15px + env(safe-area-inset-bottom));
-  border-radius: 15px 15px 0 0;
+  border-radius: 12px 12px 0 0;
   background: rgb(255, 255, 255);
   z-index: 85;
 
@@ -39,7 +39,7 @@
       padding: 0;
       font-size: 20px;
       border: none;
-      border-radius: 50%;
+      border-radius: calc(infinity * 1px);
       background: rgb(245, 245, 245);
     }
 
