@@ -53,26 +53,6 @@
     }
   }
 
-  .remove {
-    height: 30px;
-    padding: 0 12px;
-    font-size: 12px;
-    font-weight: 600;
-    color: rgb(100, 100, 100);
-    border: 1px solid rgb(200, 200, 200);
-    border-radius: 6px;
-    background: rgb(255, 255, 255);
-    cursor: pointer;
-
-    &:hover {
-      background: rgb(248, 248, 248);
-    }
-
-    &:active {
-      background: rgb(240, 240, 240);
-    }
-  }
-
   .cancel {
     display: flex;
     justify-content: center;

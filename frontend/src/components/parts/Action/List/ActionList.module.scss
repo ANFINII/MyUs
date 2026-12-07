@@ -37,7 +37,11 @@
     cursor: pointer;
 
     &:hover {
-      background: rgb(245, 250, 255);
+      background: rgb(245, 245, 245);
+    }
+
+    &:active {
+      background: rgb(235, 235, 235);
     }
 
     .icon {

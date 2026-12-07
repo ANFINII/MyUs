@@ -94,7 +94,7 @@ export default function UserpagePlaylist(props: Props): React.JSX.Element {
                   <span className={style.view}>{formatCount(audio.viewCount)}</span>
                   <span className={style.detail} onClick={handleStop}>
                     <Link href={`/media/audio/${audio.ulid}`} className={style.detail_link}>
-                      <IconArrow size="16" type="external" />
+                      <IconArrow size="20" type="circle" />
                     </Link>
                   </span>
                   <time className={style.date}>{formatNumericDate(audio.publishedAt)}</time>

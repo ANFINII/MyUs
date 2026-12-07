@@ -15,6 +15,10 @@
     background: rgb(245, 245, 245);
   }
 
+  &:active:not(.disabled) {
+    background: rgb(235, 235, 235);
+  }
+
   &.disabled {
     color: rgb(180, 180, 180);
     cursor: default;

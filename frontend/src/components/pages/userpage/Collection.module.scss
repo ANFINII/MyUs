@@ -150,8 +150,9 @@
   cursor: pointer;
 
   &:hover {
-    background: rgb(245, 245, 245);
+    background: rgb(245, 250, 255);
   }
+
 
   &.current {
     background: rgb(235, 243, 255);
@@ -194,11 +195,12 @@
   }
 
   .detail_link {
-    display: inline-flex;
-    color: rgb(50, 110, 200);
+    display: flex;
+    justify-content: center;
+    color: rgb(130, 135, 145);
 
     &:hover {
-      color: rgb(0, 105, 255);
+      color: rgb(10, 110, 250);
     }
   }
 }
