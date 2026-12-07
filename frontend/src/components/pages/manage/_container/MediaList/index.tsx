@@ -16,7 +16,7 @@ import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
-import IconArrow from 'components/parts/Icon/Arrow'
+import IconChevront from 'components/parts/Icon/Chevront'
 import Toggle from 'components/parts/Input/Toggle'
 import Link from 'components/parts/Link'
 import SelectionBar from 'components/widgets/SelectionBar'
@@ -153,7 +153,7 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
       cell: (m) =>
         (m.encodeStatus === undefined || m.encodeStatus === EncodeStatus.Upgrading || m.encodeStatus === EncodeStatus.Done) && (
           <Link href={`/media/${path}/${m.ulid}`} className={style.detail_link}>
-            <IconArrow size="16" type="external" />
+            <IconChevront width="14" height="14" type="right" />
           </Link>
         ),
     },

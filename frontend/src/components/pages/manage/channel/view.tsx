@@ -17,7 +17,7 @@ import Main from 'components/layout/Main'
 import Avatar from 'components/parts/Avatar'
 import Button from 'components/parts/Button'
 import { Column } from 'components/parts/DataTable'
-import IconArrow from 'components/parts/Icon/Arrow'
+import IconChevront from 'components/parts/Icon/Chevront'
 import Link from 'components/parts/Link'
 import SelectionBar from 'components/widgets/SelectionBar'
 import ManageHeader from '../_container/Header'
@@ -127,7 +127,7 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
       cellClass: style.detail,
       cell: (r) => (
         <Link href={`/userpage/${r.channel.owner.ulid}?channel=${r.channel.ulid}`} className={style.detail_link}>
-          <IconArrow size="16" type="external" />
+          <IconChevront width="14" height="14" type="right" />
         </Link>
       ),
     },
