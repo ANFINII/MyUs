@@ -3,11 +3,9 @@ import cx from 'utils/functions/cx'
 import IconCross from 'components/parts/Icon/Cross'
 import style from './Close.module.scss'
 
-type Size = 'xs' | 's' | 'm' | 'xl'
+type Size = 's' | 'm' | 'l' | 'xl'
 type Weight = 'thin' | 'regular'
 type Background = 'white' | 'gray' | 'dark' | 'image'
-
-const ICON_SIZE: Record<Size, string> = { xs: '10', s: '12', m: '14', xl: '28' }
 
 interface Props {
   title?: string
@@ -23,7 +21,7 @@ export default function ButtonClose(props: Props): React.JSX.Element {
 
   return (
     <button type="button" aria-label={title} title={title} className={cx(style.close, style[size], style[weight], style[background], className)} onClick={onClick}>
-      <IconCross size={ICON_SIZE[size]} />
+      <IconCross />
     </button>
   )
 }

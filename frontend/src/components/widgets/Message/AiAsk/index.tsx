@@ -41,7 +41,7 @@ export default function AiAsk(props: Props): React.JSX.Element {
     <div className={style.ai_ask}>
       <div className={style.head}>
         <span>{t('message.ai.ask')}</span>
-        <ButtonClose title={t('action.close')} size="s" onClick={onClose} />
+        <ButtonClose title={t('action.close')} onClick={onClose} />
       </div>
       <div className={style.editor}>
         <textarea value={question} maxLength={QUESTION_LIMIT} rows={2} disabled={isAsking} className={style.input} onChange={handleQuestion} onKeyDown={handleKeyDown} />

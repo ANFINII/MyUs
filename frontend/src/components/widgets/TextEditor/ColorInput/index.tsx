@@ -25,7 +25,7 @@ export default function ColorInput(props: Props): React.JSX.Element {
       <button type="button" className={style.submit} onClick={handleSubmit}>
         {t('textEditor.apply')}
       </button>
-      <ButtonClose title={t('action.close')} className={style.cancel} onClick={onCancel} />
+      <ButtonClose title={t('action.close')} size="l" className={style.cancel} onClick={onCancel} />
     </div>
   )
 }

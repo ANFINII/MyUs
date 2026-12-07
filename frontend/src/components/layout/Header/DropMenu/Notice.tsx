@@ -162,7 +162,7 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
                     </div>
                   )}
                 </div>
-                <ButtonClose title={t('action.close')} size="s" className={style.close} onClick={handleDelete(notification)} />
+                <ButtonClose title={t('action.close')} className={style.close} onClick={handleDelete(notification)} />
               </div>
             </NavItem>
           )

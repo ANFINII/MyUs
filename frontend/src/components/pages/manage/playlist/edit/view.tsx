@@ -96,7 +96,7 @@ export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
                 <div className={style.item_title}>{audio.title}</div>
                 <div className={style.item_channel}>{audio.channel.name}</div>
               </div>
-              <ButtonClose title={t('action.delete')} className={style.remove} onClick={() => handleRemove(index)} />
+              <ButtonClose title={t('action.delete')} size="l" className={style.remove} onClick={() => handleRemove(index)} />
             </li>
           ))}
         </ul>

@@ -286,7 +286,7 @@ export default function ChatEditor(props: Props): React.JSX.Element {
             {links.map((l) => (
               <div key={l.href} className={style.link}>
                 <MessageLink href={l.href} link={l.link} />
-                <ButtonClose title={t('action.delete')} size="s" className={style.link_close} onClick={() => handleLinkRemove(l.href)} />
+                <ButtonClose title={t('action.delete')} className={style.link_close} onClick={() => handleLinkRemove(l.href)} />
               </div>
             ))}
           </div>

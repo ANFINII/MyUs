@@ -13,31 +13,39 @@
   cursor: pointer;
 
   svg path {
-    stroke-width: 1.56px;
-  }
-
-  &.xs {
-    width: 20px;
-    height: 20px;
-  }
-
-  &.s {
-    width: 24px;
-    height: 24px;
-  }
-
-  &.m {
-    width: 32px;
-    height: 32px;
-  }
-
-  &.xl {
-    width: 40px;
-    height: 40px;
+    stroke-width: 1.5px;
   }
 
   &.thin svg path {
     stroke-width: 1.2px;
+  }
+
+  &.s {
+    svg {
+      width: 10px;
+      height: 10px;
+    }
+  }
+
+  &.m {
+    svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  &.l {
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  &.xl {
+    svg {
+      width: 24px;
+      height: 24px;
+    }
   }
 
   @include button.icon_colors;

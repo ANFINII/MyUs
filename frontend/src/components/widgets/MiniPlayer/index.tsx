@@ -43,7 +43,7 @@ export default function MiniPlayer(): React.JSX.Element {
       <button type="button" className={cx(style.button, style.next)} onClick={next}>
         <IconChevront width="16" height="16" type="right" />
       </button>
-      <ButtonClose weight="thin" background="dark" className={style.close} onClick={close} />
+      <ButtonClose size="l" weight="thin" background="dark" className={style.close} onClick={close} />
     </div>
   )
 }

@@ -64,7 +64,7 @@ export default function LineInput(props: Props): React.JSX.Element {
       {isLine && (
         <Button name={t('action.remove')} color="white" size="s" onClick={onRemove} />
       )}
-      <ButtonClose title={t('action.close')} className={style.cancel} onClick={onCancel} />
+      <ButtonClose title={t('action.close')} size="l" className={style.cancel} onClick={onCancel} />
     </div>
   )
 }

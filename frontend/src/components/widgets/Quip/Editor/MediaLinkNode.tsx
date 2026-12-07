@@ -19,7 +19,7 @@ function MediaLinkView(props: NodeViewProps): React.JSX.Element {
       <span onClickCapture={handleClick}>
         <MediaLink item={item} />
       </span>
-      <ButtonClose size="s" className={style.link_close} onClick={deleteNode} />
+      <ButtonClose className={style.link_close} onClick={deleteNode} />
     </NodeViewWrapper>
   )
 }
