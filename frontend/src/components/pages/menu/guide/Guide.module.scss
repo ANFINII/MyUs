@@ -262,7 +262,7 @@
       margin-bottom: 8px;
       font-weight: 900;
       color: rgb(255, 255, 255);
-      border-radius: 50%;
+      border-radius: calc(infinity * 1px);
       background: rgb(40, 60, 130);
       counter-increment: step;
     }
@@ -424,7 +424,7 @@
   .nest_channel {
     padding: 15px;
     border: 2px solid rgb(40, 60, 130);
-    border-radius: 14px;
+    border-radius: 12px;
   }
 
   .nest_series {
@@ -437,7 +437,7 @@
   .nest_playlist {
     padding: 15px;
     border: 2px solid rgb(20, 160, 150);
-    border-radius: 14px;
+    border-radius: 12px;
 
     .nest_label b {
       color: rgb(20, 160, 150);
