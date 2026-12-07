@@ -54,13 +54,17 @@
           height: 55px;
           color: rgb(255, 255, 255);
           border-radius: calc(infinity * 1px);
-          background: rgba(0, 0, 0, 0.5);
+          background: rgba(0, 0, 0, 0.6);
           transform: translateY(-50%);
           transition: opacity 0.2s, background 0.2s;
 
           &:hover {
             color: rgb(255, 255, 255);
-            background: rgba(0, 0, 0, 0.7);
+            background: rgba(0, 105, 255, 0.6);
+          }
+
+          &:active {
+            background: rgba(0, 105, 255, 0.8);
           }
         }
 
@@ -149,7 +153,7 @@
 
       &:hover {
         color: rgba(255, 255, 255, 0.9);
-        background: rgba(255, 255, 255, 0.05);
+        background: rgba(255, 255, 255, 0.1);
       }
     }
 
