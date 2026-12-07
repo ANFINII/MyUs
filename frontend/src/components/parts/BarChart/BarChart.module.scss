@@ -74,9 +74,14 @@
     vector-effect: non-scaling-stroke;
   }
 
+  .top {
+    background: rgb(40, 120, 225);
+    border-color: rgb(40, 120, 225);
+  }
+
   .muted {
-    background: rgba(200, 205, 210, 0.5);
-    border-color: rgb(200, 205, 210);
+    background: rgb(165, 205, 245);
+    border-color: rgb(165, 205, 245);
   }
 
   .body {
