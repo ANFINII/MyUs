@@ -5,7 +5,7 @@ import style from './Expand.module.scss'
 
 type Size = 's' | 'l'
 
-const ICON_SIZE: Record<Size, string> = { s: '12', l: '18' }
+const ICON_SIZE: Record<Size, string> = { s: '12', l: '16' }
 
 interface Props {
   title: string
