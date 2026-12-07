@@ -41,8 +41,7 @@ import { clearResumeTime, getResumeTime, saveResumeTime, sceneThumbnails } from 
 import { useUser } from 'components/hooks/useUser'
 import { useVideoPip } from 'components/hooks/useVideoPip'
 import { useWatch } from 'components/hooks/useWatch'
-import IconCollapse from 'components/parts/Icon/Collapse'
-import IconExpand from 'components/parts/Icon/Expand'
+import IconFullscreen from 'components/parts/Icon/Fullscreen'
 import IconSkip from 'components/parts/Icon/Skip'
 import IconTheater from 'components/parts/Icon/Theater'
 import VideoButtonTooltip from './ButtonTooltip'
@@ -301,7 +300,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
               <VideoButtonTooltip>
                 <FullscreenButton
                   className={style.button}
-                  render={(props, state) => <button {...props}>{state.fullscreen ? <IconCollapse size="20" /> : <IconExpand size="20" />}</button>}
+                  render={(props, state) => <button {...props}><IconFullscreen size="20" type={state.fullscreen ? 'exit' : 'enter'} /></button>}
                 />
               </VideoButtonTooltip>
             </Controls.Group>
