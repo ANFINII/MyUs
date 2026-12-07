@@ -11,7 +11,7 @@
   background: rgb(255, 250, 245);
   overflow-x: hidden;
   overflow-y: auto;
-  transition: all 0.2s;
+  transition: right 0.2s;
   z-index: 80;
 
   &.active {

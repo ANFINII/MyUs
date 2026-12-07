@@ -32,7 +32,7 @@
     white-space: pre-wrap;
     scrollbar-width: none;
     overflow-y: auto;
-    transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: max-height 0.3s;
 
     &::-webkit-scrollbar {
       display: none;
