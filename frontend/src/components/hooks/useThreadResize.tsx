@@ -12,7 +12,7 @@ interface OutProps {
 
 const applyThreadWidth = (element: HTMLDivElement, width: number): void => {
   element.style.width = `${width}px`
-  element.style.flex = 'none'
+  element.style.flex = '0 1 auto'
 }
 
 export function useThreadResize(): OutProps {
