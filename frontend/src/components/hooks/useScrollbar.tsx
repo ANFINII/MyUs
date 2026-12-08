@@ -74,10 +74,7 @@ export function useScrollbar(): void {
       if (size <= view) return
       if (getComputedStyle(element).scrollbarWidth === 'none') return
       const thumb = thumbs[axis].get(element) ?? createThumb(element, axis)
-      if (!thumb.isConnected) {
-        const host = element.closest('dialog') ?? document.body
-        host.append(thumb)
-      }
+      if (!thumb.isConnected) document.body.append(thumb)
       const rect = element.getBoundingClientRect()
       const left = rect.left + element.clientLeft
       const top = rect.top + element.clientTop
