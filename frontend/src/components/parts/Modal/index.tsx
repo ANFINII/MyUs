@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import cx from 'utils/functions/cx'
 import Button from 'components/parts/Button'
 import ButtonClose from 'components/parts/Button/Close'
@@ -25,27 +25,13 @@ interface Props {
 export default function Modal(props: Props): React.JSX.Element {
   const { open, onClose, title, children, actions, size = 'm', className } = props
 
-  const ref = useRef<HTMLDialogElement>(null)
-
-  useLayoutEffect(() => {
-    const dialog = ref.current
-    if (!dialog) return
-    if (open && !dialog.open) dialog.showModal()
-    else if (!open && dialog.open) dialog.close()
-  }, [open])
-
-  const handleBack = (e: React.MouseEvent<HTMLDialogElement>) => {
-    if (e.target === ref.current) onClose()
+  const handleBack = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget) onClose()
   }
 
-  const handleCancel = (e: React.SyntheticEvent<HTMLDialogElement>) => {
-    e.preventDefault()
-    onClose()
-  }
-
-  return (
-    <dialog ref={ref} className={cx(style.modal, className)} onClick={handleBack} onCancel={handleCancel}>
-      <div className={cx(style.container, style[size])}>
+  return createPortal(
+    <div className={cx(style.modal, open && style.open, className)} onClick={handleBack}>
+      <div role="dialog" aria-label={title} className={cx(style.container, style[size])}>
         <header className={style.header}>
           <h2 className={style.title}>{title}</h2>
           <ButtonClose size="l" onClick={onClose} />
@@ -59,6 +45,7 @@ export default function Modal(props: Props): React.JSX.Element {
           </footer>
         )}
       </div>
-    </dialog>
+    </div>,
+    document.body,
   )
 }
