@@ -97,7 +97,11 @@ export default function ChatDetail(props: Props): React.JSX.Element {
     }
   }, [])
 
-  useEffect(() => scrollToBottom(), [messages, scrollToBottom])
+  const messageCountRef = useRef<number>(0)
+  useEffect(() => {
+    if (messages.length > messageCountRef.current) scrollToBottom()
+    messageCountRef.current = messages.length
+  }, [messages.length, scrollToBottom])
 
   const focusUlidRef = useRef<string>('')
   useEffect(() => {
