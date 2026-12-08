@@ -163,7 +163,9 @@ export default function QuipItem(props: Props): React.JSX.Element {
           </div>
           {bodyText && <p className={style.text}>{bodyText}</p>}
           {mediaLinks.map((item) => (
-            <MediaLink key={item.href} item={item} />
+            <div key={item.href} className={style.media}>
+              <MediaLink item={item} />
+            </div>
           ))}
           {images.length > 0 && (
             <div className={style.images} data-count={images.length}>
