@@ -25,8 +25,6 @@ import {
 import {
   AirPlayEnterIcon,
   AirPlayExitIcon,
-  FullscreenEnterIcon,
-  FullscreenExitIcon,
   PipEnterIcon,
   PipExitIcon,
   VolumeHighIcon,
@@ -44,6 +42,7 @@ import { useUser } from 'components/hooks/useUser'
 import { useVideoPip } from 'components/hooks/useVideoPip'
 import { useWatch } from 'components/hooks/useWatch'
 import ButtonClose from 'components/parts/Button/Close'
+import IconFullscreen from 'components/parts/Icon/Fullscreen'
 import IconSkip from 'components/parts/Icon/Skip'
 import IconTheater from 'components/parts/Icon/Theater'
 import VideoButtonTooltip from './ButtonTooltip'
@@ -300,7 +299,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
               <VideoButtonTooltip>
                 <FullscreenButton
                   className={style.button}
-                  render={(props, state) => <button {...props}>{state.fullscreen ? <FullscreenExitIcon /> : <FullscreenEnterIcon />}</button>}
+                  render={(props, state) => <button {...props}><IconFullscreen size="16" type={state.fullscreen ? 'exit' : 'enter'} /></button>}
                 />
               </VideoButtonTooltip>
             </Controls.Group>
