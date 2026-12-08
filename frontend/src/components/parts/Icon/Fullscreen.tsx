@@ -12,6 +12,7 @@ interface Props {
 
 export default function IconFullscreen(props: Props): React.JSX.Element {
   const { size, type, weight = 'normal', className } = props
+
   const stroke = STROKE[weight]
   const half = stroke / 2
   const box = 16 + stroke
