@@ -86,7 +86,7 @@ export default function Userpage(props: Props): React.JSX.Element {
     .filter((group) => group.items.length > 0)
 
   const tabItems = [
-    { key: UserpageTab.Info, label: t('media.userpage.info'), icon: <IconInfo size="18" type="line" /> },
+    { key: UserpageTab.Info, label: t('media.userpage.info'), icon: <IconInfo size="18" /> },
     { key: UserpageTab.Posts, label: t('media.posts'), icon: <IconGrid size="18" /> },
     { key: UserpageTab.Quip, label: t('media.userpage.quip'), icon: <IconQuip size="18" type="line" /> },
     { key: UserpageTab.Series, label: t('media.userpage.series'), icon: <IconList size="18" /> },
