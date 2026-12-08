@@ -17,7 +17,7 @@ export default function IconQuip(props: Props): React.JSX.Element {
         </svg>
       )}
       {type === 'line' && (
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 16 16" width={size} height={size} className={className}>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 16 16" width={size} height={size} className={className}>
           <path d="M3.7 1.1h8.6a2.6 2.6 0 0 1 2.6 2.6v4.6a2.6 2.6 0 0 1 -2.6 2.6H7.1l-2.9 2.9a.4.4 0 0 1-.7-.28V10.9H3.7a2.6 2.6 0 0 1 -2.6-2.6V3.7a2.6 2.6 0 0 1 2.6-2.6z" />
           <path d="M4.4 4.6h7.2M4.4 7.2h4.4" />
         </svg>
