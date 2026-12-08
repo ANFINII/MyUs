@@ -38,6 +38,7 @@ import cx from 'utils/functions/cx'
 import { formatTime } from 'utils/functions/datetime'
 import { SKIP_SECONDS, getVolume, saveVolume } from 'utils/functions/media/common'
 import { clearResumeTime, getResumeTime, saveResumeTime, sceneThumbnails } from 'utils/functions/media/video'
+import { useFullscreenLandscape } from 'components/hooks/useFullscreenLandscape'
 import { useUser } from 'components/hooks/useUser'
 import { useVideoPip } from 'components/hooks/useVideoPip'
 import { useWatch } from 'components/hooks/useWatch'
@@ -74,6 +75,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { user } = useUser()
   const { open, close } = useVideoPip()
+  useFullscreenLandscape()
   const { handleWatchPlay, handleWatchPause, handleWatchTimeUpdate } = useWatch(MediaType.Video, isAdvertise ? '' : ulid)
   const store = usePlayer()
   const duration = usePlayer((s) => s.duration)
