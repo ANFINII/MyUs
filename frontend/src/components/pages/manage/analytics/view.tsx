@@ -62,11 +62,9 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
   const handleToggle = (key: BlockKey) => () => setCloseds(isOpen(key) ? [...closeds, key] : closeds.filter((closed) => closed !== key))
   const handleToggleAll = () => setCloseds(isAllClosed ? [] : [...BLOCK_KEYS])
 
-  const button = <ManageHeader />
-
   if (!isPlan || !data) {
     return (
-      <Main title="Analytics" type="table" isFooter={false} button={button}>
+      <Main title="Analytics" type="table" isFooter={false} button={<ManageHeader />}>
         <PlanHint text={t('error.analyticsPlanRequired')} />
       </Main>
     )
@@ -86,7 +84,7 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
   ]
 
   return (
-    <Main title="Analytics" type="table" isFooter={false} button={button}>
+    <Main title="Analytics" type="table" isFooter={false} button={<ManageHeader />}>
       <div className={style.layout}>
         <AnalyticsSide params={params} tab={tab} isAllClosed={isAllClosed} onTab={setTab} onToggleAll={handleToggleAll} />
 
