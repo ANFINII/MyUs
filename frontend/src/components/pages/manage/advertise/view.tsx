@@ -21,10 +21,10 @@ import Button from 'components/parts/Button'
 import { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
 import Toggle from 'components/parts/Input/Toggle'
+import DataListTable from 'components/widgets/DataListTable'
+import style from 'components/widgets/DataListTable/DataListTable.module.scss'
 import SelectionBar from 'components/widgets/SelectionBar'
 import ManageHeader from '../_container/Header'
-import ManageTable from '../_container/Table'
-import style from '../Media.module.scss'
 
 interface Props {
   data: AdvertiseListOut
@@ -189,7 +189,7 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
 
   return (
     <Main title="Advertise" type="table" isFooter={false} button={button}>
-      <ManageTable
+      <DataListTable
         table={{ datas: items, columns, rowKey: (a) => a.ulid }}
         selection={{ keys: selectedKeys, onChange: setSelectedKeys }}
         pagination={{ current: currentPage, total: totalPages, onChange: handlePage }}

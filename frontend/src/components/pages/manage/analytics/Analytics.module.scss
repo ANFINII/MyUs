@@ -505,22 +505,6 @@
     width: 56px;
   }
 
-  .thumbnail {
-    width: 120px;
-    min-width: 120px;
-
-    img {
-      width: 96px;
-      height: 54px;
-      object-fit: cover;
-      border-radius: 6px;
-    }
-  }
-
-  .title {
-    min-width: 200px;
-  }
-
   .title_link {
     color: rgb(50, 110, 200);
   }
@@ -531,11 +515,6 @@
 
   .count {
     width: 120px;
-  }
-
-  .number {
-    font-variant-numeric: tabular-nums;
-    text-align: right;
   }
 
   @media screen and (max-width: 760px) {

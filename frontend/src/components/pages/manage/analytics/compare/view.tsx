@@ -3,14 +3,17 @@ import { AnalyticsCompareIn, AnalyticsCompareOut, AnalyticsCompareWorkOut } from
 import { AnalyticsCompareMetric } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
 import { cumulativeSum } from 'utils/functions/common'
+import cx from 'utils/functions/cx'
 import { useAnalytics } from 'components/hooks/useAnalytics'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
-import DataTable, { Column } from 'components/parts/DataTable'
+import { Column } from 'components/parts/DataTable'
 import LineChart from 'components/parts/LineChart'
 import Link from 'components/parts/Link'
 import Tabs from 'components/parts/Tabs'
+import DataListTable from 'components/widgets/DataListTable'
+import table from 'components/widgets/DataListTable/DataListTable.module.scss'
 import PlanHint from 'components/widgets/PlanHint'
 import AnalyticsAi from '../Ai'
 import AnalyticsNote from '../Note'
@@ -57,9 +60,11 @@ export default function ManageAnalyticsCompare(props: Props): React.JSX.Element 
     {
       key: 'title',
       header: t('manage.table.title'),
-      className: style.title,
+      sortable: true,
+      sortValue: (w) => w.title,
+      className: cx(table.title, style.title),
       cell: (w) => (
-        <Link href={`/manage/analytics/${mediaPathMap[w.mediaType]}/${w.ulid}`} className={style.title_link}>
+        <Link href={`/manage/analytics/${mediaPathMap[w.mediaType]}/${w.ulid}`} className={table.title_link}>
           {w.title}
         </Link>
       ),
@@ -70,7 +75,7 @@ export default function ManageAnalyticsCompare(props: Props): React.JSX.Element 
       header: t('manage.analytics.afterDays', { count: days }),
       align: 'right' as const,
       className: style.count,
-      cellClass: style.number,
+      cellClass: table.number,
       cell: (w: AnalyticsCompareWorkOut & { totals: number[] }) => (w.totals[days - 1] === undefined ? '—' : formatValue(w.totals[days - 1]!)),
     })),
   ]
@@ -95,7 +100,7 @@ export default function ManageAnalyticsCompare(props: Props): React.JSX.Element 
         </AnalyticsSection>
 
         <AnalyticsSection title={t('manage.analytics.compareTable')}>
-          <DataTable datas={works} columns={columns} rowKey={(w) => `${w.mediaType}-${w.ulid}`} />
+          <DataListTable table={{ datas: works, columns, rowKey: (w) => `${w.mediaType}-${w.ulid}` }} />
         </AnalyticsSection>
       </div>
     </Main>
