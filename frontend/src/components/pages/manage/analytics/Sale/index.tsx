@@ -8,8 +8,8 @@ import { useAnalytics } from 'components/hooks/useAnalytics'
 import { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
 import Link from 'components/parts/Link'
-import ListTable from 'components/widgets/Table/List'
-import table from 'components/widgets/Table/List/ListTable.module.scss'
+import DataTable from 'components/widgets/DataTable'
+import table from 'components/widgets/DataTable/DataTable.module.scss'
 import AnalyticsNote from '../Note'
 import AnalyticsSection from '../Section'
 import style from '../Analytics.module.scss'
@@ -52,7 +52,7 @@ export default function AnalyticsSale(props: Props): React.JSX.Element {
       {sales.length === 0 ? (
         <AnalyticsNote>{t(isEarning ? 'manage.analytics.saleEmpty' : 'manage.analytics.earningEmpty')}</AnalyticsNote>
       ) : (
-        <ListTable table={{ datas: rows, columns, rowKey: (s) => `${s.mediaType}-${s.ulid}` }} />
+        <DataTable table={{ datas: rows, columns, rowKey: (s) => `${s.mediaType}-${s.ulid}` }} />
       )}
     </AnalyticsSection>
   )

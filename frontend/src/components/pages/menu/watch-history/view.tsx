@@ -16,9 +16,9 @@ import { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
 import SelectBox from 'components/parts/Input/SelectBox'
 import Link from 'components/parts/Link'
+import DataTable from 'components/widgets/DataTable'
+import table from 'components/widgets/DataTable/DataTable.module.scss'
 import SelectionBar from 'components/widgets/SelectionBar'
-import ListTable from 'components/widgets/Table/List'
-import table from 'components/widgets/Table/List/ListTable.module.scss'
 import style from './WatchHistory.module.scss'
 
 interface Props {
@@ -96,7 +96,7 @@ export default function WatchHistory(props: Props): React.JSX.Element {
 
   return (
     <Main title="Watch History" type="table" isFooter={false} button={button}>
-      <ListTable
+      <DataTable
         table={{ datas: items, columns, rowKey: (w) => String(w.id) }}
         selection={{ keys: selectedKeys, onChange: setSelectedKeys }}
         pagination={{ current: currentPage, total: totalPages, onChange: handleChangePage }}

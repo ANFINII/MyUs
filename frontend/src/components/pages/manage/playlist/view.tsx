@@ -20,9 +20,9 @@ import Input from 'components/parts/Input'
 import CheckBox from 'components/parts/Input/CheckBox'
 import Toggle from 'components/parts/Input/Toggle'
 import Modal from 'components/parts/Modal'
+import DataTable from 'components/widgets/DataTable'
+import table from 'components/widgets/DataTable/DataTable.module.scss'
 import SelectionBar from 'components/widgets/SelectionBar'
-import ListTable from 'components/widgets/Table/List'
-import table from 'components/widgets/Table/List/ListTable.module.scss'
 import ManageHeader from '../_container/Header'
 import style from '../Media.module.scss'
 
@@ -153,7 +153,7 @@ export default function Playlists(props: Props): React.JSX.Element {
 
   return (
     <Main title="Playlist" type="table" isFooter={false} button={button}>
-      <ListTable
+      <DataTable
         table={{ datas: items, columns, rowKey: (p) => p.ulid }}
         selection={{ keys: selectedKeys, onChange: setSelectedKeys }}
       />

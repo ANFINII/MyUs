@@ -20,9 +20,9 @@ import { Column } from 'components/parts/DataTable'
 import Input from 'components/parts/Input'
 import SelectBox from 'components/parts/Input/SelectBox'
 import Modal from 'components/parts/Modal'
+import DataTable from 'components/widgets/DataTable'
+import table from 'components/widgets/DataTable/DataTable.module.scss'
 import SelectionBar from 'components/widgets/SelectionBar'
-import ListTable from 'components/widgets/Table/List'
-import table from 'components/widgets/Table/List/ListTable.module.scss'
 import ManageHeader from '../_container/Header'
 import style from '../Media.module.scss'
 
@@ -141,7 +141,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
 
   return (
     <Main title="Series" type="table" isFooter={false} button={button}>
-      <ListTable
+      <DataTable
         table={{ datas: data.items, columns, rowKey: (s) => s.ulid }}
         selection={{ keys: selectedKeys, onChange: setSelectedKeys }}
       />
