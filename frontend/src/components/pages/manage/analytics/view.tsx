@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { AnalyticsIn, AnalyticsOut } from 'api/schema/analytics'
 import { WATCH_MEDIA_TYPES } from 'utils/functions/common'
 import { useAnalytics } from 'components/hooks/useAnalytics'
+import { useFold } from 'components/hooks/useFold'
 import Main from 'components/layout/Main'
 import PlanHint from 'components/widgets/PlanHint'
 import AnalyticsAi from './Ai'
@@ -25,8 +26,6 @@ import style from './Analytics.module.scss'
 import ManageHeader from '../_container/Header'
 
 const BLOCK_KEYS = ['highlight', 'ai', 'summary', 'sources', 'viewer', 'layer', 'age', 'funnel', 'sourceTrend', 'subscriber', 'post', 'weekday', 'hour', 'works', 'sales'] as const
-
-type BlockKey = (typeof BLOCK_KEYS)[number]
 
 const LAYER_TYPES = [
   { key: 'once', tone: 0 },
@@ -53,14 +52,9 @@ export default function ManageAnalytics(props: Props): React.JSX.Element {
   const { params, isPlan, data } = props
 
   const { t } = useTranslation()
-  const [tab, setTab] = useState<TabKey>('overview')
-  const [closeds, setCloseds] = useState<BlockKey[]>([])
   const { reachCards, countCards, watchCards, viewerCards, gainedLostCards, userpageCard, earningCard, earningEmptyCard } = useAnalytics()
-
-  const isAllClosed = closeds.length === BLOCK_KEYS.length
-  const isOpen = (key: BlockKey) => !closeds.includes(key)
-  const handleToggle = (key: BlockKey) => () => setCloseds(isOpen(key) ? [...closeds, key] : closeds.filter((closed) => closed !== key))
-  const handleToggleAll = () => setCloseds(isAllClosed ? [] : [...BLOCK_KEYS])
+  const { isAllClosed, isOpen, handleToggle, handleToggleAll } = useFold(BLOCK_KEYS)
+  const [tab, setTab] = useState<TabKey>('overview')
 
   if (!isPlan || !data) {
     return (
