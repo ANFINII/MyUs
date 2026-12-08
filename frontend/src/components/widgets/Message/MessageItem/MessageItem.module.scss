@@ -15,11 +15,15 @@
   }
 
   &:hover {
-    background: rgb(245, 250, 255);
+    background: rgb(245, 245, 245);
   }
 
   &.focus {
     animation: message_focus 2s ease-out;
+  }
+
+  &.edited {
+    animation: message_edited 1.2s ease-out;
   }
 
   &.deleting {
@@ -75,7 +79,7 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      height: 25px;
+      height: 28px;
       padding: 0 8px;
       font-size: 12px;
       font-weight: 500;
@@ -92,6 +96,10 @@
         align-items: center;
       }
 
+      .message_reaction_emoji {
+        font-size: 16px;
+      }
+
       &:hover {
         background: rgb(225, 225, 225);
       }
@@ -99,10 +107,10 @@
       &.active {
         color: rgb(20, 100, 180);
         border: 1px solid rgb(150, 190, 230);
-        background: rgb(230, 240, 250);
+        background: rgb(230, 240, 255);
 
         &:hover {
-          background: rgb(235, 245, 255);
+          background: rgb(220, 235, 255);
         }
       }
     }
@@ -274,6 +282,17 @@
   0%,
   50% {
     background: rgb(255, 235, 210);
+  }
+
+  100% {
+    background: transparent;
+  }
+}
+
+@keyframes message_edited {
+  0%,
+  40% {
+    background: rgb(220, 245, 235);
   }
 
   100% {

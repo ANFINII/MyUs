@@ -63,6 +63,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
   const [isPicker, setIsPicker] = useState<boolean>(false)
   const [isPickerUp, setIsPickerUp] = useState<boolean>(false)
   const [isEdit, setIsEdit] = useState<boolean>(false)
+  const [isEdited, setIsEdited] = useState<boolean>(false)
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isDeleting, setIsDeleting] = useState<boolean>(false)
   const [isSheet, setIsSheet] = useState<boolean>(false)
@@ -101,6 +102,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
     if (isEmptyHtml(editText)) return
     onEdit?.(message.ulid, editText)
     setIsEdit(false)
+    setIsEdited(true)
   }
 
   const handleEditCancel = () => setIsEdit(false)
@@ -110,8 +112,10 @@ export default function MessageItem(props: Props): React.JSX.Element {
     setIsDeleting(true)
   }
 
-  const handleDeleteEnd = async (e: AnimationEvent<HTMLDivElement>) => {
-    if (!isDeleting || e.target !== e.currentTarget) return
+  const handleAnimationEnd = async (e: AnimationEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget) return
+    if (isEdited) setIsEdited(false)
+    if (!isDeleting) return
     await onDelete?.(message.ulid)
     setIsDeleting(false)
   }
@@ -164,8 +168,8 @@ export default function MessageItem(props: Props): React.JSX.Element {
   return (
     <div
       id={messageElementId(message.ulid)}
-      className={cx(style.message_item, isFocus && style.focus, isTop && style.top, isDeleting && style.deleting)}
-      onAnimationEnd={handleDeleteEnd}
+      className={cx(style.message_item, isFocus && style.focus, isTop && style.top, isEdited && style.edited, isDeleting && style.deleting)}
+      onAnimationEnd={handleAnimationEnd}
       onTouchStart={handlePressStart}
       onTouchMove={handlePressCancel}
       onTouchEnd={handlePressEnd}
@@ -203,7 +207,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
           <div className={style.message_reaction_row}>
             {message.reactions.map((r) => (
               <button key={r.emoji} type="button" className={cx(style.message_reaction, r.isReacted && style.active)} disabled={isDisabled} onClick={() => handleReaction(r.emoji)}>
-                <span>{reactionEmojiMap[r.emoji]}</span>
+                <span className={style.message_reaction_emoji}>{reactionEmojiMap[r.emoji]}</span>
                 <span>{r.reactionCount}</span>
               </button>
             ))}

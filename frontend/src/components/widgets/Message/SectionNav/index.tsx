@@ -34,8 +34,10 @@ export default function SectionNav(props: Props): React.JSX.Element {
           <IconArrow size="16" type="left" />
           <span>{t('status.back')}</span>
         </div>
-        <div className={style.nav_toggle} onClick={onNav}>
-          <IconResize size="16" />
+        <div className={style.nav_toggle}>
+          <button type="button" className={style.nav_toggle_button} onClick={onNav}>
+            <IconResize size="16" />
+          </button>
         </div>
         <div className={style.nav_area}>
           {list.map((item) => (
