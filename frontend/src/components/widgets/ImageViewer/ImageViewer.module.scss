@@ -195,12 +195,13 @@
       align-items: center;
       width: 32px;
       height: 32px;
-      color: rgb(95, 105, 120);
+      color: rgb(150, 150, 150);
       border-radius: 4px;
-      transition: background 0.1s;
+      transition: background 0.1s, color 0.1s;
       cursor: pointer;
 
       &:hover {
+        color: rgb(100, 100, 100);
         background: rgb(240, 240, 240);
       }
     }
