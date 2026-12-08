@@ -3,11 +3,9 @@ import IconArrow from 'components/parts/Icon/Arrow'
 import Link from 'components/parts/Link'
 import style from './Link.module.scss'
 
-type Background = 'row_gray' | 'row_blue'
-
 interface Props {
   href: string
-  background: Background
+  background: 'row_gray' | 'row_blue'
   className?: string
 }
 

@@ -4,7 +4,6 @@ import IconCross, { Weight } from 'components/parts/Icon/Cross'
 import style from './Close.module.scss'
 
 type Size = 's' | 'm' | 'l' | 'xl'
-type Background = 'white' | 'gray' | 'row_gray' | 'row_blue' | 'dark' | 'dark_gray' | 'image'
 
 const ICON_SIZE: Record<Size, string> = { s: '10', m: '12', l: '16', xl: '24' }
 const ICON_WEIGHT: Record<Size, Weight> = { s: 'bold', m: 'bold', l: 'normal', xl: 'normal' }
@@ -12,7 +11,7 @@ const ICON_WEIGHT: Record<Size, Weight> = { s: 'bold', m: 'bold', l: 'normal', x
 interface Props {
   title?: string
   size?: Size
-  background?: Background
+  background?: 'white' | 'gray' | 'row_gray' | 'row_blue' | 'dark' | 'dark_gray' | 'image'
   className?: string
   onClick: (e: MouseEvent<HTMLButtonElement>) => void
 }

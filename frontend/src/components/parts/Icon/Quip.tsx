@@ -1,8 +1,6 @@
-type QuipType = 'fill' | 'line'
-
 interface Props {
   size: string
-  type?: QuipType
+  type?: 'fill' | 'line'
   className?: string
 }
 

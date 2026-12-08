@@ -1,8 +1,6 @@
-type ChevronType = 'left' | 'right'
-
 interface Props {
   size: string
-  type: ChevronType
+  type: 'left' | 'right'
   className?: string
 }
 

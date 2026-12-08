@@ -1,8 +1,6 @@
-type CaretType = 'square' | 'right' | 'up' | 'down'
-
 interface Props {
   size: string
-  type?: CaretType
+  type?: 'square' | 'right' | 'up' | 'down'
   className?: string
 }
 

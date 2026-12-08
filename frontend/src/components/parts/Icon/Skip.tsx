@@ -1,8 +1,6 @@
-type SkipType = 'back' | 'forward'
-
 interface Props {
   size: string
-  type: SkipType
+  type: 'back' | 'forward'
   className?: string
 }
 

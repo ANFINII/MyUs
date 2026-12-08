@@ -1,8 +1,6 @@
-type RepeatType = 'all' | 'one'
-
 interface Props {
   size: string
-  type: RepeatType
+  type: 'all' | 'one'
   className?: string
 }
 

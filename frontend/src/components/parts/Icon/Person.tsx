@@ -1,8 +1,6 @@
-type PersonType = 'base' | 'square' | 'circle' | 'cross' | 'check'
-
 interface Props {
   size: string
-  type: PersonType
+  type: 'base' | 'square' | 'circle' | 'cross' | 'check'
   className?: string
 }
 

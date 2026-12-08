@@ -1,8 +1,6 @@
-type ArrowType = 'left' | 'in' | 'out' | 'circle'
-
 interface Props {
   size: string
-  type: ArrowType
+  type: 'left' | 'in' | 'out' | 'circle'
   className?: string
 }
 

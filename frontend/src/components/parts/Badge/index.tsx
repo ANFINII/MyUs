@@ -1,10 +1,8 @@
 import cx from 'utils/functions/cx'
 import style from './Badge.module.scss'
 
-type BadgeType = 'success' | 'warning' | 'error'
-
 interface Props {
-  type: BadgeType
+  type: 'success' | 'warning' | 'error'
   children: React.ReactNode
 }
 

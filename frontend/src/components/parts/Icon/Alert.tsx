@@ -1,8 +1,6 @@
-type AlertType = 'info' | 'warning' | 'error'
-
 interface Props {
   size: string
-  type: AlertType
+  type: 'info' | 'warning' | 'error'
   className?: string
 }
 

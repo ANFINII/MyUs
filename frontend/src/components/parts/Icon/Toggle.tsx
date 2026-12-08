@@ -1,8 +1,6 @@
-type ToggleType = 'on' | 'off'
-
 interface Props {
   size: string
-  type: ToggleType
+  type: 'on' | 'off'
   className?: string
 }
 
