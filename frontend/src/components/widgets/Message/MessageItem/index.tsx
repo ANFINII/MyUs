@@ -207,7 +207,7 @@ export default function MessageItem(props: Props): React.JSX.Element {
           <div className={style.message_reaction_row}>
             {message.reactions.map((r) => (
               <button key={r.emoji} type="button" className={cx(style.message_reaction, r.isReacted && style.active)} disabled={isDisabled} onClick={() => handleReaction(r.emoji)}>
-                <span>{reactionEmojiMap[r.emoji]}</span>
+                <span className={style.message_reaction_emoji}>{reactionEmojiMap[r.emoji]}</span>
                 <span>{r.reactionCount}</span>
               </button>
             ))}

@@ -79,7 +79,7 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      height: 25px;
+      height: 28px;
       padding: 0 8px;
       font-size: 12px;
       font-weight: 500;
@@ -94,6 +94,10 @@
       span {
         display: flex;
         align-items: center;
+      }
+
+      .message_reaction_emoji {
+        font-size: 16px;
       }
 
       &:hover {
