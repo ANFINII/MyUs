@@ -32,8 +32,8 @@ export function useNavResize(): OutProps {
   }, [])
 
   const handleNav = (): void => {
-    const half = (window.innerWidth - SIDEBAR_LEFT) / 4
-    setNavWidth(navWidthRef.current > NAV_MIN ? NAV_MIN : half)
+    const quarter = (window.innerWidth - SIDEBAR_LEFT) / 4
+    setNavWidth(navWidthRef.current > NAV_MIN ? NAV_MIN : quarter)
   }
 
   const handleResize = useCallback(
