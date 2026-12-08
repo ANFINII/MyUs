@@ -8,6 +8,7 @@ import { useAnalytics } from 'components/hooks/useAnalytics'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
+import Button from 'components/parts/Button'
 import { Column } from 'components/parts/DataTable'
 import LineChart from 'components/parts/LineChart'
 import Link from 'components/parts/Link'
@@ -36,11 +37,14 @@ export default function ManageAnalyticsCompare(props: Props): React.JSX.Element 
   const { formatDate } = useDatetime()
   const { formatCount, formatHours } = useAnalytics()
 
+  const handleBack = () => router.push('/manage/analytics')
   const handleMetric = (metric: AnalyticsCompareMetric) => router.push({ pathname: router.pathname, query: { ...router.query, metric } })
+
+  const button = <Button color="blue" size="s" name={t('status.back')} onClick={handleBack} />
 
   if (!isPlan || !data) {
     return (
-      <Main title="Analytics" type="table" isFooter={false}>
+      <Main title="Analytics" type="table" isFooter={false} button={button}>
         <PlanHint text={t('error.analyticsPlanRequired')} />
       </Main>
     )
@@ -81,12 +85,8 @@ export default function ManageAnalyticsCompare(props: Props): React.JSX.Element 
   ]
 
   return (
-    <Main title="Analytics" type="table" isFooter={false}>
+    <Main title="Analytics" type="table" isFooter={false} button={button}>
       <div className={style.analytics}>
-        <Link href="/manage/analytics" className={style.back}>
-          {t('status.back')}
-        </Link>
-
         <div className={style.filter}>
           <Tabs items={metricItems} selected={params.metric} type="pill" onSelect={handleMetric} />
         </div>
