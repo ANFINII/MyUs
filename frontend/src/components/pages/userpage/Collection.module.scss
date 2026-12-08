@@ -197,10 +197,16 @@
   .detail_link {
     display: flex;
     justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
     color: rgb(130, 135, 145);
+    border-radius: 4px;
+    transition: background 0.1s, color 0.1s;
 
     &:hover {
-      color: rgb(10, 110, 250);
+      color: rgb(40, 100, 200);
+      background: rgb(220, 235, 255);
     }
   }
 }
