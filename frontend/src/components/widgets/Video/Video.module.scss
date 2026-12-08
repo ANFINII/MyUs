@@ -38,11 +38,20 @@
   border: none;
   border-radius: 6px;
   background: none;
+  transition: background 0.1s;
   cursor: pointer;
 
   svg {
     width: 20px;
     height: 20px;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  &:active {
+    background: rgba(255, 255, 255, 0.25);
   }
 
   &:focus-visible {
@@ -523,7 +532,11 @@
 
     &[data-highlighted],
     &:hover {
-      background: rgb(40, 40, 40);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    &:active {
+      background: rgba(255, 255, 255, 0.25);
     }
   }
 
