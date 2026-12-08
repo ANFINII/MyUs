@@ -1,8 +1,6 @@
-type PlayType = 'play' | 'pause'
-
 interface Props {
   size: string
-  type: PlayType
+  type: 'play' | 'pause'
   className?: string
 }
 

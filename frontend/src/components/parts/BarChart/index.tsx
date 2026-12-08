@@ -3,8 +3,6 @@ import style from './BarChart.module.scss'
 
 const DENSE_MIN = 60
 
-type BarType = 'stack' | 'diverge' | 'bar'
-
 interface BarSeries {
   label: string
   values: number[]
@@ -12,7 +10,7 @@ interface BarSeries {
 
 interface Props {
   label: string
-  type: BarType
+  type: 'stack' | 'diverge' | 'bar'
   labels: string[]
   series: BarSeries[]
   previous?: number[]

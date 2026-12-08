@@ -1,8 +1,6 @@
-type DocumentType = 'base' | 'earmark'
-
 interface Props {
   size: string
-  type: DocumentType
+  type: 'base' | 'earmark'
   className?: string
 }
 

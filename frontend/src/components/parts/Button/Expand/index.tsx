@@ -3,7 +3,6 @@ import IconExpand from 'components/parts/Icon/Expand'
 import style from './Expand.module.scss'
 
 type Size = 's' | 'm'
-type Background = 'white' | 'gray' | 'dark' | 'image'
 
 const ICON_SIZE: Record<Size, string> = { s: '18', m: '20' }
 
@@ -11,7 +10,7 @@ interface Props {
   title: string
   size?: Size
   isExpand?: boolean
-  background?: Background
+  background?: 'white' | 'gray' | 'dark' | 'image'
   className?: string
   onClick: () => void
 }

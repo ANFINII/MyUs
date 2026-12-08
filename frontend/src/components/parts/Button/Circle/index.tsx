@@ -1,12 +1,10 @@
 import cx from 'utils/functions/cx'
 import style from './Circle.module.scss'
 
-type Background = 'white' | 'gray' | 'dark' | 'image'
-
 interface Props {
   title: string
   icon: React.ReactNode
-  background?: Background
+  background?: 'white' | 'gray' | 'dark' | 'image'
   className?: string
   onClick: () => void
 }

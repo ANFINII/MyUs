@@ -2,10 +2,8 @@ import cx from 'utils/functions/cx'
 import IconAlert from 'components/parts/Icon/Alert'
 import style from './Alert.module.scss'
 
-type AlertType = 'info' | 'warning' | 'error'
-
 interface Props {
-  type?: AlertType
+  type?: 'info' | 'warning' | 'error'
   isPlain?: boolean
   className?: string
   children: React.ReactNode

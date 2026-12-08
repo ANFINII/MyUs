@@ -1,8 +1,6 @@
-type ExpandType = 'expand' | 'collapse'
-
 interface Props {
   size: string
-  type: ExpandType
+  type: 'expand' | 'collapse'
   className?: string
 }
 

@@ -1,4 +1,3 @@
-type FullscreenType = 'enter' | 'exit'
 type Weight = 'normal' | 'bold'
 
 const STROKE: Record<Weight, number> = { normal: 0.27, bold: 1.143 }
@@ -6,7 +5,7 @@ const STROKE: Record<Weight, number> = { normal: 0.27, bold: 1.143 }
 interface Props {
   size: string
   weight?: Weight
-  type: FullscreenType
+  type: 'enter' | 'exit'
   className?: string
 }
 
