@@ -1,5 +1,4 @@
 import cx from 'utils/functions/cx'
-import IconCollapse from 'components/parts/Icon/Collapse'
 import IconExpand from 'components/parts/Icon/Expand'
 import style from './Expand.module.scss'
 
@@ -22,7 +21,7 @@ export default function ButtonExpand(props: Props): React.JSX.Element {
 
   return (
     <button type="button" aria-label={title} title={title} className={cx(style.expand, style[size], style[background], className)} onClick={onClick}>
-      {isExpand ? <IconCollapse size={ICON_SIZE[size]} /> : <IconExpand size={ICON_SIZE[size]} />}
+      <IconExpand size={ICON_SIZE[size]} type={isExpand ? 'collapse' : 'expand'} />
     </button>
   )
 }

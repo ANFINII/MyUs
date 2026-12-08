@@ -5,7 +5,6 @@ import ExImage from 'components/parts/ExImage'
 import IconArrow from 'components/parts/Icon/Arrow'
 import IconClock from 'components/parts/Icon/Clock'
 import IconDocument from 'components/parts/Icon/Document'
-import IconFile from 'components/parts/Icon/File'
 import IconGlobe from 'components/parts/Icon/Globe'
 import IconGrid from 'components/parts/Icon/Grid'
 import IconHistory from 'components/parts/Icon/History'
@@ -49,8 +48,8 @@ export default function SideMenu(props: Props): React.JSX.Element {
         <ul className={style.footer}>
           <NavItem label={t('sideMenu.overview')} icon={<IconGlobe size="1.5em" />} className={style.item} onClick={handleClick('/menu/overview')} />
           <NavItem label={t('sideMenu.guide')} icon={<IconInfo size="1.5em" type="line" />} className={style.item} onClick={handleClick('/menu/guide')} />
-          <NavItem label={t('sideMenu.userpolicy')} icon={<IconFile size="1.5em" type="earmark" />} className={style.item} onClick={handleClick('/menu/userpolicy')} />
-          <NavItem label={t('sideMenu.privacy')} icon={<IconDocument size="1.5em" />} className={style.item} onClick={handleClick('/menu/privacy')} />
+          <NavItem label={t('sideMenu.userpolicy')} icon={<IconDocument size="1.5em" type="earmark" />} className={style.item} onClick={handleClick('/menu/userpolicy')} />
+          <NavItem label={t('sideMenu.privacy')} icon={<IconDocument size="1.5em" type="base" />} className={style.item} onClick={handleClick('/menu/privacy')} />
         </ul>
       </nav>
     </aside>

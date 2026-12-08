@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
 import Button from 'components/parts/Button'
-import IconCollapse from 'components/parts/Icon/Collapse'
 import IconExpand from 'components/parts/Icon/Expand'
 import style from '../../Analytics.module.scss'
 
@@ -17,7 +16,7 @@ export default function AnalyticsSideFold(props: Props): React.JSX.Element {
   return (
     <Button
       name={t(isAllClosed ? 'manage.analytics.openAll' : 'manage.analytics.closeAll')}
-      icon={isAllClosed ? <IconExpand size="16" /> : <IconCollapse size="16" />}
+      icon={<IconExpand size="16" type={isAllClosed ? 'expand' : 'collapse'} />}
       className={style.side_button}
       onClick={onToggleAll}
     />
