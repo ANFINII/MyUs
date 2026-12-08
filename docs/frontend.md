@@ -349,7 +349,7 @@ const { t } = useTranslation()
 - 公式と違う形は `pnpm check` が落とす
 - 線の太さだけ、`d` を変えずに `stroke` を足して合わせている。これは特殊対応なので、勝手に直さず、そろえ直さない。変えるときは先に聞く
   - `Cross`: 引数 `stroke`。`ButtonClose` の `ICON_STROKE` が s 0.8・m 0.5・l 0.25・xl 0.25、`ICON_SIZE` が s 10・m 12・l 16・xl 24 で、組みで決める。線は s・m 1.125px、l 1.25px、xl 1.875px。`viewBox` は公式のまま
-  - `Fullscreen`: `stroke` 1.143 と広げた `viewBox`。16px で線 2.0px
+  - `Fullscreen`: 引数 `stroke`。足す量で `viewBox` を広げる。動画は 1.143 で 16px の線 2.0px、ImageViewer は 0.27 で 16px の線 1.25px
   - `Video.module.scss`: 音量・ピクチャーインピクチャー・設定は `.lib_icon` の `stroke-width: 1.8px`。スキップは `.skip_icon` の `stroke-width: 0.6px`
   - `MiniPlayer.module.scss`: ボタンの `svg path` に `stroke-width: 0.2px`、シャッフルは `0.25px`。`vector-effect: non-scaling-stroke`
 

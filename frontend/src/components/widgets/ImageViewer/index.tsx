@@ -116,7 +116,7 @@ export default function ImageViewer(props: Props): React.JSX.Element {
           ))}
         </div>
         <div className={style.full_icon} onClick={handleFull}>
-          <IconFullscreen size="16" type={isFull ? 'exit' : 'enter'} />
+          <IconFullscreen size="16" stroke={0.27} type={isFull ? 'exit' : 'enter'} />
         </div>
       </div>
     </div>
