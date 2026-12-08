@@ -18,8 +18,8 @@ import ButtonLink from 'components/parts/Button/Link'
 import { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
 import Toggle from 'components/parts/Input/Toggle'
-import DataTable from 'components/widgets/DataTable'
-import style from 'components/widgets/DataTable/DataTable.module.scss'
+import DataListTable from 'components/widgets/DataListTable'
+import style from 'components/widgets/DataListTable/DataListTable.module.scss'
 import SelectionBar from 'components/widgets/SelectionBar'
 import ManageEncodeStatus from '../EncodeStatus'
 import ManageHeader from '../Header'
@@ -186,7 +186,7 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
 
   return (
     <Main title={title} type="table" isFooter={false} button={button}>
-      <DataTable
+      <DataListTable
         table={{ datas: items, columns: columns(base), rowKey: (m) => m.ulid }}
         selection={{ keys: selectedKeys, onChange: setSelectedKeys }}
         pagination={{ current: currentPage, total: totalPages, onChange: handlePage }}

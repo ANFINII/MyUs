@@ -7,8 +7,8 @@ import { useAnalytics } from 'components/hooks/useAnalytics'
 import { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
 import Link from 'components/parts/Link'
-import DataTable from 'components/widgets/DataTable'
-import table from 'components/widgets/DataTable/DataTable.module.scss'
+import DataListTable from 'components/widgets/DataListTable'
+import table from 'components/widgets/DataListTable/DataListTable.module.scss'
 import AnalyticsSection from '../Section'
 import style from '../Analytics.module.scss'
 
@@ -53,7 +53,7 @@ export default function AnalyticsWorks(props: Props): React.JSX.Element {
         </Link>
       }
     >
-      <DataTable table={{ datas: rows, columns, rowKey: (w) => `${w.mediaType}-${w.ulid}` }} />
+      <DataListTable table={{ datas: rows, columns, rowKey: (w) => `${w.mediaType}-${w.ulid}` }} />
     </AnalyticsSection>
   )
 }

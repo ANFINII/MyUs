@@ -1,4 +1,4 @@
-import PartsDataTable, { Column } from 'components/parts/DataTable'
+import DataTable, { Column } from 'components/parts/DataTable'
 import Pagination from 'components/parts/Pagination'
 
 interface Props<T> {
@@ -19,11 +19,11 @@ interface Props<T> {
   }
 }
 
-export default function DataTable<T>(props: Props<T>): React.JSX.Element {
+export default function DataListTable<T>(props: Props<T>): React.JSX.Element {
   const { table, selection, pagination } = props
 
   return (
-    <PartsDataTable
+    <DataTable
       datas={table.datas}
       columns={table.columns}
       rowKey={table.rowKey}

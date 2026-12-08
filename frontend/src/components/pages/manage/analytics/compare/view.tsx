@@ -12,8 +12,8 @@ import { Column } from 'components/parts/DataTable'
 import LineChart from 'components/parts/LineChart'
 import Link from 'components/parts/Link'
 import Tabs from 'components/parts/Tabs'
-import DataTable from 'components/widgets/DataTable'
-import table from 'components/widgets/DataTable/DataTable.module.scss'
+import DataListTable from 'components/widgets/DataListTable'
+import table from 'components/widgets/DataListTable/DataListTable.module.scss'
 import PlanHint from 'components/widgets/PlanHint'
 import AnalyticsAi from '../Ai'
 import AnalyticsNote from '../Note'
@@ -100,7 +100,7 @@ export default function ManageAnalyticsCompare(props: Props): React.JSX.Element 
         </AnalyticsSection>
 
         <AnalyticsSection title={t('manage.analytics.compareTable')}>
-          <DataTable table={{ datas: works, columns, rowKey: (w) => `${w.mediaType}-${w.ulid}` }} />
+          <DataListTable table={{ datas: works, columns, rowKey: (w) => `${w.mediaType}-${w.ulid}` }} />
         </AnalyticsSection>
       </div>
     </Main>
