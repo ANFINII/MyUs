@@ -31,11 +31,11 @@ export default function CardMediaContentBase(props: Props): React.JSX.Element {
       </div>
       <div className={style.stats}>
         <span className={style.stat}>
-          <IconCaret size="14" />
+          <IconCaret size="14" weight="bold" />
           {formatCount(viewCount)}
         </span>
         <span className={style.stat}>
-          <IconHeart size="14" type="off" />
+          <IconHeart size="14" type="off" weight="bold" />
           {formatCount(likeCount)}
         </span>
         <time className={style.time}>{formatTimeAgo(createdAt)}</time>
