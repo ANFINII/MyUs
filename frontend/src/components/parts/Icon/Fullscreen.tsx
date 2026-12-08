@@ -1,14 +1,18 @@
 type FullscreenType = 'enter' | 'exit'
+type Weight = 'normal' | 'bold'
+
+const STROKE: Record<Weight, number> = { normal: 0.27, bold: 1.143 }
 
 interface Props {
   size: string
-  stroke: number
+  weight?: Weight
   type: FullscreenType
   className?: string
 }
 
 export default function IconFullscreen(props: Props): React.JSX.Element {
-  const { size, type, stroke, className } = props
+  const { size, type, weight = 'normal', className } = props
+  const stroke = STROKE[weight]
   const half = stroke / 2
   const box = 16 + stroke
 
