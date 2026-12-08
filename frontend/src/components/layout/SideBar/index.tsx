@@ -16,12 +16,12 @@ export default function SideBar(): React.JSX.Element {
   const handleRouter = (path: string) => () => router.push(path)
 
   const sideBarItems = [
-    { path: '/media/video', label: 'Video', icon: <IconVideo size="25" /> },
-    { path: '/media/audio', label: 'Audio', icon: <IconAudio size="25" /> },
-    { path: '/media/blog', label: 'Blog', icon: <IconBlog size="25" /> },
-    { path: '/media/comic', label: 'Comic', icon: <IconComic size="25" /> },
-    { path: '/media/picture', label: 'Picture', icon: <IconPicture size="25" /> },
-    { path: '/media/chat', label: 'Chat', icon: <IconChat size="25" /> },
+    { path: '/media/video', label: 'Video', icon: <IconVideo size="24" /> },
+    { path: '/media/audio', label: 'Audio', icon: <IconAudio size="24" /> },
+    { path: '/media/blog', label: 'Blog', icon: <IconBlog size="24" /> },
+    { path: '/media/comic', label: 'Comic', icon: <IconComic size="24" /> },
+    { path: '/media/picture', label: 'Picture', icon: <IconPicture size="24" /> },
+    { path: '/media/chat', label: 'Chat', icon: <IconChat size="24" /> },
   ]
 
   return (

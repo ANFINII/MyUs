@@ -103,7 +103,7 @@ export default function Header(props: Props): React.JSX.Element {
 
         <div className={cx(style.nav_6, style.color, isNotice && style.active)} onClick={handleNotice}>
           <IconBell size="1.5em" className={cx(style.bell, notificationCount > 0 && style.active)} />
-          <IconExclamation size="1.2em" className={cx(style.exclamation, notificationCount > 0 && style.active)} />
+          <IconExclamation size="1.25em" className={cx(style.exclamation, notificationCount > 0 && style.active)} />
           <DropMenuNotice open={isNotice} notifications={notifications} onClose={handleNotice} />
         </div>
 

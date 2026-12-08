@@ -34,7 +34,7 @@ export default function MiniPlayer(): React.JSX.Element {
         <span className={style.channel}>{current.channel.name}</span>
       </div>
       <button type="button" title={t('player.shuffle')} className={cx(style.button, style.shuffle, isShuffle && style.active)} onClick={toggleShuffle}>
-        <IconShuffle size="15" />
+        <IconShuffle size="16" />
       </button>
       <button type="button" className={cx(style.button, style.prev)} onClick={prev}>
         <IconChevront width="16" height="16" type="left" />
