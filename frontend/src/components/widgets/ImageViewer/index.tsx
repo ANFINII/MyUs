@@ -20,7 +20,6 @@ export default function ImageViewer(props: Props): React.JSX.Element {
   const { pages, isFillScreen = false, isRtl = false, onPage } = props
 
   useFullscreenLandscape()
-
   const viewerRef = useRef<HTMLDivElement>(null)
   const idleRef = useRef<number>(0)
   const [page, setPage] = useState<number>(0)
