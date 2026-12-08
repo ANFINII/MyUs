@@ -4,6 +4,22 @@
   gap: 0;
   width: min(600px, 100%);
   margin: 16px auto;
+  border: 1px solid rgb(220, 225, 235);
+  border-radius: 8px;
+  overflow: hidden;
+
+  .tabs.tabs {
+    border-bottom: 1px solid rgb(230, 230, 230);
+
+    a {
+      flex: 1;
+      height: 44px;
+    }
+  }
+
+  > :last-child {
+    margin-bottom: -1px;
+  }
 
   .empty {
     padding: 32px 0;
@@ -46,18 +62,19 @@
     width: calc(100% + 24px);
     padding-bottom: 88px;
     margin: -12px -12px 0;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
 
     .tabs.tabs {
       position: sticky;
       top: -12px;
-      border-bottom: 1px solid rgb(230, 230, 230);
       background: rgb(255, 255, 255);
       z-index: 20;
+    }
 
-      a {
-        flex: 1;
-        height: 44px;
-      }
+    > :last-child {
+      margin-bottom: 0;
     }
   }
 
