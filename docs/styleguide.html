@@ -402,7 +402,7 @@
       .sg-alert .alert.info {
         color: rgb(30, 90, 180);
         border-color: rgb(200, 220, 250);
-        background: rgb(235, 245, 255);
+        background: rgb(245, 250, 255);
       }
       .sg-alert .alert.warning {
         color: rgb(150, 100, 10);
@@ -1664,6 +1664,11 @@
             ><b>ホバーの背景の青</b><code>rgb(235, 245, 255)</code
             ><small></small>
           </div>
+          <div class="sw">
+            <span class="chip" style="background: rgb(245, 250, 255)"></span
+            ><b>薄い青の背景</b><code>rgb(245, 250, 255)</code
+            ><small>選んでいるカード・Alert の情報・メディアのカードのホバー</small>
+          </div>
         </div>
         <h3>状態</h3>
         <div class="swatches">
@@ -1743,7 +1748,7 @@
         <h2>ホバーの色</h2>
         <p class="note">
           ホバーしたときに変わる色を、SCSS の
-          <code>:hover</code> の中から全部数えたものです。背景 77 か所（26
+          <code>:hover</code> の中から全部数えたものです。背景 77 か所（27
           種類）、文字の色 44 か所（22 種類）、枠の色 14 か所（11
           種類）です。回数が多い順に並べています。
         </p>
@@ -1798,11 +1803,11 @@
                 ></span>
               </td>
               <td><code>rgb(235, 245, 255)</code></td>
-              <td>15</td>
+              <td>12</td>
               <td>
                 <b>ボタン</b>：Edit ／
                 <b>行・項目・カード</b
-                >：Edit・Collection・Relation・ColorSelect・ImageListEditor・MediaLink・MessageItem・ActionList
+                >：Edit・Collection・Relation・ColorSelect・ImageListEditor・MessageItem・ActionList
                 ／ <b>メニュー・ナビ</b>：SectionNav
               </td>
             </tr>
@@ -1893,6 +1898,27 @@
               <td>3</td>
               <td>
                 <b>アイコンのボタン</b>：ImageViewer ／ <b>その他</b>：Video
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  style="display: inline-block; border-radius: 6px; padding: 0"
+                  ><span
+                    class="demo"
+                    style="
+                      background: rgb(245, 250, 255);
+                      width: 56px;
+                      border-radius: 6px;
+                    "
+                  ></span
+                ></span>
+              </td>
+              <td><code>rgb(245, 250, 255)</code></td>
+              <td>3</td>
+              <td>
+                <b>行・項目・カード</b>：MediaLink・MessageItem ／
+                <b>メニュー・ナビ</b>：SectionNav
               </td>
             </tr>
             <tr>
