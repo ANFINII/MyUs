@@ -5,22 +5,14 @@
   justify-content: center;
   align-items: center;
   flex-shrink: 0;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: none;
   border-radius: 4px;
   background: transparent;
   transition: background 0.1s, color 0.1s;
   cursor: pointer;
-
-  &.s {
-    width: 24px;
-    height: 24px;
-  }
-
-  &.l {
-    width: 32px;
-    height: 32px;
-  }
 
   @include button.icon_colors;
 }
