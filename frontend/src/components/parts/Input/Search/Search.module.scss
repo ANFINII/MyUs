@@ -73,24 +73,17 @@
 }
 
 /* メディアクエリ */
-/* 1376pxまでの幅の場合に適応される  */
-@media screen and (max-width: 1376px) {
+/* 1280pxまでの幅の場合に適応される  */
+@media screen and (max-width: 1280px) {
   .input {
     width: 500px;
   }
 }
 
-/* 1024pxまでの幅の場合に適応される  */
-@media screen and (max-width: 1024px) {
+/* 960pxまでの幅の場合に適応される  */
+@media screen and (max-width: 960px) {
   .input {
     width: 330px;
-  }
-}
-
-/* 768pxまでの幅の場合に適応される  */
-@media screen and (max-width: 768px) {
-  .input {
-    width: 230px;
   }
 }
 
