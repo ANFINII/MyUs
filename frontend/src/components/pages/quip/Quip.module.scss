@@ -46,11 +46,11 @@
     gap: 0;
     width: calc(100% + 24px);
     padding-bottom: 88px;
-    margin: 0 -12px;
+    margin: -12px -12px 0;
 
     .tabs.tabs {
       position: sticky;
-      top: var(--main-header-height);
+      top: -12px;
       border-bottom: 1px solid rgb(230, 230, 230);
       background: rgb(255, 255, 255);
       z-index: 20;
