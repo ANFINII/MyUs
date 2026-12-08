@@ -342,6 +342,12 @@ const { t } = useTranslation()
 - 作成の画面の初期値は `datetimeHour()` にする。`toDate()` にしない
 - 編集の画面では、公開日時を過ぎていたら入力欄を `disabled` にする: `disabled={!(toDate(publishedAt) > toDate())}`
 
+## アイコン
+
+- `parts/Icon/` のアイコンは Bootstrap Icons の SVG をそのまま使い、`d` を公式と変えない。名前は https://icons.getbootstrap.jp/ で探す
+- 公式に同じ意味が無いものだけ独自にし、`scripts/check-icons.mjs` の `ORIGINAL` に部品の名前を足す: `Theater`・`Note`
+- 公式と違う形は `pnpm check` が落とす
+
 ## スタイル
 
 [css.md](css.md) に従う。
