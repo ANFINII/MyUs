@@ -521,6 +521,10 @@
   .title {
     min-width: 160px;
     max-width: 240px;
+
+    .title_link {
+      text-decoration: none;
+    }
   }
 
   .title_link {
