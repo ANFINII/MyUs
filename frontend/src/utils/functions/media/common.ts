@@ -1,7 +1,9 @@
+import { TFunction } from 'i18next'
+import { getLocale } from 'lib/i18n'
 import { HomeOut } from 'api/schema/media'
 import { RelationItemOut } from 'api/schema/media/metadata/relation'
 import { CommentType, MediaType } from 'utils/constants/enum'
-import { mediaPathMap } from 'utils/constants/map'
+import { mediaPathMap, pageTitleMap } from 'utils/constants/map'
 import { assertUnexpected } from 'utils/functions/common'
 
 export const SKIP_SECONDS = 10
@@ -58,18 +60,52 @@ export interface MediaLinkItem {
   ulid: string
 }
 
+const linkHrefs = (text: string): string[] => text.match(/https?:\/\/\S+/g) ?? []
+
+const parseMediaLink = (href: string): MediaLinkItem | undefined => {
+  const url = new URL(href, window.location.origin)
+  const match = url.origin === window.location.origin ? url.pathname.match(MEDIA_LINK_PATTERN) : null
+  const mediaType = Object.values(MediaType).find((type) => mediaPathMap[type] === match?.[1])
+  const ulid = match?.[2]
+  return mediaType && ulid ? { href, mediaType, ulid } : undefined
+}
+
 export const mediaLinkItems = (text: string): MediaLinkItem[] => {
-  const items = (text.match(/https?:\/\/\S+/g) ?? []).flatMap((href) => {
-    const url = new URL(href, window.location.origin)
-    const match = url.origin === window.location.origin ? url.pathname.match(MEDIA_LINK_PATTERN) : null
-    const mediaType = Object.values(MediaType).find((type) => mediaPathMap[type] === match?.[1])
-    const ulid = match?.[2]
-    return mediaType && ulid ? [{ href, mediaType, ulid }] : []
-  })
+  const items = linkHrefs(text).flatMap((href) => parseMediaLink(href) ?? [])
   return items.filter((item, i) => items.findIndex((x) => x.href === item.href) === i).slice(0, MEDIA_LINK_MAX)
 }
 
-export const removeMediaLinks = (text: string, items: MediaLinkItem[]): string => items.reduce((acc, item) => acc.replaceAll(item.href, ''), text).trim()
+const PAGE_LINK_PATTERNS = Object.entries(pageTitleMap).map(([path, title]) => ({ title, pattern: new RegExp(`^${path.replace(/\$[^/]+/g, '[^/]+')}/?$`) }))
+
+export interface PageLinkItem {
+  href: string
+  title: (t: TFunction) => string
+  to: string
+}
+
+const parsePageLink = (href: string): PageLinkItem | undefined => {
+  const url = new URL(href, window.location.origin)
+  if (url.origin !== window.location.origin) return undefined
+  const locale = getLocale(url.pathname)
+  const pathname = locale ? url.pathname.slice(locale.length + 1) || '/' : url.pathname
+  const found = PAGE_LINK_PATTERNS.find(({ pattern }) => pattern.test(pathname))
+  return found ? { href, title: found.title, to: `${pathname}${url.search}` } : undefined
+}
+
+export type LinkItem = { kind: 'media'; item: MediaLinkItem } | { kind: 'page'; item: PageLinkItem }
+
+export const linkItems = (text: string): LinkItem[] => {
+  const items = linkHrefs(text).flatMap((href): LinkItem[] => {
+    const media = parseMediaLink(href)
+    if (media) return [{ kind: 'media', item: media }]
+    const page = parsePageLink(href)
+    return page ? [{ kind: 'page', item: page }] : []
+  })
+  return items.filter((x, i) => items.findIndex((y) => y.item.href === x.item.href) === i).slice(0, MEDIA_LINK_MAX)
+}
+
+export const removeMediaLinks = (text: string, items: { href: string }[]): string =>
+  [...items].sort((a, b) => b.href.length - a.href.length).reduce((acc, item) => acc.replaceAll(item.href, ''), text).trim()
 
 export const relationItems = (media: HomeOut): RelationItemOut[] => {
   const { videos, audios, blogs, comics, pictures, chats } = media

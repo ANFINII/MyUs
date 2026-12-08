@@ -58,6 +58,10 @@
 }
 
 @media screen and (max-width: 760px) {
+  :global(main):has(.quip) {
+    overscroll-behavior: none;
+  }
+
   .quip {
     width: calc(100% + 24px);
     padding-bottom: 88px;

@@ -7,12 +7,12 @@
   position: fixed;
   border: 3px solid transparent;
   border-radius: calc(infinity * 1px);
-  background: rgb(120, 120, 120);
+  background: rgb(150, 150, 150);
   z-index: 100;
   background-clip: padding-box;
 
   &:hover {
-    background-color: rgb(100, 100, 100);
+    background-color: rgb(120, 120, 120);
   }
 }
 
