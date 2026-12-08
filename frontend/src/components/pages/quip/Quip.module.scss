@@ -1,7 +1,7 @@
 .quip {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 0;
   width: min(600px, 100%);
   margin: 16px auto;
 
@@ -43,7 +43,6 @@
 
 @media screen and (max-width: 760px) {
   .quip {
-    gap: 0;
     width: calc(100% + 24px);
     padding-bottom: 88px;
     margin: -12px -12px 0;
