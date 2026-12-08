@@ -1,0 +1,15 @@
+@use '../mixin' as button;
+
+.link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  transition: background 0.1s, color 0.1s;
+  vertical-align: middle;
+
+  @include button.icon_colors;
+}

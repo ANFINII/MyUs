@@ -14,11 +14,10 @@ import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
+import ButtonLink from 'components/parts/Button/Link'
 import { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
-import IconArrow from 'components/parts/Icon/Arrow'
 import Toggle from 'components/parts/Input/Toggle'
-import Link from 'components/parts/Link'
 import SelectionBar from 'components/widgets/SelectionBar'
 import ManageEncodeStatus from '../EncodeStatus'
 import ManageHeader from '../Header'
@@ -152,9 +151,7 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
       cellClass: style.detail,
       cell: (m) =>
         (m.encodeStatus === undefined || m.encodeStatus === EncodeStatus.Upgrading || m.encodeStatus === EncodeStatus.Done) && (
-          <Link href={`/media/${path}/${m.ulid}`} className={style.detail_link}>
-            <IconArrow size="20" type="circle" />
-          </Link>
+          <ButtonLink href={`/media/${path}/${m.ulid}`} background="row_gray" />
         ),
     },
     publish: {

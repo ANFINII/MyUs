@@ -16,9 +16,8 @@ import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Avatar from 'components/parts/Avatar'
 import Button from 'components/parts/Button'
+import ButtonLink from 'components/parts/Button/Link'
 import { Column } from 'components/parts/DataTable'
-import IconArrow from 'components/parts/Icon/Arrow'
-import Link from 'components/parts/Link'
 import SelectionBar from 'components/widgets/SelectionBar'
 import ManageHeader from '../_container/Header'
 import ManageTable from '../_container/Table'
@@ -126,9 +125,7 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
       className: style.narrow,
       cellClass: style.detail,
       cell: (r) => (
-        <Link href={`/userpage/${r.channel.owner.ulid}?channel=${r.channel.ulid}`} className={style.detail_link}>
-          <IconArrow size="20" type="circle" />
-        </Link>
+        <ButtonLink href={`/userpage/${r.channel.owner.ulid}?channel=${r.channel.ulid}`} background="row_gray" />
       ),
     },
     {

@@ -15,11 +15,10 @@ import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
+import ButtonLink from 'components/parts/Button/Link'
 import { Column } from 'components/parts/DataTable'
-import IconArrow from 'components/parts/Icon/Arrow'
 import Input from 'components/parts/Input'
 import SelectBox from 'components/parts/Input/SelectBox'
-import Link from 'components/parts/Link'
 import Modal from 'components/parts/Modal'
 import SelectionBar from 'components/widgets/SelectionBar'
 import ManageHeader from '../_container/Header'
@@ -120,9 +119,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
       className: style.narrow,
       cellClass: style.detail,
       cell: (s) => (
-        <Link href={`/userpage/series/${s.ulid}`} className={style.detail_link}>
-          <IconArrow size="20" type="circle" />
-        </Link>
+        <ButtonLink href={`/userpage/series/${s.ulid}`} background="row_gray" />
       ),
     },
     {

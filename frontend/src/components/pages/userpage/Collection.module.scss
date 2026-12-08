@@ -193,22 +193,6 @@
     flex-shrink: 0;
     width: 32px;
   }
-
-  .detail_link {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 32px;
-    height: 32px;
-    color: rgb(130, 135, 145);
-    border-radius: 4px;
-    transition: background 0.1s, color 0.1s;
-
-    &:hover {
-      color: rgb(40, 100, 200);
-      background: rgb(220, 235, 255);
-    }
-  }
 }
 
 @media screen and (max-width: 760px) {
