@@ -43,6 +43,7 @@ import { useVideoPip } from 'components/hooks/useVideoPip'
 import { useWatch } from 'components/hooks/useWatch'
 import ButtonClose from 'components/parts/Button/Close'
 import IconFullscreen from 'components/parts/Icon/Fullscreen'
+import IconPlay from 'components/parts/Icon/Play'
 import IconSkip from 'components/parts/Icon/Skip'
 import IconTheater from 'components/parts/Icon/Theater'
 import VideoButtonTooltip from './ButtonTooltip'
@@ -182,7 +183,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
 
       {isBreak && renderBreak && <div className={style.break}>{renderBreak(handleBreakEnd)}</div>}
 
-      <PlayButton className={style.big_play} render={(props) => <button {...props} />} />
+      <PlayButton className={style.big_play} render={(props) => <button {...props}><IconPlay size="30" type="play" /></button>} />
 
       <VolumeIndicator.Root className={style.volume_indicator} aria-hidden="true">
         <VolumeIndicator.Fill className={style.volume_indicator_fill}>
@@ -190,7 +191,9 @@ export default function VideoSkin(props: Props): React.JSX.Element {
         </VolumeIndicator.Fill>
       </VolumeIndicator.Root>
 
-      <StatusIndicator.Root actions={['togglePaused']} className={style.pause_indicator} aria-hidden="true" />
+      <StatusIndicator.Root actions={['togglePaused']} className={style.pause_indicator} aria-hidden="true">
+        <IconPlay size="30" type="play" />
+      </StatusIndicator.Root>
 
       <SeekIndicator.Root className={style.seek_indicator} aria-hidden="true">
         <SeekIndicator.Value />
@@ -227,7 +230,14 @@ export default function VideoSkin(props: Props): React.JSX.Element {
           <Tooltip.Provider>
             <Controls.Group className={style.row}>
               <VideoButtonTooltip>
-                <PlayButton className={style.play} render={(props) => <button {...props} />} />
+                <PlayButton
+                  className={style.play}
+                  render={(props, state) => (
+                    <button {...props}>
+                      <IconPlay size="26" type={state.paused || state.ended ? 'play' : 'pause'} className={style.play_icon} />
+                    </button>
+                  )}
+                />
               </VideoButtonTooltip>
               <VideoButtonTooltip>
                 <SeekButton
@@ -235,7 +245,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
                   className={cx(style.button, style.optional)}
                   render={(props) => (
                     <button {...props}>
-                      <IconSkip size="20" type="back" />
+                      <IconSkip size="20" type="back" className={style.skip_icon} />
                     </button>
                   )}
                 />
@@ -246,7 +256,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
                   className={cx(style.button, style.optional)}
                   render={(props) => (
                     <button {...props}>
-                      <IconSkip size="20" type="forward" />
+                      <IconSkip size="20" type="forward" className={style.skip_icon} />
                     </button>
                   )}
                 />
@@ -257,9 +267,9 @@ export default function VideoSkin(props: Props): React.JSX.Element {
                     className={style.button}
                     render={(props, state) => (
                       <button {...props}>
-                        {state.volumeLevel === 'off' && <VolumeOffIcon />}
-                        {(state.volumeLevel === 'low' || state.volumeLevel === 'medium') && <VolumeLowIcon />}
-                        {state.volumeLevel === 'high' && <VolumeHighIcon />}
+                        {state.volumeLevel === 'off' && <VolumeOffIcon className={style.lib_icon} />}
+                        {(state.volumeLevel === 'low' || state.volumeLevel === 'medium') && <VolumeLowIcon className={style.lib_icon} />}
+                        {state.volumeLevel === 'high' && <VolumeHighIcon className={style.lib_icon} />}
                       </button>
                     )}
                   />
@@ -279,13 +289,13 @@ export default function VideoSkin(props: Props): React.JSX.Element {
               <VideoButtonTooltip>
                 <AirPlayButton
                   className={cx(style.button, style.optional)}
-                  render={(props, state) => <button {...props}>{state.state === 'connected' ? <AirPlayExitIcon /> : <AirPlayEnterIcon />}</button>}
+                  render={(props, state) => <button {...props}>{state.state === 'connected' ? <AirPlayExitIcon className={style.lib_icon} /> : <AirPlayEnterIcon className={style.lib_icon} />}</button>}
                 />
               </VideoButtonTooltip>
               <VideoButtonTooltip>
                 <PiPButton
                   className={cx(style.button, style.optional)}
-                  render={(props, state) => <button {...props}>{state.pip ? <PipExitIcon /> : <PipEnterIcon />}</button>}
+                  render={(props, state) => <button {...props}>{state.pip ? <PipExitIcon className={style.lib_icon} /> : <PipEnterIcon className={style.lib_icon} />}</button>}
                 />
               </VideoButtonTooltip>
               <VideoSettingsMenu />
