@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from 'react'
 import cx from 'utils/functions/cx'
+import { useFullscreenLandscape } from 'components/hooks/useFullscreenLandscape'
 import ExImage from 'components/parts/ExImage'
 import IconChevron from 'components/parts/Icon/Chevron'
 import IconFullscreen from 'components/parts/Icon/Fullscreen'
@@ -18,6 +19,7 @@ interface Props {
 export default function ImageViewer(props: Props): React.JSX.Element {
   const { pages, isFillScreen = false, isRtl = false, onPage } = props
 
+  useFullscreenLandscape()
   const viewerRef = useRef<HTMLDivElement>(null)
   const idleRef = useRef<number>(0)
   const [page, setPage] = useState<number>(0)

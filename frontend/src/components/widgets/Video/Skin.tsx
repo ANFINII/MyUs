@@ -22,15 +22,7 @@ import {
   VolumeIndicator,
   VolumeSlider,
 } from '@videojs/react'
-import {
-  AirPlayEnterIcon,
-  AirPlayExitIcon,
-  PipEnterIcon,
-  PipExitIcon,
-  VolumeHighIcon,
-  VolumeLowIcon,
-  VolumeOffIcon,
-} from '@videojs/react/icons'
+import { AirPlayEnterIcon, AirPlayExitIcon, PipEnterIcon, PipExitIcon, VolumeHighIcon, VolumeLowIcon, VolumeOffIcon } from '@videojs/react/icons'
 import { HlsJsVideo } from '@videojs/react/media/hlsjs-video'
 import { MediaType } from 'utils/constants/enum'
 import { barColorMap } from 'utils/constants/map'
@@ -38,6 +30,7 @@ import cx from 'utils/functions/cx'
 import { formatTime } from 'utils/functions/datetime'
 import { SKIP_SECONDS, getVolume, saveVolume } from 'utils/functions/media/common'
 import { clearResumeTime, getResumeTime, saveResumeTime, sceneThumbnails } from 'utils/functions/media/video'
+import { useFullscreenLandscape } from 'components/hooks/useFullscreenLandscape'
 import { useUser } from 'components/hooks/useUser'
 import { useVideoPip } from 'components/hooks/useVideoPip'
 import { useWatch } from 'components/hooks/useWatch'
@@ -73,15 +66,16 @@ export default function VideoSkin(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
   const { user } = useUser()
-  const { open, close } = useVideoPip()
-  const { handleWatchPlay, handleWatchPause, handleWatchTimeUpdate } = useWatch(MediaType.Video, isAdvertise ? '' : ulid)
+  useFullscreenLandscape()
   const store = usePlayer()
   const duration = usePlayer((s) => s.duration)
-  const [resumeTime, setResumeTime] = useState<number>(0)
-  const [isBreak, setIsBreak] = useState<boolean>(false)
+  const { open, close } = useVideoPip()
+  const { handleWatchPlay, handleWatchPause, handleWatchTimeUpdate } = useWatch(MediaType.Video, isAdvertise ? '' : ulid)
   const mediaRef = useRef<HTMLVideoElement>(null)
   const savedTimeRef = useRef<number>(0)
   const nextBreakRef = useRef<number>(AD_BREAK_SECONDS)
+  const [resumeTime, setResumeTime] = useState<number>(0)
+  const [isBreak, setIsBreak] = useState<boolean>(false)
 
   const thumbnails = sceneThumbnails(scene, duration)
 
@@ -183,7 +177,14 @@ export default function VideoSkin(props: Props): React.JSX.Element {
 
       {isBreak && renderBreak && <div className={style.break}>{renderBreak(handleBreakEnd)}</div>}
 
-      <PlayButton className={style.big_play} render={(props) => <button {...props}><IconPlay size="30" type="play" /></button>} />
+      <PlayButton
+        className={style.big_play}
+        render={(props) => (
+          <button {...props}>
+            <IconPlay size="30" type="play" />
+          </button>
+        )}
+      />
 
       <VolumeIndicator.Root className={style.volume_indicator} aria-hidden="true">
         <VolumeIndicator.Fill className={style.volume_indicator_fill}>
@@ -289,7 +290,9 @@ export default function VideoSkin(props: Props): React.JSX.Element {
               <VideoButtonTooltip>
                 <AirPlayButton
                   className={cx(style.button, style.optional)}
-                  render={(props, state) => <button {...props}>{state.state === 'connected' ? <AirPlayExitIcon className={style.lib_icon} /> : <AirPlayEnterIcon className={style.lib_icon} />}</button>}
+                  render={(props, state) => (
+                    <button {...props}>{state.state === 'connected' ? <AirPlayExitIcon className={style.lib_icon} /> : <AirPlayEnterIcon className={style.lib_icon} />}</button>
+                  )}
                 />
               </VideoButtonTooltip>
               <VideoButtonTooltip>
@@ -309,7 +312,11 @@ export default function VideoSkin(props: Props): React.JSX.Element {
               <VideoButtonTooltip>
                 <FullscreenButton
                   className={style.button}
-                  render={(props, state) => <button {...props}><IconFullscreen size="16" weight="bold" type={state.fullscreen ? 'exit' : 'enter'} className={style.fullscreen} /></button>}
+                  render={(props, state) => (
+                    <button {...props}>
+                      <IconFullscreen size="16" weight="bold" type={state.fullscreen ? 'exit' : 'enter'} className={style.fullscreen} />
+                    </button>
+                  )}
                 />
               </VideoButtonTooltip>
             </Controls.Group>
