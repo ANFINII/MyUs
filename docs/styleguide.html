@@ -171,6 +171,13 @@
         font-size: 11px;
         color: #888;
       }
+      .vt .grp td {
+        padding: 4px 8px;
+        font-size: 11px;
+        font-weight: 600;
+        color: #888;
+        background: #f6f7f9;
+      }
       .vt code,
       .vt th {
         white-space: nowrap;
@@ -1951,7 +1958,7 @@
           ホバーしたときに変わる色を、SCSS の
           <code>:hover</code> の中から全部数えたものです。背景 81 か所（29
           種類）、文字の色 45 か所（15 種類）、枠の色 14 か所（11
-          種類）です。回数が多い順に並べています。
+          種類）です。色の系統（灰・白・黒、青、紫、赤・ピンク、橙・黄、緑・青緑）ごとに、明るい順に並べています。
         </p>
         <h3>背景（background）</h3>
         <table class="vt">
@@ -1964,6 +1971,71 @@
             </tr>
           </thead>
           <tbody>
+            <tr class="grp">
+              <td colspan="4">灰・白・黒</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  style="display: inline-block; border-radius: 6px; padding: 0"
+                  ><span
+                    class="demo"
+                    style="
+                      background: rgb(255, 255, 255);
+                      width: 56px;
+                      border-radius: 6px;
+                    "
+                  ></span
+                ></span>
+              </td>
+              <td><code>rgb(255, 255, 255)</code></td>
+              <td>1</td>
+              <td><b>行・項目・カード</b>：MessageItem</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  style="
+                    display: inline-block;
+                    background: #8a8f9a;
+                    border-radius: 6px;
+                    padding: 0;
+                  "
+                  ><span
+                    class="demo"
+                    style="
+                      background: rgba(255, 255, 255, 0.15);
+                      width: 56px;
+                      border-radius: 6px;
+                    "
+                  ></span
+                ></span>
+              </td>
+              <td><code>rgba(255, 255, 255, 0.15)</code></td>
+              <td>1</td>
+              <td><b>アイコンのボタン</b>：AudioPlayer</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  style="display: inline-block; border-radius: 6px; padding: 0"
+                  ><span
+                    class="demo"
+                    style="
+                      background: rgb(245, 245, 245);
+                      width: 56px;
+                      border-radius: 6px;
+                    "
+                  ></span
+                ></span>
+              </td>
+              <td><code>rgb(245, 245, 245)</code></td>
+              <td>6</td>
+              <td>
+                <b>ボタン</b>：Button・ArrowButton・PageButton ／
+                <b>行・項目・カード</b>：Analytics・LyricEditor・Delete
+              </td>
+            </tr>
             <tr>
               <td>
                 <span
@@ -1996,118 +2068,6 @@
                   ><span
                     class="demo"
                     style="
-                      background: rgb(235, 245, 255);
-                      width: 56px;
-                      border-radius: 6px;
-                    "
-                  ></span
-                ></span>
-              </td>
-              <td><code>rgb(235, 245, 255)</code></td>
-              <td>14</td>
-              <td>
-                <b>行・項目・カード</b
-                >：Edit（プレイリスト・シリーズの行 2 か所）・Collection・Relation・ColorSelect・ImageListEditor・Reaction・ActionList
-                ／ <b>メニュー・ナビ</b>：SectionNav（項目・戻る・開閉ボタン 3 か所）・SideMenu（2 か所）・SearchTagBar（矢印）
-              </td>
-
-            </tr>
-            <tr>
-              <td>
-                <span
-                  style="
-                    display: inline-block;
-                    background: #8a8f9a;
-                    border-radius: 6px;
-                    padding: 0;
-                  "
-                  ><span
-                    class="demo"
-                    style="
-                      background: rgba(0, 105, 255, 0.6);
-                      width: 56px;
-                      border-radius: 6px;
-                    "
-                  ></span
-                ></span>
-              </td>
-              <td><code>rgba(0, 105, 255, 0.6)</code></td>
-              <td>7</td>
-              <td>
-                <b>アイコンのボタン</b
-                >：ButtonClose・ButtonExpand・ButtonCircle・MiniPlayer・Video（バーのボタン） ／
-                <b>リンク・文字</b>：BlogArticle
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <span
-                  style="display: inline-block; border-radius: 6px; padding: 0"
-                  ><span
-                    class="demo"
-                    style="
-                      background: rgb(245, 245, 245);
-                      width: 56px;
-                      border-radius: 6px;
-                    "
-                  ></span
-                ></span>
-              </td>
-              <td><code>rgb(245, 245, 245)</code></td>
-              <td>6</td>
-              <td>
-                <b>ボタン</b>：Button・ArrowButton・PageButton ／
-                <b>行・項目・カード</b>：Analytics・LyricEditor・Delete
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <span
-                  style="display: inline-block; border-radius: 6px; padding: 0"
-                  ><span
-                    class="demo"
-                    style="
-                      background: rgb(30, 120, 240);
-                      width: 56px;
-                      border-radius: 6px;
-                    "
-                  ></span
-                ></span>
-              </td>
-              <td><code>rgb(30, 120, 240)</code></td>
-              <td>4</td>
-              <td>
-                <b>アイコンのボタン</b>：Popup ／
-                <b>ボタン</b>：Button・PageButton・SendButton
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <span
-                  style="display: inline-block; border-radius: 6px; padding: 0"
-                  ><span
-                    class="demo"
-                    style="
-                      background: rgb(245, 250, 255);
-                      width: 56px;
-                      border-radius: 6px;
-                    "
-                  ></span
-                ></span>
-              </td>
-              <td><code>rgb(245, 250, 255)</code></td>
-              <td>3</td>
-              <td>
-                <b>行・項目・カード</b>：Manage（管理画面のカード）・MediaLink・MessageItem（チャットのメッセージの行）
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <span
-                  style="display: inline-block; border-radius: 6px; padding: 0"
-                  ><span
-                    class="demo"
-                    style="
                       background: rgb(225, 225, 225);
                       width: 56px;
                       border-radius: 6px;
@@ -2126,25 +2086,20 @@
             <tr>
               <td>
                 <span
-                  style="
-                    display: inline-block;
-                    background: #8a8f9a;
-                    border-radius: 6px;
-                    padding: 0;
-                  "
+                  style="display: inline-block; border-radius: 6px; padding: 0"
                   ><span
                     class="demo"
                     style="
-                      background: rgba(0, 105, 255, 0.4);
+                      background: rgb(220, 220, 220);
                       width: 56px;
                       border-radius: 6px;
                     "
                   ></span
                 ></span>
               </td>
-              <td><code>rgba(0, 105, 255, 0.4)</code></td>
-              <td>3</td>
-              <td><b>メニュー・ナビ</b>：Video（設定のメニュー） ／ <b>その他</b>：Audio・Video</td>
+              <td><code>rgb(220, 220, 220)</code></td>
+              <td>1</td>
+              <td><b>メニュー・ナビ</b>：SearchTagBar</td>
             </tr>
             <tr>
               <td>
@@ -2153,16 +2108,16 @@
                   ><span
                     class="demo"
                     style="
-                      background: rgb(135, 30, 235);
+                      background: rgb(120, 120, 120);
                       width: 56px;
                       border-radius: 6px;
                     "
                   ></span
                 ></span>
               </td>
-              <td><code>rgb(135, 30, 235)</code></td>
-              <td>2</td>
-              <td><b>ボタン</b>：Button・SendButton</td>
+              <td><code>rgb(120, 120, 120)</code></td>
+              <td>1</td>
+              <td><b>その他</b>：scrollbar</td>
             </tr>
             <tr>
               <td>
@@ -2171,16 +2126,16 @@
                   ><span
                     class="demo"
                     style="
-                      background: rgb(255, 230, 200);
+                      background: rgb(60, 60, 60);
                       width: 56px;
                       border-radius: 6px;
                     "
                   ></span
                 ></span>
               </td>
-              <td><code>rgb(255, 230, 200)</code></td>
-              <td>2</td>
-              <td><b>メニュー・ナビ</b>：DropMenu</td>
+              <td><code>rgb(60, 60, 60)</code></td>
+              <td>1</td>
+              <td><b>ボタン</b>：SelectionBar</td>
             </tr>
             <tr>
               <td>
@@ -2220,16 +2175,19 @@
                   ><span
                     class="demo"
                     style="
-                      background: rgba(255, 255, 255, 0.15);
+                      background: rgba(0, 0, 0, 0.1);
                       width: 56px;
                       border-radius: 6px;
                     "
                   ></span
                 ></span>
               </td>
-              <td><code>rgba(255, 255, 255, 0.15)</code></td>
+              <td><code>rgba(0, 0, 0, 0.1)</code></td>
               <td>1</td>
               <td><b>アイコンのボタン</b>：AudioPlayer</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">青</td>
             </tr>
             <tr>
               <td>
@@ -2238,16 +2196,59 @@
                   ><span
                     class="demo"
                     style="
-                      background: rgb(220, 220, 220);
+                      background: rgb(245, 250, 255);
                       width: 56px;
                       border-radius: 6px;
                     "
                   ></span
                 ></span>
               </td>
-              <td><code>rgb(220, 220, 220)</code></td>
+              <td><code>rgb(245, 250, 255)</code></td>
+              <td>3</td>
+              <td>
+                <b>行・項目・カード</b>：Manage（管理画面のカード）・MediaLink・MessageItem（チャットのメッセージの行）
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  style="display: inline-block; border-radius: 6px; padding: 0"
+                  ><span
+                    class="demo"
+                    style="
+                      background: rgb(235, 245, 255);
+                      width: 56px;
+                      border-radius: 6px;
+                    "
+                  ></span
+                ></span>
+              </td>
+              <td><code>rgb(235, 245, 255)</code></td>
+              <td>14</td>
+              <td>
+                <b>行・項目・カード</b
+                >：Edit（プレイリスト・シリーズの行 2 か所）・Collection・Relation・ColorSelect・ImageListEditor・Reaction・ActionList
+                ／ <b>メニュー・ナビ</b>：SectionNav（項目・戻る・開閉ボタン 3 か所）・SideMenu（2 か所）・SearchTagBar（矢印）
+              </td>
+
+            </tr>
+            <tr>
+              <td>
+                <span
+                  style="display: inline-block; border-radius: 6px; padding: 0"
+                  ><span
+                    class="demo"
+                    style="
+                      background: rgb(235, 240, 250);
+                      width: 56px;
+                      border-radius: 6px;
+                    "
+                  ></span
+                ></span>
+              </td>
+              <td><code>rgb(235, 240, 250)</code></td>
               <td>1</td>
-              <td><b>メニュー・ナビ</b>：SearchTagBar</td>
+              <td><b>行・項目・カード</b>：EditArea</td>
             </tr>
             <tr>
               <td>
@@ -2277,42 +2278,6 @@
                   ><span
                     class="demo"
                     style="
-                      background: rgb(0, 165, 160);
-                      width: 56px;
-                      border-radius: 6px;
-                    "
-                  ></span
-                ></span>
-              </td>
-              <td><code>rgb(0, 165, 160)</code></td>
-              <td>1</td>
-              <td><b>ボタン</b>：Square</td>
-            </tr>
-            <tr>
-              <td>
-                <span
-                  style="display: inline-block; border-radius: 6px; padding: 0"
-                  ><span
-                    class="demo"
-                    style="
-                      background: rgb(235, 240, 250);
-                      width: 56px;
-                      border-radius: 6px;
-                    "
-                  ></span
-                ></span>
-              </td>
-              <td><code>rgb(235, 240, 250)</code></td>
-              <td>1</td>
-              <td><b>行・項目・カード</b>：EditArea</td>
-            </tr>
-            <tr>
-              <td>
-                <span
-                  style="display: inline-block; border-radius: 6px; padding: 0"
-                  ><span
-                    class="demo"
-                    style="
                       background: rgb(50, 110, 235);
                       width: 56px;
                       border-radius: 6px;
@@ -2331,16 +2296,126 @@
                   ><span
                     class="demo"
                     style="
-                      background: rgb(120, 120, 120);
+                      background: rgb(30, 120, 240);
                       width: 56px;
                       border-radius: 6px;
                     "
                   ></span
                 ></span>
               </td>
-              <td><code>rgb(120, 120, 120)</code></td>
+              <td><code>rgb(30, 120, 240)</code></td>
+              <td>4</td>
+              <td>
+                <b>アイコンのボタン</b>：Popup ／
+                <b>ボタン</b>：Button・PageButton・SendButton
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  style="
+                    display: inline-block;
+                    background: #8a8f9a;
+                    border-radius: 6px;
+                    padding: 0;
+                  "
+                  ><span
+                    class="demo"
+                    style="
+                      background: rgba(0, 105, 255, 0.6);
+                      width: 56px;
+                      border-radius: 6px;
+                    "
+                  ></span
+                ></span>
+              </td>
+              <td><code>rgba(0, 105, 255, 0.6)</code></td>
+              <td>7</td>
+              <td>
+                <b>アイコンのボタン</b
+                >：ButtonClose・ButtonExpand・ButtonCircle・MiniPlayer・Video（バーのボタン） ／
+                <b>リンク・文字</b>：BlogArticle
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  style="
+                    display: inline-block;
+                    background: #8a8f9a;
+                    border-radius: 6px;
+                    padding: 0;
+                  "
+                  ><span
+                    class="demo"
+                    style="
+                      background: rgba(0, 105, 255, 0.4);
+                      width: 56px;
+                      border-radius: 6px;
+                    "
+                  ></span
+                ></span>
+              </td>
+              <td><code>rgba(0, 105, 255, 0.4)</code></td>
+              <td>3</td>
+              <td><b>メニュー・ナビ</b>：Video（設定のメニュー） ／ <b>その他</b>：Audio・Video</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  style="display: inline-block; border-radius: 6px; padding: 0"
+                  ><span
+                    class="demo"
+                    style="
+                      background: rgb(30, 120, 200);
+                      width: 56px;
+                      border-radius: 6px;
+                    "
+                  ></span
+                ></span>
+              </td>
+              <td><code>rgb(30, 120, 200)</code></td>
               <td>1</td>
-              <td><b>その他</b>：scrollbar</td>
+              <td><b>その他</b>：Resizer</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  style="display: inline-block; border-radius: 6px; padding: 0"
+                  ><span
+                    class="demo"
+                    style="
+                      background: rgb(40, 60, 130);
+                      width: 56px;
+                      border-radius: 6px;
+                    "
+                  ></span
+                ></span>
+              </td>
+              <td><code>rgb(40, 60, 130)</code></td>
+              <td>1</td>
+              <td><b>ボタン</b>：Guide</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">紫</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  style="display: inline-block; border-radius: 6px; padding: 0"
+                  ><span
+                    class="demo"
+                    style="
+                      background: rgb(135, 30, 235);
+                      width: 56px;
+                      border-radius: 6px;
+                    "
+                  ></span
+                ></span>
+              </td>
+              <td><code>rgb(135, 30, 235)</code></td>
+              <td>2</td>
+              <td><b>ボタン</b>：Button・SendButton</td>
             </tr>
             <tr>
               <td>
@@ -2360,6 +2435,27 @@
               <td>1</td>
               <td><b>ボタン</b>：Square</td>
             </tr>
+            <tr class="grp">
+              <td colspan="4">赤・ピンク</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  style="display: inline-block; border-radius: 6px; padding: 0"
+                  ><span
+                    class="demo"
+                    style="
+                      background: rgb(255, 240, 240);
+                      width: 56px;
+                      border-radius: 6px;
+                    "
+                  ></span
+                ></span>
+              </td>
+              <td><code>rgb(255, 240, 240)</code></td>
+              <td>1</td>
+              <td><b>行・項目・カード</b>：ActionList</td>
+            </tr>
             <tr>
               <td>
                 <span
@@ -2378,6 +2474,9 @@
               <td>1</td>
               <td><b>ボタン</b>：Button</td>
             </tr>
+            <tr class="grp">
+              <td colspan="4">橙・黄</td>
+            </tr>
             <tr>
               <td>
                 <span
@@ -2385,15 +2484,15 @@
                   ><span
                     class="demo"
                     style="
-                      background: rgb(255, 215, 170);
+                      background: rgb(255, 230, 200);
                       width: 56px;
                       border-radius: 6px;
                     "
                   ></span
                 ></span>
               </td>
-              <td><code>rgb(255, 215, 170)</code></td>
-              <td>1</td>
+              <td><code>rgb(255, 230, 200)</code></td>
+              <td>2</td>
               <td><b>メニュー・ナビ</b>：DropMenu</td>
             </tr>
             <tr>
@@ -2421,52 +2520,19 @@
                   ><span
                     class="demo"
                     style="
-                      background: rgb(255, 240, 240);
+                      background: rgb(255, 215, 170);
                       width: 56px;
                       border-radius: 6px;
                     "
                   ></span
                 ></span>
               </td>
-              <td><code>rgb(255, 240, 240)</code></td>
+              <td><code>rgb(255, 215, 170)</code></td>
               <td>1</td>
-              <td><b>行・項目・カード</b>：ActionList</td>
+              <td><b>メニュー・ナビ</b>：DropMenu</td>
             </tr>
-            <tr>
-              <td>
-                <span
-                  style="display: inline-block; border-radius: 6px; padding: 0"
-                  ><span
-                    class="demo"
-                    style="
-                      background: rgb(255, 255, 255);
-                      width: 56px;
-                      border-radius: 6px;
-                    "
-                  ></span
-                ></span>
-              </td>
-              <td><code>rgb(255, 255, 255)</code></td>
-              <td>1</td>
-              <td><b>行・項目・カード</b>：MessageItem</td>
-            </tr>
-            <tr>
-              <td>
-                <span
-                  style="display: inline-block; border-radius: 6px; padding: 0"
-                  ><span
-                    class="demo"
-                    style="
-                      background: rgb(30, 120, 200);
-                      width: 56px;
-                      border-radius: 6px;
-                    "
-                  ></span
-                ></span>
-              </td>
-              <td><code>rgb(30, 120, 200)</code></td>
-              <td>1</td>
-              <td><b>その他</b>：Resizer</td>
+            <tr class="grp">
+              <td colspan="4">緑・青緑</td>
             </tr>
             <tr>
               <td>
@@ -2493,57 +2559,16 @@
                   ><span
                     class="demo"
                     style="
-                      background: rgb(40, 60, 130);
+                      background: rgb(0, 165, 160);
                       width: 56px;
                       border-radius: 6px;
                     "
                   ></span
                 ></span>
               </td>
-              <td><code>rgb(40, 60, 130)</code></td>
+              <td><code>rgb(0, 165, 160)</code></td>
               <td>1</td>
-              <td><b>ボタン</b>：Guide</td>
-            </tr>
-            <tr>
-              <td>
-                <span
-                  style="display: inline-block; border-radius: 6px; padding: 0"
-                  ><span
-                    class="demo"
-                    style="
-                      background: rgb(60, 60, 60);
-                      width: 56px;
-                      border-radius: 6px;
-                    "
-                  ></span
-                ></span>
-              </td>
-              <td><code>rgb(60, 60, 60)</code></td>
-              <td>1</td>
-              <td><b>ボタン</b>：SelectionBar</td>
-            </tr>
-            <tr>
-              <td>
-                <span
-                  style="
-                    display: inline-block;
-                    background: #8a8f9a;
-                    border-radius: 6px;
-                    padding: 0;
-                  "
-                  ><span
-                    class="demo"
-                    style="
-                      background: rgba(0, 0, 0, 0.1);
-                      width: 56px;
-                      border-radius: 6px;
-                    "
-                  ></span
-                ></span>
-              </td>
-              <td><code>rgba(0, 0, 0, 0.1)</code></td>
-              <td>1</td>
-              <td><b>アイコンのボタン</b>：AudioPlayer</td>
+              <td><b>ボタン</b>：Square</td>
             </tr>
           </tbody>
         </table>
@@ -2558,19 +2583,8 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>
-                <span style="font-weight: 600; color: rgb(0, 100, 255)"
-                  >あア Abc</span
-                >
-              </td>
-              <td><code>rgb(0, 100, 255)</code></td>
-              <td>12</td>
-              <td>
-                <b>行・項目・カード</b>：Analytics・ImageListEditor・EditArea・Relation ／
-                <b>メニュー・ナビ</b>：SideMenu・SearchTagBar・SectionNav ／
-                <b>リンク・文字</b>：View・Hashtags
-              </td>
+            <tr class="grp">
+              <td colspan="4">灰・白・黒</td>
             </tr>
             <tr>
               <td>
@@ -2587,6 +2601,16 @@
             </tr>
             <tr>
               <td>
+                <span style="font-weight: 600; color: rgba(255, 255, 255, 0.85)"
+                  >あア Abc</span
+                >
+              </td>
+              <td><code>rgba(255, 255, 255, 0.85)</code></td>
+              <td>1</td>
+              <td><b>行・項目・カード</b>：Lyric</td>
+            </tr>
+            <tr>
+              <td>
                 <span style="font-weight: 600; color: rgb(100, 100, 100)"
                   >あア Abc</span
                 >
@@ -2597,6 +2621,70 @@
                 <b>アイコンのボタン</b
                 >：ButtonClose・ButtonExpand・ButtonCircle・ActionButton・ImageViewer ／
                 <b>タブ</b>：Tabs
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span style="font-weight: 600; color: rgb(70, 70, 70)"
+                  >あア Abc</span
+                >
+              </td>
+              <td><code>rgb(70, 70, 70)</code></td>
+              <td>2</td>
+              <td>
+                <b>アイコンのボタン</b
+                >：ButtonClose・ButtonExpand・ButtonCircle・DropMenu（通知の ×）
+              </td>
+
+            </tr>
+            <tr class="grp">
+              <td colspan="4">青</td>
+            </tr>
+            <tr>
+              <td>
+                <span style="font-weight: 600; color: rgb(70, 130, 255)"
+                  >あア Abc</span
+                >
+              </td>
+              <td><code>rgb(70, 130, 255)</code></td>
+              <td>1</td>
+              <td><b>リンク・文字</b>：Reply</td>
+            </tr>
+            <tr>
+              <td>
+                <span style="font-weight: 600; color: rgb(40, 130, 250)"
+                  >あア Abc</span
+                >
+              </td>
+              <td><code>rgb(40, 130, 250)</code></td>
+              <td>1</td>
+              <td><b>行・項目・カード</b>：Manage（管理画面のカードのアイコン）</td>
+            </tr>
+            <tr>
+              <td>
+                <span style="font-weight: 600; color: rgb(0, 100, 255)"
+                  >あア Abc</span
+                >
+              </td>
+              <td><code>rgb(0, 100, 255)</code></td>
+              <td>12</td>
+              <td>
+                <b>行・項目・カード</b>：Analytics・ImageListEditor・EditArea・Relation ／
+                <b>メニュー・ナビ</b>：SideMenu・SearchTagBar・SectionNav ／
+                <b>リンク・文字</b>：View・Hashtags
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span style="font-weight: 600; color: rgb(0, 130, 255)"
+                  >あア Abc</span
+                >
+              </td>
+              <td><code>rgb(0, 130, 255)</code></td>
+              <td>2</td>
+              <td>
+                                <b>メニュー・ナビ</b>：SearchTagBar ／
+                <b>リンク・文字</b>：Hashtags
               </td>
             </tr>
             <tr>
@@ -2615,26 +2703,16 @@
             </tr>
             <tr>
               <td>
-                <span style="font-weight: 600; color: rgb(0, 130, 255)"
+                <span style="font-weight: 600; color: rgb(7, 11, 43)"
                   >あア Abc</span
                 >
               </td>
-              <td><code>rgb(0, 130, 255)</code></td>
-              <td>2</td>
-              <td>
-                                <b>メニュー・ナビ</b>：SearchTagBar ／
-                <b>リンク・文字</b>：Hashtags
-              </td>
+              <td><code>rgb(7, 11, 43)</code></td>
+              <td>1</td>
+              <td><b>行・項目・カード</b>：Toc</td>
             </tr>
-            <tr>
-              <td>
-                <span style="font-weight: 600; color: rgb(100, 220, 150)"
-                  >あア Abc</span
-                >
-              </td>
-              <td><code>rgb(100, 220, 150)</code></td>
-              <td>2</td>
-              <td><b>その他</b>：Setting・AvatarInput</td>
+            <tr class="grp">
+              <td colspan="4">橙・黄</td>
             </tr>
             <tr>
               <td>
@@ -2648,35 +2726,26 @@
             </tr>
             <tr>
               <td>
-                <span style="font-weight: 600; color: rgb(70, 70, 70)"
+                <span style="font-weight: 600; color: rgb(250, 130, 0)"
                   >あア Abc</span
                 >
               </td>
-              <td><code>rgb(70, 70, 70)</code></td>
+              <td><code>rgb(250, 130, 0)</code></td>
+              <td>1</td>
+              <td><b>メニュー・ナビ</b>：DropMenu</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">緑・青緑</td>
+            </tr>
+            <tr>
+              <td>
+                <span style="font-weight: 600; color: rgb(100, 220, 150)"
+                  >あア Abc</span
+                >
+              </td>
+              <td><code>rgb(100, 220, 150)</code></td>
               <td>2</td>
-              <td>
-                <b>アイコンのボタン</b
-                >：ButtonClose・ButtonExpand・ButtonCircle・DropMenu（通知の ×）
-              </td>
-
-            </tr>
-            <tr>
-              <td>
-                <span style="font-weight: 600; color: rgb(40, 130, 250)"
-                  >あア Abc</span
-                >
-              </td>
-              <td><code>rgb(40, 130, 250)</code></td>
-              <td>1</td>
-              <td><b>行・項目・カード</b>：Manage（管理画面のカードのアイコン）</td>
-            </tr>
-            <tr>
-              <td>
-                <span style="font-weight: 600; color: #222">あア Abc</span>
-              </td>
-              <td><code>inherit</code></td>
-              <td>1</td>
-              <td><b>アイコンのボタン</b>：TextEditor</td>
+              <td><b>その他</b>：Setting・AvatarInput</td>
             </tr>
             <tr>
               <td>
@@ -2690,16 +2759,6 @@
             </tr>
             <tr>
               <td>
-                <span style="font-weight: 600; color: rgb(250, 130, 0)"
-                  >あア Abc</span
-                >
-              </td>
-              <td><code>rgb(250, 130, 0)</code></td>
-              <td>1</td>
-              <td><b>メニュー・ナビ</b>：DropMenu</td>
-            </tr>
-            <tr>
-              <td>
                 <span style="font-weight: 600; color: rgb(30, 170, 110)"
                   >あア Abc</span
                 >
@@ -2708,35 +2767,16 @@
               <td>1</td>
               <td><b>リンク・文字</b>：Repost</td>
             </tr>
-            <tr>
-              <td>
-                <span style="font-weight: 600; color: rgb(7, 11, 43)"
-                  >あア Abc</span
-                >
-              </td>
-              <td><code>rgb(7, 11, 43)</code></td>
-              <td>1</td>
-              <td><b>行・項目・カード</b>：Toc</td>
+            <tr class="grp">
+              <td colspan="4">そのほか</td>
             </tr>
             <tr>
               <td>
-                <span style="font-weight: 600; color: rgb(70, 130, 255)"
-                  >あア Abc</span
-                >
+                <span style="font-weight: 600; color: #222">あア Abc</span>
               </td>
-              <td><code>rgb(70, 130, 255)</code></td>
+              <td><code>inherit</code></td>
               <td>1</td>
-              <td><b>リンク・文字</b>：Reply</td>
-            </tr>
-            <tr>
-              <td>
-                <span style="font-weight: 600; color: rgba(255, 255, 255, 0.85)"
-                  >あア Abc</span
-                >
-              </td>
-              <td><code>rgba(255, 255, 255, 0.85)</code></td>
-              <td>1</td>
-              <td><b>行・項目・カード</b>：Lyric</td>
+              <td><b>アイコンのボタン</b>：TextEditor</td>
             </tr>
           </tbody>
         </table>
@@ -2751,27 +2791,8 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>
-                <span
-                  class="demo"
-                  style="border: 2px solid rgb(100, 220, 150); width: 56px"
-                ></span>
-              </td>
-              <td><code>rgb(100, 220, 150)</code></td>
-              <td>2</td>
-              <td><b>その他</b>：Setting・AvatarInput</td>
-            </tr>
-            <tr>
-              <td>
-                <span
-                  class="demo"
-                  style="border: 2px solid rgb(150, 190, 230); width: 56px"
-                ></span>
-              </td>
-              <td><code>rgb(150, 190, 230)</code></td>
-              <td>2</td>
-              <td><b>行・項目・カード</b>：MediaLink・MessageLink</td>
+            <tr class="grp">
+              <td colspan="4">灰・白・黒</td>
             </tr>
             <tr>
               <td>
@@ -2788,12 +2809,12 @@
               <td>
                 <span
                   class="demo"
-                  style="border: 2px solid rgb(10, 110, 250); width: 56px"
+                  style="border: 2px solid rgb(160, 160, 160); width: 56px"
                 ></span>
               </td>
-              <td><code>rgb(10, 110, 250)</code></td>
+              <td><code>rgb(160, 160, 160)</code></td>
               <td>1</td>
-              <td><b>行・項目・カード</b>：DataTable</td>
+              <td><b>行・項目・カード</b>：MessagePoll</td>
             </tr>
             <tr>
               <td>
@@ -2810,12 +2831,15 @@
               <td>
                 <span
                   class="demo"
-                  style="border: 2px solid rgb(160, 160, 160); width: 56px"
+                  style="border: 2px solid rgb(50, 50, 50); width: 56px"
                 ></span>
               </td>
-              <td><code>rgb(160, 160, 160)</code></td>
+              <td><code>rgb(50, 50, 50)</code></td>
               <td>1</td>
-              <td><b>行・項目・カード</b>：MessagePoll</td>
+              <td><b>その他</b>：LightBox</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">青</td>
             </tr>
             <tr>
               <td>
@@ -2832,23 +2856,12 @@
               <td>
                 <span
                   class="demo"
-                  style="border: 2px solid rgb(30, 120, 240); width: 56px"
+                  style="border: 2px solid rgb(150, 190, 230); width: 56px"
                 ></span>
               </td>
-              <td><code>rgb(30, 120, 240)</code></td>
-              <td>1</td>
-              <td><b>ボタン</b>：PageButton</td>
-            </tr>
-            <tr>
-              <td>
-                <span
-                  class="demo"
-                  style="border: 1px solid rgb(40, 130, 250); width: 56px"
-                ></span>
-              </td>
-              <td><code>rgb(40, 130, 250)</code></td>
-              <td>1</td>
-              <td><b>行・項目・カード</b>：Manage（管理画面のカード）</td>
+              <td><code>rgb(150, 190, 230)</code></td>
+              <td>2</td>
+              <td><b>行・項目・カード</b>：MediaLink・MessageLink</td>
             </tr>
             <tr>
               <td>
@@ -2865,12 +2878,48 @@
               <td>
                 <span
                   class="demo"
-                  style="border: 2px solid rgb(50, 50, 50); width: 56px"
+                  style="border: 1px solid rgb(40, 130, 250); width: 56px"
                 ></span>
               </td>
-              <td><code>rgb(50, 50, 50)</code></td>
+              <td><code>rgb(40, 130, 250)</code></td>
               <td>1</td>
-              <td><b>その他</b>：LightBox</td>
+              <td><b>行・項目・カード</b>：Manage（管理画面のカード）</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(30, 120, 240); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(30, 120, 240)</code></td>
+              <td>1</td>
+              <td><b>ボタン</b>：PageButton</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(10, 110, 250); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(10, 110, 250)</code></td>
+              <td>1</td>
+              <td><b>行・項目・カード</b>：DataTable</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">緑・青緑</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(100, 220, 150); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(100, 220, 150)</code></td>
+              <td>2</td>
+              <td><b>その他</b>：Setting・AvatarInput</td>
             </tr>
           </tbody>
         </table>
