@@ -112,6 +112,7 @@ export function useScrollbar(): void {
     }
 
     const showThumb = (element: Element, axes: Axis[]) => {
+      if ('resizing' in document.documentElement.dataset) return
       axes.forEach((axis) => moveThumb(element, axis))
       scheduleHide(element)
     }
