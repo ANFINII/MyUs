@@ -4,10 +4,8 @@ import { AnalyticsTocItem } from 'types/internal/analytics'
 import { AnalyticsIn } from 'api/schema/analytics'
 import { AnalyticsPeriod, MediaType } from 'utils/constants/enum'
 import { useRouter } from 'components/hooks/useRouter'
-import Button from 'components/parts/Button'
-import IconCollapse from 'components/parts/Icon/Collapse'
-import IconExpand from 'components/parts/Icon/Expand'
 import SelectBox from 'components/parts/Input/SelectBox'
+import AnalyticsSideFold from './Fold'
 import AnalyticsSidePeriod from './Period'
 import AnalyticsSideToc from './Toc'
 import AnalyticsRange from '../Range'
@@ -65,12 +63,7 @@ export default function AnalyticsSide(props: Props): React.JSX.Element {
       <div className={style.side_line} />
       <AnalyticsSideToc items={tabItems} selected={tab} onSelect={onTab} />
       <div className={style.side_line} />
-      <Button
-        name={t(isAllClosed ? 'manage.analytics.openAll' : 'manage.analytics.closeAll')}
-        icon={isAllClosed ? <IconExpand size="16" /> : <IconCollapse size="16" />}
-        className={style.side_button}
-        onClick={onToggleAll}
-      />
+      <AnalyticsSideFold isAllClosed={isAllClosed} onToggleAll={onToggleAll} />
     </aside>
   )
 }
