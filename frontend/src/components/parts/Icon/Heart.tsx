@@ -1,8 +1,8 @@
-type HeartType = 'on' | 'off'
+type Type = 'on' | 'off'
 
 interface Props {
   size: string
-  type: HeartType
+  type: Type
   className?: string
 }
 
