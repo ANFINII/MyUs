@@ -273,7 +273,7 @@
 .quips {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 0;
   width: min(600px, 100%);
   margin: 16px auto;
 }
