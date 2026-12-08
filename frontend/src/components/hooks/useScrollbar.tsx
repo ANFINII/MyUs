@@ -2,7 +2,8 @@ import { useEffect } from 'react'
 
 type Axis = 'x' | 'y'
 
-const SCROLLBAR_HIDE_MS = 2000
+const SCROLLBAR_HIDE_MS = 1000
+const RESIZE_IDLE_MS = 200
 const THUMB_CLASS = 'scrollbar_thumb'
 const THUMB_WIDTH = 14
 const THUMB_MIN_LENGTH = 32
@@ -28,6 +29,9 @@ export function useScrollbar(): void {
     const thumbs = { x: new WeakMap<Element, HTMLDivElement>(), y: new WeakMap<Element, HTMLDivElement>() }
     const tracks = new WeakMap<HTMLDivElement, number>()
     const dragging = new WeakSet<Element>()
+    const active = new Set<Element>()
+    let resizedAt = -RESIZE_IDLE_MS
+    let frame = 0
 
     const createThumb = (element: Element, axis: Axis) => {
       const thumb = document.createElement('div')
@@ -64,7 +68,10 @@ export function useScrollbar(): void {
 
     const moveThumb = (element: Element, axis: Axis) => {
       const { pos, size, view } = metrics(element, axis)
-      if (size <= view) return
+      if (size <= view) {
+        thumbs[axis].get(element)?.remove()
+        return
+      }
       if (getComputedStyle(element).scrollbarWidth === 'none') return
       const thumb = thumbs[axis].get(element) ?? createThumb(element, axis)
       if (!thumb.isConnected) document.body.append(thumb)
@@ -104,9 +111,21 @@ export function useScrollbar(): void {
       timers.set(element, window.setTimeout(() => hideThumb(element), SCROLLBAR_HIDE_MS))
     }
 
+    const sync = () => {
+      frame = 0
+      active.forEach((element) => {
+        const shown = AXES.filter((axis) => thumbs[axis].get(element)?.isConnected)
+        if (!shown.length) active.delete(element)
+        shown.forEach((axis) => moveThumb(element, axis))
+      })
+      if (active.size) frame = window.requestAnimationFrame(sync)
+    }
+
     const showThumb = (element: Element, axes: Axis[]) => {
-      if ('resizing' in document.documentElement.dataset) return
+      if ('resizing' in document.documentElement.dataset || performance.now() - resizedAt < RESIZE_IDLE_MS) return
       axes.forEach((axis) => moveThumb(element, axis))
+      active.add(element)
+      if (!frame) frame = window.requestAnimationFrame(sync)
       scheduleHide(element)
     }
 
@@ -115,9 +134,17 @@ export function useScrollbar(): void {
       showThumb(e.target, AXES)
     }
 
+    const handleResize = () => {
+      resizedAt = performance.now()
+      document.querySelectorAll(`.${THUMB_CLASS}`).forEach((thumb) => thumb.remove())
+    }
+
     document.addEventListener('scroll', handleScroll, true)
+    window.addEventListener('resize', handleResize)
     return () => {
       document.removeEventListener('scroll', handleScroll, true)
+      window.removeEventListener('resize', handleResize)
+      window.cancelAnimationFrame(frame)
     }
   }, [])
 }
