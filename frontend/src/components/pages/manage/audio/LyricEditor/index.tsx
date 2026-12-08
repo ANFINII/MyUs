@@ -147,7 +147,7 @@ export default function LyricEditor(props: Props): React.JSX.Element {
                       </button>
                     </>
                   )}
-                  <button type="button" title={t('manage.lyric.addRow')} className={style.icon} onClick={() => handleAddRow(index)}>
+                  <button type="button" title={t('manage.lyric.addRow')} className={cx(style.icon, style.white)} onClick={() => handleAddRow(index)}>
                     <IconPlus size="14" />
                   </button>
                   <ButtonClose title={t('manage.lyric.deleteRow')} onClick={() => handleDeleteRow(index)} />
