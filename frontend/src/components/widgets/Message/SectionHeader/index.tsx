@@ -46,7 +46,7 @@ export default function SectionHeader(props: Props): React.JSX.Element {
         </div>
       </div>
       <button type="button" className={style.button} title={t('message.detail')} onClick={onContent}>
-        <IconInfo size="20" type="line" />
+        <IconInfo size="20" />
       </button>
     </div>
   )

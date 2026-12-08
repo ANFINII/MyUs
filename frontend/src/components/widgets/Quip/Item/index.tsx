@@ -9,13 +9,11 @@ import cx from 'utils/functions/cx'
 import { linkItems, removeMediaLinks } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
-import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import ActionButton from 'components/parts/Action/Button'
 import AvatarLink from 'components/parts/Avatar/Link'
 import CountLike from 'components/parts/Count/Like'
-import CountReply from 'components/parts/Count/Reply'
 import CountRepost from 'components/parts/Count/Repost'
 import ExImage from 'components/parts/ExImage'
 import IconEdit from 'components/parts/Icon/Edit'
@@ -33,17 +31,13 @@ import style from './QuipItem.module.scss'
 
 interface Props {
   quip: QuipOut
-  isReply?: boolean
-  isDetail?: boolean
-  replyCount?: number
   onDelete: (ulid: string) => void
 }
 
 export default function QuipItem(props: Props): React.JSX.Element {
-  const { quip, isReply = false, isDetail = false, replyCount = quip.replyCount, onDelete } = props
+  const { quip, onDelete } = props
   const { ulid, author, channel, reposter, images, createdAt } = quip
 
-  const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
   const { formatDatetime, formatTimeAgo } = useDatetime()
@@ -71,8 +65,6 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const handleEditModal = () => setIsEditModal(!isEditModal)
   const handleDeleteModal = () => setIsDeleteModal(!isDeleteModal)
   const handleNoteModal = () => setIsNoteModal(!isNoteModal)
-
-  const handleReply = () => router.push(`/quip/${ulid}`)
 
   const handleLike = async () => {
     const ret = await postLikeQuip({ ulid })
@@ -150,61 +142,80 @@ export default function QuipItem(props: Props): React.JSX.Element {
           <span>{t('quip.reposted', { nickname: reposter.nickname })}</span>
         </div>
       )}
-      <div className={style.row}>
-        <div className={style.side}>
-          <AvatarLink src={author.avatar} ulid={author.ulid} title={author.nickname} tab={UserpageTab.Quip} />
-          {notes.length > 0 && <div className={style.line} />}
-        </div>
-        <VStack gap="2" className={cx(style.body, notes.length > 0 && style.has_next)}>
-          <div className={style.info}>
-            <span className={style.name}>{author.nickname}</span>
-            {channel && <span className={style.channel}>{channel.name}</span>}
-            <time>{formatTimeAgo(createdAt)}</time>
-            {editedAt && <time title={formatDatetime(editedAt)}>{t('quip.edited')}</time>}
-          </div>
-          {bodyText && <p className={style.text}>{bodyText}</p>}
-          {links.map((link) => (
-            <div key={link.item.href} className={style.media}>
-              {link.kind === 'media' ? <MediaLink item={link.item} /> : <PageLink item={link.item} />}
-            </div>
-          ))}
-          {images.length > 0 && (
-            <div className={style.images} data-count={images.length}>
-              {images.map((image) => (
-                <ExImage key={image.image} src={image.image} className={style.image} />
-              ))}
-            </div>
-          )}
-          <HStack gap="6" className={cx(style.actions, 'fs_12')}>
-            <CountLike isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
-            {!isReply && <CountReply disable={isDetail} count={replyCount} title={t('quip.reply.label')} onClick={handleReply} />}
-            {!isReply && <CountRepost isRepost={isRepost} disable={!user.isActive || isAuthor} count={repostCount} title={t('quip.repost')} onClick={handleRepost} />}
-          </HStack>
-        </VStack>
-        <ActionButton open={isMenu} onMenu={handleMenu} size="s" isRound disabled={!isAuthor} actionItems={actionItems} />
-      </div>
-      {notes.map((note, index) => (
-        <div key={note.ulid} className={style.row}>
+      <div className={cx(reposter && style.repost_box)}>
+        <div className={style.row}>
           <div className={style.side}>
-            <AvatarLink size="s" src={author.avatar} ulid={author.ulid} title={author.nickname} tab={UserpageTab.Quip} />
-            {index < notes.length - 1 && <div className={style.line} />}
+            <AvatarLink src={author.avatar} ulid={author.ulid} title={author.nickname} tab={UserpageTab.Quip} />
+            {notes.length > 0 && <div className={style.line} />}
           </div>
-          <VStack gap="1" className={cx(style.body, index < notes.length - 1 && style.has_next)}>
-            <div className={style.note_info}>
+          <VStack gap="2" className={cx(style.body, notes.length > 0 && style.has_next)}>
+            <div className={style.info}>
               <span className={style.name}>{author.nickname}</span>
-              <span>{t('quip.note.label')}</span>
-              <time title={formatDatetime(note.createdAt)}>{formatTimeAgo(note.createdAt)}</time>
+              {channel && <span className={style.channel}>{channel.name}</span>}
+              <time>{formatTimeAgo(createdAt)}</time>
+              {editedAt && <time title={formatDatetime(editedAt)}>{t('quip.edited')}</time>}
             </div>
-            <p className={style.text}>{note.text}</p>
+            {bodyText && <p className={style.text}>{bodyText}</p>}
+            {links.map((link) => (
+              <div key={link.item.href} className={style.media}>
+                {link.kind === 'media' ? <MediaLink item={link.item} /> : <PageLink item={link.item} />}
+              </div>
+            ))}
+            {images.length > 0 && (
+              <div className={style.images} data-count={images.length}>
+                {images.map((image) => (
+                  <ExImage key={image.image} src={image.image} className={style.image} />
+                ))}
+              </div>
+            )}
+            <HStack gap="6" className={cx(style.actions, 'fs_12')}>
+              <CountRepost isRepost={isRepost} disable={!user.isActive || isAuthor} count={repostCount} title={t('quip.repost')} onClick={handleRepost} />
+              <CountLike isLike={isLike} disable={!user.isActive} size="14" count={likeCount} onClick={handleLike} />
+            </HStack>
           </VStack>
-          <ActionButton open={menuNoteUlid === note.ulid} onMenu={handleNoteMenu(note.ulid)} size="s" isRound disabled={!isAuthor} actionItems={noteActionItems(note)} />
+          <ActionButton open={isMenu} onMenu={handleMenu} size="s" isRound disabled={!isAuthor} actionItems={actionItems} />
         </div>
-      ))}
+        {notes.map((note, index) => (
+          <div key={note.ulid} className={style.row}>
+            <div className={style.side}>
+              <AvatarLink size="s" src={author.avatar} ulid={author.ulid} title={author.nickname} tab={UserpageTab.Quip} />
+              {index < notes.length - 1 && <div className={style.line} />}
+            </div>
+            <VStack gap="1" className={cx(style.body, index < notes.length - 1 && style.has_next)}>
+              <div className={style.note_info}>
+                <span className={style.name}>{author.nickname}</span>
+                <span>{t('quip.note.label')}</span>
+                <time title={formatDatetime(note.createdAt)}>{formatTimeAgo(note.createdAt)}</time>
+              </div>
+              <p className={style.text}>{note.text}</p>
+            </VStack>
+            <ActionButton open={menuNoteUlid === note.ulid} onMenu={handleNoteMenu(note.ulid)} size="s" isRound disabled={!isAuthor} actionItems={noteActionItems(note)} />
+          </div>
+        ))}
+      </div>
       <QuipEditModal open={isEditModal} ulid={ulid} text={text} hasImage={images.length > 0} onClose={handleEditModal} onUpdate={handleUpdate} />
       <QuipNoteModal open={isNoteModal} ulid={ulid} onClose={handleNoteModal} onSave={handleNoteCreate} />
       {editNote && <QuipNoteModal key={editNote.ulid} open ulid={ulid} note={editNote} onClose={handleNoteEditClose} onSave={handleNoteUpdate} />}
-      {deleteNote && <DeleteModal open title={t('modal.quipNoteDelete.title')} content={t('modal.quipNoteDelete.confirm')} item={{ author, createdAt: deleteNote.createdAt, text: deleteNote.text }} loading={loading} onClose={handleNoteDeleteClose} onAction={handleNoteDelete} />}
-      <DeleteModal open={isDeleteModal} title={t('modal.quipDelete.title')} content={t('modal.quipDelete.confirm')} item={{ author, createdAt, text }} loading={loading} onClose={handleDeleteModal} onAction={handleDelete} />
+      {deleteNote && (
+        <DeleteModal
+          open
+          title={t('modal.quipNoteDelete.title')}
+          content={t('modal.quipNoteDelete.confirm')}
+          item={{ author, createdAt: deleteNote.createdAt, text: deleteNote.text }}
+          loading={loading}
+          onClose={handleNoteDeleteClose}
+          onAction={handleNoteDelete}
+        />
+      )}
+      <DeleteModal
+        open={isDeleteModal}
+        title={t('modal.quipDelete.title')}
+        content={t('modal.quipDelete.confirm')}
+        item={{ author, createdAt, text }}
+        loading={loading}
+        onClose={handleDeleteModal}
+        onAction={handleDelete}
+      />
     </article>
   )
 }

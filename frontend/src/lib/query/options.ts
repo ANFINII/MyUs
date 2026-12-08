@@ -57,7 +57,6 @@ export const messageLinksQuery = (ulids: string[]) =>
 
 export const quipsQuery = (tab: QuipTab) => queryOptions({ queryKey: queryKeys.quips(tab), queryFn: () => toQuery(getQuipsByTab(tab, quipParams)), refetchOnMount: false })
 export const quipQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.quip(ulid), queryFn: () => toQuery(getQuip(ulid)), refetchOnMount: false })
-export const quipRepliesQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.quipReplies(ulid), queryFn: () => toQuery(getQuips({ parent: ulid, ...quipParams })), refetchOnMount: false })
 
 export const seriesQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaSeries(ulid), queryFn: () => toQuery(getSeries(ulid)), refetchOnMount: false })
 

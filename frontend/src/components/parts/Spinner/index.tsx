@@ -1,10 +1,8 @@
 import cx from 'utils/functions/cx'
 import style from './Spinner.module.scss'
 
-type SpinnerColor = 'white' | 'gray' | 'blue'
-
 interface Props {
-  color?: SpinnerColor
+  color?: 'white' | 'gray' | 'blue'
   size?: 's' | 'm' | 'l'
   className?: string
 }

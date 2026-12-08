@@ -105,7 +105,8 @@
     visibility: hidden;
     align-self: center;
 
-    &:hover {
+    &.close:hover {
+      color: rgb(70, 70, 70);
       background: rgb(255, 215, 170);
     }
 

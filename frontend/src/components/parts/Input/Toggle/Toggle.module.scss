@@ -1,6 +1,6 @@
 .toggle {
   width: max-content;
-  color: rgb(0, 40, 80);
+  color: rgb(150, 150, 150);
 
   &:hover {
     cursor: pointer;
@@ -14,7 +14,7 @@
     color: rgb(10, 110, 250);
 
     &.disable {
-      color: rgb(70, 150, 250);
+      color: rgb(150, 200, 255);
     }
   }
 }

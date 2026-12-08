@@ -20,7 +20,7 @@ export default function MediaDescription(props: Props): React.JSX.Element {
     <div className={cx(style.description, isExpand && style.expand, className)}>
       <div className={style.header}>
         <span className={style.title}>{title ?? t('manage.form.content')}</span>
-        <ButtonExpand title={isExpand ? t('action.collapse') : t('action.expand')} size="l" isExpand={isExpand} background="gray" onClick={onExpand} />
+        <ButtonExpand title={isExpand ? t('action.collapse') : t('action.expand')} isExpand={isExpand} background="gray" onClick={onExpand} />
       </div>
       <div className={style.body}>
         <p className={style.content}>{content}</p>

@@ -342,6 +342,19 @@ const { t } = useTranslation()
 - 作成の画面の初期値は `datetimeHour()` にする。`toDate()` にしない
 - 編集の画面では、公開日時を過ぎていたら入力欄を `disabled` にする: `disabled={!(toDate(publishedAt) > toDate())}`
 
+## アイコン
+
+- `parts/Icon/` のアイコンは Bootstrap Icons の SVG をそのまま使い、`d` を公式と変えない。名前は https://icons.getbootstrap.jp/ で探す
+- 公式に同じ意味が無いものだけ独自にし、`scripts/check-icons.mjs` の `ORIGINAL` に部品の名前を足す: `Theater`・`Note`
+- 公式と違う形は `pnpm check` が落とす
+- 線の太さだけ、`d` を変えずに `stroke` を足して合わせている。これは特殊対応なので、勝手に直さず、そろえ直さない。変えるときは先に聞く
+- 線の太さを変えたいアイコンは、数を直接渡さず、引数 `weight` を持たせる。種類は `normal`（初期値）と、`bold` か `thin`。数は部品の中の `STROKE` に閉じ込める。見本は `Fullscreen`
+  - `Cross`: 引数 `weight`。`normal` が初期値で、`bold` は太い。`ButtonClose` の `ICON_WEIGHT` が s・m `bold`、l・xl `normal`、`ICON_SIZE` が s 10・m 12・l 16・xl 24 で、組みで決める。線は s 0.94px、m 1.125px、l 1.25px、xl 1.875px。`viewBox` は公式のまま
+  - `Fullscreen`: 引数 `weight`。`normal` が初期値で、公式のままの 16px の線 1.0px。`bold` は動画で、16px の線 2.0px。足す量で `viewBox` を広げる
+  - `Heart`・`Caret`: 引数 `weight`。`normal` が初期値で公式のまま、`bold` は足す量 0.154。メディア一覧のカードの 14px だけ `bold` で、線 1.0px。`Caret` は `square` の形だけに効く
+  - `Video.module.scss`: 音量・ピクチャーインピクチャー・設定は `.lib_icon` の `stroke-width: 1.8px`。スキップは `.skip_icon` の `stroke-width: 0.6px`
+  - `MiniPlayer.module.scss`: ボタンの `svg path` に `stroke-width: 0.2px`、シャッフルは `0.25px`。`vector-effect: non-scaling-stroke`
+
 ## スタイル
 
 [css.md](css.md) に従う。

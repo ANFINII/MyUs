@@ -31,18 +31,27 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   color: inherit;
   border: none;
-  border-radius: 6px;
+  border-radius: 4px;
   background: none;
+  transition: background 0.1s;
   cursor: pointer;
 
   svg {
     width: 20px;
     height: 20px;
+  }
+
+  &:hover {
+    background: rgba(0, 105, 255, 0.6);
+  }
+
+  &:active {
+    background: rgba(0, 105, 255, 0.8);
   }
 
   &:focus-visible {
@@ -52,29 +61,32 @@
   &[hidden] {
     display: none;
   }
-}
 
-.play {
-  &::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 15px;
-    height: 15px;
-    background: linear-gradient(90deg, currentColor 0 35%, transparent 35% 65%, currentColor 65% 100%);
-    transform: translate(-50%, -50%);
+  .fullscreen {
+    width: 16px;
+    height: 16px;
   }
 
-  &[data-paused]::before,
-  &[data-ended]::before {
-    left: 54%;
-    width: 0;
-    height: 0;
-    border-color: transparent transparent transparent currentColor;
-    border-style: solid;
-    border-width: 9px 0 9px 15px;
-    background: none;
+  .play_icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .lib_icon {
+    path,
+    rect {
+      stroke-width: 1.8px;
+    }
+  }
+
+  .skip_icon {
+    overflow: visible;
+
+    path {
+      stroke: currentColor;
+      stroke-linejoin: round;
+      stroke-width: 0.6px;
+    }
   }
 }
 
@@ -83,21 +95,13 @@
   position: absolute;
   top: 50%;
   left: 50%;
+  display: grid;
+  place-items: center;
   width: 55px;
   height: 55px;
+  color: rgb(255, 255, 255);
   border-radius: calc(infinity * 1px);
   transform: translate(-50%, -50%);
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 54%;
-    border-color: transparent transparent transparent rgb(255, 255, 255);
-    border-style: solid;
-    border-width: 9px 0 9px 15px;
-    transform: translate(-50%, -50%);
-  }
 }
 
 .big_play {
@@ -521,9 +525,13 @@
     background: none;
     cursor: pointer;
 
-    &[data-highlighted],
-    &:hover {
-      background: rgb(40, 40, 40);
+    &:hover,
+    &:focus-visible {
+      background: rgba(0, 105, 255, 0.4);
+    }
+
+    &:active {
+      background: rgba(0, 105, 255, 0.6);
     }
   }
 

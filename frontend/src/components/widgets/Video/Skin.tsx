@@ -22,15 +22,7 @@ import {
   VolumeIndicator,
   VolumeSlider,
 } from '@videojs/react'
-import {
-  AirPlayEnterIcon,
-  AirPlayExitIcon,
-  PipEnterIcon,
-  PipExitIcon,
-  VolumeHighIcon,
-  VolumeLowIcon,
-  VolumeOffIcon,
-} from '@videojs/react/icons'
+import { AirPlayEnterIcon, AirPlayExitIcon, PipEnterIcon, PipExitIcon, VolumeHighIcon, VolumeLowIcon, VolumeOffIcon } from '@videojs/react/icons'
 import { HlsJsVideo } from '@videojs/react/media/hlsjs-video'
 import { MediaType } from 'utils/constants/enum'
 import { barColorMap } from 'utils/constants/map'
@@ -38,11 +30,13 @@ import cx from 'utils/functions/cx'
 import { formatTime } from 'utils/functions/datetime'
 import { SKIP_SECONDS, getVolume, saveVolume } from 'utils/functions/media/common'
 import { clearResumeTime, getResumeTime, saveResumeTime, sceneThumbnails } from 'utils/functions/media/video'
+import { useFullscreenLandscape } from 'components/hooks/useFullscreenLandscape'
 import { useUser } from 'components/hooks/useUser'
 import { useVideoPip } from 'components/hooks/useVideoPip'
 import { useWatch } from 'components/hooks/useWatch'
 import ButtonClose from 'components/parts/Button/Close'
 import IconFullscreen from 'components/parts/Icon/Fullscreen'
+import IconPlay from 'components/parts/Icon/Play'
 import IconSkip from 'components/parts/Icon/Skip'
 import IconTheater from 'components/parts/Icon/Theater'
 import VideoButtonTooltip from './ButtonTooltip'
@@ -72,15 +66,16 @@ export default function VideoSkin(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
   const { user } = useUser()
-  const { open, close } = useVideoPip()
-  const { handleWatchPlay, handleWatchPause, handleWatchTimeUpdate } = useWatch(MediaType.Video, isAdvertise ? '' : ulid)
+  useFullscreenLandscape()
   const store = usePlayer()
   const duration = usePlayer((s) => s.duration)
-  const [resumeTime, setResumeTime] = useState<number>(0)
-  const [isBreak, setIsBreak] = useState<boolean>(false)
+  const { open, close } = useVideoPip()
+  const { handleWatchPlay, handleWatchPause, handleWatchTimeUpdate } = useWatch(MediaType.Video, isAdvertise ? '' : ulid)
   const mediaRef = useRef<HTMLVideoElement>(null)
   const savedTimeRef = useRef<number>(0)
   const nextBreakRef = useRef<number>(AD_BREAK_SECONDS)
+  const [resumeTime, setResumeTime] = useState<number>(0)
+  const [isBreak, setIsBreak] = useState<boolean>(false)
 
   const thumbnails = sceneThumbnails(scene, duration)
 
@@ -182,7 +177,14 @@ export default function VideoSkin(props: Props): React.JSX.Element {
 
       {isBreak && renderBreak && <div className={style.break}>{renderBreak(handleBreakEnd)}</div>}
 
-      <PlayButton className={style.big_play} render={(props) => <button {...props} />} />
+      <PlayButton
+        className={style.big_play}
+        render={(props) => (
+          <button {...props}>
+            <IconPlay size="30" type="play" />
+          </button>
+        )}
+      />
 
       <VolumeIndicator.Root className={style.volume_indicator} aria-hidden="true">
         <VolumeIndicator.Fill className={style.volume_indicator_fill}>
@@ -190,7 +192,9 @@ export default function VideoSkin(props: Props): React.JSX.Element {
         </VolumeIndicator.Fill>
       </VolumeIndicator.Root>
 
-      <StatusIndicator.Root actions={['togglePaused']} className={style.pause_indicator} aria-hidden="true" />
+      <StatusIndicator.Root actions={['togglePaused']} className={style.pause_indicator} aria-hidden="true">
+        <IconPlay size="30" type="play" />
+      </StatusIndicator.Root>
 
       <SeekIndicator.Root className={style.seek_indicator} aria-hidden="true">
         <SeekIndicator.Value />
@@ -227,7 +231,14 @@ export default function VideoSkin(props: Props): React.JSX.Element {
           <Tooltip.Provider>
             <Controls.Group className={style.row}>
               <VideoButtonTooltip>
-                <PlayButton className={style.play} render={(props) => <button {...props} />} />
+                <PlayButton
+                  className={style.play}
+                  render={(props, state) => (
+                    <button {...props}>
+                      <IconPlay size="26" type={state.paused || state.ended ? 'play' : 'pause'} className={style.play_icon} />
+                    </button>
+                  )}
+                />
               </VideoButtonTooltip>
               <VideoButtonTooltip>
                 <SeekButton
@@ -235,7 +246,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
                   className={cx(style.button, style.optional)}
                   render={(props) => (
                     <button {...props}>
-                      <IconSkip size="20" type="back" />
+                      <IconSkip size="20" type="back" className={style.skip_icon} />
                     </button>
                   )}
                 />
@@ -246,7 +257,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
                   className={cx(style.button, style.optional)}
                   render={(props) => (
                     <button {...props}>
-                      <IconSkip size="20" type="forward" />
+                      <IconSkip size="20" type="forward" className={style.skip_icon} />
                     </button>
                   )}
                 />
@@ -257,9 +268,9 @@ export default function VideoSkin(props: Props): React.JSX.Element {
                     className={style.button}
                     render={(props, state) => (
                       <button {...props}>
-                        {state.volumeLevel === 'off' && <VolumeOffIcon />}
-                        {(state.volumeLevel === 'low' || state.volumeLevel === 'medium') && <VolumeLowIcon />}
-                        {state.volumeLevel === 'high' && <VolumeHighIcon />}
+                        {state.volumeLevel === 'off' && <VolumeOffIcon className={style.lib_icon} />}
+                        {(state.volumeLevel === 'low' || state.volumeLevel === 'medium') && <VolumeLowIcon className={style.lib_icon} />}
+                        {state.volumeLevel === 'high' && <VolumeHighIcon className={style.lib_icon} />}
                       </button>
                     )}
                   />
@@ -279,13 +290,15 @@ export default function VideoSkin(props: Props): React.JSX.Element {
               <VideoButtonTooltip>
                 <AirPlayButton
                   className={cx(style.button, style.optional)}
-                  render={(props, state) => <button {...props}>{state.state === 'connected' ? <AirPlayExitIcon /> : <AirPlayEnterIcon />}</button>}
+                  render={(props, state) => (
+                    <button {...props}>{state.state === 'connected' ? <AirPlayExitIcon className={style.lib_icon} /> : <AirPlayEnterIcon className={style.lib_icon} />}</button>
+                  )}
                 />
               </VideoButtonTooltip>
               <VideoButtonTooltip>
                 <PiPButton
                   className={cx(style.button, style.optional)}
-                  render={(props, state) => <button {...props}>{state.pip ? <PipExitIcon /> : <PipEnterIcon />}</button>}
+                  render={(props, state) => <button {...props}>{state.pip ? <PipExitIcon className={style.lib_icon} /> : <PipEnterIcon className={style.lib_icon} />}</button>}
                 />
               </VideoButtonTooltip>
               <VideoSettingsMenu />
@@ -299,7 +312,11 @@ export default function VideoSkin(props: Props): React.JSX.Element {
               <VideoButtonTooltip>
                 <FullscreenButton
                   className={style.button}
-                  render={(props, state) => <button {...props}><IconFullscreen size="20" type={state.fullscreen ? 'exit' : 'enter'} /></button>}
+                  render={(props, state) => (
+                    <button {...props}>
+                      <IconFullscreen size="16" weight="bold" type={state.fullscreen ? 'exit' : 'enter'} className={style.fullscreen} />
+                    </button>
+                  )}
                 />
               </VideoButtonTooltip>
             </Controls.Group>

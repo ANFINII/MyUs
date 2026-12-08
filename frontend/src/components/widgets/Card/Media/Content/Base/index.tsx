@@ -4,7 +4,7 @@ import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
 import IconCaret from 'components/parts/Icon/Caret'
-import IconHand from 'components/parts/Icon/Hand'
+import IconHeart from 'components/parts/Icon/Heart'
 import style from './Base.module.scss'
 
 interface Props {
@@ -31,11 +31,11 @@ export default function CardMediaContentBase(props: Props): React.JSX.Element {
       </div>
       <div className={style.stats}>
         <span className={style.stat}>
-          <IconCaret size="14" />
+          <IconCaret size="14" weight="bold" />
           {formatCount(viewCount)}
         </span>
         <span className={style.stat}>
-          <IconHand size="14" type="off" />
+          <IconHeart size="14" type="off" weight="bold" />
           {formatCount(likeCount)}
         </span>
         <time className={style.time}>{formatTimeAgo(createdAt)}</time>

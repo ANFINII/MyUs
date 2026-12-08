@@ -64,11 +64,11 @@
   .drag_handle {
     display: inline-flex;
     align-items: center;
-    color: rgb(160, 160, 160);
+    color: rgb(130, 135, 145);
     cursor: grab;
 
     &:hover {
-      color: rgb(0, 130, 255);
+      color: rgb(0, 100, 255);
     }
 
     &:active {

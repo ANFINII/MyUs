@@ -17,12 +17,10 @@ const calcPages = (current: number, total: number): (number | '...')[] => {
   return pages
 }
 
-type MarginType = 'mv_16' | 'mv_20'
-
 interface Props {
   currentPage: number
   totalPages: number
-  margin?: MarginType
+  margin?: 'mv_16' | 'mv_20'
   onChange: (page: number) => void
 }
 

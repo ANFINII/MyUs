@@ -49,7 +49,7 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
     <article className={style.large}>
       <div className={style.header}>
         <span className={style.label}>{label}</span>
-        <ButtonExpand title={isOpen ? t('action.collapse') : t('action.expand')} isExpand={isOpen} onClick={onToggle} />
+        <ButtonExpand title={isOpen ? t('action.collapse') : t('action.expand')} size="s" isExpand={isOpen} onClick={onToggle} />
       </div>
       {isOpen && (
         <div className={style.media}>

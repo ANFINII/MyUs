@@ -15,7 +15,7 @@ import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
-import IconInfo from 'components/parts/Icon/Info'
+import IconAlert from 'components/parts/Icon/Alert'
 import Input from 'components/parts/Input'
 import DateSelect from 'components/parts/Input/DateSelect'
 import InputFile from 'components/parts/Input/File'
@@ -103,7 +103,7 @@ export default function AudioCreate(props: Props): React.JSX.Element {
           <Textarea label={t('manage.form.content')} name="content" className={style.content} required error={error} onChange={handleText} />
           <Textarea label={t('manage.form.lyric')} name="lyric" className={style.lyric} value={values.lyric} onChange={handleText} />
           <div className={style.lyric_hint}>
-            <IconInfo size="14" className={style.lyric_hint_icon} />
+            <IconAlert size="14" type="info" className={style.lyric_hint_icon} />
             <span>{t('manage.form.lyricHint')}</span>
             <Button color="purple" size="s" name={t('manage.lyric.open')} disabled={!values.audio} className={style.lyric_hint_button} onClick={handleModal} />
           </div>

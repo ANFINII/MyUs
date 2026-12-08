@@ -1,20 +1,25 @@
-type CaretType = 'square' | 'right' | 'up' | 'down'
+const STROKE = { normal: 0, bold: 0.154 }
 
 interface Props {
   size: string
-  type?: CaretType
+  type?: 'square' | 'right' | 'up' | 'down'
+  weight?: 'normal' | 'bold'
   className?: string
 }
 
 export default function IconCaret(props: Props): React.JSX.Element {
-  const { size, type = 'square', className } = props
+  const { size, type = 'square', weight = 'normal', className } = props
+
+  const stroke = STROKE[weight]
+  const half = stroke / 2
+  const box = 16 + stroke
 
   return (
     <>
       {type === 'square' && (
-        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width={size} height={size} className={className}>
-          <path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2z" />
-          <path d="M5.795 12.456A.5.5 0 0 1 5.5 12V4a.5.5 0 0 1 .832-.374l4.5 4a.5.5 0 0 1 0 .748l-4.5 4a.5.5 0 0 1-.537.082z" />
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" stroke="currentColor" strokeWidth={stroke} strokeLinejoin="round" viewBox={`${-half} ${-half} ${box} ${box}`} width={size} height={size} className={className}>
+          <path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z" />
+          <path d="M5.795 12.456A.5.5 0 0 1 5.5 12V4a.5.5 0 0 1 .832-.374l4.5 4a.5.5 0 0 1 0 .748l-4.5 4a.5.5 0 0 1-.537.082" />
         </svg>
       )}
       {type === 'right' && (

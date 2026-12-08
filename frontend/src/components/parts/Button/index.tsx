@@ -2,11 +2,9 @@ import cx from 'utils/functions/cx'
 import Spinner from 'components/parts/Spinner'
 import style from './Button.module.scss'
 
-type ButtonColor = 'white' | 'blue' | 'purple' | 'red' | 'green' | 'gold'
-
 interface Props {
   name: string
-  color?: ButtonColor
+  color?: 'white' | 'blue' | 'purple' | 'red' | 'green' | 'gold'
   size?: 's' | 'm' | 'l'
   type?: 'submit' | 'reset' | 'button'
   value?: string

@@ -3,8 +3,6 @@ import { useTranslation } from 'react-i18next'
 import cx from 'utils/functions/cx'
 import style from './DataTable.module.scss'
 
-type SortOrder = 'asc' | 'desc'
-
 export interface Column<T> {
   key: string
   header: string
@@ -33,7 +31,7 @@ export default function DataTable<T>(props: Props<T>): React.JSX.Element {
 
   const { t } = useTranslation()
   const [sortKey, setSortKey] = useState<string | null>(null)
-  const [sortOrder, setSortOrder] = useState<SortOrder>('asc')
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc')
 
   const handleSort = (key: string) => {
     if (sortKey === key) {

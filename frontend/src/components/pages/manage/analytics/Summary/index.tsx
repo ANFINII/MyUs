@@ -82,7 +82,7 @@ export default function AnalyticsSummary(props: Props): React.JSX.Element {
               <AnalyticsLegendLine isDash />
               {t('manage.analytics.previousPeriod')}
             </AnalyticsLegendItem>
-            {onToggle && <ButtonExpand title={isOpen ? t('action.collapse') : t('action.expand')} size="l" isExpand={isOpen} onClick={onToggle} />}
+            {onToggle && <ButtonExpand title={isOpen ? t('action.collapse') : t('action.expand')} isExpand={isOpen} onClick={onToggle} />}
           </AnalyticsLegend>
         }
       >

@@ -2,11 +2,9 @@ import cx from 'utils/functions/cx'
 import Spinner from 'components/parts/Spinner'
 import style from './Square.module.scss'
 
-type ButtonColor = 'sakura' | 'emerald'
-
 interface Props {
   name: string
-  color?: ButtonColor
+  color?: 'sakura' | 'emerald'
   type?: 'submit' | 'reset' | 'button'
   value?: string
   className?: string

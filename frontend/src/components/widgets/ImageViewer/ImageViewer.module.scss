@@ -23,7 +23,12 @@
         color: rgba(255, 255, 255, 0.4);
 
         &:hover {
-          background: rgb(40, 40, 40);
+          color: rgb(255, 255, 255);
+          background: rgba(0, 105, 255, 0.6);
+        }
+
+        &:active {
+          background: rgba(0, 105, 255, 0.8);
         }
       }
 
@@ -32,7 +37,7 @@
       }
 
       .active {
-        border-color: rgb(0, 120, 255);
+        border-color: rgb(40, 130, 250);
       }
     }
 
@@ -52,11 +57,10 @@
           width: 55px;
           min-width: 0;
           height: 55px;
-          color: rgb(255, 255, 255);
           border-radius: calc(infinity * 1px);
           background: rgba(0, 0, 0, 0.6);
           transform: translateY(-50%);
-          transition: opacity 0.2s, background 0.2s;
+          transition: opacity 0.2s, color 0.1s, background 0.2s;
 
           &:hover {
             color: rgb(255, 255, 255);
@@ -148,12 +152,11 @@
       flex: 1;
       min-width: 48px;
       color: rgba(255, 255, 255, 0.3);
-      transition: color 0.1s, background 0.1s;
+      transition: color 0.1s;
       cursor: pointer;
 
       &:hover {
-        color: rgba(255, 255, 255, 0.9);
-        background: rgb(40, 40, 40);
+        color: rgb(255, 255, 255);
       }
     }
 
@@ -195,12 +198,13 @@
       align-items: center;
       width: 32px;
       height: 32px;
-      color: rgb(95, 105, 120);
+      color: rgb(150, 150, 150);
       border-radius: 4px;
-      transition: background 0.1s;
+      transition: background 0.1s, color 0.1s;
       cursor: pointer;
 
       &:hover {
+        color: rgb(100, 100, 100);
         background: rgb(240, 240, 240);
       }
     }
@@ -220,7 +224,7 @@
         cursor: pointer;
 
         &.active {
-          border-color: rgb(0, 120, 255);
+          border-color: rgb(40, 130, 250);
           opacity: 1;
         }
 

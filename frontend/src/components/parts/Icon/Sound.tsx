@@ -1,8 +1,6 @@
-type SoundType = 'on' | 'off'
-
 interface Props {
   size: string
-  type?: SoundType
+  type?: 'on' | 'off'
   className?: string
 }
 
