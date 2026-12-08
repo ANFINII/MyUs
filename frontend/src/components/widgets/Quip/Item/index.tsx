@@ -6,7 +6,7 @@ import { deleteQuip, deleteQuipNote, postQuipRepost } from 'api/internal/quip'
 import { QuipNoteOut, QuipOut } from 'api/schema/quip'
 import { FetchError, UserpageTab } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
-import { mediaLinkItems, removeMediaLinks } from 'utils/functions/media/common'
+import { linkItems, removeMediaLinks } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
@@ -25,6 +25,7 @@ import IconTrash from 'components/parts/Icon/Trash'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import MediaLink from 'components/widgets/Media/Link'
+import PageLink from 'components/widgets/Media/Link/Page'
 import DeleteModal from 'components/widgets/Modal/Delete'
 import QuipEditModal from 'components/widgets/Modal/QuipEdit'
 import QuipNoteModal from 'components/widgets/Modal/QuipNote'
@@ -63,8 +64,8 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const [editedAt, setEditedAt] = useState<Date | undefined>(quip.editedAt)
   const [notes, setNotes] = useState<QuipNoteOut[]>(quip.notes)
 
-  const mediaLinks = mediaLinkItems(text)
-  const bodyText = removeMediaLinks(text, mediaLinks)
+  const links = linkItems(text)
+  const bodyText = removeMediaLinks(text, links.map((link) => link.item))
   const isAuthor = author.ulid === user.ulid
   const handleMenu = () => setIsMenu(!isMenu)
   const handleEditModal = () => setIsEditModal(!isEditModal)
@@ -162,9 +163,9 @@ export default function QuipItem(props: Props): React.JSX.Element {
             {editedAt && <time title={formatDatetime(editedAt)}>{t('quip.edited')}</time>}
           </div>
           {bodyText && <p className={style.text}>{bodyText}</p>}
-          {mediaLinks.map((item) => (
-            <div key={item.href} className={style.media}>
-              <MediaLink item={item} />
+          {links.map((link) => (
+            <div key={link.item.href} className={style.media}>
+              {link.kind === 'media' ? <MediaLink item={link.item} /> : <PageLink item={link.item} />}
             </div>
           ))}
           {images.length > 0 && (
