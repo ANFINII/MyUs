@@ -69,9 +69,19 @@
 
 @media screen and (max-width: 760px) {
   .main {
+    --main-header-height: 30px;
     left: 0;
     width: 100%;
     height: calc(100% - 138px);
     padding: 12px;
+
+    .header {
+      position: sticky;
+      top: -12px;
+      padding: 12px 12px 0;
+      margin: -12px -12px 0;
+      background: rgb(255, 255, 255);
+      z-index: 20;
+    }
   }
 }
