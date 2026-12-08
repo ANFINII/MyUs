@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 
 type Axis = 'x' | 'y'
 
-const SCROLLBAR_HIDE_MS = 500
+const SCROLLBAR_HIDE_MS = 1000
 const RESIZE_IDLE_MS = 200
 const THUMB_CLASS = 'scrollbar_thumb'
 const THUMB_WIDTH = 14
