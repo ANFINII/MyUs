@@ -348,6 +348,7 @@ const { t } = useTranslation()
 - 公式に同じ意味が無いものだけ独自にし、`scripts/check-icons.mjs` の `ORIGINAL` に部品の名前を足す: `Theater`・`Note`
 - 公式と違う形は `pnpm check` が落とす
 - 線の太さだけ、`d` を変えずに `stroke` を足して合わせている。これは特殊対応なので、勝手に直さず、そろえ直さない。変えるときは先に聞く
+- 線の太さを変えたいアイコンは、数を直接渡さず、引数 `weight` を持たせる。種類は `normal`（初期値）と、`bold` か `thin`。数は部品の中の `STROKE` に閉じ込める。見本は `Fullscreen`
   - `Cross`: 引数 `stroke`。`ButtonClose` の `ICON_STROKE` が s 0.8・m 0.5・l 0.25・xl 0.25、`ICON_SIZE` が s 10・m 12・l 16・xl 24 で、組みで決める。線は s・m 1.125px、l 1.25px、xl 1.875px。`viewBox` は公式のまま
   - `Fullscreen`: 引数 `weight`。`normal` が初期値で、16px の線 1.25px。`bold` は動画で、16px の線 2.0px。足す量で `viewBox` を広げる
   - `Video.module.scss`: 音量・ピクチャーインピクチャー・設定は `.lib_icon` の `stroke-width: 1.8px`。スキップは `.skip_icon` の `stroke-width: 0.6px`
