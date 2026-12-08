@@ -78,6 +78,16 @@
       stroke-width: 1.8px;
     }
   }
+
+  .skip_icon {
+    overflow: visible;
+
+    path {
+      stroke: currentColor;
+      stroke-linejoin: round;
+      stroke-width: 0.6px;
+    }
+  }
 }
 
 .big_play,

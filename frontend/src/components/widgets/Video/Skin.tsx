@@ -245,7 +245,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
                   className={cx(style.button, style.optional)}
                   render={(props) => (
                     <button {...props}>
-                      <IconSkip size="20" type="back" />
+                      <IconSkip size="20" type="back" className={style.skip_icon} />
                     </button>
                   )}
                 />
@@ -256,7 +256,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
                   className={cx(style.button, style.optional)}
                   render={(props) => (
                     <button {...props}>
-                      <IconSkip size="20" type="forward" />
+                      <IconSkip size="20" type="forward" className={style.skip_icon} />
                     </button>
                   )}
                 />
