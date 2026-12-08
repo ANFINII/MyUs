@@ -60,3 +60,13 @@
 
 - メディアクエリは、コンポーネントの SCSS ファイルの中に書く
 - デスクトップを基本にし、`max-width` で狭い画面向けに上書きする: `@media screen and (max-width: 760px)`
+
+## スタイルガイドの数
+
+`docs/styleguide.html` の回数は、`frontend/src` の `**/*.scss` を数える。
+
+- 余白: `padding*`・`margin*`・`gap` の宣言の中の px を、1 つずつ数える
+- 角丸: `border-radius` の値ごとに数える。`6px 6px 0 0` のような上だけ丸い形は別に数える
+- transition: 宣言ごとに、含まれる秒数を 1 回数える
+- font-size・`@media` の `max-width`・`box-shadow`・`z-index`: 値ごとに数える
+- ホバーの色: `&:hover` の直下の `background`・`color`・`border-color` を値ごとに数える。入れ子の中は、手で足す
