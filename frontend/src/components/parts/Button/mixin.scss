@@ -17,6 +17,24 @@
     }
   }
 
+  &.row_gray {
+    color: rgb(130, 135, 145);
+
+    &:hover {
+      color: rgb(40, 100, 200);
+      background: rgb(225, 225, 225);
+    }
+  }
+
+  &.row_blue {
+    color: rgb(130, 135, 145);
+
+    &:hover {
+      color: rgb(40, 100, 200);
+      background: rgb(220, 235, 255);
+    }
+  }
+
   &.dark {
     color: rgb(255, 255, 255);
 

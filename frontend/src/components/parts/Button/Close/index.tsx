@@ -5,7 +5,7 @@ import style from './Close.module.scss'
 
 type Size = 's' | 'm' | 'l' | 'xl'
 type Weight = 'thin' | 'regular'
-type Background = 'white' | 'gray' | 'dark' | 'image'
+type Background = 'white' | 'gray' | 'row_gray' | 'row_blue' | 'dark' | 'image'
 
 const ICON_SIZE: Record<Size, string> = { s: '10', m: '12', l: '14', xl: '24' }
 

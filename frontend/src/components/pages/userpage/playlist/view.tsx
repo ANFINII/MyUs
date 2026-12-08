@@ -11,10 +11,9 @@ import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
 import AvatarLink from 'components/parts/Avatar/Link'
 import Button from 'components/parts/Button'
+import ButtonLink from 'components/parts/Button/Link'
 import ExImage from 'components/parts/ExImage'
-import IconArrow from 'components/parts/Icon/Arrow'
 import IconPlaylist from 'components/parts/Icon/Playlist'
-import Link from 'components/parts/Link'
 import ShareButton from 'components/widgets/Button/Share'
 import Empty from 'components/widgets/Status/Empty'
 import style from '../Collection.module.scss'
@@ -93,9 +92,7 @@ export default function UserpagePlaylist(props: Props): React.JSX.Element {
                   <span className={style.duration}>{durations[audio.ulid]}</span>
                   <span className={style.view}>{formatCount(audio.viewCount)}</span>
                   <span className={style.detail} onClick={handleStop}>
-                    <Link href={`/media/audio/${audio.ulid}`} className={style.detail_link}>
-                      <IconArrow size="20" type="circle" />
-                    </Link>
+                    <ButtonLink href={`/media/audio/${audio.ulid}`} background="row_blue" />
                   </span>
                   <time className={style.date}>{formatNumericDate(audio.publishedAt)}</time>
                 </div>

@@ -182,6 +182,10 @@ export default [
     rules: { 'no-restricted-imports': partsImports(['Avatar', 'Link']) },
   },
   {
+    files: ['src/components/parts/Button/Link/**'],
+    rules: { 'no-restricted-imports': partsImports(['Link']) },
+  },
+  {
     files: ['src/components/parts/Input/SelectBox/**'],
     rules: { 'no-restricted-imports': partsImports(['Select']) },
   },

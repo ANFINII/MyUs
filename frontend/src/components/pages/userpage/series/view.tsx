@@ -8,9 +8,8 @@ import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
 import AvatarLink from 'components/parts/Avatar/Link'
 import Button from 'components/parts/Button'
+import ButtonLink from 'components/parts/Button/Link'
 import ExImage from 'components/parts/ExImage'
-import IconArrow from 'components/parts/Icon/Arrow'
-import Link from 'components/parts/Link'
 import ShareButton from 'components/widgets/Button/Share'
 import Empty from 'components/widgets/Status/Empty'
 import style from '../Collection.module.scss'
@@ -81,9 +80,7 @@ export default function UserpageSeries(props: Props): React.JSX.Element {
                 <div className={style.columns}>
                   <span className={style.view}>{formatCount(item.viewCount)}</span>
                   <span className={style.detail} onClick={handleStop}>
-                    <Link href={`/media/${mediaPath}/${item.ulid}`} className={style.detail_link}>
-                      <IconArrow size="20" type="circle" />
-                    </Link>
+                    <ButtonLink href={`/media/${mediaPath}/${item.ulid}`} background="row_blue" />
                   </span>
                   <time className={style.date}>{formatNumericDate(item.publishedAt)}</time>
                 </div>
