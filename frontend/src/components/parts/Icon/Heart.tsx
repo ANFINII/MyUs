@@ -1,8 +1,6 @@
-type Type = 'on' | 'off'
-
 interface Props {
   size: string
-  type: Type
+  type: 'on' | 'off'
   className?: string
 }
 
