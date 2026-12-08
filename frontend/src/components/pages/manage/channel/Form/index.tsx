@@ -56,7 +56,7 @@ export default function ChannelForm(props: Props): React.JSX.Element {
             <label className={style.label}>{t('setting.mypage.membership')}</label>
             <div className={style.member}>
               <span>{membership.price}</span>
-              <Button color="white" size="s" name={membership.action} onClick={membership.onClick} />
+              <Button color="gold" size="s" name={membership.action} onClick={membership.onClick} />
             </div>
           </div>
         )}
