@@ -9,3 +9,9 @@ export interface AnalyticsCard {
   previousValues: number[]
   formatValue: (value: number) => string
 }
+
+export interface AnalyticsTocItem<T extends string> {
+  key: T
+  label: string
+  color: 'main' | 'reach' | 'watch' | 'reaction' | 'viewer'
+}
