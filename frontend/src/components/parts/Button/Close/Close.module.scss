@@ -12,14 +12,6 @@
   transition: background 0.1s, color 0.1s;
   cursor: pointer;
 
-  svg path {
-    stroke-width: 1.5px;
-  }
-
-  &.thin svg path {
-    stroke-width: 1.2px;
-  }
-
   &.s {
     width: 20px;
     height: 20px;
