@@ -12,14 +12,14 @@ interface Props {
   type?: 'defalt' | 'table'
   size?: 's' | 'm' | 'l'
   search?: Search
-  isFooter?: boolean
   isHeader?: boolean
+  isFooter?: boolean
   button?: React.ReactNode
   children: React.ReactNode
 }
 
 export default function Main(props: Props): React.JSX.Element {
-  const { title, metaTitle, type = 'defalt', size, search, isFooter = type === 'table', isHeader = true, button, children } = props
+  const { title, metaTitle, type = 'defalt', size, search, isHeader = true, isFooter = type === 'table', button, children } = props
 
   const { t } = useTranslation()
   const { user } = useUser()
