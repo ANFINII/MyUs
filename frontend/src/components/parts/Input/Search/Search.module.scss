@@ -80,8 +80,8 @@
   }
 }
 
-/* 1024pxまでの幅の場合に適応される  */
-@media screen and (max-width: 1024px) {
+/* 960pxまでの幅の場合に適応される  */
+@media screen and (max-width: 960px) {
   .input {
     width: 330px;
   }
