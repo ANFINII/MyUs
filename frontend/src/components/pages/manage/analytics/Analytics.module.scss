@@ -508,6 +508,7 @@
   .thumbnail {
     width: 120px;
     min-width: 120px;
+    max-width: 120px;
 
     img {
       width: 96px;
@@ -518,7 +519,8 @@
   }
 
   .title {
-    min-width: 200px;
+    min-width: 160px;
+    max-width: 240px;
   }
 
   .title_link {

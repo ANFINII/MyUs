@@ -30,6 +30,8 @@ export default function AnalyticsSale(props: Props): React.JSX.Element {
     {
       key: 'title',
       header: t('manage.table.title'),
+      sortable: true,
+      sortValue: (s) => s.title,
       className: style.title,
       cell: (s) => (
         <Link href={`/manage/analytics/${mediaPathMap[s.mediaType]}/${s.ulid}?period=${period}`} className={style.title_link}>

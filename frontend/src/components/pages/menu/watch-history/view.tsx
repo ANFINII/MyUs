@@ -73,6 +73,8 @@ export default function WatchHistory(props: Props): React.JSX.Element {
     {
       key: 'title',
       header: t('manage.table.title'),
+      sortable: true,
+      sortValue: (w) => w.title,
       className: style.title,
       cell: (w) => (
         <Link href={`/media/${mediaPathMap[w.mediaType]}/${w.ulid}`} className={style.title_link}>
