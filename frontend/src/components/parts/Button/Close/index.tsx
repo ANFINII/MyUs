@@ -7,7 +7,7 @@ type Size = 's' | 'm' | 'l' | 'xl'
 type Background = 'white' | 'gray' | 'row_gray' | 'row_blue' | 'dark' | 'image'
 
 const ICON_SIZE: Record<Size, string> = { s: '10', m: '12', l: '16', xl: '24' }
-const ICON_STROKE: Record<Size, number> = { s: 0.67, m: 0.27, l: 0.27, xl: 0.27 }
+const ICON_STROKE: Record<Size, number> = { s: 0.9, m: 0.27, l: 0.27, xl: 0.27 }
 
 interface Props {
   title?: string
