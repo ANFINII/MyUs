@@ -4,10 +4,10 @@ import IconCross from 'components/parts/Icon/Cross'
 import style from './Close.module.scss'
 
 type Size = 's' | 'm' | 'l' | 'xl'
-type Background = 'white' | 'gray' | 'row_gray' | 'row_blue' | 'dark' | 'image'
+type Background = 'white' | 'gray' | 'row_gray' | 'row_blue' | 'dark' | 'dark_gray' | 'image'
 
 const ICON_SIZE: Record<Size, string> = { s: '10', m: '12', l: '16', xl: '24' }
-const ICON_STROKE: Record<Size, number> = { s: 0.9, m: 0.27, l: 0.27, xl: 0.27 }
+const ICON_STROKE: Record<Size, number> = { s: 0.8, m: 0.5, l: 0.25, xl: 0.25 }
 
 interface Props {
   title?: string
