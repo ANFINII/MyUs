@@ -70,9 +70,10 @@
   }
 
   .checkbox {
-    width: 40px;
-    max-width: 40px;
-    padding: 8px 0;
+    width: 42px;
+    min-width: 42px;
+    max-width: 42px;
+    padding: 8px 12px;
     text-align: center;
     vertical-align: middle;
 
