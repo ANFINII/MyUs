@@ -1,22 +1,26 @@
 .count {
   display: flex;
+  align-items: center;
+  gap: 8px;
 
-  .on {
-    margin-right: 8px;
-    fill: rgb(255, 100, 100);
-    cursor: pointer;
-  }
+  .button {
+    display: flex;
+    padding: 0;
+    color: rgb(120, 120, 120);
+    border: 0;
+    background: transparent;
+    transition: color 0.1s;
 
-  .off {
-    margin-right: 8px;
-    cursor: pointer;
-
-    &:hover {
-      fill: rgb(255, 100, 100);
+    &:hover:enabled {
+      color: rgb(255, 100, 100);
     }
   }
 
-  .icon {
-    margin-top: -2px;
+  .on {
+    color: rgb(255, 100, 100);
+  }
+
+  .on_text {
+    color: rgb(255, 100, 100);
   }
 }
