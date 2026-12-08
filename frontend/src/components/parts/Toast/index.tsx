@@ -18,7 +18,7 @@ export default function Toast(props: Props): React.JSX.Element {
     <div className={cx(style.cover, isToast && style.active)}>
       <div className={cx(style.toast, isError && style.error)}>
         <span className={style.content}>{content}</span>
-        <ButtonClose size="s" background="dark" className={style.cross} onClick={handleClose} />
+        <ButtonClose background="dark" className={style.cross} onClick={handleClose} />
       </div>
     </div>
   )

@@ -463,8 +463,8 @@
         justify-content: center;
         align-items: center;
         min-width: 100px;
-        height: 38px;
-        padding: 8px;
+        height: 40px;
+        padding: 6px 8px;
         font-size: 13px;
         color: rgb(255, 255, 255);
         border: 1px solid rgb(100, 100, 100);
@@ -1901,7 +1901,17 @@
           <div class="sw">
             <span class="chip" style="background: rgb(150, 150, 150)"></span
             ><b>アイコン（ふだん）</b><code>rgb(150, 150, 150)</code
-            ><small>ButtonClose・ButtonExpand</small>
+            ><small>ButtonClose・ButtonExpand の white・Toggle のオフ</small>
+          </div>
+          <div class="sw">
+            <span class="chip" style="background: rgb(120, 120, 120)"></span
+            ><b>アイコン（ふだん・gray）</b><code>rgb(120, 120, 120)</code
+            ><small>ButtonClose・ButtonExpand の gray</small>
+          </div>
+          <div class="sw">
+            <span class="chip" style="background: rgb(130, 135, 145)"></span
+            ><b>アイコン（ふだん・行の中）</b><code>rgb(130, 135, 145)</code
+            ><small>ButtonClose・ButtonExpand の row_gray・row_blue</small>
           </div>
           <div class="sw">
             <span class="chip" style="background: rgb(100, 100, 100)"></span
@@ -1934,8 +1944,8 @@
         <h2>ホバーの色</h2>
         <p class="note">
           ホバーしたときに変わる色を、SCSS の
-          <code>:hover</code> の中から全部数えたものです。背景 81 か所（30
-          種類）、文字の色 41 か所（16 種類）、枠の色 14 か所（11
+          <code>:hover</code> の中から全部数えたものです。背景 82 か所（30
+          種類）、文字の色 43 か所（16 種類）、枠の色 14 か所（11
           種類）です。回数が多い順に並べています。
         </p>
         <h3>背景（background）</h3>
@@ -2038,7 +2048,7 @@
                 ></span>
               </td>
               <td><code>rgba(0, 105, 255, 0.6)</code></td>
-              <td>5</td>
+              <td>6</td>
               <td>
                 <b>アイコンのボタン</b
                 >：ButtonClose・ButtonExpand・ButtonCircle・MiniPlayer・Video（バーのボタン） ／
@@ -2579,6 +2589,19 @@
             </tr>
             <tr>
               <td>
+                <span style="font-weight: 600; color: rgb(255, 255, 255)"
+                  >あア Abc</span
+                >
+              </td>
+              <td><code>rgb(255, 255, 255)</code></td>
+              <td>5</td>
+              <td>
+                <b>アイコンのボタン</b>：ImageViewer・MiniPlayer・ButtonClose ／
+                <b>ボタン</b>：Guide ／ <b>メニュー・ナビ</b>：SideBar
+              </td>
+            </tr>
+            <tr>
+              <td>
                 <span style="font-weight: 600; color: rgb(40, 100, 200)"
                   >あア Abc</span
                 >
@@ -2589,19 +2612,6 @@
                 <b>アイコンのボタン</b
                 >：ButtonClose・ButtonExpand・ButtonCircle・ButtonLink
                 ／ <b>行・項目・カード</b>：LyricEditor・DataTable
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <span style="font-weight: 600; color: rgb(255, 255, 255)"
-                  >あア Abc</span
-                >
-              </td>
-              <td><code>rgb(255, 255, 255)</code></td>
-              <td>4</td>
-              <td>
-                <b>アイコンのボタン</b>：ImageViewer・MiniPlayer ／
-                <b>ボタン</b>：Guide ／ <b>メニュー・ナビ</b>：SideBar
               </td>
             </tr>
             <tr>
@@ -2653,6 +2663,20 @@
             </tr>
             <tr>
               <td>
+                <span style="font-weight: 600; color: rgb(70, 70, 70)"
+                  >あア Abc</span
+                >
+              </td>
+              <td><code>rgb(70, 70, 70)</code></td>
+              <td>2</td>
+              <td>
+                <b>アイコンのボタン</b
+                >：ButtonClose・ButtonExpand・ButtonCircle・DropMenu（通知の ×）
+              </td>
+
+            </tr>
+            <tr>
+              <td>
                 <span style="font-weight: 600; color: rgb(40, 130, 250)"
                   >あア Abc</span
                 >
@@ -2660,20 +2684,6 @@
               <td><code>rgb(40, 130, 250)</code></td>
               <td>1</td>
               <td><b>行・項目・カード</b>：Manage（管理画面のカードのアイコン）</td>
-            </tr>
-            <tr>
-              <td>
-                <span style="font-weight: 600; color: rgb(70, 70, 70)"
-                  >あア Abc</span
-                >
-              </td>
-              <td><code>rgb(70, 70, 70)</code></td>
-              <td>1</td>
-              <td>
-                <b>アイコンのボタン</b
-                >：ButtonClose・ButtonExpand・ButtonCircle
-              </td>
-
             </tr>
             <tr>
               <td>
@@ -3069,7 +3079,7 @@
             >background</code
           >
           の
-          Props（<code>white</code>・<code>gray</code>・<code>row_gray</code>・<code>row_blue</code>・<code>dark</code>・<code>image</code>）で選びます。<code>row_gray</code>・<code>row_blue</code>
+          Props（<code>white</code>・<code>gray</code>・<code>row_gray</code>・<code>row_blue</code>・<code>dark</code>・<code>dark_gray</code>・<code>image</code>）で選びます。<code>row_gray</code>・<code>row_blue</code>
           は、行のホバーが灰色・青のときに使い、詳細の矢印（<code>ButtonLink</code>）と
           ✕ が同じ色になります。初期値は、×
           と開く／閉じるが <code>white</code>、丸ボタンが
@@ -3084,12 +3094,15 @@
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="currentColor"
+                stroke="currentColor"
+                stroke-width="0.25"
+                stroke-linejoin="round"
                   viewBox="0 0 16 16"
-                  width="24"
-                  height="24"
+                  width="16"
+                  height="16"
                 >
                   <path
-                    d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"
+                    d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"
                   ></path>
                 </svg></button></span
             ><span class="sg-expand"
@@ -3149,12 +3162,15 @@
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="currentColor"
+                stroke="currentColor"
+                stroke-width="0.25"
+                stroke-linejoin="round"
                   viewBox="0 0 16 16"
-                  width="24"
-                  height="24"
+                  width="16"
+                  height="16"
                 >
                   <path
-                    d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"
+                    d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"
                   ></path>
                 </svg></button></span
             ><span class="sg-expand"
@@ -3214,12 +3230,32 @@
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="currentColor"
+                stroke="currentColor"
+                stroke-width="0.25"
+                stroke-linejoin="round"
                   viewBox="0 0 16 16"
-                  width="24"
-                  height="24"
+                  width="16"
+                  height="16"
                 >
                   <path
-                    d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"
+                    d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"
+                  ></path>
+                </svg></button></span
+            >
+            <span class="sg-close"
+              ><button class="close l dark_gray">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="currentColor"
+                stroke="currentColor"
+                stroke-width="0.25"
+                stroke-linejoin="round"
+                  viewBox="0 0 16 16"
+                  width="16"
+                  height="16"
+                >
+                  <path
+                    d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"
                   ></path>
                 </svg></button></span
             ><span class="sg-expand"
@@ -3289,12 +3325,15 @@
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="currentColor"
+                stroke="currentColor"
+                stroke-width="0.25"
+                stroke-linejoin="round"
                   viewBox="0 0 16 16"
-                  width="24"
-                  height="24"
+                  width="16"
+                  height="16"
                 >
                   <path
-                    d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"
+                    d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"
                   ></path>
                 </svg></button></span
             ><span class="sg-expand"
@@ -3353,48 +3392,60 @@
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="currentColor"
+                stroke="currentColor"
+                stroke-width="0.8"
+                stroke-linejoin="round"
                 viewBox="0 0 16 16"
-                width="16"
-                height="16"
+                width="10"
+                height="10"
               >
                 <path
-                  d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"
+                  d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"
                 ></path>
               </svg></button
             ><button class="close m white">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="currentColor"
+                stroke="currentColor"
+                stroke-width="0.5"
+                stroke-linejoin="round"
                 viewBox="0 0 16 16"
-                width="20"
-                height="20"
+                width="12"
+                height="12"
               >
                 <path
-                  d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"
+                  d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"
                 ></path>
               </svg></button
             ><button class="close l white">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="currentColor"
+                stroke="currentColor"
+                stroke-width="0.25"
+                stroke-linejoin="round"
                 viewBox="0 0 16 16"
-                width="24"
-                height="24"
+                width="16"
+                height="16"
               >
                 <path
-                  d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"
+                  d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"
                 ></path>
               </svg></button
             ><button class="close xl white">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="currentColor"
+                stroke="currentColor"
+                stroke-width="0.25"
+                stroke-linejoin="round"
                 viewBox="0 0 16 16"
-                width="32"
-                height="32"
+                width="24"
+                height="24"
               >
                 <path
-                  d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"
+                  d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"
                 ></path>
               </svg>
             </button>
@@ -3828,12 +3879,15 @@
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       fill="currentColor"
+                stroke="currentColor"
+                stroke-width="0.25"
+                stroke-linejoin="round"
                       viewBox="0 0 16 16"
-                      width="24"
-                      height="24"
+                      width="16"
+                      height="16"
                     >
                       <path
-                        d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"
+                        d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"
                       ></path>
                     </svg></button
                 ></span>
@@ -4155,12 +4209,15 @@
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="currentColor"
+                stroke="currentColor"
+                stroke-width="0.25"
+                stroke-linejoin="round"
               viewBox="0 0 16 16"
               width="20"
               height="20"
             >
               <path
-                d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"
+                d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"
               ></path></svg
             ><span>Cross</span>
           </div>

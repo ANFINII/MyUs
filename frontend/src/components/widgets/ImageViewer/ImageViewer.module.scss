@@ -32,7 +32,7 @@
       }
 
       .active {
-        border-color: rgb(0, 120, 255);
+        border-color: rgb(40, 130, 250);
       }
     }
 
@@ -220,7 +220,7 @@
         cursor: pointer;
 
         &.active {
-          border-color: rgb(0, 120, 255);
+          border-color: rgb(40, 130, 250);
           opacity: 1;
         }
 
