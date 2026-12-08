@@ -66,29 +66,10 @@
     width: 16px;
     height: 16px;
   }
-}
 
-.play {
-  &::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 13px;
-    height: 13px;
-    background: linear-gradient(90deg, currentColor 0 35%, transparent 35% 65%, currentColor 65% 100%);
-    transform: translate(-50%, -50%);
-  }
-
-  &[data-paused]::before,
-  &[data-ended]::before {
-    left: 54%;
-    width: 0;
-    height: 0;
-    border-color: transparent transparent transparent currentColor;
-    border-style: solid;
-    border-width: 8px 0 8px 13px;
-    background: none;
+  .play_icon {
+    width: 26px;
+    height: 26px;
   }
 }
 
@@ -97,21 +78,13 @@
   position: absolute;
   top: 50%;
   left: 50%;
+  display: grid;
+  place-items: center;
   width: 55px;
   height: 55px;
+  color: rgb(255, 255, 255);
   border-radius: calc(infinity * 1px);
   transform: translate(-50%, -50%);
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 54%;
-    border-color: transparent transparent transparent rgb(255, 255, 255);
-    border-style: solid;
-    border-width: 9px 0 9px 15px;
-    transform: translate(-50%, -50%);
-  }
 }
 
 .big_play {
