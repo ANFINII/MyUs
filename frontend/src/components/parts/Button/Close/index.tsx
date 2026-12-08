@@ -6,7 +6,7 @@ import style from './Close.module.scss'
 type Size = 's' | 'm' | 'l' | 'xl'
 type Background = 'white' | 'gray' | 'row_gray' | 'row_blue' | 'dark' | 'image'
 
-const ICON_SIZE: Record<Size, string> = { s: '16', m: '20', l: '24', xl: '32' }
+const ICON_SIZE: Record<Size, string> = { s: '18', m: '24', l: '28', xl: '36' }
 
 interface Props {
   title?: string
