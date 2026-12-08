@@ -21,7 +21,7 @@
 .fab {
   position: fixed;
   right: 24px;
-  bottom: 24px;
+  bottom: calc(24px + var(--mini-player-height, 0px));
   display: flex;
   align-items: center;
   gap: 8px;
@@ -64,7 +64,7 @@
 
   .fab {
     right: 16px;
-    bottom: 72px;
+    bottom: calc(72px + var(--mini-player-height, 0px));
     justify-content: center;
     width: 52px;
     height: 52px;
