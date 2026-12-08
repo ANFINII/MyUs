@@ -267,9 +267,9 @@ export default function VideoSkin(props: Props): React.JSX.Element {
                     className={style.button}
                     render={(props, state) => (
                       <button {...props}>
-                        {state.volumeLevel === 'off' && <VolumeOffIcon />}
-                        {(state.volumeLevel === 'low' || state.volumeLevel === 'medium') && <VolumeLowIcon />}
-                        {state.volumeLevel === 'high' && <VolumeHighIcon />}
+                        {state.volumeLevel === 'off' && <VolumeOffIcon className={style.lib_icon} />}
+                        {(state.volumeLevel === 'low' || state.volumeLevel === 'medium') && <VolumeLowIcon className={style.lib_icon} />}
+                        {state.volumeLevel === 'high' && <VolumeHighIcon className={style.lib_icon} />}
                       </button>
                     )}
                   />
@@ -289,13 +289,13 @@ export default function VideoSkin(props: Props): React.JSX.Element {
               <VideoButtonTooltip>
                 <AirPlayButton
                   className={cx(style.button, style.optional)}
-                  render={(props, state) => <button {...props}>{state.state === 'connected' ? <AirPlayExitIcon /> : <AirPlayEnterIcon />}</button>}
+                  render={(props, state) => <button {...props}>{state.state === 'connected' ? <AirPlayExitIcon className={style.lib_icon} /> : <AirPlayEnterIcon className={style.lib_icon} />}</button>}
                 />
               </VideoButtonTooltip>
               <VideoButtonTooltip>
                 <PiPButton
                   className={cx(style.button, style.optional)}
-                  render={(props, state) => <button {...props}>{state.pip ? <PipExitIcon /> : <PipEnterIcon />}</button>}
+                  render={(props, state) => <button {...props}>{state.pip ? <PipExitIcon className={style.lib_icon} /> : <PipEnterIcon className={style.lib_icon} />}</button>}
                 />
               </VideoButtonTooltip>
               <VideoSettingsMenu />
