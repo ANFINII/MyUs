@@ -2,10 +2,10 @@ import cx from 'utils/functions/cx'
 import IconExpand from 'components/parts/Icon/Expand'
 import style from './Expand.module.scss'
 
-type Size = 's' | 'l'
+type Size = 's' | 'm'
 type Background = 'white' | 'gray' | 'dark' | 'image'
 
-const ICON_SIZE: Record<Size, string> = { s: '12', l: '18' }
+const ICON_SIZE: Record<Size, string> = { s: '12', m: '18' }
 
 interface Props {
   title: string
@@ -17,7 +17,7 @@ interface Props {
 }
 
 export default function ButtonExpand(props: Props): React.JSX.Element {
-  const { title, size = 's', isExpand = false, background = 'white', className, onClick } = props
+  const { title, size = 'm', isExpand = false, background = 'white', className, onClick } = props
 
   return (
     <button type="button" aria-label={title} title={title} className={cx(style.expand, style[size], style[background], className)} onClick={onClick}>

@@ -17,7 +17,7 @@ export default function AnalyticsBlock(props: Props): React.JSX.Element {
   return (
     <div className={cx(style.block, !isOpen && style.folded)}>
       {children}
-      <ButtonExpand title={isOpen ? t('action.collapse') : t('action.expand')} size="l" isExpand={isOpen} className={style.block_fold} onClick={onToggle} />
+      <ButtonExpand title={isOpen ? t('action.collapse') : t('action.expand')} isExpand={isOpen} className={style.block_fold} onClick={onToggle} />
     </div>
   )
 }
