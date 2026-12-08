@@ -31,11 +31,11 @@ export default function SectionNav(props: Props): React.JSX.Element {
       {isDrawer && <div className={style.nav_backdrop} onClick={onDrawer} />}
       <div ref={navRef} className={cx(style.chat_section_nav, isDrawer && style.open)}>
         <div className={style.nav_back} onClick={onDrawer}>
-          <IconArrow size="15" type="left" />
+          <IconArrow size="16" type="left" />
           <span>{t('status.back')}</span>
         </div>
         <div className={style.nav_toggle} onClick={onNav}>
-          <IconResize size="15" />
+          <IconResize size="16" />
         </div>
         <div className={style.nav_area}>
           {list.map((item) => (

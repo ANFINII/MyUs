@@ -211,14 +211,14 @@ export default function AudioPlayer(props: Props): React.JSX.Element {
         </span>
       </div>
       <div className={cx(style.skip, style.skip_back)} onClick={handleSkip(-SKIP_SECONDS)}>
-        <IconSkip size="1.2em" type="back" />
+        <IconSkip size="1.25em" type="back" />
       </div>
       <div className={cx(style.skip, style.skip_forward)} onClick={handleSkip(SKIP_SECONDS)}>
-        <IconSkip size="1.2em" type="forward" />
+        <IconSkip size="1.25em" type="forward" />
       </div>
       {onRepeat && (
         <div title={t(`player.repeat.${repeat}`)} className={cx(style.skip, style.repeat, repeat !== 'off' && style.active)} onClick={onRepeat}>
-          <IconRepeat size="1.2em" type={repeat === 'one' ? 'one' : 'all'} />
+          <IconRepeat size="1.25em" type={repeat === 'one' ? 'one' : 'all'} />
         </div>
       )}
       <div className={style.volume}>

@@ -34,7 +34,7 @@ export default function SectionHeader(props: Props): React.JSX.Element {
   return (
     <div className={style.chat_section_header}>
       <button type="button" className={style.drawer} title={t('message.chatList')} onClick={onDrawer}>
-        <IconResize size="15" />
+        <IconResize size="16" />
       </button>
       <h1 title={detail.title}>{detail.title}</h1>
       <div className={style.sound}>
