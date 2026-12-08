@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 type Axis = 'x' | 'y'
 
 const SCROLLBAR_HIDE_MS = 2000
+const RESIZE_IDLE_MS = 200
 const THUMB_CLASS = 'scrollbar_thumb'
 const THUMB_WIDTH = 14
 const THUMB_MIN_LENGTH = 32
@@ -28,6 +29,7 @@ export function useScrollbar(): void {
     const thumbs = { x: new WeakMap<Element, HTMLDivElement>(), y: new WeakMap<Element, HTMLDivElement>() }
     const tracks = new WeakMap<HTMLDivElement, number>()
     const dragging = new WeakSet<Element>()
+    let resizedAt = -RESIZE_IDLE_MS
 
     const createThumb = (element: Element, axis: Axis) => {
       const thumb = document.createElement('div')
@@ -105,7 +107,7 @@ export function useScrollbar(): void {
     }
 
     const showThumb = (element: Element, axes: Axis[]) => {
-      if ('resizing' in document.documentElement.dataset) return
+      if ('resizing' in document.documentElement.dataset || performance.now() - resizedAt < RESIZE_IDLE_MS) return
       axes.forEach((axis) => moveThumb(element, axis))
       scheduleHide(element)
     }
@@ -115,9 +117,16 @@ export function useScrollbar(): void {
       showThumb(e.target, AXES)
     }
 
+    const handleResize = () => {
+      resizedAt = performance.now()
+      document.querySelectorAll(`.${THUMB_CLASS}`).forEach((thumb) => thumb.remove())
+    }
+
     document.addEventListener('scroll', handleScroll, true)
+    window.addEventListener('resize', handleResize)
     return () => {
       document.removeEventListener('scroll', handleScroll, true)
+      window.removeEventListener('resize', handleResize)
     }
   }, [])
 }
