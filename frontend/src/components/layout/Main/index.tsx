@@ -13,12 +13,13 @@ interface Props {
   size?: 's' | 'm' | 'l'
   search?: Search
   isFooter?: boolean
+  isHeaderMobile?: boolean
   button?: React.ReactNode
   children: React.ReactNode
 }
 
 export default function Main(props: Props): React.JSX.Element {
-  const { title, metaTitle, type = 'defalt', size, search, isFooter = type === 'table', button, children } = props
+  const { title, metaTitle, type = 'defalt', size, search, isFooter = type === 'table', isHeaderMobile = true, button, children } = props
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -30,7 +31,7 @@ export default function Main(props: Props): React.JSX.Element {
       <Meta title={title || metaTitle} />
       {type === 'defalt' && (
         <>
-          <div className={style.header}>
+          <div className={cx(style.header, !isHeaderMobile && style.pc_only)}>
             <div>
               {title && <h1 className={style.title}>{title}</h1>}
               {search?.name && <section className={style.search_message}>{t('search.result', { name: search.name, count: search.count })}</section>}
@@ -44,7 +45,7 @@ export default function Main(props: Props): React.JSX.Element {
 
       {type === 'table' && (
         <>
-          <div className={style.header}>
+          <div className={cx(style.header, !isHeaderMobile && style.pc_only)}>
             {title && <h1 className={style.title}>{title}</h1>}
             {button && user.isActive && <div className={style.button}>{button}</div>}
           </div>
