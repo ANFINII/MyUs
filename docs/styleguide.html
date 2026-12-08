@@ -1928,8 +1928,8 @@
         <h2>ホバーの色</h2>
         <p class="note">
           ホバーしたときに変わる色を、SCSS の
-          <code>:hover</code> の中から全部数えたものです。背景 79 か所（31
-          種類）、文字の色 41 か所（19 種類）、枠の色 14 か所（11
+          <code>:hover</code> の中から全部数えたものです。背景 80 か所（30
+          種類）、文字の色 41 か所（16 種類）、枠の色 14 か所（11
           種類）です。回数が多い順に並べています。
         </p>
         <h3>背景（background）</h3>
@@ -1958,7 +1958,7 @@
                 ></span>
               </td>
               <td><code>rgb(240, 240, 240)</code></td>
-              <td>17</td>
+              <td>18</td>
               <td>
                 <b>アイコンのボタン</b
                 >：ButtonClose・ButtonExpand・ButtonCircle・ActionButton・ImageViewer・ChatEditor・MicButton・SectionHeader・SectionThread・TextEditor
@@ -1983,11 +1983,11 @@
                 ></span>
               </td>
               <td><code>rgb(235, 245, 255)</code></td>
-              <td>10</td>
+              <td>14</td>
               <td>
                 <b>行・項目・カード</b
                 >：Edit（プレイリスト・シリーズの行 2 か所）・Collection・Relation・ColorSelect・ImageListEditor・Reaction・ActionList
-                ／ <b>メニュー・ナビ</b>：SectionNav（項目・戻る 2 か所）
+                ／ <b>メニュー・ナビ</b>：SectionNav（項目・戻る・開閉ボタン 3 か所）・SideMenu（2 か所）・SearchTagBar（矢印）
               </td>
 
             </tr>
@@ -2095,10 +2095,9 @@
                 ></span>
               </td>
               <td><code>rgb(245, 250, 255)</code></td>
-              <td>4</td>
+              <td>3</td>
               <td>
                 <b>行・項目・カード</b>：Manage（管理画面のカード）・MediaLink・MessageItem（チャットのメッセージの行）
-                ／ <b>メニュー・ナビ</b>：SectionNav（チャットの左のナビの開閉ボタン）
               </td>
             </tr>
             <tr>
@@ -2140,24 +2139,6 @@
               <td><code>rgb(135, 30, 235)</code></td>
               <td>2</td>
               <td><b>ボタン</b>：Button・SendButton</td>
-            </tr>
-            <tr>
-              <td>
-                <span
-                  style="display: inline-block; border-radius: 6px; padding: 0"
-                  ><span
-                    class="demo"
-                    style="
-                      background: rgb(220, 220, 220);
-                      width: 56px;
-                      border-radius: 6px;
-                    "
-                  ></span
-                ></span>
-              </td>
-              <td><code>rgb(220, 220, 220)</code></td>
-              <td>2</td>
-              <td><b>メニュー・ナビ</b>：SearchTagBar</td>
             </tr>
             <tr>
               <td>
@@ -2233,16 +2214,16 @@
                   ><span
                     class="demo"
                     style="
-                      background: rgb(230, 240, 255);
+                      background: rgb(220, 220, 220);
                       width: 56px;
                       border-radius: 6px;
                     "
                   ></span
                 ></span>
               </td>
-              <td><code>rgb(230, 240, 255)</code></td>
-              <td>2</td>
-              <td><b>メニュー・ナビ</b>：SideMenu</td>
+              <td><code>rgb(220, 220, 220)</code></td>
+              <td>1</td>
+              <td><b>メニュー・ナビ</b>：SearchTagBar</td>
             </tr>
             <tr>
               <td>
@@ -2583,25 +2564,11 @@
                 >
               </td>
               <td><code>rgb(0, 100, 255)</code></td>
-              <td>8</td>
+              <td>12</td>
               <td>
-                <b>行・項目・カード</b>：Analytics・ImageListEditor ／
+                <b>行・項目・カード</b>：Analytics・ImageListEditor・EditArea・Relation ／
                 <b>メニュー・ナビ</b>：SideMenu・SearchTagBar・SectionNav ／
-                <b>リンク・文字</b>：View
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <span style="font-weight: 600; color: rgb(0, 130, 255)"
-                  >あア Abc</span
-                >
-              </td>
-              <td><code>rgb(0, 130, 255)</code></td>
-              <td>5</td>
-              <td>
-                <b>行・項目・カード</b>：EditArea・Relation ／
-                <b>メニュー・ナビ</b>：SearchTagBar ／
-                <b>リンク・文字</b>：Hashtags
+                <b>リンク・文字</b>：View・Hashtags
               </td>
             </tr>
             <tr>
@@ -2611,11 +2578,11 @@
                 >
               </td>
               <td><code>rgb(40, 100, 200)</code></td>
-              <td>3</td>
+              <td>4</td>
               <td>
                 <b>アイコンのボタン</b
                 >：ButtonClose・ButtonExpand・ButtonCircle・ButtonLink
-                ／ <b>行・項目・カード</b>：LyricEditor
+                ／ <b>行・項目・カード</b>：LyricEditor・DataTable
               </td>
             </tr>
             <tr>
@@ -2638,11 +2605,24 @@
                 >
               </td>
               <td><code>rgb(100, 100, 100)</code></td>
-              <td>3</td>
+              <td>4</td>
               <td>
                 <b>アイコンのボタン</b
                 >：ButtonClose・ButtonExpand・ButtonCircle・ActionButton ／
                 <b>タブ</b>：Tabs
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span style="font-weight: 600; color: rgb(0, 130, 255)"
+                  >あア Abc</span
+                >
+              </td>
+              <td><code>rgb(0, 130, 255)</code></td>
+              <td>2</td>
+              <td>
+                                <b>メニュー・ナビ</b>：SearchTagBar ／
+                <b>リンク・文字</b>：Hashtags
               </td>
             </tr>
             <tr>
@@ -2664,16 +2644,6 @@
               <td><code>rgb(255, 220, 0)</code></td>
               <td>2</td>
               <td><b>アイコンのボタン</b>：Header・SearchBar</td>
-            </tr>
-            <tr>
-              <td>
-                <span style="font-weight: 600; color: rgb(50, 110, 200)"
-                  >あア Abc</span
-                >
-              </td>
-              <td><code>rgb(50, 110, 200)</code></td>
-              <td>1</td>
-              <td><b>行・項目・カード</b>：DataTable</td>
             </tr>
             <tr>
               <td>
@@ -2739,16 +2709,6 @@
             </tr>
             <tr>
               <td>
-                <span style="font-weight: 600; color: rgb(35, 150, 255)"
-                  >あア Abc</span
-                >
-              </td>
-              <td><code>rgb(35, 150, 255)</code></td>
-              <td>1</td>
-              <td><b>メニュー・ナビ</b>：SearchTagBar</td>
-            </tr>
-            <tr>
-              <td>
                 <span style="font-weight: 600; color: rgb(7, 11, 43)"
                   >あア Abc</span
                 >
@@ -2766,16 +2726,6 @@
               <td><code>rgb(70, 130, 255)</code></td>
               <td>1</td>
               <td><b>リンク・文字</b>：Reply</td>
-            </tr>
-            <tr>
-              <td>
-                <span style="font-weight: 600; color: rgb(80, 80, 80)"
-                  >あア Abc</span
-                >
-              </td>
-              <td><code>rgb(80, 80, 80)</code></td>
-              <td>1</td>
-              <td><b>アイコンのボタン</b>：ActionButton</td>
             </tr>
             <tr>
               <td>

@@ -60,8 +60,8 @@
     cursor: pointer;
 
     &:hover {
-      color: rgb(35, 150, 255);
-      background: rgb(220, 220, 220);
+      color: rgb(0, 100, 255);
+      background: rgb(235, 245, 255);
     }
 
     &:active {
@@ -98,7 +98,7 @@
   .drag_handle {
     display: flex;
     align-items: center;
-    color: rgb(160, 160, 160);
+    color: rgb(130, 135, 145);
     cursor: grab;
 
     &:hover {
