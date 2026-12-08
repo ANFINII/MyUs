@@ -17,7 +17,7 @@ export default function ButtonExpand(props: Props): React.JSX.Element {
 
   return (
     <button type="button" aria-label={title} title={title} className={cx(style.expand, style[background], className)} onClick={onClick}>
-      <IconExpand size="20" type={isExpand ? 'collapse' : 'expand'} />
+      <IconExpand size="18" type={isExpand ? 'collapse' : 'expand'} />
     </button>
   )
 }
