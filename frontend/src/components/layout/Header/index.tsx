@@ -77,7 +77,7 @@ export default function Header(props: Props): React.JSX.Element {
         <div className={cx(style.drop_back_cover, (isCloud || isNotice || isProfile) && style.active)} onClick={handleCoverClose}></div>
 
         <div className={cx(style.nav_1, style.color)} onClick={handleSideMenu}>
-          <IconList width="2em" height="1.7em" />
+          <IconList size="1.7em" />
           <SideMenu open={isSideMenu} onClose={handleSideMenu} />
         </div>
 

@@ -12,7 +12,7 @@ import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import ButtonClose from 'components/parts/Button/Close'
 import ButtonSquare from 'components/parts/Button/Square'
-import IconChevront from 'components/parts/Icon/Chevront'
+import IconChevron from 'components/parts/Icon/Chevron'
 import IconGrip from 'components/parts/Icon/Grip'
 import Input from 'components/parts/Input'
 import Link from 'components/parts/Link'
@@ -131,10 +131,10 @@ export default function SearchTagBar(): React.JSX.Element {
         </HStack>
         <HStack>
           <div className={styles.arrow} onClick={() => handleScroll(-200)}>
-            <IconChevront width="18" height="17" type="left" />
+            <IconChevron size="17" type="left" />
           </div>
           <div className={styles.arrow} onClick={() => handleScroll(200)}>
-            <IconChevront width="18" height="17" type="right" />
+            <IconChevron size="17" type="right" />
           </div>
         </HStack>
       </HStack>

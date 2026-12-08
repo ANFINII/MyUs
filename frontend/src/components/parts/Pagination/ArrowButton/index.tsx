@@ -1,5 +1,5 @@
 import cx from 'utils/functions/cx'
-import IconChevront from 'components/parts/Icon/Chevront'
+import IconChevron from 'components/parts/Icon/Chevron'
 import style from './ArrowButton.module.scss'
 
 interface Props {
@@ -13,7 +13,7 @@ export default function ArrowButton(props: Props): React.JSX.Element {
 
   return (
     <button type="button" className={cx(style.button, disabled && style.disabled)} disabled={disabled} onClick={onClick}>
-      <IconChevront width="12" height="12" type={type} />
+      <IconChevron size="12" type={type} />
     </button>
   )
 }
