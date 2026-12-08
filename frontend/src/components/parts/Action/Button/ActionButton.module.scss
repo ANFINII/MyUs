@@ -5,18 +5,19 @@
     display: flex;
     height: min-content;
     padding: 6px;
-    color: rgb(130, 130, 130);
+    color: rgb(150, 150, 150);
     border: none;
     outline: none;
     background: none;
     cursor: pointer;
 
     &:hover {
-      color: rgb(80, 80, 80);
+      color: rgb(100, 100, 100);
+      background: rgb(240, 240, 240);
     }
 
     &:active {
-      background: rgb(245, 245, 245);
+      background: rgb(235, 235, 235);
     }
 
     &:disabled {
