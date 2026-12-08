@@ -16,7 +16,7 @@
   .profile {
     display: grid;
     align-items: center;
-    gap: 15px;
+    gap: 16px;
     grid-template-columns: auto 1fr auto;
     padding: 12px 12px 0 12px;
 
@@ -41,7 +41,7 @@
     .count {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px 15px;
+      gap: 4px 16px;
       font-size: 13px;
       color: rgb(110, 110, 110);
     }
@@ -55,7 +55,7 @@
   .sticky {
     position: sticky;
     top: -20px;
-    margin: 15px 0 20px;
+    margin: 16px 0 20px;
     border-top: 1px solid rgb(230, 230, 230);
     border-bottom: 1px solid rgb(230, 230, 230);
     background: rgb(255, 255, 255);
@@ -242,29 +242,29 @@
 
     .sticky {
       top: -12px;
-      margin: 15px -12px;
+      margin: 16px -12px;
     }
   }
 
   .information {
-    gap: 15px;
+    gap: 16px;
     grid-template-columns: 1fr;
 
     .info_card {
       display: flex;
       flex-direction: column;
-      padding: 15px;
+      padding: 16px;
     }
 
     .info_list {
       div {
-        padding: 10px 15px;
+        padding: 10px 16px;
         margin: 0 -15px;
       }
     }
 
     .info_description {
-      padding: 10px 15px 0;
+      padding: 10px 16px 0;
       margin: 0 -15px;
     }
   }

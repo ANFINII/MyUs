@@ -6,7 +6,7 @@
     flex-direction: column;
     gap: 10px;
     height: 250px;
-    padding: 15px;
+    padding: 16px;
     text-decoration: none;
     color: rgb(0, 0, 0);
     cursor: pointer;
@@ -35,7 +35,7 @@
 
     .counts {
       display: flex;
-      gap: 15px;
+      gap: 16px;
       font-size: 12px;
       color: rgb(90, 95, 110);
     }
@@ -43,7 +43,7 @@
     .description {
       flex: 1;
       min-height: 0;
-      padding: 10px 15px 0;
+      padding: 10px 16px 0;
       margin: 0 -15px;
       font-size: 13px;
       line-height: 1.6;

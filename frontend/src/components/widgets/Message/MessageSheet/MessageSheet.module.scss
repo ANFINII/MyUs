@@ -10,7 +10,7 @@
   right: 0;
   bottom: 0;
   left: 0;
-  padding: 10px 0 calc(15px + env(safe-area-inset-bottom));
+  padding: 10px 0 calc(16px + env(safe-area-inset-bottom));
   border-radius: 12px 12px 0 0;
   background: rgb(255, 255, 255);
   z-index: 80;
@@ -28,7 +28,7 @@
     justify-content: space-between;
     gap: 10px 0;
     grid-template-columns: repeat(7, 40px);
-    padding: 0 15px 10px;
+    padding: 0 16px 10px;
 
     button {
       display: flex;
@@ -56,7 +56,7 @@
     .item {
       display: flex;
       align-items: center;
-      gap: 15px;
+      gap: 16px;
       height: 45px;
       padding: 0 20px;
       font-size: 15px;

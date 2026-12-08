@@ -162,7 +162,7 @@
   }
 
   .head_link {
-    padding: 5px 15px;
+    padding: 4px 16px;
     font-size: 13px;
     font-weight: bold;
     text-decoration: none;
@@ -391,7 +391,7 @@
   .nest {
     display: grid;
     align-items: start;
-    gap: 15px;
+    gap: 16px;
     grid-template-columns: 1fr 1fr;
   }
 
@@ -422,7 +422,7 @@
   }
 
   .nest_channel {
-    padding: 15px;
+    padding: 16px;
     border: 2px solid rgb(40, 60, 130);
     border-radius: 12px;
   }
@@ -435,7 +435,7 @@
   }
 
   .nest_playlist {
-    padding: 15px;
+    padding: 16px;
     border: 2px solid rgb(20, 160, 150);
     border-radius: 12px;
 
@@ -493,7 +493,7 @@
     display: grid;
     gap: 20px;
     grid-template-columns: repeat(3, 1fr);
-    padding: 4px 15px 15px;
+    padding: 4px 16px 16px;
 
     h4 {
       margin: 0 0 6px;
@@ -675,7 +675,7 @@
 .plan {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 16px;
 
   .table_box {
     border: 1px solid rgb(230, 235, 245);
@@ -757,7 +757,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 10px 15px;
+      padding: 10px 16px;
       font-size: 14px;
       font-weight: bold;
       list-style: none;
@@ -780,7 +780,7 @@
     }
 
     dl {
-      padding: 0 15px 12px;
+      padding: 0 16px 12px;
       margin: 0;
     }
 
