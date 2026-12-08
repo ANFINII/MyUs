@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect, useRef } from 'react'
 import cx from 'utils/functions/cx'
 import ExImage from 'components/parts/ExImage'
-import IconChevront from 'components/parts/Icon/Chevront'
+import IconChevron from 'components/parts/Icon/Chevron'
 import IconFullscreen from 'components/parts/Icon/Fullscreen'
 import HStack from 'components/parts/Stack/Horizontal'
 import style from './ImageViewer.module.scss'
@@ -91,13 +91,13 @@ export default function ImageViewer(props: Props): React.JSX.Element {
     >
       <div className={style.display}>
         <div className={style.prev} onClick={isRtl ? handleNext : handlePrev}>
-          <IconChevront width="32" height="32" type="left" />
+          <IconChevron size="32" type="left" />
         </div>
         <div className={cx(style.page, isFillScreen && !isFull && style.zoom)} onClick={isFillScreen && !isFull ? handleFull : undefined}>
           <ExImage src={pages[page]} />
         </div>
         <div className={style.next} onClick={isRtl ? handlePrev : handleNext}>
-          <IconChevront width="32" height="32" type="right" />
+          <IconChevron size="32" type="right" />
         </div>
       </div>
       <div className={style.footer}>

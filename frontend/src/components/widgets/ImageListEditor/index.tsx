@@ -7,7 +7,7 @@ import { useDragSort } from 'components/hooks/useDragSort'
 import Button from 'components/parts/Button'
 import ButtonClose from 'components/parts/Button/Close'
 import ExImage from 'components/parts/ExImage'
-import IconChevront from 'components/parts/Icon/Chevront'
+import IconChevron from 'components/parts/Icon/Chevron'
 import style from './ImageListEditor.module.scss'
 
 interface Props {
@@ -68,10 +68,10 @@ export default function ImageListEditor(props: Props): React.JSX.Element {
             <span className={style.number}>{index + 1}</span>
             <div className={style.actions}>
               <button type="button" className={style.action} title={t('manage.form.pagePrev')} disabled={index === 0} onClick={handleMove(index, -1)}>
-                <IconChevront width="14" height="14" type="left" />
+                <IconChevron size="14" type="left" />
               </button>
               <button type="button" className={style.action} title={t('manage.form.pageNext')} disabled={index === items.length - 1} onClick={handleMove(index, 1)}>
-                <IconChevront width="14" height="14" type="right" />
+                <IconChevron size="14" type="right" />
               </button>
               <ButtonClose title={t('action.remove')} onClick={handleRemove(index)} />
             </div>

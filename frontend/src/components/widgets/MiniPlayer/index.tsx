@@ -5,7 +5,7 @@ import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
 import { useRouter } from 'components/hooks/useRouter'
 import ButtonClose from 'components/parts/Button/Close'
 import ExImage from 'components/parts/ExImage'
-import IconChevront from 'components/parts/Icon/Chevront'
+import IconChevron from 'components/parts/Icon/Chevron'
 import IconShuffle from 'components/parts/Icon/Shuffle'
 import AudioPlayer from 'components/widgets/AudioPlayer'
 import MiniPlayerTitle from './Title'
@@ -37,11 +37,11 @@ export default function MiniPlayer(): React.JSX.Element {
         <IconShuffle size="15" />
       </button>
       <button type="button" className={cx(style.button, style.prev)} onClick={prev}>
-        <IconChevront width="16" height="16" type="left" />
+        <IconChevron size="16" type="left" />
       </button>
       <AudioPlayer key={current.ulid} src={current.audio} ulid={current.ulid} gain={current.gain} autoPlay isVolumeInline audioRef={audioRef} repeat={repeat} onEnded={next} onRepeat={toggleRepeat} className={style.player} />
       <button type="button" className={cx(style.button, style.next)} onClick={next}>
-        <IconChevront width="16" height="16" type="right" />
+        <IconChevron size="16" type="right" />
       </button>
       <ButtonClose size="l" weight="thin" background="dark" className={style.close} onClick={close} />
     </div>
