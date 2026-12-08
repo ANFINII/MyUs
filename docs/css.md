@@ -77,4 +77,4 @@
 - 角丸: `border-radius` の値ごとに数える。`6px 6px 0 0` のような上だけ丸い形は別に数える
 - transition: 宣言ごとに、含まれる秒数を 1 回数える
 - font-size・`@media` の `max-width`・`box-shadow`・`z-index`: 値ごとに数える
-- ホバーの色: `&:hover` の直下の `background`・`color`・`border-color` を値ごとに数える。入れ子の中は、手で足す
+- ホバーの色: `&:hover` の直下の `background`・`color`・`border-color` を値ごとに数える。入れ子の中は、手で足す。表は、色の系統（灰・白・黒、青、紫、赤・ピンク、橙・黄、緑・青緑）ごとに、明るい順。新しい値は、同じ系統の明るさの位置に入れる
