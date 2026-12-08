@@ -21,8 +21,9 @@ import CheckBox from 'components/parts/Input/CheckBox'
 import Toggle from 'components/parts/Input/Toggle'
 import Modal from 'components/parts/Modal'
 import SelectionBar from 'components/widgets/SelectionBar'
+import ListTable from 'components/widgets/Table/List'
+import table from 'components/widgets/Table/List/ListTable.module.scss'
 import ManageHeader from '../_container/Header'
-import ManageTable from '../_container/Table'
 import style from '../Media.module.scss'
 
 interface Props {
@@ -79,7 +80,7 @@ export default function Playlists(props: Props): React.JSX.Element {
     {
       key: 'thumbnail',
       header: t('manage.table.thumbnail'),
-      className: style.thumbnail,
+      className: table.thumbnail,
       cell: (p) => <ExImage src={p.image} width="96" height="54" />,
     },
     {
@@ -87,9 +88,9 @@ export default function Playlists(props: Props): React.JSX.Element {
       header: t('manage.table.title'),
       sortable: true,
       sortValue: (p) => p.title,
-      className: style.title,
+      className: table.title,
       cell: (p) => (
-        <a className={style.title_link} onClick={() => handleEdit(p.ulid)}>
+        <a className={table.title_link} onClick={() => handleEdit(p.ulid)}>
           {p.title}
         </a>
       ),
@@ -97,7 +98,7 @@ export default function Playlists(props: Props): React.JSX.Element {
     {
       key: 'description',
       header: t('playlist.description'),
-      className: style.content,
+      className: table.content,
       cell: (p) => p.description,
     },
     {
@@ -106,16 +107,16 @@ export default function Playlists(props: Props): React.JSX.Element {
       align: 'right',
       sortable: true,
       sortValue: (p) => p.count,
-      className: style.normal,
-      cellClass: style.number,
+      className: table.normal,
+      cellClass: table.number,
       cell: (p) => p.count,
     },
     {
       key: 'detail',
       header: t('manage.table.detail'),
       align: 'center',
-      className: style.narrow,
-      cellClass: style.detail,
+      className: table.narrow,
+      cellClass: table.detail,
       cell: (p) => (
         <ButtonLink href={`/userpage/playlist/${p.ulid}`} background="row_gray" />
       ),
@@ -126,10 +127,10 @@ export default function Playlists(props: Props): React.JSX.Element {
       align: 'center',
       sortable: true,
       sortValue: (p) => (p.isPublished ? 1 : 0),
-      className: style.narrow,
-      cellClass: style.publish,
+      className: table.narrow,
+      cellClass: table.publish,
       cell: (p) => (
-        <div className={style.publish_inner}>
+        <div className={table.publish_inner}>
           <Toggle isActive={p.isPublished} disable />
         </div>
       ),
@@ -139,7 +140,7 @@ export default function Playlists(props: Props): React.JSX.Element {
       header: t('manage.table.updatedAt'),
       sortable: true,
       sortValue: (p) => toDate(p.updatedAt).getTime(),
-      className: style.datetime,
+      className: table.datetime,
       cell: (p) => formatDatetime(p.updatedAt),
     },
   ]
@@ -152,7 +153,7 @@ export default function Playlists(props: Props): React.JSX.Element {
 
   return (
     <Main title="Playlist" type="table" isFooter={false} button={button}>
-      <ManageTable
+      <ListTable
         table={{ datas: items, columns, rowKey: (p) => p.ulid }}
         selection={{ keys: selectedKeys, onChange: setSelectedKeys }}
       />

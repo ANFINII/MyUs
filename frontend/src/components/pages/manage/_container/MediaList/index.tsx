@@ -19,10 +19,10 @@ import { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
 import Toggle from 'components/parts/Input/Toggle'
 import SelectionBar from 'components/widgets/SelectionBar'
+import ListTable from 'components/widgets/Table/List'
+import style from 'components/widgets/Table/List/ListTable.module.scss'
 import ManageEncodeStatus from '../EncodeStatus'
 import ManageHeader from '../Header'
-import ManageTable from '../Table'
-import style from '../../Media.module.scss'
 
 type ManageMedia = MediaOut & { image?: string; encodeStatus?: EncodeStatus }
 
@@ -186,7 +186,7 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
 
   return (
     <Main title={title} type="table" isFooter={false} button={button}>
-      <ManageTable
+      <ListTable
         table={{ datas: items, columns: columns(base), rowKey: (m) => m.ulid }}
         selection={{ keys: selectedKeys, onChange: setSelectedKeys }}
         pagination={{ current: currentPage, total: totalPages, onChange: handlePage }}

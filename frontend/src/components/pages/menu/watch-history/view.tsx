@@ -12,12 +12,13 @@ import { usePagination } from 'components/hooks/usePagination'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
-import DataTable, { Column } from 'components/parts/DataTable'
+import { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
 import SelectBox from 'components/parts/Input/SelectBox'
 import Link from 'components/parts/Link'
-import Pagination from 'components/parts/Pagination'
 import SelectionBar from 'components/widgets/SelectionBar'
+import ListTable from 'components/widgets/Table/List'
+import table from 'components/widgets/Table/List/ListTable.module.scss'
 import style from './WatchHistory.module.scss'
 
 interface Props {
@@ -69,22 +70,22 @@ export default function WatchHistory(props: Props): React.JSX.Element {
   }
 
   const columns: Column<WatchHistoryOut>[] = [
-    { key: 'thumbnail', header: t('manage.table.thumbnail'), className: style.thumbnail, cell: (w) => <ExImage src={w.image} width="96" height="54" /> },
+    { key: 'thumbnail', header: t('manage.table.thumbnail'), className: table.thumbnail, cell: (w) => <ExImage src={w.image} width="96" height="54" /> },
     {
       key: 'title',
       header: t('manage.table.title'),
       sortable: true,
       sortValue: (w) => w.title,
-      className: style.title,
+      className: table.title,
       cell: (w) => (
-        <Link href={`/media/${mediaPathMap[w.mediaType]}/${w.ulid}`} className={style.title_link}>
+        <Link href={`/media/${mediaPathMap[w.mediaType]}/${w.ulid}`} className={table.title_link}>
           {w.title}
         </Link>
       ),
     },
-    { key: 'type', header: t('manage.table.type'), className: style.type, cell: (w) => w.mediaType },
-    { key: 'channel', header: t('watchHistory.channel'), className: style.channel, cell: (w) => w.channelName },
-    { key: 'watchedAt', header: t('watchHistory.watchedAt'), className: style.datetime, cell: (w) => formatDatetime(w.watchedAt) },
+    { key: 'type', header: t('manage.table.type'), className: table.normal, cell: (w) => w.mediaType },
+    { key: 'channel', header: t('watchHistory.channel'), className: table.normal, cell: (w) => w.channelName },
+    { key: 'watchedAt', header: t('watchHistory.watchedAt'), className: table.datetime, cell: (w) => formatDatetime(w.watchedAt) },
   ]
 
   const button = (
@@ -95,14 +96,10 @@ export default function WatchHistory(props: Props): React.JSX.Element {
 
   return (
     <Main title="Watch History" type="table" isFooter={false} button={button}>
-      <DataTable
-        datas={items}
-        columns={columns}
-        rowKey={(w) => String(w.id)}
-        selectable
-        selectedKeys={selectedKeys}
-        onSelection={setSelectedKeys}
-        footer={<Pagination currentPage={currentPage} totalPages={totalPages} margin="mv_16" onChange={handleChangePage} />}
+      <ListTable
+        table={{ datas: items, columns, rowKey: (w) => String(w.id) }}
+        selection={{ keys: selectedKeys, onChange: setSelectedKeys }}
+        pagination={{ current: currentPage, total: totalPages, onChange: handleChangePage }}
       />
       <SelectionBar count={selectedKeys.size} loading={loading} onClear={handleClear} onDelete={handleDelete} />
     </Main>

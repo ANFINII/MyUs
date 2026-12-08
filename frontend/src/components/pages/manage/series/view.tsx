@@ -21,8 +21,9 @@ import Input from 'components/parts/Input'
 import SelectBox from 'components/parts/Input/SelectBox'
 import Modal from 'components/parts/Modal'
 import SelectionBar from 'components/widgets/SelectionBar'
+import ListTable from 'components/widgets/Table/List'
+import table from 'components/widgets/Table/List/ListTable.module.scss'
 import ManageHeader from '../_container/Header'
-import ManageTable from '../_container/Table'
 import style from '../Media.module.scss'
 
 const mediaTypeOptions: Option[] = Object.values(MediaType).map((type) => ({ label: type, value: type }))
@@ -87,9 +88,9 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
       header: t('manage.table.title'),
       sortable: true,
       sortValue: (s) => s.title,
-      className: style.title,
+      className: table.title,
       cell: (s) => (
-        <a className={style.title_link} onClick={() => handleEdit(s.ulid)}>
+        <a className={table.title_link} onClick={() => handleEdit(s.ulid)}>
           {s.title}
         </a>
       ),
@@ -99,7 +100,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
       header: t('manage.series.mediaType'),
       sortable: true,
       sortValue: (s) => s.mediaType,
-      className: style.normal,
+      className: table.normal,
       cell: (s) => s.mediaType,
     },
     {
@@ -108,16 +109,16 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
       align: 'right',
       sortable: true,
       sortValue: (s) => s.count,
-      className: style.normal,
-      cellClass: style.number,
+      className: table.normal,
+      cellClass: table.number,
       cell: (s) => s.count,
     },
     {
       key: 'detail',
       header: t('manage.table.detail'),
       align: 'center',
-      className: style.narrow,
-      cellClass: style.detail,
+      className: table.narrow,
+      cellClass: table.detail,
       cell: (s) => (
         <ButtonLink href={`/userpage/series/${s.ulid}`} background="row_gray" />
       ),
@@ -127,7 +128,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
       header: t('manage.table.updatedAt'),
       sortable: true,
       sortValue: (s) => toDate(s.updatedAt).getTime(),
-      className: style.datetime,
+      className: table.datetime,
       cell: (s) => formatDatetime(s.updatedAt),
     },
   ]
@@ -140,7 +141,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
 
   return (
     <Main title="Series" type="table" isFooter={false} button={button}>
-      <ManageTable
+      <ListTable
         table={{ datas: data.items, columns, rowKey: (s) => s.ulid }}
         selection={{ keys: selectedKeys, onChange: setSelectedKeys }}
       />

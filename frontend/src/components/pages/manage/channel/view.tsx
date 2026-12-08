@@ -19,9 +19,9 @@ import Button from 'components/parts/Button'
 import ButtonLink from 'components/parts/Button/Link'
 import { Column } from 'components/parts/DataTable'
 import SelectionBar from 'components/widgets/SelectionBar'
+import ListTable from 'components/widgets/Table/List'
+import style from 'components/widgets/Table/List/ListTable.module.scss'
 import ManageHeader from '../_container/Header'
-import ManageTable from '../_container/Table'
-import style from '../Media.module.scss'
 
 interface Props {
   channels: ChannelOut[]
@@ -163,7 +163,7 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
 
   return (
     <Main title="Channel" type="table" isFooter={false} button={button}>
-      <ManageTable table={{ datas: rows, columns, rowKey: (r) => r.channel.ulid }} selection={{ keys: selectedKeys, canSelect: (r) => !r.channel.isDefault, onChange: setSelectedKeys }} />
+      <ListTable table={{ datas: rows, columns, rowKey: (r) => r.channel.ulid }} selection={{ keys: selectedKeys, canSelect: (r) => !r.channel.isDefault, onChange: setSelectedKeys }} />
       <SelectionBar
         count={selectedKeys.size}
         loading={loading}

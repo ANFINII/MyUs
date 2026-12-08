@@ -11,39 +11,3 @@
     }
   }
 }
-
-.thumbnail {
-  width: 120px;
-  min-width: 120px;
-  max-width: 120px;
-
-  img {
-    width: 96px;
-    height: 54px;
-    object-fit: cover;
-    border-radius: 6px;
-  }
-}
-
-.title {
-  min-width: 160px;
-  max-width: 240px;
-
-  .title_link {
-    text-decoration: none;
-    color: rgb(50, 110, 200);
-  }
-}
-
-.type {
-  width: 100px;
-}
-
-.channel {
-  width: 160px;
-}
-
-.datetime {
-  width: 160px;
-  white-space: nowrap;
-}
