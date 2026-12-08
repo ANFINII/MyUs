@@ -57,11 +57,10 @@
           width: 55px;
           min-width: 0;
           height: 55px;
-          color: rgb(255, 255, 255);
           border-radius: calc(infinity * 1px);
           background: rgba(0, 0, 0, 0.6);
           transform: translateY(-50%);
-          transition: opacity 0.2s, background 0.2s;
+          transition: opacity 0.2s, color 0.1s, background 0.2s;
 
           &:hover {
             color: rgb(255, 255, 255);
