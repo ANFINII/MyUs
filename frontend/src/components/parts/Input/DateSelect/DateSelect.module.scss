@@ -91,12 +91,12 @@
 
   .row {
     display: flex;
-    gap: 15px;
+    gap: 16px;
 
     .date {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex: 3.2 1 0;
       min-width: 0;
     }
@@ -104,7 +104,7 @@
     .time {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex: 1.8 1 0;
       min-width: 0;
     }
@@ -112,7 +112,7 @@
     .select_item {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex: 1 1 0;
       min-width: 0;
 

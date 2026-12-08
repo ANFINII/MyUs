@@ -2,14 +2,14 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 5px 10px;
+  gap: 4px 10px;
   font-size: 14px;
 
   .parents {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 5px 10px;
+    gap: 4px 10px;
   }
 
   .label {
@@ -28,7 +28,7 @@
   .edit_button {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     color: rgb(130, 135, 145);
     cursor: pointer;
 
