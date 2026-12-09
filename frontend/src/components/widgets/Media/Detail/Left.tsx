@@ -131,8 +131,8 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
             <CountLike isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
           </div>
 
-          <Hashtags hashtags={hashtags} mediaPath={media.mediaPath} mediaUlid={media.ulid} isOwner={isOwner} onUpdate={handleHashtags} />
           <MediaRelation mediaPath={media.mediaPath} mediaUlid={media.ulid} isOwner={isOwner} />
+          <Hashtags hashtags={hashtags} mediaPath={media.mediaPath} mediaUlid={media.ulid} isOwner={isOwner} onUpdate={handleHashtags} />
         </VStack>
 
         <Divide />

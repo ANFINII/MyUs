@@ -84,8 +84,8 @@ export default function SectionContent(props: Props): React.JSX.Element {
               </HStack>
               <CountLike isLike={mediaUser.isLike} disable={!user.isActive} size="14" count={likeCount} onClick={onLike} />
             </HStack>
-            <Hashtags hashtags={hashtags} mediaPath={MediaPath.Chat} mediaUlid={ulid} isOwner={isOwner} onUpdate={onHashtags} />
             <MediaRelation mediaPath={MediaPath.Chat} mediaUlid={ulid} isOwner={isOwner} />
+            <Hashtags hashtags={hashtags} mediaPath={MediaPath.Chat} mediaUlid={ulid} isOwner={isOwner} onUpdate={onHashtags} />
           </VStack>
           <Divide />
           <HStack gap="4" justify="between">
