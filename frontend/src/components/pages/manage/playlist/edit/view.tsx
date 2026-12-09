@@ -14,7 +14,7 @@ import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
-import ButtonClose from 'components/parts/Button/Close'
+import ButtonTrash from 'components/parts/Button/Trash'
 import ExImage from 'components/parts/ExImage'
 import IconGrip from 'components/parts/Icon/Grip'
 import IconPlaylist from 'components/parts/Icon/Playlist'
@@ -96,7 +96,7 @@ export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
                 <div className={style.item_title}>{audio.title}</div>
                 <div className={style.item_channel}>{audio.channel.name}</div>
               </div>
-              <ButtonClose title={t('action.delete')} size="l" background="row_blue" onClick={() => handleRemove(index)} />
+              <ButtonTrash title={t('action.delete')} size="l" background="row_blue" onClick={() => handleRemove(index)} />
             </li>
           ))}
         </ul>

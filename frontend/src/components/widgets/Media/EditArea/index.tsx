@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import cx from 'utils/functions/cx'
 import { useDragSort } from 'components/hooks/useDragSort'
 import Button from 'components/parts/Button'
-import ButtonClose from 'components/parts/Button/Close'
+import ButtonTrash from 'components/parts/Button/Trash'
 import IconGrip from 'components/parts/Icon/Grip'
 import Spinner from 'components/parts/Spinner'
 import HStack from 'components/parts/Stack/Horizontal'
@@ -71,7 +71,7 @@ export default function MediaEditArea(props: Props): React.JSX.Element {
               </span>
             )}
             {c.label}
-            <ButtonClose title={t('action.delete')} size="s" background="gray" onClick={c.onDelete} />
+            <ButtonTrash title={t('action.delete')} size="s" background="gray" onClick={c.onDelete} />
           </span>
         ))}
       </HStack>

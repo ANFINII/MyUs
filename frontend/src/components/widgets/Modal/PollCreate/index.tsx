@@ -1,7 +1,7 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MessagePollCreateIn } from 'api/schema/media/interaction/message'
-import ButtonClose from 'components/parts/Button/Close'
+import ButtonTrash from 'components/parts/Button/Trash'
 import Input from 'components/parts/Input'
 import DateSelect from 'components/parts/Input/DateSelect'
 import SelectBox from 'components/parts/Input/SelectBox'
@@ -77,7 +77,7 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
             <Input label={t('message.poll.option', { no: i + 1 })} value={o} maxLength={100} className={style.option_input} onChange={handleOption(i)} />
             {options.length > POLL_OPTION_MIN && (
               <div className={style.option_close}>
-                <ButtonClose title={t('action.delete')} onClick={handleOptionRemove(i)} />
+                <ButtonTrash title={t('action.delete')} onClick={handleOptionRemove(i)} />
               </div>
             )}
           </div>

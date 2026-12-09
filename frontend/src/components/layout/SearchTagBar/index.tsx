@@ -10,8 +10,8 @@ import { useDragSort } from 'components/hooks/useDragSort'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
-import ButtonClose from 'components/parts/Button/Close'
 import ButtonSquare from 'components/parts/Button/Square'
+import ButtonTrash from 'components/parts/Button/Trash'
 import IconChevron from 'components/parts/Icon/Chevron'
 import IconGrip from 'components/parts/Icon/Grip'
 import Input from 'components/parts/Input'
@@ -118,7 +118,7 @@ export default function SearchTagBar(): React.JSX.Element {
                         <IconGrip size="12" />
                       </span>
                       <span className={styles.tag_name}>{tag.name}</span>
-                      <ButtonClose size="s" background="gray" className={styles.delete_button} onClick={() => handleDelete(index)} />
+                      <ButtonTrash size="s" background="gray" className={styles.delete_button} onClick={() => handleDelete(index)} />
                     </div>
                   ))
                 : visibleTags.map((tag) => (
