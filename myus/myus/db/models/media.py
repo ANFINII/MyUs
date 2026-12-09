@@ -3,7 +3,7 @@ from django.contrib import admin
 from django.db import models
 from myus.utils.constants.choice import ENCODE_STATUS_CHOICES
 from myus.utils.enum.media import EncodeStatus
-from myus.utils.functions.file import audio_upload, comic_storage, comic_upload, hires_upload, image_upload, picture_storage, private_storage, video_upload
+from myus.utils.functions.file import audio_upload, comic_storage, comic_upload, hires_upload, thumbnail_upload, picture_storage, private_storage, video_upload
 from .base import MediaModel
 from .channel import Channel
 from .metadata import Category
@@ -18,7 +18,7 @@ class Video(MediaModel, models.Model):
     category      = models.ForeignKey(Category, on_delete=models.PROTECT)
     title         = models.CharField(max_length=100)
     content       = models.TextField()
-    thumbnail     = models.ImageField(upload_to=image_upload, max_length=255, blank=True)
+    thumbnail     = models.ImageField(upload_to=thumbnail_upload, max_length=255, blank=True)
     video         = models.FileField(upload_to=video_upload, max_length=255, blank=True)
     convert       = models.FileField(upload_to=video_upload, max_length=255, blank=True)
     encode_status = models.CharField(max_length=10, choices=ENCODE_STATUS_CHOICES, default=EncodeStatus.ENCODING)
@@ -50,7 +50,7 @@ class Audio(MediaModel, models.Model):
     title         = models.CharField(max_length=100)
     content       = models.TextField()
     lyric         = models.TextField()
-    thumbnail     = models.ImageField(upload_to=image_upload, max_length=255, blank=True)
+    thumbnail     = models.ImageField(upload_to=thumbnail_upload, max_length=255, blank=True)
     audio         = models.FileField(upload_to=audio_upload, max_length=255, blank=True)
     gain          = models.FloatField(default=0)
     encode_status = models.CharField(max_length=10, choices=ENCODE_STATUS_CHOICES)
@@ -97,7 +97,7 @@ class Blog(MediaModel, models.Model):
     content      = models.TextField()
     richtext     = models.TextField()
     paid_text    = models.TextField(blank=True)
-    thumbnail    = models.ImageField(upload_to=image_upload, max_length=255, blank=True)
+    thumbnail    = models.ImageField(upload_to=thumbnail_upload, max_length=255, blank=True)
     is_promotion = models.BooleanField()
     view_count   = models.IntegerField(default=0)
     is_limited   = models.BooleanField()
@@ -124,7 +124,7 @@ class Comic(MediaModel, models.Model):
     category     = models.ForeignKey(Category, on_delete=models.PROTECT)
     title        = models.CharField(max_length=100)
     content      = models.TextField()
-    thumbnail    = models.ImageField(upload_to=image_upload, max_length=255, blank=True)
+    thumbnail    = models.ImageField(upload_to=thumbnail_upload, max_length=255, blank=True)
     free_pages   = models.IntegerField()
     view_count   = models.IntegerField(default=0)
     is_limited   = models.BooleanField()
@@ -166,7 +166,7 @@ class Picture(MediaModel, models.Model):
     category      = models.ForeignKey(Category, on_delete=models.PROTECT)
     title         = models.CharField(max_length=100)
     content       = models.TextField()
-    thumbnail     = models.ImageField(upload_to=image_upload, max_length=255, blank=True)
+    thumbnail     = models.ImageField(upload_to=thumbnail_upload, max_length=255, blank=True)
     is_commercial = models.BooleanField()
     view_count    = models.IntegerField(default=0)
     is_limited    = models.BooleanField()
@@ -211,7 +211,7 @@ class Chat(MediaModel, models.Model):
     category     = models.ForeignKey(Category, on_delete=models.PROTECT)
     title        = models.CharField(max_length=100)
     content      = models.TextField()
-    thumbnail    = models.ImageField(upload_to=image_upload, max_length=255, blank=True)
+    thumbnail    = models.ImageField(upload_to=thumbnail_upload, max_length=255, blank=True)
     ends_on      = models.DateField(blank=True, null=True)
     sale_ends_on = models.DateField(blank=True, null=True)
     view_count   = models.IntegerField(default=0)

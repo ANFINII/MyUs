@@ -20,6 +20,6 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='chat',
             name='thumbnail',
-            field=models.ImageField(blank=True, max_length=255, upload_to=myus.utils.functions.file.image_upload),
+            field=models.ImageField(blank=True, max_length=255, upload_to=myus.utils.functions.file.thumbnail_upload),
         ),
     ]

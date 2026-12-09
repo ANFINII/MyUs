@@ -25,7 +25,7 @@ def avatar_path(type: ImageUpload, ulid: str, extension: str) -> str:
     return f"images/{type.value}/{ulid}/{new_ulid()}{extension}"
 
 
-def image_path(type: ImageUpload, ulid: str, extension: str) -> str:
+def thumbnail_path(type: ImageUpload, ulid: str, extension: str) -> str:
     return f"images/{type.value}/channel_{ulid}/{new_ulid()}{extension}"
 
 
@@ -72,7 +72,7 @@ def avatar_upload(obj: Any, filename: str) -> str:
     return avatar_path(upload_type, ulid, file_extension(filename))
 
 
-def image_upload(obj: Any, filename: str) -> str:
+def thumbnail_upload(obj: Any, filename: str) -> str:
     type_map: dict[str, ImageUpload] = {
         "Video": ImageUpload.VIDEO,
         "Blog": ImageUpload.BLOG,
@@ -81,7 +81,7 @@ def image_upload(obj: Any, filename: str) -> str:
         "Chat": ImageUpload.CHAT,
     }
     upload_type = type_map[type(obj).__name__]
-    return image_path(upload_type, str(obj.channel.ulid), file_extension(filename))
+    return thumbnail_path(upload_type, str(obj.channel.ulid), file_extension(filename))
 
 
 def video_upload(obj: Any, filename: str) -> str:
