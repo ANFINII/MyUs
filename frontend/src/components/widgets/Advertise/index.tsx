@@ -21,7 +21,7 @@ export default function Advertise(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
   const [isGlobalOpen, setIsGlobalOpen] = useState<boolean | null>(null)
-  const [isOpenChannel, setIsOpenChannel] = useState<boolean>(false)
+  const [openUlids, setOpenUlids] = useState<string[]>([])
   const advertises = useQuery({ queryKey: queryKeys.userAdvertises(userUlid), queryFn: () => toQuery(getPersonalAdvertises(userUlid)), enabled: userUlid !== '' })
   const globalAdvertises = useQuery(globalAdvertisesQuery(isVideoOnly))
 
@@ -31,7 +31,7 @@ export default function Advertise(props: Props): React.JSX.Element {
   const isOpen = isGlobalOpen ?? isAdvertise
 
   const handleGlobalOpen = () => setIsGlobalOpen(!isOpen)
-  const handleChannelOpen = () => setIsOpenChannel(!isOpenChannel)
+  const handleChannelOpen = (ulid: string) => setOpenUlids(openUlids.includes(ulid) ? openUlids.filter((v) => v !== ulid) : [...openUlids, ulid])
 
   if (items.length === 0 && globalItems.length === 0) return <></>
 
