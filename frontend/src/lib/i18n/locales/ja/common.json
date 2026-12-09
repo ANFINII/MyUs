@@ -1151,6 +1151,7 @@
     "media": {
       "title": "作品を添付",
       "empty": "公開している作品はありません",
+      "search": "作品のタイトルで検索",
       "attached": "添付済み",
       "count": "{{count}} / {{max}}"
     },

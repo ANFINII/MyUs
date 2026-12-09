@@ -1,3 +1,46 @@
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 0 12px;
+  margin: 12px 0;
+  border: 1px solid rgb(200, 200, 200);
+  border-radius: calc(infinity * 1px);
+
+  &:focus-within {
+    border-color: rgb(40, 130, 250);
+  }
+
+  .input {
+    flex: 1;
+    min-width: 0;
+    height: 32px;
+    padding: 0;
+    font-size: 14px;
+    border: 0;
+    outline: 0;
+    background: none;
+  }
+
+  .icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 28px;
+    height: 28px;
+    color: rgb(130, 135, 145);
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    cursor: pointer;
+
+    &:hover {
+      color: rgb(40, 100, 200);
+      background: rgb(240, 240, 240);
+    }
+  }
+}
+
 .empty {
   padding: 32px 0;
   font-size: 14px;
