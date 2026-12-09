@@ -27,10 +27,6 @@
     overflow: hidden;
     cursor: pointer;
 
-    &:hover:not(:disabled) {
-      border-color: rgb(160, 160, 160);
-    }
-
     &.voted {
       border-color: rgb(40, 140, 255);
     }
