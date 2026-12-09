@@ -17,7 +17,7 @@
 - 対象：Data・DTO・In・Out・FE の型の項目、作るときの引数、`const { title, content } = data` の取り出し、関数の引数。FE のコンポーネントの Props は対象外
 - 対応するモデルがある型は、モデルの列の並びを一番の基準にする
 - 関数の引数で絞り込みに使う ID のリストは、ID の後ろに置く: `get_videos(id, owner_id, channel_id, user_id, media_ids, search, sort, limit, offset)`
-- FE の `api/schema` の型は、BE の同じ名前の In・Out と同じ並びにし、画面から送るファイル `image?: File` などは一番下に置く
+- FE の `api/schema` の型は、BE の同じ名前の In・Out と同じ並びにし、画面から送るファイル `thumbnail?: File` などは一番下に置く
 - それ以外は次の順にする
 
 1. ID: `id` → `ulid` → つながりの ID。`author_id`・`parent_id`・`object_id` など。種類と ID の組は離さず、種類を ID のすぐ前に置く: `object_type`・`object_id`、`aggregate_type`・`aggregate_id`、`type`・`type_id`、`type`・`object_id`、`type_name`・`object_ulid`。空文字の `parent_ulid` のような空になりうる ID は、API の入力の型でだけ、空にならない ID の後ろに置く。入力の型は In と、それを受ける DTO。Data はモデルと同じく外部キーの位置に置く。作品を指す `media_type`・`ulid` も組にする。シリーズの `media_type` のように、入れる作品の種類を表すものは組にしない
@@ -65,7 +65,7 @@ ID → 関係 → 値 → 数 → ManyToMany → 状態 → 日時 → `created_
 - 数: 金額・回数・数・順番。通貨と金額のように組になる値は離さない
 - 状態: `is_` で始まる真偽値
 - JSON や一覧の値は、状態の後ろ、日時の前に置く
-- メディアの6つのモデルは、共通の列をどれも同じ並びにする: `id`・`ulid`・`channel`・`category`・`title`・`content` → メディアごとの列 → `view_count`・`like`・`is_limited`・`is_published`・`published_at`・`created_at`・`updated_at`。メディアごとの列は `content` の後ろにまとめ、共通の列の間には入れない。その中は値 → 状態 → 日付の順にする: 動画は `image`・`video`・`convert`・`encode_status`・`is_ad_shown`、チャットは `ends_on`・`sale_ends_on`
+- メディアの6つのモデルは、共通の列をどれも同じ並びにする: `id`・`ulid`・`channel`・`category`・`title`・`content` → メディアごとの列 → `view_count`・`like`・`is_limited`・`is_published`・`published_at`・`created_at`・`updated_at`。メディアごとの列は `content` の後ろにまとめ、共通の列の間には入れない。その中は値 → 状態 → 日付の順にする: 動画は `thumbnail`・`video`・`convert`・`encode_status`・`is_ad_shown`、チャットは `ends_on`・`sale_ends_on`
 - 種類と ID の組は離さず、種類を ID のすぐ前に置く: `object_type`・`object_id`、`event_type`・`event_id`。外の ID の `external_id` は関係に置く
 - 日時の中は、日付 → `None` になりうる日付の順にする: `published_at`・`ends_on`
 
