@@ -39,8 +39,8 @@
     width: 192px;
     height: 108px;
     object-fit: cover;
-    border: 1px solid rgb(220, 220, 220);
-    border-radius: 6px;
+    border: 1px solid rgb(230, 235, 245);
+    border-radius: 12px;
     background: rgb(230, 235, 240);
   }
 
@@ -51,8 +51,24 @@
     padding: 12px;
 
     &.compact {
+      align-items: stretch;
+      gap: 12px;
       padding-top: 0;
       text-decoration: none;
+
+      .text {
+        padding-bottom: 4px;
+      }
+
+      .title {
+        height: auto;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+      }
+
+      .meta {
+        margin-top: auto;
+      }
     }
   }
 
