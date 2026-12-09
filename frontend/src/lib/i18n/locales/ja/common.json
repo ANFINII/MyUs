@@ -1129,7 +1129,6 @@
       "title": "Quip の編集"
     },
     "back": "Quip の一覧に戻る",
-    "all": "すべての Quip",
     "note": {
       "edit": "追記の編集",
       "label": "追記",
@@ -1146,7 +1145,7 @@
       "new": "新着"
     },
     "trend": {
-      "title": "注目のタグ",
+      "title": "トレンド",
       "count": "{{count}} 件の Quip"
     },
     "image": {

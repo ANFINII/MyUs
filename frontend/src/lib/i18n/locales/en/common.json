@@ -1141,7 +1141,6 @@
       "title": "Edit quip"
     },
     "back": "Back to quips",
-    "all": "All Quips",
     "note": {
       "edit": "Edit update",
       "label": "Update",
@@ -1158,7 +1157,7 @@
       "new": "Latest"
     },
     "trend": {
-      "title": "Trending tags",
+      "title": "Trending",
       "count": "{{count}} quips"
     },
     "image": {
