@@ -1,0 +1,40 @@
+.box {
+  border: 1px solid rgb(220, 225, 235);
+  border-radius: 8px;
+  overflow: hidden;
+
+  .title {
+    padding: 12px;
+    margin: 0;
+    font-size: 16px;
+    border-bottom: 1px solid rgb(235, 235, 235);
+  }
+
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px;
+    text-decoration: none;
+    border-bottom: 1px solid rgb(240, 240, 240);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &:hover {
+      background: rgb(245, 250, 255);
+    }
+  }
+
+  .name {
+    font-size: 14px;
+    font-weight: 700;
+    color: rgb(35, 100, 200);
+  }
+
+  .count {
+    font-size: 12px;
+    color: rgb(120, 120, 120);
+  }
+}

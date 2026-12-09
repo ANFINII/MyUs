@@ -1,0 +1,33 @@
+import { useTranslation } from 'react-i18next'
+import { useQuery } from '@tanstack/react-query'
+import { quipHashtagTrendQuery } from 'lib/query/options'
+import Link from 'components/parts/Link'
+import style from './QuipTrend.module.scss'
+
+interface Props {
+  className?: string
+}
+
+export default function QuipTrend(props: Props): React.JSX.Element {
+  const { className } = props
+
+  const { t } = useTranslation()
+  const trend = useQuery(quipHashtagTrendQuery())
+  const items = trend.data ?? []
+
+  if (items.length === 0) return <></>
+
+  return (
+    <section className={className}>
+      <div className={style.box}>
+        <h2 className={style.title}>{t('quip.trend.title')}</h2>
+        {items.map((item) => (
+          <Link key={item.name} href={`/quip?hashtag=${encodeURIComponent(item.name)}`} className={style.item}>
+            <span className={style.name}>#{item.name}</span>
+            <span className={style.count}>{t('quip.trend.count', { count: item.count })}</span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  )
+}

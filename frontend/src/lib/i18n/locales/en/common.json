@@ -1157,6 +1157,10 @@
       "trend": "Trending",
       "new": "Latest"
     },
+    "trend": {
+      "title": "Trending tags",
+      "count": "{{count}} quips"
+    },
     "image": {
       "label": "Images",
       "add": "Add images",

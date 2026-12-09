@@ -1,9 +1,23 @@
+.page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+
+  .side {
+    flex-shrink: 0;
+    width: 300px;
+    margin-top: 16px;
+  }
+}
+
 .quip {
   display: flex;
   flex-direction: column;
   gap: 0;
+  flex-shrink: 0;
   width: min(600px, 100%);
-  margin: 16px auto;
+  margin: 16px 0;
   border: 1px solid rgb(220, 225, 235);
   border-radius: 8px;
   overflow: hidden;
@@ -73,6 +87,12 @@
 
   &:hover {
     background-color: rgb(30, 120, 240);
+  }
+}
+
+@media screen and (max-width: 1040px) {
+  .page .side {
+    display: none;
   }
 }
 
