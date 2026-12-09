@@ -5,7 +5,7 @@ import style from './Link.module.scss'
 
 interface Props {
   href: string
-  background: 'row_gray' | 'row_blue'
+  background: 'row_gray' | 'blue'
   className?: string
 }
 

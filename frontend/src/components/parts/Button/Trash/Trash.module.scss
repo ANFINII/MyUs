@@ -1,0 +1,37 @@
+@use '../mixin' as button;
+
+.trash {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 4px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  transition: background 0.1s, color 0.1s;
+  cursor: pointer;
+
+  &.s {
+    width: 20px;
+    height: 20px;
+  }
+
+  &.m {
+    width: 24px;
+    height: 24px;
+  }
+
+  &.l {
+    width: 32px;
+    height: 32px;
+  }
+
+  @include button.icon_colors;
+
+  &.white:hover,
+  &.gray:hover,
+  &.blue:hover {
+    color: rgb(200, 30, 45);
+  }
+}

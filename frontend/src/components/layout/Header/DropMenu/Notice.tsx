@@ -12,7 +12,7 @@ import { formatPrice } from 'utils/functions/price'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import AvatarLink from 'components/parts/Avatar/Link'
-import ButtonClose from 'components/parts/Button/Close'
+import ButtonTrash from 'components/parts/Button/Trash'
 import IconBell from 'components/parts/Icon/Bell'
 import IconCircle from 'components/parts/Icon/Circle'
 import NavItem from 'components/parts/NavItem'
@@ -162,7 +162,7 @@ export default function DropMenuNotice(props: Props): React.JSX.Element {
                     </div>
                   )}
                 </div>
-                <ButtonClose title={t('action.close')} className={style.close} onClick={handleDelete(notification)} />
+                <ButtonTrash title={t('action.delete')} className={style.close} onClick={handleDelete(notification)} />
               </div>
             </NavItem>
           )
