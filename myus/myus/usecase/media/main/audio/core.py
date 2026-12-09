@@ -385,6 +385,9 @@ def update_audio(user_id: int, ulid: str, input: AudioUpdateDTO, thumbnail: Uplo
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
+    if thumbnail is not None:
+        delete_stored_files([obj.thumbnail], public_storage())
+
     if not obj.is_published and input.is_published and obj.encode_status == EncodeStatus.DONE:
         notification_ret = create_publish_notification_data(user_id, NotificationTypeNo.AUDIO, obj.id, NotificationObjectType.AUDIO)
         if notification_ret.is_err:
