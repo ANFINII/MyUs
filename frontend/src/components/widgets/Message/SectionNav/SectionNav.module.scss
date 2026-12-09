@@ -63,6 +63,8 @@
       }
 
       .nav_thumbnail {
+        height: auto;
+        aspect-ratio: 16 / 9;
         object-fit: cover;
         border-radius: 4px;
       }
