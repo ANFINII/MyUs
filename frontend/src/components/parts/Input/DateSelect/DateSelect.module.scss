@@ -161,10 +161,6 @@
       appearance: none;
       cursor: pointer;
 
-      &:hover {
-        border-color: rgb(150, 150, 150);
-      }
-
       &:focus,
       &:focus-visible {
         border-color: rgb(40, 130, 250);
