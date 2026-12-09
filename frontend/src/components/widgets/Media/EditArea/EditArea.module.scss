@@ -61,7 +61,15 @@
     }
   }
 
+  .chip_trash {
+    position: relative;
+    top: 1px;
+    margin-right: -4px;
+  }
+
   .drag_handle {
+    position: relative;
+    top: 1px;
     display: inline-flex;
     align-items: center;
     color: rgb(130, 135, 145);
