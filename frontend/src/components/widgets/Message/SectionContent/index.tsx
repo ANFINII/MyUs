@@ -7,7 +7,6 @@ import { MediaPath } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { useDatetime } from 'components/hooks/useDatetime'
 import ButtonClose from 'components/parts/Button/Close'
-import HStack from 'components/parts/Stack/Horizontal'
 import MediaAside from 'components/widgets/Media/Aside'
 import MediaInfo from 'components/widgets/Media/Info'
 import style from './SectionContent.module.scss'
@@ -29,17 +28,15 @@ interface Props {
 
 export default function SectionContent(props: Props): React.JSX.Element {
   const { detail, series, subscriberCount, isContent, isContentExpand, isSubscribeDisabled, isOwner, onLike, onSubscribe, onHashtags, onContentExpand, onClose } = props
-  const { ulid, title, content, endsOn, expiresAt, viewCount, likeCount, publishedAt, channel, mediaUser, hashtags } = detail
+  const { ulid, title, content, viewCount, likeCount, publishedAt, channel, mediaUser, hashtags } = detail
 
   const { t } = useTranslation()
-  const { formatDatetime, formatNumericDate } = useDatetime()
+  const { formatDatetime } = useDatetime()
 
   return (
     <div className={cx(style.content, isContent && style.active)}>
       <div className={style.header}>
-        <h2 title={title} className={style.title}>
-          {title}
-        </h2>
+        <h2 className={style.title}>{t('message.detail')}</h2>
         <ButtonClose size="l" onClick={onClose} />
       </div>
       <div className={style.body}>
@@ -64,17 +61,10 @@ export default function SectionContent(props: Props): React.JSX.Element {
             onHashtags={onHashtags}
             onContentExpand={onContentExpand}
           >
-            <HStack gap="4" className={style.dates}>
-              <time>{formatDatetime(publishedAt)}</time>
-              <span>・</span>
-              <span>{endsOn ? t('message.period', { datetime: formatNumericDate(endsOn) }) : t('message.noPeriod')}</span>
-              {expiresAt && (
-                <>
-                  <span>・</span>
-                  <span>{t('message.expiresAt', { datetime: formatDatetime(expiresAt) })}</span>
-                </>
-              )}
-            </HStack>
+            <h1 title={title} className={style.heading}>
+              {title}
+            </h1>
+            <time className={style.dates}>{formatDatetime(publishedAt)}</time>
           </MediaInfo>
         </div>
         <div className={style.right}>
