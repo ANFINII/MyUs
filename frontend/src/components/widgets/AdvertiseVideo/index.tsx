@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { postAdvertiseView } from 'api/internal/advertise'
 import { AdvertiseOut } from 'api/schema/advertise'
 import { isHttpsUrl } from 'utils/functions/validation'
+import AdvertiseLabel from 'components/widgets/Card/Advertise/Label'
 import style from './AdvertiseVideo.module.scss'
 
 const SKIP_SECONDS = 5
@@ -42,7 +43,7 @@ export default function AdvertiseVideo(props: Props): React.JSX.Element {
   return (
     <div className={style.advertise}>
       <video src={video} poster={image} muted={isMuted} playsInline className={style.video} onCanPlay={handleCanPlay} onClick={handlePlay} onTimeUpdate={handleTime} onEnded={onEnd} onError={onEnd} />
-      <span className={style.badge}>{t('advertise.badge')}</span>
+      <AdvertiseLabel label={t('advertise.globalLabel')} color="orange" className={style.badge} />
       <a href={isHttpsUrl(url) ? url : undefined} target="_blank" rel="noopener noreferrer" className={style.link} onClick={handleView}>
         {title}
       </a>
