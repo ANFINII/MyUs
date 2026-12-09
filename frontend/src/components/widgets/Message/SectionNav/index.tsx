@@ -56,10 +56,10 @@ export default function SectionNav(props: Props): React.JSX.Element {
                   </h3>
                   <div className={style.nav_sub}>
                     <div className={style.nav_by}>
+                      {item.isLimited && <IconAward size="12" className={style.nav_member} />}
                       <p className={style.nav_channel} title={item.channel.name}>
                         {item.channel.name}
                       </p>
-                      {item.isLimited && <IconAward size="12" className={style.nav_member} />}
                     </div>
                     {days >= 0 && (
                       <span className={cx(style.nav_days, days <= 3 && style.urgent)}>
