@@ -1,13 +1,13 @@
 from typing import assert_never
 from ninja import File, Form, Query, Router
 from django.http import HttpRequest
-from myus.usecase.quip.core import create_quip, create_quip_note, delete_quip, delete_quip_note, get_quip, list_quip, list_timeline, list_trend, repost_quip, update_quip, update_quip_note
+from myus.usecase.quip.core import create_quip, create_quip_note, delete_quip, delete_quip_note, get_quip, list_quip, list_timeline, list_trend, list_trend_hashtag, repost_quip, update_quip, update_quip_note
 from myus.usecase.quip.dto import QuipCreateDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
 from .convert import convert_quip, convert_quips
-from .schema import QuipCreateIn, QuipListIn, QuipNoteIn, QuipOut, QuipRepostOut, QuipTimelineIn, QuipUpdateIn
+from .schema import QuipCreateIn, QuipHashtagTrendOut, QuipListIn, QuipNoteIn, QuipOut, QuipRepostOut, QuipTimelineIn, QuipUpdateIn
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut, SuccessOut, UploadedFiles
 
@@ -85,6 +85,18 @@ class QuipAPI:
 
         objs = objs_ret.ok_value
         return 200, convert_quips(objs)
+
+    @staticmethod
+    @router.get("/hashtag/trend", response={200: list[QuipHashtagTrendOut], 500: ErrorOut})
+    def list_hashtag_trend(request: HttpRequest):
+        log.info("request")
+
+        objs_ret = list_trend_hashtag()
+        if objs_ret.is_err:
+            return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
+
+        objs = objs_ret.ok_value
+        return 200, [QuipHashtagTrendOut(name=o.name, count=o.count) for o in objs]
 
     @staticmethod
     @router.get("", response={200: list[QuipOut], 400: ErrorOut, 500: ErrorOut})

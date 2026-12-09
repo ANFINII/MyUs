@@ -37,3 +37,9 @@ class QuipNoteData:
     ulid: str
     text: str
     created_at: datetime
+
+
+@dataclass(frozen=True, slots=True)
+class QuipHashtagTrendData:
+    name: str
+    count: int
