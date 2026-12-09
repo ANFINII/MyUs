@@ -1148,6 +1148,12 @@
       "title": "トレンド",
       "count": "{{count}} 件の Quip"
     },
+    "media": {
+      "title": "作品を添付",
+      "empty": "公開している作品はありません",
+      "attached": "添付済み",
+      "count": "{{count}} / {{max}}"
+    },
     "image": {
       "label": "画像",
       "add": "画像を追加",
