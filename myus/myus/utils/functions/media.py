@@ -16,7 +16,7 @@ from django.core.files.uploadedfile import TemporaryUploadedFile
 from .file import ad_image_path, ad_video_path, audios_path, avatar_path, comic_path, comic_storage, create_stored_file_source, file_extension, hires_path, thumbnail_path, picture_path, picture_storage, private_storage, quip_image_path, video_path
 from ..common.logger import log
 from ..common.result import Result, ValidationError
-from ..constants.upload import HIRES_EXTENSIONS, HIRES_FORMATS, HIRES_MAX_SIZE, IMAGE_EXTENSIONS, IMAGE_FORMATS, IMAGE_MAX_SIZE, AUDIO_EXTENSIONS, AUDIO_FORMATS, AUDIO_MAX_SIZE, VIDEO_EXTENSIONS, VIDEO_FORMATS, VIDEO_MAX_SIZE, PICTURE_THUMBNAIL_MAX_SIDE, PICTURE_THUMBNAIL_QUALITY, PictureUploadData, UploadRuleData
+from ..constants.upload import HIRES_EXTENSIONS, HIRES_FORMATS, HIRES_MAX_SIZE, IMAGE_EXTENSIONS, IMAGE_FORMATS, IMAGE_MAX_SIZE, AUDIO_EXTENSIONS, AUDIO_FORMATS, AUDIO_MAX_SIZE, VIDEO_EXTENSIONS, VIDEO_FORMATS, VIDEO_MAX_SIZE, PICTURE_THUMBNAIL_MAX_SIDE, PICTURE_THUMBNAIL_QUALITY, PictureUploadData, QUIP_IMAGE_MAX_SIDE, UploadRuleData
 from ..enum.upload import ImageUpload, MediaUpload
 
 
@@ -192,6 +192,16 @@ def strip_image_upload(file: UploadedFile) -> tuple[ContentFile, PictureUploadDa
     return content, PictureUploadData(image="", width=width, height=height, format=image_format)
 
 
+def resize_image_upload(content: ContentFile, data: PictureUploadData, max_side: int) -> tuple[ContentFile, PictureUploadData]:
+    raw = content.read()
+    with Image.open(BytesIO(raw)) as image:
+        if max(data.width, data.height) <= max_side or getattr(image, "is_animated", False):
+            return ContentFile(raw), data
+        resized = ImageOps.exif_transpose(image)
+        resized.thumbnail((max_side, max_side))
+        return ContentFile(encode_image(resized, data.format)), replace(data, width=resized.width, height=resized.height)
+
+
 def save_picture_upload(file: UploadedFile, ulid: str) -> PictureUploadData:
     extension = file_extension(file.name or "upload")
     content, data = strip_image_upload(file)
@@ -201,7 +211,8 @@ def save_picture_upload(file: UploadedFile, ulid: str) -> PictureUploadData:
 
 def save_quip_upload(file: UploadedFile, ulid: str) -> PictureUploadData:
     extension = file_extension(file.name or "upload")
-    content, data = strip_image_upload(file)
+    stripped, stripped_data = strip_image_upload(file)
+    content, data = resize_image_upload(stripped, stripped_data, QUIP_IMAGE_MAX_SIDE)
     path = default_storage.save(quip_image_path(ulid, extension), content)
     return replace(data, image=path)
 
