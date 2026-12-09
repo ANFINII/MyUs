@@ -352,6 +352,7 @@ const { t } = useTranslation()
   - `Cross`: 引数 `weight`。`normal` が初期値で、`bold` は太い。`ButtonClose` の `ICON_WEIGHT` が s・m `bold`、l・xl `normal`、`ICON_SIZE` が s 10・m 12・l 16・xl 24 で、組みで決める。線は s 0.94px、m 1.125px、l 1.25px、xl 1.875px。`viewBox` は公式のまま
   - `Fullscreen`: 引数 `weight`。`normal` が初期値で、公式のままの 16px の線 1.0px。`bold` は動画で、16px の線 2.0px。足す量で `viewBox` を広げる
   - `Heart`・`Caret`: 引数 `weight`。`normal` が初期値で公式のまま、`bold` は足す量 0.154。メディア一覧のカードの 14px だけ `bold` で、線 1.0px。`Caret` は `square` の形だけに効く
+  - `Chevron`: 引数 `weight`。`normal` が初期値で公式のまま、`bold` は足す量 0.552 で、16px の線 1.5px。アナリティクスの開閉（`ButtonExpand` の `isAccordion`・`Side/Fold`）だけ `bold`。`viewBox` は足す量で広げる
   - `Video.module.scss`: 音量・ピクチャーインピクチャー・設定は `.lib_icon` の `stroke-width: 1.8px`。スキップは `.skip_icon` の `stroke-width: 0.6px`
   - `MiniPlayer.module.scss`: ボタンの `svg path` に `stroke-width: 0.2px`、シャッフルは `0.25px`。`vector-effect: non-scaling-stroke`
 
