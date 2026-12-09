@@ -80,26 +80,6 @@
         flex: 1;
         min-width: 0;
 
-        .nav_title,
-        .nav_channel {
-          margin: 0;
-          text-overflow: ellipsis;
-          white-space: nowrap;
-          overflow: hidden;
-        }
-
-        .nav_title {
-          font-size: 14px;
-          font-weight: 500;
-          line-height: 20px;
-          color: rgb(20, 20, 20);
-        }
-
-        .nav_channel {
-          font-size: 12px;
-          color: rgb(50, 50, 50);
-        }
-
         .nav_sub {
           display: flex;
           align-items: center;
