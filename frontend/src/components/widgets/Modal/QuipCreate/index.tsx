@@ -1,4 +1,4 @@
-import { ChangeEvent, useState } from 'react'
+import { ChangeEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { ImageItem } from 'types/internal/media/common'
@@ -48,6 +48,7 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
   const [isMediaModal, setIsMediaModal] = useState<boolean>(false)
   const [mediaType, setMediaType] = useState<MediaType>(MediaType.Video)
   const [mediaItems, setMediaItems] = useState<MediaMeOut[]>([])
+  const mediaRequestRef = useRef<number>(0)
   const [mediaSearch, setMediaSearch] = useState<string>('')
   const [mediaQuery, setMediaQuery] = useState<string>('')
   const [mediaOffset, setMediaOffset] = useState<number>(0)
@@ -61,8 +62,12 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
   const handleChannel = (e: ChangeEvent<HTMLSelectElement>) => setChannelUlid(e.target.value)
 
   const fetchMedias = async (type: MediaType, offset: number, search: string) => {
+    const requestId = mediaRequestRef.current + 1
+    mediaRequestRef.current = requestId
+    if (offset === 0) setMediaItems([])
     handleMediaLoading(true)
     const ret = await getMediasMe(type, { search, limit: QUIP_MEDIA_PAGE_SIZE, offset })
+    if (requestId !== mediaRequestRef.current) return
     handleMediaLoading(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Get), true)
     const items = ret.value.items.filter((item) => item.isPublished)
@@ -73,13 +78,12 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
   }
 
   const handleMediaModal = async () => {
-    if (!isMediaModal && mediaItems.length === 0) await fetchMedias(mediaType, 0, mediaSearch)
     setIsMediaModal(!isMediaModal)
+    if (!isMediaModal && mediaItems.length === 0) await fetchMedias(mediaType, 0, mediaSearch)
   }
 
   const handleMediaTab = async (type: MediaType) => {
     setMediaType(type)
-    setMediaItems([])
     await fetchMedias(type, 0, mediaSearch)
   }
 
