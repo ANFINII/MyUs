@@ -78,6 +78,6 @@ export interface MediaLinkOut {
   mediaType: MediaType
   ulid: string
   title: string
-  image: string
+  thumbnail: string
   channelName: string
 }

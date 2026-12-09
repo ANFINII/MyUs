@@ -67,7 +67,7 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleFile = (file: File) => setValues({ ...values, image: file })
+  const handleFile = (file: File) => setValues({ ...values, thumbnail: file })
   const handleSale = () => setIsSale(!isSale)
   const handleStop = () => setValues({ ...values, saleStatus: values.saleStatus === SaleStatus.Stopped ? SaleStatus.OnSale : SaleStatus.Stopped })
   const handlePrice = (price: number) => setValues({ ...values, price })
@@ -78,10 +78,10 @@ export default function ManageComicEdit(props: Props): React.JSX.Element {
 
   const handleModal = () => {
     if (isModal) {
-      if (values.image) URL.revokeObjectURL(previewCover)
+      if (values.thumbnail) URL.revokeObjectURL(previewCover)
       setPreviewCover('')
     } else {
-      setPreviewCover(values.image ? previewUrl(values.image) : data.image)
+      setPreviewCover(values.thumbnail ? previewUrl(values.thumbnail) : data.thumbnail)
     }
     setIsModal(!isModal)
   }

@@ -32,7 +32,7 @@ class WatchHistoryAPI:
 
         objs, total = ret.ok_value
         items = [
-            WatchHistoryOut(id=x.id, media_type=x.media_type, ulid=x.ulid, title=x.title, image=x.image, channel_name=x.channel_name, watched_at=x.watched_at)
+            WatchHistoryOut(id=x.id, media_type=x.media_type, ulid=x.ulid, title=x.title, thumbnail=x.thumbnail, channel_name=x.channel_name, watched_at=x.watched_at)
             for x in objs
         ]
 

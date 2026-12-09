@@ -27,7 +27,7 @@ interface Props {
 export default function PictureDetail(props: Props): React.JSX.Element {
   const { data } = props
   const { detail, list, series } = data
-  const { image, isCommercial, isPurchased, isPublished, images, product, ...other } = detail
+  const { thumbnail, isCommercial, isPurchased, isPublished, images, product, ...other } = detail
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -36,7 +36,7 @@ export default function PictureDetail(props: Props): React.JSX.Element {
   const [index, setIndex] = useState<number>(0)
 
   const current = images[index]
-  const pages = images.length > 0 ? images.map((item) => item.url) : [image]
+  const pages = images.length > 0 ? images.map((item) => item.url) : [thumbnail]
   const isOwner = user.isActive && user.ulid === other.channel.owner.ulid
   const isMemberLocked = other.isLimited && !other.mediaUser.isMember
   const commercialLabel = isCommercial ? t('media.picture.commercialAllowed') : t('media.picture.commercialNotAllowed')

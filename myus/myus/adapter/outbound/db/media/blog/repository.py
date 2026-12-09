@@ -14,7 +14,7 @@ from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_que
 from ...common import get_save_new_ids, like_count_expression, sort_ids
 
 
-BLOG_FIELDS = ["channel_id", "category_id", "title", "content", "richtext", "paid_text", "image", "is_limited", "is_published", "published_at", "is_promotion", "updated_at"]
+BLOG_FIELDS = ["channel_id", "category_id", "title", "content", "richtext", "paid_text", "thumbnail", "is_limited", "is_published", "published_at", "is_promotion", "updated_at"]
 
 
 class BlogRepository(BlogInterface):

@@ -13,7 +13,7 @@ class AudioData:
     title: str
     content: str
     lyric: str
-    image: str
+    thumbnail: str
     audio: str
     gain: float
     encode_status: EncodeStatus

@@ -32,7 +32,7 @@ class AudioUpdateDTO:
 @dataclass(frozen=True, slots=True)
 class AudioDetailDTO(MediaDetailDTO):
     lyric: str
-    image: str
+    thumbnail: str
     audio: str
     gain: float
     is_purchased: bool

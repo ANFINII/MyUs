@@ -57,15 +57,15 @@ def get_watch_history(user_id: int, media_type: MediaType | None, limit: int, of
     pictures, _ = pictures_ret.ok_value
     chats, _ = chats_ret.ok_value
     medias = {
-        **{(MediaType.VIDEO, x.id): (x.ulid, x.title, x.image, x.channel.name) for x in videos},
-        **{(MediaType.AUDIO, x.id): (x.ulid, x.title, x.image, x.channel.name) for x in audios},
-        **{(MediaType.BLOG, x.id): (x.ulid, x.title, x.image, x.channel.name) for x in blogs},
-        **{(MediaType.COMIC, x.id): (x.ulid, x.title, x.image, x.channel.name) for x in comics},
-        **{(MediaType.PICTURE, x.id): (x.ulid, x.title, x.image, x.channel.name) for x in pictures},
+        **{(MediaType.VIDEO, x.id): (x.ulid, x.title, x.thumbnail, x.channel.name) for x in videos},
+        **{(MediaType.AUDIO, x.id): (x.ulid, x.title, x.thumbnail, x.channel.name) for x in audios},
+        **{(MediaType.BLOG, x.id): (x.ulid, x.title, x.thumbnail, x.channel.name) for x in blogs},
+        **{(MediaType.COMIC, x.id): (x.ulid, x.title, x.thumbnail, x.channel.name) for x in comics},
+        **{(MediaType.PICTURE, x.id): (x.ulid, x.title, x.thumbnail, x.channel.name) for x in pictures},
         **{(MediaType.CHAT, x.id): (x.ulid, x.title, "", x.channel.name) for x in chats},
     }
     data = [
-        WatchHistoryDTO(id=o.id, media_type=o.media_type, ulid=medias[key][0], title=medias[key][1], image=medias[key][2], channel_name=medias[key][3], watched_at=o.watched_at)
+        WatchHistoryDTO(id=o.id, media_type=o.media_type, ulid=medias[key][0], title=medias[key][1], thumbnail=medias[key][2], channel_name=medias[key][3], watched_at=o.watched_at)
         for o in objs
         if (key := (o.media_type, o.object_id)) in medias
     ]

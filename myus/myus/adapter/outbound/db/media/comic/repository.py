@@ -14,7 +14,7 @@ from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_que
 from ...common import get_save_new_ids, like_count_expression, sort_ids
 
 
-COMIC_FIELDS = ["channel_id", "category_id", "title", "content", "image", "free_pages", "is_limited", "is_published", "published_at", "updated_at"]
+COMIC_FIELDS = ["channel_id", "category_id", "title", "content", "thumbnail", "free_pages", "is_limited", "is_published", "published_at", "updated_at"]
 
 
 class ComicRepository(ComicInterface):

@@ -5,7 +5,7 @@ import style from './Collection.module.scss'
 
 interface Props {
   href: string
-  image: string
+  thumbnail: string
   icon?: React.ReactNode
   count: string
   title: string
@@ -13,13 +13,13 @@ interface Props {
 }
 
 export default function CollectionCard(props: Props): React.JSX.Element {
-  const { href, image, icon, count, title, sub } = props
+  const { href, thumbnail, icon, count, title, sub } = props
 
   return (
     <Card className={style.card}>
       <Link href={href} className={style.link}>
         <div className={style.thumbnail_box}>
-          {!image && icon ? <span className={style.icon}>{icon}</span> : <ExImage src={image} width="195" height="195" className={style.thumbnail} />}
+          {!thumbnail && icon ? <span className={style.icon}>{icon}</span> : <ExImage src={thumbnail} width="195" height="195" className={style.thumbnail} />}
           <span className={style.count}>{count}</span>
         </div>
         <div className={style.content}>

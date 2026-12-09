@@ -23,7 +23,7 @@ class MediaLinkOut(BaseModel):
     media_type: MediaType
     ulid: str
     title: str
-    image: str
+    thumbnail: str
     channel_name: str
 
 

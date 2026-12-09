@@ -36,7 +36,7 @@ class ComicPageOut(BaseModel):
 
 
 class ComicOut(MediaOut):
-    image: str
+    thumbnail: str
     free_pages: int
     pages: list[ComicPageOut]
     product: ProductOut | None
@@ -48,7 +48,7 @@ class ComicListOut(BaseModel):
 
 
 class ComicDetailOut(MediaDetailOut):
-    image: str
+    thumbnail: str
     page_count: int
     is_purchased: bool
     pages: list[str]

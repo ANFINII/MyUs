@@ -7,7 +7,7 @@ import { EncodeStatus, SaleStatus } from 'utils/constants/enum'
 export interface VideoCreateIn extends MediaCreateIn {
   videoUpload: string
   isAdShown: boolean
-  image?: File
+  thumbnail?: File
 }
 
 export interface VideoUploadCreateIn {
@@ -25,7 +25,7 @@ export interface VideoUploadPartIn {
 export interface VideoUpdateIn extends MediaUpdateIn {
   videoUpload: string
   isAdShown: boolean
-  image?: File
+  thumbnail?: File
 }
 
 export interface VideoUploadOut {
@@ -39,7 +39,7 @@ export interface VideoUploadPartOut {
 }
 
 export interface VideoOut extends MediaOut {
-  image: string
+  thumbnail: string
   video: string
   convert: string
   encodeStatus: EncodeStatus
@@ -52,7 +52,7 @@ export interface VideoListOut {
 }
 
 export interface VideoDetailOut extends MediaDetailOut {
-  image: string
+  thumbnail: string
   video: string
   convert: string
   isAdShown: boolean
@@ -67,13 +67,13 @@ export interface VideoDetailsOut {
 
 export interface AudioCreateIn extends MediaCreateIn {
   lyric: string
-  image?: File
+  thumbnail?: File
   audio?: File
 }
 
 export interface AudioUpdateIn extends MediaUpdateIn {
   lyric: string
-  image?: File
+  thumbnail?: File
   audio?: File
 }
 
@@ -94,7 +94,7 @@ export interface HiresOut {
 
 export interface AudioOut extends MediaOut {
   lyric: string
-  image: string
+  thumbnail: string
   audio: string
   gain: number
   encodeStatus: EncodeStatus
@@ -109,7 +109,7 @@ export interface AudioListOut {
 
 export interface AudioDetailOut extends MediaDetailOut {
   lyric: string
-  image: string
+  thumbnail: string
   audio: string
   gain: number
   isPurchased: boolean
@@ -129,7 +129,7 @@ export interface BlogCreateIn extends MediaCreateIn {
   paidText: string
   price: number
   isPromotion: boolean
-  image?: File
+  thumbnail?: File
 }
 
 export interface BlogUpdateIn extends MediaUpdateIn {
@@ -138,13 +138,13 @@ export interface BlogUpdateIn extends MediaUpdateIn {
   price: number
   saleStatus: SaleStatus
   isPromotion: boolean
-  image?: File
+  thumbnail?: File
 }
 
 export interface BlogOut extends MediaOut {
   richtext: string
   paidText: string
-  image: string
+  thumbnail: string
   isPromotion: boolean
   product?: ProductOut
 }
@@ -157,7 +157,7 @@ export interface BlogListOut {
 export interface BlogDetailOut extends MediaDetailOut {
   richtext: string
   paidText: string
-  image: string
+  thumbnail: string
   isPromotion: boolean
   isPurchased: boolean
   comments: CommentOut[]
@@ -171,7 +171,7 @@ export interface BlogDetailsOut {
 }
 
 export interface ComicCreateIn extends MediaCreateIn {
-  image?: File
+  thumbnail?: File
   pages?: File[]
 }
 
@@ -180,7 +180,7 @@ export interface ComicUpdateIn extends MediaUpdateIn {
   saleStatus: SaleStatus
   freePages: number
   pages: string[]
-  image?: File
+  thumbnail?: File
   newPages?: File[]
 }
 
@@ -190,7 +190,7 @@ export interface ComicPageOut {
 }
 
 export interface ComicOut extends MediaOut {
-  image: string
+  thumbnail: string
   freePages: number
   pages: ComicPageOut[]
   product?: ProductOut
@@ -202,7 +202,7 @@ export interface ComicListOut {
 }
 
 export interface ComicDetailOut extends MediaDetailOut {
-  image: string
+  thumbnail: string
   pageCount: number
   isPurchased: boolean
   pages: string[]
@@ -241,7 +241,7 @@ export interface PictureImageOut {
 }
 
 export interface PictureOut extends MediaOut {
-  image: string
+  thumbnail: string
   isCommercial: boolean
   images: PictureImageOut[]
   product?: ProductOut
@@ -253,7 +253,7 @@ export interface PictureListOut {
 }
 
 export interface PictureDetailOut extends MediaDetailOut {
-  image: string
+  thumbnail: string
   isCommercial: boolean
   isPurchased: boolean
   images: PictureImageOut[]
@@ -269,6 +269,7 @@ export interface PictureDetailsOut {
 
 export interface ChatCreateIn extends MediaCreateIn {
   endsOn?: Date
+  thumbnail?: File
 }
 
 export interface ChatUpdateIn extends MediaUpdateIn {
@@ -276,9 +277,11 @@ export interface ChatUpdateIn extends MediaUpdateIn {
   saleStatus: SaleStatus
   endsOn?: Date
   saleEndsOn?: Date
+  thumbnail?: File
 }
 
 export interface ChatOut extends MediaOut {
+  thumbnail: string
   threadCount: number
   joinedCount: number
   endsOn?: Date
@@ -292,6 +295,7 @@ export interface ChatListOut {
 }
 
 export interface ChatDetailOut extends MediaDetailOut {
+  thumbnail: string
   threadCount: number
   joinedCount: number
   isPurchased: boolean

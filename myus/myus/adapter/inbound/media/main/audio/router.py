@@ -25,7 +25,7 @@ class AudioAPI:
 
     @staticmethod
     @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: AudioCreateIn = Form(...), audio: UploadedFile = File(...), image: UploadedFile | None = File(None)):
+    def create(request: HttpRequest, input: AudioCreateIn = Form(...), audio: UploadedFile = File(...), thumbnail: UploadedFile | None = File(None)):
         log.info("request", input=input, audio=audio)
 
         user_id_ret = auth_check(request)
@@ -37,7 +37,7 @@ class AudioAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = AudioCreateDTO(**input.model_dump())
-        obj_ret = create_audio(user_id=user_id, input=dto, audio=audio, image=image)
+        obj_ret = create_audio(user_id=user_id, input=dto, audio=audio, thumbnail=thumbnail)
         if obj_ret.is_err:
             message = obj_ret.err_value.message
             match obj_ret.err_value:
@@ -161,7 +161,7 @@ class AudioAPI:
                 title=obj.title,
                 content=obj.content,
                 lyric=obj.lyric,
-                image=obj.image,
+                thumbnail=obj.thumbnail,
                 audio=obj.audio,
                 gain=obj.gain,
                 is_purchased=obj.is_purchased,
@@ -187,8 +187,8 @@ class AudioAPI:
 
     @staticmethod
     @router.put("/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def update(request: HttpRequest, ulid: str, input: AudioUpdateIn = Form(...), image: UploadedFile | None = File(None), audio: UploadedFile | None = File(None)):
-        log.info("request", ulid=ulid, input=input, image=image, audio=audio)
+    def update(request: HttpRequest, ulid: str, input: AudioUpdateIn = Form(...), thumbnail: UploadedFile | None = File(None), audio: UploadedFile | None = File(None)):
+        log.info("request", ulid=ulid, input=input, thumbnail=thumbnail, audio=audio)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -199,7 +199,7 @@ class AudioAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = AudioUpdateDTO(**input.model_dump())
-        update_ret = update_audio(user_id, ulid, dto, image, audio)
+        update_ret = update_audio(user_id, ulid, dto, thumbnail, audio)
         if update_ret.is_err:
             message = update_ret.err_value.message
             match update_ret.err_value:

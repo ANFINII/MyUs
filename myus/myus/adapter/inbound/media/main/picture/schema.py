@@ -43,7 +43,7 @@ class PictureImageOut(BaseModel):
 
 
 class PictureOut(MediaOut):
-    image: str
+    thumbnail: str
     is_commercial: bool
     images: list[PictureImageOut]
     product: ProductOut | None
@@ -55,7 +55,7 @@ class PictureListOut(BaseModel):
 
 
 class PictureDetailOut(MediaDetailOut):
-    image: str
+    thumbnail: str
     is_commercial: bool
     is_purchased: bool
     images: list[PictureImageOut]

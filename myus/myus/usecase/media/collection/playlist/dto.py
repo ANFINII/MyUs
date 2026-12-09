@@ -9,7 +9,7 @@ class PlaylistDTO:
     ulid: str
     title: str
     description: str
-    image: str
+    thumbnail: str
     count: int
     is_published: bool
     updated_at: datetime
@@ -22,7 +22,7 @@ class PlaylistDetailDTO:
     thumbnail_ulid: str
     title: str
     description: str
-    image: str
+    thumbnail: str
     is_published: bool
     is_owner: bool
     updated_at: datetime

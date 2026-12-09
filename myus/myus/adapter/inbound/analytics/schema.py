@@ -55,7 +55,7 @@ class AnalyticsWorkOut(BaseModel):
     media_type: MediaType
     ulid: str
     title: str
-    image: str
+    thumbnail: str
     period_view_count: int
     view_count: int
 
@@ -64,7 +64,7 @@ class AnalyticsSaleOut(BaseModel):
     media_type: MediaType
     ulid: str
     title: str
-    image: str
+    thumbnail: str
     sale_count: int
     amount: int
 
@@ -84,7 +84,7 @@ class AnalyticsCompareWorkOut(BaseModel):
     media_type: MediaType
     ulid: str
     title: str
-    image: str
+    thumbnail: str
     published_at: datetime
     counts: list[int]
 
@@ -120,7 +120,7 @@ class AnalyticsMediaOut(BaseModel):
     media_type: MediaType
     ulid: str
     title: str
-    image: str
+    thumbnail: str
     view_count: int
     like_count: int
     published_at: datetime

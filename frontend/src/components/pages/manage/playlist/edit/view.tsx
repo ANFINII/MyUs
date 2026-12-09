@@ -47,7 +47,7 @@ export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
   const { dragIndex, dragOverIndex, dragItem } = useDragSort(editAudios, setEditAudios)
 
   const thumbnailAudio = editAudios.find((m) => m.ulid === editThumbnail) ?? editAudios[0]
-  const thumbnailImage = thumbnailAudio ? thumbnailAudio.image || thumbnailAudio.channel.avatar : ''
+  const thumbnailImage = thumbnailAudio ? thumbnailAudio.thumbnail || thumbnailAudio.channel.avatar : ''
   const thumbnailOptions = [{ label: t('playlist.thumbnailAuto'), value: '' }, ...editAudios.map((m) => ({ label: m.title, value: m.ulid }))]
 
   const handleBack = () => router.push('/manage/playlist')
@@ -91,7 +91,7 @@ export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
           {editAudios.map((audio, index) => (
             <li key={audio.ulid} className={cx(style.item, dragIndex === index && style.dragging, dragOverIndex === index && style.drag_over)} {...dragItem(index)}>
               <IconGrip size="14" className={style.grip} />
-              <ExImage src={audio.image || audio.channel.avatar} className={style.item_thumbnail} />
+              <ExImage src={audio.thumbnail || audio.channel.avatar} className={style.item_thumbnail} />
               <div className={style.item_text}>
                 <div className={style.item_title}>{audio.title}</div>
                 <div className={style.item_channel}>{audio.channel.name}</div>

@@ -23,7 +23,7 @@ export interface PlaylistOut {
   ulid: string
   title: string
   description: string
-  image: string
+  thumbnail: string
   count: number
   isPublished: boolean
   updatedAt: Date
@@ -39,7 +39,7 @@ export interface PlaylistDetailOut {
   thumbnailUlid: string
   title: string
   description: string
-  image: string
+  thumbnail: string
   isPublished: boolean
   isOwner: boolean
   updatedAt: Date

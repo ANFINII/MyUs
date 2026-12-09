@@ -14,7 +14,7 @@ from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_que
 from ...common import get_save_new_ids, like_count_expression, sort_ids
 
 
-AUDIO_FIELDS = ["channel_id", "category_id", "title", "content", "lyric", "image", "audio", "gain", "encode_status", "is_limited", "is_published", "published_at", "updated_at"]
+AUDIO_FIELDS = ["channel_id", "category_id", "title", "content", "lyric", "thumbnail", "audio", "gain", "encode_status", "is_limited", "is_published", "published_at", "updated_at"]
 HIRES_FIELDS = ["audio_id", "file", "sample_rate", "bit_depth"]
 
 

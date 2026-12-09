@@ -78,6 +78,7 @@ def image_upload(obj: Any, filename: str) -> str:
         "Blog": ImageUpload.BLOG,
         "Comic": ImageUpload.COMIC,
         "Picture": ImageUpload.PICTURE,
+        "Chat": ImageUpload.CHAT,
     }
     upload_type = type_map[type(obj).__name__]
     return image_path(upload_type, str(obj.channel.ulid), file_extension(filename))

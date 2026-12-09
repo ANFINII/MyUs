@@ -24,7 +24,7 @@ import SelectionBar from 'components/widgets/SelectionBar'
 import ManageEncodeStatus from '../EncodeStatus'
 import ManageHeader from '../Header'
 
-type ManageMedia = MediaOut & { image?: string; encodeStatus?: EncodeStatus }
+type ManageMedia = MediaOut & { thumbnail?: string; encodeStatus?: EncodeStatus }
 
 export interface BaseColumns<T> {
   thumbnail: Column<T>
@@ -97,7 +97,7 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
       key: 'thumbnail',
       header: t('manage.table.thumbnail'),
       className: style.thumbnail,
-      cell: (m) => <ExImage src={m.image} width="96" height="54" />,
+      cell: (m) => <ExImage src={m.thumbnail} width="96" height="54" />,
     },
     title: {
       key: 'title',

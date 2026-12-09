@@ -32,7 +32,7 @@ class AnalyticsWorkDTO:
     media_type: MediaType
     ulid: str
     title: str
-    image: str
+    thumbnail: str
     period_view_count: int
     view_count: int
 
@@ -42,7 +42,7 @@ class AnalyticsSaleDTO:
     media_type: MediaType
     ulid: str
     title: str
-    image: str
+    thumbnail: str
     sale_count: int
     amount: int
 
@@ -60,7 +60,7 @@ class AnalyticsCompareWorkDTO:
     media_type: MediaType
     ulid: str
     title: str
-    image: str
+    thumbnail: str
     published_at: datetime
     counts: list[int]
 
@@ -95,7 +95,7 @@ class AnalyticsMediaDTO:
     media_type: MediaType
     ulid: str
     title: str
-    image: str
+    thumbnail: str
     view_count: int
     like_count: int
     published_at: datetime

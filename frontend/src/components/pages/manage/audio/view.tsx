@@ -22,7 +22,7 @@ export default function ManageAudios(props: Props): React.JSX.Element {
       data={data}
       page={page}
       queryKey={queryKeys.manageAudioAll}
-      columns={(c) => [{ ...c.thumbnail, cell: (m) => <ExImage src={m.image || m.channel.avatar} width="54" height="54" /> }, c.title, c.content, c.encodeStatus, c.view, c.like, c.detail, c.publish, c.publishedAt]}
+      columns={(c) => [{ ...c.thumbnail, cell: (m) => <ExImage src={m.thumbnail || m.channel.avatar} width="54" height="54" /> }, c.title, c.content, c.encodeStatus, c.view, c.like, c.detail, c.publish, c.publishedAt]}
       onDelete={deleteAudios}
     />
   )

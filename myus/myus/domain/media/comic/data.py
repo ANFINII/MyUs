@@ -11,7 +11,7 @@ class ComicData:
     ulid: str
     title: str
     content: str
-    image: str
+    thumbnail: str
     free_pages: int
     view_count: int
     like_count: int

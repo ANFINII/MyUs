@@ -46,7 +46,7 @@ export interface AnalyticsWorkOut {
   mediaType: MediaType
   ulid: string
   title: string
-  image: string
+  thumbnail: string
   periodViewCount: number
   viewCount: number
 }
@@ -55,7 +55,7 @@ export interface AnalyticsSaleOut {
   mediaType: MediaType
   ulid: string
   title: string
-  image: string
+  thumbnail: string
   saleCount: number
   amount: number
 }
@@ -75,7 +75,7 @@ export interface AnalyticsCompareWorkOut {
   mediaType: MediaType
   ulid: string
   title: string
-  image: string
+  thumbnail: string
   publishedAt: Date
   counts: number[]
 }
@@ -111,7 +111,7 @@ export interface AnalyticsMediaOut {
   mediaType: MediaType
   ulid: string
   title: string
-  image: string
+  thumbnail: string
   viewCount: number
   likeCount: number
   publishedAt: Date

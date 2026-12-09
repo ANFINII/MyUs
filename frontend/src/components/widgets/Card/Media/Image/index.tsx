@@ -9,19 +9,19 @@ import CardMediaContent from '../Content'
 interface Props {
   mediaType: MediaType
   href: string
-  image: string
+  thumbnail: string
   media: MediaOut
   badge?: string
 }
 
 export default function ImageCard(props: Props): React.JSX.Element {
-  const { mediaType, href, image, media, badge } = props
+  const { mediaType, href, thumbnail, media, badge } = props
 
   return (
     <Card className={style.card}>
       <div className={style.thumbnail_box}>
         <Link href={href}>
-          <ExImage src={image} width="312" height="176" className={style.thumbnail} />
+          <ExImage src={thumbnail} width="312" height="176" className={style.thumbnail} />
         </Link>
         {badge && <span className={style.badge}>{badge}</span>}
       </div>

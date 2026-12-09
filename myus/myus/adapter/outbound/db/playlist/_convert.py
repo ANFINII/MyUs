@@ -10,7 +10,7 @@ def convert_data(obj: Playlist) -> PlaylistData:
         author_id=obj.author_id,
         title=obj.title,
         description=obj.description,
-        image=str(obj.image),
+        thumbnail=str(obj.thumbnail),
         is_published=obj.is_published,
         created_at=obj.created_at,
         updated_at=obj.updated_at,
@@ -25,6 +25,6 @@ def marshal_data(data: PlaylistData) -> Playlist:
         author_id=data.author_id,
         title=data.title,
         description=data.description,
-        image=data.image,
+        thumbnail=data.thumbnail,
         is_published=data.is_published,
     )

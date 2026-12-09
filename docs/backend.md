@@ -432,7 +432,7 @@ Event Sourcing の集約は `domain/<ドメイン>/<集約>/` に置き、どれ
 - `/api/` への POST・PUT・PATCH・DELETE は、`OriginCheckMiddleware` が `Origin` を確かめ、`CSRF_TRUSTED_ORIGINS` に無ければ 400 の `FORBIDDEN` を返す。FE の URL を変えたら `CSRF_TRUSTED_ORIGINS` も変える
 
 ```python
-update_ret = update_video(user_id, ulid, dto, image)
+update_ret = update_video(user_id, ulid, dto, thumbnail)
 if update_ret.is_err:
     message = update_ret.err_value.message
     match update_ret.err_value:

@@ -26,7 +26,7 @@ export default function AnalyticsWorks(props: Props): React.JSX.Element {
   const rows = works.map((work, i) => ({ ...work, rank: i + 1 }))
   const columns: Column<AnalyticsWorkOut & { rank: number }>[] = [
     { key: 'rank', header: t('manage.analytics.rank'), className: style.rank, cell: (w) => w.rank },
-    { key: 'thumbnail', header: t('manage.table.thumbnail'), className: cx(table.thumbnail, style.thumbnail), cell: (w) => <ExImage src={w.image} width="96" height="54" /> },
+    { key: 'thumbnail', header: t('manage.table.thumbnail'), className: cx(table.thumbnail, style.thumbnail), cell: (w) => <ExImage src={w.thumbnail} width="96" height="54" /> },
     {
       key: 'title',
       header: t('manage.table.title'),

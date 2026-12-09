@@ -8,7 +8,7 @@ from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FindError, ForbiddenError, NotFoundError, Result
 from myus.utils.functions.common import create_url
-from .convert import check_series_plan_data, convert_series_item, get_own_series_data, get_published_media_data, get_series_items_data, get_series_list_data, media_image
+from .convert import check_series_plan_data, convert_series_item, get_own_series_data, get_published_media_data, get_series_items_data, get_series_list_data
 from .dto import SeriesCreateDTO, SeriesDetailDTO, SeriesDTO, SeriesUpdateDTO
 from ...common import get_media_repository
 from ....channel.core import get_channel_data
@@ -41,8 +41,8 @@ def get_series_list(channel_ulid: str) -> Result[list[SeriesDTO], FindError]:
             continue
 
         first = medias[0]
-        image = media_image(first) or channel.avatar
-        data.append(SeriesDTO(ulid=obj.ulid, media_type=obj.media_type, title=obj.title, count=len(medias), image=create_url(image), updated_at=obj.updated_at))
+        thumbnail = first.thumbnail or channel.avatar
+        data.append(SeriesDTO(ulid=obj.ulid, media_type=obj.media_type, title=obj.title, count=len(medias), thumbnail=create_url(thumbnail), updated_at=obj.updated_at))
 
     return Result.ok(data)
 
@@ -95,7 +95,7 @@ def get_series_list_me(user_id: int, channel_ulid: str) -> Result[list[SeriesDTO
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    return Result.ok([SeriesDTO(ulid=s.ulid, media_type=s.media_type, title=s.title, count=len(s.media_ids), image="", updated_at=s.updated_at) for s in objs])
+    return Result.ok([SeriesDTO(ulid=s.ulid, media_type=s.media_type, title=s.title, count=len(s.media_ids), thumbnail="", updated_at=s.updated_at) for s in objs])
 
 
 @Result.shield_exception()

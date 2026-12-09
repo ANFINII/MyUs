@@ -35,12 +35,12 @@ from ....product.convert import get_product_data, get_purchase_ids_data, get_pro
 
 
 @Result.shield_exception()
-def create_comic(user_id: int, input: ComicCreateDTO, image: UploadedFile, pages: list[UploadedFile]) -> Result[MediaCreateDTO, WriteError]:
+def create_comic(user_id: int, input: ComicCreateDTO, thumbnail: UploadedFile, pages: list[UploadedFile]) -> Result[MediaCreateDTO, WriteError]:
     published_at_ret = validate_published_at(input.published_at, timezone.localtime())
     if published_at_ret.is_err:
         return Result.err(published_at_ret.err_value)
 
-    upload_ret = validate_uploads([(image, ImageUpload.COMIC), *[(p, ImageUpload.COMIC_PAGE) for p in pages]])
+    upload_ret = validate_uploads([(thumbnail, ImageUpload.COMIC), *[(p, ImageUpload.COMIC_PAGE) for p in pages]])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
 
@@ -72,7 +72,7 @@ def create_comic(user_id: int, input: ComicCreateDTO, image: UploadedFile, pages
         ulid="",
         title=input.title,
         content=input.content,
-        image=save_upload(image, ImageUpload.COMIC, channel.ulid),
+        thumbnail=save_upload(thumbnail, ImageUpload.COMIC, channel.ulid),
         free_pages=0,
         view_count=0,
         like_count=0,
@@ -134,7 +134,7 @@ def get_comics(id: int = 0, owner_id: int = 0, channel_id: int = 0, user_id: int
 
     objs = objs_ret.ok_value
 
-    data = [replace(o, image=create_url(o.image), pages=[]) for o in objs]
+    data = [replace(o, thumbnail=create_url(o.thumbnail), pages=[]) for o in objs]
     return Result.ok((data, total))
 
 
@@ -208,7 +208,7 @@ def get_comic_detail(user_id: int | None, ulid: str, is_published: bool = True) 
         ulid=obj.ulid,
         title=obj.title,
         content=obj.content,
-        image=create_url(obj.image),
+        thumbnail=create_url(obj.thumbnail),
         page_count=len(obj.pages),
         pages=[create_comic_page_url(p) for p in pages] if is_shown else [],
         view_count=obj.view_count,
@@ -250,7 +250,7 @@ def get_comics_me(user_id: int, search: str, channel_ulid: str = "", limit: int 
 
     objs = objs_ret.ok_value
 
-    data = [replace(o, image=create_url(o.image), pages=[]) for o in objs]
+    data = [replace(o, thumbnail=create_url(o.thumbnail), pages=[]) for o in objs]
     return Result.ok((data, total))
 
 
@@ -277,13 +277,13 @@ def get_comic_me(user_id: int, ulid: str) -> Result[tuple[ComicData, ProductData
         return Result.err(product_ret.err_value)
 
     product = product_ret.ok_value
-    data = replace(obj, image=create_url(obj.image))
+    data = replace(obj, thumbnail=create_url(obj.thumbnail))
     return Result.ok((data, product))
 
 
 @Result.shield_exception()
-def update_comic(user_id: int, ulid: str, input: ComicUpdateDTO, image: UploadedFile | None, new_pages: list[UploadedFile]) -> Result[None, WriteError]:
-    upload_ret = validate_uploads([(image, ImageUpload.COMIC), *[(p, ImageUpload.COMIC_PAGE) for p in new_pages]])
+def update_comic(user_id: int, ulid: str, input: ComicUpdateDTO, thumbnail: UploadedFile | None, new_pages: list[UploadedFile]) -> Result[None, WriteError]:
+    upload_ret = validate_uploads([(thumbnail, ImageUpload.COMIC), *[(p, ImageUpload.COMIC_PAGE) for p in new_pages]])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
 
@@ -369,8 +369,8 @@ def update_comic(user_id: int, ulid: str, input: ComicUpdateDTO, image: Uploaded
         page_paths.append(path if path != "" else new_paths.pop(0))
 
     update_data = replace(obj, title=input.title, content=input.content, pages=page_paths, free_pages=input.free_pages, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at)
-    if image is not None:
-        update_data = replace(update_data, image=save_upload(image, ImageUpload.COMIC, obj.channel.ulid))
+    if thumbnail is not None:
+        update_data = replace(update_data, thumbnail=save_upload(thumbnail, ImageUpload.COMIC, obj.channel.ulid))
 
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
@@ -420,7 +420,7 @@ def delete_comics(user_id: int, ulids: list[str]) -> Result[None, InputError]:
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 
-    delete_stored_files([obj.image for obj in objs], public_storage())
+    delete_stored_files([obj.thumbnail for obj in objs], public_storage())
     delete_stored_files([page for obj in objs for page in obj.pages], comic_storage())
 
     return Result.ok(None)

@@ -11,7 +11,7 @@ class PictureData:
     ulid: str
     title: str
     content: str
-    image: str
+    thumbnail: str
     is_commercial: bool
     view_count: int
     like_count: int

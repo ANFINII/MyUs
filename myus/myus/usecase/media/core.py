@@ -1,4 +1,3 @@
-from myus.domain.media.chat.data import ChatData
 from myus.domain.media.common import FilterOption, PageOption, SortOption
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, FindError, NotFoundError, Result
@@ -71,8 +70,7 @@ def get_media_link(media_type: MediaType, ulid: str) -> Result[MediaLinkDTO, Fin
 
     objs = objs_ret.ok_value
     obj = objs[0]
-    image = "" if isinstance(obj, ChatData) else obj.image
-    return Result.ok(MediaLinkDTO(media_type=media_type, ulid=obj.ulid, title=obj.title, image=image, channel_name=obj.channel.name))
+    return Result.ok(MediaLinkDTO(media_type=media_type, ulid=obj.ulid, title=obj.title, thumbnail=obj.thumbnail, channel_name=obj.channel.name))
 
 
 @Result.shield_exception()

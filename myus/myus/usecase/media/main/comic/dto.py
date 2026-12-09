@@ -33,7 +33,7 @@ class ComicUpdateDTO:
 
 @dataclass(frozen=True, slots=True)
 class ComicDetailDTO(MediaDetailDTO):
-    image: str
+    thumbnail: str
     page_count: int
     is_purchased: bool
     pages: list[str]

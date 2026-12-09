@@ -15,7 +15,7 @@ export interface WatchHistoryOut {
   mediaType: MediaType
   ulid: string
   title: string
-  image: string
+  thumbnail: string
   channelName: string
   watchedAt: Date
 }

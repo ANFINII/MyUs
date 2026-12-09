@@ -19,14 +19,14 @@ def is_visible_audio(audio: AudioData, user_id: int | None) -> bool:
     return is_public or audio.channel.owner.id == user_id
 
 
-def audio_image(audio: AudioData) -> str:
-    return audio.image or audio.channel.avatar
+def audio_thumbnail(audio: AudioData) -> str:
+    return audio.thumbnail or audio.channel.avatar
 
 
-def playlist_image(audios: list[AudioData], image: str) -> str:
-    if image:
-        return create_url(image)
-    return create_url(audio_image(audios[0])) if len(audios) > 0 else ""
+def playlist_thumbnail(audios: list[AudioData], thumbnail: str) -> str:
+    if thumbnail:
+        return create_url(thumbnail)
+    return create_url(audio_thumbnail(audios[0])) if len(audios) > 0 else ""
 
 
 @Result.shield_exception()
@@ -110,8 +110,8 @@ def get_playlists_data(filter: FilterOption, user_id: int | None) -> Result[list
     data: list[PlaylistDTO] = []
     for p in objs:
         audios = [audio_map[audio_id] for audio_id in p.audio_ids if audio_id in audio_map]
-        image = playlist_image(audios, p.image)
-        data.append(PlaylistDTO(ulid=p.ulid, title=p.title, description=p.description, image=image, count=len(audios), is_published=p.is_published, updated_at=p.updated_at, audio_ulids=[m.ulid for m in audios]))
+        thumbnail = playlist_thumbnail(audios, p.thumbnail)
+        data.append(PlaylistDTO(ulid=p.ulid, title=p.title, description=p.description, thumbnail=thumbnail, count=len(audios), is_published=p.is_published, updated_at=p.updated_at, audio_ulids=[m.ulid for m in audios]))
 
     return Result.ok(data)
 
@@ -173,4 +173,4 @@ def keep_hidden_audio_ids(old_ids: list[int], new_ids: list[int], hidden_ids: se
 
 
 def audio_urls(audios: list[AudioData]) -> list[AudioData]:
-    return [replace(m, image=create_url(m.image), audio=create_url(m.audio)) for m in audios]
+    return [replace(m, thumbnail=create_url(m.thumbnail), audio=create_url(m.audio)) for m in audios]

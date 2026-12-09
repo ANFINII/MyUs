@@ -30,5 +30,5 @@ export const putPicture = async (ulid: string, request: PictureUpdateIn): Promis
 }
 
 export const putChat = async (ulid: string, request: ChatUpdateIn): Promise<ApiOut<SuccessOut>> => {
-  return await apiOut(apiClient('json').put(apiChat(ulid), camelSnake({ ...request, endsOn: request.endsOn ?? null, saleEndsOn: request.saleEndsOn ?? null })))
+  return await apiOut(apiClient('form').put(apiChat(ulid), camelSnake({ ...request, endsOn: request.endsOn ?? null, saleEndsOn: request.saleEndsOn ?? null })))
 }

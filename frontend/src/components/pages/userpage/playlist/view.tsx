@@ -24,7 +24,7 @@ interface Props {
 
 export default function UserpagePlaylist(props: Props): React.JSX.Element {
   const { data } = props
-  const { ulid, title, description, image, isPublished, author, audios } = data
+  const { ulid, title, description, thumbnail, isPublished, author, audios } = data
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -48,7 +48,7 @@ export default function UserpagePlaylist(props: Props): React.JSX.Element {
   return (
     <Main title="Playlist" type="table" isFooter={false} button={button}>
       <section className={style.header}>
-        <div className={style.thumbnail_box}>{image ? <ExImage src={image} className={style.thumbnail} /> : <IconPlaylist size="48" className={style.icon} />}</div>
+        <div className={style.thumbnail_box}>{thumbnail ? <ExImage src={thumbnail} className={style.thumbnail} /> : <IconPlaylist size="48" className={style.icon} />}</div>
         <div className={style.info}>
           <div className={style.heading}>
             <div className={style.meta}>
@@ -83,7 +83,7 @@ export default function UserpagePlaylist(props: Props): React.JSX.Element {
             {audios.map((audio, index) => (
               <li key={audio.ulid} className={cx(style.row, style.item, current?.ulid === audio.ulid && style.current)} onClick={() => handlePlay(index)}>
                 <span className={style.index}>{String(index + 1).padStart(3, '0')}</span>
-                <ExImage src={audio.image || audio.channel.avatar} className={style.item_thumbnail} />
+                <ExImage src={audio.thumbnail || audio.channel.avatar} className={style.item_thumbnail} />
                 <div className={style.item_text}>
                   <div className={style.item_title}>{audio.title}</div>
                   <div className={style.item_channel}>{audio.channel.name}</div>
