@@ -6,8 +6,8 @@ import { isHttpsUrl } from 'utils/functions/validation'
 import AvatarLink from 'components/parts/Avatar/Link'
 import Button from 'components/parts/Button'
 import ButtonExpand from 'components/parts/Button/Expand'
+import Card from 'components/parts/Card'
 import ExImage from 'components/parts/ExImage'
-import AdvertiseFrame from 'components/widgets/Card/Advertise/Frame'
 import AdvertiseLabel from 'components/widgets/Card/Advertise/Label'
 import AdvertiseMeta from 'components/widgets/Card/Advertise/Meta'
 import CardRow from 'components/widgets/Card/Row'
@@ -46,7 +46,7 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
   const meta = <AdvertiseMeta name={name} viewCount={viewCount} className={style.meta} />
 
   return (
-    <AdvertiseFrame className={style.large}>
+    <Card className={style.large}>
       <div className={style.header}>
         <AdvertiseLabel label={label} color={color} />
         <ButtonExpand title={isOpen ? t('action.collapse') : t('action.expand')} size="s" isExpand={isOpen} onClick={onToggle} />
@@ -85,6 +85,6 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
           </CardRow>
         </a>
       )}
-    </AdvertiseFrame>
+    </Card>
   )
 }
