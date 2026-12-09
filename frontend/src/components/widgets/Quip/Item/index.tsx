@@ -10,6 +10,7 @@ import cx from 'utils/functions/cx'
 import { linkItems, removeMediaLinks } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
+import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import ActionButton from 'components/parts/Action/Button'
@@ -17,6 +18,7 @@ import AvatarLink from 'components/parts/Avatar/Link'
 import CountLike from 'components/parts/Count/Like'
 import CountRepost from 'components/parts/Count/Repost'
 import ExImage from 'components/parts/ExImage'
+import IconCopy from 'components/parts/Icon/Copy'
 import IconEdit from 'components/parts/Icon/Edit'
 import IconPlus from 'components/parts/Icon/Plus'
 import IconRepost from 'components/parts/Icon/Repost'
@@ -41,6 +43,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const { ulid, author, channel, reposter, images, createdAt } = quip
 
   const { t } = useTranslation()
+  const router = useRouter()
   const { user } = useUser()
   const { formatDatetime, formatTimeAgo } = useDatetime()
   const { handleToast } = useToast()
@@ -125,10 +128,24 @@ export default function QuipItem(props: Props): React.JSX.Element {
     handleDeleteModal()
   }
 
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(router.buildUrl(`/quip/${ulid}`))
+      handleToast('share.copied', false)
+    } catch {
+      handleToast('share.failed', true)
+    }
+  }
+
   const actionItems = [
-    { icon: <IconEdit size="16" />, label: t('action.edit'), onClick: handleEditModal },
-    { icon: <IconPlus size="16" />, label: t('quip.note.add'), onClick: handleNoteModal },
-    { icon: <IconTrash size="16" />, label: t('action.delete'), onClick: handleDeleteModal, danger: true },
+    { icon: <IconCopy size="16" />, label: t('action.copyLink'), onClick: handleCopyLink },
+    ...(isAuthor
+      ? [
+          { icon: <IconEdit size="16" />, label: t('action.edit'), onClick: handleEditModal },
+          { icon: <IconPlus size="16" />, label: t('quip.note.add'), onClick: handleNoteModal },
+          { icon: <IconTrash size="16" />, label: t('action.delete'), onClick: handleDeleteModal, danger: true },
+        ]
+      : []),
   ]
 
   const noteActionItems = (note: QuipNoteOut) => [
@@ -187,7 +204,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
               <CountLike isLike={isLike} disable={!user.isActive} size="14" count={likeCount} onClick={handleLike} />
             </HStack>
           </VStack>
-          <ActionButton open={isMenu} onMenu={handleMenu} size="s" isRound disabled={!isAuthor} actionItems={actionItems} />
+          <ActionButton open={isMenu} onMenu={handleMenu} size="s" isRound actionItems={actionItems} />
         </div>
         {notes.map((note, index) => (
           <div key={note.ulid} className={style.row}>
