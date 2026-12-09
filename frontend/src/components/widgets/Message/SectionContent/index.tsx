@@ -9,10 +9,8 @@ import { useDatetime } from 'components/hooks/useDatetime'
 import { useUser } from 'components/hooks/useUser'
 import ButtonClose from 'components/parts/Button/Close'
 import CountLike from 'components/parts/Count/Like'
+import CountView from 'components/parts/Count/View'
 import Divide from 'components/parts/Divide'
-import IconCaret from 'components/parts/Icon/Caret'
-import IconChat from 'components/parts/Icon/Chat'
-import IconPerson from 'components/parts/Icon/Person'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import Advertise from 'components/widgets/Advertise'
@@ -41,7 +39,7 @@ interface Props {
 
 export default function SectionContent(props: Props): React.JSX.Element {
   const { detail, series, subscriberCount, isContent, isContentExpand, isSubscribeDisabled, isOwner, onLike, onSubscribe, onHashtags, onContentExpand, onClose } = props
-  const { ulid, title, content, endsOn, expiresAt, viewCount, likeCount, threadCount, joinedCount, publishedAt, channel, mediaUser, hashtags } = detail
+  const { ulid, title, content, endsOn, expiresAt, viewCount, likeCount, publishedAt, channel, mediaUser, hashtags } = detail
 
   const { t } = useTranslation()
   const { user } = useUser()
@@ -70,18 +68,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
               )}
             </HStack>
             <HStack gap="4" className={style.counts}>
-              <HStack gap="2">
-                <IconCaret size="14" />
-                <span>{viewCount.toLocaleString()}</span>
-              </HStack>
-              <HStack gap="2">
-                <IconPerson size="14" type="base" />
-                <span>{joinedCount.toLocaleString()}</span>
-              </HStack>
-              <HStack gap="2">
-                <IconChat size="14" />
-                <span>{threadCount.toLocaleString()}</span>
-              </HStack>
+              <CountView size="14" viewCount={viewCount} />
               <CountLike isLike={mediaUser.isLike} disable={!user.isActive} size="14" count={likeCount} onClick={onLike} />
             </HStack>
             <MediaRelation mediaPath={MediaPath.Chat} mediaUlid={ulid} isOwner={isOwner} />
