@@ -75,6 +75,11 @@ class QuipOut(BaseModel):
     reposter: AuthorOut | None
 
 
+class QuipHashtagTrendOut(BaseModel):
+    name: str
+    count: int
+
+
 class QuipRepostOut(BaseModel):
     repost_count: int
     is_repost: bool

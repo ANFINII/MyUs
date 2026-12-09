@@ -11676,6 +11676,42 @@
         ]
       }
     },
+    "/api/quip/hashtag/trend": {
+      "get": {
+        "operationId": "myus_adapter_inbound_quip_router_list_hashtag_trend",
+        "summary": "List Hashtag Trend",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/QuipHashtagTrendOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Quip"
+        ]
+      }
+    },
     "/api/quip/{quip_ulid}": {
       "get": {
         "operationId": "myus_adapter_inbound_quip_router_get",
@@ -19834,6 +19870,24 @@
           }
         },
         "title": "QuipTimelineIn",
+        "type": "object"
+      },
+      "QuipHashtagTrendOut": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "count"
+        ],
+        "title": "QuipHashtagTrendOut",
         "type": "object"
       },
       "QuipUpdateIn": {

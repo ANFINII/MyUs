@@ -1,10 +1,10 @@
 from dataclasses import replace
-from datetime import datetime
+from datetime import datetime, timedelta
 from django.utils import timezone
 from ninja import UploadedFile
 from myus.domain.subscribe.interface import FilterOption as SubscribeFilterOption, PageOption as SubscribePageOption, SortOption as SubscribeSortOption, SubscribeInterface
 from myus.domain.follow.interface import FilterOption as FollowFilterOption, FollowInterface, PageOption as FollowPageOption, SortOption as FollowSortOption
-from myus.domain.quip.data import QuipData, QuipNoteData
+from myus.domain.quip.data import QuipData, QuipHashtagTrendData, QuipNoteData
 from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption, SortType
 from myus.domain.quip.repost.data import QuipRepostData
 from myus.domain.quip.repost.interface import FilterOption as RepostFilterOption, PageOption as RepostPageOption, QuipRepostInterface, SortOption as RepostSortOption
@@ -27,6 +27,10 @@ from ..notification.convert import create_notification_data, delete_notification
 from ..user.convert import get_author_data, get_author_map_data
 from ..user.core import get_user_data
 from ..user.dto import LikeDTO
+
+
+QUIP_HASHTAG_TREND_DAYS = 7
+QUIP_HASHTAG_TREND_LIMIT = 5
 
 
 @Result.shield_exception()
@@ -176,6 +180,17 @@ def list_trend(user_id: int | None, limit: int, offset: int) -> Result[list[Quip
 
     ids = ids_ret.ok_value
     objs_ret = get_quips_data(ids, user_id)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
+    return Result.ok(objs)
+
+
+@Result.shield_exception()
+def list_trend_hashtag() -> Result[list[QuipHashtagTrendData], FatalError]:
+    repo = injector.get(QuipInterface)
+    objs_ret = repo.get_trend_hashtags(timezone.now() - timedelta(days=QUIP_HASHTAG_TREND_DAYS), QUIP_HASHTAG_TREND_LIMIT)
     if objs_ret.is_err:
         return Result.err(objs_ret.err_value)
 

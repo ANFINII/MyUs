@@ -1,8 +1,9 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
+from datetime import datetime
 from enum import Enum, auto
 from myus.utils.common.result import FatalError, Result
-from .data import QuipData
+from .data import QuipData, QuipHashtagTrendData
 
 
 class SortType(Enum):
@@ -45,4 +46,8 @@ class QuipInterface(ABC):
 
     @abstractmethod
     def bulk_save(self, objs: list[QuipData]) -> Result[list[int], FatalError]:
+        ...
+
+    @abstractmethod
+    def get_trend_hashtags(self, since: datetime, limit: int) -> Result[list[QuipHashtagTrendData], FatalError]:
         ...

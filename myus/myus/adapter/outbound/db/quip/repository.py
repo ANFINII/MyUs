@@ -1,11 +1,11 @@
-from datetime import timedelta
+from datetime import datetime, timedelta
 from django.db import transaction
 from django.db.models import Count, F, IntegerField, OuterRef, Prefetch, Q, Subquery, Value
 from django.db.models.functions import Coalesce
 from django.db.models.query import QuerySet
 from django.utils import timezone
 from myus.db.models.interaction import Quip, QuipHashtag, QuipImage, QuipNote
-from myus.domain.quip.data import QuipData, QuipImageData, QuipNoteData
+from myus.domain.quip.data import QuipData, QuipHashtagTrendData, QuipImageData, QuipNoteData
 from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption, SortType
 from myus.domain.quip.validation import validate
 from myus.utils.common.result import FatalError, Result
@@ -78,6 +78,11 @@ class QuipRepository(QuipInterface):
         objs = list(self.queryset().filter(id__in=ids))
         sorted_objs = sort_ids(objs, ids)
         return Result.ok([convert_data(obj) for obj in sorted_objs])
+
+    @Result.shield_exception()
+    def get_trend_hashtags(self, since: datetime, limit: int) -> Result[list[QuipHashtagTrendData], FatalError]:
+        rows = QuipHashtag.objects.filter(quip__deleted_at__isnull=True, quip__created_at__gte=since).values("name").annotate(count=Count("id")).order_by("-count", "name")[:limit]
+        return Result.ok([QuipHashtagTrendData(name=r["name"], count=r["count"]) for r in rows])
 
     @Result.shield_exception()
     def bulk_save(self, objs: list[QuipData]) -> Result[list[int], FatalError]:
