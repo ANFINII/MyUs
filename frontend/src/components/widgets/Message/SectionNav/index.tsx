@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { ChatOut } from 'api/schema/media'
 import cx from 'utils/functions/cx'
 import { useRouter } from 'components/hooks/useRouter'
-import Avatar from 'components/parts/Avatar'
+import ExImage from 'components/parts/ExImage'
 import IconArrow from 'components/parts/Icon/Arrow'
 import IconResize from 'components/parts/Icon/Resize'
 import Resizer from 'components/parts/Resizer'
@@ -42,7 +42,7 @@ export default function SectionNav(props: Props): React.JSX.Element {
         <div className={style.nav_area}>
           {list.map((item) => (
             <div key={item.ulid} className={style.nav_item} onClick={() => handleRouter(item.ulid)}>
-              <Avatar src={item.channel.avatar} size="40" />
+              <ExImage src={item.thumbnail} size="40" className={style.nav_thumbnail} />
               <div className={style.nav_text}>
                 <h3 className={style.nav_title} title={item.title}>
                   {item.title}
