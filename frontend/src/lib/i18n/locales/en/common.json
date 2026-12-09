@@ -1185,6 +1185,8 @@
     "loginRequired": "Log in to post",
     "daysLeft": "{{count}} days left",
     "lastDay": "Ends today",
+    "endsOn": "Ends {{date}}",
+    "expiresAt": "You can join until {{datetime}}",
     "addReaction": "Add reaction",
     "linkNotJoined": "Only members can view this message",
     "poll": {
