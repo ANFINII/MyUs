@@ -31,7 +31,6 @@ export default function MediaDetailRight(props: Props): React.JSX.Element {
       <Advertise
         userUlid={userUlid}
         channelName={channel.name}
-        isLarge
         isVideoOnly={mediaPath === MediaPath.Video}
         isAutoPlay={mediaPath !== MediaPath.Video}
         className={style.advertise}
