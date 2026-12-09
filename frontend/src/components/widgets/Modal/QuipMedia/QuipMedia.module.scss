@@ -41,19 +41,28 @@
   }
 }
 
+.area {
+  height: 284px;
+  overflow-y: auto;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
 .empty {
-  padding: 32px 0;
+  margin: 0;
   font-size: 14px;
-  text-align: center;
   color: rgb(120, 120, 120);
 }
 
 .list {
-  max-height: 320px;
   padding: 0;
   margin: 0;
   list-style: none;
-  overflow-y: auto;
 
   .item {
     display: flex;
