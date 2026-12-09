@@ -76,6 +76,20 @@
     min-width: 0;
   }
 
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .bottom {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
   .title {
     display: -webkit-box;
     -webkit-box-orient: vertical;

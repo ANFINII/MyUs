@@ -38,11 +38,14 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
     window.open(href, '_blank', 'noopener,noreferrer')
   }
 
-  const text = (
-    <div className={style.text}>
-      <span title={title} className={style.title}>
-        {title}
-      </span>
+  const heading = (
+    <span title={title} className={style.title}>
+      {title}
+    </span>
+  )
+
+  const meta = (
+    <div className={style.meta}>
       {name !== '' && <span className={style.name}>{name}</span>}
       <CountStat type="view" count={viewCount} />
     </div>
@@ -69,14 +72,22 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
         <div className={style.footer}>
           <div className={style.owner}>
             {author && <AvatarLink src={author.avatar} ulid={author.ulid} title={author.nickname} className={style.avatar} />}
-            {text}
+            <div className={style.text}>
+              {heading}
+              <div className={style.bottom}>
+                {meta}
+                <Button color="blue" name={t('advertise.detail')} disabled={!href} className={style.detail} onClick={handleDetail} />
+              </div>
+            </div>
           </div>
-          <Button color="blue" name={t('advertise.detail')} disabled={!href} className={style.detail} onClick={handleDetail} />
         </div>
       ) : (
         <a href={href} target="_blank" rel="noopener noreferrer" className={cx(style.footer, style.compact)} onClick={handleView}>
           <ExImage src={image} className={style.thumbnail} />
-          {text}
+          <div className={style.text}>
+            {heading}
+            {meta}
+          </div>
         </a>
       )}
     </article>
