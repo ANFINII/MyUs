@@ -45,7 +45,7 @@ class HiresOut(BaseModel):
 
 class AudioOut(MediaOut):
     lyric: str
-    image: str
+    thumbnail: str
     audio: str
     gain: float
     encode_status: EncodeStatus
@@ -60,7 +60,7 @@ class AudioListOut(BaseModel):
 
 class AudioDetailOut(MediaDetailOut):
     lyric: str
-    image: str
+    thumbnail: str
     audio: str
     gain: float
     is_purchased: bool

@@ -1,5 +1,5 @@
 from typing import assert_never
-from ninja import Query, Router
+from ninja import File, Form, Query, Router, UploadedFile
 from django.http import HttpRequest
 from myus.usecase.media.main.chat.core import get_chats_me, get_chat_me, update_chat, delete_chats, create_chat, get_chats, get_chat_detail
 from myus.usecase.media.main.chat.dto import ChatCreateDTO, ChatUpdateDTO
@@ -25,8 +25,8 @@ class ChatAPI:
 
     @staticmethod
     @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: ChatCreateIn):
-        log.info("request", input=input)
+    def create(request: HttpRequest, input: ChatCreateIn = Form(...), thumbnail: UploadedFile | None = File(None)):
+        log.info("request", input=input, thumbnail=thumbnail)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -37,7 +37,7 @@ class ChatAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = ChatCreateDTO(**input.model_dump())
-        obj_ret = create_chat(user_id=user_id, input=dto)
+        obj_ret = create_chat(user_id=user_id, input=dto, thumbnail=thumbnail)
         if obj_ret.is_err:
             message = obj_ret.err_value.message
             match obj_ret.err_value:
@@ -160,6 +160,7 @@ class ChatAPI:
                 ulid=obj.ulid,
                 title=obj.title,
                 content=obj.content,
+                thumbnail=obj.thumbnail,
                 thread_count=obj.thread_count,
                 joined_count=obj.joined_count,
                 is_purchased=obj.is_purchased,
@@ -187,8 +188,8 @@ class ChatAPI:
 
     @staticmethod
     @router.put("/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def update(request: HttpRequest, ulid: str, input: ChatUpdateIn):
-        log.info("request", ulid=ulid, input=input)
+    def update(request: HttpRequest, ulid: str, input: ChatUpdateIn = Form(...), thumbnail: UploadedFile | None = File(None)):
+        log.info("request", ulid=ulid, input=input, thumbnail=thumbnail)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -199,7 +200,7 @@ class ChatAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = ChatUpdateDTO(**input.model_dump())
-        update_ret = update_chat(user_id, ulid, dto)
+        update_ret = update_chat(user_id, ulid, dto, thumbnail)
         if update_ret.is_err:
             message = update_ret.err_value.message
             match update_ret.err_value:

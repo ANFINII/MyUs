@@ -160,7 +160,7 @@ class PictureAPI:
                 ulid=obj.ulid,
                 title=obj.title,
                 content=obj.content,
-                image=obj.image,
+                thumbnail=obj.thumbnail,
                 is_commercial=obj.is_commercial,
                 is_purchased=obj.is_purchased,
                 images=convert_picture_images(obj.images),

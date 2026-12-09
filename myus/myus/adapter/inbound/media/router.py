@@ -67,7 +67,7 @@ class MediaLinkAPI:
                     assert_never(ret.err_value)
 
         link = ret.ok_value
-        return 200, MediaLinkOut(media_type=link.media_type, ulid=link.ulid, title=link.title, image=link.image, channel_name=link.channel_name)
+        return 200, MediaLinkOut(media_type=link.media_type, ulid=link.ulid, title=link.title, thumbnail=link.thumbnail, channel_name=link.channel_name)
 
 
 class MediaViewAPI:

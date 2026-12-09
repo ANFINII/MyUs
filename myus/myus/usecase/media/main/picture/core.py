@@ -76,7 +76,7 @@ def create_picture(user_id: int, input: PictureCreateDTO, images: list[UploadedF
         ulid="",
         title=input.title,
         content=input.content,
-        image=thumbnail,
+        thumbnail=thumbnail,
         is_commercial=False,
         view_count=0,
         like_count=0,
@@ -137,7 +137,7 @@ def get_pictures(id: int = 0, owner_id: int = 0, channel_id: int = 0, user_id: i
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    data = [replace(o, image=create_url(o.image), images=[]) for o in objs]
+    data = [replace(o, thumbnail=create_url(o.thumbnail), images=[]) for o in objs]
     return Result.ok((data, total))
 
 
@@ -251,7 +251,7 @@ def get_picture_detail(user_id: int | None, ulid: str, is_published: bool = True
         ulid=obj.ulid,
         title=obj.title,
         content=obj.content,
-        image=create_url(obj.image),
+        thumbnail=create_url(obj.thumbnail),
         is_commercial=obj.is_commercial,
         view_count=obj.view_count,
         like_count=obj.like_count,
@@ -293,7 +293,7 @@ def get_pictures_me(user_id: int, search: str, channel_ulid: str = "", limit: in
 
     objs = objs_ret.ok_value
 
-    data = [replace(o, image=create_url(o.image), images=[]) for o in objs]
+    data = [replace(o, thumbnail=create_url(o.thumbnail), images=[]) for o in objs]
     return Result.ok((data, total))
 
 
@@ -320,7 +320,7 @@ def get_picture_me(user_id: int, ulid: str) -> Result[tuple[PictureData, Product
         return Result.err(product_ret.err_value)
 
     product = product_ret.ok_value
-    data = replace(obj, image=create_url(obj.image))
+    data = replace(obj, thumbnail=create_url(obj.thumbnail))
     return Result.ok((data, product))
 
 
@@ -422,8 +422,8 @@ def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_images:
         images.append(current_images[path] if path != "" else uploaded_images.pop(0))
 
     is_first_changed = len(obj.images) == 0 or images[0].image != obj.images[0].image
-    thumbnail = save_picture_thumbnail(images[0].image, obj.channel.ulid) if is_first_changed else obj.image
-    update_data = replace(obj, title=input.title, content=input.content, image=thumbnail, is_commercial=input.is_commercial, images=images, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at)
+    thumbnail = save_picture_thumbnail(images[0].image, obj.channel.ulid) if is_first_changed else obj.thumbnail
+    update_data = replace(obj, title=input.title, content=input.content, thumbnail=thumbnail, is_commercial=input.is_commercial, images=images, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at)
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)
@@ -472,7 +472,7 @@ def delete_pictures(user_id: int, ulids: list[str]) -> Result[None, InputError]:
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 
-    delete_stored_files([obj.image for obj in objs], public_storage())
+    delete_stored_files([obj.thumbnail for obj in objs], public_storage())
     delete_stored_files([image.image for obj in objs for image in obj.images], picture_storage())
 
     return Result.ok(None)

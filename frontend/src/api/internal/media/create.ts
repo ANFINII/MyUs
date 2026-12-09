@@ -26,5 +26,5 @@ export const postPicture = async (request: PictureCreateIn): Promise<ApiOut<Medi
 }
 
 export const postChat = async (request: ChatCreateIn): Promise<ApiOut<MediaCreateOut>> => {
-  return await apiOut(apiClient('json').post(apiChats, camelSnake({ ...request, endsOn: request.endsOn ?? null })))
+  return await apiOut(apiClient('form').post(apiChats, camelSnake({ ...request, endsOn: request.endsOn ?? null })))
 }

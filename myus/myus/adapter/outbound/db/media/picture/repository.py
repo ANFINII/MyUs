@@ -14,7 +14,7 @@ from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_que
 from ...common import get_save_new_ids, like_count_expression, sort_ids
 
 
-PICTURE_FIELDS = ["channel_id", "category_id", "title", "content", "image", "is_commercial", "is_limited", "is_published", "published_at", "updated_at"]
+PICTURE_FIELDS = ["channel_id", "category_id", "title", "content", "thumbnail", "is_commercial", "is_limited", "is_published", "published_at", "updated_at"]
 PICTURE_IMAGE_FIELDS = ["sequence"]
 
 

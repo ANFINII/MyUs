@@ -15,7 +15,7 @@ interface Props {
 
 export default function VideoCard(props: Props): React.JSX.Element {
   const { item, isWatchLater = false } = props
-  const { ulid, image, convert } = item
+  const { ulid, thumbnail, convert } = item
 
   const router = useRouter()
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -40,7 +40,7 @@ export default function VideoCard(props: Props): React.JSX.Element {
   return (
     <Card className={style.card}>
       <div className={style.thumbnail_box} onClick={handleClick} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
-        <video ref={videoRef} src={convert} poster={image} muted loop playsInline preload="none" className={style.video} onLoadedMetadata={handleLoadedMetadata} />
+        <video ref={videoRef} src={convert} poster={thumbnail} muted loop playsInline preload="none" className={style.video} onLoadedMetadata={handleLoadedMetadata} />
         {duration > 0 && <span className={style.duration}>{formatTime(duration)}</span>}
       </div>
       <WatchLaterAdd videoUlid={ulid} isWatchLater={isWatchLater} className={style.watch_later_add} />

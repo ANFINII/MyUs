@@ -37,12 +37,12 @@ from ....product.convert import get_product_data, get_purchase_ids_data, get_pro
 
 
 @Result.shield_exception()
-def create_blog(user_id: int, input: BlogCreateDTO, image: UploadedFile) -> Result[MediaCreateDTO, WriteError]:
+def create_blog(user_id: int, input: BlogCreateDTO, thumbnail: UploadedFile) -> Result[MediaCreateDTO, WriteError]:
     published_at_ret = validate_published_at(input.published_at, timezone.localtime())
     if published_at_ret.is_err:
         return Result.err(published_at_ret.err_value)
 
-    upload_ret = validate_uploads([(image, ImageUpload.BLOG)])
+    upload_ret = validate_uploads([(thumbnail, ImageUpload.BLOG)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
 
@@ -95,7 +95,7 @@ def create_blog(user_id: int, input: BlogCreateDTO, image: UploadedFile) -> Resu
         content=input.content,
         richtext=input.richtext,
         paid_text=input.paid_text,
-        image=save_upload(image, ImageUpload.BLOG, channel.ulid),
+        thumbnail=save_upload(thumbnail, ImageUpload.BLOG, channel.ulid),
         is_promotion=input.is_promotion,
         view_count=0,
         like_count=0,
@@ -155,7 +155,7 @@ def get_blogs(id: int = 0, owner_id: int = 0, channel_id: int = 0, user_id: int 
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    data = [replace(o, image=create_url(o.image)) for o in objs]
+    data = [replace(o, thumbnail=create_url(o.thumbnail)) for o in objs]
     return Result.ok((data, total))
 
 
@@ -230,7 +230,7 @@ def get_blog_detail(user_id: int | None, ulid: str, is_published: bool = True) -
         content=obj.content,
         richtext=obj.richtext if is_shown else "",
         paid_text=obj.paid_text if is_shown and (is_owner or is_purchased) else "",
-        image=create_url(obj.image),
+        thumbnail=create_url(obj.thumbnail),
         is_promotion=obj.is_promotion,
         is_purchased=is_purchased,
         view_count=obj.view_count,
@@ -271,7 +271,7 @@ def get_blogs_me(user_id: int, search: str, channel_ulid: str = "", limit: int =
 
     objs = objs_ret.ok_value
 
-    data = [replace(o, image=create_url(o.image)) for o in objs]
+    data = [replace(o, thumbnail=create_url(o.thumbnail)) for o in objs]
     return Result.ok((data, total))
 
 
@@ -298,12 +298,12 @@ def get_blog_me(user_id: int, ulid: str) -> Result[tuple[BlogData, ProductData |
         return Result.err(product_ret.err_value)
 
     product = product_ret.ok_value
-    return Result.ok((replace(obj, image=create_url(obj.image)), product))
+    return Result.ok((replace(obj, thumbnail=create_url(obj.thumbnail)), product))
 
 
 @Result.shield_exception()
-def update_blog(user_id: int, ulid: str, input: BlogUpdateDTO, image: UploadedFile | None = None) -> Result[None, WriteError]:
-    upload_ret = validate_uploads([(image, ImageUpload.BLOG)])
+def update_blog(user_id: int, ulid: str, input: BlogUpdateDTO, thumbnail: UploadedFile | None = None) -> Result[None, WriteError]:
+    upload_ret = validate_uploads([(thumbnail, ImageUpload.BLOG)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
 
@@ -387,8 +387,8 @@ def update_blog(user_id: int, ulid: str, input: BlogUpdateDTO, image: UploadedFi
         )
 
     update_data = replace(obj, title=input.title, content=input.content, richtext=input.richtext, paid_text=input.paid_text if is_sale else "", is_limited=input.is_limited, is_published=input.is_published, published_at=published_at, is_promotion=input.is_promotion)
-    if image is not None:
-        update_data = replace(update_data, image=save_upload(image, ImageUpload.BLOG, obj.channel.ulid))
+    if thumbnail is not None:
+        update_data = replace(update_data, thumbnail=save_upload(thumbnail, ImageUpload.BLOG, obj.channel.ulid))
 
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
@@ -438,6 +438,6 @@ def delete_blogs(user_id: int, ulids: list[str]) -> Result[None, InputError]:
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 
-    delete_stored_files([obj.image for obj in objs], public_storage())
+    delete_stored_files([obj.thumbnail for obj in objs], public_storage())
 
     return Result.ok(None)

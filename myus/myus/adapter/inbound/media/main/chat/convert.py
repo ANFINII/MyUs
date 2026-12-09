@@ -10,6 +10,7 @@ def convert_chats(objs: list[ChatData]) -> list[ChatOut]:
             ulid=x.ulid,
             title=x.title,
             content=x.content,
+            thumbnail=x.thumbnail,
             thread_count=x.thread_count,
             joined_count=x.joined_count,
             ends_on=x.ends_on,

@@ -18,7 +18,7 @@ interface Props {
 
 export default function AudioCard(props: Props): React.JSX.Element {
   const { item, items = [item] } = props
-  const { ulid, image, audio, channel } = item
+  const { ulid, thumbnail, audio, channel } = item
 
   const router = useRouter()
   const { current, play, toggle } = useAudioPlayer()
@@ -50,7 +50,7 @@ export default function AudioCard(props: Props): React.JSX.Element {
   return (
     <Card className={style.card}>
       <div className={cx(style.thumbnail_box, isCurrent && style.current)} onMouseEnter={handleDuration} onClick={handlePlay}>
-        <ExImage src={image || channel.avatar} width="176" height="176" className={style.thumbnail} />
+        <ExImage src={thumbnail || channel.avatar} width="176" height="176" className={style.thumbnail} />
         <span className={style.play} />
         {duration > 0 && <span className={style.duration}>{formatTime(duration)}</span>}
       </div>

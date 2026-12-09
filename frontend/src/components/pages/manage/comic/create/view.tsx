@@ -56,7 +56,7 @@ export default function ComicCreate(props: Props): React.JSX.Element {
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleFile = (file: File) => setValues({ ...values, image: file })
+  const handleFile = (file: File) => setValues({ ...values, thumbnail: file })
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
   const handlePublishedAt = (publishedAt: Date) => setValues({ ...values, publishedAt })
@@ -66,15 +66,15 @@ export default function ComicCreate(props: Props): React.JSX.Element {
       URL.revokeObjectURL(previewCover)
       setPreviewCover('')
     } else {
-      setPreviewCover(values.image ? previewUrl(values.image) : '')
+      setPreviewCover(values.thumbnail ? previewUrl(values.thumbnail) : '')
     }
     setIsModal(!isModal)
   }
 
   const handleForm = async () => {
-    const { channelUlid, categoryUlid, title, content, image } = values
+    const { channelUlid, categoryUlid, title, content, thumbnail } = values
     const files = pages.flatMap((page) => (page.file ? [page.file] : []))
-    if (!validate({ channelUlid, categoryUlid, title, content, image, pages: files })) return
+    if (!validate({ channelUlid, categoryUlid, title, content, thumbnail, pages: files })) return
     handleLoading(true)
     const ret = await postComic({ ...values, pages: files })
     handleLoading(false)

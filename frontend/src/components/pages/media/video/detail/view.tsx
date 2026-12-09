@@ -23,7 +23,7 @@ interface Props {
 export default function VideoDetail(props: Props): React.JSX.Element {
   const { data } = props
   const { detail, list, series } = data
-  const { image, video, isPublished, ...other } = detail
+  const { thumbnail, video, isPublished, ...other } = detail
 
   const globalAdvertises = useQuery(globalAdvertisesQuery(true))
   const videoAd = detail.isAdShown && globalAdvertises.data?.isAdvertise ? (globalAdvertises.data.items.find((item) => item.video !== '') ?? null) : null
@@ -48,14 +48,14 @@ export default function VideoDetail(props: Props): React.JSX.Element {
         <div className={cx(style.media_detail_video, isTheater && style.theater)}>
           <div className={style.contents}>
             {isMemberLocked ? (
-              <ExImage src={image} />
+              <ExImage src={thumbnail} />
             ) : advertise !== null ? (
               <AdvertiseVideo item={advertise} onEnd={handleAdEnd} />
             ) : (
-              <Suspense fallback={<ExImage src={image} />}>
+              <Suspense fallback={<ExImage src={thumbnail} />}>
                 <VideoPlayer
                   src={video}
-                  poster={image}
+                  poster={thumbnail}
                   ulid={other.ulid}
                   scene={sceneUrl(video)}
                   autoPlay={isAutoplay}

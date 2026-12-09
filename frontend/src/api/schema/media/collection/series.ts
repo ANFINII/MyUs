@@ -17,7 +17,7 @@ export interface SeriesOut {
   mediaType: MediaType
   title: string
   count: number
-  image: string
+  thumbnail: string
   updatedAt: Date
 }
 
@@ -28,7 +28,7 @@ export interface SeriesListOut {
 export interface SeriesItemOut {
   ulid: string
   title: string
-  image: string
+  thumbnail: string
   viewCount: number
   isPublished: boolean
   publishedAt: Date

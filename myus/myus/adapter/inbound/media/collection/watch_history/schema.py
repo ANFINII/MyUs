@@ -20,7 +20,7 @@ class WatchHistoryOut(BaseModel):
     media_type: MediaType
     ulid: str
     title: str
-    image: str
+    thumbnail: str
     channel_name: str
     watched_at: datetime
 

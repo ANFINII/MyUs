@@ -9,7 +9,7 @@ class PlaylistData:
     author_id: int
     title: str
     description: str
-    image: str
+    thumbnail: str
     is_published: bool
     created_at: datetime
     updated_at: datetime

@@ -11,7 +11,7 @@ def convert_comics(objs: list[ComicData], is_owner: bool = False) -> list[ComicO
             ulid=x.ulid,
             title=x.title,
             content=x.content,
-            image=x.image,
+            thumbnail=x.thumbnail,
             free_pages=x.free_pages,
             pages=[ComicPageOut(path=p, url=create_comic_page_url(p)) for p in x.pages] if is_owner or not x.is_limited else [],
             view_count=x.view_count,

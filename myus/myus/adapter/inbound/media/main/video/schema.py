@@ -52,7 +52,7 @@ class VideoUploadPartOut(BaseModel):
 
 
 class VideoOut(MediaOut):
-    image: str
+    thumbnail: str
     video: str
     convert: str
     encode_status: EncodeStatus
@@ -65,7 +65,7 @@ class VideoListOut(BaseModel):
 
 
 class VideoDetailOut(MediaDetailOut):
-    image: str
+    thumbnail: str
     video: str
     convert: str
     is_ad_shown: bool

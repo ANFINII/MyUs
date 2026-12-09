@@ -27,9 +27,9 @@ class VideoAPI:
     def create(
         request: HttpRequest,
         input: VideoCreateIn = Form(...),
-        image: UploadedFile = File(...),
+        thumbnail: UploadedFile = File(...),
     ):
-        log.info("request", input=input, image=image)
+        log.info("request", input=input, thumbnail=thumbnail)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -40,7 +40,7 @@ class VideoAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = VideoCreateDTO(**input.model_dump())
-        obj_ret = create_video(user_id=user_id, input=dto, image=image)
+        obj_ret = create_video(user_id=user_id, input=dto, thumbnail=thumbnail)
         if obj_ret.is_err:
             message = obj_ret.err_value.message
             match obj_ret.err_value:
@@ -162,7 +162,7 @@ class VideoAPI:
                 ulid=obj.ulid,
                 title=obj.title,
                 content=obj.content,
-                image=obj.image,
+                thumbnail=obj.thumbnail,
                 video=obj.video,
                 convert=obj.convert,
                 is_ad_shown=obj.is_ad_shown,
@@ -186,8 +186,8 @@ class VideoAPI:
 
     @staticmethod
     @router.put("/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def update(request: HttpRequest, ulid: str, input: VideoUpdateIn = Form(...), image: UploadedFile | None = File(None)):
-        log.info("request", ulid=ulid, input=input, image=image)
+    def update(request: HttpRequest, ulid: str, input: VideoUpdateIn = Form(...), thumbnail: UploadedFile | None = File(None)):
+        log.info("request", ulid=ulid, input=input, thumbnail=thumbnail)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -198,7 +198,7 @@ class VideoAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = VideoUpdateDTO(**input.model_dump())
-        update_ret = update_video(user_id, ulid, dto, image)
+        update_ret = update_video(user_id, ulid, dto, thumbnail)
         if update_ret.is_err:
             message = update_ret.err_value.message
             match update_ret.err_value:

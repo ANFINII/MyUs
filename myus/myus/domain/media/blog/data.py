@@ -13,7 +13,7 @@ class BlogData:
     content: str
     richtext: str
     paid_text: str
-    image: str
+    thumbnail: str
     is_promotion: bool
     view_count: int
     like_count: int

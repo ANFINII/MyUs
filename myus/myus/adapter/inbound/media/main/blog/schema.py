@@ -38,7 +38,7 @@ class BlogUpdateIn(BaseModel):
 class BlogOut(MediaOut):
     richtext: str
     paid_text: str
-    image: str
+    thumbnail: str
     is_promotion: bool
     product: ProductOut | None
 
@@ -51,7 +51,7 @@ class BlogListOut(BaseModel):
 class BlogDetailOut(MediaDetailOut):
     richtext: str
     paid_text: str
-    image: str
+    thumbnail: str
     is_promotion: bool
     is_purchased: bool
     comments: list[CommentOut]

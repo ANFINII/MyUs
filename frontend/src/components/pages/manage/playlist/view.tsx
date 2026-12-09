@@ -81,7 +81,7 @@ export default function Playlists(props: Props): React.JSX.Element {
       key: 'thumbnail',
       header: t('manage.table.thumbnail'),
       className: table.thumbnail,
-      cell: (p) => <ExImage src={p.image} width="96" height="54" />,
+      cell: (p) => <ExImage src={p.thumbnail} width="96" height="54" />,
     },
     {
       key: 'title',

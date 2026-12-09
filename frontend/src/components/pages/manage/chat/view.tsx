@@ -60,7 +60,7 @@ export default function ManageChats(props: Props): React.JSX.Element {
       data={data}
       page={page}
       queryKey={queryKeys.manageChatAll}
-      columns={(c) => [c.title, c.content, thread, joined, c.like, c.detail, c.publish, endsOn, c.publishedAt]}
+      columns={(c) => [c.thumbnail, c.title, c.content, thread, joined, c.like, c.detail, c.publish, endsOn, c.publishedAt]}
       onDelete={deleteChats}
     />
   )

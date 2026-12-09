@@ -8,7 +8,7 @@ interface Props {
 
 export default function ComicCard(props: Props): React.JSX.Element {
   const { item } = props
-  const { ulid, image } = item
+  const { ulid, thumbnail } = item
 
-  return <ImageCard mediaType={MediaType.Comic} href={`/media/comic/${ulid}`} image={image} media={item} />
+  return <ImageCard mediaType={MediaType.Comic} href={`/media/comic/${ulid}`} thumbnail={thumbnail} media={item} />
 }

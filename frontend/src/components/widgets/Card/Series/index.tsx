@@ -8,9 +8,9 @@ interface Props {
 
 export default function SeriesCard(props: Props): React.JSX.Element {
   const { item } = props
-  const { ulid, mediaType, title, count, image } = item
+  const { ulid, mediaType, title, count, thumbnail } = item
 
   const { t } = useTranslation()
 
-  return <CollectionCard href={`/userpage/series/${ulid}`} image={image} count={t('media.series.count', { count })} title={title} sub={mediaType} />
+  return <CollectionCard href={`/userpage/series/${ulid}`} thumbnail={thumbnail} count={t('media.series.count', { count })} title={title} sub={mediaType} />
 }

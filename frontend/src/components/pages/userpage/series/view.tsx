@@ -27,7 +27,7 @@ export default function UserpageSeries(props: Props): React.JSX.Element {
   const { formatNumericDate } = useDatetime()
 
   const mediaPath = mediaType.toLowerCase()
-  const image = items[0]?.image || channel.avatar
+  const thumbnail = items[0]?.thumbnail || channel.avatar
 
   const handleUserpage = () => router.push({ pathname: `/userpage/${channel.owner.ulid}`, query: { channel: channel.ulid, tab: UserpageTab.Series } })
   const handleMedia = (mediaUlid: string) => router.push(`/media/${mediaPath}/${mediaUlid}`)
@@ -39,7 +39,7 @@ export default function UserpageSeries(props: Props): React.JSX.Element {
     <Main title="Series" type="table" isFooter={false} button={button}>
       <section className={style.header}>
         <div className={style.thumbnail_box}>
-          <ExImage src={image} className={style.thumbnail} />
+          <ExImage src={thumbnail} className={style.thumbnail} />
         </div>
         <div className={style.info}>
           <div className={style.heading}>
@@ -72,7 +72,7 @@ export default function UserpageSeries(props: Props): React.JSX.Element {
             {items.map((item, index) => (
               <li key={item.ulid} className={cx(style.row, style.item)} onClick={() => handleMedia(item.ulid)}>
                 <span className={style.index}>{String(index + 1).padStart(3, '0')}</span>
-                <ExImage src={item.image || channel.avatar} className={style.item_thumbnail} />
+                <ExImage src={item.thumbnail || channel.avatar} className={style.item_thumbnail} />
                 <div className={style.item_text}>
                   <div className={style.item_title}>{item.title}</div>
                   <div className={style.item_channel}>{channel.name}</div>

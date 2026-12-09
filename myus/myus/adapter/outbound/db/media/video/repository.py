@@ -14,7 +14,7 @@ from ..common import delete_hashtags, filter_queryset, get_hashtags, get_ids_que
 from ...common import get_save_new_ids, like_count_expression, sort_ids
 
 
-VIDEO_FIELDS = ["channel_id", "category_id", "title", "content", "image", "video", "convert", "encode_status", "is_ad_shown", "is_limited", "is_published", "published_at", "updated_at"]
+VIDEO_FIELDS = ["channel_id", "category_id", "title", "content", "thumbnail", "video", "convert", "encode_status", "is_ad_shown", "is_limited", "is_published", "published_at", "updated_at"]
 
 
 class VideoRepository(VideoInterface):

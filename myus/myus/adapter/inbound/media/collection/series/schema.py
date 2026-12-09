@@ -21,7 +21,7 @@ class SeriesOut(BaseModel):
     media_type: MediaType
     title: str
     count: int
-    image: str
+    thumbnail: str
     updated_at: datetime
 
 
@@ -32,7 +32,7 @@ class SeriesListOut(BaseModel):
 class SeriesItemOut(BaseModel):
     ulid: str
     title: str
-    image: str
+    thumbnail: str
     view_count: int
     is_published: bool
     published_at: datetime

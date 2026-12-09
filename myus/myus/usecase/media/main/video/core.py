@@ -35,12 +35,12 @@ from ....payment.subscription.convert import get_video_max_size_data, get_video_
 
 
 @Result.shield_exception()
-def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Result[MediaCreateDTO, WriteError]:
+def create_video(user_id: int, input: VideoCreateDTO, thumbnail: UploadedFile) -> Result[MediaCreateDTO, WriteError]:
     published_at_ret = validate_published_at(input.published_at, timezone.localtime())
     if published_at_ret.is_err:
         return Result.err(published_at_ret.err_value)
 
-    upload_ret = validate_uploads([(image, ImageUpload.VIDEO)])
+    upload_ret = validate_uploads([(thumbnail, ImageUpload.VIDEO)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
 
@@ -82,7 +82,7 @@ def create_video(user_id: int, input: VideoCreateDTO, image: UploadedFile) -> Re
         ulid="",
         title=input.title,
         content=input.content,
-        image=save_upload(image, ImageUpload.VIDEO, channel.ulid),
+        thumbnail=save_upload(thumbnail, ImageUpload.VIDEO, channel.ulid),
         video=uploaded_path,
         convert="",
         encode_status=EncodeStatus.ENCODING,
@@ -195,7 +195,7 @@ def get_videos(id: int = 0, owner_id: int = 0, channel_id: int = 0, user_id: int
     objs = objs_ret.ok_value
 
     data = [replace(o,
-        image=create_url(o.image),
+        thumbnail=create_url(o.thumbnail),
         video=create_url(o.video),
         convert=create_url(o.convert),
     ) for o in objs]
@@ -262,7 +262,7 @@ def get_video_detail(user_id: int | None, ulid: str, is_published: bool = True) 
         ulid=obj.ulid,
         title=obj.title,
         content=obj.content,
-        image=create_url(obj.image),
+        thumbnail=create_url(obj.thumbnail),
         video=create_url(obj.video) if is_shown else "",
         convert=create_url(obj.convert) if is_shown else "",
         is_ad_shown=obj.is_ad_shown or not is_ad_off,
@@ -304,7 +304,7 @@ def get_videos_me(user_id: int, search: str, channel_ulid: str = "", limit: int 
     objs = objs_ret.ok_value
 
     data = [replace(o,
-        image=create_url(o.image),
+        thumbnail=create_url(o.thumbnail),
         video=create_url(o.video),
         convert=create_url(o.convert),
     ) for o in objs]
@@ -331,15 +331,15 @@ def get_video_me(user_id: int, ulid: str) -> Result[VideoData, FindError]:
     objs = objs_ret.ok_value
     obj = objs[0]
     return Result.ok(replace(obj,
-        image=create_url(obj.image),
+        thumbnail=create_url(obj.thumbnail),
         video=create_url(obj.video),
         convert=create_url(obj.convert),
     ))
 
 
 @Result.shield_exception()
-def update_video(user_id: int, ulid: str, input: VideoUpdateDTO, image: UploadedFile | None = None) -> Result[None, WriteError]:
-    upload_ret = validate_uploads([(image, ImageUpload.VIDEO)])
+def update_video(user_id: int, ulid: str, input: VideoUpdateDTO, thumbnail: UploadedFile | None = None) -> Result[None, WriteError]:
+    upload_ret = validate_uploads([(thumbnail, ImageUpload.VIDEO)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
 
@@ -381,8 +381,8 @@ def update_video(user_id: int, ulid: str, input: VideoUpdateDTO, image: Uploaded
 
     is_ad_off = ad_off_ret.ok_value
     update_data = replace(obj, title=input.title, content=input.content, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at, is_ad_shown=input.is_ad_shown or not is_ad_off)
-    if image is not None:
-        update_data = replace(update_data, image=save_upload(image, ImageUpload.VIDEO, obj.channel.ulid))
+    if thumbnail is not None:
+        update_data = replace(update_data, thumbnail=save_upload(thumbnail, ImageUpload.VIDEO, obj.channel.ulid))
     if input.video_upload != "":
         if obj.encode_status != EncodeStatus.FAILED:
             log.warning("not encode failed", ulid=ulid)
@@ -436,7 +436,7 @@ def delete_videos(user_id: int, ulids: list[str]) -> Result[None, FindError]:
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 
-    delete_stored_files([obj.image for obj in objs], public_storage())
+    delete_stored_files([obj.thumbnail for obj in objs], public_storage())
     for obj in objs:
         delete_video_files(obj.video)
         delete_video_files(obj.convert)

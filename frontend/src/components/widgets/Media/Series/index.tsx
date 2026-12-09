@@ -10,7 +10,7 @@ import style from './Series.module.scss'
 
 type MediaItem = VideoOut | AudioOut | BlogOut | ComicOut | PictureOut | ChatOut
 
-const thumbnail = (item: MediaItem): string => ('image' in item && item.image) || item.channel.avatar
+const thumbnail = (item: MediaItem): string => ('thumbnail' in item && item.thumbnail) || item.channel.avatar
 
 interface Props {
   series: MediaSeriesOut<MediaItem>

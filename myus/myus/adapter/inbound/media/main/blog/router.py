@@ -25,8 +25,8 @@ class BlogAPI:
 
     @staticmethod
     @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: BlogCreateIn = Form(...), image: UploadedFile = File(...)):
-        log.info("request", input=input, image=image)
+    def create(request: HttpRequest, input: BlogCreateIn = Form(...), thumbnail: UploadedFile = File(...)):
+        log.info("request", input=input, thumbnail=thumbnail)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -37,7 +37,7 @@ class BlogAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = BlogCreateDTO(**input.model_dump())
-        obj_ret = create_blog(user_id=user_id, input=dto, image=image)
+        obj_ret = create_blog(user_id=user_id, input=dto, thumbnail=thumbnail)
         if obj_ret.is_err:
             message = obj_ret.err_value.message
             match obj_ret.err_value:
@@ -162,7 +162,7 @@ class BlogAPI:
                 content=obj.content,
                 richtext=obj.richtext,
                 paid_text=obj.paid_text,
-                image=obj.image,
+                thumbnail=obj.thumbnail,
                 is_promotion=obj.is_promotion,
                 is_purchased=obj.is_purchased,
                 comments=convert_comments(obj.comments),
@@ -186,8 +186,8 @@ class BlogAPI:
 
     @staticmethod
     @router.put("/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def update(request: HttpRequest, ulid: str, input: BlogUpdateIn = Form(...), image: UploadedFile | None = File(None)):
-        log.info("request", ulid=ulid, input=input, image=image)
+    def update(request: HttpRequest, ulid: str, input: BlogUpdateIn = Form(...), thumbnail: UploadedFile | None = File(None)):
+        log.info("request", ulid=ulid, input=input, thumbnail=thumbnail)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -198,7 +198,7 @@ class BlogAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = BlogUpdateDTO(**input.model_dump())
-        update_ret = update_blog(user_id, ulid, dto, image)
+        update_ret = update_blog(user_id, ulid, dto, thumbnail)
         if update_ret.is_err:
             message = update_ret.err_value.message
             match update_ret.err_value:

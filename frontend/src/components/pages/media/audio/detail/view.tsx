@@ -24,7 +24,7 @@ interface Props {
 export default function AudioDetail(props: Props): React.JSX.Element {
   const { data } = props
   const { detail, list, series } = data
-  const { lyric, image, audio, gain, isPurchased, isPublished, hires, product, ...other } = detail
+  const { lyric, thumbnail, audio, gain, isPurchased, isPublished, hires, product, ...other } = detail
 
   const { user } = useUser()
   const [speed, setSpeed] = useState<number>(1)
@@ -52,7 +52,7 @@ export default function AudioDetail(props: Props): React.JSX.Element {
       <MediaDetail isPublished={isPublished}>
         <div className={style.media_detail_audio}>
           <div className={style.thumbnail_box}>
-            <ExImage src={image || other.channel.avatar} className={style.thumbnail} />
+            <ExImage src={thumbnail || other.channel.avatar} className={style.thumbnail} />
           </div>
           <VStack gap="6" className={style.controls}>
             {!isMemberLocked && <AudioPlayer src={audio} ulid={other.ulid} gain={gain} playbackRate={speed} isVolumeInline repeat={repeat} audioRef={audioRef} onTimeUpdate={setCurrentTime} onRepeat={handleRepeat} />}

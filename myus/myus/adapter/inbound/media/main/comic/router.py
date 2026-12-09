@@ -25,8 +25,8 @@ class ComicAPI:
 
     @staticmethod
     @router.post("", response={200: MediaCreateOut, 400: ErrorOut, 500: ErrorOut})
-    def create(request: HttpRequest, input: ComicCreateIn = Form(...), image: UploadedFile = File(...), pages: UploadedFiles = File(...)):
-        log.info("request", input=input, image=image, pages=pages)
+    def create(request: HttpRequest, input: ComicCreateIn = Form(...), thumbnail: UploadedFile = File(...), pages: UploadedFiles = File(...)):
+        log.info("request", input=input, thumbnail=thumbnail, pages=pages)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -37,7 +37,7 @@ class ComicAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = ComicCreateDTO(**input.model_dump())
-        obj_ret = create_comic(user_id=user_id, input=dto, image=image, pages=pages)
+        obj_ret = create_comic(user_id=user_id, input=dto, thumbnail=thumbnail, pages=pages)
         if obj_ret.is_err:
             message = obj_ret.err_value.message
             match obj_ret.err_value:
@@ -160,7 +160,7 @@ class ComicAPI:
                 ulid=obj.ulid,
                 title=obj.title,
                 content=obj.content,
-                image=obj.image,
+                thumbnail=obj.thumbnail,
                 page_count=obj.page_count,
                 is_purchased=obj.is_purchased,
                 pages=obj.pages,
@@ -185,8 +185,8 @@ class ComicAPI:
 
     @staticmethod
     @router.put("/{ulid}", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def update(request: HttpRequest, ulid: str, input: ComicUpdateIn = Form(...), image: UploadedFile | None = File(None), new_pages: UploadedFiles | None = File(None)):
-        log.info("request", ulid=ulid, input=input, image=image, new_pages=new_pages)
+    def update(request: HttpRequest, ulid: str, input: ComicUpdateIn = Form(...), thumbnail: UploadedFile | None = File(None), new_pages: UploadedFiles | None = File(None)):
+        log.info("request", ulid=ulid, input=input, thumbnail=thumbnail, new_pages=new_pages)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -197,7 +197,7 @@ class ComicAPI:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
         dto = ComicUpdateDTO(**input.model_dump())
-        update_ret = update_comic(user_id, ulid, dto, image, new_pages or [])
+        update_ret = update_comic(user_id, ulid, dto, thumbnail, new_pages or [])
         if update_ret.is_err:
             message = update_ret.err_value.message
             match update_ret.err_value:

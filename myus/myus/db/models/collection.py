@@ -47,7 +47,7 @@ class Playlist(models.Model):
     author       = models.ForeignKey(User, on_delete=models.CASCADE, related_name="playlists")
     title        = models.CharField(max_length=100)
     description  = models.TextField(blank=True, default="")
-    image        = models.ImageField(max_length=255, blank=True)
+    thumbnail    = models.ImageField(max_length=255, blank=True)
     is_published = models.BooleanField()
     created_at   = models.DateTimeField(auto_now_add=True)
     updated_at   = models.DateTimeField(auto_now=True)

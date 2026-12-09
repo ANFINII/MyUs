@@ -11,6 +11,7 @@ class ChatData:
     ulid: str
     title: str
     content: str
+    thumbnail: str
     ends_on: date | None
     sale_ends_on: date | None
     view_count: int

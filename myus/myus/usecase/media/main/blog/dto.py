@@ -40,7 +40,7 @@ class BlogUpdateDTO:
 class BlogDetailDTO(MediaDetailDTO):
     richtext: str
     paid_text: str
-    image: str
+    thumbnail: str
     is_promotion: bool
     is_purchased: bool
     comments: list[CommentDTO]

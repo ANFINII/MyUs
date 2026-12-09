@@ -19,6 +19,7 @@ import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
 import DateSelect from 'components/parts/Input/DateSelect'
+import InputFile from 'components/parts/Input/File'
 import SelectBox from 'components/parts/Input/SelectBox'
 import Textarea from 'components/parts/Input/Textarea'
 import ToggleCard from 'components/parts/Input/ToggleCard'
@@ -59,6 +60,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
+  const handleThumbnail = (file: File) => setValues({ ...values, thumbnail: file })
   const handleEndsOn = (endsOn: Date) => setValues({ ...values, endsOn })
   const handleEndsOnClear = () => setValues({ ...values, endsOn: undefined })
   const handleSale = () => setIsSale(!isSale)
@@ -98,7 +100,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
 
   return (
     <Main title="Chat" type="table" size="l" isFooter={false} button={button}>
-      <form method="POST" action="">
+      <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
           <ToggleCard label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
           <LimitedToggle channelUlid={data.channel.ulid} isActive={values.isLimited} onClick={handleLimited} />
@@ -108,6 +110,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} value={values.title} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" className={style.content} value={values.content} required error={error} onChange={handleText} />
           <DateSelect label={t('manage.form.period')} value={values.endsOn} mode="future" onChange={handleEndsOn} onClear={handleEndsOnClear} />
+          <InputFile label={t('manage.form.thumbnail')} accept="image/*" onChange={handleThumbnail} />
           <SaleInput
             isSale={isSale}
             isStopped={values.saleStatus === SaleStatus.Stopped}

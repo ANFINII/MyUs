@@ -9,14 +9,14 @@ interface Props {
 
 export default function PlaylistCard(props: Props): React.JSX.Element {
   const { item } = props
-  const { ulid, title, description, image, count } = item
+  const { ulid, title, description, thumbnail, count } = item
 
   const { t } = useTranslation()
 
   return (
     <CollectionCard
       href={`/userpage/playlist/${ulid}`}
-      image={image}
+      thumbnail={thumbnail}
       icon={<IconPlaylist size="48" />}
       count={t('playlist.count', { count })}
       title={title}

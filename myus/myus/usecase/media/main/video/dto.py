@@ -45,7 +45,7 @@ class VideoUpdateDTO:
 
 @dataclass(frozen=True, slots=True)
 class VideoDetailDTO(MediaDetailDTO):
-    image: str
+    thumbnail: str
     video: str
     convert: str
     is_ad_shown: bool

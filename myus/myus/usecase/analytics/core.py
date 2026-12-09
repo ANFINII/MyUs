@@ -22,7 +22,7 @@ from myus.utils.functions.map import analytics_compare_metrics
 from myus.utils.functions.transaction import atomic_result
 from .convert import convert_analytics_range, media_analytics_data, save_analytics_ids_data, save_watch_data, save_watch_history_data
 from .dto import AnalyticsSeriesDTO, AnalyticsSourceDTO, AnalyticsEarningDTO, AnalyticsWorkDTO, AnalyticsSaleDTO, AnalyticsPostDTO, AnalyticsViewerLayerDTO, AnalyticsCompareWorkDTO, AnalyticsDTO, AnalyticsMediaDTO
-from ..media.collection.series.convert import MediaDataType, media_image
+from ..media.collection.series.convert import MediaDataType
 from ..media.common import get_media_repository
 from ..payment.seller.convert import get_payment_seller_data
 from ..user.core import get_user_data
@@ -196,7 +196,7 @@ def get_media_analytics(user_id: int, media_type: MediaType, ulid: str, period: 
         media_type=media_type,
         ulid=media.ulid,
         title=media.title,
-        image=create_url(media_image(media)),
+        thumbnail=create_url(media.thumbnail),
         view_count=media.view_count,
         like_count=media.like_count,
         published_at=media.published_at,
@@ -290,7 +290,7 @@ def get_analytics_compare(user_id: int, metric: AnalyticsCompareMetric) -> Resul
         for daily in dailys_ret.ok_value:
             counts[(daily.counted_on - published_on).days] += -daily.count if daily.metric == AnalyticsMetric.UNLIKE else daily.count
 
-        works.append(AnalyticsCompareWorkDTO(media_type=media_type, ulid=media.ulid, title=media.title, image=create_url(media_image(media)), published_at=obj.published_at, counts=counts))
+        works.append(AnalyticsCompareWorkDTO(media_type=media_type, ulid=media.ulid, title=media.title, thumbnail=create_url(media.thumbnail), published_at=obj.published_at, counts=counts))
 
     return Result.ok(works)
 
@@ -351,7 +351,7 @@ def get_analytics_works_data(owner_id: int, media_types: list[MediaType], counte
             media_type=media_type,
             ulid=media.ulid,
             title=media.title,
-            image=create_url(media_image(media)),
+            thumbnail=create_url(media.thumbnail),
             period_view_count=total.count,
             view_count=media.view_count,
         ))
@@ -453,7 +453,7 @@ def get_analytics_sales_data(seller_id: int, media_types: list[MediaType], count
         if media is None:
             continue
 
-        sales.append(AnalyticsSaleDTO(media_type=obj[0], ulid=media.ulid, title=media.title, image=create_url(media_image(media)), sale_count=sale_count, amount=amount))
+        sales.append(AnalyticsSaleDTO(media_type=obj[0], ulid=media.ulid, title=media.title, thumbnail=create_url(media.thumbnail), sale_count=sale_count, amount=amount))
 
     return Result.ok(sales)
 

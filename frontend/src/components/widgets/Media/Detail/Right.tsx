@@ -42,7 +42,7 @@ export default function MediaDetailRight(props: Props): React.JSX.Element {
           <MediaSide
             key={media.ulid}
             href={`/media/${mediaPath}/${media.ulid}`}
-            src={isAudioMedia(media) ? media.image || media.channel.avatar : media.image}
+            src={isAudioMedia(media) ? media.thumbnail || media.channel.avatar : media.thumbnail}
             media={media}
             isSquare={isAudioMedia(media)}
           />

@@ -40,12 +40,12 @@ from ....user.core import get_user_data
 
 
 @Result.shield_exception()
-def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, image: UploadedFile | None = None) -> Result[MediaCreateDTO, WriteError]:
+def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, thumbnail: UploadedFile | None = None) -> Result[MediaCreateDTO, WriteError]:
     published_at_ret = validate_published_at(input.published_at, timezone.localtime())
     if published_at_ret.is_err:
         return Result.err(published_at_ret.err_value)
 
-    upload_ret = validate_uploads([(audio, MediaUpload.AUDIO), (image, ImageUpload.AUDIO)])
+    upload_ret = validate_uploads([(audio, MediaUpload.AUDIO), (thumbnail, ImageUpload.AUDIO)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
 
@@ -79,7 +79,7 @@ def create_audio(user_id: int, input: AudioCreateDTO, audio: UploadedFile, image
         title=input.title,
         content=input.content,
         lyric=input.lyric,
-        image=save_upload(image, ImageUpload.AUDIO, channel.ulid) if image is not None else "",
+        thumbnail=save_upload(thumbnail, ImageUpload.AUDIO, channel.ulid) if thumbnail is not None else "",
         audio=audio_path,
         gain=0.0,
         encode_status=EncodeStatus.ENCODING,
@@ -140,7 +140,7 @@ def get_audios(id: int = 0, owner_id: int = 0, channel_id: int = 0, user_id: int
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    data = [replace(o, image=create_url(o.image), audio=create_url(o.audio)) for o in objs]
+    data = [replace(o, thumbnail=create_url(o.thumbnail), audio=create_url(o.audio)) for o in objs]
     return Result.ok((data, total))
 
 
@@ -213,7 +213,7 @@ def get_audio_detail(user_id: int | None, ulid: str, is_published: bool = True) 
         title=obj.title,
         content=obj.content,
         lyric=obj.lyric if is_shown else "",
-        image=create_url(obj.image),
+        thumbnail=create_url(obj.thumbnail),
         audio=create_url(obj.audio) if is_shown else "",
         gain=obj.gain,
         view_count=obj.view_count,
@@ -302,7 +302,7 @@ def get_audios_me(user_id: int, search: str, channel_ulid: str = "", limit: int 
 
     objs = objs_ret.ok_value
 
-    data = [replace(o, image=create_url(o.image), audio=create_url(o.audio)) for o in objs]
+    data = [replace(o, thumbnail=create_url(o.thumbnail), audio=create_url(o.audio)) for o in objs]
     return Result.ok((data, total))
 
 
@@ -329,12 +329,12 @@ def get_audio_me(user_id: int, ulid: str) -> Result[tuple[AudioData, ProductData
         return Result.err(product_ret.err_value)
 
     product = product_ret.ok_value
-    return Result.ok((replace(obj, image=create_url(obj.image), audio=create_url(obj.audio)), product))
+    return Result.ok((replace(obj, thumbnail=create_url(obj.thumbnail), audio=create_url(obj.audio)), product))
 
 
 @Result.shield_exception()
-def update_audio(user_id: int, ulid: str, input: AudioUpdateDTO, image: UploadedFile | None = None, audio: UploadedFile | None = None) -> Result[None, WriteError]:
-    upload_ret = validate_uploads([(image, ImageUpload.AUDIO), (audio, MediaUpload.AUDIO)])
+def update_audio(user_id: int, ulid: str, input: AudioUpdateDTO, thumbnail: UploadedFile | None = None, audio: UploadedFile | None = None) -> Result[None, WriteError]:
+    upload_ret = validate_uploads([(thumbnail, ImageUpload.AUDIO), (audio, MediaUpload.AUDIO)])
     if upload_ret.is_err:
         return Result.err(upload_ret.err_value)
 
@@ -371,8 +371,8 @@ def update_audio(user_id: int, ulid: str, input: AudioUpdateDTO, image: Uploaded
     published_at = published_at_ret.ok_value
 
     update_data = replace(obj, title=input.title, content=input.content, lyric=input.lyric, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at)
-    if image is not None:
-        update_data = replace(update_data, image=save_upload(image, ImageUpload.AUDIO, obj.channel.ulid))
+    if thumbnail is not None:
+        update_data = replace(update_data, thumbnail=save_upload(thumbnail, ImageUpload.AUDIO, obj.channel.ulid))
     if audio is not None:
         update_data = replace(update_data, audio=save_upload(audio, MediaUpload.AUDIO, obj.channel.ulid), gain=0.0, encode_status=EncodeStatus.ENCODING)
     category_data_ret = get_category_data(input.category_ulid)
@@ -423,7 +423,7 @@ def delete_audios(user_id: int, ulids: list[str]) -> Result[None, InputError]:
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
 
-    delete_stored_files([path for obj in objs for path in (obj.image, obj.audio)], public_storage())
+    delete_stored_files([path for obj in objs for path in (obj.thumbnail, obj.audio)], public_storage())
     delete_stored_files([obj.hires.file for obj in objs if obj.hires is not None], private_storage())
 
     return Result.ok(None)

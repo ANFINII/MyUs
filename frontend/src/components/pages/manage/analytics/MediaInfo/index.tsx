@@ -24,7 +24,7 @@ export default function AnalyticsMediaInfo(props: Props): React.JSX.Element {
   return (
     <section className={section.section}>
       <div className={style.media}>
-        {data.image && <ExImage src={data.image} width="160" height="90" className={style.media_image} />}
+        {data.thumbnail && <ExImage src={data.thumbnail} width="160" height="90" className={style.media_image} />}
         <div className={style.media_info}>
           <span className={style.media_meta}>
             {data.mediaType}・{t('manage.table.publishedAt')} {formatDatetime(data.publishedAt)}

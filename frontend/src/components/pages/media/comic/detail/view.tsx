@@ -15,7 +15,7 @@ interface Props {
 export default function ComicDetail(props: Props): React.JSX.Element {
   const { data } = props
   const { detail, list, series } = data
-  const { image, pageCount, pages, isPurchased, isPublished, product, ...other } = detail
+  const { thumbnail, pageCount, pages, isPurchased, isPublished, product, ...other } = detail
 
   const { t } = useTranslation()
 
@@ -25,7 +25,7 @@ export default function ComicDetail(props: Props): React.JSX.Element {
   return (
     <Main metaTitle="Comic">
       <MediaDetail isPublished={isPublished}>
-        <ImageViewer pages={[image, ...pages]} isRtl />
+        <ImageViewer pages={[thumbnail, ...pages]} isRtl />
         {isMemberLocked && <PaywallMembership channelUlid={other.channel.ulid} />}
         {isLocked && product && <Paywall title={t('media.comic.paywallTitle')} notice={t('media.comic.paywallNotice')} product={product} />}
         <MediaDetailCommon media={{ mediaPath: MediaPath.Comic, ...other }} list={list} series={series} />

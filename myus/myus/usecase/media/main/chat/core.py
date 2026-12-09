@@ -1,5 +1,6 @@
 from dataclasses import replace
 from datetime import datetime
+from ninja import UploadedFile
 from django.utils import timezone
 from myus.domain.media.chat.data import ChatData
 from myus.domain.media.chat.interface import ChatInterface
@@ -14,6 +15,10 @@ from myus.utils.common.result import FatalError, FindError, ForbiddenError, NotF
 from myus.utils.enum.media import MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
 from myus.utils.enum.payment import PriceType, ProductItemType, ProductType, ProductStatus, SaleStatus
+from myus.utils.enum.upload import ImageUpload
+from myus.utils.functions.common import create_url
+from myus.utils.functions.file import delete_stored_files, public_storage
+from myus.utils.functions.media import save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from .convert import create_chat_data, save_chat_data, delete_chat_data
 from .dto import ChatCreateDTO, ChatDetailDTO, ChatUpdateDTO
@@ -32,10 +37,14 @@ from ....product.convert import get_active_purchase_data, get_product_data, get_
 
 
 @Result.shield_exception()
-def create_chat(user_id: int, input: ChatCreateDTO) -> Result[MediaCreateDTO, WriteError]:
+def create_chat(user_id: int, input: ChatCreateDTO, thumbnail: UploadedFile | None = None) -> Result[MediaCreateDTO, WriteError]:
     published_at_ret = validate_published_at(input.published_at, timezone.localtime())
     if published_at_ret.is_err:
         return Result.err(published_at_ret.err_value)
+
+    upload_ret = validate_uploads([(thumbnail, ImageUpload.CHAT)])
+    if upload_ret.is_err:
+        return Result.err(upload_ret.err_value)
 
     channel_ret = get_channel_data(input.channel_ulid)
     if channel_ret.is_err:
@@ -68,6 +77,7 @@ def create_chat(user_id: int, input: ChatCreateDTO) -> Result[MediaCreateDTO, Wr
         ulid="",
         title=input.title,
         content=input.content,
+        thumbnail=save_upload(thumbnail, ImageUpload.CHAT, channel.ulid) if thumbnail is not None else "",
         ends_on=input.ends_on,
         sale_ends_on=None,
         view_count=0,
@@ -130,7 +140,8 @@ def get_chats(id: int = 0, owner_id: int = 0, channel_id: int = 0, user_id: int 
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    return Result.ok((objs, total))
+    data = [replace(o, thumbnail=create_url(o.thumbnail)) for o in objs]
+    return Result.ok((data, total))
 
 
 @Result.shield_exception()
@@ -204,6 +215,7 @@ def get_chat_detail(user_id: int | None, ulid: str, is_published: bool = True) -
         ulid=obj.ulid,
         title=obj.title,
         content=obj.content,
+        thumbnail=create_url(obj.thumbnail),
         thread_count=obj.thread_count,
         joined_count=obj.joined_count,
         ends_on=obj.ends_on,
@@ -271,7 +283,8 @@ def get_chats_me(user_id: int, search: str, channel_ulid: str = "", limit: int =
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
-    return Result.ok((objs, total))
+    data = [replace(o, thumbnail=create_url(o.thumbnail)) for o in objs]
+    return Result.ok((data, total))
 
 
 @Result.shield_exception()
@@ -297,11 +310,11 @@ def get_chat_me(user_id: int, ulid: str) -> Result[tuple[ChatData, ProductData |
         return Result.err(product_ret.err_value)
 
     product = product_ret.ok_value
-    return Result.ok((obj, product))
+    return Result.ok((replace(obj, thumbnail=create_url(obj.thumbnail)), product))
 
 
 @Result.shield_exception()
-def update_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[None, WriteError]:
+def update_chat(user_id: int, ulid: str, input: ChatUpdateDTO, thumbnail: UploadedFile | None = None) -> Result[None, WriteError]:
     repo = injector.get(ChatInterface)
     ids_ret = repo.get_ids(FilterOption(ulid=ulid), SortOption(), PageOption())
     if ids_ret.is_err:
@@ -401,6 +414,9 @@ def update_chat(user_id: int, ulid: str, input: ChatUpdateDTO) -> Result[None, W
         )
 
     update_data = replace(obj, title=input.title, content=input.content, ends_on=input.ends_on, sale_ends_on=sale_ends_on, is_limited=input.is_limited, is_published=input.is_published, published_at=published_at)
+    if thumbnail is not None:
+        update_data = replace(update_data, thumbnail=save_upload(thumbnail, ImageUpload.CHAT, obj.channel.ulid))
+
     category_data_ret = get_category_data(input.category_ulid)
     if category_data_ret.is_err:
         return Result.err(category_data_ret.err_value)
@@ -453,8 +469,15 @@ def delete_chats(user_id: int, ulids: list[str]) -> Result[None, InputError]:
         return Result.err(reply_ids_ret.err_value)
 
     reply_ids = reply_ids_ret.ok_value
+    objs_ret = repo.bulk_get(delete_ids)
+    if objs_ret.is_err:
+        return Result.err(objs_ret.err_value)
+
+    objs = objs_ret.ok_value
     delete_ret = atomic_result(lambda: delete_chat_data(delete_ids, reply_ids))
     if delete_ret.is_err:
         return Result.err(delete_ret.err_value)
+
+    delete_stored_files([obj.thumbnail for obj in objs], public_storage())
 
     return Result.ok(None)

@@ -10,7 +10,7 @@ class SeriesDTO:
     media_type: MediaType
     title: str
     count: int
-    image: str
+    thumbnail: str
     updated_at: datetime
 
 
@@ -18,7 +18,7 @@ class SeriesDTO:
 class SeriesItemDTO:
     ulid: str
     title: str
-    image: str
+    thumbnail: str
     view_count: int
     is_published: bool
     published_at: datetime

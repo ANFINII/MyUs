@@ -61,8 +61,8 @@ class AnalyticsAPI:
             previous_viewer_age=obj.previous_viewer_age,
             view_hours=obj.view_hours,
             sources=[AnalyticsSourceOut(source=s.source, count=s.count, counts=s.counts) for s in obj.sources],
-            works=[AnalyticsWorkOut(media_type=w.media_type, ulid=w.ulid, title=w.title, image=w.image, period_view_count=w.period_view_count, view_count=w.view_count) for w in obj.works],
-            sales=[AnalyticsSaleOut(media_type=s.media_type, ulid=s.ulid, title=s.title, image=s.image, sale_count=s.sale_count, amount=s.amount) for s in obj.sales],
+            works=[AnalyticsWorkOut(media_type=w.media_type, ulid=w.ulid, title=w.title, thumbnail=w.thumbnail, period_view_count=w.period_view_count, view_count=w.view_count) for w in obj.works],
+            sales=[AnalyticsSaleOut(media_type=s.media_type, ulid=s.ulid, title=s.title, thumbnail=s.thumbnail, sale_count=s.sale_count, amount=s.amount) for s in obj.sales],
             posts=[AnalyticsPostOut(media_type=p.media_type, ulid=p.ulid, title=p.title, published_at=p.published_at) for p in obj.posts],
             earning=AnalyticsEarningOut(currency=earning.currency, previous_counts=earning.previous_counts, counts=earning.counts) if earning is not None else None,
         )
@@ -94,7 +94,7 @@ class AnalyticsAPI:
                     assert_never(ret.err_value)
 
         works = ret.ok_value
-        return 200, AnalyticsCompareOut(works=[AnalyticsCompareWorkOut(media_type=w.media_type, ulid=w.ulid, title=w.title, image=w.image, published_at=w.published_at, counts=w.counts) for w in works])
+        return 200, AnalyticsCompareOut(works=[AnalyticsCompareWorkOut(media_type=w.media_type, ulid=w.ulid, title=w.title, thumbnail=w.thumbnail, published_at=w.published_at, counts=w.counts) for w in works])
 
     @staticmethod
     @router.get("/ai/history", response={200: list[AnalyticsAiHistoryOut], 400: ErrorOut, 500: ErrorOut})
@@ -193,7 +193,7 @@ class AnalyticsAPI:
             media_type=obj.media_type,
             ulid=obj.ulid,
             title=obj.title,
-            image=obj.image,
+            thumbnail=obj.thumbnail,
             view_count=obj.view_count,
             like_count=obj.like_count,
             published_at=obj.published_at,

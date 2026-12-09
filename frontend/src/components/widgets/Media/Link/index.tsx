@@ -51,11 +51,11 @@ export default function MediaLink(props: Props): React.JSX.Element {
 
   return (
     <Link href={`/media/${mediaPathMap[mediaType]}/${ulid}`} className={style.media_link}>
-      <span className={cx(style.thumb, !data.image && style.none, isCover && style.cover)}>
-        {data.image ? (
+      <span className={cx(style.thumb, !data.thumbnail && style.none, isCover && style.cover)}>
+        {data.thumbnail ? (
           <>
-            <ExImage src={data.image} className={style.bg} />
-            <ExImage src={data.image} className={style.image} />
+            <ExImage src={data.thumbnail} className={style.bg} />
+            <ExImage src={data.thumbnail} className={style.image} />
           </>
         ) : (
           mediaIcon(mediaType)

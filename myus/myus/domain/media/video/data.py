@@ -12,7 +12,7 @@ class VideoData:
     ulid: str
     title: str
     content: str
-    image: str
+    thumbnail: str
     video: str
     convert: str
     encode_status: EncodeStatus

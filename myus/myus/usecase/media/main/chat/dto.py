@@ -34,6 +34,7 @@ class ChatUpdateDTO:
 
 @dataclass(frozen=True, slots=True)
 class ChatDetailDTO(MediaDetailDTO):
+    thumbnail: str
     thread_count: int
     joined_count: int
     is_purchased: bool

@@ -32,6 +32,7 @@ class ChatUpdateIn(BaseModel):
 
 
 class ChatOut(MediaOut):
+    thumbnail: str
     thread_count: int
     joined_count: int
     ends_on: date | None
@@ -45,6 +46,7 @@ class ChatListOut(BaseModel):
 
 
 class ChatDetailOut(MediaDetailOut):
+    thumbnail: str
     thread_count: int
     joined_count: int
     is_purchased: bool

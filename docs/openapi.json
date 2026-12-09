@@ -5104,9 +5104,9 @@
                     "title": "Published At",
                     "type": "string"
                   },
-                  "image": {
+                  "thumbnail": {
                     "format": "binary",
-                    "title": "Image",
+                    "title": "Thumbnail",
                     "type": "string"
                   }
                 },
@@ -5120,7 +5120,7 @@
                   "is_limited",
                   "is_published",
                   "published_at",
-                  "image"
+                  "thumbnail"
                 ]
               }
             }
@@ -5582,7 +5582,7 @@
                     "title": "Published At",
                     "type": "string"
                   },
-                  "image": {
+                  "thumbnail": {
                     "anyOf": [
                       {
                         "format": "binary",
@@ -5592,7 +5592,7 @@
                         "type": "null"
                       }
                     ],
-                    "title": "Image"
+                    "title": "Thumbnail"
                   }
                 },
                 "required": [
@@ -5802,7 +5802,7 @@
                     "title": "Audio",
                     "type": "string"
                   },
-                  "image": {
+                  "thumbnail": {
                     "anyOf": [
                       {
                         "format": "binary",
@@ -5812,7 +5812,7 @@
                         "type": "null"
                       }
                     ],
-                    "title": "Image"
+                    "title": "Thumbnail"
                   }
                 },
                 "required": [
@@ -6282,7 +6282,7 @@
                     "title": "Published At",
                     "type": "string"
                   },
-                  "image": {
+                  "thumbnail": {
                     "anyOf": [
                       {
                         "format": "binary",
@@ -6292,7 +6292,7 @@
                         "type": "null"
                       }
                     ],
-                    "title": "Image"
+                    "title": "Thumbnail"
                   },
                   "audio": {
                     "anyOf": [
@@ -6610,9 +6610,9 @@
                     "title": "Published At",
                     "type": "string"
                   },
-                  "image": {
+                  "thumbnail": {
                     "format": "binary",
-                    "title": "Image",
+                    "title": "Thumbnail",
                     "type": "string"
                   }
                 },
@@ -6628,7 +6628,7 @@
                   "is_limited",
                   "is_published",
                   "published_at",
-                  "image"
+                  "thumbnail"
                 ]
               }
             }
@@ -7107,7 +7107,7 @@
                     "title": "Published At",
                     "type": "string"
                   },
-                  "image": {
+                  "thumbnail": {
                     "anyOf": [
                       {
                         "format": "binary",
@@ -7117,7 +7117,7 @@
                         "type": "null"
                       }
                     ],
-                    "title": "Image"
+                    "title": "Thumbnail"
                   }
                 },
                 "required": [
@@ -7217,9 +7217,9 @@
                     "title": "Published At",
                     "type": "string"
                   },
-                  "image": {
+                  "thumbnail": {
                     "format": "binary",
-                    "title": "Image",
+                    "title": "Thumbnail",
                     "type": "string"
                   },
                   "pages": {
@@ -7239,7 +7239,7 @@
                   "is_limited",
                   "is_published",
                   "published_at",
-                  "image",
+                  "thumbnail",
                   "pages"
                 ]
               }
@@ -7718,7 +7718,7 @@
                     "title": "Pages",
                     "type": "array"
                   },
-                  "image": {
+                  "thumbnail": {
                     "anyOf": [
                       {
                         "format": "binary",
@@ -7728,7 +7728,7 @@
                         "type": "null"
                       }
                     ],
-                    "title": "Image"
+                    "title": "Thumbnail"
                   },
                   "new_pages": {
                     "anyOf": [
@@ -8466,9 +8466,76 @@
         ],
         "requestBody": {
           "content": {
-            "application/json": {
+            "multipart/form-data": {
               "schema": {
-                "$ref": "#/components/schemas/ChatCreateIn"
+                "title": "MultiPartBodyParams",
+                "type": "object",
+                "properties": {
+                  "channel_ulid": {
+                    "title": "Channel Ulid",
+                    "type": "string"
+                  },
+                  "category_ulid": {
+                    "title": "Category Ulid",
+                    "type": "string"
+                  },
+                  "title": {
+                    "maxLength": 100,
+                    "title": "Title",
+                    "type": "string"
+                  },
+                  "content": {
+                    "title": "Content",
+                    "type": "string"
+                  },
+                  "ends_on": {
+                    "anyOf": [
+                      {
+                        "format": "date",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Ends On"
+                  },
+                  "is_limited": {
+                    "title": "Is Limited",
+                    "type": "boolean"
+                  },
+                  "is_published": {
+                    "title": "Is Published",
+                    "type": "boolean"
+                  },
+                  "published_at": {
+                    "format": "date-time",
+                    "title": "Published At",
+                    "type": "string"
+                  },
+                  "thumbnail": {
+                    "anyOf": [
+                      {
+                        "format": "binary",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Thumbnail"
+                  }
+                },
+                "required": [
+                  "channel_ulid",
+                  "category_ulid",
+                  "title",
+                  "content",
+                  "ends_on",
+                  "is_limited",
+                  "is_published",
+                  "published_at"
+                ]
               }
             }
           },
@@ -8890,9 +8957,99 @@
         ],
         "requestBody": {
           "content": {
-            "application/json": {
+            "multipart/form-data": {
               "schema": {
-                "$ref": "#/components/schemas/ChatUpdateIn"
+                "title": "MultiPartBodyParams",
+                "type": "object",
+                "properties": {
+                  "category_ulid": {
+                    "title": "Category Ulid",
+                    "type": "string"
+                  },
+                  "title": {
+                    "maxLength": 100,
+                    "title": "Title",
+                    "type": "string"
+                  },
+                  "content": {
+                    "title": "Content",
+                    "type": "string"
+                  },
+                  "price": {
+                    "title": "Price",
+                    "type": "integer"
+                  },
+                  "sale_status": {
+                    "enum": [
+                      "Free",
+                      "OnSale",
+                      "Stopped"
+                    ],
+                    "title": "SaleStatus",
+                    "type": "string"
+                  },
+                  "ends_on": {
+                    "anyOf": [
+                      {
+                        "format": "date",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Ends On"
+                  },
+                  "sale_ends_on": {
+                    "anyOf": [
+                      {
+                        "format": "date",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Sale Ends On"
+                  },
+                  "is_limited": {
+                    "title": "Is Limited",
+                    "type": "boolean"
+                  },
+                  "is_published": {
+                    "title": "Is Published",
+                    "type": "boolean"
+                  },
+                  "published_at": {
+                    "format": "date-time",
+                    "title": "Published At",
+                    "type": "string"
+                  },
+                  "thumbnail": {
+                    "anyOf": [
+                      {
+                        "format": "binary",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Thumbnail"
+                  }
+                },
+                "required": [
+                  "category_ulid",
+                  "title",
+                  "content",
+                  "price",
+                  "sale_status",
+                  "ends_on",
+                  "sale_ends_on",
+                  "is_limited",
+                  "is_published",
+                  "published_at"
+                ]
               }
             }
           },
@@ -12991,8 +13148,8 @@
             "title": "Lyric",
             "type": "string"
           },
-          "image": {
-            "title": "Image",
+          "thumbnail": {
+            "title": "Thumbnail",
             "type": "string"
           },
           "audio": {
@@ -13041,7 +13198,7 @@
           "channel",
           "category",
           "lyric",
-          "image",
+          "thumbnail",
           "audio",
           "gain",
           "encode_status",
@@ -13110,8 +13267,8 @@
             "title": "Paid Text",
             "type": "string"
           },
-          "image": {
-            "title": "Image",
+          "thumbnail": {
+            "title": "Thumbnail",
             "type": "string"
           },
           "is_promotion": {
@@ -13144,7 +13301,7 @@
           "category",
           "richtext",
           "paid_text",
-          "image",
+          "thumbnail",
           "is_promotion",
           "product"
         ],
@@ -13225,6 +13382,10 @@
           "category": {
             "$ref": "#/components/schemas/CategoryOut"
           },
+          "thumbnail": {
+            "title": "Thumbnail",
+            "type": "string"
+          },
           "thread_count": {
             "title": "Thread Count",
             "type": "integer"
@@ -13281,6 +13442,7 @@
           "updated_at",
           "channel",
           "category",
+          "thumbnail",
           "thread_count",
           "joined_count",
           "ends_on",
@@ -13341,8 +13503,8 @@
           "category": {
             "$ref": "#/components/schemas/CategoryOut"
           },
-          "image": {
-            "title": "Image",
+          "thumbnail": {
+            "title": "Thumbnail",
             "type": "string"
           },
           "free_pages": {
@@ -13380,7 +13542,7 @@
           "updated_at",
           "channel",
           "category",
-          "image",
+          "thumbnail",
           "free_pages",
           "pages",
           "product"
@@ -13519,8 +13681,8 @@
           "category": {
             "$ref": "#/components/schemas/CategoryOut"
           },
-          "image": {
-            "title": "Image",
+          "thumbnail": {
+            "title": "Thumbnail",
             "type": "string"
           },
           "is_commercial": {
@@ -13558,7 +13720,7 @@
           "updated_at",
           "channel",
           "category",
-          "image",
+          "thumbnail",
           "is_commercial",
           "images",
           "product"
@@ -13702,8 +13864,8 @@
           "category": {
             "$ref": "#/components/schemas/CategoryOut"
           },
-          "image": {
-            "title": "Image",
+          "thumbnail": {
+            "title": "Thumbnail",
             "type": "string"
           },
           "video": {
@@ -13735,7 +13897,7 @@
           "updated_at",
           "channel",
           "category",
-          "image",
+          "thumbnail",
           "video",
           "convert",
           "encode_status",
@@ -14928,8 +15090,8 @@
             "title": "Title",
             "type": "string"
           },
-          "image": {
-            "title": "Image",
+          "thumbnail": {
+            "title": "Thumbnail",
             "type": "string"
           },
           "sale_count": {
@@ -14945,7 +15107,7 @@
           "media_type",
           "ulid",
           "title",
-          "image",
+          "thumbnail",
           "sale_count",
           "amount"
         ],
@@ -15058,8 +15220,8 @@
             "title": "Title",
             "type": "string"
           },
-          "image": {
-            "title": "Image",
+          "thumbnail": {
+            "title": "Thumbnail",
             "type": "string"
           },
           "period_view_count": {
@@ -15075,7 +15237,7 @@
           "media_type",
           "ulid",
           "title",
-          "image",
+          "thumbnail",
           "period_view_count",
           "view_count"
         ],
@@ -15132,8 +15294,8 @@
             "title": "Title",
             "type": "string"
           },
-          "image": {
-            "title": "Image",
+          "thumbnail": {
+            "title": "Thumbnail",
             "type": "string"
           },
           "published_at": {
@@ -15153,7 +15315,7 @@
           "media_type",
           "ulid",
           "title",
-          "image",
+          "thumbnail",
           "published_at",
           "counts"
         ],
@@ -15282,8 +15444,8 @@
             "title": "Title",
             "type": "string"
           },
-          "image": {
-            "title": "Image",
+          "thumbnail": {
+            "title": "Thumbnail",
             "type": "string"
           },
           "view_count": {
@@ -15342,7 +15504,7 @@
           "media_type",
           "ulid",
           "title",
-          "image",
+          "thumbnail",
           "view_count",
           "like_count",
           "published_at",
@@ -16012,8 +16174,8 @@
             "title": "Title",
             "type": "string"
           },
-          "image": {
-            "title": "Image",
+          "thumbnail": {
+            "title": "Thumbnail",
             "type": "string"
           },
           "channel_name": {
@@ -16025,7 +16187,7 @@
           "media_type",
           "ulid",
           "title",
-          "image",
+          "thumbnail",
           "channel_name"
         ],
         "title": "MediaLinkOut",
@@ -16375,8 +16537,8 @@
             "title": "Hashtags",
             "type": "array"
           },
-          "image": {
-            "title": "Image",
+          "thumbnail": {
+            "title": "Thumbnail",
             "type": "string"
           },
           "video": {
@@ -16413,7 +16575,7 @@
           "channel",
           "mediaUser",
           "hashtags",
-          "image",
+          "thumbnail",
           "video",
           "convert",
           "is_ad_shown",
@@ -16717,8 +16879,8 @@
             "title": "Lyric",
             "type": "string"
           },
-          "image": {
-            "title": "Image",
+          "thumbnail": {
+            "title": "Thumbnail",
             "type": "string"
           },
           "audio": {
@@ -16776,7 +16938,7 @@
           "mediaUser",
           "hashtags",
           "lyric",
-          "image",
+          "thumbnail",
           "audio",
           "gain",
           "is_purchased",
@@ -17073,8 +17235,8 @@
             "title": "Paid Text",
             "type": "string"
           },
-          "image": {
-            "title": "Image",
+          "thumbnail": {
+            "title": "Thumbnail",
             "type": "string"
           },
           "is_promotion": {
@@ -17119,7 +17281,7 @@
           "hashtags",
           "richtext",
           "paid_text",
-          "image",
+          "thumbnail",
           "is_promotion",
           "is_purchased",
           "comments",
@@ -17366,8 +17528,8 @@
             "title": "Hashtags",
             "type": "array"
           },
-          "image": {
-            "title": "Image",
+          "thumbnail": {
+            "title": "Thumbnail",
             "type": "string"
           },
           "page_count": {
@@ -17417,7 +17579,7 @@
           "channel",
           "mediaUser",
           "hashtags",
-          "image",
+          "thumbnail",
           "page_count",
           "is_purchased",
           "pages",
@@ -17689,8 +17851,8 @@
             "title": "Hashtags",
             "type": "array"
           },
-          "image": {
-            "title": "Image",
+          "thumbnail": {
+            "title": "Thumbnail",
             "type": "string"
           },
           "is_commercial": {
@@ -17740,7 +17902,7 @@
           "channel",
           "mediaUser",
           "hashtags",
-          "image",
+          "thumbnail",
           "is_commercial",
           "is_purchased",
           "images",
@@ -17989,6 +18151,10 @@
             "title": "Hashtags",
             "type": "array"
           },
+          "thumbnail": {
+            "title": "Thumbnail",
+            "type": "string"
+          },
           "thread_count": {
             "title": "Thread Count",
             "type": "integer"
@@ -18069,6 +18235,7 @@
           "channel",
           "mediaUser",
           "hashtags",
+          "thumbnail",
           "thread_count",
           "joined_count",
           "is_purchased",
@@ -18600,8 +18767,8 @@
             "title": "Count",
             "type": "integer"
           },
-          "image": {
-            "title": "Image",
+          "thumbnail": {
+            "title": "Thumbnail",
             "type": "string"
           },
           "updated_at": {
@@ -18615,7 +18782,7 @@
           "media_type",
           "title",
           "count",
-          "image",
+          "thumbnail",
           "updated_at"
         ],
         "title": "SeriesOut",
@@ -18673,8 +18840,8 @@
             "title": "Title",
             "type": "string"
           },
-          "image": {
-            "title": "Image",
+          "thumbnail": {
+            "title": "Thumbnail",
             "type": "string"
           },
           "view_count": {
@@ -18694,7 +18861,7 @@
         "required": [
           "ulid",
           "title",
-          "image",
+          "thumbnail",
           "view_count",
           "is_published",
           "published_at"
@@ -18790,8 +18957,8 @@
             "title": "Description",
             "type": "string"
           },
-          "image": {
-            "title": "Image",
+          "thumbnail": {
+            "title": "Thumbnail",
             "type": "string"
           },
           "count": {
@@ -18819,7 +18986,7 @@
           "ulid",
           "title",
           "description",
-          "image",
+          "thumbnail",
           "count",
           "is_published",
           "updated_at",
@@ -18846,8 +19013,8 @@
             "title": "Description",
             "type": "string"
           },
-          "image": {
-            "title": "Image",
+          "thumbnail": {
+            "title": "Thumbnail",
             "type": "string"
           },
           "is_published": {
@@ -18879,7 +19046,7 @@
           "thumbnail_ulid",
           "title",
           "description",
-          "image",
+          "thumbnail",
           "is_published",
           "is_owner",
           "updated_at",
@@ -19037,8 +19204,8 @@
             "title": "Title",
             "type": "string"
           },
-          "image": {
-            "title": "Image",
+          "thumbnail": {
+            "title": "Thumbnail",
             "type": "string"
           },
           "channel_name": {
@@ -19056,7 +19223,7 @@
           "media_type",
           "ulid",
           "title",
-          "image",
+          "thumbnail",
           "channel_name",
           "watched_at"
         ],

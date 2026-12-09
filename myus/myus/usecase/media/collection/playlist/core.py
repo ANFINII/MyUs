@@ -6,7 +6,7 @@ from myus.domain.playlist.interface import FilterOption, PlaylistInterface
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FatalError, FindError, NotFoundError, Result
-from .convert import audio_image, audio_urls, check_playlist_limit_data, get_audio_data, get_audio_ids_data, get_hidden_audio_ids_data, get_own_playlist_data, get_playlist_data, get_playlists_data, is_visible_audio, keep_hidden_audio_ids, playlist_image
+from .convert import audio_thumbnail, audio_urls, check_playlist_limit_data, get_audio_data, get_audio_ids_data, get_hidden_audio_ids_data, get_own_playlist_data, get_playlist_data, get_playlists_data, is_visible_audio, keep_hidden_audio_ids, playlist_thumbnail
 from .dto import PlaylistCreateDTO, PlaylistDetailDTO, PlaylistDTO, PlaylistUpdateDTO
 from ....user.convert import get_author_data
 from ....user.core import get_user_data
@@ -37,7 +37,7 @@ def create_playlist(user_id: int, input: PlaylistCreateDTO) -> Result[str, Acces
         audio_ids = [audio.id]
 
     repo = injector.get(PlaylistInterface)
-    new_data = PlaylistData(id=0, ulid="", author_id=user_id, title=input.title, description="", image="", is_published=input.is_published, created_at=datetime.min, updated_at=datetime.min, audio_ids=audio_ids)
+    new_data = PlaylistData(id=0, ulid="", author_id=user_id, title=input.title, description="", thumbnail="", is_published=input.is_published, created_at=datetime.min, updated_at=datetime.min, audio_ids=audio_ids)
     save_ret = repo.bulk_save([new_data])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
@@ -77,13 +77,13 @@ def get_playlist(user_id: int | None, ulid: str) -> Result[PlaylistDetailDTO, Fi
 
     all_audios = audios_ret.ok_value
     audios = [m for m in all_audios if is_visible_audio(m, user_id)]
-    thumbnail_ulids = [m.ulid for m in audios if obj.image and audio_image(m) == obj.image]
+    thumbnail_ulids = [m.ulid for m in audios if obj.thumbnail and audio_thumbnail(m) == obj.thumbnail]
     return Result.ok(PlaylistDetailDTO(
         ulid=obj.ulid,
         thumbnail_ulid=thumbnail_ulids[0] if len(thumbnail_ulids) > 0 else "",
         title=obj.title,
         description=obj.description,
-        image=playlist_image(audios, obj.image),
+        thumbnail=playlist_thumbnail(audios, obj.thumbnail),
         is_published=obj.is_published,
         is_owner=is_owner,
         updated_at=obj.updated_at,
@@ -107,17 +107,17 @@ def update_playlist(user_id: int, ulid: str, input: PlaylistUpdateDTO) -> Result
     if hidden_ids_ret.is_err:
         return Result.err(hidden_ids_ret.err_value)
 
-    thumbnail_ret = get_audio_data(input.thumbnail_ulid, user_id) if input.thumbnail_ulid else Result.ok(None)
-    if thumbnail_ret.is_err:
-        return Result.err(thumbnail_ret.err_value)
+    thumbnail_audio_ret = get_audio_data(input.thumbnail_ulid, user_id) if input.thumbnail_ulid else Result.ok(None)
+    if thumbnail_audio_ret.is_err:
+        return Result.err(thumbnail_audio_ret.err_value)
 
     audio_ids = audio_ids_ret.ok_value
     hidden_ids = hidden_ids_ret.ok_value
-    thumbnail = thumbnail_ret.ok_value
+    thumbnail_audio = thumbnail_audio_ret.ok_value
     new_audio_ids = keep_hidden_audio_ids(obj.audio_ids, audio_ids, hidden_ids)
-    image = audio_image(thumbnail) if thumbnail is not None and thumbnail.id in audio_ids else ""
+    thumbnail = audio_thumbnail(thumbnail_audio) if thumbnail_audio is not None and thumbnail_audio.id in audio_ids else ""
     repo = injector.get(PlaylistInterface)
-    new_playlist = replace(obj, title=input.title, description=input.description, image=image, is_published=input.is_published, audio_ids=new_audio_ids)
+    new_playlist = replace(obj, title=input.title, description=input.description, thumbnail=thumbnail, is_published=input.is_published, audio_ids=new_audio_ids)
     save_ret = repo.bulk_save([new_playlist])
     if save_ret.is_err:
         return Result.err(save_ret.err_value)

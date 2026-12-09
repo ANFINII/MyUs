@@ -10,7 +10,7 @@ from ._convert import convert_data, marshal_data
 from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
-PLAYLIST_FIELDS = ["author_id", "title", "description", "image", "is_published", "updated_at"]
+PLAYLIST_FIELDS = ["author_id", "title", "description", "thumbnail", "is_published", "updated_at"]
 
 
 class PlaylistRepository(PlaylistInterface):

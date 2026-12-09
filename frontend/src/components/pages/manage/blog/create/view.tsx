@@ -61,7 +61,7 @@ export default function BlogCreate(props: Props): React.JSX.Element {
   const handleSelect = (e: ChangeEvent<HTMLSelectElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setValues({ ...values, [e.target.name]: e.target.value })
   const handleText = (e: ChangeEvent<HTMLTextAreaElement>) => setValues({ ...values, [e.target.name]: e.target.value })
-  const handleFile = (file: File) => setValues({ ...values, image: file })
+  const handleFile = (file: File) => setValues({ ...values, thumbnail: file })
   const handlePromotion = () => setValues({ ...values, isPromotion: !values.isPromotion })
   const handleLimited = () => setValues({ ...values, isLimited: !values.isLimited })
   const handlePublish = () => setValues({ ...values, isPublished: !values.isPublished })
@@ -76,8 +76,8 @@ export default function BlogCreate(props: Props): React.JSX.Element {
   }
 
   const handleForm = async () => {
-    const { channelUlid, categoryUlid, title, content, richtext, image } = values
-    if (!validate({ channelUlid, categoryUlid, title, content, richtext, image })) return
+    const { channelUlid, categoryUlid, title, content, richtext, thumbnail } = values
+    if (!validate({ channelUlid, categoryUlid, title, content, richtext, thumbnail })) return
     const paidError = isSale ? paidTextError(values.paidText, values.price) : ''
     if (paidError !== '') {
       handleToast(paidError, true)

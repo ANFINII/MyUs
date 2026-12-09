@@ -28,7 +28,7 @@ export default function MiniPlayer(): React.JSX.Element {
 
   return (
     <div className={style.mini_player}>
-      <ExImage src={current.image || current.channel.avatar} width="40" height="40" className={style.thumbnail} />
+      <ExImage src={current.thumbnail || current.channel.avatar} width="40" height="40" className={style.thumbnail} />
       <div className={style.info}>
         <MiniPlayerTitle key={current.ulid} href={`/media/audio/${current.ulid}`} title={current.title} />
         <span className={style.channel}>{current.channel.name}</span>

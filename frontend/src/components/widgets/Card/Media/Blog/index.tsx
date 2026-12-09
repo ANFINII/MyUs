@@ -9,9 +9,9 @@ interface Props {
 
 export default function BlogCard(props: Props): React.JSX.Element {
   const { item } = props
-  const { ulid, image, isPromotion } = item
+  const { ulid, thumbnail, isPromotion } = item
 
   const { t } = useTranslation()
 
-  return <ImageCard mediaType={MediaType.Blog} href={`/media/blog/${ulid}`} image={image} media={item} badge={isPromotion ? t('media.blog.promotionBadge') : ''} />
+  return <ImageCard mediaType={MediaType.Blog} href={`/media/blog/${ulid}`} thumbnail={thumbnail} media={item} badge={isPromotion ? t('media.blog.promotionBadge') : ''} />
 }
