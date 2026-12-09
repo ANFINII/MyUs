@@ -1,0 +1,18 @@
+.stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: rgb(100, 100, 100);
+
+  &.view svg {
+    transform: translateY(0.75px);
+  }
+
+  &.like svg {
+    transform: translateY(1.25px);
+  }
+}

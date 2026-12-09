@@ -4,8 +4,10 @@ import { postAdvertiseView } from 'api/internal/advertise'
 import { AdvertiseOut } from 'api/schema/advertise'
 import cx from 'utils/functions/cx'
 import { isHttpsUrl } from 'utils/functions/validation'
+import AvatarLink from 'components/parts/Avatar/Link'
 import Button from 'components/parts/Button'
 import ButtonExpand from 'components/parts/Button/Expand'
+import CountStat from 'components/parts/Count/Stat'
 import ExImage from 'components/parts/ExImage'
 import style from './Large.module.scss'
 
@@ -22,7 +24,7 @@ interface Props {
 
 export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
   const { item, name, label, isOpen, isAutoPlay, onToggle } = props
-  const { ulid, title, url, image, video } = item
+  const { ulid, title, url, image, video, viewCount, author } = item
 
   const { t } = useTranslation()
 
@@ -36,12 +38,16 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
     window.open(href, '_blank', 'noopener,noreferrer')
   }
 
-  const text = (
-    <div className={style.text}>
-      <span title={title} className={style.title}>
-        {title}
-      </span>
+  const heading = (
+    <span title={title} className={style.title}>
+      {title}
+    </span>
+  )
+
+  const meta = (
+    <div className={style.meta}>
       {name !== '' && <span className={style.name}>{name}</span>}
+      <CountStat type="view" count={viewCount} />
     </div>
   )
 
@@ -64,13 +70,24 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
       )}
       {isOpen ? (
         <div className={style.footer}>
-          {text}
-          <Button color="blue" name={t('advertise.detail')} disabled={!href} className={style.detail} onClick={handleDetail} />
+          <div className={style.owner}>
+            {author && <AvatarLink src={author.avatar} ulid={author.ulid} title={author.nickname} className={style.avatar} />}
+            <div className={style.text}>
+              {heading}
+              <div className={style.bottom}>
+                {meta}
+                <Button color="blue" name={t('advertise.detail')} disabled={!href} className={style.detail} onClick={handleDetail} />
+              </div>
+            </div>
+          </div>
         </div>
       ) : (
         <a href={href} target="_blank" rel="noopener noreferrer" className={cx(style.footer, style.compact)} onClick={handleView}>
           <ExImage src={image} className={style.thumbnail} />
-          {text}
+          <div className={style.text}>
+            {heading}
+            {meta}
+          </div>
         </a>
       )}
     </article>

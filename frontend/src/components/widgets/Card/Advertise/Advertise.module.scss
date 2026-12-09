@@ -20,23 +20,33 @@
   .thumbnail {
     min-width: 192px;
     object-fit: cover;
-    border: 1px solid rgb(220, 220, 220);
-    border-radius: 6px;
+    border: 1px solid rgb(230, 235, 245);
+    border-radius: 12px;
   }
 
   .content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
     min-width: 0;
+    padding-bottom: 4px;
+
+    .meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: auto;
+    }
 
     .title {
       display: -webkit-box;
       -webkit-box-orient: vertical;
-      height: 40px;
       font-size: 14px;
       font-weight: 500;
       line-height: 20px;
       word-break: auto-phrase;
-      -webkit-line-clamp: 2;
-      line-clamp: 2;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
       color: rgb(20, 20, 20);
       overflow: hidden;
     }
@@ -47,17 +57,6 @@
       white-space: nowrap;
       color: rgb(50, 50, 50);
       overflow: hidden;
-    }
-
-    .font {
-      height: 16px;
-      font-size: 13px;
-      line-height: 1;
-      color: rgb(40, 70, 150);
-    }
-
-    .margin {
-      margin: 0 8px 3px 0;
     }
   }
 
