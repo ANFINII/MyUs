@@ -1,0 +1,30 @@
+.counts {
+  display: flex;
+  align-items: center;
+  color: rgb(100, 100, 100);
+
+  &.s {
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  &.l {
+    gap: 16px;
+    font-size: 16px;
+  }
+}
+
+.subscribe {
+  &.s {
+    display: flex;
+    align-self: flex-start;
+  }
+
+  &.l {
+    margin: 4px 4px 4px 0;
+  }
+}
+
+.description {
+  margin: 10px 0 0 56px;
+}

@@ -6,20 +6,11 @@ import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaPath } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { useDatetime } from 'components/hooks/useDatetime'
-import { useUser } from 'components/hooks/useUser'
 import ButtonClose from 'components/parts/Button/Close'
-import CountLike from 'components/parts/Count/Like'
-import CountView from 'components/parts/Count/View'
-import Divide from 'components/parts/Divide'
 import HStack from 'components/parts/Stack/Horizontal'
-import VStack from 'components/parts/Stack/Vertical'
 import Advertise from 'components/widgets/Advertise'
-import SubscribeButton from 'components/widgets/Button/Subscribe'
-import MediaDescription from 'components/widgets/Media/Description'
-import Hashtags from 'components/widgets/Media/Hashtags'
-import MediaRelation from 'components/widgets/Media/Relation'
+import MediaInfo from 'components/widgets/Media/Info'
 import MediaDetailSeries from 'components/widgets/Media/Series'
-import ProfileInfo from 'components/widgets/ProfileInfo'
 import style from './SectionContent.module.scss'
 
 interface Props {
@@ -42,7 +33,6 @@ export default function SectionContent(props: Props): React.JSX.Element {
   const { ulid, title, content, endsOn, expiresAt, viewCount, likeCount, publishedAt, channel, mediaUser, hashtags } = detail
 
   const { t } = useTranslation()
-  const { user } = useUser()
   const { formatDatetime, formatNumericDate } = useDatetime()
 
   return (
@@ -55,7 +45,26 @@ export default function SectionContent(props: Props): React.JSX.Element {
       </div>
       <div className={style.body}>
         <div className={style.left}>
-          <VStack gap="4">
+          <MediaInfo
+            mediaPath={MediaPath.Chat}
+            ulid={ulid}
+            size="s"
+            viewCount={viewCount}
+            likeCount={likeCount}
+            isLike={mediaUser.isLike}
+            hashtags={hashtags}
+            channel={channel}
+            subscriberCount={subscriberCount}
+            isSubscribe={mediaUser.isSubscribe}
+            isSubscribeDisabled={isSubscribeDisabled}
+            isOwner={isOwner}
+            content={content}
+            isContentExpand={isContentExpand}
+            onLike={onLike}
+            onSubscribe={onSubscribe}
+            onHashtags={onHashtags}
+            onContentExpand={onContentExpand}
+          >
             <HStack gap="4" className={style.dates}>
               <time>{formatDatetime(publishedAt)}</time>
               <span>・</span>
@@ -67,21 +76,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
                 </>
               )}
             </HStack>
-            <HStack gap="4" className={style.counts}>
-              <CountView size="14" viewCount={viewCount} />
-              <CountLike isLike={mediaUser.isLike} disable={!user.isActive} size="14" count={likeCount} onClick={onLike} />
-            </HStack>
-            <MediaRelation mediaPath={MediaPath.Chat} mediaUlid={ulid} isOwner={isOwner} />
-            <Hashtags hashtags={hashtags} mediaPath={MediaPath.Chat} mediaUlid={ulid} isOwner={isOwner} onUpdate={onHashtags} />
-          </VStack>
-          <Divide />
-          <HStack gap="4" justify="between">
-            <ProfileInfo avatar={channel.avatar} ulid={channel.owner.ulid} name={channel.name} countLabel={t('count.subscribers')} count={subscriberCount} />
-            <div className={style.subscribe}>
-              <SubscribeButton isSubscribe={mediaUser.isSubscribe} disabled={isSubscribeDisabled} count={subscriberCount} channel={channel} onSubscribe={onSubscribe} />
-            </div>
-          </HStack>
-          <MediaDescription content={content} isExpand={isContentExpand} className={style.content_detail} onExpand={onContentExpand} />
+          </MediaInfo>
         </div>
         <div className={style.right}>
           <Advertise userUlid={channel.owner.ulid} channelName={channel.name} isLarge />
