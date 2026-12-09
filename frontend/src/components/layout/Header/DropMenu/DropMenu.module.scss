@@ -103,7 +103,8 @@
 
   .close {
     visibility: hidden;
-    align-self: center;
+    align-self: flex-start;
+    margin: 4px 6px 0 0;
 
     &.close:hover {
       background: rgb(255, 215, 170);

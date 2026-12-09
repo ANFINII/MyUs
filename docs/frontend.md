@@ -347,7 +347,7 @@ const { t } = useTranslation()
 - `parts/Icon/` のアイコンは Bootstrap Icons の SVG をそのまま使い、`d` を公式と変えない。名前は https://icons.getbootstrap.jp/ で探す
 - 公式に同じ意味が無いものだけ独自にし、`scripts/check-icons.mjs` の `ORIGINAL` に部品の名前を足す: `Theater`・`Note`
 - 公式と違う形は `pnpm check` が落とす
-- 閉じるは × の `ButtonClose`、削除はゴミ箱の `ButtonTrash`。ホバーでアイコンが赤になる。`ICON_SIZE` は s 14・m 16・l 16。貼ったリンクや画像を外すだけの × は `ButtonClose` のまま
+- 閉じるは × の `ButtonClose`、削除はゴミ箱の `ButtonTrash`。ホバーでアイコンが赤になる。`ICON_SIZE` は s 12・m 14・l 16。貼ったリンクや画像を外すだけの × は `ButtonClose` のまま
 - 線の太さだけ、`d` を変えずに `stroke` を足して合わせている。これは特殊対応なので、勝手に直さず、そろえ直さない。変えるときは先に聞く
 - 線の太さを変えたいアイコンは、数を直接渡さず、引数 `weight` を持たせる。種類は `normal`（初期値）と、`bold` か `thin`。数は部品の中の `STROKE` に閉じ込める。見本は `Fullscreen`
   - `Cross`: 引数 `weight`。`normal` が初期値で、`bold` は太い。`ButtonClose` の `ICON_WEIGHT` が s・m `bold`、l・xl `normal`、`ICON_SIZE` が s 10・m 12・l 16・xl 24 で、組みで決める。線は s 0.94px、m 1.125px、l 1.25px、xl 1.875px。`viewBox` は公式のまま

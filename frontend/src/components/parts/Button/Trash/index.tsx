@@ -5,12 +5,12 @@ import style from './Trash.module.scss'
 
 type Size = 's' | 'm' | 'l'
 
-const ICON_SIZE: Record<Size, string> = { s: '14', m: '16', l: '16' }
+const ICON_SIZE: Record<Size, string> = { s: '12', m: '14', l: '16' }
 
 interface Props {
   title?: string
   size?: Size
-  background?: 'white' | 'gray' | 'row_blue'
+  background?: 'white' | 'gray' | 'blue'
   className?: string
   onClick: (e: MouseEvent<HTMLButtonElement>) => void
 }

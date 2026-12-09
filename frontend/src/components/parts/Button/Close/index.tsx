@@ -11,7 +11,7 @@ const ICON_WEIGHT: Record<Size, Weight> = { s: 'bold', m: 'bold', l: 'normal', x
 interface Props {
   title?: string
   size?: Size
-  background?: 'white' | 'gray' | 'row_gray' | 'row_blue' | 'dark' | 'dark_gray' | 'image'
+  background?: 'white' | 'gray' | 'row_gray' | 'blue' | 'dark' | 'dark_gray' | 'image'
   className?: string
   onClick: (e: MouseEvent<HTMLButtonElement>) => void
 }
