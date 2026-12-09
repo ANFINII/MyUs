@@ -24,6 +24,7 @@ export default function Advertise(props: Props): React.JSX.Element {
   const [isOpenChannel, setIsOpenChannel] = useState<boolean>(false)
   const advertises = useQuery({ queryKey: queryKeys.userAdvertises(userUlid), queryFn: () => toQuery(getPersonalAdvertises(userUlid)), enabled: userUlid !== '' })
   const globalAdvertises = useQuery(globalAdvertisesQuery(isVideoOnly))
+
   const items = advertises.data?.items ?? []
   const globalItems = globalAdvertises.data?.items ?? []
   const isAdvertise = globalAdvertises.data?.isAdvertise ?? true
@@ -37,10 +38,26 @@ export default function Advertise(props: Props): React.JSX.Element {
   return (
     <VStack gap="8" className={className}>
       {globalItems.map((item) => (
-        <AdvertiseLargeCard key={item.ulid} item={item} name={item.author?.nickname ?? ''} label={t('advertise.globalLabel')} isOpen={isOpen} isAutoPlay={isAutoPlay && isAdvertise} onToggle={handleGlobalOpen} />
+        <AdvertiseLargeCard
+          key={item.ulid}
+          item={item}
+          name={item.author?.nickname ?? ''}
+          label={t('advertise.globalLabel')}
+          isOpen={isOpen}
+          isAutoPlay={isAutoPlay && isAdvertise}
+          onToggle={handleGlobalOpen}
+        />
       ))}
       {items.map((item) => (
-        <AdvertiseLargeCard key={item.ulid} item={item} name={channelName} label={t('advertise.channelLabel')} isOpen={isOpenChannel} isAutoPlay={isAutoPlay} onToggle={handleChannelOpen} />
+        <AdvertiseLargeCard
+          key={item.ulid}
+          item={item}
+          name={channelName}
+          label={t('advertise.channelLabel')}
+          isOpen={isOpenChannel}
+          isAutoPlay={isAutoPlay}
+          onToggle={handleChannelOpen}
+        />
       ))}
     </VStack>
   )
