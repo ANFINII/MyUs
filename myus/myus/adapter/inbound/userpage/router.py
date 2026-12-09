@@ -152,8 +152,8 @@ class UserpageAPI:
         if advertises_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        advertises = advertises_ret.ok_value
-        return 200, AdvertiseListOut(total=len(advertises), is_advertise=True, items=convert_advertises(advertises, {}))
+        advertises, author_map = advertises_ret.ok_value
+        return 200, AdvertiseListOut(total=len(advertises), is_advertise=True, items=convert_advertises(advertises, author_map))
 
     @staticmethod
     @router.post("/userpage/{ulid}/view", response={200: None, 400: ErrorOut, 500: ErrorOut})
