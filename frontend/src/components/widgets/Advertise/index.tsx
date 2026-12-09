@@ -6,6 +6,7 @@ import { queryKeys } from 'lib/query/keys'
 import { globalAdvertisesQuery } from 'lib/query/options'
 import { getPersonalAdvertises } from 'api/internal/advertise'
 import Button from 'components/parts/Button'
+import IconChevron from 'components/parts/Icon/Chevron'
 import VStack from 'components/parts/Stack/Vertical'
 import AdvertiseLargeCard from 'components/widgets/Card/Advertise/Large'
 
@@ -32,10 +33,10 @@ export default function Advertise(props: Props): React.JSX.Element {
   const globalItems = globals.data?.items ?? []
   const isAdvertise = globals.data?.isAdvertise ?? true
   const isOpen = isGlobal ?? isAdvertise
-  const isFolded = !isMore && personalItems.length > FOLD_COUNT
-  const visibleItems = isFolded ? personalItems.slice(0, FOLD_COUNT) : personalItems
+  const isFoldable = personalItems.length > FOLD_COUNT
+  const visibleItems = isFoldable && !isMore ? personalItems.slice(0, FOLD_COUNT) : personalItems
 
-  const handleMore = () => setIsMore(true)
+  const handleMore = () => setIsMore(!isMore)
   const handleGlobal = () => setIsGlobal(!isOpen)
   const handlePersonal = (ulid: string) => setPersonalUlids(personalUlids.includes(ulid) ? personalUlids.filter((v) => v !== ulid) : [...personalUlids, ulid])
 
@@ -67,7 +68,7 @@ export default function Advertise(props: Props): React.JSX.Element {
           onToggle={() => handlePersonal(item.ulid)}
         />
       ))}
-      {isFolded && <Button name={t('advertise.more')} onClick={handleMore} />}
+      {isFoldable && <Button name={isMore ? t('advertise.less') : t('advertise.more')} icon={<IconChevron size="16" weight="bold" type={isMore ? 'up' : 'down'} />} onClick={handleMore} />}
     </VStack>
   )
 }
