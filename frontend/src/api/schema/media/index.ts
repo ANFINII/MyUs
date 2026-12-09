@@ -46,6 +46,13 @@ export interface VideoOut extends MediaOut {
   isAdShown: boolean
 }
 
+export type MediaMeOut = VideoOut | AudioOut | BlogOut | ComicOut | PictureOut | ChatOut
+
+export interface MediaMeListOut {
+  total: number
+  items: MediaMeOut[]
+}
+
 export interface VideoListOut {
   total: number
   items: VideoOut[]

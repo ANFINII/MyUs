@@ -1160,6 +1160,12 @@
       "title": "Trending",
       "count": "{{count}} quips"
     },
+    "media": {
+      "title": "Attach a work",
+      "empty": "No published works",
+      "attached": "Attached",
+      "count": "{{count}} / {{max}}"
+    },
     "image": {
       "label": "Images",
       "add": "Add images",

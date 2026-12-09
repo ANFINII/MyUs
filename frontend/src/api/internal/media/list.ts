@@ -1,7 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { SearchIn } from 'api/schema/common'
-import { HomeOut, VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut } from 'api/schema/media'
+import { HomeOut, MediaMeListOut, VideoListOut, AudioListOut, BlogListOut, ComicListOut, PictureListOut, ChatListOut } from 'api/schema/media'
 import {
   apiHome,
   apiVideosMe,
@@ -17,6 +17,8 @@ import {
   apiPictures,
   apiChats,
 } from 'api/uri'
+import { MediaType } from 'utils/constants/enum'
+import { assertUnexpected } from 'utils/functions/common'
 
 export const getHome = async (params: SearchIn): Promise<ApiOut<HomeOut>> => {
   return await apiOut(apiClient('json').get(apiHome, { params }))
@@ -44,6 +46,25 @@ export const getPicturesMe = async (params: SearchIn): Promise<ApiOut<PictureLis
 
 export const getChatsMe = async (params: SearchIn): Promise<ApiOut<ChatListOut>> => {
   return await apiOut(apiClient('json').get(apiChatsMe, { params }))
+}
+
+export const getMediasMe = async (mediaType: MediaType, params: SearchIn): Promise<ApiOut<MediaMeListOut>> => {
+  switch (mediaType) {
+    case MediaType.Video:
+      return await getVideosMe(params)
+    case MediaType.Audio:
+      return await getAudiosMe(params)
+    case MediaType.Blog:
+      return await getBlogsMe(params)
+    case MediaType.Comic:
+      return await getComicsMe(params)
+    case MediaType.Picture:
+      return await getPicturesMe(params)
+    case MediaType.Chat:
+      return await getChatsMe(params)
+    default:
+      return assertUnexpected(mediaType)
+  }
 }
 
 export const getVideos = async (params: SearchIn): Promise<ApiOut<VideoListOut>> => {
