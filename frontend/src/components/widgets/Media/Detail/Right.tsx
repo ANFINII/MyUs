@@ -2,9 +2,8 @@ import { VideoOut, AudioOut, BlogOut, ComicOut, PictureOut } from 'api/schema/me
 import { MediaSeriesOut } from 'api/schema/media/common'
 import { MediaPath } from 'utils/constants/enum'
 import VStack from 'components/parts/Stack/Vertical'
-import Advertise from 'components/widgets/Advertise'
+import MediaAside from 'components/widgets/Media/Aside'
 import style from './Common.module.scss'
-import MediaDetailSeries from '../Series'
 import MediaSide from '../Side'
 
 type MediaItem = VideoOut | AudioOut | BlogOut | ComicOut | PictureOut
@@ -28,13 +27,17 @@ export default function MediaDetailRight(props: Props): React.JSX.Element {
 
   return (
     <div className={style.media_detail_right}>
-      <Advertise
+      <MediaAside
+        mediaPath={mediaPath}
+        ulid={ulid}
         userUlid={userUlid}
+        channelUlid={channel.ulid}
+        series={series}
         isVideoOnly={mediaPath === MediaPath.Video}
         isAutoPlay={mediaPath !== MediaPath.Video}
-        className={style.advertise}
+        advertiseClassName={style.advertise}
+        seriesClassName={style.series}
       />
-      <MediaDetailSeries series={series} mediaPath={mediaPath} ulid={ulid} userUlid={userUlid} channelUlid={channel.ulid} className={style.series} />
       <VStack gap="4" className={style.list}>
         {list.map((media) => (
           <MediaSide
