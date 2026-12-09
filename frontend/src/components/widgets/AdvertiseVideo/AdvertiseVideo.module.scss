@@ -16,25 +16,6 @@
     left: 12px;
   }
 
-  .link {
-    position: absolute;
-    bottom: 16px;
-    left: 12px;
-    max-width: 50%;
-    padding: 6px 12px;
-    font-size: 14px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: rgb(255, 255, 255);
-    border-radius: 4px;
-    background: rgba(0, 0, 0, 0.6);
-    overflow: hidden;
-
-    &:hover {
-      text-decoration: underline;
-    }
-  }
-
   .mute {
     position: absolute;
     top: 12px;
