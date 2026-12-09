@@ -17,17 +17,13 @@ interface Props {
 export default function CheckBox(props: Props): React.JSX.Element {
   const { label, id, className, isIndeterminate = false, ...rest } = props
 
+  const handleIndeterminate = (el: HTMLInputElement | null) => {
+    if (el) el.indeterminate = isIndeterminate
+  }
+
   return (
     <div className={cx(style.checkbox, className)}>
-      <input
-        {...rest}
-        type="checkbox"
-        id={id || label}
-        className={style.input}
-        ref={(el) => {
-          if (el) el.indeterminate = isIndeterminate
-        }}
-      />
+      <input {...rest} type="checkbox" id={id || label} className={style.input} ref={handleIndeterminate} />
       {label && (
         <label htmlFor={id || label} className={style.label}>
           {label}
