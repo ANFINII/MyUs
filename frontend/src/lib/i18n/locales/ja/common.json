@@ -1170,6 +1170,8 @@
     "loginRequired": "ログインが必要です",
     "daysLeft": "あと{{count}}日",
     "lastDay": "今日まで",
+    "endsOn": "期限 {{date}}",
+    "expiresAt": "参加できる期限 {{datetime}}",
     "addReaction": "リアクションを付ける",
     "linkNotJoined": "参加者だけが見られるメッセージです",
     "poll": {
