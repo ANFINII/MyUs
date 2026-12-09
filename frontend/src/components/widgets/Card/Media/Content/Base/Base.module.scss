@@ -50,6 +50,10 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
+
+    svg {
+      transform: translateY(0.5px);
+    }
   }
 
   .time {
