@@ -53,8 +53,11 @@
     flex: 1;
     min-width: 280px;
 
+    .heading {
+      font-size: 18px;
+    }
+
     .dates {
-      flex-wrap: wrap;
       font-size: 14px;
       color: rgb(120, 120, 120);
     }
