@@ -17,7 +17,7 @@ export default function CountLike(props: Props): React.JSX.Element {
   return (
     <div className={style.count}>
       <button type="button" disabled={disable} className={cx(style.button, isLike && style.on)} onClick={onClick}>
-        <IconHeart size={size} type={isLike ? 'on' : 'off'} />
+        <IconHeart size={size} type={isLike ? 'on' : 'off'} weight="bold" />
       </button>
       <span className={cx(isLike && style.on_text)}>{formatCount(count)}</span>
     </div>

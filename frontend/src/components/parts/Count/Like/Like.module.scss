@@ -6,13 +6,18 @@
   .button {
     display: flex;
     padding: 0;
-    color: rgb(120, 120, 120);
+    color: rgb(100, 100, 100);
     border: 0;
     background: transparent;
     transition: color 0.1s;
 
     &:hover:enabled {
       color: rgb(255, 100, 100);
+    }
+
+    svg {
+      position: relative;
+      top: 1px;
     }
   }
 
