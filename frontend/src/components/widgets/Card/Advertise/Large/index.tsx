@@ -12,6 +12,7 @@ import AdvertiseLabel from 'components/widgets/Card/Advertise/Label'
 import AdvertiseMeta from 'components/widgets/Card/Advertise/Meta'
 import CardRow from 'components/widgets/Card/Row'
 import CardThumbnail from 'components/widgets/Card/Thumbnail'
+import CardTitle from 'components/widgets/Card/Title'
 import style from './Large.module.scss'
 
 const VideoPlayer = lazy(() => import('components/widgets/Video'))
@@ -41,12 +42,6 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
     window.open(href, '_blank', 'noopener,noreferrer')
   }
 
-  const heading = (
-    <span title={title} className={style.title}>
-      {title}
-    </span>
-  )
-
   const meta = <AdvertiseMeta name={name} viewCount={viewCount} className={style.meta} />
 
   return (
@@ -71,7 +66,7 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
           <div className={style.owner}>
             {author && <AvatarLink src={author.avatar} ulid={author.ulid} title={author.nickname} className={style.avatar} />}
             <div className={style.text}>
-              {heading}
+              <CardTitle title={title} />
               <div className={style.bottom}>
                 {meta}
                 <Button color="blue" name={t('advertise.detail')} disabled={!href} className={style.detail} onClick={handleDetail} />
@@ -83,7 +78,7 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
         <a href={href} target="_blank" rel="noopener noreferrer" className={style.compact} onClick={handleView}>
           <CardRow thumbnail={<CardThumbnail image={image} className={style.thumbnail} />}>
             <div className={style.text}>
-              {heading}
+              <CardTitle title={title} lines={3} />
               {meta}
             </div>
           </CardRow>

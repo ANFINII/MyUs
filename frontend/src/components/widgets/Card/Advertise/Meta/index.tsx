@@ -1,5 +1,6 @@
 import cx from 'utils/functions/cx'
 import CountStat from 'components/parts/Count/Stat'
+import CardName from 'components/widgets/Card/Name'
 import style from './Meta.module.scss'
 
 interface Props {
@@ -13,7 +14,7 @@ export default function AdvertiseMeta(props: Props): React.JSX.Element {
 
   return (
     <div className={cx(style.meta, className)}>
-      {name !== '' && <div className={style.name}>{name}</div>}
+      {name !== '' && <CardName>{name}</CardName>}
       <CountStat type="view" count={viewCount} />
     </div>
   )
