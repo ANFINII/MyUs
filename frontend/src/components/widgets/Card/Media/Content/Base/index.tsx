@@ -2,9 +2,9 @@ import { MediaOut } from 'api/schema/media/common'
 import cx from 'utils/functions/cx'
 import { useDatetime } from 'components/hooks/useDatetime'
 import CountStat from 'components/parts/Count/Stat'
-import IconAward from 'components/parts/Icon/Award'
 import CardName from 'components/widgets/Card/Name'
 import CardTitle from 'components/widgets/Card/Title'
+import LimitedMark from 'components/widgets/LimitedMark'
 import style from './Base.module.scss'
 
 interface Props {
@@ -23,7 +23,7 @@ export default function CardMediaContentBase(props: Props): React.JSX.Element {
     <div className={cx(style.content_base, isSide && style.side)}>
       <CardTitle title={title} lines={isSide ? 3 : 2} />
       <CardName className={style.channel}>
-        {isLimited && <IconAward size="12" className={style.limited} />}
+        {isLimited && <LimitedMark />}
         <span>{name}</span>
       </CardName>
       <div className={style.stats}>
