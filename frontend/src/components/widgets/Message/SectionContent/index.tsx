@@ -8,9 +8,8 @@ import cx from 'utils/functions/cx'
 import { useDatetime } from 'components/hooks/useDatetime'
 import ButtonClose from 'components/parts/Button/Close'
 import HStack from 'components/parts/Stack/Horizontal'
-import Advertise from 'components/widgets/Advertise'
+import MediaAside from 'components/widgets/Media/Aside'
 import MediaInfo from 'components/widgets/Media/Info'
-import MediaDetailSeries from 'components/widgets/Media/Series'
 import style from './SectionContent.module.scss'
 
 interface Props {
@@ -79,8 +78,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
           </MediaInfo>
         </div>
         <div className={style.right}>
-          <Advertise userUlid={channel.owner.ulid} channelName={channel.name} />
-          <MediaDetailSeries series={series} mediaPath={MediaPath.Chat} ulid={ulid} userUlid={channel.owner.ulid} channelUlid={channel.ulid} className={style.series} />
+          <MediaAside mediaPath={MediaPath.Chat} ulid={ulid} userUlid={channel.owner.ulid} channel={channel} series={series} seriesClassName={style.series} />
         </div>
       </div>
     </div>
