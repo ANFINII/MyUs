@@ -42,6 +42,7 @@ export default function Advertise(props: Props): React.JSX.Element {
           item={item}
           name={item.author?.nickname ?? ''}
           label={t('advertise.globalLabel')}
+          color="orange"
           isOpen={isOpen}
           isAutoPlay={isAutoPlay && isAdvertise}
           onToggle={handleGlobalOpen}
@@ -53,6 +54,7 @@ export default function Advertise(props: Props): React.JSX.Element {
           item={item}
           name={item.author?.nickname ?? ''}
           label={t('advertise.channelLabel')}
+          color="green"
           isOpen={openUlids.includes(item.ulid)}
           isAutoPlay={isAutoPlay}
           onToggle={() => handleChannelOpen(item.ulid)}
