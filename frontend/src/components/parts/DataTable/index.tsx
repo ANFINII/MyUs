@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import cx from 'utils/functions/cx'
+import CheckBox from 'components/parts/Input/CheckBox'
 import style from './DataTable.module.scss'
 
 export interface Column<T> {
@@ -94,14 +95,7 @@ export default function DataTable<T>(props: Props<T>): React.JSX.Element {
           <tr>
             {selectable && (
               <th className={cx(style.th, style.checkbox)}>
-                <input
-                  type="checkbox"
-                  checked={isAllSelected}
-                  ref={(el) => {
-                    if (el) el.indeterminate = isPartSelected
-                  }}
-                  onChange={handleSelectAll}
-                />
+                <CheckBox className={style.check} checked={isAllSelected} isIndeterminate={isPartSelected} onChange={handleSelectAll} />
               </th>
             )}
             {columns.map((column) => (
@@ -135,7 +129,7 @@ export default function DataTable<T>(props: Props<T>): React.JSX.Element {
               <tr key={key} className={cx(style.tr, selectedKeys?.has(key) && style.selected)}>
                 {selectable && (
                   <td className={cx(style.td, style.checkbox)}>
-                    <input type="checkbox" checked={selectedKeys?.has(key) ?? false} disabled={canSelect ? !canSelect(row) : false} onChange={() => handleSelectRow(key)} />
+                    <CheckBox className={style.check} checked={selectedKeys?.has(key) ?? false} disabled={canSelect ? !canSelect(row) : false} onChange={() => handleSelectRow(key)} />
                   </td>
                 )}
                 {columns.map((column) => (

@@ -14,10 +14,15 @@ const restrictedPaths = [
 
 const partsAllowed = ['Icon', 'Spinner', 'ExImage']
 
+const partsAllow = (name) => {
+  const parents = name.split('/').slice(0, -1).map((_, i, dirs) => `!components/parts/${dirs.slice(0, i + 1).join('/')}`)
+  return [...parents, `!components/parts/${name}`, `!components/parts/${name}/**`]
+}
+
 const partsImports = (allowed) => ['error', {
   paths: restrictedPaths,
   patterns: [{
-    group: ['components/parts/**', ...[...partsAllowed, ...allowed].flatMap((name) => [`!components/parts/${name}`, `!components/parts/${name}/**`])],
+    group: ['components/parts/**', ...[...partsAllowed, ...allowed].flatMap(partsAllow)],
     message: 'parts/ は他の parts/ を import しない。使ってよいのは Icon・Spinner・ExImage と、docs/frontend.md の例外だけ',
   }],
 }]
@@ -188,6 +193,10 @@ export default [
   {
     files: ['src/components/parts/Input/SelectBox/**'],
     rules: { 'no-restricted-imports': partsImports(['Select']) },
+  },
+  {
+    files: ['src/components/parts/DataTable/**'],
+    rules: { 'no-restricted-imports': partsImports(['Input/CheckBox']) },
   },
   {
     files: ['src/components/parts/Modal/**', 'src/components/parts/Toast/**'],
