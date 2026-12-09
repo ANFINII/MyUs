@@ -71,7 +71,7 @@ import { postMediaView } from 'api/internal/media/common'
 import { getUserMe, postUserpageView } from 'api/internal/user'
 import { MediaType } from 'utils/constants/enum'
 import { AD_PRICE_PARAMS } from 'utils/functions/advertise'
-import { analyticsCompareParams, analyticsParams, capitalize, homeParams, mediaParams, pageParams, quipTab, searchParams, selectChannelUlid, watchHistoryParams } from 'utils/functions/common'
+import { analyticsCompareParams, analyticsParams, capitalize, homeParams, mediaParams, pageParams, quipHashtag, quipTab, searchParams, selectChannelUlid, watchHistoryParams } from 'utils/functions/common'
 import { hasPlanFeature } from 'utils/functions/user'
 
 export interface PageLoad<TParams> {
@@ -187,7 +187,7 @@ export const watchLaterVideosLoader = ({ queryClient }: PageLoad<object>) => que
 export const watchHistoryLoader = ({ queryClient, search }: PageLoad<object>) => queryClient.query(watchHistoryQuery(watchHistoryParams(search)))
 export const quipsLoader = async ({ queryClient, search }: PageLoad<object>) => {
   const userRet = await getUserMe()
-  return queryClient.query(quipsQuery(quipTab(search, !userRet.isErr())))
+  return queryClient.query(quipsQuery(quipTab(search, !userRet.isErr()), quipHashtag(search)))
 }
 export const quipLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => queryClient.query(quipQuery(params.ulid))
 

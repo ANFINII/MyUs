@@ -38,6 +38,31 @@ export const quipTab = (query: ParsedUrlQuery, isActive: boolean): QuipTab => {
   return tab === QuipTab.New ? QuipTab.New : QuipTab.Trend
 }
 
+export const quipHashtag = (query: ParsedUrlQuery): string => (typeof query.hashtag === 'string' ? query.hashtag : '')
+
+const QUIP_HASHTAG_PATTERN = /#([^\s#]+)/g
+const QUIP_HASHTAG_ALLOWED = /^[ぁ-んァ-ヶー一-龯a-zA-Z]+$/
+const QUIP_HASHTAG_MAX = 30
+
+export interface QuipTextPart {
+  text: string
+  hashtag?: string
+}
+
+export const quipTextParts = (text: string): QuipTextPart[] => {
+  const parts: QuipTextPart[] = []
+  let last = 0
+  for (const m of text.matchAll(QUIP_HASHTAG_PATTERN)) {
+    const name = (m[1] ?? '').toLowerCase()
+    if (name.length > QUIP_HASHTAG_MAX || !QUIP_HASHTAG_ALLOWED.test(name)) continue
+    if (m.index > last) parts.push({ text: text.slice(last, m.index) })
+    parts.push({ text: m[0], hashtag: name })
+    last = m.index + m[0].length
+  }
+  if (last < text.length) parts.push({ text: text.slice(last) })
+  return parts
+}
+
 export const mediaParams = (query: ParsedUrlQuery): { search?: string; sort: MediaSort; limit: number; offset: number; page: number } => {
   const sort = MEDIA_SORTS.find((value) => value === query.sort) ?? MediaSort.Latest
   return { ...pageParams(query), sort }

@@ -420,3 +420,17 @@
 - [On YouTube's recommendation system - YouTube Official Blog](https://blog.youtube/inside-youtube/on-youtubes-recommendation-system/)
 - [Deep Neural Networks for YouTube Recommendations - Google Research](https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/)
 - [How to Train Your YouTube Recommender to Avoid Unwanted Videos - arXiv](https://arxiv.org/html/2307.14551v3)
+
+## X のハッシュタグ
+
+調べた日：2026-12-09。確かめ方：X の公式ヘルプの検索結果。
+
+- 本文の `#タグ` はリンクで、押すと、そのタグを含む投稿の検索結果に移る
+- 検索結果は、上のタブで切り替える。Top は関連度の順で、反応や共有の数などからアルゴリズムが選ぶ。Latest は新しい順
+- ミュートやブロックしたアカウントの投稿は、どちらのタブからも除かれる
+
+出典：
+
+- [How to use hashtags - X Help](https://help.x.com/en/using-x/how-to-use-hashtags)
+- [How to use X search - X Help](https://help.x.com/using-x/x-search)
+- [Top search results FAQs - X Help](https://help.x.com/en/using-x/top-search-results-faqs)
