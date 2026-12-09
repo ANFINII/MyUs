@@ -4,6 +4,7 @@ import { postAdvertiseView } from 'api/internal/advertise'
 import { AdvertiseOut } from 'api/schema/advertise'
 import cx from 'utils/functions/cx'
 import { isHttpsUrl } from 'utils/functions/validation'
+import AvatarLink from 'components/parts/Avatar/Link'
 import Button from 'components/parts/Button'
 import ButtonExpand from 'components/parts/Button/Expand'
 import CountStat from 'components/parts/Count/Stat'
@@ -23,7 +24,7 @@ interface Props {
 
 export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
   const { item, name, label, isOpen, isAutoPlay, onToggle } = props
-  const { ulid, title, url, image, video, viewCount } = item
+  const { ulid, title, url, image, video, viewCount, author } = item
 
   const { t } = useTranslation()
 
@@ -66,7 +67,10 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
       )}
       {isOpen ? (
         <div className={style.footer}>
-          {text}
+          <div className={style.owner}>
+            {author && <AvatarLink src={author.avatar} ulid={author.ulid} title={author.nickname} className={style.avatar} />}
+            {text}
+          </div>
           <Button color="blue" name={t('advertise.detail')} disabled={!href} className={style.detail} onClick={handleDetail} />
         </div>
       ) : (

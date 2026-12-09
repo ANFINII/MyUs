@@ -56,6 +56,18 @@
     }
   }
 
+  .owner {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .avatar {
+    flex-shrink: 0;
+  }
+
   .text {
     display: flex;
     flex-direction: column;
