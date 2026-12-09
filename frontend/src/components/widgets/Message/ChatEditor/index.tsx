@@ -294,13 +294,13 @@ export default function ChatEditor(props: Props): React.JSX.Element {
         <div className={style.actions}>
           <MicButton onResult={handleSpeechResult} />
           {!disabled && (
-            <button type="button" className={style.action_button} title={user.isAiConnected ? t('message.ai.ask') : t('error.aiNotConnected')} disabled={!user.isAiConnected} onClick={handleAi}>
-              <IconAi size="18" />
+            <button type="button" className={style.action_button} title={t('message.poll.create')} onClick={handleModal}>
+              <IconPoll size="16" />
             </button>
           )}
           {!disabled && (
-            <button type="button" className={style.action_button} title={t('message.poll.create')} onClick={handleModal}>
-              <IconPoll size="16" />
+            <button type="button" className={style.action_button} title={user.isAiConnected ? t('message.ai.ask') : t('error.aiNotConnected')} disabled={!user.isAiConnected} onClick={handleAi}>
+              <IconAi size="18" />
             </button>
           )}
           {onCancel && onSave ? (
