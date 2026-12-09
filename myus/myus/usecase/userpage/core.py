@@ -17,7 +17,9 @@ from ..media.main.chat.core import get_chats
 from ..media.main.comic.core import get_comics
 from ..media.main.picture.core import get_pictures
 from ..media.main.video.core import get_videos
+from ..user.convert import get_author_map_data
 from ..user.core import get_user_data
+from ..user.dto import AuthorDTO
 
 
 @Result.shield_exception()
@@ -56,7 +58,7 @@ def get_userpage_media(limit: int, search: str, owner_id: int, channel_id: int =
 
 
 @Result.shield_exception()
-def get_userpage_advertises(search: str, owner_id: int) -> Result[list[AdvertiseData], FatalError]:
+def get_userpage_advertises(search: str, owner_id: int) -> Result[tuple[list[AdvertiseData], dict[int, AuthorDTO]], FatalError]:
     repo = injector.get(AdvertiseInterface)
     ids_ret = repo.get_ids(FilterOption(search=search, is_published=True, owner_id=owner_id), SortOption(is_asc=True), PageOption())
     if ids_ret.is_err:
@@ -68,8 +70,14 @@ def get_userpage_advertises(search: str, owner_id: int) -> Result[list[Advertise
         return Result.err(objs_ret.err_value)
 
     objs = objs_ret.ok_value
+    author_map_ret = get_author_map_data([owner_id])
+    if author_map_ret.is_err:
+        return Result.err(author_map_ret.err_value)
+
+    author_map = author_map_ret.ok_value
     today = timezone.localdate()
-    return Result.ok([replace(o, image=create_url(o.image), video=create_url(o.video)) for o in objs if is_active(o, today)])
+    data = [replace(o, image=create_url(o.image), video=create_url(o.video)) for o in objs if is_active(o, today)]
+    return Result.ok((data, author_map))
 
 
 @Result.shield_exception()

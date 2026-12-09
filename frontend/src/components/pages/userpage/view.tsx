@@ -29,7 +29,6 @@ import IconInfo from 'components/parts/Icon/Info'
 import IconList from 'components/parts/Icon/List'
 import IconPlaylist from 'components/parts/Icon/Playlist'
 import IconQuip from 'components/parts/Icon/Quip'
-import VStack from 'components/parts/Stack/Vertical'
 import Tabs from 'components/parts/Tabs'
 import FollowButton from 'components/widgets/Button/Follow'
 import SubscribeButton from 'components/widgets/Button/Subscribe'
@@ -279,11 +278,7 @@ export default function Userpage(props: Props): React.JSX.Element {
           (advertises.length === 0 ? (
             <Empty content={t('media.userpage.adEmpty')} />
           ) : (
-            <VStack gap="4">
-              {advertises.map((item) => (
-                <AdvertiseCard key={item.ulid} item={item} />
-              ))}
-            </VStack>
+            <CardList items={advertises} Content={AdvertiseCard} />
           ))}
       </div>
     </Main>
