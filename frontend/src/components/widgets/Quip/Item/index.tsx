@@ -141,8 +141,8 @@ export default function QuipItem(props: Props): React.JSX.Element {
     { icon: <IconCopy size="16" />, label: t('action.copyLink'), onClick: handleCopyLink },
     ...(isAuthor
       ? [
-          { icon: <IconEdit size="16" />, label: t('action.edit'), onClick: handleEditModal },
           { icon: <IconPlus size="16" />, label: t('quip.note.add'), onClick: handleNoteModal },
+          { icon: <IconEdit size="16" />, label: t('action.edit'), onClick: handleEditModal },
           { icon: <IconTrash size="16" />, label: t('action.delete'), onClick: handleDeleteModal, danger: true },
         ]
       : []),
