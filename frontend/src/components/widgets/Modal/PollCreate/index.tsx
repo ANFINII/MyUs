@@ -77,7 +77,7 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
             <Input label={t('message.poll.option', { no: i + 1 })} value={o} maxLength={100} className={style.option_input} onChange={handleOption(i)} />
             {options.length > POLL_OPTION_MIN && (
               <div className={style.option_close}>
-                <ButtonTrash title={t('action.delete')} onClick={handleOptionRemove(i)} />
+                <ButtonTrash title={t('action.delete')} size="l" onClick={handleOptionRemove(i)} />
               </div>
             )}
           </div>
