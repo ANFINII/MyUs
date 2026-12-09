@@ -21,13 +21,6 @@
   }
 
   .thumbnail {
-    display: block;
-    flex-shrink: 0;
-    width: 192px;
-    height: 108px;
-    object-fit: cover;
-    border: 1px solid rgb(230, 235, 245);
-    border-radius: 12px;
     background: rgb(230, 235, 240);
   }
 
@@ -36,27 +29,26 @@
     align-items: center;
     gap: 10px;
     padding: 12px;
+  }
 
-    &.compact {
-      align-items: stretch;
-      gap: 12px;
-      padding-top: 0;
-      text-decoration: none;
+  .compact {
+    display: block;
+    padding: 0 12px 12px;
+    text-decoration: none;
 
-      .text {
-        padding-bottom: 4px;
-      }
+    .text {
+      height: 100%;
+    }
 
-      .title {
-        height: auto;
-        -webkit-line-clamp: 3;
-        line-clamp: 3;
-      }
+    .title {
+      height: auto;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+    }
 
-      .meta {
-        flex: none;
-        margin-top: auto;
-      }
+    .meta {
+      flex: none;
+      margin-top: auto;
     }
   }
 

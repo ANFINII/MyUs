@@ -13,19 +13,11 @@
     text-decoration: none;
   }
 
-  .thumbnail {
-    min-width: 192px;
-    object-fit: cover;
-    border: 1px solid rgb(230, 235, 245);
-    border-radius: 12px;
-  }
-
   .content {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    min-width: 0;
-    padding-bottom: 4px;
+    height: 100%;
 
     .meta {
       margin-top: auto;
