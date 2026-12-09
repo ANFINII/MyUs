@@ -42,7 +42,7 @@ export default function SectionNav(props: Props): React.JSX.Element {
         <div className={style.nav_area}>
           {list.map((item) => (
             <div key={item.ulid} className={style.nav_item} onClick={() => handleRouter(item.ulid)}>
-              <ExImage src={item.thumbnail} width="40" className={style.nav_thumbnail} />
+              <ExImage src={item.thumbnail} size="40" className={style.nav_thumbnail} />
               <div className={style.nav_text}>
                 <h3 className={style.nav_title} title={item.title}>
                   {item.title}
