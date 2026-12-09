@@ -1326,6 +1326,7 @@
     "globalLabel": "PR",
     "channelLabel": "CH PR",
     "detail": "Learn more",
+    "more": "Show other ads",
     "skipIn": "You can skip in {{count}}s",
     "skip": "Skip ad",
     "mute": "Mute",
