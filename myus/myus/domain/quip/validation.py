@@ -1,3 +1,4 @@
+from myus.domain.hashtag.validation import ALLOWED_PATTERN, HASHTAG_MAX_LENGTH
 from myus.utils.common.result import Result, ValidationError
 from .data import QuipData, QuipNoteData
 
@@ -21,7 +22,11 @@ def validate(obj: QuipData) -> Result[None, ValidationError]:
         if note_ret.is_err:
             return note_ret
 
-    return validate_note_count(len(obj.notes))
+    note_count_ret = validate_note_count(len(obj.notes))
+    if note_count_ret.is_err:
+        return note_count_ret
+
+    return validate_hashtags(obj.hashtags)
 
 
 def validate_text(text: str, image_count: int) -> Result[None, ValidationError]:
@@ -54,5 +59,19 @@ def validate_image_count(count: int) -> Result[None, ValidationError]:
 def validate_note_count(count: int) -> Result[None, ValidationError]:
     if count > QUIP_NOTE_MAX_COUNT:
         return Result.err(ValidationError("error.noteLimit"))
+
+    return Result.ok(None)
+
+
+def validate_hashtags(names: list[str]) -> Result[None, ValidationError]:
+    for name in names:
+        if len(name) == 0 or len(name) > HASHTAG_MAX_LENGTH:
+            return Result.err(ValidationError("error.nameLength"))
+
+        if ALLOWED_PATTERN.match(name) is None:
+            return Result.err(ValidationError("error.nameInvalid"))
+
+    if len(set(names)) != len(names):
+        return Result.err(ValidationError("error.nameInvalid"))
 
     return Result.ok(None)
