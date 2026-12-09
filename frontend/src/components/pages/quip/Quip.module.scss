@@ -17,6 +17,25 @@
     }
   }
 
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 16px 10px;
+    border-bottom: 1px solid rgb(230, 230, 230);
+
+    .title {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .all {
+      margin-left: auto;
+      font-size: 13px;
+      color: rgb(35, 100, 200);
+    }
+  }
+
   > :last-child {
     margin-bottom: -1px;
   }

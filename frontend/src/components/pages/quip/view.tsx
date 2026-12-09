@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { getChannels } from 'api/internal/channel'
-import { getQuipsByTab } from 'api/internal/quip'
+import { getQuips, getQuipsByTab } from 'api/internal/quip'
 import { ChannelOut } from 'api/schema/channel'
 import { QuipOut } from 'api/schema/quip'
 import { FetchError, QuipTab } from 'utils/constants/enum'
@@ -14,6 +14,7 @@ import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import IconPlus from 'components/parts/Icon/Plus'
+import Link from 'components/parts/Link'
 import Tabs from 'components/parts/Tabs'
 import QuipCreateModal from 'components/widgets/Modal/QuipCreate'
 import QuipItem from 'components/widgets/Quip/Item'
@@ -22,10 +23,11 @@ import style from './Quip.module.scss'
 interface Props {
   data: QuipOut[]
   tab: QuipTab
+  hashtag: string
 }
 
 export default function Quips(props: Props): React.JSX.Element {
-  const { data, tab } = props
+  const { data, tab, hashtag } = props
 
   const router = useRouter()
   const { t } = useTranslation()
@@ -63,7 +65,7 @@ export default function Quips(props: Props): React.JSX.Element {
   const handleMore = async () => {
     handleLoading(true)
     const params = { limit: QUIP_PAGE_SIZE, offset: quips.length }
-    const ret = await getQuipsByTab(tab, params)
+    const ret = hashtag ? await getQuips({ hashtag, ...params }) : await getQuipsByTab(tab, params)
     handleLoading(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Get), true)
     const items = ret.value.filter((item) => !quips.some((q) => q.ulid === item.ulid))
@@ -74,7 +76,16 @@ export default function Quips(props: Props): React.JSX.Element {
   return (
     <Main title="Quip" size="m" isHeader={false}>
       <div className={style.quip}>
-        <Tabs items={tabItems} selected={tab} className={style.tabs} onSelect={handleTab} />
+        {hashtag ? (
+          <div className={style.header}>
+            <h1 className={style.title}>#{hashtag}</h1>
+            <Link href="/quip" className={style.all}>
+              {t('quip.all')}
+            </Link>
+          </div>
+        ) : (
+          <Tabs items={tabItems} selected={tab} className={style.tabs} onSelect={handleTab} />
+        )}
         {quips.length === 0 && <p className={style.empty}>{t('quip.empty')}</p>}
         {quips.map((quip) => (
           <QuipItem key={quip.ulid} quip={quip} onDelete={handleDelete} />

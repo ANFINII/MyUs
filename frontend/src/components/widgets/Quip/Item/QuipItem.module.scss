@@ -55,6 +55,14 @@
     line-height: 1.6;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+
+    .hashtag {
+      color: rgb(35, 100, 200);
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
   }
 
   .media {

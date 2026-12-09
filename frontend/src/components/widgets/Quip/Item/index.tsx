@@ -5,6 +5,7 @@ import { postLikeQuip } from 'api/internal/media/interaction/like'
 import { deleteQuip, deleteQuipNote, postQuipRepost } from 'api/internal/quip'
 import { QuipNoteOut, QuipOut } from 'api/schema/quip'
 import { FetchError, UserpageTab } from 'utils/constants/enum'
+import { quipTextParts } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { linkItems, removeMediaLinks } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -20,6 +21,7 @@ import IconEdit from 'components/parts/Icon/Edit'
 import IconPlus from 'components/parts/Icon/Plus'
 import IconRepost from 'components/parts/Icon/Repost'
 import IconTrash from 'components/parts/Icon/Trash'
+import Link from 'components/parts/Link'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import MediaLink from 'components/widgets/Media/Link'
@@ -155,7 +157,19 @@ export default function QuipItem(props: Props): React.JSX.Element {
               <time>{formatTimeAgo(createdAt)}</time>
               {editedAt && <time title={formatDatetime(editedAt)}>{t('quip.edited')}</time>}
             </div>
-            {bodyText && <p className={style.text}>{bodyText}</p>}
+            {bodyText && (
+              <p className={style.text}>
+                {quipTextParts(bodyText).map((part, index) =>
+                  part.hashtag ? (
+                    <Link key={index} href={`/quip?hashtag=${encodeURIComponent(part.hashtag)}`} className={style.hashtag}>
+                      {part.text}
+                    </Link>
+                  ) : (
+                    part.text
+                  ),
+                )}
+              </p>
+            )}
             {links.map((link) => (
               <div key={link.item.href} className={style.media}>
                 {link.kind === 'media' ? <MediaLink item={link.item} /> : <PageLink item={link.item} />}
