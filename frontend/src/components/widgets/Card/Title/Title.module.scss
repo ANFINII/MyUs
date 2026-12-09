@@ -11,6 +11,13 @@
   color: rgb(20, 20, 20);
   overflow: hidden;
 
+  &.lines_1 {
+    display: block;
+    height: auto;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   &.lines_3 {
     height: auto;
     -webkit-line-clamp: 3;

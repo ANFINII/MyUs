@@ -9,6 +9,8 @@ import IconArrow from 'components/parts/Icon/Arrow'
 import IconClock from 'components/parts/Icon/Clock'
 import IconResize from 'components/parts/Icon/Resize'
 import Resizer from 'components/parts/Resizer'
+import CardName from 'components/widgets/Card/Name'
+import CardTitle from 'components/widgets/Card/Title'
 import LimitedMark from 'components/widgets/LimitedMark'
 import style from './SectionNav.module.scss'
 
@@ -51,15 +53,13 @@ export default function SectionNav(props: Props): React.JSX.Element {
               <div key={item.ulid} className={cx(style.nav_item, item.ulid === ulid && style.current)} onClick={() => handleRouter(item.ulid)}>
                 <ExImage src={item.thumbnail} width="40" className={style.nav_thumbnail} />
                 <div className={style.nav_text}>
-                  <h3 className={style.nav_title} title={item.title}>
-                    {item.title}
-                  </h3>
+                  <CardTitle title={item.title} lines={1} />
                   <div className={style.nav_sub}>
                     <div className={style.nav_by}>
                       {item.isLimited && <LimitedMark />}
-                      <p className={style.nav_channel} title={item.channel.name}>
+                      <CardName title={item.channel.name} className={style.nav_channel}>
                         {item.channel.name}
-                      </p>
+                      </CardName>
                     </div>
                     {days >= 0 && (
                       <span className={cx(style.nav_days, days <= 3 && style.urgent)}>
