@@ -150,7 +150,7 @@ def get_advertises_me(user_id: int, search: str, page: PageOption = PageOption(l
 
 
 @Result.shield_exception()
-def get_personal_advertises(user_ulid: str) -> Result[list[AdvertiseData], FatalError]:
+def get_personal_advertises(user_ulid: str) -> Result[tuple[list[AdvertiseData], dict[int, AuthorDTO]], FatalError]:
     user_ret = get_user_data(ulid=user_ulid)
     if user_ret.is_err:
         return Result.err(user_ret.err_value)
@@ -158,12 +158,12 @@ def get_personal_advertises(user_ulid: str) -> Result[list[AdvertiseData], Fatal
     user = user_ret.ok_value
     if user is None:
         log.info("not found", user_ulid=user_ulid)
-        return Result.ok([])
+        return Result.ok(([], {}))
 
     plan = get_plan(user.user_plan.plan)
     max_count = plan.max_ad if plan is not None else 0
     if max_count <= 0:
-        return Result.ok([])
+        return Result.ok(([], {}))
 
     repo = injector.get(AdvertiseInterface)
     ids_ret = repo.get_ids(FilterOption(owner_id=user.user.id, is_published=True), SortOption(), PageOption())
@@ -172,7 +172,7 @@ def get_personal_advertises(user_ulid: str) -> Result[list[AdvertiseData], Fatal
 
     ids = ids_ret.ok_value
     if len(ids) == 0:
-        return Result.ok([])
+        return Result.ok(([], {}))
 
     objs_ret = repo.bulk_get(ids)
     if objs_ret.is_err:
@@ -182,11 +182,17 @@ def get_personal_advertises(user_ulid: str) -> Result[list[AdvertiseData], Fatal
     today = timezone.localdate()
     active = [o for o in objs if is_active(o, today)]
     if len(active) == 0:
-        return Result.ok([])
+        return Result.ok(([], {}))
 
     sample_size = min(max_count, len(active))
     picked = random.sample(active, sample_size)
-    return Result.ok([replace(a, image=create_url(a.image), video=create_url(a.video)) for a in picked])
+    author_map_ret = get_author_map_data(list({a.author_id for a in picked}))
+    if author_map_ret.is_err:
+        return Result.err(author_map_ret.err_value)
+
+    author_map = author_map_ret.ok_value
+    data = [replace(a, image=create_url(a.image), video=create_url(a.video)) for a in picked]
+    return Result.ok((data, author_map))
 
 
 @Result.shield_exception()
