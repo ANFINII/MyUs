@@ -53,10 +53,6 @@
     &.compact {
       padding-top: 0;
       text-decoration: none;
-
-      .title {
-        font-size: 14px;
-      }
     }
   }
 
@@ -71,7 +67,7 @@
   .title {
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 500;
     line-height: 20px;
     word-break: auto-phrase;
