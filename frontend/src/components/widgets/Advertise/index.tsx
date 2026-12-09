@@ -54,9 +54,9 @@ export default function Advertise(props: Props): React.JSX.Element {
           item={item}
           name={channelName}
           label={t('advertise.channelLabel')}
-          isOpen={isOpenChannel}
+          isOpen={openUlids.includes(item.ulid)}
           isAutoPlay={isAutoPlay}
-          onToggle={handleChannelOpen}
+          onToggle={() => handleChannelOpen(item.ulid)}
         />
       ))}
     </VStack>
