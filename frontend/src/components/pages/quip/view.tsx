@@ -13,6 +13,7 @@ import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
+import IconArrow from 'components/parts/Icon/Arrow'
 import IconPlus from 'components/parts/Icon/Plus'
 import Link from 'components/parts/Link'
 import Tabs from 'components/parts/Tabs'
@@ -80,10 +81,10 @@ export default function Quips(props: Props): React.JSX.Element {
         <div className={style.quip}>
           {hashtag ? (
             <div className={style.header}>
-              <h1 className={style.title}>#{hashtag}</h1>
-              <Link href="/quip" className={style.all}>
-                {t('quip.all')}
+              <Link href="/quip" className={style.back}>
+                <IconArrow size="18" type="left" />
               </Link>
+              <h1 className={style.title}>#{hashtag}</h1>
             </div>
           ) : (
             <Tabs items={tabItems} selected={tab} className={style.tabs} onSelect={handleTab} />

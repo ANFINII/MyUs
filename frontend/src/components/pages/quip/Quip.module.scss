@@ -34,19 +34,29 @@
   .header {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 14px 16px 10px;
+    gap: 12px;
+    height: 44px;
+    padding: 0 16px;
     border-bottom: 1px solid rgb(230, 230, 230);
+
+    .back {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 32px;
+      height: 32px;
+      color: rgb(130, 135, 145);
+      border-radius: 4px;
+
+      &:hover {
+        color: rgb(40, 100, 200);
+        background: rgb(240, 240, 240);
+      }
+    }
 
     .title {
       margin: 0;
       font-size: 18px;
-    }
-
-    .all {
-      margin-left: auto;
-      font-size: 13px;
-      color: rgb(35, 100, 200);
     }
   }
 
