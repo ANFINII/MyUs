@@ -5,7 +5,6 @@ import { MediaSeriesOut } from 'api/schema/media/common'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaPath } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
-import { useDatetime } from 'components/hooks/useDatetime'
 import ButtonClose from 'components/parts/Button/Close'
 import MediaAside from 'components/widgets/Media/Aside'
 import MediaInfo from 'components/widgets/Media/Info'
@@ -31,7 +30,6 @@ export default function SectionContent(props: Props): React.JSX.Element {
   const { ulid, title, content, viewCount, likeCount, publishedAt, channel, mediaUser, hashtags } = detail
 
   const { t } = useTranslation()
-  const { formatDatetime } = useDatetime()
 
   return (
     <div className={cx(style.content, isContent && style.active)}>
@@ -45,6 +43,8 @@ export default function SectionContent(props: Props): React.JSX.Element {
             mediaPath={MediaPath.Chat}
             ulid={ulid}
             size="s"
+            title={title}
+            publishedAt={publishedAt}
             viewCount={viewCount}
             likeCount={likeCount}
             isLike={mediaUser.isLike}
@@ -60,12 +60,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
             onSubscribe={onSubscribe}
             onHashtags={onHashtags}
             onContentExpand={onContentExpand}
-          >
-            <h1 title={title} className={style.heading}>
-              {title}
-            </h1>
-            <time className={style.dates}>{formatDatetime(publishedAt)}</time>
-          </MediaInfo>
+          />
         </div>
         <div className={style.right}>
           <MediaAside mediaPath={MediaPath.Chat} ulid={ulid} userUlid={channel.owner.ulid} channelUlid={channel.ulid} series={series} seriesClassName={style.series} />

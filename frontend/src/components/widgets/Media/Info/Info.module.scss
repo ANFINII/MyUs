@@ -1,3 +1,19 @@
+.title {
+  font-size: 18px;
+}
+
+.date {
+  color: rgb(120, 120, 120);
+
+  &.s {
+    font-size: 14px;
+  }
+
+  &.l {
+    font-size: 16px;
+  }
+}
+
 .counts {
   display: flex;
   align-items: center;

@@ -9,10 +9,6 @@
   margin-top: 16px;
   border-top: 2px solid rgb(230, 230, 230);
 
-  h1 {
-    font-size: 18px;
-  }
-
   h2 {
     font-size: 16px;
   }
@@ -21,10 +17,6 @@
 .media_detail_left {
   flex: 1;
   min-width: 400px;
-
-  .media_detail_aria_1 {
-    color: rgb(120, 120, 120);
-  }
 }
 
 .media_detail_right {

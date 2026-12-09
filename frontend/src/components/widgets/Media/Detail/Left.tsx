@@ -13,7 +13,6 @@ import { mediaTypeMap } from 'utils/constants/map'
 import { pathMediaName } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { commentTypeNameEnum } from 'utils/functions/media/common'
-import { useDatetime } from 'components/hooks/useDatetime'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
@@ -69,7 +68,6 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
-  const { formatDatetime } = useDatetime()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const [isContentView, setIsContentView] = useState<boolean>(false)
@@ -118,6 +116,8 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
           mediaPath={media.mediaPath}
           ulid={media.ulid}
           size="l"
+          title={title}
+          publishedAt={publishedAt}
           viewCount={viewCount}
           likeCount={likeCount}
           isLike={isLike}
@@ -133,10 +133,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
           onSubscribe={handleSubscribe}
           onHashtags={handleHashtags}
           onContentExpand={handleContentView}
-        >
-          <h1 title={title}>{title}</h1>
-          <time className={style.media_detail_aria_1}>{formatDatetime(publishedAt)}</time>
-        </MediaInfo>
+        />
       </section>
 
       <section className={style.comment}>

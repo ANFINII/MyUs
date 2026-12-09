@@ -4,6 +4,7 @@ import { SubscribeOut } from 'api/schema/channel/subscribe'
 import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaPath } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
+import { useDatetime } from 'components/hooks/useDatetime'
 import { useUser } from 'components/hooks/useUser'
 import CountLike from 'components/parts/Count/Like'
 import CountView from 'components/parts/Count/View'
@@ -21,6 +22,8 @@ interface Props {
   mediaPath: MediaPath
   ulid: string
   size: 's' | 'l'
+  title: string
+  publishedAt: Date
   viewCount: number
   likeCount: number
   isLike: boolean
@@ -32,7 +35,6 @@ interface Props {
   isOwner: boolean
   content: string
   isContentExpand: boolean
-  children: React.ReactNode
   onLike: () => void
   onSubscribe: (data: SubscribeOut) => void
   onHashtags: (hashtags: HashtagOut[]) => void
@@ -40,9 +42,10 @@ interface Props {
 }
 
 export default function MediaInfo(props: Props): React.JSX.Element {
-  const { mediaPath, ulid, size, viewCount, likeCount, isLike, hashtags, channel, subscriberCount, isSubscribe, isSubscribeDisabled, isOwner, content, isContentExpand, children, onLike, onSubscribe, onHashtags, onContentExpand } = props
+  const { mediaPath, ulid, size, title, publishedAt, viewCount, likeCount, isLike, hashtags, channel, subscriberCount, isSubscribe, isSubscribeDisabled, isOwner, content, isContentExpand, onLike, onSubscribe, onHashtags, onContentExpand } = props
 
   const { t } = useTranslation()
+  const { formatDatetime } = useDatetime()
   const { user } = useUser()
 
   const iconSize = size === 's' ? '14' : '16'
@@ -50,7 +53,10 @@ export default function MediaInfo(props: Props): React.JSX.Element {
   return (
     <>
       <VStack gap="4">
-        {children}
+        <h1 title={title} className={style.title}>
+          {title}
+        </h1>
+        <time className={cx(style.date, style[size])}>{formatDatetime(publishedAt)}</time>
         <div className={cx(style.counts, style[size])}>
           <CountView size={iconSize} viewCount={viewCount} />
           <CountLike isLike={isLike} disable={!user.isActive} size={iconSize} count={likeCount} onClick={onLike} />
