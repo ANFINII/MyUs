@@ -18,21 +18,24 @@
   }
 
   .channel {
+    display: flex;
+    align-items: center;
+    gap: 4px;
     font-size: 12px;
-    text-overflow: ellipsis;
     white-space: nowrap;
     color: rgb(50, 50, 50);
     overflow: hidden;
+
+    span {
+      min-width: 0;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
   }
 
   .limited {
-    padding: 0 6px;
-    margin-right: 6px;
-    font-size: 11px;
-    font-weight: bold;
-    color: rgb(175, 120, 0);
-    border-radius: calc(infinity * 1px);
-    background: rgb(255, 245, 215);
+    flex-shrink: 0;
+    color: rgb(200, 150, 0);
   }
 
   .stats {
