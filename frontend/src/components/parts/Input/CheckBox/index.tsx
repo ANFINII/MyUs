@@ -3,24 +3,36 @@ import cx from 'utils/functions/cx'
 import style from './CheckBox.module.scss'
 
 interface Props {
-  label: string
+  label?: string
   id?: string
   name?: string
   className?: string
   checked?: boolean
   defaultChecked?: boolean
+  disabled?: boolean
+  isIndeterminate?: boolean
   onChange?: (e: ChangeEvent<HTMLInputElement>) => void
 }
 
 export default function CheckBox(props: Props): React.JSX.Element {
-  const { label, id, className, ...rest } = props
+  const { label, id, className, isIndeterminate = false, ...rest } = props
 
   return (
     <div className={cx(style.checkbox, className)}>
-      <input {...rest} type="checkbox" id={id || label} className={style.input} />
-      <label htmlFor={id || label} className={style.label}>
-        {label}
-      </label>
+      <input
+        {...rest}
+        type="checkbox"
+        id={id || label}
+        className={style.input}
+        ref={(el) => {
+          if (el) el.indeterminate = isIndeterminate
+        }}
+      />
+      {label && (
+        <label htmlFor={id || label} className={style.label}>
+          {label}
+        </label>
+      )}
     </div>
   )
 }

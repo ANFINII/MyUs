@@ -354,25 +354,40 @@
         font-size: 12px;
       }
 
+      .sg-check .checkbox {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
       .sg-check .checkbox .input {
-        float: left;
+        flex-shrink: 0;
         width: 16px;
         height: 16px;
-        margin-top: 5px;
+        margin: 0;
         appearance: none;
         border: 1px solid rgb(200, 200, 200);
-        border-radius: 6px;
-        background-color: rgb(255, 255, 255);
-        background-image: var(--bs-form-check-bg-image);
+        border-radius: 4px;
+        background: rgb(255, 255, 255) center / 12px no-repeat;
+        transition:
+          background-color 0.1s,
+          border-color 0.1s;
         cursor: pointer;
       }
-      .sg-check .checkbox .input:checked {
-        --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
-        border: 1px solid rgb(40, 130, 250);
+      .sg-check .checkbox .input:disabled {
+        opacity: 0.4;
+      }
+      .sg-check .checkbox .input:checked,
+      .sg-check .checkbox .input:indeterminate {
+        border-color: rgb(40, 130, 250);
         background-color: rgb(40, 130, 250);
       }
+      .sg-check .checkbox .input:checked {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.4l2.4 2.4 4.6-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      }
+      .sg-check .checkbox .input:indeterminate {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6h6' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+      }
       .sg-check .checkbox .label {
-        padding-left: 4px;
         font-size: 14px;
         color: rgb(50, 50, 50);
         user-select: none;
@@ -625,44 +640,15 @@
         text-overflow: ellipsis;
         overflow: hidden;
       }
-      .sg-table .data_table .checkbox {
+      .sg-table .data_table .check_cell {
         width: 40px;
         max-width: 40px;
         padding: 8px 0;
         text-align: center;
         vertical-align: middle;
       }
-      .sg-table .data_table .checkbox input {
-        appearance: none;
-        display: inline-block;
-        width: 18px;
-        height: 18px;
-        margin: 0;
-        vertical-align: middle;
-        border: 1.5px solid rgb(195, 200, 210);
-        border-radius: 6px;
-        background: rgb(255, 255, 255);
-        transition:
-          background 0.1s,
-          border-color 0.1s;
-        cursor: pointer;
-      }
-      .sg-table .data_table .checkbox input:hover:not(:disabled) {
-        border-color: rgb(10, 110, 250);
-      }
-      .sg-table .data_table .checkbox input:disabled {
-        opacity: 0.4;
-      }
-      .sg-table .data_table .checkbox input:checked,
-      .sg-table .data_table .checkbox input:indeterminate {
-        border-color: rgb(10, 110, 250);
-        background: rgb(10, 110, 250) center/12px no-repeat;
-      }
-      .sg-table .data_table .checkbox input:checked {
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.4l2.4 2.4 4.6-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-      }
-      .sg-table .data_table .checkbox input:indeterminate {
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6h6' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+      .sg-table .data_table .check_cell .checkbox {
+        justify-content: center;
       }
       .sg-table .data_table .tr {
         border-bottom: 1px solid rgb(240, 240, 245);
@@ -1372,7 +1358,7 @@
           <tbody>
             <tr>
               <td>4px</td>
-              <td>182</td>
+              <td>181</td>
               <td>
                 <span
                   class="bar"
@@ -1483,16 +1469,16 @@
           <tbody>
             <tr>
               <td>4px</td>
-              <td>48</td>
+              <td>49</td>
               <td><span class="demo" style="border-radius: 4px"></span></td>
-              <td>アイコンのボタン（チャット・動画のバー・ブログのコードのコピーのものも）・バー・時間や件数の小さいラベル・タグ</td>
+              <td>アイコンのボタン（チャット・動画のバー・ブログのコードのコピーのものも）・バー・時間や件数の小さいラベル・タグ・チェックボックスの枠</td>
             </tr>
             <tr>
               <td>6px</td>
-              <td>78</td>
+              <td>76</td>
               <td><span class="demo" style="border-radius: 6px"></span></td>
               <td>
-                ボタン・入力・Alert・チェックボックスの枠・ページ送り・ツールチップ
+                ボタン・入力・Alert・ページ送り・ツールチップ
               </td>
             </tr>
             <tr>
@@ -1870,11 +1856,6 @@
             <span class="chip" style="background: rgb(220, 225, 235)"></span
             ><b>枠</b><code>rgb(220, 225, 235)</code
             ><small>表・カードの枠</small>
-          </div>
-          <div class="sw">
-            <span class="chip" style="background: rgb(195, 200, 210)"></span
-            ><b>チェックボックスの枠</b><code>rgb(195, 200, 210)</code
-            ><small></small>
           </div>
           <div class="sw">
             <span class="chip" style="background: rgb(150, 150, 150)"></span
@@ -2774,17 +2755,6 @@
               <td>1</td>
               <td><b>ボタン</b>：PageButton</td>
             </tr>
-            <tr>
-              <td>
-                <span
-                  class="demo"
-                  style="border: 2px solid rgb(10, 110, 250); width: 56px"
-                ></span>
-              </td>
-              <td><code>rgb(10, 110, 250)</code></td>
-              <td>1</td>
-              <td><b>行・項目・カード</b>：DataTable</td>
-            </tr>
             <tr class="grp">
               <td colspan="4">緑・青緑</td>
             </tr>
@@ -3550,7 +3520,7 @@
             <table class="table">
               <thead class="thead">
                 <tr>
-                  <th class="th checkbox"><input type="checkbox" /></th>
+                  <th class="th check_cell"><div class="sg-check"><div class="checkbox"><input class="input" type="checkbox" /></div></div></th>
                   <th class="th">タイトル</th>
                   <th class="th">変換状態</th>
                   <th class="th th_right">閲覧数</th>
@@ -3558,7 +3528,7 @@
               </thead>
               <tbody>
                 <tr class="tr">
-                  <td class="td checkbox"><input type="checkbox" /></td>
+                  <td class="td check_cell"><div class="sg-check"><div class="checkbox"><input class="input" type="checkbox" /></div></div></td>
                   <td class="td">春の京都を歩く 4K 散歩</td>
                   <td class="td">
                     <span class="sg-badge"
@@ -3568,7 +3538,7 @@
                   <td class="td" style="text-align: right">18,420</td>
                 </tr>
                 <tr class="tr selected">
-                  <td class="td checkbox"><input type="checkbox" checked /></td>
+                  <td class="td check_cell"><div class="sg-check"><div class="checkbox"><input class="input" type="checkbox" checked /></div></div></td>
                   <td class="td">作業用 BGM　夜のジャズ</td>
                   <td class="td">
                     <span class="sg-badge"
@@ -3578,7 +3548,7 @@
                   <td class="td" style="text-align: right">12,980</td>
                 </tr>
                 <tr class="tr">
-                  <td class="td checkbox"><input type="checkbox" /></td>
+                  <td class="td check_cell"><div class="sg-check"><div class="checkbox"><input class="input" type="checkbox" /></div></div></td>
                   <td class="td">一人開発のふり返り</td>
                   <td class="td">
                     <span class="sg-badge"
