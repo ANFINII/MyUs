@@ -11,10 +11,6 @@
   transition: border-color 0.1s, background-color 0.1s;
   cursor: pointer;
 
-  &:hover {
-    border-color: rgb(195, 200, 215);
-  }
-
   &:focus-visible {
     border-color: rgb(0, 100, 205);
     box-shadow: 0 0 0 3px rgba(0, 100, 205, 0.15);
