@@ -78,8 +78,8 @@ class AdvertiseAPI:
         if ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
-        objs = ret.ok_value
-        return 200, AdvertiseListOut(total=len(objs), is_advertise=True, items=convert_advertises(objs, {}))
+        objs, author_map = ret.ok_value
+        return 200, AdvertiseListOut(total=len(objs), is_advertise=True, items=convert_advertises(objs, author_map))
 
     @staticmethod
     @router.get("/global", response={200: AdvertiseListOut, 500: ErrorOut})
