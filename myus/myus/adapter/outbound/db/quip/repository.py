@@ -5,7 +5,6 @@ from django.db.models.functions import Coalesce
 from django.db.models.query import QuerySet
 from django.utils import timezone
 from myus.db.models.interaction import Quip, QuipHashtag, QuipImage, QuipNote
-from myus.domain.hashtag.data import HashtagData
 from myus.domain.quip.data import QuipData, QuipImageData, QuipNoteData
 from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption, SortType
 from myus.domain.quip.validation import validate
@@ -33,7 +32,7 @@ class QuipRepository(QuipInterface):
     def queryset(self) -> QuerySet[Quip]:
         images_prefetch = Prefetch("images", queryset=QuipImage.objects.order_by("sequence"))
         notes_prefetch = Prefetch("notes", queryset=QuipNote.objects.order_by("sequence"))
-        hashtags_prefetch = Prefetch("hashtags", queryset=QuipHashtag.objects.select_related("hashtag").order_by("sequence"))
+        hashtags_prefetch = Prefetch("hashtags", queryset=QuipHashtag.objects.order_by("sequence"))
         return Quip.objects.select_related("author", "channel", "parent").prefetch_related(images_prefetch, notes_prefetch, hashtags_prefetch).annotate(like_count=like_count_expression(LikeObjectType.QUIP), repost_count=repost_count_expression(), reply_count=reply_count_expression())
 
     @Result.shield_exception()
@@ -51,8 +50,8 @@ class QuipRepository(QuipInterface):
             q_list.append(Q(author_id__in=filter.author_ids))
         elif filter.channel_ids:
             q_list.append(Q(channel_id__in=filter.channel_ids))
-        if filter.hashtag_id:
-            q_list.append(Q(hashtags__hashtag_id=filter.hashtag_id))
+        if filter.hashtag:
+            q_list.append(Q(hashtags__name=filter.hashtag))
         if filter.parent_id:
             q_list.append(Q(parent_id=filter.parent_id))
         if filter.is_parent is not None:
@@ -121,6 +120,6 @@ def save_notes(quip_id: int, notes: list[QuipNoteData]) -> None:
     QuipNote.objects.bulk_create([m for m in models if m.id is None])
 
 
-def save_hashtags(quip_id: int, hashtags: list[HashtagData]) -> None:
+def save_hashtags(quip_id: int, hashtags: list[str]) -> None:
     QuipHashtag.objects.filter(quip_id=quip_id).delete()
-    QuipHashtag.objects.bulk_create([marshal_hashtag_data(h, quip_id, seq) for seq, h in enumerate(hashtags)])
+    QuipHashtag.objects.bulk_create([marshal_hashtag_data(name, quip_id, seq) for seq, name in enumerate(hashtags)])

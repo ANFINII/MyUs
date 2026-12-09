@@ -2,7 +2,6 @@ from dataclasses import replace
 from datetime import datetime
 from django.utils import timezone
 from ninja import UploadedFile
-from myus.domain.hashtag.interface import FilterOption as HashtagFilterOption, HashtagInterface, PageOption as HashtagPageOption, SortOption as HashtagSortOption
 from myus.domain.subscribe.interface import FilterOption as SubscribeFilterOption, PageOption as SubscribePageOption, SortOption as SubscribeSortOption, SubscribeInterface
 from myus.domain.follow.interface import FilterOption as FollowFilterOption, FollowInterface, PageOption as FollowPageOption, SortOption as FollowSortOption
 from myus.domain.quip.data import QuipData, QuipNoteData
@@ -19,7 +18,7 @@ from myus.utils.enum.upload import ImageUpload
 from myus.utils.functions.file import delete_stored_files, public_storage
 from myus.utils.functions.media import save_quip_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
-from .convert import convert_quip_upload, delete_quip_data, get_quip_data, get_quip_hashtags_data, get_quips_data, get_timeline_entries_data, save_quip_data
+from .convert import convert_quip_upload, delete_quip_data, extract_hashtag_names, get_quip_data, get_quips_data, get_timeline_entries_data, save_quip_data
 from .dto import QuipCreateDTO, QuipDTO, QuipRepostDTO
 from ..channel.core import get_channel_data
 from ..like.convert import save_like_data
@@ -69,11 +68,6 @@ def create_quip(user_id: int, input: QuipCreateDTO, images: list[UploadedFile]) 
 
         parent_id = parent.id
 
-    hashtags_ret = get_quip_hashtags_data(input.text)
-    if hashtags_ret.is_err:
-        return Result.err(hashtags_ret.err_value)
-
-    hashtags = hashtags_ret.ok_value
     author_ret = get_author_data(user_id)
     if author_ret.is_err:
         return Result.err(author_ret.err_value)
@@ -96,7 +90,7 @@ def create_quip(user_id: int, input: QuipCreateDTO, images: list[UploadedFile]) 
         updated_at=datetime.min,
         images=quip_images,
         notes=[],
-        hashtags=hashtags,
+        hashtags=extract_hashtag_names(input.text),
     )
 
     new_id_ret = save_quip_data(new_quip)
@@ -158,22 +152,9 @@ def list_quip(user_id: int | None, author_ulid: str, channel_ulid: str, parent_u
 
         parent_id = parent.id
 
-    hashtag_id = 0
-    if hashtag:
-        hashtag_repo = injector.get(HashtagInterface)
-        hashtag_ids_ret = hashtag_repo.get_ids(HashtagFilterOption(names=[normalize_name(hashtag)]), HashtagSortOption(), HashtagPageOption())
-        if hashtag_ids_ret.is_err:
-            return Result.err(hashtag_ids_ret.err_value)
-
-        hashtag_ids = hashtag_ids_ret.ok_value
-        if len(hashtag_ids) == 0:
-            return Result.ok([])
-
-        hashtag_id = hashtag_ids[0]
-
     is_parent = True if parent_id == 0 else None
     is_asc = parent_id != 0
-    ids_ret = repo.get_ids(FilterOption(author_id=author_id, channel_ids=[channel_id] if channel_id else [], parent_id=parent_id, hashtag_id=hashtag_id, is_parent=is_parent), SortOption(is_asc=is_asc), PageOption(limit=limit, offset=offset))
+    ids_ret = repo.get_ids(FilterOption(author_id=author_id, channel_ids=[channel_id] if channel_id else [], parent_id=parent_id, hashtag=normalize_name(hashtag) if hashtag else "", is_parent=is_parent), SortOption(is_asc=is_asc), PageOption(limit=limit, offset=offset))
     if ids_ret.is_err:
         return Result.err(ids_ret.err_value)
 
@@ -285,12 +266,7 @@ def update_quip(user_id: int, quip_ulid: str, text: str) -> Result[QuipDTO, Writ
         return Result.err(text_ret.err_value)
 
     if text != obj.text:
-        hashtags_ret = get_quip_hashtags_data(text)
-        if hashtags_ret.is_err:
-            return Result.err(hashtags_ret.err_value)
-
-        hashtags = hashtags_ret.ok_value
-        save_ret = save_quip_data(replace(obj, text=text, edited_at=timezone.now(), hashtags=hashtags))
+        save_ret = save_quip_data(replace(obj, text=text, edited_at=timezone.now(), hashtags=extract_hashtag_names(text)))
         if save_ret.is_err:
             return Result.err(save_ret.err_value)
 

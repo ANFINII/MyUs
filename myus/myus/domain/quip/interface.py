@@ -18,7 +18,7 @@ class FilterOption:
     author_ids: list[int] = field(default_factory=list)
     channel_ids: list[int] = field(default_factory=list)
     parent_id: int = 0
-    hashtag_id: int = 0
+    hashtag: str = ""
     is_parent: bool | None = None
 
 
