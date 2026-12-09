@@ -11,6 +11,7 @@ import Modal from 'components/parts/Modal'
 import Spinner from 'components/parts/Spinner'
 import Tabs from 'components/parts/Tabs'
 import CardTitle from 'components/widgets/Card/Title'
+import MediaTypeIcon from 'components/widgets/Media/TypeIcon'
 import style from './QuipMedia.module.scss'
 
 interface Props {
@@ -39,7 +40,7 @@ export default function QuipMediaModal(props: Props): React.JSX.Element {
     if (e.key === 'Enter') onSearch()
   }
 
-  const tabItems = Object.values(MediaType).map((type) => ({ key: type, label: type }))
+  const tabItems = Object.values(MediaType).map((type) => ({ key: type, label: type, icon: <MediaTypeIcon mediaType={type} size="18" /> }))
 
   return (
     <Modal open={open} onClose={onClose} title={t('quip.media.title')} actions={[{ name: t('action.close'), color: 'white', onClick: onClose }]}>
