@@ -1163,6 +1163,7 @@
     "media": {
       "title": "Attach a work",
       "empty": "No published works",
+      "search": "Search by title",
       "attached": "Attached",
       "count": "{{count}} / {{max}}"
     },
