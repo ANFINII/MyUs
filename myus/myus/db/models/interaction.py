@@ -4,7 +4,6 @@ from django.db import models
 from myus.utils.constants.choice import LIKE_OBJECT_TYPE_CHOICES, REACTION_EMOJI_CHOICES
 from myus.utils.enum.like import LikeObjectType
 from .channel import Channel
-from .metadata import Hashtag
 from .user import User
 
 
@@ -220,15 +219,16 @@ class QuipHashtag(models.Model):
     """QuipHashtag"""
     id       = models.BigAutoField(primary_key=True)
     quip     = models.ForeignKey(Quip, on_delete=models.CASCADE, related_name="hashtags")
-    hashtag  = models.ForeignKey(Hashtag, on_delete=models.CASCADE, related_name="quip_hashtags")
+    name     = models.CharField(max_length=30)
     sequence = models.IntegerField()
 
     class Meta:
         db_table = "quip_hashtag"
         verbose_name_plural = "06 QuipHashtag"
         constraints = [
-            models.UniqueConstraint(fields=["quip", "hashtag"], name="uq_quip_hashtag_quip_id_hashtag_id"),
+            models.UniqueConstraint(fields=["quip", "name"], name="uq_quip_hashtag_quip_id_name"),
         ]
+        indexes = [models.Index(fields=["name"], name="ix_quip_hashtag_name")]
 
 
 class QuipRepost(models.Model):

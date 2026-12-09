@@ -3,7 +3,6 @@ from dataclasses import replace
 from datetime import datetime
 from django.utils import timezone
 from myus.domain.channel.interface import ChannelInterface
-from myus.domain.hashtag.data import HashtagData
 from myus.domain.hashtag.validation import ALLOWED_PATTERN, HASHTAG_MAX_LENGTH
 from myus.domain.quip.data import QuipData, QuipImageData
 from myus.domain.quip.interface import FilterOption, PageOption, QuipInterface, SortOption
@@ -16,7 +15,7 @@ from myus.utils.enum.like import LikeObjectType
 from myus.utils.enum.notification import NotificationObjectType
 from myus.utils.functions.common import create_url
 from .dto import QuipChannelDTO, QuipDTO, QuipImageDTO, QuipNoteDTO
-from ..media.metadata.hashtag.convert import normalize_name, save_new_hashtags_data
+from ..media.metadata.hashtag.convert import normalize_name
 from ..like.convert import get_liked_ids_data
 from ..notification.convert import delete_notification_data
 from ..user.convert import get_author_map_data
@@ -226,9 +225,3 @@ def extract_hashtag_names(text: str) -> list[str]:
     names = [normalize_name(m) for m in HASHTAG_PATTERN.findall(text)]
     valid = [n for n in names if len(n) <= HASHTAG_MAX_LENGTH and ALLOWED_PATTERN.match(n) is not None]
     return list(dict.fromkeys(valid))
-
-
-@Result.shield_exception()
-def get_quip_hashtags_data(text: str) -> Result[list[HashtagData], FatalError]:
-    names = extract_hashtag_names(text)
-    return save_new_hashtags_data([HashtagData(id=0, ulid="", name=n) for n in names])
