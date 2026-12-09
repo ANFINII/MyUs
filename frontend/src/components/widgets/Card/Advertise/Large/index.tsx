@@ -21,13 +21,14 @@ interface Props {
   item: AdvertiseOut
   name: string
   label: string
+  color: 'orange' | 'green'
   isOpen: boolean
   isAutoPlay: boolean
   onToggle: () => void
 }
 
 export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
-  const { item, name, label, isOpen, isAutoPlay, onToggle } = props
+  const { item, name, label, color, isOpen, isAutoPlay, onToggle } = props
   const { ulid, title, url, image, video, viewCount, author } = item
 
   const { t } = useTranslation()
@@ -47,7 +48,7 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
   return (
     <AdvertiseFrame className={style.large}>
       <div className={style.header}>
-        <AdvertiseLabel label={label} />
+        <AdvertiseLabel label={label} color={color} />
         <ButtonExpand title={isOpen ? t('action.collapse') : t('action.expand')} size="s" isExpand={isOpen} onClick={onToggle} />
       </div>
       {isOpen && (

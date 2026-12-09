@@ -31,7 +31,7 @@ export default function MediaDetailRight(props: Props): React.JSX.Element {
         mediaPath={mediaPath}
         ulid={ulid}
         userUlid={userUlid}
-        channel={channel}
+        channelUlid={channel.ulid}
         series={series}
         isVideoOnly={mediaPath === MediaPath.Video}
         isAutoPlay={mediaPath !== MediaPath.Video}

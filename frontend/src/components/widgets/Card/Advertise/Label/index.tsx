@@ -3,11 +3,12 @@ import style from './Label.module.scss'
 
 interface Props {
   label: string
+  color?: 'orange' | 'green'
   className?: string
 }
 
 export default function AdvertiseLabel(props: Props): React.JSX.Element {
-  const { label, className } = props
+  const { label, color, className } = props
 
-  return <span className={cx(style.label, className)}>{label}</span>
+  return <span className={cx(style.label, color && style[color], className)}>{label}</span>
 }

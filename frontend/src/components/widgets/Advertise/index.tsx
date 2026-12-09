@@ -10,14 +10,13 @@ import AdvertiseLargeCard from 'components/widgets/Card/Advertise/Large'
 
 interface Props {
   userUlid: string
-  channelName: string
   isVideoOnly?: boolean
   isAutoPlay?: boolean
   className?: string
 }
 
 export default function Advertise(props: Props): React.JSX.Element {
-  const { userUlid, channelName, isVideoOnly = false, isAutoPlay = true, className } = props
+  const { userUlid, isVideoOnly = false, isAutoPlay = true, className } = props
 
   const { t } = useTranslation()
   const [isGlobalOpen, setIsGlobalOpen] = useState<boolean | null>(null)
@@ -43,6 +42,7 @@ export default function Advertise(props: Props): React.JSX.Element {
           item={item}
           name={item.author?.nickname ?? ''}
           label={t('advertise.globalLabel')}
+          color="orange"
           isOpen={isOpen}
           isAutoPlay={isAutoPlay && isAdvertise}
           onToggle={handleGlobalOpen}
@@ -52,8 +52,9 @@ export default function Advertise(props: Props): React.JSX.Element {
         <AdvertiseLargeCard
           key={item.ulid}
           item={item}
-          name={channelName}
+          name={item.author?.nickname ?? ''}
           label={t('advertise.channelLabel')}
+          color="green"
           isOpen={openUlids.includes(item.ulid)}
           isAutoPlay={isAutoPlay}
           onToggle={() => handleChannelOpen(item.ulid)}

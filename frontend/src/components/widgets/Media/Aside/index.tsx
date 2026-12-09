@@ -10,10 +10,7 @@ interface Props {
   mediaPath: MediaPath
   ulid: string
   userUlid: string
-  channel: {
-    ulid: string
-    name: string
-  }
+  channelUlid: string
   series: MediaSeriesOut<MediaItem>
   isVideoOnly?: boolean
   isAutoPlay?: boolean
@@ -22,12 +19,12 @@ interface Props {
 }
 
 export default function MediaAside(props: Props): React.JSX.Element {
-  const { mediaPath, ulid, userUlid, channel, series, isVideoOnly, isAutoPlay, advertiseClassName, seriesClassName } = props
+  const { mediaPath, ulid, userUlid, channelUlid, series, isVideoOnly, isAutoPlay, advertiseClassName, seriesClassName } = props
 
   return (
     <>
-      <Advertise userUlid={userUlid} channelName={channel.name} isVideoOnly={isVideoOnly} isAutoPlay={isAutoPlay} className={advertiseClassName} />
-      <MediaDetailSeries series={series} mediaPath={mediaPath} ulid={ulid} userUlid={userUlid} channelUlid={channel.ulid} className={seriesClassName} />
+      <Advertise userUlid={userUlid} isVideoOnly={isVideoOnly} isAutoPlay={isAutoPlay} className={advertiseClassName} />
+      <MediaDetailSeries series={series} mediaPath={mediaPath} ulid={ulid} userUlid={userUlid} channelUlid={channelUlid} className={seriesClassName} />
     </>
   )
 }

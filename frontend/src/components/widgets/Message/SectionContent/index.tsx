@@ -78,7 +78,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
           </MediaInfo>
         </div>
         <div className={style.right}>
-          <MediaAside mediaPath={MediaPath.Chat} ulid={ulid} userUlid={channel.owner.ulid} channel={channel} series={series} seriesClassName={style.series} />
+          <MediaAside mediaPath={MediaPath.Chat} ulid={ulid} userUlid={channel.owner.ulid} channelUlid={channel.ulid} series={series} seriesClassName={style.series} />
         </div>
       </div>
     </div>
