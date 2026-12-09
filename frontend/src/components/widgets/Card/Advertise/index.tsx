@@ -31,7 +31,7 @@ export default function AdvertiseCard(props: Props): React.JSX.Element {
           ) : (
             <ExImage src={image} width="192" height="108" className={style.thumbnail} />
           )}
-          <VStack gap="2" className={style.content}>
+          <VStack gap="6" className={style.content}>
             <div title={title} className={style.title}>
               {title}
             </div>
