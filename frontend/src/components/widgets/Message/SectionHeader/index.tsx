@@ -53,6 +53,14 @@ export default function SectionHeader(props: Props): React.JSX.Element {
         <IconResize size="16" />
       </button>
       <h1 title={detail.title}>{detail.title}</h1>
+      <div className={style.sound}>
+        <button ref={soundRef} type="button" className={style.button} title={t('message.sound')} onClick={handleMenu}>
+          <IconSound size="20" type={sound === ChatSound.Off ? 'off' : 'on'} />
+        </button>
+        <div className={style.sound_list}>
+          <ActionList open={isMenu} onClose={handleMenu} size="l" triggerRef={soundRef} items={soundItems} />
+        </div>
+      </div>
       {endsOn && days >= 0 && (
         <div className={style.period}>
           <button ref={clockRef} type="button" className={cx(style.button, isUrgent && style.urgent)} title={t('message.endsOn', { date: formatNumericDate(endsOn) })} onClick={handlePeriod}>
@@ -67,14 +75,6 @@ export default function SectionHeader(props: Props): React.JSX.Element {
           )}
         </div>
       )}
-      <div className={style.sound}>
-        <button ref={soundRef} type="button" className={style.button} title={t('message.sound')} onClick={handleMenu}>
-          <IconSound size="20" type={sound === ChatSound.Off ? 'off' : 'on'} />
-        </button>
-        <div className={style.sound_list}>
-          <ActionList open={isMenu} onClose={handleMenu} size="l" triggerRef={soundRef} items={soundItems} />
-        </div>
-      </div>
       <button type="button" className={style.button} title={t('message.detail')} onClick={onContent}>
         <IconInfo size="20" />
       </button>
