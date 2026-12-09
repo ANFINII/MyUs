@@ -18,18 +18,11 @@ import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
-import CountLike from 'components/parts/Count/Like'
-import CountView from 'components/parts/Count/View'
 import Divide from 'components/parts/Divide'
-import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
-import SubscribeButton from 'components/widgets/Button/Subscribe'
 import CommentContent from 'components/widgets/Comment/Content'
 import CommentInput from 'components/widgets/Comment/Input'
-import MediaDescription from 'components/widgets/Media/Description'
-import Hashtags from 'components/widgets/Media/Hashtags'
-import MediaRelation from 'components/widgets/Media/Relation'
-import ProfileInfo from 'components/widgets/ProfileInfo'
+import MediaInfo from 'components/widgets/Media/Info'
 import View from 'components/widgets/View'
 import style from './Common.module.scss'
 
@@ -121,31 +114,29 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
   return (
     <div className={style.media_detail_left}>
       <section className={style.head}>
-        <VStack gap="4">
+        <MediaInfo
+          mediaPath={media.mediaPath}
+          ulid={media.ulid}
+          size="l"
+          viewCount={viewCount}
+          likeCount={likeCount}
+          isLike={isLike}
+          hashtags={hashtags}
+          channel={channel}
+          subscriberCount={subscriberCount}
+          isSubscribe={isSubscribe}
+          isSubscribeDisabled={isSubscribeDisabled}
+          isOwner={isOwner}
+          content={content}
+          isContentExpand={isContentView}
+          onLike={handleLike}
+          onSubscribe={handleSubscribe}
+          onHashtags={handleHashtags}
+          onContentExpand={handleContentView}
+        >
           <h1 title={title}>{title}</h1>
-
           <time className={style.media_detail_aria_1}>{formatDatetime(publishedAt)}</time>
-
-          <div className={style.media_detail_aria_2}>
-            <CountView viewCount={viewCount} />
-            <CountLike isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
-          </div>
-
-          <MediaRelation mediaPath={media.mediaPath} mediaUlid={media.ulid} isOwner={isOwner} />
-          <Hashtags hashtags={hashtags} mediaPath={media.mediaPath} mediaUlid={media.ulid} isOwner={isOwner} onUpdate={handleHashtags} />
-        </VStack>
-
-        <Divide />
-
-        <div>
-          <HStack gap="4" justify="between">
-            <ProfileInfo avatar={channel.avatar} ulid={channel.owner.ulid} name={channel.name} countLabel={t('count.subscribers')} count={subscriberCount} />
-            <div className={style.content_detail_p2}>
-              <SubscribeButton isSubscribe={isSubscribe} disabled={isSubscribeDisabled} count={subscriberCount} channel={channel} onSubscribe={handleSubscribe} />
-            </div>
-          </HStack>
-          <MediaDescription content={content} isExpand={isContentView} className={style.content_detail_p1} onExpand={handleContentView} />
-        </div>
+        </MediaInfo>
       </section>
 
       <section className={style.comment}>

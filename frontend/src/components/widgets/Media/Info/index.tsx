@@ -1,0 +1,73 @@
+import { useTranslation } from 'react-i18next'
+import { ChannelOut } from 'api/schema/channel'
+import { SubscribeOut } from 'api/schema/channel/subscribe'
+import { HashtagOut } from 'api/schema/media/metadata/hashtag'
+import { MediaPath } from 'utils/constants/enum'
+import cx from 'utils/functions/cx'
+import { useUser } from 'components/hooks/useUser'
+import CountLike from 'components/parts/Count/Like'
+import CountView from 'components/parts/Count/View'
+import Divide from 'components/parts/Divide'
+import HStack from 'components/parts/Stack/Horizontal'
+import VStack from 'components/parts/Stack/Vertical'
+import SubscribeButton from 'components/widgets/Button/Subscribe'
+import MediaDescription from 'components/widgets/Media/Description'
+import Hashtags from 'components/widgets/Media/Hashtags'
+import MediaRelation from 'components/widgets/Media/Relation'
+import ProfileInfo from 'components/widgets/ProfileInfo'
+import style from './Info.module.scss'
+
+interface Props {
+  mediaPath: MediaPath
+  ulid: string
+  size: 's' | 'l'
+  viewCount: number
+  likeCount: number
+  isLike: boolean
+  hashtags: HashtagOut[]
+  channel: ChannelOut
+  subscriberCount: number
+  isSubscribe: boolean
+  isSubscribeDisabled: boolean
+  isOwner: boolean
+  content: string
+  isContentExpand: boolean
+  children: React.ReactNode
+  onLike: () => void
+  onSubscribe: (data: SubscribeOut) => void
+  onHashtags: (hashtags: HashtagOut[]) => void
+  onContentExpand: () => void
+}
+
+export default function MediaInfo(props: Props): React.JSX.Element {
+  const { mediaPath, ulid, size, viewCount, likeCount, isLike, hashtags, channel, subscriberCount, isSubscribe, isSubscribeDisabled, isOwner, content, isContentExpand, children, onLike, onSubscribe, onHashtags, onContentExpand } = props
+
+  const { t } = useTranslation()
+  const { user } = useUser()
+
+  const iconSize = size === 's' ? '14' : '16'
+
+  return (
+    <>
+      <VStack gap="4">
+        {children}
+        <div className={cx(style.counts, style[size])}>
+          <CountView size={iconSize} viewCount={viewCount} />
+          <CountLike isLike={isLike} disable={!user.isActive} size={iconSize} count={likeCount} onClick={onLike} />
+        </div>
+        <MediaRelation mediaPath={mediaPath} mediaUlid={ulid} isOwner={isOwner} />
+        <Hashtags hashtags={hashtags} mediaPath={mediaPath} mediaUlid={ulid} isOwner={isOwner} onUpdate={onHashtags} />
+      </VStack>
+      <Divide />
+      <div>
+        <HStack gap="4" justify="between">
+          <ProfileInfo avatar={channel.avatar} ulid={channel.owner.ulid} name={channel.name} countLabel={t('count.subscribers')} count={subscriberCount} />
+          <div className={cx(style.subscribe, style[size])}>
+            <SubscribeButton isSubscribe={isSubscribe} disabled={isSubscribeDisabled} count={subscriberCount} channel={channel} onSubscribe={onSubscribe} />
+          </div>
+        </HStack>
+        <MediaDescription content={content} isExpand={isContentExpand} className={style.description} onExpand={onContentExpand} />
+      </div>
+    </>
+  )
+}
