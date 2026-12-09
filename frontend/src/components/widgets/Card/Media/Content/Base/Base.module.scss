@@ -1,19 +1,19 @@
 .content_base {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 
   .media_title {
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    height: 2.9em;
+    height: 40px;
     font-size: 14px;
     font-weight: 500;
-    line-height: 1.45;
+    line-height: 20px;
     word-break: auto-phrase;
     -webkit-line-clamp: 2;
     line-clamp: 2;
-    color: rgb(5, 10, 40);
+    color: rgb(20, 20, 20);
     overflow: hidden;
   }
 
@@ -21,7 +21,7 @@
     font-size: 12px;
     text-overflow: ellipsis;
     white-space: nowrap;
-    color: rgb(35, 40, 60);
+    color: rgb(50, 50, 50);
     overflow: hidden;
   }
 
@@ -50,6 +50,10 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
+
+    svg {
+      transform: translateY(0.5px);
+    }
   }
 
   .time {
