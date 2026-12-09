@@ -35,6 +35,11 @@
     &:hover {
       color: rgb(0, 100, 255);
     }
+
+    svg {
+      position: relative;
+      top: 1px;
+    }
   }
 }
 
