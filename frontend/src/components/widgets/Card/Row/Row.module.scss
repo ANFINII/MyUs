@@ -1,0 +1,11 @@
+.row {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+
+  .info {
+    flex: 1;
+    min-width: 0;
+    padding-bottom: 4px;
+  }
+}

@@ -2,7 +2,6 @@ import { Suspense, lazy } from 'react'
 import { useTranslation } from 'react-i18next'
 import { postAdvertiseView } from 'api/internal/advertise'
 import { AdvertiseOut } from 'api/schema/advertise'
-import cx from 'utils/functions/cx'
 import { isHttpsUrl } from 'utils/functions/validation'
 import AvatarLink from 'components/parts/Avatar/Link'
 import Button from 'components/parts/Button'
@@ -11,6 +10,8 @@ import ExImage from 'components/parts/ExImage'
 import AdvertiseFrame from 'components/widgets/Card/Advertise/Frame'
 import AdvertiseLabel from 'components/widgets/Card/Advertise/Label'
 import AdvertiseMeta from 'components/widgets/Card/Advertise/Meta'
+import CardRow from 'components/widgets/Card/Row'
+import CardThumbnail from 'components/widgets/Card/Thumbnail'
 import style from './Large.module.scss'
 
 const VideoPlayer = lazy(() => import('components/widgets/Video'))
@@ -79,12 +80,13 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
           </div>
         </div>
       ) : (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={cx(style.footer, style.compact)} onClick={handleView}>
-          <ExImage src={image} className={style.thumbnail} />
-          <div className={style.text}>
-            {heading}
-            {meta}
-          </div>
+        <a href={href} target="_blank" rel="noopener noreferrer" className={style.compact} onClick={handleView}>
+          <CardRow thumbnail={<CardThumbnail image={image} className={style.thumbnail} />}>
+            <div className={style.text}>
+              {heading}
+              {meta}
+            </div>
+          </CardRow>
         </a>
       )}
     </AdvertiseFrame>
