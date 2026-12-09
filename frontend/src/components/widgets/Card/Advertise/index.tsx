@@ -2,9 +2,11 @@ import { postAdvertiseView } from 'api/internal/advertise'
 import { AdvertiseOut } from 'api/schema/advertise'
 import cx from 'utils/functions/cx'
 import { isHttpsUrl } from 'utils/functions/validation'
-import CountStat from 'components/parts/Count/Stat'
 import ExImage from 'components/parts/ExImage'
 import HStack from 'components/parts/Stack/Horizontal'
+import AdvertiseFrame from 'components/widgets/Card/Advertise/Frame'
+import AdvertiseLabel from 'components/widgets/Card/Advertise/Label'
+import AdvertiseMeta from 'components/widgets/Card/Advertise/Meta'
 import style from './Advertise.module.scss'
 
 interface Props {
@@ -17,11 +19,13 @@ export default function AdvertiseCard(props: Props): React.JSX.Element {
   const { item, name = '', label = '' } = props
   const { ulid, title, url, image, video, viewCount } = item
 
+  const isFramed = label !== ''
+
   const handleView = () => postAdvertiseView(ulid)
 
   return (
-    <article className={cx(style.card, label !== '' && style.framed)}>
-      {label !== '' && <span className={style.label}>{label}</span>}
+    <AdvertiseFrame isFramed={isFramed} className={cx(style.card, isFramed && style.framed)}>
+      {isFramed && <AdvertiseLabel label={label} className={style.label} />}
       <a href={isHttpsUrl(url) ? url : undefined} target="_blank" rel="noopener noreferrer" className={style.link} onClick={handleView}>
         <HStack gap="6" align="stretch">
           {video ? (
@@ -33,13 +37,10 @@ export default function AdvertiseCard(props: Props): React.JSX.Element {
             <div title={title} className={style.title}>
               {title}
             </div>
-            <div className={style.meta}>
-              {name !== '' && <div className={style.name}>{name}</div>}
-              <CountStat type="view" count={viewCount} />
-            </div>
+            <AdvertiseMeta name={name} viewCount={viewCount} className={style.meta} />
           </div>
         </HStack>
       </a>
-    </article>
+    </AdvertiseFrame>
   )
 }
