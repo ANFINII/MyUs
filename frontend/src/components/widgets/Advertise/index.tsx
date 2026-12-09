@@ -22,24 +22,24 @@ export default function Advertise(props: Props): React.JSX.Element {
   const { userUlid, isVideoOnly = false, isAutoPlay = true, className } = props
 
   const { t } = useTranslation()
-  const [isGlobalOpen, setIsGlobalOpen] = useState<boolean | null>(null)
+  const globals = useQuery(globalAdvertisesQuery(isVideoOnly))
+  const personals = useQuery({ queryKey: queryKeys.userAdvertises(userUlid), queryFn: () => toQuery(getPersonalAdvertises(userUlid)), enabled: userUlid !== '' })
   const [isMore, setIsMore] = useState<boolean>(false)
-  const [openUlids, setOpenUlids] = useState<string[]>([])
-  const advertises = useQuery({ queryKey: queryKeys.userAdvertises(userUlid), queryFn: () => toQuery(getPersonalAdvertises(userUlid)), enabled: userUlid !== '' })
-  const globalAdvertises = useQuery(globalAdvertisesQuery(isVideoOnly))
+  const [isGlobal, setIsGlobal] = useState<boolean | null>(null)
+  const [personalUlids, setPersonalUlids] = useState<string[]>([])
 
-  const items = advertises.data?.items ?? []
-  const globalItems = globalAdvertises.data?.items ?? []
-  const isAdvertise = globalAdvertises.data?.isAdvertise ?? true
-  const isOpen = isGlobalOpen ?? isAdvertise
-  const isFolded = !isMore && items.length > FOLD_COUNT
-  const visibleItems = isFolded ? items.slice(0, FOLD_COUNT) : items
+  const personalItems = personals.data?.items ?? []
+  const globalItems = globals.data?.items ?? []
+  const isAdvertise = globals.data?.isAdvertise ?? true
+  const isOpen = isGlobal ?? isAdvertise
+  const isFolded = !isMore && personalItems.length > FOLD_COUNT
+  const visibleItems = isFolded ? personalItems.slice(0, FOLD_COUNT) : personalItems
 
-  const handleGlobalOpen = () => setIsGlobalOpen(!isOpen)
   const handleMore = () => setIsMore(true)
-  const handleChannelOpen = (ulid: string) => setOpenUlids(openUlids.includes(ulid) ? openUlids.filter((v) => v !== ulid) : [...openUlids, ulid])
+  const handleGlobal = () => setIsGlobal(!isOpen)
+  const handlePersonal = (ulid: string) => setPersonalUlids(personalUlids.includes(ulid) ? personalUlids.filter((v) => v !== ulid) : [...personalUlids, ulid])
 
-  if (items.length === 0 && globalItems.length === 0) return <></>
+  if (personalItems.length === 0 && globalItems.length === 0) return <></>
 
   return (
     <VStack gap="8" className={className}>
@@ -52,7 +52,7 @@ export default function Advertise(props: Props): React.JSX.Element {
           color="orange"
           isOpen={isOpen}
           isAutoPlay={isAutoPlay && isAdvertise}
-          onToggle={handleGlobalOpen}
+          onToggle={handleGlobal}
         />
       ))}
       {visibleItems.map((item) => (
@@ -62,9 +62,9 @@ export default function Advertise(props: Props): React.JSX.Element {
           name={item.author?.nickname ?? ''}
           label={t('advertise.channelLabel')}
           color="green"
-          isOpen={openUlids.includes(item.ulid)}
+          isOpen={personalUlids.includes(item.ulid)}
           isAutoPlay={isAutoPlay}
-          onToggle={() => handleChannelOpen(item.ulid)}
+          onToggle={() => handlePersonal(item.ulid)}
         />
       ))}
       {isFolded && <Button name={t('advertise.more')} onClick={handleMore} />}
