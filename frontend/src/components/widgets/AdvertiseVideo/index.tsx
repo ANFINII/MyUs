@@ -1,8 +1,9 @@
-import { MouseEvent, SyntheticEvent, useRef, useState } from 'react'
+import { SyntheticEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { postAdvertiseView } from 'api/internal/advertise'
 import { AdvertiseOut } from 'api/schema/advertise'
 import { isHttpsUrl } from 'utils/functions/validation'
+import AdvertiseLabel from 'components/widgets/Card/Advertise/Label'
 import style from './AdvertiseVideo.module.scss'
 
 const SKIP_SECONDS = 5
@@ -14,7 +15,7 @@ interface Props {
 
 export default function AdvertiseVideo(props: Props): React.JSX.Element {
   const { item, onEnd } = props
-  const { ulid, title, url, image, video } = item
+  const { ulid, url, image, video } = item
 
   const { t } = useTranslation()
   const [remain, setRemain] = useState<number>(SKIP_SECONDS)
@@ -35,17 +36,19 @@ export default function AdvertiseVideo(props: Props): React.JSX.Element {
   }
 
   const handleTime = (e: SyntheticEvent<HTMLVideoElement>) => setRemain(Math.max(SKIP_SECONDS - Math.floor(e.currentTarget.currentTime), 0))
-  const handlePlay = (e: MouseEvent<HTMLVideoElement>) => e.currentTarget.paused && e.currentTarget.play()
+  const href = isHttpsUrl(url) ? url : undefined
   const handleMute = () => setIsMuted(!isMuted)
   const handleView = () => postAdvertiseView(ulid)
+  const handleDetail = () => {
+    if (!href) return
+    handleView()
+    window.open(href, '_blank', 'noopener,noreferrer')
+  }
 
   return (
     <div className={style.advertise}>
-      <video src={video} poster={image} muted={isMuted} playsInline className={style.video} onCanPlay={handleCanPlay} onClick={handlePlay} onTimeUpdate={handleTime} onEnded={onEnd} onError={onEnd} />
-      <span className={style.badge}>{t('advertise.badge')}</span>
-      <a href={isHttpsUrl(url) ? url : undefined} target="_blank" rel="noopener noreferrer" className={style.link} onClick={handleView}>
-        {title}
-      </a>
+      <video src={video} poster={image} muted={isMuted} playsInline className={style.video} onCanPlay={handleCanPlay} onClick={handleDetail} onTimeUpdate={handleTime} onEnded={onEnd} onError={onEnd} />
+      <AdvertiseLabel label={t('advertise.globalLabel')} color="orange" className={style.badge} />
       <button type="button" className={style.mute} onClick={handleMute}>
         {isMuted ? t('advertise.unmute') : t('advertise.mute')}
       </button>
