@@ -63,7 +63,7 @@ export default function SectionNav(props: Props): React.JSX.Element {
                     </div>
                     {days >= 0 && (
                       <span className={cx(style.nav_days, days <= 3 && style.urgent)}>
-                        <IconClock size="11" />
+                        <IconClock size="11" className={style.nav_clock} />
                         {days === 0 ? t('message.lastDay') : t('message.daysLeft', { count: days })}
                       </span>
                     )}
