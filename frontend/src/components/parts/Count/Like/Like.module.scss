@@ -14,6 +14,11 @@
     &:hover:enabled {
       color: rgb(255, 100, 100);
     }
+
+    svg {
+      position: relative;
+      top: 1px;
+    }
   }
 
   .on {
