@@ -6,6 +6,7 @@ import cx from 'utils/functions/cx'
 import { isHttpsUrl } from 'utils/functions/validation'
 import Button from 'components/parts/Button'
 import ButtonExpand from 'components/parts/Button/Expand'
+import CountStat from 'components/parts/Count/Stat'
 import ExImage from 'components/parts/ExImage'
 import style from './Large.module.scss'
 
@@ -22,7 +23,7 @@ interface Props {
 
 export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
   const { item, name, label, isOpen, isAutoPlay, onToggle } = props
-  const { ulid, title, url, image, video } = item
+  const { ulid, title, url, image, video, viewCount } = item
 
   const { t } = useTranslation()
 
@@ -42,6 +43,7 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
         {title}
       </span>
       {name !== '' && <span className={style.name}>{name}</span>}
+      <CountStat type="view" count={viewCount} />
     </div>
   )
 

@@ -1,10 +1,9 @@
 import { postAdvertiseView } from 'api/internal/advertise'
 import { AdvertiseOut } from 'api/schema/advertise'
 import cx from 'utils/functions/cx'
-import { formatCount } from 'utils/functions/media/common'
 import { isHttpsUrl } from 'utils/functions/validation'
+import CountStat from 'components/parts/Count/Stat'
 import ExImage from 'components/parts/ExImage'
-import IconCaret from 'components/parts/Icon/Caret'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import style from './Advertise.module.scss'
@@ -36,10 +35,7 @@ export default function AdvertiseCard(props: Props): React.JSX.Element {
               {title}
             </div>
             {name !== '' && <div className={style.name}>{name}</div>}
-            <div className={style.font}>
-              <IconCaret size="14" className={style.margin} />
-              {formatCount(viewCount)}
-            </div>
+            <CountStat type="view" count={viewCount} />
           </VStack>
         </HStack>
       </a>

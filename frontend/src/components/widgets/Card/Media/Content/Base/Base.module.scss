@@ -46,16 +46,6 @@
     color: rgb(100, 100, 100);
   }
 
-  .stat {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-
-    svg {
-      transform: translateY(0.5px);
-    }
-  }
-
   .time {
     margin-left: auto;
   }
