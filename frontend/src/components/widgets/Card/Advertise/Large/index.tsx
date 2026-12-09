@@ -7,8 +7,10 @@ import { isHttpsUrl } from 'utils/functions/validation'
 import AvatarLink from 'components/parts/Avatar/Link'
 import Button from 'components/parts/Button'
 import ButtonExpand from 'components/parts/Button/Expand'
-import CountStat from 'components/parts/Count/Stat'
 import ExImage from 'components/parts/ExImage'
+import AdvertiseFrame from 'components/widgets/Card/Advertise/Frame'
+import AdvertiseLabel from 'components/widgets/Card/Advertise/Label'
+import AdvertiseMeta from 'components/widgets/Card/Advertise/Meta'
 import style from './Large.module.scss'
 
 const VideoPlayer = lazy(() => import('components/widgets/Video'))
@@ -44,17 +46,12 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
     </span>
   )
 
-  const meta = (
-    <div className={style.meta}>
-      {name !== '' && <span className={style.name}>{name}</span>}
-      <CountStat type="view" count={viewCount} />
-    </div>
-  )
+  const meta = <AdvertiseMeta name={name} viewCount={viewCount} className={style.meta} />
 
   return (
-    <article className={style.large}>
+    <AdvertiseFrame className={style.large}>
       <div className={style.header}>
-        <span className={style.label}>{label}</span>
+        <AdvertiseLabel label={label} />
         <ButtonExpand title={isOpen ? t('action.collapse') : t('action.expand')} size="s" isExpand={isOpen} onClick={onToggle} />
       </div>
       {isOpen && (
@@ -90,6 +87,6 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
           </div>
         </a>
       )}
-    </article>
+    </AdvertiseFrame>
   )
 }

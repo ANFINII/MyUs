@@ -1,8 +1,4 @@
 .large {
-  border: 1px solid rgb(225, 230, 240);
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(20, 30, 60, 0.08);
-  background: rgb(255, 255, 255);
   overflow: hidden;
 
   .header {
@@ -10,15 +6,6 @@
     justify-content: space-between;
     align-items: center;
     padding: 4px 4px 4px 10px;
-  }
-
-  .label {
-    padding: 0 6px;
-    font-size: 11px;
-    line-height: 18px;
-    color: rgb(95, 105, 120);
-    border: 1px solid rgb(180, 190, 205);
-    border-radius: 4px;
   }
 
   .media {
@@ -94,9 +81,6 @@
   }
 
   .meta {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
     flex: 1;
     min-width: 0;
   }
@@ -118,14 +102,6 @@
     -webkit-line-clamp: 2;
     line-clamp: 2;
     color: rgb(20, 20, 20);
-    overflow: hidden;
-  }
-
-  .name {
-    font-size: 12px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: rgb(50, 50, 50);
     overflow: hidden;
   }
 

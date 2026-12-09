@@ -6,10 +6,6 @@
   &.framed {
     gap: 10px;
     padding: 12px;
-    border: 1px solid rgb(225, 230, 240);
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(20, 30, 60, 0.08);
-    background: rgb(255, 255, 255);
   }
 
   .link {
@@ -32,9 +28,6 @@
     padding-bottom: 4px;
 
     .meta {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
       margin-top: auto;
     }
 
@@ -50,24 +43,10 @@
       color: rgb(20, 20, 20);
       overflow: hidden;
     }
-
-    .name {
-      font-size: 12px;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      color: rgb(50, 50, 50);
-      overflow: hidden;
-    }
   }
 
   .label {
     align-self: flex-start;
     flex-shrink: 0;
-    padding: 0 6px;
-    font-size: 11px;
-    line-height: 18px;
-    color: rgb(95, 105, 120);
-    border: 1px solid rgb(180, 190, 205);
-    border-radius: 4px;
   }
 }
