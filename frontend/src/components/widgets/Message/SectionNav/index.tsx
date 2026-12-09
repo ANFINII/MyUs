@@ -6,10 +6,10 @@ import { daysUntil } from 'utils/functions/datetime'
 import { useRouter } from 'components/hooks/useRouter'
 import ExImage from 'components/parts/ExImage'
 import IconArrow from 'components/parts/Icon/Arrow'
-import IconAward from 'components/parts/Icon/Award'
 import IconClock from 'components/parts/Icon/Clock'
 import IconResize from 'components/parts/Icon/Resize'
 import Resizer from 'components/parts/Resizer'
+import LimitedMark from 'components/widgets/LimitedMark'
 import style from './SectionNav.module.scss'
 
 interface Props {
@@ -56,7 +56,7 @@ export default function SectionNav(props: Props): React.JSX.Element {
                   </h3>
                   <div className={style.nav_sub}>
                     <div className={style.nav_by}>
-                      {item.isLimited && <IconAward size="12" className={style.nav_member} />}
+                      {item.isLimited && <LimitedMark />}
                       <p className={style.nav_channel} title={item.channel.name}>
                         {item.channel.name}
                       </p>
