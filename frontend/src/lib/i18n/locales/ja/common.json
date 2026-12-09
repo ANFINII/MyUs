@@ -1145,6 +1145,10 @@
       "trend": "注目",
       "new": "新着"
     },
+    "trend": {
+      "title": "注目のタグ",
+      "count": "{{count}} 件の Quip"
+    },
     "image": {
       "label": "画像",
       "add": "画像を追加",

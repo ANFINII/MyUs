@@ -66,6 +66,11 @@ export interface QuipOut {
   reposter?: AuthorOut
 }
 
+export interface QuipHashtagTrendOut {
+  name: string
+  count: number
+}
+
 export interface QuipRepostOut {
   repostCount: number
   isRepost: boolean

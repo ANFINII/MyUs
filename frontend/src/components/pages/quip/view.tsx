@@ -18,6 +18,7 @@ import Link from 'components/parts/Link'
 import Tabs from 'components/parts/Tabs'
 import QuipCreateModal from 'components/widgets/Modal/QuipCreate'
 import QuipItem from 'components/widgets/Quip/Item'
+import QuipTrend from 'components/widgets/Quip/Trend'
 import style from './Quip.module.scss'
 
 interface Props {
@@ -75,26 +76,29 @@ export default function Quips(props: Props): React.JSX.Element {
 
   return (
     <Main title="Quip" size="m" isHeader={false}>
-      <div className={style.quip}>
-        {hashtag ? (
-          <div className={style.header}>
-            <h1 className={style.title}>#{hashtag}</h1>
-            <Link href="/quip" className={style.all}>
-              {t('quip.all')}
-            </Link>
-          </div>
-        ) : (
-          <Tabs items={tabItems} selected={tab} className={style.tabs} onSelect={handleTab} />
-        )}
-        {quips.length === 0 && <p className={style.empty}>{t('quip.empty')}</p>}
-        {quips.map((quip) => (
-          <QuipItem key={quip.ulid} quip={quip} onDelete={handleDelete} />
-        ))}
-        {isMore && (
-          <div className={style.more}>
-            <Button color="white" size="s" name={t('quip.more')} loading={loading} onClick={handleMore} />
-          </div>
-        )}
+      <div className={style.page}>
+        <div className={style.quip}>
+          {hashtag ? (
+            <div className={style.header}>
+              <h1 className={style.title}>#{hashtag}</h1>
+              <Link href="/quip" className={style.all}>
+                {t('quip.all')}
+              </Link>
+            </div>
+          ) : (
+            <Tabs items={tabItems} selected={tab} className={style.tabs} onSelect={handleTab} />
+          )}
+          {quips.length === 0 && <p className={style.empty}>{t('quip.empty')}</p>}
+          {quips.map((quip) => (
+            <QuipItem key={quip.ulid} quip={quip} onDelete={handleDelete} />
+          ))}
+          {isMore && (
+            <div className={style.more}>
+              <Button color="white" size="s" name={t('quip.more')} loading={loading} onClick={handleMore} />
+            </div>
+          )}
+        </div>
+        <QuipTrend className={style.side} />
       </div>
       {user.isActive && (
         <button type="button" className={style.fab} aria-label={t('quip.submit')} onClick={handleModal}>

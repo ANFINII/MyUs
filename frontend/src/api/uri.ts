@@ -145,6 +145,7 @@ export const apiMessageAi = base + '/media/interaction/message/ai'
 export const apiQuips = base + '/quip'
 export const apiQuipTimeline = base + '/quip/timeline'
 export const apiQuipTrend = base + '/quip/trend'
+export const apiQuipHashtagTrend = base + '/quip/hashtag/trend'
 export const apiQuip = (ulid: string) => base + `/quip/${ulid}`
 export const apiQuipNotes = (ulid: string) => base + `/quip/${ulid}/note`
 export const apiQuipNote = (ulid: string, noteUlid: string) => base + `/quip/${ulid}/note/${noteUlid}`

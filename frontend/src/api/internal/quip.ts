@@ -1,7 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { QuipCreateIn, QuipListIn, QuipNoteIn, QuipOut, QuipRepostOut, QuipTimelineIn, QuipUpdateIn } from 'api/schema/quip'
-import { apiQuip, apiQuipNote, apiQuipNotes, apiQuipRepost, apiQuips, apiQuipTimeline, apiQuipTrend } from 'api/uri'
+import { QuipCreateIn, QuipHashtagTrendOut, QuipListIn, QuipNoteIn, QuipOut, QuipRepostOut, QuipTimelineIn, QuipUpdateIn } from 'api/schema/quip'
+import { apiQuip, apiQuipHashtagTrend, apiQuipNote, apiQuipNotes, apiQuipRepost, apiQuips, apiQuipTimeline, apiQuipTrend } from 'api/uri'
 import { QuipTab } from 'utils/constants/enum'
 import { assertUnexpected } from 'utils/functions/common'
 import { camelSnake } from 'utils/functions/convert'
@@ -16,6 +16,10 @@ export const getQuipTimeline = async (params: QuipTimelineIn): Promise<ApiOut<Qu
 
 export const getQuipTrend = async (params: QuipTimelineIn): Promise<ApiOut<QuipOut[]>> => {
   return await apiOut(apiClient('json').get(apiQuipTrend, { params }))
+}
+
+export const getQuipHashtagTrend = async (): Promise<ApiOut<QuipHashtagTrendOut[]>> => {
+  return await apiOut(apiClient('json').get(apiQuipHashtagTrend))
 }
 
 export const getQuips = async (params: QuipListIn): Promise<ApiOut<QuipOut[]>> => {

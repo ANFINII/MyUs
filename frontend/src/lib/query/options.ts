@@ -14,7 +14,7 @@ import { getHome, getVideosMe, getAudiosMe, getBlogsMe, getComicsMe, getPictures
 import { getCategories } from 'api/internal/media/metadata/category'
 import { getRelation, getRelationChildren } from 'api/internal/media/metadata/relation'
 import { getPaymentAdPrice, getPaymentMembership, getPaymentPlans, getPaymentSeller, getPaymentSubscription } from 'api/internal/payment'
-import { getQuip, getQuips, getQuipsByTab } from 'api/internal/quip'
+import { getQuip, getQuipHashtagTrend, getQuips, getQuipsByTab } from 'api/internal/quip'
 import { getFollowees, getFollowers, getUserMe, getUserpage, getUserpageAdvertises, getUserpageMedia } from 'api/internal/user'
 import { getSettingCustom, getSettingMypage, getSettingNotification, getSettingProfile } from 'api/internal/user/setting'
 import { AdvertisePriceIn } from 'api/schema/advertise'
@@ -57,6 +57,7 @@ export const messageLinksQuery = (ulids: string[]) =>
 
 export const quipsQuery = (tab: QuipTab, hashtag: string) =>
   queryOptions({ queryKey: queryKeys.quips(tab, hashtag), queryFn: () => toQuery(hashtag ? getQuips({ hashtag, ...quipParams }) : getQuipsByTab(tab, quipParams)), refetchOnMount: false })
+export const quipHashtagTrendQuery = () => queryOptions({ queryKey: queryKeys.quipHashtagTrend, queryFn: () => toQuery(getQuipHashtagTrend()), refetchOnMount: false })
 export const quipQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.quip(ulid), queryFn: () => toQuery(getQuip(ulid)), refetchOnMount: false })
 
 export const seriesQuery = (ulid: string) => queryOptions({ queryKey: queryKeys.mediaSeries(ulid), queryFn: () => toQuery(getSeries(ulid)), refetchOnMount: false })
