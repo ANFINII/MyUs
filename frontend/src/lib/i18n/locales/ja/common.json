@@ -2026,7 +2026,7 @@
       "children": "派生作品 {{count}}件",
       "title": "派生作品",
       "none": "公開している派生作品はありません",
-      "select": "親作品を関連付ける",
+      "select": "親作品を選ぶ",
       "placeholder": "作品の名前で検索",
       "search": "検索",
       "removeList": "派生作品を外す"
