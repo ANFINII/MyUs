@@ -3,6 +3,8 @@ import cx from 'utils/functions/cx'
 import { useDatetime } from 'components/hooks/useDatetime'
 import CountStat from 'components/parts/Count/Stat'
 import IconAward from 'components/parts/Icon/Award'
+import CardName from 'components/widgets/Card/Name'
+import CardTitle from 'components/widgets/Card/Title'
 import style from './Base.module.scss'
 
 interface Props {
@@ -19,13 +21,11 @@ export default function CardMediaContentBase(props: Props): React.JSX.Element {
 
   return (
     <div className={cx(style.content_base, isSide && style.side)}>
-      <div title={title} className={style.media_title}>
-        {title}
-      </div>
-      <div className={style.channel}>
+      <CardTitle title={title} lines={isSide ? 3 : 2} />
+      <CardName className={style.channel}>
         {isLimited && <IconAward size="12" className={style.limited} />}
         <span>{name}</span>
-      </div>
+      </CardName>
       <div className={style.stats}>
         <CountStat type="view" count={viewCount} />
         <CountStat type="like" count={likeCount} />

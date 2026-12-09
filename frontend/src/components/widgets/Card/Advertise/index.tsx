@@ -7,6 +7,7 @@ import AdvertiseLabel from 'components/widgets/Card/Advertise/Label'
 import AdvertiseMeta from 'components/widgets/Card/Advertise/Meta'
 import CardRow from 'components/widgets/Card/Row'
 import CardThumbnail from 'components/widgets/Card/Thumbnail'
+import CardTitle from 'components/widgets/Card/Title'
 import style from './Advertise.module.scss'
 
 interface Props {
@@ -29,9 +30,7 @@ export default function AdvertiseCard(props: Props): React.JSX.Element {
       <a href={isHttpsUrl(url) ? url : undefined} target="_blank" rel="noopener noreferrer" className={style.link} onClick={handleView}>
         <CardRow thumbnail={<CardThumbnail image={image} video={video} />}>
           <div className={style.content}>
-            <div title={title} className={style.title}>
-              {title}
-            </div>
+            <CardTitle title={title} lines={3} />
             <AdvertiseMeta name={name} viewCount={viewCount} className={style.meta} />
           </div>
         </CardRow>
