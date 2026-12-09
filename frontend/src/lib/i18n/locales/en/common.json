@@ -1185,6 +1185,8 @@
     "period": "Ends {{datetime}}",
     "noPeriod": "No end date",
     "expiresAt": "You can join until {{datetime}}",
+    "daysLeft": "{{count}} days left",
+    "lastDay": "Ends today",
     "addReaction": "Add reaction",
     "linkNotJoined": "Only members can view this message",
     "poll": {
