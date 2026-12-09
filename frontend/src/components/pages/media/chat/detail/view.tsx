@@ -375,7 +375,7 @@ export default function ChatDetail(props: Props): React.JSX.Element {
       <MediaDetail isPublished={detail.isPublished}>
         <div className={style.chat_section}>
           <div className={style.body_row}>
-            <SectionNav navRef={navRef} list={list} isDrawer={isDrawer} onNav={handleNav} onDrawer={handleDrawer} onResize={handleResize} />
+            <SectionNav navRef={navRef} ulid={detail.ulid} list={list} isDrawer={isDrawer} onNav={handleNav} onDrawer={handleDrawer} onResize={handleResize} />
             <div className={style.main_area}>
               <div className={style.main_column}>
                 <SectionHeader detail={headerDetail} sound={sound} onDrawer={handleDrawer} onContent={handleContent} onSound={handleSound} />

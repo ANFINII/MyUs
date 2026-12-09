@@ -1171,6 +1171,8 @@
     "period": "期間 {{datetime}}",
     "noPeriod": "期間 無期限",
     "expiresAt": "参加できる期限 {{datetime}}",
+    "daysLeft": "あと{{count}}日",
+    "lastDay": "今日まで",
     "addReaction": "リアクションを付ける",
     "linkNotJoined": "参加者だけが見られるメッセージです",
     "poll": {

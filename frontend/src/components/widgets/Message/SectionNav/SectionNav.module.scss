@@ -62,6 +62,11 @@
         background: rgb(245, 245, 245);
       }
 
+      &.current {
+        box-shadow: inset 3px 0 0 rgb(40, 130, 255);
+        background: rgb(245, 250, 255);
+      }
+
       .nav_thumbnail {
         height: auto;
         aspect-ratio: 16 / 9;
@@ -91,6 +96,44 @@
         .nav_channel {
           font-size: 12px;
           color: rgb(120, 120, 120);
+        }
+
+        .nav_sub {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          min-width: 0;
+
+          .nav_by {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex: 1;
+            min-width: 0;
+          }
+
+          .nav_channel {
+            min-width: 0;
+          }
+
+          .nav_member {
+            flex-shrink: 0;
+            color: rgb(200, 150, 0);
+          }
+        }
+
+        .nav_days {
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+          flex-shrink: 0;
+          font-size: 11px;
+          white-space: nowrap;
+          color: rgb(120, 120, 120);
+
+          &.urgent {
+            color: rgb(250, 130, 0);
+          }
         }
       }
     }
