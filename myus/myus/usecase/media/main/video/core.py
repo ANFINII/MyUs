@@ -404,6 +404,9 @@ def update_video(user_id: int, ulid: str, input: VideoUpdateDTO, thumbnail: Uplo
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
+    if thumbnail is not None:
+        delete_stored_files([obj.thumbnail], public_storage())
+
     if update_data.video != obj.video:
         delete_video_files(obj.video)
 

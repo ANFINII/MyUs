@@ -428,6 +428,9 @@ def update_chat(user_id: int, ulid: str, input: ChatUpdateDTO, thumbnail: Upload
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
+    if thumbnail is not None:
+        delete_stored_files([obj.thumbnail], public_storage())
+
     extended_user_ids = save_ret.ok_value
     for extended_user_id in extended_user_ids:
         extend_notification_ret = create_notification_data(user_id, extended_user_id, NotificationTypeNo.EXTEND, obj.id, NotificationObjectType.CHAT)

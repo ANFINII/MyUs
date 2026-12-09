@@ -434,6 +434,9 @@ def update_picture(user_id: int, ulid: str, input: PictureUpdateDTO, new_images:
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
 
+    if thumbnail != obj.thumbnail:
+        delete_stored_files([obj.thumbnail], public_storage())
+
     if not obj.is_published and input.is_published:
         notification_ret = create_publish_notification_data(user_id, NotificationTypeNo.PICTURE, obj.id, NotificationObjectType.PICTURE)
         if notification_ret.is_err:
