@@ -60,6 +60,8 @@
   }
 
   .title {
+    position: relative;
+    top: -1px;
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
