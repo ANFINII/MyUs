@@ -53,7 +53,7 @@ def get_media_relation(media_type: MediaType, ulid: str) -> Result[RelationDTO, 
 
 
 @Result.shield_exception()
-def get_relation_children(user_id: int | None, media_type: MediaType, ulid: str) -> Result[RelationChildrenDTO, FindError]:
+def get_relation_children(user_id: int | None, media_type: MediaType, ulid: str, sort: MediaSort) -> Result[RelationChildrenDTO, FindError]:
     media_ret = get_relation_media_data(media_type, ulid, True)
     if media_ret.is_err:
         return Result.err(media_ret.err_value)
@@ -68,27 +68,27 @@ def get_relation_children(user_id: int | None, media_type: MediaType, ulid: str)
         return Result.err(children_ret.err_value)
 
     children = children_ret.ok_value
-    videos_ret = get_videos(media_ids=children[MediaType.VIDEO], sort=MediaSort.LATEST, limit=0)
+    videos_ret = get_videos(media_ids=children[MediaType.VIDEO], user_id=user_id, sort=sort, limit=0)
     if videos_ret.is_err:
         return Result.err(videos_ret.err_value)
 
-    audios_ret = get_audios(media_ids=children[MediaType.AUDIO], sort=MediaSort.LATEST, limit=0)
+    audios_ret = get_audios(media_ids=children[MediaType.AUDIO], user_id=user_id, sort=sort, limit=0)
     if audios_ret.is_err:
         return Result.err(audios_ret.err_value)
 
-    blogs_ret = get_blogs(media_ids=children[MediaType.BLOG], sort=MediaSort.LATEST, limit=0)
+    blogs_ret = get_blogs(media_ids=children[MediaType.BLOG], user_id=user_id, sort=sort, limit=0)
     if blogs_ret.is_err:
         return Result.err(blogs_ret.err_value)
 
-    comics_ret = get_comics(media_ids=children[MediaType.COMIC], sort=MediaSort.LATEST, limit=0)
+    comics_ret = get_comics(media_ids=children[MediaType.COMIC], user_id=user_id, sort=sort, limit=0)
     if comics_ret.is_err:
         return Result.err(comics_ret.err_value)
 
-    pictures_ret = get_pictures(media_ids=children[MediaType.PICTURE], sort=MediaSort.LATEST, limit=0)
+    pictures_ret = get_pictures(media_ids=children[MediaType.PICTURE], user_id=user_id, sort=sort, limit=0)
     if pictures_ret.is_err:
         return Result.err(pictures_ret.err_value)
 
-    chats_ret = get_chats(media_ids=children[MediaType.CHAT], sort=MediaSort.LATEST, limit=0)
+    chats_ret = get_chats(media_ids=children[MediaType.CHAT], user_id=user_id, sort=sort, limit=0)
     if chats_ret.is_err:
         return Result.err(chats_ret.err_value)
 

@@ -2,10 +2,9 @@ import { TFunction } from 'i18next'
 import { getLocale } from 'lib/i18n'
 import { HomeOut } from 'api/schema/media'
 import { RelationItemOut } from 'api/schema/media/metadata/relation'
-import { CommentType, MediaType, RelationSort } from 'utils/constants/enum'
+import { CommentType, MediaType } from 'utils/constants/enum'
 import { mediaPathMap, pageTitleMap } from 'utils/constants/map'
 import { assertUnexpected } from 'utils/functions/common'
-import { toDate } from 'utils/functions/datetime'
 
 export const SKIP_SECONDS = 10
 
@@ -110,24 +109,6 @@ export const removeMediaLinks = (text: string, items: { href: string }[]): strin
     .sort((a, b) => b.href.length - a.href.length)
     .reduce((acc, item) => acc.replaceAll(item.href, ''), text)
     .trim()
-
-const sortRelationList = <T extends { publishedAt: Date; viewCount: number }>(list: T[], sort: RelationSort): T[] =>
-  [...list].sort((a, b) => {
-    const published = toDate(b.publishedAt).getTime() - toDate(a.publishedAt).getTime()
-    return sort === RelationSort.Popular ? b.viewCount - a.viewCount || published : published
-  })
-
-export const sortRelation = (media: HomeOut, sort: RelationSort): HomeOut => {
-  const { videos, audios, blogs, comics, pictures, chats } = media
-  return {
-    videos: sortRelationList(videos, sort),
-    audios: sortRelationList(audios, sort),
-    blogs: sortRelationList(blogs, sort),
-    comics: sortRelationList(comics, sort),
-    pictures: sortRelationList(pictures, sort),
-    chats: sortRelationList(chats, sort),
-  }
-}
 
 export const relationItems = (media: HomeOut): (RelationItemOut & { thumbnail: string; channelName: string })[] => {
   const { videos, audios, blogs, comics, pictures, chats } = media

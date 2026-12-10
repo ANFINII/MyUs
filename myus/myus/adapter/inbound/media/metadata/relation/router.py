@@ -6,7 +6,7 @@ from myus.usecase.media.metadata.relation.dto import RelationParentDTO
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, ValidationError
 from myus.utils.enum.error import ErrorType
-from myus.utils.enum.media import MediaType
+from myus.utils.enum.media import MediaSort, MediaType
 from .convert import convert_relation_items
 from .schema import RelationOut, RelationChildrenOut, RelationIn, RelationParentOut
 from ...main.audio.convert import convert_audios
@@ -77,15 +77,15 @@ class RelationAPI:
 
     @staticmethod
     @router.get("/{media_type}/{ulid}/children", response={200: RelationChildrenOut, 400: ErrorOut, 500: ErrorOut})
-    def list_child(request: HttpRequest, media_type: MediaType, ulid: str):
-        log.info("request", media_type=media_type, ulid=ulid)
+    def list_child(request: HttpRequest, media_type: MediaType, ulid: str, sort: MediaSort):
+        log.info("request", media_type=media_type, ulid=ulid, sort=sort)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
             return 500, ErrorOut(type=ErrorType.INTERNAL, message="Internal Server Error")
 
         user_id = user_id_ret.ok_value
-        ret = get_relation_children(user_id, media_type, ulid)
+        ret = get_relation_children(user_id, media_type, ulid, sort)
         if ret.is_err:
             message = ret.err_value.message
             match ret.err_value:

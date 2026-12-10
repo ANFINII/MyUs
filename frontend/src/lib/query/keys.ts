@@ -2,7 +2,7 @@ import { AdvertisePriceIn } from 'api/schema/advertise'
 import { AnalyticsAiHistoryIn, AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { SearchIn } from 'api/schema/common'
 import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
-import { AnalyticsPeriod, QuipTab } from 'utils/constants/enum'
+import { AnalyticsPeriod, MediaSort, QuipTab } from 'utils/constants/enum'
 
 // invalidateQueries で前方一致させるため、配列の先頭から粒度が細かくなるように定義する
 export const queryKeys = {
@@ -22,7 +22,7 @@ export const queryKeys = {
   mediaPlaylists: ['media', 'playlist'] as const,
   mediaPlaylist: (ulid: string) => ['media', 'playlist', ulid] as const,
   mediaRelation: (mediaType: string, ulid: string) => ['media', 'relation', mediaType, ulid] as const,
-  mediaRelationChildren: (mediaType: string, ulid: string) => ['media', 'relation', mediaType, ulid, 'children'] as const,
+  mediaRelationChildren: (mediaType: string, ulid: string, sort: MediaSort) => ['media', 'relation', mediaType, ulid, 'children', sort] as const,
   mediaBlogs: (params: SearchIn) => ['media', 'blog', params] as const,
   mediaBlog: (ulid: string) => ['media', 'blog', ulid] as const,
   mediaComics: (params: SearchIn) => ['media', 'comic', params] as const,

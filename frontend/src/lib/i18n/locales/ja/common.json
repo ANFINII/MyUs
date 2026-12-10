@@ -2044,11 +2044,7 @@
       "view": "関連作品を見る",
       "placeholder": "作品の名前で検索",
       "search": "検索",
-      "removeList": "関連を外す",
-      "sort": {
-        "latest": "新しい順",
-        "popular": "人気順"
-      }
+      "removeList": "関連を外す"
     },
     "audio": {
       "hiresTitle": "ハイレゾ音源",

@@ -1,13 +1,14 @@
-import { ChangeEvent, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { deleteRelationChild } from 'api/internal/media/metadata/relation'
 import { RelationChildrenOut, RelationItemOut } from 'api/schema/media/metadata/relation'
-import { Fetch, FetchError, RelationSort } from 'utils/constants/enum'
+import { Fetch, FetchError, MediaSort } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
-import { relationItems, sortRelation } from 'utils/functions/media/common'
+import { MEDIA_SORTS } from 'utils/functions/common'
+import { relationItems } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
@@ -15,20 +16,21 @@ import Avatar from 'components/parts/Avatar'
 import Button from 'components/parts/Button'
 import ExImage from 'components/parts/ExImage'
 import IconChevron from 'components/parts/Icon/Chevron'
-import SelectBox from 'components/parts/Input/SelectBox'
 import Link from 'components/parts/Link'
 import HStack from 'components/parts/Stack/Horizontal'
 import MediaIndexList from 'components/widgets/Card/MediaIndexList'
 import ParentLabel from 'components/widgets/ParentLabel'
+import SortSelect from 'components/widgets/SortSelect'
 import Empty from 'components/widgets/Status/Empty'
 import style from './Relation.module.scss'
 
 interface Props {
   data: RelationChildrenOut
+  sort: MediaSort
 }
 
 export default function MediaRelationChildren(props: Props): React.JSX.Element {
-  const { data } = props
+  const { data, sort } = props
   const { isOwner, parent, children } = data
 
   const queryClient = useQueryClient()
@@ -36,18 +38,10 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
   const { formatNumericDate } = useDatetime()
   const { handleToast } = useToast()
   const [isRemove, setIsRemove] = useState<boolean>(false)
-  const [sort, setSort] = useState<RelationSort>(RelationSort.Latest)
 
-  const sortedChildren = sortRelation(children, sort)
-  const items = relationItems(sortedChildren)
-  const sortOptions = Object.values(RelationSort).map((value) => ({ label: t(`media.relation.sort.${value}`), value }))
+  const items = relationItems(children)
 
   const handleRemove = () => setIsRemove(!isRemove)
-
-  const handleSort = (e: ChangeEvent<HTMLSelectElement>) => {
-    const next = Object.values(RelationSort).find((value) => value === e.target.value)
-    if (next) setSort(next)
-  }
 
   const handleDelete = (item: RelationItemOut) => async () => {
     const ret = await deleteRelationChild(parent.mediaType, parent.ulid, item.mediaType, item.ulid)
@@ -56,7 +50,7 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
       return
     }
     const keep = <T extends { ulid: string }>(list: T[]): T[] => list.filter((m) => m.ulid !== item.ulid)
-    queryClient.setQueryData<RelationChildrenOut>(queryKeys.mediaRelationChildren(parent.mediaType, parent.ulid), (prev) => {
+    queryClient.setQueryData<RelationChildrenOut>(queryKeys.mediaRelationChildren(parent.mediaType, parent.ulid, sort), (prev) => {
       if (!prev) return prev
       const { videos, audios, blogs, comics, pictures, chats } = prev.children
       return { ...prev, children: { videos: keep(videos), audios: keep(audios), blogs: keep(blogs), comics: keep(comics), pictures: keep(pictures), chats: keep(chats) } }
@@ -68,7 +62,7 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
     items.length > 0 ? (
       <HStack gap="2">
         {isOwner && <Button color="white" name={isRemove ? t('status.back') : t('media.relation.removeList')} onClick={handleRemove} />}
-        <SelectBox value={sort} options={sortOptions} onChange={handleSort} />
+        <SortSelect value={sort} sorts={MEDIA_SORTS} />
       </HStack>
     ) : undefined
 
@@ -109,7 +103,7 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
           ))}
         </ul>
       ) : (
-        <MediaIndexList media={sortedChildren} />
+        <MediaIndexList media={children} />
       )}
     </Main>
   )
