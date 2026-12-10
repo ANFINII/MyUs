@@ -21,16 +21,9 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 2px;
+    gap: 4px;
     flex: 1;
     min-width: 0;
-  }
-
-  .parent_head {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    max-width: 100%;
   }
 
   .label {
@@ -46,22 +39,30 @@
     background: rgb(255, 245, 200);
   }
 
-  .title {
-    font-size: 16px;
-    font-weight: 700;
+  .parent_info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
   }
 
-  .channel {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+  .parent_lines {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 20px;
   }
 
   .meta {
     display: flex;
-    align-items: center;
     gap: 12px;
     font-size: 12px;
+    line-height: 16px;
     color: rgb(120, 120, 120);
   }
 

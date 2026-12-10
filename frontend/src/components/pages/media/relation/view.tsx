@@ -60,21 +60,21 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
   return (
     <Main title={t('media.relation.title')} button={button}>
       <Link href={`/media/${mediaPathMap[parent.mediaType]}/${parent.ulid}`} className={style.parent}>
-        <ExImage src={parent.thumbnail} alt={parent.title} width="80" height="45" className={style.parent_thumbnail} />
+        <ExImage src={parent.thumbnail} alt={parent.title} width="104" height="58" className={style.parent_thumbnail} />
         <span className={style.parent_text}>
-          <span className={style.parent_head}>
-            <span className={style.label}>
-              <IconBadge size="12" />
-              {t('media.relation.parents')}
-            </span>
-            <span className={style.title}>{parent.title}</span>
+          <span className={style.label}>
+            <IconBadge size="12" />
+            {t('media.relation.parents')}
           </span>
-          <span className={style.meta}>
-            <span className={style.channel}>
-              <Avatar src={parent.channelAvatar} size="20" title={parent.channelName} />
-              {parent.channelName}
+          <span className={style.parent_info}>
+            <Avatar src={parent.channelAvatar} size="32" title={parent.channelName} />
+            <span className={style.parent_lines}>
+              <span className={style.title}>{parent.title}</span>
+              <span className={style.meta}>
+                <span>{parent.channelName}</span>
+                <span>{formatNumericDate(parent.publishedAt)}</span>
+              </span>
             </span>
-            <span>{formatNumericDate(parent.publishedAt)}</span>
           </span>
         </span>
         <span className={style.go}>
