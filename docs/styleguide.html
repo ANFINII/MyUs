@@ -176,8 +176,21 @@
         background: #f6f7f9;
       }
       .vt code,
-      .vt th {
+      .vt th,
+      .vt td:first-child {
         white-space: nowrap;
+      }
+      .vt.sw4 {
+        table-layout: fixed;
+      }
+      .vt.sw4 th:nth-child(1) {
+        width: 80px;
+      }
+      .vt.sw4 th:nth-child(2) {
+        width: 200px;
+      }
+      .vt.sw4 th:nth-child(3) {
+        width: 56px;
       }
       .bar {
         display: inline-block;
@@ -310,6 +323,7 @@
         align-items: center;
         width: 32px;
         height: 32px;
+        padding: 0;
         margin: 0 -2px 0 0;
         color: rgb(255, 255, 255);
         border: none;
@@ -2049,13 +2063,13 @@
           SCSS の <code>border</code>・<code>outline</code> の色を、状態ごとに数えたものです。回数は使っている場所の数です。
         </p>
         <h3>通常</h3>
-        <table class="vt">
+        <table class="vt sw4">
           <thead>
             <tr><th>見本</th><th>値</th><th>回数</th><th>使う場所</th></tr>
           </thead>
           <tbody>
             <tr class="grp"><td colspan="4">灰・白・黒</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(255, 255, 255); width: 56px"></span></td><td><code>rgb(255, 255, 255)</code></td><td>6</td><td>Chart・ColorMenu・Graph・MediaLink・Userpage・Video</td></tr>
+            <tr><td><span class="demo" style="background: rgb(0, 0, 0); border: 2px solid rgb(255, 255, 255); width: 56px"></span></td><td><code>rgb(255, 255, 255)</code></td><td>6</td><td>Chart・ColorMenu・Graph・MediaLink・Userpage・Video</td></tr>
             <tr><td><span class="demo" style="background: rgb(0, 0, 0); border: 2px solid rgba(255, 255, 255, 0.3); width: 56px"></span></td><td><code>rgba(255, 255, 255, 0.3)</code></td><td>5</td><td>AdvertiseVideo・BlogArticle・Guide・Video</td></tr>
             <tr><td><span class="demo" style="background: rgb(0, 0, 0); border: 2px solid rgba(255, 255, 255, 0.1); width: 56px"></span></td><td><code>rgba(255, 255, 255, 0.1)</code></td><td>3</td><td>Lyric・Video</td></tr>
             <tr><td><span class="demo" style="background: rgb(0, 0, 0); border: 2px solid rgba(255, 255, 255, 0.5); width: 56px"></span></td><td><code>rgba(255, 255, 255, 0.5)</code></td><td>1</td><td>AdvertiseVideo</td></tr>
@@ -2076,7 +2090,7 @@
             <tr class="grp"><td colspan="4">青みの灰</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(230, 235, 245); width: 56px"></span></td><td><code>rgb(230, 235, 245)</code></td><td>40</td><td>BlogDetail・Card・ColorMenu・Common・DataTable・DateSelect・Guide・MentionList・Mobile・Modal・Pager・Profile・Quip・QuipTrend・SectionContent・TextEditor・Thumbnail・tiptap</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(206, 210, 224); width: 56px"></span></td><td><code>rgb(206, 210, 224)</code></td><td>1</td><td>Toc</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(180, 190, 205); width: 56px"></span></td><td><code>rgb(180, 190, 205)</code></td><td>1</td><td>Label</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(180, 190, 205); width: 56px"></span></td><td><code>rgb(180, 190, 205)</code></td><td>1</td><td>AdvertiseLabel</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(110, 115, 130); width: 56px"></span></td><td><code>rgb(110, 115, 130)</code></td><td>1</td><td>SelectionBar</td></tr>
             <tr class="grp"><td colspan="4">青</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(220, 230, 250); width: 56px"></span></td><td><code>rgb(220, 230, 250)</code></td><td>1</td><td>Guide</td></tr>
@@ -2105,7 +2119,7 @@
           </tbody>
         </table>
         <h3>ホバー</h3>
-        <table class="vt">
+        <table class="vt sw4">
           <thead>
             <tr><th>見本</th><th>値</th><th>回数</th><th>使う場所</th></tr>
           </thead>
@@ -2123,13 +2137,13 @@
           </tbody>
         </table>
         <h3>フォーカス</h3>
-        <table class="vt">
+        <table class="vt sw4">
           <thead>
             <tr><th>見本</th><th>値</th><th>回数</th><th>使う場所</th></tr>
           </thead>
           <tbody>
             <tr class="grp"><td colspan="4">灰・白・黒</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(255, 255, 255); width: 56px"></span></td><td><code>rgb(255, 255, 255)</code></td><td>1</td><td>Video</td></tr>
+            <tr><td><span class="demo" style="background: rgb(0, 0, 0); border: 2px solid rgb(255, 255, 255); width: 56px"></span></td><td><code>rgb(255, 255, 255)</code></td><td>1</td><td>Video</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(200, 200, 200); width: 56px"></span></td><td><code>rgb(200, 200, 200)</code></td><td>1</td><td>SelectBox</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(160, 160, 160); width: 56px"></span></td><td><code>rgb(160, 160, 160)</code></td><td>2</td><td>ChatEditor・TextEditor</td></tr>
             <tr class="grp"><td colspan="4">青</td></tr>
@@ -2138,7 +2152,7 @@
           </tbody>
         </table>
         <h3>押したとき</h3>
-        <table class="vt">
+        <table class="vt sw4">
           <thead>
             <tr><th>見本</th><th>値</th><th>回数</th><th>使う場所</th></tr>
           </thead>
@@ -2148,13 +2162,13 @@
           </tbody>
         </table>
         <h3>選択中・種類別</h3>
-        <table class="vt">
+        <table class="vt sw4">
           <thead>
             <tr><th>見本</th><th>値</th><th>回数</th><th>使う場所</th></tr>
           </thead>
           <tbody>
             <tr class="grp"><td colspan="4">灰・白・黒</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(255, 255, 255); width: 56px"></span></td><td><code>rgb(255, 255, 255)</code></td><td>1</td><td>ImageViewer</td></tr>
+            <tr><td><span class="demo" style="background: rgb(0, 0, 0); border: 2px solid rgb(255, 255, 255); width: 56px"></span></td><td><code>rgb(255, 255, 255)</code></td><td>1</td><td>ImageViewer</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(240, 240, 240); width: 56px"></span></td><td><code>rgb(240, 240, 240)</code></td><td>2</td><td>Userpage</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(230, 230, 230); width: 56px"></span></td><td><code>rgb(230, 230, 230)</code></td><td>1</td><td>Userpage</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(220, 220, 220); width: 56px"></span></td><td><code>rgb(220, 220, 220)</code></td><td>1</td><td>CurrentBanner</td></tr>
@@ -2175,15 +2189,15 @@
             <tr class="grp"><td colspan="4">橙・黄</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(240, 210, 120); width: 56px"></span></td><td><code>rgb(240, 210, 120)</code></td><td>1</td><td>Alert</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(255, 220, 0); width: 56px"></span></td><td><code>rgb(255, 220, 0)</code></td><td>1</td><td>Header</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(250, 150, 30); width: 56px"></span></td><td><code>rgb(250, 150, 30)</code></td><td>1</td><td>Label</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(250, 150, 30); width: 56px"></span></td><td><code>rgb(250, 150, 30)</code></td><td>1</td><td>AdvertiseLabel</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(215, 160, 40); width: 56px"></span></td><td><code>rgb(215, 160, 40)</code></td><td>1</td><td>Button</td></tr>
             <tr class="grp"><td colspan="4">緑・青緑</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(30, 160, 100); width: 56px"></span></td><td><code>rgb(30, 160, 100)</code></td><td>1</td><td>Button</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(20, 150, 100); width: 56px"></span></td><td><code>rgb(20, 150, 100)</code></td><td>1</td><td>Label</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(20, 150, 100); width: 56px"></span></td><td><code>rgb(20, 150, 100)</code></td><td>1</td><td>AdvertiseLabel</td></tr>
           </tbody>
         </table>
         <h3>無効</h3>
-        <table class="vt">
+        <table class="vt sw4">
           <thead>
             <tr><th>見本</th><th>値</th><th>回数</th><th>使う場所</th></tr>
           </thead>
@@ -2210,7 +2224,7 @@
           <code>:hover</code> の中から全部数えたものです。背景 91 か所（28 種類）、文字の色 43 か所（16 種類）です。色の系統（灰・白・黒、青、紫、赤・ピンク、橙・黄、緑・青緑）ごとに、明るい順に並べています。
         </p>
         <h3>背景（background）</h3>
-        <table class="vt">
+        <table class="vt sw4">
           <thead>
             <tr>
               <th>見本</th>
@@ -2816,7 +2830,7 @@
           </tbody>
         </table>
         <h3>文字・アイコンの色（color）</h3>
-        <table class="vt">
+        <table class="vt sw4">
           <thead>
             <tr>
               <th>見本</th>
@@ -2831,7 +2845,7 @@
             </tr>
             <tr>
               <td>
-                <span style="font-weight: 600; color: rgb(255, 255, 255)"
+                <span style="padding: 2px 6px; font-weight: 600; color: rgb(255, 255, 255); background: rgb(0, 0, 0)"
                   >あア Abc</span
                 >
               </td>
@@ -2844,7 +2858,7 @@
             </tr>
             <tr>
               <td>
-                <span style="font-weight: 600; color: rgba(255, 255, 255, 0.9)"
+                <span style="padding: 2px 6px; font-weight: 600; color: rgba(255, 255, 255, 0.9); background: rgb(0, 0, 0)"
                   >あア Abc</span
                 >
               </td>
@@ -3029,7 +3043,7 @@
           </tbody>
         </table>
         <h3>そのほか</h3>
-        <table class="vt">
+        <table class="vt sw4">
           <thead>
             <tr>
               <th>見本</th>
@@ -3063,7 +3077,7 @@
             </tr>
           </tbody>
         </table>
-        <table class="vt">
+        <table class="vt sw4">
           <thead>
             <tr>
               <th>見本</th>
@@ -3663,21 +3677,26 @@
           <code>gray</code>・<code>blue</code>・<code>green</code>・<code>yellow</code>・<code>orange</code>・<code>red</code>
           で、必須。アイコンは任意。
         </p>
-        <div class="row">
+        <div class="row" style="margin-top: 12px; margin-bottom: 8px">
           <div class="sg-badge">
             <span class="badge gray">gray</span>
             <span class="badge blue">blue</span>
             <span class="badge green">green</span>
-            <span class="badge yellow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="12" height="12"><path fill="rgb(255, 200, 0)" d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01z" /><path fill="rgb(255, 255, 255)" d="M6.157 10.939c-.162.083-.346-.063-.313-.249l.349-1.987L4.713 7.294c-.138-.132-.066-.373.119-.399l2.057-.292L7.806 4.785c.083-.164.307-.164.389 0l.917 1.817 2.057.292c.185.026.257.267.118.399l-1.479 1.41.349 1.987c.033.186-.151.332-.313.249L8 9.991l-1.843.948z" /></svg>親作品</span>
+            <span class="badge yellow">yellow</span>
             <span class="badge orange">orange</span>
             <span class="badge red">red</span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="sg-badge">
+            <span class="badge yellow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="12" height="12"><path fill="rgb(255, 200, 0)" d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01z" /><path fill="rgb(255, 255, 255)" d="M6.157 10.939c-.162.083-.346-.063-.313-.249l.349-1.987L4.713 7.294c-.138-.132-.066-.373.119-.399l2.057-.292L7.806 4.785c.083-.164.307-.164.389 0l.917 1.817 2.057.292c.185.026.257.267.118.399l-1.479 1.41.349 1.987c.033.186-.151.332-.313.249L8 9.991l-1.843.948z" /></svg>親作品</span>
           </div>
         </div>
       </section>
       <section>
         <h2>部品</h2>
         <h3>フォーム</h3>
-        <div class="row">
+        <div class="row" style="align-items: flex-start">
           <code>Input</code>
           <div
             class="sg-input fw"
