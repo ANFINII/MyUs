@@ -36,7 +36,7 @@
     gap: 8px;
     font-size: 18px;
     font-weight: 600;
-    color: rgb(20, 100, 180);
+    color: rgb(0, 80, 180);
   }
 
   .current_label {
@@ -88,7 +88,7 @@
       &::before {
         content: '✓';
         font-weight: 700;
-        color: rgb(20, 100, 180);
+        color: rgb(0, 80, 180);
       }
     }
   }
