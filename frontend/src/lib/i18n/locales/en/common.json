@@ -93,7 +93,7 @@
     "searchTagLimit": "You can add up to 20 search tags",
     "relationLimit": "You can add up to 10 original works",
     "parentNewer": "Choose an original work posted before this one",
-    "relationPaidChat": "Paid chats cannot be original works or derivative works",
+    "relationPaidChat": "Paid chats cannot be original works or related works",
     "analyticsRange": "Choose a range of up to 365 days, up to today",
     "analyticsPlanRequired": "You need the Premium plan or higher to use analytics",
     "planNotFound": "Plan not found",
@@ -436,7 +436,7 @@
     "reply": "{{nickname}} replied: {{text}}",
     "mention": "{{nickname}} mentioned you: {{text}}",
     "views": "{{title}} reached {{count}} views",
-    "relation": "A new derivative work of {{title}} {{childTitle}}",
+    "relation": "A new related work of {{title}} {{childTitle}}",
     "extend": "You can now join {{title}} for longer",
     "expire": "Your access to {{title}} ends within 3 days",
     "priceUp": "The monthly price of {{title}} rises to {{price}} from your first bill 30 days later",
@@ -2055,14 +2055,14 @@
     },
     "relation": {
       "parents": "Original works",
-      "title": "Derivative works",
-      "none": "No published derivative works",
+      "title": "Related works",
+      "none": "No published related works",
       "select": "Link parents",
       "add": "Add",
-      "view": "View derivative works",
+      "view": "View related works",
       "placeholder": "Search by title",
       "search": "Search",
-      "removeList": "Remove derivative works"
+      "removeList": "Remove relations"
     },
     "audio": {
       "hiresTitle": "Hi-Res audio",

@@ -84,8 +84,8 @@ MyUs で決まった用語と、その説明。
 | ハッシュタグ | `Hashtag` | 編集のボタンは「#タグ」 |
 | 検索タグ | `SearchTag` | よく検索する言葉を登録したもの |
 | カテゴリー | `Category` |  |
-| 親作品 | `MediaRelation` の `parent_id` | 派生作品の元にした作品 |
-| 派生作品 | `MediaRelation` の `child_id` | 親作品を元にした作品 |
+| 親作品 | `MediaRelation` の `parent_id` | 関連作品の元にした作品 |
+| 関連作品 | `MediaRelation` の `child_id` | 親作品を元にした作品。英語は Related works。「派生作品」とは書かない |
 
 ## 数
 

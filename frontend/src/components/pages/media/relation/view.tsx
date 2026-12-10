@@ -12,6 +12,7 @@ import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import Divide from 'components/parts/Divide'
+import ExImage from 'components/parts/ExImage'
 import Link from 'components/parts/Link'
 import MediaIndexList from 'components/widgets/Card/MediaIndexList'
 import Empty from 'components/widgets/Status/Empty'
@@ -49,7 +50,7 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
     handleToast(Fetch.Delete, false)
   }
 
-  const button = isOwner && items.length > 0 ? <Button color={isRemove ? 'blue' : 'red'} size="s" name={isRemove ? t('status.back') : t('media.relation.removeList')} onClick={handleRemove} /> : undefined
+  const button = isOwner && items.length > 0 ? <Button color="white" size="s" name={isRemove ? t('status.back') : t('media.relation.removeList')} onClick={handleRemove} /> : undefined
 
   return (
     <Main title={t('media.relation.title')} button={button}>
@@ -66,9 +67,12 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
         <ul className={style.remove_list}>
           {items.map((item) => (
             <li key={item.ulid} className={style.remove_row}>
-              <span className={style.media_type}>{item.mediaType}</span>
-              <span className={style.remove_title}>{item.title}</span>
-              <Button color="red" size="s" name={t('action.remove')} onClick={handleDelete(item)} />
+              <ExImage src={item.thumbnail} alt={item.title} width="64" height="36" className={style.thumbnail} />
+              <div className={style.remove_text}>
+                <span className={style.remove_title}>{item.title}</span>
+                <span className={style.remove_channel}>{item.channelName}</span>
+              </div>
+              <Button color="white" size="s" name={t('action.remove')} onClick={handleDelete(item)} />
             </li>
           ))}
         </ul>
