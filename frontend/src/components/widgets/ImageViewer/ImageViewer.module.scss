@@ -15,6 +15,26 @@
     }
 
     .footer {
+      border: none;
+      border-radius: 0;
+
+      .counter {
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      .full_icon {
+        color: rgba(255, 255, 255, 0.5);
+
+        &:hover {
+          color: rgb(255, 255, 255);
+          background: rgba(0, 105, 255, 0.6);
+        }
+
+        &:active {
+          background: rgba(0, 105, 255, 0.8);
+        }
+      }
+
       .thumbnail {
         border-color: transparent;
       }
@@ -165,14 +185,16 @@
     justify-content: center;
     align-items: center;
     padding: 12px 0;
-    background: rgb(0, 0, 0);
+    border: 1px solid rgb(240, 240, 240);
+    border-top: none;
+    border-radius: 0 0 6px 6px;
 
     .counter {
       position: absolute;
       left: 12px;
       font-size: 13px;
       white-space: nowrap;
-      color: rgb(255, 255, 255);
+      color: rgb(100, 100, 100);
     }
 
     .full_icon {
@@ -183,17 +205,14 @@
       align-items: center;
       width: 32px;
       height: 32px;
-      color: rgb(255, 255, 255);
+      color: rgb(150, 150, 150);
       border-radius: 4px;
       transition: background 0.1s, color 0.1s;
       cursor: pointer;
 
       &:hover {
-        background: rgba(0, 105, 255, 0.6);
-      }
-
-      &:active {
-        background: rgba(0, 105, 255, 0.8);
+        color: rgb(100, 100, 100);
+        background: rgb(240, 240, 240);
       }
     }
 
