@@ -49,7 +49,7 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
     handleToast(Fetch.Delete, false)
   }
 
-  const button = isOwner && items.length > 0 ? <Button color={isRemove ? 'blue' : 'red'} size="s" name={isRemove ? t('status.back') : t('media.relation.removeList')} onClick={handleRemove} /> : undefined
+  const button = isOwner && items.length > 0 ? <Button color="white" size="s" name={isRemove ? t('status.back') : t('media.relation.removeList')} onClick={handleRemove} /> : undefined
 
   return (
     <Main title={t('media.relation.title')} button={button}>
@@ -68,7 +68,7 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
             <li key={item.ulid} className={style.remove_row}>
               <span className={style.media_type}>{item.mediaType}</span>
               <span className={style.remove_title}>{item.title}</span>
-              <Button color="red" size="s" name={t('action.remove')} onClick={handleDelete(item)} />
+              <Button color="white" size="s" name={t('action.remove')} onClick={handleDelete(item)} />
             </li>
           ))}
         </ul>

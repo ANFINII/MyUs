@@ -2062,7 +2062,7 @@
       "view": "View related works",
       "placeholder": "Search by title",
       "search": "Search",
-      "removeList": "Remove related works"
+      "removeList": "Remove relations"
     },
     "audio": {
       "hiresTitle": "Hi-Res audio",
