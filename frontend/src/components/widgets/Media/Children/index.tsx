@@ -22,8 +22,8 @@ export default function MediaChildren(props: Props): React.JSX.Element {
 
   return (
     <Link href={`/media/relation/${mediaPath}/${mediaUlid}`} className={style.button}>
-      {t('media.relation.view')}
-      <IconChevron size="12" type="right" />
+      <span className={style.text}>{t('media.relation.view')}</span>
+      <IconChevron size="12" weight="medium" type="right" />
     </Link>
   )
 }
