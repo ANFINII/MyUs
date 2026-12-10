@@ -9379,6 +9379,20 @@
               "type": "string"
             },
             "required": true
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "enum": [
+                "Latest",
+                "Recommend",
+                "Trending"
+              ],
+              "title": "MediaSort",
+              "type": "string"
+            },
+            "required": true
           }
         ],
         "responses": {

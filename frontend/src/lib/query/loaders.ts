@@ -71,7 +71,19 @@ import { postMediaView } from 'api/internal/media/common'
 import { getUserMe, postUserpageView } from 'api/internal/user'
 import { MediaType } from 'utils/constants/enum'
 import { AD_PRICE_PARAMS } from 'utils/functions/advertise'
-import { analyticsCompareParams, analyticsParams, capitalize, homeParams, mediaParams, pageParams, quipHashtag, quipTab, searchParams, selectChannelUlid, watchHistoryParams } from 'utils/functions/common'
+import {
+  analyticsCompareParams,
+  analyticsParams,
+  capitalize,
+  homeParams,
+  mediaParams,
+  pageParams,
+  quipHashtag,
+  quipTab,
+  searchParams,
+  selectChannelUlid,
+  watchHistoryParams,
+} from 'utils/functions/common'
 import { hasPlanFeature } from 'utils/functions/user'
 
 export interface PageLoad<TParams> {
@@ -158,7 +170,8 @@ export const seriesLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>
 export const playlistsLoader = ({ queryClient }: PageLoad<object>) => queryClient.query(playlistsQuery())
 export const playlistLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) => queryClient.query(playlistQuery(params.ulid))
 
-export const relationChildrenLoader = ({ queryClient, params }: PageLoad<{ type: string; ulid: string }>) => queryClient.query(relationChildrenQuery(capitalize(params.type), params.ulid))
+export const relationChildrenLoader = ({ queryClient, params, search }: PageLoad<{ type: string; ulid: string }>) =>
+  queryClient.query(relationChildrenQuery(capitalize(params.type), params.ulid, mediaParams(search).sort))
 
 export const userpageLoader = ({ queryClient, params, search }: PageLoad<{ ulid: string }>) => {
   const query = searchParams(search)
@@ -216,7 +229,12 @@ export const manageChannelsLoader = async ({ queryClient }: PageLoad<object>) =>
   return Promise.all(channels.map((c) => queryClient.query(paymentMembershipQuery(c.ulid))))
 }
 export const manageChannelLoader = ({ queryClient, params }: PageLoad<{ ulid: string }>) =>
-  Promise.all([queryClient.query(channelsQuery()), queryClient.query(paymentMembershipQuery(params.ulid)), queryClient.query(settingMypageQuery()), queryClient.query(paymentSellerQuery())])
+  Promise.all([
+    queryClient.query(channelsQuery()),
+    queryClient.query(paymentMembershipQuery(params.ulid)),
+    queryClient.query(settingMypageQuery()),
+    queryClient.query(paymentSellerQuery()),
+  ])
 export const manageCreateLoader = ({ queryClient }: PageLoad<object>) => Promise.all([queryClient.query(channelsQuery()), queryClient.query(categoriesQuery())])
 export const manageBlogCreateLoader = ({ queryClient }: PageLoad<object>) =>
   Promise.all([queryClient.query(channelsQuery()), queryClient.query(categoriesQuery()), queryClient.query(paymentSellerQuery())])

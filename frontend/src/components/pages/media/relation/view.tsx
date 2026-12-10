@@ -5,8 +5,9 @@ import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { deleteRelationChild } from 'api/internal/media/metadata/relation'
 import { RelationChildrenOut, RelationItemOut } from 'api/schema/media/metadata/relation'
-import { Fetch, FetchError } from 'utils/constants/enum'
+import { Fetch, FetchError, MediaSort } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
+import { MEDIA_SORTS } from 'utils/functions/common'
 import { relationItems } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useToast } from 'components/hooks/useToast'
@@ -16,17 +17,20 @@ import Button from 'components/parts/Button'
 import ExImage from 'components/parts/ExImage'
 import IconChevron from 'components/parts/Icon/Chevron'
 import Link from 'components/parts/Link'
+import HStack from 'components/parts/Stack/Horizontal'
 import MediaIndexList from 'components/widgets/Card/MediaIndexList'
 import ParentLabel from 'components/widgets/ParentLabel'
+import SortSelect from 'components/widgets/SortSelect'
 import Empty from 'components/widgets/Status/Empty'
 import style from './Relation.module.scss'
 
 interface Props {
   data: RelationChildrenOut
+  sort: MediaSort
 }
 
 export default function MediaRelationChildren(props: Props): React.JSX.Element {
-  const { data } = props
+  const { data, sort } = props
   const { isOwner, parent, children } = data
 
   const queryClient = useQueryClient()
@@ -46,7 +50,7 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
       return
     }
     const keep = <T extends { ulid: string }>(list: T[]): T[] => list.filter((m) => m.ulid !== item.ulid)
-    queryClient.setQueryData<RelationChildrenOut>(queryKeys.mediaRelationChildren(parent.mediaType, parent.ulid), (prev) => {
+    queryClient.setQueryData<RelationChildrenOut>(queryKeys.mediaRelationChildren(parent.mediaType, parent.ulid, sort), (prev) => {
       if (!prev) return prev
       const { videos, audios, blogs, comics, pictures, chats } = prev.children
       return { ...prev, children: { videos: keep(videos), audios: keep(audios), blogs: keep(blogs), comics: keep(comics), pictures: keep(pictures), chats: keep(chats) } }
@@ -55,7 +59,12 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
   }
 
   const button =
-    isOwner && items.length > 0 ? <Button color="white" size="s" name={isRemove ? t('status.back') : t('media.relation.removeList')} onClick={handleRemove} /> : undefined
+    items.length > 0 ? (
+      <HStack gap="4">
+        {isOwner && <Button color="white" name={isRemove ? t('status.back') : t('media.relation.removeList')} onClick={handleRemove} />}
+        <SortSelect value={sort} sorts={MEDIA_SORTS} />
+      </HStack>
+    ) : undefined
 
   return (
     <Main title={t('media.relation.title')} button={button}>
