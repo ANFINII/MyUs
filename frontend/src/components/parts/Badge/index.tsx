@@ -2,12 +2,19 @@ import cx from 'utils/functions/cx'
 import style from './Badge.module.scss'
 
 interface Props {
-  type: 'success' | 'warning' | 'error'
-  children: React.ReactNode
+  label: string
+  color: 'gray' | 'blue' | 'green' | 'yellow' | 'orange' | 'red'
+  icon?: React.ReactNode
+  className?: string
 }
 
 export default function Badge(props: Props): React.JSX.Element {
-  const { type, children } = props
+  const { label, color, icon, className } = props
 
-  return <span className={cx(style.badge, style[type])}>{children}</span>
+  return (
+    <span className={cx(style.badge, style[color], className)}>
+      {icon}
+      {label}
+    </span>
+  )
 }
