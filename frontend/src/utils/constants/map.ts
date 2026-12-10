@@ -37,7 +37,7 @@ export const playerColorMap: Record<PlayerColor, string> = {
   [PlayerColor.Gold]: 'rgb(190, 145, 40)',
   [PlayerColor.White]: 'rgb(245, 245, 245)',
   [PlayerColor.Gray]: 'rgb(90, 95, 105)',
-  [PlayerColor.Black]: 'rgb(20, 20, 20)',
+  [PlayerColor.Black]: 'rgb(0, 0, 0)',
 }
 
 export const reactionEmojiMap: Record<ReactionEmoji, string> = {
