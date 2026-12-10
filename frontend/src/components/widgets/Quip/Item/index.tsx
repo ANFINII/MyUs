@@ -200,7 +200,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
               </div>
             )}
             <HStack className={cx(style.actions, 'fs_16')}>
-              <CountRepost isRepost={isRepost} disable={!user.isActive || isAuthor} count={repostCount} title={t('quip.repost')} onClick={handleRepost} />
+              <CountRepost isRepost={isRepost} size="18" disable={!user.isActive || isAuthor} count={repostCount} title={t('quip.repost')} onClick={handleRepost} />
               <CountLike isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
             </HStack>
           </VStack>
