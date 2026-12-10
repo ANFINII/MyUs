@@ -77,16 +77,17 @@ def get_parents_data(child_type: MediaType, child_id: int) -> Result[list[Relati
     if objs_ret.is_err:
         return Result.err(objs_ret.err_value)
 
-    objs = objs_ret.ok_value
-    data: list[RelationItemDTO] = []
+    objs = sorted(objs_ret.ok_value, key=lambda r: r.id)
+    items: dict[tuple[MediaType, int], RelationItemDTO] = {}
     for media_type in MediaType:
         medias_ret = get_relation_medias_data(media_type, [r.parent_id for r in objs if r.parent_type == media_type])
         if medias_ret.is_err:
             return Result.err(medias_ret.err_value)
 
         medias = medias_ret.ok_value
-        data += [RelationItemDTO(media_type=media_type, ulid=m.ulid, title=m.title) for m in medias]
+        items.update({(media_type, m.id): RelationItemDTO(media_type=media_type, ulid=m.ulid, title=m.title) for m in medias})
 
+    data = [items[key] for r in objs if (key := (r.parent_type, r.parent_id)) in items]
     return Result.ok(data)
 
 
