@@ -1223,7 +1223,7 @@
         background: rgba(0, 105, 255, 0.8);
       }
 
-      .sg-label .label {
+      .sg-badge .badge {
         display: inline-flex;
         align-items: center;
         gap: 4px;
@@ -1233,27 +1233,27 @@
         font-size: 12px;
         border-radius: 10px;
       }
-      .sg-label .label.gray {
+      .sg-badge .badge.gray {
         color: rgb(100, 100, 100);
         background: rgb(245, 245, 245);
       }
-      .sg-label .label.blue {
+      .sg-badge .badge.blue {
         color: rgb(40, 130, 250);
         background: rgb(235, 245, 255);
       }
-      .sg-label .label.yellow {
-        color: rgb(110, 90, 0);
-        background: rgb(255, 245, 200);
-      }
-      .sg-label .label.success {
+      .sg-badge .badge.green {
         color: rgb(40, 140, 80);
         background: rgb(230, 245, 235);
       }
-      .sg-label .label.warning {
+      .sg-badge .badge.yellow {
+        color: rgb(110, 90, 0);
+        background: rgb(255, 245, 200);
+      }
+      .sg-badge .badge.orange {
         color: rgb(185, 115, 25);
         background: rgb(255, 245, 225);
       }
-      .sg-label .label.error {
+      .sg-badge .badge.red {
         color: rgb(180, 40, 55);
         background: rgb(255, 235, 240);
       }
@@ -1931,7 +1931,7 @@
           <div class="sw">
             <span class="chip" style="background: rgb(40, 140, 80)"></span
             ><b>成功の文字</b><code>rgb(40, 140, 80)</code
-            ><small>Badge success</small>
+            ><small>Badge green</small>
           </div>
           <div class="sw">
             <span class="chip" style="background: rgb(230, 245, 235)"></span
@@ -1940,7 +1940,7 @@
           <div class="sw">
             <span class="chip" style="background: rgb(185, 115, 25)"></span
             ><b>注意の文字</b><code>rgb(185, 115, 25)</code
-            ><small>Badge warning</small>
+            ><small>Badge orange</small>
           </div>
           <div class="sw">
             <span class="chip" style="background: rgb(255, 245, 225)"></span
@@ -1949,7 +1949,7 @@
           <div class="sw">
             <span class="chip" style="background: rgb(180, 40, 55)"></span
             ><b>エラーの文字</b><code>rgb(180, 40, 55)</code
-            ><small>Badge error</small>
+            ><small>Badge red</small>
           </div>
           <div class="sw">
             <span class="chip" style="background: rgb(255, 235, 240)"></span
@@ -3660,17 +3660,17 @@
         <h2>バッジ</h2>
         <p class="note">
           アイコンと文字のセット（<code>parts/Badge</code>）。<code>color</code> は
-          <code>gray</code>・<code>blue</code>・<code>yellow</code>・<code>success</code>・<code>warning</code>・<code>error</code>
+          <code>gray</code>・<code>blue</code>・<code>green</code>・<code>yellow</code>・<code>orange</code>・<code>red</code>
           で、必須。アイコンは任意。
         </p>
         <div class="row">
-          <div class="sg-label">
-            <span class="label gray">gray</span>
-            <span class="label success">success</span>
-            <span class="label warning">warning</span>
-            <span class="label error">error</span>
-            <span class="label blue">blue</span>
-            <span class="label yellow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="12" height="12"><path fill="rgb(255, 200, 0)" d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01z" /><path fill="rgb(255, 255, 255)" d="M6.157 10.939c-.162.083-.346-.063-.313-.249l.349-1.987L4.713 7.294c-.138-.132-.066-.373.119-.399l2.057-.292L7.806 4.785c.083-.164.307-.164.389 0l.917 1.817 2.057.292c.185.026.257.267.118.399l-1.479 1.41.349 1.987c.033.186-.151.332-.313.249L8 9.991l-1.843.948z" /></svg>親作品</span>
+          <div class="sg-badge">
+            <span class="badge gray">gray</span>
+            <span class="badge blue">blue</span>
+            <span class="badge green">green</span>
+            <span class="badge yellow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="12" height="12"><path fill="rgb(255, 200, 0)" d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01z" /><path fill="rgb(255, 255, 255)" d="M6.157 10.939c-.162.083-.346-.063-.313-.249l.349-1.987L4.713 7.294c-.138-.132-.066-.373.119-.399l2.057-.292L7.806 4.785c.083-.164.307-.164.389 0l.917 1.817 2.057.292c.185.026.257.267.118.399l-1.479 1.41.349 1.987c.033.186-.151.332-.313.249L8 9.991l-1.843.948z" /></svg>親作品</span>
+            <span class="badge orange">orange</span>
+            <span class="badge red">red</span>
           </div>
         </div>
       </section>
@@ -3859,7 +3859,7 @@
                   <td class="td">春の京都を歩く 4K 散歩</td>
                   <td class="td">
                     <span class="sg-badge"
-                      ><span class="badge success">完了</span></span
+                      ><span class="badge green">完了</span></span
                     >
                   </td>
                   <td class="td" style="text-align: right">18,420</td>
@@ -3869,7 +3869,7 @@
                   <td class="td">作業用 BGM　夜のジャズ</td>
                   <td class="td">
                     <span class="sg-badge"
-                      ><span class="badge success">完了</span></span
+                      ><span class="badge green">完了</span></span
                     >
                   </td>
                   <td class="td" style="text-align: right">12,980</td>
@@ -3879,7 +3879,7 @@
                   <td class="td">一人開発のふり返り</td>
                   <td class="td">
                     <span class="sg-badge"
-                      ><span class="badge success">完了</span></span
+                      ><span class="badge green">完了</span></span
                     >
                   </td>
                   <td class="td" style="text-align: right">3,720</td>

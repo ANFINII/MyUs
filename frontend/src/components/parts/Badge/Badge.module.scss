@@ -1,4 +1,4 @@
-.label {
+.badge {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -18,22 +18,22 @@
     background: rgb(235, 245, 255);
   }
 
+  &.green {
+    color: rgb(40, 140, 80);
+    background: rgb(230, 245, 235);
+  }
+
   &.yellow {
     color: rgb(110, 90, 0);
     background: rgb(255, 245, 200);
   }
 
-  &.success {
-    color: rgb(40, 140, 80);
-    background: rgb(230, 245, 235);
-  }
-
-  &.warning {
+  &.orange {
     color: rgb(185, 115, 25);
     background: rgb(255, 245, 225);
   }
 
-  &.error {
+  &.red {
     color: rgb(180, 40, 55);
     background: rgb(255, 235, 240);
   }
