@@ -4162,11 +4162,22 @@
         <p class="note">
           形は Bootstrap Icons の公式のままです。線の太さだけ、<code>d</code>
           を変えずに <code>stroke</code> を足して合わせたものがあります。特殊対応なので、勝手に直さず、そろえ直さないでください。
-          対象は、× の <code>Cross</code>、<code>Fullscreen</code>、動画のライブラリのアイコンとスキップ、ミニプレイヤーのボタンです。
-          × は <code>ButtonClose</code> の <code>ICON_STROKE</code>
-          と <code>ICON_SIZE</code> の組みで決めます。
-          詳しい値は <code>docs/frontend.md</code> の「アイコン」に書いています。
+          対象と値は次の表です。
         </p>
+        <table class="vt" style="margin-bottom: 12px">
+          <thead>
+            <tr><th>対象</th><th>引数 <code>weight</code></th><th>値</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Cross</code></td><td><code>normal</code>（初期値）・<code>bold</code></td><td><code>ButtonClose</code> の <code>ICON_WEIGHT</code> が s・m <code>bold</code>、l・xl <code>normal</code>。<code>ICON_SIZE</code> は s 10・m 12・l 16・xl 24 で、組みで決める。線は s 0.94px・m 1.125px・l 1.25px・xl 1.875px。<code>viewBox</code> は公式のまま</td></tr>
+            <tr><td><code>Fullscreen</code></td><td><code>normal</code>（初期値）・<code>bold</code></td><td><code>normal</code> は公式のままの 16px の線 1.0px。<code>bold</code> は動画で、16px の線 2.0px。足す量で <code>viewBox</code> を広げる</td></tr>
+            <tr><td><code>Heart</code>・<code>Caret</code></td><td><code>normal</code>（初期値）・<code>bold</code></td><td><code>bold</code> は足す量 0.154。メディア一覧のカードの 14px で線 1.0px、<code>CountView</code>・<code>CountLike</code> の 16px で線 1.14px。<code>Caret</code> は <code>square</code> の形だけに効く</td></tr>
+            <tr><td><code>Repost</code></td><td><code>normal</code>（初期値）・<code>bold</code></td><td><code>bold</code> は足す量 0.3。<code>CountRepost</code> が <code>bold</code>。<code>Heart</code> と並べたとき、細く小さく見えないようにする。足す量で <code>viewBox</code> を広げる</td></tr>
+            <tr><td><code>Chevron</code></td><td><code>normal</code>（初期値）・<code>bold</code></td><td><code>bold</code> は足す量 0.552 で、16px の線 1.5px。アナリティクスの開閉（<code>ButtonExpand</code> の <code>isAccordion</code>・<code>Side/Fold</code>）だけ <code>bold</code>。足す量で <code>viewBox</code> を広げる</td></tr>
+            <tr><td><code>Video.module.scss</code></td><td></td><td>音量・ピクチャーインピクチャー・設定は <code>.lib_icon</code> の <code>stroke-width: 1.8px</code>。スキップは <code>.skip_icon</code> の <code>stroke-width: 0.6px</code></td></tr>
+            <tr><td><code>MiniPlayer.module.scss</code></td><td></td><td>ボタンの <code>svg path</code> に <code>stroke-width: 0.2px</code>、シャッフルは <code>0.25px</code>。<code>vector-effect: non-scaling-stroke</code></td></tr>
+          </tbody>
+        </table>
         <p class="note">
           情報の丸は 2 つあります。塗りつぶしの <code>Alert</code> の
           <code>info</code> は、<code>Alert</code>・<code>PlanHint</code>・入力の

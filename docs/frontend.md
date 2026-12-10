@@ -200,8 +200,7 @@ const [values, setValues] = useState<VideoCreateIn>({ channelUlid, title: '', co
 - ルートは `components/pages/` の `index.tsx` を `lazyRouteComponent` で読み込むだけにする
 - 動的なパスパラメータは `$ulid` のように `$` で始める
 - 新しい一覧の画面を足したら `frontend/public/sitemap.xml` にも足す
-- 英語版 `/en/...` は `src/lib/router.ts` の `rewrite` で先頭の言語を取り除いてからルートに当てる。画面遷移では言語を付けずにパスを書けば、表示中の言語が付く
-- URL に言語が無いときは、`redirectLocale` がブラウザの言語を見て、日本語が無ければ `/en` を付ける。検索エンジンの巡回には付けない
+- 画面遷移では言語を付けずにパスを書く。表示中の言語が付く
 
 ```typescript
 page('/manage/video', () => import('components/pages/manage/video'), manageVideosLoader),
@@ -260,7 +259,6 @@ export default function ManageVideoEditPage(): React.JSX.Element {
 - 表示を待たないデータだけは、ページで `useQuery` を使い、ローダーでは `.catch(noop)` を付ける: ユーザーページの投稿・広告
 - 閲覧数の加算など、遷移のたびに1回だけ行う処理は `queryFn` ではなく `xxxLoader` の中で呼ぶ
 - チャットのスレッドとメッセージの URL は `chatThreadLoader` で取り、閲覧数を加算しない。加算は `chatLoader` だけで行う
-- 取得が終わるまで前のページを表示したまま、ヘッダーのバーで待つ。画面全体のスピナーは、最初にサイトを開いて1秒を超えたときだけ出る
 - 取得したデータは、`useState` の初期値に使う作成・編集のフォームでもそのまま使う
 
 ### キャッシュ
@@ -347,16 +345,9 @@ const { t } = useTranslation()
 - `parts/Icon/` のアイコンは Bootstrap Icons の SVG をそのまま使い、`d` を公式と変えない。名前は https://icons.getbootstrap.jp/ で探す
 - 公式に同じ意味が無いものだけ独自にし、`scripts/check-icons.mjs` の `ORIGINAL` に部品の名前を足す: `Theater`・`Note`・`Badge`
 - 公式と違う形は `pnpm check` が落とす
-- 閉じるは × の `ButtonClose`、削除はゴミ箱の `ButtonTrash`。ホバーでアイコンが赤になる。`ICON_SIZE` は s 12・m 14・l 16。貼ったリンクや画像を外すだけの × は `ButtonClose` のまま
-- 線の太さだけ、`d` を変えずに `stroke` を足して合わせている。これは特殊対応なので、勝手に直さず、そろえ直さない。変えるときは先に聞く
+- 閉じるは × の `ButtonClose`、削除はゴミ箱の `ButtonTrash`。貼ったリンクや画像を外すだけの × は `ButtonClose` のまま
+- 線の太さだけ、`d` を変えずに `stroke` を足して合わせている。これは特殊対応なので、勝手に直さず、そろえ直さない。変えるときは先に聞く。対象と値は [styleguide.html](styleguide.html) の「アイコン」に書く
 - 線の太さを変えたいアイコンは、数を直接渡さず、引数 `weight` を持たせる。種類は `normal`（初期値）と、`bold` か `thin`。数は部品の中の `STROKE` に閉じ込める。見本は `Fullscreen`
-  - `Cross`: 引数 `weight`。`normal` が初期値で、`bold` は太い。`ButtonClose` の `ICON_WEIGHT` が s・m `bold`、l・xl `normal`、`ICON_SIZE` が s 10・m 12・l 16・xl 24 で、組みで決める。線は s 0.94px、m 1.125px、l 1.25px、xl 1.875px。`viewBox` は公式のまま
-  - `Fullscreen`: 引数 `weight`。`normal` が初期値で、公式のままの 16px の線 1.0px。`bold` は動画で、16px の線 2.0px。足す量で `viewBox` を広げる
-  - `Heart`・`Caret`: 引数 `weight`。`normal` が初期値で公式のまま、`bold` は足す量 0.154。`bold` は、メディア一覧のカードの 14px で線 1.0px、`CountView`・`CountLike` の 16px で線 1.14px。`Caret` は `square` の形だけに効く
-  - `Repost`: 引数 `weight`。`normal` が初期値で公式のまま、`bold` は足す量 0.3。`CountRepost` が `bold`。`Heart` と並べたとき、細く小さく見えないようにする。`viewBox` は足す量で広げる
-  - `Chevron`: 引数 `weight`。`normal` が初期値で公式のまま、`bold` は足す量 0.552 で、16px の線 1.5px。アナリティクスの開閉（`ButtonExpand` の `isAccordion`・`Side/Fold`）だけ `bold`。`viewBox` は足す量で広げる
-  - `Video.module.scss`: 音量・ピクチャーインピクチャー・設定は `.lib_icon` の `stroke-width: 1.8px`。スキップは `.skip_icon` の `stroke-width: 0.6px`
-  - `MiniPlayer.module.scss`: ボタンの `svg path` に `stroke-width: 0.2px`、シャッフルは `0.25px`。`vector-effect: non-scaling-stroke`
 
 ## スタイル
 
