@@ -105,11 +105,15 @@ export const linkItems = (text: string): LinkItem[] => {
 }
 
 export const removeMediaLinks = (text: string, items: { href: string }[]): string =>
-  [...items].sort((a, b) => b.href.length - a.href.length).reduce((acc, item) => acc.replaceAll(item.href, ''), text).trim()
+  [...items]
+    .sort((a, b) => b.href.length - a.href.length)
+    .reduce((acc, item) => acc.replaceAll(item.href, ''), text)
+    .trim()
 
-export const relationItems = (media: HomeOut): (RelationItemOut & { thumbnail: string })[] => {
+export const relationItems = (media: HomeOut): (RelationItemOut & { thumbnail: string; channelName: string })[] => {
   const { videos, audios, blogs, comics, pictures, chats } = media
-  const items = (mediaType: MediaType, list: { ulid: string; title: string; thumbnail: string }[]) => list.map((m) => ({ mediaType, ulid: m.ulid, title: m.title, thumbnail: m.thumbnail }))
+  const items = (mediaType: MediaType, list: { ulid: string; title: string; thumbnail: string; channel: { name: string } }[]) =>
+    list.map((m) => ({ mediaType, ulid: m.ulid, title: m.title, thumbnail: m.thumbnail, channelName: m.channel.name }))
   return [
     ...items(MediaType.Video, videos),
     ...items(MediaType.Audio, audios),

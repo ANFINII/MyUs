@@ -68,8 +68,10 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
           {items.map((item) => (
             <li key={item.ulid} className={style.remove_row}>
               <ExImage src={item.thumbnail} alt={item.title} width="64" height="36" className={style.thumbnail} />
-              <span className={style.media_type}>{item.mediaType}</span>
-              <span className={style.remove_title}>{item.title}</span>
+              <div className={style.remove_text}>
+                <span className={style.remove_title}>{item.title}</span>
+                <span className={style.remove_channel}>{item.channelName}</span>
+              </div>
               <Button color="white" size="s" name={t('action.remove')} onClick={handleDelete(item)} />
             </li>
           ))}
