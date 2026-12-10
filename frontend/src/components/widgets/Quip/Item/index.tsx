@@ -26,6 +26,7 @@ import IconTrash from 'components/parts/Icon/Trash'
 import Link from 'components/parts/Link'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
+import LightBoxOverlay from 'components/widgets/LightBox/Overlay'
 import MediaLink from 'components/widgets/Media/Link'
 import PageLink from 'components/widgets/Media/Link/Page'
 import DeleteModal from 'components/widgets/Modal/Delete'
@@ -53,6 +54,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const [isDeleteModal, setIsDeleteModal] = useState<boolean>(false)
   const [isNoteModal, setIsNoteModal] = useState<boolean>(false)
   const [menuNoteUlid, setMenuNoteUlid] = useState<string>('')
+  const [zoomSrc, setZoomSrc] = useState<string>('')
   const [editNote, setEditNote] = useState<QuipNoteOut>()
   const [deleteNote, setDeleteNote] = useState<QuipNoteOut>()
   const [isLike, setIsLike] = useState<boolean>(quip.isLike)
@@ -199,7 +201,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
                   <div key={row[0]?.image} className={style.image_row}>
                     {row.map((image) => (
                       <div key={image.image} className={style.image_box} style={{ flexGrow: image.width / image.height, aspectRatio: `${image.width} / ${image.height}`, maxWidth: `${QUIP_IMAGE_MAX_HEIGHT * (image.width / image.height)}px` }}>
-                        <ExImage src={image.image} className={style.image} />
+                        <ExImage src={image.image} className={style.image} onClick={() => setZoomSrc(image.image)} />
                       </div>
                     ))}
                   </div>
@@ -231,6 +233,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
           </div>
         ))}
       </div>
+      {zoomSrc !== '' && <LightBoxOverlay src={zoomSrc} onClose={() => setZoomSrc('')} />}
       <QuipEditModal open={isEditModal} ulid={ulid} text={text} hasImage={images.length > 0} onClose={handleEditModal} onUpdate={handleUpdate} />
       <QuipNoteModal open={isNoteModal} ulid={ulid} onClose={handleNoteModal} onSave={handleNoteCreate} />
       {editNote && <QuipNoteModal key={editNote.ulid} open ulid={ulid} note={editNote} onClose={handleNoteEditClose} onSave={handleNoteUpdate} />}
