@@ -5,11 +5,13 @@ import Link from 'components/parts/Link'
 import style from './QuipTrend.module.scss'
 
 interface Props {
+  title?: string
   className?: string
+  onClick?: () => void
 }
 
 export default function QuipTrend(props: Props): React.JSX.Element {
-  const { className } = props
+  const { title, className, onClick } = props
 
   const { t } = useTranslation()
   const trend = useQuery(quipHashtagTrendQuery())
@@ -18,9 +20,9 @@ export default function QuipTrend(props: Props): React.JSX.Element {
   if (items.length === 0) return <></>
 
   return (
-    <section className={className}>
+    <section className={className} onClick={onClick}>
       <div className={style.box}>
-        <h2 className={style.title}>{t('quip.trend.title')}</h2>
+        <h2 className={style.title}>{title ?? t('quip.trend.title')}</h2>
         {items.map((item) => (
           <Link key={item.name} href={`/quip?hashtag=${encodeURIComponent(item.name)}`} className={style.item}>
             <span className={style.name}>#{item.name}</span>
