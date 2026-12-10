@@ -93,7 +93,7 @@
     "searchTagLimit": "検索タグは20個までです",
     "relationLimit": "親作品は10個までです",
     "parentNewer": "親作品には、この作品より前に投稿された作品を選んでください",
-    "relationPaidChat": "有料チャットは、親作品にも派生作品にもできません",
+    "relationPaidChat": "有料チャットは、親作品にも関連作品にもできません",
     "analyticsPlanRequired": "アナリティクスは Premium 以上のプランで使えます",
     "analyticsRange": "期間は、今日までの最大 365 日の間で選んでください",
     "planNotFound": "プランが見つかりません",
@@ -427,7 +427,7 @@
     "reply": "{{nickname}}から返信がありました {{text}}",
     "mention": "{{nickname}}からメンションされました {{text}}",
     "views": "{{title}}の閲覧数が{{count}}になりました",
-    "relation": "{{title}}の新しい派生作品ができました {{childTitle}}",
+    "relation": "{{title}}の新しい関連作品ができました {{childTitle}}",
     "extend": "{{title}}の参加できる期間が延びました",
     "expire": "{{title}}の参加できる期限が3日以内に切れます",
     "priceUp": "{{title}}の月額が{{price}}に上がります。30日後より後の請求からです",
@@ -2037,14 +2037,14 @@
     },
     "relation": {
       "parents": "親作品",
-      "title": "派生作品",
-      "none": "公開している派生作品はありません",
+      "title": "関連作品",
+      "none": "公開している関連作品はありません",
       "select": "親作品を選ぶ",
       "add": "追加する",
-      "view": "派生作品を見る",
+      "view": "関連作品を見る",
       "placeholder": "作品の名前で検索",
       "search": "検索",
-      "removeList": "派生作品を外す"
+      "removeList": "関連作品を外す"
     },
     "audio": {
       "hiresTitle": "ハイレゾ音源",

@@ -153,7 +153,7 @@
 |------|------|
 | `media/` の直下 | ホーム・閲覧・閲覧数 |
 | `media/main/` | 作品そのものの6種類。種類をまたぐ型は `adapter/inbound/media/main/schema.py` |
-| `media/metadata/` | カテゴリー・ハッシュタグ・親作品と派生作品 |
+| `media/metadata/` | カテゴリー・ハッシュタグ・親作品と関連作品 |
 | `media/interaction/` | コメント・メッセージ |
 | `media/collection/` | シリーズ・プレイリスト・後で見る |
 
