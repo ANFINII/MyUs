@@ -127,7 +127,7 @@ components/pages/media/video/
 ### parts は他の parts に依存しない
 
 - `parts/` は他の `parts/` を import せず、縦並びや間隔は `<div>` と `display: flex`・`gap` で作る
-- 例外は `Icon`・`Spinner`・`ExImage` と、`Avatar/Link`（`Avatar`・`Link`）・`Button/Link`（`Link`）・`Input/SelectBox`（`Select`）・`Input/DateSelect`（`Input/SelectBox`）・`DataTable`（`Input/CheckBox`）・`Modal`・`Toast`（`Button`・`Button/Close`）
+- 例外は `Icon`・`Spinner`・`ExImage` と、`Avatar/Link`（`Avatar`・`Link`）・`Button/Link`（`Link`）・`Input/SelectBox`（`Select`）・`Input/DateSelect`（`Button`・`Input/SelectBox`）・`DataTable`（`Input/CheckBox`）・`Modal`・`Toast`（`Button`・`Button/Close`）
 - `widgets/`・`pages/` から複数の parts を組み合わせるのはよい
 
 ## hooks の並び

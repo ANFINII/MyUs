@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import cx from 'utils/functions/cx'
 import { toDate } from 'utils/functions/datetime'
 import { useClickOutside } from 'components/hooks/useClickOutside'
+import Button from 'components/parts/Button'
 import IconCalendar from 'components/parts/Icon/Calendar'
 import SelectBox from 'components/parts/Input/SelectBox'
 import { pad, range, fromValue, toValue, toParts, partsDate, dateBounds, clampDate, initialDate, isAllowed, clipArea } from './func'
@@ -170,14 +171,8 @@ export default function DateSelect(props: Props): React.JSX.Element {
                 )}
               </div>
               <div className={style.actions}>
-                {onClear && value && (
-                  <button type="button" className={style.clear} onClick={handleClear}>
-                    {t('input.clear')}
-                  </button>
-                )}
-                <button type="button" className={style.decide} disabled={!selected} onClick={handleDecide}>
-                  {t('input.decide')}
-                </button>
+                {onClear && value && <Button color="white" name={t('input.clear')} onClick={handleClear} />}
+                <Button color="blue" name={t('input.decide')} disabled={!selected} onClick={handleDecide} />
               </div>
             </div>
           </div>

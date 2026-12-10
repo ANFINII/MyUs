@@ -168,33 +168,6 @@
       gap: 10px;
       flex-shrink: 0;
     }
-
-    .clear {
-      padding: 0;
-      font-size: 13px;
-      color: rgb(120, 120, 120);
-      border: none;
-      background: none;
-      cursor: pointer;
-    }
-
-    .decide {
-      min-width: 70px;
-      height: 32px;
-      padding: 0 16px;
-      font-size: 13px;
-      font-weight: 500;
-      color: rgb(255, 255, 255);
-      border: none;
-      border-radius: 6px;
-      background: rgb(40, 130, 250);
-      cursor: pointer;
-
-      &:disabled {
-        color: rgb(120, 120, 120);
-        background: rgb(230, 230, 230);
-      }
-    }
   }
 
   .error_text {
@@ -202,13 +175,5 @@
     font-size: 12px;
     text-indent: 4px;
     color: rgb(255, 0, 0);
-  }
-}
-
-@media (max-width: 480px) {
-  .box {
-    .row {
-      gap: 10px;
-    }
   }
 }
