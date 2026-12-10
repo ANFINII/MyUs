@@ -11,7 +11,7 @@ import { hasPlanFeature } from 'utils/functions/user'
 import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
 import Input from 'components/parts/Input'
-import ToggleCard from 'components/parts/Input/ToggleCard'
+import ToggleField from 'components/parts/Input/ToggleField'
 import Modal from 'components/parts/Modal'
 import VStack from 'components/parts/Stack/Vertical'
 import PlanHint from 'components/widgets/PlanHint'
@@ -81,7 +81,7 @@ export default function MembershipModal(props: Props): React.JSX.Element {
   return (
     <Modal open={open} onClose={handleClose} title={t('setting.mypage.membership')} actions={actions}>
       <VStack gap="8">
-        <ToggleCard label={t('setting.mypage.membershipOpen')} isActive={isOpen} disable={!isOpenable} onClick={isOpenable ? handleOpen : undefined} />
+        <ToggleField label={t('setting.mypage.membershipOpen')} isActive={isOpen} disable={!isOpenable} onClick={isOpenable ? handleOpen : undefined} />
         {!isOpenable && <PlanHint text={membershipHint()} />}
         <Input label={t('setting.mypage.membershipPriceLabel', { currency })} type="number" name="price" value={text} disabled={!isOpen} onChange={handlePrice} />
         <span>{t('setting.mypage.membershipHint')}</span>

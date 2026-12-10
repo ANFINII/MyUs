@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Currency } from 'utils/constants/enum'
 import { priceAmount, priceText } from 'utils/functions/price'
 import Input from 'components/parts/Input'
-import ToggleCard from 'components/parts/Input/ToggleCard'
+import ToggleField from 'components/parts/Input/ToggleField'
 import PlanHint from 'components/widgets/PlanHint'
 
 interface Props {
@@ -34,12 +34,12 @@ export default function SaleInput(props: Props): React.JSX.Element {
 
   return (
     <>
-      <ToggleCard label={t('manage.form.sale')} isActive={isSale} disable={!isSellable} onClick={isSellable ? onSale : undefined} />
+      <ToggleField label={t('manage.form.sale')} isActive={isSale} disable={!isSellable} onClick={isSellable ? onSale : undefined} />
       {!isSellable && <PlanHint text={isAvailable ? t('manage.form.saleSellerHint') : t('manage.form.salePlanHint')} />}
       {isSale && (
         <>
           <Input label={t('manage.form.price', { currency })} type="number" name="price" value={text} onChange={handlePrice} />
-          {onStop && <ToggleCard label={t('manage.form.saleStop')} isActive={isStopped} onClick={onStop} />}
+          {onStop && <ToggleField label={t('manage.form.saleStop')} isActive={isStopped} onClick={onStop} />}
           {onStop && <span>{t('manage.form.saleStopHint')}</span>}
           {children}
         </>

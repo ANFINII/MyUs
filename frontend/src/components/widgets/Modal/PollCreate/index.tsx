@@ -5,7 +5,7 @@ import ButtonTrash from 'components/parts/Button/Trash'
 import Input from 'components/parts/Input'
 import DateSelect from 'components/parts/Input/DateSelect'
 import SelectBox from 'components/parts/Input/SelectBox'
-import ToggleCard from 'components/parts/Input/ToggleCard'
+import ToggleField from 'components/parts/Input/ToggleField'
 import Modal from 'components/parts/Modal'
 import style from './PollCreate.module.scss'
 
@@ -88,7 +88,7 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
           </button>
         )}
         <DateSelect label={t('message.poll.endsAt')} value={endsAt} mode="future" isTime onChange={handleEndsAt} onClear={handleEndsAtClear} />
-        <ToggleCard label={t('message.poll.isMultiple')} isActive={isMultiple} onClick={handleMultiple} />
+        <ToggleField label={t('message.poll.isMultiple')} isActive={isMultiple} onClick={handleMultiple} />
         {isMultiple && <SelectBox label={t('message.poll.voteLimit')} value={String(Math.min(voteLimit ?? voteLimitMax, voteLimitMax))} options={voteLimitOptions} onChange={handleVoteLimit} />}
       </div>
     </Modal>

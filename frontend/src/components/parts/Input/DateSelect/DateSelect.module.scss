@@ -25,10 +25,13 @@
       padding: 6px 36px 6px 12px;
       font-size: 14px;
       text-align: left;
+      text-overflow: ellipsis;
+      white-space: nowrap;
       color: rgb(0, 0, 0);
       border: 1px solid rgb(200, 200, 200);
       border-radius: 6px;
       background: rgb(255, 255, 255);
+      overflow: hidden;
       cursor: pointer;
 
       &.placeholder {
