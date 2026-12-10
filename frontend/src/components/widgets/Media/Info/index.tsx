@@ -8,7 +8,6 @@ import { useDatetime } from 'components/hooks/useDatetime'
 import { useUser } from 'components/hooks/useUser'
 import CountLike from 'components/parts/Count/Like'
 import CountView from 'components/parts/Count/View'
-import Divide from 'components/parts/Divide'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import SubscribeButton from 'components/widgets/Button/Subscribe'
@@ -52,7 +51,7 @@ export default function MediaInfo(props: Props): React.JSX.Element {
 
   return (
     <>
-      <VStack gap="4">
+      <VStack gap="4" className={style.head}>
         <h1 title={title} className={style.title}>
           {title}
         </h1>
@@ -68,7 +67,6 @@ export default function MediaInfo(props: Props): React.JSX.Element {
           </div>
         </HStack>
       </VStack>
-      <Divide className={style.separator} />
       <div className={style.meta}>
         <MediaRelation mediaPath={mediaPath} mediaUlid={ulid} isOwner={isOwner} />
         <Hashtags hashtags={hashtags} mediaPath={mediaPath} mediaUlid={ulid} isOwner={isOwner} onUpdate={onHashtags} />

@@ -17,7 +17,6 @@ import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
-import Divide from 'components/parts/Divide'
 import VStack from 'components/parts/Stack/Vertical'
 import CommentContent from 'components/widgets/Comment/Content'
 import CommentInput from 'components/widgets/Comment/Input'
@@ -137,7 +136,6 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
       </section>
 
       <section className={style.comment}>
-        <Divide className={style.comment_divide} />
         <CommentInput count={comments.length} loading={loading} value={text} onChange={handleComment} onClick={handleMediaComment} />
         <View isView={isCommentView} onView={handleCommentView} gap="6" content={isCommentView ? t('action.collapse') : t('action.expand')}>
           <VStack gap="10" className={cx(style.comment_aria, isCommentView && style.active)}>
