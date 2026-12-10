@@ -1160,6 +1160,7 @@
     },
     "trend": {
       "title": "Trending",
+      "heading": "Quip trending",
       "count": "{{count}} quips"
     },
     "media": {
