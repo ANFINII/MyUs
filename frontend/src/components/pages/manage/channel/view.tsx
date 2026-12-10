@@ -21,6 +21,7 @@ import { Column } from 'components/parts/DataTable'
 import DataListTable from 'components/widgets/DataListTable'
 import style from 'components/widgets/DataListTable/DataListTable.module.scss'
 import SelectionBar from 'components/widgets/SelectionBar'
+import TextLink from 'components/widgets/TextLink'
 import ManageHeader from '../_container/Header'
 
 interface Props {
@@ -46,7 +47,6 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
 
   const rows: ChannelRow[] = channels.map((channel, index) => ({ channel, membership: memberships[index] }))
 
-  const handleEdit = (ulid: string) => router.push(`/manage/channel/${ulid}`)
   const handleCreate = () => router.push('/manage/channel/create')
 
   const handleArchive = async (isArchived: boolean): Promise<boolean> => {
@@ -88,9 +88,9 @@ export default function ManageChannelList(props: Props): React.JSX.Element {
       sortValue: (r) => r.channel.name,
       className: style.title,
       cell: (r) => (
-        <a className={style.title_link} onClick={() => handleEdit(r.channel.ulid)}>
+        <TextLink href={`/manage/channel/${r.channel.ulid}`}>
           {r.channel.name}
-        </a>
+        </TextLink>
       ),
     },
     {

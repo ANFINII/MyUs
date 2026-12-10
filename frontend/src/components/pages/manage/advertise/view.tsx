@@ -24,6 +24,7 @@ import Toggle from 'components/parts/Input/Toggle'
 import DataListTable from 'components/widgets/DataListTable'
 import style from 'components/widgets/DataListTable/DataListTable.module.scss'
 import SelectionBar from 'components/widgets/SelectionBar'
+import TextLink from 'components/widgets/TextLink'
 import ManageHeader from '../_container/Header'
 
 interface Props {
@@ -44,7 +45,6 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
 
-  const handleEdit = (advertise: AdvertiseOut) => router.push(`/manage/advertise/${advertise.ulid}`)
   const handleCreate = () => router.push('/manage/advertise/create')
 
   const handlePay = async (advertise: AdvertiseOut) => {
@@ -97,9 +97,9 @@ export default function ManageAdvertises(props: Props): React.JSX.Element {
       sortValue: (a) => a.title,
       className: style.title,
       cell: (a) => (
-        <a className={style.title_link} onClick={() => handleEdit(a)}>
+        <TextLink href={`/manage/advertise/${a.ulid}`}>
           {a.title}
-        </a>
+        </TextLink>
       ),
     },
     {

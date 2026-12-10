@@ -23,6 +23,7 @@ import Modal from 'components/parts/Modal'
 import DataListTable from 'components/widgets/DataListTable'
 import table from 'components/widgets/DataListTable/DataListTable.module.scss'
 import SelectionBar from 'components/widgets/SelectionBar'
+import TextLink from 'components/widgets/TextLink'
 import ManageHeader from '../_container/Header'
 import style from '../Media.module.scss'
 
@@ -46,7 +47,6 @@ export default function Playlists(props: Props): React.JSX.Element {
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
 
   const handleModal = () => setIsModal(!isModal)
-  const handleEdit = (ulid: string) => router.push(`/manage/playlist/${ulid}`)
   const handlePublish = (e: ChangeEvent<HTMLInputElement>) => setIsPublished(e.target.checked)
   const handleTitle = (e: ChangeEvent<HTMLInputElement>) => setTitle(e.target.value)
 
@@ -90,9 +90,9 @@ export default function Playlists(props: Props): React.JSX.Element {
       sortValue: (p) => p.title,
       className: table.title,
       cell: (p) => (
-        <a className={table.title_link} onClick={() => handleEdit(p.ulid)}>
+        <TextLink href={`/manage/playlist/${p.ulid}`}>
           {p.title}
-        </a>
+        </TextLink>
       ),
     },
     {

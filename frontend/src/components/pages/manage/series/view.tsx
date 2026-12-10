@@ -23,6 +23,7 @@ import Modal from 'components/parts/Modal'
 import DataListTable from 'components/widgets/DataListTable'
 import table from 'components/widgets/DataListTable/DataListTable.module.scss'
 import SelectionBar from 'components/widgets/SelectionBar'
+import TextLink from 'components/widgets/TextLink'
 import ManageHeader from '../_container/Header'
 import style from '../Media.module.scss'
 
@@ -51,7 +52,6 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
   const channelOptions = channels.map((c) => ({ label: c.name, value: c.ulid }))
 
   const handleModal = () => setIsModal(!isModal)
-  const handleEdit = (ulid: string) => router.push(`/manage/series/${ulid}`)
   const handleChannel = (e: ChangeEvent<HTMLSelectElement>) => router.push({ pathname: router.pathname, query: { channel: e.target.value } })
   const handleMediaType = (e: ChangeEvent<HTMLSelectElement>) => setMediaType(Object.values(MediaType).find((type) => type === e.target.value) ?? MediaType.Video)
   const handleTitle = (e: ChangeEvent<HTMLInputElement>) => setTitle(e.target.value)
@@ -90,9 +90,9 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
       sortValue: (s) => s.title,
       className: table.title,
       cell: (s) => (
-        <a className={table.title_link} onClick={() => handleEdit(s.ulid)}>
+        <TextLink href={`/manage/series/${s.ulid}`}>
           {s.title}
-        </a>
+        </TextLink>
       ),
     },
     {

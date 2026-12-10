@@ -7,9 +7,9 @@ import { formatPrice } from 'utils/functions/price'
 import { useAnalytics } from 'components/hooks/useAnalytics'
 import { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
-import Link from 'components/parts/Link'
 import DataListTable from 'components/widgets/DataListTable'
 import table from 'components/widgets/DataListTable/DataListTable.module.scss'
+import TextLink from 'components/widgets/TextLink'
 import AnalyticsNote from '../Note'
 import AnalyticsSection from '../Section'
 import style from '../Analytics.module.scss'
@@ -37,9 +37,9 @@ export default function AnalyticsSale(props: Props): React.JSX.Element {
       sortValue: (s) => s.title,
       className: cx(table.title, style.title),
       cell: (s) => (
-        <Link href={`/manage/analytics/${mediaPathMap[s.mediaType]}/${s.ulid}?period=${period}`} className={table.title_link}>
+        <TextLink href={`/manage/analytics/${mediaPathMap[s.mediaType]}/${s.ulid}?period=${period}`}>
           {s.title}
-        </Link>
+        </TextLink>
       ),
     },
     { key: 'type', header: t('manage.table.type'), className: style.type, cell: (s) => s.mediaType },

@@ -11,11 +11,11 @@ import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import { Column } from 'components/parts/DataTable'
 import LineChart from 'components/parts/LineChart'
-import Link from 'components/parts/Link'
 import Tabs from 'components/parts/Tabs'
 import DataListTable from 'components/widgets/DataListTable'
 import table from 'components/widgets/DataListTable/DataListTable.module.scss'
 import PlanHint from 'components/widgets/PlanHint'
+import TextLink from 'components/widgets/TextLink'
 import AnalyticsAi from '../Ai'
 import AnalyticsNote from '../Note'
 import AnalyticsSection from '../Section'
@@ -68,9 +68,9 @@ export default function ManageAnalyticsCompare(props: Props): React.JSX.Element 
       sortValue: (w) => w.title,
       className: cx(table.title, style.title),
       cell: (w) => (
-        <Link href={`/manage/analytics/${mediaPathMap[w.mediaType]}/${w.ulid}`} className={table.title_link}>
+        <TextLink href={`/manage/analytics/${mediaPathMap[w.mediaType]}/${w.ulid}`}>
           {w.title}
-        </Link>
+        </TextLink>
       ),
     },
     { key: 'publishedAt', header: t('manage.table.publishedAt'), className: style.count, cell: (w) => formatDate(w.publishedAt) },

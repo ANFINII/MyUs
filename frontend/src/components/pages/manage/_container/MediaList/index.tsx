@@ -21,6 +21,7 @@ import Toggle from 'components/parts/Input/Toggle'
 import DataListTable from 'components/widgets/DataListTable'
 import style from 'components/widgets/DataListTable/DataListTable.module.scss'
 import SelectionBar from 'components/widgets/SelectionBar'
+import TextLink from 'components/widgets/TextLink'
 import ManageEncodeStatus from '../EncodeStatus'
 import ManageHeader from '../Header'
 
@@ -65,8 +66,6 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
   const { currentPage, totalPages, handlePage } = usePagination(total, page)
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set())
 
-  const handleEdit = (item: T) => router.push(`/manage/${path}/${item.ulid}`)
-
   const handleCreate = () => router.push(`/manage/${path}/create`)
   const handleChannel = (e: ChangeEvent<HTMLSelectElement>) => {
     router.push({ pathname: router.pathname, query: { ...router.query, channel: e.target.value, page: 1 } })
@@ -106,9 +105,9 @@ export default function ManageMediaList<T extends ManageMedia>(props: Props<T>):
       sortValue: (m) => m.title,
       className: style.title,
       cell: (m) => (
-        <a className={style.title_link} onClick={() => handleEdit(m)}>
+        <TextLink href={`/manage/${path}/${m.ulid}`}>
           {m.title}
-        </a>
+        </TextLink>
       ),
     },
     content: {
