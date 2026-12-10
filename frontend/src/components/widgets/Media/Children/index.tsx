@@ -21,7 +21,7 @@ export default function MediaChildren(props: Props): React.JSX.Element {
   if (!data || data.count === 0) return <></>
 
   return (
-    <Link href={`/media/${mediaPath}/${mediaUlid}/relation`} className={style.button}>
+    <Link href={`/media/relation/${mediaPath}/${mediaUlid}`} className={style.button}>
       {t('media.relation.view')}
       <IconChevron size="12" type="right" />
     </Link>

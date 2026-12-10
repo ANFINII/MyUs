@@ -107,7 +107,7 @@ export const pageTitleMap: Record<string, (t: TFunction) => string> = {
   '/media/chat/$ulid/message/$focusUlid': () => 'Chat',
   '/media/chat/$ulid/thread/$messageUlid': () => 'Chat',
   '/media/chat/$ulid/thread/$messageUlid/$focusUlid': () => 'Chat',
-  '/media/$type/$ulid/relation': (t) => t('media.relation.title'),
+  '/media/relation/$type/$ulid': (t) => t('media.relation.title'),
   '/quip': () => 'Quip',
   '/quip/$ulid': () => 'Quip',
   '/menu/channel': () => 'Channel',

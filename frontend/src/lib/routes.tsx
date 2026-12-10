@@ -111,7 +111,7 @@ export const routeTree = rootRoute.addChildren([
   page('/media/chat/$ulid/message/$focusUlid', () => import('components/pages/media/chat/detail'), chatThreadLoader),
   page('/media/chat/$ulid/thread/$messageUlid', () => import('components/pages/media/chat/detail'), chatThreadLoader),
   page('/media/chat/$ulid/thread/$messageUlid/$focusUlid', () => import('components/pages/media/chat/detail'), chatThreadLoader),
-  page('/media/$type/$ulid/relation', () => import('components/pages/media/relation'), relationChildrenLoader),
+  page('/media/relation/$type/$ulid', () => import('components/pages/media/relation'), relationChildrenLoader),
 
   page('/quip', () => import('components/pages/quip'), quipsLoader),
   page('/quip/$ulid', () => import('components/pages/quip/detail'), quipLoader),
