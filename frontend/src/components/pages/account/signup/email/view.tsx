@@ -12,8 +12,8 @@ import Main from 'components/layout/Main'
 import Alert from 'components/parts/Alert'
 import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
-import Link from 'components/parts/Link'
 import VStack from 'components/parts/Stack/Vertical'
+import TextLink from 'components/widgets/TextLink'
 import style from '../../Account.module.scss'
 
 export default function SignupEmail(): React.JSX.Element {
@@ -65,12 +65,12 @@ export default function SignupEmail(): React.JSX.Element {
           <div className={style.agreement}>
             <p>{t('account.signup.agreement')}</p>
             <nav className={style.links}>
-              <Link href="/menu/userpolicy" className={style.link}>
+              <TextLink href="/menu/userpolicy" className={style.link}>
                 {t('menu.userpolicy.title')}
-              </Link>
-              <Link href="/menu/privacy" className={style.link}>
+              </TextLink>
+              <TextLink href="/menu/privacy" className={style.link}>
                 {t('menu.privacy.title')}
-              </Link>
+              </TextLink>
             </nav>
           </div>
 

@@ -18,7 +18,7 @@ import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import SelectBox from 'components/parts/Input/SelectBox'
-import Link from 'components/parts/Link'
+import TextLink from 'components/widgets/TextLink'
 import CurrentBanner from './CurrentBanner'
 import PlanCard from './PlanCard'
 import style from './Payment.module.scss'
@@ -148,9 +148,9 @@ export default function Payment(props: Props): React.JSX.Element {
           ))}
         </div>
 
-        <Link href="/menu/guide#plan" className={style.detail_link} isNewTab>
+        <TextLink href="/menu/guide#plan" className={style.detail_link} isNewTab>
           {t('setting.payment.detail.open')}
-        </Link>
+        </TextLink>
 
         {isCanceled && (
           <div className={style.actions}>
@@ -199,15 +199,15 @@ export default function Payment(props: Props): React.JSX.Element {
         <footer className={style.footer}>
           <p className={style.notice}>{t('setting.payment.renewalNotice')}</p>
           <nav className={style.links}>
-            <Link href="/menu/userpolicy" className={style.link}>
+            <TextLink href="/menu/userpolicy" className={style.link}>
               {t('menu.userpolicy.title')}
-            </Link>
-            <Link href="/menu/privacy" className={style.link}>
+            </TextLink>
+            <TextLink href="/menu/privacy" className={style.link}>
               {t('menu.privacy.title')}
-            </Link>
-            <Link href="/menu/commerce" className={style.link}>
+            </TextLink>
+            <TextLink href="/menu/commerce" className={style.link}>
               {t('menu.commerce.title')}
-            </Link>
+            </TextLink>
           </nav>
         </footer>
       </div>

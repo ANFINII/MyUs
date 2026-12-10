@@ -63,12 +63,6 @@
     }
 
     .link {
-      color: rgb(30, 130, 230);
-
-      &:hover {
-        text-decoration: underline;
-      }
-
       &:not(:first-child)::before {
         content: '・';
         color: rgb(180, 180, 180);

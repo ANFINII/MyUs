@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import IconAlert from 'components/parts/Icon/Alert'
-import Link from 'components/parts/Link'
+import TextLink from 'components/widgets/TextLink'
 import style from './PlanHint.module.scss'
 
 interface Props {
@@ -18,9 +18,9 @@ export default function PlanHint(props: Props): React.JSX.Element {
     <div className={style.hint}>
       <IconAlert size="14" type="info" className={style.hint_icon} />
       <span>{text}</span>
-      <Link href={href} className={style.hint_link}>
+      <TextLink href={href}>
         {linkText ?? t('manage.form.saleSetting')}
-      </Link>
+      </TextLink>
     </div>
   )
 }
