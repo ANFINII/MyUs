@@ -2034,7 +2034,7 @@
     },
     "relation": {
       "parents": "親作品",
-      "children": "派生作品 {{count}}件",
+      "viewAll": "すべて見る",
       "title": "派生作品",
       "none": "公開している派生作品はありません",
       "select": "親作品を選ぶ",

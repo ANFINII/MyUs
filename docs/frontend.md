@@ -345,7 +345,7 @@ const { t } = useTranslation()
 ## アイコン
 
 - `parts/Icon/` のアイコンは Bootstrap Icons の SVG をそのまま使い、`d` を公式と変えない。名前は https://icons.getbootstrap.jp/ で探す
-- 公式に同じ意味が無いものだけ独自にし、`scripts/check-icons.mjs` の `ORIGINAL` に部品の名前を足す: `Theater`・`Note`
+- 公式に同じ意味が無いものだけ独自にし、`scripts/check-icons.mjs` の `ORIGINAL` に部品の名前を足す: `Theater`・`Note`・`Badge`
 - 公式と違う形は `pnpm check` が落とす
 - 閉じるは × の `ButtonClose`、削除はゴミ箱の `ButtonTrash`。ホバーでアイコンが赤になる。`ICON_SIZE` は s 12・m 14・l 16。貼ったリンクや画像を外すだけの × は `ButtonClose` のまま
 - 線の太さだけ、`d` を変えずに `stroke` を足して合わせている。これは特殊対応なので、勝手に直さず、そろえ直さない。変えるときは先に聞く

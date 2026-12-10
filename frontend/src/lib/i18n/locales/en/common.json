@@ -2051,8 +2051,7 @@
     },
     "relation": {
       "parents": "Original works",
-      "children_one": "{{count}} derivative work",
-      "children_other": "{{count}} derivative works",
+      "viewAll": "View all",
       "title": "Derivative works",
       "none": "No published derivative works",
       "select": "Link parents",
