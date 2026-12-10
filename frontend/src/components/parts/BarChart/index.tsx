@@ -57,7 +57,7 @@ export default function BarChart(props: Props): React.JSX.Element {
               {type === 'stack' && series.map((s, k) => <span key={k} className={cx(style.bar, style[`series_${k}`])} style={{ height: percent(s.values[i] ?? 0) }} />)}
               {type === 'diverge' && (
                 <>
-                  <div className={cx(style.half, style.up)}>
+                  <div className={style.half}>
                     <span className={cx(style.bar, style.series_0)} style={{ height: percent(series[0]?.values[i] ?? 0) }} />
                   </div>
                   <div className={cx(style.half, style.down)}>

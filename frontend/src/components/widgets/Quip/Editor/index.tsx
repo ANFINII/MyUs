@@ -101,7 +101,7 @@ export default function QuipEditor(props: Props): React.JSX.Element {
 
   return (
     <div className={cx(style.box, className)}>
-      {label && <span className={style.label}>{label}</span>}
+      {label && <span>{label}</span>}
       <div className={style.editor}>{editor && <EditorContent editor={editor} />}</div>
     </div>
   )

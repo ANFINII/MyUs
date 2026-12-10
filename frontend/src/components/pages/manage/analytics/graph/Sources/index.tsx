@@ -25,7 +25,7 @@ export default function AnalyticsSources(props: Props): React.JSX.Element {
       <div className={style.sources}>
         {sources.map((s) => (
           <div key={s.source} className={style.source}>
-            <span className={style.source_label}>{t(`manage.analytics.source.${s.source}`)}</span>
+            <span>{t(`manage.analytics.source.${s.source}`)}</span>
             <div className={style.source_track}>
               <div className={cx(style.source_bar, style[`source_${s.source.toLowerCase()}`])} style={{ width: `${(s.count / max) * 100}%` }} />
             </div>
