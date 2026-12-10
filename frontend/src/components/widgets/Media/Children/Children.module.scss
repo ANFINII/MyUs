@@ -1,0 +1,16 @@
+.button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  font-size: 14px;
+  text-decoration: none;
+  color: rgb(60, 60, 60);
+  border-radius: 8px;
+  background: rgb(245, 245, 245);
+
+  &:hover {
+    background: rgb(240, 240, 240);
+  }
+}

@@ -11,6 +11,7 @@ import CountView from 'components/parts/Count/View'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import SubscribeButton from 'components/widgets/Button/Subscribe'
+import MediaChildren from 'components/widgets/Media/Children'
 import MediaDescription from 'components/widgets/Media/Description'
 import Hashtags from 'components/widgets/Media/Hashtags'
 import MediaRelation from 'components/widgets/Media/Relation'
@@ -92,6 +93,7 @@ export default function MediaInfo(props: Props): React.JSX.Element {
         <MediaRelation mediaPath={mediaPath} mediaUlid={ulid} isOwner={isOwner} />
         <Hashtags hashtags={hashtags} mediaPath={mediaPath} mediaUlid={ulid} isOwner={isOwner} onUpdate={onHashtags} />
       </div>
+      <MediaChildren mediaPath={mediaPath} mediaUlid={ulid} />
       <MediaDescription content={content} isExpand={isContentExpand} onExpand={onContentExpand} />
     </VStack>
   )
