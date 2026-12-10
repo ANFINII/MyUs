@@ -569,7 +569,8 @@
         border-bottom: 2px solid rgb(150, 150, 150);
       }
       .sg-tabs .tabs a.active {
-        color: rgb(50, 50, 50);
+        font-weight: bold;
+        color: rgb(30, 130, 230);
         border-bottom: 2px solid rgb(40, 130, 250);
       }
       .sg-tabs .tabs.pill {
@@ -1933,7 +1934,7 @@
           <div class="sw">
             <span class="chip" style="background: rgb(245, 250, 255)"></span
             ><b>薄い青の背景</b><code>rgb(245, 250, 255)</code
-            ><small>選んでいるカード（ToggleCard・TypeSelect・PlanCard・Analytics）・Alert の情報・LyricEditor（選んだ行）・ホバー（Manage・MediaLink・QuipMedia・QuipTrend・SectionNav の開閉ボタン）</small>
+            ><small>選んでいるカード（ToggleCard・TypeSelect・PlanCard・Analytics）・Alert の情報・LyricEditor（選んだ行）・ホバー（Manage・MediaLink・QuipMedia・SectionNav の開閉ボタン）</small>
           </div>
           <div class="sw">
             <span class="chip" style="background: rgb(40, 130, 250)"></span
@@ -2315,9 +2316,9 @@
                 ></span>
               </td>
               <td><code>rgb(245, 245, 245)</code></td>
-              <td>8</td>
+              <td>11</td>
               <td>
-                <b>ボタン</b>：ArrowButton・PageButton ／ <b>行・項目・カード</b>：Analytics・Delete・Hashtags（見出し）・MessageItem（チャットのメッセージの行）・Relation（見出し）・SectionNav（項目）
+                <b>ボタン</b>：ArrowButton・PageButton ／ <b>行・項目・カード</b>：Analytics・Delete・Hashtags（見出し）・MessageItem（チャットのメッセージの行）・QuipItem（Quip の 1 件・リポストの枠の中）・QuipTrend・Relation（見出し）・SectionNav（項目）
               </td>
             </tr>
             <tr>
@@ -2359,6 +2360,24 @@
               <td>
                 <b>アイコンのボタン</b>：ButtonExpand（gray）・ButtonTrash（gray）・ButtonLink（row_gray） ／ <b>行・項目・カード</b>：MessageItem
               </td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  style="display: inline-block; border-radius: 6px; padding: 0"
+                  ><span
+                    class="demo"
+                    style="
+                      background: rgb(230, 230, 230);
+                      width: 56px;
+                      border-radius: 6px;
+                    "
+                  ></span
+                ></span>
+              </td>
+              <td><code>rgb(230, 230, 230)</code></td>
+              <td>1</td>
+              <td><b>ボタン</b>：ActionButton（灰色の背景の上。<code>isOnGray</code>）</td>
             </tr>
             <tr>
               <td>
@@ -2481,9 +2500,9 @@
                 ></span>
               </td>
               <td><code>rgb(245, 250, 255)</code></td>
-              <td>4</td>
+              <td>3</td>
               <td>
-                <b>行・項目・カード</b>：Manage（管理画面のカード）・MediaLink・QuipMedia・QuipTrend
+                <b>行・項目・カード</b>：Manage（管理画面のカード）・MediaLink・QuipMedia
               </td>
             </tr>
             <tr>

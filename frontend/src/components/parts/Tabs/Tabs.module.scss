@@ -23,7 +23,8 @@
     }
 
     &.active {
-      color: rgb(50, 50, 50);
+      font-weight: bold;
+      color: rgb(30, 130, 230);
       border-bottom: 2px solid rgb(40, 130, 250);
     }
   }

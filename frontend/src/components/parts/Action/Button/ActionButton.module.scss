@@ -50,4 +50,12 @@
       }
     }
   }
+
+  &.on_gray {
+    .action_button {
+      &:hover:not(:disabled) {
+        background: rgb(230, 230, 230);
+      }
+    }
+  }
 }

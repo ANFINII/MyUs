@@ -2,6 +2,15 @@
   padding: 12px 16px;
   border: 0;
   border-bottom: 1px solid rgb(230, 230, 230);
+  transition: background 0.1s;
+
+  &:hover {
+    background: rgb(245, 245, 245);
+
+    .repost_box {
+      background-color: rgb(245, 245, 245);
+    }
+  }
 
   .reposter {
     display: flex;
@@ -22,6 +31,7 @@
     border: 1px solid rgb(230, 230, 230);
     border-radius: 8px;
     background-color: rgb(250, 251, 253);
+    transition: background-color 0.1s;
   }
 
   .info {
@@ -69,12 +79,12 @@
   .images {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 8px;
     margin: 4px 0;
 
     .image_row {
       display: flex;
-      gap: 4px;
+      gap: 8px;
     }
 
     .image_box {
