@@ -13,7 +13,7 @@ import Link from 'components/parts/Link'
 import MediaRelationEdit from './Edit'
 import style from './Relation.module.scss'
 
-const PARENT_VISIBLE_COUNT = 2
+const PARENT_VISIBLE_COUNT = 3
 
 interface Props {
   mediaPath: MediaPath
