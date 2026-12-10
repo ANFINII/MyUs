@@ -8,7 +8,7 @@
   color: rgb(60, 60, 60);
   border: 1px solid rgb(230, 230, 230);
   border-radius: 10px;
-  transition: border-color 0.15s;
+  transition: border-color 0.15s, background-color 0.15s;
 
   .parent_thumbnail {
     flex: none;
@@ -67,6 +67,7 @@
 
   &:hover {
     border-color: rgb(255, 200, 0);
+    background: rgb(255, 250, 245);
 
     .go {
       color: rgb(210, 140, 0);
