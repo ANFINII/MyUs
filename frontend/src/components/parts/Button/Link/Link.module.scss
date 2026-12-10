@@ -12,4 +12,9 @@
   vertical-align: middle;
 
   @include button.icon_colors;
+
+  &.row_gray:hover,
+  &.blue:hover {
+    color: rgb(40, 130, 250);
+  }
 }
