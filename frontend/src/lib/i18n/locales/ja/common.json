@@ -376,7 +376,7 @@
     "hours": "{{count}}時間",
     "minutes": "{{count}}分",
     "age": "満{{count}}歳",
-    "clear": "日付を消す",
+    "clear": "クリア",
     "prefecture": "都道府県"
   },
   "table": {

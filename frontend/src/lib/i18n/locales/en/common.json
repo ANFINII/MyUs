@@ -385,7 +385,7 @@
     "minutes_other": "{{count}} minutes",
     "age_one": "{{count}} year old",
     "age_other": "{{count}} years old",
-    "clear": "Clear date",
+    "clear": "Clear",
     "prefecture": "Prefecture"
   },
   "table": {
