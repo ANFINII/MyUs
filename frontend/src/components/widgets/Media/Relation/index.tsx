@@ -60,7 +60,7 @@ export default function MediaRelation(props: Props): React.JSX.Element {
       </div>
       {visibleParents.map((parent) => (
         <Link key={parent.ulid} href={`/media/${mediaPathMap[parent.mediaType]}/${parent.ulid}`} className={style.parent}>
-          <IconBadge size="14" />
+          <IconBadge size="12" />
           <span className={style.title}>{parent.title}</span>
         </Link>
       ))}
