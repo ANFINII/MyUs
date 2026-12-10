@@ -360,17 +360,13 @@
         border-radius: 6px;
         background: rgb(255, 255, 255);
       }
-      .sg-select .box .select_box .select:hover:enabled {
-        background: rgb(250, 250, 250);
-      }
       .sg-select .box .select_box .select:disabled {
-        color: rgb(140, 145, 150);
-        border-color: rgb(200, 200, 200);
+        color: rgb(120, 120, 120);
+        border-color: rgb(220, 220, 220);
         background: rgb(240, 240, 240);
-        cursor: initial;
       }
       .sg-select .box .select_box .select:focus-visible {
-        border-color: rgb(200, 200, 200);
+        border-color: rgb(40, 130, 250);
         outline: none;
       }
       .sg-select .box .select_box .select.error {
@@ -2206,7 +2202,6 @@
           <tbody>
             <tr class="grp"><td colspan="4">灰・白・黒</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(220, 220, 220); width: 56px"></span></td><td><code>rgb(220, 220, 220)</code></td><td>1</td><td>Input</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(200, 200, 200); width: 56px"></span></td><td><code>rgb(200, 200, 200)</code></td><td>1</td><td>SelectBox</td></tr>
             <tr class="grp"><td colspan="4">青</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(150, 200, 255); width: 56px"></span></td><td><code>rgb(150, 200, 255)</code></td><td>2</td><td>Button・SendButton</td></tr>
             <tr class="grp"><td colspan="4">紫</td></tr>
@@ -2224,7 +2219,7 @@
         <h2>ホバーの色</h2>
         <p class="note">
           ホバーしたときに変わる色を、SCSS の
-          <code>:hover</code> の中から全部数えたものです。背景 92 か所（28 種類）、文字の色 43 か所（16 種類）です。色の系統（灰・白・黒、青、紫、赤・ピンク、橙・黄、緑・青緑）ごとに、明るい順に並べています。
+          <code>:hover</code> の中から全部数えたものです。背景 91 か所（28 種類）、文字の色 43 か所（16 種類）です。色の系統（灰・白・黒、青、紫、赤・ピンク、橙・黄、緑・青緑）ごとに、明るい順に並べています。
         </p>
         <h3>背景（background）</h3>
         <table class="vt">
@@ -2296,9 +2291,9 @@
                 ></span>
               </td>
               <td><code>rgb(250, 250, 250)</code></td>
-              <td>2</td>
+              <td>1</td>
               <td>
-                <b>ボタン</b>：Button（white） ／ <b>入力</b>：SelectBox
+                <b>ボタン</b>：Button（white）
               </td>
             </tr>
             <tr>
