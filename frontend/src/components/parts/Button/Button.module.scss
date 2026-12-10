@@ -111,20 +111,20 @@
 
   &.green {
     color: rgb(255, 255, 255);
-    border: 1px solid rgb(40, 160, 100);
-    background: rgb(40, 160, 100);
+    border: 1px solid rgb(30, 160, 100);
+    background: rgb(30, 160, 100);
 
     &:hover {
-      background: rgb(40, 140, 90);
+      background: rgb(25, 145, 90);
     }
 
     &:active {
-      background: rgb(40, 120, 80);
+      background: rgb(25, 130, 80);
     }
 
     &:disabled {
-      border: 1px solid rgb(150, 220, 210);
-      background: rgb(150, 220, 210);
+      border: 1px solid rgb(175, 220, 200);
+      background: rgb(175, 220, 200);
       cursor: initial;
     }
   }
