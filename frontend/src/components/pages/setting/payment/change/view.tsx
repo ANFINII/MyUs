@@ -14,8 +14,8 @@ import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
-import Link from 'components/parts/Link'
 import Modal from 'components/parts/Modal'
+import TextLink from 'components/widgets/TextLink'
 import CurrentBanner from '../CurrentBanner'
 import PlanCard from '../PlanCard'
 import style from '../Payment.module.scss'
@@ -103,9 +103,9 @@ export default function PaymentChange(props: Props): React.JSX.Element {
           ))}
         </div>
 
-        <Link href="/menu/guide#plan" className={style.detail_link} isNewTab>
+        <TextLink href="/menu/guide#plan" className={style.detail_link} isNewTab>
           {t('setting.payment.detail.open')}
-        </Link>
+        </TextLink>
 
         <div className={style.actions}>
           {isPaid ? (
