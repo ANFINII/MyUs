@@ -99,7 +99,7 @@ class RelationAPI:
         obj = ret.ok_value
         data = RelationChildrenOut(
             is_owner=obj.is_owner,
-            parent=RelationParentOut(media_type=obj.parent.media_type, ulid=obj.parent.ulid, title=obj.parent.title, thumbnail=obj.parent.thumbnail, channel_name=obj.parent.channel_name, published_at=obj.parent.published_at),
+            parent=RelationParentOut(media_type=obj.parent.media_type, ulid=obj.parent.ulid, title=obj.parent.title, thumbnail=obj.parent.thumbnail, channel_name=obj.parent.channel_name, channel_avatar=obj.parent.channel_avatar, published_at=obj.parent.published_at),
             children=HomeOut(
                 videos=convert_videos(obj.children.videos),
                 audios=convert_audios(obj.children.audios),

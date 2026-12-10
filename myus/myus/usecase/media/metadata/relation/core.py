@@ -100,7 +100,7 @@ def get_relation_children(user_id: int | None, media_type: MediaType, ulid: str)
     chats, _ = chats_ret.ok_value
     return Result.ok(RelationChildrenDTO(
         is_owner=user_id == media.channel.owner.id,
-        parent=RelationParentDetailDTO(media_type=media_type, ulid=media.ulid, title=media.title, thumbnail=create_url(media.thumbnail), channel_name=media.channel.name, published_at=media.published_at),
+        parent=RelationParentDetailDTO(media_type=media_type, ulid=media.ulid, title=media.title, thumbnail=create_url(media.thumbnail), channel_name=media.channel.name, channel_avatar=create_url(media.channel.avatar), published_at=media.published_at),
         children=HomeDTO(videos=videos, audios=audios, blogs=blogs, comics=comics, pictures=pictures, chats=chats),
     ))
 

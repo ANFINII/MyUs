@@ -18755,6 +18755,10 @@
             "title": "Channel Name",
             "type": "string"
           },
+          "channel_avatar": {
+            "title": "Channel Avatar",
+            "type": "string"
+          },
           "published_at": {
             "format": "date-time",
             "title": "Published At",
@@ -18767,6 +18771,7 @@
           "title",
           "thumbnail",
           "channel_name",
+          "channel_avatar",
           "published_at"
         ],
         "title": "RelationParentOut",

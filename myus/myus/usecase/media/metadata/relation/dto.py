@@ -18,6 +18,7 @@ class RelationParentDetailDTO:
     title: str
     thumbnail: str
     channel_name: str
+    channel_avatar: str
     published_at: datetime
 
 

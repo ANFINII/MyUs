@@ -11,6 +11,7 @@ import { relationItems } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
+import Avatar from 'components/parts/Avatar'
 import Button from 'components/parts/Button'
 import ExImage from 'components/parts/ExImage'
 import IconBadge from 'components/parts/Icon/Badge'
@@ -69,7 +70,10 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
             <span className={style.title}>{parent.title}</span>
           </span>
           <span className={style.meta}>
-            <span>{parent.channelName}</span>
+            <span className={style.channel}>
+              <Avatar src={parent.channelAvatar} size="20" title={parent.channelName} />
+              {parent.channelName}
+            </span>
             <span>{formatNumericDate(parent.publishedAt)}</span>
           </span>
         </span>

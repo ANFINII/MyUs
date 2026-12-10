@@ -22,6 +22,7 @@ export interface RelationParentOut {
   title: string
   thumbnail: string
   channelName: string
+  channelAvatar: string
   publishedAt: Date
 }
 

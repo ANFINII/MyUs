@@ -51,8 +51,15 @@
     font-weight: 700;
   }
 
+  .channel {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
   .meta {
     display: flex;
+    align-items: center;
     gap: 12px;
     font-size: 12px;
     color: rgb(120, 120, 120);
