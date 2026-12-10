@@ -17,7 +17,7 @@
   blockquote {
     padding-left: 16px;
     margin-left: 0;
-    border-left: 4px solid rgb(220, 220, 225);
+    border-left: 4px solid rgb(220, 220, 220);
   }
 
   pre {
@@ -291,7 +291,7 @@
       &[data-line-style='accent'] {
         position: relative;
         padding-bottom: 12px;
-        border-bottom: 1px solid rgb(230, 230, 240);
+        border-bottom: 1px solid rgb(230, 235, 245);
 
         &::after {
           position: absolute;
