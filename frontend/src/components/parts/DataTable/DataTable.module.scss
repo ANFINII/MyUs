@@ -23,7 +23,7 @@
   .th {
     font-weight: 500;
     text-align: left;
-    border-bottom: 1px solid rgb(220, 225, 235);
+    border-bottom: 1px solid rgb(230, 235, 245);
 
     .sort_button {
       display: flex;
@@ -83,7 +83,7 @@
   }
 
   .tr {
-    border-bottom: 1px solid rgb(240, 240, 245);
+    border-bottom: 1px solid rgb(240, 240, 240);
 
     &:hover {
       background: rgb(240, 240, 240);
