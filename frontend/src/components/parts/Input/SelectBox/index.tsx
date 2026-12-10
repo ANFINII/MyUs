@@ -8,6 +8,7 @@ interface Props {
   label?: string
   value: string
   name?: string
+  'aria-label'?: string
   placeholder?: string
   error?: string
   className?: string

@@ -68,10 +68,10 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
-    width: 100%;
     min-width: min(280px, calc(100vw - 32px));
     max-width: min(380px, calc(100vw - 32px));
     padding: 16px;
+    box-sizing: border-box;
     border: 1px solid rgb(230, 235, 245);
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(20, 30, 60, 0.10);
@@ -91,34 +91,28 @@
 
   .row {
     display: flex;
+    flex-wrap: wrap;
     gap: 16px;
 
     .date {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 4px;
-      flex: 3.2 1 0;
-      min-width: 0;
+      gap: 8px 4px;
     }
 
     .time {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 4px;
-      flex: 1.8 1 0;
-      min-width: 0;
+      gap: 8px 4px;
     }
 
     .select_item {
       display: flex;
       align-items: center;
       gap: 4px;
-      flex: 1 1 0;
       min-width: 0;
-
-      &:first-child {
-        flex-grow: 1.4;
-      }
     }
 
     .unit {
@@ -129,43 +123,11 @@
   }
 
   .select {
-    position: relative;
-    display: flex;
-    flex: 1 1 0;
-    min-width: 0;
+    flex: none;
+    width: 56px;
 
-    &::after {
-      position: absolute;
-      top: 50%;
-      right: 7px;
-      width: 5px;
-      height: 5px;
-      border-right: 1.5px solid rgb(120, 120, 120);
-      border-bottom: 1.5px solid rgb(120, 120, 120);
-      content: '';
-      transform: translateY(-70%) rotate(45deg);
-      pointer-events: none;
-    }
-
-    select {
-      width: 100%;
-      min-width: 0;
-      height: 36px;
-      padding: 6px 18px 6px 8px;
-      font-size: 14px;
-      font-variant-numeric: tabular-nums;
-      color: rgb(0, 0, 0);
-      border: 1px solid rgb(200, 200, 200);
-      border-radius: 6px;
-      background: rgb(255, 255, 255);
-      appearance: none;
-      cursor: pointer;
-
-      &:focus,
-      &:focus-visible {
-        border-color: rgb(40, 130, 250);
-        outline: none;
-      }
+    &.year {
+      width: 72px;
     }
   }
 
@@ -206,33 +168,6 @@
       gap: 10px;
       flex-shrink: 0;
     }
-
-    .clear {
-      padding: 0;
-      font-size: 13px;
-      color: rgb(120, 120, 120);
-      border: none;
-      background: none;
-      cursor: pointer;
-    }
-
-    .decide {
-      min-width: 70px;
-      height: 32px;
-      padding: 0 16px;
-      font-size: 13px;
-      font-weight: 500;
-      color: rgb(255, 255, 255);
-      border: none;
-      border-radius: 6px;
-      background: rgb(40, 130, 250);
-      cursor: pointer;
-
-      &:disabled {
-        color: rgb(120, 120, 120);
-        background: rgb(230, 230, 230);
-      }
-    }
   }
 
   .error_text {
@@ -240,20 +175,5 @@
     font-size: 12px;
     text-indent: 4px;
     color: rgb(255, 0, 0);
-  }
-}
-
-@media (max-width: 480px) {
-  .box {
-    .row {
-      gap: 10px;
-    }
-
-    .select {
-      select {
-        padding: 6px 14px 6px 6px;
-        font-size: 13px;
-      }
-    }
   }
 }
