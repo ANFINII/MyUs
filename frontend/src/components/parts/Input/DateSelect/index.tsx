@@ -171,8 +171,8 @@ export default function DateSelect(props: Props): React.JSX.Element {
                 )}
               </div>
               <div className={style.actions}>
-                {onClear && value && <Button color="white" name={t('input.clear')} onClick={handleClear} />}
-                <Button color="blue" name={t('input.decide')} disabled={!selected} onClick={handleDecide} />
+                {onClear && value && <Button color="white" size="s" name={t('input.clear')} onClick={handleClear} />}
+                <Button color="blue" size="s" name={t('input.decide')} disabled={!selected} onClick={handleDecide} />
               </div>
             </div>
           </div>
