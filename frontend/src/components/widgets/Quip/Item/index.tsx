@@ -220,7 +220,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
               </div>
               <p className={style.text}>{note.text}</p>
             </VStack>
-            <ActionButton open={menuNoteUlid === note.ulid} onMenu={handleNoteMenu(note.ulid)} size="s" isRound disabled={!isAuthor} actionItems={noteActionItems(note)} />
+            {isAuthor && <ActionButton open={menuNoteUlid === note.ulid} onMenu={handleNoteMenu(note.ulid)} size="s" isRound actionItems={noteActionItems(note)} />}
           </div>
         ))}
       </div>
