@@ -12,6 +12,7 @@ import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import Divide from 'components/parts/Divide'
+import ExImage from 'components/parts/ExImage'
 import Link from 'components/parts/Link'
 import MediaIndexList from 'components/widgets/Card/MediaIndexList'
 import Empty from 'components/widgets/Status/Empty'
@@ -66,6 +67,7 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
         <ul className={style.remove_list}>
           {items.map((item) => (
             <li key={item.ulid} className={style.remove_row}>
+              <ExImage src={item.thumbnail} alt={item.title} width="64" height="36" className={style.thumbnail} />
               <span className={style.media_type}>{item.mediaType}</span>
               <span className={style.remove_title}>{item.title}</span>
               <Button color="white" size="s" name={t('action.remove')} onClick={handleDelete(item)} />
