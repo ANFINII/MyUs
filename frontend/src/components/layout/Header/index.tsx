@@ -13,13 +13,12 @@ import DropMenuProfile from 'components/layout/Header/DropMenu/Profile'
 import SearchBar from 'components/layout/Header/SearchBar'
 import SideMenu from 'components/layout/Header/SideMenu'
 import Avatar from 'components/parts/Avatar'
-import IconBell from 'components/parts/Icon/Bell'
 import IconCloud from 'components/parts/Icon/Cloud'
-import IconExclamation from 'components/parts/Icon/Exclamation'
 import IconList from 'components/parts/Icon/List'
 import IconQuip from 'components/parts/Icon/Quip'
 import Search from 'components/parts/Input/Search'
 import Logo from 'components/parts/Logo'
+import NoticeBell from 'components/widgets/NoticeBell'
 import style from './Header.module.scss'
 
 const NOTIFICATION_STALE_MS = 60 * 1000
@@ -102,8 +101,7 @@ export default function Header(props: Props): React.JSX.Element {
         </div>
 
         <div className={cx(style.nav_6, style.color, isNotice && style.active)} onClick={handleNotice}>
-          <IconBell size="1.5em" className={cx(style.bell, notificationCount > 0 && style.active)} />
-          <IconExclamation size="1.25em" className={cx(style.exclamation, notificationCount > 0 && style.active)} />
+          <NoticeBell isAlert={notificationCount > 0} />
           <DropMenuNotice open={isNotice} notifications={notifications} onClose={handleNotice} />
         </div>
 

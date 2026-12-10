@@ -116,23 +116,6 @@
     }
   }
 
-  .bell {
-    &.active {
-      position: relative;
-      margin: -27px 0 0 0;
-    }
-  }
-
-  .exclamation {
-    display: none;
-
-    &.active {
-      display: block;
-      margin: -43px 0 0 25px;
-      color: rgb(255, 220, 0);
-    }
-  }
-
   @media screen and (max-width: 760px) {
     .nav {
       grid-template-columns: 3em 5.5em minmax(0, 1fr) 2.5em 2.5em 2.5em 2.5em;

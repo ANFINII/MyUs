@@ -1,0 +1,11 @@
+.notice_bell {
+  position: relative;
+  display: inline-block;
+
+  .exclamation {
+    position: absolute;
+    top: -0.5em;
+    left: 0.7em;
+    color: rgb(255, 220, 0);
+  }
+}
