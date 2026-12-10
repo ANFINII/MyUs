@@ -64,11 +64,11 @@
 
           &:hover {
             color: rgb(255, 255, 255);
-            background: rgba(0, 0, 0, 0.75);
+            background: rgba(0, 0, 0, 0.8);
           }
 
           &:active {
-            background: rgba(0, 0, 0, 0.85);
+            background: rgba(0, 0, 0, 0.8);
           }
         }
 
@@ -95,7 +95,7 @@
         left: 0;
         height: 60px;
         margin: 0;
-        background: rgba(0, 0, 0, 0.5);
+        background: rgba(0, 0, 0, 0.6);
         transition: opacity 0.2s;
 
         .counter {
