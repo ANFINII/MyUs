@@ -49,25 +49,21 @@ export default function MediaRelation(props: Props): React.JSX.Element {
 
   return (
     <div className={style.relation}>
-      <div className={style.header}>
-        {parents.length > 0 && <span className={style.label}>{t('media.relation.parents')}</span>}
+      {parents.length > 0 && <span className={style.label}>{t('media.relation.parents')}</span>}
+      <div className={style.parents}>
+        {visibleParents.map((parent) => (
+          <Link key={parent.ulid} href={`/media/${mediaPathMap[parent.mediaType]}/${parent.ulid}`} className={style.parent}>
+            <IconBadge size="12" />
+            <span className={style.title}>{parent.title}</span>
+          </Link>
+        ))}
         {isOwner && (
           <span className={style.edit_button} onClick={handleEdit}>
-            <IconEdit size="14" />
+            <IconEdit size="12" />
             {parents.length === 0 && <span>{t('media.relation.select')}</span>}
           </span>
         )}
       </div>
-      {parents.length > 0 && (
-        <div className={style.parents}>
-          {visibleParents.map((parent) => (
-            <Link key={parent.ulid} href={`/media/${mediaPathMap[parent.mediaType]}/${parent.ulid}`} className={style.parent}>
-              <IconBadge size="12" />
-              <span className={style.title}>{parent.title}</span>
-            </Link>
-          ))}
-        </div>
-      )}
       {isOverflow && (
         <span className={style.all} onClick={handleAll}>
           {isAll ? t('action.close') : t('media.relation.viewAll')}

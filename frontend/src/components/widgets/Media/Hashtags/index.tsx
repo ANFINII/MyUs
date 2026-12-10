@@ -70,24 +70,20 @@ export default function Hashtags(props: Props): React.JSX.Element {
 
   return (
     <div className={style.hashtags}>
-      <div className={style.header}>
-        {hashtags.length > 0 && <span className={style.label}>{t('hashtag.label')}</span>}
+      {hashtags.length > 0 && <span className={style.label}>{t('hashtag.label')}</span>}
+      <div className={style.list}>
+        {hashtags.map((hashtag) => (
+          <span key={hashtag.name} className={style.hashtag} onClick={() => handleRouter(hashtag.name)}>
+            #{hashtag.name}
+          </span>
+        ))}
         {canEdit && (
           <span className={style.edit_button} onClick={handleStart}>
-            <IconEdit size="14" />
+            <IconEdit size="12" />
             {hashtags.length === 0 && <span>{t('hashtag.select')}</span>}
           </span>
         )}
       </div>
-      {hashtags.length > 0 && (
-        <div className={style.list}>
-          {hashtags.map((hashtag) => (
-            <span key={hashtag.name} className={style.hashtag} onClick={() => handleRouter(hashtag.name)}>
-              #{hashtag.name}
-            </span>
-          ))}
-        </div>
-      )}
     </div>
   )
 }
