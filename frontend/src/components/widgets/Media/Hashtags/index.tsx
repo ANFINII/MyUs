@@ -76,8 +76,8 @@ export default function Hashtags(props: Props): React.JSX.Element {
       {hashtags.length > 0 && (
         <div className={style.header} onClick={handleOpen}>
           <span className={style.label}>
-            <IconChevron size="12" type={isOpen ? 'down' : 'right'} />
-            {t('hashtag.label')}
+            <IconChevron size="12" weight="medium" type={isOpen ? 'down' : 'right'} />
+            <span className={style.text}>{t('hashtag.label')}</span>
           </span>
           {!isOpen && <span className={style.count}>{t('count.items', { count: hashtags.length })}</span>}
         </div>
