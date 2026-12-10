@@ -2,19 +2,20 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: 8px;
   font-size: 14px;
 
-  .header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    width: 100%;
+  .label {
+    font-size: 14px;
+    color: rgb(100, 100, 100);
   }
 
-  .label {
-    font-size: 12px;
-    color: rgb(120, 120, 120);
+  .parents {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    max-width: 100%;
   }
 
   .parent {
@@ -58,16 +59,18 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
+    padding: 0 8px;
+    margin: -1px 0;
+    font-size: 13px;
     color: rgb(130, 135, 145);
+    border: 1px dashed rgb(200, 200, 200);
+    border-radius: 10px;
+    background: rgb(255, 255, 255);
     cursor: pointer;
 
     &:hover {
       color: rgb(0, 100, 255);
-    }
-
-    svg {
-      position: relative;
-      top: 1px;
+      border-color: rgb(40, 130, 250);
     }
   }
 }

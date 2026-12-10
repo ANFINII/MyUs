@@ -1260,7 +1260,9 @@
     }
   },
   "hashtag": {
+    "label": "#Tags",
     "select": "#Tags",
+    "add": "Add",
     "placeholder": "Tag name",
     "new": "(new)",
     "empty": "No suggestions",
@@ -2055,6 +2057,7 @@
       "title": "Derivative works",
       "none": "No published derivative works",
       "select": "Link parents",
+      "add": "Add",
       "placeholder": "Search by title",
       "search": "Search",
       "removeList": "Remove derivative works"

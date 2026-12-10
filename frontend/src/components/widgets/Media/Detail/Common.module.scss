@@ -5,9 +5,7 @@
 
 .media_detail {
   display: flex;
-  padding-top: 16px;
-  margin-top: 16px;
-  border-top: 2px solid rgb(230, 230, 230);
+  margin-top: 20px;
 
   h2 {
     font-size: 16px;
@@ -24,14 +22,16 @@
   margin-left: 20px;
 
   .advertise {
-    padding-bottom: 16px;
     margin-bottom: 16px;
-    border-bottom: 1px solid rgb(230, 230, 230);
   }
 
   .series {
     margin-bottom: 16px;
   }
+}
+
+.comment {
+  padding-top: 16px;
 }
 
 .comment_aria {
@@ -50,7 +50,6 @@
     flex-direction: column;
     gap: 10px;
     padding-top: 0;
-    border-top: none;
   }
 
   .media_detail_left,
@@ -71,10 +70,6 @@
       padding: 16px;
       border: 1px solid rgb(230, 235, 245);
       border-radius: 8px;
-
-      .comment_divide {
-        display: none;
-      }
     }
 
     .content_detail_p1 {

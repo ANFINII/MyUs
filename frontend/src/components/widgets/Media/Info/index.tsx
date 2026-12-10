@@ -8,7 +8,6 @@ import { useDatetime } from 'components/hooks/useDatetime'
 import { useUser } from 'components/hooks/useUser'
 import CountLike from 'components/parts/Count/Like'
 import CountView from 'components/parts/Count/View'
-import Divide from 'components/parts/Divide'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import SubscribeButton from 'components/widgets/Button/Subscribe'
@@ -42,7 +41,28 @@ interface Props {
 }
 
 export default function MediaInfo(props: Props): React.JSX.Element {
-  const { mediaPath, ulid, size, title, publishedAt, viewCount, likeCount, isLike, hashtags, channel, subscriberCount, isSubscribe, isSubscribeDisabled, isOwner, content, isContentExpand, onLike, onSubscribe, onHashtags, onContentExpand } = props
+  const {
+    mediaPath,
+    ulid,
+    size,
+    title,
+    publishedAt,
+    viewCount,
+    likeCount,
+    isLike,
+    hashtags,
+    channel,
+    subscriberCount,
+    isSubscribe,
+    isSubscribeDisabled,
+    isOwner,
+    content,
+    isContentExpand,
+    onLike,
+    onSubscribe,
+    onHashtags,
+    onContentExpand,
+  } = props
 
   const { t } = useTranslation()
   const { formatDatetime } = useDatetime()
@@ -51,29 +71,28 @@ export default function MediaInfo(props: Props): React.JSX.Element {
   const iconSize = size === 's' ? '14' : '16'
 
   return (
-    <>
+    <VStack gap="8">
       <VStack gap="4">
         <h1 title={title} className={style.title}>
           {title}
         </h1>
-        <time className={cx(style.date, style[size])}>{formatDatetime(publishedAt)}</time>
+        <time className={style.date}>{formatDatetime(publishedAt)}</time>
         <div className={cx(style.counts, style[size])}>
           <CountView size={iconSize} viewCount={viewCount} />
           <CountLike isLike={isLike} disable={!user.isActive} size={iconSize} count={likeCount} onClick={onLike} />
         </div>
-        <MediaRelation mediaPath={mediaPath} mediaUlid={ulid} isOwner={isOwner} />
-        <Hashtags hashtags={hashtags} mediaPath={mediaPath} mediaUlid={ulid} isOwner={isOwner} onUpdate={onHashtags} />
-      </VStack>
-      <Divide />
-      <div>
-        <HStack gap="4" justify="between">
+        <HStack gap="4" justify="between" className={style.profile}>
           <ProfileInfo avatar={channel.avatar} ulid={channel.owner.ulid} name={channel.name} countLabel={t('count.subscribers')} count={subscriberCount} />
           <div className={cx(style.subscribe, style[size])}>
             <SubscribeButton isSubscribe={isSubscribe} disabled={isSubscribeDisabled} count={subscriberCount} channel={channel} onSubscribe={onSubscribe} />
           </div>
         </HStack>
-        <MediaDescription content={content} isExpand={isContentExpand} className={style.description} onExpand={onContentExpand} />
+      </VStack>
+      <div className={style.meta}>
+        <MediaRelation mediaPath={mediaPath} mediaUlid={ulid} isOwner={isOwner} />
+        <Hashtags hashtags={hashtags} mediaPath={mediaPath} mediaUlid={ulid} isOwner={isOwner} onUpdate={onHashtags} />
       </div>
-    </>
+      <MediaDescription content={content} isExpand={isContentExpand} onExpand={onContentExpand} />
+    </VStack>
   )
 }

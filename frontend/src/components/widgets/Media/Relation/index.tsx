@@ -8,12 +8,11 @@ import { MediaPath } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
 import { capitalize } from 'utils/functions/common'
 import IconBadge from 'components/parts/Icon/Badge'
-import IconEdit from 'components/parts/Icon/Edit'
 import Link from 'components/parts/Link'
 import MediaRelationEdit from './Edit'
 import style from './Relation.module.scss'
 
-const PARENT_VISIBLE_COUNT = 2
+const PARENT_VISIBLE_COUNT = 3
 
 interface Props {
   mediaPath: MediaPath
@@ -49,21 +48,20 @@ export default function MediaRelation(props: Props): React.JSX.Element {
 
   return (
     <div className={style.relation}>
-      <div className={style.header}>
-        {parents.length > 0 && <span className={style.label}>{t('media.relation.parents')}</span>}
+      {parents.length > 0 && <span className={style.label}>{t('media.relation.parents')}</span>}
+      <div className={style.parents}>
+        {visibleParents.map((parent) => (
+          <Link key={parent.ulid} href={`/media/${mediaPathMap[parent.mediaType]}/${parent.ulid}`} className={style.parent}>
+            <IconBadge size="12" />
+            <span className={style.title}>{parent.title}</span>
+          </Link>
+        ))}
         {isOwner && (
           <span className={style.edit_button} onClick={handleEdit}>
-            <IconEdit size="14" />
-            {parents.length === 0 && <span>{t('media.relation.select')}</span>}
+            ＋ {parents.length === 0 ? t('media.relation.select') : t('media.relation.add')}
           </span>
         )}
       </div>
-      {visibleParents.map((parent) => (
-        <Link key={parent.ulid} href={`/media/${mediaPathMap[parent.mediaType]}/${parent.ulid}`} className={style.parent}>
-          <IconBadge size="12" />
-          <span className={style.title}>{parent.title}</span>
-        </Link>
-      ))}
       {isOverflow && (
         <span className={style.all} onClick={handleAll}>
           {isAll ? t('action.close') : t('media.relation.viewAll')}

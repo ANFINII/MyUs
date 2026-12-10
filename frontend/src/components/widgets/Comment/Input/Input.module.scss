@@ -1,0 +1,13 @@
+.form {
+  .actions {
+    visibility: hidden;
+
+    &.show {
+      visibility: visible;
+    }
+  }
+
+  &:focus-within .actions {
+    visibility: visible;
+  }
+}

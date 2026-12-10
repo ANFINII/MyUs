@@ -1,11 +1,13 @@
 import { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import cx from 'utils/functions/cx'
 import { useUser } from 'components/hooks/useUser'
 import AvatarLink from 'components/parts/Avatar/Link'
 import Button from 'components/parts/Button'
 import TextareaLine from 'components/parts/Input/Textarea/Line'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
+import style from './Input.module.scss'
 
 interface Props {
   count: number
@@ -27,7 +29,7 @@ export default function CommentInput(props: Props): React.JSX.Element {
   }
 
   return (
-    <form method="POST" action="">
+    <form method="POST" action="" className={style.form}>
       <VStack gap="4">
         <p>
           {t('comment.total')}
@@ -41,7 +43,7 @@ export default function CommentInput(props: Props): React.JSX.Element {
             <TextareaLine name="text" placeholder={t('comment.loginRequired')} disabled />
           )}
         </HStack>
-        <HStack justify="end">
+        <HStack justify="end" className={cx(style.actions, !!value?.trim() && style.show)}>
           <Button color="blue" size="s" name={t('comment.submit')} disabled={!value?.trim()} loading={loading} onClick={onClick} />
         </HStack>
       </VStack>
