@@ -56,10 +56,6 @@
       &:hover:not(:disabled) {
         background: rgb(230, 230, 230);
       }
-
-      &:active:not(:disabled) {
-        background: rgb(220, 220, 220);
-      }
     }
   }
 }
