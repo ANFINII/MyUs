@@ -18,6 +18,11 @@
         background: rgb(250, 250, 250);
       }
 
+      &:focus-visible {
+        border-color: rgb(200, 200, 200);
+        outline: revert;
+      }
+
       &:disabled {
         color: rgb(140, 145, 150);
         border-color: rgb(200, 200, 200);
