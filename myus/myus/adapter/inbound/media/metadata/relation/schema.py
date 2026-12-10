@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Annotated
 from pydantic import BaseModel, Field
 from myus.domain.relation.validation import RELATION_PARENT_MAX_COUNT
@@ -20,6 +21,15 @@ class RelationItemOut(BaseModel):
     title: str
 
 
+class RelationParentOut(BaseModel):
+    media_type: MediaType
+    ulid: str
+    title: str
+    thumbnail: str
+    channel_name: str
+    published_at: datetime
+
+
 class RelationOut(BaseModel):
     count: int
     parents: list[RelationItemOut]
@@ -27,5 +37,5 @@ class RelationOut(BaseModel):
 
 class RelationChildrenOut(BaseModel):
     is_owner: bool
-    parent: RelationItemOut
+    parent: RelationParentOut
     children: HomeOut

@@ -18720,7 +18720,7 @@
             "type": "boolean"
           },
           "parent": {
-            "$ref": "#/components/schemas/RelationItemOut"
+            "$ref": "#/components/schemas/RelationParentOut"
           },
           "children": {
             "$ref": "#/components/schemas/HomeOut"
@@ -18732,6 +18732,44 @@
           "children"
         ],
         "title": "RelationChildrenOut",
+        "type": "object"
+      },
+      "RelationParentOut": {
+        "properties": {
+          "media_type": {
+            "$ref": "#/components/schemas/MediaType"
+          },
+          "ulid": {
+            "title": "Ulid",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "thumbnail": {
+            "title": "Thumbnail",
+            "type": "string"
+          },
+          "channel_name": {
+            "title": "Channel Name",
+            "type": "string"
+          },
+          "published_at": {
+            "format": "date-time",
+            "title": "Published At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "media_type",
+          "ulid",
+          "title",
+          "thumbnail",
+          "channel_name",
+          "published_at"
+        ],
+        "title": "RelationParentOut",
         "type": "object"
       },
       "SeriesCreateOut": {

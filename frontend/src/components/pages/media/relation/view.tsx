@@ -8,6 +8,7 @@ import { RelationChildrenOut, RelationItemOut } from 'api/schema/media/metadata/
 import { Fetch, FetchError } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
 import { relationItems } from 'utils/functions/media/common'
+import { useDatetime } from 'components/hooks/useDatetime'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
@@ -29,6 +30,7 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
 
   const queryClient = useQueryClient()
   const { t } = useTranslation()
+  const { formatNumericDate } = useDatetime()
   const { handleToast } = useToast()
   const [isRemove, setIsRemove] = useState<boolean>(false)
 
@@ -51,17 +53,25 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
     handleToast(Fetch.Delete, false)
   }
 
-  const button = isOwner && items.length > 0 ? <Button color="white" size="s" name={isRemove ? t('status.back') : t('media.relation.removeList')} onClick={handleRemove} /> : undefined
+  const button =
+    isOwner && items.length > 0 ? <Button color="white" size="s" name={isRemove ? t('status.back') : t('media.relation.removeList')} onClick={handleRemove} /> : undefined
 
   return (
     <Main title={t('media.relation.title')} button={button}>
       <Link href={`/media/${mediaPathMap[parent.mediaType]}/${parent.ulid}`} className={style.parent}>
+        <ExImage src={parent.thumbnail} alt={parent.title} width="80" height="45" className={style.parent_thumbnail} />
         <span className={style.parent_text}>
-          <span className={style.label}>
-            <IconBadge size="12" />
-            {t('media.relation.parents')}
+          <span className={style.parent_head}>
+            <span className={style.label}>
+              <IconBadge size="12" />
+              {t('media.relation.parents')}
+            </span>
+            <span className={style.title}>{parent.title}</span>
           </span>
-          <span className={style.title}>{parent.title}</span>
+          <span className={style.meta}>
+            <span>{parent.channelName}</span>
+            <span>{formatNumericDate(parent.publishedAt)}</span>
+          </span>
         </span>
         <span className={style.go}>
           <IconChevron size="12" type="right" />

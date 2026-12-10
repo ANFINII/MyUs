@@ -16,6 +16,15 @@ export interface RelationItemOut {
   title: string
 }
 
+export interface RelationParentOut {
+  mediaType: MediaType
+  ulid: string
+  title: string
+  thumbnail: string
+  channelName: string
+  publishedAt: Date
+}
+
 export interface RelationOut {
   count: number
   parents: RelationItemOut[]
@@ -23,6 +32,6 @@ export interface RelationOut {
 
 export interface RelationChildrenOut {
   isOwner: boolean
-  parent: RelationItemOut
+  parent: RelationParentOut
   children: HomeOut
 }
