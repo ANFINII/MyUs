@@ -1,17 +1,9 @@
+import { useTranslation } from 'react-i18next'
 import IconBadge from 'components/parts/Icon/Badge'
-import style from './ParentLabel.module.scss'
+import Label from 'components/parts/Label'
 
-interface Props {
-  children: React.ReactNode
-}
+export default function ParentLabel(): React.JSX.Element {
+  const { t } = useTranslation()
 
-export default function ParentLabel(props: Props): React.JSX.Element {
-  const { children } = props
-
-  return (
-    <span className={style.label}>
-      <IconBadge size="12" />
-      {children}
-    </span>
-  )
+  return <Label label={t('media.relation.parents')} color="yellow" icon={<IconBadge size="12" />} />
 }
