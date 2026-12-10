@@ -41,7 +41,28 @@ interface Props {
 }
 
 export default function MediaInfo(props: Props): React.JSX.Element {
-  const { mediaPath, ulid, size, title, publishedAt, viewCount, likeCount, isLike, hashtags, channel, subscriberCount, isSubscribe, isSubscribeDisabled, isOwner, content, isContentExpand, onLike, onSubscribe, onHashtags, onContentExpand } = props
+  const {
+    mediaPath,
+    ulid,
+    size,
+    title,
+    publishedAt,
+    viewCount,
+    likeCount,
+    isLike,
+    hashtags,
+    channel,
+    subscriberCount,
+    isSubscribe,
+    isSubscribeDisabled,
+    isOwner,
+    content,
+    isContentExpand,
+    onLike,
+    onSubscribe,
+    onHashtags,
+    onContentExpand,
+  } = props
 
   const { t } = useTranslation()
   const { formatDatetime } = useDatetime()
@@ -50,8 +71,8 @@ export default function MediaInfo(props: Props): React.JSX.Element {
   const iconSize = size === 's' ? '14' : '16'
 
   return (
-    <>
-      <VStack gap="4" className={style.head}>
+    <VStack gap="8">
+      <VStack gap="4">
         <h1 title={title} className={style.title}>
           {title}
         </h1>
@@ -72,6 +93,6 @@ export default function MediaInfo(props: Props): React.JSX.Element {
         <Hashtags hashtags={hashtags} mediaPath={mediaPath} mediaUlid={ulid} isOwner={isOwner} onUpdate={onHashtags} />
       </div>
       <MediaDescription content={content} isExpand={isContentExpand} onExpand={onContentExpand} />
-    </>
+    </VStack>
   )
 }
