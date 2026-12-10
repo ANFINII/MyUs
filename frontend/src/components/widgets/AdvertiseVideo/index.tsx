@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { postAdvertiseView } from 'api/internal/advertise'
 import { AdvertiseOut } from 'api/schema/advertise'
 import { isHttpsUrl } from 'utils/functions/validation'
+import IconSound from 'components/parts/Icon/Sound'
 import AdvertiseLabel from 'components/widgets/Card/Advertise/Label'
 import style from './AdvertiseVideo.module.scss'
 
@@ -49,8 +50,8 @@ export default function AdvertiseVideo(props: Props): React.JSX.Element {
     <div className={style.advertise}>
       <video src={video} poster={image} muted={isMuted} playsInline className={style.video} onCanPlay={handleCanPlay} onClick={handleDetail} onTimeUpdate={handleTime} onEnded={onEnd} onError={onEnd} />
       <AdvertiseLabel label={t('advertise.globalLabel')} color="orange" className={style.badge} />
-      <button type="button" className={style.mute} onClick={handleMute}>
-        {isMuted ? t('advertise.unmute') : t('advertise.mute')}
+      <button type="button" className={style.mute} aria-label={isMuted ? t('advertise.unmute') : t('advertise.mute')} onClick={handleMute}>
+        <IconSound size="20" type={isMuted ? 'off' : 'on'} />
       </button>
       {remain > 0 ? (
         <span className={style.wait}>{t('advertise.skipIn', { count: remain })}</span>

@@ -9,6 +9,10 @@
     img {
       width: 100%;
     }
+
+    &.advertise {
+      aspect-ratio: 16 / 9;
+    }
   }
 
   &.theater {
