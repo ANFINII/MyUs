@@ -5,17 +5,10 @@
   gap: 4px;
   font-size: 14px;
 
-  .header {
+  .actions {
     display: flex;
     align-items: center;
     gap: 8px;
-    width: 100%;
-  }
-
-  .label {
-    margin-right: auto;
-    font-size: 12px;
-    color: rgb(120, 120, 120);
   }
 
   .parent {
@@ -24,16 +17,13 @@
     gap: 6px;
     max-width: 100%;
     padding: 2px 10px;
+    text-decoration: none;
     color: rgb(0, 100, 255);
     border-radius: 12px;
     background: rgb(235, 245, 255);
 
     svg {
       flex: none;
-    }
-
-    &:hover .title {
-      text-decoration: underline;
     }
   }
 
