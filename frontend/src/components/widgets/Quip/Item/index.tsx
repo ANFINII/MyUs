@@ -5,7 +5,7 @@ import { postLikeQuip } from 'api/internal/media/interaction/like'
 import { deleteQuip, deleteQuipNote, postQuipRepost } from 'api/internal/quip'
 import { QuipNoteOut, QuipOut } from 'api/schema/quip'
 import { FetchError, UserpageTab } from 'utils/constants/enum'
-import { quipTextParts } from 'utils/functions/common'
+import { QUIP_IMAGE_MAX_HEIGHT, quipTextParts } from 'utils/functions/common'
 import cx from 'utils/functions/cx'
 import { linkItems, removeMediaLinks } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
@@ -64,6 +64,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const [notes, setNotes] = useState<QuipNoteOut[]>(quip.notes)
 
   const links = linkItems(text)
+  const imageRows = Array.from({ length: Math.ceil(images.length / 2) }, (_, i) => images.slice(i * 2, i * 2 + 2))
   const bodyText = removeMediaLinks(text, links.map((link) => link.item))
   const isAuthor = author.ulid === user.ulid
   const handleMenu = () => setIsMenu(!isMenu)
@@ -193,9 +194,15 @@ export default function QuipItem(props: Props): React.JSX.Element {
               </div>
             ))}
             {images.length > 0 && (
-              <div className={style.images} data-count={images.length}>
-                {images.map((image) => (
-                  <ExImage key={image.image} src={image.image} className={style.image} />
+              <div className={style.images}>
+                {imageRows.map((row) => (
+                  <div key={row[0]?.image} className={style.image_row}>
+                    {row.map((image) => (
+                      <div key={image.image} className={style.image_box} style={{ flexGrow: image.width / image.height, aspectRatio: `${image.width} / ${image.height}`, maxWidth: `${QUIP_IMAGE_MAX_HEIGHT * (image.width / image.height)}px` }}>
+                        <ExImage src={image.image} className={style.image} />
+                      </div>
+                    ))}
+                  </div>
                 ))}
               </div>
             )}
