@@ -78,24 +78,26 @@ export default function Quips(props: Props): React.JSX.Element {
   return (
     <Main title="Quip" size="m" isHeader={false}>
       <div className={style.page}>
-        <div className={style.quip}>
-          {hashtag ? (
-            <div className={style.header}>
-              <Link href="/quip" className={style.back}>
-                <IconArrow size="18" type="left" />
-              </Link>
-              <h1 className={style.title}>#{hashtag}</h1>
-            </div>
-          ) : (
-            <Tabs items={tabItems} selected={tab} className={style.tabs} onSelect={handleTab} />
-          )}
-          {quips.length === 0 && <p className={style.empty}>{t('quip.empty')}</p>}
-          {quips.map((quip) => (
-            <QuipItem key={quip.ulid} quip={quip} onDelete={handleDelete} />
-          ))}
+        <div className={style.main}>
+          <div className={style.quip}>
+            {hashtag ? (
+              <div className={style.header}>
+                <Link href="/quip" className={style.back}>
+                  <IconArrow size="18" type="left" />
+                </Link>
+                <h1 className={style.title}>#{hashtag}</h1>
+              </div>
+            ) : (
+              <Tabs items={tabItems} selected={tab} className={style.tabs} onSelect={handleTab} />
+            )}
+            {quips.length === 0 && <p className={style.empty}>{t('quip.empty')}</p>}
+            {quips.map((quip) => (
+              <QuipItem key={quip.ulid} quip={quip} onDelete={handleDelete} />
+            ))}
+          </div>
           {isMore && (
             <div className={style.more}>
-              <Button color="white" size="s" name={t('quip.more')} loading={loading} onClick={handleMore} />
+              <Button name={t('quip.more')} loading={loading} onClick={handleMore} />
             </div>
           )}
         </div>

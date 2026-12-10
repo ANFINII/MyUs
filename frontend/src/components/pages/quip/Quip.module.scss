@@ -11,13 +11,22 @@
   }
 }
 
+.main {
+  flex-shrink: 0;
+  width: min(600px, 100%);
+  margin: 16px 0;
+
+  .more {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+  }
+}
+
 .quip {
   display: flex;
   flex-direction: column;
   gap: 0;
-  flex-shrink: 0;
-  width: min(600px, 100%);
-  margin: 16px 0;
   border: 1px solid rgb(230, 235, 245);
   border-radius: 8px;
   overflow: hidden;
@@ -70,11 +79,6 @@
     text-align: center;
     color: rgb(120, 120, 120);
   }
-
-  .more {
-    display: flex;
-    justify-content: center;
-  }
 }
 
 .fab {
@@ -111,10 +115,13 @@
     overscroll-behavior: none;
   }
 
-  .quip {
+  .main {
     width: calc(100% + 24px);
     padding-bottom: 88px;
     margin: -12px -12px 0;
+  }
+
+  .quip {
     border: 0;
     border-radius: 0;
     overflow: visible;

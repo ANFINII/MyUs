@@ -802,7 +802,7 @@
             "name": "limit",
             "schema": {
               "default": 50,
-              "maximum": 50,
+              "maximum": 100,
               "minimum": 1,
               "title": "Limit",
               "type": "integer"
@@ -912,7 +912,7 @@
             "name": "limit",
             "schema": {
               "default": 50,
-              "maximum": 50,
+              "maximum": 100,
               "minimum": 1,
               "title": "Limit",
               "type": "integer"
@@ -1225,7 +1225,7 @@
             "name": "limit",
             "schema": {
               "default": 50,
-              "maximum": 50,
+              "maximum": 100,
               "minimum": 1,
               "title": "Limit",
               "type": "integer"
@@ -1340,7 +1340,7 @@
             "name": "limit",
             "schema": {
               "default": 50,
-              "maximum": 50,
+              "maximum": 100,
               "minimum": 1,
               "title": "Limit",
               "type": "integer"
@@ -3030,7 +3030,7 @@
             "name": "limit",
             "schema": {
               "default": 50,
-              "maximum": 50,
+              "maximum": 100,
               "minimum": 1,
               "title": "Limit",
               "type": "integer"
@@ -4851,7 +4851,7 @@
             "name": "limit",
             "schema": {
               "default": 50,
-              "maximum": 50,
+              "maximum": 100,
               "minimum": 1,
               "title": "Limit",
               "type": "integer"
@@ -5176,7 +5176,7 @@
             "name": "limit",
             "schema": {
               "default": 50,
-              "maximum": 50,
+              "maximum": 100,
               "minimum": 1,
               "title": "Limit",
               "type": "integer"
@@ -5322,7 +5322,7 @@
             "name": "limit",
             "schema": {
               "default": 50,
-              "maximum": 50,
+              "maximum": 100,
               "minimum": 1,
               "title": "Limit",
               "type": "integer"
@@ -5880,7 +5880,7 @@
             "name": "limit",
             "schema": {
               "default": 50,
-              "maximum": 50,
+              "maximum": 100,
               "minimum": 1,
               "title": "Limit",
               "type": "integer"
@@ -6026,7 +6026,7 @@
             "name": "limit",
             "schema": {
               "default": 50,
-              "maximum": 50,
+              "maximum": 100,
               "minimum": 1,
               "title": "Limit",
               "type": "integer"
@@ -6684,7 +6684,7 @@
             "name": "limit",
             "schema": {
               "default": 50,
-              "maximum": 50,
+              "maximum": 100,
               "minimum": 1,
               "title": "Limit",
               "type": "integer"
@@ -6830,7 +6830,7 @@
             "name": "limit",
             "schema": {
               "default": 50,
-              "maximum": 50,
+              "maximum": 100,
               "minimum": 1,
               "title": "Limit",
               "type": "integer"
@@ -7296,7 +7296,7 @@
             "name": "limit",
             "schema": {
               "default": 50,
-              "maximum": 50,
+              "maximum": 100,
               "minimum": 1,
               "title": "Limit",
               "type": "integer"
@@ -7442,7 +7442,7 @@
             "name": "limit",
             "schema": {
               "default": 50,
-              "maximum": 50,
+              "maximum": 100,
               "minimum": 1,
               "title": "Limit",
               "type": "integer"
@@ -7915,7 +7915,7 @@
             "name": "limit",
             "schema": {
               "default": 50,
-              "maximum": 50,
+              "maximum": 100,
               "minimum": 1,
               "title": "Limit",
               "type": "integer"
@@ -8061,7 +8061,7 @@
             "name": "limit",
             "schema": {
               "default": 50,
-              "maximum": 50,
+              "maximum": 100,
               "minimum": 1,
               "title": "Limit",
               "type": "integer"
@@ -8590,7 +8590,7 @@
             "name": "limit",
             "schema": {
               "default": 50,
-              "maximum": 50,
+              "maximum": 100,
               "minimum": 1,
               "title": "Limit",
               "type": "integer"
@@ -8736,7 +8736,7 @@
             "name": "limit",
             "schema": {
               "default": 50,
-              "maximum": 50,
+              "maximum": 100,
               "minimum": 1,
               "title": "Limit",
               "type": "integer"
@@ -10445,7 +10445,7 @@
             "name": "limit",
             "schema": {
               "default": 50,
-              "maximum": 50,
+              "maximum": 100,
               "minimum": 1,
               "title": "Limit",
               "type": "integer"
@@ -11497,7 +11497,7 @@
             "name": "limit",
             "schema": {
               "default": 20,
-              "maximum": 50,
+              "maximum": 100,
               "minimum": 1,
               "title": "Limit",
               "type": "integer"
@@ -11568,7 +11568,7 @@
             "name": "limit",
             "schema": {
               "default": 20,
-              "maximum": 50,
+              "maximum": 100,
               "minimum": 1,
               "title": "Limit",
               "type": "integer"
@@ -11639,7 +11639,7 @@
             "name": "limit",
             "schema": {
               "default": 20,
-              "maximum": 50,
+              "maximum": 100,
               "minimum": 1,
               "title": "Limit",
               "type": "integer"
@@ -12722,7 +12722,7 @@
           },
           "limit": {
             "default": 50,
-            "maximum": 50,
+            "maximum": 100,
             "minimum": 1,
             "title": "Limit",
             "type": "integer"
@@ -19243,7 +19243,7 @@
           },
           "limit": {
             "default": 50,
-            "maximum": 50,
+            "maximum": 100,
             "minimum": 1,
             "title": "Limit",
             "type": "integer"
@@ -19893,7 +19893,7 @@
           },
           "limit": {
             "default": 20,
-            "maximum": 50,
+            "maximum": 100,
             "minimum": 1,
             "title": "Limit",
             "type": "integer"
@@ -19913,7 +19913,7 @@
         "properties": {
           "limit": {
             "default": 20,
-            "maximum": 50,
+            "maximum": 100,
             "minimum": 1,
             "title": "Limit",
             "type": "integer"

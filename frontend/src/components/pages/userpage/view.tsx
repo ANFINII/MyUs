@@ -247,12 +247,14 @@ export default function Userpage(props: Props): React.JSX.Element {
             <Empty content={t('media.userpage.quipEmpty')} />
           ) : (
             <div className={style.quips}>
-              {quipItems.map((quip) => (
-                <QuipItem key={quip.ulid} quip={quip} onDelete={handleQuipDelete} />
-              ))}
+              <div className={style.quip_list}>
+                {quipItems.map((quip) => (
+                  <QuipItem key={quip.ulid} quip={quip} onDelete={handleQuipDelete} />
+                ))}
+              </div>
               {isQuipMore && (
                 <div className={style.quip_more}>
-                  <Button color="white" size="s" name={t('quip.more')} loading={loading} onClick={handleQuipMore} />
+                  <Button name={t('quip.more')} loading={loading} onClick={handleQuipMore} />
                 </div>
               )}
             </div>

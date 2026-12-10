@@ -271,14 +271,42 @@
 }
 
 .quips {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
   width: min(600px, 100%);
   margin: 16px auto;
+
+  .quip_list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid rgb(230, 235, 245);
+    border-radius: 8px;
+    overflow: hidden;
+
+    > :last-child {
+      margin-bottom: -1px;
+    }
+  }
+
+  .quip_more {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+  }
 }
 
-.quip_more {
-  display: flex;
-  justify-content: center;
+@media screen and (max-width: 760px) {
+  .quips {
+    width: calc(100% + 24px);
+    margin: 0 -12px;
+
+    .quip_list {
+      border: 0;
+      border-radius: 0;
+      overflow: visible;
+
+      > :last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
 }
