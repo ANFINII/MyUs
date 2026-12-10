@@ -6,9 +6,10 @@ from myus.utils.common.logger import log
 from myus.utils.common.result import AccessError, FindError, ForbiddenError, NotFoundError, Result, WriteError
 from myus.utils.enum.media import MediaSort, MediaType
 from myus.utils.enum.notification import NotificationObjectType, NotificationTypeNo
+from myus.utils.functions.common import create_url
 from myus.utils.functions.transaction import atomic_result
 from .convert import get_children_ids_data, get_paid_chat_ids_data, get_parents_data, get_relation_media_data, get_relations_data, save_relation_data
-from .dto import RelationDTO, RelationChildrenDTO, RelationItemDTO, RelationParentDTO
+from .dto import RelationDTO, RelationChildrenDTO, RelationParentDTO, RelationParentDetailDTO
 from ...dto import HomeDTO
 from ...main.audio.core import get_audios
 from ...main.blog.core import get_blogs
@@ -99,7 +100,7 @@ def get_relation_children(user_id: int | None, media_type: MediaType, ulid: str)
     chats, _ = chats_ret.ok_value
     return Result.ok(RelationChildrenDTO(
         is_owner=user_id == media.channel.owner.id,
-        parent=RelationItemDTO(media_type=media_type, ulid=media.ulid, title=media.title),
+        parent=RelationParentDetailDTO(media_type=media_type, ulid=media.ulid, title=media.title, thumbnail=create_url(media.thumbnail), channel_name=media.channel.name, channel_avatar=create_url(media.channel.avatar), published_at=media.published_at),
         children=HomeDTO(videos=videos, audios=audios, blogs=blogs, comics=comics, pictures=pictures, chats=chats),
     ))
 

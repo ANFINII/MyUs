@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from datetime import datetime
 from myus.utils.enum.media import MediaType
 from ...dto import HomeDTO
 
@@ -11,6 +12,17 @@ class RelationItemDTO:
 
 
 @dataclass(frozen=True, slots=True)
+class RelationParentDetailDTO:
+    media_type: MediaType
+    ulid: str
+    title: str
+    thumbnail: str
+    channel_name: str
+    channel_avatar: str
+    published_at: datetime
+
+
+@dataclass(frozen=True, slots=True)
 class RelationDTO:
     count: int
     parents: list[RelationItemDTO]
@@ -19,7 +31,7 @@ class RelationDTO:
 @dataclass(frozen=True, slots=True)
 class RelationChildrenDTO:
     is_owner: bool
-    parent: RelationItemDTO
+    parent: RelationParentDetailDTO
     children: HomeDTO
 
 

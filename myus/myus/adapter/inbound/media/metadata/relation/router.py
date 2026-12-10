@@ -8,7 +8,7 @@ from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, 
 from myus.utils.enum.error import ErrorType
 from myus.utils.enum.media import MediaType
 from .convert import convert_relation_items
-from .schema import RelationOut, RelationChildrenOut, RelationIn, RelationItemOut
+from .schema import RelationOut, RelationChildrenOut, RelationIn, RelationParentOut
 from ...main.audio.convert import convert_audios
 from ...main.blog.convert import convert_blogs
 from ...main.chat.convert import convert_chats
@@ -99,7 +99,7 @@ class RelationAPI:
         obj = ret.ok_value
         data = RelationChildrenOut(
             is_owner=obj.is_owner,
-            parent=RelationItemOut(media_type=obj.parent.media_type, ulid=obj.parent.ulid, title=obj.parent.title),
+            parent=RelationParentOut(media_type=obj.parent.media_type, ulid=obj.parent.ulid, title=obj.parent.title, thumbnail=obj.parent.thumbnail, channel_name=obj.parent.channel_name, channel_avatar=obj.parent.channel_avatar, published_at=obj.parent.published_at),
             children=HomeOut(
                 videos=convert_videos(obj.children.videos),
                 audios=convert_audios(obj.children.audios),
