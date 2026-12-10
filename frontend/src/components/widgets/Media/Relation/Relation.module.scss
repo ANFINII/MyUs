@@ -5,10 +5,17 @@
   gap: 4px;
   font-size: 14px;
 
-  .actions {
+  .header {
     display: flex;
     align-items: center;
     gap: 8px;
+    width: 100%;
+  }
+
+  .label {
+    margin-right: auto;
+    font-size: 12px;
+    color: rgb(120, 120, 120);
   }
 
   .parent {
