@@ -12,6 +12,7 @@ import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
+import Badge from 'components/parts/Badge'
 import Button from 'components/parts/Button'
 import ButtonTrash from 'components/parts/Button/Trash'
 import IconGrip from 'components/parts/Icon/Grip'
@@ -105,7 +106,7 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
                     <IconGrip size="14" className={style.grip} />
                     <span className={style.index}>{index + 1}</span>
                     <span className={style.title}>{item.title}</span>
-                    {!item.isPublished && <span className={style.private}>{t('manage.series.private')}</span>}
+                    {!item.isPublished && <Badge label={t('manage.series.private')} color="gray" />}
                     <ButtonTrash title={t('action.delete')} size="l" background="blue" onClick={() => handleRemove(index)} />
                   </li>
                 ))}

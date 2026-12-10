@@ -13,11 +13,11 @@ export default function ManageEncodeStatus(props: Props): React.JSX.Element {
 
   return (
     <>
-      {status === EncodeStatus.Failed && <Badge type="error">{t('manage.encode.failed')}</Badge>}
-      {status === EncodeStatus.LowBitRate && <Badge type="error">{t('manage.encode.lowBitRate')}</Badge>}
-      {status === EncodeStatus.Encoding && <Badge type="warning">{t('manage.encode.encoding')}</Badge>}
-      {status === EncodeStatus.Upgrading && <Badge type="warning">{t('manage.encode.upgrading')}</Badge>}
-      {status === EncodeStatus.Done && <Badge type="success">{t('manage.encode.done')}</Badge>}
+      {status === EncodeStatus.Failed && <Badge label={t('manage.encode.failed')} color="error" />}
+      {status === EncodeStatus.LowBitRate && <Badge label={t('manage.encode.lowBitRate')} color="error" />}
+      {status === EncodeStatus.Encoding && <Badge label={t('manage.encode.encoding')} color="warning" />}
+      {status === EncodeStatus.Upgrading && <Badge label={t('manage.encode.upgrading')} color="warning" />}
+      {status === EncodeStatus.Done && <Badge label={t('manage.encode.done')} color="success" />}
     </>
   )
 }

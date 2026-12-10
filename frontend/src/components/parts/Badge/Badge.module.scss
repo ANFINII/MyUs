@@ -1,8 +1,27 @@
-.badge {
-  display: inline-block;
-  padding: 1px 10px;
-  font-size: 11px;
-  border-radius: calc(infinity * 1px);
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  height: 20px;
+  padding: 0 8px;
+  font-size: 12px;
+  border-radius: 10px;
+
+  &.gray {
+    color: rgb(100, 100, 100);
+    background: rgb(245, 245, 245);
+  }
+
+  &.blue {
+    color: rgb(40, 130, 250);
+    background: rgb(235, 245, 255);
+  }
+
+  &.yellow {
+    color: rgb(110, 90, 0);
+    background: rgb(255, 245, 200);
+  }
 
   &.success {
     color: rgb(40, 140, 80);

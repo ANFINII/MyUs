@@ -1223,25 +1223,6 @@
         background: rgba(0, 105, 255, 0.8);
       }
 
-      .sg-badge .badge {
-        display: inline-block;
-        padding: 1px 10px;
-        font-size: 11px;
-        border-radius: calc(infinity * 1px);
-      }
-      .sg-badge .badge.success {
-        color: rgb(40, 140, 80);
-        background: rgb(230, 245, 235);
-      }
-      .sg-badge .badge.warning {
-        color: rgb(185, 115, 25);
-        background: rgb(255, 245, 225);
-      }
-      .sg-badge .badge.error {
-        color: rgb(180, 40, 55);
-        background: rgb(255, 235, 240);
-      }
-
       .sg-label .label {
         display: inline-flex;
         align-items: center;
@@ -1263,6 +1244,18 @@
       .sg-label .label.yellow {
         color: rgb(110, 90, 0);
         background: rgb(255, 245, 200);
+      }
+      .sg-label .label.success {
+        color: rgb(40, 140, 80);
+        background: rgb(230, 245, 235);
+      }
+      .sg-label .label.warning {
+        color: rgb(185, 115, 25);
+        background: rgb(255, 245, 225);
+      }
+      .sg-label .label.error {
+        color: rgb(180, 40, 55);
+        background: rgb(255, 235, 240);
       }
       @keyframes sg-rotation {
         to {
@@ -1630,7 +1623,7 @@
               <td>10px</td>
               <td>6</td>
               <td>
-                ラベル・チップ・親作品の帯（Label・Hashtags・Relation）。段にない。8px
+                ラベル・チップ・親作品の帯（Badge・Hashtags・Relation）。段にない。8px
                 に寄せる候補
               </td>
             </tr>
@@ -2026,12 +2019,12 @@
           <div class="sw">
             <span class="chip" style="background: rgb(255, 245, 200)"></span
             ><b>薄い黄（背景）</b><code>rgb(255, 245, 200)</code
-            ><small>Label の yellow・親作品のチップの背景</small>
+            ><small>Badge の yellow・親作品のチップの背景</small>
           </div>
           <div class="sw">
             <span class="chip" style="background: rgb(110, 90, 0)"></span
             ><b>茶（文字）</b><code>rgb(110, 90, 0)</code
-            ><small>Label の yellow・親作品のチップの文字</small>
+            ><small>Badge の yellow・親作品のチップの文字</small>
           </div>
           <div class="sw">
             <span class="chip" style="background: rgb(210, 140, 0)"></span
@@ -3665,24 +3658,17 @@
       </section>
       <section>
         <h2>バッジ</h2>
-        <div class="row">
-          <div class="sg-badge">
-            <span class="badge success">完了</span>
-            <span class="badge warning">変換中</span>
-            <span class="badge error">失敗</span>
-          </div>
-        </div>
-      </section>
-      <section>
-        <h2>ラベル</h2>
         <p class="note">
-          アイコンと文字のセット（<code>parts/Label</code>）。<code>color</code> は
-          <code>gray</code>・<code>blue</code>・<code>yellow</code>
+          アイコンと文字のセット（<code>parts/Badge</code>）。<code>color</code> は
+          <code>gray</code>・<code>blue</code>・<code>yellow</code>・<code>success</code>・<code>warning</code>・<code>error</code>
           で、必須。アイコンは任意。
         </p>
         <div class="row">
           <div class="sg-label">
             <span class="label gray">gray</span>
+            <span class="label success">success</span>
+            <span class="label warning">warning</span>
+            <span class="label error">error</span>
             <span class="label blue">blue</span>
             <span class="label yellow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="12" height="12"><path fill="rgb(255, 200, 0)" d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01z" /><path fill="rgb(255, 255, 255)" d="M6.157 10.939c-.162.083-.346-.063-.313-.249l.349-1.987L4.713 7.294c-.138-.132-.066-.373.119-.399l2.057-.292L7.806 4.785c.083-.164.307-.164.389 0l.917 1.817 2.057.292c.185.026.257.267.118.399l-1.479 1.41.349 1.987c.033.186-.151.332-.313.249L8 9.991l-1.843.948z" /></svg>親作品</span>
           </div>
