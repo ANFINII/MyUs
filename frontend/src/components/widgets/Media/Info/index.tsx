@@ -68,12 +68,12 @@ export default function MediaInfo(props: Props): React.JSX.Element {
           </div>
         </HStack>
       </VStack>
-      <Divide />
+      <Divide className={style.separator} />
       <div className={style.meta}>
         <MediaRelation mediaPath={mediaPath} mediaUlid={ulid} isOwner={isOwner} />
         <Hashtags hashtags={hashtags} mediaPath={mediaPath} mediaUlid={ulid} isOwner={isOwner} onUpdate={onHashtags} />
       </div>
-      <Divide className={style.divide} />
+      <Divide className={cx(style.separator, style.divide)} />
       <MediaDescription content={content} isExpand={isContentExpand} onExpand={onContentExpand} />
     </>
   )
