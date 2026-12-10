@@ -57,6 +57,8 @@ flowchart LR
 
 - ディレクトリごとの置き場は [frontend.md](frontend.md) の「ディレクトリ構成の責務」、スタイルは [css.md](css.md) にある
 - ルーティングは TanStack Router、データの取得とキャッシュは TanStack Query で行う。決まりは frontend.md の「データ取得（TanStack Query）」
+- 英語版 `/en/...` は、`src/lib/router.ts` の `rewrite` で先頭の言語を取り除いてからルートに当てる。URL に言語が無いときは、`redirectLocale` がブラウザの言語を見て、日本語が無ければ `/en` を付ける。検索エンジンの巡回には付けない
+- ページを開くときは、取得が終わるまで前のページを表示したまま、ヘッダーのバーで待つ。画面全体のスピナーは、最初にサイトを開いて1秒を超えたときだけ出る
 
 ## リアルタイム通信・メディア配信
 
