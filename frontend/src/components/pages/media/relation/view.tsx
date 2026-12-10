@@ -14,10 +14,10 @@ import Main from 'components/layout/Main'
 import Avatar from 'components/parts/Avatar'
 import Button from 'components/parts/Button'
 import ExImage from 'components/parts/ExImage'
-import IconBadge from 'components/parts/Icon/Badge'
 import IconChevron from 'components/parts/Icon/Chevron'
 import Link from 'components/parts/Link'
 import MediaIndexList from 'components/widgets/Card/MediaIndexList'
+import MediaParentLabel from 'components/widgets/Media/ParentLabel'
 import Empty from 'components/widgets/Status/Empty'
 import style from './Relation.module.scss'
 
@@ -62,10 +62,7 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
       <Link href={`/media/${mediaPathMap[parent.mediaType]}/${parent.ulid}`} className={style.parent}>
         <ExImage src={parent.thumbnail} alt={parent.title} width="104" height="58" className={style.parent_thumbnail} />
         <span className={style.parent_text}>
-          <span className={style.label}>
-            <IconBadge size="12" />
-            {t('media.relation.parents')}
-          </span>
+          <MediaParentLabel>{t('media.relation.parents')}</MediaParentLabel>
           <span className={style.parent_info}>
             <Avatar src={parent.channelAvatar} size="32" title={parent.channelName} />
             <span className={style.parent_lines}>
