@@ -14,7 +14,10 @@ import MediaDetailCommon from 'components/widgets/Media/Detail/Common'
 import PaywallMembership from 'components/widgets/Paywall/Membership'
 import style from './Detail.module.scss'
 
-const VideoPlayer = lazy(() => import('components/widgets/Video'))
+const loadVideoPlayer = () => import('components/widgets/Video')
+const VideoPlayer = lazy(loadVideoPlayer)
+
+loadVideoPlayer()
 
 interface Props {
   data: VideoDetailsOut
@@ -46,7 +49,7 @@ export default function VideoDetail(props: Props): React.JSX.Element {
     <Main metaTitle="Video">
       <MediaDetail isPublished={isPublished}>
         <div className={cx(style.media_detail_video, isTheater && style.theater)}>
-          <div className={style.contents}>
+          <div className={cx(style.contents, advertise !== null && style.advertise)}>
             {isMemberLocked ? (
               <ExImage src={thumbnail} />
             ) : advertise !== null ? (

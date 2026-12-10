@@ -17,7 +17,7 @@ from myus.utils.enum.i18n import Region
 from myus.utils.enum.upload import ImageUpload, MediaUpload
 from myus.utils.functions.common import create_url
 from myus.utils.functions.map import prefecture_region, country_currency
-from myus.utils.functions.media import probe_duration, probe_upload, save_upload, validate_uploads
+from myus.utils.functions.media import convert_ad_upload, probe_duration, probe_upload, save_upload, validate_uploads
 from myus.utils.functions.transaction import atomic_result
 from myus.utils.functions.validation import has_url
 from .convert import ad_pace, is_active, save_view_count_data, get_ad_price_data
@@ -50,6 +50,14 @@ def create_advertise(user_id: int, input: AdvertiseCreateDTO, image: UploadedFil
     if video is not None and not 0 < duration <= ad_video_max_seconds(input.type):
         log.info("video too long", user_id=user_id, duration=duration)
         return Result.err(ValidationError("error.adVideoTooLong"))
+
+    video_content = None
+    if video is not None:
+        convert_ret = convert_ad_upload(video)
+        if convert_ret.is_err:
+            return Result.err(convert_ret.err_value)
+
+        video_content = convert_ret.ok_value
 
     repo = injector.get(AdvertiseInterface)
     if input.type == AdType.ONE:
@@ -92,7 +100,7 @@ def create_advertise(user_id: int, input: AdvertiseCreateDTO, image: UploadedFil
         url=input.url,
         content=input.content,
         image=save_upload(image, ImageUpload.ADVERTISE, user.user.ulid),
-        video=save_upload(video, MediaUpload.ADVERTISE, user.user.ulid) if video is not None else "",
+        video=save_upload(video_content, MediaUpload.ADVERTISE, user.user.ulid) if video_content is not None else "",
         type=input.type,
         format=format,
         status=AdStatus.PENDING if is_all else AdStatus.ACTIVE,
@@ -301,6 +309,14 @@ def update_advertise(user_id: int, ulid: str, input: AdvertiseUpdateDTO, image: 
         log.info("video too long", ulid=ulid, duration=duration)
         return Result.err(ValidationError("error.adVideoTooLong"))
 
+    video_content = None
+    if video is not None:
+        convert_ret = convert_ad_upload(video)
+        if convert_ret.is_err:
+            return Result.err(convert_ret.err_value)
+
+        video_content = convert_ret.ok_value
+
     format = ad_format(duration) if video is not None else obj.format
     if obj.type == AdType.ALL and obj.status == AdStatus.ACTIVE and format_rate(format) > format_rate(obj.format):
         log.info("format exceeded", ulid=ulid, format=format.value, paid_format=obj.format.value)
@@ -341,8 +357,8 @@ def update_advertise(user_id: int, ulid: str, input: AdvertiseUpdateDTO, image: 
     )
     if image is not None:
         update_data = replace(update_data, image=save_upload(image, ImageUpload.ADVERTISE, user.user.ulid))
-    if video is not None:
-        update_data = replace(update_data, video=save_upload(video, MediaUpload.ADVERTISE, user.user.ulid))
+    if video_content is not None:
+        update_data = replace(update_data, video=save_upload(video_content, MediaUpload.ADVERTISE, user.user.ulid))
 
     save_ret = repo.bulk_save([update_data])
     if save_ret.is_err:

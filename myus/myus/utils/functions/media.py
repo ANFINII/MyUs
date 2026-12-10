@@ -23,6 +23,8 @@ from ..enum.upload import ImageUpload, MediaUpload
 type UploadType = ImageUpload | MediaUpload
 
 PROBE_TIMEOUT = 60
+TRANSCODE_TIMEOUT = 900
+AD_VIDEO_HEIGHT = 720
 PROBE_LOCAL_PROTOCOLS = "file"
 PROBE_URL_PROTOCOLS = "file,http,https,tcp,tls,crypto"
 EXIF_ORIENTATION = 0x0112
@@ -159,7 +161,39 @@ def probe_duration(path: str) -> float:
         return 0.0
     return duration
 
-def save_upload(file: UploadedFile, upload_type: UploadType, ulid: str) -> str:
+
+def transcode_ad_video(path: str, output_path: str) -> bool:
+    ffmpeg_path = shutil.which("ffmpeg") or "ffmpeg"
+    cmd = [
+        ffmpeg_path, "-hide_banner", "-loglevel", "error", "-y", "-i", path,
+        "-vf", f"scale=-2:min({AD_VIDEO_HEIGHT}\\,ih)",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", output_path,
+    ]
+    try:
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=TRANSCODE_TIMEOUT)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        log.error("ffmpeg failed", exc=e)
+        return False
+
+    if result.returncode != 0:
+        log.warning("ffmpeg rejected", stderr=result.stderr)
+        return False
+    return True
+
+
+def convert_ad_upload(file: UploadedFile) -> Result[ContentFile, ValidationError]:
+    with tempfile.TemporaryDirectory() as directory:
+        output_path = os.path.join(directory, "advertise.mp4")
+        is_ok = probe_upload(file, lambda path: transcode_ad_video(path, output_path))
+        if not is_ok:
+            return Result.err(ValidationError("error.fileTypeInvalid"))
+
+        with open(output_path, "rb") as f:
+            return Result.ok(ContentFile(f.read(), name="advertise.mp4"))
+
+
+def save_upload(file: UploadedFile | ContentFile, upload_type: UploadType, ulid: str) -> str:
     filename = file.name or "upload"
     extension = file_extension(filename)
     match upload_type:
