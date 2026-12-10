@@ -9,18 +9,19 @@ interface Props {
   onMenu: () => void
   size?: 's' | 'm' | 'l'
   isRound?: boolean
+  isOnGray?: boolean
   disabled?: boolean
   listClassName?: string
   actionItems: ActionItem[]
 }
 
 export default function ActionButton(props: Props): React.JSX.Element {
-  const { open, onMenu, size = 'm', isRound = false, disabled = false, listClassName, actionItems } = props
+  const { open, onMenu, size = 'm', isRound = false, isOnGray = false, disabled = false, listClassName, actionItems } = props
 
   const actionRef = useRef<HTMLButtonElement>(null)
 
   return (
-    <div className={cx(style.action, isRound && style.round)}>
+    <div className={cx(style.action, isRound && style.round, isOnGray && style.on_gray)}>
       <button ref={actionRef} className={style.action_button} disabled={disabled} onClick={onMenu}>
         <IconDots size="18" />
       </button>

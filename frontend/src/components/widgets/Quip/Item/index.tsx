@@ -223,7 +223,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
               <CountLike isLike={isLike} disable={!user.isActive} count={likeCount} onClick={handleLike} />
             </HStack>
           </VStack>
-          <ActionButton open={isMenu} onMenu={handleMenu} size="m" isRound actionItems={actionItems} />
+          <ActionButton open={isMenu} onMenu={handleMenu} size="m" isRound isOnGray actionItems={actionItems} />
         </div>
         {notes.map((note, index) => (
           <div key={note.ulid} className={style.row}>
@@ -239,7 +239,7 @@ export default function QuipItem(props: Props): React.JSX.Element {
               </div>
               <p className={style.text}>{note.text}</p>
             </VStack>
-            {isAuthor && <ActionButton open={menuNoteUlid === note.ulid} onMenu={handleNoteMenu(note.ulid)} size="s" isRound actionItems={noteActionItems(note)} />}
+            {isAuthor && <ActionButton open={menuNoteUlid === note.ulid} onMenu={handleNoteMenu(note.ulid)} size="s" isRound isOnGray actionItems={noteActionItems(note)} />}
           </div>
         ))}
       </div>
