@@ -13,6 +13,14 @@
       appearance: none;
       cursor: pointer;
       @include input.control;
+
+      &:hover:enabled {
+        background: rgb(250, 250, 250);
+      }
+
+      &:active:enabled {
+        background: rgb(240, 240, 240);
+      }
     }
 
     &::after {
