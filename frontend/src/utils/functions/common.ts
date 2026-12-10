@@ -6,7 +6,7 @@ import { WatchHistoryIn } from 'api/schema/media/collection/watchHistory'
 import { AnalyticsCompareMetric, AnalyticsPeriod, MediaSort, MediaType, QuipTab } from 'utils/constants/enum'
 
 export const PAGE_SIZE = 50
-export const QUIP_PAGE_SIZE = 20
+export const QUIP_PAGE_SIZE = 100
 export const QUIP_TEXT_MAX = 300
 export const quipParams = { limit: QUIP_PAGE_SIZE, offset: 0 }
 export const QUIP_IMAGE_MAX = 4

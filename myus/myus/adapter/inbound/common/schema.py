@@ -7,7 +7,7 @@ from myus.utils.enum.error import ErrorType
 from myus.utils.enum.media import MediaSort
 
 
-MAX_LIMIT = 50
+MAX_LIMIT = 100
 MAX_OFFSET = 10000
 TITLE_MAX_LENGTH = 100
 URL_MAX_LENGTH = 500

@@ -6,7 +6,6 @@ import { queryKeys } from 'lib/query/keys'
 import { globalAdvertisesQuery } from 'lib/query/options'
 import { getPersonalAdvertises } from 'api/internal/advertise'
 import Button from 'components/parts/Button'
-import IconChevron from 'components/parts/Icon/Chevron'
 import VStack from 'components/parts/Stack/Vertical'
 import AdvertiseLargeCard from 'components/widgets/Card/Advertise/Large'
 
@@ -68,7 +67,7 @@ export default function Advertise(props: Props): React.JSX.Element {
           onToggle={() => handlePersonal(item.ulid)}
         />
       ))}
-      {isFoldable && <Button name={isMore ? t('advertise.less') : t('advertise.more')} icon={<IconChevron size="16" weight="bold" type={isMore ? 'up' : 'down'} />} onClick={handleMore} />}
+      {isFoldable && <Button name={isMore ? t('advertise.less') : t('advertise.more')} onClick={handleMore} />}
     </VStack>
   )
 }
