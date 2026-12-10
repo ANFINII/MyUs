@@ -50,9 +50,9 @@
     padding: 0 8px;
     font-size: 13px;
     text-decoration: none;
-    color: rgb(0, 100, 255);
+    color: rgb(110, 90, 0);
     border-radius: 10px;
-    background: rgb(235, 245, 255);
+    background: rgb(255, 245, 200);
 
     svg {
       flex: none;
@@ -60,6 +60,8 @@
   }
 
   .title {
+    position: relative;
+    top: -1px;
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
