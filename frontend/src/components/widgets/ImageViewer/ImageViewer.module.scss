@@ -15,23 +15,6 @@
     }
 
     .footer {
-      .counter {
-        color: rgba(255, 255, 255, 0.5);
-      }
-
-      .full_icon {
-        color: rgba(255, 255, 255, 0.5);
-
-        &:hover {
-          color: rgb(255, 255, 255);
-          background: rgba(0, 105, 255, 0.6);
-        }
-
-        &:active {
-          background: rgba(0, 105, 255, 0.8);
-        }
-      }
-
       .thumbnail {
         border-color: transparent;
       }
@@ -94,6 +77,7 @@
         bottom: 0;
         left: 0;
         height: 60px;
+        padding: 0;
         margin: 0;
         background: rgba(0, 0, 0, 0.6);
         transition: opacity 0.2s;
@@ -180,14 +164,15 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: 12px;
+    padding: 12px 0;
+    background: rgb(0, 0, 0);
 
     .counter {
       position: absolute;
       left: 12px;
       font-size: 13px;
       white-space: nowrap;
-      color: rgba(0, 0, 0, 0.5);
+      color: rgb(255, 255, 255);
     }
 
     .full_icon {
@@ -198,14 +183,17 @@
       align-items: center;
       width: 32px;
       height: 32px;
-      color: rgb(150, 150, 150);
+      color: rgb(255, 255, 255);
       border-radius: 4px;
       transition: background 0.1s, color 0.1s;
       cursor: pointer;
 
       &:hover {
-        color: rgb(100, 100, 100);
-        background: rgb(240, 240, 240);
+        background: rgba(0, 105, 255, 0.6);
+      }
+
+      &:active {
+        background: rgba(0, 105, 255, 0.8);
       }
     }
 
