@@ -57,11 +57,8 @@
     overflow-wrap: anywhere;
 
     .hashtag {
+      text-decoration: none;
       color: rgb(35, 100, 200);
-
-      &:hover {
-        text-decoration: underline;
-      }
     }
   }
 
