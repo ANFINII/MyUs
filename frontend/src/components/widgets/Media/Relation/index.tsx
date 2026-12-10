@@ -8,11 +8,10 @@ import { MediaPath } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
 import { capitalize } from 'utils/functions/common'
 import IconBadge from 'components/parts/Icon/Badge'
+import IconChevron from 'components/parts/Icon/Chevron'
 import Link from 'components/parts/Link'
 import MediaRelationEdit from './Edit'
 import style from './Relation.module.scss'
-
-const PARENT_VISIBLE_COUNT = 3
 
 interface Props {
   mediaPath: MediaPath
@@ -27,20 +26,19 @@ export default function MediaRelation(props: Props): React.JSX.Element {
   const queryClient = useQueryClient()
   const { t } = useTranslation()
   const [isEdit, setIsEdit] = useState<boolean>(false)
-  const [isAll, setIsAll] = useState<boolean>(false)
+  const [isOpen, setIsOpen] = useState<boolean>(false)
   const { data } = useQuery(relationQuery(mediaType, mediaUlid))
 
   const parents = data?.parents ?? []
-  const visibleParents = isAll ? parents : parents.slice(0, PARENT_VISIBLE_COUNT)
-  const isOverflow = parents.length > PARENT_VISIBLE_COUNT
 
   const handleEdit = () => setIsEdit(true)
   const handleCancel = () => setIsEdit(false)
-  const handleAll = () => setIsAll(!isAll)
+  const handleOpen = () => setIsOpen(!isOpen)
 
   const handleSave = (saved: RelationItemOut[]) => {
     queryClient.setQueryData<RelationOut>(queryKeys.mediaRelation(mediaType, mediaUlid), (prev) => prev && { ...prev, parents: saved })
     setIsEdit(false)
+    setIsOpen(saved.length > 0)
   }
 
   if (isEdit) return <MediaRelationEdit mediaType={mediaType} mediaUlid={mediaUlid} parents={parents} onSave={handleSave} onCancel={handleCancel} />
@@ -48,24 +46,29 @@ export default function MediaRelation(props: Props): React.JSX.Element {
 
   return (
     <div className={style.relation}>
-      {parents.length > 0 && <span className={style.label}>{t('media.relation.parents')}</span>}
-      <div className={style.parents}>
-        {visibleParents.map((parent) => (
-          <Link key={parent.ulid} href={`/media/${mediaPathMap[parent.mediaType]}/${parent.ulid}`} className={style.parent}>
-            <IconBadge size="12" />
-            <span className={style.title}>{parent.title}</span>
-          </Link>
-        ))}
-        {isOwner && (
-          <span className={style.edit_button} onClick={handleEdit}>
-            ＋ {parents.length === 0 ? t('media.relation.select') : t('media.relation.add')}
+      {parents.length > 0 && (
+        <div className={style.header} onClick={handleOpen}>
+          <span className={style.label}>
+            <IconChevron size="12" type={isOpen ? 'down' : 'right'} />
+            {t('media.relation.parents')}
           </span>
-        )}
-      </div>
-      {isOverflow && (
-        <span className={style.all} onClick={handleAll}>
-          {isAll ? t('action.close') : t('media.relation.viewAll')}
-        </span>
+          {!isOpen && <span className={style.count}>{t('count.items', { count: parents.length })}</span>}
+        </div>
+      )}
+      {(isOpen || parents.length === 0) && (
+        <div className={style.parents}>
+          {parents.map((parent) => (
+            <Link key={parent.ulid} href={`/media/${mediaPathMap[parent.mediaType]}/${parent.ulid}`} className={style.parent}>
+              <IconBadge size="12" />
+              <span className={style.title}>{parent.title}</span>
+            </Link>
+          ))}
+          {isOwner && (
+            <span className={style.edit_button} onClick={handleEdit}>
+              ＋ {parents.length === 0 ? t('media.relation.select') : t('media.relation.add')}
+            </span>
+          )}
+        </div>
       )}
     </div>
   )

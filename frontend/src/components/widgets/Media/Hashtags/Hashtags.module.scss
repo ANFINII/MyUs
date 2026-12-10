@@ -5,9 +5,33 @@
   gap: 8px;
   width: 100%;
 
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: calc(100% + 12px);
+    padding: 2px 6px;
+    margin: -2px -6px;
+    border-radius: 6px;
+    user-select: none;
+    cursor: pointer;
+
+    &:hover {
+      background: rgb(245, 245, 245);
+    }
+  }
+
   .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     font-size: 14px;
     color: rgb(100, 100, 100);
+  }
+
+  .count {
+    font-size: 13px;
+    color: rgb(120, 120, 120);
   }
 
   .list {

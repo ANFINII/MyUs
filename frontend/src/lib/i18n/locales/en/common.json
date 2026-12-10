@@ -1045,6 +1045,8 @@
     "collapse": "Collapse"
   },
   "count": {
+    "items_one": "{{count}} item",
+    "items_other": "{{count}} items",
     "subscribers": "Subscribers",
     "followers": "Followers: {{count}}",
     "followees": "Followee: {{count}}",
@@ -2053,7 +2055,6 @@
     },
     "relation": {
       "parents": "Original works",
-      "viewAll": "View all",
       "title": "Derivative works",
       "none": "No published derivative works",
       "select": "Link parents",

@@ -5,6 +5,7 @@ import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaPath } from 'utils/constants/enum'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
+import IconChevron from 'components/parts/Icon/Chevron'
 import HashtagsEdit from './Edit'
 import style from './Hashtags.module.scss'
 
@@ -23,6 +24,7 @@ export default function Hashtags(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { handleToast } = useToast()
   const [isEdit, setIsEdit] = useState<boolean>(false)
+  const [isOpen, setIsOpen] = useState<boolean>(false)
   const [isMasterLoading, setIsMasterLoading] = useState<boolean>(false)
   const [master, setMaster] = useState<HashtagOut[]>([])
 
@@ -45,10 +47,12 @@ export default function Hashtags(props: Props): React.JSX.Element {
   }
 
   const handleCancel = () => setIsEdit(false)
+  const handleOpen = () => setIsOpen(!isOpen)
 
   const handleSave = (saved: HashtagOut[]) => {
     onUpdate?.(saved)
     setIsEdit(false)
+    setIsOpen(saved.length > 0)
   }
 
   if (isEdit && mediaUlid !== undefined) {
@@ -69,19 +73,29 @@ export default function Hashtags(props: Props): React.JSX.Element {
 
   return (
     <div className={style.hashtags}>
-      {hashtags.length > 0 && <span className={style.label}>{t('hashtag.label')}</span>}
-      <div className={style.list}>
-        {hashtags.map((hashtag) => (
-          <span key={hashtag.name} className={style.hashtag} onClick={() => handleRouter(hashtag.name)}>
-            #{hashtag.name}
+      {hashtags.length > 0 && (
+        <div className={style.header} onClick={handleOpen}>
+          <span className={style.label}>
+            <IconChevron size="12" type={isOpen ? 'down' : 'right'} />
+            {t('hashtag.label')}
           </span>
-        ))}
-        {canEdit && (
-          <span className={style.edit_button} onClick={handleStart}>
-            ＋ {hashtags.length === 0 ? t('hashtag.select') : t('hashtag.add')}
-          </span>
-        )}
-      </div>
+          {!isOpen && <span className={style.count}>{t('count.items', { count: hashtags.length })}</span>}
+        </div>
+      )}
+      {(isOpen || hashtags.length === 0) && (
+        <div className={style.list}>
+          {hashtags.map((hashtag) => (
+            <span key={hashtag.name} className={style.hashtag} onClick={() => handleRouter(hashtag.name)}>
+              #{hashtag.name}
+            </span>
+          ))}
+          {canEdit && (
+            <span className={style.edit_button} onClick={handleStart}>
+              ＋ {hashtags.length === 0 ? t('hashtag.select') : t('hashtag.add')}
+            </span>
+          )}
+        </div>
+      )}
     </div>
   )
 }
