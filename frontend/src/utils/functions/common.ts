@@ -10,6 +10,7 @@ export const QUIP_PAGE_SIZE = 20
 export const QUIP_TEXT_MAX = 300
 export const quipParams = { limit: QUIP_PAGE_SIZE, offset: 0 }
 export const QUIP_IMAGE_MAX = 4
+export const QUIP_IMAGE_MAX_HEIGHT = 480
 export const QUIP_MEDIA_PAGE_SIZE = 20
 export const MEDIA_TITLE_MAX = 100
 export const MEDIA_SORTS = [MediaSort.Latest, MediaSort.Recommend]
