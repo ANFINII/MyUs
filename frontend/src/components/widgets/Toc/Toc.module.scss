@@ -18,14 +18,14 @@
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.16em;
-    color: rgb(7, 11, 43);
+    color: rgb(35, 40, 60);
   }
 
   .count {
     font-size: 13px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-    color: rgb(7, 11, 43);
+    color: rgb(35, 40, 60);
   }
 
   .progress {
@@ -120,7 +120,7 @@
     }
 
     &:hover {
-      color: rgb(7, 11, 43);
+      color: rgb(35, 40, 60);
       background: rgb(240, 240, 240);
     }
 
@@ -150,7 +150,7 @@
 
     &.active {
       font-weight: 700;
-      color: rgb(7, 11, 43);
+      color: rgb(35, 40, 60);
       background: rgba(50, 150, 255, 0.12);
 
       &::before {
