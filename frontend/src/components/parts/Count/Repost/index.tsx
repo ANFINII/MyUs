@@ -18,7 +18,7 @@ export default function CountRepost(props: Props): React.JSX.Element {
   return (
     <div className={style.count}>
       <button type="button" title={title} disabled={disable} className={cx(style.button, isRepost && style.on)} onClick={onClick}>
-        <IconRepost size={size} />
+        <IconRepost size={size} weight="bold" />
       </button>
       <span className={cx(isRepost && style.on_text)}>{formatCount(count)}</span>
     </div>
