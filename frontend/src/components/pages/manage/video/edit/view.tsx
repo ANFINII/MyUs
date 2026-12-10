@@ -23,7 +23,7 @@ import DateSelect from 'components/parts/Input/DateSelect'
 import InputFile from 'components/parts/Input/File'
 import SelectBox from 'components/parts/Input/SelectBox'
 import Textarea from 'components/parts/Input/Textarea'
-import ToggleCard from 'components/parts/Input/ToggleCard'
+import ToggleField from 'components/parts/Input/ToggleField'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import LimitedToggle from 'components/widgets/LimitedToggle'
@@ -101,7 +101,7 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
       <form method="POST" action="" encType="multipart/form-data">
         <VStack gap="8">
           {isEncodeFailed && <Alert type="error">{t('manage.video.encodeFailedNotice')}</Alert>}
-          <ToggleCard label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
+          <ToggleField label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
           <LimitedToggle channelUlid={data.channel.ulid} isActive={values.isLimited} onClick={handleLimited} />
           <DateSelect label={t('manage.form.publishedAt')} value={values.publishedAt} mode="future" disabled={!isPublishedAtEdit} isTime onChange={handlePublishedAt} />
           <SelectBox label={t('manage.form.channel')} name="channelUlid" value={data.channel.ulid} options={channelOptions} disabled />
@@ -110,7 +110,7 @@ export default function ManageVideoEdit(props: Props): React.JSX.Element {
           <Textarea label={t('manage.form.content')} name="content" className={style.content} value={values.content} required error={error} onChange={handleText} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" required error={error} onChange={handleFile} />
           {isEncodeFailed && <InputFile label={t('manage.form.video')} accept="video/*" required error={error} onChange={handleMovie} />}
-          <ToggleCard label={t('manage.form.advertise')} isActive={values.isAdShown || !user.isVideoAdOff} disable={!user.isVideoAdOff} onClick={user.isVideoAdOff ? handleAdShown : undefined} />
+          <ToggleField label={t('manage.form.advertise')} isActive={values.isAdShown || !user.isVideoAdOff} disable={!user.isVideoAdOff} onClick={user.isVideoAdOff ? handleAdShown : undefined} />
           {!user.isVideoAdOff && <PlanHint text={t('manage.form.adPlanHint')} />}
         </VStack>
       </form>

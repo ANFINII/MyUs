@@ -1,4 +1,4 @@
-.card {
+.field {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -12,13 +12,19 @@
   cursor: pointer;
 
   .label {
+    flex: 1;
+    min-width: 0;
     font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     color: rgb(50, 50, 50);
+    overflow: hidden;
   }
 
   .toggle {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
     color: rgb(150, 150, 150);
   }
 

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import { paymentMembershipQuery } from 'lib/query/options'
-import ToggleCard from 'components/parts/Input/ToggleCard'
+import ToggleField from 'components/parts/Input/ToggleField'
 import PlanHint from 'components/widgets/PlanHint'
 
 interface Props {
@@ -20,7 +20,7 @@ export default function LimitedToggle(props: Props): React.JSX.Element {
 
   return (
     <>
-      <ToggleCard label={t('manage.form.limited')} isActive={isActive} disable={!isOpen} onClick={isOpen ? onClick : undefined} />
+      <ToggleField label={t('manage.form.limited')} isActive={isActive} disable={!isOpen} onClick={isOpen ? onClick : undefined} />
       {!isOpen && <PlanHint text={t('manage.form.limitedHint')} href="/setting/mypage" linkText={t('manage.form.limitedSetting')} />}
     </>
   )

@@ -16,7 +16,7 @@ import { useToast } from 'components/hooks/useToast'
 import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
 import InputFile from 'components/parts/Input/File'
-import ToggleCard from 'components/parts/Input/ToggleCard'
+import ToggleField from 'components/parts/Input/ToggleField'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import PlanHint from 'components/widgets/PlanHint'
@@ -94,7 +94,7 @@ export default function HiresSale(props: Props): React.JSX.Element {
 
   return (
     <>
-      <ToggleCard label={t('manage.form.sale')} isActive={isSale} disable={!isSellable || !!hires} onClick={isSellable && !hires ? handleSale : undefined} />
+      <ToggleField label={t('manage.form.sale')} isActive={isSale} disable={!isSellable || !!hires} onClick={isSellable && !hires ? handleSale : undefined} />
       {!isSellable && <PlanHint text={isAvailable ? t('manage.form.saleSellerHint') : t('manage.form.salePlanHint')} />}
       {isSale && (
         <VStack gap="4" className={style.hires}>
@@ -102,7 +102,7 @@ export default function HiresSale(props: Props): React.JSX.Element {
           <InputFile label={t('manage.hires.file')} accept=".flac,audio/flac" onChange={handleFile} />
           <p className={style.hires_note}>{selectedHires ? hiresLabel(selectedHires) : t('manage.hires.fileHint')}</p>
           <Input label={t('manage.form.price', { currency })} type="number" name="hiresPrice" value={text} onChange={handlePrice} />
-          {product && <ToggleCard label={t('manage.form.saleStop')} isActive={saleStatus === SaleStatus.Stopped} onClick={handleSaleStop} />}
+          {product && <ToggleField label={t('manage.form.saleStop')} isActive={saleStatus === SaleStatus.Stopped} onClick={handleSaleStop} />}
           {product && <span>{t('manage.form.saleStopHint')}</span>}
           <HStack gap="4">
             <Button color="green" size="s" name={t('action.save')} loading={loading} onClick={handleSave} />
