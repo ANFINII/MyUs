@@ -69,10 +69,18 @@ export default function QuipItem(props: Props): React.JSX.Element {
   const bodyText = removeMediaLinks(text, links.map((link) => link.item))
   const imageRows = Array.from({ length: Math.ceil(images.length / 2) }, (_, i) => images.slice(i * 2, i * 2 + 2))
   const isAuthor = author.ulid === user.ulid
+
   const handleMenu = () => setIsMenu(!isMenu)
   const handleEditModal = () => setIsEditModal(!isEditModal)
   const handleDeleteModal = () => setIsDeleteModal(!isDeleteModal)
   const handleNoteModal = () => setIsNoteModal(!isNoteModal)
+  const handleNoteMenu = (noteUlid: string) => () => setMenuNoteUlid(menuNoteUlid === noteUlid ? '' : noteUlid)
+  const handleZoom = (src: string) => () => setZoomSrc(src)
+  const handleZoomClose = () => setZoomSrc('')
+  const handleNoteEdit = (note: QuipNoteOut) => () => setEditNote(note)
+  const handleNoteEditClose = () => setEditNote(undefined)
+  const handleNoteDeleteModal = (note: QuipNoteOut) => () => setDeleteNote(note)
+  const handleNoteDeleteClose = () => setDeleteNote(undefined)
 
   const handleLike = async () => {
     const ret = await postLikeQuip({ ulid })
@@ -90,10 +98,6 @@ export default function QuipItem(props: Props): React.JSX.Element {
     setRepostCount(data.repostCount)
   }
 
-  const handleNoteMenu = (noteUlid: string) => () => setMenuNoteUlid(menuNoteUlid === noteUlid ? '' : noteUlid)
-  const handleZoom = (src: string) => () => setZoomSrc(src)
-  const handleZoomClose = () => setZoomSrc('')
-
   const handleUpdate = (data: QuipOut) => {
     setText(data.text)
     setEditedAt(data.editedAt)
@@ -105,16 +109,10 @@ export default function QuipItem(props: Props): React.JSX.Element {
     setIsNoteModal(false)
   }
 
-  const handleNoteEdit = (note: QuipNoteOut) => () => setEditNote(note)
-  const handleNoteEditClose = () => setEditNote(undefined)
-
   const handleNoteUpdate = (items: QuipNoteOut[]) => {
     setNotes(items)
     setEditNote(undefined)
   }
-
-  const handleNoteDeleteModal = (note: QuipNoteOut) => () => setDeleteNote(note)
-  const handleNoteDeleteClose = () => setDeleteNote(undefined)
 
   const handleNoteDelete = async () => {
     if (!deleteNote) return
@@ -204,7 +202,15 @@ export default function QuipItem(props: Props): React.JSX.Element {
                 {imageRows.map((row) => (
                   <div key={row[0]?.image} className={style.image_row}>
                     {row.map((image) => (
-                      <div key={image.image} className={style.image_box} style={{ flexGrow: image.width / image.height, aspectRatio: `${image.width} / ${image.height}`, maxWidth: `${QUIP_IMAGE_MAX_HEIGHT * (image.width / image.height)}px` }}>
+                      <div
+                        key={image.image}
+                        className={style.image_box}
+                        style={{
+                          flexGrow: image.width / image.height,
+                          aspectRatio: `${image.width} / ${image.height}`,
+                          maxWidth: `${QUIP_IMAGE_MAX_HEIGHT * (image.width / image.height)}px`,
+                        }}
+                      >
                         <ExImage src={image.image} className={style.image} onClick={handleZoom(image.image)} />
                       </div>
                     ))}
