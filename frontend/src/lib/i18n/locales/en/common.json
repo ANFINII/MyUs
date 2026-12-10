@@ -1262,6 +1262,7 @@
   "hashtag": {
     "label": "#Tags",
     "select": "#Tags",
+    "add": "Add",
     "placeholder": "Tag name",
     "new": "(new)",
     "empty": "No suggestions",

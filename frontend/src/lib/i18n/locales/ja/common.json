@@ -1246,6 +1246,7 @@
   "hashtag": {
     "label": "#タグ",
     "select": "#タグ",
+    "add": "追加する",
     "placeholder": "タグ名",
     "new": "（新規）",
     "empty": "候補はありません",
