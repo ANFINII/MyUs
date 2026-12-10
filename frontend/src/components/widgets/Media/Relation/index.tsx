@@ -8,7 +8,6 @@ import { MediaPath } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
 import { capitalize } from 'utils/functions/common'
 import IconBadge from 'components/parts/Icon/Badge'
-import IconEdit from 'components/parts/Icon/Edit'
 import Link from 'components/parts/Link'
 import MediaRelationEdit from './Edit'
 import style from './Relation.module.scss'
@@ -59,8 +58,7 @@ export default function MediaRelation(props: Props): React.JSX.Element {
         ))}
         {isOwner && (
           <span className={style.edit_button} onClick={handleEdit}>
-            <IconEdit size="12" />
-            {parents.length === 0 && <span>{t('media.relation.select')}</span>}
+            ＋ {parents.length === 0 ? t('media.relation.select') : t('media.relation.add')}
           </span>
         )}
       </div>

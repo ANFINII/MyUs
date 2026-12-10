@@ -5,7 +5,6 @@ import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaPath } from 'utils/constants/enum'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
-import IconEdit from 'components/parts/Icon/Edit'
 import HashtagsEdit from './Edit'
 import style from './Hashtags.module.scss'
 
@@ -79,8 +78,7 @@ export default function Hashtags(props: Props): React.JSX.Element {
         ))}
         {canEdit && (
           <span className={style.edit_button} onClick={handleStart}>
-            <IconEdit size="12" />
-            {hashtags.length === 0 && <span>{t('hashtag.select')}</span>}
+            ＋ {t('hashtag.select')}
           </span>
         )}
       </div>
