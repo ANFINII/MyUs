@@ -66,12 +66,12 @@ export default function MediaRelation(props: Props): React.JSX.Element {
               <span className={style.title}>{parent.title}</span>
             </Link>
           ))}
-          {isOverflow && (
-            <span className={style.all} onClick={handleAll}>
-              {isAll ? t('action.close') : t('media.relation.viewAll')}
-            </span>
-          )}
         </div>
+      )}
+      {isOverflow && (
+        <span className={style.all} onClick={handleAll}>
+          {isAll ? t('action.close') : t('media.relation.viewAll')}
+        </span>
       )}
     </div>
   )
