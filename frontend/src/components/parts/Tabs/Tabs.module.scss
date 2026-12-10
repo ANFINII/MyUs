@@ -24,13 +24,13 @@
 
     &.active {
       color: rgb(50, 50, 50);
-      border-bottom: 2px solid rgb(40, 130, 255);
+      border-bottom: 2px solid rgb(40, 130, 250);
     }
   }
 
   &.pill {
     padding: 4px;
-    border: 1px solid rgb(225, 225, 225);
+    border: 1px solid rgb(230, 230, 230);
     border-radius: calc(infinity * 1px);
     background: rgb(255, 255, 255);
 
