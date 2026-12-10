@@ -3,15 +3,8 @@
 }
 
 .date {
+  font-size: 14px;
   color: rgb(120, 120, 120);
-
-  &.s {
-    font-size: 14px;
-  }
-
-  &.l {
-    font-size: 16px;
-  }
 }
 
 .counts {
@@ -41,6 +34,23 @@
   }
 }
 
-.description {
-  margin: 10px 0 0 56px;
+.profile {
+  margin: 6px 0;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgb(230, 230, 230);
+  border-radius: 8px;
+
+  &:empty {
+    display: none;
+  }
+
+  &:empty + .divide {
+    display: none;
+  }
 }

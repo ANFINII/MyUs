@@ -6,7 +6,6 @@ import { MediaPath } from 'utils/constants/enum'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import IconEdit from 'components/parts/Icon/Edit'
-import HStack from 'components/parts/Stack/Horizontal'
 import HashtagsEdit from './Edit'
 import style from './Hashtags.module.scss'
 
@@ -67,19 +66,28 @@ export default function Hashtags(props: Props): React.JSX.Element {
     )
   }
 
+  if (hashtags.length === 0 && !canEdit) return <></>
+
   return (
-    <HStack gap="4" wrap>
-      {hashtags.map((hashtag) => (
-        <span key={hashtag.name} className={style.hashtag} onClick={() => handleRouter(hashtag.name)}>
-          #{hashtag.name}
-        </span>
-      ))}
-      {canEdit && (
-        <span className={style.edit_button} onClick={handleStart}>
-          <IconEdit size="14" />
-          {hashtags.length === 0 && <span>{t('hashtag.select')}</span>}
-        </span>
+    <div className={style.hashtags}>
+      <div className={style.header}>
+        {hashtags.length > 0 && <span className={style.label}>{t('hashtag.label')}</span>}
+        {canEdit && (
+          <span className={style.edit_button} onClick={handleStart}>
+            <IconEdit size="14" />
+            {hashtags.length === 0 && <span>{t('hashtag.select')}</span>}
+          </span>
+        )}
+      </div>
+      {hashtags.length > 0 && (
+        <div className={style.list}>
+          {hashtags.map((hashtag) => (
+            <span key={hashtag.name} className={style.hashtag} onClick={() => handleRouter(hashtag.name)}>
+              #{hashtag.name}
+            </span>
+          ))}
+        </div>
       )}
-    </HStack>
+    </div>
   )
 }

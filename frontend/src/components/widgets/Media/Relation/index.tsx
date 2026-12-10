@@ -58,16 +58,20 @@ export default function MediaRelation(props: Props): React.JSX.Element {
           </span>
         )}
       </div>
-      {visibleParents.map((parent) => (
-        <Link key={parent.ulid} href={`/media/${mediaPathMap[parent.mediaType]}/${parent.ulid}`} className={style.parent}>
-          <IconBadge size="12" />
-          <span className={style.title}>{parent.title}</span>
-        </Link>
-      ))}
-      {isOverflow && (
-        <span className={style.all} onClick={handleAll}>
-          {isAll ? t('action.close') : t('media.relation.viewAll')}
-        </span>
+      {parents.length > 0 && (
+        <div className={style.parents}>
+          {visibleParents.map((parent) => (
+            <Link key={parent.ulid} href={`/media/${mediaPathMap[parent.mediaType]}/${parent.ulid}`} className={style.parent}>
+              <IconBadge size="12" />
+              <span className={style.title}>{parent.title}</span>
+            </Link>
+          ))}
+          {isOverflow && (
+            <span className={style.all} onClick={handleAll}>
+              {isAll ? t('action.close') : t('media.relation.viewAll')}
+            </span>
+          )}
+        </div>
       )}
     </div>
   )

@@ -56,24 +56,25 @@ export default function MediaInfo(props: Props): React.JSX.Element {
         <h1 title={title} className={style.title}>
           {title}
         </h1>
-        <time className={cx(style.date, style[size])}>{formatDatetime(publishedAt)}</time>
+        <time className={style.date}>{formatDatetime(publishedAt)}</time>
         <div className={cx(style.counts, style[size])}>
           <CountView size={iconSize} viewCount={viewCount} />
           <CountLike isLike={isLike} disable={!user.isActive} size={iconSize} count={likeCount} onClick={onLike} />
         </div>
-        <MediaRelation mediaPath={mediaPath} mediaUlid={ulid} isOwner={isOwner} />
-        <Hashtags hashtags={hashtags} mediaPath={mediaPath} mediaUlid={ulid} isOwner={isOwner} onUpdate={onHashtags} />
-      </VStack>
-      <Divide />
-      <div>
-        <HStack gap="4" justify="between">
+        <HStack gap="4" justify="between" className={style.profile}>
           <ProfileInfo avatar={channel.avatar} ulid={channel.owner.ulid} name={channel.name} countLabel={t('count.subscribers')} count={subscriberCount} />
           <div className={cx(style.subscribe, style[size])}>
             <SubscribeButton isSubscribe={isSubscribe} disabled={isSubscribeDisabled} count={subscriberCount} channel={channel} onSubscribe={onSubscribe} />
           </div>
         </HStack>
-        <MediaDescription content={content} isExpand={isContentExpand} className={style.description} onExpand={onContentExpand} />
+      </VStack>
+      <Divide />
+      <div className={style.meta}>
+        <MediaRelation mediaPath={mediaPath} mediaUlid={ulid} isOwner={isOwner} />
+        <Hashtags hashtags={hashtags} mediaPath={mediaPath} mediaUlid={ulid} isOwner={isOwner} onUpdate={onHashtags} />
       </div>
+      <Divide className={style.divide} />
+      <MediaDescription content={content} isExpand={isContentExpand} onExpand={onContentExpand} />
     </>
   )
 }

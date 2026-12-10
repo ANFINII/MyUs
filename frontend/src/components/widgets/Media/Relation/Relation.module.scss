@@ -17,6 +17,14 @@
     color: rgb(120, 120, 120);
   }
 
+  .parents {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    max-width: 100%;
+  }
+
   .parent {
     display: inline-flex;
     align-items: center;
