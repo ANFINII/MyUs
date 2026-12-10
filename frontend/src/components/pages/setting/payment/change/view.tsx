@@ -108,12 +108,12 @@ export default function PaymentChange(props: Props): React.JSX.Element {
         </TextLink>
 
         <div className={style.actions}>
+          <Button color="white" name={t('action.cancel')} onClick={handleBack} />
           {isPaid ? (
             <Button color="green" name={t('action.save')} disabled={!isChanged} loading={loading} onClick={handleSubmit} />
           ) : (
             <Button color="purple" name={t('action.purchase')} disabled={!isChanged} loading={loading} onClick={handleCheckout} />
           )}
-          <Button color="blue" name={t('action.cancel')} onClick={handleBack} />
           {isPaid && <Button color="red" name={t('setting.payment.cancel')} onClick={handleCancelModal} />}
         </div>
       </div>
