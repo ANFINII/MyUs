@@ -76,7 +76,7 @@ export default function SettingMypage(props: Props): React.JSX.Element {
         </TableRow>
       </Table>
 
-      <HStack gap="8" justify="between" className={style.channel_area}>
+      <HStack gap="8" justify="between">
         <SelectBox value={channelUlid} options={channelOptions} className={style.channel} size="s" onChange={handleSelectChannel} />
       </HStack>
 

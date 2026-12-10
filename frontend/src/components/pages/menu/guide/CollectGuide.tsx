@@ -45,7 +45,7 @@ export default function CollectGuide(): React.JSX.Element {
         ))}
       </div>
 
-      <details className={cx(style.details, style.all_spec)}>
+      <details className={style.details}>
         <summary>{t('menu.guide.collect.detail')}</summary>
         <div className={style.spec_cols}>
           {COLLECT_KEYS.map((key) => (

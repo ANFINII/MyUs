@@ -71,38 +71,6 @@
   margin: 10px 0;
 }
 
-.account {
-  display: flex;
-  justify-content: center;
-
-  a {
-    text-decoration: none;
-  }
-
-  .form {
-    width: 100%;
-    padding: 16px;
-  }
-
-  .message {
-    position: relative;
-
-    .error {
-      position: absolute;
-      right: 0;
-      bottom: 8px;
-      left: 0;
-    }
-  }
-
-  .signup_title {
-    margin-bottom: 20px;
-    font-size: 28px;
-    font-weight: 500;
-    color: rgb(50, 50, 50);
-  }
-}
-
 .ai {
   display: flex;
   flex-direction: column;
