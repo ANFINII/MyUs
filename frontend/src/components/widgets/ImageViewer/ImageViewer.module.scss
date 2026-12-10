@@ -19,11 +19,11 @@
       border-radius: 0;
 
       .counter {
-        color: rgba(255, 255, 255, 0.5);
+        color: rgb(255, 255, 255);
       }
 
       .full_icon {
-        color: rgba(255, 255, 255, 0.5);
+        color: rgb(255, 255, 255);
 
         &:hover {
           color: rgb(255, 255, 255);
@@ -101,14 +101,6 @@
         margin: 0;
         background: rgba(0, 0, 0, 0.6);
         transition: opacity 0.2s;
-
-        .counter {
-          color: rgba(255, 255, 255, 0.7);
-        }
-
-        .full_icon {
-          color: rgba(255, 255, 255, 0.7);
-        }
 
         .active {
           border-color: rgb(255, 255, 255);
