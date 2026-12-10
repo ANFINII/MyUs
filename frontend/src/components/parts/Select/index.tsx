@@ -4,6 +4,7 @@ import { Option } from 'types/internal/common'
 interface Props {
   id?: string
   name?: string
+  'aria-label'?: string
   value: string
   options: Option[]
   placeholder?: string
@@ -23,7 +24,7 @@ export default function Select(props: Props): React.JSX.Element {
         </option>
       )}
       {options.map((option) => (
-        <option key={option.value} value={option.value}>
+        <option key={option.value} value={option.value} disabled={option.disabled}>
           {option.label}
         </option>
       ))}

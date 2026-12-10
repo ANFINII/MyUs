@@ -4,6 +4,7 @@ import cx from 'utils/functions/cx'
 import { toDate } from 'utils/functions/datetime'
 import { useClickOutside } from 'components/hooks/useClickOutside'
 import IconCalendar from 'components/parts/Icon/Calendar'
+import SelectBox from 'components/parts/Input/SelectBox'
 import { pad, range, fromValue, toValue, toParts, partsDate, dateBounds, clampDate, initialDate, isAllowed, clipArea } from './func'
 import style from './DateSelect.module.scss'
 
@@ -128,15 +129,13 @@ export default function DateSelect(props: Props): React.JSX.Element {
 
   const renderSelect = ([key, options, unit]: [PartKey, number[], string]) => (
     <div key={key} className={style.select_item}>
-      <span className={style.select}>
-        <select aria-label={key} value={parts[key]} onChange={handlePart(key)}>
-          {options.map((o) => (
-            <option key={o} value={o} disabled={!isAllowed(parts, key, o, bounds, isTime)}>
-              {key === 'year' ? o : pad(o)}
-            </option>
-          ))}
-        </select>
-      </span>
+      <SelectBox
+        aria-label={key}
+        value={String(parts[key])}
+        options={options.map((o) => ({ label: key === 'year' ? String(o) : pad(o), value: String(o), disabled: !isAllowed(parts, key, o, bounds, isTime) }))}
+        className={cx(style.select, key === 'year' && style.year)}
+        onChange={handlePart(key)}
+      />
       {unit && <span className={style.unit}>{unit}</span>}
     </div>
   )

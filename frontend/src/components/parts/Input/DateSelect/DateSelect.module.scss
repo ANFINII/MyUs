@@ -129,43 +129,12 @@
   }
 
   .select {
-    position: relative;
-    display: flex;
     flex: 1 1 0;
-    min-width: 0;
+    width: 100%;
+    min-width: 48px;
 
-    &::after {
-      position: absolute;
-      top: 50%;
-      right: 7px;
-      width: 5px;
-      height: 5px;
-      border-right: 1.5px solid rgb(120, 120, 120);
-      border-bottom: 1.5px solid rgb(120, 120, 120);
-      content: '';
-      transform: translateY(-70%) rotate(45deg);
-      pointer-events: none;
-    }
-
-    select {
-      width: 100%;
-      min-width: 0;
-      height: 36px;
-      padding: 6px 18px 6px 8px;
-      font-size: 14px;
-      font-variant-numeric: tabular-nums;
-      color: rgb(0, 0, 0);
-      border: 1px solid rgb(200, 200, 200);
-      border-radius: 6px;
-      background: rgb(255, 255, 255);
-      appearance: none;
-      cursor: pointer;
-
-      &:focus,
-      &:focus-visible {
-        border-color: rgb(40, 130, 250);
-        outline: none;
-      }
+    &.year {
+      min-width: 64px;
     }
   }
 
@@ -247,13 +216,6 @@
   .box {
     .row {
       gap: 10px;
-    }
-
-    .select {
-      select {
-        padding: 6px 14px 6px 6px;
-        font-size: 13px;
-      }
     }
   }
 }
