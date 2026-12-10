@@ -5,7 +5,7 @@ interface Props {
   children: React.ReactNode
 }
 
-export default function MediaParentLabel(props: Props): React.JSX.Element {
+export default function ParentLabel(props: Props): React.JSX.Element {
   const { children } = props
 
   return (
