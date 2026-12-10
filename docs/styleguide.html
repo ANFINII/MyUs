@@ -1012,6 +1012,43 @@
         background: rgb(190, 0, 110);
       }
 
+      .sg-trash .trash {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+        width: 32px;
+        height: 32px;
+        padding: 4px;
+        border: none;
+        border-radius: 4px;
+        background: transparent;
+        transition:
+          background 0.1s,
+          color 0.1s;
+        cursor: pointer;
+      }
+      .sg-trash .trash.white {
+        color: rgb(150, 150, 150);
+      }
+      .sg-trash .trash.white:hover {
+        color: rgb(200, 30, 45);
+        background: rgb(240, 240, 240);
+      }
+      .sg-trash .trash.gray {
+        color: rgb(120, 120, 120);
+      }
+      .sg-trash .trash.gray:hover {
+        color: rgb(200, 30, 45);
+        background: rgb(225, 225, 225);
+      }
+      .sg-trash .trash.blue {
+        color: rgb(130, 135, 145);
+      }
+      .sg-trash .trash.blue:hover {
+        color: rgb(200, 30, 45);
+        background: rgb(220, 235, 255);
+      }
       .sg-close .close {
         display: flex;
         justify-content: center;
@@ -1872,11 +1909,11 @@
           <div class="sw">
             <span class="chip" style="background: rgb(40, 130, 255)"></span
             ><b>青（ボタン）</b><code>rgb(40, 130, 255)</code
-            ><small>Button の blue</small>
+            ><small>Button・SendButton の blue（塗り）・PageButton の選択中・LyricEditor・Popup・SectionNav</small>
           </div>
           <div class="sw">
             <span class="chip" style="background: rgb(30, 130, 230)"></span
-            ><b>リンクの青</b><code>rgb(30, 130, 230)</code><small></small>
+            ><b>リンクの青</b><code>rgb(30, 130, 230)</code><small>リンク・名前・ハッシュタグ・ホバーの文字（Account・Payment・Guide・Quip・エディタ内のリンクなど）</small>
           </div>
           <div class="sw">
             <span class="chip" style="background: rgb(0, 80, 180)"></span
@@ -1886,12 +1923,12 @@
           <div class="sw">
             <span class="chip" style="background: rgb(235, 245, 255)"></span
             ><b>ホバーの背景の青</b><code>rgb(235, 245, 255)</code
-            ><small></small>
+            ><small>ホバーの背景（ActionList・SideMenu・SearchTagBar・Edit・EditArea・Relation・Analytics・ImageListEditor・SectionNav など）</small>
           </div>
           <div class="sw">
             <span class="chip" style="background: rgb(245, 250, 255)"></span
             ><b>薄い青の背景</b><code>rgb(245, 250, 255)</code
-            ><small>選んでいるカード（トグル・広告の種類・料金プラン・アナリティクス）・Alert の情報・ホバー（Quip のメディアのカード・チャットのメッセージの行・チャットの左のナビの開閉ボタン）</small>
+            ><small>選んでいるカード（ToggleCard・TypeSelect・PlanCard・Analytics）・Alert の情報・LyricEditor（選んだ行）・ホバー（Manage・MediaLink・QuipMedia・QuipTrend・SectionNav の開閉ボタン）</small>
           </div>
           <div class="sw">
             <span class="chip" style="background: rgb(40, 130, 250)"></span
@@ -1949,17 +1986,17 @@
           <div class="sw">
             <span class="chip" style="background: rgb(150, 150, 150)"></span
             ><b>アイコン（ふだん）</b><code>rgb(150, 150, 150)</code
-            ><small>ButtonClose・ButtonExpand の white・Toggle のオフ</small>
+            ><small>ButtonClose・ButtonExpand・ButtonTrash の white・Toggle のオフ</small>
           </div>
           <div class="sw">
             <span class="chip" style="background: rgb(120, 120, 120)"></span
             ><b>アイコン（ふだん・gray）</b><code>rgb(120, 120, 120)</code
-            ><small>ButtonClose・ButtonExpand の gray</small>
+            ><small>ButtonExpand・ButtonTrash の gray</small>
           </div>
           <div class="sw">
             <span class="chip" style="background: rgb(130, 135, 145)"></span
             ><b>アイコン（ふだん・行の中）</b><code>rgb(130, 135, 145)</code
-            ><small>ButtonClose・ButtonExpand の row_gray・blue</small>
+            ><small>ButtonLink・ButtonTrash の row_gray・blue・LyricEditor の「行を追加」</small>
           </div>
           <div class="sw">
             <span class="chip" style="background: rgb(100, 100, 100)"></span
@@ -2028,61 +2065,54 @@
           </thead>
           <tbody>
             <tr class="grp"><td colspan="4">灰・白・黒</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(255, 255, 255); width: 56px"></span></td><td><code>rgb(255, 255, 255)</code></td><td>6</td><td>Audio・Chart・ColorMenu・MediaLink・Userpage・Video</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(255, 255, 255); width: 56px"></span></td><td><code>rgb(255, 255, 255)</code></td><td>6</td><td>Chart・ColorMenu・Graph・MediaLink・Userpage・Video</td></tr>
+            <tr><td><span class="demo" style="background: rgb(20, 20, 20); border: 2px solid rgba(255, 255, 255, 0.3); width: 56px"></span></td><td><code>rgba(255, 255, 255, 0.3)</code></td><td>5</td><td>AdvertiseVideo・BlogArticle・Guide・Video</td></tr>
+            <tr><td><span class="demo" style="background: rgb(20, 20, 20); border: 2px solid rgba(255, 255, 255, 0.1); width: 56px"></span></td><td><code>rgba(255, 255, 255, 0.1)</code></td><td>3</td><td>Lyric・Video</td></tr>
+            <tr><td><span class="demo" style="background: rgb(20, 20, 20); border: 2px solid rgba(255, 255, 255, 0.5); width: 56px"></span></td><td><code>rgba(255, 255, 255, 0.5)</code></td><td>1</td><td>AdvertiseVideo</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(250, 250, 250); width: 56px"></span></td><td><code>rgb(250, 250, 250)</code></td><td>1</td><td>Spinner</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(240, 240, 240); width: 56px"></span></td><td><code>rgb(240, 240, 240)</code></td><td>13</td><td>Analytics・Collection・DataTable・Edit・ImageListEditor・LyricEditor・MessageSheet・QuipItem・QuipMedia・QuipTrend・Userpage</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(230, 230, 230); width: 56px"></span></td><td><code>rgb(230, 230, 230)</code></td><td>28</td><td>ActionList・Analytics・CardIndexList・Description・Detail・HiresSale・Info・MediaLink・Menu・MessageLink・Payment・Paywall・PlanCard・Quip・QuipItem・Relation・Section・SectionHeader・SectionThread・Tabs・Userpage</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(220, 220, 220); width: 56px"></span></td><td><code>rgb(220, 220, 220)</code></td><td>23</td><td>Advertise・ArrowButton・BarChart・Edit・EditArea・ImageListEditor・Large・Line・LyricEditor・Manage・MessageItem・MessagePoll・PageButton・PlanCard・PlaylistAdd・PriceSummary・Series・Userpage・tiptap</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(200, 200, 200); width: 56px"></span></td><td><code>rgb(200, 200, 200)</code></td><td>25</td><td>AiAsk・AvatarInput・BlogArticle・Button・ChatEditor・ColorMenu・ColorSelect・DateSelect・Hashtags・ImageListEditor・Popup・QuipEditor・QuipMedia・RegionSelect・Relation・Setting・TextEditor・ToggleCard・TypeSelect・mixin</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(230, 230, 230); width: 56px"></span></td><td><code>rgb(230, 230, 230)</code></td><td>28</td><td>ActionList・Analytics・CardIndexList・Description・Detail・HiresSale・Info・MediaLink・Menu・MessageLink・Payment・Paywall・PlanCard・Quip・QuipItem・Relation（関連作品の一覧の親作品の帯）・Section・SectionHeader・SectionThread・Tabs・Userpage</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(220, 220, 220); width: 56px"></span></td><td><code>rgb(220, 220, 220)</code></td><td>23</td><td>ArrowButton・BarChart・Edit・EditArea・ImageListEditor・Line・LyricEditor・Manage・MessageItem・MessagePoll・PageButton・PlanCard・PlaylistAdd・PriceSummary・Series・Userpage・tiptap</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(205, 210, 215); width: 56px"></span></td><td><code>rgb(205, 210, 215)</code></td><td>1</td><td>ChannelForm</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(200, 200, 200); width: 56px"></span></td><td><code>rgb(200, 200, 200)</code></td><td>25</td><td>AiAsk・AvatarInput・BlogArticle・Button・ChatEditor・ColorMenu・ColorSelect・DateSelect・Hashtags・ImageListEditor・Input・Popup・QuipEditor・QuipMedia・RegionSelect・Relation（関連作品の一覧の親作品の帯）・Setting・TextEditor・ToggleCard・TypeSelect</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(170, 170, 170); width: 56px"></span></td><td><code>rgb(170, 170, 170)</code></td><td>1</td><td>Spinner</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(160, 160, 160); width: 56px"></span></td><td><code>rgb(160, 160, 160)</code></td><td>1</td><td>CheckBox</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(150, 150, 150); width: 56px"></span></td><td><code>rgb(150, 150, 150)</code></td><td>3</td><td>BarChart・Chart・Legend</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(120, 120, 120); width: 56px"></span></td><td><code>rgb(120, 120, 120)</code></td><td>4</td><td>ColorSelect・DateSelect・SelectBox</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(100, 100, 100); width: 56px"></span></td><td><code>rgb(100, 100, 100)</code></td><td>1</td><td>Toast</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(60, 60, 60); width: 56px"></span></td><td><code>rgb(60, 60, 60)</code></td><td>1</td><td>AudioPlayer</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(50, 50, 50); width: 56px"></span></td><td><code>rgb(50, 50, 50)</code></td><td>1</td><td>LightBox</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(38, 38, 38); width: 56px"></span></td><td><code>rgb(38, 38, 38)</code></td><td>1</td><td>MiniPlayer</td></tr>
-            <tr class="grp"><td colspan="4">青みの灰</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(230, 235, 245); width: 56px"></span></td><td><code>rgb(230, 235, 245)</code></td><td>40</td><td>BlogDetail・Card・ColorMenu・Common・DataTable・DateSelect・Guide・MentionList・Mobile・Modal・Pager・Profile・Quip・QuipTrend・SectionContent・Side・Thumbnail・mixin・tiptap</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(220, 230, 250); width: 56px"></span></td><td><code>rgb(220, 230, 250)</code></td><td>1</td><td>Guide</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(206, 210, 224); width: 56px"></span></td><td><code>rgb(206, 210, 224)</code></td><td>1</td><td>Toc</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(205, 210, 215); width: 56px"></span></td><td><code>rgb(205, 210, 215)</code></td><td>1</td><td>ChannelForm</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(180, 190, 205); width: 56px"></span></td><td><code>rgb(180, 190, 205)</code></td><td>2</td><td>Advertise・Large</td></tr>
-            <tr class="grp"><td colspan="4">白・黒の透け</td></tr>
-            <tr><td><span class="demo" style="background: rgb(20, 20, 20); border: 2px solid rgba(255, 255, 255, 0.3); width: 56px"></span></td><td><code>rgba(255, 255, 255, 0.3)</code></td><td>5</td><td>AdvertiseVideo・BlogArticle・Guide・Video</td></tr>
-            <tr><td><span class="demo" style="background: rgb(20, 20, 20); border: 2px solid rgba(255, 255, 255, 0.1); width: 56px"></span></td><td><code>rgba(255, 255, 255, 0.1)</code></td><td>3</td><td>Lyric・Video</td></tr>
-            <tr><td><span class="demo" style="background: rgb(20, 20, 20); border: 2px solid rgba(255, 255, 255, 0.5); width: 56px"></span></td><td><code>rgba(255, 255, 255, 0.5)</code></td><td>1</td><td>AdvertiseVideo</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgba(0, 0, 0, 0.1); width: 56px"></span></td><td><code>rgba(0, 0, 0, 0.1)</code></td><td>7</td><td>AudioPlayer・SectionHeader・SectionNav・SectionThread・SideMenu</td></tr>
+            <tr class="grp"><td colspan="4">青みの灰</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(230, 235, 245); width: 56px"></span></td><td><code>rgb(230, 235, 245)</code></td><td>40</td><td>BlogDetail・Card・ColorMenu・Common・DataTable・DateSelect・Guide・MentionList・Mobile・Modal・Pager・Profile・Quip・QuipTrend・SectionContent・TextEditor・Thumbnail・tiptap</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(206, 210, 224); width: 56px"></span></td><td><code>rgb(206, 210, 224)</code></td><td>1</td><td>Toc</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(180, 190, 205); width: 56px"></span></td><td><code>rgb(180, 190, 205)</code></td><td>1</td><td>Label</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(110, 115, 130); width: 56px"></span></td><td><code>rgb(110, 115, 130)</code></td><td>1</td><td>SelectionBar</td></tr>
             <tr class="grp"><td colspan="4">青</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(200, 220, 250); width: 56px"></span></td><td><code>rgb(200, 220, 250)</code></td><td>1</td><td>Alert</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(220, 230, 250); width: 56px"></span></td><td><code>rgb(220, 230, 250)</code></td><td>1</td><td>Guide</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(210, 195, 250); width: 56px"></span></td><td><code>rgb(210, 195, 250)</code></td><td>3</td><td>AiAsk・tiptap</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(165, 205, 245); width: 56px"></span></td><td><code>rgb(165, 205, 245)</code></td><td>1</td><td>BarChart</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(180, 200, 230); width: 56px"></span></td><td><code>rgb(180, 200, 230)</code></td><td>1</td><td>EditArea</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(150, 170, 220); width: 56px"></span></td><td><code>rgb(150, 170, 220)</code></td><td>1</td><td>Guide</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(120, 145, 220); width: 56px"></span></td><td><code>rgb(120, 145, 220)</code></td><td>1</td><td>Guide</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(55, 160, 235); width: 56px"></span></td><td><code>rgb(55, 160, 235)</code></td><td>3</td><td>BarChart・Legend・LineChart</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(40, 130, 250); width: 56px"></span></td><td><code>rgb(40, 130, 250)</code></td><td>9</td><td>CheckBox・Edit・EditArea・ImageListEditor・SearchTagBar・Spinner・TextEditor・Video</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(40, 130, 250); width: 56px"></span></td><td><code>rgb(40, 130, 250)</code></td><td>7</td><td>CheckBox・Edit・EditArea・ImageListEditor・SearchTagBar・TextEditor</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(40, 120, 225); width: 56px"></span></td><td><code>rgb(40, 120, 225)</code></td><td>1</td><td>BarChart</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(110, 115, 140); width: 56px"></span></td><td><code>rgb(110, 115, 140)</code></td><td>4</td><td>Guide</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(110, 115, 130); width: 56px"></span></td><td><code>rgb(110, 115, 130)</code></td><td>1</td><td>SelectionBar</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(40, 60, 130); width: 56px"></span></td><td><code>rgb(40, 60, 130)</code></td><td>6</td><td>Guide・Menu</td></tr>
             <tr class="grp"><td colspan="4">紫</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(155, 100, 255); width: 56px"></span></td><td><code>rgb(155, 100, 255)</code></td><td>2</td><td>BarChart・LineChart</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(230, 0, 130); width: 56px"></span></td><td><code>rgb(230, 0, 130)</code></td><td>1</td><td>Guide</td></tr>
             <tr class="grp"><td colspan="4">赤・ピンク</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(255, 100, 130); width: 56px"></span></td><td><code>rgb(255, 100, 130)</code></td><td>2</td><td>BarChart・LineChart</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(230, 0, 130); width: 56px"></span></td><td><code>rgb(230, 0, 130)</code></td><td>1</td><td>Guide</td></tr>
             <tr class="grp"><td colspan="4">橙・黄</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(255, 230, 200); width: 56px"></span></td><td><code>rgb(255, 230, 200)</code></td><td>1</td><td>DropMenu</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(240, 210, 120); width: 56px"></span></td><td><code>rgb(240, 210, 120)</code></td><td>1</td><td>Alert</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(255, 205, 85); width: 56px"></span></td><td><code>rgb(255, 205, 85)</code></td><td>2</td><td>BarChart・LineChart</td></tr>
             <tr class="grp"><td colspan="4">緑・青緑</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(75, 190, 190); width: 56px"></span></td><td><code>rgb(75, 190, 190)</code></td><td>2</td><td>BarChart・LineChart</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(20, 160, 150); width: 56px"></span></td><td><code>rgb(20, 160, 150)</code></td><td>2</td><td>Guide</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(20, 160, 150); width: 56px"></span></td><td><code>rgb(20, 160, 150)</code></td><td>1</td><td>Guide</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(10, 115, 120); width: 56px"></span></td><td><code>rgb(10, 115, 120)</code></td><td>1</td><td>Toc</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(0, 125, 0); width: 56px"></span></td><td><code>rgb(0, 125, 0)</code></td><td>3</td><td>Table</td></tr>
-            <tr class="grp"><td colspan="4">変数・透明</td></tr>
-            <tr><td></td><td><code>transparent</code></td><td>13</td><td>Alert・Audio・ColorSelect・ImageViewer・MediaLink・SelectBox・Spinner・Tabs・scrollbar</td></tr>
-            <tr><td></td><td><code>var(--line-color)</code></td><td>6</td><td>tiptap</td></tr>
-            <tr><td></td><td><code>var(--player-color)</code></td><td>1</td><td>AudioPlayer</td></tr>
           </tbody>
         </table>
         <h3>ホバー</h3>
@@ -2095,7 +2125,7 @@
             <tr><td><span class="demo" style="border: 2px solid rgb(150, 150, 150); width: 56px"></span></td><td><code>rgb(150, 150, 150)</code></td><td>1</td><td>Tabs</td></tr>
             <tr class="grp"><td colspan="4">青</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(150, 190, 230); width: 56px"></span></td><td><code>rgb(150, 190, 230)</code></td><td>2</td><td>MediaLink・MessageLink</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(40, 130, 250); width: 56px"></span></td><td><code>rgb(40, 130, 250)</code></td><td>4</td><td>Hashtags・Manage・Pager・Relation</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(40, 130, 250); width: 56px"></span></td><td><code>rgb(40, 130, 250)</code></td><td>4</td><td>Hashtags・Manage・Pager・Relation（関連作品の一覧の親作品の帯）</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(30, 120, 240); width: 56px"></span></td><td><code>rgb(30, 120, 240)</code></td><td>1</td><td>PageButton</td></tr>
             <tr class="grp"><td colspan="4">橙・黄</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(255, 200, 0); width: 56px"></span></td><td><code>rgb(255, 200, 0)</code></td><td>1</td><td>Relation（関連作品の一覧の親作品の帯）</td></tr>
@@ -2111,10 +2141,11 @@
           <tbody>
             <tr class="grp"><td colspan="4">灰・白・黒</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(255, 255, 255); width: 56px"></span></td><td><code>rgb(255, 255, 255)</code></td><td>1</td><td>Video</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(200, 200, 200); width: 56px"></span></td><td><code>rgb(200, 200, 200)</code></td><td>1</td><td>SelectBox</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(160, 160, 160); width: 56px"></span></td><td><code>rgb(160, 160, 160)</code></td><td>2</td><td>ChatEditor・TextEditor</td></tr>
             <tr class="grp"><td colspan="4">青</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(120, 85, 230); width: 56px"></span></td><td><code>rgb(120, 85, 230)</code></td><td>1</td><td>AiAsk</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(40, 130, 250); width: 56px"></span></td><td><code>rgb(40, 130, 250)</code></td><td>10</td><td>DateSelect・Line・LyricEditor・Popup・QuipEditor・QuipMedia・mixin</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(40, 130, 250); width: 56px"></span></td><td><code>rgb(40, 130, 250)</code></td><td>10</td><td>DateSelect・Input・Line・LyricEditor・Popup・QuipEditor・QuipMedia・TextEditor</td></tr>
           </tbody>
         </table>
         <h3>押したとき</h3>
@@ -2134,21 +2165,18 @@
           </thead>
           <tbody>
             <tr class="grp"><td colspan="4">灰・白・黒</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(255, 255, 255); width: 56px"></span></td><td><code>rgb(255, 255, 255)</code></td><td>4</td><td>AudioPlayer・Graph・ImageViewer</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(255, 255, 255); width: 56px"></span></td><td><code>rgb(255, 255, 255)</code></td><td>1</td><td>ImageViewer</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(240, 240, 240); width: 56px"></span></td><td><code>rgb(240, 240, 240)</code></td><td>2</td><td>Userpage</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(230, 230, 230); width: 56px"></span></td><td><code>rgb(230, 230, 230)</code></td><td>4</td><td>Description・Menu・Section・Userpage</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(220, 220, 220); width: 56px"></span></td><td><code>rgb(220, 220, 220)</code></td><td>6</td><td>ArrowButton・CurrentBanner・MessageItem・MessagePoll・PageButton</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(205, 205, 205); width: 56px"></span></td><td><code>rgb(205, 205, 205)</code></td><td>1</td><td>ColorMenu</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(200, 200, 200); width: 56px"></span></td><td><code>rgb(200, 200, 200)</code></td><td>1</td><td>Button</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(60, 60, 60); width: 56px"></span></td><td><code>rgb(60, 60, 60)</code></td><td>3</td><td>AudioPlayer</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(230, 230, 230); width: 56px"></span></td><td><code>rgb(230, 230, 230)</code></td><td>1</td><td>Userpage</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(220, 220, 220); width: 56px"></span></td><td><code>rgb(220, 220, 220)</code></td><td>1</td><td>CurrentBanner</td></tr>
             <tr class="grp"><td colspan="4">青みの灰</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(230, 235, 245); width: 56px"></span></td><td><code>rgb(230, 235, 245)</code></td><td>3</td><td>Guide・Profile・SectionContent</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(230, 235, 245); width: 56px"></span></td><td><code>rgb(230, 235, 245)</code></td><td>1</td><td>SectionContent</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(40, 45, 60); width: 56px"></span></td><td><code>rgb(40, 45, 60)</code></td><td>1</td><td>Userpage</td></tr>
             <tr class="grp"><td colspan="4">青</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(200, 220, 250); width: 56px"></span></td><td><code>rgb(200, 220, 250)</code></td><td>1</td><td>Alert</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(150, 190, 230); width: 56px"></span></td><td><code>rgb(150, 190, 230)</code></td><td>1</td><td>MessageItem</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(40, 130, 255); width: 56px"></span></td><td><code>rgb(40, 130, 255)</code></td><td>2</td><td>Button・SendButton</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(40, 130, 250); width: 56px"></span></td><td><code>rgb(40, 130, 250)</code></td><td>12</td><td>Analytics・ColorSelect・ImageViewer・MessagePoll・PageButton・PlanCard・Spinner・Tabs・Toc・ToggleCard・TypeSelect</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(40, 60, 130); width: 56px"></span></td><td><code>rgb(40, 60, 130)</code></td><td>2</td><td>Guide・Menu</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(40, 45, 60); width: 56px"></span></td><td><code>rgb(40, 45, 60)</code></td><td>1</td><td>Userpage</td></tr>
             <tr class="grp"><td colspan="4">紫</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(145, 30, 255); width: 56px"></span></td><td><code>rgb(145, 30, 255)</code></td><td>2</td><td>Button・SendButton</td></tr>
             <tr class="grp"><td colspan="4">赤・ピンク</td></tr>
@@ -2156,10 +2184,13 @@
             <tr><td><span class="demo" style="border: 2px solid rgb(240, 60, 70); width: 56px"></span></td><td><code>rgb(240, 60, 70)</code></td><td>1</td><td>Button</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(230, 55, 70); width: 56px"></span></td><td><code>rgb(230, 55, 70)</code></td><td>1</td><td>Toast</td></tr>
             <tr class="grp"><td colspan="4">橙・黄</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(240, 210, 120); width: 56px"></span></td><td><code>rgb(240, 210, 120)</code></td><td>1</td><td>Alert</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(255, 220, 0); width: 56px"></span></td><td><code>rgb(255, 220, 0)</code></td><td>1</td><td>Header</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(250, 150, 30); width: 56px"></span></td><td><code>rgb(250, 150, 30)</code></td><td>1</td><td>Label</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(215, 160, 40); width: 56px"></span></td><td><code>rgb(215, 160, 40)</code></td><td>1</td><td>Button</td></tr>
             <tr class="grp"><td colspan="4">緑・青緑</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(40, 160, 100); width: 56px"></span></td><td><code>rgb(40, 160, 100)</code></td><td>1</td><td>Button</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(20, 150, 100); width: 56px"></span></td><td><code>rgb(20, 150, 100)</code></td><td>1</td><td>Label</td></tr>
           </tbody>
         </table>
         <h3>無効</h3>
@@ -2169,7 +2200,7 @@
           </thead>
           <tbody>
             <tr class="grp"><td colspan="4">灰・白・黒</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(220, 220, 220); width: 56px"></span></td><td><code>rgb(220, 220, 220)</code></td><td>1</td><td>mixin</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(220, 220, 220); width: 56px"></span></td><td><code>rgb(220, 220, 220)</code></td><td>1</td><td>Input</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(200, 200, 200); width: 56px"></span></td><td><code>rgb(200, 200, 200)</code></td><td>1</td><td>SelectBox</td></tr>
             <tr class="grp"><td colspan="4">青</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(150, 200, 255); width: 56px"></span></td><td><code>rgb(150, 200, 255)</code></td><td>2</td><td>Button・SendButton</td></tr>
@@ -2188,7 +2219,7 @@
         <h2>ホバーの色</h2>
         <p class="note">
           ホバーしたときに変わる色を、SCSS の
-          <code>:hover</code> の中から全部数えたものです。背景 96 か所（28 種類）、文字の色 47 か所（17 種類）です。色の系統（灰・白・黒、青、紫、赤・ピンク、橙・黄、緑・青緑）ごとに、明るい順に並べています。
+          <code>:hover</code> の中から全部数えたものです。背景 92 か所（28 種類）、文字の色 44 か所（17 種類）です。色の系統（灰・白・黒、青、紫、赤・ピンク、橙・黄、緑・青緑）ごとに、明るい順に並べています。
         </p>
         <h3>背景（background）</h3>
         <table class="vt">
@@ -2280,10 +2311,9 @@
                 ></span>
               </td>
               <td><code>rgb(245, 245, 245)</code></td>
-              <td>9</td>
+              <td>8</td>
               <td>
-                <b>ボタン</b>：Button・ArrowButton・PageButton ／
-                <b>行・項目・カード</b>：Analytics・Delete・Hashtags（見出し）・MessageItem（チャットのメッセージの行）・Relation（見出し）・SectionNav（項目）
+                <b>ボタン</b>：ArrowButton・PageButton ／ <b>行・項目・カード</b>：Analytics・Delete・Hashtags（見出し）・MessageItem（チャットのメッセージの行）・Relation（見出し）・SectionNav（項目）
               </td>
             </tr>
             <tr>
@@ -2303,12 +2333,7 @@
               <td><code>rgb(240, 240, 240)</code></td>
               <td>21</td>
               <td>
-                <b>アイコンのボタン</b
-                >：ButtonClose・ButtonExpand・ButtonTrash・ButtonCircle・ActionButton・ImageViewer・ChatEditor・MicButton・SectionHeader・SectionNav・SectionThread・TextEditor
-                ／
-                <b>行・項目・カード</b
-                >：DataTable・Quip・Series・MessageItem・Mobile・Toc ／
-                <b>タブ</b>：Tabs
+                <b>アイコンのボタン</b>：ButtonClose・ButtonExpand・ButtonTrash（white）・ActionButton・ImageViewer・ChatEditor・MicButton・SectionHeader・SectionNav・SectionThread・TextEditor ／ <b>行・項目・カード</b>：DataTable・Quip・QuipMedia・Series・MessageItem・Mobile・Toc ／ <b>タブ</b>：Tabs
               </td>
             </tr>
             <tr>
@@ -2326,11 +2351,9 @@
                 ></span>
               </td>
               <td><code>rgb(225, 225, 225)</code></td>
-              <td>4</td>
+              <td>3</td>
               <td>
-                <b>アイコンのボタン</b
-                >：ButtonClose・ButtonExpand・ButtonTrash・ButtonCircle・ButtonLink
-                ／ <b>行・項目・カード</b>：MessageItem
+                <b>アイコンのボタン</b>：ButtonExpand（gray）・ButtonTrash（gray）・ButtonLink（row_gray） ／ <b>行・項目・カード</b>：MessageItem
               </td>
             </tr>
             <tr>
@@ -2497,11 +2520,9 @@
                 ></span>
               </td>
               <td><code>rgb(220, 235, 255)</code></td>
-              <td>4</td>
+              <td>3</td>
               <td>
-                <b>アイコンのボタン</b
-                >：ButtonClose・ButtonExpand・ButtonTrash・ButtonCircle・ButtonLink ／
-                <b>行・項目・カード</b>：Reaction（チャットのスタンプ）・LyricEditor（-0.1・+0.1）
+                <b>アイコンのボタン</b>：ButtonTrash（blue）・ButtonLink（blue） ／ <b>行・項目・カード</b>：Reaction（チャットのスタンプ）・LyricEditor（-0.1・+0.1）
               </td>
             </tr>
             <tr>
@@ -2548,9 +2569,7 @@
               <td><code>rgba(0, 105, 255, 0.6)</code></td>
               <td>7</td>
               <td>
-                <b>アイコンのボタン</b
-                >：ButtonClose・ButtonExpand・ButtonCircle・MiniPlayer・Video（バーのボタン） ／
-                <b>リンク・文字</b>：BlogArticle
+                <b>アイコンのボタン</b>：ButtonClose（dark・dark_gray）・ButtonExpand（dark）・ButtonCircle（image）・MiniPlayer・Video（バーのボタン）・ImageViewer ／ <b>リンク・文字</b>：BlogArticle
               </td>
             </tr>
             <tr>
@@ -2573,8 +2592,10 @@
                 ></span>
               </td>
               <td><code>rgba(0, 105, 255, 0.4)</code></td>
-              <td>3</td>
-              <td><b>メニュー・ナビ</b>：Video（設定のメニュー） ／ <b>その他</b>：Audio・Video</td>
+              <td>2</td>
+              <td>
+                <b>その他</b>：Audio・Video（設定のメニュー）
+              </td>
             </tr>
             <tr>
               <td>
@@ -2834,9 +2855,7 @@
               <td><code>rgb(100, 100, 100)</code></td>
               <td>5</td>
               <td>
-                <b>アイコンのボタン</b
-                >：ButtonClose・ButtonExpand・ButtonCircle・ActionButton・ImageViewer ／
-                <b>タブ</b>：Tabs
+                <b>アイコンのボタン</b>：ButtonClose・ButtonExpand（white）・ActionButton・ImageViewer ／ <b>タブ</b>：Tabs
               </td>
             </tr>
             <tr>
@@ -2848,8 +2867,7 @@
               <td><code>rgb(70, 70, 70)</code></td>
               <td>1</td>
               <td>
-                <b>アイコンのボタン</b
-                >：ButtonClose・ButtonExpand・ButtonCircle
+                <b>アイコンのボタン</b>：ButtonExpand（gray）
               </td>
 
             </tr>
@@ -2863,12 +2881,9 @@
                 >
               </td>
               <td><code>rgb(40, 130, 250)</code></td>
-              <td>14</td>
+              <td>12</td>
               <td>
-                <b>アイコンのボタン</b>：ButtonLink ／
-                <b>行・項目・カード</b>：Manage（管理画面のカードのアイコン）・Analytics・Children・ImageListEditor・EditArea・Relation ／
-                <b>メニュー・ナビ</b>：SearchTagBar・SectionNav ／
-                <b>リンク・文字</b>：View・Hashtags
+                <b>アイコンのボタン</b>：ButtonLink ／ <b>行・項目・カード</b>：Manage（管理画面のカードのアイコン）・Analytics・Children・ImageListEditor・EditArea・Relation ／ <b>メニュー・ナビ</b>：SearchTagBar・SectionNav ／ <b>リンク・文字</b>：Hashtags
               </td>
             </tr>
             <tr>
@@ -2894,9 +2909,7 @@
               <td><code>rgb(40, 100, 200)</code></td>
               <td>3</td>
               <td>
-                <b>アイコンのボタン</b
-                >：ButtonClose・ButtonExpand・ButtonCircle ／
-                <b>行・項目・カード</b>：QuipMedia（検索のアイコン）
+                <b>アイコンのボタン</b>：LyricEditor の「行を追加」（mixin の row_gray・blue） ／ <b>行・項目・カード</b>：QuipMedia（検索のアイコン）
               </td>
             </tr>
             <tr>
@@ -2948,8 +2961,10 @@
                 >
               </td>
               <td><code>rgb(255, 220, 0)</code></td>
-              <td>2</td>
-              <td><b>アイコンのボタン</b>：Header・SearchBar</td>
+              <td>1</td>
+              <td>
+                <b>アイコンのボタン</b>：SearchBar
+              </td>
             </tr>
             <tr>
               <td>
@@ -3198,8 +3213,8 @@
           >
           の
           Props（<code>white</code>・<code>gray</code>・<code>row_gray</code>・<code>blue</code>・<code>dark</code>・<code>dark_gray</code>・<code>image</code>）で選びます。<code>row_gray</code>・<code>blue</code>
-          は、行のホバーが灰色・青のときに使い、詳細の矢印（<code>ButtonLink</code>）と
-          ✕ が同じ色になります。初期値は、×
+          は、行のホバーが灰色・青のときに使います。詳細の矢印（<code>ButtonLink</code>）は、ホバーの色だけ
+          <code>rgb(40, 130, 250)</code> にしています。初期値は、×
           と開く／閉じるが <code>white</code>、丸ボタンが
           <code>image</code> です。色は <code>parts/Button/mixin.scss</code> の
           1 か所にまとめています。
@@ -3634,6 +3649,14 @@
                   ></path>
                 </svg></button
             >
+          </div>
+        </div>
+        <div class="row">
+          <code>ButtonTrash</code>
+          <div class="bgrow" style="background: #fff">
+            <span class="sg-trash"><button class="trash white"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="16" height="16"><path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"></path><path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"></path></svg></button></span
+            ><span class="sg-trash"><button class="trash gray"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="16" height="16"><path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"></path><path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"></path></svg></button></span
+            ><span class="sg-trash"><button class="trash blue"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="16" height="16"><path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"></path><path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"></path></svg></button></span>
           </div>
         </div>
       </section>
