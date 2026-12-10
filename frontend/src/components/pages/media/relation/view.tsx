@@ -11,8 +11,9 @@ import { relationItems } from 'utils/functions/media/common'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
-import Divide from 'components/parts/Divide'
 import ExImage from 'components/parts/ExImage'
+import IconBadge from 'components/parts/Icon/Badge'
+import IconChevron from 'components/parts/Icon/Chevron'
 import Link from 'components/parts/Link'
 import MediaIndexList from 'components/widgets/Card/MediaIndexList'
 import Empty from 'components/widgets/Status/Empty'
@@ -54,13 +55,16 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
 
   return (
     <Main title={t('media.relation.title')} button={button}>
-      <div className={style.parent}>
-        <span className={style.label}>{t('media.relation.parents')}</span>
-        <Link href={`/media/${mediaPathMap[parent.mediaType]}/${parent.ulid}`} className={style.title}>
-          {parent.title}
-        </Link>
-      </div>
-      <Divide />
+      <Link href={`/media/${mediaPathMap[parent.mediaType]}/${parent.ulid}`} className={style.parent}>
+        <span className={style.parent_text}>
+          <span className={style.label}>
+            <IconBadge size="12" />
+            {t('media.relation.parents')}
+          </span>
+          <span className={style.title}>{parent.title}</span>
+        </span>
+        <IconChevron size="12" type="right" />
+      </Link>
       {items.length === 0 ? (
         <Empty content={t('media.relation.none')} />
       ) : isRemove ? (

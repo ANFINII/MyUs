@@ -1,20 +1,46 @@
 .parent {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  margin: 0 0 0 10px;
-  font-size: 14px;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  text-decoration: none;
+  color: rgb(255, 255, 255);
+  border-radius: 10px;
+  background: rgb(20, 20, 20);
+  transition: color 0.15s, background-color 0.15s;
+
+  .parent_text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
 
   .label {
-    color: rgb(120, 120, 120);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
   }
 
   .title {
-    font-weight: bold;
-    color: rgb(0, 130, 255);
+    font-size: 17px;
+    font-weight: 700;
+  }
 
-    &:hover {
-      text-decoration: underline;
+  svg {
+    flex: none;
+  }
+
+  &:hover {
+    color: rgb(110, 90, 0);
+    background: rgb(255, 245, 200);
+
+    .label {
+      color: rgb(110, 90, 0);
     }
   }
 }
