@@ -3,7 +3,7 @@ import style from './Label.module.scss'
 
 interface Props {
   label: string
-  color: 'yellow' | 'blue' | 'gray'
+  color: 'gray' | 'blue' | 'yellow'
   icon?: React.ReactNode
   className?: string
 }

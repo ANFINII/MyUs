@@ -8,9 +8,9 @@
   font-size: 12px;
   border-radius: 10px;
 
-  &.yellow {
-    color: rgb(110, 90, 0);
-    background: rgb(255, 245, 200);
+  &.gray {
+    color: rgb(100, 100, 100);
+    background: rgb(245, 245, 245);
   }
 
   &.blue {
@@ -18,8 +18,8 @@
     background: rgb(235, 245, 255);
   }
 
-  &.gray {
-    color: rgb(100, 100, 100);
-    background: rgb(245, 245, 245);
+  &.yellow {
+    color: rgb(110, 90, 0);
+    background: rgb(255, 245, 200);
   }
 }
