@@ -194,7 +194,7 @@
       left: 12px;
       font-size: 13px;
       white-space: nowrap;
-      color: rgb(100, 100, 100);
+      color: rgb(120, 120, 120);
     }
 
     .full_icon {
@@ -205,13 +205,13 @@
       align-items: center;
       width: 32px;
       height: 32px;
-      color: rgb(150, 150, 150);
+      color: rgb(100, 100, 100);
       border-radius: 4px;
       transition: background 0.1s, color 0.1s;
       cursor: pointer;
 
       &:hover {
-        color: rgb(100, 100, 100);
+        color: rgb(70, 70, 70);
         background: rgb(240, 240, 240);
       }
     }
