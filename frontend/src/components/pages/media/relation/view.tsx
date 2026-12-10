@@ -1,13 +1,13 @@
-import { useState } from 'react'
+import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { deleteRelationChild } from 'api/internal/media/metadata/relation'
 import { RelationChildrenOut, RelationItemOut } from 'api/schema/media/metadata/relation'
-import { Fetch, FetchError } from 'utils/constants/enum'
+import { Fetch, FetchError, RelationSort } from 'utils/constants/enum'
 import { mediaPathMap } from 'utils/constants/map'
-import { relationItems } from 'utils/functions/media/common'
+import { relationItems, sortRelation } from 'utils/functions/media/common'
 import { useDatetime } from 'components/hooks/useDatetime'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
@@ -15,7 +15,9 @@ import Avatar from 'components/parts/Avatar'
 import Button from 'components/parts/Button'
 import ExImage from 'components/parts/ExImage'
 import IconChevron from 'components/parts/Icon/Chevron'
+import SelectBox from 'components/parts/Input/SelectBox'
 import Link from 'components/parts/Link'
+import HStack from 'components/parts/Stack/Horizontal'
 import MediaIndexList from 'components/widgets/Card/MediaIndexList'
 import ParentLabel from 'components/widgets/ParentLabel'
 import Empty from 'components/widgets/Status/Empty'
@@ -34,10 +36,18 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
   const { formatNumericDate } = useDatetime()
   const { handleToast } = useToast()
   const [isRemove, setIsRemove] = useState<boolean>(false)
+  const [sort, setSort] = useState<RelationSort>(RelationSort.Latest)
 
-  const items = relationItems(children)
+  const sortedChildren = sortRelation(children, sort)
+  const items = relationItems(sortedChildren)
+  const sortOptions = Object.values(RelationSort).map((value) => ({ label: t(`media.relation.sort.${value}`), value }))
 
   const handleRemove = () => setIsRemove(!isRemove)
+
+  const handleSort = (e: ChangeEvent<HTMLSelectElement>) => {
+    const next = Object.values(RelationSort).find((value) => value === e.target.value)
+    if (next) setSort(next)
+  }
 
   const handleDelete = (item: RelationItemOut) => async () => {
     const ret = await deleteRelationChild(parent.mediaType, parent.ulid, item.mediaType, item.ulid)
@@ -55,7 +65,12 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
   }
 
   const button =
-    isOwner && items.length > 0 ? <Button color="white" size="s" name={isRemove ? t('status.back') : t('media.relation.removeList')} onClick={handleRemove} /> : undefined
+    items.length > 0 ? (
+      <HStack gap="2">
+        {isOwner && <Button color="white" size="s" name={isRemove ? t('status.back') : t('media.relation.removeList')} onClick={handleRemove} />}
+        <SelectBox size="s" value={sort} options={sortOptions} onChange={handleSort} />
+      </HStack>
+    ) : undefined
 
   return (
     <Main title={t('media.relation.title')} button={button}>
@@ -94,7 +109,7 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
           ))}
         </ul>
       ) : (
-        <MediaIndexList media={children} />
+        <MediaIndexList media={sortedChildren} />
       )}
     </Main>
   )
