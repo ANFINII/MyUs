@@ -60,7 +60,7 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
 
   const button =
     items.length > 0 ? (
-      <HStack gap="2">
+      <HStack gap="4">
         {isOwner && <Button color="white" name={isRemove ? t('status.back') : t('media.relation.removeList')} onClick={handleRemove} />}
         <SortSelect value={sort} sorts={MEDIA_SORTS} />
       </HStack>
