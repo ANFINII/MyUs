@@ -63,7 +63,9 @@ export default function MediaRelationChildren(props: Props): React.JSX.Element {
           </span>
           <span className={style.title}>{parent.title}</span>
         </span>
-        <IconChevron size="12" type="right" />
+        <span className={style.go}>
+          <IconChevron size="12" type="right" />
+        </span>
       </Link>
       {items.length === 0 ? (
         <Empty content={t('media.relation.none')} />
