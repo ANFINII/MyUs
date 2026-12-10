@@ -1260,7 +1260,7 @@
     }
   },
   "hashtag": {
-    "label": "Tags",
+    "label": "#Tags",
     "select": "#Tags",
     "placeholder": "Tag name",
     "new": "(new)",

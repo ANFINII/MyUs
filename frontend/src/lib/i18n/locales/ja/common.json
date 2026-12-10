@@ -1244,7 +1244,7 @@
     }
   },
   "hashtag": {
-    "label": "タグ",
+    "label": "#タグ",
     "select": "#タグ",
     "placeholder": "タグ名",
     "new": "（新規）",
