@@ -15,10 +15,10 @@ import Main from 'components/layout/Main'
 import { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
 import SelectBox from 'components/parts/Input/SelectBox'
-import Link from 'components/parts/Link'
 import DataListTable from 'components/widgets/DataListTable'
 import table from 'components/widgets/DataListTable/DataListTable.module.scss'
 import SelectionBar from 'components/widgets/SelectionBar'
+import TextLink from 'components/widgets/TextLink'
 import style from './WatchHistory.module.scss'
 
 interface Props {
@@ -78,9 +78,9 @@ export default function WatchHistory(props: Props): React.JSX.Element {
       sortValue: (w) => w.title,
       className: table.title,
       cell: (w) => (
-        <Link href={`/media/${mediaPathMap[w.mediaType]}/${w.ulid}`} className={table.title_link}>
+        <TextLink href={`/media/${mediaPathMap[w.mediaType]}/${w.ulid}`}>
           {w.title}
-        </Link>
+        </TextLink>
       ),
     },
     { key: 'type', header: t('manage.table.type'), className: table.normal, cell: (w) => w.mediaType },

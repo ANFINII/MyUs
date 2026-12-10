@@ -6,9 +6,9 @@ import cx from 'utils/functions/cx'
 import { useAnalytics } from 'components/hooks/useAnalytics'
 import { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
-import Link from 'components/parts/Link'
 import DataListTable from 'components/widgets/DataListTable'
 import table from 'components/widgets/DataListTable/DataListTable.module.scss'
+import TextLink from 'components/widgets/TextLink'
 import AnalyticsSection from '../Section'
 import style from '../Analytics.module.scss'
 
@@ -34,9 +34,9 @@ export default function AnalyticsWorks(props: Props): React.JSX.Element {
       sortValue: (w) => w.title,
       className: cx(table.title, style.title),
       cell: (w) => (
-        <Link href={`/manage/analytics/${mediaPathMap[w.mediaType]}/${w.ulid}?period=${period}`} className={table.title_link}>
+        <TextLink href={`/manage/analytics/${mediaPathMap[w.mediaType]}/${w.ulid}?period=${period}`}>
           {w.title}
-        </Link>
+        </TextLink>
       ),
     },
     { key: 'type', header: t('manage.table.type'), className: style.type, cell: (w) => w.mediaType },
@@ -48,9 +48,9 @@ export default function AnalyticsWorks(props: Props): React.JSX.Element {
     <AnalyticsSection
       title={t('manage.analytics.works')}
       head={
-        <Link href="/manage/analytics/compare" className={style.title_link}>
+        <TextLink href="/manage/analytics/compare">
           {t('manage.analytics.compareLink')}
-        </Link>
+        </TextLink>
       }
     >
       <DataListTable table={{ datas: rows, columns, rowKey: (w) => `${w.mediaType}-${w.ulid}` }} />
