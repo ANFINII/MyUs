@@ -16,7 +16,7 @@ import Modal from 'components/parts/Modal'
 import VStack from 'components/parts/Stack/Vertical'
 import PlanHint from 'components/widgets/PlanHint'
 
-const MEMBERSHIP_SUBSCRIBER_MIN = 1000
+const MEMBERSHIP_SUBSCRIBER_MIN = 10000
 
 interface Props {
   open: boolean
