@@ -31,6 +31,21 @@ export enum AiProvider {
   Claude = 'Claude',
 }
 
+export enum AiBlogEditKind {
+  Typo = 'Typo',
+  Notation = 'Notation',
+  Clarity = 'Clarity',
+  Structure = 'Structure',
+}
+
+export enum AiBlogFormatKind {
+  Heading = 'Heading',
+  List = 'List',
+  Paragraph = 'Paragraph',
+  Emphasis = 'Emphasis',
+  Line = 'Line',
+}
+
 export enum BarColor {
   Default = 'Default',
   Cyan = 'Cyan',

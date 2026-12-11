@@ -1,3 +1,4 @@
+import { Editor } from '@tiptap/react'
 import { TocArticle, TocHeading } from 'types/internal/media/common'
 
 const HEADING = 'h1, h2, h3'
@@ -58,3 +59,49 @@ export const addHeadingLinks = (html: string, linkLabel: string): string => {
 }
 
 export const normalizeRichtext = (html: string): string => (html.trim() === '<p></p>' ? '' : html.trim())
+
+export const findTextRange = (editor: Editor, text: string): { from: number; to: number } | undefined => {
+  let range: { from: number; to: number } | undefined
+  editor.state.doc.descendants((node, pos) => {
+    if (range) return false
+    if (!node.isTextblock) return true
+    const positions: number[] = []
+    let line = ''
+    node.forEach((child, offset) => {
+      for (let i = 0; i < (child.isText ? (child.text?.length ?? 0) : 1); i++) {
+        positions.push(child.isText ? pos + 1 + offset + i : -1)
+        line += child.isText ? (child.text?.[i] ?? '') : '\n'
+      }
+    })
+    const index = line.indexOf(text)
+    if (index < 0) return false
+    const covered = positions.slice(index, index + text.length)
+    const from = covered[0]
+    const last = covered[covered.length - 1]
+    if (from === undefined || last === undefined || covered.some((p) => p < 0)) return false
+    range = { from, to: last + 1 }
+    return false
+  })
+  return range
+}
+
+export const markChangedBlocks = (html: string, base: string): string => {
+  const parser = new DOMParser()
+  const baseBlocks = new Set(Array.from(parser.parseFromString(base, 'text/html').body.children, (e) => e.outerHTML))
+  const doc = parser.parseFromString(html, 'text/html')
+  Array.from(doc.body.children)
+    .filter((e) => !baseBlocks.has(e.outerHTML))
+    .forEach((e) => e.setAttribute('data-changed', ''))
+  return doc.body.innerHTML
+}
+
+export const selectionHtml = (editor: Editor): string => {
+  const { from, to, empty } = editor.state.selection
+  if (empty) return ''
+  const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  return editor.state.doc
+    .textBetween(from, to, '\n')
+    .split('\n')
+    .map((line) => `<p>${escape(line)}</p>`)
+    .join('')
+}

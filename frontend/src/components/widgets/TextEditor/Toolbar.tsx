@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Editor, useEditorState } from '@tiptap/react'
 import cx from 'utils/functions/cx'
+import IconAi from 'components/parts/Icon/Ai'
 import Select from 'components/parts/Input/Select'
 import ColorInput from './ColorInput'
 import IconBlockquote from './Icon/Blockquote'
@@ -46,10 +47,14 @@ export interface ToolbarConfig {
 interface Props {
   editor: Editor
   toolbarConfig?: ToolbarConfig
+  isAi?: boolean
+  isAiOpen?: boolean
+  isAiDisabled?: boolean
+  onAi?: () => void
 }
 
 export default function Toolbar(props: Props): React.JSX.Element {
-  const { editor, toolbarConfig } = props
+  const { editor, toolbarConfig, isAi = false, isAiOpen = false, isAiDisabled = false, onAi } = props
 
   const { t } = useTranslation()
   const fileRef = useRef<HTMLInputElement>(null)
@@ -381,6 +386,21 @@ export default function Toolbar(props: Props): React.JSX.Element {
                 <input ref={fileRef} type="file" accept="image/*" className={style.file_hidden} onChange={handleFile} />
               </>
             )}
+          </div>
+        )}
+
+        {isAi && (
+          <div className={cx(style.group, style.group_end)}>
+            <button
+              type="button"
+              className={cx(style.button_ai, isAiOpen && style.button_ai_active)}
+              title={isAiDisabled ? t('error.aiNotConnected') : t('textEditor.ai.title')}
+              disabled={isAiDisabled}
+              onClick={onAi}
+            >
+              <IconAi size="14" />
+              <span>{t('textEditor.ai.button')}</span>
+            </button>
           </div>
         )}
       </div>

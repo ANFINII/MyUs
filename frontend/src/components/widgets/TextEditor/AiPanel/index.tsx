@@ -1,0 +1,149 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Editor } from '@tiptap/react'
+import { BlogAiEditOut } from 'api/schema/media'
+import { AiBlogEditKind } from 'utils/constants/enum'
+import cx from 'utils/functions/cx'
+import { findTextRange, selectionHtml } from 'utils/functions/media/blog'
+import { useAi } from 'components/hooks/useAi'
+import { useToast } from 'components/hooks/useToast'
+import Format from './Format'
+import style from './AiPanel.module.scss'
+
+type TabType = 'proofread' | 'format'
+type ScopeType = 'all' | 'selection'
+type FilterType = 'all' | AiBlogEditKind
+
+const KINDS = [AiBlogEditKind.Typo, AiBlogEditKind.Notation, AiBlogEditKind.Clarity, AiBlogEditKind.Structure]
+
+interface Props {
+  editor: Editor
+}
+
+export default function AiPanel(props: Props): React.JSX.Element {
+  const { editor } = props
+
+  const { t } = useTranslation()
+  const { handleToast } = useToast()
+  const { isAsking, aiBlogProvider, aiBlogEdits, handleAiBlogProofread, handleAiBlogEditClear, handleAiBlogEditRemove } = useAi()
+  const [selected, setSelected] = useState<number>(-1)
+  const [tab, setTab] = useState<TabType>('proofread')
+  const [scope, setScope] = useState<ScopeType>('all')
+  const [filter, setFilter] = useState<FilterType>('all')
+
+  const applicableEdits = aiBlogEdits.filter((e) => e.kind !== AiBlogEditKind.Structure)
+  const items = aiBlogEdits.map((edit, index) => ({ edit, index })).filter((item) => filter === 'all' || item.edit.kind === filter)
+
+  const handleProofread = async () => {
+    const html = scope === 'selection' ? selectionHtml(editor) : editor.getHTML()
+    if (html === '') return handleToast(t('textEditor.ai.selectionEmpty'), true)
+    setSelected(-1)
+    await handleAiBlogProofread(html)
+  }
+
+  const handleSelect = (edit: BlogAiEditOut, index: number) => {
+    setSelected(index)
+    const range = findTextRange(editor, edit.before)
+    if (!range) return
+    editor.chain().focus().setTextSelection(range).scrollIntoView().run()
+  }
+
+  const replaceText = (edit: BlogAiEditOut): boolean => {
+    const range = findTextRange(editor, edit.before)
+    if (!range) return false
+    editor.view.dispatch(editor.state.tr.insertText(edit.after, range.from, range.to))
+    return true
+  }
+
+  const handleApply = (edit: BlogAiEditOut, index: number) => {
+    if (!replaceText(edit)) handleToast(t('textEditor.ai.notFound'), true)
+    handleAiBlogEditRemove(index)
+  }
+
+  const handleApplyAll = () => {
+    const failedCount = applicableEdits.filter((e) => !replaceText(e)).length
+    if (failedCount > 0) handleToast(t('textEditor.ai.notFound'), true)
+    handleAiBlogEditClear()
+  }
+
+  return (
+    <div className={style.panel}>
+      <div className={style.tabs}>
+        <button type="button" className={cx(style.tab, tab === 'proofread' && style.tab_active)} onClick={() => setTab('proofread')}>
+          {t('textEditor.ai.tabProofread')}
+        </button>
+        <button type="button" className={cx(style.tab, tab === 'format' && style.tab_active)} onClick={() => setTab('format')}>
+          {t('textEditor.ai.tabFormat')}
+        </button>
+      </div>
+      {tab === 'format' && <Format editor={editor} />}
+      {tab === 'proofread' && (
+        <div className={style.body}>
+          <div className={style.row}>
+            <span className={style.label}>{t('textEditor.ai.scope')}</span>
+            <button type="button" className={cx(style.scope, scope === 'all' && style.scope_active)} onClick={() => setScope('all')}>
+              {t('textEditor.ai.scopeAll')}
+            </button>
+            <button type="button" className={cx(style.scope, scope === 'selection' && style.scope_active)} onClick={() => setScope('selection')}>
+              {t('textEditor.ai.scopeSelection')}
+            </button>
+            <span className={style.space} />
+            <button type="button" className={style.scope} disabled={isAsking} onClick={handleProofread}>
+              {t(isAsking ? 'message.ai.asking' : aiBlogEdits.length > 0 ? 'textEditor.ai.retry' : 'textEditor.ai.proofread')}
+            </button>
+          </div>
+          {aiBlogEdits.length > 0 && (
+            <div className={style.filters}>
+              <button type="button" className={cx(style.filter, filter === 'all' && style.filter_active)} onClick={() => setFilter('all')}>
+                {t('textEditor.ai.filterAll')} {aiBlogEdits.length}
+              </button>
+              {KINDS.filter((kind) => aiBlogEdits.some((e) => e.kind === kind)).map((kind) => (
+                <button
+                  key={kind}
+                  type="button"
+                  className={cx(style.kind, style[`kind_${kind.toLowerCase()}`], filter === kind && style.kind_active)}
+                  onClick={() => setFilter(kind)}
+                >
+                  {t(`textEditor.ai.kind.${kind}`)}
+                </button>
+              ))}
+            </div>
+          )}
+          {items.map(({ edit, index }) => (
+            <div key={`${edit.kind}-${edit.before}`} className={cx(style.card, selected === index && style.card_active)}>
+              <div className={style.card_head}>
+                <span className={cx(style.kind, style[`kind_${edit.kind.toLowerCase()}`])}>{t(`textEditor.ai.kind.${edit.kind}`)}</span>
+                <span className={style.reason}>{edit.reason}</span>
+              </div>
+              <button type="button" className={style.text} onClick={() => handleSelect(edit, index)}>
+                <span className={style.before}>{edit.before}</span>
+                {edit.after !== '' && <span className={style.after}>{edit.after}</span>}
+              </button>
+              <div className={style.actions}>
+                {edit.kind !== AiBlogEditKind.Structure && (
+                  <button type="button" className={style.solid} onClick={() => handleApply(edit, index)}>
+                    {t('textEditor.ai.apply')}
+                  </button>
+                )}
+                <button type="button" className={style.line} onClick={() => handleAiBlogEditRemove(index)}>
+                  {t('textEditor.ai.ignore')}
+                </button>
+              </div>
+            </div>
+          ))}
+          {applicableEdits.length > 0 && (
+            <div className={style.actions}>
+              <button type="button" className={style.solid} onClick={handleApplyAll}>
+                {t('textEditor.ai.applyAll')}
+              </button>
+              <button type="button" className={style.line} onClick={handleAiBlogEditClear}>
+                {t('textEditor.ai.ignoreAll')}
+              </button>
+            </div>
+          )}
+          <p className={style.note}>{aiBlogProvider ? t('textEditor.ai.noteDone', { provider: aiBlogProvider }) : t('textEditor.ai.note')}</p>
+        </div>
+      )}
+    </div>
+  )
+}

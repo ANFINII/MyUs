@@ -1,0 +1,138 @@
+@use 'styles/mixin/tiptap';
+
+.format {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+
+  .open {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 6px;
+    height: 28px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 12px;
+    color: rgb(255, 255, 255);
+    border: 1px solid rgb(115, 40, 205);
+    border-radius: 4px;
+    background: rgb(115, 40, 205);
+    cursor: pointer;
+  }
+
+  .note {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.6;
+    color: rgb(100, 100, 100);
+  }
+
+  .modal {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .columns {
+    display: flex;
+    gap: 16px;
+  }
+
+  .column {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: none;
+    width: 240px;
+  }
+
+  .kind {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .hint {
+    padding-left: 24px;
+    font-size: 11px;
+    color: rgb(100, 100, 100);
+  }
+
+  .caption {
+    font-size: 12px;
+    color: rgb(100, 100, 100);
+  }
+
+  .caption_after {
+    color: rgb(120, 85, 230);
+  }
+
+  .preview {
+    height: 320px;
+    padding: 12px;
+    border: 1px solid rgb(200, 200, 200);
+    border-radius: 6px;
+    overflow-y: auto;
+    @include tiptap.article;
+
+    p,
+    ul,
+    ol {
+      margin: 0 0 8px;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+  }
+
+  .preview.preview {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .preview_empty {
+    font-size: 12px;
+    color: rgb(100, 100, 100);
+  }
+
+  .preview_after {
+    border-color: rgb(210, 195, 250);
+    background: rgb(245, 240, 255);
+
+    [data-changed] {
+      background: rgb(235, 250, 240);
+    }
+  }
+
+  .list {
+    padding-left: 20px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 16px;
+    font-size: 12px;
+    color: rgb(100, 100, 100);
+  }
+}

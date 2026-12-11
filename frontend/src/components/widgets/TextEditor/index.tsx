@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Color } from '@tiptap/extension-color'
 import Highlight from '@tiptap/extension-highlight'
 import Image from '@tiptap/extension-image'
@@ -10,7 +10,9 @@ import Underline from '@tiptap/extension-underline'
 import { EditorContent, Extension, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import cx from 'utils/functions/cx'
+import { useUser } from 'components/hooks/useUser'
 import VStack from 'components/parts/Stack/Vertical'
+import AiPanel from './AiPanel'
 import Toolbar from './Toolbar'
 import style from './TextEditor.module.scss'
 
@@ -94,12 +96,15 @@ interface Props {
   error?: string
   className?: string
   required?: boolean
+  isAi?: boolean
   onChange?: (html: string) => void
 }
 
 export default function TextEditor(props: Props): React.JSX.Element {
-  const { label, value, error, className, required = false, onChange } = props
+  const { label, value, error, className, required = false, isAi = false, onChange } = props
 
+  const { user } = useUser()
+  const [isAiOpen, setIsAiOpen] = useState<boolean>(false)
   const onChangeRef = useRef(onChange)
   const suppressRef = useRef(false)
 
@@ -130,6 +135,7 @@ export default function TextEditor(props: Props): React.JSX.Element {
     suppressRef.current = false
   }, [editor, value])
 
+  const handleAi = () => setIsAiOpen(!isAiOpen)
   const handleLabel = () => editor?.commands.focus()
   const isError = !!error || (error === '' && required && !value)
 
@@ -142,9 +148,12 @@ export default function TextEditor(props: Props): React.JSX.Element {
         </label>
       )}
       {editor && (
-        <div className={cx(style.editor, isError && style.error)}>
-          <Toolbar editor={editor} />
-          <EditorContent editor={editor} />
+        <div className={style.row}>
+          <div className={cx(style.editor, isError && style.error)}>
+            <Toolbar editor={editor} isAi={isAi} isAiOpen={isAiOpen} isAiDisabled={!user.isAiConnected} onAi={handleAi} />
+            <EditorContent editor={editor} />
+          </div>
+          {isAi && isAiOpen && <AiPanel editor={editor} />}
         </div>
       )}
       {error && <p className={style.error_text}>{error}</p>}

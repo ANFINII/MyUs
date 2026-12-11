@@ -17,7 +17,7 @@ interface Props {
   onClose: () => void
   title: string
   actions?: Action[]
-  size?: 's' | 'm' | 'l'
+  size?: 's' | 'm' | 'l' | 'xl'
   className?: string
   children: React.ReactNode
 }

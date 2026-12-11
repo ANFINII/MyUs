@@ -1,0 +1,221 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: 392px;
+  border: 1px solid rgb(200, 200, 200);
+  border-radius: 6px;
+  background: rgb(250, 250, 250);
+
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid rgb(200, 200, 200);
+  }
+
+  .tab {
+    flex: 1;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 13px;
+    color: rgb(100, 100, 100);
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .tab_active {
+    font-weight: 700;
+    color: rgb(115, 40, 205);
+    border-bottom-color: rgb(115, 40, 205);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 640px;
+    padding: 12px;
+    overflow-y: auto;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .label {
+    font-size: 12px;
+    color: rgb(100, 100, 100);
+  }
+
+  .space {
+    flex: 1;
+  }
+
+  .scope {
+    height: 24px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 12px;
+    color: rgb(50, 50, 50);
+    border: 1px solid rgb(200, 200, 200);
+    border-radius: 4px;
+    background: rgb(255, 255, 255);
+    cursor: pointer;
+  }
+
+  .scope_active {
+    color: rgb(115, 40, 205);
+    border-color: rgb(210, 195, 250);
+    background: rgb(245, 240, 255);
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .filter {
+    padding: 2px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    color: rgb(100, 100, 100);
+    border: none;
+    border-radius: 12px;
+    background: rgb(240, 240, 240);
+    cursor: pointer;
+  }
+
+  .filter_active {
+    color: rgb(255, 255, 255);
+    background: rgb(115, 40, 205);
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid rgb(200, 200, 200);
+    border-radius: 6px;
+    background: rgb(255, 255, 255);
+  }
+
+  .card_active {
+    padding: 11px;
+    border: 2px solid rgb(115, 40, 205);
+  }
+
+  .card_head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .kind {
+    padding: 1px 8px;
+    font-family: inherit;
+    font-size: 11px;
+    line-height: 16px;
+    border: none;
+    border-radius: 8px;
+  }
+
+  button.kind {
+    cursor: pointer;
+  }
+
+  .kind_active {
+    outline: 2px solid rgb(115, 40, 205);
+  }
+
+  .kind_typo {
+    color: rgb(150, 80, 0);
+    background: rgb(255, 240, 215);
+  }
+
+  .kind_notation {
+    color: rgb(20, 90, 200);
+    background: rgb(230, 240, 255);
+  }
+
+  .kind_clarity {
+    color: rgb(115, 40, 205);
+    background: rgb(245, 240, 255);
+  }
+
+  .kind_structure {
+    color: rgb(0, 110, 100);
+    background: rgb(225, 250, 245);
+  }
+
+  .reason {
+    font-size: 12px;
+    color: rgb(100, 100, 100);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: left;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .before {
+    padding: 6px 8px;
+    text-decoration: line-through;
+    color: rgb(120, 20, 20);
+    border-radius: 4px;
+    background: rgb(255, 240, 240);
+  }
+
+  .after {
+    padding: 6px 8px;
+    color: rgb(10, 90, 50);
+    border-radius: 4px;
+    background: rgb(235, 250, 240);
+  }
+
+  .actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .solid,
+  .line {
+    height: 28px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .solid {
+    color: rgb(255, 255, 255);
+    border: 1px solid rgb(115, 40, 205);
+    background: rgb(115, 40, 205);
+  }
+
+  .line {
+    color: rgb(50, 50, 50);
+    border: 1px solid rgb(200, 200, 200);
+    background: rgb(255, 255, 255);
+  }
+
+  .note {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.6;
+    color: rgb(100, 100, 100);
+  }
+}

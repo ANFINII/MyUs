@@ -1,10 +1,8 @@
-import { apiClient } from 'lib/axios/internal'
+import { AI_TIMEOUT_MS, apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { MessageOut, MessageLinkOut, MessageCreateIn, MessageUpdateIn, MessageReactionOut, MessageReactionIn, MessagePollOut, MessagePollVoteIn, MessageAiIn, MessageAiOut } from 'api/schema/media/interaction/message'
 import { apiMessages, apiMessageLinks, apiMessageAi, apiMessage, apiMessageReaction, apiMessagePollVote, apiMessagePollClose } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
-
-const AI_TIMEOUT_MS = 90000
 
 export const postMessage = async (request: MessageCreateIn): Promise<ApiOut<MessageOut>> => {
   return await apiOut(apiClient('json').post(apiMessages, camelSnake({ ...request, poll: request.poll ? { ...request.poll, endsAt: request.poll.endsAt ?? null } : null })))
