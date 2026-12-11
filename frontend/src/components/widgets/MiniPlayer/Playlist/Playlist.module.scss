@@ -1,11 +1,13 @@
 .panel {
-  position: absolute;
-  bottom: calc(100% + 12px);
-  left: 0;
+  position: fixed;
+  right: 0;
+  bottom: 52px;
+  left: 72px;
   display: flex;
   flex-direction: column;
   width: 640px;
   height: 340px;
+  margin: 0 auto;
   color: rgb(255, 255, 255);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
@@ -182,13 +184,13 @@
 
 @media screen and (max-width: 880px) {
   .panel {
-    position: fixed;
     top: 48px;
     right: 0;
     bottom: 107px;
     left: 72px;
     width: auto;
     height: auto;
+    margin: 0;
     border-bottom: none;
     border-radius: 12px 12px 0 0;
 
