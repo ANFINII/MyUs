@@ -74,14 +74,6 @@
 .ai {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   padding: 10px 0;
-
-  .ai_provider {
-    width: 140px;
-  }
-
-  .ai_key {
-    width: 280px;
-  }
 }

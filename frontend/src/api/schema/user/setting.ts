@@ -59,6 +59,7 @@ export interface UserMypageOut {
 export interface UserCustomIn {
   barColor: BarColor
   playerColor: PlayerColor
+  aiProvider?: AiProvider
   isAdShown: boolean
   isHistorySaved: boolean
 }
@@ -68,14 +69,23 @@ export interface UserCustomAiIn {
   apiKey: string
 }
 
+export interface UserCustomAiDeleteIn {
+  provider: AiProvider
+}
+
+export interface UserCustomAiOut {
+  provider: AiProvider
+  keySuffix: string
+}
+
 export interface UserCustomOut {
   plan: string
   barColor: BarColor
   playerColor: PlayerColor
+  aiProvider?: AiProvider
   isAdShown: boolean
   isHistorySaved: boolean
-  aiProvider?: AiProvider
-  aiKeySuffix: string
+  ais: UserCustomAiOut[]
 }
 
 export interface UserNotificationIn {

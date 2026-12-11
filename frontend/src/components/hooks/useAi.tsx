@@ -6,7 +6,7 @@ import { queryKeys } from 'lib/query/keys'
 import { deleteAnalyticsAiHistory, postAnalyticsAi, postAnalyticsAiHistory, postAnalyticsCompareAi, postAnalyticsMediaAi } from 'api/internal/analytics'
 import { postBlogAiFix, postBlogAiFormat, postBlogAiProofread } from 'api/internal/media/ai'
 import { postMessageAi } from 'api/internal/media/interaction/message'
-import { deleteSettingCustomAi, putSettingCustomAi } from 'api/internal/user/setting'
+import { deleteSettingCustomAi, getSettingCustom, putSettingCustomAi } from 'api/internal/user/setting'
 import { AnalyticsAiHistoryIn, AnalyticsAiOut, AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
 import { BlogAiEditOut, BlogAiFixOut, BlogAiFormatOut } from 'api/schema/media'
 import { MessageAiOut } from 'api/schema/media/interaction/message'
@@ -15,8 +15,6 @@ import { AiBlogFormatKind, AiProvider, AnalyticsAiTarget, Fetch, FetchError } fr
 import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
-
-const AI_KEY_SUFFIX_LENGTH = 4
 
 export type AiAnalyticsTarget = { type: 'all'; params: AnalyticsIn } | { type: 'media'; params: AnalyticsIn; ulid: string } | { type: 'compare'; params: AnalyticsCompareIn }
 
@@ -32,25 +30,22 @@ export const aiHistoryParams = (target: AiAnalyticsTarget): AnalyticsAiHistoryIn
 }
 
 interface Props {
-  userCustom?: UserCustomOut
-  onChange?: (custom: Pick<UserCustomOut, 'aiProvider' | 'aiKeySuffix'>) => void
+  onChange?: (custom: Pick<UserCustomOut, 'aiProvider' | 'ais'>) => void
 }
 
 interface OutProps {
   isAiLoading: boolean
   isAsking: boolean
   isAiSaved: boolean
-  aiKey: string
-  aiProvider: AiProvider
+  aiKeys: Record<AiProvider, string>
   aiAnalytics?: AnalyticsAiOut
   aiBlogProvider?: AiProvider
   aiBlogEdits: BlogAiEditOut[]
   aiBlogFormat?: BlogAiFormatOut
   aiBlogFix?: BlogAiFixOut
-  handleAiKey: (e: ChangeEvent<HTMLInputElement>) => void
-  handleAiProvider: (e: ChangeEvent<HTMLSelectElement>) => void
-  handleAiConnect: () => Promise<void>
-  handleAiDisconnect: () => Promise<void>
+  handleAiKey: (provider: AiProvider, e: ChangeEvent<HTMLInputElement>) => void
+  handleAiConnect: (provider: AiProvider) => Promise<void>
+  handleAiDisconnect: (provider: AiProvider) => Promise<void>
   handleAiAsk: (chatUlid: string, question: string) => Promise<MessageAiOut | undefined>
   handleAiAnalytics: (target: AiAnalyticsTarget) => Promise<void>
   handleAiHistorySave: (target: AiAnalyticsTarget) => Promise<void>
@@ -76,7 +71,7 @@ const postAiAnalytics = async (target: AiAnalyticsTarget) => {
 }
 
 export function useAi(props: Props = {}): OutProps {
-  const { userCustom, onChange } = props
+  const { onChange } = props
 
   const queryClient = useQueryClient()
   const { t } = useTranslation()
@@ -85,39 +80,41 @@ export function useAi(props: Props = {}): OutProps {
   const { loading: isAiLoading, handleLoading: handleAiLoading } = useLoading()
   const { loading: isAsking, handleLoading: handleAsking } = useLoading()
   const [isAiSaved, setIsAiSaved] = useState<boolean>(false)
-  const [aiKey, setAiKey] = useState<string>('')
-  const [aiProvider, setAiProvider] = useState<AiProvider>(userCustom?.aiProvider ?? AiProvider.Gemini)
+  const [aiKeys, setAiKeys] = useState<Record<AiProvider, string>>({ [AiProvider.Gemini]: '', [AiProvider.OpenAI]: '', [AiProvider.Claude]: '' })
   const [aiAnalytics, setAiAnalytics] = useState<AnalyticsAiOut>()
   const [aiBlogProvider, setAiBlogProvider] = useState<AiProvider>()
   const [aiBlogEdits, setAiBlogEdits] = useState<BlogAiEditOut[]>([])
   const [aiBlogFormat, setAiBlogFormat] = useState<BlogAiFormatOut>()
   const [aiBlogFix, setAiBlogFix] = useState<BlogAiFixOut>()
 
-  const handleAiKey = (e: ChangeEvent<HTMLInputElement>) => setAiKey(e.target.value)
-  const handleAiProvider = (e: ChangeEvent<HTMLSelectElement>) => setAiProvider(e.target.value as AiProvider)
+  const handleAiKey = (provider: AiProvider, e: ChangeEvent<HTMLInputElement>) => setAiKeys((keys) => ({ ...keys, [provider]: e.target.value }))
   const handleAiBlogEditClear = () => setAiBlogEdits([])
   const handleAiBlogFormatClear = () => setAiBlogFormat(undefined)
   const handleAiBlogFixClear = () => setAiBlogFix(undefined)
   const handleAiBlogEditRemove = (index: number) => setAiBlogEdits((edits) => edits.filter((_, i) => i !== index))
 
-  const handleAiConnect = async () => {
+  const handleAiCustom = async () => {
+    const ret = await getSettingCustom()
+    if (ret.isOk()) onChange?.({ aiProvider: ret.value.aiProvider, ais: ret.value.ais })
+    await Promise.all([updateUser(), queryClient.invalidateQueries({ queryKey: queryKeys.settingCustom })])
+  }
+
+  const handleAiConnect = async (provider: AiProvider) => {
     handleAiLoading(true)
-    const ret = await putSettingCustomAi({ provider: aiProvider, apiKey: aiKey })
+    const ret = await putSettingCustomAi({ provider, apiKey: aiKeys[provider] })
     handleAiLoading(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Put), true)
-    onChange?.({ aiProvider, aiKeySuffix: aiKey.trim().slice(-AI_KEY_SUFFIX_LENGTH) })
-    setAiKey('')
-    await Promise.all([updateUser(), queryClient.invalidateQueries({ queryKey: queryKeys.settingCustom })])
+    setAiKeys((keys) => ({ ...keys, [provider]: '' }))
+    await handleAiCustom()
     handleToast(t('setting.custom.aiConnectDone'), false)
   }
 
-  const handleAiDisconnect = async () => {
+  const handleAiDisconnect = async (provider: AiProvider) => {
     handleAiLoading(true)
-    const ret = await deleteSettingCustomAi()
+    const ret = await deleteSettingCustomAi({ provider })
     handleAiLoading(false)
     if (ret.isErr()) return handleToast(FetchError.Delete, true)
-    onChange?.({ aiProvider: undefined, aiKeySuffix: '' })
-    await Promise.all([updateUser(), queryClient.invalidateQueries({ queryKey: queryKeys.settingCustom })])
+    await handleAiCustom()
     handleToast(t('setting.custom.aiDisconnectDone'), false)
   }
 
@@ -188,15 +185,13 @@ export function useAi(props: Props = {}): OutProps {
     isAiLoading,
     isAsking,
     isAiSaved,
-    aiKey,
-    aiProvider,
+    aiKeys,
     aiAnalytics,
     aiBlogProvider,
     aiBlogEdits,
     aiBlogFormat,
     aiBlogFix,
     handleAiKey,
-    handleAiProvider,
     handleAiConnect,
     handleAiDisconnect,
     handleAiAsk,

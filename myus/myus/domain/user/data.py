@@ -56,9 +56,10 @@ class UserMypageData:
 class UserCustomData:
     bar_color: BarColor
     player_color: PlayerColor
+    ai_provider: AiProvider | None
     is_ad_shown: bool
     is_history_saved: bool
-    ai: UserCustomAiData | None
+    ais: list[UserCustomAiData]
 
 
 @dataclass(frozen=True, slots=True)

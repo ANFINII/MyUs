@@ -109,15 +109,29 @@ class UserCustom(models.Model):
     user             = models.OneToOneField(User, on_delete=models.CASCADE, related_name="custom")
     bar_color        = models.CharField(max_length=20, choices=BAR_COLOR_CHOICES)
     player_color     = models.CharField(max_length=20, choices=PLAYER_COLOR_CHOICES)
+    ai_provider      = models.CharField(max_length=20, choices=AI_PROVIDER_CHOICES, blank=True, default="")
     is_ad_shown      = models.BooleanField()
     is_history_saved = models.BooleanField(default=True)
-    ai_provider      = models.CharField(max_length=20, choices=AI_PROVIDER_CHOICES, blank=True, default="")
-    ai_encrypted_key = models.TextField(blank=True, default="")
-    ai_key_suffix    = models.CharField(max_length=4, blank=True, default="")
 
     class Meta:
         db_table = "user_custom"
         verbose_name_plural = "01 UserCustom"
+
+
+class UserAi(models.Model):
+    """UserAi"""
+    id            = models.BigAutoField(primary_key=True)
+    user          = models.ForeignKey(User, on_delete=models.CASCADE, related_name="ais")
+    provider      = models.CharField(max_length=20, choices=AI_PROVIDER_CHOICES)
+    encrypted_key = models.TextField()
+    key_suffix    = models.CharField(max_length=4)
+
+    class Meta:
+        db_table = "user_ai"
+        verbose_name_plural = "01 UserAi"
+        constraints = [
+            models.UniqueConstraint(fields=["user", "provider"], name="uq_user_ai_user_id_provider"),
+        ]
 
 
 class UserNotification(models.Model):

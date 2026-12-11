@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.i18n import Country
 from myus.utils.enum.user import GenderType, BarColor, PlayerColor
 
@@ -32,6 +33,7 @@ class UserMypageDTO:
 class UserCustomDTO:
     bar_color: BarColor
     player_color: PlayerColor
+    ai_provider: AiProvider | None
     is_ad_shown: bool
     is_history_saved: bool
 

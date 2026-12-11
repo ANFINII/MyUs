@@ -54,7 +54,9 @@ export default function SettingCustom(props: Props): React.JSX.Element {
           <ColorSelect options={playerColorOptions} value={userCustom.playerColor} disable className={style.color_select} />
         </TableRow>
         <TableRow isIndent label={t('setting.custom.ai')}>
-          {userCustom.aiProvider ? t('setting.custom.aiConnected', { provider: userCustom.aiProvider, suffix: userCustom.aiKeySuffix }) : t('setting.custom.aiNotConnected')}
+          {userCustom.ais.length > 0
+            ? userCustom.ais.map((ai) => `${ai.provider}・${t('setting.custom.aiSuffix', { suffix: ai.keySuffix })}`).join(' / ')
+            : t('setting.custom.aiNotConnected')}
         </TableRow>
       </Table>
     </Main>

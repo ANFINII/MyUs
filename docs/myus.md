@@ -52,7 +52,7 @@
 - オーディオのプレーヤーの色 `player_color`
 - 全体広告を出すか `is_ad_shown`。出さないにできるのは `Plan.is_hide_global_ad` が真のプランだけ
 - 視聴履歴を記録するか `is_history_saved`。初めは記録する。止めると `WatchHistory` と、アナリティクスの新しい視聴者とリピーターに貯めない
-- AI 連携 `ai_provider`。ユーザーが自分の API キーを入れ、Gemini・OpenAI・Claude から選ぶ。キーは暗号にして `ai_encrypted_key` に持ち、画面には末尾の4文字 `ai_key_suffix` だけを出す。設定は `PUT`・`DELETE /setting/custom/ai`
+- AI 連携。ユーザーが自分の API キーを入れ、Gemini・OpenAI・Claude の3社とも同時に連携できる。キーは会社ごとに `UserAi` の1行に、暗号にして `encrypted_key` に持ち、画面には末尾の4文字 `key_suffix` だけを出す。`UserCustom.ai_provider` が既定の AI で、連携した会社のどれかを指す。最初に連携した会社が既定になり、既定の会社の連携を解除すると、残った会社の最初のものが既定になる。連携は `PUT /setting/custom/ai`、やめるのは `DELETE /setting/custom/ai?provider=`、既定は `PUT /setting/custom` の `ai_provider`
 
 #### UserNotification
 - メディアタイプ別通知設定

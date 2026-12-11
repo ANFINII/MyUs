@@ -87,6 +87,7 @@
     "noteDeleteFailed": "追記を削除できませんでした",
     "aiPlanRequired": "AI 連携は有料プランで使えます",
     "aiKeyInvalid": "API キーが正しくありません",
+    "aiProviderInvalid": "既定の AI は、連携した会社から選んでください",
     "aiNotConnected": "カスタム設定で AI 連携をしてください",
     "aiFailed": "AI から返答をもらえませんでした。API キーと、AI の会社の利用状況を確かめてください",
     "aiRejected": "文章の直し以外には答えられません",
@@ -900,12 +901,14 @@
       "ai": "AI 連携",
       "aiProvider": "AI の会社",
       "aiKey": "API キー",
-      "aiConnected": "{{provider}}・末尾 {{suffix}}",
+      "aiConnected": "連携済み・末尾 {{suffix}}",
+      "aiSuffix": "末尾 {{suffix}}",
+      "aiDefault": "既定",
       "aiNotConnected": "連携していません",
       "aiConnect": "連携する",
-      "aiDisconnect": "連携をやめる",
+      "aiDisconnect": "連携解除",
       "aiConnectDone": "AI 連携しました",
-      "aiDisconnectDone": "AI 連携をやめました"
+      "aiDisconnectDone": "AI 連携を解除しました"
     },
     "notification": {
       "title": "通知設定",
@@ -1494,7 +1497,7 @@
         "p2": "AI に聞くと、質問と、そのチャットのタイトル・説明と、直近50件のメッセージとその投稿者名を、登録した AI の会社に送ります。アナリティクスで AI に解析させると、その期間の数字と、閲覧の多い作品・投稿した作品のタイトルを、登録した AI の会社に送ります。ブログのエディタで AI を使うと、添削と整えるでは編集中の本文の全体を、書き直しでは選んだ文章を、指示と合わせて、登録した AI の会社に送ります。有料部分のエディタでも同じです。",
         "p3": "AI の会社への支払と、その会社の規約を守ることは、API キーを登録した人の責任とします。",
         "p4": "AI の返答の正しさを、運営者は保証しません。投稿する前に、内容を確かめるものとします。",
-        "p5": "API キーは暗号化して保存し、AI 連携をやめると削除します。"
+        "p5": "API キーは暗号化して保存し、AI 連携を解除すると削除します。"
       },
       "article12": {
         "title": "第12条 退会",

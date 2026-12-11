@@ -55,7 +55,10 @@ export default function Payment(props: Props): React.JSX.Element {
   const notice = isPastDue ? t('setting.payment.pastDue') : cancelNotice
   const sellerPending = seller.isRegistered ? t('setting.payment.seller.pending') : t('setting.payment.seller.description')
   const sellerNotice = seller.isEnabled ? t('setting.payment.seller.enabled') : sellerPending
-  const yearOptions = Array.from({ length: nowDate.year - SALES_START_YEAR + 1 }, (_, i) => String(nowDate.year - i)).map((y) => ({ label: t('setting.payment.sales.year', { year: y }), value: y }))
+  const yearOptions = Array.from({ length: nowDate.year - SALES_START_YEAR + 1 }, (_, i) => String(nowDate.year - i)).map((y) => ({
+    label: t('setting.payment.sales.year', { year: y }),
+    value: y,
+  }))
 
   const handleChange = () => router.push('/setting/payment/change')
 
@@ -139,12 +142,7 @@ export default function Payment(props: Props): React.JSX.Element {
 
         <div className={style.plans}>
           {purchasable.map((plan) => (
-            <PlanCard
-              key={plan.name}
-              plan={plan}
-              price={priceMap.get(plan.name)}
-              active={currentPlan === plan.name}
-            />
+            <PlanCard key={plan.name} plan={plan} price={priceMap.get(plan.name)} active={currentPlan === plan.name} />
           ))}
         </div>
 

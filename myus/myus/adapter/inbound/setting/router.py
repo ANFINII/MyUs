@@ -1,5 +1,5 @@
 from typing import assert_never
-from ninja import File, Form, Router, UploadedFile
+from ninja import File, Form, Query, Router, UploadedFile
 from django.http import HttpRequest
 from myus.usecase.setting.core import update_profile, update_mypage, update_custom, save_custom_ai, delete_custom_ai, update_notification
 from myus.usecase.setting.dto import UserProfileDTO, UserMypageDTO, UserCustomDTO, UserNotificationDTO
@@ -9,7 +9,7 @@ from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, 
 from myus.utils.enum.error import ErrorType
 from myus.utils.functions.common import create_url
 from myus.utils.functions.validation import has_birthday, has_email, has_number, has_phone, has_postal_code, has_username
-from .schema import UserProfileIn, UserProfileOut, UserMypageIn, UserMypageOut, UserCustomIn, UserCustomAiIn, UserCustomOut, UserNotificationIn, UserNotificationOut
+from .schema import UserProfileIn, UserProfileOut, UserMypageIn, UserMypageOut, UserCustomIn, UserCustomAiDeleteIn, UserCustomAiIn, UserCustomAiOut, UserCustomOut, UserNotificationIn, UserNotificationOut
 from ..auth.router import auth_check
 from ..common.schema import ErrorOut, SuccessOut
 
@@ -203,10 +203,10 @@ class SettingCustomAPI:
             plan=user_data.user_plan.plan,
             bar_color=custom.bar_color,
             player_color=custom.player_color,
+            ai_provider=custom.ai_provider,
             is_ad_shown=custom.is_ad_shown,
             is_history_saved=custom.is_history_saved,
-            ai_provider=custom.ai.provider if custom.ai else None,
-            ai_key_suffix=custom.ai.key_suffix if custom.ai else "",
+            ais=[UserCustomAiOut(provider=a.provider, key_suffix=a.key_suffix) for a in custom.ais],
         )
 
         return 200, data
@@ -270,8 +270,8 @@ class SettingCustomAPI:
 
     @staticmethod
     @router.delete("/ai", response={200: SuccessOut, 400: ErrorOut, 500: ErrorOut})
-    def delete_ai(request: HttpRequest):
-        log.info("request")
+    def delete_ai(request: HttpRequest, input: Query[UserCustomAiDeleteIn]):
+        log.info("request", provider=input.provider)
 
         user_id_ret = auth_check(request)
         if user_id_ret.is_err:
@@ -281,7 +281,7 @@ class SettingCustomAPI:
         if user_id is None:
             return 400, ErrorOut(type=ErrorType.UNAUTHENTICATED, message="Unauthorized")
 
-        delete_ret = delete_custom_ai(user_id)
+        delete_ret = delete_custom_ai(user_id, input.provider)
         if delete_ret.is_err:
             message = delete_ret.err_value.message
             match delete_ret.err_value:

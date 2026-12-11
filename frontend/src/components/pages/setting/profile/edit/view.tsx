@@ -97,7 +97,9 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
   return (
     <Main title={t('setting.profile.title')} type="table" size="l" button={button}>
       {message && (
-        <Alert type="error" isPlain className="mb_8">{message}</Alert>
+        <Alert type="error" isPlain className="mb_8">
+          {message}
+        </Alert>
       )}
 
       <Table>
