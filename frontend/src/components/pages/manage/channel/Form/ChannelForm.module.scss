@@ -1,14 +1,5 @@
 @use 'components/parts/Input/mixin' as input;
 
-.member {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 4px 4px 12px;
-  @include input.control;
-}
-
 .field {
   @include input.box;
 }

@@ -6,6 +6,7 @@ import Avatar from 'components/parts/Avatar'
 import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
 import InputFile from 'components/parts/Input/File'
+import InputMembership from 'components/parts/Input/Membership'
 import Textarea from 'components/parts/Input/Textarea'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
@@ -52,13 +53,9 @@ export default function ChannelForm(props: Props): React.JSX.Element {
         <Input label={t('setting.channelCreate.name')} name="name" value={values.name} maxLength={50} required error={error} onChange={handleInput} />
         <Textarea label={t('setting.channelCreate.description')} name="description" className={formStyle.content} defaultValue={values.description} onChange={handleText} />
         {membership && (
-          <div className={style.field}>
-            <label className={style.label}>{t('setting.mypage.membership')}</label>
-            <div className={style.member}>
-              <span>{membership.price}</span>
-              <Button color="gold" size="s" name={membership.action} onClick={membership.onClick} />
-            </div>
-          </div>
+          <InputMembership label={t('setting.mypage.membership')} price={membership.price}>
+            <Button color="gold" size="s" name={membership.action} onClick={membership.onClick} />
+          </InputMembership>
         )}
       </VStack>
     </form>
