@@ -1,40 +1,50 @@
-$check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.4l2.4 2.4 4.6-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-$dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6h6' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
-
 .checkbox {
   display: flex;
   align-items: center;
   gap: 4px;
 
-  .input {
+  .box {
+    position: relative;
+    display: flex;
     flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+
+    &:has(.input:disabled) {
+      opacity: 0.4;
+    }
+  }
+
+  .input {
     width: 16px;
     height: 16px;
     margin: 0;
     appearance: none;
     border: 1px solid rgb(160, 160, 160);
     border-radius: 4px;
-    background: rgb(255, 255, 255) center / 12px no-repeat;
+    background: rgb(255, 255, 255);
     transition: background-color 0.1s, border-color 0.1s;
     cursor: pointer;
-
-    &:disabled {
-      opacity: 0.4;
-    }
 
     &:checked,
     &:indeterminate {
       border-color: rgb(40, 130, 250);
       background-color: rgb(40, 130, 250);
     }
+  }
 
-    &:checked {
-      background-image: $check;
-    }
+  .check,
+  .dash {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    display: none;
+    pointer-events: none;
+  }
 
-    &:indeterminate {
-      background-image: $dash;
-    }
+  .input:checked:not(:indeterminate) ~ .check,
+  .input:indeterminate ~ .dash {
+    display: block;
   }
 
   .label {

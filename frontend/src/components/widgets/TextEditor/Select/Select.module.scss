@@ -1,0 +1,32 @@
+.box {
+  position: relative;
+  display: inline-flex;
+
+  .select {
+    height: 30px;
+    padding: 0 25px 0 10px;
+    font-size: 13px;
+    color: rgb(50, 55, 75);
+    border: 1px solid rgb(230, 235, 245);
+    border-radius: 6px;
+    outline: none;
+    background: rgb(255, 255, 255);
+    appearance: none;
+    transition: border-color 0.1s, background-color 0.1s;
+    cursor: pointer;
+
+    &:focus-visible {
+      border-color: rgb(40, 130, 250);
+      box-shadow: 0 0 0 3px rgba(0, 100, 205, 0.15);
+    }
+  }
+
+  .caret {
+    position: absolute;
+    top: 50%;
+    right: 9px;
+    color: rgb(120, 125, 145);
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+}

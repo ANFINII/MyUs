@@ -408,33 +408,45 @@
         align-items: center;
         gap: 4px;
       }
-      .sg-check .checkbox .input {
+      .sg-check .checkbox .box {
+        position: relative;
+        display: flex;
         flex-shrink: 0;
+        width: 16px;
+        height: 16px;
+      }
+      .sg-check .checkbox .box:has(.input:disabled) {
+        opacity: 0.4;
+      }
+      .sg-check .checkbox .input {
         width: 16px;
         height: 16px;
         margin: 0;
         appearance: none;
         border: 1px solid rgb(160, 160, 160);
         border-radius: 4px;
-        background: rgb(255, 255, 255) center / 12px no-repeat;
+        background: rgb(255, 255, 255);
         transition:
           background-color 0.1s,
           border-color 0.1s;
         cursor: pointer;
-      }
-      .sg-check .checkbox .input:disabled {
-        opacity: 0.4;
       }
       .sg-check .checkbox .input:checked,
       .sg-check .checkbox .input:indeterminate {
         border-color: rgb(40, 130, 250);
         background-color: rgb(40, 130, 250);
       }
-      .sg-check .checkbox .input:checked {
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.4l2.4 2.4 4.6-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      .sg-check .checkbox .check,
+      .sg-check .checkbox .dash {
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        display: none;
+        pointer-events: none;
       }
-      .sg-check .checkbox .input:indeterminate {
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6h6' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+      .sg-check .checkbox .input:checked:not(:indeterminate) ~ .check,
+      .sg-check .checkbox .input:indeterminate ~ .dash {
+        display: block;
       }
       .sg-check .checkbox .label {
         font-size: 14px;
@@ -3798,7 +3810,7 @@
           <code>CheckBox</code>
           <div class="sg-check">
             <div class="checkbox">
-              <input class="input" type="checkbox" id="cb1" checked /><label
+              <span class="box"><input class="input" type="checkbox" id="cb1" checked /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span><label
                 class="label"
                 for="cb1"
                 >公開する</label
@@ -3807,7 +3819,7 @@
           </div>
           <div class="sg-check">
             <div class="checkbox">
-              <input class="input" type="checkbox" id="cb2" /><label
+              <span class="box"><input class="input" type="checkbox" id="cb2" /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span><label
                 class="label"
                 for="cb2"
                 >限定にする</label
@@ -3870,7 +3882,7 @@
             <table class="table">
               <thead class="thead">
                 <tr>
-                  <th class="th check_cell"><div class="sg-check"><div class="checkbox"><input class="input" type="checkbox" /></div></div></th>
+                  <th class="th check_cell"><div class="sg-check"><div class="checkbox"><span class="box"><input class="input" type="checkbox" /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span></div></div></th>
                   <th class="th">タイトル</th>
                   <th class="th">変換状態</th>
                   <th class="th th_right">閲覧数</th>
@@ -3878,7 +3890,7 @@
               </thead>
               <tbody>
                 <tr class="tr">
-                  <td class="td check_cell"><div class="sg-check"><div class="checkbox"><input class="input" type="checkbox" /></div></div></td>
+                  <td class="td check_cell"><div class="sg-check"><div class="checkbox"><span class="box"><input class="input" type="checkbox" /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span></div></div></td>
                   <td class="td">春の京都を歩く 4K 散歩</td>
                   <td class="td">
                     <span class="sg-badge"
@@ -3888,7 +3900,7 @@
                   <td class="td" style="text-align: right">18,420</td>
                 </tr>
                 <tr class="tr selected">
-                  <td class="td check_cell"><div class="sg-check"><div class="checkbox"><input class="input" type="checkbox" checked /></div></div></td>
+                  <td class="td check_cell"><div class="sg-check"><div class="checkbox"><span class="box"><input class="input" type="checkbox" checked /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span></div></div></td>
                   <td class="td">作業用 BGM　夜のジャズ</td>
                   <td class="td">
                     <span class="sg-badge"
@@ -3898,7 +3910,7 @@
                   <td class="td" style="text-align: right">12,980</td>
                 </tr>
                 <tr class="tr">
-                  <td class="td check_cell"><div class="sg-check"><div class="checkbox"><input class="input" type="checkbox" /></div></div></td>
+                  <td class="td check_cell"><div class="sg-check"><div class="checkbox"><span class="box"><input class="input" type="checkbox" /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span></div></div></td>
                   <td class="td">一人開発のふり返り</td>
                   <td class="td">
                     <span class="sg-badge"

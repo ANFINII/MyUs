@@ -1,5 +1,4 @@
 @use 'styles/mixin/tiptap';
-@use './mixin' as editor;
 
 .label {
   display: block;
@@ -127,10 +126,6 @@
 
   .button_active {
     color: rgb(20, 100, 180);
-  }
-
-  .select {
-    @include editor.select;
   }
 }
 
