@@ -11,7 +11,7 @@
       width: 100%;
       min-width: 0;
       height: 36px;
-      padding: 6px 20px 6px 12px;
+      padding: 6px 24px 6px 12px;
       text-overflow: ellipsis;
       appearance: none;
       cursor: pointer;
@@ -21,7 +21,7 @@
     .caret {
       position: absolute;
       top: calc(50% + 1px);
-      right: 8.5px;
+      right: 9px;
       color: rgb(120, 120, 120);
       transform: translateY(-50%);
       pointer-events: none;
@@ -32,7 +32,7 @@
     .select_box {
       .select {
         height: 28px;
-        padding: 4px 20px 4px 8px;
+        padding: 4px 24px 4px 8px;
         font-size: 12px;
       }
     }
