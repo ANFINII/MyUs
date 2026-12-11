@@ -89,6 +89,7 @@
     "aiKeyInvalid": "API キーが正しくありません",
     "aiNotConnected": "カスタム設定で AI 連携をしてください",
     "aiFailed": "AI から返答をもらえませんでした。API キーと、AI の会社の利用状況を確かめてください",
+    "aiRejected": "文章の直し以外には答えられません",
     "aiHistoryNotFound": "保存した解析が見つかりません",
     "searchTagLimit": "検索タグは20個までです",
     "relationLimit": "親作品は10個までです",

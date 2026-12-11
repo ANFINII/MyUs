@@ -1,3 +1,6 @@
+import json
+import re
+from typing import Any
 from myus.domain.payment.plan import get_plan
 from myus.domain.user.data import UserCustomAiData
 from myus.utils.common.logger import log
@@ -82,3 +85,17 @@ def convert_compare_prompt(works: list[AnalyticsCompareWorkDTO], metric: Analyti
 
     return "\n".join(lines)
 
+
+
+def convert_ai_json(text: str) -> dict[str, Any] | None:
+    body = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+    try:
+        obj = json.loads(body)
+    except json.JSONDecodeError:
+        log.warning("json decode failed")
+        return None
+
+    if not isinstance(obj, dict):
+        return None
+
+    return obj

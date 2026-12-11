@@ -1,10 +1,15 @@
 from datetime import datetime
-from pydantic import BaseModel
+from typing import Annotated
+from pydantic import BaseModel, Field
+from myus.utils.enum.ai import AiBlogEditKind, AiBlogFormatKind, AiProvider
 from myus.utils.enum.payment import SaleStatus
 from ..schema import MediaOut, MediaDetailOut, MediaSeriesOut
 from ...interaction.comment.schema import CommentOut
 from ....common.schema import Title
 from ....payment.schema import ProductOut
+
+
+BLOG_AI_HTML_MAX = 100000
 
 
 class BlogCreateIn(BaseModel):
@@ -62,3 +67,44 @@ class BlogDetailsOut(BaseModel):
     detail: BlogDetailOut
     list: list[BlogOut]
     series: MediaSeriesOut[BlogOut]
+
+
+class BlogAiProofreadIn(BaseModel):
+    html: Annotated[str, Field(min_length=1, max_length=BLOG_AI_HTML_MAX)]
+
+
+class BlogAiEditOut(BaseModel):
+    kind: AiBlogEditKind
+    before: str
+    after: str
+    reason: str
+
+
+class BlogAiProofreadOut(BaseModel):
+    provider: AiProvider
+    model: str
+    edits: list[BlogAiEditOut]
+
+
+class BlogAiFormatIn(BaseModel):
+    html: Annotated[str, Field(min_length=1, max_length=BLOG_AI_HTML_MAX)]
+    kinds: Annotated[list[AiBlogFormatKind], Field(min_length=1)]
+    is_text_keep: bool
+
+
+class BlogAiFormatOut(BaseModel):
+    provider: AiProvider
+    model: str
+    html: str
+    changes: list[str]
+
+
+class BlogAiFixIn(BaseModel):
+    html: Annotated[str, Field(min_length=1, max_length=BLOG_AI_HTML_MAX)]
+    instruction: Annotated[str, Field(min_length=1, max_length=500)]
+
+
+class BlogAiFixOut(BaseModel):
+    provider: AiProvider
+    model: str
+    html: str
