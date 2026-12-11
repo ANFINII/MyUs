@@ -1119,6 +1119,7 @@
     "create": "Create and add"
   },
   "player": {
+    "playlist": "Playlist",
     "shuffle": "Shuffle",
     "speed": "Speed",
     "repeat": {

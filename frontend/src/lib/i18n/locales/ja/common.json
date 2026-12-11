@@ -1106,6 +1106,7 @@
     "create": "作成して追加"
   },
   "player": {
+    "playlist": "プレイリスト",
     "shuffle": "シャッフル",
     "speed": "速度",
     "repeat": {

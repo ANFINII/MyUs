@@ -4,6 +4,7 @@ import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
 import ButtonClose from 'components/parts/Button/Close'
 import ExImage from 'components/parts/ExImage'
 import IconChevron from 'components/parts/Icon/Chevron'
+import IconPlaylist from 'components/parts/Icon/Playlist'
 import IconShuffle from 'components/parts/Icon/Shuffle'
 import AudioPlayer from 'components/widgets/AudioPlayer'
 import MiniPlayerTitle from './Title'
@@ -22,6 +23,9 @@ export default function MiniPlayer(): React.JSX.Element {
         <MiniPlayerTitle key={current.ulid} href={`/media/audio/${current.ulid}`} title={current.title} />
         <span className={style.channel}>{current.channel.name}</span>
       </div>
+      <button type="button" title={t('player.playlist')} className={cx(style.button, style.playlist)}>
+        <IconPlaylist size="16" />
+      </button>
       <button type="button" title={t('player.shuffle')} className={cx(style.button, style.shuffle, isShuffle && style.active)} onClick={toggleShuffle}>
         <IconShuffle size="16" />
       </button>
