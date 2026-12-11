@@ -44,6 +44,7 @@ export default function ChannelEdit(props: Props): React.JSX.Element {
   const member = {
     price: price ? t('setting.mypage.membershipPrice', { price: formatPrice(price.amount, price.currency, i18n.language) }) : t('setting.mypage.membershipNone'),
     action: price ? t('action.edit') : t('setting.mypage.membershipCreate'),
+    isActive: isMembershipModal,
     onClick: handleMembershipModal,
   }
 

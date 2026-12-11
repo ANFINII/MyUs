@@ -1,25 +1,9 @@
-.member {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 4px 4px 12px;
-  font-size: 14px;
-  border: 1px solid rgb(200, 200, 200);
-  border-radius: 4px;
-}
+@use 'components/parts/Input/mixin' as input;
 
 .field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  @include input.box;
 }
 
 .file {
   flex: 1;
-}
-
-.label {
-  font-size: 14px;
-  color: rgb(50, 50, 50);
 }
