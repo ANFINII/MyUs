@@ -1000,7 +1000,7 @@
         "analytics": "Analytics",
         "playlist": "Create playlists",
         "series": "Create series",
-        "aiChat": "AI in chat",
+        "aiChat": "AI in chat and blog",
         "basic": "Basic features",
         "mediaPost": "Post all media",
         "withAds": "Includes ads",
@@ -1014,7 +1014,7 @@
           "videoUpload": "The maximum file size you can upload for one video.",
           "series": "Group posts of the same type in a channel into a series, so viewers can watch them in your order.",
           "playlist": "Collect your favorite audio into playlists and play them in a row. The Free plan allows up to 3 playlists, and Basic and above have no limit.",
-          "aiChat": "Add your own AI API key to draft chat messages from AI answers.",
+          "aiChat": "Add your own AI API key to draft chat messages from AI answers. In the blog editor, you can proofread the text, tidy the format, and rewrite selected text.",
           "individualAds": "Create ads shown on your own posts. The number you can show depends on your plan.",
           "hideGlobalAds": "Site-wide ads and the ads played before videos are no longer shown.",
           "videoAdsOff": "On the Standard plan or higher, you can turn off the ads that play on each of your videos. On the Basic plan and below, this setting is not available, and ads play before the video and every 10 minutes.",
@@ -1507,8 +1507,8 @@
       },
       "article11": {
         "title": "Article 11. AI Integration",
-        "p1": "If you register your own AI API key in custom settings, you can write chat messages based on answers from the AI. Availability depends on your plan.",
-        "p2": "When you ask the AI, your question, the chat's title and description, and the latest 50 messages with their posters' names are sent to the AI provider you registered. When you have the AI analyze your analytics, the numbers for that period and the titles of your most viewed and newly posted works are sent to the AI provider you registered.",
+        "p1": "If you register your own AI API key in custom settings, you can write chat messages based on answers from the AI. In the blog editor, you can proofread the text, tidy the format, and rewrite selected text. Availability depends on your plan.",
+        "p2": "When you ask the AI, your question, the chat's title and description, and the latest 50 messages with their posters' names are sent to the AI provider you registered. When you have the AI analyze your analytics, the numbers for that period and the titles of your most viewed and newly posted works are sent to the AI provider you registered. When you use the AI in the blog editor, the whole text you are editing is sent for proofreading and formatting, and the selected text is sent for rewriting, together with your instruction, to the AI provider you registered. The same applies to the paid-text editor.",
         "p3": "Paying the AI provider and following its terms are the responsibility of the person who registered the API key.",
         "p4": "The operator does not guarantee that AI answers are correct. Check the content before posting.",
         "p5": "API keys are stored encrypted and are deleted when you stop the AI integration."
@@ -1546,7 +1546,7 @@
         "p2": "To process payments for paid plans and paid content, and to send earnings to posters",
         "p3": "To send notices and emails",
         "p4": "To prevent misuse and improve the Service",
-        "p5": "To provide the feature for asking AI in chat",
+        "p5": "To provide the AI features in chat and the blog editor",
         "p6": "IP addresses are used to count views, set the price of site-wide ads, and limit login attempts",
         "p7": "Country and prefecture are used to choose where site-wide ads are shown and for regional statistics"
       },
@@ -1563,7 +1563,7 @@
         "p4": "zipcloud: looking up addresses from postal codes",
         "p5": "Google Fonts: displaying text",
         "p6": "Sentry: when an error occurs, the error details and the page and browser where it occurred are sent",
-        "p7": "Google, OpenAI, Anthropic: when a user with AI integration asks the AI, the question and chat content are sent to the provider that user chose",
+        "p7": "Google, OpenAI, Anthropic: when a user with AI integration uses the AI, the question, the chat content, and the blog text are sent to the provider that user chose",
         "p8": "The companies other than zipcloud are based in the United States, and personal information may be handled outside Japan.",
         "p9": "Cookies are used to keep you logged in."
       },
