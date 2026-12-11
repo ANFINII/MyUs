@@ -16,7 +16,7 @@ import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
 import ColorSelect from 'components/parts/Input/ColorSelect'
-import SelectBox from 'components/parts/Input/SelectBox'
+import Select from 'components/parts/Input/Select'
 import Toggle from 'components/parts/Input/Toggle'
 import HStack from 'components/parts/Stack/Horizontal'
 import Table from 'components/parts/Table'
@@ -103,7 +103,7 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
               {values.aiProvider && <Button color="white" size="s" name={t('setting.custom.aiDisconnect')} loading={isAiLoading} onClick={handleAiDisconnect} />}
             </HStack>
             <HStack gap="4">
-              <SelectBox value={aiProvider} options={aiProviderOptions} disabled={isAiDisabled} className={style.ai_provider} onChange={handleAiProvider} />
+              <Select value={aiProvider} options={aiProviderOptions} disabled={isAiDisabled} className={style.ai_provider} onChange={handleAiProvider} />
               <Input type="password" value={aiKey} placeholder={t('setting.custom.aiKey')} disabled={isAiDisabled} className={style.ai_key} onChange={handleAiKey} />
               <Button color="blue" size="s" name={t('setting.custom.aiConnect')} loading={isAiLoading} disabled={isAiDisabled || aiKey.trim() === ''} onClick={handleAiConnect} />
             </HStack>

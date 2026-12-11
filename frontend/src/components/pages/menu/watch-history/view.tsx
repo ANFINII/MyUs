@@ -14,7 +14,7 @@ import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import { Column } from 'components/parts/DataTable'
 import ExImage from 'components/parts/ExImage'
-import SelectBox from 'components/parts/Input/SelectBox'
+import Select from 'components/parts/Input/Select'
 import DataListTable from 'components/widgets/DataListTable'
 import table from 'components/widgets/DataListTable/DataListTable.module.scss'
 import SelectionBar from 'components/widgets/SelectionBar'
@@ -90,7 +90,7 @@ export default function WatchHistory(props: Props): React.JSX.Element {
 
   const button = (
     <div className={style.header}>
-      <SelectBox value={params.mediaType ?? ''} options={mediaTypeOptions} className={style.select_box} size="s" onChange={handleMediaType} />
+      <Select value={params.mediaType ?? ''} options={mediaTypeOptions} className={style.select_box} size="s" onChange={handleMediaType} />
     </div>
   )
 

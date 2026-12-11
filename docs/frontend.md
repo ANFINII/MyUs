@@ -127,7 +127,7 @@ components/pages/media/video/
 ### parts は他の parts に依存しない
 
 - `parts/` は他の `parts/` を import せず、縦並びや間隔は `<div>` と `display: flex`・`gap` で作る
-- 例外は `Icon`・`Spinner`・`ExImage` と、`Avatar/Link`（`Avatar`・`Link`）・`Button/Link`（`Link`）・`Input/SelectBox`（`Select`）・`Input/DateSelect`（`Button`・`Input/SelectBox`）・`Input/Membership`（`Button`）・`DataTable`（`Input/CheckBox`）・`Modal`・`Toast`（`Button`・`Button/Close`）
+- 例外は `Icon`・`Spinner`・`ExImage` と、`Avatar/Link`（`Avatar`・`Link`）・`Button/Link`（`Link`）・`Input/DateSelect`（`Button`・`Input/Select`）・`Input/Membership`（`Button`）・`DataTable`（`Input/CheckBox`）・`Modal`・`Toast`（`Button`・`Button/Close`）
 - `widgets/`・`pages/` から複数の parts を組み合わせるのはよい
 
 ## hooks の並び
@@ -343,7 +343,7 @@ const { t } = useTranslation()
 ## アイコン
 
 - `parts/Icon/` のアイコンは Bootstrap Icons の SVG をそのまま使い、`d` を公式と変えない。名前は https://icons.getbootstrap.jp/ で探す
-- 公式に同じ意味が無いものだけ独自にし、`scripts/check-icons.mjs` の `ORIGINAL` に部品の名前を足す: `Theater`・`Note`・`Badge`・`Layers`
+- 公式に同じ意味が無いものだけ独自にし、`scripts/check-icons.mjs` の `ORIGINAL` に部品の名前を足す: `Theater`・`Note`・`Badge`・`Layers`・`CheckBox`
 - 公式と違う形は `pnpm check` が落とす
 - 閉じるは × の `ButtonClose`、削除はゴミ箱の `ButtonTrash`。貼ったリンクや画像を外すだけの × は `ButtonClose` のまま
 - 線の太さだけ、`d` を変えずに `stroke` を足して合わせている。これは特殊対応なので、勝手に直さず、そろえ直さない。変えるときは先に聞く。対象と値は [styleguide.html](styleguide.html) の「アイコン」に書く

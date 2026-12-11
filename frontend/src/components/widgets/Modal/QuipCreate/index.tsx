@@ -17,7 +17,7 @@ import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import Button from 'components/parts/Button'
-import SelectBox from 'components/parts/Input/SelectBox'
+import Select from 'components/parts/Input/Select'
 import Modal from 'components/parts/Modal'
 import VStack from 'components/parts/Stack/Vertical'
 import ImageListEditor from 'components/widgets/ImageListEditor'
@@ -124,7 +124,7 @@ export default function QuipCreateModal(props: Props): React.JSX.Element {
         ]}
       >
         <VStack gap="4">
-          {channels.length > 0 && <SelectBox label={t('quip.channel.label')} name="channelUlid" value={channelUlid} options={channelOptions} onChange={handleChannel} />}
+          {channels.length > 0 && <Select label={t('quip.channel.label')} name="channelUlid" value={channelUlid} options={channelOptions} onChange={handleChannel} />}
           <QuipEditor key={`${open}-${editorKey}`} label={t('quip.content')} placeholder={t('quip.placeholder')} value={text} onChange={setText} />
           <div className={style.attach}>
             <Button color="white" size="s" name={t('quip.media.title')} disabled={attachedUlids.length >= MEDIA_LINK_MAX} onClick={handleMediaModal} />

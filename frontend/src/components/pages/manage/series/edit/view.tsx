@@ -17,7 +17,7 @@ import Button from 'components/parts/Button'
 import ButtonTrash from 'components/parts/Button/Trash'
 import IconGrip from 'components/parts/Icon/Grip'
 import Input from 'components/parts/Input'
-import SelectBox from 'components/parts/Input/SelectBox'
+import Select from 'components/parts/Input/Select'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import Empty from 'components/widgets/Status/Empty'
@@ -86,11 +86,11 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
     <Main title="Series" type="table" size="l" isFooter={false} button={button}>
       <form>
         <VStack gap="8">
-          <SelectBox label={t('manage.series.mediaType')} value={data.mediaType} options={mediaTypeOptions} disabled />
+          <Select label={t('manage.series.mediaType')} value={data.mediaType} options={mediaTypeOptions} disabled />
           <Input label={t('manage.form.title')} value={title} maxLength={100} required onChange={handleTitle} />
           <div className={style.add}>
             <Input label={t('manage.series.candidate')} value={search} placeholder={t('manage.series.search')} className={style.add_select} onChange={handleSearch} />
-            <SelectBox value={selected?.ulid ?? ''} options={candidateOptions} className={style.add_select} onChange={handleSelect} />
+            <Select value={selected?.ulid ?? ''} options={candidateOptions} className={style.add_select} onChange={handleSelect} />
             <Button color="blue" size="s" name={t('action.add')} disabled={!selected} onClick={handleAdd} />
           </div>
           <div className={style.posts}>

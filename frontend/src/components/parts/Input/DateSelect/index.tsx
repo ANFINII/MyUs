@@ -5,7 +5,7 @@ import { toDate } from 'utils/functions/datetime'
 import { useClickOutside } from 'components/hooks/useClickOutside'
 import Button from 'components/parts/Button'
 import IconCalendar from 'components/parts/Icon/Calendar'
-import SelectBox from 'components/parts/Input/SelectBox'
+import Select from 'components/parts/Input/Select'
 import { pad, range, fromValue, toValue, toParts, partsDate, dateBounds, clampDate, initialDate, isAllowed, clipArea } from './func'
 import style from './DateSelect.module.scss'
 
@@ -130,7 +130,7 @@ export default function DateSelect(props: Props): React.JSX.Element {
 
   const renderSelect = ([key, options, unit]: [PartKey, number[], string]) => (
     <div key={key} className={style.select_item}>
-      <SelectBox
+      <Select
         aria-label={key}
         value={String(parts[key])}
         options={options.map((o) => ({ label: key === 'year' ? String(o) : pad(o), value: String(o), disabled: !isAllowed(parts, key, o, bounds, isTime) }))}

@@ -360,10 +360,11 @@
       }
       .sg-select .box .select_box {
         position: relative;
+        display: flex;
       }
       .sg-select .box .select_box .select {
         height: 36px;
-        padding: 6px 20px 6px 12px;
+        padding: 6px 24px 6px 12px;
         text-overflow: ellipsis;
         appearance: none;
         cursor: pointer;
@@ -387,19 +388,17 @@
         color: rgb(0, 0, 0);
         background: rgb(255, 240, 240);
       }
-      .sg-select .box .select_box::after {
-        content: "";
+      .sg-select .box .select_box svg {
         position: absolute;
-        top: calc(50% - 1px);
-        right: 10px;
-        border: 4px solid rgb(120, 120, 120);
-        border-bottom: 0;
-        border-left-color: transparent;
-        border-right-color: transparent;
+        top: calc(50% + 1px);
+        right: 9px;
+        color: rgb(120, 120, 120);
+        transform: translateY(-50%);
+        pointer-events: none;
       }
       .sg-select .box.s .select_box .select {
         height: 28px;
-        padding: 4px 20px 4px 8px;
+        padding: 4px 24px 4px 8px;
         font-size: 12px;
       }
 
@@ -408,33 +407,45 @@
         align-items: center;
         gap: 4px;
       }
-      .sg-check .checkbox .input {
+      .sg-check .checkbox .box {
+        position: relative;
+        display: flex;
         flex-shrink: 0;
+        width: 16px;
+        height: 16px;
+      }
+      .sg-check .checkbox .box:has(.input:disabled) {
+        opacity: 0.4;
+      }
+      .sg-check .checkbox .input {
         width: 16px;
         height: 16px;
         margin: 0;
         appearance: none;
         border: 1px solid rgb(160, 160, 160);
         border-radius: 4px;
-        background: rgb(255, 255, 255) center / 12px no-repeat;
+        background: rgb(255, 255, 255);
         transition:
           background-color 0.1s,
           border-color 0.1s;
         cursor: pointer;
-      }
-      .sg-check .checkbox .input:disabled {
-        opacity: 0.4;
       }
       .sg-check .checkbox .input:checked,
       .sg-check .checkbox .input:indeterminate {
         border-color: rgb(40, 130, 250);
         background-color: rgb(40, 130, 250);
       }
-      .sg-check .checkbox .input:checked {
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.4l2.4 2.4 4.6-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      .sg-check .checkbox .check,
+      .sg-check .checkbox .dash {
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        display: none;
+        pointer-events: none;
       }
-      .sg-check .checkbox .input:indeterminate {
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6h6' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+      .sg-check .checkbox .input:checked:not(:indeterminate) ~ .check,
+      .sg-check .checkbox .input:indeterminate ~ .dash {
+        display: block;
       }
       .sg-check .checkbox .label {
         font-size: 14px;
@@ -1493,7 +1504,7 @@
             </tr>
             <tr>
               <td>10px</td>
-              <td>107</td>
+              <td>106</td>
               <td>
                 <span class="bar" style="width: 118.9px; height: 10px"></span>
               </td>
@@ -1523,7 +1534,7 @@
             </tr>
             <tr>
               <td>20px</td>
-              <td>46</td>
+              <td>44</td>
               <td>
                 <span
                   class="bar"
@@ -1534,7 +1545,7 @@
             </tr>
             <tr>
               <td>24px</td>
-              <td>23</td>
+              <td>25</td>
               <td>
                 <span
                   class="bar"
@@ -1583,7 +1594,7 @@
             </tr>
             <tr>
               <td>6px</td>
-              <td>78</td>
+              <td>77</td>
               <td><span class="demo" style="border-radius: 6px"></span></td>
               <td>
                 ボタン・入力・Alert・ページ送り・ツールチップ・関連作品を見るボタン・見出しのホバー（Hashtags・Relation）
@@ -1770,7 +1781,7 @@
             <tr>
               <td>速い</td>
               <td>0.1s</td>
-              <td>33</td>
+              <td>31</td>
               <td>
                 色の変化（background・color・border-color・box-shadow）。ホバーの背景・枠・アイコンのボタン・Tabs・目次の丸
               </td>
@@ -1881,7 +1892,7 @@
             </tr>
             <tr>
               <td>13px</td>
-              <td>86</td>
+              <td>85</td>
             </tr>
             <tr>
               <td>14px</td>
@@ -2087,11 +2098,11 @@
             <tr><td><span class="demo" style="border: 2px solid rgb(200, 200, 200); width: 56px"></span></td><td><code>rgb(200, 200, 200)</code></td><td>24</td><td>AiAsk・AvatarInput・BlogArticle・Button・ChatEditor・ColorMenu・ColorSelect・DateSelect・Hashtags・ImageListEditor・Input・Popup・QuipEditor・QuipMedia・RegionSelect・Relation（関連作品の一覧の親作品の帯）・Setting・TextEditor・ToggleField・TypeSelect</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(160, 160, 160); width: 56px"></span></td><td><code>rgb(160, 160, 160)</code></td><td>2</td><td>CheckBox・Spinner</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(150, 150, 150); width: 56px"></span></td><td><code>rgb(150, 150, 150)</code></td><td>3</td><td>BarChart・Chart・Legend</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(120, 120, 120); width: 56px"></span></td><td><code>rgb(120, 120, 120)</code></td><td>3</td><td>ColorSelect・SelectBox</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(120, 120, 120); width: 56px"></span></td><td><code>rgb(120, 120, 120)</code></td><td>2</td><td>ColorSelect</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(60, 60, 60); width: 56px"></span></td><td><code>rgb(60, 60, 60)</code></td><td>1</td><td>AudioPlayer</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgba(0, 0, 0, 0.1); width: 56px"></span></td><td><code>rgba(0, 0, 0, 0.1)</code></td><td>7</td><td>AudioPlayer・SectionHeader・SectionNav・SectionThread・SideMenu</td></tr>
             <tr class="grp"><td colspan="4">青みの灰</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(230, 235, 245); width: 56px"></span></td><td><code>rgb(230, 235, 245)</code></td><td>40</td><td>BlogDetail・Card・ColorMenu・Common・DataTable・DateSelect・Guide・MentionList・Mobile・Modal・Pager・Profile・Quip・QuipTrend・SectionContent・TextEditor・Thumbnail・tiptap</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(230, 235, 245); width: 56px"></span></td><td><code>rgb(230, 235, 245)</code></td><td>39</td><td>BlogDetail・Card・ColorMenu・Common・DataTable・DateSelect・Guide・MentionList・Mobile・Modal・Pager・Profile・Quip・QuipTrend・SectionContent・Thumbnail・tiptap</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(206, 210, 224); width: 56px"></span></td><td><code>rgb(206, 210, 224)</code></td><td>1</td><td>Toc</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(180, 190, 205); width: 56px"></span></td><td><code>rgb(180, 190, 205)</code></td><td>1</td><td>AdvertiseLabel</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(110, 115, 130); width: 56px"></span></td><td><code>rgb(110, 115, 130)</code></td><td>1</td><td>SelectionBar</td></tr>
@@ -2147,11 +2158,11 @@
           <tbody>
             <tr class="grp"><td colspan="4">灰・白・黒</td></tr>
             <tr><td><span class="demo" style="background: rgb(0, 0, 0); border: 2px solid rgb(255, 255, 255); width: 56px"></span></td><td><code>rgb(255, 255, 255)</code></td><td>1</td><td>Video</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(200, 200, 200); width: 56px"></span></td><td><code>rgb(200, 200, 200)</code></td><td>1</td><td>SelectBox</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(200, 200, 200); width: 56px"></span></td><td><code>rgb(200, 200, 200)</code></td><td>1</td><td>Select</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(160, 160, 160); width: 56px"></span></td><td><code>rgb(160, 160, 160)</code></td><td>2</td><td>ChatEditor・TextEditor</td></tr>
             <tr class="grp"><td colspan="4">青</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(120, 85, 230); width: 56px"></span></td><td><code>rgb(120, 85, 230)</code></td><td>1</td><td>AiAsk</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(40, 130, 250); width: 56px"></span></td><td><code>rgb(40, 130, 250)</code></td><td>9</td><td>DateSelect・Input・Line・LyricEditor・Popup・QuipEditor・QuipMedia・TextEditor</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(40, 130, 250); width: 56px"></span></td><td><code>rgb(40, 130, 250)</code></td><td>8</td><td>DateSelect・Input・Line・LyricEditor・Popup・QuipEditor・QuipMedia</td></tr>
           </tbody>
         </table>
         <h3>押したとき</h3>
@@ -3778,7 +3789,7 @@
           </div>
         </div>
         <div class="row">
-          <code>SelectBox</code>
+          <code>Select</code>
           <div
             class="sg-select fw"
             style="display: block; width: 260px; flex: none"
@@ -3790,6 +3801,7 @@
                   <option>MyUs</option>
                   <option>Studio</option>
                 </select>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="10" height="10"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" /></svg>
               </div>
             </div>
           </div>
@@ -3798,7 +3810,7 @@
           <code>CheckBox</code>
           <div class="sg-check">
             <div class="checkbox">
-              <input class="input" type="checkbox" id="cb1" checked /><label
+              <span class="box"><input class="input" type="checkbox" id="cb1" checked /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span><label
                 class="label"
                 for="cb1"
                 >公開する</label
@@ -3807,7 +3819,7 @@
           </div>
           <div class="sg-check">
             <div class="checkbox">
-              <input class="input" type="checkbox" id="cb2" /><label
+              <span class="box"><input class="input" type="checkbox" id="cb2" /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span><label
                 class="label"
                 for="cb2"
                 >限定にする</label
@@ -3870,7 +3882,7 @@
             <table class="table">
               <thead class="thead">
                 <tr>
-                  <th class="th check_cell"><div class="sg-check"><div class="checkbox"><input class="input" type="checkbox" /></div></div></th>
+                  <th class="th check_cell"><div class="sg-check"><div class="checkbox"><span class="box"><input class="input" type="checkbox" /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span></div></div></th>
                   <th class="th">タイトル</th>
                   <th class="th">変換状態</th>
                   <th class="th th_right">閲覧数</th>
@@ -3878,7 +3890,7 @@
               </thead>
               <tbody>
                 <tr class="tr">
-                  <td class="td check_cell"><div class="sg-check"><div class="checkbox"><input class="input" type="checkbox" /></div></div></td>
+                  <td class="td check_cell"><div class="sg-check"><div class="checkbox"><span class="box"><input class="input" type="checkbox" /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span></div></div></td>
                   <td class="td">春の京都を歩く 4K 散歩</td>
                   <td class="td">
                     <span class="sg-badge"
@@ -3888,7 +3900,7 @@
                   <td class="td" style="text-align: right">18,420</td>
                 </tr>
                 <tr class="tr selected">
-                  <td class="td check_cell"><div class="sg-check"><div class="checkbox"><input class="input" type="checkbox" checked /></div></div></td>
+                  <td class="td check_cell"><div class="sg-check"><div class="checkbox"><span class="box"><input class="input" type="checkbox" checked /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span></div></div></td>
                   <td class="td">作業用 BGM　夜のジャズ</td>
                   <td class="td">
                     <span class="sg-badge"
@@ -3898,7 +3910,7 @@
                   <td class="td" style="text-align: right">12,980</td>
                 </tr>
                 <tr class="tr">
-                  <td class="td check_cell"><div class="sg-check"><div class="checkbox"><input class="input" type="checkbox" /></div></div></td>
+                  <td class="td check_cell"><div class="sg-check"><div class="checkbox"><span class="box"><input class="input" type="checkbox" /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span></div></div></td>
                   <td class="td">一人開発のふり返り</td>
                   <td class="td">
                     <span class="sg-badge"

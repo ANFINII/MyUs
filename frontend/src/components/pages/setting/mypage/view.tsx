@@ -10,7 +10,7 @@ import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
 import IconPerson from 'components/parts/Icon/Person'
 import IconPicture from 'components/parts/Icon/Picture'
-import SelectBox from 'components/parts/Input/SelectBox'
+import Select from 'components/parts/Input/Select'
 import HStack from 'components/parts/Stack/Horizontal'
 import Table from 'components/parts/Table'
 import TableRow from 'components/parts/Table/Row'
@@ -77,7 +77,7 @@ export default function SettingMypage(props: Props): React.JSX.Element {
       </Table>
 
       <HStack gap="8" justify="between">
-        <SelectBox value={channelUlid} options={channelOptions} className={style.channel} size="s" onChange={handleSelectChannel} />
+        <Select value={channelUlid} options={channelOptions} className={style.channel} size="s" onChange={handleSelectChannel} />
       </HStack>
 
       <Table>

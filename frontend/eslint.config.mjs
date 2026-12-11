@@ -191,12 +191,8 @@ export default [
     rules: { 'no-restricted-imports': partsImports(['Link']) },
   },
   {
-    files: ['src/components/parts/Input/SelectBox/**'],
-    rules: { 'no-restricted-imports': partsImports(['Select']) },
-  },
-  {
     files: ['src/components/parts/Input/DateSelect/**'],
-    rules: { 'no-restricted-imports': partsImports(['Button', 'Input/SelectBox']) },
+    rules: { 'no-restricted-imports': partsImports(['Button', 'Input/Select']) },
   },
   {
     files: ['src/components/parts/Input/Membership/**'],

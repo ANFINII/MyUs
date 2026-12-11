@@ -17,7 +17,7 @@ import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
-import SelectBox from 'components/parts/Input/SelectBox'
+import Select from 'components/parts/Input/Select'
 import TextLink from 'components/widgets/TextLink'
 import CurrentBanner from './CurrentBanner'
 import PlanCard from './PlanCard'
@@ -190,7 +190,7 @@ export default function Payment(props: Props): React.JSX.Element {
               <p className={style.seller_notice}>{t('setting.payment.sales.description')}</p>
             </div>
             <div className={style.sales_actions}>
-              <SelectBox value={year} options={yearOptions} size="s" onChange={handleYear} />
+              <Select value={year} options={yearOptions} size="s" onChange={handleYear} />
               <Button color="blue" name={t('action.download')} loading={isSalesLoading} onClick={handleSales} />
             </div>
           </section>

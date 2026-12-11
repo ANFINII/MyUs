@@ -15,7 +15,7 @@ import Input from 'components/parts/Input'
 import DateSelect from 'components/parts/Input/DateSelect'
 import Password from 'components/parts/Input/Password'
 import Radio from 'components/parts/Input/Radio'
-import SelectBox from 'components/parts/Input/SelectBox'
+import Select from 'components/parts/Input/Select'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import style from '../Account.module.scss'
@@ -113,7 +113,7 @@ export default function Signup(props: Props): React.JSX.Element {
 
             <VStack gap="4">
               <p>{t('account.signup.country')}</p>
-              <SelectBox name="country" value={values.country} options={countryOptions} onChange={handleSelect} />
+              <Select name="country" value={values.country} options={countryOptions} onChange={handleSelect} />
             </VStack>
           </VStack>
 

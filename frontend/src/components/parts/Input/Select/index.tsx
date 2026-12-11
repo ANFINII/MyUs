@@ -1,8 +1,8 @@
 import { ChangeEvent } from 'react'
 import { Option } from 'types/internal/common'
 import cx from 'utils/functions/cx'
-import Select from 'components/parts/Select'
-import style from './SelectBox.module.scss'
+import IconCaret from 'components/parts/Icon/Caret'
+import style from './Select.module.scss'
 
 interface Props {
   label?: string
@@ -19,8 +19,8 @@ interface Props {
   onChange?: (e: ChangeEvent<HTMLSelectElement>) => void
 }
 
-export default function SelectBox(props: Props): React.JSX.Element {
-  const { label, value, error, className, size = 'm', required = false, ...rest } = props
+export default function Select(props: Props): React.JSX.Element {
+  const { label, value, name, placeholder, error, className, size = 'm', options, required = false, disabled, onChange, ...rest } = props
 
   const isError = !!error || (error === '' && required && !value)
 
@@ -33,7 +33,19 @@ export default function SelectBox(props: Props): React.JSX.Element {
         </label>
       )}
       <div className={style.select_box}>
-        <Select {...rest} value={value} id={label} className={cx(style.select, isError && style.error)} />
+        <select {...rest} id={label} name={name} value={value} disabled={disabled} className={cx(style.select, isError && style.error)} onChange={onChange}>
+          {placeholder && (
+            <option value="" hidden>
+              {placeholder}
+            </option>
+          )}
+          {options.map((option) => (
+            <option key={option.value} value={option.value} disabled={option.disabled}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+        <IconCaret size="10" type="down" className={style.caret} />
       </div>
       {error && <p className={style.error_text}>{error}</p>}
     </div>

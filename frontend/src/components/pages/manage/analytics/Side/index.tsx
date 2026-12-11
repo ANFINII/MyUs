@@ -4,7 +4,7 @@ import { AnalyticsTocItem } from 'types/internal/analytics'
 import { AnalyticsIn } from 'api/schema/analytics'
 import { AnalyticsPeriod, MediaType } from 'utils/constants/enum'
 import { useRouter } from 'components/hooks/useRouter'
-import SelectBox from 'components/parts/Input/SelectBox'
+import Select from 'components/parts/Input/Select'
 import AnalyticsSideFold from './Fold'
 import AnalyticsSidePeriod from './Period'
 import AnalyticsSideToc from './Toc'
@@ -59,7 +59,7 @@ export default function AnalyticsSide(props: Props): React.JSX.Element {
       <AnalyticsSidePeriod period={isRange ? undefined : params.period} onPeriod={handlePeriod}>
         <AnalyticsRange params={params} onApply={handleRange} />
       </AnalyticsSidePeriod>
-      <SelectBox label={t('manage.analytics.media')} value={params.mediaType ?? ''} options={mediaTypeOptions} onChange={handleMediaType} />
+      <Select label={t('manage.analytics.media')} value={params.mediaType ?? ''} options={mediaTypeOptions} onChange={handleMediaType} />
       <div className={style.side_line} />
       <AnalyticsSideToc items={tabItems} selected={tab} onSelect={onTab} />
       <div className={style.side_line} />
