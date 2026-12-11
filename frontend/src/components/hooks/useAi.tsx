@@ -12,6 +12,7 @@ import { BlogAiEditOut } from 'api/schema/media'
 import { MessageAiOut } from 'api/schema/media/interaction/message'
 import { UserCustomOut } from 'api/schema/user/setting'
 import { AiProvider, AnalyticsAiTarget, Fetch, FetchError } from 'utils/constants/enum'
+import { useLoading } from 'components/hooks/useLoading'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 
@@ -74,8 +75,8 @@ export function useAi(props: Props = {}): OutProps {
   const { t } = useTranslation()
   const { updateUser } = useUser()
   const { handleToast } = useToast()
-  const [isAiLoading, setIsAiLoading] = useState<boolean>(false)
-  const [isAsking, setIsAsking] = useState<boolean>(false)
+  const { loading: isAiLoading, handleLoading: handleAiLoading } = useLoading()
+  const { loading: isAsking, handleLoading: handleAsking } = useLoading()
   const [isAiSaved, setIsAiSaved] = useState<boolean>(false)
   const [aiKey, setAiKey] = useState<string>('')
   const [aiProvider, setAiProvider] = useState<AiProvider>(userCustom?.aiProvider ?? AiProvider.Gemini)
@@ -86,9 +87,9 @@ export function useAi(props: Props = {}): OutProps {
   const handleAiKey = (e: ChangeEvent<HTMLInputElement>) => setAiKey(e.target.value)
 
   const handleAiConnect = async () => {
-    setIsAiLoading(true)
+    handleAiLoading(true)
     const ret = await putSettingCustomAi({ provider: aiProvider, apiKey: aiKey })
-    setIsAiLoading(false)
+    handleAiLoading(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Put), true)
     onChange?.({ aiProvider, aiKeySuffix: aiKey.trim().slice(-AI_KEY_SUFFIX_LENGTH) })
     setAiKey('')
@@ -97,9 +98,9 @@ export function useAi(props: Props = {}): OutProps {
   }
 
   const handleAiDisconnect = async () => {
-    setIsAiLoading(true)
+    handleAiLoading(true)
     const ret = await deleteSettingCustomAi()
-    setIsAiLoading(false)
+    handleAiLoading(false)
     if (ret.isErr()) return handleToast(FetchError.Delete, true)
     onChange?.({ aiProvider: undefined, aiKeySuffix: '' })
     await Promise.all([updateUser(), queryClient.invalidateQueries({ queryKey: queryKeys.settingCustom })])
@@ -107,9 +108,9 @@ export function useAi(props: Props = {}): OutProps {
   }
 
   const handleAiAsk = async (chatUlid: string, question: string): Promise<MessageAiOut | undefined> => {
-    setIsAsking(true)
+    handleAsking(true)
     const ret = await postMessageAi({ chatUlid, question })
-    setIsAsking(false)
+    handleAsking(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
       return undefined
@@ -118,9 +119,9 @@ export function useAi(props: Props = {}): OutProps {
   }
 
   const handleAiAnalytics = async (target: AiAnalyticsTarget) => {
-    setIsAsking(true)
+    handleAsking(true)
     const ret = await postAiAnalytics(target)
-    setIsAsking(false)
+    handleAsking(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     setAiAnalytics(ret.value)
     setIsAiSaved(false)
@@ -144,9 +145,9 @@ export function useAi(props: Props = {}): OutProps {
   }
 
   const handleAiBlogProofread = async (html: string) => {
-    setIsAsking(true)
+    handleAsking(true)
     const ret = await postBlogAiProofread({ html })
-    setIsAsking(false)
+    handleAsking(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     setAiBlogEdits(ret.value.edits)
     if (ret.value.edits.length === 0) handleToast(t('textEditor.ai.empty'), false)
