@@ -543,7 +543,7 @@
         padding: 6px 8px;
         font-size: 13px;
         color: rgb(255, 255, 255);
-        border: 1px solid rgb(100, 100, 100);
+        border: 1px solid rgba(255, 255, 255, 0.3);
         border-radius: 6px;
         background: rgb(0, 0, 0);
       }
@@ -830,11 +830,11 @@
         animation: rotation 0.5s linear infinite;
       }
       .sg-spinner .spinner.white {
-        border: 2px solid rgb(250, 250, 250);
+        border: 2px solid rgb(255, 255, 255);
         border-bottom-color: transparent;
       }
       .sg-spinner .spinner.gray {
-        border: 2px solid rgb(170, 170, 170);
+        border: 2px solid rgb(160, 160, 160);
         border-bottom-color: transparent;
       }
       .sg-spinner .spinner.blue {
@@ -1292,11 +1292,11 @@
         animation: sg-rotation 0.5s linear infinite;
       }
       .sg-spinner.white {
-        border: 2px solid rgb(250, 250, 250);
+        border: 2px solid rgb(255, 255, 255);
         border-bottom-color: transparent;
       }
       .sg-spinner.gray {
-        border: 2px solid rgb(170, 170, 170);
+        border: 2px solid rgb(160, 160, 160);
         border-bottom-color: transparent;
       }
       .sg-spinner.blue {
@@ -2078,23 +2078,17 @@
           </thead>
           <tbody>
             <tr class="grp"><td colspan="4">灰・白・黒</td></tr>
-            <tr><td><span class="demo" style="background: rgb(0, 0, 0); border: 2px solid rgb(255, 255, 255); width: 56px"></span></td><td><code>rgb(255, 255, 255)</code></td><td>6</td><td>Chart・ColorMenu・Graph・MediaLink・Userpage・Video</td></tr>
-            <tr><td><span class="demo" style="background: rgb(0, 0, 0); border: 2px solid rgba(255, 255, 255, 0.3); width: 56px"></span></td><td><code>rgba(255, 255, 255, 0.3)</code></td><td>5</td><td>AdvertiseVideo・BlogArticle・Guide・Video</td></tr>
+            <tr><td><span class="demo" style="background: rgb(0, 0, 0); border: 2px solid rgb(255, 255, 255); width: 56px"></span></td><td><code>rgb(255, 255, 255)</code></td><td>7</td><td>Chart・ColorMenu・Graph・MediaLink・Spinner・Userpage・Video</td></tr>
+            <tr><td><span class="demo" style="background: rgb(0, 0, 0); border: 2px solid rgba(255, 255, 255, 0.3); width: 56px"></span></td><td><code>rgba(255, 255, 255, 0.3)</code></td><td>7</td><td>AdvertiseVideo・BlogArticle・Guide・MiniPlayer・Toast・Video</td></tr>
             <tr><td><span class="demo" style="background: rgb(0, 0, 0); border: 2px solid rgba(255, 255, 255, 0.1); width: 56px"></span></td><td><code>rgba(255, 255, 255, 0.1)</code></td><td>3</td><td>Lyric・Video</td></tr>
-            <tr><td><span class="demo" style="background: rgb(0, 0, 0); border: 2px solid rgba(255, 255, 255, 0.5); width: 56px"></span></td><td><code>rgba(255, 255, 255, 0.5)</code></td><td>1</td><td>AdvertiseVideo</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(250, 250, 250); width: 56px"></span></td><td><code>rgb(250, 250, 250)</code></td><td>1</td><td>Spinner</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(240, 240, 240); width: 56px"></span></td><td><code>rgb(240, 240, 240)</code></td><td>13</td><td>Analytics・Collection・DataTable・Edit・ImageListEditor・LyricEditor・MessageSheet・QuipItem・QuipMedia・QuipTrend・Userpage</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(230, 230, 230); width: 56px"></span></td><td><code>rgb(230, 230, 230)</code></td><td>29</td><td>ActionList・Analytics・CardIndexList・Description・Detail・HiresSale・ImageViewer・Info・MediaLink・Menu・MessageLink・Payment・Paywall・PlanCard・Quip・QuipItem・Relation（関連作品の一覧の親作品の帯）・Section・SectionHeader・SectionThread・Tabs・Userpage</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(220, 220, 220); width: 56px"></span></td><td><code>rgb(220, 220, 220)</code></td><td>23</td><td>ArrowButton・BarChart・Edit・EditArea・ImageListEditor・Line・LyricEditor・Manage・MessageItem・MessagePoll・PageButton・PlanCard・PlaylistAdd・PriceSummary・Series・Userpage・tiptap</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(205, 210, 215); width: 56px"></span></td><td><code>rgb(205, 210, 215)</code></td><td>1</td><td>ChannelForm</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(200, 200, 200); width: 56px"></span></td><td><code>rgb(200, 200, 200)</code></td><td>24</td><td>AiAsk・AvatarInput・BlogArticle・Button・ChatEditor・ColorMenu・ColorSelect・DateSelect・Hashtags・ImageListEditor・Input・Popup・QuipEditor・QuipMedia・RegionSelect・Relation（関連作品の一覧の親作品の帯）・Setting・TextEditor・ToggleField・TypeSelect</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(170, 170, 170); width: 56px"></span></td><td><code>rgb(170, 170, 170)</code></td><td>1</td><td>Spinner</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(160, 160, 160); width: 56px"></span></td><td><code>rgb(160, 160, 160)</code></td><td>1</td><td>CheckBox</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(200, 200, 200); width: 56px"></span></td><td><code>rgb(200, 200, 200)</code></td><td>25</td><td>AiAsk・AvatarInput・BlogArticle・Button・ChannelForm・ChatEditor・ColorMenu・ColorSelect・DateSelect・Hashtags・ImageListEditor・Input・Popup・QuipEditor・QuipMedia・RegionSelect・Relation（関連作品の一覧の親作品の帯）・Setting・TextEditor・ToggleField・TypeSelect</td></tr>
+            <tr><td><span class="demo" style="border: 2px solid rgb(160, 160, 160); width: 56px"></span></td><td><code>rgb(160, 160, 160)</code></td><td>2</td><td>CheckBox・Spinner</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(150, 150, 150); width: 56px"></span></td><td><code>rgb(150, 150, 150)</code></td><td>3</td><td>BarChart・Chart・Legend</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(120, 120, 120); width: 56px"></span></td><td><code>rgb(120, 120, 120)</code></td><td>3</td><td>ColorSelect・SelectBox</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(100, 100, 100); width: 56px"></span></td><td><code>rgb(100, 100, 100)</code></td><td>1</td><td>Toast</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(60, 60, 60); width: 56px"></span></td><td><code>rgb(60, 60, 60)</code></td><td>1</td><td>AudioPlayer</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(0, 0, 0); width: 56px"></span></td><td><code>rgb(0, 0, 0)</code></td><td>1</td><td>MiniPlayer</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgba(0, 0, 0, 0.1); width: 56px"></span></td><td><code>rgba(0, 0, 0, 0.1)</code></td><td>7</td><td>AudioPlayer・SectionHeader・SectionNav・SectionThread・SideMenu</td></tr>
             <tr class="grp"><td colspan="4">青みの灰</td></tr>
             <tr><td><span class="demo" style="border: 2px solid rgb(230, 235, 245); width: 56px"></span></td><td><code>rgb(230, 235, 245)</code></td><td>40</td><td>BlogDetail・Card・ColorMenu・Common・DataTable・DateSelect・Guide・MentionList・Mobile・Modal・Pager・Profile・Quip・QuipTrend・SectionContent・TextEditor・Thumbnail・tiptap</td></tr>
