@@ -1,3 +1,5 @@
+@use './mixin' as editor;
+
 .popup {
   display: flex;
   flex-wrap: wrap;
@@ -25,6 +27,10 @@
   .unit {
     font-size: 13px;
     color: rgb(100, 100, 100);
+  }
+
+  .select {
+    @include editor.select;
   }
 
   .submit {

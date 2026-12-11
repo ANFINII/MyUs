@@ -1,0 +1,13 @@
+.box {
+  position: relative;
+  display: flex;
+
+  .caret {
+    position: absolute;
+    top: calc(50% + 1px);
+    right: 9px;
+    color: rgb(120, 120, 120);
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+}

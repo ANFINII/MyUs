@@ -32,9 +32,7 @@ export default function SelectBox(props: Props): React.JSX.Element {
           {required && <span className={style.required}>*</span>}
         </label>
       )}
-      <div className={style.select_box}>
-        <Select {...rest} value={value} id={label} className={cx(style.select, isError && style.error)} />
-      </div>
+      <Select {...rest} value={value} id={label} className={cx(style.select, isError && style.error)} />
       {error && <p className={style.error_text}>{error}</p>}
     </div>
   )

@@ -3,39 +3,22 @@
 .box {
   @include input.box;
 
-  .select_box {
-    position: relative;
-
-    .select {
-      width: 100%;
-      min-width: 0;
-      height: 36px;
-      padding: 6px 20px 6px 12px;
-      text-overflow: ellipsis;
-      appearance: none;
-      cursor: pointer;
-      @include input.control;
-    }
-
-    &::after {
-      content: '';
-      position: absolute;
-      top: calc(50% - 1px);
-      right: 10px;
-      border: 4px solid rgb(120, 120, 120);
-      border-bottom: 0;
-      border-left-color: transparent;
-      border-right-color: transparent;
-    }
+  .select {
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    padding: 6px 20px 6px 12px;
+    text-overflow: ellipsis;
+    appearance: none;
+    cursor: pointer;
+    @include input.control;
   }
 
   &.s {
-    .select_box {
-      .select {
-        height: 28px;
-        padding: 4px 20px 4px 8px;
-        font-size: 12px;
-      }
+    .select {
+      height: 28px;
+      padding: 4px 20px 4px 8px;
+      font-size: 12px;
     }
   }
 }
