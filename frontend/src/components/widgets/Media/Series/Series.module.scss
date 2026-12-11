@@ -4,35 +4,27 @@
   overflow: hidden;
 
   .header {
-    display: flex;
+    display: grid;
     align-items: center;
     gap: 8px;
+    grid-template-columns: 108px minmax(0, 1fr) auto;
     padding: 8px 12px;
     font-size: 13px;
     background: rgb(245, 245, 245);
   }
 
   .label {
-    flex-shrink: 0;
+    justify-self: start;
   }
 
   .title {
-    flex: 1;
-    min-width: 0;
     font-weight: 600;
-    text-decoration: none;
     text-overflow: ellipsis;
     white-space: nowrap;
-    color: rgb(30, 30, 30);
     overflow: hidden;
-
-    &:hover {
-      text-decoration: underline;
-    }
   }
 
   .position {
-    flex-shrink: 0;
     color: rgb(120, 120, 120);
   }
 }
@@ -43,6 +35,10 @@
   margin: 0;
   list-style: none;
   overflow-y: auto;
+
+  &.open {
+    max-height: 480px;
+  }
 
   .item {
     display: flex;
@@ -95,5 +91,21 @@
     text-align: right;
     white-space: nowrap;
     color: rgb(120, 120, 120);
+  }
+}
+
+.toggle {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  font-size: 12px;
+  color: rgb(120, 120, 120);
+  border: none;
+  border-top: 1px solid rgb(220, 220, 220);
+  background: rgb(245, 245, 245);
+
+  &:hover {
+    color: rgb(50, 50, 50);
+    background: rgb(240, 240, 240);
   }
 }

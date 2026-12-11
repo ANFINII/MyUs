@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 
 const ICON_DIR = 'src/components/parts/Icon'
 const BOOTSTRAP_DIR = 'node_modules/bootstrap-icons/icons'
-const ORIGINAL = ['Theater', 'Note', 'Badge']
+const ORIGINAL = ['Theater', 'Note', 'Badge', 'Layers']
 
 const shape = (svg) =>
   [...svg.matchAll(/\sd="([^"]+)"/g)]
