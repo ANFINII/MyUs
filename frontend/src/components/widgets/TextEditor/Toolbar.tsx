@@ -391,8 +391,15 @@ export default function Toolbar(props: Props): React.JSX.Element {
 
         {isAi && (
           <div className={cx(style.group, style.group_end)}>
-            <button type="button" className={btnClass(isAiOpen)} title={isAiDisabled ? t('error.aiNotConnected') : t('textEditor.ai.title')} disabled={isAiDisabled} onClick={onAi}>
-              <IconAi size="18" />
+            <button
+              type="button"
+              className={cx(style.button_ai, isAiOpen && style.button_ai_active)}
+              title={isAiDisabled ? t('error.aiNotConnected') : t('textEditor.ai.title')}
+              disabled={isAiDisabled}
+              onClick={onAi}
+            >
+              <IconAi size="14" />
+              <span>{t('textEditor.ai.button')}</span>
             </button>
           </div>
         )}

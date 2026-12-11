@@ -101,7 +101,7 @@
   display: flex;
   flex-wrap: wrap;
   padding: 8px;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   border-bottom: 1px solid rgb(200, 200, 200);
   border-radius: 6px 6px 0 0;
   background: rgb(255, 255, 255);
@@ -143,6 +143,37 @@
   .button_active {
     color: rgb(20, 100, 180);
   }
+}
+
+.button_ai {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgb(115, 40, 205);
+  border: 1px solid rgb(210, 195, 250);
+  border-radius: 4px;
+  background: rgb(255, 255, 255);
+  cursor: pointer;
+
+  &:hover {
+    background: rgb(245, 240, 255);
+  }
+
+  &:disabled {
+    color: rgb(150, 150, 150);
+    border-color: rgb(220, 220, 220);
+    background: rgb(245, 245, 245);
+  }
+}
+
+.button_ai_active {
+  border-color: rgb(115, 40, 205);
+  background: rgb(245, 240, 255);
 }
 
 .icon {

@@ -94,3 +94,14 @@ export const markChangedBlocks = (html: string, base: string): string => {
     .forEach((e) => e.setAttribute('data-changed', ''))
   return doc.body.innerHTML
 }
+
+export const selectionHtml = (editor: Editor): string => {
+  const { from, to, empty } = editor.state.selection
+  if (empty) return ''
+  const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  return editor.state.doc
+    .textBetween(from, to, '\n')
+    .split('\n')
+    .map((line) => `<p>${escape(line)}</p>`)
+    .join('')
+}

@@ -43,6 +43,7 @@ interface OutProps {
   aiKey: string
   aiProvider: AiProvider
   aiAnalytics?: AnalyticsAiOut
+  aiBlogProvider?: AiProvider
   aiBlogEdits: BlogAiEditOut[]
   aiBlogFormat?: BlogAiFormatOut
   handleAiKey: (e: ChangeEvent<HTMLInputElement>) => void
@@ -84,6 +85,7 @@ export function useAi(props: Props = {}): OutProps {
   const [aiKey, setAiKey] = useState<string>('')
   const [aiProvider, setAiProvider] = useState<AiProvider>(userCustom?.aiProvider ?? AiProvider.Gemini)
   const [aiAnalytics, setAiAnalytics] = useState<AnalyticsAiOut>()
+  const [aiBlogProvider, setAiBlogProvider] = useState<AiProvider>()
   const [aiBlogEdits, setAiBlogEdits] = useState<BlogAiEditOut[]>([])
   const [aiBlogFormat, setAiBlogFormat] = useState<BlogAiFormatOut>()
 
@@ -156,6 +158,7 @@ export function useAi(props: Props = {}): OutProps {
     const ret = await postBlogAiProofread({ html })
     handleAsking(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
+    setAiBlogProvider(ret.value.provider)
     setAiBlogEdits(ret.value.edits)
     if (ret.value.edits.length === 0) handleToast(t('textEditor.ai.empty'), false)
   }
@@ -175,6 +178,7 @@ export function useAi(props: Props = {}): OutProps {
     aiKey,
     aiProvider,
     aiAnalytics,
+    aiBlogProvider,
     aiBlogEdits,
     aiBlogFormat,
     handleAiKey,
