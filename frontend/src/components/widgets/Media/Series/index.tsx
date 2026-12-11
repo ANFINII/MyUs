@@ -6,6 +6,7 @@ import cx from 'utils/functions/cx'
 import { formatCount } from 'utils/functions/media/common'
 import ExImage from 'components/parts/ExImage'
 import Link from 'components/parts/Link'
+import TextLink from 'components/widgets/TextLink'
 import style from './Series.module.scss'
 
 type MediaItem = VideoOut | AudioOut | BlogOut | ComicOut | PictureOut | ChatOut
@@ -34,7 +35,7 @@ export default function MediaDetailSeries(props: Props): React.JSX.Element {
   return (
     <section className={cx(style.series, className)}>
       <div className={style.header}>
-        <Link href={`/userpage/${userUlid}?channel=${channelUlid}&tab=${UserpageTab.Series}`} className={style.label}>{t('media.series.label')}</Link>
+        <TextLink href={`/userpage/${userUlid}?channel=${channelUlid}&tab=${UserpageTab.Series}`} className={style.label}>{t('media.series.label')}</TextLink>
         <Link href={`/userpage/series/${seriesUlid}`} className={style.title}>{title}</Link>
         <span className={style.position}>{`${index + 1} / ${items.length}`}</span>
       </div>
