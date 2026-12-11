@@ -17,7 +17,6 @@ import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
-import IconAlert from 'components/parts/Icon/Alert'
 import Input from 'components/parts/Input'
 import DateSelect from 'components/parts/Input/DateSelect'
 import InputFile from 'components/parts/Input/File'
@@ -29,7 +28,7 @@ import VStack from 'components/parts/Stack/Vertical'
 import LimitedToggle from 'components/widgets/LimitedToggle'
 import HiresSale from '../HiresSale'
 import LyricEditor from '../LyricEditor'
-import style from '../../Form.module.scss'
+import LyricHint from '../LyricHint'
 
 interface Props {
   channels: ChannelOut[]
@@ -108,11 +107,7 @@ export default function ManageAudioEdit(props: Props): React.JSX.Element {
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} value={values.title} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" maxHeight="m" value={values.content} required error={error} onChange={handleText} />
           <Textarea label={t('manage.form.lyric')} name="lyric" maxHeight="m" value={values.lyric} onChange={handleText} />
-          <div className={style.lyric_hint}>
-            <IconAlert size="14" type="info" className={style.lyric_hint_icon} />
-            <span>{t('manage.form.lyricHint')}</span>
-            <Button color="purple" size="s" name={t('manage.lyric.open')} className={style.lyric_hint_button} onClick={handleModal} />
-          </div>
+          <LyricHint onClick={handleModal} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" onChange={handleImage} />
           <InputFile label={t('manage.form.audio')} accept="audio/*" onChange={handleFile} />
           <HiresSale ulid={data.ulid} seller={seller} hires={data.hires} product={data.product} />
