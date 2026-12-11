@@ -1,3 +1,4 @@
+import time
 import requests
 from typing import Any
 from myus.domain.ai.interface import AiInterface
@@ -11,6 +12,9 @@ from ..common import error_message
 MODELS_URL = "https://generativelanguage.googleapis.com/v1beta/models"
 TIMEOUT_SECONDS = 10
 GENERATE_TIMEOUT_SECONDS = 60
+BUSY_STATUS = 503
+BUSY_RETRY_COUNT = 2
+BUSY_RETRY_SECONDS = 3
 
 
 
@@ -37,11 +41,20 @@ class GeminiProvider(AiInterface):
     def generate(self, api_key: str, system: str, prompt: str) -> Result[str, FatalError]:
         url = f"{MODELS_URL}/{ai_model(AiProvider.GEMINI)}:generateContent"
         body: dict[str, Any] = {"systemInstruction": {"parts": [{"text": system}]}, "contents": [{"role": "user", "parts": [{"text": prompt}]}]}
-        try:
-            res = requests.post(url, headers={"x-goog-api-key": api_key}, json=body, timeout=GENERATE_TIMEOUT_SECONDS)
-        except requests.RequestException as e:
-            log.error("network error", exc=e)
-            return Result.err(FatalError("network error"))
+        retry_count = 0
+        while True:
+            try:
+                res = requests.post(url, headers={"x-goog-api-key": api_key}, json=body, timeout=GENERATE_TIMEOUT_SECONDS)
+            except requests.RequestException as e:
+                log.error("network error", exc=e)
+                return Result.err(FatalError("network error"))
+
+            if res.status_code != BUSY_STATUS or retry_count == BUSY_RETRY_COUNT:
+                break
+
+            retry_count += 1
+            log.warning("busy retry", retry_count=retry_count)
+            time.sleep(BUSY_RETRY_SECONDS)
 
         if not res.ok:
             log.error("api error", status=res.status_code, message=error_message(res))
