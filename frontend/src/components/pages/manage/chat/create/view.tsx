@@ -23,7 +23,6 @@ import ToggleField from 'components/parts/Input/ToggleField'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import LimitedToggle from 'components/widgets/LimitedToggle'
-import style from '../../Form.module.scss'
 
 interface Props {
   channels: ChannelOut[]
@@ -86,7 +85,7 @@ export default function ChatCreate(props: Props): React.JSX.Element {
           <Select label={t('manage.form.channel')} name="channelUlid" value={values.channelUlid} options={channelOptions} onChange={handleSelect} />
           <Select label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} required error={error} onChange={handleInput} />
-          <Textarea label={t('manage.form.content')} name="content" className={style.content} required error={error} onChange={handleText} />
+          <Textarea label={t('manage.form.content')} name="content" maxHeight="m" required error={error} onChange={handleText} />
           <DateSelect label={t('manage.form.period')} value={values.endsOn} mode="future" onChange={handleEndsOn} onClear={handleEndsOnClear} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" onChange={handleThumbnail} />
         </VStack>
