@@ -1,5 +1,6 @@
 import { ChangeEvent } from 'react'
 import cx from 'utils/functions/cx'
+import IconCheckBox from 'components/parts/Icon/CheckBox'
 import style from './CheckBox.module.scss'
 
 interface Props {
@@ -24,12 +25,8 @@ export default function CheckBox(props: Props): React.JSX.Element {
     <div className={cx(style.checkbox, className)}>
       <span className={style.box}>
         <input {...rest} type="checkbox" id={id || label} className={style.input} ref={handleIndeterminate} />
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" className={style.check}>
-          <path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" className={style.dash}>
-          <path d="M3 6h6" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
-        </svg>
+        <IconCheckBox size="12" type="check" className={style.check} />
+        <IconCheckBox size="12" type="dash" className={style.dash} />
       </span>
       {label && (
         <label htmlFor={id || label} className={style.label}>
