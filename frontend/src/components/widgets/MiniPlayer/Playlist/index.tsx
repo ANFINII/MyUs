@@ -72,7 +72,7 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
         <span>{t('player.playlistHint')}</span>
         {playlistUlid && (
           <Link href={`/userpage/playlist/${playlistUlid}`} className={style.link}>
-            {t('player.playlistAll', { count: queue.length })}
+            {t('player.playlistAll')}
           </Link>
         )}
       </div>
