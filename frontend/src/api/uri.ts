@@ -98,8 +98,8 @@ export const apiHires = (ulid: string) => base + `/media/audio/${ulid}/hires`
 export const apiBlogsMe = base + '/media/blog/me'
 export const apiBlogMe = (ulid: string) => base + `/media/blog/me/${ulid}`
 export const apiBlogs = base + '/media/blog'
-export const apiBlogAiProofread = base + '/media/blog/ai/proofread'
 export const apiBlog = (ulid: string) => base + `/media/blog/${ulid}`
+export const apiBlogAiProofread = base + '/media/blog/ai/proofread'
 
 export const apiComicsMe = base + '/media/comic/me'
 export const apiComicMe = (ulid: string) => base + `/media/comic/me/${ulid}`
