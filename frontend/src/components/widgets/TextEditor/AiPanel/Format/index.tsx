@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Editor } from '@tiptap/react'
 import { AiBlogFormatKind } from 'utils/constants/enum'
+import cx from 'utils/functions/cx'
+import { markChangedBlocks } from 'utils/functions/media/blog'
 import { sanitizeHtml } from 'utils/functions/sanitize'
 import { useAi } from 'components/hooks/useAi'
 import Button from 'components/parts/Button'
@@ -55,7 +57,7 @@ export default function Format(props: Props): React.JSX.Element {
       <ToggleField label={t('textEditor.ai.formatKeep')} isActive={isTextKeep} onClick={handleKeep} />
       <Button name={t('textEditor.ai.format')} color="purple" size="s" loading={isAsking} disabled={kinds.length === 0} onClick={handleFormat} />
       <p className={style.note}>{t('textEditor.ai.note')}</p>
-      <Modal open={!!aiBlogFormat} title={t('textEditor.ai.formatTitle')} size="l" actions={actions} onClose={handleAiBlogFormatClear}>
+      <Modal open={!!aiBlogFormat} title={t('textEditor.ai.formatTitle')} size="xl" actions={actions} onClose={handleAiBlogFormatClear}>
         {aiBlogFormat && (
           <div className={style.modal}>
             <div className={style.columns}>
@@ -64,18 +66,23 @@ export default function Format(props: Props): React.JSX.Element {
                 <div className={style.preview} dangerouslySetInnerHTML={{ __html: sanitizeHtml(before) }} />
               </div>
               <div className={style.column}>
-                <span className={style.caption}>{t('textEditor.ai.formatAfter')}</span>
-                <div className={style.preview} dangerouslySetInnerHTML={{ __html: sanitizeHtml(aiBlogFormat.html) }} />
+                <span className={cx(style.caption, style.caption_after)}>{t('textEditor.ai.formatAfter')}</span>
+                <div className={cx(style.preview, style.preview_after)} dangerouslySetInnerHTML={{ __html: sanitizeHtml(markChangedBlocks(aiBlogFormat.html, before)) }} />
+              </div>
+              <div className={style.changes}>
+                <span className={style.caption}>{t('textEditor.ai.formatChanges')}</span>
+                <ul className={style.list}>
+                  {aiBlogFormat.changes.map((change) => (
+                    <li key={change}>{change}</li>
+                  ))}
+                </ul>
               </div>
             </div>
-            {aiBlogFormat.changes.length > 0 && (
-              <ul className={style.changes}>
-                {aiBlogFormat.changes.map((change) => (
-                  <li key={change}>{change}</li>
-                ))}
-              </ul>
-            )}
-            <p className={style.note}>{t('textEditor.ai.formatNote')}</p>
+            <div className={style.footer}>
+              <b>{t(isTextKeep ? 'textEditor.ai.formatKeep' : 'textEditor.ai.formatRewrite')}</b>
+              <span>{t(isTextKeep ? 'textEditor.ai.formatKeepOn' : 'textEditor.ai.formatKeepOff')}</span>
+              <span>{t('textEditor.ai.formatNote')}</span>
+            </div>
           </div>
         )}
       </Modal>

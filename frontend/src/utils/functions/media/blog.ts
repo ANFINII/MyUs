@@ -84,3 +84,13 @@ export const findTextRange = (editor: Editor, text: string): { from: number; to:
   })
   return range
 }
+
+export const markChangedBlocks = (html: string, base: string): string => {
+  const parser = new DOMParser()
+  const baseBlocks = new Set(Array.from(parser.parseFromString(base, 'text/html').body.children, (e) => e.outerHTML))
+  const doc = parser.parseFromString(html, 'text/html')
+  Array.from(doc.body.children)
+    .filter((e) => !baseBlocks.has(e.outerHTML))
+    .forEach((e) => e.setAttribute('data-changed', ''))
+  return doc.body.innerHTML
+}
