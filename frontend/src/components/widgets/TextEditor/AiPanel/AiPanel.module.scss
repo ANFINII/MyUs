@@ -1,0 +1,120 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  border: 1px solid rgb(210, 195, 250);
+  border-radius: 6px;
+  background: rgb(250, 250, 250);
+  overflow: hidden;
+
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgb(120, 85, 230);
+    border-bottom: 1px solid rgb(210, 195, 250);
+    background: rgb(245, 240, 255);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 640px;
+    padding: 12px;
+    overflow-y: auto;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid rgb(200, 200, 200);
+    border-radius: 6px;
+    background: rgb(255, 255, 255);
+  }
+
+  .card_head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+  }
+
+  .kind {
+    padding: 0 8px;
+    font-size: 11px;
+    line-height: 16px;
+    border-radius: 8px;
+  }
+
+  .kind_typo {
+    color: rgb(150, 80, 0);
+    background: rgb(255, 240, 215);
+  }
+
+  .kind_notation {
+    color: rgb(20, 90, 200);
+    background: rgb(230, 240, 255);
+  }
+
+  .kind_clarity {
+    color: rgb(120, 85, 230);
+    background: rgb(245, 240, 255);
+  }
+
+  .kind_structure {
+    color: rgb(0, 110, 100);
+    background: rgb(225, 250, 245);
+  }
+
+  .reason {
+    font-size: 12px;
+    color: rgb(100, 100, 100);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: left;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .before {
+    padding: 4px 8px;
+    text-decoration: line-through;
+    color: rgb(120, 20, 20);
+    border-radius: 4px;
+    background: rgb(255, 240, 240);
+  }
+
+  .after {
+    padding: 4px 8px;
+    color: rgb(10, 90, 50);
+    border-radius: 4px;
+    background: rgb(235, 250, 240);
+  }
+
+  .actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .note {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.6;
+    color: rgb(100, 100, 100);
+  }
+}

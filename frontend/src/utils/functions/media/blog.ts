@@ -1,3 +1,4 @@
+import { Editor } from '@tiptap/react'
 import { TocArticle, TocHeading } from 'types/internal/media/common'
 
 const HEADING = 'h1, h2, h3'
@@ -58,3 +59,28 @@ export const addHeadingLinks = (html: string, linkLabel: string): string => {
 }
 
 export const normalizeRichtext = (html: string): string => (html.trim() === '<p></p>' ? '' : html.trim())
+
+export const findTextRange = (editor: Editor, text: string): { from: number; to: number } | undefined => {
+  let range: { from: number; to: number } | undefined
+  editor.state.doc.descendants((node, pos) => {
+    if (range) return false
+    if (!node.isTextblock) return true
+    const positions: number[] = []
+    let line = ''
+    node.forEach((child, offset) => {
+      for (let i = 0; i < (child.isText ? (child.text?.length ?? 0) : 1); i++) {
+        positions.push(child.isText ? pos + 1 + offset + i : -1)
+        line += child.isText ? (child.text?.[i] ?? '') : '\n'
+      }
+    })
+    const index = line.indexOf(text)
+    if (index < 0) return false
+    const covered = positions.slice(index, index + text.length)
+    const from = covered[0]
+    const last = covered[covered.length - 1]
+    if (from === undefined || last === undefined || covered.some((p) => p < 0)) return false
+    range = { from, to: last + 1 }
+    return false
+  })
+  return range
+}

@@ -115,7 +115,7 @@ export default function BlogCreate(props: Props): React.JSX.Element {
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" className={style.content} required error={error} onChange={handleText} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" required error={error} onChange={handleFile} />
-          <TextEditor label={t('manage.form.richtext')} value={values.richtext} required error={error} onChange={handleRichtext} />
+          <TextEditor label={t('manage.form.richtext')} value={values.richtext} required isAi error={error} onChange={handleRichtext} />
           <SaleInput
             isSale={isSale}
             price={values.price}
@@ -125,7 +125,7 @@ export default function BlogCreate(props: Props): React.JSX.Element {
             onSale={handleSale}
             onPrice={handlePrice}
           >
-            <TextEditor label={t('manage.form.paidText')} value={values.paidText} onChange={handlePaidText} />
+            <TextEditor label={t('manage.form.paidText')} value={values.paidText} isAi onChange={handlePaidText} />
           </SaleInput>
         </VStack>
       </form>

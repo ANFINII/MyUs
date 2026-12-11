@@ -4,9 +4,11 @@ import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { deleteAnalyticsAiHistory, postAnalyticsAi, postAnalyticsAiHistory, postAnalyticsCompareAi, postAnalyticsMediaAi } from 'api/internal/analytics'
+import { postBlogAiProofread } from 'api/internal/media/create'
 import { postMessageAi } from 'api/internal/media/interaction/message'
 import { deleteSettingCustomAi, putSettingCustomAi } from 'api/internal/user/setting'
 import { AnalyticsAiHistoryIn, AnalyticsAiOut, AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
+import { BlogAiEditOut } from 'api/schema/media'
 import { MessageAiOut } from 'api/schema/media/interaction/message'
 import { UserCustomOut } from 'api/schema/user/setting'
 import { AiProvider, AnalyticsAiTarget, Fetch, FetchError } from 'utils/constants/enum'
@@ -39,6 +41,7 @@ interface OutProps {
   isAiLoading: boolean
   isAsking: boolean
   aiAnalytics?: AnalyticsAiOut
+  aiBlogEdits: BlogAiEditOut[]
   isAiSaved: boolean
   handleAiProvider: (e: ChangeEvent<HTMLSelectElement>) => void
   handleAiKey: (e: ChangeEvent<HTMLInputElement>) => void
@@ -46,6 +49,9 @@ interface OutProps {
   handleAiDisconnect: () => Promise<void>
   handleAiAsk: (chatUlid: string, question: string) => Promise<MessageAiOut | undefined>
   handleAiAnalytics: (target: AiAnalyticsTarget) => Promise<void>
+  handleAiBlogProofread: (html: string) => Promise<void>
+  handleAiBlogEditRemove: (index: number) => void
+  handleAiBlogEditClear: () => void
   handleAiHistorySave: (target: AiAnalyticsTarget) => Promise<void>
   handleAiHistoryDelete: (target: AiAnalyticsTarget, ulid: string) => Promise<void>
 }
@@ -74,6 +80,7 @@ export function useAi(props: Props = {}): OutProps {
   const [aiKey, setAiKey] = useState<string>('')
   const [aiAnalytics, setAiAnalytics] = useState<AnalyticsAiOut>()
   const [isAiSaved, setIsAiSaved] = useState<boolean>(false)
+  const [aiBlogEdits, setAiBlogEdits] = useState<BlogAiEditOut[]>([])
 
   const handleAiProvider = (e: ChangeEvent<HTMLSelectElement>) => setAiProvider(e.target.value as AiProvider)
   const handleAiKey = (e: ChangeEvent<HTMLInputElement>) => setAiKey(e.target.value)
@@ -119,6 +126,18 @@ export function useAi(props: Props = {}): OutProps {
     setIsAiSaved(false)
   }
 
+  const handleAiBlogProofread = async (html: string) => {
+    setIsAsking(true)
+    const ret = await postBlogAiProofread({ html })
+    setIsAsking(false)
+    if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
+    setAiBlogEdits(ret.value.edits)
+    if (ret.value.edits.length === 0) handleToast(t('textEditor.ai.empty'), false)
+  }
+
+  const handleAiBlogEditRemove = (index: number) => setAiBlogEdits((edits) => edits.filter((_, i) => i !== index))
+  const handleAiBlogEditClear = () => setAiBlogEdits([])
+
   const handleAiHistorySave = async (target: AiAnalyticsTarget) => {
     if (!aiAnalytics) return
     const params = aiHistoryParams(target)
@@ -136,5 +155,5 @@ export function useAi(props: Props = {}): OutProps {
     handleToast(Fetch.Delete, false)
   }
 
-  return { aiProvider, aiKey, isAiLoading, isAsking, aiAnalytics, isAiSaved, handleAiProvider, handleAiKey, handleAiConnect, handleAiDisconnect, handleAiAsk, handleAiAnalytics, handleAiHistorySave, handleAiHistoryDelete }
+  return { aiProvider, aiKey, isAiLoading, isAsking, aiAnalytics, aiBlogEdits, isAiSaved, handleAiProvider, handleAiKey, handleAiConnect, handleAiDisconnect, handleAiAsk, handleAiAnalytics, handleAiBlogProofread, handleAiBlogEditRemove, handleAiBlogEditClear, handleAiHistorySave, handleAiHistoryDelete }
 }

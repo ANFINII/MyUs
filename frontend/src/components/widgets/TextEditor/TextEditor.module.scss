@@ -12,6 +12,17 @@
   }
 }
 
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  .editor {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
 .editor {
   border: 1px solid rgb(200, 200, 200);
   border-radius: 6px;
@@ -99,6 +110,11 @@
     display: flex;
     align-items: center;
     margin-right: 14px;
+  }
+
+  .group_end {
+    margin-right: 0;
+    margin-left: auto;
   }
 
   .button {

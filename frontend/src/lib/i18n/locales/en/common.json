@@ -1275,6 +1275,24 @@
     "limit": "You can add up to 20 hashtags"
   },
   "textEditor": {
+    "ai": {
+      "title": "AI proofreading",
+      "proofread": "Proofread",
+      "retry": "Proofread again",
+      "apply": "Apply",
+      "ignore": "Ignore",
+      "applyAll": "Apply all",
+      "ignoreAll": "Ignore all",
+      "empty": "Nothing to fix was found",
+      "notFound": "The text has changed, so the part to fix was not found",
+      "note": "Your text is sent to the AI company you connected. Each change can be undone one by one.",
+      "kind": {
+        "Typo": "Typo",
+        "Notation": "Notation",
+        "Clarity": "Clarity",
+        "Structure": "Structure"
+      }
+    },
     "bold": "Bold",
     "italic": "Italic",
     "underline": "Underline",

@@ -1,8 +1,8 @@
-import { LARGE_UPLOAD_TIMEOUT_MS, apiClient } from 'lib/axios/internal'
+import { AI_TIMEOUT_MS, LARGE_UPLOAD_TIMEOUT_MS, apiClient } from 'lib/axios/internal'
 import { apiOut, ApiOut } from 'lib/error'
-import { VideoCreateIn, AudioCreateIn, BlogCreateIn, ComicCreateIn, PictureCreateIn, ChatCreateIn } from 'api/schema/media'
+import { VideoCreateIn, AudioCreateIn, BlogAiProofreadIn, BlogAiProofreadOut, BlogCreateIn, ComicCreateIn, PictureCreateIn, ChatCreateIn } from 'api/schema/media'
 import { MediaCreateOut } from 'api/schema/media/common'
-import { apiVideos, apiAudios, apiBlogs, apiComics, apiPictures, apiChats } from 'api/uri'
+import { apiVideos, apiAudios, apiBlogAiProofread, apiBlogs, apiComics, apiPictures, apiChats } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const postVideo = async (request: VideoCreateIn): Promise<ApiOut<MediaCreateOut>> => {
@@ -15,6 +15,10 @@ export const postAudio = async (request: AudioCreateIn): Promise<ApiOut<MediaCre
 
 export const postBlog = async (request: BlogCreateIn): Promise<ApiOut<MediaCreateOut>> => {
   return await apiOut(apiClient('form').post(apiBlogs, camelSnake(request)))
+}
+
+export const postBlogAiProofread = async (request: BlogAiProofreadIn): Promise<ApiOut<BlogAiProofreadOut>> => {
+  return await apiOut(apiClient('json', AI_TIMEOUT_MS).post(apiBlogAiProofread, camelSnake(request)))
 }
 
 export const postComic = async (request: ComicCreateIn): Promise<ApiOut<MediaCreateOut>> => {

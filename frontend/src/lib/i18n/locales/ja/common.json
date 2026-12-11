@@ -1258,6 +1258,24 @@
     "limit": "ハッシュタグは20個までです"
   },
   "textEditor": {
+    "ai": {
+      "title": "AI 添削",
+      "proofread": "添削する",
+      "retry": "もう一度添削",
+      "apply": "適用",
+      "ignore": "無視",
+      "applyAll": "すべて適用",
+      "ignoreAll": "すべて無視",
+      "empty": "直す所は見つかりませんでした",
+      "notFound": "本文が変わっていて、直す所が見つかりませんでした",
+      "note": "本文は、連携した AI の会社に送られます。適用は 1 つずつ元に戻せます。",
+      "kind": {
+        "Typo": "誤字",
+        "Notation": "表記",
+        "Clarity": "わかりやすさ",
+        "Structure": "構成"
+      }
+    },
     "bold": "太字",
     "italic": "斜体",
     "underline": "下線",
