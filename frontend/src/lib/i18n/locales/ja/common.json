@@ -1289,6 +1289,17 @@
       "formatKeep": "文章は変えず、書式だけ整える",
       "formatApply": "適用",
       "formatNote": "適用は 1 回の取り消しで元に戻せます。",
+      "formatGuide": "整える種類と、文章を変えるかどうかを、画面の中で決めて整えます。",
+      "formatRetry": "もう一度整える",
+      "formatEmpty": "「整える」を押すと、ここに結果が出ます",
+      "formatKinds": "整える種類　チェックで選べます",
+      "formatHint": {
+        "Heading": "太字だけの行を見出しにする",
+        "List": "並べた物事を箇条書きにする",
+        "Paragraph": "長い段落を話題ごとに分ける",
+        "Emphasis": "大事な一文を太字にする",
+        "Line": "話題の切れ目に入れる"
+      },
       "formatKind": {
         "Heading": "見出し",
         "List": "箇条書き",

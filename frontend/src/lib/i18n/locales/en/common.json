@@ -1306,6 +1306,17 @@
       "formatKeep": "Keep the text, change only the format",
       "formatApply": "Apply",
       "formatNote": "You can undo this with a single undo.",
+      "formatGuide": "Choose what to format and whether to keep the text, then format it in the window.",
+      "formatRetry": "Format again",
+      "formatEmpty": "Press Format to see the result here",
+      "formatKinds": "What to format",
+      "formatHint": {
+        "Heading": "Turn bold-only lines into headings",
+        "List": "Turn items in a row into a list",
+        "Paragraph": "Split long paragraphs by topic",
+        "Emphasis": "Bold the key sentence",
+        "Line": "Add a divider between topics"
+      },
       "formatKind": {
         "Heading": "Headings",
         "List": "Lists",
