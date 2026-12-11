@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { ChannelIn } from 'api/schema/channel'
 import { previewUrl } from 'utils/functions/file'
 import Avatar from 'components/parts/Avatar'
-import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
 import InputFile from 'components/parts/Input/File'
 import InputMembership from 'components/parts/Input/Membership'
@@ -16,6 +15,7 @@ import formStyle from '../../Form.module.scss'
 interface Membership {
   price: string
   action: string
+  isActive: boolean
   onClick: () => void
 }
 
@@ -53,9 +53,7 @@ export default function ChannelForm(props: Props): React.JSX.Element {
         <Input label={t('setting.channelCreate.name')} name="name" value={values.name} maxLength={50} required error={error} onChange={handleInput} />
         <Textarea label={t('setting.channelCreate.description')} name="description" className={formStyle.content} defaultValue={values.description} onChange={handleText} />
         {membership && (
-          <InputMembership label={t('setting.mypage.membership')} price={membership.price}>
-            <Button color="gold" size="s" name={membership.action} onClick={membership.onClick} />
-          </InputMembership>
+          <InputMembership label={t('setting.mypage.membership')} price={membership.price} action={membership.action} isActive={membership.isActive} onClick={membership.onClick} />
         )}
       </VStack>
     </form>

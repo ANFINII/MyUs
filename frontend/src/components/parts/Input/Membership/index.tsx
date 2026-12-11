@@ -1,20 +1,24 @@
+import cx from 'utils/functions/cx'
+import Button from 'components/parts/Button'
 import style from './Membership.module.scss'
 
 interface Props {
   label: string
   price: string
-  children: React.ReactNode
+  action: string
+  isActive?: boolean
+  onClick: () => void
 }
 
 export default function InputMembership(props: Props): React.JSX.Element {
-  const { label, price, children } = props
+  const { label, price, action, isActive = false, onClick } = props
 
   return (
     <div className={style.box}>
       <label className={style.label}>{label}</label>
-      <div className={style.member}>
+      <div className={cx(style.member, isActive && style.active)} onClick={onClick}>
         <span>{price}</span>
-        {children}
+        <Button color="gold" size="s" name={action} />
       </div>
     </div>
   )

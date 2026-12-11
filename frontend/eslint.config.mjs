@@ -199,6 +199,10 @@ export default [
     rules: { 'no-restricted-imports': partsImports(['Button', 'Input/SelectBox']) },
   },
   {
+    files: ['src/components/parts/Input/Membership/**'],
+    rules: { 'no-restricted-imports': partsImports(['Button']) },
+  },
+  {
     files: ['src/components/parts/DataTable/**'],
     rules: { 'no-restricted-imports': partsImports(['Input/CheckBox']) },
   },
