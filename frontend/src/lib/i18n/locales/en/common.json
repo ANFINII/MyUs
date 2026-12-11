@@ -137,7 +137,7 @@
     "pictureNotPurchased": "You have not bought this picture",
     "chatNotPurchased": "You need to buy this chat to join",
     "membershipPlanRequired": "You need the Premium plan or higher to open a membership",
-    "membershipSubscriberRequired": "You need at least 1,000 channel subscribers to open a membership",
+    "membershipSubscriberRequired": "You need at least 10,000 channel subscribers to open a membership",
     "membershipPriceRange": "Set the monthly price between 300 and 10,000",
     "limitedNotOpen": "Open a membership to make posts members-only",
     "membershipNotFound": "This channel does not have a membership",

@@ -137,7 +137,7 @@
     "pictureNotPurchased": "この画像を購入していません",
     "chatNotPurchased": "このチャットに参加するには購入が必要です",
     "membershipPlanRequired": "メンバーシップは Premium 以上のプランで開けます",
-    "membershipSubscriberRequired": "メンバーシップは、チャンネル登録者が 1,000 人以上で開けます",
+    "membershipSubscriberRequired": "メンバーシップは、チャンネル登録者が 10,000 人以上で開けます",
     "membershipPriceRange": "月額は 300〜10,000 の間にしてください",
     "limitedNotOpen": "メンバー限定は、メンバーシップを開くと選べます",
     "membershipNotFound": "このチャンネルはメンバーシップを開いていません",
