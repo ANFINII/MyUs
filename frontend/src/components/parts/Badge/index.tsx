@@ -14,7 +14,7 @@ export default function Badge(props: Props): React.JSX.Element {
   return (
     <span className={cx(style.badge, style[color], className)}>
       {icon}
-      <span className={style.label}>{label}</span>
+      {label}
     </span>
   )
 }
