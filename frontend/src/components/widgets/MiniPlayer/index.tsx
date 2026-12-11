@@ -61,9 +61,12 @@ export default function MiniPlayer(): React.JSX.Element {
         <MiniPlayerTitle key={current.ulid} href={`/media/audio/${current.ulid}`} title={current.title} />
         <span className={style.channel}>{current.channel.name}</span>
       </div>
-      <button ref={playlistRef} type="button" title={t('player.playlist')} className={cx(style.button, style.playlist, isPlaylist && style.open)} onClick={handlePlaylist}>
-        <IconPlaylist size="16" />
-      </button>
+      <div className={style.playlist}>
+        <button ref={playlistRef} type="button" title={t('player.playlist')} className={cx(style.button, isPlaylist && style.open)} onClick={handlePlaylist}>
+          <IconPlaylist size="16" />
+        </button>
+        {isPlaylist && <MiniPlayerPlaylist ref={panelRef} playlists={playlists} onPlaylist={handlePlaylistPlay} />}
+      </div>
       <button type="button" title={t('player.shuffle')} className={cx(style.button, style.shuffle, isShuffle && style.active)} onClick={toggleShuffle}>
         <IconShuffle size="16" />
       </button>
@@ -75,7 +78,6 @@ export default function MiniPlayer(): React.JSX.Element {
         <IconChevron size="16" type="right" />
       </button>
       <ButtonClose size="l" background="dark_gray" className={style.close} onClick={handleClose} />
-      {isPlaylist && <MiniPlayerPlaylist ref={panelRef} playlists={playlists} onPlaylist={handlePlaylistPlay} />}
     </div>
   )
 }

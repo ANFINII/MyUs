@@ -37,6 +37,12 @@
     flex: 1;
   }
 
+  .playlist {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+  }
+
   .button {
     display: flex;
     justify-content: center;
