@@ -47,7 +47,7 @@ flowchart LR
 - バックエンドは ASGI で HTTP と WebSocket の両方を受ける。本番は uvicorn、開発の `runserver` は Daphne
 - WebSocket のメッセージは Redis の Channel Layer で配る
 - メディアは、開発はローカルディスク、本番は S3 に置いて CloudFront から配信する
-- チャットとアナリティクスの AI は、ユーザーがカスタム設定に入れた自分の API キーで各社の API を呼ぶ
+- チャット・アナリティクス・ブログのエディタの AI は、ユーザーがカスタム設定に入れた自分の API キーで各社の API を呼ぶ
 
 ## バックエンド
 

@@ -241,6 +241,11 @@
   - 有料部分と値段の組み合わせの誤りは FE で出す
   - 詳細 `GET /media/blog/{ulid}` は、投稿者本人と買った人にだけ `paid_text` を返し、ほかの人には空にする。一覧には有料部分を入れない
   - 買う：`POST /payment/product/checkout` に `product.ulid` を送る。[payment.md](payment.md) の「Product」
+- 作成と編集の画面のエディタ `widgets/TextEditor` に、AI 連携を設定した人向けの AI がある。本文と有料部分のどちらのエディタにも付く。鍵と `Plan.is_ai` の条件は、チャットの AI と同じ。FE の状態と handler は `useAi` にまとめる
+  - 添削 `POST /media/blog/ai/proofread`・`ask_blog_proofread_ai`：誤字 `Typo`・表記ゆれ `Notation`・わかりやすさ `Clarity`・構成 `Structure` の提案を10件まで返す。AI の返事は JSON だけ受け、本文にない文字を指す提案は捨てる。FE は本文から `before` を探して、`after` に書き換える。構成の提案は読むだけ
+  - 整える `POST /media/blog/ai/format`・`ask_blog_format_ai`：見出し・箇条書き・段落・強調・区切り線から種類を選び、整えた HTML と変えた所を返す。`is_text_keep` が真のときは、本文の文字が変わっていれば結果を捨てる。FE は前後を並べたモーダルで見せ、適用は本文を差し替える 1 回の操作にする
+  - 選んだ文章の書き直し `POST /media/blog/ai/fix`・`ask_blog_fix_ai`：選んだ範囲の HTML と指示を送り、直した HTML を返す。文章の直しでない指示は `error.aiRejected`
+  - 内部の情報を答えさせない指示は、チャット・アナリティクスと共通の `domain/ai/guard.py` の `ai_guard`
 
 #### Comic（漫画）
 - メイン画像
