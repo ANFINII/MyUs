@@ -1,9 +1,9 @@
-import { useTranslation } from 'react-i18next'
 import { QuipOut } from 'api/schema/quip'
 import { useRouter } from 'components/hooks/useRouter'
 import Main from 'components/layout/Main'
-import Button from 'components/parts/Button'
+import QuipHeader from 'components/widgets/Quip/Header'
 import QuipItem from 'components/widgets/Quip/Item'
+import QuipTrend from 'components/widgets/Quip/Trend'
 import style from '../Quip.module.scss'
 
 interface Props {
@@ -14,17 +14,19 @@ export default function QuipDetail(props: Props): React.JSX.Element {
   const { data } = props
 
   const router = useRouter()
-  const { t } = useTranslation()
 
   const handleBack = () => router.push('/quip')
 
   return (
-    <Main title="Quip" size="m">
-      <div className={style.quip}>
-        <div>
-          <Button color="white" size="s" name={t('quip.back')} onClick={handleBack} />
+    <Main title="Quip" size="m" isHeader={false}>
+      <div className={style.page}>
+        <div className={style.main}>
+          <div className={style.quip}>
+            <QuipHeader title="Quip" href="/quip" />
+            <QuipItem quip={data} onDelete={handleBack} />
+          </div>
         </div>
-        <QuipItem quip={data} onDelete={handleBack} />
+        <QuipTrend className={style.side} />
       </div>
     </Main>
   )
