@@ -36,24 +36,24 @@ interface Props {
 }
 
 interface OutProps {
-  aiProvider: AiProvider
-  aiKey: string
   isAiLoading: boolean
   isAsking: boolean
+  isAiSaved: boolean
+  aiKey: string
+  aiProvider: AiProvider
   aiAnalytics?: AnalyticsAiOut
   aiBlogEdits: BlogAiEditOut[]
-  isAiSaved: boolean
   handleAiProvider: (e: ChangeEvent<HTMLSelectElement>) => void
   handleAiKey: (e: ChangeEvent<HTMLInputElement>) => void
   handleAiConnect: () => Promise<void>
   handleAiDisconnect: () => Promise<void>
   handleAiAsk: (chatUlid: string, question: string) => Promise<MessageAiOut | undefined>
   handleAiAnalytics: (target: AiAnalyticsTarget) => Promise<void>
+  handleAiHistorySave: (target: AiAnalyticsTarget) => Promise<void>
+  handleAiHistoryDelete: (target: AiAnalyticsTarget, ulid: string) => Promise<void>
   handleAiBlogProofread: (html: string) => Promise<void>
   handleAiBlogEditRemove: (index: number) => void
   handleAiBlogEditClear: () => void
-  handleAiHistorySave: (target: AiAnalyticsTarget) => Promise<void>
-  handleAiHistoryDelete: (target: AiAnalyticsTarget, ulid: string) => Promise<void>
 }
 
 const postAiAnalytics = async (target: AiAnalyticsTarget) => {
@@ -76,10 +76,10 @@ export function useAi(props: Props = {}): OutProps {
   const { handleToast } = useToast()
   const [isAiLoading, setIsAiLoading] = useState<boolean>(false)
   const [isAsking, setIsAsking] = useState<boolean>(false)
-  const [aiProvider, setAiProvider] = useState<AiProvider>(userCustom?.aiProvider ?? AiProvider.Gemini)
-  const [aiKey, setAiKey] = useState<string>('')
-  const [aiAnalytics, setAiAnalytics] = useState<AnalyticsAiOut>()
   const [isAiSaved, setIsAiSaved] = useState<boolean>(false)
+  const [aiKey, setAiKey] = useState<string>('')
+  const [aiProvider, setAiProvider] = useState<AiProvider>(userCustom?.aiProvider ?? AiProvider.Gemini)
+  const [aiAnalytics, setAiAnalytics] = useState<AnalyticsAiOut>()
   const [aiBlogEdits, setAiBlogEdits] = useState<BlogAiEditOut[]>([])
 
   const handleAiProvider = (e: ChangeEvent<HTMLSelectElement>) => setAiProvider(e.target.value as AiProvider)
@@ -126,18 +126,6 @@ export function useAi(props: Props = {}): OutProps {
     setIsAiSaved(false)
   }
 
-  const handleAiBlogProofread = async (html: string) => {
-    setIsAsking(true)
-    const ret = await postBlogAiProofread({ html })
-    setIsAsking(false)
-    if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
-    setAiBlogEdits(ret.value.edits)
-    if (ret.value.edits.length === 0) handleToast(t('textEditor.ai.empty'), false)
-  }
-
-  const handleAiBlogEditRemove = (index: number) => setAiBlogEdits((edits) => edits.filter((_, i) => i !== index))
-  const handleAiBlogEditClear = () => setAiBlogEdits([])
-
   const handleAiHistorySave = async (target: AiAnalyticsTarget) => {
     if (!aiAnalytics) return
     const params = aiHistoryParams(target)
@@ -155,5 +143,17 @@ export function useAi(props: Props = {}): OutProps {
     handleToast(Fetch.Delete, false)
   }
 
-  return { aiProvider, aiKey, isAiLoading, isAsking, aiAnalytics, aiBlogEdits, isAiSaved, handleAiProvider, handleAiKey, handleAiConnect, handleAiDisconnect, handleAiAsk, handleAiAnalytics, handleAiBlogProofread, handleAiBlogEditRemove, handleAiBlogEditClear, handleAiHistorySave, handleAiHistoryDelete }
+  const handleAiBlogProofread = async (html: string) => {
+    setIsAsking(true)
+    const ret = await postBlogAiProofread({ html })
+    setIsAsking(false)
+    if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
+    setAiBlogEdits(ret.value.edits)
+    if (ret.value.edits.length === 0) handleToast(t('textEditor.ai.empty'), false)
+  }
+
+  const handleAiBlogEditRemove = (index: number) => setAiBlogEdits((edits) => edits.filter((_, i) => i !== index))
+  const handleAiBlogEditClear = () => setAiBlogEdits([])
+
+  return { isAiLoading, isAsking, isAiSaved, aiKey, aiProvider, aiAnalytics, aiBlogEdits, handleAiProvider, handleAiKey, handleAiConnect, handleAiDisconnect, handleAiAsk, handleAiAnalytics, handleAiHistorySave, handleAiHistoryDelete, handleAiBlogProofread, handleAiBlogEditRemove, handleAiBlogEditClear }
 }
