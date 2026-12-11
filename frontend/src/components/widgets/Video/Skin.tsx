@@ -27,14 +27,12 @@ import { HlsJsVideo } from '@videojs/react/media/hlsjs-video'
 import { MediaType } from 'utils/constants/enum'
 import { barColorMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
-import { formatTime } from 'utils/functions/datetime'
 import { SKIP_SECONDS, getVolume, saveVolume } from 'utils/functions/media/common'
 import { clearResumeTime, getResumeTime, saveResumeTime, sceneThumbnails } from 'utils/functions/media/video'
 import { useFullscreenLandscape } from 'components/hooks/useFullscreenLandscape'
 import { useUser } from 'components/hooks/useUser'
 import { useVideoPip } from 'components/hooks/useVideoPip'
 import { useWatch } from 'components/hooks/useWatch'
-import ButtonClose from 'components/parts/Button/Close'
 import IconFullscreen from 'components/parts/Icon/Fullscreen'
 import IconPlay from 'components/parts/Icon/Play'
 import IconSkip from 'components/parts/Icon/Skip'
@@ -74,7 +72,6 @@ export default function VideoSkin(props: Props): React.JSX.Element {
   const mediaRef = useRef<HTMLVideoElement>(null)
   const savedTimeRef = useRef<number>(0)
   const nextBreakRef = useRef<number>(AD_BREAK_SECONDS)
-  const [resumeTime, setResumeTime] = useState<number>(0)
   const [isBreak, setIsBreak] = useState<boolean>(false)
 
   const thumbnails = sceneThumbnails(scene, duration)
@@ -102,7 +99,9 @@ export default function VideoSkin(props: Props): React.JSX.Element {
     media.volume = getVolume()
     if (isAdvertise) return
     const time = getResumeTime(ulid)
-    if (time >= RESUME_MIN_SECONDS && time <= media.duration - RESUME_MIN_SECONDS) setResumeTime(time)
+    if (time < RESUME_MIN_SECONDS || time > media.duration - RESUME_MIN_SECONDS) return
+    media.currentTime = time
+    nextBreakRef.current = (Math.floor(time / AD_BREAK_SECONDS) + 1) * AD_BREAK_SECONDS
   }
 
   const handleVolumeChange = (e: SyntheticEvent<HTMLVideoElement>) => saveVolume(e.currentTarget.volume)
@@ -111,7 +110,6 @@ export default function VideoSkin(props: Props): React.JSX.Element {
     const media = e.currentTarget
     const current = media.currentTime
     handleWatchTimeUpdate(current, media.duration)
-    if (resumeTime > 0 && current >= resumeTime) setResumeTime(0)
     if (renderBreak && current >= nextBreakRef.current && current < media.duration - AD_BREAK_END_SECONDS) {
       nextBreakRef.current = (Math.floor(current / AD_BREAK_SECONDS) + 1) * AD_BREAK_SECONDS
       media.pause()
@@ -132,16 +130,6 @@ export default function VideoSkin(props: Props): React.JSX.Element {
     handleWatchPause()
     clearResumeTime(ulid)
   }
-
-  const handleResume = async () => {
-    const time = resumeTime
-    setResumeTime(0)
-    nextBreakRef.current = (Math.floor(time / AD_BREAK_SECONDS) + 1) * AD_BREAK_SECONDS
-    await store.seek(time)
-    await store.play()
-  }
-
-  const handleResumeClose = () => setResumeTime(0)
 
   const handleBreakEnd = async () => {
     setIsBreak(false)
@@ -199,16 +187,6 @@ export default function VideoSkin(props: Props): React.JSX.Element {
       <SeekIndicator.Root className={style.seek_indicator} aria-hidden="true">
         <SeekIndicator.Value />
       </SeekIndicator.Root>
-
-      {resumeTime > 0 && (
-        <div className={style.resume}>
-          <span>{t('video.resumeMessage', { time: formatTime(resumeTime) })}</span>
-          <button type="button" className={style.resume_play} onClick={handleResume}>
-            {t('video.resumePlay')}
-          </button>
-          <ButtonClose title={t('action.close')} background="dark" onClick={handleResumeClose} />
-        </div>
-      )}
 
       <Controls.Root>
         <Controls.Content className={style.content}>
