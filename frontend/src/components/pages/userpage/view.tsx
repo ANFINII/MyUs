@@ -26,7 +26,7 @@ import ExImage from 'components/parts/ExImage'
 import IconAdvertise from 'components/parts/Icon/Advertise'
 import IconGrid from 'components/parts/Icon/Grid'
 import IconInfo from 'components/parts/Icon/Info'
-import IconList from 'components/parts/Icon/List'
+import IconLayers from 'components/parts/Icon/Layers'
 import IconPlaylist from 'components/parts/Icon/Playlist'
 import IconQuip from 'components/parts/Icon/Quip'
 import Tabs from 'components/parts/Tabs'
@@ -88,7 +88,7 @@ export default function Userpage(props: Props): React.JSX.Element {
     { key: UserpageTab.Info, label: t('media.userpage.info'), icon: <IconInfo size="18" /> },
     { key: UserpageTab.Posts, label: t('media.posts'), icon: <IconGrid size="18" /> },
     { key: UserpageTab.Quip, label: t('media.userpage.quip'), icon: <IconQuip size="18" type="line" /> },
-    { key: UserpageTab.Series, label: t('media.userpage.series'), icon: <IconList size="18" /> },
+    { key: UserpageTab.Series, label: t('media.userpage.series'), icon: <IconLayers size="18" /> },
     { key: UserpageTab.Playlist, label: t('media.userpage.playlist'), icon: <IconPlaylist size="18" /> },
     { key: UserpageTab.Advertise, label: t('media.userpage.advertise'), icon: <IconAdvertise size="18" /> },
   ]
