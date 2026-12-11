@@ -9,5 +9,20 @@
     overflow-y: hidden;
     resize: none;
     @include input.control;
+
+    &.s {
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    &.m {
+      max-height: 390px;
+      overflow-y: auto;
+    }
+
+    &.l {
+      max-height: 600px;
+      overflow-y: auto;
+    }
   }
 }

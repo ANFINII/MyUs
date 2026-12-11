@@ -27,7 +27,6 @@ import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import LimitedToggle from 'components/widgets/LimitedToggle'
 import SaleInput from 'components/widgets/SaleInput'
-import style from '../../Form.module.scss'
 
 interface Props {
   channels: ChannelOut[]
@@ -108,7 +107,7 @@ export default function ManageChatEdit(props: Props): React.JSX.Element {
           <Select label={t('manage.form.channel')} name="channelUlid" value={data.channel.ulid} options={channelOptions} disabled />
           <Select label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} value={values.title} required error={error} onChange={handleInput} />
-          <Textarea label={t('manage.form.content')} name="content" className={style.content} value={values.content} required error={error} onChange={handleText} />
+          <Textarea label={t('manage.form.content')} name="content" maxHeight="m" value={values.content} required error={error} onChange={handleText} />
           <DateSelect label={t('manage.form.period')} value={values.endsOn} mode="future" onChange={handleEndsOn} onClear={handleEndsOnClear} />
           <InputFile label={t('manage.form.thumbnail')} accept="image/*" onChange={handleThumbnail} />
           <SaleInput

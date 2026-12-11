@@ -10,7 +10,6 @@ import Textarea from 'components/parts/Input/Textarea'
 import HStack from 'components/parts/Stack/Horizontal'
 import VStack from 'components/parts/Stack/Vertical'
 import style from './ChannelForm.module.scss'
-import formStyle from '../../Form.module.scss'
 
 interface Membership {
   price: string
@@ -51,7 +50,7 @@ export default function ChannelForm(props: Props): React.JSX.Element {
           </HStack>
         </div>
         <Input label={t('setting.channelCreate.name')} name="name" value={values.name} maxLength={50} required error={error} onChange={handleInput} />
-        <Textarea label={t('setting.channelCreate.description')} name="description" className={formStyle.content} defaultValue={values.description} onChange={handleText} />
+        <Textarea label={t('setting.channelCreate.description')} name="description" maxHeight="m" defaultValue={values.description} onChange={handleText} />
         {membership && (
           <InputMembership label={t('setting.mypage.membership')} price={membership.price} action={membership.action} isActive={membership.isActive} onClick={membership.onClick} />
         )}
