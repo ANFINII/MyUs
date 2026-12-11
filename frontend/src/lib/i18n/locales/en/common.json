@@ -1328,9 +1328,7 @@
     "autoQuality": "Auto",
     "settings": "Settings",
     "theater": "Theater mode",
-    "theaterExit": "Exit theater mode",
-    "resumeMessage": "You stopped at {{time}} last time",
-    "resumePlay": "Resume"
+    "theaterExit": "Exit theater mode"
   },
   "advertise": {
     "globalLabel": "PR",
@@ -2024,7 +2022,7 @@
           },
           "resume": {
             "q": "Can I continue a video where I left off?",
-            "a": "Your browser remembers where you stopped, and the next time you open the video, you're asked whether to continue. Up to 50 videos are remembered."
+            "a": "Your browser remembers where you stopped, and the next time you open the video, it continues from there automatically. Up to 50 videos are remembered."
           },
           "cancel": {
             "q": "If I cancel, are my series and playlists deleted?",
