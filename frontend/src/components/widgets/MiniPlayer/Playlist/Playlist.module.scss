@@ -81,7 +81,7 @@
     }
 
     &.current .name {
-      color: rgb(80, 200, 120);
+      color: rgb(0, 240, 240);
     }
   }
 
@@ -144,7 +144,7 @@
     i {
       width: 3px;
       border-radius: 1px;
-      background: rgb(80, 200, 120);
+      background: rgb(0, 240, 240);
 
       &:nth-child(1) {
         height: 60%;
