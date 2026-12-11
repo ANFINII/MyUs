@@ -6781,6 +6781,162 @@
         }
       }
     },
+    "/api/media/blog/ai/proofread": {
+      "post": {
+        "operationId": "myus_adapter_inbound_media_main_blog_router_create_ai_proofread",
+        "summary": "Create Ai Proofread",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BlogAiProofreadOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Blog"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BlogAiProofreadIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/media/blog/ai/format": {
+      "post": {
+        "operationId": "myus_adapter_inbound_media_main_blog_router_create_ai_format",
+        "summary": "Create Ai Format",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BlogAiFormatOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Blog"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BlogAiFormatIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/media/blog/ai/fix": {
+      "post": {
+        "operationId": "myus_adapter_inbound_media_main_blog_router_create_ai_fix",
+        "summary": "Create Ai Fix",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BlogAiFixOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Blog"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BlogAiFixIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
     "/api/media/blog/me": {
       "get": {
         "operationId": "myus_adapter_inbound_media_main_blog_router_list_me",
@@ -17217,6 +17373,197 @@
           "items"
         ],
         "title": "BlogListOut",
+        "type": "object"
+      },
+      "AiBlogEditKind": {
+        "enum": [
+          "Typo",
+          "Notation",
+          "Clarity",
+          "Structure"
+        ],
+        "title": "AiBlogEditKind",
+        "type": "string"
+      },
+      "BlogAiEditOut": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/AiBlogEditKind"
+          },
+          "before": {
+            "title": "Before",
+            "type": "string"
+          },
+          "after": {
+            "title": "After",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "before",
+          "after",
+          "reason"
+        ],
+        "title": "BlogAiEditOut",
+        "type": "object"
+      },
+      "BlogAiProofreadOut": {
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/AiProvider"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "edits": {
+            "items": {
+              "$ref": "#/components/schemas/BlogAiEditOut"
+            },
+            "title": "Edits",
+            "type": "array"
+          }
+        },
+        "required": [
+          "provider",
+          "model",
+          "edits"
+        ],
+        "title": "BlogAiProofreadOut",
+        "type": "object"
+      },
+      "BlogAiProofreadIn": {
+        "properties": {
+          "html": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "title": "Html",
+            "type": "string"
+          }
+        },
+        "required": [
+          "html"
+        ],
+        "title": "BlogAiProofreadIn",
+        "type": "object"
+      },
+      "BlogAiFormatOut": {
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/AiProvider"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "html": {
+            "title": "Html",
+            "type": "string"
+          },
+          "changes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Changes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "provider",
+          "model",
+          "html",
+          "changes"
+        ],
+        "title": "BlogAiFormatOut",
+        "type": "object"
+      },
+      "AiBlogFormatKind": {
+        "enum": [
+          "Heading",
+          "List",
+          "Paragraph",
+          "Emphasis",
+          "Line"
+        ],
+        "title": "AiBlogFormatKind",
+        "type": "string"
+      },
+      "BlogAiFormatIn": {
+        "properties": {
+          "html": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "title": "Html",
+            "type": "string"
+          },
+          "kinds": {
+            "items": {
+              "$ref": "#/components/schemas/AiBlogFormatKind"
+            },
+            "minItems": 1,
+            "title": "Kinds",
+            "type": "array"
+          },
+          "is_text_keep": {
+            "title": "Is Text Keep",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "html",
+          "kinds",
+          "is_text_keep"
+        ],
+        "title": "BlogAiFormatIn",
+        "type": "object"
+      },
+      "BlogAiFixOut": {
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/AiProvider"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "html": {
+            "title": "Html",
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider",
+          "model",
+          "html"
+        ],
+        "title": "BlogAiFixOut",
+        "type": "object"
+      },
+      "BlogAiFixIn": {
+        "properties": {
+          "html": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "title": "Html",
+            "type": "string"
+          },
+          "instruction": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Instruction",
+            "type": "string"
+          }
+        },
+        "required": [
+          "html",
+          "instruction"
+        ],
+        "title": "BlogAiFixIn",
         "type": "object"
       },
       "BlogDetailOut": {

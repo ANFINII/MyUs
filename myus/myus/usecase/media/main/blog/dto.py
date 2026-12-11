@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from datetime import datetime
 from myus.domain.product.data import ProductData
+from myus.utils.enum.ai import AiBlogEditKind, AiProvider
 from myus.utils.enum.payment import SaleStatus
 from ...dto import MediaDetailDTO
 from ...interaction.comment.dto import CommentDTO
@@ -45,3 +46,33 @@ class BlogDetailDTO(MediaDetailDTO):
     is_purchased: bool
     comments: list[CommentDTO]
     product: ProductData | None
+
+
+@dataclass(frozen=True, slots=True)
+class BlogAiEditDTO:
+    kind: AiBlogEditKind
+    before: str
+    after: str
+    reason: str
+
+
+@dataclass(frozen=True, slots=True)
+class BlogAiProofreadDTO:
+    provider: AiProvider
+    model: str
+    edits: list[BlogAiEditDTO]
+
+
+@dataclass(frozen=True, slots=True)
+class BlogAiFormatDTO:
+    provider: AiProvider
+    model: str
+    html: str
+    changes: list[str]
+
+
+@dataclass(frozen=True, slots=True)
+class BlogAiFixDTO:
+    provider: AiProvider
+    model: str
+    html: str
