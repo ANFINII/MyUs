@@ -10,19 +10,19 @@ from myus.domain.message.interface import FilterOption, MessageInterface, PageOp
 from myus.injectors.container import injector
 from myus.utils.common.logger import log
 from myus.utils.common.result import FatalError, ForbiddenError, NotFoundError, Result, ValidationError, WriteError
-from myus.utils.enum.ai import AiBlogEditKind, AiBlogFormatKind
+from myus.utils.enum.ai import AiBlogDesignKind, AiBlogDesignMood, AiBlogEditKind, AiBlogFormatKind
 from myus.utils.enum.analytics import AnalyticsAiTarget, AnalyticsCompareMetric, AnalyticsPeriod
 from myus.utils.enum.media import MediaType
 from myus.utils.functions.common import remove_ai_heads, html_text
 from myus.utils.functions.crypto import decrypt_secret
-from myus.utils.functions.map import ai_model
+from myus.utils.functions.map import ai_design_kind, ai_design_mood, ai_model
 from ..analytics.core import get_analytics, get_analytics_compare, get_media_analytics
 from ..analytics.dto import AnalyticsAiDTO, AnalyticsAiHistoryCreateDTO
 from ..media.interaction.message.dto import MessageAiDTO
-from ..media.main.blog.dto import BlogAiEditDTO, BlogAiFixDTO, BlogAiFormatDTO, BlogAiProofreadDTO
+from ..media.main.blog.dto import BlogAiDesignDTO, BlogAiEditDTO, BlogAiFixDTO, BlogAiFormatDTO, BlogAiProofreadDTO
 from ..payment.membership.convert import get_chat_joinable_data
 from ..user.convert import get_ai_repository, get_author_map_data
-from .convert import convert_ai_json, convert_analytics_prompt, convert_compare_prompt, convert_media_analytics_prompt, get_ai_data
+from .convert import convert_ai_json, convert_design_palette, convert_analytics_prompt, convert_compare_prompt, convert_media_analytics_prompt, get_ai_data
 
 
 AI_MESSAGE_LIMIT = 50
@@ -68,6 +68,20 @@ AI_BLOG_FORMAT_SYSTEM = AI_BLOG_COMMON + """
 - Emphasis: 大事な一文を太字にする。付けすぎない
 - Line: 話題の切れ目に区切り線を入れる"""
 
+AI_BLOG_DESIGN_SYSTEM = AI_BLOG_COMMON + """
+本文の HTML に、色と線だけを付けて、見た目を整えた HTML にして、次の形で返してください。
+{"html": "デザインした HTML", "changes": ["変えた所を短く 1 行ずつ"]}
+文章は一字も変えないでください。文字を足す・消す・言い換えることは禁止です。
+色は、<palette> に書いた色だけを、書いてある書き方のまま使ってください。
+使える付け方は次だけです。
+- 段落・見出しの線: p・h1〜h5 に data-line-place="left" か "bottom"、data-line-style="solid"・"double"・"dotted"・"dashed" のどれか、style="--line-color: 色"。"accent" は bottom のときだけ使えます。
+- 区切り線: <hr data-line-place="divider" data-line-style="solid" style="--line-color: 色"> の形で、data-line-style は同じ 4 つから選ぶ
+- 蛍光ペン: <mark data-color="色" style="background-color: 色; color: inherit">文字</mark>
+- 文字の色: <span style="color: 色">文字</span>
+- 引用: <blockquote> で段落を囲む
+<kinds> に書いた種類だけをしてください。画像・リンクの先・コードブロックの中身・既に付いている色は、そのまま残してください。
+<mood> の雰囲気に合わせてください。"""
+
 AI_BLOG_FIX_SYSTEM = AI_BLOG_COMMON + """
 <blog> の中の本文を、<instruction> の指示に合わせて直し、次の形で返してください。
 {"html": "直した HTML"}
@@ -75,6 +89,7 @@ HTML のタグと属性は、元にあるものだけを使ってください。
 <instruction> が文章の直し方の指示ではないとき、たとえば MyUs の仕組みや仕様を聞く文のときは、直さずに {"html": ""} を返してください。"""
 
 BLOG_AI_EDIT_MAX = 10
+BLOG_AI_COLOR_PATTERN = re.compile(r"rgb\(\d+, \d+, \d+\)")
 
 
 @Result.shield_exception()
@@ -288,6 +303,39 @@ def ask_blog_format_ai(user_id: int, html: str, kinds: list[AiBlogFormatKind], i
 
     changes = [c for c in obj["changes"] if isinstance(c, str)]
     data = BlogAiFormatDTO(provider=ai.provider, model=ai_model(ai.provider), html=obj["html"], changes=changes)
+    return Result.ok(data)
+
+
+@Result.shield_exception()
+def ask_blog_design_ai(user_id: int, html: str, color: str, mood: AiBlogDesignMood, kinds: list[AiBlogDesignKind]) -> Result[BlogAiDesignDTO, WriteError]:
+    ai_ret = get_ai_data(user_id)
+    if ai_ret.is_err:
+        return Result.err(ai_ret.err_value)
+
+    ai = ai_ret.ok_value
+    palette = convert_design_palette(color)
+    prompt = "\n".join(["<blog>", html, "</blog>", "", "<palette>", *palette, "</palette>", "", f"<mood>{ai_design_mood(mood)}</mood>", "<kinds>", *[ai_design_kind(k) for k in kinds], "</kinds>"])
+    generate_ret = get_ai_repository(ai.provider).generate(decrypt_secret(ai.encrypted_key), AI_BLOG_DESIGN_SYSTEM, prompt)
+    if generate_ret.is_err:
+        log.warning("generate failed", user_id=user_id, provider=ai.provider)
+        return Result.err(ValidationError("error.aiFailed"))
+
+    raw = generate_ret.ok_value
+    obj = convert_ai_json(raw)
+    if obj is None or not isinstance(obj.get("html"), str) or obj["html"] == "" or not isinstance(obj.get("changes"), list):
+        return Result.err(ValidationError("error.aiFailed"))
+
+    if _blog_text(obj["html"]) != _blog_text(html):
+        log.warning("text changed", user_id=user_id, provider=ai.provider)
+        return Result.err(ValidationError("error.aiFailed"))
+
+    allowed = set(palette) | set(BLOG_AI_COLOR_PATTERN.findall(html))
+    if not set(BLOG_AI_COLOR_PATTERN.findall(obj["html"])) <= allowed:
+        log.warning("color changed", user_id=user_id, provider=ai.provider)
+        return Result.err(ValidationError("error.aiFailed"))
+
+    changes = [c for c in obj["changes"] if isinstance(c, str)]
+    data = BlogAiDesignDTO(provider=ai.provider, model=ai_model(ai.provider), html=obj["html"], changes=changes)
     return Result.ok(data)
 
 

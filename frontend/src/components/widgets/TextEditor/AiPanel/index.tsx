@@ -7,10 +7,11 @@ import cx from 'utils/functions/cx'
 import { findTextRange, selectionHtml } from 'utils/functions/media/blog'
 import { useAi } from 'components/hooks/useAi'
 import { useToast } from 'components/hooks/useToast'
+import Design from './Design'
 import Format from './Format'
 import style from './AiPanel.module.scss'
 
-type TabType = 'proofread' | 'format'
+type TabType = 'proofread' | 'format' | 'design'
 type ScopeType = 'all' | 'selection'
 type FilterType = 'all' | AiBlogEditKind
 
@@ -75,8 +76,12 @@ export default function AiPanel(props: Props): React.JSX.Element {
         <button type="button" className={cx(style.tab, tab === 'format' && style.tab_active)} onClick={() => setTab('format')}>
           {t('textEditor.ai.tabFormat')}
         </button>
+        <button type="button" className={cx(style.tab, tab === 'design' && style.tab_active)} onClick={() => setTab('design')}>
+          {t('textEditor.ai.tabDesign')}
+        </button>
       </div>
       {tab === 'format' && <Format editor={editor} />}
+      {tab === 'design' && <Design editor={editor} />}
       {tab === 'proofread' && (
         <div className={style.body}>
           <div className={style.row}>

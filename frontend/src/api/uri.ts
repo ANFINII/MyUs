@@ -101,6 +101,7 @@ export const apiBlogs = base + '/media/blog'
 export const apiBlog = (ulid: string) => base + `/media/blog/${ulid}`
 export const apiBlogAiProofread = base + '/media/blog/ai/proofread'
 export const apiBlogAiFormat = base + '/media/blog/ai/format'
+export const apiBlogAiDesign = base + '/media/blog/ai/design'
 export const apiBlogAiFix = base + '/media/blog/ai/fix'
 
 export const apiComicsMe = base + '/media/comic/me'

@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Annotated
 from pydantic import BaseModel, Field
-from myus.utils.enum.ai import AiBlogEditKind, AiBlogFormatKind, AiProvider
+from myus.utils.enum.ai import AiBlogDesignKind, AiBlogDesignMood, AiBlogEditKind, AiBlogFormatKind, AiProvider
 from myus.utils.enum.payment import SaleStatus
 from ..schema import MediaOut, MediaDetailOut, MediaSeriesOut
 from ...interaction.comment.schema import CommentOut
@@ -93,6 +93,20 @@ class BlogAiFormatIn(BaseModel):
 
 
 class BlogAiFormatOut(BaseModel):
+    provider: AiProvider
+    model: str
+    html: str
+    changes: list[str]
+
+
+class BlogAiDesignIn(BaseModel):
+    html: Annotated[str, Field(min_length=1, max_length=BLOG_AI_HTML_MAX)]
+    color: Annotated[str, Field(pattern=r"^(#[0-9a-fA-F]{6}|rgb\(\d{1,3}, \d{1,3}, \d{1,3}\))$")]
+    mood: AiBlogDesignMood
+    kinds: Annotated[list[AiBlogDesignKind], Field(min_length=1)]
+
+
+class BlogAiDesignOut(BaseModel):
     provider: AiProvider
     model: str
     html: str

@@ -1,7 +1,7 @@
 import { AI_TIMEOUT_MS, apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { BlogAiFixIn, BlogAiFixOut, BlogAiFormatIn, BlogAiFormatOut, BlogAiProofreadIn, BlogAiProofreadOut } from 'api/schema/media'
-import { apiBlogAiFix, apiBlogAiFormat, apiBlogAiProofread } from 'api/uri'
+import { BlogAiDesignIn, BlogAiDesignOut, BlogAiFixIn, BlogAiFixOut, BlogAiFormatIn, BlogAiFormatOut, BlogAiProofreadIn, BlogAiProofreadOut } from 'api/schema/media'
+import { apiBlogAiDesign, apiBlogAiFix, apiBlogAiFormat, apiBlogAiProofread } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
 export const postBlogAiProofread = async (request: BlogAiProofreadIn): Promise<ApiOut<BlogAiProofreadOut>> => {
@@ -10,6 +10,10 @@ export const postBlogAiProofread = async (request: BlogAiProofreadIn): Promise<A
 
 export const postBlogAiFormat = async (request: BlogAiFormatIn): Promise<ApiOut<BlogAiFormatOut>> => {
   return await apiOut(apiClient('json', AI_TIMEOUT_MS).post(apiBlogAiFormat, camelSnake(request)))
+}
+
+export const postBlogAiDesign = async (request: BlogAiDesignIn): Promise<ApiOut<BlogAiDesignOut>> => {
+  return await apiOut(apiClient('json', AI_TIMEOUT_MS).post(apiBlogAiDesign, camelSnake(request)))
 }
 
 export const postBlogAiFix = async (request: BlogAiFixIn): Promise<ApiOut<BlogAiFixOut>> => {

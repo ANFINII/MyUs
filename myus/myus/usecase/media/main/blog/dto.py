@@ -72,6 +72,14 @@ class BlogAiFormatDTO:
 
 
 @dataclass(frozen=True, slots=True)
+class BlogAiDesignDTO:
+    provider: AiProvider
+    model: str
+    html: str
+    changes: list[str]
+
+
+@dataclass(frozen=True, slots=True)
 class BlogAiFixDTO:
     provider: AiProvider
     model: str
