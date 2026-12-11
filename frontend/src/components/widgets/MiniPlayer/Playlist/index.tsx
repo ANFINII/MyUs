@@ -5,8 +5,8 @@ import cx from 'utils/functions/cx'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
 import ExImage from 'components/parts/ExImage'
 import IconPlaylist from 'components/parts/Icon/Playlist'
-import Link from 'components/parts/Link'
 import Empty from 'components/widgets/Status/Empty'
+import TextLink from 'components/widgets/TextLink'
 import style from './Playlist.module.scss'
 
 interface Props {
@@ -71,9 +71,7 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
       <div className={style.footer}>
         <span>{t('player.playlistHint')}</span>
         {playlistUlid && (
-          <Link href={`/userpage/playlist/${playlistUlid}`} className={style.link}>
-            {t('player.playlistAll')}
-          </Link>
+          <TextLink href={`/userpage/playlist/${playlistUlid}`}>{t('player.playlistAll')}</TextLink>
         )}
       </div>
     </div>
