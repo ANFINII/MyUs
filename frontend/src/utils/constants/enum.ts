@@ -38,6 +38,14 @@ export enum AiBlogEditKind {
   Structure = 'Structure',
 }
 
+export enum AiBlogFormatKind {
+  Heading = 'Heading',
+  List = 'List',
+  Paragraph = 'Paragraph',
+  Emphasis = 'Emphasis',
+  Line = 'Line',
+}
+
 export enum BarColor {
   Default = 'Default',
   Cyan = 'Cyan',

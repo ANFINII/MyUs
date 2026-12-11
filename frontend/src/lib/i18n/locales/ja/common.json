@@ -1259,7 +1259,7 @@
   },
   "textEditor": {
     "ai": {
-      "title": "AI 添削",
+      "title": "AI で添削・整える",
       "proofread": "添削する",
       "retry": "もう一度添削",
       "apply": "適用",
@@ -1269,6 +1269,22 @@
       "empty": "直す所は見つかりませんでした",
       "notFound": "本文が変わっていて、直す所が見つかりませんでした",
       "note": "本文は、連携した AI の会社に送られます。適用は 1 つずつ元に戻せます。",
+      "tabProofread": "添削",
+      "tabFormat": "整える",
+      "format": "整える",
+      "formatTitle": "AI で整える",
+      "formatBefore": "今",
+      "formatAfter": "整えたあと",
+      "formatKeep": "文章は変えず、書式だけ整える",
+      "formatApply": "適用",
+      "formatNote": "適用は 1 回の取り消しで元に戻せます。",
+      "formatKind": {
+        "Heading": "見出し",
+        "List": "箇条書き",
+        "Paragraph": "段落",
+        "Emphasis": "強調",
+        "Line": "区切り線"
+      },
       "kind": {
         "Typo": "誤字",
         "Notation": "表記",

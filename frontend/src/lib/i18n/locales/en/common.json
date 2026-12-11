@@ -1276,7 +1276,7 @@
   },
   "textEditor": {
     "ai": {
-      "title": "AI proofreading",
+      "title": "AI proofreading and formatting",
       "proofread": "Proofread",
       "retry": "Proofread again",
       "apply": "Apply",
@@ -1286,6 +1286,22 @@
       "empty": "Nothing to fix was found",
       "notFound": "The text has changed, so the part to fix was not found",
       "note": "Your text is sent to the AI company you connected. Each change can be undone one by one.",
+      "tabProofread": "Proofread",
+      "tabFormat": "Format",
+      "format": "Format",
+      "formatTitle": "Format with AI",
+      "formatBefore": "Before",
+      "formatAfter": "After",
+      "formatKeep": "Keep the text, change only the format",
+      "formatApply": "Apply",
+      "formatNote": "You can undo this with a single undo.",
+      "formatKind": {
+        "Heading": "Headings",
+        "List": "Lists",
+        "Paragraph": "Paragraphs",
+        "Emphasis": "Emphasis",
+        "Line": "Dividers"
+      },
       "kind": {
         "Typo": "Typo",
         "Notation": "Notation",

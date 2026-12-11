@@ -2,7 +2,7 @@ import { MediaCreateIn, MediaDetailOut, MediaOut, MediaSeriesOut, MediaUpdateIn 
 import { CommentOut } from 'api/schema/media/interaction/comment'
 import { MessageOut } from 'api/schema/media/interaction/message'
 import { ProductOut } from 'api/schema/payment'
-import { AiBlogEditKind, AiProvider, EncodeStatus, SaleStatus } from 'utils/constants/enum'
+import { AiBlogEditKind, AiBlogFormatKind, AiProvider, EncodeStatus, SaleStatus } from 'utils/constants/enum'
 
 export interface VideoCreateIn extends MediaCreateIn {
   videoUpload: string
@@ -192,6 +192,19 @@ export interface BlogAiProofreadOut {
   provider: AiProvider
   model: string
   edits: BlogAiEditOut[]
+}
+
+export interface BlogAiFormatIn {
+  html: string
+  kinds: AiBlogFormatKind[]
+  isTextKeep: boolean
+}
+
+export interface BlogAiFormatOut {
+  provider: AiProvider
+  model: string
+  html: string
+  changes: string[]
 }
 
 export interface ComicCreateIn extends MediaCreateIn {

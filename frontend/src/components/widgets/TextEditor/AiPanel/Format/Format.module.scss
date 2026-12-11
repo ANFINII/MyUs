@@ -1,0 +1,61 @@
+@use 'styles/mixin/tiptap';
+
+.format {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+
+  .kinds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .note {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.6;
+    color: rgb(100, 100, 100);
+  }
+
+  .modal {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .columns {
+    display: flex;
+    gap: 16px;
+  }
+
+  .column {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .caption {
+    font-size: 12px;
+    color: rgb(100, 100, 100);
+  }
+
+  .preview {
+    max-height: 360px;
+    padding: 12px;
+    border: 1px solid rgb(200, 200, 200);
+    border-radius: 6px;
+    overflow-y: auto;
+    @include tiptap.article;
+  }
+
+  .changes {
+    padding-left: 20px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+}
