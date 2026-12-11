@@ -1267,6 +1267,10 @@
         color: rgb(185, 115, 25);
         background: rgb(255, 245, 225);
       }
+      .sg-badge .badge.dark {
+        color: rgb(255, 255, 255);
+        background: rgb(120, 120, 120);
+      }
       .sg-badge .badge.red {
         color: rgb(180, 40, 55);
         background: rgb(255, 235, 240);
@@ -2927,9 +2931,9 @@
                 >
               </td>
               <td><code>rgb(40, 100, 200)</code></td>
-              <td>3</td>
+              <td>4</td>
               <td>
-                <b>アイコンのボタン</b>：LyricEditor の「行を追加」（mixin の row_gray・blue） ／ <b>行・項目・カード</b>：QuipMedia（検索のアイコン）
+                <b>アイコンのボタン</b>：LyricEditor の「行を追加」（mixin の row_gray・blue） ／ <b>行・項目・カード</b>：QuipMedia（検索のアイコン） ／ <b>リンク・文字</b>：TextLink
               </td>
             </tr>
             <tr>
@@ -3674,12 +3678,13 @@
         <h2>バッジ</h2>
         <p class="note">
           アイコンと文字のセット（<code>parts/Badge</code>）。<code>color</code> は
-          <code>gray</code>・<code>blue</code>・<code>green</code>・<code>yellow</code>・<code>orange</code>・<code>red</code>
+          <code>gray</code>・<code>dark</code>・<code>blue</code>・<code>green</code>・<code>yellow</code>・<code>orange</code>・<code>red</code>
           で、必須。アイコンは任意。
         </p>
         <div class="row" style="margin-top: 12px; margin-bottom: 8px">
           <div class="sg-badge">
             <span class="badge gray">gray</span>
+            <span class="badge dark">dark</span>
             <span class="badge blue">blue</span>
             <span class="badge green">green</span>
             <span class="badge yellow">yellow</span>

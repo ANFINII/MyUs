@@ -8,7 +8,7 @@ export default {
     'declaration-no-important': true,
     'length-zero-no-unit': true,
     'selector-class-pattern': ['^([a-z][a-z0-9]*(_[a-z0-9]+)*|is-editor-empty)$', { message: 'クラス名は snake_case にする' }],
-    'declaration-property-value-disallowed-list': { cursor: ['not-allowed'] },
+    'declaration-property-value-disallowed-list': { cursor: ['not-allowed'], 'text-decoration': ['underline'] },
     'max-nesting-depth': [5, { ignore: ['pseudo-classes', 'blockless-at-rules'], ignoreAtRules: ['media'] }],
     'declaration-empty-line-before': 'never',
     'rule-empty-line-before': ['always-multi-line', { except: ['first-nested'] }],
@@ -24,6 +24,7 @@ export default {
     ],
   },
   overrides: [
+    { files: ['src/styles/mixin/tiptap.scss'], rules: { 'declaration-property-value-disallowed-list': { cursor: ['not-allowed'] } } },
     { files: ['src/styles/reset.scss'], rules: { 'declaration-no-important': null } },
   ],
 }

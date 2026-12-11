@@ -6,11 +6,17 @@
   height: 20px;
   padding: 0 8px;
   font-size: 12px;
+  text-decoration: none;
   border-radius: 10px;
 
   &.gray {
     color: rgb(100, 100, 100);
     background: rgb(245, 245, 245);
+  }
+
+  &.dark {
+    color: rgb(255, 255, 255);
+    background: rgb(120, 120, 120);
   }
 
   &.blue {
