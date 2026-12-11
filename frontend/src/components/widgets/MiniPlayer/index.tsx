@@ -1,8 +1,6 @@
-import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import cx from 'utils/functions/cx'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
-import { useRouter } from 'components/hooks/useRouter'
 import ButtonClose from 'components/parts/Button/Close'
 import ExImage from 'components/parts/ExImage'
 import IconChevron from 'components/parts/Icon/Chevron'
@@ -11,20 +9,11 @@ import AudioPlayer from 'components/widgets/AudioPlayer'
 import MiniPlayerTitle from './Title'
 import style from './MiniPlayer.module.scss'
 
-const PLAYER_DETAIL_PATH = /^\/media\/(video|audio)\/[^/]+$/
-
 export default function MiniPlayer(): React.JSX.Element {
-  const router = useRouter()
   const { t } = useTranslation()
   const { current, audioRef, isShuffle, repeat, next, prev, toggleShuffle, toggleRepeat, close } = useAudioPlayer()
 
-  const isPlayerDetail = PLAYER_DETAIL_PATH.test(router.pathname)
-
-  useEffect(() => {
-    if (isPlayerDetail) close()
-  }, [isPlayerDetail, close])
-
-  if (current === undefined || isPlayerDetail) return <></>
+  if (current === undefined) return <></>
 
   return (
     <div className={style.mini_player}>
