@@ -1276,6 +1276,27 @@
       "selectionEmpty": "文章を選んでください",
       "filterAll": "すべて",
       "noteDone": "{{provider}} で添削しました。本文は、連携した AI の会社に送られます。適用は 1 つずつ元に戻せます。",
+      "fix": "AI で直す",
+      "fixChip": {
+        "easy": "やさしく",
+        "short": "短く",
+        "detail": "くわしく",
+        "polite": "ていねいに",
+        "casual": "くだけた調子で",
+        "typo": "誤字だけ直す"
+      },
+      "fixInstruction": {
+        "easy": "やさしい言葉で書き直してください",
+        "short": "短く簡潔に書き直してください",
+        "detail": "くわしく書き直してください",
+        "polite": "ていねいな言い方に書き直してください",
+        "casual": "くだけた調子に書き直してください",
+        "typo": "誤字と脱字だけを直してください"
+      },
+      "fixPlaceholder": "どう直しますか　例：もっと簡潔に",
+      "fixSend": "送る",
+      "fixResult": "AI の候補",
+      "fixApply": "差し替える",
       "tabProofread": "添削",
       "tabFormat": "整える",
       "format": "整える",

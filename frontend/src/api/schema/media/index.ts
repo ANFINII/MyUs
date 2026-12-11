@@ -207,6 +207,17 @@ export interface BlogAiFormatOut {
   changes: string[]
 }
 
+export interface BlogAiFixIn {
+  html: string
+  instruction: string
+}
+
+export interface BlogAiFixOut {
+  provider: AiProvider
+  model: string
+  html: string
+}
+
 export interface ComicCreateIn extends MediaCreateIn {
   thumbnail?: File
   pages?: File[]
