@@ -13,6 +13,7 @@ import cx from 'utils/functions/cx'
 import { useUser } from 'components/hooks/useUser'
 import VStack from 'components/parts/Stack/Vertical'
 import AiPanel from './AiPanel'
+import AiSelect from './AiSelect'
 import Toolbar from './Toolbar'
 import style from './TextEditor.module.scss'
 
@@ -148,12 +149,13 @@ export default function TextEditor(props: Props): React.JSX.Element {
         </label>
       )}
       {editor && (
-        <div className={style.row}>
+        <div className={style.row} data-editor-row="">
           <div className={cx(style.editor, isError && style.error)}>
             <Toolbar editor={editor} isAi={isAi} isAiOpen={isAiOpen} isAiDisabled={!user.isAiConnected} onAi={handleAi} />
             <EditorContent editor={editor} />
           </div>
           {isAi && isAiOpen && <AiPanel editor={editor} />}
+          {isAi && user.isAiConnected && <AiSelect editor={editor} />}
         </div>
       )}
       {error && <p className={style.error_text}>{error}</p>}

@@ -1293,6 +1293,27 @@
       "selectionEmpty": "Select some text first",
       "filterAll": "All",
       "noteDone": "Proofread with {{provider}}. Your text is sent to the AI company you connected. Each change can be undone one by one.",
+      "fix": "Fix with AI",
+      "fixChip": {
+        "easy": "Simpler",
+        "short": "Shorter",
+        "detail": "More detail",
+        "polite": "More polite",
+        "casual": "More casual",
+        "typo": "Typos only"
+      },
+      "fixInstruction": {
+        "easy": "Rewrite it in simpler words",
+        "short": "Rewrite it shorter and more concise",
+        "detail": "Rewrite it with more detail",
+        "polite": "Rewrite it in a more polite tone",
+        "casual": "Rewrite it in a more casual tone",
+        "typo": "Fix only typos and missing words"
+      },
+      "fixPlaceholder": "How should it be fixed? e.g. more concise",
+      "fixSend": "Send",
+      "fixResult": "AI suggestion",
+      "fixApply": "Replace",
       "tabProofread": "Proofread",
       "tabFormat": "Format",
       "format": "Format",

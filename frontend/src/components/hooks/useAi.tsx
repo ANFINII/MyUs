@@ -4,11 +4,11 @@ import { useQueryClient } from '@tanstack/react-query'
 import { errorMessage } from 'lib/error'
 import { queryKeys } from 'lib/query/keys'
 import { deleteAnalyticsAiHistory, postAnalyticsAi, postAnalyticsAiHistory, postAnalyticsCompareAi, postAnalyticsMediaAi } from 'api/internal/analytics'
-import { postBlogAiFormat, postBlogAiProofread } from 'api/internal/media/ai'
+import { postBlogAiFix, postBlogAiFormat, postBlogAiProofread } from 'api/internal/media/ai'
 import { postMessageAi } from 'api/internal/media/interaction/message'
 import { deleteSettingCustomAi, putSettingCustomAi } from 'api/internal/user/setting'
 import { AnalyticsAiHistoryIn, AnalyticsAiOut, AnalyticsCompareIn, AnalyticsIn } from 'api/schema/analytics'
-import { BlogAiEditOut, BlogAiFormatOut } from 'api/schema/media'
+import { BlogAiEditOut, BlogAiFixOut, BlogAiFormatOut } from 'api/schema/media'
 import { MessageAiOut } from 'api/schema/media/interaction/message'
 import { UserCustomOut } from 'api/schema/user/setting'
 import { AiBlogFormatKind, AiProvider, AnalyticsAiTarget, Fetch, FetchError } from 'utils/constants/enum'
@@ -46,6 +46,7 @@ interface OutProps {
   aiBlogProvider?: AiProvider
   aiBlogEdits: BlogAiEditOut[]
   aiBlogFormat?: BlogAiFormatOut
+  aiBlogFix?: BlogAiFixOut
   handleAiKey: (e: ChangeEvent<HTMLInputElement>) => void
   handleAiProvider: (e: ChangeEvent<HTMLSelectElement>) => void
   handleAiConnect: () => Promise<void>
@@ -59,6 +60,8 @@ interface OutProps {
   handleAiBlogEditRemove: (index: number) => void
   handleAiBlogFormat: (html: string, kinds: AiBlogFormatKind[], isTextKeep: boolean) => Promise<void>
   handleAiBlogFormatClear: () => void
+  handleAiBlogFix: (html: string, instruction: string) => Promise<void>
+  handleAiBlogFixClear: () => void
 }
 
 const postAiAnalytics = async (target: AiAnalyticsTarget) => {
@@ -88,11 +91,13 @@ export function useAi(props: Props = {}): OutProps {
   const [aiBlogProvider, setAiBlogProvider] = useState<AiProvider>()
   const [aiBlogEdits, setAiBlogEdits] = useState<BlogAiEditOut[]>([])
   const [aiBlogFormat, setAiBlogFormat] = useState<BlogAiFormatOut>()
+  const [aiBlogFix, setAiBlogFix] = useState<BlogAiFixOut>()
 
   const handleAiKey = (e: ChangeEvent<HTMLInputElement>) => setAiKey(e.target.value)
   const handleAiProvider = (e: ChangeEvent<HTMLSelectElement>) => setAiProvider(e.target.value as AiProvider)
   const handleAiBlogEditClear = () => setAiBlogEdits([])
   const handleAiBlogFormatClear = () => setAiBlogFormat(undefined)
+  const handleAiBlogFixClear = () => setAiBlogFix(undefined)
   const handleAiBlogEditRemove = (index: number) => setAiBlogEdits((edits) => edits.filter((_, i) => i !== index))
 
   const handleAiConnect = async () => {
@@ -171,6 +176,14 @@ export function useAi(props: Props = {}): OutProps {
     setAiBlogFormat(ret.value)
   }
 
+  const handleAiBlogFix = async (html: string, instruction: string) => {
+    handleAsking(true)
+    const ret = await postBlogAiFix({ html, instruction })
+    handleAsking(false)
+    if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
+    setAiBlogFix(ret.value)
+  }
+
   return {
     isAiLoading,
     isAsking,
@@ -181,6 +194,7 @@ export function useAi(props: Props = {}): OutProps {
     aiBlogProvider,
     aiBlogEdits,
     aiBlogFormat,
+    aiBlogFix,
     handleAiKey,
     handleAiProvider,
     handleAiConnect,
@@ -194,5 +208,7 @@ export function useAi(props: Props = {}): OutProps {
     handleAiBlogEditRemove,
     handleAiBlogFormat,
     handleAiBlogFormatClear,
+    handleAiBlogFix,
+    handleAiBlogFixClear,
   }
 }

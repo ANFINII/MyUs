@@ -1,3 +1,4 @@
+import { DOMSerializer } from '@tiptap/pm/model'
 import { Editor } from '@tiptap/react'
 import { TocArticle, TocHeading } from 'types/internal/media/common'
 
@@ -96,12 +97,8 @@ export const markChangedBlocks = (html: string, base: string): string => {
 }
 
 export const selectionHtml = (editor: Editor): string => {
-  const { from, to, empty } = editor.state.selection
-  if (empty) return ''
-  const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-  return editor.state.doc
-    .textBetween(from, to, '\n')
-    .split('\n')
-    .map((line) => `<p>${escape(line)}</p>`)
-    .join('')
+  if (editor.state.selection.empty) return ''
+  const container = document.createElement('div')
+  container.appendChild(DOMSerializer.fromSchema(editor.schema).serializeFragment(editor.state.selection.content().content))
+  return container.innerHTML
 }
