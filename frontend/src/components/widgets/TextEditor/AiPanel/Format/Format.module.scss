@@ -28,12 +28,12 @@
     line-height: 1.6;
     color: rgb(100, 100, 100);
   }
+}
 
-  .modal {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
+.modal {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 
   .columns {
     display: flex;
