@@ -44,8 +44,8 @@ interface OutProps {
   aiProvider: AiProvider
   aiAnalytics?: AnalyticsAiOut
   aiBlogEdits: BlogAiEditOut[]
-  handleAiProvider: (e: ChangeEvent<HTMLSelectElement>) => void
   handleAiKey: (e: ChangeEvent<HTMLInputElement>) => void
+  handleAiProvider: (e: ChangeEvent<HTMLSelectElement>) => void
   handleAiConnect: () => Promise<void>
   handleAiDisconnect: () => Promise<void>
   handleAiAsk: (chatUlid: string, question: string) => Promise<MessageAiOut | undefined>
@@ -53,8 +53,8 @@ interface OutProps {
   handleAiHistorySave: (target: AiAnalyticsTarget) => Promise<void>
   handleAiHistoryDelete: (target: AiAnalyticsTarget, ulid: string) => Promise<void>
   handleAiBlogProofread: (html: string) => Promise<void>
-  handleAiBlogEditRemove: (index: number) => void
   handleAiBlogEditClear: () => void
+  handleAiBlogEditRemove: (index: number) => void
 }
 
 const postAiAnalytics = async (target: AiAnalyticsTarget) => {
@@ -83,8 +83,10 @@ export function useAi(props: Props = {}): OutProps {
   const [aiAnalytics, setAiAnalytics] = useState<AnalyticsAiOut>()
   const [aiBlogEdits, setAiBlogEdits] = useState<BlogAiEditOut[]>([])
 
-  const handleAiProvider = (e: ChangeEvent<HTMLSelectElement>) => setAiProvider(e.target.value as AiProvider)
   const handleAiKey = (e: ChangeEvent<HTMLInputElement>) => setAiKey(e.target.value)
+  const handleAiProvider = (e: ChangeEvent<HTMLSelectElement>) => setAiProvider(e.target.value as AiProvider)
+  const handleAiBlogEditClear = () => setAiBlogEdits([])
+  const handleAiBlogEditRemove = (index: number) => setAiBlogEdits((edits) => edits.filter((_, i) => i !== index))
 
   const handleAiConnect = async () => {
     handleAiLoading(true)
@@ -153,8 +155,24 @@ export function useAi(props: Props = {}): OutProps {
     if (ret.value.edits.length === 0) handleToast(t('textEditor.ai.empty'), false)
   }
 
-  const handleAiBlogEditRemove = (index: number) => setAiBlogEdits((edits) => edits.filter((_, i) => i !== index))
-  const handleAiBlogEditClear = () => setAiBlogEdits([])
-
-  return { isAiLoading, isAsking, isAiSaved, aiKey, aiProvider, aiAnalytics, aiBlogEdits, handleAiProvider, handleAiKey, handleAiConnect, handleAiDisconnect, handleAiAsk, handleAiAnalytics, handleAiHistorySave, handleAiHistoryDelete, handleAiBlogProofread, handleAiBlogEditRemove, handleAiBlogEditClear }
+  return {
+    isAiLoading,
+    isAsking,
+    isAiSaved,
+    aiKey,
+    aiProvider,
+    aiAnalytics,
+    aiBlogEdits,
+    handleAiKey,
+    handleAiProvider,
+    handleAiConnect,
+    handleAiDisconnect,
+    handleAiAsk,
+    handleAiAnalytics,
+    handleAiHistorySave,
+    handleAiHistoryDelete,
+    handleAiBlogProofread,
+    handleAiBlogEditClear,
+    handleAiBlogEditRemove,
+  }
 }
