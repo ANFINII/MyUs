@@ -3,7 +3,7 @@ import style from './Section.module.scss'
 
 interface Props {
   children: React.ReactNode
-  title: string
+  title?: string
   className?: string
   icon?: React.ReactNode
   badge?: React.ReactNode
@@ -13,7 +13,7 @@ interface Props {
 export default function AnalyticsSection(props: Props): React.JSX.Element {
   const { children, title, className, icon, badge, head } = props
 
-  const heading = icon || badge ? (
+  const heading = !title ? undefined : icon || badge ? (
     <div className={style.section_heading}>
       {icon}
       <h2 className={style.section_title}>{title}</h2>
