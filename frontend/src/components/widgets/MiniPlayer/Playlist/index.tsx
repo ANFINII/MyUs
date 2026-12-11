@@ -1,4 +1,3 @@
-import { RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PlaylistOut } from 'api/schema/media/collection/playlist'
 import cx from 'utils/functions/cx'
@@ -10,13 +9,12 @@ import TextLink from 'components/widgets/TextLink'
 import style from './Playlist.module.scss'
 
 interface Props {
-  ref: RefObject<HTMLDivElement | null>
   playlists: PlaylistOut[]
   onPlaylist: (ulid: string) => void
 }
 
 export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
-  const { ref, playlists, onPlaylist } = props
+  const { playlists, onPlaylist } = props
 
   const { t } = useTranslation()
   const { queue, index, playlistUlid, select } = useAudioPlayer()
@@ -24,7 +22,7 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
   const playlist = playlists.find((p) => p.ulid === playlistUlid)
 
   return (
-    <div ref={ref} className={style.panel}>
+    <div className={style.panel}>
       <div className={style.header}>
         <span className={style.heading}>{t('player.playlistNow')}</span>
         <span className={style.summary}>

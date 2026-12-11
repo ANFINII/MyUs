@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { getPlaylist, getPlaylistsMe } from 'api/internal/media/collection/playlist'
@@ -6,7 +6,6 @@ import { PlaylistOut } from 'api/schema/media/collection/playlist'
 import { FetchError } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
-import { useClickOutside } from 'components/hooks/useClickOutside'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import ButtonClose from 'components/parts/Button/Close'
@@ -26,10 +25,6 @@ export default function MiniPlayer(): React.JSX.Element {
   const { current, audioRef, isShuffle, repeat, play, next, prev, toggleShuffle, toggleRepeat, close } = useAudioPlayer()
   const [isPlaylist, setIsPlaylist] = useState<boolean>(false)
   const [playlists, setPlaylists] = useState<PlaylistOut[]>([])
-  const panelRef = useRef<HTMLDivElement>(null)
-  const playlistRef = useRef<HTMLButtonElement>(null)
-
-  useClickOutside({ actionRef: panelRef, triggerRef: playlistRef, isActive: isPlaylist, onClick: () => setIsPlaylist(false) })
 
   const handlePlaylist = async () => {
     if (isPlaylist) return setIsPlaylist(false)
@@ -62,10 +57,10 @@ export default function MiniPlayer(): React.JSX.Element {
         <span className={style.channel}>{current.channel.name}</span>
       </div>
       <div className={style.playlist}>
-        <button ref={playlistRef} type="button" title={t('player.playlist')} className={cx(style.button, isPlaylist && style.open)} onClick={handlePlaylist}>
+        <button type="button" title={t('player.playlist')} className={cx(style.button, isPlaylist && style.open)} onClick={handlePlaylist}>
           <IconPlaylist size="16" />
         </button>
-        {isPlaylist && <MiniPlayerPlaylist ref={panelRef} playlists={playlists} onPlaylist={handlePlaylistPlay} />}
+        {isPlaylist && <MiniPlayerPlaylist playlists={playlists} onPlaylist={handlePlaylistPlay} />}
       </div>
       <button type="button" title={t('player.shuffle')} className={cx(style.button, style.shuffle, isShuffle && style.active)} onClick={toggleShuffle}>
         <IconShuffle size="16" />
