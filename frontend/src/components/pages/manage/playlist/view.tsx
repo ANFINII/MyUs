@@ -20,12 +20,12 @@ import Input from 'components/parts/Input'
 import CheckBox from 'components/parts/Input/CheckBox'
 import Toggle from 'components/parts/Input/Toggle'
 import Modal from 'components/parts/Modal'
+import VStack from 'components/parts/Stack/Vertical'
 import DataListTable from 'components/widgets/DataListTable'
 import table from 'components/widgets/DataListTable/DataListTable.module.scss'
 import SelectionBar from 'components/widgets/SelectionBar'
 import TextLink from 'components/widgets/TextLink'
 import ManageHeader from '../_container/Header'
-import style from '../Media.module.scss'
 
 interface Props {
   data: PlaylistListOut
@@ -168,10 +168,10 @@ export default function Playlists(props: Props): React.JSX.Element {
           { name: t('action.cancel'), color: 'white', disabled: loading, onClick: handleModal },
         ]}
       >
-        <div className={style.form}>
+        <VStack gap="6">
           <Input label={t('playlist.newTitle')} value={title} maxLength={100} onChange={handleTitle} />
           <CheckBox label={t('playlist.publish')} id="playlist_publish_new" checked={isPublished} onChange={handlePublish} />
-        </div>
+        </VStack>
       </Modal>
     </Main>
   )

@@ -20,12 +20,12 @@ import { Column } from 'components/parts/DataTable'
 import Input from 'components/parts/Input'
 import Select from 'components/parts/Input/Select'
 import Modal from 'components/parts/Modal'
+import VStack from 'components/parts/Stack/Vertical'
 import DataListTable from 'components/widgets/DataListTable'
 import table from 'components/widgets/DataListTable/DataListTable.module.scss'
 import SelectionBar from 'components/widgets/SelectionBar'
 import TextLink from 'components/widgets/TextLink'
 import ManageHeader from '../_container/Header'
-import style from '../Media.module.scss'
 
 const mediaTypeOptions: Option[] = Object.values(MediaType).map((type) => ({ label: type, value: type }))
 
@@ -156,10 +156,10 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
           { name: t('action.cancel'), color: 'white', disabled: loading, onClick: handleModal },
         ]}
       >
-        <div className={style.form}>
+        <VStack gap="6">
           <Select label={t('manage.series.mediaType')} value={mediaType} options={mediaTypeOptions} onChange={handleMediaType} />
           <Input label={t('manage.form.title')} value={title} maxLength={100} onChange={handleTitle} />
-        </div>
+        </VStack>
       </Modal>
     </Main>
   )
