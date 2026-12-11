@@ -5,14 +5,18 @@ import { shuffleItems } from 'utils/functions/common'
 
 export interface AudioPlayerContextValue {
   current: AudioOut | undefined
+  queue: AudioOut[]
+  index: number
+  playlistUlid: string
   audioRef: React.RefObject<HTMLAudioElement | null>
   isShuffle: boolean
   repeat: RepeatMode
-  play: (queue: AudioOut[], index: number) => void
-  playShuffle: (queue: AudioOut[]) => void
+  play: (queue: AudioOut[], index: number, playlistUlid?: string) => void
+  playShuffle: (queue: AudioOut[], playlistUlid?: string) => void
   toggle: () => void
   next: () => void
   prev: () => void
+  select: (index: number) => void
   toggleShuffle: () => void
   toggleRepeat: () => void
   close: () => void
@@ -37,12 +41,14 @@ export function AudioPlayerProvider(props: Props): React.JSX.Element {
   const [repeat, setRepeat] = useState<RepeatMode>('off')
   const [original, setOriginal] = useState<AudioOut[]>([])
   const [queue, setQueue] = useState<AudioOut[]>([])
+  const [playlistUlid, setPlaylistUlid] = useState<string>('')
 
   const current = queue[index]
 
-  const play = (items: AudioOut[], i: number) => {
+  const play = (items: AudioOut[], i: number, ulid = '') => {
     const first = items[i]
     if (!first || first.audio === '') return
+    setPlaylistUlid(ulid)
     const playable = items.filter((item) => item.audio !== '')
     setOriginal(playable)
     if (isShuffle) {
@@ -54,9 +60,10 @@ export function AudioPlayerProvider(props: Props): React.JSX.Element {
     setIndex(playable.indexOf(first))
   }
 
-  const playShuffle = (items: AudioOut[]) => {
+  const playShuffle = (items: AudioOut[], ulid = '') => {
     const playable = items.filter((item) => item.audio !== '')
     if (playable.length === 0) return
+    setPlaylistUlid(ulid)
     setIsShuffle(true)
     setOriginal(playable)
     setQueue(shuffleItems(playable))
@@ -89,6 +96,8 @@ export function AudioPlayerProvider(props: Props): React.JSX.Element {
 
   const prev = () => setIndex((i) => (i > 0 ? i - 1 : i))
 
+  const select = (i: number) => setIndex(i)
+
   const toggleShuffle = () => {
     setIsShuffle(!isShuffle)
     if (!current) return
@@ -103,8 +112,11 @@ export function AudioPlayerProvider(props: Props): React.JSX.Element {
 
   const toggleRepeat = () => setRepeat(NEXT_REPEAT[repeat])
 
-  const close = useCallback(() => setQueue([]), [])
+  const close = useCallback(() => {
+    setQueue([])
+    setPlaylistUlid('')
+  }, [])
 
-  const value = { current, audioRef, isShuffle, repeat, play, playShuffle, toggle, next, prev, toggleShuffle, toggleRepeat, close }
+  const value = { current, queue, index, playlistUlid, audioRef, isShuffle, repeat, play, playShuffle, toggle, next, prev, select, toggleShuffle, toggleRepeat, close }
   return <AudioPlayerContext.Provider value={value}>{children}</AudioPlayerContext.Provider>
 }

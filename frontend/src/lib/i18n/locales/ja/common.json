@@ -1107,6 +1107,9 @@
   },
   "player": {
     "playlist": "プレイリスト",
+    "playlistNow": "再生中のプレイリスト",
+    "playlistHint": "プレイリストを選ぶと、先頭から再生します",
+    "playlistAll": "{{count}}曲をすべて見る",
     "shuffle": "シャッフル",
     "speed": "速度",
     "repeat": {

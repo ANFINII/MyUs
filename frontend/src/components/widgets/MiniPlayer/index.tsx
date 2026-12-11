@@ -1,18 +1,56 @@
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { errorMessage } from 'lib/error'
+import { getPlaylist, getPlaylistsMe } from 'api/internal/media/collection/playlist'
+import { PlaylistOut } from 'api/schema/media/collection/playlist'
+import { FetchError } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
+import { useClickOutside } from 'components/hooks/useClickOutside'
+import { useToast } from 'components/hooks/useToast'
+import { useUser } from 'components/hooks/useUser'
 import ButtonClose from 'components/parts/Button/Close'
 import ExImage from 'components/parts/ExImage'
 import IconChevron from 'components/parts/Icon/Chevron'
 import IconPlaylist from 'components/parts/Icon/Playlist'
 import IconShuffle from 'components/parts/Icon/Shuffle'
 import AudioPlayer from 'components/widgets/AudioPlayer'
+import MiniPlayerPlaylist from './Playlist'
 import MiniPlayerTitle from './Title'
 import style from './MiniPlayer.module.scss'
 
 export default function MiniPlayer(): React.JSX.Element {
   const { t } = useTranslation()
-  const { current, audioRef, isShuffle, repeat, next, prev, toggleShuffle, toggleRepeat, close } = useAudioPlayer()
+  const { user } = useUser()
+  const { handleToast } = useToast()
+  const { current, audioRef, isShuffle, repeat, play, next, prev, toggleShuffle, toggleRepeat, close } = useAudioPlayer()
+  const [isPlaylist, setIsPlaylist] = useState<boolean>(false)
+  const [playlists, setPlaylists] = useState<PlaylistOut[]>([])
+  const panelRef = useRef<HTMLDivElement>(null)
+  const playlistRef = useRef<HTMLButtonElement>(null)
+
+  useClickOutside({ actionRef: panelRef, triggerRef: playlistRef, isActive: isPlaylist, onClick: () => setIsPlaylist(false) })
+
+  const handlePlaylist = async () => {
+    if (isPlaylist) return setIsPlaylist(false)
+    setIsPlaylist(true)
+    if (!user.isActive) return
+    const ret = await getPlaylistsMe()
+    if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Get), true)
+    setPlaylists(ret.value.items)
+  }
+
+  const handlePlaylistPlay = async (ulid: string) => {
+    const ret = await getPlaylist(ulid)
+    if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Get), true)
+    if (ret.value.audios.length === 0) return handleToast(t('playlist.emptyAudio'), true)
+    play(ret.value.audios, 0, ulid)
+  }
+
+  const handleClose = () => {
+    setIsPlaylist(false)
+    close()
+  }
 
   if (current === undefined) return <></>
 
@@ -23,7 +61,7 @@ export default function MiniPlayer(): React.JSX.Element {
         <MiniPlayerTitle key={current.ulid} href={`/media/audio/${current.ulid}`} title={current.title} />
         <span className={style.channel}>{current.channel.name}</span>
       </div>
-      <button type="button" title={t('player.playlist')} className={cx(style.button, style.playlist)}>
+      <button ref={playlistRef} type="button" title={t('player.playlist')} className={cx(style.button, style.playlist, isPlaylist && style.open)} onClick={handlePlaylist}>
         <IconPlaylist size="16" />
       </button>
       <button type="button" title={t('player.shuffle')} className={cx(style.button, style.shuffle, isShuffle && style.active)} onClick={toggleShuffle}>
@@ -36,7 +74,8 @@ export default function MiniPlayer(): React.JSX.Element {
       <button type="button" className={cx(style.button, style.next)} onClick={next}>
         <IconChevron size="16" type="right" />
       </button>
-      <ButtonClose size="l" background="dark_gray" className={style.close} onClick={close} />
+      <ButtonClose size="l" background="dark_gray" className={style.close} onClick={handleClose} />
+      {isPlaylist && <MiniPlayerPlaylist ref={panelRef} playlists={playlists} onPlaylist={handlePlaylistPlay} />}
     </div>
   )
 }

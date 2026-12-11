@@ -1120,6 +1120,10 @@
   },
   "player": {
     "playlist": "Playlist",
+    "playlistNow": "Now playing",
+    "playlistHint": "Choosing a playlist plays it from the first song",
+    "playlistAll_one": "See {{count}} song",
+    "playlistAll_other": "See all {{count}} songs",
     "shuffle": "Shuffle",
     "speed": "Speed",
     "repeat": {
