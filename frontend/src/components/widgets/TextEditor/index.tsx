@@ -155,7 +155,7 @@ export default function TextEditor(props: Props): React.JSX.Element {
             <EditorContent editor={editor} />
           </div>
           {isAi && isAiOpen && <AiPanel editor={editor} />}
-          {isAi && user.isAiConnected && <AiSelect editor={editor} />}
+          {isAi && isAiOpen && user.isAiConnected && <AiSelect editor={editor} />}
         </div>
       )}
       {error && <p className={style.error_text}>{error}</p>}
