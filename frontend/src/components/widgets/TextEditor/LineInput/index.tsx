@@ -2,7 +2,7 @@ import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import Button from 'components/parts/Button'
 import ButtonClose from 'components/parts/Button/Close'
-import Select from 'components/parts/Select'
+import Select from 'components/parts/Input/Select'
 import ColorMenu, { COLORS } from '../ColorMenu'
 import style from '../Popup.module.scss'
 
@@ -53,9 +53,9 @@ export default function LineInput(props: Props): React.JSX.Element {
   return (
     <div className={style.popup}>
       <span className={style.unit}>{t('textEditor.linePlace')}</span>
-      <Select value={linePlace} options={linePlaceOptions} className={style.select} onChange={handleLinePlace} />
+      <Select value={linePlace} options={linePlaceOptions} size="s" onChange={handleLinePlace} />
       <span className={style.unit}>{t('textEditor.lineStyle')}</span>
-      <Select value={lineStyle} options={lineStyleOptions} className={style.select} onChange={handleLineStyle} />
+      <Select value={lineStyle} options={lineStyleOptions} size="s" onChange={handleLineStyle} />
       <span className={style.unit}>{t('textEditor.lineColor')}</span>
       <ColorMenu value={lineColor} title={t('textEditor.lineColor')} onChange={setLineColor} />
       <button type="button" className={style.submit} onClick={handleSubmit}>

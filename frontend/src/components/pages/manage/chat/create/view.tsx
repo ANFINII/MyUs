@@ -17,7 +17,7 @@ import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
 import DateSelect from 'components/parts/Input/DateSelect'
 import InputFile from 'components/parts/Input/File'
-import SelectBox from 'components/parts/Input/SelectBox'
+import Select from 'components/parts/Input/Select'
 import Textarea from 'components/parts/Input/Textarea'
 import ToggleField from 'components/parts/Input/ToggleField'
 import HStack from 'components/parts/Stack/Horizontal'
@@ -83,8 +83,8 @@ export default function ChatCreate(props: Props): React.JSX.Element {
           <ToggleField label={t('manage.form.publish')} isActive={values.isPublished} onClick={handlePublish} />
           <LimitedToggle channelUlid={values.channelUlid} isActive={values.isLimited} onClick={handleLimited} />
           <DateSelect label={t('manage.form.publishedAt')} value={values.publishedAt} mode="future" isTime onChange={handlePublishedAt} />
-          <SelectBox label={t('manage.form.channel')} name="channelUlid" value={values.channelUlid} options={channelOptions} onChange={handleSelect} />
-          <SelectBox label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
+          <Select label={t('manage.form.channel')} name="channelUlid" value={values.channelUlid} options={channelOptions} onChange={handleSelect} />
+          <Select label={t('manage.form.category')} name="categoryUlid" value={values.categoryUlid} options={categoryOptions} required error={error} onChange={handleSelect} />
           <Input label={t('manage.form.title')} name="title" maxLength={MEDIA_TITLE_MAX} required error={error} onChange={handleInput} />
           <Textarea label={t('manage.form.content')} name="content" className={style.content} required error={error} onChange={handleText} />
           <DateSelect label={t('manage.form.period')} value={values.endsOn} mode="future" onChange={handleEndsOn} onClear={handleEndsOnClear} />

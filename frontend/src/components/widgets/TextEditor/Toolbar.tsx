@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Editor, useEditorState } from '@tiptap/react'
 import cx from 'utils/functions/cx'
-import Select from 'components/parts/Select'
+import Select from 'components/parts/Input/Select'
 import ColorInput from './ColorInput'
 import IconBlockquote from './Icon/Blockquote'
 import IconBold from './Icon/Bold'
@@ -256,13 +256,13 @@ export default function Toolbar(props: Props): React.JSX.Element {
       <div className={style.toolbar}>
         {config.heading && (
           <div className={style.group}>
-            <Select value={heading} options={headingOptions} onChange={handleHeading} className={style.select} />
+            <Select value={heading} options={headingOptions} onChange={handleHeading} size="s" />
           </div>
         )}
 
         {config.align && (
           <div className={style.group}>
-            <Select value={align} options={alignOptions} onChange={handleAlign} className={style.select} />
+            <Select value={align} options={alignOptions} onChange={handleAlign} size="s" />
           </div>
         )}
 

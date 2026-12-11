@@ -17,7 +17,7 @@ import Button from 'components/parts/Button'
 import Input from 'components/parts/Input'
 import DateSelect from 'components/parts/Input/DateSelect'
 import InputFile from 'components/parts/Input/File'
-import SelectBox from 'components/parts/Input/SelectBox'
+import Select from 'components/parts/Input/Select'
 import Textarea from 'components/parts/Input/Textarea'
 import ToggleField from 'components/parts/Input/ToggleField'
 import HStack from 'components/parts/Stack/Horizontal'
@@ -140,7 +140,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
           {isAll ? (
             <>
               <RegionSelect regions={values.regions} onChange={handleRegions} />
-              <SelectBox label={t('manage.advertise.weeks')} name="weeks" value={String(values.weeks)} options={weekOptions} onChange={handleWeeks} />
+              <Select label={t('manage.advertise.weeks')} name="weeks" value={String(values.weeks)} options={weekOptions} onChange={handleWeeks} />
               <PriceSummary
                 weeks={values.weeks}
                 format={format}

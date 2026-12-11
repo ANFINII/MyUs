@@ -18,7 +18,7 @@ import Button from 'components/parts/Button'
 import ButtonLink from 'components/parts/Button/Link'
 import { Column } from 'components/parts/DataTable'
 import Input from 'components/parts/Input'
-import SelectBox from 'components/parts/Input/SelectBox'
+import Select from 'components/parts/Input/Select'
 import Modal from 'components/parts/Modal'
 import DataListTable from 'components/widgets/DataListTable'
 import table from 'components/widgets/DataListTable/DataListTable.module.scss'
@@ -157,7 +157,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
         ]}
       >
         <div className={style.form}>
-          <SelectBox label={t('manage.series.mediaType')} value={mediaType} options={mediaTypeOptions} onChange={handleMediaType} />
+          <Select label={t('manage.series.mediaType')} value={mediaType} options={mediaTypeOptions} onChange={handleMediaType} />
           <Input label={t('manage.form.title')} value={title} maxLength={100} onChange={handleTitle} />
         </div>
       </Modal>

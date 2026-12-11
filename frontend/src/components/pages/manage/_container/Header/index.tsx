@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Option } from 'types/internal/common'
 import { useRouter } from 'components/hooks/useRouter'
 import Button from 'components/parts/Button'
-import SelectBox from 'components/parts/Input/SelectBox'
+import Select from 'components/parts/Input/Select'
 import style from './Header.module.scss'
 
 interface Props {
@@ -23,7 +23,7 @@ export default function ManageHeader(props: Props): React.JSX.Element {
     <div className={style.header}>
       {children}
       <Button color="blue" size="s" name={t('manage.title')} onClick={() => router.push('/manage')} />
-      {options && onChange && <SelectBox value={ulid} options={options} className={style.select_box} size="s" onChange={onChange} />}
+      {options && onChange && <Select value={ulid} options={options} className={style.select_box} size="s" onChange={onChange} />}
     </div>
   )
 }
