@@ -25,7 +25,7 @@ def get_ai_data(user_id: int) -> Result[UserCustomAiData, NotFoundError | Forbid
         log.info("plan required", user_id=user_id)
         return Result.err(ForbiddenError("error.aiPlanRequired"))
 
-    ai = user.custom.ai
+    ai = next((a for a in user.custom.ais if a.provider == user.custom.ai_provider), None)
     if ai is None or ai.encrypted_key == "":
         return Result.err(ForbiddenError("error.aiNotConnected"))
 

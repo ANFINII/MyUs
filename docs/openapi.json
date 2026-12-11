@@ -4672,7 +4672,22 @@
       "delete": {
         "operationId": "myus_adapter_inbound_setting_router_delete_ai",
         "summary": "Delete Ai",
-        "parameters": [],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "provider",
+            "schema": {
+              "enum": [
+                "Gemini",
+                "OpenAI",
+                "Claude"
+              ],
+              "title": "AiProvider",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -16084,6 +16099,23 @@
         "title": "UserMypageIn",
         "type": "object"
       },
+      "UserCustomAiOut": {
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/AiProvider"
+          },
+          "key_suffix": {
+            "title": "Key Suffix",
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider",
+          "key_suffix"
+        ],
+        "title": "UserCustomAiOut",
+        "type": "object"
+      },
       "UserCustomOut": {
         "properties": {
           "plan": {
@@ -16096,14 +16128,6 @@
           "player_color": {
             "$ref": "#/components/schemas/PlayerColor"
           },
-          "is_ad_shown": {
-            "title": "Is Ad Shown",
-            "type": "boolean"
-          },
-          "is_history_saved": {
-            "title": "Is History Saved",
-            "type": "boolean"
-          },
           "ai_provider": {
             "anyOf": [
               {
@@ -16114,19 +16138,30 @@
               }
             ]
           },
-          "ai_key_suffix": {
-            "title": "Ai Key Suffix",
-            "type": "string"
+          "is_ad_shown": {
+            "title": "Is Ad Shown",
+            "type": "boolean"
+          },
+          "is_history_saved": {
+            "title": "Is History Saved",
+            "type": "boolean"
+          },
+          "ais": {
+            "items": {
+              "$ref": "#/components/schemas/UserCustomAiOut"
+            },
+            "title": "Ais",
+            "type": "array"
           }
         },
         "required": [
           "plan",
           "bar_color",
           "player_color",
+          "ai_provider",
           "is_ad_shown",
           "is_history_saved",
-          "ai_provider",
-          "ai_key_suffix"
+          "ais"
         ],
         "title": "UserCustomOut",
         "type": "object"
@@ -16139,6 +16174,16 @@
           "player_color": {
             "$ref": "#/components/schemas/PlayerColor"
           },
+          "ai_provider": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AiProvider"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "is_ad_shown": {
             "title": "Is Ad Shown",
             "type": "boolean"
@@ -16151,6 +16196,7 @@
         "required": [
           "bar_color",
           "player_color",
+          "ai_provider",
           "is_ad_shown",
           "is_history_saved"
         ],
@@ -16173,6 +16219,18 @@
           "api_key"
         ],
         "title": "UserCustomAiIn",
+        "type": "object"
+      },
+      "UserCustomAiDeleteIn": {
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/AiProvider"
+          }
+        },
+        "required": [
+          "provider"
+        ],
+        "title": "UserCustomAiDeleteIn",
         "type": "object"
       },
       "UserNotificationOut": {

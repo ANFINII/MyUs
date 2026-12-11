@@ -1,12 +1,12 @@
 from django.db import transaction
 from django.db.models import Q
 from django.db.models.query import QuerySet
-from myus.db.models.user import User, UserProfile, UserMypage, UserCustom, UserNotification, UserPlan
+from myus.db.models.user import User, UserProfile, UserMypage, UserCustom, UserAi, UserNotification, UserPlan
 from myus.domain.user.data import UserAllData
 from myus.domain.user.interface import FilterOption, PageOption, SortOption, UserInterface
 from myus.domain.user.validation import validate
 from myus.utils.common.result import FatalError, Result
-from ._convert import convert_data, marshal_mypage_data, marshal_user_custom_data, marshal_user_notification_data, marshal_profile_data, marshal_user_data, marshal_user_plan_data
+from ._convert import convert_data, marshal_mypage_data, marshal_user_ai_data, marshal_user_custom_data, marshal_user_notification_data, marshal_profile_data, marshal_user_data, marshal_user_plan_data
 from ..common import get_save_new_ids, page_queryset, sort_ids
 
 
@@ -16,7 +16,7 @@ PROFILE_FIELDS = [
     "country", "postal_code", "prefecture", "city", "street",
 ]
 MYPAGE_FIELDS = ["banner", "email", "bio"]
-CUSTOM_FIELDS = ["is_ad_shown", "is_history_saved", "bar_color", "player_color", "ai_provider", "ai_encrypted_key", "ai_key_suffix"]
+CUSTOM_FIELDS = ["bar_color", "player_color", "ai_provider", "is_ad_shown", "is_history_saved"]
 NOTIFICATION_FIELDS = [
     "is_video", "is_audio", "is_blog", "is_comic", "is_picture",
     "is_chat", "is_follow", "is_reply", "is_mention", "is_like", "is_views", "is_relation",
@@ -26,7 +26,7 @@ USER_PLAN_FIELDS = ["plan", "is_paid", "started_at", "ends_at"]
 
 class UserRepository(UserInterface):
     def queryset(self) -> QuerySet[User]:
-        return User.objects.select_related("profile", "mypage", "custom", "notification", "user_plan")
+        return User.objects.select_related("profile", "mypage", "custom", "notification", "user_plan").prefetch_related("ais")
 
     @Result.shield_exception()
     def get_ids(self, filter: FilterOption, sort: SortOption, page: PageOption) -> Result[list[int], FatalError]:
@@ -88,6 +88,8 @@ class UserRepository(UserInterface):
                 update_conflicts=True,
                 update_fields=CUSTOM_FIELDS,
             )
+            UserAi.objects.filter(user__in=models).delete()
+            UserAi.objects.bulk_create([ai for user, o in zip(models, objs) for ai in marshal_user_ai_data(user, o)])
             UserNotification.objects.bulk_create(
                 [marshal_user_notification_data(user, o) for user, o in zip(models, objs)],
                 update_conflicts=True,

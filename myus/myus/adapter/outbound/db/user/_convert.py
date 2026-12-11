@@ -1,6 +1,6 @@
 from django_ulid.models import ulid
 from django.contrib.auth.hashers import make_password
-from myus.db.models.user import User, UserProfile, UserMypage, UserCustom, UserNotification, UserPlan
+from myus.db.models.user import User, UserProfile, UserMypage, UserCustom, UserAi, UserNotification, UserPlan
 from myus.domain.user.data import UserMypageData, UserProfileData, UserAllData, UserCustomData, UserCustomAiData, UserData, UserNotificationData, UserPlanData
 from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.i18n import Country
@@ -18,7 +18,7 @@ def convert_data(user: User) -> UserAllData:
         user=user_data(user),
         profile=profile_data(user.profile),
         mypage=mypage_data(user.mypage),
-        custom=user_custom_data(user.custom),
+        custom=user_custom_data(user.custom, list(user.ais.all())),
         notification=user_notification_data(user.notification),
         user_plan=user_plan_data(user.user_plan),
     )
@@ -64,21 +64,22 @@ def mypage_data(mypage: UserMypage) -> UserMypageData:
     )
 
 
-def user_custom_data(user_custom: UserCustom) -> UserCustomData:
+def user_custom_data(user_custom: UserCustom, user_ais: list[UserAi]) -> UserCustomData:
     return UserCustomData(
         bar_color=BarColor(user_custom.bar_color),
         player_color=PlayerColor(user_custom.player_color),
+        ai_provider=AiProvider(user_custom.ai_provider) if user_custom.ai_provider else None,
         is_ad_shown=user_custom.is_ad_shown,
         is_history_saved=user_custom.is_history_saved,
-        ai=user_custom_ai_data(user_custom) if user_custom.ai_provider else None,
+        ais=[user_custom_ai_data(ai) for ai in user_ais],
     )
 
 
-def user_custom_ai_data(user_custom: UserCustom) -> UserCustomAiData:
+def user_custom_ai_data(user_ai: UserAi) -> UserCustomAiData:
     return UserCustomAiData(
-        provider=AiProvider(user_custom.ai_provider),
-        encrypted_key=user_custom.ai_encrypted_key,
-        key_suffix=user_custom.ai_key_suffix,
+        provider=AiProvider(user_ai.provider),
+        encrypted_key=user_ai.encrypted_key,
+        key_suffix=user_ai.key_suffix,
     )
 
 def user_notification_data(user_notification: UserNotification) -> UserNotificationData:
@@ -156,12 +157,14 @@ def marshal_user_custom_data(user: User, data: UserAllData) -> UserCustom:
         user=user,
         bar_color=custom.bar_color,
         player_color=custom.player_color,
+        ai_provider=custom.ai_provider.value if custom.ai_provider else "",
         is_ad_shown=custom.is_ad_shown,
         is_history_saved=custom.is_history_saved,
-        ai_provider=custom.ai.provider.value if custom.ai else "",
-        ai_encrypted_key=custom.ai.encrypted_key if custom.ai else "",
-        ai_key_suffix=custom.ai.key_suffix if custom.ai else "",
     )
+
+
+def marshal_user_ai_data(user: User, data: UserAllData) -> list[UserAi]:
+    return [UserAi(user=user, provider=ai.provider.value, encrypted_key=ai.encrypted_key, key_suffix=ai.key_suffix) for ai in data.custom.ais]
 
 def marshal_user_notification_data(user: User, data: UserAllData) -> UserNotification:
     notification = data.notification

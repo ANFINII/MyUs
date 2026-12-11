@@ -14,13 +14,12 @@ import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import Main from 'components/layout/Main'
 import Button from 'components/parts/Button'
-import Input from 'components/parts/Input'
 import ColorSelect from 'components/parts/Input/ColorSelect'
-import Select from 'components/parts/Input/Select'
 import Toggle from 'components/parts/Input/Toggle'
 import HStack from 'components/parts/Stack/Horizontal'
 import Table from 'components/parts/Table'
 import TableRow from 'components/parts/Table/Row'
+import AiItem from './AiItem'
 import style from '../../Setting.module.scss'
 
 interface Props {
@@ -37,11 +36,10 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const [values, setValues] = useState<UserCustomOut>(userCustom)
-  const { aiProvider, aiKey, isAiLoading, handleAiProvider, handleAiKey, handleAiConnect, handleAiDisconnect } = useAi({ userCustom, onChange: (custom) => setValues((prev) => ({ ...prev, ...custom })) })
+  const { aiKeys, isAiLoading, handleAiKey, handleAiConnect, handleAiDisconnect } = useAi({ onChange: (custom) => setValues((prev) => ({ ...prev, ...custom })) })
 
   const barColorOptions = Object.values(BarColor).map((color) => ({ value: color, label: t(`setting.custom.barColors.${color}`), color: barColorMap[color] }))
   const playerColorOptions = Object.values(PlayerColor).map((color) => ({ value: color, label: t(`setting.custom.playerColors.${color}`), color: playerColorMap[color] }))
-  const aiProviderOptions = Object.values(AiProvider).map((provider) => ({ value: provider, label: provider }))
   const isAdHideable = hasPlanFeature(values.plan, 'hideGlobalAds')
   const isAiDisabled = values.plan === 'Free'
 
@@ -50,6 +48,7 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
   const handleHistorySaved = () => setValues((prev) => ({ ...prev, isHistorySaved: !prev.isHistorySaved }))
   const handleBarColor = (barColor: BarColor) => setValues((prev) => ({ ...prev, barColor }))
   const handlePlayerColor = (playerColor: PlayerColor) => setValues((prev) => ({ ...prev, playerColor }))
+  const handleAiProvider = (aiProvider: AiProvider) => setValues((prev) => ({ ...prev, aiProvider }))
 
   const handleSubmit = async () => {
     handleLoading(true)
@@ -98,15 +97,21 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
         </TableRow>
         <TableRow isIndent label={t('setting.custom.ai')}>
           <div className={style.ai}>
-            <HStack gap="4">
-              <span>{values.aiProvider ? t('setting.custom.aiConnected', { provider: values.aiProvider, suffix: values.aiKeySuffix }) : t('setting.custom.aiNotConnected')}</span>
-              {values.aiProvider && <Button color="white" size="s" name={t('setting.custom.aiDisconnect')} loading={isAiLoading} onClick={handleAiDisconnect} />}
-            </HStack>
-            <HStack gap="4">
-              <Select value={aiProvider} options={aiProviderOptions} disabled={isAiDisabled} className={style.ai_provider} onChange={handleAiProvider} />
-              <Input type="password" value={aiKey} placeholder={t('setting.custom.aiKey')} disabled={isAiDisabled} className={style.ai_key} onChange={handleAiKey} />
-              <Button color="blue" size="s" name={t('setting.custom.aiConnect')} loading={isAiLoading} disabled={isAiDisabled || aiKey.trim() === ''} onClick={handleAiConnect} />
-            </HStack>
+            {Object.values(AiProvider).map((provider) => (
+              <AiItem
+                key={provider}
+                provider={provider}
+                ai={values.ais.find((ai) => ai.provider === provider)}
+                value={aiKeys[provider]}
+                isDefault={values.aiProvider === provider}
+                isDisabled={isAiDisabled}
+                isLoading={isAiLoading}
+                onKey={(e) => handleAiKey(provider, e)}
+                onConnect={() => handleAiConnect(provider)}
+                onDisconnect={() => handleAiDisconnect(provider)}
+                onDefault={() => handleAiProvider(provider)}
+              />
+            ))}
           </div>
         </TableRow>
       </Table>

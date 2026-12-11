@@ -1,7 +1,7 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
 import { SuccessOut } from 'api/schema/common'
-import { UserProfileOut, UserProfileIn, UserMypageOut, UserMypageIn, UserCustomOut, UserCustomIn, UserCustomAiIn, UserNotificationOut, UserNotificationIn } from 'api/schema/user/setting'
+import { UserProfileOut, UserProfileIn, UserMypageOut, UserMypageIn, UserCustomOut, UserCustomIn, UserCustomAiDeleteIn, UserCustomAiIn, UserNotificationOut, UserNotificationIn } from 'api/schema/user/setting'
 import { apiSettingProfile, apiSettingMypage, apiSettingCustom, apiSettingCustomAi, apiSettingNotification } from 'api/uri'
 import { camelSnake } from 'utils/functions/convert'
 
@@ -26,15 +26,15 @@ export const getSettingCustom = async (): Promise<ApiOut<UserCustomOut>> => {
 }
 
 export const putSettingCustom = async (request: UserCustomIn): Promise<ApiOut<void>> => {
-  return await apiOut(apiClient('json').put(apiSettingCustom, camelSnake(request)))
+  return await apiOut(apiClient('json').put(apiSettingCustom, camelSnake({ ...request, aiProvider: request.aiProvider ?? null })))
 }
 
 export const putSettingCustomAi = async (request: UserCustomAiIn): Promise<ApiOut<void>> => {
   return await apiOut(apiClient('json').put(apiSettingCustomAi, camelSnake(request)))
 }
 
-export const deleteSettingCustomAi = async (): Promise<ApiOut<void>> => {
-  return await apiOut(apiClient('json').delete(apiSettingCustomAi))
+export const deleteSettingCustomAi = async (params: UserCustomAiDeleteIn): Promise<ApiOut<void>> => {
+  return await apiOut(apiClient('json').delete(apiSettingCustomAi, { params: camelSnake(params) }))
 }
 
 export const getSettingNotification = async (): Promise<ApiOut<UserNotificationOut>> => {

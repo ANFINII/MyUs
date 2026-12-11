@@ -124,7 +124,7 @@ def update_custom(user_id: int, input: UserCustomDTO) -> Result[None, FindError]
     if data is None:
         return Result.err(NotFoundError("error.saveFailed"))
 
-    custom = replace(data.custom, bar_color=input.bar_color, player_color=input.player_color, is_ad_shown=input.is_ad_shown, is_history_saved=input.is_history_saved)
+    custom = replace(data.custom, bar_color=input.bar_color, player_color=input.player_color, ai_provider=input.ai_provider, is_ad_shown=input.is_ad_shown, is_history_saved=input.is_history_saved)
     save_data = replace(data, custom=custom)
     save_ret = save_user_data(save_data)
     if save_ret.is_err:
@@ -161,7 +161,8 @@ def save_custom_ai(user_id: int, provider: AiProvider, api_key: str) -> Result[N
         return Result.err(ValidationError("error.aiKeyInvalid"))
 
     ai = UserCustomAiData(provider=provider, encrypted_key=encrypt_secret(key), key_suffix=key[-AI_KEY_SUFFIX_LENGTH:])
-    custom = replace(data.custom, ai=ai)
+    ais = [a for a in data.custom.ais if a.provider != provider] + [ai]
+    custom = replace(data.custom, ai_provider=data.custom.ai_provider or provider, ais=ais)
     save_ret = save_user_data(replace(data, custom=custom))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)
@@ -170,7 +171,7 @@ def save_custom_ai(user_id: int, provider: AiProvider, api_key: str) -> Result[N
 
 
 @Result.shield_exception()
-def delete_custom_ai(user_id: int) -> Result[None, FindError]:
+def delete_custom_ai(user_id: int, provider: AiProvider) -> Result[None, FindError]:
     data_ret = get_user_data(user_id)
     if data_ret.is_err:
         return Result.err(data_ret.err_value)
@@ -179,7 +180,9 @@ def delete_custom_ai(user_id: int) -> Result[None, FindError]:
     if data is None:
         return Result.err(NotFoundError("error.saveFailed"))
 
-    custom = replace(data.custom, ai=None)
+    ais = [a for a in data.custom.ais if a.provider != provider]
+    ai_provider = data.custom.ai_provider if data.custom.ai_provider != provider else (ais[0].provider if len(ais) > 0 else None)
+    custom = replace(data.custom, ai_provider=ai_provider, ais=ais)
     save_ret = save_user_data(replace(data, custom=custom))
     if save_ret.is_err:
         return Result.err(save_ret.err_value)

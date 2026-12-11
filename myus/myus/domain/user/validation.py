@@ -25,4 +25,8 @@ def validate(obj: UserAllData) -> Result[None, ValidationError]:
     if len(obj.mypage.email) > 0 and has_email(obj.mypage.email):
         return Result.err(ValidationError("error.emailInvalid"))
 
+    ai_providers = [ai.provider for ai in obj.custom.ais]
+    if obj.custom.ai_provider not in ai_providers and (obj.custom.ai_provider is not None or len(ai_providers) > 0):
+        return Result.err(ValidationError("error.aiProviderInvalid"))
+
     return Result.ok(None)

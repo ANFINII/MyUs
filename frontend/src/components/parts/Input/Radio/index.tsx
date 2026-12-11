@@ -8,6 +8,7 @@ interface Props {
   name?: string
   value?: string
   checked?: boolean
+  disabled?: boolean
   className?: string
   onChange?: (e: ChangeEvent<HTMLInputElement>) => void
 }

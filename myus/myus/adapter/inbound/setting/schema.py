@@ -63,6 +63,7 @@ class UserMypageOut(BaseModel):
 class UserCustomIn(BaseModel):
     bar_color: BarColor
     player_color: PlayerColor
+    ai_provider: AiProvider | None
     is_ad_shown: bool
     is_history_saved: bool
 
@@ -72,14 +73,23 @@ class UserCustomAiIn(BaseModel):
     api_key: Annotated[str, Field(max_length=500)]
 
 
+class UserCustomAiDeleteIn(BaseModel):
+    provider: AiProvider
+
+
+class UserCustomAiOut(BaseModel):
+    provider: AiProvider
+    key_suffix: str
+
+
 class UserCustomOut(BaseModel):
     plan: str
     bar_color: BarColor
     player_color: PlayerColor
+    ai_provider: AiProvider | None
     is_ad_shown: bool
     is_history_saved: bool
-    ai_provider: AiProvider | None
-    ai_key_suffix: str
+    ais: list[UserCustomAiOut]
 
 
 class UserNotificationIn(BaseModel):
