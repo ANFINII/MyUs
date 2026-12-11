@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Editor } from '@tiptap/react'
-import { AiBlogFormatKind } from 'utils/constants/enum'
+import { AiBlogFormatKind, AiProvider } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { markChangedBlocks } from 'utils/functions/media/blog'
 import { sanitizeHtml } from 'utils/functions/sanitize'
@@ -16,13 +16,14 @@ const KINDS = [AiBlogFormatKind.Heading, AiBlogFormatKind.List, AiBlogFormatKind
 
 interface Props {
   editor: Editor
+  provider?: AiProvider
 }
 
 export default function Format(props: Props): React.JSX.Element {
-  const { editor } = props
+  const { editor, provider } = props
 
   const { t } = useTranslation()
-  const { isAsking, aiBlogFormat, handleAiBlogFormat, handleAiBlogFormatClear } = useAi()
+  const { isAsking, aiBlogFormat, handleAiBlogFormat, handleAiBlogFormatClear } = useAi({ provider })
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isTextKeep, setIsTextKeep] = useState<boolean>(true)
   const [before, setBefore] = useState<string>('')

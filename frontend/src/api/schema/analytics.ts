@@ -64,6 +64,14 @@ export interface AnalyticsCompareIn {
   metric: AnalyticsCompareMetric
 }
 
+export interface AnalyticsAiIn extends AnalyticsIn {
+  provider?: AiProvider
+}
+
+export interface AnalyticsCompareAiIn extends AnalyticsCompareIn {
+  provider?: AiProvider
+}
+
 export interface AnalyticsPostOut {
   mediaType: MediaType
   ulid: string

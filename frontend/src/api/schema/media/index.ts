@@ -179,6 +179,7 @@ export interface BlogDetailsOut {
 
 export interface BlogAiProofreadIn {
   html: string
+  provider?: AiProvider
 }
 
 export interface BlogAiEditOut {
@@ -198,6 +199,7 @@ export interface BlogAiFormatIn {
   html: string
   kinds: AiBlogFormatKind[]
   isTextKeep: boolean
+  provider?: AiProvider
 }
 
 export interface BlogAiFormatOut {
@@ -210,6 +212,7 @@ export interface BlogAiFormatOut {
 export interface BlogAiFixIn {
   html: string
   instruction: string
+  provider?: AiProvider
 }
 
 export interface BlogAiFixOut {

@@ -30,6 +30,7 @@ export const aiHistoryParams = (target: AiAnalyticsTarget): AnalyticsAiHistoryIn
 }
 
 interface Props {
+  provider?: AiProvider
   onChange?: (custom: Pick<UserCustomOut, 'aiProvider' | 'ais'>) => void
 }
 
@@ -38,11 +39,14 @@ interface OutProps {
   isAsking: boolean
   isAiSaved: boolean
   aiKeys: Record<AiProvider, string>
+  aiProvider?: AiProvider
+  aiProviders: AiProvider[]
   aiAnalytics?: AnalyticsAiOut
   aiBlogProvider?: AiProvider
   aiBlogEdits: BlogAiEditOut[]
   aiBlogFormat?: BlogAiFormatOut
   aiBlogFix?: BlogAiFixOut
+  handleAiProvider: (provider: AiProvider) => void
   handleAiKey: (provider: AiProvider, e: ChangeEvent<HTMLInputElement>) => void
   handleAiConnect: (provider: AiProvider) => Promise<void>
   handleAiDisconnect: (provider: AiProvider) => Promise<void>
@@ -59,27 +63,28 @@ interface OutProps {
   handleAiBlogFixClear: () => void
 }
 
-const postAiAnalytics = async (target: AiAnalyticsTarget) => {
+const postAiAnalytics = async (target: AiAnalyticsTarget, provider?: AiProvider) => {
   switch (target.type) {
     case 'all':
-      return await postAnalyticsAi(target.params)
+      return await postAnalyticsAi({ ...target.params, provider })
     case 'media':
-      return await postAnalyticsMediaAi(target.params.mediaType ?? '', target.ulid, target.params.period)
+      return await postAnalyticsMediaAi(target.params.mediaType ?? '', target.ulid, target.params.period, provider)
     case 'compare':
-      return await postAnalyticsCompareAi(target.params)
+      return await postAnalyticsCompareAi({ ...target.params, provider })
   }
 }
 
 export function useAi(props: Props = {}): OutProps {
-  const { onChange } = props
+  const { provider, onChange } = props
 
   const queryClient = useQueryClient()
   const { t } = useTranslation()
-  const { updateUser } = useUser()
+  const { user, updateUser } = useUser()
   const { handleToast } = useToast()
   const { loading: isAiLoading, handleLoading: handleAiLoading } = useLoading()
   const { loading: isAsking, handleLoading: handleAsking } = useLoading()
   const [isAiSaved, setIsAiSaved] = useState<boolean>(false)
+  const [selectedProvider, setSelectedProvider] = useState<AiProvider>()
   const [aiKeys, setAiKeys] = useState<Record<AiProvider, string>>({ [AiProvider.Gemini]: '', [AiProvider.OpenAI]: '', [AiProvider.Claude]: '' })
   const [aiAnalytics, setAiAnalytics] = useState<AnalyticsAiOut>()
   const [aiBlogProvider, setAiBlogProvider] = useState<AiProvider>()
@@ -87,6 +92,10 @@ export function useAi(props: Props = {}): OutProps {
   const [aiBlogFormat, setAiBlogFormat] = useState<BlogAiFormatOut>()
   const [aiBlogFix, setAiBlogFix] = useState<BlogAiFixOut>()
 
+  const aiProvider = provider ?? selectedProvider ?? user.aiProvider
+  const aiProviders = user.aiProviders
+
+  const handleAiProvider = (provider: AiProvider) => setSelectedProvider(provider)
   const handleAiKey = (provider: AiProvider, e: ChangeEvent<HTMLInputElement>) => setAiKeys((keys) => ({ ...keys, [provider]: e.target.value }))
   const handleAiBlogEditClear = () => setAiBlogEdits([])
   const handleAiBlogFormatClear = () => setAiBlogFormat(undefined)
@@ -120,7 +129,7 @@ export function useAi(props: Props = {}): OutProps {
 
   const handleAiAsk = async (chatUlid: string, question: string): Promise<MessageAiOut | undefined> => {
     handleAsking(true)
-    const ret = await postMessageAi({ chatUlid, question })
+    const ret = await postMessageAi({ chatUlid, question, provider: aiProvider })
     handleAsking(false)
     if (ret.isErr()) {
       handleToast(errorMessage(ret.error, FetchError.Post), true)
@@ -131,7 +140,7 @@ export function useAi(props: Props = {}): OutProps {
 
   const handleAiAnalytics = async (target: AiAnalyticsTarget) => {
     handleAsking(true)
-    const ret = await postAiAnalytics(target)
+    const ret = await postAiAnalytics(target, aiProvider)
     handleAsking(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     setAiAnalytics(ret.value)
@@ -157,7 +166,7 @@ export function useAi(props: Props = {}): OutProps {
 
   const handleAiBlogProofread = async (html: string) => {
     handleAsking(true)
-    const ret = await postBlogAiProofread({ html })
+    const ret = await postBlogAiProofread({ html, provider: aiProvider })
     handleAsking(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     setAiBlogProvider(ret.value.provider)
@@ -167,7 +176,7 @@ export function useAi(props: Props = {}): OutProps {
 
   const handleAiBlogFormat = async (html: string, kinds: AiBlogFormatKind[], isTextKeep: boolean) => {
     handleAsking(true)
-    const ret = await postBlogAiFormat({ html, kinds, isTextKeep })
+    const ret = await postBlogAiFormat({ html, kinds, isTextKeep, provider: aiProvider })
     handleAsking(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     setAiBlogFormat(ret.value)
@@ -175,7 +184,7 @@ export function useAi(props: Props = {}): OutProps {
 
   const handleAiBlogFix = async (html: string, instruction: string) => {
     handleAsking(true)
-    const ret = await postBlogAiFix({ html, instruction })
+    const ret = await postBlogAiFix({ html, instruction, provider: aiProvider })
     handleAsking(false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Post), true)
     setAiBlogFix(ret.value)
@@ -186,11 +195,14 @@ export function useAi(props: Props = {}): OutProps {
     isAsking,
     isAiSaved,
     aiKeys,
+    aiProvider,
+    aiProviders,
     aiAnalytics,
     aiBlogProvider,
     aiBlogEdits,
     aiBlogFormat,
     aiBlogFix,
+    handleAiProvider,
     handleAiKey,
     handleAiConnect,
     handleAiDisconnect,

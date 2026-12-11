@@ -1,8 +1,8 @@
 import { apiClient } from 'lib/axios/internal'
 import { ApiOut, apiOut } from 'lib/error'
-import { AnalyticsAiHistoryCreateIn, AnalyticsAiHistoryIn, AnalyticsAiHistoryOut, AnalyticsAiOut, AnalyticsImpressionIn, AnalyticsIn, AnalyticsWatchIn, AnalyticsOut, AnalyticsCompareIn, AnalyticsCompareOut, AnalyticsMediaOut } from 'api/schema/analytics'
+import { AnalyticsAiHistoryCreateIn, AnalyticsAiHistoryIn, AnalyticsAiHistoryOut, AnalyticsAiOut, AnalyticsImpressionIn, AnalyticsIn, AnalyticsAiIn, AnalyticsCompareAiIn, AnalyticsWatchIn, AnalyticsOut, AnalyticsCompareIn, AnalyticsCompareOut, AnalyticsMediaOut } from 'api/schema/analytics'
 import { apiAnalytics, apiAnalyticsAi, apiAnalyticsAiHistory, apiAnalyticsAiHistoryItem, apiAnalyticsCompare, apiAnalyticsCompareAi, apiAnalyticsImpression, apiAnalyticsMedia, apiAnalyticsMediaAi, apiAnalyticsWatch } from 'api/uri'
-import { AnalyticsPeriod } from 'utils/constants/enum'
+import { AiProvider, AnalyticsPeriod } from 'utils/constants/enum'
 import { camelSnake } from 'utils/functions/convert'
 
 export const getAnalytics = async (params: AnalyticsIn): Promise<ApiOut<AnalyticsOut>> => {
@@ -25,15 +25,15 @@ export const postAnalyticsImpression = async (request: AnalyticsImpressionIn): P
   return await apiOut(apiClient('json').post(apiAnalyticsImpression, camelSnake(request)))
 }
 
-export const postAnalyticsCompareAi = async (request: AnalyticsCompareIn): Promise<ApiOut<AnalyticsAiOut>> => {
+export const postAnalyticsCompareAi = async (request: AnalyticsCompareAiIn): Promise<ApiOut<AnalyticsAiOut>> => {
   return await apiOut(apiClient('json').post(apiAnalyticsCompareAi, camelSnake(request)))
 }
 
-export const postAnalyticsMediaAi = async (mediaType: string, ulid: string, period: AnalyticsPeriod): Promise<ApiOut<AnalyticsAiOut>> => {
-  return await apiOut(apiClient('json').post(apiAnalyticsMediaAi(mediaType, ulid), null, { params: { period } }))
+export const postAnalyticsMediaAi = async (mediaType: string, ulid: string, period: AnalyticsPeriod, provider?: AiProvider): Promise<ApiOut<AnalyticsAiOut>> => {
+  return await apiOut(apiClient('json').post(apiAnalyticsMediaAi(mediaType, ulid), null, { params: { period, provider } }))
 }
 
-export const postAnalyticsAi = async (request: AnalyticsIn): Promise<ApiOut<AnalyticsAiOut>> => {
+export const postAnalyticsAi = async (request: AnalyticsAiIn): Promise<ApiOut<AnalyticsAiOut>> => {
   return await apiOut(apiClient('json').post(apiAnalyticsAi, camelSnake(request)))
 }
 

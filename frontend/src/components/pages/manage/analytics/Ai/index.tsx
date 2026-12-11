@@ -9,6 +9,7 @@ import { useUser } from 'components/hooks/useUser'
 import Button from 'components/parts/Button'
 import IconAi from 'components/parts/Icon/Ai'
 import Link from 'components/parts/Link'
+import AiProviderSelect from 'components/widgets/AiProviderSelect'
 import AnalyticsSection from '../Section'
 import style from '../Analytics.module.scss'
 
@@ -22,7 +23,7 @@ export default function AnalyticsAi(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const { user } = useUser()
   const { periodItems } = useAnalytics()
-  const { isAsking, aiAnalytics, isAiSaved, handleAiAnalytics, handleAiHistorySave, handleAiHistoryDelete } = useAi()
+  const { isAsking, aiProvider, aiProviders, aiAnalytics, isAiSaved, handleAiProvider, handleAiAnalytics, handleAiHistorySave, handleAiHistoryDelete } = useAi()
   const { data: histories = [] } = useQuery(manageAnalyticsAiHistoryQuery(aiHistoryParams(target)))
 
   const handleAsk = async () => await handleAiAnalytics(target)
@@ -55,7 +56,20 @@ export default function AnalyticsAi(props: Props): React.JSX.Element {
       title={t('manage.analytics.ai')}
       icon={<IconAi size="1.25em" className={style.ai_icon} />}
       badge={aiAnalytics && <span className={style.ai_provider}>{aiAnalytics.provider}</span>}
-      head={user.isAiConnected && <Button name={t(aiAnalytics ? 'manage.analytics.aiRetry' : 'manage.analytics.aiAsk')} color={aiAnalytics ? 'white' : 'purple'} size="s" loading={isAsking} onClick={handleAsk} />}
+      head={
+        user.isAiConnected && (
+          <>
+            <AiProviderSelect value={aiProvider} providers={aiProviders} onChange={handleAiProvider} />
+            <Button
+              name={t(aiAnalytics ? 'manage.analytics.aiRetry' : 'manage.analytics.aiAsk')}
+              color={aiAnalytics ? 'white' : 'purple'}
+              size="s"
+              loading={isAsking}
+              onClick={handleAsk}
+            />
+          </>
+        )
+      }
     >
       {!user.isAiConnected && (
         <div className={style.ai_hint}>
