@@ -44,20 +44,7 @@ export default function SettingNotification(props: Props): React.JSX.Element {
     setValues(ret.value)
   }
 
-  const notificationKeys: (keyof UserNotificationIn)[] = [
-    'isVideo',
-    'isAudio',
-    'isBlog',
-    'isComic',
-    'isPicture',
-    'isChat',
-    'isFollow',
-    'isReply',
-    'isMention',
-    'isLike',
-    'isViews',
-    'isRelation',
-  ]
+  const notificationKeys: (keyof UserNotificationIn)[] = ['isVideo', 'isAudio', 'isBlog', 'isComic', 'isPicture', 'isChat', 'isFollow', 'isReply', 'isMention', 'isLike', 'isViews', 'isRelation']
 
   const button = (
     <HStack gap="4">
