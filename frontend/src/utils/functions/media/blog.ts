@@ -102,3 +102,9 @@ export const selectionHtml = (editor: Editor): string => {
   container.appendChild(DOMSerializer.fromSchema(editor.schema).serializeFragment(editor.state.selection.content().content))
   return container.innerHTML
 }
+
+export const colorHex = (color: string): string => {
+  if (color.startsWith('#')) return color
+  const [r = 0, g = 0, b = 0] = (color.match(/\d+/g) ?? []).map(Number)
+  return `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`
+}
