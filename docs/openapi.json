@@ -3955,7 +3955,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/AnalyticsIn"
+                "$ref": "#/components/schemas/AnalyticsAiIn"
               }
             }
           },
@@ -4008,6 +4008,21 @@
               "type": "integer"
             },
             "required": true
+          },
+          {
+            "in": "query",
+            "name": "provider",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/AiProvider"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required": false
           }
         ],
         "responses": {
@@ -4091,7 +4106,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/AnalyticsCompareIn"
+                "$ref": "#/components/schemas/AnalyticsCompareAiIn"
               }
             }
           },
@@ -12757,6 +12772,15 @@
         "title": "WithdrawalIn",
         "type": "object"
       },
+      "AiProvider": {
+        "enum": [
+          "Gemini",
+          "OpenAI",
+          "Claude"
+        ],
+        "title": "AiProvider",
+        "type": "string"
+      },
       "BarColor": {
         "enum": [
           "Default",
@@ -12804,6 +12828,16 @@
           "player_color": {
             "$ref": "#/components/schemas/PlayerColor"
           },
+          "ai_provider": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AiProvider"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "is_active": {
             "title": "Is Active",
             "type": "boolean"
@@ -12819,6 +12853,13 @@
           "is_ai_connected": {
             "title": "Is Ai Connected",
             "type": "boolean"
+          },
+          "ai_providers": {
+            "items": {
+              "$ref": "#/components/schemas/AiProvider"
+            },
+            "title": "Ai Providers",
+            "type": "array"
           }
         },
         "required": [
@@ -12827,10 +12868,12 @@
           "nickname",
           "bar_color",
           "player_color",
+          "ai_provider",
           "is_active",
           "is_staff",
           "is_video_ad_off",
-          "is_ai_connected"
+          "is_ai_connected",
+          "ai_providers"
         ],
         "title": "UserOut",
         "type": "object"
@@ -15621,15 +15664,6 @@
         "title": "AnalyticsAiTarget",
         "type": "string"
       },
-      "AiProvider": {
-        "enum": [
-          "Gemini",
-          "OpenAI",
-          "Claude"
-        ],
-        "title": "AiProvider",
-        "type": "string"
-      },
       "AnalyticsAiHistoryOut": {
         "properties": {
           "ulid": {
@@ -15884,6 +15918,84 @@
           "text"
         ],
         "title": "AnalyticsAiOut",
+        "type": "object"
+      },
+      "AnalyticsAiIn": {
+        "properties": {
+          "period": {
+            "$ref": "#/components/schemas/AnalyticsPeriod"
+          },
+          "media_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MediaType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "counted_from": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Counted From"
+          },
+          "counted_to": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Counted To"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AiProvider"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "period"
+        ],
+        "title": "AnalyticsAiIn",
+        "type": "object"
+      },
+      "AnalyticsCompareAiIn": {
+        "properties": {
+          "metric": {
+            "$ref": "#/components/schemas/AnalyticsCompareMetric"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AiProvider"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "metric"
+        ],
+        "title": "AnalyticsCompareAiIn",
         "type": "object"
       },
       "UserProfileOut": {
@@ -17554,10 +17666,21 @@
             "minLength": 1,
             "title": "Html",
             "type": "string"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AiProvider"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
-          "html"
+          "html",
+          "provider"
         ],
         "title": "BlogAiProofreadIn",
         "type": "object"
@@ -17622,12 +17745,23 @@
           "is_text_keep": {
             "title": "Is Text Keep",
             "type": "boolean"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AiProvider"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
           "html",
           "kinds",
-          "is_text_keep"
+          "is_text_keep",
+          "provider"
         ],
         "title": "BlogAiFormatIn",
         "type": "object"
@@ -17752,11 +17886,22 @@
             "minLength": 1,
             "title": "Instruction",
             "type": "string"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AiProvider"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
           "html",
-          "instruction"
+          "instruction",
+          "provider"
         ],
         "title": "BlogAiFixIn",
         "type": "object"
@@ -20173,11 +20318,22 @@
             "minLength": 1,
             "title": "Question",
             "type": "string"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AiProvider"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
           "chat_ulid",
-          "question"
+          "question",
+          "provider"
         ],
         "title": "MessageAiIn",
         "type": "object"

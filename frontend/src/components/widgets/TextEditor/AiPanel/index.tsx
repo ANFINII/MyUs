@@ -2,11 +2,12 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Editor } from '@tiptap/react'
 import { BlogAiEditOut } from 'api/schema/media'
-import { AiBlogEditKind } from 'utils/constants/enum'
+import { AiBlogEditKind, AiProvider } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { findTextRange, selectionHtml } from 'utils/functions/media/blog'
 import { useAi } from 'components/hooks/useAi'
 import { useToast } from 'components/hooks/useToast'
+import AiProviderSelect from 'components/widgets/AiProviderSelect'
 import Design from './Design'
 import Format from './Format'
 import style from './AiPanel.module.scss'
@@ -19,14 +20,17 @@ const KINDS = [AiBlogEditKind.Typo, AiBlogEditKind.Notation, AiBlogEditKind.Clar
 
 interface Props {
   editor: Editor
+  provider?: AiProvider
+  providers: AiProvider[]
+  onProvider: (provider: AiProvider) => void
 }
 
 export default function AiPanel(props: Props): React.JSX.Element {
-  const { editor } = props
+  const { editor, provider, providers, onProvider } = props
 
   const { t } = useTranslation()
   const { handleToast } = useToast()
-  const { isAsking, aiBlogProvider, aiBlogEdits, handleAiBlogProofread, handleAiBlogEditClear, handleAiBlogEditRemove } = useAi()
+  const { isAsking, aiBlogProvider, aiBlogEdits, handleAiBlogProofread, handleAiBlogEditClear, handleAiBlogEditRemove } = useAi({ provider })
   const [selected, setSelected] = useState<number>(-1)
   const [tab, setTab] = useState<TabType>('proofread')
   const [scope, setScope] = useState<ScopeType>('all')
@@ -69,6 +73,11 @@ export default function AiPanel(props: Props): React.JSX.Element {
 
   return (
     <div className={style.panel}>
+      {providers.length > 1 && (
+        <div className={style.provider}>
+          <AiProviderSelect value={provider} providers={providers} onChange={onProvider} />
+        </div>
+      )}
       <div className={style.tabs}>
         <button type="button" className={cx(style.tab, tab === 'proofread' && style.tab_active)} onClick={() => setTab('proofread')}>
           {t('textEditor.ai.tabProofread')}
@@ -80,8 +89,8 @@ export default function AiPanel(props: Props): React.JSX.Element {
           {t('textEditor.ai.tabDesign')}
         </button>
       </div>
-      {tab === 'format' && <Format editor={editor} />}
-      {tab === 'design' && <Design editor={editor} />}
+      {tab === 'format' && <Format editor={editor} provider={provider} />}
+      {tab === 'design' && <Design editor={editor} provider={provider} />}
       {tab === 'proofread' && (
         <div className={style.body}>
           <div className={style.row}>

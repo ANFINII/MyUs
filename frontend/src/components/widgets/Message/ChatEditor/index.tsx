@@ -135,7 +135,7 @@ export default function ChatEditor(props: Props): React.JSX.Element {
   const router = useRouter()
   const { t } = useTranslation()
   const { user } = useUser()
-  const { isAsking, handleAiAsk: askAi } = useAi()
+  const { isAsking, aiProvider, aiProviders, handleAiProvider, handleAiAsk: askAi } = useAi()
   const valueRef = useRef(value)
   const onChangeRef = useRef(onChange)
   const onSaveRef = useRef(onSave)
@@ -272,7 +272,7 @@ export default function ChatEditor(props: Props): React.JSX.Element {
 
   return (
     <div className={style.box}>
-      {isAi && <AiAsk isAsking={isAsking} onAsk={handleAiAsk} onClose={handleAi} />}
+      {isAi && <AiAsk isAsking={isAsking} aiProvider={aiProvider} aiProviders={aiProviders} onProvider={handleAiProvider} onAsk={handleAiAsk} onClose={handleAi} />}
       {mention && mention.users.length > 0 && <MentionList users={mention.users} index={mention.index} onSelect={mention.onSelect} />}
       <div className={cx(style.editor, disabled && style.disabled)}>
         {editor && (

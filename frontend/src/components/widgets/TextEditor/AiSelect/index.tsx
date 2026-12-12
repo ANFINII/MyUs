@@ -1,6 +1,7 @@
 import { ChangeEvent, KeyboardEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Editor, useEditorState } from '@tiptap/react'
+import { AiProvider } from 'utils/constants/enum'
 import { selectionHtml } from 'utils/functions/media/blog'
 import { sanitizeHtml } from 'utils/functions/sanitize'
 import { useAi } from 'components/hooks/useAi'
@@ -22,13 +23,14 @@ interface Range {
 
 interface Props {
   editor: Editor
+  provider?: AiProvider
 }
 
 export default function AiSelect(props: Props): React.JSX.Element {
-  const { editor } = props
+  const { editor, provider } = props
 
   const { t } = useTranslation()
-  const { isAsking, aiBlogFix, handleAiBlogFix, handleAiBlogFixClear } = useAi()
+  const { isAsking, aiBlogFix, handleAiBlogFix, handleAiBlogFixClear } = useAi({ provider })
   const [isOpen, setIsOpen] = useState<boolean>(false)
   const [instruction, setInstruction] = useState<string>('')
   const [html, setHtml] = useState<string>('')

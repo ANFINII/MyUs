@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Editor } from '@tiptap/react'
-import { AiBlogFormatKind } from 'utils/constants/enum'
+import { AiBlogFormatKind, AiProvider } from 'utils/constants/enum'
 import { useAi } from 'components/hooks/useAi'
 import IconAi from 'components/parts/Icon/Ai'
 import CheckBox from 'components/parts/Input/CheckBox'
@@ -13,13 +13,14 @@ const KINDS = [AiBlogFormatKind.Heading, AiBlogFormatKind.List, AiBlogFormatKind
 
 interface Props {
   editor: Editor
+  provider?: AiProvider
 }
 
 export default function Format(props: Props): React.JSX.Element {
-  const { editor } = props
+  const { editor, provider } = props
 
   const { t } = useTranslation()
-  const { isAsking, aiBlogFormat, handleAiBlogFormat, handleAiBlogFormatClear } = useAi()
+  const { isAsking, aiBlogFormat, handleAiBlogFormat, handleAiBlogFormatClear } = useAi({ provider })
   const [isModal, setIsModal] = useState<boolean>(false)
   const [isTextKeep, setIsTextKeep] = useState<boolean>(true)
   const [before, setBefore] = useState<string>('')

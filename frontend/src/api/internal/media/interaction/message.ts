@@ -37,5 +37,5 @@ export const getMessageLinks = async (ulids: string[]): Promise<ApiOut<MessageLi
 }
 
 export const postMessageAi = async (request: MessageAiIn): Promise<ApiOut<MessageAiOut>> => {
-  return await apiOut(apiClient('json', AI_TIMEOUT_MS).post(apiMessageAi, camelSnake(request)))
+  return await apiOut(apiClient('json', AI_TIMEOUT_MS).post(apiMessageAi, camelSnake({ ...request, provider: request.provider ?? null })))
 }

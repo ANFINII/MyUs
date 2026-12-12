@@ -10,6 +10,7 @@ import Underline from '@tiptap/extension-underline'
 import { EditorContent, Extension, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import cx from 'utils/functions/cx'
+import { useAi } from 'components/hooks/useAi'
 import { useUser } from 'components/hooks/useUser'
 import VStack from 'components/parts/Stack/Vertical'
 import AiPanel from './AiPanel'
@@ -105,6 +106,7 @@ export default function TextEditor(props: Props): React.JSX.Element {
   const { label, value, error, className, required = false, isAi = false, onChange } = props
 
   const { user } = useUser()
+  const { aiProvider, aiProviders, handleAiProvider } = useAi()
   const [isAiOpen, setIsAiOpen] = useState<boolean>(false)
   const onChangeRef = useRef(onChange)
   const suppressRef = useRef(false)
@@ -154,8 +156,8 @@ export default function TextEditor(props: Props): React.JSX.Element {
             <Toolbar editor={editor} isAi={isAi} isAiOpen={isAiOpen} isAiDisabled={!user.isAiConnected} onAi={handleAi} />
             <EditorContent editor={editor} />
           </div>
-          {isAi && isAiOpen && <AiPanel editor={editor} />}
-          {isAi && isAiOpen && user.isAiConnected && <AiSelect editor={editor} />}
+          {isAi && isAiOpen && <AiPanel editor={editor} provider={aiProvider} providers={aiProviders} onProvider={handleAiProvider} />}
+          {isAi && isAiOpen && user.isAiConnected && <AiSelect editor={editor} provider={aiProvider} />}
         </div>
       )}
       {error && <p className={style.error_text}>{error}</p>}

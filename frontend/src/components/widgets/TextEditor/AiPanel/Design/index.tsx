@@ -1,7 +1,7 @@
 import { ChangeEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Editor } from '@tiptap/react'
-import { AiBlogDesignKind, AiBlogDesignMood } from 'utils/constants/enum'
+import { AiBlogDesignKind, AiBlogDesignMood, AiProvider } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
 import { colorHex } from 'utils/functions/media/blog'
 import { useAi } from 'components/hooks/useAi'
@@ -16,13 +16,14 @@ const KINDS = [AiBlogDesignKind.LeftLine, AiBlogDesignKind.HeadingLine, AiBlogDe
 
 interface Props {
   editor: Editor
+  provider?: AiProvider
 }
 
 export default function Design(props: Props): React.JSX.Element {
-  const { editor } = props
+  const { editor, provider } = props
 
   const { t } = useTranslation()
-  const { isAsking, aiBlogDesign, handleAiBlogDesign, handleAiBlogDesignClear } = useAi()
+  const { isAsking, aiBlogDesign, handleAiBlogDesign, handleAiBlogDesignClear } = useAi({ provider })
   const [isModal, setIsModal] = useState<boolean>(false)
   const [color, setColor] = useState<string>(COLORS[7].value)
   const [mood, setMood] = useState<AiBlogDesignMood>(AiBlogDesignMood.Calm)

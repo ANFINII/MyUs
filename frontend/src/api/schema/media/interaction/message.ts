@@ -17,6 +17,7 @@ export interface MessageCreateIn {
 export interface MessageAiIn {
   chatUlid: string
   question: string
+  provider?: AiProvider
 }
 
 export interface MessageAiOut {

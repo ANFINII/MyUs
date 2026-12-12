@@ -1,4 +1,4 @@
-import { BarColor, PlayerColor } from 'utils/constants/enum'
+import { AiProvider, BarColor, PlayerColor } from 'utils/constants/enum'
 
 export interface UserOut {
   ulid: string
@@ -6,10 +6,12 @@ export interface UserOut {
   nickname: string
   barColor: BarColor
   playerColor: PlayerColor
+  aiProvider?: AiProvider
   isActive: boolean
   isStaff: boolean
   isVideoAdOff: boolean
   isAiConnected: boolean
+  aiProviders: AiProvider[]
 }
 
 export interface AuthorOut {

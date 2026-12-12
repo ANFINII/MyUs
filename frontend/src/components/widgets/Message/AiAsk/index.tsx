@@ -1,6 +1,8 @@
 import { ChangeEvent, KeyboardEvent, useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { AiProvider } from 'utils/constants/enum'
 import ButtonClose from 'components/parts/Button/Close'
+import AiProviderSelect from 'components/widgets/AiProviderSelect'
 import style from './AiAsk.module.scss'
 import MicButton from '../MicButton'
 import SendButton from '../SendButton'
@@ -9,12 +11,15 @@ const QUESTION_LIMIT = 1000
 
 interface Props {
   isAsking: boolean
+  aiProvider?: AiProvider
+  aiProviders: AiProvider[]
+  onProvider: (provider: AiProvider) => void
   onAsk: (question: string) => void
   onClose: () => void
 }
 
 export default function AiAsk(props: Props): React.JSX.Element {
-  const { isAsking, onAsk, onClose } = props
+  const { isAsking, aiProvider, aiProviders, onProvider, onAsk, onClose } = props
 
   const { t } = useTranslation()
   const [question, setQuestion] = useState<string>('')
@@ -41,6 +46,7 @@ export default function AiAsk(props: Props): React.JSX.Element {
     <div className={style.ai_ask}>
       <div className={style.head}>
         <span>{t('message.ai.ask')}</span>
+        <AiProviderSelect value={aiProvider} providers={aiProviders} className={style.provider} onChange={onProvider} />
         <ButtonClose title={t('action.close')} onClick={onClose} />
       </div>
       <div className={style.editor}>
