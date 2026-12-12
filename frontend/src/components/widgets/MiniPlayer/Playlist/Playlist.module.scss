@@ -9,10 +9,8 @@
   height: 340px;
   margin: 0 auto;
   color: rgb(255, 255, 255);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.3);
-  background: rgba(10, 15, 25, 0.95);
+  border-radius: 6px;
+  background: rgba(10, 15, 25, 0.8);
   overflow: hidden;
   z-index: 70;
   backdrop-filter: blur(10px);
@@ -216,7 +214,6 @@
     width: auto;
     height: auto;
     margin: 0;
-    border-bottom: none;
     border-radius: 12px 12px 0 0;
 
     .body {
