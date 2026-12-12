@@ -276,7 +276,7 @@ export default function VideoSkin(props: Props): React.JSX.Element {
               <VideoButtonTooltip>
                 <PiPButton
                   className={cx(style.button, style.optional)}
-                  render={(props, state) => <button {...props}>{state.pip ? <PipExitIcon className={style.lib_icon} /> : <PipEnterIcon className={style.lib_icon} />}</button>}
+                  render={(props, state) => <button {...props}>{state.pip ? <PipExitIcon className={style.lib_icon} /> : <PipEnterIcon className={cx(style.lib_icon, style.pip_icon)} />}</button>}
                 />
               </VideoButtonTooltip>
               <VideoSettingsMenu />
