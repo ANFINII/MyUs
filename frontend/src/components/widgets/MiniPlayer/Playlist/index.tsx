@@ -26,7 +26,7 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
       <div className={style.header}>
         <span className={style.heading}>{t('player.playlistNow')}</span>
         <span className={style.summary}>
-          {playlist && <span>{playlist.title}</span>}
+          {playlistUlid ? playlist && <span>{playlist.title}</span> : <span className={style.outside}>{t('player.playlistOutside')}</span>}
           <span>{t('playlist.count', { count: queue.length })}</span>
         </span>
       </div>

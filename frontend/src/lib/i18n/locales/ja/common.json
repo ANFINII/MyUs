@@ -1110,6 +1110,7 @@
     "playlistNow": "再生中のプレイリスト",
     "playlistHint": "プレイリストを選ぶと、先頭から再生します",
     "playlistAll": "すべて見る",
+    "playlistOutside": "プレイリスト外",
     "shuffle": "シャッフル",
     "speed": "速度",
     "repeat": {

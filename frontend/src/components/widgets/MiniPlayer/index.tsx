@@ -22,7 +22,7 @@ export default function MiniPlayer(): React.JSX.Element {
   const { t } = useTranslation()
   const { user } = useUser()
   const { handleToast } = useToast()
-  const { current, audioRef, isShuffle, repeat, play, next, prev, toggleShuffle, toggleRepeat, close } = useAudioPlayer()
+  const { current, playlistUlid, audioRef, isShuffle, repeat, play, next, prev, toggleShuffle, toggleRepeat, close } = useAudioPlayer()
   const [isPlaylist, setIsPlaylist] = useState<boolean>(false)
   const [playlists, setPlaylists] = useState<PlaylistOut[]>([])
 
@@ -57,7 +57,7 @@ export default function MiniPlayer(): React.JSX.Element {
         <span className={style.channel}>{current.channel.name}</span>
       </div>
       <div className={style.playlist}>
-        <button type="button" title={t('player.playlist')} className={cx(style.button, isPlaylist && style.open)} onClick={handlePlaylist}>
+        <button type="button" title={t('player.playlist')} className={cx(style.button, isPlaylist && style.open, playlistUlid && style.in)} onClick={handlePlaylist}>
           <IconPlaylist size="16" />
         </button>
         {isPlaylist && <MiniPlayerPlaylist playlists={playlists} onPlaylist={handlePlaylistPlay} />}
