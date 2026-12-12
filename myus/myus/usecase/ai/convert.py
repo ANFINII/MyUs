@@ -99,3 +99,16 @@ def convert_ai_json(text: str) -> dict[str, Any] | None:
         return None
 
     return obj
+
+
+def convert_design_palette(color: str) -> list[str]:
+    hex_match = re.fullmatch(r"#([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})", color)
+    if hex_match:
+        r, g, b = (int(v, 16) for v in hex_match.groups())
+    else:
+        r, g, b = (int(v) for v in re.findall(r"\d+", color)[:3])
+
+    def mix(ratio: float) -> str:
+        return f"rgb({round(r + (255 - r) * ratio)}, {round(g + (255 - g) * ratio)}, {round(b + (255 - b) * ratio)})"
+
+    return [f"rgb({r}, {g}, {b})", mix(0.5), mix(0.85), "rgb(35, 40, 60)", "rgb(150, 155, 175)"]

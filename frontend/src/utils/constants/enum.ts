@@ -46,6 +46,21 @@ export enum AiBlogFormatKind {
   Line = 'Line',
 }
 
+export enum AiBlogDesignMood {
+  Calm = 'Calm',
+  Bold = 'Bold',
+  Soft = 'Soft',
+}
+
+export enum AiBlogDesignKind {
+  LeftLine = 'LeftLine',
+  HeadingLine = 'HeadingLine',
+  Marker = 'Marker',
+  Divider = 'Divider',
+  Quote = 'Quote',
+  TextColor = 'TextColor',
+}
+
 export enum BarColor {
   Default = 'Default',
   Cyan = 'Cyan',

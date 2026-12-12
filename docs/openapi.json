@@ -6915,6 +6915,58 @@
         }
       }
     },
+    "/api/media/blog/ai/design": {
+      "post": {
+        "operationId": "myus_adapter_inbound_media_main_blog_router_create_ai_design",
+        "summary": "Create Ai Design",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BlogAiDesignOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Media Blog"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BlogAiDesignIn"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
     "/api/media/blog/ai/fix": {
       "post": {
         "operationId": "myus_adapter_inbound_media_main_blog_router_create_ai_fix",
@@ -17712,6 +17764,91 @@
           "provider"
         ],
         "title": "BlogAiFormatIn",
+        "type": "object"
+      },
+      "BlogAiDesignOut": {
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/AiProvider"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "html": {
+            "title": "Html",
+            "type": "string"
+          },
+          "changes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Changes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "provider",
+          "model",
+          "html",
+          "changes"
+        ],
+        "title": "BlogAiDesignOut",
+        "type": "object"
+      },
+      "AiBlogDesignKind": {
+        "enum": [
+          "LeftLine",
+          "HeadingLine",
+          "Marker",
+          "Divider",
+          "Quote",
+          "TextColor"
+        ],
+        "title": "AiBlogDesignKind",
+        "type": "string"
+      },
+      "AiBlogDesignMood": {
+        "enum": [
+          "Calm",
+          "Bold",
+          "Soft"
+        ],
+        "title": "AiBlogDesignMood",
+        "type": "string"
+      },
+      "BlogAiDesignIn": {
+        "properties": {
+          "html": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "title": "Html",
+            "type": "string"
+          },
+          "color": {
+            "pattern": "^(#[0-9a-fA-F]{6}|rgb\\(\\d{1,3}, \\d{1,3}, \\d{1,3}\\))$",
+            "title": "Color",
+            "type": "string"
+          },
+          "mood": {
+            "$ref": "#/components/schemas/AiBlogDesignMood"
+          },
+          "kinds": {
+            "items": {
+              "$ref": "#/components/schemas/AiBlogDesignKind"
+            },
+            "minItems": 1,
+            "title": "Kinds",
+            "type": "array"
+          }
+        },
+        "required": [
+          "html",
+          "color",
+          "mood",
+          "kinds"
+        ],
+        "title": "BlogAiDesignIn",
         "type": "object"
       },
       "BlogAiFixOut": {

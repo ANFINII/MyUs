@@ -20,3 +20,18 @@ class AiBlogFormatKind(str, Enum):
     PARAGRAPH = "Paragraph"
     EMPHASIS = "Emphasis"
     LINE = "Line"
+
+
+class AiBlogDesignMood(str, Enum):
+    CALM = "Calm"
+    BOLD = "Bold"
+    SOFT = "Soft"
+
+
+class AiBlogDesignKind(str, Enum):
+    LEFT_LINE = "LeftLine"
+    HEADING_LINE = "HeadingLine"
+    MARKER = "Marker"
+    DIVIDER = "Divider"
+    QUOTE = "Quote"
+    TEXT_COLOR = "TextColor"

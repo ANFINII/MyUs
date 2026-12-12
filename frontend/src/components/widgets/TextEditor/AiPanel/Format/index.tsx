@@ -2,15 +2,12 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Editor } from '@tiptap/react'
 import { AiBlogFormatKind, AiProvider } from 'utils/constants/enum'
-import cx from 'utils/functions/cx'
-import { markChangedBlocks } from 'utils/functions/media/blog'
-import { sanitizeHtml } from 'utils/functions/sanitize'
 import { useAi } from 'components/hooks/useAi'
 import IconAi from 'components/parts/Icon/Ai'
 import CheckBox from 'components/parts/Input/CheckBox'
 import ToggleField from 'components/parts/Input/ToggleField'
-import Modal from 'components/parts/Modal'
 import style from './Format.module.scss'
+import Compare from '../Compare'
 
 const KINDS = [AiBlogFormatKind.Heading, AiBlogFormatKind.List, AiBlogFormatKind.Paragraph, AiBlogFormatKind.Emphasis, AiBlogFormatKind.Line]
 
@@ -69,48 +66,45 @@ export default function Format(props: Props): React.JSX.Element {
         <IconAi size="14" />
         {t('textEditor.ai.formatTitle')}
       </button>
-      <Modal open={isModal} title={t('textEditor.ai.formatTitle')} size="xl" actions={actions} onClose={handleClose}>
-        <div className={style.modal}>
-          <div className={style.columns}>
-            <div className={style.column}>
-              <span className={style.caption}>{t('textEditor.ai.formatBefore')}</span>
-              <div className={style.preview} dangerouslySetInnerHTML={{ __html: sanitizeHtml(before) }} />
-            </div>
-            <div className={style.column}>
-              <span className={cx(style.caption, style.caption_after)}>{t('textEditor.ai.formatAfter')}</span>
-              {aiBlogFormat ? (
-                <div className={cx(style.preview, style.preview_after)} dangerouslySetInnerHTML={{ __html: sanitizeHtml(markChangedBlocks(aiBlogFormat.html, before)) }} />
-              ) : (
-                <div className={cx(style.preview, style.preview_after, style.preview_empty)}>{t('textEditor.ai.formatEmpty')}</div>
-              )}
-            </div>
-            <div className={style.side}>
-              <span className={style.caption}>{t('textEditor.ai.formatKinds')}</span>
-              {KINDS.map((kind) => (
-                <div key={kind} className={style.kind}>
-                  <CheckBox label={t(`textEditor.ai.formatKind.${kind}`)} checked={kinds.includes(kind)} onChange={() => handleKind(kind)} />
-                  <span className={style.hint}>{t(`textEditor.ai.formatHint.${kind}`)}</span>
-                </div>
-              ))}
-              {aiBlogFormat && aiBlogFormat.changes.length > 0 && (
-                <>
-                  <span className={style.caption}>{t('textEditor.ai.formatChanges')}</span>
-                  <ul className={style.list}>
-                    {aiBlogFormat.changes.map((change) => (
-                      <li key={change}>{change}</li>
-                    ))}
-                  </ul>
-                </>
-              )}
-            </div>
-          </div>
-          <div className={style.footer}>
+      <Compare
+        open={isModal}
+        title={t('textEditor.ai.formatTitle')}
+        before={before}
+        after={aiBlogFormat?.html}
+        afterCaption={t('textEditor.ai.formatAfter')}
+        emptyText={t('textEditor.ai.formatEmpty')}
+        isMark
+        actions={actions}
+        side={
+          <>
+            <span className={style.caption}>{t('textEditor.ai.formatKinds')}</span>
+            {KINDS.map((kind) => (
+              <div key={kind} className={style.kind}>
+                <CheckBox label={t(`textEditor.ai.formatKind.${kind}`)} checked={kinds.includes(kind)} onChange={() => handleKind(kind)} />
+                <span className={style.hint}>{t(`textEditor.ai.formatHint.${kind}`)}</span>
+              </div>
+            ))}
+            {aiBlogFormat && aiBlogFormat.changes.length > 0 && (
+              <>
+                <span className={style.caption}>{t('textEditor.ai.formatChanges')}</span>
+                <ul className={style.list}>
+                  {aiBlogFormat.changes.map((change) => (
+                    <li key={change}>{change}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </>
+        }
+        footer={
+          <>
             <ToggleField label={t('textEditor.ai.formatKeep')} isActive={isTextKeep} onClick={handleKeep} />
             <span>{t(isTextKeep ? 'textEditor.ai.formatKeepOn' : 'textEditor.ai.formatKeepOff')}</span>
             <span>{t('textEditor.ai.formatNote')}</span>
-          </div>
-        </div>
-      </Modal>
+          </>
+        }
+        onClose={handleClose}
+      />
     </div>
   )
 }

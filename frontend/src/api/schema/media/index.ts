@@ -2,7 +2,7 @@ import { MediaCreateIn, MediaDetailOut, MediaOut, MediaSeriesOut, MediaUpdateIn 
 import { CommentOut } from 'api/schema/media/interaction/comment'
 import { MessageOut } from 'api/schema/media/interaction/message'
 import { ProductOut } from 'api/schema/payment'
-import { AiBlogEditKind, AiBlogFormatKind, AiProvider, EncodeStatus, SaleStatus } from 'utils/constants/enum'
+import { AiBlogDesignKind, AiBlogDesignMood, AiBlogEditKind, AiBlogFormatKind, AiProvider, EncodeStatus, SaleStatus } from 'utils/constants/enum'
 
 export interface VideoCreateIn extends MediaCreateIn {
   videoUpload: string
@@ -203,6 +203,20 @@ export interface BlogAiFormatIn {
 }
 
 export interface BlogAiFormatOut {
+  provider: AiProvider
+  model: string
+  html: string
+  changes: string[]
+}
+
+export interface BlogAiDesignIn {
+  html: string
+  color: string
+  mood: AiBlogDesignMood
+  kinds: AiBlogDesignKind[]
+}
+
+export interface BlogAiDesignOut {
   provider: AiProvider
   model: string
   html: string

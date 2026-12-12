@@ -1,5 +1,5 @@
 from typing import assert_never
-from ..enum.ai import AiProvider
+from ..enum.ai import AiBlogDesignKind, AiBlogDesignMood, AiProvider
 from ..enum.analytics import AnalyticsCompareMetric, AnalyticsMetric
 from ..enum.i18n import Country, Currency, Locale, Region
 from ..enum.media import CommentType, CommentTypeNo, MediaType
@@ -16,6 +16,36 @@ def ai_model(provider: AiProvider) -> str:
             return "claude-opus-5-5"
         case _:
             assert_never(provider)
+
+
+def ai_design_mood(mood: AiBlogDesignMood) -> str:
+    match mood:
+        case AiBlogDesignMood.CALM:
+            return "落ち着いた雰囲気。線は実線を中心に、色は薄めにし、蛍光ペンは少なくする"
+        case AiBlogDesignMood.BOLD:
+            return "くっきりした雰囲気。二重線や accent を使い、基調の色を濃く使い、蛍光ペンも付ける"
+        case AiBlogDesignMood.SOFT:
+            return "やさしい雰囲気。点線や破線を使い、とても薄い色を中心にする"
+        case _:
+            assert_never(mood)
+
+
+def ai_design_kind(kind: AiBlogDesignKind) -> str:
+    match kind:
+        case AiBlogDesignKind.LEFT_LINE:
+            return "段落の左の線: p に data-line-place=\"left\" を付ける"
+        case AiBlogDesignKind.HEADING_LINE:
+            return "見出しの下の線: h1〜h5 に data-line-place=\"bottom\" を付ける"
+        case AiBlogDesignKind.MARKER:
+            return "大事な文の蛍光ペン: 段落ごとに大事な 1 文までを mark で囲む"
+        case AiBlogDesignKind.DIVIDER:
+            return "話題の切れ目の区切り線: 話題が変わる所に hr を入れる"
+        case AiBlogDesignKind.QUOTE:
+            return "引用の囲み: 引用に向く段落を blockquote で囲む"
+        case AiBlogDesignKind.TEXT_COLOR:
+            return "文字の色: 見出しなどの文字に span で色を付ける"
+        case _:
+            assert_never(kind)
 
 
 def analytics_compare_metrics(metric: AnalyticsCompareMetric) -> list[AnalyticsMetric]:
