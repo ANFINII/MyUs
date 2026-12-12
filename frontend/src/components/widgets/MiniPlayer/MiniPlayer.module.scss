@@ -66,17 +66,14 @@
       background: rgba(0, 105, 255, 0.8);
     }
 
-    &.active {
-      color: rgb(80, 200, 120);
-    }
-
     &.open {
       color: rgb(255, 255, 255);
       background: rgba(0, 105, 255, 0.6);
     }
 
+    &.active,
     &.in {
-      color: rgb(80, 200, 120);
+      color: rgb(0, 240, 240);
     }
 
     svg path {
