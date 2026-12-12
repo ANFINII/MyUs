@@ -79,6 +79,11 @@
     }
   }
 
+  .pip_icon path {
+    stroke-linecap: butt;
+    stroke-linejoin: miter;
+  }
+
   .skip_icon {
     overflow: visible;
 
