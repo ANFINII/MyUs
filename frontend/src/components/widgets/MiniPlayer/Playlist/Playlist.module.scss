@@ -9,12 +9,12 @@
   height: 340px;
   margin: 0 auto;
   color: rgb(255, 255, 255);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+  border-radius: 6px;
   box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.3);
-  background: rgb(20, 20, 20);
+  background: rgba(20, 20, 20, 0.9);
   overflow: hidden;
   z-index: 70;
+  backdrop-filter: blur(10px);
 
   .header,
   .footer {
@@ -60,15 +60,23 @@
   }
 
   .playlists {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
     flex-shrink: 0;
     width: 240px;
+    padding: 4px;
     border-right: 1px solid rgba(255, 255, 255, 0.1);
     overflow-y: auto;
   }
 
   .audios {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
     flex: 1;
     min-width: 0;
+    padding: 4px;
     overflow-y: auto;
   }
 
@@ -76,19 +84,28 @@
     display: flex;
     align-items: center;
     gap: 12px;
+    flex-shrink: 0;
     width: 100%;
     height: 52px;
     padding: 6px 12px;
     text-align: left;
     color: rgb(255, 255, 255);
     border: none;
+    border-radius: 6px;
     background: none;
     transition: background 0.1s;
     cursor: pointer;
 
-    &:hover,
     &.current {
       background: rgba(255, 255, 255, 0.1);
+    }
+
+    &:hover {
+      background: rgba(0, 105, 255, 0.4);
+    }
+
+    &:active {
+      background: rgba(0, 105, 255, 0.6);
     }
 
     &.current .name {
@@ -97,13 +114,6 @@
   }
 
   .all {
-    background: rgba(0, 105, 255, 0.3);
-
-    &:hover,
-    &.current {
-      background: rgba(0, 105, 255, 0.6);
-    }
-
     &:disabled {
       opacity: 0.5;
     }
@@ -196,23 +206,16 @@
   }
 }
 
-@media screen and (max-width: 960px) {
-  .panel {
-    width: 560px;
-  }
-}
-
 @media screen and (max-width: 880px) {
   .panel {
     top: 48px;
     right: 0;
-    bottom: 107px;
+    bottom: 103px;
     left: 72px;
     width: auto;
     height: auto;
     margin: 0;
-    border-bottom: none;
-    border-radius: 12px 12px 0 0;
+    border-radius: 0;
 
     .body {
       flex-direction: column;
@@ -220,6 +223,7 @@
 
     .playlists {
       display: flex;
+      flex-direction: row;
       gap: 8px;
       width: auto;
       padding: 8px 12px;
@@ -254,7 +258,7 @@
 
 @media screen and (max-width: 760px) {
   .panel {
-    bottom: 163px;
+    bottom: 159px;
     left: 0;
   }
 }

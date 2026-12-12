@@ -202,7 +202,7 @@
   font-size: 13px;
   font-variant-numeric: tabular-nums;
   border-radius: 8px;
-  background: rgba(10, 15, 25, 0.8);
+  background: rgba(20, 20, 20, 0.8);
   backdrop-filter: blur(10px);
   transform: translateX(-50%);
   transition: opacity 0.2s;
@@ -426,7 +426,7 @@
   color: rgb(255, 255, 255);
   border: none;
   border-radius: 6px;
-  background: rgba(10, 15, 25, 0.8);
+  background: rgba(20, 20, 20, 0.8);
   transition: opacity 0.2s;
   z-index: 30;
   pointer-events: none;
@@ -459,7 +459,7 @@
   border: none;
   border-radius: 6px;
   outline: none;
-  background: rgba(10, 15, 25, 0.8);
+  background: rgba(20, 20, 20, 0.8);
   overflow: hidden;
   transition: width 0.2s, height 0.2s, opacity 0.2s;
   z-index: 30;
