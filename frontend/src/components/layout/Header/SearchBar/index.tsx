@@ -7,12 +7,13 @@ import style from './SearchBar.module.scss'
 
 interface Props {
   value: string
+  isQuip: boolean
   onChange: (e: ChangeEvent<HTMLInputElement>) => void
   onClose: () => void
 }
 
 export default function SearchBar(props: Props): React.JSX.Element {
-  const { value, onChange, onClose } = props
+  const { value, isQuip, onChange, onClose } = props
 
   const { t } = useTranslation()
 
@@ -22,7 +23,7 @@ export default function SearchBar(props: Props): React.JSX.Element {
         <IconArrow size="20" type="left" />
       </button>
       <Search value={value} isFull autoFocus onChange={onChange} onSearch={onClose} />
-      <QuipTrend title={t('quip.trend.heading')} className={style.trend} onClick={onClose} />
+      {isQuip && <QuipTrend title={t('quip.trend.heading')} className={style.trend} onClick={onClose} />}
     </div>
   )
 }
