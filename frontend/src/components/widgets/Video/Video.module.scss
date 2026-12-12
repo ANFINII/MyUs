@@ -6,7 +6,7 @@
   font-size: 13px;
   color: rgb(255, 255, 255);
   outline: none;
-  background: rgb(0, 0, 0);
+  background: rgb(20, 20, 20);
   overflow: hidden;
 
   .media {
@@ -251,7 +251,7 @@
   left: 0;
   display: flex;
   align-items: center;
-  background: rgb(0, 0, 0);
+  background: rgb(20, 20, 20);
   z-index: 50;
 }
 
@@ -335,7 +335,7 @@
     border: 2px solid rgb(255, 255, 255);
     border-radius: 6px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-    background: rgb(0, 0, 0);
+    background: rgb(20, 20, 20);
     overflow: hidden;
 
     &[data-hidden] {
