@@ -96,15 +96,6 @@
     }
   }
 
-  .line {
-    position: relative;
-
-    &:hover .shuffle,
-    .current ~ .shuffle {
-      opacity: 1;
-    }
-  }
-
   .all {
     background: rgba(0, 105, 255, 0.3);
 
@@ -115,34 +106,6 @@
 
     &:disabled {
       opacity: 0.5;
-    }
-  }
-
-  .shuffle {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    color: rgb(220, 220, 220);
-    border: none;
-    border-radius: 4px;
-    background: none;
-    opacity: 0;
-    transition: background 0.1s, opacity 0.1s;
-    cursor: pointer;
-
-    &:hover {
-      color: rgb(255, 255, 255);
-      background: rgba(0, 105, 255, 0.6);
-    }
-
-    &:disabled {
-      display: none;
     }
   }
 
@@ -284,21 +247,6 @@
       .thumbnail,
       .sub {
         display: none;
-      }
-
-      .line {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-        flex-shrink: 0;
-      }
-
-      .shuffle {
-        position: static;
-        flex-shrink: 0;
-        border-radius: 14px;
-        background: rgba(255, 255, 255, 0.1);
-        opacity: 1;
       }
     }
   }

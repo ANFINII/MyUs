@@ -5,7 +5,6 @@ import cx from 'utils/functions/cx'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
 import ExImage from 'components/parts/ExImage'
 import IconPlaylist from 'components/parts/Icon/Playlist'
-import IconShuffle from 'components/parts/Icon/Shuffle'
 import Empty from 'components/widgets/Status/Empty'
 import TextLink from 'components/widgets/TextLink'
 import style from './Playlist.module.scss'
@@ -13,12 +12,11 @@ import style from './Playlist.module.scss'
 interface Props {
   playlists: PlaylistOut[]
   onPlaylist: (ulid: string) => void
-  onShuffle: (ulid: string) => void
-  onShuffleAll: () => void
+  onAllPlay: () => void
 }
 
 export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
-  const { playlists, onPlaylist, onShuffle, onShuffleAll } = props
+  const { playlists, onPlaylist, onAllPlay } = props
 
   const { t } = useTranslation()
   const { queue, index, playlistUlid, select } = useAudioPlayer()
@@ -32,7 +30,7 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
       <div className={style.header}>
         <span className={style.heading}>{t('player.playlistNow')}</span>
         <span className={style.summary}>
-          {playlistUlid ? <span>{isAll ? t('player.shuffleAll') : playlist?.title}</span> : <span className={style.outside}>{t('player.playlistOutside')}</span>}
+          {playlistUlid ? <span>{isAll ? t('player.playlistAllPlay') : playlist?.title}</span> : <span className={style.outside}>{t('player.playlistOutside')}</span>}
           <span>{t('playlist.count', { count: queue.length })}</span>
         </span>
       </div>
@@ -40,28 +38,23 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
         <div className={style.playlists}>
           {playlists.length > 0 ? (
             <>
-              <button type="button" className={cx(style.item, style.all, isAll && style.current)} disabled={total === 0} onClick={onShuffleAll}>
+              <button type="button" className={cx(style.item, style.all, isAll && style.current)} disabled={total === 0} onClick={onAllPlay}>
                 <div className={style.thumbnail}>
-                  <IconShuffle size="20" />
+                  <IconPlaylist size="20" />
                 </div>
                 <div className={style.text}>
-                  <span className={style.name}>{t('player.shuffleAll')}</span>
-                  <span className={style.sub}>{t('player.shuffleAllSub', { playlists: playlists.length, count: total })}</span>
+                  <span className={style.name}>{t('player.playlistAllPlay')}</span>
+                  <span className={style.sub}>{t('player.playlistAllSub', { playlists: playlists.length, count: total })}</span>
                 </div>
               </button>
               {playlists.map((p) => (
-                <div key={p.ulid} className={style.line}>
-                  <button type="button" className={cx(style.item, p.ulid === playlistUlid && style.current)} onClick={() => onPlaylist(p.ulid)}>
-                    <div className={style.thumbnail}>{p.thumbnail ? <ExImage src={p.thumbnail} width="40" height="40" /> : <IconPlaylist size="20" />}</div>
-                    <div className={style.text}>
-                      <span className={style.name}>{p.title}</span>
-                      <span className={style.sub}>{t('playlist.count', { count: p.count })}</span>
-                    </div>
-                  </button>
-                  <button type="button" title={t('playlist.playShuffle')} className={style.shuffle} disabled={p.count === 0} onClick={() => onShuffle(p.ulid)}>
-                    <IconShuffle size="14" />
-                  </button>
+                <button key={p.ulid} type="button" className={cx(style.item, p.ulid === playlistUlid && style.current)} onClick={() => onPlaylist(p.ulid)}>
+                <div className={style.thumbnail}>{p.thumbnail ? <ExImage src={p.thumbnail} width="40" height="40" /> : <IconPlaylist size="20" />}</div>
+                <div className={style.text}>
+                  <span className={style.name}>{p.title}</span>
+                  <span className={style.sub}>{t('playlist.count', { count: p.count })}</span>
                 </div>
+                </button>
               ))}
             </>
           ) : (
