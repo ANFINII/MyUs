@@ -1125,6 +1125,9 @@
     "playlistAll": "See all",
     "playlistOutside": "Outside playlist",
     "shuffle": "Shuffle",
+    "shuffleAll": "Shuffle all",
+    "shuffleAllSub": "{{playlists}} playlists, {{count}} songs",
+    "shuffleAllDone": "Playing all playlists shuffled",
     "speed": "Speed",
     "repeat": {
       "off": "Repeat off",

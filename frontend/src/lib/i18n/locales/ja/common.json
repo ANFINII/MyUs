@@ -1112,6 +1112,9 @@
     "playlistAll": "すべて見る",
     "playlistOutside": "プレイリスト外",
     "shuffle": "シャッフル",
+    "shuffleAll": "すべてをシャッフル",
+    "shuffleAllSub": "{{playlists}}つのプレイリスト　{{count}}曲",
+    "shuffleAllDone": "すべてのプレイリストを混ぜて再生します",
     "speed": "速度",
     "repeat": {
       "off": "リピートなし",
