@@ -94,6 +94,10 @@
       background: rgba(0, 105, 255, 0.4);
     }
 
+    &:active {
+      background: rgba(0, 105, 255, 0.6);
+    }
+
     &.current .name {
       color: rgb(0, 240, 240);
     }
@@ -104,6 +108,10 @@
 
     &:hover {
       background: rgba(0, 105, 255, 0.4);
+    }
+
+    &:active {
+      background: rgba(0, 105, 255, 0.6);
     }
 
     &.current {
