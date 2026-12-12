@@ -53,7 +53,6 @@ export default function MiniPlayer(): React.JSX.Element {
     }
     if (audios.size === 0) return handleToast(t('playlist.emptyAudio'), true)
     play([...audios.values()], 0, ALL_PLAYLIST)
-    handleToast(t('player.playlistAllDone'), false)
   }
 
   const handleClose = () => {
