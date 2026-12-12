@@ -1119,6 +1119,10 @@
     "create": "Create and add"
   },
   "player": {
+    "playlist": "Playlist",
+    "playlistNow": "Now playing",
+    "playlistHint": "Choosing a playlist plays it from the first song",
+    "playlistAll": "See all",
     "shuffle": "Shuffle",
     "speed": "Speed",
     "repeat": {

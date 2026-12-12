@@ -37,6 +37,11 @@
     flex: 1;
   }
 
+  .playlist {
+    display: flex;
+    flex-shrink: 0;
+  }
+
   .button {
     display: flex;
     justify-content: center;
@@ -63,6 +68,11 @@
 
     &.active {
       color: rgb(80, 200, 120);
+    }
+
+    &.open {
+      color: rgb(255, 255, 255);
+      background: rgba(0, 105, 255, 0.6);
     }
 
     svg path {
@@ -109,10 +119,10 @@
     display: grid;
     column-gap: 4px;
     row-gap: 6px;
-    grid-template-columns: 40px minmax(0, 1fr) repeat(4, auto);
+    grid-template-columns: 40px minmax(0, 1fr) repeat(5, auto);
     grid-template-areas:
-      "thumbnail info shuffle prev next close"
-      "player player player player player player";
+      "thumbnail info playlist shuffle prev next close"
+      "player player player player player player player";
     height: 103px;
     padding: 8px 8px 8px 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -124,6 +134,10 @@
     .info {
       grid-area: info;
       margin-left: 8px;
+    }
+
+    .playlist {
+      grid-area: playlist;
     }
 
     .shuffle {

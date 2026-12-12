@@ -33,8 +33,8 @@ export default function UserpagePlaylist(props: Props): React.JSX.Element {
   const [durations, setDurations] = useState<Record<string, string>>({})
 
   const handleUserpage = () => router.push({ pathname: `/userpage/${author.ulid}`, query: { tab: UserpageTab.Playlist } })
-  const handlePlay = (index: number) => play(audios, index)
-  const handlePlayShuffle = () => playShuffle(audios)
+  const handlePlay = (index: number) => play(audios, index, ulid)
+  const handlePlayShuffle = () => playShuffle(audios, ulid)
   const handleStop = (e: React.MouseEvent) => e.stopPropagation()
 
   const handleDuration = (audioUlid: string, e: React.SyntheticEvent<HTMLAudioElement>) => {
