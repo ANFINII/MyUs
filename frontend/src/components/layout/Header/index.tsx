@@ -111,7 +111,7 @@ export default function Header(props: Props): React.JSX.Element {
         </div>
       </nav>
 
-      {isSearchBar && <SearchBar value={search} onChange={handleSearch} onClose={handleSearchBar} />}
+      {isSearchBar && <SearchBar value={search} isQuip={isQuip} onChange={handleSearch} onClose={handleSearchBar} />}
     </header>
   )
 }
