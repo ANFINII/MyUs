@@ -4,7 +4,7 @@
   &.full {
     display: flex;
     flex-direction: column;
-    background: rgb(0, 0, 0);
+    background: rgb(20, 20, 20);
 
     .display {
       flex: 1;
@@ -137,7 +137,7 @@
   .display {
     display: flex;
     align-items: center;
-    background: rgb(0, 0, 0);
+    background: rgb(20, 20, 20);
 
     .prev,
     .next {
