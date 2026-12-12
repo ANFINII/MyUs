@@ -104,18 +104,8 @@
   }
 
   .all {
-    background: rgba(0, 105, 255, 0.3);
-
-    &:hover {
-      background: rgba(0, 105, 255, 0.4);
-    }
-
-    &:active {
-      background: rgba(0, 105, 255, 0.6);
-    }
-
     &.current {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(0, 105, 255, 0.3);
     }
 
     &:disabled {
