@@ -470,7 +470,7 @@
     inset: 0;
     display: grid;
     align-content: start;
-    padding: 10px 0;
+    padding: 8px;
     outline: none;
     overflow: auto;
     transition: translate 0.2s;
@@ -486,7 +486,10 @@
   }
 
   .menu_title {
-    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    min-height: 35px;
+    padding: 0 10px;
     margin-bottom: 4px;
     font-weight: 600;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -498,10 +501,12 @@
     justify-content: space-between;
     align-items: center;
     gap: 16px;
-    padding: 10px 16px;
+    min-height: 35px;
+    padding: 0 10px;
     font: inherit;
     color: inherit;
     border: none;
+    border-radius: 6px;
     outline: none;
     background: none;
     cursor: pointer;
@@ -521,6 +526,7 @@
     gap: 10px;
     margin-bottom: 4px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px 6px 0 0;
   }
 
   .menu_value {
