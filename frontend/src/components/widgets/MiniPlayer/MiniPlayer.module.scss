@@ -9,7 +9,7 @@
   height: 48px;
   padding: 4px;
   color: rgb(255, 255, 255);
-  background: rgb(0, 0, 0);
+  background: rgb(20, 20, 20);
   z-index: 60;
 
   .thumbnail {
@@ -66,15 +66,12 @@
       background: rgba(0, 105, 255, 0.8);
     }
 
-    &.active {
-      color: rgb(80, 200, 120);
-    }
-
     &.open {
       color: rgb(255, 255, 255);
       background: rgba(0, 105, 255, 0.6);
     }
 
+    &.active,
     &.in {
       color: rgb(0, 240, 240);
     }

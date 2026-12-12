@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { getPlaylist, getPlaylistsMe } from 'api/internal/media/collection/playlist'
+import { AudioOut } from 'api/schema/media'
 import { PlaylistOut } from 'api/schema/media/collection/playlist'
 import { FetchError } from 'utils/constants/enum'
+import { ALL_PLAYLIST } from 'utils/constants/playlist'
 import cx from 'utils/functions/cx'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
 import { useToast } from 'components/hooks/useToast'
@@ -42,6 +44,17 @@ export default function MiniPlayer(): React.JSX.Element {
     play(ret.value.audios, 0, ulid)
   }
 
+  const handleAllPlay = async () => {
+    const rets = await Promise.all(playlists.map((p) => getPlaylist(p.ulid)))
+    const audios = new Map<string, AudioOut>()
+    for (const ret of rets) {
+      if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Get), true)
+      ret.value.audios.forEach((audio) => audios.set(audio.ulid, audio))
+    }
+    if (audios.size === 0) return handleToast(t('playlist.emptyAudio'), true)
+    play([...audios.values()], 0, ALL_PLAYLIST)
+  }
+
   const handleClose = () => {
     setIsPlaylist(false)
     close()
@@ -60,7 +73,7 @@ export default function MiniPlayer(): React.JSX.Element {
         <button type="button" title={t('player.playlist')} className={cx(style.button, isPlaylist && style.open, playlistUlid && style.in)} onClick={handlePlaylist}>
           <IconPlaylist size="16" />
         </button>
-        {isPlaylist && <MiniPlayerPlaylist playlists={playlists} onPlaylist={handlePlaylistPlay} />}
+        {isPlaylist && <MiniPlayerPlaylist playlists={playlists} onPlaylist={handlePlaylistPlay} onAllPlay={handleAllPlay} />}
       </div>
       <button type="button" title={t('player.shuffle')} className={cx(style.button, style.shuffle, isShuffle && style.active)} onClick={toggleShuffle}>
         <IconShuffle size="16" />

@@ -1112,6 +1112,8 @@
     "playlistAll": "すべて見る",
     "playlistOutside": "プレイリスト外",
     "shuffle": "シャッフル",
+    "playlistAllPlay": "すべてのプレイリスト",
+    "playlistAllSub": "{{playlists}}つのプレイリスト　{{count}}曲",
     "speed": "速度",
     "repeat": {
       "off": "リピートなし",
