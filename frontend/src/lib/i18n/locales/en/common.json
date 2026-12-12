@@ -1123,6 +1123,7 @@
     "playlistNow": "Now playing",
     "playlistHint": "Choosing a playlist plays it from the first song",
     "playlistAll": "See all",
+    "playlistOutside": "Outside playlist",
     "shuffle": "Shuffle",
     "speed": "Speed",
     "repeat": {

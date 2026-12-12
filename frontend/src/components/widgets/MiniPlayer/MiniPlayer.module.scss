@@ -75,6 +75,10 @@
       background: rgba(0, 105, 255, 0.6);
     }
 
+    &.in {
+      color: rgb(0, 240, 240);
+    }
+
     svg path {
       stroke: currentColor;
       stroke-linejoin: round;
