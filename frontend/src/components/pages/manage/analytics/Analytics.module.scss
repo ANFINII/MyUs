@@ -333,6 +333,8 @@
       flex: 1;
 
       > :first-child {
+        display: flex;
+        align-items: center;
         min-height: 32px;
         padding-right: 40px;
       }
