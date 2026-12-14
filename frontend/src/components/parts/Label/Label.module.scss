@@ -1,0 +1,43 @@
+.label {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 20px;
+  padding: 0 4px;
+  font-size: 12px;
+  border: 1px solid;
+  border-radius: 4px;
+
+  &.gray {
+    color: rgb(95, 105, 120);
+    border-color: rgb(180, 190, 205);
+  }
+
+  &.orange {
+    font-weight: bold;
+    color: rgb(255, 255, 255);
+    border-color: rgb(250, 150, 30);
+    background: rgb(250, 150, 30);
+  }
+
+  &.yellow {
+    font-weight: bold;
+    color: rgb(70, 50, 0);
+    border-color: rgb(250, 200, 0);
+    background: rgb(250, 200, 0);
+  }
+
+  &.green {
+    font-weight: bold;
+    color: rgb(255, 255, 255);
+    border-color: rgb(20, 150, 100);
+    background: rgb(20, 150, 100);
+  }
+
+  &.dark {
+    font-weight: bold;
+    color: rgb(255, 255, 255);
+    border-color: transparent;
+    background: rgba(0, 0, 0, 0.6);
+  }
+}
