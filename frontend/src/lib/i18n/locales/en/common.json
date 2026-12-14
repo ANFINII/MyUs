@@ -670,7 +670,6 @@
       "openAll": "Open all",
       "ai": "AI analysis",
       "aiAsk": "Analyze",
-      "aiRetry": "Analyze again",
       "aiHint": "Connect your own API key and the AI will read the numbers for this period.",
       "aiSetting": "Custom settings",
       "aiNote": "AI answers may not be correct.",
