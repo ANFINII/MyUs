@@ -333,6 +333,7 @@
       flex: 1;
 
       > :first-child {
+        min-height: 32px;
         padding-right: 40px;
       }
     }
@@ -344,8 +345,8 @@
 
   .block_fold {
     position: absolute;
-    top: 14px;
-    right: 16px;
+    top: 9px;
+    right: 13px;
   }
 
   .closed > :not(:first-child) {
