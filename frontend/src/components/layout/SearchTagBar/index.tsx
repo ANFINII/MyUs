@@ -92,7 +92,7 @@ export default function SearchTagBar(): React.JSX.Element {
   return (
     <nav className={styles.searchtag}>
       <HStack justify="between">
-        <HStack gap="3">
+        <HStack gap="4">
           <HStack gap="0.5">
             <ButtonSquare color="emerald" name={isSearchtag ? t('searchTag.done') : t('searchTag.tag')} loading={isILoading} onClick={handleSearchtag} />
             <Input
@@ -106,7 +106,7 @@ export default function SearchTagBar(): React.JSX.Element {
             <ButtonSquare color="sakura" name={t('action.add')} className={cx(styles.button, isSearchtag && styles.active)} onClick={handleAdd} />
           </HStack>
           <div ref={scrollRef} className={cx(styles.tags, isSearchtag && styles.active)}>
-            <HStack gap="2.5">
+            <HStack gap="4">
               {isSearchtag
                 ? editTags.map((tag, index) => (
                     <div
