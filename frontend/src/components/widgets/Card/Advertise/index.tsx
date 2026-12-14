@@ -7,8 +7,8 @@ import AvatarLink from 'components/parts/Avatar/Link'
 import Card from 'components/parts/Card'
 import CountStat from 'components/parts/Count/Stat'
 import ExImage from 'components/parts/ExImage'
+import Label from 'components/parts/Label'
 import HStack from 'components/parts/Stack/Horizontal'
-import AdvertiseLabel from 'components/widgets/Card/Advertise/Label'
 import CardName from 'components/widgets/Card/Name'
 import CardTitle from 'components/widgets/Card/Title'
 import style from './Advertise.module.scss'
@@ -32,7 +32,7 @@ export default function AdvertiseCard(props: Props): React.JSX.Element {
     <Card className={style.card}>
       <div className={style.thumbnail_box}>
         <ExImage src={image} width="312" height="176" className={style.thumbnail} />
-        <AdvertiseLabel label={isAll ? t('advertise.globalLabel') : t('advertise.channelLabel')} color={isAll ? 'orange' : 'green'} className={style.label} />
+        <Label label={isAll ? t('advertise.globalLabel') : t('advertise.channelLabel')} color={isAll ? 'orange' : 'green'} className={style.label} />
       </div>
       <HStack gap="6" align="start" className={style.content}>
         {author && <AvatarLink src={author.avatar} ulid={author.ulid} title={author.nickname} className={style.avatar} />}

@@ -8,7 +8,7 @@ import Button from 'components/parts/Button'
 import ButtonExpand from 'components/parts/Button/Expand'
 import Card from 'components/parts/Card'
 import ExImage from 'components/parts/ExImage'
-import AdvertiseLabel from 'components/widgets/Card/Advertise/Label'
+import Label from 'components/parts/Label'
 import AdvertiseMeta from 'components/widgets/Card/Advertise/Meta'
 import CardRow from 'components/widgets/Card/Row'
 import CardThumbnail from 'components/widgets/Card/Thumbnail'
@@ -48,7 +48,7 @@ export default function AdvertiseLargeCard(props: Props): React.JSX.Element {
   return (
     <Card className={style.large}>
       <div className={style.header}>
-        <AdvertiseLabel label={label} color={color} />
+        <Label label={label} color={color ?? 'gray'} />
         <ButtonExpand title={isOpen ? t('action.collapse') : t('action.expand')} size="s" isExpand={isOpen} onClick={onToggle} />
       </div>
       {isOpen && (
