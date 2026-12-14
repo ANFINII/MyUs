@@ -75,11 +75,11 @@ export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
   )
 
   return (
-    <Main title="Playlist" type="table" isFooter={false} button={button}>
+    <Main title="Playlist" type="table" size="l" isFooter={false} button={button}>
       <section className={style.header}>
         <div className={style.thumbnail_box}>{thumbnailImage ? <ExImage src={thumbnailImage} className={style.thumbnail} /> : <IconPlaylist size="48" className={style.icon} />}</div>
         <div className={style.form}>
-          <Input label={t('playlist.newTitle')} value={editTitle} maxLength={100} onChange={handleTitle} />
+          <Input label={t('manage.form.title')} value={editTitle} maxLength={100} onChange={handleTitle} />
           <Textarea label={t('playlist.description')} value={editDescription} onChange={handleDescription} />
           <Select label={t('playlist.thumbnail')} value={editThumbnail} options={thumbnailOptions} onChange={handleThumbnail} />
           <CheckBox label={t('playlist.publish')} id="playlist_publish_edit" checked={editIsPublished} onChange={handlePublish} />
@@ -91,6 +91,7 @@ export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
           {editAudios.map((audio, index) => (
             <li key={audio.ulid} className={cx(style.item, dragIndex === index && style.dragging, dragOverIndex === index && style.drag_over)} {...dragItem(index)}>
               <IconGrip size="14" className={style.grip} />
+              <span className={style.index}>{index + 1}</span>
               <ExImage src={audio.thumbnail || audio.channel.avatar} className={style.item_thumbnail} />
               <div className={style.item_text}>
                 <div className={style.item_title}>{audio.title}</div>
