@@ -4,7 +4,6 @@ import { manageAnalyticsAiHistoryQuery } from 'lib/query/options'
 import { aiAnalyticsSections } from 'utils/functions/common'
 import { datetimeLocal } from 'utils/functions/datetime'
 import { AiAnalyticsTarget, aiHistoryParams, useAi } from 'components/hooks/useAi'
-import { useAnalytics } from 'components/hooks/useAnalytics'
 import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
 import Button from 'components/parts/Button'
@@ -23,7 +22,6 @@ export default function AnalyticsAi(props: Props): React.JSX.Element {
   const { t } = useTranslation()
   const router = useRouter()
   const { user } = useUser()
-  const { periodItems } = useAnalytics()
   const { isAsking, aiProvider, aiProviders, aiAnalytics, isAiSaved, handleAiProvider, handleAiAnalytics, handleAiHistorySave, handleAiHistoryDelete } = useAi()
   const { data: histories = [] } = useQuery(manageAnalyticsAiHistoryQuery(aiHistoryParams(target)))
 
@@ -49,8 +47,6 @@ export default function AnalyticsAi(props: Props): React.JSX.Element {
       </div>
     )
   }
-  const range = target.type === 'compare' || target.params.countedFrom === undefined ? undefined : `${target.params.countedFrom}〜${target.params.countedTo}`
-  const period = target.type === 'compare' ? undefined : (range ?? periodItems.find((item) => item.key === target.params.period)?.label)
 
   return (
     <AnalyticsSection
@@ -68,10 +64,6 @@ export default function AnalyticsAi(props: Props): React.JSX.Element {
       {aiAnalytics && renderText(aiAnalytics.text)}
       {aiAnalytics && (
         <div className={style.ai_foot}>
-          <p className={style.ai_note}>
-            {period ? `${period}。` : ''}
-            {t('manage.analytics.aiNote')}
-          </p>
           <Button name={t('action.save')} size="s" disabled={isAiSaved} onClick={handleSave} />
         </div>
       )}

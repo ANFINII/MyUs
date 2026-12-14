@@ -662,7 +662,6 @@
       "aiAsk": "解析する",
       "aiHint": "自分の API キーを連携すると、この期間の数字を AI が読み解きます。",
       "aiSetting": "カスタム設定へ",
-      "aiNote": "AI の返答は正しいとは限りません。",
       "aiHistory": "保存した解析",
       "highlightView": "閲覧数は {{count}} です",
       "highlightViewUp": "閲覧数は {{count}} で、前の期間より {{rate}}% 増えました",
