@@ -4,7 +4,6 @@
   @include input.box;
 
   .input {
-    height: 36px;
     @include input.control;
   }
 }
