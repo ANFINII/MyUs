@@ -18,13 +18,15 @@
     align-items: center;
     gap: 8px;
     font-size: 12px;
-    font-weight: 600;
     color: rgb(120, 85, 230);
+  }
+
+  .title {
+    font-weight: 600;
   }
 
   .provider {
     width: 120px;
-    font-weight: normal;
   }
 
   .close {
