@@ -173,7 +173,7 @@
 | `myus/adapter/inbound/routers.py` | ルーターをまとめて登録する |
 | `myus/injectors/` | interface と実装の対応付け `module.py` |
 | `myus/utils/` | `common/` の `Result`・logger、`constants/`・`enum/`・`functions/` |
-| `myus/db/` | `models/`・`migrations/`・`management/commands/`・`admin.py` |
+| `myus/db/` | `models/`・`migrations/`・`management/commands/`・`admin.py`・`checks.py` |
 | `myus/backends.py` | 管理画面のログインの backend |
 
 - Django の app の `label` の `myus` とテーブル名は変えない

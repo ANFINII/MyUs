@@ -144,7 +144,7 @@ section { scroll-margin-top: 16px; }
 
 <div class="wrap">
 <header class="hero">
-  <span class="eyebrow">myus.media · ap-northeast-1 · 2026-12-05</span>
+  <span class="eyebrow">myus.media · ap-northeast-1 · 2026-12-06</span>
   <h1>MyUs <span class="grad">本番構成</span></h1>
   <p class="lead">AWS の本番アカウント 996601532051 で動いている構成。Terraform は <code>infra/aws/prod</code> の 15 スタック。構成を変えたら、このページと <code>docs/infrastructure.md</code> を同じ PR で直す。</p>
   <ul class="stats">
@@ -326,7 +326,7 @@ section { scroll-margin-top: 16px; }
 <rect x="656" y="262" width="168" height="28" rx="6" class="tile"/><text class="cs" x="740" y="280" text-anchor="middle">BE のエラー</text>
 <rect x="656" y="308" width="168" height="28" rx="6" class="tile"/><text class="cs" x="740" y="326" text-anchor="middle">FE のエラー</text>
 </svg></div>
-    <figcaption><ul class="notes"><li>CloudWatch のアラームは、ALB のヘルスチェックを通る backend の数・ECS のサービスごとのメモリ、RDS の空き容量・CPU、API の CloudFront の 5xx を見る</li><li>CloudFront のメトリクスは us-east-1 にしかないので、アラームの SNS は 2 つある</li><li>GuardDuty の重要度が中以上の検出は、EventBridge からセキュリティの SNS に送る</li><li>予算と費用の異常は、Budgets からメールにも直接届く</li><li>リソースと死活・セキュリティは同じチャンネルに、料金は別のチャンネルに届く。チャンネルの ID を変えれば分け方を変えられる</li><li>アプリのエラーは Sentry から、BE と FE で別のチャンネルに直接届く</li></ul></figcaption>
+    <figcaption><ul class="notes"><li>CloudWatch のアラームは、ALB のヘルスチェックを通る backend の数・ECS のサービスごとのメモリ、RDS の空き容量・CPU、API の CloudFront の 5xx、アプリのエラーのログ、worker の生存ログの途絶、決済のイベントの滞留を見る</li><li>CloudFront のメトリクスは us-east-1 にしかないので、アラームの SNS は 2 つある</li><li>GuardDuty の重要度が中以上の検出は、EventBridge からセキュリティの SNS に送る</li><li>予算と費用の異常は、Budgets からメールにも直接届く</li><li>リソースと死活・セキュリティは同じチャンネルに、料金は別のチャンネルに届く。チャンネルの ID を変えれば分け方を変えられる</li><li>アプリのエラーは Sentry から、BE と FE で別のチャンネルに直接届く</li></ul></figcaption>
   </figure>
 </section>
 
@@ -388,6 +388,7 @@ section { scroll-margin-top: 16px; }
   <div class="sh"><h2>変更の記録</h2><span class="k">changelog</span></div>
   <p class="sub">本番の構成を変えた日と内容。新しい順</p>
   <ul class="log">
+    <li><span class="d">2026-12-06</span><ul class="items"><li>アプリのエラーのログ・worker の生存ログの途絶・決済のイベントの滞留に、CloudWatch のアラームを付けた</li></ul></li>
     <li><span class="d">2026-12-05</span><ul class="items"><li>encoder を常に動くサービスから、要るときだけ動くタスクにした。動画かオーディオを作ったときに backend が起動し、変換するものが無くなったら終わる</li></ul></li>
     <li><span class="d">2026-12-04</span><ul class="items"><li>API・worker・encoder・Redis を、EC2 の Docker Compose から ECS Fargate のサービスに移した。CloudFront の VPC オリジンは内部の ALB につなぐ。notifier は EventBridge Scheduler が起動する</li><li>EC2 を消した。DB へのトンネルと SQL を流す作業は ECS のタスクに移した。予算の通知は月 $140 にした</li><li>encoder を Fargate Spot にした</li></ul></li>
   </ul>
