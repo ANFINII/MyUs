@@ -46,7 +46,7 @@ export default function AiAsk(props: Props): React.JSX.Element {
     <div className={style.ai_ask}>
       <div className={style.head}>
         <span>{t('message.ai.ask')}</span>
-        <AiProviderSelect value={aiProvider} providers={aiProviders} className={style.provider} onChange={onProvider} />
+        <AiProviderSelect value={aiProvider} providers={aiProviders} color="purple" className={style.provider} onChange={onProvider} />
         <ButtonClose title={t('action.close')} className={style.close} onClick={onClose} />
       </div>
       <div className={style.editor}>
