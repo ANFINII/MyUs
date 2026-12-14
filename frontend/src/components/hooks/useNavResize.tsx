@@ -2,10 +2,10 @@ import { useRef, useCallback, MouseEvent, RefCallback } from 'react'
 import { getNavWidth, saveNavWidth } from 'utils/functions/media/chat'
 import { useDragResize } from 'components/hooks/useDragResize'
 
-const NAV_MIN = 56
+const NAV_BORDER = 1
+const NAV_MIN = 56 + NAV_BORDER
 const NAV_MAX_RATIO = 0.5
 const SIDEBAR_LEFT = 72
-const NAV_BORDER = 1
 
 interface OutProps {
   navRef: RefCallback<HTMLDivElement>
