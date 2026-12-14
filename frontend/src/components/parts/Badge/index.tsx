@@ -3,7 +3,7 @@ import style from './Badge.module.scss'
 
 interface Props {
   label: string
-  color: 'gray' | 'dark' | 'blue' | 'green' | 'yellow' | 'orange' | 'red'
+  color: 'gray' | 'dark' | 'blue' | 'green' | 'yellow' | 'orange' | 'red' | 'purple'
   icon?: React.ReactNode
   className?: string
   onClick?: () => void

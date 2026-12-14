@@ -1555,6 +1555,10 @@
         color: rgb(180, 40, 55);
         background: rgb(255, 235, 240);
       }
+      .sg-badge .badge.purple {
+        color: rgb(120, 85, 230);
+        background: rgb(245, 240, 255);
+      }
       .sg-badge .badge.click {
         cursor: pointer;
       }
@@ -1748,28 +1752,28 @@
           <tbody>
             <tr>
               <td>4px</td>
-              <td>213</td>
+              <td>215</td>
               <td>
                 <span
                   class="bar"
-                  style="width: 236.7px; height: 4px"
+                  style="width: 238.9px; height: 4px"
                 ></span>
               </td>
               <td></td>
             </tr>
             <tr>
               <td>6px</td>
-              <td>23</td>
+              <td>20</td>
               <td>
-                <span class="bar" style="width: 25.6px; height: 6px"></span>
+                <span class="bar" style="width: 22.2px; height: 6px"></span>
               </td>
               <td>偶数。4 の倍数ではないので、4 か 8 に寄せる候補</td>
             </tr>
             <tr>
               <td>8px</td>
-              <td>214</td>
+              <td>215</td>
               <td>
-                <span class="bar" style="width: 237.8px; height: 8px"></span>
+                <span class="bar" style="width: 238.9px; height: 8px"></span>
               </td>
               <td></td>
             </tr>
@@ -3968,7 +3972,7 @@
         <h2>バッジ</h2>
         <p class="note">
           アイコンと文字のセット（<code>parts/Badge</code>）。<code>color</code> は
-          <code>gray</code>・<code>dark</code>・<code>blue</code>・<code>green</code>・<code>yellow</code>・<code>orange</code>・<code>red</code>
+          <code>gray</code>・<code>dark</code>・<code>blue</code>・<code>green</code>・<code>yellow</code>・<code>orange</code>・<code>red</code>・<code>purple</code>
           で、必須。アイコンは任意。<code>onClick</code> を渡すと、押せるバッジになり、ホバーで文字が青・背景が薄い青になる（ハッシュタグ）。
         </p>
         <div class="row" style="margin-top: 12px; margin-bottom: 8px">
@@ -3980,6 +3984,7 @@
             <span class="badge yellow">yellow</span>
             <span class="badge orange">orange</span>
             <span class="badge red">red</span>
+            <span class="badge purple">purple</span>
             <span class="badge gray click">gray + click</span>
           </div>
         </div>
