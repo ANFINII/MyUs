@@ -1,16 +1,15 @@
+@use '../mixin' as input;
+
 .field {
   display: flex;
   justify-content: space-between;
   align-items: center;
   height: 36px;
   padding: 8px 12px;
-  line-height: 1.2;
-  border: 1px solid rgb(200, 200, 200);
-  border-radius: 6px;
-  background: rgb(255, 255, 255);
   transition: border-color 0.1s, background 0.1s;
   user-select: none;
   cursor: pointer;
+  @include input.control;
 
   .label {
     flex: 1;
