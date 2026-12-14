@@ -5,12 +5,13 @@ import Select from 'components/parts/Input/Select'
 interface Props {
   value?: AiProvider
   providers: AiProvider[]
+  color?: 'blue' | 'purple'
   className?: string
   onChange: (provider: AiProvider) => void
 }
 
 export default function AiProviderSelect(props: Props): React.JSX.Element {
-  const { value, providers, className, onChange } = props
+  const { value, providers, color, className, onChange } = props
 
   const options = providers.map((provider) => ({ label: provider, value: provider }))
 
@@ -18,5 +19,5 @@ export default function AiProviderSelect(props: Props): React.JSX.Element {
 
   if (providers.length === 0) return <></>
 
-  return <Select value={value ?? ''} options={options} size="s" className={className} onChange={handleChange} />
+  return <Select value={value ?? ''} options={options} size="s" color={color} className={className} onChange={handleChange} />
 }

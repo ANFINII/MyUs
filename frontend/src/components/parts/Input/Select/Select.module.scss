@@ -28,6 +28,16 @@
     }
   }
 
+  &.purple {
+    .select_box {
+      .select {
+        &:focus-visible {
+          border-color: rgb(120, 85, 230);
+        }
+      }
+    }
+  }
+
   &.s {
     .select_box {
       .select {
