@@ -284,7 +284,7 @@ infra/
 - AWS CLI のプロファイルは params の `profile` の `myus-prod`
 - 公開リポジトリなので、メールアドレスなど公開したくない値は params に書かない。スタックの `variable` にして、Git 管理外の `terraform.tfvars` か `TF_VAR_<名前>` で渡す
 - 公開リポジトリは Actions のログも公開されるので、公開したくない `variable` には `sensitive = true` を付けて plan に出さない
-- `.github/workflows/infra.yml` で、PR では全スタックの `fmt`・`validate`・`plan`、main にマージされたら全スタックの `apply` を流す。plan の結果はジョブのログで見る。`infra/` を変えていなくても、Actions の画面から main で手動実行すれば `apply` を流せる。最初の構築などで使う
+- `.github/workflows/infra.yml` で、PR では全スタックの `fmt`・`validate`・`plan`、main に `infra/` の変更がマージされたら全スタックの `apply` を流す。plan の結果はジョブのログで見る。`infra/` を変えていなくても、Actions の画面から main で手動実行すれば `apply` を流せる。最初の構築などで使う
 - スタックは `infra/aws/prod/stacks.txt` の順に plan・apply する。ほかのスタックの outputs を読むスタックは、読まれる側より後に書く。スタックを足したら `stacks.txt` にも足す。足し忘れは `check` で止まる
 - コンソールでの手作業による変更は禁止する。`infra.yml` が毎週月曜 9:00 JST に main で全スタックの `plan` を流し、コードと AWS に差分があればジョブを失敗させる。GitHub の失敗の通知で気づく。plan のロール `github-actions-terraform-plan` は、そのために main からも使えるようにしている
 

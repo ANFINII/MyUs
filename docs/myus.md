@@ -15,14 +15,14 @@
 
 | 領域 | モデル |
 | --- | --- |
-| ユーザー | `User`・`UserProfile`（個人情報）・`UserMypage`（公開情報）・`UserCustom`・`UserNotification`・`UserPlan` |
+| ユーザー | `User`・`UserProfile`（個人情報）・`UserMypage`（公開情報）・`UserCustom`・`UserAi`・`UserNotification`・`UserPlan` |
 | チャンネル | `Channel`。1人のユーザーが複数持ち、`is_default` が最初のチャンネル |
 | メディア | `Video`・`Audio`（`Hires`）・`Blog`・`Comic`（`ComicPage`）・`Picture`（`PictureImage`）・`Chat` |
 | まとめる・つなぐ | `Series`（`SeriesMedia`）・`Playlist`（`PlaylistAudio`）・`MediaRelation` |
-| やりとり | `Like`・`Comment`・`Message`（`MessageReaction`・`MessagePoll`・`MessagePollOption`・`MessagePollVote`）・`Follow`・`Subscribe`・`WatchLater`・`WatchHistory`・`Notification` |
+| やりとり | `Like`・`Comment`・`Message`（`MessageReaction`・`MessagePoll`・`MessagePollOption`・`MessagePollVote`）・`Quip`（`QuipImage`・`QuipNote`・`QuipHashtag`・`QuipRepost`）・`Follow`・`Subscribe`・`WatchLater`・`WatchHistory`・`Notification` |
 | 決済 | `PaymentEvent`・`PaymentCustomer`・`Subscription`・`PaymentTransaction`・`PaymentLedgerEntry`・`Purchase`・`Product`・`ProductItem`・`Price`・`PriceExternal`・`PriceNotice`・`PaymentSeller`・`PaymentPayout`。詳しくは [payment.md](payment.md) |
 | イベントソーシング | `EsEvent`・`EsOutbox`（集約のイベント）・`EsProjectionProgress`（Projector が反映した位置）・`EsLedgerEntryIndex`（帳簿の二重記帳を防ぐ索引） |
-| マスター・その他 | `Category`・`Hashtag`・`MediaHashtag`・`NgWord`・`SearchTag`・`AccessLog`・`ViewLog`・`Analytics`・`AnalyticsDaily`・`AnalyticsViewer`・`Advertise` |
+| マスター・その他 | `Category`・`Hashtag`・`MediaHashtag`・`NgWord`・`SearchTag`・`AccessLog`・`ViewLog`・`Analytics`・`AnalyticsDaily`・`AnalyticsViewer`・`AnalyticsAiHistory`・`Advertise` |
 
 - 料金プランはテーブルではなく `myus/domain/payment/plan.py` の定数
 - `Product` は売る物の種類を表す。種類はブログの有料部分・ハイレゾ音源・漫画・画像の原寸・チャット・メンバーシップ。`Price` に値段、`Purchase` に誰が何を買ったかを持つ
@@ -214,6 +214,7 @@
 
 - 再生時間は DB に持たない。一覧のカードにカーソルを乗せたとき・再生したときに、ブラウザが楽曲の情報の metadata だけを読んで出す。再生中の楽曲のカードは出したままにする
 - 一覧のカードのジャケットを押すと、画面の下のミニプレイヤーで再生する。ページを移っても再生を続け、楽曲が終わったら同じ一覧の次の楽曲に進む。`AudioPlayerProvider`・`widgets/MiniPlayer`
+- ミニプレイヤーのプレイリストのボタンで、自分のプレイリストと再生中の楽曲の順番のパネルを開く。プレイリストを選ぶと先頭から再生し、「すべてのプレイリスト」を選ぶと全部の楽曲を続けて再生する。プレイリストの外の楽曲を再生しているときは、ボタンとパネルで分かるようにする。`widgets/MiniPlayer/Playlist`
 - 詳細のプレイヤーの横と、一覧のカードにカーソルを乗せると出る「＋」から、プレイリストに足す。その場で新しいプレイリストも作れる。`widgets/PlaylistAdd`
 - 歌詞テキスト。行の頭に LRC の書き方の時刻 `[mm:ss.xx]` があれば、詳細画面で再生に合わせて今の行を光らせて自動でスクロールし、行を押すとそこから再生する。時刻が無ければそのまま出す。`widgets/Lyric`・`utils/functions/media/audio.ts`
 - 時刻は、オーディオの作成・編集画面の「歌詞の時刻を付ける」のモーダル `pages/manage/audio/LyricEditor` で、楽曲を再生しながら行ごとに記録できる。歌詞と時刻もその場で直せ、±0.1 秒の調整・同期の見え方の確認ができる。「反映する」で歌詞の欄に戻し、フォームの保存で保存する。作成画面では選んだオーディオファイルをそのまま再生する
@@ -348,13 +349,13 @@
 - 親作品の投稿者は、自分の作品から関連作品を外せる。`DELETE /media/metadata/relation/{media_type}/{ulid}/children/{child_type}/{child_ulid}`
 - 詳細に出す親作品の一覧と関連作品の数は `GET /media/metadata/relation/{media_type}/{ulid}`、関連作品の一覧はホームと同じ形で `GET /media/metadata/relation/{media_type}/{ulid}/children` が返す。どちらも公開中の作品だけで、有料チャットは出さない
 - 画面では、詳細のアバター行の下に、親作品とハッシュタグを 1 段ずつ畳める面で出す。投稿者には「＋ 追加する」のチップを出し、ハッシュタグと同じくその場で親作品を検索して選び、保存する。検索はホームの検索を使う
-- 関連作品がある作品の詳細に、面の下に「関連作品を見る」ボタンを出す。件数は出さない。押すと `/media/relation/{種類}/{ulid}` に移り、ホームと同じカードの並びで関連作品を出す。親作品の投稿者には、関連作品を外す一覧に切り替えるボタンを出す
+- 関連作品がある作品の詳細に、面の下に「関連作品を見る」ボタンを出す。件数は出さない。押すと `/media/relation/{種類}/{ulid}` に移り、親作品をサムネイル・チャンネル名・公開日の帯で出し、ホームと同じカードの並びで関連作品を出す。右上のセレクトで、メディア一覧と同じ新しい・おすすめに並び替え、`sort` で送る。親作品の投稿者には、関連作品を外す一覧に切り替えるボタンを出す
 
 ### インタラクションシステム
 
 #### Like
 - メディアとコメントのいいねを1つのテーブルで持つ。ユーザー・対象の種類 `object_type`・対象の ID `object_id` を1行で持ち、この組で一意。押した日時 `created_at` を持つ
-- `object_type` はメディアの6種類と `Comment`。`domain/like/` の `LikeInterface` の1つで読み書きする
+- `object_type` はメディアの6種類と `Comment`・`Quip`。`domain/like/` の `LikeInterface` の1つで読み書きする
 - `POST /media/interaction/like/media`・`like_media` と `POST /media/interaction/like/comment`・`like_comment` で、いいねと取り消しを切りかえる。メディアは `AnalyticsMetric` の `Like`・`Unlike` を数え、コメントは持ち主に通知 `Like` を送る。取り消すと通知も消す
 - いいねの数は `Like` の行を数える。列には持たない
 
@@ -382,6 +383,20 @@
 - メッセージに付ける投票。選択肢 `MessagePollOption` は2〜10個で、1人が選べる数 `vote_limit` と締め切り `ends_at` を作った人が決める
 - 票は `POST /media/interaction/message/<ulid>/poll/vote`、作った人が締め切るのは `PUT /media/interaction/message/<ulid>/poll/close`。締め切りを過ぎると締め切った扱いになる
 - 投票は匿名にする。選択肢ごとの数 `vote_count`・投票した人数 `voter_count`・自分が選んだか `is_voted` だけを返し、誰がどれを選んだかは見せない
+
+#### Quip
+- 文と画像だけを短く発信する。作品ではなく、メディアの種類に入れない。持ち主 `author` はユーザー。発信する名前は個人か、自分のチャンネル `channel`
+- 本文は300文字 `QUIP_TEXT_MAX` まで。画像は4枚まで `QuipImage` で、文か画像のどちらかは要る。画像は長い辺を 1,600 `QUIP_IMAGE_MAX_SIDE` に縮めて保存する
+- 本文の `#タグ` は `QuipHashtag` に名前で持ち、`Hashtag` のテーブルには入れない。名前の長さ・文字・重複は `domain/quip/validation.py` が確かめる
+- 追記 `QuipNote`：持ち主が自分の Quip に足す文で、5件まで `QUIP_NOTE_MAX_COUNT`。作成・編集・削除ができる
+- 本文の編集で `edited_at` を入れる。画像とチャンネルは変えられない
+- 削除は `deleted_at` を入れ、返信も一緒に消す。通知も消す
+- リポスト `QuipRepost`：他の人の Quip を、ユーザーごとに1回だけ付け外しする。元の持ち主に通知 `Repost` を送り、通知設定は `is_like`。自分の Quip はできない
+- いいねは `Like` の `Quip`。持ち主に通知 `Like` を送る
+- 返信は `parent` で持ち、返信への返信はできない。持ち主に通知 `Reply` を送る。画面には返信を出さない
+- API は `/api/quip`。タイムライン `GET /quip/timeline` は、フォローしている人と登録しているチャンネルの Quip と、フォローしている人のリポストを新しい順に返す。一覧 `GET /quip` は `author`・`channel`・`parent`・`hashtag` で絞る
+- トレンド：`GET /quip/trend` は、直近7日 `TRENDING_DAYS` のいいね × 10 + 返信 × 5 + リポスト × 8 が 0 より大きい Quip を、多い順に返す。`GET /quip/hashtag/trend` は、直近7日に使われた数の多いハッシュタグを5つ返す
+- 本文の MyUs の作品の URL は、FE がカードにする。カードは3つまで `MEDIA_LINK_MAX`。作成の画面から、自分の公開している作品を選んで添付もできる `widgets/Modal/QuipMedia`
 
 #### Follow
 - フォロワー/フォロー関係管理
@@ -485,6 +500,7 @@
   - どこから来たか `sources` は、期間の作品の閲覧を入口ごとに足し、多い順に返す。入口ごとの合計 `count` と、日ごとの数 `counts` を持つ。DB で入口と日ごとに足す `sum_by_source_day`。入口が空の、記録を始める前の行は数えない。FE は多い4つと、残りをまとめた「ほかの流入元」を積み上げ面にする
   - メディアで絞ると、閲覧・いいね・コメントと作品ごとの閲覧数が絞られる。登録とフォローは絞らない
   - 売上は口座を登録した人にだけ返す。帳簿の `Transfer`・`TransferReversal` を日ごとに足す。通貨は円
+  - よく売れた作品 `sales` も、口座を登録した人にだけ返す。期間の `Sale`・`Refund` を売った作品ごとに足し、売上の額の多い上位 `ANALYTICS_WORK_LIMIT` 件を、売れた数 `sale_count` と額 `amount` つきで返す。返金は売れた数から引く。メディアで絞ると、その種類だけ
 
 ##### 1つの作品の読み方
 
@@ -535,7 +551,7 @@
 ##### 基本
 
 - 広告コンテンツ管理
-- 画像/動画対応。動画は全体広告が5分まで、個別広告が30秒まで
+- 画像/動画対応。動画は全体広告が5分まで、個別広告が30秒まで。動画は高さ 720p までの MP4 に変換して保存し、元より大きくはしない。変換できないファイルは `error.fileTypeInvalid`
 - 表示期間設定
 - 全体/個別配信設定。`type` が `All` のものが全体広告、`One` のものが個別広告
 

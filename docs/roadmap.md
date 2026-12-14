@@ -318,8 +318,7 @@ flowchart LR
 
 - GitHub の Rules で main の ruleset を作る。手順は [infrastructure.md](infrastructure.md) の「コード化しないもの（手作業）」にある。作ったらこの項目を消す
 - SQL を流し忘れる・順番を間違える事故を防ぐ仕組みを決める。マイグレーションは Git の管理にしてあり、CI がモデルとのずれを止める
-- 本番の DB のスキーマが、`0001_initial` と同じかを読んで確かめる。手順は [infrastructure.md](infrastructure.md) の「本番の DB を読む」
-- Sentry を入れる。アラームの 5xx・エラーのログ・worker の停止・決済のイベントの滞留は入れてあるので、残りは Sentry だけ
+- 本番の DB のスキーマが、`0001_initial` と `0002_user_ai` と同じかを読んで確かめる。手順は [infrastructure.md](infrastructure.md) の「本番の DB を読む」
 
 ### あとで足すこと（本番を始めたあと）
 
@@ -342,10 +341,7 @@ flowchart LR
 
 Xのように短く発信する機能。名前は `Quip`。画面の呼び名も Quip にする。以前の呼び名「ひとこと」は使わない。持ち主はユーザー。返信は `Quip` の `parent` で持ち、返信への返信はできない。
 
-PR を次の順に分ける。前の PR のマージを待ってから次に進む。
-
-1. 作品を Quip に添付する。本文の `/media/{種類}/{ulid}` のカードは実装済み
-2. メンバー限定の Quip（`is_limited`）
+残り：メンバー限定の Quip（`is_limited`）
 
 入れないもの: 引用・リスト・スペース・投票・予約投稿・メンション
 

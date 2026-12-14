@@ -18,7 +18,7 @@
 | 何を | どうやって |
 |---|---|
 | AWS のリソース | Terraform。`infra/aws/prod` の 15 のスタックに分ける |
-| 変更を入れる | PR で `infra.yml` が fmt・validate・plan を流す。main にマージすると、全スタックを `stacks.txt` の順に apply する |
+| 変更を入れる | PR で `infra.yml` が fmt・validate・plan を流す。main に `infra/` の変更がマージされると、全スタックを `stacks.txt` の順に apply する |
 | ずれを見つける | `infra.yml` が毎週月曜 9:00 JST に全スタックの plan を流し、差があれば失敗する |
 | BE を出す | `deploy.yml` がイメージを作って ECR に push し、ECS のタスク定義を登録し直してサービスを更新する |
 | FE を出す | `frontend.yml` がビルドして S3 に送り、CloudFront のキャッシュを消す |
@@ -94,7 +94,7 @@
 | 項目 | 値 |
 |---|---|
 | DB | RDS for MySQL `db.t4g.micro`。シングル AZ |
-| バージョン | 9.7。12月6日の日曜 4:00 JST に 8.4 から上げる予約をしている |
+| バージョン | 9.7 |
 | 容量 | gp3 20GB。50GB まで自動で増える。暗号化あり |
 | 文字 | `utf8mb4`・`utf8mb4_unicode_ci`。`sql_mode` は strict |
 | 消すのを防ぐ | `deletion_protection` あり |
@@ -151,6 +151,9 @@
 | `myus-prod-rds-cpu` | RDS の CPU が 80% 以上 |
 | `myus-prod-rds-free-storage` | RDS の空きが 2GB 以下 |
 | `myus-prod-api-5xx` | API の CloudFront の 5xx が 5% 以上。`us-east-1` |
+| `myus-prod-error` | アプリがエラーのログを出した。5 分に 1 件以上 |
+| `myus-prod-worker-alive` | `worker` の生存ログが 10 分続けて無い |
+| `myus-prod-payment-event-pending` | 反映していない決済のイベントが 100 件以上のまま 5 分続く |
 | 予算 | 月 $140 に対して、使った額が 80% を超えたとき、月末の見込みが 100% を超えたとき |
 | 費用の異常 | ふだんより $5 以上多い |
 
@@ -166,7 +169,7 @@
 | 項目 | 設定 |
 |---|---|
 | CloudTrail | 全リージョンの操作を S3 の `myus-prod-cloudtrail` に 1 年残す |
-| GuardDuty | 東京で動かし、S3・RDS のログイン・実行時を見る。中以上の検出を通知する |
+| GuardDuty | 東京で動かし、S3・RDS のログインを見る。中以上の検出を通知する |
 | IAM Access Analyzer | 外から使えるリソースが無いかを見る |
 | アカウント全体 | 新しいディスクの暗号化、S3 とスナップショットの公開の遮断 |
 | ロール | `github-actions-terraform-plan`・`github-actions-terraform-apply`・`github-actions-deploy`・`myus-prod-admin` |
