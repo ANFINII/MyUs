@@ -1,19 +1,25 @@
 .design {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   padding: 12px;
 
   .section {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
+  }
+
+  .kinds {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
   }
 
   .colors {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
     padding: 4px;
   }
 
@@ -75,7 +81,7 @@
   .open {
     display: inline-flex;
     align-items: center;
-    align-self: flex-start;
+    align-self: flex-end;
     gap: 6px;
     height: 28px;
     padding: 0 12px;

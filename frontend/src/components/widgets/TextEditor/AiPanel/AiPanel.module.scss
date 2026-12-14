@@ -37,7 +37,7 @@
   .body {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
     max-height: 640px;
     padding: 12px;
     overflow-y: auto;
@@ -79,7 +79,7 @@
   .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 8px;
   }
 
   .filter {
@@ -164,7 +164,7 @@
   .text {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 8px;
     padding: 0;
     font-family: inherit;
     font-size: 13px;
@@ -192,6 +192,7 @@
 
   .actions {
     display: flex;
+    justify-content: flex-end;
     gap: 8px;
   }
 

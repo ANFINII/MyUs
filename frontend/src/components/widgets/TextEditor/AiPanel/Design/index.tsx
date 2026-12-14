@@ -95,9 +95,11 @@ export default function Design(props: Props): React.JSX.Element {
       </div>
       <div className={style.section}>
         <span className={style.caption}>{t('textEditor.ai.designKinds')}</span>
-        {KINDS.map((kind) => (
-          <CheckBox key={kind} label={t(`textEditor.ai.designKind.${kind}`)} checked={kinds.includes(kind)} onChange={() => handleKind(kind)} />
-        ))}
+        <div className={style.kinds}>
+          {KINDS.map((kind) => (
+            <CheckBox key={kind} label={t(`textEditor.ai.designKind.${kind}`)} checked={kinds.includes(kind)} onChange={() => handleKind(kind)} />
+          ))}
+        </div>
       </div>
       <button type="button" className={style.open} disabled={kinds.length === 0} onClick={handleOpen}>
         <IconAi size="14" />
