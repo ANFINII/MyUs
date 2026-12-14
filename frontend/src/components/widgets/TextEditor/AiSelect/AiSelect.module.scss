@@ -85,13 +85,17 @@
   .input {
     display: flex;
     gap: 8px;
+
+    .solid {
+      height: 36px;
+    }
   }
 
   .textarea {
     flex: 1;
     min-width: 0;
-    height: 32px;
-    padding: 6px 10px;
+    height: 36px;
+    padding: 8px 12px;
     font-family: inherit;
     font-size: 13px;
     resize: none;
