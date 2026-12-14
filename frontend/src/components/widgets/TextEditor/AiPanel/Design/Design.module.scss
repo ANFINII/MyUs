@@ -10,6 +10,12 @@
     gap: 8px;
   }
 
+  .kinds {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
   .colors {
     display: flex;
     flex-wrap: wrap;
