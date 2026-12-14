@@ -69,14 +69,17 @@
     align-items: flex-start;
     margin: 0 8px;
 
-    .circle {
+    svg {
+      float: none;
       margin: 0;
+    }
+
+    .circle {
       fill: rgb(255, 100, 100);
     }
 
     .hidden {
       visibility: hidden;
-      margin: 0;
     }
   }
 
@@ -92,6 +95,7 @@
     display: -webkit-box;
     -webkit-box-orient: vertical;
     width: 100%;
+    min-height: 2.8em;
     font-size: 12px;
     line-height: 1.4;
     text-align: left;
