@@ -301,6 +301,23 @@
         background: rgb(255, 240, 240);
       }
 
+      .row > .st {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+      .st small {
+        font-size: 11px;
+        color: rgb(120, 120, 120);
+      }
+      .sg-input .box .input.focus {
+        border-color: rgb(40, 130, 250);
+        outline: none;
+      }
+      .sg-select .box .select_box .select.focus {
+        border-color: rgb(40, 130, 250);
+        outline: none;
+      }
       .sg-search {
         display: flex;
         height: 32px;
@@ -3973,60 +3990,30 @@
         <h3>フォーム</h3>
         <div class="row" style="align-items: flex-start">
           <code>Input</code>
-          <div
-            class="sg-input fw"
-            style="display: block; width: 260px; flex: none"
-          >
-            <div class="box">
-              <label class="label"
-                >タイトル<span class="required">*</span></label
-              ><input class="input" placeholder="入力してください" />
-            </div>
-          </div>
-          <div
-            class="sg-input fw"
-            style="display: block; width: 260px; flex: none"
-          >
-            <div class="box">
-              <label class="label">タイトル</label
-              ><input class="input error" value="入力ミス" />
-              <p class="error_text">エラーの文言</p>
-            </div>
-          </div>
+          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">タイトル<span class="required">*</span></label><input class="input " placeholder="入力してください" /></div></div><small>通常（必須）</small></div>
+          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">タイトル</label><input class="input " value="入力した文字" /></div></div><small>入力済み</small></div>
+          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">タイトル</label><input class="input focus" value="入力した文字" /></div></div><small>フォーカス</small></div>
+          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">タイトル</label><input class="input error" value="入力ミス" /><p class="error_text">エラーの文言</p></div></div><small>エラー</small></div>
+          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">タイトル</label><input class="input " value="変えられません" disabled /></div></div><small>無効</small></div>
         </div>
-        <div class="row">
+        <div class="row" style="align-items: flex-start">
+          <code>Password</code>
+          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">パスワード<span class="required">*</span></label><input class="input " type="password" value="password123" /></div></div><small>通常</small></div>
+          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">パスワード<span class="required">*</span></label><input class="input focus" type="password" value="password123" /></div></div><small>フォーカス</small></div>
+          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">パスワード<span class="required">*</span></label><input class="input error" type="password" value="abc" /><p class="error_text">エラーの文言</p></div></div><small>エラー</small></div>
+        </div>
+        <div class="row" style="align-items: flex-start">
+          <code>File</code>
+          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">ファイル</label><input class="input " placeholder="ファイルを選択" readonly /></div></div><small>通常</small></div>
+          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">ファイル</label><input class="input " value="image.png" readonly /></div></div><small>選択済み</small></div>
+          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">ファイル</label><input class="input error" placeholder="ファイルを選択" readonly /><p class="error_text">エラーの文言</p></div></div><small>エラー</small></div>
+        </div>
+        <div class="row" style="align-items: flex-start">
           <code>Textarea</code>
-          <div
-            class="sg-input fw"
-            style="display: block; width: 260px; flex: none"
-          >
-            <div class="box">
-              <label class="label">説明</label
-              ><textarea
-                class="input"
-                rows="3"
-                style="height: auto; min-height: 36px; resize: none"
-                placeholder="入力してください"
-              ></textarea>
-            </div>
-          </div>
-        </div>
-        <div class="row">
-          <code>Radio</code>
-          <div class="sg-radio">
-            <input type="radio" name="sg-radio" id="rd1" checked /><label
-              class="label"
-              for="rd1"
-              >公開</label
-            >
-          </div>
-          <div class="sg-radio">
-            <input type="radio" name="sg-radio" id="rd2" /><label
-              class="label"
-              for="rd2"
-              >限定</label
-            >
-          </div>
+          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">説明</label><textarea class="input " rows="2" style="height: auto; min-height: 36px; resize: none" placeholder="入力してください"></textarea></div></div><small>通常</small></div>
+          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">説明</label><textarea class="input focus" rows="2" style="height: auto; min-height: 36px; resize: none" ></textarea></div></div><small>フォーカス</small></div>
+          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">説明</label><textarea class="input error" rows="2" style="height: auto; min-height: 36px; resize: none" ></textarea><p class="error_text">エラーの文言</p></div></div><small>エラー</small></div>
+          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">説明</label><textarea class="input " rows="2" style="height: auto; min-height: 36px; resize: none" disabled></textarea></div></div><small>無効</small></div>
         </div>
         <div class="row">
           <code>Search</code>
@@ -4048,151 +4035,67 @@
             </div>
           </div>
         </div>
-        <div class="row">
+        <div class="row" style="align-items: flex-start">
           <code>Select（size="m"・高さ 36px・初めの大きさ）</code>
-          <div
-            class="sg-select fw"
-            style="display: block; width: 260px; flex: none"
-          >
-            <div class="box m">
-              <label class="label">チャンネル</label>
-              <div class="select_box">
-                <select class="select">
-                  <option>MyUs</option>
-                  <option>Studio</option>
-                </select>
-                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="10" height="10"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" /></svg>
-              </div>
-            </div>
-          </div>
+          <div class="st"><div class="sg-select fw" style="display: block; width: 200px; flex: none"><div class="box m"><label class="label">チャンネル</label><div class="select_box"><select class="select " ><option>MyUs</option><option>Studio</option></select><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="10" height="10"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" /></svg></div></div></div><small>通常</small></div>
+          <div class="st"><div class="sg-select fw" style="display: block; width: 200px; flex: none"><div class="box m"><label class="label">チャンネル</label><div class="select_box"><select class="select focus" ><option>MyUs</option><option>Studio</option></select><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="10" height="10"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" /></svg></div></div></div><small>フォーカス</small></div>
+          <div class="st"><div class="sg-select fw" style="display: block; width: 200px; flex: none"><div class="box m"><label class="label">チャンネル</label><div class="select_box"><select class="select error" ><option>MyUs</option><option>Studio</option></select><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="10" height="10"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" /></svg></div><p class="error_text">エラーの文言</p></div></div><small>エラー</small></div>
+          <div class="st"><div class="sg-select fw" style="display: block; width: 200px; flex: none"><div class="box m"><label class="label">チャンネル</label><div class="select_box"><select class="select " disabled><option>MyUs</option><option>Studio</option></select><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="10" height="10"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" /></svg></div></div></div><small>無効</small></div>
         </div>
-        <div class="row">
+        <div class="row" style="align-items: flex-start">
           <code>Select（size="s"・高さ 28px・文字 12px）</code>
-          <div
-            class="sg-select fw"
-            style="display: block; width: 260px; flex: none"
-          >
-            <div class="box s">
-              <label class="label">チャンネル</label>
-              <div class="select_box">
-                <select class="select">
-                  <option>MyUs</option>
-                  <option>Studio</option>
-                </select>
-                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="10" height="10"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" /></svg>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="row" style="align-items: flex-start">
-          <code>Input（無効）</code>
-          <div class="sg-input fw" style="display: block; width: 260px; flex: none"><div class="box"><label class="label">タイトル</label><input class="input" value="変えられません" disabled /></div></div>
-        </div>
-        <div class="row" style="align-items: flex-start">
-          <code>Password</code>
-          <div class="sg-input fw" style="display: block; width: 260px; flex: none"><div class="box"><label class="label">パスワード<span class="required">*</span></label><input class="input" type="password" value="password123" /></div></div>
-        </div>
-        <div class="row" style="align-items: flex-start">
-          <code>File</code>
-          <div class="sg-input fw" style="display: block; width: 260px; flex: none"><div class="box"><label class="label">ファイル</label><input class="input" placeholder="ファイルを選択" value="image.png" readonly /></div></div>
+          <div class="st"><div class="sg-select fw" style="display: block; width: 200px; flex: none"><div class="box s"><label class="label">チャンネル</label><div class="select_box"><select class="select " ><option>MyUs</option><option>Studio</option></select><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="10" height="10"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" /></svg></div></div></div><small>通常</small></div>
+          <div class="st"><div class="sg-select fw" style="display: block; width: 200px; flex: none"><div class="box s"><label class="label">チャンネル</label><div class="select_box"><select class="select focus" ><option>MyUs</option><option>Studio</option></select><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="10" height="10"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" /></svg></div></div></div><small>フォーカス</small></div>
+          <div class="st"><div class="sg-select fw" style="display: block; width: 200px; flex: none"><div class="box s"><label class="label">チャンネル</label><div class="select_box"><select class="select error" ><option>MyUs</option><option>Studio</option></select><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="10" height="10"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" /></svg></div><p class="error_text">エラーの文言</p></div></div><small>エラー</small></div>
+          <div class="st"><div class="sg-select fw" style="display: block; width: 200px; flex: none"><div class="box s"><label class="label">チャンネル</label><div class="select_box"><select class="select " disabled><option>MyUs</option><option>Studio</option></select><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="10" height="10"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" /></svg></div></div></div><small>無効</small></div>
         </div>
         <div class="row" style="align-items: flex-start">
           <code>DateSelect</code>
-          <div class="sg-date" style="display: block; width: 260px; flex: none"><div class="box"><label class="label">公開日</label><div class="field"><button type="button" class="input placeholder" >日付を選択</button><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="16" height="16" class="calendar"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z" /></svg></div></div></div>
-          <div class="sg-date" style="display: block; width: 260px; flex: none"><div class="box"><label class="label">公開日</label><div class="field"><button type="button" class="input " >2026/12/14</button><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="16" height="16" class="calendar"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z" /></svg></div></div></div>
-          <div class="sg-date" style="display: block; width: 260px; flex: none"><div class="box"><label class="label">公開日</label><div class="field"><button type="button" class="input error" >2026/12/14</button><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="16" height="16" class="calendar"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z" /></svg></div></div></div>
-        </div>
-        <div class="row" style="align-items: flex-start">
-          <code>DateSelect（開いている・無効）</code>
-          <div class="sg-date" style="display: block; width: 260px; flex: none"><div class="box"><label class="label">公開日</label><div class="field"><button type="button" class="input active" >2026/12/14</button><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="16" height="16" class="calendar"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z" /></svg></div></div></div>
-          <div class="sg-date" style="display: block; width: 260px; flex: none"><div class="box"><label class="label">公開日</label><div class="field"><button type="button" class="input " disabled>2026/12/14</button><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="16" height="16" class="calendar"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z" /></svg></div></div></div>
+          <div class="st"><div class="sg-date" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">公開日</label><div class="field"><button type="button" class="input placeholder" >日付を選択</button><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="16" height="16" class="calendar"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z" /></svg></div></div></div><small>空</small></div>
+          <div class="st"><div class="sg-date" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">公開日</label><div class="field"><button type="button" class="input " >2026/12/14</button><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="16" height="16" class="calendar"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z" /></svg></div></div></div><small>入力済み</small></div>
+          <div class="st"><div class="sg-date" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">公開日</label><div class="field"><button type="button" class="input active" >2026/12/14</button><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="16" height="16" class="calendar"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z" /></svg></div></div></div><small>開いている</small></div>
+          <div class="st"><div class="sg-date" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">公開日</label><div class="field"><button type="button" class="input error" >2026/12/14</button><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="16" height="16" class="calendar"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z" /></svg></div></div></div><small>エラー</small></div>
+          <div class="st"><div class="sg-date" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">公開日</label><div class="field"><button type="button" class="input " disabled>2026/12/14</button><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="16" height="16" class="calendar"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z" /></svg></div></div></div><small>無効</small></div>
         </div>
         <div class="row">
           <code>ColorSelect</code>
-          <div class="sg-color" style="display: block; width: 260px; flex: none"><div class="color_select"><button type="button" class="select " ><span class="swatch" style="background: rgb(40, 130, 250)"></span><span class="label">ブルー</span></button></div></div>
-          <div class="sg-color" style="display: block; width: 260px; flex: none"><div class="color_select"><button type="button" class="select open" ><span class="swatch" style="background: rgb(40, 130, 250)"></span><span class="label">ブルー</span></button></div></div>
-          <div class="sg-color" style="display: block; width: 260px; flex: none"><div class="color_select"><button type="button" class="select " disabled><span class="swatch" style="background: rgb(40, 130, 250)"></span><span class="label">ブルー</span></button></div></div>
+          <div class="st"><div class="sg-color" style="display: block; width: 200px; flex: none"><div class="color_select"><button type="button" class="select " ><span class="swatch" style="background: rgb(40, 130, 250)"></span><span class="label">ブルー</span></button></div></div><small>通常</small></div>
+          <div class="st"><div class="sg-color" style="display: block; width: 200px; flex: none"><div class="color_select"><button type="button" class="select open" ><span class="swatch" style="background: rgb(40, 130, 250)"></span><span class="label">ブルー</span></button></div></div><small>開いている</small></div>
+          <div class="st"><div class="sg-color" style="display: block; width: 200px; flex: none"><div class="color_select"><button type="button" class="select " disabled><span class="swatch" style="background: rgb(40, 130, 250)"></span><span class="label">ブルー</span></button></div></div><small>無効</small></div>
         </div>
         <div class="row">
           <code>ToggleField</code>
-          <div class="sg-tfield" style="display: block; width: 260px; flex: none"><div class="field "><span class="label">コメントを許可</span><div class="toggle"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="24" height="24"><path d="M11 4a4 4 0 0 1 0 8H8a5 5 0 0 0 2-4 5 5 0 0 0-2-4zm-6 8a4 4 0 1 1 0-8 4 4 0 0 1 0 8M0 8a5 5 0 0 0 5 5h6a5 5 0 0 0 0-10H5a5 5 0 0 0-5 5" /></svg></div></div></div>
-          <div class="sg-tfield" style="display: block; width: 260px; flex: none"><div class="field active"><span class="label">コメントを許可</span><div class="toggle"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="24" height="24"><path d="M5 3a5 5 0 0 0 0 10h6a5 5 0 0 0 0-10zm6 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8" /></svg></div></div></div>
-          <div class="sg-tfield" style="display: block; width: 260px; flex: none"><div class="field active disable"><span class="label">コメントを許可</span><div class="toggle"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="24" height="24"><path d="M5 3a5 5 0 0 0 0 10h6a5 5 0 0 0 0-10zm6 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8" /></svg></div></div></div>
+          <div class="st"><div class="sg-tfield" style="display: block; width: 200px; flex: none"><div class="field "><span class="label">コメントを許可</span><div class="toggle"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="24" height="24"><path d="M11 4a4 4 0 0 1 0 8H8a5 5 0 0 0 2-4 5 5 0 0 0-2-4zm-6 8a4 4 0 1 1 0-8 4 4 0 0 1 0 8M0 8a5 5 0 0 0 5 5h6a5 5 0 0 0 0-10H5a5 5 0 0 0-5 5" /></svg></div></div></div><small>オフ</small></div>
+          <div class="st"><div class="sg-tfield" style="display: block; width: 200px; flex: none"><div class="field active"><span class="label">コメントを許可</span><div class="toggle"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="24" height="24"><path d="M5 3a5 5 0 0 0 0 10h6a5 5 0 0 0 0-10zm6 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8" /></svg></div></div></div><small>オン</small></div>
+          <div class="st"><div class="sg-tfield" style="display: block; width: 200px; flex: none"><div class="field disable"><span class="label">コメントを許可</span><div class="toggle"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="24" height="24"><path d="M11 4a4 4 0 0 1 0 8H8a5 5 0 0 0 2-4 5 5 0 0 0-2-4zm-6 8a4 4 0 1 1 0-8 4 4 0 0 1 0 8M0 8a5 5 0 0 0 5 5h6a5 5 0 0 0 0-10H5a5 5 0 0 0-5 5" /></svg></div></div></div><small>無効（オフ）</small></div>
+          <div class="st"><div class="sg-tfield" style="display: block; width: 200px; flex: none"><div class="field active disable"><span class="label">コメントを許可</span><div class="toggle"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="24" height="24"><path d="M5 3a5 5 0 0 0 0 10h6a5 5 0 0 0 0-10zm6 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8" /></svg></div></div></div><small>無効（オン）</small></div>
         </div>
         <div class="row" style="align-items: flex-start">
           <code>Membership</code>
-          <div class="sg-member" style="display: block; width: 260px; flex: none"><div class="box"><label class="label">プラン</label><div class="member"><span>月額 500 円</span><span class="sg-button"><button type="button" class="button gold s"><span class="flex"><span>選ぶ</span></span></button></span></div></div></div>
-          <div class="sg-member" style="display: block; width: 260px; flex: none"><div class="box"><label class="label">プラン</label><div class="member active"><span>月額 500 円</span><span class="sg-button"><button type="button" class="button gold s"><span class="flex"><span>選ぶ</span></span></button></span></div></div></div>
+          <div class="st"><div class="sg-member" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">プラン</label><div class="member "><span>月額 500 円</span><span class="sg-button"><button type="button" class="button gold s"><span class="flex"><span>選ぶ</span></span></button></span></div></div></div><small>通常</small></div>
+          <div class="st"><div class="sg-member" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">プラン</label><div class="member active"><span>月額 500 円</span><span class="sg-button"><button type="button" class="button gold s"><span class="flex"><span>選ぶ</span></span></button></span></div></div></div><small>選択中</small></div>
         </div>
         <div class="row">
           <code>CheckBox</code>
-          <div class="sg-check">
-            <div class="checkbox">
-              <span class="box"><input class="input" type="checkbox" id="cb1" checked /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span><label
-                class="label"
-                for="cb1"
-                >公開する</label
-              >
-            </div>
-          </div>
-          <div class="sg-check">
-            <div class="checkbox">
-              <span class="box"><input class="input" type="checkbox" id="cb2" /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span><label
-                class="label"
-                for="cb2"
-                >限定にする</label
-              >
-            </div>
-          </div>
+          <div class="st"><div class="sg-check"><div class="checkbox"><span class="box"><input class="input" type="checkbox" id="sgcb1"  /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span><label class="label" for="sgcb1">公開する</label></div></div><small>未選択</small></div>
+          <div class="st"><div class="sg-check"><div class="checkbox"><span class="box"><input class="input" type="checkbox" id="sgcb2" checked  /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span><label class="label" for="sgcb2">公開する</label></div></div><small>選択</small></div>
+          <div class="st"><div class="sg-check"><div class="checkbox"><span class="box"><input class="input" type="checkbox" id="sgcb3" checked  data-indeterminate="1" /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span><label class="label" for="sgcb3">公開する</label></div></div><small>一部選択</small></div>
+          <div class="st"><div class="sg-check"><div class="checkbox"><span class="box"><input class="input" type="checkbox" id="sgcb4" disabled  /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span><label class="label" for="sgcb4">公開する</label></div></div><small>無効（未選択）</small></div>
+          <div class="st"><div class="sg-check"><div class="checkbox"><span class="box"><input class="input" type="checkbox" id="sgcb5" checked disabled  /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span><label class="label" for="sgcb5">公開する</label></div></div><small>無効（選択）</small></div>
+        </div>
+        <div class="row">
+          <code>Radio</code>
+          <div class="st"><div class="sg-radio"><input type="radio" name="sgrd6" id="sgrd6" /><label class="label" for="sgrd6">公開</label></div><small>未選択</small></div>
+          <div class="st"><div class="sg-radio"><input type="radio" name="sgrd7" id="sgrd7" checked /><label class="label" for="sgrd7">公開</label></div><small>選択</small></div>
+          <div class="st"><div class="sg-radio"><input type="radio" name="sgrd8" id="sgrd8" disabled /><label class="label" for="sgrd8">公開</label></div><small>無効（未選択）</small></div>
+          <div class="st"><div class="sg-radio"><input type="radio" name="sgrd9" id="sgrd9" checked disabled /><label class="label" for="sgrd9">公開</label></div><small>無効（選択）</small></div>
         </div>
         <div class="row">
           <code>Toggle</code>
-          <div class="sg-toggle">
-            <div class="toggle active">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="currentColor"
-                viewBox="0 0 16 16"
-                width="25"
-                height="25"
-              >
-                <path
-                  d="M5 3a5 5 0 0 0 0 10h6a5 5 0 0 0 0-10zm6 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8"
-                ></path>
-              </svg>
-            </div>
-          </div>
-          <div class="sg-toggle">
-            <div class="toggle">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="currentColor"
-                viewBox="0 0 16 16"
-                width="25"
-                height="25"
-              >
-                <path
-                  d="M11 4a4 4 0 0 1 0 8H8a5 5 0 0 0 2-4 5 5 0 0 0-2-4zm-6 8a4 4 0 1 1 0-8 4 4 0 0 1 0 8M0 8a5 5 0 0 0 5 5h6a5 5 0 0 0 0-10H5a5 5 0 0 0-5 5"
-                ></path>
-              </svg>
-            </div>
-          </div>
-          <div class="sg-toggle">
-            <div class="toggle active disable">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="currentColor"
-                viewBox="0 0 16 16"
-                width="25"
-                height="25"
-              >
-                <path
-                  d="M5 3a5 5 0 0 0 0 10h6a5 5 0 0 0 0-10zm6 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8"
-                ></path>
-              </svg>
-            </div>
-          </div>
-          <small>入・切・入（操作できない）</small>
+          <div class="st"><div class="sg-toggle"><div class="toggle active"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="25" height="25"><path d="M5 3a5 5 0 0 0 0 10h6a5 5 0 0 0 0-10zm6 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8" /></svg></div></div><small>オン</small></div>
+          <div class="st"><div class="sg-toggle"><div class="toggle "><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="25" height="25"><path d="M11 4a4 4 0 0 1 0 8H8a5 5 0 0 0 2-4 5 5 0 0 0-2-4zm-6 8a4 4 0 1 1 0-8 4 4 0 0 1 0 8M0 8a5 5 0 0 0 5 5h6a5 5 0 0 0 0-10H5a5 5 0 0 0-5 5" /></svg></div></div><small>オフ</small></div>
+          <div class="st"><div class="sg-toggle"><div class="toggle disable"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="25" height="25"><path d="M11 4a4 4 0 0 1 0 8H8a5 5 0 0 0 2-4 5 5 0 0 0-2-4zm-6 8a4 4 0 1 1 0-8 4 4 0 0 1 0 8M0 8a5 5 0 0 0 5 5h6a5 5 0 0 0 0-10H5a5 5 0 0 0-5 5" /></svg></div></div><small>無効（オフ）</small></div>
+          <div class="st"><div class="sg-toggle"><div class="toggle active disable"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="25" height="25"><path d="M5 3a5 5 0 0 0 0 10h6a5 5 0 0 0 0-10zm6 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8" /></svg></div></div><small>無効（オン）</small></div>
         </div>
         <h3>表</h3>
         <div class="sg-table">
@@ -5842,5 +5745,10 @@
           </div>
       </section>
     </div>
+  <script>
+      document.querySelectorAll("[data-indeterminate]").forEach((e) => {
+        e.indeterminate = true;
+      });
+    </script>
   </body>
 </html>
