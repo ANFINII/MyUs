@@ -134,24 +134,24 @@ export default function AiPanel(props: Props): React.JSX.Element {
                 {edit.after !== '' && <span className={style.after}>{edit.after}</span>}
               </button>
               <div className={style.actions}>
+                <button type="button" className={style.line} onClick={() => handleAiBlogEditRemove(index)}>
+                  {t('textEditor.ai.ignore')}
+                </button>
                 {edit.kind !== AiBlogEditKind.Structure && (
                   <button type="button" className={style.solid} onClick={() => handleApply(edit, index)}>
                     {t('textEditor.ai.apply')}
                   </button>
                 )}
-                <button type="button" className={style.line} onClick={() => handleAiBlogEditRemove(index)}>
-                  {t('textEditor.ai.ignore')}
-                </button>
               </div>
             </div>
           ))}
           {applicableEdits.length > 0 && (
             <div className={style.actions}>
-              <button type="button" className={style.solid} onClick={handleApplyAll}>
-                {t('textEditor.ai.applyAll')}
-              </button>
               <button type="button" className={style.line} onClick={handleAiBlogEditClear}>
                 {t('textEditor.ai.ignoreAll')}
+              </button>
+              <button type="button" className={style.solid} onClick={handleApplyAll}>
+                {t('textEditor.ai.applyAll')}
               </button>
             </div>
           )}
