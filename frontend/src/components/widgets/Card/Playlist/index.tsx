@@ -9,7 +9,7 @@ interface Props {
 
 export default function PlaylistCard(props: Props): React.JSX.Element {
   const { item } = props
-  const { ulid, title, description, thumbnail, count } = item
+  const { ulid, title, description, thumbnail, count, updatedAt } = item
 
   const { t } = useTranslation()
 
@@ -21,6 +21,7 @@ export default function PlaylistCard(props: Props): React.JSX.Element {
       count={t('playlist.count', { count })}
       title={title}
       sub={description}
+      updatedAt={updatedAt}
     />
   )
 }

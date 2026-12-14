@@ -11,15 +11,15 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 195px;
+    height: 176px;
     border-radius: 11px 11px 0 0;
     background: rgb(20, 20, 20);
     overflow: hidden;
   }
 
   .thumbnail {
-    width: 195px;
-    height: 195px;
+    width: 176px;
+    height: 176px;
     object-fit: cover;
   }
 
@@ -27,42 +27,24 @@
     color: rgb(120, 120, 120);
   }
 
-  .count {
-    position: absolute;
-    right: 6px;
-    bottom: 6px;
-    padding: 1px 4px;
-    font-size: 12px;
-    color: rgb(255, 255, 255);
-    border-radius: 4px;
-    background: rgba(0, 0, 0, 0.8);
-  }
-
   .content {
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    padding: 6px;
+    gap: 4px;
+    padding: 12px;
   }
 
-  .title {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    height: 42px;
-    font-size: 14px;
-    word-break: break-all;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    color: rgb(3, 3, 3);
-    overflow: hidden;
-  }
-
-  .sub {
-    height: 20px;
-    font-size: 13px;
-    text-overflow: ellipsis;
+  .stats {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
-    color: rgb(40, 60, 130);
-    overflow: hidden;
+    color: rgb(100, 100, 100);
+  }
+
+  .time {
+    margin-left: auto;
   }
 }
