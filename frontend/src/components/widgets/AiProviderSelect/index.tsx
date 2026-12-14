@@ -16,7 +16,7 @@ export default function AiProviderSelect(props: Props): React.JSX.Element {
 
   const handleChange = (e: ChangeEvent<HTMLSelectElement>) => onChange(e.target.value as AiProvider)
 
-  if (providers.length < 2) return <></>
+  if (providers.length === 0) return <></>
 
   return <Select value={value ?? ''} options={options} size="s" className={className} onChange={handleChange} />
 }
