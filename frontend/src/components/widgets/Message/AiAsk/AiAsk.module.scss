@@ -15,8 +15,8 @@
 
   .head {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    gap: 8px;
     font-size: 12px;
     font-weight: 600;
     color: rgb(120, 85, 230);
@@ -24,6 +24,9 @@
 
   .provider {
     width: 120px;
+  }
+
+  .close {
     margin-left: auto;
   }
 
