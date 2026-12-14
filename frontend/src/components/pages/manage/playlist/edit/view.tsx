@@ -75,7 +75,7 @@ export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
   )
 
   return (
-    <Main title="Playlist" type="table" isFooter={false} button={button}>
+    <Main title="Playlist" type="table" size="l" isFooter={false} button={button}>
       <section className={style.header}>
         <div className={style.thumbnail_box}>{thumbnailImage ? <ExImage src={thumbnailImage} className={style.thumbnail} /> : <IconPlaylist size="48" className={style.icon} />}</div>
         <div className={style.form}>

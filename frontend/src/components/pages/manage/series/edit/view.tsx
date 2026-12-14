@@ -87,7 +87,7 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
   )
 
   return (
-    <Main title="Series" type="table" isFooter={false} button={button}>
+    <Main title="Series" type="table" size="l" isFooter={false} button={button}>
       <section className={style.header}>
         <div className={style.thumbnail_box}>{thumbnailImage ? <ExImage src={thumbnailImage} className={style.thumbnail} /> : <IconLayers size="48" className={style.icon} />}</div>
         <form className={style.form}>
