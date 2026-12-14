@@ -333,6 +333,9 @@
       flex: 1;
 
       > :first-child {
+        display: flex;
+        align-items: center;
+        min-height: 32px;
         padding-right: 40px;
       }
     }
@@ -344,8 +347,8 @@
 
   .block_fold {
     position: absolute;
-    top: 14px;
-    right: 16px;
+    top: 9px;
+    right: 13px;
   }
 
   .closed > :not(:first-child) {
@@ -354,6 +357,10 @@
 
   .ai_icon {
     color: rgb(100, 50, 180);
+  }
+
+  .ai_select {
+    width: 120px;
   }
 
   .ai_provider {
@@ -377,19 +384,11 @@
     background: rgb(245, 245, 245);
   }
 
-  .ai_link {
-    padding: 6px 16px;
-    font-size: 13px;
-    color: rgb(255, 255, 255);
-    border-radius: 6px;
-    background: rgb(100, 50, 180);
-  }
-
   .ai_text {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    padding: 16px;
+    padding: 8px 12px;
     border-radius: 8px;
     background: rgb(245, 240, 255);
   }
@@ -430,7 +429,7 @@
 
   .ai_foot {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
     gap: 12px;
   }
