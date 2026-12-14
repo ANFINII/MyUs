@@ -5,6 +5,7 @@ import { HashtagOut } from 'api/schema/media/metadata/hashtag'
 import { MediaPath } from 'utils/constants/enum'
 import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
+import Badge from 'components/parts/Badge'
 import IconChevron from 'components/parts/Icon/Chevron'
 import HashtagsEdit from './Edit'
 import style from './Hashtags.module.scss'
@@ -85,9 +86,7 @@ export default function Hashtags(props: Props): React.JSX.Element {
       {(isOpen || hashtags.length === 0) && (
         <div className={style.list}>
           {hashtags.map((hashtag) => (
-            <span key={hashtag.name} className={style.hashtag} onClick={() => handleRouter(hashtag.name)}>
-              #{hashtag.name}
-            </span>
+            <Badge key={hashtag.name} label={`#${hashtag.name}`} color="gray" onClick={() => handleRouter(hashtag.name)} />
           ))}
           {canEdit && (
             <span className={style.edit_button} onClick={handleStart}>
