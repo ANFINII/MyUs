@@ -1,5 +1,6 @@
 from typing import Annotated
 from pydantic import BaseModel, Field
+from myus.utils.enum.ai import AiProvider
 from myus.utils.enum.media import MediaType
 from myus.utils.enum.user import BarColor, PlayerColor
 from ..payment.schema import MoneyOut
@@ -11,10 +12,12 @@ class UserOut(BaseModel):
     nickname: str
     bar_color: BarColor
     player_color: PlayerColor
+    ai_provider: AiProvider | None
     is_active: bool
     is_staff: bool
     is_video_ad_off: bool
     is_ai_connected: bool
+    ai_providers: list[AiProvider]
 
 
 class AuthorOut(BaseModel):
