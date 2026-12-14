@@ -6,7 +6,6 @@
   .textarea {
     @include input.control;
     min-height: 36px;
-    padding: 6px 12px;
     line-height: 1.5;
     overflow-y: hidden;
     resize: none;

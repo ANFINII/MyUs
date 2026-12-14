@@ -4,13 +4,13 @@
   @include input.box;
 
   .member {
+    @include input.control;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
     padding: 4px 4px 4px 12px;
     cursor: pointer;
-    @include input.control;
 
     &.active {
       border-color: rgb(40, 130, 250);

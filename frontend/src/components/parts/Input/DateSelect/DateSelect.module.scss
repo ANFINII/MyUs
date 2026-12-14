@@ -22,6 +22,7 @@
     width: 100%;
 
     .input {
+      @include input.control;
       height: 36px;
       padding: 8px 36px 8px 12px;
       text-align: left;
@@ -29,7 +30,6 @@
       white-space: nowrap;
       overflow: hidden;
       cursor: pointer;
-      @include input.control;
 
       &.placeholder {
         color: rgb(150, 150, 150);
