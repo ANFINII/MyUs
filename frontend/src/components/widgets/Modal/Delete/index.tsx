@@ -47,7 +47,7 @@ export default function DeleteModal(props: Props): React.JSX.Element {
     >
       <div className={item && 'mb_8'}>{content}</div>
       {item && (
-        <HStack gap="4" className={style.item}>
+        <HStack gap="6" className={style.item}>
           <Avatar src={item.author.avatar} title={item.author.nickname} size="40" color="grey" />
           <div className={style.content}>
             <div className={style.info}>
