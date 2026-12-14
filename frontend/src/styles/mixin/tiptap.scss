@@ -1,3 +1,5 @@
+@use 'components/parts/Badge/mixin' as badge;
+
 @mixin tiptap {
   p {
     padding: 0;
@@ -114,15 +116,8 @@
     }
 
     span[data-ai-provider] {
-      flex-shrink: 0;
-      height: 16px;
-      padding: 0 6px;
-      font-size: 10px;
-      font-weight: 600;
-      line-height: 14px;
-      color: rgb(120, 85, 230);
-      border: 1px solid rgb(210, 195, 250);
-      border-radius: calc(infinity * 1px);
+      @include badge.badge;
+      @include badge.purple;
       background: rgb(255, 255, 255);
     }
   }

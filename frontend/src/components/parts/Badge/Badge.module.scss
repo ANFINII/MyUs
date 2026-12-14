@@ -1,13 +1,7 @@
+@use './mixin';
+
 .badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  flex: none;
-  height: 20px;
-  padding: 0 12px;
-  font-size: 12px;
-  text-decoration: none;
-  border-radius: 10px;
+  @include mixin.badge;
 
   &.gray {
     color: rgb(100, 100, 100);
@@ -45,8 +39,7 @@
   }
 
   &.purple {
-    color: rgb(120, 85, 230);
-    background: rgb(245, 240, 255);
+    @include mixin.purple;
   }
 
   &.bold {
