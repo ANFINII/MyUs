@@ -92,7 +92,7 @@ export default function SearchTagBar(): React.JSX.Element {
   return (
     <nav className={styles.searchtag}>
       <HStack justify="between">
-        <HStack gap="3">
+        <HStack gap="4">
           <HStack gap="0.5">
             <ButtonSquare color="emerald" name={isSearchtag ? t('searchTag.done') : t('searchTag.tag')} loading={isILoading} onClick={handleSearchtag} />
             <Input
