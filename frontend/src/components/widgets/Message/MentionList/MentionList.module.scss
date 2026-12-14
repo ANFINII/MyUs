@@ -3,7 +3,7 @@
   bottom: calc(100% + 6px);
   left: 0;
   width: min(320px, 100%);
-  padding: 6px;
+  padding: 8px;
   border: 1px solid rgb(230, 235, 245);
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(20, 30, 60, 0.10);
@@ -11,7 +11,7 @@
   z-index: 20;
 
   .head {
-    padding: 4px 8px 6px;
+    padding: 4px 8px;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.05em;
@@ -70,7 +70,7 @@
   }
 
   .foot {
-    padding: 6px 8px 2px;
+    padding: 4px 8px;
     margin-top: 4px;
     font-size: 11px;
     color: rgb(110, 115, 125);
