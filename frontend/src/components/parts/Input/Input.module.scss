@@ -6,7 +6,6 @@
   .input {
     height: 36px;
     padding: 8px 12px;
-    line-height: 1.2;
     @include input.control;
   }
 }

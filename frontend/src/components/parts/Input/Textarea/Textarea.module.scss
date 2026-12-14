@@ -8,7 +8,7 @@
     padding: 6px 12px;
     overflow-y: hidden;
     resize: none;
-    @include input.control;
+    @include input.control(1.5);
 
     &.s {
       max-height: 180px;
