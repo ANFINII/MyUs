@@ -4,6 +4,7 @@ import { ImageItem } from 'types/internal/media/common'
 import cx from 'utils/functions/cx'
 import { previewUrl } from 'utils/functions/file'
 import { useDragSort } from 'components/hooks/useDragSort'
+import Badge from 'components/parts/Badge'
 import Button from 'components/parts/Button'
 import ButtonClose from 'components/parts/Button/Close'
 import ExImage from 'components/parts/ExImage'
@@ -65,7 +66,7 @@ export default function ImageListEditor(props: Props): React.JSX.Element {
         {items.map((item, index) => (
           <li key={item.key} className={cx(style.item, dragIndex === index && style.dragging, dragOverIndex === index && style.drag_over)} {...dragItem(index)}>
             <ExImage src={item.src} className={style.image} />
-            <span className={style.number}>{index + 1}</span>
+            <Badge label={String(index + 1)} color="dark" className={style.number} />
             <div className={style.actions}>
               <button type="button" className={style.action} title={t('manage.form.pagePrev')} disabled={index === 0} onClick={handleMove(index, -1)}>
                 <IconChevron size="14" type="left" />

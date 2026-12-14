@@ -3,6 +3,7 @@ import { PlaylistOut } from 'api/schema/media/collection/playlist'
 import { ALL_PLAYLIST } from 'utils/constants/playlist'
 import cx from 'utils/functions/cx'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
+import Badge from 'components/parts/Badge'
 import ExImage from 'components/parts/ExImage'
 import IconPlaylist from 'components/parts/Icon/Playlist'
 import Empty from 'components/widgets/Status/Empty'
@@ -30,7 +31,7 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
       <div className={style.header}>
         <span className={style.heading}>{t('player.playlistNow')}</span>
         <span className={style.summary}>
-          {playlistUlid ? <span>{isAll ? t('player.playlistAllPlay') : playlist?.title}</span> : <span className={style.outside}>{t('player.playlistOutside')}</span>}
+          {playlistUlid ? <span>{isAll ? t('player.playlistAllPlay') : playlist?.title}</span> : <Badge label={t('player.playlistOutside')} color="dark" />}
           <span>{t('playlist.count', { count: queue.length })}</span>
         </span>
       </div>

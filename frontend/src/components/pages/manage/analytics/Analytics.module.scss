@@ -283,27 +283,6 @@
       color: rgb(40, 40, 40);
     }
 
-    .chip {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-      padding: 1px 6px;
-      font-size: 11px;
-      font-weight: bold;
-      color: rgb(40, 40, 40);
-      border-radius: 8px;
-      background: rgb(240, 240, 240);
-
-      &.chip_up {
-        color: rgb(40, 130, 75);
-      }
-
-      &.chip_down {
-        color: rgb(200, 60, 60);
-      }
-    }
-
     .card_note {
       min-width: 0;
       font-size: 12px;

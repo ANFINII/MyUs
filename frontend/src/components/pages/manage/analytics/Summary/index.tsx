@@ -4,6 +4,7 @@ import { AnalyticsCard } from 'types/internal/analytics'
 import { analyticsCardGroupMap, analyticsCardTabMap } from 'utils/constants/map'
 import cx from 'utils/functions/cx'
 import { useAnalytics } from 'components/hooks/useAnalytics'
+import Badge from 'components/parts/Badge'
 import ButtonExpand from 'components/parts/Button/Expand'
 import Chart from 'components/parts/Chart'
 import IconCaret from 'components/parts/Icon/Caret'
@@ -57,10 +58,7 @@ export default function AnalyticsSummary(props: Props): React.JSX.Element {
             <span className={style.card_main}>
               <span className={style.card_total}>{c.total}</span>
               {c.isUp !== undefined && (
-                <span className={cx(style.chip, c.isUp ? style.chip_up : style.chip_down)} title={t('manage.analytics.rate', { rate: c.note })}>
-                  <IconCaret size="10" type={c.isUp ? 'up' : 'down'} />
-                  {c.note}
-                </span>
+                <Badge label={c.note} color={c.isUp ? 'green' : 'red'} title={t('manage.analytics.rate', { rate: c.note })} icon={<IconCaret size="10" type={c.isUp ? 'up' : 'down'} />} />
               )}
               {c.isUp === undefined && c.note && <span className={style.card_note}>{c.note}</span>}
             </span>
