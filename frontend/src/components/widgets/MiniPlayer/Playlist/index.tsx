@@ -71,9 +71,7 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
       </div>
       <div className={style.footer}>
         <span>{t('player.playlistHint')}</span>
-        {playlistUlid && !isAll && (
-          <TextLink href={`/userpage/playlist/${playlistUlid}`}>{t('player.playlistAll')}</TextLink>
-        )}
+        {playlistUlid && !isAll && <TextLink href={`/userpage/playlist/${playlistUlid}`}>{t('player.playlistAll')}</TextLink>}
       </div>
     </div>
   )
