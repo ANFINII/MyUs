@@ -25,13 +25,14 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
   const playlist = playlists.find((p) => p.ulid === playlistUlid)
   const isAll = playlistUlid === ALL_PLAYLIST
   const total = playlists.reduce((sum, p) => sum + p.count, 0)
+  const nowLabel = !playlistUlid ? t('player.playlistOutside') : isAll ? t('player.playlistAllPlay') : (playlist?.title ?? '')
 
   return (
     <div className={style.panel}>
       <div className={style.header}>
         <span className={style.heading}>{t('player.playlistNow')}</span>
         <span className={style.summary}>
-          {playlistUlid ? <span>{isAll ? t('player.playlistAllPlay') : playlist?.title}</span> : <Badge label={t('player.playlistOutside')} color="dark" />}
+          <Badge label={nowLabel} color="dark" />
           <span>{t('playlist.count', { count: queue.length })}</span>
         </span>
       </div>
