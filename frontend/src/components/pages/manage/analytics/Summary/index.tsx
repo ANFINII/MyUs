@@ -58,9 +58,7 @@ export default function AnalyticsSummary(props: Props): React.JSX.Element {
             <span className={style.card_main}>
               <span className={style.card_total}>{c.total}</span>
               {c.isUp !== undefined && (
-                <span className={style.chip} title={t('manage.analytics.rate', { rate: c.note })}>
-                  <Badge label={c.note} color={c.isUp ? 'green' : 'red'} icon={<IconCaret size="10" type={c.isUp ? 'up' : 'down'} />} />
-                </span>
+                <Badge label={c.note} color={c.isUp ? 'green' : 'red'} title={t('manage.analytics.rate', { rate: c.note })} icon={<IconCaret size="10" type={c.isUp ? 'up' : 'down'} />} />
               )}
               {c.isUp === undefined && c.note && <span className={style.card_note}>{c.note}</span>}
             </span>
