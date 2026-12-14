@@ -91,6 +91,7 @@ export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
           {editAudios.map((audio, index) => (
             <li key={audio.ulid} className={cx(style.item, dragIndex === index && style.dragging, dragOverIndex === index && style.drag_over)} {...dragItem(index)}>
               <IconGrip size="14" className={style.grip} />
+              <span className={style.index}>{index + 1}</span>
               <ExImage src={audio.thumbnail || audio.channel.avatar} className={style.item_thumbnail} />
               <div className={style.item_text}>
                 <div className={style.item_title}>{audio.title}</div>

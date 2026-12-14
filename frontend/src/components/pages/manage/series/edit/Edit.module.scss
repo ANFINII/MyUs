@@ -1,11 +1,35 @@
-.posts {
+.header {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  gap: 16px;
 
-  .label {
-    font-size: 14px;
-    color: rgb(50, 50, 50);
+  .thumbnail_box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 160px;
+    height: 160px;
+    border-radius: 6px;
+    background: rgb(20, 20, 20);
+    overflow: hidden;
+  }
+
+  .thumbnail {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+  }
+
+  .icon {
+    color: rgb(120, 120, 120);
+  }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    max-width: 400px;
   }
 }
 
@@ -21,24 +45,20 @@
 }
 
 .list {
+  display: flex;
+  flex-direction: column;
   padding: 0;
-  margin: 0;
+  margin: 24px 0 40px;
   list-style: none;
-  border: 1px solid rgb(220, 220, 220);
-  border-radius: 6px;
 }
 
 .item {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 8px 12px;
+  padding: 8px;
   border-bottom: 1px solid rgb(240, 240, 240);
   cursor: grab;
-
-  &:last-child {
-    border-bottom: none;
-  }
 
   &:hover {
     background: rgb(235, 245, 255);
@@ -63,16 +83,39 @@
     color: rgb(120, 120, 120);
   }
 
-  .title {
+  .item_thumbnail {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  .item_text {
     flex: 1;
     min-width: 0;
-    font-size: 14px;
+  }
+
+  .item_title,
+  .item_date {
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
   }
+
+  .item_title {
+    font-size: 14px;
+  }
+
+  .item_date {
+    font-size: 12px;
+    color: rgb(120, 120, 120);
+  }
 }
 
-.empty.empty {
-  margin-top: 0;
+@media screen and (max-width: 760px) {
+  .header {
+    flex-direction: column;
+    align-items: center;
+  }
 }
