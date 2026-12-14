@@ -56,7 +56,6 @@ export default function AnalyticsAi(props: Props): React.JSX.Element {
     <AnalyticsSection
       title={t('manage.analytics.ai')}
       icon={<IconAi size="1.25em" className={style.ai_icon} />}
-      badge={aiAnalytics && <span className={style.ai_provider}>{aiAnalytics.provider}</span>}
       head={
         user.isAiConnected && (
           <>
