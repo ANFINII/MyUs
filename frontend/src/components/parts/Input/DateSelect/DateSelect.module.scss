@@ -1,35 +1,20 @@
 @use '../mixin' as input;
 
 .box {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-
-  .label {
-    display: block;
-    font-size: 14px;
-    color: rgb(50, 50, 50);
-
-    .required {
-      margin-left: 4px;
-      font-family: sans-serif;
-      color: rgb(220, 0, 0);
-    }
-  }
+  @include input.box;
 
   .field {
     position: relative;
     width: 100%;
 
     .input {
-      height: 36px;
+      @include input.control;
       padding: 8px 36px 8px 12px;
       text-align: left;
       text-overflow: ellipsis;
       white-space: nowrap;
       overflow: hidden;
       cursor: pointer;
-      @include input.control;
 
       &.placeholder {
         color: rgb(150, 150, 150);
@@ -161,12 +146,5 @@
       gap: 4px;
       flex-shrink: 0;
     }
-  }
-
-  .error_text {
-    padding-top: 4px;
-    font-size: 12px;
-    text-indent: 4px;
-    color: rgb(255, 0, 0);
   }
 }

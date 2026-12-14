@@ -4,8 +4,6 @@
   @include input.box;
 
   .input {
-    height: 36px;
-    padding: 8px 12px;
     @include input.control;
   }
 }
