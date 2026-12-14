@@ -1,7 +1,10 @@
 .tabs {
   display: flex;
   justify-content: center;
-  gap: 4px;
+
+  &:not(.icon) {
+    gap: 4px;
+  }
 
   a {
     display: flex;
@@ -56,8 +59,6 @@
   }
 
   &.icon {
-    gap: 0;
-
     a {
       height: auto;
       padding: 10px 30px 8px;
