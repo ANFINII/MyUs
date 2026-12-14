@@ -50,7 +50,7 @@ export default function AiAsk(props: Props): React.JSX.Element {
         <ButtonClose title={t('action.close')} onClick={onClose} />
       </div>
       <div className={style.editor}>
-        <textarea value={question} maxLength={QUESTION_LIMIT} rows={2} disabled={isAsking} className={style.input} onChange={handleQuestion} onKeyDown={handleKeyDown} />
+        <textarea value={question} maxLength={QUESTION_LIMIT} rows={1} disabled={isAsking} className={style.input} onChange={handleQuestion} onKeyDown={handleKeyDown} />
         <div className={style.actions}>
           <MicButton disabled={isAsking} onResult={handleSpeechResult} />
           <SendButton title={isAsking ? t('message.ai.asking') : t('message.ai.submit')} color="purple" disabled={isDisabled} onClick={handleAsk} />
