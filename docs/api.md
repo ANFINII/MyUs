@@ -112,6 +112,14 @@ BE の router と FE の `api/internal` の関数の対応。
 |---|---|---|---|
 | `get` | GET | `/api/media/home` | `getHome`（media/list.ts） |
 
+## MediaLinkAPI
+
+`adapter/inbound/media/router.py`
+
+| メソッド | HTTP | URL | FE の関数 |
+|---|---|---|---|
+| `get_link` | GET | `/api/media/link` | `getMediaLink`（media/common.ts） |
+
 ## MediaViewAPI
 
 `adapter/inbound/media/router.py`
@@ -162,6 +170,10 @@ BE の router と FE の `api/internal` の関数の対応。
 | メソッド | HTTP | URL | FE の関数 |
 |---|---|---|---|
 | `create` | POST | `/api/media/blog` | `postBlog`（media/create.ts） |
+| `create_ai_proofread` | POST | `/api/media/blog/ai/proofread` | `postBlogAiProofread`（media/ai.ts） |
+| `create_ai_format` | POST | `/api/media/blog/ai/format` | `postBlogAiFormat`（media/ai.ts） |
+| `create_ai_design` | POST | `/api/media/blog/ai/design` | `postBlogAiDesign`（media/ai.ts） |
+| `create_ai_fix` | POST | `/api/media/blog/ai/fix` | `postBlogAiFix`（media/ai.ts） |
 | `list_me` | GET | `/api/media/blog/me` | `getBlogsMe`（media/list.ts） |
 | `get_me` | GET | `/api/media/blog/me/{ulid}` | `getBlogMe`（media/detail.ts） |
 | `list` | GET | `/api/media/blog` | `getBlogs`（media/list.ts） |
@@ -332,6 +344,7 @@ BE の router と FE の `api/internal` の関数の対応。
 | `create` | POST | `/api/quip` | `postQuip`（quip.ts） |
 | `list_timeline` | GET | `/api/quip/timeline` | `getQuipTimeline`（quip.ts） |
 | `list_trend` | GET | `/api/quip/trend` | `getQuipTrend`（quip.ts） |
+| `list_hashtag_trend` | GET | `/api/quip/hashtag/trend` | `getQuipHashtagTrend`（quip.ts） |
 | `list` | GET | `/api/quip` | `getQuips`（quip.ts） |
 | `get` | GET | `/api/quip/{quip_ulid}` | `getQuip`（quip.ts） |
 | `update` | PUT | `/api/quip/{quip_ulid}` | `putQuip`（quip.ts） |
@@ -391,6 +404,9 @@ BE の router と FE の `api/internal` の関数の対応。
 |---|---|---|---|
 | `get` | GET | `/api/analytics` | `getAnalytics`（analytics.ts） |
 | `get_compare` | GET | `/api/analytics/compare` | `getAnalyticsCompare`（analytics.ts） |
+| `list_ai_history` | GET | `/api/analytics/ai/history` | `getAnalyticsAiHistory`（analytics.ts） |
+| `create_ai_history` | POST | `/api/analytics/ai/history` | `postAnalyticsAiHistory`（analytics.ts） |
+| `delete_ai_history` | DELETE | `/api/analytics/ai/history/{ulid}` | `deleteAnalyticsAiHistory`（analytics.ts） |
 | `get_media` | GET | `/api/analytics/{media_type}/{ulid}` | `getAnalyticsMedia`（analytics.ts） |
 | `create_watch` | POST | `/api/analytics/watch` | `postAnalyticsWatch`（analytics.ts） |
 | `create_impression` | POST | `/api/analytics/impression` | `postAnalyticsImpression`（analytics.ts） |
