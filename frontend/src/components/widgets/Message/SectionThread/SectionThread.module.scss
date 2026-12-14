@@ -18,7 +18,7 @@
     align-items: center;
     flex-shrink: 0;
     height: 40px;
-    padding: 4px 0 4px 8px;
+    padding: 4px 4px 4px 8px;
     color: rgb(100, 100, 100);
     border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 
@@ -36,10 +36,6 @@
 
     .thread_back {
       display: none;
-    }
-
-    .thread_close {
-      margin-right: 4px;
     }
   }
 
@@ -59,7 +55,7 @@
       position: sticky;
       bottom: 0;
       width: 100%;
-      padding: 0 12px 6px 12px;
+      padding: 0 12px 8px 12px;
       margin: 0;
       margin-top: auto;
       z-index: 50;
