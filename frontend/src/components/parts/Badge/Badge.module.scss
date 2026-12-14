@@ -39,7 +39,8 @@
   }
 
   &.purple {
-    @include mixin.purple;
+    color: rgb(120, 85, 230);
+    background: rgb(245, 240, 255);
   }
 
   &.bold {
