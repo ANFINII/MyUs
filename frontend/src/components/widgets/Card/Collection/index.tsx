@@ -25,8 +25,7 @@ export default function CollectionCard(props: Props): React.JSX.Element {
     <Card className={style.card}>
       <Link href={href} className={style.link}>
         <div className={style.thumbnail_box}>
-          {!thumbnail && icon ? <span className={style.icon}>{icon}</span> : <ExImage src={thumbnail} width="312" height="176" className={style.thumbnail} />}
-          <span className={style.count}>{count}</span>
+          {!thumbnail && icon ? <span className={style.icon}>{icon}</span> : <ExImage src={thumbnail} width="176" height="176" className={style.thumbnail} />}
         </div>
         <div className={style.content}>
           <CardTitle title={title} />
