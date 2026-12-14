@@ -6,7 +6,6 @@ import { AudioOut } from 'api/schema/media'
 import { PlaylistOut } from 'api/schema/media/collection/playlist'
 import { FetchError } from 'utils/constants/enum'
 import { ALL_PLAYLIST } from 'utils/constants/playlist'
-import cx from 'utils/functions/cx'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
@@ -16,6 +15,7 @@ import IconChevron from 'components/parts/Icon/Chevron'
 import IconPlaylist from 'components/parts/Icon/Playlist'
 import IconShuffle from 'components/parts/Icon/Shuffle'
 import AudioPlayer from 'components/widgets/AudioPlayer'
+import MiniPlayerButton from './Button'
 import MiniPlayerPlaylist from './Playlist'
 import MiniPlayerTitle from './Title'
 import style from './MiniPlayer.module.scss'
@@ -70,21 +70,21 @@ export default function MiniPlayer(): React.JSX.Element {
         <span className={style.channel}>{current.channel.name}</span>
       </div>
       <div className={style.playlist}>
-        <button type="button" title={t('player.playlist')} className={cx(style.button, isPlaylist && style.open, playlistUlid && style.in)} onClick={handlePlaylist}>
+        <MiniPlayerButton title={t('player.playlist')} isOpen={isPlaylist} isActive={!!playlistUlid} onClick={handlePlaylist}>
           <IconPlaylist size="16" />
-        </button>
+        </MiniPlayerButton>
         {isPlaylist && <MiniPlayerPlaylist playlists={playlists} onPlaylist={handlePlaylistPlay} onAllPlay={handleAllPlay} />}
       </div>
-      <button type="button" title={t('player.shuffle')} className={cx(style.button, style.shuffle, isShuffle && style.active)} onClick={toggleShuffle}>
+      <MiniPlayerButton title={t('player.shuffle')} isActive={isShuffle} className={style.shuffle} onClick={toggleShuffle}>
         <IconShuffle size="16" />
-      </button>
-      <button type="button" className={cx(style.button, style.prev)} onClick={prev}>
+      </MiniPlayerButton>
+      <MiniPlayerButton className={style.prev} onClick={prev}>
         <IconChevron size="16" type="left" />
-      </button>
+      </MiniPlayerButton>
       <AudioPlayer key={current.ulid} src={current.audio} ulid={current.ulid} gain={current.gain} autoPlay isVolumeInline audioRef={audioRef} repeat={repeat} onEnded={next} onRepeat={toggleRepeat} className={style.player} />
-      <button type="button" className={cx(style.button, style.next)} onClick={next}>
+      <MiniPlayerButton className={style.next} onClick={next}>
         <IconChevron size="16" type="right" />
-      </button>
+      </MiniPlayerButton>
       <ButtonClose size="l" background="dark_gray" className={style.close} onClick={handleClose} />
     </div>
   )

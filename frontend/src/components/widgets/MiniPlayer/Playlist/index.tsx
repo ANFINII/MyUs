@@ -1,13 +1,13 @@
 import { useTranslation } from 'react-i18next'
 import { PlaylistOut } from 'api/schema/media/collection/playlist'
 import { ALL_PLAYLIST } from 'utils/constants/playlist'
-import cx from 'utils/functions/cx'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
 import Badge from 'components/parts/Badge'
 import ExImage from 'components/parts/ExImage'
 import IconPlaylist from 'components/parts/Icon/Playlist'
 import Empty from 'components/widgets/Status/Empty'
 import TextLink from 'components/widgets/TextLink'
+import PlaylistItem from './Item'
 import style from './Playlist.module.scss'
 
 interface Props {
@@ -40,23 +40,25 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
         <div className={style.playlists}>
           {playlists.length > 0 ? (
             <>
-              <button type="button" className={cx(style.item, style.all, isAll && style.current)} disabled={total === 0} onClick={onAllPlay}>
-                <div className={style.thumbnail}>
-                  <IconPlaylist size="20" />
-                </div>
-                <div className={style.text}>
-                  <span className={style.name}>{t('player.playlistAllPlay')}</span>
-                  <span className={style.sub}>{t('player.playlistAllSub', { playlists: playlists.length, count: total })}</span>
-                </div>
-              </button>
+              <PlaylistItem
+                type="playlist"
+                name={t('player.playlistAllPlay')}
+                sub={t('player.playlistAllSub', { playlists: playlists.length, count: total })}
+                isCurrent={isAll}
+                disabled={total === 0}
+                thumbnail={<IconPlaylist size="20" />}
+                onClick={onAllPlay}
+              />
               {playlists.map((p) => (
-                <button key={p.ulid} type="button" className={cx(style.item, p.ulid === playlistUlid && style.current)} onClick={() => onPlaylist(p.ulid)}>
-                <div className={style.thumbnail}>{p.thumbnail ? <ExImage src={p.thumbnail} width="40" height="40" /> : <IconPlaylist size="20" />}</div>
-                <div className={style.text}>
-                  <span className={style.name}>{p.title}</span>
-                  <span className={style.sub}>{t('playlist.count', { count: p.count })}</span>
-                </div>
-                </button>
+                <PlaylistItem
+                  key={p.ulid}
+                  type="playlist"
+                  name={p.title}
+                  sub={t('playlist.count', { count: p.count })}
+                  isCurrent={p.ulid === playlistUlid}
+                  thumbnail={p.thumbnail ? <ExImage src={p.thumbnail} width="40" height="40" /> : <IconPlaylist size="20" />}
+                  onClick={() => onPlaylist(p.ulid)}
+                />
               ))}
             </>
           ) : (
@@ -65,29 +67,13 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
         </div>
         <div className={style.audios}>
           {queue.map((audio, i) => (
-            <button key={audio.ulid} type="button" className={cx(style.item, i === index && style.current)} onClick={() => select(i)}>
-              {i === index ? (
-                <span className={style.equalizer}>
-                  <i />
-                  <i />
-                  <i />
-                </span>
-              ) : (
-                <span className={style.number}>{i + 1}</span>
-              )}
-              <div className={style.text}>
-                <span className={style.name}>{audio.title}</span>
-                <span className={style.sub}>{audio.channel.name}</span>
-              </div>
-            </button>
+            <PlaylistItem key={audio.ulid} type="audio" name={audio.title} sub={audio.channel.name} isCurrent={i === index} number={i + 1} onClick={() => select(i)} />
           ))}
         </div>
       </div>
       <div className={style.footer}>
         <span>{t('player.playlistHint')}</span>
-        {playlistUlid && !isAll && (
-          <TextLink href={`/userpage/playlist/${playlistUlid}`}>{t('player.playlistAll')}</TextLink>
-        )}
+        {playlistUlid && !isAll && <TextLink href={`/userpage/playlist/${playlistUlid}`}>{t('player.playlistAll')}</TextLink>}
       </div>
     </div>
   )
