@@ -53,10 +53,12 @@ class UserAPI:
             nickname=obj.nickname,
             bar_color=custom.bar_color,
             player_color=custom.player_color,
+            ai_provider=custom.ai_provider,
             is_active=obj.is_active,
             is_staff=obj.is_staff,
             is_video_ad_off=plan is not None and plan.is_video_ad_off,
             is_ai_connected=plan is not None and plan.is_ai and len(custom.ais) > 0,
+            ai_providers=[ai.provider for ai in custom.ais],
         )
 
         return 200, data
