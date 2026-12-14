@@ -7,6 +7,7 @@ import { putSeries } from 'api/internal/media/collection/series'
 import { SeriesDetailOut, SeriesItemOut } from 'api/schema/media/collection/series'
 import { Fetch, FetchError } from 'utils/constants/enum'
 import cx from 'utils/functions/cx'
+import { useDatetime } from 'components/hooks/useDatetime'
 import { useDragSort } from 'components/hooks/useDragSort'
 import { useLoading } from 'components/hooks/useLoading'
 import { useRouter } from 'components/hooks/useRouter'
@@ -15,11 +16,12 @@ import Main from 'components/layout/Main'
 import Badge from 'components/parts/Badge'
 import Button from 'components/parts/Button'
 import ButtonTrash from 'components/parts/Button/Trash'
+import ExImage from 'components/parts/ExImage'
 import IconGrip from 'components/parts/Icon/Grip'
+import IconLayers from 'components/parts/Icon/Layers'
 import Input from 'components/parts/Input'
 import Select from 'components/parts/Input/Select'
 import HStack from 'components/parts/Stack/Horizontal'
-import VStack from 'components/parts/Stack/Vertical'
 import Empty from 'components/widgets/Status/Empty'
 import style from './Edit.module.scss'
 
@@ -34,6 +36,7 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
   const queryClient = useQueryClient()
   const { t } = useTranslation()
   const { handleToast } = useToast()
+  const { formatNumericDate } = useDatetime()
   const { loading, handleLoading } = useLoading()
   const [title, setTitle] = useState<string>(data.title)
   const [search, setSearch] = useState<string>('')
@@ -45,6 +48,7 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
   const mediaTypeOptions = [{ label: data.mediaType, value: data.mediaType }]
   const filtered = candidates.filter((c) => c.title.toLowerCase().includes(search.trim().toLowerCase()))
   const selected = filtered.find((c) => c.ulid === selectedUlid) ?? filtered[0]
+  const thumbnailImage = items[0]?.thumbnail ?? ''
   const candidateOptions = filtered.map((c) => ({ label: c.title, value: c.ulid }))
 
   const handleBack = () => router.push({ pathname: '/manage/series', query: { channel: data.channel.ulid } })
@@ -84,40 +88,38 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
 
   return (
     <Main title="Series" type="table" size="l" isFooter={false} button={button}>
-      <form>
-        <VStack gap="8">
-          <Select label={t('manage.series.mediaType')} value={data.mediaType} options={mediaTypeOptions} disabled />
+      <section className={style.header}>
+        <div className={style.thumbnail_box}>{thumbnailImage ? <ExImage src={thumbnailImage} className={style.thumbnail} /> : <IconLayers size="48" className={style.icon} />}</div>
+        <form className={style.form}>
           <Input label={t('manage.form.title')} value={title} maxLength={100} required onChange={handleTitle} />
+          <Select label={t('manage.series.mediaType')} value={data.mediaType} options={mediaTypeOptions} disabled />
           <div className={style.add}>
             <Input label={t('manage.series.candidate')} value={search} placeholder={t('manage.series.search')} className={style.add_select} onChange={handleSearch} />
             <Select value={selected?.ulid ?? ''} options={candidateOptions} className={style.add_select} onChange={handleSelect} />
             <Button color="blue" size="s" name={t('action.add')} disabled={!selected} onClick={handleAdd} />
           </div>
-          <div className={style.posts}>
-            <span className={style.label}>{t('media.posts')}</span>
-            {items.length > 0 ? (
-              <ol className={style.list}>
-                {items.map((item, index) => (
-                  <li
-                    key={item.ulid}
-                    className={cx(style.item, dragIndex === index && style.dragging, dragOverIndex === index && style.drag_over)}
-                    {...dragItem(index)}
-                  >
-                    <IconGrip size="14" className={style.grip} />
-                    <span className={style.index}>{index + 1}</span>
-                    <span className={style.title}>{item.title}</span>
-                    {!item.isPublished && <Badge label={t('manage.series.private')} color="gray" />}
-                    <ButtonTrash title={t('action.delete')} size="l" background="blue" onClick={() => handleRemove(index)} />
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <Empty content={t('manage.series.empty')} className={style.empty} />
-            )}
-          </div>
-        </VStack>
-      </form>
+        </form>
+      </section>
 
+      {items.length > 0 ? (
+        <ul className={style.list}>
+          {items.map((item, index) => (
+            <li key={item.ulid} className={cx(style.item, dragIndex === index && style.dragging, dragOverIndex === index && style.drag_over)} {...dragItem(index)}>
+              <IconGrip size="14" className={style.grip} />
+              <span className={style.index}>{index + 1}</span>
+              <ExImage src={item.thumbnail} className={style.item_thumbnail} />
+              <div className={style.item_text}>
+                <div className={style.item_title}>{item.title}</div>
+                <div className={style.item_date}>{formatNumericDate(item.publishedAt)}</div>
+              </div>
+              {!item.isPublished && <Badge label={t('manage.series.private')} color="gray" />}
+              <ButtonTrash title={t('action.delete')} size="l" background="blue" onClick={() => handleRemove(index)} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <Empty content={t('manage.series.empty')} />
+      )}
     </Main>
   )
 }

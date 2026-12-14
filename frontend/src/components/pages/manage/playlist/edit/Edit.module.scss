@@ -29,7 +29,6 @@
     flex-direction: column;
     gap: 8px;
     flex: 1;
-    max-width: 400px;
   }
 }
 
@@ -63,6 +62,13 @@
 
   .grip {
     color: rgb(150, 150, 150);
+  }
+
+  .index {
+    width: 24px;
+    font-size: 13px;
+    text-align: center;
+    color: rgb(120, 120, 120);
   }
 
   .item_thumbnail {
