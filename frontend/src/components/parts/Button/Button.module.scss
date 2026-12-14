@@ -1,5 +1,6 @@
 .button {
   height: fit-content;
+  line-height: 1.2;
   border-radius: 6px;
   cursor: pointer;
 
@@ -24,7 +25,6 @@
     height: 36px;
     padding: 8px 12px;
     font-size: 14px;
-    line-height: 1.2;
   }
 
   &.l {
