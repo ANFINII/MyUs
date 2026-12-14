@@ -7,17 +7,17 @@
     @include input.control;
     height: auto;
     min-height: 36px;
-    line-height: 1.5;
+    line-height: 1.4;
     overflow-y: hidden;
     resize: none;
 
     &.s {
-      max-height: 180px;
+      max-height: 200px;
       overflow-y: auto;
     }
 
     &.m {
-      max-height: 390px;
+      max-height: 400px;
       overflow-y: auto;
     }
 
