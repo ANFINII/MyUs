@@ -3,7 +3,7 @@ import style from './Label.module.scss'
 
 interface Props {
   label: string
-  color: 'gray' | 'orange' | 'green' | 'dark'
+  color: 'gray' | 'orange' | 'yellow' | 'green' | 'dark'
   className?: string
 }
 

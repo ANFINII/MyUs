@@ -20,6 +20,13 @@
     background: rgb(250, 150, 30);
   }
 
+  &.yellow {
+    font-weight: bold;
+    color: rgb(70, 50, 0);
+    border-color: rgb(250, 200, 0);
+    background: rgb(250, 200, 0);
+  }
+
   &.green {
     font-weight: bold;
     color: rgb(255, 255, 255);

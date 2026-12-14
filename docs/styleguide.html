@@ -1587,6 +1587,12 @@
         border-color: rgb(250, 150, 30);
         background: rgb(250, 150, 30);
       }
+      .sg-label .label.yellow {
+        font-weight: bold;
+        color: rgb(70, 50, 0);
+        border-color: rgb(250, 200, 0);
+        background: rgb(250, 200, 0);
+      }
       .sg-label .label.green {
         font-weight: bold;
         color: rgb(255, 255, 255);
@@ -4225,12 +4231,13 @@
         <h2>ラベル</h2>
         <p class="note">
           四角い小さな印（<code>parts/Label</code>）。広告のラベルと、画像の上の「PR」に使う。<code>color</code> は
-          <code>gray</code>（薄い灰の枠）・<code>orange</code>・<code>green</code>（濃い塗り）・<code>dark</code>（黒の半透明、画像の上用）で、必須。丸い <code>Badge</code> とは、別の部品。
+          <code>gray</code>（薄い灰の枠）・<code>orange</code>・<code>yellow</code>・<code>green</code>（濃い塗り）・<code>dark</code>（黒の半透明、画像の上用）で、必須。丸い <code>Badge</code> とは、別の部品。
         </p>
         <div class="row">
           <div class="sg-label">
             <span class="label gray">gray</span>
             <span class="label orange">PR</span>
+            <span class="label yellow">yellow</span>
             <span class="label green">CH</span>
             <span class="label dark" style="background: rgba(60, 60, 60, 0.6)">dark</span>
           </div>
