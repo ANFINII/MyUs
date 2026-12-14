@@ -56,20 +56,8 @@ export default function AnalyticsAi(props: Props): React.JSX.Element {
     <AnalyticsSection
       title={t('manage.analytics.ai')}
       icon={<IconAi size="1.25em" className={style.ai_icon} />}
-      head={
-        user.isAiConnected && (
-          <>
-            <AiProviderSelect value={aiProvider} providers={aiProviders} color="purple" className={style.ai_select} onChange={handleAiProvider} />
-            <Button
-              name={t(aiAnalytics ? 'manage.analytics.aiRetry' : 'manage.analytics.aiAsk')}
-              color={aiAnalytics ? 'white' : 'purple'}
-              size="s"
-              loading={isAsking}
-              onClick={handleAsk}
-            />
-          </>
-        )
-      }
+      control={user.isAiConnected && <AiProviderSelect value={aiProvider} providers={aiProviders} color="purple" className={style.ai_select} onChange={handleAiProvider} />}
+      head={user.isAiConnected && <Button name={t(aiAnalytics ? 'manage.analytics.aiRetry' : 'manage.analytics.aiAsk')} color={aiAnalytics ? 'white' : 'purple'} size="s" loading={isAsking} onClick={handleAsk} />}
     >
       {!user.isAiConnected && (
         <div className={style.ai_hint}>
