@@ -13,7 +13,7 @@ export default function Badge(props: Props): React.JSX.Element {
   const { label, color, icon, className, onClick } = props
 
   return (
-    <span className={cx(style.badge, style[color], onClick && style.clickable, className)} onClick={onClick}>
+    <span className={cx(style.badge, style[color], onClick && style.click, className)} onClick={onClick}>
       {icon}
       {label}
     </span>
