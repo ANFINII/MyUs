@@ -47,20 +47,6 @@
   }
 }
 
-.hashtag {
-  padding: 0 8px;
-  font-size: 13px;
-  color: rgb(100, 100, 100);
-  border-radius: 10px;
-  background: rgb(245, 245, 245);
-  cursor: pointer;
-
-  &:hover {
-    color: rgb(40, 130, 250);
-    background: rgb(235, 245, 255);
-  }
-}
-
 .edit_button {
   display: inline-flex;
   align-items: center;
