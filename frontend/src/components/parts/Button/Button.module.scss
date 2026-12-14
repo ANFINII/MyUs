@@ -1,5 +1,6 @@
 .button {
   height: fit-content;
+  line-height: 1.2;
   border-radius: 6px;
   cursor: pointer;
 
@@ -15,17 +16,20 @@
   }
 
   &.s {
+    height: 28px;
     padding: 4px 8px;
     font-size: 12px;
   }
 
   &.m {
-    padding: 7px 14px;
+    height: 36px;
+    padding: 8px 12px;
     font-size: 14px;
   }
 
   &.l {
-    padding: 9px 20px;
+    height: 44px;
+    padding: 8px 20px;
     font-size: 16px;
   }
 
