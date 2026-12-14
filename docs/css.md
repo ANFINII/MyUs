@@ -13,7 +13,7 @@
 - `styles/` に置くのは、`reset.scss`・`style.scss`・`index.scss`・`scrollbar.scss` と、mixin の `mixin/tiptap.scss` だけ
 - `reset.scss` は初期の見た目をそろえるだけにし、足さない。全体に効かせる指定は `index.scss` に書く
 - スクロールバーの見た目は `scrollbar.scss` の1か所だけに書く。出し方は `useScrollbar` が受け持つ。隠すだけの `scrollbar-width: none` と `&::-webkit-scrollbar { display: none }` は部品に書いてよい
-- ブログの本文は `tiptap.article` にまとめる。`TextEditor`・`BlogArticle` が使う
+- ブログの本文は `tiptap.article` にまとめる。`TextEditor`・`TextEditor/AiPanel/Compare`・`BlogArticle` が使う
 - チャットの本文は `tiptap.chat` にまとめる。`ChatEditor`・`MessageItem`・メッセージの削除モーダルが使う
   - 文字の大きさ・行の高さ・色・段落の間と、URL・メンション・AI の返答の箱の見た目は `tiptap.chat` に置く
   - 使う側には、入力欄の高さやスクロールのような、その場所だけの見た目だけを書く
@@ -55,7 +55,7 @@
   - 影: `0.1`・`0.3`・`0.6`
 - 枠の灰は `rgb(240, 240, 240)`・`rgb(230, 230, 230)`・`rgb(220, 220, 220)`・`rgb(200, 200, 200)`、青みの灰は `rgb(230, 235, 245)` から選ぶ
 - フォーカス・選択・ドラッグ・ホバーの青い枠は `rgb(40, 130, 250)`
-- 文字のリンク・名前・ホバーの青は `rgb(30, 130, 230)`。アイコンのボタンのホバーは `rgb(40, 100, 200)`
+- 文字のリンク・名前・ホバーの青は `rgb(30, 130, 230)`。アイコンのボタンのホバーは `rgb(40, 100, 200)`。詳細の矢印 `Button/Link` の `row_gray`・`blue` のホバーだけ `rgb(40, 130, 250)`
 - 新しい色の値は足さず、既存の値から取る
 - `disabled` などは、`cursor` を変えず背景の色などで表す。`cursor: not-allowed` を足さない
 - アイコンのボタンの色は、`parts/Button/mixin.scss` の `icon_colors` を使う

@@ -321,6 +321,9 @@
         border-color: rgb(40, 130, 250);
         outline: none;
       }
+      .sg-select .box.purple .select_box .select.focus {
+        border-color: rgb(120, 85, 230);
+      }
       .sg-search {
         display: flex;
         height: 32px;
@@ -384,6 +387,7 @@
         display: flex;
       }
       .sg-select .box .select_box .select {
+        min-width: 0;
         height: 36px;
         padding: 8px 12px;
         line-height: 1.2;
@@ -556,7 +560,9 @@
         align-items: center;
         height: 36px;
         padding: 8px 12px;
-        transition: border-color 0.1s, background 0.1s;
+        transition:
+          border-color 0.1s,
+          background 0.1s;
         user-select: none;
         cursor: pointer;
         width: 100%;
@@ -966,9 +972,10 @@
         overflow: hidden;
       }
       .sg-table .data_table .check_cell {
-        width: 40px;
-        max-width: 40px;
-        padding: 8px 0;
+        width: 42px;
+        min-width: 42px;
+        max-width: 42px;
+        padding: 8px 12px;
         text-align: center;
         vertical-align: middle;
       }
@@ -979,7 +986,7 @@
         border-bottom: 1px solid rgb(240, 240, 240);
       }
       .sg-table .data_table .tr:hover {
-        background: rgb(250, 250, 250);
+        background: rgb(240, 240, 240);
       }
       .sg-table .data_table .tr.selected {
         background: rgb(240, 240, 240);
@@ -1177,7 +1184,7 @@
       }
       .sg-button .button.blue {
         color: rgb(255, 255, 255);
-        border: 1px solid rgb(40, 130, 250);
+        border: 1px solid rgb(40, 130, 255);
         background: rgb(40, 130, 255);
       }
       .sg-button .button.blue:hover {
@@ -1701,24 +1708,23 @@
       .sg-count .button {
         display: flex;
         padding: 0;
-        color: rgb(120, 120, 120);
+        color: rgb(100, 100, 100);
         border: 0;
         background: transparent;
         cursor: pointer;
+        transition: color 0.1s;
+      }
+      .sg-count .button.like svg {
+        position: relative;
+        top: 1.5px;
       }
       .sg-count .repost:hover,
       .sg-count .repost.on {
         color: rgb(30, 170, 110);
       }
-      .sg-count .like {
-        fill: currentColor;
-        color: rgb(60, 60, 60);
-      }
+      .sg-count .like:hover,
       .sg-count .like.on {
-        fill: rgb(255, 100, 100);
-      }
-      .sg-count .like:hover {
-        fill: rgb(255, 100, 100);
+        color: rgb(255, 100, 100);
       }
     </style>
   </head>
@@ -1752,12 +1758,9 @@
           <tbody>
             <tr>
               <td>4px</td>
-              <td>215</td>
+              <td>214</td>
               <td>
-                <span
-                  class="bar"
-                  style="width: 238.9px; height: 4px"
-                ></span>
+                <span class="bar" style="width: 237.8px; height: 4px"></span>
               </td>
               <td></td>
             </tr>
@@ -1771,61 +1774,49 @@
             </tr>
             <tr>
               <td>8px</td>
-              <td>215</td>
+              <td>218</td>
               <td>
-                <span class="bar" style="width: 238.9px; height: 8px"></span>
+                <span class="bar" style="width: 242.2px; height: 8px"></span>
               </td>
               <td></td>
             </tr>
             <tr>
               <td>10px</td>
-              <td>89</td>
+              <td>91</td>
               <td>
-                <span class="bar" style="width: 98.9px; height: 10px"></span>
+                <span class="bar" style="width: 101.1px; height: 10px"></span>
               </td>
               <td>偶数。4 の倍数ではないので、8 か 12 に寄せる候補</td>
             </tr>
             <tr>
               <td>12px</td>
-              <td>166</td>
+              <td>165</td>
               <td>
-                <span
-                  class="bar"
-                  style="width: 184.4px; height: 12px"
-                ></span>
+                <span class="bar" style="width: 183.3px; height: 12px"></span>
               </td>
               <td></td>
             </tr>
             <tr>
               <td>16px</td>
-              <td>137</td>
+              <td>138</td>
               <td>
-                <span
-                  class="bar"
-                  style="width: 152.2px; height: 16px"
-                ></span>
+                <span class="bar" style="width: 153.3px; height: 16px"></span>
               </td>
               <td></td>
             </tr>
             <tr>
               <td>20px</td>
-              <td>42</td>
+              <td>45</td>
               <td>
-                <span
-                  class="bar"
-                  style="width: 46.7px; height: 20px"
-                ></span>
+                <span class="bar" style="width: 50px; height: 20px"></span>
               </td>
               <td></td>
             </tr>
             <tr>
               <td>24px</td>
-              <td>27</td>
+              <td>25</td>
               <td>
-                <span
-                  class="bar"
-                  style="width: 30px; height: 24px"
-                ></span>
+                <span class="bar" style="width: 27.8px; height: 24px"></span>
               </td>
               <td></td>
             </tr>
@@ -1841,10 +1832,7 @@
               <td>40px</td>
               <td>15</td>
               <td>
-                <span
-                  class="bar"
-                  style="width: 16.7px; height: 40px"
-                ></span>
+                <span class="bar" style="width: 16.7px; height: 40px"></span>
               </td>
               <td></td>
             </tr>
@@ -1863,13 +1851,15 @@
           <tbody>
             <tr>
               <td>4px</td>
-              <td>50</td>
+              <td>62</td>
               <td><span class="demo" style="border-radius: 4px"></span></td>
-              <td>アイコンのボタン（チャット・動画のバー・ブログのコードのコピーのものも）・バー・時間や件数の小さいラベル・タグ・チェックボックスの枠</td>
+              <td>
+                アイコンのボタン（チャット・動画のバー・ブログのコードのコピーのものも）・バー・時間や件数の小さいラベル・タグ・チェックボックスの枠
+              </td>
             </tr>
             <tr>
               <td>6px</td>
-              <td>73</td>
+              <td>79</td>
               <td><span class="demo" style="border-radius: 6px"></span></td>
               <td>
                 ボタン・入力・Alert・ページ送り・ツールチップ・関連作品を見るボタン・見出しのホバー（Hashtags・Relation）
@@ -1886,7 +1876,7 @@
             </tr>
             <tr>
               <td>12px</td>
-              <td>11</td>
+              <td>12</td>
               <td><span class="demo" style="border-radius: 12px"></span></td>
               <td>
                 カード（Card・広告カード）・モーダル・関連の一覧のサムネイル・ユーザーページのバナー・アカウント画像・Guide
@@ -1895,7 +1885,7 @@
             </tr>
             <tr>
               <td>calc(infinity * 1px)</td>
-              <td>53</td>
+              <td>52</td>
               <td>
                 <span
                   class="demo"
@@ -1930,10 +1920,26 @@
             </tr>
             <tr>
               <td>10px</td>
-              <td>6</td>
+              <td>5</td>
               <td>
                 ラベル・チップ・親作品の帯（Badge・Hashtags・Relation）。段にない。8px
                 に寄せる候補
+              </td>
+            </tr>
+            <tr>
+              <td>9px</td>
+              <td>2</td>
+              <td>
+                高さ 18px のラベル（AiItem の既定・MiniPlayer
+                のプレイリスト外の印）。段にない
+              </td>
+            </tr>
+            <tr>
+              <td>14px</td>
+              <td>3</td>
+              <td>
+                高さ 28px のピル（AiSelect・Design・MiniPlayer
+                のプレイリストの切り替え）。段にない
               </td>
             </tr>
             <tr>
@@ -1942,13 +1948,23 @@
               <td>親作品の帯のサムネ。段にない。4px か 6px に寄せる候補</td>
             </tr>
             <tr>
+              <td>1px</td>
+              <td>1</td>
+              <td>MiniPlayer のイコライザーの線</td>
+            </tr>
+            <tr>
+              <td>50%</td>
+              <td>2</td>
+              <td>Design の色見本の丸</td>
+            </tr>
+            <tr>
               <td>0</td>
               <td>3</td>
               <td>スマホの幅で四角に戻す指定</td>
             </tr>
             <tr>
               <td>上だけ丸い形</td>
-              <td>7</td>
+              <td>9</td>
               <td>
                 6・8・12px の段の値を、上の角だけに使う。サムネイルは 11px 11px
                 0 0（カード 12px − 枠 1px）
@@ -2056,7 +2072,7 @@
             <tr>
               <td>速い</td>
               <td>0.1s</td>
-              <td>31</td>
+              <td>35</td>
               <td>
                 色の変化（background・color・border-color・box-shadow）。ホバーの背景・枠・アイコンのボタン・Tabs・目次の丸
               </td>
@@ -2083,7 +2099,8 @@
               <td>0.15s</td>
               <td>2</td>
               <td>
-                関連作品の一覧の親作品の帯（枠・矢印の色）。0.1s か 0.2s に寄せる候補
+                関連作品の一覧の親作品の帯（枠・矢印の色）。0.1s か 0.2s
+                に寄せる候補
               </td>
             </tr>
           </tbody>
@@ -2100,12 +2117,12 @@
           <tbody>
             <tr>
               <td>max-width: 760px</td>
-              <td>44</td>
+              <td>47</td>
               <td>スマホとの切り替え（ほぼ全部）</td>
             </tr>
             <tr>
               <td>max-width: 880px</td>
-              <td>3</td>
+              <td>4</td>
               <td></td>
             </tr>
             <tr>
@@ -2159,15 +2176,15 @@
           <tbody>
             <tr>
               <td>11px</td>
-              <td>30</td>
+              <td>35</td>
             </tr>
             <tr>
               <td>12px</td>
-              <td>99</td>
+              <td>120</td>
             </tr>
             <tr>
               <td>13px</td>
-              <td>84</td>
+              <td>92</td>
             </tr>
             <tr>
               <td>14px</td>
@@ -2179,11 +2196,11 @@
             </tr>
             <tr>
               <td>16px</td>
-              <td>13</td>
+              <td>14</td>
             </tr>
             <tr>
               <td>18px</td>
-              <td>10</td>
+              <td>9</td>
             </tr>
             <tr>
               <td>20px</td>
@@ -2202,37 +2219,58 @@
         <div class="swatches">
           <div class="sw">
             <span class="chip" style="background: rgba(0, 105, 255, 0.6)"></span
-            ><b>青（暗い背景のホバー）</b><code>rgba(0, 105, 255, 0.4〜0.8)</code
-            ><small>暗い背景のアイコンのボタン（dark・dark_gray・image）と動画・オーディオのバーのホバー・押した状態</small>
+            ><b>青（暗い背景のホバー）</b
+            ><code>rgba(0, 105, 255, 0.4〜0.8)</code
+            ><small
+              >暗い背景のアイコンのボタン（dark・dark_gray・image）と動画・オーディオのバーのホバー・押した状態</small
+            >
           </div>
           <div class="sw">
             <span class="chip" style="background: rgb(40, 130, 255)"></span
             ><b>青（ボタン）</b><code>rgb(40, 130, 255)</code
-            ><small>Button・SendButton の blue（塗り）・PageButton の選択中・LyricEditor・Popup・SectionNav</small>
+            ><small
+              >Button・SendButton の blue（塗り）・PageButton
+              の選択中・LyricEditor・Popup・SectionNav</small
+            >
           </div>
           <div class="sw">
             <span class="chip" style="background: rgb(30, 130, 230)"></span
-            ><b>リンクの青</b><code>rgb(30, 130, 230)</code><small>リンク・名前・ハッシュタグ・ホバーの文字（Account・Payment・Guide・Quip・エディタ内のリンクなど）</small>
+            ><b>リンクの青</b><code>rgb(30, 130, 230)</code
+            ><small
+              >リンク・名前・ハッシュタグ・ホバーの文字（Account・Payment・Guide・Quip・エディタ内のリンクなど）</small
+            >
           </div>
           <div class="sw">
             <span class="chip" style="background: rgb(0, 80, 180)"></span
             ><b>濃い青</b><code>rgb(0, 80, 180)</code
-            ><small>プランの名前・今のプランの帯・特長の ✓・広告の種類の名前・サイドメニューのアイコン</small>
+            ><small
+              >プランの名前・今のプランの帯・特長の
+              ✓・広告の種類の名前・サイドメニューのアイコン</small
+            >
           </div>
           <div class="sw">
             <span class="chip" style="background: rgb(235, 245, 255)"></span
             ><b>ホバーの背景の青</b><code>rgb(235, 245, 255)</code
-            ><small>ホバーの背景（ActionList・SideMenu・SearchTagBar・Edit・EditArea・Relation・Analytics・ImageListEditor・SectionNav など）</small>
+            ><small
+              >ホバーの背景（ActionList・SideMenu・SearchTagBar・Edit・EditArea・Relation・Analytics・ImageListEditor・SectionNav
+              など）</small
+            >
           </div>
           <div class="sw">
             <span class="chip" style="background: rgb(245, 250, 255)"></span
             ><b>薄い青の背景</b><code>rgb(245, 250, 255)</code
-            ><small>選んでいるカード（ToggleField・TypeSelect・PlanCard・Analytics）・Alert の情報・LyricEditor（選んだ行）・ホバー（Manage・MediaLink・QuipMedia・SectionNav の開閉ボタン）</small>
+            ><small
+              >選んでいるカード（ToggleField・TypeSelect・PlanCard・Analytics）・Alert
+              の情報・LyricEditor（選んだ行）・ホバー（Manage・MediaLink・QuipMedia・SectionNav
+              の開閉ボタン）</small
+            >
           </div>
           <div class="sw">
             <span class="chip" style="background: rgb(40, 130, 250)"></span
             ><b>選んでいる枠の青</b><code>rgb(40, 130, 250)</code
-            ><small>選んでいるカードの枠（トグル・広告の種類・料金プラン・アナリティクス）・アイコンのホバー・選んだ状態</small>
+            ><small
+              >選んでいるカードの枠（トグル・広告の種類・料金プラン・アナリティクス）・アイコンのホバー・選んだ状態</small
+            >
           </div>
         </div>
         <h3>状態</h3>
@@ -2285,7 +2323,10 @@
           <div class="sw">
             <span class="chip" style="background: rgb(150, 150, 150)"></span
             ><b>アイコン（ふだん）</b><code>rgb(150, 150, 150)</code
-            ><small>ButtonClose・ButtonExpand・ButtonTrash の white・Toggle のオフ</small>
+            ><small
+              >ButtonClose・ButtonExpand・ButtonTrash の white・Toggle
+              のオフ</small
+            >
           </div>
           <div class="sw">
             <span class="chip" style="background: rgb(120, 120, 120)"></span
@@ -2295,7 +2336,10 @@
           <div class="sw">
             <span class="chip" style="background: rgb(130, 135, 145)"></span
             ><b>アイコン（ふだん・行の中）</b><code>rgb(130, 135, 145)</code
-            ><small>ButtonLink・ButtonTrash の row_gray・blue・LyricEditor の「行を追加」</small>
+            ><small
+              >ButtonLink・ButtonTrash の row_gray・blue・LyricEditor
+              の「行を追加」</small
+            >
           </div>
           <div class="sw">
             <span class="chip" style="background: rgb(100, 100, 100)"></span
@@ -2315,7 +2359,10 @@
           <div class="sw">
             <span class="chip" style="background: rgb(50, 50, 50)"></span
             ><b>文字（濃い灰）</b><code>rgb(50, 50, 50)</code
-            ><small>Button の white・入力欄・テキストエリア・セレクトの文字、入力欄のラベル</small>
+            ><small
+              >Button の
+              white・入力欄・テキストエリア・セレクトの文字、入力欄のラベル</small
+            >
           </div>
         </div>
         <h3>黄</h3>
@@ -2341,177 +2388,1129 @@
             ><small>関連作品の一覧の親作品の帯の矢印</small>
           </div>
         </div>
+        <h3>紫</h3>
+        <div class="swatches">
+          <div class="sw">
+            <span class="chip" style="background: rgb(145, 30, 255)"></span
+            ><b>紫（ボタン）</b><code>rgb(145, 30, 255)</code
+            ><small>Button・SendButton の purple（塗り）</small>
+          </div>
+          <div class="sw">
+            <span class="chip" style="background: rgb(115, 40, 205)"></span
+            ><b>濃い紫（AI）</b><code>rgb(115, 40, 205)</code
+            ><small
+              >AI
+              のボタン・文字・選んでいる枠・塗りのボタン（AiPanel・AiSelect・Design・Format・TextEditor）</small
+            >
+          </div>
+          <div class="sw">
+            <span class="chip" style="background: rgb(120, 85, 230)"></span
+            ><b>紫（バッジ・フォーカス）</b><code>rgb(120, 85, 230)</code
+            ><small
+              >Badge の purple の文字・Select の purple
+              のフォーカスの枠・AiAsk・Compare・チャットの AI の返答</small
+            >
+          </div>
+          <div class="sw">
+            <span class="chip" style="background: rgb(245, 240, 255)"></span
+            ><b>薄い紫の背景</b><code>rgb(245, 240, 255)</code
+            ><small
+              >Badge の purple・AI
+              のパネル・ボタン・チップ・Compare・Analytics・チャットの AI
+              の返答</small
+            >
+          </div>
+          <div class="sw">
+            <span class="chip" style="background: rgb(210, 195, 250)"></span
+            ><b>薄い紫の枠</b><code>rgb(210, 195, 250)</code
+            ><small
+              >AI
+              のパネル・AiAsk・AiSelect・Compare・Design・TextEditor・チャットの
+              AI の返答</small
+            >
+          </div>
+        </div>
         <h3>暗い背景</h3>
         <div class="swatches">
           <div class="sw">
             <span class="chip" style="background: rgb(20, 20, 20)"></span
             ><b>濃い灰色の背景</b><code>rgb(20, 20, 20)</code
-            ><small>ミニプレイヤー・ミニプレイヤーのパネル・トースト・ビデオ・ビデオ詳細・広告のビデオ・オーディオ詳細・歌詞・カードのサムネイル・コレクションのサムネイル・コミックとピクチャの詳細のビューア・ライトボックス</small>
+            ><small
+              >ミニプレイヤー・ミニプレイヤーのパネル・トースト・ビデオ・ビデオ詳細・広告のビデオ・オーディオ詳細・歌詞・カードのサムネイル・コレクションのサムネイル・コミックとピクチャの詳細のビューア・ライトボックス</small
+            >
           </div>
           <div class="sw">
             <span class="chip" style="background: rgba(20, 20, 20, 0.8)"></span
             ><b>濃い灰色の透けた背景</b><code>rgba(20, 20, 20, 0.8)</code
-            ><small>ビデオの設定のメニュー・音量・ツールチップ。角は 6px、枠はなし、<code>backdrop-filter: blur(10px)</code> を付ける</small>
+            ><small
+              >ビデオの設定のメニュー・音量・ツールチップ。角は
+              6px、枠はなし、<code>backdrop-filter: blur(10px)</code>
+              を付ける</small
+            >
           </div>
-          <div class="sw">
           <div class="sw">
             <span class="chip" style="background: rgb(0, 240, 240)"></span
             ><b>水色（再生中）</b><code>rgb(0, 240, 240)</code
-            ><small>ミニプレイヤーのパネルで再生中のプレイリスト・曲の文字と波形、プレイリストとシャッフルのボタンのアクティブ</small>
+            ><small
+              >ミニプレイヤーのパネルで再生中のプレイリスト・曲の文字と波形、プレイリストとシャッフルのボタンのアクティブ</small
+            >
           </div>
         </div>
       </section>
       <section>
         <h2>枠の色</h2>
         <p class="note">
-          SCSS の <code>border</code>・<code>outline</code> の色を、状態ごとに数えたものです。回数は使っている場所の数です。
+          SCSS の <code>border</code>・<code>outline</code>
+          の色を、状態ごとに数えたものです。回数は使っている場所の数です。
         </p>
         <h3>通常</h3>
         <table class="vt sw4">
           <thead>
-            <tr><th>見本</th><th>値</th><th>回数</th><th>使う場所</th></tr>
+            <tr>
+              <th>見本</th>
+              <th>値</th>
+              <th>回数</th>
+              <th>使う場所</th>
+            </tr>
           </thead>
           <tbody>
-            <tr class="grp"><td colspan="4">灰・白・黒</td></tr>
-            <tr><td><span class="demo" style="background: rgb(20, 20, 20); border: 2px solid rgb(255, 255, 255); width: 56px"></span></td><td><code>rgb(255, 255, 255)</code></td><td>7</td><td>Chart・ColorMenu・Graph・MediaLink・Spinner・Userpage・Video</td></tr>
-            <tr><td><span class="demo" style="background: rgb(20, 20, 20); border: 2px solid rgba(255, 255, 255, 0.3); width: 56px"></span></td><td><code>rgba(255, 255, 255, 0.3)</code></td><td>4</td><td>BlogArticle・Guide・Video</td></tr>
-            <tr><td><span class="demo" style="background: rgb(20, 20, 20); border: 2px solid rgba(255, 255, 255, 0.1); width: 56px"></span></td><td><code>rgba(255, 255, 255, 0.1)</code></td><td>6</td><td>AdvertiseVideo・Lyric・MiniPlayer・Toast・Video</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(240, 240, 240); width: 56px"></span></td><td><code>rgb(240, 240, 240)</code></td><td>13</td><td>Analytics・Collection・DataTable・Edit・ImageListEditor・LyricEditor・MessageSheet・QuipItem・QuipMedia・QuipTrend・Userpage</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(230, 230, 230); width: 56px"></span></td><td><code>rgb(230, 230, 230)</code></td><td>29</td><td>ActionList・Analytics・CardIndexList・Description・Detail・HiresSale・ImageViewer・Info・MediaLink・Menu・MessageLink・Payment・Paywall・PlanCard・Quip・QuipItem・Relation（関連作品の一覧の親作品の帯）・Section・SectionHeader・SectionThread・Tabs・Userpage</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(220, 220, 220); width: 56px"></span></td><td><code>rgb(220, 220, 220)</code></td><td>22</td><td>ArrowButton・BarChart・EditArea・ImageListEditor・Line・LyricEditor・Manage・MessageItem・MessagePoll・PageButton・PlanCard・PlaylistAdd・PriceSummary・Series・Userpage・tiptap</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(200, 200, 200); width: 56px"></span></td><td><code>rgb(200, 200, 200)</code></td><td>21</td><td>AiAsk・AvatarInput・BlogArticle・Button・ChatEditor・ColorMenu・Hashtags・ImageListEditor・Input（DateSelect・ColorSelect・ToggleField も共通の control を使う）・Popup・QuipEditor・QuipMedia・RegionSelect・Relation（関連作品の一覧の親作品の帯）・Setting・TextEditor・TypeSelect</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(160, 160, 160); width: 56px"></span></td><td><code>rgb(160, 160, 160)</code></td><td>2</td><td>CheckBox・Spinner</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(150, 150, 150); width: 56px"></span></td><td><code>rgb(150, 150, 150)</code></td><td>3</td><td>BarChart・Chart・Legend</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(120, 120, 120); width: 56px"></span></td><td><code>rgb(120, 120, 120)</code></td><td>2</td><td>ColorSelect</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(60, 60, 60); width: 56px"></span></td><td><code>rgb(60, 60, 60)</code></td><td>1</td><td>AudioPlayer</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgba(0, 0, 0, 0.1); width: 56px"></span></td><td><code>rgba(0, 0, 0, 0.1)</code></td><td>7</td><td>AudioPlayer・SectionHeader・SectionNav・SectionThread・SideMenu</td></tr>
-            <tr class="grp"><td colspan="4">青みの灰</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(230, 235, 245); width: 56px"></span></td><td><code>rgb(230, 235, 245)</code></td><td>39</td><td>BlogDetail・Card・ColorMenu・Common・DataTable・DateSelect・Guide・MentionList・Mobile・Modal・Pager・Profile・Quip・QuipTrend・SectionContent・Thumbnail・tiptap</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(206, 210, 224); width: 56px"></span></td><td><code>rgb(206, 210, 224)</code></td><td>1</td><td>Toc</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(180, 190, 205); width: 56px"></span></td><td><code>rgb(180, 190, 205)</code></td><td>1</td><td>AdvertiseLabel</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(110, 115, 130); width: 56px"></span></td><td><code>rgb(110, 115, 130)</code></td><td>1</td><td>SelectionBar</td></tr>
-            <tr class="grp"><td colspan="4">青</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(220, 230, 250); width: 56px"></span></td><td><code>rgb(220, 230, 250)</code></td><td>1</td><td>Guide</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(210, 195, 250); width: 56px"></span></td><td><code>rgb(210, 195, 250)</code></td><td>3</td><td>AiAsk・tiptap</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(165, 205, 245); width: 56px"></span></td><td><code>rgb(165, 205, 245)</code></td><td>1</td><td>BarChart</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(180, 200, 230); width: 56px"></span></td><td><code>rgb(180, 200, 230)</code></td><td>1</td><td>EditArea</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(150, 170, 220); width: 56px"></span></td><td><code>rgb(150, 170, 220)</code></td><td>1</td><td>Guide</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(55, 160, 235); width: 56px"></span></td><td><code>rgb(55, 160, 235)</code></td><td>3</td><td>BarChart・Legend・LineChart</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(40, 130, 250); width: 56px"></span></td><td><code>rgb(40, 130, 250)</code></td><td>7</td><td>CheckBox・Edit・EditArea・ImageListEditor・SearchTagBar・TextEditor</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(40, 120, 225); width: 56px"></span></td><td><code>rgb(40, 120, 225)</code></td><td>1</td><td>BarChart</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(110, 115, 140); width: 56px"></span></td><td><code>rgb(110, 115, 140)</code></td><td>4</td><td>Guide</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(40, 60, 130); width: 56px"></span></td><td><code>rgb(40, 60, 130)</code></td><td>6</td><td>Guide・Menu</td></tr>
-            <tr class="grp"><td colspan="4">紫</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(155, 100, 255); width: 56px"></span></td><td><code>rgb(155, 100, 255)</code></td><td>2</td><td>BarChart・LineChart</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(230, 0, 130); width: 56px"></span></td><td><code>rgb(230, 0, 130)</code></td><td>1</td><td>Guide</td></tr>
-            <tr class="grp"><td colspan="4">赤・ピンク</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(255, 100, 130); width: 56px"></span></td><td><code>rgb(255, 100, 130)</code></td><td>2</td><td>BarChart・LineChart</td></tr>
-            <tr class="grp"><td colspan="4">橙・黄</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(255, 230, 200); width: 56px"></span></td><td><code>rgb(255, 230, 200)</code></td><td>1</td><td>DropMenu</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(255, 205, 85); width: 56px"></span></td><td><code>rgb(255, 205, 85)</code></td><td>2</td><td>BarChart・LineChart</td></tr>
-            <tr class="grp"><td colspan="4">緑・青緑</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(75, 190, 190); width: 56px"></span></td><td><code>rgb(75, 190, 190)</code></td><td>2</td><td>BarChart・LineChart</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(20, 160, 150); width: 56px"></span></td><td><code>rgb(20, 160, 150)</code></td><td>1</td><td>Guide</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(10, 115, 120); width: 56px"></span></td><td><code>rgb(10, 115, 120)</code></td><td>1</td><td>Toc</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(0, 125, 0); width: 56px"></span></td><td><code>rgb(0, 125, 0)</code></td><td>3</td><td>Table</td></tr>
+            <tr class="grp">
+              <td colspan="4">灰・白・黒</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="
+                    background: rgb(20, 20, 20);
+                    border: 2px solid rgb(255, 255, 255);
+                    width: 56px;
+                  "
+                ></span>
+              </td>
+              <td><code>rgb(255, 255, 255)</code></td>
+              <td>7</td>
+              <td>
+                Chart・ColorMenu・Graph・MediaLink・Spinner・Userpage・Video
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="
+                    background: rgb(20, 20, 20);
+                    border: 2px solid rgba(255, 255, 255, 0.3);
+                    width: 56px;
+                  "
+                ></span>
+              </td>
+              <td><code>rgba(255, 255, 255, 0.3)</code></td>
+              <td>4</td>
+              <td>BlogArticle・Guide・Video</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="
+                    background: rgb(20, 20, 20);
+                    border: 2px solid rgba(255, 255, 255, 0.1);
+                    width: 56px;
+                  "
+                ></span>
+              </td>
+              <td><code>rgba(255, 255, 255, 0.1)</code></td>
+              <td>6</td>
+              <td>AdvertiseVideo・Lyric・MiniPlayer・Toast・Video</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(240, 240, 240); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(240, 240, 240)</code></td>
+              <td>13</td>
+              <td>
+                Analytics・Collection・DataTable・Edit・ImageListEditor・LyricEditor・MessageSheet・QuipItem・QuipMedia・QuipTrend・Userpage
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(230, 230, 230); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(230, 230, 230)</code></td>
+              <td>29</td>
+              <td>
+                ActionList・Analytics・CardIndexList・Description・Detail・HiresSale・ImageViewer・Info・MediaLink・Menu・MessageLink・Payment・Paywall・PlanCard・Quip・QuipItem・Relation（関連作品の一覧の親作品の帯）・Section・SectionHeader・SectionThread・Tabs・Userpage
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(220, 220, 220); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(220, 220, 220)</code></td>
+              <td>22</td>
+              <td>
+                ArrowButton・BarChart・EditArea・ImageListEditor・Line・LyricEditor・Manage・MessageItem・MessagePoll・PageButton・PlanCard・PlaylistAdd・PriceSummary・Series・Userpage・tiptap
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(200, 200, 200); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(200, 200, 200)</code></td>
+              <td>21</td>
+              <td>
+                AiAsk・AvatarInput・BlogArticle・Button・ChatEditor・ColorMenu・Hashtags・ImageListEditor・Input（DateSelect・ColorSelect・ToggleField
+                も共通の control
+                を使う）・Popup・QuipEditor・QuipMedia・RegionSelect・Relation（関連作品の一覧の親作品の帯）・Setting・TextEditor・TypeSelect
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(160, 160, 160); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(160, 160, 160)</code></td>
+              <td>2</td>
+              <td>CheckBox・Spinner</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(150, 150, 150); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(150, 150, 150)</code></td>
+              <td>3</td>
+              <td>BarChart・Chart・Legend</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(120, 120, 120); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(120, 120, 120)</code></td>
+              <td>2</td>
+              <td>ColorSelect</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(60, 60, 60); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(60, 60, 60)</code></td>
+              <td>1</td>
+              <td>AudioPlayer</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgba(0, 0, 0, 0.1); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgba(0, 0, 0, 0.1)</code></td>
+              <td>7</td>
+              <td>
+                AudioPlayer・SectionHeader・SectionNav・SectionThread・SideMenu
+              </td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">青みの灰</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(230, 235, 245); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(230, 235, 245)</code></td>
+              <td>39</td>
+              <td>
+                BlogDetail・Card・ColorMenu・Common・DataTable・DateSelect・Guide・MentionList・Mobile・Modal・Pager・Profile・Quip・QuipTrend・SectionContent・Thumbnail・tiptap
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(206, 210, 224); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(206, 210, 224)</code></td>
+              <td>1</td>
+              <td>Toc</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(180, 190, 205); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(180, 190, 205)</code></td>
+              <td>1</td>
+              <td>AdvertiseLabel</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(110, 115, 130); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(110, 115, 130)</code></td>
+              <td>1</td>
+              <td>SelectionBar</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">青</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(220, 230, 250); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(220, 230, 250)</code></td>
+              <td>1</td>
+              <td>Guide</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(210, 195, 250); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(210, 195, 250)</code></td>
+              <td>10</td>
+              <td>AiAsk・AiSelect・Compare・Design・TextEditor・tiptap</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(165, 205, 245); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(165, 205, 245)</code></td>
+              <td>1</td>
+              <td>BarChart</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(180, 200, 230); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(180, 200, 230)</code></td>
+              <td>1</td>
+              <td>EditArea</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(150, 170, 220); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(150, 170, 220)</code></td>
+              <td>1</td>
+              <td>Guide</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(55, 160, 235); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(55, 160, 235)</code></td>
+              <td>3</td>
+              <td>BarChart・Legend・LineChart</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(40, 130, 250); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(40, 130, 250)</code></td>
+              <td>7</td>
+              <td>
+                CheckBox・Edit・EditArea・ImageListEditor・SearchTagBar・TextEditor
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(40, 120, 225); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(40, 120, 225)</code></td>
+              <td>1</td>
+              <td>BarChart</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(110, 115, 140); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(110, 115, 140)</code></td>
+              <td>4</td>
+              <td>Guide</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(40, 60, 130); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(40, 60, 130)</code></td>
+              <td>6</td>
+              <td>Guide・Menu</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">紫</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(115, 40, 205); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(115, 40, 205)</code></td>
+              <td>4</td>
+              <td>AiPanel・AiSelect・Design・Format</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(155, 100, 255); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(155, 100, 255)</code></td>
+              <td>2</td>
+              <td>BarChart・LineChart</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(230, 0, 130); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(230, 0, 130)</code></td>
+              <td>1</td>
+              <td>Guide</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">赤・ピンク</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(255, 100, 130); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(255, 100, 130)</code></td>
+              <td>2</td>
+              <td>BarChart・LineChart</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">橙・黄</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(255, 230, 200); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(255, 230, 200)</code></td>
+              <td>1</td>
+              <td>DropMenu</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(255, 205, 85); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(255, 205, 85)</code></td>
+              <td>2</td>
+              <td>BarChart・LineChart</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">緑・青緑</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(75, 190, 190); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(75, 190, 190)</code></td>
+              <td>2</td>
+              <td>BarChart・LineChart</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(20, 160, 150); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(20, 160, 150)</code></td>
+              <td>1</td>
+              <td>Guide</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(10, 115, 120); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(10, 115, 120)</code></td>
+              <td>1</td>
+              <td>Toc</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(0, 125, 0); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(0, 125, 0)</code></td>
+              <td>3</td>
+              <td>Table</td>
+            </tr>
           </tbody>
         </table>
         <h3>ホバー</h3>
         <table class="vt sw4">
           <thead>
-            <tr><th>見本</th><th>値</th><th>回数</th><th>使う場所</th></tr>
+            <tr>
+              <th>見本</th>
+              <th>値</th>
+              <th>回数</th>
+              <th>使う場所</th>
+            </tr>
           </thead>
           <tbody>
-            <tr class="grp"><td colspan="4">灰・白・黒</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(150, 150, 150); width: 56px"></span></td><td><code>rgb(150, 150, 150)</code></td><td>1</td><td>Tabs</td></tr>
-            <tr class="grp"><td colspan="4">青</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(150, 190, 230); width: 56px"></span></td><td><code>rgb(150, 190, 230)</code></td><td>2</td><td>MediaLink・MessageLink</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(40, 130, 250); width: 56px"></span></td><td><code>rgb(40, 130, 250)</code></td><td>4</td><td>Hashtags・Manage・Pager・Relation（関連作品の一覧の親作品の帯）</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(30, 120, 240); width: 56px"></span></td><td><code>rgb(30, 120, 240)</code></td><td>1</td><td>PageButton</td></tr>
-            <tr class="grp"><td colspan="4">橙・黄</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(255, 200, 0); width: 56px"></span></td><td><code>rgb(255, 200, 0)</code></td><td>1</td><td>Relation（関連作品の一覧の親作品の帯）</td></tr>
-            <tr class="grp"><td colspan="4">緑・青緑</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(100, 220, 150); width: 56px"></span></td><td><code>rgb(100, 220, 150)</code></td><td>2</td><td>AvatarInput・Setting</td></tr>
+            <tr class="grp">
+              <td colspan="4">灰・白・黒</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(150, 150, 150); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(150, 150, 150)</code></td>
+              <td>1</td>
+              <td>Tabs</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">青</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(150, 190, 230); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(150, 190, 230)</code></td>
+              <td>2</td>
+              <td>MediaLink・MessageLink</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(40, 130, 250); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(40, 130, 250)</code></td>
+              <td>4</td>
+              <td>
+                Hashtags・Manage・Pager・Relation（関連作品の一覧の親作品の帯）
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(30, 120, 240); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(30, 120, 240)</code></td>
+              <td>1</td>
+              <td>PageButton</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">橙・黄</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(255, 200, 0); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(255, 200, 0)</code></td>
+              <td>1</td>
+              <td>Relation（関連作品の一覧の親作品の帯）</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">緑・青緑</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(100, 220, 150); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(100, 220, 150)</code></td>
+              <td>2</td>
+              <td>AvatarInput・Setting</td>
+            </tr>
           </tbody>
         </table>
         <h3>フォーカス</h3>
         <table class="vt sw4">
           <thead>
-            <tr><th>見本</th><th>値</th><th>回数</th><th>使う場所</th></tr>
+            <tr>
+              <th>見本</th>
+              <th>値</th>
+              <th>回数</th>
+              <th>使う場所</th>
+            </tr>
           </thead>
           <tbody>
-            <tr class="grp"><td colspan="4">灰・白・黒</td></tr>
-            <tr><td><span class="demo" style="background: rgb(20, 20, 20); border: 2px solid rgb(255, 255, 255); width: 56px"></span></td><td><code>rgb(255, 255, 255)</code></td><td>1</td><td>Video</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(200, 200, 200); width: 56px"></span></td><td><code>rgb(200, 200, 200)</code></td><td>1</td><td>Select</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(160, 160, 160); width: 56px"></span></td><td><code>rgb(160, 160, 160)</code></td><td>2</td><td>ChatEditor・TextEditor</td></tr>
-            <tr class="grp"><td colspan="4">青</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(120, 85, 230); width: 56px"></span></td><td><code>rgb(120, 85, 230)</code></td><td>2</td><td>AiAsk・Select</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(40, 130, 250); width: 56px"></span></td><td><code>rgb(40, 130, 250)</code></td><td>8</td><td>DateSelect・Input・Line・LyricEditor・Popup・QuipEditor・QuipMedia</td></tr>
+            <tr class="grp">
+              <td colspan="4">灰・白・黒</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="
+                    background: rgb(20, 20, 20);
+                    border: 2px solid rgb(255, 255, 255);
+                    width: 56px;
+                  "
+                ></span>
+              </td>
+              <td><code>rgb(255, 255, 255)</code></td>
+              <td>1</td>
+              <td>Video</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(200, 200, 200); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(200, 200, 200)</code></td>
+              <td>1</td>
+              <td>Select</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(160, 160, 160); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(160, 160, 160)</code></td>
+              <td>2</td>
+              <td>ChatEditor・TextEditor</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">青</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(120, 85, 230); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(120, 85, 230)</code></td>
+              <td>2</td>
+              <td>AiAsk・Select</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(115, 40, 205); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(115, 40, 205)</code></td>
+              <td>1</td>
+              <td>AiSelect</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(40, 130, 250); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(40, 130, 250)</code></td>
+              <td>8</td>
+              <td>
+                DateSelect・Input・Line・LyricEditor・Popup・QuipEditor・QuipMedia
+              </td>
+            </tr>
           </tbody>
         </table>
         <h3>押したとき</h3>
         <table class="vt sw4">
           <thead>
-            <tr><th>見本</th><th>値</th><th>回数</th><th>使う場所</th></tr>
+            <tr>
+              <th>見本</th>
+              <th>値</th>
+              <th>回数</th>
+              <th>使う場所</th>
+            </tr>
           </thead>
           <tbody>
-            <tr class="grp"><td colspan="4">青</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(20, 110, 220); width: 56px"></span></td><td><code>rgb(20, 110, 220)</code></td><td>1</td><td>PageButton</td></tr>
+            <tr class="grp">
+              <td colspan="4">青</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(20, 110, 220); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(20, 110, 220)</code></td>
+              <td>1</td>
+              <td>PageButton</td>
+            </tr>
           </tbody>
         </table>
         <h3>選択中・種類別</h3>
         <table class="vt sw4">
           <thead>
-            <tr><th>見本</th><th>値</th><th>回数</th><th>使う場所</th></tr>
+            <tr>
+              <th>見本</th>
+              <th>値</th>
+              <th>回数</th>
+              <th>使う場所</th>
+            </tr>
           </thead>
           <tbody>
-            <tr class="grp"><td colspan="4">灰・白・黒</td></tr>
-            <tr><td><span class="demo" style="background: rgb(20, 20, 20); border: 2px solid rgb(255, 255, 255); width: 56px"></span></td><td><code>rgb(255, 255, 255)</code></td><td>1</td><td>ImageViewer</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(240, 240, 240); width: 56px"></span></td><td><code>rgb(240, 240, 240)</code></td><td>2</td><td>Userpage</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(230, 230, 230); width: 56px"></span></td><td><code>rgb(230, 230, 230)</code></td><td>1</td><td>Userpage</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(220, 220, 220); width: 56px"></span></td><td><code>rgb(220, 220, 220)</code></td><td>1</td><td>CurrentBanner</td></tr>
-            <tr class="grp"><td colspan="4">青みの灰</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(230, 235, 245); width: 56px"></span></td><td><code>rgb(230, 235, 245)</code></td><td>1</td><td>SectionContent</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(40, 45, 60); width: 56px"></span></td><td><code>rgb(40, 45, 60)</code></td><td>1</td><td>Userpage</td></tr>
-            <tr class="grp"><td colspan="4">青</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(200, 220, 250); width: 56px"></span></td><td><code>rgb(200, 220, 250)</code></td><td>1</td><td>Alert</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(150, 190, 230); width: 56px"></span></td><td><code>rgb(150, 190, 230)</code></td><td>1</td><td>MessageItem</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(40, 130, 255); width: 56px"></span></td><td><code>rgb(40, 130, 255)</code></td><td>2</td><td>Button・SendButton</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(40, 130, 250); width: 56px"></span></td><td><code>rgb(40, 130, 250)</code></td><td>13</td><td>Analytics・ColorSelect・ImageViewer・Membership・MessagePoll・PageButton・PlanCard・Spinner・Tabs・Toc・ToggleField・TypeSelect</td></tr>
-            <tr class="grp"><td colspan="4">紫</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(145, 30, 255); width: 56px"></span></td><td><code>rgb(145, 30, 255)</code></td><td>2</td><td>Button・SendButton</td></tr>
-            <tr class="grp"><td colspan="4">赤・ピンク</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(240, 180, 180); width: 56px"></span></td><td><code>rgb(240, 180, 180)</code></td><td>1</td><td>Alert</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(240, 60, 70); width: 56px"></span></td><td><code>rgb(240, 60, 70)</code></td><td>1</td><td>Button</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(230, 55, 70); width: 56px"></span></td><td><code>rgb(230, 55, 70)</code></td><td>1</td><td>Toast</td></tr>
-            <tr class="grp"><td colspan="4">橙・黄</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(240, 210, 120); width: 56px"></span></td><td><code>rgb(240, 210, 120)</code></td><td>1</td><td>Alert</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(255, 220, 0); width: 56px"></span></td><td><code>rgb(255, 220, 0)</code></td><td>1</td><td>Header</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(250, 150, 30); width: 56px"></span></td><td><code>rgb(250, 150, 30)</code></td><td>1</td><td>AdvertiseLabel</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(215, 160, 40); width: 56px"></span></td><td><code>rgb(215, 160, 40)</code></td><td>1</td><td>Button</td></tr>
-            <tr class="grp"><td colspan="4">緑・青緑</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(30, 160, 100); width: 56px"></span></td><td><code>rgb(30, 160, 100)</code></td><td>1</td><td>Button</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(20, 150, 100); width: 56px"></span></td><td><code>rgb(20, 150, 100)</code></td><td>1</td><td>AdvertiseLabel</td></tr>
+            <tr class="grp">
+              <td colspan="4">灰・白・黒</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="
+                    background: rgb(20, 20, 20);
+                    border: 2px solid rgb(255, 255, 255);
+                    width: 56px;
+                  "
+                ></span>
+              </td>
+              <td><code>rgb(255, 255, 255)</code></td>
+              <td>1</td>
+              <td>ImageViewer</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(240, 240, 240); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(240, 240, 240)</code></td>
+              <td>2</td>
+              <td>Userpage</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(230, 230, 230); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(230, 230, 230)</code></td>
+              <td>1</td>
+              <td>Userpage</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(220, 220, 220); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(220, 220, 220)</code></td>
+              <td>1</td>
+              <td>CurrentBanner</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">青みの灰</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(230, 235, 245); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(230, 235, 245)</code></td>
+              <td>1</td>
+              <td>SectionContent</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(40, 45, 60); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(40, 45, 60)</code></td>
+              <td>1</td>
+              <td>Userpage</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">青</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(200, 220, 250); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(200, 220, 250)</code></td>
+              <td>1</td>
+              <td>Alert</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(150, 190, 230); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(150, 190, 230)</code></td>
+              <td>1</td>
+              <td>MessageItem</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(40, 130, 255); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(40, 130, 255)</code></td>
+              <td>2</td>
+              <td>Button・SendButton</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(40, 130, 250); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(40, 130, 250)</code></td>
+              <td>13</td>
+              <td>
+                Analytics・ColorSelect・ImageViewer・Membership・MessagePoll・PageButton・PlanCard・Spinner・Tabs・Toc・ToggleField・TypeSelect
+              </td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">紫</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(210, 195, 250); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(210, 195, 250)</code></td>
+              <td>1</td>
+              <td>AiPanel</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(115, 40, 205); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(115, 40, 205)</code></td>
+              <td>5</td>
+              <td>AiPanel・Design・TextEditor</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(145, 30, 255); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(145, 30, 255)</code></td>
+              <td>2</td>
+              <td>Button・SendButton</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">赤・ピンク</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(240, 180, 180); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(240, 180, 180)</code></td>
+              <td>1</td>
+              <td>Alert</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(240, 60, 70); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(240, 60, 70)</code></td>
+              <td>1</td>
+              <td>Button</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(230, 55, 70); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(230, 55, 70)</code></td>
+              <td>1</td>
+              <td>Toast</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">橙・黄</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(240, 210, 120); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(240, 210, 120)</code></td>
+              <td>1</td>
+              <td>Alert</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(255, 220, 0); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(255, 220, 0)</code></td>
+              <td>1</td>
+              <td>Header</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(250, 150, 30); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(250, 150, 30)</code></td>
+              <td>1</td>
+              <td>AdvertiseLabel</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(215, 160, 40); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(215, 160, 40)</code></td>
+              <td>1</td>
+              <td>Button</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">緑・青緑</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(30, 160, 100); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(30, 160, 100)</code></td>
+              <td>1</td>
+              <td>Button</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(20, 150, 100); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(20, 150, 100)</code></td>
+              <td>1</td>
+              <td>AdvertiseLabel</td>
+            </tr>
           </tbody>
         </table>
         <h3>無効</h3>
         <table class="vt sw4">
           <thead>
-            <tr><th>見本</th><th>値</th><th>回数</th><th>使う場所</th></tr>
+            <tr>
+              <th>見本</th>
+              <th>値</th>
+              <th>回数</th>
+              <th>使う場所</th>
+            </tr>
           </thead>
           <tbody>
-            <tr class="grp"><td colspan="4">灰・白・黒</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(220, 220, 220); width: 56px"></span></td><td><code>rgb(220, 220, 220)</code></td><td>1</td><td>Input</td></tr>
-            <tr class="grp"><td colspan="4">青</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(150, 200, 255); width: 56px"></span></td><td><code>rgb(150, 200, 255)</code></td><td>2</td><td>Button・SendButton</td></tr>
-            <tr class="grp"><td colspan="4">紫</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(200, 150, 255); width: 56px"></span></td><td><code>rgb(200, 150, 255)</code></td><td>2</td><td>Button・SendButton</td></tr>
-            <tr class="grp"><td colspan="4">赤・ピンク</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(255, 170, 180); width: 56px"></span></td><td><code>rgb(255, 170, 180)</code></td><td>1</td><td>Button</td></tr>
-            <tr class="grp"><td colspan="4">橙・黄</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(235, 215, 165); width: 56px"></span></td><td><code>rgb(235, 215, 165)</code></td><td>1</td><td>Button</td></tr>
-            <tr class="grp"><td colspan="4">緑・青緑</td></tr>
-            <tr><td><span class="demo" style="border: 2px solid rgb(175, 220, 200); width: 56px"></span></td><td><code>rgb(175, 220, 200)</code></td><td>1</td><td>Button</td></tr>
+            <tr class="grp">
+              <td colspan="4">灰・白・黒</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(220, 220, 220); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(220, 220, 220)</code></td>
+              <td>1</td>
+              <td>Input</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">青</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(150, 200, 255); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(150, 200, 255)</code></td>
+              <td>2</td>
+              <td>Button・SendButton</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">紫</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(200, 150, 255); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(200, 150, 255)</code></td>
+              <td>2</td>
+              <td>Button・SendButton</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">赤・ピンク</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(255, 170, 180); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(255, 170, 180)</code></td>
+              <td>1</td>
+              <td>Button</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">橙・黄</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(235, 215, 165); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(235, 215, 165)</code></td>
+              <td>1</td>
+              <td>Button</td>
+            </tr>
+            <tr class="grp">
+              <td colspan="4">緑・青緑</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  class="demo"
+                  style="border: 2px solid rgb(175, 220, 200); width: 56px"
+                ></span>
+              </td>
+              <td><code>rgb(175, 220, 200)</code></td>
+              <td>1</td>
+              <td>Button</td>
+            </tr>
           </tbody>
         </table>
       </section>
@@ -2519,7 +3518,9 @@
         <h2>ホバーの色</h2>
         <p class="note">
           ホバーしたときに変わる色を、SCSS の
-          <code>:hover</code> の中から全部数えたものです。背景 91 か所（28 種類）、文字の色 43 か所（16 種類）です。色の系統（灰・白・黒、青、紫、赤・ピンク、橙・黄、緑・青緑）ごとに、明るい順に並べています。
+          <code>:hover</code> の中から全部数えたものです。背景 98 か所（31
+          種類）、文字の色 47 か所（18
+          種類）です。色の系統（灰・白・黒、青、紫、赤・ピンク、橙・黄、緑・青緑）ごとに、明るい順に並べています。
         </p>
         <h3>背景（background）</h3>
         <table class="vt sw4">
@@ -2592,9 +3593,7 @@
               </td>
               <td><code>rgb(250, 250, 250)</code></td>
               <td>1</td>
-              <td>
-                <b>ボタン</b>：Button（white）
-              </td>
+              <td><b>ボタン</b>：Button（white）</td>
             </tr>
             <tr>
               <td>
@@ -2613,7 +3612,11 @@
               <td><code>rgb(245, 245, 245)</code></td>
               <td>11</td>
               <td>
-                <b>ボタン</b>：ArrowButton・PageButton ／ <b>行・項目・カード</b>：Analytics・Delete・Hashtags（見出し）・MessageItem（チャットのメッセージの行）・QuipItem（Quip の 1 件・リポストの枠の中）・QuipTrend・Relation（見出し）・SectionNav（項目）
+                <b>ボタン</b>：ArrowButton・PageButton ／
+                <b>行・項目・カード</b
+                >：Analytics・Delete・Hashtags（見出し）・MessageItem（チャットのメッセージの行）・QuipItem（Quip
+                の 1
+                件・リポストの枠の中）・QuipTrend・Relation（見出し）・SectionNav（項目）
               </td>
             </tr>
             <tr>
@@ -2631,9 +3634,14 @@
                 ></span>
               </td>
               <td><code>rgb(240, 240, 240)</code></td>
-              <td>21</td>
+              <td>23</td>
               <td>
-                <b>アイコンのボタン</b>：ButtonClose・ButtonExpand・ButtonTrash（white）・ActionButton・ImageViewer・ChatEditor・MicButton・SectionHeader・SectionNav・SectionThread・TextEditor ／ <b>行・項目・カード</b>：DataTable・Quip・QuipMedia・Series・MessageItem・Mobile・Toc ／ <b>タブ</b>：Tabs
+                <b>アイコンのボタン</b
+                >：ButtonClose・ButtonExpand・ButtonTrash（white）・ActionButton・ImageViewer・ChatEditor・MicButton・SectionHeader・SectionNav・SectionThread・TextEditor
+                ／
+                <b>行・項目・カード</b
+                >：DataTable・QuipHeader・QuipMedia・Series・MessageItem・Mobile・Toc・AiSelect
+                ／ <b>タブ</b>：Tabs
               </td>
             </tr>
             <tr>
@@ -2653,7 +3661,9 @@
               <td><code>rgb(225, 225, 225)</code></td>
               <td>3</td>
               <td>
-                <b>アイコンのボタン</b>：ButtonExpand（gray）・ButtonTrash（gray）・ButtonLink（row_gray） ／ <b>行・項目・カード</b>：MessageItem
+                <b>アイコンのボタン</b
+                >：ButtonExpand（gray）・ButtonTrash（gray）・ButtonLink（row_gray）
+                ／ <b>行・項目・カード</b>：MessageItem
               </td>
             </tr>
             <tr>
@@ -2672,7 +3682,10 @@
               </td>
               <td><code>rgb(230, 230, 230)</code></td>
               <td>1</td>
-              <td><b>ボタン</b>：ActionButton（灰色の背景の上。<code>isOnGray</code>）</td>
+              <td>
+                <b>ボタン</b
+                >：ActionButton（灰色の背景の上。<code>isOnGray</code>）
+              </td>
             </tr>
             <tr>
               <td>
@@ -2748,11 +3761,31 @@
                 ></span>
               </td>
               <td><code>rgba(0, 0, 0, 0.8)</code></td>
-              <td>2</td>
+              <td>1</td>
+              <td><b>アイコンのボタン</b>：ImageViewer</td>
+            </tr>
+            <tr>
               <td>
-                <b>アイコンのボタン</b>：ImageViewer ／
-                <b>ボタン</b>：AdvertiseVideo
+                <span
+                  style="
+                    display: inline-block;
+                    background: #8a8f9a;
+                    border-radius: 6px;
+                    padding: 0;
+                  "
+                  ><span
+                    class="demo"
+                    style="
+                      background: rgba(0, 0, 0, 0.6);
+                      width: 56px;
+                      border-radius: 6px;
+                    "
+                  ></span
+                ></span>
               </td>
+              <td><code>rgba(0, 0, 0, 0.6)</code></td>
+              <td>1</td>
+              <td><b>ボタン</b>：AdvertiseVideo</td>
             </tr>
             <tr>
               <td>
@@ -2797,7 +3830,8 @@
               <td><code>rgb(245, 250, 255)</code></td>
               <td>3</td>
               <td>
-                <b>行・項目・カード</b>：Manage（管理画面のカード）・MediaLink・QuipMedia
+                <b>行・項目・カード</b
+                >：Manage（管理画面のカード）・MediaLink・QuipMedia
               </td>
             </tr>
             <tr>
@@ -2817,11 +3851,11 @@
               <td><code>rgb(235, 245, 255)</code></td>
               <td>15</td>
               <td>
-                <b>行・項目・カード</b
-                >：Edit（プレイリスト・シリーズの行 2 か所）・Collection・Relation・Children・Hashtags・ColorSelect・ImageListEditor・ActionList・EditArea・LyricEditor
-                ／ <b>メニュー・ナビ</b>：SectionNav（戻る）・SideMenu（2 か所）・SearchTagBar（矢印）
+                <b>行・項目・カード</b>：Edit（プレイリスト・シリーズの行 2
+                か所）・Collection・Relation・Children・Hashtags・ColorSelect・ImageListEditor・ActionList・EditArea・LyricEditor
+                ／ <b>メニュー・ナビ</b>：SectionNav（戻る）・SideMenu（2
+                か所）・SearchTagBar（矢印）
               </td>
-
             </tr>
             <tr>
               <td>
@@ -2840,7 +3874,10 @@
               <td><code>rgb(220, 235, 255)</code></td>
               <td>3</td>
               <td>
-                <b>アイコンのボタン</b>：ButtonTrash（blue）・ButtonLink（blue） ／ <b>行・項目・カード</b>：Reaction（チャットのスタンプ）・LyricEditor（-0.1・+0.1）
+                <b>アイコンのボタン</b>：ButtonTrash（blue）・ButtonLink（blue）
+                ／
+                <b>行・項目・カード</b
+                >：Reaction（チャットのスタンプ）・LyricEditor（-0.1・+0.1）
               </td>
             </tr>
             <tr>
@@ -2861,8 +3898,8 @@
               <td>6</td>
               <td>
                 <b>アイコンのボタン</b>：Popup ／
-                <b>ボタン</b>：Button・PageButton・SendButton・Quip
-                ／ <b>その他</b>：Resizer
+                <b>ボタン</b>：Button・PageButton・SendButton・Quip ／
+                <b>その他</b>：Resizer
               </td>
             </tr>
             <tr>
@@ -2887,7 +3924,9 @@
               <td><code>rgba(0, 105, 255, 0.6)</code></td>
               <td>7</td>
               <td>
-                <b>アイコンのボタン</b>：ButtonClose（dark・dark_gray）・ButtonExpand（dark）・ButtonCircle（image）・MiniPlayer・Video（バーのボタン）・ImageViewer ／ <b>リンク・文字</b>：BlogArticle
+                <b>アイコンのボタン</b
+                >：ButtonClose（dark・dark_gray）・ButtonExpand（dark）・ButtonCircle（image）・MiniPlayer・Video（バーのボタン）・ImageViewer
+                ／ <b>リンク・文字</b>：BlogArticle
               </td>
             </tr>
             <tr>
@@ -2912,7 +3951,8 @@
               <td><code>rgba(0, 105, 255, 0.4)</code></td>
               <td>3</td>
               <td>
-                <b>その他</b>：Audio・MiniPlayer（プレイリストのパネルの行）・Video（設定のメニュー）
+                <b>その他</b
+                >：Audio・MiniPlayer（プレイリストのパネルの行）・Video（設定のメニュー）
               </td>
             </tr>
             <tr>
@@ -2935,6 +3975,24 @@
             </tr>
             <tr class="grp">
               <td colspan="4">紫</td>
+            </tr>
+            <tr>
+              <td>
+                <span
+                  style="display: inline-block; border-radius: 6px; padding: 0"
+                  ><span
+                    class="demo"
+                    style="
+                      background: rgb(245, 240, 255);
+                      width: 56px;
+                      border-radius: 6px;
+                    "
+                  ></span
+                ></span>
+              </td>
+              <td><code>rgb(245, 240, 255)</code></td>
+              <td>1</td>
+              <td><b>アイコンのボタン</b>：TextEditor（AI）</td>
             </tr>
             <tr>
               <td>
@@ -3017,7 +4075,12 @@
             <tr>
               <td>
                 <span
-                  style="display: inline-block; border-radius: 6px; padding: 0; border: 1px solid rgb(230, 230, 230)"
+                  style="
+                    display: inline-block;
+                    border-radius: 6px;
+                    padding: 0;
+                    border: 1px solid rgb(230, 230, 230);
+                  "
                   ><span
                     class="demo"
                     style="
@@ -3030,7 +4093,9 @@
               </td>
               <td><code>rgb(255, 250, 245)</code></td>
               <td>1</td>
-              <td><b>行・項目・カード</b>：Relation（関連作品の一覧の親作品の帯）</td>
+              <td>
+                <b>行・項目・カード</b>：Relation（関連作品の一覧の親作品の帯）
+              </td>
             </tr>
             <tr>
               <td>
@@ -3143,7 +4208,13 @@
             </tr>
             <tr>
               <td>
-                <span style="padding: 2px 6px; font-weight: 600; color: rgb(255, 255, 255); background: rgb(0, 0, 0)"
+                <span
+                  style="
+                    padding: 2px 6px;
+                    font-weight: 600;
+                    color: rgb(255, 255, 255);
+                    background: rgb(0, 0, 0);
+                  "
                   >あア Abc</span
                 >
               </td>
@@ -3156,7 +4227,13 @@
             </tr>
             <tr>
               <td>
-                <span style="padding: 2px 6px; font-weight: 600; color: rgba(255, 255, 255, 0.9); background: rgb(0, 0, 0)"
+                <span
+                  style="
+                    padding: 2px 6px;
+                    font-weight: 600;
+                    color: rgba(255, 255, 255, 0.9);
+                    background: rgb(0, 0, 0);
+                  "
                   >あア Abc</span
                 >
               </td>
@@ -3173,7 +4250,9 @@
               <td><code>rgb(100, 100, 100)</code></td>
               <td>4</td>
               <td>
-                <b>アイコンのボタン</b>：ButtonClose・ButtonExpand（white）・ActionButton ／ <b>タブ</b>：Tabs
+                <b>アイコンのボタン</b
+                >：ButtonClose・ButtonExpand（white）・ActionButton ／
+                <b>タブ</b>：Tabs
               </td>
             </tr>
             <tr>
@@ -3187,7 +4266,16 @@
               <td>
                 <b>アイコンのボタン</b>：ButtonExpand（gray）・ImageViewer
               </td>
-
+            </tr>
+            <tr>
+              <td>
+                <span style="font-weight: 600; color: rgb(50, 50, 50)"
+                  >あア Abc</span
+                >
+              </td>
+              <td><code>rgb(50, 50, 50)</code></td>
+              <td>1</td>
+              <td><b>行・項目・カード</b>：Series</td>
             </tr>
             <tr class="grp">
               <td colspan="4">青</td>
@@ -3199,9 +4287,13 @@
                 >
               </td>
               <td><code>rgb(40, 130, 250)</code></td>
-              <td>12</td>
+              <td>13</td>
               <td>
-                <b>アイコンのボタン</b>：ButtonLink ／ <b>行・項目・カード</b>：Manage（管理画面のカードのアイコン）・Analytics・Children・ImageListEditor・EditArea・Relation ／ <b>メニュー・ナビ</b>：SearchTagBar・SectionNav ／ <b>リンク・文字</b>：Hashtags
+                <b>アイコンのボタン</b>：ButtonLink ／
+                <b>行・項目・カード</b
+                >：Manage（管理画面のカードのアイコン）・Analytics・Children・ImageListEditor・EditArea・Relation
+                ／ <b>メニュー・ナビ</b>：SearchTagBar・SectionNav ／
+                <b>リンク・文字</b>：Hashtags・Badge
               </td>
             </tr>
             <tr>
@@ -3227,7 +4319,10 @@
               <td><code>rgb(40, 100, 200)</code></td>
               <td>4</td>
               <td>
-                <b>アイコンのボタン</b>：LyricEditor の「行を追加」（mixin の row_gray・blue） ／ <b>行・項目・カード</b>：QuipMedia（検索のアイコン） ／ <b>リンク・文字</b>：TextLink
+                <b>アイコンのボタン</b>：LyricEditor の「行を追加」（mixin の
+                row_gray・blue） ／
+                <b>行・項目・カード</b>：QuipMedia（検索のアイコン） ／
+                <b>リンク・文字</b>：TextLink
               </td>
             </tr>
             <tr>
@@ -3251,10 +4346,7 @@
               </td>
               <td><code>rgb(255, 100, 100)</code></td>
               <td>1</td>
-              <td>
-                <b>アイコンのボタン</b
-                >：CountLike
-              </td>
+              <td><b>アイコンのボタン</b>：CountLike</td>
             </tr>
             <tr>
               <td>
@@ -3264,10 +4356,7 @@
               </td>
               <td><code>rgb(200, 30, 45)</code></td>
               <td>1</td>
-              <td>
-                <b>アイコンのボタン</b
-                >：ButtonTrash
-              </td>
+              <td><b>アイコンのボタン</b>：ButtonTrash</td>
             </tr>
             <tr class="grp">
               <td colspan="4">橙・黄</td>
@@ -3280,9 +4369,7 @@
               </td>
               <td><code>rgb(255, 220, 0)</code></td>
               <td>1</td>
-              <td>
-                <b>アイコンのボタン</b>：SearchBar
-              </td>
+              <td><b>アイコンのボタン</b>：SearchBar</td>
             </tr>
             <tr>
               <td>
@@ -3302,10 +4389,23 @@
               </td>
               <td><code>rgb(210, 140, 0)</code></td>
               <td>1</td>
-              <td><b>アイコンのボタン</b>：Relation（関連作品の一覧の親作品の帯の矢印）</td>
+              <td>
+                <b>アイコンのボタン</b
+                >：Relation（関連作品の一覧の親作品の帯の矢印）
+              </td>
             </tr>
             <tr class="grp">
               <td colspan="4">緑・青緑</td>
+            </tr>
+            <tr>
+              <td>
+                <span style="font-weight: 600; color: rgb(0, 240, 240)"
+                  >あア Abc</span
+                >
+              </td>
+              <td><code>rgb(0, 240, 240)</code></td>
+              <td>1</td>
+              <td><b>リンク・文字</b>：MiniPlayer（Title）</td>
             </tr>
             <tr>
               <td>
@@ -3520,7 +4620,9 @@
             >background</code
           >
           の
-          Props（<code>white</code>・<code>gray</code>・<code>row_gray</code>・<code>blue</code>・<code>dark</code>・<code>dark_gray</code>・<code>image</code>）で選びます。<code>row_gray</code>・<code>blue</code>
+          Props（<code>white</code>・<code>gray</code>・<code>row_gray</code>・<code>blue</code>・<code>dark</code>・<code>dark_gray</code>・<code>image</code>）で選びます。<code>row_gray</code>・<code
+            >blue</code
+          >
           は、行のホバーが灰色・青のときに使います。詳細の矢印（<code>ButtonLink</code>）は、ホバーの色だけ
           <code>rgb(40, 130, 250)</code> にしています。初期値は、×
           と開く／閉じるが <code>white</code>、丸ボタンが
@@ -3535,9 +4637,9 @@
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="currentColor"
-                stroke="currentColor"
-                stroke-width="0.25"
-                stroke-linejoin="round"
+                  stroke="currentColor"
+                  stroke-width="0.25"
+                  stroke-linejoin="round"
                   viewBox="0 0 16 16"
                   width="16"
                   height="16"
@@ -3603,9 +4705,9 @@
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="currentColor"
-                stroke="currentColor"
-                stroke-width="0.25"
-                stroke-linejoin="round"
+                  stroke="currentColor"
+                  stroke-width="0.25"
+                  stroke-linejoin="round"
                   viewBox="0 0 16 16"
                   width="16"
                   height="16"
@@ -3671,9 +4773,9 @@
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="currentColor"
-                stroke="currentColor"
-                stroke-width="0.25"
-                stroke-linejoin="round"
+                  stroke="currentColor"
+                  stroke-width="0.25"
+                  stroke-linejoin="round"
                   viewBox="0 0 16 16"
                   width="16"
                   height="16"
@@ -3739,9 +4841,9 @@
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="currentColor"
-                stroke="currentColor"
-                stroke-width="0.25"
-                stroke-linejoin="round"
+                  stroke="currentColor"
+                  stroke-width="0.25"
+                  stroke-linejoin="round"
                   viewBox="0 0 16 16"
                   width="16"
                   height="16"
@@ -3749,12 +4851,13 @@
                   <path
                     d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"
                   ></path>
-                </svg></button></span
-            >
+                </svg></button
+            ></span>
           </div>
           <small
             >ふだん rgb(220, 220, 220)<br />ホバー rgb(255, 255, 255)<br />ホバーの背景
-            rgba(0, 105, 255, 0.6)<br />ミニプレイヤーの ×（<code>dark_gray</code>）</small
+            rgba(0, 105, 255, 0.6)<br />ミニプレイヤーの
+            ×（<code>dark_gray</code>）</small
           >
         </div>
         <div class="row">
@@ -3775,9 +4878,9 @@
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="currentColor"
-                stroke="currentColor"
-                stroke-width="0.25"
-                stroke-linejoin="round"
+                  stroke="currentColor"
+                  stroke-width="0.25"
+                  stroke-linejoin="round"
                   viewBox="0 0 16 16"
                   width="16"
                   height="16"
@@ -3905,75 +5008,126 @@
           <code>開く／閉じるの大きさ</code>
           <div class="sg-expand">
             <button class="expand s white">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="currentColor"
-                  viewBox="0 0 16 16"
-                  width="18"
-                  height="18"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    d="M3.646 9.146a.5.5 0 0 1 .708 0L8 12.793l3.646-3.647a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 0-.708m0-2.292a.5.5 0 0 0 .708 0L8 3.207l3.646 3.647a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 0 0 0 .708"
-                  ></path>
-                </svg></button
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor"
+                viewBox="0 0 16 16"
+                width="18"
+                height="18"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M3.646 9.146a.5.5 0 0 1 .708 0L8 12.793l3.646-3.647a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 0-.708m0-2.292a.5.5 0 0 0 .708 0L8 3.207l3.646 3.647a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 0 0 0 .708"
+                ></path>
+              </svg></button
             ><button class="expand s white">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="currentColor"
-                  viewBox="0 0 16 16"
-                  width="18"
-                  height="18"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    d="M3.646 13.854a.5.5 0 0 0 .708 0L8 10.207l3.646 3.647a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 0 0 0 .708m0-11.708a.5.5 0 0 1 .708 0L8 5.793l3.646-3.647a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 0-.708"
-                  ></path>
-                </svg></button
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor"
+                viewBox="0 0 16 16"
+                width="18"
+                height="18"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M3.646 13.854a.5.5 0 0 0 .708 0L8 10.207l3.646 3.647a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 0 0 0 .708m0-11.708a.5.5 0 0 1 .708 0L8 5.793l3.646-3.647a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 0-.708"
+                ></path>
+              </svg></button
             ><button class="expand m white">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="currentColor"
-                  viewBox="0 0 16 16"
-                  width="20"
-                  height="20"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    d="M3.646 9.146a.5.5 0 0 1 .708 0L8 12.793l3.646-3.647a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 0-.708m0-2.292a.5.5 0 0 0 .708 0L8 3.207l3.646 3.647a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 0 0 0 .708"
-                  ></path>
-                </svg></button
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor"
+                viewBox="0 0 16 16"
+                width="20"
+                height="20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M3.646 9.146a.5.5 0 0 1 .708 0L8 12.793l3.646-3.647a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 0-.708m0-2.292a.5.5 0 0 0 .708 0L8 3.207l3.646 3.647a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 0 0 0 .708"
+                ></path>
+              </svg></button
             ><button class="expand m white">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="currentColor"
-                  viewBox="0 0 16 16"
-                  width="20"
-                  height="20"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    d="M3.646 13.854a.5.5 0 0 0 .708 0L8 10.207l3.646 3.647a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 0 0 0 .708m0-11.708a.5.5 0 0 1 .708 0L8 5.793l3.646-3.647a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 0-.708"
-                  ></path>
-                </svg></button
-            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor"
+                viewBox="0 0 16 16"
+                width="20"
+                height="20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M3.646 13.854a.5.5 0 0 0 .708 0L8 10.207l3.646 3.647a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 0 0 0 .708m0-11.708a.5.5 0 0 1 .708 0L8 5.793l3.646-3.647a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 0-.708"
+                ></path>
+              </svg>
+            </button>
           </div>
         </div>
         <div class="row">
           <code>ButtonTrash</code>
           <div class="bgrow" style="background: #fff">
-            <span class="sg-trash"><button class="trash white"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="16" height="16"><path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"></path><path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"></path></svg></button></span
-            ><span class="sg-trash"><button class="trash gray"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="16" height="16"><path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"></path><path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"></path></svg></button></span
-            ><span class="sg-trash"><button class="trash blue"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="16" height="16"><path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"></path><path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"></path></svg></button></span>
+            <span class="sg-trash"
+              ><button class="trash white">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="currentColor"
+                  viewBox="0 0 16 16"
+                  width="16"
+                  height="16"
+                >
+                  <path
+                    d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"
+                  ></path>
+                  <path
+                    d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"
+                  ></path>
+                </svg></button></span
+            ><span class="sg-trash"
+              ><button class="trash gray">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="currentColor"
+                  viewBox="0 0 16 16"
+                  width="16"
+                  height="16"
+                >
+                  <path
+                    d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"
+                  ></path>
+                  <path
+                    d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"
+                  ></path>
+                </svg></button></span
+            ><span class="sg-trash"
+              ><button class="trash blue">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="currentColor"
+                  viewBox="0 0 16 16"
+                  width="16"
+                  height="16"
+                >
+                  <path
+                    d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"
+                  ></path>
+                  <path
+                    d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"
+                  ></path>
+                </svg></button
+            ></span>
           </div>
         </div>
       </section>
       <section>
         <h2>バッジ</h2>
         <p class="note">
-          アイコンと文字のセット（<code>parts/Badge</code>）。<code>color</code> は
-          <code>gray</code>・<code>dark</code>・<code>blue</code>・<code>green</code>・<code>yellow</code>・<code>orange</code>・<code>red</code>・<code>purple</code>
-          で、必須。アイコンは任意。<code>onClick</code> を渡すと、押せるバッジになり、ホバーで文字が青・背景が薄い青になる（ハッシュタグ）。
+          アイコンと文字のセット（<code>parts/Badge</code>）。<code>color</code>
+          は
+          <code>gray</code
+          >・<code>dark</code>・<code>blue</code>・<code>green</code>・<code>yellow</code>・<code>orange</code>・<code>red</code>・<code
+            >purple</code
+          >
+          で、必須。アイコンは任意。<code>onClick</code>
+          を渡すと、押せるバッジになり、ホバーで文字が青・背景が薄い青になる（ハッシュタグ）。
         </p>
         <div class="row" style="margin-top: 12px; margin-bottom: 8px">
           <div class="sg-badge">
@@ -3990,7 +5144,23 @@
         </div>
         <div class="row">
           <div class="sg-badge">
-            <span class="badge yellow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="12" height="12"><path fill="rgb(255, 200, 0)" d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01z" /><path fill="rgb(255, 255, 255)" d="M6.157 10.939c-.162.083-.346-.063-.313-.249l.349-1.987L4.713 7.294c-.138-.132-.066-.373.119-.399l2.057-.292L7.806 4.785c.083-.164.307-.164.389 0l.917 1.817 2.057.292c.185.026.257.267.118.399l-1.479 1.41.349 1.987c.033.186-.151.332-.313.249L8 9.991l-1.843.948z" /></svg>親作品</span>
+            <span class="badge yellow"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 16 16"
+                width="12"
+                height="12"
+              >
+                <path
+                  fill="rgb(255, 200, 0)"
+                  d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01z"
+                />
+                <path
+                  fill="rgb(255, 255, 255)"
+                  d="M6.157 10.939c-.162.083-.346-.063-.313-.249l.349-1.987L4.713 7.294c-.138-.132-.066-.373.119-.399l2.057-.292L7.806 4.785c.083-.164.307-.164.389 0l.917 1.817 2.057.292c.185.026.257.267.118.399l-1.479 1.41.349 1.987c.033.186-.151.332-.313.249L8 9.991l-1.843.948z"
+                /></svg
+              >親作品</span
+            >
           </div>
         </div>
       </section>
@@ -3999,30 +5169,229 @@
         <h3>フォーム</h3>
         <div class="row" style="align-items: flex-start">
           <code>Input</code>
-          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">タイトル<span class="required">*</span></label><input class="input " placeholder="入力してください" /></div></div><small>通常（必須）</small></div>
-          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">タイトル</label><input class="input " value="入力した文字" /></div></div><small>入力済み</small></div>
-          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">タイトル</label><input class="input focus" value="入力した文字" /></div></div><small>フォーカス</small></div>
-          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">タイトル</label><input class="input error" value="入力ミス" /><p class="error_text">エラーの文言</p></div></div><small>エラー</small></div>
-          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">タイトル</label><input class="input " value="変えられません" disabled /></div></div><small>無効</small></div>
+          <div class="st">
+            <div
+              class="sg-input fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box">
+                <label class="label"
+                  >タイトル<span class="required">*</span></label
+                ><input class="input" placeholder="入力してください" />
+              </div>
+            </div>
+            <small>通常（必須）</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-input fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box">
+                <label class="label">タイトル</label
+                ><input class="input" value="入力した文字" />
+              </div>
+            </div>
+            <small>入力済み</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-input fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box">
+                <label class="label">タイトル</label
+                ><input class="input focus" value="入力した文字" />
+              </div>
+            </div>
+            <small>フォーカス</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-input fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box">
+                <label class="label">タイトル</label
+                ><input class="input error" value="入力ミス" />
+                <p class="error_text">エラーの文言</p>
+              </div>
+            </div>
+            <small>エラー</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-input fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box">
+                <label class="label">タイトル</label
+                ><input class="input" value="変えられません" disabled />
+              </div>
+            </div>
+            <small>無効</small>
+          </div>
         </div>
         <div class="row" style="align-items: flex-start">
           <code>Password</code>
-          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">パスワード<span class="required">*</span></label><input class="input " type="password" value="password123" /></div></div><small>通常</small></div>
-          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">パスワード<span class="required">*</span></label><input class="input focus" type="password" value="password123" /></div></div><small>フォーカス</small></div>
-          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">パスワード<span class="required">*</span></label><input class="input error" type="password" value="abc" /><p class="error_text">エラーの文言</p></div></div><small>エラー</small></div>
+          <div class="st">
+            <div
+              class="sg-input fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box">
+                <label class="label"
+                  >パスワード<span class="required">*</span></label
+                ><input class="input" type="password" value="password123" />
+              </div>
+            </div>
+            <small>通常</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-input fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box">
+                <label class="label"
+                  >パスワード<span class="required">*</span></label
+                ><input
+                  class="input focus"
+                  type="password"
+                  value="password123"
+                />
+              </div>
+            </div>
+            <small>フォーカス</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-input fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box">
+                <label class="label"
+                  >パスワード<span class="required">*</span></label
+                ><input class="input error" type="password" value="abc" />
+                <p class="error_text">エラーの文言</p>
+              </div>
+            </div>
+            <small>エラー</small>
+          </div>
         </div>
         <div class="row" style="align-items: flex-start">
           <code>File</code>
-          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">ファイル</label><input class="input " placeholder="ファイルを選択" readonly /></div></div><small>通常</small></div>
-          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">ファイル</label><input class="input " value="image.png" readonly /></div></div><small>選択済み</small></div>
-          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">ファイル</label><input class="input error" placeholder="ファイルを選択" readonly /><p class="error_text">エラーの文言</p></div></div><small>エラー</small></div>
+          <div class="st">
+            <div
+              class="sg-input fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box">
+                <label class="label">ファイル</label
+                ><input class="input" placeholder="ファイルを選択" readonly />
+              </div>
+            </div>
+            <small>通常</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-input fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box">
+                <label class="label">ファイル</label
+                ><input class="input" value="image.png" readonly />
+              </div>
+            </div>
+            <small>選択済み</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-input fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box">
+                <label class="label">ファイル</label
+                ><input
+                  class="input error"
+                  placeholder="ファイルを選択"
+                  readonly
+                />
+                <p class="error_text">エラーの文言</p>
+              </div>
+            </div>
+            <small>エラー</small>
+          </div>
         </div>
         <div class="row" style="align-items: flex-start">
           <code>Textarea</code>
-          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">説明</label><textarea class="input " rows="2" style="height: auto; min-height: 36px; resize: none" placeholder="入力してください"></textarea></div></div><small>通常</small></div>
-          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">説明</label><textarea class="input focus" rows="2" style="height: auto; min-height: 36px; resize: none" ></textarea></div></div><small>フォーカス</small></div>
-          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">説明</label><textarea class="input error" rows="2" style="height: auto; min-height: 36px; resize: none" ></textarea><p class="error_text">エラーの文言</p></div></div><small>エラー</small></div>
-          <div class="st"><div class="sg-input fw" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">説明</label><textarea class="input " rows="2" style="height: auto; min-height: 36px; resize: none" disabled></textarea></div></div><small>無効</small></div>
+          <div class="st">
+            <div
+              class="sg-input fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box">
+                <label class="label">説明</label
+                ><textarea
+                  class="input"
+                  rows="2"
+                  style="height: auto; min-height: 36px; resize: none"
+                  placeholder="入力してください"
+                ></textarea>
+              </div>
+            </div>
+            <small>通常</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-input fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box">
+                <label class="label">説明</label
+                ><textarea
+                  class="input focus"
+                  rows="2"
+                  style="height: auto; min-height: 36px; resize: none"
+                ></textarea>
+              </div>
+            </div>
+            <small>フォーカス</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-input fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box">
+                <label class="label">説明</label
+                ><textarea
+                  class="input error"
+                  rows="2"
+                  style="height: auto; min-height: 36px; resize: none"
+                ></textarea>
+                <p class="error_text">エラーの文言</p>
+              </div>
+            </div>
+            <small>エラー</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-input fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box">
+                <label class="label">説明</label
+                ><textarea
+                  class="input"
+                  rows="2"
+                  style="height: auto; min-height: 36px; resize: none"
+                  disabled
+                ></textarea>
+              </div>
+            </div>
+            <small>無効</small>
+          </div>
         </div>
         <div class="row">
           <code>Search</code>
@@ -4046,65 +5415,917 @@
         </div>
         <div class="row" style="align-items: flex-start">
           <code>Select（size="m"・高さ 36px・初めの大きさ）</code>
-          <div class="st"><div class="sg-select fw" style="display: block; width: 200px; flex: none"><div class="box m"><label class="label">チャンネル</label><div class="select_box"><select class="select " ><option>MyUs</option><option>Studio</option></select><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="10" height="10"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" /></svg></div></div></div><small>通常</small></div>
-          <div class="st"><div class="sg-select fw" style="display: block; width: 200px; flex: none"><div class="box m"><label class="label">チャンネル</label><div class="select_box"><select class="select focus" ><option>MyUs</option><option>Studio</option></select><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="10" height="10"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" /></svg></div></div></div><small>フォーカス</small></div>
-          <div class="st"><div class="sg-select fw" style="display: block; width: 200px; flex: none"><div class="box m"><label class="label">チャンネル</label><div class="select_box"><select class="select error" ><option>MyUs</option><option>Studio</option></select><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="10" height="10"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" /></svg></div><p class="error_text">エラーの文言</p></div></div><small>エラー</small></div>
-          <div class="st"><div class="sg-select fw" style="display: block; width: 200px; flex: none"><div class="box m"><label class="label">チャンネル</label><div class="select_box"><select class="select " disabled><option>MyUs</option><option>Studio</option></select><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="10" height="10"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" /></svg></div></div></div><small>無効</small></div>
+          <div class="st">
+            <div
+              class="sg-select fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box m">
+                <label class="label">チャンネル</label>
+                <div class="select_box">
+                  <select class="select">
+                    <option>MyUs</option>
+                    <option>Studio</option></select
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                    width="10"
+                    height="10"
+                  >
+                    <path
+                      d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <small>通常</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-select fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box m">
+                <label class="label">チャンネル</label>
+                <div class="select_box">
+                  <select class="select focus">
+                    <option>MyUs</option>
+                    <option>Studio</option></select
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                    width="10"
+                    height="10"
+                  >
+                    <path
+                      d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <small>フォーカス</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-select fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box m">
+                <label class="label">チャンネル</label>
+                <div class="select_box">
+                  <select class="select error">
+                    <option>MyUs</option>
+                    <option>Studio</option></select
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                    width="10"
+                    height="10"
+                  >
+                    <path
+                      d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"
+                    />
+                  </svg>
+                </div>
+                <p class="error_text">エラーの文言</p>
+              </div>
+            </div>
+            <small>エラー</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-select fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box m">
+                <label class="label">チャンネル</label>
+                <div class="select_box">
+                  <select class="select" disabled>
+                    <option>MyUs</option>
+                    <option>Studio</option></select
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                    width="10"
+                    height="10"
+                  >
+                    <path
+                      d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <small>無効</small>
+          </div>
         </div>
         <div class="row" style="align-items: flex-start">
           <code>Select（size="s"・高さ 28px・文字 12px）</code>
-          <div class="st"><div class="sg-select fw" style="display: block; width: 200px; flex: none"><div class="box s"><label class="label">チャンネル</label><div class="select_box"><select class="select " ><option>MyUs</option><option>Studio</option></select><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="10" height="10"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" /></svg></div></div></div><small>通常</small></div>
-          <div class="st"><div class="sg-select fw" style="display: block; width: 200px; flex: none"><div class="box s"><label class="label">チャンネル</label><div class="select_box"><select class="select focus" ><option>MyUs</option><option>Studio</option></select><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="10" height="10"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" /></svg></div></div></div><small>フォーカス</small></div>
-          <div class="st"><div class="sg-select fw" style="display: block; width: 200px; flex: none"><div class="box s"><label class="label">チャンネル</label><div class="select_box"><select class="select error" ><option>MyUs</option><option>Studio</option></select><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="10" height="10"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" /></svg></div><p class="error_text">エラーの文言</p></div></div><small>エラー</small></div>
-          <div class="st"><div class="sg-select fw" style="display: block; width: 200px; flex: none"><div class="box s"><label class="label">チャンネル</label><div class="select_box"><select class="select " disabled><option>MyUs</option><option>Studio</option></select><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="10" height="10"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z" /></svg></div></div></div><small>無効</small></div>
+          <div class="st">
+            <div
+              class="sg-select fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box s">
+                <label class="label">チャンネル</label>
+                <div class="select_box">
+                  <select class="select">
+                    <option>MyUs</option>
+                    <option>Studio</option></select
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                    width="10"
+                    height="10"
+                  >
+                    <path
+                      d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <small>通常</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-select fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box s">
+                <label class="label">チャンネル</label>
+                <div class="select_box">
+                  <select class="select focus">
+                    <option>MyUs</option>
+                    <option>Studio</option></select
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                    width="10"
+                    height="10"
+                  >
+                    <path
+                      d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <small>フォーカス</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-select fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box s">
+                <label class="label">チャンネル</label>
+                <div class="select_box">
+                  <select class="select error">
+                    <option>MyUs</option>
+                    <option>Studio</option></select
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                    width="10"
+                    height="10"
+                  >
+                    <path
+                      d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"
+                    />
+                  </svg>
+                </div>
+                <p class="error_text">エラーの文言</p>
+              </div>
+            </div>
+            <small>エラー</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-select fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box s">
+                <label class="label">チャンネル</label>
+                <div class="select_box">
+                  <select class="select" disabled>
+                    <option>MyUs</option>
+                    <option>Studio</option></select
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                    width="10"
+                    height="10"
+                  >
+                    <path
+                      d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <small>無効</small>
+          </div>
+        </div>
+        <div class="row" style="align-items: flex-start">
+          <code>Select（color="purple"・AiProviderSelect）</code>
+          <div class="st">
+            <div
+              class="sg-select fw"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box m purple">
+                <label class="label">チャンネル</label>
+                <div class="select_box">
+                  <select class="select focus">
+                    <option>MyUs</option>
+                    <option>Studio</option></select
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                    width="10"
+                    height="10"
+                  >
+                    <path
+                      d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <small>フォーカス</small>
+          </div>
         </div>
         <div class="row" style="align-items: flex-start">
           <code>DateSelect</code>
-          <div class="st"><div class="sg-date" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">公開日</label><div class="field"><button type="button" class="input placeholder" >日付を選択</button><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="16" height="16" class="calendar"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z" /></svg></div></div></div><small>空</small></div>
-          <div class="st"><div class="sg-date" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">公開日</label><div class="field"><button type="button" class="input " >2026/12/14</button><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="16" height="16" class="calendar"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z" /></svg></div></div></div><small>入力済み</small></div>
-          <div class="st"><div class="sg-date" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">公開日</label><div class="field"><button type="button" class="input active" >2026/12/14</button><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="16" height="16" class="calendar"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z" /></svg></div></div></div><small>開いている</small></div>
-          <div class="st"><div class="sg-date" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">公開日</label><div class="field"><button type="button" class="input error" >2026/12/14</button><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="16" height="16" class="calendar"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z" /></svg></div></div></div><small>エラー</small></div>
-          <div class="st"><div class="sg-date" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">公開日</label><div class="field"><button type="button" class="input " disabled>2026/12/14</button><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="16" height="16" class="calendar"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z" /></svg></div></div></div><small>無効</small></div>
+          <div class="st">
+            <div
+              class="sg-date"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box">
+                <label class="label">公開日</label>
+                <div class="field">
+                  <button type="button" class="input placeholder">
+                    日付を選択</button
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                    width="16"
+                    height="16"
+                    class="calendar"
+                  >
+                    <path
+                      d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <small>空</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-date"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box">
+                <label class="label">公開日</label>
+                <div class="field">
+                  <button type="button" class="input">2026/12/14</button
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                    width="16"
+                    height="16"
+                    class="calendar"
+                  >
+                    <path
+                      d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <small>入力済み</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-date"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box">
+                <label class="label">公開日</label>
+                <div class="field">
+                  <button type="button" class="input active">2026/12/14</button
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                    width="16"
+                    height="16"
+                    class="calendar"
+                  >
+                    <path
+                      d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <small>開いている</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-date"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box">
+                <label class="label">公開日</label>
+                <div class="field">
+                  <button type="button" class="input error">2026/12/14</button
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                    width="16"
+                    height="16"
+                    class="calendar"
+                  >
+                    <path
+                      d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <small>エラー</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-date"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box">
+                <label class="label">公開日</label>
+                <div class="field">
+                  <button type="button" class="input" disabled>
+                    2026/12/14</button
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                    width="16"
+                    height="16"
+                    class="calendar"
+                  >
+                    <path
+                      d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <small>無効</small>
+          </div>
         </div>
         <div class="row">
           <code>ColorSelect</code>
-          <div class="st"><div class="sg-color" style="display: block; width: 200px; flex: none"><div class="color_select"><button type="button" class="select " ><span class="swatch" style="background: rgb(40, 130, 250)"></span><span class="label">ブルー</span></button></div></div><small>通常</small></div>
-          <div class="st"><div class="sg-color" style="display: block; width: 200px; flex: none"><div class="color_select"><button type="button" class="select open" ><span class="swatch" style="background: rgb(40, 130, 250)"></span><span class="label">ブルー</span></button></div></div><small>開いている</small></div>
-          <div class="st"><div class="sg-color" style="display: block; width: 200px; flex: none"><div class="color_select"><button type="button" class="select " disabled><span class="swatch" style="background: rgb(40, 130, 250)"></span><span class="label">ブルー</span></button></div></div><small>無効</small></div>
+          <div class="st">
+            <div
+              class="sg-color"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="color_select">
+                <button type="button" class="select">
+                  <span
+                    class="swatch"
+                    style="background: rgb(40, 130, 250)"
+                  ></span
+                  ><span class="label">ブルー</span>
+                </button>
+              </div>
+            </div>
+            <small>通常</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-color"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="color_select">
+                <button type="button" class="select open">
+                  <span
+                    class="swatch"
+                    style="background: rgb(40, 130, 250)"
+                  ></span
+                  ><span class="label">ブルー</span>
+                </button>
+              </div>
+            </div>
+            <small>開いている</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-color"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="color_select">
+                <button type="button" class="select" disabled>
+                  <span
+                    class="swatch"
+                    style="background: rgb(40, 130, 250)"
+                  ></span
+                  ><span class="label">ブルー</span>
+                </button>
+              </div>
+            </div>
+            <small>無効</small>
+          </div>
         </div>
         <div class="row">
           <code>ToggleField</code>
-          <div class="st"><div class="sg-tfield" style="display: block; width: 200px; flex: none"><div class="field "><span class="label">コメントを許可</span><div class="toggle"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="24" height="24"><path d="M11 4a4 4 0 0 1 0 8H8a5 5 0 0 0 2-4 5 5 0 0 0-2-4zm-6 8a4 4 0 1 1 0-8 4 4 0 0 1 0 8M0 8a5 5 0 0 0 5 5h6a5 5 0 0 0 0-10H5a5 5 0 0 0-5 5" /></svg></div></div></div><small>オフ</small></div>
-          <div class="st"><div class="sg-tfield" style="display: block; width: 200px; flex: none"><div class="field active"><span class="label">コメントを許可</span><div class="toggle"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="24" height="24"><path d="M5 3a5 5 0 0 0 0 10h6a5 5 0 0 0 0-10zm6 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8" /></svg></div></div></div><small>オン</small></div>
-          <div class="st"><div class="sg-tfield" style="display: block; width: 200px; flex: none"><div class="field disable"><span class="label">コメントを許可</span><div class="toggle"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="24" height="24"><path d="M11 4a4 4 0 0 1 0 8H8a5 5 0 0 0 2-4 5 5 0 0 0-2-4zm-6 8a4 4 0 1 1 0-8 4 4 0 0 1 0 8M0 8a5 5 0 0 0 5 5h6a5 5 0 0 0 0-10H5a5 5 0 0 0-5 5" /></svg></div></div></div><small>無効（オフ）</small></div>
-          <div class="st"><div class="sg-tfield" style="display: block; width: 200px; flex: none"><div class="field active disable"><span class="label">コメントを許可</span><div class="toggle"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="24" height="24"><path d="M5 3a5 5 0 0 0 0 10h6a5 5 0 0 0 0-10zm6 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8" /></svg></div></div></div><small>無効（オン）</small></div>
+          <div class="st">
+            <div
+              class="sg-tfield"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="field">
+                <span class="label">コメントを許可</span>
+                <div class="toggle">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                    width="24"
+                    height="24"
+                  >
+                    <path
+                      d="M11 4a4 4 0 0 1 0 8H8a5 5 0 0 0 2-4 5 5 0 0 0-2-4zm-6 8a4 4 0 1 1 0-8 4 4 0 0 1 0 8M0 8a5 5 0 0 0 5 5h6a5 5 0 0 0 0-10H5a5 5 0 0 0-5 5"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <small>オフ</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-tfield"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="field active">
+                <span class="label">コメントを許可</span>
+                <div class="toggle">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                    width="24"
+                    height="24"
+                  >
+                    <path
+                      d="M5 3a5 5 0 0 0 0 10h6a5 5 0 0 0 0-10zm6 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <small>オン</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-tfield"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="field disable">
+                <span class="label">コメントを許可</span>
+                <div class="toggle">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                    width="24"
+                    height="24"
+                  >
+                    <path
+                      d="M11 4a4 4 0 0 1 0 8H8a5 5 0 0 0 2-4 5 5 0 0 0-2-4zm-6 8a4 4 0 1 1 0-8 4 4 0 0 1 0 8M0 8a5 5 0 0 0 5 5h6a5 5 0 0 0 0-10H5a5 5 0 0 0-5 5"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <small>無効（オフ）</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-tfield"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="field active disable">
+                <span class="label">コメントを許可</span>
+                <div class="toggle">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                    width="24"
+                    height="24"
+                  >
+                    <path
+                      d="M5 3a5 5 0 0 0 0 10h6a5 5 0 0 0 0-10zm6 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <small>無効（オン）</small>
+          </div>
         </div>
         <div class="row" style="align-items: flex-start">
           <code>Membership</code>
-          <div class="st"><div class="sg-member" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">プラン</label><div class="member "><span>月額 500 円</span><span class="sg-button"><button type="button" class="button gold s"><span class="flex"><span>選ぶ</span></span></button></span></div></div></div><small>通常</small></div>
-          <div class="st"><div class="sg-member" style="display: block; width: 200px; flex: none"><div class="box"><label class="label">プラン</label><div class="member active"><span>月額 500 円</span><span class="sg-button"><button type="button" class="button gold s"><span class="flex"><span>選ぶ</span></span></button></span></div></div></div><small>選択中</small></div>
+          <div class="st">
+            <div
+              class="sg-member"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box">
+                <label class="label">プラン</label>
+                <div class="member">
+                  <span>月額 500 円</span
+                  ><span class="sg-button"
+                    ><button type="button" class="button gold s">
+                      <span class="flex"><span>選ぶ</span></span>
+                    </button></span
+                  >
+                </div>
+              </div>
+            </div>
+            <small>通常</small>
+          </div>
+          <div class="st">
+            <div
+              class="sg-member"
+              style="display: block; width: 200px; flex: none"
+            >
+              <div class="box">
+                <label class="label">プラン</label>
+                <div class="member active">
+                  <span>月額 500 円</span
+                  ><span class="sg-button"
+                    ><button type="button" class="button gold s">
+                      <span class="flex"><span>選ぶ</span></span>
+                    </button></span
+                  >
+                </div>
+              </div>
+            </div>
+            <small>選択中</small>
+          </div>
         </div>
         <div class="row">
           <code>CheckBox</code>
-          <div class="st"><div class="sg-check"><div class="checkbox"><span class="box"><input class="input" type="checkbox" id="sgcb1"  /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span><label class="label" for="sgcb1">公開する</label></div></div><small>未選択</small></div>
-          <div class="st"><div class="sg-check"><div class="checkbox"><span class="box"><input class="input" type="checkbox" id="sgcb2" checked  /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span><label class="label" for="sgcb2">公開する</label></div></div><small>選択</small></div>
-          <div class="st"><div class="sg-check"><div class="checkbox"><span class="box"><input class="input" type="checkbox" id="sgcb3" checked  data-indeterminate="1" /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span><label class="label" for="sgcb3">公開する</label></div></div><small>一部選択</small></div>
-          <div class="st"><div class="sg-check"><div class="checkbox"><span class="box"><input class="input" type="checkbox" id="sgcb4" disabled  /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span><label class="label" for="sgcb4">公開する</label></div></div><small>無効（未選択）</small></div>
-          <div class="st"><div class="sg-check"><div class="checkbox"><span class="box"><input class="input" type="checkbox" id="sgcb5" checked disabled  /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span><label class="label" for="sgcb5">公開する</label></div></div><small>無効（選択）</small></div>
+          <div class="st">
+            <div class="sg-check">
+              <div class="checkbox">
+                <span class="box"
+                  ><input class="input" type="checkbox" id="sgcb1" /><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 12 12"
+                    width="12"
+                    height="12"
+                    class="check"
+                  >
+                    <path
+                      d="M2.5 6.4l2.4 2.4 4.6-5"
+                      fill="none"
+                      stroke="white"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 12 12"
+                    width="12"
+                    height="12"
+                    class="dash"
+                  >
+                    <path
+                      d="M3 6h6"
+                      fill="none"
+                      stroke="white"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    /></svg></span
+                ><label class="label" for="sgcb1">公開する</label>
+              </div>
+            </div>
+            <small>未選択</small>
+          </div>
+          <div class="st">
+            <div class="sg-check">
+              <div class="checkbox">
+                <span class="box"
+                  ><input
+                    class="input"
+                    type="checkbox"
+                    id="sgcb2"
+                    checked /><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 12 12"
+                    width="12"
+                    height="12"
+                    class="check"
+                  >
+                    <path
+                      d="M2.5 6.4l2.4 2.4 4.6-5"
+                      fill="none"
+                      stroke="white"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 12 12"
+                    width="12"
+                    height="12"
+                    class="dash"
+                  >
+                    <path
+                      d="M3 6h6"
+                      fill="none"
+                      stroke="white"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    /></svg></span
+                ><label class="label" for="sgcb2">公開する</label>
+              </div>
+            </div>
+            <small>選択</small>
+          </div>
+          <div class="st">
+            <div class="sg-check">
+              <div class="checkbox">
+                <span class="box"
+                  ><input
+                    class="input"
+                    type="checkbox"
+                    id="sgcb3"
+                    checked
+                    data-indeterminate="1" /><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 12 12"
+                    width="12"
+                    height="12"
+                    class="check"
+                  >
+                    <path
+                      d="M2.5 6.4l2.4 2.4 4.6-5"
+                      fill="none"
+                      stroke="white"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 12 12"
+                    width="12"
+                    height="12"
+                    class="dash"
+                  >
+                    <path
+                      d="M3 6h6"
+                      fill="none"
+                      stroke="white"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    /></svg></span
+                ><label class="label" for="sgcb3">公開する</label>
+              </div>
+            </div>
+            <small>一部選択</small>
+          </div>
+          <div class="st">
+            <div class="sg-check">
+              <div class="checkbox">
+                <span class="box"
+                  ><input
+                    class="input"
+                    type="checkbox"
+                    id="sgcb4"
+                    disabled /><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 12 12"
+                    width="12"
+                    height="12"
+                    class="check"
+                  >
+                    <path
+                      d="M2.5 6.4l2.4 2.4 4.6-5"
+                      fill="none"
+                      stroke="white"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 12 12"
+                    width="12"
+                    height="12"
+                    class="dash"
+                  >
+                    <path
+                      d="M3 6h6"
+                      fill="none"
+                      stroke="white"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    /></svg></span
+                ><label class="label" for="sgcb4">公開する</label>
+              </div>
+            </div>
+            <small>無効（未選択）</small>
+          </div>
+          <div class="st">
+            <div class="sg-check">
+              <div class="checkbox">
+                <span class="box"
+                  ><input
+                    class="input"
+                    type="checkbox"
+                    id="sgcb5"
+                    checked
+                    disabled /><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 12 12"
+                    width="12"
+                    height="12"
+                    class="check"
+                  >
+                    <path
+                      d="M2.5 6.4l2.4 2.4 4.6-5"
+                      fill="none"
+                      stroke="white"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 12 12"
+                    width="12"
+                    height="12"
+                    class="dash"
+                  >
+                    <path
+                      d="M3 6h6"
+                      fill="none"
+                      stroke="white"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    /></svg></span
+                ><label class="label" for="sgcb5">公開する</label>
+              </div>
+            </div>
+            <small>無効（選択）</small>
+          </div>
         </div>
         <div class="row">
           <code>Radio</code>
-          <div class="st"><div class="sg-radio"><input type="radio" name="sgrd6" id="sgrd6" /><label class="label" for="sgrd6">公開</label></div><small>未選択</small></div>
-          <div class="st"><div class="sg-radio"><input type="radio" name="sgrd7" id="sgrd7" checked /><label class="label" for="sgrd7">公開</label></div><small>選択</small></div>
-          <div class="st"><div class="sg-radio"><input type="radio" name="sgrd8" id="sgrd8" disabled /><label class="label" for="sgrd8">公開</label></div><small>無効（未選択）</small></div>
-          <div class="st"><div class="sg-radio"><input type="radio" name="sgrd9" id="sgrd9" checked disabled /><label class="label" for="sgrd9">公開</label></div><small>無効（選択）</small></div>
+          <div class="st">
+            <div class="sg-radio">
+              <input type="radio" name="sgrd6" id="sgrd6" /><label
+                class="label"
+                for="sgrd6"
+                >公開</label
+              >
+            </div>
+            <small>未選択</small>
+          </div>
+          <div class="st">
+            <div class="sg-radio">
+              <input type="radio" name="sgrd7" id="sgrd7" checked /><label
+                class="label"
+                for="sgrd7"
+                >公開</label
+              >
+            </div>
+            <small>選択</small>
+          </div>
+          <div class="st">
+            <div class="sg-radio">
+              <input type="radio" name="sgrd8" id="sgrd8" disabled /><label
+                class="label"
+                for="sgrd8"
+                >公開</label
+              >
+            </div>
+            <small>無効（未選択）</small>
+          </div>
+          <div class="st">
+            <div class="sg-radio">
+              <input
+                type="radio"
+                name="sgrd9"
+                id="sgrd9"
+                checked
+                disabled
+              /><label class="label" for="sgrd9">公開</label>
+            </div>
+            <small>無効（選択）</small>
+          </div>
         </div>
         <div class="row">
           <code>Toggle</code>
-          <div class="st"><div class="sg-toggle"><div class="toggle active"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="25" height="25"><path d="M5 3a5 5 0 0 0 0 10h6a5 5 0 0 0 0-10zm6 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8" /></svg></div></div><small>オン</small></div>
-          <div class="st"><div class="sg-toggle"><div class="toggle "><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="25" height="25"><path d="M11 4a4 4 0 0 1 0 8H8a5 5 0 0 0 2-4 5 5 0 0 0-2-4zm-6 8a4 4 0 1 1 0-8 4 4 0 0 1 0 8M0 8a5 5 0 0 0 5 5h6a5 5 0 0 0 0-10H5a5 5 0 0 0-5 5" /></svg></div></div><small>オフ</small></div>
-          <div class="st"><div class="sg-toggle"><div class="toggle disable"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="25" height="25"><path d="M11 4a4 4 0 0 1 0 8H8a5 5 0 0 0 2-4 5 5 0 0 0-2-4zm-6 8a4 4 0 1 1 0-8 4 4 0 0 1 0 8M0 8a5 5 0 0 0 5 5h6a5 5 0 0 0 0-10H5a5 5 0 0 0-5 5" /></svg></div></div><small>無効（オフ）</small></div>
-          <div class="st"><div class="sg-toggle"><div class="toggle active disable"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="25" height="25"><path d="M5 3a5 5 0 0 0 0 10h6a5 5 0 0 0 0-10zm6 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8" /></svg></div></div><small>無効（オン）</small></div>
+          <div class="st">
+            <div class="sg-toggle">
+              <div class="toggle active">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="currentColor"
+                  viewBox="0 0 16 16"
+                  width="25"
+                  height="25"
+                >
+                  <path
+                    d="M5 3a5 5 0 0 0 0 10h6a5 5 0 0 0 0-10zm6 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8"
+                  />
+                </svg>
+              </div>
+            </div>
+            <small>オン</small>
+          </div>
+          <div class="st">
+            <div class="sg-toggle">
+              <div class="toggle">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="currentColor"
+                  viewBox="0 0 16 16"
+                  width="25"
+                  height="25"
+                >
+                  <path
+                    d="M11 4a4 4 0 0 1 0 8H8a5 5 0 0 0 2-4 5 5 0 0 0-2-4zm-6 8a4 4 0 1 1 0-8 4 4 0 0 1 0 8M0 8a5 5 0 0 0 5 5h6a5 5 0 0 0 0-10H5a5 5 0 0 0-5 5"
+                  />
+                </svg>
+              </div>
+            </div>
+            <small>オフ</small>
+          </div>
+          <div class="st">
+            <div class="sg-toggle">
+              <div class="toggle disable">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="currentColor"
+                  viewBox="0 0 16 16"
+                  width="25"
+                  height="25"
+                >
+                  <path
+                    d="M11 4a4 4 0 0 1 0 8H8a5 5 0 0 0 2-4 5 5 0 0 0-2-4zm-6 8a4 4 0 1 1 0-8 4 4 0 0 1 0 8M0 8a5 5 0 0 0 5 5h6a5 5 0 0 0 0-10H5a5 5 0 0 0-5 5"
+                  />
+                </svg>
+              </div>
+            </div>
+            <small>無効（オフ）</small>
+          </div>
+          <div class="st">
+            <div class="sg-toggle">
+              <div class="toggle active disable">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="currentColor"
+                  viewBox="0 0 16 16"
+                  width="25"
+                  height="25"
+                >
+                  <path
+                    d="M5 3a5 5 0 0 0 0 10h6a5 5 0 0 0 0-10zm6 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8"
+                  />
+                </svg>
+              </div>
+            </div>
+            <small>無効（オン）</small>
+          </div>
         </div>
         <h3>表</h3>
         <div class="sg-table">
@@ -4112,7 +6333,43 @@
             <table class="table">
               <thead class="thead">
                 <tr>
-                  <th class="th check_cell"><div class="sg-check"><div class="checkbox"><span class="box"><input class="input" type="checkbox" /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span></div></div></th>
+                  <th class="th check_cell">
+                    <div class="sg-check">
+                      <div class="checkbox">
+                        <span class="box"
+                          ><input class="input" type="checkbox" /><svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 12 12"
+                            width="12"
+                            height="12"
+                            class="check"
+                          >
+                            <path
+                              d="M2.5 6.4l2.4 2.4 4.6-5"
+                              fill="none"
+                              stroke="white"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            /></svg
+                          ><svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 12 12"
+                            width="12"
+                            height="12"
+                            class="dash"
+                          >
+                            <path
+                              d="M3 6h6"
+                              fill="none"
+                              stroke="white"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                            /></svg
+                        ></span>
+                      </div>
+                    </div>
+                  </th>
                   <th class="th">タイトル</th>
                   <th class="th">変換状態</th>
                   <th class="th th_right">閲覧数</th>
@@ -4120,7 +6377,43 @@
               </thead>
               <tbody>
                 <tr class="tr">
-                  <td class="td check_cell"><div class="sg-check"><div class="checkbox"><span class="box"><input class="input" type="checkbox" /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span></div></div></td>
+                  <td class="td check_cell">
+                    <div class="sg-check">
+                      <div class="checkbox">
+                        <span class="box"
+                          ><input class="input" type="checkbox" /><svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 12 12"
+                            width="12"
+                            height="12"
+                            class="check"
+                          >
+                            <path
+                              d="M2.5 6.4l2.4 2.4 4.6-5"
+                              fill="none"
+                              stroke="white"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            /></svg
+                          ><svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 12 12"
+                            width="12"
+                            height="12"
+                            class="dash"
+                          >
+                            <path
+                              d="M3 6h6"
+                              fill="none"
+                              stroke="white"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                            /></svg
+                        ></span>
+                      </div>
+                    </div>
+                  </td>
                   <td class="td">春の京都を歩く 4K 散歩</td>
                   <td class="td">
                     <span class="sg-badge"
@@ -4130,7 +6423,43 @@
                   <td class="td" style="text-align: right">18,420</td>
                 </tr>
                 <tr class="tr selected">
-                  <td class="td check_cell"><div class="sg-check"><div class="checkbox"><span class="box"><input class="input" type="checkbox" checked /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span></div></div></td>
+                  <td class="td check_cell">
+                    <div class="sg-check">
+                      <div class="checkbox">
+                        <span class="box"
+                          ><input class="input" type="checkbox" checked /><svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 12 12"
+                            width="12"
+                            height="12"
+                            class="check"
+                          >
+                            <path
+                              d="M2.5 6.4l2.4 2.4 4.6-5"
+                              fill="none"
+                              stroke="white"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            /></svg
+                          ><svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 12 12"
+                            width="12"
+                            height="12"
+                            class="dash"
+                          >
+                            <path
+                              d="M3 6h6"
+                              fill="none"
+                              stroke="white"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                            /></svg
+                        ></span>
+                      </div>
+                    </div>
+                  </td>
                   <td class="td">作業用 BGM　夜のジャズ</td>
                   <td class="td">
                     <span class="sg-badge"
@@ -4140,7 +6469,43 @@
                   <td class="td" style="text-align: right">12,980</td>
                 </tr>
                 <tr class="tr">
-                  <td class="td check_cell"><div class="sg-check"><div class="checkbox"><span class="box"><input class="input" type="checkbox" /><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="check"><path d="M2.5 6.4l2.4 2.4 4.6-5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" width="12" height="12" class="dash"><path d="M3 6h6" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" /></svg></span></div></div></td>
+                  <td class="td check_cell">
+                    <div class="sg-check">
+                      <div class="checkbox">
+                        <span class="box"
+                          ><input class="input" type="checkbox" /><svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 12 12"
+                            width="12"
+                            height="12"
+                            class="check"
+                          >
+                            <path
+                              d="M2.5 6.4l2.4 2.4 4.6-5"
+                              fill="none"
+                              stroke="white"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            /></svg
+                          ><svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 12 12"
+                            width="12"
+                            height="12"
+                            class="dash"
+                          >
+                            <path
+                              d="M3 6h6"
+                              fill="none"
+                              stroke="white"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                            /></svg
+                        ></span>
+                      </div>
+                    </div>
+                  </td>
                   <td class="td">一人開発のふり返り</td>
                   <td class="td">
                     <span class="sg-badge"
@@ -4225,7 +6590,8 @@
                     ></path></svg
                 ></span>
                 <div class="content">
-                  2 行になる長さのお知らせです。アイコンは 1 行目の文字の高さに合わせ、文字が長くなっても上に付きます。
+                  2 行になる長さのお知らせです。アイコンは 1
+                  行目の文字の高さに合わせ、文字が長くなっても上に付きます。
                 </div>
               </div>
             </div>
@@ -4317,45 +6683,114 @@
           <code>label</code>
           <div class="sg-divide">
             <div class="labeled">
-              <span class="line normal"></span
-              ><span class="label">または</span
+              <span class="line normal"></span><span class="label">または</span
               ><span class="line normal"></span>
             </div>
             <div class="labeled">
-              <span class="label">左寄せ</span
-              ><span class="line thin"></span>
+              <span class="label">左寄せ</span><span class="line thin"></span>
             </div>
           </div>
         </div>
         <h3>スピナー</h3>
         <div class="row">
           <code>s・m・l</code>
-          <span class="sg-spinner-dark"><span class="sg-spinner white s"></span></span>
-          <span class="sg-spinner-dark"><span class="sg-spinner white m"></span></span>
-          <span class="sg-spinner-dark"><span class="sg-spinner white l"></span></span>
+          <span class="sg-spinner-dark"
+            ><span class="sg-spinner white s"></span
+          ></span>
+          <span class="sg-spinner-dark"
+            ><span class="sg-spinner white m"></span
+          ></span>
+          <span class="sg-spinner-dark"
+            ><span class="sg-spinner white l"></span
+          ></span>
         </div>
         <div class="row">
-          <code>gray</code><span class="sg-spinner gray s"></span><span class="sg-spinner gray m"></span><span class="sg-spinner gray l"></span>
+          <code>gray</code><span class="sg-spinner gray s"></span
+          ><span class="sg-spinner gray m"></span
+          ><span class="sg-spinner gray l"></span>
         </div>
         <div class="row">
-          <code>blue</code><span class="sg-spinner blue s"></span><span class="sg-spinner blue m"></span><span class="sg-spinner blue l"></span>
+          <code>blue</code><span class="sg-spinner blue s"></span
+          ><span class="sg-spinner blue m"></span
+          ><span class="sg-spinner blue l"></span>
         </div>
         <h3>カウント</h3>
         <div class="row">
           <code>Like</code>
-          <div class="sg-count"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" class="like"><path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143q.09.083.176.171a3 3 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15"/></svg><span>12</span></div>
-          <div class="sg-count"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" class="like on"><path fill-rule="evenodd" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314"/></svg><span>13</span></div>
+          <div class="sg-count">
+            <button class="button like">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor"
+                stroke="currentColor"
+                stroke-width="0.154"
+                stroke-linejoin="round"
+                viewBox="-0.077 -0.077 16.154 16.154"
+                width="16"
+                height="16"
+              >
+                <path
+                  d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143q.09.083.176.171a3 3 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15"
+                />
+              </svg></button
+            ><span>12</span>
+          </div>
+          <div class="sg-count">
+            <button class="button like on">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor"
+                stroke="currentColor"
+                stroke-width="0.154"
+                stroke-linejoin="round"
+                viewBox="-0.077 -0.077 16.154 16.154"
+                width="16"
+                height="16"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314"
+                />
+              </svg></button
+            ><span class="like on">13</span>
+          </div>
         </div>
         <div class="row">
           <code>Repost</code>
           <div class="sg-count">
             <button class="button repost">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="16" height="16"><path d="M11 5.466V4H5a4 4 0 0 0-3.584 5.777.5.5 0 1 1-.896.446A5 5 0 0 1 5 3h6V1.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384l-2.36 1.966a.25.25 0 0 1-.41-.192m3.81.086a.5.5 0 0 1 .67.225A5 5 0 0 1 11 13H5v1.466a.25.25 0 0 1-.41.192l-2.36-1.966a.25.25 0 0 1 0-.384l2.36-1.966a.25.25 0 0 1 .41.192V12h6a4 4 0 0 0 3.585-5.777.5.5 0 0 1 .225-.67Z"/></svg></button
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor"
+                stroke="currentColor"
+                stroke-width="0.3"
+                stroke-linejoin="round"
+                viewBox="-0.15 -0.15 16.3 16.3"
+                width="16"
+                height="16"
+              >
+                <path
+                  d="M11 5.466V4H5a4 4 0 0 0-3.584 5.777.5.5 0 1 1-.896.446A5 5 0 0 1 5 3h6V1.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384l-2.36 1.966a.25.25 0 0 1-.41-.192m3.81.086a.5.5 0 0 1 .67.225A5 5 0 0 1 11 13H5v1.466a.25.25 0 0 1-.41.192l-2.36-1.966a.25.25 0 0 1 0-.384l2.36-1.966a.25.25 0 0 1 .41.192V12h6a4 4 0 0 0 3.585-5.777.5.5 0 0 1 .225-.67Z"
+                />
+              </svg></button
             ><span>2</span>
           </div>
           <div class="sg-count">
             <button class="button repost on">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" width="16" height="16"><path d="M11 5.466V4H5a4 4 0 0 0-3.584 5.777.5.5 0 1 1-.896.446A5 5 0 0 1 5 3h6V1.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384l-2.36 1.966a.25.25 0 0 1-.41-.192m3.81.086a.5.5 0 0 1 .67.225A5 5 0 0 1 11 13H5v1.466a.25.25 0 0 1-.41.192l-2.36-1.966a.25.25 0 0 1 0-.384l2.36-1.966a.25.25 0 0 1 .41.192V12h6a4 4 0 0 0 3.585-5.777.5.5 0 0 1 .225-.67Z"/></svg></button
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor"
+                stroke="currentColor"
+                stroke-width="0.3"
+                stroke-linejoin="round"
+                viewBox="-0.15 -0.15 16.3 16.3"
+                width="16"
+                height="16"
+              >
+                <path
+                  d="M11 5.466V4H5a4 4 0 0 0-3.584 5.777.5.5 0 1 1-.896.446A5 5 0 0 1 5 3h6V1.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384l-2.36 1.966a.25.25 0 0 1-.41-.192m3.81.086a.5.5 0 0 1 .67.225A5 5 0 0 1 11 13H5v1.466a.25.25 0 0 1-.41.192l-2.36-1.966a.25.25 0 0 1 0-.384l2.36-1.966a.25.25 0 0 1 .41.192V12h6a4 4 0 0 0 3.585-5.777.5.5 0 0 1 .225-.67Z"
+                />
+              </svg></button
             ><span class="repost on">3</span>
           </div>
         </div>
@@ -4380,9 +6815,9 @@
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       fill="currentColor"
-                stroke="currentColor"
-                stroke-width="0.25"
-                stroke-linejoin="round"
+                      stroke="currentColor"
+                      stroke-width="0.25"
+                      stroke-linejoin="round"
                       viewBox="0 0 16 16"
                       width="16"
                       height="16"
@@ -4455,40 +6890,128 @@
       <section>
         <h2>アイコン</h2>
         <p class="note">
-          大きさは <code>size</code> で渡します。数は 6・10・12・14・16・18・20・24・28・48・56
-          から、文字に合わせるときは <code>1em</code>・<code>1.25em</code>・<code>1.5em</code>・<code>2em</code>
+          大きさは <code>size</code> で渡します。数は
+          6・10・12・14・16・18・20・24・28・48・56 から、文字に合わせるときは
+          <code>1em</code>・<code>1.25em</code>・<code>1.5em</code>・<code
+            >2em</code
+          >
           から選びます。
         </p>
         <p class="note">
           形は Bootstrap Icons の公式のままです。線の太さだけ、<code>d</code>
-          を変えずに <code>stroke</code> を足して合わせたものがあります。特殊対応なので、勝手に直さず、そろえ直さないでください。
+          を変えずに
+          <code>stroke</code>
+          を足して合わせたものがあります。特殊対応なので、勝手に直さず、そろえ直さないでください。
           対象と値は次の表です。
         </p>
         <table class="vt" style="margin-bottom: 12px">
           <thead>
-            <tr><th>対象</th><th>引数 <code>weight</code></th><th>値</th></tr>
+            <tr>
+              <th>対象</th>
+              <th>引数 <code>weight</code></th>
+              <th>値</th>
+            </tr>
           </thead>
           <tbody>
-            <tr><td><code>Cross</code></td><td><code>normal</code>（初期値）・<code>bold</code></td><td><code>ButtonClose</code> の <code>ICON_WEIGHT</code> が s・m <code>bold</code>、l・xl <code>normal</code>。<code>ICON_SIZE</code> は s 10・m 12・l 16・xl 24 で、組みで決める。線は s 0.94px・m 1.125px・l 1.25px・xl 1.875px。<code>viewBox</code> は公式のまま</td></tr>
-            <tr><td><code>Fullscreen</code></td><td><code>normal</code>（初期値）・<code>bold</code></td><td><code>normal</code> は公式のままの 16px の線 1.0px。<code>bold</code> は動画で、16px の線 2.0px。足す量で <code>viewBox</code> を広げる</td></tr>
-            <tr><td><code>Heart</code>・<code>Caret</code></td><td><code>normal</code>（初期値）・<code>bold</code></td><td><code>bold</code> は足す量 0.154。メディア一覧のカードの 14px で線 1.0px、<code>CountView</code>・<code>CountLike</code> の 16px で線 1.14px。<code>Caret</code> は <code>square</code> の形だけに効く</td></tr>
-            <tr><td><code>Repost</code></td><td><code>normal</code>（初期値）・<code>bold</code></td><td><code>bold</code> は足す量 0.3。<code>CountRepost</code> が <code>bold</code>。<code>Heart</code> と並べたとき、細く小さく見えないようにする。足す量で <code>viewBox</code> を広げる</td></tr>
-            <tr><td><code>Chevron</code></td><td><code>normal</code>（初期値）・<code>medium</code>・<code>bold</code></td><td><code>medium</code> は足す量 0.3 で、16px の線 1.3px。作品の詳細の親作品・タグ・関連作品を見るだけ <code>medium</code>。<code>bold</code> は足す量 0.552 で、16px の線 1.5px。アナリティクスの開閉（<code>ButtonExpand</code> の <code>isAccordion</code>・<code>Side/Fold</code>）だけ <code>bold</code>。足す量で <code>viewBox</code> を広げる</td></tr>
-            <tr><td><code>Video.module.scss</code></td><td></td><td>音量・ピクチャーインピクチャー・設定は <code>.lib_icon</code> の <code>stroke-width: 1.8px</code>。ピクチャーインピクチャーは <code>.pip_icon</code> で線の端と角を尖らせ、Theater にそろえる。スキップは <code>.skip_icon</code> の <code>stroke-width: 0.6px</code></td></tr>
-            <tr><td><code>MiniPlayer.module.scss</code></td><td></td><td>ボタンの <code>svg path</code> に <code>stroke-width: 0.2px</code>、シャッフルは <code>0.25px</code>。<code>vector-effect: non-scaling-stroke</code></td></tr>
+            <tr>
+              <td><code>Cross</code></td>
+              <td><code>normal</code>（初期値）・<code>bold</code></td>
+              <td>
+                <code>ButtonClose</code> の <code>ICON_WEIGHT</code> が s・m
+                <code>bold</code>、l・xl <code>normal</code>。<code
+                  >ICON_SIZE</code
+                >
+                は s 10・m 12・l 16・xl 24 で、組みで決める。線は s 0.94px・m
+                1.125px・l 1.25px・xl 1.875px。<code>viewBox</code> は公式のまま
+              </td>
+            </tr>
+            <tr>
+              <td><code>Fullscreen</code></td>
+              <td><code>normal</code>（初期値）・<code>bold</code></td>
+              <td>
+                <code>normal</code> は公式のままの 16px の線 1.0px。<code
+                  >bold</code
+                >
+                は動画で、16px の線 2.0px。足す量で
+                <code>viewBox</code> を広げる
+              </td>
+            </tr>
+            <tr>
+              <td><code>Heart</code>・<code>Caret</code></td>
+              <td><code>normal</code>（初期値）・<code>bold</code></td>
+              <td>
+                <code>bold</code> は足す量 0.154。メディア一覧のカードの 14px
+                で線 1.0px、<code>CountView</code>・<code>CountLike</code> の
+                16px で線 1.14px。<code>Caret</code> は
+                <code>square</code> の形だけに効く
+              </td>
+            </tr>
+            <tr>
+              <td><code>Repost</code></td>
+              <td><code>normal</code>（初期値）・<code>bold</code></td>
+              <td>
+                <code>bold</code> は足す量 0.3。<code>CountRepost</code> が
+                <code>bold</code>。<code>Heart</code>
+                と並べたとき、細く小さく見えないようにする。足す量で
+                <code>viewBox</code> を広げる
+              </td>
+            </tr>
+            <tr>
+              <td><code>Chevron</code></td>
+              <td>
+                <code>normal</code>（初期値）・<code>medium</code>・<code
+                  >bold</code
+                >
+              </td>
+              <td>
+                <code>medium</code> は足す量 0.3 で、16px の線
+                1.3px。作品の詳細の親作品・タグ・関連作品を見るだけ
+                <code>medium</code>。<code>bold</code> は足す量 0.552 で、16px
+                の線 1.5px。アナリティクスの開閉（<code>ButtonExpand</code> の
+                <code>isAccordion</code>・<code>Side/Fold</code>）だけ
+                <code>bold</code>。足す量で <code>viewBox</code> を広げる
+              </td>
+            </tr>
+            <tr>
+              <td><code>Video.module.scss</code></td>
+              <td></td>
+              <td>
+                音量・ピクチャーインピクチャー・設定は <code>.lib_icon</code> の
+                <code>stroke-width: 1.8px</code>。ピクチャーインピクチャーは
+                <code>.pip_icon</code> で線の端と角を尖らせ、Theater
+                にそろえる。スキップは <code>.skip_icon</code> の
+                <code>stroke-width: 0.6px</code>
+              </td>
+            </tr>
+            <tr>
+              <td><code>MiniPlayer.module.scss</code></td>
+              <td></td>
+              <td>
+                ボタンの <code>svg path</code> に
+                <code>stroke-width: 0.2px</code>、シャッフルは
+                <code>0.25px</code>。<code
+                  >vector-effect: non-scaling-stroke</code
+                >
+              </td>
+            </tr>
           </tbody>
         </table>
         <p class="note">
           情報の丸は 2 つあります。塗りつぶしの <code>Alert</code> の
-          <code>info</code> は、<code>Alert</code>・<code>PlanHint</code>・入力の
-          ヒントのように、案内の文に添えるときに使います。線の <code>Info</code> は、メニューやタブで
+          <code>info</code>
+          は、<code>Alert</code>・<code>PlanHint</code>・入力の
+          ヒントのように、案内の文に添えるときに使います。線の
+          <code>Info</code> は、メニューやタブで
           ガイドや情報を表すときに使います。
         </p>
         <p class="note">
-          線のアイコンの太さは、16 の箱で 1 にそろえています。動画のバーは、Fullscreen・Theater・スキップ・音量・ピクチャーインピクチャー・設定が、約 2.0px です。
+          線のアイコンの太さは、16 の箱で 1
+          にそろえています。動画のバーは、Fullscreen・Theater・スキップ・音量・ピクチャーインピクチャー・設定が、約
+          2.0px です。
         </p>
         <h3>矢印・開閉</h3>
-        <div class="icons"><div class="icon">
+        <div class="icons">
+          <div class="icon">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="currentColor"
@@ -4731,9 +7254,10 @@
               ></path></svg
             ><span>Resize</span>
           </div>
-          </div>
+        </div>
         <h3>操作</h3>
-        <div class="icons"><div class="icon">
+        <div class="icons">
+          <div class="icon">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="currentColor"
@@ -4751,9 +7275,9 @@
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="currentColor"
-                stroke="currentColor"
-                stroke-width="0.25"
-                stroke-linejoin="round"
+              stroke="currentColor"
+              stroke-width="0.25"
+              stroke-linejoin="round"
               viewBox="0 0 16 16"
               width="20"
               height="20"
@@ -4775,6 +7299,36 @@
                 d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0"
               ></path></svg
             ><span>Check</span>
+          </div>
+          <div class="icon">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              viewBox="0 0 12 12"
+              width="20"
+              height="20"
+            >
+              <path d="M2.5 6.4l2.4 2.4 4.6-5" /></svg
+            ><span>CheckBox check</span>
+          </div>
+          <div class="icon">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              viewBox="0 0 12 12"
+              width="20"
+              height="20"
+            >
+              <path d="M3 6h6" /></svg
+            ><span>CheckBox dash</span>
           </div>
           <div class="icon">
             <svg
@@ -4901,9 +7455,10 @@
               ></path></svg
             ><span>Toggle off</span>
           </div>
-          </div>
+        </div>
         <h3>状態・お知らせ</h3>
-        <div class="icons"><div class="icon">
+        <div class="icons">
+          <div class="icon">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="currentColor"
@@ -4929,7 +7484,7 @@
               ></path></svg
             ><span>Alert warning</span>
           </div>
-        <div class="icon">
+          <div class="icon">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="currentColor"
@@ -4995,9 +7550,10 @@
               <circle cx="8" cy="8" r="8"></circle></svg
             ><span>Circle</span>
           </div>
-          </div>
+        </div>
         <h3>作品</h3>
-        <div class="icons"><div class="icon">
+        <div class="icons">
+          <div class="icon">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="currentColor"
@@ -5048,9 +7604,7 @@
               width="20"
               height="20"
             >
-              <path
-                d="M4.502 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"
-              ></path>
+              <path d="M4.502 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"></path>
               <path
                 d="M14.002 13a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2V5A2 2 0 0 1 2 3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-1.998 2M14 2H4a1 1 0 0 0-1 1h9.002a2 2 0 0 1 2 2v7A1 1 0 0 0 15 11V3a1 1 0 0 0-1-1M2.002 4a1 1 0 0 0-1 1v8l2.646-2.354a.5.5 0 0 1 .63-.062l2.66 1.773 3.71-3.71a.5.5 0 0 1 .577-.094l1.777 1.947V5a1 1 0 0 0-1-1z"
               ></path></svg
@@ -5064,9 +7618,7 @@
               width="20"
               height="20"
             >
-              <path
-                d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"
-              ></path>
+              <path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"></path>
               <path
                 d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1z"
               ></path></svg
@@ -5099,10 +7651,7 @@
               <path
                 d="M12 13c0 1.105-1.12 2-2.5 2S7 14.105 7 13s1.12-2 2.5-2 2.5.895 2.5 2"
               ></path>
-              <path
-                fill-rule="evenodd"
-                d="M12 3v10h-1V3z"
-              ></path>
+              <path fill-rule="evenodd" d="M12 3v10h-1V3z"></path>
               <path
                 d="M11 2.82a1 1 0 0 1 .804-.98l3-.6A1 1 0 0 1 16 2.22V4l-5 1z"
               ></path>
@@ -5125,6 +7674,23 @@
                 d="M0.63 4.664 0.534 4.82 0.5 5 0.534 5.18 0.63 5.336 0.776 5.447 3.244 6.681 2.882 6.5 0.776 7.553 0.63 7.664 0.534 7.82 0.5 8 0.534 8.18 0.63 8.336 0.776 8.447 7.776 11.947 8 12 8.224 11.947 13.118 9.5 15.224 8.447 15.37 8.336 15.466 8.18 15.5 8 15.466 7.82 15.37 7.664 15.224 7.553 13.118 6.5 15.224 5.447 15.37 5.336 15.466 5.18 15.5 5 15.466 4.82 15.37 4.664 15.224 4.553 8.224 1.053 8 1 7.776 1.053 0.776 4.553zM7.776 8.947 8 9 8.224 8.947 12 7.059 13.882 8 8 10.941 2.118 8 4 7.059zM8 7.941 2.118 5 8 2.059 13.882 5zM0.534 11.18 0.63 11.336 0.776 11.447 7.776 14.947 8 15 8.224 14.947 15.224 11.447 15.37 11.336 15.466 11.18 15.5 11 15.466 10.82 15.37 10.664 15.224 10.553 13.118 9.5 12 10.059 13.882 11 8 13.941 2.118 11 4 10.059 2.882 9.5 0.776 10.553 0.63 10.664 0.534 10.82 0.5 11z"
               ></path></svg
             ><span>Layers</span>
+          </div>
+          <div class="icon">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 16 16"
+              width="20"
+              height="20"
+            >
+              <path
+                fill="rgb(255, 200, 0)"
+                d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01z"
+              />
+              <path
+                fill="rgb(255, 255, 255)"
+                d="M6.157 10.939c-.162.083-.346-.063-.313-.249l.349-1.987L4.713 7.294c-.138-.132-.066-.373.119-.399l2.057-.292L7.806 4.785c.083-.164.307-.164.389 0l.917 1.817 2.057.292c.185.026.257.267.118.399l-1.479 1.41.349 1.987c.033.186-.151.332-.313.249L8 9.991l-1.843.948z"
+              /></svg
+            ><span>Badge</span>
           </div>
           <div class="icon">
             <svg
@@ -5226,9 +7792,10 @@
               ></path></svg
             ><span>Document earmark</span>
           </div>
-          </div>
+        </div>
         <h3>プレイヤー</h3>
-        <div class="icons"><div class="icon">
+        <div class="icons">
+          <div class="icon">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="currentColor"
@@ -5422,9 +7989,10 @@
               <rect x="2" y="6" width="20" height="12" rx="2"></rect></svg
             ><span>Theater</span>
           </div>
-          </div>
+        </div>
         <h3>ユーザー</h3>
-        <div class="icons"><div class="icon">
+        <div class="icons">
+          <div class="icon">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="currentColor"
@@ -5445,9 +8013,7 @@
               width="20"
               height="20"
             >
-              <path
-                d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"
-              ></path>
+              <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"></path>
               <path
                 d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zm12 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1v-1c0-1-1-4-6-4s-6 3-6 4v1a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"
               ></path></svg
@@ -5461,9 +8027,7 @@
               width="20"
               height="20"
             >
-              <path
-                d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"
-              ></path>
+              <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"></path>
               <path
                 fill-rule="evenodd"
                 d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"
@@ -5587,9 +8151,10 @@
               ></path></svg
             ><span>Repost</span>
           </div>
-          </div>
+        </div>
         <h3>時間</h3>
-        <div class="icons"><div class="icon">
+        <div class="icons">
+          <div class="icon">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="currentColor"
@@ -5637,9 +8202,10 @@
               ></path></svg
             ><span>Calendar</span>
           </div>
-          </div>
+        </div>
         <h3>そのほか</h3>
-        <div class="icons"><div class="icon">
+        <div class="icons">
+          <div class="icon">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="currentColor"
@@ -5751,10 +8317,10 @@
               ></path></svg
             ><span>Credit</span>
           </div>
-          </div>
+        </div>
       </section>
     </div>
-  <script>
+    <script>
       document.querySelectorAll("[data-indeterminate]").forEach((e) => {
         e.indeterminate = true;
       });

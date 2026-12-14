@@ -41,8 +41,8 @@
 
 - API の型は `api/schema` に置き、`adapter/inbound/<ドメイン>/schema.py` の型と同じ名前にする。`In`・`Out` を省かない
 - `api/schema` のファイルはドメインごとに分け、名前は camelCase にする: `api/schema/user/follow.ts`・`api/schema/media/collection/watchLater.ts`。作品の種類ごとの型は `api/schema/media/index.ts` に、全部の種類が `extends` する `MediaCreateIn`・`MediaOut` などの共通の型は `api/schema/media/common.ts` に置く。外の API の型も置く: `api/schema/address.ts`
-- `api/schema` は、BE の `adapter/inbound` に合わせて、ファイルが 2 つ以上になるときだけディレクトリに分ける: `user/`・`channel/`・`media/`・`media/metadata/`・`media/collection/`・`media/interaction/`。1 つだけのファイルは `api/schema` の直下に置く: `auth.ts`・`advertise.ts`・`payment.ts`・`analytics.ts`・`common.ts`。ディレクトリと同じ名前のファイルは `index.ts` にする: `api/schema/user/index.ts`・`api/schema/channel/index.ts`・`api/schema/media/index.ts`。読むときは `'api/schema/user'` と書く
-- `api/internal` も、`api/schema` と同じ分け方にする: `api/internal/user/`・`api/internal/media/metadata/`・`api/internal/media/collection/`・`api/internal/media/interaction/`。1 つだけのファイルは直下に置く: `advertise.ts`・`analytics.ts`・`auth.ts`・`channel.ts`・`payment.ts`
+- `api/schema` は、BE の `adapter/inbound` に合わせて、ファイルが 2 つ以上になるときだけディレクトリに分ける: `user/`・`channel/`・`media/`・`media/metadata/`・`media/collection/`・`media/interaction/`。1 つだけのファイルは `api/schema` の直下に置く: `auth.ts`・`advertise.ts`・`payment.ts`・`analytics.ts`・`quip.ts`・`common.ts`。ディレクトリと同じ名前のファイルは `index.ts` にする: `api/schema/user/index.ts`・`api/schema/channel/index.ts`・`api/schema/media/index.ts`。読むときは `'api/schema/user'` と書く
+- `api/internal` も、`api/schema` と同じ分け方にする: `api/internal/user/`・`api/internal/media/metadata/`・`api/internal/media/collection/`・`api/internal/media/interaction/`。1 つだけのファイルは直下に置く: `advertise.ts`・`analytics.ts`・`auth.ts`・`channel.ts`・`payment.ts`・`quip.ts`
 - ファイルの中は BE の `schema.py` の定義の順にする。作品の型は次の順にし、それぞれの中は BE の定義の順にする
   - `MediaCreateIn`・`MediaUpdateIn` → `media/main/schema.py` → 動画 → オーディオ → ブログ → 漫画 → 画像 → チャット → `media/schema.py`
 - 型の項目の並びは [order.md](order.md) の「型の項目」に従う。作品の入力は、共通の項目 → 作品ごとの項目の順。共通の項目は ID → タイトル・説明 → 限定・公開の状態・公開日時
@@ -256,7 +256,7 @@ export default function ManageVideoEditPage(): React.JSX.Element {
 - `lib/query/options.ts` の `queryOptions` には `refetchOnMount: false` を含める。これを `lib/query/loaders.ts` の `xxxLoader` とページの `useSuspenseQuery` で共有し、`routes.tsx` に `page('/path', () => import(...), xxxLoader)` で登録する
 - ローダーは `queryClient.query(xxxQuery(...))` で取る
 - ローダーは取得の失敗を `.catch(noop)` で握りつぶさない
-- 表示を待たないデータだけは、ページで `useQuery` を使い、ローダーでは `.catch(noop)` を付ける: ユーザーページの投稿・広告
+- 表示を待たないデータだけは、ページで `useQuery` を使い、ローダーでは `.catch(noop)` を付ける: ユーザーページの投稿・Quip・シリーズ・プレイリスト・広告、メディア詳細の全体広告
 - 閲覧数の加算など、遷移のたびに1回だけ行う処理は `queryFn` ではなく `xxxLoader` の中で呼ぶ
 - チャットのスレッドとメッセージの URL は `chatThreadLoader` で取り、閲覧数を加算しない。加算は `chatLoader` だけで行う
 - 取得したデータは、`useState` の初期値に使う作成・編集のフォームでもそのまま使う
