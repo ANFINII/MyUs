@@ -14,7 +14,7 @@ export default function ProfileInfo(props: Props): React.JSX.Element {
   const { avatar, ulid, name, countLabel, count } = props
 
   return (
-    <HStack gap="4">
+    <HStack gap="6">
       <AvatarLink size="l" src={avatar} ulid={ulid} title={name} />
       <VStack gap="2">
         <p className="fs_14">{name}</p>
