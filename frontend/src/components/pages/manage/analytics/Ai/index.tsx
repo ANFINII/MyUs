@@ -5,10 +5,10 @@ import { aiAnalyticsSections } from 'utils/functions/common'
 import { datetimeLocal } from 'utils/functions/datetime'
 import { AiAnalyticsTarget, aiHistoryParams, useAi } from 'components/hooks/useAi'
 import { useAnalytics } from 'components/hooks/useAnalytics'
+import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
 import Button from 'components/parts/Button'
 import IconAi from 'components/parts/Icon/Ai'
-import Link from 'components/parts/Link'
 import AiProviderSelect from 'components/widgets/AiProviderSelect'
 import AnalyticsSection from '../Section'
 import style from '../Analytics.module.scss'
@@ -21,6 +21,7 @@ export default function AnalyticsAi(props: Props): React.JSX.Element {
   const { target } = props
 
   const { t } = useTranslation()
+  const router = useRouter()
   const { user } = useUser()
   const { periodItems } = useAnalytics()
   const { isAsking, aiProvider, aiProviders, aiAnalytics, isAiSaved, handleAiProvider, handleAiAnalytics, handleAiHistorySave, handleAiHistoryDelete } = useAi()
@@ -59,7 +60,7 @@ export default function AnalyticsAi(props: Props): React.JSX.Element {
       head={
         user.isAiConnected && (
           <>
-            <AiProviderSelect value={aiProvider} providers={aiProviders} onChange={handleAiProvider} />
+            <AiProviderSelect value={aiProvider} providers={aiProviders} color="purple" className={style.ai_select} onChange={handleAiProvider} />
             <Button
               name={t(aiAnalytics ? 'manage.analytics.aiRetry' : 'manage.analytics.aiAsk')}
               color={aiAnalytics ? 'white' : 'purple'}
@@ -74,9 +75,7 @@ export default function AnalyticsAi(props: Props): React.JSX.Element {
       {!user.isAiConnected && (
         <div className={style.ai_hint}>
           <span>{t('manage.analytics.aiHint')}</span>
-          <Link href="/setting/custom" className={style.ai_link}>
-            {t('manage.analytics.aiSetting')}
-          </Link>
+          <Button name={t('manage.analytics.aiSetting')} color="purple" size="s" onClick={() => router.push('/setting/custom')} />
         </div>
       )}
       {aiAnalytics && renderText(aiAnalytics.text)}

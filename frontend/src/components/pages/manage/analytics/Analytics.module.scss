@@ -356,6 +356,10 @@
     color: rgb(100, 50, 180);
   }
 
+  .ai_select {
+    width: 120px;
+  }
+
   .ai_provider {
     padding: 2px 8px;
     font-size: 12px;
@@ -375,14 +379,6 @@
     line-height: 1.6;
     border-radius: 8px;
     background: rgb(245, 245, 245);
-  }
-
-  .ai_link {
-    padding: 6px 16px;
-    font-size: 13px;
-    color: rgb(255, 255, 255);
-    border-radius: 6px;
-    background: rgb(100, 50, 180);
   }
 
   .ai_text {
