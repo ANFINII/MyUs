@@ -4,7 +4,7 @@
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  width: 52px;
+  width: 56px;
   height: 100%;
   border-right: 1px solid rgba(0, 0, 0, 0.1);
 
@@ -17,7 +17,7 @@
     align-items: center;
     flex-shrink: 0;
     height: 40px;
-    padding: 4px 10px;
+    padding: 4px 12px;
 
     .nav_toggle_button {
       display: flex;
@@ -49,7 +49,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 6px;
+      padding: 8px;
       text-decoration: none;
       cursor: pointer;
 
