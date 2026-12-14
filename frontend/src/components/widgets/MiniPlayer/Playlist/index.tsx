@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { PlaylistOut } from 'api/schema/media/collection/playlist'
 import { ALL_PLAYLIST } from 'utils/constants/playlist'
 import { useAudioPlayer } from 'components/hooks/useAudioPlayer'
+import Badge from 'components/parts/Badge'
 import ExImage from 'components/parts/ExImage'
 import IconPlaylist from 'components/parts/Icon/Playlist'
 import Empty from 'components/widgets/Status/Empty'
@@ -24,13 +25,14 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
   const playlist = playlists.find((p) => p.ulid === playlistUlid)
   const isAll = playlistUlid === ALL_PLAYLIST
   const total = playlists.reduce((sum, p) => sum + p.count, 0)
+  const nowLabel = !playlistUlid ? t('player.playlistOutside') : isAll ? t('player.playlistAllPlay') : (playlist?.title ?? '')
 
   return (
     <div className={style.panel}>
       <div className={style.header}>
         <span className={style.heading}>{t('player.playlistNow')}</span>
         <span className={style.summary}>
-          {playlistUlid ? <span>{isAll ? t('player.playlistAllPlay') : playlist?.title}</span> : <span className={style.outside}>{t('player.playlistOutside')}</span>}
+          <Badge label={nowLabel} color="dark" />
           <span>{t('playlist.count', { count: queue.length })}</span>
         </span>
       </div>

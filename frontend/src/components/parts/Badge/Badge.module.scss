@@ -4,7 +4,7 @@
   gap: 4px;
   flex: none;
   height: 20px;
-  padding: 0 8px;
+  padding: 0 12px;
   font-size: 12px;
   text-decoration: none;
   border-radius: 10px;
@@ -47,6 +47,10 @@
   &.purple {
     color: rgb(120, 85, 230);
     background: rgb(245, 240, 255);
+  }
+
+  &.bold {
+    font-weight: bold;
   }
 
   &.click {
