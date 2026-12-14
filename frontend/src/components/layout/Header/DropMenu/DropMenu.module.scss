@@ -67,7 +67,7 @@
   .avatar {
     display: flex;
     align-items: flex-start;
-    margin: 0 10px;
+    margin: 0 8px;
 
     .circle {
       margin: 0;
@@ -81,10 +81,10 @@
   }
 
   .anker {
-    align-self: flex-start;
+    align-self: center;
     flex: 1;
     min-width: 0;
-    padding-top: 6px;
+    padding: 4px 0;
     cursor: pointer;
   }
 
@@ -104,7 +104,7 @@
   .close {
     visibility: hidden;
     align-self: flex-start;
-    margin: 4px 6px 0 0;
+    margin: 4px 4px 0 0;
 
     &.close:hover {
       background: rgb(255, 215, 170);
