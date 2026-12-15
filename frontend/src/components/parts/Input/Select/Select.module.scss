@@ -25,7 +25,7 @@
     .caret {
       position: absolute;
       top: calc(50% + 1px);
-      right: 10px;
+      right: 8px;
       color: rgb(120, 120, 120);
       transform: translateY(-50%);
       pointer-events: none;
@@ -46,7 +46,7 @@
     .select_box {
       .select {
         height: 28px;
-        padding: 4px 28px 4px 8px;
+        padding: 4px 8px;
         font-size: 12px;
       }
     }
