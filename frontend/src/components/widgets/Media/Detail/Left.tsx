@@ -80,6 +80,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
   const handleCommentView = () => setIsCommentView(!isCommentView)
   const handleHashtags = (hashtags: HashtagOut[]) => setFormState((prev) => ({ ...prev, hashtags }))
   const handleComment = (e: ChangeEvent<HTMLTextAreaElement>) => setFormState((prev) => ({ ...prev, text: e.target.value }))
+  const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, ...data }))
 
   const handleLike = async () => {
     const ulid = String(router.query.ulid ?? '')
@@ -89,8 +90,6 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
     const data = ret.value
     setFormState((prev) => ({ ...prev, ...data }))
   }
-
-  const handleSubscribe = (data: SubscribeOut) => setFormState((prev) => ({ ...prev, ...data }))
 
   const handleMediaComment = async () => {
     handleLoading(true)
