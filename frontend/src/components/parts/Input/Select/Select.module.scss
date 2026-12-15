@@ -2,24 +2,31 @@
 
 .box {
   @include input.box;
+  width: fit-content;
+  max-width: 100%;
+
+  &.full {
+    width: 100%;
+  }
 
   .select_box {
     position: relative;
     display: flex;
 
     .select {
+      @include input.control;
       width: 100%;
       min-width: 0;
+      padding: 8px 28px 8px 12px;
       text-overflow: ellipsis;
       appearance: none;
       cursor: pointer;
-      @include input.control;
     }
 
     .caret {
       position: absolute;
       top: calc(50% + 1px);
-      right: 9px;
+      right: 8px;
       color: rgb(120, 120, 120);
       transform: translateY(-50%);
       pointer-events: none;

@@ -134,7 +134,7 @@ export default function DateSelect(props: Props): React.JSX.Element {
         aria-label={key}
         value={String(parts[key])}
         options={options.map((o) => ({ label: key === 'year' ? String(o) : pad(o), value: String(o), disabled: !isAllowed(parts, key, o, bounds, isTime) }))}
-        className={cx(style.select, key === 'year' && style.year)}
+        className={style.select}
         onChange={handlePart(key)}
       />
       {unit && <span className={style.unit}>{unit}</span>}

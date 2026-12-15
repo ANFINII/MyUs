@@ -29,7 +29,7 @@
       content: '';
       position: absolute;
       top: calc(50% - 1px);
-      right: 10px;
+      right: 8px;
       border: 4px solid rgb(120, 120, 120);
       border-bottom: 0;
       border-left-color: transparent;
@@ -48,9 +48,11 @@
 
   .list {
     position: fixed;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
     max-height: 300px;
-    padding: 4px 0;
-    margin: 0;
+    padding: 8px;
     list-style: none;
     border: 1px solid rgb(200, 200, 200);
     border-radius: 6px;
@@ -64,8 +66,11 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 12px;
+    flex-shrink: 0;
+    height: 36px;
+    padding: 0 12px;
     font-size: 14px;
+    border-radius: 6px;
     cursor: pointer;
 
     &:hover {
