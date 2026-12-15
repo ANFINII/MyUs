@@ -14,15 +14,15 @@ interface Props {
   className?: string
   size?: 's' | 'm'
   color?: 'blue' | 'purple'
-  full?: boolean
   options: Option[]
+  full?: boolean
   required?: boolean
   disabled?: boolean
   onChange?: (e: ChangeEvent<HTMLSelectElement>) => void
 }
 
 export default function Select(props: Props): React.JSX.Element {
-  const { label, value, name, placeholder, error, className, size = 'm', color = 'blue', full = false, options, required = false, disabled, onChange, ...rest } = props
+  const { label, value, name, placeholder, error, className, size = 'm', color = 'blue', options, full = false, required = false, disabled, onChange, ...rest } = props
 
   const isError = !!error || (error === '' && required && !value)
 
