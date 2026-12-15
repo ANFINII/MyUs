@@ -96,7 +96,7 @@ export default function PlaylistAdd(props: Props): React.JSX.Element {
           <div className={style.content}>
             {playlists.length > 0 ? (
               <div className={style.select}>
-                <Select label={t('playlist.select')} value={selectedUlid} options={options} className={style.select_box} onChange={handleSelect} />
+                <Select label={t('playlist.select')} value={selectedUlid} options={options} full onChange={handleSelect} />
                 {isAdded ? (
                   <Button name={t('action.delete')} color="red" size="s" loading={isSaving} className={style.add} onClick={handleRemove} />
                 ) : (

@@ -157,7 +157,7 @@ export default function ManageSeriesList(props: Props): React.JSX.Element {
         ]}
       >
         <VStack gap="6">
-          <Select label={t('manage.series.mediaType')} value={mediaType} options={mediaTypeOptions} onChange={handleMediaType} />
+          <Select label={t('manage.series.mediaType')} value={mediaType} options={mediaTypeOptions} full onChange={handleMediaType} />
           <Input label={t('manage.form.title')} value={title} maxLength={100} onChange={handleTitle} />
         </VStack>
       </Modal>

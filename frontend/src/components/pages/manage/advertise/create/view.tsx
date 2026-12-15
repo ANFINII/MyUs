@@ -140,7 +140,7 @@ export default function AdvertiseCreate(props: Props): React.JSX.Element {
           {isAll ? (
             <>
               <RegionSelect regions={values.regions} onChange={handleRegions} />
-              <Select label={t('manage.advertise.weeks')} name="weeks" value={String(values.weeks)} options={weekOptions} onChange={handleWeeks} />
+              <Select label={t('manage.advertise.weeks')} name="weeks" value={String(values.weeks)} options={weekOptions} full onChange={handleWeeks} />
               <PriceSummary
                 weeks={values.weeks}
                 format={format}
