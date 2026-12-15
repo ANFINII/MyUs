@@ -27,7 +27,7 @@ interface Props {
 
 export default function SectionContent(props: Props): React.JSX.Element {
   const { detail, series, subscriberCount, isContent, isContentExpand, isSubscribeDisabled, isOwner, onLike, onSubscribe, onHashtags, onContentExpand, onClose } = props
-  const { ulid, title, content, viewCount, likeCount, publishedAt, channel, mediaUser, hashtags } = detail
+  const { ulid, title, content, viewCount, likeCount, publishedAt, createdAt, channel, mediaUser, hashtags } = detail
 
   const { t } = useTranslation()
 
@@ -45,6 +45,7 @@ export default function SectionContent(props: Props): React.JSX.Element {
             size="s"
             title={title}
             publishedAt={publishedAt}
+            createdAt={createdAt}
             viewCount={viewCount}
             likeCount={likeCount}
             isLike={mediaUser.isLike}

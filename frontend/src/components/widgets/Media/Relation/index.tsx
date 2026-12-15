@@ -16,11 +16,12 @@ import style from './Relation.module.scss'
 interface Props {
   mediaPath: MediaPath
   mediaUlid: string
+  createdAt: Date
   isOwner: boolean
 }
 
 export default function MediaRelation(props: Props): React.JSX.Element {
-  const { mediaPath, mediaUlid, isOwner } = props
+  const { mediaPath, mediaUlid, createdAt, isOwner } = props
   const mediaType = capitalize(mediaPath)
 
   const queryClient = useQueryClient()
@@ -41,7 +42,7 @@ export default function MediaRelation(props: Props): React.JSX.Element {
     setIsOpen(saved.length > 0)
   }
 
-  if (isEdit) return <MediaRelationEdit mediaType={mediaType} mediaUlid={mediaUlid} parents={parents} onSave={handleSave} onCancel={handleCancel} />
+  if (isEdit) return <MediaRelationEdit mediaType={mediaType} mediaUlid={mediaUlid} createdAt={createdAt} parents={parents} onSave={handleSave} onCancel={handleCancel} />
   if (parents.length === 0 && !isOwner) return <></>
 
   return (

@@ -24,6 +24,7 @@ interface Props {
   size: 's' | 'l'
   title: string
   publishedAt: Date
+  createdAt: Date
   viewCount: number
   likeCount: number
   isLike: boolean
@@ -48,6 +49,7 @@ export default function MediaInfo(props: Props): React.JSX.Element {
     size,
     title,
     publishedAt,
+    createdAt,
     viewCount,
     likeCount,
     isLike,
@@ -90,7 +92,7 @@ export default function MediaInfo(props: Props): React.JSX.Element {
         </HStack>
       </VStack>
       <div className={style.meta}>
-        <MediaRelation mediaPath={mediaPath} mediaUlid={ulid} isOwner={isOwner} />
+        <MediaRelation mediaPath={mediaPath} mediaUlid={ulid} createdAt={createdAt} isOwner={isOwner} />
         <Hashtags hashtags={hashtags} mediaPath={mediaPath} mediaUlid={ulid} isOwner={isOwner} onUpdate={onHashtags} />
       </div>
       <MediaChildren mediaPath={mediaPath} mediaUlid={ulid} />

@@ -17,6 +17,7 @@ interface Props {
     viewCount: number
     likeCount: number
     publishedAt: Date
+    createdAt: Date
     comments: CommentOut[]
     hashtags: HashtagOut[]
     channel: ChannelOut
