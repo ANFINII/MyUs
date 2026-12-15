@@ -35,8 +35,9 @@ export default function PictureDetail(props: Props): React.JSX.Element {
   const { loading, handleLoading } = useLoading()
 
   const pages = images.length > 0 ? images.map((item) => item.url) : [thumbnail]
-  const labels = images.map((item) => (item.width > 0 ? pictureImageLabel(item) : ''))
   const isOwner = user.isActive && user.ulid === other.channel.owner.ulid
+  const isDownload = !!product && (isOwner || isPurchased)
+  const labels = isDownload ? images.map((item) => (item.width > 0 ? pictureImageLabel(item) : '')) : undefined
   const isMemberLocked = other.isLimited && !other.mediaUser.isMember
   const commercialLabel = isCommercial ? t('media.picture.commercialAllowed') : t('media.picture.commercialNotAllowed')
   const saleLabel = t('media.picture.saleLabel', { count: images.length, commercial: commercialLabel })
@@ -61,7 +62,7 @@ export default function PictureDetail(props: Props): React.JSX.Element {
           <ImageViewer pages={pages} labels={labels} isFillScreen />
         </div>
         {isMemberLocked && <PaywallMembership channelUlid={other.channel.ulid} />}
-        {product && (isOwner || isPurchased) && (
+        {isDownload && (
           <section className={style.original}>
             <p className={style.original_title}>{t('media.picture.originalTitle')}</p>
             <p className={style.original_label}>{saleLabel}</p>
