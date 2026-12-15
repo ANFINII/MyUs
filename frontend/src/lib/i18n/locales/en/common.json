@@ -1445,7 +1445,7 @@
     "title": "Ads",
     "count": "{{count}} ads",
     "detail": "Learn more",
-    "moreCount": "Show {{count}} more",
+    "more": "Show ads",
     "less": "Hide ads",
     "skipIn": "You can skip in {{count}}s",
     "skip": "Skip ad",

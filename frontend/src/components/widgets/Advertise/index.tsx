@@ -7,7 +7,6 @@ import { globalAdvertisesQuery } from 'lib/query/options'
 import { getPersonalAdvertises } from 'api/internal/advertise'
 import cx from 'utils/functions/cx'
 import Card from 'components/parts/Card'
-import IconChevron from 'components/parts/Icon/Chevron'
 import AdvertiseLargeCard from 'components/widgets/Card/Advertise/Large'
 import style from './Advertise.module.scss'
 
@@ -77,8 +76,7 @@ export default function Advertise(props: Props): React.JSX.Element {
       </div>
       {isFoldable && (
         <button type="button" className={style.more} onClick={handleMore}>
-          {isMore ? t('advertise.less') : t('advertise.moreCount', { count: personalItems.length - FOLD_COUNT })}
-          <IconChevron size="12" type={isMore ? 'up' : 'down'} />
+          {isMore ? t('advertise.less') : t('advertise.more')}
         </button>
       )}
     </Card>
