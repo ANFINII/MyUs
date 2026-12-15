@@ -44,7 +44,7 @@ export default function MediaEditArea(props: Props): React.JSX.Element {
   return (
     <VStack gap="2" className={style.edit_area}>
       {input}
-      <VStack gap="1" className={style.list}>
+      <VStack className={style.list}>
         {isLimit ? (
           <span className={style.empty}>{limitText}</span>
         ) : isSearching ? (
