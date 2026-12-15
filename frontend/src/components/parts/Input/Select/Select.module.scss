@@ -20,6 +20,7 @@
       appearance: none;
       cursor: pointer;
       @include input.control;
+      padding: 8px 28px 8px 12px;
     }
 
     .caret {
