@@ -14,6 +14,7 @@ interface Props {
   className?: string
   size?: 's' | 'm'
   color?: 'blue' | 'purple'
+  full?: boolean
   options: Option[]
   required?: boolean
   disabled?: boolean
@@ -21,12 +22,12 @@ interface Props {
 }
 
 export default function Select(props: Props): React.JSX.Element {
-  const { label, value, name, placeholder, error, className, size = 'm', color = 'blue', options, required = false, disabled, onChange, ...rest } = props
+  const { label, value, name, placeholder, error, className, size = 'm', color = 'blue', full = false, options, required = false, disabled, onChange, ...rest } = props
 
   const isError = !!error || (error === '' && required && !value)
 
   return (
-    <div className={cx(style.box, style[size], style[color], className)}>
+    <div className={cx(style.box, style[size], style[color], full && style.full, className)}>
       {label && (
         <label htmlFor={label} className={style.label}>
           {label}

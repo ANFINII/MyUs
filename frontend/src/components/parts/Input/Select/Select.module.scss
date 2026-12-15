@@ -5,6 +5,10 @@
   width: fit-content;
   max-width: 100%;
 
+  &.full {
+    width: 100%;
+  }
+
   .select_box {
     position: relative;
     display: flex;
