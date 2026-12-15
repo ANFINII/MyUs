@@ -113,7 +113,7 @@ export default function Signup(props: Props): React.JSX.Element {
 
             <VStack gap="4">
               <p>{t('account.signup.country')}</p>
-              <Select name="country" value={values.country} options={countryOptions} onChange={handleSelect} />
+              <Select name="country" value={values.country} options={countryOptions} full onChange={handleSelect} />
             </VStack>
           </VStack>
 

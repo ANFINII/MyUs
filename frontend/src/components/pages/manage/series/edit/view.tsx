@@ -92,10 +92,10 @@ export default function ManageSeriesEdit(props: Props): React.JSX.Element {
         <div className={style.thumbnail_box}>{thumbnailImage ? <ExImage src={thumbnailImage} className={style.thumbnail} /> : <IconLayers size="48" className={style.icon} />}</div>
         <form className={style.form}>
           <Input label={t('manage.form.title')} value={title} maxLength={100} required onChange={handleTitle} />
-          <Select label={t('manage.series.mediaType')} value={data.mediaType} options={mediaTypeOptions} disabled />
+          <Select label={t('manage.series.mediaType')} value={data.mediaType} options={mediaTypeOptions} full disabled />
           <div className={style.add}>
             <Input label={t('manage.series.candidate')} value={search} placeholder={t('manage.series.search')} className={style.add_select} onChange={handleSearch} />
-            <Select value={selected?.ulid ?? ''} options={candidateOptions} className={style.add_select} onChange={handleSelect} />
+            <Select value={selected?.ulid ?? ''} options={candidateOptions} full onChange={handleSelect} />
             <Button color="blue" size="s" name={t('action.add')} disabled={!selected} onClick={handleAdd} />
           </div>
         </form>

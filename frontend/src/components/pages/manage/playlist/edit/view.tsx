@@ -81,7 +81,7 @@ export default function ManagePlaylistEdit(props: Props): React.JSX.Element {
         <div className={style.form}>
           <Input label={t('manage.form.title')} value={editTitle} maxLength={100} onChange={handleTitle} />
           <Textarea label={t('playlist.description')} value={editDescription} onChange={handleDescription} />
-          <Select label={t('playlist.thumbnail')} value={editThumbnail} options={thumbnailOptions} onChange={handleThumbnail} />
+          <Select label={t('playlist.thumbnail')} value={editThumbnail} options={thumbnailOptions} full onChange={handleThumbnail} />
           <CheckBox label={t('playlist.publish')} id="playlist_publish_edit" checked={editIsPublished} onChange={handlePublish} />
         </div>
       </section>

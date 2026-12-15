@@ -59,7 +59,7 @@ export default function AnalyticsSide(props: Props): React.JSX.Element {
       <AnalyticsSidePeriod period={isRange ? undefined : params.period} onPeriod={handlePeriod}>
         <AnalyticsRange params={params} onApply={handleRange} />
       </AnalyticsSidePeriod>
-      <Select label={t('manage.analytics.media')} value={params.mediaType ?? ''} options={mediaTypeOptions} onChange={handleMediaType} />
+      <Select label={t('manage.analytics.media')} value={params.mediaType ?? ''} options={mediaTypeOptions} full onChange={handleMediaType} />
       <div className={style.side_line} />
       <AnalyticsSideToc items={tabItems} selected={tab} onSelect={onTab} />
       <div className={style.side_line} />

@@ -89,7 +89,7 @@ export default function PollCreateModal(props: Props): React.JSX.Element {
         )}
         <DateSelect label={t('message.poll.endsAt')} value={endsAt} mode="future" isTime onChange={handleEndsAt} onClear={handleEndsAtClear} />
         <ToggleField label={t('message.poll.isMultiple')} isActive={isMultiple} onClick={handleMultiple} />
-        {isMultiple && <Select label={t('message.poll.voteLimit')} value={String(Math.min(voteLimit ?? voteLimitMax, voteLimitMax))} options={voteLimitOptions} onChange={handleVoteLimit} />}
+        {isMultiple && <Select label={t('message.poll.voteLimit')} value={String(Math.min(voteLimit ?? voteLimitMax, voteLimitMax))} options={voteLimitOptions} full onChange={handleVoteLimit} />}
       </div>
     </Modal>
   )

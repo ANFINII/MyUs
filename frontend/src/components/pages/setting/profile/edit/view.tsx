@@ -136,7 +136,7 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
           <Input type="tel" name="phone" value={values.phone} maxLength={15} required error={error} onChange={handleInput} />
         </TableRow>
         <TableRow label={t('setting.profile.country')}>
-          <Select name="country" value={values.country} options={countryOptions} onChange={handleSelect} />
+          <Select name="country" value={values.country} options={countryOptions} full onChange={handleSelect} />
         </TableRow>
         <TableRow label={t('setting.profile.postalCode')}>
           <div className="d_flex">
@@ -146,7 +146,7 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
         </TableRow>
         <TableRow label={t('setting.profile.address')}>
           <HStack gap="1" full>
-            <Select name="prefecture" value={values.prefecture} options={prefectureOptions} placeholder={t('input.prefecture')} onChange={handleSelect} />
+            <Select name="prefecture" value={values.prefecture} options={prefectureOptions} full placeholder={t('input.prefecture')} onChange={handleSelect} />
             <Input name="city" value={values.city} placeholder={t('setting.profile.city')} maxLength={255} onChange={handleInput} />
             <Input name="street" value={values.street} placeholder={t('setting.profile.street')} maxLength={255} onChange={handleInput} />
           </HStack>
