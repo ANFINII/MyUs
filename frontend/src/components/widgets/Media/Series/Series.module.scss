@@ -10,6 +10,7 @@
     grid-template-columns: 100px minmax(0, 1fr) auto;
     padding: 8px 12px;
     font-size: 13px;
+    border-bottom: 1px solid rgb(220, 220, 220);
     background: rgb(245, 245, 245);
   }
 
@@ -111,7 +112,7 @@
   cursor: pointer;
 
   &:hover {
-    color: rgb(50, 50, 50);
-    background: rgb(240, 240, 240);
+    color: rgb(40, 130, 250);
+    background: rgb(235, 245, 255);
   }
 }

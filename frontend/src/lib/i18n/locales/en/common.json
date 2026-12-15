@@ -1043,6 +1043,7 @@
     "purchase": "Buy",
     "reply": "Reply",
     "close": "Close",
+    "more": "Show more",
     "expand": "Expand",
     "collapse": "Collapse"
   },
@@ -1443,10 +1444,7 @@
     "globalLabel": "PR",
     "channelLabel": "CH PR",
     "title": "Ads",
-    "count": "{{count}} ads",
     "detail": "Learn more",
-    "more": "Show ads",
-    "less": "Hide ads",
     "skipIn": "You can skip in {{count}}s",
     "skip": "Skip ad",
     "mute": "Mute",

@@ -44,10 +44,7 @@ export default function Advertise(props: Props): React.JSX.Element {
 
   return (
     <Card className={cx(style.group, className)}>
-      <div className={style.title}>
-        {t('advertise.title')}
-        <span className={style.count}>{t('advertise.count', { count: globalItems.length + personalItems.length })}</span>
-      </div>
+      <div className={style.title}>{t('advertise.title')}</div>
       <div className={style.list}>
         {globalItems.map((item) => (
           <AdvertiseLargeCard
@@ -76,7 +73,7 @@ export default function Advertise(props: Props): React.JSX.Element {
       </div>
       {isFoldable && (
         <button type="button" className={style.more} onClick={handleMore}>
-          {isMore ? t('advertise.less') : t('advertise.more')}
+          {isMore ? t('action.close') : t('action.more')}
         </button>
       )}
     </Card>
