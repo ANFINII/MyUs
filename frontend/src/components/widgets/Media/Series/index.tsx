@@ -64,7 +64,7 @@ export default function MediaDetailSeries(props: Props): React.JSX.Element {
       </ol>
       {items.length > LIST_MIN && (
         <button type="button" className={style.toggle} onClick={handleOpen}>
-          {isOpen ? t('action.collapse') : t('action.expand')}
+          {isOpen ? t('action.close') : t('action.more')}
         </button>
       )}
     </section>

@@ -73,7 +73,7 @@ export default function Advertise(props: Props): React.JSX.Element {
       </div>
       {isFoldable && (
         <button type="button" className={style.more} onClick={handleMore}>
-          {isMore ? t('advertise.less') : t('advertise.more')}
+          {isMore ? t('action.close') : t('action.more')}
         </button>
       )}
     </Card>
