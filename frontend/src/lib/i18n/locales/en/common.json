@@ -1443,7 +1443,6 @@
     "globalLabel": "PR",
     "channelLabel": "CH PR",
     "title": "Ads",
-    "count": "{{count}} ads",
     "detail": "Learn more",
     "more": "Show ads",
     "less": "Hide ads",

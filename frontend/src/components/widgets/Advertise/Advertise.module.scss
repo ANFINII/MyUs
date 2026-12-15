@@ -2,18 +2,10 @@
   overflow: hidden;
 
   .title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
     padding: 8px 12px;
     font-size: 13px;
     font-weight: bold;
     border-bottom: 1px solid rgb(230, 235, 245);
-  }
-
-  .count {
-    font-weight: normal;
-    color: rgb(120, 120, 120);
   }
 
   .list > * + * {
@@ -34,7 +26,8 @@
     cursor: pointer;
 
     &:hover {
-      background: rgb(245, 245, 245);
+      color: rgb(40, 130, 250);
+      background: rgb(235, 245, 255);
     }
   }
 }
