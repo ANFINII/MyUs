@@ -1,13 +1,15 @@
 .radio {
-  display: inline;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 
   input {
     display: inline-block;
+    margin: 0;
     cursor: pointer;
   }
 
   .label {
-    padding-left: 2px;
     user-select: none;
     cursor: pointer;
   }
