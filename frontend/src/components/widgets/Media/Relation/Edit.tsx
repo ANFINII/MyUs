@@ -5,6 +5,7 @@ import { getHome } from 'api/internal/media/list'
 import { putRelation } from 'api/internal/media/metadata/relation'
 import { RelationItemOut } from 'api/schema/media/metadata/relation'
 import { Fetch, FetchError } from 'utils/constants/enum'
+import { toDate } from 'utils/functions/datetime'
 import { relationItems } from 'utils/functions/media/common'
 import { useToast } from 'components/hooks/useToast'
 import Button from 'components/parts/Button'
@@ -18,13 +19,14 @@ const RELATION_PARENT_MAX_COUNT = 10
 interface Props {
   mediaType: string
   mediaUlid: string
+  createdAt: Date
   parents: RelationItemOut[]
   onSave: (parents: RelationItemOut[]) => void
   onCancel: () => void
 }
 
 export default function MediaRelationEdit(props: Props): React.JSX.Element {
-  const { mediaType, mediaUlid, parents, onSave, onCancel } = props
+  const { mediaType, mediaUlid, createdAt, parents, onSave, onCancel } = props
 
   const { t } = useTranslation()
   const { handleToast } = useToast()
@@ -32,11 +34,11 @@ export default function MediaRelationEdit(props: Props): React.JSX.Element {
   const [isSearching, setIsSearching] = useState<boolean>(false)
   const [search, setSearch] = useState<string>('')
   const [editParents, setEditParents] = useState<RelationItemOut[]>([...parents])
-  const [candidates, setCandidates] = useState<RelationItemOut[]>([])
+  const [candidates, setCandidates] = useState<ReturnType<typeof relationItems>>([])
 
   const isLimit = editParents.length >= RELATION_PARENT_MAX_COUNT
   const editUlids = new Set(editParents.map((p) => p.ulid))
-  const filteredCandidates = candidates.filter((c) => c.ulid !== mediaUlid && !editUlids.has(c.ulid))
+  const filteredCandidates = candidates.filter((c) => c.ulid !== mediaUlid && !editUlids.has(c.ulid) && toDate(c.createdAt) < toDate(createdAt))
 
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => setSearch(e.target.value)
   const handleAdd = (item: RelationItemOut) => setEditParents([...editParents, item])
