@@ -19,7 +19,7 @@
       text-overflow: ellipsis;
       appearance: none;
       cursor: pointer;
-      @include input.control(28px);
+      @include input.control;
     }
 
     .caret {
