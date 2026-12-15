@@ -1,4 +1,4 @@
-import { SyntheticEvent, useState } from 'react'
+import { SyntheticEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from 'lib/error'
 import { getPictureUrl } from 'api/internal/media/common'
@@ -33,10 +33,9 @@ export default function PictureDetail(props: Props): React.JSX.Element {
   const { user } = useUser()
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
-  const [index, setIndex] = useState<number>(0)
 
-  const current = images[index]
   const pages = images.length > 0 ? images.map((item) => item.url) : [thumbnail]
+  const labels = images.map((item) => (item.width > 0 ? pictureImageLabel(item) : ''))
   const isOwner = user.isActive && user.ulid === other.channel.owner.ulid
   const isMemberLocked = other.isLimited && !other.mediaUser.isMember
   const commercialLabel = isCommercial ? t('media.picture.commercialAllowed') : t('media.picture.commercialNotAllowed')
@@ -59,9 +58,8 @@ export default function PictureDetail(props: Props): React.JSX.Element {
     <Main metaTitle="Picture">
       <MediaDetail isPublished={isPublished}>
         <div className={style.viewer} onContextMenu={handleProtect} onDragStart={handleProtect}>
-          <ImageViewer pages={pages} isFillScreen onPage={setIndex} />
+          <ImageViewer pages={pages} labels={labels} isFillScreen />
         </div>
-        {current !== undefined && current.width > 0 && <p className={style.image_label}>{pictureImageLabel(current)}</p>}
         {isMemberLocked && <PaywallMembership channelUlid={other.channel.ulid} />}
         {product && (isOwner || isPurchased) && (
           <section className={style.original}>

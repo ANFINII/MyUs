@@ -184,9 +184,20 @@
     .counter {
       position: absolute;
       left: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
       font-size: 13px;
       white-space: nowrap;
       color: rgb(120, 120, 120);
+
+      .info {
+        color: rgb(150, 150, 150);
+
+        @media screen and (max-width: 760px) {
+          display: none;
+        }
+      }
     }
 
     .full_icon {

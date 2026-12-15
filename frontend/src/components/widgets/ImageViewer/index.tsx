@@ -11,13 +11,14 @@ const IDLE_MS = 2500
 
 interface Props {
   pages: string[]
+  labels?: string[]
   isFillScreen?: boolean
   isRtl?: boolean
   onPage?: (page: number) => void
 }
 
 export default function ImageViewer(props: Props): React.JSX.Element {
-  const { pages, isFillScreen = false, isRtl = false, onPage } = props
+  const { pages, labels, isFillScreen = false, isRtl = false, onPage } = props
 
   useFullscreenLandscape()
   const viewerRef = useRef<HTMLDivElement>(null)
@@ -109,6 +110,7 @@ export default function ImageViewer(props: Props): React.JSX.Element {
             <span>/</span>
             <span>{pages.length}</span>
           </HStack>
+          {labels?.[page] && <span className={style.info}>{labels[page]}</span>}
         </p>
         <div className={style.thumbnails}>
           {pages.map((src, index) => (
