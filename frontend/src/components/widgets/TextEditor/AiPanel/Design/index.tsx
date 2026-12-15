@@ -5,7 +5,7 @@ import { AiBlogDesignKind, AiBlogDesignMood, AiProvider } from 'utils/constants/
 import cx from 'utils/functions/cx'
 import { colorHex } from 'utils/functions/media/blog'
 import { useAi } from 'components/hooks/useAi'
-import IconAi from 'components/parts/Icon/Ai'
+import Button from 'components/parts/Button'
 import CheckBox from 'components/parts/Input/CheckBox'
 import style from './Design.module.scss'
 import Compare from '../Compare'
@@ -55,7 +55,7 @@ export default function Design(props: Props): React.JSX.Element {
 
   const actions = [
     { name: t('textEditor.ai.formatApply'), color: 'blue' as const, disabled: !aiBlogDesign, onClick: handleApply },
-    { name: t('textEditor.ai.designRetry'), color: 'white' as const, loading: isAsking, disabled: kinds.length === 0, onClick: handleRun },
+    { name: t('textEditor.ai.design'), color: 'purple' as const, loading: isAsking, disabled: kinds.length === 0, onClick: handleRun },
     { name: t('action.cancel'), color: 'white' as const, onClick: handleClose },
   ]
 
@@ -101,10 +101,7 @@ export default function Design(props: Props): React.JSX.Element {
           ))}
         </div>
       </div>
-      <button type="button" className={style.open} disabled={kinds.length === 0} onClick={handleOpen}>
-        <IconAi size="14" />
-        {t('textEditor.ai.design')}
-      </button>
+      <Button size="s" color="purple" name={t('textEditor.ai.design')} disabled={kinds.length === 0} className={style.open} onClick={handleOpen} />
       <Compare
         open={isModal}
         title={t('textEditor.ai.designTitle')}
