@@ -7,6 +7,7 @@ import cx from 'utils/functions/cx'
 import { findTextRange, selectionHtml } from 'utils/functions/media/blog'
 import { useAi } from 'components/hooks/useAi'
 import { useToast } from 'components/hooks/useToast'
+import Button from 'components/parts/Button'
 import AiProviderSelect from 'components/widgets/AiProviderSelect'
 import Design from './Design'
 import Format from './Format'
@@ -102,9 +103,7 @@ export default function AiPanel(props: Props): React.JSX.Element {
               {t('textEditor.ai.scopeSelection')}
             </button>
             <span className={style.space} />
-            <button type="button" className={style.scope} disabled={isAsking} onClick={handleProofread}>
-              {t(isAsking ? 'message.ai.asking' : aiBlogEdits.length > 0 ? 'textEditor.ai.retry' : 'textEditor.ai.proofread')}
-            </button>
+            <Button size="s" color="purple" name={t(isAsking ? 'message.ai.asking' : aiBlogEdits.length > 0 ? 'textEditor.ai.retry' : 'textEditor.ai.proofread')} disabled={isAsking} onClick={handleProofread} />
           </div>
           {aiBlogEdits.length > 0 && (
             <div className={style.filters}>
