@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Editor } from '@tiptap/react'
 import { AiBlogFormatKind, AiProvider } from 'utils/constants/enum'
 import { useAi } from 'components/hooks/useAi'
-import IconAi from 'components/parts/Icon/Ai'
+import Button from 'components/parts/Button'
 import CheckBox from 'components/parts/Input/CheckBox'
 import ToggleField from 'components/parts/Input/ToggleField'
 import style from './Format.module.scss'
@@ -62,10 +62,7 @@ export default function Format(props: Props): React.JSX.Element {
   return (
     <div className={style.format}>
       <p className={style.note}>{t('textEditor.ai.formatGuide')}</p>
-      <button type="button" className={style.open} onClick={handleModal}>
-        <IconAi size="14" />
-        {t('textEditor.ai.formatTitle')}
-      </button>
+      <Button size="s" color="purple" name={t('textEditor.ai.formatTitle')} className={style.open} onClick={handleModal} />
       <Compare
         open={isModal}
         title={t('textEditor.ai.formatTitle')}
