@@ -36,7 +36,7 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
   const { handleToast } = useToast()
   const { loading, handleLoading } = useLoading()
   const [values, setValues] = useState<UserCustomOut>(userCustom)
-  const { aiKeys, isAiLoading, handleAiKey, handleAiConnect, handleAiDisconnect } = useAi({ onChange: (custom) => setValues((prev) => ({ ...prev, ...custom })) })
+  const { aiKeys, aiLoadingProviders, handleAiKey, handleAiConnect, handleAiDisconnect } = useAi({ onChange: (custom) => setValues((prev) => ({ ...prev, ...custom })) })
 
   const barColorOptions = Object.values(BarColor).map((color) => ({ value: color, label: t(`setting.custom.barColors.${color}`), color: barColorMap[color] }))
   const playerColorOptions = Object.values(PlayerColor).map((color) => ({ value: color, label: t(`setting.custom.playerColors.${color}`), color: playerColorMap[color] }))
@@ -105,7 +105,7 @@ export default function SettingCustomEdit(props: Props): React.JSX.Element {
                 value={aiKeys[provider]}
                 isDefault={values.aiProvider === provider}
                 isDisabled={isAiDisabled}
-                isLoading={isAiLoading}
+                isLoading={aiLoadingProviders.includes(provider)}
                 onKey={(e) => handleAiKey(provider, e)}
                 onConnect={() => handleAiConnect(provider)}
                 onDisconnect={() => handleAiDisconnect(provider)}

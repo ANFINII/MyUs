@@ -35,7 +35,7 @@ interface Props {
 }
 
 interface OutProps {
-  isAiLoading: boolean
+  aiLoadingProviders: AiProvider[]
   isAsking: boolean
   isAiSaved: boolean
   aiKeys: Record<AiProvider, string>
@@ -84,7 +84,7 @@ export function useAi(props: Props = {}): OutProps {
   const { t } = useTranslation()
   const { user, updateUser } = useUser()
   const { handleToast } = useToast()
-  const { loading: isAiLoading, handleLoading: handleAiLoading } = useLoading()
+  const [aiLoadingProviders, setAiLoadingProviders] = useState<AiProvider[]>([])
   const { loading: isAsking, handleLoading: handleAsking } = useLoading()
   const [isAiSaved, setIsAiSaved] = useState<boolean>(false)
   const [selectedProvider, setSelectedProvider] = useState<AiProvider>()
@@ -113,10 +113,14 @@ export function useAi(props: Props = {}): OutProps {
     await Promise.all([updateUser(), queryClient.invalidateQueries({ queryKey: queryKeys.settingCustom })])
   }
 
+  const handleAiLoading = (provider: AiProvider, isLoading: boolean) => {
+    setAiLoadingProviders((providers) => (isLoading ? [...providers, provider] : providers.filter((p) => p !== provider)))
+  }
+
   const handleAiConnect = async (provider: AiProvider) => {
-    handleAiLoading(true)
+    handleAiLoading(provider, true)
     const ret = await putSettingCustomAi({ provider, apiKey: aiKeys[provider] })
-    handleAiLoading(false)
+    handleAiLoading(provider, false)
     if (ret.isErr()) return handleToast(errorMessage(ret.error, FetchError.Put), true)
     setAiKeys((keys) => ({ ...keys, [provider]: '' }))
     await handleAiCustom()
@@ -124,9 +128,9 @@ export function useAi(props: Props = {}): OutProps {
   }
 
   const handleAiDisconnect = async (provider: AiProvider) => {
-    handleAiLoading(true)
+    handleAiLoading(provider, true)
     const ret = await deleteSettingCustomAi({ provider })
-    handleAiLoading(false)
+    handleAiLoading(provider, false)
     if (ret.isErr()) return handleToast(FetchError.Delete, true)
     await handleAiCustom()
     handleToast(t('setting.custom.aiDisconnectDone'), false)
@@ -204,7 +208,7 @@ export function useAi(props: Props = {}): OutProps {
   }
 
   return {
-    isAiLoading,
+    aiLoadingProviders,
     isAsking,
     isAiSaved,
     aiKeys,
