@@ -1,15 +1,16 @@
 .large {
-  overflow: hidden;
-
   .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 4px 4px 4px 12px;
+    padding: 8px 4px 0 12px;
   }
 
   .media {
     display: block;
+    margin: 8px 12px 0;
+    border-radius: 8px;
+    overflow: hidden;
   }
 
   .image {
@@ -21,19 +22,24 @@
   }
 
   .thumbnail {
+    width: 128px;
+    min-width: 128px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
     background: rgb(230, 235, 240);
   }
 
   .footer {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     padding: 12px;
   }
 
   .compact {
     display: block;
-    padding: 0 12px 12px;
+    padding: 8px 12px 12px;
     text-decoration: none;
 
     .text {

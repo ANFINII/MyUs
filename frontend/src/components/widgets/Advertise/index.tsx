@@ -5,9 +5,10 @@ import { toQuery } from 'lib/query/client'
 import { queryKeys } from 'lib/query/keys'
 import { globalAdvertisesQuery } from 'lib/query/options'
 import { getPersonalAdvertises } from 'api/internal/advertise'
-import Button from 'components/parts/Button'
-import VStack from 'components/parts/Stack/Vertical'
+import cx from 'utils/functions/cx'
+import Card from 'components/parts/Card'
 import AdvertiseLargeCard from 'components/widgets/Card/Advertise/Large'
+import style from './Advertise.module.scss'
 
 const FOLD_COUNT = 1
 
@@ -42,32 +43,42 @@ export default function Advertise(props: Props): React.JSX.Element {
   if (personalItems.length === 0 && globalItems.length === 0) return <></>
 
   return (
-    <VStack gap="8" className={className}>
-      {globalItems.map((item) => (
-        <AdvertiseLargeCard
-          key={item.ulid}
-          item={item}
-          name={item.author?.nickname ?? ''}
-          label={t('advertise.globalLabel')}
-          color="orange"
-          isOpen={isOpen}
-          isAutoPlay={isAutoPlay && isAdvertise}
-          onToggle={handleGlobal}
-        />
-      ))}
-      {visibleItems.map((item) => (
-        <AdvertiseLargeCard
-          key={item.ulid}
-          item={item}
-          name={item.author?.nickname ?? ''}
-          label={t('advertise.channelLabel')}
-          color="green"
-          isOpen={personalUlids.includes(item.ulid)}
-          isAutoPlay={isAutoPlay}
-          onToggle={() => handlePersonal(item.ulid)}
-        />
-      ))}
-      {isFoldable && <Button name={isMore ? t('advertise.less') : t('advertise.more')} onClick={handleMore} />}
-    </VStack>
+    <Card className={cx(style.group, className)}>
+      <div className={style.title}>
+        {t('advertise.title')}
+        <span className={style.count}>{t('advertise.count', { count: globalItems.length + personalItems.length })}</span>
+      </div>
+      <div className={style.list}>
+        {globalItems.map((item) => (
+          <AdvertiseLargeCard
+            key={item.ulid}
+            item={item}
+            name={item.author?.nickname ?? ''}
+            label={t('advertise.globalLabel')}
+            color="orange"
+            isOpen={isOpen}
+            isAutoPlay={isAutoPlay && isAdvertise}
+            onToggle={handleGlobal}
+          />
+        ))}
+        {visibleItems.map((item) => (
+          <AdvertiseLargeCard
+            key={item.ulid}
+            item={item}
+            name={item.author?.nickname ?? ''}
+            label={t('advertise.channelLabel')}
+            color="green"
+            isOpen={personalUlids.includes(item.ulid)}
+            isAutoPlay={isAutoPlay}
+            onToggle={() => handlePersonal(item.ulid)}
+          />
+        ))}
+      </div>
+      {isFoldable && (
+        <button type="button" className={style.more} onClick={handleMore}>
+          {isMore ? t('advertise.less') : t('advertise.more')}
+        </button>
+      )}
+    </Card>
   )
 }
