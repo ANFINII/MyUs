@@ -1,3 +1,5 @@
+$dot: 12px;
+
 .post_head {
   display: flex;
   flex-wrap: wrap;
@@ -29,8 +31,8 @@
 
 .post_track {
   position: relative;
-  height: 12px;
-  margin: 0 6px;
+  height: $dot;
+  margin: 0 calc(#{$dot} / 2);
 }
 
 .post_line {
@@ -44,8 +46,8 @@
 .dot,
 .dot_active {
   display: inline-block;
-  width: 12px;
-  height: 12px;
+  width: $dot;
+  height: $dot;
   border: 2px solid rgb(255, 255, 255);
   border-radius: calc(infinity * 1px);
   background: rgb(150, 150, 150);
