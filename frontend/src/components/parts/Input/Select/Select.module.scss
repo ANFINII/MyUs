@@ -14,13 +14,13 @@
     display: flex;
 
     .select {
+      @include input.control;
       width: 100%;
       min-width: 0;
+      padding: 8px 28px 8px 12px;
       text-overflow: ellipsis;
       appearance: none;
       cursor: pointer;
-      @include input.control;
-      padding: 8px 28px 8px 12px;
     }
 
     .caret {
