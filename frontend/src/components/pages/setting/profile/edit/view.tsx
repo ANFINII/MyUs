@@ -126,7 +126,7 @@ export default function SettingProfileEdit(props: Props): React.JSX.Element {
           {t('setting.profile.ageValue', { count: getAge(values.year, values.month, values.day) })}
         </TableRow>
         <TableRow label={t('setting.profile.gender')}>
-          <HStack gap="5" className="pl_4">
+          <HStack gap="6" className="pl_4">
             {Object.entries(GenderType).map(([key, value]) => (
               <Radio key={key} name="gender" label={t(`gender.${value}`)} value={value} checked={value === values.gender} onChange={handleInput} />
             ))}
