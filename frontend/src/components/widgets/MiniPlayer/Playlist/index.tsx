@@ -32,7 +32,7 @@ export default function MiniPlayerPlaylist(props: Props): React.JSX.Element {
       <div className={style.header}>
         <span className={style.heading}>{t('player.playlistNow')}</span>
         <span className={style.summary}>
-          <Badge label={nowLabel} color="dark" isTransparent />
+          <Badge label={nowLabel} color="gray" />
           <span>{t('playlist.count', { count: queue.length })}</span>
         </span>
       </div>
