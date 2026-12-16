@@ -153,7 +153,7 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
         {comments.length > COMMENT_PAGE_SIZE && (
           <div className={style.comment_more}>
             {commentRest > 0 ? (
-              <Button className="w_full" name={t('comment.more', { count: commentRest })} onClick={handleCommentMore} />
+              <Button className="w_full" name={t('comment.more')} onClick={handleCommentMore} />
             ) : (
               <Button className="w_full" name={t('action.close')} onClick={handleCommentClose} />
             )}

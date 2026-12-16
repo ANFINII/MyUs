@@ -1195,7 +1195,7 @@
   "comment": {
     "title": "Comments",
     "count": "{{count}}",
-    "more": "Show more ({{count}} left)",
+    "more": "Show more",
     "sort": "Sort comments",
     "placeholder": "Add a comment",
     "loginRequired": "Log in to comment",

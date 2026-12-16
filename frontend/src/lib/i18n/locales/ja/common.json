@@ -1182,7 +1182,7 @@
   "comment": {
     "title": "コメント",
     "count": "{{count}}件",
-    "more": "さらに表示（残り {{count}} 件）",
+    "more": "さらに表示",
     "sort": "コメントの並び替え",
     "placeholder": "コメントを入力",
     "loginRequired": "コメントするにはログインが必要です",
