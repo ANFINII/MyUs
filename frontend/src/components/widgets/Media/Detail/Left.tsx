@@ -17,6 +17,7 @@ import { useRouter } from 'components/hooks/useRouter'
 import { useToast } from 'components/hooks/useToast'
 import { useUser } from 'components/hooks/useUser'
 import Button from 'components/parts/Button'
+import Select from 'components/parts/Input/Select'
 import CommentContent from 'components/widgets/Comment/Content'
 import CommentInput from 'components/widgets/Comment/Input'
 import MediaInfo from 'components/widgets/Media/Info'
@@ -79,6 +80,8 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
   const isOwner = user.isActive && user.ulid === channel.owner.ulid
   const commentRest = comments.length - commentLimit
   const isSubscribeDisabled = !user.isActive || user.ulid === channel.owner.ulid
+  const sortOptions = Object.values(CommentSort).map((value) => ({ label: t(`commentSort.${value}`), value }))
+
   const handleContentView = () => setIsContentView(!isContentView)
   const handleCommentMore = () => setCommentLimit(commentLimit + COMMENT_PAGE_SIZE)
   const handleCommentClose = () => setCommentLimit(COMMENT_PAGE_SIZE)
@@ -144,7 +147,14 @@ export default function MediaDetailLeft(props: Props): React.JSX.Element {
       </section>
 
       <section className={style.comment}>
-        <CommentInput count={comments.length} sort={commentSort} loading={loading} value={text} onChange={handleComment} onClick={handleMediaComment} onSort={handleCommentSort} />
+        <div className={style.head}>
+          <h3>
+            {t('comment.title')}
+            <span>{t('comment.count', { count: comments.length })}</span>
+          </h3>
+          <Select value={commentSort} aria-label={t('comment.sort')} options={sortOptions} className={style.sort} onChange={handleCommentSort} />
+        </div>
+        <CommentInput value={text} loading={loading} onChange={handleComment} onClick={handleMediaComment} />
         {sortComments(comments, commentSort)
           .slice(0, commentLimit)
           .map((comment) => (
