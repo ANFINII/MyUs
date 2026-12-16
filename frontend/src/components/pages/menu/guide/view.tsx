@@ -26,7 +26,7 @@ const SUPPORT_ROWS = [
   { key: 'membership', media: 'all' },
 ] as const
 const SUPPORT_NOTES = ['begin', 'currency', 'after'] as const
-const CONNECT_KEYS = ['follow', 'subscribe', 'comment', 'notice', 'searchTag', 'advertise'] as const
+const CONNECT_KEYS = ['follow', 'subscribe', 'comment', 'notice', 'searchTag', 'quip', 'related', 'watch', 'advertise'] as const
 const FAQ_KEYS = ['encode', 'bitrate', 'loudness', 'picture', 'resume', 'cancel'] as const
 const HERO_IMAGES = ['hero_audio_list', 'hero_picture_detail', 'hero_video_list'] as const
 

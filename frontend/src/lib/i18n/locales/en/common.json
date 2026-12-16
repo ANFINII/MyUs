@@ -1775,8 +1775,8 @@
           "lead": "Post videos for your viewers. In the list, videos play when you hover over them, and on the detail page you can control playback with the keyboard or a double tap.",
           "facts": {
             "f1": {
-              "value": "30GB",
-              "label": "Max per video"
+              "value": "5–30GB",
+              "label": "Max per video, by plan"
             },
             "f2": {
               "value": "0.5–2x",
@@ -1793,7 +1793,7 @@
             "h3": "After upload, the video is first published at up to 480p. Higher qualities are added as soon as they finish converting."
           },
           "spec": {
-            "s1": "← → skip 10 seconds, Space plays or pauses, ↑ ↓ change the volume, M mutes, F goes full screen, I opens picture-in-picture, and T toggles theater mode.",
+            "s1": "← → or J and L skip 10 seconds, Space or K plays or pauses, ↑ ↓ change the volume, M mutes, F goes full screen, I opens picture-in-picture, and T toggles theater mode.",
             "s2": "Double-click the left or right side, or double-tap on a phone, to skip back or forward 10 seconds.",
             "s3": "Hover over the progress bar to see a small preview of that scene.",
             "s4": "You can choose the quality, and AirPlay is supported."
@@ -1850,7 +1850,8 @@
           },
           "howto": {
             "h1": "In Manage, open Blog and write in the editor. You can use headings, bold, lists, images, and more.",
-            "h2": "Write the part you want to make paid in the paid section, and set a price."
+            "h2": "Write the part you want to make paid in the paid section, and set a price.",
+            "h3": "If you have set up AI, the AI button in the editor offers proofreading, formatting, and design. You can also have AI rewrite the text you select."
           },
           "spec": {
             "s1": "The paid part is shown only to the author and to people who have it.",
@@ -1911,7 +1912,7 @@
           },
           "spec": {
             "s1": "Images are stored as is without resizing. Data such as the shooting location is removed, and only the orientation is kept.",
-            "s2": "On the detail page you can switch between images and see their width, height, and format.",
+            "s2": "On the detail page you can switch between images and see their width and height.",
             "s3": "People who get them can download all the images at once."
           }
         },
@@ -1943,7 +1944,10 @@
             "s1": "Messages reach everyone in the room right away.",
             "s2": "You can write messages with bold, lists, and more.",
             "s3": "After the deadline, the room can still be read but not posted to.",
-            "s4": "Only buyers and the creator can join a paid chat. Buyers can join until the chat's period ends. For chats without a period, buyers can join for 30 days after purchase."
+            "s4": "Only buyers and the creator can join a paid chat. Buyers can join until the chat's period ends. For chats without a period, buyers can join for 30 days after purchase.",
+            "s5": "Paste a link to a message and the original message appears as a card. People who are not in the chat cannot see its contents.",
+            "s6": "With voice input, what you say turns into text in the input box.",
+            "s7": "Ask AI and the reply goes into the input box. You can edit it before posting, and the posted message gets an \"AI reply\" mark. You need to set up AI first."
           }
         }
       },
@@ -2089,7 +2093,7 @@
           },
           "notice": {
             "title": "Notifications",
-            "text": "See posts, follows, likes, replies, and view counts together under the bell at the top right. Choose what you receive in notification settings."
+            "text": "See posts, follows, likes, replies, mentions, reposts, related works, and view counts together under the bell at the top right. Choose what you receive in notification settings."
           },
           "searchTag": {
             "title": "Search tags",
@@ -2097,7 +2101,19 @@
           },
           "advertise": {
             "title": "Ads",
-            "text": "Show your other works or announcements as ads beside your own detail pages."
+            "text": "Show your other works or announcements as ads beside your own detail pages. You can make up to 5, and the number shown depends on your plan. One is shown first and the rest open with \"Show more\"."
+          },
+          "quip": {
+            "title": "Quip",
+            "text": "Post short text and images apart from your works. Open it from the entrance in the header and browse Following, Trending, and Latest. A post can have up to 300 characters and 4 images."
+          },
+          "related": {
+            "title": "Parent and related works",
+            "text": "Link up to 10 parent works to your own work. A parent must be public and made before your work. Works linked to a work appear in its related works list from the detail page."
+          },
+          "watch": {
+            "title": "Watch later and history",
+            "text": "Add a video to Watch later from its card. Works you viewed stay in your history, newest first, and shape the Recommended order. You can stop recording in custom settings."
           }
         }
       },
