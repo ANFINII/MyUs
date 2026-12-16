@@ -40,7 +40,7 @@ export default function CommentInput(props: Props): React.JSX.Element {
           {t('comment.title')}
           <span>{t('comment.count', { count })}</span>
         </h3>
-        <Select value={sort} aria-label={t('comment.sort')} options={sortOptions} onChange={onSort} className={style.sort} />
+        <Select value={sort} aria-label={t('comment.sort')} options={sortOptions} className={style.sort} onChange={onSort} />
       </div>
       <form method="POST" action="" className={style.form}>
         <VStack gap="4">
