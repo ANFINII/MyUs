@@ -73,7 +73,7 @@ export const externalLinkTitle = (href: string): string => {
   return title.length > EXTERNAL_TITLE_MAX ? `${title.slice(0, EXTERNAL_TITLE_MAX)}…` : title
 }
 
-const linkHrefs = (text: string): string[] => text.match(/https?:\/\/\S+/g) ?? []
+export const linkHrefs = (text: string): string[] => text.match(/https?:\/\/\S+/g) ?? []
 
 const parseMediaLink = (href: string): MediaLinkItem | undefined => {
   const url = new URL(href, window.location.origin)
@@ -106,27 +106,13 @@ export interface PageLinkItem {
   to: string
 }
 
-const parsePageLink = (href: string): PageLinkItem | undefined => {
+export const parsePageLink = (href: string): PageLinkItem | undefined => {
   const url = new URL(href, window.location.origin)
   if (url.origin !== window.location.origin) return undefined
   const locale = getLocale(url.pathname)
   const pathname = locale ? url.pathname.slice(locale.length + 1) || '/' : url.pathname
   const found = PAGE_LINK_PATTERNS.find(({ pattern }) => pattern.test(pathname))
   return found ? { href, title: found.title, to: `${pathname}${url.search}` } : undefined
-}
-
-export type LinkItem = { kind: 'media'; item: MediaLinkItem } | { kind: 'page'; item: PageLinkItem } | { kind: 'external'; item: ExternalLinkItem }
-
-export const linkItems = (text: string): LinkItem[] => {
-  const items = linkHrefs(text).flatMap((href): LinkItem[] => {
-    const media = parseMediaLink(href)
-    if (media) return [{ kind: 'media', item: media }]
-    const page = parsePageLink(href)
-    if (page) return [{ kind: 'page', item: page }]
-    const external = parseExternalLink(href)
-    return external ? [{ kind: 'external', item: external }] : []
-  })
-  return items.filter((x, i) => items.findIndex((y) => y.item.href === x.item.href) === i).slice(0, MEDIA_LINK_MAX)
 }
 
 export const removeMediaLinks = (text: string, items: { href: string }[]): string =>
