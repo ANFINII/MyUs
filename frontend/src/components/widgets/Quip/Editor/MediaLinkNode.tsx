@@ -1,7 +1,6 @@
 import { mergeAttributes, Node, NodeViewProps, NodeViewWrapper, ReactNodeViewRenderer } from '@tiptap/react'
 import { MediaType } from 'utils/constants/enum'
 import { MediaLinkItem } from 'utils/functions/media/common'
-import ButtonClose from 'components/parts/Button/Close'
 import MediaLink from 'components/widgets/Media/Link'
 import style from './QuipEditor.module.scss'
 
@@ -17,9 +16,8 @@ function MediaLinkView(props: NodeViewProps): React.JSX.Element {
   return (
     <NodeViewWrapper as="span" className={style.link} contentEditable={false}>
       <span onClickCapture={handleClick}>
-        <MediaLink item={item} />
+        <MediaLink item={item} onRemove={deleteNode} />
       </span>
-      <ButtonClose className={style.link_close} onClick={deleteNode} />
     </NodeViewWrapper>
   )
 }

@@ -1,4 +1,6 @@
+import { getLocale } from 'lib/i18n'
 import { ChatSound } from 'utils/constants/enum'
+import { MediaLinkItem, mediaLinkItems } from 'utils/functions/media/common'
 
 const NAV_WIDTH_KEY = 'chat_nav_width'
 const THREAD_WIDTH_KEY = 'chat_thread_width'
@@ -104,11 +106,29 @@ export const messageLinkUlid = (href: string): string => {
   return url.pathname.match(MESSAGE_LINK_PATTERN)?.[1] ?? ''
 }
 
+export const messageLinkPath = (href: string): string => {
+  const url = new URL(href, window.location.origin)
+  const locale = getLocale(url.pathname)
+  const pathname = locale ? url.pathname.slice(locale.length + 1) || '/' : url.pathname
+  return `${pathname}${url.search}`
+}
+
 export const messageLinkHrefs = (html: string): string[] => {
   const doc = new DOMParser().parseFromString(html, 'text/html')
   const hrefs = Array.from(doc.querySelectorAll('a'), (a) => a.getAttribute('href') ?? '').filter((href) => messageLinkUlid(href))
   return [...new Set(hrefs)].slice(0, MESSAGE_LINK_MAX)
 }
+
+const anchorHrefs = (html: string): string[] => {
+  const doc = new DOMParser().parseFromString(html, 'text/html')
+  return Array.from(doc.querySelectorAll('a'), (a) => a.getAttribute('href') ?? '')
+}
+
+export const mediaLinkItemsOf = (html: string): MediaLinkItem[] => mediaLinkItems(anchorHrefs(html).join(' '))
+
+export const isAttachLink = (href: string): boolean => !!messageLinkUlid(href) || mediaLinkItems(href).length > 0
+
+export const attachedLinkHrefs = (html: string): string[] => [...messageLinkHrefs(html), ...mediaLinkItemsOf(html).map((item) => item.href)]
 
 export const removeMessageLinks = (html: string, hrefs: string[]): string => {
   if (hrefs.length === 0) return html

@@ -1197,6 +1197,7 @@
     "endsOn": "期限 {{date}}",
     "expiresAt": "参加できる期限 {{datetime}}",
     "addReaction": "リアクションを付ける",
+    "linkLabel": "メッセージ",
     "linkNotJoined": "参加者だけが見られるメッセージです",
     "poll": {
       "create": "投票を作成",

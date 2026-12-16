@@ -9,16 +9,16 @@ import { SuggestionKeyDownProps, SuggestionProps } from '@tiptap/suggestion'
 import { MentionUser } from 'types/internal/message'
 import { MessagePollCreateIn } from 'api/schema/media/interaction/message'
 import cx from 'utils/functions/cx'
-import { aiBlockHtml, appendMessageLinks, messageLinkHrefs, messageLinkUlid, removeMessageLinks, shortUrl, isEmptyHtml } from 'utils/functions/media/chat'
+import { aiBlockHtml, appendMessageLinks, attachedLinkHrefs, isAttachLink, removeMessageLinks, shortUrl, isEmptyHtml } from 'utils/functions/media/chat'
 import { useAi } from 'components/hooks/useAi'
 import { useMessageLinks } from 'components/hooks/useMessageLinks'
 import { useRouter } from 'components/hooks/useRouter'
 import { useUser } from 'components/hooks/useUser'
 import Button from 'components/parts/Button'
-import ButtonClose from 'components/parts/Button/Close'
 import IconAi from 'components/parts/Icon/Ai'
 import IconPoll from 'components/parts/Icon/Poll'
 import HStack from 'components/parts/Stack/Horizontal'
+import MediaLink from 'components/widgets/Media/Link'
 import PollCreateModal from 'components/widgets/Modal/PollCreate'
 import Toolbar, { ToolbarConfig } from 'components/widgets/TextEditor/Toolbar'
 import style from './ChatEditor.module.scss'
@@ -194,7 +194,7 @@ export default function ChatEditor(props: Props): React.JSX.Element {
       const href = String(mark.attrs.href)
       const from = tr.mapping.map(pos)
       const to = tr.mapping.map(pos + node.nodeSize)
-      if (messageLinkUlid(href)) {
+      if (isAttachLink(href)) {
         hrefs.push(href)
         tr.delete(from, to)
       } else if (node.text === href && /^https?:\/\//.test(href)) {
@@ -206,7 +206,7 @@ export default function ChatEditor(props: Props): React.JSX.Element {
       e.view.dispatch(tr.removeStoredMark(link).setMeta('preventAutolink', true))
       suppressRef.current = false
     }
-    const attachedHrefs = messageLinkHrefs(valueRef.current)
+    const attachedHrefs = attachedLinkHrefs(valueRef.current)
     onChangeRef.current?.(appendMessageLinks(e.getHTML(), [...new Set([...attachedHrefs, ...hrefs])]))
   }, [])
 
@@ -214,7 +214,7 @@ export default function ChatEditor(props: Props): React.JSX.Element {
 
   const editor = useEditor({
     extensions,
-    content: removeMessageLinks(value, messageLinkHrefs(value)),
+    content: removeMessageLinks(value, attachedLinkHrefs(value)),
     immediatelyRender: false,
     editable: !disabled,
     editorProps: { handleKeyDown },
@@ -224,7 +224,7 @@ export default function ChatEditor(props: Props): React.JSX.Element {
   useEffect(() => {
     if (!editor) return
     const current = editor.getHTML()
-    const next = removeMessageLinks(value, messageLinkHrefs(value))
+    const next = removeMessageLinks(value, attachedLinkHrefs(value))
     if (current === next) return
 
     suppressRef.current = true
@@ -249,7 +249,7 @@ export default function ChatEditor(props: Props): React.JSX.Element {
     [editor],
   )
 
-  const { links, handleLinkClick } = useMessageLinks(value)
+  const { links, mediaLinks } = useMessageLinks(value)
 
   const handleLinkRemove = (href: string) => onChange?.(removeMessageLinks(value, [href]))
 
@@ -281,13 +281,13 @@ export default function ChatEditor(props: Props): React.JSX.Element {
             <EditorContent editor={editor} />
           </>
         )}
-        {links.length > 0 && (
-          <div className={style.links} onClick={handleLinkClick}>
+        {(links.length > 0 || mediaLinks.length > 0) && (
+          <div className={style.links}>
             {links.map((l) => (
-              <div key={l.href} className={style.link}>
-                <MessageLink href={l.href} link={l.link} />
-                <ButtonClose title={t('action.delete')} className={style.link_close} onClick={() => handleLinkRemove(l.href)} />
-              </div>
+              <MessageLink key={l.href} href={l.href} link={l.link} onRemove={() => handleLinkRemove(l.href)} />
+            ))}
+            {mediaLinks.map((item) => (
+              <MediaLink key={item.href} item={item} onRemove={() => handleLinkRemove(item.href)} />
             ))}
           </div>
         )}
