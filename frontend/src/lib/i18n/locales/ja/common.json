@@ -1174,8 +1174,14 @@
       "hint": "{{count}}枚まで。JPEG・PNG・GIF・WEBP"
     }
   },
+  "commentSort": {
+    "Popular": "人気順",
+    "Latest": "新しい順",
+    "Oldest": "古い順"
+  },
   "comment": {
     "total": "コメント総数",
+    "sort": "コメントの並び替え",
     "placeholder": "コメントを入力",
     "loginRequired": "コメントするにはログインが必要です",
     "submit": "コメント",

@@ -296,6 +296,12 @@ export enum MediaSort {
   Trending = 'Trending',
 }
 
+export enum CommentSort {
+  Popular = 'Popular',
+  Latest = 'Latest',
+  Oldest = 'Oldest',
+}
+
 export enum QuipTab {
   Follow = 'follow',
   Trend = 'trend',
