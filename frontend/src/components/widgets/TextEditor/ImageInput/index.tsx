@@ -1,5 +1,6 @@
 import { useState, ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import Button from 'components/parts/Button'
 import ButtonClose from 'components/parts/Button/Close'
 import Select from 'components/parts/Input/Select'
 import style from '../Popup.module.scss'
@@ -68,9 +69,7 @@ export default function ImageInput(props: Props): React.JSX.Element {
       <span className={style.unit}>px</span>
       <span className={style.unit}>{t('textEditor.rounded')}</span>
       <Select value={rounded} options={roundedOptions} size="s" onChange={handleRounded} />
-      <button type="button" className={style.submit} onClick={handleSubmit}>
-        {isEdit ? t('action.update') : t('textEditor.insert')}
-      </button>
+      <Button name={isEdit ? t('action.update') : t('textEditor.insert')} color="blue" size="s" onClick={handleSubmit} />
       <ButtonClose title={t('action.close')} size="l" className={style.cancel} onClick={onCancel} />
     </div>
   )
