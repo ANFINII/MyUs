@@ -6,6 +6,7 @@ import { selectionHtml } from 'utils/functions/media/blog'
 import { sanitizeHtml } from 'utils/functions/sanitize'
 import { useAi } from 'components/hooks/useAi'
 import Badge from 'components/parts/Badge'
+import Button from 'components/parts/Button'
 import IconAi from 'components/parts/Icon/Ai'
 import style from './AiSelect.module.scss'
 
@@ -119,9 +120,7 @@ export default function AiSelect(props: Props): React.JSX.Element {
             onChange={handleInstruction}
             onKeyDown={handleKeyDown}
           />
-          <button type="button" className={style.solid} disabled={isSending} onClick={() => handleSend(instruction)}>
-            {t(isAsking ? 'message.ai.asking' : 'textEditor.ai.fixSend')}
-          </button>
+          <Button name={t('textEditor.ai.fixSend')} color="purple" disabled={isSending} loading={isAsking} onClick={() => handleSend(instruction)} />
         </div>
         {aiBlogFix && (
           <div className={style.result}>
@@ -131,13 +130,9 @@ export default function AiSelect(props: Props): React.JSX.Element {
         )}
         <div className={style.actions}>
           {aiBlogFix && (
-            <button type="button" className={style.solid} onClick={handleApply}>
-              {t('textEditor.ai.fixApply')}
-            </button>
+            <Button name={t('textEditor.ai.fixApply')} color="purple" size="s" onClick={handleApply} />
           )}
-          <button type="button" className={style.line} onClick={handleClose}>
-            {t('action.close')}
-          </button>
+          <Button name={t('action.close')} size="s" onClick={handleClose} />
         </div>
       </div>
     )

@@ -103,7 +103,7 @@ export default function AiPanel(props: Props): React.JSX.Element {
               {t('textEditor.ai.scopeSelection')}
             </button>
             <span className={style.space} />
-            <Button size="s" color="purple" name={t(isAsking ? 'message.ai.asking' : aiBlogEdits.length > 0 ? 'textEditor.ai.retry' : 'textEditor.ai.proofread')} disabled={isAsking} onClick={handleProofread} />
+            <Button size="s" color="purple" name={t(aiBlogEdits.length > 0 ? 'textEditor.ai.retry' : 'textEditor.ai.proofread')} loading={isAsking} onClick={handleProofread} />
           </div>
           {aiBlogEdits.length > 0 && (
             <div className={style.filters}>
