@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { shortUrl } from 'utils/functions/media/chat'
 import { ExternalLinkItem } from 'utils/functions/media/common'
 import IconExternal from 'components/parts/Icon/External'
 import IconGlobe from 'components/parts/Icon/Globe'
@@ -15,12 +16,5 @@ export default function ExternalLink(props: Props): React.JSX.Element {
 
   const { t } = useTranslation()
 
-  const sub = (
-    <>
-      <span>{new URL(href).host}</span>
-      <IconExternal size="12" />
-    </>
-  )
-
-  return <LinkCard href={href} title={href} sub={sub} badge={t('link.external')} icon={<IconGlobe size="28" />} isExternal onRemove={onRemove} />
+  return <LinkCard href={href} title={shortUrl(href)} sub={<IconExternal size="12" />} badge={t('link.external')} icon={<IconGlobe size="28" />} isExternal onRemove={onRemove} />
 }
