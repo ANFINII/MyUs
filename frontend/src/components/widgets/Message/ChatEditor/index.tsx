@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import Mention from '@tiptap/extension-mention'
 import Placeholder from '@tiptap/extension-placeholder'
 import { EditorView } from '@tiptap/pm/view'
-import { Editor, EditorContent, getMarkRange, mergeAttributes, Node, useEditor } from '@tiptap/react'
+import { Editor, EditorContent, getMarkRange, mergeAttributes, Node, ReactNodeViewRenderer, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import { SuggestionKeyDownProps, SuggestionProps } from '@tiptap/suggestion'
 import { MentionUser } from 'types/internal/message'
@@ -21,6 +21,7 @@ import HStack from 'components/parts/Stack/Horizontal'
 import MediaLink from 'components/widgets/Media/Link'
 import PollCreateModal from 'components/widgets/Modal/PollCreate'
 import Toolbar, { ToolbarConfig } from 'components/widgets/TextEditor/Toolbar'
+import AiBlockView from './AiBlockView'
 import style from './ChatEditor.module.scss'
 import AiAsk from '../AiAsk'
 import MentionList from '../MentionList'
@@ -47,6 +48,7 @@ const AiBlock = Node.create({
     ['div', { 'data-ai-head': '', contenteditable: 'false' }, ['span', { 'data-ai-label': '' }, node.attrs.label], ['span', { 'data-ai-model': '' }, node.attrs.model], ['span', { 'data-ai-provider': '' }, node.attrs.provider]],
     ['div', { 'data-ai-content': '' }, 0],
   ],
+  addNodeView: () => ReactNodeViewRenderer(AiBlockView),
 })
 
 const baseExtensions = [StarterKit.configure({ heading: false, link: { openOnClick: false } }), AiBlock]
